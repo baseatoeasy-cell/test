@@ -7,17 +7,19 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: behemoth-moon V2
     steps:
       - uses: actions/checkout@v4
+      - name: Unzip the latest version
+        run: |
+          ZIP=$(ls behemoth-moon-v*.zip 2>/dev/null | sort -V | tail -n 1)
+          if [ -n "$ZIP" ]; then echo "Using $ZIP"; rm -rf "behemoth-moon V2"; unzip -q -o "$ZIP"; fi
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
       - name: Build
+        working-directory: "behemoth-moon V2"
         run: |
           chmod +x ./gradlew
           ./gradlew build --no-daemon
