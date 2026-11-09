@@ -1,4 +1,4 @@
-# Rottweiler Companions — Forge 1.20.1 (v1.2.0)
+# Rottweiler Companions — Forge 1.20.1 (v1.2.1)
 
 Mod compagnon pour Minecraft Forge 1.20.1 : une niche et un Rottweiler noir et feu animé en 3D par GeckoLib. Il grandit, obéit aux ordres et progresse en niveaux.
 
@@ -40,7 +40,7 @@ Mod compagnon pour Minecraft Forge 1.20.1 : une niche et un Rottweiler noir et f
 
 Le chien gagne de l'XP en achevant des créatures (plus elles sont robustes, plus elles rapportent) et avec les biscuits. Chaque niveau donne 1 point ; niveau max 75, assez pour tout maxer. XP pour passer un niveau : 20 + 5 × niveau actuel.
 
-Le menu est en français même si le jeu est en anglais. Pour qu'il suive la langue du jeu : `config/rottweilercompanions-client.toml`, mettre `forceFrenchMenu = false`.
+Le menu suit la langue du jeu de chaque joueur (français ou anglais).
 
 À gauche du menu : aperçu 3D du chien, ses PV, sa croissance et son nombre de créatures tuées.
 
@@ -78,7 +78,7 @@ Les fichiers sont dans `src/main/resources/assets/rottweilercompanions/sounds/` 
 
 ## Compilation
 
-Windows : lance `build.bat`. Linux / macOS : `bash build.sh`. Le jar se trouve ensuite dans `build/libs/rottweilercompanions-1.2.0.jar`. Mets ce jar et GeckoLib dans le dossier `mods` du client et du serveur.
+Windows : lance `build.bat`. Linux / macOS : `bash build.sh`. Le jar se trouve ensuite dans `build/libs/rottweilercompanions-1.2.1.jar`. Mets ce jar et GeckoLib dans le dossier `mods` du client et du serveur.
 
 ## Compatibilité avec les mondes existants
 
