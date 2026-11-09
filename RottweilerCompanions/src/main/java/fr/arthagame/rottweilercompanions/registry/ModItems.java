@@ -17,6 +17,11 @@ public final class ModItems {
             () -> new TooltipItem(new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON), "tooltip.rottweilercompanions.lineage_seal"));
     public static final RegistryObject<Item> DOG_BISCUIT = ITEMS.register("dog_biscuit",
             () -> new TooltipItem(new Item.Properties(), "tooltip.rottweilercompanions.dog_biscuit"));
+    public static final RegistryObject<Item> RAGE_BISCUIT = ITEMS.register("rage_biscuit",
+            () -> new TooltipItem(new Item.Properties().stacksTo(16).rarity(Rarity.RARE), "tooltip.rottweilercompanions.rage_biscuit") {
+                @Override
+                public boolean isFoil(net.minecraft.world.item.ItemStack stack) { return true; }
+            });
     public static final RegistryObject<Item> ROTTWEILER_COLLAR = ITEMS.register("rottweiler_collar",
             () -> new RottweilerCollarItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
     public static final RegistryObject<Item> ROTTWEILER_KENNEL_ITEM = ITEMS.register("rottweiler_kennel",

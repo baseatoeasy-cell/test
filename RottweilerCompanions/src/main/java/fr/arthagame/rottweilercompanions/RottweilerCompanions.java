@@ -23,6 +23,8 @@ public class RottweilerCompanions {
         ModEntities.ENTITY_TYPES.register(modBus);
         ModSounds.SOUNDS.register(modBus);
         ModMenus.MENUS.register(modBus);
+        net.minecraftforge.fml.ModLoadingContext.get().registerConfig(
+                net.minecraftforge.fml.config.ModConfig.Type.CLIENT, fr.arthagame.rottweilercompanions.config.ClientConfig.SPEC);
         modBus.addListener(this::registerAttributes);
         modBus.addListener(this::addCreativeItems);
     }
@@ -38,6 +40,7 @@ public class RottweilerCompanions {
         if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             event.accept(ModItems.LINEAGE_SEAL);
             event.accept(ModItems.DOG_BISCUIT);
+            event.accept(ModItems.RAGE_BISCUIT);
         }
     }
 }

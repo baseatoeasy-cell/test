@@ -1,4 +1,4 @@
-# Rottweiler Companions — Forge 1.20.1 (v1.1.0)
+# Rottweiler Companions — Forge 1.20.1 (v1.2.0)
 
 Mod compagnon pour Minecraft Forge 1.20.1 : une niche et un Rottweiler noir et feu animé en 3D par GeckoLib. Il grandit, obéit aux ordres et progresse en niveaux.
 
@@ -31,19 +31,27 @@ Mod compagnon pour Minecraft Forge 1.20.1 : une niche et un Rottweiler noir et f
 - **Couché** : il s'allonge (nouvelle animation), récupère 1 PV toutes les 3 s, ne se bat pas.
 - **Garde** : il garde l'endroit où tu as donné l'ordre, chasse les monstres dans un rayon de 14 blocs, puis revient à son poste.
 
-**Onglet Stats** : niveau, barre d'XP, points à dépenser et 4 statistiques (10 rangs max chacune, 1 point par rang).
+**Onglet Stats** : niveau, barre d'XP, points à dépenser et 5 statistiques (15 rangs max chacune, 1 point par rang).
 - **Vitalité** : +3 PV max par rang
 - **Force** : +0,8 dégât de morsure par rang
-- **Robustesse** : +1,5 armure et +5 % de résistance au recul par rang
-- **Agilité** : +3 % de vitesse par rang
+- **Robustesse** : +1,5 armure et +4 % de résistance au recul par rang
+- **Agilité** : +2 % de vitesse par rang
+- **Récupération** : +20 % de soin quand il est couché, par rang (de 0,33 à 1,33 PV/s)
 
-Le chien gagne de l'XP en achevant des créatures (plus elles sont robustes, plus elles rapportent) et avec les biscuits. Chaque niveau donne 1 point, niveau max 40 (assez de points pour tout maxer).
+Le chien gagne de l'XP en achevant des créatures (plus elles sont robustes, plus elles rapportent) et avec les biscuits. Chaque niveau donne 1 point ; niveau max 75, assez pour tout maxer. XP pour passer un niveau : 20 + 5 × niveau actuel.
+
+Le menu est en français même si le jeu est en anglais. Pour qu'il suive la langue du jeu : `config/rottweilercompanions-client.toml`, mettre `forceFrenchMenu = false`.
 
 À gauche du menu : aperçu 3D du chien, ses PV, sa croissance et son nombre de créatures tuées.
 
 ## Collier clouté (le chien n'est plus perdu à sa mort)
 
 Quand ton Rottweiler meurt, tu récupères son **Collier clouté** (dans ton inventaire, sinon au sol). Il garde son nom, son âge, son niveau et ses stats. Clic droit sur une niche avec le collier : le chien revient avec la moitié de ses PV.
+
+## Biscuit de rage
+
+Recette : poudre de blaze en haut, crème de magma / Biscuit de dressage / crème de magma au milieu, lingot d'or en bas.
+Donné au chien : pendant 5 minutes, Force V, Résistance II, Résistance au feu et Régénération, avec les yeux rouges lumineux et des particules rouges. Le temps restant s'affiche dans le menu.
 
 ## Biscuit de dressage
 
@@ -58,9 +66,9 @@ Recette sans forme : 2 blé + 1 poudre d'os + 1 viande cuite (bœuf, porc, poule
 
 ## Sons
 
-Les sons ont été entièrement refaits : aboiements graves (4 variantes), « bouf » contenu, grognements (3), jappements de douleur, gémissements, halètement après une course, reniflements, gros soupir quand il est couché. Ils ont des sous-titres.
+Aboiements, « bouf » des ordres et gémissements : **vrais enregistrements** de chiens (ESC-50 / Freesound, licence CC BY-NC 3.0 : usage non commercial, crédits dans `CREDITS-SONS.txt`). Mastication quand il mange, grognements, jappements, halètement, reniflements et soupirs : sons créés pour le mod. Tous ont des sous-titres.
 
-Les fichiers sont dans `src/main/resources/assets/rottweilercompanions/sounds/`. Pour les remplacer par de vrais enregistrements, garde les mêmes noms de fichiers (`.ogg`, **mono**, 44,1 kHz) et recompile, sans toucher au code.
+Les fichiers sont dans `src/main/resources/assets/rottweilercompanions/sounds/` (`.ogg`, **mono**, 44,1 kHz) : on peut les remplacer en gardant les mêmes noms.
 
 ## Versions et dépendances
 
@@ -70,7 +78,7 @@ Les fichiers sont dans `src/main/resources/assets/rottweilercompanions/sounds/`.
 
 ## Compilation
 
-Windows : lance `build.bat`. Linux / macOS : `bash build.sh`. Le jar se trouve ensuite dans `build/libs/rottweilercompanions-1.1.0.jar`. Mets ce jar et GeckoLib dans le dossier `mods` du client et du serveur.
+Windows : lance `build.bat`. Linux / macOS : `bash build.sh`. Le jar se trouve ensuite dans `build/libs/rottweilercompanions-1.2.0.jar`. Mets ce jar et GeckoLib dans le dossier `mods` du client et du serveur.
 
 ## Compatibilité avec les mondes existants
 

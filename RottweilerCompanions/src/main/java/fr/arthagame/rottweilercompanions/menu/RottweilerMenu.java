@@ -24,16 +24,20 @@ public class RottweilerMenu extends AbstractContainerMenu {
     public static final int D_XP = 2;
     public static final int D_XP_NEXT = 3;
     public static final int D_POINTS = 4;
-    /** 4 index consécutifs : un rang par {@link fr.arthagame.rottweilercompanions.entity.DogStat}. */
+    /** 5 index consécutifs : un rang par {@link fr.arthagame.rottweilercompanions.entity.DogStat}. */
     public static final int D_RANK_0 = 5;
-    public static final int D_GROWTH = 9;
-    public static final int D_HEALTH = 10;
-    public static final int D_MAX_HEALTH = 11;
-    public static final int D_DAMAGE = 12;
-    public static final int D_ARMOR = 13;
-    public static final int D_SPEED = 14;
-    public static final int D_KILLS = 15;
-    public static final int DATA_COUNT = 16;
+    public static final int D_GROWTH = 10;
+    public static final int D_HEALTH = 11;
+    public static final int D_MAX_HEALTH = 12;
+    public static final int D_DAMAGE = 13;
+    public static final int D_ARMOR = 14;
+    public static final int D_SPEED = 15;
+    public static final int D_KILLS = 16;
+    /** Récupération couché, en PV par seconde x 100. */
+    public static final int D_REGEN = 17;
+    /** Secondes restantes du Biscuit de rage. */
+    public static final int D_RAGE_SECONDS = 18;
+    public static final int DATA_COUNT = 19;
 
     @Nullable
     private final RottweilerEntity dog;

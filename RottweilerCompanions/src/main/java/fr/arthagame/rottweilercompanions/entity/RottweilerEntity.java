@@ -21,6 +21,8 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
@@ -68,6 +70,8 @@ public class RottweilerEntity extends TamableAnimal implements GeoEntity {
     private static final EntityDataAccessor<Boolean> DATA_PETTING = SynchedEntityData.defineId(RottweilerEntity.class, EntityDataSerializers.BOOLEAN);
     /** Croissance en pourcentage (0 = nouveau-né, 100 = adulte). */
     private static final EntityDataAccessor<Integer> DATA_GROWTH = SynchedEntityData.defineId(RottweilerEntity.class, EntityDataSerializers.INT);
+    /** Sous l'effet du Biscuit de rage (yeux rouges). */
+    private static final EntityDataAccessor<Boolean> DATA_ENRAGED = SynchedEntityData.defineId(RottweilerEntity.class, EntityDataSerializers.BOOLEAN);
 
     /** Âge de départ d'un chiot (en ticks). */
     public static final int PUPPY_START_AGE = -120000;
@@ -84,11 +88,16 @@ public class RottweilerEntity extends TamableAnimal implements GeoEntity {
     private static final double BASE_ARMOR = 3.0D;
 
     // Progression (niveaux / points de compétence)
-    public static final int MAX_LEVEL = 40;
+    /** 5 stats x 15 rangs = 75 points : un chien niveau max peut tout maxer. */
+    public static final int MAX_LEVEL = 75;
     /** XP donnée par un biscuit de dressage. */
     public static final int BISCUIT_XP = 30;
     /** Rayon (en blocs) autour du poste de garde. */
     public static final int GUARD_RADIUS = 14;
+    /** Durée du Biscuit de rage : 5 minutes. */
+    public static final int RAGE_DURATION = 5 * 60 * 20;
+    /** Récupération de base quand il est couché : 1 PV toutes les 3 secondes. */
+    private static final float BASE_LYING_REGEN_PER_TICK = 1.0F / 60.0F;
 
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private int eatingTicks;
@@ -99,6 +108,8 @@ public class RottweilerEntity extends TamableAnimal implements GeoEntity {
     private int runningTicks;
     private int pantingTicks;
     private boolean collarDropped;
+    private float regenProgress;
+    private int rageTicks;
 
     private int dogLevel;
     private int dogXp;
@@ -225,6 +236,11 @@ public class RottweilerEntity extends TamableAnimal implements GeoEntity {
     }
 
     @Override
+    protected net.minecraft.world.entity.ai.navigation.PathNavigation createNavigation(Level level) {
+        return new RottweilerNavigation(this, level);
+    }
+
+    @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(1, new FloatGoal(this));
         this.goalSelector.addGoal(2, new DogStayGoal(this));
@@ -267,6 +283,7 @@ public class RottweilerEntity extends TamableAnimal implements GeoEntity {
         this.entityData.define(DATA_EATING, false);
         this.entityData.define(DATA_PETTING, false);
         this.entityData.define(DATA_GROWTH, 0);
+        this.entityData.define(DATA_ENRAGED, false);
     }
 
     // ------------------------------------------------------------------ modes
@@ -391,9 +408,37 @@ public class RottweilerEntity extends TamableAnimal implements GeoEntity {
 
     public double getStatBonus(DogStat stat) { return getStatRank(stat) * stat.perRank(); }
 
+    /** PV récupérés par tick quand il est couché. */
+    public float getLyingRegenPerTick() {
+        return BASE_LYING_REGEN_PER_TICK * (float) (1.0D + getStatBonus(DogStat.RECOVERY));
+    }
+
+    public boolean isEnraged() {
+        return this.entityData.get(DATA_ENRAGED);
+    }
+
+    public int getRageTicks() {
+        return rageTicks;
+    }
+
+    /** Biscuit de rage : 5 minutes de Force V, Résistance II, Résistance au feu et Régénération. */
+    public void applyRage() {
+        this.rageTicks = RAGE_DURATION;
+        this.entityData.set(DATA_ENRAGED, true);
+        this.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, RAGE_DURATION, 4));
+        this.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, RAGE_DURATION, 1));
+        this.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, RAGE_DURATION, 0));
+        this.addEffect(new MobEffectInstance(MobEffects.REGENERATION, RAGE_DURATION, 0));
+        this.playSound(ModSounds.GROWL.get(), 1.2F, this.getVoicePitch() * 0.95F);
+        if (this.level() instanceof ServerLevel server) {
+            server.sendParticles(ParticleTypes.ANGRY_VILLAGER, this.getX(), this.getY() + this.getBbHeight() + 0.2D, this.getZ(), 5, 0.4D, 0.2D, 0.4D, 0.0D);
+            server.sendParticles(ParticleTypes.CRIMSON_SPORE, this.getX(), this.getY() + this.getBbHeight() * 0.6D, this.getZ(), 25, 0.5D, 0.4D, 0.5D, 0.02D);
+        }
+    }
+
     /** XP nécessaire pour passer du niveau {@code level} au suivant. */
     public static int xpForNextLevel(int level) {
-        return 20 + 8 * level;
+        return 20 + 5 * level;
     }
 
     public void addDogXp(int amount) {
@@ -450,7 +495,8 @@ public class RottweilerEntity extends TamableAnimal implements GeoEntity {
         if (id >= 0 && id < DogMode.values().length) {
             DogMode mode = DogMode.byIndex(id);
             this.commandMode(mode);
-            this.playSound(ModSounds.WOOF.get(), 0.7F, this.getVoicePitch());
+            if (mode == DogMode.GUARD) this.playSound(ModSounds.BARK.get(), 1.0F, this.getVoicePitch());
+            else this.playSound(ModSounds.WOOF.get(), mode == DogMode.LIE ? 0.6F : 0.85F, this.getVoicePitch());
             return true;
         }
         DogStat stat = DogStat.byIndex(id - BUTTON_STAT_OFFSET);
@@ -463,14 +509,15 @@ public class RottweilerEntity extends TamableAnimal implements GeoEntity {
             @Override
             public int get(int index) {
                 RottweilerEntity dog = RottweilerEntity.this;
+                if (index >= RottweilerMenu.D_RANK_0 && index < RottweilerMenu.D_RANK_0 + DogStat.values().length) {
+                    return dog.statRanks[index - RottweilerMenu.D_RANK_0];
+                }
                 return switch (index) {
                     case RottweilerMenu.D_MODE -> dog.getMode().ordinal();
                     case RottweilerMenu.D_LEVEL -> dog.dogLevel;
                     case RottweilerMenu.D_XP -> dog.dogXp;
                     case RottweilerMenu.D_XP_NEXT -> dog.dogLevel >= MAX_LEVEL ? 0 : xpForNextLevel(dog.dogLevel);
                     case RottweilerMenu.D_POINTS -> dog.skillPoints;
-                    case RottweilerMenu.D_RANK_0, RottweilerMenu.D_RANK_0 + 1, RottweilerMenu.D_RANK_0 + 2, RottweilerMenu.D_RANK_0 + 3 ->
-                            dog.statRanks[index - RottweilerMenu.D_RANK_0];
                     case RottweilerMenu.D_GROWTH -> dog.getGrowthPercent();
                     case RottweilerMenu.D_HEALTH -> Math.round(dog.getHealth() * 10.0F);
                     case RottweilerMenu.D_MAX_HEALTH -> Math.round(dog.getMaxHealth() * 10.0F);
@@ -478,6 +525,8 @@ public class RottweilerEntity extends TamableAnimal implements GeoEntity {
                     case RottweilerMenu.D_ARMOR -> (int) Math.round(dog.getAttributeValue(Attributes.ARMOR) * 10.0D);
                     case RottweilerMenu.D_SPEED -> (int) Math.round(dog.getAttributeValue(Attributes.MOVEMENT_SPEED) * 1000.0D);
                     case RottweilerMenu.D_KILLS -> dog.kills;
+                    case RottweilerMenu.D_REGEN -> Math.round(dog.getLyingRegenPerTick() * 20.0F * 100.0F);
+                    case RottweilerMenu.D_RAGE_SECONDS -> (dog.rageTicks + 19) / 20;
                     default -> 0;
                 };
             }
@@ -521,10 +570,26 @@ public class RottweilerEntity extends TamableAnimal implements GeoEntity {
             }
             if (this.getGrowthStage() == GrowthStage.PUPPY && this.getTarget() != null) this.setTarget(null);
 
-            // couché : il récupère doucement (1 PV toutes les 3 secondes)
-            if (this.getMode() == DogMode.LIE && this.tickCount % 60 == 0 && this.getHealth() < this.getMaxHealth()) {
-                this.heal(1.0F);
+            // couché : il récupère (1 PV / 3 s de base, + 20 % par rang de Récupération)
+            if (this.getMode() == DogMode.LIE && this.getHealth() < this.getMaxHealth()) {
+                this.regenProgress += getLyingRegenPerTick();
+                if (this.regenProgress >= 1.0F) {
+                    this.regenProgress -= 1.0F;
+                    this.heal(1.0F);
+                }
+            } else {
+                this.regenProgress = 0.0F;
             }
+
+            // Biscuit de rage
+            if (this.rageTicks > 0) {
+                this.rageTicks--;
+                if (this.tickCount % 12 == 0 && this.level() instanceof ServerLevel server) {
+                    server.sendParticles(ParticleTypes.CRIMSON_SPORE, this.getX(), this.getY() + this.getBbHeight() * 0.7D, this.getZ(), 2, 0.3D, 0.3D, 0.3D, 0.0D);
+                }
+            }
+            boolean enraged = this.rageTicks > 0;
+            if (enraged != this.entityData.get(DATA_ENRAGED)) this.entityData.set(DATA_ENRAGED, enraged);
 
             // essoufflement après une course -> halètement
             if (this.getDeltaMovement().horizontalDistanceSqr() > 0.03D) {
@@ -609,6 +674,16 @@ public class RottweilerEntity extends TamableAnimal implements GeoEntity {
             return InteractionResult.sidedSuccess(client);
         }
 
+        if (stack.is(ModItems.RAGE_BISCUIT.get())) {
+            if (!client) {
+                startEating();
+                this.applyRage();
+                if (!player.getAbilities().instabuild) stack.shrink(1);
+                player.displayClientMessage(Component.translatable("message.rottweilercompanions.rage", this.getDisplayName()), true);
+            }
+            return InteractionResult.sidedSuccess(client);
+        }
+
         if (stack.is(ModItems.DOG_BISCUIT.get())) {
             if (!client) {
                 this.heal(2.0F);
@@ -637,7 +712,7 @@ public class RottweilerEntity extends TamableAnimal implements GeoEntity {
     private void startEating() {
         this.entityData.set(DATA_EATING, true);
         this.eatingTicks = 24;
-        this.playSound(SoundEvents.GENERIC_EAT, 0.9F, 0.85F + this.random.nextFloat() * 0.2F);
+        this.playSound(ModSounds.EAT.get(), 0.9F, this.getVoicePitch());
     }
 
     private void pet() {
@@ -701,6 +776,7 @@ public class RottweilerEntity extends TamableAnimal implements GeoEntity {
         CompoundTag progress = new CompoundTag();
         this.writeProgress(progress);
         tag.put("RottweilerProgress", progress);
+        tag.putInt("RageTicks", this.rageTicks);
         if (this.guardPos != null) {
             tag.putInt("GuardX", this.guardPos.getX());
             tag.putInt("GuardY", this.guardPos.getY());
@@ -712,6 +788,7 @@ public class RottweilerEntity extends TamableAnimal implements GeoEntity {
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         if (tag.contains("RottweilerProgress")) this.readProgress(tag.getCompound("RottweilerProgress"));
+        this.rageTicks = tag.getInt("RageTicks");
         if (tag.contains("GuardX")) this.guardPos = new BlockPos(tag.getInt("GuardX"), tag.getInt("GuardY"), tag.getInt("GuardZ"));
         this.synchronizeGrowthStage();
         this.setMode(DogMode.byIndex(tag.getInt("RottweilerMode")));

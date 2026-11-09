@@ -8,5 +8,6 @@ public class RottweilerRenderer extends GeoEntityRenderer<RottweilerEntity> {
     public RottweilerRenderer(EntityRendererProvider.Context context) {
         super(context, new RottweilerModel());
         this.shadowRadius = 0.55F;
+        this.addRenderLayer(new RedEyesLayer(this));
     }
 }

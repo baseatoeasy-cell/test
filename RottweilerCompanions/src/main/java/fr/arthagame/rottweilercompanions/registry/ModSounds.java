@@ -27,6 +27,9 @@ public final class ModSounds {
     /** Gros soupir (couché, caresse). */
     public static final RegistryObject<SoundEvent> HUFF = register("entity.rottweiler.huff");
 
+    /** Mastication / croquettes croquées. */
+    public static final RegistryObject<SoundEvent> EAT = register("entity.rottweiler.eat");
+
     private static RegistryObject<SoundEvent> register(String name) {
         return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(new ResourceLocation(RottweilerCompanions.MOD_ID, name)));
     }

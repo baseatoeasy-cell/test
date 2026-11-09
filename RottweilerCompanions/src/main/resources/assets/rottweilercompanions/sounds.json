@@ -21,6 +21,11 @@
         "name": "rottweilercompanions:bark4",
         "volume": 1.0,
         "attenuation_distance": 28
+      },
+      {
+        "name": "rottweilercompanions:bark5",
+        "volume": 1.0,
+        "attenuation_distance": 28
       }
     ]
   },
@@ -64,12 +69,12 @@
     "sounds": [
       {
         "name": "rottweilercompanions:whine1",
-        "volume": 0.8,
+        "volume": 0.75,
         "attenuation_distance": 12
       },
       {
         "name": "rottweilercompanions:whine2",
-        "volume": 0.8,
+        "volume": 0.75,
         "attenuation_distance": 12
       }
     ]
@@ -79,13 +84,18 @@
     "sounds": [
       {
         "name": "rottweilercompanions:woof1",
-        "volume": 0.8,
-        "attenuation_distance": 16
+        "volume": 0.55,
+        "attenuation_distance": 14
       },
       {
         "name": "rottweilercompanions:woof2",
-        "volume": 0.8,
-        "attenuation_distance": 16
+        "volume": 0.55,
+        "attenuation_distance": 14
+      },
+      {
+        "name": "rottweilercompanions:woof3",
+        "volume": 0.55,
+        "attenuation_distance": 14
       }
     ]
   },
@@ -130,6 +140,21 @@
       {
         "name": "rottweilercompanions:huff2",
         "volume": 0.55,
+        "attenuation_distance": 10
+      }
+    ]
+  },
+  "entity.rottweiler.eat": {
+    "subtitle": "subtitles.rottweilercompanions.eat",
+    "sounds": [
+      {
+        "name": "rottweilercompanions:eat1",
+        "volume": 0.8,
+        "attenuation_distance": 10
+      },
+      {
+        "name": "rottweilercompanions:eat2",
+        "volume": 0.8,
         "attenuation_distance": 10
       }
     ]

@@ -1,0 +1,20 @@
+Rottweiler Companions - credits des sons
+========================================
+
+Enregistrements reels (aboiements, "bouf", gemissements) :
+issus du jeu de donnees ESC-50 (Karol J. Piczak, 2015, https://github.com/karolpiczak/ESC-50),
+lui-meme compose d'extraits de Freesound.org.
+Licence : Creative Commons Attribution-NonCommercial 3.0 (CC BY-NC 3.0)
+=> usage NON COMMERCIAL uniquement, avec attribution.
+
+Sons Freesound utilises (extraits, coupes, normalises, parfois legerement baisses en hauteur) :
+  - https://freesound.org/s/114280/  -> bark1, bark2, bark5, woof3
+  - https://freesound.org/s/207124/  -> bark3, woof1
+  - https://freesound.org/s/191687/  -> bark4
+  - https://freesound.org/s/182395/  -> woof2
+  - https://freesound.org/s/231762/  -> whine1, whine2
+
+K. J. Piczak. ESC: Dataset for Environmental Sound Classification.
+Proceedings of the 23rd Annual ACM Conference on Multimedia, Brisbane, Australia, 2015.
+
+Sons de synthese (crees pour ce mod, libres) : growl, yelp, pant, sniff, huff, eat.

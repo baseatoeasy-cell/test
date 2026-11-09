@@ -7,7 +7,7 @@ plugins {
 
 group = mod_group
 version = mod_version
-base { archivesName = "rottweilercompanions-${mod_version}" }
+base { archivesName = "rottweilercompanions" }
 
 java {
     toolchain.languageVersion = JavaLanguageVersion.of(17)

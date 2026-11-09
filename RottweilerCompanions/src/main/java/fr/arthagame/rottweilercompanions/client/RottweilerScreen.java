@@ -39,13 +39,14 @@ public class RottweilerScreen extends AbstractContainerScreen<RottweilerMenu> {
     private static final int C_HEALTH = 0xFFC0392B;
     private static final int C_XP = 0xFF86C34A;
     private static final int C_GROWTH = 0xFFD08A45;
+    private static final int C_RAGE = 0xFFFF4A3A;
 
     /** Ordre d'affichage des boutons : Suis, Assis, Couché, Garde. */
     private static final DogMode[] MODE_LAYOUT = {DogMode.FOLLOW, DogMode.SIT, DogMode.LIE, DogMode.GUARD};
     private static final int RIGHT_X = 98;
     private static final int RIGHT_W = 142;
-    private static final int STATS_ROW_Y = 74;
-    private static final int STATS_ROW_H = 24;
+    private static final int STATS_ROW_Y = 72;
+    private static final int STATS_ROW_H = 23;
 
     private int tab = lastTab;
     private Button ordersTab;
@@ -56,7 +57,7 @@ public class RottweilerScreen extends AbstractContainerScreen<RottweilerMenu> {
     public RottweilerScreen(RottweilerMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
         this.imageWidth = 248;
-        this.imageHeight = 176;
+        this.imageHeight = 196;
     }
 
     @Override
@@ -67,18 +68,18 @@ public class RottweilerScreen extends AbstractContainerScreen<RottweilerMenu> {
         int x = this.leftPos + RIGHT_X;
         int y = this.topPos;
 
-        ordersTab = this.addRenderableWidget(Button.builder(Component.translatable("gui.rottweilercompanions.tab.orders"), b -> setTab(TAB_ORDERS))
+        ordersTab = this.addRenderableWidget(Button.builder(FrenchText.tr("gui.rottweilercompanions.tab.orders"), b -> setTab(TAB_ORDERS))
                 .bounds(x, y + 18, 69, 16).build());
-        statsTab = this.addRenderableWidget(Button.builder(Component.translatable("gui.rottweilercompanions.tab.stats"), b -> setTab(TAB_STATS))
+        statsTab = this.addRenderableWidget(Button.builder(FrenchText.tr("gui.rottweilercompanions.tab.stats"), b -> setTab(TAB_STATS))
                 .bounds(x + 73, y + 18, 69, 16).build());
 
         for (int i = 0; i < MODE_LAYOUT.length; i++) {
             DogMode mode = MODE_LAYOUT[i];
             int bx = x + (i % 2) * 73;
             int by = y + 40 + (i / 2) * 24;
-            Button button = Button.builder(Component.translatable(mode.translationKey()), b -> sendButton(mode.ordinal()))
+            Button button = Button.builder(FrenchText.tr(mode.translationKey()), b -> sendButton(mode.ordinal()))
                     .bounds(bx, by, 69, 20)
-                    .tooltip(Tooltip.create(Component.translatable(mode.descriptionKey())))
+                    .tooltip(Tooltip.create(FrenchText.tr(mode.descriptionKey())))
                     .build();
             modeButtons.add(this.addRenderableWidget(button));
         }
@@ -87,7 +88,7 @@ public class RottweilerScreen extends AbstractContainerScreen<RottweilerMenu> {
             int by = y + STATS_ROW_Y + stat.ordinal() * STATS_ROW_H;
             Button button = Button.builder(Component.literal("+"), b -> sendButton(RottweilerEntity.BUTTON_STAT_OFFSET + stat.ordinal()))
                     .bounds(x + RIGHT_W - 20, by, 20, 20)
-                    .tooltip(Tooltip.create(Component.translatable(stat.descriptionKey())))
+                    .tooltip(Tooltip.create(FrenchText.tr(stat.descriptionKey())))
                     .build();
             statButtons.add(this.addRenderableWidget(button));
         }
@@ -153,7 +154,7 @@ public class RottweilerScreen extends AbstractContainerScreen<RottweilerMenu> {
 
         // titre + niveau
         g.drawString(this.font, this.title, l + 8, t + 7, C_TEXT, false);
-        Component lvl = Component.translatable("gui.rottweilercompanions.level_short", this.menu.get(RottweilerMenu.D_LEVEL));
+        Component lvl = FrenchText.tr("gui.rottweilercompanions.level_short", this.menu.get(RottweilerMenu.D_LEVEL));
         g.drawString(this.font, lvl, l + w - 8 - this.font.width(lvl), t + 7, C_ACCENT, false);
 
         renderPreview(g, l, t, mouseX, mouseY);
@@ -177,17 +178,22 @@ public class RottweilerScreen extends AbstractContainerScreen<RottweilerMenu> {
     private void renderLeftInfo(GuiGraphics g, int l, int t) {
         float health = this.menu.get(RottweilerMenu.D_HEALTH) / 10.0F;
         float maxHealth = Math.max(1.0F, this.menu.get(RottweilerMenu.D_MAX_HEALTH) / 10.0F);
-        g.drawString(this.font, Component.translatable("gui.rottweilercompanions.health", fmt0(health), fmt0(maxHealth)), l + 8, t + 117, C_TEXT, false);
+        g.drawString(this.font, FrenchText.tr("gui.rottweilercompanions.health", fmt0(health), fmt0(maxHealth)), l + 8, t + 117, C_TEXT, false);
         bar(g, l + 8, t + 127, 82, health / maxHealth, C_HEALTH);
 
         int growth = this.menu.get(RottweilerMenu.D_GROWTH);
         Component growthText = growth >= 100
-                ? Component.translatable("gui.rottweilercompanions.growth.adult")
-                : Component.translatable(growth >= 34 ? "gui.rottweilercompanions.growth.young" : "gui.rottweilercompanions.growth.puppy", growth);
+                ? FrenchText.tr("gui.rottweilercompanions.growth.adult")
+                : FrenchText.tr(growth >= 34 ? "gui.rottweilercompanions.growth.young" : "gui.rottweilercompanions.growth.puppy", growth);
         g.drawString(this.font, growthText, l + 8, t + 136, C_TEXT, false);
         bar(g, l + 8, t + 146, 82, growth / 100.0F, C_GROWTH);
 
-        g.drawString(this.font, Component.translatable("gui.rottweilercompanions.kills", this.menu.get(RottweilerMenu.D_KILLS)), l + 8, t + 157, C_MUTED, false);
+        g.drawString(this.font, FrenchText.tr("gui.rottweilercompanions.kills", this.menu.get(RottweilerMenu.D_KILLS)), l + 8, t + 157, C_MUTED, false);
+        int rage = this.menu.get(RottweilerMenu.D_RAGE_SECONDS);
+        if (rage > 0) {
+            String time = String.format(Locale.ROOT, "%d:%02d", rage / 60, rage % 60);
+            g.drawString(this.font, FrenchText.tr("gui.rottweilercompanions.rage", time), l + 8, t + 170, C_RAGE, false);
+        }
     }
 
     private void renderOrders(GuiGraphics g, int l, int t) {
@@ -200,9 +206,9 @@ public class RottweilerScreen extends AbstractContainerScreen<RottweilerMenu> {
         }
         int x = l + RIGHT_X;
         int y = t + 94;
-        g.fill(x, y, x + RIGHT_W, t + 166, C_INSET);
-        g.drawString(this.font, Component.translatable("gui.rottweilercompanions.current_mode", Component.translatable(current.translationKey())), x + 5, y + 5, C_ACCENT, false);
-        g.drawWordWrap(this.font, Component.translatable(current.descriptionKey()), x + 5, y + 18, RIGHT_W - 10, C_TEXT);
+        g.fill(x, y, x + RIGHT_W, t + 186, C_INSET);
+        g.drawString(this.font, FrenchText.tr("gui.rottweilercompanions.current_mode", FrenchText.tr(current.translationKey())), x + 5, y + 5, C_ACCENT, false);
+        g.drawWordWrap(this.font, FrenchText.tr(current.descriptionKey()), x + 5, y + 18, RIGHT_W - 10, C_TEXT);
     }
 
     private void renderStats(GuiGraphics g, int l, int t) {
@@ -212,34 +218,35 @@ public class RottweilerScreen extends AbstractContainerScreen<RottweilerMenu> {
         int next = this.menu.get(RottweilerMenu.D_XP_NEXT);
         int points = this.menu.get(RottweilerMenu.D_POINTS);
 
-        g.drawString(this.font, Component.translatable("gui.rottweilercompanions.level", level), x, t + 40, C_TEXT, false);
+        g.drawString(this.font, FrenchText.tr("gui.rottweilercompanions.level", level), x, t + 40, C_TEXT, false);
         Component xpText = next > 0
-                ? Component.translatable("gui.rottweilercompanions.xp", xp, next)
-                : Component.translatable("gui.rottweilercompanions.xp_max");
+                ? FrenchText.tr("gui.rottweilercompanions.xp", xp, next)
+                : FrenchText.tr("gui.rottweilercompanions.xp_max");
         g.drawString(this.font, xpText, x + RIGHT_W - this.font.width(xpText), t + 40, C_MUTED, false);
         bar(g, x, t + 51, RIGHT_W, next > 0 ? xp / (float) next : 1.0F, C_XP);
-        g.drawString(this.font, Component.translatable("gui.rottweilercompanions.points", points), x, t + 60, points > 0 ? C_ACCENT : C_MUTED, false);
+        g.drawString(this.font, FrenchText.tr("gui.rottweilercompanions.points", points), x, t + 60, points > 0 ? C_ACCENT : C_MUTED, false);
 
         for (DogStat stat : DogStat.values()) {
             int y = t + STATS_ROW_Y + stat.ordinal() * STATS_ROW_H;
             int r = rank(stat);
-            g.drawString(this.font, Component.translatable(stat.translationKey()), x, y + 1, C_TEXT, false);
+            g.drawString(this.font, FrenchText.tr(stat.translationKey()), x, y + 1, C_TEXT, false);
             Component value = statValue(stat);
             g.drawString(this.font, value, x + RIGHT_W - 24 - this.font.width(value), y + 1, C_ACCENT, false);
             for (int i = 0; i < DogStat.MAX_RANK; i++) {
-                int px = x + i * 9;
-                g.fill(px, y + 12, px + 8, y + 17, i < r ? C_ACCENT : C_TRACK);
+                int px = x + i * 7;
+                g.fill(px, y + 12, px + 6, y + 17, i < r ? C_ACCENT : C_TRACK);
             }
         }
     }
 
     private Component statValue(DogStat stat) {
         return switch (stat) {
-            case VITALITY -> Component.translatable("stat.rottweilercompanions.vitality.value", fmt0(this.menu.get(RottweilerMenu.D_MAX_HEALTH) / 10.0F));
-            case STRENGTH -> Component.translatable("stat.rottweilercompanions.strength.value", fmt1(this.menu.get(RottweilerMenu.D_DAMAGE) / 10.0F));
-            case TOUGHNESS -> Component.translatable("stat.rottweilercompanions.toughness.value", fmt1(this.menu.get(RottweilerMenu.D_ARMOR) / 10.0F));
-            case AGILITY -> Component.translatable("stat.rottweilercompanions.agility.value",
+            case VITALITY -> FrenchText.tr("stat.rottweilercompanions.vitality.value", fmt0(this.menu.get(RottweilerMenu.D_MAX_HEALTH) / 10.0F));
+            case STRENGTH -> FrenchText.tr("stat.rottweilercompanions.strength.value", fmt1(this.menu.get(RottweilerMenu.D_DAMAGE) / 10.0F));
+            case TOUGHNESS -> FrenchText.tr("stat.rottweilercompanions.toughness.value", fmt1(this.menu.get(RottweilerMenu.D_ARMOR) / 10.0F));
+            case AGILITY -> FrenchText.tr("stat.rottweilercompanions.agility.value",
                     Math.round(this.menu.get(RottweilerMenu.D_SPEED) / (RottweilerEntity.SPEED_ADULT * 10.0D)));
+            case RECOVERY -> FrenchText.tr("stat.rottweilercompanions.recovery.value", fmt2(this.menu.get(RottweilerMenu.D_REGEN) / 100.0F));
         };
     }
 
@@ -253,6 +260,10 @@ public class RottweilerScreen extends AbstractContainerScreen<RottweilerMenu> {
 
     private static String fmt0(float value) {
         return String.format(Locale.ROOT, "%.0f", value);
+    }
+
+    private static String fmt2(float value) {
+        return String.format(Locale.ROOT, "%.2f", value);
     }
 
     private static String fmt1(float value) {
