@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SIS",
+    "SNS",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "behemothmoon:behemoth_shard"
+    },
+    "I": {
+      "item": "behemothmoon:behemoth_ingot"
+    },
+    "N": {
+      "item": "minecraft:netherite_sword"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:behemoth_sword",
+    "count": 1
+  }
+}

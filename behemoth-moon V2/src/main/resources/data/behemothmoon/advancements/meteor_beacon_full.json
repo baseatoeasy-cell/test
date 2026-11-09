@@ -1,0 +1,34 @@
+{
+  "parent": "behemothmoon:meteor_beacon",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:behemoth_block"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.meteor_beacon_full.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.meteor_beacon_full.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "beacon": {
+      "trigger": "behemothmoon:event",
+      "conditions": {
+        "event": "meteor_beacon_full"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "beacon"
+    ]
+  ],
+  "rewards": {
+    "experience": 300
+  }
+}

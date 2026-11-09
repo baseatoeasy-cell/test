@@ -1,0 +1,37 @@
+{
+  "parent": "behemothmoon:root",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:lunar_almanac"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.lunar_almanac.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.lunar_almanac.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "almanac": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:lunar_almanac"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "almanac"
+    ]
+  ]
+}

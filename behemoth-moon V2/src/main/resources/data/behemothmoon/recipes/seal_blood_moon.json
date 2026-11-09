@@ -1,0 +1,36 @@
+{
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "twilightforest:carminite"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CTC",
+    "OBO",
+    "CFC"
+  ],
+  "key": {
+    "C": {
+      "item": "twilightforest:carminite"
+    },
+    "T": {
+      "item": "minecraft:ghast_tear"
+    },
+    "O": {
+      "item": "minecraft:bone_block"
+    },
+    "F": {
+      "item": "minecraft:fermented_spider_eye"
+    },
+    "B": {
+      "item": "behemothmoon:blank_lunar_seal"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:seal_blood_moon",
+    "count": 1
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "QGQ",
+    "GBG",
+    "QGQ"
+  ],
+  "key": {
+    "Q": {
+      "item": "minecraft:quartz"
+    },
+    "G": {
+      "item": "minecraft:glowstone_dust"
+    },
+    "B": {
+      "item": "behemothmoon:blank_lunar_seal"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:seal_super_moon",
+    "count": 1
+  }
+}

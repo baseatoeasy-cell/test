@@ -1,0 +1,40 @@
+{
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "apotheosis:epic_material"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "enigmaticlegacy:astral_dust"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MAM",
+    "EHE",
+    "MNM"
+  ],
+  "key": {
+    "M": {
+      "item": "apotheosis:epic_material"
+    },
+    "A": {
+      "item": "enigmaticlegacy:astral_dust"
+    },
+    "E": {
+      "item": "minecraft:echo_shard"
+    },
+    "N": {
+      "item": "minecraft:nether_star"
+    },
+    "H": {
+      "item": "behemothmoon:seal_super_blood_moon"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:seal_behemoth_moon",
+    "count": 1
+  }
+}

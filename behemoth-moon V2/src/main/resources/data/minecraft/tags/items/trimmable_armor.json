@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "behemothmoon:behemoth_helmet",
+    "behemothmoon:behemoth_chestplate",
+    "behemothmoon:behemoth_leggings",
+    "behemothmoon:behemoth_boots"
+  ]
+}

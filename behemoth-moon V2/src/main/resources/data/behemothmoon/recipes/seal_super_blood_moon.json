@@ -1,0 +1,36 @@
+{
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "iceandfire:fire_dragon_blood"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WKW",
+    "NHN",
+    "WXW"
+  ],
+  "key": {
+    "W": {
+      "item": "minecraft:crying_obsidian"
+    },
+    "K": {
+      "item": "minecraft:wither_skeleton_skull"
+    },
+    "N": {
+      "item": "minecraft:netherite_scrap"
+    },
+    "X": {
+      "item": "iceandfire:fire_dragon_blood"
+    },
+    "H": {
+      "item": "behemothmoon:seal_blood_moon"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:seal_super_blood_moon",
+    "count": 1
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "parent": "behemothmoon:behemoth_ingot",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:behemoth_chestplate"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.full_behemoth_armor.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.full_behemoth_armor.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "armor": {
+      "trigger": "behemothmoon:event",
+      "conditions": {
+        "event": "full_behemoth_armor"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "armor"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

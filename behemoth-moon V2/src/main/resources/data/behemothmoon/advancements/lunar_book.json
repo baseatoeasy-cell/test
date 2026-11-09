@@ -1,0 +1,81 @@
+{
+  "parent": "behemothmoon:behemoth_shard",
+  "display": {
+    "icon": {
+      "item": "minecraft:enchanted_book"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.lunar_book.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.lunar_book.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "colossus_slayer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:enchanted_book"
+            ],
+            "stored_enchantments": [
+              {
+                "enchantment": "behemothmoon:colossus_slayer"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "starfall": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:enchanted_book"
+            ],
+            "stored_enchantments": [
+              {
+                "enchantment": "behemothmoon:starfall"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "lunar_aegis": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:enchanted_book"
+            ],
+            "stored_enchantments": [
+              {
+                "enchantment": "behemothmoon:lunar_aegis"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "colossus_slayer",
+      "starfall",
+      "lunar_aegis"
+    ]
+  ],
+  "rewards": {
+    "experience": 20
+  }
+}

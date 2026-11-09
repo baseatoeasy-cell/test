@@ -1,0 +1,34 @@
+{
+  "parent": "behemothmoon:behemoth_hunter",
+  "display": {
+    "icon": {
+      "item": "minecraft:dragon_head"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.behemoth_bane.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.behemoth_bane.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "kills": {
+      "trigger": "behemothmoon:event",
+      "conditions": {
+        "event": "behemoth_kill_100"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "kills"
+    ]
+  ],
+  "rewards": {
+    "experience": 300
+  }
+}

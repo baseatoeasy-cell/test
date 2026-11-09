@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "behemothmoon:behemoth_shard"
+    },
+    {
+      "item": "behemothmoon:behemoth_shard"
+    },
+    {
+      "item": "behemothmoon:behemoth_shard"
+    },
+    {
+      "item": "behemothmoon:behemoth_shard"
+    },
+    {
+      "item": "minecraft:netherite_ingot"
+    }
+  ],
+  "result": {
+    "item": "behemothmoon:behemoth_ingot",
+    "count": 1
+  }
+}

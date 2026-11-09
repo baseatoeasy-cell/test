@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SXS",
+    "SBS",
+    "SXS"
+  ],
+  "key": {
+    "S": {
+      "item": "behemothmoon:behemoth_shard"
+    },
+    "X": {
+      "item": "minecraft:netherite_scrap"
+    },
+    "B": {
+      "item": "minecraft:book"
+    }
+  },
+  "result": {
+    "item": "minecraft:enchanted_book",
+    "count": 1,
+    "nbt": "{StoredEnchantments:[{id:\"behemothmoon:colossus_slayer\",lvl:1s}]}"
+  }
+}
