@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "rottweilercompanions:block/rottweiler_kennel"
+    },
+    "facing=east": {
+      "model": "rottweilercompanions:block/rottweiler_kennel",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "rottweilercompanions:block/rottweiler_kennel",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "rottweilercompanions:block/rottweiler_kennel",
+      "y": 270
+    }
+  }
+}

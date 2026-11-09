@@ -1,0 +1,137 @@
+{
+  "entity.rottweiler.bark": {
+    "subtitle": "subtitles.rottweilercompanions.bark",
+    "sounds": [
+      {
+        "name": "rottweilercompanions:bark1",
+        "volume": 1.0,
+        "attenuation_distance": 28
+      },
+      {
+        "name": "rottweilercompanions:bark2",
+        "volume": 1.0,
+        "attenuation_distance": 28
+      },
+      {
+        "name": "rottweilercompanions:bark3",
+        "volume": 1.0,
+        "attenuation_distance": 28
+      },
+      {
+        "name": "rottweilercompanions:bark4",
+        "volume": 1.0,
+        "attenuation_distance": 28
+      }
+    ]
+  },
+  "entity.rottweiler.growl": {
+    "subtitle": "subtitles.rottweilercompanions.growl",
+    "sounds": [
+      {
+        "name": "rottweilercompanions:growl1",
+        "volume": 0.9,
+        "attenuation_distance": 16
+      },
+      {
+        "name": "rottweilercompanions:growl2",
+        "volume": 0.9,
+        "attenuation_distance": 16
+      },
+      {
+        "name": "rottweilercompanions:growl3",
+        "volume": 0.9,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "entity.rottweiler.yelp": {
+    "subtitle": "subtitles.rottweilercompanions.yelp",
+    "sounds": [
+      {
+        "name": "rottweilercompanions:yelp1",
+        "volume": 0.9,
+        "attenuation_distance": 16
+      },
+      {
+        "name": "rottweilercompanions:yelp2",
+        "volume": 0.9,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "entity.rottweiler.whine": {
+    "subtitle": "subtitles.rottweilercompanions.whine",
+    "sounds": [
+      {
+        "name": "rottweilercompanions:whine1",
+        "volume": 0.8,
+        "attenuation_distance": 12
+      },
+      {
+        "name": "rottweilercompanions:whine2",
+        "volume": 0.8,
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "entity.rottweiler.woof": {
+    "subtitle": "subtitles.rottweilercompanions.woof",
+    "sounds": [
+      {
+        "name": "rottweilercompanions:woof1",
+        "volume": 0.8,
+        "attenuation_distance": 16
+      },
+      {
+        "name": "rottweilercompanions:woof2",
+        "volume": 0.8,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "entity.rottweiler.pant": {
+    "subtitle": "subtitles.rottweilercompanions.pant",
+    "sounds": [
+      {
+        "name": "rottweilercompanions:pant1",
+        "volume": 0.45,
+        "attenuation_distance": 8
+      },
+      {
+        "name": "rottweilercompanions:pant2",
+        "volume": 0.45,
+        "attenuation_distance": 8
+      }
+    ]
+  },
+  "entity.rottweiler.sniff": {
+    "subtitle": "subtitles.rottweilercompanions.sniff",
+    "sounds": [
+      {
+        "name": "rottweilercompanions:sniff1",
+        "volume": 0.45,
+        "attenuation_distance": 8
+      },
+      {
+        "name": "rottweilercompanions:sniff2",
+        "volume": 0.45,
+        "attenuation_distance": 8
+      }
+    ]
+  },
+  "entity.rottweiler.huff": {
+    "subtitle": "subtitles.rottweilercompanions.huff",
+    "sounds": [
+      {
+        "name": "rottweilercompanions:huff1",
+        "volume": 0.55,
+        "attenuation_distance": 10
+      },
+      {
+        "name": "rottweilercompanions:huff2",
+        "volume": 0.55,
+        "attenuation_distance": 10
+      }
+    ]
+  }
+}
