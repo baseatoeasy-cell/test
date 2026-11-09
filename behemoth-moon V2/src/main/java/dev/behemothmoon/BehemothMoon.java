@@ -1,0 +1,62 @@
+package dev.behemothmoon;
+
+import com.mojang.logging.LogUtils;
+import dev.behemothmoon.config.BMConfig;
+import dev.behemothmoon.datagen.GeneratedPack;
+import dev.behemothmoon.network.BMNetwork;
+import dev.behemothmoon.registry.ModEffects;
+import dev.behemothmoon.registry.ModItems;
+import dev.behemothmoon.registry.ModLootModifiers;
+import dev.behemothmoon.registry.ModSounds;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.ModLoadingContext;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.config.ModConfig;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import org.slf4j.Logger;
+
+/**
+ * Behemoth Moon: an add-on for Enhanced Celestials.
+ * <p>
+ * Adds one extra lunar event (the violet-scarlet "Behemoth Moon") next to EC's own moons, and a
+ * "Happy Day" reward the morning after. Everything is driven by config/behemothmoon-common.toml.
+ */
+@Mod(BehemothMoon.MOD_ID)
+public final class BehemothMoon {
+
+    public static final String MOD_ID = "behemothmoon";
+    public static final Logger LOGGER = LogUtils.getLogger();
+
+    /** Id of our lunar event inside Enhanced Celestials (usable with /ec setLunarEvent). */
+    public static final ResourceLocation LUNAR_EVENT_ID = id("behemoth_moon");
+
+    public BehemothMoon() {
+        IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
+
+        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, BMConfig.SPEC, MOD_ID + "-common.toml");
+
+        ModSounds.SOUNDS.register(modBus);
+        ModEffects.EFFECTS.register(modBus);
+        ModLootModifiers.SERIALIZERS.register(modBus);
+        ModItems.ITEMS.register(modBus);
+        modBus.addListener(ModItems::onBuildCreativeTabs);
+        modBus.addListener(BehemothMoon::commonSetup);
+
+        // Injects the generated Enhanced Celestials lunar event (built from the config) as a built-in data pack.
+        modBus.addListener(GeneratedPack::onAddPackFinders);
+
+        // Forge-bus handlers (ticks, spawns, commands...) are registered through @Mod.EventBusSubscriber.
+        MinecraftForge.EVENT_BUS.addListener(dev.behemothmoon.command.BMCommand::onRegisterCommands);
+    }
+
+    private static void commonSetup(FMLCommonSetupEvent event) {
+        event.enqueueWork(BMNetwork::register);
+    }
+
+    public static ResourceLocation id(String path) {
+        return new ResourceLocation(MOD_ID, path);
+    }
+}

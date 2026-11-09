@@ -1,0 +1,74 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:item_exists",
+          "item": "create:brass_sheet"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "pattern": [
+          "PPP",
+          "GSG",
+          "PAP"
+        ],
+        "key": {
+          "G": {
+            "item": "minecraft:glass"
+          },
+          "S": {
+            "tag": "minecraft:sand"
+          },
+          "A": {
+            "item": "minecraft:amethyst_shard"
+          },
+          "P": {
+            "item": "create:brass_sheet"
+          }
+        },
+        "result": {
+          "item": "behemothmoon:lunar_hourglass",
+          "count": 1
+        }
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "forge:true"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "pattern": [
+          "PPP",
+          "GSG",
+          "PAP"
+        ],
+        "key": {
+          "G": {
+            "item": "minecraft:glass"
+          },
+          "S": {
+            "tag": "minecraft:sand"
+          },
+          "A": {
+            "item": "minecraft:amethyst_shard"
+          },
+          "P": {
+            "item": "minecraft:gold_ingot"
+          }
+        },
+        "result": {
+          "item": "behemothmoon:lunar_hourglass",
+          "count": 1
+        }
+      }
+    }
+  ]
+}

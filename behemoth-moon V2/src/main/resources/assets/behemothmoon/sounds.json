@@ -1,0 +1,27 @@
+{
+  "behemoth_rise": {
+    "subtitle": "subtitles.behemothmoon.behemoth_rise",
+    "sounds": [
+      {
+        "name": "behemothmoon:behemoth_rise"
+      }
+    ]
+  },
+  "behemoth_ambience": {
+    "subtitle": "subtitles.behemothmoon.behemoth_ambience",
+    "sounds": [
+      {
+        "name": "behemothmoon:behemoth_ambience",
+        "stream": true
+      }
+    ]
+  },
+  "happy_day": {
+    "subtitle": "subtitles.behemothmoon.happy_day",
+    "sounds": [
+      {
+        "name": "behemothmoon:happy_day"
+      }
+    ]
+  }
+}
