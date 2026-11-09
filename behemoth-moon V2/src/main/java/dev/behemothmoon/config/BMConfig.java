@@ -49,6 +49,8 @@ public final class BMConfig {
     public static final ForgeConfigSpec.ConfigValue<List<? extends String>> GROUND_MOBS;
     public static final ForgeConfigSpec.ConfigValue<List<? extends String>> FLYING_MOBS;
     public static final ForgeConfigSpec.ConfigValue<List<? extends String>> SEA_MOBS;
+    public static final ForgeConfigSpec.IntValue WAVE_RAVAGERS;
+    public static final ForgeConfigSpec.IntValue WAVE_STALKERS;
     public static final ForgeConfigSpec.IntValue MAX_MOBS_PER_PLAYER;
     public static final ForgeConfigSpec.DoubleValue FLYING_SHARE;
     public static final ForgeConfigSpec.IntValue SPAWN_INTERVAL_SECONDS;
@@ -175,6 +177,11 @@ public final class BMConfig {
                         "iceandfire:siren, 3, 1, 1",
                         "iceandfire:sea_serpent, 2, 1, 1"
                 ), o -> o instanceof String s && MOB_ENTRY.matcher(s).matches());
+        WAVE_RAVAGERS = b.comment("Once per Behemoth Moon, around EACH player (30 s to 2 min after the moon rises, on land only):",
+                        "this many Behemoth Ravagers... (in addition to the mobs above; they do not count in max_mobs_per_player)")
+                .defineInRange("wave_ravagers", 1, 0, 10);
+        WAVE_STALKERS = b.comment("...and this many Behemoth Stalkers, as a pack.")
+                .defineInRange("wave_stalkers", 4, 0, 20);
         MAX_MOBS_PER_PLAYER = b.comment("Maximum Behemoth mobs alive around each player (within ~96 blocks). Few, but tough.")
                 .defineInRange("max_mobs_per_player", 10, 0, 100);
         FLYING_SHARE = b.comment("Part of those that can be flyers (0.25 = at most 25% flyers, the rest walks). 0 = no flyers.")

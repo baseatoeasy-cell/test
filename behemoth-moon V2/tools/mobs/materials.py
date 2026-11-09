@@ -231,3 +231,39 @@ MATERIALS = {
     "crystal": crystal, "claw": claw,
     "fur": fur, "fur_dark": fur_dark, "muzzle": muzzle, "flesh": flesh, "dark": dark,
 }
+
+
+# --------------------------------------------------------------------------- obsidian stone (Ravager Minion)
+OBS = [rgb("17131d"), rgb("201a28"), rgb("2a2333"), rgb("352c40"), rgb("40364c")]
+OBS_VIOLET = [rgb("3f1878"), rgb("5a24a8"), rgb("7a3ad0")]
+
+
+def obsidian(face, w, h, cube, rng, violet=0.06):
+    """Chunky 2x2 pixel blocks of near-black stone, with glowing violet blocks scattered through it."""
+    col = np.zeros((h, w, 3))
+    glow = np.zeros((h, w))
+    light = face_light(face, h, w)
+    for y0 in range(0, h, 2):
+        for x0 in range(0, w, 2):
+            r = rng.random()
+            if r < violet and face != "bottom":
+                c = OBS_VIOLET[rng.integers(0, 3)]
+                g = 0.5
+            else:
+                c = OBS[min(4, int(rng.random() ** 1.4 * 5))]
+                g = 0.0
+            for y in range(y0, min(h, y0 + 2)):
+                for x in range(x0, min(w, x0 + 2)):
+                    jitter = 0.92 + 0.16 * rng.random() if g == 0 else 1.0
+                    col[y, x] = c * jitter * (light[y, x] if g == 0 else 1.0)
+                    glow[y, x] = g
+    if h >= 3 and w >= 3:
+        col[-1, :] *= 0.7
+    return finish(col, glow)
+
+
+def obsidian_dense(face, w, h, cube, rng):
+    return obsidian(face, w, h, cube, rng, violet=0.11)
+
+
+MATERIALS.update({"obsidian": obsidian, "obsidian_dense": obsidian_dense})

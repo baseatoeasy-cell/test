@@ -32,8 +32,7 @@ public final class ClientSetup {
         event.registerBlockEntityRenderer(ModBlocks.METEOR_BEACON_ENTITY.get(), MeteorBeaconRenderer::new);
         event.registerEntityRenderer(ModEntities.BEHEMOTH_RAVAGER.get(), BehemothRavagerRenderer::new);
         event.registerEntityRenderer(ModEntities.BEHEMOTH_STALKER.get(), BehemothStalkerRenderer::new);
-        event.<dev.behemothmoon.entity.BehemothRavager>registerEntityRenderer(ModEntities.BEHEMOTH_RAVAGER_MINION.get(),
-                context -> new BehemothRavagerRenderer(context, 0.42F));
+        event.registerEntityRenderer(ModEntities.BEHEMOTH_RAVAGER_MINION.get(), BehemothRavagerMinionRenderer::new);
     }
 
     @SubscribeEvent
@@ -42,6 +41,8 @@ public final class ClientSetup {
                 dev.behemothmoon.client.model.BehemothRavagerModel::createBodyLayer);
         event.registerLayerDefinition(dev.behemothmoon.client.model.BehemothStalkerModel.LAYER,
                 dev.behemothmoon.client.model.BehemothStalkerModel::createBodyLayer);
+        event.registerLayerDefinition(dev.behemothmoon.client.model.BehemothRavagerMinionModel.LAYER,
+                dev.behemothmoon.client.model.BehemothRavagerMinionModel::createBodyLayer);
     }
 
     @SubscribeEvent

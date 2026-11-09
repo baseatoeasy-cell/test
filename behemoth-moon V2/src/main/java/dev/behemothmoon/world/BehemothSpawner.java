@@ -90,7 +90,9 @@ public final class BehemothSpawner {
                 continue;
             }
             AABB area = player.getBoundingBox().inflate(COUNT_RADIUS, 128.0, COUNT_RADIUS);
-            List<Mob> nearby = level.getEntitiesOfClass(Mob.class, area, BehemothSpawner::isBehemothMob);
+            // The mod's own creatures (the wave, the minions) do not take room from the regular moon mobs.
+            List<Mob> nearby = level.getEntitiesOfClass(Mob.class, area,
+                    e -> isBehemothMob(e) && !(e instanceof dev.behemothmoon.entity.BehemothCreature));
             if (nearby.size() >= max) {
                 continue;
             }
@@ -205,6 +207,63 @@ public final class BehemothSpawner {
             return pos;
         }
         return null;
+    }
+
+    // ------------------------------------------------------------------ the wave: 1 Ravager + 4 Stalkers per player
+
+    private static final java.util.Map<java.util.UUID, Long> WAVE_DUE = new java.util.HashMap<>();
+
+    public static void tickWave(ServerLevel level, long moonSerial) {
+        int ravagers = BMConfig.getI(BMConfig.WAVE_RAVAGERS);
+        int stalkers = BMConfig.getI(BMConfig.WAVE_STALKERS);
+        if (ravagers + stalkers <= 0) {
+            return;
+        }
+        BehemothSavedData data = BehemothSavedData.get(level);
+        if (data.waveSerial != moonSerial) {
+            data.waveSerial = moonSerial;
+            data.waveDone.clear();
+            WAVE_DUE.clear();
+            data.setDirty();
+        }
+        long now = level.getGameTime();
+        for (ServerPlayer player : level.players()) {
+            if (player.isSpectator() || !player.isAlive() || data.waveDone.contains(player.getUUID())) {
+                continue;
+            }
+            long due = WAVE_DUE.computeIfAbsent(player.getUUID(), id -> now + 20L * (30 + level.random.nextInt(91)));
+            if (now < due || isAtSea(level, player)) {
+                continue; // not yet, or at sea: they cannot reach it there, they wait for land
+            }
+            if (spawnWave(level, player, ravagers, stalkers, moonSerial)) {
+                data.waveDone.add(player.getUUID());
+                data.setDirty();
+            }
+        }
+    }
+
+    private static boolean spawnWave(ServerLevel level, ServerPlayer player, int ravagers, int stalkers, long moonSerial) {
+        RandomSource random = level.random;
+        EntityType<?> ravagerType = dev.behemothmoon.registry.ModEntities.BEHEMOTH_RAVAGER.get();
+        EntityType<?> stalkerType = dev.behemothmoon.registry.ModEntities.BEHEMOTH_STALKER.get();
+        BlockPos ravagerPos = ravagers > 0 ? findPosition(level, player, ravagerType, false, random, null) : null;
+        BlockPos packPos = stalkers > 0 ? findPosition(level, player, stalkerType, false, random, null) : null;
+        if ((ravagers > 0 && ravagerPos == null) || (stalkers > 0 && packPos == null)) {
+            return false; // no room on land right now: try again at the next tick
+        }
+        for (int i = 0; i < ravagers; i++) {
+            BlockPos pos = i == 0 ? ravagerPos : findPosition(level, player, ravagerType, false, random, ravagerPos);
+            if (pos != null) {
+                spawnOne(level, ravagerType, pos, moonSerial, random);
+            }
+        }
+        for (int i = 0; i < stalkers; i++) {
+            BlockPos pos = i == 0 ? packPos : findPosition(level, player, stalkerType, false, random, packPos);
+            if (pos != null) {
+                spawnOne(level, stalkerType, pos, moonSerial, random);
+            }
+        }
+        return true;
     }
 
     // ------------------------------------------------------------------ sea

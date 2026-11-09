@@ -103,9 +103,18 @@ public class BehemothRavager extends Monster implements BehemothCreature {
         this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, IronGolem.class, true));
     }
 
+    /** Smash animation length / moment the fists land, in ticks (the minion is faster). */
+    protected int attackLength() {
+        return ATTACK_LENGTH;
+    }
+
+    protected int attackImpact() {
+        return ATTACK_IMPACT;
+    }
+
     /** True while an attack or the shockwave is playing (the model then pauses the walk cycle). */
     public boolean isBusy() {
-        return tickCount - attackAnimTick < ATTACK_LENGTH || tickCount - shockAnimTick < SHOCK_LENGTH;
+        return tickCount - attackAnimTick < attackLength() || tickCount - shockAnimTick < SHOCK_LENGTH;
     }
 
     // ------------------------------------------------------------------ ticking
@@ -115,7 +124,7 @@ public class BehemothRavager extends Monster implements BehemothCreature {
         super.tick();
         if (level().isClientSide()) {
             idleState.startIfStopped(tickCount);
-            if (attackState.isStarted() && tickCount - attackAnimTick > ATTACK_LENGTH) {
+            if (attackState.isStarted() && tickCount - attackAnimTick > attackLength()) {
                 attackState.stop();
             }
             if (shockwaveState.isStarted() && tickCount - shockAnimTick > SHOCK_LENGTH) {
@@ -129,7 +138,7 @@ public class BehemothRavager extends Monster implements BehemothCreature {
         if (attackTicks > 0) {
             attackTicks--;
             getNavigation().stop();
-            if (attackTicks == ATTACK_LENGTH - ATTACK_IMPACT) {
+            if (attackTicks == attackLength() - attackImpact()) {
                 smashImpact();
             }
         }
@@ -162,7 +171,7 @@ public class BehemothRavager extends Monster implements BehemothCreature {
     // ------------------------------------------------------------------ smash
 
     private void startAttack() {
-        attackTicks = ATTACK_LENGTH;
+        attackTicks = attackLength();
         attackAnimTick = tickCount;
         level().broadcastEntityEvent(this, EVENT_ATTACK);
         playSound(SoundEvents.IRON_GOLEM_ATTACK, 1.4F, 0.55F);

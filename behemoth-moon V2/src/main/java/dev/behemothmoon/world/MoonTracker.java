@@ -126,6 +126,7 @@ public final class MoonTracker {
             int interval = Math.max(1, BMConfig.getI(BMConfig.SPAWN_INTERVAL_SECONDS)) * 20;
             if (time % interval == 7) {
                 BehemothSpawner.tick(level, currentSerial);
+                BehemothSpawner.tickWave(level, currentSerial);
             }
         }
     }

@@ -4,7 +4,6 @@ import dev.behemothmoon.BehemothMoon;
 import dev.behemothmoon.advancement.ModTriggers;
 import dev.behemothmoon.config.BMConfig;
 import dev.behemothmoon.entity.BehemothCreature;
-import dev.behemothmoon.entity.BehemothRavagerMinion;
 import dev.behemothmoon.entity.MeteorEntity;
 import dev.behemothmoon.registry.ModEnchantments;
 import dev.behemothmoon.registry.ModItems;
@@ -88,17 +87,13 @@ public final class ArsenalEvents {
         if (player == null) {
             return;
         }
-        // The mod's own creatures: Ravager and Stalker always drop 1-3 shards; a Ravager Minion only sometimes drops one.
+        // The mod's own creatures drop their shards through their loot tables (data/behemothmoon/loot_tables/entities),
+        // whatever kills them, moon or not. Here only the full-armor bonus is added.
         if (entity instanceof BehemothCreature) {
-            int shards = entity instanceof BehemothRavagerMinion
-                    ? (level.random.nextFloat() < 0.35F ? 1 : 0)
-                    : 1 + level.random.nextInt(3);
-            if (shards > 0 && BMConfig.getB(BMConfig.SET_BONUS) && hasFullSet(player)) {
-                shards++;
-            }
-            if (shards > 0) {
+            boolean dropsShard = event.getDrops().stream().anyMatch(e -> e.getItem().is(ModItems.BEHEMOTH_SHARD.get()));
+            if (dropsShard && BMConfig.getB(BMConfig.SET_BONUS) && hasFullSet(player)) {
                 event.getDrops().add(new ItemEntity(level, entity.getX(), entity.getY() + 0.5, entity.getZ(),
-                        new ItemStack(ModItems.BEHEMOTH_SHARD.get(), shards)));
+                        new ItemStack(ModItems.BEHEMOTH_SHARD.get(), 1)));
             }
             return;
         }

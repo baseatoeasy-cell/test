@@ -10,6 +10,7 @@ Model space is Minecraft's: x = the mob's left, y = DOWN, z = BACK (the mob face
 Rotations are in degrees; a part rotates around its pivot in Z, Y, X order (Quaternionf.rotationZYX).
 """
 import math
+import zlib
 
 import numpy as np
 from PIL import Image, ImageDraw
@@ -99,7 +100,7 @@ def paint(root, materials, width):
     glow = np.zeros((height, width, 4), dtype=np.float64)
     for p in root.walk():
         for i, c in enumerate(p.cubes):
-            rng = np.random.default_rng(abs(hash((p.name, i, c.seed))) % (2 ** 32))
+            rng = np.random.default_rng(zlib.crc32(("%s/%d/%d" % (p.name, i, c.seed)).encode()))
             for face in FACES:
                 x, y, w, h = face_rect(c, face)
                 if w <= 0 or h <= 0:

@@ -37,6 +37,9 @@ public class BehemothSavedData extends SavedData {
     public final java.util.TreeMap<Long, ResourceLocation> cycleOverrides = new java.util.TreeMap<>();
     /** Nights for which a Lunar Seal was used. */
     public final java.util.TreeSet<Long> summonedNights = new java.util.TreeSet<>();
+    /** Moon serial of the Ravager + Stalkers wave, and the players who already got it this moon. */
+    public long waveSerial = -1;
+    public final java.util.Set<java.util.UUID> waveDone = new java.util.HashSet<>();
 
     public static BehemothSavedData get(ServerLevel overworld) {
         return overworld.getDataStorage().computeIfAbsent(BehemothSavedData::load, BehemothSavedData::new, NAME);
@@ -49,6 +52,10 @@ public class BehemothSavedData extends SavedData {
         data.lastBehemothDay = tag.contains("lastBehemothDay") ? tag.getLong("lastBehemothDay") : Long.MIN_VALUE;
         data.happyPending = tag.getBoolean("happyPending");
         data.happyActive = tag.getBoolean("happyActive");
+        data.waveSerial = tag.contains("waveSerial") ? tag.getLong("waveSerial") : -1;
+        for (net.minecraft.nbt.Tag t : tag.getList("waveDone", net.minecraft.nbt.Tag.TAG_INT_ARRAY)) {
+            data.waveDone.add(net.minecraft.nbt.NbtUtils.loadUUID(t));
+        }
         readHistory(tag, "behemothHistory", data.behemothHistory);
         readHistory(tag, "happyHistory", data.happyHistory);
         CompoundTag overrides = tag.getCompound("cycleOverrides");
@@ -74,6 +81,10 @@ public class BehemothSavedData extends SavedData {
         tag.putLong("lastBehemothDay", lastBehemothDay);
         tag.putBoolean("happyPending", happyPending);
         tag.putBoolean("happyActive", happyActive);
+        tag.putLong("waveSerial", waveSerial);
+        net.minecraft.nbt.ListTag done = new net.minecraft.nbt.ListTag();
+        waveDone.forEach(id -> done.add(net.minecraft.nbt.NbtUtils.createUUID(id)));
+        tag.put("waveDone", done);
         writeHistory(tag, "behemothHistory", behemothHistory);
         writeHistory(tag, "happyHistory", happyHistory);
         CompoundTag overrides = new CompoundTag();

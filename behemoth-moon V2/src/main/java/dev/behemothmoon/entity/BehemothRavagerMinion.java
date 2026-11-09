@@ -34,9 +34,19 @@ public class BehemothRavagerMinion extends BehemothRavager {
 
     private static final DustParticleOptions VIOLET = new DustParticleOptions(new Vector3f(0.78F, 0.30F, 1.0F), 1.5F);
 
+    private static final byte EVENT_EMERGE = 75;
+    private static final int EMERGE_LENGTH = 16;
+
+    /** Bursting out of the Ravager's remains or out of the ground. */
+    public final net.minecraft.world.entity.AnimationState emergeState = new net.minecraft.world.entity.AnimationState();
+
     @Nullable
     private UUID avengeId;
     private int farTicks;
+    private int emergeTicks = EMERGE_LENGTH + 1;
+    private int emergeAnimTick = -100;
+    /** False when loaded from a save: it only emerges when it is born. */
+    private boolean fresh = true;
 
     public BehemothRavagerMinion(EntityType<? extends BehemothRavager> type, Level level) {
         super(type, level);
@@ -47,10 +57,10 @@ public class BehemothRavagerMinion extends BehemothRavager {
     public static AttributeSupplier.Builder createMinionAttributes() {
         return Monster.createMonsterAttributes()
                 .add(Attributes.MAX_HEALTH, 40.0)
-                .add(Attributes.ARMOR, 6.0)
+                .add(Attributes.ARMOR, 10.0)
                 .add(Attributes.ATTACK_DAMAGE, 8.0)
                 .add(Attributes.ATTACK_KNOCKBACK, 0.8)
-                .add(Attributes.MOVEMENT_SPEED, 0.30)
+                .add(Attributes.MOVEMENT_SPEED, 0.32)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.5)
                 .add(Attributes.FOLLOW_RANGE, 64.0);
     }
@@ -71,6 +81,31 @@ public class BehemothRavagerMinion extends BehemothRavager {
         return false;
     }
 
+    @Override
+    protected int attackLength() {
+        return 12;   // 0.6 s
+    }
+
+    @Override
+    protected int attackImpact() {
+        return 6;    // 0.3 s
+    }
+
+    private void emerge() {
+        emergeTicks = EMERGE_LENGTH;
+        level().broadcastEntityEvent(this, EVENT_EMERGE);
+    }
+
+    @Override
+    public void handleEntityEvent(byte id) {
+        if (id == EVENT_EMERGE) {
+            emergeAnimTick = tickCount;
+            emergeState.start(tickCount);
+        } else {
+            super.handleEntityEvent(id);
+        }
+    }
+
     /** Swears revenge on this player. */
     public void avenge(Player player) {
         avengeId = player.getUUID();
@@ -81,7 +116,21 @@ public class BehemothRavagerMinion extends BehemothRavager {
     @Override
     public void tick() {
         super.tick();
-        if (level().isClientSide() || avengeId == null || tickCount % 20 != 0) {
+        if (level().isClientSide()) {
+            if (emergeState.isStarted() && tickCount - emergeAnimTick > EMERGE_LENGTH) {
+                emergeState.stop();
+            }
+            return;
+        }
+        // Freshly born: wait one tick so clients know it, then play the emerge animation, frozen in place.
+        if (fresh && tickCount == 2) {
+            emerge();
+        }
+        if (emergeTicks <= EMERGE_LENGTH && emergeTicks > 0) {
+            emergeTicks--;
+            getNavigation().stop();
+        }
+        if (avengeId == null || tickCount % 20 != 0) {
             return;
         }
         if (!(level().getPlayerByUUID(avengeId) instanceof ServerPlayer player) || !player.isAlive()
@@ -111,6 +160,7 @@ public class BehemothRavagerMinion extends BehemothRavager {
                     continue;
                 }
                 getNavigation().stop();
+                emerge();
                 server.sendParticles(ParticleTypes.EXPLOSION, getX(), getY() + 0.5, getZ(), 2, 0.3, 0.3, 0.3, 0.0);
                 server.sendParticles(VIOLET, getX(), getY() + 0.8, getZ(), 30, 0.5, 0.6, 0.5, 0.0);
                 playSound(SoundEvents.STONE_BREAK, 1.5F, 0.6F);
@@ -135,6 +185,7 @@ public class BehemothRavagerMinion extends BehemothRavager {
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
+        fresh = false;
         if (tag.hasUUID("Avenge")) {
             avengeId = tag.getUUID("Avenge");
         }
