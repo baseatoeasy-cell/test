@@ -3,6 +3,8 @@ package dev.behemothmoon.world;
 import dev.behemothmoon.BehemothMoon;
 import dev.behemothmoon.advancement.ModTriggers;
 import dev.behemothmoon.config.BMConfig;
+import dev.behemothmoon.entity.BehemothCreature;
+import dev.behemothmoon.entity.BehemothRavagerMinion;
 import dev.behemothmoon.entity.MeteorEntity;
 import dev.behemothmoon.registry.ModEnchantments;
 import dev.behemothmoon.registry.ModItems;
@@ -55,6 +57,13 @@ public final class ArsenalEvents {
     }
 
     /** A Behemoth enchanted book with a random enchantment; level I most of the time. */
+    /** A Behemoth enchanted book with a random enchantment at this exact level (capped at its maximum). */
+    public static ItemStack lunarBook(RandomSource random, int level) {
+        List<RegistryObject<Enchantment>> all = ModEnchantments.all();
+        Enchantment enchantment = all.get(random.nextInt(all.size())).get();
+        return EnchantedBookItem.createForEnchantment(new EnchantmentInstance(enchantment, Math.max(1, Math.min(level, enchantment.getMaxLevel()))));
+    }
+
     public static ItemStack randomLunarBook(RandomSource random, boolean levelOneOnly) {
         List<RegistryObject<Enchantment>> all = ModEnchantments.all();
         Enchantment enchantment = all.get(random.nextInt(all.size())).get();
@@ -74,7 +83,23 @@ public final class ArsenalEvents {
         if (!(entity.level() instanceof ServerLevel level) || !BehemothSpawner.isBehemothMob(entity)) {
             return;
         }
-        if (!(event.getSource().getEntity() instanceof Player player)) {
+        Player player = event.getSource().getEntity() instanceof Player p ? p
+                : entity.getKillCredit() instanceof Player p ? p : null;
+        if (player == null) {
+            return;
+        }
+        // The mod's own creatures: Ravager and Stalker always drop 1-3 shards; a Ravager Minion only sometimes drops one.
+        if (entity instanceof BehemothCreature) {
+            int shards = entity instanceof BehemothRavagerMinion
+                    ? (level.random.nextFloat() < 0.35F ? 1 : 0)
+                    : 1 + level.random.nextInt(3);
+            if (shards > 0 && BMConfig.getB(BMConfig.SET_BONUS) && hasFullSet(player)) {
+                shards++;
+            }
+            if (shards > 0) {
+                event.getDrops().add(new ItemEntity(level, entity.getX(), entity.getY() + 0.5, entity.getZ(),
+                        new ItemStack(ModItems.BEHEMOTH_SHARD.get(), shards)));
+            }
             return;
         }
         if (level.random.nextDouble() >= BMConfig.getD(BMConfig.SHARD_DROP_CHANCE)) {

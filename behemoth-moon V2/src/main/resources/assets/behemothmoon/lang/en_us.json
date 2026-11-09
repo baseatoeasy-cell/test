@@ -271,5 +271,7 @@
   "entity.behemothmoon.behemoth_ravager": "Behemoth Ravager",
   "entity.behemothmoon.behemoth_stalker": "Behemoth Stalker",
   "item.behemothmoon.behemoth_ravager_spawn_egg": "Behemoth Ravager Spawn Egg",
-  "item.behemothmoon.behemoth_stalker_spawn_egg": "Behemoth Stalker Spawn Egg"
+  "item.behemothmoon.behemoth_stalker_spawn_egg": "Behemoth Stalker Spawn Egg",
+  "entity.behemothmoon.behemoth_ravager_minion": "Ravager Minion",
+  "item.behemothmoon.behemoth_ravager_minion_spawn_egg": "Ravager Minion Spawn Egg"
 }

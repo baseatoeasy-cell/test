@@ -2,6 +2,7 @@ package dev.behemothmoon.registry;
 
 import dev.behemothmoon.BehemothMoon;
 import dev.behemothmoon.entity.BehemothRavager;
+import dev.behemothmoon.entity.BehemothRavagerMinion;
 import dev.behemothmoon.entity.BehemothStalker;
 import dev.behemothmoon.entity.MeteorEntity;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
@@ -30,6 +31,13 @@ public final class ModEntities {
                     .clientTrackingRange(10)
                     .build(BehemothMoon.MOD_ID + ":behemoth_ravager"));
 
+    /** Small Ravager born from the big one's death; hunts its killer. */
+    public static final RegistryObject<EntityType<BehemothRavagerMinion>> BEHEMOTH_RAVAGER_MINION = ENTITIES.register("behemoth_ravager_minion",
+            () -> EntityType.Builder.<BehemothRavagerMinion>of(BehemothRavagerMinion::new, MobCategory.MONSTER)
+                    .sized(1.0F, 1.5F)
+                    .clientTrackingRange(10)
+                    .build(BehemothMoon.MOD_ID + ":behemoth_ravager_minion"));
+
     /** Huge, fast wolf-like hunter. */
     public static final RegistryObject<EntityType<BehemothStalker>> BEHEMOTH_STALKER = ENTITIES.register("behemoth_stalker",
             () -> EntityType.Builder.<BehemothStalker>of(BehemothStalker::new, MobCategory.MONSTER)
@@ -40,6 +48,7 @@ public final class ModEntities {
     public static void onAttributes(EntityAttributeCreationEvent event) {
         event.put(BEHEMOTH_RAVAGER.get(), BehemothRavager.createAttributes().build());
         event.put(BEHEMOTH_STALKER.get(), BehemothStalker.createAttributes().build());
+        event.put(BEHEMOTH_RAVAGER_MINION.get(), BehemothRavagerMinion.createMinionAttributes().build());
     }
 
     private ModEntities() {

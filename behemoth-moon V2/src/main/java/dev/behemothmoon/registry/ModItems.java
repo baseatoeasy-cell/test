@@ -85,6 +85,8 @@ public final class ModItems {
 
     public static final RegistryObject<Item> BEHEMOTH_RAVAGER_SPAWN_EGG = ITEMS.register("behemoth_ravager_spawn_egg",
             () -> new net.minecraftforge.common.ForgeSpawnEggItem(ModEntities.BEHEMOTH_RAVAGER, 0x2B2733, 0xB54DFF, new Item.Properties()));
+    public static final RegistryObject<Item> BEHEMOTH_RAVAGER_MINION_SPAWN_EGG = ITEMS.register("behemoth_ravager_minion_spawn_egg",
+            () -> new net.minecraftforge.common.ForgeSpawnEggItem(ModEntities.BEHEMOTH_RAVAGER_MINION, 0x57505F, 0xFF8FE8, new Item.Properties()));
     public static final RegistryObject<Item> BEHEMOTH_STALKER_SPAWN_EGG = ITEMS.register("behemoth_stalker_spawn_egg",
             () -> new net.minecraftforge.common.ForgeSpawnEggItem(ModEntities.BEHEMOTH_STALKER, 0x6E3592, 0xFF5AB0, new Item.Properties()));
 
@@ -111,6 +113,7 @@ public final class ModItems {
         }
         if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
             event.accept(BEHEMOTH_RAVAGER_SPAWN_EGG);
+            event.accept(BEHEMOTH_RAVAGER_MINION_SPAWN_EGG);
             event.accept(BEHEMOTH_STALKER_SPAWN_EGG);
         }
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {

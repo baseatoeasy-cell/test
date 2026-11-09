@@ -271,5 +271,7 @@
   "entity.behemothmoon.behemoth_ravager": "Ravageur du Béhémoth",
   "entity.behemothmoon.behemoth_stalker": "Traqueur du Béhémoth",
   "item.behemothmoon.behemoth_ravager_spawn_egg": "Œuf d'apparition de Ravageur du Béhémoth",
-  "item.behemothmoon.behemoth_stalker_spawn_egg": "Œuf d'apparition de Traqueur du Béhémoth"
+  "item.behemothmoon.behemoth_stalker_spawn_egg": "Œuf d'apparition de Traqueur du Béhémoth",
+  "entity.behemothmoon.behemoth_ravager_minion": "Sbire du Ravageur",
+  "item.behemothmoon.behemoth_ravager_minion_spawn_egg": "Œuf d'apparition de Sbire du Ravageur"
 }

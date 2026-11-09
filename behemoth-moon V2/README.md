@@ -1,4 +1,4 @@
-# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v1.5.0
+# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v1.6.0
 
 Ajoute **une 4ᵉ lune** à Enhanced Celestials, sans toucher aux siennes (Blood, Blue, Harvest et leurs versions « Super » restent intactes), un **Happy Day** le lendemain, et deux objets pour suivre les lunes.
 
@@ -117,11 +117,16 @@ Trois enchantements qu'aucune table d'enchantement ne propose. On les obtient :
 - **Chute d'étoiles** (armes de mêlée) : 8 % de chance par niveau qu'une étoile filante tombe sur la cible.
 - **Égide lunaire** (plastron) : −4 % de dégâts par niveau face aux monstres, −10 % face aux mobs Béhémoth. Un éclat violet et un tintement montrent qu'elle a amorti le coup.
 
+## 🌊 Monstres marins
+Pendant la Lune Béhémoth, un joueur **dans l'eau ou sur l'eau** (nage, bateau, radeau) est attaqué par des monstres marins qui surgissent sous la surface autour de lui : Deeplings et Coralssus (Cataclysm), Thrashers (Upgrade Aquatic), Deep Ones (Alex's Caves), Sirènes et Serpents de mer (Ice and Fire). Liste : `spawns.sea_mobs` (vide = désactivé).
+
 ## 👹 Créatures du Béhémoth (en test : uniquement par œuf)
 Pour l'instant, elles n'apparaissent **nulle part** naturellement : œufs dans l'onglet créatif « Lune Béhémoth », ou `/summon behemothmoon:behemoth_ravager` / `behemothmoon:behemoth_stalker`. Celles sorties d'un œuf ou d'une commande ne disparaissent pas toutes seules.
 - **Ravageur du Béhémoth** : golem de pierre violette et d'éclats de Béhémoth, environ 3,5 blocs de haut. 220 PV, armure 14, insensible au recul, dégâts des projectiles et explosions divisés par deux, pas de dégâts de chute. Il frappe en abattant ses deux poings (22 dégâts). Il déclenche aussi une **onde de choc** : il rugit, se dresse et frappe le sol, ce qui blesse et projette tout ce qui est à moins de 7 blocs. Un saut au bon moment permet de l'esquiver.
 - **Traqueur du Béhémoth** : immense loup aux épines de cristal, très rapide. 60 PV, il sent les joueurs jusqu'à 64 blocs, même à travers les murs, et **hurle** quand il en repère un. Il **bondit** sur sa cible entre 4 et 14 blocs, griffes en avant (×1,5 dégâts), et mord au corps-à-corps.
-- Leurs cristaux, leurs runes et leurs yeux brillent dans le noir. Ils comptent comme des mobs Béhémoth : éclats à la mort, Tueur de colosses, Égide lunaire, hauts faits de chasse.
+- **Sbires du Ravageur** : quand le Ravageur meurt, il éclate en **2 à 5 sbires** (environ 1,5 bloc de haut, 40 PV), qui traquent sans relâche le joueur qui l'a tué. Ils ne l'oublient jamais (même après une déco ou une mort), ne disparaissent pas, et s'il les sème de plus de 40 blocs pendant 8 s, ils jaillissent du sol près de lui. Pas d'onde de choc, juste la frappe.
+- **Butin** : le Ravageur et le Traqueur lâchent toujours **1 à 3 éclats** (tués par un joueur), un sbire 1 éclat une fois sur trois. +1 avec l'armure complète.
+- Leurs cristaux, leurs runes et leurs yeux brillent dans le noir. Ils comptent comme des mobs Béhémoth : Tueur de colosses, Égide lunaire, hauts faits de chasse.
 - Modèles et animations : `tools/mobs/` (une description Python génère le modèle Java, les animations, les textures et des aperçus).
 
 ## 🏆 Hauts faits (progrès)
@@ -134,7 +139,7 @@ Tout le mod est en anglais et en français (fr_fr et fr_ca) : almanach, menus, o
 ---
 
 ## Compiler et installer
-Même méthode que la v1.0 : remplace le contenu du dossier `behemoth-moon` de ton dépôt GitHub par celui-ci. Le fichier `.github/workflows/build.yml` à la racine du dépôt compile tout seul. Le jar est ensuite `behemothmoon-1.5.0.jar` (Actions → Artifacts).
+Même méthode que la v1.0 : remplace le contenu du dossier `behemoth-moon` de ton dépôt GitHub par celui-ci. Le fichier `.github/workflows/build.yml` à la racine du dépôt compile tout seul. Le jar est ensuite `behemothmoon-1.6.0.jar` (Actions → Artifacts).
 Sur PC : `gradlew build` dans le dossier, puis récupère le jar dans `build/libs/`.
 
 Remplace l'ancien `behemothmoon-1.0.0.jar` dans `mods` (client **et** serveur).
@@ -162,7 +167,7 @@ Remplace l'ancien `behemothmoon-1.0.0.jar` dans `mods` (client **et** serveur).
 | `arsenal.set_bonus` | true | Bonus du set complet |
 | `arsenal.enchants_in_loot` / `enchants_in_trades` | true / true | Enchantements lunaires dans les coffres / chez les villageois |
 | `arsenal.lunar_book_chests` | liste | `"table_de_butin, pourcentage"` : chance d'un livre en plus |
-| `arsenal.merchant_sells_lunar_book` | true | Le marchand du Jour Heureux vend un livre lunaire |
+| `arsenal.merchant_sells_lunar_book` / `merchant_lunar_book_level` | true / 3 | Le marchand du Jour Heureux vend un livre lunaire, à ce niveau |
 | `ground_mobs` / `flying_mobs` | listes | `"modid:mob, poids, groupe_min, groupe_max"` |
 | `max_mobs_per_player` | 10 | Nombre de mobs de lune autour de chaque joueur |
 | `flying_share` | 0.25 | Part maximale de volants |

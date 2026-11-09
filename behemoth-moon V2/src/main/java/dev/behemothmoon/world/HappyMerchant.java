@@ -105,8 +105,9 @@ public final class HappyMerchant {
             }
         }
         if (BMConfig.getB(BMConfig.MERCHANT_LUNAR_BOOK) && BMConfig.getB(BMConfig.ENCHANTS_IN_TRADES)) {
-            offers.add(new MerchantOffer(new ItemStack(Items.EMERALD, 32), new ItemStack(Items.BOOK),
-                    ArsenalEvents.randomLunarBook(random, true), 1, 20, 0.0F));
+            int bookLevel = BMConfig.getI(BMConfig.MERCHANT_LUNAR_BOOK_LEVEL);
+            offers.add(new MerchantOffer(new ItemStack(Items.EMERALD, 16 + 12 * bookLevel), new ItemStack(Items.BOOK),
+                    ArsenalEvents.lunarBook(random, bookLevel), 1, 30, 0.0F));
         }
         if (offers.isEmpty()) {
             BehemothMoon.LOGGER.warn("Behemoth Moon: the Happy Day merchant has no valid offer (check happy_day.merchant in the config)");

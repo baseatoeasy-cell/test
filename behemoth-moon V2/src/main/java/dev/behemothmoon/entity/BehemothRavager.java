@@ -250,6 +250,56 @@ public class BehemothRavager extends Monster implements BehemothCreature {
         }
     }
 
+    // ------------------------------------------------------------------ death: the minions
+
+    /** The big Ravager breaks apart into 2-5 Ravager Minions that hunt its killer down. */
+    protected boolean spawnsMinions() {
+        return true;
+    }
+
+    @Override
+    public void die(DamageSource source) {
+        super.die(source);
+        if (!(level() instanceof ServerLevel server) || !spawnsMinions()) {
+            return;
+        }
+        Player avenge = null;
+        if (source.getEntity() instanceof Player p) {
+            avenge = p;
+        } else if (getKillCredit() instanceof Player p) {
+            avenge = p;
+        } else {
+            avenge = server.getNearestPlayer(this, 48.0);
+        }
+        int count = 2 + random.nextInt(4);
+        for (int i = 0; i < count; i++) {
+            BehemothRavagerMinion minion = dev.behemothmoon.registry.ModEntities.BEHEMOTH_RAVAGER_MINION.get().create(server);
+            if (minion == null) {
+                continue;
+            }
+            double angle = Math.PI * 2.0 * i / count + random.nextDouble() * 0.6;
+            minion.moveTo(getX() + Math.cos(angle) * 1.6, getY() + 0.5, getZ() + Math.sin(angle) * 1.6, random.nextFloat() * 360.0F, 0.0F);
+            if (!server.noCollision(minion)) {
+                minion.moveTo(getX(), getY() + 0.5, getZ(), random.nextFloat() * 360.0F, 0.0F);
+            }
+            minion.finalizeSpawn(server, server.getCurrentDifficultyAt(blockPosition()), MobSpawnType.MOB_SUMMONED, null, null);
+            if (getPersistentData().contains(dev.behemothmoon.world.BehemothSpawner.TAG_MOON)) {
+                // born of a Behemoth Moon mob: they leave with the moon at dawn, like it
+                minion.getPersistentData().putLong(dev.behemothmoon.world.BehemothSpawner.TAG_MOON,
+                        getPersistentData().getLong(dev.behemothmoon.world.BehemothSpawner.TAG_MOON));
+            }
+            minion.setDeltaMovement(Math.cos(angle) * 0.35, 0.45, Math.sin(angle) * 0.35);
+            if (avenge != null) {
+                minion.avenge(avenge);
+            }
+            server.addFreshEntity(minion);
+        }
+        server.sendParticles(VIOLET, getX(), getY() + 1.5, getZ(), 60, 1.2, 1.2, 1.2, 0.0);
+        server.sendParticles(ParticleTypes.EXPLOSION, getX(), getY() + 1.0, getZ(), 4, 0.8, 0.8, 0.8, 0.0);
+        playSound(SoundEvents.STONE_BREAK, 2.0F, 0.5F);
+        playSound(SoundEvents.GENERIC_EXPLODE, 1.2F, 0.8F);
+    }
+
     // ------------------------------------------------------------------ toughness
 
     @Override
@@ -322,7 +372,7 @@ public class BehemothRavager extends Monster implements BehemothCreature {
     // ------------------------------------------------------------------ goals
 
     /** Walks to the target; when in reach, starts the overhead smash (the damage lands with the fists). */
-    private class SmashGoal extends MeleeAttackGoal {
+    class SmashGoal extends MeleeAttackGoal {
 
         SmashGoal() {
             super(BehemothRavager.this, 1.0, true);
@@ -348,7 +398,7 @@ public class BehemothRavager extends Monster implements BehemothCreature {
     }
 
     /** Close to its target, from time to time: roar, rise, and slam the ground. */
-    private class ShockwaveGoal extends Goal {
+    class ShockwaveGoal extends Goal {
 
         ShockwaveGoal() {
             setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK, Flag.JUMP));

@@ -93,6 +93,11 @@ public final class BMCommand {
                 .append(Component.literal("\n Last Behemoth night: " + lastNight).withStyle(ChatFormatting.GRAY))
                 .append(Component.literal("\n Happy Day now: " + (happy ? "YES" : data.happyPending ? "starts at dawn" : "no"))
                         .withStyle(happy ? ChatFormatting.GOLD : ChatFormatting.GRAY))
+                .append(Component.literal("\n Natural hostile spawns blocked by this mod: "
+                        + (behemoth ? "YES (Behemoth Moon: its own spawner replaces them), " + MoonTracker.blockedSpawns(overworld) + " blocked"
+                        : happy ? "YES (Happy Day, daytime only), " + MoonTracker.blockedSpawns(overworld) + " blocked"
+                        : "NO - normal spawning (" + MoonTracker.blockedSpawns(overworld) + ")"))
+                        .withStyle(behemoth || happy ? ChatFormatting.YELLOW : ChatFormatting.GREEN))
                 .append(Component.literal("\n Chance per night: " + BMConfig.getD(BMConfig.CHANCE)
                         + " | min nights between: " + BMConfig.get(BMConfig.MIN_NIGHTS_BETWEEN)).withStyle(ChatFormatting.GRAY));
         source.sendSuccess(() -> text, false);
@@ -102,7 +107,9 @@ public final class BMCommand {
     private static int check(CommandSourceStack source) {
         LunarEventJson.Report report = LunarEventJson.checkSpawns();
         MutableComponent text = Component.literal("Behemoth Moon spawn lists:").withStyle(ChatFormatting.LIGHT_PURPLE);
-        report.found().forEach(e -> text.append(Component.literal("\n ✔ " + (e.flying() ? "[fly] " : "[walk] ") + e.id()
+        java.util.Set<String> sea = new java.util.HashSet<>();
+        BMConfig.seaMobs().forEach(e -> sea.add(e.raw()));
+        report.found().forEach(e -> text.append(Component.literal("\n ✔ " + (e.flying() ? "[fly] " : sea.contains(e.raw()) ? "[sea] " : "[walk] ") + e.id()
                 + "  (weight " + e.weight() + ", group " + e.minCount() + "-" + e.maxCount() + ")").withStyle(ChatFormatting.GREEN)));
         report.unusable().forEach(e -> text.append(Component.literal("\n ✖ " + e.id() + "  (not a mob)").withStyle(ChatFormatting.YELLOW)));
         report.missing().forEach(e -> text.append(Component.literal("\n ✖ " + e.id() + "  (not found - try /behemothmoon mobs "

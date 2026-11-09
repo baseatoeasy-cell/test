@@ -6,6 +6,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
@@ -75,7 +76,8 @@ public final class BehemothSpawner {
         }
         List<Weighted> ground = resolve(BMConfig.groundMobs());
         List<Weighted> flying = resolve(BMConfig.flyingMobs());
-        if (ground.isEmpty() && flying.isEmpty()) {
+        List<Weighted> sea = resolve(BMConfig.seaMobs());
+        if (ground.isEmpty() && flying.isEmpty() && sea.isEmpty()) {
             return;
         }
         int maxFlying = (int) Math.round(max * BMConfig.getD(BMConfig.FLYING_SHARE));
@@ -91,6 +93,16 @@ public final class BehemothSpawner {
             List<Mob> nearby = level.getEntitiesOfClass(Mob.class, area, BehemothSpawner::isBehemothMob);
             if (nearby.size() >= max) {
                 continue;
+            }
+            // At sea (swimming, in a boat, on water): the sea monsters come for them.
+            if (!sea.isEmpty() && isAtSea(level, player)) {
+                Weighted seaPick = pick(sea, random);
+                if (seaPick != null) {
+                    int group = Math.min(max - nearby.size(), Mth.nextInt(random, seaPick.entry.minCount(), seaPick.entry.maxCount()));
+                    if (spawnSeaGroup(level, player, seaPick, group, moonSerial, random)) {
+                        continue;
+                    }
+                }
             }
             int flyingCount = 0;
             for (Mob mob : nearby) {
@@ -188,6 +200,81 @@ public final class BehemothSpawner {
             }
             AABB box = type.getAABB(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
             if (!level.noCollision(box) || level.containsAnyLiquid(box)) {
+                continue;
+            }
+            return pos;
+        }
+        return null;
+    }
+
+    // ------------------------------------------------------------------ sea
+
+    /** Swimming, in a boat or on a raft, or standing in water. */
+    public static boolean isAtSea(ServerLevel level, ServerPlayer player) {
+        if (player.isInWater() || player.isUnderWater()) {
+            return true;
+        }
+        Entity vehicle = player.getVehicle();
+        if (vehicle != null && (vehicle.isInWater() || isWaterAt(level, vehicle.blockPosition().below()) || isWaterAt(level, vehicle.blockPosition()))) {
+            return true;
+        }
+        return isWaterAt(level, player.blockPosition().below()) && isWaterAt(level, player.blockPosition().below(2));
+    }
+
+    private static boolean isWaterAt(ServerLevel level, BlockPos pos) {
+        return level.getFluidState(pos).is(FluidTags.WATER);
+    }
+
+    private static boolean spawnSeaGroup(ServerLevel level, ServerPlayer player, Weighted pick, int count, long moonSerial, RandomSource random) {
+        BlockPos anchor = findSeaPosition(level, player, pick.type, random, null);
+        if (anchor == null) {
+            return false;
+        }
+        spawnOne(level, pick.type, anchor, moonSerial, random);
+        for (int i = 1; i < count; i++) {
+            BlockPos near = findSeaPosition(level, player, pick.type, random, anchor);
+            if (near != null) {
+                spawnOne(level, pick.type, near, moonSerial, random);
+            }
+        }
+        return true;
+    }
+
+    /** A spot in open water, a few blocks under the surface, 12 to 32 blocks from the player. */
+    private static BlockPos findSeaPosition(ServerLevel level, ServerPlayer player, EntityType<?> type, RandomSource random, BlockPos around) {
+        for (int attempt = 0; attempt < POSITION_TRIES * 2; attempt++) {
+            int x;
+            int z;
+            if (around == null) {
+                double angle = random.nextDouble() * Math.PI * 2.0;
+                double distance = 12 + random.nextDouble() * 20;
+                x = Mth.floor(player.getX() + Math.cos(angle) * distance);
+                z = Mth.floor(player.getZ() + Math.sin(angle) * distance);
+            } else {
+                x = around.getX() + random.nextInt(7) - 3;
+                z = around.getZ() + random.nextInt(7) - 3;
+            }
+            if (!level.hasChunkAt(new BlockPos(x, 0, z))) {
+                continue;
+            }
+            int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z) - 1;
+            if (!isWaterAt(level, new BlockPos(x, top, z))) {
+                continue; // not open water here
+            }
+            int depth = 0;
+            while (depth < 24 && isWaterAt(level, new BlockPos(x, top - depth - 1, z))) {
+                depth++;
+            }
+            if (depth < 2) {
+                continue; // too shallow
+            }
+            int y = top - 1 - random.nextInt(Math.min(depth, 10));
+            BlockPos pos = new BlockPos(x, y, z);
+            AABB box = type.getAABB(x + 0.5, y, z + 0.5);
+            if (!level.noCollision(box)) {
+                continue;
+            }
+            if (tooCloseToPlayers(level, pos, 8.0)) {
                 continue;
             }
             return pos;

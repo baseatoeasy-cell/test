@@ -43,10 +43,12 @@ public final class BMConfig {
     public static final ForgeConfigSpec.BooleanValue ENCHANTS_IN_TRADES;
     public static final ForgeConfigSpec.ConfigValue<List<? extends String>> LUNAR_BOOK_CHESTS;
     public static final ForgeConfigSpec.BooleanValue MERCHANT_LUNAR_BOOK;
+    public static final ForgeConfigSpec.IntValue MERCHANT_LUNAR_BOOK_LEVEL;
 
     // ---------------- Behemoth Moon: spawns ----------------
     public static final ForgeConfigSpec.ConfigValue<List<? extends String>> GROUND_MOBS;
     public static final ForgeConfigSpec.ConfigValue<List<? extends String>> FLYING_MOBS;
+    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> SEA_MOBS;
     public static final ForgeConfigSpec.IntValue MAX_MOBS_PER_PLAYER;
     public static final ForgeConfigSpec.DoubleValue FLYING_SHARE;
     public static final ForgeConfigSpec.IntValue SPAWN_INTERVAL_SECONDS;
@@ -152,6 +154,27 @@ public final class BMConfig {
                         "saintsdragons:whettled, 8, 1, 2",
                         "mowziesmobs:naga, 6, 1, 1"
                 ), o -> o instanceof String s && MOB_ENTRY.matcher(s).matches());
+        SEA_MOBS = b.comment("Sea monsters: used for a player who is IN or ON water (swimming, in a boat, on a raft),",
+                        "so nobody escapes the moon by going to sea. Spawned under the water surface around that player.",
+                        "Leave empty to disable.")
+                .defineListAllowEmpty("sea_mobs", List.of(
+                        // L_Ender's Cataclysm
+                        "cataclysm:deepling_brute, 10, 1, 2",
+                        "cataclysm:deepling_angler, 8, 1, 2",
+                        "cataclysm:deepling_warlock, 5, 1, 1",
+                        "cataclysm:deepling_priest, 5, 1, 1",
+                        "cataclysm:lionfish, 6, 1, 3",
+                        "cataclysm:coralssus, 2, 1, 1",
+                        // Upgrade Aquatic
+                        "upgrade_aquatic:great_thrasher, 5, 1, 1",
+                        "upgrade_aquatic:thrasher, 9, 1, 2",
+                        // Alex's Caves
+                        "alexscaves:deep_one_knight, 7, 1, 2",
+                        "alexscaves:deep_one_mage, 4, 1, 1",
+                        // Ice and Fire
+                        "iceandfire:siren, 3, 1, 1",
+                        "iceandfire:sea_serpent, 2, 1, 1"
+                ), o -> o instanceof String s && MOB_ENTRY.matcher(s).matches());
         MAX_MOBS_PER_PLAYER = b.comment("Maximum Behemoth mobs alive around each player (within ~96 blocks). Few, but tough.")
                 .defineInRange("max_mobs_per_player", 10, 0, 100);
         FLYING_SHARE = b.comment("Part of those that can be flyers (0.25 = at most 25% flyers, the rest walks). 0 = no flyers.")
@@ -254,8 +277,10 @@ public final class BMConfig {
                         "minecraft:chests/simple_dungeon, 6",
                         "minecraft:chests/abandoned_mineshaft, 4"
                 ), o -> o instanceof String s && WEIGHT_ENTRY.matcher(s).matches());
-        MERCHANT_LUNAR_BOOK = b.comment("The Happy Day merchant also sells one random Behemoth enchanted book (level I).")
+        MERCHANT_LUNAR_BOOK = b.comment("The Happy Day merchant also sells one random Behemoth enchanted book.")
                 .define("merchant_sells_lunar_book", true);
+        MERCHANT_LUNAR_BOOK_LEVEL = b.comment("Level of that book (3 = the maximum of the three lunar enchantments).")
+                .defineInRange("merchant_lunar_book_level", 3, 1, 3);
         b.pop();
 
         b.comment(
@@ -445,9 +470,14 @@ public final class BMConfig {
         return spawnEntries(get(FLYING_MOBS), true);
     }
 
+    public static List<SpawnEntry> seaMobs() {
+        return spawnEntries(get(SEA_MOBS), false);
+    }
+
     public static List<SpawnEntry> allMobs() {
         List<SpawnEntry> all = new ArrayList<>(groundMobs());
         all.addAll(flyingMobs());
+        all.addAll(seaMobs());
         return all;
     }
 

@@ -387,14 +387,32 @@ public final class MoonTracker {
         if (event.getEntity().getType().getCategory() != MobCategory.MONSTER) {
             return;
         }
-        // During the moon only our own spawner (MobSpawnType.EVENT) may add hostile mobs.
+        // ONLY two cases block natural hostile spawns; every other night (Blue, Blood, Harvest, Super, ordinary...)
+        // is left completely alone.
+        // 1. The Behemoth Moon: only our own spawner (MobSpawnType.EVENT) may add hostile mobs.
         if (isBehemothActive(level)) {
             event.setSpawnCancelled(true);
+            blockedSpawns++;
             return;
         }
+        // 2. The Happy Day (daytime only).
         if (BMConfig.getB(BMConfig.HAPPY_BLOCK_HOSTILES) && isHappyDay(level)) {
             event.setSpawnCancelled(true);
+            blockedSpawns++;
         }
+    }
+
+    /** Natural hostile spawns this mod cancelled since the current moon / Happy Day began (for /behemothmoon status). */
+    private static long blockedSpawns = 0;
+    private static String blockingState = "";
+
+    public static long blockedSpawns(ServerLevel level) {
+        String state = isBehemothActive(level) ? "moon" : isHappyDay(level) ? "happy" : "none";
+        if (!state.equals(blockingState)) {
+            blockingState = state;
+            blockedSpawns = 0;
+        }
+        return blockedSpawns;
     }
 
     @SubscribeEvent
