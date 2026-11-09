@@ -1,0 +1,23 @@
+{
+  "parent": "rottweilercompanions:max_stat",
+  "display": {
+    "icon": {
+      "item": "minecraft:enchanted_golden_apple"
+    },
+    "title": {
+      "translate": "advancements.rottweilercompanions.all_max.title"
+    },
+    "description": {
+      "translate": "advancements.rottweilercompanions.all_max.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

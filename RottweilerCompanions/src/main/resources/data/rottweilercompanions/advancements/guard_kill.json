@@ -1,0 +1,23 @@
+{
+  "parent": "rottweilercompanions:grown_up",
+  "display": {
+    "icon": {
+      "item": "minecraft:iron_sword"
+    },
+    "title": {
+      "translate": "advancements.rottweilercompanions.guard_kill.title"
+    },
+    "description": {
+      "translate": "advancements.rottweilercompanions.guard_kill.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

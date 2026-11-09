@@ -1,0 +1,23 @@
+{
+  "parent": "rottweilercompanions:grown_up",
+  "display": {
+    "icon": {
+      "item": "rottweilercompanions:rottweiler_armor_iron"
+    },
+    "title": {
+      "translate": "advancements.rottweilercompanions.armored.title"
+    },
+    "description": {
+      "translate": "advancements.rottweilercompanions.armored.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

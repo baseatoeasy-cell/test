@@ -1,5 +1,7 @@
 package fr.arthagame.rottweilercompanions.entity;
 
+import fr.arthagame.rottweilercompanions.ModAdvancements;
+import fr.arthagame.rottweilercompanions.item.DogArmorItem;
 import fr.arthagame.rottweilercompanions.item.RottweilerCollarItem;
 import fr.arthagame.rottweilercompanions.menu.RottweilerMenu;
 import fr.arthagame.rottweilercompanions.registry.ModEntities;
@@ -31,6 +33,7 @@ import net.minecraft.world.entity.NeutralMob;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
@@ -63,6 +66,7 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 
 import javax.annotation.Nullable;
 import java.util.EnumSet;
+import java.util.UUID;
 
 public class RottweilerEntity extends TamableAnimal implements GeoEntity {
     private static final EntityDataAccessor<Integer> DATA_MODE = SynchedEntityData.defineId(RottweilerEntity.class, EntityDataSerializers.INT);
@@ -72,6 +76,13 @@ public class RottweilerEntity extends TamableAnimal implements GeoEntity {
     private static final EntityDataAccessor<Integer> DATA_GROWTH = SynchedEntityData.defineId(RottweilerEntity.class, EntityDataSerializers.INT);
     /** Sous l'effet du Biscuit de rage (yeux rouges). */
     private static final EntityDataAccessor<Boolean> DATA_ENRAGED = SynchedEntityData.defineId(RottweilerEntity.class, EntityDataSerializers.BOOLEAN);
+    /** Armure portée (synchronisée pour l'affichage). */
+    private static final EntityDataAccessor<ItemStack> DATA_ARMOR = SynchedEntityData.defineId(RottweilerEntity.class, EntityDataSerializers.ITEM_STACK);
+    private static final UUID ARMOR_UUID = UUID.fromString("6c1b2c55-6f0e-4b7e-9d1e-2d4f3a7b9e01");
+    private static final UUID ARMOR_TOUGHNESS_UUID = UUID.fromString("6c1b2c55-6f0e-4b7e-9d1e-2d4f3a7b9e02");
+    private static final UUID ARMOR_KNOCKBACK_UUID = UUID.fromString("6c1b2c55-6f0e-4b7e-9d1e-2d4f3a7b9e03");
+    /** Bouton du menu : retirer l'armure. */
+    public static final int BUTTON_REMOVE_ARMOR = 20;
 
     /** Âge de départ d'un chiot (en ticks). */
     public static final int PUPPY_START_AGE = -120000;
@@ -284,6 +295,7 @@ public class RottweilerEntity extends TamableAnimal implements GeoEntity {
         this.entityData.define(DATA_PETTING, false);
         this.entityData.define(DATA_GROWTH, 0);
         this.entityData.define(DATA_ENRAGED, false);
+        this.entityData.define(DATA_ARMOR, ItemStack.EMPTY);
     }
 
     // ------------------------------------------------------------------ modes
@@ -413,6 +425,36 @@ public class RottweilerEntity extends TamableAnimal implements GeoEntity {
         return BASE_LYING_REGEN_PER_TICK * (float) (1.0D + getStatBonus(DogStat.RECOVERY));
     }
 
+    public ItemStack getArmorStack() {
+        return this.entityData.get(DATA_ARMOR);
+    }
+
+    /** Équipe (ou retire avec ItemStack.EMPTY) l'armure et met à jour les attributs. */
+    public void setArmorStack(ItemStack stack) {
+        this.entityData.set(DATA_ARMOR, stack.copy());
+        if (this.level().isClientSide) return;
+        AttributeInstance armorAttr = this.getAttribute(Attributes.ARMOR);
+        AttributeInstance toughAttr = this.getAttribute(Attributes.ARMOR_TOUGHNESS);
+        AttributeInstance kbAttr = this.getAttribute(Attributes.KNOCKBACK_RESISTANCE);
+        if (armorAttr != null) armorAttr.removeModifier(ARMOR_UUID);
+        if (toughAttr != null) toughAttr.removeModifier(ARMOR_TOUGHNESS_UUID);
+        if (kbAttr != null) kbAttr.removeModifier(ARMOR_KNOCKBACK_UUID);
+        if (stack.getItem() instanceof DogArmorItem armor) {
+            if (armorAttr != null) armorAttr.addTransientModifier(new AttributeModifier(ARMOR_UUID, "Rottweiler armor", armor.armor(), AttributeModifier.Operation.ADDITION));
+            if (toughAttr != null && armor.toughness() > 0) toughAttr.addTransientModifier(new AttributeModifier(ARMOR_TOUGHNESS_UUID, "Rottweiler armor toughness", armor.toughness(), AttributeModifier.Operation.ADDITION));
+            if (kbAttr != null && armor.knockbackResistance() > 0) kbAttr.addTransientModifier(new AttributeModifier(ARMOR_KNOCKBACK_UUID, "Rottweiler armor knockback", armor.knockbackResistance(), AttributeModifier.Operation.ADDITION));
+        }
+    }
+
+    private void giveOrDrop(Player player, ItemStack stack) {
+        if (stack.isEmpty()) return;
+        if (!player.getInventory().add(stack)) player.drop(stack, false);
+    }
+
+    private void awardOwner(String id) {
+        if (this.getOwner() instanceof ServerPlayer player) ModAdvancements.award(player, id);
+    }
+
     public boolean isEnraged() {
         return this.entityData.get(DATA_ENRAGED);
     }
@@ -429,6 +471,7 @@ public class RottweilerEntity extends TamableAnimal implements GeoEntity {
         this.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, RAGE_DURATION, 1));
         this.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, RAGE_DURATION, 0));
         this.addEffect(new MobEffectInstance(MobEffects.REGENERATION, RAGE_DURATION, 0));
+        this.awardOwner("rage");
         this.playSound(ModSounds.GROWL.get(), 1.2F, this.getVoicePitch() * 0.95F);
         if (this.level() instanceof ServerLevel server) {
             server.sendParticles(ParticleTypes.ANGRY_VILLAGER, this.getX(), this.getY() + this.getBbHeight() + 0.2D, this.getZ(), 5, 0.4D, 0.2D, 0.4D, 0.0D);
@@ -452,7 +495,12 @@ public class RottweilerEntity extends TamableAnimal implements GeoEntity {
             leveled = true;
         }
         if (this.dogLevel >= MAX_LEVEL) this.dogXp = 0;
-        if (leveled) onLevelUp();
+        if (leveled) {
+            onLevelUp();
+            if (this.dogLevel >= 10) this.awardOwner("level_10");
+            if (this.dogLevel >= 25) this.awardOwner("level_25");
+            if (this.dogLevel >= MAX_LEVEL) this.awardOwner("level_max");
+        }
     }
 
     private void onLevelUp() {
@@ -471,6 +519,7 @@ public class RottweilerEntity extends TamableAnimal implements GeoEntity {
     public void onKilledEntity(LivingEntity victim) {
         if (this.level().isClientSide) return;
         this.kills = Math.min(32000, this.kills + 1);
+        if (this.getMode() == DogMode.GUARD && victim instanceof net.minecraft.world.entity.monster.Enemy) this.awardOwner("guard_kill");
         int xp = (int) Math.min(150, 2 + Math.round(victim.getMaxHealth() * 0.6F));
         this.addDogXp(xp);
     }
@@ -481,6 +530,12 @@ public class RottweilerEntity extends TamableAnimal implements GeoEntity {
         this.skillPoints--;
         this.statRanks[stat.ordinal()]++;
         this.applyStats(this.getGrowthPercent());
+        if (getStatRank(stat) >= DogStat.MAX_RANK) {
+            this.awardOwner("max_stat");
+            boolean all = true;
+            for (DogStat s : DogStat.values()) all &= getStatRank(s) >= DogStat.MAX_RANK;
+            if (all) this.awardOwner("all_max");
+        }
         this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.NEUTRAL, 0.6F, 0.8F + 0.1F * getStatRank(stat) / 2.0F);
         return true;
     }
@@ -497,6 +552,14 @@ public class RottweilerEntity extends TamableAnimal implements GeoEntity {
             this.commandMode(mode);
             if (mode == DogMode.GUARD) this.playSound(ModSounds.BARK.get(), 1.0F, this.getVoicePitch());
             else this.playSound(ModSounds.WOOF.get(), mode == DogMode.LIE ? 0.6F : 0.85F, this.getVoicePitch());
+            return true;
+        }
+        if (id == BUTTON_REMOVE_ARMOR) {
+            ItemStack armor = this.getArmorStack();
+            if (armor.isEmpty()) return false;
+            this.setArmorStack(ItemStack.EMPTY);
+            this.giveOrDrop(player, armor);
+            this.playSound(SoundEvents.ARMOR_EQUIP_GENERIC, 0.8F, 0.9F);
             return true;
         }
         DogStat stat = DogStat.byIndex(id - BUTTON_STAT_OFFSET);
@@ -666,10 +729,27 @@ public class RottweilerEntity extends TamableAnimal implements GeoEntity {
         if (isMeat(stack)) {
             if (!client) {
                 this.heal(4.0F);
+                boolean wasAdult = this.getGrowthPercent() >= 100;
                 if (this.getAge() < 0) this.setAge(Math.min(0, this.getAge() + GROWTH_PER_MEAT));
                 this.synchronizeGrowthStage();
+                if (!wasAdult && this.getGrowthPercent() >= 100) this.awardOwner("grown_up");
                 startEating();
                 if (!player.getAbilities().instabuild) stack.shrink(1);
+            }
+            return InteractionResult.sidedSuccess(client);
+        }
+
+        if (stack.getItem() instanceof DogArmorItem armorItem) {
+            if (!client) {
+                ItemStack old = this.getArmorStack();
+                ItemStack toWear = stack.copy();
+                toWear.setCount(1);
+                this.setArmorStack(toWear);
+                if (!player.getAbilities().instabuild) stack.shrink(1);
+                this.giveOrDrop(player, old);
+                this.playSound(armorItem.equipSound(), 1.0F, 1.0F);
+                this.awardOwner("armored");
+                if ("netherite".equals(armorItem.tier())) this.awardOwner("netherite_armor");
             }
             return InteractionResult.sidedSuccess(client);
         }
@@ -777,6 +857,7 @@ public class RottweilerEntity extends TamableAnimal implements GeoEntity {
         this.writeProgress(progress);
         tag.put("RottweilerProgress", progress);
         tag.putInt("RageTicks", this.rageTicks);
+        if (!this.getArmorStack().isEmpty()) tag.put("DogArmor", this.getArmorStack().save(new CompoundTag()));
         if (this.guardPos != null) {
             tag.putInt("GuardX", this.guardPos.getX());
             tag.putInt("GuardY", this.guardPos.getY());
@@ -789,6 +870,7 @@ public class RottweilerEntity extends TamableAnimal implements GeoEntity {
         super.readAdditionalSaveData(tag);
         if (tag.contains("RottweilerProgress")) this.readProgress(tag.getCompound("RottweilerProgress"));
         this.rageTicks = tag.getInt("RageTicks");
+        this.setArmorStack(tag.contains("DogArmor") ? ItemStack.of(tag.getCompound("DogArmor")) : ItemStack.EMPTY);
         if (tag.contains("GuardX")) this.guardPos = new BlockPos(tag.getInt("GuardX"), tag.getInt("GuardY"), tag.getInt("GuardZ"));
         this.synchronizeGrowthStage();
         this.setMode(DogMode.byIndex(tag.getInt("RottweilerMode")));

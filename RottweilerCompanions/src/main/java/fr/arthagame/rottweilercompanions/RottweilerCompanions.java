@@ -40,5 +40,10 @@ public class RottweilerCompanions {
             event.accept(ModItems.DOG_BISCUIT);
             event.accept(ModItems.RAGE_BISCUIT);
         }
+        if (event.getTabKey() == CreativeModeTabs.COMBAT) {
+            event.accept(ModItems.ARMOR_IRON);
+            event.accept(ModItems.ARMOR_DIAMOND);
+            event.accept(ModItems.ARMOR_NETHERITE);
+        }
     }
 }

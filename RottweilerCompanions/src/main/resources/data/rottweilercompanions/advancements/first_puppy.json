@@ -1,0 +1,23 @@
+{
+  "parent": "rottweilercompanions:root",
+  "display": {
+    "icon": {
+      "item": "rottweilercompanions:lineage_seal"
+    },
+    "title": {
+      "translate": "advancements.rottweilercompanions.first_puppy.title"
+    },
+    "description": {
+      "translate": "advancements.rottweilercompanions.first_puppy.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

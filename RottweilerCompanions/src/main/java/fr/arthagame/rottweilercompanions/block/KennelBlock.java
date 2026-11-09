@@ -83,6 +83,9 @@ public class KennelBlock extends Block {
         level.playSound(null, pos, ModSounds.WOOF.get(), SoundSource.NEUTRAL, 0.9F, collar ? 1.0F : 1.35F);
         serverLevel.sendParticles(collar ? ParticleTypes.HAPPY_VILLAGER : ParticleTypes.HEART,
                 pos.getX() + 0.5D, pos.getY() + 1.4D, pos.getZ() + 0.5D, 6, 0.4D, 0.3D, 0.4D, 0.0D);
+        if (player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
+            fr.arthagame.rottweilercompanions.ModAdvancements.award(serverPlayer, collar ? "revived" : "first_puppy");
+        }
         if (collar) {
             player.displayClientMessage(Component.translatable("message.rottweilercompanions.revived", dog.getDisplayName()), true);
         }

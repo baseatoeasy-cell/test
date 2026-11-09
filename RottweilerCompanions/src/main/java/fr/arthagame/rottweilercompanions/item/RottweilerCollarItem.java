@@ -21,6 +21,7 @@ public class RottweilerCollarItem extends Item {
     public static final String TAG_DATA = "RottweilerData";
     public static final String TAG_AGE = "DogAge";
     public static final String TAG_NAME = "DogName";
+    public static final String TAG_ARMOR = "DogArmor";
 
     public RottweilerCollarItem(Properties properties) {
         super(properties);
@@ -34,6 +35,7 @@ public class RottweilerCollarItem extends Item {
         if (dog.hasCustomName() && dog.getCustomName() != null) {
             data.putString(TAG_NAME, Component.Serializer.toJson(dog.getCustomName()));
         }
+        if (!dog.getArmorStack().isEmpty()) data.put(TAG_ARMOR, dog.getArmorStack().save(new CompoundTag()));
         stack.getOrCreateTag().put(TAG_DATA, data);
         return stack;
     }
@@ -53,6 +55,7 @@ public class RottweilerCollarItem extends Item {
         }
         dog.readProgress(data);
         dog.setAge(data.contains(TAG_AGE) ? data.getInt(TAG_AGE) : 0);
+        if (data.contains(TAG_ARMOR)) dog.setArmorStack(ItemStack.of(data.getCompound(TAG_ARMOR)));
         if (data.contains(TAG_NAME)) {
             Component name = Component.Serializer.fromJson(data.getString(TAG_NAME));
             if (name != null) dog.setCustomName(name);
@@ -73,6 +76,9 @@ public class RottweilerCollarItem extends Item {
                 if (name != null) tooltip.add(name.copy().withStyle(ChatFormatting.GOLD));
             }
             tooltip.add(Component.translatable("tooltip.rottweilercompanions.collar.level", data.getInt("Level")).withStyle(ChatFormatting.GRAY));
+            if (data.contains(TAG_ARMOR)) {
+                tooltip.add(ItemStack.of(data.getCompound(TAG_ARMOR)).getHoverName().copy().withStyle(ChatFormatting.BLUE));
+            }
         }
         tooltip.add(Component.translatable("tooltip.rottweilercompanions.collar").withStyle(ChatFormatting.DARK_GRAY));
     }

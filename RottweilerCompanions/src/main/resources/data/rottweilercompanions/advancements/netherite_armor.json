@@ -1,0 +1,23 @@
+{
+  "parent": "rottweilercompanions:armored",
+  "display": {
+    "icon": {
+      "item": "rottweilercompanions:rottweiler_armor_netherite"
+    },
+    "title": {
+      "translate": "advancements.rottweilercompanions.netherite_armor.title"
+    },
+    "description": {
+      "translate": "advancements.rottweilercompanions.netherite_armor.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

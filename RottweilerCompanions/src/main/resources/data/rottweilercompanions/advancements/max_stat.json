@@ -1,0 +1,23 @@
+{
+  "parent": "rottweilercompanions:grown_up",
+  "display": {
+    "icon": {
+      "item": "minecraft:experience_bottle"
+    },
+    "title": {
+      "translate": "advancements.rottweilercompanions.max_stat.title"
+    },
+    "description": {
+      "translate": "advancements.rottweilercompanions.max_stat.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

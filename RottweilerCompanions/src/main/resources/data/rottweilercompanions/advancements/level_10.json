@@ -1,0 +1,23 @@
+{
+  "parent": "rottweilercompanions:grown_up",
+  "display": {
+    "icon": {
+      "item": "rottweilercompanions:dog_biscuit"
+    },
+    "title": {
+      "translate": "advancements.rottweilercompanions.level_10.title"
+    },
+    "description": {
+      "translate": "advancements.rottweilercompanions.level_10.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

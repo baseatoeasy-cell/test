@@ -1,0 +1,23 @@
+{
+  "parent": "rottweilercompanions:first_puppy",
+  "display": {
+    "icon": {
+      "item": "rottweilercompanions:rottweiler_collar"
+    },
+    "title": {
+      "translate": "advancements.rottweilercompanions.revived.title"
+    },
+    "description": {
+      "translate": "advancements.rottweilercompanions.revived.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

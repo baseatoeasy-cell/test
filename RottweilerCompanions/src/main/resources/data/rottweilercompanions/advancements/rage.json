@@ -1,0 +1,23 @@
+{
+  "parent": "rottweilercompanions:grown_up",
+  "display": {
+    "icon": {
+      "item": "rottweilercompanions:rage_biscuit"
+    },
+    "title": {
+      "translate": "advancements.rottweilercompanions.rage.title"
+    },
+    "description": {
+      "translate": "advancements.rottweilercompanions.rage.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

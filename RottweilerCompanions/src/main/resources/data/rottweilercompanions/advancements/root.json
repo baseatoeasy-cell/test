@@ -1,0 +1,50 @@
+{
+  "display": {
+    "icon": {
+      "item": "rottweilercompanions:rottweiler_kennel"
+    },
+    "title": {
+      "translate": "advancements.rottweilercompanions.root.title"
+    },
+    "description": {
+      "translate": "advancements.rottweilercompanions.root.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "minecraft:textures/block/spruce_planks.png"
+  },
+  "criteria": {
+    "kennel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "rottweilercompanions:rottweiler_kennel"
+            ]
+          }
+        ]
+      }
+    },
+    "seal": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "rottweilercompanions:lineage_seal"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "kennel",
+      "seal"
+    ]
+  ]
+}

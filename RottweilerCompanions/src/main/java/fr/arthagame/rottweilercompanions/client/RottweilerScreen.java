@@ -11,6 +11,7 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -51,6 +52,7 @@ public class RottweilerScreen extends AbstractContainerScreen<RottweilerMenu> {
     private int tab = lastTab;
     private Button ordersTab;
     private Button statsTab;
+    private Button removeArmorButton;
     private final List<Button> modeButtons = new ArrayList<>();
     private final List<Button> statButtons = new ArrayList<>();
 
@@ -84,6 +86,10 @@ public class RottweilerScreen extends AbstractContainerScreen<RottweilerMenu> {
             modeButtons.add(this.addRenderableWidget(button));
         }
 
+        removeArmorButton = this.addRenderableWidget(Button.builder(Component.translatable("gui.rottweilercompanions.armor.remove"),
+                        b -> sendButton(RottweilerEntity.BUTTON_REMOVE_ARMOR))
+                .bounds(x + RIGHT_W - 50, y + 166, 50, 16).build());
+
         for (DogStat stat : DogStat.values()) {
             int by = y + STATS_ROW_Y + stat.ordinal() * STATS_ROW_H;
             Button button = Button.builder(Component.literal("+"), b -> sendButton(RottweilerEntity.BUTTON_STAT_OFFSET + stat.ordinal()))
@@ -112,6 +118,9 @@ public class RottweilerScreen extends AbstractContainerScreen<RottweilerMenu> {
         ordersTab.active = !orders;
         statsTab.active = orders;
         for (Button b : modeButtons) b.visible = orders;
+        RottweilerEntity dog = this.menu.getDog();
+        removeArmorButton.visible = orders;
+        removeArmorButton.active = dog != null && !dog.getArmorStack().isEmpty();
         int points = this.menu.get(RottweilerMenu.D_POINTS);
         for (DogStat stat : DogStat.values()) {
             Button b = statButtons.get(stat.ordinal());
@@ -206,9 +215,24 @@ public class RottweilerScreen extends AbstractContainerScreen<RottweilerMenu> {
         }
         int x = l + RIGHT_X;
         int y = t + 94;
-        g.fill(x, y, x + RIGHT_W, t + 186, C_INSET);
+        g.fill(x, y, x + RIGHT_W, t + 152, C_INSET);
         g.drawString(this.font, Component.translatable("gui.rottweilercompanions.current_mode", Component.translatable(current.translationKey())), x + 5, y + 5, C_ACCENT, false);
         g.drawWordWrap(this.font, Component.translatable(current.descriptionKey()), x + 5, y + 18, RIGHT_W - 10, C_TEXT);
+
+        // armure
+        int ay = t + 158;
+        g.fill(x, ay, x + RIGHT_W, t + 188, C_INSET);
+        g.fill(x + 4, ay + 6, x + 22, ay + 24, C_BORDER);
+        g.fill(x + 5, ay + 7, x + 21, ay + 23, C_TRACK);
+        RottweilerEntity dog = this.menu.getDog();
+        ItemStack armor = dog != null ? dog.getArmorStack() : ItemStack.EMPTY;
+        g.drawString(this.font, Component.translatable("gui.rottweilercompanions.armor"), x + 26, ay + 4, C_MUTED, false);
+        if (!armor.isEmpty()) {
+            g.renderItem(armor, x + 5, ay + 7);
+            g.drawString(this.font, Component.translatable("gui.rottweilercompanions.armor.points", fmt0(this.menu.get(RottweilerMenu.D_ARMOR) / 10.0F)), x + 26, ay + 16, C_ACCENT, false);
+        } else {
+            g.drawString(this.font, Component.translatable("gui.rottweilercompanions.armor.none"), x + 26, ay + 16, C_TEXT, false);
+        }
     }
 
     private void renderStats(GuiGraphics g, int l, int t) {
