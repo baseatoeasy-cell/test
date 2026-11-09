@@ -1,0 +1,80 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:item_exists",
+          "item": "mysticalagriculture:prosperity_shard"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "pattern": [
+          "PGP",
+          "MHM",
+          "PDP"
+        ],
+        "key": {
+          "P": {
+            "item": "mysticalagriculture:prosperity_shard"
+          },
+          "G": {
+            "item": "minecraft:golden_carrot"
+          },
+          "M": {
+            "item": "minecraft:glistering_melon_slice"
+          },
+          "D": {
+            "item": "minecraft:diamond"
+          },
+          "H": {
+            "item": "behemothmoon:seal_harvest_moon"
+          }
+        },
+        "result": {
+          "item": "behemothmoon:seal_super_harvest_moon",
+          "count": 1
+        }
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "forge:true"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "pattern": [
+          "PGP",
+          "MHM",
+          "PDP"
+        ],
+        "key": {
+          "P": {
+            "item": "minecraft:emerald"
+          },
+          "G": {
+            "item": "minecraft:golden_carrot"
+          },
+          "M": {
+            "item": "minecraft:glistering_melon_slice"
+          },
+          "D": {
+            "item": "minecraft:diamond"
+          },
+          "H": {
+            "item": "behemothmoon:seal_harvest_moon"
+          }
+        },
+        "result": {
+          "item": "behemothmoon:seal_super_harvest_moon",
+          "count": 1
+        }
+      }
+    }
+  ]
+}

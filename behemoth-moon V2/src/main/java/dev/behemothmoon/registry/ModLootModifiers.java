@@ -1,0 +1,21 @@
+package dev.behemothmoon.registry;
+
+import com.mojang.serialization.Codec;
+import dev.behemothmoon.BehemothMoon;
+import dev.behemothmoon.world.HappyDayCropModifier;
+import net.minecraftforge.common.loot.IGlobalLootModifier;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+
+public final class ModLootModifiers {
+
+    public static final DeferredRegister<Codec<? extends IGlobalLootModifier>> SERIALIZERS =
+            DeferredRegister.create(ForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, BehemothMoon.MOD_ID);
+
+    public static final RegistryObject<Codec<HappyDayCropModifier>> HAPPY_DAY_CROPS =
+            SERIALIZERS.register("happy_day_crops", HappyDayCropModifier.CODEC);
+
+    private ModLootModifiers() {
+    }
+}

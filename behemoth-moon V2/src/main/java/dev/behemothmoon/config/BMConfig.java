@@ -1,0 +1,489 @@
+package dev.behemothmoon.config;
+
+import net.minecraft.resources.ResourceLocation;
+import net.minecraftforge.common.ForgeConfigSpec;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.regex.Pattern;
+
+/**
+ * Everything players / pack makers can tune. File: config/behemothmoon-common.toml
+ * <p>
+ * Settings marked [WORLD RESTART] end up inside the Enhanced Celestials lunar event and are applied when a
+ * world is loaded. Everything else is read live.
+ */
+public final class BMConfig {
+
+    private static final Pattern MOB_ENTRY = Pattern.compile("^\\s*[a-z0-9_.-]+:[a-z0-9_./-]+\\s*(,\\s*\\d+\\s*){0,3}$");
+    private static final Pattern EFFECT_ENTRY = Pattern.compile("^\\s*[a-z0-9_.-]+:[a-z0-9_./-]+\\s*(,\\s*\\d+\\s*)?$");
+    private static final Pattern TRADE_ENTRY = Pattern.compile(
+            "^\\s*[a-z0-9_.-]+:[a-z0-9_./-]+\\s*,\\s*\\d+\\s*,\\s*[a-z0-9_.-]+:[a-z0-9_./-]+\\s*,\\s*\\d+\\s*(,\\s*\\d+\\s*)?$");
+    private static final Pattern WEIGHT_ENTRY = Pattern.compile("^\\s*[a-z0-9_.-]+:[a-z0-9_./-]+\\s*,\\s*\\d+\\s*$");
+    private static final Pattern HEX_COLOR = Pattern.compile("^#?[0-9a-fA-F]{6}$");
+
+    public static final ForgeConfigSpec SPEC;
+
+    // ---------------- Behemoth Moon: frequency ----------------
+    public static final ForgeConfigSpec.DoubleValue CHANCE;
+    public static final ForgeConfigSpec.IntValue MIN_NIGHTS_BETWEEN;
+    public static final ForgeConfigSpec.ConfigValue<List<? extends Integer>> MOON_PHASES;
+    public static final ForgeConfigSpec.BooleanValue BLOCK_SLEEPING;
+
+    // ---------------- Moon cycle ----------------
+    public static final ForgeConfigSpec.BooleanValue CYCLE_ENABLED;
+    public static final ForgeConfigSpec.IntValue CYCLE_INTERVAL;
+    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> CYCLE_WEIGHTS;
+
+    // ---------------- Behemoth Moon: spawns ----------------
+    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> GROUND_MOBS;
+    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> FLYING_MOBS;
+    public static final ForgeConfigSpec.IntValue MAX_MOBS_PER_PLAYER;
+    public static final ForgeConfigSpec.DoubleValue FLYING_SHARE;
+    public static final ForgeConfigSpec.IntValue SPAWN_INTERVAL_SECONDS;
+    public static final ForgeConfigSpec.IntValue SPAWN_DISTANCE_MIN;
+    public static final ForgeConfigSpec.IntValue SPAWN_DISTANCE_MAX;
+    public static final ForgeConfigSpec.DoubleValue BEHEMOTH_XP_MULTIPLIER;
+    public static final ForgeConfigSpec.BooleanValue DESPAWN_WHEN_MOON_ENDS;
+
+    // ---------------- Behemoth Moon: messages / visuals ----------------
+    public static final ForgeConfigSpec.ConfigValue<String> MOON_NAME;
+    public static final ForgeConfigSpec.ConfigValue<String> RISE_MESSAGE;
+    public static final ForgeConfigSpec.ConfigValue<String> SET_MESSAGE;
+    public static final ForgeConfigSpec.ConfigValue<String> MESSAGE_COLOR;
+    public static final ForgeConfigSpec.ConfigValue<String> MOON_COLOR;
+    public static final ForgeConfigSpec.ConfigValue<String> SKY_LIGHT_COLOR;
+    public static final ForgeConfigSpec.DoubleValue MOON_SIZE;
+    public static final ForgeConfigSpec.BooleanValue CUSTOM_MOON_TEXTURE;
+    public static final ForgeConfigSpec.BooleanValue RISE_SOUND;
+    public static final ForgeConfigSpec.DoubleValue RISE_SOUND_VOLUME;
+    public static final ForgeConfigSpec.BooleanValue AMBIENT_MUSIC;
+
+    // ---------------- Happy Day ----------------
+    public static final ForgeConfigSpec.BooleanValue HAPPY_ENABLED;
+    public static final ForgeConfigSpec.ConfigValue<String> HAPPY_START_MESSAGE;
+    public static final ForgeConfigSpec.ConfigValue<String> HAPPY_END_MESSAGE;
+    public static final ForgeConfigSpec.ConfigValue<String> HAPPY_COLOR;
+    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> HAPPY_EFFECTS;
+    public static final ForgeConfigSpec.BooleanValue HAPPY_BLOCK_HOSTILES;
+    public static final ForgeConfigSpec.DoubleValue HAPPY_XP_MULTIPLIER;
+    public static final ForgeConfigSpec.DoubleValue HAPPY_CROP_MULTIPLIER;
+    public static final ForgeConfigSpec.BooleanValue HAPPY_HEAL;
+    public static final ForgeConfigSpec.BooleanValue HAPPY_FIREWORKS;
+    public static final ForgeConfigSpec.BooleanValue HAPPY_SOUND;
+
+    // ---------------- Happy Day merchant ----------------
+    public static final ForgeConfigSpec.BooleanValue MERCHANT_ENABLED;
+    public static final ForgeConfigSpec.ConfigValue<String> MERCHANT_NAME;
+    public static final ForgeConfigSpec.IntValue MERCHANT_RANDOM_OFFERS;
+    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> MERCHANT_GUARANTEED;
+    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> MERCHANT_POOL;
+
+    // ---------------- Client visuals ----------------
+    public static final ForgeConfigSpec.BooleanValue FOG_ENABLED;
+    public static final ForgeConfigSpec.DoubleValue FOG_DISTANCE_FACTOR;
+    public static final ForgeConfigSpec.DoubleValue FOG_TINT_STRENGTH;
+    public static final ForgeConfigSpec.ConfigValue<String> FOG_COLOR;
+    public static final ForgeConfigSpec.BooleanValue HOURGLASS_ACTIONBAR;
+
+    static {
+        ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
+
+        b.comment(
+                "==============================================================",
+                " BEHEMOTH MOON - a violet-scarlet moon for Enhanced Celestials",
+                "==============================================================",
+                " Settings marked [WORLD RESTART] are baked into the Enhanced Celestials event when a world loads:",
+                " after changing them, restart the world, then run  /ec lunarForecast recompute",
+                " Everything else applies live.",
+                " Force the moon for testing:  /ec setLunarEvent behemothmoon:behemoth_moon"
+        ).push("behemoth_moon");
+
+        b.comment("Only used when moon_cycle.enabled = false (Enhanced Celestials then plans the moons itself).").push("frequency");
+        CHANCE = b.comment("[WORLD RESTART] Chance (0.0 - 1.0) that an eligible night becomes a Behemoth Moon.",
+                        "For comparison, Enhanced Celestials' Blood/Blue/Harvest moons use 0.1. Set 0 to disable the moon.")
+                .defineInRange("chance", 0.06, 0.0, 1.0);
+        MIN_NIGHTS_BETWEEN = b.comment("[WORLD RESTART] Minimum number of nights between two Behemoth Moons.")
+                .defineInRange("min_nights_between", 12, 0, 1000);
+        MOON_PHASES = b.comment("[WORLD RESTART] Moon phases on which it can happen (0 = full moon ... 4 = new moon ... 7).")
+                .defineListAllowEmpty("valid_moon_phases", List.of(0, 1, 2, 3, 4, 5, 6, 7),
+                        o -> o instanceof Number n && n.intValue() >= 0 && n.intValue() <= 7);
+        BLOCK_SLEEPING = b.comment("[WORLD RESTART] Players cannot sleep during the Behemoth Moon.")
+                .define("block_sleeping", true);
+        b.pop();
+
+        b.comment(
+                "The Behemoth Moon has its OWN spawner: during the moon, ALL normal natural spawns are blocked and",
+                "only the mobs below appear, placed directly around each player (their mods' own spawn rules,",
+                "biome limits or spawn chances do not apply). All settings here apply live.",
+                "Mob format: \"modid:mob_id, weight, min_group, max_group\"  (weight = how often, relative to the same list)",
+                "Unknown ids are skipped safely. In game:  /behemothmoon check  and  /behemothmoon mobs <modid>"
+        ).push("spawns");
+        GROUND_MOBS = b.comment("Mobs that walk. Spawned on the surface.")
+                .defineListAllowEmpty("ground_mobs", List.of(
+                        // Mutant Monsters
+                        "mutantmonsters:mutant_zombie, 12, 1, 1",
+                        "mutantmonsters:mutant_skeleton, 12, 1, 1",
+                        "mutantmonsters:mutant_creeper, 9, 1, 1",
+                        "mutantmonsters:mutant_enderman, 7, 1, 1",
+                        // Born in Chaos (strongest)
+                        "born_in_chaos_v1:nightmare_stalker, 9, 1, 1",
+                        "born_in_chaos_v1:lifestealer, 9, 1, 1",
+                        "born_in_chaos_v1:scarlet_persecutor, 9, 1, 1",
+                        "born_in_chaos_v1:skeleton_thrasher, 10, 1, 2",
+                        "born_in_chaos_v1:zombie_bruiser, 10, 1, 2",
+                        // Mowzie's Mobs (strongest walkers)
+                        "mowziesmobs:umvuthana_raptor, 5, 1, 1",
+                        "mowziesmobs:frostmaw, 2, 1, 1"
+                ), o -> o instanceof String s && MOB_ENTRY.matcher(s).matches());
+        FLYING_MOBS = b.comment("Mobs that fly. Spawned 8-20 blocks above the surface.")
+                .defineListAllowEmpty("flying_mobs", List.of(
+                        "iceandfire:stymphalian_bird, 6, 1, 2",
+                        "saintsdragons:latcher, 8, 1, 2",
+                        "saintsdragons:whettled, 8, 1, 2",
+                        "mowziesmobs:naga, 6, 1, 1"
+                ), o -> o instanceof String s && MOB_ENTRY.matcher(s).matches());
+        MAX_MOBS_PER_PLAYER = b.comment("Maximum Behemoth mobs alive around each player (within ~96 blocks). Few, but tough.")
+                .defineInRange("max_mobs_per_player", 10, 0, 100);
+        FLYING_SHARE = b.comment("Part of those that can be flyers (0.25 = at most 25% flyers, the rest walks). 0 = no flyers.")
+                .defineInRange("flying_share", 0.25, 0.0, 1.0);
+        SPAWN_INTERVAL_SECONDS = b.comment("Seconds between two spawn attempts around each player.")
+                .defineInRange("spawn_interval_seconds", 4, 1, 600);
+        SPAWN_DISTANCE_MIN = b.comment("Minimum horizontal distance from a player where mobs appear.")
+                .defineInRange("spawn_distance_min", 24, 8, 128);
+        SPAWN_DISTANCE_MAX = b.comment("Maximum horizontal distance from a player where mobs appear.")
+                .defineInRange("spawn_distance_max", 48, 8, 128);
+        BEHEMOTH_XP_MULTIPLIER = b.comment("XP multiplier for the Behemoth mobs (risk -> reward).")
+                .defineInRange("xp_multiplier", 2.0, 0.0, 100.0);
+        DESPAWN_WHEN_MOON_ENDS = b.comment("When the moon ends (dawn), every Behemoth mob vanishes in a puff of smoke,",
+                        "including those in unloaded chunks (they vanish when the chunk loads). Name-tagged mobs are kept.")
+                .define("despawn_when_moon_ends", true);
+        b.pop();
+
+        b.push("messages");
+        MOON_NAME = b.comment("[WORLD RESTART] Name shown in /ec lunarForecast and in the Lunar Almanac.").define("name", "Behemoth Moon");
+        RISE_MESSAGE = b.comment("[WORLD RESTART] Chat message when the moon rises.").define("rise_message", "The Heavy Hitters Are Out...");
+        SET_MESSAGE = b.comment("[WORLD RESTART] Chat message when the moon sets. Leave empty for none.")
+                .define("set_message", "The Behemoth Moon fades. The heavy hitters retreat into the dark.");
+        MESSAGE_COLOR = b.comment("[WORLD RESTART] Colour of the messages (hex).")
+                .define("color", "c2185b", o -> o instanceof String s && HEX_COLOR.matcher(s).matches());
+        b.pop();
+
+        b.push("visuals_and_sounds");
+        MOON_COLOR = b.comment("[WORLD RESTART] Moon tint (hex).")
+                .define("moon_color", "d81b72", o -> o instanceof String s && HEX_COLOR.matcher(s).matches());
+        SKY_LIGHT_COLOR = b.comment("[WORLD RESTART] Tint of the night light on the world (hex).")
+                .define("sky_light_color", "7a1060", o -> o instanceof String s && HEX_COLOR.matcher(s).matches());
+        MOON_SIZE = b.comment("[WORLD RESTART] Moon size (vanilla/EC normal = 20, EC super moons = 40).")
+                .defineInRange("moon_size", 34.0, 1.0, 200.0);
+        CUSTOM_MOON_TEXTURE = b.comment("[WORLD RESTART] Use the cracked, glowing Behemoth moon texture (false = vanilla moon, tinted).")
+                .define("custom_moon_texture", true);
+        RISE_SOUND = b.comment("Play the boss roar to every player when the moon rises.").define("rise_sound", true);
+        RISE_SOUND_VOLUME = b.comment("Volume of the boss roar (1.0 = normal).").defineInRange("rise_sound_volume", 1.0, 0.0, 4.0);
+        AMBIENT_MUSIC = b.comment("[WORLD RESTART] Dark ambient drone looping during the whole night (like EC's moon music).")
+                .define("ambient_music", true);
+        b.pop();
+
+        b.pop(); // behemoth_moon
+
+        b.comment(
+                "==============================================================",
+                " MOON CYCLE - who rises, and how often",
+                "==============================================================",
+                " When enabled, Behemoth Moon plans ALL the special moons (Enhanced Celestials' and its own):",
+                " exactly one special moon every 'interval_nights' nights, its kind drawn with the weights below.",
+                " Chance per night of a moon = its weight / total weight / interval_nights.",
+                " Defaults: 1 night in 3 is special; Behemoth = 90/300 -> 10% of nights, Blood/Blue/Harvest = 6% each,",
+                " the four Super moons = 1.8% each. Applies live (the forecast is rewritten within a few seconds)."
+        ).push("moon_cycle");
+        CYCLE_ENABLED = b.define("enabled", true);
+        CYCLE_INTERVAL = b.comment("A special moon every N nights (3 = one night in three).")
+                .defineInRange("interval_nights", 3, 1, 30);
+        CYCLE_WEIGHTS = b.comment("Format: \"lunar_event_id, weight\". Unknown ids are ignored. Weight 0 = never.")
+                .defineListAllowEmpty("weights", List.of(
+                        "behemothmoon:behemoth_moon, 90",
+                        "enhancedcelestials:blood_moon, 54",
+                        "enhancedcelestials:blue_moon, 54",
+                        "enhancedcelestials:harvest_moon, 54",
+                        "enhancedcelestials:super_blood_moon, 12",
+                        "enhancedcelestials:super_blue_moon, 12",
+                        "enhancedcelestials:super_harvest_moon, 12",
+                        "enhancedcelestials:super_moon, 12"
+                ), o -> o instanceof String s && WEIGHT_ENTRY.matcher(s).matches());
+        b.pop();
+
+        b.comment(
+                "==============================================================",
+                " HAPPY DAY - always follows a Behemoth Moon",
+                "==============================================================",
+                " Starts as soon as the Behemoth Moon ends (dawn) and lasts until dusk. Applies live."
+        ).push("happy_day");
+        HAPPY_ENABLED = b.comment("Enable the Happy Day after each Behemoth Moon.").define("enabled", true);
+        HAPPY_START_MESSAGE = b.define("start_message", "☀ A Happy Day dawns! The survivors of the Behemoth Moon are blessed.");
+        HAPPY_END_MESSAGE = b.comment("Leave empty for none.").define("end_message", "The Happy Day comes to an end. Rest well.");
+        HAPPY_COLOR = b.comment("Colour of the Happy Day messages (hex).")
+                .define("color", "ffcc33", o -> o instanceof String s && HEX_COLOR.matcher(s).matches());
+        HAPPY_EFFECTS = b.comment("Effects given to every player in the Overworld during the whole Happy Day.",
+                        "Format: \"modid:effect, amplifier\"  (amplifier 0 = level I, 1 = level II...)")
+                .defineListAllowEmpty("effects", List.of(
+                        "minecraft:haste, 0",
+                        "minecraft:speed, 0",
+                        "minecraft:luck, 1",
+                        "minecraft:hero_of_the_village, 0"
+                ), o -> o instanceof String s && EFFECT_ENTRY.matcher(s).matches());
+        HAPPY_BLOCK_HOSTILES = b.comment("No hostile mob spawns naturally during the Happy Day (caves included). Spawners still work.")
+                .define("block_hostile_spawns", true);
+        HAPPY_XP_MULTIPLIER = b.comment("XP multiplier for mobs killed by players during the Happy Day.")
+                .defineInRange("xp_multiplier", 2.0, 0.0, 100.0);
+        HAPPY_CROP_MULTIPLIER = b.comment("Drop multiplier for fully grown crops harvested during the Happy Day (1.0 = off).")
+                .defineInRange("crop_multiplier", 2.0, 1.0, 16.0);
+        HAPPY_HEAL = b.comment("Fully heal and feed every player when the Happy Day starts.").define("heal_at_dawn", true);
+        HAPPY_FIREWORKS = b.comment("Launch harmless fireworks around players when the Happy Day starts.").define("fireworks", true);
+        HAPPY_SOUND = b.comment("Play the Happy Day jingle at dawn.").define("jingle", true);
+
+        b.comment(
+                "A special Wandering Trader visits a player when the Happy Day starts and leaves at dusk.",
+                "Offer format: \"result_item, result_count, price_item, price_count, max_uses\"",
+                "  e.g. \"create:brass_ingot, 8, minecraft:emerald, 4, 12\" = 8 brass ingots for 4 emeralds, 12 times.",
+                "Offers whose items do not exist in the pack are skipped (see /behemothmoon check)."
+        ).push("merchant");
+        MERCHANT_ENABLED = b.define("enabled", true);
+        MERCHANT_NAME = b.define("name", "Happy Day Merchant");
+        MERCHANT_RANDOM_OFFERS = b.comment("How many offers are drawn at random from offer_pool (in addition to the guaranteed ones).")
+                .defineInRange("random_offers", 9, 0, 40);
+        MERCHANT_GUARANTEED = b.comment("Offers the merchant always has.")
+                .defineListAllowEmpty("guaranteed_offers", List.of(
+                        "minecraft:experience_bottle, 16, minecraft:emerald, 6, 8",
+                        "minecraft:golden_apple, 2, minecraft:emerald, 5, 6",
+                        "minecraft:enchanted_golden_apple, 1, minecraft:emerald_block, 4, 1"
+                ), o -> o instanceof String s && TRADE_ENTRY.matcher(s).matches());
+        MERCHANT_POOL = b.comment("Offers drawn at random each Happy Day.")
+                .defineListAllowEmpty("offer_pool", List.of(
+                        // Create
+                        "create:brass_ingot, 8, minecraft:emerald, 4, 12",
+                        "create:precision_mechanism, 2, minecraft:emerald, 6, 8",
+                        "create:rose_quartz, 8, minecraft:emerald, 3, 12",
+                        "create:experience_nugget, 32, minecraft:emerald, 4, 8",
+                        // Mekanism
+                        "mekanism:ingot_osmium, 12, minecraft:emerald, 4, 12",
+                        "mekanism:alloy_infused, 4, minecraft:emerald, 4, 8",
+                        "mekanism:alloy_reinforced, 2, minecraft:emerald, 8, 6",
+                        "mekanism:basic_control_circuit, 4, minecraft:emerald, 5, 8",
+                        "mekanism:ingot_refined_obsidian, 2, minecraft:emerald, 12, 4",
+                        // Mystical Agriculture
+                        "mysticalagriculture:inferium_essence, 32, minecraft:emerald, 3, 12",
+                        "mysticalagriculture:prosperity_shard, 8, minecraft:emerald, 5, 8",
+                        "mysticalagriculture:supremium_essence, 2, minecraft:emerald, 16, 3",
+                        // Ars Nouveau / Iron's Spells
+                        "ars_nouveau:source_gem, 8, minecraft:emerald, 5, 8",
+                        "ars_nouveau:wilden_horn, 2, minecraft:emerald, 6, 6",
+                        "irons_spellbooks:arcane_essence, 8, minecraft:emerald, 6, 8",
+                        "irons_spellbooks:arcane_ingot, 1, minecraft:emerald, 12, 4",
+                        // Ice and Fire
+                        "iceandfire:silver_ingot, 8, minecraft:emerald, 4, 12",
+                        "iceandfire:sapphire_gem, 3, minecraft:emerald, 6, 8",
+                        "iceandfire:dragonbone, 4, minecraft:emerald, 10, 6",
+                        "iceandfire:fire_dragon_blood, 1, minecraft:emerald, 20, 2",
+                        "iceandfire:ice_dragon_blood, 1, minecraft:emerald, 20, 2",
+                        // Twilight Forest
+                        "twilightforest:raven_feather, 6, minecraft:emerald, 3, 8",
+                        "twilightforest:ironwood_ingot, 4, minecraft:emerald, 6, 8",
+                        "twilightforest:steeleaf_ingot, 4, minecraft:emerald, 6, 8",
+                        "twilightforest:knightmetal_ingot, 3, minecraft:emerald, 10, 6",
+                        "twilightforest:carminite, 4, minecraft:emerald, 8, 6",
+                        "twilightforest:fiery_ingot, 1, minecraft:emerald, 16, 3",
+                        // Apotheosis / Enigmatic Legacy
+                        "apotheosis:gem_dust, 16, minecraft:emerald, 6, 8",
+                        "apotheosis:rare_material, 4, minecraft:emerald, 10, 6",
+                        "apotheosis:epic_material, 2, minecraft:emerald, 16, 4",
+                        "apotheosis:sigil_of_socketing, 1, minecraft:emerald, 20, 3",
+                        "enigmaticlegacy:astral_dust, 4, minecraft:emerald, 10, 4",
+                        "enigmaticlegacy:etherium_ingot, 1, minecraft:emerald, 24, 2",
+                        // Draconic Evolution / Occultism / Nature's Aura / Aether
+                        "draconicevolution:draconium_ingot, 2, minecraft:emerald, 14, 4",
+                        "occultism:spirit_attuned_gem, 2, minecraft:emerald, 10, 6",
+                        "naturesaura:gold_leaf, 8, minecraft:emerald, 6, 8",
+                        "naturesaura:sky_ingot, 2, minecraft:emerald, 14, 4",
+                        "aether:ambrosium_shard, 16, minecraft:emerald, 4, 8",
+                        "aether:zanite_gemstone, 6, minecraft:emerald, 6, 8",
+                        // Food & vanilla treats
+                        "farmersdelight:honey_glazed_ham_block, 1, minecraft:emerald, 8, 4",
+                        "minecraft:diamond, 2, minecraft:emerald, 8, 8",
+                        "minecraft:netherite_scrap, 1, minecraft:emerald, 24, 2",
+                        "minecraft:totem_of_undying, 1, minecraft:emerald_block, 3, 1",
+                        "minecraft:name_tag, 2, minecraft:emerald, 4, 4"
+                ), o -> o instanceof String s && TRADE_ENTRY.matcher(s).matches());
+        b.pop(); // merchant
+
+        b.pop(); // happy_day
+
+        b.comment("Client-side settings (each player can change these in their own config).").push("client");
+        FOG_ENABLED = b.comment("Thick violet fog during the Behemoth Moon.").define("fog", true);
+        FOG_DISTANCE_FACTOR = b.comment("How far you can see in the fog (1.0 = normal render distance, 0.3 = very foggy).")
+                .defineInRange("fog_distance_factor", 0.4, 0.05, 1.0);
+        FOG_TINT_STRENGTH = b.comment("How strongly the fog/sky is tinted (0 = no tint, 1 = full colour).")
+                .defineInRange("fog_tint_strength", 0.55, 0.0, 1.0);
+        FOG_COLOR = b.comment("Fog colour (hex).")
+                .define("fog_color", "3a0a33", o -> o instanceof String s && HEX_COLOR.matcher(s).matches());
+        HOURGLASS_ACTIONBAR = b.comment("Show the time left above the hotbar while holding the Lunar Hourglass.")
+                .define("hourglass_actionbar", true);
+        b.pop();
+
+        SPEC = b.build();
+    }
+
+    private BMConfig() {
+    }
+
+    /** Reads a value, falling back to its default if the config file is not loaded yet. */
+    public static <T> T get(ForgeConfigSpec.ConfigValue<T> value) {
+        try {
+            return value.get();
+        } catch (IllegalStateException notLoadedYet) {
+            return value.getDefault();
+        }
+    }
+
+    public static double getD(ForgeConfigSpec.DoubleValue value) {
+        return get(value);
+    }
+
+    public static boolean getB(ForgeConfigSpec.BooleanValue value) {
+        return get(value);
+    }
+
+    public static int getI(ForgeConfigSpec.IntValue value) {
+        return get(value);
+    }
+
+    public static int rgb(String hex, int fallback) {
+        try {
+            return Integer.parseInt(hex.trim().replace("#", ""), 16) & 0xFFFFFF;
+        } catch (RuntimeException e) {
+            return fallback;
+        }
+    }
+
+    // ------------------------------------------------------------------ parsed entries
+
+    public record SpawnEntry(String raw, ResourceLocation id, int weight, int minCount, int maxCount, boolean flying) {
+    }
+
+    public record EffectEntry(String raw, ResourceLocation id, int amplifier) {
+    }
+
+    public record TradeEntry(String raw, ResourceLocation result, int resultCount, ResourceLocation price, int priceCount, int maxUses) {
+    }
+
+    public static List<SpawnEntry> groundMobs() {
+        return spawnEntries(get(GROUND_MOBS), false);
+    }
+
+    public static List<SpawnEntry> flyingMobs() {
+        return spawnEntries(get(FLYING_MOBS), true);
+    }
+
+    public static List<SpawnEntry> allMobs() {
+        List<SpawnEntry> all = new ArrayList<>(groundMobs());
+        all.addAll(flyingMobs());
+        return all;
+    }
+
+    private static List<SpawnEntry> spawnEntries(List<? extends String> raws, boolean flying) {
+        List<SpawnEntry> out = new ArrayList<>();
+        for (String raw : raws) {
+            String[] parts = raw.split(",");
+            ResourceLocation id = ResourceLocation.tryParse(parts[0].trim());
+            if (id == null) {
+                continue;
+            }
+            int weight = parts.length > 1 ? parseInt(parts[1], 10) : 10;
+            int min = parts.length > 2 ? parseInt(parts[2], 1) : 1;
+            int max = parts.length > 3 ? parseInt(parts[3], min) : min;
+            weight = Math.max(1, weight);
+            min = Math.max(1, min);
+            max = Math.max(min, max);
+            out.add(new SpawnEntry(raw.trim(), id, weight, min, max, flying));
+        }
+        return out;
+    }
+
+    public static List<EffectEntry> happyEffects() {
+        List<EffectEntry> out = new ArrayList<>();
+        for (String raw : get(HAPPY_EFFECTS)) {
+            String[] parts = raw.split(",");
+            ResourceLocation id = ResourceLocation.tryParse(parts[0].trim());
+            if (id == null) {
+                continue;
+            }
+            int amplifier = parts.length > 1 ? parseInt(parts[1], 0) : 0;
+            out.add(new EffectEntry(raw.trim(), id, Math.max(0, Math.min(255, amplifier))));
+        }
+        return out;
+    }
+
+    public static List<TradeEntry> guaranteedTrades() {
+        return tradeEntries(get(MERCHANT_GUARANTEED));
+    }
+
+    public static List<TradeEntry> poolTrades() {
+        return tradeEntries(get(MERCHANT_POOL));
+    }
+
+    private static List<TradeEntry> tradeEntries(List<? extends String> raws) {
+        List<TradeEntry> out = new ArrayList<>();
+        for (String raw : raws) {
+            String[] parts = raw.split(",");
+            if (parts.length < 4) {
+                continue;
+            }
+            ResourceLocation result = ResourceLocation.tryParse(parts[0].trim());
+            ResourceLocation price = ResourceLocation.tryParse(parts[2].trim());
+            if (result == null || price == null) {
+                continue;
+            }
+            int resultCount = Math.max(1, parseInt(parts[1], 1));
+            int priceCount = Math.max(1, parseInt(parts[3], 1));
+            int maxUses = parts.length > 4 ? Math.max(1, parseInt(parts[4], 8)) : 8;
+            out.add(new TradeEntry(raw.trim(), result, resultCount, price, priceCount, maxUses));
+        }
+        return out;
+    }
+
+    public record WeightEntry(ResourceLocation id, int weight) {
+    }
+
+    public static List<WeightEntry> cycleWeights() {
+        List<WeightEntry> out = new ArrayList<>();
+        for (String raw : get(CYCLE_WEIGHTS)) {
+            String[] parts = raw.split(",");
+            ResourceLocation id = ResourceLocation.tryParse(parts[0].trim());
+            if (id != null && parts.length > 1) {
+                int weight = Math.max(0, parseInt(parts[1], 0));
+                if (weight > 0) {
+                    out.add(new WeightEntry(id, weight));
+                }
+            }
+        }
+        return out;
+    }
+
+    public static List<Integer> moonPhases() {
+        List<Integer> out = new ArrayList<>();
+        for (Object phase : get(MOON_PHASES)) { // TOML may hand back Long or Integer
+            int p = ((Number) phase).intValue();
+            if (p >= 0 && p <= 7 && !out.contains(p)) {
+                out.add(p);
+            }
+        }
+        return out;
+    }
+
+    private static int parseInt(String s, int fallback) {
+        try {
+            return Integer.parseInt(s.trim());
+        } catch (NumberFormatException e) {
+            return fallback;
+        }
+    }
+}

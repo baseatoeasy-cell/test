@@ -1,0 +1,74 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:item_exists",
+          "item": "iceandfire:sapphire_gem"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "pattern": [
+          "LGL",
+          "CBC",
+          "LGL"
+        ],
+        "key": {
+          "L": {
+            "item": "minecraft:lapis_lazuli"
+          },
+          "G": {
+            "item": "iceandfire:sapphire_gem"
+          },
+          "C": {
+            "item": "minecraft:prismarine_crystals"
+          },
+          "B": {
+            "item": "behemothmoon:blank_lunar_seal"
+          }
+        },
+        "result": {
+          "item": "behemothmoon:seal_blue_moon",
+          "count": 1
+        }
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "forge:true"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "pattern": [
+          "LGL",
+          "CBC",
+          "LGL"
+        ],
+        "key": {
+          "L": {
+            "item": "minecraft:lapis_lazuli"
+          },
+          "G": {
+            "item": "minecraft:diamond"
+          },
+          "C": {
+            "item": "minecraft:prismarine_crystals"
+          },
+          "B": {
+            "item": "behemothmoon:blank_lunar_seal"
+          }
+        },
+        "result": {
+          "item": "behemothmoon:seal_blue_moon",
+          "count": 1
+        }
+      }
+    }
+  ]
+}

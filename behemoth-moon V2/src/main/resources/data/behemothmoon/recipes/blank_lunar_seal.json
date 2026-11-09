@@ -1,0 +1,73 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:item_exists",
+          "item": "create:brass_sheet"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "pattern": [
+          "PGP",
+          "GAG",
+          "PGP"
+        ],
+        "key": {
+          "P": [
+            {
+              "item": "create:brass_sheet"
+            },
+            {
+              "item": "minecraft:gold_ingot"
+            }
+          ],
+          "G": {
+            "item": "minecraft:glow_ink_sac"
+          },
+          "A": {
+            "item": "minecraft:amethyst_shard"
+          }
+        },
+        "result": {
+          "item": "behemothmoon:blank_lunar_seal",
+          "count": 2
+        }
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "forge:true"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "pattern": [
+          "PGP",
+          "GAG",
+          "PGP"
+        ],
+        "key": {
+          "P": {
+            "item": "minecraft:gold_ingot"
+          },
+          "G": {
+            "item": "minecraft:glow_ink_sac"
+          },
+          "A": {
+            "item": "minecraft:amethyst_shard"
+          }
+        },
+        "result": {
+          "item": "behemothmoon:blank_lunar_seal",
+          "count": 2
+        }
+      }
+    }
+  ]
+}
