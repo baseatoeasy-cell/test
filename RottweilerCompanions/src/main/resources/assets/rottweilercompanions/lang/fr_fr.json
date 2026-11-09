@@ -98,5 +98,6 @@
   "advancements.rottweilercompanions.netherite_armor.title": "Blindé",
   "advancements.rottweilercompanions.netherite_armor.description": "Équiper ton Rottweiler d'une armure en netherite",
   "advancements.rottweilercompanions.revived.title": "Fidèle jusqu'au bout",
-  "advancements.rottweilercompanions.revived.description": "Ramener ton chien grâce à son collier"
+  "advancements.rottweilercompanions.revived.description": "Ramener ton chien grâce à son collier",
+  "tooltip.rottweilercompanions.armor.reduction": "-%s %% de dégâts reçus"
 }

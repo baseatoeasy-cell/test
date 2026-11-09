@@ -1,4 +1,4 @@
-# Rottweiler Companions — Forge 1.20.1 (v1.3.0)
+# Rottweiler Companions — Forge 1.20.1 (v1.3.1)
 
 Mod compagnon pour Minecraft Forge 1.20.1 : une niche et un Rottweiler noir et feu animé en 3D par GeckoLib. Il grandit, obéit aux ordres et progresse en niveaux.
 
@@ -52,9 +52,11 @@ Quand ton Rottweiler meurt, tu récupères son **Collier clouté** (dans ton inv
 
 | Armure | Recette | Bonus |
 |---|---|---|
-| Fer | 7 lingots de fer + 1 cuir (forme : `F.F / FCF / FFF`) | +5 armure |
-| Diamant | 7 diamants + 1 cuir (même forme) | +8 armure, +2 robustesse |
-| Netherite | Table de forgeron : armure en diamant + lingot de netherite + modèle d'amélioration en netherite | +10 armure, +3 robustesse, +10 % résistance au recul, ne brûle pas |
+| Fer | 7 lingots de fer + 1 cuir (forme : `F.F / FCF / FFF`) | +10 armure, -10 % de dégâts reçus |
+| Diamant | 7 diamants + 1 cuir (même forme) | +20 armure, -20 % de dégâts reçus, +2 robustesse |
+| Netherite | Table de forgeron : armure en diamant + lingot de netherite + modèle d'amélioration en netherite | +30 armure, -30 % de dégâts reçus, +3 robustesse, +10 % résistance au recul, ne brûle pas |
+
+Minecraft plafonne l'armure totale d'une créature à 30 : avec l'armure en netherite, les points de Robustesse ne rajoutent plus d'armure (ils gardent leur résistance au recul).
 
 Clic droit sur ton chien avec l'armure pour l'équiper. L'armure est visible sur le chien et suit sa taille et ses animations. Bouton **Retirer** dans l'onglet Ordres du menu. Si le chien meurt, l'armure est conservée dans son collier et revient avec lui.
 
@@ -92,7 +94,7 @@ Les fichiers sont dans `src/main/resources/assets/rottweilercompanions/sounds/` 
 
 ## Compilation
 
-Windows : lance `build.bat`. Linux / macOS : `bash build.sh`. Le jar se trouve ensuite dans `build/libs/rottweilercompanions-1.3.0.jar`. Mets ce jar et GeckoLib dans le dossier `mods` du client et du serveur.
+Windows : lance `build.bat`. Linux / macOS : `bash build.sh`. Le jar se trouve ensuite dans `build/libs/rottweilercompanions-1.3.1.jar`. Mets ce jar et GeckoLib dans le dossier `mods` du client et du serveur.
 
 ## Compatibilité avec les mondes existants
 

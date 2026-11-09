@@ -25,11 +25,11 @@ public final class ModItems {
                 public boolean isFoil(net.minecraft.world.item.ItemStack stack) { return true; }
             });
     public static final RegistryObject<Item> ARMOR_IRON = ITEMS.register("rottweiler_armor_iron",
-            () -> new DogArmorItem(new Item.Properties().stacksTo(1), "iron", 5.0D, 0.0D, 0.0D, SoundEvents.ARMOR_EQUIP_IRON));
+            () -> new DogArmorItem(new Item.Properties().stacksTo(1), "iron", 10.0D, 0.0D, 0.0D, 0.10F, SoundEvents.ARMOR_EQUIP_IRON));
     public static final RegistryObject<Item> ARMOR_DIAMOND = ITEMS.register("rottweiler_armor_diamond",
-            () -> new DogArmorItem(new Item.Properties().stacksTo(1), "diamond", 8.0D, 2.0D, 0.0D, SoundEvents.ARMOR_EQUIP_DIAMOND));
+            () -> new DogArmorItem(new Item.Properties().stacksTo(1), "diamond", 20.0D, 2.0D, 0.0D, 0.20F, SoundEvents.ARMOR_EQUIP_DIAMOND));
     public static final RegistryObject<Item> ARMOR_NETHERITE = ITEMS.register("rottweiler_armor_netherite",
-            () -> new DogArmorItem(new Item.Properties().stacksTo(1).fireResistant(), "netherite", 10.0D, 3.0D, 0.1D, SoundEvents.ARMOR_EQUIP_NETHERITE));
+            () -> new DogArmorItem(new Item.Properties().stacksTo(1).fireResistant(), "netherite", 30.0D, 3.0D, 0.1D, 0.30F, SoundEvents.ARMOR_EQUIP_NETHERITE));
     public static final RegistryObject<Item> ROTTWEILER_COLLAR = ITEMS.register("rottweiler_collar",
             () -> new RottweilerCollarItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
     public static final RegistryObject<Item> ROTTWEILER_KENNEL_ITEM = ITEMS.register("rottweiler_kennel",

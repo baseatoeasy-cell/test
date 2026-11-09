@@ -98,5 +98,6 @@
   "advancements.rottweilercompanions.netherite_armor.title": "Tank",
   "advancements.rottweilercompanions.netherite_armor.description": "Put netherite armor on your Rottweiler",
   "advancements.rottweilercompanions.revived.title": "Loyal to the End",
-  "advancements.rottweilercompanions.revived.description": "Bring your dog back with its collar"
+  "advancements.rottweilercompanions.revived.description": "Bring your dog back with its collar",
+  "tooltip.rottweilercompanions.armor.reduction": "-%s%% damage taken"
 }
