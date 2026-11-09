@@ -162,8 +162,10 @@ def upgrade(netherite_piece, result):
 RECIPES.update({
     # ---- Behemoth arsenal (vanilla + mod items only)
     "behemoth_ingot": shapeless([SHARD, SHARD, SHARD, SHARD, "minecraft:netherite_ingot"], INGOT),
-    "behemoth_block": shaped(["III", "III", "III"], dict(I=INGOT), "behemothmoon:behemoth_block"),
-    "behemoth_ingot_from_block": shapeless(["behemothmoon:behemoth_block"], INGOT, count=9),
+    # v1.4.1: cheaper, so a whole Meteor Beacon pyramid is reachable (164 blocks = 21 crafts = 84 shards).
+    # No way back to ingots (it would duplicate them).
+    "behemoth_block": shaped(["OSO", "SAS", "OSO"], dict(O="minecraft:crying_obsidian", S=SHARD, A="minecraft:amethyst_block"),
+                             "behemothmoon:behemoth_block", count=8),
     "behemoth_sword": upgrade("minecraft:netherite_sword", "behemothmoon:behemoth_sword"),
     "behemoth_helmet": upgrade("minecraft:netherite_helmet", "behemothmoon:behemoth_helmet"),
     "behemoth_chestplate": upgrade("minecraft:netherite_chestplate", "behemothmoon:behemoth_chestplate"),

@@ -20,6 +20,10 @@ public final class ModSounds {
     public static final RegistryObject<SoundEvent> EPIC_UNLOCK = register("epic_unlock");
     /** Chime for RARE advancements. */
     public static final RegistryObject<SoundEvent> RARE_UNLOCK = register("rare_unlock");
+    /** A falling star leaving the Meteor Beacon's beam (rushing air + glint). */
+    public static final RegistryObject<SoundEvent> STAR_LAUNCH = register("star_launch");
+    /** A falling star hitting its target (thump + crackling debris). */
+    public static final RegistryObject<SoundEvent> STAR_IMPACT = register("star_impact");
 
     private static RegistryObject<SoundEvent> register(String name) {
         return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(BehemothMoon.id(name)));

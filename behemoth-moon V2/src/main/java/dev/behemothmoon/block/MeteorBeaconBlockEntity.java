@@ -4,6 +4,7 @@ import dev.behemothmoon.advancement.ModTriggers;
 import dev.behemothmoon.entity.MeteorEntity;
 import dev.behemothmoon.network.BeaconInfo;
 import dev.behemothmoon.registry.ModBlocks;
+import dev.behemothmoon.registry.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -24,7 +25,9 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.registries.ForgeRegistries;
 import org.joml.Vector3f;
@@ -131,11 +134,25 @@ public class MeteorBeaconBlockEntity extends BlockEntity {
     private void fire(ServerLevel level, BlockPos pos) {
         int range = range();
         AABB area = new AABB(pos).inflate(range, range, range);
-        List<LivingEntity> targets = level.getEntitiesOfClass(LivingEntity.class, area, e -> e instanceof Enemy && e.isAlive());
+        List<LivingEntity> candidates = level.getEntitiesOfClass(LivingEntity.class, area, e -> e instanceof Enemy && e.isAlive());
+        if (candidates.isEmpty()) {
+            return;
+        }
+        candidates.sort(Comparator.comparingDouble(e -> e.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5)));
+        // Only monsters the stars can actually reach: under the open sky, or in plain view of the beacon.
+        // Monsters in caves (or behind walls) are ignored, so the beacon no longer wastes its stars on them.
+        List<LivingEntity> targets = new ArrayList<>();
+        for (LivingEntity candidate : candidates) {
+            if (targets.size() >= shots()) {
+                break;
+            }
+            if (isReachable(level, pos, candidate)) {
+                targets.add(candidate);
+            }
+        }
         if (targets.isEmpty()) {
             return;
         }
-        targets.sort(Comparator.comparingDouble(e -> e.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5)));
         int room = Math.max(1, Math.min(beamHeight - 1, 14));
         for (int i = 0; i < Math.min(shots(), targets.size()); i++) {
             LivingEntity target = targets.get(i);
@@ -148,9 +165,20 @@ public class MeteorBeaconBlockEntity extends BlockEntity {
             level.addFreshEntity(MeteorEntity.launch(level, start, launch, target, damage()));
             level.sendParticles(ParticleTypes.FLASH, start.x, start.y, start.z, 1, 0, 0, 0, 0);
             level.sendParticles(BEAM_DUST, start.x, start.y, start.z, 12, 0.2, 0.2, 0.2, 0.0);
-            level.playSound(null, start.x, start.y, start.z, SoundEvents.FIREWORK_ROCKET_LAUNCH, SoundSource.BLOCKS, 0.8F, 1.3F);
+            level.playSound(null, start.x, start.y, start.z, ModSounds.STAR_LAUNCH.get(), SoundSource.BLOCKS, 1.2F,
+                    0.9F + level.random.nextFloat() * 0.2F);
         }
-        level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 1.0F, 1.6F);
+        level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 0.6F, 1.6F);
+    }
+
+    private static boolean isReachable(ServerLevel level, BlockPos beacon, LivingEntity target) {
+        BlockPos head = BlockPos.containing(target.getX(), target.getEyeY(), target.getZ());
+        if (level.canSeeSky(head)) {
+            return true;
+        }
+        Vec3 from = new Vec3(beacon.getX() + 0.5, beacon.getY() + 1.5, beacon.getZ() + 0.5);
+        return level.clip(new ClipContext(from, target.getEyePosition(), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, target))
+                .getType() == HitResult.Type.MISS;
     }
 
     // ------------------------------------------------------------------ pyramid

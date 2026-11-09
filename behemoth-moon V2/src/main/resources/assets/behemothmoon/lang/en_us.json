@@ -162,7 +162,7 @@
   "behemothmoon.almanac.arsenal.armor": "✦ Armor 7/16/12/7 (netherite 3/8/6/3).\n✦ Toughness 7 per piece, knockback resistance 15%.\n✦ Fire-proof, like netherite.",
   "behemothmoon.almanac.arsenal.set_bonus": "Full set: Strength I and Resistance I under the Behemoth Moon, +1 shard per kill, the violet fog thins before your eyes, and an EPIC feat the first time you wear it.",
   "behemothmoon.almanac.arsenal.upgrade": "Each piece is forged around its netherite counterpart.",
-  "behemothmoon.almanac.arsenal.block": "9 ingots. The strongest base for the Meteor Beacon.",
+  "behemothmoon.almanac.arsenal.block": "8 blocks from 4 shards, 4 crying obsidian and 1 amethyst block. The strongest base for the Meteor Beacon (power ×4): a full pyramid takes 21 crafts.",
   "behemothmoon.almanac.beacon.intro": "A beacon that listens to the sky. Once awake it lights a violet beam up to the clouds, and from that beam falling stars leap onto the monsters around.",
   "behemothmoon.almanac.beacon.rules": "✦ Place it on a pyramid of beacon blocks, like a normal beacon.\n✦ It shoots only monsters: players, pets and villagers are safe.\n✦ Right-click it to open its menu.",
   "behemothmoon.almanac.beacon.layers_title": "Pyramid",
@@ -209,10 +209,10 @@
   "behemothmoon.almanac.home.feats": "The sky remembers the brave. 21 feats await you: survive a Behemoth Moon, forge the arsenal, call a moon with its seal, raise a full Meteor Beacon... Open the Advancements screen (L) to follow them.",
   "behemothmoon.almanac.home.feats_rarities": "Common · Rare · Epic · Legendary: the rarer the feat, the louder the sky sings it in the chat.",
   "behemothmoon.almanac.arsenal.stats_title": "Forge Figures",
-  "behemothmoon.almanac.arsenal.stat_sword": "Sword: 16 damage (netherite 8)",
-  "behemothmoon.almanac.arsenal.stat_warhammer": "Warhammer: 25 damage",
-  "behemothmoon.almanac.arsenal.stat_armor": "Armor: 42 points (netherite 20)",
-  "behemothmoon.almanac.arsenal.stat_toughness": "Toughness: 28 (netherite 12)",
+  "behemothmoon.almanac.arsenal.stat_sword": "Sword (netherite 8)",
+  "behemothmoon.almanac.arsenal.stat_warhammer": "Warhammer",
+  "behemothmoon.almanac.arsenal.stat_armor": "Armor (netherite 20)",
+  "behemothmoon.almanac.arsenal.stat_toughness": "Toughness (netherite 12)",
   "behemothmoon.almanac.arsenal.stats_note": "75% stronger than before. Note: vanilla Minecraft caps armor at 30 points and toughness at 20 (some mods raise these caps).",
   "behemothmoon.almanac.beacon.menu_title": "Its Menu",
   "behemothmoon.almanac.beacon.menu": "✦ Pyramid, power, range, fire rate, damage per star.\n✦ The blocks of your pyramid and what each one is worth.\n✦ An on/off switch: turn it off to stop the stars (and the beam).\n✦ Glass lets the beam through; a solid roof stops it at the ceiling.",
@@ -262,5 +262,7 @@
   "advancements.behemothmoon.starfall_kill.title": "Wish Upon a Falling Star",
   "advancements.behemothmoon.starfall_kill.description": "Kill a monster with a Starfall star",
   "advancements.behemothmoon.all_lunar_books.title": "Moonlit Library",
-  "advancements.behemothmoon.all_lunar_books.description": "Own the Colossus Slayer, Starfall and Lunar Aegis books"
+  "advancements.behemothmoon.all_lunar_books.description": "Own the Colossus Slayer, Starfall and Lunar Aegis books",
+  "subtitles.behemothmoon.star_launch": "Falling star whooshes",
+  "subtitles.behemothmoon.star_impact": "Falling star crashes"
 }

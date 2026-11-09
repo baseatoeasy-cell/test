@@ -2,17 +2,23 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "III",
-    "III",
-    "III"
+    "OSO",
+    "SAS",
+    "OSO"
   ],
   "key": {
-    "I": {
-      "item": "behemothmoon:behemoth_ingot"
+    "O": {
+      "item": "minecraft:crying_obsidian"
+    },
+    "S": {
+      "item": "behemothmoon:behemoth_shard"
+    },
+    "A": {
+      "item": "minecraft:amethyst_block"
     }
   },
   "result": {
     "item": "behemothmoon:behemoth_block",
-    "count": 1
+    "count": 8
   }
 }

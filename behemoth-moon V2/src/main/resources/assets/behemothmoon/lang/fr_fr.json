@@ -162,7 +162,7 @@
   "behemothmoon.almanac.arsenal.armor": "✦ Armure 7/16/12/7 (netherite 3/8/6/3).\n✦ Robustesse 7 par pièce, résistance au recul 15 %.\n✦ Ne brûle pas, comme la netherite.",
   "behemothmoon.almanac.arsenal.set_bonus": "Set complet : Force I et Résistance I sous la Lune Béhémoth, +1 éclat par mob, le brouillard violet s'éclaircit devant tes yeux, et un haut fait ÉPIQUE la première fois que tu le portes.",
   "behemothmoon.almanac.arsenal.upgrade": "Chaque pièce se forge autour de son équivalent en netherite.",
-  "behemothmoon.almanac.arsenal.block": "9 lingots. La meilleure base pour le Phare météore.",
+  "behemothmoon.almanac.arsenal.block": "8 blocs avec 4 éclats, 4 obsidiennes pleureuses et 1 bloc d'améthyste. La meilleure base pour le Phare météore (puissance ×4) : une pyramide complète demande 21 crafts.",
   "behemothmoon.almanac.beacon.intro": "Un phare qui écoute le ciel. Une fois éveillé, il projette un rayon violet jusqu'aux nuages, et de ce rayon jaillissent des étoiles filantes sur les monstres alentour.",
   "behemothmoon.almanac.beacon.rules": "✦ Pose-le sur une pyramide de blocs, comme une balise normale.\n✦ Il ne vise que les monstres : joueurs, animaux et villageois ne craignent rien.\n✦ Clic droit dessus pour ouvrir son menu.",
   "behemothmoon.almanac.beacon.layers_title": "Pyramide",
@@ -209,10 +209,10 @@
   "behemothmoon.almanac.home.feats": "Le ciel se souvient des braves. 21 hauts faits t'attendent : survivre à une Lune Béhémoth, forger l'arsenal, appeler une lune avec son sceau, ériger un Phare météore complet... Ouvre l'écran des Progrès (L) pour les suivre.",
   "behemothmoon.almanac.home.feats_rarities": "Commun · Rare · Épique · Légendaire : plus le haut fait est rare, plus le ciel le chante fort dans le chat.",
   "behemothmoon.almanac.arsenal.stats_title": "Les chiffres de la forge",
-  "behemothmoon.almanac.arsenal.stat_sword": "Épée : 16 dégâts (netherite 8)",
-  "behemothmoon.almanac.arsenal.stat_warhammer": "Marteau : 25 dégâts",
-  "behemothmoon.almanac.arsenal.stat_armor": "Armure : 42 points (netherite 20)",
-  "behemothmoon.almanac.arsenal.stat_toughness": "Robustesse : 28 (netherite 12)",
+  "behemothmoon.almanac.arsenal.stat_sword": "Épée (netherite 8)",
+  "behemothmoon.almanac.arsenal.stat_warhammer": "Marteau",
+  "behemothmoon.almanac.arsenal.stat_armor": "Armure (netherite 20)",
+  "behemothmoon.almanac.arsenal.stat_toughness": "Robustesse (netherite 12)",
   "behemothmoon.almanac.arsenal.stats_note": "75 % plus fort qu'avant. À savoir : Minecraft plafonne l'armure à 30 points et la robustesse à 20 (certains mods relèvent ces limites).",
   "behemothmoon.almanac.beacon.menu_title": "Son menu",
   "behemothmoon.almanac.beacon.menu": "✦ Pyramide, puissance, portée, cadence, dégâts par étoile.\n✦ Les blocs de ta pyramide et ce que vaut chacun.\n✦ Un interrupteur : éteins-le pour arrêter les étoiles (et le rayon).\n✦ Le verre laisse passer le rayon ; un toit plein l'arrête au plafond.",
@@ -262,5 +262,7 @@
   "advancements.behemothmoon.starfall_kill.title": "Fais un vœu",
   "advancements.behemothmoon.starfall_kill.description": "Tuer un monstre avec une étoile de Chute d'étoiles",
   "advancements.behemothmoon.all_lunar_books.title": "Bibliothèque au clair de lune",
-  "advancements.behemothmoon.all_lunar_books.description": "Posséder les livres Tueur de colosses, Chute d'étoiles et Égide lunaire"
+  "advancements.behemothmoon.all_lunar_books.description": "Posséder les livres Tueur de colosses, Chute d'étoiles et Égide lunaire",
+  "subtitles.behemothmoon.star_launch": "Une étoile filante file",
+  "subtitles.behemothmoon.star_impact": "Une étoile filante s'écrase"
 }

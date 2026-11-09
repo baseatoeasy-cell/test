@@ -265,6 +265,53 @@ def rare_unlock():
     return normalize(out, -3.0)
 
 
+# --------------------------------------------------------------------------- falling stars (v1.4.1)
+def star_launch():
+    """A star leaving the beam: a rushing whoosh of air that sweeps down, with a faint crystalline glint."""
+    total = 1.6
+    t = t_axis(total)
+    noise = rng.standard_normal(len(t))
+    out = np.zeros(len(t))
+    # sweep the band of the noise from high to low (air rushing past), in short overlapping blocks
+    block = 1024
+    for i in range(0, len(t), block // 2):
+        seg = noise[i:i + block]
+        if len(seg) < 64:
+            break
+        f = 3200 * np.exp(-t[i] / 0.45) + 350
+        filt = bandpass(seg, f * 0.55, min(f * 1.6, 18000))
+        win = np.hanning(len(seg))
+        out[i:i + len(seg)] += filt * win
+    env = np.minimum(1, t / 0.08) * np.exp(-t / 0.42)
+    out *= env
+    rumble = lowpass(rng.standard_normal(len(t)), 160) * np.exp(-t / 0.5) * 0.8
+    glint = sum(bell_note(f, total, a) for f, a in ((2637.0, 0.05), (3520.0, 0.035)))
+    out = out * 1.0 + rumble + glint
+    out = reverb(out, seconds=1.2, damp=5000, wet=0.2)
+    out = fade(out, 0.002, 0.4)
+    return normalize(out, -4.0)
+
+
+def star_impact():
+    """A star hitting the ground: a deep thump, a crack of stone, then crackling debris."""
+    total = 2.2
+    t = t_axis(total)
+    thump = np.sin(2 * np.pi * (42 + 70 * np.exp(-t / 0.05)) * t) * np.exp(-t / 0.28)
+    crack = highpass(rng.standard_normal(len(t)), 900) * np.exp(-t / 0.035) * 0.9
+    body = lowpass(rng.standard_normal(len(t)), 700) * np.exp(-t / 0.22) * 0.9
+    debris = np.zeros(len(t))
+    for _ in range(40):
+        at = rng.uniform(0.05, 1.3)
+        i = int(at * SR)
+        n = int(rng.uniform(0.004, 0.012) * SR)
+        if i + n < len(t):
+            debris[i:i + n] += highpass(rng.standard_normal(n), 1500) * np.hanning(n) * rng.uniform(0.1, 0.35) * np.exp(-at / 0.6)
+    out = thump * 1.2 + crack + body + debris
+    out = reverb(out, seconds=1.6, damp=3500, wet=0.25)
+    out = fade(out, 0.001, 0.5)
+    return normalize(out, -2.0)
+
+
 if __name__ == "__main__":
     if subprocess.run(["ffmpeg", "-version"], capture_output=True).returncode != 0:
         sys.exit("ffmpeg is required")
@@ -273,3 +320,5 @@ if __name__ == "__main__":
     save_ogg("happy_day", happy_day())
     save_ogg("epic_unlock", epic_unlock())
     save_ogg("rare_unlock", rare_unlock())
+    save_ogg("star_launch", star_launch())
+    save_ogg("star_impact", star_impact())

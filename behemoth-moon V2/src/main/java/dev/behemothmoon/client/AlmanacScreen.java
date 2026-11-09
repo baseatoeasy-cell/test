@@ -485,10 +485,10 @@ public class AlmanacScreen extends Screen {
         out.add(new RecipeGrid(BehemothMoon.id("behemoth_warhammer")));
         out.add(new PageBreak());
         out.add(new Title(t("arsenal.stats_title")));
-        out.add(new Bar(t("arsenal.stat_sword"), 16.0 / 25.0, TITLE));
-        out.add(new Bar(t("arsenal.stat_warhammer"), 1.0, ACCENT));
-        out.add(new Bar(t("arsenal.stat_armor"), 1.0, TITLE));
-        out.add(new Bar(t("arsenal.stat_toughness"), 1.0, ACCENT));
+        out.add(new Bar(t("arsenal.stat_sword"), 16.0 / 25.0, TITLE, "16"));
+        out.add(new Bar(t("arsenal.stat_warhammer"), 1.0, ACCENT, "25"));
+        out.add(new Bar(t("arsenal.stat_armor"), 1.0, TITLE, "42"));
+        out.add(new Bar(t("arsenal.stat_toughness"), 1.0, ACCENT, "28"));
         out.add(new Para(t("arsenal.stats_note"), MUTED, false));
         out.add(new PageBreak());
         out.add(new Title(t("arsenal.armor_title")));
@@ -527,7 +527,8 @@ public class AlmanacScreen extends Screen {
         for (Object[] m : materials) {
             Item item = (Item) m[0];
             double value = (Double) m[1];
-            out.add(new Bar(Component.translatable(item.getDescriptionId()).append(" \u00d7" + value), value / 4.0, value >= 4.0 ? ACCENT : TITLE));
+            String factor = "\u00d7" + (value == Math.floor(value) ? String.valueOf((int) value) : String.valueOf(value));
+            out.add(new Bar(Component.translatable(item.getDescriptionId()), value / 4.0, value >= 4.0 ? ACCENT : TITLE, factor));
         }
         out.add(new Para(t("beacon.materials"), MUTED, false));
         out.add(new PageBreak());
@@ -788,11 +789,18 @@ public class AlmanacScreen extends Screen {
         private final Component label;
         private final double value;
         private final int color;
+        /** Text on the right; null = the value as a percentage. */
+        private final String right;
 
         Bar(Component label, double value, int color) {
+            this(label, value, color, null);
+        }
+
+        Bar(Component label, double value, int color, String right) {
             this.label = label;
             this.value = Mth.clamp(value, 0.0, 1.0);
             this.color = color;
+            this.right = right;
         }
 
         @Override
@@ -804,11 +812,24 @@ public class AlmanacScreen extends Screen {
         void render(AlmanacScreen screen, GuiGraphics g, int x, int y, int mouseX, int mouseY) {
             Font font = screen.font;
             double percent = value * 100.0;
-            String text = percent >= 10 || percent == 0 ? Math.round(percent) + "%" : String.format(java.util.Locale.ROOT, "%.1f%%", percent);
+            String text = right != null ? right
+                    : percent >= 10 || percent == 0 ? Math.round(percent) + "%" : String.format(java.util.Locale.ROOT, "%.1f%%", percent);
             int textWidth = font.width(text);
-            List<FormattedCharSequence> lines = font.split(label, COLUMN_W - textWidth - 4);
-            if (!lines.isEmpty()) {
-                g.drawString(font, lines.get(0), x, y, INK, false);
+            int room = COLUMN_W - textWidth - 4;
+            int labelWidth = font.width(label);
+            if (labelWidth <= room) {
+                g.drawString(font, label, x, y, INK, false);
+            } else {
+                // Too long for one line: shrink it to fit instead of cutting words off.
+                float scale = Math.max(0.6F, room / (float) labelWidth);
+                g.pose().pushPose();
+                g.pose().translate(x, y + (1.0F - scale) * 4.0F, 0);
+                g.pose().scale(scale, scale, 1.0F);
+                List<FormattedCharSequence> lines = font.split(label, (int) (room / scale));
+                if (!lines.isEmpty()) {
+                    g.drawString(font, lines.get(0), 0, 0, INK, false);
+                }
+                g.pose().popPose();
             }
             g.drawString(font, text, x + COLUMN_W - textWidth, y, TITLE, false);
             int barY = y + 10;

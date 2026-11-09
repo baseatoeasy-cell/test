@@ -39,5 +39,21 @@
         "name": "behemothmoon:rare_unlock"
       }
     ]
+  },
+  "star_launch": {
+    "subtitle": "subtitles.behemothmoon.star_launch",
+    "sounds": [
+      {
+        "name": "behemothmoon:star_launch"
+      }
+    ]
+  },
+  "star_impact": {
+    "subtitle": "subtitles.behemothmoon.star_impact",
+    "sounds": [
+      {
+        "name": "behemothmoon:star_impact"
+      }
+    ]
   }
 }

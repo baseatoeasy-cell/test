@@ -872,6 +872,108 @@ def preview_sheet(l1, l2, icons, sword, hammer, block, glass, core, base, star, 
     return sheet
 
 
+# ============================================================================== v1.4.1: epic block, ingot, shard
+def epic_block():
+    """Block of Behemoth: polished dark plate, gold corner brackets, a gold-ringed crystal heart with a star,
+    magenta veins running to the edges. Tiles cleanly in a pyramid."""
+    img = Image.new("RGBA", (16, 16))
+    plate(img, 0, 0, 16, 16, 0.0, levels="12345")
+    px = img.load()
+    for i in range(16):
+        px[i, 0] = P["5"]
+        px[0, i] = P["5"]
+        px[i, 15] = P["K"]
+        px[15, i] = P["K"]
+    for i in range(1, 15):
+        px[i, 1] = P["4"] if 1 < i < 14 else px[i, 1]
+        px[1, i] = P["4"] if 1 < i < 14 else px[1, i]
+        px[i, 14] = P["1"]
+        px[14, i] = P["1"]
+    # gold corner brackets
+    for (cx, cy, dx, dy) in ((2, 2, 1, 1), (13, 2, -1, 1), (2, 13, 1, -1), (13, 13, -1, -1)):
+        lit = dx > 0 and dy > 0
+        for k in range(3):
+            px[cx + dx * k, cy] = P["G" if (lit or dy > 0) else "g"]
+            px[cx, cy + dy * k] = P["G" if (lit or dx > 0) else "g"]
+        px[cx, cy] = P["Y" if lit else "G" if (dx > 0 or dy > 0) else "n"]
+    # crystal heart in a gold diamond
+    for y in range(16):
+        for x in range(16):
+            d = abs(x - 7.5) + abs(y - 7.5)
+            if d == 5:
+                px[x, y] = P["G" if (x + y) <= 15 else "n" if (x + y) >= 17 else "g"]
+            elif d == 6:
+                px[x, y] = P["K"] if px[x, y] != P["5"] else px[x, y]
+            elif d <= 4:
+                ax, ay = abs(x - 7.5), abs(y - 7.5)
+                if d <= 1:
+                    ch = "W"
+                elif ax < 1 or ay < 1:
+                    ch = "M" if d <= 3 else "m"
+                elif d <= 2:
+                    ch = "M"
+                elif d <= 3:
+                    ch = "m" if (x + y) <= 15 else "c"
+                else:
+                    ch = "c" if (x + y) >= 16 else "m"
+                px[x, y] = P[ch]
+    # veins from the diamond to the middle of each edge
+    for (x, y) in ((7, 1), (8, 1), (7, 14), (8, 14), (1, 7), (1, 8), (14, 7), (14, 8)):
+        px[x, y] = P["m"]
+    for (x, y) in ((7, 0), (8, 0), (0, 7), (0, 8)):
+        px[x, y] = P["M"]
+    return img
+
+
+INGOT_ROWS = [
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "..........KKKK..",
+    "........KK6665K.",
+    "......KK665MM5K.",
+    "....KK6655MWM4K.",
+    "..KK66555MMm54K.",
+    ".K666555mm55443K",
+    ".KGGYGgggggggnnK",
+    ".K5554443332221K",
+    ".K4443332221111K",
+    "..KKKKKKKKKKKKK.",
+    "................",
+]
+
+SHARD_ROWS = [
+    "................",
+    "..........KK....",
+    ".........KWMK...",
+    "........KWMmK...",
+    "...KK..KWMmcK...",
+    "..KWMK.K6MmcK...",
+    "..K6mcKK6MmcK...",
+    "..K6McK6WMmc1K..",
+    "...K6mK65MmMc1K.",
+    "...K6McK5MmMc1K.",
+    "....KMK54mMmc1K.",
+    "....KK5543mcc1K.",
+    "....K55443cc21K.",
+    ".....K4433221K..",
+    "......KKKKKKK...",
+    "................",
+]
+
+
+def rows_img(rows):
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    for y, row in enumerate(rows):
+        assert len(row) == 16, (y, len(row), row)
+        for x, ch in enumerate(row):
+            if ch != ".":
+                img.putpixel((x, y), P[ch])
+    return img
+
+
 if __name__ == "__main__":
     l1, l2 = armor_layer_1(), armor_layer_2()
     icons = [icon(HELMET_ICON), icon(CHESTPLATE_ICON), icon(LEGGINGS_ICON), icon(BOOTS_ICON)]
@@ -887,7 +989,9 @@ if __name__ == "__main__":
         save(img, "item", f"behemoth_{name}.png")
     save(sword, "item", "behemoth_sword.png")
     save(hammer, "item", "behemoth_warhammer.png")
-    save(block, "block", "behemoth_block.png")
+    save(epic_block(), "block", "behemoth_block.png")
+    save(rows_img(INGOT_ROWS), "item", "behemoth_ingot.png")
+    save(rows_img(SHARD_ROWS), "item", "behemoth_shard.png")
     save(glass, "block", "meteor_beacon_glass.png")
     save(core, "block", "meteor_beacon_core.png")
     save(base, "block", "meteor_beacon_base.png")

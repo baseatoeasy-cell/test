@@ -59,13 +59,16 @@ def moon_surface(size):
 
 
 def moon_phases(cell=64, disc=36):
-    """8 phases in a 4x2 grid like vanilla moon_phases.png (0 = full ... 4 = new ...)."""
+    """8 cells in a 4x2 grid like vanilla moon_phases.png. The Behemoth Moon is ALWAYS full: since the moon
+    cycle can call it on any night (new moon included), every cell holds the full disc (v1.4.1)."""
     sheet = np.zeros((cell * 2, cell * 4, 4), dtype=np.float64)
     bright, inside, nx, ny, cracks = moon_surface(disc)
     rr = np.sqrt(np.clip(1 - ny ** 2, 0, 1))
     for phase in range(8):
         k = math.cos(2 * math.pi * phase / 8)
-        if phase == 0:
+        if True:  # always full
+            lit = np.ones_like(nx, dtype=bool)
+        elif phase == 0:
             lit = np.ones_like(nx, dtype=bool)
         elif phase in (1, 2, 3):
             lit = nx <= k * rr

@@ -2,6 +2,7 @@ package dev.behemothmoon.entity;
 
 import dev.behemothmoon.registry.ModEntities;
 import dev.behemothmoon.registry.ModItems;
+import dev.behemothmoon.registry.ModSounds;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -160,7 +161,8 @@ public class MeteorEntity extends ThrowableItemProjectile {
             }
             level.sendParticles(ParticleTypes.FLASH, getX(), getY(), getZ(), 1, 0, 0, 0, 0);
             level.sendParticles(ParticleTypes.END_ROD, getX(), getY(), getZ(), 25, 0.3, 0.3, 0.3, 0.15);
-            level.playSound(null, getX(), getY(), getZ(), SoundEvents.FIREWORK_ROCKET_LARGE_BLAST, SoundSource.BLOCKS, 0.8F, 0.7F);
+            level.playSound(null, getX(), getY(), getZ(), ModSounds.STAR_IMPACT.get(), SoundSource.BLOCKS, 1.0F,
+                    0.9F + random.nextFloat() * 0.2F);
             discard();
         }
     }

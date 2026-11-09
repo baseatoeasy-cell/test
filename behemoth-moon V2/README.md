@@ -1,4 +1,4 @@
-# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v1.4.0
+# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v1.4.1
 
 Ajoute **une 4ᵉ lune** à Enhanced Celestials, sans toucher aux siennes (Blood, Blue, Harvest et leurs versions « Super » restent intactes), un **Happy Day** le lendemain, et deux objets pour suivre les lunes.
 
@@ -97,7 +97,7 @@ Les mobs de la Lune Béhémoth tués par un joueur lâchent des **éclats de Bé
 - **Marteau de guerre** : 25 dégâts, très lent. Chaque coup crée une **onde de choc** : 40 % des dégâts aux monstres à 3,5 blocs, qui sont repoussés.
 - **Armure** : 7/16/12/7 (42 points), robustesse 7 par pièce, recul −15 %. Chaque pièce se forge autour de sa version netherite. Aucune pièce ne brûle. *Minecraft plafonne l'armure à 30 et la robustesse à 20, sauf si un mod relève ces limites.*
 - **Bonus du set complet** : Force I et Résistance I pendant la Lune Béhémoth, +1 éclat par mob, brouillard plus léger. La première fois, un haut fait **ÉPIQUE** s'affiche avec titre à l'écran et fanfare.
-- **Bloc de Béhémoth** : 9 lingots.
+- **Bloc de Béhémoth** : 4 éclats + 4 obsidiennes pleureuses + 1 bloc d'améthyste = 8 blocs (une pyramide complète = 21 crafts). Il ne se redécompose plus en lingots.
 
 ## 🌠 Phare météore
 Il ressemble à une balise vanilla, aux couleurs de la Lune Béhémoth. Sur une **pyramide**, il projette un **rayon violet** jusqu'au ciel, et de ce rayon jaillissent des **étoiles filantes à tête chercheuse** qui fondent sur les monstres alentour. Il ne vise jamais les joueurs, les animaux ni les villageois.
@@ -127,7 +127,7 @@ Tout le mod est en anglais et en français (fr_fr et fr_ca) : almanach, menus, o
 ---
 
 ## Compiler et installer
-Même méthode que la v1.0 : remplace le contenu du dossier `behemoth-moon` de ton dépôt GitHub par celui-ci. Le fichier `.github/workflows/build.yml` à la racine du dépôt compile tout seul. Le jar est ensuite `behemothmoon-1.4.0.jar` (Actions → Artifacts).
+Même méthode que la v1.0 : remplace le contenu du dossier `behemoth-moon` de ton dépôt GitHub par celui-ci. Le fichier `.github/workflows/build.yml` à la racine du dépôt compile tout seul. Le jar est ensuite `behemothmoon-1.4.1.jar` (Actions → Artifacts).
 Sur PC : `gradlew build` dans le dossier, puis récupère le jar dans `build/libs/`.
 
 Remplace l'ancien `behemothmoon-1.0.0.jar` dans `mods` (client **et** serveur).
