@@ -1,4 +1,4 @@
-# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v1.4.1
+# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v1.5.0
 
 Ajoute **une 4ᵉ lune** à Enhanced Celestials, sans toucher aux siennes (Blood, Blue, Harvest et leurs versions « Super » restent intactes), un **Happy Day** le lendemain, et deux objets pour suivre les lunes.
 
@@ -103,7 +103,7 @@ Les mobs de la Lune Béhémoth tués par un joueur lâchent des **éclats de Bé
 Il ressemble à une balise vanilla, aux couleurs de la Lune Béhémoth. Sur une **pyramide**, il projette un **rayon violet** jusqu'au ciel, et de ce rayon jaillissent des **étoiles filantes à tête chercheuse** qui fondent sur les monstres alentour. Il ne vise jamais les joueurs, les animaux ni les villageois.
 - **Étages** : de 1 à 4, ils donnent une portée de 16 à 40 blocs et une cadence de 3 s à 1,2 s.
 - **Matériaux** : la puissance est la moyenne des blocs. Fer ×1, or ×1,25, émeraude ×1,5, diamant ×2, netherite ×3, Béhémoth ×4. Dégâts par étoile = (2 + 1,5 × étages) × puissance. À partir de la netherite, il vise 2 monstres à la fois.
-- **Clic droit** : un menu affiche la pyramide, la puissance, la portée, la cadence, les dégâts, les matériaux, avec un bouton allumer/éteindre.
+- **Clic droit** : un menu affiche la pyramide, la puissance, la portée, la cadence, les dégâts, les matériaux, avec un bouton allumer/éteindre et un bouton pour couper le son.
 - Le verre laisse passer le rayon. Un toit plein l'arrête au plafond, mais le phare continue de tirer.
 - **Craft** : balise + lingots + éclats + obsidienne pleureuse.
 
@@ -117,6 +117,13 @@ Trois enchantements qu'aucune table d'enchantement ne propose. On les obtient :
 - **Chute d'étoiles** (armes de mêlée) : 8 % de chance par niveau qu'une étoile filante tombe sur la cible.
 - **Égide lunaire** (plastron) : −4 % de dégâts par niveau face aux monstres, −10 % face aux mobs Béhémoth. Un éclat violet et un tintement montrent qu'elle a amorti le coup.
 
+## 👹 Créatures du Béhémoth (en test : uniquement par œuf)
+Pour l'instant, elles n'apparaissent **nulle part** naturellement : œufs dans l'onglet créatif « Lune Béhémoth », ou `/summon behemothmoon:behemoth_ravager` / `behemothmoon:behemoth_stalker`. Celles sorties d'un œuf ou d'une commande ne disparaissent pas toutes seules.
+- **Ravageur du Béhémoth** : golem de pierre violette et d'éclats de Béhémoth, environ 3,5 blocs de haut. 220 PV, armure 14, insensible au recul, dégâts des projectiles et explosions divisés par deux, pas de dégâts de chute. Il frappe en abattant ses deux poings (22 dégâts). Il déclenche aussi une **onde de choc** : il rugit, se dresse et frappe le sol, ce qui blesse et projette tout ce qui est à moins de 7 blocs. Un saut au bon moment permet de l'esquiver.
+- **Traqueur du Béhémoth** : immense loup aux épines de cristal, très rapide. 60 PV, il sent les joueurs jusqu'à 64 blocs, même à travers les murs, et **hurle** quand il en repère un. Il **bondit** sur sa cible entre 4 et 14 blocs, griffes en avant (×1,5 dégâts), et mord au corps-à-corps.
+- Leurs cristaux, leurs runes et leurs yeux brillent dans le noir. Ils comptent comme des mobs Béhémoth : éclats à la mort, Tueur de colosses, Égide lunaire, hauts faits de chasse.
+- Modèles et animations : `tools/mobs/` (une description Python génère le modèle Java, les animations, les textures et des aperçus).
+
 ## 🏆 Hauts faits (progrès)
 21 hauts faits dans l'écran des Progrès (touche L), classés par rareté : **Commun**, **Rare**, **Épique**, **Légendaire**. Le chat annonce chaque haut fait avec sa rareté en couleur. Les rares ont un carillon, les épiques et légendaires une fanfare. L'armure complète déclenche en plus un titre à l'écran et une gerbe de particules.
 Exemples : voir une Lune Béhémoth se lever, y survivre, tuer 25 puis 100 mobs Béhémoth, forger chaque arme, porter l'armure complète, invoquer une lune avec un sceau, frapper 4 monstres d'une seule onde de choc, tuer un monstre avec une étoile, éveiller un Phare météore, compléter sa pyramide, réunir les trois livres.
@@ -127,7 +134,7 @@ Tout le mod est en anglais et en français (fr_fr et fr_ca) : almanach, menus, o
 ---
 
 ## Compiler et installer
-Même méthode que la v1.0 : remplace le contenu du dossier `behemoth-moon` de ton dépôt GitHub par celui-ci. Le fichier `.github/workflows/build.yml` à la racine du dépôt compile tout seul. Le jar est ensuite `behemothmoon-1.4.1.jar` (Actions → Artifacts).
+Même méthode que la v1.0 : remplace le contenu du dossier `behemoth-moon` de ton dépôt GitHub par celui-ci. Le fichier `.github/workflows/build.yml` à la racine du dépôt compile tout seul. Le jar est ensuite `behemothmoon-1.5.0.jar` (Actions → Artifacts).
 Sur PC : `gradlew build` dans le dossier, puis récupère le jar dans `build/libs/`.
 
 Remplace l'ancien `behemothmoon-1.0.0.jar` dans `mods` (client **et** serveur).

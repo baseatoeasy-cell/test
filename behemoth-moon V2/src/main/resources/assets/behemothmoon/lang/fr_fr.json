@@ -264,5 +264,12 @@
   "advancements.behemothmoon.all_lunar_books.title": "Bibliothèque au clair de lune",
   "advancements.behemothmoon.all_lunar_books.description": "Posséder les livres Tueur de colosses, Chute d'étoiles et Égide lunaire",
   "subtitles.behemothmoon.star_launch": "Une étoile filante file",
-  "subtitles.behemothmoon.star_impact": "Une étoile filante s'écrase"
+  "subtitles.behemothmoon.star_impact": "Une étoile filante s'écrase",
+  "behemothmoon.beacon.menu.sound_off": "Couper le son",
+  "behemothmoon.beacon.menu.sound_on": "Remettre le son",
+  "itemGroup.behemothmoon": "Lune Béhémoth",
+  "entity.behemothmoon.behemoth_ravager": "Ravageur du Béhémoth",
+  "entity.behemothmoon.behemoth_stalker": "Traqueur du Béhémoth",
+  "item.behemothmoon.behemoth_ravager_spawn_egg": "Œuf d'apparition de Ravageur du Béhémoth",
+  "item.behemothmoon.behemoth_stalker_spawn_egg": "Œuf d'apparition de Traqueur du Béhémoth"
 }

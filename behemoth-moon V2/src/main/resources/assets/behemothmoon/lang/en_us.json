@@ -264,5 +264,12 @@
   "advancements.behemothmoon.all_lunar_books.title": "Moonlit Library",
   "advancements.behemothmoon.all_lunar_books.description": "Own the Colossus Slayer, Starfall and Lunar Aegis books",
   "subtitles.behemothmoon.star_launch": "Falling star whooshes",
-  "subtitles.behemothmoon.star_impact": "Falling star crashes"
+  "subtitles.behemothmoon.star_impact": "Falling star crashes",
+  "behemothmoon.beacon.menu.sound_off": "Mute",
+  "behemothmoon.beacon.menu.sound_on": "Unmute",
+  "itemGroup.behemothmoon": "Behemoth Moon",
+  "entity.behemothmoon.behemoth_ravager": "Behemoth Ravager",
+  "entity.behemothmoon.behemoth_stalker": "Behemoth Stalker",
+  "item.behemothmoon.behemoth_ravager_spawn_egg": "Behemoth Ravager Spawn Egg",
+  "item.behemothmoon.behemoth_stalker_spawn_egg": "Behemoth Stalker Spawn Egg"
 }

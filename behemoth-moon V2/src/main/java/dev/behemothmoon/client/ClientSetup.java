@@ -30,6 +30,16 @@ public final class ClientSetup {
         // The falling star: glowing star + halo. The Meteor Beacon: its violet beam.
         event.registerEntityRenderer(ModEntities.METEOR.get(), FallingStarRenderer::new);
         event.registerBlockEntityRenderer(ModBlocks.METEOR_BEACON_ENTITY.get(), MeteorBeaconRenderer::new);
+        event.registerEntityRenderer(ModEntities.BEHEMOTH_RAVAGER.get(), BehemothRavagerRenderer::new);
+        event.registerEntityRenderer(ModEntities.BEHEMOTH_STALKER.get(), BehemothStalkerRenderer::new);
+    }
+
+    @SubscribeEvent
+    public static void onRegisterLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        event.registerLayerDefinition(dev.behemothmoon.client.model.BehemothRavagerModel.LAYER,
+                dev.behemothmoon.client.model.BehemothRavagerModel::createBodyLayer);
+        event.registerLayerDefinition(dev.behemothmoon.client.model.BehemothStalkerModel.LAYER,
+                dev.behemothmoon.client.model.BehemothStalkerModel::createBodyLayer);
     }
 
     @SubscribeEvent

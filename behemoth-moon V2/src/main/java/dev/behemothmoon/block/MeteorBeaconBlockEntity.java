@@ -59,6 +59,8 @@ public class MeteorBeaconBlockEntity extends BlockEntity {
     private double power = 0.0;
     private int cooldown = 40;
     private boolean enabled = true;
+    /** Sound switch of the menu: when off, the beacon and its stars make no sound. */
+    private boolean silent = false;
     /** Free blocks above the beacon (1024 = open sky). Synced to clients for the beam. */
     private int beamHeight = 0;
     private final Map<Block, Integer> composition = new HashMap<>();
@@ -162,13 +164,19 @@ public class MeteorBeaconBlockEntity extends BlockEntity {
             out = out.lengthSqr() > 1.0E-4 ? out.normalize().scale(0.45) : Vec3.ZERO;
             // Open sky: shoot up first for a big arc. Under a roof: straight out.
             Vec3 launch = new Vec3(out.x, beamHeight >= 1024 ? 0.7 : 0.1, out.z);
-            level.addFreshEntity(MeteorEntity.launch(level, start, launch, target, damage()));
+            MeteorEntity star = MeteorEntity.launch(level, start, launch, target, damage());
+            star.setSilent(silent);
+            level.addFreshEntity(star);
             level.sendParticles(ParticleTypes.FLASH, start.x, start.y, start.z, 1, 0, 0, 0, 0);
             level.sendParticles(BEAM_DUST, start.x, start.y, start.z, 12, 0.2, 0.2, 0.2, 0.0);
-            level.playSound(null, start.x, start.y, start.z, ModSounds.STAR_LAUNCH.get(), SoundSource.BLOCKS, 1.2F,
-                    0.9F + level.random.nextFloat() * 0.2F);
+            if (!silent) {
+                level.playSound(null, start.x, start.y, start.z, ModSounds.STAR_LAUNCH.get(), SoundSource.BLOCKS, 1.2F,
+                        0.9F + level.random.nextFloat() * 0.2F);
+            }
         }
-        level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 0.6F, 1.6F);
+        if (!silent) {
+            level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 0.6F, 1.6F);
+        }
     }
 
     private static boolean isReachable(ServerLevel level, BlockPos beacon, LivingEntity target) {
@@ -286,6 +294,17 @@ public class MeteorBeaconBlockEntity extends BlockEntity {
         }
     }
 
+    public void toggleSound() {
+        silent = !silent;
+        setChanged();
+        if (level != null) {
+            level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+            if (!silent) {
+                level.playSound(null, getBlockPos(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1.0F, 1.2F);
+            }
+        }
+    }
+
     public void toggle() {
         enabled = !enabled;
         cooldown = 20;
@@ -309,7 +328,7 @@ public class MeteorBeaconBlockEntity extends BlockEntity {
                         materials.add(new BeaconInfo.Material(id, e.getValue(), valueOf(e.getKey())));
                     }
                 });
-        return new BeaconInfo(getBlockPos(), layers, power, range(), fireInterval(), damage(), shots(), enabled,
+        return new BeaconInfo(getBlockPos(), layers, power, range(), fireInterval(), damage(), shots(), enabled, silent,
                 beamHeight < 1024, materials);
     }
 
@@ -319,6 +338,7 @@ public class MeteorBeaconBlockEntity extends BlockEntity {
     protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
         tag.putBoolean("Enabled", enabled);
+        tag.putBoolean("Silent", silent);
         // Saved too, so the beam shows at once when the chunk loads (it is re-checked every 4 s anyway).
         tag.putInt("Layers", layers);
         tag.putDouble("Power", power);
@@ -331,6 +351,7 @@ public class MeteorBeaconBlockEntity extends BlockEntity {
         if (tag.contains("Enabled")) {
             enabled = tag.getBoolean("Enabled");
         }
+        silent = tag.getBoolean("Silent");
         if (tag.contains("Layers")) {
             layers = tag.getInt("Layers");
             power = tag.getDouble("Power");
@@ -342,6 +363,7 @@ public class MeteorBeaconBlockEntity extends BlockEntity {
     public CompoundTag getUpdateTag() {
         CompoundTag tag = super.getUpdateTag();
         tag.putBoolean("Enabled", enabled);
+        tag.putBoolean("Silent", silent);
         tag.putInt("Layers", layers);
         tag.putDouble("Power", power);
         tag.putInt("Beam", beamHeight);

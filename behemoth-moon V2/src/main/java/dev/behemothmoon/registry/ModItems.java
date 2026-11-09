@@ -81,6 +81,13 @@ public final class ModItems {
     public static final RegistryObject<Item> METEOR_BEACON = ITEMS.register("meteor_beacon",
             () -> new BlockItem(ModBlocks.METEOR_BEACON.get(), new Item.Properties().rarity(Rarity.EPIC).fireResistant()));
 
+    // ------------------------------------------------------------------ Behemoth mobs (only from eggs for now)
+
+    public static final RegistryObject<Item> BEHEMOTH_RAVAGER_SPAWN_EGG = ITEMS.register("behemoth_ravager_spawn_egg",
+            () -> new net.minecraftforge.common.ForgeSpawnEggItem(ModEntities.BEHEMOTH_RAVAGER, 0x2B2733, 0xB54DFF, new Item.Properties()));
+    public static final RegistryObject<Item> BEHEMOTH_STALKER_SPAWN_EGG = ITEMS.register("behemoth_stalker_spawn_egg",
+            () -> new net.minecraftforge.common.ForgeSpawnEggItem(ModEntities.BEHEMOTH_STALKER, 0x6E3592, 0xFF5AB0, new Item.Properties()));
+
     private static RegistryObject<Item> armor(String name, ArmorItem.Type type) {
         return ITEMS.register(name, () -> new ArmorItem(BehemothMaterials.BehemothArmor.INSTANCE, type,
                 new Item.Properties().rarity(Rarity.RARE).fireResistant()));
@@ -101,6 +108,10 @@ public final class ModItems {
             event.accept(BEHEMOTH_CHESTPLATE);
             event.accept(BEHEMOTH_LEGGINGS);
             event.accept(BEHEMOTH_BOOTS);
+        }
+        if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
+            event.accept(BEHEMOTH_RAVAGER_SPAWN_EGG);
+            event.accept(BEHEMOTH_STALKER_SPAWN_EGG);
         }
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(BEHEMOTH_SHARD);

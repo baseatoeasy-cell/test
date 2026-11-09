@@ -1,6 +1,7 @@
 package dev.behemothmoon.world;
 
 import dev.behemothmoon.advancement.ModTriggers;
+import net.minecraft.resources.ResourceLocation;
 
 import dev.behemothmoon.BehemothMoon;
 import dev.behemothmoon.compat.ECBridge;
@@ -163,10 +164,12 @@ public final class MoonTracker {
             data.lastBehemothDay = day;
             data.setDirty();
         }
-        // 2. Moon ends: a Happy Day is owed, whatever the reason (dawn, /time set day, rain...).
+        // 2. Moon ends: a Happy Day is owed (dawn, /time set day, rain...), but ONLY for the Behemoth Moon:
+        //    if another moon took its place during the night, no Happy Day follows that other moon.
         if (!up && data.behemothActive) {
             data.behemothActive = false;
-            data.happyPending = true;
+            ResourceLocation now = ECBridge.available(level) ? ECBridge.currentEvent(level) : null;
+            data.happyPending = isDay || now == null;
             data.setDirty();
         }
         behemothActive = data.behemothActive;

@@ -57,7 +57,8 @@ public final class BehemothSpawner {
     }
 
     public static boolean isBehemothMob(Entity entity) {
-        return entity.getPersistentData().contains(TAG_MOON) || entity.getPersistentData().contains(TAG_LEGACY);
+        return entity instanceof dev.behemothmoon.entity.BehemothCreature
+                || entity.getPersistentData().contains(TAG_MOON) || entity.getPersistentData().contains(TAG_LEGACY);
     }
 
     public static void reset() {

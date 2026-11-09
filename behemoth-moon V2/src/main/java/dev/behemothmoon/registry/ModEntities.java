@@ -1,7 +1,10 @@
 package dev.behemothmoon.registry;
 
 import dev.behemothmoon.BehemothMoon;
+import dev.behemothmoon.entity.BehemothRavager;
+import dev.behemothmoon.entity.BehemothStalker;
 import dev.behemothmoon.entity.MeteorEntity;
+import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraftforge.registries.DeferredRegister;
@@ -19,6 +22,25 @@ public final class ModEntities {
                     .clientTrackingRange(8)
                     .updateInterval(1)
                     .build(BehemothMoon.MOD_ID + ":meteor"));
+
+    /** Hulking golem of violet stone and Behemoth crystal (about 3.5 blocks tall). */
+    public static final RegistryObject<EntityType<BehemothRavager>> BEHEMOTH_RAVAGER = ENTITIES.register("behemoth_ravager",
+            () -> EntityType.Builder.<BehemothRavager>of(BehemothRavager::new, MobCategory.MONSTER)
+                    .sized(2.2F, 3.5F)
+                    .clientTrackingRange(10)
+                    .build(BehemothMoon.MOD_ID + ":behemoth_ravager"));
+
+    /** Huge, fast wolf-like hunter. */
+    public static final RegistryObject<EntityType<BehemothStalker>> BEHEMOTH_STALKER = ENTITIES.register("behemoth_stalker",
+            () -> EntityType.Builder.<BehemothStalker>of(BehemothStalker::new, MobCategory.MONSTER)
+                    .sized(1.3F, 1.5F)
+                    .clientTrackingRange(10)
+                    .build(BehemothMoon.MOD_ID + ":behemoth_stalker"));
+
+    public static void onAttributes(EntityAttributeCreationEvent event) {
+        event.put(BEHEMOTH_RAVAGER.get(), BehemothRavager.createAttributes().build());
+        event.put(BEHEMOTH_STALKER.get(), BehemothStalker.createAttributes().build());
+    }
 
     private ModEntities() {
     }

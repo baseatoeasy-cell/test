@@ -161,7 +161,7 @@ public class MeteorEntity extends ThrowableItemProjectile {
             }
             level.sendParticles(ParticleTypes.FLASH, getX(), getY(), getZ(), 1, 0, 0, 0, 0);
             level.sendParticles(ParticleTypes.END_ROD, getX(), getY(), getZ(), 25, 0.3, 0.3, 0.3, 0.15);
-            level.playSound(null, getX(), getY(), getZ(), ModSounds.STAR_IMPACT.get(), SoundSource.BLOCKS, 1.0F,
+            if (!isSilent()) level.playSound(null, getX(), getY(), getZ(), ModSounds.STAR_IMPACT.get(), SoundSource.BLOCKS, 1.0F,
                     0.9F + random.nextFloat() * 0.2F);
             discard();
         }

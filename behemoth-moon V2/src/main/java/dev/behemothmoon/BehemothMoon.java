@@ -9,6 +9,7 @@ import dev.behemothmoon.network.BMNetwork;
 import dev.behemothmoon.registry.ModBlocks;
 import dev.behemothmoon.registry.ModEffects;
 import dev.behemothmoon.registry.ModEnchantments;
+import dev.behemothmoon.registry.ModCreativeTabs;
 import dev.behemothmoon.registry.ModEntities;
 import dev.behemothmoon.registry.ModItems;
 import dev.behemothmoon.registry.ModLootModifiers;
@@ -51,6 +52,8 @@ public final class BehemothMoon {
         ModItems.ITEMS.register(modBus);
         ModEntities.ENTITIES.register(modBus);
         ModEnchantments.ENCHANTMENTS.register(modBus);
+        ModCreativeTabs.TABS.register(modBus);
+        modBus.addListener(ModEntities::onAttributes);
         modBus.addListener(ModItems::onBuildCreativeTabs);
         modBus.addListener(BehemothMoon::commonSetup);
 

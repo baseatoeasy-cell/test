@@ -70,8 +70,10 @@ public class MeteorBeaconScreen extends Screen {
         left = (width - W) / 2;
         top = (height - H) / 2;
         boolean canRun = info.layers() > 0;
-        addRenderableWidget(new ToggleButton(left + (W - 110) / 2, top + H - 26, 110, 18,
-                info.enabled() ? t("disable") : t("enable"), info.enabled(), canRun));
+        addRenderableWidget(new ToggleButton(left + W / 2 - 104, top + H - 26, 100, 18,
+                info.enabled() ? t("disable") : t("enable"), info.enabled(), canRun, false));
+        addRenderableWidget(new ToggleButton(left + W / 2 + 4, top + H - 26, 100, 18,
+                info.silent() ? t("sound_on") : t("sound_off"), !info.silent(), true, true));
     }
 
     @Override
@@ -229,16 +231,22 @@ public class MeteorBeaconScreen extends Screen {
     private class ToggleButton extends AbstractButton {
 
         private final boolean on;
+        private final boolean sound;
 
-        ToggleButton(int x, int y, int width, int height, Component message, boolean on, boolean active) {
+        ToggleButton(int x, int y, int width, int height, Component message, boolean on, boolean active, boolean sound) {
             super(x, y, width, height, message);
             this.on = on;
             this.active = active;
+            this.sound = sound;
         }
 
         @Override
         public void onPress() {
-            BMNetwork.toggleBeacon(info.pos());
+            if (sound) {
+                BMNetwork.toggleBeaconSound(info.pos());
+            } else {
+                BMNetwork.toggleBeacon(info.pos());
+            }
         }
 
         @Override
