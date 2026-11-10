@@ -3,6 +3,9 @@ package dev.behemothmoon.world;
 import dev.behemothmoon.BehemothMoon;
 import dev.behemothmoon.config.BMConfig;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.world.entity.vehicle.Boat;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.TextColor;
@@ -54,10 +57,27 @@ public final class HappyMerchant {
         return new MerchantOffer(priceStack, resultStack, entry.maxUses(), 10, 0.0F);
     }
 
-    /** Spawns the merchant near the player (outdoors only). */
-    public static void visit(ServerLevel level, ServerPlayer player, RandomSource random) {
+    /**
+     * Spawns the merchant near the player. Returns false if there was no good spot (the caller retries later).
+     * <ul>
+     *     <li>Player in or on water: the merchant rows up in a boat.</li>
+     *     <li>Otherwise: a free spot on the player's own level (works on sky bases, pillars, towers), else the
+     *     ground nearby. While the player is gliding there is no spot: try again when they land.</li>
+     * </ul>
+     */
+    public static boolean visit(ServerLevel level, ServerPlayer player, RandomSource random) {
+        if (BehemothSpawner.isAtSea(level, player)) {
+            return visitByBoat(level, player, random);
+        }
+        if (player.isFallFlying()) {
+            return false;
+        }
+        BlockPos near = standableNear(level, player.blockPosition(), random);
+        if (near != null && spawnAt(level, near, random)) {
+            return true;
+        }
         if (!level.canSeeSky(player.blockPosition())) {
-            return; // underground: no good spot for a visitor
+            return false; // underground: no good spot for a visitor
         }
         for (int attempt = 0; attempt < 8; attempt++) {
             double angle = random.nextDouble() * Math.PI * 2.0;
@@ -66,12 +86,80 @@ public final class HappyMerchant {
             if (!level.getFluidState(pos).isEmpty() || !level.getFluidState(pos.below()).isEmpty()) {
                 continue;
             }
-            WanderingTrader trader = EntityType.WANDERING_TRADER.spawn(level, pos, MobSpawnType.EVENT);
-            if (trader != null) {
-                setUp(level, trader, random);
-                return;
+            if (spawnAt(level, pos, random)) {
+                return true;
             }
         }
+        return false;
+    }
+
+    private static boolean spawnAt(ServerLevel level, BlockPos pos, RandomSource random) {
+        WanderingTrader trader = EntityType.WANDERING_TRADER.spawn(level, pos, MobSpawnType.EVENT);
+        if (trader == null) {
+            return false;
+        }
+        setUp(level, trader, random);
+        return true;
+    }
+
+    /** A free spot 3 to 7 blocks from the player, at about the same height, with solid ground and room to stand. */
+    private static BlockPos standableNear(ServerLevel level, BlockPos center, RandomSource random) {
+        for (int attempt = 0; attempt < 40; attempt++) {
+            double angle = random.nextDouble() * Math.PI * 2.0;
+            double r = 3.0 + random.nextDouble() * 4.0;
+            int x = center.getX() + (int) Math.round(Math.cos(angle) * r);
+            int z = center.getZ() + (int) Math.round(Math.sin(angle) * r);
+            for (int dy = 0; dy <= 4; dy++) {
+                for (int sign : new int[]{1, -1}) {
+                    BlockPos pos = new BlockPos(x, center.getY() + dy * sign, z);
+                    if (isStandable(level, pos)) {
+                        return pos;
+                    }
+                }
+            }
+        }
+        return null;
+    }
+
+    private static boolean isStandable(ServerLevel level, BlockPos pos) {
+        BlockPos below = pos.below();
+        return level.getBlockState(below).isFaceSturdy(level, below, Direction.UP)
+                && level.getBlockState(pos).getCollisionShape(level, pos).isEmpty()
+                && level.getBlockState(pos.above()).getCollisionShape(level, pos.above()).isEmpty()
+                && level.getFluidState(pos).isEmpty() && level.getFluidState(below).isEmpty();
+    }
+
+    /** At sea: an oak boat with the merchant aboard, on the water next to the player. */
+    private static boolean visitByBoat(ServerLevel level, ServerPlayer player, RandomSource random) {
+        for (int attempt = 0; attempt < 30; attempt++) {
+            double angle = random.nextDouble() * Math.PI * 2.0;
+            double r = 4.0 + random.nextDouble() * 4.0;
+            int x = (int) Math.floor(player.getX() + Math.cos(angle) * r);
+            int z = (int) Math.floor(player.getZ() + Math.sin(angle) * r);
+            int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z) - 1;
+            BlockPos water = new BlockPos(x, top, z);
+            if (!level.getFluidState(water).is(FluidTags.WATER) || !level.getBlockState(water.above()).isAir()
+                    || !level.getBlockState(water.above(2)).isAir()) {
+                continue;
+            }
+            Boat boat = new Boat(level, x + 0.5, top + 1.0, z + 0.5);
+            boat.setYRot(random.nextFloat() * 360.0F);
+            if (!level.noCollision(boat)) {
+                continue;
+            }
+            WanderingTrader trader = EntityType.WANDERING_TRADER.create(level);
+            if (trader == null) {
+                return false;
+            }
+            trader.moveTo(x + 0.5, top + 1.0, z + 0.5, boat.getYRot(), 0.0F);
+            trader.finalizeSpawn(level, level.getCurrentDifficultyAt(water), MobSpawnType.EVENT, null, null);
+            level.addFreshEntity(boat);
+            level.addFreshEntity(trader);
+            trader.startRiding(boat, true);
+            setUp(level, trader, random);
+            return true;
+        }
+        return false;
     }
 
     private static void setUp(ServerLevel level, WanderingTrader trader, RandomSource random) {

@@ -198,6 +198,7 @@ public final class MoonTracker {
         // 4. Happy Day running / ending at dusk.
         if (data.happyActive) {
             if (isDay) {
+                retryMerchant(level);
                 applyHappyEffects(level);
             } else {
                 endHappyDay(level, data);
@@ -242,21 +243,43 @@ public final class MoonTracker {
             }
         }
         if (BMConfig.getB(BMConfig.MERCHANT_ENABLED)) {
-            List<ServerPlayer> outdoors = new ArrayList<>();
-            for (ServerPlayer player : level.players()) {
-                if (!player.isSpectator() && level.canSeeSky(player.blockPosition())) {
-                    outdoors.add(player);
-                }
-            }
-            if (!outdoors.isEmpty()) {
-                Collections.shuffle(outdoors, new java.util.Random(random.nextLong()));
-                HappyMerchant.visit(level, outdoors.get(0), random);
-            }
+            merchantPending = !tryMerchant(level, random);
         }
         applyHappyEffects(level);
     }
 
+    /** True while the Happy Day merchant still has to find a spot (player gliding, no room...): retried every 5 s. */
+    private static boolean merchantPending = false;
+    private static long nextMerchantTry = 0;
+
+    private static boolean tryMerchant(ServerLevel level, RandomSource random) {
+        List<ServerPlayer> candidates = new ArrayList<>();
+        for (ServerPlayer player : level.players()) {
+            if (!player.isSpectator() && (level.canSeeSky(player.blockPosition()) || BehemothSpawner.isAtSea(level, player))) {
+                candidates.add(player);
+            }
+        }
+        Collections.shuffle(candidates, new java.util.Random(random.nextLong()));
+        for (ServerPlayer player : candidates) {
+            if (HappyMerchant.visit(level, player, random)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static void retryMerchant(ServerLevel level) {
+        if (!merchantPending || !BMConfig.getB(BMConfig.MERCHANT_ENABLED) || level.getGameTime() < nextMerchantTry) {
+            return;
+        }
+        nextMerchantTry = level.getGameTime() + 100;
+        if (tryMerchant(level, level.random)) {
+            merchantPending = false;
+        }
+    }
+
     public static void endHappyDay(ServerLevel level, BehemothSavedData data) {
+        merchantPending = false;
         data.happyActive = false;
         data.setDirty();
         happyActive = false;
