@@ -4,6 +4,9 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -62,3 +65,15 @@ jobs:
             linked-crafting/run/logs/latest.log
             linked-crafting/run/crash-reports/
           if-no-files-found: ignore
+      - name: Publish jar + screenshots to branch linked-crafting-out
+        if: always()
+        run: |
+          mkdir -p /tmp/out
+          cp build/libs/*.jar /tmp/out/ || true
+          cp run/screenshots/*.png /tmp/out/ 2>/dev/null || true
+          cp run/logs/latest.log /tmp/out/client-latest.log 2>/dev/null || true
+          cd /tmp/out
+          git init -q -b linked-crafting-out
+          git add -A
+          git -c user.name=ci -c user.email=ci@localhost commit -qm "build ${{ github.sha }}"
+          git push -f -q "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" linked-crafting-out
