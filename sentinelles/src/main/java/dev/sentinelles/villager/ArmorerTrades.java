@@ -55,6 +55,7 @@ public final class ArmorerTrades {
         trades.get(4).add(sell(turret(TurretType.MORTAR), 1, 40, 2, 20));
         trades.get(4).add(sell(turret(TurretType.FLAK), 1, 40, 2, 20));
         trades.get(4).add(sell(turret(TurretType.AQUATIC), 1, 36, 2, 20));
+        trades.get(4).add(sell(turret(TurretType.FLAMETHROWER), 1, 40, 2, 20));
         trades.get(4).add(sell(ModItems.RANGE_MODULE.get(), 1, 16, 4, 15));
         trades.get(4).add(sell(ModItems.SPEED_MODULE.get(), 1, 16, 4, 15));
 

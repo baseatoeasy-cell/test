@@ -23,6 +23,8 @@ public enum TurretType {
     AQUATIC("aquatic", Resource.HARPOONS, 7.0, 20, 20, 1, 20_000, false, true, 0),
     /** Mekanism tier: chain lightning (FE energy). */
     TESLA("tesla", Resource.ENERGY, 7.0, 14, 30, 1500, 100_000, false, true, 0),
+    /** Short-range cone of fire (FE energy). Sets mobs on fire, never blocks. Ignores fire-immune mobs. */
+    FLAMETHROWER("flamethrower", Resource.ENERGY, 2.0, 8, 5, 120, 60_000, false, true, 0),
     /** Magic tier: ice bolt that slows and freezes everything around the target (arcane fuel). */
     FROST("frost", Resource.ARCANE, 2.0, 16, 25, 1, 0, false, true, 0),
     /** Never shoots; heals and protects allies around it (FE energy). */

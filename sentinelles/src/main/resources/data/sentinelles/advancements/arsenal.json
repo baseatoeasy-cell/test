@@ -88,6 +88,18 @@
         ]
       }
     },
+    "flamethrower": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "sentinelles:flamethrower_turret"
+            ]
+          }
+        ]
+      }
+    },
     "frost": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -143,6 +155,9 @@
     ],
     [
       "tesla"
+    ],
+    [
+      "flamethrower"
     ],
     [
       "frost"

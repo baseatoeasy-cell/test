@@ -1,0 +1,47 @@
+{
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "mekanism:alloy_infused"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "mekanism:basic_control_circuit"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "mekanism:ingot_steel"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TBT",
+    "CFC",
+    "SNS"
+  ],
+  "key": {
+    "T": {
+      "item": "mekanism:alloy_infused"
+    },
+    "B": {
+      "item": "minecraft:blaze_rod"
+    },
+    "C": {
+      "item": "mekanism:basic_control_circuit"
+    },
+    "F": {
+      "item": "sentinelles:turret_frame"
+    },
+    "S": {
+      "item": "mekanism:ingot_steel"
+    },
+    "N": {
+      "item": "minecraft:fire_charge"
+    }
+  },
+  "result": {
+    "item": "sentinelles:flamethrower_turret",
+    "count": 1
+  }
+}

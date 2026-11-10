@@ -1,0 +1,38 @@
+{
+  "parent": "sentinelles:flamethrower_turret",
+  "display": {
+    "icon": {
+      "item": "minecraft:cooked_porkchop"
+    },
+    "title": {
+      "translate": "advancements.sentinelles.barbecue.title"
+    },
+    "description": {
+      "translate": "advancements.sentinelles.barbecue.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "turret": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "killing_blow": {
+          "tags": [
+            {
+              "id": "sentinelles:is_flame",
+              "expected": true
+            }
+          ]
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "turret"
+    ]
+  ]
+}

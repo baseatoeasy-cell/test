@@ -359,6 +359,10 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
         if (type == TurretType.MORTAR) {
             return !entity.isUnderWater(); // shells explode on the water surface
         }
+        if (type == TurretType.FLAMETHROWER) {
+            // no energy wasted on what cannot burn
+            return !entity.fireImmune() && !entity.hasEffect(MobEffects.FIRE_RESISTANCE) && !entity.isInWaterOrBubble();
+        }
         return true;
     }
 
@@ -642,6 +646,7 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
             case MORTAR -> fireMortar(level, target, solution);
             case FLAK -> fireFlak(level, target);
             case AQUATIC -> fireAquatic(level, target);
+            case FLAMETHROWER -> fireFlames(level, target);
             case TESLA -> fireTesla(level, target);
             case FROST -> fireFrost(level, target);
             case SCULK -> {
@@ -964,6 +969,38 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
                 0.8F * SConfig.volume(), 1.0F);
     }
 
+    /**
+     * A 20 degree cone of fire toward the target: burns every valid target in it. Only entities are set on fire
+     * (setSecondsOnFire); the turret never places a fire block, so nothing in the world can catch fire.
+     */
+    private void fireFlames(ServerLevel level, LivingEntity victim) {
+        Vec3 from = pivot();
+        Vec3 dir = aimPoint(victim).subtract(from).normalize();
+        double range = range();
+        double cone = Math.cos(Math.toRadians(20));
+        float dmg = damage();
+        int seconds = 4 + damageModules;
+        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(from, from).inflate(range),
+                this::isValidTarget)) {
+            Vec3 to = aimPoint(e).subtract(from);
+            if (to.length() > range) {
+                continue;
+            }
+            if (e != victim && (to.normalize().dot(dir) < cone || !canSee(e))) {
+                continue;
+            }
+            if (hurt(e, dmg, ModDamage.TURRET_FIRE) && !e.isInWaterRainOrBubble()) {
+                e.setSecondsOnFire(seconds);
+            }
+        }
+        consume();
+        level.blockEvent(worldPosition, getBlockState().getBlock(), EVENT_SHOT, victim.getId());
+        if (level.random.nextInt(3) == 0) {
+            playSound(SoundEvents.FIRECHARGE_USE, 0.5F, 0.6F + level.random.nextFloat() * 0.2F);
+        }
+        playSound(SoundEvents.FIRE_AMBIENT, 1.0F, 1.6F);
+    }
+
     private void fireTesla(ServerLevel level, LivingEntity first) {
         float dmg = damage();
         Set<LivingEntity> hit = new HashSet<>();
@@ -1174,6 +1211,18 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
                         line(level, ParticleTypes.CRIT, muzzle, to, 1.6, 0.0);
                     }
                     case TESLA -> line(level, ParticleTypes.ELECTRIC_SPARK, muzzle, to, 0.35, 0.15);
+                    case FLAMETHROWER -> {
+                        Vec3 dir = to.subtract(muzzle).normalize();
+                        double length = to.distanceTo(muzzle);
+                        for (int i = 0; i < 18; i++) {
+                            double speed = 0.35 + level.random.nextDouble() * 0.35;
+                            Vec3 v = dir.scale(speed).add((level.random.nextDouble() - 0.5) * 0.12,
+                                    (level.random.nextDouble() - 0.5) * 0.12, (level.random.nextDouble() - 0.5) * 0.12);
+                            level.addParticle(i % 4 == 0 ? ParticleTypes.SMOKE : ParticleTypes.FLAME,
+                                    muzzle.x, muzzle.y, muzzle.z, v.x, v.y, v.z);
+                        }
+                        burst(level, ParticleTypes.FLAME, to, Math.min(10, (int) length + 2), 0.8);
+                    }
                     case AQUATIC -> {
                         Vec3 delta = to.subtract(muzzle);
                         double length = delta.length();

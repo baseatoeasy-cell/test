@@ -1,0 +1,55 @@
+{
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:and",
+        "values": [
+          {
+            "type": "forge:item_exists",
+            "item": "mekanism:alloy_infused"
+          },
+          {
+            "type": "forge:item_exists",
+            "item": "mekanism:basic_control_circuit"
+          },
+          {
+            "type": "forge:item_exists",
+            "item": "mekanism:ingot_steel"
+          }
+        ]
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TBT",
+    "CFC",
+    "SNS"
+  ],
+  "key": {
+    "T": {
+      "item": "minecraft:magma_block"
+    },
+    "B": {
+      "item": "minecraft:blaze_rod"
+    },
+    "C": {
+      "item": "minecraft:redstone_block"
+    },
+    "F": {
+      "item": "sentinelles:turret_frame"
+    },
+    "S": {
+      "item": "minecraft:iron_ingot"
+    },
+    "N": {
+      "item": "minecraft:fire_charge"
+    }
+  },
+  "result": {
+    "item": "sentinelles:flamethrower_turret",
+    "count": 1
+  }
+}

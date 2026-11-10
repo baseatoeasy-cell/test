@@ -153,13 +153,14 @@ public final class SentinellesGameTests {
         }
         // the modded variants must be switched off, the vanilla fallbacks on
         String[] modded = {"gatling_turret", "mortar_turret", "flak_turret", "aquatic_turret", "tesla_turret",
+                "flamethrower_turret",
                 "sculk_turret", "frost_turret_ars", "frost_turret_irons", "support_turret_ars"};
         for (String id : modded) {
             if (recipes.byKey(Sentinelles.id(id)).isPresent()) {
                 throw new GameTestAssertException(id + " is loaded although its mods are missing");
             }
         }
-        for (String id : new String[]{"gatling_turret_vanilla", "tesla_turret_vanilla", "sculk_turret_vanilla",
+        for (String id : new String[]{"gatling_turret_vanilla", "tesla_turret_vanilla", "flamethrower_turret_vanilla", "sculk_turret_vanilla",
                 "frost_turret_vanilla", "support_turret_vanilla", "aquatic_turret_vanilla"}) {
             if (recipes.byKey(Sentinelles.id(id)).isEmpty()) {
                 throw new GameTestAssertException(id + " is missing");
@@ -381,6 +382,55 @@ public final class SentinellesGameTests {
                 throw new GameTestAssertException("profession is " + villager.getVillagerData().getProfession());
             }
             done(helper, bench);
+        });
+    }
+
+    // =================================================================== flamethrower
+
+    /** Burns the husk, and never places a single fire block (on a flammable wooden floor). */
+    @GameTest(template = ARENA, timeoutTicks = 120, batch = "flamethrowerBurnsMobsNotBlocks")
+    public static void flamethrowerBurnsMobsNotBlocks(GameTestHelper helper) {
+        for (int x = 0; x < 17; x++) {
+            for (int z = 0; z < 17; z++) {
+                helper.setBlock(new BlockPos(x, 1, z), Blocks.OAK_PLANKS);
+            }
+        }
+        BlockPos pos = new BlockPos(4, 2, 8);
+        TurretBlockEntity turret = place(helper, TurretType.FLAMETHROWER, pos);
+        power(turret);
+        Mob husk = dummy(helper, EntityType.HUSK, new BlockPos(9, 2, 8));
+        helper.runAfterDelay(100, () -> {
+            assertHurt(husk, "husk / " + describe(turret));
+            if (!husk.isOnFire() && husk.isAlive()) {
+                throw new GameTestAssertException("the husk is not burning");
+            }
+            for (int x = 0; x < 17; x++) {
+                for (int y = 1; y < 8; y++) {
+                    for (int z = 0; z < 17; z++) {
+                        if (helper.getBlockState(new BlockPos(x, y, z)).is(Blocks.FIRE)) {
+                            throw new GameTestAssertException("a fire block appeared at " + x + " " + y + " " + z);
+                        }
+                    }
+                }
+            }
+            done(helper, pos);
+        });
+    }
+
+    /** Fire-immune mobs are not targets: no energy is wasted on a blaze. */
+    @GameTest(template = ARENA, timeoutTicks = 80, batch = "flamethrowerIgnoresBlaze")
+    public static void flamethrowerIgnoresBlaze(GameTestHelper helper) {
+        BlockPos pos = new BlockPos(4, 2, 8);
+        TurretBlockEntity turret = place(helper, TurretType.FLAMETHROWER, pos);
+        power(turret);
+        int energy = turret.data().get(TurretBlockEntity.DATA_ENERGY_K);
+        Mob blaze = dummy(helper, EntityType.BLAZE, new BlockPos(8, 2, 8));
+        helper.runAfterDelay(60, () -> {
+            assertUnhurt(blaze, "blaze");
+            if (turret.data().get(TurretBlockEntity.DATA_ENERGY_K) != energy) {
+                throw new GameTestAssertException("energy was spent on a fire-immune mob / " + describe(turret));
+            }
+            done(helper, pos);
         });
     }
 }

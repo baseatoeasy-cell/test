@@ -158,7 +158,7 @@
   "advancements.sentinelles.total_silence.title": "Silence total",
   "advancements.sentinelles.total_silence.description": "L'onde sonique d'une tourelle sculk achève une créature",
   "advancements.sentinelles.arsenal.title": "Arsenal complet",
-  "advancements.sentinelles.arsenal.description": "Posséder les neuf tourelles",
+  "advancements.sentinelles.arsenal.description": "Posséder les dix tourelles",
   "block.sentinelles.aquatic_turret": "Tourelle aquatique",
   "item.sentinelles.harpoon": "Harpon",
   "item.sentinelles.harpoon.desc": "Pour la tourelle aquatique.",
@@ -184,5 +184,14 @@
   "advancements.sentinelles.arms_dealer.title": "Marchand d'armes",
   "advancements.sentinelles.arms_dealer.description": "Commercer avec un armurier de sentinelles",
   "advancements.sentinelles.prestige_purchase.title": "Achat de prestige",
-  "advancements.sentinelles.prestige_purchase.description": "Acheter une tourelle à un armurier de sentinelles"
+  "advancements.sentinelles.prestige_purchase.description": "Acheter une tourelle à un armurier de sentinelles",
+  "block.sentinelles.flamethrower_turret": "Tourelle lance-flammes",
+  "tooltip.sentinelles.flamethrower.role": "Cône de flammes à courte portée : enflamme les mobs.",
+  "tooltip.sentinelles.flamethrower.details": "Ne met jamais le feu aux blocs. Ignore les mobs immunisés au feu et ceux dans l'eau.",
+  "advancements.sentinelles.flamethrower_turret.title": "Pyromane",
+  "advancements.sentinelles.flamethrower_turret.description": "Fabriquer une tourelle lance-flammes",
+  "advancements.sentinelles.barbecue.title": "Barbecue",
+  "advancements.sentinelles.barbecue.description": "Le lance-flammes d'une tourelle achève une créature",
+  "death.attack.sentinelles.turret_fire": "%1$s a été carbonisé par une sentinelle",
+  "death.attack.sentinelles.turret_fire.player": "%1$s a été carbonisé par la sentinelle de %2$s"
 }

@@ -231,6 +231,27 @@ def tex_ocean_plate():
     return img
 
 
+def tex_fuel_tank():
+    img = fill("b3261e")
+    noise(img, 4, 21)
+    img[:, 0:2, :3] = hexa("d94a3a")[:3]          # highlight
+    img[:, 13:16, :3] = hexa("7a1610")[:3]         # shadow
+    img[6:9, :, :3] = hexa("e8b923")[:3]           # warning band
+    for x in range(0, 16, 3):
+        img[6:9, x, :3] = hexa("1d1d1f")[:3]
+    return img
+
+
+def tex_flame_nozzle():
+    img = plate("2a2c30", 22)
+    yy, xx = np.mgrid[0:16, 0:16]
+    d = np.hypot(xx - 7.5, yy - 7.5)
+    img[d < 3.2, :3] = hexa("0b0b0d")[:3]
+    img[(d >= 3.2) & (d < 4.4), :3] = hexa("ff8a1f")[:3]   # glowing pilot ring
+    img[(d >= 4.4) & (d < 5.2), :3] = hexa("8a4a18")[:3]
+    return img
+
+
 def tex_workbench_top():
     img = plate("6f7883", 19, rivet="c9d1db")
     # a blueprint sheet on the bench
@@ -278,7 +299,8 @@ BLOCK_TEXTURES = {
     "support_crystal": tex_support_crystal,
     "support_cross": tex_support_cross,
     "ocean_plate": tex_ocean_plate,
-    "workbench_top": tex_workbench_top,
+    "fuel_tank": tex_fuel_tank,
+    "flame_nozzle": tex_flame_nozzle,
     "sculk_shell": tex_sculk_shell,
     "sculk_core": tex_sculk_core,
 }
@@ -397,6 +419,21 @@ HEADS = {
             element([2, 9, 6], [4, 13, 11], "tank", seed=7),
         ],
     },
+    "flamethrower": {
+        # flamethrower: steel housing, two red fuel tanks, long nozzle with a glowing pilot ring
+        "textures": {"body": f"{MOD}:block/steel_plate", "gun": f"{MOD}:block/gun_metal",
+                     "tank": f"{MOD}:block/fuel_tank", "nozzle": f"{MOD}:block/flame_nozzle",
+                     "copper": "minecraft:block/copper_block"},
+        "elements": [
+            element([6, 8, 6], [10, 9, 10], "gun", seed=1),
+            element([5, 9, 5], [11, 14, 12], "body", seed=2),
+            element([6.5, 10, -4], [9.5, 13, 5], "gun", seed=3),
+            element([6, 9.5, -6], [10, 13.5, -4], "gun", {"north": "nozzle"}, seed=4),
+            element([2, 9, 6], [5, 15, 11], "tank", seed=5),
+            element([11, 9, 6], [14, 15, 11], "tank", seed=6),
+            element([5, 13, 8], [11, 14, 9], "copper", seed=7),
+        ],
+    },
     "tesla": {
         "textures": {"body": f"{MOD}:block/steel_plate", "coil": f"{MOD}:block/copper_coil",
                      "orb": f"{MOD}:block/tesla_orb", "copper": "minecraft:block/copper_block"},
@@ -455,7 +492,7 @@ HEADS = {
 }
 
 TYPE_BASE = {"crossbow": "wood", "gatling": "brass", "mortar": "brass", "flak": "brass",
-             "tesla": "steel", "frost": "arcane", "support": "holy", "sculk": "sculk",
+             "tesla": "steel", "flamethrower": "steel", "frost": "arcane", "support": "holy", "sculk": "sculk",
              "aquatic": "ocean"}
 
 BASE_METAL = {"wood": "minecraft:block/iron_block", "brass": f"{MOD}:block/gun_metal",
@@ -515,26 +552,167 @@ def make_models():
 
 # =========================================================================== engineer workbench
 
+def px(img, x0, y0, x1, y1, color):
+    """Fills the pixel rectangle [x0, x1] x [y0, y1] (inclusive)."""
+    img[y0:y1 + 1, x0:x1 + 1] = hexa(color)
+
+
+def wb_base(seed):
+    img = fill("7b848f")
+    noise(img, 2.5, seed)
+    return img
+
+
+def wb_frame(img):
+    """Shared frame of the side faces: brass top band, dark corner posts, dark foot."""
+    px(img, 0, 0, 15, 0, "e8c063")
+    px(img, 0, 1, 15, 1, "b5893a")
+    px(img, 0, 2, 15, 2, "6e5422")
+    px(img, 0, 3, 1, 15, "3a3f46")
+    px(img, 14, 3, 15, 15, "3a3f46")
+    px(img, 1, 3, 1, 15, "4b525c")
+    px(img, 14, 3, 14, 15, "2e3238")
+    px(img, 0, 15, 15, 15, "2a2d32")
+    return img
+
+
+def tex_wb_top():
+    img = wb_base(31)
+    px(img, 0, 0, 15, 0, "e8c063")
+    px(img, 0, 15, 15, 15, "8a6a2c")
+    px(img, 0, 0, 0, 15, "e8c063")
+    px(img, 15, 0, 15, 15, "8a6a2c")
+    # blueprint sheet with a grid and a turret sketch
+    px(img, 2, 2, 10, 10, "2f5f9e")
+    px(img, 2, 10, 10, 10, "21467a")
+    px(img, 10, 2, 10, 10, "21467a")
+    for i in (4, 6, 8):
+        px(img, 3, i, 9, i, "4b7cc0")
+        px(img, i, 3, i, 9, "4b7cc0")
+    px(img, 4, 7, 8, 8, "dbe9ff")      # turret base
+    px(img, 5, 5, 7, 6, "dbe9ff")      # head
+    px(img, 6, 3, 6, 4, "dbe9ff")      # barrel
+    px(img, 2, 2, 2, 2, "d83a3a")
+    px(img, 10, 2, 10, 2, "d83a3a")
+    # wrench lying on the bench
+    px(img, 12, 6, 12, 12, "c9ced6")
+    px(img, 13, 6, 13, 12, "8a9099")
+    px(img, 11, 5, 14, 5, "c9ced6")
+    px(img, 12, 4, 12, 4, "c9ced6")
+    px(img, 14, 4, 14, 4, "c9ced6")
+    # bolts
+    for x, y in ((2, 13), (6, 13), (10, 13)):
+        px(img, x, y, x, y, "3a3f46")
+        px(img, x + 1, y, x + 1, y, "a9b1bb")
+    return img
+
+
+def tex_wb_front():
+    img = wb_frame(wb_base(32))
+    for top in (4, 10):
+        px(img, 2, top, 13, top + 4, "8a939e")        # drawer face
+        px(img, 2, top, 13, top, "aab2bc")             # highlight
+        px(img, 2, top + 4, 13, top + 4, "5d646d")     # shadow
+        px(img, 2, top, 2, top + 4, "5d646d")
+        px(img, 13, top, 13, top + 4, "5d646d")
+        px(img, 6, top + 2, 9, top + 2, "e2e6ea")      # handle
+        px(img, 6, top + 3, 9, top + 3, "4b525c")
+    px(img, 2, 9, 13, 9, "3a3f46")
+    px(img, 2, 15, 13, 15, "2a2d32")
+    px(img, 7, 3, 8, 3, "d83a3a")                      # little warning plate
+    return img
+
+
+def tex_wb_side():
+    img = wb_frame(wb_base(33))
+    px(img, 2, 3, 13, 14, "6a727c")                   # recessed panel
+    px(img, 2, 3, 13, 3, "4b525c")
+    px(img, 2, 3, 2, 14, "4b525c")
+    # tool rack bar
+    px(img, 3, 5, 12, 5, "3a3f46")
+    # hammer
+    px(img, 4, 6, 6, 7, "a9b1bb")
+    px(img, 5, 8, 5, 12, "7a5534")
+    # screwdriver
+    px(img, 8, 6, 8, 9, "c9ced6")
+    px(img, 8, 10, 8, 12, "d83a3a")
+    # wrench
+    px(img, 11, 6, 11, 12, "c9ced6")
+    px(img, 10, 6, 10, 6, "c9ced6")
+    px(img, 12, 6, 12, 6, "c9ced6")
+    return img
+
+
+def tex_wb_back():
+    img = wb_frame(wb_base(34))
+    px(img, 2, 3, 13, 14, "727a85")
+    for x, y in ((3, 4), (12, 4), (3, 13), (12, 13)):
+        px(img, x, y, x, y, "c9d1db")
+        px(img, x + 1, y + 1, x + 1, y + 1, "4b525c")
+    px(img, 4, 8, 11, 9, "e8b923")                    # hazard strip
+    for x in range(4, 12, 2):
+        px(img, x, 8, x, 8, "1d1d1f")
+        px(img, x + 1, 9, x + 1, 9, "1d1d1f")
+    return img
+
+
+def tex_wb_bottom():
+    img = fill("3a3f46")
+    noise(img, 2, 35)
+    return img
+
+
+def tex_wb_metal():
+    """Smooth dark metal for the small parts on top: any UV of it looks clean."""
+    img = fill("5a6068")
+    noise(img, 2, 36)
+    return img
+
+
+def tex_wb_brass():
+    img = fill("c4963f")
+    noise(img, 2, 37)
+    img[0, :, :3] = hexa("e8c063")[:3]
+    img[15, :, :3] = hexa("8a6a2c")[:3]
+    return img
+
+
+WORKBENCH_TEXTURES = {
+    "workbench_top": tex_wb_top, "workbench_front": tex_wb_front, "workbench_side": tex_wb_side,
+    "workbench_back": tex_wb_back, "workbench_bottom": tex_wb_bottom, "workbench_metal": tex_wb_metal,
+    "workbench_brass": tex_wb_brass,
+}
+
+
+def full_faces(tex_by_face):
+    return {d: {"uv": [0, 0, 16, 16], "texture": "#" + t,
+                **({"cullface": d} if d != "up" else {})} for d, t in tex_by_face.items()}
+
+
 def make_workbench():
-    tex = {"top": f"{MOD}:block/workbench_top", "metal": f"{MOD}:block/gun_metal", "brass": f"{MOD}:block/brass_plate",
-           "wood": "minecraft:block/spruce_planks", "steel": f"{MOD}:block/steel_plate",
-           "particle": f"{MOD}:block/steel_plate"}
+    for name, fn in WORKBENCH_TEXTURES.items():
+        save(fn(), "textures", "block", name + ".png")
+    tex = {"top": f"{MOD}:block/workbench_top", "front": f"{MOD}:block/workbench_front",
+           "side": f"{MOD}:block/workbench_side", "back": f"{MOD}:block/workbench_back",
+           "bottom": f"{MOD}:block/workbench_bottom", "metal": f"{MOD}:block/workbench_metal",
+           "brass": f"{MOD}:block/workbench_brass", "particle": f"{MOD}:block/workbench_side"}
+    body = {"from": [0, 0, 0], "to": [16, 16, 16], "faces": full_faces(
+        {"north": "front", "south": "back", "east": "side", "west": "side", "up": "top", "down": "bottom"})}
     elements = [
-        element([0, 11, 0], [16, 14, 16], "steel", {"up": "top"}, seed=1),
-        element([1, 0, 1], [3, 11, 3], "metal", seed=2),
-        element([13, 0, 1], [15, 11, 3], "metal", seed=3),
-        element([1, 0, 13], [3, 11, 15], "metal", seed=4),
-        element([13, 0, 13], [15, 11, 15], "metal", seed=5),
-        element([2, 3, 2], [14, 4, 14], "wood", seed=6),
-        element([4, 7, 0.5], [12, 10, 1.5], "wood", seed=7),
-        # vise
-        element([11, 14, 2], [15, 16, 6], "brass", seed=8),
-        element([12, 16, 3], [14, 17.5, 5], "metal", seed=9),
-        # a turret barrel being assembled
-        element([3, 14, 9], [8, 17, 14], "metal", seed=10),
-        element([4.5, 14.75, 4], [6.5, 16.25, 9], "metal", seed=11),
+        body,
+        # bench vise (back right)
+        element([10, 16, 1.5], [14.5, 18, 5.5], "brass", seed=1),
+        element([11, 18, 2.5], [13.5, 19.5, 4.5], "metal", seed=2),
+        element([9, 18.5, 3], [11, 19, 4], "metal", seed=3),
+        # a turret head being assembled (left)
+        element([2, 16, 10], [7, 18.5, 14.5], "metal", seed=4),
+        element([3.5, 16.75, 5.5], [5.5, 18, 10], "metal", seed=5),
+        element([3.25, 16.5, 5], [5.75, 18.25, 5.5], "brass", seed=6),
+        # a gear lying flat
+        element([9.5, 16, 10], [13.5, 16.5, 14], "brass", seed=7),
     ]
-    write_json({"textures": tex, "elements": elements}, "models", "block", "engineer_workbench.json")
+    write_json({"parent": "block/block", "textures": tex, "elements": elements}, "models", "block",
+               "engineer_workbench.json")
     write_json({"parent": f"{MOD}:block/engineer_workbench"}, "models", "item", "engineer_workbench.json")
     rot = {"north": 0, "east": 90, "south": 180, "west": 270}
     write_json({"variants": {f"facing={d}": {"model": f"{MOD}:block/engineer_workbench", "y": r} for d, r in rot.items()}},

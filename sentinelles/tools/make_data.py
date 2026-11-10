@@ -13,7 +13,7 @@ import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "src", "main", "resources", "data")
 MOD = "sentinelles"
-TYPES = ["crossbow", "gatling", "mortar", "flak", "aquatic", "tesla", "frost", "support", "sculk"]
+TYPES = ["crossbow", "gatling", "mortar", "flak", "aquatic", "tesla", "flamethrower", "frost", "support", "sculk"]
 
 
 def write(data, *path):
@@ -148,6 +148,16 @@ def recipes():
                           "F": frame, "S": "minecraft:iron_ingot", "E": "minecraft:diamond"},
                          f"{MOD}:tesla_turret")
 
+    # ---------------- flamethrower: Mekanism parts, or blaze rods and magma in vanilla
+    modded_with_fallback("flamethrower_turret", ["TBT", "CFC", "SNS"],
+                         {"T": "mekanism:alloy_infused", "B": "minecraft:blaze_rod",
+                          "C": "mekanism:basic_control_circuit", "F": frame, "S": "mekanism:ingot_steel",
+                          "N": "minecraft:fire_charge"},
+                         {"T": "minecraft:magma_block", "B": "minecraft:blaze_rod",
+                          "C": "minecraft:redstone_block", "F": frame, "S": "minecraft:iron_ingot",
+                          "N": "minecraft:fire_charge"},
+                         f"{MOD}:flamethrower_turret")
+
     # ---------------- magic branch: Ars Nouveau and Iron's Spells recipes can both be active
     ars_gem = "ars_nouveau:source_gem_block"
     irons = "irons_spellbooks:arcane_essence"
@@ -224,8 +234,11 @@ def tags():
     # villagers only apply for job sites listed here: without it nobody would become a Sentinel Armorer
     write({"replace": False, "values": [f"{MOD}:engineer_workbench"]}, "minecraft", "tags", "point_of_interest_type",
           "acquirable_job_site.json")
-    write({"replace": False, "values": [f"{MOD}:turret", f"{MOD}:turret_sonic"]}, MOD, "tags", "damage_type",
-          "is_turret.json")
+    write({"replace": False, "values": [f"{MOD}:turret", f"{MOD}:turret_sonic", f"{MOD}:turret_fire"]}, MOD, "tags",
+          "damage_type", "is_turret.json")
+    # fire damage: fire-immune mobs and Fire Resistance ignore it
+    write({"replace": False, "values": [f"{MOD}:turret_fire"]}, "minecraft", "tags", "damage_type", "is_fire.json")
+    write({"replace": False, "values": [f"{MOD}:turret_fire"]}, MOD, "tags", "damage_type", "is_flame.json")
     write({"replace": False, "values": [f"{MOD}:turret_sonic"]}, MOD, "tags", "damage_type", "is_sonic.json")
 
 
@@ -233,6 +246,8 @@ def damage_types():
     write({"exhaustion": 0.0, "message_id": f"{MOD}.turret", "scaling": "never"}, MOD, "damage_type", "turret.json")
     write({"exhaustion": 0.0, "message_id": f"{MOD}.turret_sonic", "scaling": "never"}, MOD, "damage_type",
           "turret_sonic.json")
+    write({"exhaustion": 0.0, "message_id": f"{MOD}.turret_fire", "scaling": "never", "effects": "burning"}, MOD,
+          "damage_type", "turret_fire.json")
 
 
 # =========================================================================== advancements
@@ -307,6 +322,9 @@ def advancements():
     # energy and magic
     advancement("tesla_turret", "root", t("tesla"), {"has": has(t("tesla"))})
     advancement("frost_turret", "root", t("frost"), {"has": has(t("frost"))})
+    advancement("flamethrower_turret", "tesla_turret", t("flamethrower"), {"has": has(t("flamethrower"))})
+    advancement("barbecue", "flamethrower_turret", "minecraft:cooked_porkchop",
+                turret_kills(blow={"tags": [{"id": f"{MOD}:is_flame", "expected": True}]}), frame="goal")
     advancement("support_turret", "root", t("support"), {"has": has(t("support"))})
     # modules
     advancement("blank_module", "root", f"{MOD}:blank_module", {"has": has(f"{MOD}:blank_module")})

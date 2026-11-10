@@ -158,7 +158,7 @@
   "advancements.sentinelles.total_silence.title": "Total Silence",
   "advancements.sentinelles.total_silence.description": "A sculk turret's sonic boom finishes off a creature",
   "advancements.sentinelles.arsenal.title": "Full Arsenal",
-  "advancements.sentinelles.arsenal.description": "Own all nine turrets",
+  "advancements.sentinelles.arsenal.description": "Own all ten turrets",
   "block.sentinelles.aquatic_turret": "Aquatic Turret",
   "item.sentinelles.harpoon": "Harpoon",
   "item.sentinelles.harpoon.desc": "For the aquatic turret.",
@@ -184,5 +184,14 @@
   "advancements.sentinelles.arms_dealer.title": "Arms Dealer",
   "advancements.sentinelles.arms_dealer.description": "Trade with a Sentinel Armorer",
   "advancements.sentinelles.prestige_purchase.title": "Prestige Purchase",
-  "advancements.sentinelles.prestige_purchase.description": "Buy a turret from a Sentinel Armorer"
+  "advancements.sentinelles.prestige_purchase.description": "Buy a turret from a Sentinel Armorer",
+  "block.sentinelles.flamethrower_turret": "Flamethrower Turret",
+  "tooltip.sentinelles.flamethrower.role": "Short-range cone of fire: sets mobs ablaze.",
+  "tooltip.sentinelles.flamethrower.details": "Never sets blocks on fire. Ignores fire-immune mobs and mobs in water.",
+  "advancements.sentinelles.flamethrower_turret.title": "Pyromaniac",
+  "advancements.sentinelles.flamethrower_turret.description": "Craft a flamethrower turret",
+  "advancements.sentinelles.barbecue.title": "Barbecue",
+  "advancements.sentinelles.barbecue.description": "A turret's flamethrower finishes off a creature",
+  "death.attack.sentinelles.turret_fire": "%1$s was burnt to a crisp by a sentinel",
+  "death.attack.sentinelles.turret_fire.player": "%1$s was burnt to a crisp by %2$s's sentinel"
 }
