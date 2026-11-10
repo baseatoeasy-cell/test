@@ -1,0 +1,659 @@
+"""
+Generates every client asset of Sentinelles: block / item textures, the GUI, block and item models, blockstates.
+
+    python tools/make_assets.py
+
+Needs numpy and Pillow. Output: src/main/resources/assets/sentinelles/
+Turret = static base (block model) + head (separate model, rotated by the block entity renderer).
+The item model of a turret is the base and the head merged.
+"""
+import json
+import os
+
+import numpy as np
+from PIL import Image
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ASSETS = os.path.join(ROOT, "src", "main", "resources", "assets", "sentinelles")
+MOD = "sentinelles"
+rng = np.random.default_rng(7)
+
+
+# =========================================================================== helpers
+
+def hexa(h, a=255):
+    h = h.lstrip("#")
+    return np.array([int(h[i:i + 2], 16) for i in (0, 2, 4)] + [a], dtype=float)
+
+
+def save(img_arr, *path):
+    out = os.path.join(ASSETS, *path)
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    arr = np.clip(img_arr, 0, 255).astype(np.uint8)
+    Image.fromarray(arr, "RGBA").save(out)
+
+
+def write_json(data, *path):
+    out = os.path.join(ASSETS, *path)
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    with open(out, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+
+
+def fill(color, size=16):
+    img = np.zeros((size, size, 4))
+    img[:, :] = hexa(color)
+    return img
+
+
+def noise(img, amount, seed=None):
+    r = np.random.default_rng(seed) if seed is not None else rng
+    n = r.normal(0, amount, img.shape[:2])
+    img[..., :3] += n[..., None]
+    return img
+
+
+def shade_border(img, dark=0.65, light=1.18, width=1):
+    s = img.shape[0]
+    img[:width, :, :3] *= light
+    img[:, :width, :3] *= light
+    img[s - width:, :, :3] *= dark
+    img[:, s - width:, :3] *= dark
+    return img
+
+
+def rivets(img, color, positions):
+    for (x, y) in positions:
+        img[y, x] = hexa(color)
+        if y + 1 < img.shape[0] and x + 1 < img.shape[1]:
+            img[y + 1, x + 1, :3] *= 0.6
+    return img
+
+
+def plate(base, seed, border=True, rivet=None):
+    img = noise(fill(base), 7, seed)
+    if border:
+        shade_border(img)
+    if rivet:
+        rivets(img, rivet, [(2, 2), (13, 2), (2, 13), (13, 13)])
+    return img
+
+
+# =========================================================================== block textures
+
+def tex_gun_metal():
+    img = plate("3a3d42", 1)
+    img[7:9, :, :3] *= 0.75
+    img[:, 7:9, :3] *= 0.85
+    return rivets(img, "8a9099", [(2, 2), (13, 2), (2, 13), (13, 13)])
+
+
+def tex_barrel_end():
+    img = plate("2a2c30", 2)
+    yy, xx = np.mgrid[0:16, 0:16]
+    for cx, cy in [(5, 5), (10.5, 5), (5, 10.5), (10.5, 10.5)]:
+        d = np.hypot(xx - cx, yy - cy)
+        img[d < 2.2, :3] = hexa("0b0b0d")[:3]
+        ring = (d >= 2.2) & (d < 2.9)
+        img[ring, :3] = hexa("5b6068")[:3]
+    return img
+
+
+def tex_mortar_bore():
+    img = plate("2a2c30", 3)
+    yy, xx = np.mgrid[0:16, 0:16]
+    d = np.hypot(xx - 7.5, yy - 7.5)
+    img[d < 4.6, :3] = hexa("080809")[:3]
+    img[(d >= 4.6) & (d < 5.6), :3] = hexa("6b7079")[:3]
+    return img
+
+
+def tex_brass():
+    img = plate("b5893a", 4, rivet="f0d58a")
+    img[5, 1:15, :3] *= 0.8
+    img[10, 1:15, :3] *= 0.8
+    return img
+
+
+def tex_steel():
+    img = plate("7d8794", 5, rivet="c9d1db")
+    img[1:15, 7, :3] *= 0.82
+    return img
+
+
+def tex_hazard():
+    img = plate("4a4f57", 6)
+    yy, xx = np.mgrid[0:16, 0:16]
+    band = (yy >= 1) & (yy <= 4)
+    stripes = ((xx + yy) // 3) % 2 == 0
+    img[band & stripes, :3] = hexa("e8b923")[:3]
+    img[band & ~stripes, :3] = hexa("1d1d1f")[:3]
+    return img
+
+
+def tex_copper_coil():
+    img = fill("b46a3c")
+    noise(img, 6, 8)
+    for y in range(0, 16, 2):
+        img[y, :, :3] = hexa("e39a62")[:3]
+        img[y + 1, :, :3] = hexa("7a3f22")[:3]
+    return img
+
+
+def tex_tesla_orb():
+    img = fill("9fb8d6")
+    yy, xx = np.mgrid[0:16, 0:16]
+    d = np.hypot(xx - 6, yy - 6)
+    img[..., :3] += (np.clip(6 - d, 0, 6) * 14)[..., None]
+    noise(img, 4, 9)
+    return img
+
+
+def tex_frost_body():
+    img = plate("8fb6d9", 10, rivet="e8f6ff")
+    img[..., :3] = img[..., :3] * 0.9 + hexa("cde9ff")[:3] * 0.1
+    return img
+
+
+def tex_frost_crystal():
+    img = fill("a9e4ff")
+    yy, xx = np.mgrid[0:16, 0:16]
+    facets = ((xx + 2 * yy) % 7 < 2)
+    img[facets, :3] = hexa("e9fbff")[:3]
+    img[(xx - yy) % 9 == 0, :3] = hexa("6cc3f0")[:3]
+    noise(img, 4, 11)
+    return img
+
+
+def tex_gold():
+    img = plate("d9a92c", 12, rivet="fff1a8")
+    img[3:13, 3:13, :3] *= 1.06
+    return img
+
+
+def tex_support_orb():
+    img = fill("fff2b8")
+    yy, xx = np.mgrid[0:16, 0:16]
+    d = np.hypot(xx - 7.5, yy - 7.5)
+    img[..., :3] -= (np.clip(d - 3, 0, 9) * 9)[..., None]
+    img[(np.abs(xx - 7.5) < 1) | (np.abs(yy - 7.5) < 1), :3] = hexa("ff6b7a")[:3]
+    noise(img, 3, 13)
+    return img
+
+
+def tex_sculk_shell():
+    img = fill("0f2a33")
+    noise(img, 8, 14)
+    r = np.random.default_rng(15)
+    for _ in range(14):
+        x, y = r.integers(0, 16, 2)
+        img[y, x, :3] = hexa("1f5f6e")[:3]
+    shade_border(img, 0.6, 1.25)
+    return img
+
+
+def tex_sculk_core():
+    img = fill("06171d")
+    yy, xx = np.mgrid[0:16, 0:16]
+    d = np.hypot(xx - 7.5, yy - 7.5)
+    glow = np.clip(1.0 - d / 7.0, 0, 1)
+    img[..., :3] += glow[..., None] * hexa("29dfeb")[:3] * 0.95
+    img[d < 2.0, :3] = hexa("c8fdff")[:3]
+    return img
+
+
+def tex_base_side(main, accent, seed):
+    img = plate(main, seed)
+    img[0:2, :, :3] = hexa(accent)[:3]
+    img[0, :, :3] *= 1.2
+    img[13:16, :, :3] *= 0.7
+    rivets(img, accent, [(3, 7), (12, 7)])
+    return img
+
+
+def tex_base_top(main, accent, seed):
+    img = plate(main, seed)
+    yy, xx = np.mgrid[0:16, 0:16]
+    d = np.hypot(xx - 7.5, yy - 7.5)
+    img[(d > 5.5) & (d < 6.6), :3] = hexa(accent)[:3]
+    return img
+
+
+BLOCK_TEXTURES = {
+    "gun_metal": tex_gun_metal,
+    "barrel_end": tex_barrel_end,
+    "mortar_bore": tex_mortar_bore,
+    "brass_plate": tex_brass,
+    "steel_plate": tex_steel,
+    "hazard_plate": tex_hazard,
+    "copper_coil": tex_copper_coil,
+    "tesla_orb": tex_tesla_orb,
+    "frost_body": tex_frost_body,
+    "frost_crystal": tex_frost_crystal,
+    "gold_trim": tex_gold,
+    "support_orb": tex_support_orb,
+    "sculk_shell": tex_sculk_shell,
+    "sculk_core": tex_sculk_core,
+}
+
+# base look per tier: (side main, accent, top main)
+BASES = {
+    "wood": ("6b5034", "a07a4c", "5a432b"),
+    "brass": ("4a4f57", "c99a42", "3d4148"),
+    "steel": ("59616c", "45b0e6", "4b525c"),
+    "arcane": ("4c4a6b", "a98cf0", "3f3d5c"),
+    "sculk": ("13272e", "29dfeb", "0d1e24"),
+}
+
+
+# =========================================================================== models
+
+def face_uv(direction, frm, to, seed):
+    """Explicit UVs inside 0..16 (elements may go outside the block, auto-UV would not)."""
+    sx, sy, sz = (to[i] - frm[i] for i in range(3))
+    if direction in ("north", "south"):
+        w, h = sx, sy
+    elif direction in ("east", "west"):
+        w, h = sz, sy
+    else:
+        w, h = sx, sz
+    w = min(16.0, max(0.5, w))
+    h = min(16.0, max(0.5, h))
+    u0 = (seed * 5) % (16 - w + 1) if w < 16 else 0
+    v0 = (seed * 3) % (16 - h + 1) if h < 16 else 0
+    return [round(u0, 3), round(v0, 3), round(u0 + w, 3), round(v0 + h, 3)]
+
+
+def element(frm, to, tex, faces=None, seed=0):
+    """faces: optional {direction: texture key} overrides (e.g. the barrel's muzzle)."""
+    out = {"from": frm, "to": to, "faces": {}}
+    for i, d in enumerate(("north", "east", "south", "west", "up", "down")):
+        t = (faces or {}).get(d, tex)
+        if (faces or {}).get(d) is not None and d in ("north", "south"):
+            uv = [0, 0, 16, 16]
+        else:
+            uv = face_uv(d, frm, to, seed + i)
+        out["faces"][d] = {"uv": uv, "texture": "#" + t}
+    return out
+
+
+def base_elements():
+    return [
+        element([1, 0, 1], [15, 4, 15], "side", {"up": "top", "down": "top"}),
+        element([2, 4, 2], [14, 5, 14], "trim", seed=3),
+        element([5, 5, 5], [11, 8, 11], "metal", seed=5),
+    ]
+
+
+HEADS = {
+    "crossbow": {
+        "textures": {"wood": "minecraft:block/spruce_planks", "limb": "minecraft:block/stripped_dark_oak_log",
+                     "metal": "minecraft:block/iron_block", "string": "minecraft:block/white_wool"},
+        "elements": [
+            element([6, 8, 6], [10, 9, 10], "metal", seed=1),
+            element([6, 9, 3], [10, 13, 13], "wood", seed=2),
+            element([1, 11.5, 3], [15, 12.5, 5], "limb", seed=3),
+            element([2, 11.75, 5], [14, 12.25, 5.5], "string", seed=4),
+            element([7, 12, -3], [9, 13, 3], "metal", seed=5),
+            element([7.5, 13, 8], [8.5, 14, 11], "metal", seed=6),
+        ],
+    },
+    "gatling": {
+        "textures": {"body": f"{MOD}:block/brass_plate", "gun": f"{MOD}:block/gun_metal",
+                     "muzzle": f"{MOD}:block/barrel_end", "box": f"{MOD}:block/steel_plate"},
+        "elements": [
+            element([6, 8, 7], [10, 9, 11], "gun", seed=1),
+            element([4, 9, 6], [12, 15, 13], "body", seed=2),
+            element([5.5, 9.5, -5], [10.5, 14.5, 6], "gun", {"north": "muzzle"}, seed=3),
+            element([5, 9, -2], [11, 15, -1], "body", seed=4),
+            element([12, 9, 7], [15, 13, 12], "box", seed=5),
+        ],
+    },
+    "mortar": {
+        "textures": {"body": f"{MOD}:block/brass_plate", "gun": f"{MOD}:block/gun_metal",
+                     "muzzle": f"{MOD}:block/mortar_bore"},
+        "elements": [
+            element([4, 8, 5], [12, 11, 11], "body", seed=1),
+            element([5, 9, -2], [11, 15, 10], "gun", {"north": "muzzle"}, seed=2),
+            element([4.5, 8.5, 1], [11.5, 15.5, 2], "body", seed=3),
+            element([4.5, 8.5, 6], [11.5, 15.5, 7], "body", seed=4),
+        ],
+    },
+    "flak": {
+        "textures": {"body": f"{MOD}:block/steel_plate", "gun": f"{MOD}:block/gun_metal",
+                     "muzzle": f"{MOD}:block/barrel_end", "plate": f"{MOD}:block/hazard_plate"},
+        "elements": [
+            element([4, 8, 5], [12, 15, 13], "body", {"south": "plate"}, seed=1),
+            element([4.5, 11, -6], [6.5, 13, 5], "gun", seed=2),
+            element([9.5, 11, -6], [11.5, 13, 5], "gun", seed=3),
+            element([4, 10.5, -8], [7, 13.5, -6], "gun", {"north": "muzzle"}, seed=4),
+            element([9, 10.5, -8], [12, 13.5, -6], "gun", {"north": "muzzle"}, seed=5),
+            element([7, 15, 7], [9, 17, 10], "gun", seed=6),
+        ],
+    },
+    "tesla": {
+        "textures": {"body": f"{MOD}:block/steel_plate", "coil": f"{MOD}:block/copper_coil",
+                     "orb": f"{MOD}:block/tesla_orb", "copper": "minecraft:block/copper_block"},
+        "elements": [
+            element([4, 8, 4], [12, 10, 12], "body", seed=1),
+            element([6, 10, 6], [10, 15, 10], "coil", seed=2),
+            element([5, 15, 5], [11, 19, 11], "orb", seed=3),
+            element([7, 11, 0], [9, 13, 6], "copper", seed=4),
+            element([6.5, 10.5, -1], [9.5, 13.5, 0], "orb", seed=5),
+        ],
+    },
+    "frost": {
+        "textures": {"body": f"{MOD}:block/frost_body", "crystal": f"{MOD}:block/frost_crystal"},
+        "elements": [
+            element([5, 8, 5], [11, 13, 12], "body", seed=1),
+            element([6.5, 9.5, -4], [9.5, 12.5, 5], "crystal", seed=2),
+            element([3, 10, 6], [13, 11, 10], "body", seed=3),
+            element([7, 13, 7], [9, 16, 9], "crystal", seed=4),
+        ],
+    },
+    "support": {
+        "textures": {"gold": f"{MOD}:block/gold_trim", "orb": f"{MOD}:block/support_orb"},
+        "elements": [
+            element([5, 8, 5], [11, 11, 11], "gold", seed=1),
+            element([6, 11, 6], [10, 15, 10], "orb", seed=2),
+            element([3, 12.5, 7.5], [13, 13.5, 8.5], "gold", seed=3),
+            element([7.5, 12.5, 3], [8.5, 13.5, 13], "gold", seed=4),
+            element([7, 15, 7], [9, 17, 9], "orb", seed=5),
+        ],
+    },
+    "sculk": {
+        "textures": {"shell": f"{MOD}:block/sculk_shell", "core": f"{MOD}:block/sculk_core",
+                     "bone": "minecraft:block/bone_block_side"},
+        "elements": [
+            element([3, 8, 5], [13, 15, 13], "shell", seed=1),
+            element([3.5, 8.5, 3], [12.5, 14.5, 5], "shell", {"north": "core"}, seed=2),
+            element([6, 10, 1], [10, 13, 3], "core", seed=3),
+            element([3, 15, 8], [5, 19, 10], "bone", seed=4),
+            element([11, 15, 8], [13, 19, 10], "bone", seed=5),
+            element([5, 9, 13], [11, 14, 15], "shell", seed=6),
+        ],
+    },
+}
+
+TYPE_BASE = {"crossbow": "wood", "gatling": "brass", "mortar": "brass", "flak": "brass",
+             "tesla": "steel", "frost": "arcane", "support": "arcane", "sculk": "sculk"}
+
+BASE_METAL = {"wood": "minecraft:block/iron_block", "brass": f"{MOD}:block/gun_metal",
+              "steel": f"{MOD}:block/gun_metal", "arcane": f"{MOD}:block/gun_metal",
+              "sculk": f"{MOD}:block/sculk_shell"}
+
+ITEM_DISPLAY = {
+    "gui": {"rotation": [30, 225, 0], "translation": [0, 0, 0], "scale": [0.625, 0.625, 0.625]},
+    "ground": {"rotation": [0, 0, 0], "translation": [0, 3, 0], "scale": [0.25, 0.25, 0.25]},
+    "fixed": {"rotation": [0, 0, 0], "translation": [0, 0, 0], "scale": [0.5, 0.5, 0.5]},
+    "thirdperson_righthand": {"rotation": [75, 45, 0], "translation": [0, 2.5, 0], "scale": [0.375, 0.375, 0.375]},
+    "firstperson_righthand": {"rotation": [0, 45, 0], "translation": [0, 0, 0], "scale": [0.4, 0.4, 0.4]},
+    "firstperson_lefthand": {"rotation": [0, 225, 0], "translation": [0, 0, 0], "scale": [0.4, 0.4, 0.4]},
+}
+
+
+def base_textures(type_id):
+    tier = TYPE_BASE[type_id]
+    return {
+        "side": f"{MOD}:block/base_side_{tier}",
+        "top": f"{MOD}:block/base_top_{tier}",
+        "trim": f"{MOD}:block/base_top_{tier}",
+        "metal": BASE_METAL[tier],
+        "particle": f"{MOD}:block/base_side_{tier}",
+    }
+
+
+def make_models():
+    for type_id, head in HEADS.items():
+        name = f"{type_id}_turret"
+        btex = base_textures(type_id)
+        write_json({"textures": btex, "elements": base_elements()}, "models", "block", name + ".json")
+        htex = dict(head["textures"])
+        htex["particle"] = btex["particle"]
+        write_json({"textures": htex, "elements": head["elements"]}, "models", "block", name + "_head.json")
+
+        # item: base + head, the head's texture keys prefixed to avoid clashes
+        item_tex = dict(btex)
+        head_elements = []
+        for el in head["elements"]:
+            el2 = json.loads(json.dumps(el))
+            for f in el2["faces"].values():
+                f["texture"] = "#h_" + f["texture"][1:]
+            head_elements.append(el2)
+        for k, v in head["textures"].items():
+            item_tex["h_" + k] = v
+        write_json({"parent": "block/block", "display": ITEM_DISPLAY, "textures": item_tex,
+                    "elements": base_elements() + head_elements}, "models", "item", name + ".json")
+
+        write_json({"variants": {"": {"model": f"{MOD}:block/{name}"}}}, "blockstates", name + ".json")
+
+    for item in ITEMS:
+        write_json({"parent": "minecraft:item/generated", "textures": {"layer0": f"{MOD}:item/{item}"}},
+                   "models", "item", item + ".json")
+
+
+# =========================================================================== item textures (pixel maps)
+
+def render_map(rows, palette):
+    img = np.zeros((16, 16, 4))
+    for y, row in enumerate(rows):
+        assert len(row) == 16, (row, len(row))
+        for x, ch in enumerate(row):
+            if ch != ".":
+                img[y, x] = hexa(palette[ch])
+    return img
+
+
+BULLETS = [
+    "................",
+    "................",
+    "....g.....g.....",
+    "...gGg...gGg....",
+    "...gGg...gGg....",
+    "...yYy...yYy....",
+    "...yYy...yYy..g.",
+    "...yYy...yYy.gGg",
+    "...yYy...yYy.gGg",
+    "...yYy...yYy.yYy",
+    "...ddd...ddd.yYy",
+    ".............yYy",
+    ".............yYy",
+    ".............ddd",
+    "................",
+    "................",
+]
+BULLETS_PAL = {"g": "8a8f96", "G": "c9ced6", "y": "b8862e", "Y": "e8c063", "d": "5e4318"}
+
+SHELL = [
+    "................",
+    "......kk........",
+    ".....kGGk.......",
+    "....kGggGk......",
+    "....kggggk......",
+    "....kggggk......",
+    "....rRRRRr......",
+    "....kggggk......",
+    "....kggggk......",
+    "....kggggk......",
+    "....kggggk......",
+    "....rRRRRr......",
+    "....yYYYYy......",
+    "....yyyyyy......",
+    "....dddddd......",
+    "................",
+]
+SHELL_PAL = {"k": "26292e", "G": "8e959f", "g": "56606b", "r": "8f1f1f", "R": "d83a3a",
+             "y": "a87a2c", "Y": "e2b55a", "d": "5e4318"}
+
+FRAME = [
+    "................",
+    ".kkkkkkkkkkkkkk.",
+    ".kSsssssssssSsk.",
+    ".ksk........kSk.",
+    ".ksk........ksk.",
+    ".ksk..hhhh..ksk.",
+    ".ksk..hrrh..ksk.",
+    ".ksk..hrrh..ksk.",
+    ".ksk..hhhh..ksk.",
+    ".ksk........ksk.",
+    ".ksk........ksk.",
+    ".kSk........kSk.",
+    ".kSsssssssssSsk.",
+    ".kkkkkkkkkkkkkk.",
+    "................",
+    "................",
+]
+FRAME_PAL = {"k": "2b2e33", "S": "c9d1db", "s": "7d8794", "h": "45494f", "r": "d83a3a"}
+
+MODULE = [
+    "................",
+    "..kkkkkkkkkkkk..",
+    ".kbbbbbbbbbbbbk.",
+    ".kbaaaaaaaaaabk.",
+    ".kba........abk.",
+    ".kba........abk.",
+    ".kba........abk.",
+    ".kba........abk.",
+    ".kba........abk.",
+    ".kba........abk.",
+    ".kba........abk.",
+    ".kbaaaaaaaaaabk.",
+    ".kbbbbbbbbbbbbk.",
+    "..kGkGkGkGkGkk..",
+    "..k.k.k.k.k.k...",
+    "................",
+]
+MODULE_PAL = {"k": "1f2328", "b": "2f6a3a", "a": "3f8a4c", "G": "e8c063"}
+
+ICONS = {
+    # 8x8 symbols placed in the module window (x 4..11, y 4..10)
+    "blank_module": ([], {}),
+    "range_module": ([
+        "...ee...",
+        "..eWWe..",
+        ".eW..We.",
+        "eW.cc.We",
+        "eW.cc.We",
+        ".eW..We.",
+        "..eWWe..",
+    ], {"e": "1e8fd6", "W": "bfe9ff", "c": "ffffff"}),
+    "speed_module": ([
+        "....yY..",
+        "...yY...",
+        "..yYYYY.",
+        ".YYYYy..",
+        "...Yy...",
+        "..Yy....",
+        ".Yy.....",
+    ], {"y": "e8a21f", "Y": "ffe36b"}),
+    "damage_module": ([
+        "...rr...",
+        "..rRRr..",
+        ".rRRRRr.",
+        "rRRWWRRr",
+        ".rRRRRr.",
+        "..rRRr..",
+        "...rr...",
+    ], {"r": "8f1f1f", "R": "e04040", "W": "ffb0b0"}),
+    "efficiency_module": ([
+        "....gg..",
+        "...gGg..",
+        "..gGGg..",
+        ".gGGg...",
+        ".gGg....",
+        "..g.....",
+        ".g......",
+    ], {"g": "1f7a3a", "G": "6be08a"}),
+}
+
+ITEMS = ["bullets", "mortar_shell", "turret_frame", "blank_module", "range_module", "speed_module",
+         "damage_module", "efficiency_module"]
+
+
+def make_item_textures():
+    save(render_map(BULLETS, BULLETS_PAL), "textures", "item", "bullets.png")
+    save(render_map(SHELL, SHELL_PAL), "textures", "item", "mortar_shell.png")
+    save(render_map(FRAME, FRAME_PAL), "textures", "item", "turret_frame.png")
+    for name, (icon, pal) in ICONS.items():
+        img = render_map(MODULE, MODULE_PAL)
+        img[4:11, 3:13, :3] = hexa("12161a")[:3]
+        for y, row in enumerate(icon):
+            for x, ch in enumerate(row):
+                if ch != ".":
+                    img[4 + y, 4 + x] = hexa(pal[ch])
+        save(img, "textures", "item", name + ".png")
+
+
+# =========================================================================== GUI
+
+def make_gui():
+    W, H = 176, 216
+    img = np.zeros((256, 256, 4))
+    panel = np.zeros((H, W, 4))
+    panel[:, :] = hexa("c6c6c6")
+    # vanilla-like bevel
+    panel[0:2, :, :3] = 255
+    panel[:, 0:2, :3] = 255
+    panel[H - 2:, :, :3] = hexa("555555")[:3]
+    panel[:, W - 2:, :3] = hexa("555555")[:3]
+    panel[0, :, 3] = 0
+    panel[:, 0, 3] = 0
+    panel[H - 1, :, 3] = 0
+    panel[:, W - 1, 3] = 0
+    panel[0, :, :3] = 0
+    panel[:, 0, :3] = 0
+    panel[0, 0, 3] = panel[0, W - 1, 3] = panel[H - 1, 0, 3] = panel[H - 1, W - 1, 3] = 0
+    panel[0, 1:W - 1] = hexa("000000")
+    panel[1:H - 1, 0] = hexa("000000")
+    panel[H - 1, 1:W - 1] = hexa("000000")
+    panel[1:H - 1, W - 1] = hexa("000000")
+
+    def slot(x, y):
+        panel[y:y + 18, x:x + 18, :3] = hexa("8b8b8b")[:3]
+        panel[y:y + 17, x, :3] = hexa("373737")[:3]
+        panel[y, x:x + 17, :3] = hexa("373737")[:3]
+        panel[y + 1:y + 18, x + 17, :3] = 255
+        panel[y + 17, x + 1:x + 18, :3] = 255
+
+    def inset(x, y, w, h):
+        panel[y:y + h, x:x + w, :3] = hexa("b4b4b4")[:3]
+        panel[y:y + h, x, :3] = hexa("8b8b8b")[:3]
+        panel[y, x:x + w, :3] = hexa("8b8b8b")[:3]
+        panel[y:y + h, x + w - 1, :3] = hexa("f0f0f0")[:3]
+        panel[y + h - 1, x:x + w, :3] = hexa("f0f0f0")[:3]
+
+    for i in range(4):
+        slot(8 + i * 18, 18)     # ammo
+        slot(8 + i * 18, 40)     # modules
+    # little "+" marks under the module row (upgrade hint)
+    for i in range(4):
+        cx = 8 + i * 18 + 8
+        panel[59, cx - 1:cx + 2, :3] = hexa("6f6f6f")[:3]
+        panel[58:61, cx, :3] = hexa("6f6f6f")[:3]
+    inset(5, 86, 166, 46)        # info area
+    for row in range(3):
+        for col in range(9):
+            slot(7 + col * 18, 133 + row * 18)
+    for col in range(9):
+        slot(7 + col * 18, 191)
+    img[0:H, 0:W] = panel
+    save(img, "textures", "gui", "turret.png")
+
+
+# =========================================================================== main
+
+def main():
+    for name, fn in BLOCK_TEXTURES.items():
+        save(fn(), "textures", "block", name + ".png")
+    for i, (tier, (main_c, accent, top)) in enumerate(BASES.items()):
+        save(tex_base_side(main_c, accent, 40 + i), "textures", "block", f"base_side_{tier}.png")
+        save(tex_base_top(top, accent, 60 + i), "textures", "block", f"base_top_{tier}.png")
+    make_item_textures()
+    make_models()
+    make_gui()
+    print("assets written to", ASSETS)
+
+
+if __name__ == "__main__":
+    main()

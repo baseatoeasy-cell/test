@@ -1,0 +1,52 @@
+{
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:and",
+        "values": [
+          {
+            "type": "forge:item_exists",
+            "item": "create:brass_casing"
+          },
+          {
+            "type": "forge:item_exists",
+            "item": "create:brass_ingot"
+          },
+          {
+            "type": "forge:item_exists",
+            "item": "create:precision_mechanism"
+          }
+        ]
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BSB",
+    "MFM",
+    "BCB"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:iron_ingot"
+    },
+    "S": {
+      "item": "minecraft:spyglass"
+    },
+    "M": {
+      "item": "minecraft:dispenser"
+    },
+    "F": {
+      "item": "sentinelles:turret_frame"
+    },
+    "C": {
+      "item": "minecraft:iron_block"
+    }
+  },
+  "result": {
+    "item": "sentinelles:flak_turret",
+    "count": 1
+  }
+}

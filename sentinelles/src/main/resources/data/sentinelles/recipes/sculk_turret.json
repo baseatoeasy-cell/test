@@ -1,0 +1,43 @@
+{
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "deeperdarker:heart_of_the_deep"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "deeperdarker:warden_carapace"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CSC",
+    "EFE",
+    "NHN"
+  ],
+  "key": {
+    "C": {
+      "item": "deeperdarker:warden_carapace"
+    },
+    "S": {
+      "item": "minecraft:sculk_shrieker"
+    },
+    "E": {
+      "item": "minecraft:echo_shard"
+    },
+    "F": {
+      "item": "sentinelles:turret_frame"
+    },
+    "N": {
+      "item": "minecraft:netherite_ingot"
+    },
+    "H": {
+      "item": "deeperdarker:heart_of_the_deep"
+    }
+  },
+  "result": {
+    "item": "sentinelles:sculk_turret",
+    "count": 1
+  }
+}

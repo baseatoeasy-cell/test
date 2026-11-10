@@ -1,0 +1,33 @@
+{
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "irons_spellbooks:arcane_essence"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BAB",
+    "SFS",
+    "BAB"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:blue_ice"
+    },
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "F": {
+      "item": "sentinelles:turret_frame"
+    },
+    "S": {
+      "item": "irons_spellbooks:arcane_essence"
+    }
+  },
+  "result": {
+    "item": "sentinelles:frost_turret",
+    "count": 1
+  }
+}

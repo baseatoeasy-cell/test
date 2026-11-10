@@ -133,7 +133,7 @@ public class TurretBlock extends BaseEntityBlock {
     @Override
     @SuppressWarnings("deprecation")
     public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
-        if (!state.is(newState.getBlock())) {
+        if (!state.is(newState.getBlock()) && !level.isClientSide) {
             if (level.getBlockEntity(pos) instanceof TurretBlockEntity turret) {
                 for (int i = 0; i < TurretInventory.SIZE; i++) {
                     Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), turret.inventory().getStackInSlot(i).copy());

@@ -1,0 +1,33 @@
+{
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "ars_nouveau:source_gem_block"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BAB",
+    "SFS",
+    "BAB"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:blue_ice"
+    },
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "F": {
+      "item": "sentinelles:turret_frame"
+    },
+    "S": {
+      "item": "ars_nouveau:source_gem_block"
+    }
+  },
+  "result": {
+    "item": "sentinelles:frost_turret",
+    "count": 1
+  }
+}

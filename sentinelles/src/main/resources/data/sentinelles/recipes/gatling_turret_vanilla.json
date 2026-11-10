@@ -1,0 +1,59 @@
+{
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:and",
+        "values": [
+          {
+            "type": "forge:item_exists",
+            "item": "create:andesite_alloy"
+          },
+          {
+            "type": "forge:item_exists",
+            "item": "create:brass_casing"
+          },
+          {
+            "type": "forge:item_exists",
+            "item": "create:brass_ingot"
+          },
+          {
+            "type": "forge:item_exists",
+            "item": "create:precision_mechanism"
+          }
+        ]
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BMB",
+    "AFA",
+    "ICI"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:iron_ingot"
+    },
+    "M": {
+      "item": "minecraft:dispenser"
+    },
+    "A": {
+      "item": "minecraft:redstone"
+    },
+    "F": {
+      "item": "sentinelles:turret_frame"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "C": {
+      "item": "minecraft:iron_block"
+    }
+  },
+  "result": {
+    "item": "sentinelles:gatling_turret",
+    "count": 1
+  }
+}

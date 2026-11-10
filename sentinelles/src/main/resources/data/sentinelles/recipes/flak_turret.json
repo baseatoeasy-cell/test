@@ -1,0 +1,44 @@
+{
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "create:brass_casing"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "create:brass_ingot"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "create:precision_mechanism"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BSB",
+    "MFM",
+    "BCB"
+  ],
+  "key": {
+    "B": {
+      "item": "create:brass_ingot"
+    },
+    "S": {
+      "item": "minecraft:spyglass"
+    },
+    "M": {
+      "item": "create:precision_mechanism"
+    },
+    "F": {
+      "item": "sentinelles:turret_frame"
+    },
+    "C": {
+      "item": "create:brass_casing"
+    }
+  },
+  "result": {
+    "item": "sentinelles:flak_turret",
+    "count": 1
+  }
+}

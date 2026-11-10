@@ -1,0 +1,281 @@
+{
+  "textures": {
+    "body": "sentinelles:block/frost_body",
+    "crystal": "sentinelles:block/frost_crystal",
+    "particle": "sentinelles:block/base_side_arcane"
+  },
+  "elements": [
+    {
+      "from": [
+        5,
+        8,
+        5
+      ],
+      "to": [
+        11,
+        13,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            3,
+            11,
+            8
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            0,
+            6,
+            7,
+            11
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            4,
+            9,
+            10,
+            14
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            7,
+            5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            3,
+            5,
+            9,
+            12
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            8,
+            8,
+            14,
+            15
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "from": [
+        6.5,
+        9.5,
+        -4
+      ],
+      "to": [
+        9.5,
+        12.5,
+        5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.0,
+            6.0,
+            13.0,
+            9.0
+          ],
+          "texture": "#crystal"
+        },
+        "east": {
+          "uv": [
+            7,
+            9.0,
+            16,
+            12.0
+          ],
+          "texture": "#crystal"
+        },
+        "south": {
+          "uv": [
+            6.0,
+            12.0,
+            9.0,
+            15.0
+          ],
+          "texture": "#crystal"
+        },
+        "west": {
+          "uv": [
+            1,
+            1.0,
+            10,
+            4.0
+          ],
+          "texture": "#crystal"
+        },
+        "up": {
+          "uv": [
+            2.0,
+            2,
+            5.0,
+            11
+          ],
+          "texture": "#crystal"
+        },
+        "down": {
+          "uv": [
+            7.0,
+            5,
+            10.0,
+            14
+          ],
+          "texture": "#crystal"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        10,
+        6
+      ],
+      "to": [
+        13,
+        11,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            9,
+            11,
+            10
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            7,
+            12,
+            11,
+            13
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            4,
+            15,
+            14,
+            16
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            4,
+            2,
+            8,
+            3
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            0,
+            8,
+            10,
+            12
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            5,
+            11,
+            15,
+            15
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        13,
+        7
+      ],
+      "to": [
+        9,
+        16,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            12,
+            7,
+            15
+          ],
+          "texture": "#crystal"
+        },
+        "east": {
+          "uv": [
+            10,
+            1,
+            12,
+            4
+          ],
+          "texture": "#crystal"
+        },
+        "south": {
+          "uv": [
+            0,
+            4,
+            2,
+            7
+          ],
+          "texture": "#crystal"
+        },
+        "west": {
+          "uv": [
+            5,
+            7,
+            7,
+            10
+          ],
+          "texture": "#crystal"
+        },
+        "up": {
+          "uv": [
+            10,
+            9,
+            12,
+            11
+          ],
+          "texture": "#crystal"
+        },
+        "down": {
+          "uv": [
+            0,
+            12,
+            2,
+            14
+          ],
+          "texture": "#crystal"
+        }
+      }
+    }
+  ]
+}

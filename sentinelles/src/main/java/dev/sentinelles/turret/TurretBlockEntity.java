@@ -1097,6 +1097,12 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
         energyCap = LazyOptional.of(() -> energy);
     }
 
+    /** The head (barrels) sticks out of the block: keep rendering it when only the barrel is on screen. */
+    @Override
+    public AABB getRenderBoundingBox() {
+        return new AABB(worldPosition).inflate(1.0);
+    }
+
     // =================================================================== menu
 
     @Override

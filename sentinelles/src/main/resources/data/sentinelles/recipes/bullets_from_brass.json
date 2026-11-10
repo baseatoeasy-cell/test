@@ -1,0 +1,22 @@
+{
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "create:brass_ingot"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "create:brass_ingot"
+    },
+    {
+      "item": "minecraft:gunpowder"
+    }
+  ],
+  "result": {
+    "item": "sentinelles:bullets",
+    "count": 20
+  }
+}

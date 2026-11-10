@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "sentinelles:crossbow_turret",
+    "sentinelles:gatling_turret",
+    "sentinelles:mortar_turret",
+    "sentinelles:flak_turret",
+    "sentinelles:tesla_turret",
+    "sentinelles:frost_turret",
+    "sentinelles:support_turret",
+    "sentinelles:sculk_turret"
+  ]
+}

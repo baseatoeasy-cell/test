@@ -1,0 +1,36 @@
+{
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "ars_nouveau:source_gem_block"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GOG",
+    "MFM",
+    "GBG"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "M": {
+      "item": "minecraft:glistering_melon_slice"
+    },
+    "F": {
+      "item": "sentinelles:turret_frame"
+    },
+    "B": {
+      "item": "minecraft:brewing_stand"
+    },
+    "O": {
+      "item": "ars_nouveau:source_gem_block"
+    }
+  },
+  "result": {
+    "item": "sentinelles:support_turret",
+    "count": 1
+  }
+}

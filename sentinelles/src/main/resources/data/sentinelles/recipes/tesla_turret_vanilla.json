@@ -1,0 +1,59 @@
+{
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:and",
+        "values": [
+          {
+            "type": "forge:item_exists",
+            "item": "mekanism:alloy_infused"
+          },
+          {
+            "type": "forge:item_exists",
+            "item": "mekanism:basic_control_circuit"
+          },
+          {
+            "type": "forge:item_exists",
+            "item": "mekanism:energy_tablet"
+          },
+          {
+            "type": "forge:item_exists",
+            "item": "mekanism:ingot_steel"
+          }
+        ]
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ALA",
+    "CFC",
+    "SES"
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:copper_block"
+    },
+    "L": {
+      "item": "minecraft:lightning_rod"
+    },
+    "C": {
+      "item": "minecraft:redstone_block"
+    },
+    "F": {
+      "item": "sentinelles:turret_frame"
+    },
+    "S": {
+      "item": "minecraft:iron_ingot"
+    },
+    "E": {
+      "item": "minecraft:diamond"
+    }
+  },
+  "result": {
+    "item": "sentinelles:tesla_turret",
+    "count": 1
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:and",
+        "values": [
+          {
+            "type": "forge:item_exists",
+            "item": "create:andesite_alloy"
+          },
+          {
+            "type": "forge:item_exists",
+            "item": "create:andesite_casing"
+          },
+          {
+            "type": "forge:item_exists",
+            "item": "create:cogwheel"
+          }
+        ]
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ACA",
+    "GFG",
+    "BBB"
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:iron_ingot"
+    },
+    "C": {
+      "item": "minecraft:cauldron"
+    },
+    "G": {
+      "item": "minecraft:piston"
+    },
+    "F": {
+      "item": "sentinelles:turret_frame"
+    },
+    "B": {
+      "item": "minecraft:smooth_stone"
+    }
+  },
+  "result": {
+    "item": "sentinelles:mortar_turret",
+    "count": 1
+  }
+}

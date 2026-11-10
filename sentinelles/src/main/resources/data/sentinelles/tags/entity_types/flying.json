@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:phantom",
+    "minecraft:ghast",
+    "minecraft:vex",
+    "minecraft:blaze"
+  ]
+}
