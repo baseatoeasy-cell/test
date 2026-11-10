@@ -48,6 +48,8 @@ machine (déployeur Create) appartient au premier joueur qui l'ouvre.
 - Les kills des tourelles ne donnent **pas d'XP** ni le butin réservé aux joueurs (pas de ferme gratuite).
 - 24 tourelles max par joueur, dont 3 tourelles sculk.
 - Les tourelles ne cassent jamais de blocs.
+- Les tourelles à tir instantané voient et tirent **à travers le verre** (pratique pour garder ses fenêtres) ;
+  l'arbalète, qui tire de vraies flèches, a besoin d'un passage libre.
 
 ## Configuration
 

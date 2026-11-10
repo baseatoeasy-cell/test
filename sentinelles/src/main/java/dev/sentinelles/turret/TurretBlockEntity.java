@@ -379,8 +379,13 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
         return clear(start, entity.getEyePosition(), entity);
     }
 
+    /**
+     * Hitscan turrets see and shoot through glass (VISUAL shapes: glass has none), so a base can keep its windows.
+     * The crossbow fires real arrows, which glass stops: it needs a free path (COLLIDER shapes).
+     */
     private boolean clear(Vec3 from, Vec3 to, Entity entity) {
-        return level.clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, entity))
+        ClipContext.Block mode = type == TurretType.CROSSBOW ? ClipContext.Block.COLLIDER : ClipContext.Block.VISUAL;
+        return level.clip(new ClipContext(from, to, mode, ClipContext.Fluid.NONE, entity))
                 .getType() == HitResult.Type.MISS;
     }
 
