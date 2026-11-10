@@ -15,6 +15,7 @@ Le mod n'a aucune dépendance obligatoire.
 | Flak | Create | Munitions (2/tir) + combustible | Anti-aérien uniquement, explosion autour de la cible |
 | Aquatique | Create | Harpons + énergie FE (250/tir) | Ne vise que ce qui est dans l'eau (nageurs, noyés, gardiens, passagers de bateaux), tire sous l'eau et attire sa cible |
 | Tesla | Mekanism | Énergie FE | Éclair qui rebondit sur 4 cibles |
+| Lance-flammes | Mekanism | Énergie FE (120/tir) | Cône de feu à 8 blocs, enflamme les mobs mais **jamais les blocs** ; ignore les mobs immunisés au feu et ceux dans l'eau |
 | Givre | Magie | Carburant arcanique | Ralentit et gèle en zone |
 | Soutien | Magie | Énergie FE (400/impulsion) | Soigne les alliés, ne tire jamais |
 | Sculk | Endgame | Énergie FE (25 000/tir) | Onde sonique : traverse les murs, ignore l'armure |
@@ -45,7 +46,7 @@ Comme tout villageois, il propose 2 échanges tirés au hasard par niveau :
 | Novice | achète poudre à canon et fer, vend des munitions |
 | Apprenti | achète du charbon, vend harpons et châssis de tourelle |
 | Compagnon | achète de la redstone, vend obus et modules vierges |
-| Expert | tourelles arbalète (20 émeraudes), gatling, aquatique (36), mortier, flak (40), modules de portée et de cadence |
+| Expert | tourelles arbalète (20 émeraudes), gatling, aquatique (36), mortier, flak, lance-flammes (40), modules de portée et de cadence |
 | Maître | Tesla (48), givre, soutien (44), modules de puissance et d'efficacité, **sculk (64 émeraudes + 4 éclats d'écho)** |
 
 ## Le menu (clic droit)
@@ -81,7 +82,7 @@ machine (déployeur Create) appartient au premier joueur qui l'ouvre.
 
 ## Succès
 
-26 succès dans l'onglet « Sentinelles » : fabrication de chaque tourelle, des munitions et des modules, premiers
+28 succès dans l'onglet « Sentinelles » : fabrication de chaque tourelle, des munitions et des modules, premiers
 kills, creeper désamorcé, défense de raid, phantom abattu, boss achevé, onde sonique, arsenal complet...
 
 ## Langues
@@ -115,6 +116,7 @@ un. Un test automatique vérifie à chaque compilation que tout se fabrique sans
 | Flak | laiton, mécanismes de précision, boîtier en laiton (Create) | longue-vue, distributeurs, blocs de fer |
 | Aquatique | mécanisme de précision, boîtier en cuivre (Create) | coquille de nautile, distributeur |
 | Tesla | alliage infusé, circuits, acier, tablette d'énergie (Mekanism) | blocs de cuivre et de redstone, diamant |
+| Lance-flammes | alliage infusé, circuits, acier (Mekanism) + bâtons de blaze, boule de feu | blocs de magma, bâtons de blaze, bloc de redstone, boule de feu |
 | Givre | bloc de gemme de Source (Ars) ou essence arcanique (Iron's) | bloc de lapis |
 | Soutien | bloc de gemme de Source (Ars) ou essence arcanique (Iron's) | pomme dorée |
 | Sculk | carapace du Warden, cœur des profondeurs (Deeper and Darker) | catalyseur sculk, étoile du Nether |
@@ -122,9 +124,9 @@ un. Un test automatique vérifie à chaque compilation que tout se fabrique sans
 ## Pour les développeurs
 
 - Compilation : `./gradlew build` (Java 17), ou le workflow GitHub `Build Sentinelles`.
-- Tests en jeu : `./gradlew runGameTestServer` lance un serveur Forge, joue les 13 scénarios de
+- Tests en jeu : `./gradlew runGameTestServer` lance un serveur Forge, joue les 15 scénarios de
   `SentinellesGameTests` (tirs réels, alliés épargnés, combustible, mur, eau, XP, recettes vanilla, échanges de
-  l'armurier, villageois qui prend le métier) et s'arrête.
+  l'armurier, villageois qui prend le métier, lance-flammes sans feu de blocs, blaze ignoré) et s'arrête.
   Le workflow GitHub les lance à chaque compilation.
 - `tools/make_assets.py` régénère textures, modèles et interface ; `tools/make_data.py` les recettes, tags et
   tables de butin.
