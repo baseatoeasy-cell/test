@@ -158,5 +158,20 @@
   "advancements.sentinelles.total_silence.title": "Silence total",
   "advancements.sentinelles.total_silence.description": "L'onde sonique d'une tourelle sculk achève une créature",
   "advancements.sentinelles.arsenal.title": "Arsenal complet",
-  "advancements.sentinelles.arsenal.description": "Posséder les huit tourelles"
+  "advancements.sentinelles.arsenal.description": "Posséder les neuf tourelles",
+  "block.sentinelles.aquatic_turret": "Tourelle aquatique",
+  "item.sentinelles.harpoon": "Harpon",
+  "item.sentinelles.harpoon.desc": "Pour la tourelle aquatique.",
+  "tooltip.sentinelles.aquatic.role": "Fusil-harpon : ne vise que ce qui est dans l'eau.",
+  "tooltip.sentinelles.aquatic.details": "Tire sous l'eau et attire sa cible. Les autres tourelles ne voient pas à travers l'eau. Se pose sous l'eau.",
+  "tooltip.sentinelles.resource.harpoons": "Munitions : harpons",
+  "tooltip.sentinelles.cost.harpoons": "Coût : %s harpon(s) par tir",
+  "gui.sentinelles.info.ammo.harpoons": "Harpons : %s",
+  "gui.sentinelles.tip.ammo.harpoons": "Harpons. Les hoppers, Create, AE2 et Refined Storage peuvent remplir la tourelle.",
+  "advancements.sentinelles.harpoon.title": "Pêche au gros",
+  "advancements.sentinelles.harpoon.description": "Fabriquer des harpons",
+  "advancements.sentinelles.aquatic_turret.title": "Garde-côtes",
+  "advancements.sentinelles.aquatic_turret.description": "Fabriquer une tourelle aquatique",
+  "advancements.sentinelles.deep_hunt.title": "Chasse sous-marine",
+  "advancements.sentinelles.deep_hunt.description": "Une tourelle harponne un noyé"
 }

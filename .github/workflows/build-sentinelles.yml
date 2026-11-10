@@ -41,3 +41,6 @@ jobs:
           git add dist
           git commit -m "Compiled Sentinelles jar [skip ci]" || exit 0
           git push
+      - name: In-game tests (real Forge server, no other mod)
+        working-directory: sentinelles
+        run: ./gradlew runGameTestServer --no-daemon

@@ -158,5 +158,20 @@
   "advancements.sentinelles.total_silence.title": "Total Silence",
   "advancements.sentinelles.total_silence.description": "A sculk turret's sonic boom finishes off a creature",
   "advancements.sentinelles.arsenal.title": "Full Arsenal",
-  "advancements.sentinelles.arsenal.description": "Own all eight turrets"
+  "advancements.sentinelles.arsenal.description": "Own all nine turrets",
+  "block.sentinelles.aquatic_turret": "Aquatic Turret",
+  "item.sentinelles.harpoon": "Harpoon",
+  "item.sentinelles.harpoon.desc": "For the aquatic turret.",
+  "tooltip.sentinelles.aquatic.role": "Harpoon gun: only shoots what is in the water.",
+  "tooltip.sentinelles.aquatic.details": "Fires underwater and drags its target. Other turrets cannot see through water. Can be placed underwater.",
+  "tooltip.sentinelles.resource.harpoons": "Ammo: harpoons",
+  "tooltip.sentinelles.cost.harpoons": "Cost: %s harpoon(s) per shot",
+  "gui.sentinelles.info.ammo.harpoons": "Harpoons: %s",
+  "gui.sentinelles.tip.ammo.harpoons": "Harpoons. Hoppers, Create, AE2 and Refined Storage can fill the turret.",
+  "advancements.sentinelles.harpoon.title": "Big Game Fishing",
+  "advancements.sentinelles.harpoon.description": "Craft harpoons",
+  "advancements.sentinelles.aquatic_turret.title": "Coast Guard",
+  "advancements.sentinelles.aquatic_turret.description": "Craft an aquatic turret",
+  "advancements.sentinelles.deep_hunt.title": "Deep Hunt",
+  "advancements.sentinelles.deep_hunt.description": "A turret harpoons a drowned"
 }

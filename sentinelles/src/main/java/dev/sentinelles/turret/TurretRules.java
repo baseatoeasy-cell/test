@@ -78,6 +78,23 @@ public final class TurretRules {
         return true;
     }
 
+    /** Aquatic turret targets: swimming or wading mobs and players, boat passengers. */
+    public static boolean isInWater(LivingEntity entity) {
+        if (entity.isInWaterOrBubble()) {
+            return true;
+        }
+        if (entity.isPassenger()) {
+            Entity vehicle = entity.getRootVehicle();
+            if (vehicle.isInWater()) {
+                return true;
+            }
+            BlockPos below = vehicle.blockPosition();
+            return entity.level().getFluidState(below).is(net.minecraft.tags.FluidTags.WATER)
+                    || entity.level().getFluidState(below.below()).is(net.minecraft.tags.FluidTags.WATER);
+        }
+        return false;
+    }
+
     /** The owner of a pet / recruit / summon, if the entity has one. */
     @Nullable
     public static UUID ownerOf(Entity entity) {

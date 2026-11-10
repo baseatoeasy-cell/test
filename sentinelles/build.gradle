@@ -39,6 +39,11 @@ minecraft {
         server {
             args '--nogui'
         }
+
+        // ./gradlew runGameTestServer : starts a Forge server, runs the in-game tests, stops (CI)
+        gameTestServer {
+            property 'forge.enabledGameTestNamespaces', mod_id
+        }
     }
 }
 

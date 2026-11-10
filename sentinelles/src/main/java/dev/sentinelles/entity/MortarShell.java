@@ -66,6 +66,11 @@ public class MortarShell extends ThrowableItemProjectile {
         if (level().isClientSide && tickCount > 1) {
             level().addParticle(ParticleTypes.SMOKE, getX(), getY(), getZ(), 0, 0, 0);
         }
+        if (!level().isClientSide && isInWater() && level() instanceof ServerLevel server) {
+            explode(server); // shells burst on the water surface
+            discard();
+            return;
+        }
         if (!level().isClientSide && tickCount > 400) {
             discard();
         }

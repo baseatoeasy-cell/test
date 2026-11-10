@@ -224,6 +224,13 @@ def tex_sculk_core():
     return img
 
 
+def tex_ocean_plate():
+    img = plate("2f7f78", 18, rivet="9ff3e6")
+    yy, xx = np.mgrid[0:16, 0:16]
+    img[(yy % 5 == 2) & (xx > 1) & (xx < 14), :3] *= 0.8
+    return img
+
+
 def tex_base_side(main, accent, seed):
     img = plate(main, seed)
     img[0:2, :, :3] = hexa(accent)[:3]
@@ -256,6 +263,7 @@ BLOCK_TEXTURES = {
     "support_marble": tex_support_marble,
     "support_crystal": tex_support_crystal,
     "support_cross": tex_support_cross,
+    "ocean_plate": tex_ocean_plate,
     "sculk_shell": tex_sculk_shell,
     "sculk_core": tex_sculk_core,
 }
@@ -267,6 +275,7 @@ BASES = {
     "steel": ("59616c", "45b0e6", "4b525c"),
     "arcane": ("4c4a6b", "a98cf0", "3f3d5c"),
     "holy": ("e6dfd0", "d4a92c", "d9d1bf"),
+    "ocean": ("2a5f5b", "7fe0d0", "234f4c"),
     "sculk": ("13272e", "29dfeb", "0d1e24"),
 }
 
@@ -358,6 +367,21 @@ HEADS = {
             element([7, 15, 7], [9, 17, 10], "gun", seed=6),
         ],
     },
+    "aquatic": {
+        # harpoon gun: teal hull, barrel with a harpoon sticking out, prismarine air tanks
+        "textures": {"hull": f"{MOD}:block/ocean_plate", "gun": f"{MOD}:block/gun_metal",
+                     "tip": "minecraft:block/iron_block", "tank": "minecraft:block/prismarine_bricks",
+                     "muzzle": f"{MOD}:block/mortar_bore"},
+        "elements": [
+            element([6, 8, 6], [10, 9, 10], "gun", seed=1),
+            element([4, 9, 5], [12, 14, 12], "hull", seed=2),
+            element([6, 9.5, -3], [10, 13.5, 5], "gun", {"north": "muzzle"}, seed=3),
+            element([7.25, 10.75, -8], [8.75, 12.25, -3], "tip", seed=4),
+            element([6.5, 10.5, -8.5], [9.5, 12.5, -7.5], "tip", seed=5),
+            element([12, 9, 6], [14, 13, 11], "tank", seed=6),
+            element([2, 9, 6], [4, 13, 11], "tank", seed=7),
+        ],
+    },
     "tesla": {
         "textures": {"body": f"{MOD}:block/steel_plate", "coil": f"{MOD}:block/copper_coil",
                      "orb": f"{MOD}:block/tesla_orb", "copper": "minecraft:block/copper_block"},
@@ -416,11 +440,12 @@ HEADS = {
 }
 
 TYPE_BASE = {"crossbow": "wood", "gatling": "brass", "mortar": "brass", "flak": "brass",
-             "tesla": "steel", "frost": "arcane", "support": "holy", "sculk": "sculk"}
+             "tesla": "steel", "frost": "arcane", "support": "holy", "sculk": "sculk",
+             "aquatic": "ocean"}
 
 BASE_METAL = {"wood": "minecraft:block/iron_block", "brass": f"{MOD}:block/gun_metal",
               "steel": f"{MOD}:block/gun_metal", "arcane": f"{MOD}:block/gun_metal",
-              "holy": f"{MOD}:block/gold_trim",
+              "holy": f"{MOD}:block/gold_trim", "ocean": f"{MOD}:block/gun_metal",
               "sculk": f"{MOD}:block/sculk_shell"}
 
 ITEM_DISPLAY = {
@@ -526,6 +551,26 @@ SHELL = [
 SHELL_PAL = {"k": "26292e", "G": "8e959f", "g": "56606b", "r": "8f1f1f", "R": "d83a3a",
              "y": "a87a2c", "Y": "e2b55a", "d": "5e4318"}
 
+HARPOON = [
+    "............kWW.",
+    "...........kWWW.",
+    "..........kWWk..",
+    ".........sWWk...",
+    "........sbk.....",
+    ".......sbs......",
+    "......sbs.......",
+    ".....sbs........",
+    "....sbs.........",
+    "...sbs..........",
+    "..ttb...........",
+    ".tTTt...........",
+    ".tTt............",
+    "..t.............",
+    "................",
+    "................",
+]
+HARPOON_PAL = {"k": "3a3f46", "W": "dfe7ee", "s": "4a3424", "b": "8a6440", "t": "1f6f68", "T": "6fd8c8"}
+
 FRAME = [
     "................",
     ".kkkkkkkkkkkkkk.",
@@ -607,13 +652,14 @@ ICONS = {
     ], {"g": "1f7a3a", "G": "6be08a"}),
 }
 
-ITEMS = ["bullets", "mortar_shell", "turret_frame", "blank_module", "range_module", "speed_module",
+ITEMS = ["bullets", "mortar_shell", "harpoon", "turret_frame", "blank_module", "range_module", "speed_module",
          "damage_module", "efficiency_module"]
 
 
 def make_item_textures():
     save(render_map(BULLETS, BULLETS_PAL), "textures", "item", "bullets.png")
     save(render_map(SHELL, SHELL_PAL), "textures", "item", "mortar_shell.png")
+    save(render_map(HARPOON, HARPOON_PAL), "textures", "item", "harpoon.png")
     save(render_map(FRAME, FRAME_PAL), "textures", "item", "turret_frame.png")
     for name, (icon, pal) in ICONS.items():
         img = render_map(MODULE, MODULE_PAL)

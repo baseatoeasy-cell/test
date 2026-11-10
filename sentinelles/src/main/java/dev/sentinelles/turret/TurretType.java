@@ -19,6 +19,8 @@ public enum TurretType {
     MORTAR("mortar", Resource.SHELLS, 12.0, 30, 70, 1, 0, false, false, 1),
     /** Create tier: anti-air only (phantoms, ghasts, elytra / aircraft pilots), area burst at the target. */
     FLAK("flak", Resource.BULLETS, 8.0, 36, 16, 2, 0, true, true, 2),
+    /** Harpoon gun: only shoots what is in the water, works underwater (other turrets cannot see through water). */
+    AQUATIC("aquatic", Resource.HARPOONS, 7.0, 20, 20, 1, 0, false, true, 0),
     /** Mekanism tier: chain lightning (FE energy). */
     TESLA("tesla", Resource.ENERGY, 7.0, 14, 30, 1500, 100_000, false, true, 0),
     /** Magic tier: ice bolt that slows and freezes everything around the target (arcane fuel). */
@@ -29,7 +31,7 @@ public enum TurretType {
     SCULK("sculk", Resource.ENERGY, 18.0, 22, 100, 25_000, 500_000, false, false, 0);
 
     public enum Resource {
-        ARROWS, BULLETS, SHELLS, ARCANE, ENERGY
+        ARROWS, BULLETS, SHELLS, HARPOONS, ARCANE, ENERGY
     }
 
     private final String id;
@@ -144,6 +146,7 @@ public enum TurretType {
             case ARROWS -> stack.is(ItemTags.ARROWS);
             case BULLETS -> stack.is(ModItems.BULLETS.get());
             case SHELLS -> stack.is(ModItems.MORTAR_SHELL.get());
+            case HARPOONS -> stack.is(ModItems.HARPOON.get());
             case ARCANE -> arcaneValue(stack) > 0;
             case ENERGY -> false;
         };

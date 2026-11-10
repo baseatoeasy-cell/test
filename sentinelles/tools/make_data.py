@@ -13,7 +13,7 @@ import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "src", "main", "resources", "data")
 MOD = "sentinelles"
-TYPES = ["crossbow", "gatling", "mortar", "flak", "tesla", "frost", "support", "sculk"]
+TYPES = ["crossbow", "gatling", "mortar", "flak", "aquatic", "tesla", "frost", "support", "sculk"]
 
 
 def write(data, *path):
@@ -91,6 +91,7 @@ def recipes():
               conditions=exists(["create:brass_ingot"]))
     shaped("mortar_shell", ["IGI", "GTG", "IGI"],
            {"I": "minecraft:iron_ingot", "G": "minecraft:gunpowder", "T": "minecraft:tnt"}, f"{MOD}:mortar_shell", 8)
+    shapeless("harpoon", ["minecraft:iron_ingot", "minecraft:prismarine_shard", "minecraft:string"], f"{MOD}:harpoon", 8)
     shaped("blank_module", ["NRN", "RQR", "NRN"],
            {"N": "minecraft:gold_nugget", "R": "minecraft:redstone", "Q": "minecraft:quartz"}, f"{MOD}:blank_module", 2)
     blank = f"{MOD}:blank_module"
@@ -124,6 +125,14 @@ def recipes():
                          {"B": "minecraft:iron_ingot", "S": "minecraft:spyglass", "M": "minecraft:dispenser",
                           "F": frame, "C": "minecraft:iron_block"},
                          f"{MOD}:flak_turret")
+
+    # ---------------- aquatic: Create mechanism, or a nautilus shell in vanilla
+    modded_with_fallback("aquatic_turret", ["PMP", "SFS", "PCP"],
+                         {"P": "minecraft:prismarine_bricks", "M": "create:precision_mechanism",
+                          "S": "minecraft:prismarine_shard", "F": frame, "C": "create:copper_casing"},
+                         {"P": "minecraft:prismarine_bricks", "M": "minecraft:nautilus_shell",
+                          "S": "minecraft:prismarine_shard", "F": frame, "C": "minecraft:dispenser"},
+                         f"{MOD}:aquatic_turret")
 
     # ---------------- Mekanism branch
     modded_with_fallback("tesla_turret", ["ALA", "CFC", "SES"],
@@ -283,6 +292,11 @@ def advancements():
                 turret_kills({"type": "minecraft:phantom"}), frame="goal")
     advancement("mortar_shell", "bullets", f"{MOD}:mortar_shell", {"has": has(f"{MOD}:mortar_shell")})
     advancement("mortar_turret", "mortar_shell", t("mortar"), {"has": has(t("mortar"))})
+    # aquatic
+    advancement("harpoon", "root", f"{MOD}:harpoon", {"has": has(f"{MOD}:harpoon")})
+    advancement("aquatic_turret", "harpoon", t("aquatic"), {"has": has(t("aquatic"))})
+    advancement("deep_hunt", "aquatic_turret", "minecraft:trident",
+                turret_kills({"type": "minecraft:drowned"}), frame="goal")
     # energy and magic
     advancement("tesla_turret", "root", t("tesla"), {"has": has(t("tesla"))})
     advancement("frost_turret", "root", t("frost"), {"has": has(t("frost"))})

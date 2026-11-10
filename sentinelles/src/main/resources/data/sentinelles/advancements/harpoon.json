@@ -1,0 +1,37 @@
+{
+  "parent": "sentinelles:root",
+  "display": {
+    "icon": {
+      "item": "sentinelles:harpoon"
+    },
+    "title": {
+      "translate": "advancements.sentinelles.harpoon.title"
+    },
+    "description": {
+      "translate": "advancements.sentinelles.harpoon.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "sentinelles:harpoon"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ]
+}

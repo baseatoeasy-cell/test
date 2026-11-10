@@ -44,6 +44,7 @@ public final class ModBlocks {
         return switch (type) {
             case CROSSBOW -> props.mapColor(MapColor.WOOD).sound(SoundType.WOOD);
             case FROST -> props.mapColor(MapColor.ICE).sound(SoundType.AMETHYST);
+            case AQUATIC -> props.mapColor(MapColor.WARPED_NYLIUM).sound(SoundType.METAL).lightLevel(s -> 4);
             case SUPPORT -> props.mapColor(MapColor.GOLD).sound(SoundType.AMETHYST).lightLevel(s -> 7);
             case SCULK -> props.mapColor(MapColor.COLOR_CYAN).sound(SoundType.SCULK_CATALYST).strength(6.0F, 30.0F)
                     .lightLevel(s -> 5);

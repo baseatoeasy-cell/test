@@ -64,6 +64,18 @@
         ]
       }
     },
+    "aquatic": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "sentinelles:aquatic_turret"
+            ]
+          }
+        ]
+      }
+    },
     "tesla": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -125,6 +137,9 @@
     ],
     [
       "flak"
+    ],
+    [
+      "aquatic"
     ],
     [
       "tesla"

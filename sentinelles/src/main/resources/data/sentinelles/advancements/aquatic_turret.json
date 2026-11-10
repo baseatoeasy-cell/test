@@ -1,0 +1,37 @@
+{
+  "parent": "sentinelles:harpoon",
+  "display": {
+    "icon": {
+      "item": "sentinelles:aquatic_turret"
+    },
+    "title": {
+      "translate": "advancements.sentinelles.aquatic_turret.title"
+    },
+    "description": {
+      "translate": "advancements.sentinelles.aquatic_turret.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "sentinelles:aquatic_turret"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ]
+}

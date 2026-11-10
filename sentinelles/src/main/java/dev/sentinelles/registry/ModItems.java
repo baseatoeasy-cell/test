@@ -41,6 +41,10 @@ public final class ModItems {
     public static final RegistryObject<Item> MORTAR_SHELL = ITEMS.register("mortar_shell",
             () -> new TooltipItem(new Item.Properties().stacksTo(16), "item.sentinelles.mortar_shell.desc"));
 
+    /** Ammunition of the aquatic turret. */
+    public static final RegistryObject<Item> HARPOON = ITEMS.register("harpoon",
+            () -> new TooltipItem(new Item.Properties().stacksTo(32), "item.sentinelles.harpoon.desc"));
+
     public static final RegistryObject<Item> BLANK_MODULE = ITEMS.register("blank_module",
             () -> new TooltipItem(new Item.Properties(), "item.sentinelles.blank_module.desc"));
 

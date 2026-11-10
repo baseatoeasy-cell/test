@@ -1,0 +1,55 @@
+{
+  "parent": "sentinelles:aquatic_turret",
+  "display": {
+    "icon": {
+      "item": "minecraft:trident"
+    },
+    "title": {
+      "translate": "advancements.sentinelles.deep_hunt.title"
+    },
+    "description": {
+      "translate": "advancements.sentinelles.deep_hunt.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "turret": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "killing_blow": {
+          "tags": [
+            {
+              "id": "sentinelles:is_turret",
+              "expected": true
+            }
+          ]
+        },
+        "entity": {
+          "type": "minecraft:drowned"
+        }
+      }
+    },
+    "arrow": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "killing_blow": {
+          "direct_entity": {
+            "nbt": "{ForgeData:{sentinelles_turret:1b}}"
+          }
+        },
+        "entity": {
+          "type": "minecraft:drowned"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "turret",
+      "arrow"
+    ]
+  ]
+}

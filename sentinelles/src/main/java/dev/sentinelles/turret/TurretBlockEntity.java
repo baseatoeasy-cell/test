@@ -345,7 +345,16 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
         } else if (!targetPassive) {
             return false;
         }
-        return type != TurretType.FLAK || TurretRules.isFlying(entity);
+        if (type == TurretType.FLAK) {
+            return TurretRules.isFlying(entity);
+        }
+        if (type == TurretType.AQUATIC) {
+            return TurretRules.isInWater(entity);
+        }
+        if (type == TurretType.MORTAR) {
+            return !entity.isUnderWater(); // shells explode on the water surface
+        }
+        return true;
     }
 
     // =================================================================== menu buttons
@@ -395,8 +404,9 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
      */
     private boolean clear(Vec3 from, Vec3 to, Entity entity) {
         ClipContext.Block mode = type == TurretType.CROSSBOW ? ClipContext.Block.COLLIDER : ClipContext.Block.VISUAL;
-        return level.clip(new ClipContext(from, to, mode, ClipContext.Fluid.NONE, entity))
-                .getType() == HitResult.Type.MISS;
+        // only the aquatic turret sees (and shoots) through water
+        ClipContext.Fluid fluid = type == TurretType.AQUATIC ? ClipContext.Fluid.NONE : ClipContext.Fluid.ANY;
+        return level.clip(new ClipContext(from, to, mode, fluid, entity)).getType() == HitResult.Type.MISS;
     }
 
     private boolean inRange(LivingEntity entity) {
@@ -505,7 +515,8 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
             Vec3 a = path.get(i - 1);
             Vec3 b = path.get(i);
             Vec3 end = b;
-            HitResult block = level.clip(new ClipContext(a, b, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, entity));
+            // water stops arrows and makes shells explode: it counts as an obstacle
+            HitResult block = level.clip(new ClipContext(a, b, ClipContext.Block.COLLIDER, ClipContext.Fluid.ANY, entity));
             boolean blocked = block.getType() != HitResult.Type.MISS;
             if (blocked) {
                 end = block.getLocation();
@@ -621,6 +632,7 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
             case GATLING -> fireGatling(level, target);
             case MORTAR -> fireMortar(level, target, solution);
             case FLAK -> fireFlak(level, target);
+            case AQUATIC -> fireAquatic(level, target);
             case TESLA -> fireTesla(level, target);
             case FROST -> fireFrost(level, target);
             case SCULK -> {
@@ -873,6 +885,20 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
                 0.5F * SConfig.volume(), 1.4F);
     }
 
+    private void fireAquatic(ServerLevel level, LivingEntity victim) {
+        if (hurt(victim, damage(), ModDamage.TURRET)) {
+            // the harpoon drags its victim a little toward the turret
+            Vec3 pull = pivot().subtract(victim.position()).normalize().scale(0.35);
+            victim.push(pull.x, pull.y * 0.5, pull.z);
+            victim.hurtMarked = true;
+        }
+        consume();
+        level.blockEvent(worldPosition, getBlockState().getBlock(), EVENT_SHOT, victim.getId());
+        playSound(SoundEvents.TRIDENT_THROW, 1.0F, 1.2F);
+        level.playSound(null, victim.getX(), victim.getY(), victim.getZ(), SoundEvents.TRIDENT_HIT, SoundSource.BLOCKS,
+                0.8F * SConfig.volume(), 1.0F);
+    }
+
     private void fireTesla(ServerLevel level, LivingEntity first) {
         float dmg = damage();
         Set<LivingEntity> hit = new HashSet<>();
@@ -1083,6 +1109,16 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
                         line(level, ParticleTypes.CRIT, muzzle, to, 1.6, 0.0);
                     }
                     case TESLA -> line(level, ParticleTypes.ELECTRIC_SPARK, muzzle, to, 0.35, 0.15);
+                    case AQUATIC -> {
+                        Vec3 delta = to.subtract(muzzle);
+                        double length = delta.length();
+                        for (double d = 0; d < length; d += 0.5) {
+                            Vec3 p = muzzle.add(delta.scale(d / length));
+                            boolean wet = level.getFluidState(BlockPos.containing(p)).is(net.minecraft.tags.FluidTags.WATER);
+                            level.addParticle(wet ? ParticleTypes.BUBBLE : ParticleTypes.CRIT, p.x, p.y, p.z, 0, 0.02, 0);
+                        }
+                        burst(level, ParticleTypes.BUBBLE, to, 12, 0.8);
+                    }
                     case FROST -> {
                         line(level, ParticleTypes.SNOWFLAKE, muzzle, to, 0.45, 0.05);
                         burst(level, ParticleTypes.SNOWFLAKE, to, 18, 1.2);

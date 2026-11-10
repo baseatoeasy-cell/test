@@ -1,0 +1,48 @@
+{
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:and",
+        "values": [
+          {
+            "type": "forge:item_exists",
+            "item": "create:copper_casing"
+          },
+          {
+            "type": "forge:item_exists",
+            "item": "create:precision_mechanism"
+          }
+        ]
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PMP",
+    "SFS",
+    "PCP"
+  ],
+  "key": {
+    "P": {
+      "item": "minecraft:prismarine_bricks"
+    },
+    "M": {
+      "item": "minecraft:nautilus_shell"
+    },
+    "S": {
+      "item": "minecraft:prismarine_shard"
+    },
+    "F": {
+      "item": "sentinelles:turret_frame"
+    },
+    "C": {
+      "item": "minecraft:dispenser"
+    }
+  },
+  "result": {
+    "item": "sentinelles:aquatic_turret",
+    "count": 1
+  }
+}
