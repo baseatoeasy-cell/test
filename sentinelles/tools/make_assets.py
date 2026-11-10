@@ -231,25 +231,150 @@ def tex_ocean_plate():
     return img
 
 
+def fpx(img, x0, y0, x1, y1, color):
+    img[y0:y1 + 1, x0:x1 + 1] = hexa(color)
+
+
 def tex_fuel_tank():
-    img = fill("b3261e")
-    noise(img, 4, 21)
-    img[:, 0:2, :3] = hexa("d94a3a")[:3]          # highlight
-    img[:, 13:16, :3] = hexa("7a1610")[:3]         # shadow
-    img[6:9, :, :3] = hexa("e8b923")[:3]           # warning band
-    for x in range(0, 16, 3):
-        img[6:9, x, :3] = hexa("1d1d1f")[:3]
+    """Side of a lying gas cylinder: red, lit from above, yellow label band in the middle."""
+    img = np.zeros((16, 16, 4))
+    rows = ["ff7a66", "e8463a", "d63a2e", "c93228", "c02c23", "b8281f", "b0241c", "a82019",
+            "a01d17", "981a14", "901712", "861410", "7c120e", "70100c", "640d0a", "540a08"]
+    for y, c in enumerate(rows):
+        img[y, :] = hexa(c)
+    noise(img, 2, 41)
+    fpx(img, 6, 0, 9, 15, "e8b923")
+    for y in range(0, 16, 3):
+        fpx(img, 6, y, 9, y, "1d1d1f")
+    fpx(img, 5, 0, 5, 15, "7a5c10")
+    fpx(img, 10, 0, 10, 15, "7a5c10")
+    return img
+
+
+def tex_fuel_tank_top():
+    img = fill("e04a3c")
+    noise(img, 2, 42)
+    fpx(img, 0, 0, 15, 0, "ff8a78")
+    fpx(img, 0, 6, 15, 9, "e8b923")
+    fpx(img, 0, 6, 15, 6, "7a5c10")
+    fpx(img, 0, 9, 15, 9, "7a5c10")
+    return img
+
+
+def tex_tank_cap():
+    img = fill("8a1a12")
+    yy, xx = np.mgrid[0:16, 0:16]
+    d = np.hypot(xx - 7.5, yy - 7.5)
+    img[d < 7.5, :3] = hexa("b8281f")[:3]
+    img[(d >= 6.5) & (d < 7.5), :3] = hexa("6a120c")[:3]
+    img[d < 3.5, :3] = hexa("9aa2ac")[:3]          # valve
+    img[d < 1.6, :3] = hexa("3a3f46")[:3]
+    fpx(img, 7, 1, 8, 3, "c9d1db")                  # valve handle
+    return img
+
+
+def tex_flame_body():
+    img = fill("3c4046")
+    noise(img, 2, 43)
+    fpx(img, 0, 0, 15, 0, "5c626b")
+    fpx(img, 0, 0, 0, 15, "5c626b")
+    fpx(img, 0, 15, 15, 15, "26292e")
+    fpx(img, 15, 0, 15, 15, "26292e")
+    fpx(img, 1, 12, 14, 13, "ff7a1f")               # orange heat band
+    fpx(img, 1, 13, 14, 13, "c2550f")
+    for x, y in ((2, 2), (13, 2), (2, 9), (13, 9)):
+        fpx(img, x, y, x, y, "8a9099")
+    return img
+
+
+def tex_flame_decal():
+    img = tex_flame_body()
+    flame = [
+        "......o.......",
+        ".....oo.......",
+        ".....ooo..o...",
+        "....ooYoo.o...",
+        "...ooYYoooo...",
+        "...oYYYYoo....",
+        "..ooYWWYYoo...",
+        "..oYYWWWYYo...",
+        "..oYWWWWWYo...",
+        "...oYWWWYo....",
+        "....ooooo.....",
+    ]
+    pal = {"o": "ff6a1a", "Y": "ffd23a", "W": "fff6c8"}
+    for y, row in enumerate(flame):
+        for x, ch in enumerate(row):
+            if ch != ".":
+                fpx(img, x + 1, y + 1, x + 1, y + 1, pal[ch])
+    return img
+
+
+def tex_flame_barrel():
+    """Long nozzle tube: dark steel with blued heat bands toward the muzzle (texture top = muzzle side)."""
+    img = fill("2f3338")
+    noise(img, 2, 44)
+    for y, c in ((1, "4a3a6a"), (2, "3d4a7a"), (4, "5a4a2a"), (6, "4a3a6a")):
+        fpx(img, 0, y, 15, y, c)
+    fpx(img, 0, 0, 15, 0, "1d1f23")
+    fpx(img, 0, 15, 15, 15, "1d1f23")
+    fpx(img, 0, 0, 0, 15, "4b525c")
+    return img
+
+
+def tex_flame_shroud():
+    """Perforated heat shield around the nozzle."""
+    img = fill("6a727c")
+    noise(img, 2, 45)
+    for y in range(2, 15, 3):
+        for x in range(2 + (y // 3) % 2, 15, 3):
+            fpx(img, x, y, x, y, "1d1f23")
+            if x + 1 < 16:
+                fpx(img, x + 1, y, x + 1, y, "3a3f46")
+    fpx(img, 0, 0, 15, 0, "9aa2ac")
+    fpx(img, 0, 15, 15, 15, "3a3f46")
     return img
 
 
 def tex_flame_nozzle():
-    img = plate("2a2c30", 22)
+    img = fill("2a2c30")
     yy, xx = np.mgrid[0:16, 0:16]
     d = np.hypot(xx - 7.5, yy - 7.5)
-    img[d < 3.2, :3] = hexa("0b0b0d")[:3]
-    img[(d >= 3.2) & (d < 4.4), :3] = hexa("ff8a1f")[:3]   # glowing pilot ring
-    img[(d >= 4.4) & (d < 5.2), :3] = hexa("8a4a18")[:3]
+    img[d < 7.6, :3] = hexa("3a3f46")[:3]
+    img[(d >= 6.6) & (d < 7.6), :3] = hexa("1d1f23")[:3]
+    img[d < 4.8, :3] = hexa("ff8a1f")[:3]            # glowing ring
+    img[d < 3.8, :3] = hexa("c2550f")[:3]
+    img[d < 2.8, :3] = hexa("0b0b0d")[:3]            # bore
     return img
+
+
+def tex_hose():
+    img = fill("1f2226")
+    noise(img, 2, 46)
+    for x in range(0, 16, 2):
+        fpx(img, x, 0, x, 15, "2c3036")
+    return img
+
+
+def tex_pilot_flame_frames():
+    """4-frame flickering pilot flame (animated texture, transparent background)."""
+    frames = []
+    shapes = [
+        ["......", "..o...", "..oo..", ".oYo..", ".oYYo.", "oYWYo.", "oYWWYo", ".oYYo."],
+        ["......", "...o..", "..oo..", "..oYo.", ".oYYo.", ".oYWYo", "oYWWYo", ".oYYo."],
+        ["..o...", "..oo..", ".ooo..", ".oYo..", ".oYYo.", "oYWYo.", "oYWWYo", ".oYYo."],
+        ["......", "......", "...o..", "..oo..", ".oYYo.", ".oYWo.", "oYWWYo", ".oYYo."],
+    ]
+    pal = {"o": "ff6a1a", "Y": "ffd23a", "W": "fff6c8"}
+    for shape in shapes:
+        img = np.zeros((16, 16, 4))
+        for y, row in enumerate(shape):
+            for x, ch in enumerate(row):
+                if ch != ".":
+                    # each flame pixel is 2x2 so the 8x8 drawing fills the 16x16 frame
+                    fpx(img, x * 2 + 2, y * 2, x * 2 + 3, y * 2 + 1, pal[ch])
+        frames.append(img)
+    return np.concatenate(frames, axis=0)
 
 
 def tex_workbench_top():
@@ -300,7 +425,14 @@ BLOCK_TEXTURES = {
     "support_cross": tex_support_cross,
     "ocean_plate": tex_ocean_plate,
     "fuel_tank": tex_fuel_tank,
+    "fuel_tank_top": tex_fuel_tank_top,
+    "tank_cap": tex_tank_cap,
+    "flame_body": tex_flame_body,
+    "flame_decal": tex_flame_decal,
+    "flame_barrel": tex_flame_barrel,
+    "flame_shroud": tex_flame_shroud,
     "flame_nozzle": tex_flame_nozzle,
+    "hose": tex_hose,
     "sculk_shell": tex_sculk_shell,
     "sculk_core": tex_sculk_core,
 }
@@ -313,6 +445,7 @@ BASES = {
     "arcane": ("4c4a6b", "a98cf0", "3f3d5c"),
     "holy": ("e6dfd0", "d4a92c", "d9d1bf"),
     "ocean": ("2a5f5b", "7fe0d0", "234f4c"),
+    "inferno": ("3a3236", "ff7a1f", "2e282b"),
     "sculk": ("13272e", "29dfeb", "0d1e24"),
 }
 
@@ -335,14 +468,14 @@ def face_uv(direction, frm, to, seed):
     return [round(u0, 3), round(v0, 3), round(u0 + w, 3), round(v0 + h, 3)]
 
 
-def element(frm, to, tex, faces=None, seed=0, rotation=None):
+def element(frm, to, tex, faces=None, seed=0, rotation=None, stretch=False):
     """faces: optional {direction: texture key} overrides (e.g. the barrel's muzzle)."""
     out = {"from": frm, "to": to, "faces": {}}
     if rotation:
         out["rotation"] = rotation
     for i, d in enumerate(("north", "east", "south", "west", "up", "down")):
         t = (faces or {}).get(d, tex)
-        if (faces or {}).get(d) is not None and d in ("north", "south"):
+        if stretch or ((faces or {}).get(d) is not None and d in ("north", "south")):
             uv = [0, 0, 16, 16]
         else:
             uv = face_uv(d, frm, to, seed + i)
@@ -420,18 +553,37 @@ HEADS = {
         ],
     },
     "flamethrower": {
-        # flamethrower: steel housing, two red fuel tanks, long nozzle with a glowing pilot ring
-        "textures": {"body": f"{MOD}:block/steel_plate", "gun": f"{MOD}:block/gun_metal",
-                     "tank": f"{MOD}:block/fuel_tank", "nozzle": f"{MOD}:block/flame_nozzle",
-                     "copper": "minecraft:block/copper_block"},
+        # flamethrower: long lance with a perforated heat shield, flared nozzle and a dancing pilot flame,
+        # two lying gas cylinders behind, joined to the receiver by a hose
+        "textures": {"body": f"{MOD}:block/flame_body", "decal": f"{MOD}:block/flame_decal",
+                     "barrel": f"{MOD}:block/flame_barrel", "shroud": f"{MOD}:block/flame_shroud",
+                     "nozzle": f"{MOD}:block/flame_nozzle", "tank": f"{MOD}:block/fuel_tank",
+                     "tank_top": f"{MOD}:block/fuel_tank_top", "cap": f"{MOD}:block/tank_cap",
+                     "hose": f"{MOD}:block/hose", "flame": f"{MOD}:block/pilot_flame",
+                     "gun": f"{MOD}:block/gun_metal"},
         "elements": [
             element([6, 8, 6], [10, 9, 10], "gun", seed=1),
-            element([5, 9, 5], [11, 14, 12], "body", seed=2),
-            element([6.5, 10, -4], [9.5, 13, 5], "gun", seed=3),
-            element([6, 9.5, -6], [10, 13.5, -4], "gun", {"north": "nozzle"}, seed=4),
-            element([2, 9, 6], [5, 15, 11], "tank", seed=5),
-            element([11, 9, 6], [14, 15, 11], "tank", seed=6),
-            element([5, 13, 8], [11, 14, 9], "copper", seed=7),
+            # receiver with the flame logo on top
+            element([5.5, 9, 4], [10.5, 13, 11], "body", {"up": "decal"}, stretch=True),
+            # lance, heat shield, flared nozzle
+            element([7, 10, -6], [9, 12, 4], "barrel", stretch=True),
+            element([6.5, 9.5, -3], [9.5, 12.5, 2], "shroud", stretch=True),
+            element([6, 9, -8], [10, 13, -6], "body", {"north": "nozzle"}, stretch=True),
+            # pilot flame dancing in front of the nozzle (animated, both directions visible)
+            {"from": [8, 9, -12], "to": [8, 13, -8], "shade": False,
+             "faces": {"east": {"uv": [16, 0, 0, 16], "texture": "#flame"},
+                       "west": {"uv": [0, 0, 16, 16], "texture": "#flame"}}},
+            {"from": [6, 9, -10], "to": [10, 13, -10], "shade": False,
+             "faces": {"north": {"uv": [0, 0, 16, 16], "texture": "#flame"},
+                       "south": {"uv": [16, 0, 0, 16], "texture": "#flame"}}},
+            # gas cylinders lying along the lance, red caps with valves at the back
+            element([2, 9.5, 5], [5, 12.5, 14], "tank", {"up": "tank_top", "down": "tank_top",
+                                                          "north": "cap", "south": "cap"}, stretch=True),
+            element([11, 9.5, 5], [14, 12.5, 14], "tank", {"up": "tank_top", "down": "tank_top",
+                                                            "north": "cap", "south": "cap"}, stretch=True),
+            # hose arching from the cylinders over the receiver
+            element([3, 12.5, 8.5], [13, 13.5, 9.5], "hose", stretch=True),
+            element([7.5, 13, 9.5], [8.5, 13.5, 12], "hose", stretch=True),
         ],
     },
     "tesla": {
@@ -492,12 +644,13 @@ HEADS = {
 }
 
 TYPE_BASE = {"crossbow": "wood", "gatling": "brass", "mortar": "brass", "flak": "brass",
-             "tesla": "steel", "flamethrower": "steel", "frost": "arcane", "support": "holy", "sculk": "sculk",
+             "tesla": "steel", "flamethrower": "inferno", "frost": "arcane", "support": "holy", "sculk": "sculk",
              "aquatic": "ocean"}
 
 BASE_METAL = {"wood": "minecraft:block/iron_block", "brass": f"{MOD}:block/gun_metal",
               "steel": f"{MOD}:block/gun_metal", "arcane": f"{MOD}:block/gun_metal",
               "holy": f"{MOD}:block/gold_trim", "ocean": f"{MOD}:block/gun_metal",
+              "inferno": f"{MOD}:block/flame_body",
               "sculk": f"{MOD}:block/sculk_shell"}
 
 ITEM_DISPLAY = {
@@ -521,6 +674,14 @@ def base_textures(type_id):
     }
 
 
+def make_pilot_flame():
+    save(tex_pilot_flame_frames(), "textures", "block", "pilot_flame.png")
+    path = os.path.join(ASSETS, "textures", "block", "pilot_flame.png.mcmeta")
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump({"animation": {"frametime": 2, "interpolate": False}}, f, indent=2)
+        f.write("\n")
+
+
 def make_models():
     for type_id, head in HEADS.items():
         name = f"{type_id}_turret"
@@ -540,7 +701,8 @@ def make_models():
             head_elements.append(el2)
         for k, v in head["textures"].items():
             item_tex["h_" + k] = v
-        write_json({"parent": "block/block", "display": ITEM_DISPLAY, "textures": item_tex,
+        write_json({"parent": "block/block", "render_type": "minecraft:cutout", "display": ITEM_DISPLAY,
+                    "textures": item_tex,
                     "elements": base_elements() + head_elements}, "models", "item", name + ".json")
 
         write_json({"variants": {"": {"model": f"{MOD}:block/{name}"}}}, "blockstates", name + ".json")
@@ -1007,6 +1169,7 @@ def main():
     make_models()
     make_gui()
     make_workbench()
+    make_pilot_flame()
     make_villager()
     print("assets written to", ASSETS)
 

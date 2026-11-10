@@ -1,10 +1,10 @@
 {
   "textures": {
-    "side": "sentinelles:block/base_side_steel",
-    "top": "sentinelles:block/base_top_steel",
-    "trim": "sentinelles:block/base_top_steel",
-    "metal": "sentinelles:block/gun_metal",
-    "particle": "sentinelles:block/base_side_steel"
+    "side": "sentinelles:block/base_side_inferno",
+    "top": "sentinelles:block/base_top_inferno",
+    "trim": "sentinelles:block/base_top_inferno",
+    "metal": "sentinelles:block/flame_body",
+    "particle": "sentinelles:block/base_side_inferno"
   },
   "elements": [
     {
