@@ -25,6 +25,9 @@ jobs:
         with:
           name: linkedcrafting-jar
           path: linked-crafting/build/libs/*.jar
+      - name: Download game assets (retried, the asset CDN sometimes times out)
+        run: |
+          for i in 1 2 3 4 5; do ./gradlew downloadAssets --no-daemon && break; echo "retry $i"; sleep 10; done
       - name: Game tests (real server boot + mod tests)
         run: |
           mkdir -p run
