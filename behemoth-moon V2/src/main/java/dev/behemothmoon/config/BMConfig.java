@@ -149,12 +149,21 @@ public final class BMConfig {
                         "mowziesmobs:umvuthana_raptor, 5, 1, 1",
                         "mowziesmobs:frostmaw, 2, 1, 1"
                 ), o -> o instanceof String s && MOB_ENTRY.matcher(s).matches());
-        FLYING_MOBS = b.comment("Mobs that fly. Spawned 8-20 blocks above the surface.")
+        FLYING_MOBS = b.comment("Mobs that fly. Spawned 8-20 blocks above the surface (their share is capped by flying_share).",
+                        "A player out of reach of the walkers (gliding, sky base, pillar, tall tower: 10+ blocks above the ground",
+                        "around) only gets flyers, around their own altitude, with no share cap.")
                 .defineListAllowEmpty("flying_mobs", List.of(
                         "iceandfire:stymphalian_bird, 6, 1, 2",
                         "saintsdragons:latcher, 8, 1, 2",
                         "saintsdragons:whettled, 8, 1, 2",
-                        "mowziesmobs:naga, 6, 1, 1"
+                        "mowziesmobs:naga, 6, 1, 1",
+                        // Alex's Caves, The Aether, Twilight Forest, vanilla
+                        "alexscaves:vesper, 6, 1, 2",
+                        "aether:zephyr, 5, 1, 1",
+                        "twilightforest:wraith, 5, 1, 2",
+                        "twilightforest:carminite_ghastguard, 3, 1, 1",
+                        "minecraft:phantom, 6, 2, 3",
+                        "minecraft:blaze, 4, 1, 2"
                 ), o -> o instanceof String s && MOB_ENTRY.matcher(s).matches());
         SEA_MOBS = b.comment("Sea monsters: used for a player who is IN or ON water (swimming, in a boat, on a raft),",
                         "so nobody escapes the moon by going to sea. Spawned under the water surface around that player.",
@@ -173,6 +182,16 @@ public final class BMConfig {
                         // Alex's Caves
                         "alexscaves:deep_one_knight, 7, 1, 2",
                         "alexscaves:deep_one_mage, 4, 1, 1",
+                        "alexscaves:deep_one, 6, 1, 2",
+                        // Aquamirae
+                        "aquamirae:maw, 7, 1, 2",
+                        "aquamirae:anglerfish, 7, 1, 2",
+                        "aquamirae:eel, 4, 1, 1",
+                        // Undergarden, Deeper and Darker, vanilla
+                        "undergarden:gwib, 5, 1, 2",
+                        "deeperdarker:angler_fish, 4, 1, 2",
+                        "minecraft:drowned, 5, 2, 3",
+                        "minecraft:guardian, 4, 1, 2",
                         // Ice and Fire
                         "iceandfire:siren, 3, 1, 1",
                         "iceandfire:sea_serpent, 2, 1, 1"

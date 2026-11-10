@@ -106,6 +106,17 @@ public final class BehemothSpawner {
                     }
                 }
             }
+            // Out of reach of the walkers (gliding with an elytra, on a sky base, a pillar, a tall tower...):
+            // only flyers, at the player's own altitude, and no flyer cap.
+            if (!flying.isEmpty() && isHighUp(level, player)) {
+                Weighted airPick = pick(flying, random);
+                if (airPick != null) {
+                    int group = Math.min(max - nearby.size(), Mth.nextInt(random, airPick.entry.minCount(), airPick.entry.maxCount()) + 1);
+                    if (spawnAirGroup(level, player, airPick, group, moonSerial, random)) {
+                        continue;
+                    }
+                }
+            }
             int flyingCount = 0;
             for (Mob mob : nearby) {
                 if (flyingTypes.contains(mob.getType())) {
@@ -264,6 +275,73 @@ public final class BehemothSpawner {
             }
         }
         return true;
+    }
+
+    // ------------------------------------------------------------------ air
+
+    /** Gliding, or standing/hovering 10+ blocks above the ground around (median of 16 samples, 8 and 16 blocks away). */
+    public static boolean isHighUp(ServerLevel level, ServerPlayer player) {
+        if (player.isFallFlying()) {
+            return true;
+        }
+        int[] heights = new int[16];
+        for (int i = 0; i < 16; i++) {
+            double angle = Math.PI * 2.0 * (i % 8) / 8.0;
+            double r = i < 8 ? 8.0 : 16.0;
+            int x = Mth.floor(player.getX() + Math.cos(angle) * r);
+            int z = Mth.floor(player.getZ() + Math.sin(angle) * r);
+            heights[i] = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+        }
+        java.util.Arrays.sort(heights);
+        int ground = (heights[7] + heights[8]) / 2;
+        return player.getY() - ground >= 10.0;
+    }
+
+    private static boolean spawnAirGroup(ServerLevel level, ServerPlayer player, Weighted pick, int count, long moonSerial, RandomSource random) {
+        BlockPos anchor = findAirPosition(level, player, pick.type, random, null);
+        if (anchor == null) {
+            return false;
+        }
+        spawnOne(level, pick.type, anchor, moonSerial, random);
+        for (int i = 1; i < count; i++) {
+            BlockPos near = findAirPosition(level, player, pick.type, random, anchor);
+            if (near != null) {
+                spawnOne(level, pick.type, near, moonSerial, random);
+            }
+        }
+        return true;
+    }
+
+    /** Open air around the player's own altitude, 16 to 32 blocks away; ahead of them when they glide. */
+    private static BlockPos findAirPosition(ServerLevel level, ServerPlayer player, EntityType<?> type, RandomSource random, BlockPos around) {
+        double baseAngle = player.isFallFlying() ? Math.atan2(player.getLookAngle().z, player.getLookAngle().x) : random.nextDouble() * Math.PI * 2.0;
+        for (int attempt = 0; attempt < POSITION_TRIES * 2; attempt++) {
+            int x;
+            int y;
+            int z;
+            if (around == null) {
+                double angle = player.isFallFlying() ? baseAngle + (random.nextDouble() - 0.5) * 1.6 : random.nextDouble() * Math.PI * 2.0;
+                double distance = (player.isFallFlying() ? 28 : 16) + random.nextDouble() * 16;
+                x = Mth.floor(player.getX() + Math.cos(angle) * distance);
+                z = Mth.floor(player.getZ() + Math.sin(angle) * distance);
+                y = Mth.floor(player.getY()) - 4 + random.nextInt(13);
+            } else {
+                x = around.getX() + random.nextInt(7) - 3;
+                y = around.getY() + random.nextInt(5) - 2;
+                z = around.getZ() + random.nextInt(7) - 3;
+            }
+            y = Mth.clamp(y, level.getMinBuildHeight() + 2, level.getMaxBuildHeight() - 4);
+            BlockPos pos = new BlockPos(x, y, z);
+            if (!level.hasChunkAt(pos)) {
+                continue;
+            }
+            AABB box = type.getAABB(x + 0.5, y, z + 0.5);
+            if (!level.noCollision(box) || level.containsAnyLiquid(box) || tooCloseToPlayers(level, pos, 10.0)) {
+                continue;
+            }
+            return pos;
+        }
+        return null;
     }
 
     // ------------------------------------------------------------------ sea

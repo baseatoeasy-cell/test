@@ -1,4 +1,4 @@
-# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v1.7.0
+# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v1.8.0
 
 Ajoute **une 4ᵉ lune** à Enhanced Celestials, sans toucher aux siennes (Blood, Blue, Harvest et leurs versions « Super » restent intactes), un **Happy Day** le lendemain, et deux objets pour suivre les lunes.
 
@@ -117,8 +117,11 @@ Trois enchantements qu'aucune table d'enchantement ne propose. On les obtient :
 - **Chute d'étoiles** (armes de mêlée) : 8 % de chance par niveau qu'une étoile filante tombe sur la cible.
 - **Égide lunaire** (plastron) : −4 % de dégâts par niveau face aux monstres, −10 % face aux mobs Béhémoth. Un éclat violet et un tintement montrent qu'elle a amorti le coup.
 
-## 🌊 Monstres marins
-Pendant la Lune Béhémoth, un joueur **dans l'eau ou sur l'eau** (nage, bateau, radeau) est attaqué par des monstres marins qui surgissent sous la surface autour de lui : Deeplings et Coralssus (Cataclysm), Thrashers (Upgrade Aquatic), Deep Ones (Alex's Caves), Sirènes et Serpents de mer (Ice and Fire). Liste : `spawns.sea_mobs` (vide = désactivé).
+## 🌊🦅 Nulle part où fuir : l'eau et les airs
+Pendant la Lune Béhémoth, les mobs s'adaptent à l'endroit où se trouve chaque joueur :
+- **Dans l'eau ou sur l'eau** (nage, bateau, radeau) : uniquement des monstres marins, sous la surface autour de lui. Deeplings et Coralssus (Cataclysm), Thrashers (Upgrade Aquatic), Deep Ones (Alex's Caves), Maw, Anglerfish et Eel (Aquamirae), Gwib (Undergarden), Angler Fish (Deeper and Darker), Sirènes et Serpents de mer (Ice and Fire), Noyés et Gardiens. Liste : `spawns.sea_mobs`.
+- **En hauteur** (vol en élytres, base dans le ciel, pilier, haute tour : 10 blocs ou plus au-dessus du sol alentour) : uniquement des monstres volants, à sa propre altitude et devant lui s'il vole. Oiseaux de Stymphale (Ice and Fire), Latchers et Whettleds (Saint's Dragons), Naga (Mowzie's Mobs), Vesper (Alex's Caves), Zéphyr (Aether), Spectres et Ghastguards (Twilight Forest), Phantoms et Blazes. Liste : `spawns.flying_mobs`.
+- **Sur la terre ferme** : rien ne change.
 
 ## 👹 Créatures du Béhémoth
 À chaque Lune Béhémoth, **autour de chaque joueur, une fois** : **1 Ravageur et une meute de 4 Traqueurs** arrivent entre 30 s et 2 min après le lever de la lune (ou après la connexion du joueur), uniquement sur la terre ferme. Ils s'ajoutent aux autres mobs de la lune sans leur prendre de place (`spawns.wave_ravagers` / `wave_stalkers`). Ailleurs : œufs (onglet créatif « Lune Béhémoth ») ou `/summon`. Ceux d'un œuf ou d'une commande ne disparaissent pas tout seuls.
@@ -139,7 +142,7 @@ Tout le mod est en anglais et en français (fr_fr et fr_ca) : almanach, menus, o
 ---
 
 ## Compiler et installer
-Même méthode que la v1.0 : remplace le contenu du dossier `behemoth-moon` de ton dépôt GitHub par celui-ci. Le fichier `.github/workflows/build.yml` à la racine du dépôt compile tout seul. Le jar est ensuite `behemothmoon-1.7.0.jar` (Actions → Artifacts).
+Même méthode que la v1.0 : remplace le contenu du dossier `behemoth-moon` de ton dépôt GitHub par celui-ci. Le fichier `.github/workflows/build.yml` à la racine du dépôt compile tout seul. Le jar est ensuite `behemothmoon-1.8.0.jar` (Actions → Artifacts).
 Sur PC : `gradlew build` dans le dossier, puis récupère le jar dans `build/libs/`.
 
 Remplace l'ancien `behemothmoon-1.0.0.jar` dans `mods` (client **et** serveur).
