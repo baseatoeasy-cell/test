@@ -221,6 +221,9 @@ def tags():
     write({"replace": False, "values": [f"{MOD}:turret_sonic"]}, "minecraft", "tags", "damage_type", "bypasses_armor.json")
     write({"replace": False, "values": [f"{MOD}:turret_sonic"]}, "minecraft", "tags", "damage_type",
           "bypasses_enchantments.json")
+    # villagers only apply for job sites listed here: without it nobody would become a Sentinel Armorer
+    write({"replace": False, "values": [f"{MOD}:engineer_workbench"]}, "minecraft", "tags", "point_of_interest_type",
+          "acquirable_job_site.json")
     write({"replace": False, "values": [f"{MOD}:turret", f"{MOD}:turret_sonic"]}, MOD, "tags", "damage_type",
           "is_turret.json")
     write({"replace": False, "values": [f"{MOD}:turret_sonic"]}, MOD, "tags", "damage_type", "is_sonic.json")
