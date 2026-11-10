@@ -13,7 +13,7 @@ Le mod n'a aucune dépendance obligatoire.
 | Gatling | Create | Munitions + combustible | Tir très rapide, surchauffe |
 | Mortier | Create | Obus + combustible | Tir très en cloche par-dessus les murs, vise jusqu'à 40 blocs plus haut, dégâts de zone, pas à moins de 5 blocs |
 | Flak | Create | Munitions (2/tir) + combustible | Anti-aérien uniquement, explosion autour de la cible |
-| Aquatique | Create | Harpons | Ne vise que ce qui est dans l'eau (nageurs, noyés, gardiens, passagers de bateaux), tire sous l'eau et attire sa cible |
+| Aquatique | Create | Harpons + énergie FE (250/tir) | Ne vise que ce qui est dans l'eau (nageurs, noyés, gardiens, passagers de bateaux), tire sous l'eau et attire sa cible |
 | Tesla | Mekanism | Énergie FE | Éclair qui rebondit sur 4 cibles |
 | Givre | Magie | Carburant arcanique | Ralentit et gèle en zone |
 | Soutien | Magie | Énergie FE (400/impulsion) | Soigne les alliés, ne tire jamais |
@@ -33,6 +33,20 @@ trajectoire complète simulée pour les flèches et les obus (pas de mur, pas d'
 Carburant arcanique (givre) : lapis, éclat d'améthyste, gemme de Source (Ars Nouveau), essence arcanique (Iron's Spells)
 = 4 charges ; bloc de lapis = 36 charges. Modifiable avec les tags `sentinelles:arcane_fuel` et
 `sentinelles:arcane_fuel_rich` (data pack ou KubeJS).
+
+## L'armurier de sentinelles
+
+Nouveau métier de villageois. Posez un **établi d'ingénieur** (fer, redstone, cuivre, établi, planches) près d'un
+villageois sans emploi : il devient armurier de sentinelles (tablier de cuir, lunettes de soudeur, ceinture à outils).
+Comme tout villageois, il propose 2 échanges tirés au hasard par niveau :
+
+| Niveau | Échanges possibles |
+|---|---|
+| Novice | achète poudre à canon et fer, vend des munitions |
+| Apprenti | achète du charbon, vend harpons et châssis de tourelle |
+| Compagnon | achète de la redstone, vend obus et modules vierges |
+| Expert | tourelles arbalète (20 émeraudes), gatling, aquatique (36), mortier, flak (40), modules de portée et de cadence |
+| Maître | Tesla (48), givre, soutien (44), modules de puissance et d'efficacité, **sculk (64 émeraudes + 4 éclats d'écho)** |
 
 ## Le menu (clic droit)
 
@@ -67,7 +81,7 @@ machine (déployeur Create) appartient au premier joueur qui l'ouvre.
 
 ## Succès
 
-23 succès dans l'onglet « Sentinelles » : fabrication de chaque tourelle, des munitions et des modules, premiers
+26 succès dans l'onglet « Sentinelles » : fabrication de chaque tourelle, des munitions et des modules, premiers
 kills, creeper désamorcé, défense de raid, phantom abattu, boss achevé, onde sonique, arsenal complet...
 
 ## Langues
@@ -108,8 +122,9 @@ un. Un test automatique vérifie à chaque compilation que tout se fabrique sans
 ## Pour les développeurs
 
 - Compilation : `./gradlew build` (Java 17), ou le workflow GitHub `Build Sentinelles`.
-- Tests en jeu : `./gradlew runGameTestServer` lance un serveur Forge, joue les 11 scénarios de
-  `SentinellesGameTests` (tirs réels, alliés épargnés, combustible, mur, eau, XP, recettes vanilla) et s'arrête.
+- Tests en jeu : `./gradlew runGameTestServer` lance un serveur Forge, joue les 13 scénarios de
+  `SentinellesGameTests` (tirs réels, alliés épargnés, combustible, mur, eau, XP, recettes vanilla, échanges de
+  l'armurier, villageois qui prend le métier) et s'arrête.
   Le workflow GitHub les lance à chaque compilation.
 - `tools/make_assets.py` régénère textures, modèles et interface ; `tools/make_data.py` les recettes, tags et
   tables de butin.
