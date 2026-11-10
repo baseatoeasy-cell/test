@@ -49,6 +49,12 @@ Comme tout villageois, il propose 2 échanges tirés au hasard par niveau :
 | Expert | tourelles arbalète (20 émeraudes), gatling, aquatique (36), mortier, flak, lance-flammes (40), modules de portée et de cadence |
 | Maître | Tesla (48), givre, soutien (44), modules de puissance et d'efficacité, **sculk (64 émeraudes + 4 éclats d'écho)** |
 
+## Pose au sol, au plafond ou sur un mur
+
+Une tourelle se colle à la face sur laquelle on la pose : au sol, au plafond (tête en bas) ou sur n'importe quel mur.
+Le socle est toujours contre le bloc support et la tête vise dans le repère du socle. Le mortier tire ses obus en
+s'éloignant du mur ; au plafond, il ne tire que s'il a de la place pour sa trajectoire.
+
 ## Le menu (clic droit)
 
 - 4 emplacements de munitions / carburant et 2 de combustible (les hoppers, Create, AE2 et Refined Storage peuvent
@@ -124,9 +130,9 @@ un. Un test automatique vérifie à chaque compilation que tout se fabrique sans
 ## Pour les développeurs
 
 - Compilation : `./gradlew build` (Java 17), ou le workflow GitHub `Build Sentinelles`.
-- Tests en jeu : `./gradlew runGameTestServer` lance un serveur Forge, joue les 15 scénarios de
+- Tests en jeu : `./gradlew runGameTestServer` lance un serveur Forge, joue les 18 scénarios de
   `SentinellesGameTests` (tirs réels, alliés épargnés, combustible, mur, eau, XP, recettes vanilla, échanges de
-  l'armurier, villageois qui prend le métier, lance-flammes sans feu de blocs, blaze ignoré) et s'arrête.
+  l'armurier, villageois qui prend le métier, lance-flammes sans feu de blocs, blaze ignoré, tourelles au mur et au plafond) et s'arrête.
   Le workflow GitHub les lance à chaque compilation.
 - `tools/make_assets.py` régénère textures, modèles et interface ; `tools/make_data.py` les recettes, tags et
   tables de butin.
