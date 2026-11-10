@@ -99,12 +99,18 @@ public final class SentinellesGameTests {
         helper.succeed();
     }
 
+    private static String lastDamage(LivingEntity entity) {
+        return entity.getLastDamageSource() == null ? "none"
+                : entity.getLastDamageSource().getMsgId() + " by " + entity.getLastDamageSource().getEntity();
+    }
+
     private static void assertUnhurt(LivingEntity entity, String what) {
         if (entity.isAlive() && entity.getHealth() < entity.getMaxHealth()) {
-            throw new GameTestAssertException(what + " was hurt but should not have been");
+            throw new GameTestAssertException(what + " was hurt but should not have been (" + entity.getHealth() + "/"
+                    + entity.getMaxHealth() + ", last damage: " + lastDamage(entity) + ")");
         }
         if (!entity.isAlive()) {
-            throw new GameTestAssertException(what + " died but should not have been shot");
+            throw new GameTestAssertException(what + " died but should not have been shot (" + lastDamage(entity) + ")");
         }
     }
 
@@ -188,7 +194,8 @@ public final class SentinellesGameTests {
             List<ExperienceOrb> orbs = helper.getLevel().getEntitiesOfClass(ExperienceOrb.class,
                     new AABB(helper.absolutePos(new BlockPos(9, 1, 8))).inflate(6));
             if (orbs.isEmpty()) {
-                throw new GameTestAssertException("no XP dropped; kill credit = " + husk.getKillCredit()
+                throw new GameTestAssertException("no XP dropped; last damage = " + lastDamage(husk)
+                        + ", kill credit = " + husk.getKillCredit()
                         + ", doMobLoot = " + helper.getLevel().getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT));
             }
             done(helper, TURRET);

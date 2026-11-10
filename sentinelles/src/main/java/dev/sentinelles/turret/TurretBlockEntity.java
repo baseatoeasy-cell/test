@@ -834,8 +834,16 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
 
     /** Test / debug helper: why this entity is or is not shot. */
     public String explain(LivingEntity entity) {
+        Vec3 from = pivot();
+        Vec3 to = aimPoint(entity);
+        Vec3 start = from.add(to.subtract(from).normalize().scale(0.8));
+        ClipContext.Block mode = type == TurretType.CROSSBOW ? ClipContext.Block.COLLIDER : ClipContext.Block.VISUAL;
+        ClipContext.Fluid fluid = type == TurretType.AQUATIC ? ClipContext.Fluid.NONE : ClipContext.Fluid.ANY;
+        net.minecraft.world.phys.BlockHitResult hit = level.clip(new ClipContext(start, to, mode, fluid, entity));
+        String los = hit.getType() == HitResult.Type.MISS ? "clear"
+                : "blocked by " + level.getBlockState(hit.getBlockPos()) + " at " + hit.getBlockPos() + " (turret " + worldPosition + ")";
         return "valid=" + isValidTarget(entity) + " inRange=" + inRange(entity) + " sees=" + canSee(entity)
-                + " solution=" + (firingSolution(entity) != null);
+                + " solution=" + (firingSolution(entity) != null) + " los=" + los;
     }
 
     // =================================================================== weapons
