@@ -11,8 +11,8 @@ import net.minecraft.core.RegistryAccess;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.Item;
@@ -20,7 +20,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeManager;
+import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.scores.PlayerTeam;
 import net.minecraft.world.scores.Scoreboard;
@@ -28,6 +30,7 @@ import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
+import java.util.List;
 import java.util.UUID;
 
 /**
@@ -72,8 +75,25 @@ public final class SentinellesGameTests {
 
     private static void assertHurt(LivingEntity entity, String what) {
         if (entity.getHealth() >= entity.getMaxHealth()) {
-            throw new GameTestAssertException(what + " was not hurt");
+            throw new GameTestAssertException(what + " was not hurt (in water: " + entity.isInWaterOrBubble()
+                    + ", under water: " + entity.isUnderWater() + ")");
         }
+    }
+
+    /** Turret state, for failure messages. */
+    private static String describe(TurretBlockEntity turret) {
+        return turret.type().id() + " status=" + turret.data().get(TurretBlockEntity.DATA_STATUS)
+                + " ammo=" + turret.data().get(TurretBlockEntity.DATA_AMMO)
+                + " fuel=" + turret.data().get(TurretBlockEntity.DATA_FUEL)
+                + " burn=" + turret.data().get(TurretBlockEntity.DATA_BURN_PERMILLE)
+                + " energy=" + turret.data().get(TurretBlockEntity.DATA_ENERGY_PERMILLE);
+    }
+
+    /** Removes the turret once a test has passed, so it cannot keep shooting into later tests. */
+    private static void done(GameTestHelper helper, BlockPos turret) {
+        helper.setBlock(turret, Blocks.AIR);
+        helper.killAllEntities();
+        helper.succeed();
     }
 
     private static void assertUnhurt(LivingEntity entity, String what) {
@@ -98,7 +118,7 @@ public final class SentinellesGameTests {
     // =================================================================== recipes
 
     /** Without Create / Mekanism / Ars / Iron's / Deeper and Darker, every turret must still be craftable. */
-    @GameTest(template = ARENA, timeoutTicks = 20)
+    @GameTest(template = ARENA, timeoutTicks = 20, batch = "vanillaRecipesWithoutMods")
     public static void vanillaRecipesWithoutMods(GameTestHelper helper) {
         RecipeManager recipes = helper.getLevel().getRecipeManager();
         RegistryAccess access = helper.getLevel().registryAccess();
@@ -132,7 +152,7 @@ public final class SentinellesGameTests {
         }
         for (String id : new String[]{"gatling_turret_vanilla", "tesla_turret_vanilla", "sculk_turret_vanilla",
                 "frost_turret_vanilla", "support_turret_vanilla", "aquatic_turret_vanilla"}) {
-            if (recipes.byKey(new ResourceLocation(Sentinelles.MOD_ID, id)).isEmpty()) {
+            if (recipes.byKey(Sentinelles.id(id)).isEmpty()) {
                 throw new GameTestAssertException(id + " is missing");
             }
         }
@@ -141,44 +161,53 @@ public final class SentinellesGameTests {
 
     // =================================================================== weapons
 
-    @GameTest(template = ARENA, timeoutTicks = 200)
+    @GameTest(template = ARENA, timeoutTicks = 200, batch = "crossbowShootsHusk")
     public static void crossbowShootsHusk(GameTestHelper helper) {
         TurretBlockEntity turret = place(helper, TurretType.CROSSBOW, TURRET);
         load(turret, new ItemStack(Items.ARROW, 64), true);
         Mob husk = dummy(helper, EntityType.HUSK, new BlockPos(12, 1, 8));
-        helper.succeedWhen(() -> assertHurt(husk, "husk"));
+        helper.succeedWhen(() -> {
+            assertHurt(husk, "husk / " + describe(turret));
+            done(helper, TURRET);
+        });
     }
 
     /** The kill is credited to a player: the husk must drop XP. */
-    @GameTest(template = ARENA, timeoutTicks = 200)
+    @GameTest(template = ARENA, timeoutTicks = 200, batch = "gatlingKillDropsXp")
     public static void gatlingKillDropsXp(GameTestHelper helper) {
         TurretBlockEntity turret = place(helper, TurretType.GATLING, TURRET);
         load(turret, new ItemStack(ModItems.BULLETS.get(), 64), true);
         Mob husk = dummy(helper, EntityType.HUSK, new BlockPos(9, 1, 8));
         helper.succeedWhen(() -> {
             if (husk.isAlive()) {
-                throw new GameTestAssertException("husk still alive");
+                throw new GameTestAssertException("husk still alive, health " + husk.getHealth() + " / " + describe(turret));
             }
-            helper.assertEntityPresent(EntityType.EXPERIENCE_ORB);
+            List<ExperienceOrb> orbs = helper.getLevel().getEntitiesOfClass(ExperienceOrb.class,
+                    new AABB(helper.absolutePos(new BlockPos(9, 1, 8))).inflate(6));
+            if (orbs.isEmpty()) {
+                throw new GameTestAssertException("no XP dropped; kill credit = " + husk.getKillCredit()
+                        + ", doMobLoot = " + helper.getLevel().getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT));
+            }
+            done(helper, TURRET);
         });
     }
 
-    @GameTest(template = ARENA, timeoutTicks = 100)
+    @GameTest(template = ARENA, timeoutTicks = 100, batch = "gatlingNeedsFuel")
     public static void gatlingNeedsFuel(GameTestHelper helper) {
         TurretBlockEntity turret = place(helper, TurretType.GATLING, TURRET);
         load(turret, new ItemStack(ModItems.BULLETS.get(), 64), false);
         Mob husk = dummy(helper, EntityType.HUSK, new BlockPos(8, 1, 8));
         helper.runAfterDelay(80, () -> {
-            assertUnhurt(husk, "husk");
+            assertUnhurt(husk, "husk / " + describe(turret));
             int status = turret.data().get(TurretBlockEntity.DATA_STATUS);
             if (status != TurretBlockEntity.STATUS_NO_FUEL) {
-                throw new GameTestAssertException("status should be 'no fuel' but is " + status);
+                throw new GameTestAssertException("status should be 'no fuel' / " + describe(turret));
             }
-            helper.succeed();
+            done(helper, TURRET);
         });
     }
 
-    @GameTest(template = ARENA, timeoutTicks = 100)
+    @GameTest(template = ARENA, timeoutTicks = 100, batch = "teamAllyIsSpared")
     public static void teamAllyIsSpared(GameTestHelper helper) {
         TurretBlockEntity turret = place(helper, TurretType.GATLING, TURRET);
         load(turret, new ItemStack(ModItems.BULLETS.get(), 64), true);
@@ -191,14 +220,16 @@ public final class SentinellesGameTests {
         }
         scoreboard.addPlayerToTeam("SentinellesTester", team);
         scoreboard.addPlayerToTeam(husk.getScoreboardName(), team);
+        Mob enemy = dummy(helper, EntityType.HUSK, new BlockPos(8, 1, 12));
         helper.runAfterDelay(80, () -> {
-            assertUnhurt(husk, "allied husk");
-            helper.succeed();
+            assertUnhurt(husk, "allied husk / " + describe(turret));
+            assertHurt(enemy, "enemy husk next to it / " + describe(turret));
+            done(helper, TURRET);
         });
     }
 
     /** "Sure shot": a wall between the crossbow and its target, no arrow may be wasted. */
-    @GameTest(template = ARENA, timeoutTicks = 100)
+    @GameTest(template = ARENA, timeoutTicks = 100, batch = "wallStopsCrossbow")
     public static void wallStopsCrossbow(GameTestHelper helper) {
         TurretBlockEntity turret = place(helper, TurretType.CROSSBOW, TURRET);
         load(turret, new ItemStack(Items.ARROW, 16), true);
@@ -209,15 +240,15 @@ public final class SentinellesGameTests {
         }
         Mob husk = dummy(helper, EntityType.HUSK, new BlockPos(10, 1, 8));
         helper.runAfterDelay(80, () -> {
-            assertUnhurt(husk, "husk behind the wall");
+            assertUnhurt(husk, "husk behind the wall / " + describe(turret));
             if (turret.inventory().countAmmo() != 16) {
                 throw new GameTestAssertException("arrows were wasted: " + turret.inventory().countAmmo() + " left");
             }
-            helper.succeed();
+            done(helper, TURRET);
         });
     }
 
-    @GameTest(template = ARENA, timeoutTicks = 300)
+    @GameTest(template = ARENA, timeoutTicks = 300, batch = "mortarHitsHighTarget")
     public static void mortarHitsHighTarget(GameTestHelper helper) {
         TurretBlockEntity turret = place(helper, TurretType.MORTAR, TURRET);
         load(turret, new ItemStack(ModItems.MORTAR_SHELL.get(), 16), true);
@@ -225,54 +256,66 @@ public final class SentinellesGameTests {
             helper.setBlock(new BlockPos(11, y, 8), Blocks.STONE);
         }
         Mob husk = dummy(helper, EntityType.HUSK, new BlockPos(11, 10, 8));
-        helper.succeedWhen(() -> assertHurt(husk, "husk on the pillar"));
+        helper.succeedWhen(() -> {
+            assertHurt(husk, "husk on the pillar / " + describe(turret));
+            done(helper, TURRET);
+        });
     }
 
-    @GameTest(template = ARENA, timeoutTicks = 200)
+    @GameTest(template = ARENA, timeoutTicks = 200, batch = "teslaChains")
     public static void teslaChains(GameTestHelper helper) {
-        TurretBlockEntity turret = place(helper, TurretType.TESLA, new BlockPos(4, 1, 8));
+        BlockPos pos = new BlockPos(4, 1, 8);
+        TurretBlockEntity turret = place(helper, TurretType.TESLA, pos);
         power(turret);
         Mob first = dummy(helper, EntityType.HUSK, new BlockPos(11, 1, 8));
         Mob second = dummy(helper, EntityType.HUSK, new BlockPos(11, 1, 11));
         helper.succeedWhen(() -> {
-            assertHurt(first, "first husk");
-            assertHurt(second, "second husk (chain)");
+            assertHurt(first, "first husk / " + describe(turret));
+            assertHurt(second, "second husk (chain) / " + describe(turret));
+            done(helper, pos);
         });
     }
 
-    @GameTest(template = ARENA, timeoutTicks = 200)
+    @GameTest(template = ARENA, timeoutTicks = 200, batch = "supportHealsVillager")
     public static void supportHealsVillager(GameTestHelper helper) {
-        TurretBlockEntity turret = place(helper, TurretType.SUPPORT, new BlockPos(8, 1, 8));
+        BlockPos pos = new BlockPos(8, 1, 8);
+        TurretBlockEntity turret = place(helper, TurretType.SUPPORT, pos);
         power(turret);
         turret.handleButton(1); // heal passive creatures too
         Mob villager = dummy(helper, EntityType.VILLAGER, new BlockPos(10, 1, 8));
         villager.setHealth(8.0F);
         helper.succeedWhen(() -> {
             if (villager.getHealth() <= 8.0F) {
-                throw new GameTestAssertException("villager not healed");
+                throw new GameTestAssertException("villager not healed / " + describe(turret));
             }
+            done(helper, pos);
         });
     }
 
-    @GameTest(template = ARENA, timeoutTicks = 200)
+    @GameTest(template = ARENA, timeoutTicks = 200, batch = "aquaticHitsUnderwater")
     public static void aquaticHitsUnderwater(GameTestHelper helper) {
         pool(helper);
-        TurretBlockEntity turret = place(helper, TurretType.AQUATIC, new BlockPos(8, 1, 2));
+        BlockPos pos = new BlockPos(8, 1, 2);
+        TurretBlockEntity turret = place(helper, TurretType.AQUATIC, pos);
         load(turret, new ItemStack(ModItems.HARPOON.get(), 16), false);
         Mob drowned = dummy(helper, EntityType.DROWNED, new BlockPos(9, 1, 9));
-        helper.succeedWhen(() -> assertHurt(drowned, "drowned"));
+        helper.succeedWhen(() -> {
+            assertHurt(drowned, "drowned / " + describe(turret));
+            done(helper, pos);
+        });
     }
 
     /** Only the aquatic turret sees through water. */
-    @GameTest(template = ARENA, timeoutTicks = 100)
+    @GameTest(template = ARENA, timeoutTicks = 100, batch = "gatlingBlindUnderwater")
     public static void gatlingBlindUnderwater(GameTestHelper helper) {
         pool(helper);
-        TurretBlockEntity turret = place(helper, TurretType.GATLING, new BlockPos(8, 1, 2));
+        BlockPos pos = new BlockPos(8, 1, 2);
+        TurretBlockEntity turret = place(helper, TurretType.GATLING, pos);
         load(turret, new ItemStack(ModItems.BULLETS.get(), 64), true);
         Mob drowned = dummy(helper, EntityType.DROWNED, new BlockPos(9, 1, 9));
         helper.runAfterDelay(80, () -> {
-            assertUnhurt(drowned, "underwater drowned");
-            helper.succeed();
+            assertUnhurt(drowned, "underwater drowned / " + describe(turret));
+            done(helper, pos);
         });
     }
 }
