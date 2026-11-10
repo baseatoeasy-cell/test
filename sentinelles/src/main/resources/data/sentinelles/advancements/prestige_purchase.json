@@ -1,0 +1,46 @@
+{
+  "parent": "sentinelles:arms_dealer",
+  "display": {
+    "icon": {
+      "item": "sentinelles:tesla_turret"
+    },
+    "title": {
+      "translate": "advancements.sentinelles.prestige_purchase.title"
+    },
+    "description": {
+      "translate": "advancements.sentinelles.prestige_purchase.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "trade": {
+      "trigger": "minecraft:villager_trade",
+      "conditions": {
+        "villager": {
+          "nbt": "{VillagerData:{profession:\"sentinelles:sentinel_armorer\"}}"
+        },
+        "item": {
+          "items": [
+            "sentinelles:crossbow_turret",
+            "sentinelles:gatling_turret",
+            "sentinelles:mortar_turret",
+            "sentinelles:flak_turret",
+            "sentinelles:aquatic_turret",
+            "sentinelles:tesla_turret",
+            "sentinelles:frost_turret",
+            "sentinelles:support_turret",
+            "sentinelles:sculk_turret"
+          ]
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "trade"
+    ]
+  ]
+}

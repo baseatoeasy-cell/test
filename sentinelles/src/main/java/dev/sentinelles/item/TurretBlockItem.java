@@ -37,6 +37,10 @@ public class TurretBlockItem extends BlockItem {
         if (type.needsFuel()) {
             tooltip.add(Component.translatable("tooltip.sentinelles.needs_fuel").withStyle(ChatFormatting.GOLD));
         }
+        if (type.needsPower() && !type.usesEnergy()) {
+            tooltip.add(Component.translatable("tooltip.sentinelles.needs_power", SConfig.energyPerShot(type))
+                    .withStyle(ChatFormatting.GOLD));
+        }
         if (!Screen.hasShiftDown()) {
             tooltip.add(Component.translatable("tooltip.sentinelles.hold_shift").withStyle(ChatFormatting.DARK_GRAY));
             return;
@@ -48,7 +52,7 @@ public class TurretBlockItem extends BlockItem {
                 .withStyle(ChatFormatting.YELLOW));
         String costKey = "tooltip.sentinelles.cost." + type.resource().name().toLowerCase(Locale.ROOT);
         tooltip.add(Component.translatable(costKey, SConfig.cost(type)).withStyle(ChatFormatting.AQUA));
-        if (type.usesEnergy()) {
+        if (type.needsPower()) {
             tooltip.add(Component.translatable("tooltip.sentinelles.stat.capacity", type.energyCapacity())
                     .withStyle(ChatFormatting.AQUA));
         }

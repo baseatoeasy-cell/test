@@ -101,6 +101,11 @@ def recipes():
     shapeless("damage_module", [blank, "minecraft:blaze_powder", "minecraft:diamond"], f"{MOD}:damage_module")
     shapeless("efficiency_module", [blank, "minecraft:emerald", "minecraft:lapis_lazuli"], f"{MOD}:efficiency_module")
 
+    # ---------------- job site of the Sentinel Armorer
+    shaped("engineer_workbench", ["IRI", "CTC", "P P"],
+           {"I": "minecraft:iron_ingot", "R": "minecraft:redstone", "C": "minecraft:copper_ingot",
+            "T": "minecraft:crafting_table", "P": "#minecraft:planks"}, f"{MOD}:engineer_workbench")
+
     # ---------------- early game
     shaped("crossbow_turret", ["PCP", "IFI", "SDS"],
            {"P": "#minecraft:planks", "C": "minecraft:crossbow", "I": "minecraft:iron_ingot", "F": frame,
@@ -178,8 +183,7 @@ def recipes():
 
 
 def loot_tables():
-    for t in TYPES:
-        name = f"{t}_turret"
+    for name in [f"{t}_turret" for t in TYPES] + ["engineer_workbench"]:
         write({
             "type": "minecraft:block",
             "pools": [{
@@ -195,7 +199,7 @@ def optional(*ids):
 
 
 def tags():
-    turrets = [f"{MOD}:{t}_turret" for t in TYPES]
+    turrets = [f"{MOD}:{t}_turret" for t in TYPES] + [f"{MOD}:engineer_workbench"]
     write({"replace": False, "values": turrets}, "minecraft", "tags", "blocks", "mineable", "pickaxe.json")
 
     write({"replace": False, "values": ["minecraft:lapis_lazuli", "minecraft:amethyst_shard"]
@@ -310,6 +314,14 @@ def advancements():
     advancement("sculk_turret", "tesla_turret", t("sculk"), {"has": has(t("sculk"))}, frame="challenge")
     advancement("total_silence", "sculk_turret", "minecraft:echo_shard",
                 turret_kills(blow={"tags": [{"id": f"{MOD}:is_sonic", "expected": True}]}), frame="goal")
+    # the Sentinel Armorer
+    armorer = "{VillagerData:{profession:\"sentinelles:sentinel_armorer\"}}"
+    advancement("engineer_workbench", "root", f"{MOD}:engineer_workbench", {"has": has(f"{MOD}:engineer_workbench")})
+    advancement("arms_dealer", "engineer_workbench", "minecraft:emerald",
+                {"trade": {"trigger": "minecraft:villager_trade", "conditions": {"villager": {"nbt": armorer}}}})
+    advancement("prestige_purchase", "arms_dealer", t("tesla"),
+                {"trade": {"trigger": "minecraft:villager_trade", "conditions": {
+                    "villager": {"nbt": armorer}, "item": {"items": [t(ty) for ty in TYPES]}}}}, frame="goal")
     arsenal = {ty: has(t(ty)) for ty in TYPES}
     advancement("arsenal", "root", t("gatling"), arsenal, frame="challenge", requirements=[[k] for k in arsenal])
 

@@ -20,7 +20,7 @@ public enum TurretType {
     /** Create tier: anti-air only (phantoms, ghasts, elytra / aircraft pilots), area burst at the target. */
     FLAK("flak", Resource.BULLETS, 8.0, 36, 16, 2, 0, true, true, 2),
     /** Harpoon gun: only shoots what is in the water, works underwater (other turrets cannot see through water). */
-    AQUATIC("aquatic", Resource.HARPOONS, 7.0, 20, 20, 1, 0, false, true, 0),
+    AQUATIC("aquatic", Resource.HARPOONS, 7.0, 20, 20, 1, 20_000, false, true, 0),
     /** Mekanism tier: chain lightning (FE energy). */
     TESLA("tesla", Resource.ENERGY, 7.0, 14, 30, 1500, 100_000, false, true, 0),
     /** Magic tier: ice bolt that slows and freezes everything around the target (arcane fuel). */
@@ -110,8 +110,19 @@ public enum TurretType {
         return needsLineOfSight;
     }
 
+    /** Energy is the turret's only resource (tesla, support, sculk). */
     public boolean usesEnergy() {
         return resource == Resource.ENERGY;
+    }
+
+    /** Has an FE buffer: energy turrets, and item turrets that also need power (aquatic). */
+    public boolean needsPower() {
+        return energyCapacity > 0;
+    }
+
+    /** FE per shot of an item turret that also needs power (the energy turrets use their "cost"). */
+    public int defaultEnergyPerShot() {
+        return this == AQUATIC ? 250 : 0;
     }
 
     public boolean usesItems() {

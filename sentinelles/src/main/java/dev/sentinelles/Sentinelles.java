@@ -7,6 +7,7 @@ import dev.sentinelles.registry.ModCreativeTabs;
 import dev.sentinelles.registry.ModEntities;
 import dev.sentinelles.registry.ModItems;
 import dev.sentinelles.registry.ModMenus;
+import dev.sentinelles.registry.ModVillagers;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.ModLoadingContext;
@@ -39,6 +40,8 @@ public final class Sentinelles {
         ModItems.ITEMS.register(modBus);
         ModEntities.ENTITIES.register(modBus);
         ModMenus.MENUS.register(modBus);
+        ModVillagers.POI_TYPES.register(modBus);
+        ModVillagers.PROFESSIONS.register(modBus);
         ModCreativeTabs.TABS.register(modBus);
     }
 

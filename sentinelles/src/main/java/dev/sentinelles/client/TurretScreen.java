@@ -153,6 +153,14 @@ public class TurretScreen extends AbstractContainerScreen<TurretMenu> {
             }
         } else {
             graphics.fill(x + 7, y + 61, x + 81, y + 81, PANEL);
+            if (type.needsPower() && !type.usesEnergy()) {
+                // ammo + power (aquatic): the energy gauge takes the fuel row
+                int permille = menu.data(TurretBlockEntity.DATA_ENERGY_PERMILLE);
+                graphics.fill(x + 8, y + 63, x + 80, y + 79, BAR_BACK);
+                int width = (int) (70 * permille / 1000.0);
+                graphics.fill(x + 9, y + 64, x + 9 + width, y + 78, 0xFFD83A3A);
+                graphics.fill(x + 9, y + 64, x + 9 + width, y + 66, 0xFFFF7A6A);
+            }
         }
         if (type.usesHeat()) {
             int heat = menu.data(TurretBlockEntity.DATA_HEAT);
@@ -168,10 +176,11 @@ public class TurretScreen extends AbstractContainerScreen<TurretMenu> {
         graphics.drawString(font, title, 8, 6, 0x404040, false);
         TurretType type = menu.type();
 
-        if (type.usesEnergy()) {
+        if (type.needsPower()) {
             int k = menu.data(TurretBlockEntity.DATA_ENERGY_K);
             Component text = Component.literal(k + "k / " + (type.energyCapacity() / 1000) + "k FE");
-            graphics.drawString(font, text, 44 - font.width(text) / 2, 23, 0xFFFFFF, true);
+            int textY = type.usesEnergy() ? 23 : 67;
+            graphics.drawString(font, text, 44 - font.width(text) / 2, textY, 0xFFFFFF, true);
         }
         int status = menu.data(TurretBlockEntity.DATA_STATUS);
         graphics.drawString(font, Component.translatable("gui.sentinelles.status." + status), 8, 96, statusColor(status), false);
@@ -229,7 +238,8 @@ public class TurretScreen extends AbstractContainerScreen<TurretMenu> {
         int rx = mouseX - leftPos;
         int ry = mouseY - topPos;
         TurretType type = menu.type();
-        if (type.usesEnergy() && rx >= 8 && rx < 80 && ry >= 19 && ry < 35) {
+        if (type.needsPower() && rx >= 8 && rx < 80
+                && (type.usesEnergy() ? ry >= 19 && ry < 35 : ry >= 63 && ry < 79)) {
             graphics.renderTooltip(font, Component.translatable("gui.sentinelles.tip.energy"), mouseX, mouseY);
         } else if (type.needsFuel() && rx >= 48 && rx < 62 && ry >= 63 && ry < 79) {
             graphics.renderTooltip(font, Component.translatable("gui.sentinelles.tip.burn",

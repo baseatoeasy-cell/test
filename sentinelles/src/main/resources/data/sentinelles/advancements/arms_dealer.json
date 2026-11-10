@@ -1,0 +1,33 @@
+{
+  "parent": "sentinelles:engineer_workbench",
+  "display": {
+    "icon": {
+      "item": "minecraft:emerald"
+    },
+    "title": {
+      "translate": "advancements.sentinelles.arms_dealer.title"
+    },
+    "description": {
+      "translate": "advancements.sentinelles.arms_dealer.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "trade": {
+      "trigger": "minecraft:villager_trade",
+      "conditions": {
+        "villager": {
+          "nbt": "{VillagerData:{profession:\"sentinelles:sentinel_armorer\"}}"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "trade"
+    ]
+  ]
+}

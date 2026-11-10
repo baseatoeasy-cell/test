@@ -266,7 +266,12 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
     }
 
     private int energyCost() {
-        return (int) Math.ceil(SConfig.cost(type) * Math.pow(0.75, efficiencyModules));
+        return (int) Math.ceil(SConfig.energyPerShot(type) * Math.pow(0.75, efficiencyModules));
+    }
+
+    /** Powered item turrets (aquatic): enough FE for one more shot? */
+    private boolean hasPower() {
+        return !type.needsPower() || type.usesEnergy() || energy.has(energyCost());
     }
 
     // =================================================================== access / allies
@@ -609,6 +614,10 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
             status = type.usesEnergy() ? STATUS_NO_ENERGY : STATUS_NO_AMMO;
             return;
         }
+        if (!hasPower()) {
+            status = STATUS_NO_ENERGY;
+            return;
+        }
         // mechanical turrets burn fuel every tick they spend in combat
         if (!burnFuel()) {
             status = STATUS_NO_FUEL;
@@ -651,7 +660,7 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
         if (overheated) {
             return STATUS_OVERHEATED;
         }
-        if (type.usesEnergy() && !energy.has(energyCost())) {
+        if (type.needsPower() && !energy.has(energyCost())) {
             return STATUS_NO_ENERGY;
         }
         if (type.usesItems() && type.resource() != TurretType.Resource.ARCANE && inventory.countAmmo() == 0) {
@@ -749,6 +758,9 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
     }
 
     private void consume() {
+        if (type.needsPower() && !type.usesEnergy()) {
+            energy.use(energyCost());
+        }
         switch (type.resource()) {
             case ENERGY -> energy.use(energyCost());
             case ARCANE -> {
@@ -1349,7 +1361,7 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
         if (capability == ForgeCapabilities.ITEM_HANDLER && type.usesItems()) {
             return itemCap.cast();
         }
-        if (capability == ForgeCapabilities.ENERGY && type.usesEnergy()) {
+        if (capability == ForgeCapabilities.ENERGY && type.needsPower()) {
             return energyCap.cast();
         }
         return super.getCapability(capability, side);

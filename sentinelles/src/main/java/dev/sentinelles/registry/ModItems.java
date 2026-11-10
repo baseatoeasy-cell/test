@@ -29,6 +29,9 @@ public final class ModItems {
         }
     }
 
+    public static final RegistryObject<Item> ENGINEER_WORKBENCH = ITEMS.register("engineer_workbench",
+            () -> new net.minecraft.world.item.BlockItem(ModBlocks.ENGINEER_WORKBENCH.get(), new Item.Properties()));
+
     /** Crafting component shared by every turret. */
     public static final RegistryObject<Item> TURRET_FRAME = ITEMS.register("turret_frame",
             () -> new TooltipItem(new Item.Properties(), "item.sentinelles.turret_frame.desc"));

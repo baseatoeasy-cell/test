@@ -37,7 +37,8 @@ public final class SConfig {
 
     public record TypeValues(ForgeConfigSpec.BooleanValue enabled, ForgeConfigSpec.DoubleValue damage,
                              ForgeConfigSpec.IntValue range, ForgeConfigSpec.IntValue cooldown,
-                             ForgeConfigSpec.IntValue cost, ForgeConfigSpec.IntValue fuelPerTick) {
+                             ForgeConfigSpec.IntValue cost, ForgeConfigSpec.IntValue fuelPerTick,
+                             ForgeConfigSpec.IntValue energyPerShot) {
     }
 
     static {
@@ -97,7 +98,11 @@ public final class SConfig {
                     ? b.comment("Burn time used per tick while in combat (coal = 1600, plank = 300).")
                     .defineInRange("fuelPerTick", type.defaultFuelPerTick(), 0, 1000)
                     : null;
-            TYPES.put(type, new TypeValues(enabled, damage, range, cooldown, cost, fuel));
+            ForgeConfigSpec.IntValue power = type.needsPower() && !type.usesEnergy()
+                    ? b.comment("FE used per shot, on top of the ammunition.")
+                    .defineInRange("energyPerShot", type.defaultEnergyPerShot(), 0, type.energyCapacity())
+                    : null;
+            TYPES.put(type, new TypeValues(enabled, damage, range, cooldown, cost, fuel, power));
             b.pop();
         }
         b.pop();
@@ -178,6 +183,17 @@ public final class SConfig {
 
     public static boolean killsDropXp() {
         return get(KILLS_DROP_XP::get, true);
+    }
+
+    /** FE per shot: the cost of energy turrets, the energyPerShot of powered item turrets, else 0. */
+    public static int energyPerShot(TurretType type) {
+        if (type.usesEnergy()) {
+            return cost(type);
+        }
+        if (!type.needsPower()) {
+            return 0;
+        }
+        return get(() -> TYPES.get(type).energyPerShot().get(), type.defaultEnergyPerShot());
     }
 
     /** Burn time used per tick of combat, 0 when the turret needs no fuel. */

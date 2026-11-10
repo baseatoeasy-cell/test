@@ -308,6 +308,7 @@ public final class SentinellesGameTests {
         BlockPos pos = new BlockPos(8, 2, 2);
         TurretBlockEntity turret = place(helper, TurretType.AQUATIC, pos);
         load(turret, new ItemStack(ModItems.HARPOON.get(), 16), false);
+        power(turret);
         Mob drowned = dummy(helper, EntityType.DROWNED, new BlockPos(9, 2, 9));
         helper.succeedWhen(() -> {
             assertHurt(drowned, "drowned / " + describe(turret) + " / " + turret.explain(drowned));
@@ -326,6 +327,60 @@ public final class SentinellesGameTests {
         helper.runAfterDelay(80, () -> {
             assertUnhurt(drowned, "underwater drowned / " + describe(turret));
             done(helper, pos);
+        });
+    }
+
+    // =================================================================== villager profession
+
+    /** The workbench is a job site, and the turrets are only sold at Expert and Master levels. */
+    @GameTest(template = ARENA, timeoutTicks = 20, batch = "armorerTrades")
+    public static void armorerTrades(GameTestHelper helper) {
+        var poi = net.minecraft.world.entity.ai.village.poi.PoiTypes.forState(
+                dev.sentinelles.registry.ModBlocks.ENGINEER_WORKBENCH.get().defaultBlockState());
+        if (poi.isEmpty() || poi.get().get() != dev.sentinelles.registry.ModVillagers.WORKBENCH_POI.get()) {
+            throw new GameTestAssertException("the engineer workbench is not a job site");
+        }
+        var levels = net.minecraft.world.entity.npc.VillagerTrades.TRADES
+                .get(dev.sentinelles.registry.ModVillagers.SENTINEL_ARMORER.get());
+        if (levels == null) {
+            throw new GameTestAssertException("no trades for the sentinel armorer");
+        }
+        Mob villager = dummy(helper, EntityType.VILLAGER, new BlockPos(8, 2, 8));
+        java.util.Set<Item> turrets = new java.util.HashSet<>();
+        ModItems.TURRETS.values().forEach(r -> turrets.add(r.get()));
+        for (int level = 1; level <= 5; level++) {
+            var listings = levels.get(level);
+            if (listings == null || listings.length == 0) {
+                throw new GameTestAssertException("no trades at level " + level);
+            }
+            boolean sellsTurret = false;
+            for (var listing : listings) {
+                var offer = listing.getOffer(villager, helper.getLevel().random);
+                if (offer != null && turrets.contains(offer.getResult().getItem())) {
+                    sellsTurret = true;
+                    if (offer.getBaseCostA().getCount() < 20) {
+                        throw new GameTestAssertException("turret too cheap: " + offer.getResult());
+                    }
+                }
+            }
+            if (sellsTurret != (level >= 4)) {
+                throw new GameTestAssertException("level " + level + (sellsTurret ? " sells" : " does not sell") + " turrets");
+            }
+        }
+        done(helper, new BlockPos(8, 2, 2));
+    }
+
+    /** An unemployed villager next to a workbench becomes a Sentinel Armorer. */
+    @GameTest(template = ARENA, timeoutTicks = 1200, batch = "villagerTakesTheJob")
+    public static void villagerTakesTheJob(GameTestHelper helper) {
+        BlockPos bench = new BlockPos(8, 2, 8);
+        helper.setBlock(bench, dev.sentinelles.registry.ModBlocks.ENGINEER_WORKBENCH.get());
+        net.minecraft.world.entity.npc.Villager villager = helper.spawn(EntityType.VILLAGER, new BlockPos(10, 2, 8));
+        helper.succeedWhen(() -> {
+            if (villager.getVillagerData().getProfession() != dev.sentinelles.registry.ModVillagers.SENTINEL_ARMORER.get()) {
+                throw new GameTestAssertException("profession is " + villager.getVillagerData().getProfession());
+            }
+            done(helper, bench);
         });
     }
 }

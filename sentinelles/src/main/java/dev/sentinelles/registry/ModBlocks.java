@@ -1,6 +1,7 @@
 package dev.sentinelles.registry;
 
 import dev.sentinelles.Sentinelles;
+import dev.sentinelles.block.EngineerWorkbenchBlock;
 import dev.sentinelles.turret.TurretBlock;
 import dev.sentinelles.turret.TurretBlockEntity;
 import dev.sentinelles.turret.TurretType;
@@ -29,6 +30,11 @@ public final class ModBlocks {
             TURRETS.put(type, BLOCKS.register(type.blockId(), () -> new TurretBlock(type, properties(type))));
         }
     }
+
+    /** Job site of the Sentinel Armorer villager. */
+    public static final RegistryObject<EngineerWorkbenchBlock> ENGINEER_WORKBENCH = BLOCKS.register("engineer_workbench",
+            () -> new EngineerWorkbenchBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).sound(SoundType.METAL)
+                    .strength(3.0F, 6.0F).requiresCorrectToolForDrops().noOcclusion()));
 
     /** One block entity type shared by all turrets: the block tells the entity which turret it is. */
     @SuppressWarnings("DataFlowIssue")

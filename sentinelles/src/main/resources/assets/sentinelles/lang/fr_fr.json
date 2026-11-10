@@ -163,7 +163,7 @@
   "item.sentinelles.harpoon": "Harpon",
   "item.sentinelles.harpoon.desc": "Pour la tourelle aquatique.",
   "tooltip.sentinelles.aquatic.role": "Fusil-harpon : ne vise que ce qui est dans l'eau.",
-  "tooltip.sentinelles.aquatic.details": "Tire sous l'eau et attire sa cible. Les autres tourelles ne voient pas à travers l'eau. Se pose sous l'eau.",
+  "tooltip.sentinelles.aquatic.details": "Tire sous l'eau et attire sa cible. Harpons + énergie FE. Les autres tourelles ne voient pas à travers l'eau. Se pose sous l'eau.",
   "tooltip.sentinelles.resource.harpoons": "Munitions : harpons",
   "tooltip.sentinelles.cost.harpoons": "Coût : %s harpon(s) par tir",
   "gui.sentinelles.info.ammo.harpoons": "Harpons : %s",
@@ -173,5 +173,16 @@
   "advancements.sentinelles.aquatic_turret.title": "Garde-côtes",
   "advancements.sentinelles.aquatic_turret.description": "Fabriquer une tourelle aquatique",
   "advancements.sentinelles.deep_hunt.title": "Chasse sous-marine",
-  "advancements.sentinelles.deep_hunt.description": "Une tourelle harponne un noyé"
+  "advancements.sentinelles.deep_hunt.description": "Une tourelle harponne un noyé",
+  "block.sentinelles.engineer_workbench": "Établi d'ingénieur",
+  "entity.minecraft.villager.sentinelles.sentinel_armorer": "Armurier de sentinelles",
+  "entity.minecraft.villager.sentinel_armorer": "Armurier de sentinelles",
+  "entity.minecraft.zombie_villager.sentinelles.sentinel_armorer": "Armurier de sentinelles zombie",
+  "tooltip.sentinelles.needs_power": "Demande aussi de l'énergie FE : %s FE par tir",
+  "advancements.sentinelles.engineer_workbench.title": "Atelier de campagne",
+  "advancements.sentinelles.engineer_workbench.description": "Fabriquer un établi d'ingénieur, le bloc de métier de l'armurier de sentinelles",
+  "advancements.sentinelles.arms_dealer.title": "Marchand d'armes",
+  "advancements.sentinelles.arms_dealer.description": "Commercer avec un armurier de sentinelles",
+  "advancements.sentinelles.prestige_purchase.title": "Achat de prestige",
+  "advancements.sentinelles.prestige_purchase.description": "Acheter une tourelle à un armurier de sentinelles"
 }

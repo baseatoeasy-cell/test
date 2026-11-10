@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "sentinelles:block/engineer_workbench",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "sentinelles:block/engineer_workbench",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "sentinelles:block/engineer_workbench",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "sentinelles:block/engineer_workbench",
+      "y": 270
+    }
+  }
+}

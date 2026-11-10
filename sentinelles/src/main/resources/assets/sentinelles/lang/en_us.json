@@ -163,7 +163,7 @@
   "item.sentinelles.harpoon": "Harpoon",
   "item.sentinelles.harpoon.desc": "For the aquatic turret.",
   "tooltip.sentinelles.aquatic.role": "Harpoon gun: only shoots what is in the water.",
-  "tooltip.sentinelles.aquatic.details": "Fires underwater and drags its target. Other turrets cannot see through water. Can be placed underwater.",
+  "tooltip.sentinelles.aquatic.details": "Fires underwater and drags its target. Harpoons + FE energy. Other turrets cannot see through water. Can be placed underwater.",
   "tooltip.sentinelles.resource.harpoons": "Ammo: harpoons",
   "tooltip.sentinelles.cost.harpoons": "Cost: %s harpoon(s) per shot",
   "gui.sentinelles.info.ammo.harpoons": "Harpoons: %s",
@@ -173,5 +173,16 @@
   "advancements.sentinelles.aquatic_turret.title": "Coast Guard",
   "advancements.sentinelles.aquatic_turret.description": "Craft an aquatic turret",
   "advancements.sentinelles.deep_hunt.title": "Deep Hunt",
-  "advancements.sentinelles.deep_hunt.description": "A turret harpoons a drowned"
+  "advancements.sentinelles.deep_hunt.description": "A turret harpoons a drowned",
+  "block.sentinelles.engineer_workbench": "Engineer's Workbench",
+  "entity.minecraft.villager.sentinelles.sentinel_armorer": "Sentinel Armorer",
+  "entity.minecraft.villager.sentinel_armorer": "Sentinel Armorer",
+  "entity.minecraft.zombie_villager.sentinelles.sentinel_armorer": "Zombie Sentinel Armorer",
+  "tooltip.sentinelles.needs_power": "Also needs FE energy: %s FE per shot",
+  "advancements.sentinelles.engineer_workbench.title": "Field Workshop",
+  "advancements.sentinelles.engineer_workbench.description": "Craft an engineer's workbench, the job site of the Sentinel Armorer",
+  "advancements.sentinelles.arms_dealer.title": "Arms Dealer",
+  "advancements.sentinelles.arms_dealer.description": "Trade with a Sentinel Armorer",
+  "advancements.sentinelles.prestige_purchase.title": "Prestige Purchase",
+  "advancements.sentinelles.prestige_purchase.description": "Buy a turret from a Sentinel Armorer"
 }

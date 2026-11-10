@@ -231,6 +231,20 @@ def tex_ocean_plate():
     return img
 
 
+def tex_workbench_top():
+    img = plate("6f7883", 19, rivet="c9d1db")
+    # a blueprint sheet on the bench
+    img[3:12, 2:10, :3] = hexa("2d5f9e")[:3]
+    img[3:12, 2, :3] = hexa("1d4373")[:3]
+    for y in (5, 7, 9):
+        img[y, 3:9, :3] = hexa("cfe3ff")[:3]
+    img[4:11, 6, :3] = hexa("cfe3ff")[:3]
+    # a wrench
+    img[11:14, 12, :3] = hexa("b9c0c8")[:3]
+    img[10, 11:14, :3] = hexa("b9c0c8")[:3]
+    return img
+
+
 def tex_base_side(main, accent, seed):
     img = plate(main, seed)
     img[0:2, :, :3] = hexa(accent)[:3]
@@ -264,6 +278,7 @@ BLOCK_TEXTURES = {
     "support_crystal": tex_support_crystal,
     "support_cross": tex_support_cross,
     "ocean_plate": tex_ocean_plate,
+    "workbench_top": tex_workbench_top,
     "sculk_shell": tex_sculk_shell,
     "sculk_core": tex_sculk_core,
 }
@@ -496,6 +511,79 @@ def make_models():
     for item in ITEMS:
         write_json({"parent": "minecraft:item/generated", "textures": {"layer0": f"{MOD}:item/{item}"}},
                    "models", "item", item + ".json")
+
+
+# =========================================================================== engineer workbench
+
+def make_workbench():
+    tex = {"top": f"{MOD}:block/workbench_top", "metal": f"{MOD}:block/gun_metal", "brass": f"{MOD}:block/brass_plate",
+           "wood": "minecraft:block/spruce_planks", "steel": f"{MOD}:block/steel_plate",
+           "particle": f"{MOD}:block/steel_plate"}
+    elements = [
+        element([0, 11, 0], [16, 14, 16], "steel", {"up": "top"}, seed=1),
+        element([1, 0, 1], [3, 11, 3], "metal", seed=2),
+        element([13, 0, 1], [15, 11, 3], "metal", seed=3),
+        element([1, 0, 13], [3, 11, 15], "metal", seed=4),
+        element([13, 0, 13], [15, 11, 15], "metal", seed=5),
+        element([2, 3, 2], [14, 4, 14], "wood", seed=6),
+        element([4, 7, 0.5], [12, 10, 1.5], "wood", seed=7),
+        # vise
+        element([11, 14, 2], [15, 16, 6], "brass", seed=8),
+        element([12, 16, 3], [14, 17.5, 5], "metal", seed=9),
+        # a turret barrel being assembled
+        element([3, 14, 9], [8, 17, 14], "metal", seed=10),
+        element([4.5, 14.75, 4], [6.5, 16.25, 9], "metal", seed=11),
+    ]
+    write_json({"textures": tex, "elements": elements}, "models", "block", "engineer_workbench.json")
+    write_json({"parent": f"{MOD}:block/engineer_workbench"}, "models", "item", "engineer_workbench.json")
+    rot = {"north": 0, "east": 90, "south": 180, "west": 270}
+    write_json({"variants": {f"facing={d}": {"model": f"{MOD}:block/engineer_workbench", "y": r} for d, r in rot.items()}},
+               "blockstates", "engineer_workbench.json")
+
+
+# =========================================================================== villager profession overlay
+
+def make_villager():
+    """Sentinel Armorer outfit painted on the vanilla 64x64 villager layout (also used for the zombie villager)."""
+    img = np.zeros((64, 64, 4))
+
+    def rect(x0, y0, x1, y1, color, n=4, seed=0):
+        block = fill(color, 1)[0, 0]
+        img[y0:y1, x0:x1] = block
+        if n:
+            r = np.random.default_rng(seed + x0 * 7 + y0)
+            img[y0:y1, x0:x1, :3] += r.normal(0, n, (y1 - y0, x1 - x0))[..., None]
+
+    leather, dark_leather, brass, glass, glove = "6b4a2b", "4a3220", "c99a42", "2a3d4a", "3b2b1e"
+    # ---- welding goggles pushed up on the forehead (hat layer, uv 32,0, box 8x10x8)
+    for x0, x1 in ((32, 40), (40, 48), (48, 56), (56, 64)):   # right, front, left, back faces
+        rect(x0, 10, x1, 11, dark_leather, seed=1)
+    rect(40, 9, 48, 12, brass, 3, 2)
+    rect(41, 9, 43, 11, glass, 2, 3)
+    rect(45, 9, 47, 11, glass, 2, 4)
+    img[9, 41] = hexa("8fd3ff")
+    img[9, 45] = hexa("8fd3ff")
+    # ---- leather apron on the body (uv 16,20, 8x12x6) and on the robe (uv 0,38, 8x18x6)
+    rect(23, 26, 29, 38, leather, seed=5)
+    rect(23, 26, 24, 28, dark_leather, seed=6)
+    rect(28, 26, 29, 28, dark_leather, seed=7)
+    rect(7, 44, 13, 61, leather, seed=8)
+    rect(7, 44, 8, 46, dark_leather, seed=9)
+    rect(12, 44, 13, 46, dark_leather, seed=10)
+    rect(8, 53, 12, 56, dark_leather, seed=11)      # pocket
+    img[54, 9:11] = hexa("b9c0c8")                   # tool in the pocket
+    img[53, 10] = hexa("b9c0c8")
+    # ---- tool belt all around the robe, brass buckle in front
+    for x0, x1 in ((0, 6), (6, 14), (14, 20), (20, 28)):
+        rect(x0, 50, x1, 52, dark_leather, seed=12)
+    rect(9, 50, 11, 52, brass, 2, 13)
+    rect(15, 50, 17, 53, "8a9099", 3, 14)             # hammer head on the side
+    # ---- thick gloves on the crossed arms (uv 44,22 and 40,38)
+    rect(44, 30, 60, 34, glove, seed=15)
+    rect(40, 42, 56, 46, glove, seed=16)
+    rect(44, 38, 52, 42, glove, seed=17)
+    for folder in ("villager", "zombie_villager"):
+        save(img, "textures", "entity", folder, "profession", "sentinel_armorer.png")
 
 
 # =========================================================================== item textures (pixel maps)
@@ -740,6 +828,8 @@ def main():
     make_item_textures()
     make_models()
     make_gui()
+    make_workbench()
+    make_villager()
     print("assets written to", ASSETS)
 
 
