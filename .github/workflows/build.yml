@@ -39,3 +39,23 @@ jobs:
             linked-crafting/run/logs/
             linked-crafting/run/crash-reports/
           if-no-files-found: ignore
+      - name: UI screenshots (real client under Xvfb)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb libgl1-mesa-dri mesa-utils > /dev/null
+          mkdir -p run
+          printf 'onboardAccessibility:false\nguiScale:2\nrenderDistance:5\nsimulationDistance:5\nnarrator:0\ntutorialStep:none\npauseOnLostFocus:false\nlang:fr_fr\nfullscreen:false\nmaxFps:30\nsoundCategory_master:0.0\n' > run/options.txt
+          export LINKEDCRAFTING_UITEST=1 LIBGL_ALWAYS_SOFTWARE=1
+          xvfb-run -a -s "-screen 0 1280x720x24" timeout 1200 ./gradlew runClient --no-daemon || true
+          ls -la run/screenshots || true
+          grep -E "uitest|Exception|ERROR" run/logs/latest.log | head -80 || true
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-screenshots
+          path: |
+            linked-crafting/run/screenshots/
+            linked-crafting/run/logs/latest.log
+            linked-crafting/run/crash-reports/
+          if-no-files-found: ignore

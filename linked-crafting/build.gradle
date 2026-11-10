@@ -31,6 +31,8 @@ minecraft {
         }
 
         client {
+            // window size for the CI screenshots (dev only, does not affect the jar)
+            args '--width', '1280', '--height', '720', '--username', 'Dev'
         }
 
         server {
@@ -58,6 +60,8 @@ dependencies {
     // JEI is optional at runtime: only its API is compiled against.
     compileOnly fg.deobf("mezz.jei:jei-${minecraft_version}-common-api:${jei_version}")
     compileOnly fg.deobf("mezz.jei:jei-${minecraft_version}-forge-api:${jei_version}")
+    // Full JEI only for the dev runs (runClient / game tests), never packaged.
+    runtimeOnly fg.deobf("mezz.jei:jei-${minecraft_version}-forge:${jei_version}")
 }
 
 tasks.named('processResources', ProcessResources).configure {
@@ -92,6 +96,8 @@ tasks.named('jar', Jar).configure {
                 'Implementation-Vendor'   : mod_authors,
         ])
     }
+    // The CI screenshot harness is dev-only.
+    exclude 'dev/linkedcrafting/devtest/**'
     // Remap to production names so the jar runs in a normal Forge install.
     finalizedBy 'reobfJar'
 }
