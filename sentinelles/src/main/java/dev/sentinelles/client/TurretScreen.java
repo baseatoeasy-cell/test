@@ -35,7 +35,7 @@ public class TurretScreen extends AbstractContainerScreen<TurretMenu> {
     public TurretScreen(TurretMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
         this.imageWidth = 176;
-        this.imageHeight = 216;
+        this.imageHeight = 224;
         this.inventoryLabelY = 10_000; // hidden: the owner line takes its place
     }
 
@@ -142,12 +142,24 @@ public class TurretScreen extends AbstractContainerScreen<TurretMenu> {
             graphics.fill(x + 9, y + 20, x + 9 + width, y + 34, 0xFFD83A3A);
             graphics.fill(x + 9, y + 20, x + 9 + width, y + 22, 0xFFFF7A6A);
         }
+        if (type.needsFuel()) {
+            // flame gauge next to the two fuel slots
+            int permille = menu.data(TurretBlockEntity.DATA_BURN_PERMILLE);
+            graphics.fill(x + 48, y + 63, x + 62, y + 79, BAR_BACK);
+            int height = (int) Math.ceil(14 * permille / 1000.0);
+            if (height > 0) {
+                graphics.fill(x + 49, y + 78 - height, x + 61, y + 78, 0xFFFF8A1F);
+                graphics.fill(x + 52, y + 78 - Math.max(1, height * 2 / 3), x + 58, y + 78, 0xFFFFE066);
+            }
+        } else {
+            graphics.fill(x + 7, y + 61, x + 81, y + 81, PANEL);
+        }
         if (type.usesHeat()) {
             int heat = menu.data(TurretBlockEntity.DATA_HEAT);
-            graphics.fill(x + 8, y + 62, x + 80, y + 68, BAR_BACK);
+            graphics.fill(x + 8, y + 83, x + 80, y + 89, BAR_BACK);
             int width = (int) (70 * Math.min(heat, TurretBlockEntity.MAX_HEAT) / (double) TurretBlockEntity.MAX_HEAT);
             int color = heat >= 80 ? 0xFFFF3B1F : heat >= 50 ? 0xFFFF9A1F : 0xFFFFD34D;
-            graphics.fill(x + 9, y + 63, x + 9 + width, y + 67, color);
+            graphics.fill(x + 9, y + 84, x + 9 + width, y + 88, color);
         }
     }
 
@@ -161,17 +173,13 @@ public class TurretScreen extends AbstractContainerScreen<TurretMenu> {
             Component text = Component.literal(k + "k / " + (type.energyCapacity() / 1000) + "k FE");
             graphics.drawString(font, text, 44 - font.width(text) / 2, 23, 0xFFFFFF, true);
         }
-        if (type.usesHeat()) {
-            graphics.drawString(font, Component.translatable("gui.sentinelles.heat"), 8, 71, 0x404040, false);
-        }
-
         int status = menu.data(TurretBlockEntity.DATA_STATUS);
-        graphics.drawString(font, Component.translatable("gui.sentinelles.status." + status), 8, 90, statusColor(status), false);
-        graphics.drawString(font, infoLine(type), 8, 100, 0x404040, false);
-        graphics.drawString(font, statsLine(type), 8, 110, 0x404040, false);
+        graphics.drawString(font, Component.translatable("gui.sentinelles.status." + status), 8, 96, statusColor(status), false);
+        graphics.drawString(font, infoLine(type), 8, 106, 0x404040, false);
+        graphics.drawString(font, statsLine(type), 8, 116, 0x404040, false);
         String owner = ownerName();
         if (!owner.isEmpty()) {
-            graphics.drawString(font, Component.translatable("gui.sentinelles.owner", owner), 8, 121, 0x606060, false);
+            graphics.drawString(font, Component.translatable("gui.sentinelles.owner", owner), 8, 127, 0x606060, false);
         }
     }
 
@@ -223,7 +231,12 @@ public class TurretScreen extends AbstractContainerScreen<TurretMenu> {
         TurretType type = menu.type();
         if (type.usesEnergy() && rx >= 8 && rx < 80 && ry >= 19 && ry < 35) {
             graphics.renderTooltip(font, Component.translatable("gui.sentinelles.tip.energy"), mouseX, mouseY);
-        } else if (type.usesHeat() && rx >= 8 && rx < 80 && ry >= 62 && ry < 68) {
+        } else if (type.needsFuel() && rx >= 48 && rx < 62 && ry >= 63 && ry < 79) {
+            graphics.renderTooltip(font, Component.translatable("gui.sentinelles.tip.burn",
+                    menu.data(TurretBlockEntity.DATA_BURN_PERMILLE) / 10, menu.data(TurretBlockEntity.DATA_FUEL)), mouseX, mouseY);
+        } else if (type.needsFuel() && rx >= 8 && rx < 44 && ry >= 62 && ry < 80 && isEmptyHover()) {
+            graphics.renderTooltip(font, Component.translatable("gui.sentinelles.tip.fuel"), mouseX, mouseY);
+        } else if (type.usesHeat() && rx >= 8 && rx < 80 && ry >= 83 && ry < 89) {
             graphics.renderTooltip(font, Component.translatable("gui.sentinelles.tip.heat",
                     menu.data(TurretBlockEntity.DATA_HEAT)), mouseX, mouseY);
         } else if (rx >= 8 && rx < 80 && ry >= 18 && ry < 36 && type.usesItems() && isEmptyHover()) {

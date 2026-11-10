@@ -12,21 +12,21 @@ import net.minecraft.world.item.ItemStack;
 public enum TurretType {
 
     /** Early game: shoots real arrows (tipped and spectral arrows keep their effect). */
-    CROSSBOW("crossbow", Resource.ARROWS, 6.0, 16, 30, 1, 0, false, true),
+    CROSSBOW("crossbow", Resource.ARROWS, 6.0, 16, 30, 1, 0, false, true, 1),
     /** Create tier: very fast hitscan bullets, overheats when it fires too long. */
-    GATLING("gatling", Resource.BULLETS, 2.5, 20, 3, 1, 0, true, true),
-    /** Create tier: lobs shells over walls (no line of sight needed), area damage, minimum range. */
-    MORTAR("mortar", Resource.SHELLS, 12.0, 30, 70, 1, 0, false, false),
+    GATLING("gatling", Resource.BULLETS, 2.5, 20, 3, 1, 0, true, true, 2),
+    /** Create tier: lobs shells high over walls (no line of sight needed), area damage, minimum range. */
+    MORTAR("mortar", Resource.SHELLS, 12.0, 30, 70, 1, 0, false, false, 1),
     /** Create tier: anti-air only (phantoms, ghasts, elytra / aircraft pilots), area burst at the target. */
-    FLAK("flak", Resource.BULLETS, 8.0, 36, 16, 2, 0, true, true),
+    FLAK("flak", Resource.BULLETS, 8.0, 36, 16, 2, 0, true, true, 2),
     /** Mekanism tier: chain lightning (FE energy). */
-    TESLA("tesla", Resource.ENERGY, 7.0, 14, 30, 1500, 100_000, false, true),
+    TESLA("tesla", Resource.ENERGY, 7.0, 14, 30, 1500, 100_000, false, true, 0),
     /** Magic tier: ice bolt that slows and freezes everything around the target (arcane fuel). */
-    FROST("frost", Resource.ARCANE, 2.0, 16, 25, 1, 0, false, true),
-    /** Magic tier: never shoots; heals and protects allies around it (arcane fuel). */
-    SUPPORT("support", Resource.ARCANE, 3.0, 10, 60, 1, 0, false, false),
+    FROST("frost", Resource.ARCANE, 2.0, 16, 25, 1, 0, false, true, 0),
+    /** Never shoots; heals and protects allies around it (FE energy). */
+    SUPPORT("support", Resource.ENERGY, 3.0, 10, 60, 400, 50_000, false, false, 0),
     /** Endgame: Warden-like sonic boom. Goes through walls, ignores armor. Very energy hungry. */
-    SCULK("sculk", Resource.ENERGY, 18.0, 22, 100, 25_000, 500_000, false, false);
+    SCULK("sculk", Resource.ENERGY, 18.0, 22, 100, 25_000, 500_000, false, false, 0);
 
     public enum Resource {
         ARROWS, BULLETS, SHELLS, ARCANE, ENERGY
@@ -41,9 +41,10 @@ public enum TurretType {
     private final int energyCapacity;
     private final boolean usesHeat;
     private final boolean needsLineOfSight;
+    private final int defaultFuelPerTick;
 
     TurretType(String id, Resource resource, double damage, int range, int cooldown, int cost, int energyCapacity,
-               boolean usesHeat, boolean needsLineOfSight) {
+               boolean usesHeat, boolean needsLineOfSight, int fuelPerTick) {
         this.id = id;
         this.resource = resource;
         this.defaultDamage = damage;
@@ -53,6 +54,17 @@ public enum TurretType {
         this.energyCapacity = energyCapacity;
         this.usesHeat = usesHeat;
         this.needsLineOfSight = needsLineOfSight;
+        this.defaultFuelPerTick = fuelPerTick;
+    }
+
+    /** Mechanical turrets burn furnace fuel (coal, wood, any mod's fuel) while they are in combat. */
+    public boolean needsFuel() {
+        return defaultFuelPerTick > 0;
+    }
+
+    /** Burn time used per tick of combat (coal = 1600). */
+    public int defaultFuelPerTick() {
+        return defaultFuelPerTick;
     }
 
     public String id() {
@@ -114,9 +126,14 @@ public enum TurretType {
         return 0.75;
     }
 
-    /** Mortar: closest target it can hit. */
+    /** Mortar: closest target it can hit (horizontal distance). */
     public double minRange() {
         return this == MORTAR ? 5.0 : 0.0;
+    }
+
+    /** Mortar: how high above itself it can still hit (blocks). */
+    public double maxHeightAbove() {
+        return 40.0;
     }
 
     public boolean acceptsAmmo(ItemStack stack) {

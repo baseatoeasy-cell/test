@@ -1,5 +1,6 @@
 package dev.sentinelles.turret;
 
+import com.mojang.authlib.GameProfile;
 import dev.sentinelles.config.SConfig;
 import dev.sentinelles.entity.MortarShell;
 import dev.sentinelles.item.UpgradeItem;
@@ -50,10 +51,10 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.scores.PlayerTeam;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
+import net.minecraftforge.common.util.FakePlayerFactory;
 import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.energy.IEnergyStorage;
 import net.minecraftforge.items.IItemHandler;
-import net.minecraftforge.items.wrapper.RangedWrapper;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
@@ -91,6 +92,7 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
     public static final int STATUS_REDSTONE = 5;
     public static final int STATUS_DISABLED = 6;
     public static final int STATUS_CHARGING = 7;
+    public static final int STATUS_NO_FUEL = 8;
 
     // ---- synced menu data
     public static final int DATA_FLAGS = 0;
@@ -102,13 +104,22 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
     public static final int DATA_CHARGES = 6;
     public static final int DATA_STATUS = 7;
     public static final int DATA_AMMO = 8;
-    public static final int DATA_COUNT = 9;
+    public static final int DATA_BURN_PERMILLE = 9;
+    public static final int DATA_FUEL = 10;
+    public static final int DATA_COUNT = 11;
 
     public static final int MAX_HEAT = 100;
     private static final int HEAT_RESUME = 30;
     private static final int SCULK_CHARGE_TICKS = 34;
     private static final int TESLA_CHAIN = 4;
     public static final String TURRET_PROJECTILE_TAG = "sentinelles_turret";
+    public static final String TURRET_OWNER_TAG = "sentinelles_owner";
+    /** Gets the kill credit (XP, equipment, player loot) when the turret's owner is offline. */
+    private static final GameProfile KILL_CREDIT_PROFILE =
+            new GameProfile(UUID.fromString("5e471e11-e5c0-4d1e-9a7a-7e5e471e11e5"), "[Sentinelles]");
+    private static final double ARROW_SPEED = 3.0;
+    private static final double SHELL_MAX_SPEED = 8.0;
+    private static final double[] MORTAR_ANGLES = {75.0, 68.0, 81.0, 60.0};
 
     private final TurretType type;
     private final TurretInventory inventory;
@@ -137,6 +148,8 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
     private boolean overheated;
     private int charges;
     private int chargeTicks;
+    private int burnTicks;
+    private int burnTotal = 1;
     private boolean powered;
     private int status;
     @Nullable
@@ -172,6 +185,8 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
                 case DATA_CHARGES -> Math.min(charges, Short.MAX_VALUE);
                 case DATA_STATUS -> status;
                 case DATA_AMMO -> inventory.countAmmo();
+                case DATA_BURN_PERMILLE -> burnTicks <= 0 ? 0 : (int) Math.min(1000, 1000L * burnTicks / Math.max(1, burnTotal));
+                case DATA_FUEL -> inventory.countFuel();
                 default -> 0;
             };
         }
@@ -192,12 +207,7 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
         this.type = state.getBlock() instanceof TurretBlock block ? block.type() : TurretType.CROSSBOW;
         this.inventory = new TurretInventory(type, this::onInventoryChanged);
         this.energy = new TurretEnergy(Math.max(1, type.energyCapacity()), this::setChanged);
-        this.automationInput = new RangedWrapper(inventory, 0, TurretInventory.AMMO_SLOTS) {
-            @Override
-            public ItemStack extractItem(int slot, int amount, boolean simulate) {
-                return ItemStack.EMPTY; // hoppers / pipes may fill a turret, never empty it
-            }
-        };
+        this.automationInput = new AutomationInput(inventory);
         this.itemCap = LazyOptional.of(() -> automationInput);
         this.energyCap = LazyOptional.of(() -> energy);
         this.scanTimer = (int) (Math.abs(pos.asLong()) % 10); // spreads the scans of many turrets over ticks
@@ -390,10 +400,137 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
     }
 
     private boolean inRange(LivingEntity entity) {
-        double distSqr = entity.distanceToSqr(pivot());
+        Vec3 pivot = pivot();
         double max = range();
-        double min = type.minRange();
-        return distSqr <= max * max && distSqr >= min * min;
+        if (type == TurretType.MORTAR) {
+            double dx = entity.getX() - pivot.x;
+            double dz = entity.getZ() - pivot.z;
+            double horizontal = dx * dx + dz * dz;
+            double dy = entity.getY() - pivot.y;
+            double min = type.minRange();
+            return horizontal <= max * max && horizontal >= min * min && dy <= type.maxHeightAbove() && dy >= -max;
+        }
+        return entity.distanceToSqr(pivot) <= max * max;
+    }
+
+    private AABB searchBox() {
+        Vec3 c = pivot();
+        double range = range();
+        double up = type == TurretType.MORTAR ? Math.max(range, type.maxHeightAbove()) : range;
+        return new AABB(c.x - range, c.y - range, c.z - range, c.x + range, c.y + up, c.z + range);
+    }
+
+    // =================================================================== firing solutions ("sure to hit")
+
+    /**
+     * A shot is only taken when it will hit: hitscan turrets need a clear line (glass is see-through),
+     * arrows and shells need a free trajectory (no block, no bystander) that ends on the target.
+     * Returns the launch velocity for projectiles, Vec3.ZERO for hitscan, or null when the shot would miss.
+     */
+    @Nullable
+    private Vec3 firingSolution(LivingEntity entity) {
+        return switch (type) {
+            case CROSSBOW -> arrowSolution(entity);
+            case MORTAR -> mortarSolution(entity);
+            default -> canSee(entity) ? Vec3.ZERO : null;
+        };
+    }
+
+    @Nullable
+    private Vec3 arrowSolution(LivingEntity entity) {
+        Vec3 from = pivot();
+        Vec3 aim = aimPoint(entity);
+        Vec3 velocity = null;
+        // two passes: aim, then lead the target by the flight time
+        for (int pass = 0; pass < 2; pass++) {
+            Vec3 point = aim;
+            if (velocity != null) {
+                double ticks = aim.distanceTo(from) / ARROW_SPEED;
+                point = aim.add(entity.getDeltaMovement().multiply(ticks, 0.0, ticks));
+            }
+            Vec3 v = Ballistics.solveFixedSpeed(from, point, ARROW_SPEED, Ballistics.ARROW_GRAVITY);
+            if (v == null) {
+                return null;
+            }
+            velocity = v;
+        }
+        Vec3 start = from.add(velocity.normalize().scale(0.9));
+        List<Vec3> path = Ballistics.path(start, velocity, Ballistics.ARROW_GRAVITY, aim.y - 4.0, range() + 4.0);
+        return pathHits(path, entity, 0.0) ? velocity : null;
+    }
+
+    @Nullable
+    private Vec3 mortarSolution(LivingEntity entity) {
+        Vec3 from = pivot().add(0.0, 0.6, 0.0);
+        Vec3 aim = entity.position();
+        double radius = shellRadius();
+        for (double degrees : MORTAR_ANGLES) {
+            double angle = Math.toRadians(degrees);
+            Vec3 v = Ballistics.solveFixedAngle(from, aim, angle, Ballistics.SHELL_GRAVITY, SHELL_MAX_SPEED);
+            if (v == null) {
+                continue;
+            }
+            // lead a moving target by the flight time
+            List<Vec3> first = Ballistics.path(from, v, Ballistics.SHELL_GRAVITY, aim.y, range() * 2);
+            int ticks = first.size();
+            Vec3 led = aim.add(entity.getDeltaMovement().multiply(ticks, 0.0, ticks));
+            Vec3 refined = Ballistics.solveFixedAngle(from, led, angle, Ballistics.SHELL_GRAVITY, SHELL_MAX_SPEED);
+            if (refined != null) {
+                v = refined;
+            }
+            List<Vec3> path = Ballistics.path(from, v, Ballistics.SHELL_GRAVITY, led.y, range() * 2);
+            if (pathHits(path, entity, Math.max(1.5, radius * 0.7))) {
+                return v;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Walks the trajectory: true if it reaches the target (its hitbox, or within {@code blastRadius} of it for a
+     * shell) before a block or a bystander. Bystanders are any living entity that is not a valid target.
+     */
+    private boolean pathHits(List<Vec3> path, LivingEntity entity, double blastRadius) {
+        if (level == null) {
+            return false;
+        }
+        AABB targetBox = entity.getBoundingBox().inflate(0.3);
+        AABB whole = new AABB(path.get(0), path.get(0));
+        for (Vec3 p : path) {
+            whole = whole.minmax(new AABB(p, p));
+        }
+        List<LivingEntity> bystanders = level.getEntitiesOfClass(LivingEntity.class, whole.inflate(1.0),
+                e -> e != entity && e.isAlive() && !e.isSpectator() && !isValidTarget(e));
+        for (int i = 1; i < path.size(); i++) {
+            Vec3 a = path.get(i - 1);
+            Vec3 b = path.get(i);
+            Vec3 end = b;
+            HitResult block = level.clip(new ClipContext(a, b, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, entity));
+            boolean blocked = block.getType() != HitResult.Type.MISS;
+            if (blocked) {
+                end = block.getLocation();
+            }
+            if (targetBox.contains(a) || targetBox.clip(a, end).isPresent()) {
+                return true;
+            }
+            for (LivingEntity other : bystanders) {
+                AABB box = other.getBoundingBox().inflate(0.3);
+                if (box.contains(a) || box.clip(a, end).isPresent()) {
+                    return false; // an ally or a bystander is in the way
+                }
+            }
+            if (blocked) {
+                return blastRadius > 0 && end.distanceTo(entity.position()) <= blastRadius;
+            }
+        }
+        if (blastRadius > 0) {
+            return path.get(path.size() - 1).distanceTo(entity.position()) <= blastRadius + 1.0;
+        }
+        return false;
+    }
+
+    private float shellRadius() {
+        return 3.0F + 0.5F * damageModules;
     }
 
     // =================================================================== server tick
@@ -443,9 +580,7 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
         }
         if (target == null) {
             chargeTicks = 0;
-            if (status != STATUS_NO_AMMO && status != STATUS_NO_ENERGY) {
-                status = overheated ? STATUS_OVERHEATED : STATUS_IDLE;
-            }
+            status = idleStatus();
             return;
         }
 
@@ -453,9 +588,6 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
             if (--chargeTicks == 0) {
                 fireSculk(level, target);
             }
-            return;
-        }
-        if (cooldown > 0) {
             return;
         }
         if (overheated) {
@@ -466,18 +598,28 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
             status = type.usesEnergy() ? STATUS_NO_ENERGY : STATUS_NO_AMMO;
             return;
         }
-        if (!canSee(target)) {
+        // mechanical turrets burn fuel every tick they spend in combat
+        if (!burnFuel()) {
+            status = STATUS_NO_FUEL;
+            return;
+        }
+        if (cooldown > 0) {
+            return;
+        }
+        Vec3 solution = firingSolution(target);
+        if (solution == null) {
+            // no sure shot on this target right now: look for another one soon, do not waste ammunition
             clearTarget();
-            scanTimer = Math.min(scanTimer, 2);
+            scanTimer = Math.min(scanTimer, 4);
             return;
         }
 
         status = STATUS_ACTIVE;
         cooldown = cooldownTicks();
         switch (type) {
-            case CROSSBOW -> fireCrossbow(level, target);
+            case CROSSBOW -> fireCrossbow(level, target, solution);
             case GATLING -> fireGatling(level, target);
-            case MORTAR -> fireMortar(level, target);
+            case MORTAR -> fireMortar(level, target, solution);
             case FLAK -> fireFlak(level, target);
             case TESLA -> fireTesla(level, target);
             case FROST -> fireFrost(level, target);
@@ -492,11 +634,26 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
         }
     }
 
+    /** Status of a turret without target: keeps showing what is missing, if anything. */
+    private int idleStatus() {
+        if (overheated) {
+            return STATUS_OVERHEATED;
+        }
+        if (type.usesEnergy() && !energy.has(energyCost())) {
+            return STATUS_NO_ENERGY;
+        }
+        if (type.usesItems() && type.resource() != TurretType.Resource.ARCANE && inventory.countAmmo() == 0) {
+            return STATUS_NO_AMMO;
+        }
+        if (SConfig.fuelPerTick(type) > 0 && burnTicks <= 0 && inventory.countFuel() == 0) {
+            return STATUS_NO_FUEL;
+        }
+        return STATUS_IDLE;
+    }
+
     private void acquireTarget(ServerLevel level) {
         Vec3 center = pivot();
-        double range = range();
-        AABB box = new AABB(center, center).inflate(range);
-        List<LivingEntity> candidates = level.getEntitiesOfClass(LivingEntity.class, box,
+        List<LivingEntity> candidates = level.getEntitiesOfClass(LivingEntity.class, searchBox(),
                 e -> isValidTarget(e) && inRange(e));
         if (candidates.isEmpty()) {
             idleScans++;
@@ -508,7 +665,7 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
             if (checks++ >= 8) {
                 break;
             }
-            if (canSee(candidate)) {
+            if (firingSolution(candidate) != null) {
                 setTarget(candidate);
                 idleScans = 0;
                 return;
@@ -540,6 +697,25 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
             case ARCANE -> refuel() >= SConfig.cost(type);
             default -> inventory.countAmmo() >= Math.max(1, SConfig.cost(type));
         };
+    }
+
+    /** One tick of combat for a fuel-burning turret. False when there is nothing left to burn. */
+    private boolean burnFuel() {
+        int rate = SConfig.fuelPerTick(type);
+        if (rate <= 0) {
+            return true;
+        }
+        while (burnTicks < rate) {
+            int time = inventory.burnOneFuel();
+            if (time <= 0) {
+                return false;
+            }
+            burnTicks += time;
+            burnTotal = Math.max(1, burnTicks);
+        }
+        burnTicks -= rate;
+        setChanged();
+        return true;
     }
 
     /** Burns arcane fuel items into charges until there are enough for one shot. */
@@ -606,27 +782,35 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
         if (TurretRules.isBoss(victim)) {
             dealt *= (float) SConfig.bossMultiplier();
         }
-        if (SConfig.killsCountAsPlayer() && owner != null && level instanceof ServerLevel server) {
-            ServerPlayer player = server.getServer().getPlayerList().getPlayer(owner);
-            if (player != null) {
-                victim.setLastHurtByPlayer(player);
-            }
+        if (level instanceof ServerLevel server) {
+            creditKill(server, victim, owner);
         }
         victim.invulnerableTime = 0;
         return victim.hurt(ModDamage.source(level, damageType), dealt);
     }
 
+    /**
+     * Makes the victim count as hurt by a player, so that it drops its XP, its equipment and its player-only loot
+     * when it dies: the owner if online, otherwise a fake player.
+     */
+    public static void creditKill(ServerLevel level, LivingEntity victim, @Nullable UUID owner) {
+        if (!SConfig.killsDropXp() || victim instanceof Player) {
+            return;
+        }
+        Player credit = owner == null ? null : level.getServer().getPlayerList().getPlayer(owner);
+        if (credit == null) {
+            credit = FakePlayerFactory.get(level, KILL_CREDIT_PROFILE);
+        }
+        victim.setLastHurtByPlayer(credit);
+    }
+
     // =================================================================== weapons
 
-    private void fireCrossbow(ServerLevel level, LivingEntity victim) {
+    private void fireCrossbow(ServerLevel level, LivingEntity victim, Vec3 velocity) {
         ItemStack ammo = inventory.peekAmmo();
-        Vec3 from = pivot();
-        double speed = 3.0;
-        Vec3 aim = aimPoint(victim);
-        double time = aim.distanceTo(from) / speed;
-        aim = aim.add(victim.getDeltaMovement().multiply(time, 0.0, time)).add(0.0, 0.025 * time * time, 0.0);
-        Vec3 dir = aim.subtract(from).normalize();
-        Vec3 spawn = from.add(dir.scale(0.9));
+        double speed = ARROW_SPEED;
+        Vec3 dir = velocity.normalize();
+        Vec3 spawn = pivot().add(dir.scale(0.9));
 
         AbstractArrow arrow;
         if (ammo.is(Items.SPECTRAL_ARROW)) {
@@ -645,7 +829,10 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
         arrow.setBaseDamage(dmg / speed);
         arrow.pickup = AbstractArrow.Pickup.DISALLOWED;
         arrow.getPersistentData().putBoolean(TURRET_PROJECTILE_TAG, true);
-        arrow.shoot(dir.x, dir.y, dir.z, (float) speed, 1.0F);
+        if (owner != null) {
+            arrow.getPersistentData().putUUID(TURRET_OWNER_TAG, owner);
+        }
+        arrow.shoot(dir.x, dir.y, dir.z, (float) speed, 0.0F);
         level.addFreshEntity(arrow);
 
         consume();
@@ -660,23 +847,10 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
         playSound(SoundEvents.FIREWORK_ROCKET_BLAST, 0.45F, 1.7F + level.random.nextFloat() * 0.3F);
     }
 
-    private void fireMortar(ServerLevel level, LivingEntity victim) {
+    private void fireMortar(ServerLevel level, LivingEntity victim, Vec3 velocity) {
         Vec3 from = pivot().add(0.0, 0.6, 0.0);
-        Vec3 aim = victim.position();
-        Vec3 velocity = MortarShell.solveLaunch(from, aim);
-        if (velocity == null) {
-            cooldown = 10;
-            return;
-        }
-        // one refinement: lead a moving target by the flight time
-        int flight = MortarShell.flightTicks(from, velocity, aim.y);
-        Vec3 led = aim.add(victim.getDeltaMovement().multiply(flight, 0.0, flight));
-        Vec3 refined = MortarShell.solveLaunch(from, led);
-        if (refined != null) {
-            velocity = refined;
-        }
         MortarShell shell = new MortarShell(level, from.x, from.y, from.z);
-        shell.configure(worldPosition, damage(), 3.0F + 0.5F * damageModules);
+        shell.configure(worldPosition, damage(), shellRadius());
         shell.setDeltaMovement(velocity);
         level.addFreshEntity(shell);
 
@@ -791,7 +965,7 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
         }
         cooldown = cooldownTicks();
         if (!hasResource()) {
-            status = STATUS_NO_AMMO;
+            status = type.usesEnergy() ? STATUS_NO_ENERGY : STATUS_NO_AMMO;
             return;
         }
         Vec3 center = pivot();
@@ -1051,6 +1225,8 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
         tag.putInt("Heat", heat);
         tag.putBoolean("Overheated", overheated);
         tag.putInt("Charges", charges);
+        tag.putInt("Burn", burnTicks);
+        tag.putInt("BurnTotal", burnTotal);
     }
 
     @Override
@@ -1072,6 +1248,8 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
         heat = tag.getInt("Heat");
         overheated = tag.getBoolean("Overheated");
         charges = tag.getInt("Charges");
+        burnTicks = tag.getInt("Burn");
+        burnTotal = Math.max(1, tag.getInt("BurnTotal"));
         onInventoryChanged();
     }
 
@@ -1119,5 +1297,46 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
     @Override
     public AbstractContainerMenu createMenu(int windowId, Inventory playerInventory, Player player) {
         return new TurretMenu(windowId, playerInventory, this);
+    }
+
+    /** What hoppers, pipes, Create funnels, AE2 / RS export buses see: insert-only ammo and fuel slots. */
+    private static final class AutomationInput implements IItemHandler {
+
+        private static final int[] SLOTS = {0, 1, 2, 3, TurretInventory.FIRST_FUEL, TurretInventory.FIRST_FUEL + 1};
+        private final TurretInventory inventory;
+
+        private AutomationInput(TurretInventory inventory) {
+            this.inventory = inventory;
+        }
+
+        @Override
+        public int getSlots() {
+            return SLOTS.length;
+        }
+
+        @Override
+        public ItemStack getStackInSlot(int slot) {
+            return inventory.getStackInSlot(SLOTS[slot]);
+        }
+
+        @Override
+        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+            return inventory.insertItem(SLOTS[slot], stack, simulate);
+        }
+
+        @Override
+        public ItemStack extractItem(int slot, int amount, boolean simulate) {
+            return ItemStack.EMPTY; // pipes may fill a turret, never empty it
+        }
+
+        @Override
+        public int getSlotLimit(int slot) {
+            return inventory.getSlotLimit(SLOTS[slot]);
+        }
+
+        @Override
+        public boolean isItemValid(int slot, ItemStack stack) {
+            return inventory.isItemValid(SLOTS[slot], stack);
+        }
     }
 }

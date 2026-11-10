@@ -27,7 +27,8 @@ public final class SConfig {
     // ---------------- Balance ----------------
     public static final ForgeConfigSpec.DoubleValue BOSS_DAMAGE_MULTIPLIER;
     public static final ForgeConfigSpec.DoubleValue BOSS_HEALTH_THRESHOLD;
-    public static final ForgeConfigSpec.BooleanValue KILLS_COUNT_AS_PLAYER;
+    public static final ForgeConfigSpec.BooleanValue KILLS_DROP_XP;
+    public static final ForgeConfigSpec.DoubleValue FUEL_MULTIPLIER;
     public static final ForgeConfigSpec.BooleanValue KILLS_DROP_LOOT;
     public static final ForgeConfigSpec.IntValue GATLING_HEAT_PER_SHOT;
 
@@ -36,7 +37,7 @@ public final class SConfig {
 
     public record TypeValues(ForgeConfigSpec.BooleanValue enabled, ForgeConfigSpec.DoubleValue damage,
                              ForgeConfigSpec.IntValue range, ForgeConfigSpec.IntValue cooldown,
-                             ForgeConfigSpec.IntValue cost) {
+                             ForgeConfigSpec.IntValue cost, ForgeConfigSpec.IntValue fuelPerTick) {
     }
 
     static {
@@ -67,9 +68,13 @@ public final class SConfig {
                 .defineInRange("bossDamageMultiplier", 0.3, 0.0, 10.0);
         BOSS_HEALTH_THRESHOLD = b.comment("Mobs with this much max health or more count as bosses (0 = only tagged bosses).")
                 .defineInRange("bossHealthThreshold", 150.0, 0.0, 100_000.0);
-        KILLS_COUNT_AS_PLAYER = b.comment("When true, turret kills count as kills by the turret's owner (if online):",
-                        "they drop XP and player-only loot. False by default so turrets are not free mob farms.")
-                .define("turretKillsCountAsPlayerKills", false);
+        KILLS_DROP_XP = b.comment("Turret kills count as player kills: the mob drops its XP, its equipment and its",
+                        "player-only loot, exactly as if a player had killed it. The kill is credited to the owner when online,",
+                        "otherwise to a fake player. Set false to make turrets drop no XP.")
+                .define("turretKillsDropXpAndEquipment", true);
+        FUEL_MULTIPLIER = b.comment("Multiplier of the fuel burnt in combat by the crossbow, gatling, mortar and flak",
+                        "(0 = they need no fuel). Each turret's base rate is its fuelPerTick below; coal = 1600.")
+                .defineInRange("fuelMultiplier", 1.0, 0.0, 100.0);
         KILLS_DROP_LOOT = b.comment("When false, mobs killed by turrets drop nothing at all.")
                 .define("turretKillsDropLoot", true);
         GATLING_HEAT_PER_SHOT = b.comment("Heat added by each gatling / flak shot. Heat cools by 1 per tick;",
@@ -88,7 +93,11 @@ public final class SConfig {
             ForgeConfigSpec.IntValue cooldown = b.defineInRange("cooldownTicks", type.defaultCooldown(), 1, 1200);
             int maxCost = type.usesEnergy() ? type.energyCapacity() : 64;
             ForgeConfigSpec.IntValue cost = b.defineInRange("cost", type.defaultCost(), 0, maxCost);
-            TYPES.put(type, new TypeValues(enabled, damage, range, cooldown, cost));
+            ForgeConfigSpec.IntValue fuel = type.needsFuel()
+                    ? b.comment("Burn time used per tick while in combat (coal = 1600, plank = 300).")
+                    .defineInRange("fuelPerTick", type.defaultFuelPerTick(), 0, 1000)
+                    : null;
+            TYPES.put(type, new TypeValues(enabled, damage, range, cooldown, cost, fuel));
             b.pop();
         }
         b.pop();
@@ -167,8 +176,18 @@ public final class SConfig {
         return get(BOSS_HEALTH_THRESHOLD::get, 150.0);
     }
 
-    public static boolean killsCountAsPlayer() {
-        return get(KILLS_COUNT_AS_PLAYER::get, false);
+    public static boolean killsDropXp() {
+        return get(KILLS_DROP_XP::get, true);
+    }
+
+    /** Burn time used per tick of combat, 0 when the turret needs no fuel. */
+    public static int fuelPerTick(TurretType type) {
+        if (!type.needsFuel()) {
+            return 0;
+        }
+        double multiplier = get(FUEL_MULTIPLIER::get, 1.0);
+        int base = get(() -> TYPES.get(type).fuelPerTick().get(), type.defaultFuelPerTick());
+        return (int) Math.ceil(base * multiplier);
     }
 
     public static boolean killsDropLoot() {

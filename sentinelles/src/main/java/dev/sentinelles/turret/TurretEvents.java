@@ -6,8 +6,11 @@ import dev.sentinelles.registry.ModDamage;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -31,6 +34,20 @@ public final class TurretEvents {
             event.setCanceled(true);
             event.getPlayer().displayClientMessage(Component.translatable("message.sentinelles.not_yours", turret.ownerName())
                     .withStyle(ChatFormatting.RED), true);
+        }
+    }
+
+    /** Turret arrows: the victim counts as hurt by the owner (or a fake player) so it drops its XP and gear. */
+    @SubscribeEvent
+    public static void onHurt(LivingHurtEvent event) {
+        Entity direct = event.getSource().getDirectEntity();
+        if (direct == null || !(event.getEntity().level() instanceof ServerLevel level)) {
+            return;
+        }
+        CompoundTag data = direct.getPersistentData();
+        if (data.getBoolean(TurretBlockEntity.TURRET_PROJECTILE_TAG)) {
+            TurretBlockEntity.creditKill(level, event.getEntity(),
+                    data.hasUUID(TurretBlockEntity.TURRET_OWNER_TAG) ? data.getUUID(TurretBlockEntity.TURRET_OWNER_TAG) : null);
         }
     }
 

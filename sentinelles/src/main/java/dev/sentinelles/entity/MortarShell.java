@@ -29,9 +29,7 @@ import javax.annotation.Nullable;
  */
 public class MortarShell extends ThrowableItemProjectile {
 
-    public static final float GRAVITY = 0.05F;
-    private static final double LAUNCH_ANGLE = Math.toRadians(58.0);
-    private static final double STEEP_ANGLE = Math.toRadians(72.0);
+    public static final float GRAVITY = (float) dev.sentinelles.turret.Ballistics.SHELL_GRAVITY;
 
     @Nullable
     private BlockPos turretPos;
@@ -68,7 +66,7 @@ public class MortarShell extends ThrowableItemProjectile {
         if (level().isClientSide && tickCount > 1) {
             level().addParticle(ParticleTypes.SMOKE, getX(), getY(), getZ(), 0, 0, 0);
         }
-        if (!level().isClientSide && tickCount > 200) {
+        if (!level().isClientSide && tickCount > 400) {
             discard();
         }
     }
@@ -106,80 +104,6 @@ public class MortarShell extends ThrowableItemProjectile {
                 e.hurt(ModDamage.source(level, ModDamage.TURRET), damage * falloff);
             }
         }
-    }
-
-    // =================================================================== ballistics
-
-    /**
-     * Launch velocity that lands on {@code target}, found by simulating the shell's real flight (same gravity and
-     * drag as the entity). Returns null when the target is out of reach.
-     */
-    @Nullable
-    public static Vec3 solveLaunch(Vec3 from, Vec3 target) {
-        Vec3 v = solveAtAngle(from, target, LAUNCH_ANGLE);
-        return v != null ? v : solveAtAngle(from, target, STEEP_ANGLE);
-    }
-
-    @Nullable
-    private static Vec3 solveAtAngle(Vec3 from, Vec3 target, double angle) {
-        double dx = target.x - from.x;
-        double dz = target.z - from.z;
-        double horizontal = Math.sqrt(dx * dx + dz * dz);
-        if (horizontal < 0.5) {
-            return null;
-        }
-        double low = 0.1;
-        double high = 4.0;
-        if (reach(high, angle, target.y - from.y) < horizontal) {
-            return null;
-        }
-        for (int i = 0; i < 28; i++) {
-            double mid = (low + high) / 2.0;
-            if (reach(mid, angle, target.y - from.y) < horizontal) {
-                low = mid;
-            } else {
-                high = mid;
-            }
-        }
-        double speed = (low + high) / 2.0;
-        double h = speed * Math.cos(angle);
-        return new Vec3(dx / horizontal * h, speed * Math.sin(angle), dz / horizontal * h);
-    }
-
-    /** Horizontal distance covered when the shell comes back down to {@code dy} (relative height). */
-    private static double reach(double speed, double angle, double dy) {
-        double vx = speed * Math.cos(angle);
-        double vy = speed * Math.sin(angle);
-        double x = 0;
-        double y = 0;
-        for (int t = 0; t < 400; t++) {
-            double nx = x + vx;
-            double ny = y + vy;
-            vx *= 0.99;
-            vy = vy * 0.99 - GRAVITY;
-            if (vy < 0 && ny <= dy) {
-                // interpolate the crossing inside this tick
-                double f = (y - dy) / Math.max(1.0E-6, y - ny);
-                return x + (nx - x) * Math.max(0.0, Math.min(1.0, f));
-            }
-            x = nx;
-            y = ny;
-        }
-        return x;
-    }
-
-    /** Ticks of flight until the shell comes back down to {@code targetY}. */
-    public static int flightTicks(Vec3 from, Vec3 velocity, double targetY) {
-        double y = from.y;
-        double vy = velocity.y;
-        for (int t = 1; t < 400; t++) {
-            y += vy;
-            vy = vy * 0.99 - GRAVITY;
-            if (vy < 0 && y <= targetY) {
-                return t;
-            }
-        }
-        return 400;
     }
 
     // =================================================================== save

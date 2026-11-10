@@ -29,8 +29,9 @@ public class TurretMenu extends AbstractContainerMenu {
     public static final int AMMO_X = 9;
     public static final int AMMO_Y = 19;
     public static final int UPGRADE_Y = 41;
-    public static final int INVENTORY_Y = 134;
-    public static final int HOTBAR_Y = 192;
+    public static final int FUEL_Y = 63;
+    public static final int INVENTORY_Y = 142;
+    public static final int HOTBAR_Y = 200;
     private static final int TURRET_SLOTS = TurretInventory.SIZE;
     private static final int PLAYER_SLOTS = 36;
 
@@ -70,6 +71,14 @@ public class TurretMenu extends AbstractContainerMenu {
         }
         for (int i = 0; i < TurretInventory.UPGRADE_SLOTS; i++) {
             addSlot(new SlotItemHandler(inventory, TurretInventory.AMMO_SLOTS + i, AMMO_X + i * 18, UPGRADE_Y));
+        }
+        for (int i = 0; i < TurretInventory.FUEL_SLOTS; i++) {
+            addSlot(new SlotItemHandler(inventory, TurretInventory.FIRST_FUEL + i, AMMO_X + i * 18, FUEL_Y) {
+                @Override
+                public boolean isActive() {
+                    return TurretMenu.this.type.needsFuel();
+                }
+            });
         }
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
@@ -138,11 +147,15 @@ public class TurretMenu extends AbstractContainerMenu {
                 return ItemStack.EMPTY;
             }
         } else if (stack.getItem() instanceof UpgradeItem) {
-            if (!moveItemStackTo(stack, TurretInventory.AMMO_SLOTS, TURRET_SLOTS, false)) {
+            if (!moveItemStackTo(stack, TurretInventory.FIRST_UPGRADE, TurretInventory.FIRST_FUEL, false)) {
                 return ItemStack.EMPTY;
             }
         } else if (type.acceptsAmmo(stack)) {
             if (!moveItemStackTo(stack, 0, TurretInventory.AMMO_SLOTS, false)) {
+                return ItemStack.EMPTY;
+            }
+        } else if (inventory.isFuel(stack)) {
+            if (!moveItemStackTo(stack, TurretInventory.FIRST_FUEL, TurretInventory.SIZE, false)) {
                 return ItemStack.EMPTY;
             }
         } else {
