@@ -1,0 +1,55 @@
+{
+  "parent": "sentinelles:first_blood",
+  "display": {
+    "icon": {
+      "item": "minecraft:nether_star"
+    },
+    "title": {
+      "translate": "advancements.sentinelles.giant_hunter.title"
+    },
+    "description": {
+      "translate": "advancements.sentinelles.giant_hunter.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "turret": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "killing_blow": {
+          "tags": [
+            {
+              "id": "sentinelles:is_turret",
+              "expected": true
+            }
+          ]
+        },
+        "entity": {
+          "type": "#forge:bosses"
+        }
+      }
+    },
+    "arrow": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "killing_blow": {
+          "direct_entity": {
+            "nbt": "{ForgeData:{sentinelles_turret:1b}}"
+          }
+        },
+        "entity": {
+          "type": "#forge:bosses"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "turret",
+      "arrow"
+    ]
+  ]
+}

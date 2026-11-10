@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "item": "sentinelles:turret_frame"
+    },
+    "title": {
+      "translate": "advancements.sentinelles.root.title"
+    },
+    "description": {
+      "translate": "advancements.sentinelles.root.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "background": "sentinelles:textures/block/gun_metal.png"
+  },
+  "criteria": {
+    "frame": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "sentinelles:turret_frame"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "frame"
+    ]
+  ]
+}

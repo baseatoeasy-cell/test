@@ -1,0 +1,37 @@
+{
+  "parent": "sentinelles:root",
+  "display": {
+    "icon": {
+      "item": "sentinelles:blank_module"
+    },
+    "title": {
+      "translate": "advancements.sentinelles.blank_module.title"
+    },
+    "description": {
+      "translate": "advancements.sentinelles.blank_module.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "sentinelles:blank_module"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ]
+}

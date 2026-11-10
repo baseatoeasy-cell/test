@@ -172,13 +172,34 @@ def tex_gold():
     return img
 
 
-def tex_support_orb():
-    img = fill("fff2b8")
+def tex_support_marble():
+    img = fill("ece6da")
+    noise(img, 4, 16)
     yy, xx = np.mgrid[0:16, 0:16]
-    d = np.hypot(xx - 7.5, yy - 7.5)
-    img[..., :3] -= (np.clip(d - 3, 0, 9) * 9)[..., None]
-    img[(np.abs(xx - 7.5) < 1) | (np.abs(yy - 7.5) < 1), :3] = hexa("ff6b7a")[:3]
-    noise(img, 3, 13)
+    vein = np.abs(np.sin((xx * 0.7 + yy * 1.3) * 0.9) * 6 - (yy % 7)) < 0.6
+    img[vein, :3] = hexa("d4b25a")[:3]
+    shade_border(img, 0.82, 1.06)
+    return img
+
+
+def tex_support_crystal():
+    img = fill("ff8fb3")
+    yy, xx = np.mgrid[0:16, 0:16]
+    # vertical gradient + bright facets
+    img[..., :3] += ((15 - yy) * 3.5)[..., None]
+    img[(xx + yy) % 6 == 0, :3] = hexa("ffe3ee")[:3]
+    img[(xx - yy) % 8 == 0, :3] = hexa("e0557f")[:3]
+    img[6:10, 6:10, :3] = hexa("fff4f8")[:3]
+    return img
+
+
+def tex_support_cross():
+    img = fill("e8323f")
+    noise(img, 3, 17)
+    img[0, :, :3] = hexa("ff8a92")[:3]
+    img[:, 0, :3] = hexa("ff8a92")[:3]
+    img[15, :, :3] = hexa("9c1824")[:3]
+    img[:, 15, :3] = hexa("9c1824")[:3]
     return img
 
 
@@ -232,7 +253,9 @@ BLOCK_TEXTURES = {
     "frost_body": tex_frost_body,
     "frost_crystal": tex_frost_crystal,
     "gold_trim": tex_gold,
-    "support_orb": tex_support_orb,
+    "support_marble": tex_support_marble,
+    "support_crystal": tex_support_crystal,
+    "support_cross": tex_support_cross,
     "sculk_shell": tex_sculk_shell,
     "sculk_core": tex_sculk_core,
 }
@@ -243,6 +266,7 @@ BASES = {
     "brass": ("4a4f57", "c99a42", "3d4148"),
     "steel": ("59616c", "45b0e6", "4b525c"),
     "arcane": ("4c4a6b", "a98cf0", "3f3d5c"),
+    "holy": ("e6dfd0", "d4a92c", "d9d1bf"),
     "sculk": ("13272e", "29dfeb", "0d1e24"),
 }
 
@@ -265,9 +289,11 @@ def face_uv(direction, frm, to, seed):
     return [round(u0, 3), round(v0, 3), round(u0 + w, 3), round(v0 + h, 3)]
 
 
-def element(frm, to, tex, faces=None, seed=0):
+def element(frm, to, tex, faces=None, seed=0, rotation=None):
     """faces: optional {direction: texture key} overrides (e.g. the barrel's muzzle)."""
     out = {"from": frm, "to": to, "faces": {}}
+    if rotation:
+        out["rotation"] = rotation
     for i, d in enumerate(("north", "east", "south", "west", "up", "down")):
         t = (faces or {}).get(d, tex)
         if (faces or {}).get(d) is not None and d in ("north", "south"):
@@ -353,13 +379,26 @@ HEADS = {
         ],
     },
     "support": {
-        "textures": {"gold": f"{MOD}:block/gold_trim", "orb": f"{MOD}:block/support_orb"},
+        # a marble and gold shrine: four pillars, a rose healing crystal inside, a red cross floating on top
+        "textures": {"gold": f"{MOD}:block/gold_trim", "marble": f"{MOD}:block/support_marble",
+                     "crystal": f"{MOD}:block/support_crystal", "cross": f"{MOD}:block/support_cross"},
         "elements": [
-            element([5, 8, 5], [11, 11, 11], "gold", seed=1),
-            element([6, 11, 6], [10, 15, 10], "orb", seed=2),
-            element([3, 12.5, 7.5], [13, 13.5, 8.5], "gold", seed=3),
-            element([7.5, 12.5, 3], [8.5, 13.5, 13], "gold", seed=4),
-            element([7, 15, 7], [9, 17, 9], "orb", seed=5),
+            element([4, 8, 4], [12, 9.5, 12], "gold", seed=1),
+            element([4, 9.5, 4], [5.5, 14, 5.5], "marble", seed=2),
+            element([10.5, 9.5, 4], [12, 14, 5.5], "marble", seed=3),
+            element([4, 9.5, 10.5], [5.5, 14, 12], "marble", seed=4),
+            element([10.5, 9.5, 10.5], [12, 14, 12], "marble", seed=5),
+            element([4, 14, 4], [12, 15, 5.5], "gold", seed=6),
+            element([4, 14, 10.5], [12, 15, 12], "gold", seed=7),
+            element([4, 14, 5.5], [5.5, 15, 10.5], "gold", seed=8),
+            element([10.5, 14, 5.5], [12, 15, 10.5], "gold", seed=9),
+            element([6.5, 9.5, 6.5], [9.5, 13, 9.5], "crystal", seed=10,
+                    rotation={"angle": 45, "axis": "y", "origin": [8, 12, 8]}),
+            element([7.25, 13, 7.25], [8.75, 14.5, 8.75], "crystal", seed=11,
+                    rotation={"angle": 45, "axis": "y", "origin": [8, 12, 8]}),
+            element([7.25, 16, 7.25], [8.75, 20.5, 8.75], "cross", seed=12),
+            element([5.75, 17.75, 7.25], [10.25, 19.25, 8.75], "cross", seed=13),
+            element([7.25, 17.75, 5.75], [8.75, 19.25, 10.25], "cross", seed=14),
         ],
     },
     "sculk": {
@@ -377,10 +416,11 @@ HEADS = {
 }
 
 TYPE_BASE = {"crossbow": "wood", "gatling": "brass", "mortar": "brass", "flak": "brass",
-             "tesla": "steel", "frost": "arcane", "support": "arcane", "sculk": "sculk"}
+             "tesla": "steel", "frost": "arcane", "support": "holy", "sculk": "sculk"}
 
 BASE_METAL = {"wood": "minecraft:block/iron_block", "brass": f"{MOD}:block/gun_metal",
               "steel": f"{MOD}:block/gun_metal", "arcane": f"{MOD}:block/gun_metal",
+              "holy": f"{MOD}:block/gold_trim",
               "sculk": f"{MOD}:block/sculk_shell"}
 
 ITEM_DISPLAY = {
@@ -588,7 +628,7 @@ def make_item_textures():
 # =========================================================================== GUI
 
 def make_gui():
-    W, H = 176, 216
+    W, H = 176, 224
     img = np.zeros((256, 256, 4))
     panel = np.zeros((H, W, 4))
     panel[:, :] = hexa("c6c6c6")
@@ -626,17 +666,19 @@ def make_gui():
     for i in range(4):
         slot(8 + i * 18, 18)     # ammo
         slot(8 + i * 18, 40)     # modules
+    for i in range(2):
+        slot(8 + i * 18, 62)     # fuel
     # little "+" marks under the module row (upgrade hint)
     for i in range(4):
         cx = 8 + i * 18 + 8
         panel[59, cx - 1:cx + 2, :3] = hexa("6f6f6f")[:3]
         panel[58:61, cx, :3] = hexa("6f6f6f")[:3]
-    inset(5, 86, 166, 46)        # info area
+    inset(5, 92, 166, 46)        # info area
     for row in range(3):
         for col in range(9):
-            slot(7 + col * 18, 133 + row * 18)
+            slot(7 + col * 18, 141 + row * 18)
     for col in range(9):
-        slot(7 + col * 18, 191)
+        slot(7 + col * 18, 199)
     img[0:H, 0:W] = panel
     save(img, "textures", "gui", "turret.png")
 

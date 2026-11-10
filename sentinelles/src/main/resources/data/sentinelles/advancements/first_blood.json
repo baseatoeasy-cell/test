@@ -1,0 +1,49 @@
+{
+  "parent": "sentinelles:crossbow_turret",
+  "display": {
+    "icon": {
+      "item": "minecraft:bone"
+    },
+    "title": {
+      "translate": "advancements.sentinelles.first_blood.title"
+    },
+    "description": {
+      "translate": "advancements.sentinelles.first_blood.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "turret": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "killing_blow": {
+          "tags": [
+            {
+              "id": "sentinelles:is_turret",
+              "expected": true
+            }
+          ]
+        }
+      }
+    },
+    "arrow": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "killing_blow": {
+          "direct_entity": {
+            "nbt": "{ForgeData:{sentinelles_turret:1b}}"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "turret",
+      "arrow"
+    ]
+  ]
+}

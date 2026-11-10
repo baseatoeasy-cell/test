@@ -1,0 +1,37 @@
+{
+  "parent": "sentinelles:bullets",
+  "display": {
+    "icon": {
+      "item": "sentinelles:gatling_turret"
+    },
+    "title": {
+      "translate": "advancements.sentinelles.gatling_turret.title"
+    },
+    "description": {
+      "translate": "advancements.sentinelles.gatling_turret.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "sentinelles:gatling_turret"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ]
+}

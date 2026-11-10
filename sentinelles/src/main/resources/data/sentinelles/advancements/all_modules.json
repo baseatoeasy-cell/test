@@ -1,0 +1,82 @@
+{
+  "parent": "sentinelles:blank_module",
+  "display": {
+    "icon": {
+      "item": "sentinelles:speed_module"
+    },
+    "title": {
+      "translate": "advancements.sentinelles.all_modules.title"
+    },
+    "description": {
+      "translate": "advancements.sentinelles.all_modules.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "range": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "sentinelles:range_module"
+            ]
+          }
+        ]
+      }
+    },
+    "speed": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "sentinelles:speed_module"
+            ]
+          }
+        ]
+      }
+    },
+    "damage": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "sentinelles:damage_module"
+            ]
+          }
+        ]
+      }
+    },
+    "efficiency": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "sentinelles:efficiency_module"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "range"
+    ],
+    [
+      "speed"
+    ],
+    [
+      "damage"
+    ],
+    [
+      "efficiency"
+    ]
+  ]
+}

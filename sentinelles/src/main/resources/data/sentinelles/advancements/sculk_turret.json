@@ -1,0 +1,37 @@
+{
+  "parent": "sentinelles:tesla_turret",
+  "display": {
+    "icon": {
+      "item": "sentinelles:sculk_turret"
+    },
+    "title": {
+      "translate": "advancements.sentinelles.sculk_turret.title"
+    },
+    "description": {
+      "translate": "advancements.sentinelles.sculk_turret.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "sentinelles:sculk_turret"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ]
+}

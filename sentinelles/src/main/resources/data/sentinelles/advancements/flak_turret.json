@@ -1,0 +1,37 @@
+{
+  "parent": "sentinelles:bullets",
+  "display": {
+    "icon": {
+      "item": "sentinelles:flak_turret"
+    },
+    "title": {
+      "translate": "advancements.sentinelles.flak_turret.title"
+    },
+    "description": {
+      "translate": "advancements.sentinelles.flak_turret.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "sentinelles:flak_turret"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ]
+}

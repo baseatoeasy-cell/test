@@ -1,0 +1,55 @@
+{
+  "parent": "sentinelles:flak_turret",
+  "display": {
+    "icon": {
+      "item": "minecraft:phantom_membrane"
+    },
+    "title": {
+      "translate": "advancements.sentinelles.clear_skies.title"
+    },
+    "description": {
+      "translate": "advancements.sentinelles.clear_skies.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "turret": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "killing_blow": {
+          "tags": [
+            {
+              "id": "sentinelles:is_turret",
+              "expected": true
+            }
+          ]
+        },
+        "entity": {
+          "type": "minecraft:phantom"
+        }
+      }
+    },
+    "arrow": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "killing_blow": {
+          "direct_entity": {
+            "nbt": "{ForgeData:{sentinelles_turret:1b}}"
+          }
+        },
+        "entity": {
+          "type": "minecraft:phantom"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "turret",
+      "arrow"
+    ]
+  ]
+}

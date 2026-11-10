@@ -1,0 +1,142 @@
+{
+  "parent": "sentinelles:root",
+  "display": {
+    "icon": {
+      "item": "sentinelles:gatling_turret"
+    },
+    "title": {
+      "translate": "advancements.sentinelles.arsenal.title"
+    },
+    "description": {
+      "translate": "advancements.sentinelles.arsenal.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "crossbow": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "sentinelles:crossbow_turret"
+            ]
+          }
+        ]
+      }
+    },
+    "gatling": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "sentinelles:gatling_turret"
+            ]
+          }
+        ]
+      }
+    },
+    "mortar": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "sentinelles:mortar_turret"
+            ]
+          }
+        ]
+      }
+    },
+    "flak": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "sentinelles:flak_turret"
+            ]
+          }
+        ]
+      }
+    },
+    "tesla": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "sentinelles:tesla_turret"
+            ]
+          }
+        ]
+      }
+    },
+    "frost": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "sentinelles:frost_turret"
+            ]
+          }
+        ]
+      }
+    },
+    "support": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "sentinelles:support_turret"
+            ]
+          }
+        ]
+      }
+    },
+    "sculk": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "sentinelles:sculk_turret"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "crossbow"
+    ],
+    [
+      "gatling"
+    ],
+    [
+      "mortar"
+    ],
+    [
+      "flak"
+    ],
+    [
+      "tesla"
+    ],
+    [
+      "frost"
+    ],
+    [
+      "support"
+    ],
+    [
+      "sculk"
+    ]
+  ]
+}

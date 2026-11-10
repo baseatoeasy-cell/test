@@ -208,6 +208,9 @@ def tags():
     write({"replace": False, "values": [f"{MOD}:turret_sonic"]}, "minecraft", "tags", "damage_type", "bypasses_armor.json")
     write({"replace": False, "values": [f"{MOD}:turret_sonic"]}, "minecraft", "tags", "damage_type",
           "bypasses_enchantments.json")
+    write({"replace": False, "values": [f"{MOD}:turret", f"{MOD}:turret_sonic"]}, MOD, "tags", "damage_type",
+          "is_turret.json")
+    write({"replace": False, "values": [f"{MOD}:turret_sonic"]}, MOD, "tags", "damage_type", "is_sonic.json")
 
 
 def damage_types():
@@ -216,7 +219,89 @@ def damage_types():
           "turret_sonic.json")
 
 
+# =========================================================================== advancements
+
+TURRET_KILL = {"tags": [{"id": f"{MOD}:is_turret", "expected": True}]}
+ARROW_KILL = {"direct_entity": {"nbt": "{ForgeData:{sentinelles_turret:1b}}"}}
+
+
+def has(*items):
+    return {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": list(items)}]}}
+
+
+def turret_kills(entity=None, blow=None):
+    """Criteria for 'killed by one of my turrets' (owner online gets the kill credit)."""
+    out = {}
+    for name, b in (("turret", blow or TURRET_KILL), ("arrow", ARROW_KILL)):
+        if blow is not None and name == "arrow":
+            continue
+        cond = {"killing_blow": b}
+        if entity:
+            cond["entity"] = entity
+        out[name] = {"trigger": "minecraft:player_killed_entity", "conditions": cond}
+    return out
+
+
+def advancement(name, parent, icon, criteria, frame="task", requirements=None, hidden=False, background=None):
+    display = {
+        "icon": {"item": icon},
+        "title": {"translate": f"advancements.{MOD}.{name}.title"},
+        "description": {"translate": f"advancements.{MOD}.{name}.description"},
+        "frame": frame,
+        "show_toast": True,
+        "announce_to_chat": True,
+        "hidden": hidden,
+    }
+    if background:
+        display["background"] = background
+    data = {}
+    if parent:
+        data["parent"] = f"{MOD}:{parent}"
+    data["display"] = display
+    data["criteria"] = criteria
+    data["requirements"] = requirements or [list(criteria.keys())]
+    write(data, MOD, "advancements", name + ".json")
+
+
+def advancements():
+    t = lambda n: f"{MOD}:{n}_turret"
+    advancement("root", None, f"{MOD}:turret_frame", {"frame": has(f"{MOD}:turret_frame")},
+                background=f"{MOD}:textures/block/gun_metal.png")
+    # early game and first kills
+    advancement("crossbow_turret", "root", t("crossbow"), {"has": has(t("crossbow"))})
+    advancement("first_blood", "crossbow_turret", "minecraft:bone", turret_kills())
+    advancement("defuse", "first_blood", "minecraft:creeper_head", turret_kills({"type": "minecraft:creeper"}))
+    advancement("raid_defense", "first_blood", "minecraft:crossbow",
+                turret_kills({"type": "#minecraft:raiders"}), frame="goal")
+    advancement("giant_hunter", "first_blood", "minecraft:nether_star",
+                turret_kills({"type": "#forge:bosses"}), frame="challenge")
+    # Create branch
+    advancement("bullets", "root", f"{MOD}:bullets", {"has": has(f"{MOD}:bullets")})
+    advancement("gatling_turret", "bullets", t("gatling"), {"has": has(t("gatling"))})
+    advancement("flak_turret", "bullets", t("flak"), {"has": has(t("flak"))})
+    advancement("clear_skies", "flak_turret", "minecraft:phantom_membrane",
+                turret_kills({"type": "minecraft:phantom"}), frame="goal")
+    advancement("mortar_shell", "bullets", f"{MOD}:mortar_shell", {"has": has(f"{MOD}:mortar_shell")})
+    advancement("mortar_turret", "mortar_shell", t("mortar"), {"has": has(t("mortar"))})
+    # energy and magic
+    advancement("tesla_turret", "root", t("tesla"), {"has": has(t("tesla"))})
+    advancement("frost_turret", "root", t("frost"), {"has": has(t("frost"))})
+    advancement("support_turret", "root", t("support"), {"has": has(t("support"))})
+    # modules
+    advancement("blank_module", "root", f"{MOD}:blank_module", {"has": has(f"{MOD}:blank_module")})
+    modules = {m: has(f"{MOD}:{m}_module") for m in ("range", "speed", "damage", "efficiency")}
+    advancement("all_modules", "blank_module", f"{MOD}:speed_module", modules, frame="goal",
+                requirements=[[m] for m in modules])
+    # endgame
+    advancement("sculk_turret", "tesla_turret", t("sculk"), {"has": has(t("sculk"))}, frame="challenge")
+    advancement("total_silence", "sculk_turret", "minecraft:echo_shard",
+                turret_kills(blow={"tags": [{"id": f"{MOD}:is_sonic", "expected": True}]}), frame="goal")
+    arsenal = {ty: has(t(ty)) for ty in TYPES}
+    advancement("arsenal", "root", t("gatling"), arsenal, frame="challenge", requirements=[[k] for k in arsenal])
+
+
 if __name__ == "__main__":
+    advancements()
     recipes()
     loot_tables()
     tags()

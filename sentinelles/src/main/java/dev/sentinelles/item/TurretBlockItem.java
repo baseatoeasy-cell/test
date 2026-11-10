@@ -34,6 +34,9 @@ public class TurretBlockItem extends BlockItem {
         tooltip.add(Component.translatable("tooltip.sentinelles." + type.id() + ".role").withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.translatable("tooltip.sentinelles.resource." + type.resource().name().toLowerCase(Locale.ROOT))
                 .withStyle(ChatFormatting.DARK_AQUA));
+        if (type.needsFuel()) {
+            tooltip.add(Component.translatable("tooltip.sentinelles.needs_fuel").withStyle(ChatFormatting.GOLD));
+        }
         if (!Screen.hasShiftDown()) {
             tooltip.add(Component.translatable("tooltip.sentinelles.hold_shift").withStyle(ChatFormatting.DARK_GRAY));
             return;

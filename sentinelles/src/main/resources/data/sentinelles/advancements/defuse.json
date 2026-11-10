@@ -1,0 +1,55 @@
+{
+  "parent": "sentinelles:first_blood",
+  "display": {
+    "icon": {
+      "item": "minecraft:creeper_head"
+    },
+    "title": {
+      "translate": "advancements.sentinelles.defuse.title"
+    },
+    "description": {
+      "translate": "advancements.sentinelles.defuse.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "turret": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "killing_blow": {
+          "tags": [
+            {
+              "id": "sentinelles:is_turret",
+              "expected": true
+            }
+          ]
+        },
+        "entity": {
+          "type": "minecraft:creeper"
+        }
+      }
+    },
+    "arrow": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "killing_blow": {
+          "direct_entity": {
+            "nbt": "{ForgeData:{sentinelles_turret:1b}}"
+          }
+        },
+        "entity": {
+          "type": "minecraft:creeper"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "turret",
+      "arrow"
+    ]
+  ]
+}

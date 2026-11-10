@@ -1,0 +1,37 @@
+{
+  "parent": "sentinelles:bullets",
+  "display": {
+    "icon": {
+      "item": "sentinelles:mortar_shell"
+    },
+    "title": {
+      "translate": "advancements.sentinelles.mortar_shell.title"
+    },
+    "description": {
+      "translate": "advancements.sentinelles.mortar_shell.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "sentinelles:mortar_shell"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ]
+}

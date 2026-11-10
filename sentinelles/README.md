@@ -9,22 +9,31 @@ Le mod n'a aucune dépendance obligatoire.
 
 | Tourelle | Branche | Ressource | Rôle |
 |---|---|---|---|
-| Arbalète | Début | Flèches (normales, à effets, spectrales) | Tourelle de départ, vraies flèches |
-| Gatling | Create | Munitions | Tir très rapide, surchauffe |
-| Mortier | Create | Obus | Tir en cloche par-dessus les murs, dégâts de zone, portée minimale 5 blocs |
-| Flak | Create | Munitions (2/tir) | Anti-aérien uniquement, explosion autour de la cible |
+| Arbalète | Début | Flèches (normales, à effets, spectrales) + combustible | Tourelle de départ, vraies flèches |
+| Gatling | Create | Munitions + combustible | Tir très rapide, surchauffe |
+| Mortier | Create | Obus + combustible | Tir très en cloche par-dessus les murs, vise jusqu'à 40 blocs plus haut, dégâts de zone, pas à moins de 5 blocs |
+| Flak | Create | Munitions (2/tir) + combustible | Anti-aérien uniquement, explosion autour de la cible |
 | Tesla | Mekanism | Énergie FE | Éclair qui rebondit sur 4 cibles |
 | Givre | Magie | Carburant arcanique | Ralentit et gèle en zone |
-| Soutien | Magie | Carburant arcanique | Soigne les alliés, ne tire jamais |
+| Soutien | Magie | Énergie FE (400/impulsion) | Soigne les alliés, ne tire jamais |
 | Sculk | Endgame | Énergie FE (25 000/tir) | Onde sonique : traverse les murs, ignore l'armure |
 
-Carburant arcanique : lapis, éclat d'améthyste, gemme de Source (Ars Nouveau), essence arcanique (Iron's Spells)
+**Combustible** (arbalète, gatling, mortier, flak) : tout combustible de four, de n'importe quel mod (charbon,
+bois, bâtons de Blaze, seau de lave...). Il ne brûle que quand la tourelle a une cible : une tourelle en veille ne
+consomme rien. Consommation par tick de combat : 1 (arbalète, mortier) ou 2 (gatling, flak), soit 80 s ou 40 s de
+combat par charbon.
+
+**Tir sûr** : une tourelle ne tire que si le tir va toucher. Ligne de vue dégagée pour les tirs instantanés,
+trajectoire complète simulée pour les flèches et les obus (pas de mur, pas d'allié ni de passant sur le chemin).
+
+Carburant arcanique (givre) : lapis, éclat d'améthyste, gemme de Source (Ars Nouveau), essence arcanique (Iron's Spells)
 = 4 charges ; bloc de lapis = 36 charges. Modifiable avec les tags `sentinelles:arcane_fuel` et
 `sentinelles:arcane_fuel_rich` (data pack ou KubeJS).
 
 ## Le menu (clic droit)
 
-- 4 emplacements de munitions / carburant (les hoppers, Create, AE2 et Refined Storage peuvent les remplir).
+- 4 emplacements de munitions / carburant et 2 de combustible (les hoppers, Create, AE2 et Refined Storage peuvent
+  les remplir).
 - 4 emplacements de **modules** : portée (+20 %), cadence (-20 % de délai), puissance (+25 %), efficacité.
 - Boutons : **Hostiles / Passifs / Joueurs** (ce que la tourelle vise), **Cible** (proche, faible, fort),
   **Redstone** (ignorée, active avec un signal, ou éteinte par un signal).
@@ -45,18 +54,32 @@ machine (déployeur Create) appartient au premier joueur qui l'ouvre.
 ## Équilibrage anti-abus (par défaut)
 
 - Dégâts × 0,3 contre les boss (tag `forge:bosses`, `sentinelles:bosses`, ou 150 PV max et plus).
-- Les kills des tourelles ne donnent **pas d'XP** ni le butin réservé aux joueurs (pas de ferme gratuite).
+- Les mobs tués par une tourelle lâchent **leur XP, leur équipement et leur butin** comme s'ils avaient été tués par un
+  joueur (le kill est crédité au propriétaire s'il est connecté, sinon à un faux joueur).
 - 24 tourelles max par joueur, dont 3 tourelles sculk.
 - Les tourelles ne cassent jamais de blocs.
 - Les tourelles à tir instantané voient et tirent **à travers le verre** (pratique pour garder ses fenêtres) ;
   l'arbalète, qui tire de vraies flèches, a besoin d'un passage libre.
+
+## Succès
+
+20 succès dans l'onglet « Sentinelles » : fabrication de chaque tourelle, des munitions et des modules, premiers
+kills, creeper désamorcé, défense de raid, phantom abattu, boss achevé, onde sonique, arsenal complet...
+
+## Langues
+
+Tout le mod est traduit en français (`fr_fr`) et en anglais (`en_us`) : chaque joueur le voit dans la langue de son
+jeu.
 
 ## Configuration
 
 Fichier : `world/serverconfig/sentinelles-server.toml` sur le serveur (créé au premier lancement).
 Pour l'appliquer aux nouveaux mondes, copiez-le dans `defaultconfigs/`. Forge l'envoie aux joueurs à la connexion.
 
-Réglages : PvP autorisé ou non, intervalle de recherche de cible (performance), limites par joueur, protection,
+Après une mise à jour qui change des valeurs par défaut (1.0 → 1.1 : soutien en FE, XP activée), supprimez l'ancien
+fichier pour le régénérer.
+
+Réglages : PvP autorisé ou non, combustible (multiplicateur et consommation par tourelle), intervalle de recherche de cible (performance), limites par joueur, protection,
 volume, multiplicateur boss, XP / butin des kills, chauffe, et pour **chaque tourelle** : activée, dégâts,
 portée, délai entre tirs, coût par tir.
 

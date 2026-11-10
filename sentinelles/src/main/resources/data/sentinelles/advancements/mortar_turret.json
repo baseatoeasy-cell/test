@@ -1,0 +1,37 @@
+{
+  "parent": "sentinelles:mortar_shell",
+  "display": {
+    "icon": {
+      "item": "sentinelles:mortar_turret"
+    },
+    "title": {
+      "translate": "advancements.sentinelles.mortar_turret.title"
+    },
+    "description": {
+      "translate": "advancements.sentinelles.mortar_turret.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "sentinelles:mortar_turret"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ]
+}

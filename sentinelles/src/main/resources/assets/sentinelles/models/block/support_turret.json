@@ -1,10 +1,10 @@
 {
   "textures": {
-    "side": "sentinelles:block/base_side_arcane",
-    "top": "sentinelles:block/base_top_arcane",
-    "trim": "sentinelles:block/base_top_arcane",
-    "metal": "sentinelles:block/gun_metal",
-    "particle": "sentinelles:block/base_side_arcane"
+    "side": "sentinelles:block/base_side_holy",
+    "top": "sentinelles:block/base_top_holy",
+    "trim": "sentinelles:block/base_top_holy",
+    "metal": "sentinelles:block/gold_trim",
+    "particle": "sentinelles:block/base_side_holy"
   },
   "elements": [
     {
