@@ -13,6 +13,7 @@ Le mod n'a aucune dépendance obligatoire.
 | Gatling | Create | Munitions + combustible | Tir très rapide, surchauffe |
 | Mortier | Create | Obus + combustible | Tir très en cloche par-dessus les murs, vise jusqu'à 40 blocs plus haut, dégâts de zone, pas à moins de 5 blocs |
 | Flak | Create | Munitions (2/tir) + combustible | Anti-aérien uniquement, explosion autour de la cible |
+| Aquatique | Create | Harpons | Ne vise que ce qui est dans l'eau (nageurs, noyés, gardiens, passagers de bateaux), tire sous l'eau et attire sa cible |
 | Tesla | Mekanism | Énergie FE | Éclair qui rebondit sur 4 cibles |
 | Givre | Magie | Carburant arcanique | Ralentit et gèle en zone |
 | Soutien | Magie | Énergie FE (400/impulsion) | Soigne les alliés, ne tire jamais |
@@ -22,6 +23,9 @@ Le mod n'a aucune dépendance obligatoire.
 bois, bâtons de Blaze, seau de lave...). Il ne brûle que quand la tourelle a une cible : une tourelle en veille ne
 consomme rien. Consommation par tick de combat : 1 (arbalète, mortier) ou 2 (gatling, flak), soit 80 s ou 40 s de
 combat par charbon.
+
+**Eau** : toutes les tourelles se posent sous l'eau, mais seule l'aquatique voit et tire à travers l'eau. Les flèches
+s'y arrêtent et les obus explosent à sa surface.
 
 **Tir sûr** : une tourelle ne tire que si le tir va toucher. Ligne de vue dégagée pour les tirs instantanés,
 trajectoire complète simulée pour les flèches et les obus (pas de mur, pas d'allié ni de passant sur le chemin).
@@ -63,7 +67,7 @@ machine (déployeur Create) appartient au premier joueur qui l'ouvre.
 
 ## Succès
 
-20 succès dans l'onglet « Sentinelles » : fabrication de chaque tourelle, des munitions et des modules, premiers
+23 succès dans l'onglet « Sentinelles » : fabrication de chaque tourelle, des munitions et des modules, premiers
 kills, creeper désamorcé, défense de raid, phantom abattu, boss achevé, onde sonique, arsenal complet...
 
 ## Langues
@@ -85,11 +89,27 @@ portée, délai entre tirs, coût par tir.
 
 ## Recettes
 
-Les recettes utilisent les objets de Create, Mekanism, Ars Nouveau, Iron's Spells et Deeper and Darker quand ces
-mods sont présents ; sinon une recette vanilla prend le relais automatiquement. Voir JEI en jeu.
+Chaque tourelle a deux recettes : une avec les objets de Create, Mekanism, Ars Nouveau, Iron's Spells ou Deeper and
+Darker, active quand ces mods sont là, et une recette **vanilla** qui prend le relais automatiquement s'il en manque
+un. Un test automatique vérifie à chaque compilation que tout se fabrique sans aucun autre mod. Voir JEI en jeu.
+
+| Tourelle | Avec les mods | En vanilla |
+|---|---|---|
+| Arbalète | (vanilla) | arbalète, distributeur, planches, fer |
+| Gatling | laiton, mécanisme de précision, alliage d'andésite, boîtier en laiton (Create) | distributeur, redstone, bloc de fer |
+| Mortier | alliage d'andésite, roues dentées, boîtier en andésite (Create) | chaudron, pistons, pierre lisse |
+| Flak | laiton, mécanismes de précision, boîtier en laiton (Create) | longue-vue, distributeurs, blocs de fer |
+| Aquatique | mécanisme de précision, boîtier en cuivre (Create) | coquille de nautile, distributeur |
+| Tesla | alliage infusé, circuits, acier, tablette d'énergie (Mekanism) | blocs de cuivre et de redstone, diamant |
+| Givre | bloc de gemme de Source (Ars) ou essence arcanique (Iron's) | bloc de lapis |
+| Soutien | bloc de gemme de Source (Ars) ou essence arcanique (Iron's) | pomme dorée |
+| Sculk | carapace du Warden, cœur des profondeurs (Deeper and Darker) | catalyseur sculk, étoile du Nether |
 
 ## Pour les développeurs
 
 - Compilation : `./gradlew build` (Java 17), ou le workflow GitHub `Build Sentinelles`.
+- Tests en jeu : `./gradlew runGameTestServer` lance un serveur Forge, joue les 11 scénarios de
+  `SentinellesGameTests` (tirs réels, alliés épargnés, combustible, mur, eau, XP, recettes vanilla) et s'arrête.
+  Le workflow GitHub les lance à chaque compilation.
 - `tools/make_assets.py` régénère textures, modèles et interface ; `tools/make_data.py` les recettes, tags et
   tables de butin.
