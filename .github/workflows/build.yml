@@ -2,6 +2,9 @@ name: Build the mod
 
 on:
   push:
+    paths-ignore:
+      - 'sentinelles/**'
+      - '.github/workflows/build-sentinelles.yml'
   workflow_dispatch:
 
 jobs:

@@ -1,0 +1,1112 @@
+package dev.sentinelles.turret;
+
+import dev.sentinelles.config.SConfig;
+import dev.sentinelles.entity.MortarShell;
+import dev.sentinelles.item.UpgradeItem;
+import dev.sentinelles.menu.TurretMenu;
+import dev.sentinelles.registry.ModBlocks;
+import dev.sentinelles.registry.ModDamage;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.Connection;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.projectile.Arrow;
+import net.minecraft.world.entity.projectile.SpectralArrow;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerData;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.scores.PlayerTeam;
+import net.minecraftforge.common.capabilities.Capability;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
+import net.minecraftforge.common.util.LazyOptional;
+import net.minecraftforge.energy.IEnergyStorage;
+import net.minecraftforge.items.IItemHandler;
+import net.minecraftforge.items.wrapper.RangedWrapper;
+
+import javax.annotation.Nullable;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.UUID;
+
+/**
+ * Brain of every turret.
+ * <p>
+ * Server side: finds a target every few ticks (not every tick), keeps it while it stays valid, fires when the
+ * cooldown is over and the turret has ammunition / fuel / energy. Hitscan weapons (gatling, flak, tesla, frost,
+ * sculk) create no entity at all; only the crossbow (arrows) and the mortar (shells) spawn projectiles.
+ * <p>
+ * Client side: only the head animation and the shot effects. The server sends the current target's id when it
+ * changes (block update) and one block event per shot.
+ */
+public class TurretBlockEntity extends BlockEntity implements MenuProvider {
+
+    // ---- block events (server -> clients), parameter = entity id
+    public static final int EVENT_SHOT = 1;
+    public static final int EVENT_CHAIN = 2;
+    public static final int EVENT_FLAK = 3;
+    public static final int EVENT_SONIC = 4;
+    public static final int EVENT_CHARGE = 5;
+    public static final int EVENT_HEAL = 6;
+
+    // ---- status shown in the menu
+    public static final int STATUS_IDLE = 0;
+    public static final int STATUS_ACTIVE = 1;
+    public static final int STATUS_NO_AMMO = 2;
+    public static final int STATUS_NO_ENERGY = 3;
+    public static final int STATUS_OVERHEATED = 4;
+    public static final int STATUS_REDSTONE = 5;
+    public static final int STATUS_DISABLED = 6;
+    public static final int STATUS_CHARGING = 7;
+
+    // ---- synced menu data
+    public static final int DATA_FLAGS = 0;
+    public static final int DATA_PRIORITY = 1;
+    public static final int DATA_REDSTONE = 2;
+    public static final int DATA_ENERGY_PERMILLE = 3;
+    public static final int DATA_ENERGY_K = 4;
+    public static final int DATA_HEAT = 5;
+    public static final int DATA_CHARGES = 6;
+    public static final int DATA_STATUS = 7;
+    public static final int DATA_AMMO = 8;
+    public static final int DATA_COUNT = 9;
+
+    public static final int MAX_HEAT = 100;
+    private static final int HEAT_RESUME = 30;
+    private static final int SCULK_CHARGE_TICKS = 34;
+    private static final int TESLA_CHAIN = 4;
+    public static final String TURRET_PROJECTILE_TAG = "sentinelles_turret";
+
+    private final TurretType type;
+    private final TurretInventory inventory;
+    private final TurretEnergy energy;
+    private final IItemHandler automationInput;
+    private LazyOptional<IItemHandler> itemCap;
+    private LazyOptional<IEnergyStorage> energyCap;
+
+    // ---- owner
+    @Nullable
+    private UUID owner;
+    private String ownerName = "";
+
+    // ---- settings (menu)
+    private boolean targetHostile = true;
+    private boolean targetPassive = false;
+    private boolean targetPlayers = false;
+    private TargetPriority priority = TargetPriority.CLOSEST;
+    private RedstoneMode redstone = RedstoneMode.IGNORE;
+
+    // ---- server state
+    private int cooldown;
+    private int scanTimer;
+    private int idleScans;
+    private int heat;
+    private boolean overheated;
+    private int charges;
+    private int chargeTicks;
+    private boolean powered;
+    private int status;
+    @Nullable
+    private LivingEntity target;
+    private int rangeModules;
+    private int speedModules;
+    private int damageModules;
+    private int efficiencyModules;
+
+    // ---- synced to clients
+    private int syncedTargetId = -1;
+
+    // ---- client animation (degrees)
+    public float yaw;
+    public float pitch;
+    public float prevYaw;
+    public float prevPitch;
+    public int recoil;
+    private int lastChainId = -1;
+
+    private final ContainerData data = new ContainerData() {
+        @Override
+        public int get(int index) {
+            return switch (index) {
+                case DATA_FLAGS -> (targetHostile ? 1 : 0) | (targetPassive ? 2 : 0) | (targetPlayers ? 4 : 0)
+                        | (SConfig.allowPlayerTargeting() ? 8 : 0);
+                case DATA_PRIORITY -> priority.ordinal();
+                case DATA_REDSTONE -> redstone.ordinal();
+                case DATA_ENERGY_PERMILLE -> energy.getMaxEnergyStored() <= 0 ? 0
+                        : (int) (1000L * energy.getEnergyStored() / energy.getMaxEnergyStored());
+                case DATA_ENERGY_K -> energy.getEnergyStored() / 1000;
+                case DATA_HEAT -> heat;
+                case DATA_CHARGES -> Math.min(charges, Short.MAX_VALUE);
+                case DATA_STATUS -> status;
+                case DATA_AMMO -> inventory.countAmmo();
+                default -> 0;
+            };
+        }
+
+        @Override
+        public void set(int index, int value) {
+            // read-only: the server is the authority, the menu buttons go through clickMenuButton
+        }
+
+        @Override
+        public int getCount() {
+            return DATA_COUNT;
+        }
+    };
+
+    public TurretBlockEntity(BlockPos pos, BlockState state) {
+        super(ModBlocks.TURRET_ENTITY.get(), pos, state);
+        this.type = state.getBlock() instanceof TurretBlock block ? block.type() : TurretType.CROSSBOW;
+        this.inventory = new TurretInventory(type, this::onInventoryChanged);
+        this.energy = new TurretEnergy(Math.max(1, type.energyCapacity()), this::setChanged);
+        this.automationInput = new RangedWrapper(inventory, 0, TurretInventory.AMMO_SLOTS) {
+            @Override
+            public ItemStack extractItem(int slot, int amount, boolean simulate) {
+                return ItemStack.EMPTY; // hoppers / pipes may fill a turret, never empty it
+            }
+        };
+        this.itemCap = LazyOptional.of(() -> automationInput);
+        this.energyCap = LazyOptional.of(() -> energy);
+        this.scanTimer = (int) (Math.abs(pos.asLong()) % 10); // spreads the scans of many turrets over ticks
+    }
+
+    // =================================================================== accessors
+
+    public TurretType type() {
+        return type;
+    }
+
+    public TurretInventory inventory() {
+        return inventory;
+    }
+
+    public ContainerData data() {
+        return data;
+    }
+
+    @Nullable
+    public UUID owner() {
+        return owner;
+    }
+
+    public String ownerName() {
+        return ownerName;
+    }
+
+    public void setOwner(@Nullable UUID id, String name) {
+        this.owner = id;
+        this.ownerName = name == null ? "" : name;
+        setChanged();
+        syncToClients();
+    }
+
+    private void onInventoryChanged() {
+        rangeModules = inventory.countUpgrades(UpgradeItem.Kind.RANGE);
+        speedModules = inventory.countUpgrades(UpgradeItem.Kind.SPEED);
+        damageModules = inventory.countUpgrades(UpgradeItem.Kind.DAMAGE);
+        efficiencyModules = inventory.countUpgrades(UpgradeItem.Kind.EFFICIENCY);
+        setChanged();
+    }
+
+    // ---- effective stats (config x modules)
+
+    public double range() {
+        return SConfig.range(type) * (1.0 + 0.2 * rangeModules);
+    }
+
+    public int cooldownTicks() {
+        return Math.max(1, (int) Math.round(SConfig.cooldown(type) * Math.pow(0.8, speedModules)));
+    }
+
+    public float damage() {
+        return (float) (SConfig.damage(type) * (1.0 + 0.25 * damageModules));
+    }
+
+    private int energyCost() {
+        return (int) Math.ceil(SConfig.cost(type) * Math.pow(0.75, efficiencyModules));
+    }
+
+    // =================================================================== access / allies
+
+    /** Can this player open, configure and break the turret? */
+    public boolean canAccess(Player player) {
+        if (owner == null || !SConfig.protect()) {
+            return true;
+        }
+        if (player.getUUID().equals(owner)) {
+            return true;
+        }
+        if (SConfig.opsBypass() && player.hasPermissions(2)) {
+            return true;
+        }
+        PlayerTeam team = ownerTeam();
+        return team != null && team.getPlayers().contains(player.getGameProfile().getName());
+    }
+
+    @Nullable
+    private PlayerTeam ownerTeam() {
+        if (level == null || ownerName.isEmpty()) {
+            return null;
+        }
+        return level.getScoreboard().getPlayersTeam(ownerName);
+    }
+
+    private boolean isAllyUuid(UUID id) {
+        if (id.equals(owner)) {
+            return true;
+        }
+        PlayerTeam team = ownerTeam();
+        if (team == null || !(level instanceof ServerLevel server)) {
+            return false;
+        }
+        String name = TurretRules.nameOf(server.getServer(), id);
+        return name != null && team.getPlayers().contains(name);
+    }
+
+    /** Owner, players of the owner's team, their pets / recruits / summons, and entities in the owner's team. */
+    public boolean isAlly(Entity entity) {
+        if (owner == null) {
+            return false;
+        }
+        if (entity instanceof Player player) {
+            if (player.getUUID().equals(owner)) {
+                return true;
+            }
+            PlayerTeam team = ownerTeam();
+            return team != null && team.getPlayers().contains(player.getGameProfile().getName());
+        }
+        UUID petOwner = TurretRules.ownerOf(entity);
+        if (petOwner != null && isAllyUuid(petOwner)) {
+            return true;
+        }
+        PlayerTeam team = ownerTeam();
+        return team != null && entity.getTeam() == team;
+    }
+
+    /** The menu's switches decide what is a target. Allies are never targets. Range is not checked here. */
+    public boolean isValidTarget(LivingEntity entity) {
+        if (!entity.isAlive() || entity.isRemoved() || entity.isSpectator() || TurretRules.isIgnored(entity)) {
+            return false;
+        }
+        if (isAlly(entity)) {
+            return false;
+        }
+        if (entity instanceof Player player) {
+            if (player.isCreative() || !targetPlayers || !SConfig.allowPlayerTargeting()) {
+                return false;
+            }
+        } else if (TurretRules.isHostile(entity)) {
+            if (!targetHostile) {
+                return false;
+            }
+        } else if (!targetPassive) {
+            return false;
+        }
+        return type != TurretType.FLAK || TurretRules.isFlying(entity);
+    }
+
+    // =================================================================== menu buttons
+
+    public void handleButton(int id) {
+        switch (id) {
+            case 0 -> targetHostile = !targetHostile;
+            case 1 -> targetPassive = !targetPassive;
+            case 2 -> targetPlayers = !targetPlayers;
+            case 3 -> priority = priority.next();
+            case 4 -> redstone = redstone.next();
+            default -> {
+                return;
+            }
+        }
+        clearTarget();
+        scanTimer = 1;
+        setChanged();
+    }
+
+    // =================================================================== geometry
+
+    public Vec3 pivot() {
+        return new Vec3(worldPosition.getX() + 0.5, worldPosition.getY() + type.pivotY(), worldPosition.getZ() + 0.5);
+    }
+
+    private static Vec3 aimPoint(Entity entity) {
+        return new Vec3(entity.getX(), entity.getY(0.5), entity.getZ());
+    }
+
+    private boolean canSee(LivingEntity entity) {
+        if (!type.needsLineOfSight() || level == null) {
+            return true;
+        }
+        Vec3 from = pivot();
+        Vec3 to = aimPoint(entity);
+        Vec3 start = from.add(to.subtract(from).normalize().scale(0.8));
+        if (clear(start, to, entity)) {
+            return true;
+        }
+        return clear(start, entity.getEyePosition(), entity);
+    }
+
+    private boolean clear(Vec3 from, Vec3 to, Entity entity) {
+        return level.clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, entity))
+                .getType() == HitResult.Type.MISS;
+    }
+
+    private boolean inRange(LivingEntity entity) {
+        double distSqr = entity.distanceToSqr(pivot());
+        double max = range();
+        double min = type.minRange();
+        return distSqr <= max * max && distSqr >= min * min;
+    }
+
+    // =================================================================== server tick
+
+    public static void serverTick(Level level, BlockPos pos, BlockState state, TurretBlockEntity turret) {
+        if (level instanceof ServerLevel server) {
+            turret.tickServer(server);
+        }
+    }
+
+    private void tickServer(ServerLevel level) {
+        if (cooldown > 0) {
+            cooldown--;
+        }
+        if (heat > 0) {
+            heat--;
+            if (overheated && heat <= HEAT_RESUME) {
+                overheated = false;
+            }
+        }
+        if (level.getGameTime() % 5 == 0) {
+            powered = level.hasNeighborSignal(worldPosition);
+        }
+        if (!SConfig.enabled(type)) {
+            status = STATUS_DISABLED;
+            clearTarget();
+            return;
+        }
+        if (!redstone.allows(powered)) {
+            status = STATUS_REDSTONE;
+            chargeTicks = 0;
+            clearTarget();
+            return;
+        }
+        if (type.isSupport()) {
+            tickSupport(level);
+            return;
+        }
+
+        if (target != null && !(target.level() == level && isValidTarget(target) && inRange(target))) {
+            clearTarget();
+        }
+        if (target == null && --scanTimer <= 0) {
+            acquireTarget(level);
+            int interval = SConfig.scanInterval();
+            scanTimer = target == null && idleScans >= 6 ? interval * 2 : interval;
+        }
+        if (target == null) {
+            chargeTicks = 0;
+            if (status != STATUS_NO_AMMO && status != STATUS_NO_ENERGY) {
+                status = overheated ? STATUS_OVERHEATED : STATUS_IDLE;
+            }
+            return;
+        }
+
+        if (type == TurretType.SCULK && chargeTicks > 0) {
+            if (--chargeTicks == 0) {
+                fireSculk(level, target);
+            }
+            return;
+        }
+        if (cooldown > 0) {
+            return;
+        }
+        if (overheated) {
+            status = STATUS_OVERHEATED;
+            return;
+        }
+        if (!hasResource()) {
+            status = type.usesEnergy() ? STATUS_NO_ENERGY : STATUS_NO_AMMO;
+            return;
+        }
+        if (!canSee(target)) {
+            clearTarget();
+            scanTimer = Math.min(scanTimer, 2);
+            return;
+        }
+
+        status = STATUS_ACTIVE;
+        cooldown = cooldownTicks();
+        switch (type) {
+            case CROSSBOW -> fireCrossbow(level, target);
+            case GATLING -> fireGatling(level, target);
+            case MORTAR -> fireMortar(level, target);
+            case FLAK -> fireFlak(level, target);
+            case TESLA -> fireTesla(level, target);
+            case FROST -> fireFrost(level, target);
+            case SCULK -> {
+                chargeTicks = SCULK_CHARGE_TICKS;
+                status = STATUS_CHARGING;
+                level.blockEvent(worldPosition, getBlockState().getBlock(), EVENT_CHARGE, target.getId());
+                playSound(SoundEvents.WARDEN_SONIC_CHARGE, 1.5F, 1.0F);
+            }
+            default -> {
+            }
+        }
+    }
+
+    private void acquireTarget(ServerLevel level) {
+        Vec3 center = pivot();
+        double range = range();
+        AABB box = new AABB(center, center).inflate(range);
+        List<LivingEntity> candidates = level.getEntitiesOfClass(LivingEntity.class, box,
+                e -> isValidTarget(e) && inRange(e));
+        if (candidates.isEmpty()) {
+            idleScans++;
+            return;
+        }
+        candidates.sort(priority.comparator(center));
+        int checks = 0;
+        for (LivingEntity candidate : candidates) {
+            if (checks++ >= 8) {
+                break;
+            }
+            if (canSee(candidate)) {
+                setTarget(candidate);
+                idleScans = 0;
+                return;
+            }
+        }
+        idleScans++;
+    }
+
+    private void setTarget(@Nullable LivingEntity entity) {
+        target = entity;
+        int id = entity == null ? -1 : entity.getId();
+        if (id != syncedTargetId) {
+            syncedTargetId = id;
+            syncToClients();
+        }
+    }
+
+    private void clearTarget() {
+        if (target != null || syncedTargetId != -1) {
+            setTarget(null);
+        }
+    }
+
+    // =================================================================== resources
+
+    private boolean hasResource() {
+        return switch (type.resource()) {
+            case ENERGY -> energy.has(energyCost());
+            case ARCANE -> refuel() >= SConfig.cost(type);
+            default -> inventory.countAmmo() >= Math.max(1, SConfig.cost(type));
+        };
+    }
+
+    /** Burns arcane fuel items into charges until there are enough for one shot. */
+    private int refuel() {
+        int cost = SConfig.cost(type);
+        while (charges < cost) {
+            ItemStack fuel = inventory.peekAmmo();
+            if (fuel.isEmpty()) {
+                break;
+            }
+            int value = TurretType.arcaneValue(fuel);
+            if (inventory.consumeAmmo(1) == 0) {
+                break;
+            }
+            charges += Math.max(1, value);
+            setChanged();
+        }
+        return charges;
+    }
+
+    private void consume() {
+        switch (type.resource()) {
+            case ENERGY -> energy.use(energyCost());
+            case ARCANE -> {
+                if (!saveByEfficiency()) {
+                    charges = Math.max(0, charges - SConfig.cost(type));
+                    setChanged();
+                }
+            }
+            default -> {
+                int cost = Math.max(1, SConfig.cost(type));
+                int used = 0;
+                for (int i = 0; i < cost; i++) {
+                    if (!saveByEfficiency()) {
+                        used++;
+                    }
+                }
+                inventory.consumeAmmo(used);
+            }
+        }
+        if (type.usesHeat()) {
+            heat += (int) Math.ceil(SConfig.heatPerShot() * Math.pow(0.8, efficiencyModules));
+            if (heat >= MAX_HEAT) {
+                heat = MAX_HEAT;
+                overheated = true;
+                playSound(SoundEvents.FIRE_EXTINGUISH, 0.8F, 1.2F);
+            }
+        }
+    }
+
+    private boolean saveByEfficiency() {
+        return efficiencyModules > 0 && level != null
+                && level.random.nextDouble() < 1.0 - Math.pow(0.75, efficiencyModules);
+    }
+
+    // =================================================================== damage
+
+    /** Turret damage with the boss rule, the "count as player kill" rule and no invulnerability frames. */
+    public boolean hurt(LivingEntity victim, float amount, ResourceKey<DamageType> damageType) {
+        if (level == null || amount <= 0) {
+            return false;
+        }
+        float dealt = amount;
+        if (TurretRules.isBoss(victim)) {
+            dealt *= (float) SConfig.bossMultiplier();
+        }
+        if (SConfig.killsCountAsPlayer() && owner != null && level instanceof ServerLevel server) {
+            ServerPlayer player = server.getServer().getPlayerList().getPlayer(owner);
+            if (player != null) {
+                victim.setLastHurtByPlayer(player);
+            }
+        }
+        victim.invulnerableTime = 0;
+        return victim.hurt(ModDamage.source(level, damageType), dealt);
+    }
+
+    // =================================================================== weapons
+
+    private void fireCrossbow(ServerLevel level, LivingEntity victim) {
+        ItemStack ammo = inventory.peekAmmo();
+        Vec3 from = pivot();
+        double speed = 3.0;
+        Vec3 aim = aimPoint(victim);
+        double time = aim.distanceTo(from) / speed;
+        aim = aim.add(victim.getDeltaMovement().multiply(time, 0.0, time)).add(0.0, 0.025 * time * time, 0.0);
+        Vec3 dir = aim.subtract(from).normalize();
+        Vec3 spawn = from.add(dir.scale(0.9));
+
+        AbstractArrow arrow;
+        if (ammo.is(Items.SPECTRAL_ARROW)) {
+            arrow = new SpectralArrow(level, spawn.x, spawn.y, spawn.z);
+        } else {
+            Arrow plain = new Arrow(level, spawn.x, spawn.y, spawn.z);
+            if (ammo.is(Items.TIPPED_ARROW)) {
+                plain.setEffectsFromItem(ammo);
+            }
+            arrow = plain;
+        }
+        float dmg = damage();
+        if (TurretRules.isBoss(victim)) {
+            dmg *= (float) SConfig.bossMultiplier();
+        }
+        arrow.setBaseDamage(dmg / speed);
+        arrow.pickup = AbstractArrow.Pickup.DISALLOWED;
+        arrow.getPersistentData().putBoolean(TURRET_PROJECTILE_TAG, true);
+        arrow.shoot(dir.x, dir.y, dir.z, (float) speed, 1.0F);
+        level.addFreshEntity(arrow);
+
+        consume();
+        level.blockEvent(worldPosition, getBlockState().getBlock(), EVENT_SHOT, victim.getId());
+        playSound(SoundEvents.CROSSBOW_SHOOT, 1.0F, 1.0F + level.random.nextFloat() * 0.2F);
+    }
+
+    private void fireGatling(ServerLevel level, LivingEntity victim) {
+        hurt(victim, damage(), ModDamage.TURRET);
+        consume();
+        level.blockEvent(worldPosition, getBlockState().getBlock(), EVENT_SHOT, victim.getId());
+        playSound(SoundEvents.FIREWORK_ROCKET_BLAST, 0.45F, 1.7F + level.random.nextFloat() * 0.3F);
+    }
+
+    private void fireMortar(ServerLevel level, LivingEntity victim) {
+        Vec3 from = pivot().add(0.0, 0.6, 0.0);
+        Vec3 aim = victim.position();
+        Vec3 velocity = MortarShell.solveLaunch(from, aim);
+        if (velocity == null) {
+            cooldown = 10;
+            return;
+        }
+        // one refinement: lead a moving target by the flight time
+        int flight = MortarShell.flightTicks(from, velocity, aim.y);
+        Vec3 led = aim.add(victim.getDeltaMovement().multiply(flight, 0.0, flight));
+        Vec3 refined = MortarShell.solveLaunch(from, led);
+        if (refined != null) {
+            velocity = refined;
+        }
+        MortarShell shell = new MortarShell(level, from.x, from.y, from.z);
+        shell.configure(worldPosition, damage(), 3.0F + 0.5F * damageModules);
+        shell.setDeltaMovement(velocity);
+        level.addFreshEntity(shell);
+
+        consume();
+        level.blockEvent(worldPosition, getBlockState().getBlock(), EVENT_SHOT, victim.getId());
+        playSound(SoundEvents.GENERIC_EXPLODE, 0.5F, 1.6F);
+    }
+
+    private void fireFlak(ServerLevel level, LivingEntity victim) {
+        float dmg = damage();
+        hurt(victim, dmg, ModDamage.TURRET);
+        for (LivingEntity near : level.getEntitiesOfClass(LivingEntity.class, victim.getBoundingBox().inflate(3.0),
+                e -> e != victim && isValidTarget(e))) {
+            hurt(near, dmg * 0.6F, ModDamage.TURRET);
+        }
+        consume();
+        level.blockEvent(worldPosition, getBlockState().getBlock(), EVENT_FLAK, victim.getId());
+        playSound(SoundEvents.FIREWORK_ROCKET_LARGE_BLAST, 0.8F, 0.8F);
+        level.playSound(null, victim.getX(), victim.getY(), victim.getZ(), SoundEvents.GENERIC_EXPLODE, SoundSource.BLOCKS,
+                0.5F * SConfig.volume(), 1.4F);
+    }
+
+    private void fireTesla(ServerLevel level, LivingEntity first) {
+        float dmg = damage();
+        Set<LivingEntity> hit = new HashSet<>();
+        LivingEntity current = first;
+        for (int i = 0; i < TESLA_CHAIN && current != null; i++) {
+            hit.add(current);
+            hurt(current, dmg, ModDamage.TURRET);
+            level.blockEvent(worldPosition, getBlockState().getBlock(), i == 0 ? EVENT_SHOT : EVENT_CHAIN, current.getId());
+            dmg *= 0.8F;
+            LivingEntity from = current;
+            current = null;
+            double best = Double.MAX_VALUE;
+            for (LivingEntity next : level.getEntitiesOfClass(LivingEntity.class, from.getBoundingBox().inflate(5.0),
+                    e -> !hit.contains(e) && isValidTarget(e))) {
+                double d = next.distanceToSqr(from);
+                if (d < best) {
+                    best = d;
+                    current = next;
+                }
+            }
+        }
+        consume();
+        playSound(SoundEvents.LIGHTNING_BOLT_IMPACT, 0.5F, 1.6F + level.random.nextFloat() * 0.3F);
+    }
+
+    private void fireFrost(ServerLevel level, LivingEntity victim) {
+        hurt(victim, damage(), ModDamage.TURRET);
+        int duration = 60 + 20 * damageModules;
+        for (LivingEntity near : level.getEntitiesOfClass(LivingEntity.class, victim.getBoundingBox().inflate(2.5),
+                e -> e == victim || isValidTarget(e))) {
+            near.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, duration, 2));
+            if (near.canFreeze()) {
+                near.setTicksFrozen(Math.max(near.getTicksFrozen(), near.getTicksRequiredToFreeze() + 40));
+            }
+        }
+        consume();
+        level.blockEvent(worldPosition, getBlockState().getBlock(), EVENT_SHOT, victim.getId());
+        playSound(SoundEvents.GLASS_BREAK, 0.6F, 1.6F);
+        playSound(SoundEvents.AMETHYST_BLOCK_CHIME, 1.0F, 0.7F);
+    }
+
+    private void fireSculk(ServerLevel level, LivingEntity victim) {
+        if (!victim.isAlive() || !inRange(victim) || !isValidTarget(victim) || !energy.has(energyCost())) {
+            status = STATUS_IDLE;
+            cooldown = 20;
+            return;
+        }
+        Vec3 from = pivot();
+        Vec3 to = aimPoint(victim);
+        Vec3 dir = to.subtract(from).normalize();
+        float dmg = damage();
+        // the wave hits everything valid along its path, walls included
+        AABB path = new AABB(from, to).inflate(1.5);
+        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, path, this::isValidTarget)) {
+            if (e != victim && distanceToSegment(aimPoint(e), from, to) > 1.5) {
+                continue;
+            }
+            if (hurt(e, dmg, ModDamage.TURRET_SONIC)) {
+                double resist = e.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE);
+                double horizontal = 2.5 * (1.0 - resist);
+                double vertical = 0.5 * (1.0 - resist);
+                e.push(dir.x * horizontal, dir.y * vertical + 0.1, dir.z * horizontal);
+                e.hurtMarked = true;
+                if (e instanceof Player) {
+                    e.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 100, 0));
+                }
+            }
+        }
+        consume();
+        level.blockEvent(worldPosition, getBlockState().getBlock(), EVENT_SONIC, victim.getId());
+        playSound(SoundEvents.WARDEN_SONIC_BOOM, 2.0F, 1.0F);
+        status = STATUS_ACTIVE;
+    }
+
+    private static double distanceToSegment(Vec3 p, Vec3 a, Vec3 b) {
+        Vec3 ab = b.subtract(a);
+        double len = ab.lengthSqr();
+        if (len < 1.0E-6) {
+            return p.distanceTo(a);
+        }
+        double t = Mth.clamp(p.subtract(a).dot(ab) / len, 0.0, 1.0);
+        return p.distanceTo(a.add(ab.scale(t)));
+    }
+
+    // =================================================================== support turret
+
+    private void tickSupport(ServerLevel level) {
+        if (cooldown > 0) {
+            return;
+        }
+        cooldown = cooldownTicks();
+        if (!hasResource()) {
+            status = STATUS_NO_AMMO;
+            return;
+        }
+        Vec3 center = pivot();
+        double range = range();
+        float heal = damage();
+        List<LivingEntity> patients = new ArrayList<>();
+        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(center, center).inflate(range),
+                e -> e.isAlive() && e.distanceToSqr(center) <= range * range && shouldHeal(e))) {
+            if (e.getHealth() < e.getMaxHealth()) {
+                patients.add(e);
+            }
+        }
+        if (patients.isEmpty()) {
+            status = STATUS_IDLE;
+            return;
+        }
+        for (LivingEntity e : patients) {
+            e.heal(heal);
+            e.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 100, 0, true, true));
+            if (damageModules >= 2) {
+                e.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 100, 0, true, true));
+            }
+            level.sendParticles(ParticleTypes.HEART, e.getX(), e.getY() + e.getBbHeight() + 0.3, e.getZ(),
+                    2, 0.3, 0.2, 0.3, 0.0);
+        }
+        consume();
+        status = STATUS_ACTIVE;
+        level.blockEvent(worldPosition, getBlockState().getBlock(), EVENT_HEAL, 0);
+        playSound(SoundEvents.AMETHYST_BLOCK_CHIME, 1.2F, 1.4F);
+    }
+
+    /** Support: allies always; passive mobs / other players if their switch is on; never hostiles. */
+    private boolean shouldHeal(LivingEntity e) {
+        if (e.isSpectator() || TurretRules.isIgnored(e)) {
+            return false;
+        }
+        if (isAlly(e)) {
+            return true;
+        }
+        if (e instanceof Player) {
+            return targetPlayers;
+        }
+        return !TurretRules.isHostile(e) && targetPassive;
+    }
+
+    // =================================================================== sounds
+
+    private void playSound(SoundEvent sound, float volume, float pitch) {
+        float v = volume * SConfig.volume();
+        if (level != null && v > 0) {
+            level.playSound(null, worldPosition, sound, SoundSource.BLOCKS, v, pitch);
+        }
+    }
+
+    // =================================================================== client side
+
+    public static void clientTick(Level level, BlockPos pos, BlockState state, TurretBlockEntity turret) {
+        turret.tickClient(level);
+    }
+
+    private void tickClient(Level level) {
+        prevYaw = yaw;
+        prevPitch = pitch;
+        if (recoil > 0) {
+            recoil--;
+        }
+        Entity aimed = syncedTargetId >= 0 ? level.getEntity(syncedTargetId) : null;
+        float wantedYaw;
+        float wantedPitch;
+        if (aimed != null && !type.isSupport()) {
+            Vec3 d = aimPoint(aimed).subtract(pivot());
+            double horizontal = Math.sqrt(d.x * d.x + d.z * d.z);
+            wantedYaw = (float) (Mth.atan2(-d.x, -d.z) * Mth.RAD_TO_DEG);
+            wantedPitch = (float) (Mth.atan2(d.y, horizontal) * Mth.RAD_TO_DEG);
+            if (type == TurretType.MORTAR) {
+                wantedPitch = 55.0F;
+            }
+        } else {
+            wantedYaw = yaw + (type.isSupport() ? 2.0F : 0.6F);
+            wantedPitch = type == TurretType.MORTAR ? 30.0F : 0.0F;
+        }
+        yaw = approach(yaw, wantedYaw, 12.0F);
+        pitch = approach(pitch, Mth.clamp(wantedPitch, -40.0F, 75.0F), 8.0F);
+    }
+
+    private static float approach(float current, float wanted, float maxStep) {
+        float delta = Mth.wrapDegrees(wanted - current);
+        return current + Mth.clamp(delta, -maxStep, maxStep);
+    }
+
+    @Override
+    public boolean triggerEvent(int id, int param) {
+        if (level != null && level.isClientSide) {
+            playEffect(level, id, param);
+        }
+        return true;
+    }
+
+    /** Client: particles for one shot. Uses only common APIs (level.addParticle), safe on a dedicated server. */
+    private void playEffect(Level level, int id, int param) {
+        Entity hit = level.getEntity(param);
+        Vec3 from = pivot();
+        switch (id) {
+            case EVENT_SHOT -> {
+                recoil = 4;
+                lastChainId = param;
+                if (hit == null) {
+                    return;
+                }
+                Vec3 to = aimPoint(hit);
+                Vec3 muzzle = from.add(to.subtract(from).normalize().scale(0.7));
+                switch (type) {
+                    case GATLING -> {
+                        level.addParticle(ParticleTypes.SMOKE, muzzle.x, muzzle.y, muzzle.z, 0, 0.02, 0);
+                        line(level, ParticleTypes.CRIT, muzzle, to, 1.6, 0.0);
+                    }
+                    case TESLA -> line(level, ParticleTypes.ELECTRIC_SPARK, muzzle, to, 0.35, 0.15);
+                    case FROST -> {
+                        line(level, ParticleTypes.SNOWFLAKE, muzzle, to, 0.45, 0.05);
+                        burst(level, ParticleTypes.SNOWFLAKE, to, 18, 1.2);
+                    }
+                    case MORTAR -> {
+                        for (int i = 0; i < 6; i++) {
+                            level.addParticle(ParticleTypes.LARGE_SMOKE, from.x, from.y + 0.7, from.z,
+                                    (level.random.nextDouble() - 0.5) * 0.1, 0.08, (level.random.nextDouble() - 0.5) * 0.1);
+                        }
+                    }
+                    default -> {
+                    }
+                }
+            }
+            case EVENT_CHAIN -> {
+                Entity previous = level.getEntity(lastChainId);
+                lastChainId = param;
+                if (hit != null && previous != null) {
+                    line(level, ParticleTypes.ELECTRIC_SPARK, aimPoint(previous), aimPoint(hit), 0.35, 0.15);
+                }
+            }
+            case EVENT_FLAK -> {
+                recoil = 5;
+                if (hit == null) {
+                    return;
+                }
+                Vec3 to = aimPoint(hit);
+                Vec3 muzzle = from.add(to.subtract(from).normalize().scale(0.7));
+                level.addParticle(ParticleTypes.LARGE_SMOKE, muzzle.x, muzzle.y, muzzle.z, 0, 0.03, 0);
+                line(level, ParticleTypes.SMOKE, muzzle, to, 2.0, 0.0);
+                level.addParticle(ParticleTypes.EXPLOSION, to.x, to.y, to.z, 0, 0, 0);
+                burst(level, ParticleTypes.LARGE_SMOKE, to, 6, 1.5);
+            }
+            case EVENT_CHARGE -> {
+                burst(level, ParticleTypes.SCULK_SOUL, from.add(0, 0.3, 0), 8, 0.5);
+                burst(level, ParticleTypes.SCULK_CHARGE_POP, from.add(0, 0.3, 0), 10, 0.6);
+            }
+            case EVENT_SONIC -> {
+                recoil = 8;
+                if (hit == null) {
+                    return;
+                }
+                Vec3 to = aimPoint(hit);
+                Vec3 dir = to.subtract(from).normalize();
+                double length = to.distanceTo(from);
+                for (double d = 1.0; d < length + 0.5; d += 1.0) {
+                    Vec3 p = from.add(dir.scale(d));
+                    level.addParticle(ParticleTypes.SONIC_BOOM, p.x, p.y, p.z, 0, 0, 0);
+                }
+            }
+            case EVENT_HEAL -> burst(level, ParticleTypes.HAPPY_VILLAGER, from.add(0, 0.4, 0), 10, 0.8);
+            default -> {
+            }
+        }
+    }
+
+    private static void line(Level level, ParticleOptions particle, Vec3 from, Vec3 to, double step, double jitter) {
+        Vec3 delta = to.subtract(from);
+        double length = delta.length();
+        if (length < 0.01) {
+            return;
+        }
+        Vec3 dir = delta.scale(1.0 / length);
+        for (double d = 0; d < length; d += step) {
+            Vec3 p = from.add(dir.scale(d));
+            double jx = jitter == 0 ? 0 : (level.random.nextDouble() - 0.5) * jitter * 2;
+            double jy = jitter == 0 ? 0 : (level.random.nextDouble() - 0.5) * jitter * 2;
+            double jz = jitter == 0 ? 0 : (level.random.nextDouble() - 0.5) * jitter * 2;
+            level.addParticle(particle, p.x + jx, p.y + jy, p.z + jz, 0, 0, 0);
+        }
+    }
+
+    private static void burst(Level level, ParticleOptions particle, Vec3 at, int count, double spread) {
+        for (int i = 0; i < count; i++) {
+            level.addParticle(particle,
+                    at.x + (level.random.nextDouble() - 0.5) * spread,
+                    at.y + (level.random.nextDouble() - 0.5) * spread,
+                    at.z + (level.random.nextDouble() - 0.5) * spread,
+                    (level.random.nextDouble() - 0.5) * 0.05, level.random.nextDouble() * 0.05,
+                    (level.random.nextDouble() - 0.5) * 0.05);
+        }
+    }
+
+    // =================================================================== sync
+
+    private void syncToClients() {
+        if (level != null && !level.isClientSide) {
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+        }
+    }
+
+    @Override
+    public CompoundTag getUpdateTag() {
+        CompoundTag tag = new CompoundTag();
+        tag.putInt("Target", syncedTargetId);
+        tag.putString("OwnerName", ownerName);
+        return tag;
+    }
+
+    @Override
+    public void handleUpdateTag(CompoundTag tag) {
+        readClientTag(tag);
+    }
+
+    @Nullable
+    @Override
+    public Packet<ClientGamePacketListener> getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    @Override
+    public void onDataPacket(Connection connection, ClientboundBlockEntityDataPacket packet) {
+        CompoundTag tag = packet.getTag();
+        if (tag != null) {
+            readClientTag(tag);
+        }
+    }
+
+    private void readClientTag(CompoundTag tag) {
+        syncedTargetId = tag.contains("Target") ? tag.getInt("Target") : -1;
+        ownerName = tag.getString("OwnerName");
+    }
+
+    // =================================================================== save / load
+
+    @Override
+    protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
+        tag.put("Inventory", inventory.serializeNBT());
+        tag.put("Energy", energy.serializeNBT());
+        if (owner != null) {
+            tag.putUUID("Owner", owner);
+        }
+        tag.putString("OwnerName", ownerName);
+        tag.putBoolean("Hostile", targetHostile);
+        tag.putBoolean("Passive", targetPassive);
+        tag.putBoolean("Players", targetPlayers);
+        tag.putInt("Priority", priority.ordinal());
+        tag.putInt("Redstone", redstone.ordinal());
+        tag.putInt("Heat", heat);
+        tag.putBoolean("Overheated", overheated);
+        tag.putInt("Charges", charges);
+    }
+
+    @Override
+    public void load(CompoundTag tag) {
+        super.load(tag);
+        if (tag.contains("Inventory")) {
+            inventory.deserializeNBT(tag.getCompound("Inventory"));
+        }
+        if (tag.contains("Energy")) {
+            energy.set(tag.getInt("Energy"));
+        }
+        owner = tag.hasUUID("Owner") ? tag.getUUID("Owner") : null;
+        ownerName = tag.getString("OwnerName");
+        targetHostile = !tag.contains("Hostile") || tag.getBoolean("Hostile");
+        targetPassive = tag.getBoolean("Passive");
+        targetPlayers = tag.getBoolean("Players");
+        priority = TargetPriority.byIndex(tag.getInt("Priority"));
+        redstone = RedstoneMode.byIndex(tag.getInt("Redstone"));
+        heat = tag.getInt("Heat");
+        overheated = tag.getBoolean("Overheated");
+        charges = tag.getInt("Charges");
+        onInventoryChanged();
+    }
+
+    // =================================================================== capabilities
+
+    @Override
+    public <T> LazyOptional<T> getCapability(Capability<T> capability, @Nullable Direction side) {
+        if (capability == ForgeCapabilities.ITEM_HANDLER && type.usesItems()) {
+            return itemCap.cast();
+        }
+        if (capability == ForgeCapabilities.ENERGY && type.usesEnergy()) {
+            return energyCap.cast();
+        }
+        return super.getCapability(capability, side);
+    }
+
+    @Override
+    public void invalidateCaps() {
+        super.invalidateCaps();
+        itemCap.invalidate();
+        energyCap.invalidate();
+    }
+
+    @Override
+    public void reviveCaps() {
+        super.reviveCaps();
+        itemCap = LazyOptional.of(() -> automationInput);
+        energyCap = LazyOptional.of(() -> energy);
+    }
+
+    // =================================================================== menu
+
+    @Override
+    public Component getDisplayName() {
+        return getBlockState().getBlock().getName();
+    }
+
+    @Nullable
+    @Override
+    public AbstractContainerMenu createMenu(int windowId, Inventory playerInventory, Player player) {
+        return new TurretMenu(windowId, playerInventory, this);
+    }
+}
