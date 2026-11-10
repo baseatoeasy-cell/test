@@ -1,0 +1,21 @@
+{
+  "block.linkedcrafting.linked_crafting_table": "Établi relié",
+  "container.linkedcrafting.linked_crafting_table": "Établi relié",
+  "tooltip.linkedcrafting.linked_crafting_table.1": "Fabrique avec le contenu des coffres, tonneaux et stockages collés à lui.",
+  "tooltip.linkedcrafting.linked_crafting_table.2": "Les coffres collés à ces coffres comptent aussi.",
+  "gui.linkedcrafting.storage": "Stockage relié : %s",
+  "gui.linkedcrafting.search": "Rechercher",
+  "gui.linkedcrafting.search_hint": "Rechercher...",
+  "gui.linkedcrafting.sort": "Tri : %s",
+  "gui.linkedcrafting.sort.count": "Quantité",
+  "gui.linkedcrafting.sort.name": "Nom",
+  "gui.linkedcrafting.sort.mod": "Mod",
+  "gui.linkedcrafting.clear_grid": "Vider la grille dans les coffres",
+  "gui.linkedcrafting.deposit_inventory": "Ranger ton inventaire dans les coffres (barre rapide gardée)",
+  "gui.linkedcrafting.amount": "En stock : %s",
+  "gui.linkedcrafting.click_help": "Gauche : pile · Droit : moitié · Maj : vers l'inventaire",
+  "gui.linkedcrafting.no_storage": "Aucun coffre relié. Pose des coffres ou des tonneaux contre la table.",
+  "gui.linkedcrafting.storage_empty": "Les coffres reliés sont vides.",
+  "gui.linkedcrafting.no_match": "Rien ne correspond à ta recherche.",
+  "jei.linkedcrafting.missing": "Manquant dans les coffres et ton inventaire"
+}

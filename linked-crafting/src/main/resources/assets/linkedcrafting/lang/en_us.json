@@ -1,0 +1,21 @@
+{
+  "block.linkedcrafting.linked_crafting_table": "Linked Crafting Table",
+  "container.linkedcrafting.linked_crafting_table": "Linked Crafting Table",
+  "tooltip.linkedcrafting.linked_crafting_table.1": "Crafts with the items of the chests, barrels and storage touching it.",
+  "tooltip.linkedcrafting.linked_crafting_table.2": "Chests touching those chests count too.",
+  "gui.linkedcrafting.storage": "Linked storage: %s",
+  "gui.linkedcrafting.search": "Search",
+  "gui.linkedcrafting.search_hint": "Search...",
+  "gui.linkedcrafting.sort": "Sort: %s",
+  "gui.linkedcrafting.sort.count": "Quantity",
+  "gui.linkedcrafting.sort.name": "Name",
+  "gui.linkedcrafting.sort.mod": "Mod",
+  "gui.linkedcrafting.clear_grid": "Empty the grid into the storage",
+  "gui.linkedcrafting.deposit_inventory": "Store your inventory in the storage (hotbar kept)",
+  "gui.linkedcrafting.amount": "Stored: %s",
+  "gui.linkedcrafting.click_help": "Left: stack · Right: half · Shift: to inventory",
+  "gui.linkedcrafting.no_storage": "No storage linked. Place chests or barrels against the table.",
+  "gui.linkedcrafting.storage_empty": "The linked storage is empty.",
+  "gui.linkedcrafting.no_match": "Nothing matches your search.",
+  "jei.linkedcrafting.missing": "Missing from the storage and your inventory"
+}
