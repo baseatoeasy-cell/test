@@ -299,11 +299,13 @@ public class LinkedCraftingScreen extends AbstractContainerScreen<LinkedCrafting
 
     private void renderCount(GuiGraphics g, StorageEntry e, int x, int y) {
         long count = e.count();
-        if (count < 1000) {
+        if (count < 100) {
             // vanilla look (also draws the durability bar of damaged tools)
             g.renderItemDecorations(this.font, e.stack(), x, y, count == 1 ? null : Long.toString(count));
             return;
         }
+        // 3+ digits: half-size text, like storage terminals, so the icon stays readable
+        g.renderItemDecorations(this.font, e.stack(), x, y, "");
         String text = compact(count);
         g.pose().pushPose();
         g.pose().translate(0, 0, 200);

@@ -104,9 +104,9 @@ public final class UiScreenshotTest {
                     shot(mc, "2_tooltip.png");
                     AbstractContainerScreen<?> screen = (AbstractContainerScreen<?>) mc.screen;
                     if (screen != null) {
-                        // type a search: Ctrl+F then "ingot"
-                        screen.keyPressed(GLFW.GLFW_KEY_F, 0, GLFW.GLFW_MOD_CONTROL);
-                        for (char c : "ingot".toCharArray()) {
+                        // click the search field, then type
+                        screen.mouseClicked(screen.getGuiLeft() + 30, screen.getGuiTop() + 21, 0);
+                        for (char c : "lingot".toCharArray()) {
                             screen.charTyped(c, 0);
                         }
                         moveMouse(mc, screen.getGuiLeft() + 160, screen.getGuiTop() + 4);
@@ -154,6 +154,14 @@ public final class UiScreenshotTest {
         Window window = mc.getWindow();
         double scale = window.getGuiScale();
         GLFW.glfwSetCursorPos(window.getWindow(), guiX * scale, guiY * scale);
+        try {
+            // Xvfb does not always echo the cursor move back: feed the mouse handler directly (dev names).
+            java.lang.reflect.Method onMove = mc.mouseHandler.getClass().getDeclaredMethod("onMove", long.class, double.class, double.class);
+            onMove.setAccessible(true);
+            onMove.invoke(mc.mouseHandler, window.getWindow(), guiX * scale, guiY * scale);
+        } catch (ReflectiveOperationException e) {
+            LinkedCrafting.LOGGER.warn("[uitest] could not move the mouse", e);
+        }
     }
 
     private static void setup(MinecraftServer server) {
