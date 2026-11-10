@@ -386,8 +386,21 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
 
     // =================================================================== geometry
 
+    /** Where the turret is attached: floor (UP), ceiling (DOWN) or a wall. */
+    public Direction facing() {
+        BlockState state = getBlockState();
+        return state.hasProperty(TurretBlock.FACING) ? state.getValue(TurretBlock.FACING) : Direction.UP;
+    }
+
+    /** Center of the head (rotation point), in world coordinates, wherever the turret is attached. */
     public Vec3 pivot() {
-        return new Vec3(worldPosition.getX() + 0.5, worldPosition.getY() + type.pivotY(), worldPosition.getZ() + 0.5);
+        Vec3 local = TurretOrientation.localToBlock(facing(), 0.5, type.pivotY(), 0.5);
+        return new Vec3(worldPosition.getX() + local.x, worldPosition.getY() + local.y, worldPosition.getZ() + local.z);
+    }
+
+    /** Where mortar shells leave the tube: above the head, away from the support block. */
+    private Vec3 shellStart() {
+        return pivot().add(TurretOrientation.up(facing()).scale(0.6));
     }
 
     private static Vec3 aimPoint(Entity entity) {
@@ -480,7 +493,7 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
 
     @Nullable
     private Vec3 mortarSolution(LivingEntity entity) {
-        Vec3 from = pivot().add(0.0, 0.6, 0.0);
+        Vec3 from = shellStart();
         Vec3 aim = entity.position();
         double radius = shellRadius();
         for (double degrees : MORTAR_ANGLES) {
@@ -930,7 +943,7 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
     }
 
     private void fireMortar(ServerLevel level, LivingEntity victim, Vec3 velocity) {
-        Vec3 from = pivot().add(0.0, 0.6, 0.0);
+        Vec3 from = shellStart();
         MortarShell shell = new MortarShell(level, from.x, from.y, from.z);
         shell.configure(worldPosition, damage(), shellRadius());
         shell.setDeltaMovement(velocity);
@@ -1164,7 +1177,7 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
         float wantedYaw;
         float wantedPitch;
         if (aimed != null && !type.isSupport()) {
-            Vec3 d = aimPoint(aimed).subtract(pivot());
+            Vec3 d = TurretOrientation.worldToLocalDir(facing(), aimPoint(aimed).subtract(pivot()));
             double horizontal = Math.sqrt(d.x * d.x + d.z * d.z);
             wantedYaw = (float) (Mth.atan2(-d.x, -d.z) * Mth.RAD_TO_DEG);
             wantedPitch = (float) (Mth.atan2(d.y, horizontal) * Mth.RAD_TO_DEG);
@@ -1176,7 +1189,7 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
             wantedPitch = type == TurretType.MORTAR ? 30.0F : 0.0F;
         }
         yaw = approach(yaw, wantedYaw, 12.0F);
-        pitch = approach(pitch, Mth.clamp(wantedPitch, -40.0F, 75.0F), 8.0F);
+        pitch = approach(pitch, Mth.clamp(wantedPitch, -40.0F, 90.0F), 8.0F);
     }
 
     private static float approach(float current, float wanted, float maxStep) {

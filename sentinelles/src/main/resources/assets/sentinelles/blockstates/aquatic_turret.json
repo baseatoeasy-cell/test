@@ -1,7 +1,30 @@
 {
   "variants": {
-    "": {
+    "facing=up": {
       "model": "sentinelles:block/aquatic_turret"
+    },
+    "facing=down": {
+      "model": "sentinelles:block/aquatic_turret",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "sentinelles:block/aquatic_turret",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "sentinelles:block/aquatic_turret",
+      "x": 90,
+      "y": 180
+    },
+    "facing=east": {
+      "model": "sentinelles:block/aquatic_turret",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west": {
+      "model": "sentinelles:block/aquatic_turret",
+      "x": 90,
+      "y": 270
     }
   }
 }

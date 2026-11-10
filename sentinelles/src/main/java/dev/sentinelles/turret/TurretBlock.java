@@ -23,6 +23,7 @@ import net.minecraft.world.level.block.SimpleWaterloggedBlock;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.core.Direction;
@@ -45,21 +46,42 @@ public class TurretBlock extends BaseEntityBlock implements SimpleWaterloggedBlo
     /** Every turret can be placed underwater (only the aquatic one shoots through water). */
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 
-    private static final VoxelShape SHAPE = Shapes.or(
-            box(1, 0, 1, 15, 5, 15),
-            box(3, 5, 3, 13, 13, 13));
+    /** Base and head, in model pixels, for a turret standing on the floor. */
+    private static final double[][] BOXES = {{1, 0, 1, 15, 5, 15}, {3, 5, 3, 13, 13, 13}};
+    private static final java.util.Map<Direction, VoxelShape> SHAPES = new java.util.EnumMap<>(Direction.class);
+
+    static {
+        for (Direction d : Direction.values()) {
+            SHAPES.put(d, TurretOrientation.shape(d, BOXES));
+        }
+    }
+
+    /** Where the turret points: out of the face it was placed on (UP = on the floor, DOWN = on a ceiling). */
+    public static final DirectionProperty FACING = BlockStateProperties.FACING;
 
     private final TurretType type;
 
     public TurretBlock(TurretType type, Properties properties) {
         super(properties);
         this.type = type;
-        registerDefaultState(stateDefinition.any().setValue(WATERLOGGED, false));
+        registerDefaultState(stateDefinition.any().setValue(WATERLOGGED, false).setValue(FACING, Direction.UP));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(WATERLOGGED);
+        builder.add(WATERLOGGED, FACING);
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public BlockState rotate(BlockState state, net.minecraft.world.level.block.Rotation rotation) {
+        return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public BlockState mirror(BlockState state, net.minecraft.world.level.block.Mirror mirror) {
+        return state.rotate(mirror.getRotation(state.getValue(FACING)));
     }
 
     @Override
@@ -90,7 +112,7 @@ public class TurretBlock extends BaseEntityBlock implements SimpleWaterloggedBlo
     @Override
     @SuppressWarnings("deprecation")
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return SHAPE;
+        return SHAPES.get(state.getValue(FACING));
     }
 
     @Nullable
@@ -122,7 +144,7 @@ public class TurretBlock extends BaseEntityBlock implements SimpleWaterloggedBlo
             }
         }
         boolean water = context.getLevel().getFluidState(context.getClickedPos()).getType() == Fluids.WATER;
-        return defaultBlockState().setValue(WATERLOGGED, water);
+        return defaultBlockState().setValue(WATERLOGGED, water).setValue(FACING, context.getClickedFace());
     }
 
     @Override

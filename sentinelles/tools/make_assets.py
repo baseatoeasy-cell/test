@@ -705,7 +705,17 @@ def make_models():
                     "textures": item_tex,
                     "elements": base_elements() + head_elements}, "models", "item", name + ".json")
 
-        write_json({"variants": {"": {"model": f"{MOD}:block/{name}"}}}, "blockstates", name + ".json")
+        # the turret sticks to the clicked face: same rotations as a vanilla lightning rod
+        rot = {"up": (0, 0), "down": (180, 0), "north": (90, 0), "south": (90, 180), "east": (90, 90), "west": (90, 270)}
+        variants = {}
+        for facing, (x, y) in rot.items():
+            v = {"model": f"{MOD}:block/{name}"}
+            if x:
+                v["x"] = x
+            if y:
+                v["y"] = y
+            variants[f"facing={facing}"] = v
+        write_json({"variants": variants}, "blockstates", name + ".json")
 
     for item in ITEMS:
         write_json({"parent": "minecraft:item/generated", "textures": {"layer0": f"{MOD}:item/{item}"}},

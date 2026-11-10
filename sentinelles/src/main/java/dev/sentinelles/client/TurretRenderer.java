@@ -45,6 +45,12 @@ public class TurretRenderer implements BlockEntityRenderer<TurretBlockEntity> {
         float pivot = (float) type.pivotY();
 
         poseStack.pushPose();
+        // turn the whole turret to the face it is attached to (same rotation as the blockstate)
+        int[] angles = dev.sentinelles.turret.TurretOrientation.angles(turret.facing());
+        poseStack.translate(0.5F, 0.5F, 0.5F);
+        poseStack.mulPose(Axis.YP.rotationDegrees(-angles[1]));
+        poseStack.mulPose(Axis.XP.rotationDegrees(-angles[0]));
+        poseStack.translate(-0.5F, -0.5F, -0.5F);
         poseStack.translate(0.5F, pivot, 0.5F);
         poseStack.mulPose(Axis.YP.rotationDegrees(yaw));
         poseStack.mulPose(Axis.XP.rotationDegrees(pitch));

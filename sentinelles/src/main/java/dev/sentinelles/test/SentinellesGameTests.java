@@ -50,7 +50,13 @@ public final class SentinellesGameTests {
     // =================================================================== helpers
 
     private static TurretBlockEntity place(GameTestHelper helper, TurretType type, BlockPos pos) {
-        helper.setBlock(pos, ModBlocks.turret(type));
+        return place(helper, type, pos, net.minecraft.core.Direction.UP);
+    }
+
+    private static TurretBlockEntity place(GameTestHelper helper, TurretType type, BlockPos pos,
+                                           net.minecraft.core.Direction facing) {
+        helper.setBlock(pos, ModBlocks.turret(type).defaultBlockState()
+                .setValue(dev.sentinelles.turret.TurretBlock.FACING, facing));
         BlockEntity be = helper.getBlockEntity(pos);
         if (!(be instanceof TurretBlockEntity turret)) {
             throw new GameTestAssertException("no turret block entity at " + pos);
@@ -430,6 +436,62 @@ public final class SentinellesGameTests {
             if (turret.data().get(TurretBlockEntity.DATA_ENERGY_K) != energy) {
                 throw new GameTestAssertException("energy was spent on a fire-immune mob / " + describe(turret));
             }
+            done(helper, pos);
+        });
+    }
+
+    // =================================================================== walls and ceilings
+
+    /** A gatling hanging on a wall (base against the wall, pointing east) shoots a husk in front of it. */
+    @GameTest(template = ARENA, timeoutTicks = 160, batch = "gatlingOnWall")
+    public static void gatlingOnWall(GameTestHelper helper) {
+        for (int y = 2; y <= 7; y++) {
+            for (int z = 4; z <= 12; z++) {
+                helper.setBlock(new BlockPos(1, y, z), Blocks.STONE);
+            }
+        }
+        BlockPos pos = new BlockPos(2, 5, 8);
+        TurretBlockEntity turret = place(helper, TurretType.GATLING, pos, net.minecraft.core.Direction.EAST);
+        load(turret, new ItemStack(ModItems.BULLETS.get(), 64), true);
+        Mob husk = dummy(helper, EntityType.HUSK, new BlockPos(9, 2, 8));
+        helper.succeedWhen(() -> {
+            assertHurt(husk, "husk / " + describe(turret) + " / " + turret.explain(husk));
+            done(helper, pos);
+        });
+    }
+
+    /** A crossbow hanging upside down from a ceiling shoots a husk below. */
+    @GameTest(template = ARENA, timeoutTicks = 200, batch = "crossbowOnCeiling")
+    public static void crossbowOnCeiling(GameTestHelper helper) {
+        for (int x = 0; x <= 6; x++) {
+            for (int z = 5; z <= 11; z++) {
+                helper.setBlock(new BlockPos(x, 8, z), Blocks.STONE);
+            }
+        }
+        BlockPos pos = new BlockPos(3, 7, 8);
+        TurretBlockEntity turret = place(helper, TurretType.CROSSBOW, pos, net.minecraft.core.Direction.DOWN);
+        load(turret, new ItemStack(Items.ARROW, 64), true);
+        Mob husk = dummy(helper, EntityType.HUSK, new BlockPos(10, 2, 8));
+        helper.succeedWhen(() -> {
+            assertHurt(husk, "husk / " + describe(turret) + " / " + turret.explain(husk));
+            done(helper, pos);
+        });
+    }
+
+    /** A mortar on a wall lobs its shells away from the wall. */
+    @GameTest(template = ARENA, timeoutTicks = 300, batch = "mortarOnWall")
+    public static void mortarOnWall(GameTestHelper helper) {
+        for (int y = 2; y <= 7; y++) {
+            for (int x = 4; x <= 12; x++) {
+                helper.setBlock(new BlockPos(x, y, 1), Blocks.STONE);
+            }
+        }
+        BlockPos pos = new BlockPos(8, 4, 2);
+        TurretBlockEntity turret = place(helper, TurretType.MORTAR, pos, net.minecraft.core.Direction.SOUTH);
+        load(turret, new ItemStack(ModItems.MORTAR_SHELL.get(), 16), true);
+        Mob husk = dummy(helper, EntityType.HUSK, new BlockPos(8, 2, 12));
+        helper.succeedWhen(() -> {
+            assertHurt(husk, "husk / " + describe(turret) + " / " + turret.explain(husk));
             done(helper, pos);
         });
     }
