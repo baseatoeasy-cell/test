@@ -70,7 +70,10 @@ public final class SentinellesGameTests {
     }
 
     private static <T extends Mob> T dummy(GameTestHelper helper, EntityType<T> type, BlockPos pos) {
-        return helper.spawnWithNoFreeWill(type, pos);
+        T mob = helper.spawnWithNoFreeWill(type, pos);
+        // some zombies spawn with a random max-health bonus: start every dummy at full health
+        mob.setHealth(mob.getMaxHealth());
+        return mob;
     }
 
     private static void assertHurt(LivingEntity entity, String what) {
@@ -240,7 +243,7 @@ public final class SentinellesGameTests {
         }
         Mob husk = dummy(helper, EntityType.HUSK, new BlockPos(10, 1, 8));
         helper.runAfterDelay(80, () -> {
-            assertUnhurt(husk, "husk behind the wall / " + describe(turret));
+            assertUnhurt(husk, "husk behind the wall / " + describe(turret) + " / " + turret.explain(husk));
             if (turret.inventory().countAmmo() != 16) {
                 throw new GameTestAssertException("arrows were wasted: " + turret.inventory().countAmmo() + " left");
             }
@@ -300,7 +303,7 @@ public final class SentinellesGameTests {
         load(turret, new ItemStack(ModItems.HARPOON.get(), 16), false);
         Mob drowned = dummy(helper, EntityType.DROWNED, new BlockPos(9, 1, 9));
         helper.succeedWhen(() -> {
-            assertHurt(drowned, "drowned / " + describe(turret));
+            assertHurt(drowned, "drowned / " + describe(turret) + " / " + turret.explain(drowned));
             done(helper, pos);
         });
     }

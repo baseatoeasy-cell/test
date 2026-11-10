@@ -794,26 +794,48 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
         if (TurretRules.isBoss(victim)) {
             dealt *= (float) SConfig.bossMultiplier();
         }
-        if (level instanceof ServerLevel server) {
-            creditKill(server, victim, owner);
-        }
+        Player credit = level instanceof ServerLevel server ? killCredit(server, victim, owner) : null;
+        Vec3 motion = victim.getDeltaMovement();
         victim.invulnerableTime = 0;
-        return victim.hurt(ModDamage.source(level, damageType), dealt);
+        boolean hurt = victim.hurt(ModDamage.source(level, damageType, credit), dealt);
+        if (credit != null) {
+            victim.setDeltaMovement(motion); // no knockback toward the (possibly far away) credited player
+            calm(victim, credit);
+        }
+        return hurt;
     }
 
     /**
-     * Makes the victim count as hurt by a player, so that it drops its XP, its equipment and its player-only loot
-     * when it dies: the owner if online, otherwise a fake player.
+     * The player a turret hit is credited to, so that the victim drops its XP, its equipment and its player-only
+     * loot when it dies: the owner if online, otherwise a fake player. Null for player victims (PvP rules apply
+     * normally) or when the config turns this off.
      */
-    public static void creditKill(ServerLevel level, LivingEntity victim, @Nullable UUID owner) {
+    @Nullable
+    public static Player killCredit(ServerLevel level, LivingEntity victim, @Nullable UUID owner) {
         if (!SConfig.killsDropXp() || victim instanceof Player) {
-            return;
+            return null;
         }
         Player credit = owner == null ? null : level.getServer().getPlayerList().getPlayer(owner);
-        if (credit == null) {
-            credit = FakePlayerFactory.get(level, KILL_CREDIT_PROFILE);
+        return credit != null ? credit : FakePlayerFactory.get(level, KILL_CREDIT_PROFILE);
+    }
+
+    /** The victim must not start hunting the credited player (who may be far away, or fake). */
+    public static void calm(LivingEntity victim, Entity credit) {
+        if (victim.getLastHurtByMob() == credit) {
+            victim.setLastHurtByMob(null);
         }
-        victim.setLastHurtByPlayer(credit);
+        if (victim instanceof net.minecraft.world.entity.Mob mob && mob.getTarget() == credit) {
+            mob.setTarget(null);
+        }
+        if (victim instanceof net.minecraft.world.entity.NeutralMob neutral && credit.getUUID().equals(neutral.getPersistentAngerTarget())) {
+            neutral.stopBeingAngry();
+        }
+    }
+
+    /** Test / debug helper: why this entity is or is not shot. */
+    public String explain(LivingEntity entity) {
+        return "valid=" + isValidTarget(entity) + " inRange=" + inRange(entity) + " sees=" + canSee(entity)
+                + " solution=" + (firingSolution(entity) != null);
     }
 
     // =================================================================== weapons
@@ -824,15 +846,32 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
         Vec3 dir = velocity.normalize();
         Vec3 spawn = pivot().add(dir.scale(0.9));
 
+        Player credit = killCredit(level, victim, owner);
         AbstractArrow arrow;
         if (ammo.is(Items.SPECTRAL_ARROW)) {
-            arrow = new SpectralArrow(level, spawn.x, spawn.y, spawn.z);
+            arrow = new SpectralArrow(net.minecraft.world.entity.EntityType.SPECTRAL_ARROW, level) {
+                @Override
+                protected void onHitEntity(net.minecraft.world.phys.EntityHitResult hit) {
+                    super.onHitEntity(hit);
+                    calmAfterArrow(hit, credit);
+                }
+            };
         } else {
-            Arrow plain = new Arrow(level, spawn.x, spawn.y, spawn.z);
+            Arrow plain = new Arrow(net.minecraft.world.entity.EntityType.ARROW, level) {
+                @Override
+                protected void onHitEntity(net.minecraft.world.phys.EntityHitResult hit) {
+                    super.onHitEntity(hit);
+                    calmAfterArrow(hit, credit);
+                }
+            };
             if (ammo.is(Items.TIPPED_ARROW)) {
                 plain.setEffectsFromItem(ammo);
             }
             arrow = plain;
+        }
+        arrow.setPos(spawn.x, spawn.y, spawn.z);
+        if (credit != null) {
+            arrow.setOwner(credit); // the arrow's damage is credited to a player: XP and loot drop
         }
         float dmg = damage();
         if (TurretRules.isBoss(victim)) {
@@ -850,6 +889,12 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
         consume();
         level.blockEvent(worldPosition, getBlockState().getBlock(), EVENT_SHOT, victim.getId());
         playSound(SoundEvents.CROSSBOW_SHOOT, 1.0F, 1.0F + level.random.nextFloat() * 0.2F);
+    }
+
+    private static void calmAfterArrow(net.minecraft.world.phys.EntityHitResult hit, @Nullable Player credit) {
+        if (credit != null && hit.getEntity() instanceof LivingEntity living) {
+            calm(living, credit);
+        }
     }
 
     private void fireGatling(ServerLevel level, LivingEntity victim) {
