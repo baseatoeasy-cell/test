@@ -1,4 +1,4 @@
-# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v1.9.0
+# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v1.9.1
 
 Ajoute **une 4ᵉ lune** à Enhanced Celestials, sans toucher aux siennes (Blood, Blue, Harvest et leurs versions « Super » restent intactes), un **Happy Day** le lendemain, et deux objets pour suivre les lunes.
 
@@ -156,7 +156,7 @@ Tout le mod est en anglais et en français (fr_fr et fr_ca) : almanach, menus, o
 ---
 
 ## Compiler et installer
-Même méthode que la v1.0 : remplace le contenu du dossier `behemoth-moon` de ton dépôt GitHub par celui-ci. Le fichier `.github/workflows/build.yml` à la racine du dépôt compile tout seul. Le jar est ensuite `behemothmoon-1.9.0.jar` (Actions → Artifacts).
+Même méthode que la v1.0 : remplace le contenu du dossier `behemoth-moon` de ton dépôt GitHub par celui-ci. Le fichier `.github/workflows/build.yml` à la racine du dépôt compile tout seul. Le jar est ensuite `behemothmoon-1.9.1.jar` (Actions → Artifacts).
 Sur PC : `gradlew build` dans le dossier, puis récupère le jar dans `build/libs/`.
 
 Remplace l'ancien `behemothmoon-1.0.0.jar` dans `mods` (client **et** serveur).
@@ -197,12 +197,14 @@ Remplace l'ancien `behemothmoon-1.0.0.jar` dans `mods` (client **et** serveur).
 | `wave_spawn_boost` | 0.5 | +50 % de mobs max par vague |
 | `wave_interval_cut` | 0.15 | Spawner −15 % d'intervalle par vague |
 | `hunt_range` | 64 | Portée de la traque (0 = comportement normal) |
+| `clear_skies` | true | Pas de pluie pendant une nuit de Lune Béhémoth |
 | `happy_day.merchant.*` | — | Nom, nombre d'offres, listes d'offres `"objet, quantité, prix_objet, prix_quantité, utilisations"` |
 | `client.hourglass_actionbar` | true | Affichage du sablier au-dessus de la barre |
 
 Tout s'applique **en direct**, sauf les réglages marqués `[WORLD RESTART]` (chance, phases, messages, couleurs, sommeil).
 
 ## À savoir
-- Comme les lunes d'EC, la Lune Béhémoth ne se lève que **par ciel dégagé** (`requires_clear_skies` d'EC).
+- **La lune chasse les nuages** : une nuit de Lune Béhémoth (dès le crépuscule), la pluie et l'orage sont annulés, car Enhanced Celestials cache toutes les lunes (et leur brouillard) quand il pleut. Réglage `clear_skies`.
+- **Le marchand du Jour Heureux est protégé** : aucun mob ne peut le cibler et aucun dégât ne le touche (tourelles, flèches, explosions, feu…), sauf un coup d'épée direct d'un joueur et `/kill`.
 - **Frostmaw** est un boss qui « dort » à son apparition et se réveille quand on l'approche ou le frappe. Retire-le de `ground_mobs` s'il ne te plaît pas.
 - L'almanach et le sablier lisent les prévisions d'Enhanced Celestials. Si une future version d'EC change son fonctionnement, ils l'indiquent proprement au lieu de planter.

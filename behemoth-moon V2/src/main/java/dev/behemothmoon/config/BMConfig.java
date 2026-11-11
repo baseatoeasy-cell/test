@@ -65,6 +65,7 @@ public final class BMConfig {
     public static final ForgeConfigSpec.DoubleValue WAVE_SPAWN_BOOST;
     public static final ForgeConfigSpec.DoubleValue WAVE_INTERVAL_CUT;
     public static final ForgeConfigSpec.DoubleValue HUNT_RANGE;
+    public static final ForgeConfigSpec.BooleanValue CLEAR_SKIES;
 
     // ---------------- Behemoth Moon: messages / visuals ----------------
     public static final ForgeConfigSpec.ConfigValue<String> MOON_NAME;
@@ -239,6 +240,9 @@ public final class BMConfig {
         HUNT_RANGE = b.comment("The monsters of the moon smell players this far away (blocks), THROUGH WALLS, pick one and never",
                         "let go for the rest of the night. 0 = vanilla behaviour.")
                 .defineInRange("hunt_range", 64.0, 0.0, 128.0);
+        CLEAR_SKIES = b.comment("The Behemoth Moon chases the clouds: no rain or storm from dusk to dawn on a Behemoth night",
+                        "(Enhanced Celestials hides every moon, and its fog, while it rains).")
+                .define("clear_skies", true);
         b.pop();
 
         b.push("messages");

@@ -69,6 +69,8 @@ public final class MoonTracker {
     private static volatile boolean happyActive = false;
     private static long currentSerial = 0;
     private static long lastSpawnTick = 0;
+    /** True on a Behemoth night (from just before dusk): rain is not allowed. */
+    private static boolean holdSkies = false;
     private static final Queue<Entity> PENDING_REMOVAL = new ConcurrentLinkedQueue<>();
     private static final Set<String> WARNED_EFFECTS = new HashSet<>();
     /** Player -> serial of the last Behemoth Moon whose roar they heard. */
@@ -119,6 +121,11 @@ public final class MoonTracker {
         long time = level.getGameTime();
         if (time % 20 == 0) {
             update(level);
+            holdSkies = shouldHoldSkies(level);
+        }
+        // Checked every tick so the rain is stopped before it even starts falling (EC drops the moon at rain level 0.2).
+        if (holdSkies && (level.getLevelData().isRaining() || level.getLevelData().isThundering())) {
+            level.setWeatherParameters(6000 + level.random.nextInt(6000), 0, false, false);
         }
         if (time % 100 == 13) {
             MoonScheduler.tick(level);
@@ -135,6 +142,33 @@ public final class MoonTracker {
                 MoonWaves.tick(level, currentSerial); // wave changes, stat bonus, the hunt
             }
         }
+    }
+
+    /** Behemoth Moon up, or due tonight and dusk is near (so a shower cannot cancel its rise). */
+    private static boolean shouldHoldSkies(ServerLevel level) {
+        if (!BMConfig.getB(BMConfig.CLEAR_SKIES)) {
+            return false;
+        }
+        if (behemothActive) {
+            return true;
+        }
+        if (!ECBridge.available(level)) {
+            return false;
+        }
+        long timeOfDay = Math.floorMod(level.getDayTime(), TimeUtil.DAY_LENGTH);
+        if (level.isDay() && timeOfDay < 11000) {
+            return false; // daytime: the weather is free
+        }
+        long day = ECBridge.currentDay(level);
+        for (ECBridge.LunarDay entry : ECBridge.forecast(level)) {
+            if (entry.day() == day) {
+                return BehemothMoon.LUNAR_EVENT_ID.equals(entry.event());
+            }
+            if (entry.day() > day) {
+                break;
+            }
+        }
+        return false;
     }
 
     private static boolean moonUpNow(ServerLevel level) {
@@ -499,6 +533,7 @@ public final class MoonTracker {
         happyActive = false;
         currentSerial = 0;
         lastSpawnTick = 0;
+        holdSkies = false;
         MoonWaves.reset();
         PENDING_REMOVAL.clear();
         WARNED_EFFECTS.clear();
