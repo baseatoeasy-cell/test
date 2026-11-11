@@ -1,4 +1,4 @@
-# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v2.0.0
+# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v2.1.0
 
 Ajoute **une 4ᵉ lune** à Enhanced Celestials, sans toucher aux siennes (Blood, Blue, Harvest et leurs versions « Super » restent intactes), un **Happy Day** le lendemain, et deux objets pour suivre les lunes.
 
@@ -158,12 +158,15 @@ Les **deux marchands du Jour Heureux** suivent le joueur aussi : en barque (ou e
 - **Ravageur du Béhémoth** : golem de pierre violette et d'éclats de Béhémoth, environ 3,5 blocs de haut. 220 PV, armure 14, insensible au recul, dégâts des projectiles et explosions divisés par deux, pas de dégâts de chute. Il frappe en abattant ses deux poings (22 dégâts). Il déclenche aussi une **onde de choc** : il rugit, se dresse et frappe le sol, ce qui blesse et projette tout ce qui est à moins de 7 blocs. Un saut au bon moment permet de l'esquiver.
 - **Traqueur du Béhémoth** : immense loup aux épines de cristal, très rapide. 60 PV, il sent les joueurs jusqu'à 64 blocs, même à travers les murs, et **hurle** quand il en repère un. Il **bondit** sur sa cible entre 4 et 14 blocs, griffes en avant (×1,5 dégâts), et mord au corps-à-corps.
 - **Sbires du Ravageur** : petits golems de pierre noire mouchetée de violet, aux yeux carrés lumineux. Quand le Ravageur meurt, il éclate en **2 à 5 sbires** (environ 1,5 bloc, 40 PV, armure 10, rapides, frappe éclair), qui traquent sans relâche le joueur qui l'a tué. Ils ne l'oublient jamais (même après une déco ou une mort), ne disparaissent pas, et s'il les sème de plus de 40 blocs pendant 8 s, ils jaillissent du sol près de lui. Pas d'onde de choc, juste la frappe.
-- **Butin** (tables de butin, quelle que soit la cause de la mort, lune ou pas) : le Ravageur et le Traqueur lâchent toujours **1 à 3 éclats** (+ Butin), un sbire 1 éclat environ une fois sur trois. +1 avec l'armure complète.
+- **Fouisseur** (grottes, Lune Béhémoth seulement) : bête basse et trapue de pierre prune et de terre tassée, pattes-pelles à griffes de cristal, crête d'éclats lumineux sur le dos, yeux brillants. 35 PV, 5 dégâts, vitesse 0,40. Il **nage dans la roche sous le sol** de la grotte vers sa proie : seule sa crête dépasse, la terre se soulève sur son passage, et il est intouchable pendant ce temps. Près du joueur, il **surgit du sol et bondit** (bond surprise, ×1,6 dégâts). À sa mort, il se divise en **1 à 2 mini-Fouisseurs** (moitié de taille, 10 PV, sans butin).
+- **Fouisseur des abysses** (grottes, Lune Béhémoth seulement) : brute colossale de pierre abyssale noire qui marche sur les poings, bras-pioches à griffes de cristal, corne-foreuse, défenses et grappes de cristaux sur le dos. 125 PV, 12 dégâts, vitesse 0,25, armure 12. **Bond dévastateur** (5 à 14 blocs) : il retombe en blessant et projetant tout dans un rayon de 4,5 blocs. Ses coups peuvent infliger **Fatigue de minage II** (10 s). Quand il n'y a pas de chemin, il **creuse à travers les blocs** pour atteindre sa proie (avec drop, jamais les conteneurs ni les blocs à inventaire, l'obsidienne ou la bedrock ; respecte `mobGriefing` ; `spawns.deep_burrower_digs`).
+- **Les Fouisseurs ne quittent jamais les grottes** : au soleil ils se pétrifient et tombent en poussière ; la nuit, si le joueur remonte à la surface, ils s'arrêtent à l'entrée de la grotte et l'attendent, et s'ils se retrouvent dehors ils rentrent ou replongent sous terre. Poids parmi les mobs des grottes : `spawns.burrower_weight` (10) et `spawns.deep_burrower_weight` (4).
+- **Butin** (tables de butin, quelle que soit la cause de la mort, lune ou pas) : le Ravageur, le Traqueur et le Fouisseur des abysses lâchent toujours **1 à 3 éclats** (+ Butin), le Fouisseur 0 à 1, un sbire 1 éclat environ une fois sur trois, un mini-Fouisseur rien. +1 avec l'armure complète.
 - Leurs cristaux, leurs runes et leurs yeux brillent dans le noir. Ils comptent comme des mobs Béhémoth : Tueur de colosses, Égide lunaire, hauts faits de chasse.
 - Modèles et animations : `tools/mobs/` (une description Python génère le modèle Java, les animations, les textures et des aperçus).
 
 ## 🏆 Hauts faits (progrès)
-26 hauts faits dans l'écran des Progrès (nouveaux : *Un visiteur venu d'en haut*, *Le grimoire élu*, *Bien combattu*, *Réparé par la Lune*, *Nulle part où se cacher*) (touche L), classés par rareté : **Commun**, **Rare**, **Épique**, **Légendaire**. Le chat annonce chaque haut fait avec sa rareté en couleur. Les rares ont un carillon, les épiques et légendaires une fanfare. L'armure complète déclenche en plus un titre à l'écran et une gerbe de particules.
+28 hauts faits dans l'écran des Progrès (nouveaux : *Un visiteur venu d'en haut*, *Le grimoire élu*, *Bien combattu*, *Réparé par la Lune*, *Nulle part où se cacher*, *Déterré*, *Tueur des abysses*) (touche L), classés par rareté : **Commun**, **Rare**, **Épique**, **Légendaire**. Le chat annonce chaque haut fait avec sa rareté en couleur. Les rares ont un carillon, les épiques et légendaires une fanfare. L'armure complète déclenche en plus un titre à l'écran et une gerbe de particules.
 Exemples : voir une Lune Béhémoth se lever, y survivre, tuer 25 puis 100 mobs Béhémoth, forger chaque arme, porter l'armure complète, invoquer une lune avec un sceau, frapper 4 monstres d'une seule onde de choc, tuer un monstre avec une étoile, éveiller un Phare météore, compléter sa pyramide, réunir les trois livres.
 
 ## 🇫🇷 Langues
@@ -172,7 +175,7 @@ Tout le mod est en anglais et en français (fr_fr et fr_ca) : almanach, menus, o
 ---
 
 ## Compiler et installer
-Même méthode que la v1.0 : remplace le contenu du dossier `behemoth-moon` de ton dépôt GitHub par celui-ci. Le fichier `.github/workflows/build.yml` à la racine du dépôt compile tout seul. Le jar est ensuite `behemothmoon-2.0.0.jar` (Actions → Artifacts).
+Même méthode que la v1.0 : remplace le contenu du dossier `behemoth-moon` de ton dépôt GitHub par celui-ci. Le fichier `.github/workflows/build.yml` à la racine du dépôt compile tout seul. Le jar est ensuite `behemothmoon-2.1.0.jar` (Actions → Artifacts).
 Sur PC : `gradlew build` dans le dossier, puis récupère le jar dans `build/libs/`.
 
 Remplace l'ancien `behemothmoon-1.0.0.jar` dans `mods` (client **et** serveur).
@@ -216,6 +219,7 @@ Remplace l'ancien `behemothmoon-1.0.0.jar` dans `mods` (client **et** serveur).
 | `hunt_range` | 64 | Portée de la traque (0 = comportement normal) |
 | `clear_skies` | true | Pas de pluie pendant une nuit de Lune Béhémoth |
 | `cave_mobs` | liste | Monstres des grottes |
+| `burrower_weight` / `deep_burrower_weight` / `deep_burrower_digs` | 10 / 4 / true | Les Fouisseurs |
 | `happy_day.fortune_iii` / `armor_repair` | true / true | Fortune lunaire / réparation de l'armure |
 | `happy_day.kill_tiers` / `repair_percents` | 20, 45, 80 / 25, 50, 75, 100 | Paliers et réparation |
 | `happy_day.moon_merchant.*` | — | Marchand de la Lune : nom, pluie d'étoiles, offres, prix du livre, cadeaux par palier |

@@ -67,6 +67,8 @@ public final class AdvancementEvents {
             Map.entry("happy_merchant", Rarity.RARE),
             Map.entry("lunar_book", Rarity.RARE),
             Map.entry("moon_merchant", Rarity.RARE),
+            Map.entry("unearthed", Rarity.RARE),
+            Map.entry("abyss_slayer", Rarity.EPIC),
             Map.entry("chosen_book", Rarity.EPIC),
             Map.entry("mended_by_moon", Rarity.EPIC),
             Map.entry("nowhere_to_hide", Rarity.EPIC),
@@ -157,6 +159,12 @@ public final class AdvancementEvents {
         }
         if (event.getSource().getDirectEntity() instanceof MeteorEntity) {
             ModTriggers.award(player, "starfall_kill");
+        }
+        if (event.getEntity() instanceof dev.behemothmoon.entity.BehemothBurrower burrower && !burrower.isMini()) {
+            ModTriggers.award(player, "unearthed");
+        }
+        if (event.getEntity() instanceof dev.behemothmoon.entity.BehemothDeepBurrower) {
+            ModTriggers.award(player, "abyss_slayer");
         }
         if (!BehemothSpawner.isBehemothMob(event.getEntity())) {
             return;

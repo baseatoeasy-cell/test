@@ -118,5 +118,5 @@ def build(module_name):
 
 
 if __name__ == "__main__":
-    for m in ("ravager", "stalker", "minion", "merchant"):
+    for m in ("ravager", "stalker", "minion", "merchant", "burrower", "deep_burrower"):
         build(m)

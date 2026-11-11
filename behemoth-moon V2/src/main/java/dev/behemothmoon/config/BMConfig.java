@@ -50,6 +50,9 @@ public final class BMConfig {
     public static final ForgeConfigSpec.ConfigValue<List<? extends String>> FLYING_MOBS;
     public static final ForgeConfigSpec.ConfigValue<List<? extends String>> SEA_MOBS;
     public static final ForgeConfigSpec.ConfigValue<List<? extends String>> CAVE_MOBS;
+    public static final ForgeConfigSpec.IntValue BURROWER_WEIGHT;
+    public static final ForgeConfigSpec.IntValue DEEP_BURROWER_WEIGHT;
+    public static final ForgeConfigSpec.BooleanValue DEEP_BURROWER_DIGS;
     public static final ForgeConfigSpec.IntValue WAVE_RAVAGERS;
     public static final ForgeConfigSpec.IntValue WAVE_STALKERS;
     public static final ForgeConfigSpec.IntValue MAX_MOBS_PER_PLAYER;
@@ -273,6 +276,13 @@ public final class BMConfig {
                         "cataclysm:amethyst_crab, 2, 1, 1",
                         "cataclysm:koboleton, 4, 1, 2"
                 ), o -> o instanceof String s && MOB_ENTRY.matcher(s).matches());
+        BURROWER_WEIGHT = b.comment("The Burrower (the mod's own cave creature, groups of 1-2): its weight among the cave monsters. 0 = never.")
+                .defineInRange("burrower_weight", 10, 0, 1000);
+        DEEP_BURROWER_WEIGHT = b.comment("The Deep Burrower (the mod's own cave brute, alone): its weight among the cave monsters. 0 = never.")
+                .defineInRange("deep_burrower_weight", 4, 0, 1000);
+        DEEP_BURROWER_DIGS = b.comment("The Deep Burrower tears through blocks to reach its prey (also needs the mobGriefing gamerule).",
+                        "It never breaks containers / block entities, obsidian or bedrock; the blocks drop as items.")
+                .define("deep_burrower_digs", true);
         WAVE_RAVAGERS = b.comment("Once per Behemoth Moon, around EACH player (30 s to 2 min after the moon rises, on land only):",
                         "this many Behemoth Ravagers... (in addition to the mobs above; they do not count in max_mobs_per_player)")
                 .defineInRange("wave_ravagers", 1, 0, 10);

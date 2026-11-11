@@ -34,6 +34,8 @@ public final class ClientSetup {
         event.registerEntityRenderer(ModEntities.BEHEMOTH_STALKER.get(), BehemothStalkerRenderer::new);
         event.registerEntityRenderer(ModEntities.BEHEMOTH_RAVAGER_MINION.get(), BehemothRavagerMinionRenderer::new);
         event.registerEntityRenderer(ModEntities.MOON_MERCHANT.get(), MoonMerchantRenderer::new);
+        event.registerEntityRenderer(ModEntities.BEHEMOTH_BURROWER.get(), BehemothBurrowerRenderer::new);
+        event.registerEntityRenderer(ModEntities.BEHEMOTH_DEEP_BURROWER.get(), BehemothDeepBurrowerRenderer::new);
     }
 
     @SubscribeEvent
@@ -46,6 +48,10 @@ public final class ClientSetup {
                 dev.behemothmoon.client.model.BehemothRavagerMinionModel::createBodyLayer);
         event.registerLayerDefinition(dev.behemothmoon.client.model.MoonMerchantModel.LAYER,
                 dev.behemothmoon.client.model.MoonMerchantModel::createBodyLayer);
+        event.registerLayerDefinition(dev.behemothmoon.client.model.BehemothBurrowerModel.LAYER,
+                dev.behemothmoon.client.model.BehemothBurrowerModel::createBodyLayer);
+        event.registerLayerDefinition(dev.behemothmoon.client.model.BehemothDeepBurrowerModel.LAYER,
+                dev.behemothmoon.client.model.BehemothDeepBurrowerModel::createBodyLayer);
     }
 
     @SubscribeEvent

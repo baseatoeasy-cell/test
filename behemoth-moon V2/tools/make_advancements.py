@@ -65,6 +65,10 @@ TREE = {
     "behemoth_bane": ("behemoth_hunter", "minecraft:dragon_head", "challenge", "legendary",
                       {"kills": event("behemoth_kill_100")}, "any"),
 
+    "unearthed": ("first_behemoth_kill", "behemothmoon:behemoth_burrower_spawn_egg", "task", "rare",
+                  {"kill": event("unearthed")}, "any"),
+    "abyss_slayer": ("unearthed", "behemothmoon:behemoth_deep_burrower_spawn_egg", "goal", "epic",
+                     {"kill": event("abyss_slayer")}, "any"),
     "nowhere_to_hide": ("first_behemoth_kill", "minecraft:lantern", "goal", "epic",
                         {"cave": event("nowhere_to_hide")}, "any"),
     "behemoth_shard": ("first_behemoth_kill", "behemothmoon:behemoth_shard", "task", "common",

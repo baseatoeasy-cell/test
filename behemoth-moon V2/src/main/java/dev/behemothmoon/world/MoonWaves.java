@@ -217,7 +217,9 @@ public final class MoonWaves {
             mob.setTarget(prey);
         }
         // Keep walking towards it even through walls, where the vanilla AI would give up.
-        if (mob instanceof PathfinderMob && !mob.isNoGravity() && mob.getNavigation().isDone() && mob.distanceToSqr(prey) > 6 * 6) {
+        // (cave dwellers find their own way: they never follow a prey out under the open sky)
+        if (mob instanceof PathfinderMob && !(mob instanceof dev.behemothmoon.entity.CaveDweller) && !mob.isNoGravity()
+                && mob.getNavigation().isDone() && mob.distanceToSqr(prey) > 6 * 6) {
             mob.getNavigation().moveTo(prey, 1.1);
         }
     }

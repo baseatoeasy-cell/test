@@ -87,6 +87,10 @@ public final class ModItems {
             () -> new net.minecraftforge.common.ForgeSpawnEggItem(ModEntities.BEHEMOTH_RAVAGER, 0x2B2733, 0xB54DFF, new Item.Properties()));
     public static final RegistryObject<Item> BEHEMOTH_RAVAGER_MINION_SPAWN_EGG = ITEMS.register("behemoth_ravager_minion_spawn_egg",
             () -> new net.minecraftforge.common.ForgeSpawnEggItem(ModEntities.BEHEMOTH_RAVAGER_MINION, 0x57505F, 0xFF8FE8, new Item.Properties()));
+    public static final RegistryObject<Item> BEHEMOTH_BURROWER_SPAWN_EGG = ITEMS.register("behemoth_burrower_spawn_egg",
+            () -> new net.minecraftforge.common.ForgeSpawnEggItem(ModEntities.BEHEMOTH_BURROWER, 0x3A2A44, 0xA34CF0, new Item.Properties()));
+    public static final RegistryObject<Item> BEHEMOTH_DEEP_BURROWER_SPAWN_EGG = ITEMS.register("behemoth_deep_burrower_spawn_egg",
+            () -> new net.minecraftforge.common.ForgeSpawnEggItem(ModEntities.BEHEMOTH_DEEP_BURROWER, 0x1F1826, 0xC46BFF, new Item.Properties()));
     public static final RegistryObject<Item> BEHEMOTH_STALKER_SPAWN_EGG = ITEMS.register("behemoth_stalker_spawn_egg",
             () -> new net.minecraftforge.common.ForgeSpawnEggItem(ModEntities.BEHEMOTH_STALKER, 0x6E3592, 0xFF5AB0, new Item.Properties()));
 
@@ -115,6 +119,8 @@ public final class ModItems {
             event.accept(BEHEMOTH_RAVAGER_SPAWN_EGG);
             event.accept(BEHEMOTH_RAVAGER_MINION_SPAWN_EGG);
             event.accept(BEHEMOTH_STALKER_SPAWN_EGG);
+            event.accept(BEHEMOTH_BURROWER_SPAWN_EGG);
+            event.accept(BEHEMOTH_DEEP_BURROWER_SPAWN_EGG);
         }
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(BEHEMOTH_SHARD);

@@ -1,0 +1,34 @@
+{
+  "parent": "behemothmoon:first_behemoth_kill",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:behemoth_burrower_spawn_egg"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.unearthed.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.unearthed.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "kill": {
+      "trigger": "behemothmoon:event",
+      "conditions": {
+        "event": "unearthed"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "kill"
+    ]
+  ],
+  "rewards": {
+    "experience": 20
+  }
+}

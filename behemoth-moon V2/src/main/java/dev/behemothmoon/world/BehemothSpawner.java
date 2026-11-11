@@ -80,6 +80,9 @@ public final class BehemothSpawner {
         List<Weighted> flying = resolve(BMConfig.flyingMobs());
         List<Weighted> sea = resolve(BMConfig.seaMobs());
         List<Weighted> cave = resolve(BMConfig.caveMobs());
+        // the mod's own cave dwellers, always in the pool (their weight is a config value of its own)
+        addOwn(cave, dev.behemothmoon.registry.ModEntities.BEHEMOTH_BURROWER.get(), BMConfig.getI(BMConfig.BURROWER_WEIGHT), 1, 2);
+        addOwn(cave, dev.behemothmoon.registry.ModEntities.BEHEMOTH_DEEP_BURROWER.get(), BMConfig.getI(BMConfig.DEEP_BURROWER_WEIGHT), 1, 1);
         if (ground.isEmpty() && flying.isEmpty() && sea.isEmpty() && cave.isEmpty()) {
             return;
         }
@@ -95,7 +98,8 @@ public final class BehemothSpawner {
             AABB area = player.getBoundingBox().inflate(COUNT_RADIUS, 128.0, COUNT_RADIUS);
             // The mod's own creatures (the wave, the minions) do not take room from the regular moon mobs.
             List<Mob> nearby = level.getEntitiesOfClass(Mob.class, area,
-                    e -> isBehemothMob(e) && !(e instanceof dev.behemothmoon.entity.BehemothCreature));
+                    e -> isBehemothMob(e) && !(e instanceof dev.behemothmoon.entity.BehemothRavager)
+                            && !(e instanceof dev.behemothmoon.entity.BehemothStalker));
             if (nearby.size() >= max) {
                 continue;
             }
@@ -598,6 +602,13 @@ public final class BehemothSpawner {
     }
 
     // ------------------------------------------------------------------ helpers
+
+    private static void addOwn(List<Weighted> pool, EntityType<?> type, int weight, int min, int max) {
+        if (weight > 0) {
+            net.minecraft.resources.ResourceLocation id = EntityType.getKey(type);
+            pool.add(new Weighted(new BMConfig.SpawnEntry(id + ", " + weight + ", " + min + ", " + max, id, weight, min, max, false), type));
+        }
+    }
 
     private record Weighted(BMConfig.SpawnEntry entry, EntityType<?> type) {
     }

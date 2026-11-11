@@ -45,6 +45,19 @@ public final class ModEntities {
                     .clientTrackingRange(10)
                     .build(BehemothMoon.MOD_ID + ":behemoth_stalker"));
 
+    /** Cave dwellers of the Behemoth Moon (the mini-Burrower is the same creature, half size). */
+    public static final RegistryObject<EntityType<dev.behemothmoon.entity.BehemothBurrower>> BEHEMOTH_BURROWER = ENTITIES.register("behemoth_burrower",
+            () -> EntityType.Builder.<dev.behemothmoon.entity.BehemothBurrower>of(dev.behemothmoon.entity.BehemothBurrower::new, MobCategory.MONSTER)
+                    .sized(1.1F, 0.95F)
+                    .clientTrackingRange(10)
+                    .build(BehemothMoon.MOD_ID + ":behemoth_burrower"));
+
+    public static final RegistryObject<EntityType<dev.behemothmoon.entity.BehemothDeepBurrower>> BEHEMOTH_DEEP_BURROWER = ENTITIES.register("behemoth_deep_burrower",
+            () -> EntityType.Builder.<dev.behemothmoon.entity.BehemothDeepBurrower>of(dev.behemothmoon.entity.BehemothDeepBurrower::new, MobCategory.MONSTER)
+                    .sized(1.9F, 2.3F)
+                    .clientTrackingRange(10)
+                    .build(BehemothMoon.MOD_ID + ":behemoth_deep_burrower"));
+
     /** The Happy Day's celestial visitor (villager-sized, floats). */
     public static final RegistryObject<EntityType<dev.behemothmoon.entity.MoonMerchant>> MOON_MERCHANT = ENTITIES.register("moon_merchant",
             () -> EntityType.Builder.<dev.behemothmoon.entity.MoonMerchant>of(dev.behemothmoon.entity.MoonMerchant::new, MobCategory.MISC)
@@ -56,6 +69,8 @@ public final class ModEntities {
 
     public static void onAttributes(EntityAttributeCreationEvent event) {
         event.put(MOON_MERCHANT.get(), dev.behemothmoon.entity.MoonMerchant.createAttributes().build());
+        event.put(BEHEMOTH_BURROWER.get(), dev.behemothmoon.entity.BehemothBurrower.createAttributes().build());
+        event.put(BEHEMOTH_DEEP_BURROWER.get(), dev.behemothmoon.entity.BehemothDeepBurrower.createAttributes().build());
         event.put(BEHEMOTH_RAVAGER.get(), BehemothRavager.createAttributes().build());
         event.put(BEHEMOTH_STALKER.get(), BehemothStalker.createAttributes().build());
         event.put(BEHEMOTH_RAVAGER_MINION.get(), BehemothRavagerMinion.createMinionAttributes().build());
