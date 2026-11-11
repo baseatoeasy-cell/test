@@ -146,6 +146,9 @@ public final class MoonWaves {
                     continue;
                 }
                 applyBonus(mob, bonus, range);
+                if (mob.getTarget() != null && mob.getTarget() != mob && MoonTruce.isMoonSide(mob.getTarget())) {
+                    mob.setTarget(null); // the truce: never another monster of the moon
+                }
                 // The minions already hunt the one who killed their master: leave them to it.
                 if (range > 0 && !(mob instanceof dev.behemothmoon.entity.BehemothRavagerMinion)) {
                     chase(level, mob, range);

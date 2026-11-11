@@ -25,16 +25,9 @@ public class BehemothBurrowerRenderer extends MobRenderer<BehemothBurrower, Behe
     }
 
     @Override
-    protected void scale(BehemothBurrower entity, PoseStack pose, float partialTick) {
-        if (entity.isMini()) {
-            pose.scale(0.5F, 0.5F, 0.5F);
-        }
-    }
-
-    @Override
     public void render(BehemothBurrower entity, float yaw, float partialTick, PoseStack pose, MultiBufferSource buffers, int light) {
         // under the floor: no shadow, only the ridge of shards breaks the surface
-        shadowRadius = entity.isBurrowed() ? 0.0F : entity.isMini() ? 0.35F : 0.65F;
+        shadowRadius = entity.isBurrowed() ? 0.0F : 0.65F;
         super.render(entity, yaw, partialTick, pose, buffers, light);
     }
 }

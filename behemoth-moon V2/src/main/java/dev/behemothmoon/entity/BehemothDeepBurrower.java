@@ -75,7 +75,9 @@ public class BehemothDeepBurrower extends Monster implements BehemothCreature, C
     public final AnimationState leapState = new AnimationState();
     public final AnimationState digState = new AnimationState();
 
-    private final StayInCaveGoal stayInCave = new StayInCaveGoal(this);
+    /** Created in registerGoals (called by the Mob constructor, before field initialisers run). */
+    @Nullable
+    private StayInCaveGoal stayInCave;
     private int attackTicks;
     private int leapTicks;
     private boolean airborne;
@@ -109,6 +111,7 @@ public class BehemothDeepBurrower extends Monster implements BehemothCreature, C
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
+        stayInCave = new StayInCaveGoal(this);
         this.goalSelector.addGoal(1, stayInCave);
         this.goalSelector.addGoal(2, new SlamLeapGoal());
         this.goalSelector.addGoal(3, new HammerGoal());
@@ -141,7 +144,7 @@ public class BehemothDeepBurrower extends Monster implements BehemothCreature, C
             }
             return;
         }
-        if (CaveDweller.burnsInDaylight(this) || stayInCave.tickWatch()) {
+        if (CaveDweller.burnsInDaylight(this) || (stayInCave != null && stayInCave.tickWatch())) {
             return;
         }
         if (leapCooldown > 0) {

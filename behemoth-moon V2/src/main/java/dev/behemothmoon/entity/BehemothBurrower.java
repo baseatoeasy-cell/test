@@ -56,14 +56,13 @@ import java.util.EnumSet;
  * <ul>
  *     <li>Swims through the rock under the cave floor towards its prey: only its ridge of moon shards shows, with
  *     earth flying around it. Near the player it bursts out of the ground and pounces (surprise leap).</li>
- *     <li>On death it splits into 1 or 2 mini-Burrowers (same creature, half size, no splitting, no loot).</li>
+ *     <li>On death it breaks into 1 or 2 Burrower Fragments: living chunks of its body that keep fighting.</li>
  *     <li>A cave dweller: crumbles in sunlight, never leaves the caves ({@link CaveDweller}).</li>
  * </ul>
  * Animation timings match tools/mobs/burrower.py (ATTACK impact 0.25 s, LEAP take-off 0.35 s, BURROW 0.8 s).
  */
 public class BehemothBurrower extends Monster implements BehemothCreature, CaveDweller {
 
-    private static final EntityDataAccessor<Boolean> MINI = SynchedEntityData.defineId(BehemothBurrower.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> BURROWED = SynchedEntityData.defineId(BehemothBurrower.class, EntityDataSerializers.BOOLEAN);
     private static final byte EVENT_ATTACK = 80;
     private static final byte EVENT_LEAP = 81;
@@ -84,7 +83,9 @@ public class BehemothBurrower extends Monster implements BehemothCreature, CaveD
     public final AnimationState burrowState = new AnimationState();
     public final AnimationState emergeState = new AnimationState();
 
-    private final StayInCaveGoal stayInCave = new StayInCaveGoal(this);
+    /** Created in registerGoals (called by the Mob constructor, before field initialisers run). */
+    @Nullable
+    private StayInCaveGoal stayInCave;
     private int attackTicks;
     private int leapTicks;
     private boolean leapHit;
@@ -117,13 +118,13 @@ public class BehemothBurrower extends Monster implements BehemothCreature, CaveD
     @Override
     protected void defineSynchedData() {
         super.defineSynchedData();
-        entityData.define(MINI, false);
         entityData.define(BURROWED, false);
     }
 
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
+        stayInCave = new StayInCaveGoal(this);
         this.goalSelector.addGoal(1, stayInCave);
         this.goalSelector.addGoal(2, new PounceGoal());
         this.goalSelector.addGoal(3, new ClawGoal());
@@ -133,42 +134,6 @@ public class BehemothBurrower extends Monster implements BehemothCreature, CaveD
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
         // it feels footsteps through the rock: no need to see its prey
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 10, false, false, null));
-    }
-
-    // ------------------------------------------------------------------ mini
-
-    public boolean isMini() {
-        return entityData.get(MINI);
-    }
-
-    /** A mini-Burrower: half size, 10 health, quick and weak, no splitting and no loot. */
-    public void makeMini() {
-        entityData.set(MINI, true);
-        java.util.Objects.requireNonNull(getAttribute(Attributes.MAX_HEALTH)).setBaseValue(10.0);
-        java.util.Objects.requireNonNull(getAttribute(Attributes.ATTACK_DAMAGE)).setBaseValue(2.0);
-        java.util.Objects.requireNonNull(getAttribute(Attributes.MOVEMENT_SPEED)).setBaseValue(0.42);
-        java.util.Objects.requireNonNull(getAttribute(Attributes.ARMOR)).setBaseValue(2.0);
-        setHealth(10.0F);
-        xpReward = 3;
-        refreshDimensions();
-    }
-
-    @Override
-    public EntityDimensions getDimensions(Pose pose) {
-        return super.getDimensions(pose).scale(isMini() ? 0.5F : 1.0F);
-    }
-
-    @Override
-    public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
-        super.onSyncedDataUpdated(key);
-        if (MINI.equals(key)) {
-            refreshDimensions();
-        }
-    }
-
-    @Override
-    protected ResourceLocation getDefaultLootTable() {
-        return isMini() ? BuiltInLootTables.EMPTY : super.getDefaultLootTable();
     }
 
     public boolean isBurrowed() {
@@ -192,7 +157,7 @@ public class BehemothBurrower extends Monster implements BehemothCreature, CaveD
             clientTick();
             return;
         }
-        if (CaveDweller.burnsInDaylight(this) || (!isBurrowed() && stayInCave.tickWatch())) {
+        if (CaveDweller.burnsInDaylight(this) || (!isBurrowed() && stayInCave != null && stayInCave.tickWatch())) {
             return;
         }
         if (leapCooldown > 0) {
@@ -232,7 +197,7 @@ public class BehemothBurrower extends Monster implements BehemothCreature, CaveD
         }
         if (isBurrowed()) {
             tickBurrowed();
-        } else if (!isMini() && diveTicks <= 0 && shouldDive()) {
+        } else if (diveTicks <= 0 && shouldDive()) {
             startDive();
         }
     }
@@ -376,7 +341,7 @@ public class BehemothBurrower extends Monster implements BehemothCreature, CaveD
                 int z = center.getZ() + (r == 0 ? 0 : random.nextInt(2 * r + 1) - r);
                 for (int dy = -2; dy <= 2; dy++) {
                     BlockPos pos = new BlockPos(x, center.getY() + dy, z);
-                    AABB box = getType().getDimensions().scale(isMini() ? 0.5F : 1.0F).makeBoundingBox(x + 0.5, pos.getY(), z + 0.5);
+                    AABB box = getType().getDimensions().makeBoundingBox(x + 0.5, pos.getY(), z + 0.5);
                     if (level().getBlockState(pos.below()).isFaceSturdy(level(), pos.below(), Direction.UP)
                             && level().noCollision(this, box) && !level().containsAnyLiquid(box)
                             && !CaveDweller.underOpenSky(level(), pos)) {
@@ -459,36 +424,38 @@ public class BehemothBurrower extends Monster implements BehemothCreature, CaveD
         }
     }
 
-    // ------------------------------------------------------------------ death: it splits
+    // ------------------------------------------------------------------ death: it breaks into living fragments
 
     @Override
     public void die(DamageSource source) {
         super.die(source);
-        if (isMini() || !(level() instanceof ServerLevel server) || !isDeadOrDying()) {
+        if (!(level() instanceof ServerLevel server) || !isDeadOrDying()) {
             return;
         }
         int count = 1 + random.nextInt(2);
         LivingEntity killer = source.getEntity() instanceof LivingEntity l ? l : getKillCredit();
         for (int i = 0; i < count; i++) {
-            BehemothBurrower mini = ModEntities.BEHEMOTH_BURROWER.get().create(server);
-            if (mini == null) {
+            BehemothBurrowerFragment fragment = ModEntities.BEHEMOTH_BURROWER_FRAGMENT.get().create(server);
+            if (fragment == null) {
                 continue;
             }
-            mini.makeMini();
-            mini.moveTo(getX() + (random.nextDouble() - 0.5), getY() + 0.2, getZ() + (random.nextDouble() - 0.5), random.nextFloat() * 360.0F, 0.0F);
+            fragment.moveTo(getX() + (random.nextDouble() - 0.5), getY() + 0.3, getZ() + (random.nextDouble() - 0.5), random.nextFloat() * 360.0F, 0.0F);
             if (getPersistentData().contains(BehemothSpawner.TAG_MOON)) {
-                mini.getPersistentData().putLong(BehemothSpawner.TAG_MOON, getPersistentData().getLong(BehemothSpawner.TAG_MOON));
+                fragment.getPersistentData().putLong(BehemothSpawner.TAG_MOON, getPersistentData().getLong(BehemothSpawner.TAG_MOON));
             }
             if (isPersistenceRequired()) {
-                mini.setPersistenceRequired();
+                fragment.setPersistenceRequired();
             }
-            mini.setDeltaMovement((random.nextDouble() - 0.5) * 0.4, 0.35, (random.nextDouble() - 0.5) * 0.4);
+            fragment.setDeltaMovement((random.nextDouble() - 0.5) * 0.5, 0.4, (random.nextDouble() - 0.5) * 0.5);
+            fragment.markFresh();
             if (killer != null && !(killer instanceof Player p && (p.isCreative() || p.isSpectator()))) {
-                mini.setTarget(killer);
+                fragment.setTarget(killer);
             }
-            server.addFreshEntity(mini);
+            server.addFreshEntity(fragment);
         }
         server.sendParticles(VIOLET, getX(), getY() + 0.5, getZ(), 20, 0.5, 0.3, 0.5, 0.0);
+        server.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, net.minecraft.world.level.block.Blocks.DEEPSLATE.defaultBlockState()),
+                getX(), getY() + 0.5, getZ(), 30, 0.5, 0.3, 0.5, 0.15);
     }
 
     // ------------------------------------------------------------------ misc
@@ -520,7 +487,7 @@ public class BehemothBurrower extends Monster implements BehemothCreature, CaveD
     public boolean doHurtTarget(Entity target) {
         boolean hit = super.doHurtTarget(target);
         if (hit) {
-            playSound(SoundEvents.FOX_BITE, 1.1F, isMini() ? 1.2F : 0.6F);
+            playSound(SoundEvents.FOX_BITE, 1.1F, 0.6F);
         }
         return hit;
     }
@@ -538,18 +505,12 @@ public class BehemothBurrower extends Monster implements BehemothCreature, CaveD
     @Override
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
-        tag.putBoolean("Mini", isMini());
         tag.putBoolean("Burrowed", isBurrowed());
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
-        if (tag.getBoolean("Mini")) {
-            entityData.set(MINI, true);
-            xpReward = 3;
-            refreshDimensions();
-        }
         if (tag.getBoolean("Burrowed")) {
             entityData.set(BURROWED, true);
             noPhysics = true;
@@ -559,7 +520,7 @@ public class BehemothBurrower extends Monster implements BehemothCreature, CaveD
 
     @Override
     public float getVoicePitch() {
-        return (isMini() ? 1.5F : 0.7F) + random.nextFloat() * 0.1F;
+        return 0.7F + random.nextFloat() * 0.1F;
     }
 
     @Override
@@ -579,7 +540,7 @@ public class BehemothBurrower extends Monster implements BehemothCreature, CaveD
 
     @Override
     protected void playStepSound(BlockPos pos, BlockState state) {
-        playSound(SoundEvents.SILVERFISH_STEP, 0.6F, isMini() ? 1.3F : 0.6F);
+        playSound(SoundEvents.SILVERFISH_STEP, 0.6F, 0.6F);
     }
 
     // ------------------------------------------------------------------ goals

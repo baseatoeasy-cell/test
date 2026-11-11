@@ -58,6 +58,13 @@ public final class ModEntities {
                     .clientTrackingRange(10)
                     .build(BehemothMoon.MOD_ID + ":behemoth_deep_burrower"));
 
+    /** A living chunk of a dead Burrower. */
+    public static final RegistryObject<EntityType<dev.behemothmoon.entity.BehemothBurrowerFragment>> BEHEMOTH_BURROWER_FRAGMENT = ENTITIES.register("behemoth_burrower_fragment",
+            () -> EntityType.Builder.<dev.behemothmoon.entity.BehemothBurrowerFragment>of(dev.behemothmoon.entity.BehemothBurrowerFragment::new, MobCategory.MONSTER)
+                    .sized(0.6F, 0.55F)
+                    .clientTrackingRange(8)
+                    .build(BehemothMoon.MOD_ID + ":behemoth_burrower_fragment"));
+
     /** The Happy Day's celestial visitor (villager-sized, floats). */
     public static final RegistryObject<EntityType<dev.behemothmoon.entity.MoonMerchant>> MOON_MERCHANT = ENTITIES.register("moon_merchant",
             () -> EntityType.Builder.<dev.behemothmoon.entity.MoonMerchant>of(dev.behemothmoon.entity.MoonMerchant::new, MobCategory.MISC)
@@ -71,6 +78,7 @@ public final class ModEntities {
         event.put(MOON_MERCHANT.get(), dev.behemothmoon.entity.MoonMerchant.createAttributes().build());
         event.put(BEHEMOTH_BURROWER.get(), dev.behemothmoon.entity.BehemothBurrower.createAttributes().build());
         event.put(BEHEMOTH_DEEP_BURROWER.get(), dev.behemothmoon.entity.BehemothDeepBurrower.createAttributes().build());
+        event.put(BEHEMOTH_BURROWER_FRAGMENT.get(), dev.behemothmoon.entity.BehemothBurrowerFragment.createAttributes().build());
         event.put(BEHEMOTH_RAVAGER.get(), BehemothRavager.createAttributes().build());
         event.put(BEHEMOTH_STALKER.get(), BehemothStalker.createAttributes().build());
         event.put(BEHEMOTH_RAVAGER_MINION.get(), BehemothRavagerMinion.createMinionAttributes().build());

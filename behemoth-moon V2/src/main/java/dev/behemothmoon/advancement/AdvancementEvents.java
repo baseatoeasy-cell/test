@@ -160,7 +160,7 @@ public final class AdvancementEvents {
         if (event.getSource().getDirectEntity() instanceof MeteorEntity) {
             ModTriggers.award(player, "starfall_kill");
         }
-        if (event.getEntity() instanceof dev.behemothmoon.entity.BehemothBurrower burrower && !burrower.isMini()) {
+        if (event.getEntity() instanceof dev.behemothmoon.entity.BehemothBurrower) {
             ModTriggers.award(player, "unearthed");
         }
         if (event.getEntity() instanceof dev.behemothmoon.entity.BehemothDeepBurrower) {
