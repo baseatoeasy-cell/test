@@ -1,4 +1,4 @@
-# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v1.8.1
+# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v1.9.0
 
 Ajoute **une 4ᵉ lune** à Enhanced Celestials, sans toucher aux siennes (Blood, Blue, Harvest et leurs versions « Super » restent intactes), un **Happy Day** le lendemain, et deux objets pour suivre les lunes.
 
@@ -24,6 +24,18 @@ Le mod réécrit en continu les prévisions d'Enhanced Celestials pour suivre ce
   - **10 mobs max par joueur, dont 25 % de volants au plus** (réglable).
 - Les règles de spawn propres à chaque mod (biomes, chance de 5 % des Mutants…) ne s'appliquent plus : les terrestres apparaissent vraiment.
 - Les mobs de la lune donnent **XP ×2**.
+- **La traque** : les monstres de la lune sentent les joueurs jusqu'à **64 blocs, à travers les murs**, choisissent une proie et **ne la lâchent plus de la nuit** (même sans la voir).
+- **5 vagues** (une toutes les 2 min, annoncées par un titre + message + rugissement) ; chaque vague arrive **d'un coup** (le plafond est rempli immédiatement) :
+
+  | Vague | Début | Vie / attaque | Mobs max / joueur | Un groupe toutes les |
+  |---|---|---|---|---|
+  | 1 | lever | +0 % | 10 | 4 s |
+  | 2 | 2 min | +15 % | 15 | 3,4 s |
+  | 3 | 4 min | +30 % | 20 | 2,8 s |
+  | 4 | 6 min | +45 % | 25 | 2,2 s |
+  | 5 | 8 min → aube | +60 % | 30 | 1,6 s |
+
+  Le bonus s'applique aussi aux mobs déjà présents (vie actuelle mise à l'échelle).
 
 ## ☀ Le Happy Day — toujours après une Lune Béhémoth
 Il démarre **dès que la lune se termine** (aube, `/time set day`, pluie… tous les cas) et dure jusqu'au crépuscule :
@@ -144,7 +156,7 @@ Tout le mod est en anglais et en français (fr_fr et fr_ca) : almanach, menus, o
 ---
 
 ## Compiler et installer
-Même méthode que la v1.0 : remplace le contenu du dossier `behemoth-moon` de ton dépôt GitHub par celui-ci. Le fichier `.github/workflows/build.yml` à la racine du dépôt compile tout seul. Le jar est ensuite `behemothmoon-1.8.1.jar` (Actions → Artifacts).
+Même méthode que la v1.0 : remplace le contenu du dossier `behemoth-moon` de ton dépôt GitHub par celui-ci. Le fichier `.github/workflows/build.yml` à la racine du dépôt compile tout seul. Le jar est ensuite `behemothmoon-1.9.0.jar` (Actions → Artifacts).
 Sur PC : `gradlew build` dans le dossier, puis récupère le jar dans `build/libs/`.
 
 Remplace l'ancien `behemothmoon-1.0.0.jar` dans `mods` (client **et** serveur).
@@ -161,6 +173,7 @@ Remplace l'ancien `behemothmoon-1.0.0.jar` dans `mods` (client **et** serveur).
 | `/behemothmoon status` | État de la lune / du Happy Day |
 | `/behemothmoon happyday start` / `stop` | Teste le Happy Day (en journée) |
 | `/behemothmoon sweep` | Retire les mobs de lune restants |
+| `/behemothmoon wave <n>` | Saute à la vague n (test) |
 
 **Pour tester un cycle complet** : `/ec setLunarEvent behemothmoon:behemoth_moon` → `/time set night` → observe → `/time set day`. La lune se termine, les mobs disparaissent et le Happy Day démarre.
 
@@ -179,6 +192,11 @@ Remplace l'ancien `behemothmoon-1.0.0.jar` dans `mods` (client **et** serveur).
 | `spawn_interval_seconds` | 4 | Rythme des apparitions |
 | `spawn_distance_min` / `max` | 24 / 48 | Distance d'apparition |
 | `despawn_when_moon_ends` | true | Disparition des mobs à la fin de la lune |
+| `waves_enabled` / `wave_count` / `wave_seconds` | true / 5 / 120 | Les vagues |
+| `wave_stat_bonus` | 0.15 | +vie/+attaque par vague |
+| `wave_spawn_boost` | 0.5 | +50 % de mobs max par vague |
+| `wave_interval_cut` | 0.15 | Spawner −15 % d'intervalle par vague |
+| `hunt_range` | 64 | Portée de la traque (0 = comportement normal) |
 | `happy_day.merchant.*` | — | Nom, nombre d'offres, listes d'offres `"objet, quantité, prix_objet, prix_quantité, utilisations"` |
 | `client.hourglass_actionbar` | true | Affichage du sablier au-dessus de la barre |
 

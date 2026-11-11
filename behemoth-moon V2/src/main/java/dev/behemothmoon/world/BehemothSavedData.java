@@ -39,6 +39,8 @@ public class BehemothSavedData extends SavedData {
     public final java.util.TreeSet<Long> summonedNights = new java.util.TreeSet<>();
     /** Moon serial of the Ravager + Stalkers wave, and the players who already got it this moon. */
     public long waveSerial = -1;
+    /** Game time when the current Behemoth Moon rose (the waves count from it). */
+    public long moonStartTick = 0;
     public final java.util.Set<java.util.UUID> waveDone = new java.util.HashSet<>();
 
     public static BehemothSavedData get(ServerLevel overworld) {
@@ -53,6 +55,7 @@ public class BehemothSavedData extends SavedData {
         data.happyPending = tag.getBoolean("happyPending");
         data.happyActive = tag.getBoolean("happyActive");
         data.waveSerial = tag.contains("waveSerial") ? tag.getLong("waveSerial") : -1;
+        data.moonStartTick = tag.getLong("moonStartTick");
         for (net.minecraft.nbt.Tag t : tag.getList("waveDone", net.minecraft.nbt.Tag.TAG_INT_ARRAY)) {
             data.waveDone.add(net.minecraft.nbt.NbtUtils.loadUUID(t));
         }
@@ -82,6 +85,7 @@ public class BehemothSavedData extends SavedData {
         tag.putBoolean("happyPending", happyPending);
         tag.putBoolean("happyActive", happyActive);
         tag.putLong("waveSerial", waveSerial);
+        tag.putLong("moonStartTick", moonStartTick);
         net.minecraft.nbt.ListTag done = new net.minecraft.nbt.ListTag();
         waveDone.forEach(id -> done.add(net.minecraft.nbt.NbtUtils.createUUID(id)));
         tag.put("waveDone", done);

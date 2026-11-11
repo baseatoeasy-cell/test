@@ -68,6 +68,7 @@ public final class MoonTracker {
     private static volatile boolean behemothActive = false;
     private static volatile boolean happyActive = false;
     private static long currentSerial = 0;
+    private static long lastSpawnTick = 0;
     private static final Queue<Entity> PENDING_REMOVAL = new ConcurrentLinkedQueue<>();
     private static final Set<String> WARNED_EFFECTS = new HashSet<>();
     /** Player -> serial of the last Behemoth Moon whose roar they heard. */
@@ -123,10 +124,15 @@ public final class MoonTracker {
             MoonScheduler.tick(level);
         }
         if (behemothActive) {
-            int interval = Math.max(1, BMConfig.getI(BMConfig.SPAWN_INTERVAL_SECONDS)) * 20;
-            if (time % interval == 7) {
+            // The spawner speeds up with every wave (MoonWaves.intervalTicks).
+            int interval = MoonWaves.intervalTicks(Math.max(1, MoonWaves.currentWave(level)));
+            if (time - lastSpawnTick >= interval || time < lastSpawnTick) {
+                lastSpawnTick = time;
                 BehemothSpawner.tick(level, currentSerial);
                 BehemothSpawner.tickWave(level, currentSerial);
+            }
+            if (time % 20 == 11) {
+                MoonWaves.tick(level, currentSerial); // wave changes, stat bonus, the hunt
             }
         }
     }
@@ -159,7 +165,9 @@ public final class MoonTracker {
             if (data.lastBehemothDay != day) {
                 data.moonSerial++;
                 data.remember(data.behemothHistory, day);
+                data.moonStartTick = level.getGameTime(); // the waves start counting
             }
+
             data.behemothActive = true;
             data.happyPending = false;
             data.lastBehemothDay = day;
@@ -175,6 +183,10 @@ public final class MoonTracker {
         }
         behemothActive = data.behemothActive;
         currentSerial = data.moonSerial;
+        if (data.behemothActive && (data.moonStartTick <= 0 || data.moonStartTick > level.getGameTime())) {
+            data.moonStartTick = level.getGameTime(); // old save, or a moon from before the waves existed
+            data.setDirty();
+        }
 
         if (data.behemothActive) {
             roar(level, data.moonSerial);
@@ -486,6 +498,8 @@ public final class MoonTracker {
         behemothActive = false;
         happyActive = false;
         currentSerial = 0;
+        lastSpawnTick = 0;
+        MoonWaves.reset();
         PENDING_REMOVAL.clear();
         WARNED_EFFECTS.clear();
         HEARD_ROAR.clear();

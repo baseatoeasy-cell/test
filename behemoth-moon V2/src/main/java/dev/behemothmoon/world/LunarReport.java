@@ -129,6 +129,10 @@ public final class LunarReport {
             now.add(Component.translatable("behemothmoon.almanac.unavailable").withStyle(ChatFormatting.DARK_RED));
         } else {
             now.add(status(overworld));
+            Component wave = MoonWaves.statusLine(overworld);
+            if (wave != null) {
+                now.add(wave);
+            }
             now.add(nextLine(overworld));
             ECBridge.LunarDay nextBehemoth = null;
             boolean behemothTonight = MoonTracker.isBehemothActive(overworld);

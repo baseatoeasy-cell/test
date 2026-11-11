@@ -70,7 +70,9 @@ public final class BehemothSpawner {
     // ------------------------------------------------------------------ main entry
 
     public static void tick(ServerLevel level, long moonSerial) {
-        int max = BMConfig.getI(BMConfig.MAX_MOBS_PER_PLAYER);
+        // The cap grows with every wave (x1, x1.5, x2, x2.5, x3 by default).
+        int wave = Math.max(1, MoonWaves.currentWave(level));
+        int max = (int) Math.round(BMConfig.getI(BMConfig.MAX_MOBS_PER_PLAYER) * MoonWaves.capMultiplier(wave));
         if (max <= 0) {
             return;
         }
@@ -171,6 +173,7 @@ public final class BehemothSpawner {
         tagSerial = moonSerial;
         try {
             ForgeEventFactory.onFinalizeSpawn(mob, level, level.getCurrentDifficultyAt(pos), MobSpawnType.EVENT, null, null);
+            MoonWaves.prepare(level, mob); // the current wave's bonus + the hunt range, from birth
             level.addFreshEntityWithPassengers(mob);
         } catch (Throwable t) {
             if (WARNED.add(String.valueOf(ForgeRegistries.ENTITY_TYPES.getKey(type)))) {

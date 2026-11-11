@@ -58,6 +58,13 @@ public final class BMConfig {
     public static final ForgeConfigSpec.IntValue SPAWN_DISTANCE_MAX;
     public static final ForgeConfigSpec.DoubleValue BEHEMOTH_XP_MULTIPLIER;
     public static final ForgeConfigSpec.BooleanValue DESPAWN_WHEN_MOON_ENDS;
+    public static final ForgeConfigSpec.BooleanValue WAVES_ENABLED;
+    public static final ForgeConfigSpec.IntValue WAVE_COUNT;
+    public static final ForgeConfigSpec.IntValue WAVE_SECONDS;
+    public static final ForgeConfigSpec.DoubleValue WAVE_STAT_BONUS;
+    public static final ForgeConfigSpec.DoubleValue WAVE_SPAWN_BOOST;
+    public static final ForgeConfigSpec.DoubleValue WAVE_INTERVAL_CUT;
+    public static final ForgeConfigSpec.DoubleValue HUNT_RANGE;
 
     // ---------------- Behemoth Moon: messages / visuals ----------------
     public static final ForgeConfigSpec.ConfigValue<String> MOON_NAME;
@@ -216,6 +223,22 @@ public final class BMConfig {
         DESPAWN_WHEN_MOON_ENDS = b.comment("When the moon ends (dawn), every Behemoth mob vanishes in a puff of smoke,",
                         "including those in unloaded chunks (they vanish when the chunk loads). Name-tagged mobs are kept.")
                 .define("despawn_when_moon_ends", true);
+        WAVES_ENABLED = b.comment("Waves: the Behemoth Moon gets worse every few minutes (stronger monsters, more of them, faster).")
+                .define("waves_enabled", true);
+        WAVE_COUNT = b.comment("Number of waves in a Behemoth night (the last one lasts until dawn).")
+                .defineInRange("wave_count", 5, 1, 20);
+        WAVE_SECONDS = b.comment("Length of a wave, in seconds (120 = a new wave every 2 minutes).")
+                .defineInRange("wave_seconds", 120, 10, 3600);
+        WAVE_STAT_BONUS = b.comment("Health and attack bonus PER WAVE for every monster of the moon (0.15 = +15% at wave 2, +30% at wave 3...).",
+                        "Applied to the monsters already alive too.")
+                .defineInRange("wave_stat_bonus", 0.15, 0.0, 10.0);
+        WAVE_SPAWN_BOOST = b.comment("Extra monsters PER WAVE (0.5 = max_mobs_per_player x1, x1.5, x2, x2.5, x3).")
+                .defineInRange("wave_spawn_boost", 0.5, 0.0, 10.0);
+        WAVE_INTERVAL_CUT = b.comment("Spawner speed-up PER WAVE (0.15 = spawn_interval_seconds -15% each wave: 4 s, 3.4 s, 2.8 s, 2.2 s, 1.6 s).")
+                .defineInRange("wave_interval_cut", 0.15, 0.0, 0.9);
+        HUNT_RANGE = b.comment("The monsters of the moon smell players this far away (blocks), THROUGH WALLS, pick one and never",
+                        "let go for the rest of the night. 0 = vanilla behaviour.")
+                .defineInRange("hunt_range", 64.0, 0.0, 128.0);
         b.pop();
 
         b.push("messages");

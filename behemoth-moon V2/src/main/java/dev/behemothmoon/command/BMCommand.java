@@ -34,6 +34,7 @@ import java.util.TreeSet;
  * /behemothmoon mobs <mod> every mob id of a mod (click to copy)
  * /behemothmoon happyday start|stop
  * /behemothmoon sweep      remove the Behemoth mobs left over from a finished moon
+ * /behemothmoon wave <n>   jump to wave n of the current Behemoth Moon (testing)
  */
 public final class BMCommand {
 
@@ -51,6 +52,9 @@ public final class BMCommand {
                 .then(Commands.literal("status").executes(ctx -> status(ctx.getSource())))
                 .then(Commands.literal("check").executes(ctx -> check(ctx.getSource())))
                 .then(Commands.literal("sweep").executes(ctx -> sweep(ctx.getSource())))
+                .then(Commands.literal("wave")
+                        .then(Commands.argument("wave", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 20))
+                                .executes(ctx -> wave(ctx.getSource(), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "wave")))))
                 .then(Commands.literal("mobs")
                         .then(Commands.argument("modid", StringArgumentType.word())
                                 .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(entityNamespaces(), builder))
@@ -67,6 +71,7 @@ public final class BMCommand {
                 .append(line("/behemothmoon mobs <modid>", "list every mob id of a mod (click to copy)"))
                 .append(line("/behemothmoon happyday start|stop", "test the Happy Day"))
                 .append(line("/behemothmoon sweep", "remove leftover Behemoth mobs"))
+                .append(line("/behemothmoon wave <n>", "jump to wave n of the Behemoth Moon (test)"))
                 .append(line("/ec setLunarEvent " + BehemothMoon.LUNAR_EVENT_ID, "force the Behemoth Moon tonight"))
                 .append(line("/ec lunarForecast", "see the upcoming moons"));
         source.sendSuccess(() -> text, false);
@@ -75,7 +80,7 @@ public final class BMCommand {
 
     private static MutableComponent line(String command, String description) {
         return Component.literal("\n " + command).withStyle(style -> style.withColor(ChatFormatting.GOLD)
-                        .withClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND, command.replace(" <modid>", " ").replace(" start|stop", " start"))))
+                        .withClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND, command.replace(" <modid>", " ").replace(" <n>", " ").replace(" start|stop", " start"))))
                 .append(Component.literal(" - " + description).withStyle(ChatFormatting.GRAY));
     }
 
@@ -90,6 +95,12 @@ public final class BMCommand {
         MutableComponent text = Component.literal("Behemoth Moon status (day " + day + ")").withStyle(ChatFormatting.LIGHT_PURPLE)
                 .append(Component.literal("\n Behemoth Moon up now: " + (behemoth ? "YES (moon #" + data.moonSerial + ")" : "no"))
                         .withStyle(behemoth ? ChatFormatting.RED : ChatFormatting.GRAY))
+                .append(Component.literal(behemoth ? "\n Wave: " + dev.behemothmoon.world.MoonWaves.currentWave(overworld) + "/"
+                        + dev.behemothmoon.world.MoonWaves.maxWaves() + " (monsters +"
+                        + Math.round(dev.behemothmoon.world.MoonWaves.statBonus(dev.behemothmoon.world.MoonWaves.currentWave(overworld)) * 100)
+                        + "% health & attack, cap " + Math.round(BMConfig.getI(BMConfig.MAX_MOBS_PER_PLAYER)
+                        * dev.behemothmoon.world.MoonWaves.capMultiplier(dev.behemothmoon.world.MoonWaves.currentWave(overworld)))
+                        + " per player)" : "").withStyle(ChatFormatting.RED))
                 .append(Component.literal("\n Last Behemoth night: " + lastNight).withStyle(ChatFormatting.GRAY))
                 .append(Component.literal("\n Happy Day now: " + (happy ? "YES" : data.happyPending ? "starts at dawn" : "no"))
                         .withStyle(happy ? ChatFormatting.GOLD : ChatFormatting.GRAY))
@@ -101,6 +112,22 @@ public final class BMCommand {
                 .append(Component.literal("\n Chance per night: " + BMConfig.getD(BMConfig.CHANCE)
                         + " | min nights between: " + BMConfig.get(BMConfig.MIN_NIGHTS_BETWEEN)).withStyle(ChatFormatting.GRAY));
         source.sendSuccess(() -> text, false);
+        return 1;
+    }
+
+    private static int wave(CommandSourceStack source, int wave) {
+        ServerLevel overworld = source.getServer().overworld();
+        if (!MoonTracker.isBehemothActive(overworld)) {
+            source.sendFailure(Component.literal("The Behemoth Moon is not up. Use /ec setLunarEvent " + BehemothMoon.LUNAR_EVENT_ID + " first."));
+            return 0;
+        }
+        int target = Math.min(wave, dev.behemothmoon.world.MoonWaves.maxWaves());
+        BehemothSavedData data = BehemothSavedData.get(overworld);
+        long waveTicks = Math.max(20, BMConfig.getI(BMConfig.WAVE_SECONDS) * 20L);
+        data.moonStartTick = overworld.getGameTime() - (target - 1) * waveTicks - 1;
+        data.setDirty();
+        source.sendSuccess(() -> Component.literal("Behemoth Moon: wave " + target + " (announced within a second).")
+                .withStyle(ChatFormatting.LIGHT_PURPLE), true);
         return 1;
     }
 
