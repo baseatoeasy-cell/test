@@ -100,22 +100,22 @@ public class BehemothDeepBurrowerModel extends HierarchicalModel<BehemothDeepBur
         PartDefinition right_fist = right_forearm.addOrReplaceChild("right_fist", CubeListBuilder.create()
                 .texOffs(92, 58).addBox(-5.5F, 0F, -6F, 11F, 7F, 11F, new CubeDeformation(0F)),
                 PartPose.offsetAndRotation(0F, 11F, 0F, 0F, 0F, 0F));
-        PartDefinition claw_a = right_fist.addOrReplaceChild("claw_a", CubeListBuilder.create()
+        PartDefinition right_claw_a = right_fist.addOrReplaceChild("right_claw_a", CubeListBuilder.create()
                 .texOffs(142, 95).addBox(-1F, -6F, -1F, 2F, 6F, 2F, new CubeDeformation(0F)),
                 PartPose.offsetAndRotation(-3.2F, 6.5F, -5F, 2.0071F, 0F, -0.1396F));
-        PartDefinition claw_b = right_fist.addOrReplaceChild("claw_b", CubeListBuilder.create()
+        PartDefinition right_claw_b = right_fist.addOrReplaceChild("right_claw_b", CubeListBuilder.create()
                 .texOffs(150, 95).addBox(-1F, -6F, -1F, 2F, 6F, 2F, new CubeDeformation(0F)),
                 PartPose.offsetAndRotation(0F, 6.5F, -5F, 2.0071F, 0F, 0F));
-        PartDefinition claw_c = right_fist.addOrReplaceChild("claw_c", CubeListBuilder.create()
+        PartDefinition right_claw_c = right_fist.addOrReplaceChild("right_claw_c", CubeListBuilder.create()
                 .texOffs(158, 95).addBox(-1F, -6F, -1F, 2F, 6F, 2F, new CubeDeformation(0F)),
                 PartPose.offsetAndRotation(3.2F, 6.5F, -5F, 2.0071F, 0F, 0.1396F));
         PartDefinition forearm_spike_right = right_forearm.addOrReplaceChild("forearm_spike_right", CubeListBuilder.create()
                 .texOffs(230, 95).addBox(-1F, -5F, -1F, 2F, 5F, 2F, new CubeDeformation(0F)),
                 PartPose.offsetAndRotation(-4.5F, 4F, 1F, 0.3491F, 0F, -1.2217F));
-        PartDefinition shoulder_spike_a = right_arm.addOrReplaceChild("shoulder_spike_a", CubeListBuilder.create()
+        PartDefinition shoulder_spike_right_a = right_arm.addOrReplaceChild("shoulder_spike_right_a", CubeListBuilder.create()
                 .texOffs(236, 78).addBox(-1.5F, -9F, -1.5F, 3F, 9F, 3F, new CubeDeformation(0F)),
                 PartPose.offsetAndRotation(-4F, -5.5F, -2F, -0.1745F, 0F, -0.6109F));
-        PartDefinition shoulder_spike_b = right_arm.addOrReplaceChild("shoulder_spike_b", CubeListBuilder.create()
+        PartDefinition shoulder_spike_right_b = right_arm.addOrReplaceChild("shoulder_spike_right_b", CubeListBuilder.create()
                 .texOffs(166, 95).addBox(-1F, -6F, -1F, 2F, 6F, 2F, new CubeDeformation(0F)),
                 PartPose.offsetAndRotation(-4.5F, -4.5F, 3F, 0.2618F, 0F, -0.8727F));
         PartDefinition left_arm = body.addOrReplaceChild("left_arm", CubeListBuilder.create()
@@ -128,22 +128,22 @@ public class BehemothDeepBurrowerModel extends HierarchicalModel<BehemothDeepBur
         PartDefinition left_fist = left_forearm.addOrReplaceChild("left_fist", CubeListBuilder.create()
                 .texOffs(136, 58).addBox(-5.5F, 0F, -6F, 11F, 7F, 11F, new CubeDeformation(0F)),
                 PartPose.offsetAndRotation(0F, 11F, 0F, 0F, 0F, 0F));
-        PartDefinition claw_a = left_fist.addOrReplaceChild("claw_a", CubeListBuilder.create()
+        PartDefinition left_claw_a = left_fist.addOrReplaceChild("left_claw_a", CubeListBuilder.create()
                 .texOffs(174, 95).addBox(-1F, -6F, -1F, 2F, 6F, 2F, new CubeDeformation(0F)),
                 PartPose.offsetAndRotation(3.2F, 6.5F, -5F, 2.0071F, 0F, 0.1396F));
-        PartDefinition claw_b = left_fist.addOrReplaceChild("claw_b", CubeListBuilder.create()
+        PartDefinition left_claw_b = left_fist.addOrReplaceChild("left_claw_b", CubeListBuilder.create()
                 .texOffs(182, 95).addBox(-1F, -6F, -1F, 2F, 6F, 2F, new CubeDeformation(0F)),
                 PartPose.offsetAndRotation(0F, 6.5F, -5F, 2.0071F, 0F, 0F));
-        PartDefinition claw_c = left_fist.addOrReplaceChild("claw_c", CubeListBuilder.create()
+        PartDefinition left_claw_c = left_fist.addOrReplaceChild("left_claw_c", CubeListBuilder.create()
                 .texOffs(190, 95).addBox(-1F, -6F, -1F, 2F, 6F, 2F, new CubeDeformation(0F)),
                 PartPose.offsetAndRotation(-3.2F, 6.5F, -5F, 2.0071F, 0F, -0.1396F));
         PartDefinition forearm_spike_left = left_forearm.addOrReplaceChild("forearm_spike_left", CubeListBuilder.create()
                 .texOffs(238, 95).addBox(-1F, -5F, -1F, 2F, 5F, 2F, new CubeDeformation(0F)),
                 PartPose.offsetAndRotation(4.5F, 4F, 1F, 0.3491F, 0F, 1.2217F));
-        PartDefinition shoulder_spike_a = left_arm.addOrReplaceChild("shoulder_spike_a", CubeListBuilder.create()
+        PartDefinition shoulder_spike_left_a = left_arm.addOrReplaceChild("shoulder_spike_left_a", CubeListBuilder.create()
                 .texOffs(0, 95).addBox(-1.5F, -9F, -1.5F, 3F, 9F, 3F, new CubeDeformation(0F)),
                 PartPose.offsetAndRotation(4F, -5.5F, -2F, -0.1745F, 0F, 0.6109F));
-        PartDefinition shoulder_spike_b = left_arm.addOrReplaceChild("shoulder_spike_b", CubeListBuilder.create()
+        PartDefinition shoulder_spike_left_b = left_arm.addOrReplaceChild("shoulder_spike_left_b", CubeListBuilder.create()
                 .texOffs(198, 95).addBox(-1F, -6F, -1F, 2F, 6F, 2F, new CubeDeformation(0F)),
                 PartPose.offsetAndRotation(4.5F, -4.5F, 3F, 0.2618F, 0F, 0.8727F));
         PartDefinition right_leg = body.addOrReplaceChild("right_leg", CubeListBuilder.create()

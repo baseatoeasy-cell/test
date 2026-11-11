@@ -89,7 +89,7 @@ def chest(face, col, glow, w, h):
 
 def build():
     def pick_claws(z):
-        return [spike("claw_%s" % n, (x, 6.5, z), (115, 0, r), 2, 6, "claw") for n, x, r in (("a", -3.2, -8), ("b", 0, 0), ("c", 3.2, 8))]
+        return [spike("right_claw_%s" % n, (x, 6.5, z), (115, 0, r), 2, 6, "claw") for n, x, r in (("a", -3.2, -8), ("b", 0, 0), ("c", 3.2, 8))]
 
     # ---------------- arms: massive, knuckle-walking, pickaxe claws of moon crystal
     fist = Part("right_fist", (0, 11, 0), cubes=[
@@ -102,8 +102,8 @@ def build():
         Cube((-5.5, -4, -5.5), (10, 15, 11), "abyss_stone"),
         Cube((-6.5, -5.5, -6.5), (10, 7, 13), "abyss_dense", inflate=0.3),
     ], children=[forearm,
-                 spike("shoulder_spike_a", (-4, -5.5, -2), (-10, 0, -35), 3, 9),
-                 spike("shoulder_spike_b", (-4.5, -4.5, 3), (15, 0, -50), 2, 6)])
+                 spike("shoulder_spike_right_a", (-4, -5.5, -2), (-10, 0, -35), 3, 9),
+                 spike("shoulder_spike_right_b", (-4.5, -4.5, 3), (15, 0, -50), 2, 6)])
 
     # ---------------- legs: short and stocky
     shin = Part("right_shin", (0, 7, 0), cubes=[Cube((-3.5, 0, -4), (7, 9, 8), "abyss_stone"),
