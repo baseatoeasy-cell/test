@@ -65,7 +65,7 @@ public class MoonMerchantScreen extends Screen {
         mc.setScreen(new MoonMerchantScreen(view));
     }
 
-    private static Component t(String key, Object... args) {
+    private static net.minecraft.network.chat.MutableComponent t(String key, Object... args) {
         return Component.translatable("behemothmoon.moon_merchant.screen." + key, args);
     }
 
