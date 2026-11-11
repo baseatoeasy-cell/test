@@ -1,4 +1,4 @@
-# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v1.9.1
+# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v2.0.0
 
 Ajoute **une 4ᵉ lune** à Enhanced Celestials, sans toucher aux siennes (Blood, Blue, Harvest et leurs versions « Super » restent intactes), un **Happy Day** le lendemain, et deux objets pour suivre les lunes.
 
@@ -43,7 +43,22 @@ Il démarre **dès que la lune se termine** (aube, `/time set day`, pluie… tou
 - Message, carillon, **feux d'artifice**, **soin et faim restaurés**.
 - **Célérité, Vitesse, Chance II, Héros du village** toute la journée.
 - **Aucun mob hostile** ne spawn naturellement, **XP ×2**, **récoltes ×2**.
-- **Le Marchand du Happy Day** : un marchand ambulant au nom doré qui reste jusqu'au crépuscule. Il propose 3 offres garanties (fioles d'XP, pommes dorées, pomme de Notch) et **9 offres tirées au hasard** parmi plus de 40 objets de ton pack : Create, Mekanism, Mystical Agriculture, Ars Nouveau, Iron's Spells, Ice and Fire, Twilight Forest, Apotheosis, Enigmatic Legacy, Draconic Evolution, Occultism, Nature's Aura, Aether, Farmer's Delight… Ses prix n'augmentent pas et les stocks sont généreux.
+- **Fortune lunaire** : tout ce qu'un joueur mine tombe comme avec **Fortune III**, même avec un outil sans enchantement (sauf Toucher de soie, et les outils déjà en Fortune III ou plus). Réglage `fortune_iii`.
+- **La Lune répare l'armure** portée, dès l'aube (ou à la connexion), selon les monstres de la lune abattus dans la nuit, avec un message dans le chat :
+
+  | Palier | Monstres de la lune abattus | Réparation |
+  |---|---|---|
+  | 1 Survivant | 0 à 19 | +25 % |
+  | 2 Combattant | 20 à 44 | +50 % |
+  | 3 Champion | 45 à 79 | +75 % |
+  | 4 Légende | 80 et plus | +100 % |
+
+  (`armor_repair`, `kill_tiers`, `repair_percents`)
+- **Le Marchand de la Lune** (nouveau) : à l'aube, il **tombe de la Lune Béhémoth comme une comète violette** à côté de **chaque joueur**, au milieu d'une **pluie d'étoiles filantes inoffensives** qui laissent des éclats du Béhémoth (lumineux) là où elles tombent. Il **flotte** : sur terre, au-dessus de l'eau, ou dans les airs à côté d'un joueur sans sol. Un joueur **sous terre** ne le reçoit pas tant qu'il n'est pas remonté ; un joueur en élytres, dès qu'il se pose. Il félicite le joueur dans le chat. Son menu (aux couleurs du mod) a deux onglets :
+  - **Cadeau** : ses mots sur ta nuit, ton palier et le **cadeau**, qui grandit avec le palier : éclats (3 / 6 / 10 / 16), lingots de Béhémoth (palier 3+), livre lunaire (palier 2+), **Sceau de la Lune Béhémoth** (palier 4) et des **trésors rares des autres mods** tirés d'une liste par palier (diamants, matériaux d'Apotheosis, essences de Mystical Agriculture, métaux de Twilight Forest, sang de dragon, Draconium, Etherium, artefacts d'Artifacts, totem…). Un cadeau par joueur et par Jour Heureux.
+  - **Boutique** : éclats, lingots et blocs de Béhémoth **contre des émeraudes**, sceaux vierges et sceaux de chaque lune **contre des éclats du Béhémoth**, et **un livre lunaire au choix** (niveau 3, 32 éclats), achetable **une seule fois** par Jour Heureux.
+  - Il est intouchable, et repart vers la lune à la fin du Jour Heureux. Section `happy_day.moon_merchant` de la config.
+- **Le Marchand du Happy Day** : un marchand ambulant au nom doré qui reste jusqu'au crépuscule. Il propose 3 offres garanties (fioles d'XP, pommes dorées, pomme de Notch) et **9 offres tirées au hasard** parmi plus de 40 objets de ton pack : Create, Mekanism, Mystical Agriculture, Ars Nouveau, Iron's Spells, Ice and Fire, Twilight Forest, Apotheosis, Enigmatic Legacy, Draconic Evolution, Occultism, Nature's Aura, Aether, Farmer's Delight… Ses prix n'augmentent pas et les stocks sont généreux. Il **ne vend plus aucun objet du mod** (c'est le Marchand de la Lune qui s'en charge). Il arrive partout (barque en mer, il flotte à côté de toi s'il n'y a pas de sol) sauf sous terre, est **protégé** (tourelles, monstres, pièges) et repart à la fin du Jour Heureux.
 
 ## 📖 Almanach lunaire
 Clic droit : ouvre un livre double page, avec des marque-pages pour changer de chapitre. On tourne les pages avec les flèches, la molette ou les touches ← →.
@@ -123,19 +138,20 @@ Il ressemble à une balise vanilla, aux couleurs de la Lune Béhémoth. Sur une 
 Trois enchantements qu'aucune table d'enchantement ne propose. On les obtient :
 - en **craftant** le livre (niveau I), puis en combinant deux livres à l'enclume pour monter aux niveaux II et III ;
 - dans les **coffres** : livres enchantés aléatoires, plus une chance en plus dans les cités antiques, cités de l'End, bastions, bibliothèques de forteresse, manoirs, temples, donjons et puits de mine (`arsenal.lunar_book_chests`) ;
-- chez les **bibliothécaires** et chez le **marchand du Jour Heureux** (un livre niveau I à chaque visite).
+- chez les **bibliothécaires** et chez le **Marchand de la Lune** (un livre au choix, une fois par Jour Heureux), ou dans son cadeau.
 
 - **Tueur de colosses** (épées, haches, tridents, armes de mêlée) : +15 % de dégâts par niveau contre les gros monstres (40 PV et plus), +25 % contre les mobs Béhémoth. Des étincelles écarlates jaillissent quand le bonus s'applique.
 - **Chute d'étoiles** (armes de mêlée) : 8 % de chance par niveau qu'une étoile filante tombe sur la cible.
 - **Égide lunaire** (plastron) : −4 % de dégâts par niveau face aux monstres, −10 % face aux mobs Béhémoth. Un éclat violet et un tintement montrent qu'elle a amorti le coup.
 
-## 🌊🦅 Nulle part où fuir : l'eau et les airs
+## 🌊🦅⛏ Nulle part où fuir : l'eau, les airs et les grottes
 Pendant la Lune Béhémoth, les mobs s'adaptent à l'endroit où se trouve chaque joueur :
 - **Dans l'eau ou sur l'eau** (nage, bateau, radeau) : uniquement des monstres marins, sous la surface autour de lui. Deeplings et Coralssus (Cataclysm), Thrashers (Upgrade Aquatic), Deep Ones (Alex's Caves), Maw, Anglerfish et Eel (Aquamirae), Gwib (Undergarden), Angler Fish (Deeper and Darker), Sirènes et Serpents de mer (Ice and Fire), Noyés et Gardiens. Liste : `spawns.sea_mobs`.
 - **En hauteur** (vol en élytres, base dans le ciel, pilier, haute tour : 10 blocs ou plus au-dessus du sol alentour) : uniquement des monstres volants, à sa propre altitude et devant lui s'il vole. Oiseaux de Stymphale (Ice and Fire), Latchers et Whettleds (Saint's Dragons), Naga (Mowzie's Mobs), Vesper (Alex's Caves), Zéphyr (Aether), Spectres et Ghastguards (Twilight Forest), Phantoms et Blazes. Liste : `spawns.flying_mobs`.
+- **Sous terre** (pas de ciel au-dessus, 8 blocs ou plus sous la surface : grottes, mines, bunker) : uniquement des monstres souterrains, sur le sol de la grotte à 10-28 blocs. **Chaque monstre n'apparaît que là où il tient** : les petits se faufilent dans les tunnels étroits, les géants ne viennent que dans les grandes cavernes. Alex's Caves (Vallumraptors, Tremorsaurus, Underzealots, Watchers, Corrodents, Magnetrons, Teletors, Boundroids, Brainiacs, Caniacs, Licowitch, Forsaken), Deeper and Darker (Shattered, Sculk Centipede, Sludge, Stalker), Undergarden (Rotlings, Rotwalkers, Rotbeasts, Nargoyles, Munchers, Sploogies, Forgotten), Twilight Forest (Trolls, Minotaures, Roi araignée, Scarabées, Redcaps, Gobelins), Ice and Fire (Myrmex soldats et sentinelles, Goules, Serviteurs, Chevaliers et Scuttlers de l'effroi), Cataclysm (Crabes d'améthyste, Koboletons). Le Ravageur et sa meute descendent aussi dans la grotte si elle est assez grande. Liste : `spawns.cave_mobs`.
 - **Sur la terre ferme** : rien ne change.
 
-Le **marchand du Jour Heureux** suit le joueur aussi : en barque s'il est sur l'eau, sur sa plateforme s'il est en hauteur. S'il vole en élytres, le marchand l'attend et réessaie toutes les 5 s jusqu'à ce qu'il se pose.
+Les **deux marchands du Jour Heureux** suivent le joueur aussi : en barque (ou en lévitation) s'il est sur l'eau, sur sa plateforme ou en flottant à côté de lui s'il est en hauteur. S'il vole en élytres ou s'il est sous terre, ils attendent qu'il se pose ou remonte.
 
 ## 👹 Créatures du Béhémoth
 À chaque Lune Béhémoth, **autour de chaque joueur, une fois** : **1 Ravageur et une meute de 4 Traqueurs** arrivent entre 30 s et 2 min après le lever de la lune (ou après la connexion du joueur), uniquement sur la terre ferme. Ils s'ajoutent aux autres mobs de la lune sans leur prendre de place (`spawns.wave_ravagers` / `wave_stalkers`). Ailleurs : œufs (onglet créatif « Lune Béhémoth ») ou `/summon`. Ceux d'un œuf ou d'une commande ne disparaissent pas tout seuls.
@@ -147,7 +163,7 @@ Le **marchand du Jour Heureux** suit le joueur aussi : en barque s'il est sur l'
 - Modèles et animations : `tools/mobs/` (une description Python génère le modèle Java, les animations, les textures et des aperçus).
 
 ## 🏆 Hauts faits (progrès)
-21 hauts faits dans l'écran des Progrès (touche L), classés par rareté : **Commun**, **Rare**, **Épique**, **Légendaire**. Le chat annonce chaque haut fait avec sa rareté en couleur. Les rares ont un carillon, les épiques et légendaires une fanfare. L'armure complète déclenche en plus un titre à l'écran et une gerbe de particules.
+26 hauts faits dans l'écran des Progrès (nouveaux : *Un visiteur venu d'en haut*, *Le grimoire élu*, *Bien combattu*, *Réparé par la Lune*, *Nulle part où se cacher*) (touche L), classés par rareté : **Commun**, **Rare**, **Épique**, **Légendaire**. Le chat annonce chaque haut fait avec sa rareté en couleur. Les rares ont un carillon, les épiques et légendaires une fanfare. L'armure complète déclenche en plus un titre à l'écran et une gerbe de particules.
 Exemples : voir une Lune Béhémoth se lever, y survivre, tuer 25 puis 100 mobs Béhémoth, forger chaque arme, porter l'armure complète, invoquer une lune avec un sceau, frapper 4 monstres d'une seule onde de choc, tuer un monstre avec une étoile, éveiller un Phare météore, compléter sa pyramide, réunir les trois livres.
 
 ## 🇫🇷 Langues
@@ -156,7 +172,7 @@ Tout le mod est en anglais et en français (fr_fr et fr_ca) : almanach, menus, o
 ---
 
 ## Compiler et installer
-Même méthode que la v1.0 : remplace le contenu du dossier `behemoth-moon` de ton dépôt GitHub par celui-ci. Le fichier `.github/workflows/build.yml` à la racine du dépôt compile tout seul. Le jar est ensuite `behemothmoon-1.9.1.jar` (Actions → Artifacts).
+Même méthode que la v1.0 : remplace le contenu du dossier `behemoth-moon` de ton dépôt GitHub par celui-ci. Le fichier `.github/workflows/build.yml` à la racine du dépôt compile tout seul. Le jar est ensuite `behemothmoon-2.0.0.jar` (Actions → Artifacts).
 Sur PC : `gradlew build` dans le dossier, puis récupère le jar dans `build/libs/`.
 
 Remplace l'ancien `behemothmoon-1.0.0.jar` dans `mods` (client **et** serveur).
@@ -198,6 +214,10 @@ Remplace l'ancien `behemothmoon-1.0.0.jar` dans `mods` (client **et** serveur).
 | `wave_interval_cut` | 0.15 | Spawner −15 % d'intervalle par vague |
 | `hunt_range` | 64 | Portée de la traque (0 = comportement normal) |
 | `clear_skies` | true | Pas de pluie pendant une nuit de Lune Béhémoth |
+| `cave_mobs` | liste | Monstres des grottes |
+| `happy_day.fortune_iii` / `armor_repair` | true / true | Fortune lunaire / réparation de l'armure |
+| `happy_day.kill_tiers` / `repair_percents` | 20, 45, 80 / 25, 50, 75, 100 | Paliers et réparation |
+| `happy_day.moon_merchant.*` | — | Marchand de la Lune : nom, pluie d'étoiles, offres, prix du livre, cadeaux par palier |
 | `happy_day.merchant.*` | — | Nom, nombre d'offres, listes d'offres `"objet, quantité, prix_objet, prix_quantité, utilisations"` |
 | `client.hourglass_actionbar` | true | Affichage du sablier au-dessus de la barre |
 

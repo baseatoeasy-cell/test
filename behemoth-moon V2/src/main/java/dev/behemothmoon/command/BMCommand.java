@@ -136,7 +136,10 @@ public final class BMCommand {
         MutableComponent text = Component.literal("Behemoth Moon spawn lists:").withStyle(ChatFormatting.LIGHT_PURPLE);
         java.util.Set<String> sea = new java.util.HashSet<>();
         BMConfig.seaMobs().forEach(e -> sea.add(e.raw()));
-        report.found().forEach(e -> text.append(Component.literal("\n ✔ " + (e.flying() ? "[fly] " : sea.contains(e.raw()) ? "[sea] " : "[walk] ") + e.id()
+        java.util.Set<String> cave = new java.util.HashSet<>();
+        BMConfig.caveMobs().forEach(e -> cave.add(e.raw()));
+        report.found().forEach(e -> text.append(Component.literal("\n ✔ " + (e.flying() ? "[fly] " : sea.contains(e.raw()) ? "[sea] "
+                : cave.contains(e.raw()) ? "[cave] " : "[walk] ") + e.id()
                 + "  (weight " + e.weight() + ", group " + e.minCount() + "-" + e.maxCount() + ")").withStyle(ChatFormatting.GREEN)));
         report.unusable().forEach(e -> text.append(Component.literal("\n ✖ " + e.id() + "  (not a mob)").withStyle(ChatFormatting.YELLOW)));
         report.missing().forEach(e -> text.append(Component.literal("\n ✖ " + e.id() + "  (not found - try /behemothmoon mobs "

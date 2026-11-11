@@ -118,6 +118,21 @@ public final class LunarReport {
             new ResourceLocation("enhancedcelestials", "super_harvest_moon"),
             new ResourceLocation("enhancedcelestials", "super_moon"));
 
+    /** The almanac for one player: the shared data plus their own hunt (during the moon and the Happy Day). */
+    public static AlmanacData almanacData(ServerLevel overworld, net.minecraft.server.level.ServerPlayer player) {
+        AlmanacData base = almanacData(overworld);
+        BehemothSavedData data = BehemothSavedData.get(overworld);
+        if (!MoonTracker.isBehemothActive(overworld) && !MoonTracker.isHappyDay(overworld)) {
+            return base;
+        }
+        int kills = data.killsOf(player.getUUID());
+        int tier = HappyDayRewards.tier(kills);
+        List<Component> now = new ArrayList<>(base.nowLines());
+        now.add(Math.min(1, now.size()), Component.translatable("behemothmoon.almanac.your_kills", kills, tier, HappyDayRewards.tierName(tier))
+                .withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE));
+        return base.withNowLines(now);
+    }
+
     public static AlmanacData almanacData(ServerLevel overworld) {
         long currentDay = ECBridge.currentDay(overworld);
         BehemothSavedData data = BehemothSavedData.get(overworld);
@@ -216,8 +231,30 @@ public final class LunarReport {
         if (BMConfig.getB(BMConfig.HAPPY_HEAL)) {
             happy.add(Component.translatable("behemothmoon.almanac.happy.heal"));
         }
+        if (BMConfig.getB(BMConfig.HAPPY_FORTUNE)) {
+            happy.add(Component.translatable("behemothmoon.almanac.happy.fortune"));
+        }
+        if (BMConfig.getB(BMConfig.HAPPY_REPAIR)) {
+            StringBuilder percents = new StringBuilder();
+            StringBuilder ranges = new StringBuilder();
+            int previous = 0;
+            for (int tier = 1; tier <= 4; tier++) {
+                percents.append(tier > 1 ? " / " : "").append("+").append(BMConfig.tierValue(BMConfig.REPAIR_PERCENTS, tier, 25 * tier)).append("%");
+                int next = tier < 4 ? BMConfig.tierValue(BMConfig.KILL_TIERS, tier, new int[]{20, 45, 80}[tier - 1]) : -1;
+                ranges.append(tier > 1 ? " / " : "").append(next < 0 ? previous + "+" : previous + "-" + Math.max(previous, next - 1));
+                previous = Math.max(previous, next);
+            }
+            happy.add(Component.translatable("behemothmoon.almanac.happy.repair", percents.toString(), ranges.toString()));
+        }
+        if (BMConfig.getB(BMConfig.MOON_MERCHANT_ENABLED)) {
+            happy.add(Component.translatable("behemothmoon.almanac.happy.moon_merchant",
+                    BMConfig.text(BMConfig.MOON_MERCHANT_NAME, "behemothmoon.moon_merchant.name")));
+        }
         if (BMConfig.getB(BMConfig.MERCHANT_ENABLED)) {
             happy.add(Component.translatable("behemothmoon.almanac.happy.merchant", BMConfig.text(BMConfig.MERCHANT_NAME, "behemothmoon.merchant.name")));
+        }
+        if (BMConfig.getB(BMConfig.MERCHANT_ENABLED) || BMConfig.getB(BMConfig.MOON_MERCHANT_ENABLED)) {
+            happy.add(Component.translatable("behemothmoon.almanac.happy.leave"));
         }
 
         List<Long> happyDays = new ArrayList<>(data.happyHistory);

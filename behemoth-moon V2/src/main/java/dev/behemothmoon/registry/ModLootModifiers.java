@@ -17,6 +17,9 @@ public final class ModLootModifiers {
     public static final RegistryObject<Codec<HappyDayCropModifier>> HAPPY_DAY_CROPS =
             SERIALIZERS.register("happy_day_crops", HappyDayCropModifier.CODEC);
 
+    public static final RegistryObject<Codec<dev.behemothmoon.world.LunarFortuneModifier>> LUNAR_FORTUNE =
+            SERIALIZERS.register("lunar_fortune", dev.behemothmoon.world.LunarFortuneModifier.CODEC);
+
     public static final RegistryObject<Codec<LunarBookLootModifier>> LUNAR_BOOKS =
             SERIALIZERS.register("lunar_books", LunarBookLootModifier.CODEC);
 

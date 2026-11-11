@@ -49,6 +49,15 @@ TREE = {
                        {"trade": {"trigger": "minecraft:villager_trade", "conditions": {
                            "villager": {"nbt": "{ForgeData:{behemothmoon_merchant:1b}}"}}}}, "any"),
 
+    "moon_merchant": ("survived_behemoth_moon", "minecraft:amethyst_cluster", "task", "rare",
+                      {"talk": event("moon_merchant")}, "any"),
+    "chosen_book": ("moon_merchant", "minecraft:enchanted_book", "goal", "epic",
+                    {"book": event("chosen_book")}, "any"),
+    "well_fought": ("moon_merchant", "minecraft:nether_star", "challenge", "legendary",
+                    {"gift": event("well_fought")}, "any"),
+    "mended_by_moon": ("survived_behemoth_moon", "behemothmoon:behemoth_chestplate", "goal", "epic",
+                       {"mended": event("mended_by_moon")}, "any"),
+
     "first_behemoth_kill": ("behemoth_moon_seen", "minecraft:netherite_sword", "task", "rare",
                             {"kill": event("behemoth_kill")}, "any"),
     "behemoth_hunter": ("first_behemoth_kill", "minecraft:wither_skeleton_skull", "goal", "epic",
@@ -56,6 +65,8 @@ TREE = {
     "behemoth_bane": ("behemoth_hunter", "minecraft:dragon_head", "challenge", "legendary",
                       {"kills": event("behemoth_kill_100")}, "any"),
 
+    "nowhere_to_hide": ("first_behemoth_kill", "minecraft:lantern", "goal", "epic",
+                        {"cave": event("nowhere_to_hide")}, "any"),
     "behemoth_shard": ("first_behemoth_kill", "behemothmoon:behemoth_shard", "task", "common",
                        {"shard": has("behemothmoon:behemoth_shard")}, "any"),
     "behemoth_ingot": ("behemoth_shard", "behemothmoon:behemoth_ingot", "task", "rare",

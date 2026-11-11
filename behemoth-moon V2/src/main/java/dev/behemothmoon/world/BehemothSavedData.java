@@ -39,6 +39,19 @@ public class BehemothSavedData extends SavedData {
     public final java.util.TreeSet<Long> summonedNights = new java.util.TreeSet<>();
     /** Moon serial of the Ravager + Stalkers wave, and the players who already got it this moon. */
     public long waveSerial = -1;
+    /** Behemoth Moon monsters slain by each player during the moon with this serial. */
+    public long killSerial = -1;
+    public final java.util.Map<java.util.UUID, Integer> kills = new java.util.HashMap<>();
+    /** Happy Day rewards, for the Happy Day that follows the moon with this serial. */
+    public long rewardSerial = -1;
+    public final java.util.Set<java.util.UUID> repaired = new java.util.HashSet<>();
+    public final java.util.Set<java.util.UUID> moonVisited = new java.util.HashSet<>();
+    public final java.util.Set<java.util.UUID> giftClaimed = new java.util.HashSet<>();
+    public final java.util.Set<java.util.UUID> bookBought = new java.util.HashSet<>();
+    /** The gift prepared for each player (generated the first time they talk to the Moon Merchant). */
+    public final java.util.Map<java.util.UUID, List<net.minecraft.world.item.ItemStack>> gifts = new java.util.HashMap<>();
+    /** Moon Merchant offers bought by each player: "uuid/index" -> uses. */
+    public final java.util.Map<String, Integer> shopUses = new java.util.HashMap<>();
     /** Game time when the current Behemoth Moon rose (the waves count from it). */
     public long moonStartTick = 0;
     public final java.util.Set<java.util.UUID> waveDone = new java.util.HashSet<>();
@@ -56,6 +69,37 @@ public class BehemothSavedData extends SavedData {
         data.happyActive = tag.getBoolean("happyActive");
         data.waveSerial = tag.contains("waveSerial") ? tag.getLong("waveSerial") : -1;
         data.moonStartTick = tag.getLong("moonStartTick");
+        data.killSerial = tag.contains("killSerial") ? tag.getLong("killSerial") : -1;
+        CompoundTag killsTag = tag.getCompound("kills");
+        for (String key : killsTag.getAllKeys()) {
+            try {
+                data.kills.put(java.util.UUID.fromString(key), killsTag.getInt(key));
+            } catch (IllegalArgumentException ignored) {
+            }
+        }
+        data.rewardSerial = tag.contains("rewardSerial") ? tag.getLong("rewardSerial") : -1;
+        readUuids(tag, "repaired", data.repaired);
+        readUuids(tag, "moonVisited", data.moonVisited);
+        readUuids(tag, "giftClaimed", data.giftClaimed);
+        readUuids(tag, "bookBought", data.bookBought);
+        CompoundTag giftsTag = tag.getCompound("gifts");
+        for (String key : giftsTag.getAllKeys()) {
+            try {
+                List<net.minecraft.world.item.ItemStack> items = new ArrayList<>();
+                for (Tag t : giftsTag.getList(key, Tag.TAG_COMPOUND)) {
+                    net.minecraft.world.item.ItemStack stack = net.minecraft.world.item.ItemStack.of((CompoundTag) t);
+                    if (!stack.isEmpty()) {
+                        items.add(stack);
+                    }
+                }
+                data.gifts.put(java.util.UUID.fromString(key), items);
+            } catch (IllegalArgumentException ignored) {
+            }
+        }
+        CompoundTag usesTag = tag.getCompound("shopUses");
+        for (String key : usesTag.getAllKeys()) {
+            data.shopUses.put(key, usesTag.getInt(key));
+        }
         for (net.minecraft.nbt.Tag t : tag.getList("waveDone", net.minecraft.nbt.Tag.TAG_INT_ARRAY)) {
             data.waveDone.add(net.minecraft.nbt.NbtUtils.loadUUID(t));
         }
@@ -86,6 +130,25 @@ public class BehemothSavedData extends SavedData {
         tag.putBoolean("happyActive", happyActive);
         tag.putLong("waveSerial", waveSerial);
         tag.putLong("moonStartTick", moonStartTick);
+        tag.putLong("killSerial", killSerial);
+        CompoundTag killsTag = new CompoundTag();
+        kills.forEach((id, n) -> killsTag.putInt(id.toString(), n));
+        tag.put("kills", killsTag);
+        tag.putLong("rewardSerial", rewardSerial);
+        writeUuids(tag, "repaired", repaired);
+        writeUuids(tag, "moonVisited", moonVisited);
+        writeUuids(tag, "giftClaimed", giftClaimed);
+        writeUuids(tag, "bookBought", bookBought);
+        CompoundTag giftsTag = new CompoundTag();
+        gifts.forEach((id, items) -> {
+            ListTag list = new ListTag();
+            items.forEach(stack -> list.add(stack.save(new CompoundTag())));
+            giftsTag.put(id.toString(), list);
+        });
+        tag.put("gifts", giftsTag);
+        CompoundTag usesTag = new CompoundTag();
+        shopUses.forEach(usesTag::putInt);
+        tag.put("shopUses", usesTag);
         net.minecraft.nbt.ListTag done = new net.minecraft.nbt.ListTag();
         waveDone.forEach(id -> done.add(net.minecraft.nbt.NbtUtils.createUUID(id)));
         tag.put("waveDone", done);
@@ -106,6 +169,34 @@ public class BehemothSavedData extends SavedData {
             }
         }
         setDirty();
+    }
+
+    /** Starts a new set of Happy Day rewards (new Happy Day, or the test command). */
+    public void resetRewards(long serial) {
+        rewardSerial = serial;
+        repaired.clear();
+        moonVisited.clear();
+        giftClaimed.clear();
+        bookBought.clear();
+        gifts.clear();
+        shopUses.clear();
+        setDirty();
+    }
+
+    public int killsOf(java.util.UUID player) {
+        return killSerial == moonSerial ? kills.getOrDefault(player, 0) : 0;
+    }
+
+    private static void readUuids(CompoundTag tag, String key, java.util.Set<java.util.UUID> into) {
+        for (Tag t : tag.getList(key, Tag.TAG_INT_ARRAY)) {
+            into.add(net.minecraft.nbt.NbtUtils.loadUUID(t));
+        }
+    }
+
+    private static void writeUuids(CompoundTag tag, String key, java.util.Set<java.util.UUID> from) {
+        ListTag list = new ListTag();
+        from.forEach(id -> list.add(net.minecraft.nbt.NbtUtils.createUUID(id)));
+        tag.put(key, list);
     }
 
     private static void readHistory(CompoundTag tag, String key, List<Long> into) {

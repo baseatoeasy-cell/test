@@ -79,7 +79,8 @@ public final class BehemothSpawner {
         List<Weighted> ground = resolve(BMConfig.groundMobs());
         List<Weighted> flying = resolve(BMConfig.flyingMobs());
         List<Weighted> sea = resolve(BMConfig.seaMobs());
-        if (ground.isEmpty() && flying.isEmpty() && sea.isEmpty()) {
+        List<Weighted> cave = resolve(BMConfig.caveMobs());
+        if (ground.isEmpty() && flying.isEmpty() && sea.isEmpty() && cave.isEmpty()) {
             return;
         }
         int maxFlying = (int) Math.round(max * BMConfig.getD(BMConfig.FLYING_SHARE));
@@ -107,6 +108,12 @@ public final class BehemothSpawner {
                         continue;
                     }
                 }
+            }
+            // Underground (caves, mines, a bunker): the cave monsters come for them, sized to the cave.
+            // Surface mobs would never reach them and would only fill the cap, so nothing else spawns.
+            if (!cave.isEmpty() && isInCave(level, player)) {
+                spawnCaveGroup(level, player, cave, max - nearby.size(), moonSerial, random);
+                continue;
             }
             // Out of reach of the walkers (gliding with an elytra, on a sky base, a pillar, a tall tower...):
             // only flyers, at the player's own altitude, and no flyer cap.
@@ -249,6 +256,14 @@ public final class BehemothSpawner {
             if (now < due || isAtSea(level, player)) {
                 continue; // not yet, or at sea: they cannot reach it there, they wait for land
             }
+            if (isInCave(level, player)) {
+                // Underground: the pack comes down the cave, if the cave is big enough for them (else later).
+                if (spawnCaveWave(level, player, ravagers, stalkers, moonSerial)) {
+                    data.waveDone.add(player.getUUID());
+                    data.setDirty();
+                }
+                continue;
+            }
             if (spawnWave(level, player, ravagers, stalkers, moonSerial)) {
                 data.waveDone.add(player.getUUID());
                 data.setDirty();
@@ -278,6 +293,148 @@ public final class BehemothSpawner {
             }
         }
         return true;
+    }
+
+
+    // ------------------------------------------------------------------ caves
+
+    /** Underground: no sky above, 8+ blocks under the surface of the column, and (almost) no skylight. */
+    public static boolean isInCave(ServerLevel level, ServerPlayer player) {
+        if (player.isFallFlying() || isAtSea(level, player)) {
+            return false;
+        }
+        BlockPos pos = player.blockPosition();
+        if (level.canSeeSky(pos) || level.canSeeSky(pos.above())) {
+            return false;
+        }
+        int surface = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, pos.getX(), pos.getZ());
+        return surface - player.getY() >= 8.0 && level.getBrightness(net.minecraft.world.level.LightLayer.SKY, pos.above()) <= 6;
+    }
+
+    /** A group of cave monsters: the spot is found first, then only the monsters that fit there can be picked. */
+    private static void spawnCaveGroup(ServerLevel level, ServerPlayer player, List<Weighted> cave, int room, long moonSerial, RandomSource random) {
+        if (room <= 0) {
+            return;
+        }
+        for (int attempt = 0; attempt < 3; attempt++) {
+            BlockPos anchor = findCavePosition(level, player, random, null);
+            if (anchor == null) {
+                continue;
+            }
+            List<Weighted> fitting = new ArrayList<>();
+            for (Weighted w : cave) {
+                if (fits(level, w.type, anchor)) {
+                    fitting.add(w);
+                }
+            }
+            Weighted pick = pick(fitting, random);
+            if (pick == null) {
+                continue; // a crack too small for anything: try another spot
+            }
+            int count = Math.min(room, Mth.nextInt(random, pick.entry.minCount(), pick.entry.maxCount()));
+            spawnOne(level, pick.type, anchor, moonSerial, random);
+            for (int i = 1; i < count; i++) {
+                BlockPos near = findCavePosition(level, player, random, anchor);
+                if (near != null && fits(level, pick.type, near)) {
+                    spawnOne(level, pick.type, near, moonSerial, random);
+                }
+            }
+            return;
+        }
+    }
+
+    private static boolean spawnCaveWave(ServerLevel level, ServerPlayer player, int ravagers, int stalkers, long moonSerial) {
+        RandomSource random = level.random;
+        EntityType<?> ravagerType = dev.behemothmoon.registry.ModEntities.BEHEMOTH_RAVAGER.get();
+        EntityType<?> stalkerType = dev.behemothmoon.registry.ModEntities.BEHEMOTH_STALKER.get();
+        BlockPos ravagerPos = null;
+        BlockPos packPos = null;
+        for (int attempt = 0; attempt < 6 && ((ravagers > 0 && ravagerPos == null) || (stalkers > 0 && packPos == null)); attempt++) {
+            BlockPos pos = findCavePosition(level, player, random, null);
+            if (pos == null) {
+                continue;
+            }
+            if (ravagers > 0 && ravagerPos == null && fits(level, ravagerType, pos)) {
+                ravagerPos = pos;
+            } else if (stalkers > 0 && packPos == null && fits(level, stalkerType, pos)) {
+                packPos = pos;
+            }
+        }
+        if ((ravagers > 0 && ravagerPos == null) || (stalkers > 0 && packPos == null)) {
+            return false; // the cave is too tight here: they wait
+        }
+        for (int i = 0; i < ravagers; i++) {
+            BlockPos pos = i == 0 ? ravagerPos : findCavePosition(level, player, random, ravagerPos);
+            if (pos != null && fits(level, ravagerType, pos)) {
+                spawnOne(level, ravagerType, pos, moonSerial, random);
+            }
+        }
+        for (int i = 0; i < stalkers; i++) {
+            BlockPos pos = i == 0 ? packPos : findCavePosition(level, player, random, packPos);
+            if (pos != null && fits(level, stalkerType, pos)) {
+                spawnOne(level, stalkerType, pos, moonSerial, random);
+            }
+        }
+        return true;
+    }
+
+    private static boolean fits(ServerLevel level, EntityType<?> type, BlockPos pos) {
+        AABB box = type.getAABB(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
+        return level.noCollision(box) && !level.containsAnyLiquid(box);
+    }
+
+    /**
+     * A cave floor 10 to 28 blocks from the player, within 10 blocks of their height: open air on a sturdy floor,
+     * no sky, under the surface. Two free blocks at least (the fit of each monster is checked afterwards).
+     */
+    private static BlockPos findCavePosition(ServerLevel level, ServerPlayer player, RandomSource random, BlockPos around) {
+        for (int attempt = 0; attempt < POSITION_TRIES * 3; attempt++) {
+            int x;
+            int z;
+            int startY;
+            if (around == null) {
+                double angle = random.nextDouble() * Math.PI * 2.0;
+                double distance = 10 + random.nextDouble() * 18;
+                x = Mth.floor(player.getX() + Math.cos(angle) * distance);
+                z = Mth.floor(player.getZ() + Math.sin(angle) * distance);
+                startY = Mth.floor(player.getY()) + 10;
+            } else {
+                x = around.getX() + random.nextInt(5) - 2;
+                z = around.getZ() + random.nextInt(5) - 2;
+                startY = around.getY() + 3;
+            }
+            BlockPos column = new BlockPos(x, startY, z);
+            if (!level.hasChunkAt(column)) {
+                continue;
+            }
+            int surface = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+            int bottom = Math.max(level.getMinBuildHeight() + 1, startY - (around == null ? 20 : 7));
+            // Several floors can stack in a cave system: collect them and take one at random.
+            List<BlockPos> floors = new ArrayList<>();
+            for (int y = Math.min(startY, surface - 4); y >= bottom; y--) {
+                BlockPos pos = new BlockPos(x, y, z);
+                if (isCaveFloor(level, pos)) {
+                    floors.add(pos);
+                    y -= 2;
+                }
+            }
+            if (floors.isEmpty()) {
+                continue;
+            }
+            BlockPos pos = floors.get(random.nextInt(floors.size()));
+            if (level.canSeeSky(pos) || tooCloseToPlayers(level, pos, 8.0)) {
+                continue;
+            }
+            return pos;
+        }
+        return null;
+    }
+
+    private static boolean isCaveFloor(ServerLevel level, BlockPos pos) {
+        return isGoodGround(level, pos)
+                && level.getBlockState(pos).getCollisionShape(level, pos).isEmpty()
+                && level.getBlockState(pos.above()).getCollisionShape(level, pos.above()).isEmpty()
+                && level.getFluidState(pos.above()).isEmpty();
     }
 
     // ------------------------------------------------------------------ air

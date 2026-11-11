@@ -46,6 +46,9 @@ public final class HappyMerchant {
         if (!isItemKnown(entry.result()) || !isItemKnown(entry.price())) {
             return null;
         }
+        if (entry.result().getNamespace().equals(BehemothMoon.MOD_ID)) {
+            return null; // the mod's own items are sold by the Moon Merchant only
+        }
         Item result = ForgeRegistries.ITEMS.getValue(entry.result());
         Item price = ForgeRegistries.ITEMS.getValue(entry.price());
         if (result == null || price == null) {
@@ -62,7 +65,8 @@ public final class HappyMerchant {
      * <ul>
      *     <li>Player in or on water: the merchant rows up in a boat.</li>
      *     <li>Otherwise: a free spot on the player's own level (works on sky bases, pillars, towers), else the
-     *     ground nearby. While the player is gliding there is no spot: try again when they land.</li>
+     *     ground nearby; with no floor at all around the player (a pillar, a jetpack...), he floats at their side,
+     *     carried by the Happy Day's light. While the player is gliding there is no spot: try again when they land.</li>
      * </ul>
      */
     public static boolean visit(ServerLevel level, ServerPlayer player, RandomSource random) {
@@ -76,8 +80,11 @@ public final class HappyMerchant {
         if (near != null && spawnAt(level, near, random)) {
             return true;
         }
+        if (BehemothSpawner.isHighUp(level, player) && floatNear(level, player, random)) {
+            return true;
+        }
         if (!level.canSeeSky(player.blockPosition())) {
-            return false; // underground: no good spot for a visitor
+            return floatNear(level, player, random);
         }
         for (int attempt = 0; attempt < 8; attempt++) {
             double angle = random.nextDouble() * Math.PI * 2.0;
@@ -89,6 +96,31 @@ public final class HappyMerchant {
             if (spawnAt(level, pos, random)) {
                 return true;
             }
+        }
+        return floatNear(level, player, random);
+    }
+
+    /** No floor around the player: the merchant floats at their side (no gravity, he stays put). */
+    private static boolean floatNear(ServerLevel level, ServerPlayer player, RandomSource random) {
+        for (int attempt = 0; attempt < 20; attempt++) {
+            double angle = random.nextDouble() * Math.PI * 2.0;
+            double r = 2.5 + random.nextDouble() * 1.5;
+            double x = player.getX() + Math.cos(angle) * r;
+            double z = player.getZ() + Math.sin(angle) * r;
+            if (!level.noCollision(EntityType.WANDERING_TRADER.getAABB(x, player.getY(), z))) {
+                continue;
+            }
+            WanderingTrader trader = EntityType.WANDERING_TRADER.create(level);
+            if (trader == null) {
+                return false;
+            }
+            trader.moveTo(x, player.getY(), z, random.nextFloat() * 360.0F, 0.0F);
+            trader.finalizeSpawn(level, level.getCurrentDifficultyAt(player.blockPosition()), MobSpawnType.EVENT, null, null);
+            trader.setNoGravity(true);
+            level.addFreshEntity(trader);
+            level.sendParticles(net.minecraft.core.particles.ParticleTypes.END_ROD, x, player.getY() + 1.0, z, 20, 0.4, 0.6, 0.4, 0.02);
+            setUp(level, trader, random);
+            return true;
         }
         return false;
     }
@@ -191,11 +223,6 @@ public final class HappyMerchant {
                 offers.add(offer);
                 wanted--;
             }
-        }
-        if (BMConfig.getB(BMConfig.MERCHANT_LUNAR_BOOK) && BMConfig.getB(BMConfig.ENCHANTS_IN_TRADES)) {
-            int bookLevel = BMConfig.getI(BMConfig.MERCHANT_LUNAR_BOOK_LEVEL);
-            offers.add(new MerchantOffer(new ItemStack(Items.EMERALD, 16 + 12 * bookLevel), new ItemStack(Items.BOOK),
-                    ArsenalEvents.lunarBook(random, bookLevel), 1, 30, 0.0F));
         }
         if (offers.isEmpty()) {
             BehemothMoon.LOGGER.warn("Behemoth Moon: the Happy Day merchant has no valid offer (check happy_day.merchant in the config)");

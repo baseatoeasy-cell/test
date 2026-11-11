@@ -32,7 +32,7 @@ public class LunarAlmanacItem extends Item {
         if (player instanceof ServerPlayer serverPlayer) {
             // The forecast lives in the Overworld: the almanac reads it from anywhere.
             ServerLevel overworld = serverPlayer.server.overworld();
-            BMNetwork.openAlmanac(serverPlayer, LunarReport.almanacData(overworld));
+            BMNetwork.openAlmanac(serverPlayer, LunarReport.almanacData(overworld, serverPlayer));
             level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1.0F, 1.0F);
         }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());

@@ -31,6 +31,10 @@ public record AlmanacData(
 
     private static final int MAX = 256;
 
+    public AlmanacData withNowLines(List<Component> lines) {
+        return new AlmanacData(currentDay, interval, cycleActive, behemothActive, happyActive, lines, upcoming, past, happyDays, moons, happyLines);
+    }
+
     public void encode(FriendlyByteBuf buf) {
         buf.writeLong(currentDay);
         buf.writeVarInt(interval);

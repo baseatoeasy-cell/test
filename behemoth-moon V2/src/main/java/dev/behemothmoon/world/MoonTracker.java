@@ -246,6 +246,7 @@ public final class MoonTracker {
             if (isDay) {
                 retryMerchant(level);
                 applyHappyEffects(level);
+                HappyDayRewards.tick(level, data);
             } else {
                 endHappyDay(level, data);
             }
@@ -288,10 +289,12 @@ public final class MoonTracker {
                 launchFireworks(level, player, random);
             }
         }
+        HappyDayRewards.begin(level, data);
         if (BMConfig.getB(BMConfig.MERCHANT_ENABLED)) {
             merchantPending = !tryMerchant(level, random);
         }
         applyHappyEffects(level);
+        HappyDayRewards.tick(level, data);
     }
 
     /** True while the Happy Day merchant still has to find a spot (player gliding, no room...): retried every 5 s. */
@@ -301,7 +304,8 @@ public final class MoonTracker {
     private static boolean tryMerchant(ServerLevel level, RandomSource random) {
         List<ServerPlayer> candidates = new ArrayList<>();
         for (ServerPlayer player : level.players()) {
-            if (!player.isSpectator() && (level.canSeeSky(player.blockPosition()) || BehemothSpawner.isAtSea(level, player))) {
+            // Everywhere (land, sea, sky bases) except underground or while gliding: then he waits.
+            if (!player.isSpectator() && player.isAlive() && HappyDayRewards.canReceive(level, player)) {
                 candidates.add(player);
             }
         }
@@ -330,6 +334,7 @@ public final class MoonTracker {
         data.setDirty();
         happyActive = false;
         broadcast(level, BMConfig.HAPPY_END_MESSAGE, "behemothmoon.happy.end_message", false);
+        HappyDayRewards.sendMerchantsAway(level); // both merchants leave with the Happy Day
         MobEffect happy = ModEffects.HAPPY_DAY.get();
         for (ServerPlayer player : level.players()) {
             player.removeEffect(happy);
@@ -491,6 +496,11 @@ public final class MoonTracker {
             return;
         }
         BehemothSpawner.tagIfSpawning(event.getEntity());
+        // A Happy Day merchant left in a chunk that was unloaded at dusk: gone when the chunk loads again.
+        if (event.loadedFromDisk() && event.getEntity().getPersistentData().getBoolean(HappyMerchant.TAG)
+                && !BehemothSavedData.get(level).happyActive) {
+            PENDING_REMOVAL.add(event.getEntity());
+        }
         // Behemoth mobs sitting in chunks that were unloaded when the moon ended vanish when the chunk loads again.
         if (event.loadedFromDisk() && BMConfig.getB(BMConfig.DESPAWN_WHEN_MOON_ENDS) && isExpiredBehemothMob(level, event.getEntity())) {
             PENDING_REMOVAL.add(event.getEntity());
@@ -550,6 +560,9 @@ public final class MoonTracker {
         if (!data.happyActive) {
             sweepBehemothMobs(overworld);
             startHappyDay(overworld, data);
+        } else {
+            HappyDayRewards.begin(overworld, data); // test again: fresh rewards, new visit
+            HappyDayRewards.tick(overworld, data);
         }
         return true;
     }

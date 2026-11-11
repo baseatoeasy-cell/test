@@ -12,7 +12,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 /**
- * The Happy Day merchant is a guest: nothing but a player's own hand can hurt him.
+ * The Happy Day merchant and the Moon Merchant are guests: nothing but a player's own hand can hurt him.
  * <ul>
  *     <li>No mob can take him as a target (monsters, golems, turrets that are entities, modded guards...).</li>
  *     <li>Every damage is cancelled (projectiles, turrets that are blocks, explosions, fire, drowning, fall...) except
@@ -27,7 +27,8 @@ public final class HappyMerchantGuard {
     }
 
     public static boolean isHappyMerchant(Entity entity) {
-        return entity != null && entity.getPersistentData().getBoolean(HappyMerchant.TAG);
+        return entity != null && (entity instanceof dev.behemothmoon.entity.MoonMerchant
+                || entity.getPersistentData().getBoolean(HappyMerchant.TAG));
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)

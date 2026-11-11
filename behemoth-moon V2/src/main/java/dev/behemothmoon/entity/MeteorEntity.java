@@ -42,6 +42,9 @@ public class MeteorEntity extends ThrowableItemProjectile {
     private float damage = 6.0F;
     private int targetId = -1;
     private int life = 0;
+    /** A harmless shooting star of the Moon Merchant's shower: touches nothing alive, may leave a shard. */
+    private boolean shower = false;
+    private boolean dropShard = false;
 
     public MeteorEntity(EntityType<? extends MeteorEntity> type, Level level) {
         super(type, level);
@@ -72,6 +75,17 @@ public class MeteorEntity extends ThrowableItemProjectile {
         meteor.setPos(start.x, start.y, start.z);
         meteor.damage = damage;
         meteor.targetId = target.getId();
+        meteor.setDeltaMovement(velocity);
+        return meteor;
+    }
+
+    /** A harmless shooting star (the Moon Merchant's arrival): falls along this velocity, may leave a Behemoth Shard. */
+    public static MeteorEntity shower(ServerLevel level, Vec3 start, Vec3 velocity, boolean dropShard) {
+        MeteorEntity meteor = new MeteorEntity(ModEntities.METEOR.get(), level);
+        meteor.setPos(start.x, start.y, start.z);
+        meteor.damage = 0.0F;
+        meteor.shower = true;
+        meteor.dropShard = dropShard;
         meteor.setDeltaMovement(velocity);
         return meteor;
     }
@@ -140,7 +154,7 @@ public class MeteorEntity extends ThrowableItemProjectile {
 
     @Override
     protected boolean canHitEntity(Entity entity) {
-        return entity instanceof Enemy && super.canHitEntity(entity);
+        return !shower && entity instanceof Enemy && super.canHitEntity(entity);
     }
 
     @Override
@@ -154,6 +168,21 @@ public class MeteorEntity extends ThrowableItemProjectile {
     @Override
     protected void onHit(HitResult result) {
         super.onHit(result);
+        if (shower && level() instanceof ServerLevel level) {
+            Vec3 at = result.getLocation();
+            level.sendParticles(ParticleTypes.END_ROD, at.x, at.y + 0.2, at.z, 18, 0.25, 0.25, 0.25, 0.12);
+            level.sendParticles(ParticleTypes.FIREWORK, at.x, at.y + 0.2, at.z, 6, 0.2, 0.2, 0.2, 0.05);
+            level.playSound(null, at.x, at.y, at.z, ModSounds.STAR_IMPACT.get(), SoundSource.AMBIENT, 0.45F, 1.2F + random.nextFloat() * 0.3F);
+            if (dropShard) {
+                net.minecraft.world.entity.item.ItemEntity shard = new net.minecraft.world.entity.item.ItemEntity(level, at.x, at.y + 0.4, at.z,
+                        new net.minecraft.world.item.ItemStack(ModItems.BEHEMOTH_SHARD.get()));
+                shard.setGlowingTag(true);
+                shard.setDeltaMovement(0, 0.15, 0);
+                level.addFreshEntity(shard);
+            }
+            discard();
+            return;
+        }
         if (level() instanceof ServerLevel level) {
             for (LivingEntity near : level.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(2.0),
                     e -> e instanceof Enemy && e.isAlive() && (!(result instanceof EntityHitResult hit) || hit.getEntity() != e))) {
@@ -176,11 +205,15 @@ public class MeteorEntity extends ThrowableItemProjectile {
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         tag.putFloat("MeteorDamage", damage);
+        tag.putBoolean("Shower", shower);
+        tag.putBoolean("DropShard", dropShard);
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         damage = tag.getFloat("MeteorDamage");
+        shower = tag.getBoolean("Shower");
+        dropShard = tag.getBoolean("DropShard");
     }
 }

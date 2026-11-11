@@ -20,7 +20,7 @@ import java.util.function.Supplier;
 public final class BMNetwork {
 
     /** Bumped whenever a packet changes: client and server must run the same version of the mod. */
-    private static final String PROTOCOL = "4";
+    private static final String PROTOCOL = "5";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             BehemothMoon.id("main"), () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
 
@@ -34,6 +34,61 @@ public final class BMNetwork {
                 Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(2, ToggleBeacon.class, ToggleBeacon::encode, ToggleBeacon::decode, ToggleBeacon::handle,
                 Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(3, OpenMoonMerchant.class, OpenMoonMerchant::encode, OpenMoonMerchant::decode, OpenMoonMerchant::handle,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(4, MoonMerchantAction.class, MoonMerchantAction::encode, MoonMerchantAction::decode, MoonMerchantAction::handle,
+                Optional.of(NetworkDirection.PLAY_TO_SERVER));
+    }
+
+    public static void openMoonMerchant(ServerPlayer player, MoonMerchantView view) {
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new OpenMoonMerchant(view));
+    }
+
+    /** action: 0 = take the gift, 1 = buy offer #index, 2 = buy lunar book #index. */
+    public static void moonMerchantAction(int entityId, int action, int index) {
+        CHANNEL.sendToServer(new MoonMerchantAction(entityId, action, index));
+    }
+
+    /** Server -> client: opens (or refreshes) the Moon Merchant's screen. */
+    public record OpenMoonMerchant(MoonMerchantView view) {
+
+        public static void encode(OpenMoonMerchant msg, FriendlyByteBuf buf) {
+            msg.view.encode(buf);
+        }
+
+        public static OpenMoonMerchant decode(FriendlyByteBuf buf) {
+            return new OpenMoonMerchant(MoonMerchantView.decode(buf));
+        }
+
+        public static void handle(OpenMoonMerchant msg, Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
+                    () -> () -> dev.behemothmoon.client.MoonMerchantScreen.open(msg.view)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** Client -> server: a button of the Moon Merchant's screen. */
+    public record MoonMerchantAction(int entityId, int action, int index) {
+
+        public static void encode(MoonMerchantAction msg, FriendlyByteBuf buf) {
+            buf.writeVarInt(msg.entityId);
+            buf.writeVarInt(msg.action);
+            buf.writeVarInt(msg.index);
+        }
+
+        public static MoonMerchantAction decode(FriendlyByteBuf buf) {
+            return new MoonMerchantAction(buf.readVarInt(), buf.readVarInt(), buf.readVarInt());
+        }
+
+        public static void handle(MoonMerchantAction msg, Supplier<NetworkEvent.Context> ctx) {
+            ServerPlayer player = ctx.get().getSender();
+            ctx.get().enqueueWork(() -> {
+                if (player != null) {
+                    dev.behemothmoon.world.HappyDayRewards.action(player, msg.entityId, msg.action, msg.index);
+                }
+            });
+            ctx.get().setPacketHandled(true);
+        }
     }
 
     public static void openBeacon(ServerPlayer player, BeaconInfo info) {

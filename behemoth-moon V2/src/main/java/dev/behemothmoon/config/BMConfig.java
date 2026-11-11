@@ -49,6 +49,7 @@ public final class BMConfig {
     public static final ForgeConfigSpec.ConfigValue<List<? extends String>> GROUND_MOBS;
     public static final ForgeConfigSpec.ConfigValue<List<? extends String>> FLYING_MOBS;
     public static final ForgeConfigSpec.ConfigValue<List<? extends String>> SEA_MOBS;
+    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> CAVE_MOBS;
     public static final ForgeConfigSpec.IntValue WAVE_RAVAGERS;
     public static final ForgeConfigSpec.IntValue WAVE_STALKERS;
     public static final ForgeConfigSpec.IntValue MAX_MOBS_PER_PLAYER;
@@ -95,6 +96,23 @@ public final class BMConfig {
 
     // ---------------- Happy Day merchant ----------------
     public static final ForgeConfigSpec.BooleanValue MERCHANT_ENABLED;
+    public static final ForgeConfigSpec.BooleanValue HAPPY_FORTUNE;
+    public static final ForgeConfigSpec.BooleanValue HAPPY_REPAIR;
+    public static final ForgeConfigSpec.ConfigValue<List<? extends Integer>> KILL_TIERS;
+    public static final ForgeConfigSpec.ConfigValue<List<? extends Integer>> REPAIR_PERCENTS;
+    public static final ForgeConfigSpec.BooleanValue MOON_MERCHANT_ENABLED;
+    public static final ForgeConfigSpec.ConfigValue<String> MOON_MERCHANT_NAME;
+    public static final ForgeConfigSpec.BooleanValue STAR_SHOWER;
+    public static final ForgeConfigSpec.IntValue STAR_COUNT;
+    public static final ForgeConfigSpec.DoubleValue STAR_SHARD_CHANCE;
+    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> MOON_SHOP;
+    public static final ForgeConfigSpec.IntValue MOON_BOOK_PRICE;
+    public static final ForgeConfigSpec.ConfigValue<List<? extends Integer>> GIFT_SHARDS;
+    public static final ForgeConfigSpec.ConfigValue<List<? extends Integer>> GIFT_ROLLS;
+    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> GIFT_TIER_1;
+    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> GIFT_TIER_2;
+    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> GIFT_TIER_3;
+    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> GIFT_TIER_4;
     public static final ForgeConfigSpec.ConfigValue<String> MERCHANT_NAME;
     public static final ForgeConfigSpec.IntValue MERCHANT_RANDOM_OFFERS;
     public static final ForgeConfigSpec.ConfigValue<List<? extends String>> MERCHANT_GUARANTEED;
@@ -203,6 +221,57 @@ public final class BMConfig {
                         // Ice and Fire
                         "iceandfire:siren, 3, 1, 1",
                         "iceandfire:sea_serpent, 2, 1, 1"
+                ), o -> o instanceof String s && MOB_ENTRY.matcher(s).matches());
+        CAVE_MOBS = b.comment("Cave monsters: used for a player who is UNDERGROUND (no sky above, 8+ blocks under the surface),",
+                        "so nobody escapes the moon by digging in. Spawned on the cave floor 10 to 28 blocks away, only where",
+                        "they fit: the small ones crawl into narrow tunnels, the giants only come in large caverns.",
+                        "Leave empty to disable.")
+                .defineListAllowEmpty("cave_mobs", List.of(
+                        // Alex's Caves
+                        "alexscaves:vallumraptor, 5, 2, 3",
+                        "alexscaves:tremorsaurus, 3, 1, 1",
+                        "alexscaves:underzealot, 5, 1, 2",
+                        "alexscaves:watcher, 3, 1, 1",
+                        "alexscaves:corrodent, 5, 1, 2",
+                        "alexscaves:magnetron, 3, 1, 1",
+                        "alexscaves:teletor, 3, 1, 1",
+                        "alexscaves:boundroid, 2, 1, 1",
+                        "alexscaves:brainiac, 3, 1, 1",
+                        "alexscaves:caniac, 3, 1, 2",
+                        "alexscaves:licowitch, 2, 1, 1",
+                        "alexscaves:forsaken, 1, 1, 1",
+                        // Deeper and Darker
+                        "deeperdarker:shattered, 5, 1, 2",
+                        "deeperdarker:sculk_centipede, 4, 1, 2",
+                        "deeperdarker:sludge, 3, 1, 1",
+                        "deeperdarker:stalker, 2, 1, 1",
+                        // The Undergarden
+                        "undergarden:rotling, 4, 2, 3",
+                        "undergarden:rotwalker, 5, 1, 2",
+                        "undergarden:rotbeast, 2, 1, 1",
+                        "undergarden:nargoyle, 3, 1, 1",
+                        "undergarden:muncher, 3, 1, 2",
+                        "undergarden:sploogie, 3, 1, 2",
+                        "undergarden:forgotten, 4, 1, 2",
+                        // The Twilight Forest
+                        "twilightforest:troll, 4, 1, 2",
+                        "twilightforest:minotaur, 4, 1, 2",
+                        "twilightforest:king_spider, 3, 1, 1",
+                        "twilightforest:fire_beetle, 3, 1, 2",
+                        "twilightforest:pinch_beetle, 3, 1, 2",
+                        "twilightforest:redcap, 3, 2, 3",
+                        "twilightforest:blockchain_goblin, 3, 1, 1",
+                        "twilightforest:lower_goblin_knight, 2, 1, 1",
+                        // Ice and Fire
+                        "iceandfire:myrmex_soldier, 3, 1, 2",
+                        "iceandfire:myrmex_sentinel, 2, 1, 1",
+                        "iceandfire:dread_ghoul, 4, 1, 2",
+                        "iceandfire:dread_thrall, 4, 2, 3",
+                        "iceandfire:dread_knight, 2, 1, 1",
+                        "iceandfire:dread_scuttler, 2, 1, 1",
+                        // L_Ender's Cataclysm
+                        "cataclysm:amethyst_crab, 2, 1, 1",
+                        "cataclysm:koboleton, 4, 1, 2"
                 ), o -> o instanceof String s && MOB_ENTRY.matcher(s).matches());
         WAVE_RAVAGERS = b.comment("Once per Behemoth Moon, around EACH player (30 s to 2 min after the moon rises, on land only):",
                         "this many Behemoth Ravagers... (in addition to the mobs above; they do not count in max_mobs_per_player)")
@@ -330,7 +399,7 @@ public final class BMConfig {
                         "minecraft:chests/simple_dungeon, 6",
                         "minecraft:chests/abandoned_mineshaft, 4"
                 ), o -> o instanceof String s && WEIGHT_ENTRY.matcher(s).matches());
-        MERCHANT_LUNAR_BOOK = b.comment("The Happy Day merchant also sells one random Behemoth enchanted book.")
+        MERCHANT_LUNAR_BOOK = b.comment("The Moon Merchant (Happy Day) sells a Behemoth enchanted book of your choice, once per Happy Day.")
                 .define("merchant_sells_lunar_book", true);
         MERCHANT_LUNAR_BOOK_LEVEL = b.comment("Level of that book (3 = the maximum of the three lunar enchantments).")
                 .defineInRange("merchant_lunar_book_level", 3, 1, 3);
@@ -364,6 +433,16 @@ public final class BMConfig {
         HAPPY_HEAL = b.comment("Fully heal and feed every player when the Happy Day starts.").define("heal_at_dawn", true);
         HAPPY_FIREWORKS = b.comment("Launch harmless fireworks around players when the Happy Day starts.").define("fireworks", true);
         HAPPY_SOUND = b.comment("Play the Happy Day jingle at dawn.").define("jingle", true);
+        HAPPY_FORTUNE = b.comment("Lunar Fortune: during the Happy Day, every block a player mines drops as if mined with Fortune III",
+                        "(tools that already have Fortune III or more, or Silk Touch, are left alone).")
+                .define("fortune_iii", true);
+        HAPPY_REPAIR = b.comment("At dawn, the Moon mends each player's worn armor, depending on the Behemoth monsters they slew that night.")
+                .define("armor_repair", true);
+        KILL_TIERS = b.comment("Kills of Behemoth Moon monsters needed for tiers 2, 3 and 4 (tier 1 = below the first number).",
+                        "Used by the armor repair and by the Moon Merchant's gift.")
+                .defineList("kill_tiers", List.of(20, 45, 80), o -> o instanceof Integer i && i >= 0);
+        REPAIR_PERCENTS = b.comment("Armor durability restored at tiers 1, 2, 3, 4 (percent of the maximum durability).")
+                .defineList("repair_percents", List.of(25, 50, 75, 100), o -> o instanceof Integer i && i >= 0 && i <= 100);
 
         b.comment(
                 "A special Wandering Trader visits a player when the Happy Day starts and leaves at dusk.",
@@ -438,6 +517,107 @@ public final class BMConfig {
                         "minecraft:name_tag, 2, minecraft:emerald, 4, 4"
                 ), o -> o instanceof String s && TRADE_ENTRY.matcher(s).matches());
         b.pop(); // merchant
+
+        b.comment(
+                "The Moon Merchant: falls from the Behemoth Moon like a violet comet, next to EACH player (on land, over water,",
+                "in the air), at dawn of the Happy Day, in a shower of harmless shooting stars. Players underground get him as",
+                "soon as they come back up. He congratulates them, gives a gift that depends on the monsters they slew, and",
+                "sells the mod's materials and seals (plus a lunar book of their choice). He leaves when the Happy Day ends.",
+                "Offer format: \"result_item, result_count, price_item, price_count, max_uses\".",
+                "Gift format: \"item, weight, min_count, max_count\" (items missing from the pack are skipped)."
+        ).push("moon_merchant");
+        MOON_MERCHANT_ENABLED = b.define("enabled", true);
+        MOON_MERCHANT_NAME = b.define("name", "Moon Merchant");
+        STAR_SHOWER = b.comment("A shower of harmless shooting stars accompanies his arrival.").define("star_shower", true);
+        STAR_COUNT = b.comment("Shooting stars per arrival.").defineInRange("star_count", 14, 0, 64);
+        STAR_SHARD_CHANCE = b.comment("Chance that a shooting star leaves a Behemoth Shard where it lands.")
+                .defineInRange("star_shard_chance", 0.5, 0.0, 1.0);
+        MOON_SHOP = b.comment("What he sells (materials with emeralds, lunar items with Behemoth Shards).")
+                .defineListAllowEmpty("offers", List.of(
+                        "behemothmoon:behemoth_shard, 3, minecraft:emerald, 8, 10",
+                        "behemothmoon:behemoth_ingot, 1, minecraft:emerald_block, 3, 3",
+                        "behemothmoon:behemoth_block, 8, minecraft:emerald, 10, 4",
+                        "behemothmoon:blank_lunar_seal, 2, behemothmoon:behemoth_shard, 4, 4",
+                        "behemothmoon:seal_super_moon, 1, behemothmoon:behemoth_shard, 8, 2",
+                        "behemothmoon:seal_harvest_moon, 1, behemothmoon:behemoth_shard, 8, 2",
+                        "behemothmoon:seal_blue_moon, 1, behemothmoon:behemoth_shard, 8, 2",
+                        "behemothmoon:seal_blood_moon, 1, behemothmoon:behemoth_shard, 8, 2",
+                        "behemothmoon:seal_super_harvest_moon, 1, behemothmoon:behemoth_shard, 14, 1",
+                        "behemothmoon:seal_super_blue_moon, 1, behemothmoon:behemoth_shard, 14, 1",
+                        "behemothmoon:seal_super_blood_moon, 1, behemothmoon:behemoth_shard, 14, 1",
+                        "behemothmoon:seal_behemoth_moon, 1, behemothmoon:behemoth_shard, 24, 1"
+                ), o -> o instanceof String s && TRADE_ENTRY.matcher(s).matches());
+        MOON_BOOK_PRICE = b.comment("Price of the lunar book of your choice, in Behemoth Shards (level: arsenal.merchant_lunar_book_level).")
+                .defineInRange("lunar_book_price", 32, 0, 64);
+        GIFT_SHARDS = b.comment("Behemoth Shards in the gift at tiers 1, 2, 3, 4.")
+                .defineList("gift_shards", List.of(3, 6, 10, 16), o -> o instanceof Integer i && i >= 0 && i <= 64);
+        GIFT_ROLLS = b.comment("Number of items drawn from the tier's list (tiers 1, 2, 3, 4).")
+                .defineList("gift_rolls", List.of(2, 3, 4, 5), o -> o instanceof Integer i && i >= 0 && i <= 12);
+        GIFT_TIER_1 = b.comment("Tier 1 (\"Survivor\") gift list.")
+                .defineListAllowEmpty("gift_tier_1", List.of(
+                        "minecraft:golden_apple, 5, 1, 2",
+                        "minecraft:experience_bottle, 5, 8, 16",
+                        "minecraft:diamond, 4, 1, 3",
+                        "mysticalagriculture:inferium_essence, 4, 16, 32",
+                        "ars_nouveau:source_gem, 3, 4, 8",
+                        "iceandfire:silver_ingot, 3, 4, 8",
+                        "apotheosis:gem_dust, 3, 8, 16",
+                        "apotheosis:common_material, 3, 4, 8",
+                        "aether:ambrosium_shard, 3, 8, 16"
+                ), o -> o instanceof String s && MOB_ENTRY.matcher(s).matches());
+        GIFT_TIER_2 = b.comment("Tier 2 (\"Fighter\") gift list.")
+                .defineListAllowEmpty("gift_tier_2", List.of(
+                        "minecraft:diamond, 5, 3, 6",
+                        "minecraft:emerald_block, 4, 1, 3",
+                        "minecraft:netherite_scrap, 3, 1, 2",
+                        "apotheosis:uncommon_material, 4, 3, 6",
+                        "apotheosis:rare_material, 3, 2, 4",
+                        "mysticalagriculture:prudentium_essence, 4, 8, 16",
+                        "twilightforest:knightmetal_ingot, 3, 2, 4",
+                        "iceandfire:sapphire_gem, 3, 2, 4",
+                        "irons_spellbooks:arcane_essence, 3, 4, 8",
+                        "ars_nouveau:wilden_horn, 2, 1, 2"
+                ), o -> o instanceof String s && MOB_ENTRY.matcher(s).matches());
+        GIFT_TIER_3 = b.comment("Tier 3 (\"Champion\") gift list.")
+                .defineListAllowEmpty("gift_tier_3", List.of(
+                        "minecraft:netherite_ingot, 3, 1, 1",
+                        "minecraft:enchanted_golden_apple, 3, 1, 1",
+                        "apotheosis:epic_material, 4, 1, 3",
+                        "mysticalagriculture:imperium_essence, 3, 4, 8",
+                        "iceandfire:dragonbone, 3, 4, 8",
+                        "iceandfire:fire_dragon_blood, 2, 1, 1",
+                        "twilightforest:carminite, 3, 4, 6",
+                        "draconicevolution:draconium_ingot, 3, 4, 8",
+                        "mekanism:ingot_refined_obsidian, 3, 2, 4",
+                        "irons_spellbooks:arcane_ingot, 3, 1, 2",
+                        "artifacts:feral_claws, 1, 1, 1",
+                        "artifacts:power_glove, 1, 1, 1",
+                        "artifacts:running_shoes, 1, 1, 1",
+                        "artifacts:lucky_scarf, 1, 1, 1",
+                        "artifacts:flame_pendant, 1, 1, 1",
+                        "artifacts:shock_pendant, 1, 1, 1",
+                        "artifacts:digging_claws, 1, 1, 1"
+                ), o -> o instanceof String s && MOB_ENTRY.matcher(s).matches());
+        GIFT_TIER_4 = b.comment("Tier 4 (\"Legend\") gift list.")
+                .defineListAllowEmpty("gift_tier_4", List.of(
+                        "minecraft:netherite_ingot, 4, 2, 3",
+                        "minecraft:enchanted_golden_apple, 3, 1, 2",
+                        "minecraft:totem_of_undying, 3, 1, 1",
+                        "apotheosis:mythic_material, 4, 1, 2",
+                        "mysticalagriculture:supremium_essence, 3, 4, 8",
+                        "draconicevolution:awakened_draconium_ingot, 2, 1, 3",
+                        "draconicevolution:wyvern_core, 2, 1, 1",
+                        "enigmaticlegacy:etherium_ingot, 3, 2, 4",
+                        "enigmaticlegacy:cosmic_heart, 1, 1, 1",
+                        "iceandfire:ice_dragon_blood, 2, 1, 1",
+                        "twilightforest:fiery_ingot, 3, 2, 4",
+                        "mekanism:alloy_atomic, 3, 4, 8",
+                        "artifacts:crystal_heart, 1, 1, 1",
+                        "artifacts:vampiric_glove, 1, 1, 1",
+                        "artifacts:cross_necklace, 1, 1, 1",
+                        "artifacts:chorus_totem, 1, 1, 1"
+                ), o -> o instanceof String s && MOB_ENTRY.matcher(s).matches());
+        b.pop(); // moon_merchant
 
         b.pop(); // happy_day
 
@@ -527,10 +707,42 @@ public final class BMConfig {
         return spawnEntries(get(SEA_MOBS), false);
     }
 
+    /** Gift lists use the mob entry format: "item, weight, min, max". tier = 1..4 */
+    public static List<SpawnEntry> giftEntries(int tier) {
+        ForgeConfigSpec.ConfigValue<List<? extends String>> list = switch (tier) {
+            case 1 -> GIFT_TIER_1;
+            case 2 -> GIFT_TIER_2;
+            case 3 -> GIFT_TIER_3;
+            default -> GIFT_TIER_4;
+        };
+        return spawnEntries(get(list), false);
+    }
+
+    public static List<TradeEntry> moonShop() {
+        return tradeEntries(get(MOON_SHOP));
+    }
+
+    /** The value at index (tier - 1) of an integer list, or the fallback. */
+    public static int tierValue(ForgeConfigSpec.ConfigValue<List<? extends Integer>> list, int tier, int fallback) {
+        try {
+            List<? extends Integer> values = get(list);
+            if (tier - 1 < values.size()) {
+                return values.get(tier - 1);
+            }
+        } catch (Exception ignored) {
+        }
+        return fallback;
+    }
+
+    public static List<SpawnEntry> caveMobs() {
+        return spawnEntries(get(CAVE_MOBS), false);
+    }
+
     public static List<SpawnEntry> allMobs() {
         List<SpawnEntry> all = new ArrayList<>(groundMobs());
         all.addAll(flyingMobs());
         all.addAll(seaMobs());
+        all.addAll(caveMobs());
         return all;
     }
 
