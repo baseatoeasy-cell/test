@@ -54,6 +54,7 @@ public final class BehemothMoon {
         ModEnchantments.ENCHANTMENTS.register(modBus);
         ModCreativeTabs.TABS.register(modBus);
         modBus.addListener(ModEntities::onAttributes);
+        modBus.addListener(ModEntities::onSpawnPlacements);
         modBus.addListener(ModItems::onBuildCreativeTabs);
         modBus.addListener(BehemothMoon::commonSetup);
 

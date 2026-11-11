@@ -53,6 +53,10 @@ public final class BMConfig {
     public static final ForgeConfigSpec.IntValue BURROWER_WEIGHT;
     public static final ForgeConfigSpec.IntValue DEEP_BURROWER_WEIGHT;
     public static final ForgeConfigSpec.BooleanValue DEEP_BURROWER_DIGS;
+    public static final ForgeConfigSpec.BooleanValue DEEP_BURROWER_NATURAL;
+    public static final ForgeConfigSpec.IntValue DEEP_BURROWER_MAX_Y;
+    public static final ForgeConfigSpec.DoubleValue DEEP_BURROWER_NATURAL_CHANCE;
+    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> DEEP_BURROWER_BIOME_BLACKLIST;
     public static final ForgeConfigSpec.IntValue WAVE_RAVAGERS;
     public static final ForgeConfigSpec.IntValue WAVE_STALKERS;
     public static final ForgeConfigSpec.IntValue MAX_MOBS_PER_PLAYER;
@@ -283,6 +287,28 @@ public final class BMConfig {
         DEEP_BURROWER_DIGS = b.comment("The Deep Burrower tears through blocks to reach its prey (also needs the mobGriefing gamerule).",
                         "It never breaks containers / block entities, obsidian or bedrock; the blocks drop as items.")
                 .define("deep_burrower_digs", true);
+        DEEP_BURROWER_NATURAL = b.comment("The Deep Burrower also lives in the deep caves OUTSIDE the Behemoth Moon (day and night, it is dark",
+                        "down there): natural spawns in the Overworld's caves, below deep_burrower_max_y, in the dark, out of the sky.",
+                        "It is the only creature of the mod that does. Rare-ish: about as common as an Enderman in caves.")
+                .define("deep_burrower_natural_spawns", true);
+        DEEP_BURROWER_MAX_Y = b.comment("Highest Y level where the Deep Burrower spawns naturally (0 = the deepslate layers and below).")
+                .defineInRange("deep_burrower_max_y", 0, -64, 320);
+        DEEP_BURROWER_NATURAL_CHANCE = b.comment("Chance that a natural spawn of the Deep Burrower is allowed (lower it to make it rarer: 0.5 = half as many).")
+                .defineInRange("deep_burrower_natural_chance", 1.0, 0.0, 1.0);
+        DEEP_BURROWER_BIOME_BLACKLIST = b.comment("Cave biomes where it never spawns naturally (the special, hand-made caves of other mods).",
+                        "\"namespace:*\" = every biome of a mod, \"#namespace:tag\" = a biome tag.")
+                .defineListAllowEmpty("deep_burrower_biome_blacklist", List.of(
+                        "alexscaves:*",
+                        "minecraft:deep_dark",
+                        "biomesoplenty:glowing_grotto",
+                        "biomesoplenty:spider_nest",
+                        "regions_unexplored:ancient_delta",
+                        "regions_unexplored:bioshroom_caves",
+                        "regions_unexplored:prismachasm",
+                        "regions_unexplored:redstone_caves",
+                        "deeperdarker:*",
+                        "undergarden:*"
+                ), o -> o instanceof String s && !s.isBlank());
         WAVE_RAVAGERS = b.comment("Once per Behemoth Moon, around EACH player (30 s to 2 min after the moon rises, on land only):",
                         "this many Behemoth Ravagers... (in addition to the mobs above; they do not count in max_mobs_per_player)")
                 .defineInRange("wave_ravagers", 1, 0, 10);

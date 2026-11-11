@@ -74,6 +74,14 @@ public final class ModEntities {
                     .fireImmune()
                     .build(BehemothMoon.MOD_ID + ":moon_merchant"));
 
+    /** The Deep Burrower's natural spawns in the deep caves (the biome modifier adds it to the Overworld's monsters). */
+    public static void onSpawnPlacements(net.minecraftforge.event.entity.SpawnPlacementRegisterEvent event) {
+        event.register(BEHEMOTH_DEEP_BURROWER.get(), net.minecraft.world.entity.SpawnPlacements.Type.ON_GROUND,
+                net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                dev.behemothmoon.entity.BehemothDeepBurrower::checkNaturalSpawn,
+                net.minecraftforge.event.entity.SpawnPlacementRegisterEvent.Operation.REPLACE);
+    }
+
     public static void onAttributes(EntityAttributeCreationEvent event) {
         event.put(MOON_MERCHANT.get(), dev.behemothmoon.entity.MoonMerchant.createAttributes().build());
         event.put(BEHEMOTH_BURROWER.get(), dev.behemothmoon.entity.BehemothBurrower.createAttributes().build());

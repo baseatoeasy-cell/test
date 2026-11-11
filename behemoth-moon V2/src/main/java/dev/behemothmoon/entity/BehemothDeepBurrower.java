@@ -122,6 +122,46 @@ public class BehemothDeepBurrower extends Monster implements BehemothCreature, C
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 10, false, false, null));
     }
 
+    /**
+     * Natural spawns (outside the Behemoth Moon): deep (below the configured Y), dark, under the rock, in an ordinary
+     * cave of the Overworld (never in the blacklisted cave biomes of other mods).
+     */
+    public static boolean checkNaturalSpawn(EntityType<BehemothDeepBurrower> type, ServerLevelAccessor level, MobSpawnType reason,
+                                            BlockPos pos, net.minecraft.util.RandomSource random) {
+        if (reason == MobSpawnType.NATURAL || reason == MobSpawnType.CHUNK_GENERATION) {
+            if (!dev.behemothmoon.config.BMConfig.getB(dev.behemothmoon.config.BMConfig.DEEP_BURROWER_NATURAL)
+                    || pos.getY() > dev.behemothmoon.config.BMConfig.getI(dev.behemothmoon.config.BMConfig.DEEP_BURROWER_MAX_Y)
+                    || level.canSeeSky(pos)
+                    || level.getLevel().dimension() != Level.OVERWORLD
+                    || random.nextDouble() >= dev.behemothmoon.config.BMConfig.getD(dev.behemothmoon.config.BMConfig.DEEP_BURROWER_NATURAL_CHANCE)
+                    || blacklisted(level.getBiome(pos))) {
+                return false;
+            }
+        }
+        return level.getDifficulty() != net.minecraft.world.Difficulty.PEACEFUL
+                && Monster.isDarkEnoughToSpawn(level, pos, random)
+                && checkMobSpawnRules(type, level, reason, pos, random);
+    }
+
+    private static boolean blacklisted(net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome> biome) {
+        java.util.Optional<net.minecraft.resources.ResourceKey<net.minecraft.world.level.biome.Biome>> key = biome.unwrapKey();
+        for (String entry : dev.behemothmoon.config.BMConfig.get(dev.behemothmoon.config.BMConfig.DEEP_BURROWER_BIOME_BLACKLIST)) {
+            String e = entry.trim();
+            if (e.startsWith("#")) {
+                net.minecraft.resources.ResourceLocation tag = net.minecraft.resources.ResourceLocation.tryParse(e.substring(1));
+                if (tag != null && biome.is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BIOME, tag))) {
+                    return true;
+                }
+            } else if (key.isPresent()) {
+                net.minecraft.resources.ResourceLocation id = key.get().location();
+                if (e.endsWith(":*") ? id.getNamespace().equals(e.substring(0, e.length() - 2)) : id.toString().equals(e)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     private boolean isActing() {
         return attackTicks > 0 || leapTicks > 0;
     }
