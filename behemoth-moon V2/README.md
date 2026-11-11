@@ -190,6 +190,7 @@ Remplace l'ancien `behemothmoon-1.0.0.jar` dans `mods` (client **et** serveur).
 | `/behemothmoon happyday start` / `stop` | Teste le Happy Day (en journée) |
 | `/behemothmoon sweep` | Retire les mobs de lune restants |
 | `/behemothmoon wave <n>` | Saute à la vague n (test) |
+| `/behemothmoon kills <n>` | Fixe ton nombre de monstres de la lune abattus (test des paliers, puis `/behemothmoon happyday start`) |
 
 **Pour tester un cycle complet** : `/ec setLunarEvent behemothmoon:behemoth_moon` → `/time set night` → observe → `/time set day`. La lune se termine, les mobs disparaissent et le Happy Day démarre.
 

@@ -35,6 +35,7 @@ import java.util.TreeSet;
  * /behemothmoon happyday start|stop
  * /behemothmoon sweep      remove the Behemoth mobs left over from a finished moon
  * /behemothmoon wave <n>   jump to wave n of the current Behemoth Moon (testing)
+ * /behemothmoon kills <n>  set your Behemoth Moon kill count (tests the Happy Day tiers)
  */
 public final class BMCommand {
 
@@ -52,6 +53,9 @@ public final class BMCommand {
                 .then(Commands.literal("status").executes(ctx -> status(ctx.getSource())))
                 .then(Commands.literal("check").executes(ctx -> check(ctx.getSource())))
                 .then(Commands.literal("sweep").executes(ctx -> sweep(ctx.getSource())))
+                .then(Commands.literal("kills")
+                        .then(Commands.argument("kills", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, 10000))
+                                .executes(ctx -> kills(ctx.getSource(), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "kills")))))
                 .then(Commands.literal("wave")
                         .then(Commands.argument("wave", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 20))
                                 .executes(ctx -> wave(ctx.getSource(), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "wave")))))
@@ -72,6 +76,7 @@ public final class BMCommand {
                 .append(line("/behemothmoon happyday start|stop", "test the Happy Day"))
                 .append(line("/behemothmoon sweep", "remove leftover Behemoth mobs"))
                 .append(line("/behemothmoon wave <n>", "jump to wave n of the Behemoth Moon (test)"))
+                .append(line("/behemothmoon kills <n>", "set your moon kills, then /behemothmoon happyday start (test the tiers)"))
                 .append(line("/ec setLunarEvent " + BehemothMoon.LUNAR_EVENT_ID, "force the Behemoth Moon tonight"))
                 .append(line("/ec lunarForecast", "see the upcoming moons"));
         source.sendSuccess(() -> text, false);
@@ -112,6 +117,22 @@ public final class BMCommand {
                 .append(Component.literal("\n Chance per night: " + BMConfig.getD(BMConfig.CHANCE)
                         + " | min nights between: " + BMConfig.get(BMConfig.MIN_NIGHTS_BETWEEN)).withStyle(ChatFormatting.GRAY));
         source.sendSuccess(() -> text, false);
+        return 1;
+    }
+
+    private static int kills(CommandSourceStack source, int kills) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        net.minecraft.server.level.ServerPlayer player = source.getPlayerOrException();
+        ServerLevel overworld = source.getServer().overworld();
+        BehemothSavedData data = BehemothSavedData.get(overworld);
+        if (data.killSerial != data.moonSerial) {
+            data.killSerial = data.moonSerial;
+            data.kills.clear();
+        }
+        data.kills.put(player.getUUID(), kills);
+        data.setDirty();
+        int tier = dev.behemothmoon.world.HappyDayRewards.tier(kills);
+        source.sendSuccess(() -> Component.literal("Behemoth Moon kills set to " + kills + " (tier " + tier + "). Use /behemothmoon happyday start (daytime) to get the repair, the Moon Merchant and his gift again.")
+                .withStyle(ChatFormatting.LIGHT_PURPLE), true);
         return 1;
     }
 
