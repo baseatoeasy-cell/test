@@ -1,4 +1,4 @@
-# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v2.4.1
+# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v2.4.2
 
 Ajoute **une 4ᵉ lune** à Enhanced Celestials, sans toucher aux siennes (Blood, Blue, Harvest et leurs versions « Super » restent intactes), un **Happy Day** le lendemain, et deux objets pour suivre les lunes.
 
@@ -62,6 +62,7 @@ Il démarre **dès que la lune se termine** (aube, `/time set day`, pluie… tou
 - **Le Marchand du Happy Day** : un marchand ambulant au nom doré qui reste jusqu'au crépuscule. Il propose 3 offres garanties (fioles d'XP, pommes dorées, pomme de Notch) et **9 offres tirées au hasard** parmi plus de 40 objets de ton pack : Create, Mekanism, Mystical Agriculture, Ars Nouveau, Iron's Spells, Ice and Fire, Twilight Forest, Apotheosis, Enigmatic Legacy, Draconic Evolution, Occultism, Nature's Aura, Aether, Farmer's Delight… Ses prix n'augmentent pas et les stocks sont généreux. Il **ne vend plus aucun objet du mod** (c'est le Marchand de la Lune qui s'en charge). Il arrive partout (barque en mer, il flotte à côté de toi s'il n'y a pas de sol) sauf sous terre, est **protégé** (tourelles, monstres, pièges) et repart à la fin du Jour Heureux.
 
 ## 📖 Almanach lunaire
+En main, c'est un **vrai tome en 3D** (cuir nuit semé d'étoiles, coins et fermoir d'argent lunaire, médaillon au croissant, nervures sur le dos, tranche de vélin, signet violet) ; pendant une Lune Béhémoth il **s'éveille** : son croissant et les runes du dos s'allument en magenta. Dans l'inventaire, une icône assortie.
 Clic droit : ouvre un **grimoire ancien tombé de la lune** (reliure de cuir nuit semé d'étoiles, coins et fermoirs d'argent lunaire sertis de gemmes violettes, phases de la lune gravées, runes luisantes, pages de vélin vieilli tachées et jaunies sur les bords, cadres à l'encre violette passée, lune fantôme et constellations derrière le texte, signet de satin violet), double page, avec des marque-pages pour changer de chapitre. On tourne les pages avec les flèches, la molette ou les touches ← →.
 - **Sommaire**
 - **Ce soir** : la situation actuelle et le temps restant, la prochaine lune spéciale et la prochaine Béhémoth, le rythme du cycle.
@@ -157,7 +158,7 @@ Les **deux marchands du Jour Heureux** suivent le joueur aussi : en barque (ou e
 
 ## 👁 Les Présences (visuel uniquement)
 
-- **Le Veilleur de l'Aube** : certains jours (1 sur 10), un sage colossal de jade et d'or (couronne de lumière, bâton à orbe de cristal, anneau de glyphes qui tourne derrière sa tête) se dresse au-delà de l'horizon et **observe le monde toute la journée**, même pendant un Jour Heureux. Message au lever du jour : *☀ You feel an ancient, wise gaze settle upon you...*
+- **Le Veilleur de l'Aube** : certains jours (1 sur 10), un sage colossal de jade et d'or (couronne de lumière, bâton à orbe de cristal tenu bien en main, petit orbe de lumière posé dans l'autre main, anneau de glyphes qui tourne derrière sa tête) se dresse au-delà de l'horizon et **observe le monde toute la journée**, même pendant un Jour Heureux. Message au lever du jour : *☀ You feel an ancient, wise gaze settle upon you...*
 - **Le Veilleur du Crépuscule** : certaines nuits (1 sur 10), sous n'importe quelle lune (les lunes spéciales aussi, sans toucher à leurs effets), un tyran colossal en armure de plaques noircies cerclée de bronze terni (heaume cornu couronné de pointes rougeoyantes, yeux ardents, mains sur une grande épée **encore ruisselante de sang**, soleil noir cerclé d'un fin anneau écarlate derrière la tête) fait de même jusqu'à l'aube. Message : *☾ A cold, hateful gaze falls upon you. Something beyond the sky is watching...*
 - Ils se dressent **haut dans le ciel**, très loin : les montagnes, les arbres et les nuages passent devant. Sous la taille, leur corps **se dissout dans la brume** (fondu progressif, aucune coupure nette, jamais « dans le sol »).
 - **Ils te suivent du regard** : ils se tiennent à quelques centaines de blocs et glissent avec toi ; quand tu marches, leur tête tourne pour rester sur toi, leur corps suit lentement. Ils baissent les yeux vers toi.

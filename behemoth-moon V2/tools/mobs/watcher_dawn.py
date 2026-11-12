@@ -31,19 +31,34 @@ def build():
         Cube((-9, -1, -7), (9, 6, 14), "w_teal"),
         Cube((-9.5, -3.5, -7.5), (10, 3, 15), "w_gold"),
     ], children=[spike("right_pauldron_fin", (-5, -3.5, 0), (0, 0, -25), 2, 6, "w_dawn_crystal")])
-    arms = Part("arms", (0, -20, -4), (-40, 0, 0), cubes=[
-        Cube((-18, -2, -4), (6, 15, 8), "w_teal"),
-        Cube((12, -2, -4), (6, 15, 8), "w_teal"),
-        Cube((-12, 7, -4), (24, 7, 8), "w_jade"),
-    ])
-    staff = Part("staff", (-15, -16, -11), cubes=[
-        Cube((-1, -22, -1), (2, 34, 2), "w_gold"),
-        Cube((-3.5, -29, -3.5), (7, 7, 7), "w_dawn_crystal"),
-        Cube((-4.5, -23, -1), (9, 1, 2), "w_gold"),
+    # right arm: the forearm comes forward and the fist closes around the staff (the staff belongs to the hand, and
+    # its rotation cancels the arm's, so it always stands upright in the grip)
+    staff = Part("staff", (0, 2.5, 0), (80, 0, 0), cubes=[
+        Cube((-1, -30, -1), (2, 44, 2), "w_gold"),
+        Cube((-3.5, -37, -3.5), (7, 7, 7), "w_dawn_crystal"),
+        Cube((-4.5, -31, -1), (9, 1, 2), "w_gold"),
+        Cube((-1.5, -3.5, -1.5), (3, 1, 3), "w_gold"),
+        Cube((-1.5, 4.5, -1.5), (3, 1, 3), "w_gold"),
     ], children=[
-        spike("staff_prong_right", (-3, -22, 0), (0, 0, -30), 1, 6, "w_gold"),
-        spike("staff_prong_left", (3, -22, 0), (0, 0, 30), 1, 6, "w_gold"),
+        spike("staff_prong_right", (-3, -30, 0), (0, 0, -30), 1, 6, "w_gold"),
+        spike("staff_prong_left", (3, -30, 0), (0, 0, 30), 1, 6, "w_gold"),
     ])
+    right_hand = Part("right_hand", (0, 11, 0), cubes=[Cube((-2.5, 0, -2.5), (5, 5, 5), "w_jade")], children=[staff])
+    right_forearm = Part("right_forearm", (0, 11, 0), (-70, 0, 0), cubes=[
+        Cube((-3, -1, -3), (6, 12, 6), "w_teal_plain"),
+        Cube((-3.5, 8, -3.5), (7, 2, 7), "w_gold"),
+    ], children=[right_hand])
+    right_arm = Part("right_arm", (-15, -24, 0), (-10, 0, 0), cubes=[Cube((-3.5, -2, -3.5), (7, 14, 7), "w_teal")],
+                     children=[right_forearm])
+    # left arm: the hand rests before the belly, palm up, holding a small orb of light
+    orb = Part("orb", (0, 4, -1), cubes=[Cube((-2, -2, -2), (4, 4, 4), "w_dawn_crystal")])
+    left_hand = Part("left_hand", (0, 11, 0), cubes=[Cube((-2.5, 0, -2.5), (5, 4, 5), "w_jade")], children=[orb])
+    left_forearm = Part("left_forearm", (0, 11, 0), (-75, 35, 0), cubes=[
+        Cube((-3, -1, -3), (6, 12, 6), "w_teal_plain"),
+        Cube((-3.5, 8, -3.5), (7, 2, 7), "w_gold"),
+    ], children=[left_hand])
+    left_arm = Part("left_arm", (15, -24, 0), (-15, 0, 0), cubes=[Cube((-3.5, -2, -3.5), (7, 14, 7), "w_teal")],
+                    children=[left_forearm])
     head = Part("head", (0, -28, -0.5), cubes=[
         Cube((-7, -15, -7), (14, 15, 14), "w_jade", decal=face),
         Cube((-6, -19, -6), (12, 4, 12), "w_jade"),
@@ -71,7 +86,7 @@ def build():
         Cube((2, -25, -6.6), (3, 18, 1), "w_gold"),
         Cube((-13, -28, -7), (26, 4, 14), "w_teal"),
         Cube((-10, -42, 3), (20, 15, 2), "w_teal"),
-    ], children=[head, halo, arms, staff, robe, pauldron, mirror(pauldron)])
+    ], children=[head, halo, right_arm, left_arm, robe, pauldron, mirror(pauldron)])
     return Part("body_root", (0, 24, 0), children=[body])
 
 
