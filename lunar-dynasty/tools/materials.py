@@ -125,7 +125,7 @@ def lacing(face, w, h, rng, plate_a, plate_b, cord_hi, cord, cord_lo, plate_hi):
 
 def e_lame(face, w, h, cube, rng):
     """Horizontal lames of the neck guard / skirt / cuirass, laced with turquoise cords (odoshi)."""
-    return finish(lacing(face, w, h, rng, E2, E3, E6, E5, E4, E4))
+    return finish(lacing(face, w, h, rng, E2, E3, E5, E4, E3, E4))
 
 
 def e_trim(face, w, h, cube, rng):
@@ -217,7 +217,7 @@ def b_plate_dark(face, w, h, cube, rng):
 
 def b_lame(face, w, h, cube, rng):
     """Stone lames laced with violet cords."""
-    return finish(lacing(face, w, h, rng, B1, B2, CORD_LIGHT, CORD, CORD_DARK, B4))
+    return finish(lacing(face, w, h, rng, B1, B2, CORD, CORD_DARK * 1.25, B2, B4))
 
 
 def b_trim(face, w, h, cube, rng):

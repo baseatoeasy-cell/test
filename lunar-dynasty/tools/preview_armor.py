@@ -7,7 +7,7 @@ from materials import MATERIALS
 out = sys.argv[1]
 for theme in ("enderite", "behemoth"):
     roots = armor.build(theme)
-    tex, glow, th = gk.paint(roots, MATERIALS, 128)
+    tex, glow, th = gk.paint(roots, MATERIALS, 128, uv_round="ceil")
     frames = []
     for yaw, pitch, night in ((-30, 10, False), (0, 4, False), (-90, 4, False), (150, 10, False), (-30, 10, True)):
         sc = gk.Scene()

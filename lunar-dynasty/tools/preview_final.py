@@ -20,7 +20,7 @@ NAMES = {"katana": "katana", "wakizashi": "wakizashi", "naginata": "naginata", "
 
 for theme in ("enderite", "behemoth"):
     roots = armor.build(theme)
-    tex, glow, _ = gk.paint(roots, MATERIALS, 128)
+    tex, glow, _ = gk.paint(roots, MATERIALS, 128, uv_round="ceil")
     frames = []
     for (yaw, pitch, night), label in (((-30, 10, False), "avant"), ((150, 10, False), "arrière"), ((-30, 10, True), "de nuit")):
         sc = gk.Scene()

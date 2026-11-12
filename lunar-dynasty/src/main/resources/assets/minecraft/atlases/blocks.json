@@ -1,0 +1,50 @@
+{
+  "sources": [
+    {
+      "type": "paletted_permutations",
+      "textures": [
+        "samurai_dynasty:item/netherite_samurai_helmet",
+        "samurai_dynasty:item/netherite_samurai_chestplate",
+        "samurai_dynasty:item/netherite_samurai_leggings",
+        "samurai_dynasty:item/netherite_samurai_boots"
+      ],
+      "palette_key": "lunardynasty:palettes/sd_armor_key",
+      "permutations": {
+        "ld_enderite": "lunardynasty:palettes/sd_armor_enderite",
+        "ld_behemoth": "lunardynasty:palettes/sd_armor_behemoth"
+      }
+    },
+    {
+      "type": "paletted_permutations",
+      "textures": [
+        "samurai_dynasty:item/katana_netherite"
+      ],
+      "palette_key": "lunardynasty:palettes/sd_katana_key",
+      "permutations": {
+        "ld_enderite": "lunardynasty:palettes/sd_katana_enderite",
+        "ld_behemoth": "lunardynasty:palettes/sd_katana_behemoth"
+      }
+    },
+    {
+      "type": "paletted_permutations",
+      "textures": [
+        "samurai_dynasty:item/naginata_netherite"
+      ],
+      "palette_key": "lunardynasty:palettes/sd_naginata_key",
+      "permutations": {
+        "ld_enderite": "lunardynasty:palettes/sd_naginata_enderite",
+        "ld_behemoth": "lunardynasty:palettes/sd_naginata_behemoth"
+      }
+    },
+    {
+      "type": "paletted_permutations",
+      "textures": [
+        "samurai_dynasty:item/spirit_upgrade_smithing_template"
+      ],
+      "palette_key": "lunardynasty:palettes/sd_template_key",
+      "permutations": {
+        "ld_lunar": "lunardynasty:palettes/sd_template_lunar"
+      }
+    }
+  ]
+}

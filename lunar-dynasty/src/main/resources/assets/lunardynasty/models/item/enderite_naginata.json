@@ -1,128 +1,91 @@
 {
-  "parent": "builtin/entity",
-  "gui_light": "front",
-  "textures": {
-    "particle": "lunardynasty:item/weapon/enderite_naginata"
+  "loader": "forge:separate_transforms",
+  "gui_light": "side",
+  "base": {
+    "parent": "builtin/entity",
+    "textures": {
+      "particle": "samurai_dynasty:item/naginata_netherite_ld_enderite"
+    },
+    "display": {
+      "thirdperson_righthand": {
+        "rotation": [
+          0.0,
+          -90.0,
+          0.0
+        ],
+        "translation": [
+          0.0,
+          -4.9,
+          1.5
+        ],
+        "scale": [
+          0.7,
+          0.7,
+          0.7
+        ]
+      },
+      "thirdperson_lefthand": {
+        "rotation": [
+          0.0,
+          -90.0,
+          0.0
+        ],
+        "translation": [
+          0.0,
+          -4.9,
+          1.5
+        ],
+        "scale": [
+          0.7,
+          0.7,
+          0.7
+        ]
+      },
+      "firstperson_righthand": {
+        "rotation": [
+          -25.0,
+          -74.0,
+          -0.0
+        ],
+        "translation": [
+          8.5,
+          -12.683,
+          -0.148
+        ],
+        "scale": [
+          0.7,
+          0.7,
+          0.7
+        ]
+      },
+      "firstperson_lefthand": {
+        "rotation": [
+          -25.0,
+          -74.0,
+          -0.0
+        ],
+        "translation": [
+          8.5,
+          -12.683,
+          -0.148
+        ],
+        "scale": [
+          0.7,
+          0.7,
+          0.7
+        ]
+      }
+    }
   },
-  "display": {
-    "thirdperson_righthand": {
-      "rotation": [
-        0.0,
-        90.0,
-        0.0
-      ],
-      "translation": [
-        0.0,
-        -4.9,
-        1.5
-      ],
-      "scale": [
-        0.7,
-        0.7,
-        0.7
-      ]
-    },
-    "thirdperson_lefthand": {
-      "rotation": [
-        0.0,
-        90.0,
-        0.0
-      ],
-      "translation": [
-        0.0,
-        -4.9,
-        1.5
-      ],
-      "scale": [
-        0.7,
-        0.7,
-        0.7
-      ]
-    },
-    "firstperson_righthand": {
-      "rotation": [
-        155.0,
-        74.0,
-        -180.0
-      ],
-      "translation": [
-        8.5,
-        -12.683,
-        -0.148
-      ],
-      "scale": [
-        0.7,
-        0.7,
-        0.7
-      ]
-    },
-    "firstperson_lefthand": {
-      "rotation": [
-        155.0,
-        74.0,
-        -180.0
-      ],
-      "translation": [
-        8.5,
-        -12.683,
-        -0.148
-      ],
-      "scale": [
-        0.7,
-        0.7,
-        0.7
-      ]
-    },
+  "perspectives": {
     "gui": {
-      "rotation": [
-        0,
-        0,
-        -45
-      ],
-      "translation": [
-        -3.734,
-        -3.504,
-        -0.0
-      ],
-      "scale": [
-        0.283,
-        0.283,
-        0.283
-      ]
+      "parent": "lunardynasty:item/icon/enderite_naginata"
     },
     "fixed": {
-      "rotation": [
-        0,
-        180,
-        -45
-      ],
-      "translation": [
-        3.734,
-        -3.504,
-        0.0
-      ],
-      "scale": [
-        0.283,
-        0.283,
-        0.283
-      ]
+      "parent": "lunardynasty:item/icon/enderite_naginata"
     },
     "ground": {
-      "rotation": [
-        0,
-        0,
-        -45
-      ],
-      "translation": [
-        -2.441,
-        -2.291,
-        -0.0
-      ],
-      "scale": [
-        0.185,
-        0.185,
-        0.185
-      ]
+      "parent": "lunardynasty:item/icon/enderite_naginata"
     }
   }
 }

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "lunardynasty:item/behemoth_samurai_helmet"
+    "layer0": "samurai_dynasty:item/netherite_samurai_helmet_ld_behemoth"
   }
 }

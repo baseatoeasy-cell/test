@@ -1,128 +1,91 @@
 {
-  "parent": "builtin/entity",
-  "gui_light": "front",
-  "textures": {
-    "particle": "lunardynasty:item/weapon/behemoth_wakizashi"
+  "loader": "forge:separate_transforms",
+  "gui_light": "side",
+  "base": {
+    "parent": "builtin/entity",
+    "textures": {
+      "particle": "samurai_dynasty:item/katana_netherite_ld_behemoth"
+    },
+    "display": {
+      "thirdperson_righthand": {
+        "rotation": [
+          1.5,
+          -90.0,
+          0.0
+        ],
+        "translation": [
+          0.0,
+          2.278,
+          1.017
+        ],
+        "scale": [
+          0.6,
+          0.6,
+          0.6
+        ]
+      },
+      "thirdperson_lefthand": {
+        "rotation": [
+          -0.0,
+          90.0,
+          0.0
+        ],
+        "translation": [
+          0.0,
+          2.304,
+          0.996
+        ],
+        "scale": [
+          0.6,
+          0.6,
+          0.6
+        ]
+      },
+      "firstperson_righthand": {
+        "rotation": [
+          -66.24,
+          -48.56,
+          -69.95
+        ],
+        "translation": [
+          -0.54,
+          0.811,
+          -4.941
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "firstperson_lefthand": {
+        "rotation": [
+          116.56,
+          57.43,
+          -110.55
+        ],
+        "translation": [
+          0.989,
+          0.9,
+          -7.088
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
   },
-  "display": {
-    "thirdperson_righthand": {
-      "rotation": [
-        1.5,
-        90.0,
-        0.0
-      ],
-      "translation": [
-        0.0,
-        2.278,
-        1.017
-      ],
-      "scale": [
-        0.6,
-        0.6,
-        0.6
-      ]
-    },
-    "thirdperson_lefthand": {
-      "rotation": [
-        -0.0,
-        -90.0,
-        0.0
-      ],
-      "translation": [
-        0.0,
-        2.304,
-        0.996
-      ],
-      "scale": [
-        0.6,
-        0.6,
-        0.6
-      ]
-    },
-    "firstperson_righthand": {
-      "rotation": [
-        113.76,
-        48.56,
-        -110.05
-      ],
-      "translation": [
-        -0.54,
-        0.811,
-        -4.941
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ]
-    },
-    "firstperson_lefthand": {
-      "rotation": [
-        -63.44,
-        -57.43,
-        -69.45
-      ],
-      "translation": [
-        0.989,
-        0.9,
-        -7.088
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ]
-    },
+  "perspectives": {
     "gui": {
-      "rotation": [
-        0,
-        0,
-        -45
-      ],
-      "translation": [
-        -2.86,
-        -2.86,
-        -0.0
-      ],
-      "scale": [
-        0.721,
-        0.721,
-        0.721
-      ]
+      "parent": "lunardynasty:item/icon/behemoth_wakizashi"
     },
     "fixed": {
-      "rotation": [
-        0,
-        180,
-        -45
-      ],
-      "translation": [
-        2.86,
-        -2.86,
-        0.0
-      ],
-      "scale": [
-        0.721,
-        0.721,
-        0.721
-      ]
+      "parent": "lunardynasty:item/icon/behemoth_wakizashi"
     },
     "ground": {
-      "rotation": [
-        0,
-        0,
-        -45
-      ],
-      "translation": [
-        -1.864,
-        -1.864,
-        -0.0
-      ],
-      "scale": [
-        0.47,
-        0.47,
-        0.47
-      ]
+      "parent": "lunardynasty:item/icon/behemoth_wakizashi"
     }
   }
 }

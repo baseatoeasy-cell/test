@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "lunardynasty:item/enderite_samurai_chestplate"
+    "layer0": "samurai_dynasty:item/netherite_samurai_chestplate_ld_enderite"
   }
 }

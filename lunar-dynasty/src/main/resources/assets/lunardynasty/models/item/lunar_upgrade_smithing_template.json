@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "lunardynasty:item/lunar_upgrade_smithing_template"
+    "layer0": "samurai_dynasty:item/spirit_upgrade_smithing_template_ld_lunar"
   }
 }

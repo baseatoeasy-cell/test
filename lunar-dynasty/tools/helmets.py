@@ -52,13 +52,13 @@ def build(theme):
     # ---------------------------------------------------------------- hachi (bowl)
     kabuto = Bone("kabuto", (0, 29, 0))
     head.add(kabuto)
-    kabuto.box((-4.5, 29, -4.5), (9, 4, 9), t["plate"])
+    kabuto.box((-5, 29, -5), (10, 4, 10), t["plate"])                # clear of the skin's hat layer (+-4.5)
     kabuto.box((-4, 33, -4), (8, 1, 8), t["plate"])
     kabuto.box((-3, 34, -3), (6, 1, 6), t["plate"])
     kabuto.box((-1, 35, -1), (2, 1, 2), t["tehen"])
-    kabuto.box((-5, 28.5, -5), (10, 1, 10), t["trim"])              # koshimaki band
-    sym(kabuto, (-5, 29.5, -0.5), (1, 3, 1), t["trim"])              # side ribs
-    kabuto.box((-0.5, 29.5, 4), (1, 3, 1), t["trim"])                # back rib
+    kabuto.box((-5.5, 28.5, -5.5), (11, 1, 11), t["trim"])          # koshimaki band
+    sym(kabuto, (-5.5, 29.5, -0.5), (1, 3, 1), t["trim"])            # side ribs
+    kabuto.box((-0.5, 29.5, 4.5), (1, 3, 1), t["trim"])              # back rib
     sym(kabuto, (-4.25, 33.5, -0.5), (1, 1, 1), t["trim"])           # rib ends on the crown
 
     # ---------------------------------------------------------------- mabizashi (visor)
@@ -70,7 +70,7 @@ def build(theme):
     # ---------------------------------------------------------------- shikoro (neck guard): 3 laced lames
     shikoro = Bone("shikoro", (0, 28, 4))
     head.add(shikoro)
-    for k, (y, off) in enumerate(((26.75, 4.5), (25.5, 5.25), (24.25, 6.0))):
+    for k, (y, off) in enumerate(((26.75, 5.0), (25.5, 5.75), (24.25, 6.5))):
         depth = int(math.ceil(off + 1 + 2.5))                          # sides start 2.5px behind the face
         sym(shikoro, (off, y, off + 1 - depth), (1, 2, depth), t["lame"], seed=k)
         width = int(math.ceil(2 * (off + 1)))
@@ -100,17 +100,17 @@ def build(theme):
             crest.box((x, y, -6.5), (1, h, 1), t["moon"], seed=x)
         crest.box((-1, 29.25, -6.75), (2, 1, 1), t["crystal"])     # moonstone at the root of the crescent
         # crystal shards growing from the bowl
-        for i, (x, y, z, h) in enumerate(((3.75, 31, -2.5, 2), (4.0, 30.5, 1.5, 3), (2.5, 33.5, 2.0, 2))):
+        for i, (x, y, z, h) in enumerate(((4.75, 31, -2.5, 2), (5.0, 30.5, 1.5, 3), (2.5, 33.5, 2.0, 2))):
             sym(crest, (x, y, z), (1, h, 1), t["crystal"], seed=i)
         crest.box((-0.5, 34.5, 2.5), (1, 2, 1), t["crystal"])
 
     # ---------------------------------------------------------------- menpo (face mask) + glowing eyes
     menpo = Bone("menpo", (0, 25, -5))
     head.add(menpo)
-    menpo.box((-4, 26.75, -4.5), (8, 2, 1), t["dark"])               # shadow behind the eye slit
-    sym(menpo, (1, 27, -5), (2, 1, 1), t["eye"])
+    menpo.box((-5, 26.75, -5), (10, 2, 1), t["dark"])                # shadow behind the eye slit (hides the face)
+    sym(menpo, (1, 27, -5.25), (2, 1, 1), t["eye"])
     menpo.box((-4.5, 24, -5.5), (9, 3, 1), t["plate"])               # mask plate
-    sym(menpo, (4, 24, -5), (1, 3, 3), t["plate"])                    # cheek guards
+    sym(menpo, (4, 24, -5), (1, 4, 3), t["plate"])                    # cheek guards
     menpo.box((-1, 25.75, -6.5), (2, 2, 1), t["plate"])               # nose
     if theme == "enderite":
         menpo.box((-2.5, 24.5, -5.75), (5, 1, 1), t["dark"])         # mouth slit

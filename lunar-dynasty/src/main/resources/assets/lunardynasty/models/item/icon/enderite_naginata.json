@@ -1,0 +1,7 @@
+{
+  "parent": "samurai_dynasty:item/naginata_netherite",
+  "textures": {
+    "0": "samurai_dynasty:item/naginata_netherite_ld_enderite",
+    "particle": "samurai_dynasty:item/naginata_netherite_ld_enderite"
+  }
+}

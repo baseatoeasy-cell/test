@@ -92,8 +92,16 @@ SD_TONBUKIRI = {
     "firstperson_righthand": {"rotation": [-25, 106, 0], "translation": [8.5, -13, 0], "scale": [0.7, 0.7, 0.7]},
     "firstperson_lefthand": {"rotation": [-25, 106, 0], "translation": [8.5, -13, 0], "scale": [0.7, 0.7, 0.7]},
 }
+SD_ODACHI_STATIC = {
+    "gui": {"rotation": [125, -43, 125.59], "translation": [-2.5, -4, 0], "scale": [0.3, 0.3, 0.3]},
+    "fixed": {"rotation": [90, 180, 90], "translation": [-0.75, 10.5, 0]},
+    "ground": {"scale": [0.4, 0.4, 0.4]},
+}
+# The cutting edge of our blades is modelled on +x; turned half a turn around the blade so it faces the right way
+# in the hand (feedback from the first in-game test).
+EDGE_FLIP = np.diag([-1.0, 1.0, -1.0])
 # our swords: blade +y, width +x, thickness +z  ->  SD odachi frame: blade -z, width +y, thickness -x
-SWORD_FRAME = np.array([[0, 0, -1], [1, 0, 0], [0, -1, 0]], dtype=float)
+SWORD_FRAME = np.array([[0, 0, -1], [1, 0, 0], [0, -1, 0]], dtype=float) @ EDGE_FLIP
 SWORD_GUARD = np.array([0, -0.5, 0])            # centre of our tsuba
 SD_ODACHI_GUARD = np.array([0, 1.5, -1])        # centre of Samurai Dynasty's odachi tsuba
 NAGINATA_GUARD = np.array([0, 30.5, 0])
@@ -117,7 +125,7 @@ def weapon_display(kind, root):
     if kind == "naginata":
         t = SD_TONBUKIRI_GUARD - NAGINATA_GUARD
         for ctx, base in SD_TONBUKIRI.items():
-            out[ctx] = compose(base, np.eye(3), t, left=ctx.endswith("lefthand"))
+            out[ctx] = compose(base, EDGE_FLIP, t, left=ctx.endswith("lefthand"))
     else:
         t = SD_ODACHI_GUARD - SWORD_FRAME @ SWORD_GUARD
         for ctx, base in SD_ODACHI.items():
@@ -125,10 +133,15 @@ def weapon_display(kind, root):
         if kind == "wakizashi":
             for ctx in ("firstperson_righthand", "firstperson_lefthand"):
                 out[ctx]["scale"] = [1.0, 1.0, 1.0]
-    out["gui"] = fit([0, 0, -45], center, length, target=21.5)
-    out["fixed"] = fit([0, 180, -45], center, length, target=21.5)
-    g = fit([0, 0, -45], center, length, target=14.0)
-    out["ground"] = g
+    if kind == "odachi":
+        # no Samurai Dynasty JSON model to borrow for the odachi icon: frame ours exactly like its odachi
+        t = SD_ODACHI_GUARD - SWORD_FRAME @ SWORD_GUARD
+        for ctx, base in SD_ODACHI_STATIC.items():
+            out[ctx] = compose(base, SWORD_FRAME, t)
+    else:
+        out["gui"] = fit([0, 0, -45], center, length, target=21.5)
+        out["fixed"] = fit([0, 180, -45], center, length, target=21.5)
+        out["ground"] = fit([0, 0, -45], center, length, target=14.0)
     return out
 
 
@@ -138,13 +151,15 @@ if __name__ == "__main__":
     rng = np.random.default_rng(1)
 
     def apply(tr, p, left=False):
-        R = euler_to_matrix(tr["rotation"]); T = np.array(tr["translation"], float); s = tr.get("scale", [1, 1, 1])[0]
+        R = euler_to_matrix(tr.get("rotation", [0, 0, 0])); T = np.array(tr.get("translation", [0, 0, 0]), float); s = tr.get("scale", [1, 1, 1])[0]
         if left:
             R, T = F @ R @ F, F @ T
         return T / 16 + R @ (s * (M @ p / 16 + OFF / 16))
 
     for kind, frame, t, base_set in (("katana", SWORD_FRAME, SD_ODACHI_GUARD - SWORD_FRAME @ SWORD_GUARD, SD_ODACHI),
-                                     ("naginata", np.eye(3), SD_TONBUKIRI_GUARD - NAGINATA_GUARD, SD_TONBUKIRI)):
+                                     ("odachi", SWORD_FRAME, SD_ODACHI_GUARD - SWORD_FRAME @ SWORD_GUARD,
+                                      {**SD_ODACHI, **SD_ODACHI_STATIC}),
+                                     ("naginata", EDGE_FLIP, SD_TONBUKIRI_GUARD - NAGINATA_GUARD, SD_TONBUKIRI)):
         d = weapon_display(kind, weapons.WEAPONS[kind]("enderite"))
         for ctx, base in base_set.items():
             left = ctx.endswith("lefthand")

@@ -1,10 +1,13 @@
 """
-Full samurai armor (one AzureLib geo per theme): kabuto + menpo (helmet), do + sode + kote (chestplate),
-kusazuri + haidate (leggings, the skirt hangs from armorWaist), suneate + feet (boots).
+Full samurai armor: kabuto + menpo (helmet), do + sode + kote (chestplate), obi + kusazuri + haidate (leggings,
+the skirt follows the body), suneate + feet (boots).
 
-AzureLib 3.2.4 shows: HEAD -> armorHead, CHEST -> armorBody + arms, LEGS -> legs + armorWaist, FEET -> boots.
-Pivots follow Samurai Dynasty's own models (arms +-4,22,0 / legs +-2,12,0; waist copies the body).
-Right limbs are designed, left limbs are their mirror image.
+Rendered as classic Minecraft armor models (HumanoidModel, generated into ArmorMeshes.java by export_assets.py) so
+that vanilla AND Epic Fight draw them. Slots: HEAD -> armorHead, CHEST -> armorBody + arms,
+LEGS -> armorWaist (drawn on the body part) + legs, FEET -> boots.
+Every visible face sits at least 0.25px outside the player's skin overlay (hat +0.5, jacket/sleeves/pants +0.25)
+so the skin never shows through. Right limbs are designed, left limbs are their mirror image.
+Design pivots: arms (+-5, 22, 0) like vanilla, legs (+-2, 12, 0).
 """
 from geokit import Bone, Cube, sym, mirror_x
 import helmets
@@ -22,7 +25,7 @@ def mirrored(bone, name, pivot=None):
 
 def body(t, theme):
     b = Bone("armorBody", (0, 24, 0))
-    b.box((-4.5, 13, -2.5), (9, 11, 5), t["plate_dark"])                 # do (cuirass core)
+    b.box((-4.5, 12.5, -2.5), (9, 12, 5), t["plate_dark"])               # do (cuirass core)
     b.box((-4.5, 21, -3), (9, 3, 1), t["plate"])                          # munaita (chest plate)
     b.box((-3.5, 23.5, -3.25), (7, 1, 1), t["trim"])                      # neck rim
     for k in range(4):                                                    # horizontal lames, flaring out
@@ -47,19 +50,19 @@ def body(t, theme):
 
 
 def right_arm(t, theme):
-    a = Bone("armorRightArm", (-4, 22, 0))
-    a.box((-8.5, 22.5, -2.5), (5, 2, 5), t["plate"])                     # shoulder cap
-    a.box((-9.5, 23.25, -3), (2, 1, 6), t["trim"])                        # sode top bar
+    a = Bone("armorRightArm", (-5, 22, 0))
+    a.box((-9, 22.5, -3), (6, 2, 6), t["plate"])                          # shoulder cap
+    a.box((-9.75, 23.25, -3.5), (2, 1, 7), t["trim"])                     # sode top bar
     for k in range(4):                                                    # sode: laced lames
-        a.box((-9.5 - 0.25 * k, 21.5 - 1.75 * k, -3), (2, 2, 6), t["lame"], seed=k)
-    a.box((-8.5, 17, -2.25), (4.5, 6, 4.5), t["dark"])                     # sleeve
-    a.box((-8.5, 12.5, -2.25), (4.5, 5, 4.5), t["plate_dark"])             # kote (forearm guard)
-    a.box((-8.5, 12, -2.5), (5, 1, 5), t["trim"])                         # cuff
-    a.box((-8.5, 16.5, -2.5), (5, 1, 5), t["trim"])
+        a.box((-9.75 - 0.25 * k, 21.5 - 1.75 * k, -3.5), (2, 2, 7), t["lame"], seed=k)
+    a.box((-8.75, 17, -2.5), (5, 6, 5), t["dark"])                        # sleeve
+    a.box((-8.75, 12.5, -2.5), (5, 5, 5), t["plate_dark"])                # kote (forearm guard)
+    a.box((-9, 12, -3), (6, 1, 6), t["trim"])                             # cuffs
+    a.box((-9, 16.5, -3), (6, 1, 6), t["trim"])
     if theme == "enderite":
-        a.box((-10.5, 19.25, -0.5), (1, 1, 1), t["crystal"])              # crystal stud on the sode
+        a.box((-11, 19.25, -0.5), (1, 1, 1), t["crystal"])                # crystal stud on the sode
     else:
-        a.box((-10.5, 19.0, -0.5), (1, 1, 1), t["moon"])
+        a.box((-11, 19.0, -0.5), (1, 1, 1), t["moon"])
         a.box((-7.0, 24.25, -0.75), (1, 2, 1), t["crystal"], seed=3)      # shards on the shoulder
         a.box((-5.75, 24.25, 0.5), (1, 1, 1), t["crystal"], seed=4)
     return a
@@ -67,42 +70,42 @@ def right_arm(t, theme):
 
 def waist(t, theme):
     w = Bone("armorWaist", (0, 24, 0))
-    w.box((-4.5, 12, -2.5), (9, 1, 5), t["dark"])                         # obi belt
-    w.box((-1, 11.5, -3), (2, 2, 1), t["trim"])                           # knot
+    w.box((-5, 12, -3), (10, 1, 6), t["dark"])                            # obi belt
+    w.box((-1, 11.5, -3.5), (2, 2, 1), t["trim"])                         # knot
     for j in range(3):                                                    # kusazuri: front, back, sides
         y = 10.5 - 1.75 * j
-        sym(w, (0.25, y, -3 - 0.25 * j), (4, 2, 1), t["lame"], seed=j)
-        sym(w, (0.25, y, 2 + 0.25 * j), (4, 2, 1), t["lame"], seed=j + 5)
-        sym(w, (4.5 + 0.25 * j, y, -2), (1, 2, 4), t["lame"], seed=j + 9)
+        sym(w, (0.25, y, -3 - 0.25 * j), (4.25, 2, 1), t["lame"], seed=j)
+        sym(w, (0.25, y, 2 + 0.25 * j), (4.25, 2, 1), t["lame"], seed=j + 5)
+        sym(w, (4.75 + 0.25 * j, y, -2.25), (1, 2, 4.5), t["lame"], seed=j + 9)
     if theme == "behemoth":
-        w.box((-0.5, 11.75, -3.5), (1, 1, 1), t["moon"])
+        w.box((-0.5, 11.75, -4), (1, 1, 1), t["moon"])
     else:
-        w.box((-0.5, 11.75, -3.5), (1, 1, 1), t["crystal"])
+        w.box((-0.5, 11.75, -4), (1, 1, 1), t["crystal"])
     return Bone("bipedWaist", (0, 24, 0), children=[w])
 
 
 def right_leg(t, theme):
     l = Bone("armorRightLeg", (-2, 12, 0))
-    l.box((-4.25, 5, -2.25), (4.25, 7, 4.5), t["dark"])                    # hakama
-    l.box((-4.25, 7.25, -2.75), (4.25, 2, 1), t["lame"], seed=1)           # haidate (thigh apron)
-    l.box((-4.25, 5.5, -3.0), (4.25, 2, 1), t["lame"], seed=2)
+    l.box((-4.5, 6, -2.5), (4.5, 6, 5), t["dark"])                        # hakama
+    l.box((-4.5, 8, -3), (4.5, 2, 1), t["lame"], seed=1)                  # haidate (thigh apron)
+    l.box((-4.5, 6.25, -3.25), (4.5, 2, 1), t["lame"], seed=2)
     return l
 
 
 def right_boot(t, theme):
     f = Bone("armorRightBoot", (-2, 12, 0))
-    f.box((-4.25, 1, -2.25), (4.25, 5, 4.5), t["dark"])                    # kyahan (calf wrap)
-    f.box((-4.25, 1.5, -2.75), (4.25, 4, 1), t["plate_dark"])              # suneate base
-    for x in (-3.9, -2.5, -1.1):
-        f.box((x, 1.5, -3.0), (1, 4, 1), t["plate"], inflate=-0.1)          # splints
-    f.box((-4.5, 1.5, -1.5), (1, 4, 3), t["plate"])                        # outer splint
-    f.box((-4.25, 5.5, -3.25), (4.25, 2, 1), t["trim"])                    # tateage (knee guard)
-    f.box((-4.25, -0.25, -2.75), (4.25, 2, 5), t["plate_dark"])            # kogake (foot)
-    f.box((-4.25, 0.75, -3.0), (4.25, 1, 1), t["trim"])                    # strap
+    f.box((-4.5, 1, -2.5), (4.5, 5, 5), t["dark"])                        # kyahan (calf wrap)
+    f.box((-4.5, 1.5, -3), (4.5, 4, 1), t["plate_dark"])                  # suneate base
+    for x in (-4.2, -2.75, -1.3):
+        f.box((x, 1.5, -3.25), (1, 4, 1), t["plate"], inflate=-0.1)        # splints
+    f.box((-4.75, 1.5, -1.5), (1, 4, 3), t["plate"])                      # outer splint
+    f.box((-4.5, 5.5, -3.5), (4.5, 2, 1), t["trim"])                      # tateage (knee guard)
+    f.box((-4.5, -0.25, -3), (4.5, 2, 5.5), t["plate_dark"])              # kogake (foot)
+    f.box((-4.5, 0.75, -3.25), (4.5, 1, 1), t["trim"])                    # strap
     if theme == "enderite":
-        f.box((-2.5, 6.0, -3.6), (1, 1, 1), t["crystal"])
+        f.box((-2.75, 6.0, -3.85), (1, 1, 1), t["crystal"])
     else:
-        f.box((-2.5, 6.0, -3.6), (1, 2, 1), t["crystal"], seed=2)
+        f.box((-2.75, 6.0, -3.85), (1, 2, 1), t["crystal"], seed=2)
     return f
 
 
@@ -116,8 +119,8 @@ def build(theme):
     return [
         head,
         body(t, theme),
-        Bone("bipedRightArm", (-4, 22, 0), children=[ra]),
-        Bone("bipedLeftArm", (4, 22, 0), children=[la]),
+        Bone("bipedRightArm", (-5, 22, 0), children=[ra]),
+        Bone("bipedLeftArm", (5, 22, 0), children=[la]),
         waist(t, theme),
         Bone("bipedRightLeg", (-2, 12, 0), children=[rl, rb]),
         Bone("bipedLeftLeg", (2, 12, 0), children=[ll, lb]),

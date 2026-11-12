@@ -1,0 +1,7 @@
+{
+  "parent": "samurai_dynasty:item/wakizashi_netherite",
+  "textures": {
+    "1": "samurai_dynasty:item/katana_netherite_ld_behemoth",
+    "particle": "samurai_dynasty:item/katana_netherite_ld_behemoth"
+  }
+}

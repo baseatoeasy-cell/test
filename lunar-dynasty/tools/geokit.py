@@ -71,7 +71,12 @@ def sym(bone, origin, size, mat, inflate=0.0, seed=0):
 # ============================================================================== UV packing + painting
 
 def uv_size(c):
-    return tuple(int(math.floor(v)) for v in c.size)
+    """Whole-pixel UV extents. AzureLib floors fractional sizes; vanilla ModelPart cubes use the exact size,
+    so models rendered by vanilla (the armor) are packed with ceil (set per cube by pack())."""
+    rounding = getattr(c, "uv_round", "floor")
+    if rounding == "ceil":
+        return tuple(int(math.ceil(v - 1e-6)) for v in c.size)
+    return tuple(int(math.floor(v + 1e-6)) for v in c.size)
 
 
 def region(c):
@@ -86,8 +91,10 @@ def all_cubes(roots):
                 yield b, c
 
 
-def pack(roots, width):
+def pack(roots, width, uv_round="floor"):
     cubes = [c for _, c in all_cubes(roots)]
+    for c in cubes:
+        c.uv_round = uv_round
     order = sorted(cubes, key=lambda c: (-region(c)[1], -region(c)[0]))
     x = y = shelf = 0
     for c in order:
@@ -118,8 +125,8 @@ def face_rect(c, face):
     }[face]
 
 
-def paint(roots, materials, width, height=None):
-    h_needed = pack(roots, width)
+def paint(roots, materials, width, height=None, uv_round="floor"):
+    h_needed = pack(roots, width, uv_round)
     height = max(height or 0, h_needed)
     color = np.zeros((height, width, 4))
     glow = np.zeros((height, width, 4))

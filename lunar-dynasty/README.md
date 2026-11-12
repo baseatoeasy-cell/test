@@ -16,10 +16,20 @@ Required: Samurai Dynasty (+ AzureLib 3.2), Enderite CJ Edition, Behemoth Moon. 
 
 Lunar template: 7 Behemoth shards + 1 Behemoth ingot + 1 Netherite upgrade template (duplicate: template + 7 shards + obsidian -> 2).
 
+## How things are drawn
+
+- **Armor**: classic Minecraft armor models (`HumanoidModel`, data generated into `client/ArmorMeshes.java`), so both
+  vanilla and Epic Fight draw them (Epic Fight cannot read AzureLib 3 armor). The glowing parts are an extra layer
+  (`client/SamuraiGlowLayer.java`, vanilla rendering).
+- **Weapons in the hand**: AzureLib 3 models (`geo/item`), with glow masks.
+- **Inventory icons**: Samurai Dynasty's own icons and item models, recoloured on the player's computer by Minecraft's
+  `paletted_permutations` atlas source (`assets/minecraft/atlases/blocks.json` + `textures/palettes`). Samurai
+  Dynasty's textures are "All Rights Reserved": none of them is copied into this mod, only colour palettes.
+
 ## Layout
 
 - `src/main/java/dev/lunardynasty`: items, set bonuses, AzureLib renderers, Behemoth Moon bridge (reflection).
-- `tools/`: Python that generates every model, texture, glow mask, icon, item model, data file and translation
-  (`export_assets.py`, `export_data.py`), previews (`preview_*.py`) and checks (`validate.py`).
+- `tools/`: Python that generates every model, texture, glow mask, palette, item model, data file and translation
+  (`export_assets.py`, `export_data.py`, `palettes.py`), previews (`preview_*.py`) and checks (`validate.py`).
 - Build: `.github/workflows/build-dynasty.yml` (branch `dynasty`) downloads AzureLib for compiling and publishes the
   jar on the `builds-dynasty` branch.
