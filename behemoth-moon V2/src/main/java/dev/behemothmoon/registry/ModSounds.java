@@ -25,6 +25,15 @@ public final class ModSounds {
     /** A falling star hitting its target (thump + crackling debris). */
     public static final RegistryObject<SoundEvent> STAR_IMPACT = register("star_impact");
 
+    /** The hum of the Watcher of the Dawn (looping choir), heard when you look at it. */
+    public static final RegistryObject<SoundEvent> PRESENCE_DAWN = register("presence_dawn");
+    /** The hum of the Watcher of the Dusk (looping drone, breath and heartbeat), heard when you look at it. */
+    public static final RegistryObject<SoundEvent> PRESENCE_DUSK = register("presence_dusk");
+    /** Meeting the Dawn's eyes. */
+    public static final RegistryObject<SoundEvent> PRESENCE_DAWN_GAZE = register("presence_dawn_gaze");
+    /** Meeting the Dusk's eyes. */
+    public static final RegistryObject<SoundEvent> PRESENCE_DUSK_GAZE = register("presence_dusk_gaze");
+
     private static RegistryObject<SoundEvent> register(String name) {
         return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(BehemothMoon.id(name)));
     }

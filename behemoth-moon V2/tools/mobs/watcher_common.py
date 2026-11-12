@@ -186,10 +186,202 @@ def eclipse(face, w, h, cube, rng):
     return rgba, g
 
 
+# ---- dusk, refined (v2.4): blackened plate, dull bronze trim, deep scarlet cloth, steel, blood
+PLATE_DARK, PLATE, PLATE_LIGHT = rgb("0a080b"), rgb("19141a"), rgb("3b3139")
+GUNMETAL = rgb("5a4f58")
+BRONZE_DARK, BRONZE, BRONZE_LIGHT = rgb("3a2711"), rgb("6e4c22"), rgb("a07a3c")
+SCARLET_DARK, SCARLET, SCARLET_LIGHT = rgb("240408"), rgb("520a14"), rgb("861622")
+STEEL_DARK, STEEL, STEEL_EDGE = rgb("1f2127"), rgb("464a54"), rgb("b9bfc9")
+BLOOD_DARK, BLOOD, BLOOD_WET = rgb("3a0206"), rgb("760a13"), rgb("c22a34")
+EMBER = rgb("ff5a3c")
+
+
+def plate(face, w, h, cube, rng, trim=True, etched=False):
+    """Blackened plate armour: smooth, lit edges, a thin dull-bronze trim, no glowing cracks."""
+    n = 0.7 * smooth_noise(rng, h, w, 3.5) + 0.3 * smooth_noise(rng, h, w, 1.2)
+    t = np.clip(0.2 + 0.45 * n, 0, 1)
+    col = PLATE_DARK * (1 - t[..., None]) + PLATE_LIGHT * t[..., None]
+    col *= face_light(face, h, w)[..., None]
+    if face != "bottom" and h >= 3 and w >= 3:
+        col[0, :] = col[0, :] * 0.4 + GUNMETAL * 0.6
+        col[-1, :] *= 0.55
+        col[:, 0] *= 1.12
+        col[:, -1] *= 0.7
+    if trim and face in ("front", "back", "left", "right") and h >= 7:
+        col[1, 1:-1] = BRONZE
+        col[2, 1:-1] = BRONZE_DARK
+        col[h - 2, 1:-1] = BRONZE_DARK
+    if etched and face == "front" and w >= 10 and h >= 10:
+        # a faint engraved chevron (darker grooves with a bronze glint), never glowing
+        cx = w // 2
+        for i in range(min(cx - 1, h // 2)):
+            y = 4 + i
+            if y < h - 3:
+                for x in (cx - 1 - i, cx + i):
+                    if 1 <= x < w - 1:
+                        col[y, x] = PLATE_DARK * 0.6
+                        if i % 3 == 0:
+                            col[y, x] = BRONZE_DARK
+    return finish(col)
+
+
+def plate_plain(face, w, h, cube, rng):
+    return plate(face, w, h, cube, rng, trim=False)
+
+
+def plate_etched(face, w, h, cube, rng):
+    return plate(face, w, h, cube, rng, etched=True)
+
+
+def bronze(face, w, h, cube, rng):
+    n = smooth_noise(rng, h, w, 1.5)
+    col = BRONZE_DARK * (1 - n[..., None]) + BRONZE_LIGHT * n[..., None] * 0.8
+    col *= face_light(face, h, w)[..., None]
+    return finish(col)
+
+
+def scarlet_cloth(face, w, h, cube, rng, tatter=True):
+    x = np.arange(w)[None, :]
+    folds = 0.5 + 0.5 * np.sin(x * 0.8 + rng.random() * 6.0)
+    t = np.clip(folds * 0.55 + smooth_noise(rng, h, w, 2.5) * 0.45, 0, 1)
+    col = SCARLET_DARK * (1 - t[..., None]) + SCARLET_LIGHT * t[..., None]
+    col *= face_light(face, h, w)[..., None]
+    rgba, g = finish(col)
+    if tatter and face in ("front", "back", "left", "right") and h > 6:
+        for xx in range(w):
+            cut = int(rng.integers(0, 5))
+            if cut:
+                rgba[h - cut:, xx, 3] = 0
+    return rgba, g
+
+
+def char_cloth(face, w, h, cube, rng):
+    """Charcoal-black cloth with a thin scarlet border (the tabard), ragged at the hem."""
+    x = np.arange(w)[None, :]
+    folds = 0.5 + 0.5 * np.sin(x * 0.9 + rng.random() * 6.0)
+    t = np.clip(folds * 0.5 + smooth_noise(rng, h, w, 2.5) * 0.5, 0, 1)
+    col = rgb("0d0a0c") * (1 - t[..., None]) + rgb("2c2428") * t[..., None]
+    col *= face_light(face, h, w)[..., None]
+    if face in ("front", "back") and w >= 6:
+        col[:, 0] = SCARLET
+        col[:, -1] = SCARLET
+        col[:, 1] = col[:, 1] * 0.5 + SCARLET_DARK * 0.5
+        col[:, -2] = col[:, -2] * 0.5 + SCARLET_DARK * 0.5
+    rgba, g = finish(col)
+    if face in ("front", "back", "left", "right") and h > 6:
+        for xx in range(w):
+            cut = int(rng.integers(0, 5))
+            if cut:
+                rgba[h - cut:, xx, 3] = 0
+    return rgba, g
+
+
+def steel(face, w, h, cube, rng):
+    """Blade steel: dark, a bright honed edge on the long sides, a darker fuller down the middle."""
+    n = smooth_noise(rng, h, w, 2.0)
+    col = STEEL_DARK * (1 - n[..., None]) + STEEL * n[..., None]
+    if face in ("front", "back") and w >= 3:
+        col[:, 0] = STEEL_EDGE * 0.85
+        col[:, -1] = STEEL_EDGE * 0.7
+        col[:, w // 2] *= 0.6
+    if face in ("left", "right"):
+        col[:] = col * 0.6 + STEEL_EDGE * 0.4
+    col *= face_light(face, h, w)[..., None]
+    return finish(col)
+
+
+def ruby(face, w, h, cube, rng):
+    t = np.clip(smooth_noise(rng, h, w, 1.0), 0, 1)
+    col = rgb("2e0207") * (1 - t[..., None]) + rgb("b3121f") * t[..., None]
+    if h >= 2 and w >= 2:
+        col[0, 0] = rgb("ff8a80")
+    col *= face_light(face, h, w)[..., None]
+    return finish(col, np.full((h, w), 0.55), col * 1.2)
+
+
+def black_spike(face, w, h, cube, rng):
+    """A black iron spike whose very tip smoulders."""
+    rgba, g = plate(face, w, h, cube, rng, trim=False)
+    if face in ("front", "back", "left", "right") and h >= 3:
+        rgba[0, :, :3] = rgb("8a1a12")
+        rgba[1, :, :3] = rgba[1, :, :3] * 0.6 + rgb("3a0806") * 0.4
+        g[0, :] = [*rgb("a01e14"), 0.6]
+    if face == "top":
+        rgba[..., :3] = rgb("b02a18")
+        g[..., :] = [*EMBER, 0.7]
+    return rgba, g
+
+
+def horn(face, w, h, cube, rng):
+    n = smooth_noise(rng, h, w, 2.0)
+    col = PLATE_DARK * (1 - n[..., None]) + rgb("2b2226") * n[..., None]
+    for y in range(0, h, 2):
+        col[y, :] *= 1.25
+    col *= face_light(face, h, w)[..., None]
+    return finish(col)
+
+
+def horn_tip(face, w, h, cube, rng):
+    rgba, g = horn(face, w, h, cube, rng)
+    v = (np.arange(h) / max(1, h - 1))[:, None, None]
+    rgba[..., :3] = rgba[..., :3] * v + rgb("4a0a10") * (1 - v)
+    return rgba, g
+
+
+def eclipse_ring(face, w, h, cube, rng):
+    """A black sun ringed by a thin crimson line and a faint haze. No flames."""
+    rgba = np.zeros((h, w, 4))
+    g = np.zeros((h, w, 4))
+    if face in ("front", "back") and w > 6:
+        yy, xx = np.mgrid[0:h, 0:w]
+        cx, cy = (w - 1) / 2, (h - 1) / 2
+        d = np.hypot(xx - cx, yy - cy)
+        r = min(w, h) / 2 - 0.5
+        disc = d < r - 2.6
+        ring = (d >= r - 2.6) & (d < r - 1.5)
+        haze = (d >= r - 1.5) & (d <= r)
+        rgba[disc, :3] = rgb("040203")
+        rgba[disc, 3] = 0.96
+        rgba[ring, :3] = CRIMSON
+        rgba[ring, 3] = 1.0
+        rgba[haze, :3] = rgb("3a0610")
+        rgba[haze, 3] = 0.45
+        g[ring, :3] = CRIMSON * 0.9
+        g[ring, 3] = 0.7
+        g[haze, :3] = rgb("6e0a14")
+        g[haze, 3] = 0.35
+    return rgba, g
+
+
+def teal_wisp(face, w, h, cube, rng):
+    """The sage's robe dissolving into haze: ragged hem, a few drifting glyph sparks."""
+    rgba, g = teal_robe(face, w, h, cube, rng)
+    if face in ("front", "back", "left", "right") and h > 4:
+        for xx in range(w):
+            cut = int(rng.integers(0, max(2, h // 2)))
+            if cut:
+                rgba[h - cut:, xx, 3] = 0
+                g[h - cut:, xx] = 0
+    return rgba, g
+
+
+def teal_plain(face, w, h, cube, rng):
+    x = np.arange(w)[None, :]
+    folds = 0.5 + 0.5 * np.sin(x * 0.9 + rng.random() * 6.0)
+    t = np.clip(folds * 0.5 + smooth_noise(rng, h, w, 3.0) * 0.5, 0, 1)
+    col = TEAL_DARK * (1 - t[..., None]) + TEAL_LIGHT * t[..., None]
+    col *= face_light(face, h, w)[..., None]
+    return finish(col)
+
+
 MATERIALS.update({
     "w_gold": gold, "w_jade": jade_skin, "w_teal": teal_robe, "w_dawn_crystal": dawn_crystal, "w_dawn_halo": dawn_halo,
     "w_iron": dark_iron, "w_iron_plain": dark_iron_plain, "w_ash": ash_cloth, "w_red_crystal": red_crystal,
     "w_eclipse": eclipse,
+    "w_plate": plate, "w_plate_plain": plate_plain, "w_plate_etched": plate_etched, "w_bronze": bronze,
+    "w_scarlet": scarlet_cloth, "w_steel": steel, "w_ruby": ruby, "w_black_spike": black_spike,
+    "w_horn": horn, "w_horn_tip": horn_tip, "w_eclipse_ring": eclipse_ring, "w_teal_wisp": teal_wisp,
+    "w_teal_plain": teal_plain, "w_char": char_cloth,
 })
 
 ENTITY_IMPORT = "net.minecraft.world.entity.Entity"
@@ -197,8 +389,17 @@ ENTITY_CLASS = "Entity"
 SETUP_ANIM = """
         this.pose(ageInTicks);
 """
-EXTRA = """
+
+
+def extra(eyes):
+    """Java helpers shared by both sky watchers. eyes: [(x, y, z, size)] in the head's space, model pixels."""
+    rows = ",\n            ".join("{%sF, %sF, %sF, %sF}" % tuple(("%g" % v) for v in e) for e in eyes)
+    return """
     private final net.minecraft.world.entity.AnimationState idle = new net.minecraft.world.entity.AnimationState();
+
+    /** Eye centres in the head's space (model pixels: x, y, z) and the size of their glow. */
+    public static final float[][] EYES = {
+            %s};
 
     /** Poses the watcher at this moment (it is not an entity: it lives in the sky). */
     public void pose(float ageInTicks) {
@@ -206,4 +407,20 @@ EXTRA = """
         this.idle.startIfStopped(0);
         this.animate(this.idle, IDLE, ageInTicks);
     }
-"""
+
+    /** Turns the head on top of the animation (degrees): yaw like an entity's head yaw, pitch > 0 looks down. */
+    public void look(float yawDegrees, float pitchDegrees) {
+        this.head.yRot += yawDegrees * DEG;
+        this.head.xRot += pitchDegrees * DEG;
+    }
+
+    /** Moves the pose stack into the head's space (call after pose() and look()). */
+    public void toHead(com.mojang.blaze3d.vertex.PoseStack poseStack) {
+        ModelPart bodyRoot = this.root.getChild("body_root");
+        ModelPart body = bodyRoot.getChild("body");
+        this.root.translateAndRotate(poseStack);
+        bodyRoot.translateAndRotate(poseStack);
+        body.translateAndRotate(poseStack);
+        this.head.translateAndRotate(poseStack);
+    }
+""" % rows

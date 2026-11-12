@@ -59,6 +59,53 @@ public final class ClientSetup {
                 dev.behemothmoon.client.model.SkyWatcherDuskModel::createBodyLayer);
         event.registerLayerDefinition(dev.behemothmoon.client.model.BehemothBurrowerFragmentModel.LAYER,
                 dev.behemothmoon.client.model.BehemothBurrowerFragmentModel::createBodyLayer);
+        event.registerLayerDefinition(dev.behemothmoon.client.model.BehemothArmorModel.OUTER,
+                dev.behemothmoon.client.model.BehemothArmorModel::createOuterLayer);
+        event.registerLayerDefinition(dev.behemothmoon.client.model.BehemothArmorModel.INNER,
+                dev.behemothmoon.client.model.BehemothArmorModel::createInnerLayer);
+    }
+
+    /** The glow of the 3D Behemoth armour, on every humanoid that can wear armour (players, armour stands, mobs). */
+    @SubscribeEvent
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    public static void onAddLayers(EntityRenderersEvent.AddLayers event) {
+        for (String skin : event.getSkins()) {
+            net.minecraft.client.renderer.entity.LivingEntityRenderer renderer = event.getSkin(skin);
+            if (renderer != null) {
+                renderer.addLayer(new BehemothArmorGlowLayer(renderer));
+            }
+        }
+        for (net.minecraft.world.entity.EntityType<?> type : net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getValues()) {
+            try {
+                net.minecraft.client.renderer.entity.EntityRenderer<?> renderer = event.getRenderer((net.minecraft.world.entity.EntityType) type);
+                if (renderer instanceof net.minecraft.client.renderer.entity.LivingEntityRenderer living
+                        && living.getModel() instanceof net.minecraft.client.model.HumanoidModel
+                        && hasArmorLayer(living)) {
+                    living.addLayer(new BehemothArmorGlowLayer(living));
+                }
+            } catch (RuntimeException ignored) {
+                // a renderer that does not like being asked: leave it alone
+            }
+        }
+    }
+
+    /** Only renderers that draw armour at all (they have the vanilla armour layer). */
+    private static boolean hasArmorLayer(net.minecraft.client.renderer.entity.LivingEntityRenderer<?, ?> renderer) {
+        try {
+            java.lang.reflect.Field field = net.minecraftforge.fml.util.ObfuscationReflectionHelper.findField(
+                    net.minecraft.client.renderer.entity.LivingEntityRenderer.class, "f_115291_");
+            Object layers = field.get(renderer);
+            if (layers instanceof java.util.List<?> list) {
+                for (Object layer : list) {
+                    if (layer instanceof net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer<?, ?, ?>) {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        } catch (RuntimeException | IllegalAccessException e) {
+            return true;
+        }
     }
 
     @SubscribeEvent

@@ -55,5 +55,37 @@
         "name": "behemothmoon:star_impact"
       }
     ]
+  },
+  "presence_dawn": {
+    "subtitle": "subtitles.behemothmoon.presence_dawn",
+    "sounds": [
+      {
+        "name": "behemothmoon:presence_dawn"
+      }
+    ]
+  },
+  "presence_dusk": {
+    "subtitle": "subtitles.behemothmoon.presence_dusk",
+    "sounds": [
+      {
+        "name": "behemothmoon:presence_dusk"
+      }
+    ]
+  },
+  "presence_dawn_gaze": {
+    "subtitle": "subtitles.behemothmoon.presence_dawn_gaze",
+    "sounds": [
+      {
+        "name": "behemothmoon:presence_dawn_gaze"
+      }
+    ]
+  },
+  "presence_dusk_gaze": {
+    "subtitle": "subtitles.behemothmoon.presence_dusk_gaze",
+    "sounds": [
+      {
+        "name": "behemothmoon:presence_dusk_gaze"
+      }
+    ]
   }
 }

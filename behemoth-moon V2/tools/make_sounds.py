@@ -312,6 +312,167 @@ def star_impact():
     return normalize(out, -2.0)
 
 
+# --------------------------------------------------------------------------- the Presences (v2.4)
+PRESENCE_LOOP = 16.0
+
+
+def circular_reverb(x, seconds=4.0, damp=5000.0, wet=0.45):
+    """Reverb whose tail wraps around: the result still loops seamlessly."""
+    t = t_axis(seconds)
+    ir = rng.standard_normal(len(t)) * np.exp(-t * 6.9 / seconds)
+    ir = lowpass(ir, damp, order=2)
+    ir /= np.sqrt(np.sum(ir ** 2))
+    tail = signal.fftconvolve(x, ir)
+    n = len(x)
+    wrapped = tail[:n].copy()
+    rest = tail[n:]
+    while len(rest):
+        m = min(n, len(rest))
+        wrapped[:m] += rest[:m]
+        rest = rest[m:]
+    return x * (1 - wet) + wrapped * wet
+
+
+def snap(freq, loop=PRESENCE_LOOP):
+    """A whole number of cycles per loop: sines loop perfectly."""
+    return max(1, round(freq * loop)) / loop
+
+
+def formant(f, peaks=((730, 90, 1.0), (1090, 110, 0.55), (2440, 170, 0.35))):
+    """Spectral envelope of a sung 'aah'."""
+    return 0.12 + sum(a * np.exp(-((f - c) / w) ** 2) for c, w, a in peaks)
+
+
+def choir_voice(freq, t, loop=None, vib_rate=4.6, vib_depth=0.0025, phase0=0.0, max_f=3600.0):
+    rate = snap(vib_rate, loop) if loop else vib_rate
+    phase = 2 * np.pi * freq * t + (vib_depth * freq / rate) * np.sin(2 * np.pi * rate * t + phase0)
+    out = np.zeros_like(t)
+    k = 1
+    while freq * k < max_f:
+        out += formant(freq * k) / k ** 0.95 * np.sin(k * phase)
+        k += 1
+    return out
+
+
+def presence_dawn():
+    """The Watcher of the Dawn: a vast, serene choir chord with high shimmer, looping."""
+    loop = PRESENCE_LOOP
+    t = t_axis(loop)
+    chord = [146.83, 220.0, 293.66, 369.99, 440.0, 659.25]
+    pad = np.zeros_like(t)
+    for i, f in enumerate(chord):
+        for v, detune in enumerate((-0.003, 0.0, 0.0031)):
+            fq = snap(f * (1 + detune))
+            swell = 0.6 + 0.4 * np.sin(2 * np.pi * t / (loop / (1 + (i + v) % 3)) + i * 1.7 + v)
+            pad += swell * choir_voice(fq, t, loop, vib_rate=4.2 + 0.4 * v, phase0=i + v) / (1 + 0.25 * i)
+    sub = np.sin(2 * np.pi * snap(73.42) * t) * (0.8 + 0.2 * np.sin(2 * np.pi * t / loop))
+    shimmer = np.zeros_like(t)
+    for j, f in enumerate((1760.0, 2217.5, 2637.0, 3520.0, 2960.0)):
+        env = np.clip(np.sin(2 * np.pi * t / (loop / (2 + j % 3)) + j * 2.1), 0, 1) ** 3
+        shimmer += env * np.sin(2 * np.pi * snap(f) * t)
+    noise = rng.standard_normal(len(t))
+    air = bandpass(np.concatenate([noise, noise]), 2500, 6000)[len(t):]
+    air *= 0.012 / np.std(air)
+    mix = pad / np.max(np.abs(pad)) * 0.8 + 0.22 * sub + 0.035 * shimmer + air
+    mix = circular_reverb(mix, seconds=4.5, damp=5000, wet=0.5)
+    mix = lowpass(np.concatenate([mix, mix]), 4500)[len(mix):]   # filter without a seam
+    return normalize(mix, -9.0)
+
+
+def presence_dusk():
+    """The Watcher of the Dusk: a deep dissonant drone, the slow breath of a giant, a distant heartbeat, looping."""
+    loop = PRESENCE_LOOP
+    t = t_axis(loop)
+    drone = (np.sin(2 * np.pi * snap(55.0) * t) + 0.75 * np.sin(2 * np.pi * snap(58.27) * t)
+             + 0.5 * np.sin(2 * np.pi * snap(82.41) * t) + 0.3 * np.sin(2 * np.pi * snap(110.0) * t))
+    # a growl: rich low tone whose brightness slowly opens and closes
+    cut = 160 + 140 * (0.5 - 0.5 * np.cos(2 * np.pi * t / (loop / 2)))
+    growl = np.zeros_like(t)
+    f0 = snap(41.2)
+    for k in range(1, 18):
+        growl += (1.0 / k) / (1 + np.exp((f0 * k - cut) / 25.0)) * np.sin(2 * np.pi * f0 * k * t + k)
+    # breathing: inhale 2.5 s, hold, exhale 3.5 s (two breaths per loop)
+    breath_env = np.zeros_like(t)
+    for start in (0.0, loop / 2):
+        for a, b, rise in ((0.0, 2.5, True), (3.0, 6.5, False)):
+            m = (t >= start + a) & (t < start + b)
+            x = (t[m] - start - a) / (b - a)
+            breath_env[m] = np.sin(np.pi * x) ** 2 * (0.7 if rise else 1.0)
+    noise = rng.standard_normal(len(t))
+    breath = bandpass(np.concatenate([noise, noise]), 120, 650)[len(t):] * breath_env
+    # whispered dissonance high above
+    whisper = (np.sin(2 * np.pi * snap(622.25) * t) + np.sin(2 * np.pi * snap(659.25) * t))
+    whisper *= (0.5 - 0.5 * np.cos(2 * np.pi * t / loop)) ** 3 * (1 + 0.3 * np.sin(2 * np.pi * snap(5.5) * t))
+    # heartbeat every 4 s
+    beat = np.zeros_like(t)
+    for st in np.arange(0, loop, 4.0):
+        for off, amp in ((0.0, 1.0), (0.32, 0.65)):
+            i = int((st + off) * SR)
+            n = min(int(0.3 * SR), len(t) - i)
+            bt = np.arange(n) / SR
+            beat[i:i + n] += amp * np.sin(2 * np.pi * 44 * bt) * np.exp(-bt / 0.07)
+    mix = (0.5 * drone / 2.5 + 0.35 * growl / np.max(np.abs(growl)) + 0.45 * breath / np.max(np.abs(breath))
+           + 0.04 * whisper + 0.4 * beat)
+    mix = circular_reverb(mix, seconds=3.5, damp=2500, wet=0.4)
+    mix = lowpass(np.concatenate([mix, mix]), 3000)[len(mix):]
+    return normalize(mix, -9.0)
+
+
+def presence_dawn_gaze():
+    """Meeting the Dawn's eyes: a shimmering swell blooming into a bright choir and bell chord."""
+    total = 7.0
+    t = t_axis(total)
+    out = np.zeros_like(t)
+    swell_t = 1.2
+    sw = bandpass(rng.standard_normal(len(t)), 1200, 5000) * np.clip(t / swell_t, 0, 1) ** 3 * (t < swell_t + 0.05)
+    out += 0.18 * sw / np.max(np.abs(sw))
+    env = np.clip((t - swell_t * 0.6) / 0.8, 0, 1) * np.exp(-np.clip(t - swell_t, 0, None) / 2.6)
+    for f in (293.66, 369.99, 440.0, 587.33):
+        out += 0.18 * env * choir_voice(f, t, None, vib_rate=4.8)
+    i = int(swell_t * SR)
+    for f, a in ((587.33, 0.5), (739.99, 0.4), (880.0, 0.35), (1174.66, 0.3)):
+        b = bell_note(f, total - swell_t, a)
+        out[i:i + len(b)] += b
+    for _ in range(10):
+        st = rng.uniform(swell_t, 4.0)
+        b = bell_note(rng.uniform(1800, 4000), 0.8, rng.uniform(0.04, 0.1))
+        j = int(st * SR)
+        n = min(len(b), len(out) - j)
+        out[j:j + n] += b[:n]
+    out = lowpass(out, 6000)
+    out = reverb(out, seconds=3.5, damp=6000, wet=0.45)[:len(t)]
+    return normalize(fade(out, 0.01, 1.5), -3.0)
+
+
+def presence_dusk_gaze():
+    """Meeting the Dusk's eyes: a rising rush, a deep blow, a dissonant low brass cluster and two heavy heartbeats."""
+    total = 7.0
+    t = t_axis(total)
+    out = np.zeros_like(t)
+    hit = 1.4
+    rush = bandpass(rng.standard_normal(len(t)), 80, 1200) * np.clip(t / hit, 0, 1) ** 4 * (t < hit + 0.03)
+    out += 0.45 * rush / np.max(np.abs(rush))
+    i = int(hit * SR)
+    b = boom(3.0, 1.0)
+    out[i:i + len(b)] += b[:len(out) - i]
+    for f, a in ((110.0, 0.55), (116.54, 0.45), (164.81, 0.35), (55.0, 0.5)):
+        n = brass_note(f, total - hit, a, swell=0.25, harmonics=10)
+        out[i:i + len(n)] += n[:len(out) - i]
+    for st in (hit + 1.2, hit + 2.6):
+        for off, amp in ((0.0, 1.0), (0.3, 0.7)):
+            j = int((st + off) * SR)
+            n = min(int(0.35 * SR), len(out) - j)
+            bt = np.arange(n) / SR
+            out[j:j + n] += 0.9 * amp * np.sin(2 * np.pi * 42 * bt) * np.exp(-bt / 0.08)
+    whisper = bandpass(rng.standard_normal(len(t)), 1800, 4200)
+    whisper *= np.clip((t - hit) / 0.5, 0, 1) * np.exp(-np.clip(t - hit, 0, None) / 1.8)
+    whisper *= 0.5 + 0.5 * np.sin(2 * np.pi * 7.0 * t) ** 2
+    out += 0.08 * whisper / np.max(np.abs(whisper))
+    out = lowpass(out, 5000)
+    out = reverb(out, seconds=3.0, damp=3000, wet=0.4)[:len(t)]
+    return normalize(fade(out, 0.01, 1.5), -3.0)
+
+
 if __name__ == "__main__":
     if subprocess.run(["ffmpeg", "-version"], capture_output=True).returncode != 0:
         sys.exit("ffmpeg is required")
@@ -322,3 +483,7 @@ if __name__ == "__main__":
     save_ogg("rare_unlock", rare_unlock())
     save_ogg("star_launch", star_launch())
     save_ogg("star_impact", star_impact())
+    save_ogg("presence_dawn", presence_dawn())
+    save_ogg("presence_dusk", presence_dusk())
+    save_ogg("presence_dawn_gaze", presence_dawn_gaze())
+    save_ogg("presence_dusk_gaze", presence_dusk_gaze())

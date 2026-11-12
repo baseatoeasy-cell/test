@@ -97,7 +97,7 @@ public final class ModItems {
             () -> new net.minecraftforge.common.ForgeSpawnEggItem(ModEntities.BEHEMOTH_STALKER, 0x6E3592, 0xFF5AB0, new Item.Properties()));
 
     private static RegistryObject<Item> armor(String name, ArmorItem.Type type) {
-        return ITEMS.register(name, () -> new ArmorItem(BehemothMaterials.BehemothArmor.INSTANCE, type,
+        return ITEMS.register(name, () -> new dev.behemothmoon.item.BehemothArmorItem(BehemothMaterials.BehemothArmor.INSTANCE, type,
                 new Item.Properties().rarity(Rarity.RARE).fireResistant()));
     }
 
