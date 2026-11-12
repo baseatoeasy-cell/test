@@ -63,6 +63,10 @@ public final class ClientSetup {
                 dev.behemothmoon.client.model.BehemothArmorModel::createOuterLayer);
         event.registerLayerDefinition(dev.behemothmoon.client.model.BehemothArmorModel.INNER,
                 dev.behemothmoon.client.model.BehemothArmorModel::createInnerLayer);
+        event.registerLayerDefinition(dev.behemothmoon.client.model.BehemothArmorModel.OUTER_TRIM,
+                () -> dev.behemothmoon.client.model.BehemothArmorModel.createTrimLayer(false));
+        event.registerLayerDefinition(dev.behemothmoon.client.model.BehemothArmorModel.INNER_TRIM,
+                () -> dev.behemothmoon.client.model.BehemothArmorModel.createTrimLayer(true));
     }
 
     /** The glow of the 3D Behemoth armour, on every humanoid that can wear armour (players, armour stands, mobs). */
