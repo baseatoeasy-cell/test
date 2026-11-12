@@ -22,12 +22,16 @@ minecraft {
 repositories {
     // AzureLib (the 3D model library used by Samurai Dynasty) is the only compile-time dependency.
     // The GitHub workflow downloads the exact jar (azurelib_file in gradle.properties) into libs/.
-    // Samurai Dynasty, Enderite CJ Edition, Behemoth Moon, Better Combat and Epic Fight are only referenced
-    // by id in data files or looked up at runtime: no compile-time dependency on them.
+    // Samurai Dynasty, Enderite CJ Edition, Behemoth Moon and Better Combat are only referenced by id in data files
+    // or looked up at runtime. Epic Fight is compiled against stubs (see below).
     flatDir {
         dirs 'libs'
     }
 }
+
+// Epic Fight: a few compile-time stubs (src/efstubs, signatures copied from Epic Fight 20.14.17) for the optional
+// armor-glow compat (client/compat/EpicFightGlow). They are not packaged: the real classes come from Epic Fight.
+sourceSets.main.java.srcDir 'src/efstubs/java'
 
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
@@ -69,6 +73,8 @@ tasks.named('jar', Jar).configure {
                 'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
         ])
     }
+    // The Epic Fight stubs must never ship (they would shadow the real Epic Fight classes).
+    exclude 'yesman/**'
     // Remap to production names so the jar runs in a normal Forge install.
     finalizedBy 'reobfJar'
 }

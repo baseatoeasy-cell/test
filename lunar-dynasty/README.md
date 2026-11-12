@@ -19,8 +19,11 @@ Lunar template: 7 Behemoth shards + 1 Behemoth ingot + 1 Netherite upgrade templ
 ## How things are drawn
 
 - **Armor**: classic Minecraft armor models (`HumanoidModel`, data generated into `client/ArmorMeshes.java`), so both
-  vanilla and Epic Fight draw them (Epic Fight cannot read AzureLib 3 armor). The glowing parts are an extra layer
-  (`client/SamuraiGlowLayer.java`, vanilla rendering).
+  vanilla and Epic Fight draw them (Epic Fight cannot read AzureLib 3 armor). The glowing parts (crystals, eyes) are
+  a second, full-bright pass with the `_glowmask` textures: `client/SamuraiGlowLayer.java` in vanilla rendering, and
+  `client/compat/EpicFightGlow.java` on players animated by Epic Fight (it draws Epic Fight's own mesh of the armor
+  again, with the same pose). That class is compiled against small stubs in `src/efstubs` (signatures from Epic
+  Fight 20.14.17), which are left out of the jar.
 - **Weapons in the hand**: AzureLib 3 models (`geo/item`), with glow masks.
 - **Inventory icons**: Samurai Dynasty's own icons and item models, recoloured on the player's computer by Minecraft's
   `paletted_permutations` atlas source (`assets/minecraft/atlases/blocks.json` + `textures/palettes`). Samurai

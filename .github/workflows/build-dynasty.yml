@@ -45,6 +45,8 @@ jobs:
         run: |
           chmod +x ./gradlew
           ./gradlew build --no-daemon
+          # The Epic Fight compile stubs (src/efstubs) must not be in the jar.
+          if unzip -l build/libs/lunardynasty-*.jar | grep -q ' yesman/'; then echo "::error::Epic Fight stubs found in the jar"; exit 1; fi
       - uses: actions/upload-artifact@v4
         with:
           name: lunardynasty-jar

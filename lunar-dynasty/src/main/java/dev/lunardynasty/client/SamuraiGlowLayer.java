@@ -15,10 +15,12 @@ import net.minecraft.world.entity.LivingEntity;
 /**
  * Draws the glowing parts of the samurai armor (crystals, eyes, moon crests) full-bright on top of the armor,
  * with the "_glowmask" textures. The Behemoth set glows at 65% and at full strength under the Behemoth Moon.
+ * This is the vanilla path (armor stands, and players when Epic Fight is absent). With Epic Fight, players are drawn
+ * by Epic Fight's renderer and {@link dev.lunardynasty.client.compat.EpicFightGlow} draws the glow instead.
  */
 public class SamuraiGlowLayer<T extends LivingEntity, M extends HumanoidModel<T>> extends RenderLayer<T, M> {
-    private static final EquipmentSlot[] SLOTS = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
-    private static final int FULL_BRIGHT = 0xF000F0;
+    public static final EquipmentSlot[] SLOTS = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
+    public static final int FULL_BRIGHT = 0xF000F0;
 
     public SamuraiGlowLayer(RenderLayerParent<T, M> parent) {
         super(parent);
@@ -55,9 +57,18 @@ public class SamuraiGlowLayer<T extends LivingEntity, M extends HumanoidModel<T>
                     model.leftLeg.visible = true;
                 }
             }
-            float k = armor.theme() == SamuraiTheme.BEHEMOTH && !ClientAccess.behemothMoonHere() ? 0.65F : 1.0F;
-            model.renderToBuffer(pose, buffers.getBuffer(RenderType.eyes(SamuraiArmorModels.glowTexture(armor.theme()))),
-                    FULL_BRIGHT, OverlayTexture.NO_OVERLAY, k, k, k, 1.0F);
+            float k = strength(armor.theme());
+            model.renderToBuffer(pose, buffers.getBuffer(glowType(armor.theme())), FULL_BRIGHT, OverlayTexture.NO_OVERLAY, k, k, k, 1.0F);
         }
+    }
+
+    /** Full-bright, additive pass over the armor with its glow mask (like spider and enderman eyes). */
+    public static RenderType glowType(SamuraiTheme theme) {
+        return RenderType.eyes(SamuraiArmorModels.glowTexture(theme));
+    }
+
+    /** Behemoth crystals glow at 65%, and at full strength under the Behemoth Moon. Enderite always at 100%. */
+    public static float strength(SamuraiTheme theme) {
+        return theme == SamuraiTheme.BEHEMOTH && !ClientAccess.behemothMoonHere() ? 0.65F : 1.0F;
     }
 }
