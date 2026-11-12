@@ -1,4 +1,4 @@
-# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v2.2.0
+# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v2.3.0
 
 Ajoute **une 4ᵉ lune** à Enhanced Celestials, sans toucher aux siennes (Blood, Blue, Harvest et leurs versions « Super » restent intactes), un **Happy Day** le lendemain, et deux objets pour suivre les lunes.
 
@@ -148,11 +148,18 @@ Trois enchantements qu'aucune table d'enchantement ne propose. On les obtient :
 ## 🌊🦅⛏ Nulle part où fuir : l'eau, les airs et les grottes
 Pendant la Lune Béhémoth, les mobs s'adaptent à l'endroit où se trouve chaque joueur :
 - **Dans l'eau ou sur l'eau** (nage, bateau, radeau) : uniquement des monstres marins, sous la surface autour de lui. Deeplings et Coralssus (Cataclysm), Thrashers (Upgrade Aquatic), Deep Ones (Alex's Caves), Maw, Anglerfish et Eel (Aquamirae), Gwib (Undergarden), Angler Fish (Deeper and Darker), Sirènes et Serpents de mer (Ice and Fire), Noyés et Gardiens. Liste : `spawns.sea_mobs`.
-- **En hauteur** (vol en élytres, base dans le ciel, pilier, haute tour : 10 blocs ou plus au-dessus du sol alentour) : uniquement des monstres volants, à sa propre altitude et devant lui s'il vole. Oiseaux de Stymphale (Ice and Fire), Latchers et Whettleds (Saint's Dragons), Naga (Mowzie's Mobs), Vesper (Alex's Caves), Zéphyr (Aether), Spectres et Ghastguards (Twilight Forest), Phantoms et Blazes. Liste : `spawns.flying_mobs`.
+- **En hauteur** (vol en élytres, base dans le ciel, pilier, haute tour : 10 blocs ou plus au-dessus du sol alentour) : uniquement des monstres volants, à sa propre altitude et devant lui s'il vole. Oiseaux de Stymphale (Ice and Fire), Latchers et Whettleds (Saint's Dragons), Naga (Mowzie's Mobs), Vesper (Alex's Caves), Zéphyr (Aether), Spectres et Ghastguards (Twilight Forest), Phantoms et Blazes. Liste : `spawns.flying_mobs`. En plus, **à chaque vague, 1 à 2 Endgels** (Hedge's Bestiary) viennent pour chaque joueur en hauteur (`spawns.endgels_enabled`, `endgels_min`, `endgels_max`).
 - **Sous terre** (pas de ciel au-dessus, 8 blocs ou plus sous la surface : grottes, mines, bunker) : uniquement des monstres souterrains, sur le sol de la grotte à 10-28 blocs. **Chaque monstre n'apparaît que là où il tient** : les petits se faufilent dans les tunnels étroits, les géants ne viennent que dans les grandes cavernes. Alex's Caves (Vallumraptors, Tremorsaurus, Underzealots, Watchers, Corrodents, Magnetrons, Teletors, Boundroids, Brainiacs, Caniacs, Licowitch, Forsaken), Deeper and Darker (Shattered, Sculk Centipede, Sludge, Stalker), Undergarden (Rotlings, Rotwalkers, Rotbeasts, Nargoyles, Munchers, Sploogies, Forgotten), Twilight Forest (Trolls, Minotaures, Roi araignée, Scarabées, Redcaps, Gobelins), Ice and Fire (Myrmex soldats et sentinelles, Goules, Serviteurs, Chevaliers et Scuttlers de l'effroi), Cataclysm (Crabes d'améthyste, Koboletons). Le Ravageur et sa meute descendent aussi dans la grotte si elle est assez grande. Liste : `spawns.cave_mobs`.
 - **Sur la terre ferme** : rien ne change.
 
 Les **deux marchands du Jour Heureux** suivent le joueur aussi : en barque (ou en lévitation) s'il est sur l'eau, sur sa plateforme ou en flottant à côté de lui s'il est en hauteur. S'il vole en élytres ou s'il est sous terre, ils attendent qu'il se pose ou remonte.
+
+## 👁 Les Présences (visuel uniquement)
+
+- **Le Veilleur de l'Aube** : certains jours (1 sur 10), un sage colossal de jade et d'or (couronne de lumière, bâton à orbe de cristal, anneau de glyphes qui tourne derrière sa tête) se dresse au-delà de l'horizon et **observe le monde toute la journée**, même pendant un Jour Heureux. Message au lever du jour : *☀ You feel an ancient, wise gaze settle upon you...*
+- **Le Veilleur du Crépuscule** : certaines nuits (1 sur 10), sous n'importe quelle lune (les lunes spéciales aussi, sans toucher à leurs effets), un tyran colossal de fer noir et de cristal écarlate (heaume cornu, yeux ardents, mains sur une grande épée, soleil éclipsé derrière la tête) fait de même jusqu'à l'aube. Message : *☾ A cold, hateful gaze falls upon you. Something beyond the sky is watching...*
+- Ils sont dessinés dans le ciel, très loin, toujours tournés vers toi où que tu sois : les montagnes, les arbres et les nuages passent devant. Ils apparaissent lentement (une douzaine de secondes), s'estompent à l'aube / au crépuscule, sous la pluie et dans le brouillard du Béhémoth. **Si tu les fixes**, leurs yeux s'embrasent et tu les entends (un accord grave le jour, un battement de cœur et un cri lointain la nuit). Ils ne changent rien d'autre.
+- Réglages : section `presences` (`enabled`, `dawn_chance`, `dusk_chance`). Test : `/behemothmoon presence dawn|dusk|none`.
 
 ## 👹 Créatures du Béhémoth
 À chaque Lune Béhémoth, **autour de chaque joueur, une fois** : **1 Ravageur et une meute de 4 Traqueurs** arrivent entre 30 s et 2 min après le lever de la lune (ou après la connexion du joueur), uniquement sur la terre ferme. Ils s'ajoutent aux autres mobs de la lune sans leur prendre de place (`spawns.wave_ravagers` / `wave_stalkers`). Ailleurs : œufs (onglet créatif « Lune Béhémoth ») ou `/summon`. Ceux d'un œuf ou d'une commande ne disparaissent pas tout seuls.
@@ -176,7 +183,7 @@ Tout le mod est en anglais et en français (fr_fr et fr_ca) : almanach, menus, o
 ---
 
 ## Compiler et installer
-Même méthode que la v1.0 : remplace le contenu du dossier `behemoth-moon` de ton dépôt GitHub par celui-ci. Le fichier `.github/workflows/build.yml` à la racine du dépôt compile tout seul. Le jar est ensuite `behemothmoon-2.2.0.jar` (Actions → Artifacts).
+Même méthode que la v1.0 : remplace le contenu du dossier `behemoth-moon` de ton dépôt GitHub par celui-ci. Le fichier `.github/workflows/build.yml` à la racine du dépôt compile tout seul. Le jar est ensuite `behemothmoon-2.3.0.jar` (Actions → Artifacts).
 Sur PC : `gradlew build` dans le dossier, puis récupère le jar dans `build/libs/`.
 
 Remplace l'ancien `behemothmoon-1.0.0.jar` dans `mods` (client **et** serveur).
@@ -194,6 +201,7 @@ Remplace l'ancien `behemothmoon-1.0.0.jar` dans `mods` (client **et** serveur).
 | `/behemothmoon happyday start` / `stop` | Teste le Happy Day (en journée) |
 | `/behemothmoon sweep` | Retire les mobs de lune restants |
 | `/behemothmoon wave <n>` | Saute à la vague n (test) |
+| `/behemothmoon presence <dawn\|dusk\|none>` | Fait venir (ou partir) la Présence du jour ou de la nuit en cours (test) |
 | `/behemothmoon kills <n>` | Fixe ton nombre de monstres de la lune abattus (test des paliers, puis `/behemothmoon happyday start`) |
 
 **Pour tester un cycle complet** : `/ec setLunarEvent behemothmoon:behemoth_moon` → `/time set night` → observe → `/time set day`. La lune se termine, les mobs disparaissent et le Happy Day démarre.

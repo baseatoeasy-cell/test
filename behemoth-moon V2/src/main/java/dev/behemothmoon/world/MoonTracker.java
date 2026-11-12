@@ -121,6 +121,7 @@ public final class MoonTracker {
         long time = level.getGameTime();
         if (time % 20 == 0) {
             update(level);
+            WatcherEvents.tick(level);
             holdSkies = shouldHoldSkies(level);
         }
         // Checked every tick so the rain is stopped before it even starts falling (EC drops the moon at rain level 0.2).
@@ -545,6 +546,7 @@ public final class MoonTracker {
         lastSpawnTick = 0;
         holdSkies = false;
         MoonWaves.reset();
+        WatcherEvents.reset();
         PENDING_REMOVAL.clear();
         WARNED_EFFECTS.clear();
         HEARD_ROAR.clear();

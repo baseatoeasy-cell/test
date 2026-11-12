@@ -54,6 +54,13 @@ public class BehemothSavedData extends SavedData {
     public final java.util.Map<String, Integer> shopUses = new java.util.HashMap<>();
     /** Game time when the current Behemoth Moon rose (the waves count from it). */
     public long moonStartTick = 0;
+    /** The Presences: the day / night they were last rolled for, whether they came, and where they stand. */
+    public long dawnKey = Long.MIN_VALUE;
+    public boolean dawnWatcher = false;
+    public float dawnAzimuth = 0.0F;
+    public long duskKey = Long.MIN_VALUE;
+    public boolean duskWatcher = false;
+    public float duskAzimuth = 0.0F;
     public final java.util.Set<java.util.UUID> waveDone = new java.util.HashSet<>();
 
     public static BehemothSavedData get(ServerLevel overworld) {
@@ -69,6 +76,16 @@ public class BehemothSavedData extends SavedData {
         data.happyActive = tag.getBoolean("happyActive");
         data.waveSerial = tag.contains("waveSerial") ? tag.getLong("waveSerial") : -1;
         data.moonStartTick = tag.getLong("moonStartTick");
+        if (tag.contains("dawnKey")) {
+            data.dawnKey = tag.getLong("dawnKey");
+            data.dawnWatcher = tag.getBoolean("dawnWatcher");
+            data.dawnAzimuth = tag.getFloat("dawnAzimuth");
+        }
+        if (tag.contains("duskKey")) {
+            data.duskKey = tag.getLong("duskKey");
+            data.duskWatcher = tag.getBoolean("duskWatcher");
+            data.duskAzimuth = tag.getFloat("duskAzimuth");
+        }
         data.killSerial = tag.contains("killSerial") ? tag.getLong("killSerial") : -1;
         CompoundTag killsTag = tag.getCompound("kills");
         for (String key : killsTag.getAllKeys()) {
@@ -130,6 +147,12 @@ public class BehemothSavedData extends SavedData {
         tag.putBoolean("happyActive", happyActive);
         tag.putLong("waveSerial", waveSerial);
         tag.putLong("moonStartTick", moonStartTick);
+        tag.putLong("dawnKey", dawnKey);
+        tag.putBoolean("dawnWatcher", dawnWatcher);
+        tag.putFloat("dawnAzimuth", dawnAzimuth);
+        tag.putLong("duskKey", duskKey);
+        tag.putBoolean("duskWatcher", duskWatcher);
+        tag.putFloat("duskAzimuth", duskAzimuth);
         tag.putLong("killSerial", killSerial);
         CompoundTag killsTag = new CompoundTag();
         kills.forEach((id, n) -> killsTag.putInt(id.toString(), n));

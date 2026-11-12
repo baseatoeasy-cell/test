@@ -24,7 +24,7 @@ JAVA = os.path.join(ROOT, "src", "main", "java", "dev", "behemothmoon", "client"
 TEMPLATE = """package dev.behemothmoon.client.model;
 
 import dev.behemothmoon.BehemothMoon;
-import dev.behemothmoon.entity.{cls};
+import {entity_import};
 import net.minecraft.client.animation.AnimationChannel;
 import net.minecraft.client.animation.AnimationDefinition;
 import net.minecraft.client.animation.Keyframe;
@@ -44,7 +44,7 @@ import net.minecraft.client.model.geom.builders.PartDefinition;
  * Vanilla keyframe animations (HierarchicalModel), {n_parts} parts, {n_cubes} cubes, texture {tw}x{th}.
  */
 @SuppressWarnings("unused")
-public class {cls}Model extends HierarchicalModel<{cls}> {{
+public class {cls}Model extends HierarchicalModel<{ent}> {{
 
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(BehemothMoon.id("{name}"), "main");
     private static final float DEG = (float) Math.PI / 180F;
@@ -63,7 +63,7 @@ public class {cls}Model extends HierarchicalModel<{cls}> {{
     }}
 
     @Override
-    public void setupAnim({cls} entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {{
+    public void setupAnim({ent} entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {{
 {setup}
     }}
 
@@ -74,7 +74,7 @@ public class {cls}Model extends HierarchicalModel<{cls}> {{
     // ------------------------------------------------------------------ animations
 
 {anims}
-}}
+{extra}}}
 """
 
 
@@ -105,7 +105,9 @@ def build(module_name):
 
     parts = list(root.walk())
     java = TEMPLATE.format(
-        cls=mod.CLASS, module=module_name, name=mod.NAME, tw=mod.TEX_W, th=th,
+        cls=mod.CLASS, module=module_name,
+        entity_import=getattr(mod, "ENTITY_IMPORT", "dev.behemothmoon.entity." + mod.CLASS),
+        ent=getattr(mod, "ENTITY_CLASS", mod.CLASS), extra=getattr(mod, "EXTRA", ""), name=mod.NAME, tw=mod.TEX_W, th=th,
         n_parts=len(parts), n_cubes=sum(len(p.cubes) for p in parts),
         head_path=head_path(root, "head"), setup=mod.SETUP_ANIM.rstrip(),
         layer=mk.java_layer(root, mod.TEX_W, th),
@@ -118,5 +120,5 @@ def build(module_name):
 
 
 if __name__ == "__main__":
-    for m in ("ravager", "stalker", "minion", "merchant", "burrower", "deep_burrower", "burrower_fragment"):
+    for m in ("ravager", "stalker", "minion", "merchant", "burrower", "deep_burrower", "burrower_fragment", "watcher_dawn", "watcher_dusk"):
         build(m)

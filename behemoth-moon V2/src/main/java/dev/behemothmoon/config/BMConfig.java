@@ -53,6 +53,12 @@ public final class BMConfig {
     public static final ForgeConfigSpec.IntValue BURROWER_WEIGHT;
     public static final ForgeConfigSpec.IntValue DEEP_BURROWER_WEIGHT;
     public static final ForgeConfigSpec.BooleanValue DEEP_BURROWER_DIGS;
+    public static final ForgeConfigSpec.BooleanValue ENDGELS_ENABLED;
+    public static final ForgeConfigSpec.IntValue ENDGELS_MIN;
+    public static final ForgeConfigSpec.IntValue ENDGELS_MAX;
+    public static final ForgeConfigSpec.BooleanValue WATCHERS_ENABLED;
+    public static final ForgeConfigSpec.DoubleValue WATCHER_DAWN_CHANCE;
+    public static final ForgeConfigSpec.DoubleValue WATCHER_DUSK_CHANCE;
     public static final ForgeConfigSpec.BooleanValue DEEP_BURROWER_NATURAL;
     public static final ForgeConfigSpec.IntValue DEEP_BURROWER_MAX_Y;
     public static final ForgeConfigSpec.DoubleValue DEEP_BURROWER_NATURAL_CHANCE;
@@ -287,6 +293,11 @@ public final class BMConfig {
         DEEP_BURROWER_DIGS = b.comment("The Deep Burrower tears through blocks to reach its prey (also needs the mobGriefing gamerule).",
                         "It never breaks containers / block entities, obsidian or bedrock; the blocks drop as items.")
                 .define("deep_burrower_digs", true);
+        ENDGELS_ENABLED = b.comment("Hedge's Bestiary Endgels (hedges_bestiary:endgel) join the Behemoth Moon for players in the air or high up:",
+                        "endgels_min to endgels_max of them per wave, around each such player.")
+                .define("endgels_enabled", true);
+        ENDGELS_MIN = b.defineInRange("endgels_min", 1, 0, 10);
+        ENDGELS_MAX = b.defineInRange("endgels_max", 2, 0, 10);
         DEEP_BURROWER_NATURAL = b.comment("The Deep Burrower also lives in the deep caves OUTSIDE the Behemoth Moon (day and night, it is dark",
                         "down there): natural spawns in the Overworld's caves, below deep_burrower_max_y, in the dark, out of the sky.",
                         "It is the only creature of the mod that does. Rare-ish: about as common as an Enderman in caves.")
@@ -656,6 +667,18 @@ public final class BMConfig {
         b.pop(); // moon_merchant
 
         b.pop(); // happy_day
+
+        b.comment(
+                "The Presences: purely visual. On some days a colossal sage of jade and gold rises beyond the horizon and",
+                "watches the world until dusk; on some nights (any moon, special or not) a colossal crimson tyrant does.",
+                "A line in the chat announces them. They change nothing else."
+        ).push("presences");
+        WATCHERS_ENABLED = b.define("enabled", true);
+        WATCHER_DAWN_CHANCE = b.comment("Chance, each day, that the Watcher of the Dawn appears (0.1 = one day in ten).")
+                .defineInRange("dawn_chance", 0.1, 0.0, 1.0);
+        WATCHER_DUSK_CHANCE = b.comment("Chance, each night, that the Watcher of the Dusk appears (0.1 = one night in ten).")
+                .defineInRange("dusk_chance", 0.1, 0.0, 1.0);
+        b.pop();
 
         b.comment("Client-side settings (each player can change these in their own config).").push("client");
         FOG_ENABLED = b.comment("Thick violet fog during the Behemoth Moon.").define("fog", true);

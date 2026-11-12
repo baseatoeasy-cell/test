@@ -20,7 +20,7 @@ import java.util.function.Supplier;
 public final class BMNetwork {
 
     /** Bumped whenever a packet changes: client and server must run the same version of the mod. */
-    private static final String PROTOCOL = "5";
+    private static final String PROTOCOL = "6";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             BehemothMoon.id("main"), () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
 
@@ -36,8 +36,33 @@ public final class BMNetwork {
                 Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(3, OpenMoonMerchant.class, OpenMoonMerchant::encode, OpenMoonMerchant::decode, OpenMoonMerchant::handle,
                 Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(5, SkyWatcherSync.class, SkyWatcherSync::encode, SkyWatcherSync::decode, SkyWatcherSync::handle,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(4, MoonMerchantAction.class, MoonMerchantAction::encode, MoonMerchantAction::decode, MoonMerchantAction::handle,
                 Optional.of(NetworkDirection.PLAY_TO_SERVER));
+    }
+
+    public static void skyWatcher(ServerPlayer player, int kind, float azimuth) {
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new SkyWatcherSync(kind, azimuth));
+    }
+
+    /** Server -> client: which Presence watches the sky right now (0 none, 1 dawn, 2 dusk) and where. */
+    public record SkyWatcherSync(int kind, float azimuth) {
+
+        public static void encode(SkyWatcherSync msg, FriendlyByteBuf buf) {
+            buf.writeVarInt(msg.kind);
+            buf.writeFloat(msg.azimuth);
+        }
+
+        public static SkyWatcherSync decode(FriendlyByteBuf buf) {
+            return new SkyWatcherSync(buf.readVarInt(), buf.readFloat());
+        }
+
+        public static void handle(SkyWatcherSync msg, Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
+                    () -> () -> dev.behemothmoon.client.SkyWatcherRenderer.sync(msg.kind, msg.azimuth)));
+            ctx.get().setPacketHandled(true);
+        }
     }
 
     public static void openMoonMerchant(ServerPlayer player, MoonMerchantView view) {

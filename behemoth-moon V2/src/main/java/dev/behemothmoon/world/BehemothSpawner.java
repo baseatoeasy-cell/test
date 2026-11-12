@@ -461,6 +461,24 @@ public final class BehemothSpawner {
         return player.getY() - ground >= 10.0;
     }
 
+    /** Spawns up to 'count' monsters of this type in the air around the player (the Endgels). Returns how many came. */
+    public static int spawnInAir(ServerLevel level, ServerPlayer player, EntityType<?> type, int count, long moonSerial) {
+        int spawned = 0;
+        BlockPos anchor = null;
+        for (int i = 0; i < count; i++) {
+            BlockPos pos = findAirPosition(level, player, type, level.random, anchor);
+            if (pos == null && anchor != null) {
+                pos = findAirPosition(level, player, type, level.random, null);
+            }
+            if (pos != null) {
+                spawnOne(level, type, pos, moonSerial, level.random);
+                anchor = pos;
+                spawned++;
+            }
+        }
+        return spawned;
+    }
+
     private static boolean spawnAirGroup(ServerLevel level, ServerPlayer player, Weighted pick, int count, long moonSerial, RandomSource random) {
         BlockPos anchor = findAirPosition(level, player, pick.type, random, null);
         if (anchor == null) {

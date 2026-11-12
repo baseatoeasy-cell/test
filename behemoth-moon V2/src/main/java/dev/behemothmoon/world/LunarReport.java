@@ -144,6 +144,11 @@ public final class LunarReport {
             now.add(Component.translatable("behemothmoon.almanac.unavailable").withStyle(ChatFormatting.DARK_RED));
         } else {
             now.add(status(overworld));
+            int presence = WatcherEvents.current(overworld);
+            if (presence != WatcherEvents.NONE) {
+                now.add(Component.translatable(presence == WatcherEvents.DAWN ? "behemothmoon.almanac.presence_now.dawn" : "behemothmoon.almanac.presence_now.dusk")
+                        .withStyle(st -> st.withColor(presence == WatcherEvents.DAWN ? 0x2E9E90 : 0xB01E2C).withItalic(true)));
+            }
             Component wave = MoonWaves.statusLine(overworld);
             if (wave != null) {
                 now.add(wave);

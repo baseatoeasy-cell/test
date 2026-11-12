@@ -37,6 +37,11 @@ public final class ClientFog {
         strength = Mth.clamp(strength + (active ? 0.01F : -0.02F), 0.0F, 1.0F);
     }
 
+    /** 0..1, how thick the Behemoth fog is right now (the Presences fade in it). */
+    public static float strengthNow(float partialTick) {
+        return strength(partialTick);
+    }
+
     private static float strength(double partialTick) {
         return Mth.lerp((float) partialTick, previousStrength, strength);
     }

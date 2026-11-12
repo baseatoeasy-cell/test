@@ -45,6 +45,9 @@ public final class MoonWaves {
 
     private static int announcedWave = 0;
     private static long announcedSerial = -1;
+    private static final java.util.Map<java.util.UUID, Integer> ENDGEL_WAVE = new java.util.HashMap<>();
+    private static long endgelSerial = -1;
+    private static final net.minecraft.resources.ResourceLocation ENDGEL = new net.minecraft.resources.ResourceLocation("hedges_bestiary", "endgel");
 
     private MoonWaves() {
     }
@@ -52,6 +55,8 @@ public final class MoonWaves {
     static void reset() {
         announcedWave = 0;
         announcedSerial = -1;
+        ENDGEL_WAVE.clear();
+        endgelSerial = -1;
     }
 
     // ------------------------------------------------------------------ wave maths
@@ -113,7 +118,38 @@ public final class MoonWaves {
                 BehemothSpawner.tick(level, moonSerial);
             }
         }
+        endgels(level, moonSerial, wave);
         hunt(level, moonSerial, wave);
+    }
+
+    /**
+     * Hedge's Bestiary's Endgels come for the players in the air or high up: 1 or 2 per wave (config) around each of
+     * them, once per wave (a player who flies up in the middle of a wave gets them then).
+     */
+    private static void endgels(ServerLevel level, long moonSerial, int wave) {
+        if (!BMConfig.getB(BMConfig.ENDGELS_ENABLED) || !net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.containsKey(ENDGEL)) {
+            return;
+        }
+        if (endgelSerial != moonSerial) {
+            endgelSerial = moonSerial;
+            ENDGEL_WAVE.clear();
+        }
+        net.minecraft.world.entity.EntityType<?> type = net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getValue(ENDGEL);
+        if (type == null) {
+            return;
+        }
+        int min = Math.max(0, BMConfig.getI(BMConfig.ENDGELS_MIN));
+        int max = Math.max(min, BMConfig.getI(BMConfig.ENDGELS_MAX));
+        for (ServerPlayer player : level.players()) {
+            if (player.isSpectator() || ENDGEL_WAVE.getOrDefault(player.getUUID(), 0) >= wave
+                    || BehemothSpawner.isAtSea(level, player) || !BehemothSpawner.isHighUp(level, player)) {
+                continue;
+            }
+            int count = min + (max > min ? level.random.nextInt(max - min + 1) : 0);
+            if (count <= 0 || BehemothSpawner.spawnInAir(level, player, type, count, moonSerial) > 0) {
+                ENDGEL_WAVE.put(player.getUUID(), wave);
+            }
+        }
     }
 
     private static void announce(ServerLevel level, int wave) {

@@ -406,6 +406,16 @@ public class AlmanacScreen extends Screen {
             out.add(new Spacer(3));
             out.add(new Para(t("codex.ordinary.lore").copy().withStyle(ChatFormatting.ITALIC), MUTED, false));
         }
+        // The Presences
+        out.add(new PageBreak());
+        out.add(new Title(t("codex.presences")));
+        out.add(new Para(t("codex.presences.intro").copy().withStyle(ChatFormatting.ITALIC), INK, false));
+        out.add(new Spacer(4));
+        out.add(new ItemRow(new ItemStack(Items.SPYGLASS), t("codex.presence.dawn").copy().withStyle(ChatFormatting.BOLD)));
+        out.add(new Para(t("codex.presence.dawn.lore"), 0x1F6F66, false));
+        out.add(new Spacer(4));
+        out.add(new ItemRow(new ItemStack(Items.ENDER_EYE), t("codex.presence.dusk").copy().withStyle(ChatFormatting.BOLD)));
+        out.add(new Para(t("codex.presence.dusk.lore"), 0x8A1622, false));
     }
 
     private void buildHappy(List<Element> out) {

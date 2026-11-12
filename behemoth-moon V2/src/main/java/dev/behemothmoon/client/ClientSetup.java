@@ -53,6 +53,10 @@ public final class ClientSetup {
                 dev.behemothmoon.client.model.BehemothBurrowerModel::createBodyLayer);
         event.registerLayerDefinition(dev.behemothmoon.client.model.BehemothDeepBurrowerModel.LAYER,
                 dev.behemothmoon.client.model.BehemothDeepBurrowerModel::createBodyLayer);
+        event.registerLayerDefinition(dev.behemothmoon.client.model.SkyWatcherDawnModel.LAYER,
+                dev.behemothmoon.client.model.SkyWatcherDawnModel::createBodyLayer);
+        event.registerLayerDefinition(dev.behemothmoon.client.model.SkyWatcherDuskModel.LAYER,
+                dev.behemothmoon.client.model.SkyWatcherDuskModel::createBodyLayer);
         event.registerLayerDefinition(dev.behemothmoon.client.model.BehemothBurrowerFragmentModel.LAYER,
                 dev.behemothmoon.client.model.BehemothBurrowerFragmentModel::createBodyLayer);
     }

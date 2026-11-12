@@ -36,6 +36,7 @@ import java.util.TreeSet;
  * /behemothmoon sweep      remove the Behemoth mobs left over from a finished moon
  * /behemothmoon wave <n>   jump to wave n of the current Behemoth Moon (testing)
  * /behemothmoon kills <n>  set your Behemoth Moon kill count (tests the Happy Day tiers)
+ * /behemothmoon presence dawn|dusk|none   force the Presence of the current day / night (tests)
  */
 public final class BMCommand {
 
@@ -53,6 +54,10 @@ public final class BMCommand {
                 .then(Commands.literal("status").executes(ctx -> status(ctx.getSource())))
                 .then(Commands.literal("check").executes(ctx -> check(ctx.getSource())))
                 .then(Commands.literal("sweep").executes(ctx -> sweep(ctx.getSource())))
+                .then(Commands.literal("presence")
+                        .then(Commands.literal("dawn").executes(ctx -> presence(ctx.getSource(), dev.behemothmoon.world.WatcherEvents.DAWN)))
+                        .then(Commands.literal("dusk").executes(ctx -> presence(ctx.getSource(), dev.behemothmoon.world.WatcherEvents.DUSK)))
+                        .then(Commands.literal("none").executes(ctx -> presence(ctx.getSource(), dev.behemothmoon.world.WatcherEvents.NONE))))
                 .then(Commands.literal("kills")
                         .then(Commands.argument("kills", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, 10000))
                                 .executes(ctx -> kills(ctx.getSource(), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "kills")))))
@@ -76,6 +81,7 @@ public final class BMCommand {
                 .append(line("/behemothmoon happyday start|stop", "test the Happy Day"))
                 .append(line("/behemothmoon sweep", "remove leftover Behemoth mobs"))
                 .append(line("/behemothmoon wave <n>", "jump to wave n of the Behemoth Moon (test)"))
+                .append(line("/behemothmoon presence <dawn|dusk|none>", "force the Presence of this day (dawn) or night (dusk) (test)"))
                 .append(line("/behemothmoon kills <n>", "set your moon kills, then /behemothmoon happyday start (test the tiers)"))
                 .append(line("/ec setLunarEvent " + BehemothMoon.LUNAR_EVENT_ID, "force the Behemoth Moon tonight"))
                 .append(line("/ec lunarForecast", "see the upcoming moons"));
@@ -85,7 +91,7 @@ public final class BMCommand {
 
     private static MutableComponent line(String command, String description) {
         return Component.literal("\n " + command).withStyle(style -> style.withColor(ChatFormatting.GOLD)
-                        .withClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND, command.replace(" <modid>", " ").replace(" <n>", " ").replace(" start|stop", " start"))))
+                        .withClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND, command.replace(" <modid>", " ").replace(" <n>", " ").replace(" <dawn|dusk|none>", " ").replace(" start|stop", " start"))))
                 .append(Component.literal(" - " + description).withStyle(ChatFormatting.GRAY));
     }
 
@@ -117,6 +123,20 @@ public final class BMCommand {
                 .append(Component.literal("\n Chance per night: " + BMConfig.getD(BMConfig.CHANCE)
                         + " | min nights between: " + BMConfig.get(BMConfig.MIN_NIGHTS_BETWEEN)).withStyle(ChatFormatting.GRAY));
         source.sendSuccess(() -> text, false);
+        return 1;
+    }
+
+    private static int presence(CommandSourceStack source, int kind) {
+        ServerLevel overworld = source.getServer().overworld();
+        boolean day = dev.behemothmoon.world.WatcherEvents.isDayTimeNow(overworld);
+        if ((kind == dev.behemothmoon.world.WatcherEvents.DAWN && !day) || (kind == dev.behemothmoon.world.WatcherEvents.DUSK && day)) {
+            source.sendFailure(Component.literal(day ? "It is daytime: only the Watcher of the Dawn can come now (or /time set night)."
+                    : "It is night: only the Watcher of the Dusk can come now (or /time set day)."));
+            return 0;
+        }
+        dev.behemothmoon.world.WatcherEvents.force(overworld, kind);
+        source.sendSuccess(() -> Component.literal(kind == dev.behemothmoon.world.WatcherEvents.NONE ? "The Presence leaves the sky."
+                : "The Presence rises beyond the horizon (it takes about 12 seconds to fully appear).").withStyle(ChatFormatting.LIGHT_PURPLE), true);
         return 1;
     }
 
