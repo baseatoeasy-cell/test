@@ -31,10 +31,18 @@ public class BehemothArmorGlowLayer<T extends LivingEntity, M extends HumanoidMo
         super(parent);
     }
 
+    /** Full-bright, additive pass with the glow texture of the model this slot uses (shared with the Epic Fight compat). */
+    public static RenderType glowType(EquipmentSlot slot) {
+        return slot == EquipmentSlot.LEGS ? INNER_GLOW : OUTER_GLOW;
+    }
+
     @Override
     @SuppressWarnings({"unchecked", "rawtypes"})
     public void render(PoseStack poseStack, MultiBufferSource buffers, int light, T entity, float limbSwing,
                        float limbSwingAmount, float partialTick, float ageInTicks, float netHeadYaw, float headPitch) {
+        if (entity.isInvisible() || !(this.getParentModel() instanceof HumanoidModel)) {
+            return;
+        }
         for (EquipmentSlot slot : SLOTS) {
             ItemStack stack = entity.getItemBySlot(slot);
             if (!(stack.getItem() instanceof BehemothArmorItem piece) || piece.getEquipmentSlot() != slot) {
@@ -66,7 +74,7 @@ public class BehemothArmorGlowLayer<T extends LivingEntity, M extends HumanoidMo
                     model.leftLeg.visible = true;
                 }
             }
-            model.renderToBuffer(poseStack, buffers.getBuffer(slot == EquipmentSlot.LEGS ? INNER_GLOW : OUTER_GLOW),
+            model.renderToBuffer(poseStack, buffers.getBuffer(glowType(slot)),
                     LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
         }
     }

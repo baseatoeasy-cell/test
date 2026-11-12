@@ -42,6 +42,10 @@ minecraft {
     }
 }
 
+// Epic Fight: a few compile-time stubs (src/efstubs, signatures copied from Epic Fight 20.14.17) for the optional
+// armour-glow compat (client/compat/EpicFightGlow). They are not packaged: the real classes come from Epic Fight.
+sourceSets.main.java.srcDir 'src/efstubs/java'
+
 repositories {
     // No compile-time dependency on Enhanced Celestials or on any mob mod:
     // the lunar event is generated as data (JSON) and the mobs are looked up by id at runtime.
@@ -84,6 +88,8 @@ tasks.named('jar', Jar).configure {
                 'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
         ])
     }
+    // The Epic Fight stubs must never ship (they would shadow the real Epic Fight classes).
+    exclude 'yesman/**'
 
     // Remap to production names so the jar runs in a normal Forge install.
     finalizedBy 'reobfJar'

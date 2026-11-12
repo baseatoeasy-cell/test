@@ -1,4 +1,4 @@
-# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v2.4.0
+# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v2.4.1
 
 Ajoute **une 4ᵉ lune** à Enhanced Celestials, sans toucher aux siennes (Blood, Blue, Harvest et leurs versions « Super » restent intactes), un **Happy Day** le lendemain, et deux objets pour suivre les lunes.
 
@@ -62,7 +62,7 @@ Il démarre **dès que la lune se termine** (aube, `/time set day`, pluie… tou
 - **Le Marchand du Happy Day** : un marchand ambulant au nom doré qui reste jusqu'au crépuscule. Il propose 3 offres garanties (fioles d'XP, pommes dorées, pomme de Notch) et **9 offres tirées au hasard** parmi plus de 40 objets de ton pack : Create, Mekanism, Mystical Agriculture, Ars Nouveau, Iron's Spells, Ice and Fire, Twilight Forest, Apotheosis, Enigmatic Legacy, Draconic Evolution, Occultism, Nature's Aura, Aether, Farmer's Delight… Ses prix n'augmentent pas et les stocks sont généreux. Il **ne vend plus aucun objet du mod** (c'est le Marchand de la Lune qui s'en charge). Il arrive partout (barque en mer, il flotte à côté de toi s'il n'y a pas de sol) sauf sous terre, est **protégé** (tourelles, monstres, pièges) et repart à la fin du Jour Heureux.
 
 ## 📖 Almanach lunaire
-Clic droit : ouvre un livre double page, avec des marque-pages pour changer de chapitre. On tourne les pages avec les flèches, la molette ou les touches ← →.
+Clic droit : ouvre un **grimoire ancien tombé de la lune** (reliure de cuir nuit semé d'étoiles, coins et fermoirs d'argent lunaire sertis de gemmes violettes, phases de la lune gravées, runes luisantes, pages de vélin vieilli tachées et jaunies sur les bords, cadres à l'encre violette passée, lune fantôme et constellations derrière le texte, signet de satin violet), double page, avec des marque-pages pour changer de chapitre. On tourne les pages avec les flèches, la molette ou les touches ← →.
 - **Sommaire**
 - **Ce soir** : la situation actuelle et le temps restant, la prochaine lune spéciale et la prochaine Béhémoth, le rythme du cycle.
 - **Calendrier** : les lunes à venir et passées (celles invoquées par un sceau sont marquées ✦), et les Happy Days.
@@ -124,7 +124,7 @@ Les mobs de la Lune Béhémoth tués par un joueur lâchent des **éclats de Bé
 - **Épée** : 16 dégâts, 2800 de durabilité. Elle se forge autour d'une épée en netherite.
 - **Marteau de guerre** : 25 dégâts, très lent. Chaque coup crée une **onde de choc** : 40 % des dégâts aux monstres à 3,5 blocs, qui sont repoussés.
 - **Armure** : 7/16/12/7 (42 points), robustesse 7 par pièce, recul −15 %. Chaque pièce se forge autour de sa version netherite. Aucune pièce ne brûle. *Minecraft plafonne l'armure à 30 et la robustesse à 20, sauf si un mod relève ces limites.*
-  - **Modèle 3D** : alliage violet cerclé d'or, incrustations de pierre de lune aux veines lumineuses, heaume à visière aux yeux brillants, cornes et crête de cristaux, cœur de lune sur le plastron, cristaux dans le dos, spallières à cristaux, brassards à runes, ceinture à cœur de lune, genouillères, bottes à griffes. Les cristaux, veines et runes **brillent dans le noir**, avec ou sans shaders (comme les cristaux des créatures). Visible sur les joueurs, les supports d'armure et les mobs humanoïdes.
+  - **Modèle 3D** : alliage violet cerclé d'or, incrustations de pierre de lune aux veines lumineuses, heaume à visière aux yeux brillants, cornes et crête de cristaux, cœur de lune sur le plastron, cristaux dans le dos, spallières à cristaux, brassards à runes, ceinture à cœur de lune, genouillères, bottes à griffes. Les cristaux, veines et runes **brillent dans le noir**, avec ou sans shaders (comme les cristaux des créatures). Visible sur les joueurs, les supports d'armure et les mobs humanoïdes. **Compatible Epic Fight** : quand Epic Fight anime le joueur (3ᵉ et 1ʳᵉ personne) ou un mob, la lueur suit exactement ses animations (plus de cristaux lumineux « figés » en double).
 - **Bonus du set complet** : Force I et Résistance I pendant la Lune Béhémoth, +1 éclat par mob, brouillard plus léger. La première fois, un haut fait **ÉPIQUE** s'affiche avec titre à l'écran et fanfare.
 - **Bloc de Béhémoth** : 4 éclats + 4 obsidiennes pleureuses + 1 bloc d'améthyste = 8 blocs (une pyramide complète = 21 crafts). Il ne se redécompose plus en lingots.
 

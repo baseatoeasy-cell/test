@@ -135,8 +135,9 @@ public final class BMCommand {
             return 0;
         }
         dev.behemothmoon.world.WatcherEvents.force(overworld, kind);
-        source.sendSuccess(() -> Component.literal(kind == dev.behemothmoon.world.WatcherEvents.NONE ? "The Presence leaves the sky."
-                : "The Presence rises beyond the horizon (it takes about 12 seconds to fully appear).").withStyle(ChatFormatting.LIGHT_PURPLE), true);
+        if (kind == dev.behemothmoon.world.WatcherEvents.NONE) {
+            source.sendSuccess(() -> Component.literal("The Presence leaves the sky.").withStyle(ChatFormatting.LIGHT_PURPLE), true);
+        }
         return 1;
     }
 

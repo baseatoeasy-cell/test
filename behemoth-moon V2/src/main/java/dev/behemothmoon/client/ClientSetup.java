@@ -80,7 +80,7 @@ public final class ClientSetup {
                 net.minecraft.client.renderer.entity.EntityRenderer<?> renderer = event.getRenderer((net.minecraft.world.entity.EntityType) type);
                 if (renderer instanceof net.minecraft.client.renderer.entity.LivingEntityRenderer living
                         && living.getModel() instanceof net.minecraft.client.model.HumanoidModel
-                        && hasArmorLayer(living)) {
+                        && hasArmorLayer(living) && !hasGlowLayer(living)) {
                     living.addLayer(new BehemothArmorGlowLayer(living));
                 }
             } catch (RuntimeException ignored) {
@@ -89,22 +89,33 @@ public final class ClientSetup {
         }
     }
 
-    /** Only renderers that draw armour at all (they have the vanilla armour layer). */
+    /** Renderers that draw armour (they have an armour layer: vanilla's, or a mod's that draws armour the same way). */
     private static boolean hasArmorLayer(net.minecraft.client.renderer.entity.LivingEntityRenderer<?, ?> renderer) {
+        java.util.List<?> layers = layers(renderer);
+        if (layers == null) {
+            return true;
+        }
+        for (Object layer : layers) {
+            if (layer instanceof net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer<?, ?, ?>
+                    || layer.getClass().getSimpleName().toLowerCase(java.util.Locale.ROOT).contains("armor")) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static boolean hasGlowLayer(net.minecraft.client.renderer.entity.LivingEntityRenderer<?, ?> renderer) {
+        java.util.List<?> layers = layers(renderer);
+        return layers != null && layers.stream().anyMatch(l -> l instanceof BehemothArmorGlowLayer<?, ?>);
+    }
+
+    private static java.util.List<?> layers(net.minecraft.client.renderer.entity.LivingEntityRenderer<?, ?> renderer) {
         try {
             java.lang.reflect.Field field = net.minecraftforge.fml.util.ObfuscationReflectionHelper.findField(
                     net.minecraft.client.renderer.entity.LivingEntityRenderer.class, "f_115291_");
-            Object layers = field.get(renderer);
-            if (layers instanceof java.util.List<?> list) {
-                for (Object layer : list) {
-                    if (layer instanceof net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer<?, ?, ?>) {
-                        return true;
-                    }
-                }
-            }
-            return false;
+            return field.get(renderer) instanceof java.util.List<?> list ? list : null;
         } catch (RuntimeException | IllegalAccessException e) {
-            return true;
+            return null;
         }
     }
 

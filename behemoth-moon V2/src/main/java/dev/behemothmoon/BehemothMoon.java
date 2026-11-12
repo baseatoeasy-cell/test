@@ -61,6 +61,13 @@ public final class BehemothMoon {
         // Injects the generated Enhanced Celestials lunar event (built from the config) as a built-in data pack.
         modBus.addListener(GeneratedPack::onAddPackFinders);
 
+        if (net.minecraftforge.fml.loading.FMLEnvironment.dist == net.minecraftforge.api.distmarker.Dist.CLIENT
+                && net.minecraftforge.fml.ModList.get().isLoaded("epicfight")) {
+            // Glow of the 3D Behemoth armour on players and mobs animated by Epic Fight
+            // (the class is only loaded when Epic Fight is there).
+            dev.behemothmoon.client.compat.EpicFightGlow.register(modBus);
+        }
+
         // Forge-bus handlers (ticks, spawns, commands...) are registered through @Mod.EventBusSubscriber.
         MinecraftForge.EVENT_BUS.addListener(dev.behemothmoon.command.BMCommand::onRegisterCommands);
     }
