@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "item": "lunardynasty:lunar_upgrade_smithing_template"
+    },
+    "title": {
+      "translate": "advancements.lunardynasty.lunar_template.title"
+    },
+    "description": {
+      "translate": "advancements.lunardynasty.lunar_template.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "lunardynasty:lunar_upgrade_smithing_template"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "lunardynasty:root"
+}

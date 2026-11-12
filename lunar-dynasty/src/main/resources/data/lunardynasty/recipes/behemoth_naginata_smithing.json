@@ -1,0 +1,25 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "samurai_dynasty"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "behemothmoon"
+    }
+  ],
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "lunardynasty:lunar_upgrade_smithing_template"
+  },
+  "base": {
+    "item": "samurai_dynasty:naginata_netherite"
+  },
+  "addition": {
+    "item": "behemothmoon:behemoth_ingot"
+  },
+  "result": {
+    "item": "lunardynasty:behemoth_naginata"
+  }
+}

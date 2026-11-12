@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "samurai_dynasty:netherite_samurai_helmet",
+      "required": false
+    },
+    {
+      "id": "samurai_dynasty:netherite_samurai_helmet_light",
+      "required": false
+    },
+    {
+      "id": "samurai_dynasty:netherite_samurai_helmet_master",
+      "required": false
+    },
+    {
+      "id": "samurai_dynasty:mask_netherite_samurai_helmet",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "display": {
+    "icon": {
+      "item": "lunardynasty:behemoth_odachi"
+    },
+    "title": {
+      "translate": "advancements.lunardynasty.full_arsenal.title"
+    },
+    "description": {
+      "translate": "advancements.lunardynasty.full_arsenal.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "enderite_katana": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "lunardynasty:enderite_katana"
+            ]
+          }
+        ]
+      }
+    },
+    "enderite_wakizashi": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "lunardynasty:enderite_wakizashi"
+            ]
+          }
+        ]
+      }
+    },
+    "enderite_naginata": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "lunardynasty:enderite_naginata"
+            ]
+          }
+        ]
+      }
+    },
+    "enderite_odachi": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "lunardynasty:enderite_odachi"
+            ]
+          }
+        ]
+      }
+    },
+    "behemoth_katana": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "lunardynasty:behemoth_katana"
+            ]
+          }
+        ]
+      }
+    },
+    "behemoth_wakizashi": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "lunardynasty:behemoth_wakizashi"
+            ]
+          }
+        ]
+      }
+    },
+    "behemoth_naginata": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "lunardynasty:behemoth_naginata"
+            ]
+          }
+        ]
+      }
+    },
+    "behemoth_odachi": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "lunardynasty:behemoth_odachi"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "lunardynasty:root"
+}

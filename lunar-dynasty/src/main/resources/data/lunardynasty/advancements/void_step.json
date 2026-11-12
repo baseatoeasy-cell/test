@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "item": "lunardynasty:enderite_katana"
+    },
+    "title": {
+      "translate": "advancements.lunardynasty.void_step.title"
+    },
+    "description": {
+      "translate": "advancements.lunardynasty.void_step.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "code": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "lunardynasty:enderite_samurai_set"
+}

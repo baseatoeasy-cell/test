@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "samurai_dynasty:netherite_samurai_leggings",
+      "required": false
+    },
+    {
+      "id": "samurai_dynasty:netherite_samurai_leggings_light",
+      "required": false
+    },
+    {
+      "id": "samurai_dynasty:netherite_samurai_leggings_master",
+      "required": false
+    }
+  ]
+}

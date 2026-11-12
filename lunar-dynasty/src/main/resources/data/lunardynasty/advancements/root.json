@@ -1,0 +1,48 @@
+{
+  "display": {
+    "icon": {
+      "item": "lunardynasty:behemoth_samurai_helmet"
+    },
+    "title": {
+      "translate": "advancements.lunardynasty.root.title"
+    },
+    "description": {
+      "translate": "advancements.lunardynasty.root.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "minecraft:textures/block/obsidian.png"
+  },
+  "criteria": {
+    "gear": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "lunardynasty:samurai_gear"
+          }
+        ]
+      }
+    },
+    "template": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "lunardynasty:lunar_upgrade_smithing_template"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "gear",
+      "template"
+    ]
+  ]
+}

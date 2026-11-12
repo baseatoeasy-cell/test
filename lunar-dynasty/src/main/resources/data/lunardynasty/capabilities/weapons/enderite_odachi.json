@@ -1,0 +1,8 @@
+{
+  "type": "epicfight:tachi",
+  "attributes": {
+    "common": {
+      "impact": 1.2
+    }
+  }
+}

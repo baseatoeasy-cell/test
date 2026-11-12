@@ -1,0 +1,30 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "behemothmoon"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S#S",
+    "SOS",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "behemothmoon:behemoth_shard"
+    },
+    "#": {
+      "item": "lunardynasty:lunar_upgrade_smithing_template"
+    },
+    "O": {
+      "item": "minecraft:obsidian"
+    }
+  },
+  "result": {
+    "item": "lunardynasty:lunar_upgrade_smithing_template",
+    "count": 2
+  }
+}

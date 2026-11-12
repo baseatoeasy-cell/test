@@ -1,0 +1,72 @@
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="${mod_license}"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+logoFile="lunardynasty_logo.png"
+authors="${mod_authors}"
+description='''${mod_description}'''
+
+[[dependencies.${mod_id}]]
+    modId="forge"
+    mandatory=true
+    versionRange="${forge_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+# The add-on upgrades Samurai Dynasty's Netherite samurai gear.
+[[dependencies.${mod_id}]]
+    modId="samurai_dynasty"
+    mandatory=true
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+# 3D models (armor and weapons) are rendered with AzureLib 3.
+[[dependencies.${mod_id}]]
+    modId="azurelib"
+    mandatory=true
+    versionRange="[3.2,4)"
+    ordering="AFTER"
+    side="BOTH"
+
+# Enderite ingot + Enderite upgrade smithing template.
+[[dependencies.${mod_id}]]
+    modId="enderite"
+    mandatory=true
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+# Behemoth ingot / shards, and the Behemoth Moon for the set bonus.
+[[dependencies.${mod_id}]]
+    modId="behemothmoon"
+    mandatory=true
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+# Optional: attack animations (weapon_attributes) and Epic Fight weapon types (capabilities).
+[[dependencies.${mod_id}]]
+    modId="bettercombat"
+    mandatory=false
+    versionRange="[0,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="epicfight"
+    mandatory=false
+    versionRange="[0,)"
+    ordering="NONE"
+    side="BOTH"

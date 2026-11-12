@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "item": "lunardynasty:enderite_samurai_helmet"
+    },
+    "title": {
+      "translate": "advancements.lunardynasty.enderite_samurai_set.title"
+    },
+    "description": {
+      "translate": "advancements.lunardynasty.enderite_samurai_set.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "code": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "lunardynasty:enderite_samurai_piece"
+}

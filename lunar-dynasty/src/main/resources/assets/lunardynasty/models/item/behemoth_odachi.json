@@ -1,0 +1,128 @@
+{
+  "parent": "builtin/entity",
+  "gui_light": "front",
+  "textures": {
+    "particle": "lunardynasty:item/weapon/behemoth_odachi"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        1.5,
+        90.0,
+        0.0
+      ],
+      "translation": [
+        0.0,
+        2.278,
+        1.017
+      ],
+      "scale": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        -0.0,
+        -90.0,
+        0.0
+      ],
+      "translation": [
+        0.0,
+        2.304,
+        0.996
+      ],
+      "scale": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        113.76,
+        48.56,
+        -110.05
+      ],
+      "translation": [
+        -0.54,
+        0.811,
+        -4.941
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        -63.44,
+        -57.43,
+        -69.45
+      ],
+      "translation": [
+        0.989,
+        0.9,
+        -7.088
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "gui": {
+      "rotation": [
+        0,
+        0,
+        -45
+      ],
+      "translation": [
+        -3.245,
+        -3.245,
+        -0.0
+      ],
+      "scale": [
+        0.379,
+        0.379,
+        0.379
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        -45
+      ],
+      "translation": [
+        3.245,
+        -3.245,
+        0.0
+      ],
+      "scale": [
+        0.379,
+        0.379,
+        0.379
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        -45
+      ],
+      "translation": [
+        -2.107,
+        -2.107,
+        -0.0
+      ],
+      "scale": [
+        0.246,
+        0.246,
+        0.246
+      ]
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "item": "lunardynasty:enderite_samurai_chestplate"
+    },
+    "title": {
+      "translate": "advancements.lunardynasty.enderite_samurai_piece.title"
+    },
+    "description": {
+      "translate": "advancements.lunardynasty.enderite_samurai_piece.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "lunardynasty:enderite_samurai_armor"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "lunardynasty:root"
+}

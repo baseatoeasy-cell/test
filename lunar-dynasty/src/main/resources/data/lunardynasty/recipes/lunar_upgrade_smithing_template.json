@@ -1,0 +1,29 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "behemothmoon"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SIS",
+    "SNS",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "behemothmoon:behemoth_shard"
+    },
+    "I": {
+      "item": "behemothmoon:behemoth_ingot"
+    },
+    "N": {
+      "item": "minecraft:netherite_upgrade_smithing_template"
+    }
+  },
+  "result": {
+    "item": "lunardynasty:lunar_upgrade_smithing_template"
+  }
+}

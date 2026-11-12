@@ -1,0 +1,8 @@
+{
+  "type": "epicfight:sword",
+  "attributes": {
+    "common": {
+      "impact": 0.5
+    }
+  }
+}

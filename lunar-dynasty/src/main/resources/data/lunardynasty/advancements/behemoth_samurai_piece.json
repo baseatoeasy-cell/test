@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "item": "lunardynasty:behemoth_samurai_chestplate"
+    },
+    "title": {
+      "translate": "advancements.lunardynasty.behemoth_samurai_piece.title"
+    },
+    "description": {
+      "translate": "advancements.lunardynasty.behemoth_samurai_piece.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "lunardynasty:behemoth_samurai_armor"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "lunardynasty:lunar_template"
+}

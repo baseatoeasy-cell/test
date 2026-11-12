@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "samurai_dynasty:netherite_samurai_chestplate",
+      "required": false
+    },
+    {
+      "id": "samurai_dynasty:netherite_samurai_chestplate_light",
+      "required": false
+    },
+    {
+      "id": "samurai_dynasty:netherite_samurai_chestplate_master",
+      "required": false
+    }
+  ]
+}
