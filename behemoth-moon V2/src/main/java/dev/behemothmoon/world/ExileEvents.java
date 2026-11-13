@@ -1,0 +1,174 @@
+package dev.behemothmoon.world;
+
+import dev.behemothmoon.BehemothMoon;
+import dev.behemothmoon.config.BMConfig;
+import dev.behemothmoon.entity.CrescentExile;
+import dev.behemothmoon.registry.ModEntities;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.server.ServerLifecycleHooks;
+
+import javax.annotation.Nullable;
+import java.util.UUID;
+
+/**
+ * The Crescent exiles' visits (v2.6). Every two to four days (per player, in any dimension) an explorer and a
+ * sorcerer of the People of the Crescent pass by with their wheelbarrow: half the time close to the player (they walk
+ * past), half the time far away (a message tells in which direction their lantern glows). They stay a day and a half,
+ * then go on to another world. Never during a Behemoth Moon in the Overworld: they hide from the war.
+ */
+@Mod.EventBusSubscriber(modid = BehemothMoon.MOD_ID)
+public final class ExileEvents {
+
+    private static final int VIOLET = 0xC9A0FF;
+
+    private ExileEvents() {
+    }
+
+    @SubscribeEvent
+    public static void onServerTick(TickEvent.ServerTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) {
+            return;
+        }
+        MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+        if (server != null && server.getTickCount() % 20 == 0) {
+            tick(server);
+        }
+    }
+
+    private static void tick(MinecraftServer server) {
+        if (!BMConfig.getB(BMConfig.EXILES_ENABLED)) {
+            return;
+        }
+        ServerLevel overworld = server.overworld();
+        ExileData data = ExileData.get(overworld);
+        long now = overworld.getGameTime();
+        RandomSource random = overworld.random;
+        for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+            if (player.isSpectator() || !player.isAlive()) {
+                continue;
+            }
+            UUID id = player.getUUID();
+            Long next = data.next.get(id);
+            if (next == null) {
+                data.next.put(id, now + (long) ((0.5 + random.nextDouble()) * 24000L)); // the first meeting comes sooner
+                data.setDirty();
+                continue;
+            }
+            if (now < next) {
+                continue;
+            }
+            ServerLevel level = player.serverLevel();
+            if ((level == overworld && MoonTracker.isBehemothActive(overworld))
+                    || !level.getEntitiesOfClass(CrescentExile.class, player.getBoundingBox().inflate(160.0)).isEmpty()) {
+                data.next.put(id, now + 1200L); // not during the war, and not twice at once
+                data.setDirty();
+                continue;
+            }
+            boolean far = random.nextBoolean();
+            boolean met = visit(level, player, far) || visit(level, player, !far);
+            data.next.put(id, met ? now + betweenVisits(random) : now + 600L);
+            data.setDirty();
+        }
+    }
+
+    private static long betweenVisits(RandomSource random) {
+        double min = BMConfig.getD(BMConfig.EXILES_MIN_DAYS);
+        double max = Math.max(min, BMConfig.getD(BMConfig.EXILES_MAX_DAYS));
+        return (long) ((min + random.nextDouble() * (max - min)) * 24000.0);
+    }
+
+    /** Brings the exiles near (18-30 blocks) or far (60-96 blocks) from this player. False if there is no room here. */
+    public static boolean visit(ServerLevel level, ServerPlayer player, boolean far) {
+        BlockPos at = findSpot(level, player, far, level.random);
+        if (at == null) {
+            return false;
+        }
+        CrescentExile explorer = ModEntities.CRESCENT_EXILE.get().create(level);
+        if (explorer == null) {
+            return false;
+        }
+        // they come along the road, roughly across the player's way
+        float yaw = (float) (Mth.atan2(player.getZ() - at.getZ(), player.getX() - at.getX()) * Mth.RAD_TO_DEG) - 90.0F
+                + (level.random.nextBoolean() ? 70.0F : -70.0F);
+        explorer.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, yaw, 0.0F);
+        explorer.setYHeadRot(yaw);
+        explorer.setYBodyRot(yaw);
+        explorer.finalizeSpawn(level, level.getCurrentDifficultyAt(at), MobSpawnType.EVENT, null, null);
+        level.addFreshEntity(explorer);
+        explorer.setVisit(level.getServer().overworld().getGameTime() + (long) (BMConfig.getD(BMConfig.EXILES_VISIT_DAYS) * 24000.0));
+        if (far) {
+            player.sendSystemMessage(Component.translatable("behemothmoon.exile.far", direction(player, at))
+                    .withStyle(s -> s.withColor(VIOLET).withItalic(true)));
+        }
+        return true;
+    }
+
+    /** "north", "south-east"... from the player toward this spot. */
+    private static String direction(ServerPlayer player, BlockPos at) {
+        double angle = Math.toDegrees(Math.atan2(at.getX() + 0.5 - player.getX(), -(at.getZ() + 0.5 - player.getZ())));
+        String[] names = {"north", "north-east", "east", "south-east", "south", "south-west", "west", "north-west"};
+        return names[Math.floorMod((int) Math.round(angle / 45.0), 8)];
+    }
+
+    /** Solid ground with room for the three of them, not built on, not in a fluid. */
+    @Nullable
+    private static BlockPos findSpot(ServerLevel level, ServerPlayer player, boolean far, RandomSource random) {
+        double min = far ? 60.0 : 18.0;
+        double max = far ? 96.0 : 30.0;
+        boolean ceiling = level.dimensionType().hasCeiling();
+        for (int attempt = 0; attempt < 48; attempt++) {
+            double angle = random.nextDouble() * Math.PI * 2.0;
+            double distance = min + random.nextDouble() * (max - min);
+            int x = Mth.floor(player.getX() + Math.cos(angle) * distance);
+            int z = Mth.floor(player.getZ() + Math.sin(angle) * distance);
+            if (!level.hasChunkAt(new BlockPos(x, player.getBlockY(), z))) {
+                continue;
+            }
+            BlockPos spot = null;
+            if (!ceiling) {
+                int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+                if (top > level.getMinBuildHeight() + 1) {
+                    spot = new BlockPos(x, top, z);
+                }
+            } else {
+                for (int y = player.getBlockY() + 10; y >= player.getBlockY() - 20 && spot == null; y--) {
+                    BlockPos p = new BlockPos(x, y, z);
+                    if (fits(level, p)) {
+                        spot = p;
+                    }
+                }
+            }
+            if (spot == null || !fits(level, spot)) {
+                continue;
+            }
+            if (!far && Math.abs(spot.getY() - player.getY()) > 12) {
+                continue; // close by means at the player's level, not on the surface above their cave
+            }
+            return spot;
+        }
+        return null;
+    }
+
+    private static boolean fits(ServerLevel level, BlockPos pos) {
+        return CrescentExile.canStand(level, pos) && level.getBlockState(pos.above(2)).getCollisionShape(level, pos.above(2)).isEmpty()
+                && !EmissaryEvents.isBuilt(level.getBlockState(pos.below())) && level.getFluidState(pos.below()).isEmpty()
+                && !level.getBlockState(pos.below()).is(net.minecraft.world.level.block.Blocks.MAGMA_BLOCK);
+    }
+
+    /** Ticks until this player's next meeting (for the command). */
+    public static long untilNext(ServerLevel overworld, UUID player) {
+        Long next = ExileData.get(overworld).next.get(player);
+        return next == null ? -1L : Math.max(0L, next - overworld.getGameTime());
+    }
+}

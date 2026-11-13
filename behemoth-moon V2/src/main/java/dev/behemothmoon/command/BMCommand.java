@@ -59,6 +59,11 @@ public final class BMCommand {
                         .then(Commands.literal("dawn").executes(ctx -> presence(ctx.getSource(), dev.behemothmoon.world.WatcherEvents.DAWN)))
                         .then(Commands.literal("dusk").executes(ctx -> presence(ctx.getSource(), dev.behemothmoon.world.WatcherEvents.DUSK)))
                         .then(Commands.literal("none").executes(ctx -> presence(ctx.getSource(), dev.behemothmoon.world.WatcherEvents.NONE))))
+                .then(Commands.literal("exiles")
+                        .executes(ctx -> exiles(ctx.getSource(), false))
+                        .then(Commands.literal("near").executes(ctx -> exiles(ctx.getSource(), false)))
+                        .then(Commands.literal("far").executes(ctx -> exiles(ctx.getSource(), true)))
+                        .then(Commands.literal("next").executes(ctx -> exilesNext(ctx.getSource()))))
                 .then(Commands.literal("emissary")
                         .executes(ctx -> emissaryStatus(ctx.getSource()))
                         .then(Commands.literal("fought")
@@ -92,6 +97,8 @@ public final class BMCommand {
                 .append(line("/behemothmoon wave <n>", "jump to wave n of the Behemoth Moon (test)"))
                 .append(line("/behemothmoon presence <dawn|dusk|none>", "force the Presence of this day (dawn) or night (dusk) (test)"))
                 .append(line("/behemothmoon kills <n>", "set your moon kills, then /behemothmoon happyday start (test the tiers)"))
+                .append(line("/behemothmoon exiles [near|far]", "the Crescent exiles pass by now, near you or far away (test)"))
+                .append(line("/behemothmoon exiles next", "when you will next meet the Crescent exiles"))
                 .append(line("/behemothmoon emissary", "your Behemoth Moons fought, and the Emissary"))
                 .append(line("/behemothmoon emissary fought <n>", "set your Behemoth Moons fought (test)"))
                 .append(line("/behemothmoon emissary call", "the Emissary's meteorite falls near you now (test)"))
@@ -152,6 +159,25 @@ public final class BMCommand {
         if (kind == dev.behemothmoon.world.WatcherEvents.NONE) {
             source.sendSuccess(() -> Component.literal("The Presence leaves the sky.").withStyle(ChatFormatting.LIGHT_PURPLE), true);
         }
+        return 1;
+    }
+
+    private static int exiles(CommandSourceStack source, boolean far) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        net.minecraft.server.level.ServerPlayer player = source.getPlayerOrException();
+        if (!dev.behemothmoon.world.ExileEvents.visit(player.serverLevel(), player, far)) {
+            source.sendFailure(Component.literal("No room for them around you here (solid ground, open air, not built on). Move a little and try again."));
+            return 0;
+        }
+        source.sendSuccess(() -> Component.literal("The Crescent exiles pass by " + (far ? "far away." : "near you.")).withStyle(ChatFormatting.LIGHT_PURPLE), true);
+        return 1;
+    }
+
+    private static int exilesNext(CommandSourceStack source) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        net.minecraft.server.level.ServerPlayer player = source.getPlayerOrException();
+        long ticks = dev.behemothmoon.world.ExileEvents.untilNext(source.getServer().overworld(), player.getUUID());
+        String text = ticks < 0 ? "Not planned yet (in a few seconds)." : "Next meeting in about " + String.format(java.util.Locale.ROOT, "%.1f", ticks / 24000.0)
+                + " in-game day(s) (" + ticks / 20 / 60 + " min).";
+        source.sendSuccess(() -> Component.literal(text).withStyle(ChatFormatting.LIGHT_PURPLE), false);
         return 1;
     }
 

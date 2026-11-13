@@ -61,6 +61,10 @@ public final class BMConfig {
     public static final ForgeConfigSpec.IntValue EMISSARY_MOONS;
     public static final ForgeConfigSpec.IntValue EMISSARY_KILLS;
     public static final ForgeConfigSpec.BooleanValue EMISSARY_PALIERS_MASTER;
+    public static final ForgeConfigSpec.BooleanValue EXILES_ENABLED;
+    public static final ForgeConfigSpec.DoubleValue EXILES_MIN_DAYS;
+    public static final ForgeConfigSpec.DoubleValue EXILES_MAX_DAYS;
+    public static final ForgeConfigSpec.DoubleValue EXILES_VISIT_DAYS;
     public static final ForgeConfigSpec.DoubleValue WATCHER_DAWN_CHANCE;
     public static final ForgeConfigSpec.DoubleValue WATCHER_DUSK_CHANCE;
     public static final ForgeConfigSpec.BooleanValue DEEP_BURROWER_NATURAL;
@@ -697,6 +701,20 @@ public final class BMConfig {
         EMISSARY_PALIERS_MASTER = b.comment("With the Paliers mod: only moons fought once the player has reached the Master tier",
                         "(or above) count. Without Paliers, every moon fought counts.")
                 .define("count_from_paliers_master", true);
+        b.pop();
+
+        b.comment(
+                "The Crescent exiles: an explorer and a sorcerer of the People of the Crescent, fleeing the war with their",
+                "wheelbarrow, wander every dimension. Sometimes they pass near a player, sometimes far away (a message tells",
+                "where). They talk to whoever is kind, and they fight back very hard if attacked."
+        ).push("exiles");
+        EXILES_ENABLED = b.define("enabled", true);
+        EXILES_MIN_DAYS = b.comment("Shortest time between two meetings, per player (in-game days).")
+                .defineInRange("min_days_between", 2.0, 0.1, 100.0);
+        EXILES_MAX_DAYS = b.comment("Longest time between two meetings, per player (in-game days).")
+                .defineInRange("max_days_between", 4.0, 0.1, 100.0);
+        EXILES_VISIT_DAYS = b.comment("How long they stay in the world before going on to another one (in-game days).")
+                .defineInRange("visit_days", 1.5, 0.1, 30.0);
         b.pop();
 
         b.comment("Client-side settings (each player can change these in their own config).").push("client");

@@ -1,0 +1,277 @@
+package dev.behemothmoon.entity;
+
+import dev.behemothmoon.registry.ModEntities;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.AnimationState;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.FloatGoal;
+import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
+import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.ai.util.DefaultRandomPos;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
+
+import java.util.EnumSet;
+
+/**
+ * The Crescent exile sorcerer: an old astral mage. He follows the explorer; in a fight he keeps his distance and hurls
+ * astral bolts (a volley of three every third cast), blinks away from whoever comes too close, and mends the explorer's
+ * wounds. If the explorer falls, he fights on, then vanishes into another world.
+ */
+public class CrescentSorcerer extends ExileMob {
+
+    public static final byte EVENT_CAST = 92;
+
+    public final AnimationState castState = new AnimationState();
+
+    private int castCooldown = 20;
+    private int casts;
+    private int blinkCooldown;
+    private int healCooldown = 100;
+    /** The explorer fell: once the fight is over, he leaves this world. */
+    private int mourning = -1;
+
+    public CrescentSorcerer(EntityType<? extends CrescentSorcerer> type, Level level) {
+        super(type, level);
+    }
+
+    public static AttributeSupplier.Builder createAttributes() {
+        return Mob.createMobAttributes()
+                .add(Attributes.MAX_HEALTH, 110.0)
+                .add(Attributes.ARMOR, 8.0)
+                .add(Attributes.ARMOR_TOUGHNESS, 4.0)
+                .add(Attributes.MOVEMENT_SPEED, 0.28)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 0.6)
+                .add(Attributes.FOLLOW_RANGE, 32.0);
+    }
+
+    @Override
+    protected int dialogueKind() {
+        return 3;
+    }
+
+    @Override
+    protected void registerGoals() {
+        goalSelector.addGoal(0, new FloatGoal(this));
+        goalSelector.addGoal(2, new CombatGoal());
+        goalSelector.addGoal(4, new FollowPartnerGoal());
+        goalSelector.addGoal(5, new TravelGoal(0.5));
+        goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 8.0F));
+        goalSelector.addGoal(7, new RandomLookAroundGoal(this));
+        targetSelector.addGoal(1, new HurtByTargetGoal(this, ExileMob.class));
+    }
+
+    /** The explorer fell. */
+    void mourn() {
+        mourning = 0;
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (level().isClientSide()) {
+            if (random.nextInt(3) == 0) {
+                // the rune-stones shed astral sparks
+                double a = (tickCount * 0.105) + random.nextInt(3) * Mth.TWO_PI / 3.0;
+                level().addParticle(ParticleTypes.END_ROD, getX() + Math.cos(a) * 0.7, getY() + 1.0, getZ() + Math.sin(a) * 0.7, 0, 0.01, 0);
+            }
+            return;
+        }
+        if (blinkCooldown > 0) {
+            blinkCooldown--;
+        }
+        if (healCooldown > 0) {
+            healCooldown--;
+        }
+        LivingEntity target = getTarget();
+        if (target != null && blinkCooldown == 0 && distanceToSqr(target) < 3.5 * 3.5) {
+            blink(target);
+        }
+        ExileMob partner = partner();
+        if (healCooldown == 0 && partner != null && partner.getHealth() < partner.getMaxHealth() * 0.7F && distanceToSqr(partner) < 20 * 20) {
+            mend(partner);
+        }
+        if (mourning >= 0 && target == null && ++mourning > 60) {
+            leaveTheWorld();
+        }
+    }
+
+    /** Vanishes in a flash of violet light and reappears a little farther away. */
+    private void blink(LivingEntity from) {
+        ServerLevel server = (ServerLevel) level();
+        for (int i = 0; i < 16; i++) {
+            double a = random.nextDouble() * Math.PI * 2.0;
+            double d = 7.0 + random.nextDouble() * 5.0;
+            BlockPos pos = BlockPos.containing(getX() + Math.cos(a) * d, getY() + 2, getZ() + Math.sin(a) * d);
+            for (int dy = 0; dy < 6; dy++) {
+                BlockPos p = pos.below(dy);
+                if (standable(server, p) && from.distanceToSqr(Vec3.atBottomCenterOf(p)) > 36.0) {
+                    server.sendParticles(ParticleTypes.REVERSE_PORTAL, getX(), getY() + 1.0, getZ(), 40, 0.3, 0.8, 0.3, 0.1);
+                    server.playSound(null, getX(), getY(), getZ(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.HOSTILE, 1.0F, 1.4F);
+                    teleportTo(p.getX() + 0.5, p.getY(), p.getZ() + 0.5);
+                    getNavigation().stop();
+                    server.sendParticles(ParticleTypes.REVERSE_PORTAL, getX(), getY() + 1.0, getZ(), 40, 0.3, 0.8, 0.3, 0.1);
+                    blinkCooldown = 120;
+                    return;
+                }
+            }
+        }
+        blinkCooldown = 40;
+    }
+
+    /** Closes the explorer's wounds: a thread of light between them. */
+    private void mend(ExileMob partner) {
+        ServerLevel server = (ServerLevel) level();
+        partner.heal(30.0F);
+        Vec3 from = position().add(0, 1.6, 0);
+        Vec3 to = partner.position().add(0, 1.0, 0);
+        for (int i = 0; i <= 20; i++) {
+            Vec3 p = from.lerp(to, i / 20.0);
+            server.sendParticles(VIOLET, p.x, p.y, p.z, 2, 0.05, 0.05, 0.05, 0.0);
+        }
+        server.sendParticles(ParticleTypes.HAPPY_VILLAGER, to.x, to.y, to.z, 12, 0.4, 0.6, 0.4, 0.0);
+        server.playSound(null, partner.getX(), partner.getY(), partner.getZ(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 1.5F, 0.8F);
+        level().broadcastEntityEvent(this, EVENT_CAST);
+        healCooldown = 240;
+    }
+
+    /** Astral bolts: one, or a volley of three every third cast. */
+    private void cast(LivingEntity target) {
+        ServerLevel server = (ServerLevel) level();
+        level().broadcastEntityEvent(this, EVENT_CAST);
+        casts++;
+        int volley = casts % 3 == 0 ? 3 : 1;
+        Vec3 eye = getEyePosition();
+        Vec3 aim = target.getEyePosition().subtract(eye).normalize();
+        for (int i = 0; i < volley; i++) {
+            AstralBolt bolt = ModEntities.ASTRAL_BOLT.get().create(server);
+            if (bolt == null) {
+                continue;
+            }
+            float spread = volley == 1 ? 0.0F : (i - 1) * 14.0F;
+            Vec3 dir = aim.yRot(spread * Mth.DEG_TO_RAD);
+            bolt.setOwner(this);
+            bolt.setTarget(target);
+            bolt.moveTo(eye.x + dir.x * 0.8, eye.y - 0.2, eye.z + dir.z * 0.8, 0.0F, 0.0F);
+            bolt.setDeltaMovement(dir.scale(AstralBolt.SPEED));
+            server.addFreshEntity(bolt);
+        }
+        server.playSound(null, getX(), getY(), getZ(), SoundEvents.EVOKER_CAST_SPELL, SoundSource.HOSTILE, 1.2F, 1.3F);
+        server.playSound(null, getX(), getY(), getZ(), SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.HOSTILE, 1.0F, 0.7F);
+    }
+
+    @Override
+    public void handleEntityEvent(byte id) {
+        if (id == EVENT_CAST) {
+            castState.start(tickCount);
+        } else {
+            super.handleEntityEvent(id);
+        }
+    }
+
+    @Override
+    protected boolean shouldDespawnInPeaceful() {
+        return false;
+    }
+
+    /** Keeps his distance from the enemy, closes in when he cannot see it, casts. */
+    private class CombatGoal extends Goal {
+        CombatGoal() {
+            setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
+        }
+
+        @Override
+        public boolean canUse() {
+            LivingEntity target = getTarget();
+            return target != null && target.isAlive();
+        }
+
+        @Override
+        public void tick() {
+            LivingEntity target = getTarget();
+            if (target == null) {
+                return;
+            }
+            getLookControl().setLookAt(target, 30.0F, 30.0F);
+            double d = distanceTo(target);
+            boolean sees = hasLineOfSight(target);
+            if (d < 6.0) {
+                if (getNavigation().isDone()) {
+                    Vec3 away = DefaultRandomPos.getPosAway(CrescentSorcerer.this, 10, 4, target.position());
+                    if (away != null) {
+                        getNavigation().moveTo(away.x, away.y, away.z, 1.1);
+                    }
+                }
+            } else if (d > 14.0 || !sees) {
+                getNavigation().moveTo(target, 0.9);
+            } else {
+                getNavigation().stop();
+            }
+            if (castCooldown > 0) {
+                castCooldown--;
+            } else if (sees && d < 28.0) {
+                cast(target);
+                castCooldown = 40;
+            }
+        }
+
+        @Override
+        public void stop() {
+            getNavigation().stop();
+        }
+    }
+
+    /** Walks with the explorer; catches up by magic if left too far behind. */
+    private class FollowPartnerGoal extends Goal {
+        FollowPartnerGoal() {
+            setFlags(EnumSet.of(Flag.MOVE));
+        }
+
+        @Override
+        public boolean canUse() {
+            ExileMob partner = partner();
+            return getTarget() == null && !isListening() && partner != null && distanceToSqr(partner) > 4.5 * 4.5;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            ExileMob partner = partner();
+            return getTarget() == null && !isListening() && partner != null && distanceToSqr(partner) > 2.5 * 2.5;
+        }
+
+        @Override
+        public void tick() {
+            ExileMob partner = partner();
+            if (partner == null) {
+                return;
+            }
+            if (distanceToSqr(partner) > 24 * 24) {
+                BlockPos p = partner.blockPosition();
+                if (standable(level(), p)) {
+                    teleportTo(p.getX() + 0.5, p.getY(), p.getZ() + 0.5);
+                }
+                return;
+            }
+            if (tickCount % 10 == 0) {
+                getNavigation().moveTo(partner, partner.getNavigation().isInProgress() ? 0.7 : 0.6);
+            }
+        }
+
+        @Override
+        public void stop() {
+            getNavigation().stop();
+        }
+    }
+}

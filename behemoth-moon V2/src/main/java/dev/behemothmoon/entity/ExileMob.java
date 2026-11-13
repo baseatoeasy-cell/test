@@ -1,0 +1,294 @@
+package dev.behemothmoon.entity;
+
+import dev.behemothmoon.network.BMNetwork;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.AnimationState;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.entity.ai.util.DefaultRandomPos;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
+import org.joml.Vector3f;
+
+import javax.annotation.Nullable;
+import java.util.EnumSet;
+import java.util.UUID;
+
+/**
+ * The Crescent exiles (v2.6): people of the Crescent who left Behemoon to flee the war, and wander every world with
+ * their wheelbarrow - an explorer and a sorcerer. They want no trouble and talk to whoever is kind to them; but they
+ * come from the endgame moon, and whoever attacks one of them faces both, and they hit very hard.
+ * <p>
+ * This base holds what both share: their partner, the visit's end (they leave the world after a while), the dialogue,
+ * the alarm when one of them is attacked, and their wandering (they travel in one direction, they do not mill around).
+ */
+public abstract class ExileMob extends PathfinderMob {
+
+    public static final byte EVENT_GREET = 89;
+    public static final byte EVENT_TALK = 90;
+    protected static final DustParticleOptions VIOLET = new DustParticleOptions(new Vector3f(0.70F, 0.40F, 1.0F), 0.9F);
+
+    public final AnimationState idleState = new AnimationState();
+    public final AnimationState greetState = new AnimationState();
+    public final AnimationState talkState = new AnimationState();
+
+    /** The other exile of the pair (explorer <-> sorcerer). */
+    @Nullable
+    protected UUID partnerId;
+    /** Spawned by a visit (not by an egg or a command): they leave the world when it ends. */
+    protected boolean wanderer;
+    /** Game time the visit ends at. */
+    protected long expires;
+    /** Ticks they stand still after someone spoke to them. */
+    private int listening;
+    /** The way they travel (radians), kept for a while so they really go somewhere. */
+    private float heading;
+
+    protected ExileMob(EntityType<? extends ExileMob> type, Level level) {
+        super(type, level);
+        setPersistenceRequired();
+        heading = random.nextFloat() * Mth.TWO_PI;
+        xpReward = 60;
+    }
+
+    /** 2 for the explorer, 3 for the sorcerer (EmissaryScreen). */
+    protected abstract int dialogueKind();
+
+    public void setPartner(@Nullable UUID partner) {
+        this.partnerId = partner;
+    }
+
+    public void setVisit(long expires) {
+        this.wanderer = true;
+        this.expires = expires;
+    }
+
+    @Nullable
+    public ExileMob partner() {
+        if (partnerId == null || !(level() instanceof ServerLevel server)) {
+            return null;
+        }
+        Entity entity = server.getEntity(partnerId);
+        return entity instanceof ExileMob mob && mob.isAlive() ? mob : null;
+    }
+
+    @Override
+    public boolean isAlliedTo(Entity other) {
+        return other instanceof ExileMob || other instanceof ExileCart || super.isAlliedTo(other);
+    }
+
+    // ------------------------------------------------------------------ ticking
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (level().isClientSide()) {
+            idleState.startIfStopped(tickCount);
+            if (random.nextInt(4) == 0) {
+                level().addParticle(VIOLET, getRandomX(0.6), getY() + 0.4 + random.nextDouble() * 1.4, getRandomZ(0.6), 0, 0.02, 0);
+            }
+            return;
+        }
+        if (listening > 0) {
+            listening--;
+            getNavigation().stop();
+        }
+        if (tickCount % 20 == 0) {
+            if (getTarget() == null && getHealth() < getMaxHealth()) {
+                heal(2.0F); // they patch themselves up between fights
+            }
+            if (wanderer && level() instanceof ServerLevel server && server.getGameTime() > expires && getTarget() == null
+                    && server.getNearestPlayer(this, 40.0) == null) {
+                leaveTheWorld();
+            }
+        }
+    }
+
+    /** The visit is over: the sorcerer opens a way to another world, and they are gone (with their cart). */
+    public void leaveTheWorld() {
+        if (!(level() instanceof ServerLevel server)) {
+            return;
+        }
+        ExileMob partner = partner();
+        for (Entity e : new Entity[]{this, partner}) {
+            if (e != null) {
+                server.sendParticles(ParticleTypes.PORTAL, e.getX(), e.getY() + 1.0, e.getZ(), 60, 0.4, 0.8, 0.4, 0.3);
+                server.sendParticles(VIOLET, e.getX(), e.getY() + 1.0, e.getZ(), 30, 0.4, 0.8, 0.4, 0.0);
+            }
+        }
+        server.playSound(null, getX(), getY(), getZ(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.NEUTRAL, 1.0F, 0.5F);
+        onLeave(server);
+        if (partner != null) {
+            partner.onLeave(server);
+            partner.discard();
+        }
+        discard();
+    }
+
+    /** What else goes with them (the explorer takes the cart). */
+    protected void onLeave(ServerLevel server) {
+    }
+
+    // ------------------------------------------------------------------ fighting back
+
+    @Override
+    public boolean hurt(DamageSource source, float amount) {
+        boolean hurt = super.hurt(source, amount);
+        if (hurt && !level().isClientSide() && source.getEntity() instanceof LivingEntity attacker && !(attacker instanceof ExileMob)
+                && attacker.isAlive() && !(attacker instanceof Player player && (player.isCreative() || player.isSpectator()))) {
+            // whoever strikes one faces both
+            ExileMob partner = partner();
+            if (partner != null && partner.getTarget() == null) {
+                partner.setTarget(attacker);
+            }
+            if (getTarget() == null) {
+                setTarget(attacker);
+            }
+        }
+        return hurt;
+    }
+
+    // ------------------------------------------------------------------ talking
+
+    @Override
+    protected InteractionResult mobInteract(Player player, InteractionHand hand) {
+        if (!(player instanceof ServerPlayer serverPlayer) || !(level() instanceof ServerLevel)) {
+            return InteractionResult.sidedSuccess(level().isClientSide());
+        }
+        if (getTarget() == player || (partner() != null && partner().getTarget() == player)) {
+            player.displayClientMessage(Component.translatable("behemothmoon.exile.busy").withStyle(s -> s.withColor(0xC9A0FF).withItalic(true)), true);
+            return InteractionResult.CONSUME;
+        }
+        if (getTarget() != null) {
+            return InteractionResult.PASS;
+        }
+        listening = 200;
+        getNavigation().stop();
+        lookAt(player, 180.0F, 180.0F);
+        level().broadcastEntityEvent(this, EVENT_TALK);
+        ExileMob partner = partner();
+        if (partner != null && partner.distanceToSqr(this) < 64.0) {
+            partner.listening = 200;
+            partner.getNavigation().stop();
+            partner.lookAt(player, 180.0F, 180.0F);
+        }
+        BMNetwork.openEmissary(serverPlayer, getId(), dialogueKind(), 0, true, true);
+        return InteractionResult.CONSUME;
+    }
+
+    public void greet() {
+        level().broadcastEntityEvent(this, EVENT_GREET);
+    }
+
+    @Override
+    public void handleEntityEvent(byte id) {
+        switch (id) {
+            case EVENT_GREET -> greetState.start(tickCount);
+            case EVENT_TALK -> talkState.start(tickCount);
+            default -> super.handleEntityEvent(id);
+        }
+    }
+
+    public boolean isListening() {
+        return listening > 0;
+    }
+
+    // ------------------------------------------------------------------ the road
+
+    /** Travels on in one direction, a stretch at a time, sometimes turning; pauses now and then. */
+    protected class TravelGoal extends Goal {
+        private final double speed;
+        @Nullable
+        private Vec3 goal;
+
+        protected TravelGoal(double speed) {
+            this.speed = speed;
+            setFlags(EnumSet.of(Flag.MOVE));
+        }
+
+        @Override
+        public boolean canUse() {
+            if (getTarget() != null || isListening() || isVehicle() || random.nextInt(30) != 0) {
+                return false;
+            }
+            if (random.nextInt(6) == 0) {
+                heading += (random.nextFloat() - 0.5F) * Mth.HALF_PI; // the road bends
+            }
+            Vec3 ahead = position().add(Mth.cos(heading) * 16.0, 0.0, Mth.sin(heading) * 16.0);
+            goal = DefaultRandomPos.getPosTowards(ExileMob.this, 14, 6, ahead, Math.PI / 3.0);
+            if (goal == null) {
+                heading += Mth.PI * (0.5F + random.nextFloat()); // blocked: turn away
+                return false;
+            }
+            return true;
+        }
+
+        @Override
+        public void start() {
+            if (goal != null) {
+                getNavigation().moveTo(goal.x, goal.y, goal.z, speed);
+            }
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return !getNavigation().isDone() && getTarget() == null && !isListening();
+        }
+    }
+
+    // ------------------------------------------------------------------ misc
+
+    @Override
+    public boolean removeWhenFarAway(double distance) {
+        return false;
+    }
+
+    @Override
+    public boolean canBeLeashed(Player player) {
+        return false;
+    }
+
+    /** A safe spot near (x, y, z) - for the sorcerer's blink and for gathering the group. */
+    protected static boolean standable(Level level, BlockPos pos) {
+        return level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), net.minecraft.core.Direction.UP)
+                && level.getBlockState(pos).getCollisionShape(level, pos).isEmpty()
+                && level.getBlockState(pos.above()).getCollisionShape(level, pos.above()).isEmpty()
+                && level.getFluidState(pos).isEmpty();
+    }
+
+    @Override
+    public void addAdditionalSaveData(CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        if (partnerId != null) {
+            tag.putUUID("Partner", partnerId);
+        }
+        tag.putBoolean("Wanderer", wanderer);
+        tag.putLong("Expires", expires);
+        tag.putFloat("Heading", heading);
+    }
+
+    @Override
+    public void readAdditionalSaveData(CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        partnerId = tag.hasUUID("Partner") ? tag.getUUID("Partner") : null;
+        wanderer = tag.getBoolean("Wanderer");
+        expires = tag.getLong("Expires");
+        heading = tag.getFloat("Heading");
+    }
+}

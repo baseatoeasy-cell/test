@@ -1,0 +1,193 @@
+"""A Crescent exile, the sorcerer: an old astral mage of the People of the Crescent who left Behemoon with the explorer.
+A long midnight robe down to the ankles, embroidered with constellations, a tall drooping hood with a silver circlet
+and crescent, a pale lavender face with a long silver beard and glowing eyes, a staff of dark star-wood topped with a
+brass crescent that cradles a violet orb, and three rune-stones of astral light circling around him."""
+import numpy as np
+
+import crescent_explorer as ce  # noqa: F401  (registers the cr_* materials)
+from modelkit import Cube, Part
+from materials import MATERIALS, finish, face_light, smooth_noise, rgb
+from ravager import spike
+
+NAME = "crescent_sorcerer"
+CLASS = "CrescentSorcerer"
+TEX_W = 128
+
+ROBE_DARK, ROBE, ROBE_LIGHT = rgb("0f0a24"), rgb("23184a"), rgb("3e2c7a")
+STAR, STAR_HOT = rgb("cdb8ff"), rgb("ffffff")
+BEARD_DARK, BEARD = rgb("8e8aa6"), rgb("e4e1f2")
+WOOD_DARK, WOOD = rgb("1c1428"), rgb("3a2b4a")
+RUNE = rgb("b77bff")
+
+
+def robe(face, w, h, cube, rng, stars=0.06):
+    x = np.arange(w)[None, :]
+    folds = 0.5 + 0.5 * np.sin(x * 1.4 + rng.random() * 6.0)
+    t = np.clip(folds * 0.55 + smooth_noise(rng, h, w, 2.5) * 0.45, 0, 1)
+    col = ROBE_DARK * (1 - t[..., None]) + ROBE_LIGHT * t[..., None]
+    col *= face_light(face, h, w)[..., None]
+    glow = np.zeros((h, w))
+    if face != "bottom":
+        # constellations: a few stars joined by faint lines
+        pts = [(int(rng.integers(0, h)), int(rng.integers(0, w))) for _ in range(max(1, int(w * h * stars / 3)))]
+        for (yy, xx) in pts:
+            col[yy, xx] = STAR_HOT
+            glow[yy, xx] = 1.0
+            if xx + 1 < w and rng.random() < 0.5:
+                col[yy, xx + 1] = col[yy, xx + 1] * 0.5 + STAR * 0.5
+        for (yy, xx) in zip(*np.nonzero(rng.random((h, w)) < stars * 0.6)):
+            col[yy, xx] = STAR
+            glow[yy, xx] = 0.6
+    if face in ("front", "back", "left", "right") and h >= 6:
+        col[h - 1, :] = ce.BRASS_DARK
+        col[h - 2, ::2] = ce.BRASS
+    return finish(col, glow, STAR)
+
+
+def robe_plain(face, w, h, cube, rng):
+    return robe(face, w, h, cube, rng, stars=0.02)
+
+
+def hood(face, w, h, cube, rng):
+    rgba, g = robe(face, w, h, cube, rng, stars=0.03)
+    if face == "front":
+        rgba[1:, 1:-1, 3] = 0
+        g[1:, 1:-1] = 0
+    elif face == "bottom":
+        rgba[..., 3] = 0
+        g[...] = 0
+    return rgba, g
+
+
+def beard(face, w, h, cube, rng):
+    n = smooth_noise(rng, h, w, 1.0)
+    col = BEARD_DARK * (1 - n[..., None]) + BEARD * n[..., None]
+    col *= face_light(face, h, w)[..., None]
+    for xx in range(0, w, 2):
+        col[:, xx] *= 0.9
+    return finish(col)
+
+
+def wood(face, w, h, cube, rng):
+    n = smooth_noise(rng, h, w, 1.5)
+    col = WOOD_DARK * (1 - n[..., None]) + WOOD * n[..., None]
+    col *= face_light(face, h, w)[..., None]
+    glow = np.zeros((h, w))
+    if face in ("front", "back", "left", "right"):
+        for yy in range(1, h, 5):
+            col[yy, :] = RUNE
+            glow[yy, :] = 0.7
+    return finish(col, glow, RUNE)
+
+
+def rune(face, w, h, cube, rng):
+    t = np.clip(smooth_noise(rng, h, w, 1.0), 0, 1)
+    col = RUNE * (1 - t[..., None]) + STAR_HOT * t[..., None]
+    return finish(col, np.full((h, w), 1.0), col)
+
+
+MATERIALS.update({"so_robe": robe, "so_robe_plain": robe_plain, "so_hood": hood, "so_beard": beard, "so_wood": wood, "so_rune": rune})
+
+
+def face(face_name, col, glow, w, h):
+    if face_name != "front":
+        return
+    col[0:2, :, :3] *= 0.4
+    for x0 in (1, w - 3):
+        col[3, x0:x0 + 2, :3] = ce.EYE
+        glow[3, x0:x0 + 2] = [*ce.EYE_RIM, 1.0]
+
+
+def build():
+    staff = Part("staff", (-0.5, 10.5, -0.5), (30, 0, 0), cubes=[
+        Cube((-1, -24, -1), (2, 38, 2), "so_wood"),
+        Cube((-1.5, -25, -1.5), (3, 2, 3), "cr_brass"),
+        Cube((-1.5, -31, -1.5), (3, 3, 3), "cr_orb"),
+    ], children=[
+        spike("staff_horn_right", (-1.5, -25, 0), (0, 0, -35), 1, 7, "cr_brass"),
+        spike("staff_horn_left", (1.5, -25, 0), (0, 0, 35), 1, 7, "cr_brass"),
+    ])
+    right_arm = Part("right_arm", (-5, -11, 0), (-30, 0, 0), cubes=[
+        Cube((-2, -1, -2), (3, 12, 4), "so_robe_plain"),
+        Cube((-2.5, 6, -2.5), (4, 4, 5), "so_robe"),          # wide sleeve
+        Cube((-1.5, 10, -1.5), (2, 2, 3), "cr_skin"),
+    ], children=[staff])
+    left_arm = Part("left_arm", (5, -11, 0), cubes=[
+        Cube((-1, -1, -2), (3, 12, 4), "so_robe_plain"),
+        Cube((-1.5, 6, -2.5), (4, 4, 5), "so_robe"),
+        Cube((-0.5, 10, -1.5), (2, 2, 3), "cr_skin"),
+    ])
+    head = Part("head", (0, -12, 0), cubes=[
+        Cube((-4, -8, -4), (8, 8, 8), "cr_skin", decal=face),
+        Cube((-4.5, -8.5, -4.5), (9, 9, 9), "so_hood"),
+        Cube((-4.6, -6.6, -4.7), (9, 1, 9), "cr_brass"),        # circlet
+        Cube((-1, -8, -5.2), (2, 2, 1), "cr_orb"),               # its crescent gem
+        Cube((-3, -3, -4.6), (6, 4, 1), "so_beard"),
+        Cube((-2.5, 1, -4.4), (5, 4, 1), "so_beard"),
+        Cube((-1.5, 5, -4.2), (3, 3, 1), "so_beard"),
+    ], children=[
+        spike("hood_tip", (0, -8, 2), (-55, 0, 0), 3, 5, "so_hood"),
+    ])
+    collar = Part("collar", (0, -12, 0), cubes=[Cube((-5.5, -1, -3), (11, 3, 6), "so_robe")])
+    skirt = Part("skirt", (0, 0, 0), cubes=[Cube((-5, -1, -3), (10, 10, 6), "so_robe")])
+    body = Part("body", (0, -12, 0), cubes=[
+        Cube((-4, -12, -2), (8, 12, 4), "so_robe"),
+        Cube((-4.5, -1.5, -2.5), (9, 2, 5), "cr_brass"),         # belt
+    ], children=[head, collar, left_arm, right_arm, skirt])
+    right_leg = Part("right_leg", (-2, -12, 0), cubes=[Cube((-2, 0, -2), (4, 12, 4), "so_robe_plain")])
+    left_leg = Part("left_leg", (2, -12, 0), cubes=[Cube((-2, 0, -2), (4, 12, 4), "so_robe_plain")])
+    stones = Part("orbit", (0, -16, 0), children=[
+        Part("rune_a", (11, 0, 0), (0, 0, 45), cubes=[Cube((-1, -1, -1), (2, 2, 2), "so_rune")]),
+        Part("rune_b", (-5.5, -2, 9.5), (45, 0, 0), cubes=[Cube((-1, -1, -1), (2, 2, 2), "so_rune")]),
+        Part("rune_c", (-5.5, 2, -9.5), (0, 45, 45), cubes=[Cube((-1, -1, -1), (2, 2, 2), "so_rune")]),
+    ])
+    return Part("body_root", (0, 24, 0), children=[body, right_leg, left_leg, stones])
+
+
+S, L = "smooth", "linear"
+
+
+def kf(*frames, interp=S):
+    return [(t, v, interp) for t, v in frames]
+
+
+ANIMS = {
+    "IDLE": {"length": 6.0, "loop": True, "bones": {
+        "orbit": {"rot": kf((0, (0, 0, 0)), (3, (0, 180, 0)), (6, (0, 360, 0)), interp=L),
+                  "pos": kf((0, (0, 0, 0)), (3, (0, 1.5, 0)), (6, (0, 0, 0)))},
+        "body": {"rot": kf((0, (0, 0, 0)), (3, (1.5, 0, 0)), (6, (0, 0, 0)))},
+        "skirt": {"rot": kf((0, (0, 0, 0)), (3, (-2, 0, 0)), (6, (0, 0, 0)))},
+        "left_arm": {"rot": kf((0, (-10, 0, -6)), (3, (-14, 0, -9)), (6, (-10, 0, -6)))},
+    }},
+    "WALK": {"length": 1.2, "loop": True, "bones": {
+        "right_leg": {"rot": kf((0, (22, 0, 0)), (0.6, (-22, 0, 0)), (1.2, (22, 0, 0)))},
+        "left_leg": {"rot": kf((0, (-22, 0, 0)), (0.6, (22, 0, 0)), (1.2, (-22, 0, 0)))},
+        "left_arm": {"rot": kf((0, (15, 0, 0)), (0.6, (-15, 0, 0)), (1.2, (15, 0, 0)))},
+        "skirt": {"rot": kf((0, (6, 0, 0)), (0.6, (-6, 0, 0)), (1.2, (6, 0, 0)))},
+    }},
+    # casting: the staff raised and thrust toward the target, the free hand open
+    "CAST": {"length": 1.0, "loop": False, "bones": {
+        "right_arm": {"rot": kf((0, (0, 0, 0)), (0.35, (-80, 0, 0)), (0.55, (-55, 0, 0)), (1.0, (0, 0, 0)))},
+        "left_arm": {"rot": kf((0, (0, 0, 0)), (0.35, (-90, -20, 0)), (0.7, (-80, -20, 0)), (1.0, (0, 0, 0)))},
+        "body": {"rot": kf((0, (0, 0, 0)), (0.35, (-6, 0, 0)), (0.55, (6, 0, 0)), (1.0, (0, 0, 0)))},
+    }},
+    "GREET": {"length": 2.0, "loop": False, "bones": {
+        "left_arm": {"rot": kf((0, (0, 0, 0)), (0.5, (-70, 35, 0)), (1.5, (-70, 35, 0)), (2.0, (0, 0, 0)))},
+        "head": {"rot": kf((0, (0, 0, 0)), (0.6, (18, 0, 0)), (1.4, (18, 0, 0)), (2.0, (0, 0, 0)))},
+    }},
+    "TALK": {"length": 2.4, "loop": False, "bones": {
+        "left_arm": {"rot": kf((0, (0, 0, 0)), (0.5, (-55, 0, -18)), (1.2, (-48, 0, -24)), (1.9, (-55, 0, -18)), (2.4, (0, 0, 0)))},
+        "head": {"rot": kf((0, (0, 0, 0)), (0.6, (4, 0, 0)), (1.8, (4, 0, 0)), (2.4, (0, 0, 0)))},
+    }},
+}
+
+SETUP_ANIM = """
+        this.root().getAllParts().forEach(ModelPart::resetPose);
+        this.head.yRot += netHeadYaw * DEG;
+        this.head.xRot += headPitch * DEG;
+        this.animateWalk(WALK, limbSwing, limbSwingAmount, 2.0F, 2.5F);
+        this.animate(entity.idleState, IDLE, ageInTicks);
+        this.animate(entity.castState, CAST, ageInTicks);
+        this.animate(entity.greetState, GREET, ageInTicks);
+        this.animate(entity.talkState, TALK, ageInTicks);
+"""

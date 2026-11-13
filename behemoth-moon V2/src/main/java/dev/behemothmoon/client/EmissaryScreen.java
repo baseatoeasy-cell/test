@@ -28,6 +28,8 @@ public class EmissaryScreen extends Screen {
     private static final int H = 168;
     private static final int EMISSARY_PAGES = 7;
     private static final int EXPLORER_PAGES = 3;
+    /** Three pages of their own, and one about the world they are passing through. */
+    private static final int EXILE_PAGES = 4;
 
     private final int entityId;
     private final int kind;
@@ -42,7 +44,12 @@ public class EmissaryScreen extends Screen {
     private Button action;
 
     private EmissaryScreen(int entityId, int kind, int variant, boolean hasBook, boolean hasHeart, int page) {
-        super(Component.translatable(kind == 0 ? "entity.behemothmoon.selenian_emissary" : "entity.behemothmoon.crescent_explorer"));
+        super(Component.translatable(switch (kind) {
+            case 0 -> "entity.behemothmoon.selenian_emissary";
+            case 2 -> "entity.behemothmoon.crescent_exile";
+            case 3 -> "entity.behemothmoon.crescent_sorcerer";
+            default -> "entity.behemothmoon.crescent_explorer";
+        }));
         this.entityId = entityId;
         this.kind = kind;
         this.variant = variant;
@@ -64,13 +71,40 @@ public class EmissaryScreen extends Screen {
     }
 
     private int pages() {
-        return kind == 0 ? EMISSARY_PAGES : EXPLORER_PAGES;
+        return switch (kind) {
+            case 0 -> EMISSARY_PAGES;
+            case 2, 3 -> EXILE_PAGES;
+            default -> EXPLORER_PAGES;
+        };
     }
 
     private Component text(int index) {
+        if (kind == 2 || kind == 3) {
+            if (index < EXILE_PAGES - 1) {
+                return Component.translatable("behemothmoon.exile." + (kind == 2 ? "explorer" : "sorcerer") + "." + (index + 1));
+            }
+            return dimensionPage();
+        }
         String key = kind == 0 ? "behemothmoon.emissary.talk." + (index + 1)
                 : "behemothmoon.explorer." + (variant == 0 ? "a" : "b") + "." + (index + 1);
         return Component.translatable(key);
+    }
+
+    /** What the exiles say about the world they are passing through (a generic page for worlds they have no words for). */
+    private static Component dimensionPage() {
+        net.minecraft.resources.ResourceLocation dim = Minecraft.getInstance().level != null
+                ? Minecraft.getInstance().level.dimension().location() : new net.minecraft.resources.ResourceLocation("overworld");
+        String key = "behemothmoon.exile.dim." + dim.getNamespace() + "." + dim.getPath().replace('/', '.');
+        if (net.minecraft.client.resources.language.I18n.exists(key)) {
+            return Component.translatable(key);
+        }
+        StringBuilder name = new StringBuilder();
+        for (String word : dim.getPath().replace('/', '_').split("_")) {
+            if (!word.isEmpty()) {
+                name.append(name.length() > 0 ? " " : "").append(Character.toUpperCase(word.charAt(0))).append(word.substring(1));
+            }
+        }
+        return Component.translatable("behemothmoon.exile.dim.other", name.toString());
     }
 
     @Override
@@ -130,7 +164,7 @@ public class EmissaryScreen extends Screen {
         if (entity instanceof LivingEntity living) {
             int cx = left + 47;
             int cy = top + H - 14;
-            int scale = kind == 0 ? 50 : 58;
+            int scale = kind == 0 ? 50 : kind == 3 ? 54 : 58;
             InventoryScreen.renderEntityInInventoryFollowsMouse(g, cx, cy, scale, cx - mouseX, cy - 105 - mouseY, living);
         }
         // name and words

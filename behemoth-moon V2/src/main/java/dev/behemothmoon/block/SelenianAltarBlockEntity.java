@@ -21,6 +21,12 @@ public class SelenianAltarBlockEntity extends BlockEntity {
         super(ModBlocks.SELENIAN_ALTAR_ENTITY.get(), pos, state);
     }
 
+    /** The beam goes up to the sky: never cull it (otherwise it vanishes as soon as the altar leaves the screen). */
+    @Override
+    public AABB getRenderBoundingBox() {
+        return INFINITE_EXTENT_AABB;
+    }
+
     public boolean isAwake() {
         return getBlockState().hasProperty(SelenianAltarBlock.AWAKE) && getBlockState().getValue(SelenianAltarBlock.AWAKE);
     }
@@ -28,6 +34,9 @@ public class SelenianAltarBlockEntity extends BlockEntity {
     public static void serverTick(Level level, BlockPos pos, BlockState state, SelenianAltarBlockEntity altar) {
         if (!state.getValue(SelenianAltarBlock.AWAKE) || level.getGameTime() % 20 != 0) {
             return;
+        }
+        if (level.getGameTime() % 80 == 0) {
+            level.playSound(null, pos, net.minecraft.sounds.SoundEvents.BEACON_AMBIENT, net.minecraft.sounds.SoundSource.BLOCKS, 1.6F, 0.6F);
         }
         if (SelenianAltarBlock.missingPart(level, pos) != null) {
             level.setBlock(pos, state.setValue(SelenianAltarBlock.AWAKE, false), 3); // broken: the beam goes out

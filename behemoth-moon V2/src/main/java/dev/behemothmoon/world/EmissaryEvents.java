@@ -376,7 +376,7 @@ public final class EmissaryEvents {
     }
 
     /** Anything that looks built by someone: planks, bricks, glass, paths, farmland, crops, lights, furniture... */
-    private static boolean isBuilt(BlockState state) {
+    public static boolean isBuilt(BlockState state) {
         if (state.isAir()) {
             return false;
         }

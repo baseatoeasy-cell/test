@@ -1,4 +1,4 @@
-# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v2.5.2
+# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v2.6.0
 
 Ajoute **une 4ᵉ lune** à Enhanced Celestials, sans toucher aux siennes (Blood, Blue, Harvest et leurs versions « Super » restent intactes), un **Happy Day** le lendemain, et deux objets pour suivre les lunes.
 
@@ -274,8 +274,24 @@ Tout s'applique **en direct**, sauf les réglages marqués `[WORLD RESTART]` (ch
 - **Almanach** : compteur de Lunes Béhémoth valides restantes avant l'Émissaire, sur la première page et dans « Cette nuit » ; progression de la nuit pendant une Lune Béhémoth ; message clair si le palier Maître n'est pas encore atteint.
 - **Autel** : les Chroniques expliquent la construction couche par couche (avec les numéros de couche sur le schéma de côté et la liste des blocs) ; l'autel indique le bloc manquant et ses coordonnées, et montre tous les blocs fautifs avec des étincelles rouges.
 
+## 🏮 Les exilés du Croissant (v2.6.0)
+- **Qui** : un **explorateur** (manteau violet usé et rapiécé, sabre-croissant d'argent lunaire au fil violet, lanterne astrale sur le sac) et un **sorcier** (longue robe aux constellations, barbe d'argent, bâton de bois d'étoile surmonté d'un croissant et d'un orbe, trois pierres-runes qui tournent autour de lui). L'explorateur tire une **brouette** chargée du campement (tente roulée, couchage, caisse, marmite, lanterne sur perche) ; sa roue tourne quand elle roule.
+- **Où et quand** : dans **toutes les dimensions**, environ **tous les 2 à 4 jours** par joueur (la 1ʳᵉ rencontre arrive plus tôt). Une fois sur deux **près de toi** (18–30 blocs, ils passent sur la route), une fois sur deux **au loin** (60–96 blocs) avec un message : *« Far to the north-east, a violet lantern sways… »*. Jamais pendant une Lune Béhémoth dans l'Overworld. Ils voyagent vraiment (ils gardent un cap), restent **1,5 jour**, puis passent dans un autre monde (quand personne n'est à moins de 40 blocs).
+- **Dialogue** (clic droit) : 3 pages chacun (ils ne veulent pas d'ennuis, cherchent un endroit en paix, parlent de la guerre et de leur chef déchu) + **une page selon la dimension** (Overworld, Nether, End, et une page générique pour les autres mondes). Pendant le dialogue, ils s'arrêtent.
+- **Si on les attaque** : les deux ripostent, et ils sont **très forts** (ils viennent de la dimension endgame).
+  - Explorateur : 160 PV, armure 14 (robustesse 6), **16 dégâts** par coup, **bond** sur sa cible de loin, quasi insensible au recul.
+  - Sorcier : 110 PV, garde ses distances, **traits astraux** (10 dégâts magiques qui ignorent l'armure + lenteur II et faiblesse ; une volée de 3 tous les 3 sorts), **se téléporte** quand on l'approche, **soigne** l'explorateur.
+  - Ils se régénèrent hors combat. Si l'explorateur meurt, la brouette se brise et répand son chargement ; le sorcier finit le combat puis disparaît.
+- **Commandes de test** : `/behemothmoon exiles` (ou `exiles near`), `exiles far`, `exiles next`. Œufs d'apparition : *Exilé du Croissant* (fait apparaître le groupe complet) et *Sorcier du Croissant*.
+- **Config** (`[exiles]`) : `enabled`, `min_days_between` (2), `max_days_between` (4), `visit_days` (1.5).
+- **Chroniques** : un 4ᵉ paragraphe sur les exilés dans le chapitre du Peuple du Croissant.
+
+### v2.6.0 — le faisceau de l'autel
+- Il ne disparaît plus quand on lève la tête (il n'est plus « coupé » quand l'autel sort de l'écran).
+- Bien plus impressionnant : trois faisceaux l'un dans l'autre (halo turquoise large, faisceau, cœur blanc) qui respirent, des **anneaux de lumière** qui montent en tournant et se resserrent, une **double hélice** de particules, des particules aspirées depuis la dalle, des lueurs dans la hauteur, un bourdonnement, et une **onde de choc** de lumière + tonnerre au réveil. Le faisceau de départ de l'Émissaire utilise le même rendu.
+
 ## 🗺 Feuille de route (idées notées pour plus tard)
 - **La dimension Béhémoon** (endgame) : trois biomes aux transitions propres — Séléniens (plaines, forêts, rivières turquoise, deux soleils, Jardin de Jade et Temple du Grand Gardien, villages avec métiers, écuries, ateliers de magie, fermes, forges, mine), Peuple du Croissant (Mers de Régolithe violettes et transparentes, ciel gris/orange, arbres violets, camps sur îles, bateaux, marchés ; marchand, explorateur, assassin, mage ; l'ancien chef devenu monstre des grottes), Légion Écarlate (terre morne, ciel rouge, lacs de lave, dragons, arbres rouge sang, camps de guerre, navires sur une mer rouge, prisons de Séléniens, donjon de Korvath et Ysmera, château du Chef des Légions). Eau turquoise / violette / rouge. Cela veut dire : **nouveaux blocs, bois, arbres et pousses, minerais, mobs passifs et hostiles, nouvelles mécaniques**.
 - **Khar'Zuul, le Cœur Noir** : île flottante, accessible après le Chef des Légions et ses deux bras (livre + carte).
-- **Exilés du Croissant** : dans **toutes les dimensions**, on croise un **explorateur et un sorcier** du Peuple du Croissant tirant une **brouette** pleine d'affaires de campement. Clic droit : menu de dialogue — ils ne veulent pas d'ennuis et cherchent un endroit où vivre en paix, loin de la guerre.
+- **Exilés du Croissant** : ✅ faits en v2.6.0 (à enrichir : textes propres à chacune des 11 dimensions du modpack).
 - Lueur de l'armure sous Epic Fight (connu, non bloquant).

@@ -1,7 +1,6 @@
 package dev.behemothmoon.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import dev.behemothmoon.block.SelenianAltarBlockEntity;
 import dev.behemothmoon.entity.SelenianBeam;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BeaconRenderer;
@@ -24,9 +23,8 @@ public class SelenianBeamRenderer extends EntityRenderer<SelenianBeam> {
             return;
         }
         poseStack.pushPose();
-        poseStack.translate(-0.5, 0.0, -0.5); // renderBeaconBeam centres the beam on (0.5, 0.5)
-        BeaconRenderer.renderBeaconBeam(poseStack, buffers, BeaconRenderer.BEAM_LOCATION, partialTick, 1.0F, beam.level().getGameTime(),
-                0, 1024, SelenianAltarBlockEntity.BEAM_COLOR, 0.32F * s, 0.45F * s);
+        poseStack.translate(-0.5, 0.0, -0.5); // the light is centred on (0.5, 0.5)
+        SelenianLight.render(poseStack, buffers, partialTick, beam.level().getGameTime(), 0, s);
         poseStack.popPose();
     }
 

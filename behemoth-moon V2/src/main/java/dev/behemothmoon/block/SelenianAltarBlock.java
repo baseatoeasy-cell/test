@@ -105,6 +105,14 @@ public class SelenianAltarBlock extends BaseEntityBlock {
             for (int[] c : new int[][]{{-2, -2}, {2, -2}, {-2, 2}, {2, 2}}) {
                 server.sendParticles(TURQUOISE, pos.getX() + 0.5 + c[0], pos.getY() + 3.0, pos.getZ() + 0.5 + c[1], 30, 0.2, 0.3, 0.2, 0.0);
             }
+            // a shockwave of light rolling out over the ground
+            for (int i = 0; i < 72; i++) {
+                double a = Math.PI * 2.0 * i / 72.0;
+                server.sendParticles(ParticleTypes.END_ROD, pos.getX() + 0.5 + Math.cos(a) * 1.5, pos.getY() + 0.3, pos.getZ() + 0.5 + Math.sin(a) * 1.5,
+                        0, Math.cos(a), 0.02, Math.sin(a), 0.6);
+            }
+            server.sendParticles(ParticleTypes.GLOW, pos.getX() + 0.5, pos.getY() + 6.0, pos.getZ() + 0.5, 80, 0.6, 5.0, 0.6, 0.05);
+            server.playSound(null, pos, SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.BLOCKS, 1.0F, 1.6F);
             server.playSound(null, pos, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 2.0F, 0.7F);
             server.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 2.0F, 0.6F);
             server.playSound(null, pos, dev.behemothmoon.registry.ModSounds.PRESENCE_DAWN_GAZE.get(), SoundSource.BLOCKS, 2.0F, 1.0F);
@@ -213,6 +221,24 @@ public class SelenianAltarBlock extends BaseEntityBlock {
         for (int i = 0; i < 2; i++) {
             level.addParticle(ParticleTypes.END_ROD, pos.getX() + 0.5 + (random.nextDouble() - 0.5) * 0.4, pos.getY() + 1.2 + random.nextDouble() * 3.0,
                     pos.getZ() + 0.5 + (random.nextDouble() - 0.5) * 0.4, 0, 0.12, 0);
+        }
+        // a double helix of light winding up around the beam
+        double turn = (level.getGameTime() % 360L) * 0.35;
+        for (int strand = 0; strand < 2; strand++) {
+            double a = turn + strand * Math.PI;
+            level.addParticle(ParticleTypes.END_ROD, pos.getX() + 0.5 + Math.cos(a) * 1.1, pos.getY() + 1.1, pos.getZ() + 0.5 + Math.sin(a) * 1.1,
+                    -Math.sin(a) * 0.06, 0.22, Math.cos(a) * 0.06);
+        }
+        // motes drawn in from the whole platform toward the beam
+        if (random.nextInt(2) == 0) {
+            double a = random.nextDouble() * Math.PI * 2.0;
+            double r = 2.0 + random.nextDouble() * 1.5;
+            level.addParticle(TURQUOISE, pos.getX() + 0.5 + Math.cos(a) * r, pos.getY() + 0.2, pos.getZ() + 0.5 + Math.sin(a) * r,
+                    -Math.cos(a) * 0.12, 0.04, -Math.sin(a) * 0.12);
+        }
+        if (random.nextInt(4) == 0) {
+            level.addParticle(ParticleTypes.GLOW, pos.getX() + 0.5 + (random.nextDouble() - 0.5) * 1.5, pos.getY() + 4.0 + random.nextDouble() * 10.0,
+                    pos.getZ() + 0.5 + (random.nextDouble() - 0.5) * 1.5, 0, 0.05, 0);
         }
         for (int[] c : new int[][]{{-2, -2}, {2, -2}, {-2, 2}, {2, 2}}) {
             if (random.nextInt(3) == 0) {
