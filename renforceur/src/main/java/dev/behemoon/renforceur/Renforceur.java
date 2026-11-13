@@ -77,8 +77,9 @@ public class Renforceur {
         modBus.addListener(this::creativeTabs);
         modBus.addListener(this::commonSetup);
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, RenforceurConfig.SPEC);
-        // HIGHEST: only the item's own stats are doubled, not what other mods add afterwards.
-        MinecraftForge.EVENT_BUS.addListener(EventPriority.HIGHEST, Reinforcement::onAttributes);
+        // LOWEST: runs after every other mod (Attributizer, Epic Fight, Apotheosis...), so nothing can overwrite the x2
+        // and every stat the item ends up with is doubled.
+        MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, Reinforcement::onAttributes);
     }
 
     private static RegistryObject<SoundEvent> sound(String name) {
