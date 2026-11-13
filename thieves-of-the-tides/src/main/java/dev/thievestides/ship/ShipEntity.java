@@ -39,7 +39,6 @@ import net.minecraft.world.item.trading.Merchant;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.item.trading.MerchantOffers;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -82,6 +81,7 @@ public class ShipEntity extends Entity implements Merchant {
     private int avoidTicks;
     private float avoidHeading;
     private int lonelyTicks;
+    private int age;
     private boolean persistent;
     @Nullable private Player lastAttacker;
     @Nullable private ServerBossEvent bossBar;
@@ -97,8 +97,9 @@ public class ShipEntity extends Entity implements Merchant {
     public ShipEntity(EntityType<? extends ShipEntity> type, Level level, ShipClass cls) {
         super(type, level);
         this.cls = cls;
-        this.blocksBuilding = true;
+        this.blocksBuilding = false;
         this.noPhysics = true;
+        entityData.set(HEALTH, cls.maxHealth);
         if (cls.isPirate() && cls.huntLevel >= 3) {
             bossBar = new ServerBossEvent(Component.translatable("entity.thieves_tides." + cls.id), BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_10);
         }
@@ -226,6 +227,7 @@ public class ShipEntity extends Entity implements Merchant {
         steer();
         fireVolley();
         modeTicks++;
+        age++;
     }
 
     /** Re-evaluate targets and behaviour twice a second. */
@@ -262,7 +264,8 @@ public class ShipEntity extends Entity implements Merchant {
 
     private boolean atSea(Player player) {
         Entity root = player.getRootVehicle();
-        return root != player || player.isInWater() || level().getBlockState(player.blockPosition().below()).is(Blocks.WATER);
+        BlockPos p = root.blockPosition();
+        return root.isInWater() || level().getFluidState(p).is(FluidTags.WATER) || level().getFluidState(p.below()).is(FluidTags.WATER);
     }
 
     @Nullable
@@ -656,6 +659,11 @@ public class ShipEntity extends Entity implements Merchant {
     }
 
     private void tickDespawn() {
+        // Old ambient ships sail away once nobody is watching.
+        if (!persistent && age > 24000 && level().getNearestPlayer(this, 96) == null) {
+            removeWithCrew();
+            return;
+        }
         Player near = level().getNearestPlayer(this, 176);
         if (near != null) {
             lonelyTicks = 0;
@@ -829,6 +837,7 @@ public class ShipEntity extends Entity implements Merchant {
         tag.putFloat("Health", health());
         tag.putString("Mode", mode.name());
         tag.putBoolean("Persistent", persistent);
+        tag.putInt("Age", age);
         if (huntPlayer != null) tag.putUUID("Hunting", huntPlayer);
         if (landing != null) tag.put("Landing", NbtUtils.writeBlockPos(landing));
         if (offers != null) tag.put("Offers", offers.createTag());
@@ -844,6 +853,7 @@ public class ShipEntity extends Entity implements Merchant {
         }
         if (mode == Mode.RAID_WAIT || mode == Mode.RAID_APPROACH) mode = Mode.LEAVE;
         persistent = tag.getBoolean("Persistent");
+        age = tag.getInt("Age");
         if (tag.hasUUID("Hunting")) huntPlayer = tag.getUUID("Hunting");
         if (tag.contains("Landing")) landing = NbtUtils.readBlockPos(tag.getCompound("Landing"));
         if (tag.contains("Offers", Tag.TAG_COMPOUND)) offers = new MerchantOffers(tag.getCompound("Offers"));

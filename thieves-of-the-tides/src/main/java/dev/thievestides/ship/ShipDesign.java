@@ -147,6 +147,8 @@ public final class ShipDesign {
         BlockState sail = cls.sail().defaultBlockState();
         int mainMastZ = 0;
         int mainTop = 0;
+        int foreMastZ = 0;
+        int foreTop = 0;
         for (int i = 0; i < mastT.length; i++) {
             int mz = minZ + (int) Math.round(mastT[i] * (len - 1));
             boolean main = mastT.length == 1 || i == mastT.length / 2;
@@ -157,8 +159,24 @@ public final class ShipDesign {
                 mainMastZ = mz;
                 mainTop = top;
             }
+            if (i == mastT.length - 1) {
+                foreMastZ = mz;
+                foreTop = top;
+            }
             int sailBottom = depth + 3;
             int span = (top - 1) - sailBottom;
+            if (cls.masts == 1) {
+                // Sloop: fore-and-aft (gaff) mainsail with a boom, along the centre line.
+                int boom = Math.max(3, (int) Math.round(len * 0.42));
+                BlockState boomLog = Blocks.STRIPPED_SPRUCE_LOG.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Z);
+                for (int k = 1; k <= boom; k++) blocks.put(new BlockPos(0, sailBottom, mz - k), boomLog);
+                for (int y = sailBottom + 1; y <= top - 2; y++) {
+                    double f = (double) (y - sailBottom) / Math.max(1, top - 2 - sailBottom);
+                    int reach = (int) Math.round(boom * (1.0 - 0.45 * f));
+                    for (int k = 1; k <= reach; k++) blocks.put(new BlockPos(0, y, mz - k), sail);
+                }
+                continue;
+            }
             int rows = cls.sailRows;
             int rowHeight = Math.max(2, span / rows);
             int halfSpan = Math.max(2, cls.beam / 2 + 1);
@@ -185,6 +203,17 @@ public final class ShipDesign {
                 }
             }
         }
+        // Jib: triangular sail from the foremast down to the tip of the bowsprit.
+        int tipZ = maxZ + spritLen;
+        int tipY = depth + 2;
+        int jibTop = foreTop - 2;
+        for (int z = foreMastZ + 3; z < tipZ; z++) {
+            double f = (double) (z - foreMastZ) / (tipZ - foreMastZ);
+            int yTop = (int) Math.round(jibTop + (tipY - jibTop) * f);
+            int sheer = z >= maxZ - 1 ? 1 : 0;
+            for (int y = depth + 3 + sheer; y <= yTop; y++) blocks.putIfAbsent(new BlockPos(0, y, z), sail);
+        }
+
         // Flag streaming aft from the main mast.
         for (int k = 1; k <= 3; k++) {
             for (int h = 1; h <= 2; h++) {
