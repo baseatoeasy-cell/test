@@ -1,0 +1,11 @@
+{
+  "itemGroup.behemoon_backpacks": "Behemoon - Backpacks",
+  "item.behemoon_backpacks.enderite_backpack": "Enderite Backpack",
+  "block.behemoon_backpacks.enderite_backpack": "Enderite Backpack",
+  "item.behemoon_backpacks.behemoth_backpack": "Behemoth Backpack",
+  "block.behemoon_backpacks.behemoth_backpack": "Behemoth Backpack",
+  "item.behemoon_backpacks.stack_upgrade_enderite_tier": "Stack Upgrade Tier Enderite",
+  "item.behemoon_backpacks.stack_upgrade_enderite_tier.tooltip": "Multiplies the number of stacks that can fit in a slot by 32",
+  "item.behemoon_backpacks.stack_upgrade_behemoth_tier": "Stack Upgrade Tier Behemoth",
+  "item.behemoon_backpacks.stack_upgrade_behemoth_tier.tooltip": "Multiplies the number of stacks that can fit in a slot by 64"
+}

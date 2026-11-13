@@ -1,0 +1,15 @@
+{
+  "block.renforceur.reinforcer": "Renforceur",
+  "container.renforceur.reinforcer": "Renforceur",
+  "gui.renforceur.button": "Renforcer",
+  "gui.renforceur.levels": "%s niveaux",
+  "gui.renforceur.done": "%s a été renforcé !",
+  "gui.renforceur.status.empty": "Place une armure ou une arme",
+  "gui.renforceur.status.already": "Cet objet est déjà renforcé",
+  "gui.renforceur.status.behemoth": "Les objets de Béhémoth ne peuvent pas être renforcés",
+  "gui.renforceur.status.invalid": "Cet objet ne peut pas être renforcé",
+  "gui.renforceur.status.materials": "Matériaux manquants",
+  "gui.renforceur.status.levels": "Pas assez de niveaux d'expérience",
+  "gui.renforceur.status.ready": "Prêt : toutes les stats seront doublées",
+  "tooltip.renforceur.reinforced": "✦ Renforcé (stats ×2)"
+}

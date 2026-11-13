@@ -1,0 +1,6 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "behemoon_backpacks:item/stack_upgrade_behemoth_tier"
+  }
+}

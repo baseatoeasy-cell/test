@@ -1,0 +1,11 @@
+{
+  "itemGroup.behemoon_backpacks": "Behemoon - Sacs à dos",
+  "item.behemoon_backpacks.enderite_backpack": "Sac à dos en Enderite",
+  "block.behemoon_backpacks.enderite_backpack": "Sac à dos en Enderite",
+  "item.behemoon_backpacks.behemoth_backpack": "Sac à dos de Béhémoth",
+  "block.behemoon_backpacks.behemoth_backpack": "Sac à dos de Béhémoth",
+  "item.behemoon_backpacks.stack_upgrade_enderite_tier": "Module d'empilement en Enderite",
+  "item.behemoon_backpacks.stack_upgrade_enderite_tier.tooltip": "Multiplie le nombre d'objets par emplacement par 32",
+  "item.behemoon_backpacks.stack_upgrade_behemoth_tier": "Module d'empilement de Béhémoth",
+  "item.behemoon_backpacks.stack_upgrade_behemoth_tier.tooltip": "Multiplie le nombre d'objets par emplacement par 64"
+}

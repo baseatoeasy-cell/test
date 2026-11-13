@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "behemothmoon"
+    }
+  ],
+  "pattern": [
+    "NNN",
+    "NSN",
+    "NNN"
+  ],
+  "key": {
+    "N": {
+      "item": "behemothmoon:behemoth_block"
+    },
+    "S": {
+      "item": "behemoon_backpacks:stack_upgrade_enderite_tier"
+    }
+  },
+  "result": {
+    "item": "behemoon_backpacks:stack_upgrade_behemoth_tier"
+  }
+}

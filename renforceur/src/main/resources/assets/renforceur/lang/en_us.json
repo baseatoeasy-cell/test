@@ -1,0 +1,15 @@
+{
+  "block.renforceur.reinforcer": "Reinforcer",
+  "container.renforceur.reinforcer": "Reinforcer",
+  "gui.renforceur.button": "Reinforce",
+  "gui.renforceur.levels": "%s levels",
+  "gui.renforceur.done": "%s has been reinforced!",
+  "gui.renforceur.status.empty": "Insert armor or a weapon",
+  "gui.renforceur.status.already": "This item is already reinforced",
+  "gui.renforceur.status.behemoth": "Behemoth items cannot be reinforced",
+  "gui.renforceur.status.invalid": "This item cannot be reinforced",
+  "gui.renforceur.status.materials": "Missing materials",
+  "gui.renforceur.status.levels": "Not enough experience levels",
+  "gui.renforceur.status.ready": "Ready: every stat will be doubled",
+  "tooltip.renforceur.reinforced": "✦ Reinforced (stats ×2)"
+}

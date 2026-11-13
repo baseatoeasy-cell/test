@@ -1,0 +1,21 @@
+{
+  "type": "sophisticatedbackpacks:smithing_backpack_upgrade",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "enderite"
+    }
+  ],
+  "template": {
+    "item": "enderite:enderite_upgrade_smithing_template"
+  },
+  "base": {
+    "item": "sophisticatedbackpacks:netherite_backpack"
+  },
+  "addition": {
+    "item": "enderite:enderite_ingot"
+  },
+  "result": {
+    "item": "behemoon_backpacks:enderite_backpack"
+  }
+}
