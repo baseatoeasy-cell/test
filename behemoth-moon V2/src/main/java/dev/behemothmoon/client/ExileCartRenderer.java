@@ -30,7 +30,19 @@ public class ExileCartRenderer extends EntityRenderer<ExileCart> {
     @Override
     public void render(ExileCart cart, float yaw, float partialTick, PoseStack pose, MultiBufferSource buffers, int light) {
         pose.pushPose();
-        pose.mulPose(Axis.YP.rotationDegrees(180.0F - Mth.rotLerp(partialTick, cart.yRotO, cart.getYRot())));
+        float bodyYaw = Mth.rotLerp(partialTick, cart.yRotO, cart.getYRot());
+        dev.behemothmoon.entity.CrescentExile holder = cart.heldBy();
+        if (holder != null) {
+            // held: drawn exactly behind his hands, with his own smoothed position and turn (no lag, no drift)
+            bodyYaw = Mth.rotLerp(partialTick, holder.yBodyRotO, holder.yBodyRot);
+            double hx = Mth.lerp(partialTick, holder.xOld, holder.getX());
+            double hy = Mth.lerp(partialTick, holder.yOld, holder.getY());
+            double hz = Mth.lerp(partialTick, holder.zOld, holder.getZ());
+            net.minecraft.world.phys.Vec3 back = net.minecraft.world.phys.Vec3.directionFromRotation(0.0F, bodyYaw).scale(-dev.behemothmoon.entity.ExileCart.DISTANCE);
+            pose.translate(hx + back.x - Mth.lerp(partialTick, cart.xOld, cart.getX()), hy - Mth.lerp(partialTick, cart.yOld, cart.getY()),
+                    hz + back.z - Mth.lerp(partialTick, cart.zOld, cart.getZ()));
+        }
+        pose.mulPose(Axis.YP.rotationDegrees(180.0F - bodyYaw));
         pose.scale(-1.0F, -1.0F, 1.0F);
         pose.translate(0.0F, -1.501F, 0.0F);
         model.setupAnim(cart, 0.0F, 0.0F, cart.tickCount + partialTick, 0.0F, 0.0F);
@@ -40,6 +52,12 @@ public class ExileCartRenderer extends EntityRenderer<ExileCart> {
                 1.0F, 1.0F, 1.0F, 1.0F);
         pose.popPose();
         super.render(cart, yaw, partialTick, pose, buffers, light);
+    }
+
+    /** Drawn with its holder: never culled on its own while held. */
+    @Override
+    public boolean shouldRender(ExileCart cart, net.minecraft.client.renderer.culling.Frustum frustum, double x, double y, double z) {
+        return cart.heldBy() != null || super.shouldRender(cart, frustum, x, y, z);
     }
 
     @Override

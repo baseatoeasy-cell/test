@@ -39,6 +39,8 @@ public class ExileCart extends Entity {
     /** Held by the handles (tilted up) or resting on its feet. */
     private static final EntityDataAccessor<Boolean> HELD = SynchedEntityData.defineId(ExileCart.class, EntityDataSerializers.BOOLEAN);
     private static final float HELD_TILT = -14.0F * Mth.DEG_TO_RAD;
+    /** The explorer's network id, so the client can draw the cart right behind his hands. */
+    private static final EntityDataAccessor<Integer> LEADER_ID = SynchedEntityData.defineId(ExileCart.class, EntityDataSerializers.INT);
 
     @Nullable
     private UUID leaderId;
@@ -76,8 +78,6 @@ public class ExileCart extends Entity {
 
     @Override
     public void tick() {
-        double ox = getX();
-        double oz = getZ();
         super.tick();
         if (level().isClientSide()) {
             wheelO = wheel;
@@ -98,10 +98,12 @@ public class ExileCart extends Entity {
                 discard(); // the explorer went to another world (or the chunk he is in is not loaded)
             }
             entityData.set(HELD, false);
+            entityData.set(LEADER_ID, -1);
             settle();
             return;
         }
         lonely = 0;
+        entityData.set(LEADER_ID, leader.getId());
         boolean attached = leader.getTarget() == null && leader.distanceToSqr(this) < (DISTANCE + ATTACH) * (DISTANCE + ATTACH);
         leader.setPulling(attached);
         entityData.set(HELD, attached);
@@ -109,14 +111,21 @@ public class ExileCart extends Entity {
             settle();
             return;
         }
-        // roll behind him, turned the way he walks
-        float yaw = Mth.approachDegrees(getYRot(), leader.yBodyRot, 12.0F);
+        // roll behind him, turned the way he faces (the client draws it exactly behind his hands, see heldBy)
+        float yaw = leader.yBodyRot;
         Vec3 back = Vec3.directionFromRotation(0.0F, yaw).scale(-DISTANCE);
-        double tx = leader.getX() + back.x;
-        double tz = leader.getZ() + back.z;
-        double ty = groundAt(tx, leader.getY(), tz);
         setYRot(yaw);
-        setPos(Mth.lerp(0.6, ox, tx), Mth.lerp(0.5, getY(), ty), Mth.lerp(0.6, oz, tz));
+        setPos(leader.getX() + back.x, leader.getY(), leader.getZ() + back.z);
+    }
+
+    /** Client: the explorer holding it by the handles, if he does right now. */
+    @Nullable
+    public CrescentExile heldBy() {
+        if (!entityData.get(HELD)) {
+            return null;
+        }
+        Entity entity = level().getEntity(entityData.get(LEADER_ID));
+        return entity instanceof CrescentExile exile && exile.isAlive() ? exile : null;
     }
 
     /** Falls down to the ground under it, if there is nothing beneath. */
@@ -177,6 +186,7 @@ public class ExileCart extends Entity {
     @Override
     protected void defineSynchedData() {
         entityData.define(HELD, true);
+        entityData.define(LEADER_ID, -1);
     }
 
     @Override

@@ -65,6 +65,7 @@ public final class BMConfig {
     public static final ForgeConfigSpec.DoubleValue EXILES_MIN_DAYS;
     public static final ForgeConfigSpec.DoubleValue EXILES_MAX_DAYS;
     public static final ForgeConfigSpec.DoubleValue EXILES_VISIT_DAYS;
+    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> EXILES_EXCLUDED_DIMENSIONS;
     public static final ForgeConfigSpec.DoubleValue WATCHER_DAWN_CHANCE;
     public static final ForgeConfigSpec.DoubleValue WATCHER_DUSK_CHANCE;
     public static final ForgeConfigSpec.BooleanValue DEEP_BURROWER_NATURAL;
@@ -715,6 +716,11 @@ public final class BMConfig {
                 .defineInRange("max_days_between", 4.0, 0.1, 100.0);
         EXILES_VISIT_DAYS = b.comment("How long they stay in the world before going on to another one (in-game days).")
                 .defineInRange("visit_days", 1.5, 0.1, 30.0);
+        EXILES_EXCLUDED_DIMENSIONS = b.comment("Dimensions where they never appear (regular expressions on the dimension id).",
+                        "They come to every other world: the Nether, the End, the Aether, the Twilight Forest...")
+                .defineListAllowEmpty("excluded_dimensions", List.of(
+                        "minecraft:overworld", "ae2:spatial_storage", "irons_spellbooks:pocket_dimension", "flying_stuff:.*"),
+                        o -> o instanceof String);
         b.pop();
 
         b.comment("Client-side settings (each player can change these in their own config).").push("client");
@@ -954,5 +960,21 @@ public final class BMConfig {
         } catch (NumberFormatException e) {
             return fallback;
         }
+    }
+
+    /** Whether the Crescent exiles may appear in this dimension. */
+    public static boolean exilesAllowedIn(String dimension) {
+        for (String pattern : get(EXILES_EXCLUDED_DIMENSIONS)) {
+            try {
+                if (dimension.matches(pattern.trim())) {
+                    return false;
+                }
+            } catch (java.util.regex.PatternSyntaxException e) {
+                if (dimension.equals(pattern.trim())) {
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 }

@@ -1,4 +1,4 @@
-# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v2.6.1
+# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v2.6.2
 
 Ajoute **une 4ᵉ lune** à Enhanced Celestials, sans toucher aux siennes (Blood, Blue, Harvest et leurs versions « Super » restent intactes), un **Happy Day** le lendemain, et deux objets pour suivre les lunes.
 
@@ -277,7 +277,7 @@ Tout s'applique **en direct**, sauf les réglages marqués `[WORLD RESTART]` (ch
 ## 🏮 Les exilés du Croissant (v2.6.0, revus en v2.6.1)
 - **Qui** : des **éclaireurs** du Peuple du Croissant, envoyés **par paires** dans tous les mondes par les anciens pour trouver une terre où vivre loin de la guerre (leurs camps des Mers de Régolithe tiennent encore… pour l'instant). Un **explorateur** (manteau violet usé et rapiécé, sabre-croissant d'argent lunaire au fourreau sur la hanche) et un **sorcier** (robe aux constellations, barbe d'argent, bâton au croissant et à l'orbe, trois pierres-runes qui tournent autour de lui). L'explorateur tire la **brouette** du campement **à deux mains** derrière lui (poignées levées) ; quand il la lâche, elle se pose sur ses pieds.
 - **Où et quand** : dans **toutes les dimensions sauf l'Overworld** (Nether, End, Aether, etc.), environ **tous les 2 à 4 jours** par joueur ; quand c'est l'heure et que tu es hors de l'Overworld, ils arrivent dans la minute ou les deux. **Chaque joueur a ses propres rencontres** : plusieurs paires peuvent errer sur le serveur en même temps, dans des dimensions différentes. Une fois sur deux près de toi (18–30 blocs), une fois sur deux au loin (60–96 blocs) avec un message de direction. Ils restent **1,5 jour** puis repartent : ils ne restent jamais immobiles longtemps, de peur que le **Chef des Légions** les retrouve.
-- **Dialogue** (clic droit) : 3 pages chacun + une page selon la dimension (Nether, End, et une page générique avec le nom du monde pour les autres).
+- **Dialogue** (clic droit) : 3 pages chacun + **une page propre à chacune des 11 dimensions** du modpack : Nether, End, Aether, Twilight Forest, Undergarden, Bumblezone, Otherside, Eternal Starlight, Trias, Jurassique, Crétacé (et une page générique avec le nom du monde pour toute autre dimension).
 - **Combat** (ils viennent de la zone endgame, plus forts qu'un Ravageur Béhémoth) — dégâts **propres au mod, identiques quelle que soit la difficulté** (ils blessent même en Paisible) :
   - **Explorateur** : 280 PV, armure 20 (robustesse 10), **26 dégâts** par coup, quasi insensible au recul. Il **dégaine** (le sabre passe du fourreau à la main), prend sa **garde**, **bondit** de loin, et enchaîne trois coups avec une vraie préparation : **taille diagonale** (touche aussi les monstres autour), **balayage horizontal** (idem), **estoc en fente**. Jamais deux fois le même coup d'affilée.
   - **Sorcier** : 200 PV, armure 12, garde ses distances, **traits astraux** (16 dégâts qui ignorent l'armure + lenteur II + faiblesse II ; volée de 3 tous les 3 sorts), **téléportation** quand on l'approche, **soin** de l'explorateur (+50 PV).
@@ -285,7 +285,12 @@ Tout s'applique **en direct**, sauf les réglages marqués `[WORLD RESTART]` (ch
 - **Les monstres** : tout monstre hostile qui chasse les joueurs chasse aussi les exilés (zombies, squelettes, blazes, ghasts, slimes…) ; eux tuent les monstres qui s'en prennent à eux. Les neutres (endermen, piglins zombifiés) ne sont pas concernés.
 - **Sons** : l'explorateur a une voix de guerrier et un bruit de mailles sous son manteau quand il est touché ; le sorcier une voix de vieil homme et sa protection d'étoiles qui tinte.
 - **Commandes de test** : `/behemothmoon exiles` (ou `near`), `exiles far` (marchent aussi dans l'Overworld pour tester), `exiles next`. Œufs : *Exilé du Croissant* (groupe complet) et *Sorcier du Croissant*.
-- **Config** (`[exiles]`) : `enabled`, `min_days_between` (2), `max_days_between` (4), `visit_days` (1.5).
+- **Config** (`[exiles]`) : `enabled`, `min_days_between` (2), `max_days_between` (4), `visit_days` (1.5), `excluded_dimensions` (Overworld, stockage spatial AE2, dimension de poche d'Iron's Spells, Flying Stuff).
+
+### v2.6.2
+- **Brouette** : côté client, elle est dessinée exactement derrière les mains de l'explorateur (même position lissée, même rotation du corps) : plus de décalage ni de brouette « à côté » quand il tourne.
+- **Animations** : les coups et le bond s'arrêtent vraiment à la fin (avant, leur dernière pose — la garde — restait collée sur lui après le combat, d'où la marche bizarre et les poses fausses).
+- **Dimensions** : les 11 dimensions du modpack ont chacune leur texte ; les dimensions techniques sont exclues (configurable).
 
 ### v2.6.0 — le faisceau de l'autel
 - Il ne disparaît plus quand on lève la tête (il n'est plus « coupé » quand l'autel sort de l'écran).

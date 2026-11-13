@@ -70,7 +70,7 @@ public final class ExileEvents {
                 continue;
             }
             ServerLevel level = player.serverLevel();
-            if (now < next || level == overworld || random.nextInt(90) != 0) {
+            if (now < next || !BMConfig.exilesAllowedIn(level.dimension().location().toString()) || random.nextInt(90) != 0) {
                 continue; // never in the Overworld; once due, they show up within a minute or two in another world
             }
             if (!level.getEntitiesOfClass(CrescentExile.class, player.getBoundingBox().inflate(160.0)).isEmpty()) {

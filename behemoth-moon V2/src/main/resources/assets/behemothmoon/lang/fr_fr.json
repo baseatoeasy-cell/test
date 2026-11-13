@@ -475,5 +475,14 @@
   "death.attack.behemothmoon.crescent_blade.item": "%1$s a été fauché par %2$s avec %3$s",
   "death.attack.behemothmoon.astral_bolt": "%1$s a été foudroyé par la lumière astrale de %2$s",
   "death.attack.behemothmoon.astral_bolt.player": "%1$s a été foudroyé par la lumière des étoiles en combattant %2$s",
-  "death.attack.behemothmoon.astral_bolt.item": "%1$s a été foudroyé par %2$s avec %3$s"
+  "death.attack.behemothmoon.astral_bolt.item": "%1$s a été foudroyé par %2$s avec %3$s",
+  "behemothmoon.exile.dim.aether.the_aether": "Des îles qui flottent dans un ciel sans fin... Toute cette lumière rappelle aux anciens les terres séléniennes. Mais les gens des nuages surveillent les étrangers, et un vent pareil emporterait nos tentes. Magnifique, mais pas pour nous.",
+  "behemothmoon.exile.dim.twilightforest.twilight_forest": "Une forêt où c'est toujours le crépuscule... Bonne pour se cacher, je te l'accorde : la Légion se perdrait entre ces arbres. Mais ici les arbres ont des yeux, et quelque chose d'énorme dort dans chaque clairière. Nous continuons.",
+  "behemothmoon.exile.dim.undergarden.undergarden": "Tout un monde sous la pierre, avec ses étranges jardins. Et pas de ciel du tout... Notre peuple est enfant des étoiles, nous dépéririons sans elles. Et ce qui rampe ici est plus affamé que les molosses de la Légion.",
+  "behemothmoon.exile.dim.the_bumblezone.the_bumblezone": "Un monde fait de miel et d'abeilles ! Mon vieil ami a ri pour la première fois depuis des mois. Ça sent merveilleusement bon... mais nous sommes bien trop grands pour ces galeries, et les abeilles n'aiment pas les invités qui s'attardent.",
+  "behemothmoon.exile.dim.deeperdarker.otherside": "L'obscurité, et quelque chose qui écoute. Parle doucement, voyageur. Nous sommes passés ici par erreur, et nous repartons dès que le chemin se rouvre. Rien ne devrait vivre ici... pas même nous.",
+  "behemothmoon.exile.dim.eternal_starlight.starlight": "Un ciel plein d'étoiles, même le jour... Un instant, j'ai cru que nous étions rentrés. Cette terre répond aux étoiles comme Béhémoon ; les anciens voudront l'apprendre. Mais une terre si proche des étoiles, c'est une terre que la Légion pourrait atteindre.",
+  "behemothmoon.exile.dim.prehistoricfauna.triassic": "Ces bêtes sont plus vieilles que toutes les guerres... La terre est chaude et sauvage, et personne ici n'a jamais entendu parler de la Légion. Mais notre campement ne tiendrait pas une nuit avec de telles mâchoires autour. Nous le notons, et nous repartons.",
+  "behemothmoon.exile.dim.prehistoricfauna.jurassic": "Des forêts de fougères, et des bêtes hautes comme des tours : le sol tremble quand elles marchent. Un monde sans bannières ni armées... seulement la faim. Plus honnête que la Légion, peut-être. Mais pas un endroit où élever des enfants.",
+  "behemothmoon.exile.dim.prehistoricfauna.cretaceous": "Ici les bêtes sont encore plus grandes, et plus malignes aussi. Quelque chose nous a suivis toute une journée. Je préférerais affronter les molosses de la Légion plutôt que revivre ça. Ce monde n'est pas pour notre peuple."
 }

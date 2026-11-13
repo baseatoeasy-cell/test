@@ -475,5 +475,14 @@
   "death.attack.behemothmoon.crescent_blade.item": "%1$s was cut down by %2$s using %3$s",
   "death.attack.behemothmoon.astral_bolt": "%1$s was struck down by %2$s's starlight",
   "death.attack.behemothmoon.astral_bolt.player": "%1$s was struck down by starlight while fighting %2$s",
-  "death.attack.behemothmoon.astral_bolt.item": "%1$s was struck down by %2$s using %3$s"
+  "death.attack.behemothmoon.astral_bolt.item": "%1$s was struck down by %2$s using %3$s",
+  "behemothmoon.exile.dim.aether.the_aether": "Islands floating in an endless sky... All this light reminds the elders of the Selenian lands. But the folk of the clouds watch strangers closely, and a wind this strong would carry our tents away. Beautiful, but not for us.",
+  "behemothmoon.exile.dim.twilightforest.twilight_forest": "A forest where it is always dusk... Good for hiding, I grant you: the Legion would lose itself among these trees. But the trees here have eyes, and something huge sleeps in every clearing. We keep walking.",
+  "behemothmoon.exile.dim.undergarden.undergarden": "A whole world under the stone, with its own strange gardens. And no sky at all... Our people are children of the stars; we would wither without them. And what crawls down here is hungrier than the Legion's molosses.",
+  "behemothmoon.exile.dim.the_bumblezone.the_bumblezone": "A world made of honey and bees! My old friend laughed for the first time in months. It smells wonderful... but we are far too big for these halls, and the bees do not like guests who stay.",
+  "behemothmoon.exile.dim.deeperdarker.otherside": "Darkness, and something that listens. Speak softly, traveller. We came through here by mistake, and we leave the moment the path reopens. Nothing should live here... not even us.",
+  "behemothmoon.exile.dim.eternal_starlight.starlight": "A sky full of stars, even by day... For a moment I thought we were home. This land answers to the stars like Behemoon does; the elders will want to hear of it. But a land so close to the stars is a land the Legion could reach.",
+  "behemothmoon.exile.dim.prehistoricfauna.triassic": "These beasts are older than any war... The land is warm and wild, and nobody here has ever heard of the Legion. But our camp would not last a night with such jaws around. We note it down, and we move on.",
+  "behemothmoon.exile.dim.prehistoricfauna.jurassic": "Forests of ferns, and beasts as tall as towers: the ground shakes when they walk. A world without banners or armies... only hunger. More honest than the Legion, perhaps. Still no place to raise children.",
+  "behemothmoon.exile.dim.prehistoricfauna.cretaceous": "Here the beasts are even bigger, and cleverer too. Something followed us for a whole day. I would rather face the Legion's molosses than that again. This world is not for our people."
 }

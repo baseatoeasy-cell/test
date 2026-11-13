@@ -211,6 +211,13 @@ public class CrescentExile extends ExileMob {
         } else {
             pullState.stop();
         }
+        if (tickCount >= busyUntil) {
+            // a strike or a leap is a one-shot move: once over it must stop, or its last pose would stay on him
+            attackAState.stop();
+            attackBState.stop();
+            attackCState.stop();
+            leapState.stop();
+        }
         if (isArmed() && tickCount >= busyUntil) {
             guardState.startIfStopped(tickCount);
         } else if (!isArmed()) {
