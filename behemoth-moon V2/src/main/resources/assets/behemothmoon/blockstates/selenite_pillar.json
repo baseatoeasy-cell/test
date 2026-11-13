@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "behemothmoon:block/selenite_pillar"
+    },
+    "axis=z": {
+      "model": "behemothmoon:block/selenite_pillar_horizontal",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "behemothmoon:block/selenite_pillar_horizontal",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

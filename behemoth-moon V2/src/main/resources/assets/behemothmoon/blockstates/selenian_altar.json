@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "awake=false": {
+      "model": "behemothmoon:block/selenian_altar"
+    },
+    "awake=true": {
+      "model": "behemothmoon:block/selenian_altar"
+    }
+  }
+}

@@ -88,6 +88,14 @@ TREE = {
     "meteor_beacon_full": ("meteor_beacon", "behemothmoon:behemoth_block", "challenge", "legendary",
                            {"beacon": event("meteor_beacon_full")}, "any"),
 
+    # v2.5: the Selenian Emissary
+    "selenian_emissary": ("survived_behemoth_moon", "behemothmoon:selenite", "challenge", "legendary",
+                          {"star": event("selenian_emissary")}, "any"),
+    "chronicles": ("selenian_emissary", "behemothmoon:chronicles_of_behemoon", "goal", "epic",
+                   {"book": event("chronicles")}, "any"),
+    "selenian_altar": ("chronicles", "behemothmoon:selenian_altar", "challenge", "legendary",
+                       {"altar": event("selenian_altar")}, "any"),
+
     "lunar_book": ("behemoth_shard", "minecraft:enchanted_book", "task", "rare",
                    {"colossus_slayer": book("colossus_slayer"), "starfall": book("starfall"),
                     "lunar_aegis": book("lunar_aegis")}, "any"),

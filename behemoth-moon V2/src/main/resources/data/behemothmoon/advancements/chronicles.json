@@ -1,0 +1,34 @@
+{
+  "parent": "behemothmoon:selenian_emissary",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:chronicles_of_behemoon"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.chronicles.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.chronicles.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "book": {
+      "trigger": "behemothmoon:event",
+      "conditions": {
+        "event": "chronicles"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "book"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

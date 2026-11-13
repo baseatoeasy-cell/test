@@ -20,7 +20,7 @@ import java.util.function.Supplier;
 public final class BMNetwork {
 
     /** Bumped whenever a packet changes: client and server must run the same version of the mod. */
-    private static final String PROTOCOL = "6";
+    private static final String PROTOCOL = "7";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             BehemothMoon.id("main"), () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
 
@@ -40,6 +40,63 @@ public final class BMNetwork {
                 Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(4, MoonMerchantAction.class, MoonMerchantAction::encode, MoonMerchantAction::decode, MoonMerchantAction::handle,
                 Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(6, OpenEmissary.class, OpenEmissary::encode, OpenEmissary::decode, OpenEmissary::handle,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(7, EmissaryAction.class, EmissaryAction::encode, EmissaryAction::decode, EmissaryAction::handle,
+                Optional.of(NetworkDirection.PLAY_TO_SERVER));
+    }
+
+    public static void openEmissary(ServerPlayer player, int entityId, int kind, int variant, boolean hasBook, boolean hasHeart) {
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new OpenEmissary(entityId, kind, variant, hasBook, hasHeart));
+    }
+
+    public static void emissaryAction(int entityId, int action) {
+        CHANNEL.sendToServer(new EmissaryAction(entityId, action));
+    }
+
+    /** Server -> client: the dialogue of the Selenian Emissary (kind 0) or of a Crescent explorer (kind 1, variant 0/1). */
+    public record OpenEmissary(int entityId, int kind, int variant, boolean hasBook, boolean hasHeart) {
+
+        public static void encode(OpenEmissary msg, FriendlyByteBuf buf) {
+            buf.writeVarInt(msg.entityId);
+            buf.writeVarInt(msg.kind);
+            buf.writeVarInt(msg.variant);
+            buf.writeBoolean(msg.hasBook);
+            buf.writeBoolean(msg.hasHeart);
+        }
+
+        public static OpenEmissary decode(FriendlyByteBuf buf) {
+            return new OpenEmissary(buf.readVarInt(), buf.readVarInt(), buf.readVarInt(), buf.readBoolean(), buf.readBoolean());
+        }
+
+        public static void handle(OpenEmissary msg, Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
+                    () -> () -> dev.behemothmoon.client.EmissaryScreen.open(msg.entityId, msg.kind, msg.variant, msg.hasBook, msg.hasHeart)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** Client -> server: a button of the Emissary's dialogue (0 = receive the Chronicles and the Heart). */
+    public record EmissaryAction(int entityId, int action) {
+
+        public static void encode(EmissaryAction msg, FriendlyByteBuf buf) {
+            buf.writeVarInt(msg.entityId);
+            buf.writeVarInt(msg.action);
+        }
+
+        public static EmissaryAction decode(FriendlyByteBuf buf) {
+            return new EmissaryAction(buf.readVarInt(), buf.readVarInt());
+        }
+
+        public static void handle(EmissaryAction msg, Supplier<NetworkEvent.Context> ctx) {
+            ServerPlayer player = ctx.get().getSender();
+            ctx.get().enqueueWork(() -> {
+                if (player != null) {
+                    dev.behemothmoon.world.EmissaryEvents.action(player, msg.entityId, msg.action);
+                }
+            });
+            ctx.get().setPacketHandled(true);
+        }
     }
 
     public static void skyWatcher(ServerPlayer player, int kind, float azimuth) {

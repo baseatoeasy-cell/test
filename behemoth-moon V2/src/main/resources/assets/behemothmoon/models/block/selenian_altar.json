@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "behemothmoon:block/selenian_altar_top",
+    "side": "behemothmoon:block/selenian_altar_side",
+    "bottom": "behemothmoon:block/selenian_altar_bottom"
+  }
+}

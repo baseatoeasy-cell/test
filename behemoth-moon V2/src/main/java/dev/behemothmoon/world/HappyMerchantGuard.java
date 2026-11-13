@@ -28,6 +28,7 @@ public final class HappyMerchantGuard {
 
     public static boolean isHappyMerchant(Entity entity) {
         return entity != null && (entity instanceof dev.behemothmoon.entity.MoonMerchant
+                || entity instanceof dev.behemothmoon.entity.SelenianNpc
                 || entity.getPersistentData().getBoolean(HappyMerchant.TAG));
     }
 

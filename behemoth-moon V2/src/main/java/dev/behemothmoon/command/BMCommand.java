@@ -37,6 +37,7 @@ import java.util.TreeSet;
  * /behemothmoon wave <n>   jump to wave n of the current Behemoth Moon (testing)
  * /behemothmoon kills <n>  set your Behemoth Moon kill count (tests the Happy Day tiers)
  * /behemothmoon presence dawn|dusk|none   force the Presence of the current day / night (tests)
+ * /behemothmoon emissary fought <n> | call | reset   the Selenian Emissary (tests)
  */
 public final class BMCommand {
 
@@ -58,6 +59,13 @@ public final class BMCommand {
                         .then(Commands.literal("dawn").executes(ctx -> presence(ctx.getSource(), dev.behemothmoon.world.WatcherEvents.DAWN)))
                         .then(Commands.literal("dusk").executes(ctx -> presence(ctx.getSource(), dev.behemothmoon.world.WatcherEvents.DUSK)))
                         .then(Commands.literal("none").executes(ctx -> presence(ctx.getSource(), dev.behemothmoon.world.WatcherEvents.NONE))))
+                .then(Commands.literal("emissary")
+                        .executes(ctx -> emissaryStatus(ctx.getSource()))
+                        .then(Commands.literal("fought")
+                                .then(Commands.argument("moons", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, 1000))
+                                        .executes(ctx -> emissaryFought(ctx.getSource(), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "moons")))))
+                        .then(Commands.literal("call").executes(ctx -> emissaryCall(ctx.getSource())))
+                        .then(Commands.literal("reset").executes(ctx -> emissaryReset(ctx.getSource()))))
                 .then(Commands.literal("kills")
                         .then(Commands.argument("kills", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, 10000))
                                 .executes(ctx -> kills(ctx.getSource(), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "kills")))))
@@ -83,6 +91,10 @@ public final class BMCommand {
                 .append(line("/behemothmoon wave <n>", "jump to wave n of the Behemoth Moon (test)"))
                 .append(line("/behemothmoon presence <dawn|dusk|none>", "force the Presence of this day (dawn) or night (dusk) (test)"))
                 .append(line("/behemothmoon kills <n>", "set your moon kills, then /behemothmoon happyday start (test the tiers)"))
+                .append(line("/behemothmoon emissary", "your Behemoth Moons fought, and the Emissary"))
+                .append(line("/behemothmoon emissary fought <n>", "set your Behemoth Moons fought (test)"))
+                .append(line("/behemothmoon emissary call", "the Emissary's meteorite falls near you now (test)"))
+                .append(line("/behemothmoon emissary reset", "forget the Emissary for you (test)"))
                 .append(line("/ec setLunarEvent " + BehemothMoon.LUNAR_EVENT_ID, "force the Behemoth Moon tonight"))
                 .append(line("/ec lunarForecast", "see the upcoming moons"));
         source.sendSuccess(() -> text, false);
@@ -138,6 +150,60 @@ public final class BMCommand {
         if (kind == dev.behemothmoon.world.WatcherEvents.NONE) {
             source.sendSuccess(() -> Component.literal("The Presence leaves the sky.").withStyle(ChatFormatting.LIGHT_PURPLE), true);
         }
+        return 1;
+    }
+
+    private static int emissaryStatus(CommandSourceStack source) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        net.minecraft.server.level.ServerPlayer player = source.getPlayerOrException();
+        ServerLevel overworld = source.getServer().overworld();
+        dev.behemothmoon.world.EmissaryData data = dev.behemothmoon.world.EmissaryData.get(overworld);
+        java.util.UUID id = player.getUUID();
+        boolean counting = dev.behemothmoon.world.EmissaryEvents.counts(source.getServer(), id);
+        String text = "Behemoth Moons fought: " + data.foughtBy(id) + "/" + dev.behemothmoon.config.BMConfig.getI(dev.behemothmoon.config.BMConfig.EMISSARY_MOONS)
+                + (counting ? "" : " (not counting yet: Paliers tier below Master)")
+                + (data.arrived.contains(id) ? " | the Emissary has come" + (data.camps.containsKey(id) ? " (camp at " + data.camps.get(id).toShortString() + ")" : "") : "")
+                + (data.launched.containsKey(id) ? " | his meteorite is on its way" : "")
+                + (data.awakened.contains(id) ? " | altar awakened" : "");
+        source.sendSuccess(() -> Component.literal(text).withStyle(ChatFormatting.AQUA), false);
+        return 1;
+    }
+
+    private static int emissaryFought(CommandSourceStack source, int moons) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        net.minecraft.server.level.ServerPlayer player = source.getPlayerOrException();
+        dev.behemothmoon.world.EmissaryData data = dev.behemothmoon.world.EmissaryData.get(source.getServer().overworld());
+        data.fought.put(player.getUUID(), moons);
+        data.setDirty();
+        source.sendSuccess(() -> Component.literal("Behemoth Moons fought set to " + moons + ".").withStyle(ChatFormatting.AQUA), true);
+        return 1;
+    }
+
+    private static int emissaryCall(CommandSourceStack source) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        net.minecraft.server.level.ServerPlayer player = source.getPlayerOrException();
+        if (!(player.level() instanceof ServerLevel level) || level.dimension() != net.minecraft.world.level.Level.OVERWORLD) {
+            source.sendFailure(Component.literal("The Emissary only comes to the Overworld."));
+            return 0;
+        }
+        dev.behemothmoon.world.EmissaryData data = dev.behemothmoon.world.EmissaryData.get(level);
+        data.arrived.remove(player.getUUID());
+        data.setDirty();
+        if (!dev.behemothmoon.world.EmissaryEvents.send(level, player)) {
+            source.sendFailure(Component.literal("No natural, open spot 24 to 44 blocks around you (away from buildings, water and your bed). Move a little and try again."));
+            return 0;
+        }
+        return 1;
+    }
+
+    private static int emissaryReset(CommandSourceStack source) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        net.minecraft.server.level.ServerPlayer player = source.getPlayerOrException();
+        dev.behemothmoon.world.EmissaryData data = dev.behemothmoon.world.EmissaryData.get(source.getServer().overworld());
+        java.util.UUID id = player.getUUID();
+        data.fought.remove(id);
+        data.arrived.remove(id);
+        data.launched.remove(id);
+        data.camps.remove(id);
+        data.awakened.remove(id);
+        data.setDirty();
+        source.sendSuccess(() -> Component.literal("The Emissary forgot you (the visitors already here stay).").withStyle(ChatFormatting.AQUA), true);
         return 1;
     }
 

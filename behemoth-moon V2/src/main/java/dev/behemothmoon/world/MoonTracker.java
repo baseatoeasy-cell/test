@@ -122,6 +122,7 @@ public final class MoonTracker {
         if (time % 20 == 0) {
             update(level);
             WatcherEvents.tick(level);
+            EmissaryEvents.tick(level);
             holdSkies = shouldHoldSkies(level);
         }
         // Checked every tick so the rain is stopped before it even starts falling (EC drops the moon at rain level 0.2).
@@ -232,6 +233,7 @@ public final class MoonTracker {
         if (isDay && data.happyPending) {
             data.happyPending = false;
             ModTriggers.awardAll(level, "survived_behemoth_moon");
+            EmissaryEvents.countMoon(level, data); // one more Behemoth Moon fought, for those who fought it
             data.lastBehemothDay = Long.MIN_VALUE; // the next moon is always a new one (even after /time set)
             data.setDirty();
             if (BMConfig.getB(BMConfig.DESPAWN_WHEN_MOON_ENDS)) {

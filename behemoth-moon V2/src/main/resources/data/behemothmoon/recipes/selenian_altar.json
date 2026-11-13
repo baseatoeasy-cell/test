@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "PHP",
+    "PPP"
+  ],
+  "key": {
+    "S": {
+      "item": "behemothmoon:selenite"
+    },
+    "P": {
+      "item": "behemothmoon:polished_selenite"
+    },
+    "H": {
+      "item": "behemothmoon:selenian_heart"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:selenian_altar"
+  }
+}

@@ -37,6 +37,10 @@ public final class ClientSetup {
         event.registerEntityRenderer(ModEntities.BEHEMOTH_BURROWER.get(), BehemothBurrowerRenderer::new);
         event.registerEntityRenderer(ModEntities.BEHEMOTH_DEEP_BURROWER.get(), BehemothDeepBurrowerRenderer::new);
         event.registerEntityRenderer(ModEntities.BEHEMOTH_BURROWER_FRAGMENT.get(), BehemothBurrowerFragmentRenderer::new);
+        event.registerEntityRenderer(ModEntities.SELENIAN_EMISSARY.get(), SelenianEmissaryRenderer::new);
+        event.registerEntityRenderer(ModEntities.CRESCENT_EXPLORER.get(), CrescentExplorerRenderer::new);
+        event.registerEntityRenderer(ModEntities.SELENIAN_STARFALL.get(), SelenianStarfallRenderer::new);
+        event.registerBlockEntityRenderer(ModBlocks.SELENIAN_ALTAR_ENTITY.get(), SelenianAltarRenderer::new);
     }
 
     @SubscribeEvent
@@ -59,6 +63,12 @@ public final class ClientSetup {
                 dev.behemothmoon.client.model.SkyWatcherDuskModel::createBodyLayer);
         event.registerLayerDefinition(dev.behemothmoon.client.model.BehemothBurrowerFragmentModel.LAYER,
                 dev.behemothmoon.client.model.BehemothBurrowerFragmentModel::createBodyLayer);
+        event.registerLayerDefinition(dev.behemothmoon.client.model.SelenianEmissaryModel.LAYER,
+                dev.behemothmoon.client.model.SelenianEmissaryModel::createBodyLayer);
+        event.registerLayerDefinition(dev.behemothmoon.client.model.CrescentExplorerModel.LAYER,
+                dev.behemothmoon.client.model.CrescentExplorerModel::createBodyLayer);
+        event.registerLayerDefinition(dev.behemothmoon.client.model.SelenianStarfallModel.LAYER,
+                dev.behemothmoon.client.model.SelenianStarfallModel::createBodyLayer);
         event.registerLayerDefinition(dev.behemothmoon.client.model.BehemothArmorModel.OUTER,
                 dev.behemothmoon.client.model.BehemothArmorModel::createOuterLayer);
         event.registerLayerDefinition(dev.behemothmoon.client.model.BehemothArmorModel.INNER,

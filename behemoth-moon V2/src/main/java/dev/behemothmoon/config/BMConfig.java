@@ -57,6 +57,10 @@ public final class BMConfig {
     public static final ForgeConfigSpec.IntValue ENDGELS_MIN;
     public static final ForgeConfigSpec.IntValue ENDGELS_MAX;
     public static final ForgeConfigSpec.BooleanValue WATCHERS_ENABLED;
+    public static final ForgeConfigSpec.BooleanValue EMISSARY_ENABLED;
+    public static final ForgeConfigSpec.IntValue EMISSARY_MOONS;
+    public static final ForgeConfigSpec.IntValue EMISSARY_KILLS;
+    public static final ForgeConfigSpec.BooleanValue EMISSARY_PALIERS_MASTER;
     public static final ForgeConfigSpec.DoubleValue WATCHER_DAWN_CHANCE;
     public static final ForgeConfigSpec.DoubleValue WATCHER_DUSK_CHANCE;
     public static final ForgeConfigSpec.BooleanValue DEEP_BURROWER_NATURAL;
@@ -678,6 +682,21 @@ public final class BMConfig {
                 .defineInRange("dawn_chance", 0.1, 0.0, 1.0);
         WATCHER_DUSK_CHANCE = b.comment("Chance, each night, that the Watcher of the Dusk appears (0.1 = one night in ten).")
                 .defineInRange("dusk_chance", 0.1, 0.0, 1.0);
+        b.pop();
+
+        b.comment(
+                "The Selenian Emissary: after enough Behemoth Moons fought, a turquoise meteorite falls near the player",
+                "(during the day, away from their base) and the Emissary of the Seleniens walks out of it with two",
+                "Crescent explorers. They stay at the crater: he gives the Chronicles of Behemoon and the Selenian Heart."
+        ).push("emissary");
+        EMISSARY_ENABLED = b.define("enabled", true);
+        EMISSARY_MOONS = b.comment("Behemoth Moons a player must fight before the Emissary comes to them.")
+                .defineInRange("moons_fought", 25, 1, 1000);
+        EMISSARY_KILLS = b.comment("Monsters of the moon a player must slay during a Behemoth Moon for it to count as fought.")
+                .defineInRange("kills_per_moon", 10, 0, 1000);
+        EMISSARY_PALIERS_MASTER = b.comment("With the Paliers mod: only moons fought once the player has reached the Master tier",
+                        "(or above) count. Without Paliers, every moon fought counts.")
+                .define("count_from_paliers_master", true);
         b.pop();
 
         b.comment("Client-side settings (each player can change these in their own config).").push("client");

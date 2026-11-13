@@ -101,6 +101,29 @@ public final class ModItems {
                 new Item.Properties().rarity(Rarity.RARE).fireResistant()));
     }
 
+    // ------------------------------------------------------------------ Selenian (v2.5: the Emissary)
+
+    public static final RegistryObject<Item> SELENITE = ITEMS.register("selenite",
+            () -> new net.minecraft.world.item.BlockItem(ModBlocks.SELENITE.get(), new Item.Properties()));
+    public static final RegistryObject<Item> SELENIAN_METEORITE = ITEMS.register("selenian_meteorite",
+            () -> new net.minecraft.world.item.BlockItem(ModBlocks.SELENIAN_METEORITE.get(), new Item.Properties()));
+    public static final RegistryObject<Item> POLISHED_SELENITE = ITEMS.register("polished_selenite",
+            () -> new net.minecraft.world.item.BlockItem(ModBlocks.POLISHED_SELENITE.get(), new Item.Properties()));
+    public static final RegistryObject<Item> SELENITE_PILLAR = ITEMS.register("selenite_pillar",
+            () -> new net.minecraft.world.item.BlockItem(ModBlocks.SELENITE_PILLAR.get(), new Item.Properties()));
+    public static final RegistryObject<Item> SELENIAN_ALTAR = ITEMS.register("selenian_altar",
+            () -> new net.minecraft.world.item.BlockItem(ModBlocks.SELENIAN_ALTAR.get(), new Item.Properties().rarity(Rarity.EPIC)));
+    /** The story of Behemoon, given by the Selenian Emissary. */
+    public static final RegistryObject<Item> CHRONICLES_OF_BEHEMOON = ITEMS.register("chronicles_of_behemoon",
+            () -> new dev.behemothmoon.item.ChroniclesItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
+    /** Given by the Selenian Emissary: the heart of the altar that leads to Behemoon. */
+    public static final RegistryObject<Item> SELENIAN_HEART = ITEMS.register("selenian_heart",
+            () -> new dev.behemothmoon.item.SelenianHeartItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant()));
+    public static final RegistryObject<Item> SELENIAN_EMISSARY_SPAWN_EGG = ITEMS.register("selenian_emissary_spawn_egg",
+            () -> new net.minecraftforge.common.ForgeSpawnEggItem(ModEntities.SELENIAN_EMISSARY, 0x57C9B8, 0xD9AD45, new Item.Properties()));
+    public static final RegistryObject<Item> CRESCENT_EXPLORER_SPAWN_EGG = ITEMS.register("crescent_explorer_spawn_egg",
+            () -> new net.minecraftforge.common.ForgeSpawnEggItem(ModEntities.CRESCENT_EXPLORER, 0x40206E, 0xE9DCFF, new Item.Properties()));
+
     public static void onBuildCreativeTabs(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             event.accept(LUNAR_ALMANAC);
@@ -108,6 +131,8 @@ public final class ModItems {
             event.accept(BLANK_LUNAR_SEAL);
             SEALS.forEach(event::accept);
             event.accept(METEOR_BEACON);
+            event.accept(CHRONICLES_OF_BEHEMOON);
+            event.accept(SELENIAN_HEART);
         }
         if (event.getTabKey() == CreativeModeTabs.COMBAT) {
             event.accept(BEHEMOTH_SWORD);
@@ -124,6 +149,17 @@ public final class ModItems {
             event.accept(BEHEMOTH_BURROWER_SPAWN_EGG);
             event.accept(BEHEMOTH_DEEP_BURROWER_SPAWN_EGG);
             event.accept(BEHEMOTH_BURROWER_FRAGMENT_SPAWN_EGG);
+            event.accept(SELENIAN_EMISSARY_SPAWN_EGG);
+            event.accept(CRESCENT_EXPLORER_SPAWN_EGG);
+        }
+        if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
+            event.accept(SELENITE);
+            event.accept(SELENIAN_METEORITE);
+            event.accept(POLISHED_SELENITE);
+            event.accept(SELENITE_PILLAR);
+        }
+        if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
+            event.accept(SELENIAN_ALTAR);
         }
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(BEHEMOTH_SHARD);

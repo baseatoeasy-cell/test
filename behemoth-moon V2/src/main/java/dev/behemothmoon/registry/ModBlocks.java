@@ -30,6 +30,33 @@ public final class ModBlocks {
     public static final RegistryObject<BlockEntityType<MeteorBeaconBlockEntity>> METEOR_BEACON_ENTITY = BLOCK_ENTITIES.register("meteor_beacon",
             () -> BlockEntityType.Builder.of(MeteorBeaconBlockEntity::new, METEOR_BEACON.get()).build(null));
 
+    // ------------------------------------------------------------------ Selenian (v2.5: the Emissary)
+
+    /** Raw selenite: the turquoise crystal of the Emissary's meteorite. */
+    public static final RegistryObject<Block> SELENITE = BLOCKS.register("selenite",
+            () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN).requiresCorrectToolForDrops()
+                    .strength(3.0F, 6.0F).sound(SoundType.AMETHYST).lightLevel(state -> 10)));
+    /** The meteoric rock around it, veined with turquoise light. */
+    public static final RegistryObject<Block> SELENIAN_METEORITE = BLOCKS.register("selenian_meteorite",
+            () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).requiresCorrectToolForDrops()
+                    .strength(4.0F, 9.0F).sound(SoundType.BASALT).lightLevel(state -> 4)));
+    public static final RegistryObject<Block> POLISHED_SELENITE = BLOCKS.register("polished_selenite",
+            () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN).requiresCorrectToolForDrops()
+                    .strength(2.5F, 6.0F).sound(SoundType.CALCITE).lightLevel(state -> 3)));
+    public static final RegistryObject<Block> SELENITE_PILLAR = BLOCKS.register("selenite_pillar",
+            () -> new net.minecraft.world.level.block.RotatedPillarBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN)
+                    .requiresCorrectToolForDrops().strength(2.5F, 6.0F).sound(SoundType.CALCITE).lightLevel(state -> 3)));
+    /** The heart of the altar that leads to Behemoon, forged around the Selenian Heart. */
+    public static final RegistryObject<Block> SELENIAN_ALTAR = BLOCKS.register("selenian_altar",
+            () -> new dev.behemothmoon.block.SelenianAltarBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN)
+                    .requiresCorrectToolForDrops().strength(5.0F, 1200.0F).sound(SoundType.AMETHYST)
+                    .lightLevel(state -> state.getValue(dev.behemothmoon.block.SelenianAltarBlock.AWAKE) ? 15 : 7)));
+
+    @SuppressWarnings("DataFlowIssue")
+    public static final RegistryObject<BlockEntityType<dev.behemothmoon.block.SelenianAltarBlockEntity>> SELENIAN_ALTAR_ENTITY =
+            BLOCK_ENTITIES.register("selenian_altar", () -> BlockEntityType.Builder.of(dev.behemothmoon.block.SelenianAltarBlockEntity::new,
+                    SELENIAN_ALTAR.get()).build(null));
+
     private ModBlocks() {
     }
 }

@@ -74,6 +74,28 @@ public final class ModEntities {
                     .fireImmune()
                     .build(BehemothMoon.MOD_ID + ":moon_merchant"));
 
+    /** The Selenian Emissary and the two Crescent explorers (v2.5), and the meteorite they come down in. */
+    public static final RegistryObject<EntityType<dev.behemothmoon.entity.SelenianEmissary>> SELENIAN_EMISSARY = ENTITIES.register("selenian_emissary",
+            () -> EntityType.Builder.<dev.behemothmoon.entity.SelenianEmissary>of(dev.behemothmoon.entity.SelenianEmissary::new, MobCategory.MISC)
+                    .sized(0.7F, 2.5F)
+                    .clientTrackingRange(10)
+                    .fireImmune()
+                    .build(BehemothMoon.MOD_ID + ":selenian_emissary"));
+    public static final RegistryObject<EntityType<dev.behemothmoon.entity.CrescentExplorer>> CRESCENT_EXPLORER = ENTITIES.register("crescent_explorer",
+            () -> EntityType.Builder.<dev.behemothmoon.entity.CrescentExplorer>of(dev.behemothmoon.entity.CrescentExplorer::new, MobCategory.MISC)
+                    .sized(0.6F, 2.0F)
+                    .clientTrackingRange(10)
+                    .fireImmune()
+                    .build(BehemothMoon.MOD_ID + ":crescent_explorer"));
+    public static final RegistryObject<EntityType<dev.behemothmoon.entity.SelenianStarfall>> SELENIAN_STARFALL = ENTITIES.register("selenian_starfall",
+            () -> EntityType.Builder.<dev.behemothmoon.entity.SelenianStarfall>of(dev.behemothmoon.entity.SelenianStarfall::new, MobCategory.MISC)
+                    .sized(3.0F, 3.0F)
+                    .clientTrackingRange(16)
+                    .updateInterval(1)
+                    .fireImmune()
+                    .noSave()
+                    .build(BehemothMoon.MOD_ID + ":selenian_starfall"));
+
     /** The Deep Burrower's natural spawns in the deep caves (the biome modifier adds it to the Overworld's monsters). */
     public static void onSpawnPlacements(net.minecraftforge.event.entity.SpawnPlacementRegisterEvent event) {
         event.register(BEHEMOTH_DEEP_BURROWER.get(), net.minecraft.world.entity.SpawnPlacements.Type.ON_GROUND,
@@ -84,6 +106,8 @@ public final class ModEntities {
 
     public static void onAttributes(EntityAttributeCreationEvent event) {
         event.put(MOON_MERCHANT.get(), dev.behemothmoon.entity.MoonMerchant.createAttributes().build());
+        event.put(SELENIAN_EMISSARY.get(), dev.behemothmoon.entity.SelenianEmissary.createAttributes().build());
+        event.put(CRESCENT_EXPLORER.get(), dev.behemothmoon.entity.CrescentExplorer.createAttributes().build());
         event.put(BEHEMOTH_BURROWER.get(), dev.behemothmoon.entity.BehemothBurrower.createAttributes().build());
         event.put(BEHEMOTH_DEEP_BURROWER.get(), dev.behemothmoon.entity.BehemothDeepBurrower.createAttributes().build());
         event.put(BEHEMOTH_BURROWER_FRAGMENT.get(), dev.behemothmoon.entity.BehemothBurrowerFragment.createAttributes().build());

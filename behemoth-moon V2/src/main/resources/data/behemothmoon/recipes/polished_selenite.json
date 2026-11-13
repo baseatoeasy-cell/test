@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SS",
+    "SS"
+  ],
+  "key": {
+    "S": {
+      "item": "behemothmoon:selenite"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:polished_selenite",
+    "count": 4
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "parent": "behemothmoon:survived_behemoth_moon",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:selenite"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.selenian_emissary.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.selenian_emissary.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "star": {
+      "trigger": "behemothmoon:event",
+      "conditions": {
+        "event": "selenian_emissary"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "star"
+    ]
+  ],
+  "rewards": {
+    "experience": 300
+  }
+}
