@@ -19,7 +19,8 @@ public record AlmanacData(
         List<Night> past,
         List<Long> happyDays,
         List<Moon> moons,
-        List<Component> happyLines) {
+        List<Component> happyLines,
+        List<Component> emissaryLines) {
 
     /** A night with a special moon. */
     public record Night(ResourceLocation moon, Component name, long day, boolean summoned) {
@@ -32,7 +33,12 @@ public record AlmanacData(
     private static final int MAX = 256;
 
     public AlmanacData withNowLines(List<Component> lines) {
-        return new AlmanacData(currentDay, interval, cycleActive, behemothActive, happyActive, lines, upcoming, past, happyDays, moons, happyLines);
+        return new AlmanacData(currentDay, interval, cycleActive, behemothActive, happyActive, lines, upcoming, past, happyDays, moons, happyLines, emissaryLines);
+    }
+
+    /** The lines about the Selenian Emissary (shown on the first page and in "Tonight"). */
+    public AlmanacData withEmissaryLines(List<Component> lines) {
+        return new AlmanacData(currentDay, interval, cycleActive, behemothActive, happyActive, nowLines, upcoming, past, happyDays, moons, happyLines, lines);
     }
 
     public void encode(FriendlyByteBuf buf) {
@@ -54,6 +60,7 @@ public record AlmanacData(
             buf.writeLong(moon.nextDay());
         }
         writeComponents(buf, happyLines);
+        writeComponents(buf, emissaryLines);
     }
 
     public static AlmanacData decode(FriendlyByteBuf buf) {
@@ -76,7 +83,8 @@ public record AlmanacData(
             moons.add(new Moon(buf.readResourceLocation(), buf.readComponent(), buf.readDouble(), buf.readLong()));
         }
         List<Component> happyLines = readComponents(buf);
-        return new AlmanacData(currentDay, interval, cycleActive, behemothActive, happyActive, nowLines, upcoming, past, happyDays, moons, happyLines);
+        List<Component> emissaryLines = readComponents(buf);
+        return new AlmanacData(currentDay, interval, cycleActive, behemothActive, happyActive, nowLines, upcoming, past, happyDays, moons, happyLines, emissaryLines);
     }
 
     private static void writeComponents(FriendlyByteBuf buf, List<Component> list) {

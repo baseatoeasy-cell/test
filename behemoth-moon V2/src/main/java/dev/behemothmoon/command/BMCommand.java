@@ -188,10 +188,13 @@ public final class BMCommand {
             return 0;
         }
         dev.behemothmoon.world.EmissaryData data = dev.behemothmoon.world.EmissaryData.get(level);
+        dev.behemothmoon.world.EmissaryEvents.removeVisitors(level, player.getUUID()); // the earlier visitors make room
         data.arrived.remove(player.getUUID());
+        data.departed.remove(player.getUUID());
+        data.leaves.remove(player.getUUID());
         data.setDirty();
         if (!dev.behemothmoon.world.EmissaryEvents.send(level, player)) {
-            source.sendFailure(Component.literal("No natural, open spot 24 to 44 blocks around you (away from buildings, water and your bed). Move a little and try again."));
+            source.sendFailure(Component.literal("No natural spot 24 to 80 blocks around you (you seem to be surrounded by water or buildings). Move a little and try again."));
             return 0;
         }
         return 1;

@@ -122,12 +122,7 @@ public final class LunarReport {
     public static AlmanacData almanacData(ServerLevel overworld, net.minecraft.server.level.ServerPlayer player) {
         AlmanacData base = almanacData(overworld);
         BehemothSavedData data = BehemothSavedData.get(overworld);
-        Component emissary = EmissaryEvents.almanacLine(overworld, player);
-        if (emissary != null) {
-            List<Component> lines = new ArrayList<>(base.nowLines());
-            lines.add(emissary);
-            base = base.withNowLines(lines);
-        }
+        base = base.withEmissaryLines(EmissaryEvents.almanacLines(overworld, player));
         if (!MoonTracker.isBehemothActive(overworld) && !MoonTracker.isHappyDay(overworld)) {
             return base;
         }
@@ -270,7 +265,7 @@ public final class LunarReport {
 
         List<Long> happyDays = new ArrayList<>(data.happyHistory);
         return new AlmanacData(currentDay, MoonScheduler.interval(), cycle, MoonTracker.isBehemothActive(overworld),
-                MoonTracker.isHappyDay(overworld), now, upcoming, past, happyDays, moons, happy);
+                MoonTracker.isHappyDay(overworld), now, upcoming, past, happyDays, moons, happy, List.of());
     }
 
     private static String fmt(double value) {

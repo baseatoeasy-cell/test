@@ -29,11 +29,14 @@ import net.minecraft.world.phys.BlockHitResult;
 import org.joml.Vector3f;
 
 import javax.annotation.Nullable;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
- * The Selenian altar, built from the plans of the Chronicles of Behemoon: a 5x5 platform of polished selenite, a
- * selenite pillar two blocks high on each corner crowned with a raw selenite crystal, and this altar (forged around the
- * Selenian Heart) in the centre. Awakened at night under an open sky, it raises a turquoise beam toward Behemoon.
+ * The Selenian altar, built from the plans of the Chronicles of Behemoon, in four layers: a 5x5 platform of polished
+ * selenite; a selenite pillar on each corner and this altar (forged around the Selenian Heart) in the centre; a second
+ * pillar on each pillar; a block of raw selenite on top of each. If something is missing, a right-click says what and
+ * where, and red sparks light up every faulty spot. Awakened at night under an open sky, it raises a turquoise beam toward Behemoon.
  * The journey itself opens with the dimension, in a later version.
  */
 public class SelenianAltarBlock extends BaseEntityBlock {
@@ -41,6 +44,7 @@ public class SelenianAltarBlock extends BaseEntityBlock {
     public static final BooleanProperty AWAKE = BooleanProperty.create("awake");
     private static final DustParticleOptions TURQUOISE = new DustParticleOptions(new Vector3f(0.25F, 0.92F, 0.85F), 1.2F);
     private static final int TURQUOISE_RGB = 0x5FE8D6;
+    private static final DustParticleOptions FAULT = new DustParticleOptions(new Vector3f(1.0F, 0.3F, 0.25F), 1.4F);
 
     public SelenianAltarBlock(Properties properties) {
         super(properties);
@@ -79,9 +83,9 @@ public class SelenianAltarBlock extends BaseEntityBlock {
             say(player, "behemothmoon.altar.awake");
             return InteractionResult.CONSUME;
         }
-        String missing = missingPart(level, pos);
-        if (missing != null) {
-            say(player, "behemothmoon.altar.missing." + missing);
+        List<Fault> faults = faults(level, pos);
+        if (!faults.isEmpty()) {
+            showFaults(level, player, faults);
             level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_HIT, SoundSource.BLOCKS, 1.0F, 0.5F);
             return InteractionResult.CONSUME;
         }
@@ -119,50 +123,47 @@ public class SelenianAltarBlock extends BaseEntityBlock {
         player.displayClientMessage(Component.translatable(key).withStyle(s -> s.withColor(TURQUOISE_RGB).withItalic(true)), false);
     }
 
-    /**
-     * What is missing from the altar around this core, or null when it is complete. Two ways of building it are
-     * accepted: the altar and the pillars standing on a full 5x5 platform, or set into the platform itself (the altar
-     * in the middle of the platform layer, the pillars rising from its corners).
-     */
-    @Nullable
-    public static String missingPart(Level level, BlockPos core) {
-        String best = null;
-        for (int platform : new int[]{-1, 0}) {
-            String missing = missingPart(level, core, platform);
-            if (missing == null) {
-                return null;
-            }
-            // report the problem of the way of building that got the furthest
-            if (best == null || rank(missing) > rank(best)) {
-                best = missing;
-            }
-        }
-        return best;
+    /** A block of the altar that is missing or wrong: where, and what should be there. */
+    public record Fault(BlockPos pos, Block expected) {
     }
 
-    private static int rank(String missing) {
-        return switch (missing) {
-            case "platform" -> 0;
-            case "pillars" -> 1;
-            default -> 2;
-        };
+    /**
+     * What is missing from the altar around this core (empty when it is complete). Two ways of building it are
+     * accepted: the altar and the pillars standing on a full 5x5 platform (as in the Chronicles), or set into the
+     * platform itself (the altar in the middle of the platform layer, the pillars rising from its corners). The way
+     * that is closest to complete is the one reported.
+     */
+    public static List<Fault> faults(Level level, BlockPos core) {
+        List<Fault> on = faults(level, core, -1);
+        if (on.isEmpty()) {
+            return on;
+        }
+        List<Fault> in = faults(level, core, 0);
+        return in.size() < on.size() ? in : on;
+    }
+
+    /** Null when the altar is complete (kept for the block entity). */
+    @Nullable
+    public static String missingPart(Level level, BlockPos core) {
+        return faults(level, core).isEmpty() ? null : "incomplete";
     }
 
     /** The altar checked with its platform at this height (-1: under the altar, 0: around it). */
-    @Nullable
-    private static String missingPart(Level level, BlockPos core, int platform) {
+    private static List<Fault> faults(Level level, BlockPos core, int platform) {
         Block polished = ModBlocks.POLISHED_SELENITE.get();
         Block pillar = ModBlocks.SELENITE_PILLAR.get();
         Block crystal = ModBlocks.SELENITE.get();
+        List<Fault> out = new ArrayList<>();
         for (int dx = -2; dx <= 2; dx++) {
             for (int dz = -2; dz <= 2; dz++) {
                 boolean corner = Math.abs(dx) == 2 && Math.abs(dz) == 2;
                 if (platform == 0 && dx == 0 && dz == 0) {
                     continue; // the altar itself
                 }
-                BlockState state = level.getBlockState(core.offset(dx, platform, dz));
+                BlockPos pos = core.offset(dx, platform, dz);
+                BlockState state = level.getBlockState(pos);
                 if (!state.is(polished) && !(corner && state.is(pillar))) {
-                    return "platform";
+                    out.add(new Fault(pos, polished));
                 }
             }
         }
@@ -173,14 +174,32 @@ public class SelenianAltarBlock extends BaseEntityBlock {
             while (height < 3 && level.getBlockState(core.offset(c[0], y + height, c[1])).is(pillar)) {
                 height++;
             }
-            if (height < 2) {
-                return "pillars";
+            for (int i = height; i < 2; i++) {
+                out.add(new Fault(core.offset(c[0], y + i, c[1]), pillar));
             }
-            if (!level.getBlockState(core.offset(c[0], y + height, c[1])).is(crystal)) {
-                return "crystals";
+            BlockPos crown = core.offset(c[0], y + Math.max(2, height), c[1]);
+            if (!level.getBlockState(crown).is(crystal)) {
+                out.add(new Fault(crown, crystal));
             }
         }
-        return null;
+        return out;
+    }
+
+    /** Tells the player what is missing, and lights up every faulty spot with red sparks. */
+    private static void showFaults(Level level, Player player, List<Fault> faults) {
+        Fault first = faults.get(0);
+        player.displayClientMessage(Component.translatable("behemothmoon.altar.missing", faults.size(),
+                        Component.translatable(first.expected().getDescriptionId()),
+                        first.pos().getX() + " " + first.pos().getY() + " " + first.pos().getZ())
+                .withStyle(s -> s.withColor(0xFF8A6A).withItalic(true)), false);
+        if (level instanceof ServerLevel server) {
+            for (Fault fault : faults) {
+                BlockPos p = fault.pos();
+                server.sendParticles(FAULT, p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5, 14, 0.3, 0.3, 0.3, 0.0);
+            }
+            BlockPos p = first.pos();
+            server.sendParticles(ParticleTypes.END_ROD, p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5, 12, 0.2, 0.6, 0.2, 0.02);
+        }
     }
 
     @Override

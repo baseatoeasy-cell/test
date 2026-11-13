@@ -255,9 +255,8 @@ public class ChroniclesScreen extends Screen {
             case PATH -> {
                 out.add(new Para(t("path.p1"), INK, false));
                 out.add(new Divider());
-                for (int i = 2; i <= 5; i++) {
-                    out.add(new Para(t("path.p" + i), INK, false));
-                    out.add(new Spacer(3));
+                for (int i = 2; i <= 6; i++) {
+                    keepTogether(out, new Para(t("path.p" + i), INK, false), new Spacer(3)); // a step never splits
                 }
                 // each drawing stays on one page with its legend
                 out.add(new PageBreak());
@@ -626,6 +625,11 @@ public class ChroniclesScreen extends Screen {
                     }
                     int sx = x0 + col * SIZE + 1;
                     int sy = y0 + row * SIZE + 1;
+                    if (side && col == 0) {
+                        // the layer number, from the ground up
+                        String layer = Integer.toString(rows() - row);
+                        g.drawString(screen.font, layer, x0 - 4 - screen.font.width(layer), sy + 4, GOLD, false);
+                    }
                     if (stack.isEmpty()) {
                         continue;
                     }

@@ -275,24 +275,32 @@ public final class EmissaryEvents {
 
     // ------------------------------------------------------------------ where it falls
 
-    /** A natural spot 24 to 44 blocks from the player, away from any construction, flat enough, on dry ground. */
+    /**
+     * A natural spot near the player, away from any construction, flat enough, on dry ground. Three passes, each one
+     * less picky than the one before (farther, steeper, trees overhead allowed...), so that the meteorite always
+     * finds somewhere to land unless the player stands in the middle of the sea or of a city.
+     */
     @Nullable
     private static BlockPos findSite(ServerLevel level, ServerPlayer player, RandomSource random) {
         BlockPos respawn = player.getRespawnDimension() == level.dimension() ? player.getRespawnPosition() : null;
-        for (int attempt = 0; attempt < 48; attempt++) {
-            double angle = random.nextDouble() * Math.PI * 2.0;
-            double distance = 24.0 + random.nextDouble() * 20.0;
-            int x = Mth.floor(player.getX() + Math.cos(angle) * distance);
-            int z = Mth.floor(player.getZ() + Math.sin(angle) * distance);
-            if (!level.hasChunkAt(new BlockPos(x, 0, z))) {
-                continue;
-            }
-            if (respawn != null && respawn.distSqr(new BlockPos(x, respawn.getY(), z)) < 40 * 40) {
-                continue;
-            }
-            BlockPos site = naturalSite(level, x, z);
-            if (site != null) {
-                return site;
+        for (int pass = 0; pass < 3; pass++) {
+            double reach = pass == 0 ? 44.0 : pass == 1 ? 64.0 : 80.0;
+            int awayFromBed = pass == 0 ? 40 : pass == 1 ? 24 : 12;
+            for (int attempt = 0; attempt < 64; attempt++) {
+                double angle = random.nextDouble() * Math.PI * 2.0;
+                double distance = 24.0 + random.nextDouble() * (reach - 24.0);
+                int x = Mth.floor(player.getX() + Math.cos(angle) * distance);
+                int z = Mth.floor(player.getZ() + Math.sin(angle) * distance);
+                if (!level.hasChunkAt(new BlockPos(x, 0, z))) {
+                    continue;
+                }
+                if (respawn != null && respawn.distSqr(new BlockPos(x, respawn.getY(), z)) < awayFromBed * awayFromBed) {
+                    continue;
+                }
+                BlockPos site = naturalSite(level, x, z, pass);
+                if (site != null) {
+                    return site;
+                }
             }
         }
         return null;
@@ -300,45 +308,71 @@ public final class EmissaryEvents {
 
     /** The ground at (x, z) if a crater can be dug there; null if it is built on, wet, too steep or too close to people. */
     @Nullable
-    private static BlockPos naturalSite(ServerLevel level, int x, int z) {
+    private static BlockPos naturalSite(ServerLevel level, int x, int z, int pass) {
         int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
         BlockPos ground = new BlockPos(x, top, z);
-        if (!level.getFluidState(ground).isEmpty() || !level.getFluidState(ground.above()).isEmpty() || !level.canSeeSky(ground.above())) {
+        if (!level.getFluidState(ground).isEmpty() || !level.getFluidState(ground.above()).isEmpty()) {
             return null;
         }
+        if (pass == 0 && !level.canSeeSky(ground.above())) {
+            return null; // first choice: out in the open (later, under trees too: the impact clears them)
+        }
+        int builtRadius = pass == 0 ? 10 : pass == 1 ? 8 : 6;
+        int wetRadius = pass == 0 ? 7 : 3;
+        int steep = pass == 0 ? 4 : pass == 1 ? 6 : 9;
         int min = Integer.MAX_VALUE;
         int max = Integer.MIN_VALUE;
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
-        for (int dx = -10; dx <= 10; dx++) {
-            for (int dz = -10; dz <= 10; dz++) {
-                if (dx * dx + dz * dz > 100) {
+        for (int dx = -builtRadius; dx <= builtRadius; dx++) {
+            for (int dz = -builtRadius; dz <= builtRadius; dz++) {
+                int d2 = dx * dx + dz * dz;
+                if (d2 > builtRadius * builtRadius) {
                     continue;
                 }
                 int h = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x + dx, z + dz) - 1;
-                if (dx * dx + dz * dz <= 49) {
+                if (d2 <= 49) {
                     min = Math.min(min, h);
                     max = Math.max(max, h);
-                    if (!level.getFluidState(pos.set(x + dx, h, z + dz)).isEmpty()) {
-                        return null;
-                    }
+                }
+                if (d2 <= wetRadius * wetRadius && !level.getFluidState(pos.set(x + dx, h, z + dz)).isEmpty()) {
+                    return null;
                 }
                 for (int y = h - 3; y <= h + 4; y++) {
                     pos.set(x + dx, y, z + dz);
-                    if (level.getBlockEntity(pos) != null || isBuilt(level.getBlockState(pos))) {
+                    net.minecraft.world.level.block.entity.BlockEntity entity = level.getBlockEntity(pos);
+                    if ((entity != null && !(pass > 0 && naturalBlockEntity(entity))) || isBuilt(level.getBlockState(pos))) {
                         return null;
                     }
                 }
             }
         }
-        if (max - min > 4) {
+        if (max - min > steep) {
             return null;
         }
         AABB around = new AABB(ground).inflate(16.0);
         if (!level.getEntitiesOfClass(AbstractVillager.class, around).isEmpty()
-                || !level.getEntitiesOfClass(SelenianNpc.class, around.inflate(48.0)).isEmpty()) {
+                || !level.getEntitiesOfClass(SelenianNpc.class, around.inflate(pass == 0 ? 48.0 : 0.0), npc -> !npc.isDeparting()).isEmpty()) {
             return null;
         }
         return ground;
+    }
+
+    /** Block entities that grow in the wild (bee nests in trees, suspicious sand, dungeon spawners), not signs of a base. */
+    private static boolean naturalBlockEntity(net.minecraft.world.level.block.entity.BlockEntity entity) {
+        return entity instanceof net.minecraft.world.level.block.entity.BeehiveBlockEntity
+                || entity instanceof net.minecraft.world.level.block.entity.BrushableBlockEntity
+                || entity instanceof net.minecraft.world.level.block.entity.SpawnerBlockEntity;
+    }
+
+    /** Removes this player's visitors still in the world (before calling them again, by command). */
+    public static void removeVisitors(ServerLevel overworld, UUID owner) {
+        EmissaryData data = EmissaryData.get(overworld);
+        BlockPos camp = data.camps.get(owner);
+        if (camp != null && overworld.isLoaded(camp)) {
+            for (SelenianNpc npc : overworld.getEntitiesOfClass(SelenianNpc.class, new AABB(camp).inflate(40.0), n -> belongsTo(n, owner, camp))) {
+                npc.discard();
+            }
+        }
     }
 
     /** Anything that looks built by someone: planks, bricks, glass, paths, farmland, crops, lights, furniture... */
@@ -675,24 +709,46 @@ public final class EmissaryEvents {
 
     // ------------------------------------------------------------------ the almanac
 
-    /** The almanac's hint: the moons fought so far (once they count), or where the Emissary waits. */
-    @Nullable
-    public static Component almanacLine(ServerLevel overworld, ServerPlayer player) {
+    /**
+     * The almanac's lines about the Emissary: how many valid Behemoth Moons are still needed before he comes (and how
+     * tonight's is going), that he is coming, that he waits at his crater, or that he went back to Behemoon.
+     */
+    public static java.util.List<Component> almanacLines(ServerLevel overworld, ServerPlayer player) {
+        java.util.List<Component> out = new java.util.ArrayList<>();
         if (!BMConfig.getB(BMConfig.EMISSARY_ENABLED)) {
-            return null;
+            return out;
         }
         EmissaryData data = EmissaryData.get(overworld);
-        if (data.departed.contains(player.getUUID())) {
-            return Component.translatable("behemothmoon.almanac.emissary_gone").withStyle(s -> s.withColor(0x1E7F78));
+        UUID id = player.getUUID();
+        int color = 0x1E7F78;
+        if (data.departed.contains(id)) {
+            out.add(Component.translatable("behemothmoon.almanac.emissary_gone").withStyle(s -> s.withColor(color)));
+            return out;
         }
-        if (data.arrived.contains(player.getUUID())) {
-            return Component.translatable("behemothmoon.almanac.emissary_waits").withStyle(s -> s.withColor(0x1E7F78));
-        }
-        if (!counts(overworld.getServer(), player.getUUID())) {
-            return null;
+        if (data.arrived.contains(id)) {
+            out.add(Component.translatable("behemothmoon.almanac.emissary_waits").withStyle(s -> s.withColor(color)));
+            return out;
         }
         int needed = BMConfig.getI(BMConfig.EMISSARY_MOONS);
-        return Component.translatable("behemothmoon.almanac.moons_fought", Math.min(needed, data.foughtBy(player.getUUID())), needed)
-                .withStyle(s -> s.withColor(0x1E7F78));
+        int kills = BMConfig.getI(BMConfig.EMISSARY_KILLS);
+        if (!counts(overworld.getServer(), id)) {
+            out.add(Component.translatable("behemothmoon.almanac.emissary_master", needed).withStyle(s -> s.withColor(color)));
+            return out;
+        }
+        int fought = Math.min(needed, data.foughtBy(id));
+        if (fought >= needed) {
+            out.add(Component.translatable(data.launched.containsKey(id) ? "behemothmoon.almanac.emissary_falling" : "behemothmoon.almanac.emissary_soon")
+                    .withStyle(s -> s.withColor(color)));
+            return out;
+        }
+        out.add(Component.translatable("behemothmoon.almanac.moons_left", needed - fought).withStyle(s -> s.withColor(color).withBold(true)));
+        out.add(Component.translatable("behemothmoon.almanac.moons_rule", kills, fought, needed).withStyle(s -> s.withColor(0x6F7F78)));
+        if (MoonTracker.isBehemothActive(overworld)) {
+            BehemothSavedData moon = BehemothSavedData.get(overworld);
+            int slain = moon.killSerial == moon.moonSerial ? moon.killsOf(id) : 0;
+            out.add(Component.translatable(slain >= kills ? "behemothmoon.almanac.moon_valid" : "behemothmoon.almanac.moon_progress", Math.min(slain, kills), kills)
+                    .withStyle(s -> s.withColor(slain >= kills ? 0x1FA89C : 0x8A6416)));
+        }
+        return out;
     }
 }

@@ -1,4 +1,4 @@
-# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v2.5.1
+# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v2.5.2
 
 Ajoute **une 4ᵉ lune** à Enhanced Celestials, sans toucher aux siennes (Blood, Blue, Harvest et leurs versions « Super » restent intactes), un **Happy Day** le lendemain, et deux objets pour suivre les lunes.
 
@@ -251,11 +251,11 @@ Tout s'applique **en direct**, sauf les réglages marqués `[WORLD RESTART]` (ch
 
 ## 🌠 L'Émissaire sélénien (v2.5.0)
 
-- **Lunes combattues** : chaque Lune Béhémoth où un joueur tue au moins **10 monstres** compte comme combattue, **à partir du palier Maître** du mod Paliers (sans Paliers : dès le début). L'almanach affiche un indice : *Lunes Béhémoth combattues : X/25. Là-haut, quelqu'un compte.*
+- **Lunes combattues** : chaque Lune Béhémoth où un joueur tue au moins **10 monstres** compte comme combattue, **à partir du palier Maître** du mod Paliers (sans Paliers : dès le début). L'almanach (première page et « Cette nuit ») affiche le **compteur de Lunes Béhémoth valides restantes** avant la venue de l'Émissaire, la règle (10 monstres) et, pendant une Lune Béhémoth, la progression de la nuit (X/10).
 - **La 25ᵉ** : pendant la journée, une **grosse météorite turquoise** tombe à 24–44 blocs du joueur, sur un terrain naturel (jamais sur des constructions, des cultures, de l'eau, ni près du lit ou d'un village). Elle creuse un **cratère** avec une roche de **météorite sélénienne** et de la **sélénite** (de quoi bâtir l'autel), et un feu de camp d'âme sur le bord.
 - **Les visiteurs** : l'**Émissaire sélénien** (guerrier-mage de jade et d'or, bâton de cristal) et deux **Explorateurs du Croissant** (capes violette et indigo, lanterne astrale) en sortent et **restent au cratère jusqu'au crépuscule**. Invulnérables. Clic droit : dialogue.
 - **Les cadeaux** : l'Émissaire donne les **Chroniques de Béhémoon** (le livre d'histoire : Béhémoon, les Séléniens, le Peuple du Croissant, la Légion Écarlate, la guerre, ceux qui regardent, le chemin) et le **Cœur sélénien**. Si tu les perds, il les redonne.
-- **L'autel** : dalle 5×5 de sélénite polie, un pilier de sélénite haut de 2 blocs sur chaque coin couronné de sélénite brute, et l'**Autel sélénien** (fabriqué avec le Cœur) au centre. Les piliers et l'autel peuvent être **posés sur la dalle ou encastrés dedans**. La nuit, à ciel ouvert, clic droit : un **rayon turquoise** monte vers Béhémoon. *Le voyage s'ouvrira avec la dimension.*
+- **L'autel** (4 couches, 4 blocs de haut aux coins) : **couche 1** = 25 sélénites polies en 5×5 ; **couche 2** = un pilier de sélénite sur chaque coin + l'**Autel sélénien** (fabriqué avec le Cœur) au centre ; **couche 3** = un 2ᵉ pilier sur chaque pilier ; **couche 4** = une sélénite brute sur chaque pilier. En tout : 25 sélénites polies, 8 piliers, 4 sélénites brutes, 1 autel. (Encastrer les piliers et l'autel dans la dalle marche aussi.) S'il manque quelque chose, le clic droit dit quel bloc et où, et des étincelles rouges montrent tous les blocs fautifs. La nuit, à ciel ouvert, clic droit : un **rayon turquoise** monte vers Béhémoon. *Le voyage s'ouvrira avec la dimension.*
 - **Hauts faits** (cachés) : *Une étoile est tombée*, *Les Chroniques*, *Le Chemin de lumière*.
 - **Commandes de test** : `/behemothmoon emissary` (compteur), `emissary fought <n>`, `emissary call` (la météorite tombe tout de suite), `emissary depart` (les visiteurs repartent tout de suite), `emissary reset`.
 - **Config** (`[emissary]`) : `enabled`, `moons_fought` (25), `kills_per_moon` (10), `count_from_paliers_master` (true).
@@ -268,6 +268,11 @@ Tout s'applique **en direct**, sauf les réglages marqués `[WORLD RESTART]` (ch
 - **Livre** : le titre « Chroniques de Béhémoon » s'affiche sur deux lignes, les liens longs du sommaire passent à la ligne, chaque schéma reste sur la même page que sa légende, et un nouveau **schéma de côté** montre la hauteur des piliers.
 - **Autel** : il accepte les piliers et l'autel **posés sur la dalle ou encastrés dedans** (piliers de 2 ou 3 blocs) ; la fenêtre de nuit est élargie (12 500 → 23 500) et un message distinct dit quand le ciel est bouché.
 - **Almanach** : *L'Émissaire t'attend à son cratère, jusqu'au crépuscule*, puis *L'Émissaire est reparti vers Béhémoon*.
+
+### v2.5.2
+- **Météorite** : la recherche d'un point de chute se fait en 3 passes de moins en moins exigeantes (24–44, puis 24–64, puis 24–80 blocs ; arbres au-dessus acceptés ; pente plus forte ; ruches et sable suspect ne bloquent plus ; plus loin du lit seulement au premier essai). En survie elle retente toutes les 5 s de jour, elle finit donc toujours par tomber. `emissary call` retire d'abord les anciens visiteurs.
+- **Almanach** : compteur de Lunes Béhémoth valides restantes avant l'Émissaire, sur la première page et dans « Cette nuit » ; progression de la nuit pendant une Lune Béhémoth ; message clair si le palier Maître n'est pas encore atteint.
+- **Autel** : les Chroniques expliquent la construction couche par couche (avec les numéros de couche sur le schéma de côté et la liste des blocs) ; l'autel indique le bloc manquant et ses coordonnées, et montre tous les blocs fautifs avec des étincelles rouges.
 
 ## 🗺 Feuille de route (idées notées pour plus tard)
 - **La dimension Béhémoon** (endgame) : trois biomes aux transitions propres — Séléniens (plaines, forêts, rivières turquoise, deux soleils, Jardin de Jade et Temple du Grand Gardien, villages avec métiers, écuries, ateliers de magie, fermes, forges, mine), Peuple du Croissant (Mers de Régolithe violettes et transparentes, ciel gris/orange, arbres violets, camps sur îles, bateaux, marchés ; marchand, explorateur, assassin, mage ; l'ancien chef devenu monstre des grottes), Légion Écarlate (terre morne, ciel rouge, lacs de lave, dragons, arbres rouge sang, camps de guerre, navires sur une mer rouge, prisons de Séléniens, donjon de Korvath et Ysmera, château du Chef des Légions). Eau turquoise / violette / rouge. Cela veut dire : **nouveaux blocs, bois, arbres et pousses, minerais, mobs passifs et hostiles, nouvelles mécaniques**.

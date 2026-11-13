@@ -288,6 +288,7 @@ public class AlmanacScreen extends Screen {
             out.add(new Spacer(4));
             out.add(new Para(t("home.happy_now"), GOLD, false));
         }
+        emissary(out);
         out.add(new PageBreak());
         out.add(new Title(t("home.contents")));
         Chapter[] chapters = Chapter.values();
@@ -301,12 +302,25 @@ public class AlmanacScreen extends Screen {
         out.add(new Para(t("home.feats_rarities"), MUTED, false));
     }
 
+    /** The Selenian Emissary: the valid Behemoth Moons still needed before he comes, or where he is. */
+    private void emissary(List<Element> out) {
+        if (data.emissaryLines().isEmpty()) {
+            return;
+        }
+        out.add(new Divider());
+        for (Component line : data.emissaryLines()) {
+            out.add(new Para(line, INK, false));
+            out.add(new Spacer(2));
+        }
+    }
+
     private void buildTonight(List<Element> out) {
         out.add(new Title(Chapter.TONIGHT.title()));
         for (Component line : data.nowLines()) {
             out.add(new Para(line, INK, false));
             out.add(new Spacer(4));
         }
+        emissary(out);
         out.add(new Divider());
         if (data.cycleActive()) {
             double special = 0;
