@@ -4,7 +4,13 @@ import dev.thievestides.Grudge;
 import dev.thievestides.ThievesTides;
 import dev.thievestides.PiratesConfig;
 import dev.thievestides.ship.ShipEntity;
+import dev.thievestides.Contracts;
+import dev.thievestides.entity.ai.DrinkRumGoal;
 import dev.thievestides.entity.ai.LootChestGoal;
+import dev.thievestides.entity.ai.SaberAttackGoal;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import dev.thievestides.entity.ai.RaidFleeGoal;
 import dev.thievestides.entity.ai.RaidMarchGoal;
 import net.minecraft.ChatFormatting;
@@ -30,7 +36,6 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
-import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.MoveTowardsRestrictionGoal;
 import net.minecraft.world.entity.ai.goal.OpenDoorGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
@@ -43,7 +48,6 @@ import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraftforge.common.Tags;
@@ -54,9 +58,15 @@ import java.util.UUID;
 /**
  * A pirate: attacks every living thing (except other pirates), opens and closes doors but never breaks blocks,
  * steals from chests and barrels and drops its loot when killed. Raiders land on coasts, then run back to the sea.
+ * Fights with wind-up saber moves and drinks rum to heal when wounded.
  */
-public class PirateEntity extends Monster {
+public class PirateEntity extends Monster implements Seafarer {
     public static final String RAIDER_TAG = "TidesRaider";
+    private static final EntityDataAccessor<Integer> VARIANT = SynchedEntityData.defineId(PirateEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Byte> CREW_FLAGS = SynchedEntityData.defineId(PirateEntity.class, EntityDataSerializers.BYTE);
+
+    private final CrewState crewState = new CrewState();
+    private int rum;
 
     private final SimpleContainer loot = new SimpleContainer(9);
     private boolean raider;
@@ -80,15 +90,75 @@ public class PirateEntity extends Monster {
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
                 .add(Attributes.MAX_HEALTH, 30.0)
-                .add(Attributes.ATTACK_DAMAGE, 3.0)
+                .add(Attributes.ATTACK_DAMAGE, 1.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.3)
                 .add(Attributes.ARMOR, 4.0)
                 .add(Attributes.FOLLOW_RANGE, 32.0);
     }
 
+    // ------------------------------------------------------------------ look, animations, rum
+
+    @Override
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        entityData.define(VARIANT, 0);
+        entityData.define(CREW_FLAGS, (byte) 0);
+    }
+
+    /** How many texture variants this kind of pirate has. */
+    protected int variantCount() {
+        return 6;
+    }
+
+    protected int startingRum() {
+        return 1;
+    }
+
+    @Override
+    public CrewState crew() {
+        return crewState;
+    }
+
+    @Override
+    public int getVariant() {
+        return entityData.get(VARIANT);
+    }
+
+    private void setFlag(int bit, boolean on) {
+        byte b = entityData.get(CREW_FLAGS);
+        entityData.set(CREW_FLAGS, (byte) (on ? b | bit : b & ~bit));
+    }
+
+    @Override
+    public boolean isAiming() {
+        return (entityData.get(CREW_FLAGS) & 1) != 0;
+    }
+
+    @Override
+    public void setAiming(boolean aiming) {
+        if (aiming != isAiming()) setFlag(1, aiming);
+    }
+
+    @Override
+    public boolean hasRum() {
+        return (entityData.get(CREW_FLAGS) & 2) != 0;
+    }
+
+    @Override
+    public void useRum() {
+        rum = Math.max(0, rum - 1);
+        setFlag(2, rum > 0);
+    }
+
+    @Override
+    public void handleEntityEvent(byte id) {
+        if (!crewState.handle(id, tickCount)) super.handleEntityEvent(id);
+    }
+
     @Override
     protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
+        goalSelector.addGoal(1, new DrinkRumGoal(this));
         registerAttackGoal();
         goalSelector.addGoal(3, new RaidFleeGoal(this));
         goalSelector.addGoal(4, new LootChestGoal(this));
@@ -123,7 +193,7 @@ public class PirateEntity extends Monster {
     }
 
     protected void registerAttackGoal() {
-        goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.15, false));
+        goalSelector.addGoal(2, new SaberAttackGoal(this, 1.15, 26, () -> true, SLASH_R, SLASH_L, OVERHEAD));
     }
 
     /** Everything is prey, except pirates, bosses, armor stands and sea creatures they can't reach. */
@@ -140,13 +210,16 @@ public class PirateEntity extends Monster {
                                         @Nullable SpawnGroupData data, @Nullable CompoundTag tag) {
         SpawnGroupData result = super.finalizeSpawn(level, difficulty, reason, data, tag);
         setLeftHanded(false);
+        entityData.set(VARIANT, level.getRandom().nextInt(variantCount()));
+        rum = startingRum();
+        setFlag(2, rum > 0);
         populateDefaultEquipmentSlots(level.getRandom(), difficulty);
         return result;
     }
 
     @Override
     protected void populateDefaultEquipmentSlots(RandomSource random, DifficultyInstance difficulty) {
-        setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(random.nextFloat() < 0.7F ? ThievesTides.PIRATE_SABER.get() : Items.IRON_SWORD));
+        setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ThievesTides.PIRATE_SABER.get()));
         setDropChance(EquipmentSlot.MAINHAND, 0.08F);
     }
 
@@ -165,6 +238,12 @@ public class PirateEntity extends Monster {
         home = pos.immutable();
         restrictTo(home, radius);
         setPersistenceRequired();
+    }
+
+    /** Free to roam again (back aboard). */
+    public void clearHome() {
+        home = null;
+        clearRestriction();
     }
 
     public boolean isRaider() {
@@ -198,12 +277,17 @@ public class PirateEntity extends Monster {
     }
 
     public boolean canLoot() {
-        return PiratesConfig.LOOT_CHESTS.get() && !fleeing && lootStacks() < loot.getContainerSize();
+        return raider && PiratesConfig.LOOT_CHESTS.get() && !fleeing && lootStacks() < loot.getContainerSize();
     }
 
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
+        if (tickCount % 5 == 0) {
+            LivingEntity target = getTarget();
+            boolean fighting = target != null && target.isAlive();
+            if (fighting != isAggressive()) setAggressive(fighting);
+        }
         if (!raider) return;
         raidTicks++;
         if (!fleeing && (raidTicks > PiratesConfig.RAID_DURATION.get() * 20 || lootStacks() >= 5)) {
@@ -259,6 +343,7 @@ public class PirateEntity extends Monster {
     public void die(DamageSource source) {
         if (!level().isClientSide && source.getEntity() instanceof ServerPlayer player && !player.isCreative()) {
             Grudge.add(player, grudgeValue());
+            Contracts.onKill(player, this);
         }
         super.die(source);
     }
@@ -277,17 +362,17 @@ public class PirateEntity extends Monster {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return SoundEvents.PILLAGER_AMBIENT;
+        return null;
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return SoundEvents.PILLAGER_HURT;
+        return SoundEvents.PLAYER_HURT;
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.PILLAGER_DEATH;
+        return SoundEvents.PLAYER_DEATH;
     }
 
     // ------------------------------------------------------------------ save / load
@@ -296,6 +381,8 @@ public class PirateEntity extends Monster {
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         tag.put("PirateLoot", loot.createTag());
+        tag.putInt("Variant", getVariant());
+        tag.putInt("Rum", rum);
         tag.putBoolean(RAIDER_TAG, raider);
         tag.putBoolean("Fleeing", fleeing);
         tag.putInt("RaidTicks", raidTicks);
@@ -312,6 +399,9 @@ public class PirateEntity extends Monster {
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         if (tag.contains("PirateLoot", Tag.TAG_LIST)) loot.fromTag(tag.getList("PirateLoot", Tag.TAG_COMPOUND));
+        entityData.set(VARIANT, tag.getInt("Variant"));
+        rum = tag.getInt("Rum");
+        setFlag(2, rum > 0);
         raider = tag.getBoolean(RAIDER_TAG);
         fleeing = tag.getBoolean("Fleeing");
         raidTicks = tag.getInt("RaidTicks");

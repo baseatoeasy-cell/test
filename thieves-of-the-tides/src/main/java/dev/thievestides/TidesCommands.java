@@ -15,7 +15,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 import java.util.Arrays;
 
-/** /tides raid | ship <class> [hunt] | grudge [set <points>] */
+/** /tides raid | ship <class> [hunt] | anchor | grudge [set <points>] */
 public final class TidesCommands {
     private TidesCommands() {}
 
@@ -24,7 +24,7 @@ public final class TidesCommands {
         event.getDispatcher().register(Commands.literal("tides").requires(s -> s.hasPermission(2))
                 .then(Commands.literal("raid").executes(ctx -> {
                     ServerPlayer player = ctx.getSource().getPlayerOrException();
-                    if (PirateRaids.startRaid(player.serverLevel(), player, true)) {
+                    if (PirateRaids.launch(player.serverLevel(), player)) {
                         ctx.getSource().sendSuccess(() -> Component.translatable("commands.thieves_tides.raid.success"), true);
                         return 1;
                     }
@@ -35,13 +35,27 @@ public final class TidesCommands {
                         .suggests((c, b) -> SharedSuggestionProvider.suggest(Arrays.stream(ShipClass.values()).map(cl -> cl.id), b))
                         .executes(ctx -> ship(ctx.getSource().getPlayerOrException(), StringArgumentType.getString(ctx, "class"), false, ctx.getSource()))
                         .then(Commands.literal("hunt").executes(ctx -> ship(ctx.getSource().getPlayerOrException(), StringArgumentType.getString(ctx, "class"), true, ctx.getSource())))))
+                .then(Commands.literal("anchor").executes(ctx -> {
+                    ServerPlayer player = ctx.getSource().getPlayerOrException();
+                    ShipEntity best = null;
+                    for (ShipEntity ship : player.serverLevel().getEntitiesOfClass(ShipEntity.class, player.getBoundingBox().inflate(160))) {
+                        if (!ship.isAnchored() && (best == null || ship.distanceToSqr(player) < best.distanceToSqr(player))) best = ship;
+                    }
+                    if (best != null && best.forceAnchor()) {
+                        ShipEntity found = best;
+                        ctx.getSource().sendSuccess(() -> Component.translatable("commands.thieves_tides.anchor.success", found.shipName()), true);
+                        return 1;
+                    }
+                    ctx.getSource().sendFailure(Component.translatable("commands.thieves_tides.anchor.failure"));
+                    return 0;
+                }))
                 .then(Commands.literal("grudge")
                         .executes(ctx -> {
                             ServerPlayer player = ctx.getSource().getPlayerOrException();
                             ctx.getSource().sendSuccess(() -> Component.translatable("commands.thieves_tides.grudge", Grudge.points(player), Grudge.level(player)), false);
                             return Grudge.points(player);
                         })
-                        .then(Commands.literal("set").then(Commands.argument("points", IntegerArgumentType.integer(0, 500)).executes(ctx -> {
+                        .then(Commands.literal("set").then(Commands.argument("points", IntegerArgumentType.integer(0, 100)).executes(ctx -> {
                             ServerPlayer player = ctx.getSource().getPlayerOrException();
                             Grudge.set(player, IntegerArgumentType.getInteger(ctx, "points"));
                             ctx.getSource().sendSuccess(() -> Component.translatable("commands.thieves_tides.grudge", Grudge.points(player), Grudge.level(player)), true);

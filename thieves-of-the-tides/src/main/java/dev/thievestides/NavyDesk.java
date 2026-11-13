@@ -18,14 +18,18 @@ import net.minecraft.world.item.trading.Merchant;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.item.trading.MerchantOffers;
 
-/** The Navy's quest desk (officers and Navy frigates) and the merchants' goods. */
+/** The Navy officer's desk: contracts, bounties on captains, and Navy gear for doubloons. */
 public final class NavyDesk {
     private NavyDesk() {}
 
     public static InteractionResult interact(Player player, InteractionHand hand, Merchant merchant, Component title) {
         ItemStack held = player.getItemInHand(hand);
         if (held.is(ThievesTides.MEDALLION.get())) {
-            if (player instanceof ServerPlayer sp) redeem(sp, held);
+            if (player instanceof ServerPlayer sp) redeemMedallion(sp, held);
+            return InteractionResult.sidedSuccess(player.level().isClientSide);
+        }
+        if (held.is(ThievesTides.CONTRACT.get())) {
+            if (player instanceof ServerPlayer sp) Contracts.redeem(sp, held);
             return InteractionResult.sidedSuccess(player.level().isClientSide);
         }
         if (!player.level().isClientSide && merchant.getTradingPlayer() == null) {
@@ -41,17 +45,18 @@ public final class NavyDesk {
         return InteractionResult.sidedSuccess(player.level().isClientSide);
     }
 
-    /** Hand in a captain's medallion. Wanted captains pay a lot more. */
-    private static void redeem(ServerPlayer player, ItemStack medallion) {
+    /** Hand in a captain's medallion. Wanted captains and Grand Corsairs pay a lot more. */
+    private static void redeemMedallion(ServerPlayer player, ItemStack medallion) {
         String name = CaptainMedallionItem.captainName(medallion);
         boolean bounty = CaptainMedallionItem.isBounty(medallion);
+        boolean grand = medallion.getTag() != null && medallion.getTag().getBoolean("Grand");
         RandomSource random = player.getRandom();
-        if (bounty) {
-            give(player, new ItemStack(ThievesTides.DOUBLOON.get(), 24));
-            give(player, new ItemStack(Items.DIAMOND, 2));
+        if (bounty || grand) {
+            give(player, new ItemStack(ThievesTides.DOUBLOON.get(), grand ? 48 : 24));
+            give(player, new ItemStack(Items.DIAMOND, grand ? 4 : 2));
             give(player, EnchantmentHelper.enchantItem(random, new ItemStack(Items.BOOK), 30, true));
             if (random.nextFloat() < 0.3F) give(player, new ItemStack(ThievesTides.NAVY_CUTLASS.get()));
-            player.giveExperiencePoints(80);
+            player.giveExperiencePoints(grand ? 200 : 80);
             WantedPosterItem.removeMatching(player, CaptainMedallionItem.bountyId(medallion));
             player.sendSystemMessage(Component.translatable("message.thieves_tides.bounty_paid", name).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
             Grudge.award(player, "bounty_hunter");
@@ -62,7 +67,6 @@ public final class NavyDesk {
             player.sendSystemMessage(Component.translatable("message.thieves_tides.medallion_paid", name).withStyle(ChatFormatting.GOLD));
         }
         medallion.shrink(1);
-        player.level().playSound(null, player.blockPosition(), SoundEvents.VILLAGER_CELEBRATE, SoundSource.NEUTRAL, 1.0F, 1.0F);
         player.level().playSound(null, player.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.6F, 1.2F);
     }
 
@@ -71,7 +75,7 @@ public final class NavyDesk {
     }
 
     private static MerchantOffer offer(ItemStack cost, ItemStack result) {
-        return new MerchantOffer(cost, result, 999, 0, 0.0F);
+        return new MerchantOffer(cost, result, 9999, 0, 0.0F);
     }
 
     private static ItemStack doubloons(int n) {
@@ -80,33 +84,20 @@ public final class NavyDesk {
 
     public static MerchantOffers navyOffers(RandomSource random) {
         MerchantOffers offers = new MerchantOffers();
+        for (Contracts.Type type : Contracts.Type.values()) {
+            offers.add(offer(new ItemStack(Items.EMERALD, type == Contracts.Type.CORSAIR ? 4 : 1), Contracts.create(type)));
+        }
         offers.add(offer(new ItemStack(Items.EMERALD), new ItemStack(ThievesTides.WANTED_POSTER.get())));
         offers.add(offer(doubloons(4), new ItemStack(Items.GUNPOWDER, 8)));
+        offers.add(offer(doubloons(5), new ItemStack(ThievesTides.CANNONBALL_ITEM.get(), 8)));
         offers.add(offer(doubloons(6), new ItemStack(Items.EMERALD, 3)));
         offers.add(offer(doubloons(8), new ItemStack(Items.SPYGLASS)));
-        offers.add(offer(doubloons(12), EnchantmentHelper.enchantItem(random, new ItemStack(Items.BOOK), 20 + random.nextInt(10), false)));
-        offers.add(offer(doubloons(20), new ItemStack(ThievesTides.NAVY_CUTLASS.get())));
         offers.add(offer(doubloons(16), new ItemStack(ThievesTides.CANNON_ITEM.get())));
-        offers.add(offer(doubloons(32), new ItemStack(Items.TOTEM_OF_UNDYING)));
+        offers.add(offer(doubloons(18), new ItemStack(ThievesTides.FLINTLOCK.get())));
+        offers.add(offer(doubloons(20), new ItemStack(ThievesTides.NAVY_CUTLASS.get())));
+        offers.add(offer(doubloons(28), new ItemStack(ThievesTides.MUSKET.get())));
+        offers.add(offer(doubloons(48), new ItemStack(ThievesTides.GREAT_SABER.get())));
+        offers.add(offer(doubloons(40), new ItemStack(Items.TOTEM_OF_UNDYING)));
         return offers;
-    }
-
-    public static MerchantOffers merchantOffers(RandomSource random) {
-        MerchantOffers all = new MerchantOffers();
-        all.add(offer(new ItemStack(Items.EMERALD, 2), doubloons(5)));
-        all.add(offer(doubloons(2), new ItemStack(Items.COCOA_BEANS, 6)));
-        all.add(offer(doubloons(3), new ItemStack(Items.NAUTILUS_SHELL)));
-        all.add(offer(doubloons(2), new ItemStack(ThievesTides.RUM.get())));
-        all.add(offer(doubloons(4), new ItemStack(Items.GUNPOWDER, 6)));
-        all.add(offer(doubloons(5), new ItemStack(Items.SPONGE, 2)));
-        all.add(offer(doubloons(6), new ItemStack(Items.GLOW_INK_SAC, 8)));
-        all.add(offer(doubloons(10), EnchantmentHelper.enchantItem(random, new ItemStack(Items.BOOK), 15, false)));
-        all.add(offer(new ItemStack(Items.COD, 12), doubloons(2)));
-        all.add(offer(new ItemStack(Items.SUGAR_CANE, 20), doubloons(1)));
-        all.add(offer(new ItemStack(Items.LEATHER, 8), doubloons(2)));
-        all.add(offer(new ItemStack(Items.WHEAT, 20), doubloons(1)));
-        MerchantOffers picked = new MerchantOffers();
-        while (picked.size() < 6 && !all.isEmpty()) picked.add(all.remove(random.nextInt(all.size())));
-        return picked;
     }
 }

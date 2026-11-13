@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "item": "thieves_tides:ship_wheel"
+    },
+    "title": {
+      "translate": "advancements.thieves_tides.capture_ship.title"
+    },
+    "description": {
+      "translate": "advancements.thieves_tides.capture_ship.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "thieves_tides:marked",
+  "rewards": {
+    "experience": 200
+  }
+}

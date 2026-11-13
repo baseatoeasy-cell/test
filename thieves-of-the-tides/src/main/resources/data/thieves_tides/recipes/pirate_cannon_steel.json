@@ -1,0 +1,40 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "mekanism"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "equipment",
+        "pattern": [
+          "TTT",
+          "LGL",
+          "S S"
+        ],
+        "key": {
+          "T": {
+            "tag": "forge:storage_blocks/steel"
+          },
+          "L": {
+            "tag": "minecraft:logs"
+          },
+          "G": {
+            "item": "minecraft:gunpowder"
+          },
+          "S": {
+            "tag": "minecraft:wooden_slabs"
+          }
+        },
+        "result": {
+          "item": "thieves_tides:pirate_cannon",
+          "count": 2
+        }
+      }
+    }
+  ]
+}

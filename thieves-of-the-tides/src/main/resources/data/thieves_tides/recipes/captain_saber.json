@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "  D",
+    "OD ",
+    "SO "
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "O": {
+      "item": "thieves_tides:doubloon"
+    },
+    "S": {
+      "item": "thieves_tides:pirate_saber"
+    }
+  },
+  "result": {
+    "item": "thieves_tides:captain_saber",
+    "count": 1
+  }
+}

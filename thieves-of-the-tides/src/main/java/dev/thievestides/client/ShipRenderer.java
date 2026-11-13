@@ -3,11 +3,16 @@ package dev.thievestides.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
+import dev.thievestides.ThievesTides;
+import dev.thievestides.block.ShipWheelBlock;
+import dev.thievestides.ship.Faction;
 import dev.thievestides.ship.ShipClass;
 import dev.thievestides.ship.ShipDesign;
 import dev.thievestides.ship.ShipEntity;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.block.BlockRenderDispatcher;
 import net.minecraft.client.renderer.block.model.BakedQuad;
@@ -18,13 +23,17 @@ import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.EmptyBlockGetter;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.client.model.data.ModelData;
+import org.joml.Matrix3f;
+import org.joml.Matrix4f;
 
 import java.util.ArrayList;
 import java.util.EnumMap;
@@ -32,10 +41,15 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Draws a ship from its block design. The block models are baked once per ship class into a list of quads
- * already moved to their place in the ship (hidden faces removed), then drawn in one pass every frame.
+ * Draws a ship under sail from her block design. The block models are baked once per class into a list of quads
+ * already moved to their place (faces hidden inside the hull removed) and drawn in one pass. The wheel turns with
+ * the helm, burning decks show flames, and a health bar floats above the masts. An anchored ship is real blocks:
+ * nothing is drawn here.
  */
 public class ShipRenderer extends EntityRenderer<ShipEntity> {
+    public static final ResourceLocation WHEEL_STAND = ThievesTides.id("block/ship_wheel_stand");
+    public static final ResourceLocation WHEEL = ThievesTides.id("block/ship_wheel_wheel");
+    private static final ResourceLocation WHITE = new ResourceLocation("textures/misc/white.png");
     private static final Map<ShipClass, List<BakedQuad>> CACHE = new EnumMap<>(ShipClass.class);
     private static final int STRIDE = 8; // ints per vertex in the BLOCK vertex format
 
@@ -61,15 +75,15 @@ public class ShipRenderer extends EntityRenderer<ShipEntity> {
         BlockRenderDispatcher dispatcher = Minecraft.getInstance().getBlockRenderer();
         RandomSource random = RandomSource.create(42L);
         List<BakedQuad> out = new ArrayList<>();
-        for (Map.Entry<BlockPos, BlockState> e : design.blocks.entrySet()) {
-            BlockPos pos = e.getKey();
-            BlockState state = e.getValue();
-            if (state.getRenderShape() != RenderShape.MODEL) continue;
+        for (int i = 0; i < design.positions.length; i++) {
+            BlockState state = design.states[i];
+            int mask = design.masks[i];
+            if (mask == 0 || state.getRenderShape() != RenderShape.MODEL || state.getBlock() instanceof ShipWheelBlock) continue;
+            BlockPos pos = design.positions[i];
             BakedModel model = dispatcher.getBlockModel(state);
+            boolean solid = state.isSolidRender(EmptyBlockGetter.INSTANCE, BlockPos.ZERO);
             for (Direction dir : Direction.values()) {
-                BlockState neighbour = design.blocks.get(pos.relative(dir));
-                if (neighbour != null && neighbour.isSolidRender(EmptyBlockGetter.INSTANCE, BlockPos.ZERO)
-                        && state.isSolidRender(EmptyBlockGetter.INSTANCE, BlockPos.ZERO)) continue;
+                if (solid && (mask & (1 << dir.ordinal())) == 0) continue;
                 random.setSeed(42L);
                 for (BakedQuad q : model.getQuads(state, dir, random, ModelData.EMPTY, null)) out.add(offset(q, pos));
             }
@@ -93,16 +107,19 @@ public class ShipRenderer extends EntityRenderer<ShipEntity> {
 
     @Override
     public void render(ShipEntity ship, float entityYaw, float partialTick, PoseStack pose, MultiBufferSource buffers, int light) {
+        if (ship.isAnchored()) return;
         ShipDesign design = ship.design();
         float yaw = Mth.rotLerp(partialTick, ship.yRotO, ship.getYRot());
         float time = ship.tickCount + partialTick;
         int sinking = ship.sinkingTicks();
+        int overlay = OverlayTexture.NO_OVERLAY;
+        BlockRenderDispatcher dispatcher = Minecraft.getInstance().getBlockRenderer();
 
         pose.pushPose();
         pose.mulPose(Axis.YP.rotationDegrees(-yaw));
         // Gentle rocking on the swell.
-        pose.mulPose(Axis.ZP.rotationDegrees(Mth.sin(time * 0.05F) * 1.6F));
-        pose.mulPose(Axis.XP.rotationDegrees(Mth.sin(time * 0.037F + 1.3F) * 0.8F));
+        pose.mulPose(Axis.ZP.rotationDegrees(Mth.sin(time * 0.05F) * 1.4F));
+        pose.mulPose(Axis.XP.rotationDegrees(Mth.sin(time * 0.037F + 1.3F) * 0.7F));
         double y = -design.draft + Mth.sin(time * 0.06F) * 0.08;
         if (sinking > 0) {
             float s = sinking + partialTick;
@@ -111,18 +128,82 @@ public class ShipRenderer extends EntityRenderer<ShipEntity> {
             pose.mulPose(Axis.ZP.rotationDegrees(Math.min(18.0F, s * 0.2F)));
         }
         if (ship.hitTime() > 0) {
-            pose.mulPose(Axis.ZP.rotationDegrees(Mth.sin(ship.hitTime() * 1.7F) * ship.hitTime() * 0.25F));
+            pose.mulPose(Axis.ZP.rotationDegrees(Mth.sin(ship.hitTime() * 1.7F) * ship.hitTime() * 0.2F));
         }
         pose.translate(0.0, y, 0.0);
 
         VertexConsumer vc = buffers.getBuffer(Sheets.cutoutBlockSheet());
-        int overlay = OverlayTexture.NO_OVERLAY;
         PoseStack.Pose last = pose.last();
         for (BakedQuad q : quads(ship.cls)) {
             vc.putBulkData(last, q, 1.0F, 1.0F, 1.0F, light, overlay);
         }
+
+        // The wheel, turning with the helm.
+        if (design.wheel != null) {
+            pose.pushPose();
+            pose.translate(design.wheel.getX() - 0.5, design.wheel.getY(), design.wheel.getZ() - 0.5);
+            var models = Minecraft.getInstance().getModelManager();
+            dispatcher.getModelRenderer().renderModel(pose.last(), vc, null, models.getModel(WHEEL_STAND), 1.0F, 1.0F, 1.0F, light, overlay);
+            pose.translate(0.5, 0.75, 0.0);
+            pose.mulPose(Axis.ZP.rotationDegrees(ship.wheelAngle(partialTick)));
+            pose.translate(-0.5, -0.75, 0.0);
+            dispatcher.getModelRenderer().renderModel(pose.last(), vc, null, models.getModel(WHEEL), 1.0F, 1.0F, 1.0F, light, overlay);
+            pose.popPose();
+        }
+
+        // Fires on deck.
+        int fire = ship.fireLevel();
+        if (fire > 0 && sinking == 0 && !design.fire.isEmpty()) {
+            int n = Math.min(design.fire.size(), 1 + fire * design.fire.size() / 160);
+            BlockState flames = Blocks.FIRE.defaultBlockState();
+            for (int i = 0; i < n; i++) {
+                BlockPos c = design.fire.get((i * 7) % design.fire.size());
+                pose.pushPose();
+                pose.translate(c.getX() - 0.5, c.getY(), c.getZ() - 0.5);
+                dispatcher.renderSingleBlock(flames, pose, buffers, 0xF000F0, overlay, ModelData.EMPTY, null);
+                pose.popPose();
+            }
+        }
         pose.popPose();
+
+        if (sinking == 0 && entityRenderDispatcher.distanceToSqr(ship) < 96 * 96) renderBar(ship, design, pose, buffers);
         super.render(ship, entityYaw, partialTick, pose, buffers, light);
+    }
+
+    /** Name and health bar above the masts, always facing the camera. */
+    private void renderBar(ShipEntity ship, ShipDesign design, PoseStack pose, MultiBufferSource buffers) {
+        float ratio = Mth.clamp(ship.health() / ship.cls.maxHealth, 0.0F, 1.0F);
+        pose.pushPose();
+        pose.translate(0.0, design.topOfMasts() + 4.5, 0.0);
+        pose.mulPose(entityRenderDispatcher.cameraOrientation());
+        pose.scale(-0.07F, -0.07F, 0.07F);
+        Matrix4f m = pose.last().pose();
+        Matrix3f n = pose.last().normal();
+        VertexConsumer vc = buffers.getBuffer(RenderType.entityCutoutNoCull(WHITE));
+        float w = 44.0F, h = 3.0F, split = -w + 2 * w * ratio;
+        int[] fill = ship.cls.faction == Faction.PIRATE ? new int[]{200, 40, 40} : ship.cls.faction == Faction.NAVY ? new int[]{60, 110, 220} : new int[]{70, 180, 80};
+        if (ship.fireLevel() > 0) fill = new int[]{240, 140, 30};
+        quad(vc, m, n, -w - 1, -h - 1, w + 1, -h, 0, 0, 0);          // frame
+        quad(vc, m, n, -w - 1, h, w + 1, h + 1, 0, 0, 0);
+        quad(vc, m, n, -w - 1, -h, -w, h, 0, 0, 0);
+        quad(vc, m, n, w, -h, w + 1, h, 0, 0, 0);
+        if (ratio > 0.0F) quad(vc, m, n, -w, -h, split, h, fill[0], fill[1], fill[2]);
+        if (ratio < 1.0F) quad(vc, m, n, split, -h, w, h, 44, 40, 44);
+        Font font = getFont();
+        Component name = ship.shipName();
+        font.drawInBatch(name, -font.width(name) / 2.0F, -h - 12.0F, 0xFFFFFFFF, false, m, buffers, Font.DisplayMode.NORMAL, 0x50000000, 0xF000F0);
+        pose.popPose();
+    }
+
+    private static void quad(VertexConsumer vc, Matrix4f m, Matrix3f n, float x0, float y0, float x1, float y1, int r, int g, int b) {
+        vertex(vc, m, n, x0, y0, r, g, b);
+        vertex(vc, m, n, x0, y1, r, g, b);
+        vertex(vc, m, n, x1, y1, r, g, b);
+        vertex(vc, m, n, x1, y0, r, g, b);
+    }
+
+    private static void vertex(VertexConsumer vc, Matrix4f m, Matrix3f n, float x, float y, int r, int g, int b) {
+        vc.vertex(m, x, y, 0.0F).color(r, g, b, 255).uv(0.5F, 0.5F).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(0xF000F0).normal(n, 0.0F, 1.0F, 0.0F).endVertex();
     }
 
     @Override

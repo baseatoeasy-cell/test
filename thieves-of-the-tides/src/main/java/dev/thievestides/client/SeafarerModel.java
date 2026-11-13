@@ -1,0 +1,251 @@
+package dev.thievestides.client;
+
+import dev.thievestides.entity.Seafarer;
+import dev.thievestides.item.FlintlockItem;
+import dev.thievestides.ship.ShipEntity;
+import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.SwordItem;
+import org.jetbrains.annotations.Nullable;
+
+/**
+ * Humanoid with real 3D gear (hats, capes, coat tails, scabbards, holsters, bottles...) and hand-made combat
+ * animations: saber cuts, thrusts, spins, aiming and reloading firearms, drinking rum, steering the wheel.
+ */
+public class SeafarerModel<T extends Mob & Seafarer> extends HumanoidModel<T> {
+    private static final int BEARD = 1, PONY = 2, EARRING = 4, FEATHER = 8;
+    @Nullable private final ModelPart beard, ponytail, earring, feather, feather2, cape, tailBack, tailL, tailR, tailFl, tailFr, sashTail,
+            knotR, knotL, sheathed, holstered, bottle, musketBack, scabbard, pack;
+    private int flags;
+    private boolean marineSword;
+
+    public SeafarerModel(ModelPart root) {
+        super(root);
+        beard = opt(head, "beard");
+        ponytail = opt(head, "ponytail");
+        earring = opt(head, "earring");
+        ModelPart hatPart = first(head, "tricorne", "hat_brim", "bicorne", "beret");
+        feather = hatPart == null ? null : opt(hatPart, "feather");
+        feather2 = hatPart == null ? null : opt(hatPart, "feather2");
+        knotR = opt(head, "knot_tail_r");
+        knotL = opt(head, "knot_tail_l");
+        cape = opt(body, "cape");
+        tailBack = opt(body, "tail_back");
+        tailL = opt(body, "tail_l");
+        tailR = opt(body, "tail_r");
+        tailFl = opt(body, "tail_fl");
+        tailFr = opt(body, "tail_fr");
+        sashTail = opt(body, "sash_tail");
+        scabbard = opt(body, "scabbard");
+        sheathed = scabbard == null ? null : opt(scabbard, "sheathed");
+        ModelPart holster = opt(body, "holster");
+        holstered = holster == null ? null : opt(holster, "holstered");
+        bottle = opt(body, "bottle");
+        musketBack = opt(body, "musket_back");
+        pack = opt(body, "pack");
+    }
+
+    @Nullable
+    private static ModelPart opt(ModelPart parent, String name) {
+        return parent.hasChild(name) ? parent.getChild(name) : null;
+    }
+
+    @Nullable
+    private static ModelPart first(ModelPart parent, String... names) {
+        for (String n : names) if (parent.hasChild(n)) return parent.getChild(n);
+        return null;
+    }
+
+    /** Per-variant extras (beard, ponytail, earring, feather) and the swordsman/rifleman switch of the marines. */
+    public void configure(int flags, boolean marineSword) {
+        this.flags = flags;
+        this.marineSword = marineSword;
+    }
+
+    private static void show(@Nullable ModelPart part, boolean visible) {
+        if (part != null) part.visible = visible;
+    }
+
+    private static float ease(float t) {
+        t = Mth.clamp(t, 0.0F, 1.0F);
+        return t * t * (3.0F - 2.0F * t);
+    }
+
+    /** Value going a -> b over [t0, t1] of the animation. */
+    private static float key(float p, float t0, float t1, float a, float b) {
+        return a + (b - a) * ease((p - t0) / (t1 - t0));
+    }
+
+    @Override
+    public void setupAnim(T entity, float limbSwing, float limbSwingAmount, float age, float headYaw, float headPitch) {
+        ItemStack main = entity.getMainHandItem();
+        boolean gun = main.getItem() instanceof FlintlockItem;
+        boolean longGun = gun && ((FlintlockItem) main.getItem()).isLong();
+        boolean sword = main.getItem() instanceof SwordItem;
+        boolean put = entity.isSheathed();
+        rightArmPose = main.isEmpty() || (put && (sword || gun)) ? ArmPose.EMPTY : ArmPose.ITEM;
+        leftArmPose = entity.getOffhandItem().isEmpty() ? ArmPose.EMPTY : ArmPose.ITEM;
+        attackTime = 0.0F;
+        for (ModelPart part : new ModelPart[]{cape, tailBack, tailL, tailR, tailFl, tailFr, sashTail, knotR, knotL, feather, feather2}) {
+            if (part != null) part.resetPose();
+        }
+        super.setupAnim(entity, limbSwing, limbSwingAmount, age, headYaw, headPitch);
+
+        // ---- gear that depends on the variant and on what is in the hands
+        show(beard, (flags & BEARD) != 0);
+        show(ponytail, (flags & PONY) != 0);
+        show(earring, (flags & EARRING) != 0);
+        show(feather, (flags & FEATHER) != 0);
+        show(feather2, (flags & FEATHER) != 0);
+        show(sheathed, !sword || put);
+        show(holstered, !gun || put);
+        show(bottle, entity.hasRum());
+        show(musketBack, !longGun);
+        if (pack != null) {
+            pack.visible = !marineSword;
+            show(scabbard, marineSword);
+        }
+
+        // ---- cloth: capes and coat tails fly when moving
+        float sway = Mth.sin(age * 0.07F);
+        if (cape != null) cape.xRot += limbSwingAmount * 0.75F + sway * 0.03F + (riding ? 0.0F : 0.0F);
+        if (tailBack != null) tailBack.xRot += limbSwingAmount * 0.45F + sway * 0.02F;
+        if (tailFl != null) tailFl.xRot = Math.min(0.0F, leftLeg.xRot) * 0.8F;
+        if (tailFr != null) tailFr.xRot = Math.min(0.0F, rightLeg.xRot) * 0.8F;
+        if (tailL != null) tailL.zRot = -limbSwingAmount * 0.12F;
+        if (tailR != null) tailR.zRot = limbSwingAmount * 0.12F;
+        if (sashTail != null) sashTail.zRot += Mth.cos(limbSwing * 0.6662F) * limbSwingAmount * 0.25F;
+        if (knotR != null) knotR.xRot += limbSwingAmount * 0.5F + sway * 0.05F;
+        if (knotL != null) knotL.xRot += limbSwingAmount * 0.6F - sway * 0.05F;
+        if (feather != null) feather.zRot += sway * 0.05F;
+        if (feather2 != null) feather2.zRot -= sway * 0.05F;
+
+        // ---- standing poses
+        float p = entity.crew().progress(entity.tickCount, age - entity.tickCount);
+        int anim = p < 0.0F ? 0 : entity.crew().anim;
+        if (entity.getVehicle() instanceof ShipEntity ship) {
+            rightLeg.xRot = 0.0F;
+            leftLeg.xRot = 0.0F;
+            rightLeg.yRot = 0.0F;
+            leftLeg.yRot = 0.0F;
+            if (ship.isHelmsman(entity) && anim == 0 && !entity.isAiming()) {
+                float turn = Mth.clamp(ship.wheelTurn(age - entity.tickCount), -1.0F, 1.0F);
+                rightArm.xRot = -1.25F - turn * 0.45F;
+                leftArm.xRot = -1.25F + turn * 0.45F;
+                rightArm.yRot = -0.22F;
+                leftArm.yRot = 0.22F;
+                rightArm.zRot = 0.0F;
+                leftArm.zRot = 0.0F;
+                body.yRot = 0.0F;
+            }
+        }
+        if (gun && !put) {
+            if (entity.isAiming()) {
+                rightArm.xRot = -Mth.HALF_PI + head.xRot;
+                rightArm.yRot = -0.1F + head.yRot;
+                if (longGun) {
+                    leftArm.xRot = -Mth.HALF_PI + head.xRot;
+                    leftArm.yRot = 0.5F + head.yRot;
+                }
+            } else if (longGun) {
+                // musket carried low across the body
+                rightArm.xRot = -0.55F;
+                rightArm.yRot = -0.25F;
+                leftArm.xRot = -0.8F;
+                leftArm.yRot = 0.55F;
+            }
+        }
+
+        // ---- one-shot animations
+        switch (anim) {
+            case Seafarer.SLASH_R -> {
+                float twist = p < 0.4F ? key(p, 0.0F, 0.4F, 0.0F, -0.45F) : p < 0.62F ? key(p, 0.4F, 0.62F, -0.45F, 0.55F) : key(p, 0.62F, 1.0F, 0.55F, 0.0F);
+                twist(twist);
+                rightArm.xRot = p < 0.4F ? key(p, 0.0F, 0.4F, rightArm.xRot, -2.5F) : p < 0.62F ? key(p, 0.4F, 0.62F, -2.5F, -0.55F) : key(p, 0.62F, 1.0F, -0.55F, -0.2F);
+                rightArm.yRot += p < 0.4F ? key(p, 0.0F, 0.4F, 0.0F, -0.5F) : p < 0.62F ? key(p, 0.4F, 0.62F, -0.5F, -0.9F) : key(p, 0.62F, 1.0F, -0.9F, 0.0F);
+                rightArm.zRot = p < 0.4F ? key(p, 0.0F, 0.4F, 0.0F, 0.6F) : key(p, 0.4F, 1.0F, 0.6F, 0.0F);
+                leftArm.xRot = 0.35F * Mth.sin(p * Mth.PI);
+            }
+            case Seafarer.SLASH_L -> {
+                float twist = p < 0.4F ? key(p, 0.0F, 0.4F, 0.0F, 0.5F) : p < 0.62F ? key(p, 0.4F, 0.62F, 0.5F, -0.5F) : key(p, 0.62F, 1.0F, -0.5F, 0.0F);
+                twist(twist);
+                rightArm.xRot = p < 0.4F ? key(p, 0.0F, 0.4F, rightArm.xRot, -1.5F) : p < 0.62F ? key(p, 0.4F, 0.62F, -1.5F, -1.25F) : key(p, 0.62F, 1.0F, -1.25F, -0.2F);
+                rightArm.yRot += p < 0.4F ? key(p, 0.0F, 0.4F, 0.0F, -1.2F) : p < 0.62F ? key(p, 0.4F, 0.62F, -1.2F, 0.7F) : key(p, 0.62F, 1.0F, 0.7F, 0.0F);
+                leftArm.xRot = 0.3F * Mth.sin(p * Mth.PI);
+            }
+            case Seafarer.OVERHEAD -> {
+                rightArm.xRot = p < 0.45F ? key(p, 0.0F, 0.45F, rightArm.xRot, -3.0F) : p < 0.65F ? key(p, 0.45F, 0.65F, -3.0F, -0.5F) : key(p, 0.65F, 1.0F, -0.5F, -0.2F);
+                rightArm.zRot = 0.15F * Mth.sin(p * Mth.PI);
+                leftArm.xRot = p < 0.45F ? key(p, 0.0F, 0.45F, 0.0F, -0.6F) : key(p, 0.45F, 1.0F, -0.6F, 0.0F);
+                head.xRot += p < 0.45F ? key(p, 0.0F, 0.45F, 0.0F, -0.2F) : key(p, 0.45F, 1.0F, 0.15F, 0.0F);
+            }
+            case Seafarer.THRUST, Seafarer.LUNGE -> {
+                float twist = p < 0.4F ? key(p, 0.0F, 0.4F, 0.0F, -0.35F) : p < 0.6F ? key(p, 0.4F, 0.6F, -0.35F, 0.35F) : key(p, 0.6F, 1.0F, 0.35F, 0.0F);
+                twist(twist);
+                rightArm.xRot = p < 0.4F ? key(p, 0.0F, 0.4F, rightArm.xRot, -0.5F) : p < 0.6F ? key(p, 0.4F, 0.6F, -0.5F, -1.55F) : key(p, 0.6F, 1.0F, -1.55F, -0.3F);
+                rightArm.yRot += p < 0.4F ? key(p, 0.0F, 0.4F, 0.0F, -0.5F) : key(p, 0.4F, 1.0F, -0.5F, 0.0F);
+                if (longGun) {
+                    leftArm.xRot = rightArm.xRot;
+                    leftArm.yRot = 0.5F;
+                } else {
+                    leftArm.xRot = 0.5F * Mth.sin(p * Mth.PI);
+                }
+                if (anim == Seafarer.LUNGE) {
+                    rightLeg.xRot = -0.7F * Mth.sin(p * Mth.PI);
+                    leftLeg.xRot = 0.6F * Mth.sin(p * Mth.PI);
+                }
+            }
+            case Seafarer.SPIN -> {
+                rightArm.xRot = -1.45F;
+                rightArm.yRot = -1.0F * Mth.sin(p * Mth.PI);
+                rightArm.zRot = 0.2F;
+                leftArm.xRot = -0.4F;
+                leftArm.zRot = -0.5F;
+            }
+            case Seafarer.SHOOT -> {
+                float kick = Mth.sin(p * Mth.PI) * 0.45F;
+                rightArm.xRot -= kick;
+                if (longGun) leftArm.xRot -= kick;
+            }
+            case Seafarer.RELOAD -> {
+                float in = Math.min(1.0F, p * 5.0F) * Math.min(1.0F, (1.0F - p) * 5.0F);
+                rightArm.xRot = Mth.lerp(in, rightArm.xRot, -0.85F);
+                rightArm.yRot = Mth.lerp(in, rightArm.yRot, -0.45F);
+                leftArm.xRot = Mth.lerp(in, leftArm.xRot, -1.25F + Mth.sin(p * Mth.PI * 6.0F) * 0.28F);
+                leftArm.yRot = Mth.lerp(in, leftArm.yRot, 0.75F);
+                head.xRot = Mth.lerp(in, head.xRot, 0.4F);
+            }
+            case Seafarer.DRINK -> {
+                float in = Math.min(1.0F, p * 4.0F) * Math.min(1.0F, (1.0F - p) * 6.0F);
+                leftArm.xRot = Mth.lerp(in, leftArm.xRot, -2.15F + Mth.sin(p * Mth.PI * 5.0F) * 0.06F);
+                leftArm.yRot = Mth.lerp(in, leftArm.yRot, 0.45F);
+                leftArm.zRot = Mth.lerp(in, leftArm.zRot, 0.1F);
+                head.xRot = Mth.lerp(in, head.xRot, -0.5F);
+                head.yRot = Mth.lerp(in, head.yRot, 0.0F);
+            }
+            case Seafarer.RALLY -> {
+                float in = Math.min(1.0F, p * 4.0F) * Math.min(1.0F, (1.0F - p) * 4.0F);
+                rightArm.xRot = Mth.lerp(in, rightArm.xRot, -2.9F + Mth.sin(p * Mth.PI * 4.0F) * 0.12F);
+                rightArm.zRot = Mth.lerp(in, rightArm.zRot, 0.25F);
+                head.xRot = Mth.lerp(in, head.xRot, -0.3F);
+            }
+            default -> {
+            }
+        }
+        hat.copyFrom(head);
+    }
+
+    /** Turns the shoulders like a vanilla swing does: the arms follow the body. */
+    private void twist(float angle) {
+        body.yRot = angle;
+        rightArm.z = Mth.sin(angle) * 5.0F;
+        rightArm.x = -Mth.cos(angle) * 5.0F;
+        leftArm.z = -Mth.sin(angle) * 5.0F;
+        leftArm.x = Mth.cos(angle) * 5.0F;
+        rightArm.yRot += angle;
+        leftArm.yRot += angle;
+    }
+}

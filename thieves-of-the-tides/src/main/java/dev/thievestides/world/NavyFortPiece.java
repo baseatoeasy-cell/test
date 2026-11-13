@@ -138,14 +138,16 @@ public class NavyFortPiece extends StructurePiece {
         // Garrison.
         spawn(level, box, ThievesTides.NAVY_OFFICER.get(), 0, 1, 0, 5);
         spawn(level, box, ThievesTides.MARINE.get(), -4, 1, 4, R);
-        spawn(level, box, ThievesTides.MARINE.get(), 4, 1, -4, R);
+        spawn(level, box, ThievesTides.NAVY_SWORDSMAN.get(), 4, 1, -4, R);
+        spawn(level, box, ThievesTides.MARINE.get(), 4, 1, 4, R);
+        spawn(level, box, ThievesTides.NAVY_SWORDSMAN.get(), -4, 1, -4, R);
     }
 
     private void cannon(WorldGenLevel level, BoundingBox box, int dx, int dz, Direction facing) {
         BlockPos pos = base.offset(dx, 1, dz);
         if (!box.isInside(pos)) return;
         level.setBlock(pos, ThievesTides.CANNON.get().defaultBlockState().setValue(PirateCannonBlock.FACING, facing), 2);
-        if (level.getBlockEntity(pos) instanceof PirateCannonBlockEntity cannon) cannon.setPirate(false);
+        if (level.getBlockEntity(pos) instanceof PirateCannonBlockEntity cannon) cannon.setCrew(PirateCannonBlockEntity.Crew.NAVY);
     }
 
     private void spawn(WorldGenLevel level, BoundingBox box, EntityType<? extends PathfinderMob> type, int dx, int dy, int dz, int radius) {

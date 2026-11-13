@@ -3,9 +3,13 @@ package dev.thievestides;
 import dev.thievestides.block.PirateCannonBlock;
 import dev.thievestides.block.PirateCannonBlockEntity;
 import dev.thievestides.entity.CannonballEntity;
-import dev.thievestides.entity.CorsairEntity;
+import dev.thievestides.block.ShipWheelBlock;
+import dev.thievestides.entity.GrandCorsairEntity;
+import dev.thievestides.entity.MerchantEntity;
+import dev.thievestides.entity.NavyCommanderEntity;
+import dev.thievestides.entity.NavySwordsmanEntity;
+import dev.thievestides.item.NavyContractItem;
 import dev.thievestides.entity.MarineEntity;
-import dev.thievestides.entity.MerchantSailorEntity;
 import dev.thievestides.entity.NavyOfficerEntity;
 import dev.thievestides.item.CaptainMedallionItem;
 import dev.thievestides.item.WantedPosterItem;
@@ -83,22 +87,26 @@ public class ThievesTides {
     public static final RegistryObject<EntityType<MusketBallEntity>> MUSKET_BALL = ENTITIES.register("musket_ball",
             () -> EntityType.Builder.<MusketBallEntity>of(MusketBallEntity::new, MobCategory.MISC).sized(0.2F, 0.2F).clientTrackingRange(6).updateInterval(5).build("musket_ball"));
 
-    public static final RegistryObject<EntityType<CorsairEntity>> CORSAIR = ENTITIES.register("corsair",
-            () -> EntityType.Builder.<CorsairEntity>of(CorsairEntity::new, MobCategory.MONSTER).sized(0.6F, 1.95F).clientTrackingRange(10).build("corsair"));
+    public static final RegistryObject<EntityType<GrandCorsairEntity>> GRAND_CORSAIR = ENTITIES.register("grand_corsair",
+            () -> EntityType.Builder.<GrandCorsairEntity>of(GrandCorsairEntity::new, MobCategory.MONSTER).sized(0.85F, 2.62F).clientTrackingRange(10).build("grand_corsair"));
     public static final RegistryObject<EntityType<MarineEntity>> MARINE = ENTITIES.register("marine",
             () -> EntityType.Builder.<MarineEntity>of(MarineEntity::new, MobCategory.MISC).sized(0.6F, 1.95F).clientTrackingRange(10).build("marine"));
-    public static final RegistryObject<EntityType<MerchantSailorEntity>> MERCHANT_SAILOR = ENTITIES.register("merchant_sailor",
-            () -> EntityType.Builder.<MerchantSailorEntity>of(MerchantSailorEntity::new, MobCategory.MISC).sized(0.6F, 1.95F).clientTrackingRange(10).build("merchant_sailor"));
+    public static final RegistryObject<EntityType<NavySwordsmanEntity>> NAVY_SWORDSMAN = ENTITIES.register("navy_swordsman",
+            () -> EntityType.Builder.<NavySwordsmanEntity>of(NavySwordsmanEntity::new, MobCategory.MISC).sized(0.6F, 1.95F).clientTrackingRange(10).build("navy_swordsman"));
     public static final RegistryObject<EntityType<NavyOfficerEntity>> NAVY_OFFICER = ENTITIES.register("navy_officer",
-            () -> EntityType.Builder.<NavyOfficerEntity>of(NavyOfficerEntity::new, MobCategory.MISC).sized(0.6F, 1.95F).clientTrackingRange(10).build("navy_officer"));
+            () -> EntityType.Builder.<NavyOfficerEntity>of(NavyOfficerEntity::new, MobCategory.MISC).sized(0.65F, 2.1F).clientTrackingRange(10).build("navy_officer"));
+    public static final RegistryObject<EntityType<NavyCommanderEntity>> NAVY_COMMANDER = ENTITIES.register("navy_commander",
+            () -> EntityType.Builder.<NavyCommanderEntity>of(NavyCommanderEntity::new, MobCategory.MISC).sized(0.75F, 2.38F).clientTrackingRange(10).build("navy_commander"));
+    public static final RegistryObject<EntityType<MerchantEntity>> MERCHANT = ENTITIES.register("merchant",
+            () -> EntityType.Builder.<MerchantEntity>of(MerchantEntity::new, MobCategory.MISC).sized(0.6F, 1.95F).clientTrackingRange(10).build("merchant"));
 
     private static final Map<ShipClass, RegistryObject<EntityType<ShipEntity>>> SHIPS = new EnumMap<>(ShipClass.class);
 
     static {
         for (ShipClass cls : ShipClass.values()) {
-            float width = Math.max(cls.beam, cls.length * 0.7F);
+            float width = Math.max(cls.beam, cls.length * 0.6F);
             SHIPS.put(cls, ENTITIES.register(cls.id, () -> EntityType.Builder.<ShipEntity>of((type, level) -> new ShipEntity(type, level, cls), MobCategory.MISC)
-                    .sized(width, cls.depth + 2.0F).clientTrackingRange(16).updateInterval(2).fireImmune().build(cls.id)));
+                    .sized(width, cls.height).clientTrackingRange(16).updateInterval(2).fireImmune().build(cls.id)));
         }
     }
 
@@ -109,47 +117,63 @@ public class ThievesTides {
     // ------------------------------------------------------------------ blocks
     public static final RegistryObject<Block> CANNON = BLOCKS.register("pirate_cannon", () -> new PirateCannonBlock(
             BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(4.0F, 20.0F).sound(SoundType.WOOD).noOcclusion()));
+    public static final RegistryObject<Block> SHIP_WHEEL = BLOCKS.register("ship_wheel", () -> new ShipWheelBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.0F, 5.0F).sound(SoundType.WOOD).noOcclusion()));
     @SuppressWarnings("DataFlowIssue")
     public static final RegistryObject<BlockEntityType<PirateCannonBlockEntity>> CANNON_BE = BLOCK_ENTITIES.register("pirate_cannon",
             () -> BlockEntityType.Builder.of(PirateCannonBlockEntity::new, CANNON.get()).build(null));
 
     // ------------------------------------------------------------------ items
     public static final RegistryObject<Item> CANNON_ITEM = ITEMS.register("pirate_cannon", () -> new BlockItem(CANNON.get(), new Item.Properties()));
+    public static final RegistryObject<Item> SHIP_WHEEL_ITEM = ITEMS.register("ship_wheel", () -> new BlockItem(SHIP_WHEEL.get(), new Item.Properties()));
     public static final RegistryObject<Item> CANNONBALL_ITEM = ITEMS.register("cannonball", () -> new Item(new Item.Properties().stacksTo(16)));
     public static final RegistryObject<Item> DOUBLOON = ITEMS.register("doubloon", () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
     public static final RegistryObject<Item> RUM = ITEMS.register("rum", () -> new RumItem(new Item.Properties().stacksTo(16)));
+    // Attack damage shown in game: pirate saber 9, navy cutlass 10, captain's saber 11, great saber 13.
     public static final RegistryObject<Item> PIRATE_SABER = ITEMS.register("pirate_saber",
-            () -> new SwordItem(Tiers.IRON, 3, -2.2F, new Item.Properties()));
+            () -> new SwordItem(Tiers.IRON, 6, -2.2F, new Item.Properties()));
     public static final RegistryObject<Item> CAPTAIN_SABER = ITEMS.register("captain_saber",
-            () -> new SwordItem(Tiers.DIAMOND, 4, -2.2F, new Item.Properties().rarity(Rarity.RARE).fireResistant()));
+            () -> new SwordItem(Tiers.DIAMOND, 7, -2.2F, new Item.Properties().rarity(Rarity.RARE).fireResistant()));
+    public static final RegistryObject<Item> NAVY_CUTLASS = ITEMS.register("navy_cutlass",
+            () -> new SwordItem(Tiers.DIAMOND, 6, -2.1F, new Item.Properties().rarity(Rarity.UNCOMMON)));
+    public static final RegistryObject<Item> GREAT_SABER = ITEMS.register("great_saber",
+            () -> new SwordItem(Tiers.DIAMOND, 9, -2.7F, new Item.Properties().rarity(Rarity.RARE)));
     public static final RegistryObject<Item> FLINTLOCK = ITEMS.register("flintlock_pistol",
-            () -> new FlintlockItem(new Item.Properties().durability(250)));
+            () -> new FlintlockItem(new Item.Properties().durability(250), 10.0F, 30, false));
+    public static final RegistryObject<Item> MUSKET = ITEMS.register("musket",
+            () -> new FlintlockItem(new Item.Properties().durability(320), 16.0F, 60, true));
+    public static final RegistryObject<Item> MEDALLION = ITEMS.register("captain_medallion",
+            () -> new CaptainMedallionItem(new Item.Properties().stacksTo(16).rarity(Rarity.RARE)));
+    public static final RegistryObject<Item> WANTED_POSTER = ITEMS.register("wanted_poster",
+            () -> new WantedPosterItem(new Item.Properties().stacksTo(16)));
+    public static final RegistryObject<Item> CONTRACT = ITEMS.register("navy_contract",
+            () -> new NavyContractItem(new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> PIRATE_EGG = ITEMS.register("pirate_spawn_egg",
             () -> new ForgeSpawnEggItem(PIRATE, 0x8B1A1A, 0xE8D9B0, new Item.Properties()));
     public static final RegistryObject<Item> GUNNER_EGG = ITEMS.register("pirate_gunner_spawn_egg",
             () -> new ForgeSpawnEggItem(PIRATE_GUNNER, 0x1F3A63, 0xC9A23F, new Item.Properties()));
     public static final RegistryObject<Item> CAPTAIN_EGG = ITEMS.register("pirate_captain_spawn_egg",
             () -> new ForgeSpawnEggItem(PIRATE_CAPTAIN, 0x5A0E0E, 0xF2C14E, new Item.Properties()));
-
-    public static final RegistryObject<Item> NAVY_CUTLASS = ITEMS.register("navy_cutlass",
-            () -> new SwordItem(Tiers.DIAMOND, 3, -2.1F, new Item.Properties().rarity(Rarity.UNCOMMON)));
-    public static final RegistryObject<Item> MEDALLION = ITEMS.register("captain_medallion",
-            () -> new CaptainMedallionItem(new Item.Properties().stacksTo(16).rarity(Rarity.RARE)));
-    public static final RegistryObject<Item> WANTED_POSTER = ITEMS.register("wanted_poster",
-            () -> new WantedPosterItem(new Item.Properties().stacksTo(16)));
-    public static final RegistryObject<Item> CORSAIR_EGG = ITEMS.register("corsair_spawn_egg",
-            () -> new ForgeSpawnEggItem(CORSAIR, 0x24483A, 0x96181E, new Item.Properties()));
+    public static final RegistryObject<Item> CORSAIR_EGG = ITEMS.register("grand_corsair_spawn_egg",
+            () -> new ForgeSpawnEggItem(GRAND_CORSAIR, 0x1E1C22, 0xA0161E, new Item.Properties()));
     public static final RegistryObject<Item> MARINE_EGG = ITEMS.register("marine_spawn_egg",
-            () -> new ForgeSpawnEggItem(MARINE, 0x284696, 0xE8E2D2, new Item.Properties()));
-    public static final RegistryObject<Item> MERCHANT_EGG = ITEMS.register("merchant_sailor_spawn_egg",
-            () -> new ForgeSpawnEggItem(MERCHANT_SAILOR, 0xE8E2D2, 0x5C3C22, new Item.Properties()));
+            () -> new ForgeSpawnEggItem(MARINE, 0x1E2C5C, 0xE8E2D2, new Item.Properties()));
+    public static final RegistryObject<Item> SWORDSMAN_EGG = ITEMS.register("navy_swordsman_spawn_egg",
+            () -> new ForgeSpawnEggItem(NAVY_SWORDSMAN, 0x1E2C5C, 0xAA1E24, new Item.Properties()));
     public static final RegistryObject<Item> OFFICER_EGG = ITEMS.register("navy_officer_spawn_egg",
-            () -> new ForgeSpawnEggItem(NAVY_OFFICER, 0x22305C, 0xE0B440, new Item.Properties()));
+            () -> new ForgeSpawnEggItem(NAVY_OFFICER, 0x182450, 0xE0B440, new Item.Properties()));
+    public static final RegistryObject<Item> COMMANDER_EGG = ITEMS.register("navy_commander_spawn_egg",
+            () -> new ForgeSpawnEggItem(NAVY_COMMANDER, 0x121C42, 0xF4F0E4, new Item.Properties()));
+    public static final RegistryObject<Item> MERCHANT_EGG = ITEMS.register("merchant_spawn_egg",
+            () -> new ForgeSpawnEggItem(MERCHANT, 0x682C7C, 0xE8BE3E, new Item.Properties()));
 
     // ------------------------------------------------------------------ sounds
     public static final RegistryObject<SoundEvent> CANNON_FIRE = sound("cannon_fire");
     public static final RegistryObject<SoundEvent> PISTOL_SHOT = sound("pistol_shot");
     public static final RegistryObject<SoundEvent> RAID_HORN = sound("raid_horn");
+    public static final RegistryObject<SoundEvent> MUSKET_SHOT = sound("musket_shot");
+    public static final RegistryObject<SoundEvent> WAR_DRUM = sound("war_drum");
+    public static final RegistryObject<SoundEvent> SHIP_BELL = sound("ship_bell");
 
     // ------------------------------------------------------------------ world generation
     public static final RegistryObject<StructureType<PirateIslandStructure>> ISLAND_TYPE = STRUCTURE_TYPES.register("pirate_island",
@@ -165,23 +189,12 @@ public class ThievesTides {
             .title(Component.translatable("itemGroup.thieves_tides"))
             .icon(() -> new ItemStack(CAPTAIN_SABER.get()))
             .displayItems((params, out) -> {
-                out.accept(PIRATE_SABER.get());
-                out.accept(CAPTAIN_SABER.get());
-                out.accept(FLINTLOCK.get());
-                out.accept(CANNON_ITEM.get());
-                out.accept(CANNONBALL_ITEM.get());
-                out.accept(RUM.get());
-                out.accept(DOUBLOON.get());
-                out.accept(PIRATE_EGG.get());
-                out.accept(GUNNER_EGG.get());
-                out.accept(CAPTAIN_EGG.get());
-                out.accept(CORSAIR_EGG.get());
-                out.accept(MARINE_EGG.get());
-                out.accept(MERCHANT_EGG.get());
-                out.accept(OFFICER_EGG.get());
-                out.accept(NAVY_CUTLASS.get());
-                out.accept(WANTED_POSTER.get());
-                out.accept(MEDALLION.get());
+                for (RegistryObject<Item> item : new RegistryObject[]{PIRATE_SABER, NAVY_CUTLASS, CAPTAIN_SABER, GREAT_SABER, FLINTLOCK, MUSKET, CANNON_ITEM,
+                        CANNONBALL_ITEM, SHIP_WHEEL_ITEM, RUM, DOUBLOON, WANTED_POSTER, MEDALLION, PIRATE_EGG, GUNNER_EGG, CAPTAIN_EGG, CORSAIR_EGG,
+                        MARINE_EGG, SWORDSMAN_EGG, OFFICER_EGG, COMMANDER_EGG, MERCHANT_EGG}) {
+                    out.accept(item.get());
+                }
+                for (Contracts.Type type : Contracts.Type.values()) out.accept(Contracts.create(type));
             })
             .build());
 
@@ -202,6 +215,7 @@ public class ThievesTides {
         MinecraftForge.EVENT_BUS.register(ShipHits.class);
         MinecraftForge.EVENT_BUS.register(Bounties.class);
         MinecraftForge.EVENT_BUS.register(TidesCommands.class);
+        MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.server.ServerAboutToStartEvent e) -> TradeBook.load());
     }
 
     public static ResourceLocation id(String path) {
@@ -216,9 +230,11 @@ public class ThievesTides {
         event.put(PIRATE.get(), PirateEntity.createAttributes().build());
         event.put(PIRATE_GUNNER.get(), PirateGunnerEntity.createGunnerAttributes().build());
         event.put(PIRATE_CAPTAIN.get(), PirateCaptainEntity.createCaptainAttributes().build());
-        event.put(CORSAIR.get(), CorsairEntity.createCorsairAttributes().build());
+        event.put(GRAND_CORSAIR.get(), GrandCorsairEntity.createCorsairAttributes().build());
         event.put(MARINE.get(), MarineEntity.createAttributes().build());
-        event.put(MERCHANT_SAILOR.get(), MerchantSailorEntity.createAttributes().build());
+        event.put(NAVY_SWORDSMAN.get(), NavySwordsmanEntity.createAttributes().build());
         event.put(NAVY_OFFICER.get(), NavyOfficerEntity.createAttributes().build());
+        event.put(NAVY_COMMANDER.get(), NavyCommanderEntity.createAttributes().build());
+        event.put(MERCHANT.get(), MerchantEntity.createAttributes().build());
     }
 }

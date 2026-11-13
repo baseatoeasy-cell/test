@@ -13,6 +13,15 @@
     "sounds": [
       {
         "name": "thieves_tides:pistol_shot",
+        "attenuation_distance": 28
+      }
+    ]
+  },
+  "musket_shot": {
+    "subtitle": "subtitles.thieves_tides.musket_shot",
+    "sounds": [
+      {
+        "name": "thieves_tides:musket_shot",
         "attenuation_distance": 32
       }
     ]
@@ -22,7 +31,25 @@
     "sounds": [
       {
         "name": "thieves_tides:raid_horn",
-        "attenuation_distance": 96
+        "attenuation_distance": 80
+      }
+    ]
+  },
+  "war_drum": {
+    "subtitle": "subtitles.thieves_tides.war_drum",
+    "sounds": [
+      {
+        "name": "thieves_tides:war_drum",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "ship_bell": {
+    "subtitle": "subtitles.thieves_tides.ship_bell",
+    "sounds": [
+      {
+        "name": "thieves_tides:ship_bell",
+        "attenuation_distance": 48
       }
     ]
   }

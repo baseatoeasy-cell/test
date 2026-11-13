@@ -1,0 +1,316 @@
+"""Language files, recipes, loot tables, tags, advancements and sound list. Run: python tools/make_data.py"""
+import json
+import os
+import shutil
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+A = os.path.join(ROOT, "src", "main", "resources", "assets", "thieves_tides")
+D = os.path.join(ROOT, "src", "main", "resources", "data", "thieves_tides")
+DATA = os.path.join(ROOT, "src", "main", "resources", "data")
+M = "thieves_tides:"
+
+
+def w(path, obj):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(obj, f, indent=2, ensure_ascii=False)
+
+
+# ------------------------------------------------------------------ language (key: (english, french))
+L = {
+    "itemGroup.thieves_tides": ("Thieves of the Tides", "Thieves of the Tides"),
+    "entity.thieves_tides.pirate": ("Pirate", "Pirate"),
+    "entity.thieves_tides.pirate_gunner": ("Pirate Gunner", "Pirate tireur"),
+    "entity.thieves_tides.pirate_captain": ("Pirate Captain", "Capitaine pirate"),
+    "entity.thieves_tides.pirate_captain.named": ("Captain %s", "Capitaine %s"),
+    "entity.thieves_tides.grand_corsair": ("Grand Corsair", "Grand Corsaire"),
+    "entity.thieves_tides.grand_corsair.named": ("Grand Corsair %s", "Grand Corsaire %s"),
+    "entity.thieves_tides.marine": ("Navy Rifleman", "Fusilier de la Marine"),
+    "entity.thieves_tides.navy_swordsman": ("Navy Swordsman", "Sabreur de la Marine"),
+    "entity.thieves_tides.navy_officer": ("Navy Officer", "Officier de la Marine"),
+    "entity.thieves_tides.navy_commander": ("Navy Commander", "Commandant de la Marine"),
+    "entity.thieves_tides.merchant": ("Sea Merchant", "Marchand des mers"),
+    "entity.thieves_tides.cannonball": ("Cannonball", "Boulet de canon"),
+    "entity.thieves_tides.musket_ball": ("Musket Ball", "Balle de mousquet"),
+    "entity.thieves_tides.pirate_sloop": ("Pirate Sloop", "Sloop pirate"),
+    "entity.thieves_tides.pirate_brig": ("Pirate Brig", "Brick pirate"),
+    "entity.thieves_tides.pirate_frigate": ("Pirate Frigate", "Frégate pirate"),
+    "entity.thieves_tides.pirate_man_of_war": ("Grand Corsair's Man-of-War", "Vaisseau de guerre du Grand Corsaire"),
+    "entity.thieves_tides.merchant_ship": ("Merchant Ship", "Navire marchand"),
+    "entity.thieves_tides.navy_frigate": ("Navy Frigate", "Frégate de la Marine"),
+    "entity.thieves_tides.navy_man_of_war": ("Navy Ship of the Line", "Vaisseau de ligne de la Marine"),
+    "block.thieves_tides.pirate_cannon": ("Cannon", "Canon"),
+    "block.thieves_tides.ship_wheel": ("Ship's Wheel", "Barre de navire"),
+    "item.thieves_tides.cannonball": ("Cannonball", "Boulet de canon"),
+    "item.thieves_tides.doubloon": ("Doubloon", "Doublon"),
+    "item.thieves_tides.rum": ("Rum", "Rhum"),
+    "item.thieves_tides.pirate_saber": ("Pirate Saber", "Sabre de pirate"),
+    "item.thieves_tides.captain_saber": ("Captain's Saber", "Sabre de capitaine"),
+    "item.thieves_tides.navy_cutlass": ("Navy Cutlass", "Sabre d'abordage de la Marine"),
+    "item.thieves_tides.great_saber": ("Officer's Great Saber", "Grand sabre d'officier"),
+    "item.thieves_tides.flintlock_pistol": ("Flintlock Pistol", "Pistolet à silex"),
+    "item.thieves_tides.musket": ("Musket", "Mousquet"),
+    "item.thieves_tides.flintlock_pistol.tooltip": ("%s damage · 1 gunpowder per shot · reload %s s", "%s dégâts · 1 poudre à canon par tir · rechargement %s s"),
+    "item.thieves_tides.captain_medallion": ("Captain's Medallion", "Médaillon de capitaine"),
+    "item.thieves_tides.captain_medallion.owner": ("Taken from %s", "Pris à %s"),
+    "item.thieves_tides.captain_medallion.bounty": ("★ Wanted by the Navy: bounty!", "★ Recherché par la Marine : prime !"),
+    "item.thieves_tides.captain_medallion.hint": ("Hand it to a Navy officer", "À remettre à un officier de la Marine"),
+    "item.thieves_tides.wanted_poster": ("Wanted Poster", "Avis de recherche"),
+    "item.thieves_tides.wanted_poster.blank": ("Right-click to read the name of the wanted captain", "Clic droit pour lire le nom du capitaine recherché"),
+    "item.thieves_tides.wanted_poster.target": ("WANTED: Captain %s", "RECHERCHÉ : Capitaine %s"),
+    "item.thieves_tides.wanted_poster.coords": ("Last seen near X %s, Z %s", "Aperçu près de X %s, Z %s"),
+    "item.thieves_tides.wanted_poster.hint": ("Bring his medallion back to the Navy", "Rapporte son médaillon à la Marine"),
+    "item.thieves_tides.navy_contract": ("Navy Contract", "Contrat de la Marine"),
+    "item.thieves_tides.navy_contract.named": ("Contract: %s", "Contrat : %s"),
+    "item.thieves_tides.navy_contract.progress": ("Progress: %s / %s", "Avancement : %s / %s"),
+    "item.thieves_tides.navy_contract.reward": ("Reward: %s doubloons and more", "Récompense : %s doublons et plus"),
+    "item.thieves_tides.navy_contract.hint": ("Keep it on you while you do the job", "Garde-le sur toi pendant la mission"),
+    "item.thieves_tides.navy_contract.done": ("Done! Bring it back to a Navy officer", "Terminé ! Rapporte-le à un officier de la Marine"),
+    "item.thieves_tides.pirate_spawn_egg": ("Pirate Spawn Egg", "Œuf d'apparition de pirate"),
+    "item.thieves_tides.pirate_gunner_spawn_egg": ("Pirate Gunner Spawn Egg", "Œuf d'apparition de pirate tireur"),
+    "item.thieves_tides.pirate_captain_spawn_egg": ("Pirate Captain Spawn Egg", "Œuf d'apparition de capitaine pirate"),
+    "item.thieves_tides.grand_corsair_spawn_egg": ("Grand Corsair Spawn Egg", "Œuf d'apparition de Grand Corsaire"),
+    "item.thieves_tides.marine_spawn_egg": ("Navy Rifleman Spawn Egg", "Œuf d'apparition de fusilier de la Marine"),
+    "item.thieves_tides.navy_swordsman_spawn_egg": ("Navy Swordsman Spawn Egg", "Œuf d'apparition de sabreur de la Marine"),
+    "item.thieves_tides.navy_officer_spawn_egg": ("Navy Officer Spawn Egg", "Œuf d'apparition d'officier de la Marine"),
+    "item.thieves_tides.navy_commander_spawn_egg": ("Navy Commander Spawn Egg", "Œuf d'apparition de commandant de la Marine"),
+    "item.thieves_tides.merchant_spawn_egg": ("Sea Merchant Spawn Egg", "Œuf d'apparition de marchand des mers"),
+    "contract.thieves_tides.pirates": ("Clear the Coast", "Nettoyer la côte"),
+    "contract.thieves_tides.pirates.desc": ("Kill 10 pirates", "Tuer 10 pirates"),
+    "contract.thieves_tides.fleet": ("Scourge of the Pirates", "Fléau des pirates"),
+    "contract.thieves_tides.fleet.desc": ("Kill 25 pirates", "Tuer 25 pirates"),
+    "contract.thieves_tides.captain": ("Bring Down a Captain", "Abattre un capitaine"),
+    "contract.thieves_tides.captain.desc": ("Kill a pirate captain", "Tuer un capitaine pirate"),
+    "contract.thieves_tides.ship": ("Send Her to the Bottom", "Par le fond"),
+    "contract.thieves_tides.ship.desc": ("Sink or capture a pirate ship", "Couler ou capturer un navire pirate"),
+    "contract.thieves_tides.corsair": ("The Grand Corsair", "Le Grand Corsaire"),
+    "contract.thieves_tides.corsair.desc": ("Kill a Grand Corsair", "Tuer un Grand Corsaire"),
+    "trade.thieves_tides.armory": ("Arms Merchant", "Marchand d'armes"),
+    "trade.thieves_tides.provisions": ("Provisions Merchant", "Marchand de vivres"),
+    "trade.thieves_tides.exotic": ("Curiosities Merchant", "Marchand de curiosités"),
+    "trade.thieves_tides.materials": ("Metals Merchant", "Marchand de métaux"),
+    "trade.thieves_tides.shipwright": ("Shipwright", "Marchand de marine"),
+    "message.thieves_tides.raid": ("☠ Pirates are landing!", "☠ Les pirates débarquent !"),
+    "message.thieves_tides.raid_ship": ("☠ Sail on the horizon: %s! The pirates are coming for you!", "☠ Voile à l'horizon : %s ! Les pirates viennent pour toi !"),
+    "message.thieves_tides.escaped": ("☠ The pirates got away with their loot...", "☠ Les pirates ont filé avec leur butin..."),
+    "message.thieves_tides.grudge.1": ("☠ The pirates hold a grudge against you! (grudge 1/5) They will remember your face...", "☠ Les pirates ont une dent contre toi ! (rancune 1/5) Ils se souviendront de ton visage..."),
+    "message.thieves_tides.grudge.2": ("☠ Grudge 2/5: your name is spreading among the pirates, brigs are hunting you!", "☠ Rancune 2/5 : ton nom circule chez les pirates, des bricks te traquent !"),
+    "message.thieves_tides.grudge.3": ("☠ Grudge 3/5: the captains want your head, frigates are after you!", "☠ Rancune 3/5 : les capitaines veulent ta tête, des frégates sont à tes trousses !"),
+    "message.thieves_tides.grudge.4": ("☠ Grudge 4/5: the whole brotherhood is hunting you!", "☠ Rancune 4/5 : toute la confrérie pirate te traque !"),
+    "message.thieves_tides.grudge.5": ("☠ Grudge 5/5: the Grand Corsairs are bringing their men-of-war for you!", "☠ Rancune 5/5 : les Grands Corsaires amènent leurs vaisseaux de guerre pour toi !"),
+    "message.thieves_tides.grudge.forgotten": ("The pirates have forgotten about you... for now.", "Les pirates t'ont oublié... pour l'instant."),
+    "message.thieves_tides.hunter": ("⚓ Ship approaching: %s! The pirates have a bone to pick with you!", "⚓ Navire en approche : %s ! Les pirates ont une dent contre toi !"),
+    "message.thieves_tides.sunk": ("⚓ Ship sunk: %s!", "⚓ Navire coulé : %s !"),
+    "message.thieves_tides.captured": ("⚓ Ship captured: %s! She is yours.", "⚓ Navire capturé : %s ! Il est à toi."),
+    "message.thieves_tides.boarding": ("⚔ %s drops anchor: prepare to be boarded!", "⚔ %s jette l'ancre : à l'abordage !"),
+    "message.thieves_tides.anchored": ("⚓ %s drops anchor. You may come aboard.", "⚓ %s jette l'ancre. Tu peux monter à bord."),
+    "message.thieves_tides.navy_angry": ("The Navy will not forget this attack!", "La Marine n'oubliera pas cette attaque !"),
+    "message.thieves_tides.merchant_angry": ("The merchants flee and won't trade with you anymore!", "Les marchands fuient et ne commerceront plus avec toi !"),
+    "message.thieves_tides.navy_welcome": ("\"Welcome, sailor. Take a contract, do the job and come back for your pay. We also pay for the medallions of pirate captains.\"",
+                                           "« Bienvenue, matelot. Prends un contrat, fais le travail et reviens toucher ta solde. Nous payons aussi les médaillons des capitaines pirates. »"),
+    "message.thieves_tides.bounty_paid": ("★ Bounty paid for %s! The Navy thanks you.", "★ Prime versée pour %s ! La Marine te remercie."),
+    "message.thieves_tides.medallion_paid": ("The Navy pays you for the medallion of %s.", "La Marine te paie pour le médaillon de %s."),
+    "message.thieves_tides.poster.assigned": ("☠ WANTED: Captain %s", "☠ RECHERCHÉ : Capitaine %s"),
+    "message.thieves_tides.poster.island": ("He hides on a pirate island near X %s, Z %s (%s).", "Il se cache sur une île pirate près de X %s, Z %s (%s)."),
+    "message.thieves_tides.poster.sea": ("His ship was spotted near X %s, Z %s (%s).", "Son navire a été aperçu près de X %s, Z %s (%s)."),
+    "message.thieves_tides.poster.where": ("Captain %s: X %s, Z %s — %s blocks, %s.", "Capitaine %s : X %s, Z %s — %s blocs, %s."),
+    "message.thieves_tides.poster.found": ("☠ Captain %s is here! Bring back his medallion!", "☠ Le Capitaine %s est là ! Rapporte son médaillon !"),
+    "message.thieves_tides.contract.progress": ("%s: %s / %s", "%s : %s / %s"),
+    "message.thieves_tides.contract.done": ("★ Contract fulfilled: %s! Bring it back to a Navy officer.", "★ Contrat rempli : %s ! Rapporte-le à un officier de la Marine."),
+    "message.thieves_tides.contract.paid": ("★ The Navy pays you for the contract: %s.", "★ La Marine te paie pour le contrat : %s."),
+    "message.thieves_tides.cannon.empty": ("Empty cannon: load gunpowder, then a cannonball", "Canon vide : charge de la poudre à canon, puis un boulet"),
+    "message.thieves_tides.cannon.powder": ("Powder loaded. Now a cannonball!", "Poudre chargée. Maintenant un boulet !"),
+    "message.thieves_tides.cannon.has_powder": ("The powder is already in", "La poudre est déjà chargée"),
+    "message.thieves_tides.cannon.need_powder": ("Load gunpowder first", "Charge d'abord la poudre à canon"),
+    "message.thieves_tides.cannon.need_ball": ("Powder loaded: a cannonball is missing", "Poudre chargée : il manque un boulet"),
+    "message.thieves_tides.cannon.loaded": ("Cannon loaded! Look at your target and right-click to fire", "Canon chargé ! Regarde ta cible et fais un clic droit pour tirer"),
+    "message.thieves_tides.cannon.guarded": ("This cannon is served by its crew!", "Ce canon est servi par son équipage !"),
+    "message.thieves_tides.cannon.captured": ("Cannon captured: it is yours now", "Canon capturé : il est à toi maintenant"),
+    "direction.thieves_tides.north": ("north", "nord"), "direction.thieves_tides.northeast": ("north-east", "nord-est"),
+    "direction.thieves_tides.east": ("east", "est"), "direction.thieves_tides.southeast": ("south-east", "sud-est"),
+    "direction.thieves_tides.south": ("south", "sud"), "direction.thieves_tides.southwest": ("south-west", "sud-ouest"),
+    "direction.thieves_tides.west": ("west", "ouest"), "direction.thieves_tides.northwest": ("north-west", "nord-ouest"),
+    "commands.thieves_tides.raid.success": ("The pirates are on their way!", "Les pirates sont en route !"),
+    "commands.thieves_tides.raid.failure": ("The pirates cannot reach you here (or a ship is already coming).", "Les pirates ne peuvent pas t'atteindre ici (ou un navire arrive déjà)."),
+    "commands.thieves_tides.ship.success": ("%s spawned.", "%s apparu."),
+    "commands.thieves_tides.ship.failure": ("No open water deep enough there.", "Pas d'eau assez profonde à cet endroit."),
+    "commands.thieves_tides.anchor.success": ("%s is dropping anchor.", "%s jette l'ancre."),
+    "commands.thieves_tides.anchor.failure": ("No ship under sail nearby.", "Aucun navire sous voiles à proximité."),
+    "commands.thieves_tides.grudge": ("Pirate grudge: %s / 100 points (level %s/5)", "Rancune des pirates : %s / 100 points (niveau %s/5)"),
+    "subtitles.thieves_tides.cannon_fire": ("Cannon fires", "Tir de canon"),
+    "subtitles.thieves_tides.pistol_shot": ("Pistol shot", "Coup de pistolet"),
+    "subtitles.thieves_tides.musket_shot": ("Musket shot", "Coup de mousquet"),
+    "subtitles.thieves_tides.raid_horn": ("Pirate horn", "Cor des pirates"),
+    "subtitles.thieves_tides.war_drum": ("War drum", "Tambour de guerre"),
+    "subtitles.thieves_tides.ship_bell": ("Ship's bell", "Cloche de navire"),
+    "advancements.thieves_tides.root.title": ("Black Flag", "Pavillon noir"),
+    "advancements.thieves_tides.root.description": ("Meet the pirates", "Rencontre les pirates"),
+    "advancements.thieves_tides.land_ho.title": ("Land Ho!", "Terre en vue !"),
+    "advancements.thieves_tides.land_ho.description": ("Set foot on a pirate island", "Pose le pied sur une île pirate"),
+    "advancements.thieves_tides.mutiny.title": ("Mutiny!", "Mutinerie !"),
+    "advancements.thieves_tides.mutiny.description": ("Defeat a pirate captain", "Bats un capitaine pirate"),
+    "advancements.thieves_tides.repel_boarders.title": ("Repel Boarders!", "Repoussez l'abordage !"),
+    "advancements.thieves_tides.repel_boarders.description": ("Kill a pirate raiding your coast", "Tue un pirate en plein raid"),
+    "advancements.thieves_tides.yo_ho_ho.title": ("Yo Ho Ho", "Yo ho ho"),
+    "advancements.thieves_tides.yo_ho_ho.description": ("Drink a bottle of rum", "Bois une bouteille de rhum"),
+    "advancements.thieves_tides.artillery.title": ("Artillery", "Artillerie"),
+    "advancements.thieves_tides.artillery.description": ("Get a cannon", "Obtiens un canon"),
+    "advancements.thieves_tides.marked.title": ("Marked", "Homme à abattre"),
+    "advancements.thieves_tides.marked.description": ("Make the pirates hold a grudge against you", "Pousse les pirates à avoir une dent contre toi"),
+    "advancements.thieves_tides.most_wanted.title": ("Most Wanted", "Ennemi public n°1"),
+    "advancements.thieves_tides.most_wanted.description": ("Reach grudge 5/5: the Grand Corsairs come for you", "Atteins la rancune 5/5 : les Grands Corsaires viennent pour toi"),
+    "advancements.thieves_tides.sink_ship.title": ("Davy Jones' Locker", "Par le fond !"),
+    "advancements.thieves_tides.sink_ship.description": ("Sink a pirate ship", "Coule un navire pirate"),
+    "advancements.thieves_tides.capture_ship.title": ("Prize of War", "Prise de guerre"),
+    "advancements.thieves_tides.capture_ship.description": ("Board a pirate ship and defeat her whole crew", "Aborde un navire pirate et bats tout son équipage"),
+    "advancements.thieves_tides.bounty_hunter.title": ("Bounty Hunter", "Chasseur de primes"),
+    "advancements.thieves_tides.bounty_hunter.description": ("Bring the medallion of a wanted captain to the Navy", "Rapporte à la Marine le médaillon d'un capitaine recherché"),
+    "advancements.thieves_tides.contract.title": ("In the King's Service", "Au service de la Couronne"),
+    "advancements.thieves_tides.contract.description": ("Fulfil a contract for the Navy", "Remplis un contrat pour la Marine"),
+    "advancements.thieves_tides.corsair_slayer.title": ("Terror of the Seas", "Terreur des mers"),
+    "advancements.thieves_tides.corsair_slayer.description": ("Defeat a Grand Corsair", "Bats un Grand Corsaire"),
+}
+w(os.path.join(A, "lang", "en_us.json"), {k: v[0] for k, v in L.items()})
+for code in ("fr_fr", "fr_ca"):
+    w(os.path.join(A, "lang", code + ".json"), {k: v[1] for k, v in L.items()})
+
+# ------------------------------------------------------------------ sounds
+sounds = {}
+for name, dist in (("cannon_fire", 64), ("pistol_shot", 28), ("musket_shot", 32), ("raid_horn", 80), ("war_drum", 32), ("ship_bell", 48)):
+    sounds[name] = {"subtitle": "subtitles.thieves_tides." + name, "sounds": [{"name": M + name, "attenuation_distance": dist}]}
+w(os.path.join(A, "sounds.json"), sounds)
+
+# ------------------------------------------------------------------ recipes
+R = os.path.join(D, "recipes")
+shutil.rmtree(R, ignore_errors=True)
+
+
+def shaped(name, pattern, key, result, count=1, cond=None):
+    r = {"type": "minecraft:crafting_shaped", "category": "equipment", "pattern": pattern,
+         "key": {k: ({"tag": v[1:]} if v.startswith("#") else {"item": v}) for k, v in key.items()}, "result": {"item": result, "count": count}}
+    if cond:
+        r = {"type": "forge:conditional", "recipes": [{"conditions": [{"type": "forge:mod_loaded", "modid": cond}], "recipe": r}]}
+    w(os.path.join(R, name + ".json"), r)
+
+
+shaped("pirate_saber", ["  I", " I ", "CS "], {"I": "minecraft:iron_ingot", "C": "minecraft:copper_ingot", "S": "minecraft:stick"}, M + "pirate_saber")
+shaped("pirate_saber_steel", ["  T", " T ", "CS "], {"T": "#forge:ingots/steel", "C": "#forge:ingots/brass", "S": "minecraft:stick"}, M + "pirate_saber", cond="create")
+shaped("navy_cutlass", ["  D", " D ", "GS "], {"D": "minecraft:diamond", "G": "minecraft:gold_ingot", "S": "minecraft:stick"}, M + "navy_cutlass")
+shaped("captain_saber", ["  D", "OD ", "SO "], {"D": "minecraft:diamond", "O": M + "doubloon", "S": M + "pirate_saber"}, M + "captain_saber")
+shaped("great_saber", ["  D", "BD ", "CB "], {"D": "minecraft:diamond", "B": "minecraft:gold_block", "C": M + "navy_cutlass"}, M + "great_saber")
+shaped("flintlock_pistol", ["IIF", " PT"], {"I": "minecraft:iron_ingot", "F": "minecraft:flint", "P": "#minecraft:planks", "T": "minecraft:tripwire_hook"}, M + "flintlock_pistol")
+shaped("flintlock_pistol_brass", ["BBF", " PT"], {"B": "#forge:ingots/brass", "F": "minecraft:flint", "P": "#minecraft:planks", "T": "create:andesite_alloy"},
+       M + "flintlock_pistol", cond="create")
+shaped("musket", ["IIF", "IPT", " PP"], {"I": "minecraft:iron_ingot", "F": "minecraft:flint", "P": "#minecraft:planks", "T": "minecraft:tripwire_hook"}, M + "musket")
+shaped("cannonball", ["NIN", "III", "NIN"], {"N": "minecraft:iron_nugget", "I": "minecraft:iron_ingot"}, M + "cannonball", 4)
+shaped("pirate_cannon", ["III", "LGL", "S S"], {"I": "minecraft:iron_block", "L": "#minecraft:logs", "G": "minecraft:gunpowder", "S": "#minecraft:wooden_slabs"}, M + "pirate_cannon")
+shaped("pirate_cannon_steel", ["TTT", "LGL", "S S"], {"T": "#forge:storage_blocks/steel", "L": "#minecraft:logs", "G": "minecraft:gunpowder", "S": "#minecraft:wooden_slabs"},
+       M + "pirate_cannon", 2, cond="mekanism")
+shaped("ship_wheel", ["SSS", "SPS", "SFS"], {"S": "minecraft:stick", "P": "#minecraft:planks", "F": "#minecraft:wooden_fences"}, M + "ship_wheel")
+shaped("rum", ["CCC", "SWS", "BBB"], {"C": "minecraft:sugar_cane", "S": "minecraft:sugar", "W": "minecraft:water_bucket", "B": "minecraft:glass_bottle"}, M + "rum", 3)
+w(os.path.join(R, "rum_cooking_pot.json"), {"type": "forge:conditional", "recipes": [{"conditions": [{"type": "forge:mod_loaded", "modid": "farmersdelight"}], "recipe": {
+    "type": "farmersdelight:cooking", "recipe_book_tab": "drinks", "ingredients": [{"item": "minecraft:sugar_cane"}, {"item": "minecraft:sugar_cane"}, {"item": "minecraft:sugar"}],
+    "result": {"item": M + "rum"}, "container": {"item": "minecraft:glass_bottle"}, "experience": 0.35, "cookingtime": 200}}]})
+w(os.path.join(R, "cannonball_compacting.json"), {"type": "forge:conditional", "recipes": [{"conditions": [{"type": "forge:mod_loaded", "modid": "create"}], "recipe": {
+    "type": "create:compacting", "ingredients": [{"item": "minecraft:iron_ingot"}, {"item": "minecraft:iron_ingot"}, {"item": "minecraft:iron_ingot"}],
+    "results": [{"item": M + "cannonball", "count": 4}]}}]})
+w(os.path.join(R, "doubloon_to_gold.json"), {"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": [{"item": M + "doubloon"}],
+                                             "result": {"item": "minecraft:gold_nugget", "count": 3}})
+
+# ------------------------------------------------------------------ tags and Epic Fight weapon type
+w(os.path.join(D, "tags", "items", "cannonballs.json"), {"replace": False, "values": [M + "cannonball", {"id": "smallships:cannon_ball", "required": False},
+                                                                                     {"id": "supplementaries:cannonball", "required": False}]})
+w(os.path.join(DATA, "minecraft", "tags", "blocks", "mineable", "axe.json"), {"replace": False, "values": [M + "pirate_cannon", M + "ship_wheel"]})
+w(os.path.join(DATA, "minecraft", "tags", "items", "swords.json"), {"replace": False, "values": [M + "pirate_saber", M + "captain_saber", M + "navy_cutlass", M + "great_saber"]})
+w(os.path.join(D, "capabilities", "weapons", "great_saber.json"), {"attributes": {"common": {"impact": 2.6, "max_strikes": 3}}, "type": "epicfight:longsword"})
+
+
+# ------------------------------------------------------------------ loot
+def item(name, mn=1, mx=1, weight=1, extra=None):
+    e = {"type": "minecraft:item", "name": name, "weight": weight}
+    fn = []
+    if (mn, mx) != (1, 1):
+        fn.append({"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": mn, "max": mx}})
+    if extra:
+        fn += extra
+    if fn:
+        e["functions"] = fn
+    return e
+
+
+def pool(entries, rolls=1, chance=None):
+    p = {"rolls": rolls, "entries": entries}
+    if chance:
+        p["conditions"] = [{"condition": "minecraft:random_chance", "chance": chance}]
+    return p
+
+
+def table(path, kind, pools):
+    w(os.path.join(D, "loot_tables", path + ".json"), {"type": "minecraft:" + kind, "pools": pools})
+
+
+ENCH = [{"function": "minecraft:enchant_randomly"}]
+STRONG = [{"function": "minecraft:enchant_with_levels", "levels": 30, "treasure": True}]
+for old in ("entities/corsair", "entities/merchant_sailor"):
+    p = os.path.join(D, "loot_tables", old + ".json")
+    if os.path.exists(p):
+        os.remove(p)
+table("entities/grand_corsair", "entity", [pool([item(M + "doubloon", 12, 24)]), pool([item("minecraft:gold_ingot", 3, 6)]), pool([item("minecraft:diamond", 1, 3)]),
+                                           pool([item(M + "rum", 1, 2)]), pool([item("minecraft:book", 1, 1, 1, STRONG)], chance=0.6)])
+table("entities/marine", "entity", [pool([item("minecraft:gunpowder", 0, 2)]), pool([item("minecraft:bread", 0, 2)])])
+table("entities/navy_swordsman", "entity", [pool([item("minecraft:bread", 0, 2)]), pool([item("minecraft:iron_nugget", 0, 4)])])
+table("entities/navy_officer", "entity", [pool([item("minecraft:emerald", 1, 3)])])
+table("entities/navy_commander", "entity", [pool([item("minecraft:emerald", 3, 6)]), pool([item("minecraft:gold_ingot", 1, 3)])])
+table("entities/merchant", "entity", [pool([item(M + "doubloon", 1, 4)]), pool([item("minecraft:emerald", 0, 2)])])
+table("blocks/ship_wheel", "block", [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": M + "ship_wheel"}], "conditions": [{"condition": "minecraft:survives_explosion"}]}])
+table("chests/ship_treasure", "chest", [
+    pool([item(M + "doubloon", 4, 12)], rolls=2),
+    pool([item("minecraft:gold_ingot", 2, 6, 10), item("minecraft:emerald", 2, 5, 8), item("minecraft:diamond", 1, 3, 4), item("minecraft:gold_nugget", 6, 14, 8),
+          item("minecraft:book", 1, 1, 4, ENCH), item(M + "rum", 1, 3, 6), item("minecraft:nautilus_shell", 1, 2, 3), item("minecraft:heart_of_the_sea", 1, 1, 1),
+          item(M + "captain_saber", 1, 1, 1), item("minecraft:spyglass", 1, 1, 3), item("minecraft:golden_apple", 1, 2, 3)], rolls=5)])
+table("chests/ship_ammo", "chest", [pool([item(M + "cannonball", 2, 6, 10), item("minecraft:gunpowder", 2, 6, 10), item("minecraft:flint", 1, 3, 3)], rolls=4)])
+table("chests/ship_food", "chest", [pool([item("minecraft:bread", 2, 5, 8), item("minecraft:cooked_cod", 2, 5, 8), item(M + "rum", 1, 2, 6), item("minecraft:apple", 2, 4, 5),
+                                          item("minecraft:dried_kelp", 3, 8, 5), item("minecraft:cocoa_beans", 2, 5, 3)], rolls=4)])
+table("chests/ship_supplies", "chest", [pool([item("minecraft:string", 2, 6, 8), item("minecraft:iron_ingot", 1, 4, 6), item("minecraft:paper", 2, 6, 5), item("minecraft:lantern", 1, 2, 4),
+                                              item("minecraft:leather", 1, 4, 5), item("minecraft:compass", 1, 1, 2), item("minecraft:map", 1, 1, 2)], rolls=4)])
+table("chests/ship_cargo", "chest", [pool([item("minecraft:cocoa_beans", 3, 8, 6), item("minecraft:sugar_cane", 4, 10, 6), item("minecraft:white_wool", 2, 6, 5), item("minecraft:leather", 2, 6, 5),
+                                           item("minecraft:paper", 4, 10, 5), item("minecraft:glow_ink_sac", 2, 5, 3), item("minecraft:honey_bottle", 1, 3, 3),
+                                           item("minecraft:emerald", 1, 3, 2)], rolls=4)])
+COMMON = [item("minecraft:gunpowder", 2, 6, 20), item(M + "cannonball", 2, 6, 15), item("minecraft:string", 2, 6, 10), item(M + "rum", 1, 2, 10)]
+SHIPS = {
+    "pirate_sloop": [pool([item(M + "doubloon", 3, 8)]), pool(COMMON, rolls=2), pool([item("minecraft:gold_ingot", 1, 3)], chance=0.5)],
+    "pirate_brig": [pool([item(M + "doubloon", 6, 14)]), pool(COMMON, rolls=3), pool([item("minecraft:gold_ingot", 2, 5)]), pool([item("minecraft:diamond", 1, 2)], chance=0.3),
+                    pool([item("minecraft:book", 1, 1, 1, ENCH)], chance=0.4)],
+    "pirate_frigate": [pool([item(M + "doubloon", 12, 24)]), pool(COMMON, rolls=3), pool([item("minecraft:gold_ingot", 3, 8)]), pool([item("minecraft:diamond", 1, 3)], chance=0.6),
+                       pool([item("minecraft:book", 1, 1, 1, ENCH)]), pool([item(M + "pirate_cannon")], chance=0.5), pool([item(M + "captain_saber")], chance=0.15)],
+    "pirate_man_of_war": [pool([item(M + "doubloon", 24, 40)]), pool(COMMON, rolls=4), pool([item("minecraft:gold_block", 1, 3)]), pool([item("minecraft:diamond", 2, 5)]),
+                          pool([item("minecraft:book", 1, 1, 1, STRONG)], rolls=2), pool([item(M + "pirate_cannon", 1, 2)]), pool([item(M + "captain_saber")], chance=0.4),
+                          pool([item("minecraft:heart_of_the_sea")], chance=0.35), pool([item("minecraft:totem_of_undying")], chance=0.25)],
+    "merchant_ship": [pool([item("minecraft:emerald", 3, 8)]), pool([item("minecraft:cocoa_beans", 3, 8, 10), item("minecraft:sugar_cane", 4, 12, 10), item("minecraft:leather", 2, 6, 10),
+                                                                     item("minecraft:paper", 4, 10, 10), item("minecraft:nautilus_shell", 1, 2, 3)], rolls=4), pool([item(M + "doubloon", 2, 6)])],
+    "navy_frigate": [pool([item("minecraft:gunpowder", 4, 10)]), pool([item(M + "cannonball", 4, 10)]), pool([item("minecraft:iron_ingot", 3, 8)]), pool([item(M + "navy_cutlass")], chance=0.2)],
+    "navy_man_of_war": [pool([item("minecraft:gunpowder", 6, 14)]), pool([item(M + "cannonball", 6, 14)]), pool([item("minecraft:iron_ingot", 5, 12)]), pool([item(M + "musket")], chance=0.3),
+                        pool([item(M + "great_saber")], chance=0.1)],
+}
+for name, pools in SHIPS.items():
+    table("ships/" + name, "chest", pools)
+
+
+# ------------------------------------------------------------------ advancements
+def adv(name, icon, frame, parent, xp, criteria=None):
+    w(os.path.join(D, "advancements", name + ".json"), {
+        "display": {"icon": {"item": icon}, "title": {"translate": "advancements.thieves_tides.%s.title" % name},
+                    "description": {"translate": "advancements.thieves_tides.%s.description" % name}, "frame": frame, "show_toast": True, "announce_to_chat": True, "hidden": False},
+        "criteria": criteria or {"granted": {"trigger": "minecraft:impossible"}}, "parent": parent, "rewards": {"experience": xp}})
+
+
+adv("marked", "minecraft:skeleton_skull", "task", M + "root", 10)
+adv("most_wanted", "minecraft:wither_skeleton_skull", "challenge", M + "marked", 300)
+adv("sink_ship", M + "cannonball", "goal", M + "marked", 100)
+adv("capture_ship", M + "ship_wheel", "challenge", M + "marked", 200)
+adv("bounty_hunter", M + "captain_medallion", "goal", M + "root", 150)
+adv("contract", M + "navy_contract", "task", M + "root", 50)
+adv("corsair_slayer", M + "captain_saber", "challenge", M + "mutiny", 400,
+    {"killed": {"trigger": "minecraft:player_killed_entity", "conditions": {"entity": [{"condition": "minecraft:entity_properties", "entity": "this",
+                                                                                  "predicate": {"type": M + "grand_corsair"}}]}}})
+print("data ok")

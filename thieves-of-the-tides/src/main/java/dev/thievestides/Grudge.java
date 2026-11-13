@@ -15,8 +15,9 @@ import net.minecraft.world.entity.player.Player;
 public final class Grudge {
     private static final String KEY = "TidesGrudge";
     private static final String LEVEL_KEY = "TidesGrudgeLevel";
-    /** Points needed for levels 1 (sloops), 2 (brigs), 3 (frigates), 4 (men-of-war). */
-    public static final int[] THRESHOLDS = {1, 15, 40, 80};
+    /** Points (out of 100) needed for levels 1 (sloops), 2 (brigs), 3 and 4 (frigates, captains), 5 (Grand Corsairs and men-of-war). */
+    public static final int MAX = 100;
+    public static final int[] THRESHOLDS = {1, 20, 40, 60, 80};
 
     private Grudge() {}
 
@@ -60,7 +61,7 @@ public final class Grudge {
     public static void set(ServerPlayer player, int value) {
         CompoundTag data = data(player);
         int before = data.getInt(LEVEL_KEY);
-        int points = Math.max(0, Math.min(500, value));
+        int points = Math.max(0, Math.min(MAX, value));
         int level = levelFor(points);
         data.putInt(KEY, points);
         data.putInt(LEVEL_KEY, level);
@@ -69,7 +70,7 @@ public final class Grudge {
             player.sendSystemMessage(Component.translatable("message.thieves_tides.grudge." + level).withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD));
             player.playNotifySound(ThievesTides.RAID_HORN.get(), SoundSource.HOSTILE, 0.8F, 0.8F);
             if (before == 0) award(player, "marked");
-            if (level >= 4) award(player, "most_wanted");
+            if (level >= 5) award(player, "most_wanted");
         } else if (level == 0 && before > 0) {
             player.sendSystemMessage(Component.translatable("message.thieves_tides.grudge.forgotten").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
         }
@@ -78,7 +79,7 @@ public final class Grudge {
     /** Grudges fade a little every day. */
     public static void dailyDecay(ServerPlayer player) {
         int points = points(player);
-        if (points > 0) set(player, points - 1);
+        if (points > 0) set(player, points - PiratesConfig.GRUDGE_DECAY.get());
     }
 
     public static void award(ServerPlayer player, String advancement) {

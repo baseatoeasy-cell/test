@@ -23,11 +23,11 @@ public final class ShipHits {
         if (!(projectile.level() instanceof ServerLevel level) || !isCannonball(projectile)) return;
         Vec3 point = event.getRayTraceResult().getLocation();
         Entity owner = projectile.getOwner();
-        float damage = projectile instanceof CannonballEntity ? 14.0F : 12.0F;
+        float damage = projectile instanceof CannonballEntity ball ? ball.getDamage() * 1.25F : 20.0F;
         for (ShipEntity ship : level.getEntitiesOfClass(ShipEntity.class, projectile.getBoundingBox().inflate(40))) {
             if (ship == owner || ship.sinkingTicks() > 0) continue;
             if (ship.contains(point) || ship.contains(projectile.position())) {
-                if (ship.damage(owner, damage)) {
+                if (ship.damage(owner, damage, point)) {
                     level.sendParticles(ParticleTypes.EXPLOSION, point.x, point.y, point.z, 2, 0.3, 0.3, 0.3, 0);
                 }
                 return;

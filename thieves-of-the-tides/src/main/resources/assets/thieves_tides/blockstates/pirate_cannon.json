@@ -1,19 +1,80 @@
 {
-  "variants": {
-    "facing=north": {
-      "model": "thieves_tides:block/pirate_cannon"
-    },
-    "facing=east": {
-      "model": "thieves_tides:block/pirate_cannon",
-      "y": 90
-    },
-    "facing=south": {
-      "model": "thieves_tides:block/pirate_cannon",
-      "y": 180
-    },
-    "facing=west": {
-      "model": "thieves_tides:block/pirate_cannon",
-      "y": 270
-    }
+ "multipart": [
+  {
+   "when": {
+    "facing": "north"
+   },
+   "apply": {
+    "model": "thieves_tides:block/cannon_base",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "barrel": "true"
+   },
+   "apply": {
+    "model": "thieves_tides:block/cannon_barrel",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "facing": "east"
+   },
+   "apply": {
+    "model": "thieves_tides:block/cannon_base",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "barrel": "true"
+   },
+   "apply": {
+    "model": "thieves_tides:block/cannon_barrel",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south"
+   },
+   "apply": {
+    "model": "thieves_tides:block/cannon_base",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "barrel": "true"
+   },
+   "apply": {
+    "model": "thieves_tides:block/cannon_barrel",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west"
+   },
+   "apply": {
+    "model": "thieves_tides:block/cannon_base",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "barrel": "true"
+   },
+   "apply": {
+    "model": "thieves_tides:block/cannon_barrel",
+    "y": 270
+   }
   }
+ ]
 }

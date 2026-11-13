@@ -1,6 +1,1 @@
-{
-  "parent": "minecraft:item/handheld",
-  "textures": {
-    "layer0": "thieves_tides:item/navy_cutlass"
-  }
-}
+{"parent":"minecraft:item/handheld","textures":{"layer0":"thieves_tides:item/navy_cutlass"}}

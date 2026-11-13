@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "  D",
+    "BD ",
+    "CB "
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "B": {
+      "item": "minecraft:gold_block"
+    },
+    "C": {
+      "item": "thieves_tides:navy_cutlass"
+    }
+  },
+  "result": {
+    "item": "thieves_tides:great_saber",
+    "count": 1
+  }
+}

@@ -1,6 +1,9 @@
 package dev.thievestides;
 
-import dev.thievestides.entity.CorsairEntity;
+import dev.thievestides.entity.PirateEntity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
+import java.util.List;
 import dev.thievestides.entity.PirateCaptainEntity;
 import dev.thievestides.ship.ShipClass;
 import dev.thievestides.ship.ShipEntity;
@@ -67,20 +70,22 @@ public final class Bounties {
             captain.makeBounty(name, id);
             captain.setHome(ground, 16);
             level.addFreshEntity(captain);
-            for (int i = 0; i < 2; i++) {
-                CorsairEntity corsair = ThievesTides.CORSAIR.get().create(level);
-                if (corsair == null) continue;
+            for (int i = 0; i < 4; i++) {
+                PirateEntity mate = (i < 2 ? ThievesTides.PIRATE_GUNNER.get() : ThievesTides.PIRATE.get()).create(level);
+                if (mate == null) continue;
                 BlockPos p = PirateRaids.standableNear(level, ground, level.random, 4);
                 if (p == null) p = ground;
-                corsair.moveTo(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, level.random.nextFloat() * 360, 0);
-                corsair.finalizeSpawn(level, level.getCurrentDifficultyAt(p), MobSpawnType.EVENT, null, null);
-                corsair.setHome(ground, 16);
-                level.addFreshEntity(corsair);
+                mate.moveTo(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, level.random.nextFloat() * 360, 0);
+                mate.finalizeSpawn(level, level.getCurrentDifficultyAt(p), MobSpawnType.EVENT, null, null);
+                mate.setHome(ground, 16);
+                level.addFreshEntity(mate);
             }
             return captain;
         }
         // Out at sea: the wanted captain commands a brig.
-        ShipEntity ship = SeaSpawner.spawnShip(level, ShipClass.PIRATE_BRIG, x, z, player);
+        List<EntityType<? extends Mob>> crew = List.of(ThievesTides.PIRATE_CAPTAIN.get(), ThievesTides.PIRATE_GUNNER.get(), ThievesTides.PIRATE_GUNNER.get(),
+                ThievesTides.PIRATE_GUNNER.get(), ThievesTides.PIRATE.get(), ThievesTides.PIRATE.get(), ThievesTides.PIRATE.get());
+        ShipEntity ship = SeaSpawner.spawnWithCrew(level, ShipClass.PIRATE_BRIG, x, z, player, crew);
         if (ship == null) return null;
         ship.setPersistent();
         for (Entity e : ship.getPassengers()) {

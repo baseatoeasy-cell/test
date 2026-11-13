@@ -1,0 +1,76 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "facing": "north"
+   },
+   "apply": {
+    "model": "thieves_tides:block/ship_wheel_stand",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "facing": "north"
+   },
+   "apply": {
+    "model": "thieves_tides:block/ship_wheel_wheel",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "facing": "east"
+   },
+   "apply": {
+    "model": "thieves_tides:block/ship_wheel_stand",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east"
+   },
+   "apply": {
+    "model": "thieves_tides:block/ship_wheel_wheel",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south"
+   },
+   "apply": {
+    "model": "thieves_tides:block/ship_wheel_stand",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south"
+   },
+   "apply": {
+    "model": "thieves_tides:block/ship_wheel_wheel",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west"
+   },
+   "apply": {
+    "model": "thieves_tides:block/ship_wheel_stand",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west"
+   },
+   "apply": {
+    "model": "thieves_tides:block/ship_wheel_wheel",
+    "y": 270
+   }
+  }
+ ]
+}

@@ -20,10 +20,22 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
-/** Flintlock pistol: one gunpowder per shot, 1.5 s to reload. */
+/** Flintlock pistol or musket: one gunpowder per shot, then a reload. */
 public class FlintlockItem extends Item {
-    public FlintlockItem(Properties properties) {
+    private final float damage;
+    private final int reload;
+    private final boolean isLong;
+
+    public FlintlockItem(Properties properties, float damage, int reload, boolean isLong) {
         super(properties);
+        this.damage = damage;
+        this.reload = reload;
+        this.isLong = isLong;
+    }
+
+    /** Musket: held with both hands. */
+    public boolean isLong() {
+        return isLong;
     }
 
     @Override
@@ -37,10 +49,10 @@ public class FlintlockItem extends Item {
         }
         if (!level.isClientSide) {
             MusketBallEntity ball = new MusketBallEntity(level, player);
-            ball.setDamage(9.0F);
-            ball.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0F, 3.5F, 1.0F);
+            ball.setDamage(damage);
+            ball.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0F, isLong ? 4.2F : 3.5F, isLong ? 0.4F : 1.0F);
             level.addFreshEntity(ball);
-            level.playSound(null, player.getX(), player.getY(), player.getZ(), ThievesTides.PISTOL_SHOT.get(), SoundSource.PLAYERS, 1.2F, 1.0F);
+            level.playSound(null, player.getX(), player.getY(), player.getZ(), (isLong ? ThievesTides.MUSKET_SHOT : ThievesTides.PISTOL_SHOT).get(), SoundSource.PLAYERS, 1.0F, 1.0F);
             if (level instanceof ServerLevel server) {
                 float yaw = player.getYRot() * Mth.DEG_TO_RAD;
                 server.sendParticles(ParticleTypes.LARGE_SMOKE, player.getX() - Mth.sin(yaw) * 0.8, player.getEyeY() - 0.2,
@@ -51,7 +63,7 @@ public class FlintlockItem extends Item {
                 pistol.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
             }
         }
-        player.getCooldowns().addCooldown(this, 30);
+        player.getCooldowns().addCooldown(this, reload);
         return InteractionResultHolder.sidedSuccess(pistol, level.isClientSide);
     }
 
@@ -64,6 +76,6 @@ public class FlintlockItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.translatable("item.thieves_tides.flintlock_pistol.tooltip").withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.translatable("item.thieves_tides.flintlock_pistol.tooltip", (int) damage, String.format("%.1f", reload / 20.0F)).withStyle(ChatFormatting.GRAY));
     }
 }

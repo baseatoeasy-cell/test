@@ -1,23 +1,27 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
+  "category": "equipment",
   "pattern": [
     "III",
-    "IGL",
-    "LLL"
+    "LGL",
+    "S S"
   ],
   "key": {
     "I": {
       "item": "minecraft:iron_block"
     },
+    "L": {
+      "tag": "minecraft:logs"
+    },
     "G": {
       "item": "minecraft:gunpowder"
     },
-    "L": {
-      "tag": "minecraft:logs"
+    "S": {
+      "tag": "minecraft:wooden_slabs"
     }
   },
   "result": {
-    "item": "thieves_tides:pirate_cannon"
+    "item": "thieves_tides:pirate_cannon",
+    "count": 1
   }
 }

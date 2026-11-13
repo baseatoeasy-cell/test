@@ -1,0 +1,68 @@
+package dev.thievestides.entity;
+
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+
+/** Shared behaviour of every pirate, Navy man and merchant: look variant, combat animations, aiming, rum. */
+public interface Seafarer {
+    int SLASH_R = 1, SLASH_L = 2, OVERHEAD = 3, THRUST = 4, SPIN = 5, LUNGE = 6, SHOOT = 7, RELOAD = 8, DRINK = 9, RALLY = 10;
+    int EVENT_BASE = 70;
+
+    static int duration(int anim) {
+        return switch (anim) {
+            case SLASH_R, SLASH_L, LUNGE -> 14;
+            case OVERHEAD -> 16;
+            case THRUST -> 12;
+            case SPIN -> 18;
+            case SHOOT -> 8;
+            case RELOAD -> 34;
+            case DRINK -> 36;
+            case RALLY -> 30;
+            default -> 10;
+        };
+    }
+
+    /** Tick of the animation at which a blow lands. */
+    static int hitTick(int anim) {
+        return switch (anim) {
+            case OVERHEAD, SPIN -> 8;
+            case LUNGE -> 7;
+            default -> 6;
+        };
+    }
+
+    CrewState crew();
+
+    int getVariant();
+
+    boolean isAiming();
+
+    void setAiming(boolean aiming);
+
+    /** Still has a bottle on the belt. */
+    boolean hasRum();
+
+    default void useRum() {}
+
+    default void playAnim(int anim) {
+        Mob self = (Mob) this;
+        self.level().broadcastEntityEvent(self, (byte) (EVENT_BASE + anim));
+    }
+
+    /** Weapon put away: nothing to fight right now. */
+    default boolean isSheathed() {
+        Mob self = (Mob) this;
+        return !self.isAggressive() && !isAiming() && crew().anim == 0;
+    }
+
+    /** Picks the next melee move. */
+    default int chooseAttack(int[] moves, int count, LivingEntity target) {
+        return moves[count % moves.length];
+    }
+
+    default void strike(int anim, LivingEntity target) {
+        ((Mob) this).doHurtTarget(target);
+    }
+
+    default void fireGun(LivingEntity target) {}
+}

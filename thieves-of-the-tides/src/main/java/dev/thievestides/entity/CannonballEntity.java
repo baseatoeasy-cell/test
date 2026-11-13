@@ -16,6 +16,16 @@ import net.minecraft.world.phys.HitResult;
 
 /** Cannonball: heavy arc, explodes on impact. Hurts entities and ships, never breaks blocks. */
 public class CannonballEntity extends ThrowableItemProjectile {
+    private float damage = 14.0F;
+
+    public void setDamage(float damage) {
+        this.damage = damage;
+    }
+
+    public float getDamage() {
+        return damage;
+    }
+
 
     public CannonballEntity(EntityType<? extends CannonballEntity> type, Level level) {
         super(type, level);
@@ -41,7 +51,7 @@ public class CannonballEntity extends ThrowableItemProjectile {
             Entity owner = getOwner();
             for (ShipEntity ship : level().getEntitiesOfClass(ShipEntity.class, getBoundingBox().inflate(32))) {
                 if (ship == owner || ship.sinkingTicks() > 0 || !ship.contains(position())) continue;
-                ship.damage(owner, 14.0F);
+                ship.damage(owner, damage * 1.25F, position());
                 level().explode(this, getX(), getY(), getZ(), 1.2F, Level.ExplosionInteraction.NONE);
                 discard();
                 return;
@@ -63,7 +73,7 @@ public class CannonballEntity extends ThrowableItemProjectile {
         super.onHitEntity(result);
         if (result.getEntity() instanceof ShipEntity) return;
         Entity owner = getOwner();
-        result.getEntity().hurt(damageSources().thrown(this, owner instanceof LivingEntity living ? living : null), 8.0F);
+        result.getEntity().hurt(damageSources().thrown(this, owner instanceof LivingEntity living ? living : null), damage);
     }
 
     @Override
