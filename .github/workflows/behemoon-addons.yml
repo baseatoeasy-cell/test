@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        project: [renforceur, behemoon-backpacks]
+        project: [renforceur, behemoon-backpacks, behemoon-pirates]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4

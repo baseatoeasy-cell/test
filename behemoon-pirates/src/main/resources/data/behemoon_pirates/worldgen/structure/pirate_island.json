@@ -1,0 +1,7 @@
+{
+  "type": "behemoon_pirates:pirate_island",
+  "biomes": "#behemoon_pirates:has_pirate_island",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

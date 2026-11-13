@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "item": "behemoon_pirates:rum"
+    },
+    "title": {
+      "translate": "advancements.behemoon_pirates.yo_ho_ho.title"
+    },
+    "description": {
+      "translate": "advancements.behemoon_pirates.yo_ho_ho.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "drink": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": [
+            "behemoon_pirates:rum"
+          ]
+        }
+      }
+    }
+  },
+  "parent": "behemoon_pirates:root"
+}

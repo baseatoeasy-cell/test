@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "behemoon_pirates:item/captain_saber"
+  }
+}

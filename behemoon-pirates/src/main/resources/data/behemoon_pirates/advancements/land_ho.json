@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "item": "minecraft:jungle_sapling"
+    },
+    "title": {
+      "translate": "advancements.behemoon_pirates.land_ho.title"
+    },
+    "description": {
+      "translate": "advancements.behemoon_pirates.land_ho.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "island": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "structure": "behemoon_pirates:pirate_island"
+          }
+        }
+      }
+    }
+  },
+  "parent": "behemoon_pirates:root"
+}

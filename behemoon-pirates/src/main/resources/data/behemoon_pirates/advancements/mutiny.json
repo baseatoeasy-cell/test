@@ -1,0 +1,31 @@
+{
+  "display": {
+    "icon": {
+      "item": "behemoon_pirates:captain_saber"
+    },
+    "title": {
+      "translate": "advancements.behemoon_pirates.mutiny.title"
+    },
+    "description": {
+      "translate": "advancements.behemoon_pirates.mutiny.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "kill": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "behemoon_pirates:pirate_captain"
+        }
+      }
+    }
+  },
+  "parent": "behemoon_pirates:land_ho",
+  "rewards": {
+    "experience": 150
+  }
+}
