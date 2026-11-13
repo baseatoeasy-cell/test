@@ -11,7 +11,7 @@
   "gui.renforceur.status.materials": "Matériaux manquants",
   "gui.renforceur.status.levels": "Pas assez de niveaux d'expérience",
   "gui.renforceur.status.ready": "Prêt : toutes les stats seront doublées",
-  "tooltip.renforceur.reinforced": "✦ Renforcé (stats ×2)",
+  "tooltip.renforceur.reinforced": "✦ Renforcé",
   "subtitles.renforceur.reinforce": "Le Renforceur libère sa puissance",
   "subtitles.renforceur.ambient": "Le Renforceur vibre",
   "subtitles.renforceur.deny": "Le Renforceur refuse",
@@ -28,5 +28,6 @@
   "advancements.renforceur.forbidden.title": "Même pas en rêve",
   "advancements.renforceur.forbidden.description": "Essayer de renforcer un objet de Béhémoth",
   "advancements.renforceur.greedy.title": "Jamais assez",
-  "advancements.renforceur.greedy.description": "Essayer de renforcer un objet deux fois"
+  "advancements.renforceur.greedy.description": "Essayer de renforcer un objet deux fois",
+  "tooltip.renforceur.reinforced_stats": "✦ Renforcé : toutes les stats ×2"
 }

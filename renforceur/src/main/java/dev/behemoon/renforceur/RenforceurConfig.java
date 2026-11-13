@@ -18,7 +18,7 @@ public final class RenforceurConfig {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
         b.comment("Cost of ONE reinforcement (one item). Set a count to 0 to remove that ingredient.").push("cost");
         LEVELS = b.comment("Experience levels taken from the player").defineInRange("levels", 30, 0, 1000);
-        FIRST_ITEM = b.comment("First ingredient (item id)").define("firstItem", "minecraft:netherite_ingot");
+        FIRST_ITEM = b.comment("First ingredient (item id)").define("firstItem", "behemothmoon:behemoth_ingot");
         FIRST_COUNT = b.defineInRange("firstCount", 2, 0, 64);
         SECOND_ITEM = b.comment("Second ingredient (item id)").define("secondItem", "minecraft:nether_star");
         SECOND_COUNT = b.defineInRange("secondCount", 1, 0, 64);
