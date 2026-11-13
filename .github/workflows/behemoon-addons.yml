@@ -9,6 +9,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: behemoon-addons
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -27,17 +31,24 @@ jobs:
         working-directory: ${{ matrix.project }}
         run: |
           chmod +x ./gradlew
-          ./gradlew build --no-daemon --stacktrace
+          mkdir -p build/libs
+          set -o pipefail
+          ./gradlew build --no-daemon --stacktrace 2>&1 | tee build/libs/${{ matrix.project }}-build.log
       - name: Check the jar
+        if: always()
         working-directory: ${{ matrix.project }}
         run: |
           rm -f build/libs/*-sources.jar build/libs/*-slim.jar
           ls -la build/libs
-          unzip -l build/libs/*.jar
+          for j in build/libs/*.jar; do unzip -l "$j"; done > build/libs/${{ matrix.project }}-contents.txt 2>&1 || true
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: ${{ matrix.project }}
-          path: ${{ matrix.project }}/build/libs/*.jar
+          path: |
+            ${{ matrix.project }}/build/libs/*.jar
+            ${{ matrix.project }}/build/libs/*.log
+            ${{ matrix.project }}/build/libs/*.txt
 
   publish:
     needs: build
@@ -50,7 +61,7 @@ jobs:
       - name: Publish the jars on the "addons-builds" branch
         run: |
           mkdir -p /tmp/out
-          find /tmp/artifacts -name '*.jar' -exec cp {} /tmp/out/ \;
+          find /tmp/artifacts \( -name '*.jar' -o -name '*.log' -o -name '*.txt' \) -exec cp {} /tmp/out/ \;
           ls -la /tmp/out
           cd /tmp/out
           git init -q -b addons-builds
