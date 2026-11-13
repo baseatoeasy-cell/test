@@ -22,10 +22,14 @@ import javax.annotation.Nullable;
 import java.util.UUID;
 
 /**
- * The Crescent exiles' visits (v2.6). Every two to four days (per player, in any dimension) an explorer and a
- * sorcerer of the People of the Crescent pass by with their wheelbarrow: half the time close to the player (they walk
- * past), half the time far away (a message tells in which direction their lantern glows). They stay a day and a half,
- * then go on to another world. Never during a Behemoth Moon in the Overworld: they hide from the war.
+ * The Crescent exiles' visits (v2.6). Scouts sent by the People of the Crescent to find a new land, far from the
+ * war: every two to four days, each player meets a pair of them (an explorer and a sorcerer with their wheelbarrow)
+ * in any dimension except the Overworld - in the Nether, then later in the Aether, the End... Each player has their
+ * own meetings, so several pairs can roam the server at once. Half the time they pass close by, half the time far
+ * away (a message tells in which direction their lantern glows). They stay a day and a half, then move on: they
+ * never stay still for long, for fear that the Lord of the Legions finds them.
+ * <p>
+ * Monsters that hunt players hunt them too; they kill whatever comes after them.
  */
 @Mod.EventBusSubscriber(modid = BehemothMoon.MOD_ID)
 public final class ExileEvents {
@@ -65,13 +69,12 @@ public final class ExileEvents {
                 data.setDirty();
                 continue;
             }
-            if (now < next) {
-                continue;
-            }
             ServerLevel level = player.serverLevel();
-            if ((level == overworld && MoonTracker.isBehemothActive(overworld))
-                    || !level.getEntitiesOfClass(CrescentExile.class, player.getBoundingBox().inflate(160.0)).isEmpty()) {
-                data.next.put(id, now + 1200L); // not during the war, and not twice at once
+            if (now < next || level == overworld || random.nextInt(90) != 0) {
+                continue; // never in the Overworld; once due, they show up within a minute or two in another world
+            }
+            if (!level.getEntitiesOfClass(CrescentExile.class, player.getBoundingBox().inflate(160.0)).isEmpty()) {
+                data.next.put(id, now + 1200L); // a pair is already around this player
                 data.setDirty();
                 continue;
             }
@@ -112,6 +115,29 @@ public final class ExileEvents {
                     .withStyle(s -> s.withColor(VIOLET).withItalic(true)));
         }
         return true;
+    }
+
+    /**
+     * Every monster that hunts players hunts the exiles too (with the same urgency): the same target goal, aimed at
+     * them. Neutral mobs (endermen, zombified piglins...) are left alone.
+     */
+    @SubscribeEvent
+    public static void onJoin(net.minecraftforge.event.entity.EntityJoinLevelEvent event) {
+        if (event.getLevel().isClientSide() || !(event.getEntity() instanceof net.minecraft.world.entity.Mob mob)
+                || !(mob instanceof net.minecraft.world.entity.monster.Enemy) || mob instanceof net.minecraft.world.entity.NeutralMob
+                || mob instanceof dev.behemothmoon.entity.ExileMob) {
+            return;
+        }
+        int priority = -1;
+        for (net.minecraft.world.entity.ai.goal.WrappedGoal goal : mob.targetSelector.getAvailableGoals()) {
+            if (goal.getGoal() instanceof net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal<?>) {
+                priority = priority < 0 ? goal.getPriority() : Math.min(priority, goal.getPriority());
+            }
+        }
+        if (priority >= 0) {
+            mob.targetSelector.addGoal(priority, new net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal<>(
+                    mob, dev.behemothmoon.entity.ExileMob.class, true));
+        }
     }
 
     /** "north", "south-east"... from the player toward this spot. */

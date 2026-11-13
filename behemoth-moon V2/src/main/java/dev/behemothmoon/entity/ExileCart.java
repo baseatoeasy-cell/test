@@ -7,6 +7,9 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundAddEntityPacket;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -33,12 +36,17 @@ public class ExileCart extends Entity {
     /** How close the explorer must be to take the handles again. */
     public static final double ATTACH = 2.6;
     private static final double WHEEL_RADIUS = 4.5 / 16.0;
+    /** Held by the handles (tilted up) or resting on its feet. */
+    private static final EntityDataAccessor<Boolean> HELD = SynchedEntityData.defineId(ExileCart.class, EntityDataSerializers.BOOLEAN);
+    private static final float HELD_TILT = -14.0F * Mth.DEG_TO_RAD;
 
     @Nullable
     private UUID leaderId;
     private int lonely;
     private float wheel;
     private float wheelO;
+    private float tilt = HELD_TILT;
+    private float tiltO = HELD_TILT;
     private double lastX = Double.NaN;
     private double lastZ;
 
@@ -56,6 +64,11 @@ public class ExileCart extends Entity {
         return position().add(Vec3.directionFromRotation(0.0F, getYRot()).scale(DISTANCE));
     }
 
+    /** The tub's tilt (radians): handles up while held, down on its feet when let go. */
+    public float tilt(float partialTick) {
+        return Mth.lerp(partialTick, tiltO, tilt);
+    }
+
     /** The wheel's angle (radians) at this partial tick. */
     public float wheelAngle(float partialTick) {
         return Mth.lerp(partialTick, wheelO, wheel);
@@ -68,6 +81,8 @@ public class ExileCart extends Entity {
         super.tick();
         if (level().isClientSide()) {
             wheelO = wheel;
+            tiltO = tilt;
+            tilt = Mth.approach(tilt, entityData.get(HELD) ? HELD_TILT : 0.0F, 2.0F * Mth.DEG_TO_RAD);
             if (!Double.isNaN(lastX)) {
                 double moved = Math.sqrt((getX() - lastX) * (getX() - lastX) + (getZ() - lastZ) * (getZ() - lastZ));
                 wheel -= (float) (Math.min(moved, 1.0) / WHEEL_RADIUS);
@@ -82,12 +97,14 @@ public class ExileCart extends Entity {
             if (++lonely > 200) {
                 discard(); // the explorer went to another world (or the chunk he is in is not loaded)
             }
+            entityData.set(HELD, false);
             settle();
             return;
         }
         lonely = 0;
         boolean attached = leader.getTarget() == null && leader.distanceToSqr(this) < (DISTANCE + ATTACH) * (DISTANCE + ATTACH);
         leader.setPulling(attached);
+        entityData.set(HELD, attached);
         if (!attached) {
             settle();
             return;
@@ -159,6 +176,7 @@ public class ExileCart extends Entity {
 
     @Override
     protected void defineSynchedData() {
+        entityData.define(HELD, true);
     }
 
     @Override

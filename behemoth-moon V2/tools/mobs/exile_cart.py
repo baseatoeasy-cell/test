@@ -112,5 +112,7 @@ ANIMS = {}
 SETUP_ANIM = """
         this.root().getAllParts().forEach(ModelPart::resetPose);
         this.root.getChild("body_root").getChild("wheel").xRot = entity.wheelAngle(ageInTicks - entity.tickCount);
+        // handles up while he pulls it, resting on its feet when he lets go
+        this.root.getChild("body_root").getChild("tub").xRot = entity.tilt(ageInTicks - entity.tickCount);
         this.head.getChild("lantern_pole").zRot = (float) Math.sin(ageInTicks * 0.12F) * 0.06F;
 """

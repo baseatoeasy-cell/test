@@ -1,4 +1,4 @@
-# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v2.6.0
+# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v2.6.1
 
 Ajoute **une 4ᵉ lune** à Enhanced Celestials, sans toucher aux siennes (Blood, Blue, Harvest et leurs versions « Super » restent intactes), un **Happy Day** le lendemain, et deux objets pour suivre les lunes.
 
@@ -274,17 +274,18 @@ Tout s'applique **en direct**, sauf les réglages marqués `[WORLD RESTART]` (ch
 - **Almanach** : compteur de Lunes Béhémoth valides restantes avant l'Émissaire, sur la première page et dans « Cette nuit » ; progression de la nuit pendant une Lune Béhémoth ; message clair si le palier Maître n'est pas encore atteint.
 - **Autel** : les Chroniques expliquent la construction couche par couche (avec les numéros de couche sur le schéma de côté et la liste des blocs) ; l'autel indique le bloc manquant et ses coordonnées, et montre tous les blocs fautifs avec des étincelles rouges.
 
-## 🏮 Les exilés du Croissant (v2.6.0)
-- **Qui** : un **explorateur** (manteau violet usé et rapiécé, sabre-croissant d'argent lunaire au fil violet, lanterne astrale sur le sac) et un **sorcier** (longue robe aux constellations, barbe d'argent, bâton de bois d'étoile surmonté d'un croissant et d'un orbe, trois pierres-runes qui tournent autour de lui). L'explorateur tire une **brouette** chargée du campement (tente roulée, couchage, caisse, marmite, lanterne sur perche) ; sa roue tourne quand elle roule.
-- **Où et quand** : dans **toutes les dimensions**, environ **tous les 2 à 4 jours** par joueur (la 1ʳᵉ rencontre arrive plus tôt). Une fois sur deux **près de toi** (18–30 blocs, ils passent sur la route), une fois sur deux **au loin** (60–96 blocs) avec un message : *« Far to the north-east, a violet lantern sways… »*. Jamais pendant une Lune Béhémoth dans l'Overworld. Ils voyagent vraiment (ils gardent un cap), restent **1,5 jour**, puis passent dans un autre monde (quand personne n'est à moins de 40 blocs).
-- **Dialogue** (clic droit) : 3 pages chacun (ils ne veulent pas d'ennuis, cherchent un endroit en paix, parlent de la guerre et de leur chef déchu) + **une page selon la dimension** (Overworld, Nether, End, et une page générique pour les autres mondes). Pendant le dialogue, ils s'arrêtent.
-- **Si on les attaque** : les deux ripostent, et ils sont **très forts** (ils viennent de la dimension endgame).
-  - Explorateur : 160 PV, armure 14 (robustesse 6), **16 dégâts** par coup, **bond** sur sa cible de loin, quasi insensible au recul.
-  - Sorcier : 110 PV, garde ses distances, **traits astraux** (10 dégâts magiques qui ignorent l'armure + lenteur II et faiblesse ; une volée de 3 tous les 3 sorts), **se téléporte** quand on l'approche, **soigne** l'explorateur.
-  - Ils se régénèrent hors combat. Si l'explorateur meurt, la brouette se brise et répand son chargement ; le sorcier finit le combat puis disparaît.
-- **Commandes de test** : `/behemothmoon exiles` (ou `exiles near`), `exiles far`, `exiles next`. Œufs d'apparition : *Exilé du Croissant* (fait apparaître le groupe complet) et *Sorcier du Croissant*.
+## 🏮 Les exilés du Croissant (v2.6.0, revus en v2.6.1)
+- **Qui** : des **éclaireurs** du Peuple du Croissant, envoyés **par paires** dans tous les mondes par les anciens pour trouver une terre où vivre loin de la guerre (leurs camps des Mers de Régolithe tiennent encore… pour l'instant). Un **explorateur** (manteau violet usé et rapiécé, sabre-croissant d'argent lunaire au fourreau sur la hanche) et un **sorcier** (robe aux constellations, barbe d'argent, bâton au croissant et à l'orbe, trois pierres-runes qui tournent autour de lui). L'explorateur tire la **brouette** du campement **à deux mains** derrière lui (poignées levées) ; quand il la lâche, elle se pose sur ses pieds.
+- **Où et quand** : dans **toutes les dimensions sauf l'Overworld** (Nether, End, Aether, etc.), environ **tous les 2 à 4 jours** par joueur ; quand c'est l'heure et que tu es hors de l'Overworld, ils arrivent dans la minute ou les deux. **Chaque joueur a ses propres rencontres** : plusieurs paires peuvent errer sur le serveur en même temps, dans des dimensions différentes. Une fois sur deux près de toi (18–30 blocs), une fois sur deux au loin (60–96 blocs) avec un message de direction. Ils restent **1,5 jour** puis repartent : ils ne restent jamais immobiles longtemps, de peur que le **Chef des Légions** les retrouve.
+- **Dialogue** (clic droit) : 3 pages chacun + une page selon la dimension (Nether, End, et une page générique avec le nom du monde pour les autres).
+- **Combat** (ils viennent de la zone endgame, plus forts qu'un Ravageur Béhémoth) — dégâts **propres au mod, identiques quelle que soit la difficulté** (ils blessent même en Paisible) :
+  - **Explorateur** : 280 PV, armure 20 (robustesse 10), **26 dégâts** par coup, quasi insensible au recul. Il **dégaine** (le sabre passe du fourreau à la main), prend sa **garde**, **bondit** de loin, et enchaîne trois coups avec une vraie préparation : **taille diagonale** (touche aussi les monstres autour), **balayage horizontal** (idem), **estoc en fente**. Jamais deux fois le même coup d'affilée.
+  - **Sorcier** : 200 PV, armure 12, garde ses distances, **traits astraux** (16 dégâts qui ignorent l'armure + lenteur II + faiblesse II ; volée de 3 tous les 3 sorts), **téléportation** quand on l'approche, **soin** de l'explorateur (+50 PV).
+  - Ils se régénèrent hors combat (4 PV/s). Si l'explorateur meurt, la brouette se brise ; le sorcier finit le combat puis disparaît.
+- **Les monstres** : tout monstre hostile qui chasse les joueurs chasse aussi les exilés (zombies, squelettes, blazes, ghasts, slimes…) ; eux tuent les monstres qui s'en prennent à eux. Les neutres (endermen, piglins zombifiés) ne sont pas concernés.
+- **Sons** : l'explorateur a une voix de guerrier et un bruit de mailles sous son manteau quand il est touché ; le sorcier une voix de vieil homme et sa protection d'étoiles qui tinte.
+- **Commandes de test** : `/behemothmoon exiles` (ou `near`), `exiles far` (marchent aussi dans l'Overworld pour tester), `exiles next`. Œufs : *Exilé du Croissant* (groupe complet) et *Sorcier du Croissant*.
 - **Config** (`[exiles]`) : `enabled`, `min_days_between` (2), `max_days_between` (4), `visit_days` (1.5).
-- **Chroniques** : un 4ᵉ paragraphe sur les exilés dans le chapitre du Peuple du Croissant.
 
 ### v2.6.0 — le faisceau de l'autel
 - Il ne disparaît plus quand on lève la tête (il n'est plus « coupé » quand l'autel sort de l'écran).

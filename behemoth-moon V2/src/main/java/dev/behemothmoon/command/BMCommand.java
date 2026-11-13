@@ -176,7 +176,7 @@ public final class BMCommand {
         net.minecraft.server.level.ServerPlayer player = source.getPlayerOrException();
         long ticks = dev.behemothmoon.world.ExileEvents.untilNext(source.getServer().overworld(), player.getUUID());
         String text = ticks < 0 ? "Not planned yet (in a few seconds)." : "Next meeting in about " + String.format(java.util.Locale.ROOT, "%.1f", ticks / 24000.0)
-                + " in-game day(s) (" + ticks / 20 / 60 + " min).";
+                + " in-game day(s) (" + ticks / 20 / 60 + " min), in any dimension but the Overworld.";
         source.sendSuccess(() -> Component.literal(text).withStyle(ChatFormatting.LIGHT_PURPLE), false);
         return 1;
     }

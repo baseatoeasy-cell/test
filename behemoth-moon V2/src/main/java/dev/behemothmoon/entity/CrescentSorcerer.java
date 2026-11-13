@@ -49,12 +49,12 @@ public class CrescentSorcerer extends ExileMob {
 
     public static AttributeSupplier.Builder createAttributes() {
         return Mob.createMobAttributes()
-                .add(Attributes.MAX_HEALTH, 110.0)
-                .add(Attributes.ARMOR, 8.0)
-                .add(Attributes.ARMOR_TOUGHNESS, 4.0)
-                .add(Attributes.MOVEMENT_SPEED, 0.28)
-                .add(Attributes.KNOCKBACK_RESISTANCE, 0.6)
-                .add(Attributes.FOLLOW_RANGE, 32.0);
+                .add(Attributes.MAX_HEALTH, 200.0)
+                .add(Attributes.ARMOR, 12.0)
+                .add(Attributes.ARMOR_TOUGHNESS, 6.0)
+                .add(Attributes.MOVEMENT_SPEED, 0.3)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 0.7)
+                .add(Attributes.FOLLOW_RANGE, 40.0);
     }
 
     @Override
@@ -71,6 +71,33 @@ public class CrescentSorcerer extends ExileMob {
         goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 8.0F));
         goalSelector.addGoal(7, new RandomLookAroundGoal(this));
         targetSelector.addGoal(1, new HurtByTargetGoal(this, ExileMob.class));
+        addDefenceGoals(2);
+    }
+
+    @Override
+    protected net.minecraft.sounds.SoundEvent getHurtSound(net.minecraft.world.damagesource.DamageSource source) {
+        return SoundEvents.EVOKER_HURT;
+    }
+
+    @Override
+    protected net.minecraft.sounds.SoundEvent getDeathSound() {
+        return SoundEvents.EVOKER_DEATH;
+    }
+
+    /** An old man's voice. */
+    @Override
+    public float getVoicePitch() {
+        return 0.82F + (random.nextFloat() - 0.5F) * 0.08F;
+    }
+
+    @Override
+    public boolean hurt(net.minecraft.world.damagesource.DamageSource source, float amount) {
+        boolean hurt = super.hurt(source, amount);
+        if (hurt && !level().isClientSide()) {
+            // his ward of starlight rings as it cracks
+            level().playSound(null, getX(), getY(), getZ(), SoundEvents.AMETHYST_BLOCK_HIT, SoundSource.HOSTILE, 1.0F, 0.6F + random.nextFloat() * 0.2F);
+        }
+        return hurt;
     }
 
     /** The explorer fell. */
@@ -123,7 +150,7 @@ public class CrescentSorcerer extends ExileMob {
                     teleportTo(p.getX() + 0.5, p.getY(), p.getZ() + 0.5);
                     getNavigation().stop();
                     server.sendParticles(ParticleTypes.REVERSE_PORTAL, getX(), getY() + 1.0, getZ(), 40, 0.3, 0.8, 0.3, 0.1);
-                    blinkCooldown = 120;
+                    blinkCooldown = 100;
                     return;
                 }
             }
@@ -134,7 +161,7 @@ public class CrescentSorcerer extends ExileMob {
     /** Closes the explorer's wounds: a thread of light between them. */
     private void mend(ExileMob partner) {
         ServerLevel server = (ServerLevel) level();
-        partner.heal(30.0F);
+        partner.heal(50.0F);
         Vec3 from = position().add(0, 1.6, 0);
         Vec3 to = partner.position().add(0, 1.0, 0);
         for (int i = 0; i <= 20; i++) {
@@ -144,7 +171,7 @@ public class CrescentSorcerer extends ExileMob {
         server.sendParticles(ParticleTypes.HAPPY_VILLAGER, to.x, to.y, to.z, 12, 0.4, 0.6, 0.4, 0.0);
         server.playSound(null, partner.getX(), partner.getY(), partner.getZ(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 1.5F, 0.8F);
         level().broadcastEntityEvent(this, EVENT_CAST);
-        healCooldown = 240;
+        healCooldown = 200;
     }
 
     /** Astral bolts: one, or a volley of three every third cast. */
@@ -223,7 +250,7 @@ public class CrescentSorcerer extends ExileMob {
                 castCooldown--;
             } else if (sees && d < 28.0) {
                 cast(target);
-                castCooldown = 40;
+                castCooldown = 30;
             }
         }
 

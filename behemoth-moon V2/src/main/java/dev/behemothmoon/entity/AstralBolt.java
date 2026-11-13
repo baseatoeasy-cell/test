@@ -28,8 +28,8 @@ import javax.annotation.Nullable;
  */
 public class AstralBolt extends Projectile {
 
-    public static final double SPEED = 0.9;
-    private static final float DAMAGE = 10.0F;
+    public static final double SPEED = 1.05;
+    private static final float DAMAGE = 16.0F;
     private static final int LIFE = 90;
     private static final DustParticleOptions CORE = new DustParticleOptions(new Vector3f(0.95F, 0.85F, 1.0F), 1.4F);
     private static final DustParticleOptions HALO = new DustParticleOptions(new Vector3f(0.62F, 0.30F, 1.0F), 2.0F);
@@ -94,9 +94,9 @@ public class AstralBolt extends Projectile {
     protected void onHitEntity(EntityHitResult result) {
         Entity owner = getOwner();
         if (result.getEntity() instanceof LivingEntity living) {
-            living.hurt(damageSources().indirectMagic(this, owner), DAMAGE);
-            living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1), owner);
-            living.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 80, 0), owner);
+            living.hurt(owner instanceof ExileMob exile ? exile.exileDamage(ExileMob.ASTRAL, this) : damageSources().indirectMagic(this, owner), DAMAGE);
+            living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 1), owner);
+            living.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 100, 1), owner);
         }
         burst();
     }

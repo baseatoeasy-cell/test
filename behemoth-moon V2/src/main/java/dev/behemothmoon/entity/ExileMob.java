@@ -40,6 +40,12 @@ import java.util.UUID;
  */
 public abstract class ExileMob extends PathfinderMob {
 
+    /** Their own kinds of damage: they hurt as much on every difficulty (they come from the endgame moon). */
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.damagesource.DamageType> BLADE =
+            net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DAMAGE_TYPE, dev.behemothmoon.BehemothMoon.id("crescent_blade"));
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.damagesource.DamageType> ASTRAL =
+            net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DAMAGE_TYPE, dev.behemothmoon.BehemothMoon.id("astral_bolt"));
+
     public static final byte EVENT_GREET = 89;
     public static final byte EVENT_TALK = 90;
     protected static final DustParticleOptions VIOLET = new DustParticleOptions(new Vector3f(0.70F, 0.40F, 1.0F), 0.9F);
@@ -88,6 +94,20 @@ public abstract class ExileMob extends PathfinderMob {
         return entity instanceof ExileMob mob && mob.isAlive() ? mob : null;
     }
 
+    /** Damage of this kind, dealt by them (directly, or through a bolt). */
+    public DamageSource exileDamage(net.minecraft.resources.ResourceKey<net.minecraft.world.damagesource.DamageType> type, @Nullable Entity direct) {
+        return new DamageSource(level().registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.DAMAGE_TYPE).getHolderOrThrow(type),
+                direct == null ? this : direct, this);
+    }
+
+    /** They kill the monsters that come after them (any monster that hunts players hunts them too, see ExileEvents). */
+    protected void addDefenceGoals(int priority) {
+        targetSelector.addGoal(priority, new net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal<>(this,
+                net.minecraft.world.entity.Mob.class, 5, true, false,
+                e -> e instanceof net.minecraft.world.entity.monster.Enemy && e instanceof net.minecraft.world.entity.Mob m
+                        && m.getTarget() instanceof ExileMob));
+    }
+
     @Override
     public boolean isAlliedTo(Entity other) {
         return other instanceof ExileMob || other instanceof ExileCart || super.isAlliedTo(other);
@@ -111,7 +131,7 @@ public abstract class ExileMob extends PathfinderMob {
         }
         if (tickCount % 20 == 0) {
             if (getTarget() == null && getHealth() < getMaxHealth()) {
-                heal(2.0F); // they patch themselves up between fights
+                heal(4.0F); // they patch themselves up between fights
             }
             if (wanderer && level() instanceof ServerLevel server && server.getGameTime() > expires && getTarget() == null
                     && server.getNearestPlayer(this, 40.0) == null) {
