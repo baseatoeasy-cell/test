@@ -80,7 +80,7 @@ public class CrescentExile extends ExileMob {
 
     public static AttributeSupplier.Builder createAttributes() {
         return Mob.createMobAttributes()
-                .add(Attributes.MAX_HEALTH, 280.0)
+                .add(Attributes.MAX_HEALTH, 200.0)
                 .add(Attributes.ARMOR, 20.0)
                 .add(Attributes.ARMOR_TOUGHNESS, 10.0)
                 .add(Attributes.ATTACK_DAMAGE, 26.0)

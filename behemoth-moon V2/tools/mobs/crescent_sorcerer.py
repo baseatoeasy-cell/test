@@ -1,7 +1,8 @@
-"""A Crescent exile, the sorcerer: an old astral mage of the People of the Crescent who left Behemoon with the explorer.
-A long midnight robe down to the ankles, embroidered with constellations, a tall drooping hood with a silver circlet
-and crescent, a pale lavender face with a long silver beard and glowing eyes, a staff of dark star-wood topped with a
-brass crescent that cradles a violet orb, and three rune-stones of astral light circling around him."""
+"""A Crescent exile, the sorcerer: an old astral mage of the People of the Crescent, sent with the explorer to find a new
+land. A long midnight robe down to the ankles with an embroidered brass band down the front and a hem of little stars;
+a true mage's hat - wide brim, tall crown that bends back toward its tip, brass band with a crescent buckle and a violet
+gem; a pale lavender face with long silver hair and beard and glowing eyes; a staff of dark star-wood topped with a
+brass crescent that cradles a violet orb; three rune-stones of astral light circling around him."""
 import numpy as np
 
 import crescent_explorer as ce  # noqa: F401  (registers the cr_* materials)
@@ -20,51 +21,52 @@ WOOD_DARK, WOOD = rgb("1c1428"), rgb("3a2b4a")
 RUNE = rgb("b77bff")
 
 
-def robe(face, w, h, cube, rng, stars=0.06):
+HAT_DARK, HAT, HAT_LIGHT = rgb("160f33"), rgb("2c1f5e"), rgb("46348c")
+
+
+def robe(face, w, h, cube, rng, band=True):
+    """Midnight robe: deep folds, a brass-embroidered band down the front, a hem of little stars (all regular)."""
     x = np.arange(w)[None, :]
-    folds = 0.5 + 0.5 * np.sin(x * 1.4 + rng.random() * 6.0)
-    t = np.clip(folds * 0.55 + smooth_noise(rng, h, w, 2.5) * 0.45, 0, 1)
+    folds = 0.5 + 0.5 * np.sin(x * 1.4 + 0.8)
+    t = np.clip(folds * 0.6 + smooth_noise(rng, h, w, 2.5) * 0.4, 0, 1)
     col = ROBE_DARK * (1 - t[..., None]) + ROBE_LIGHT * t[..., None]
     col *= face_light(face, h, w)[..., None]
     glow = np.zeros((h, w))
-    if face != "bottom":
-        # constellations: a few stars joined by faint lines
-        pts = [(int(rng.integers(0, h)), int(rng.integers(0, w))) for _ in range(max(1, int(w * h * stars / 3)))]
-        for (yy, xx) in pts:
-            col[yy, xx] = STAR_HOT
-            glow[yy, xx] = 1.0
-            if xx + 1 < w and rng.random() < 0.5:
-                col[yy, xx + 1] = col[yy, xx + 1] * 0.5 + STAR * 0.5
-        for (yy, xx) in zip(*np.nonzero(rng.random((h, w)) < stars * 0.6)):
-            col[yy, xx] = STAR
-            glow[yy, xx] = 0.6
+    if band and face == "front" and w >= 6 and h >= 6:
+        c = w // 2
+        col[:, c - 1:c + 1] = ce.BRASS_DARK * face_light(face, h, 2)[..., None]
+        col[1::3, c - 1:c + 1] = ce.BRASS
     if face in ("front", "back", "left", "right") and h >= 6:
         col[h - 1, :] = ce.BRASS_DARK
-        col[h - 2, ::2] = ce.BRASS
+        col[h - 2, :] = col[h - 2, :] * 0.5 + ce.BRASS * 0.5
+        col[h - 4, 1::3] = ce.BRASS_LIGHT    # a discreet stitched line above the hem
     return finish(col, glow, STAR)
 
 
 def robe_plain(face, w, h, cube, rng):
-    return robe(face, w, h, cube, rng, stars=0.02)
+    return robe(face, w, h, cube, rng, band=False)
 
 
-def hood(face, w, h, cube, rng):
-    rgba, g = robe(face, w, h, cube, rng, stars=0.03)
-    if face == "front":
-        rgba[1:, 1:-1, 3] = 0
-        g[1:, 1:-1] = 0
-    elif face == "bottom":
-        rgba[..., 3] = 0
-        g[...] = 0
-    return rgba, g
+def hat(face, w, h, cube, rng):
+    """Felt of deep violet, smooth, lighter on top, a slightly darker edge."""
+    n = smooth_noise(rng, h, w, 1.8)
+    col = HAT_DARK * (1 - n[..., None]) * 0.4 + HAT * 0.45 + HAT_LIGHT * n[..., None] * 0.15
+    col *= face_light(face, h, w)[..., None]
+    if face == "top":
+        col *= 1.12
+    elif face in ("front", "back", "left", "right") and h >= 2:
+        col[h - 1, :] *= 0.8
+    return finish(col)
 
 
 def beard(face, w, h, cube, rng):
-    n = smooth_noise(rng, h, w, 1.0)
-    col = BEARD_DARK * (1 - n[..., None]) + BEARD * n[..., None]
+    """Long silver hair: vertical strands, darker at the roots, no speckle."""
+    x = np.arange(w)
+    strands = np.where(x % 2 == 0, 1.0, 0.82)[None, :] * np.ones((h, 1))
+    y = np.linspace(0.85, 1.0, h)[:, None]
+    col = BEARD[None, None, :] * (strands * y)[..., None]
+    col = col * 0.85 + BEARD_DARK * 0.15
     col *= face_light(face, h, w)[..., None]
-    for xx in range(0, w, 2):
-        col[:, xx] *= 0.9
     return finish(col)
 
 
@@ -86,7 +88,7 @@ def rune(face, w, h, cube, rng):
     return finish(col, np.full((h, w), 1.0), col)
 
 
-MATERIALS.update({"so_robe": robe, "so_robe_plain": robe_plain, "so_hood": hood, "so_beard": beard, "so_wood": wood, "so_rune": rune})
+MATERIALS.update({"so_robe": robe, "so_robe_plain": robe_plain, "so_hat": hat, "so_beard": beard, "so_wood": wood, "so_rune": rune})
 
 
 def face(face_name, col, glow, w, h):
@@ -117,17 +119,30 @@ def build():
         Cube((-1.5, 6, -2.5), (4, 4, 5), "so_robe"),
         Cube((-0.5, 10, -1.5), (2, 2, 3), "cr_skin"),
     ])
+    # the mage's hat: a wide brim, a crown in four tiers that bends back toward its tip, a brass band with a crescent
+    hat_tip = Part("hat_tip", (0, -2.5, 0), (-30, 0, 0), cubes=[Cube((-0.5, -2, -0.5), (1, 2, 1), "so_hat", inflate=0.1)])
+    hat_top = Part("hat_top", (0, -3, 0), (-20, 0, 0), cubes=[Cube((-1.5, -3, -1.5), (3, 3, 3), "so_hat")], children=[hat_tip])
+    hat_mid = Part("hat_mid", (0, -3, 0), (-12, 0, 0), cubes=[Cube((-2.5, -3, -2.5), (5, 3, 5), "so_hat")], children=[hat_top])
+    hat_crown = Part("hat_crown", (0, -4, 0), (-6, 0, 0), cubes=[Cube((-3.5, -3, -3.5), (7, 3, 7), "so_hat")], children=[hat_mid])
+    hat = Part("hat", (0, -8, 0), (-4, 0, 0), cubes=[
+        Cube((-7, -1, -7), (14, 1, 14), "so_hat"),                # brim
+        Cube((-4.5, -4, -4.5), (9, 3, 9), "so_hat"),              # base of the crown
+        Cube((-4.5, -2.2, -4.5), (9, 1, 9), "cr_brass", inflate=0.15),   # band
+        Cube((-1, -3.4, -5.3), (2, 2, 1), "cr_orb"),               # the gem of the buckle
+    ], children=[
+        hat_crown,
+        spike("buckle_horn_right", (-1.2, -2.6, -5), (0, 0, -35), 1, 2, "cr_brass"),
+        spike("buckle_horn_left", (1.2, -2.6, -5), (0, 0, 35), 1, 2, "cr_brass"),
+    ])
     head = Part("head", (0, -12, 0), cubes=[
         Cube((-4, -8, -4), (8, 8, 8), "cr_skin", decal=face),
-        Cube((-4.5, -8.5, -4.5), (9, 9, 9), "so_hood"),
-        Cube((-4.6, -6.6, -4.7), (9, 1, 9), "cr_brass"),        # circlet
-        Cube((-1, -8, -5.2), (2, 2, 1), "cr_orb"),               # its crescent gem
+        Cube((-4.5, -7, 0.5), (9, 8, 4), "so_beard"),             # long silver hair at the back
+        Cube((-4.5, -7, -3.5), (1, 6, 4), "so_beard"),             # and at the sides
+        Cube((3.5, -7, -3.5), (1, 6, 4), "so_beard"),
         Cube((-3, -3, -4.6), (6, 4, 1), "so_beard"),
         Cube((-2.5, 1, -4.4), (5, 4, 1), "so_beard"),
         Cube((-1.5, 5, -4.2), (3, 3, 1), "so_beard"),
-    ], children=[
-        spike("hood_tip", (0, -8, 2), (-55, 0, 0), 3, 5, "so_hood"),
-    ])
+    ], children=[hat])
     collar = Part("collar", (0, -12, 0), cubes=[Cube((-5.5, -1, -3), (11, 3, 6), "so_robe")])
     skirt = Part("skirt", (0, 0, 0), cubes=[Cube((-5, -1, -3), (10, 10, 6), "so_robe")])
     body = Part("body", (0, -12, 0), cubes=[

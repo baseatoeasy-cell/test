@@ -36,6 +36,9 @@ public class CrescentSorcerer extends ExileMob {
 
     public final AnimationState castState = new AnimationState();
 
+    /** How far from the explorer he lets himself be, in a fight. */
+    private static final double GUARD_RANGE = 6.0;
+
     private int castCooldown = 20;
     private int casts;
     private int blinkCooldown;
@@ -49,7 +52,7 @@ public class CrescentSorcerer extends ExileMob {
 
     public static AttributeSupplier.Builder createAttributes() {
         return Mob.createMobAttributes()
-                .add(Attributes.MAX_HEALTH, 200.0)
+                .add(Attributes.MAX_HEALTH, 280.0)
                 .add(Attributes.ARMOR, 12.0)
                 .add(Attributes.ARMOR_TOUGHNESS, 6.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.3)
@@ -67,7 +70,13 @@ public class CrescentSorcerer extends ExileMob {
         goalSelector.addGoal(0, new FloatGoal(this));
         goalSelector.addGoal(2, new CombatGoal());
         goalSelector.addGoal(4, new FollowPartnerGoal());
-        goalSelector.addGoal(5, new TravelGoal(0.5));
+        // he only travels on his own if he has lost the explorer: otherwise he walks at his side
+        goalSelector.addGoal(5, new TravelGoal(0.5) {
+            @Override
+            public boolean canUse() {
+                return partner() == null && super.canUse();
+            }
+        });
         goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 8.0F));
         goalSelector.addGoal(7, new RandomLookAroundGoal(this));
         targetSelector.addGoal(1, new HurtByTargetGoal(this, ExileMob.class));
@@ -138,13 +147,16 @@ public class CrescentSorcerer extends ExileMob {
     /** Vanishes in a flash of violet light and reappears a little farther away. */
     private void blink(LivingEntity from) {
         ServerLevel server = (ServerLevel) level();
+        ExileMob partner = partner();
+        Vec3 centre = partner != null ? partner.position() : position();
         for (int i = 0; i < 16; i++) {
             double a = random.nextDouble() * Math.PI * 2.0;
-            double d = 7.0 + random.nextDouble() * 5.0;
-            BlockPos pos = BlockPos.containing(getX() + Math.cos(a) * d, getY() + 2, getZ() + Math.sin(a) * d);
+            // beside the explorer if he is here (to guard him), otherwise a little farther away
+            double d = partner != null ? 2.5 + random.nextDouble() * 2.5 : 7.0 + random.nextDouble() * 5.0;
+            BlockPos pos = BlockPos.containing(centre.x + Math.cos(a) * d, centre.y + 2, centre.z + Math.sin(a) * d);
             for (int dy = 0; dy < 6; dy++) {
                 BlockPos p = pos.below(dy);
-                if (standable(server, p) && from.distanceToSqr(Vec3.atBottomCenterOf(p)) > 36.0) {
+                if (standable(server, p) && from.distanceToSqr(Vec3.atBottomCenterOf(p)) > 25.0) {
                     server.sendParticles(ParticleTypes.REVERSE_PORTAL, getX(), getY() + 1.0, getZ(), 40, 0.3, 0.8, 0.3, 0.1);
                     server.playSound(null, getX(), getY(), getZ(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.HOSTILE, 1.0F, 1.4F);
                     teleportTo(p.getX() + 0.5, p.getY(), p.getZ() + 0.5);
@@ -234,16 +246,25 @@ public class CrescentSorcerer extends ExileMob {
             getLookControl().setLookAt(target, 30.0F, 30.0F);
             double d = distanceTo(target);
             boolean sees = hasLineOfSight(target);
-            if (d < 6.0) {
+            ExileMob partner = partner();
+            if (partner != null && distanceToSqr(partner) > GUARD_RANGE * GUARD_RANGE) {
+                // he protects the explorer: back to his side first
+                if (tickCount % 5 == 0) {
+                    getNavigation().moveTo(partner, 1.2);
+                }
+            } else if (d < 5.0) {
                 if (getNavigation().isDone()) {
-                    Vec3 away = DefaultRandomPos.getPosAway(CrescentSorcerer.this, 10, 4, target.position());
-                    if (away != null) {
+                    // step back from the enemy, but never away from the explorer
+                    Vec3 away = DefaultRandomPos.getPosAway(CrescentSorcerer.this, 6, 3, target.position());
+                    if (away != null && (partner == null || partner.position().distanceToSqr(away) < GUARD_RANGE * GUARD_RANGE)) {
                         getNavigation().moveTo(away.x, away.y, away.z, 1.1);
                     }
                 }
-            } else if (d > 14.0 || !sees) {
+            } else if (partner == null && (d > 14.0 || !sees)) {
                 getNavigation().moveTo(target, 0.9);
-            } else {
+            } else if (partner != null && !sees && tickCount % 10 == 0) {
+                getNavigation().moveTo(partner, 1.0); // no line of sight: stay with him, the enemy will come
+            } else if (sees) {
                 getNavigation().stop();
             }
             if (castCooldown > 0) {
@@ -269,13 +290,13 @@ public class CrescentSorcerer extends ExileMob {
         @Override
         public boolean canUse() {
             ExileMob partner = partner();
-            return getTarget() == null && !isListening() && partner != null && distanceToSqr(partner) > 4.5 * 4.5;
+            return getTarget() == null && !isListening() && partner != null && distanceToSqr(partner) > 3.5 * 3.5;
         }
 
         @Override
         public boolean canContinueToUse() {
             ExileMob partner = partner();
-            return getTarget() == null && !isListening() && partner != null && distanceToSqr(partner) > 2.5 * 2.5;
+            return getTarget() == null && !isListening() && partner != null && distanceToSqr(partner) > 2.2 * 2.2;
         }
 
         @Override
@@ -284,15 +305,15 @@ public class CrescentSorcerer extends ExileMob {
             if (partner == null) {
                 return;
             }
-            if (distanceToSqr(partner) > 24 * 24) {
+            if (distanceToSqr(partner) > 14 * 14) {
                 BlockPos p = partner.blockPosition();
                 if (standable(level(), p)) {
                     teleportTo(p.getX() + 0.5, p.getY(), p.getZ() + 0.5);
                 }
                 return;
             }
-            if (tickCount % 10 == 0) {
-                getNavigation().moveTo(partner, partner.getNavigation().isInProgress() ? 0.7 : 0.6);
+            if (tickCount % 5 == 0) {
+                getNavigation().moveTo(partner, distanceToSqr(partner) > 6 * 6 ? 1.0 : 0.75);
             }
         }
 

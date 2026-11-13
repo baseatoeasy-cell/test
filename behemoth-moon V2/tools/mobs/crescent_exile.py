@@ -20,23 +20,18 @@ SILVER_DARK, SILVER, SILVER_LIGHT = rgb("6a6f88"), rgb("b9bfd8"), rgb("f1f3ff")
 EDGE = rgb("c58cff")
 
 
-def dusty(face, w, h, cube, rng, stars=0.025, patches=True):
+def dusty(face, w, h, cube, rng):
+    """A worn travel mantle: soft folds and dust, a darker hem with a regular silver stitch (no random specks)."""
     x = np.arange(w)[None, :]
-    folds = 0.5 + 0.5 * np.sin(x * 1.1 + rng.random() * 6.0)
-    t = np.clip(folds * 0.45 + smooth_noise(rng, h, w, 2.2) * 0.55, 0, 1)
+    folds = 0.5 + 0.5 * np.sin(x * 1.1 + 1.7)
+    t = np.clip(folds * 0.5 + smooth_noise(rng, h, w, 2.2) * 0.5, 0, 1)
     col = DUST_DARK * (1 - t[..., None]) + DUST_LIGHT * t[..., None]
     col = col * 0.6 + DUST * 0.4
     col *= face_light(face, h, w)[..., None]
-    glow = np.zeros((h, w))
-    if patches and face in ("front", "back", "left", "right") and w >= 4 and h >= 5 and rng.random() < 0.7:
-        py, px = int(rng.integers(0, h - 3)), int(rng.integers(0, w - 2))
-        col[py:py + 3, px:px + 2] = PATCH * face_light(face, 3, 2)[..., None]
-        col[py, px] = PATCH * 0.6
-    if face != "bottom":
-        for (yy, xx) in zip(*np.nonzero(rng.random((h, w)) < stars)):
-            col[yy, xx] = ce.STAR
-            glow[yy, xx] = 0.6
-    return finish(col, glow, ce.STAR)
+    if face in ("front", "back", "left", "right") and h >= 6:
+        col[h - 1, :] *= 0.75
+        col[h - 2, 1::3] = col[h - 2, 1::3] * 0.4 + SILVER * 0.6
+    return finish(col)
 
 
 def dusty_ragged(face, w, h, cube, rng):
@@ -51,7 +46,7 @@ def dusty_ragged(face, w, h, cube, rng):
 
 
 def dusty_hood(face, w, h, cube, rng):
-    rgba, g = dusty(face, w, h, cube, rng, stars=0.02, patches=False)
+    rgba, g = dusty(face, w, h, cube, rng)
     if face == "front":
         rgba[1:, 1:-1, 3] = 0
         g[1:, 1:-1] = 0

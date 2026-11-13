@@ -129,6 +129,14 @@ public abstract class ExileMob extends PathfinderMob {
             listening--;
             getNavigation().stop();
         }
+        if (tickCount % 10 == 0 && getTarget() == null) {
+            // they fight together: whatever one of them fights, the other fights too
+            ExileMob partner = partner();
+            LivingEntity enemy = partner != null ? partner.getTarget() : null;
+            if (enemy != null && enemy.isAlive() && !(enemy instanceof ExileMob) && canAttack(enemy)) {
+                setTarget(enemy);
+            }
+        }
         if (tickCount % 20 == 0) {
             if (getTarget() == null && getHealth() < getMaxHealth()) {
                 heal(4.0F); // they patch themselves up between fights
