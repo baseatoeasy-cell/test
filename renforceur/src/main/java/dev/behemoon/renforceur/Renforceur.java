@@ -15,10 +15,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
-import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.extensions.IForgeMenuType;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
-import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
@@ -77,9 +75,7 @@ public class Renforceur {
         modBus.addListener(this::creativeTabs);
         modBus.addListener(this::commonSetup);
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, RenforceurConfig.SPEC);
-        // LOWEST: runs after every other mod (Attributizer, Epic Fight, Apotheosis...), so nothing can overwrite the x2
-        // and every stat the item ends up with is doubled.
-        MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, Reinforcement::onAttributes);
+        // Stat doubling is done in mixin/ItemStackMixin (end of ItemStack#getAttributeModifiers), after every other mod.
     }
 
     private static RegistryObject<SoundEvent> sound(String name) {

@@ -1,6 +1,6 @@
 package dev.behemoon.renforceur;
 
-import com.google.common.collect.ImmutableMultimap;
+import com.google.common.collect.LinkedHashMultimap;
 import com.google.common.collect.Multimap;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
@@ -17,7 +17,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.TridentItem;
-import net.minecraftforge.event.ItemAttributeModifierEvent;
 import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.Locale;
@@ -89,20 +88,16 @@ public final class Reinforcement {
         return Status.READY;
     }
 
-    /** Doubles every positive attribute modifier of a reinforced item (armour, toughness, damage, speed bonuses...). */
-    static void onAttributes(ItemAttributeModifierEvent event) {
-        if (!isReinforced(event.getItemStack())) return;
-        Multimap<Attribute, AttributeModifier> snapshot = ImmutableMultimap.copyOf(event.getModifiers());
-        if (snapshot.isEmpty()) return;
-        event.clearModifiers();
-        snapshot.forEach((attribute, mod) -> {
-            if (mod.getAmount() > 0) {
-                // Same UUID, so the vanilla tooltip still shows e.g. "13 Attack Damage" on one line.
-                event.addModifier(attribute, new AttributeModifier(mod.getId(), mod.getName(), mod.getAmount() * 2.0, mod.getOperation()));
-            } else {
-                // Negative base offsets (attack speed) are left alone, otherwise swords would get slower.
-                event.addModifier(attribute, mod);
-            }
-        });
+    /**
+     * Doubles every positive modifier (armor, toughness, damage, bonuses added by other mods...).
+     * Negative base offsets (sword attack speed) are kept, otherwise weapons would get slower.
+     * The same UUIDs are kept, so tooltips still show e.g. "13 Attack Damage" on a single line.
+     */
+    public static Multimap<Attribute, AttributeModifier> doubled(Multimap<Attribute, AttributeModifier> source) {
+        Multimap<Attribute, AttributeModifier> out = LinkedHashMultimap.create();
+        source.forEach((attribute, mod) -> out.put(attribute, mod.getAmount() > 0
+                ? new AttributeModifier(mod.getId(), mod.getName(), mod.getAmount() * 2.0, mod.getOperation())
+                : mod));
+        return out;
     }
 }
