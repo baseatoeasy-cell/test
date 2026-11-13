@@ -204,7 +204,7 @@ public final class EmissaryEvents {
         level.playSound(null, c.x, c.y, c.z, SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.AMBIENT, 4.0F, 0.6F);
         level.playSound(null, c.x, c.y, c.z, ModSounds.PRESENCE_DAWN_GAZE.get(), SoundSource.AMBIENT, 4.0F, 1.0F);
 
-        ServerPlayer player = owner != null && level.getServer().getPlayerList().getPlayer(owner) instanceof ServerPlayer p ? p : null;
+        ServerPlayer player = owner != null ? level.getServer().getPlayerList().getPlayer(owner) : null;
         spawnVisitors(level, floor, player, random);
 
         if (owner != null) {
