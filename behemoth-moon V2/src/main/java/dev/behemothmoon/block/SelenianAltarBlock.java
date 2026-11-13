@@ -86,8 +86,12 @@ public class SelenianAltarBlock extends BaseEntityBlock {
             return InteractionResult.CONSUME;
         }
         long time = Math.floorMod(level.getDayTime(), 24000L);
-        if (time < 13000L || time > 23000L || !level.canSeeSky(pos.above())) {
+        if (time < 12500L || time > 23500L) {
             say(player, "behemothmoon.altar.wait_night");
+            return InteractionResult.CONSUME;
+        }
+        if (!level.canSeeSky(pos.above())) {
+            say(player, "behemothmoon.altar.no_sky");
             return InteractionResult.CONSUME;
         }
         level.setBlock(pos, state.setValue(AWAKE, true), 3);
@@ -115,24 +119,64 @@ public class SelenianAltarBlock extends BaseEntityBlock {
         player.displayClientMessage(Component.translatable(key).withStyle(s -> s.withColor(TURQUOISE_RGB).withItalic(true)), false);
     }
 
-    /** What is missing from the altar around this core, or null when it is complete. */
+    /**
+     * What is missing from the altar around this core, or null when it is complete. Two ways of building it are
+     * accepted: the altar and the pillars standing on a full 5x5 platform, or set into the platform itself (the altar
+     * in the middle of the platform layer, the pillars rising from its corners).
+     */
     @Nullable
     public static String missingPart(Level level, BlockPos core) {
+        String best = null;
+        for (int platform : new int[]{-1, 0}) {
+            String missing = missingPart(level, core, platform);
+            if (missing == null) {
+                return null;
+            }
+            // report the problem of the way of building that got the furthest
+            if (best == null || rank(missing) > rank(best)) {
+                best = missing;
+            }
+        }
+        return best;
+    }
+
+    private static int rank(String missing) {
+        return switch (missing) {
+            case "platform" -> 0;
+            case "pillars" -> 1;
+            default -> 2;
+        };
+    }
+
+    /** The altar checked with its platform at this height (-1: under the altar, 0: around it). */
+    @Nullable
+    private static String missingPart(Level level, BlockPos core, int platform) {
         Block polished = ModBlocks.POLISHED_SELENITE.get();
         Block pillar = ModBlocks.SELENITE_PILLAR.get();
         Block crystal = ModBlocks.SELENITE.get();
         for (int dx = -2; dx <= 2; dx++) {
             for (int dz = -2; dz <= 2; dz++) {
-                if (!level.getBlockState(core.offset(dx, -1, dz)).is(polished)) {
+                boolean corner = Math.abs(dx) == 2 && Math.abs(dz) == 2;
+                if (platform == 0 && dx == 0 && dz == 0) {
+                    continue; // the altar itself
+                }
+                BlockState state = level.getBlockState(core.offset(dx, platform, dz));
+                if (!state.is(polished) && !(corner && state.is(pillar))) {
                     return "platform";
                 }
             }
         }
         for (int[] c : new int[][]{{-2, -2}, {2, -2}, {-2, 2}, {2, 2}}) {
-            if (!level.getBlockState(core.offset(c[0], 0, c[1])).is(pillar) || !level.getBlockState(core.offset(c[0], 1, c[1])).is(pillar)) {
+            // the pillar rises from the platform (set into its corner) or stands on it, two or three blocks high
+            int y = level.getBlockState(core.offset(c[0], platform, c[1])).is(pillar) ? platform : platform + 1;
+            int height = 0;
+            while (height < 3 && level.getBlockState(core.offset(c[0], y + height, c[1])).is(pillar)) {
+                height++;
+            }
+            if (height < 2) {
                 return "pillars";
             }
-            if (!level.getBlockState(core.offset(c[0], 2, c[1])).is(crystal)) {
+            if (!level.getBlockState(core.offset(c[0], y + height, c[1])).is(crystal)) {
                 return "crystals";
             }
         }

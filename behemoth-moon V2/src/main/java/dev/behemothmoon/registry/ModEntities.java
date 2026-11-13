@@ -95,6 +95,15 @@ public final class ModEntities {
                     .fireImmune()
                     .noSave()
                     .build(BehemothMoon.MOD_ID + ":selenian_starfall"));
+    /** The turquoise beam the visitors go back to Behemoon in (v2.5.1). */
+    public static final RegistryObject<EntityType<dev.behemothmoon.entity.SelenianBeam>> SELENIAN_BEAM = ENTITIES.register("selenian_beam",
+            () -> EntityType.Builder.<dev.behemothmoon.entity.SelenianBeam>of(dev.behemothmoon.entity.SelenianBeam::new, MobCategory.MISC)
+                    .sized(1.0F, 1.0F)
+                    .clientTrackingRange(16)
+                    .updateInterval(20)
+                    .fireImmune()
+                    .noSave()
+                    .build(BehemothMoon.MOD_ID + ":selenian_beam"));
 
     /** The Deep Burrower's natural spawns in the deep caves (the biome modifier adds it to the Overworld's monsters). */
     public static void onSpawnPlacements(net.minecraftforge.event.entity.SpawnPlacementRegisterEvent event) {

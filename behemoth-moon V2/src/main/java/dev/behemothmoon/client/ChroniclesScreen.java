@@ -239,7 +239,7 @@ public class ChroniclesScreen extends Screen {
 
     private List<Element> build(Chapter c) {
         List<Element> out = new ArrayList<>();
-        out.add(new Title(c.title()));
+        out.add(new Title(c.title(), font));
         switch (c) {
             case HOME -> {
                 out.add(new Para(t("home.intro"), INK, false));
@@ -248,7 +248,7 @@ public class ChroniclesScreen extends Screen {
                 out.add(new Spacer(3));
                 for (Chapter chapter : Chapter.values()) {
                     if (chapter != Chapter.HOME) {
-                        out.add(new Link(chapter));
+                        out.add(new Link(chapter, font));
                     }
                 }
             }
@@ -259,11 +259,13 @@ public class ChroniclesScreen extends Screen {
                     out.add(new Para(t("path.p" + i), INK, false));
                     out.add(new Spacer(3));
                 }
+                // each drawing stays on one page with its legend
                 out.add(new PageBreak());
-                out.add(new Para(t("path.diagram").copy().withStyle(ChatFormatting.BOLD), TITLE, true));
-                out.add(new Spacer(2));
-                out.add(new AltarDiagram());
-                out.add(new Para(t("path.legend"), MUTED, false));
+                keepTogether(out, new Para(t("path.diagram").copy().withStyle(ChatFormatting.BOLD), TITLE, true), new Spacer(2),
+                        new AltarDiagram(false), new Spacer(3), new Para(t("path.legend"), MUTED, false));
+                out.add(new PageBreak());
+                keepTogether(out, new Para(t("path.side").copy().withStyle(ChatFormatting.BOLD), TITLE, true), new Spacer(2),
+                        new AltarDiagram(true), new Spacer(3), new Para(t("path.side_legend"), MUTED, false));
                 out.add(new PageBreak());
                 out.add(new ItemRow(new ItemStack(ModItems.POLISHED_SELENITE.get()), ModItems.POLISHED_SELENITE.get().getDescription()));
                 out.add(new RecipeGrid(BehemothMoon.id("polished_selenite")));
@@ -288,6 +290,16 @@ public class ChroniclesScreen extends Screen {
         return out;
     }
 
+    /** Adds these elements so that they start on a new page if they do not all fit on the current one. */
+    private void keepTogether(List<Element> out, Element... group) {
+        int size = 0;
+        for (Element e : group) {
+            size += e instanceof Para para ? para.lines(font).size() * 10 : e.height();
+        }
+        out.add(new Need(size));
+        out.addAll(List.of(group));
+    }
+
     // ------------------------------------------------------------------ layout
 
     private record Placed(Element element, int y) {
@@ -306,6 +318,14 @@ public class ChroniclesScreen extends Screen {
             }
         }
         for (Element e : flat) {
+            if (e instanceof Need need) {
+                if (y + need.size > COLUMN_H && !column.isEmpty()) {
+                    cols.add(column);
+                    column = new ArrayList<>();
+                    y = 0;
+                }
+                continue;
+            }
             if (e instanceof PageBreak) {
                 if (!column.isEmpty()) {
                     cols.add(column);
@@ -360,6 +380,24 @@ public class ChroniclesScreen extends Screen {
         }
     }
 
+    /** Asks for this much room on the page for what follows (a new page otherwise). */
+    private static final class Need extends Element {
+        private final int size;
+
+        Need(int size) {
+            this.size = size;
+        }
+
+        @Override
+        int height() {
+            return 0;
+        }
+
+        @Override
+        void render(ChroniclesScreen screen, GuiGraphics g, int x, int y, int mouseX, int mouseY) {
+        }
+    }
+
     private static final class Spacer extends Element {
         private final int size;
 
@@ -377,28 +415,31 @@ public class ChroniclesScreen extends Screen {
         }
     }
 
+    /** A chapter title, on as many lines as it needs, underlined with gold. */
     private static final class Title extends Element {
-        private final Component text;
+        private final List<FormattedCharSequence> lines;
 
-        Title(Component text) {
-            this.text = text.copy().withStyle(ChatFormatting.BOLD);
+        Title(Component text, Font font) {
+            this.lines = font.split(text.copy().withStyle(ChatFormatting.BOLD), COLUMN_W);
         }
 
         @Override
         int height() {
-            return 17;
+            return 7 + 10 * Math.max(1, lines.size());
         }
 
         @Override
         void render(ChroniclesScreen screen, GuiGraphics g, int x, int y, int mouseX, int mouseY) {
             Font font = screen.font;
-            List<FormattedCharSequence> lines = font.split(text, COLUMN_W);
-            FormattedCharSequence line = lines.isEmpty() ? FormattedCharSequence.EMPTY : lines.get(0);
-            g.drawString(font, line, x + (COLUMN_W - font.width(line)) / 2, y + 1, TITLE, false);
+            for (int i = 0; i < lines.size(); i++) {
+                FormattedCharSequence line = lines.get(i);
+                g.drawString(font, line, x + (COLUMN_W - font.width(line)) / 2, y + 1 + i * 10, TITLE, false);
+            }
+            int under = y + 2 + 10 * Math.max(1, lines.size());
             int mid = x + COLUMN_W / 2;
-            g.fill(x + 10, y + 12, mid - 4, y + 13, 0xFF000000 | GOLD);
-            g.fill(mid + 4, y + 12, x + COLUMN_W - 10, y + 13, 0xFF000000 | GOLD);
-            g.fill(mid - 2, y + 11, mid + 2, y + 14, 0xFF000000 | ACCENT);
+            g.fill(x + 10, under, mid - 4, under + 1, 0xFF000000 | GOLD);
+            g.fill(mid + 4, under, x + COLUMN_W - 10, under + 1, 0xFF000000 | GOLD);
+            g.fill(mid - 2, under - 1, mid + 2, under + 2, 0xFF000000 | ACCENT);
         }
     }
 
@@ -500,60 +541,96 @@ public class ChroniclesScreen extends Screen {
         }
     }
 
+    /** A chapter of the table of contents: its icon and its name (on two lines if it is long). */
     private static final class Link extends Element {
         private final Chapter target;
+        private final int lines;
 
-        Link(Chapter target) {
+        Link(Chapter target, Font font) {
             this.target = target;
+            this.lines = Math.max(1, font.split(target.title(), COLUMN_W - 20).size());
         }
 
         @Override
         int height() {
-            return 19;
+            return lines > 1 ? 23 : 19;
         }
 
         @Override
         void render(ChroniclesScreen screen, GuiGraphics g, int x, int y, int mouseX, int mouseY) {
-            boolean hover = mouseX >= x && mouseX < x + COLUMN_W && mouseY >= y && mouseY < y + 18;
+            int h = height() - 1;
+            boolean hover = mouseX >= x && mouseX < x + COLUMN_W && mouseY >= y && mouseY < y + h;
             if (hover) {
-                g.fill(x - 2, y, x + COLUMN_W + 2, y + 18, 0x22000000 | target.color);
+                g.fill(x - 2, y, x + COLUMN_W + 2, y + h, 0x22000000 | target.color);
             }
-            g.renderItem(target.icon.get(), x, y + 1);
+            g.renderItem(target.icon.get(), x, y + (h - 16) / 2);
             MutableComponent text = target.title().copy();
             if (hover) {
                 text.withStyle(ChatFormatting.UNDERLINE);
             }
-            g.drawString(screen.font, text, x + 20, y + 5, hover ? ACCENT : LINK, false);
-            screen.hotspots.add(new Hotspot(x - 2, y, COLUMN_W + 4, 18, null, null, target));
+            List<FormattedCharSequence> split = screen.font.split(text, COLUMN_W - 20);
+            int ty = y + (h - split.size() * 10) / 2 + 1;
+            for (FormattedCharSequence line : split) {
+                g.drawString(screen.font, line, x + 20, ty, hover ? ACCENT : LINK, false);
+                ty += 10;
+            }
+            screen.hotspots.add(new Hotspot(x - 2, y, COLUMN_W + 4, h, null, null, target));
         }
     }
 
-    /** The altar seen from above: a 5x5 platform, the pillars on the corners, the altar in the centre. */
+    /**
+     * The altar seen from above (a 5x5 platform, the pillars on the corners, the altar in the centre) or from the side
+     * (the platform, the pillars two blocks high crowned with raw selenite, the altar standing on the platform).
+     */
     private static final class AltarDiagram extends Element {
+        private static final int SIZE = 17;
+        private final boolean side;
+
+        AltarDiagram(boolean side) {
+            this.side = side;
+        }
+
+        private int rows() {
+            return side ? 4 : 5;
+        }
+
         @Override
         int height() {
-            return 98;
+            return rows() * SIZE + 4;
         }
 
         @Override
         void render(ChroniclesScreen screen, GuiGraphics g, int x, int y, int mouseX, int mouseY) {
-            int size = 18;
-            int x0 = x + (COLUMN_W - size * 5) / 2;
+            int x0 = x + (COLUMN_W - SIZE * 5) / 2;
             int y0 = y + 2;
             ItemStack polished = new ItemStack(ModItems.POLISHED_SELENITE.get());
             ItemStack pillar = new ItemStack(ModItems.SELENITE_PILLAR.get());
             ItemStack altar = new ItemStack(ModItems.SELENIAN_ALTAR.get());
-            g.fill(x0 - 2, y0 - 2, x0 + size * 5 + 2, y0 + size * 5 + 2, 0xFF000000 | GOLD);
-            g.fill(x0 - 1, y0 - 1, x0 + size * 5 + 1, y0 + size * 5 + 1, 0xFFE9F2EC);
-            for (int row = 0; row < 5; row++) {
+            ItemStack crystal = new ItemStack(ModItems.SELENITE.get());
+            g.fill(x0 - 2, y0 - 2, x0 + SIZE * 5 + 2, y0 + SIZE * rows() + 2, 0xFF000000 | GOLD);
+            g.fill(x0 - 1, y0 - 1, x0 + SIZE * 5 + 1, y0 + SIZE * rows() + 1, side ? 0xFFDCEBF0 : 0xFFE9F2EC);
+            for (int row = 0; row < rows(); row++) {
                 for (int col = 0; col < 5; col++) {
-                    boolean corner = (row == 0 || row == 4) && (col == 0 || col == 4);
-                    boolean center = row == 2 && col == 2;
-                    ItemStack stack = corner ? pillar : center ? altar : polished;
-                    int sx = x0 + col * size + 1;
-                    int sy = y0 + row * size + 1;
-                    if (corner || center) {
-                        g.fill(sx - 1, sy - 1, sx + 17, sy + 17, 0x5520B0A4);
+                    boolean edge = col == 0 || col == 4;
+                    ItemStack stack;
+                    boolean marked;
+                    if (side) {
+                        // row 0: crowns, rows 1-2: pillars (the altar on row 2), row 3: the platform
+                        stack = row == 3 ? polished : edge ? (row == 0 ? crystal : pillar) : (row == 2 && col == 2 ? altar : ItemStack.EMPTY);
+                        marked = row < 3 && (edge || col == 2) && !stack.isEmpty();
+                    } else {
+                        boolean corner = (row == 0 || row == 4) && edge;
+                        boolean center = row == 2 && col == 2;
+                        stack = corner ? pillar : center ? altar : polished;
+                        marked = corner || center;
+                    }
+                    int sx = x0 + col * SIZE + 1;
+                    int sy = y0 + row * SIZE + 1;
+                    if (stack.isEmpty()) {
+                        continue;
+                    }
+                    if (marked) {
+                        g.fill(sx - 1, sy - 1, sx + 16, sy + 16, 0x5520B0A4);
                     }
                     g.renderItem(stack, sx, sy);
                     screen.hotspots.add(new Hotspot(sx, sy, 16, 16, stack, null, null));

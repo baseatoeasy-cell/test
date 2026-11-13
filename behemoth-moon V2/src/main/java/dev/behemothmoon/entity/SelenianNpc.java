@@ -2,6 +2,10 @@ package dev.behemothmoon.entity;
 
 import dev.behemothmoon.world.EmissaryEvents;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.server.level.ServerLevel;
@@ -23,6 +27,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
 import javax.annotation.Nullable;
+import java.util.UUID;
 
 /**
  * The visitors from Behemoon (the Selenian Emissary and the two Crescent explorers): they stay around the crater of
@@ -42,6 +47,14 @@ public abstract class SelenianNpc extends PathfinderMob {
 
     @Nullable
     private BlockPos camp;
+    /** The player they came down for. */
+    @Nullable
+    private UUID owner;
+    /** Ticks since they started going back to Behemoon; -1 while they stay. */
+    private int departing = -1;
+    /** Standing in the light, then rising, then gone. */
+    private static final int DEPART_STAND = 50;
+    private static final int DEPART_RISE = 100;
 
     protected SelenianNpc(EntityType<? extends SelenianNpc> type, Level level) {
         super(type, level);
@@ -68,6 +81,62 @@ public abstract class SelenianNpc extends PathfinderMob {
         return camp;
     }
 
+    public void setOwner(@Nullable UUID owner) {
+        this.owner = owner;
+    }
+
+    @Nullable
+    public UUID owner() {
+        return owner;
+    }
+
+    public boolean isDeparting() {
+        return departing >= 0;
+    }
+
+    /**
+     * Goes back to Behemoon: a turquoise beam opens on them, they stand a moment in the light, then rise into the sky
+     * and vanish among the stars.
+     */
+    public void depart() {
+        if (departing >= 0 || !(level() instanceof ServerLevel server)) {
+            return;
+        }
+        departing = 0;
+        getNavigation().stop();
+        setNoAi(true);
+        setNoGravity(true);
+        noPhysics = true;
+        setDeltaMovement(Vec3.ZERO);
+        greet();
+        SelenianBeam beam = dev.behemothmoon.registry.ModEntities.SELENIAN_BEAM.get().create(server);
+        if (beam != null) {
+            beam.moveTo(getX(), getY() - 0.5, getZ(), 0.0F, 0.0F);
+            server.addFreshEntity(beam);
+        }
+        server.playSound(null, getX(), getY(), getZ(), SoundEvents.BEACON_ACTIVATE, SoundSource.NEUTRAL, 2.0F, 0.7F);
+        server.playSound(null, getX(), getY(), getZ(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.NEUTRAL, 2.0F, 0.6F);
+    }
+
+    private void departTick(ServerLevel server) {
+        departing++;
+        setDeltaMovement(Vec3.ZERO);
+        if (departing % 4 == 0) {
+            server.sendParticles(ParticleTypes.END_ROD, getX(), getY() + 1.0, getZ(), 4, 0.3, 0.8, 0.3, 0.03);
+        }
+        if (departing == DEPART_STAND) {
+            server.playSound(null, getX(), getY(), getZ(), SoundEvents.BEACON_POWER_SELECT, SoundSource.NEUTRAL, 2.0F, 1.2F);
+        }
+        if (departing > DEPART_STAND) {
+            double speed = Math.min(1.1, (departing - DEPART_STAND) * 0.02);
+            setPos(getX(), getY() + speed, getZ());
+        }
+        if (departing >= DEPART_STAND + DEPART_RISE) {
+            server.sendParticles(ParticleTypes.END_ROD, getX(), getY() + 1.0, getZ(), 40, 0.6, 0.6, 0.6, 0.15);
+            discard();
+        }
+    }
+
     /** Greets (bow / raised hand) whoever is around. */
     public void greet() {
         level().broadcastEntityEvent(this, EVENT_GREET);
@@ -81,6 +150,13 @@ public abstract class SelenianNpc extends PathfinderMob {
             ambientParticles();
             return;
         }
+        if (departing >= 0 && level() instanceof ServerLevel server) {
+            departTick(server);
+            return;
+        }
+        if (tickCount % 20 == 0 && level() instanceof ServerLevel server && EmissaryEvents.visitOver(server, this)) {
+            return; // they went back to Behemoon while nobody was around
+        }
         if (camp != null && tickCount % 100 == 0 && distanceToSqr(camp.getX() + 0.5, camp.getY(), camp.getZ() + 0.5) > 24 * 24) {
             teleportTo(camp.getX() + 0.5, camp.getY(), camp.getZ() + 0.5); // pushed or lost: back to the camp
         }
@@ -93,6 +169,9 @@ public abstract class SelenianNpc extends PathfinderMob {
 
     @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
+        if (departing >= 0) {
+            return InteractionResult.PASS;
+        }
         if (player instanceof ServerPlayer serverPlayer && level() instanceof ServerLevel) {
             getNavigation().stop();
             lookAt(player, 180.0F, 180.0F);
@@ -162,6 +241,9 @@ public abstract class SelenianNpc extends PathfinderMob {
         if (camp != null) {
             tag.put("Camp", NbtUtils.writeBlockPos(camp));
         }
+        if (owner != null) {
+            tag.putUUID("Owner", owner);
+        }
     }
 
     @Override
@@ -170,5 +252,6 @@ public abstract class SelenianNpc extends PathfinderMob {
         if (tag.contains("Camp")) {
             setCamp(NbtUtils.readBlockPos(tag.getCompound("Camp")));
         }
+        owner = tag.hasUUID("Owner") ? tag.getUUID("Owner") : null;
     }
 }

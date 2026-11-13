@@ -56,6 +56,8 @@ import java.util.UUID;
  *     boulder of selenite, and the Selenian Emissary walks out of it with two Crescent explorers. They stay there.</li>
  *     <li>The Emissary tells the story of Behemoon and gives the Chronicles of Behemoon and the Selenian Heart, with
  *     which the player builds the altar that will lead to the moon.</li>
+ *     <li>They cannot stay long: at the dusk of the day they came (v2.5.1), a turquoise beam opens on them and they go
+ *     back up to Behemoon. If the player never came to talk, the Emissary leaves his gifts for them.</li>
  * </ul>
  */
 public final class EmissaryEvents {
@@ -146,12 +148,17 @@ public final class EmissaryEvents {
             return;
         }
         EmissaryData data = EmissaryData.get(overworld);
+        departures(overworld, data);
         int needed = BMConfig.getI(BMConfig.EMISSARY_MOONS);
         long now = overworld.getGameTime();
         long time = Math.floorMod(overworld.getDayTime(), 24000L);
         boolean day = time >= 600L && time < 11500L;
         for (ServerPlayer player : overworld.players()) {
             UUID id = player.getUUID();
+            if (data.owed.remove(id)) {
+                data.setDirty();
+                leaveGifts(player);
+            }
             if (data.arrived.contains(id) || data.foughtBy(id) < needed || player.isSpectator() || !player.isAlive()) {
                 continue;
             }
@@ -205,13 +212,15 @@ public final class EmissaryEvents {
         level.playSound(null, c.x, c.y, c.z, ModSounds.PRESENCE_DAWN_GAZE.get(), SoundSource.AMBIENT, 4.0F, 1.0F);
 
         ServerPlayer player = owner != null ? level.getServer().getPlayerList().getPlayer(owner) : null;
-        spawnVisitors(level, floor, player, random);
+        spawnVisitors(level, floor, owner, player, random);
 
         if (owner != null) {
             EmissaryData data = EmissaryData.get(level.getServer().overworld());
             data.arrived.add(owner);
             data.launched.remove(owner);
             data.camps.put(owner, floor);
+            data.departed.remove(owner);
+            data.leaves.put(owner, leaveTime(level.getServer().overworld().getDayTime()));
             data.setDirty();
         }
         for (ServerPlayer near : level.players()) {
@@ -229,7 +238,7 @@ public final class EmissaryEvents {
         }
     }
 
-    private static void spawnVisitors(ServerLevel level, BlockPos camp, @Nullable ServerPlayer player, RandomSource random) {
+    private static void spawnVisitors(ServerLevel level, BlockPos camp, @Nullable UUID owner, @Nullable ServerPlayer player, RandomSource random) {
         // they walk out on the side of the crater facing the player
         double angle = player != null ? Math.atan2(player.getZ() - camp.getZ(), player.getX() - camp.getX()) : random.nextDouble() * Math.PI * 2;
         double[][] offsets = {{3.2, 0.0}, {2.6, -0.75}, {2.6, 0.75}};
@@ -249,6 +258,7 @@ public final class EmissaryEvents {
             npc.setYHeadRot(yaw);
             npc.setYBodyRot(yaw);
             npc.setCamp(camp);
+            npc.setOwner(owner);
             if (npc instanceof CrescentExplorer explorer) {
                 explorer.setVariant(i - 1);
                 npc.setCustomName(Component.translatable("entity.behemothmoon.crescent_explorer").withStyle(s -> s.withColor(0xC9A0FF)));
@@ -486,6 +496,113 @@ public final class EmissaryEvents {
         return new BlockPos(center.getX(), Math.min(floorY, groundY), center.getZ());
     }
 
+    // ------------------------------------------------------------------ the departure
+
+    /** Players warned that their visitors leave soon (not saved: at worst, warned twice). */
+    private static final java.util.Set<UUID> WARNED = new java.util.HashSet<>();
+
+    /** The day time the visitors leave at: the dusk of the day they came, and never less than five minutes after. */
+    public static long leaveTime(long dayTime) {
+        long timeOfDay = Math.floorMod(dayTime, 24000L);
+        long dusk = dayTime - timeOfDay + 12500L;
+        if (timeOfDay >= 12500L) {
+            dusk += 24000L; // they came at night (by command): they stay until the next dusk
+        }
+        return Math.max(dusk, dayTime + 6000L);
+    }
+
+    /** Every second: the visitors whose day is over go back to Behemoon (warned a minute before). */
+    private static void departures(ServerLevel overworld, EmissaryData data) {
+        long dayTime = overworld.getDayTime();
+        for (UUID owner : java.util.List.copyOf(data.arrived)) {
+            if (data.departed.contains(owner)) {
+                continue;
+            }
+            Long leave = data.leaves.get(owner);
+            if (leave == null) { // came before v2.5.1
+                data.leaves.put(owner, leaveTime(dayTime));
+                data.setDirty();
+                continue;
+            }
+            if (dayTime >= leave) {
+                depart(overworld, data, owner);
+            } else if (dayTime >= leave - 1200L && WARNED.add(owner)) {
+                ServerPlayer player = overworld.getServer().getPlayerList().getPlayer(owner);
+                if (player != null) {
+                    player.sendSystemMessage(Component.translatable("behemothmoon.emissary.leaving_soon").withStyle(s -> s.withColor(TURQUOISE).withItalic(true)));
+                }
+            }
+        }
+    }
+
+    /** The beam opens on the visitors and they rise back to Behemoon; the gifts reach the player if they never came. */
+    public static void depart(ServerLevel overworld, EmissaryData data, UUID owner) {
+        data.departed.add(owner);
+        data.leaves.remove(owner);
+        WARNED.remove(owner);
+        data.setDirty();
+        BlockPos camp = data.camps.get(owner);
+        if (camp != null && overworld.isLoaded(camp)) {
+            boolean any = false;
+            for (SelenianNpc npc : overworld.getEntitiesOfClass(SelenianNpc.class, new AABB(camp).inflate(40.0), n -> belongsTo(n, owner, camp))) {
+                npc.setOwner(owner);
+                npc.depart();
+                any = true;
+            }
+            if (any) {
+                Vec3 c = Vec3.atCenterOf(camp);
+                for (ServerPlayer near : overworld.players()) {
+                    if (near.distanceToSqr(c) < 160 * 160) {
+                        near.sendSystemMessage(Component.translatable("behemothmoon.emissary.departing").withStyle(s -> s.withColor(TURQUOISE).withItalic(true)));
+                    }
+                }
+            }
+        }
+        if (!data.gifted.contains(owner)) {
+            data.gifted.add(owner);
+            ServerPlayer player = overworld.getServer().getPlayerList().getPlayer(owner);
+            if (player != null) {
+                leaveGifts(player);
+            } else {
+                data.owed.add(owner);
+            }
+        }
+    }
+
+    private static boolean belongsTo(SelenianNpc npc, UUID owner, BlockPos camp) {
+        return owner.equals(npc.owner()) || (npc.owner() == null && camp.equals(npc.camp()));
+    }
+
+    /**
+     * Called by the visitors every second: if their visit is over (they left while their camp was not loaded), they
+     * are simply gone. Returns true if this one was removed.
+     */
+    public static boolean visitOver(ServerLevel level, SelenianNpc npc) {
+        if (npc.camp() == null || npc.isDeparting()) {
+            return false;
+        }
+        EmissaryData data = EmissaryData.get(level.getServer().overworld());
+        UUID owner = npc.owner();
+        if (owner == null) { // came before v2.5.1: find whose camp this is
+            for (var entry : data.camps.entrySet()) {
+                if (entry.getValue().equals(npc.camp())) {
+                    owner = entry.getKey();
+                    npc.setOwner(owner);
+                    break;
+                }
+            }
+            if (owner == null) {
+                return false;
+            }
+        }
+        BlockPos current = data.camps.get(owner);
+        if (data.departed.contains(owner) || (current != null && !current.equals(npc.camp()))) {
+            npc.discard(); // gone home, or left over from an earlier visit
+            return true;
+        }
+        return false;
+    }
+
     // ------------------------------------------------------------------ talking
 
     /** Right-click on the Emissary or an explorer: their dialogue screen. */
@@ -503,14 +620,10 @@ public final class EmissaryEvents {
         if (!(entity instanceof SelenianEmissary emissary) || player.distanceToSqr(entity) > 10 * 10 || action != 0) {
             return;
         }
-        boolean gave = false;
-        if (!has(player, ModItems.CHRONICLES_OF_BEHEMOON.get())) {
-            give(player, new ItemStack(ModItems.CHRONICLES_OF_BEHEMOON.get()));
-            gave = true;
-        }
-        if (!has(player, ModItems.SELENIAN_HEART.get()) && !EmissaryData.get(player.server.overworld()).awakened.contains(player.getUUID())) {
-            give(player, new ItemStack(ModItems.SELENIAN_HEART.get()));
-            gave = true;
+        boolean gave = giveGifts(player);
+        EmissaryData data = EmissaryData.get(player.server.overworld());
+        if (data.gifted.add(player.getUUID())) {
+            data.setDirty();
         }
         if (gave) {
             emissary.greet();
@@ -520,6 +633,29 @@ public final class EmissaryEvents {
             ModTriggers.award(player, "chronicles");
         }
         talk(player, emissary);
+    }
+
+    /** The Chronicles of Behemoon and the Selenian Heart, if the player does not have them (no Heart once an altar is awake). */
+    private static boolean giveGifts(ServerPlayer player) {
+        boolean gave = false;
+        if (!has(player, ModItems.CHRONICLES_OF_BEHEMOON.get())) {
+            give(player, new ItemStack(ModItems.CHRONICLES_OF_BEHEMOON.get()));
+            gave = true;
+        }
+        if (!has(player, ModItems.SELENIAN_HEART.get()) && !EmissaryData.get(player.server.overworld()).awakened.contains(player.getUUID())) {
+            give(player, new ItemStack(ModItems.SELENIAN_HEART.get()));
+            gave = true;
+        }
+        return gave;
+    }
+
+    /** The Emissary went away before the player came to him: his gifts reach them anyway, carried by the light. */
+    private static void leaveGifts(ServerPlayer player) {
+        if (giveGifts(player)) {
+            player.sendSystemMessage(Component.translatable("behemothmoon.emissary.gifts_left").withStyle(s -> s.withColor(TURQUOISE).withItalic(true)));
+            player.serverLevel().sendParticles(ParticleTypes.END_ROD, player.getX(), player.getY() + 1.2, player.getZ(), 25, 0.4, 0.6, 0.4, 0.05);
+            player.playNotifySound(SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1.2F, 1.2F);
+        }
     }
 
     private static boolean has(ServerPlayer player, Item item) {
@@ -546,6 +682,9 @@ public final class EmissaryEvents {
             return null;
         }
         EmissaryData data = EmissaryData.get(overworld);
+        if (data.departed.contains(player.getUUID())) {
+            return Component.translatable("behemothmoon.almanac.emissary_gone").withStyle(s -> s.withColor(0x1E7F78));
+        }
         if (data.arrived.contains(player.getUUID())) {
             return Component.translatable("behemothmoon.almanac.emissary_waits").withStyle(s -> s.withColor(0x1E7F78));
         }

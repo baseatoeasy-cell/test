@@ -1,4 +1,4 @@
-# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v2.5.0
+# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v2.5.1
 
 Ajoute **une 4ᵉ lune** à Enhanced Celestials, sans toucher aux siennes (Blood, Blue, Harvest et leurs versions « Super » restent intactes), un **Happy Day** le lendemain, et deux objets pour suivre les lunes.
 
@@ -253,10 +253,24 @@ Tout s'applique **en direct**, sauf les réglages marqués `[WORLD RESTART]` (ch
 
 - **Lunes combattues** : chaque Lune Béhémoth où un joueur tue au moins **10 monstres** compte comme combattue, **à partir du palier Maître** du mod Paliers (sans Paliers : dès le début). L'almanach affiche un indice : *Lunes Béhémoth combattues : X/25. Là-haut, quelqu'un compte.*
 - **La 25ᵉ** : pendant la journée, une **grosse météorite turquoise** tombe à 24–44 blocs du joueur, sur un terrain naturel (jamais sur des constructions, des cultures, de l'eau, ni près du lit ou d'un village). Elle creuse un **cratère** avec une roche de **météorite sélénienne** et de la **sélénite** (de quoi bâtir l'autel), et un feu de camp d'âme sur le bord.
-- **Les visiteurs** : l'**Émissaire sélénien** (guerrier-mage de jade et d'or, bâton de cristal) et deux **Explorateurs du Croissant** (capes violette et indigo, lanterne astrale) en sortent et **restent au cratère**. Invulnérables, ils ne disparaissent jamais. Clic droit : dialogue.
+- **Les visiteurs** : l'**Émissaire sélénien** (guerrier-mage de jade et d'or, bâton de cristal) et deux **Explorateurs du Croissant** (capes violette et indigo, lanterne astrale) en sortent et **restent au cratère jusqu'au crépuscule**. Invulnérables. Clic droit : dialogue.
 - **Les cadeaux** : l'Émissaire donne les **Chroniques de Béhémoon** (le livre d'histoire : Béhémoon, les Séléniens, le Peuple du Croissant, la Légion Écarlate, la guerre, ceux qui regardent, le chemin) et le **Cœur sélénien**. Si tu les perds, il les redonne.
-- **L'autel** : dalle 5×5 de sélénite polie, un pilier de sélénite haut de 2 blocs sur chaque coin couronné de sélénite brute, et l'**Autel sélénien** (fabriqué avec le Cœur) au centre. La nuit, à ciel ouvert, clic droit : un **rayon turquoise** monte vers Béhémoon. *Le voyage s'ouvrira avec la dimension.*
+- **L'autel** : dalle 5×5 de sélénite polie, un pilier de sélénite haut de 2 blocs sur chaque coin couronné de sélénite brute, et l'**Autel sélénien** (fabriqué avec le Cœur) au centre. Les piliers et l'autel peuvent être **posés sur la dalle ou encastrés dedans**. La nuit, à ciel ouvert, clic droit : un **rayon turquoise** monte vers Béhémoon. *Le voyage s'ouvrira avec la dimension.*
 - **Hauts faits** (cachés) : *Une étoile est tombée*, *Les Chroniques*, *Le Chemin de lumière*.
-- **Commandes de test** : `/behemothmoon emissary` (compteur), `emissary fought <n>`, `emissary call` (la météorite tombe tout de suite), `emissary reset`.
+- **Commandes de test** : `/behemothmoon emissary` (compteur), `emissary fought <n>`, `emissary call` (la météorite tombe tout de suite), `emissary depart` (les visiteurs repartent tout de suite), `emissary reset`.
 - **Config** (`[emissary]`) : `enabled`, `moons_fought` (25), `kills_per_moon` (10), `count_from_paliers_master` (true).
 
+### v2.5.1
+- **Le bâton** : l'Émissaire tient son bâton bien droit devant lui, le poing refermé dessus (il ne traverse plus son bras).
+- **Le départ** : l'Émissaire prévient qu'il ne peut pas rester longtemps et invite le joueur à les rejoindre au plus vite (nouvelle page de dialogue). Une minute avant le **crépuscule** du jour de leur arrivée (au moins 5 minutes après), un message prévient ; puis un **faisceau turquoise** (le même que celui de l'autel) s'ouvre sur chacun des trois visiteurs, qui s'élèvent vers les étoiles et disparaissent. S'ils sont partis pendant ton absence, ils ont simplement disparu.
+- **Les cadeaux** : si tu n'es jamais venu lui parler, l'Émissaire te laisse quand même les Chroniques et le Cœur à son départ (ou à ta prochaine connexion).
+- **Chroniques en 3D** : un vrai tome en main, au sol et dans les cadres (cuir de jade pâle, coins et nervures d'or, cristal turquoise dans un soleil d'or) ; l'icône 2D reste dans l'inventaire.
+- **Livre** : le titre « Chroniques de Béhémoon » s'affiche sur deux lignes, les liens longs du sommaire passent à la ligne, chaque schéma reste sur la même page que sa légende, et un nouveau **schéma de côté** montre la hauteur des piliers.
+- **Autel** : il accepte les piliers et l'autel **posés sur la dalle ou encastrés dedans** (piliers de 2 ou 3 blocs) ; la fenêtre de nuit est élargie (12 500 → 23 500) et un message distinct dit quand le ciel est bouché.
+- **Almanach** : *L'Émissaire t'attend à son cratère, jusqu'au crépuscule*, puis *L'Émissaire est reparti vers Béhémoon*.
+
+## 🗺 Feuille de route (idées notées pour plus tard)
+- **La dimension Béhémoon** (endgame) : trois biomes aux transitions propres — Séléniens (plaines, forêts, rivières turquoise, deux soleils, Jardin de Jade et Temple du Grand Gardien, villages avec métiers, écuries, ateliers de magie, fermes, forges, mine), Peuple du Croissant (Mers de Régolithe violettes et transparentes, ciel gris/orange, arbres violets, camps sur îles, bateaux, marchés ; marchand, explorateur, assassin, mage ; l'ancien chef devenu monstre des grottes), Légion Écarlate (terre morne, ciel rouge, lacs de lave, dragons, arbres rouge sang, camps de guerre, navires sur une mer rouge, prisons de Séléniens, donjon de Korvath et Ysmera, château du Chef des Légions). Eau turquoise / violette / rouge. Cela veut dire : **nouveaux blocs, bois, arbres et pousses, minerais, mobs passifs et hostiles, nouvelles mécaniques**.
+- **Khar'Zuul, le Cœur Noir** : île flottante, accessible après le Chef des Légions et ses deux bras (livre + carte).
+- **Exilés du Croissant** : dans **toutes les dimensions**, on croise un **explorateur et un sorcier** du Peuple du Croissant tirant une **brouette** pleine d'affaires de campement. Clic droit : menu de dialogue — ils ne veulent pas d'ennuis et cherchent un endroit où vivre en paix, loin de la guerre.
+- Lueur de l'armure sous Epic Fight (connu, non bloquant).

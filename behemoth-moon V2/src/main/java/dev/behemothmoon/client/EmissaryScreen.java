@@ -26,7 +26,7 @@ public class EmissaryScreen extends Screen {
 
     private static final int W = 300;
     private static final int H = 168;
-    private static final int EMISSARY_PAGES = 6;
+    private static final int EMISSARY_PAGES = 7;
     private static final int EXPLORER_PAGES = 3;
 
     private final int entityId;

@@ -158,15 +158,17 @@ def face(face_name, col, glow, w, h):
 
 
 def build():
-    staff = Part("staff", (-1, 11.5, 0), (10, 0, 0), cubes=[
-        Cube((-1, -22, -1), (2, 35, 2), "se_gold"),
+    # the arm comes forward and the fist closes around the staff, which stands upright in front of the body (its
+    # rotation cancels the arm's, so it stays vertical and only crosses the arm inside the hand)
+    staff = Part("staff", (-1, 11.5, -0.5), (40, 0, 0), cubes=[
+        Cube((-1, -22, -1), (2, 41, 2), "se_gold"),
         Cube((-2, -28, -2), (4, 6, 4), "se_crystal"),
         Cube((-3, -23, -1), (6, 1, 2), "se_gold"),
     ], children=[
         spike("staff_prong_right", (-2.5, -23, 0), (0, 0, -28), 1, 5, "se_gold"),
         spike("staff_prong_left", (2.5, -23, 0), (0, 0, 28), 1, 5, "se_gold"),
     ])
-    right_arm = Part("right_arm", (-6, -15, 0), (-10, 0, 0), cubes=[
+    right_arm = Part("right_arm", (-6, -15, 0), (-40, 0, 0), cubes=[
         Cube((-3, -1, -2), (4, 13, 4), "se_tunic_plain"),
         Cube((-3.5, 6, -2.5), (5, 4, 5), "se_gold"),
         Cube((-2.5, 10, -1.5), (3, 3, 3), "se_jade"),

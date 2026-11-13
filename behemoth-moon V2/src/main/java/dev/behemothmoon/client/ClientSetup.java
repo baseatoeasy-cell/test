@@ -40,6 +40,7 @@ public final class ClientSetup {
         event.registerEntityRenderer(ModEntities.SELENIAN_EMISSARY.get(), SelenianEmissaryRenderer::new);
         event.registerEntityRenderer(ModEntities.CRESCENT_EXPLORER.get(), CrescentExplorerRenderer::new);
         event.registerEntityRenderer(ModEntities.SELENIAN_STARFALL.get(), SelenianStarfallRenderer::new);
+        event.registerEntityRenderer(ModEntities.SELENIAN_BEAM.get(), SelenianBeamRenderer::new);
         event.registerBlockEntityRenderer(ModBlocks.SELENIAN_ALTAR_ENTITY.get(), SelenianAltarRenderer::new);
     }
 

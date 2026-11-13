@@ -37,7 +37,7 @@ import java.util.TreeSet;
  * /behemothmoon wave <n>   jump to wave n of the current Behemoth Moon (testing)
  * /behemothmoon kills <n>  set your Behemoth Moon kill count (tests the Happy Day tiers)
  * /behemothmoon presence dawn|dusk|none   force the Presence of the current day / night (tests)
- * /behemothmoon emissary fought <n> | call | reset   the Selenian Emissary (tests)
+ * /behemothmoon emissary fought <n> | call | depart | reset   the Selenian Emissary (tests)
  */
 public final class BMCommand {
 
@@ -65,6 +65,7 @@ public final class BMCommand {
                                 .then(Commands.argument("moons", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, 1000))
                                         .executes(ctx -> emissaryFought(ctx.getSource(), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "moons")))))
                         .then(Commands.literal("call").executes(ctx -> emissaryCall(ctx.getSource())))
+                        .then(Commands.literal("depart").executes(ctx -> emissaryDepart(ctx.getSource())))
                         .then(Commands.literal("reset").executes(ctx -> emissaryReset(ctx.getSource()))))
                 .then(Commands.literal("kills")
                         .then(Commands.argument("kills", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, 10000))
@@ -94,6 +95,7 @@ public final class BMCommand {
                 .append(line("/behemothmoon emissary", "your Behemoth Moons fought, and the Emissary"))
                 .append(line("/behemothmoon emissary fought <n>", "set your Behemoth Moons fought (test)"))
                 .append(line("/behemothmoon emissary call", "the Emissary's meteorite falls near you now (test)"))
+                .append(line("/behemothmoon emissary depart", "your visitors go back to Behemoon now (test)"))
                 .append(line("/behemothmoon emissary reset", "forget the Emissary for you (test)"))
                 .append(line("/ec setLunarEvent " + BehemothMoon.LUNAR_EVENT_ID, "force the Behemoth Moon tonight"))
                 .append(line("/ec lunarForecast", "see the upcoming moons"));
@@ -163,6 +165,8 @@ public final class BMCommand {
                 + (counting ? "" : " (not counting yet: Paliers tier below Master)")
                 + (data.arrived.contains(id) ? " | the Emissary has come" + (data.camps.containsKey(id) ? " (camp at " + data.camps.get(id).toShortString() + ")" : "") : "")
                 + (data.launched.containsKey(id) ? " | his meteorite is on its way" : "")
+                + (data.leaves.containsKey(id) ? " | they leave in " + Math.max(0L, (data.leaves.get(id) - overworld.getDayTime()) / 20L) + " s" : "")
+                + (data.departed.contains(id) ? " | they went back to Behemoon" : "")
                 + (data.awakened.contains(id) ? " | altar awakened" : "");
         source.sendSuccess(() -> Component.literal(text).withStyle(ChatFormatting.AQUA), false);
         return 1;
@@ -193,6 +197,19 @@ public final class BMCommand {
         return 1;
     }
 
+    private static int emissaryDepart(CommandSourceStack source) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        net.minecraft.server.level.ServerPlayer player = source.getPlayerOrException();
+        ServerLevel overworld = source.getServer().overworld();
+        dev.behemothmoon.world.EmissaryData data = dev.behemothmoon.world.EmissaryData.get(overworld);
+        if (!data.arrived.contains(player.getUUID()) || data.departed.contains(player.getUUID())) {
+            source.sendFailure(Component.literal("Your visitors are not here."));
+            return 0;
+        }
+        dev.behemothmoon.world.EmissaryEvents.depart(overworld, data, player.getUUID());
+        source.sendSuccess(() -> Component.literal("Your visitors go back to Behemoon.").withStyle(ChatFormatting.AQUA), true);
+        return 1;
+    }
+
     private static int emissaryReset(CommandSourceStack source) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         net.minecraft.server.level.ServerPlayer player = source.getPlayerOrException();
         dev.behemothmoon.world.EmissaryData data = dev.behemothmoon.world.EmissaryData.get(source.getServer().overworld());
@@ -202,6 +219,10 @@ public final class BMCommand {
         data.launched.remove(id);
         data.camps.remove(id);
         data.awakened.remove(id);
+        data.leaves.remove(id);
+        data.departed.remove(id);
+        data.gifted.remove(id);
+        data.owed.remove(id);
         data.setDirty();
         source.sendSuccess(() -> Component.literal("The Emissary forgot you (the visitors already here stay).").withStyle(ChatFormatting.AQUA), true);
         return 1;
