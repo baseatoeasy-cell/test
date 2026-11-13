@@ -592,6 +592,11 @@ def musket_model():
     m.box((7.7, 6.4, 9.0), (8.3, 6.8, 12.6), "brass")                 # trigger guard
     m.box((7.7, 6.4, 9.0), (8.3, 7.9, 9.4), "brass")
     m.box((7.8, 6.8, 10.8), (8.2, 7.9, 11.2), "dark")
+    for el in m.elements:               # keep every element inside the -16..32 range models allow
+        el["from"][2] += 2.0
+        el["to"][2] += 2.0
+        if "rotation" in el:
+            el["rotation"]["origin"] = [el["rotation"]["origin"][0], el["rotation"]["origin"][1], el["rotation"]["origin"][2] + 2.0]
     return m
 
 
@@ -724,7 +729,7 @@ def main():
     fmodel = fm.model(hand_display((8, 5.2, 13.2), 1.0, first=(0.5, 3.5, 1.5)))
     separate("flintlock_pistol", "flintlock_pistol", fmodel)
     mm = musket_model()
-    mmodel = mm.model(hand_display((8, 7.6, 11.0), 1.0, first=(0.5, 3.0, -1.0)))
+    mmodel = mm.model(hand_display((8, 7.6, 13.0), 1.0, first=(0.5, 3.0, -3.0)))
     separate("musket", "musket", mmodel)
     rum_tex = material_texture(RUM_MATS, 9)
     save(rum_tex, "item", "rum_3d.png")

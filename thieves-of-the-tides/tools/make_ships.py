@@ -281,11 +281,12 @@ class Ship:
                 rows = []
             else:
                 span = top - 1 - base
-                n = 3 if span >= 11 else 2
+                n = 3 if span >= 15 else 2
                 rh = span // n
                 rows = [(base + k * rh, base + (k + 1) * rh - 2) for k in range(n)]
+                rows[-1] = (rows[-1][0], top - 2)
             for k, (y0, y1) in enumerate(rows):
-                hw = int(round((self.hb + 3) * (1 - 0.2 * k)))
+                hw = int(round((self.hb + 2) * (1 - 0.22 * k)))
                 for x in range(-hw - 1, hw + 2):
                     self.put(x, y1 + 1, z, state("stripped_spruce_log", axis="x"))
                 for y in range(y0, y1 + 1):
@@ -557,6 +558,20 @@ class Ship:
             self.put(side * (r + 1), deck, zb - 1, state("chain", axis="y"))
             self.put(side * (r + 1), deck - 1, zb - 1, "iron_bars")
         self.pane_fix()
+        self.fence_fix()
+
+    def fence_fix(self):
+        for (x, y, z), st in list(self.b.items()):
+            name = st.split("[")[0]
+            if not name.endswith("_fence"):
+                continue
+            c = {}
+            for d, (dx, dz) in (("east", (1, 0)), ("west", (-1, 0)), ("south", (0, 1)), ("north", (0, -1))):
+                n = self.get(x + dx, y, z + dz)
+                nn = n.split("[")[0] if n else ""
+                solid = bool(n) and not any(w in nn for w in PASSABLE_WORDS) and "door" not in nn and "glass" not in nn
+                c[d] = "true" if (nn.endswith("_fence") or solid) else "false"
+            self.b[(x, y, z)] = state(name, **c)
 
     def stations(self):
         deck = self.deck
@@ -581,8 +596,42 @@ class Ship:
                         self.marks["deck"].append([x, y, z])
         self.marks["fire"] = self.marks["fire"][::3]
 
+    def reachable(self):
+        """Cells a crew member can walk to from the first deck spot (stairs and doors included)."""
+        import collections
+        b = self.b
+        nocol = ("carpet", "ladder", "lantern", "door", "pressure_plate", "chain")
+        nostand = ("fence", "pane", "bars", "lantern", "ladder", "carpet", "door", "chain", "cannon", "wheel", "flower_pot", "brewing", "cake", "lectern", "composter")
+
+        def free(c):
+            st = b.get(c)
+            return st is None or any(w in st for w in nocol)
+
+        def stand(c):
+            x, y, z = c
+            here, below = b.get(c), b.get((x, y - 1, z))
+            if here is not None and "stairs" in here:
+                return free((x, y + 1, z)) and free((x, y + 2, z))
+            return below is not None and not any(w in below for w in nostand) and free(c) and free((x, y + 1, z))
+
+        if not self.marks["deck"]:
+            return set()
+        start = tuple(self.marks["deck"][len(self.marks["deck"]) // 2])
+        seen, queue = {start}, collections.deque([start])
+        while queue:
+            x, y, z = queue.popleft()
+            for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                for dy in (0, 1, -1):
+                    n = (x + dx, y + dy, z + dz)
+                    if n not in seen and stand(n):
+                        seen.add(n)
+                        queue.append(n)
+        return seen
+
     # ---------- export
     def export(self):
+        ok = self.reachable()
+        self.marks["deck"] = [c for c in self.marks["deck"] if tuple(c) in ok]
         zoff = self.L // 2
         cells = self.b
         xs = [c[0] for c in cells]

@@ -291,6 +291,7 @@ public class ShipEntity extends Entity {
         }
         if (phase == Phase.ANCHORING) tickAnchoring();
         else steer();
+        catchForeignShots();
         fireVolley();
         modeTicks++;
         age++;
@@ -813,6 +814,26 @@ public class ShipEntity extends Entity {
                 Vec3 from = toWorld(design().local(c.pos()).add(c.side() * 1.3, 0.6, 0));
                 Vec3 aim = target.position().add(0, target.getBbHeight() * 0.4, 0);
                 Ballistics.fire((ServerLevel) level(), from, aim, 2.5F + random.nextFloat() * 2.0F, this, 14.0F);
+            }
+        }
+    }
+
+    /** Cannonballs of other mods (Small Ships...) fly through a ship under sail, which has no blocks: count the ones that cross the hull. */
+    private void catchForeignShots() {
+        if (tickCount % 2 != 0) return;
+        for (net.minecraft.world.entity.projectile.Projectile shot : level().getEntitiesOfClass(net.minecraft.world.entity.projectile.Projectile.class,
+                getBoundingBoxForCulling(), p -> p.isAlive() && !(p instanceof dev.thievestides.entity.CannonballEntity))) {
+            var id = net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKey(shot.getType());
+            if (id == null || !id.getPath().contains("cannon") || !contains(shot.position())) continue;
+            Entity owner = shot.getOwner();
+            if (owner != null && owner.getVehicle() != null) {
+                Entity crewOf = owner.getVehicle();
+                if (crewOf == this) continue;
+            }
+            Vec3 at = shot.position();
+            if (damage(owner, 25.0F, at)) {
+                ((ServerLevel) level()).sendParticles(ParticleTypes.EXPLOSION, at.x, at.y, at.z, 2, 0.3, 0.3, 0.3, 0);
+                shot.discard();
             }
         }
     }
