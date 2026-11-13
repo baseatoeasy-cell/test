@@ -1,0 +1,27 @@
+{
+  "reinforce": {
+    "subtitle": "subtitles.renforceur.reinforce",
+    "sounds": [
+      {
+        "name": "renforceur:reinforce"
+      }
+    ]
+  },
+  "ambient": {
+    "subtitle": "subtitles.renforceur.ambient",
+    "sounds": [
+      {
+        "name": "renforceur:ambient",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "deny": {
+    "subtitle": "subtitles.renforceur.deny",
+    "sounds": [
+      {
+        "name": "renforceur:deny"
+      }
+    ]
+  }
+}

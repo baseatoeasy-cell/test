@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "item": "minecraft:netherite_sword"
+    },
+    "title": {
+      "translate": "advancements.renforceur.blessed_blade.title"
+    },
+    "description": {
+      "translate": "advancements.renforceur.blessed_blade.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "kill": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "player": {
+          "equipment": {
+            "mainhand": {
+              "nbt": "{BehemoonReinforced:1b}"
+            }
+          }
+        }
+      }
+    }
+  },
+  "parent": "renforceur:first"
+}

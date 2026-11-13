@@ -1,9 +1,7 @@
 package dev.behemoon.renforceur;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.MenuProvider;
@@ -12,10 +10,16 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
+import org.jetbrains.annotations.Nullable;
 
-public class ReinforcerBlock extends Block {
+public class ReinforcerBlock extends Block implements EntityBlock {
+    public static final int EVENT_FLASH = 1;
     private static final Component TITLE = Component.translatable("container.renforceur.reinforcer");
 
     public ReinforcerBlock(Properties properties) {
@@ -36,11 +40,26 @@ public class ReinforcerBlock extends Block {
         return new SimpleMenuProvider((id, inv, player) -> new ReinforcerMenu(id, inv, ContainerLevelAccess.create(level, pos)), TITLE);
     }
 
+    @Nullable
     @Override
-    public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-        if (random.nextInt(3) != 0) return;
-        double x = pos.getX() + 0.5 + (random.nextDouble() - 0.5) * 0.8;
-        double z = pos.getZ() + 0.5 + (random.nextDouble() - 0.5) * 0.8;
-        level.addParticle(ParticleTypes.REVERSE_PORTAL, x, pos.getY() + 1.05, z, 0.0, 0.04, 0.0);
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new ReinforcerBlockEntity(pos, state);
+    }
+
+    @Nullable
+    @Override
+    @SuppressWarnings("unchecked")
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+        if (!level.isClientSide || type != Renforceur.REINFORCER_BE.get()) return null;
+        return (BlockEntityTicker<T>) (BlockEntityTicker<ReinforcerBlockEntity>) ReinforcerBlockEntity::clientTick;
+    }
+
+    /** Sent by the menu after a reinforcement: makes the crystal flare up on every client. */
+    @Override
+    @SuppressWarnings("deprecation")
+    public boolean triggerEvent(BlockState state, Level level, BlockPos pos, int id, int param) {
+        if (id != EVENT_FLASH) return false;
+        if (level.getBlockEntity(pos) instanceof ReinforcerBlockEntity be) be.flash(level.getGameTime());
+        return true;
     }
 }

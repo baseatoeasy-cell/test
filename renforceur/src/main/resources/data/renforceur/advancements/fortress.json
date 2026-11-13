@@ -1,0 +1,44 @@
+{
+  "display": {
+    "icon": {
+      "item": "minecraft:netherite_chestplate"
+    },
+    "title": {
+      "translate": "advancements.renforceur.fortress.title"
+    },
+    "description": {
+      "translate": "advancements.renforceur.fortress.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "armor": {
+      "trigger": "minecraft:tick",
+      "conditions": {
+        "player": {
+          "equipment": {
+            "head": {
+              "nbt": "{BehemoonReinforced:1b}"
+            },
+            "chest": {
+              "nbt": "{BehemoonReinforced:1b}"
+            },
+            "legs": {
+              "nbt": "{BehemoonReinforced:1b}"
+            },
+            "feet": {
+              "nbt": "{BehemoonReinforced:1b}"
+            }
+          }
+        }
+      }
+    }
+  },
+  "parent": "renforceur:first",
+  "rewards": {
+    "experience": 200
+  }
+}
