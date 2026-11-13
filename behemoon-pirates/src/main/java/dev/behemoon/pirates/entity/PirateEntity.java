@@ -14,7 +14,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.tags.FluidTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.SimpleContainer;
@@ -232,11 +231,6 @@ public class PirateEntity extends Monster {
             if (!stack.isEmpty()) spawnAtLocation(stack.copy());
         }
         loot.clearContent();
-    }
-
-    @Override
-    public boolean isPushedByFluid() {
-        return !isInWater() || !isEyeInFluid(FluidTags.WATER);
     }
 
     // ------------------------------------------------------------------ sounds

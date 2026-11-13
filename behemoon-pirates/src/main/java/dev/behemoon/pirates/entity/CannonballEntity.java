@@ -48,7 +48,7 @@ public class CannonballEntity extends ThrowableItemProjectile {
     protected void onHit(HitResult result) {
         super.onHit(result);
         if (!level().isClientSide) {
-            level().explode(this, getX(), getY(), getZ(), 2.0F, Level.ExplosionInteraction.NONE);
+            level().explode(this, getX(), getY(), getZ(), 1.6F, Level.ExplosionInteraction.NONE);
             discard();
         }
     }
