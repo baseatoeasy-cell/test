@@ -359,6 +359,8 @@
   "behemothmoon.almanac.presence_now.dawn": "☀ A Presence watches the world today.",
   "behemothmoon.almanac.presence_now.dusk": "☾ A Presence watches from beyond the sky tonight.",
   "behemothmoon.emissary.incoming": "☾ A turquoise star breaks away from Behemoon... and falls toward you.",
+  "behemothmoon.emissary.incoming_cave": "☾ The ground trembles above you: a turquoise star is falling to the surface, to the %s. Go up into the open to meet the Emissary.",
+  "behemothmoon.emissary.incoming_sea": "☾ A turquoise star is falling into the sea, to the %s... its rock will raise an island for the Emissary.",
   "behemothmoon.emissary.landed": "☾ The turquoise star has struck the ground. Three figures walk out of the light...",
   "behemothmoon.emissary.gifts_left": "☾ A glimmer of turquoise light: before leaving, the Emissary left you the Chronicles of Behemoon and the Selenian Heart.",
   "behemothmoon.emissary.departing": "☾ A beam of turquoise light opens over the crater. The Emissary and the explorers rise back toward Behemoon... \"Join us soon.\"",

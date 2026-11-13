@@ -40,6 +40,11 @@ public class CrescentSorcerer extends ExileMob {
     private static final double GUARD_RANGE = 6.0;
 
     private int castCooldown = 20;
+    /** The cast under way: whom it aims at, ticks before the bolt leaves, ticks he keeps the staff on the target. */
+    @javax.annotation.Nullable
+    private LivingEntity aimed;
+    private int castDelay;
+    private int aimTicks;
     private int casts;
     private int blinkCooldown;
     private int healCooldown = 100;
@@ -109,6 +114,12 @@ public class CrescentSorcerer extends ExileMob {
         return hurt;
     }
 
+    @Override
+    public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        enforceMaxHealth(280.0); // the saved attribute of an older version must not win
+    }
+
     /** The explorer fell. */
     void mourn() {
         mourning = 0;
@@ -124,6 +135,16 @@ public class CrescentSorcerer extends ExileMob {
                 level().addParticle(ParticleTypes.END_ROD, getX() + Math.cos(a) * 0.7, getY() + 1.0, getZ() + Math.sin(a) * 0.7, 0, 0.01, 0);
             }
             return;
+        }
+        if (aimTicks > 0) {
+            aimTicks--;
+            getNavigation().stop();
+            if (aimed != null && aimed.isAlive()) {
+                face(aimed); // keeps the staff on the enemy while it points
+            }
+        }
+        if (castDelay > 0 && --castDelay == 0 && aimed != null && aimed.isAlive()) {
+            fire(aimed);
         }
         if (blinkCooldown > 0) {
             blinkCooldown--;
@@ -173,6 +194,9 @@ public class CrescentSorcerer extends ExileMob {
     /** Closes the explorer's wounds: a thread of light between them. */
     private void mend(ExileMob partner) {
         ServerLevel server = (ServerLevel) level();
+        face(partner); // the staff points at the explorer
+        aimTicks = 14;
+        aimed = null;
         partner.heal(50.0F);
         Vec3 from = position().add(0, 1.6, 0);
         Vec3 to = partner.position().add(0, 1.0, 0);
@@ -188,12 +212,23 @@ public class CrescentSorcerer extends ExileMob {
 
     /** Astral bolts: one, or a volley of three every third cast. */
     private void cast(LivingEntity target) {
-        ServerLevel server = (ServerLevel) level();
+        // the staff is swung back, then levelled at the enemy: the bolt leaves the orb when it points (CAST, 0.45 s)
         level().broadcastEntityEvent(this, EVENT_CAST);
+        aimed = target;
+        castDelay = 9;
+        aimTicks = 17;
+        face(target);
+        getNavigation().stop();
+        level().playSound(null, getX(), getY(), getZ(), SoundEvents.EVOKER_PREPARE_ATTACK, SoundSource.HOSTILE, 1.0F, 1.4F);
+    }
+
+    /** The bolts leave the orb at the end of the levelled staff. */
+    private void fire(LivingEntity target) {
+        ServerLevel server = (ServerLevel) level();
         casts++;
         int volley = casts % 3 == 0 ? 3 : 1;
-        Vec3 eye = getEyePosition();
-        Vec3 aim = target.getEyePosition().subtract(eye).normalize();
+        Vec3 orb = orbPosition();
+        Vec3 aim = target.getEyePosition().subtract(0.0, 0.3, 0.0).subtract(orb).normalize();
         for (int i = 0; i < volley; i++) {
             AstralBolt bolt = ModEntities.ASTRAL_BOLT.get().create(server);
             if (bolt == null) {
@@ -203,12 +238,30 @@ public class CrescentSorcerer extends ExileMob {
             Vec3 dir = aim.yRot(spread * Mth.DEG_TO_RAD);
             bolt.setOwner(this);
             bolt.setTarget(target);
-            bolt.moveTo(eye.x + dir.x * 0.8, eye.y - 0.2, eye.z + dir.z * 0.8, 0.0F, 0.0F);
+            bolt.moveTo(orb.x, orb.y, orb.z, 0.0F, 0.0F);
             bolt.setDeltaMovement(dir.scale(AstralBolt.SPEED));
             server.addFreshEntity(bolt);
         }
+        server.sendParticles(VIOLET, orb.x, orb.y, orb.z, 12, 0.15, 0.15, 0.15, 0.0);
+        server.sendParticles(ParticleTypes.END_ROD, orb.x, orb.y, orb.z, 6, 0.05, 0.05, 0.05, 0.06);
         server.playSound(null, getX(), getY(), getZ(), SoundEvents.EVOKER_CAST_SPELL, SoundSource.HOSTILE, 1.2F, 1.3F);
         server.playSound(null, getX(), getY(), getZ(), SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.HOSTILE, 1.0F, 0.7F);
+    }
+
+    /** Where the orb of the staff is when it points ahead (right hand, chest height, a staff's length in front). */
+    private Vec3 orbPosition() {
+        float yaw = yBodyRot * Mth.DEG_TO_RAD;
+        Vec3 forward = new Vec3(-Mth.sin(yaw), 0.0, Mth.cos(yaw));
+        Vec3 right = new Vec3(-Mth.cos(yaw), 0.0, -Mth.sin(yaw));
+        return position().add(forward.scale(2.2)).add(right.scale(0.35)).add(0.0, 1.35, 0.0);
+    }
+
+    /** Turns his whole body toward this entity (to point the staff at it). */
+    private void face(net.minecraft.world.entity.Entity entity) {
+        float yaw = (float) (Mth.atan2(entity.getZ() - getZ(), entity.getX() - getX()) * Mth.RAD_TO_DEG) - 90.0F;
+        setYRot(yaw);
+        yBodyRot = yaw;
+        yHeadRot = yaw;
     }
 
     @Override
@@ -247,7 +300,9 @@ public class CrescentSorcerer extends ExileMob {
             double d = distanceTo(target);
             boolean sees = hasLineOfSight(target);
             ExileMob partner = partner();
-            if (partner != null && distanceToSqr(partner) > GUARD_RANGE * GUARD_RANGE) {
+            if (aimTicks > 0) {
+                // he stands still while he aims
+            } else if (partner != null && distanceToSqr(partner) > GUARD_RANGE * GUARD_RANGE) {
                 // he protects the explorer: back to his side first
                 if (tickCount % 5 == 0) {
                     getNavigation().moveTo(partner, 1.2);
@@ -269,9 +324,9 @@ public class CrescentSorcerer extends ExileMob {
             }
             if (castCooldown > 0) {
                 castCooldown--;
-            } else if (sees && d < 28.0) {
+            } else if (sees && d < 28.0 && aimTicks == 0) {
                 cast(target);
-                castCooldown = 30;
+                castCooldown = 34;
             }
         }
 

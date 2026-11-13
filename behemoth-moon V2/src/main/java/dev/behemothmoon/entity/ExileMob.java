@@ -282,6 +282,16 @@ public abstract class ExileMob extends PathfinderMob {
 
     // ------------------------------------------------------------------ misc
 
+    /** Max health saved in an older version is replaced by the current one (and health kept within it). */
+    protected void enforceMaxHealth(double max) {
+        net.minecraft.world.entity.ai.attributes.AttributeInstance attribute = getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
+        if (attribute != null && attribute.getBaseValue() != max) {
+            float ratio = getHealth() / getMaxHealth();
+            attribute.setBaseValue(max);
+            setHealth(Math.max(1.0F, ratio * getMaxHealth()));
+        }
+    }
+
     @Override
     public boolean removeWhenFarAway(double distance) {
         return false;

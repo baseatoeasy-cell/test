@@ -1,4 +1,4 @@
-# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v2.6.3
+# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v2.6.4
 
 Ajoute **une 4ᵉ lune** à Enhanced Celestials, sans toucher aux siennes (Blood, Blue, Harvest et leurs versions « Super » restent intactes), un **Happy Day** le lendemain, et deux objets pour suivre les lunes.
 
@@ -301,6 +301,15 @@ Tout s'applique **en direct**, sauf les réglages marqués `[WORLD RESTART]` (ch
 ### v2.6.0 — le faisceau de l'autel
 - Il ne disparaît plus quand on lève la tête (il n'est plus « coupé » quand l'autel sort de l'écran).
 - Bien plus impressionnant : trois faisceaux l'un dans l'autre (halo turquoise large, faisceau, cœur blanc) qui respirent, des **anneaux de lumière** qui montent en tournant et se resserrent, une **double hélice** de particules, des particules aspirées depuis la dalle, des lueurs dans la hauteur, un bourdonnement, et une **onde de choc** de lumière + tonnerre au réveil. Le faisceau de départ de l'Émissaire utilise le même rendu.
+
+### v2.6.4
+- **PV** : les exilés déjà présents dans un monde gardaient les PV max enregistrés avec eux (version précédente) ; au chargement, leurs PV max sont maintenant remis aux valeurs actuelles (sorcier 280, explorateur 200).
+- **Brouette** : après un combat, l'explorateur revient se placer **entre les poignées**, dos à la brouette, et ne la reprend qu'à ce moment-là ; elle glisse alors doucement dans ses mains (plus de téléportation).
+- **Sorcier** : vraie animation de sort — il **arme son bâton** par-dessus l'épaule, puis le **pointe à l'horizontale vers l'ennemi** (la main glisse vers le pied du bâton pour ne pas traverser le bras), l'autre main ouverte ; il se tourne face à sa cible, reste immobile pendant qu'il vise, et le trait part **de l'orbe** au moment où le bâton pointe. Pour soigner l'explorateur, il pointe le bâton vers lui.
+- **Arrivée de l'Émissaire** :
+  - **en grotte** : il attend que tu sortes jusqu'à midi ; ensuite il descend quand même **à la surface au-dessus de toi** et un message t'indique la direction pour remonter ;
+  - **dans les airs** (élytres, vol) : il descend normalement au sol sous toi (tu le vois tomber) ;
+  - **sur l'eau** (bateau, nage loin du rivage, rien que la mer autour) : l'étoile tombe dans la mer et sa roche **fait surgir une île** ronde (tuf, gravier, terre) où le cratère, le rocher de sélénite et le camp sont installés ; un message t'indique la direction.
 
 ## 🗺 Feuille de route (idées notées pour plus tard)
 - **La dimension Béhémoon** (endgame) : trois biomes aux transitions propres — Séléniens (plaines, forêts, rivières turquoise, deux soleils, Jardin de Jade et Temple du Grand Gardien, villages avec métiers, écuries, ateliers de magie, fermes, forges, mine), Peuple du Croissant (Mers de Régolithe violettes et transparentes, ciel gris/orange, arbres violets, camps sur îles, bateaux, marchés ; marchand, explorateur, assassin, mage ; l'ancien chef devenu monstre des grottes), Légion Écarlate (terre morne, ciel rouge, lacs de lave, dragons, arbres rouge sang, camps de guerre, navires sur une mer rouge, prisons de Séléniens, donjon de Korvath et Ysmera, château du Chef des Légions). Eau turquoise / violette / rouge. Cela veut dire : **nouveaux blocs, bois, arbres et pousses, minerais, mobs passifs et hostiles, nouvelles mécaniques**.

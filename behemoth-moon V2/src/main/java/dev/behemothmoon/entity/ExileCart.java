@@ -33,8 +33,8 @@ public class ExileCart extends Entity {
 
     /** How far behind the explorer it rolls (blocks, centre to centre). */
     public static final double DISTANCE = 1.45;
-    /** How close the explorer must be to take the handles again. */
-    public static final double ATTACH = 2.6;
+    /** How close to the end of the handles the explorer must stand to take them again. */
+    public static final double GRAB = 0.9;
     private static final double WHEEL_RADIUS = 4.5 / 16.0;
     /** Held by the handles (tilted up) or resting on its feet. */
     private static final EntityDataAccessor<Boolean> HELD = SynchedEntityData.defineId(ExileCart.class, EntityDataSerializers.BOOLEAN);
@@ -47,6 +47,8 @@ public class ExileCart extends Entity {
     private int lonely;
     private float wheel;
     private float wheelO;
+    /** Client: ticks since he took the handles (the cart blends from where it stands into his hands). */
+    private int attachTicks;
     private float tilt = HELD_TILT;
     private float tiltO = HELD_TILT;
     private double lastX = Double.NaN;
@@ -82,6 +84,16 @@ public class ExileCart extends Entity {
         if (level().isClientSide()) {
             wheelO = wheel;
             tiltO = tilt;
+            if (!entityData.get(HELD)) {
+                attachTicks = 0;
+            } else {
+                // the blend into his hands only runs once he has turned his back to the cart
+                CrescentExile holder = heldBy();
+                boolean turned = holder != null && Math.abs(Mth.wrapDegrees(holder.yBodyRot - getYRot())) < 25.0F;
+                if (turned || attachTicks > 0 || tickCount < 5) {
+                    attachTicks = Math.min(attachTicks + 1, ATTACH_TICKS);
+                }
+            }
             tilt = Mth.approach(tilt, entityData.get(HELD) ? HELD_TILT : 0.0F, 2.0F * Mth.DEG_TO_RAD);
             if (!Double.isNaN(lastX)) {
                 double moved = Math.sqrt((getX() - lastX) * (getX() - lastX) + (getZ() - lastZ) * (getZ() - lastZ));
@@ -104,7 +116,23 @@ public class ExileCart extends Entity {
         }
         lonely = 0;
         entityData.set(LEADER_ID, leader.getId());
-        boolean attached = leader.getTarget() == null && leader.distanceToSqr(this) < (DISTANCE + ATTACH) * (DISTANCE + ATTACH);
+        boolean attached = entityData.get(HELD);
+        if (attached) {
+            // he lets go to fight (or if something carried him away)
+            attached = leader.getTarget() == null && leader.distanceToSqr(this) < (DISTANCE + 2.0) * (DISTANCE + 2.0);
+        } else if (leader.getTarget() == null) {
+            // he takes the handles again only once he stands at them, his back to the cart: no jump into his hands
+            Vec3 handles = handlePoint();
+            if (Math.abs(leader.getY() - getY()) < 1.5
+                    && leader.position().distanceToSqr(handles.x, leader.getY(), handles.z) < GRAB * GRAB) {
+                attached = true;
+                leader.getNavigation().stop();
+                leader.moveTo(handles.x, leader.getY(), handles.z, getYRot(), leader.getXRot());
+                leader.setYBodyRot(getYRot());
+                leader.setYHeadRot(getYRot());
+                level().playSound(null, getX(), getY(), getZ(), SoundEvents.WOOD_STEP, SoundSource.NEUTRAL, 0.8F, 0.8F);
+            }
+        }
         leader.setPulling(attached);
         entityData.set(HELD, attached);
         if (!attached) {
@@ -116,6 +144,17 @@ public class ExileCart extends Entity {
         Vec3 back = Vec3.directionFromRotation(0.0F, yaw).scale(-DISTANCE);
         setYRot(yaw);
         setPos(leader.getX() + back.x, leader.getY(), leader.getZ() + back.z);
+    }
+
+    private static final int ATTACH_TICKS = 10;
+
+    /** Client: 0 when he just took the handles, 1 once the cart follows his hands exactly. */
+    public float attachBlend(float partialTick) {
+        return entityData.get(HELD) ? Math.min(1.0F, (attachTicks + partialTick) / ATTACH_TICKS) : 0.0F;
+    }
+
+    public boolean isHeld() {
+        return entityData.get(HELD);
     }
 
     /** Client: the explorer holding it by the handles, if he does right now. */

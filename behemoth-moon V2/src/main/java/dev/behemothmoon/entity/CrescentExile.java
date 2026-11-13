@@ -384,7 +384,10 @@ public class CrescentExile extends ExileMob {
         }
     }
 
-    /** After a fight (or a chat), he walks back to the cart he left behind. */
+    /**
+     * After a fight, he walks back to the cart he left behind, steps between its handles and turns his back to it;
+     * the cart takes him then (ExileCart), with no jump.
+     */
     private class BackToTheCartGoal extends Goal {
         BackToTheCartGoal() {
             setFlags(EnumSet.of(Flag.MOVE));
@@ -393,15 +396,25 @@ public class CrescentExile extends ExileMob {
         @Override
         public boolean canUse() {
             ExileCart cart = cart();
-            return getTarget() == null && !isListening() && cart != null && distanceToSqr(cart) > ExileCart.ATTACH * ExileCart.ATTACH;
+            return getTarget() == null && !isListening() && cart != null && !cart.isHeld();
         }
 
         @Override
         public void tick() {
             ExileCart cart = cart();
-            if (cart != null && getNavigation().isDone()) {
-                Vec3 front = cart.handlePoint();
-                getNavigation().moveTo(front.x, front.y, front.z, 0.8);
+            if (cart == null) {
+                return;
+            }
+            Vec3 handles = cart.handlePoint();
+            double d2 = position().distanceToSqr(handles.x, getY(), handles.z);
+            if (d2 > 2.5 * 2.5) {
+                if (getNavigation().isDone() || tickCount % 20 == 0) {
+                    getNavigation().moveTo(handles.x, handles.y, handles.z, 0.8);
+                }
+            } else {
+                // the last steps, precisely onto the spot between the handles
+                getNavigation().stop();
+                getMoveControl().setWantedPosition(handles.x, getY(), handles.z, 0.6);
             }
         }
 
@@ -430,6 +443,7 @@ public class CrescentExile extends ExileMob {
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         cartId = tag.hasUUID("Cart") ? tag.getUUID("Cart") : null;
+        enforceMaxHealth(200.0); // the saved attribute of an older version must not win
     }
 
     /** Where the group may appear: a free spot with solid ground. */

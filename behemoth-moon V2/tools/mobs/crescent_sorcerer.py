@@ -180,11 +180,15 @@ ANIMS = {
         "left_arm": {"rot": kf((0, (15, 0, 0)), (0.6, (-15, 0, 0)), (1.2, (15, 0, 0)))},
         "skirt": {"rot": kf((0, (6, 0, 0)), (0.6, (-6, 0, 0)), (1.2, (6, 0, 0)))},
     }},
-    # casting: the staff raised and thrust toward the target, the free hand open
-    "CAST": {"length": 1.0, "loop": False, "bones": {
-        "right_arm": {"rot": kf((0, (0, 0, 0)), (0.35, (-80, 0, 0)), (0.55, (-55, 0, 0)), (1.0, (0, 0, 0)))},
-        "left_arm": {"rot": kf((0, (0, 0, 0)), (0.35, (-90, -20, 0)), (0.7, (-80, -20, 0)), (1.0, (0, 0, 0)))},
-        "body": {"rot": kf((0, (0, 0, 0)), (0.35, (-6, 0, 0)), (0.55, (6, 0, 0)), (1.0, (0, 0, 0)))},
+    # casting (offsets from the rest pose: arm -30, staff +30): the staff swung back over the shoulder, then levelled
+    # at the enemy like a pointer - the hand slides down near its foot so it does not cross the arm - and the bolt
+    # leaves the orb at 0.45 s (the server fires it 9 ticks after the start); the free hand opens toward the target
+    "CAST": {"length": 1.1, "loop": False, "bones": {
+        "right_arm": {"rot": kf((0, (0, 0, 0)), (0.22, (-100, 0, 8)), (0.42, (-45, 0, 0)), (0.8, (-47, 0, 0)), (1.1, (0, 0, 0)))},
+        "staff": {"rot": kf((0, (0, 0, 0)), (0.22, (0, 0, 0)), (0.42, (117, 0, 0)), (0.8, (117, 0, 0)), (1.1, (0, 0, 0))),
+                  "pos": kf((0, (0, 0, 0)), (0.22, (0, 0, 0)), (0.42, (0, -10, -6.5)), (0.8, (0, -10, -6.5)), (1.1, (0, 0, 0)))},
+        "left_arm": {"rot": kf((0, (0, 0, 0)), (0.22, (-30, 0, -20)), (0.42, (-75, -25, 0)), (0.8, (-70, -25, 0)), (1.1, (0, 0, 0)))},
+        "body": {"rot": kf((0, (0, 0, 0)), (0.22, (-7, 12, 0)), (0.42, (3, -6, 0)), (0.8, (2, -6, 0)), (1.1, (0, 0, 0)))},
     }},
     "GREET": {"length": 2.0, "loop": False, "bones": {
         "left_arm": {"rot": kf((0, (0, 0, 0)), (0.5, (-70, 35, 0)), (1.5, (-70, 35, 0)), (2.0, (0, 0, 0)))},

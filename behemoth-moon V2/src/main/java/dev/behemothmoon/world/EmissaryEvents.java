@@ -65,6 +65,8 @@ public final class EmissaryEvents {
     private static final int TURQUOISE = 0x5FE8D6;
     private static final DustParticleOptions DUST = new DustParticleOptions(new Vector3f(0.25F, 0.92F, 0.85F), 2.5F);
     private static final int CRATER_RADIUS = 6;
+    /** The island raised when the star falls into the sea: wide enough for the crater and its rim. */
+    private static final int ISLAND_RADIUS = 10;
     /** A launched meteorite that has not landed after this long (chunk unloaded...) is sent again. */
     private static final long LAUNCH_TIMEOUT = 20L * 60L * 3L;
 
@@ -166,8 +168,12 @@ public final class EmissaryEvents {
             if (launched != null && now - launched < LAUNCH_TIMEOUT) {
                 continue; // on its way
             }
-            if (!day || MoonTracker.isBehemothActive(overworld) || !HappyDayRewards.canReceive(overworld, player)
-                    || Math.floorMod(now / 20L + id.hashCode(), 5L) != 0) {
+            if (!day || MoonTracker.isBehemothActive(overworld) || Math.floorMod(now / 20L + id.hashCode(), 5L) != 0) {
+                continue;
+            }
+            // under the stone, he waits for the player to come out until midday; then he comes down anyway, to the
+            // surface above them, and tells them where. In the air (elytra, flight) he simply comes down below them.
+            if (BehemothSpawner.isInCave(overworld, player) && time < 6000L) {
                 continue;
             }
             send(overworld, player);
@@ -184,7 +190,15 @@ public final class EmissaryEvents {
         data.launched.put(player.getUUID(), level.getGameTime());
         data.setDirty();
         level.addFreshEntity(SelenianStarfall.create(level, site, player.getUUID()));
-        player.sendSystemMessage(Component.translatable("behemothmoon.emissary.incoming").withStyle(s -> s.withColor(TURQUOISE).withItalic(true)));
+        Component message;
+        if (!level.getFluidState(site).isEmpty()) {
+            message = Component.translatable("behemothmoon.emissary.incoming_sea", direction(player, site));
+        } else if (BehemothSpawner.isInCave(level, player)) {
+            message = Component.translatable("behemothmoon.emissary.incoming_cave", direction(player, site));
+        } else {
+            message = Component.translatable("behemothmoon.emissary.incoming");
+        }
+        player.sendSystemMessage(message.copy().withStyle(s -> s.withColor(TURQUOISE).withItalic(true)));
         player.playNotifySound(ModSounds.STAR_LAUNCH.get(), SoundSource.AMBIENT, 1.5F, 0.5F);
         player.playNotifySound(SoundEvents.BEACON_ACTIVATE, SoundSource.AMBIENT, 1.0F, 0.6F);
         return true;
@@ -193,6 +207,9 @@ public final class EmissaryEvents {
     /** The meteorite strikes: crater, selenite boulder, the three visitors, a turquoise flash. */
     public static void impact(ServerLevel level, BlockPos center, @Nullable UUID owner) {
         RandomSource random = level.random;
+        if (!level.getFluidState(center).isEmpty()) {
+            center = raiseIsland(level, center, random); // fell into the sea
+        }
         BlockPos floor = buildCrater(level, center, random);
         Vec3 c = Vec3.atBottomCenterOf(floor);
         level.sendParticles(ParticleTypes.FLASH, c.x, c.y + 2, c.z, 3, 0.5, 0.5, 0.5, 0);
@@ -303,7 +320,92 @@ public final class EmissaryEvents {
                 }
             }
         }
+        // nothing but water around (the player sails, or swims far from the shore): the star falls into the sea and
+        // its rock raises an island for the camp
+        for (int attempt = 0; attempt < 64; attempt++) {
+            double angle = random.nextDouble() * Math.PI * 2.0;
+            double distance = 24.0 + random.nextDouble() * 24.0;
+            int x = Mth.floor(player.getX() + Math.cos(angle) * distance);
+            int z = Mth.floor(player.getZ() + Math.sin(angle) * distance);
+            if (level.hasChunkAt(new BlockPos(x, 0, z))) {
+                BlockPos site = seaSite(level, x, z);
+                if (site != null) {
+                    return site;
+                }
+            }
+        }
         return null;
+    }
+
+    /** The water surface at (x, z) if it is open sea (water all around, nothing built): null otherwise. */
+    @Nullable
+    private static BlockPos seaSite(ServerLevel level, int x, int z) {
+        int surface = level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z) - 1;
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        for (int dx = -ISLAND_RADIUS; dx <= ISLAND_RADIUS; dx += 2) {
+            for (int dz = -ISLAND_RADIUS; dz <= ISLAND_RADIUS; dz += 2) {
+                if (dx * dx + dz * dz > ISLAND_RADIUS * ISLAND_RADIUS) {
+                    continue;
+                }
+                int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING, x + dx, z + dz) - 1;
+                pos.set(x + dx, top, z + dz);
+                if (top != surface || !level.getFluidState(pos).is(net.minecraft.tags.FluidTags.WATER)) {
+                    return null; // not open, level water everywhere (shore, ice, a boat dock...)
+                }
+                for (int y = top - 3; y <= top + 3; y++) {
+                    pos.set(x + dx, y, z + dz);
+                    if (isBuilt(level.getBlockState(pos)) || level.getBlockEntity(pos) != null) {
+                        return null;
+                    }
+                }
+            }
+        }
+        if (!level.getEntitiesOfClass(net.minecraft.world.entity.Entity.class, new AABB(new BlockPos(x, surface, z)).inflate(ISLAND_RADIUS + 2),
+                e -> e instanceof net.minecraft.world.entity.vehicle.Boat || e instanceof SelenianNpc).isEmpty()) {
+            return null;
+        }
+        return new BlockPos(x, surface, z);
+    }
+
+    /**
+     * The star fell into the sea: its rock spreads and cools into a round island of meteoric stone, a little above the
+     * waves, thick in the middle and sloping under the water at the edge - the crater is then dug in it as on land.
+     */
+    private static BlockPos raiseIsland(ServerLevel level, BlockPos water, RandomSource random) {
+        // natural stone only (tuff, gravel, coarse earth): the crater is dug into it, and adds its meteoric rock
+        BlockState tuff = Blocks.TUFF.defaultBlockState();
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        int top = water.getY() + 1; // the island rises one block above the waves
+        for (int dx = -ISLAND_RADIUS - 1; dx <= ISLAND_RADIUS + 1; dx++) {
+            for (int dz = -ISLAND_RADIUS - 1; dz <= ISLAND_RADIUS + 1; dz++) {
+                double d = Math.sqrt(dx * dx + dz * dz) + random.nextDouble() * 0.8;
+                if (d > ISLAND_RADIUS + 1) {
+                    continue;
+                }
+                int surface = d <= ISLAND_RADIUS - 1 ? top : top - 1 - (int) (d - (ISLAND_RADIUS - 1)); // the shore slopes down
+                int depth = 3 + (int) Math.round(5.0 * (1.0 - (d / (ISLAND_RADIUS + 1)) * (d / (ISLAND_RADIUS + 1))));
+                for (int y = surface; y >= surface - depth; y--) {
+                    pos.set(water.getX() + dx, y, water.getZ() + dz);
+                    BlockState here = level.getBlockState(pos);
+                    if (!here.isAir() && level.getFluidState(pos).isEmpty()) {
+                        break; // the sea bed
+                    }
+                    double roll = random.nextDouble();
+                    BlockState block = y == surface
+                            ? (roll < 0.25 ? Blocks.GRAVEL.defaultBlockState() : roll < 0.45 ? Blocks.COARSE_DIRT.defaultBlockState() : tuff)
+                            : tuff;
+                    level.setBlock(pos, block, 2);
+                }
+            }
+        }
+        return new BlockPos(water.getX(), top, water.getZ());
+    }
+
+    /** "north", "south-east"... from the player toward this spot. */
+    private static String direction(ServerPlayer player, BlockPos at) {
+        double angle = Math.toDegrees(Math.atan2(at.getX() + 0.5 - player.getX(), -(at.getZ() + 0.5 - player.getZ())));
+        String[] names = {"north", "north-east", "east", "south-east", "south", "south-west", "west", "north-west"};
+        return names[Math.floorMod((int) Math.round(angle / 45.0), 8)];
     }
 
     /** The ground at (x, z) if a crater can be dug there; null if it is built on, wet, too steep or too close to people. */

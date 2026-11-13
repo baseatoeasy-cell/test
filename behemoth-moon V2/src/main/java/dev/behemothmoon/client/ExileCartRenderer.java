@@ -33,14 +33,19 @@ public class ExileCartRenderer extends EntityRenderer<ExileCart> {
         float bodyYaw = Mth.rotLerp(partialTick, cart.yRotO, cart.getYRot());
         dev.behemothmoon.entity.CrescentExile holder = cart.heldBy();
         if (holder != null) {
-            // held: drawn exactly behind his hands, with his own smoothed position and turn (no lag, no drift)
-            bodyYaw = Mth.rotLerp(partialTick, holder.yBodyRotO, holder.yBodyRot);
+            // held: drawn right behind his hands, with his own smoothed position and turn (no lag, no drift); just
+            // after he takes the handles, it blends there from where it stood, so it never jumps nor spins
+            float blend = cart.attachBlend(partialTick);
+            float holderYaw = Mth.rotLerp(partialTick, holder.yBodyRotO, holder.yBodyRot);
             double hx = Mth.lerp(partialTick, holder.xOld, holder.getX());
             double hy = Mth.lerp(partialTick, holder.yOld, holder.getY());
             double hz = Mth.lerp(partialTick, holder.zOld, holder.getZ());
-            net.minecraft.world.phys.Vec3 back = net.minecraft.world.phys.Vec3.directionFromRotation(0.0F, bodyYaw).scale(-dev.behemothmoon.entity.ExileCart.DISTANCE);
-            pose.translate(hx + back.x - Mth.lerp(partialTick, cart.xOld, cart.getX()), hy - Mth.lerp(partialTick, cart.yOld, cart.getY()),
-                    hz + back.z - Mth.lerp(partialTick, cart.zOld, cart.getZ()));
+            net.minecraft.world.phys.Vec3 back = net.minecraft.world.phys.Vec3.directionFromRotation(0.0F, holderYaw).scale(-dev.behemothmoon.entity.ExileCart.DISTANCE);
+            double cx = Mth.lerp(partialTick, cart.xOld, cart.getX());
+            double cy = Mth.lerp(partialTick, cart.yOld, cart.getY());
+            double cz = Mth.lerp(partialTick, cart.zOld, cart.getZ());
+            pose.translate((hx + back.x - cx) * blend, (hy - cy) * blend, (hz + back.z - cz) * blend);
+            bodyYaw = Mth.rotLerp(blend, bodyYaw, holderYaw);
         }
         pose.mulPose(Axis.YP.rotationDegrees(180.0F - bodyYaw));
         pose.scale(-1.0F, -1.0F, 1.0F);
