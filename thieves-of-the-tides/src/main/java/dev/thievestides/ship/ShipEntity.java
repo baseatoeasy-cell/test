@@ -221,7 +221,7 @@ public class ShipEntity extends Entity implements Merchant {
             retargetTicks = 0;
             think();
             updateBossBar();
-            checkDespawn();
+            tickDespawn();
         }
         steer();
         fireVolley();
@@ -655,7 +655,7 @@ public class ShipEntity extends Entity implements Merchant {
         }
     }
 
-    private void checkDespawn() {
+    private void tickDespawn() {
         Player near = level().getNearestPlayer(this, 176);
         if (near != null) {
             lonelyTicks = 0;
