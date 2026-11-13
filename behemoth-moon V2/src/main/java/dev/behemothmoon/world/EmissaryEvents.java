@@ -259,6 +259,7 @@ public final class EmissaryEvents {
         // they walk out on the side of the crater facing the player
         double angle = player != null ? Math.atan2(player.getZ() - camp.getZ(), player.getX() - camp.getX()) : random.nextDouble() * Math.PI * 2;
         double[][] offsets = {{3.2, 0.0}, {2.6, -0.75}, {2.6, 0.75}};
+        int firstSkin = 0;
         for (int i = 0; i < 3; i++) {
             double a = angle + offsets[i][1];
             double r = offsets[i][0];
@@ -278,6 +279,11 @@ public final class EmissaryEvents {
             npc.setOwner(owner);
             if (npc instanceof CrescentExplorer explorer) {
                 explorer.setVariant(i - 1);
+                if (i == 1) {
+                    firstSkin = explorer.skin();
+                } else {
+                    explorer.setSkin(dev.behemothmoon.entity.CrescentSkins.other(firstSkin, random)); // never two alike
+                }
                 npc.setCustomName(Component.translatable("entity.behemothmoon.crescent_explorer").withStyle(s -> s.withColor(0xC9A0FF)));
             } else {
                 npc.setCustomName(Component.translatable("entity.behemothmoon.selenian_emissary").withStyle(s -> s.withColor(TURQUOISE).withBold(true)));

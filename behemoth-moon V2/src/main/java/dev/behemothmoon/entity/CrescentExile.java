@@ -53,6 +53,7 @@ public class CrescentExile extends ExileMob {
     public static final byte EVENT_LEAP = 95;
     private static final EntityDataAccessor<Boolean> PULLING = SynchedEntityData.defineId(CrescentExile.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> ARMED = SynchedEntityData.defineId(CrescentExile.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Integer> SKIN = SynchedEntityData.defineId(CrescentExile.class, EntityDataSerializers.INT);
     /** Ticks from the start of each strike to the moment the blade lands (matches the animations). */
     private static final int[] WIND_UP = {8, 7, 6};
     private static final float REACH = 3.4F;
@@ -76,6 +77,9 @@ public class CrescentExile extends ExileMob {
 
     public CrescentExile(EntityType<? extends CrescentExile> type, Level level) {
         super(type, level);
+        if (!level.isClientSide()) {
+            entityData.set(SKIN, CrescentSkins.random(random));
+        }
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -100,6 +104,12 @@ public class CrescentExile extends ExileMob {
         super.defineSynchedData();
         entityData.define(PULLING, false);
         entityData.define(ARMED, false);
+        entityData.define(SKIN, 0);
+    }
+
+    /** His look (CrescentSkins): violet, night blue, plum or ash. */
+    public int skin() {
+        return entityData.get(SKIN);
     }
 
     public boolean isPulling() {
@@ -437,12 +447,16 @@ public class CrescentExile extends ExileMob {
         if (cartId != null) {
             tag.putUUID("Cart", cartId);
         }
+        tag.putInt("Skin", skin());
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         cartId = tag.hasUUID("Cart") ? tag.getUUID("Cart") : null;
+        if (tag.contains("Skin")) {
+            entityData.set(SKIN, Math.floorMod(tag.getInt("Skin"), CrescentSkins.COUNT));
+        }
         enforceMaxHealth(200.0); // the saved attribute of an older version must not win
     }
 

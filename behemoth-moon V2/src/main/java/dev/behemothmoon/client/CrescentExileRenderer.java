@@ -17,8 +17,6 @@ import net.minecraft.resources.ResourceLocation;
 /** A Crescent exile explorer: the stars of his mantle, his eyes, his lantern and the edge of his sabre glow. */
 public class CrescentExileRenderer extends MobRenderer<CrescentExile, CrescentExileModel> {
 
-    private static final ResourceLocation TEXTURE = BehemothMoon.id("textures/entity/crescent_exile.png");
-    private static final ResourceLocation GLOW = BehemothMoon.id("textures/entity/crescent_exile_glow.png");
 
     public CrescentExileRenderer(EntityRendererProvider.Context context) {
         super(context, new CrescentExileModel(context.bakeLayer(CrescentExileModel.LAYER)), 0.45F);
@@ -27,7 +25,7 @@ public class CrescentExileRenderer extends MobRenderer<CrescentExile, CrescentEx
 
     @Override
     public ResourceLocation getTextureLocation(CrescentExile entity) {
-        return TEXTURE;
+        return CrescentSkinTextures.texture(entity.skin());
     }
 
     private static final class Glow extends RenderLayer<CrescentExile, CrescentExileModel> {
@@ -41,7 +39,7 @@ public class CrescentExileRenderer extends MobRenderer<CrescentExile, CrescentEx
             if (entity.isInvisible()) {
                 return;
             }
-            VertexConsumer consumer = buffers.getBuffer(RenderType.eyes(GLOW));
+            VertexConsumer consumer = buffers.getBuffer(RenderType.eyes(CrescentSkinTextures.glow(entity.skin())));
             getParentModel().renderToBuffer(pose, consumer, 0xF000F0, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
         }
     }

@@ -14,15 +14,9 @@ import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 
-/** A Crescent explorer: violet (variant 0) or indigo (variant 1) mantle; the stars, the eyes and the lantern glow. */
+/** A Crescent explorer of the Emissary's escort: the same scouts as the exiles, with their skins (CrescentSkins). */
 public class CrescentExplorerRenderer extends MobRenderer<CrescentExplorer, CrescentExplorerModel> {
 
-    private static final ResourceLocation[] TEXTURES = {
-            BehemothMoon.id("textures/entity/crescent_explorer.png"),
-            BehemothMoon.id("textures/entity/crescent_explorer_b.png")};
-    private static final ResourceLocation[] GLOWS = {
-            BehemothMoon.id("textures/entity/crescent_explorer_glow.png"),
-            BehemothMoon.id("textures/entity/crescent_explorer_b_glow.png")};
 
     public CrescentExplorerRenderer(EntityRendererProvider.Context context) {
         super(context, new CrescentExplorerModel(context.bakeLayer(CrescentExplorerModel.LAYER)), 0.45F);
@@ -31,7 +25,7 @@ public class CrescentExplorerRenderer extends MobRenderer<CrescentExplorer, Cres
 
     @Override
     public ResourceLocation getTextureLocation(CrescentExplorer entity) {
-        return TEXTURES[entity.variant() & 1];
+        return CrescentSkinTextures.texture(entity.skin());
     }
 
     private static final class Glow extends RenderLayer<CrescentExplorer, CrescentExplorerModel> {
@@ -45,7 +39,7 @@ public class CrescentExplorerRenderer extends MobRenderer<CrescentExplorer, Cres
             if (entity.isInvisible()) {
                 return;
             }
-            VertexConsumer consumer = buffers.getBuffer(RenderType.eyes(GLOWS[entity.variant() & 1]));
+            VertexConsumer consumer = buffers.getBuffer(RenderType.eyes(CrescentSkinTextures.glow(entity.skin())));
             getParentModel().renderToBuffer(pose, consumer, 0xF000F0, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
         }
     }

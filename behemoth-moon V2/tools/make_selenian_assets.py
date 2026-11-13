@@ -4,7 +4,7 @@ Textures of the Selenian content (v2.5, "The Emissary"):
   blocks: selenite (raw turquoise crystal), selenian_meteorite (meteoric rock veined with turquoise light),
           polished_selenite, selenite_pillar (side + top), selenian_altar (top, side, bottom)
   items:  chronicles_of_behemoon, selenian_heart
-  entity: crescent_explorer_b (+ glow): the second explorer, indigo mantle with silver stars (recoloured)
+  (the explorers' skins now come from tools/mobs/make_exile_skins.py, shared with the Crescent exiles)
   gui:    chronicles.png: the Chronicles of Behemoon, a Selenian tome (ivory-jade binding, gold, turquoise)
 
     python tools/make_selenian_assets.py
@@ -233,28 +233,6 @@ def heart_icon():
 
 # ------------------------------------------------------------------ the second explorer
 
-def explorer_variant():
-    """Indigo mantle with silver stars: the violets of the first explorer shifted towards deep blue."""
-    for suffix in ("", "_glow"):
-        src = os.path.join(ENTITY, "crescent_explorer%s.png" % suffix)
-        im = np.asarray(Image.open(src).convert("RGBA")).astype(float)
-        out = im.copy()
-        h, w = im.shape[:2]
-        for y in range(h):
-            for x in range(w):
-                r, g, b, a = im[y, x]
-                if a == 0:
-                    continue
-                hh, s, v = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)
-                if 0.68 < hh < 0.86 and s > 0.25:
-                    hh = (hh - 0.09) % 1.0
-                    rr, gg, bb = colorsys.hsv_to_rgb(hh, min(1.0, s * 1.05), v)
-                    out[y, x, :3] = [rr * 255, gg * 255, bb * 255]
-                elif s < 0.2 and v > 0.8:
-                    out[y, x, :3] = [225, 232, 245]          # stars: silver
-        Image.fromarray(out.astype(np.uint8), "RGBA").save(os.path.join(ENTITY, "crescent_explorer_b%s.png" % suffix))
-
-
 # ------------------------------------------------------------------ the Chronicles' book
 
 def chronicles_gui():
@@ -285,6 +263,5 @@ if __name__ == "__main__":
     save(altar_bottom(), BLOCKS, "selenian_altar_bottom")
     save(chronicles_icon(), ITEMS, "chronicles_of_behemoon")
     save(heart_icon(), ITEMS, "selenian_heart")
-    explorer_variant()
     chronicles_gui()
     print("selenian assets done")

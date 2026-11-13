@@ -1,4 +1,4 @@
-# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v2.6.4
+# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v2.6.5
 
 Ajoute **une 4ᵉ lune** à Enhanced Celestials, sans toucher aux siennes (Blood, Blue, Harvest et leurs versions « Super » restent intactes), un **Happy Day** le lendemain, et deux objets pour suivre les lunes.
 
@@ -310,6 +310,12 @@ Tout s'applique **en direct**, sauf les réglages marqués `[WORLD RESTART]` (ch
   - **en grotte** : il attend que tu sortes jusqu'à midi ; ensuite il descend quand même **à la surface au-dessus de toi** et un message t'indique la direction pour remonter ;
   - **dans les airs** (élytres, vol) : il descend normalement au sol sous toi (tu le vois tomber) ;
   - **sur l'eau** (bateau, nage loin du rivage, rien que la mer autour) : l'étoile tombe dans la mer et sa roche **fait surgir une île** ronde (tuf, gravier, terre) où le cratère, le rocher de sélénite et le camp sont installés ; un message t'indique la direction.
+
+### v2.6.5
+- **L'escorte de l'Émissaire** : les deux explorateurs du Croissant qui descendent avec lui sont maintenant **les mêmes éclaireurs que les exilés** des autres dimensions : même modèle (manteau, capuche, sabre au fourreau sur la hanche, sac et lanterne), mêmes **200 PV**.
+- **4 skins** dans le thème du Croissant, partagés par l'explorateur exilé et l'escorte : **violet** (l'original), **bleu nuit**, **prune** (écharpe cuivre, peau plus chaude), **cendre** (manteau lilas délavé par la route, peau plus grise). Chacun est tiré au hasard ; les deux explorateurs de l'escorte n'ont jamais le même.
+- **L'Émissaire** : **300 PV** (texture inchangée).
+- Les PV max enregistrés par une ancienne version sont remis aux valeurs actuelles au chargement (escorte comme exilés).
 
 ## 🗺 Feuille de route (idées notées pour plus tard)
 - **La dimension Béhémoon** (endgame) : trois biomes aux transitions propres — Séléniens (plaines, forêts, rivières turquoise, deux soleils, Jardin de Jade et Temple du Grand Gardien, villages avec métiers, écuries, ateliers de magie, fermes, forges, mine), Peuple du Croissant (Mers de Régolithe violettes et transparentes, ciel gris/orange, arbres violets, camps sur îles, bateaux, marchés ; marchand, explorateur, assassin, mage ; l'ancien chef devenu monstre des grottes), Légion Écarlate (terre morne, ciel rouge, lacs de lave, dragons, arbres rouge sang, camps de guerre, navires sur une mer rouge, prisons de Séléniens, donjon de Korvath et Ysmera, château du Chef des Légions). Eau turquoise / violette / rouge. Cela veut dire : **nouveaux blocs, bois, arbres et pousses, minerais, mobs passifs et hostiles, nouvelles mécaniques**.

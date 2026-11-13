@@ -20,15 +20,23 @@ import org.joml.Vector3f;
 public class CrescentExplorer extends SelenianNpc {
 
     private static final EntityDataAccessor<Integer> VARIANT = SynchedEntityData.defineId(CrescentExplorer.class, EntityDataSerializers.INT);
+    /** The look (CrescentSkins), separate from the variant (which of the two explorers speaks). */
+    private static final EntityDataAccessor<Integer> SKIN = SynchedEntityData.defineId(CrescentExplorer.class, EntityDataSerializers.INT);
     private static final DustParticleOptions VIOLET = new DustParticleOptions(new Vector3f(0.70F, 0.40F, 1.0F), 0.8F);
 
     public CrescentExplorer(EntityType<? extends CrescentExplorer> type, Level level) {
         super(type, level);
+        if (!level.isClientSide()) {
+            setSkin(CrescentSkins.random(random));
+        }
     }
+
+    /** As many as the exiles' explorer: they are the same scouts. */
+    public static final double MAX_HEALTH = 200.0;
 
     public static AttributeSupplier.Builder createAttributes() {
         return Mob.createMobAttributes()
-                .add(Attributes.MAX_HEALTH, 60.0)
+                .add(Attributes.MAX_HEALTH, MAX_HEALTH)
                 .add(Attributes.MOVEMENT_SPEED, 0.34)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
                 .add(Attributes.FOLLOW_RANGE, 16.0);
@@ -38,6 +46,15 @@ public class CrescentExplorer extends SelenianNpc {
     protected void defineSynchedData() {
         super.defineSynchedData();
         entityData.define(VARIANT, 0);
+        entityData.define(SKIN, 0);
+    }
+
+    public int skin() {
+        return entityData.get(SKIN);
+    }
+
+    public void setSkin(int skin) {
+        entityData.set(SKIN, Math.floorMod(skin, CrescentSkins.COUNT));
     }
 
     public int variant() {
@@ -64,11 +81,16 @@ public class CrescentExplorer extends SelenianNpc {
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         tag.putInt("Variant", variant());
+        tag.putInt("Skin", skin());
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         setVariant(tag.getInt("Variant"));
+        if (tag.contains("Skin")) {
+            setSkin(tag.getInt("Skin"));
+        }
+        enforceMaxHealth(MAX_HEALTH);
     }
 }

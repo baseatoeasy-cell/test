@@ -24,7 +24,7 @@ public class SelenianEmissary extends SelenianNpc {
 
     public static AttributeSupplier.Builder createAttributes() {
         return Mob.createMobAttributes()
-                .add(Attributes.MAX_HEALTH, 200.0)
+                .add(Attributes.MAX_HEALTH, 300.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.32)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
                 .add(Attributes.FOLLOW_RANGE, 16.0);
@@ -42,5 +42,11 @@ public class SelenianEmissary extends SelenianNpc {
             level.addParticle(ParticleTypes.END_ROD, getX() + (random.nextDouble() - 0.5), getY() + 2.6 + random.nextDouble() * 0.6,
                     getZ() + (random.nextDouble() - 0.5), 0, 0.01, 0);
         }
+    }
+
+    @Override
+    public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        enforceMaxHealth(300.0); // the saved attribute of an older version must not win
     }
 }
