@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "thieves_tides:block/pirate_cannon"
+    },
+    "facing=east": {
+      "model": "thieves_tides:block/pirate_cannon",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "thieves_tides:block/pirate_cannon",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "thieves_tides:block/pirate_cannon",
+      "y": 270
+    }
+  }
+}

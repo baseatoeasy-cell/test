@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "thieves_tides:doubloon"
+    }
+  ],
+  "result": {
+    "item": "minecraft:gold_nugget",
+    "count": 3
+  }
+}

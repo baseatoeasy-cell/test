@@ -1,0 +1,326 @@
+package dev.thievestides.entity;
+
+import dev.thievestides.Grudge;
+import dev.thievestides.ThievesTides;
+import dev.thievestides.PiratesConfig;
+import dev.thievestides.ship.ShipEntity;
+import dev.thievestides.entity.ai.LootChestGoal;
+import dev.thievestides.entity.ai.RaidFleeGoal;
+import dev.thievestides.entity.ai.RaidMarchGoal;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtUtils;
+import net.minecraft.nbt.Tag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.SpawnGroupData;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.FloatGoal;
+import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
+import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.world.entity.ai.goal.MoveTowardsRestrictionGoal;
+import net.minecraft.world.entity.ai.goal.OpenDoorGoal;
+import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
+import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
+import net.minecraft.world.entity.animal.WaterAnimal;
+import net.minecraft.world.entity.decoration.ArmorStand;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraftforge.common.Tags;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.UUID;
+
+/**
+ * A pirate: attacks every living thing (except other pirates), opens and closes doors but never breaks blocks,
+ * steals from chests and barrels and drops its loot when killed. Raiders land on coasts, then run back to the sea.
+ */
+public class PirateEntity extends Monster {
+    public static final String RAIDER_TAG = "TidesRaider";
+
+    private final SimpleContainer loot = new SimpleContainer(9);
+    private boolean raider;
+    private boolean fleeing;
+    private int raidTicks;
+    @Nullable private BlockPos raidTarget;
+    @Nullable private BlockPos landing;
+    @Nullable private BlockPos home;
+    @Nullable private UUID mothership;
+
+    public PirateEntity(EntityType<? extends PirateEntity> type, Level level) {
+        super(type, level);
+        if (getNavigation() instanceof GroundPathNavigation nav) {
+            nav.setCanOpenDoors(true);
+            nav.setCanFloat(true);
+        }
+        xpReward = 10;
+        setCanPickUpLoot(false);
+    }
+
+    public static AttributeSupplier.Builder createAttributes() {
+        return Monster.createMonsterAttributes()
+                .add(Attributes.MAX_HEALTH, 30.0)
+                .add(Attributes.ATTACK_DAMAGE, 3.0)
+                .add(Attributes.MOVEMENT_SPEED, 0.3)
+                .add(Attributes.ARMOR, 4.0)
+                .add(Attributes.FOLLOW_RANGE, 32.0);
+    }
+
+    @Override
+    protected void registerGoals() {
+        goalSelector.addGoal(0, new FloatGoal(this));
+        registerAttackGoal();
+        goalSelector.addGoal(3, new RaidFleeGoal(this));
+        goalSelector.addGoal(4, new LootChestGoal(this));
+        goalSelector.addGoal(5, new OpenDoorGoal(this, true));
+        goalSelector.addGoal(6, new RaidMarchGoal(this));
+        goalSelector.addGoal(7, new MoveTowardsRestrictionGoal(this, 1.0));
+        goalSelector.addGoal(8, new WaterAvoidingRandomStrollGoal(this, 0.8));
+        goalSelector.addGoal(9, new LookAtPlayerGoal(this, Player.class, 8.0F));
+        goalSelector.addGoal(10, new RandomLookAroundGoal(this));
+
+        targetSelector.addGoal(1, new HurtByTargetGoal(this, PirateEntity.class));
+        targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false, this::wantsToAttack));
+        targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, LivingEntity.class, 10, true, false, PirateEntity::isPrey));
+    }
+
+    /**
+     * Before the grudge pirates only go for players who come close (10 blocks).
+     * Once a player has hurt them, they attack on sight.
+     */
+    private boolean wantsToAttack(LivingEntity e) {
+        if (!(e instanceof Player p)) return false;
+        return Grudge.has(p) || raider || p.distanceToSqr(this) < 100.0;
+    }
+
+    /** Grudge points earned by killing this pirate. */
+    public int grudgeValue() {
+        return 1;
+    }
+
+    public void setMothership(UUID ship) {
+        mothership = ship;
+    }
+
+    protected void registerAttackGoal() {
+        goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.15, false));
+    }
+
+    /** Everything is prey, except pirates, bosses, armor stands and sea creatures they can't reach. */
+    public static boolean isPrey(LivingEntity e) {
+        return !(e instanceof PirateEntity) && !(e instanceof Player) && !(e instanceof ArmorStand) && !(e instanceof WaterAnimal)
+                && !e.getType().is(Tags.EntityTypes.BOSSES) && e.isAlive();
+    }
+
+    // ------------------------------------------------------------------ spawning & equipment
+
+    @Nullable
+    @Override
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType reason,
+                                        @Nullable SpawnGroupData data, @Nullable CompoundTag tag) {
+        SpawnGroupData result = super.finalizeSpawn(level, difficulty, reason, data, tag);
+        setLeftHanded(false);
+        populateDefaultEquipmentSlots(level.getRandom(), difficulty);
+        return result;
+    }
+
+    @Override
+    protected void populateDefaultEquipmentSlots(RandomSource random, DifficultyInstance difficulty) {
+        setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(random.nextFloat() < 0.7F ? ThievesTides.PIRATE_SABER.get() : Items.IRON_SWORD));
+        setDropChance(EquipmentSlot.MAINHAND, 0.08F);
+    }
+
+    // ------------------------------------------------------------------ raids
+
+    public void startRaid(BlockPos target, BlockPos landingPos) {
+        raider = true;
+        fleeing = false;
+        raidTicks = 0;
+        raidTarget = target.immutable();
+        landing = landingPos.immutable();
+        setPersistenceRequired();
+    }
+
+    public void setHome(BlockPos pos, int radius) {
+        home = pos.immutable();
+        restrictTo(home, radius);
+        setPersistenceRequired();
+    }
+
+    public boolean isRaider() {
+        return raider;
+    }
+
+    public boolean isFleeing() {
+        return fleeing;
+    }
+
+    @Nullable
+    public BlockPos getRaidTarget() {
+        return raidTarget;
+    }
+
+    @Nullable
+    public BlockPos getLanding() {
+        return landing;
+    }
+
+    public SimpleContainer getLoot() {
+        return loot;
+    }
+
+    public int lootStacks() {
+        int n = 0;
+        for (int i = 0; i < loot.getContainerSize(); i++) {
+            if (!loot.getItem(i).isEmpty()) n++;
+        }
+        return n;
+    }
+
+    public boolean canLoot() {
+        return PiratesConfig.LOOT_CHESTS.get() && !fleeing && lootStacks() < loot.getContainerSize();
+    }
+
+    @Override
+    protected void customServerAiStep() {
+        super.customServerAiStep();
+        if (!raider) return;
+        raidTicks++;
+        if (!fleeing && (raidTicks > PiratesConfig.RAID_DURATION.get() * 20 || lootStacks() >= 5)) {
+            fleeing = true;
+        }
+        if (fleeing && mothership != null && landing != null && blockPosition().closerThan(landing, 5.0)
+                && level() instanceof net.minecraft.server.level.ServerLevel server && server.getEntity(mothership) instanceof ShipEntity ship
+                && ship.isAlive() && ship.reboard(this)) {
+            raider = false;
+            fleeing = false;
+            return;
+        }
+        if (fleeing && landing != null && blockPosition().closerThan(landing, 4.0) && level().getNearestPlayer(this, 24.0) == null) {
+            escape();
+        } else if (raidTicks > PiratesConfig.RAID_DURATION.get() * 60 && level().getNearestPlayer(this, 64.0) == null) {
+            escape();
+        }
+    }
+
+    /** The raider gets away, with everything it stole. */
+    private void escape() {
+        if (lootStacks() > 0) {
+            for (Player p : level().players()) {
+                if (p instanceof ServerPlayer sp && sp.distanceToSqr(this) < 128 * 128) {
+                    sp.sendSystemMessage(Component.translatable("message.thieves_tides.escaped").withStyle(ChatFormatting.DARK_RED));
+                }
+            }
+        }
+        discard();
+    }
+
+    @Override
+    public boolean removeWhenFarAway(double distance) {
+        return !raider && !(getVehicle() instanceof ShipEntity) && super.removeWhenFarAway(distance);
+    }
+
+    // ------------------------------------------------------------------ combat
+
+    @Override
+    public boolean hurt(DamageSource source, float amount) {
+        boolean hurt = super.hurt(source, amount);
+        if (hurt && source.getEntity() instanceof ServerPlayer player && !player.isCreative()) Grudge.offend(player);
+        if (hurt && !level().isClientSide && source.getEntity() instanceof LivingEntity attacker && !(attacker instanceof PirateEntity)) {
+            // The whole crew answers.
+            for (PirateEntity mate : level().getEntitiesOfClass(PirateEntity.class, getBoundingBox().inflate(16.0))) {
+                if (mate != this && mate.getTarget() == null) mate.setTarget(attacker);
+            }
+        }
+        return hurt;
+    }
+
+    @Override
+    public void die(DamageSource source) {
+        if (!level().isClientSide && source.getEntity() instanceof ServerPlayer player && !player.isCreative()) {
+            Grudge.add(player, grudgeValue());
+        }
+        super.die(source);
+    }
+
+    @Override
+    protected void dropCustomDeathLoot(DamageSource source, int looting, boolean hitByPlayer) {
+        super.dropCustomDeathLoot(source, looting, hitByPlayer);
+        for (int i = 0; i < loot.getContainerSize(); i++) {
+            ItemStack stack = loot.getItem(i);
+            if (!stack.isEmpty()) spawnAtLocation(stack.copy());
+        }
+        loot.clearContent();
+    }
+
+    // ------------------------------------------------------------------ sounds
+
+    @Override
+    protected SoundEvent getAmbientSound() {
+        return SoundEvents.PILLAGER_AMBIENT;
+    }
+
+    @Override
+    protected SoundEvent getHurtSound(DamageSource source) {
+        return SoundEvents.PILLAGER_HURT;
+    }
+
+    @Override
+    protected SoundEvent getDeathSound() {
+        return SoundEvents.PILLAGER_DEATH;
+    }
+
+    // ------------------------------------------------------------------ save / load
+
+    @Override
+    public void addAdditionalSaveData(CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        tag.put("PirateLoot", loot.createTag());
+        tag.putBoolean(RAIDER_TAG, raider);
+        tag.putBoolean("Fleeing", fleeing);
+        tag.putInt("RaidTicks", raidTicks);
+        if (raidTarget != null) tag.put("RaidTarget", NbtUtils.writeBlockPos(raidTarget));
+        if (landing != null) tag.put("Landing", NbtUtils.writeBlockPos(landing));
+        if (mothership != null) tag.putUUID("Mothership", mothership);
+        if (home != null) {
+            tag.put("PirateHome", NbtUtils.writeBlockPos(home));
+            tag.putInt("PirateHomeRadius", (int) getRestrictRadius());
+        }
+    }
+
+    @Override
+    public void readAdditionalSaveData(CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        if (tag.contains("PirateLoot", Tag.TAG_LIST)) loot.fromTag(tag.getList("PirateLoot", Tag.TAG_COMPOUND));
+        raider = tag.getBoolean(RAIDER_TAG);
+        fleeing = tag.getBoolean("Fleeing");
+        raidTicks = tag.getInt("RaidTicks");
+        if (tag.contains("RaidTarget")) raidTarget = NbtUtils.readBlockPos(tag.getCompound("RaidTarget"));
+        if (tag.contains("Landing")) landing = NbtUtils.readBlockPos(tag.getCompound("Landing"));
+        if (tag.hasUUID("Mothership")) mothership = tag.getUUID("Mothership");
+        if (tag.contains("PirateHome")) {
+            home = NbtUtils.readBlockPos(tag.getCompound("PirateHome"));
+            restrictTo(home, Math.max(8, tag.getInt("PirateHomeRadius")));
+        }
+    }
+}

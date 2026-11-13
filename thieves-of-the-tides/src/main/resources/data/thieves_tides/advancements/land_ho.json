@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "item": "minecraft:jungle_sapling"
+    },
+    "title": {
+      "translate": "advancements.thieves_tides.land_ho.title"
+    },
+    "description": {
+      "translate": "advancements.thieves_tides.land_ho.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "island": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "structure": "thieves_tides:pirate_island"
+          }
+        }
+      }
+    }
+  },
+  "parent": "thieves_tides:root"
+}

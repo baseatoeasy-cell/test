@@ -1,0 +1,65 @@
+package dev.thievestides;
+
+import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import dev.thievestides.ship.SeaSpawner;
+import dev.thievestides.ship.ShipClass;
+import dev.thievestides.ship.ShipEntity;
+import net.minecraft.commands.Commands;
+import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Mth;
+import net.minecraftforge.event.RegisterCommandsEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+
+import java.util.Arrays;
+
+/** /tides raid | ship <class> [hunt] | grudge [set <points>] */
+public final class TidesCommands {
+    private TidesCommands() {}
+
+    @SubscribeEvent
+    public static void onRegisterCommands(RegisterCommandsEvent event) {
+        event.getDispatcher().register(Commands.literal("tides").requires(s -> s.hasPermission(2))
+                .then(Commands.literal("raid").executes(ctx -> {
+                    ServerPlayer player = ctx.getSource().getPlayerOrException();
+                    if (PirateRaids.startRaid(player.serverLevel(), player, true)) {
+                        ctx.getSource().sendSuccess(() -> Component.translatable("commands.thieves_tides.raid.success"), true);
+                        return 1;
+                    }
+                    ctx.getSource().sendFailure(Component.translatable("commands.thieves_tides.raid.failure"));
+                    return 0;
+                }))
+                .then(Commands.literal("ship").then(Commands.argument("class", StringArgumentType.word())
+                        .suggests((c, b) -> SharedSuggestionProvider.suggest(Arrays.stream(ShipClass.values()).map(cl -> cl.id), b))
+                        .executes(ctx -> ship(ctx.getSource().getPlayerOrException(), StringArgumentType.getString(ctx, "class"), false, ctx.getSource()))
+                        .then(Commands.literal("hunt").executes(ctx -> ship(ctx.getSource().getPlayerOrException(), StringArgumentType.getString(ctx, "class"), true, ctx.getSource())))))
+                .then(Commands.literal("grudge")
+                        .executes(ctx -> {
+                            ServerPlayer player = ctx.getSource().getPlayerOrException();
+                            ctx.getSource().sendSuccess(() -> Component.translatable("commands.thieves_tides.grudge", Grudge.points(player), Grudge.level(player)), false);
+                            return Grudge.points(player);
+                        })
+                        .then(Commands.literal("set").then(Commands.argument("points", IntegerArgumentType.integer(0, 500)).executes(ctx -> {
+                            ServerPlayer player = ctx.getSource().getPlayerOrException();
+                            Grudge.set(player, IntegerArgumentType.getInteger(ctx, "points"));
+                            ctx.getSource().sendSuccess(() -> Component.translatable("commands.thieves_tides.grudge", Grudge.points(player), Grudge.level(player)), true);
+                            return 1;
+                        })))));
+    }
+
+    private static int ship(ServerPlayer player, String id, boolean hunt, net.minecraft.commands.CommandSourceStack source) {
+        ShipClass cls = ShipClass.byId(id);
+        float yaw = player.getYRot() * Mth.DEG_TO_RAD;
+        int x = (int) (player.getX() - Mth.sin(yaw) * 40), z = (int) (player.getZ() + Mth.cos(yaw) * 40);
+        ShipEntity ship = SeaSpawner.spawnShip(player.serverLevel(), cls, x, z, player);
+        if (ship == null) {
+            source.sendFailure(Component.translatable("commands.thieves_tides.ship.failure"));
+            return 0;
+        }
+        if (hunt) ship.setHunting(player.getUUID());
+        source.sendSuccess(() -> Component.translatable("commands.thieves_tides.ship.success", Component.translatable("entity.thieves_tides." + cls.id)), true);
+        return 1;
+    }
+}

@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "item": "thieves_tides:rum"
+    },
+    "title": {
+      "translate": "advancements.thieves_tides.yo_ho_ho.title"
+    },
+    "description": {
+      "translate": "advancements.thieves_tides.yo_ho_ho.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "drink": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": [
+            "thieves_tides:rum"
+          ]
+        }
+      }
+    }
+  },
+  "parent": "thieves_tides:root"
+}
