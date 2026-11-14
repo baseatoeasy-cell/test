@@ -41,6 +41,20 @@ jobs:
           rm -f build/libs/*-sources.jar build/libs/*-slim.jar
           ls -la build/libs
           for j in build/libs/*.jar; do unzip -l "$j"; done > build/libs/${{ matrix.project }}-contents.txt 2>&1 || true
+      - name: Dump vanilla references
+        if: always() && matrix.project == 'thieves-of-the-tides'
+        run: |
+          mkdir -p /tmp/ref && cd /tmp/ref
+          find ~/.gradle -name '*.jar' | grep -i -E 'mapped_official|client' | head -20
+          J=$(find ~/.gradle -name 'forge-1.20.1-*_mapped_official_*.jar' ! -name '*sources*' | head -1); echo "mapped: $J"
+          unzip -o -q "$J" 'net/minecraft/client/renderer/ItemInHandRenderer.class' 'net/minecraft/client/renderer/entity/layers/ItemInHandLayer.class' \
+            'net/minecraft/client/model/AnimationUtils.class' 'net/minecraft/client/model/HumanoidModel.class' 'net/minecraft/client/model/HumanoidModel$ArmPose.class' \
+            'net/minecraftforge/client/extensions/common/IClientItemExtensions.class' 'net/minecraftforge/client/IArmPoseTransformer.class' \
+            'net/minecraft/client/renderer/block/model/ItemTransform.class' 'net/minecraft/client/MouseHandler.class' 'net/minecraft/world/item/ProjectileWeaponItem.class' \
+            'net/minecraft/client/renderer/entity/player/PlayerRenderer.class' 'net/minecraft/client/player/AbstractClientPlayer.class' || true
+          for c in $(find ~/.gradle -name '*.jar' | grep -i client | grep 1.20.1); do unzip -o -q "$c" 'assets/minecraft/models/item/crossbow*.json' 'assets/minecraft/models/item/handheld.json' 'assets/minecraft/textures/item/crossbow_standby.png' 'assets/minecraft/models/item/spyglass*.json' 2>/dev/null || true; done
+          find . -type f | head -40
+          zip -qr $GITHUB_WORKSPACE/${{ matrix.project }}/build/libs/vanilla-ref.zip . || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -49,6 +63,7 @@ jobs:
             ${{ matrix.project }}/build/libs/*.jar
             ${{ matrix.project }}/build/libs/*.log
             ${{ matrix.project }}/build/libs/*.txt
+            ${{ matrix.project }}/build/libs/*.zip
 
   publish:
     needs: build
@@ -61,7 +76,7 @@ jobs:
       - name: Publish the jars on the "addons-builds" branch
         run: |
           mkdir -p /tmp/out
-          find /tmp/artifacts \( -name '*.jar' -o -name '*.log' -o -name '*.txt' \) -exec cp {} /tmp/out/ \;
+          find /tmp/artifacts \( -name '*.jar' -o -name '*.log' -o -name '*.txt' -o -name '*.zip' \) -exec cp {} /tmp/out/ \;
           ls -la /tmp/out
           cd /tmp/out
           git init -q -b addons-builds
