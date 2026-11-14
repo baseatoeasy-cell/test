@@ -159,6 +159,8 @@ public class PirateEntity extends Monster implements Seafarer {
     protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
         goalSelector.addGoal(1, new DrinkRumGoal(this));
+        goalSelector.addGoal(1, new dev.thievestides.entity.ai.CastawayGoal(this, dev.thievestides.ship.Faction.PIRATE));
+        goalSelector.addGoal(3, new dev.thievestides.entity.ai.RestGoal(this));
         registerAttackGoal();
         goalSelector.addGoal(3, new RaidFleeGoal(this));
         goalSelector.addGoal(4, new LootChestGoal(this));

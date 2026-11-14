@@ -74,6 +74,8 @@ public abstract class NavyEntity extends PathfinderMob implements Seafarer {
     @Override
     protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
+        goalSelector.addGoal(1, new dev.thievestides.entity.ai.CastawayGoal(this, dev.thievestides.ship.Faction.NAVY));
+        goalSelector.addGoal(3, new dev.thievestides.entity.ai.RestGoal(this));
         registerAttackGoals();
         goalSelector.addGoal(5, new OpenDoorGoal(this, true));
         goalSelector.addGoal(7, new MoveTowardsRestrictionGoal(this, 1.0));

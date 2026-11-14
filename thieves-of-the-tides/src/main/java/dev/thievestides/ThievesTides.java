@@ -116,7 +116,7 @@ public class ThievesTides {
 
     // ------------------------------------------------------------------ blocks
     public static final RegistryObject<Block> CANNON = BLOCKS.register("pirate_cannon", () -> new PirateCannonBlock(
-            BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(4.0F, 20.0F).sound(SoundType.WOOD).noOcclusion()));
+            BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(3.0F, 3.0F).sound(SoundType.WOOD).noOcclusion()));
     public static final RegistryObject<Block> SHIP_WHEEL = BLOCKS.register("ship_wheel", () -> new ShipWheelBlock(
             BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.0F, 5.0F).sound(SoundType.WOOD).noOcclusion()));
     @SuppressWarnings("DataFlowIssue")

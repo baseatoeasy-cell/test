@@ -61,6 +61,8 @@ public class MerchantEntity extends PathfinderMob implements Seafarer, Merchant 
     @Override
     protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
+        goalSelector.addGoal(1, new dev.thievestides.entity.ai.CastawayGoal(this, null));
+        goalSelector.addGoal(3, new dev.thievestides.entity.ai.RestGoal(this));
         goalSelector.addGoal(1, new PanicGoal(this, 1.3));
         goalSelector.addGoal(2, new AvoidEntityGoal<>(this, PirateEntity.class, 10.0F, 1.0, 1.3));
         goalSelector.addGoal(7, new MoveTowardsRestrictionGoal(this, 0.8));

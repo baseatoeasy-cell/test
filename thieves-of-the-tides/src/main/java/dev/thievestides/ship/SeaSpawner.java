@@ -192,15 +192,9 @@ public final class SeaSpawner {
     private static void embark(ServerLevel level, ShipEntity ship, List<EntityType<? extends Mob>> crew) {
         List<String> trades = TradeBook.categories();
         int merchant = level.random.nextInt(Math.max(1, trades.size()));
-        // The first to board takes the wheel: a plain sailor, so captains and commanders (much taller) stay on deck.
+        // The first to board takes the wheel: the most dangerous of the crew (captain, Grand Corsair, commander).
         crew = new ArrayList<>(crew);
-        for (int i = 0; i < crew.size(); i++) {
-            EntityType<?> t = crew.get(i);
-            if (t == ThievesTides.PIRATE.get() || t == ThievesTides.MARINE.get() || t == ThievesTides.NAVY_SWORDSMAN.get() || t == ThievesTides.MERCHANT.get()) {
-                crew.add(0, crew.remove(i));
-                break;
-            }
-        }
+        crew.sort((a, b) -> Integer.compare(ShipEntity.rank(b), ShipEntity.rank(a)));
         for (EntityType<? extends Mob> type : crew) {
             Mob mob = type.create(level);
             if (mob == null) continue;

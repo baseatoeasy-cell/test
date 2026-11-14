@@ -314,6 +314,18 @@ public class ShipEntity extends Entity {
         return getFirstPassenger() == entity;
     }
 
+    /** How dangerous a crew member is: the most dangerous one takes the wheel. */
+    public static int rank(EntityType<?> t) {
+        if (t == ThievesTides.GRAND_CORSAIR.get() || t == ThievesTides.NAVY_COMMANDER.get()) return 4;
+        if (t == ThievesTides.PIRATE_CAPTAIN.get() || t == ThievesTides.NAVY_OFFICER.get()) return 3;
+        if (t == ThievesTides.PIRATE_GUNNER.get() || t == ThievesTides.MARINE.get() || t == ThievesTides.NAVY_SWORDSMAN.get()) return 2;
+        return 1;
+    }
+
+    public static int rank(Entity e) {
+        return rank(e.getType());
+    }
+
     /** True for a crewman standing at one of the guns (both hands on it). */
     public boolean atGun(Entity entity) {
         int i = getPassengers().indexOf(entity);
@@ -857,9 +869,35 @@ public class ShipEntity extends Entity {
         for (Player p : level.players()) {
             if (!p.isSpectator() && contains(p.position())) aboard = true;
         }
-        // She sails again 30 seconds after the last player went ashore (or back to his own boat).
+        // 30 seconds after the last player went ashore (or back to his own boat), the most dangerous of the crew walks
+        // back to the wheel, then she sails.
         awayTicks = aboard ? 0 : awayTicks + 20;
-        if (awayTicks >= 600) weigh(false);
+        if (awayTicks < 600) {
+            recall = -1;
+        } else if (backAtTheWheel(level)) {
+            weigh(false);
+        }
+    }
+
+    private int recall = -1;
+
+    /** The helmsman walks back to the wheel (at most 40 s, then he is assumed there). */
+    private boolean backAtTheWheel(ServerLevel level) {
+        recall++;
+        Mob helm = null;
+        for (UUID id : crewIds) {
+            if (level.getEntity(id) instanceof Mob m && m.isAlive() && m.distanceToSqr(this) < 64 * 64 && (helm == null || rank(m) > rank(helm))) helm = m;
+        }
+        ShipDesign d = design();
+        if (helm == null || d.helm == null || anchorOrigin == null) return true;
+        BlockPos at = world(d.helm);
+        if (helm.blockPosition().closerThan(at, 2.0) || recall >= 40) {
+            crewIds.remove(helm.getUUID());
+            crewIds.add(0, helm.getUUID());       // first back aboard: he takes the wheel
+            return true;
+        }
+        if (helm.getTarget() == null) helm.getNavigation().moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 1.1);
+        return false;
     }
 
     /** Anchor up: the blocks go, the crew still around comes back aboard and the ship sails again. */
@@ -952,6 +990,24 @@ public class ShipEntity extends Entity {
         if (entityData.get(MASTS_DOWN) != 0 && health() >= cls.maxHealth * 0.5F) {
             entityData.set(MASTS_DOWN, 0);
             level().playSound(null, blockPosition(), SoundEvents.WOOD_PLACE, SoundSource.NEUTRAL, 2.0F, 0.6F);
+        }
+    }
+
+    /** A shot landing right on a gun can dismount it: the ship fights on without it. */
+    private void knockOutGun(ServerLevel level, Vec3 at) {
+        if (isAnchored()) return;   // anchored, the gun is a real block: explosions and pickaxes take it off
+        ShipDesign d = design();
+        Vec3 local = toLocalFrame(at);
+        for (int k = 0; k < d.cannons.size(); k++) {
+            if (cannonMissing(k)) continue;
+            Vec3 c = d.local(d.cannons.get(k).pos());
+            if (c.distanceToSqr(local.x, local.y, local.z) < 2.5 * 2.5 && random.nextFloat() < 0.4F) {
+                entityData.set(MISSING_GUNS, entityData.get(MISSING_GUNS) | (1 << k));
+                Vec3 w = toWorld(c);
+                level.playSound(null, w.x, w.y, w.z, SoundEvents.ANVIL_LAND, SoundSource.NEUTRAL, 1.5F, 0.5F);
+                level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.DARK_OAK_PLANKS.defaultBlockState()), w.x, w.y + 0.5, w.z, 30, 0.4, 0.3, 0.4, 0.15);
+                return;
+            }
         }
     }
 
@@ -1127,6 +1183,39 @@ public class ShipEntity extends Entity {
         return true;
     }
 
+    /** Where a swimmer climbs aboard: the boarding ladder nearest to him (world position), or null. */
+    @Nullable
+    public Vec3 nearestGangway(Vec3 from) {
+        ShipDesign d = design();
+        Vec3 best = null;
+        for (BlockPos g : d.gangways) {
+            Vec3 w = isAnchored() && anchorOrigin != null ? Vec3.atBottomCenterOf(world(g)) : toWorld(d.local(g));
+            if (best == null || w.distanceToSqr(from) < best.distanceToSqr(from)) best = w;
+        }
+        return best;
+    }
+
+    /** A swimmer at the ladder climbs aboard: on deck with the crew (anchored) or back at a free station (under sail). */
+    public boolean takeAboard(Mob mob) {
+        if (sinkingTicks() > 0 || !isAlive()) return false;
+        ShipDesign d = design();
+        if (isAnchored() && anchorOrigin != null) {
+            BlockPos deck = world(new BlockPos(0, d.deck + 1, 0));
+            Vec3 g = nearestGangway(mob.position());
+            if (g == null) return false;
+            // two steps inboard of the gate, on the main deck
+            Vec3 in = new Vec3(deck.getX() + 0.5 - g.x, 0, deck.getZ() + 0.5 - g.z);
+            in = in.lengthSqr() > 1.0E-4 ? in.normalize().scale(2.2) : Vec3.ZERO;
+            mob.teleportTo(g.x + in.x, deck.getY(), g.z + in.z);
+            mob.setDeltaMovement(Vec3.ZERO);
+            if (!crewIds.contains(mob.getUUID())) crewIds.add(mob.getUUID());
+            if (mob instanceof PathfinderMob pm) pm.restrictTo(deck, cls.length / 2 + 4);
+            return true;
+        }
+        if (getPassengers().size() >= d.seats.size()) return false;
+        return mob.startRiding(this, true);
+    }
+
     /** A raider coming back aboard. */
     public boolean reboard(PirateEntity pirate) {
         if (sinkingTicks() > 0 || isAnchored() || getPassengers().size() >= design().seats.size()) return false;
@@ -1155,6 +1244,7 @@ public class ShipEntity extends Entity {
         entityData.set(HIT_TIME, 10);
         lastHurtTick = tickCount;
         if (health() <= cls.maxHealth * 0.2F && health() > 0) fallMast(level);
+        knockOutGun(level, at);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.ZOMBIE_ATTACK_WOODEN_DOOR, SoundSource.NEUTRAL, 1.5F, 0.6F + random.nextFloat() * 0.3F);
         level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.SPRUCE_PLANKS.defaultBlockState()), at.x, at.y, at.z, 24, 0.6, 0.6, 0.6, 0.1);
 

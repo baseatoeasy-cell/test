@@ -6,7 +6,7 @@ open doors and trapdoors. Reports the rooms nobody can enter and the containers 
 import collections
 
 OPENABLE = ("door", "trapdoor", "fence_gate")
-THIN = ("carpet", "pressure_plate", "torch", "button", "rail", "snow")
+THIN = ("carpet", "pressure_plate", "torch", "button", "rail", "snow", "lever")
 
 
 def name(st):
@@ -51,7 +51,7 @@ class Access:
             return False
         n = name(here)
         if n.endswith("stairs") or (n.endswith("slab") and "type=bottom" in here):
-            return passable(self.g((x, y + 2, z))) or True
+            return passable(self.g((x, y + 2, z)))          # feet at +0.5: a player needs 1.8 blocks above that
         if not passable(here):
             return False
         if "ladder" in n:
@@ -146,4 +146,19 @@ class Access:
                 b_ok = (x - dx, y, z - dz) in ok
                 if not (a_ok and b_ok):
                     bad_ways.append(((x, y, z), n, "door side blocked"))
-        return ok, bad_rooms, bad_boxes + bad_ways
+        # every place you can get to, you must be able to leave (no one-way drops into a hold or a cabin)
+        rev = collections.defaultdict(set)
+        for c in ok:
+            for n in self.neighbours(c):
+                rev[n].add(c)
+        back = set(s for s in starts if s in ok)
+        q = collections.deque(back)
+        while q:
+            c = q.popleft()
+            for p in rev[c]:
+                if p not in back:
+                    back.add(p)
+                    q.append(p)
+        # (only aboard: outside the hull, a ledge you drop onto from a gangway just leads to the sea)
+        traps = [(c, name(self.g(c)), "no way back") for c in ok if c not in back and 0 <= c[2] < ship.L and abs(c[0]) <= max(0, ship.rtop(c[2]))]
+        return ok, bad_rooms, bad_boxes + bad_ways + traps

@@ -19,17 +19,20 @@ MC = "minecraft:"
 PALETTES = {
     "pirate": dict(lower="dark_oak_planks", hull="dark_oak_planks", band="black_terracotta", band2="red_terracotta", deck="spruce_planks", wall="dark_oak_planks",
                    trim="stripped_dark_oak_log", fence="dark_oak_fence", stairs="spruce_stairs", slab="spruce_slab", door="dark_oak_door", trapdoor="dark_oak_trapdoor",
-                   sail=["black_wool"], flag=["black_wool", "white_wool"], carpet="red_carpet", bed="red_bed", figure="gold_block", mast="stripped_spruce_log"),
+                   sail=["black_wool"], flag=["black_wool", "white_wool"], carpet="red_carpet", bed="red_bed", figure="gold_block", mast="stripped_spruce_log",
+                   emblem="skull", hammock="comforts:hammock_red|minecraft:red_bed", wale="dark_oak_slab", gallery="stripped_dark_oak_log"),
     "corsair": dict(lower="dark_oak_planks", hull="mangrove_planks", band="black_terracotta", band2="gold_block", deck="spruce_planks", wall="mangrove_planks",
                     trim="stripped_mangrove_log", fence="mangrove_fence", stairs="dark_oak_stairs", slab="dark_oak_slab", door="mangrove_door", trapdoor="mangrove_trapdoor",
-                    sail=["black_wool", "red_wool"], flag=["red_wool", "black_wool"], carpet="black_carpet", bed="black_bed", figure="gold_block", mast="stripped_dark_oak_log"),
+                    sail=["black_wool", "red_wool"], flag=["red_wool", "black_wool"], carpet="black_carpet", bed="black_bed", figure="gold_block", mast="stripped_dark_oak_log",
+                    emblem="skull", hammock="comforts:hammock_black|minecraft:black_bed", wale="dark_oak_slab", gallery="gold_block"),
     "navy": dict(lower="dark_oak_planks", hull="black_terracotta", band="yellow_terracotta", band2="yellow_terracotta", deck="birch_planks", wall="oak_planks",
                  trim="blue_terracotta", fence="spruce_fence", stairs="birch_stairs", slab="birch_slab", door="spruce_door", trapdoor="spruce_trapdoor",
-                 sail=["white_wool"], flag=["blue_wool", "white_wool"], carpet="blue_carpet", bed="blue_bed", figure="gold_block", mast="stripped_oak_log"),
+                 sail=["white_wool"], flag=["blue_wool", "white_wool"], carpet="blue_carpet", bed="blue_bed", figure="gold_block", mast="stripped_oak_log",
+                 emblem=None, wale="smooth_sandstone_slab", gallery="yellow_terracotta", ensign="navy"),
     "merchant": dict(lower="spruce_planks", hull="spruce_planks", band="white_terracotta", band2="green_terracotta", deck="oak_planks", wall="spruce_planks",
                      trim="stripped_spruce_log", fence="oak_fence", stairs="oak_stairs", slab="oak_slab", door="oak_door", trapdoor="oak_trapdoor",
                      sail=["white_wool", "white_wool", "orange_wool"], flag=["lime_wool", "yellow_wool"], carpet="green_carpet", bed="green_bed", figure=None,
-                     mast="stripped_oak_log"),
+                     mast="stripped_oak_log", emblem=None, wale="spruce_slab", gallery="stripped_spruce_log"),
 }
 
 SPECS = {
@@ -51,6 +54,21 @@ PASSABLE_WORDS = ("fence", "stairs", "slab", "ladder", "lantern", "carpet", "can
                   "pressure_plate", "lectern", "stand", "bell", "button", "campfire", "grindstone", "composter", "cauldron")
 
 
+EMBLEMS = {
+    # Jolly Roger for the pirates' main course: skull over crossed bones (w = white)
+    "skull": ["..www..", ".w.w.w.", ".wwwww.", "..www..", "w.w.w.w", ".w...w."],
+}
+
+
+def emblem_pixel(name, x, y, yc, col):
+    rows = EMBLEMS[name]
+    h, w = len(rows), len(rows[0])
+    r, c = int(round(yc + h / 2 - 0.5 - y)), x + w // 2
+    if 0 <= r < h and 0 <= c < w and rows[r][c] == "w":
+        return "white_wool"
+    return col
+
+
 def state(name, **props):
     full = name if ":" in name else MC + name
     if props:
@@ -70,6 +88,8 @@ class Ship:
         self.marks = dict(cannons=[], gunners=[], deck=[], stalls=[], chests=[], fire=[], gangways=[], helm=None, wheel=None, lookout=None, cabin=None,
                           prisoners=[])
         self.mast_floor = []
+        self.sail_rows = []
+        self.mast_top = []
         self.reserved = set()     # walkways (stairs, landings, doorways): never furnished
         self.group = 0            # parts that can go: 1+i = mast i (falls when badly hit), 100+k = cannon k (can be removed)
         self.groups = {}
@@ -169,6 +189,7 @@ class Ship:
         self.furnish()
         self.details()
         self.decorate()
+        self.embellish()
         self.pane_fix()
         self.fence_fix()
         self.stations()
@@ -216,9 +237,9 @@ class Ship:
             for k in (-2, -1, 1, 2):
                 for yy in (base + 1, base + 2):
                     self.reserved.add((dx, yy, inner + k))
-        # stairs up from the waist on both sides
+        # stairs up from the waist on both sides (only one where the hull is narrow: two would box in the door)
         dz = 1 if stern else -1
-        for side in (-1, 1):
+        for side in ((-1, 1) if self.rtop(inner) > 3 else (1,)):
             r = self.rtop(inner)
             x = side * (r - 1) if r >= 2 else side * r
             for k in range(height + 3):
@@ -236,9 +257,18 @@ class Ship:
                 self.air(x, roof + 1, inner)
         # rail along the inner edge, except above the stairs
         r = self.rtop(inner)
+        sx = r - 1 if r >= 2 else r
         for x in range(-r, r + 1):
-            if abs(x) != (r - 1 if r >= 2 else r):
+            if not (abs(x) == sx and (r > 3 or x > 0)):
                 self.put(x, roof + 1, inner, p["fence"])
+        if height < 3:
+            # too low for a cabin: a solid raised deck (no closed-off space nobody can enter)
+            for z in range(z0, z1 + 1):
+                rr = self.rtop(z)
+                for x in range(-rr, rr + 1):
+                    for y in range(base + 1, roof):
+                        if self.get(x, y, z) is None:
+                            self.put(x, y, z, p["deck"])
         return roof
 
     def castles(self):
@@ -308,15 +338,23 @@ class Ship:
                 rh = span // n
                 rows = [(base + k * rh, base + (k + 1) * rh - 2) for k in range(n)]
                 rows[-1] = (rows[-1][0], top - 2)
+            self.sail_rows.append(rows)
+            self.mast_top.append(top)
             for k, (y0, y1) in enumerate(rows):
                 hw = int(round((self.hb + 2) * (1 - 0.22 * k)))
                 for x in range(-hw - 1, hw + 2):
                     self.put(x, y1 + 1, z, state("stripped_spruce_log", axis="x"))
+                emblem = main and k == len(rows) // 2 and p.get("emblem")
                 for y in range(y0, y1 + 1):
+                    v = (y1 - y) / max(1, y1 - y0)            # 0 under the yard, 1 at the foot of the sail
                     for x in range(-hw, hw + 1):
-                        belly = abs(x) <= hw - 2 and y0 < y < y1
+                        u = x / (hw + 0.5)
+                        # the wind fills the sail: a smooth belly, deepest low and in the middle
+                        bulge = 2.3 * (1 - u * u) * math.sin(math.pi * (0.18 + 0.62 * v))
                         col = sails[(k if len(sails) < 3 else (x + hw) // 2) % len(sails)]
-                        self.put(x, y, z + (2 if belly else 1), col)
+                        if emblem:
+                            col = emblem_pixel(p["emblem"], x, y, (y0 + y1) / 2.0, col)
+                        self.put(x, y, z + 1 + int(round(bulge)), col)
             # crow's nest with a ladder up the after side of the mast
             if h >= 15 and main:
                 ny = top - 3
@@ -349,6 +387,7 @@ class Ship:
             yy = y + k // 2
             self.put(0, yy, zmax + k - 1, state("stripped_spruce_log", axis="z"))
             tip = (yy, zmax + k - 1)
+        self.bowsprit_tip = tip
         fz = self.mast_z[-1]
         ftop = self.deck + s["masts"][-1][1] - 2
         for z in range(fz + 3, tip[1]):
@@ -601,7 +640,8 @@ class Ship:
             for yy in range(self.draft - 1, deck + 2):
                 if self.r(z, yy) == r:
                     self.put(side * (r + 1), yy, z, state("ladder", facing="east" if side > 0 else "west", waterlogged="true" if yy < self.draft else "false"))
-            self.air(side * r, deck + 1, z)
+            # a gate in the bulwark: players open it, the crew cannot walk out into the sea
+            self.put(side * r, deck + 1, z, state(p["fence"].replace("fence", "fence_gate"), facing="east" if side > 0 else "west", open="false", in_wall="false", powered="false"))
             self.marks["gangways"].append([side * (r + 1), deck + 1, z])
         # capstan, deck cargo
         zc = self.free_z(self.q_len + 2, self.f_start - 2, 1)
@@ -703,6 +743,7 @@ class Ship:
                 if st in (MC + "bookshelf", MC + "gold_block") and y == cy and self.b.get((x, y + 1, z)) is None:
                     self.try_add([((x, y + 1, z), "supplementaries:candle_holder[candles=3,face=floor,facing=north,lit=true]|minecraft:candle[candles=3,lit=true]")], base)
         # pirates: treasure piled in the cabin and a brig with prisoners in the hold of the big ships
+        self.berths(base)
         if pirate:
             for (x, y, z), st in list(self.b.items()):
                 if "chest" in st and y == deck + 1 and z <= 2:
@@ -717,6 +758,165 @@ class Ship:
                     self.marks["chests"] = [c for c in self.marks["chests"] if c[:3] != [x, 2, z]] + [[x, 2, z, "treasure"]]
             if self.L >= 35:
                 self.brig(base)
+
+    # ---------- relief and life on the outside (never where anybody walks: checked against the reachable cells)
+    def embellish(self):
+        import shipcheck
+        p = self.p
+        deck = self.deck
+        acc = shipcheck.Access(self)
+        ok = acc.reach([tuple(g) for g in self.marks["gangways"]])
+        walk = {(x, y + k, z) for (x, y, z) in ok for k in (0, 1, 2)}
+        gang = {(g[0], g[2]) for g in self.marks["gangways"]}
+
+        def add(c, st, group=None):
+            if self.b.get(c) is not None or c in walk or c in self.reserved:
+                return False
+            old = self.group
+            if group is not None:
+                self.group = group
+            self.put(c[0], c[1], c[2], st)
+            self.group = old
+            return True
+
+        # gunport lids raised above the lower ports (a horizontal plate sticking out of the hull)
+        for (x, y, z, sd) in self.marks["cannons"]:
+            if self.gun and y == self.gun + 1:
+                add((x + sd, y + 1, z), state(p["trapdoor"], facing="east" if sd > 0 else "west", half="bottom", open="false"))
+        # navy chequer: painted ports between the real ones on the yellow band
+        if self.s["pal"] == "navy" and self.gun:
+            g = self.gun + 1
+            guns = {(c[0], c[2]) for c in self.marks["cannons"]}
+            for z in range(2, self.L - 2):
+                r = self.r(z, g)
+                for sd in (-1, 1):
+                    c = (sd * r, g, z)
+                    if self.b.get(c) == MC + p["band"] and z % 3 == 1 and not any((sd * r, z + dz) in guns for dz in (-1, 0, 1)):
+                        self.b[c] = MC + "black_terracotta"
+        # wales: mouldings along the hull under the main deck and at the waterline
+        rows = [deck] + ([self.draft] if deck - self.draft >= 2 else [])     # the painted bands stay visible between them
+        for y in rows:
+            for z in range(self.L):
+                r = self.r(z, y)
+                if r < 1:
+                    continue
+                for sd in (-1, 1):
+                    if (sd * (r + 1), z) not in gang:
+                        add((sd * (r + 1), y, z), state(p["wale"], type="top"))
+        # quarter galleries (glazed boxes on the stern quarters) and a stern walk with its rail
+        ql, qh = self.s["quarter"]
+        if qh >= 3:
+            for z in range(1, min(4, ql - 1)):
+                r = self.rtop(z)
+                for sd in (-1, 1):
+                    x = sd * (r + 1)
+                    add((x, deck + 1, z), p["gallery"])
+                    for y in range(deck + 2, self.q_roof):
+                        add((x, y, z), "glass_pane")
+                    add((x, self.q_roof, z), state(p["wale"], type="bottom"))
+            r = self.rtop(0)
+            for x in range(-r + 1, r):
+                if add((x, deck, -1), state(p["wale"], type="top")):
+                    add((x, deck + 1, -1), p["fence"])
+            for x in range(-r, r + 1):
+                if self.b.get((x, self.q_roof - 1, 0)) not in (None,) and "glass" not in (self.b.get((x, self.q_roof - 1, 0)) or ""):
+                    self.b[(x, self.q_roof - 1, 0)] = MC + p["gallery"] if ":" not in p["gallery"] else p["gallery"]
+        # rigging: shrouds from the lowest yard down to the ship's side behind each mast, stays forward between masts
+        rope = p["fence"]
+        for i, z in enumerate(self.mast_z):
+            rows = self.sail_rows[i]
+            ya = rows[0][1] + 1 if rows else self.mast_top[i] - 2
+            yb = self.mast_floor[i]
+            for sd in (-1, 1):
+                for dzk in (-1, -2, -3):
+                    zb = z + dzk
+                    r = self.r(zb, min(yb, self.deck))
+                    if r < 1:
+                        continue
+                    self.line((sd, ya, z), (sd * (r + 1), yb, zb), rope, add, 1 + i)
+            if i + 1 < len(self.mast_z):
+                nz = self.mast_z[i + 1]
+                nrows = self.sail_rows[i + 1]
+                ny = nrows[0][1] + 1 if nrows else self.mast_top[i + 1] - 4
+                self.line((0, self.mast_top[i], z + 1), (0, ny, nz - 1), rope, add, 1 + i)
+        if getattr(self, "bowsprit_tip", None) and self.mast_z:
+            ty, tz = self.bowsprit_tip
+            z = self.mast_z[-1]
+            self.line((0, self.mast_top[-1], z + 1), (0, ty + 1, tz), rope, add, len(self.mast_z))
+        # fighting tops on the big ships (platform just above the lowest yard)
+        if self.L >= 27:
+            for i, z in enumerate(self.mast_z):
+                rows = self.sail_rows[i]
+                if not rows:
+                    continue
+                y = rows[0][1] + 2
+                for dx in (-1, 0, 1):
+                    for dz in (-1, 0, 1):
+                        if (dx, dz) != (0, 0):
+                            add((dx, y, z + dz), state(p["slab"], type="bottom"), 1 + i)
+        # pennants on every masthead, the colours at the stern
+        f1, f2 = p["flag"]
+        for i, z in enumerate(self.mast_z):
+            top = self.mast_top[i]
+            if self.b.get((0, top + 1, z)) is None:
+                add((0, top + 1, z), state(p["mast"], axis="y"), 1 + i)
+                for k in range(1, 4):
+                    add((0, top + 1, z - k), f1 if k % 2 else f2, 1 + i)
+        roof = self.poop_roof or self.q_roof
+        if roof > deck:
+            pole = [(0, roof + 2, 0), (0, roof + 3, 0), (0, roof + 4, 0)]
+            if all(self.b.get(c) is None for c in pole):
+                for c in pole:
+                    add(c, p["fence"])
+                for k in range(1, 4):
+                    for hh in (3, 4):
+                        add((0, roof + hh, -k), f2 if (hh + k) % 2 else f1)
+
+    def line(self, a, b, st, add, group):
+        """Rope between two points: the cells along the segment (one per step), skipping occupied ones."""
+        n = int(max(abs(b[i] - a[i]) for i in range(3)) * 1.6) + 1
+        seen = set()
+        for k in range(n + 1):
+            t = k / n
+            c = tuple(int(round(a[i] + (b[i] - a[i]) * t)) for i in range(3))
+            if c not in seen:
+                seen.add(c)
+                add(c, st, group)
+
+    def berths(self, base):
+        """Bunks for the crew to rest and heal: beds (Navy, merchants), hammocks (pirates, Comforts mod, beds without it)."""
+        want = {19: 2, 27: 3, 31: 4, 35: 5, 45: 7}.get(self.L, max(2, self.L // 7))
+        pirate = self.s["pal"] in ("pirate", "corsair")
+        kind = self.p.get("hammock") if pirate else None
+        levels = [2] + ([self.gun + 1] if self.gun else [])
+        gunners = {(g[0], g[1], g[2]) for g in self.marks["gunners"]}
+        placed = 0
+        for y in levels:
+            for z in range(3, self.L - 4):
+                if placed >= want:
+                    return
+                if any(abs(z - m) <= 1 or abs(z + 1 - m) <= 1 for m in self.mast_z):
+                    continue
+                for sd in (-1, 1):
+                    inside = [abs(x) for x in range(-self.hb, self.hb + 1) if (x, y, z) in self.interior and (x, y, z + 1) in self.interior]
+                    if not inside:
+                        continue
+                    r = max(inside)
+                    for x in (sd * r, sd * (r - 1)):
+                        foot, head = (x, y, z), (x, y, z + 1)
+                        if foot in gunners or head in gunners or abs(x) < 1:
+                            continue
+                        if kind:
+                            fs = "|".join(o + "[facing=south,part=foot]" for o in kind.split("|"))
+                            hs = "|".join(o + "[facing=south,part=head]" for o in kind.split("|"))
+                        else:
+                            fs = state(self.p["bed"], facing="south", part="foot")
+                            hs = state(self.p["bed"], facing="south", part="head")
+                        if self.try_add([(foot, fs), (head, hs)], base):
+                            placed += 1
+                            break
+                    if placed >= want:
+                        return
 
     def brig(self, base):
         """A cell of iron bars with a door, against the hull in the hold, towards the bow."""
@@ -747,8 +947,10 @@ class Ship:
                 for x, z in ring:
                     cells += [((x, y, z), "iron_bars"), ((x, y + 1, z), "iron_bars")]
                 fac = "east" if sd > 0 else "west"
-                cells += [((door_x, y, door_z), state(self.p["door"], facing=fac, half="lower", hinge="left", open="false")),
-                          ((door_x, y + 1, door_z), state(self.p["door"], facing=fac, half="upper", hinge="left", open="false"))]
+                # an iron door (prisoners cannot open it) and a lever outside, under the deck beams
+                cells += [((door_x, y, door_z), state("iron_door", facing=fac, half="lower", hinge="left", open="false", powered="false")),
+                          ((door_x, y + 1, door_z), state("iron_door", facing=fac, half="upper", hinge="left", open="false", powered="false")),
+                          ((door_x - sd, y + 1, door_z), state("lever", face="ceiling", facing="east" if sd > 0 else "west", powered="false"))]
                 cells.append(((sd * r, y, z0 + 1), "supplementaries:sack|minecraft:brown_wool"))
                 if self.try_add(cells, base):
                     self.marks["prisoners"] += [[sd * (r - 1), y, z0], [sd * (r - 1), y, z0 + 1]]
