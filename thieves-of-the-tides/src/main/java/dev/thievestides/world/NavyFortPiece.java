@@ -147,6 +147,9 @@ public class NavyFortPiece extends StructurePiece {
         BlockPos pos = base.offset(dx, 1, dz);
         if (!box.isInside(pos)) return;
         level.setBlock(pos, ThievesTides.CANNON.get().defaultBlockState().setValue(PirateCannonBlock.FACING, facing), 2);
+        BlockPos foot = pos.relative(facing.getOpposite());
+        if (box.isInside(foot)) level.setBlock(foot, ThievesTides.CANNON.get().defaultBlockState().setValue(PirateCannonBlock.FACING, facing)
+                .setValue(PirateCannonBlock.PART, net.minecraft.world.level.block.state.properties.BedPart.FOOT), 2);
         if (level.getBlockEntity(pos) instanceof PirateCannonBlockEntity cannon) cannon.setCrew(PirateCannonBlockEntity.Crew.NAVY);
     }
 

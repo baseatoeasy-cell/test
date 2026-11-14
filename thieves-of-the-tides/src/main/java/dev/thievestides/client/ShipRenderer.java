@@ -144,9 +144,9 @@ public class ShipRenderer extends EntityRenderer<ShipEntity> {
             pose.translate(design.wheel.getX() - 0.5, design.wheel.getY(), design.wheel.getZ() - 0.5);
             var models = Minecraft.getInstance().getModelManager();
             dispatcher.getModelRenderer().renderModel(pose.last(), vc, null, models.getModel(WHEEL_STAND), 1.0F, 1.0F, 1.0F, light, overlay);
-            pose.translate(0.5, 0.75, 0.0);
+            pose.translate(0.5, 18.5 / 16.0, 0.0);
             pose.mulPose(Axis.ZP.rotationDegrees(ship.wheelAngle(partialTick)));
-            pose.translate(-0.5, -0.75, 0.0);
+            pose.translate(-0.5, -18.5 / 16.0, 0.0);
             dispatcher.getModelRenderer().renderModel(pose.last(), vc, null, models.getModel(WHEEL), 1.0F, 1.0F, 1.0F, light, overlay);
             pose.popPose();
         }

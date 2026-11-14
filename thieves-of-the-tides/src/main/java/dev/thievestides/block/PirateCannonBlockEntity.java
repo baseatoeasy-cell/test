@@ -48,9 +48,13 @@ public class PirateCannonBlockEntity extends BlockEntity {
     public enum Crew { PLAYER, PIRATE, NAVY, MERCHANT }
 
     public static final TagKey<Item> CANNONBALLS = TagKey.create(Registries.ITEM, ThievesTides.id("cannonballs"));
-    public static final float PIVOT_Y = 9.6F / 16.0F;
+    /** Trunnions (barrel elevation axis) in the head block, cannon facing NORTH; the gun turns about the middle of its two blocks. */
+    public static final float TRUNNION_Y = 13.0F / 16.0F, TRUNNION_Z = 11.0F / 16.0F, TRAVERSE_Z = 1.0F;
+    public static final float MAX_TRAVERSE = 35.0F, MIN_PITCH = -8.0F, MAX_PITCH = 35.0F;
+    private static final float MUZZLE = 17.0F / 16.0F;
     private static final double RANGE = 44.0;
-    private static final float ARC = 60.0F;
+    private static final float ARC = MAX_TRAVERSE;
+    private static final double MAN_RANGE = 3.2;
 
     private Crew crew = Crew.PIRATE;
     private boolean powder;
@@ -60,6 +64,8 @@ public class PirateCannonBlockEntity extends BlockEntity {
     private int cooldown = 40;
     private int fuse;
     @Nullable private UUID gunner;
+    /** The player standing at the breech: the gun follows where he looks, left click fires. */
+    @Nullable private UUID manner;
     /** Client: ticks of recoil animation left. */
     public int recoil;
 
@@ -142,17 +148,66 @@ public class PirateCannonBlockEntity extends BlockEntity {
                 say(player, "message.thieves_tides.cannon.loaded", ChatFormatting.GREEN);
                 sync();
             }
-        } else if (powder && ball) {
-            float base = facingYaw();
-            yaw = base + Mth.clamp(Mth.wrapDegrees(player.getYRot() - base), -55.0F, 55.0F);
-            pitch = Mth.clamp(-player.getXRot(), -8.0F, 42.0F);
-            showAimedBarrel();
-            if (held.is(Items.FLINT_AND_STEEL)) held.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
-            lightFuse(player);
+        } else if (player.getUUID().equals(manner)) {
+            release();
         } else {
-            say(player, powder ? "message.thieves_tides.cannon.need_ball" : "message.thieves_tides.cannon.empty", ChatFormatting.GRAY);
+            manner = player.getUUID();
+            showAimedBarrel();
+            sync();
+            say(player, powder && ball ? "message.thieves_tides.cannon.manned_ready" : "message.thieves_tides.cannon.manned", ChatFormatting.GOLD);
         }
         return InteractionResult.CONSUME;
+    }
+
+    private void release() {
+        manner = null;
+        sync();
+    }
+
+    /** Server: the player who left-clicked while manning a cannon (TidesNetwork). */
+    public static void fireManned(Player player) {
+        PirateCannonBlockEntity cannon = mannedBy(player.level(), player);
+        if (cannon == null) return;
+        if (!cannon.powder || !cannon.ball) {
+            say(player, cannon.powder ? "message.thieves_tides.cannon.need_ball" : "message.thieves_tides.cannon.empty", ChatFormatting.GRAY);
+            return;
+        }
+        cannon.aimAlong(player, 1.0F);
+        cannon.gunner = player.getUUID();
+        cannon.fireLoaded((ServerLevel) player.level(), 0.12F);
+    }
+
+    /** The cannon this player is manning (both sides), or null. */
+    @Nullable
+    public static PirateCannonBlockEntity mannedBy(@Nullable Level level, Player player) {
+        if (level == null) return null;
+        BlockPos at = player.blockPosition();
+        for (BlockPos p : BlockPos.betweenClosed(at.offset(-4, -2, -4), at.offset(4, 2, 4))) {
+            if (level.getBlockEntity(p) instanceof PirateCannonBlockEntity c && player.getUUID().equals(c.manner) && c.canMan(player)) return c;
+        }
+        return null;
+    }
+
+    @Nullable
+    public UUID getManner() {
+        return manner;
+    }
+
+    private boolean canMan(Player player) {
+        return player.isAlive() && !player.isSpectator() && player.position().distanceTo(breech()) <= MAN_RANGE;
+    }
+
+    /** Turns the gun towards where the player looks, within its traverse and elevation. */
+    public void aimAlong(Player player, float partial) {
+        float base = facingYaw();
+        yaw = base + Mth.clamp(Mth.wrapDegrees(player.getYRot() - base), -MAX_TRAVERSE, MAX_TRAVERSE);
+        pitch = Mth.clamp(-player.getXRot(), MIN_PITCH, MAX_PITCH);
+    }
+
+    /** Behind the cannon, where its gunner stands. */
+    public Vec3 breech() {
+        Vec3 back = Vec3.atLowerCornerOf(getBlockState().getValue(HorizontalDirectionalBlock.FACING).getOpposite().getNormal());
+        return Vec3.atBottomCenterOf(worldPosition).add(back.scale(1.9));
     }
 
     private static void say(Player player, String key, ChatFormatting color) {
@@ -179,20 +234,28 @@ public class PirateCannonBlockEntity extends BlockEntity {
         return new Vec3(-Mth.sin(y) * Mth.cos(p), Mth.sin(p), Mth.cos(y) * Mth.cos(p));
     }
 
+    /** The trunnions, in the world, for the current aim. */
     private Vec3 pivot() {
-        return new Vec3(worldPosition.getX() + 0.5, worldPosition.getY() + PIVOT_Y, worldPosition.getZ() + 0.5);
+        Vec3 back = Vec3.atLowerCornerOf(getBlockState().getValue(HorizontalDirectionalBlock.FACING).getOpposite().getNormal());
+        Vec3 traverse = Vec3.atBottomCenterOf(worldPosition).add(back.scale(TRAVERSE_Z - 0.5F));
+        float y = yaw * Mth.DEG_TO_RAD;
+        return traverse.add(-Mth.sin(y) * (TRAVERSE_Z - TRUNNION_Z), TRUNNION_Y, Mth.cos(y) * (TRAVERSE_Z - TRUNNION_Z));
     }
 
     private void fireLoaded(ServerLevel level) {
+        fireLoaded(level, 0.25F);
+    }
+
+    private void fireLoaded(ServerLevel level, float spread) {
         Vec3 dir = direction();
-        Vec3 from = pivot().add(dir.scale(1.35));
+        Vec3 from = pivot().add(dir.scale(MUZZLE));
         CannonballEntity shot = new CannonballEntity(level, from.x, from.y, from.z);
         shot.setDamage(20.0F);
         if (gunner != null) {
             Player owner = level.getPlayerByUUID(gunner);
             if (owner != null) shot.setOwner(owner);
         }
-        shot.shoot(dir.x, dir.y, dir.z, 2.4F, 0.6F);
+        shot.shoot(dir.x, dir.y, dir.z, 2.4F, spread);
         level.addFreshEntity(shot);
         Ballistics.blast(level, from, SoundSource.BLOCKS);
         powder = false;
@@ -214,14 +277,25 @@ public class PirateCannonBlockEntity extends BlockEntity {
     public static void clientTick(Level level, BlockPos pos, BlockState state, PirateCannonBlockEntity cannon) {
         if (cannon.recoil > 0) cannon.recoil--;
         if (cannon.fuse > 0 && level.random.nextInt(2) == 0) {
-            level.addParticle(ParticleTypes.SMOKE, pos.getX() + 0.5, pos.getY() + 0.85, pos.getZ() + 0.5, 0.0, 0.03, 0.0);
+            Vec3 v = cannon.pivot().add(cannon.direction().scale(-0.9));
+            level.addParticle(ParticleTypes.SMOKE, v.x, v.y + 0.25, v.z, 0.0, 0.03, 0.0);
         }
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, PirateCannonBlockEntity cannon) {
         ServerLevel server = (ServerLevel) level;
+        if (cannon.manner != null) {
+            Player p = level.getPlayerByUUID(cannon.manner);
+            if (p == null || !cannon.canMan(p) || p.isShiftKeyDown()) {
+                cannon.release();
+            } else if (level.getGameTime() % 10 == 0) {
+                cannon.aimAlong(p, 1.0F);
+                cannon.setChanged();
+            }
+        }
         if (cannon.fuse > 0) {
-            if (cannon.fuse % 4 == 0) server.sendParticles(ParticleTypes.SMALL_FLAME, pos.getX() + 0.5, pos.getY() + 0.85, pos.getZ() + 0.5, 1, 0.02, 0.02, 0.02, 0.0);
+            Vec3 v = cannon.pivot().add(cannon.direction().scale(-0.9));
+            if (cannon.fuse % 4 == 0) server.sendParticles(ParticleTypes.SMALL_FLAME, v.x, v.y + 0.25, v.z, 1, 0.02, 0.02, 0.02, 0.0);
             if (--cannon.fuse == 0) cannon.fireLoaded(server);
             return;
         }
@@ -293,13 +367,14 @@ public class PirateCannonBlockEntity extends BlockEntity {
     }
 
     private void fireAt(ServerLevel level, Entity target) {
-        Vec3 from = pivot();
         Vec3 aim = target.position().add(0, target.getBbHeight() * 0.4, 0);
-        double dx = aim.x - from.x, dz = aim.z - from.z;
-        yaw = (float) (Mth.atan2(dz, dx) * Mth.RAD_TO_DEG) - 90.0F;
-        Vec3 flat = new Vec3(dx, 0, dz).normalize();
-        Vec3 muzzle = from.add(flat.scale(1.35));
-        pitch = (float) Math.toDegrees(Ballistics.fire(level, muzzle, aim, 2.5F, null, 14.0F));
+        Vec3 c = pivot();
+        float base = facingYaw();
+        yaw = base + Mth.clamp(Mth.wrapDegrees((float) (Mth.atan2(aim.z - c.z, aim.x - c.x) * Mth.RAD_TO_DEG) - 90.0F - base), -MAX_TRAVERSE, MAX_TRAVERSE);
+        Vec3 from = pivot();
+        float y = yaw * Mth.DEG_TO_RAD;
+        Vec3 muzzle = from.add(new Vec3(-Mth.sin(y), 0, Mth.cos(y)).scale(MUZZLE));
+        pitch = Mth.clamp((float) Math.toDegrees(Ballistics.fire(level, muzzle, aim, 2.5F, null, 14.0F)), MIN_PITCH, MAX_PITCH);
         showAimedBarrel();
         level.blockEvent(worldPosition, getBlockState().getBlock(), 1, 0);
         sync();
@@ -321,6 +396,7 @@ public class PirateCannonBlockEntity extends BlockEntity {
         tag.putFloat("Yaw", yaw);
         tag.putFloat("Pitch", pitch);
         tag.putInt("Fuse", fuse);
+        if (manner != null) tag.putUUID("Manner", manner);
     }
 
     @Override
@@ -340,6 +416,7 @@ public class PirateCannonBlockEntity extends BlockEntity {
         if (tag.contains("Yaw")) yaw = tag.getFloat("Yaw");
         pitch = tag.getFloat("Pitch");
         fuse = tag.getInt("Fuse");
+        manner = tag.hasUUID("Manner") ? tag.getUUID("Manner") : null;
     }
 
     @Override
@@ -354,6 +431,6 @@ public class PirateCannonBlockEntity extends BlockEntity {
 
     @Override
     public AABB getRenderBoundingBox() {
-        return new AABB(worldPosition).inflate(1.5);
+        return new AABB(worldPosition).inflate(2.5);
     }
 }

@@ -6,13 +6,19 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "thieves_tides:pirate_cannon",
-          "weight": 1
+          "name": "thieves_tides:pirate_cannon"
         }
       ],
       "conditions": [
         {
           "condition": "minecraft:survives_explosion"
+        },
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "thieves_tides:pirate_cannon",
+          "properties": {
+            "part": "head"
+          }
         }
       ]
     }

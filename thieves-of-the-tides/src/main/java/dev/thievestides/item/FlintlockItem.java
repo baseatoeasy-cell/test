@@ -2,26 +2,39 @@ package dev.thievestides.item;
 
 import dev.thievestides.ThievesTides;
 import dev.thievestides.entity.MusketBallEntity;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.ProjectileWeaponItem;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
-import net.minecraft.ChatFormatting;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
+import java.util.function.Consumer;
+import java.util.function.Predicate;
 
-/** Flintlock pistol or musket: one gunpowder per shot, then a reload. */
-public class FlintlockItem extends Item {
+/**
+ * Flintlock pistol or musket. Hold right click to aim (zoom, sights on the crosshair), left click while aiming fires.
+ * One gunpowder per shot, then a reload (item cooldown).
+ * Extends ProjectileWeaponItem and sets the crossbow "Charged" tag while aiming: Epic Fight's crossbow capability
+ * then plays its aiming animation for the musket (data/thieves_tides/capabilities/weapons/musket.json).
+ */
+public class FlintlockItem extends ProjectileWeaponItem {
+    private static final String CHARGED = "Charged";
     private final float damage;
     private final int reload;
     private final boolean isLong;
@@ -39,32 +52,88 @@ public class FlintlockItem extends Item {
     }
 
     @Override
+    public Predicate<ItemStack> getAllSupportedProjectiles() {
+        return stack -> stack.is(Items.GUNPOWDER);
+    }
+
+    @Override
+    public int getDefaultProjectileRange() {
+        return isLong ? 40 : 20;
+    }
+
+    @Override
+    public int getUseDuration(ItemStack stack) {
+        return 72000;
+    }
+
+    @Override
+    public UseAnim getUseAnimation(ItemStack stack) {
+        return UseAnim.NONE;
+    }
+
+    @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
-        ItemStack pistol = player.getItemInHand(hand);
+        ItemStack gun = player.getItemInHand(hand);
+        player.startUsingItem(hand);
+        if (!level.isClientSide && isLong) gun.getOrCreateTag().putBoolean(CHARGED, true);
+        return InteractionResultHolder.consume(gun);
+    }
+
+    @Override
+    public void releaseUsing(ItemStack stack, Level level, LivingEntity entity, int timeLeft) {
+        clearAim(stack);
+    }
+
+    @Override
+    public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
+        if (!level.isClientSide && stack.hasTag() && stack.getTag().getBoolean(CHARGED)) {
+            if (!(entity instanceof LivingEntity living) || !living.isUsingItem() || living.getUseItem() != stack) clearAim(stack);
+        }
+    }
+
+    private static void clearAim(ItemStack stack) {
+        if (stack.hasTag() && stack.getTag().contains(CHARGED)) {
+            stack.getTag().remove(CHARGED);
+            if (stack.getTag().isEmpty()) stack.setTag(null);
+        }
+    }
+
+    @Override
+    public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
+        return slotChanged || !ItemStack.isSameItem(oldStack, newStack);
+    }
+
+    /** Called on the server when the player left-clicks while aiming (see TidesNetwork). */
+    public void fire(Player player) {
+        if (!player.isUsingItem() || !(player.getUseItem().getItem() instanceof FlintlockItem)) return;
+        ItemStack gun = player.getUseItem();
+        InteractionHand hand = player.getUsedItemHand();
+        Level level = player.level();
+        if (player.getCooldowns().isOnCooldown(this)) return;
         boolean free = player.getAbilities().instabuild;
         int powder = free ? 0 : findPowder(player);
         if (!free && powder < 0) {
-            player.playSound(net.minecraft.sounds.SoundEvents.DISPENSER_FAIL, 0.6F, 1.4F);
-            return InteractionResultHolder.fail(pistol);
+            level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.DISPENSER_FAIL, SoundSource.PLAYERS, 0.6F, 1.4F);
+            return;
         }
-        if (!level.isClientSide) {
-            MusketBallEntity ball = new MusketBallEntity(level, player);
-            ball.setDamage(damage);
-            ball.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0F, isLong ? 4.2F : 3.5F, isLong ? 0.4F : 1.0F);
-            level.addFreshEntity(ball);
-            level.playSound(null, player.getX(), player.getY(), player.getZ(), (isLong ? ThievesTides.MUSKET_SHOT : ThievesTides.PISTOL_SHOT).get(), SoundSource.PLAYERS, 1.0F, 1.0F);
-            if (level instanceof ServerLevel server) {
-                float yaw = player.getYRot() * Mth.DEG_TO_RAD;
-                server.sendParticles(ParticleTypes.LARGE_SMOKE, player.getX() - Mth.sin(yaw) * 0.8, player.getEyeY() - 0.2,
-                        player.getZ() + Mth.cos(yaw) * 0.8, 5, 0.05, 0.05, 0.05, 0.01);
-            }
-            if (!free) {
-                player.getInventory().getItem(powder).shrink(1);
-                pistol.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
-            }
+        int aimed = player.getTicksUsingItem();
+        float spread = isLong ? (aimed > 8 ? 0.12F : 0.6F) : (aimed > 6 ? 0.45F : 1.1F);
+        MusketBallEntity ball = new MusketBallEntity(level, player);
+        ball.setDamage(damage);
+        Vec3 eye = player.getEyePosition();
+        ball.setPos(eye.x, eye.y - 0.1, eye.z);
+        ball.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0F, isLong ? 4.6F : 3.6F, spread);
+        level.addFreshEntity(ball);
+        level.playSound(null, player.getX(), player.getY(), player.getZ(), (isLong ? ThievesTides.MUSKET_SHOT : ThievesTides.PISTOL_SHOT).get(), SoundSource.PLAYERS, 1.0F, 1.0F);
+        if (level instanceof ServerLevel server) {
+            Vec3 look = player.getLookAngle();
+            server.sendParticles(ParticleTypes.LARGE_SMOKE, eye.x + look.x * 1.2, eye.y - 0.15 + look.y * 1.2, eye.z + look.z * 1.2, 5, 0.05, 0.05, 0.05, 0.01);
+        }
+        if (!free) {
+            player.getInventory().getItem(powder).shrink(1);
+            gun.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
         }
         player.getCooldowns().addCooldown(this, reload);
-        return InteractionResultHolder.sidedSuccess(pistol, level.isClientSide);
     }
 
     private static int findPowder(Player player) {
@@ -77,5 +146,11 @@ public class FlintlockItem extends Item {
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
         tooltip.add(Component.translatable("item.thieves_tides.flintlock_pistol.tooltip", (int) damage, String.format("%.1f", reload / 20.0F)).withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.translatable("item.thieves_tides.gun.controls").withStyle(ChatFormatting.DARK_GRAY));
+    }
+
+    @Override
+    public void initializeClient(Consumer<IClientItemExtensions> consumer) {
+        consumer.accept(dev.thievestides.client.GunClient.extensions(isLong));
     }
 }

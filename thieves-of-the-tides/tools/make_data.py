@@ -123,7 +123,10 @@ L = {
     "message.thieves_tides.cannon.has_powder": ("The powder is already in", "La poudre est déjà chargée"),
     "message.thieves_tides.cannon.need_powder": ("Load gunpowder first", "Charge d'abord la poudre à canon"),
     "message.thieves_tides.cannon.need_ball": ("Powder loaded: a cannonball is missing", "Poudre chargée : il manque un boulet"),
-    "message.thieves_tides.cannon.loaded": ("Cannon loaded! Look at your target and right-click to fire", "Canon chargé ! Regarde ta cible et fais un clic droit pour tirer"),
+    "message.thieves_tides.cannon.loaded": ("Cannon loaded! Right-click it to man it, then aim and left-click to fire", "Canon chargé ! Clic droit pour le servir, vise puis clic gauche pour tirer"),
+    "message.thieves_tides.cannon.manned": ("You man the cannon: it follows your aim. Load it (gunpowder, then a ball), left-click to fire, sneak to leave", "Tu sers le canon : il suit ta visée. Charge-le (poudre puis boulet), clic gauche pour tirer, accroupis-toi pour le lâcher"),
+    "message.thieves_tides.cannon.manned_ready": ("Cannon loaded: aim and left-click to fire! Sneak to leave", "Canon chargé : vise et clic gauche pour tirer ! Accroupis-toi pour le lâcher"),
+    "item.thieves_tides.gun.controls": ("Hold right-click to aim, left-click while aiming to fire", "Clic droit maintenu : viser — clic gauche en visant : tirer"),
     "message.thieves_tides.cannon.guarded": ("This cannon is served by its crew!", "Ce canon est servi par son équipage !"),
     "message.thieves_tides.cannon.captured": ("Cannon captured: it is yours now", "Canon capturé : il est à toi maintenant"),
     "direction.thieves_tides.north": ("north", "nord"), "direction.thieves_tides.northeast": ("north-east", "nord-est"),
@@ -222,6 +225,8 @@ w(os.path.join(D, "tags", "items", "cannonballs.json"), {"replace": False, "valu
                                                                                      {"id": "supplementaries:cannonball", "required": False}]})
 w(os.path.join(DATA, "minecraft", "tags", "blocks", "mineable", "axe.json"), {"replace": False, "values": [M + "pirate_cannon", M + "ship_wheel"]})
 w(os.path.join(DATA, "minecraft", "tags", "items", "swords.json"), {"replace": False, "values": [M + "pirate_saber", M + "captain_saber", M + "navy_cutlass", M + "great_saber"]})
+# the musket is held and aimed like a crossbow by Epic Fight (FlintlockItem sets the crossbow "Charged" tag while aiming)
+w(os.path.join(D, "capabilities", "weapons", "musket.json"), {"attributes": {"common": {"impact": 0.8}}, "type": "epicfight:crossbow"})
 w(os.path.join(D, "capabilities", "weapons", "great_saber.json"), {"attributes": {"common": {"impact": 2.6, "max_strikes": 3}}, "type": "epicfight:longsword"})
 
 
@@ -262,7 +267,12 @@ table("entities/navy_swordsman", "entity", [pool([item("minecraft:bread", 0, 2)]
 table("entities/navy_officer", "entity", [pool([item("minecraft:emerald", 1, 3)])])
 table("entities/navy_commander", "entity", [pool([item("minecraft:emerald", 3, 6)]), pool([item("minecraft:gold_ingot", 1, 3)])])
 table("entities/merchant", "entity", [pool([item(M + "doubloon", 1, 4)]), pool([item("minecraft:emerald", 0, 2)])])
-table("blocks/ship_wheel", "block", [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": M + "ship_wheel"}], "conditions": [{"condition": "minecraft:survives_explosion"}]}])
+table("blocks/ship_wheel", "block", [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": M + "ship_wheel"}], "conditions": [
+    {"condition": "minecraft:survives_explosion"},
+    {"condition": "minecraft:block_state_property", "block": M + "ship_wheel", "properties": {"half": "lower"}}]}])
+table("blocks/pirate_cannon", "block", [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": M + "pirate_cannon"}], "conditions": [
+    {"condition": "minecraft:survives_explosion"},
+    {"condition": "minecraft:block_state_property", "block": M + "pirate_cannon", "properties": {"part": "head"}}]}])
 table("chests/ship_treasure", "chest", [
     pool([item(M + "doubloon", 4, 12)], rolls=2),
     pool([item("minecraft:gold_ingot", 2, 6, 10), item("minecraft:emerald", 2, 5, 8), item("minecraft:diamond", 1, 3, 4), item("minecraft:gold_nugget", 6, 14, 8),

@@ -2,7 +2,8 @@
  "multipart": [
   {
    "when": {
-    "facing": "north"
+    "facing": "north",
+    "half": "lower"
    },
    "apply": {
     "model": "thieves_tides:block/ship_wheel_stand",
@@ -11,7 +12,8 @@
   },
   {
    "when": {
-    "facing": "north"
+    "facing": "north",
+    "half": "lower"
    },
    "apply": {
     "model": "thieves_tides:block/ship_wheel_wheel",
@@ -20,7 +22,8 @@
   },
   {
    "when": {
-    "facing": "east"
+    "facing": "east",
+    "half": "lower"
    },
    "apply": {
     "model": "thieves_tides:block/ship_wheel_stand",
@@ -29,7 +32,8 @@
   },
   {
    "when": {
-    "facing": "east"
+    "facing": "east",
+    "half": "lower"
    },
    "apply": {
     "model": "thieves_tides:block/ship_wheel_wheel",
@@ -38,7 +42,8 @@
   },
   {
    "when": {
-    "facing": "south"
+    "facing": "south",
+    "half": "lower"
    },
    "apply": {
     "model": "thieves_tides:block/ship_wheel_stand",
@@ -47,7 +52,8 @@
   },
   {
    "when": {
-    "facing": "south"
+    "facing": "south",
+    "half": "lower"
    },
    "apply": {
     "model": "thieves_tides:block/ship_wheel_wheel",
@@ -56,7 +62,8 @@
   },
   {
    "when": {
-    "facing": "west"
+    "facing": "west",
+    "half": "lower"
    },
    "apply": {
     "model": "thieves_tides:block/ship_wheel_stand",
@@ -65,11 +72,20 @@
   },
   {
    "when": {
-    "facing": "west"
+    "facing": "west",
+    "half": "lower"
    },
    "apply": {
     "model": "thieves_tides:block/ship_wheel_wheel",
     "y": 270
+   }
+  },
+  {
+   "when": {
+    "half": "upper"
+   },
+   "apply": {
+    "model": "thieves_tides:block/ship_wheel_empty"
    }
   }
  ]

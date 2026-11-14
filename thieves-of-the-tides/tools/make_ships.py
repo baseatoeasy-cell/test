@@ -389,25 +389,38 @@ class Ship:
                 return [(lo + hi) // 2]
             return [int(round(lo + (hi - lo) * k / (n - 1))) for k in range(n)]
 
-        for z in spots(s["guns_main"], lo + 1, hi - 1):
+        hatch = getattr(self, "hatch1", None)
+        for z0 in spots(s["guns_main"], lo + 1, hi - 1):
             for side in (-1, 1):
-                r = self.rtop(z)
-                x = side * (r - 1)
-                if self.get(x, deck + 1, z) is not None or (x, z) == getattr(self, "hatch1", None):
+                for z in (z0, z0 + 1, z0 - 1, z0 + 2):           # the breech (foot) lies inboard: the gun is two blocks long
+                    r = self.rtop(z)
+                    x = side * (r - 1)
+                    xf = x - side
+                    if self.get(x, deck + 1, z) is None and self.get(xf, deck + 1, z) is None and (x, z) != hatch and (xf, z) != hatch \
+                            and self.get(xf, deck, z) is not None and abs(x) >= 1:
+                        break
+                else:
                     continue
-                self.put(x, deck + 1, z, state(can, facing="east" if side > 0 else "west", barrel="true"))
+                fac = "east" if side > 0 else "west"
+                self.put(x, deck + 1, z, state(can, facing=fac, barrel="true", part="head"))
+                self.put(xf, deck + 1, z, state(can, facing=fac, barrel="true", part="foot"))
                 self.air(side * r, deck + 1, z)
                 self.marks["cannons"].append([x, deck + 1, z, side])
-                self.marks["gunners"].append([side * max(0, r - 2), deck + 1, z])
+                self.marks["gunners"].append([xf - side, deck + 1, z])
         if self.gun:
             g = self.gun + 1
             for z in spots(s["guns_low"], lo - 2, hi + 1):
                 for side in (-1, 1):
                     r = self.r(z, g)
                     x = side * r
-                    self.put(x, g, z, state(can, facing="east" if side > 0 else "west", barrel="true"))
+                    xf = x - side
+                    if self.get(xf, g, z) is not None:
+                        continue
+                    fac = "east" if side > 0 else "west"
+                    self.put(x, g, z, state(can, facing=fac, barrel="true", part="head"))
+                    self.put(xf, g, z, state(can, facing=fac, barrel="true", part="foot"))
                     self.marks["cannons"].append([x, g, z, side])
-                    self.marks["gunners"].append([side * (r - 1), g, z])
+                    self.marks["gunners"].append([xf - side, g, z])
 
     def box_free(self, x, y, z):
         return self.get(x, y, z) is None
@@ -522,9 +535,10 @@ class Ship:
         if self.poop_roof:
             zq = self.q_len - 3
         y = self.q_roof + 1
-        if not self.box_free(0, y, zq) or any(abs(zq - m) <= 1 for m in self.mast_z):
+        if not self.box_free(0, y, zq) or not self.box_free(0, y + 1, zq) or any(abs(zq - m) <= 1 for m in self.mast_z):
             zq -= 2
-        self.put(0, y, zq, state("thieves_tides:ship_wheel", facing="north"))
+        self.put(0, y, zq, state("thieves_tides:ship_wheel", facing="north", half="lower"))
+        self.put(0, y + 1, zq, state("thieves_tides:ship_wheel", facing="north", half="upper"))
         self.marks["wheel"] = [0, y, zq]
         self.marks["helm"] = [0, y, zq - 1]
         # stern lanterns and rudder

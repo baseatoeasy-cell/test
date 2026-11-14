@@ -8,7 +8,8 @@ import numpy as np
 from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from art import ASSETS, Scene, json_model_quads, mix, outline, ramp, rgba, save, shade, sheet, sprite, tex_array, upscale  # noqa: E402
+import gunpose  # noqa: E402
+from art import ROOT, ASSETS, Scene, json_model_quads, mix, outline, ramp, rgba, save, shade, sheet, sprite, tex_array, upscale  # noqa: E402
 
 PREV = os.environ.get("TIDES_PREVIEW", "")
 rng = np.random.default_rng(11)
@@ -546,6 +547,9 @@ def flintlock_model():
     m.box((7.3, 8.7, 0.5), (8.7, 11.3, 11.5), "steel")
     m.box((6.8, 8.8, 0.3), (9.2, 11.2, 1.3), "brass")                 # muzzle ring
     m.box((7.4, 9.4, 0.25), (8.6, 10.6, 0.35), "bore")
+    m.box((7.85, 11.3, 1.4), (8.15, 11.75, 1.9), "brass")             # front bead
+    m.box((7.55, 11.3, 10.3), (7.8, 11.7, 10.8), "dark")              # rear notch
+    m.box((8.2, 11.3, 10.3), (8.45, 11.7, 10.8), "dark")
     m.box((7.1, 7.6, 2.5), (8.9, 9.0, 12.5), "wood")                  # forestock
     m.box((7.6, 7.2, 1.5), (8.4, 7.7, 9.5), "dark")                   # ramrod
     m.box((6.9, 7.5, 5.0), (9.1, 9.1, 6.0), "brass")                  # band
@@ -572,6 +576,9 @@ def musket_model():
     m.box((7.2, 9.2, -12), (8.8, 10.8, 11.5), "steel")
     m.box((7.45, 9.0, -12), (8.55, 11.0, 11.5), "steel")
     m.box((7.5, 9.5, -12.1), (8.5, 10.5, -12), "bore")
+    m.box((7.85, 11.0, -11.2), (8.15, 11.7, -10.5), "brass")          # front sight blade
+    m.box((7.5, 11.0, 8.6), (7.8, 11.7, 9.1), "dark")                 # rear notch
+    m.box((8.2, 11.0, 8.6), (8.5, 11.7, 9.1), "dark")
     m.box((7.2, 7.9, -8), (8.8, 9.3, 12.5), "wood")                   # forestock
     m.box((7.65, 7.5, -10.5), (8.35, 8.0, 6), "dark")                 # ramrod
     for z in (-7.0, -1.0, 5.0):
@@ -626,66 +633,96 @@ CANNON_MATS = [("wood", (104, 68, 40), "wood"), ("iron", (58, 60, 70), "metal"),
                ("wood_dark", (72, 46, 28), "wood"), ("brass", BRASS, "gold")]
 
 
-def cannon_models():
-    names = [x[0] for x in CANNON_MATS]
-    base = JModel("thieves_tides:block/cannon", names)
-    # carriage, cannon facing NORTH (-Z)
-    base.box((4.5, 3, 2), (11.5, 4.5, 15), "wood")                    # bed
-    for x0, x1 in ((3, 5), (11, 13)):
-        base.box((x0, 3, 2.5), (x1, 9.2, 9.5), "wood")                # cheeks, stepped towards the rear
-        base.box((x0, 3, 9.5), (x1, 7.4, 12.5), "wood")
-        base.box((x0, 3, 12.5), (x1, 5.6, 15.5), "wood")
-        base.box((x0 - 0.05, 8.6, 6.6), (x1 + 0.05, 9.4, 9.4), "iron")    # trunnion caps
-    base.box((1.2, 1.7, 3.4), (14.8, 3.3, 5.0), "wood_dark")          # axles
-    base.box((1.2, 1.7, 11.4), (14.8, 3.3, 13.0), "wood_dark")
-    for x0, x1 in ((1, 3), (13, 15)):
-        for zc in (4.2, 12.2):
-            base.box((x0, 0.8, zc - 2.5), (x1, 4.2, zc + 2.5), "wood_dark")   # wheels: crossed boxes = round
-            base.box((x0, 0, zc - 1.7), (x1, 5.0, zc + 1.7), "wood_dark")
-            base.box((x0 - 0.15, 1.9, zc - 0.6), (x1 + 0.15, 3.1, zc + 0.6), "iron")
-    base.box((6.3, 4.5, 11.0), (9.7, 6.0, 14.6), "wood_dark")         # quoin (elevating wedge)
-    base.box((7.5, 5.0, 14.6), (8.5, 5.9, 15.8), "wood_dark")
-    for x0, x1 in ((3.0, 3.4), (12.6, 13.0)):
-        base.box((x0, 5.2, 13.2), (x1, 6.2, 14.2), "iron")            # breeching rings
-    barrel = JModel("thieves_tides:block/cannon", names)
-    cy = 9.6
-    barrel.box((5.6, cy - 2.0, -2.0), (10.4, cy + 2.0, 14.0), "iron")
-    barrel.box((6.0, cy - 2.4, -2.0), (10.0, cy + 2.4, 14.0), "iron")
-    for z0, z1, g in ((12.0, 13.6, 0.5), (6.0, 7.2, 0.35), (1.0, 2.0, 0.25), (-3.2, -1.4, 0.55)):
-        barrel.box((5.6 - g, cy - 2.0 - g * 0.4, z0), (10.4 + g, cy + 2.0 + g * 0.4, z1), "bronze")
-        barrel.box((6.0 - g * 0.4, cy - 2.4 - g, z0), (10.0 + g * 0.4, cy + 2.4 + g, z1), "bronze")
-    barrel.box((6.7, cy - 1.3, -3.26), (9.3, cy + 1.3, -3.2), "bore", faces="n")
-    barrel.box((7.2, cy - 0.8, 14.0), (8.8, cy + 0.8, 15.0), "iron")  # cascabel neck and knob
-    barrel.box((6.9, cy - 1.1, 15.0), (9.1, cy + 1.1, 16.8), "bronze")
-    barrel.box((3.4, cy - 0.75, 7.25), (12.6, cy + 0.75, 8.75), "iron")   # trunnions
-    barrel.box((7.6, cy + 2.4, 11.0), (8.4, cy + 2.9, 11.8), "brass")     # vent
-    return base, barrel, cy
+CANNON_PIVOT = (8.0, 13.0, 11.0)       # trunnion axis (barrel elevation) in the head block, cannon facing NORTH
+CANNON_TRAVERSE = (8.0, 0.0, 16.0)     # the whole gun turns about the middle of its two blocks
 
+
+def octo(m, x0, y0, x1, y1, z0, z1, mat, c):
+    """Rounded prism along Z: two crossed boxes (a square with its corners cut off)."""
+    rx, ry = (x1 - x0) / 2, (y1 - y0) / 2
+    k = 0.72
+    m.box((c[0] - rx, c[1] - ry * k, z0), (c[0] + rx, c[1] + ry * k, z1), mat)
+    m.box((c[0] - rx * k, c[1] - ry, z0), (c[0] + rx * k, c[1] + ry, z1), mat)
+
+
+def cannon_models():
+    """A 24-pounder on a truck carriage, two blocks long: head block z 0..16 (muzzle side), tail block z 16..32."""
+    names = [x[0] for x in CANNON_MATS]
+    carriage = JModel("thieves_tides:block/cannon", names)
+    carriage.box((3.2, 3.6, 3), (12.8, 5.4, 30), "wood")                       # bed
+    for x0, x1 in ((2.0, 4.2), (11.8, 14.0)):
+        carriage.box((x0, 3.6, 3.5), (x1, 12.4, 14.0), "wood")                 # brackets, stepped down towards the rear
+        carriage.box((x0, 3.6, 14.0), (x1, 10.2, 20.5), "wood")
+        carriage.box((x0, 3.6, 20.5), (x1, 7.8, 27.5), "wood")
+        carriage.box((x0, 3.6, 27.5), (x1, 5.8, 30.0), "wood_dark")
+        carriage.box((x0 - 0.05, 11.6, 9.4), (x1 + 0.05, 12.6, 12.6), "iron")  # cap squares over the trunnions
+        carriage.box((x0 - 0.05, 4.2, 4.0), (x1 + 0.05, 4.8, 29.0), "iron")    # iron straps
+    for zc in (7.0, 25.0):
+        carriage.box((0.6, 2.2, zc - 1.1), (15.4, 4.2, zc + 1.1), "wood_dark")  # axletrees
+    for x0, x1 in ((0.0, 2.4), (13.6, 16.0)):
+        for zc, r in ((7.0, 3.6), (25.0, 3.1)):
+            cy = r
+            carriage.box((x0, cy - r * 0.42, zc - r), (x1, cy + r * 0.42, zc + r), "wood_dark")    # trucks: octagon in the YZ plane
+            carriage.box((x0, cy - r, zc - r * 0.42), (x1, cy + r, zc + r * 0.42), "wood_dark")
+            carriage.box((x0, cy - r * 0.72, zc - r * 0.72), (x1, cy + r * 0.72, zc + r * 0.72), "wood_dark")
+            carriage.box((x0 - 0.2, cy - 0.8, zc - 0.8), (x1 + 0.2, cy + 0.8, zc + 0.8), "iron")
+    carriage.box((6.0, 5.4, 21.0), (10.0, 8.2, 27.0), "wood_dark")            # quoin (elevating wedge)
+    carriage.box((7.4, 6.6, 27.0), (8.6, 7.6, 29.0), "wood_dark")
+    for x0, x1 in ((1.4, 2.0), (14.0, 14.6)):
+        carriage.box((x0, 6.4, 23.0), (x1, 7.8, 24.4), "iron")                 # breeching rings
+        carriage.box((x0, 5.0, 4.0), (x1, 6.2, 5.2), "iron")
+    carriage.box((1.2, 6.8, 23.3), (2.0, 7.4, 31.0), "rope")                  # breeching rope, run aft
+    carriage.box((14.0, 6.8, 23.3), (14.8, 7.4, 31.0), "rope")
+
+    barrel = JModel("thieves_tides:block/cannon", names)
+    cx, cy = CANNON_PIVOT[0], CANNON_PIVOT[1]
+    # (z0, z1, radius): reinforce, first and second reinforce, chase, muzzle swell
+    for z0, z1, r, mat in ((19.0, 26.0, 3.7, "iron"), (11.0, 19.0, 3.4, "iron"), (0.0, 11.0, 3.0, "iron"), (-6.0, 0.0, 2.75, "iron")):
+        octo(barrel, cx - r, cy - r, cx + r, cy + r, z0, z1, mat, (cx, cy))
+    for z0, z1, r in ((25.4, 26.6, 4.05), (18.6, 19.6, 3.8), (10.6, 11.6, 3.55), (-0.6, 0.4, 3.2), (-5.0, -3.4, 3.15), (-6.2, -5.4, 3.0)):
+        octo(barrel, cx - r, cy - r, cx + r, cy + r, z0, z1, "bronze", (cx, cy))    # rings and astragals
+    barrel.box((cx - 1.6, cy - 1.6, -6.26), (cx + 1.6, cy + 1.6, -6.2), "bore", faces="n")
+    octo(barrel, cx - 2.2, cy - 2.2, cx + 2.2, cy + 2.2, 26.6, 28.0, "iron", (cx, cy))   # breech and cascabel
+    octo(barrel, cx - 1.2, cy - 1.2, cx + 1.2, cy + 1.2, 28.0, 29.0, "iron", (cx, cy))
+    octo(barrel, cx - 1.5, cy - 1.5, cx + 1.5, cy + 1.5, 29.0, 31.0, "bronze", (cx, cy))
+    barrel.box((1.6, cy - 1.0, 10.0), (14.4, cy + 1.0, 12.0), "iron")                    # trunnions
+    barrel.box((cx - 0.5, cy + 3.6, 22.0), (cx + 0.5, cy + 4.3, 23.0), "brass")         # vent
+    barrel.box((cx - 0.9, cy + 3.3, 13.5), (cx + 0.9, cy + 4.0, 16.5), "bronze")        # dolphin handle
+    return carriage, barrel, cy
 
 WHEEL_MATS = [("wood", (124, 82, 46), "wood"), ("wood_dark", (78, 50, 30), "wood"), ("brass", BRASS, "gold"), ("iron", (62, 64, 74), "metal")]
 
 
+WHEEL_HUB = (8.0, 18.5, 2.0)          # where the helmsman's hands meet the spokes; the wheel faces NORTH (the helmsman)
+
+
 def wheel_models():
+    """Ship's wheel on a tall pedestal: two blocks high so a standing helmsman holds the upper spokes at chest height."""
     names = [x[0] for x in WHEEL_MATS]
     stand = JModel("thieves_tides:block/ship_wheel", names)
-    # front (towards the helmsman) = NORTH
-    stand.box((5, 0, 7), (11, 1.2, 12.5), "wood_dark")
-    stand.box((6.2, 1.2, 8), (9.8, 9.5, 11.5), "wood")
-    stand.box((5.8, 9.5, 7.6), (10.2, 13.6, 11.9), "wood")
-    stand.box((5.6, 12.6, 7.4), (10.4, 13.8, 12.1), "wood_dark")
-    stand.box((7.3, 11.3, 5.0), (8.7, 12.7, 7.8), "iron")             # axle
+    hx, hy, hz = WHEEL_HUB
+    stand.box((4.0, 0, 5.5), (12.0, 1.4, 14.5), "wood_dark")                  # foot
+    stand.box((5.2, 1.4, 6.5), (10.8, 3.0, 13.5), "wood")
+    stand.box((6.2, 3.0, 7.5), (9.8, 15.0, 12.5), "wood")                      # post
+    stand.box((5.8, 7.0, 7.1), (10.2, 8.2, 12.9), "wood_dark")                 # mouldings
+    stand.box((5.8, 13.0, 7.1), (10.2, 14.2, 12.9), "wood_dark")
+    stand.box((5.4, 15.0, 4.0), (10.6, 22.0, 13.0), "wood")                    # head of the pedestal (drum)
+    stand.box((5.0, 21.4, 3.6), (11.0, 22.6, 13.4), "wood_dark")
+    stand.box((7.3, hy - 0.7, 1.6), (8.7, hy + 0.7, 4.0), "iron")             # axle
     wheel = JModel("thieves_tides:block/ship_wheel", names)
-    c = [8, 12, 6]
-    r = 5.2
-    seg = 4.6
+    c = [hx, hy, hz]
+    r = 5.6
+    seg = 4.8
+    z0, z1 = hz - 0.7, hz + 0.7
     for ang in (0, 45):
-        wheel.box((8 - seg / 2, 12 + r - 0.6, 5.3), (8 + seg / 2, 12 + r + 0.6, 6.7), "wood", rot=(c, "z", ang))
-        wheel.box((8 - seg / 2, 12 - r - 0.6, 5.3), (8 + seg / 2, 12 - r + 0.6, 6.7), "wood", rot=(c, "z", ang))
-        wheel.box((8 + r - 0.6, 12 - seg / 2, 5.3), (8 + r + 0.6, 12 + seg / 2, 6.7), "wood", rot=(c, "z", ang))
-        wheel.box((8 - r - 0.6, 12 - seg / 2, 5.3), (8 - r + 0.6, 12 + seg / 2, 6.7), "wood", rot=(c, "z", ang))
-        wheel.box((7.55, 12 - r - 2.4, 5.55), (8.45, 12 + r + 2.4, 6.45), "wood_dark", rot=(c, "z", ang))     # spokes + handles
-        wheel.box((8 - r - 2.4, 11.55, 5.55), (8 + r + 2.4, 12.45, 6.45), "wood_dark", rot=(c, "z", ang))
-    wheel.box((6.8, 10.8, 5.0), (9.2, 13.2, 7.0), "brass")            # hub
+        wheel.box((hx - seg / 2, hy + r - 0.6, z0), (hx + seg / 2, hy + r + 0.6, z1), "wood", rot=(c, "z", ang))
+        wheel.box((hx - seg / 2, hy - r - 0.6, z0), (hx + seg / 2, hy - r + 0.6, z1), "wood", rot=(c, "z", ang))
+        wheel.box((hx + r - 0.6, hy - seg / 2, z0), (hx + r + 0.6, hy + seg / 2, z1), "wood", rot=(c, "z", ang))
+        wheel.box((hx - r - 0.6, hy - seg / 2, z0), (hx - r + 0.6, hy + seg / 2, z1), "wood", rot=(c, "z", ang))
+        wheel.box((hx - 0.45, hy - r - 2.6, z0 + 0.25), (hx + 0.45, hy + r + 2.6, z1 - 0.25), "wood_dark", rot=(c, "z", ang))   # spokes + handles
+        wheel.box((hx - r - 2.6, hy - 0.45, z0 + 0.25), (hx + r + 2.6, hy + 0.45, z1 - 0.25), "wood_dark", rot=(c, "z", ang))
+    wheel.box((hx - 1.3, hy - 1.3, z0 - 0.3), (hx + 1.3, hy + 1.3, z1 + 0.3), "brass")      # hub
+    wheel.box((hx - 0.4, hy + r + 1.6, z0 + 0.1), (hx + 0.4, hy + r + 2.7, z1 - 0.1), "brass")   # king spoke mark
     return stand, wheel
 
 
@@ -693,10 +730,6 @@ def main():
     prev = []
     # ---------------- sprites
     sprites = {
-        "pirate_saber": saber((170, 176, 188), (88, 84, 92), LEATHER, (120, 116, 124), curve=3.2, notch=True),
-        "captain_saber": saber((196, 204, 220), GOLD, (132, 26, 32), GOLD, curve=3.6, width=1.08, guard_style="basket", gem=(214, 40, 60), etch=(232, 190, 80)),
-        "navy_cutlass": saber((206, 212, 226), BRASS, NAVY, BRASS, curve=1.6, guard_style="bow"),
-        "great_saber": saber((214, 220, 234), GOLD, (30, 40, 84), GOLD, curve=2.2, length=1.08, width=1.22, guard_style="basket", gem=(60, 120, 220), etch=(226, 186, 76)),
         "flintlock_pistol": flintlock_sprite(False),
         "musket": flintlock_sprite(True),
         "rum": rum_sprite(),
@@ -710,11 +743,7 @@ def main():
     for name, img in sprites.items():
         save(img, "item", name + ".png")
         prev.append(img)
-    for old in ("captain_saber", "pirate_saber"):
-        pass
-    # ---------------- flat models
-    for name in ("pirate_saber", "captain_saber", "navy_cutlass", "great_saber"):
-        write_model(name, {"parent": "minecraft:item/handheld", "textures": {"layer0": "thieves_tides:item/" + name}})
+    # ---------------- flat models (sabers: tools/make_sabers.py)
     for name in ("cannonball", "captain_medallion", "wanted_poster", "navy_contract"):
         write_model(name, {"parent": "minecraft:item/generated", "textures": {"layer0": "thieves_tides:item/" + name}})
     write_model("doubloon", {"parent": "minecraft:item/generated", "textures": {"layer0": "thieves_tides:item/doubloon"},
@@ -725,34 +754,54 @@ def main():
     # ---------------- 3D items
     gun_tex = material_texture(GUN_MATS, 5)
     save(gun_tex, "item", "flintlock_3d.png")
+    gp = gunpose.guns()
+    gunpose.java(gp, os.path.join(ROOT, "src/main/java/dev/thievestides/client/GunPoses.java"))
     fm = flintlock_model()
-    fmodel = fm.model(hand_display((8, 5.2, 13.2), 1.0, first=(0.5, 3.5, 1.5)))
+    pdisp = hand_display((8, 5.2, 13.2), 0.65)
+    pdisp["firstperson_righthand"] = pdisp["firstperson_lefthand"] = gp["flintlock_pistol"]["first"]
+    fmodel = fm.model(pdisp)
     separate("flintlock_pistol", "flintlock_pistol", fmodel)
     mm = musket_model()
-    mmodel = mm.model(hand_display((8, 7.6, 13.0), 1.0, first=(0.5, 3.0, -3.0)))
+    mdisp = {"thirdperson_righthand": gp["musket"]["third"], "thirdperson_lefthand": gp["musket"]["third"],
+             "firstperson_righthand": gp["musket"]["first"], "firstperson_lefthand": gp["musket"]["first"]}
+    mmodel = mm.model(mdisp)
     separate("musket", "musket", mmodel)
+    # Epic Fight: keep the vanilla first-person view for the guns (aim down sights); the musket is held like a crossbow
+    os.makedirs(os.path.join(ASSETS, "item_skins"), exist_ok=True)
+    for n, r in (("flintlock_pistol", "minecraft:base"), ("musket", "minecraft:ranged")):
+        with open(os.path.join(ASSETS, "item_skins", n + ".json"), "w") as f:
+            json.dump({"renderer": r, "force_vanilla_first_person": True}, f, indent=1)
     rum_tex = material_texture(RUM_MATS, 9)
     save(rum_tex, "item", "rum_3d.png")
     rm = rum_model()
-    rmodel = rm.model(hand_display((8, 3.2, 8), 0.9, first=(0.0, 3.0, 0.0), rot=(90, 0, 0)))
+    rdisp = {"thirdperson_righthand": gp["rum"]["third"], "thirdperson_lefthand": gp["rum"]["third"],
+             "firstperson_righthand": gp["rum"]["first"], "firstperson_lefthand": gp["rum"]["first"]}
+    rmodel = rm.model(rdisp)
     separate("rum", "rum", rmodel)
     # ---------------- blocks
     can_tex = material_texture(CANNON_MATS, 21)
     save(can_tex, "block", "cannon.png")
-    base, barrel, cy = cannon_models()
+    carriage, barrel, cy = cannon_models()
     block_display = {
-        "gui": {"rotation": [30, 225, 0], "translation": [0, 0.5, 0], "scale": [0.62, 0.62, 0.62]},
-        "ground": {"rotation": [0, 0, 0], "translation": [0, 3, 0], "scale": [0.3, 0.3, 0.3]},
-        "fixed": {"rotation": [0, 0, 0], "translation": [0, 0, 0], "scale": [0.5, 0.5, 0.5]},
-        "thirdperson_righthand": {"rotation": [75, 45, 0], "translation": [0, 2.5, 0], "scale": [0.375, 0.375, 0.375]},
-        "firstperson_righthand": {"rotation": [0, 45, 0], "translation": [0, 0, 0], "scale": [0.4, 0.4, 0.4]},
-        "firstperson_lefthand": {"rotation": [0, 225, 0], "translation": [0, 0, 0], "scale": [0.4, 0.4, 0.4]},
+        "gui": {"rotation": [30, 225, 0], "translation": [-1.5, -1.0, 0], "scale": [0.42, 0.42, 0.42]},
+        "ground": {"rotation": [0, 0, 0], "translation": [0, 3, 0], "scale": [0.25, 0.25, 0.25]},
+        "fixed": {"rotation": [0, 90, 0], "translation": [0, 0, 0], "scale": [0.4, 0.4, 0.4]},
+        "thirdperson_righthand": {"rotation": [75, 45, 0], "translation": [0, 2.5, 0], "scale": [0.3, 0.3, 0.3]},
+        "firstperson_righthand": {"rotation": [0, 45, 0], "translation": [0, 0, 0], "scale": [0.3, 0.3, 0.3]},
+        "firstperson_lefthand": {"rotation": [0, 225, 0], "translation": [0, 0, 0], "scale": [0.3, 0.3, 0.3]},
     }
-    write_model("cannon_base", base.model(extra={"parent": "minecraft:block/block", "render_type": "minecraft:cutout"}), "block")
+    write_model("cannon_carriage", carriage.model(extra={"parent": "minecraft:block/block", "render_type": "minecraft:cutout"}), "block")
     write_model("cannon_barrel", barrel.model(extra={"parent": "minecraft:block/block", "render_type": "minecraft:cutout"}), "block")
     full = JModel("thieves_tides:block/cannon", [x[0] for x in CANNON_MATS])
-    full.elements = base.elements + barrel.elements
+    full.elements = carriage.elements + barrel.elements
+    write_model("cannon_full", full.model(extra={"parent": "minecraft:block/block", "render_type": "minecraft:cutout"}), "block")
     write_model("pirate_cannon", full.model(block_display, extra={"parent": "minecraft:block/block"}))
+    write_model("empty", {"textures": {"particle": "thieves_tides:block/cannon"}, "elements": []}, "block")
+    write_model("ship_wheel_empty", {"textures": {"particle": "thieves_tides:block/ship_wheel"}, "elements": []}, "block")
+    for old in ("cannon_base",):
+        op = os.path.join(ASSETS, "models", "block", old + ".json")
+        if os.path.exists(op):
+            os.remove(op)
     wheel_tex = material_texture(WHEEL_MATS, 33)
     save(wheel_tex, "block", "ship_wheel.png")
     stand, wheel = wheel_models()
@@ -761,17 +810,21 @@ def main():
     wfull = JModel("thieves_tides:block/ship_wheel", [x[0] for x in WHEEL_MATS])
     wfull.elements = stand.elements + wheel.elements
     wdisp = dict(block_display)
-    wdisp["gui"] = {"rotation": [20, 205, 0], "translation": [0, -2.5, 0], "scale": [0.6, 0.6, 0.6]}
+    wdisp["gui"] = {"rotation": [20, 205, 0], "translation": [0, -3.5, 0], "scale": [0.45, 0.45, 0.45]}
     write_model("ship_wheel", wfull.model(wdisp, extra={"parent": "minecraft:block/block"}))
-    # blockstates
+    # blockstates: the head of the cannon draws the whole gun (the tail block is only collision);
+    # barrel=false -> drawn aimed by the block entity renderer. The wheel's lower half draws the whole wheel.
     rots = {"north": 0, "east": 90, "south": 180, "west": 270}
-    cannon_state = {"multipart": []}
+    cannon_state = {"variants": {}}
     wheel_state = {"multipart": []}
     for facing, y in rots.items():
-        cannon_state["multipart"].append({"when": {"facing": facing}, "apply": {"model": "thieves_tides:block/cannon_base", "y": y}})
-        cannon_state["multipart"].append({"when": {"facing": facing, "barrel": "true"}, "apply": {"model": "thieves_tides:block/cannon_barrel", "y": y}})
-        wheel_state["multipart"].append({"when": {"facing": facing}, "apply": {"model": "thieves_tides:block/ship_wheel_stand", "y": y}})
-        wheel_state["multipart"].append({"when": {"facing": facing}, "apply": {"model": "thieves_tides:block/ship_wheel_wheel", "y": y}})
+        for barrel_v in ("true", "false"):
+            for part in ("head", "tail"):
+                model = "thieves_tides:block/cannon_full" if part == "head" and barrel_v == "true" else "thieves_tides:block/empty"
+                cannon_state["variants"]["barrel=%s,facing=%s,part=%s" % (barrel_v, facing, part)] = {"model": model, "y": y}
+        wheel_state["multipart"].append({"when": {"facing": facing, "half": "lower"}, "apply": {"model": "thieves_tides:block/ship_wheel_stand", "y": y}})
+        wheel_state["multipart"].append({"when": {"facing": facing, "half": "lower"}, "apply": {"model": "thieves_tides:block/ship_wheel_wheel", "y": y}})
+    wheel_state["multipart"].append({"when": {"half": "upper"}, "apply": {"model": "thieves_tides:block/ship_wheel_empty"}})
     for name, st in (("pirate_cannon", cannon_state), ("ship_wheel", wheel_state)):
         with open(os.path.join(ASSETS, "blockstates", name + ".json"), "w") as f:
             json.dump(st, f, indent=1)
@@ -783,8 +836,8 @@ def main():
         preview_model(fmodel, gun_tex, os.path.join(PREV, "flintlock3d.png"), scale=16, center=(8, 8, 8))
         preview_model(mmodel, gun_tex, os.path.join(PREV, "musket3d.png"), scale=8, center=(8, 8, 4))
         preview_model(rmodel, rum_tex, os.path.join(PREV, "rum3d.png"), scale=18, center=(8, 6.5, 8))
-        preview_model(full.model(), can_tex, os.path.join(PREV, "cannon3d.png"), scale=13, center=(8, 6, 7), yaw=215)
-        preview_model(wfull.model(), wheel_tex, os.path.join(PREV, "wheel3d.png"), scale=11, center=(8, 9, 8), yaw=200)
+        preview_model(full.model(), can_tex, os.path.join(PREV, "cannon3d.png"), scale=7, center=(8, 8, 14), yaw=215)
+        preview_model(wfull.model(), wheel_tex, os.path.join(PREV, "wheel3d.png"), scale=8, center=(8, 13, 8), yaw=200)
     print("items ok")
 
 

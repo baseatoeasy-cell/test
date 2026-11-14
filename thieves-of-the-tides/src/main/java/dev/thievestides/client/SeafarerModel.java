@@ -144,18 +144,22 @@ public class SeafarerModel<T extends Mob & Seafarer> extends HumanoidModel<T> {
         }
         if (gun && !put) {
             if (entity.isAiming()) {
-                rightArm.xRot = -Mth.HALF_PI + head.xRot;
-                rightArm.yRot = -0.1F + head.yRot;
                 if (longGun) {
-                    leftArm.xRot = -Mth.HALF_PI + head.xRot;
-                    leftArm.yRot = 0.5F + head.yRot;
+                    // same hold as the vanilla crossbow: the musket's item transform is crossbow-equivalent (tools/gunpose.py)
+                    rightArm.xRot = -Mth.HALF_PI + head.xRot + 0.1F;
+                    rightArm.yRot = -0.3F + head.yRot;
+                    leftArm.xRot = -1.5F + head.xRot;
+                    leftArm.yRot = 0.6F + head.yRot;
+                } else {
+                    rightArm.xRot = -Mth.HALF_PI + head.xRot;
+                    rightArm.yRot = -0.1F + head.yRot;
                 }
             } else if (longGun) {
-                // musket carried low across the body
-                rightArm.xRot = -0.55F;
+                // musket at the low ready, both hands on it
+                rightArm.xRot = -1.05F;
                 rightArm.yRot = -0.25F;
-                leftArm.xRot = -0.8F;
-                leftArm.yRot = 0.55F;
+                leftArm.xRot = -1.15F;
+                leftArm.yRot = 0.6F;
             }
         }
 

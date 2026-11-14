@@ -332,6 +332,10 @@ public class PirateIslandPiece extends StructurePiece {
             Direction facing = Direction.fromYRot(Math.toDegrees(a) - 90.0);
             put(level, chunkBox, pos.below(), Blocks.SPRUCE_PLANKS.defaultBlockState());
             put(level, chunkBox, pos, ThievesTides.CANNON.get().defaultBlockState().setValue(PirateCannonBlock.FACING, facing));
+            BlockPos foot = pos.relative(facing.getOpposite());
+            put(level, chunkBox, foot.below(), Blocks.SPRUCE_PLANKS.defaultBlockState());
+            put(level, chunkBox, foot, ThievesTides.CANNON.get().defaultBlockState().setValue(PirateCannonBlock.FACING, facing)
+                    .setValue(PirateCannonBlock.PART, net.minecraft.world.level.block.state.properties.BedPart.FOOT));
         }
     }
 

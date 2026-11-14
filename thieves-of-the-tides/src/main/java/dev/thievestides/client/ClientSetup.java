@@ -30,6 +30,7 @@ public final class ClientSetup {
 
     @SubscribeEvent
     public static void models(ModelEvent.RegisterAdditional event) {
+        event.register(CannonRenderer.CARRIAGE);
         event.register(CannonRenderer.BARREL);
         event.register(ShipRenderer.WHEEL_STAND);
         event.register(ShipRenderer.WHEEL);
