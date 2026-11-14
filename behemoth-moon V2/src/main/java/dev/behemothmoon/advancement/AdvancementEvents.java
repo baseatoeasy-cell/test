@@ -75,6 +75,7 @@ public final class AdvancementEvents {
             Map.entry("selenian_emissary", Rarity.LEGENDARY),
             Map.entry("chronicles", Rarity.EPIC),
             Map.entry("selenian_altar", Rarity.LEGENDARY),
+            Map.entry("behemoon", Rarity.LEGENDARY),
             Map.entry("well_fought", Rarity.LEGENDARY),
             Map.entry("survived_behemoth_moon", Rarity.EPIC),
             Map.entry("behemoth_hunter", Rarity.EPIC),

@@ -1,4 +1,4 @@
-# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v2.7.0
+# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v2.8.0
 
 Ajoute **une 4ᵉ lune** à Enhanced Celestials, sans toucher aux siennes (Blood, Blue, Harvest et leurs versions « Super » restent intactes), un **Happy Day** le lendemain, et deux objets pour suivre les lunes.
 
@@ -328,6 +328,19 @@ Tout s'applique **en direct**, sauf les réglages marqués `[WORLD RESTART]` (ch
   - **L'explosion de lumière** : flash, tonnerre, souffle (sans dégâts), le faisceau **jaillit plus large** puis se stabilise, une **onde de choc lumineuse** roule sur le sol jusqu'à ~14 blocs, et **toutes les créatures et objets à moins de 12 blocs sont projetés en arrière** (moins fort de loin, joueurs compris sauf en vol créatif).
   - **L'aura** : un grand halo turquoise tourne lentement sur la dalle, avec un anneau de runes qui tourne dans l'autre sens à son bord et un cœur lumineux au centre, qui respirent avec le faisceau.
   - Les Chroniques préviennent : « Recule-toi : son réveil repousse tout ce qui l'entoure. »
+
+### v2.8.0 — Béhémoon, le squelette de la dimension
+- **La dimension `behemothmoon:behemoon`** : relief façon Overworld, roche de **pierre lunaire** partout en profondeur, grottes et canyons, 4 biomes :
+  - **Val sélénien** (Séléniens) : herbe vert de jade, rivières **turquoise** sur sable blanc, ciel lumineux et **un second soleil** turquoise qui suit le premier sur sa propre trajectoire (visible seulement dans ce biome) ;
+  - **Mers de Régolithe** (Croissant) : mers **violettes et translucides**, îles et dunes de **régolithe** (sable violet-gris qui tombe), ciel gris-orangé ; une bande de dunes sépare toujours les Séléniens de la Légion ;
+  - **Terres écarlates** (Légion) : **cendre écarlate** sur pierre noire, ciel rouge sang, brouillard sombre, **lacs de lave**, cendres qui volent ;
+  - **Mer écarlate** (Légion) : mer **rouge**.
+  - Pas encore de mobs, d'arbres ni de structures : c'est le squelette (étapes suivantes : biome par biome).
+- **Le voyage (façon Bifrost)** : reste **immobile 3 secondes** dans le faisceau d'un autel réveillé (barre de progression) ; la lumière te soulève, de plus en plus vite (≈ 65 blocs en 3,5 s), le champ de vision s'élargit, des traînées de lumière défilent, l'écran se remplit de turquoise puis de blanc… puis tu redescends lentement (chute lente) dans le faisceau de l'autel d'arrivée, titre « ☾ Behemoon ☾ ».
+- **L'autel lunaire** : construit (déjà réveillé) dans le Val sélénien la première fois que quelqu'un arrive ; il ramène chacun **à l'autel d'où il est parti** (ou au spawn si cet autel n'existe plus). Après l'arrivée, il faut sortir du faisceau avant qu'il puisse te reprendre.
+- **Aucune autre route** : tout autre changement de dimension vers ou depuis Béhémoon est annulé (**Waystones**, portails, commandes…), sauf pour un opérateur en mode créatif. Mourir là-haut te ramène à ton point de réapparition.
+- 3 blocs : pierre lunaire (pioche), régolithe et cendre écarlate (pelle). Haut fait « Porté par la lumière » (32 hauts faits). Chroniques : le chemin explique le voyage.
+- Commande de test : `/behemothmoon behemoon` (la lumière t'emporte tout de suite, aller ou retour).
 
 ## 🗺 Feuille de route (idées notées pour plus tard)
 - **La dimension Béhémoon** (endgame) : trois biomes aux transitions propres — Séléniens (plaines, forêts, rivières turquoise, deux soleils, Jardin de Jade et Temple du Grand Gardien, villages avec métiers, écuries, ateliers de magie, fermes, forges, mine), Peuple du Croissant (Mers de Régolithe violettes et transparentes, ciel gris/orange, arbres violets, camps sur îles, bateaux, marchés ; marchand, explorateur, assassin, mage ; l'ancien chef devenu monstre des grottes), Légion Écarlate (terre morne, ciel rouge, lacs de lave, dragons, arbres rouge sang, camps de guerre, navires sur une mer rouge, prisons de Séléniens, donjon de Korvath et Ysmera, château du Chef des Légions). Eau turquoise / violette / rouge. Cela veut dire : **nouveaux blocs, bois, arbres et pousses, minerais, mobs passifs et hostiles, nouvelles mécaniques**.

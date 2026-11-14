@@ -20,7 +20,7 @@ import java.util.function.Supplier;
 public final class BMNetwork {
 
     /** Bumped whenever a packet changes: client and server must run the same version of the mod. */
-    private static final String PROTOCOL = "8";
+    private static final String PROTOCOL = "9";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             BehemothMoon.id("main"), () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
 
@@ -44,6 +44,31 @@ public final class BMNetwork {
                 Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(7, EmissaryAction.class, EmissaryAction::encode, EmissaryAction::decode, EmissaryAction::handle,
                 Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(8, BifrostFx.class, BifrostFx::encode, BifrostFx::decode, BifrostFx::handle,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+    }
+
+    /** The light's journey on this player's screen: 0 = the ascent begins, 1 = arrived (the light fades). */
+    public static void bifrost(ServerPlayer player, int mode) {
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new BifrostFx(mode));
+    }
+
+    /** Server -> client: the journey through the light (BifrostOverlay). */
+    public record BifrostFx(int mode) {
+
+        public static void encode(BifrostFx msg, FriendlyByteBuf buf) {
+            buf.writeVarInt(msg.mode);
+        }
+
+        public static BifrostFx decode(FriendlyByteBuf buf) {
+            return new BifrostFx(buf.readVarInt());
+        }
+
+        public static void handle(BifrostFx msg, Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
+                    () -> () -> dev.behemothmoon.client.BifrostOverlay.start(msg.mode)));
+            ctx.get().setPacketHandled(true);
+        }
     }
 
     public static void openEmissary(ServerPlayer player, int entityId, int kind, int variant, boolean hasBook, boolean hasHeart) {

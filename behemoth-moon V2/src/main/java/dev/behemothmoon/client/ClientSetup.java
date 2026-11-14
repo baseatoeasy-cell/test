@@ -49,6 +49,11 @@ public final class ClientSetup {
     }
 
     @SubscribeEvent
+    public static void onRegisterDimensionEffects(net.minecraftforge.client.event.RegisterDimensionSpecialEffectsEvent event) {
+        event.register(dev.behemothmoon.BehemothMoon.id("behemoon"), new BehemoonSky.Effects());
+    }
+
+    @SubscribeEvent
     public static void onRegisterLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(dev.behemothmoon.client.model.BehemothRavagerModel.LAYER,
                 dev.behemothmoon.client.model.BehemothRavagerModel::createBodyLayer);

@@ -255,7 +255,7 @@ public class ChroniclesScreen extends Screen {
             case PATH -> {
                 out.add(new Para(t("path.p1"), INK, false));
                 out.add(new Divider());
-                for (int i = 2; i <= 6; i++) {
+                for (int i = 2; i <= 7; i++) {
                     keepTogether(out, new Para(t("path.p" + i), INK, false), new Spacer(3)); // a step never splits
                 }
                 // each drawing stays on one page with its legend

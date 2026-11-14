@@ -59,6 +59,11 @@ public final class BMCommand {
                         .then(Commands.literal("dawn").executes(ctx -> presence(ctx.getSource(), dev.behemothmoon.world.WatcherEvents.DAWN)))
                         .then(Commands.literal("dusk").executes(ctx -> presence(ctx.getSource(), dev.behemothmoon.world.WatcherEvents.DUSK)))
                         .then(Commands.literal("none").executes(ctx -> presence(ctx.getSource(), dev.behemothmoon.world.WatcherEvents.NONE))))
+                .then(Commands.literal("behemoon").executes(ctx -> {
+                    net.minecraft.server.level.ServerPlayer player = ctx.getSource().getPlayerOrException();
+                    dev.behemothmoon.world.BifrostTravel.sendNow(player);
+                    return 1;
+                }))
                 .then(Commands.literal("explorers")
                         .executes(ctx -> travellers(ctx.getSource(), false))
                         .then(Commands.literal("near").executes(ctx -> travellers(ctx.getSource(), false)))
@@ -97,6 +102,7 @@ public final class BMCommand {
                 .append(line("/behemothmoon wave <n>", "jump to wave n of the Behemoth Moon (test)"))
                 .append(line("/behemothmoon presence <dawn|dusk|none>", "force the Presence of this day (dawn) or night (dusk) (test)"))
                 .append(line("/behemothmoon kills <n>", "set your moon kills, then /behemothmoon happyday start (test the tiers)"))
+                .append(line("/behemothmoon behemoon", "the light carries you to Behemoon now, or back home (test)"))
                 .append(line("/behemothmoon explorers [near|far]", "the Crescent travellers pass by now, near you or far away (test)"))
                 .append(line("/behemothmoon explorers next", "when you will next meet the Crescent travellers"))
                 .append(line("/behemothmoon emissary", "your Behemoth Moons fought, and the Emissary"))

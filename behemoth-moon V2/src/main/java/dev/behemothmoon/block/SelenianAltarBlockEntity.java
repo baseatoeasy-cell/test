@@ -13,7 +13,7 @@ import net.minecraft.world.phys.AABB;
  * The Selenian altar's block entity: plays the awakening (the light gathers for three seconds, drawing everything
  * toward the altar, then bursts: a flash, a shockwave of light that throws every creature and item around back, and the
  * beam opens - v2.7), draws its beam and its aura (SelenianAltarRenderer), puts the altar back to sleep if its
- * structure is broken, and greets whoever steps into the beam (the journey opens with the dimension, later).
+ * structure is broken, and lets the light carry whoever stands still in the beam (BifrostTravel, v2.8.0).
  */
 public class SelenianAltarBlockEntity extends BlockEntity {
 
@@ -74,7 +74,14 @@ public class SelenianAltarBlockEntity extends BlockEntity {
         if (altar.awakenStart >= 0 && level instanceof net.minecraft.server.level.ServerLevel server) {
             altar.awakeningTick(server, pos, (int) (level.getGameTime() - altar.awakenStart));
         }
-        if (!state.getValue(SelenianAltarBlock.AWAKE) || level.getGameTime() % 20 != 0) {
+        if (!state.getValue(SelenianAltarBlock.AWAKE)) {
+            return;
+        }
+        // the light carries whoever stands still in it (once the awakening is over)
+        if (altar.awakenStart < 0 && level instanceof net.minecraft.server.level.ServerLevel server) {
+            dev.behemothmoon.world.BifrostTravel.tickAltar(server, pos);
+        }
+        if (level.getGameTime() % 20 != 0) {
             return;
         }
         if (level.getGameTime() % 80 == 0) {
@@ -83,13 +90,6 @@ public class SelenianAltarBlockEntity extends BlockEntity {
         if (SelenianAltarBlock.missingPart(level, pos) != null) {
             level.setBlock(pos, state.setValue(SelenianAltarBlock.AWAKE, false), 3); // broken: the beam goes out
             return;
-        }
-        AABB beam = new AABB(pos.above()).expandTowards(0, 6, 0).inflate(0.2, 0, 0.2);
-        for (ServerPlayer player : level.getEntitiesOfClass(ServerPlayer.class, beam)) {
-            if (level.getGameTime() % 100 == 0) {
-                player.displayClientMessage(Component.translatable("behemothmoon.altar.not_yet")
-                        .withStyle(s -> s.withColor(0x5FE8D6).withItalic(true)), true);
-            }
         }
     }
 

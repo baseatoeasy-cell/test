@@ -1,0 +1,34 @@
+{
+  "parent": "behemothmoon:selenian_altar",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:lunar_stone"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.behemoon.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.behemoon.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "light": {
+      "trigger": "behemothmoon:event",
+      "conditions": {
+        "event": "behemoon"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "light"
+    ]
+  ],
+  "rewards": {
+    "experience": 300
+  }
+}

@@ -52,6 +52,16 @@ public final class ModBlocks {
                     .requiresCorrectToolForDrops().strength(5.0F, 1200.0F).sound(SoundType.AMETHYST)
                     .lightLevel(state -> state.getValue(dev.behemothmoon.block.SelenianAltarBlock.AWAKE) ? 15 : 7)));
 
+    /** Behemoon's base blocks (v2.8.0): the moon's rock, the Crescent's regolith, the Legion's ash. */
+    public static final RegistryObject<Block> LUNAR_STONE = BLOCKS.register("lunar_stone",
+            () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE).requiresCorrectToolForDrops()
+                    .strength(1.5F, 6.0F).sound(SoundType.STONE)));
+    public static final RegistryObject<Block> REGOLITH = BLOCKS.register("regolith",
+            () -> new net.minecraft.world.level.block.SandBlock(0x8A7FA0, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE)
+                    .strength(0.5F).sound(SoundType.SAND)));
+    public static final RegistryObject<Block> SCARLET_ASH = BLOCKS.register("scarlet_ash",
+            () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_RED).strength(0.6F).sound(SoundType.SOUL_SOIL)));
+
     @SuppressWarnings("DataFlowIssue")
     public static final RegistryObject<BlockEntityType<dev.behemothmoon.block.SelenianAltarBlockEntity>> SELENIAN_ALTAR_ENTITY =
             BLOCK_ENTITIES.register("selenian_altar", () -> BlockEntityType.Builder.of(dev.behemothmoon.block.SelenianAltarBlockEntity::new,

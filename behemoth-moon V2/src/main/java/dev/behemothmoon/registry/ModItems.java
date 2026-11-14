@@ -113,6 +113,12 @@ public final class ModItems {
             () -> new net.minecraft.world.item.BlockItem(ModBlocks.SELENITE_PILLAR.get(), new Item.Properties()));
     public static final RegistryObject<Item> SELENIAN_ALTAR = ITEMS.register("selenian_altar",
             () -> new net.minecraft.world.item.BlockItem(ModBlocks.SELENIAN_ALTAR.get(), new Item.Properties().rarity(Rarity.EPIC)));
+    public static final RegistryObject<Item> LUNAR_STONE = ITEMS.register("lunar_stone",
+            () -> new net.minecraft.world.item.BlockItem(ModBlocks.LUNAR_STONE.get(), new Item.Properties()));
+    public static final RegistryObject<Item> REGOLITH = ITEMS.register("regolith",
+            () -> new net.minecraft.world.item.BlockItem(ModBlocks.REGOLITH.get(), new Item.Properties()));
+    public static final RegistryObject<Item> SCARLET_ASH = ITEMS.register("scarlet_ash",
+            () -> new net.minecraft.world.item.BlockItem(ModBlocks.SCARLET_ASH.get(), new Item.Properties()));
     /** The story of Behemoon, given by the Selenian Emissary. */
     public static final RegistryObject<Item> CHRONICLES_OF_BEHEMOON = ITEMS.register("chronicles_of_behemoon",
             () -> new dev.behemothmoon.item.ChroniclesItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
@@ -167,6 +173,9 @@ public final class ModItems {
         }
         if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
             event.accept(SELENIAN_ALTAR);
+            event.accept(LUNAR_STONE);
+            event.accept(REGOLITH);
+            event.accept(SCARLET_ASH);
         }
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(BEHEMOTH_SHARD);

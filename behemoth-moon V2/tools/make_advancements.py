@@ -95,6 +95,9 @@ TREE = {
                    {"book": event("chronicles")}, "any"),
     "selenian_altar": ("chronicles", "behemothmoon:selenian_altar", "challenge", "legendary",
                        {"altar": event("selenian_altar")}, "any"),
+    # v2.8: the journey
+    "behemoon": ("selenian_altar", "behemothmoon:lunar_stone", "challenge", "legendary",
+                 {"light": event("behemoon")}, "any"),
 
     "lunar_book": ("behemoth_shard", "minecraft:enchanted_book", "task", "rare",
                    {"colossus_slayer": book("colossus_slayer"), "starfall": book("starfall"),
