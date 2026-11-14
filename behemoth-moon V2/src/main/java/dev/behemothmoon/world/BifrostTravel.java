@@ -260,7 +260,7 @@ public final class BifrostTravel {
             player.connection.send(new ClientboundSetTitleTextPacket(Component.literal("☾ Behemoon ☾").withStyle(s -> s.withColor(0x5FE8D6))));
             player.connection.send(new ClientboundSetSubtitleTextPacket(Component.translatable("behemothmoon.bifrost.arrived_subtitle")
                     .withStyle(s -> s.withColor(0xC9F7EF).withItalic(true))));
-            dev.behemothmoon.registry.ModTriggers.award(player, "behemoon");
+            dev.behemothmoon.advancement.ModTriggers.award(player, "behemoon");
         }
     }
 
