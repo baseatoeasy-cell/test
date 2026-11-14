@@ -1,4 +1,4 @@
-# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v2.8.0
+# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v2.9.0
 
 Ajoute **une 4ᵉ lune** à Enhanced Celestials, sans toucher aux siennes (Blood, Blue, Harvest et leurs versions « Super » restent intactes), un **Happy Day** le lendemain, et deux objets pour suivre les lunes.
 
@@ -341,6 +341,31 @@ Tout s'applique **en direct**, sauf les réglages marqués `[WORLD RESTART]` (ch
 - **Aucune autre route** : tout autre changement de dimension vers ou depuis Béhémoon est annulé (**Waystones**, portails, commandes…), sauf pour un opérateur en mode créatif. Mourir là-haut te ramène à ton point de réapparition.
 - 3 blocs : pierre lunaire (pioche), régolithe et cendre écarlate (pelle). Haut fait « Porté par la lumière » (32 hauts faits). Chroniques : le chemin explique le voyage.
 - Commande de test : `/behemothmoon behemoon` (la lumière t'emporte tout de suite, aller ou retour).
+
+### v2.9.0 — Béhémoon prend forme : ciel, relief, blocs
+- **Corrections du voyage** :
+  - l'autel d'arrivée est toujours **en surface**, sur un terrain plat du Val sélénien (le terrain est généré avant d'être mesuré) ; un autel laissé sous terre par la v2.8.0 est reconstruit ailleurs automatiquement ;
+  - la lumière te **pose en douceur sur l'autel**, centrée dans le faisceau ;
+  - le titre et le haut fait arrivent **une fois posé** : plus de sons coupés par l'écran de chargement.
+- **Plus aucune autre route**, même pour un opérateur en créatif : portails, Waystones et commandes sont annulés vers et depuis Béhémoon, et **aucun portail ne peut s'allumer** là-haut. Seuls la lumière des autels et `/behemothmoon behemoon` y mènent.
+- **Le ciel**, entièrement redessiné :
+  - **deux soleils dont la couleur change selon la terre** : blanc-or + turquoise (Séléniens), ambre + violet (Croissant), gros soleil rouge + braise (Légion), avec couronne et halo ;
+  - **ton monde suspendu dans le ciel**, toujours au même endroit, pâle le jour et brillant la nuit ;
+  - **3 lunes** avec leurs trajectoires et leurs phases : **Kaelun** (gris-violet), **Ilun** (turquoise), **Vesh** (rouge) ;
+  - **1 500 étoiles qui scintillent**, dont quelques étoiles variables, la **bande de la galaxie** (nuages turquoise, violets et rouges, poussières), deux galaxies lointaines, **4 constellations** reliées par des traits fins (la **Grande Ourse**, la **Brouette**, la **Lanterne**, la **Faux**), des **étoiles filantes** (une pluie toutes les 7 nuits) et de temps en temps une **nova** ;
+  - la nuit est la même partout mais **teintée** : turquoise (Val), violette (Mers de Régolithe), rouge (Légion), avec un fondu entre les terres ;
+  - les aurores et crépuscules prennent la teinte de la terre ;
+  - tout est fait de textures lumineuses (additives) : les shaders comme Complementary les gardent et les font briller.
+- **Le relief de chaque terre** (même bruit que les biomes, donc tout concorde) :
+  - **Val sélénien** : longues prairies, petites collines, rivières et rivages de **sable pâle** (blanc) ;
+  - **Mers de Régolithe** : surtout de la mer, des îles petites et grandes qui montent en **petites montagnes** (falaises et sommets de pierre lunaire nue) ;
+  - **Terres écarlates** : **grandes montagnes**, mer rouge, lacs de lave cerclés de roche calcinée.
+- **Uniquement des blocs nouveaux** (21) : bloc d'herbe sélénienne, terre sélénienne, sable pâle, roche calcinée, socle lunaire (incassable), herbe sélénienne, fougère de jade, fleur-de-lune (luit), pétale-étoile, touffe violette, arbuste de braise (luit) ; bois de **jade** et de **bois-croissant** (bûche, feuilles, planches, pousse) ; bûche et planches **calcinées**.
+- **Arbres** : petits arbres de jade et **arbres de jade immenses** (≈ 35 à 45 blocs), quelques arbres violets du Croissant sur les îles, **arbres morts calcinés** chez la Légion. Herbes et fleurs denses dans le Val.
+- Bûche → 4 planches ; sable pâle → verre. Les planches comptent comme des planches (bâtons, établi…).
+- Chroniques : le chapitre Béhémoon a 2 pages de plus (le ciel, les terres).
+- ⚠ Le terrain de Béhémoon a changé : pour le voir, **supprime le dossier `dimensions/behemothmoon/behemoon` du monde** (ou prends un nouveau monde), sinon les anciens chunks restent tels quels.
+- Pas encore de volcans : prévus en v2.10.0.
 
 ## 🗺 Feuille de route (idées notées pour plus tard)
 - **La dimension Béhémoon** (endgame) : trois biomes aux transitions propres — Séléniens (plaines, forêts, rivières turquoise, deux soleils, Jardin de Jade et Temple du Grand Gardien, villages avec métiers, écuries, ateliers de magie, fermes, forges, mine), Peuple du Croissant (Mers de Régolithe violettes et transparentes, ciel gris/orange, arbres violets, camps sur îles, bateaux, marchés ; marchand, explorateur, assassin, mage ; l'ancien chef devenu monstre des grottes), Légion Écarlate (terre morne, ciel rouge, lacs de lave, dragons, arbres rouge sang, camps de guerre, navires sur une mer rouge, prisons de Séléniens, donjon de Korvath et Ysmera, château du Chef des Légions). Eau turquoise / violette / rouge. Cela veut dire : **nouveaux blocs, bois, arbres et pousses, minerais, mobs passifs et hostiles, nouvelles mécaniques**.

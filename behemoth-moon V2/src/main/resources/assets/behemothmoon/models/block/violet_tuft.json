@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "behemothmoon:block/violet_tuft"
+  },
+  "render_type": "minecraft:cutout"
+}

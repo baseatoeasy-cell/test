@@ -275,8 +275,8 @@ public class ChroniclesScreen extends Screen {
             }
             default -> {
                 int paragraphs = switch (c) {
-                    case BEHEMOON, WATCHERS -> 2;
-                    case CRESCENT -> 4;
+                    case WATCHERS -> 2;
+                    case CRESCENT, BEHEMOON -> 4;
                     default -> 3;
                 };
                 for (int i = 1; i <= paragraphs; i++) {

@@ -34,8 +34,8 @@
   "features": [
     [],
     [
-      "minecraft:lake_lava_surface",
-      "minecraft:lake_lava_underground"
+      "behemothmoon:behemoon/lava_lake_underground",
+      "behemothmoon:behemoon/lava_lake_surface"
     ],
     [],
     [],
@@ -44,9 +44,10 @@
     [],
     [],
     [],
-    [],
     [
-      "minecraft:freeze_top_layer"
-    ]
+      "behemothmoon:behemoon/charred_tree",
+      "behemothmoon:behemoon/ember_shrub"
+    ],
+    []
   ]
 }

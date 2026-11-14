@@ -177,6 +177,9 @@ public final class ModItems {
             event.accept(REGOLITH);
             event.accept(SCARLET_ASH);
         }
+        if (event.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) {
+            BehemoonBlocks.NATURAL.forEach(event::accept);
+        }
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(BEHEMOTH_SHARD);
             event.accept(BEHEMOTH_INGOT);

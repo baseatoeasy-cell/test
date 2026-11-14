@@ -21,6 +21,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -51,8 +52,12 @@ import java.util.UUID;
  * in the beam of the altar on the other side. On Behemoon, that altar stands in the Selenian vale (built the first time
  * someone comes); it brings you back to the altar you left from.
  * <p>
- * No other way in or out: any other change of dimension to or from Behemoon (Waystones, portals...) is cancelled -
- * except for operators in creative mode.
+ * No other way in or out: any other change of dimension to or from Behemoon (Waystones, portals, commands...) is
+ * cancelled, for everyone, and no portal can even be lit on Behemoon (v2.9.0).
+ * <p>
+ * v2.9.0: the light sets you down gently on the altar, held in its beam; the title and the advancement come once you
+ * stand on it (no more advancement sounds lost in the loading screen). The arrival altar always stands on the surface:
+ * the chunks are generated before their height is read, and an altar a former version left underground is rebuilt.
  */
 @Mod.EventBusSubscriber(modid = BehemothMoon.MOD_ID)
 public final class BifrostTravel {
@@ -64,7 +69,10 @@ public final class BifrostTravel {
     /** After arriving, the light does not take you again for at least this many ticks (and until you step out). */
     private static final int AFTER_ARRIVAL = 200;
     /** Height above the altar where the traveller appears, before coming down slowly in its beam. */
-    private static final int ARRIVAL_HEIGHT = 36;
+    private static final int ARRIVAL_HEIGHT = 28;
+    /** Longest the descent may last once the traveller moves (ticks), and in all (a very slow loading screen). */
+    private static final int DESCENT_MAX = 400;
+    private static final int DESCENT_GIVE_UP = 1800;
     private static final DustParticleOptions TURQUOISE = new DustParticleOptions(new Vector3f(0.30F, 0.95F, 0.86F), 1.3F);
 
     private static final Map<UUID, Charge> CHARGES = new HashMap<>();
@@ -73,6 +81,8 @@ public final class BifrostTravel {
     private static final Map<UUID, Long> MUST_LEAVE = new HashMap<>();
     /** Players this mod itself is moving between dimensions (the only travels allowed to and from Behemoon). */
     private static final Set<UUID> ALLOWED = new HashSet<>();
+    /** Coming down in the beam of the altar on the other side, until they stand on it. */
+    private static final Map<UUID, Descent> DESCENTS = new HashMap<>();
 
     private static final class Charge {
         final BlockPos altar;
@@ -94,6 +104,23 @@ public final class BifrostTravel {
         Ascent(BlockPos altar, ResourceKey<Level> from) {
             this.altar = altar;
             this.from = from;
+        }
+    }
+
+    private static final class Descent {
+        final BlockPos altar;
+        final ResourceKey<Level> dimension;
+        final boolean toMoon;
+        final Vec3 start;
+        boolean moving;
+        int ticks;
+        int total;
+
+        Descent(BlockPos altar, ResourceKey<Level> dimension, boolean toMoon, Vec3 start) {
+            this.altar = altar;
+            this.dimension = dimension;
+            this.toMoon = toMoon;
+            this.start = start;
         }
     }
 
@@ -212,6 +239,64 @@ public final class BifrostTravel {
                 arrive(player, ascent);
             }
         }
+        Iterator<Map.Entry<UUID, Descent>> down = DESCENTS.entrySet().iterator();
+        while (down.hasNext()) {
+            Map.Entry<UUID, Descent> entry = down.next();
+            ServerPlayer player = server.getPlayerList().getPlayer(entry.getKey());
+            Descent descent = entry.getValue();
+            if (player == null || !player.isAlive() || !player.level().dimension().equals(descent.dimension)) {
+                down.remove();
+                continue;
+            }
+            descent.total++;
+            // the client is still on its loading screen as long as the traveller has not moved
+            if (!descent.moving && player.position().distanceToSqr(descent.start) > 0.01) {
+                descent.moving = true;
+            }
+            if (descent.moving) {
+                descent.ticks++;
+            }
+            double floor = descent.altar.getY() + 1.0;
+            double height = player.getY() - floor;
+            MUST_LEAVE.put(player.getUUID(), now + AFTER_ARRIVAL);
+            if (player.onGround() && descent.moving || height < 0.15 || descent.ticks > DESCENT_MAX || descent.total > DESCENT_GIVE_UP) {
+                down.remove();
+                land(player, descent);
+                continue;
+            }
+            // gently down the middle of the beam, slower near the end
+            double cx = descent.altar.getX() + 0.5 - player.getX();
+            double cz = descent.altar.getZ() + 0.5 - player.getZ();
+            double vy = -Mth.clamp(0.06 + height * 0.025, 0.06, 0.55);
+            player.setDeltaMovement(cx * 0.25, vy, cz * 0.25);
+            player.hurtMarked = true;
+            player.fallDistance = 0.0F;
+            if (descent.moving && descent.ticks % 2 == 0) {
+                ServerLevel level = player.serverLevel();
+                level.sendParticles(ParticleTypes.END_ROD, player.getX(), player.getY() + 0.5, player.getZ(), 2, 0.35, 0.6, 0.35, 0.01);
+                level.sendParticles(TURQUOISE, player.getX(), player.getY() + 1.0, player.getZ(), 3, 0.45, 1.0, 0.45, 0.0);
+            }
+        }
+    }
+
+    /** The traveller stands on the altar: welcome (the title and the advancement come now, after the loading screen). */
+    private static void land(ServerPlayer player, Descent descent) {
+        ServerLevel level = player.serverLevel();
+        player.setDeltaMovement(Vec3.ZERO);
+        player.hurtMarked = true;
+        player.fallDistance = 0.0F;
+        player.removeEffect(MobEffects.SLOW_FALLING);
+        level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 2.0F, 0.9F);
+        level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.BEACON_DEACTIVATE, SoundSource.PLAYERS, 1.0F, 1.4F);
+        level.sendParticles(TURQUOISE, player.getX(), player.getY() + 0.1, player.getZ(), 40, 1.2, 0.1, 1.2, 0.0);
+        level.sendParticles(ParticleTypes.END_ROD, player.getX(), player.getY() + 0.2, player.getZ(), 16, 0.8, 0.2, 0.8, 0.06);
+        if (descent.toMoon) {
+            player.connection.send(new ClientboundSetTitlesAnimationPacket(20, 80, 30));
+            player.connection.send(new ClientboundSetTitleTextPacket(Component.literal("☾ Behemoon ☾").withStyle(s -> s.withColor(0x5FE8D6))));
+            player.connection.send(new ClientboundSetSubtitleTextPacket(Component.translatable("behemothmoon.bifrost.arrived_subtitle")
+                    .withStyle(s -> s.withColor(0xC9F7EF).withItalic(true))));
+            dev.behemothmoon.advancement.ModTriggers.award(player, "behemoon");
+        }
     }
 
     /** At the top of the light: to Behemoon, or back home. */
@@ -250,18 +335,11 @@ public final class BifrostTravel {
         player.setDeltaMovement(Vec3.ZERO);
         player.hurtMarked = true;
         player.fallDistance = 0.0F;
-        player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 20 * 20, 0, false, false, true));
+        player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 90 * 20, 0, false, false, true));
         MUST_LEAVE.put(player.getUUID(), server.overworld().getGameTime() + AFTER_ARRIVAL);
+        DESCENTS.put(player.getUUID(), new Descent(altar, target.dimension(), toMoon, player.position()));
         BMNetwork.bifrost(player, 1);
         target.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 2.0F, 0.8F);
-        target.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 2.0F, 0.7F);
-        if (toMoon) {
-            player.connection.send(new ClientboundSetTitlesAnimationPacket(20, 80, 30));
-            player.connection.send(new ClientboundSetTitleTextPacket(Component.literal("☾ Behemoon ☾").withStyle(s -> s.withColor(0x5FE8D6))));
-            player.connection.send(new ClientboundSetSubtitleTextPacket(Component.translatable("behemothmoon.bifrost.arrived_subtitle")
-                    .withStyle(s -> s.withColor(0xC9F7EF).withItalic(true))));
-            dev.behemothmoon.advancement.ModTriggers.award(player, "behemoon");
-        }
     }
 
     // ------------------------------------------------------------------ the altar on the moon
@@ -269,31 +347,59 @@ public final class BifrostTravel {
     /** The arrival altar on Behemoon, in the Selenian vale; built (already awake) the first time someone comes. */
     private static BlockPos arrivalAltar(ServerLevel moon, BehemoonData data) {
         if (data.arrival != null) {
-            return data.arrival;
+            BlockPos saved = data.arrival;
+            // a former version could build it at the bottom of the world (heights read before the chunks were generated)
+            if (moon.getBlockState(saved).is(ModBlocks.SELENIAN_ALTAR.get()) && saved.getY() >= moon.getSeaLevel() && moon.canSeeSky(saved.above())) {
+                return saved;
+            }
+            data.arrival = null;
         }
         Pair<BlockPos, Holder<Biome>> vale = moon.findClosestBiome3d(h -> h.is(Behemoon.SELENIAN_VALE), new BlockPos(0, 80, 0), 6400, 32, 64);
         BlockPos centre = vale != null ? vale.getFirst() : new BlockPos(0, 80, 0);
         BlockPos site = null;
-        for (int r = 0; r <= 64 && site == null; r += 4) {
+        BlockPos dry = null;
+        for (int r = 0; r <= 96 && site == null; r += 4) {
             for (int i = 0; i < Math.max(1, r * 2) && site == null; i++) {
                 double a = Math.PI * 2.0 * i / Math.max(1, r * 2);
                 int x = centre.getX() + (int) Math.round(Math.cos(a) * r);
                 int z = centre.getZ() + (int) Math.round(Math.sin(a) * r);
-                int y = moon.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+                int y = surface(moon, x, z);
                 BlockPos ground = new BlockPos(x, y - 1, z);
-                if (moon.getFluidState(ground).isEmpty() && moon.getFluidState(ground.above()).isEmpty()
-                        && moon.getBiome(ground).is(Behemoon.SELENIAN_VALE)) {
+                if (y <= moon.getSeaLevel() || !moon.getFluidState(ground).isEmpty() || !moon.getFluidState(ground.above()).isEmpty()
+                        || moon.getBlockState(ground).is(net.minecraft.tags.BlockTags.LOGS)) {
+                    continue;
+                }
+                if (dry == null) {
+                    dry = ground.above();
+                }
+                if (moon.getBiome(ground).is(Behemoon.SELENIAN_VALE) && flat(moon, x, y, z)) {
                     site = ground.above();
                 }
             }
         }
         if (site == null) {
-            site = new BlockPos(centre.getX(), moon.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, centre.getX(), centre.getZ()), centre.getZ());
+            site = dry != null ? dry : new BlockPos(centre.getX(), Math.max(moon.getSeaLevel() + 1, surface(moon, centre.getX(), centre.getZ())), centre.getZ());
         }
         buildAltar(moon, site);
         data.arrival = site;
         data.setDirty();
         return site;
+    }
+
+    /** The surface height there (the chunk is generated first: an unloaded chunk would read as the bottom of the world). */
+    private static int surface(ServerLevel level, int x, int z) {
+        level.getChunk(x >> 4, z >> 4);
+        return level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+    }
+
+    /** Level enough for the platform: the corners of a 5x5 square within 2 blocks of the centre. */
+    private static boolean flat(ServerLevel level, int x, int y, int z) {
+        for (int[] c : new int[][]{{-2, -2}, {2, -2}, {-2, 2}, {2, 2}}) {
+            if (Math.abs(surface(level, x + c[0], z + c[1]) - y) > 2) {
+                return false;
+            }
+        }
+        return true;
     }
 
     /** The altar as the Chronicles draw it: a 5x5 platform, four pillars two high crowned with selenite, the altar awake. */
@@ -333,12 +439,17 @@ public final class BifrostTravel {
         if (!moon || ALLOWED.contains(entity.getUUID())) {
             return;
         }
-        if (entity instanceof ServerPlayer player && player.isCreative() && player.hasPermissions(2)) {
-            return; // operators in creative mode (tests)
-        }
         event.setCanceled(true);
         if (entity instanceof ServerPlayer player) {
             player.displayClientMessage(Component.translatable("behemothmoon.bifrost.blocked").withStyle(s -> s.withColor(0xFF8A6A).withItalic(true)), true);
+        }
+    }
+
+    /** No portal can be lit on Behemoon (Nether portals, and those of other mods that use this event). */
+    @SubscribeEvent
+    public static void onPortalSpawn(net.minecraftforge.event.level.BlockEvent.PortalSpawnEvent event) {
+        if (event.getLevel() instanceof Level level && Behemoon.is(level)) {
+            event.setCanceled(true);
         }
     }
 

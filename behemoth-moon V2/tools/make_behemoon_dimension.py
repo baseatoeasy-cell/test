@@ -15,6 +15,15 @@ three base blocks (textures, models, loot, tags).
 
   Blocks: lunar_stone (the moon's rock, everywhere underground), regolith (falling violet-grey sand), scarlet_ash.
 
+  v2.9.0 - the lands take shape, and only the moon's own blocks (tools/make_behemoon_blocks.py) lie on them:
+    the terrain is the Overworld's, but its continentalness and erosion are bent by the temperature (the same noise that
+    places the biomes), so each land gets its own relief: long prairies and small hills over the Seleniens (erosion
+    raised), a sea dotted with islands rising into small mountains for the Crescent (continentalness lowered, then
+    steep), great mountains over the Legion (erosion lowered). Density functions: data/behemothmoon/worldgen/
+    density_function/behemoon/ (vanilla ones copied from tools/data/vanilla_overworld_df, Minecraft 1.20.1).
+    Trees (jade small and immense, Crescent trees, charred dead trees), grass and flowers, lava lakes walled with
+    scorched rock: configured and placed features behemothmoon:behemoon/...
+
     python tools/make_behemoon_dimension.py
 """
 import json
@@ -164,29 +173,113 @@ def biome_is(*names):
     return {"type": "minecraft:biome", "biome_is": [f"{MOD}:{n}" for n in names]}
 
 
+STEEP = {"type": "minecraft:steep"}
+
+
+def y_above(y):
+    return {"type": "minecraft:y_above", "anchor": {"absolute": y}, "surface_depth_multiplier": 0, "add_stone_depth": False}
+
+
+def not_(test):
+    return {"type": "minecraft:not", "invert": test}
+
+
 def surface_rule():
     lunar = block(f"{MOD}:lunar_stone")
+    sand = block(f"{MOD}:pale_sand")
+    scorched = block(f"{MOD}:scorched_rock")
     return seq(
         cond({"type": "minecraft:vertical_gradient", "random_name": "minecraft:bedrock_floor",
-              "true_at_and_below": {"above_bottom": 0}, "false_at_and_above": {"above_bottom": 5}}, block("minecraft:bedrock")),
+              "true_at_and_below": {"above_bottom": 0}, "false_at_and_above": {"above_bottom": 5}}, block(f"{MOD}:lunar_bedrock")),
         cond({"type": "minecraft:above_preliminary_surface"}, seq(
-            # the Seleniens: jade grass over earth; white sand under the turquoise rivers
+            # the Seleniens: jade grass over Selenian soil; white sand on the shores and under the turquoise waters
             cond(biome_is("selenian_vale"), seq(
-                cond(floor(), seq(cond(ABOVE_WATER, block("minecraft:grass_block", snowy="false")), block("minecraft:sand"))),
-                cond(floor(add_depth=True), seq(cond(ABOVE_WATER, block("minecraft:dirt")), block("minecraft:sand"))),
+                cond(floor(), seq(cond(ABOVE_WATER, cond(y_above(65), block(f"{MOD}:selenian_grass_block"))), sand)),
+                cond(floor(add_depth=True), seq(cond(ABOVE_WATER, cond(y_above(65), block(f"{MOD}:selenian_soil"))), sand)),
             )),
-            # the Crescent: regolith everywhere, held up by rock over caves so it does not pour into them
+            # the Crescent: regolith, held up by rock over caves so it does not pour into them; bare moon rock on the
+            # cliffs and the tops of the islands' mountains
             cond(biome_is("regolith_seas"), seq(
                 cond(CEILING, lunar),
+                cond(floor(), seq(cond(STEEP, lunar), cond(y_above(118), lunar))),
                 cond(floor(add_depth=True), block(f"{MOD}:regolith")),
             )),
-            # the Legion: ash over blackstone
+            # the Legion: ash over scorched rock; bare burnt rock on the slopes, the high peaks and in patches
             cond(biome_is("scarlet_wastes", "scarlet_sea"), seq(
-                cond(floor(), block(f"{MOD}:scarlet_ash")),
-                cond(floor(add_depth=True), block("minecraft:blackstone")),
+                cond(floor(), seq(
+                    cond(STEEP, scorched),
+                    cond(y_above(150), scorched),
+                    cond({"type": "minecraft:noise_threshold", "noise": "minecraft:surface", "min_threshold": 0.3, "max_threshold": 1.0}, scorched),
+                    block(f"{MOD}:scarlet_ash"))),
+                cond(floor(add_depth=True), scorched),
             )),
         )),
     )
+
+
+# ------------------------------------------------------------------ the relief of each land
+
+DF = f"{MOD}:behemoon/"
+VANILLA_DF = os.path.join(os.path.dirname(__file__), "data", "vanilla_overworld_df")
+
+
+def point(location, value, derivative=0.0):
+    return {"location": location, "value": value, "derivative": derivative}
+
+
+def linear(coordinate, pairs):
+    """A spline through these (input, output) points, straight between them (Hermite with the mean slopes)."""
+    pts = []
+    for i, (x, y) in enumerate(pairs):
+        if i == 0:
+            d = (pairs[1][1] - y) / (pairs[1][0] - x)
+        elif i == len(pairs) - 1:
+            d = (y - pairs[i - 1][1]) / (x - pairs[i - 1][0])
+        else:
+            d = ((pairs[i + 1][1] - pairs[i - 1][1]) / (pairs[i + 1][0] - pairs[i - 1][0]))
+        pts.append(point(x, y, d))
+    return {"coordinate": coordinate, "points": pts}
+
+
+def by_land(vale, crescent, legion):
+    """Blends three values (splines) along the temperature: the Seleniens (cold), the Crescent (temperate), the Legion
+    (hot). The blends straddle the biome borders (-0.15 and 0.2)."""
+    return {"type": "minecraft:flat_cache", "argument": {"type": "minecraft:spline", "spline": {
+        "coordinate": DF + "temperature",
+        "points": [point(-0.30, vale), point(-0.05, crescent), point(0.12, crescent), point(0.32, legion)]}}}
+
+
+def density_functions():
+    out = os.path.join(DATA, "worldgen", "density_function", "behemoon")
+    shifted = lambda noise: {"type": "minecraft:flat_cache", "argument": {
+        "type": "minecraft:shifted_noise", "noise": noise, "shift_x": "minecraft:shift_x", "shift_y": 0.0,
+        "shift_z": "minecraft:shift_z", "xz_scale": 0.25, "y_scale": 0.0}}
+    write(os.path.join(out, "temperature.json"), shifted("minecraft:temperature"))
+    write(os.path.join(out, "raw_continents.json"), shifted("minecraft:continentalness"))
+    write(os.path.join(out, "raw_erosion.json"), shifted("minecraft:erosion"))
+    c, e = DF + "raw_continents", DF + "raw_erosion"
+    # continentalness: < -0.11 is sea. The vale is mostly land; the Crescent's seas rise into islands only where the
+    # land is strong, and steeply; the Legion has its red sea and wide lands.
+    write(os.path.join(out, "continents.json"), by_land(
+        linear(c, [(-1.2, -0.57), (1.0, 0.75)]),
+        linear(c, [(-1.2, -1.0), (0.05, -0.32), (0.2, -0.12), (0.32, 0.22), (1.0, 0.55)]),
+        linear(c, [(-1.2, -1.0), (1.0, 0.98)])))
+    # erosion: high = flat, low = mountains. Prairies and small hills; mountainous islands; great mountains.
+    write(os.path.join(out, "erosion.json"), by_land(
+        linear(e, [(-1.0, 0.0), (1.0, 0.6)]),
+        linear(e, [(-1.0, -0.88), (1.0, -0.12)]),
+        linear(e, [(-1.0, -1.0), (1.0, 0.2)])))
+    rename = {f"minecraft:overworld/{n}": DF + n for n in ("continents", "erosion", "offset", "factor", "jaggedness", "depth", "sloped_cheese")}
+
+    def renamed(obj):
+        text = json.dumps(obj)
+        for a, b in rename.items():
+            text = text.replace(f'"{a}"', f'"{b}"')
+        return json.loads(text)
+
+    for name in ("offset", "factor", "jaggedness", "depth", "sloped_cheese"):
+        write(os.path.join(out, name + ".json"), renamed(json.load(open(os.path.join(VANILLA_DF, name + ".json")))))
+    return renamed
 
 
 def noise_settings():
@@ -194,6 +287,10 @@ def noise_settings():
     base["default_block"] = {"Name": f"{MOD}:lunar_stone"}
     base["ore_veins_enabled"] = False
     base["surface_rule"] = surface_rule()
+    renamed = density_functions()
+    router = renamed(base["noise_router"])
+    router["temperature"] = DF + "temperature"
+    base["noise_router"] = router
     return base
 
 
@@ -232,9 +329,148 @@ def dimension():
 def features(**steps):
     out = [[] for _ in range(11)]
     for step, names in steps.items():
-        out[int(step[1:])] = names
-    out[10] = ["minecraft:freeze_top_layer"]
+        out[int(step[1:])] = [f"{MOD}:behemoon/{n}" for n in names]
     return out
+
+
+# ------------------------------------------------------------------ trees, plants and lava lakes
+
+def state(name, **props):
+    s = {"Name": name if ":" in name else f"{MOD}:{name}"}
+    if props:
+        s["Properties"] = props
+    return s
+
+
+def simple(name, **props):
+    return {"type": "minecraft:simple_state_provider", "state": state(name, **props)}
+
+
+def leaves_state(name):
+    return simple(name, distance="7", persistent="false", waterlogged="false")
+
+
+def tree(trunk, trunk_placer, foliage, foliage_placer, dirt, size):
+    return {"type": "minecraft:tree", "config": {
+        "trunk_provider": simple(trunk, axis="y"), "trunk_placer": trunk_placer,
+        "foliage_provider": foliage, "foliage_placer": foliage_placer,
+        "minimum_size": size, "dirt_provider": simple(dirt), "decorators": [], "ignore_vines": True, "force_dirt": False}}
+
+
+def two_layers(limit, lower, upper):
+    return {"type": "minecraft:two_layers_feature_size", "limit": limit, "lower_size": lower, "upper_size": upper}
+
+
+def uniform(lo, hi):
+    return {"type": "minecraft:uniform", "value": {"min_inclusive": lo, "max_inclusive": hi}}
+
+
+def patch(tries, xz, y, provider):
+    return {"type": "minecraft:random_patch", "config": {"tries": tries, "xz_spread": xz, "y_spread": y, "feature": {
+        "feature": {"type": "minecraft:simple_block", "config": {"to_place": provider}},
+        "placement": [{"type": "minecraft:block_predicate_filter",
+                       "predicate": {"type": "minecraft:matching_blocks", "blocks": "minecraft:air"}}]}}}
+
+
+def configured():
+    jade_tree = tree("jade_log", {
+        "type": "minecraft:cherry_trunk_placer", "base_height": 6, "height_rand_a": 2, "height_rand_b": 0,
+        "branch_count": {"type": "minecraft:weighted_list", "distribution": [
+            {"weight": 1, "data": 1}, {"weight": 1, "data": 2}, {"weight": 1, "data": 3}]},
+        "branch_horizontal_length": uniform(2, 4),
+        "branch_start_offset_from_top": {"min_inclusive": -4, "max_inclusive": -3},
+        "branch_end_offset_from_top": uniform(-1, 0)},
+        leaves_state("jade_leaves"), {
+            "type": "minecraft:cherry_foliage_placer", "radius": 4, "offset": 0, "height": 5,
+            "wide_bottom_layer_hole_chance": 0.25, "corner_hole_chance": 0.25,
+            "hanging_leaves_chance": 0.16666667, "hanging_leaves_extension_chance": 0.33333334},
+        "selenian_soil", two_layers(1, 0, 2))
+    jade_giant = tree("jade_log", {"type": "minecraft:mega_jungle_trunk_placer", "base_height": 26, "height_rand_a": 8, "height_rand_b": 10},
+                      leaves_state("jade_leaves"),
+                      {"type": "minecraft:jungle_foliage_placer", "radius": 4, "offset": 0, "height": 3},
+                      "selenian_soil", two_layers(1, 1, 2))
+    crescent_tree = tree("crescent_log", {
+        "type": "minecraft:bending_trunk_placer", "base_height": 5, "height_rand_a": 3, "height_rand_b": 0,
+        "bend_length": uniform(1, 2), "min_height_for_leaves": 3},
+        leaves_state("crescent_leaves"),
+        {"type": "minecraft:random_spread_foliage_placer", "radius": 3, "offset": 0, "foliage_height": 2, "leaf_placement_attempts": 60},
+        "regolith", two_layers(1, 0, 1))
+    charred_tree = tree("charred_log", {"type": "minecraft:forking_trunk_placer", "base_height": 4, "height_rand_a": 3, "height_rand_b": 3},
+                        {"type": "minecraft:simple_state_provider", "state": {"Name": "minecraft:air"}},
+                        {"type": "minecraft:blob_foliage_placer", "radius": 0, "offset": 0, "height": 0},
+                        "scarlet_ash", two_layers(1, 0, 1))
+    return {
+        "jade_tree": jade_tree,
+        "jade_giant": jade_giant,
+        "crescent_tree": crescent_tree,
+        "charred_tree": charred_tree,
+        "vale_grass": patch(32, 7, 3, simple("selenian_grass")),
+        "vale_flowers": patch(64, 7, 3, {"type": "minecraft:weighted_state_provider", "entries": [
+            {"weight": 3, "data": state("jade_fern")}, {"weight": 2, "data": state("moonbloom")}, {"weight": 2, "data": state("starpetal")}]}),
+        "violet_tuft": patch(24, 6, 3, simple("violet_tuft")),
+        "ember_shrub": patch(12, 6, 3, simple("ember_shrub")),
+        "lava_lake": {"type": "minecraft:lake", "config": {"fluid": simple("minecraft:lava", level="0"), "barrier": simple("scorched_rock")}},
+    }
+
+
+def on_ground(*blocks):
+    return {"type": "minecraft:block_predicate_filter", "predicate": {
+        "type": "minecraft:matching_blocks", "offset": [0, -1, 0], "blocks": [f"{MOD}:{b}" for b in blocks]}}
+
+
+SURVIVES_JADE = {"type": "minecraft:block_predicate_filter", "predicate": {
+    "type": "minecraft:would_survive", "state": state("jade_sapling", stage="0")}}
+SQUARE = {"type": "minecraft:in_square"}
+BIOME = {"type": "minecraft:biome"}
+DRY = {"type": "minecraft:surface_water_depth_filter", "max_water_depth": 0}
+
+
+def heightmap(kind):
+    return {"type": "minecraft:heightmap", "heightmap": kind}
+
+
+def count(*weights):
+    return {"type": "minecraft:count", "count": {"type": "minecraft:weighted_list", "distribution": [
+        {"weight": w, "data": n} for n, w in enumerate(weights)]}}
+
+
+def rarity(chance):
+    return {"type": "minecraft:rarity_filter", "chance": chance}
+
+
+def placed():
+    return {
+        # the vale: wide prairies, a few small jade trees, here and there an immense one
+        "jade_giant": ("jade_giant", [rarity(9), SQUARE, DRY, heightmap("OCEAN_FLOOR"), BIOME, SURVIVES_JADE]),
+        "jade_tree": ("jade_tree", [count(10, 4, 1), SQUARE, DRY, heightmap("OCEAN_FLOOR"), BIOME, SURVIVES_JADE]),
+        "vale_grass": ("vale_grass", [{"type": "minecraft:count", "count": 7}, SQUARE, heightmap("WORLD_SURFACE_WG"), BIOME]),
+        "vale_flowers": ("vale_flowers", [{"type": "minecraft:count", "count": 2}, SQUARE, heightmap("MOTION_BLOCKING"), BIOME]),
+        # the Crescent's islands: a few trees and tufts
+        "crescent_tree": ("crescent_tree", [rarity(5), SQUARE, DRY, heightmap("OCEAN_FLOOR"), BIOME, on_ground("regolith", "lunar_stone")]),
+        "violet_tuft": ("violet_tuft", [{"type": "minecraft:count", "count": 2}, SQUARE, heightmap("WORLD_SURFACE_WG"), BIOME]),
+        # the Legion: lava lakes, burnt dead trees, smouldering shrubs
+        "lava_lake_surface": ("lava_lake", [rarity(14), SQUARE, heightmap("WORLD_SURFACE_WG"), BIOME]),
+        "lava_lake_underground": ("lava_lake", [rarity(7), SQUARE,
+            {"type": "minecraft:height_range", "height": {"type": "minecraft:uniform", "min_inclusive": {"absolute": 0},
+                                                          "max_inclusive": {"below_top": 0}}},
+            {"type": "minecraft:environment_scan", "direction_of_search": "down", "max_steps": 32,
+             "target_condition": {"type": "minecraft:all_of", "predicates": [
+                 {"type": "minecraft:not", "predicate": {"type": "minecraft:matching_blocks", "blocks": "minecraft:air"}},
+                 {"type": "minecraft:inside_world_bounds", "offset": [0, -5, 0]}]},
+             "allowed_search_condition": {"type": "minecraft:matching_blocks", "blocks": "minecraft:air"}},
+            {"type": "minecraft:surface_relative_threshold_filter", "heightmap": "OCEAN_FLOOR_WG", "max_inclusive": -5},
+            BIOME]),
+        "charred_tree": ("charred_tree", [count(4, 3, 1), SQUARE, DRY, heightmap("OCEAN_FLOOR"), BIOME, on_ground("scarlet_ash", "scorched_rock")]),
+        "ember_shrub": ("ember_shrub", [{"type": "minecraft:count", "count": 2}, SQUARE, heightmap("WORLD_SURFACE_WG"), BIOME]),
+    }
+
+
+def write_features():
+    for name, feature in configured().items():
+        write(os.path.join(DATA, "worldgen", "configured_feature", "behemoon", name + ".json"), feature)
+    for name, (feature, placement) in placed().items():
+        write(os.path.join(DATA, "worldgen", "placed_feature", "behemoon", name + ".json"),
+              {"feature": f"{MOD}:behemoon/{feature}", "placement": placement})
 
 
 CARVERS = {"air": ["minecraft:cave", "minecraft:cave_extra_underground", "minecraft:canyon"]}
@@ -253,18 +489,21 @@ def biome(name, precipitation, temperature, downfall, sky, fog, water, water_fog
 
 def biomes():
     biome("selenian_vale", True, 0.8, 0.5, 0x8FD8F2, 0xC4F2EC, 0x2FD8C8, 0x0F6E66, 0x5FD39A, 0x3FBF8A,
-          features(s9=["minecraft:patch_grass_plain", "minecraft:flower_plains"]))
-    biome("regolith_seas", False, 0.9, 0.0, 0xB39C88, 0xCBA68C, 0x9B6BFF, 0x3A2070, 0x8A78A8, 0x8E5CD6, features())
+          features(s9=["jade_giant", "jade_tree", "vale_grass", "vale_flowers"]))
+    biome("regolith_seas", False, 0.9, 0.0, 0xB39C88, 0xCBA68C, 0x9B6BFF, 0x3A2070, 0x8A78A8, 0x8E5CD6,
+          features(s9=["crescent_tree", "violet_tuft"]))
     ash = {"options": {"type": "minecraft:ash"}, "probability": 0.012}
     biome("scarlet_wastes", False, 2.0, 0.0, 0xB3261E, 0x5A1A14, 0xB0221A, 0x3A0A08, 0x6B4A3A, 0x8A1A1A,
-          features(s1=["minecraft:lake_lava_surface", "minecraft:lake_lava_underground"]), ash)
-    biome("scarlet_sea", False, 2.0, 0.0, 0xB3261E, 0x5A1A14, 0xB0221A, 0x3A0A08, 0x6B4A3A, 0x8A1A1A, features(), ash)
+          features(s1=["lava_lake_underground", "lava_lake_surface"], s9=["charred_tree", "ember_shrub"]), ash)
+    biome("scarlet_sea", False, 2.0, 0.0, 0xB3261E, 0x5A1A14, 0xB0221A, 0x3A0A08, 0x6B4A3A, 0x8A1A1A,
+          features(s9=["charred_tree", "ember_shrub"]), ash)
 
 
 def main():
     blocks()
     dimension()
     biomes()
+    write_features()
     print("Behemoon: dimension, 4 biomes and 3 blocks written")
 
 

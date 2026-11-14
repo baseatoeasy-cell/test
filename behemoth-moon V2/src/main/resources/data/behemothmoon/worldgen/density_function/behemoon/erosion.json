@@ -1,0 +1,87 @@
+{
+  "type": "minecraft:flat_cache",
+  "argument": {
+    "type": "minecraft:spline",
+    "spline": {
+      "coordinate": "behemothmoon:behemoon/temperature",
+      "points": [
+        {
+          "location": -0.3,
+          "value": {
+            "coordinate": "behemothmoon:behemoon/raw_erosion",
+            "points": [
+              {
+                "location": -1.0,
+                "value": 0.0,
+                "derivative": 0.3
+              },
+              {
+                "location": 1.0,
+                "value": 0.6,
+                "derivative": 0.3
+              }
+            ]
+          },
+          "derivative": 0.0
+        },
+        {
+          "location": -0.05,
+          "value": {
+            "coordinate": "behemothmoon:behemoon/raw_erosion",
+            "points": [
+              {
+                "location": -1.0,
+                "value": -0.88,
+                "derivative": 0.38
+              },
+              {
+                "location": 1.0,
+                "value": -0.12,
+                "derivative": 0.38
+              }
+            ]
+          },
+          "derivative": 0.0
+        },
+        {
+          "location": 0.12,
+          "value": {
+            "coordinate": "behemothmoon:behemoon/raw_erosion",
+            "points": [
+              {
+                "location": -1.0,
+                "value": -0.88,
+                "derivative": 0.38
+              },
+              {
+                "location": 1.0,
+                "value": -0.12,
+                "derivative": 0.38
+              }
+            ]
+          },
+          "derivative": 0.0
+        },
+        {
+          "location": 0.32,
+          "value": {
+            "coordinate": "behemothmoon:behemoon/raw_erosion",
+            "points": [
+              {
+                "location": -1.0,
+                "value": -1.0,
+                "derivative": 0.6
+              },
+              {
+                "location": 1.0,
+                "value": 0.2,
+                "derivative": 0.6
+              }
+            ]
+          },
+          "derivative": 0.0
+        }
+      ]
+    }
+  }
+}

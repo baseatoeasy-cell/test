@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    {
+      "item": "behemothmoon:crescent_log"
+    }
+  ],
+  "result": {
+    "item": "behemothmoon:crescent_planks",
+    "count": 4
+  }
+}

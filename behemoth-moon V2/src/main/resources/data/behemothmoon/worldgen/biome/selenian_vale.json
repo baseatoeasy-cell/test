@@ -36,11 +36,11 @@
     [],
     [],
     [
-      "minecraft:patch_grass_plain",
-      "minecraft:flower_plains"
+      "behemothmoon:behemoon/jade_giant",
+      "behemothmoon:behemoon/jade_tree",
+      "behemothmoon:behemoon/vale_grass",
+      "behemothmoon:behemoon/vale_flowers"
     ],
-    [
-      "minecraft:freeze_top_layer"
-    ]
+    []
   ]
 }

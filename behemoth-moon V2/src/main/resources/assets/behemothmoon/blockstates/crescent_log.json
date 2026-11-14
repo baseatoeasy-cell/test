@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "behemothmoon:block/crescent_log"
+    },
+    "axis=z": {
+      "model": "behemothmoon:block/crescent_log",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "behemothmoon:block/crescent_log",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "behemothmoon:block/ember_shrub"
+  },
+  "render_type": "minecraft:cutout"
+}

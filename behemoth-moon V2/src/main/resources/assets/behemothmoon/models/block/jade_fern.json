@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "behemothmoon:block/jade_fern"
+  },
+  "render_type": "minecraft:cutout"
+}

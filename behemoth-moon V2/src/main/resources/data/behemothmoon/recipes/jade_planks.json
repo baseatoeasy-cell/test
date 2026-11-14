@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    {
+      "item": "behemothmoon:jade_log"
+    }
+  ],
+  "result": {
+    "item": "behemothmoon:jade_planks",
+    "count": 4
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "behemothmoon:block/selenian_grass_block_top",
+    "side": "behemothmoon:block/selenian_grass_block_side",
+    "bottom": "behemothmoon:block/selenian_soil"
+  }
+}

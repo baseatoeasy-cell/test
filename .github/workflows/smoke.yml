@@ -6,7 +6,7 @@ on:
 jobs:
   smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -33,19 +33,31 @@ jobs:
             sleep 5
           done
           python3 - <<'PY'
+          import re, time
           from mcrcon import MCRcon
-          cmds = [
-              "execute in behemothmoon:behemoon run forceload add 0 0",
-              "execute in behemothmoon:behemoon run locate biome behemothmoon:selenian_vale",
-              "execute in behemothmoon:behemoon run locate biome behemothmoon:regolith_seas",
-              "execute in behemothmoon:behemoon run locate biome behemothmoon:scarlet_wastes",
-              "execute in behemothmoon:behemoon run locate biome behemothmoon:scarlet_sea",
-              "execute in behemothmoon:behemoon run forceload add 400 400",
-          ]
-          with MCRcon("127.0.0.1", "smoke", port=25575, timeout=600) as m:
-              for c in cmds:
+          D = "execute in behemothmoon:behemoon run "
+          with MCRcon("127.0.0.1", "smoke", port=25575, timeout=900) as m:
+              def run(c):
                   print(">", c)
-                  print(m.command(c))
+                  out = m.command(c)
+                  print(out)
+                  return out
+              run(D + "forceload add 0 0")
+              centres = {}
+              for b in ("selenian_vale", "regolith_seas", "scarlet_wastes", "scarlet_sea"):
+                  out = run(D + "locate biome behemothmoon:" + b)
+                  g = re.search(r"\[(-?\d+), [^,]+, (-?\d+)\]", out)
+                  if g:
+                      centres[b] = (int(g.group(1)), int(g.group(2)))
+              print("CENTRES", centres)
+              for b, (x, z) in centres.items():
+                  run(D + f"forceload add {x - 120} {z - 120} {x + 120} {z + 120}")
+              time.sleep(150)
+              for b, (x, z) in centres.items():
+                  for f in ("jade_giant", "jade_tree", "crescent_tree", "charred_tree", "lava_lake"):
+                      run(f"execute in behemothmoon:behemoon positioned {x + 40} 0 {z + 40} positioned over world_surface run place feature behemothmoon:behemoon/{f}")
+              run("save-all flush")
+              time.sleep(15)
               m.command("stop")
           PY
           sleep 20
@@ -58,3 +70,4 @@ jobs:
           path: |
             behemoth-moon V2/run/logs/
             behemoth-moon V2/server-console.log
+            behemoth-moon V2/run/world/dimensions/behemothmoon/behemoon/region/

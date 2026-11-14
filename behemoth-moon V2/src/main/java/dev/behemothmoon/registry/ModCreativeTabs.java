@@ -21,6 +21,7 @@ public final class ModCreativeTabs {
             .icon(() -> new ItemStack(ModItems.SEAL_BEHEMOTH_MOON.get()))
             .displayItems((parameters, output) -> {
                 ModItems.ITEMS.getEntries().forEach(item -> output.accept(item.get()));
+                BehemoonBlocks.NATURAL.forEach(item -> output.accept(item.get()));
                 for (RegistryObject<Enchantment> enchantment : ModEnchantments.all()) {
                     for (int level = 1; level <= enchantment.get().getMaxLevel(); level++) {
                         output.accept(EnchantedBookItem.createForEnchantment(new EnchantmentInstance(enchantment.get(), level)));
