@@ -46,16 +46,21 @@ def solve():
     # switches to a display solved in that pose: barrel straight ahead, grip in the right fist.
     _, pdisp, _ = ef.our_item("flintlock_pistol")
     idle = _pose(arm, "biped/living/idle.json")
-    fwd = np.array([0.0, -0.45, -1.0])
+    # at rest the barrel points at the ground along the hanging forearm, the top of the pistol facing forward:
+    # that hold stays right whatever way the hand is turned around the forearm (Epic Fight's resting poses differ)
+    fwd = np.array([0.0, -1.0, -0.12])
     fwd /= np.linalg.norm(fwd)
-    up = np.array([0.0, 1.0, 0.0]) - fwd * fwd[1]
+    up = np.array([0.0, 0.0, -1.0]) - fwd * fwd[2]
     up /= np.linalg.norm(up)
     C = ef.solve_correction(idle, "Tool_R", pdisp, PISTOL_GRIP, idle["Tool_R"][:3, 3], fwd, up, 0.65)
     out["flintlock_pistol"] = {"renderer": "minecraft:base", "force_vanilla_first_person": True,
                                "transforms": {"mainhand": {"Tool_R": ef.decompose_skin(C)}}}
     C = ef.skin_correction(out["flintlock_pistol"], "mainhand", "Tool_R")
     aim = _pose(arm, "biped/combat/crossbow_aim_mid.json")
-    T = pk.translate(*aim["Tool_R"][:3, 3]) @ gp.frame((0, 0, -1), (0, 1, 0)) @ pk.scale(0.65 / 16) @ pk.translate(*(-np.array(PISTOL_GRIP)))
+    # aiming: the pistol held out in both hands in front of the face (where the crossbow's front hand is), barrel
+    # straight ahead and well visible, instead of tucked against the cheek like a crossbow stock
+    grip = np.array([0.09, 1.40, -0.60])
+    T = pk.translate(*grip) @ gp.frame((0, 0, -1), (0, 1, 0)) @ pk.scale(0.65 / 16) @ pk.translate(*(-np.array(PISTOL_GRIP)))
     D = np.linalg.inv(C) @ np.linalg.inv(aim["Tool_R"]) @ T @ np.linalg.inv(pk.item_base())
     out["_pistol_aiming_display"] = gp.to_item_transform(D)
     # rum: idle pose, hanging from the fist by the neck, label to the front

@@ -41,6 +41,8 @@ public final class ShipDesign {
     /** Bits 0-5: faces visible from outside (Direction ordinal), bit 6: the cell itself is exposed. */
     public final byte[] masks;
     public final List<BlockPos> clear = new ArrayList<>();
+    /** Every open cell inside the hull (any height): kept free of water while she lies at anchor. */
+    public final List<BlockPos> dry = new ArrayList<>();
     public final List<Cannon> cannons = new ArrayList<>();
     public final List<BlockPos> gunners = new ArrayList<>();
     public final List<BlockPos> deckSpots = new ArrayList<>();
@@ -107,6 +109,10 @@ public final class ShipDesign {
         if (json.has("gangways")) list(json, "gangways", gangways);
         JsonArray cl = json.getAsJsonArray("clear");
         for (int i = 0; i + 2 < cl.size(); i += 3) clear.add(new BlockPos(cl.get(i).getAsInt(), cl.get(i + 1).getAsInt(), cl.get(i + 2).getAsInt()));
+        if (json.has("dry")) {
+            JsonArray dr = json.getAsJsonArray("dry");
+            for (int i = 0; i + 2 < dr.size(); i += 3) dry.add(new BlockPos(dr.get(i).getAsInt(), dr.get(i + 1).getAsInt(), dr.get(i + 2).getAsInt()));
+        }
         helm = pos(json.get("helm"));
         wheel = pos(json.get("wheel"));
         cabin = pos(json.get("cabin"));

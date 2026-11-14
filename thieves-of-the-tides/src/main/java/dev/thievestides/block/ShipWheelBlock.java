@@ -33,6 +33,17 @@ public class ShipWheelBlock extends HorizontalDirectionalBlock {
     private static final VoxelShape LOWER_NS = Shapes.or(Block.box(5, 0, 6, 11, 16, 13), Block.box(2, 9, 1, 14, 16, 4));
     private static final VoxelShape UPPER_NS = Shapes.or(Block.box(5, 0, 4, 11, 7, 13), Block.box(2, 0, 1, 14, 12, 4));
 
+    /** The wheel of a ship you captured: right-click to weigh anchor and take the helm. */
+    @Override
+    public net.minecraft.world.InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, net.minecraft.world.InteractionHand hand,
+                                                     net.minecraft.world.phys.BlockHitResult hit) {
+        if (hand != net.minecraft.world.InteractionHand.MAIN_HAND) return net.minecraft.world.InteractionResult.PASS;
+        if (level.isClientSide) return dev.thievestides.ship.ShipEntity.ownedWheelHint(level, pos);
+        dev.thievestides.ship.ShipEntity ship = dev.thievestides.ship.ShipEntity.owner(level, pos);
+        if (ship == null || !(player instanceof net.minecraft.server.level.ServerPlayer sp)) return net.minecraft.world.InteractionResult.PASS;
+        return ship.takeHelm(sp);
+    }
+
     public ShipWheelBlock(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(HALF, DoubleBlockHalf.LOWER));

@@ -172,14 +172,27 @@ public class PirateEntity extends Monster implements Seafarer {
         goalSelector.addGoal(10, new RandomLookAroundGoal(this));
 
         targetSelector.addGoal(1, new HurtByTargetGoal(this, PirateEntity.class));
-        targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false, this::wantsToAttack));
-        targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, LivingEntity.class, 10, true, false, PirateEntity::isPrey));
+        // they notice anyone in sight up to 20 blocks
+        targetSelector.addGoal(2, new SpotGoal<>(this, Player.class, this::wantsToAttack));
+        targetSelector.addGoal(3, new SpotGoal<>(this, LivingEntity.class, PirateEntity::isPrey));
     }
 
     /**
      * Before the grudge pirates only go for players who come close (10 blocks).
      * Once a player has hurt them, they attack on sight.
      */
+    /** Nearest visible prey within 20 blocks (whatever the follow range, which stays longer for the chase). */
+    static class SpotGoal<T extends LivingEntity> extends NearestAttackableTargetGoal<T> {
+        SpotGoal(net.minecraft.world.entity.Mob mob, Class<T> type, java.util.function.Predicate<LivingEntity> which) {
+            super(mob, type, 5, true, false, which);
+        }
+
+        @Override
+        protected double getFollowDistance() {
+            return 20.0;
+        }
+    }
+
     private boolean wantsToAttack(LivingEntity e) {
         // pirates attack every player they see (survival); the grudge only makes them hunt from farther away
         return e instanceof Player;

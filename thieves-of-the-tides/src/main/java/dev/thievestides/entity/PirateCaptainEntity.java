@@ -87,7 +87,14 @@ public class PirateCaptainEntity extends PirateEntity {
 
     public void setCaptainName(String name) {
         captainName = name;
-        setCustomName(Component.translatable(nameKey(), name).withStyle(bountyId != 0 ? ChatFormatting.GOLD : ChatFormatting.RED));
+        // the price the Navy pays for his medallion, shown with his name
+        setCustomName(Component.translatable(nameKey(), name).withStyle(bountyId != 0 ? ChatFormatting.GOLD : ChatFormatting.RED)
+                .append(Component.translatable("entity.thieves_tides.bounty", bountyValue()).withStyle(ChatFormatting.YELLOW)));
+    }
+
+    /** Doubloons the Navy pays for this captain's medallion (see NavyDesk). */
+    public int bountyValue() {
+        return this instanceof GrandCorsairEntity ? 48 : bountyId != 0 ? 24 : 6;
     }
 
     protected String nameKey() {
@@ -140,6 +147,7 @@ public class PirateCaptainEntity extends PirateEntity {
         bountyId = tag.getLong("BountyId");
         captainName = tag.getString("CaptainName");
         if (bountyId != 0) bossEvent.setColor(BossEvent.BossBarColor.YELLOW);
+        if (!captainName.isEmpty()) setCaptainName(captainName);     // names saved before the bounty was shown
         if (hasCustomName()) bossEvent.setName(getDisplayName());
     }
 

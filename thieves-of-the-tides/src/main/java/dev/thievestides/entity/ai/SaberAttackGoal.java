@@ -94,7 +94,11 @@ public class SaberAttackGoal extends MeleeAttackGoal {
             if (d.lengthSqr() > 1.0E-4) owner.setDeltaMovement(owner.getDeltaMovement().add(d.normalize().scale(hitAnim == Seafarer.LUNGE ? 0.45 : 0.28)));
         }
         if (animTick == hit || animTick == hit2) {
-            if (owner.distanceToSqr(target) <= reach(target) * 1.6 + 1.5) {
+            if (owner.distanceToSqr(target) <= reach(target) * 2.0 + 2.0) {
+                // Between crews nobody "parries": a blow that lands always counts. Vanilla's invulnerability after a
+                // hit (half a second) swallowed most blows when several fighters strike the same foe, or the second
+                // cut of a combo: the fight looked like swings in the air. Players keep their normal protection.
+                if (!(target instanceof net.minecraft.world.entity.player.Player)) target.invulnerableTime = 0;
                 crew.strike(hitAnim, target);
             }
         }

@@ -231,7 +231,10 @@ class Ship:
                     self.put(x, roof + 1, z, p["fence"])
         if height >= 3:
             # door in the bulkhead
-            dx = 1 if any(abs(inner + (1 if stern else -1) - m) <= 1 for m in self.mast_z) else 0
+            # off the centre line when a mast stands near the door, inside or outside (the crew walked into it and stuck)
+            near = any(abs(inner - m) <= 3 for m in self.mast_z)
+            # (narrow castles have their single staircase on the +x side: the door goes to the other side)
+            dx = (2 if self.rtop(inner) >= 4 else -1) if near else 0
             self.put(dx, base + 1, inner, state(p["door"], facing="south" if stern else "north", half="lower", hinge="left", open="false"))
             self.put(dx, base + 2, inner, state(p["door"], facing="south" if stern else "north", half="upper", hinge="left", open="false"))
             for k in (-2, -1, 1, 2):
@@ -937,7 +940,9 @@ class Ship:
                 if r < 2:
                     continue
                 inner = [(sd * r, z0), (sd * r, z0 + 1), (sd * (r - 1), z0), (sd * (r - 1), z0 + 1)]
-                ring = [(sd * r, z0 - 1), (sd * (r - 1), z0 - 1), (sd * r, z0 + 2), (sd * (r - 1), z0 + 2), (sd * (r - 2), z0 + 1)]
+                # bars all round, corners included (the open corners left holes you could see and slip through)
+                ring = [(sd * r, z0 - 1), (sd * (r - 1), z0 - 1), (sd * (r - 2), z0 - 1), (sd * r, z0 + 2), (sd * (r - 1), z0 + 2),
+                        (sd * (r - 2), z0 + 2), (sd * (r - 2), z0 + 1)]
                 door_x, door_z = sd * (r - 2), z0
                 cargo = ("barrel", "hay_block", "_crate", "rice_bag", "sack", "melon", "pumpkin", "wool")
 
@@ -1096,12 +1101,18 @@ class Ship:
             if y < self.draft and (x, y, z) not in cells:
                 clear += [x, y, z - zoff]
 
+        # every cell inside the hull: the game pumps any water out of them while she lies at anchor
+        dry = []
+        for (x, y, z) in sorted(self.interior):
+            if abs(x) <= self.hb + 1:
+                dry += [x, y, z - zoff]
+
         def mv(v):
             return [v[0], v[1], v[2] - zoff] + list(v[3:]) if v else None
 
         m = self.marks
         data = dict(id=self.id, length=self.L, beam=self.B, draft=self.draft, deck=self.deck, top=max(ys), minZ=min(zs) - zoff, maxZ=max(zs) - zoff,
-                    halfBeam=self.hb, palette=palette, blocks=out, clear=clear, helm=mv(m["helm"]), wheel=mv(m["wheel"]), cabin=mv(m["cabin"]),
+                    halfBeam=self.hb, palette=palette, blocks=out, clear=clear, dry=dry, helm=mv(m["helm"]), wheel=mv(m["wheel"]), cabin=mv(m["cabin"]),
                     cannons=[mv(c) for c in m["cannons"]], gunners=[mv(c) for c in m["gunners"]], deck_spots=[mv(c) for c in m["deck"]],
                     stalls=[mv(c) for c in m["stalls"]], chests=[mv(c) for c in m["chests"]], fire=[mv(c) for c in m["fire"]], gangways=[mv(c) for c in m["gangways"]],
                     groups=groups, masts=[mv([0, self.mast_floor[i], self.mast_z[i]]) for i in range(len(self.mast_z))], prisoners=[mv(c) for c in m["prisoners"]])
