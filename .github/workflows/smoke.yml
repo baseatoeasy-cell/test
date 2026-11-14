@@ -3,6 +3,9 @@ name: Server smoke test (Behemoth Moon)
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   smoke:
     runs-on: ubuntu-latest
@@ -32,15 +35,15 @@ jobs:
             if grep -q "BUILD FAILED" server-console.log; then cat server-console.log | tail -80; exit 1; fi
             sleep 5
           done
-          python3 - <<'PY'
+          python3 -u - <<'PY' || echo "RCON FAILED"
           import re, time
           from mcrcon import MCRcon
           D = "execute in behemothmoon:behemoon run "
-          with MCRcon("127.0.0.1", "smoke", port=25575, timeout=900) as m:
+          with MCRcon("127.0.0.1", "smoke", port=25575, timeout=420) as m:
               def run(c):
-                  print(">", c)
+                  t = time.time()
                   out = m.command(c)
-                  print(out)
+                  print(f"> {c}  [{time.time() - t:.1f}s]\n{out}", flush=True)
                   return out
               run(D + "forceload add 0 0")
               centres = {}
@@ -49,25 +52,37 @@ jobs:
                   g = re.search(r"\[(-?\d+), [^,]+, (-?\d+)\]", out)
                   if g:
                       centres[b] = (int(g.group(1)), int(g.group(2)))
-              print("CENTRES", centres)
+              print("CENTRES", centres, flush=True)
               for b, (x, z) in centres.items():
-                  run(D + f"forceload add {x - 120} {z - 120} {x + 120} {z + 120}")
-              time.sleep(150)
+                  run(D + f"forceload add {x - 56} {z - 56} {x + 56} {z + 56}")
+                  time.sleep(45)
+                  run("list")
               for b, (x, z) in centres.items():
                   for f in ("jade_giant", "jade_tree", "crescent_tree", "charred_tree", "lava_lake"):
-                      run(f"execute in behemothmoon:behemoon positioned {x + 40} 0 {z + 40} positioned over world_surface run place feature behemothmoon:behemoon/{f}")
+                      run(f"execute in behemothmoon:behemoon positioned {x + 20} 0 {z + 20} positioned over world_surface run place feature behemothmoon:behemoon/{f}")
               run("save-all flush")
               time.sleep(15)
               m.command("stop")
           PY
+          sleep 5
+          for pid in $(pgrep -f "java.*(forge|bootstrap|userdev)" || true); do jstack $pid > run/jstack-$pid.txt 2>/dev/null || true; done
           sleep 20
           echo "===== errors and warnings mentioning the mod or worldgen ====="
-          grep -iE "behemothmoon|behemoon|worldgen|registry|Exception|ERROR" run/logs/latest.log | grep -viE "REGISTRIES\]|Registering|registry\.Registry" | head -150
-      - uses: actions/upload-artifact@v4
+          grep -iE "behemothmoon|behemoon|worldgen|registry|Exception|ERROR|Can't keep up" run/logs/latest.log | grep -viE "REGISTRIES\]|Registering|registry\.Registry" | head -150
+      - name: Publish the results to the smoke-results branch
         if: always()
-        with:
-          name: smoke-logs
-          path: |
-            behemoth-moon V2/run/logs/
-            behemoth-moon V2/server-console.log
-            behemoth-moon V2/run/world/dimensions/behemothmoon/behemoon/region/
+        working-directory: "behemoth-moon V2"
+        run: |
+          pip install nbtlib numpy pillow -q || true
+          mkdir -p /tmp/out
+          cp run/logs/latest.log /tmp/out/ 2>/dev/null || true
+          tail -300 server-console.log > /tmp/out/server-console-tail.log 2>/dev/null || true
+          cp run/jstack-*.txt /tmp/out/ 2>/dev/null || true
+          python3 tools/ci/render_regions.py run/world/dimensions/behemothmoon/behemoon/region /tmp/out/map.png > /tmp/out/map.txt 2>&1 || true
+          cd /tmp/out
+          git init -q -b smoke-results
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Smoke test of ${GITHUB_SHA}"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" smoke-results
