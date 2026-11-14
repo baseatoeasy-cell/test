@@ -32,6 +32,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -57,6 +58,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.Map;
 import java.util.UUID;
 
 /**
@@ -71,6 +73,12 @@ public class ShipEntity extends Entity {
     private static final EntityDataAccessor<Integer> HIT_TIME = SynchedEntityData.defineId(ShipEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> FIRE = SynchedEntityData.defineId(ShipEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> ANCHORED = SynchedEntityData.defineId(ShipEntity.class, EntityDataSerializers.BOOLEAN);
+    /** Bit k: cannon k was taken off the ship (she sails without it). */
+    private static final EntityDataAccessor<Integer> MISSING_GUNS = SynchedEntityData.defineId(ShipEntity.class, EntityDataSerializers.INT);
+    /** Bit i: mast i has fallen (below 20 % health; it comes back when the ship has recovered). */
+    private static final EntityDataAccessor<Integer> MASTS_DOWN = SynchedEntityData.defineId(ShipEntity.class, EntityDataSerializers.INT);
+    /** Anchored ships of each level, for the block guard (they cannot be taken apart). */
+    private static final Map<Level, Set<ShipEntity>> ANCHORED_SHIPS = new java.util.WeakHashMap<>();
     private static final int PLACE_FLAGS = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
 
     public enum Mode { WANDER, HUNT, FLEE, RAID_APPROACH, RAID_WAIT, LEAVE }
@@ -111,6 +119,12 @@ public class ShipEntity extends Entity {
     private Rotation anchorRot = Rotation.NONE;
     private final List<UUID> crewIds = new ArrayList<>();
     private boolean lootPlaced;
+    private final List<UUID> prisonerIds = new ArrayList<>();
+    private boolean prisonersFreed;
+    private int lastHurtTick = -10000;
+    private int triggerCheck;
+    /** Client: when each mast started to fall (tickCount), for the animation. */
+    private final int[] mastFallStart = new int[8];
 
     // client
     private int lerpSteps;
@@ -136,6 +150,109 @@ public class ShipEntity extends Entity {
         entityData.define(HIT_TIME, 0);
         entityData.define(FIRE, 0);
         entityData.define(ANCHORED, false);
+        entityData.define(MISSING_GUNS, 0);
+        entityData.define(MASTS_DOWN, 0);
+    }
+
+    @Override
+    public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
+        super.onSyncedDataUpdated(key);
+        if (key == MASTS_DOWN && level().isClientSide) {
+            int down = entityData.get(MASTS_DOWN);
+            for (int i = 0; i < mastFallStart.length; i++) {
+                if ((down & (1 << i)) != 0 && mastFallStart[i] == 0) mastFallStart[i] = tickCount > 5 ? tickCount : -1000;
+                if ((down & (1 << i)) == 0) mastFallStart[i] = 0;
+            }
+        }
+    }
+
+    public boolean cannonMissing(int k) {
+        return (entityData.get(MISSING_GUNS) & (1 << k)) != 0;
+    }
+
+    public boolean mastDown(int i) {
+        return (entityData.get(MASTS_DOWN) & (1 << i)) != 0;
+    }
+
+    /** Client: ticks since mast i started to fall (-1 if it stands). */
+    public float mastFall(int i, float partial) {
+        if (i >= mastFallStart.length || !mastDown(i)) return -1.0F;
+        return tickCount - mastFallStart[i] + partial;
+    }
+
+    /** True if the design block i must not be placed or drawn now (fallen mast, cannon taken off). */
+    public boolean skipped(int i) {
+        int g = design().groups[i];
+        if (g >= 100) return cannonMissing(g - 100);
+        return g >= 1 && mastDown(g - 1);
+    }
+
+    // ------------------------------------------------------------------ guard of the anchored ships
+
+    /** The anchored ship that owns this block, or null. */
+    @Nullable
+    public static ShipEntity owner(Level level, BlockPos pos) {
+        Set<ShipEntity> ships;
+        synchronized (ANCHORED_SHIPS) {
+            ships = ANCHORED_SHIPS.get(level);
+            if (ships == null || ships.isEmpty()) return null;
+            ships = new HashSet<>(ships);
+        }
+        for (ShipEntity ship : ships) {
+            if (ship.isRemoved() || ship.anchorOrigin == null) continue;
+            if (ship.blockIndex(pos) >= 0) return ship;
+        }
+        return null;
+    }
+
+    /** Design index of the block at this world position (anchored ship), or -1. */
+    public int blockIndex(BlockPos pos) {
+        if (anchorOrigin == null) return -1;
+        Rotation inv = switch (anchorRot) {
+            case CLOCKWISE_90 -> Rotation.COUNTERCLOCKWISE_90;
+            case COUNTERCLOCKWISE_90 -> Rotation.CLOCKWISE_90;
+            default -> anchorRot;
+        };
+        BlockPos cell = pos.subtract(anchorOrigin).rotate(inv);
+        return design().indexOf(cell);
+    }
+
+    /** True if the position is within the anchored hull (no building there). */
+    public boolean inside(BlockPos pos) {
+        return anchorOrigin != null && contains(Vec3.atCenterOf(pos));
+    }
+
+    /** A cannon block of this anchored ship was broken: she will sail without it. */
+    public void cannonRemoved(int designIndex) {
+        int g = design().groups[designIndex];
+        if (g >= 100) entityData.set(MISSING_GUNS, entityData.get(MISSING_GUNS) | (1 << (g - 100)));
+    }
+
+    public static Set<ShipEntity> anchoredIn(Level level) {
+        synchronized (ANCHORED_SHIPS) {
+            Set<ShipEntity> set = ANCHORED_SHIPS.get(level);
+            return set == null ? Set.of() : new HashSet<>(set);
+        }
+    }
+
+    private void register(boolean anchored) {
+        synchronized (ANCHORED_SHIPS) {
+            Set<ShipEntity> set = ANCHORED_SHIPS.computeIfAbsent(level(), l -> new HashSet<>());
+            if (anchored) set.add(this);
+            else set.remove(this);
+        }
+    }
+
+    @Override
+    public void onAddedToWorld() {
+        super.onAddedToWorld();
+        if (!level().isClientSide && phase == Phase.ANCHORED) register(true);
+    }
+
+    @Override
+    public void onRemovedFromWorld() {
+        super.onRemovedFromWorld();
+        if (!level().isClientSide) register(false);
     }
 
     public void init() {
@@ -289,6 +406,7 @@ public class ShipEntity extends Entity {
             if (!isRemoved() && sinkingTicks() == 0) tickDespawn();
             if (isRemoved() || sinkingTicks() > 0) return;
         }
+        if (phase == Phase.SAILING && !raid && ++triggerCheck % 4 == 0) checkBoarding();
         if (phase == Phase.ANCHORING) tickAnchoring();
         else steer();
         catchForeignShots();
@@ -367,10 +485,7 @@ public class ShipEntity extends Entity {
             return;
         }
         if (mode == Mode.LEAVE) return;
-        if (!raid && anchorCooldown <= 0 && wantsToAnchor(level)) {
-            startAnchoring();
-            return;
-        }
+        recover();
         if (cls.faction == Faction.MERCHANT) {
             mode = target != null ? Mode.FLEE : Mode.WANDER;
             return;
@@ -539,7 +654,7 @@ public class ShipEntity extends Entity {
 
         float diff = Mth.wrapDegrees(desired - getYRot());
         setYRot(Mth.wrapDegrees(getYRot() + Mth.clamp(diff, -cls.turnRate, cls.turnRate)));
-        double goal = wanted * Wind.factor(level(), getYRot()) * (1.0 - fireLevel() / 250.0);
+        double goal = wanted * Wind.factor(level(), getYRot()) * (1.0 - fireLevel() / 250.0) * (entityData.get(MASTS_DOWN) != 0 ? 0.55 : 1.0);
         speed += Mth.clamp(goal - speed, -0.006, 0.004);
         advance();
     }
@@ -621,13 +736,17 @@ public class ShipEntity extends Entity {
         ShipDesign d = design();
         for (BlockPos c : d.clear) level.setBlock(world(c), Blocks.AIR.defaultBlockState(), PLACE_FLAGS);
         for (int i = 0; i < d.positions.length; i++) {
+            if (skipped(i)) continue;
             level.setBlock(world(d.positions[i]), d.states[i].rotate(anchorRot), PLACE_FLAGS);
         }
+        register(true);
         // Loot only the first time: the same ship cannot be emptied twice.
         for (ShipDesign.Chest chest : d.chests) {
             if (lootPlaced || chest.type().isEmpty()) continue;
             if (level.getBlockEntity(world(chest.pos())) instanceof RandomizableContainerBlockEntity box) {
-                box.setLootTable(ThievesTides.id("chests/ship_" + chest.type()), random.nextLong());
+                // Pirate ships carry their plunder: their treasure chests are a real hoard.
+                String table = cls.isPirate() && chest.type().equals("treasure") ? "chests/pirate_hoard" : "chests/ship_" + chest.type();
+                box.setLootTable(ThievesTides.id(table), random.nextLong());
             }
         }
         lootPlaced = true;
@@ -639,6 +758,7 @@ public class ShipEntity extends Entity {
         for (ShipDesign.Cannon cannon : d.cannons) {
             if (level.getBlockEntity(world(cannon.pos())) instanceof PirateCannonBlockEntity be) be.setCrew(gunCrew);
         }
+        boolean caged = placePrisoners(level);
         int fires = fireLevel() * d.fire.size() / 200;
         for (int i = 0; i < fires; i++) {
             BlockPos p = world(d.fire.get((i * 7) % d.fire.size()));
@@ -680,6 +800,7 @@ public class ShipEntity extends Entity {
             boolean foe = hostile || provokedBy.contains(p.getUUID());
             p.sendSystemMessage(Component.translatable(foe ? "message.thieves_tides.boarding" : "message.thieves_tides.anchored", shipName())
                     .withStyle(foe ? ChatFormatting.RED : ChatFormatting.AQUA));
+            if (caged && p.distanceToSqr(this) < 40 * 40) p.sendSystemMessage(Component.translatable("message.thieves_tides.prisoners").withStyle(ChatFormatting.GOLD));
         }
     }
 
@@ -709,6 +830,7 @@ public class ShipEntity extends Entity {
             }
         }
         entityData.set(ANCHORED, false);
+        register(false);
         return fires;
     }
 
@@ -725,25 +847,22 @@ public class ShipEntity extends Entity {
             captured();
             return;
         }
-        boolean hostile = cls.isPirate() || !provokedBy.isEmpty();
-        double r = hostile ? 60 : 44;
-        boolean near = false, aboard = false;
+        boolean aboard = false;
         for (Player p : level.players()) {
-            if (p.isSpectator()) continue;
-            if (p.distanceToSqr(this) < r * r && !(hostile && p.isCreative())) near = true;
-            if (contains(p.position())) aboard = true;
+            if (!p.isSpectator() && contains(p.position())) aboard = true;
         }
-        awayTicks = near ? 0 : awayTicks + 20;
-        if (aboard) return;
-        if (awayTicks >= 300 || (!hostile && anchoredTicks > 20 * 600)) weigh(!hostile && anchoredTicks > 20 * 600);
+        // She sails again 30 seconds after the last player went ashore (or back to his own boat).
+        awayTicks = aboard ? 0 : awayTicks + 20;
+        if (awayTicks >= 600) weigh(false);
     }
 
     /** Anchor up: the blocks go, the crew still around comes back aboard and the ship sails again. */
     private void weigh(boolean leave) {
         ServerLevel level = (ServerLevel) level();
+        collectPrisoners(level);
         int fires = disassemble();
         phase = Phase.SAILING;
-        anchorCooldown = cls.isPirate() ? 200 : 2400;
+        anchorCooldown = 100;
         for (UUID id : crewIds) {
             Entity e = level.getEntity(id);
             if (e == null || !e.isAlive() || e.distanceToSqr(this) > 56 * 56) continue;
@@ -767,6 +886,8 @@ public class ShipEntity extends Entity {
             Contracts.onShip(sp);
             Grudge.award(sp, "capture_ship");
         }
+        prisonerIds.clear();
+        register(false);
         if (hero instanceof ServerPlayer sp) {
             sp.sendSystemMessage(Component.translatable("message.thieves_tides.captured", shipName()).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
             sp.playNotifySound(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 0.7F, 1.0F);
@@ -774,10 +895,121 @@ public class ShipEntity extends Entity {
         discard();
     }
 
+    // ------------------------------------------------------------------ boarding, recovery, fallen mast, prisoners
+
+    /**
+     * A player grabbing one of the boarding ladders, or landing on the wheel from above, stops the ship at once:
+     * she drops anchor where she is (turned to the nearest quarter, the player kept on his ladder).
+     */
+    private void checkBoarding() {
+        if (sinkingTicks() > 0 || anchorCooldown > 0) return;
+        ShipDesign d = design();
+        double reach = cls.length / 2.0 + 6.0;
+        for (Player p : level().players()) {
+            if (p.isSpectator() || !p.isAlive() || p.distanceToSqr(this) > reach * reach) continue;
+            Vec3 local = toLocalFrame(p.position());
+            double ly = local.y + d.draft;   // design height of the player's feet
+            boolean touch = false;
+            for (BlockPos g : d.gangways) {
+                if (Math.abs(local.x - g.getX()) < 1.7 && Math.abs(local.z - g.getZ()) < 1.1 && ly > d.draft - 3 && ly < d.deck + 3) touch = true;
+            }
+            if (d.wheel != null && Math.abs(local.x - d.wheel.getX()) < 1.6 && Math.abs(local.z - d.wheel.getZ()) < 1.6
+                    && ly > d.wheel.getY() - 1 && ly < d.wheel.getY() + 4) touch = true;
+            if (touch) {
+                anchorNow(p);
+                return;
+            }
+        }
+    }
+
+    private void anchorNow(Player boarder) {
+        Vec3 local = toLocalFrame(boarder.position());
+        float yaw = Math.round(getYRot() / 90.0F) * 90.0F;
+        setYRot(Mth.wrapDegrees(yaw));
+        setPos(Mth.floor(getX()) + 0.5, level().getSeaLevel(), Mth.floor(getZ()) + 0.5);
+        speed = 0;
+        if (!canAssemble()) {
+            boarder.displayClientMessage(Component.translatable("message.thieves_tides.cannot_anchor").withStyle(ChatFormatting.GRAY), true);
+            anchorCooldown = 100;
+            return;
+        }
+        assemble();
+        Vec3 w = toWorld(local);
+        boarder.teleportTo(w.x, w.y, w.z);
+        boarder.fallDistance = 0;
+    }
+
+    /** Out of combat, the crew patches the hull; the mast goes back up once she is in a fair state. */
+    private void recover() {
+        if (sinkingTicks() > 0 || fireLevel() > 0 || target != null || tickCount - lastHurtTick < 600) return;
+        if (health() < cls.maxHealth) entityData.set(HEALTH, Math.min(cls.maxHealth, health() + cls.maxHealth * 0.01F));
+        if (entityData.get(MASTS_DOWN) != 0 && health() >= cls.maxHealth * 0.5F) {
+            entityData.set(MASTS_DOWN, 0);
+            level().playSound(null, blockPosition(), SoundEvents.WOOD_PLACE, SoundSource.NEUTRAL, 2.0F, 0.6F);
+        }
+    }
+
+    private void fallMast(ServerLevel level) {
+        if (entityData.get(MASTS_DOWN) != 0 || isAnchored()) return;
+        ShipDesign d = design();
+        if (d.mastBases.isEmpty()) return;
+        // the tallest mast goes
+        int best = 0, bestCount = -1;
+        for (int i = 0; i < d.mastBases.size(); i++) {
+            int count = 0;
+            for (int g : d.groups) if (g == i + 1) count++;
+            if (count > bestCount) {
+                bestCount = count;
+                best = i;
+            }
+        }
+        entityData.set(MASTS_DOWN, 1 << best);
+        Vec3 at = toWorld(d.local(d.mastBases.get(best)));
+        level.playSound(null, at.x, at.y, at.z, SoundEvents.ZOMBIE_BREAK_WOODEN_DOOR, SoundSource.NEUTRAL, 3.0F, 0.5F);
+        level.playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_SPLASH, SoundSource.NEUTRAL, 3.0F, 0.6F);
+        level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.SPRUCE_LOG.defaultBlockState()), at.x, at.y + 1, at.z, 60, 0.5, 1.5, 0.5, 0.2);
+    }
+
+    /** Big pirate ships keep prisoners in the brig of the hold: freed when the ship is taken, or when they get out. */
+    private boolean placePrisoners(ServerLevel level) {
+        ShipDesign d = design();
+        if (!cls.isPirate() || d.prisoners.isEmpty() || prisonersFreed) return false;
+        prisonerIds.removeIf(id -> level.getEntity(id) == null);
+        if (!prisonerIds.isEmpty()) return true;
+        for (int i = 0; i < d.prisoners.size(); i++) {
+            BlockPos w = world(d.prisoners.get(i));
+            Mob mob = i % 2 == 0 ? EntityType.VILLAGER.create(level) : ThievesTides.MERCHANT.get().create(level);
+            if (mob == null) continue;
+            mob.moveTo(w.getX() + 0.5, w.getY(), w.getZ() + 0.5, random.nextFloat() * 360.0F, 0.0F);
+            mob.finalizeSpawn(level, level.getCurrentDifficultyAt(w), MobSpawnType.EVENT, null, null);
+            mob.setPersistenceRequired();
+            level.addFreshEntity(mob);
+            prisonerIds.add(mob.getUUID());
+        }
+        return !prisonerIds.isEmpty();
+    }
+
+    /** Before sailing: prisoners still in their cell go with the ship (they come back next time); the others are free. */
+    private void collectPrisoners(ServerLevel level) {
+        if (prisonerIds.isEmpty()) return;
+        ShipDesign d = design();
+        boolean anyFree = false;
+        for (UUID id : new ArrayList<>(prisonerIds)) {
+            Entity e = level.getEntity(id);
+            if (e == null || !e.isAlive()) continue;
+            boolean caged = false;
+            for (BlockPos c : d.prisoners) if (e.blockPosition().closerThan(world(c), 2.0)) caged = true;
+            if (caged) e.discard();
+            else anyFree = true;
+        }
+        prisonerIds.clear();
+        if (anyFree) prisonersFreed = true;
+    }
+
     // ------------------------------------------------------------------ combat
 
     private boolean manned(int cannonIndex) {
-        return getPassengers().size() > 1 + cannonIndex;
+        return getPassengers().size() > 1 + cannonIndex && !cannonMissing(cannonIndex);
     }
 
     private void tryBroadside(Entity target) {
@@ -915,6 +1147,8 @@ public class ShipEntity extends Entity {
 
         entityData.set(HEALTH, health() - dmg);
         entityData.set(HIT_TIME, 10);
+        lastHurtTick = tickCount;
+        if (health() <= cls.maxHealth * 0.2F && health() > 0) fallMast(level);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.ZOMBIE_ATTACK_WOODEN_DOOR, SoundSource.NEUTRAL, 1.5F, 0.6F + random.nextFloat() * 0.3F);
         level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.SPRUCE_PLANKS.defaultBlockState()), at.x, at.y, at.z, 24, 0.6, 0.6, 0.6, 0.1);
 
@@ -1109,6 +1343,12 @@ public class ShipEntity extends Entity {
         tag.putInt("Age", age);
         tag.putInt("Fire", fireLevel());
         tag.putBoolean("LootPlaced", lootPlaced);
+        tag.putInt("MissingGuns", entityData.get(MISSING_GUNS));
+        tag.putInt("MastsDown", entityData.get(MASTS_DOWN));
+        tag.putBoolean("PrisonersFreed", prisonersFreed);
+        ListTag pris = new ListTag();
+        for (UUID id : prisonerIds) pris.add(NbtUtils.createUUID(id));
+        tag.put("Prisoners", pris);
         if (huntPlayer != null) tag.putUUID("Hunting", huntPlayer);
         if (landing != null) tag.put("Landing", NbtUtils.writeBlockPos(landing));
         if (phase == Phase.ANCHORED && anchorOrigin != null) {
@@ -1134,6 +1374,11 @@ public class ShipEntity extends Entity {
         age = tag.getInt("Age");
         setFire(tag.getInt("Fire"));
         lootPlaced = tag.getBoolean("LootPlaced");
+        entityData.set(MISSING_GUNS, tag.getInt("MissingGuns"));
+        entityData.set(MASTS_DOWN, tag.getInt("MastsDown"));
+        prisonersFreed = tag.getBoolean("PrisonersFreed");
+        prisonerIds.clear();
+        for (Tag t : tag.getList("Prisoners", Tag.TAG_INT_ARRAY)) prisonerIds.add(NbtUtils.loadUUID(t));
         if (tag.hasUUID("Hunting")) huntPlayer = tag.getUUID("Hunting");
         if (tag.contains("Landing")) landing = NbtUtils.readBlockPos(tag.getCompound("Landing"));
         if (tag.contains("AnchorOrigin")) {
@@ -1143,6 +1388,7 @@ public class ShipEntity extends Entity {
             for (Tag t : tag.getList("Crew", Tag.TAG_INT_ARRAY)) crewIds.add(NbtUtils.loadUUID(t));
             phase = Phase.ANCHORED;
             entityData.set(ANCHORED, true);
+            if (!level().isClientSide) register(true);
         }
     }
 }

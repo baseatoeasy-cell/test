@@ -67,13 +67,22 @@ class Ship:
         self.L, self.B = spec["L"], spec["B"]
         self.hb = (self.B - 1) // 2
         self.deck, self.gun, self.draft = spec["deck"], spec["gun"], spec["draft"]
-        self.marks = dict(cannons=[], gunners=[], deck=[], stalls=[], chests=[], fire=[], gangways=[], helm=None, wheel=None, lookout=None, cabin=None)
+        self.marks = dict(cannons=[], gunners=[], deck=[], stalls=[], chests=[], fire=[], gangways=[], helm=None, wheel=None, lookout=None, cabin=None,
+                          prisoners=[])
+        self.mast_floor = []
+        self.reserved = set()     # walkways (stairs, landings, doorways): never furnished
+        self.group = 0            # parts that can go: 1+i = mast i (falls when badly hit), 100+k = cannon k (can be removed)
+        self.groups = {}
         self.build()
 
     # ---------- helpers
     def put(self, x, y, z, s):
         self.b[(x, y, z)] = s if ":" in s else MC + s
         self.interior.discard((x, y, z))
+        if self.group:
+            self.groups[(x, y, z)] = self.group
+        else:
+            self.groups.pop((x, y, z), None)
 
     def air(self, x, y, z):
         self.b.pop((x, y, z), None)
@@ -159,6 +168,9 @@ class Ship:
         self.guns()
         self.furnish()
         self.details()
+        self.decorate()
+        self.pane_fix()
+        self.fence_fix()
         self.stations()
 
     def wall(self, x, y, z, window=False):
@@ -201,11 +213,17 @@ class Ship:
             dx = 1 if any(abs(inner + (1 if stern else -1) - m) <= 1 for m in self.mast_z) else 0
             self.put(dx, base + 1, inner, state(p["door"], facing="south" if stern else "north", half="lower", hinge="left", open="false"))
             self.put(dx, base + 2, inner, state(p["door"], facing="south" if stern else "north", half="upper", hinge="left", open="false"))
+            for k in (-2, -1, 1, 2):
+                for yy in (base + 1, base + 2):
+                    self.reserved.add((dx, yy, inner + k))
         # stairs up from the waist on both sides
         dz = 1 if stern else -1
         for side in (-1, 1):
             r = self.rtop(inner)
             x = side * (r - 1) if r >= 2 else side * r
+            for k in range(height + 3):
+                for yy in range(base + 1, base + height + 3):
+                    self.reserved.add((x, yy, inner + dz * k))
             for i in range(height):
                 y = base + 1 + i
                 z = inner + dz * (height - i)
@@ -266,10 +284,15 @@ class Ship:
         for i, (t, h) in enumerate(s["masts"]):
             z = self.mast_z[i]
             top = deck + h
+            floor = max(deck, self.q_roof if z < self.q_len else deck, getattr(self, "f_roof", deck) if z >= self.f_start else deck) + 1
+            self.mast_floor.append(floor)
             for y in range(1, top + 1):
+                self.group = 1 + i if y > floor else 0
                 self.put(0, y, z, state(p["mast"], axis="y"))
+            self.group = 1 + i
             main = h == max(m[1] for m in s["masts"])
-            base = max(deck, self.q_roof if z < self.q_len else deck, getattr(self, "f_roof", deck) if z >= self.f_start else deck) + 4
+            # sails and yards always clear the castles (and the stairs up to them) with head room to spare
+            base = max(deck, self.q_roof, getattr(self, "f_roof", deck), self.poop_roof or deck) + 4
             if s.get("rig") == "sloop":
                 boom = int(self.L * 0.4)
                 for k in range(1, boom + 1):
@@ -316,6 +339,7 @@ class Ship:
                 self.put(0, top + 1, z, state(p["mast"], axis="y"))
                 self.put(0, top + 2, z, state(p["mast"], axis="y"))
                 self.put(0, top + 3, z, state(p["mast"], axis="y"))
+            self.group = 0
         # bowsprit and jib
         zmax = self.L - 1
         y = (getattr(self, "f_roof", self.deck) if self.s.get("fore") else self.deck) + 1
@@ -345,6 +369,16 @@ class Ship:
             for yy in range(ytop - i + 1, ytop + 1):
                 self.air(x, yy, z)
                 self.interior.add((x, yy, z))
+            for yy in range(ytop - i, ytop - i + 3):
+                self.reserved.add((x, yy, z))
+        # landing at the bottom and the approach at the top stay clear (two cells each, full head room)
+        bottom = ytop - n + 1
+        for k in (1, 2):
+            for yy in range(bottom, bottom + 3):
+                self.reserved.add((x, yy, z0 + dz * (n - 1 + k)))
+                self.reserved.add((x - 1, yy, z0 + dz * (n - 1 + k)) if k == 1 else (x, yy, z0 + dz * (n - 1 + k)))
+        for yy in range(ytop + 1, ytop + 4):
+            self.reserved.add((x, yy, z0 - dz))
 
     def free_z(self, lo, hi, need=4):
         """A stretch of the centre section clear of masts."""
@@ -369,11 +403,15 @@ class Ship:
             if self.hb >= 3:
                 self.stairwell(x, deck, z, 1, deck - 1)
             else:
-                # small ship: a hatch and a ladder against a post
-                self.put(0, deck, z, state(self.p["trapdoor"], facing="north", half="top", open="false"))
+                # small ship: a hatch and a ladder against the hull side, the middle of the hold stays a free corridor
+                x = -1
+                self.put(x, deck, z, state(self.p["trapdoor"], facing="east", half="top", open="false"))
                 for y in range(2, deck):
-                    self.put(0, y, z, state("ladder", facing="south"))
-                    self.put(0, y, z - 1, self.p["wall"])
+                    self.put(x, y, z, state("ladder", facing="east"))
+                for yy in range(2, deck + 1):
+                    for dz in (-1, 0, 1):
+                        self.reserved.add((0, yy, z + dz))
+                        self.reserved.add((x, yy, z + dz))
             self.hatch1 = (x, z)
 
     def guns(self):
@@ -402,8 +440,10 @@ class Ship:
                 else:
                     continue
                 fac = "east" if side > 0 else "west"
+                self.group = 100 + len(self.marks["cannons"])
                 self.put(x, deck + 1, z, state(can, facing=fac, barrel="true", part="head"))
                 self.put(xf, deck + 1, z, state(can, facing=fac, barrel="true", part="foot"))
+                self.group = 0
                 self.air(side * r, deck + 1, z)
                 self.marks["cannons"].append([x, deck + 1, z, side])
                 self.marks["gunners"].append([xf - side, deck + 1, z])
@@ -417,13 +457,15 @@ class Ship:
                     if self.get(xf, g, z) is not None:
                         continue
                     fac = "east" if side > 0 else "west"
+                    self.group = 100 + len(self.marks["cannons"])
                     self.put(x, g, z, state(can, facing=fac, barrel="true", part="head"))
                     self.put(xf, g, z, state(can, facing=fac, barrel="true", part="foot"))
+                    self.group = 0
                     self.marks["cannons"].append([x, g, z, side])
                     self.marks["gunners"].append([xf - side, g, z])
 
     def box_free(self, x, y, z):
-        return self.get(x, y, z) is None
+        return self.get(x, y, z) is None and (x, y, z) not in self.reserved
 
     def furnish(self):
         p = self.p
@@ -472,8 +514,9 @@ class Ship:
         y = 2
         k = 0
         for z in range(2, self.L - 3):
-            r = self.r(z, y) - 1
-            if r < 1 or any(abs(z - m) <= 0 for m in self.mast_z):
+            inside = [abs(x) for x in range(-self.hb, self.hb + 1) if (x, y, z) in self.interior and (x, y + 1, z) in self.interior]
+            r = max(inside) if inside else 0
+            if r < 1 or any(abs(z - m) <= 1 for m in self.mast_z):
                 continue
             for side in (-1, 1):
                 x = side * r
@@ -571,8 +614,156 @@ class Ship:
             r = self.rtop(zb - 1)
             self.put(side * (r + 1), deck, zb - 1, state("chain", axis="y"))
             self.put(side * (r + 1), deck - 1, zb - 1, "iron_bars")
-        self.pane_fix()
-        self.fence_fix()
+
+    # ---------- life aboard: cargo, cannonballs, galley, bell, cabin trinkets, a brig with prisoners (big pirate ships)
+    # Mod blocks are written "mod:block|fallback": the game uses the first one that exists. Every addition is checked
+    # with tools/shipcheck.py and undone if it blocks a passage or a container.
+    def access_ok(self):
+        import shipcheck
+        a = shipcheck.Access(self)
+        ok, rooms, problems = a.report([tuple(g) for g in self.marks["gangways"]])
+        return not problems and not [r for r in rooms if len(r) >= 2 and max(c[1] for c in r) > min(c[1] for c in r)], len(ok)
+
+    def try_add(self, cells, baseline):
+        before = {c: self.b.get(c) for c, _ in cells}
+        for c, st in cells:
+            if self.b.get(c) is not None or c in self.reserved:
+                return False
+        for c, st in cells:
+            self.put(c[0], c[1], c[2], st)
+        good, n = self.access_ok()
+        if not good or n < baseline[0] - 6 * len(cells):
+            for c, old in before.items():
+                if old is None:
+                    self.air(*c)
+                else:
+                    self.put(c[0], c[1], c[2], old)
+            return False
+        baseline[0] = n
+        return True
+
+    def decorate(self):
+        p = self.p
+        deck = self.deck
+        pirate = self.s["pal"] in ("pirate", "corsair")
+        good, n = self.access_ok()
+        base = [n]
+        balls = "supplementaries:cannonball[balls=4]|minecraft:air"
+        crates = ["farmersdelight:potato_crate|minecraft:hay_block", "farmersdelight:carrot_crate|minecraft:hay_block", "farmersdelight:cabbage_crate|minecraft:melon",
+                  "farmersdelight:rice_bag|minecraft:white_wool", "supplementaries:sack|minecraft:brown_wool", "farmersdelight:onion_crate|minecraft:pumpkin"]
+        # cannonball piles by the guns
+        for k, (x, y, z, side) in enumerate(self.marks["cannons"]):
+            xf = x - side
+            for dz in (1, -1):
+                if self.try_add([((xf, y, z + dz), balls)], base):
+                    break
+        # cargo against the bulwark on the weather deck, away from the guns, ladders and hatches
+        y = deck + 1
+        busy = {(c[0], c[2]) for c in self.marks["cannons"]} | {(g[0] - (1 if g[0] > 0 else -1), g[2]) for g in self.marks["gangways"]}
+        k = 0
+        for z in range(self.q_len + 2, self.f_start - 1, 3):
+            for sd in (-1, 1):
+                r = self.rtop(z)
+                x = sd * (r - 1)
+                if any((x, zz) in busy or (x - sd, zz) in busy for zz in (z - 1, z, z + 1)):
+                    continue
+                st = ["barrel", crates[k % len(crates)], "barrel"][k % 3]
+                if self.try_add([((x, y, z), st)], base):
+                    if st == "barrel":
+                        self.marks["chests"].append([x, y, z, "supplies"])
+                    k += 1
+        # the hold: crates and sacks between the barrels
+        for (x, y, z), st in list(self.b.items()):
+            if y == 2 and st == MC + "hay_block":
+                self.put(x, y, z, crates[(x + z) % len(crates)])
+        # ship's bell by the wheel
+        if self.marks["wheel"]:
+            wx, wy, wz = self.marks["wheel"]
+            for dx in (2, -2, 1, -1):
+                if self.try_add([((wx + dx, wy, wz + 1), state("bell", attachment="floor", facing="east"))], base):
+                    break
+        # galley on the big ships: stove, water and stores on the gun deck
+        if self.gun:
+            yg = self.gun + 1
+            for z in range(self.L // 2 - 4, self.L // 2 + 6):
+                r = self.r(z, yg) - 1
+                x = -r
+                cells = [((x, yg, z), state("smoker", facing="east", lit="true")), ((x, yg, z + 1), state("water_cauldron", level="3")),
+                         ((x, yg, z + 2), "barrel")]
+                if all((c[0][0], c[0][1], c[0][2]) in self.interior for c in cells) and self.try_add(cells, base):
+                    self.marks["chests"].append([x, yg, z + 2, "food"])
+                    break
+        # captain's cabin: globe, candles, a jar
+        cab = self.marks["cabin"]
+        if cab:
+            cx, cy, cz = cab
+            for (x, y, z), st in list(self.b.items()):
+                if st == MC + "cartography_table" and self.b.get((x, y + 1, z)) is None:
+                    self.try_add([((x, y + 1, z), "supplementaries:globe[facing=south]|minecraft:air")], base)
+                if st in (MC + "bookshelf", MC + "gold_block") and y == cy and self.b.get((x, y + 1, z)) is None:
+                    self.try_add([((x, y + 1, z), "supplementaries:candle_holder[candles=3,face=floor,facing=north,lit=true]|minecraft:candle[candles=3,lit=true]")], base)
+        # pirates: treasure piled in the cabin and a brig with prisoners in the hold of the big ships
+        if pirate:
+            for (x, y, z), st in list(self.b.items()):
+                if "chest" in st and y == deck + 1 and z <= 2:
+                    for dz in (1,):
+                        if self.try_add([((x, y, z + dz), state("chest", facing="east" if x < 0 else "west"))], base):
+                            self.marks["chests"].append([x, y, z + dz, "treasure"])
+            # the stern end of the hold is the pirates' strongroom: its first barrels become treasure chests
+            hold = sorted(((z, x) for (x, y, z), st in self.b.items() if y == 2 and st == MC + "barrel"))
+            for z, x in hold[:3 if self.L >= 35 else 2]:
+                if self.b.get((x, 3, z)) is None:
+                    self.put(x, 2, z, state("chest", facing="west" if x > 0 else "east"))
+                    self.marks["chests"] = [c for c in self.marks["chests"] if c[:3] != [x, 2, z]] + [[x, 2, z, "treasure"]]
+            if self.L >= 35:
+                self.brig(base)
+
+    def brig(self, base):
+        """A cell of iron bars with a door, against the hull in the hold, towards the bow."""
+        y = 2
+        for z0 in range(int(self.L * 0.62), int(self.L * 0.4), -1):
+            for sd in (1, -1):
+                inside = [abs(x) for x in range(-self.hb, self.hb + 1) if (x, y, z0) in self.interior or (self.b.get((x, y, z0)) or "").endswith("barrel")]
+                r = max(inside) if inside else 0
+                if r < 2:
+                    continue
+                inner = [(sd * r, z0), (sd * r, z0 + 1), (sd * (r - 1), z0), (sd * (r - 1), z0 + 1)]
+                ring = [(sd * r, z0 - 1), (sd * (r - 1), z0 - 1), (sd * r, z0 + 2), (sd * (r - 1), z0 + 2), (sd * (r - 2), z0 + 1)]
+                door_x, door_z = sd * (r - 2), z0
+                cargo = ("barrel", "hay_block", "_crate", "rice_bag", "sack", "melon", "pumpkin", "wool")
+
+                def clearable(x, z):
+                    st = self.b.get((x, y, z))
+                    return (st is None or any(w in st for w in cargo)) and self.box_free(x, y + 1, z) and (x, y, z) not in self.reserved \
+                        and ((x, y, z) in self.interior or st is not None)
+                if not all(clearable(x, z) for x, z in inner + ring + [(door_x, door_z)]):
+                    continue
+                for x, z in inner + ring + [(door_x, door_z)]:
+                    if self.b.get((x, y, z)) is not None:
+                        self.air(x, y, z)
+                        self.interior.add((x, y, z))
+                        self.marks["chests"] = [c for c in self.marks["chests"] if c[:3] != [x, y, z]]
+                cells = []
+                for x, z in ring:
+                    cells += [((x, y, z), "iron_bars"), ((x, y + 1, z), "iron_bars")]
+                fac = "east" if sd > 0 else "west"
+                cells += [((door_x, y, door_z), state(self.p["door"], facing=fac, half="lower", hinge="left", open="false")),
+                          ((door_x, y + 1, door_z), state(self.p["door"], facing=fac, half="upper", hinge="left", open="false"))]
+                cells.append(((sd * r, y, z0 + 1), "supplementaries:sack|minecraft:brown_wool"))
+                if self.try_add(cells, base):
+                    self.marks["prisoners"] += [[sd * (r - 1), y, z0], [sd * (r - 1), y, z0 + 1]]
+                    self.pane_fix_bars()
+                    return
+
+    def pane_fix_bars(self):
+        for (x, y, z), st in list(self.b.items()):
+            if st.split("[")[0] == MC + "iron_bars":
+                c = {}
+                for d, (dx, dz) in (("east", (1, 0)), ("west", (-1, 0)), ("south", (0, 1)), ("north", (0, -1))):
+                    n = self.get(x + dx, y, z + dz)
+                    nn = (n or "").split("[")[0]
+                    c[d] = "true" if n and ("bars" in nn or not any(w in nn for w in PASSABLE_WORDS + ("door",))) else "false"
+                self.b[(x, y, z)] = state("iron_bars", **c)
 
     def fence_fix(self):
         for (x, y, z), st in list(self.b.items()):
@@ -675,7 +866,7 @@ class Ship:
             flooded.add(c)
             x, y, z = c
             stack += [(x + 1, y, z), (x - 1, y, z), (x, y + 1, z), (x, y - 1, z), (x, y, z + 1), (x, y, z - 1)]
-        palette, index, out = [], {}, []
+        palette, index, out, groups = [], {}, [], []
         dirs = [(0, -1, 0), (0, 1, 0), (0, 0, -1), (0, 0, 1), (-1, 0, 0), (1, 0, 0)]
         for (x, y, z), st in sorted(cells.items(), key=lambda kv: (kv[0][1], kv[0][2], kv[0][0])):
             if st not in index:
@@ -688,6 +879,7 @@ class Ship:
             if (x, y, z) in flooded:
                 mask |= 64
             out += [x, y, z - zoff, index[st], mask]
+            groups.append(self.groups.get((x, y, z), 0))
         clear = []
         for (x, y, z) in sorted(self.interior):
             if y < self.draft and (x, y, z) not in cells:
@@ -700,7 +892,8 @@ class Ship:
         data = dict(id=self.id, length=self.L, beam=self.B, draft=self.draft, deck=self.deck, top=max(ys), minZ=min(zs) - zoff, maxZ=max(zs) - zoff,
                     halfBeam=self.hb, palette=palette, blocks=out, clear=clear, helm=mv(m["helm"]), wheel=mv(m["wheel"]), cabin=mv(m["cabin"]),
                     cannons=[mv(c) for c in m["cannons"]], gunners=[mv(c) for c in m["gunners"]], deck_spots=[mv(c) for c in m["deck"]],
-                    stalls=[mv(c) for c in m["stalls"]], chests=[mv(c) for c in m["chests"]], fire=[mv(c) for c in m["fire"]], gangways=[mv(c) for c in m["gangways"]])
+                    stalls=[mv(c) for c in m["stalls"]], chests=[mv(c) for c in m["chests"]], fire=[mv(c) for c in m["fire"]], gangways=[mv(c) for c in m["gangways"]],
+                    groups=groups, masts=[mv([0, self.mast_floor[i], self.mast_z[i]]) for i in range(len(self.mast_z))], prisoners=[mv(c) for c in m["prisoners"]])
         path = os.path.join(ASSETS, "ships", self.id + ".json")
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w") as f:

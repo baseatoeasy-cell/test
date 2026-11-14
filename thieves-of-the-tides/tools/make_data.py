@@ -103,6 +103,10 @@ L = {
     "message.thieves_tides.sunk": ("⚓ Ship sunk: %s!", "⚓ Navire coulé : %s !"),
     "message.thieves_tides.captured": ("⚓ Ship captured: %s! She is yours.", "⚓ Navire capturé : %s ! Il est à toi."),
     "message.thieves_tides.boarding": ("⚔ %s drops anchor: prepare to be boarded!", "⚔ %s jette l'ancre : à l'abordage !"),
+    "message.thieves_tides.ship_solid": ("This ship holds firm: only her cannons can be taken off.", "Ce navire est solide : seuls ses canons peuvent être démontés."),
+    "message.thieves_tides.ship_no_build": ("You cannot build on a ship that will sail away.", "Impossible de construire sur un navire qui va reprendre la mer."),
+    "message.thieves_tides.prisoners": ("Cries rise from the hold: prisoners are locked in the brig!", "Des cris montent de la cale : des prisonniers sont enfermés au cachot !"),
+    "message.thieves_tides.cannot_anchor": ("No room to drop anchor here.", "Pas assez de place pour jeter l'ancre ici."),
     "message.thieves_tides.anchored": ("⚓ %s drops anchor. You may come aboard.", "⚓ %s jette l'ancre. Tu peux monter à bord."),
     "message.thieves_tides.navy_angry": ("The Navy will not forget this attack!", "La Marine n'oubliera pas cette attaque !"),
     "message.thieves_tides.merchant_angry": ("The merchants flee and won't trade with you anymore!", "Les marchands fuient et ne commerceront plus avec toi !"),
@@ -278,6 +282,14 @@ table("chests/ship_treasure", "chest", [
     pool([item("minecraft:gold_ingot", 2, 6, 10), item("minecraft:emerald", 2, 5, 8), item("minecraft:diamond", 1, 3, 4), item("minecraft:gold_nugget", 6, 14, 8),
           item("minecraft:book", 1, 1, 4, ENCH), item(M + "rum", 1, 3, 6), item("minecraft:nautilus_shell", 1, 2, 3), item("minecraft:heart_of_the_sea", 1, 1, 1),
           item(M + "captain_saber", 1, 1, 1), item("minecraft:spyglass", 1, 1, 3), item("minecraft:golden_apple", 1, 2, 3)], rolls=5)])
+table("chests/pirate_hoard", "chest", [
+    pool([item(M + "doubloon", 8, 20)], rolls=3),
+    pool([item("minecraft:gold_ingot", 3, 8, 10), item("minecraft:gold_block", 1, 2, 3), item("minecraft:emerald", 3, 8, 8), item("minecraft:diamond", 1, 4, 6),
+          item("minecraft:gold_nugget", 8, 20, 8), item("minecraft:book", 1, 1, 5, ENCH), item("minecraft:book", 1, 1, 2, STRONG), item(M + "rum", 1, 3, 6),
+          item("minecraft:nautilus_shell", 1, 3, 4), item("minecraft:heart_of_the_sea", 1, 1, 2), item(M + "captain_saber", 1, 1, 2), item(M + "flintlock_pistol", 1, 1, 2),
+          item("minecraft:spyglass", 1, 1, 3), item("minecraft:golden_apple", 1, 2, 4), item("minecraft:enchanted_golden_apple", 1, 1, 1), item("minecraft:amethyst_shard", 2, 6, 3),
+          item("minecraft:golden_horse_armor", 1, 1, 2)], rolls=7),
+    pool([item("minecraft:totem_of_undying", 1, 1)], chance=0.08)])
 table("chests/ship_ammo", "chest", [pool([item(M + "cannonball", 2, 6, 10), item("minecraft:gunpowder", 2, 6, 10), item("minecraft:flint", 1, 3, 3)], rolls=4)])
 table("chests/ship_food", "chest", [pool([item("minecraft:bread", 2, 5, 8), item("minecraft:cooked_cod", 2, 5, 8), item(M + "rum", 1, 2, 6), item("minecraft:apple", 2, 4, 5),
                                           item("minecraft:dried_kelp", 3, 8, 5), item("minecraft:cocoa_beans", 2, 5, 3)], rolls=4)])

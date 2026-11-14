@@ -50,7 +50,8 @@ public class ShipRenderer extends EntityRenderer<ShipEntity> {
     public static final ResourceLocation WHEEL_STAND = ThievesTides.id("block/ship_wheel_stand");
     public static final ResourceLocation WHEEL = ThievesTides.id("block/ship_wheel_wheel");
     private static final ResourceLocation WHITE = new ResourceLocation("textures/misc/white.png");
-    private static final Map<ShipClass, List<BakedQuad>> CACHE = new EnumMap<>(ShipClass.class);
+    /** Baked quads of each class, by part: 0 hull, 1+i mast i, 100+k cannon k. */
+    private static final Map<ShipClass, Map<Integer, List<BakedQuad>>> CACHE = new EnumMap<>(ShipClass.class);
     private static final int STRIDE = 8; // ints per vertex in the BLOCK vertex format
 
     public ShipRenderer(EntityRendererProvider.Context ctx) {
@@ -64,18 +65,19 @@ public class ShipRenderer extends EntityRenderer<ShipEntity> {
         }
     }
 
-    private static List<BakedQuad> quads(ShipClass cls) {
+    private static Map<Integer, List<BakedQuad>> quads(ShipClass cls) {
         synchronized (CACHE) {
             return CACHE.computeIfAbsent(cls, ShipRenderer::bake);
         }
     }
 
-    private static List<BakedQuad> bake(ShipClass cls) {
+    private static Map<Integer, List<BakedQuad>> bake(ShipClass cls) {
         ShipDesign design = ShipDesign.get(cls);
         BlockRenderDispatcher dispatcher = Minecraft.getInstance().getBlockRenderer();
         RandomSource random = RandomSource.create(42L);
-        List<BakedQuad> out = new ArrayList<>();
+        Map<Integer, List<BakedQuad>> parts = new java.util.TreeMap<>();
         for (int i = 0; i < design.positions.length; i++) {
+            List<BakedQuad> out = parts.computeIfAbsent(design.groups[i], g -> new ArrayList<>());
             BlockState state = design.states[i];
             int mask = design.masks[i];
             if (mask == 0 || state.getRenderShape() != RenderShape.MODEL || state.getBlock() instanceof ShipWheelBlock) continue;
@@ -90,7 +92,7 @@ public class ShipRenderer extends EntityRenderer<ShipEntity> {
             random.setSeed(42L);
             for (BakedQuad q : model.getQuads(state, null, random, ModelData.EMPTY, null)) out.add(offset(q, pos));
         }
-        return out;
+        return parts;
     }
 
     /** Copies a quad, moving its vertices so that the block's centre sits at (x, y + 0.5, z). */
@@ -107,8 +109,12 @@ public class ShipRenderer extends EntityRenderer<ShipEntity> {
 
     @Override
     public void render(ShipEntity ship, float entityYaw, float partialTick, PoseStack pose, MultiBufferSource buffers, int light) {
-        if (ship.isAnchored()) return;
         ShipDesign design = ship.design();
+        if (ship.isAnchored()) {
+            // real blocks now: only the health bar
+            if (entityRenderDispatcher.distanceToSqr(ship) < 128 * 128) renderBar(ship, design, pose, buffers);
+            return;
+        }
         float yaw = Mth.rotLerp(partialTick, ship.yRotO, ship.getYRot());
         float time = ship.tickCount + partialTick;
         int sinking = ship.sinkingTicks();
@@ -134,8 +140,29 @@ public class ShipRenderer extends EntityRenderer<ShipEntity> {
 
         VertexConsumer vc = buffers.getBuffer(Sheets.cutoutBlockSheet());
         PoseStack.Pose last = pose.last();
-        for (BakedQuad q : quads(ship.cls)) {
-            vc.putBulkData(last, q, 1.0F, 1.0F, 1.0F, light, overlay);
+        for (Map.Entry<Integer, List<BakedQuad>> part : quads(ship.cls).entrySet()) {
+            int g = part.getKey();
+            if (g >= 100 && ship.cannonMissing(g - 100)) continue;
+            if (g >= 1 && g < 100) {
+                float t = ship.mastFall(g - 1, partialTick);
+                if (t >= 0.0F) {
+                    // The mast breaks at the deck and goes over the side, then sinks.
+                    if (t > 70.0F || g - 1 >= design.mastBases.size()) continue;
+                    BlockPos base = design.mastBases.get(g - 1);
+                    float k = Mth.clamp(t / 30.0F, 0.0F, 1.0F);
+                    float angle = 92.0F * k * k;
+                    float side = (g % 2 == 0) ? 1.0F : -1.0F;
+                    pose.pushPose();
+                    pose.translate(base.getX(), base.getY() + 1.0, base.getZ());
+                    pose.mulPose(Axis.ZP.rotationDegrees(angle * side));
+                    pose.translate(-base.getX(), -(base.getY() + 1.0) - Math.max(0.0F, t - 30.0F) * 0.12F, -base.getZ());
+                    PoseStack.Pose fallen = pose.last();
+                    for (BakedQuad q : part.getValue()) vc.putBulkData(fallen, q, 1.0F, 1.0F, 1.0F, light, overlay);
+                    pose.popPose();
+                    continue;
+                }
+            }
+            for (BakedQuad q : part.getValue()) vc.putBulkData(last, q, 1.0F, 1.0F, 1.0F, light, overlay);
         }
 
         // The wheel, turning with the helm.
@@ -166,7 +193,7 @@ public class ShipRenderer extends EntityRenderer<ShipEntity> {
         }
         pose.popPose();
 
-        if (sinking == 0 && entityRenderDispatcher.distanceToSqr(ship) < 96 * 96) renderBar(ship, design, pose, buffers);
+        if (sinking == 0 && entityRenderDispatcher.distanceToSqr(ship) < 128 * 128) renderBar(ship, design, pose, buffers);
         super.render(ship, entityYaw, partialTick, pose, buffers, light);
     }
 

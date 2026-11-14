@@ -214,6 +214,7 @@ public class ThievesTides {
         MinecraftForge.EVENT_BUS.register(PirateRaids.class);
         MinecraftForge.EVENT_BUS.register(SeaSpawner.class);
         MinecraftForge.EVENT_BUS.register(ShipHits.class);
+        MinecraftForge.EVENT_BUS.register(dev.thievestides.ship.ShipGuard.class);
         MinecraftForge.EVENT_BUS.register(Bounties.class);
         MinecraftForge.EVENT_BUS.register(TidesCommands.class);
         MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.server.ServerAboutToStartEvent e) -> TradeBook.load());

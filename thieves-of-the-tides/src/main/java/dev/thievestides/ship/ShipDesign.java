@@ -50,6 +50,14 @@ public final class ShipDesign {
     /** Where the crew stands: the helm first, then one place behind each cannon, then the deck. */
     public final List<BlockPos> seats = new ArrayList<>();
     @Nullable public final BlockPos helm, wheel, cabin;
+    /** Part of the ship each block belongs to: 0 hull, 1+i mast i (can fall), 100+k cannon k (can be removed). */
+    public final int[] groups;
+    /** Foot of each mast (where it breaks when it falls). */
+    public final List<BlockPos> mastBases = new ArrayList<>();
+    /** Where prisoners are kept (big pirate ships). */
+    public final List<BlockPos> prisoners = new ArrayList<>();
+    public final List<BlockPos> gangways = new ArrayList<>();
+    private final Map<BlockPos, Integer> cellIndex = new java.util.HashMap<>();
 
     public static ShipDesign get(ShipClass cls) {
         synchronized (CACHE) {
@@ -74,14 +82,7 @@ public final class ShipDesign {
         halfBeam = json.get("halfBeam").getAsInt();
         JsonArray pal = json.getAsJsonArray("palette");
         BlockState[] palette = new BlockState[pal.size()];
-        for (int i = 0; i < palette.length; i++) {
-            try {
-                palette[i] = BlockStateParser.parseForBlock(BuiltInRegistries.BLOCK.asLookup(), pal.get(i).getAsString(), false).blockState();
-            } catch (Exception e) {
-                LogUtils.getLogger().warn("Thieves of the Tides: unknown block {} in ship {}", pal.get(i).getAsString(), cls.id);
-                palette[i] = Blocks.SPRUCE_PLANKS.defaultBlockState();
-            }
-        }
+        for (int i = 0; i < palette.length; i++) palette[i] = parse(pal.get(i).getAsString(), cls);
         JsonArray blocks = json.getAsJsonArray("blocks");
         int n = blocks.size() / 5;
         positions = new BlockPos[n];
@@ -91,7 +92,16 @@ public final class ShipDesign {
             positions[i] = new BlockPos(blocks.get(i * 5).getAsInt(), blocks.get(i * 5 + 1).getAsInt(), blocks.get(i * 5 + 2).getAsInt());
             states[i] = palette[blocks.get(i * 5 + 3).getAsInt()];
             masks[i] = (byte) blocks.get(i * 5 + 4).getAsInt();
+            cellIndex.put(positions[i], i);
         }
+        groups = new int[n];
+        if (json.has("groups")) {
+            JsonArray g = json.getAsJsonArray("groups");
+            for (int i = 0; i < n && i < g.size(); i++) groups[i] = g.get(i).getAsInt();
+        }
+        if (json.has("masts")) list(json, "masts", mastBases);
+        if (json.has("prisoners")) list(json, "prisoners", prisoners);
+        if (json.has("gangways")) list(json, "gangways", gangways);
         JsonArray cl = json.getAsJsonArray("clear");
         for (int i = 0; i + 2 < cl.size(); i += 3) clear.add(new BlockPos(cl.get(i).getAsInt(), cl.get(i + 1).getAsInt(), cl.get(i + 2).getAsInt()));
         helm = pos(json.get("helm"));
@@ -106,6 +116,25 @@ public final class ShipDesign {
         seats.add(helm != null ? helm : new BlockPos(0, deck + 1, minZ + 2));
         seats.addAll(gunners);
         seats.addAll(deckSpots);
+    }
+
+    /** "mod:block[props]|fallback|...": the first block that exists in this game. */
+    private static BlockState parse(String spec, ShipClass cls) {
+        for (String option : spec.split("\\|")) {
+            try {
+                return BlockStateParser.parseForBlock(BuiltInRegistries.BLOCK.asLookup(), option, false).blockState();
+            } catch (Exception e) {
+                // try the next one
+            }
+        }
+        LogUtils.getLogger().warn("Thieves of the Tides: unknown block {} in ship {}", spec, cls.id);
+        return Blocks.SPRUCE_PLANKS.defaultBlockState();
+    }
+
+    /** Index of the block at this design cell, or -1. */
+    public int indexOf(BlockPos cell) {
+        Integer i = cellIndex.get(cell);
+        return i == null ? -1 : i;
     }
 
     @Nullable
