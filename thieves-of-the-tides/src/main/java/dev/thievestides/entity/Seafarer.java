@@ -62,6 +62,35 @@ public interface Seafarer {
         return !(t instanceof net.minecraft.world.entity.player.Player p) || !p.isCreative() && !p.isSpectator();
     }
 
+    /**
+     * In a brawl, fight whoever is closest instead of staying locked on one foe while others cut you down: every
+     * second or so (not instantly), switch to a visible enemy clearly closer than the current one, or to one who is
+     * hitting you while your own foe keeps his distance.
+     */
+    static void retargetNearest(Mob self, java.util.function.Predicate<LivingEntity> enemy) {
+        LivingEntity cur = self.getTarget();
+        if (cur == null || self.tickCount % 20 != (self.getId() % 20) || self.getRandom().nextInt(3) == 0) return;
+        double curScore = score(self, cur);
+        LivingEntity best = null;
+        double bestScore = curScore - 1.5;
+        for (LivingEntity e : self.level().getEntitiesOfClass(LivingEntity.class, self.getBoundingBox().inflate(14.0),
+                e -> e != self && e != cur && worthFighting(e) && enemy.test(e))) {
+            double s = score(self, e);
+            if (s < bestScore && self.getSensing().hasLineOfSight(e)) {
+                bestScore = s;
+                best = e;
+            }
+        }
+        if (best != null) self.setTarget(best);
+    }
+
+    /** Distance, counted shorter for someone who hit us in the last 3 seconds. */
+    private static double score(Mob self, LivingEntity e) {
+        double d = Math.sqrt(self.distanceToSqr(e));
+        if (e == self.getLastHurtByMob() && self.tickCount - self.getLastHurtByMobTimestamp() < 60) d -= 2.5;
+        return d;
+    }
+
     /** A creature this side's blows cannot hurt (protected by another mod): ignored for a minute. */
     static void markUntouchable(Mob self, LivingEntity t) {
         t.getPersistentData().putLong(untouchableKey(self), self.level().getGameTime() + 1200L);

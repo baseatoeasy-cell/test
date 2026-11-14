@@ -430,7 +430,7 @@ public class ShipEntity extends Entity {
             if (!isRemoved() && sinkingTicks() == 0) tickDespawn();
             if (isRemoved() || sinkingTicks() > 0) return;
         }
-        if (phase == Phase.SAILING && !raid && ++triggerCheck % 4 == 0) checkBoarding();
+        if (phase == Phase.SAILING && ++triggerCheck % 2 == 0) checkBoarding();
         if (phase == Phase.ANCHORING) tickAnchoring();
         else steer();
         catchForeignShots();
@@ -774,13 +774,18 @@ public class ShipEntity extends Entity {
         placed = java.util.Arrays.copyOf(put, n);
         placedLayout = d.layout;
         register(true);
-        // Loot only the first time: the same ship cannot be emptied twice.
+        // Loot only the first time: the same ship cannot be emptied twice. The bigger the ship, the richer, and the more
+        // of her chests and barrels hold something (the others are empty: no sloop full of the same ores).
+        int tier = lootTier();
+        Map<String, Integer> filled = new java.util.HashMap<>();
         for (ShipDesign.Chest chest : d.chests) {
             if (lootPlaced || chest.type().isEmpty()) continue;
+            int n = filled.merge(chest.type(), 1, Integer::sum);
+            if (n > LOOT_CAP[tier] * (chest.type().equals("cargo") ? 3 : 1)) continue;   // a merchantman is all cargo
             if (level.getBlockEntity(world(chest.pos())) instanceof RandomizableContainerBlockEntity box) {
-                // Pirate ships carry their plunder: their treasure chests are a real hoard.
-                String table = cls.isPirate() && chest.type().equals("treasure") ? "chests/pirate_hoard" : "chests/ship_" + chest.type();
-                box.setLootTable(ThievesTides.id(table), random.nextLong());
+                // Pirate ships carry their plunder: their treasure chests are a hoard.
+                String table = cls.isPirate() && chest.type().equals("treasure") ? "pirate_hoard" : "ship_" + chest.type();
+                box.setLootTable(ThievesTides.id("chests/" + LOOT_TIERS[tier] + "/" + table), random.nextLong());
             }
         }
         lootPlaced = true;
@@ -837,6 +842,14 @@ public class ShipEntity extends Entity {
                     .withStyle(foe ? ChatFormatting.RED : ChatFormatting.AQUA));
             if (caged && p.distanceToSqr(this) < 40 * 40) p.sendSystemMessage(Component.translatable("message.thieves_tides.prisoners").withStyle(ChatFormatting.GOLD));
         }
+    }
+
+    private static final String[] LOOT_TIERS = {"small", "medium", "large", "huge"};
+    /** Containers of each kind that hold loot, per tier (treasure, supplies, ammo, food, cargo alike). */
+    private static final int[] LOOT_CAP = {1, 2, 3, 4};
+
+    private int lootTier() {
+        return cls.length <= 20 ? 0 : cls.length <= 31 ? 1 : cls.length <= 40 ? 2 : 3;
     }
 
     /** Takes the blocks back. @return how many of them were burning. */
@@ -898,14 +911,91 @@ public class ShipEntity extends Entity {
         for (Player p : level.players()) {
             if (!p.isSpectator() && contains(p.position())) aboard = true;
         }
-        // 30 seconds after the last player went ashore (or back to his own boat), the most dangerous of the crew walks
+        boolean battle = battleStations(level);
+        // 10 seconds after the last player went ashore (or back to his own boat), the most dangerous of the crew walks
         // back to the wheel, then she sails.
-        awayTicks = aboard ? 0 : awayTicks + 20;
-        if (awayTicks < 600) {
+        awayTicks = aboard || battle ? 0 : awayTicks + 20;
+        if (awayTicks < 200) {
             recall = -1;
+            helmWatch(level);
         } else if (backAtTheWheel(level)) {
             weigh(false);
         }
+    }
+
+    /** The most dangerous of the crew still standing: he holds the wheel (his successor when he falls). */
+    @Nullable
+    private Mob helmsman(ServerLevel level) {
+        Mob helm = null;
+        for (UUID id : crewIds) {
+            if (level.getEntity(id) instanceof Mob m && m.isAlive() && m.distanceToSqr(this) < 64 * 64 && (helm == null || rank(m) > rank(helm))) helm = m;
+        }
+        return helm;
+    }
+
+    /** At anchor the helmsman fights like the others, and goes back to the wheel each time he has nobody left to fight. */
+    private void helmWatch(ServerLevel level) {
+        ShipDesign d = design();
+        Mob helm = helmsman(level);
+        if (helm == null || d.helm == null || anchorOrigin == null || helm.getTarget() != null) return;
+        BlockPos at = world(d.helm);
+        if (!helm.blockPosition().closerThan(at, 1.5) && helm.getNavigation().isDone()) {
+            helm.getNavigation().moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 1.0);
+        }
+    }
+
+    private boolean hostileShip(ShipEntity s) {
+        // pirates against every other ship, the Navy against pirates only
+        return s != this && s.sinkingTicks() == 0 && (cls.isPirate() ? !s.cls.isPirate() : cls.faction == Faction.NAVY && s.cls.isPirate());
+    }
+
+    /**
+     * At anchor with an enemy ship in cannon range: the crew does not jump into the sea after her, it mans the guns on
+     * the side facing her (the guns fire by themselves once a sailor stands behind them). True while it lasts.
+     */
+    private boolean battleStations(ServerLevel level) {
+        ShipDesign d = design();
+        if (d.cannons.isEmpty() || anchorOrigin == null || cls.faction == Faction.MERCHANT) return false;
+        ShipEntity foe = null;
+        double best = 60 * 60;
+        for (ShipEntity s : level.getEntitiesOfClass(ShipEntity.class, getBoundingBox().inflate(60), this::hostileShip)) {
+            double dd = s.distanceToSqr(this);
+            if (dd < best) {
+                best = dd;
+                foe = s;
+            }
+        }
+        if (foe == null) return false;
+        Vec3 centre = Vec3.atCenterOf(world(new BlockPos(0, d.deck + 1, 0)));
+        Vec3 toFoe = foe.position().subtract(centre).multiply(1, 0, 1);
+        List<Mob> hands = new ArrayList<>();
+        for (UUID id : crewIds) {
+            if (!(level.getEntity(id) instanceof Mob m) || !m.isAlive() || m instanceof MerchantEntity) continue;
+            LivingEntity t = m.getTarget();
+            if (t != null && contains(t.position()) && !t.isInWater()) continue;     // busy with a boarder on our decks
+            if (t != null) m.setTarget(null);                                      // a foe out there: the guns will answer
+            hands.add(m);
+        }
+        for (int k = 0; k < d.cannons.size() && !hands.isEmpty(); k++) {
+            if (cannonMissing(k)) continue;
+            BlockPos gun = world(d.cannons.get(k).pos());
+            if (Vec3.atCenterOf(gun).subtract(centre).multiply(1, 0, 1).dot(toFoe) <= 0) continue;   // other broadside
+            BlockPos post = gunnerPost(d, k);
+            Mob best2 = null;
+            for (Mob m : hands) if (best2 == null || m.distanceToSqr(Vec3.atCenterOf(post)) < best2.distanceToSqr(Vec3.atCenterOf(post))) best2 = m;
+            hands.remove(best2);
+            if (!best2.blockPosition().closerThan(post, 1.5)) best2.getNavigation().moveTo(post.getX() + 0.5, post.getY(), post.getZ() + 0.5, 1.15);
+            else best2.getLookControl().setLookAt(foe);
+        }
+        return true;
+    }
+
+    /** Where the gunner of cannon k stands (behind the breech). */
+    private BlockPos gunnerPost(ShipDesign d, int k) {
+        BlockPos c = d.cannons.get(k).pos();
+        BlockPos post = null;
+        for (BlockPos g : d.gunners) if (post == null || g.distSqr(c) < post.distSqr(c)) post = g;
+        return world(post == null ? c : post);
     }
 
     private int recall = -1;
@@ -913,10 +1003,7 @@ public class ShipEntity extends Entity {
     /** The helmsman walks back to the wheel (at most 40 s, then he is assumed there). */
     private boolean backAtTheWheel(ServerLevel level) {
         recall++;
-        Mob helm = null;
-        for (UUID id : crewIds) {
-            if (level.getEntity(id) instanceof Mob m && m.isAlive() && m.distanceToSqr(this) < 64 * 64 && (helm == null || rank(m) > rank(helm))) helm = m;
-        }
+        Mob helm = helmsman(level);
         ShipDesign d = design();
         if (helm == null || d.helm == null || anchorOrigin == null) return true;
         BlockPos at = world(d.helm);
@@ -984,8 +1071,11 @@ public class ShipEntity extends Entity {
             double ly = local.y + d.draft;   // design height of the player's feet
             boolean touch = false;
             for (BlockPos g : d.gangways) {
-                if (Math.abs(local.x - g.getX()) < 1.7 && Math.abs(local.z - g.getZ()) < 1.1 && ly > d.draft - 3 && ly < d.deck + 3) touch = true;
+                if (Math.abs(local.x - g.getX()) < 2.4 && Math.abs(local.z - g.getZ()) < 2.0 && ly > d.draft - 3 && ly < d.deck + 3) touch = true;
             }
+            // anywhere against or on the hull counts too (climbing her side, jumping on deck from a boat)
+            if (Math.abs(local.x) <= d.halfBeam + 1.0 && local.z >= d.minZ - 1.0 && local.z <= d.maxZ + 1.0
+                    && ly > d.draft - 2 && ly < d.deck + 4) touch = true;
             if (d.wheel != null && Math.abs(local.x - d.wheel.getX()) < 1.6 && Math.abs(local.z - d.wheel.getZ()) < 1.6
                     && ly > d.wheel.getY() - 1 && ly < d.wheel.getY() + 4) touch = true;
             if (touch) {
@@ -999,13 +1089,30 @@ public class ShipEntity extends Entity {
         Vec3 local = toLocalFrame(boarder.position());
         float yaw = Math.round(getYRot() / 90.0F) * 90.0F;
         setYRot(Mth.wrapDegrees(yaw));
-        setPos(Mth.floor(getX()) + 0.5, level().getSeaLevel(), Mth.floor(getZ()) + 0.5);
+        double bx = Mth.floor(getX()) + 0.5, bz = Mth.floor(getZ()) + 0.5;
         speed = 0;
-        if (!canAssemble()) {
+        // a rock, kelp bed or another hull in the way: try the spots around before giving up
+        boolean ok = false;
+        search:
+        for (int r = 0; r <= 3; r++) {
+            for (int dx = -r; dx <= r; dx++) {
+                for (int dz = -r; dz <= r; dz++) {
+                    if (Math.max(Math.abs(dx), Math.abs(dz)) != r) continue;
+                    setPos(bx + dx, level().getSeaLevel(), bz + dz);
+                    if (canAssemble()) {
+                        ok = true;
+                        break search;
+                    }
+                }
+            }
+        }
+        if (!ok) {
+            setPos(bx, level().getSeaLevel(), bz);
             boarder.displayClientMessage(Component.translatable("message.thieves_tides.cannot_anchor").withStyle(ChatFormatting.GRAY), true);
-            anchorCooldown = 100;
+            anchorCooldown = 40;
             return;
         }
+        raid = false;
         assemble();
         Vec3 w = toWorld(local);
         boarder.teleportTo(w.x, w.y, w.z);

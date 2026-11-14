@@ -35,12 +35,20 @@ public class SaberAttackGoal extends MeleeAttackGoal {
 
     @Override
     public boolean canUse() {
-        return enabled.getAsBoolean() && Seafarer.worthFighting(owner.getTarget()) && super.canUse();
+        return enabled.getAsBoolean() && Seafarer.worthFighting(owner.getTarget()) && !Seafarer.untouchable(owner, owner.getTarget())
+                && staysAboard(owner.getTarget()) && super.canUse();
     }
 
     @Override
     public boolean canContinueToUse() {
-        return enabled.getAsBoolean() && Seafarer.worthFighting(owner.getTarget()) && !Seafarer.untouchable(owner, owner.getTarget()) && super.canContinueToUse();
+        return enabled.getAsBoolean() && Seafarer.worthFighting(owner.getTarget()) && !Seafarer.untouchable(owner, owner.getTarget())
+                && staysAboard(owner.getTarget()) && super.canContinueToUse();
+    }
+
+    /** A crew kept on its anchored ship does not jump into the sea (or onto another hull) after a foe. */
+    private boolean staysAboard(LivingEntity t) {
+        if (!owner.hasRestriction() || owner.isInWater()) return true;
+        return owner.isWithinRestriction(t.blockPosition()) && !t.isInWater();
     }
 
     @Override
@@ -56,7 +64,6 @@ public class SaberAttackGoal extends MeleeAttackGoal {
     }
 
     private int stuck;
-    private int wasted;
 
     @Override
     public void tick() {
@@ -88,22 +95,7 @@ public class SaberAttackGoal extends MeleeAttackGoal {
         }
         if (animTick == hit || animTick == hit2) {
             if (owner.distanceToSqr(target) <= reach(target) * 1.6 + 1.5) {
-                float before = target.getHealth();
-                int hurt = target.hurtTime;
                 crew.strike(hitAnim, target);
-                // Blows that never land (another mod protects that creature, e.g. the truce of a Behemoth Moon):
-                // after three, leave it alone for a minute instead of swinging at it forever.
-                if (target.getHealth() >= before && target.hurtTime == hurt && target.isAlive()) {
-                    if (++wasted >= 3) {
-                        Seafarer.markUntouchable(owner, target);
-                        owner.setTarget(null);
-                        wasted = 0;
-                        animTick = -1;
-                        return;
-                    }
-                } else {
-                    wasted = 0;
-                }
             }
         }
         if (animTick >= Seafarer.duration(hitAnim)) animTick = -1;

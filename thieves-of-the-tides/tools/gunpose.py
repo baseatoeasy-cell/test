@@ -20,9 +20,9 @@ CROSSBOW_HAND = np.array([9.78, 4.41, 8.0])       # crossbow sprite point under 
 ARM = pk.translate(0.56, -0.52, -0.72)
 RUM_GRIP = (8, 10.8, 8)      # the fist closes on the neck of the bottle
 RUM_SIZE = 0.45
-# Aim down sights with the musket: the stock sits to the right of the screen (not in the middle), the barrel converging
-# on the crosshair 14 blocks ahead.
-MUSKET_ADS = (0.115, -0.07, -0.46)
+# Aim down sights with the musket, like Call of Duty: barrel straight ahead in the middle of the screen, the rear sight
+# just under the crosshair, the stock running down to the bottom of the screen.
+MUSKET_ADS = (0.0, -0.05, -0.42)
 
 
 def euler_xyz(R):

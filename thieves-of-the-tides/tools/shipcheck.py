@@ -3,6 +3,7 @@ Player accessibility check of the ship designs (anchored ships are real blocks: 
 anything). Movement model: walk, step up stairs/slabs, jump one block (with head room), drop up to 3, climb ladders,
 open doors and trapdoors. Reports the rooms nobody can enter and the containers nobody can open.
 """
+import math
 import collections
 
 OPENABLE = ("door", "trapdoor", "fence_gate")
@@ -63,6 +64,11 @@ class Access:
         n = name(self.g(c))
         return 0.5 if (n.endswith("stairs") or (n.endswith("slab") and "type=bottom" in (self.g(c) or ""))) else 0.0
 
+    def top(self, c):
+        """Highest level the feet reach on this cell: the full back of a stair counts (walking over it)."""
+        n = name(self.g(c))
+        return c[1] + (1.0 if n.endswith("stairs") else self.height(c))
+
     def neighbours(self, c):
         x, y, z = c
         here = name(self.g(c))
@@ -81,6 +87,15 @@ class Access:
                 elif dy < 0:
                     # falling: the cells we pass through must be free
                     if any(not passable(self.g((x + dx, y + k, z + dz))) for k in range(dy + 1, 2)):
+                        continue
+                # head room while crossing: the body (1.8 high) is at the higher of the two levels until it steps
+                # down or after it steps up, so both columns must be clear up to there (a deck above a staircase
+                # must be open over every step a player's head passes under)
+                if dy != 0 or self.top(c) != self.top(n):
+                    top = int(math.floor(max(self.top(c), self.top(n)) + 1.79))
+                    if any(not passable(self.g((n[0], k, n[2]))) for k in range(n[1] + 1, top + 1)):
+                        continue
+                    if any(not passable(self.g((x, k, z))) for k in range(y + 1, top + 1)):
                         continue
                 yield n
         if "ladder" in here or "ladder" in name(self.g((x, y - 1, z))):

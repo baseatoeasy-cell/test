@@ -119,6 +119,9 @@ public abstract class NavyEntity extends PathfinderMob implements Seafarer {
             boolean fighting = target != null && target.isAlive();
             if (fighting != isAggressive()) setAggressive(fighting);
         }
+        // pirates, and whoever attacks the Navy (this one or a shipmate)
+        Seafarer.retargetNearest(this, e -> e instanceof PirateEntity || e == getLastHurtByMob()
+                || e instanceof Mob m && m.getTarget() instanceof NavyEntity);
     }
 
     @Override

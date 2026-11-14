@@ -17,6 +17,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ComputeFovModifierEvent;
 import net.minecraftforge.client.event.InputEvent;
+import net.minecraftforge.client.event.RenderHandEvent;
+import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraftforge.client.event.RenderGuiOverlayEvent;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
@@ -114,6 +116,29 @@ public final class GunClient {
                 return true;
             }
         };
+    }
+
+    /**
+     * Guns in first person are always drawn here, with our own placement (hip and aim down sights), whatever else
+     * wants to draw the hand (Epic Fight's animated first person, another mod's arm animation...).
+     */
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void renderHand(RenderHandEvent event) {
+        ItemStack stack = event.getItemStack();
+        if (!(stack.getItem() instanceof FlintlockItem gun)) return;
+        Minecraft mc = Minecraft.getInstance();
+        LocalPlayer player = mc.player;
+        if (player == null || player.isInvisible()) return;
+        HumanoidArm arm = event.getHand() == InteractionHand.MAIN_HAND ? player.getMainArm() : player.getMainArm().getOpposite();
+        boolean right = arm == HumanoidArm.RIGHT;
+        PoseStack pose = event.getPoseStack();
+        pose.pushPose();
+        extensions(gun.isLong()).applyForgeHandTransform(pose, player, arm, stack, event.getPartialTick(), event.getEquipProgress(), event.getSwingProgress());
+        mc.getEntityRenderDispatcher().getItemInHandRenderer().renderItem(player, stack,
+                right ? ItemDisplayContext.FIRST_PERSON_RIGHT_HAND : ItemDisplayContext.FIRST_PERSON_LEFT_HAND, !right,
+                pose, event.getMultiBufferSource(), event.getPackedLight());
+        pose.popPose();
+        event.setCanceled(true);
     }
 
     // ---- aim state

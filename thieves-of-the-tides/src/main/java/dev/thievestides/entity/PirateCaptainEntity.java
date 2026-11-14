@@ -63,7 +63,7 @@ public class PirateCaptainEntity extends PirateEntity {
 
     @Override
     protected int startingRum() {
-        return 1;
+        return 2;
     }
 
     @Override

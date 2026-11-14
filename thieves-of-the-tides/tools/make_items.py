@@ -552,6 +552,18 @@ def epic_fight_skins():
     model = json.load(open(path))
     model["overrides"] = [{"predicate": {"thieves_tides:drinking": 1}, "model": "thieves_tides:item/rum_drinking"}]
     write_model("rum", model)
+    # the pistol too while a player aims it under Epic Fight (ClientSetup registers thieves_tides:aiming)
+    d = solved["_pistol_aiming_display"]
+    write_model("flintlock_pistol_aiming_3d", {"parent": "thieves_tides:item/flintlock_pistol_3d",
+                                               "display": {"thirdperson_righthand": d, "thirdperson_lefthand": d}})
+    flat = {"parent": "minecraft:item/generated", "textures": {"layer0": "thieves_tides:item/flintlock_pistol"}}
+    write_model("flintlock_pistol_aiming", {"loader": "forge:separate_transforms", "gui_light": "front",
+                                            "base": {"parent": "thieves_tides:item/flintlock_pistol_aiming_3d"},
+                                            "perspectives": {"gui": flat, "ground": flat, "fixed": flat}})
+    path = os.path.join(ASSETS, "models", "item", "flintlock_pistol.json")
+    model = json.load(open(path))
+    model["overrides"] = [{"predicate": {"thieves_tides:aiming": 1}, "model": "thieves_tides:item/flintlock_pistol_aiming"}]
+    write_model("flintlock_pistol", model)
 
 
 def separate(name, sprite_name, model3d):

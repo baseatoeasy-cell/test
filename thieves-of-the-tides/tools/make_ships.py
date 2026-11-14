@@ -42,7 +42,7 @@ SPECS = {
                            pal="pirate", band2=True),
     "pirate_man_of_war": dict(L=45, B=11, draft=3, deck=7, gun=4, quarter=(13, 3), poop=6, fore=(8, 3), masts=[(0.22, 17), (0.50, 23), (0.77, 20)], guns_main=4,
                               guns_low=7, pal="corsair", band2=True),
-    "merchant_ship": dict(L=31, B=9, draft=3, deck=5, gun=None, quarter=(9, 3), fore=(5, 2), masts=[(0.30, 14), (0.60, 17)], guns_main=1, guns_low=0, pal="merchant",
+    "merchant_ship": dict(L=31, B=9, draft=3, deck=5, gun=None, quarter=(9, 3), fore=(5, 2), masts=[(0.30, 14), (0.60, 17)], guns_main=0, guns_low=0, pal="merchant",
                           band2=True, stalls=True),
     "navy_frigate": dict(L=35, B=9, draft=3, deck=7, gun=4, quarter=(9, 3), fore=(6, 3), masts=[(0.24, 15), (0.50, 19), (0.76, 17)], guns_main=2, guns_low=5, pal="navy"),
     "navy_man_of_war": dict(L=45, B=11, draft=3, deck=7, gun=4, quarter=(13, 3), poop=6, fore=(8, 3), masts=[(0.22, 17), (0.50, 23), (0.77, 20)], guns_main=4,
@@ -412,6 +412,12 @@ class Ship:
                 self.reserved.add((x, yy, z))
         # landing at the bottom and the approach at the top stay clear (two cells each, full head room)
         bottom = ytop - n + 1
+        # the deck is open above the landing too: stepping off the last stair (its back is a full block) the head
+        # passes under the deck edge, and between two decks only 2 blocks are free
+        land = z0 + dz * n
+        for yy in range(bottom, ytop + 1):
+            self.air(x, yy, land)
+            self.interior.add((x, yy, land))
         for k in (1, 2):
             for yy in range(bottom, bottom + 3):
                 self.reserved.add((x, yy, z0 + dz * (n - 1 + k)))

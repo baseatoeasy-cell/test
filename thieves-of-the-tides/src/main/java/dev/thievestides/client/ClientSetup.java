@@ -28,6 +28,11 @@ public final class ClientSetup {
             // a player drinking rum tips the bottle up to his mouth (model rum_drinking, solved for Epic Fight's drinking pose)
             ItemProperties.register(ThievesTides.RUM.get(), ThievesTides.id("drinking"), (stack, level, entity, seed) ->
                     entity instanceof net.minecraft.world.entity.player.Player && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0F : 0.0F);
+            // under Epic Fight a player aiming the pistol holds it in the crossbow aim: the hand turns, so the pistol switches
+            // to a display solved for that pose (model flintlock_pistol_aiming)
+            boolean epicFight = net.minecraftforge.fml.ModList.get().isLoaded("epicfight");
+            ItemProperties.register(ThievesTides.FLINTLOCK.get(), ThievesTides.id("aiming"), (stack, level, entity, seed) ->
+                    epicFight && entity instanceof net.minecraft.world.entity.player.Player && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0F : 0.0F);
             BlockEntityRenderers.register(ThievesTides.CANNON_BE.get(), CannonRenderer::new);
         });
     }

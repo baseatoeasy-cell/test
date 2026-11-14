@@ -62,6 +62,9 @@ public class PirateCannonBlockEntity extends BlockEntity {
     private float yaw;
     private float pitch;
     private int cooldown = 40;
+    /** Game time of the last shot: the barrel can't be reloaded for 2 s after a shot. */
+    private long lastShot = -1000L;
+    private static final int RELOAD_DELAY = 40;
     private int fuse;
     @Nullable private UUID gunner;
     /** The player standing at the breech: the gun follows where he looks, left click fires. */
@@ -126,6 +129,7 @@ public class PirateCannonBlockEntity extends BlockEntity {
             return InteractionResult.CONSUME;
         }
         if (fuse > 0) return InteractionResult.CONSUME;
+        if ((held.is(Items.GUNPOWDER) || held.is(CANNONBALLS)) && cooling(player)) return InteractionResult.CONSUME;
         if (held.is(Items.GUNPOWDER)) {
             if (powder) {
                 say(player, "message.thieves_tides.cannon.has_powder", ChatFormatting.YELLOW);
@@ -184,7 +188,7 @@ public class PirateCannonBlockEntity extends BlockEntity {
     /** Server: right click while manning: load powder then ball from the inventory, without leaving the gun. */
     public static void reloadManned(Player player) {
         PirateCannonBlockEntity cannon = mannedBy(player.level(), player);
-        if (cannon == null || cannon.fuse > 0) return;
+        if (cannon == null || cannon.fuse > 0 || cannon.cooling(player)) return;
         if (cannon.powder && cannon.ball) {
             say(player, "message.thieves_tides.cannon.loaded", ChatFormatting.GREEN);
             return;
@@ -292,7 +296,16 @@ public class PirateCannonBlockEntity extends BlockEntity {
         fireLoaded(level, 0.25F);
     }
 
+    private boolean cooling(Player player) {
+        long left = lastShot + RELOAD_DELAY - level.getGameTime();
+        if (left <= 0) return false;
+        player.displayClientMessage(Component.translatable("message.thieves_tides.cannon.cooling", String.format(java.util.Locale.ROOT, "%.1f", left / 20.0F))
+                .withStyle(ChatFormatting.GRAY), true);
+        return true;
+    }
+
     private void fireLoaded(ServerLevel level, float spread) {
+        lastShot = level.getGameTime();
         Vec3 dir = direction();
         Vec3 from = pivot().add(dir.scale(MUZZLE));
         CannonballEntity shot = new CannonballEntity(level, from.x, from.y, from.z);

@@ -127,6 +127,7 @@ L = {
     "message.thieves_tides.cannon.has_powder": ("The powder is already in", "La poudre est déjà chargée"),
     "message.thieves_tides.cannon.need_powder": ("Load gunpowder first", "Charge d'abord la poudre à canon"),
     "message.thieves_tides.cannon.need_ball": ("Powder loaded: a cannonball is missing", "Poudre chargée : il manque un boulet"),
+    "message.thieves_tides.cannon.cooling": ("The barrel is still hot: reload in %s s", "Le fût est encore brûlant : rechargement dans %s s"),
     "message.thieves_tides.cannon.loaded": ("Cannon loaded! Right-click it to man it, then aim and left-click to fire", "Canon chargé ! Clic droit pour le servir, vise puis clic gauche pour tirer"),
     "message.thieves_tides.cannon.manned": ("You man the cannon: it follows your aim. Load it (gunpowder, then a ball), left-click to fire, sneak to leave", "Tu sers le canon : il suit ta visée. Charge-le (poudre puis boulet), clic gauche pour tirer, accroupis-toi pour le lâcher"),
     "message.thieves_tides.cannon.manned_ready": ("Cannon loaded: aim and left-click to fire! Sneak to leave", "Canon chargé : vise et clic gauche pour tirer ! Accroupis-toi pour le lâcher"),
@@ -299,6 +300,39 @@ table("chests/ship_supplies", "chest", [pool([item("minecraft:string", 2, 6, 8),
 table("chests/ship_cargo", "chest", [pool([item("minecraft:cocoa_beans", 3, 8, 6), item("minecraft:sugar_cane", 4, 10, 6), item("minecraft:white_wool", 2, 6, 5), item("minecraft:leather", 2, 6, 5),
                                            item("minecraft:paper", 4, 10, 5), item("minecraft:glow_ink_sac", 2, 5, 3), item("minecraft:honey_bottle", 1, 3, 3),
                                            item("minecraft:emerald", 1, 3, 2)], rolls=4)])
+# ---- ship containers by size: the smaller the ship, the poorer (and the fewer of them are filled, see ShipEntity.LOOT_CAP)
+TIERS = ("small", "medium", "large", "huge")      # sloop | brig, merchantman | frigate | ship of the line
+
+
+def scaled(lo, hi, t, k=(0.4, 0.65, 0.85, 1.0)):
+    return max(1, round(lo * k[t])), max(1, round(hi * k[t]))
+
+
+for t, tier in enumerate(TIERS):
+    def it(name, lo, hi, weight, min_tier=0, extra=None):
+        return [item(name, *scaled(lo, hi, t), weight, extra)] if t >= min_tier else []
+    valuables = (it("minecraft:gold_nugget", 6, 20, 10) + it("minecraft:emerald", 2, 8, 8) + it(M + "rum", 1, 3, 6)
+                 + it("minecraft:gold_ingot", 2, 8, 6 if t else 2) + it("minecraft:nautilus_shell", 1, 3, 3) + it("minecraft:spyglass", 1, 1, 2)
+                 + it("minecraft:amethyst_shard", 2, 6, 3, 1) + it("minecraft:book", 1, 1, 4, 1, ENCH) + it(M + "flintlock_pistol", 1, 1, 2, 1)
+                 + it("minecraft:golden_apple", 1, 2, 3, 1) + it(M + "captain_saber", 1, 1, 2, 2) + it("minecraft:diamond", 1, 4, 5, 2)
+                 + it("minecraft:heart_of_the_sea", 1, 1, 2, 2) + it("minecraft:golden_horse_armor", 1, 1, 2, 2) + it("minecraft:gold_block", 1, 2, 3, 3)
+                 + it("minecraft:book", 1, 1, 2, 3, STRONG) + it("minecraft:enchanted_golden_apple", 1, 1, 1, 3))
+    pools = [pool([item(M + "doubloon", *scaled(8, 20, t))], rolls=(1, 2, 2, 3)[t]), pool(valuables, rolls=(2, 3, 5, 7)[t])]
+    if t == 3:
+        pools.append(pool([item("minecraft:totem_of_undying", 1, 1)], chance=0.08))
+    table("chests/%s/pirate_hoard" % tier, "chest", pools)
+    r = (2, 3, 4, 4)[t]
+    table("chests/%s/ship_ammo" % tier, "chest", [pool([item(M + "cannonball", *scaled(2, 6, t), 10), item("minecraft:gunpowder", *scaled(2, 6, t), 10), item("minecraft:flint", 1, 3, 3)], rolls=r)])
+    table("chests/%s/ship_food" % tier, "chest", [pool([item("minecraft:bread", *scaled(2, 5, t), 8), item("minecraft:cooked_cod", *scaled(2, 5, t), 8), item(M + "rum", 1, 2, 6),
+                                                        item("minecraft:apple", *scaled(2, 4, t), 5), item("minecraft:dried_kelp", *scaled(3, 8, t), 5), item("minecraft:cocoa_beans", 2, 5, 3)], rolls=r)])
+    table("chests/%s/ship_supplies" % tier, "chest", [pool([item("minecraft:string", *scaled(2, 6, t), 8), item("minecraft:paper", *scaled(2, 6, t), 5), item("minecraft:leather", *scaled(1, 4, t), 5),
+                                                            item("minecraft:lantern", 1, 2, 4), item("minecraft:stick", 2, 6, 4)]
+                                                           + it("minecraft:iron_ingot", 1, 4, 5, 1) + it("minecraft:compass", 1, 1, 2, 1) + it("minecraft:map", 1, 1, 2, 2), rolls=r)])
+    table("chests/%s/ship_cargo" % tier, "chest", [pool([item("minecraft:cocoa_beans", *scaled(3, 8, t), 6), item("minecraft:sugar_cane", *scaled(4, 10, t), 6), item("minecraft:white_wool", *scaled(2, 6, t), 5),
+                                                         item("minecraft:leather", *scaled(2, 6, t), 5), item("minecraft:paper", *scaled(4, 10, t), 5), item("minecraft:glow_ink_sac", 2, 5, 3),
+                                                         item("minecraft:honey_bottle", 1, 3, 3)] + it("minecraft:emerald", 1, 3, 2, 1), rolls=r)])
+    table("chests/%s/ship_treasure" % tier, "chest", [pool([item(M + "doubloon", *scaled(4, 12, t))], rolls=(1, 1, 2, 2)[t]), pool(valuables, rolls=(1, 2, 3, 5)[t])])
+
 COMMON = [item("minecraft:gunpowder", 2, 6, 20), item(M + "cannonball", 2, 6, 15), item("minecraft:string", 2, 6, 10), item(M + "rum", 1, 2, 10)]
 SHIPS = {
     "pirate_sloop": [pool([item(M + "doubloon", 3, 8)]), pool(COMMON, rolls=2), pool([item("minecraft:gold_ingot", 1, 3)], chance=0.5)],

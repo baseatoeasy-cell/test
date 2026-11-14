@@ -63,8 +63,10 @@ public class DrinkRumGoal extends Goal {
             mob.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 400, 0));
             mob.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 400, 0));
             mob.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 100, 0));
-            for (var bad : new net.minecraft.world.effect.MobEffect[]{MobEffects.CONFUSION, MobEffects.MOVEMENT_SLOWDOWN, MobEffects.WEAKNESS, MobEffects.BLINDNESS}) {
-                mob.removeEffect(bad);
+            // every rank of pirate (sailor, gunner, captain, Grand Corsair): only the good side of the bottle,
+            // and it even washes away whatever harmful effect they had
+            for (var bad : new java.util.ArrayList<>(mob.getActiveEffectsMap().keySet())) {
+                if (bad.getCategory() == net.minecraft.world.effect.MobEffectCategory.HARMFUL) mob.removeEffect(bad);
             }
             crew.useRum();
         }

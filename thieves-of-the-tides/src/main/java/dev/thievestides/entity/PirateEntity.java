@@ -181,8 +181,8 @@ public class PirateEntity extends Monster implements Seafarer {
      * Once a player has hurt them, they attack on sight.
      */
     private boolean wantsToAttack(LivingEntity e) {
-        if (!(e instanceof Player p)) return false;
-        return Grudge.has(p) || raider || p.distanceToSqr(this) < 100.0;
+        // pirates attack every player they see (survival); the grudge only makes them hunt from farther away
+        return e instanceof Player;
     }
 
     /** Grudge points earned by killing this pirate. */
@@ -315,6 +315,8 @@ public class PirateEntity extends Monster implements Seafarer {
             boolean fighting = target != null && target.isAlive();
             if (fighting != isAggressive()) setAggressive(fighting);
         }
+        Seafarer.retargetNearest(this, e -> isPrey(e) || e instanceof Player p && !p.isCreative() && !p.isSpectator()
+                || e == getLastHurtByMob());
         if (!raider) return;
         raidTicks++;
         if (!fleeing && (raidTicks > PiratesConfig.RAID_DURATION.get() * 20 || lootStacks() >= 5)) {
