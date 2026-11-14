@@ -12,13 +12,13 @@
             "points": [
               {
                 "location": -1.2,
-                "value": -0.57,
-                "derivative": 0.5999999999999999
+                "value": -0.32,
+                "derivative": 0.5
               },
               {
                 "location": 1.0,
-                "value": 0.75,
-                "derivative": 0.5999999999999999
+                "value": 0.78,
+                "derivative": 0.5
               }
             ]
           },
@@ -32,27 +32,27 @@
               {
                 "location": -1.2,
                 "value": -1.0,
-                "derivative": 0.5439999999999999
+                "derivative": 0.590909090909091
+              },
+              {
+                "location": -0.1,
+                "value": -0.35,
+                "derivative": 0.704
               },
               {
                 "location": 0.05,
-                "value": -0.32,
-                "derivative": 0.6285714285714287
+                "value": -0.12,
+                "derivative": 1.8333333333333333
               },
               {
                 "location": 0.2,
-                "value": -0.12,
-                "derivative": 2.0
-              },
-              {
-                "location": 0.32,
-                "value": 0.22,
-                "derivative": 0.8375
+                "value": 0.2,
+                "derivative": 0.7052631578947369
               },
               {
                 "location": 1.0,
                 "value": 0.55,
-                "derivative": 0.485294117647059
+                "derivative": 0.4375
               }
             ]
           },
@@ -66,27 +66,27 @@
               {
                 "location": -1.2,
                 "value": -1.0,
-                "derivative": 0.5439999999999999
+                "derivative": 0.590909090909091
+              },
+              {
+                "location": -0.1,
+                "value": -0.35,
+                "derivative": 0.704
               },
               {
                 "location": 0.05,
-                "value": -0.32,
-                "derivative": 0.6285714285714287
+                "value": -0.12,
+                "derivative": 1.8333333333333333
               },
               {
                 "location": 0.2,
-                "value": -0.12,
-                "derivative": 2.0
-              },
-              {
-                "location": 0.32,
-                "value": 0.22,
-                "derivative": 0.8375
+                "value": 0.2,
+                "derivative": 0.7052631578947369
               },
               {
                 "location": 1.0,
                 "value": 0.55,
-                "derivative": 0.485294117647059
+                "derivative": 0.4375
               }
             ]
           },
@@ -99,13 +99,13 @@
             "points": [
               {
                 "location": -1.2,
-                "value": -1.0,
-                "derivative": 0.8999999999999999
+                "value": -0.71,
+                "derivative": 0.7999999999999999
               },
               {
                 "location": 1.0,
-                "value": 0.98,
-                "derivative": 0.8999999999999999
+                "value": 1.05,
+                "derivative": 0.7999999999999999
               }
             ]
           },

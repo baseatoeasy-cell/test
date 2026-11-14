@@ -194,8 +194,8 @@ def surface_rule():
         cond({"type": "minecraft:above_preliminary_surface"}, seq(
             # the Seleniens: jade grass over Selenian soil; white sand on the shores and under the turquoise waters
             cond(biome_is("selenian_vale"), seq(
-                cond(floor(), seq(cond(ABOVE_WATER, cond(y_above(65), block(f"{MOD}:selenian_grass_block"))), sand)),
-                cond(floor(add_depth=True), seq(cond(ABOVE_WATER, cond(y_above(65), block(f"{MOD}:selenian_soil"))), sand)),
+                cond(floor(), seq(cond(ABOVE_WATER, cond(y_above(64), block(f"{MOD}:selenian_grass_block"))), sand)),
+                cond(floor(add_depth=True), seq(cond(ABOVE_WATER, cond(y_above(64), block(f"{MOD}:selenian_soil"))), sand)),
             )),
             # the Crescent: regolith, held up by rock over caves so it does not pour into them; bare moon rock on the
             # cliffs and the tops of the islands' mountains
@@ -261,14 +261,14 @@ def density_functions():
     # continentalness: < -0.11 is sea. The vale is mostly land; the Crescent's seas rise into islands only where the
     # land is strong, and steeply; the Legion has its red sea and wide lands.
     write(os.path.join(out, "continents.json"), by_land(
-        linear(c, [(-1.2, -0.57), (1.0, 0.75)]),
-        linear(c, [(-1.2, -1.0), (0.05, -0.32), (0.2, -0.12), (0.32, 0.22), (1.0, 0.55)]),
-        linear(c, [(-1.2, -1.0), (1.0, 0.98)])))
+        linear(c, [(-1.2, -0.32), (1.0, 0.78)]),
+        linear(c, [(-1.2, -1.0), (-0.1, -0.35), (0.05, -0.12), (0.2, 0.2), (1.0, 0.55)]),
+        linear(c, [(-1.2, -0.71), (1.0, 1.05)])))
     # erosion: high = flat, low = mountains. Prairies and small hills; mountainous islands; great mountains.
     write(os.path.join(out, "erosion.json"), by_land(
-        linear(e, [(-1.0, 0.0), (1.0, 0.6)]),
+        linear(e, [(-1.0, -0.07), (1.0, 0.43)]),
         linear(e, [(-1.0, -0.88), (1.0, -0.12)]),
-        linear(e, [(-1.0, -1.0), (1.0, 0.2)])))
+        linear(e, [(-1.0, -1.05), (1.0, -0.05)])))
     rename = {f"minecraft:overworld/{n}": DF + n for n in ("continents", "erosion", "offset", "factor", "jaggedness", "depth", "sloped_cheese")}
 
     def renamed(obj):
