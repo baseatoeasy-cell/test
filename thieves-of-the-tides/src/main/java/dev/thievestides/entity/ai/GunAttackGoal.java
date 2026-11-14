@@ -75,6 +75,15 @@ public class GunAttackGoal extends Goal {
         return true;
     }
 
+    private boolean clearShot(LivingEntity target) {
+        Vec3 look = mob.getViewVector(1.0F);
+        Vec3 from = mob.getEyePosition().add(0, -0.3, 0).add(look.x * 0.4, 0, look.z * 0.4);
+        Vec3 to = target.position().add(0, target.getBbHeight() * 0.6, 0);
+        var hit = mob.level().clip(new net.minecraft.world.level.ClipContext(from, to, net.minecraft.world.level.ClipContext.Block.COLLIDER,
+                net.minecraft.world.level.ClipContext.Fluid.NONE, mob));
+        return hit.getType() == net.minecraft.world.phys.HitResult.Type.MISS;
+    }
+
     @Override
     public void tick() {
         LivingEntity target = mob.getTarget();
@@ -89,7 +98,8 @@ public class GunAttackGoal extends Goal {
         }
         if (mob.tickCount % 600 == 0) retreats = 0;
         double d2 = mob.distanceToSqr(target);
-        boolean see = mob.getSensing().hasLineOfSight(target);
+        // a clear line from the muzzle (lower than the eyes, so a rail or a crate in front counts) to the target
+        boolean see = mob.getSensing().hasLineOfSight(target) && clearShot(target);
         seeTime = see ? seeTime + 1 : 0;
         if (!mob.isPassenger()) {
             if (retreatTimer > 0) {
@@ -119,7 +129,7 @@ public class GunAttackGoal extends Goal {
             crew.setAiming(true);
             if (++aim >= aimTicks) {
                 aim = 0;
-                if (valid(target) && mob.getSensing().hasLineOfSight(target)) {
+                if (valid(target) && mob.getSensing().hasLineOfSight(target) && clearShot(target)) {
                     crew.fireGun(target);
                     crew.playAnim(Seafarer.SHOOT);
                     reload = reloadTicks;

@@ -820,11 +820,11 @@ def style_marine():
 
 
 def style_officer():
-    return (base_parts(0.35) + bicorne(False) + extras() + sash() + tails(7) + epaulettes() + cuffs() + bootcuffs() + scabbard(12, (4.8, 9.2, 0.2)))
+    return (base_parts(0.35) + tricorne(False) + extras() + sash() + tails(7) + epaulettes() + cuffs() + bootcuffs() + scabbard(12, (4.8, 9.2, 0.2)))
 
 
 def style_commander():
-    return (base_parts(0.4) + bicorne(True) + extras() + beard(3) + sash() + tails(8) + cape(13, 20) + epaulettes() + cuffs(0.7) + bootcuffs()
+    return (base_parts(0.4) + tricorne(True) + extras() + beard(3) + sash() + tails(8) + cape(13, 20) + epaulettes() + cuffs(0.7) + bootcuffs()
             + scabbard(12, (4.9, 9.2, 0.2))
             + [Part("musket_back", "body", (0, 5, 3.4), (0, 0, 0.55), [Cube("musket_stock", -1, -9, 0, 2, 7, 1, (-0.2, 0, 0), mat="gun_wood"),
                                                                       Cube("musket_barrel", -0.5, -2, 0, 1, 13, 1, (0, 0, -0.1), mat="gun_steel")])])

@@ -119,7 +119,13 @@ public class ShipEntity extends Entity {
     private Rotation anchorRot = Rotation.NONE;
     private final List<UUID> crewIds = new ArrayList<>();
     private boolean lootPlaced;
+    /** Carried by every crew member: they belong to a ship and never despawn like a stray monster. */
+    public static final String CREW_TAG = "thieves_tides_crew";
     private final List<UUID> prisonerIds = new ArrayList<>();
+    /** Every block this ship put in the world when she anchored, so she always takes exactly those away again. */
+    private long[] placed = new long[0];
+    private int placedLayout;
+    private boolean rebuild;
     private boolean prisonersFreed;
     private int lastHurtTick = -10000;
     private int triggerCheck;
@@ -752,11 +758,21 @@ public class ShipEntity extends Entity {
     private void assemble() {
         ServerLevel level = (ServerLevel) level();
         ShipDesign d = design();
-        for (BlockPos c : d.clear) level.setBlock(world(c), Blocks.AIR.defaultBlockState(), PLACE_FLAGS);
+        long[] put = new long[d.clear.size() + d.positions.length];
+        int n = 0;
+        for (BlockPos c : d.clear) {
+            BlockPos w = world(c);
+            level.setBlock(w, Blocks.AIR.defaultBlockState(), PLACE_FLAGS);
+            put[n++] = w.asLong();
+        }
         for (int i = 0; i < d.positions.length; i++) {
             if (skipped(i)) continue;
-            level.setBlock(world(d.positions[i]), d.states[i].rotate(anchorRot), PLACE_FLAGS);
+            BlockPos w = world(d.positions[i]);
+            level.setBlock(w, d.states[i].rotate(anchorRot), PLACE_FLAGS);
+            put[n++] = w.asLong();
         }
+        placed = java.util.Arrays.copyOf(put, n);
+        placedLayout = d.layout;
         register(true);
         // Loot only the first time: the same ship cannot be emptied twice.
         for (ShipDesign.Chest chest : d.chests) {
@@ -798,6 +814,7 @@ public class ShipEntity extends Entity {
             e.moveTo(w.getX() + 0.5, w.getY(), w.getZ() + 0.5, getYRot(), 0.0F);
             e.setDeltaMovement(Vec3.ZERO);
             crewIds.add(e.getUUID());
+            e.addTag(CREW_TAG);
             if (e instanceof PathfinderMob mob) mob.restrictTo(centre, cls.length / 2 + 4);
         }
         entityData.set(ANCHORED, true);
@@ -830,10 +847,14 @@ public class ShipEntity extends Entity {
         int sea = level.getSeaLevel();
         int fires = 0;
         List<BlockPos> cells = new ArrayList<>(d.positions.length + d.clear.size());
-        for (BlockPos c : d.positions) cells.add(c);
-        cells.addAll(d.clear);
-        for (BlockPos c : cells) {
-            BlockPos p = world(c);
+        if (placed.length > 0) {
+            for (long l : placed) cells.add(BlockPos.of(l));     // exactly what was put down, whatever the layout now
+        } else {
+            for (BlockPos c : d.positions) cells.add(world(c));
+            for (BlockPos c : d.clear) cells.add(world(c));
+        }
+        placed = new long[0];
+        for (BlockPos p : cells) {
             if (!level.hasChunkAt(p)) continue;
             BlockEntity be = level.getBlockEntity(p);
             if (be != null) Clearable.tryClear(be);
@@ -854,6 +875,14 @@ public class ShipEntity extends Entity {
 
     private void tickAnchored() {
         anchoredTicks++;
+        if (rebuild && anchorOrigin != null) {
+            // anchored with an older layout of this ship (the mod was updated): take the old blocks away, build the new one
+            rebuild = false;
+            disassemble();
+            lootPlaced = false;     // the old chests were emptied with the old blocks
+            assemble();
+            entityData.set(ANCHORED, true);
+        }
         if (anchoredTicks % 20 != 0) return;
         ServerLevel level = (ServerLevel) level();
         int alive = 0;
@@ -1045,6 +1074,7 @@ public class ShipEntity extends Entity {
             mob.moveTo(w.getX() + 0.5, w.getY(), w.getZ() + 0.5, random.nextFloat() * 360.0F, 0.0F);
             mob.finalizeSpawn(level, level.getCurrentDifficultyAt(w), MobSpawnType.EVENT, null, null);
             mob.setPersistenceRequired();
+            mob.addTag("thieves_tides_prisoner");
             level.addFreshEntity(mob);
             prisonerIds.add(mob.getUUID());
         }
@@ -1209,6 +1239,7 @@ public class ShipEntity extends Entity {
             mob.teleportTo(g.x + in.x, deck.getY(), g.z + in.z);
             mob.setDeltaMovement(Vec3.ZERO);
             if (!crewIds.contains(mob.getUUID())) crewIds.add(mob.getUUID());
+            mob.addTag(CREW_TAG);
             if (mob instanceof PathfinderMob pm) pm.restrictTo(deck, cls.length / 2 + 4);
             return true;
         }
@@ -1439,6 +1470,8 @@ public class ShipEntity extends Entity {
         tag.putInt("Age", age);
         tag.putInt("Fire", fireLevel());
         tag.putBoolean("LootPlaced", lootPlaced);
+        tag.putLongArray("Placed", placed);
+        tag.putInt("PlacedLayout", placedLayout);
         tag.putInt("MissingGuns", entityData.get(MISSING_GUNS));
         tag.putInt("MastsDown", entityData.get(MASTS_DOWN));
         tag.putBoolean("PrisonersFreed", prisonersFreed);
@@ -1470,6 +1503,9 @@ public class ShipEntity extends Entity {
         age = tag.getInt("Age");
         setFire(tag.getInt("Fire"));
         lootPlaced = tag.getBoolean("LootPlaced");
+        placed = tag.getLongArray("Placed");
+        placedLayout = tag.getInt("PlacedLayout");
+        rebuild = tag.contains("AnchorOrigin") && placedLayout != design().layout;
         entityData.set(MISSING_GUNS, tag.getInt("MissingGuns"));
         entityData.set(MASTS_DOWN, tag.getInt("MastsDown"));
         prisonersFreed = tag.getBoolean("PrisonersFreed");

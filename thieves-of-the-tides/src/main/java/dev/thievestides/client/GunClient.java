@@ -132,6 +132,12 @@ public final class GunClient {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
         if (player == null || mc.screen != null || event.getAction() != GLFW.GLFW_PRESS) return;
+        if (mc.options.keyUse.matchesMouse(event.getButton()) && CannonClient.manned() != null) {
+            // reload without leaving the gun (Sea of Thieves): powder and ball are taken from the inventory
+            TidesNetwork.send(TidesNetwork.LOAD_CANNON);
+            event.setCanceled(true);
+            return;
+        }
         if (!mc.options.keyAttack.matchesMouse(event.getButton())) return;
         if (PirateCannonBlockEntity.mannedBy(mc.level, player) != null) {
             TidesNetwork.send(TidesNetwork.FIRE_CANNON);

@@ -19,6 +19,7 @@ public final class TidesNetwork {
 
     public static final int FIRE_GUN = 0;
     public static final int FIRE_CANNON = 1;
+    public static final int LOAD_CANNON = 2;
 
     private TidesNetwork() {}
 
@@ -47,6 +48,8 @@ public final class TidesNetwork {
                 if (player.isUsingItem() && player.getUseItem().getItem() instanceof FlintlockItem gun) gun.fire(player);
             } else if (msg.action == FIRE_CANNON) {
                 PirateCannonBlockEntity.fireManned(player);
+            } else if (msg.action == LOAD_CANNON) {
+                PirateCannonBlockEntity.reloadManned(player);
             }
             ctx.get().setPacketHandled(true);
         }

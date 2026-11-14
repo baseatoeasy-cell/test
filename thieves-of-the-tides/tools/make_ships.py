@@ -469,12 +469,13 @@ class Ship:
         hatch = getattr(self, "hatch1", None)
         for z0 in spots(s["guns_main"], lo + 1, hi - 1):
             for side in (-1, 1):
-                for z in (z0, z0 + 1, z0 - 1, z0 + 2):           # the breech (foot) lies inboard: the gun is two blocks long
+                for z in (z0, z0 + 1, z0 - 1, z0 + 2, z0 - 2, z0 + 3):   # the breech (foot) lies inboard: the gun is two blocks long
                     r = self.rtop(z)
-                    x = side * (r - 1)
+                    x = side * r                                  # muzzle end in the gunport of the bulwark: it sticks out
                     xf = x - side
-                    if self.get(x, deck + 1, z) is None and self.get(xf, deck + 1, z) is None and (x, z) != hatch and (xf, z) != hatch \
-                            and self.get(xf, deck, z) is not None and abs(x) >= 1:
+                    free = all((c, deck + 1, z) not in self.reserved and (c, deck + 2, z) not in self.reserved for c in (x, xf, xf - side))
+                    if free and self.get(xf, deck + 1, z) is None and self.get(xf - side, deck + 1, z) is None and (xf, z) != hatch \
+                            and (xf - side, z) != hatch and self.get(xf, deck, z) is not None and abs(xf) >= 1:
                         break
                 else:
                     continue
@@ -483,7 +484,6 @@ class Ship:
                 self.put(x, deck + 1, z, state(can, facing=fac, barrel="true", part="head"))
                 self.put(xf, deck + 1, z, state(can, facing=fac, barrel="true", part="foot"))
                 self.group = 0
-                self.air(side * r, deck + 1, z)
                 self.marks["cannons"].append([x, deck + 1, z, side])
                 self.marks["gunners"].append([xf - side, deck + 1, z])
         if self.gun:
@@ -493,7 +493,7 @@ class Ship:
                     r = self.r(z, g)
                     x = side * r
                     xf = x - side
-                    if self.get(xf, g, z) is not None:
+                    if self.get(xf, g, z) is not None or any((c, g, z) in self.reserved for c in (x, xf, xf - side)):
                         continue
                     fac = "east" if side > 0 else "west"
                     self.group = 100 + len(self.marks["cannons"])
@@ -769,8 +769,11 @@ class Ship:
         walk = {(x, y + k, z) for (x, y, z) in ok for k in (0, 1, 2)}
         gang = {(g[0], g[2]) for g in self.marks["gangways"]}
 
+        # nothing in front of a muzzle (ropes, wales, lids): the line of fire stays clear
+        fire = {(cx + sd * k, cy + dy, cz + dz) for (cx, cy, cz, sd) in self.marks["cannons"] for k in (1, 2, 3, 4) for dy in (0, 1) for dz in (-1, 0, 1)}
+
         def add(c, st, group=None):
-            if self.b.get(c) is not None or c in walk or c in self.reserved:
+            if self.b.get(c) is not None or c in walk or c in self.reserved or c in fire:
                 return False
             old = self.group
             if group is not None:

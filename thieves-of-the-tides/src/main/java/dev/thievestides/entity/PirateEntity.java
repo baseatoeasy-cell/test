@@ -200,15 +200,19 @@ public class PirateEntity extends Monster implements Seafarer {
 
     /** Everything is prey, except pirates, bosses, armor stands and sea creatures they can't reach. */
     /**
-     * What pirates attack on sight besides players: monsters (not creepers), the Navy, merchants, villagers and their
-     * golems. Never invisible or invulnerable things (markers, spirits, parts of other mods' creatures), never bosses.
+     * What pirates attack on sight besides players: every creature, passive or hostile. Never invisible or invulnerable
+     * things (markers, spirits, parts of other mods' creatures), never bosses, never what they cannot see.
      */
     public static boolean isPrey(LivingEntity e) {
         if (e instanceof PirateEntity || e instanceof Player || e instanceof ArmorStand || e instanceof WaterAnimal) return false;
         if (e.getType().is(Tags.EntityTypes.BOSSES) || !Seafarer.worthFighting(e)) return false;
-        boolean foe = e instanceof net.minecraft.world.entity.monster.Enemy && !(e instanceof net.minecraft.world.entity.monster.Creeper);
-        return foe || e instanceof NavyEntity || e instanceof MerchantEntity || e instanceof net.minecraft.world.entity.npc.AbstractVillager
-                || e instanceof net.minecraft.world.entity.animal.IronGolem;
+        // every creature they can reach, passive or hostile (not bats and other ambient flyers, not their own prisoners)
+        if (e.getTags().contains("thieves_tides_prisoner")) return false;
+        // Behemoth Moon creatures are under the moon's truce with every monster: pirates' blows would never land
+        if (e.getPersistentData().contains("behemothmoon_moon") || e.getPersistentData().contains("behemothmoon_night")
+                || "behemothmoon".equals(net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKey(e.getType()).getNamespace())) return false;
+        if (e.getPersistentData().getLong("thieves_tides_untouchable_pirate") > e.level().getGameTime()) return false;
+        return e instanceof net.minecraft.world.entity.Mob && !(e instanceof net.minecraft.world.entity.ambient.AmbientCreature);
     }
 
     // ------------------------------------------------------------------ spawning & equipment
@@ -289,6 +293,8 @@ public class PirateEntity extends Monster implements Seafarer {
         return raider && PiratesConfig.LOOT_CHESTS.get() && !fleeing && lootStacks() < loot.getContainerSize();
     }
 
+    private int blind;
+
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
@@ -298,6 +304,13 @@ public class PirateEntity extends Monster implements Seafarer {
                 // dead, gone, invisible or out of reach of the fight: forget it, never strike the air
                 setTarget(null);
                 target = null;
+            }
+            // no aggro through walls: a foe not seen for 3 seconds is forgotten
+            blind = target != null && !getSensing().hasLineOfSight(target) ? blind + 5 : 0;
+            if (blind > 60) {
+                setTarget(null);
+                target = null;
+                blind = 0;
             }
             boolean fighting = target != null && target.isAlive();
             if (fighting != isAggressive()) setAggressive(fighting);
@@ -335,7 +348,9 @@ public class PirateEntity extends Monster implements Seafarer {
 
     @Override
     public boolean removeWhenFarAway(double distance) {
-        return !raider && !(getVehicle() instanceof ShipEntity) && super.removeWhenFarAway(distance);
+        // a ship's crew (aboard while she sails, kept around her while she lies at anchor) never just vanishes
+        return !raider && !(getVehicle() instanceof ShipEntity) && !hasRestriction() && !getTags().contains(ShipEntity.CREW_TAG)
+                && super.removeWhenFarAway(distance);
     }
 
     // ------------------------------------------------------------------ combat
@@ -347,7 +362,7 @@ public class PirateEntity extends Monster implements Seafarer {
         if (hurt && !level().isClientSide && source.getEntity() instanceof LivingEntity attacker && !(attacker instanceof PirateEntity)) {
             // The whole crew answers.
             for (PirateEntity mate : level().getEntitiesOfClass(PirateEntity.class, getBoundingBox().inflate(16.0))) {
-                if (mate != this && mate.getTarget() == null && Seafarer.worthFighting(attacker)) mate.setTarget(attacker);
+                if (mate != this && mate.getTarget() == null && Seafarer.worthFighting(attacker) && mate.getSensing().hasLineOfSight(attacker)) mate.setTarget(attacker);
             }
         }
         return hurt;

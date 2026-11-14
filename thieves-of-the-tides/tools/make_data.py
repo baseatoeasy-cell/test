@@ -231,8 +231,7 @@ w(os.path.join(DATA, "minecraft", "tags", "blocks", "mineable", "axe.json"), {"r
 w(os.path.join(DATA, "minecraft", "tags", "items", "swords.json"), {"replace": False, "values": [M + "pirate_saber", M + "captain_saber", M + "navy_cutlass", M + "great_saber"]})
 # the musket is held and aimed like a crossbow by Epic Fight (FlintlockItem sets the crossbow "Charged" tag while aiming)
 w(os.path.join(D, "capabilities", "weapons", "musket.json"), {"attributes": {"common": {"impact": 0.8}}, "type": "epicfight:crossbow"})
-# the pistol too: both arms forward when aiming (its Tool_R item skin puts the barrel straight ahead, see efposes.py)
-w(os.path.join(D, "capabilities", "weapons", "flintlock_pistol.json"), {"attributes": {"common": {"impact": 0.5}}, "type": "epicfight:crossbow"})
+# the pistol has no capability: held normally; CannonClient makes Epic Fight play the crossbow aim while it is aimed
 w(os.path.join(D, "capabilities", "weapons", "great_saber.json"), {"attributes": {"common": {"impact": 2.6, "max_strikes": 3}}, "type": "epicfight:longsword"})
 
 

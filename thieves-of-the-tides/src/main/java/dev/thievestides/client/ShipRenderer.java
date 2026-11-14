@@ -157,12 +157,18 @@ public class ShipRenderer extends EntityRenderer<ShipEntity> {
                     pose.mulPose(Axis.ZP.rotationDegrees(angle * side));
                     pose.translate(-base.getX(), -(base.getY() + 1.0) - Math.max(0.0F, t - 30.0F) * 0.12F, -base.getZ());
                     PoseStack.Pose fallen = pose.last();
-                    for (BakedQuad q : part.getValue()) vc.putBulkData(fallen, q, 1.0F, 1.0F, 1.0F, light, overlay);
+                    for (BakedQuad q : part.getValue()) {
+                        float f = shade(q);
+                        vc.putBulkData(fallen, q, f, f, f, light, overlay);
+                    }
                     pose.popPose();
                     continue;
                 }
             }
-            for (BakedQuad q : part.getValue()) vc.putBulkData(last, q, 1.0F, 1.0F, 1.0F, light, overlay);
+            for (BakedQuad q : part.getValue()) {
+                float f = shade(q);
+                vc.putBulkData(last, q, f, f, f, light, overlay);
+            }
         }
 
         // The wheel, turning with the helm.
@@ -236,5 +242,17 @@ public class ShipRenderer extends EntityRenderer<ShipEntity> {
     @Override
     public ResourceLocation getTextureLocation(ShipEntity ship) {
         return TextureAtlas.LOCATION_BLOCKS;
+    }
+
+    /** The same face shading as blocks in the world (top bright, sides darker, bottom darkest), so a sailing ship
+     *  looks like the anchored one instead of flat. */
+    private static float shade(BakedQuad q) {
+        if (!q.isShade()) return 1.0F;
+        return switch (q.getDirection()) {
+            case DOWN -> 0.5F;
+            case UP -> 1.0F;
+            case NORTH, SOUTH -> 0.8F;
+            case WEST, EAST -> 0.6F;
+        };
     }
 }

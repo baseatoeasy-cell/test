@@ -80,6 +80,17 @@ public final class CannonClient {
         }
     }
 
+    /** Every frame (not only every tick): the camera never swings past the gun's limits, so it never jerks back. */
+    @SubscribeEvent
+    public static void camera(net.minecraftforge.client.event.ViewportEvent.ComputeCameraAngles event) {
+        if (current == null || event.getCamera().getEntity() != Minecraft.getInstance().player) return;
+        Player player = Minecraft.getInstance().player;
+        clampView(player, current);
+        float base = current.facingYaw();
+        event.setYaw(base + Mth.clamp(Mth.wrapDegrees(event.getYaw() - base), -PirateCannonBlockEntity.MAX_TRAVERSE, PirateCannonBlockEntity.MAX_TRAVERSE));
+        event.setPitch(Mth.clamp(event.getPitch(), -PirateCannonBlockEntity.MAX_PITCH, -PirateCannonBlockEntity.MIN_PITCH));
+    }
+
     @SubscribeEvent
     public static void lockMovement(MovementInputUpdateEvent event) {
         if (current == null || event.getEntity() != Minecraft.getInstance().player) return;
@@ -97,6 +108,11 @@ public final class CannonClient {
         HumanoidModel<?> model = event.getRenderer().getModel();
         model.rightArmPose = AT_GUN;
         model.leftArmPose = AT_GUN;
+    }
+
+    /** The pistol has no Epic Fight capability (so it is held normally); aiming it plays the crossbow aim. */
+    public static boolean aimingPistol(Player player) {
+        return player.isUsingItem() && player.getUseItem().getItem() instanceof dev.thievestides.item.FlintlockItem gun && !gun.isLong();
     }
 
     public static boolean atGun(Player player) {
@@ -117,7 +133,10 @@ public final class CannonClient {
             Class<?> motions = Class.forName("yesman.epicfight.api.animation.LivingMotions");
             Class<?> motionType = Class.forName("yesman.epicfight.api.animation.LivingMotion");
             Object admire = motions.getField("ADMIRE").get(null);
-            Object hold = Class.forName("yesman.epicfight.gameasset.Animations").getField("BIPED_HOLD_MAP_TWOHAND").get(null);
+            Object confront = motions.getField("CONFRONT").get(null);
+            Class<?> anims = Class.forName("yesman.epicfight.gameasset.Animations");
+            Object hold = anims.getField("BIPED_HOLD_MAP_TWOHAND").get(null);
+            Object aim = anims.getField("BIPED_CROSSBOW_AIM").get(null);
             Class<?> accessor = Class.forName("yesman.epicfight.api.asset.AssetAccessor");
             Class<? extends Event> init = (Class<? extends Event>) Class.forName("yesman.epicfight.api.forgeevent.InitAnimatorEvent");
             Method getPatch = init.getMethod("getEntityPatch");
@@ -126,7 +145,11 @@ public final class CannonClient {
             Method addLiving = Class.forName("yesman.epicfight.api.animation.Animator").getMethod("addLivingAnimation", motionType, accessor);
             MinecraftForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, (Class) init, (Consumer<Event>) e -> {
                 try {
-                    if (playerPatch.isInstance(getPatch.invoke(e))) addLiving.invoke(getAnimator.invoke(e), admire, hold);
+                    if (playerPatch.isInstance(getPatch.invoke(e))) {
+                        Object animator = getAnimator.invoke(e);
+                        addLiving.invoke(animator, admire, hold);      // manning a cannon: both hands on it
+                        addLiving.invoke(animator, confront, aim);     // aiming the pistol: both arms forward
+                    }
                 } catch (ReflectiveOperationException ignored) {
                 }
             });
@@ -136,7 +159,10 @@ public final class CannonClient {
             Method setMotion = Class.forName("yesman.epicfight.api.client.forgeevent.UpdatePlayerMotionEvent").getMethod("setMotion", motionType);
             MinecraftForge.EVENT_BUS.addListener(EventPriority.LOW, false, (Class) composite, (Consumer<Event>) e -> {
                 try {
-                    if (getOriginal.invoke(patchOf.invoke(e)) instanceof Player p && atGun(p)) setMotion.invoke(e, admire);
+                    if (getOriginal.invoke(patchOf.invoke(e)) instanceof Player p) {
+                        if (atGun(p)) setMotion.invoke(e, admire);
+                        else if (aimingPistol(p)) setMotion.invoke(e, confront);
+                    }
                 } catch (ReflectiveOperationException ignored) {
                 }
             });

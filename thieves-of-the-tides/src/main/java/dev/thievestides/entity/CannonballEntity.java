@@ -12,6 +12,7 @@ import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.HitResult;
 
 /** Cannonball: heavy arc, explodes on impact. Hurts entities and ships, never breaks blocks. */
@@ -52,6 +53,7 @@ public class CannonballEntity extends ThrowableItemProjectile {
             for (ShipEntity ship : level().getEntitiesOfClass(ShipEntity.class, getBoundingBox().inflate(32))) {
                 if (ship == owner || ship.sinkingTicks() > 0 || !ship.contains(position())) continue;
                 ship.damage(owner, damage * 1.25F, position());
+                splash();
                 level().explode(this, getX(), getY(), getZ(), 1.2F, Level.ExplosionInteraction.NONE);
                 discard();
                 return;
@@ -62,6 +64,7 @@ public class CannonballEntity extends ThrowableItemProjectile {
                     server.sendParticles(ParticleTypes.BUBBLE, getX(), getY(), getZ(), 12, 0.3, 0.3, 0.3, 0.1);
                 }
                 playSound(SoundEvents.GENERIC_SPLASH, 1.5F, 0.8F);
+                splash();
                 level().explode(this, getX(), getY() + 0.3, getZ(), 1.6F, Level.ExplosionInteraction.NONE);
                 discard();
             }
@@ -73,15 +76,32 @@ public class CannonballEntity extends ThrowableItemProjectile {
         super.onHitEntity(result);
         if (result.getEntity() instanceof ShipEntity) return;
         Entity owner = getOwner();
-        result.getEntity().hurt(damageSources().thrown(this, owner instanceof LivingEntity living ? living : null), damage);
+        // a direct hit by a round shot is crushing
+        result.getEntity().hurt(damageSources().thrown(this, owner instanceof LivingEntity living ? living : null), damage * 1.6F);
     }
 
     @Override
     protected void onHit(HitResult result) {
         super.onHit(result);
         if (!level().isClientSide) {
+            splash();
             level().explode(this, getX(), getY(), getZ(), 1.6F, Level.ExplosionInteraction.NONE);
             discard();
+        }
+    }
+
+    /** Splinters and blast: heavy damage around the impact (3.5 blocks), falling off with distance. */
+    private void splash() {
+        Entity owner = getOwner();
+        LivingEntity shooter = owner instanceof LivingEntity l ? l : null;
+        for (LivingEntity e : level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(3.5))) {
+            if (e == owner || owner != null && e.getVehicle() == owner || !e.isAlive()) continue;
+            double d = e.position().add(0, e.getBbHeight() / 2, 0).distanceTo(position());
+            if (d > 3.5) continue;
+            float hurt = damage * (float) (1.0 - d / 4.5);
+            e.hurt(damageSources().explosion(this, shooter), hurt);
+            Vec3 push = e.position().subtract(position()).normalize().scale(0.6 * (1.0 - d / 4.5));
+            e.push(push.x, 0.25, push.z);
         }
     }
 }

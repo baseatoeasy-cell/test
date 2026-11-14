@@ -25,7 +25,7 @@ public class SaberAttackGoal extends MeleeAttackGoal {
     private int count;
 
     public SaberAttackGoal(PathfinderMob mob, double speed, int interval, BooleanSupplier enabled, int... moves) {
-        super(mob, speed, true);
+        super(mob, speed, false);
         this.owner = mob;
         this.crew = (Seafarer) mob;
         this.interval = interval;
@@ -40,7 +40,7 @@ public class SaberAttackGoal extends MeleeAttackGoal {
 
     @Override
     public boolean canContinueToUse() {
-        return enabled.getAsBoolean() && Seafarer.worthFighting(owner.getTarget()) && super.canContinueToUse();
+        return enabled.getAsBoolean() && Seafarer.worthFighting(owner.getTarget()) && !Seafarer.untouchable(owner, owner.getTarget()) && super.canContinueToUse();
     }
 
     @Override
@@ -55,10 +55,24 @@ public class SaberAttackGoal extends MeleeAttackGoal {
         animTick = -1;
     }
 
+    private int stuck;
+    private int wasted;
+
     @Override
     public void tick() {
         super.tick();
         if (cooldown > 0) cooldown--;
+        // a foe out of reach (in the sea below the rail, behind a wall): give up instead of piling up against the side
+        LivingEntity foe = owner.getTarget();
+        if (foe != null && owner.getNavigation().isDone() && owner.distanceToSqr(foe) > 3.5 * 3.5) {
+            if (++stuck > 60) {
+                owner.setTarget(null);
+                stuck = 0;
+                return;
+            }
+        } else {
+            stuck = 0;
+        }
         if (animTick < 0) return;
         animTick++;
         LivingEntity target = owner.getTarget();
@@ -73,7 +87,24 @@ public class SaberAttackGoal extends MeleeAttackGoal {
             if (d.lengthSqr() > 1.0E-4) owner.setDeltaMovement(owner.getDeltaMovement().add(d.normalize().scale(hitAnim == Seafarer.LUNGE ? 0.45 : 0.28)));
         }
         if (animTick == hit || animTick == hit2) {
-            if (owner.distanceToSqr(target) <= reach(target) * 1.6 + 1.5) crew.strike(hitAnim, target);
+            if (owner.distanceToSqr(target) <= reach(target) * 1.6 + 1.5) {
+                float before = target.getHealth();
+                int hurt = target.hurtTime;
+                crew.strike(hitAnim, target);
+                // Blows that never land (another mod protects that creature, e.g. the truce of a Behemoth Moon):
+                // after three, leave it alone for a minute instead of swinging at it forever.
+                if (target.getHealth() >= before && target.hurtTime == hurt && target.isAlive()) {
+                    if (++wasted >= 3) {
+                        Seafarer.markUntouchable(owner, target);
+                        owner.setTarget(null);
+                        wasted = 0;
+                        animTick = -1;
+                        return;
+                    }
+                } else {
+                    wasted = 0;
+                }
+            }
         }
         if (animTick >= Seafarer.duration(hitAnim)) animTick = -1;
     }

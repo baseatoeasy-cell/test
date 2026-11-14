@@ -707,11 +707,11 @@ def cannon_models():
     barrel = JModel("thieves_tides:block/cannon", names)
     cx, cy = CANNON_PIVOT[0], CANNON_PIVOT[1]
     # (z0, z1, radius): reinforce, first and second reinforce, chase, muzzle swell
-    for z0, z1, r, mat in ((19.0, 26.0, 3.7, "iron"), (11.0, 19.0, 3.4, "iron"), (0.0, 11.0, 3.0, "iron"), (-6.0, 0.0, 2.75, "iron")):
+    for z0, z1, r, mat in ((19.0, 26.0, 3.7, "iron"), (11.0, 19.0, 3.4, "iron"), (0.0, 11.0, 3.0, "iron"), (-9.0, 0.0, 2.75, "iron")):
         octo(barrel, cx - r, cy - r, cx + r, cy + r, z0, z1, mat, (cx, cy))
-    for z0, z1, r in ((25.4, 26.6, 4.05), (18.6, 19.6, 3.8), (10.6, 11.6, 3.55), (-0.6, 0.4, 3.2), (-5.0, -3.4, 3.15), (-6.2, -5.4, 3.0)):
+    for z0, z1, r in ((25.4, 26.6, 4.05), (18.6, 19.6, 3.8), (10.6, 11.6, 3.55), (-0.6, 0.4, 3.2), (-8.0, -6.4, 3.15), (-9.2, -8.4, 3.0)):
         octo(barrel, cx - r, cy - r, cx + r, cy + r, z0, z1, "bronze", (cx, cy))    # rings and astragals
-    barrel.box((cx - 1.6, cy - 1.6, -6.26), (cx + 1.6, cy + 1.6, -6.2), "bore", faces="n")
+    barrel.box((cx - 1.6, cy - 1.6, -9.26), (cx + 1.6, cy + 1.6, -9.2), "bore", faces="n")   # the muzzle sticks out past the gunport
     octo(barrel, cx - 2.2, cy - 2.2, cx + 2.2, cy + 2.2, 26.6, 28.0, "iron", (cx, cy))   # breech and cascabel
     octo(barrel, cx - 1.2, cy - 1.2, cx + 1.2, cy + 1.2, 28.0, 29.0, "iron", (cx, cy))
     octo(barrel, cx - 1.5, cy - 1.5, cx + 1.5, cy + 1.5, 29.0, 31.0, "bronze", (cx, cy))

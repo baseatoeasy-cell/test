@@ -52,6 +52,8 @@ public final class ShipDesign {
     @Nullable public final BlockPos helm, wheel, cabin;
     /** Part of the ship each block belongs to: 0 hull, 1+i mast i (can fall), 100+k cannon k (can be removed). */
     public final int[] groups;
+    /** Changes whenever the layout changes (mod update): an anchored ship built from an older layout is rebuilt. */
+    public final int layout;
     /** Foot of each mast (where it breaks when it falls). */
     public final List<BlockPos> mastBases = new ArrayList<>();
     /** Where prisoners are kept (big pirate ships). */
@@ -94,6 +96,7 @@ public final class ShipDesign {
             masks[i] = (byte) blocks.get(i * 5 + 4).getAsInt();
             cellIndex.put(positions[i], i);
         }
+        layout = blocks.hashCode() * 31 + pal.hashCode();
         groups = new int[n];
         if (json.has("groups")) {
             JsonArray g = json.getAsJsonArray("groups");

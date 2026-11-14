@@ -7,7 +7,7 @@ public final class GunPoses {
     public static final float[] PISTOL_ADS_T = {0.26912F, -0.39704F, -0.65714F};
     public static final float[] PISTOL_ADS_Q = {-0.014958F, -0.029955F, 0.000449F, 0.999439F};
     public static final float PISTOL_ZOOM = 0.820F;
-    public static final float[] MUSKET_ADS_T = {0.41229F, -0.38347F, -0.50811F};
-    public static final float[] MUSKET_ADS_Q = {-0.010556F, -0.021842F, 0.000301F, 0.999706F};
+    public static final float[] MUSKET_ADS_T = {0.44259F, -0.40164F, -0.50478F};
+    public static final float[] MUSKET_ADS_Q = {-0.012477F, -0.024979F, 0.000316F, 0.999610F};
     public static final float MUSKET_ZOOM = 0.550F;
 }

@@ -22,7 +22,7 @@ RUM_GRIP = (8, 10.8, 8)      # the fist closes on the neck of the bottle
 RUM_SIZE = 0.45
 # Aim down sights with the musket: the stock sits to the right of the screen (not in the middle), the barrel converging
 # on the crosshair 14 blocks ahead.
-MUSKET_ADS = (0.085, -0.052, -0.46)
+MUSKET_ADS = (0.115, -0.07, -0.46)
 
 
 def euler_xyz(R):
@@ -119,7 +119,7 @@ def guns():
     # -------- musket (model already shifted +2 on z: muzzle z=-10, bayonet to -15, lock ~12, butt 26.4)
     disp_m, A_m = first_person(hip_anchor=(8, 8.4, 13.5), hip_pos=(0.24, -0.31, -0.56), hip_dir=(-0.05, 0.025, -1),
                                sight_anchor=(8, 11.55, 11.0), ads_pos=MUSKET_ADS, s=0.6,
-                               ads_dir=tuple(np.array((0.0, 0.0, -14.0)) - np.array(MUSKET_ADS)))
+                               ads_dir=(0.0, 0.0, -1.0))
     out["musket"] = {"first": disp_m, "ads": A_m, "zoom": 0.55,
                      "third": crossbow_equivalent((8, 8.6, 13.2), 0.62)}
     # -------- rum: held by the neck, bottle hanging under the fist, label to the front

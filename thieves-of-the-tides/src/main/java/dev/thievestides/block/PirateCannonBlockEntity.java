@@ -51,7 +51,7 @@ public class PirateCannonBlockEntity extends BlockEntity {
     /** Trunnions (barrel elevation axis) in the head block, cannon facing NORTH; the gun turns about the middle of its two blocks. */
     public static final float TRUNNION_Y = 13.0F / 16.0F, TRUNNION_Z = 11.0F / 16.0F, TRAVERSE_Z = 1.0F;
     public static final float MAX_TRAVERSE = 35.0F, MIN_PITCH = -8.0F, MAX_PITCH = 35.0F;
-    private static final float MUZZLE = 17.0F / 16.0F;
+    private static final float MUZZLE = 20.0F / 16.0F;
     private static final double RANGE = 44.0;
     private static final float ARC = MAX_TRAVERSE;
     private static final double MAN_RANGE = 3.2;
@@ -181,6 +181,48 @@ public class PirateCannonBlockEntity extends BlockEntity {
         cannon.fireLoaded((ServerLevel) player.level(), 0.12F);
     }
 
+    /** Server: right click while manning: load powder then ball from the inventory, without leaving the gun. */
+    public static void reloadManned(Player player) {
+        PirateCannonBlockEntity cannon = mannedBy(player.level(), player);
+        if (cannon == null || cannon.fuse > 0) return;
+        if (cannon.powder && cannon.ball) {
+            say(player, "message.thieves_tides.cannon.loaded", ChatFormatting.GREEN);
+            return;
+        }
+        boolean free = player.getAbilities().instabuild;
+        if (!cannon.powder) {
+            if (!free && !take(player, s -> s.is(Items.GUNPOWDER))) {
+                say(player, "message.thieves_tides.cannon.need_powder", ChatFormatting.YELLOW);
+                return;
+            }
+            cannon.powder = true;
+            cannon.level.playSound(null, cannon.worldPosition, SoundEvents.SAND_PLACE, SoundSource.BLOCKS, 1.0F, 0.7F);
+        }
+        if (!cannon.ball) {
+            if (!free && !take(player, s -> s.is(CANNONBALLS))) {
+                say(player, "message.thieves_tides.cannon.need_ball", ChatFormatting.YELLOW);
+                cannon.sync();
+                return;
+            }
+            cannon.ball = true;
+            cannon.level.playSound(null, cannon.worldPosition, SoundEvents.ANVIL_LAND, SoundSource.BLOCKS, 0.4F, 0.6F);
+        }
+        cannon.sync();
+        say(player, "message.thieves_tides.cannon.manned_ready", ChatFormatting.GREEN);
+    }
+
+    private static boolean take(Player player, java.util.function.Predicate<ItemStack> what) {
+        var inv = player.getInventory();
+        for (int i = 0; i < inv.getContainerSize(); i++) {
+            ItemStack s = inv.getItem(i);
+            if (!s.isEmpty() && what.test(s)) {
+                s.shrink(1);
+                return true;
+            }
+        }
+        return false;
+    }
+
     /** The cannon this player is manning (both sides), or null. */
     @Nullable
     public static PirateCannonBlockEntity mannedBy(@Nullable Level level, Player player) {
@@ -295,7 +337,7 @@ public class PirateCannonBlockEntity extends BlockEntity {
             } else {
                 // stays glued behind the gun (the client also blocks walking); sneak to let go
                 Vec3 st = cannon.breech();
-                if (p instanceof net.minecraft.server.level.ServerPlayer sp && p.position().distanceToSqr(st) > 0.09) {
+                if (p instanceof net.minecraft.server.level.ServerPlayer sp && p.position().distanceToSqr(st) > 0.36) {
                     sp.connection.teleport(st.x, st.y, st.z, 0.0F, 0.0F, java.util.EnumSet.of(net.minecraft.world.entity.RelativeMovement.X_ROT, net.minecraft.world.entity.RelativeMovement.Y_ROT));
                 }
                 cannon.aimAlong(p, 1.0F);

@@ -200,6 +200,7 @@ public final class SeaSpawner {
             if (mob == null) continue;
             mob.moveTo(ship.getX(), ship.getY() + 2, ship.getZ(), ship.getYRot(), 0);
             mob.finalizeSpawn(level, level.getCurrentDifficultyAt(ship.blockPosition()), MobSpawnType.EVENT, null, null);
+            mob.addTag(ShipEntity.CREW_TAG);
             if (mob instanceof PirateEntity pirate) pirate.setMothership(ship.getUUID());
             if (mob instanceof MerchantEntity trader && !trades.isEmpty()) trader.setSpeciality(trades.get(merchant++ % trades.size()));
             level.addFreshEntity(mob);

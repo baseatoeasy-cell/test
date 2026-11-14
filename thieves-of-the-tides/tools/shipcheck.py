@@ -139,6 +139,15 @@ class Access:
             if n.endswith("stairs") and "half=bottom" in st:
                 if (x, y, z) not in ok:
                     bad_ways.append(((x, y, z), n, "stair unreachable"))
+                else:
+                    # in the direction it climbs: the low side and the top must both be open (not just a way in from the side)
+                    f = st.split("facing=")[1].split(",")[0].split("]")[0]
+                    dx, dz = {"north": (0, -1), "south": (0, 1), "east": (1, 0), "west": (-1, 0)}[f]
+                    low, hi = (x - dx, y, z - dz), (x + dx, y + 1, z + dz)
+                    if not (low in ok or name(self.g(low)).endswith("stairs")):
+                        bad_ways.append(((x, y, z), n, "stair foot blocked"))
+                    if not (hi in ok or name(self.g(hi)).endswith("stairs")):
+                        bad_ways.append(((x, y, z), n, "stair top blocked"))
             if n.endswith("_door") and "half=lower" in st:
                 f = st.split("facing=")[1].split(",")[0].split("]")[0]
                 dx, dz = {"north": (0, -1), "south": (0, 1), "east": (1, 0), "west": (-1, 0)}[f]

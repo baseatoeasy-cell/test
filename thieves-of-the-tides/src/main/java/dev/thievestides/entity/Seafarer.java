@@ -62,6 +62,19 @@ public interface Seafarer {
         return !(t instanceof net.minecraft.world.entity.player.Player p) || !p.isCreative() && !p.isSpectator();
     }
 
+    /** A creature this side's blows cannot hurt (protected by another mod): ignored for a minute. */
+    static void markUntouchable(Mob self, LivingEntity t) {
+        t.getPersistentData().putLong(untouchableKey(self), self.level().getGameTime() + 1200L);
+    }
+
+    static boolean untouchable(Mob self, @org.jetbrains.annotations.Nullable LivingEntity t) {
+        return t != null && t.getPersistentData().getLong(untouchableKey(self)) > self.level().getGameTime();
+    }
+
+    private static String untouchableKey(Mob self) {
+        return self instanceof PirateEntity ? "thieves_tides_untouchable_pirate" : "thieves_tides_untouchable_crown";
+    }
+
     default void playAnim(int anim) {
         Mob self = (Mob) this;
         self.level().broadcastEntityEvent(self, (byte) (EVENT_BASE + anim));

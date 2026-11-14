@@ -84,8 +84,7 @@ public abstract class NavyEntity extends PathfinderMob implements Seafarer {
         goalSelector.addGoal(10, new RandomLookAroundGoal(this));
         targetSelector.addGoal(1, new HurtByTargetGoal(this, NavyEntity.class).setAlertOthers());
         targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, PirateEntity.class, true));
-        targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Mob.class, 10, true, false,
-                e -> e instanceof Enemy && !(e instanceof Creeper) && !(e instanceof PirateEntity)));
+        // anything else (monsters, players...) only when it attacks them first (HurtByTargetGoal above)
     }
 
     @Nullable
@@ -98,6 +97,8 @@ public abstract class NavyEntity extends PathfinderMob implements Seafarer {
         return result;
     }
 
+    private int blind;
+
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
@@ -107,6 +108,13 @@ public abstract class NavyEntity extends PathfinderMob implements Seafarer {
                 // dead, gone, invisible or out of reach of the fight: forget it, never strike the air
                 setTarget(null);
                 target = null;
+            }
+            // no aggro through walls: a foe not seen for 3 seconds is forgotten
+            blind = target != null && !getSensing().hasLineOfSight(target) ? blind + 5 : 0;
+            if (blind > 60) {
+                setTarget(null);
+                target = null;
+                blind = 0;
             }
             boolean fighting = target != null && target.isAlive();
             if (fighting != isAggressive()) setAggressive(fighting);
@@ -145,7 +153,7 @@ public abstract class NavyEntity extends PathfinderMob implements Seafarer {
 
     @Override
     public boolean removeWhenFarAway(double distance) {
-        return !(getVehicle() instanceof ShipEntity) && !hasRestriction() && super.removeWhenFarAway(distance);
+        return !(getVehicle() instanceof ShipEntity) && !hasRestriction() && !getTags().contains(ShipEntity.CREW_TAG) && super.removeWhenFarAway(distance);
     }
 
     @Override
