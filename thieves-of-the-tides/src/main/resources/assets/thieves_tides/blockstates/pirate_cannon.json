@@ -4,7 +4,7 @@
    "model": "thieves_tides:block/cannon_full",
    "y": 0
   },
-  "barrel=true,facing=north,part=tail": {
+  "barrel=true,facing=north,part=foot": {
    "model": "thieves_tides:block/empty",
    "y": 0
   },
@@ -12,7 +12,7 @@
    "model": "thieves_tides:block/empty",
    "y": 0
   },
-  "barrel=false,facing=north,part=tail": {
+  "barrel=false,facing=north,part=foot": {
    "model": "thieves_tides:block/empty",
    "y": 0
   },
@@ -20,7 +20,7 @@
    "model": "thieves_tides:block/cannon_full",
    "y": 90
   },
-  "barrel=true,facing=east,part=tail": {
+  "barrel=true,facing=east,part=foot": {
    "model": "thieves_tides:block/empty",
    "y": 90
   },
@@ -28,7 +28,7 @@
    "model": "thieves_tides:block/empty",
    "y": 90
   },
-  "barrel=false,facing=east,part=tail": {
+  "barrel=false,facing=east,part=foot": {
    "model": "thieves_tides:block/empty",
    "y": 90
   },
@@ -36,7 +36,7 @@
    "model": "thieves_tides:block/cannon_full",
    "y": 180
   },
-  "barrel=true,facing=south,part=tail": {
+  "barrel=true,facing=south,part=foot": {
    "model": "thieves_tides:block/empty",
    "y": 180
   },
@@ -44,7 +44,7 @@
    "model": "thieves_tides:block/empty",
    "y": 180
   },
-  "barrel=false,facing=south,part=tail": {
+  "barrel=false,facing=south,part=foot": {
    "model": "thieves_tides:block/empty",
    "y": 180
   },
@@ -52,7 +52,7 @@
    "model": "thieves_tides:block/cannon_full",
    "y": 270
   },
-  "barrel=true,facing=west,part=tail": {
+  "barrel=true,facing=west,part=foot": {
    "model": "thieves_tides:block/empty",
    "y": 270
   },
@@ -60,7 +60,7 @@
    "model": "thieves_tides:block/empty",
    "y": 270
   },
-  "barrel=false,facing=west,part=tail": {
+  "barrel=false,facing=west,part=foot": {
    "model": "thieves_tides:block/empty",
    "y": 270
   }

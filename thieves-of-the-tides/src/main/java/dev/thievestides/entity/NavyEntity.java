@@ -101,6 +101,11 @@ public abstract class NavyEntity extends PathfinderMob implements Seafarer {
         super.customServerAiStep();
         if (tickCount % 5 == 0) {
             LivingEntity target = getTarget();
+            if (target != null && !Seafarer.worthFighting(target)) {
+                // dead, gone, invisible or out of reach of the fight: forget it, never strike the air
+                setTarget(null);
+                target = null;
+            }
             boolean fighting = target != null && target.isAlive();
             if (fighting != isAggressive()) setAggressive(fighting);
         }

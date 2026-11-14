@@ -406,6 +406,9 @@ def solid(sk, cube, color, kind="cloth"):
                 return sk.noise(r[3] if (x + y) % 5 == 0 else r[2], 2)
             if kind == "leather":
                 return sk.noise(r[2] if (x * 5 + y * 3) % 13 else r[1], 2)
+            if kind == "felt":
+                # brushed felt: soft noise, no stitches (stitches read as holes on a hat seen from above)
+                return sk.noise(r[2] if (x * 3 + y * 7) % 17 else shade(r[2], 0.06), 3)
             if kind == "fur":
                 return sk.noise(r[2] if (x + y * 2) % 5 else r[1], 4)
             return cloth(sk, color, x, y, kind == "cloth")
@@ -511,7 +514,7 @@ def paint_accessories(sk, v):
             sk.f(name, "top").fill(cape)
             sk.f(name, "bottom").fill((0, 0, 0, 0))
         elif m == "felt":
-            solid(sk, name, felt, "leather")
+            solid(sk, name, felt, "felt")
             if name.endswith("crown"):
                 for side in ("front", "back", "left", "right"):
                     f = sk.f(name, side)
@@ -550,10 +553,10 @@ def paint_accessories(sk, v):
                         else:
                             f.put(x, y, sk.noise(felt, 3))
                 if m == "flap_big" and side == "front" and v.get("cockade"):
+                    # round rosette (outer ring, white ring, heart) held by a gold loop
                     cx = f.W // 2
-                    f.rect(cx - 2, f.H - 8, cx + 2, f.H - 4, v["cockade"][0])
-                    f.rect(cx - 1, f.H - 7, cx + 1, f.H - 5, v["cockade"][1])
-                    f.rect(cx - 1, f.H - 4, cx + 1, f.H - 1, GOLD)
+                    f.rows([".oooo.", "owwwwo", "owccwo", "owccwo", "owwwwo", ".oooo.", "..gg..", "..gg.."],
+                           {"o": v["cockade"][1], "w": v["cockade"][0], "c": shade(v["cockade"][1], -0.3), "g": GOLD}, ox=cx - 3, oy=max(0, f.H - 8))
         elif m == "feather":
             fc = v.get("feather", (230, 230, 226))
             r = ramp(fc, 5, 0.5)
@@ -750,9 +753,11 @@ def tricorne(feather=True):
 def bicorne(big=False):
     w = 18 if big else 16
     h = 8 if big else 7
-    p = [Part("bicorne", "head", (0, -8.1, 0), (0, 0, 0), [Cube("bi_crown", -4, -2, -3, 8, 2, 6, (-0.3, 0, 0.2), mat="felt")]),
-         Part("bi_front", "bicorne", (0, 0.4, -3.3), (0.14, 0, 0), [Cube("bi_front", -w / 2, -h, 0, w, h, 0, mat="flap_big")]),
-         Part("bi_back", "bicorne", (0, 0.4, 3.3), (-0.14, 0, 0), [Cube("bi_back", -w / 2, -h, 0, w, h, 0, mat="flap_big")])]
+    # The crown covers the whole top of the head (nothing of the head may show from above), the two flaps rise from
+    # its front and back edges.
+    p = [Part("bicorne", "head", (0, -8.1, 0), (0, 0, 0), [Cube("bi_crown", -4, -2, -4, 8, 2, 8, (0.35, 0, 0.35), mat="felt")]),
+         Part("bi_front", "bicorne", (0, 0.4, -4.45), (0.14, 0, 0), [Cube("bi_front", -w / 2, -h, 0, w, h, 0, mat="flap_big")]),
+         Part("bi_back", "bicorne", (0, 0.4, 4.45), (-0.14, 0, 0), [Cube("bi_back", -w / 2, -h, 0, w, h, 0, mat="flap_big")])]
     if big:
         p.append(Part("feather", "bicorne", (0, -5.5, 0), (-0.25, 0, 0), [Cube("feather", 0, -9, -3, 0, 10, 8)]))
     return p

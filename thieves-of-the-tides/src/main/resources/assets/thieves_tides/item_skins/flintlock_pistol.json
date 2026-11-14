@@ -1,4 +1,25 @@
 {
  "renderer": "minecraft:base",
- "force_vanilla_first_person": true
+ "force_vanilla_first_person": true,
+ "transforms": {
+  "mainhand": {
+   "Tool_R": {
+    "translation": [
+     0.02762,
+     0.07592,
+     -0.02265
+    ],
+    "rotation": [
+     -179.931,
+     -21.391,
+     89.862
+    ],
+    "scale": [
+     1.0002,
+     1.0002,
+     1.0002
+    ]
+   }
+  }
+ }
 }

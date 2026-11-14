@@ -21,9 +21,13 @@ public final class ClientSetup {
 
     @SubscribeEvent
     public static void setup(FMLClientSetupEvent event) {
+        CannonClient.hookEpicFight();
         event.enqueueWork(() -> {
             // One coin, a few coins or a pile, depending on the size of the stack.
             ItemProperties.register(ThievesTides.DOUBLOON.get(), ThievesTides.id("count"), (stack, level, entity, seed) -> stack.getCount() / 64.0F);
+            // a player drinking rum tips the bottle up to his mouth (model rum_drinking, solved for Epic Fight's drinking pose)
+            ItemProperties.register(ThievesTides.RUM.get(), ThievesTides.id("drinking"), (stack, level, entity, seed) ->
+                    entity instanceof net.minecraft.world.entity.player.Player && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0F : 0.0F);
             BlockEntityRenderers.register(ThievesTides.CANNON_BE.get(), CannonRenderer::new);
         });
     }

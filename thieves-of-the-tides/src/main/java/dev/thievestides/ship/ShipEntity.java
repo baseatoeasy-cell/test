@@ -314,6 +314,12 @@ public class ShipEntity extends Entity {
         return getFirstPassenger() == entity;
     }
 
+    /** True for a crewman standing at one of the guns (both hands on it). */
+    public boolean atGun(Entity entity) {
+        int i = getPassengers().indexOf(entity);
+        return i >= 1 && i <= design().gunners.size() && !cannonMissing(i - 1);
+    }
+
     /** -1..1: how hard the wheel is over, for the helmsman's arms. */
     public float wheelTurn(float partial) {
         return turnSmooth;

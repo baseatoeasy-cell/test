@@ -143,6 +143,15 @@ public class SeafarerModel<T extends Mob & Seafarer> extends HumanoidModel<T> {
                 rightArm.zRot = 0.0F;
                 leftArm.zRot = 0.0F;
                 body.yRot = 0.0F;
+            } else if (ship.atGun(entity) && anim == 0 && !entity.isAiming()) {
+                // both fists on the cascabel of the gun, leaning in
+                rightArm.xRot = -0.95F;
+                leftArm.xRot = -0.95F;
+                rightArm.yRot = -0.32F;
+                leftArm.yRot = 0.32F;
+                rightArm.zRot = 0.0F;
+                leftArm.zRot = 0.0F;
+                body.yRot = 0.0F;
             }
         }
         if (gun && !put) {

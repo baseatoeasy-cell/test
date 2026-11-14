@@ -197,9 +197,16 @@ public class PirateEntity extends Monster implements Seafarer {
     }
 
     /** Everything is prey, except pirates, bosses, armor stands and sea creatures they can't reach. */
+    /**
+     * What pirates attack on sight besides players: monsters (not creepers), the Navy, merchants, villagers and their
+     * golems. Never invisible or invulnerable things (markers, spirits, parts of other mods' creatures), never bosses.
+     */
     public static boolean isPrey(LivingEntity e) {
-        return !(e instanceof PirateEntity) && !(e instanceof Player) && !(e instanceof ArmorStand) && !(e instanceof WaterAnimal)
-                && !e.getType().is(Tags.EntityTypes.BOSSES) && e.isAlive();
+        if (e instanceof PirateEntity || e instanceof Player || e instanceof ArmorStand || e instanceof WaterAnimal) return false;
+        if (e.getType().is(Tags.EntityTypes.BOSSES) || !Seafarer.worthFighting(e)) return false;
+        boolean foe = e instanceof net.minecraft.world.entity.monster.Enemy && !(e instanceof net.minecraft.world.entity.monster.Creeper);
+        return foe || e instanceof NavyEntity || e instanceof MerchantEntity || e instanceof net.minecraft.world.entity.npc.AbstractVillager
+                || e instanceof net.minecraft.world.entity.animal.IronGolem;
     }
 
     // ------------------------------------------------------------------ spawning & equipment
@@ -285,6 +292,11 @@ public class PirateEntity extends Monster implements Seafarer {
         super.customServerAiStep();
         if (tickCount % 5 == 0) {
             LivingEntity target = getTarget();
+            if (target != null && !Seafarer.worthFighting(target)) {
+                // dead, gone, invisible or out of reach of the fight: forget it, never strike the air
+                setTarget(null);
+                target = null;
+            }
             boolean fighting = target != null && target.isAlive();
             if (fighting != isAggressive()) setAggressive(fighting);
         }
@@ -333,7 +345,7 @@ public class PirateEntity extends Monster implements Seafarer {
         if (hurt && !level().isClientSide && source.getEntity() instanceof LivingEntity attacker && !(attacker instanceof PirateEntity)) {
             // The whole crew answers.
             for (PirateEntity mate : level().getEntitiesOfClass(PirateEntity.class, getBoundingBox().inflate(16.0))) {
-                if (mate != this && mate.getTarget() == null) mate.setTarget(attacker);
+                if (mate != this && mate.getTarget() == null && Seafarer.worthFighting(attacker)) mate.setTarget(attacker);
             }
         }
         return hurt;

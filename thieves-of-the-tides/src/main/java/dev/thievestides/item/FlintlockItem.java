@@ -31,7 +31,7 @@ import java.util.function.Predicate;
  * Flintlock pistol or musket. Hold right click to aim (zoom, sights on the crosshair), left click while aiming fires.
  * One gunpowder per shot, then a reload (item cooldown).
  * Extends ProjectileWeaponItem and sets the crossbow "Charged" tag while aiming: Epic Fight's crossbow capability
- * then plays its aiming animation for the musket (data/thieves_tides/capabilities/weapons/musket.json).
+ * then plays its aiming animation (both arms forward) for the musket and the pistol (capabilities/weapons/*.json).
  */
 public class FlintlockItem extends ProjectileWeaponItem {
     private static final String CHARGED = "Charged";
@@ -75,7 +75,7 @@ public class FlintlockItem extends ProjectileWeaponItem {
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack gun = player.getItemInHand(hand);
         player.startUsingItem(hand);
-        if (!level.isClientSide && isLong) gun.getOrCreateTag().putBoolean(CHARGED, true);
+        if (!level.isClientSide) gun.getOrCreateTag().putBoolean(CHARGED, true);
         return InteractionResultHolder.consume(gun);
     }
 

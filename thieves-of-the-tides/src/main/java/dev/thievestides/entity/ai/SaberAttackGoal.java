@@ -35,12 +35,12 @@ public class SaberAttackGoal extends MeleeAttackGoal {
 
     @Override
     public boolean canUse() {
-        return enabled.getAsBoolean() && super.canUse();
+        return enabled.getAsBoolean() && Seafarer.worthFighting(owner.getTarget()) && super.canUse();
     }
 
     @Override
     public boolean canContinueToUse() {
-        return enabled.getAsBoolean() && super.canContinueToUse();
+        return enabled.getAsBoolean() && Seafarer.worthFighting(owner.getTarget()) && super.canContinueToUse();
     }
 
     @Override
@@ -62,7 +62,7 @@ public class SaberAttackGoal extends MeleeAttackGoal {
         if (animTick < 0) return;
         animTick++;
         LivingEntity target = owner.getTarget();
-        if (target == null || !target.isAlive()) {
+        if (!Seafarer.worthFighting(target)) {
             animTick = -1;
             return;
         }
@@ -80,6 +80,7 @@ public class SaberAttackGoal extends MeleeAttackGoal {
 
     @Override
     protected void checkAndPerformAttack(LivingEntity target, double distSqr) {
+        if (!Seafarer.worthFighting(target)) return;
         if (cooldown <= 0 && animTick < 0 && distSqr <= reach(target)) {
             hitAnim = crew.chooseAttack(moves, count++, target);
             crew.playAnim(hitAnim);

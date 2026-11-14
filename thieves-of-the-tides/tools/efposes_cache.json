@@ -1,0 +1,77 @@
+{
+ "musket": {
+  "renderer": "minecraft:ranged",
+  "force_vanilla_first_person": true,
+  "transforms": {
+   "offhand": {
+    "Tool_L": {}
+   }
+  }
+ },
+ "flintlock_pistol": {
+  "renderer": "minecraft:base",
+  "force_vanilla_first_person": true,
+  "transforms": {
+   "mainhand": {
+    "Tool_R": {
+     "translation": [
+      0.02762,
+      0.07592,
+      -0.02265
+     ],
+     "rotation": [
+      -179.931,
+      -21.391,
+      89.862
+     ],
+     "scale": [
+      1.0002,
+      1.0002,
+      1.0002
+     ]
+    }
+   }
+  }
+ },
+ "rum": {
+  "renderer": "minecraft:base",
+  "transforms": {
+   "mainhand": {
+    "Tool_R": {
+     "translation": [
+      -0.06129,
+      -0.04278,
+      -0.11176
+     ],
+     "rotation": [
+      -88.718,
+      27.642,
+      -3.623
+     ],
+     "scale": [
+      1.0002,
+      1.0002,
+      1.0002
+     ]
+    }
+   }
+  }
+ },
+ "_rum_drinking_display": {
+  "rotation": [
+   65.187,
+   65.309,
+   -73.195
+  ],
+  "translation": [
+   -0.5406,
+   -3.2308,
+   0.9281
+  ],
+  "scale": [
+   0.45,
+   0.45,
+   0.45
+  ]
+ }
+}

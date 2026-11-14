@@ -74,7 +74,7 @@ public class PirateCannonBlockEntity extends BlockEntity {
         yaw = facingYaw();
     }
 
-    private float facingYaw() {
+    public float facingYaw() {
         BlockState state = getBlockState();
         return state.hasProperty(HorizontalDirectionalBlock.FACING) ? state.getValue(HorizontalDirectionalBlock.FACING).toYRot() : 0.0F;
     }
@@ -153,6 +153,10 @@ public class PirateCannonBlockEntity extends BlockEntity {
         } else {
             manner = player.getUUID();
             showAimedBarrel();
+            // Sea of Thieves: the gunner steps behind the gun, both hands on it, facing down the barrel
+            Vec3 st = breech();
+            if (player instanceof net.minecraft.server.level.ServerPlayer sp) sp.connection.teleport(st.x, st.y, st.z, facingYaw(), 0.0F);
+            aimAlong(player, 1.0F);
             sync();
             say(player, powder && ball ? "message.thieves_tides.cannon.manned_ready" : "message.thieves_tides.cannon.manned", ChatFormatting.GOLD);
         }
@@ -288,9 +292,14 @@ public class PirateCannonBlockEntity extends BlockEntity {
             Player p = level.getPlayerByUUID(cannon.manner);
             if (p == null || !cannon.canMan(p) || p.isShiftKeyDown()) {
                 cannon.release();
-            } else if (level.getGameTime() % 10 == 0) {
+            } else {
+                // stays glued behind the gun (the client also blocks walking); sneak to let go
+                Vec3 st = cannon.breech();
+                if (p instanceof net.minecraft.server.level.ServerPlayer sp && p.position().distanceToSqr(st) > 0.09) {
+                    sp.connection.teleport(st.x, st.y, st.z, 0.0F, 0.0F, java.util.EnumSet.of(net.minecraft.world.entity.RelativeMovement.X_ROT, net.minecraft.world.entity.RelativeMovement.Y_ROT));
+                }
                 cannon.aimAlong(p, 1.0F);
-                cannon.setChanged();
+                if (level.getGameTime() % 10 == 0) cannon.setChanged();
             }
         }
         if (cannon.fuse > 0) {

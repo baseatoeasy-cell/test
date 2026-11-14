@@ -525,6 +525,35 @@ def hand_display(grip, scale=1.0, first=(0.0, 3.0, 1.0), rot=(0, 0, 0), first_ro
     return d
 
 
+def epic_fight_skins():
+    """Epic Fight item skins (guns, rum) and the rum's "drinking" override, solved by efposes on Epic Fight's armature."""
+    import efposes
+    skins_dir = os.path.join(ASSETS, "item_skins")
+    os.makedirs(skins_dir, exist_ok=True)
+    cache = os.path.join(os.path.dirname(os.path.abspath(__file__)), "efposes_cache.json")
+    if efposes.available():
+        solved = efposes.solve()
+        with open(cache, "w") as f:
+            json.dump(solved, f, indent=1)
+    else:
+        print("  Epic Fight jar not unpacked: using", cache)
+        solved = json.load(open(cache))
+    for name in ("musket", "flintlock_pistol", "rum"):
+        with open(os.path.join(skins_dir, name + ".json"), "w") as f:
+            json.dump(solved[name], f, indent=1)
+    d = solved["_rum_drinking_display"]
+    write_model("rum_drinking_3d", {"parent": "thieves_tides:item/rum_3d", "display": {"thirdperson_righthand": d, "thirdperson_lefthand": d}})
+    flat = {"parent": "minecraft:item/generated", "textures": {"layer0": "thieves_tides:item/rum"}}
+    write_model("rum_drinking", {"loader": "forge:separate_transforms", "gui_light": "front",
+                                 "base": {"parent": "thieves_tides:item/rum_drinking_3d"},
+                                 "perspectives": {"gui": flat, "ground": flat, "fixed": flat}})
+    # the rum switches model while a player drinks (ClientSetup registers thieves_tides:drinking)
+    path = os.path.join(ASSETS, "models", "item", "rum.json")
+    model = json.load(open(path))
+    model["overrides"] = [{"predicate": {"thieves_tides:drinking": 1}, "model": "thieves_tides:item/rum_drinking"}]
+    write_model("rum", model)
+
+
 def separate(name, sprite_name, model3d):
     flat = {"parent": "minecraft:item/generated", "textures": {"layer0": "thieves_tides:item/" + sprite_name}}
     write_model(name + "_3d", model3d)
@@ -612,19 +641,20 @@ RUM_MATS = [("glass", (104, 56, 20), "glass"), ("rum", (140, 78, 26), "glass"), 
 
 
 def rum_model():
+    """A tall dark rum bottle (reads as a bottle from afar): body 0..7.6, shoulder, long neck, lip, cork."""
     m = JModel("thieves_tides:item/rum_3d", [x[0] for x in RUM_MATS])
-    m.box((5.5, 0, 5.5), (10.5, 0.6, 10.5), "dark")                   # foot
-    m.box((5, 0.6, 5.5), (11, 5.6, 10.5), "rum")                      # squat body (two crossed boxes = rounded)
-    m.box((5.5, 0.6, 5), (10.5, 5.6, 11), "rum")
-    m.box((5.2, 5.6, 5.7), (10.8, 6.8, 10.3), "glass")
-    m.box((5.7, 5.6, 5.2), (10.3, 6.8, 10.8), "glass")
-    m.box((6.2, 6.8, 6.2), (9.8, 7.8, 9.8), "glass")                  # shoulder
-    m.box((7, 7.8, 7), (9, 11.4, 9), "glass")                         # neck
-    m.box((6.7, 11.0, 6.7), (9.3, 11.8, 9.3), "glass")                # lip
-    m.box((7.3, 11.8, 7.3), (8.7, 13.2, 8.7), "cork")
-    m.box((5.9, 1.6, 4.9), (10.1, 4.4, 5.0), "label", faces="n")      # label, front
-    for i, x in enumerate((6.5, 7.6, 8.7)):
-        m.box((x, 2.4, 4.85), (x + 0.8, 3.6, 4.9), "ink", faces="n")
+    m.box((5.9, 0, 5.9), (10.1, 0.5, 10.1), "dark")                   # punt / foot
+    m.box((5.6, 0.5, 6.0), (10.4, 7.6, 10.0), "rum")                  # body (two crossed boxes = rounded)
+    m.box((6.0, 0.5, 5.6), (10.0, 7.6, 10.4), "rum")
+    m.box((6.0, 7.6, 6.3), (10.0, 8.6, 9.7), "glass")                 # shoulder
+    m.box((6.3, 7.6, 6.0), (9.7, 8.6, 10.0), "glass")
+    m.box((6.6, 8.6, 6.6), (9.4, 9.4, 9.4), "glass")
+    m.box((7.1, 9.4, 7.1), (8.9, 12.8, 8.9), "glass")                 # neck
+    m.box((6.8, 12.4, 6.8), (9.2, 13.1, 9.2), "glass")                # lip
+    m.box((7.3, 13.1, 7.3), (8.7, 14.4, 8.7), "cork")
+    m.box((6.1, 1.8, 5.5), (9.9, 5.6, 5.6), "label", faces="n")       # label, front
+    for i, x in enumerate((6.6, 7.6, 8.6)):
+        m.box((x, 2.8, 5.45), (x + 0.8, 4.0, 5.5), "ink", faces="n")
     return m
 
 
@@ -766,11 +796,6 @@ def main():
              "firstperson_righthand": gp["musket"]["first"], "firstperson_lefthand": gp["musket"]["first"]}
     mmodel = mm.model(mdisp)
     separate("musket", "musket", mmodel)
-    # Epic Fight: keep the vanilla first-person view for the guns (aim down sights); the musket is held like a crossbow
-    os.makedirs(os.path.join(ASSETS, "item_skins"), exist_ok=True)
-    for n, r in (("flintlock_pistol", "minecraft:base"), ("musket", "minecraft:ranged")):
-        with open(os.path.join(ASSETS, "item_skins", n + ".json"), "w") as f:
-            json.dump({"renderer": r, "force_vanilla_first_person": True}, f, indent=1)
     rum_tex = material_texture(RUM_MATS, 9)
     save(rum_tex, "item", "rum_3d.png")
     rm = rum_model()
@@ -778,6 +803,7 @@ def main():
              "firstperson_righthand": gp["rum"]["first"], "firstperson_lefthand": gp["rum"]["first"]}
     rmodel = rm.model(rdisp)
     separate("rum", "rum", rmodel)
+    epic_fight_skins()
     # ---------------- blocks
     can_tex = material_texture(CANNON_MATS, 21)
     save(can_tex, "block", "cannon.png")
@@ -819,7 +845,7 @@ def main():
     wheel_state = {"multipart": []}
     for facing, y in rots.items():
         for barrel_v in ("true", "false"):
-            for part in ("head", "tail"):
+            for part in ("head", "foot"):
                 model = "thieves_tides:block/cannon_full" if part == "head" and barrel_v == "true" else "thieves_tides:block/empty"
                 cannon_state["variants"]["barrel=%s,facing=%s,part=%s" % (barrel_v, facing, part)] = {"model": model, "y": y}
         wheel_state["multipart"].append({"when": {"facing": facing, "half": "lower"}, "apply": {"model": "thieves_tides:block/ship_wheel_stand", "y": y}})

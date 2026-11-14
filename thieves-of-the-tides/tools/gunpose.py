@@ -18,6 +18,11 @@ from art import ROOT
 CROSSBOW_TP = {"rotation": [-90, 0, -60], "translation": [2, 0.1, -3], "scale": [0.9, 0.9, 0.9]}
 CROSSBOW_HAND = np.array([9.78, 4.41, 8.0])       # crossbow sprite point under the fist (posekit, see make notes)
 ARM = pk.translate(0.56, -0.52, -0.72)
+RUM_GRIP = (8, 10.8, 8)      # the fist closes on the neck of the bottle
+RUM_SIZE = 0.45
+# Aim down sights with the musket: the stock sits to the right of the screen (not in the middle), the barrel converging
+# on the crosshair 14 blocks ahead.
+MUSKET_ADS = (0.085, -0.052, -0.46)
 
 
 def euler_xyz(R):
@@ -56,13 +61,13 @@ def place(anchor_px, target, forward, up, s):
     return pk.translate(*target) @ frame(forward, up) @ pk.scale(s / 16.0) @ pk.translate(*(-np.array(anchor_px)))
 
 
-def first_person(hip_anchor, hip_pos, hip_dir, sight_anchor, ads_pos, s):
+def first_person(hip_anchor, hip_pos, hip_dir, sight_anchor, ads_pos, s, ads_dir=(0, 0, -1)):
     P_hip = place(hip_anchor, hip_pos, hip_dir, (0, 1, 0), s)
     base_inv = np.linalg.inv(pk.item_base())
     D = np.linalg.inv(ARM) @ P_hip @ base_inv
     disp = to_item_transform(D)
     D = pk.item_transform(disp)
-    P_ads = place(sight_anchor, ads_pos, (0, 0, -1), (0, 1, 0), s)
+    P_ads = place(sight_anchor, ads_pos, ads_dir, (0, 1, 0), s)
     A = P_ads @ base_inv @ np.linalg.inv(D)
     # A must be rigid: rotation + translation
     R = A[:3, :3]
@@ -113,12 +118,13 @@ def guns():
     out["flintlock_pistol"] = {"first": disp_p, "ads": A_p, "zoom": 0.82}
     # -------- musket (model already shifted +2 on z: muzzle z=-10, bayonet to -15, lock ~12, butt 26.4)
     disp_m, A_m = first_person(hip_anchor=(8, 8.4, 13.5), hip_pos=(0.24, -0.31, -0.56), hip_dir=(-0.05, 0.025, -1),
-                               sight_anchor=(8, 11.55, 11.0), ads_pos=(0.0, -0.022, -0.46), s=0.6)
+                               sight_anchor=(8, 11.55, 11.0), ads_pos=MUSKET_ADS, s=0.6,
+                               ads_dir=tuple(np.array((0.0, 0.0, -14.0)) - np.array(MUSKET_ADS)))
     out["musket"] = {"first": disp_m, "ads": A_m, "zoom": 0.55,
                      "third": crossbow_equivalent((8, 8.6, 13.2), 0.62)}
     # -------- rum: held by the neck, bottle hanging under the fist, label to the front
-    rum_tp = third_person_place((8, 9.4, 8), (-1, 9.3, 0), (0, 0, -1), (0, -1, 0), 0.5)
-    P = place((8, 3.5, 8), (0.36, -0.40, -0.70), (0.25, 0, -1), (0.0, 1, 0.05), 0.55)
+    rum_tp = third_person_place(RUM_GRIP, (-1, 9.3, 0), (0, 0, -1), (0, -1, 0), RUM_SIZE)
+    P = place((8, 4.0, 8), (0.36, -0.40, -0.70), (0.25, 0, -1), (0.0, 1, 0.05), 0.5)
     rum_fp = to_item_transform(np.linalg.inv(ARM) @ P @ np.linalg.inv(pk.item_base()))
     out["rum"] = {"third": rum_tp, "first": rum_fp}
     return out

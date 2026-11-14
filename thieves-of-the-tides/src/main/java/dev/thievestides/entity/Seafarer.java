@@ -55,6 +55,13 @@ public interface Seafarer {
 
     default void useRum() {}
 
+    /** A target worth swinging or shooting at: alive, present, visible, hurtable, not a creative/spectator player. */
+    static boolean worthFighting(net.minecraft.world.entity.LivingEntity t) {
+        if (t == null || t.isRemoved() || !t.isAlive() || t.isDeadOrDying() || t.getHealth() <= 0.0F) return false;
+        if (t.isInvisible() || t.isInvulnerable() || !t.isPickable()) return false;
+        return !(t instanceof net.minecraft.world.entity.player.Player p) || !p.isCreative() && !p.isSpectator();
+    }
+
     default void playAnim(int anim) {
         Mob self = (Mob) this;
         self.level().broadcastEntityEvent(self, (byte) (EVENT_BASE + anim));

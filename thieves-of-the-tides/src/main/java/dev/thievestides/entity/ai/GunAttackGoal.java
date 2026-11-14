@@ -48,7 +48,7 @@ public class GunAttackGoal extends Goal {
     }
 
     private static boolean valid(LivingEntity target) {
-        return target != null && target.isAlive() && !target.isRemoved() && !target.isDeadOrDying() && !target.isInvisible();
+        return Seafarer.worthFighting(target);
     }
 
     @Override
