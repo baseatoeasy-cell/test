@@ -780,8 +780,8 @@ public class ShipEntity extends Entity {
         Map<String, Integer> filled = new java.util.HashMap<>();
         for (ShipDesign.Chest chest : d.chests) {
             if (lootPlaced || chest.type().isEmpty()) continue;
-            int n = filled.merge(chest.type(), 1, Integer::sum);
-            if (n > LOOT_CAP[tier] * (chest.type().equals("cargo") ? 3 : 1)) continue;   // a merchantman is all cargo
+            int count = filled.merge(chest.type(), 1, Integer::sum);
+            if (count > LOOT_CAP[tier] * (chest.type().equals("cargo") ? 3 : 1)) continue;   // a merchantman is all cargo
             if (level.getBlockEntity(world(chest.pos())) instanceof RandomizableContainerBlockEntity box) {
                 // Pirate ships carry their plunder: their treasure chests are a hoard.
                 String table = cls.isPirate() && chest.type().equals("treasure") ? "pirate_hoard" : "ship_" + chest.type();
