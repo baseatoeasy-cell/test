@@ -36,7 +36,7 @@ import java.util.List;
  * The Selenian altar, built from the plans of the Chronicles of Behemoon, in four layers: a 5x5 platform of polished
  * selenite; a selenite pillar on each corner and this altar (forged around the Selenian Heart) in the centre; a second
  * pillar on each pillar; a block of raw selenite on top of each. If something is missing, a right-click says what and
- * where, and red sparks light up every faulty spot. Awakened at night under an open sky, it raises a turquoise beam toward Behemoon.
+ * where, and red sparks light up every faulty spot. Awakened under an open sky (at night only if the config says so, v2.9.1), it raises a turquoise beam toward Behemoon.
  * The journey itself opens with the dimension, in a later version.
  */
 public class SelenianAltarBlock extends BaseEntityBlock {
@@ -90,7 +90,7 @@ public class SelenianAltarBlock extends BaseEntityBlock {
             return InteractionResult.CONSUME;
         }
         long time = Math.floorMod(level.getDayTime(), 24000L);
-        if (time < 12500L || time > 23500L) {
+        if (!dev.behemothmoon.config.BMConfig.ALTAR_ANY_TIME.get() && (time < 12500L || time > 23500L)) {
             say(player, "behemothmoon.altar.wait_night");
             return InteractionResult.CONSUME;
         }

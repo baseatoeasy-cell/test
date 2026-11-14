@@ -1,4 +1,4 @@
-# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v2.9.0
+# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v2.9.1
 
 Ajoute **une 4ᵉ lune** à Enhanced Celestials, sans toucher aux siennes (Blood, Blue, Harvest et leurs versions « Super » restent intactes), un **Happy Day** le lendemain, et deux objets pour suivre les lunes.
 
@@ -341,6 +341,11 @@ Tout s'applique **en direct**, sauf les réglages marqués `[WORLD RESTART]` (ch
 - **Aucune autre route** : tout autre changement de dimension vers ou depuis Béhémoon est annulé (**Waystones**, portails, commandes…), sauf pour un opérateur en mode créatif. Mourir là-haut te ramène à ton point de réapparition.
 - 3 blocs : pierre lunaire (pioche), régolithe et cendre écarlate (pelle). Haut fait « Porté par la lumière » (32 hauts faits). Chroniques : le chemin explique le voyage.
 - Commande de test : `/behemothmoon behemoon` (la lumière t'emporte tout de suite, aller ou retour).
+
+### v2.9.1 — L'autel à toute heure
+- L'autel sélénien s'éveille **de jour comme de nuit, quelle que soit la lune** (toujours à ciel ouvert). Config `[emissary] altar_any_time` (`false` = la nuit seulement, comme avant).
+- Arrivée plus sûre : le terrain choisi pour l'autel lunaire n'est jamais sous un arbre, et la colonne au-dessus de l'autel est dégagée (feuilles, troncs, plantes) à chaque arrivée, pour que la lumière te pose sur l'autel et pas sur une branche. Si tu te poses sur autre chose, l'arrivée est quand même validée.
+- Le voyage est noté dans le log (`[Behemoon] ... rides the light`, `landed`, ou pourquoi il a été refusé). Si un autre mod refuse le changement de dimension, un message le dit.
 
 ### v2.9.0 — Béhémoon prend forme : ciel, relief, blocs
 - **Corrections du voyage** :

@@ -61,6 +61,7 @@ public final class BMConfig {
     public static final ForgeConfigSpec.IntValue EMISSARY_MOONS;
     public static final ForgeConfigSpec.IntValue EMISSARY_KILLS;
     public static final ForgeConfigSpec.BooleanValue EMISSARY_PALIERS_MASTER;
+    public static final ForgeConfigSpec.BooleanValue ALTAR_ANY_TIME;
     public static final ForgeConfigSpec.BooleanValue TRAVELLERS_ENABLED;
     public static final ForgeConfigSpec.DoubleValue TRAVELLERS_MIN_DAYS;
     public static final ForgeConfigSpec.DoubleValue TRAVELLERS_MAX_DAYS;
@@ -703,6 +704,9 @@ public final class BMConfig {
         EMISSARY_PALIERS_MASTER = b.comment("With the Paliers mod: only moons fought once the player has reached the Master tier",
                         "(or above) count. Without Paliers, every moon fought counts.")
                 .define("count_from_paliers_master", true);
+        ALTAR_ANY_TIME = b.comment("The Selenian altar can be awakened at any hour, day or night, whatever the moon (it still needs the open sky).",
+                        "false: only at night (from dusk to dawn).")
+                .define("altar_any_time", true);
         b.pop();
 
         b.comment(

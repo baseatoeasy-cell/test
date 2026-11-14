@@ -6,6 +6,7 @@ import dev.behemothmoon.block.SelenianAltarBlock;
 import dev.behemothmoon.network.BMNetwork;
 import dev.behemothmoon.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -81,6 +82,8 @@ public final class BifrostTravel {
     private static final Map<UUID, Long> MUST_LEAVE = new HashMap<>();
     /** Players this mod itself is moving between dimensions (the only travels allowed to and from Behemoon). */
     private static final Set<UUID> ALLOWED = new HashSet<>();
+    /** Allowed a little longer than the teleport itself, in case another mod delays the change of dimension. */
+    private static final Map<UUID, Long> ALLOWED_UNTIL = new HashMap<>();
     /** Coming down in the beam of the altar on the other side, until they stand on it. */
     private static final Map<UUID, Descent> DESCENTS = new HashMap<>();
 
@@ -259,7 +262,8 @@ public final class BifrostTravel {
             double floor = descent.altar.getY() + 1.0;
             double height = player.getY() - floor;
             MUST_LEAVE.put(player.getUUID(), now + AFTER_ARRIVAL);
-            if (player.onGround() && descent.moving || height < 0.15 || descent.ticks > DESCENT_MAX || descent.total > DESCENT_GIVE_UP) {
+            if (player.onGround() && (descent.moving || descent.total > 60) || height < 0.15
+                    || descent.ticks > DESCENT_MAX || descent.total > DESCENT_GIVE_UP) {
                 down.remove();
                 land(player, descent);
                 continue;
@@ -279,9 +283,37 @@ public final class BifrostTravel {
         }
     }
 
+    /**
+     * Nothing may stand between the sky and the arrival altar: trees grown over it (leaves, logs, plants) are cleared
+     * in a 3x3 column, so the light sets the traveller down on the altar and not on a branch. Returns the height above
+     * the altar where the traveller appears (lower if something built by players stands in the way).
+     */
+    private static int clearPath(ServerLevel moon, BlockPos altar) {
+        int height = ARRIVAL_HEIGHT;
+        for (int dy = 1; dy <= ARRIVAL_HEIGHT + 3; dy++) {
+            for (int dx = -1; dx <= 1; dx++) {
+                for (int dz = -1; dz <= 1; dz++) {
+                    BlockPos p = altar.offset(dx, dy, dz);
+                    BlockState state = moon.getBlockState(p);
+                    if (state.isAir()) {
+                        continue;
+                    }
+                    if (state.is(net.minecraft.tags.BlockTags.LEAVES) || state.is(net.minecraft.tags.BlockTags.LOGS) || state.canBeReplaced()) {
+                        moon.setBlock(p, Blocks.AIR.defaultBlockState(), 3);
+                    } else if (dx == 0 && dz == 0 && dy - 3 < height) {
+                        height = Math.max(2, dy - 3); // a player's roof: appear under it
+                    }
+                }
+            }
+        }
+        return height;
+    }
+
     /** The traveller stands on the altar: welcome (the title and the advancement come now, after the loading screen). */
     private static void land(ServerPlayer player, Descent descent) {
         ServerLevel level = player.serverLevel();
+        BehemothMoon.LOGGER.info("[Behemoon] {} landed at {} in {}", player.getGameProfile().getName(), player.blockPosition().toShortString(),
+                level.dimension().location());
         player.setDeltaMovement(Vec3.ZERO);
         player.hurtMarked = true;
         player.fallDistance = 0.0F;
@@ -326,11 +358,22 @@ public final class BifrostTravel {
                 altar = target.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, spawn).below();
             }
         }
+        int height = toMoon ? clearPath(target, altar) : ARRIVAL_HEIGHT;
+        BehemothMoon.LOGGER.info("[Behemoon] {} rides the light from {} to {} (altar at {})",
+                player.getGameProfile().getName(), ascent.from.location(), target.dimension().location(), altar.toShortString());
         ALLOWED.add(player.getUUID());
+        ALLOWED_UNTIL.put(player.getUUID(), server.overworld().getGameTime() + 100L);
         try {
-            player.teleportTo(target, altar.getX() + 0.5, altar.getY() + ARRIVAL_HEIGHT, altar.getZ() + 0.5, player.getYRot(), player.getXRot());
+            player.teleportTo(target, altar.getX() + 0.5, altar.getY() + height, altar.getZ() + 0.5, player.getYRot(), player.getXRot());
         } finally {
             ALLOWED.remove(player.getUUID());
+        }
+        if (!player.level().dimension().equals(target.dimension())) {
+            BehemothMoon.LOGGER.warn("[Behemoon] {} could not be carried to {}: another mod refused the change of dimension",
+                    player.getGameProfile().getName(), target.dimension().location());
+            player.displayClientMessage(Component.literal("The light could not carry you: another mod refused the journey (see the log).")
+                    .withStyle(s -> s.withColor(0xFF8A6A).withItalic(true)), false);
+            return;
         }
         player.setDeltaMovement(Vec3.ZERO);
         player.hurtMarked = true;
@@ -338,6 +381,7 @@ public final class BifrostTravel {
         player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 90 * 20, 0, false, false, true));
         MUST_LEAVE.put(player.getUUID(), server.overworld().getGameTime() + AFTER_ARRIVAL);
         DESCENTS.put(player.getUUID(), new Descent(altar, target.dimension(), toMoon, player.position()));
+        ALLOWED_UNTIL.remove(player.getUUID());
         BMNetwork.bifrost(player, 1);
         target.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 2.0F, 0.8F);
     }
@@ -372,7 +416,8 @@ public final class BifrostTravel {
                 if (dry == null) {
                     dry = ground.above();
                 }
-                if (moon.getBiome(ground).is(Behemoon.SELENIAN_VALE) && flat(moon, x, y, z)) {
+                boolean open = moon.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z) <= y + 1;
+                if (open && moon.getBiome(ground).is(Behemoon.SELENIAN_VALE) && flat(moon, x, y, z)) {
                     site = ground.above();
                 }
             }
@@ -436,11 +481,16 @@ public final class BifrostTravel {
     public static void onTravel(EntityTravelToDimensionEvent event) {
         Entity entity = event.getEntity();
         boolean moon = event.getDimension().equals(Behemoon.LEVEL) || entity.level().dimension().equals(Behemoon.LEVEL);
-        if (!moon || ALLOWED.contains(entity.getUUID())) {
+        Long until = ALLOWED_UNTIL.get(entity.getUUID());
+        boolean allowed = ALLOWED.contains(entity.getUUID())
+                || until != null && entity.getServer() != null && entity.getServer().overworld().getGameTime() <= until;
+        if (!moon || allowed) {
             return;
         }
         event.setCanceled(true);
         if (entity instanceof ServerPlayer player) {
+            BehemothMoon.LOGGER.info("[Behemoon] {} tried to change dimension ({} -> {}) another way than the altar's light: refused",
+                    player.getGameProfile().getName(), entity.level().dimension().location(), event.getDimension().location());
             player.displayClientMessage(Component.translatable("behemothmoon.bifrost.blocked").withStyle(s -> s.withColor(0xFF8A6A).withItalic(true)), true);
         }
     }
