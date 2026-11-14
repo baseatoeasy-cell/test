@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "behemothmoon:block/night_orchid"
+  },
+  "render_type": "minecraft:cutout"
+}

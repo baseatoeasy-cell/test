@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "behemothmoon:block/tall_selenian_grass_bottom"
+  },
+  "render_type": "minecraft:cutout"
+}

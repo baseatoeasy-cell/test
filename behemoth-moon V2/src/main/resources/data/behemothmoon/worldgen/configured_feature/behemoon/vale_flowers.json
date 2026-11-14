@@ -12,7 +12,7 @@
             "type": "minecraft:weighted_state_provider",
             "entries": [
               {
-                "weight": 3,
+                "weight": 4,
                 "data": {
                   "Name": "behemothmoon:jade_fern"
                 }
@@ -27,6 +27,42 @@
                 "weight": 2,
                 "data": {
                   "Name": "behemothmoon:starpetal"
+                }
+              },
+              {
+                "weight": 2,
+                "data": {
+                  "Name": "behemothmoon:lunar_lily"
+                }
+              },
+              {
+                "weight": 2,
+                "data": {
+                  "Name": "behemothmoon:jade_bell"
+                }
+              },
+              {
+                "weight": 2,
+                "data": {
+                  "Name": "behemothmoon:starlace"
+                }
+              },
+              {
+                "weight": 2,
+                "data": {
+                  "Name": "behemothmoon:dawn_tulip"
+                }
+              },
+              {
+                "weight": 1,
+                "data": {
+                  "Name": "behemothmoon:selenite_rose"
+                }
+              },
+              {
+                "weight": 1,
+                "data": {
+                  "Name": "behemothmoon:night_orchid"
                 }
               }
             ]

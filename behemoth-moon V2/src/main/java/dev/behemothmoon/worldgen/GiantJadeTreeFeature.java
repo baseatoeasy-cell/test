@@ -1,0 +1,204 @@
+package dev.behemothmoon.worldgen;
+
+import dev.behemothmoon.registry.BehemoonBlocks;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.block.LeavesBlock;
+import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
+import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * The great jade trees of the Selenian vale (v2.10.0): 35 to 55 blocks high on a trunk 6 to 8 blocks wide that leans a
+ * little and tapers, with roots arching into the ground, great branches climbing out and up, each carrying a wide
+ * cloud of leaves, a crown at the top, curtains of leaves hanging under the canopies, and blossoms that glow at night.
+ * Everything stays within 15 blocks of the trunk (the reach of a feature).
+ */
+public class GiantJadeTreeFeature extends Feature<NoneFeatureConfiguration> {
+
+    private static final int REACH = 15;
+
+    public GiantJadeTreeFeature() {
+        super(NoneFeatureConfiguration.CODEC);
+    }
+
+    @Override
+    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
+        WorldGenLevel level = context.level();
+        BlockPos origin = context.origin();
+        RandomSource random = context.random();
+        if (!level.getBlockState(origin.below()).is(BlockTags.DIRT)) {
+            return false;
+        }
+        for (int y = 0; y < 10; y++) {
+            if (!free(level.getBlockState(origin.above(y)))) {
+                return false;
+            }
+        }
+        Tree tree = new Tree(level, origin, random);
+        int height = 34 + random.nextInt(20);
+        double base = 2.7 + random.nextDouble() * 0.9;
+        double leanX = (random.nextDouble() - 0.5) * 5.0;
+        double leanZ = (random.nextDouble() - 0.5) * 5.0;
+
+        // the trunk, anchored three blocks into the ground, flaring at the foot
+        for (int y = -3; y <= height; y++) {
+            double t = Math.max(0, y) / (double) height;
+            double r = Mth.lerp(t, base, 1.1) + Math.max(0.0, 1.8 * (1.0 - y / 5.0));
+            Vec3 c = tree.centre(y, height, leanX, leanZ);
+            tree.disc(c, r, y, LogAxis.Y);
+        }
+
+        // roots: arching out and down into the ground
+        int roots = 5 + random.nextInt(3);
+        for (int i = 0; i < roots; i++) {
+            double angle = (i + random.nextDouble() * 0.6) * Math.PI * 2.0 / roots;
+            double dx = Math.cos(angle), dz = Math.sin(angle);
+            double length = 4.0 + random.nextDouble() * 4.0;
+            double start = 2.0 + random.nextDouble() * 2.5;
+            for (double s = 0; s <= length + 3.0; s += 0.5) {
+                double out = base + s;
+                double y = start - Math.pow(s / length, 1.6) * (start + 2.0);
+                Vec3 p = new Vec3(origin.getX() + 0.5 + dx * out, origin.getY() + y, origin.getZ() + 0.5 + dz * out);
+                tree.ball(p, s < length * 0.5 ? 1.0 : 0.7, Math.abs(dx) > Math.abs(dz) ? LogAxis.X : LogAxis.Z, true);
+                if (y < -2.5) {
+                    break;
+                }
+            }
+        }
+
+        // great branches, each with its cloud of leaves
+        int branches = 5 + random.nextInt(4);
+        for (int i = 0; i < branches; i++) {
+            double angle = (i + random.nextDouble() * 0.5) * Math.PI * 2.0 / branches;
+            double rise = Math.toRadians(20 + random.nextInt(25));
+            int from = (int) (height * (0.48 + random.nextDouble() * 0.38));
+            Vec3 start = tree.centre(from, height, leanX, leanZ);
+            double length = 6.0 + random.nextDouble() * 4.0;
+            Vec3 dir = new Vec3(Math.cos(angle) * Math.cos(rise), Math.sin(rise), Math.sin(angle) * Math.cos(rise));
+            Vec3 end = start;
+            for (double s = 0; s <= length; s += 0.5) {
+                // they curve upward toward their tips
+                Vec3 d = dir.add(0, s / length * 0.35, 0).normalize();
+                end = start.add(d.scale(s));
+                tree.ball(end, Mth.lerp(s / length, 1.2, 0.6), Math.abs(d.x) > Math.abs(d.z) ? LogAxis.X : LogAxis.Z, false);
+            }
+            double rx = 4.0 + random.nextDouble() * 2.5;
+            tree.canopy(end.add(0, 0.5, 0), rx, 2.2 + random.nextDouble() * 1.3);
+        }
+        // the crown
+        Vec3 top = tree.centre(height, height, leanX, leanZ);
+        tree.canopy(top.add(0, 1.0, 0), 5.5 + random.nextDouble() * 1.5, 3.2 + random.nextDouble());
+        return true;
+    }
+
+    private static boolean free(BlockState state) {
+        return state.isAir() || state.canBeReplaced() || state.is(BlockTags.LEAVES) || state.is(BlockTags.REPLACEABLE_BY_TREES);
+    }
+
+    private enum LogAxis {X, Y, Z}
+
+    private static final class Tree {
+        private final WorldGenLevel level;
+        private final BlockPos origin;
+        private final RandomSource random;
+        private final BlockState leaves;
+        private final BlockState blossom;
+
+        Tree(WorldGenLevel level, BlockPos origin, RandomSource random) {
+            this.level = level;
+            this.origin = origin;
+            this.random = random;
+            this.leaves = BehemoonBlocks.JADE_LEAVES.get().defaultBlockState().setValue(LeavesBlock.PERSISTENT, true);
+            this.blossom = BehemoonBlocks.JADE_BLOSSOM_LEAVES.get().defaultBlockState().setValue(LeavesBlock.PERSISTENT, true);
+        }
+
+        Vec3 centre(int y, int height, double leanX, double leanZ) {
+            double t = Math.max(0, y) / (double) height;
+            return new Vec3(origin.getX() + 0.5 + leanX * t * t, origin.getY() + y, origin.getZ() + 0.5 + leanZ * t * t);
+        }
+
+        private boolean inReach(BlockPos p) {
+            return Math.abs(p.getX() - origin.getX()) <= REACH && Math.abs(p.getZ() - origin.getZ()) <= REACH
+                    && !level.isOutsideBuildHeight(p);
+        }
+
+        private void log(BlockPos p, LogAxis axis, boolean intoGround) {
+            if (!inReach(p)) {
+                return;
+            }
+            BlockState here = level.getBlockState(p);
+            if (!(free(here) || here.is(BlockTags.LOGS) || intoGround && (here.is(BlockTags.DIRT) || here.is(BlockTags.SAND)))) {
+                return;
+            }
+            Direction.Axis a = axis == LogAxis.X ? Direction.Axis.X : axis == LogAxis.Z ? Direction.Axis.Z : Direction.Axis.Y;
+            level.setBlock(p, BehemoonBlocks.JADE_LOG.get().defaultBlockState().setValue(RotatedPillarBlock.AXIS, a), 2);
+        }
+
+        void disc(Vec3 c, double r, int y, LogAxis axis) {
+            int ir = Mth.ceil(r);
+            for (int dx = -ir; dx <= ir; dx++) {
+                for (int dz = -ir; dz <= ir; dz++) {
+                    double px = Math.floor(c.x) + dx + 0.5 - c.x, pz = Math.floor(c.z) + dz + 0.5 - c.z;
+                    if (px * px + pz * pz <= r * r) {
+                        log(BlockPos.containing(c.x + dx, origin.getY() + y, c.z + dz), axis, y < 1);
+                    }
+                }
+            }
+        }
+
+        void ball(Vec3 c, double r, LogAxis axis, boolean intoGround) {
+            int ir = Mth.ceil(r);
+            for (int dx = -ir; dx <= ir; dx++) {
+                for (int dy = -ir; dy <= ir; dy++) {
+                    for (int dz = -ir; dz <= ir; dz++) {
+                        if (dx * dx + dy * dy + dz * dz <= r * r + 0.3) {
+                            log(BlockPos.containing(c.x + dx, c.y + dy, c.z + dz), axis, intoGround);
+                        }
+                    }
+                }
+            }
+        }
+
+        /** A wide, slightly flattened cloud of leaves with a ragged edge, glowing blossoms, and curtains hanging under it. */
+        void canopy(Vec3 c, double rx, double ry) {
+            double max = REACH - Math.max(Math.abs(c.x - origin.getX() - 0.5), Math.abs(c.z - origin.getZ() - 0.5));
+            rx = Math.max(2.5, Math.min(rx, max));
+            int ix = Mth.ceil(rx), iy = Mth.ceil(ry);
+            for (int dx = -ix; dx <= ix; dx++) {
+                for (int dz = -ix; dz <= ix; dz++) {
+                    for (int dy = -iy; dy <= iy; dy++) {
+                        double fy = dy < 0 ? dy / (ry * 0.55) : dy / ry;
+                        double d = (dx * dx + dz * dz) / (rx * rx) + fy * fy;
+                        if (d > 1.0 - random.nextDouble() * 0.22) {
+                            continue;
+                        }
+                        leaf(BlockPos.containing(c.x + dx, c.y + dy, c.z + dz));
+                    }
+                    // curtains of leaves under the canopy
+                    if ((dx * dx + dz * dz) < rx * rx * 0.75 && random.nextInt(7) == 0) {
+                        int below = (int) (c.y - ry * 0.55) - 1;
+                        int length = 2 + random.nextInt(6);
+                        for (int k = 0; k < length; k++) {
+                            leaf(BlockPos.containing(c.x + dx, below - k, c.z + dz));
+                        }
+                    }
+                }
+            }
+        }
+
+        private void leaf(BlockPos p) {
+            if (!inReach(p) || !level.getBlockState(p).isAir() && !level.getBlockState(p).canBeReplaced()) {
+                return;
+            }
+            level.setBlock(p, random.nextInt(28) == 0 ? blossom : leaves, 2);
+        }
+    }
+}

@@ -522,6 +522,15 @@
   "block.behemothmoon.crescent_sapling": "Pousse de bois-croissant",
   "block.behemothmoon.charred_log": "Bûche calcinée",
   "block.behemothmoon.charred_planks": "Planches calcinées",
-  "behemothmoon.chronicles.behemoon.p3": "Là-haut, le ciel n'est pas le tien. Le jour, deux soleils : blanc-or et turquoise chez les Séléniens, ambre et violet sur les mers du Croissant, un soleil rouge et gonflé et une braise chez la Légion. Ton propre monde y est suspendu, toujours à la même place. La nuit, trois lunes le traversent : Kaelun la gris-violet, celle du Croissant ; Ilun la turquoise, celle des Séléniens ; Vesh la rouge, celle de la Légion. Sous elles brillent la bande de la galaxie, des étoiles filantes et les constellations : la Grande Ourse, la Brouette, la Lanterne et la Faux.",
-  "behemothmoon.chronicles.behemoon.p4": "Chaque peuple a sa terre. Les Séléniens vivent sur de longues prairies d'herbe de jade, de petites collines et du sable blanc, parmi de petits arbres de jade et quelques arbres immenses. Les mers du Croissant sont semées d'îles de régolithe qui s'élèvent en petites montagnes, sous des arbres violets. La Légion tient de grandes montagnes brûlées, des lacs de lave, des arbres morts et des arbustes qui couvent encore, au bord de sa mer rouge. Rien de ton monde n'y pousse."
+  "behemothmoon.chronicles.behemoon.p3": "Là-haut, le ciel n'est pas le tien. Le jour, deux soleils : blanc-or et turquoise chez les Séléniens, ambre et violet sur les mers du Croissant, un soleil rouge et gonflé et une braise chez la Légion ; l'air au-dessus de l'horizon prend la couleur de chaque terre. La nuit, ton propre monde se lève, toujours à la même place, et trois lunes traversent le ciel : Kaelun la gris-violet, celle du Croissant ; Ilun la turquoise, celle des Séléniens ; Vesh la rouge, celle de la Légion. Sous elles brillent la bande de la galaxie, des étoiles filantes et les constellations : la Grande Ourse, la Brouette, la Lanterne et la Faux.",
+  "behemothmoon.chronicles.behemoon.p4": "Chaque peuple a sa terre. Les Séléniens vivent sur de longues prairies d'herbe de jade et de fleurs, de petites collines et du sable blanc, parmi de petits arbres de jade et de grands arbres de jade hauts de cinquante blocs, dont les fleurs luisent la nuit. Les mers du Croissant sont semées d'îles de régolithe qui s'élèvent en petites montagnes, sous des arbres violets. La Légion tient de grandes montagnes brûlées, des lacs de lave, des arbres morts et des arbustes qui couvent encore, au bord de sa mer rouge. Rien de ton monde n'y pousse.",
+  "block.behemothmoon.jade_blossom_leaves": "Feuilles de jade en fleurs",
+  "block.behemothmoon.lunar_lily": "Lys lunaire",
+  "block.behemothmoon.jade_bell": "Clochette de jade",
+  "block.behemothmoon.starlace": "Dentelle-étoile",
+  "block.behemothmoon.dawn_tulip": "Tulipe d'aube",
+  "block.behemothmoon.selenite_rose": "Rose de sélénite",
+  "block.behemothmoon.night_orchid": "Orchidée de nuit",
+  "block.behemothmoon.tall_selenian_grass": "Hautes herbes séléniennes",
+  "block.behemothmoon.moon_lantern": "Lanterne-de-lune"
 }

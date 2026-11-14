@@ -1,4 +1,4 @@
-# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v2.9.1
+# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v2.10.0
 
 Ajoute **une 4ᵉ lune** à Enhanced Celestials, sans toucher aux siennes (Blood, Blue, Harvest et leurs versions « Super » restent intactes), un **Happy Day** le lendemain, et deux objets pour suivre les lunes.
 
@@ -341,6 +341,24 @@ Tout s'applique **en direct**, sauf les réglages marqués `[WORLD RESTART]` (ch
 - **Aucune autre route** : tout autre changement de dimension vers ou depuis Béhémoon est annulé (**Waystones**, portails, commandes…), sauf pour un opérateur en mode créatif. Mourir là-haut te ramène à ton point de réapparition.
 - 3 blocs : pierre lunaire (pioche), régolithe et cendre écarlate (pelle). Haut fait « Porté par la lumière » (32 hauts faits). Chroniques : le chemin explique le voyage.
 - Commande de test : `/behemothmoon behemoon` (la lumière t'emporte tout de suite, aller ou retour).
+
+### v2.10.0 — Le ciel retravaillé, les grands arbres du Val
+- **Aucune autre route, dans les deux sens** :
+  - si un mod fait changer de dimension sans passer par le jeu (une Waystone depuis Béhémoon, par exemple), le joueur est **renvoyé aussitôt** là où il était ;
+  - mourir n'est pas un voyage, réapparaître ailleurs reste normal ;
+  - **tout portail allumé sur Béhémoon s'éteint aussitôt**, quel que soit le mod qui l'allume.
+- **Titre d'arrivée** : « Behemoon » dans le lettrage du mod (police Cinzel Decorative, licence OFL) avec deux croissants, qui apparaît, reste et s'efface, avec le sous-titre en dessous. Fini les « ??? ».
+- **Ciel** :
+  - **soleils** : disques nets avec une couronne douce, plus petits, halo léger. Sous shaders, ils sont adoucis et sans halo (le shader fait déjà briller) ;
+  - **lunes et monde d'origine seulement la nuit** (plus de croissant en plein jour) ;
+  - nouvelles textures : le monde a des océans, des déserts, de la glace aux pôles, des nuages, l'air bleu sur le bord éclairé et un reflet du soleil sur la mer ; les lunes ont des cratères plus doux, des mers sombres, et la face cachée qui masque les étoiles (les fissures de Vesh luisent même dans l'ombre) ;
+  - **plus de carrés noirs** : les disques sombres séparés ont disparu ;
+  - la bande de la galaxie s'estompe sur ses bords au lieu d'être coupée net ;
+  - **lueur de l'air au-dessus de l'horizon, teintée par la terre**, de jour (léger) comme de nuit (fort) : turquoise (Val), violette (Régolithe), rouge (Légion). Elle se voit **aussi sous shaders** ;
+  - sous shaders, le champ d'étoiles du mod laisse place à celui du shader ; les constellations, la galaxie, les lunes et le monde restent.
+- **Grands arbres de jade** (dessinés par le mod, plus des copies d'arbres de la jungle) : 35 à 55 blocs, tronc de 6 à 8 blocs qui penche et s'affine, racines arquées, 5 à 8 grandes branches portant chacune un nuage de feuilles, une couronne, des rideaux de feuilles qui pendent et des **fleurs de jade qui luisent la nuit**.
+- **Plus de fleurs dans le Val** : lys lunaire, clochette de jade, dentelle-étoile, tulipe d'aube, rose de sélénite (luit), orchidée de nuit, plus des **hautes herbes séléniennes** et la **lanterne-de-lune** (haute fleur lumineuse).
+- Chroniques : les pages du ciel et des terres sont mises à jour.
 
 ### v2.9.1 — L'autel à toute heure
 - L'autel sélénien s'éveille **de jour comme de nuit, quelle que soit la lune** (toujours à ciel ouvert). Config `[emissary] altar_any_time` (`false` = la nuit seulement, comme avant).

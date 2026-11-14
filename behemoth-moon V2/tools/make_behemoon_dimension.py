@@ -385,10 +385,8 @@ def configured():
             "wide_bottom_layer_hole_chance": 0.25, "corner_hole_chance": 0.25,
             "hanging_leaves_chance": 0.16666667, "hanging_leaves_extension_chance": 0.33333334},
         "selenian_soil", two_layers(1, 0, 2))
-    jade_giant = tree("jade_log", {"type": "minecraft:mega_jungle_trunk_placer", "base_height": 26, "height_rand_a": 8, "height_rand_b": 10},
-                      leaves_state("jade_leaves"),
-                      {"type": "minecraft:jungle_foliage_placer", "radius": 4, "offset": 0, "height": 3},
-                      "selenian_soil", two_layers(1, 1, 2))
+    # v2.10.0: the great jade trees are drawn by the mod (worldgen/GiantJadeTreeFeature.java)
+    jade_giant = {"type": f"{MOD}:giant_jade_tree", "config": {}}
     crescent_tree = tree("crescent_log", {
         "type": "minecraft:bending_trunk_placer", "base_height": 5, "height_rand_a": 3, "height_rand_b": 0,
         "bend_length": uniform(1, 2), "min_height_for_leaves": 3},
@@ -406,7 +404,11 @@ def configured():
         "charred_tree": charred_tree,
         "vale_grass": patch(32, 7, 3, simple("selenian_grass")),
         "vale_flowers": patch(64, 7, 3, {"type": "minecraft:weighted_state_provider", "entries": [
-            {"weight": 3, "data": state("jade_fern")}, {"weight": 2, "data": state("moonbloom")}, {"weight": 2, "data": state("starpetal")}]}),
+            {"weight": 4, "data": state("jade_fern")}, {"weight": 2, "data": state("moonbloom")}, {"weight": 2, "data": state("starpetal")},
+            {"weight": 2, "data": state("lunar_lily")}, {"weight": 2, "data": state("jade_bell")}, {"weight": 2, "data": state("starlace")},
+            {"weight": 2, "data": state("dawn_tulip")}, {"weight": 1, "data": state("selenite_rose")}, {"weight": 1, "data": state("night_orchid")}]}),
+        "vale_tall_plants": patch(24, 6, 3, {"type": "minecraft:weighted_state_provider", "entries": [
+            {"weight": 5, "data": state("tall_selenian_grass", half="lower")}, {"weight": 1, "data": state("moon_lantern", half="lower")}]}),
         "violet_tuft": patch(24, 6, 3, simple("violet_tuft")),
         "ember_shrub": patch(12, 6, 3, simple("ember_shrub")),
         "lava_lake": {"type": "minecraft:lake", "config": {"fluid": simple("minecraft:lava", level="0"), "barrier": simple("scorched_rock")}},
@@ -441,10 +443,11 @@ def rarity(chance):
 def placed():
     return {
         # the vale: wide prairies, a few small jade trees, here and there an immense one
-        "jade_giant": ("jade_giant", [rarity(9), SQUARE, DRY, heightmap("OCEAN_FLOOR"), BIOME, SURVIVES_JADE]),
+        "jade_giant": ("jade_giant", [rarity(7), SQUARE, DRY, heightmap("OCEAN_FLOOR"), BIOME, SURVIVES_JADE]),
         "jade_tree": ("jade_tree", [count(10, 4, 1), SQUARE, DRY, heightmap("OCEAN_FLOOR"), BIOME, SURVIVES_JADE]),
         "vale_grass": ("vale_grass", [{"type": "minecraft:count", "count": 7}, SQUARE, heightmap("WORLD_SURFACE_WG"), BIOME]),
-        "vale_flowers": ("vale_flowers", [{"type": "minecraft:count", "count": 2}, SQUARE, heightmap("MOTION_BLOCKING"), BIOME]),
+        "vale_flowers": ("vale_flowers", [{"type": "minecraft:count", "count": 3}, SQUARE, heightmap("MOTION_BLOCKING"), BIOME]),
+        "vale_tall_plants": ("vale_tall_plants", [{"type": "minecraft:count", "count": 2}, SQUARE, heightmap("MOTION_BLOCKING"), BIOME]),
         # the Crescent's islands: a few trees and tufts
         "crescent_tree": ("crescent_tree", [rarity(5), SQUARE, DRY, heightmap("OCEAN_FLOOR"), BIOME, on_ground("regolith", "lunar_stone")]),
         "violet_tuft": ("violet_tuft", [{"type": "minecraft:count", "count": 2}, SQUARE, heightmap("WORLD_SURFACE_WG"), BIOME]),
@@ -489,7 +492,7 @@ def biome(name, precipitation, temperature, downfall, sky, fog, water, water_fog
 
 def biomes():
     biome("selenian_vale", True, 0.8, 0.5, 0x8FD8F2, 0xC4F2EC, 0x2FD8C8, 0x0F6E66, 0x5FD39A, 0x3FBF8A,
-          features(s9=["jade_giant", "jade_tree", "vale_grass", "vale_flowers"]))
+          features(s9=["jade_giant", "jade_tree", "vale_grass", "vale_tall_plants", "vale_flowers"]))
     biome("regolith_seas", False, 0.9, 0.0, 0xB39C88, 0xCBA68C, 0x9B6BFF, 0x3A2070, 0x8A78A8, 0x8E5CD6,
           features(s9=["crescent_tree", "violet_tuft"]))
     ash = {"options": {"type": "minecraft:ash"}, "probability": 0.012}

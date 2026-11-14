@@ -73,6 +73,24 @@ public final class BehemoonBlocks {
             () -> new FlowerBlock(() -> MobEffects.NIGHT_VISION, 5, flower(MapColor.COLOR_CYAN, 6)));
     public static final RegistryObject<Block> STARPETAL = block("starpetal",
             () -> new FlowerBlock(() -> MobEffects.REGENERATION, 4, flower(MapColor.SNOW, 3)));
+    public static final RegistryObject<Block> LUNAR_LILY = block("lunar_lily",
+            () -> new FlowerBlock(() -> MobEffects.SLOW_FALLING, 6, flower(MapColor.COLOR_PURPLE, 0)));
+    public static final RegistryObject<Block> JADE_BELL = block("jade_bell",
+            () -> new FlowerBlock(() -> MobEffects.LUCK, 8, flower(MapColor.COLOR_CYAN, 0)));
+    public static final RegistryObject<Block> STARLACE = block("starlace",
+            () -> new FlowerBlock(() -> MobEffects.GLOWING, 6, flower(MapColor.SNOW, 2)));
+    public static final RegistryObject<Block> DAWN_TULIP = block("dawn_tulip",
+            () -> new FlowerBlock(() -> MobEffects.ABSORPTION, 5, flower(MapColor.GOLD, 0)));
+    /** An icy flower of selenite: it glows. */
+    public static final RegistryObject<Block> SELENITE_ROSE = block("selenite_rose",
+            () -> new FlowerBlock(() -> MobEffects.DAMAGE_RESISTANCE, 4, flower(MapColor.ICE, 7)));
+    public static final RegistryObject<Block> NIGHT_ORCHID = block("night_orchid",
+            () -> new FlowerBlock(() -> MobEffects.JUMP, 6, flower(MapColor.COLOR_BLUE, 0)));
+    public static final RegistryObject<Block> TALL_SELENIAN_GRASS = block("tall_selenian_grass",
+            () -> new net.minecraft.world.level.block.DoublePlantBlock(plant(MapColor.COLOR_CYAN, 0)));
+    /** A tall flower with a glowing bulb. */
+    public static final RegistryObject<Block> MOON_LANTERN = block("moon_lantern",
+            () -> new net.minecraft.world.level.block.TallFlowerBlock(flower(MapColor.COLOR_CYAN, 11)));
     public static final RegistryObject<Block> VIOLET_TUFT = block("violet_tuft",
             () -> new MoonPlantBlock(CRESCENT_GROUND, plant(MapColor.COLOR_PURPLE, 0)));
     /** Dead twigs still glowing with embers. */
@@ -83,6 +101,8 @@ public final class BehemoonBlocks {
 
     public static final RegistryObject<Block> JADE_LOG = block("jade_log", () -> log(MapColor.COLOR_CYAN));
     public static final RegistryObject<Block> JADE_LEAVES = block("jade_leaves", () -> leaves(0));
+    /** Jade leaves in bloom: their flowers glow at night (on the great trees). */
+    public static final RegistryObject<Block> JADE_BLOSSOM_LEAVES = block("jade_blossom_leaves", () -> leaves(10));
     public static final RegistryObject<Block> JADE_PLANKS = block("jade_planks", () -> planks(MapColor.COLOR_CYAN));
     public static final RegistryObject<Block> JADE_SAPLING = block("jade_sapling",
             () -> new MoonSaplingBlock(BehemothMoon.id("behemoon/jade_tree"), SELENIAN_GROUND, BlockBehaviour.Properties.copy(Blocks.OAK_SAPLING)));

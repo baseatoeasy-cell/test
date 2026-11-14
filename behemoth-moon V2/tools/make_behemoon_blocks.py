@@ -281,6 +281,165 @@ def sapling(trunk, crown_dark, crown_light, seed):
     return img
 
 
+# ------------------------------------------------------------------ v2.10.0: more flowers, tall plants, blossoms
+
+def stem(img, x, top, colour="2f8a66", leaves=((11, -1), (8, 1))):
+    for y in range(top, 16):
+        put(img, x, y, colour)
+    for y, d in leaves:
+        put(img, x + d, y, colour)
+        put(img, x + 2 * d, y - 1, "4fc48e")
+
+
+def lunar_lily():
+    img = sprite()
+    stem(img, 8, 6)
+    for x, y in ((8, 5), (7, 5), (9, 5), (6, 6), (10, 6), (7, 6), (9, 6), (8, 6)):
+        put(img, x, y, "b8a0f0")
+    for x, y in ((6, 7), (10, 7), (5, 8), (11, 8)):
+        put(img, x, y, "8e6ad8")
+    for x, y in ((7, 4), (9, 4), (8, 3)):
+        put(img, x, y, "e4d8ff")
+    put(img, 8, 7, "fff4b0")
+    return img
+
+
+def jade_bell():
+    img = sprite()
+    for x0 in (5, 10):
+        for y in range(5, 16):
+            put(img, x0 + (1 if y < 9 and x0 == 5 else 0), y, "2f8a66")
+    for bx, by in ((4, 5), (7, 3), (10, 4), (12, 7), (6, 9)):
+        for x, y in ((0, 0), (1, 0), (-1, 1), (0, 1), (1, 1), (2, 1), (-1, 2), (2, 2)):
+            put(img, bx + x, by + y, "5fe0c0" if y < 2 else "2fb69a")
+        put(img, bx, by - 1, "2f8a66")
+    return img
+
+
+def starlace():
+    img = sprite()
+    stem(img, 8, 7)
+    for x, y in ((8, 6), (5, 5), (11, 5), (6, 3), (10, 3), (8, 2), (4, 3), (12, 3)):
+        put(img, x, y, "f4f8ff")
+        put(img, x + 1, y, "dfe8ff")
+    for x, y in ((6, 6), (10, 6), (7, 5), (9, 5), (8, 4)):
+        put(img, x, y, "4f9a7a")
+    return img
+
+
+def dawn_tulip():
+    img = sprite()
+    stem(img, 8, 7)
+    for y in range(3, 8):
+        for x in range(6, 11):
+            if not (y == 3 and x in (7, 9)):
+                put(img, x, y, "ffd166" if y < 5 else "ffb347")
+    for x in (6, 8, 10):
+        put(img, x, 2, "ffe9a8")
+    put(img, 8, 6, "4fe0c0")
+    put(img, 8, 5, "4fe0c0")
+    return img
+
+
+def selenite_rose():
+    img = sprite()
+    stem(img, 8, 7, "3a8a8a")
+    for x, y, c in ((7, 3, "e8fbff"), (8, 3, "bff2ff"), (9, 3, "e8fbff"), (6, 4, "9fe4f4"), (7, 4, "dffaff"), (8, 4, "ffffff"),
+                    (9, 4, "dffaff"), (10, 4, "9fe4f4"), (6, 5, "7fd0e8"), (7, 5, "bff2ff"), (8, 5, "dffaff"), (9, 5, "bff2ff"),
+                    (10, 5, "7fd0e8"), (7, 6, "7fd0e8"), (8, 6, "9fe4f4"), (9, 6, "7fd0e8"), (8, 2, "ffffff")):
+        put(img, x, y, c)
+    return img
+
+
+def night_orchid():
+    img = sprite()
+    stem(img, 8, 8, "2a6a5a")
+    for x, y in ((6, 4), (7, 4), (9, 4), (10, 4), (5, 5), (6, 5), (10, 5), (11, 5), (7, 6), (9, 6), (6, 7), (10, 7)):
+        put(img, x, y, "3a2a9a")
+    for x, y in ((7, 5), (9, 5), (8, 4), (8, 7)):
+        put(img, x, y, "6a4ad8")
+    put(img, 8, 5, "5ff0d8")
+    put(img, 8, 6, "5ff0d8")
+    return img
+
+
+def tall_grass_half(top):
+    img = sprite()
+    blades(img, ["1f7a62", "2fae86"] if not top else ["2fae86", "5fd8a8", "a8f5dc"], 155 + top, count=8, tall=(10, 16) if not top else (4, 13))
+    return img
+
+
+def moon_lantern_half(top):
+    img = sprite()
+    if not top:
+        for y in range(0, 16):
+            put(img, 8, y, "2f8a66")
+        for y, d in ((12, -1), (9, 1), (6, -1), (3, 1)):
+            put(img, 8 + d, y, "3fae7e")
+            put(img, 8 + 2 * d, y - 1, "5fd09a")
+        return img
+    for y in range(9, 16):
+        put(img, 8, y, "2f8a66")
+    put(img, 7, 9, "2f8a66")
+    put(img, 9, 9, "2f8a66")
+    for dy in range(-3, 4):
+        for dx in range(-3, 4):
+            if dx * dx + dy * dy * 1.3 <= 9:
+                put(img, 8 + dx, 6 + dy, "bffef0" if dx * dx + dy * dy <= 2 else "5fe8d0")
+    for x, y in ((5, 3), (11, 3), (8, 2)):
+        put(img, x, y, "2f8a66")
+    return img
+
+
+def blossom_leaves():
+    img = leaves("1f8a68", "4fd49c", "b8ffe8", 173)
+    rng = np.random.default_rng(211)
+    for _ in range(7):
+        x, y = rng.integers(1, 15, 2)
+        for dx, dy, c in ((0, 0, "ffffff"), (1, 0, "c8fff0"), (-1, 0, "c8fff0"), (0, 1, "c8fff0"), (0, -1, "c8fff0")):
+            xx, yy = x + dx, y + dy
+            if 0 <= xx < 16 and 0 <= yy < 16:
+                img[yy, xx, :3] = hexa(c)
+                img[yy, xx, 3] = 255
+    return img
+
+
+def double_plant(name):
+    write(os.path.join(ASSETS, "blockstates", name + ".json"), {"variants": {
+        "half=lower": {"model": f"{MOD}:block/{name}_bottom"}, "half=upper": {"model": f"{MOD}:block/{name}_top"}}})
+    for half in ("bottom", "top"):
+        model(f"{name}_{half}", "minecraft:block/cross", {"cross": f"{MOD}:block/{name}_{half}"}, "minecraft:cutout")
+    write(os.path.join(ASSETS, "models", "item", name + ".json"),
+          {"parent": "minecraft:item/generated", "textures": {"layer0": f"{MOD}:block/{name}_top"}})
+
+
+def lower_half_pool(name, conditions=()):
+    return {"rolls": 1, "bonus_rolls": 0, "entries": [{"type": "minecraft:item", "name": f"{MOD}:{name}"}],
+            "conditions": [{"condition": "minecraft:block_state_property", "block": f"{MOD}:{name}",
+                            "properties": {"half": "lower"}}, *conditions]}
+
+
+NEW_FLOWERS = {"lunar_lily": lunar_lily, "jade_bell": jade_bell, "starlace": starlace, "dawn_tulip": dawn_tulip,
+               "selenite_rose": selenite_rose, "night_orchid": night_orchid}
+
+
+def v210():
+    for name, draw in NEW_FLOWERS.items():
+        save(draw(), name)
+        plant(name)
+        loot(name, [self_pool(name)])
+    for half, top in (("bottom", False), ("top", True)):
+        save(tall_grass_half(top), f"tall_selenian_grass_{half}")
+        save(moon_lantern_half(top), f"moon_lantern_{half}")
+    double_plant("tall_selenian_grass")
+    loot("tall_selenian_grass", [lower_half_pool("tall_selenian_grass", (SHEARS,))])
+    double_plant("moon_lantern")
+    loot("moon_lantern", [lower_half_pool("moon_lantern", ({"condition": "minecraft:survives_explosion"},))])
+    save(blossom_leaves(), "jade_blossom_leaves")
+    cube("jade_blossom_leaves", "minecraft:cutout_mipped")
+    leaves_loot("jade_blossom_leaves", "jade_sapling")
+
+
 # ------------------------------------------------------------------ data
 
 def blockstate(name, model=None):
@@ -381,7 +540,11 @@ def tags():
     leaves_ = ["jade_leaves", "crescent_leaves"]
     saplings = ["jade_sapling", "crescent_sapling"]
     plants_ = ["selenian_grass", "jade_fern", "violet_tuft", "ember_shrub"]
-    flowers = ["moonbloom", "starpetal"]
+    flowers = ["moonbloom", "starpetal"] + list(NEW_FLOWERS)
+    leaves_ += ["jade_blossom_leaves"]
+    add(root, "tall_flowers", ["moon_lantern"])
+    add(items, "tall_flowers", ["moon_lantern"])
+    add(root, "replaceable_by_trees", ["tall_selenian_grass", "moon_lantern"])
     add(root, "dirt", ["selenian_grass_block", "selenian_soil"])
     add(root, "sand", ["pale_sand"])
     add(root, "logs", logs)
@@ -473,6 +636,7 @@ def main():
         plant(name)
         loot(name, [self_pool(name)])
 
+    v210()
     recipes()
     tags()
     print("Behemoon blocks written")

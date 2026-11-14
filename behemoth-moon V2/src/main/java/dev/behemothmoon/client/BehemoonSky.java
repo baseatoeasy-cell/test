@@ -69,7 +69,7 @@ public final class BehemoonSky {
     private static final ResourceLocation NEBULA = BehemothMoon.id(DIR + "nebula.png");
     private static final ResourceLocation GALAXY = BehemothMoon.id(DIR + "galaxy.png");
     private static final ResourceLocation WORLD = BehemothMoon.id(DIR + "world.png");
-    private static final ResourceLocation DISC = BehemothMoon.id(DIR + "disc.png");
+    private static final ResourceLocation AIRGLOW = BehemothMoon.id(DIR + "airglow.png");
 
     /** The three moons: texture, size, path tilt, drift (degrees per day, against the sun), start, phase offset. */
     private record Moon(ResourceLocation texture, float size, float tilt, float drift, float start) {
@@ -87,6 +87,8 @@ public final class BehemoonSky {
     private static final float[][] SECOND_SUN = {{0.66F, 1.0F, 0.92F}, {0.80F, 0.58F, 1.0F}, {1.0F, 0.30F, 0.14F}};
     private static final float[] SECOND_SIZE = {1.0F, 0.9F, 0.75F};
     private static final float[][] NIGHT_TINT = {{0.10F, 0.62F, 0.58F}, {0.46F, 0.20F, 0.78F}, {0.78F, 0.10F, 0.07F}};
+    /** The air's colour by day near the horizon. */
+    private static final float[][] DAY_GLOW = {{0.35F, 1.0F, 0.88F}, {0.72F, 0.48F, 1.0F}, {1.0F, 0.30F, 0.16F}};
 
     /** How much of each land is around (fades from one to the next). */
     private static final float[] LAND = {1.0F, 0.0F, 0.0F};
@@ -355,6 +357,12 @@ public final class BehemoonSky {
         RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
         additive();
 
+        boolean shaders = shaders();
+        float[] land = blend(DAY_GLOW);
+
+        // the air above the horizon glows with the colour of the land (also under shaders, which draw their own sky)
+        airglow(buffer, pose.last().pose(), night, clear, tint, land, shaders);
+
         // the night: the galaxy, the stars, the constellations (they turn with the sky)
         float dark = night * clear;
         pose.pushPose();
@@ -363,23 +371,27 @@ public final class BehemoonSky {
         Matrix4f turning = pose.last().pose();
         if (dark > 0.01F) {
             nebula(buffer, turning, dark, tint);
-            stars(buffer, turning, dark, time);
+            if (!shaders) {
+                stars(buffer, turning, dark, time); // shaders draw their own field of stars
+            }
             galaxies(buffer, turning, dark);
             constellations(buffer, turning, dark, time);
         }
         pose.popPose();
 
-        // the world you came from, always at the same place
-        world(buffer, pose, night, clear);
-
-        // the three moons
-        for (Moon moon : MOONS) {
-            moon(buffer, pose, level, partial, days, moon, night, clear);
+        // at night only: the world you came from, always at the same place, and the three moons
+        float shown = smooth(Mth.clamp((night - 0.12F) / 0.55F, 0.0F, 1.0F)) * clear;
+        if (shown > 0.005F) {
+            normal();
+            world(pose, shown);
+            for (Moon moon : MOONS) {
+                moon(pose, level, partial, days, moon, shown);
+            }
         }
 
         // the two suns
         additive();
-        suns(buffer, pose, level, partial, clear);
+        suns(pose, level, partial, clear, shaders);
 
         // shooting stars (in the camera's sky, not the turning one)
         if (dark > 0.01F) {
@@ -641,19 +653,41 @@ public final class BehemoonSky {
         BufferUploader.drawWithShader(b.end());
     }
 
-    private static void world(BufferBuilder b, PoseStack pose, float night, float clear) {
+    private static float smooth(float t) {
+        return t * t * (3.0F - 2.0F * t);
+    }
+
+    /** The glow of the air: a ring above the horizon, coloured by the land; stronger at night. */
+    private static void airglow(BufferBuilder b, Matrix4f m, float night, float clear, float[] tint, float[] day, boolean shaders) {
+        texture(AIRGLOW);
+        b.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
+        float low = -8.0F * Mth.DEG_TO_RAD, high = 58.0F * Mth.DEG_TO_RAD;
+        float yl = Mth.sin(low) * 100.0F, rl = Mth.cos(low) * 100.0F;
+        float yh = Mth.sin(high) * 100.0F, rh = Mth.cos(high) * 100.0F;
+        float a = (night * (shaders ? 0.42F : 0.55F) + (1.0F - night) * 0.16F) * (0.4F + 0.6F * clear);
+        float r = Mth.lerp(night, day[0], tint[0]), g = Mth.lerp(night, day[1], tint[1]), bl = Mth.lerp(night, day[2], tint[2]);
+        int segments = 32;
+        for (int i = 0; i < segments; i++) {
+            float a0 = i * Mth.TWO_PI / segments, a1 = (i + 1) * Mth.TWO_PI / segments;
+            float c0 = Mth.cos(a0), s0 = Mth.sin(a0), c1 = Mth.cos(a1), s1 = Mth.sin(a1);
+            vertex(b, m, c0 * rl, yl, s0 * rl, 0.0F, 1.0F, r, g, bl, a);
+            vertex(b, m, c1 * rl, yl, s1 * rl, 1.0F, 1.0F, r, g, bl, a);
+            vertex(b, m, c1 * rh, yh, s1 * rh, 1.0F, 0.0F, r, g, bl, a);
+            vertex(b, m, c0 * rh, yh, s0 * rh, 0.0F, 0.0F, r, g, bl, a);
+        }
+        BufferUploader.drawWithShader(b.end());
+    }
+
+    private static void world(PoseStack pose, float shown) {
         pose.pushPose();
         pose.mulPose(Axis.YP.rotationDegrees(145.0F));
         pose.mulPose(Axis.XP.rotationDegrees(90.0F - 31.0F));
         pose.mulPose(Axis.YP.rotationDegrees(-20.0F));
-        Matrix4f m = pose.last().pose();
-        normal();
-        draw(DISC, m, 15.0F * 0.985F, 0.0F, 0.0F, 1.0F, 1.0F, 0.0F, 0.0F, 0.0F, night * clear * 0.92F); // hides the stars behind it
-        draw(WORLD, m, 15.0F, 0.0F, 0.0F, 1.0F, 1.0F, 1.0F, 1.0F, 1.0F, (0.3F + 0.7F * night) * clear);
+        draw(WORLD, pose.last().pose(), 15.0F, 0.0F, 0.0F, 1.0F, 1.0F, 1.0F, 1.0F, 1.0F, shown);
         pose.popPose();
     }
 
-    private static void moon(BufferBuilder b, PoseStack pose, ClientLevel level, float partial, double days, Moon moon, float night, float clear) {
+    private static void moon(PoseStack pose, ClientLevel level, float partial, double days, Moon moon, float shown) {
         // its angle from the sun: 0 = opposite (full), 180 = with the sun (new)
         float elongation = (float) Mth.positiveModulo(moon.start() + days * moon.drift(), 360.0);
         int phase = Mth.floor((elongation + 22.5F) / 45.0F) & 7;
@@ -663,14 +697,12 @@ public final class BehemoonSky {
         pose.mulPose(Axis.YP.rotationDegrees(-90.0F));
         pose.mulPose(Axis.ZP.rotationDegrees(moon.tilt()));
         pose.mulPose(Axis.XP.rotationDegrees(level.getTimeOfDay(partial) * 360.0F + 180.0F + elongation));
-        Matrix4f m = pose.last().pose();
-        normal();
-        draw(DISC, m, moon.size() * 0.97F, 0.0F, 0.0F, 1.0F, 1.0F, 0.0F, 0.0F, 0.0F, night * clear * 0.9F);
-        draw(moon.texture(), m, moon.size(), u0, v0, u0 + 0.25F, v0 + 0.5F, 1.0F, 1.0F, 1.0F, (0.35F + 0.65F * night) * clear);
+        // its dark side is painted in the texture: it hides the stars behind it
+        draw(moon.texture(), pose.last().pose(), moon.size(), u0, v0, u0 + 0.25F, v0 + 0.5F, 1.0F, 1.0F, 1.0F, shown);
         pose.popPose();
     }
 
-    private static void suns(BufferBuilder b, PoseStack pose, ClientLevel level, float partial, float clear) {
+    private static void suns(PoseStack pose, ClientLevel level, float partial, float clear, boolean shaders) {
         float[] colour = blend(SUN_COLOUR);
         float[] second = blend(SECOND_SUN);
         float size = 0.0F, secondSize = 0.0F;
@@ -678,15 +710,18 @@ public final class BehemoonSky {
             size += SUN_SIZE[l] * LAND[l];
             secondSize += SECOND_SIZE[l] * LAND[l];
         }
+        // shaders make bright things glow by themselves: softer suns, no halo
+        float bright = shaders ? 0.55F : 1.0F;
         float angle = level.getTimeOfDay(partial) * 360.0F;
         // the first sun, where the game's sun is (the light and the shadows follow it)
         pose.pushPose();
         pose.mulPose(Axis.YP.rotationDegrees(-90.0F));
         pose.mulPose(Axis.XP.rotationDegrees(angle));
         Matrix4f m = pose.last().pose();
-        draw(HALO, m, 70.0F * size, 0.0F, 0.0F, 1.0F, 1.0F, colour[0], colour[1], colour[2], 0.32F * clear);
-        draw(SUN, m, 30.0F * size, 0.0F, 0.0F, 1.0F, 1.0F, colour[0], colour[1], colour[2], clear);
-        draw(SUN, m, 13.0F * size, 0.0F, 0.0F, 1.0F, 1.0F, 1.0F, 1.0F, 1.0F, 0.6F * clear);
+        if (!shaders) {
+            draw(HALO, m, 34.0F * size, 0.0F, 0.0F, 1.0F, 1.0F, colour[0], colour[1], colour[2], 0.14F * clear);
+        }
+        draw(SUN, m, 17.0F * size, 0.0F, 0.0F, 1.0F, 1.0F, colour[0], colour[1], colour[2], bright * clear);
         pose.popPose();
         // the second sun, on its own path, trailing the first
         pose.pushPose();
@@ -694,8 +729,40 @@ public final class BehemoonSky {
         pose.mulPose(Axis.ZP.rotationDegrees(22.0F));
         pose.mulPose(Axis.XP.rotationDegrees(angle + 34.0F));
         m = pose.last().pose();
-        draw(HALO, m, 40.0F * secondSize, 0.0F, 0.0F, 1.0F, 1.0F, second[0], second[1], second[2], 0.25F * clear);
-        draw(SUN, m, 21.0F * secondSize, 0.0F, 0.0F, 1.0F, 1.0F, second[0], second[1], second[2], 0.95F * clear);
+        if (!shaders) {
+            draw(HALO, m, 20.0F * secondSize, 0.0F, 0.0F, 1.0F, 1.0F, second[0], second[1], second[2], 0.12F * clear);
+        }
+        draw(SUN, m, 10.0F * secondSize, 0.0F, 0.0F, 1.0F, 1.0F, second[0], second[1], second[2], 0.9F * bright * clear);
         pose.popPose();
+    }
+
+    // ------------------------------------------------------------------ shaders
+
+    @Nullable
+    private static Object irisApi;
+    @Nullable
+    private static java.lang.reflect.Method irisInUse;
+    private static boolean irisLooked;
+
+    /** Whether a shader pack is in use (Oculus / Iris), asked without depending on them. */
+    private static boolean shaders() {
+        if (!irisLooked) {
+            irisLooked = true;
+            try {
+                Class<?> api = Class.forName("net.irisshaders.iris.api.v0.IrisApi");
+                irisApi = api.getMethod("getInstance").invoke(null);
+                irisInUse = api.getMethod("isShaderPackInUse");
+            } catch (Throwable ignored) {
+                irisInUse = null;
+            }
+        }
+        if (irisInUse == null) {
+            return false;
+        }
+        try {
+            return Boolean.TRUE.equals(irisInUse.invoke(irisApi));
+        } catch (Throwable ignored) {
+            return false;
+        }
     }
 }

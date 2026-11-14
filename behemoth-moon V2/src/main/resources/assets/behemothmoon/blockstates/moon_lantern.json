@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "behemothmoon:block/moon_lantern_bottom"
+    },
+    "half=upper": {
+      "model": "behemothmoon:block/moon_lantern_top"
+    }
+  }
+}

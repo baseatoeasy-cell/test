@@ -323,10 +323,7 @@ public final class BifrostTravel {
         level.sendParticles(TURQUOISE, player.getX(), player.getY() + 0.1, player.getZ(), 40, 1.2, 0.1, 1.2, 0.0);
         level.sendParticles(ParticleTypes.END_ROD, player.getX(), player.getY() + 0.2, player.getZ(), 16, 0.8, 0.2, 0.8, 0.06);
         if (descent.toMoon) {
-            player.connection.send(new ClientboundSetTitlesAnimationPacket(20, 80, 30));
-            player.connection.send(new ClientboundSetTitleTextPacket(Component.literal("☾ Behemoon ☾").withStyle(s -> s.withColor(0x5FE8D6))));
-            player.connection.send(new ClientboundSetSubtitleTextPacket(Component.translatable("behemothmoon.bifrost.arrived_subtitle")
-                    .withStyle(s -> s.withColor(0xC9F7EF).withItalic(true))));
+            BMNetwork.bifrost(player, 2); // the title of Behemoon, in the mod's lettering
             dev.behemothmoon.advancement.ModTriggers.award(player, "behemoon");
         }
     }
@@ -481,10 +478,7 @@ public final class BifrostTravel {
     public static void onTravel(EntityTravelToDimensionEvent event) {
         Entity entity = event.getEntity();
         boolean moon = event.getDimension().equals(Behemoon.LEVEL) || entity.level().dimension().equals(Behemoon.LEVEL);
-        Long until = ALLOWED_UNTIL.get(entity.getUUID());
-        boolean allowed = ALLOWED.contains(entity.getUUID())
-                || until != null && entity.getServer() != null && entity.getServer().overworld().getGameTime() <= until;
-        if (!moon || allowed) {
+        if (!moon || allowed(entity)) {
             return;
         }
         event.setCanceled(true);
@@ -492,6 +486,23 @@ public final class BifrostTravel {
             BehemothMoon.LOGGER.info("[Behemoon] {} tried to change dimension ({} -> {}) another way than the altar's light: refused",
                     player.getGameProfile().getName(), entity.level().dimension().location(), event.getDimension().location());
             player.displayClientMessage(Component.translatable("behemothmoon.bifrost.blocked").withStyle(s -> s.withColor(0xFF8A6A).withItalic(true)), true);
+        }
+    }
+
+    /** Whether this entity is being carried by the light right now (or was a moment ago). */
+    public static boolean allowed(Entity entity) {
+        Long until = ALLOWED_UNTIL.get(entity.getUUID());
+        return ALLOWED.contains(entity.getUUID())
+                || until != null && entity.getServer() != null && entity.getServer().overworld().getGameTime() <= until;
+    }
+
+    /** Moves a player to another dimension past the guard (used to send back those who came another way). */
+    public static void carry(ServerPlayer player, ServerLevel level, Vec3 pos, float yRot, float xRot) {
+        ALLOWED.add(player.getUUID());
+        try {
+            player.teleportTo(level, pos.x, pos.y, pos.z, yRot, xRot);
+        } finally {
+            ALLOWED.remove(player.getUUID());
         }
     }
 

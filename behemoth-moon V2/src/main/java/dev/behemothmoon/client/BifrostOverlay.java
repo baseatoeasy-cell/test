@@ -33,6 +33,10 @@ public final class BifrostOverlay {
         if (mc.player == null) {
             return;
         }
+        if (newMode == 2) {
+            BehemoonTitle.show(); // landed on Behemoon (v2.10.0)
+            return;
+        }
         mode = newMode;
         startMillis = System.currentTimeMillis();
     }

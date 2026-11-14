@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "behemothmoon:block/tall_selenian_grass_bottom"
+    },
+    "half=upper": {
+      "model": "behemothmoon:block/tall_selenian_grass_top"
+    }
+  }
+}

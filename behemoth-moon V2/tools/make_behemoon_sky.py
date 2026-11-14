@@ -9,7 +9,8 @@ by the mod for each land; everything glows (additive), so shaders bloom it.
   streak.png         a shooting star's trail
   nebula.png         the band of the galaxy: clouds of turquoise, violet and red, dark dust lanes, clusters of stars
   galaxy.png         a far spiral galaxy
-  world.png / disc.png   the world you came from, hanging in the sky (lit part; and the disc that hides the stars)
+  world.png          the world you came from, hanging in the sky (its night side hides the stars)
+  airglow.png        the glow of the air above the horizon, tinted by each land
   moon_kaelun.png    the three moons, 8 phases each (4 x 2): Kaelun the grey-violet, Ilun the turquoise, Vesh the red
   moon_ilun.png
   moon_vesh.png
@@ -19,7 +20,7 @@ by the mod for each land; everything glows (additive), so shaders bloom it.
 import os
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "src", "main", "resources", "assets", "behemothmoon", "textures",
                    "environment", "behemoon")
@@ -69,22 +70,31 @@ def white(alpha):
 # ------------------------------------------------------------------ light
 
 def sun():
+    """A clean disc, hot white in the middle, with a soft corona that fades to nothing (no spikes: the game and the
+    shaders add their own glare)."""
     x, y = grid(128)
     r = np.sqrt(x * x + y * y)
-    core = np.clip((0.2 - r) / 0.02, 0, 1)
-    corona = np.exp(-np.maximum(r - 0.18, 0) * 9.0) * 0.75
-    angle = np.arctan2(y, x)
-    rays = (np.cos(angle * 6) * 0.5 + 0.5) ** 6 * np.exp(-r * 3.2) * 0.35 + (np.cos(angle * 11 + 1) * 0.5 + 0.5) ** 10 * np.exp(-r * 4) * 0.2
-    alpha = np.maximum(core, corona + rays) * np.clip((1 - r) / 0.12, 0, 1)
+    disc = np.clip((0.22 - r) / 0.025, 0, 1)
+    corona = np.exp(-np.maximum(r - 0.2, 0) * 11.0) * 0.55 * np.clip((1 - r) / 0.25, 0, 1) ** 2
+    alpha = np.maximum(disc, corona)
     img = white(alpha)
-    img[..., 2] = np.clip(0.9 + core * 0.1, 0, 1)
+    limb = np.clip(1 - (r / 0.22) ** 2, 0, 1)
+    img[..., 2] = np.clip(0.85 + 0.15 * limb + (1 - disc) * 0.15, 0, 1)
     return img
 
 
 def halo():
     x, y = grid(64)
     r = np.sqrt(x * x + y * y)
-    return white(np.exp(-r * r * 4.5) * np.clip((1 - r) / 0.2, 0, 1))
+    return white(np.exp(-r * r * 6.0) * np.clip((1 - r) / 0.35, 0, 1) ** 2)
+
+
+def airglow():
+    """The glow of the air above the horizon (tinted by the land): strong low, fading up."""
+    _, y = grid(128, 8)
+    t = (1 - y) / 2  # 0 at the bottom, 1 at the top
+    alpha = np.exp(-t * 3.4) * np.clip(t / 0.08, 0, 1)
+    return white(alpha)
 
 
 def star():
@@ -129,7 +139,8 @@ def nebula():
     for _ in range(9000):
         x, y = rng.integers(0, w), int(np.clip(rng.normal(h / 2, h / 6), 0, h - 1))
         stars[y, x] = max(stars[y, x], rng.random() ** 3)
-    img = np.concatenate([np.clip(colour + stars[..., None], 0, 1), np.clip(alpha + stars * profile, 0, 1)[..., None]], axis=2)
+    window = np.sin(np.clip((v + 1) / 2, 0, 1) * np.pi) ** 2  # nothing at the edges of the band
+    img = np.concatenate([np.clip(colour + stars[..., None], 0, 1), (np.clip(alpha + stars * profile, 0, 1) * window)[..., None]], axis=2)
     return img
 
 
@@ -157,74 +168,106 @@ def sphere(n):
     return x, y, z, inside, np.sqrt(r2)
 
 
-def world():
-    n = 256
+def blur(a, radius):
+    img = Image.fromarray(np.clip(a * 255, 0, 255).astype(np.uint8), "L").filter(ImageFilter.GaussianBlur(radius))
+    return np.asarray(img, dtype=np.float64) / 255.0
+
+
+def globe(n, seed):
+    """Longitude and latitude of each pixel of a sphere seen from the front, and noise read on it."""
     x, y, z, inside, r = sphere(n)
-    # rotate the globe a little and read the noise on it
     lon = np.arctan2(x, z)
     lat = np.arcsin(np.clip(-y, -1, 1))
-    u = ((lon / np.pi + 1) / 2 * 512).astype(int) % 512
-    vv = ((lat / np.pi + 0.5) * 255).astype(int).clip(0, 255)
-    land = fbm(256, 512, 4, 401)[vv, u]
-    clouds = fbm(256, 512, 8, 411)[vv, u]
-    ocean = np.array([0.10, 0.28, 0.62])
-    shallow = np.array([0.18, 0.50, 0.75])
-    green = np.array([0.24, 0.52, 0.22])
-    brown = np.array([0.46, 0.44, 0.30])
-    snow = np.array([0.95, 0.97, 1.0])
-    colour = np.where((land > 0.6)[..., None], np.where((land > 0.72)[..., None], brown, green), np.where((land > 0.55)[..., None], shallow, ocean))
-    colour = np.where((np.abs(lat) > 1.2)[..., None], snow, colour)
-    cl = np.clip((clouds - 0.55) * 3.5, 0, 0.85)[..., None]
-    colour = colour * (1 - cl) + cl
-    light = np.array([-0.62, -0.28, 0.73])
+    return x, y, z, inside, r, lon, lat
+
+
+def sample(field, lon, lat):
+    h, w = field.shape
+    u = ((lon / np.pi + 1) / 2 * w).astype(int) % w
+    v = ((lat / np.pi + 0.5) * (h - 1)).astype(int).clip(0, h - 1)
+    return field[v, u]
+
+
+def world():
+    """The world you came from: oceans, green and dry lands, ice at the poles, swirling clouds, the blue of its air on
+    the lit edge; the night side is dark (it hides the stars)."""
+    n = 512
+    x, y, z, inside, r, lon, lat = globe(n, 401)
+    land = sample(fbm(256, 512, 3, 401, 6), lon, lat)
+    dry = sample(fbm(256, 512, 2, 402, 4), lon, lat)
+    clouds = sample(fbm(256, 512, 6, 411, 6), lon, lat)
+    swirl = sample(fbm(256, 512, 14, 412, 3), lon, lat)
+    sea_deep, sea_shallow = np.array([0.04, 0.16, 0.42]), np.array([0.10, 0.40, 0.66])
+    green, forest = np.array([0.22, 0.48, 0.20]), np.array([0.10, 0.32, 0.14])
+    desert, ice = np.array([0.72, 0.62, 0.40]), np.array([0.93, 0.96, 1.0])
+    coast = 0.63
+    sea_t = np.clip((land - 0.35) / (coast - 0.35), 0, 1)[..., None]
+    sea = sea_deep * (1 - sea_t) + sea_shallow * sea_t
+    land_t = np.clip((land - coast) / 0.25, 0, 1)[..., None]
+    ground = green * (1 - land_t) + forest * land_t
+    dryness = np.clip((dry - 0.5) * 3 + (1 - np.abs(lat) / 0.6) * 0.3 - 0.3, 0, 1)[..., None]
+    ground = ground * (1 - dryness) + desert * dryness
+    is_land = np.clip((land - coast) / 0.01, 0, 1)[..., None]
+    colour = sea * (1 - is_land) + ground * is_land
+    polar = np.clip((np.abs(lat) - 1.12) / 0.12, 0, 1)[..., None]
+    colour = colour * (1 - polar) + ice * polar
+    cl = np.clip((clouds + (swirl - 0.5) * 0.3 - 0.52) * 3.0, 0, 0.9)[..., None]
+    colour = colour * (1 - cl) + np.array([0.97, 0.98, 1.0]) * cl
+    light = np.array([-0.70, -0.30, 0.65])
     light /= np.linalg.norm(light)
-    lit = np.clip((x * light[0] + y * light[1] + z * light[2]) * 3.0 + 0.15, 0, 1)
-    rim = np.clip((r - 0.86) / 0.14, 0, 1) ** 2 * inside
-    colour = colour * lit[..., None] + np.array([0.45, 0.7, 1.0]) * (rim * (0.4 + lit * 0.6))[..., None]
-    alpha = inside * np.clip(lit + rim * 0.7, 0, 1)
-    # the thin air around it
-    glow = np.clip(1 - (r - 1.0) / 0.03, 0, 1) * (r > 1.0) * 0.5
-    alpha = np.maximum(alpha, glow * np.clip((x * light[0] + y * light[1]) * 2 + 0.6, 0, 1))
-    colour = np.where((r > 1.0)[..., None], np.array([0.5, 0.75, 1.0]), colour)
-    # leave a margin so the air is not cut
+    cos = x * light[0] + y * light[1] + z * light[2]
+    lit = np.clip(cos * 2.6 + 0.12, 0, 1)
+    # sun glint on the sea
+    half = light + np.array([0, 0, 1.0])
+    half /= np.linalg.norm(half)
+    spec = np.clip(x * half[0] + y * half[1] + z * half[2], 0, 1) ** 60 * (1 - is_land[..., 0]) * (1 - cl[..., 0]) * 0.6
+    air = np.clip((r - 0.80) / 0.20, 0, 1) ** 2
+    colour = colour * lit[..., None] + spec[..., None] + np.array([0.35, 0.62, 1.0]) * (air * np.clip(cos * 2 + 0.6, 0, 1))[..., None] * 0.7
+    night = np.array([0.012, 0.016, 0.03])
+    colour = np.where((lit < 0.02)[..., None], night + colour * 0.0, colour + night * (1 - lit[..., None]))
+    edge = np.clip((1 - r) / 0.006, 0, 1)
+    alpha = edge * inside
     return np.concatenate([np.clip(colour, 0, 1), alpha[..., None]], axis=2)
 
 
-def disc():
-    x, y = grid(128)
-    r = np.sqrt(x * x + y * y)
-    img = np.zeros((128, 128, 4))
-    img[..., 3] = np.clip((1 - r) / 0.02, 0, 1)
-    return img
-
-
-def moon(seed, dark, light, craters, crack=None, streaks=None):
+def moon(seed, dark, light, craters, crack=None, streaks=None, glow=None):
+    """A moon, 8 phases (4 x 2). The dark side is painted (nearly black) so it hides the stars behind it; glowing
+    cracks stay visible on it."""
     n = 128
     x, y, z, inside, r = sphere(n)
     rng = np.random.default_rng(seed)
-    base = fbm(128, 128, 3, seed, 4)
-    tone = np.clip(base * 1.3 - 0.15, 0, 1)
+    base = fbm(128, 128, 3, seed, 5)
+    maria = blur(np.clip((fbm(128, 128, 2, seed + 3, 3) - 0.55) * 4, 0, 1), 3)
+    tone = np.clip(base * 1.1 - 0.05 - maria * 0.35, 0, 1)
     colour = np.array(dark) * (1 - tone[..., None]) + np.array(light) * tone[..., None]
+    hole = np.zeros((n, n))
+    rim = np.zeros((n, n))
     for _ in range(craters):
-        cx, cy, cr = rng.uniform(-0.8, 0.8), rng.uniform(-0.8, 0.8), rng.uniform(0.04, 0.2)
-        d = np.sqrt((x - cx) ** 2 + (y - cy) ** 2)
-        colour[d < cr] *= 0.9
-        ring = (d >= cr) & (d < cr * 1.2)
-        colour[ring] = colour[ring] * 0.9 + 0.08
+        cx, cy, cr = rng.uniform(-0.85, 0.85), rng.uniform(-0.85, 0.85), rng.uniform(0.03, 0.16) * (1 if rng.random() < 0.8 else 1.6)
+        d = np.sqrt((x - cx) ** 2 + (y - cy) ** 2) / cr
+        hole = np.maximum(hole, np.clip(1 - d, 0, 1) ** 0.6 * 0.5)
+        rim = np.maximum(rim, np.exp(-((d - 1.0) ** 2) * 30) * 0.5 * np.clip(-(x - cx) - (y - cy) + 0.3, 0, 1))
+    hole, rim = blur(hole, 1.2), blur(rim, 0.8)
+    colour = colour * (1 - hole[..., None] * 0.45) + rim[..., None] * 0.18
     if streaks:
-        s = np.clip((fbm(128, 128, 12, seed + 7, 3) - 0.6) * 4, 0, 1)
-        colour = colour * (1 - s[..., None] * 0.5) + np.array(streaks) * s[..., None] * 0.5
+        st = blur(np.clip((fbm(128, 128, 12, seed + 7, 3) - 0.6) * 4, 0, 1), 0.8)
+        colour = colour * (1 - st[..., None] * 0.5) + np.array(streaks) * st[..., None] * 0.5
+    emissive = np.zeros((n, n))
     if crack:
         c = fbm(128, 128, 8, seed + 9, 3)
-        lines = np.clip(1 - np.abs(c - 0.5) / 0.02, 0, 1)
-        colour = colour * (1 - lines[..., None]) + np.array(crack) * lines[..., None]
+        emissive = blur(np.clip(1 - np.abs(c - 0.5) / 0.025, 0, 1), 0.6)
+        colour = colour * (1 - emissive[..., None]) + np.array(crack) * emissive[..., None]
     sheet = np.zeros((256, 512, 4))
+    edge = np.clip((1 - r) / 0.025, 0, 1) * inside
     for phase in range(8):
         theta = phase / 8 * 2 * np.pi
         light_dir = np.array([np.sin(theta), 0.0, np.cos(theta)])
-        lit = np.clip((x * light_dir[0] + y * light_dir[1] + z * light_dir[2]) * 5.0 + 0.1, 0, 1)
-        limb = 0.75 + 0.25 * z
-        frame = np.concatenate([np.clip(colour * (lit * limb)[..., None], 0, 1), (inside * lit * np.clip((1 - r) / 0.02, 0, 1))[..., None]], axis=2)
+        lit = np.clip((x * light_dir[0] + y * light_dir[1] + z * light_dir[2]) * 4.0 + 0.08, 0, 1)
+        limb = 0.7 + 0.3 * z
+        shade = colour * (lit * limb)[..., None] + np.array([0.012, 0.012, 0.02]) * (1 - lit[..., None])
+        if crack:
+            shade = np.maximum(shade, np.array(crack) * (emissive * 0.8)[..., None])
+        frame = np.concatenate([np.clip(shade, 0, 1), edge[..., None]], axis=2)
         col, row = phase % 4, phase // 4
         sheet[row * 128:(row + 1) * 128, col * 128:(col + 1) * 128] = frame
     return sheet
@@ -233,13 +276,13 @@ def moon(seed, dark, light, craters, crack=None, streaks=None):
 def main():
     save(sun(), "sun")
     save(halo(), "halo")
+    save(airglow(), "airglow")
     save(star(), "star")
     save(line(), "line")
     save(streak(), "streak")
     save(nebula(), "nebula")
     save(galaxy(), "galaxy")
     save(world(), "world")
-    save(disc(), "disc")
     save(moon(501, [0.42, 0.40, 0.50], [0.82, 0.80, 0.90], 18), "moon_kaelun")
     save(moon(511, [0.30, 0.62, 0.62], [0.82, 1.0, 0.97], 8, streaks=[0.95, 1.0, 1.0]), "moon_ilun")
     save(moon(521, [0.35, 0.05, 0.05], [0.80, 0.22, 0.16], 12, crack=[1.0, 0.55, 0.2]), "moon_vesh")
