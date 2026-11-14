@@ -1,8 +1,8 @@
-"""The Crescent explorers who come down with the Selenian Emissary (v2.6.5): the very same scouts as the Crescent exiles
+"""The Crescent explorers who come down with the Selenian Emissary (v2.6.5): the very same scouts as the Crescent travellers
 met in the other dimensions - same body, same mantle, the sabre always sleeping in its scabbard (they never fight, the
-Emissary's escort is untouchable). Their skins are the exiles' skins (textures/entity/crescent_exile_<n>.png, see
-make_exile_skins.py): the UV layout is identical since the geometry is the exile's."""
-import crescent_exile as ex
+Emissary's escort is untouchable). Their skins are the travellers' skins (textures/entity/crescent_traveller_<n>.png, see
+make_crescent_skins.py): the UV layout is identical since the geometry is the traveller's."""
+import crescent_traveller as ex
 
 NAME = "crescent_explorer"
 CLASS = "CrescentExplorer"

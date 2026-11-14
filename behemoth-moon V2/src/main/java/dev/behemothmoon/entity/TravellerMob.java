@@ -31,14 +31,14 @@ import java.util.EnumSet;
 import java.util.UUID;
 
 /**
- * The Crescent exiles (v2.6): people of the Crescent who left Behemoon to flee the war, and wander every world with
- * their wheelbarrow - an explorer and a sorcerer. They want no trouble and talk to whoever is kind to them; but they
+ * The Crescent travellers (v2.6): people of the Crescent who left Behemoon to flee the war, and wander every world with
+ * their wheelbarrow - an explorer and a mage. They want no trouble and talk to whoever is kind to them; but they
  * come from the endgame moon, and whoever attacks one of them faces both, and they hit very hard.
  * <p>
  * This base holds what both share: their partner, the visit's end (they leave the world after a while), the dialogue,
  * the alarm when one of them is attacked, and their wandering (they travel in one direction, they do not mill around).
  */
-public abstract class ExileMob extends PathfinderMob {
+public abstract class TravellerMob extends PathfinderMob {
 
     /** Their own kinds of damage: they hurt as much on every difficulty (they come from the endgame moon). */
     public static final net.minecraft.resources.ResourceKey<net.minecraft.world.damagesource.DamageType> BLADE =
@@ -54,7 +54,7 @@ public abstract class ExileMob extends PathfinderMob {
     public final AnimationState greetState = new AnimationState();
     public final AnimationState talkState = new AnimationState();
 
-    /** The other exile of the pair (explorer <-> sorcerer). */
+    /** The other traveller of the pair (explorer <-> mage). */
     @Nullable
     protected UUID partnerId;
     /** Spawned by a visit (not by an egg or a command): they leave the world when it ends. */
@@ -66,14 +66,14 @@ public abstract class ExileMob extends PathfinderMob {
     /** The way they travel (radians), kept for a while so they really go somewhere. */
     private float heading;
 
-    protected ExileMob(EntityType<? extends ExileMob> type, Level level) {
+    protected TravellerMob(EntityType<? extends TravellerMob> type, Level level) {
         super(type, level);
         setPersistenceRequired();
         heading = random.nextFloat() * Mth.TWO_PI;
         xpReward = 60;
     }
 
-    /** 2 for the explorer, 3 for the sorcerer (EmissaryScreen). */
+    /** 2 for the explorer, 3 for the mage (EmissaryScreen). */
     protected abstract int dialogueKind();
 
     public void setPartner(@Nullable UUID partner) {
@@ -86,31 +86,31 @@ public abstract class ExileMob extends PathfinderMob {
     }
 
     @Nullable
-    public ExileMob partner() {
+    public TravellerMob partner() {
         if (partnerId == null || !(level() instanceof ServerLevel server)) {
             return null;
         }
         Entity entity = server.getEntity(partnerId);
-        return entity instanceof ExileMob mob && mob.isAlive() ? mob : null;
+        return entity instanceof TravellerMob mob && mob.isAlive() ? mob : null;
     }
 
     /** Damage of this kind, dealt by them (directly, or through a bolt). */
-    public DamageSource exileDamage(net.minecraft.resources.ResourceKey<net.minecraft.world.damagesource.DamageType> type, @Nullable Entity direct) {
+    public DamageSource travellerDamage(net.minecraft.resources.ResourceKey<net.minecraft.world.damagesource.DamageType> type, @Nullable Entity direct) {
         return new DamageSource(level().registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.DAMAGE_TYPE).getHolderOrThrow(type),
                 direct == null ? this : direct, this);
     }
 
-    /** They kill the monsters that come after them (any monster that hunts players hunts them too, see ExileEvents). */
+    /** They kill the monsters that come after them (any monster that hunts players hunts them too, see TravellerEvents). */
     protected void addDefenceGoals(int priority) {
         targetSelector.addGoal(priority, new net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal<>(this,
                 net.minecraft.world.entity.Mob.class, 5, true, false,
                 e -> e instanceof net.minecraft.world.entity.monster.Enemy && e instanceof net.minecraft.world.entity.Mob m
-                        && m.getTarget() instanceof ExileMob));
+                        && m.getTarget() instanceof TravellerMob));
     }
 
     @Override
     public boolean isAlliedTo(Entity other) {
-        return other instanceof ExileMob || other instanceof ExileCart || super.isAlliedTo(other);
+        return other instanceof TravellerMob || other instanceof CrescentCart || super.isAlliedTo(other);
     }
 
     // ------------------------------------------------------------------ ticking
@@ -131,9 +131,9 @@ public abstract class ExileMob extends PathfinderMob {
         }
         if (tickCount % 10 == 0 && getTarget() == null) {
             // they fight together: whatever one of them fights, the other fights too
-            ExileMob partner = partner();
+            TravellerMob partner = partner();
             LivingEntity enemy = partner != null ? partner.getTarget() : null;
-            if (enemy != null && enemy.isAlive() && !(enemy instanceof ExileMob) && canAttack(enemy)) {
+            if (enemy != null && enemy.isAlive() && !(enemy instanceof TravellerMob) && canAttack(enemy)) {
                 setTarget(enemy);
             }
         }
@@ -148,12 +148,12 @@ public abstract class ExileMob extends PathfinderMob {
         }
     }
 
-    /** The visit is over: the sorcerer opens a way to another world, and they are gone (with their cart). */
+    /** The visit is over: the mage opens a way to another world, and they are gone (with their cart). */
     public void leaveTheWorld() {
         if (!(level() instanceof ServerLevel server)) {
             return;
         }
-        ExileMob partner = partner();
+        TravellerMob partner = partner();
         for (Entity e : new Entity[]{this, partner}) {
             if (e != null) {
                 server.sendParticles(ParticleTypes.PORTAL, e.getX(), e.getY() + 1.0, e.getZ(), 60, 0.4, 0.8, 0.4, 0.3);
@@ -178,10 +178,10 @@ public abstract class ExileMob extends PathfinderMob {
     @Override
     public boolean hurt(DamageSource source, float amount) {
         boolean hurt = super.hurt(source, amount);
-        if (hurt && !level().isClientSide() && source.getEntity() instanceof LivingEntity attacker && !(attacker instanceof ExileMob)
+        if (hurt && !level().isClientSide() && source.getEntity() instanceof LivingEntity attacker && !(attacker instanceof TravellerMob)
                 && attacker.isAlive() && !(attacker instanceof Player player && (player.isCreative() || player.isSpectator()))) {
             // whoever strikes one faces both
-            ExileMob partner = partner();
+            TravellerMob partner = partner();
             if (partner != null && partner.getTarget() == null) {
                 partner.setTarget(attacker);
             }
@@ -200,7 +200,7 @@ public abstract class ExileMob extends PathfinderMob {
             return InteractionResult.sidedSuccess(level().isClientSide());
         }
         if (getTarget() == player || (partner() != null && partner().getTarget() == player)) {
-            player.displayClientMessage(Component.translatable("behemothmoon.exile.busy").withStyle(s -> s.withColor(0xC9A0FF).withItalic(true)), true);
+            player.displayClientMessage(Component.translatable("behemothmoon.traveller.busy").withStyle(s -> s.withColor(0xC9A0FF).withItalic(true)), true);
             return InteractionResult.CONSUME;
         }
         if (getTarget() != null) {
@@ -210,7 +210,7 @@ public abstract class ExileMob extends PathfinderMob {
         getNavigation().stop();
         lookAt(player, 180.0F, 180.0F);
         level().broadcastEntityEvent(this, EVENT_TALK);
-        ExileMob partner = partner();
+        TravellerMob partner = partner();
         if (partner != null && partner.distanceToSqr(this) < 64.0) {
             partner.listening = 200;
             partner.getNavigation().stop();
@@ -259,7 +259,7 @@ public abstract class ExileMob extends PathfinderMob {
                 heading += (random.nextFloat() - 0.5F) * Mth.HALF_PI; // the road bends
             }
             Vec3 ahead = position().add(Mth.cos(heading) * 16.0, 0.0, Mth.sin(heading) * 16.0);
-            goal = DefaultRandomPos.getPosTowards(ExileMob.this, 14, 6, ahead, Math.PI / 3.0);
+            goal = DefaultRandomPos.getPosTowards(TravellerMob.this, 14, 6, ahead, Math.PI / 3.0);
             if (goal == null) {
                 heading += Mth.PI * (0.5F + random.nextFloat()); // blocked: turn away
                 return false;
@@ -302,7 +302,7 @@ public abstract class ExileMob extends PathfinderMob {
         return false;
     }
 
-    /** A safe spot near (x, y, z) - for the sorcerer's blink and for gathering the group. */
+    /** A safe spot near (x, y, z) - for the mage's blink and for gathering the group. */
     protected static boolean standable(Level level, BlockPos pos) {
         return level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), net.minecraft.core.Direction.UP)
                 && level.getBlockState(pos).getCollisionShape(level, pos).isEmpty()

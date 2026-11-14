@@ -26,11 +26,11 @@ import net.minecraft.world.phys.Vec3;
 import java.util.EnumSet;
 
 /**
- * The Crescent exile sorcerer: an old astral mage. He follows the explorer; in a fight he keeps his distance and hurls
+ * The Crescent traveller mage: an old astral mage. He follows the explorer; in a fight he keeps his distance and hurls
  * astral bolts (a volley of three every third cast), blinks away from whoever comes too close, and mends the explorer's
  * wounds. If the explorer falls, he fights on, then vanishes into another world.
  */
-public class CrescentSorcerer extends ExileMob {
+public class CrescentMage extends TravellerMob {
 
     public static final byte EVENT_CAST = 92;
 
@@ -51,7 +51,7 @@ public class CrescentSorcerer extends ExileMob {
     /** The explorer fell: once the fight is over, he leaves this world. */
     private int mourning = -1;
 
-    public CrescentSorcerer(EntityType<? extends CrescentSorcerer> type, Level level) {
+    public CrescentMage(EntityType<? extends CrescentMage> type, Level level) {
         super(type, level);
     }
 
@@ -84,7 +84,7 @@ public class CrescentSorcerer extends ExileMob {
         });
         goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 8.0F));
         goalSelector.addGoal(7, new RandomLookAroundGoal(this));
-        targetSelector.addGoal(1, new HurtByTargetGoal(this, ExileMob.class));
+        targetSelector.addGoal(1, new HurtByTargetGoal(this, TravellerMob.class));
         addDefenceGoals(2);
     }
 
@@ -156,7 +156,7 @@ public class CrescentSorcerer extends ExileMob {
         if (target != null && blinkCooldown == 0 && distanceToSqr(target) < 3.5 * 3.5) {
             blink(target);
         }
-        ExileMob partner = partner();
+        TravellerMob partner = partner();
         if (healCooldown == 0 && partner != null && partner.getHealth() < partner.getMaxHealth() * 0.7F && distanceToSqr(partner) < 20 * 20) {
             mend(partner);
         }
@@ -168,7 +168,7 @@ public class CrescentSorcerer extends ExileMob {
     /** Vanishes in a flash of violet light and reappears a little farther away. */
     private void blink(LivingEntity from) {
         ServerLevel server = (ServerLevel) level();
-        ExileMob partner = partner();
+        TravellerMob partner = partner();
         Vec3 centre = partner != null ? partner.position() : position();
         for (int i = 0; i < 16; i++) {
             double a = random.nextDouble() * Math.PI * 2.0;
@@ -192,7 +192,7 @@ public class CrescentSorcerer extends ExileMob {
     }
 
     /** Closes the explorer's wounds: a thread of light between them. */
-    private void mend(ExileMob partner) {
+    private void mend(TravellerMob partner) {
         ServerLevel server = (ServerLevel) level();
         face(partner); // the staff points at the explorer
         aimTicks = 14;
@@ -299,7 +299,7 @@ public class CrescentSorcerer extends ExileMob {
             getLookControl().setLookAt(target, 30.0F, 30.0F);
             double d = distanceTo(target);
             boolean sees = hasLineOfSight(target);
-            ExileMob partner = partner();
+            TravellerMob partner = partner();
             if (aimTicks > 0) {
                 // he stands still while he aims
             } else if (partner != null && distanceToSqr(partner) > GUARD_RANGE * GUARD_RANGE) {
@@ -310,7 +310,7 @@ public class CrescentSorcerer extends ExileMob {
             } else if (d < 5.0) {
                 if (getNavigation().isDone()) {
                     // step back from the enemy, but never away from the explorer
-                    Vec3 away = DefaultRandomPos.getPosAway(CrescentSorcerer.this, 6, 3, target.position());
+                    Vec3 away = DefaultRandomPos.getPosAway(CrescentMage.this, 6, 3, target.position());
                     if (away != null && (partner == null || partner.position().distanceToSqr(away) < GUARD_RANGE * GUARD_RANGE)) {
                         getNavigation().moveTo(away.x, away.y, away.z, 1.1);
                     }
@@ -344,19 +344,19 @@ public class CrescentSorcerer extends ExileMob {
 
         @Override
         public boolean canUse() {
-            ExileMob partner = partner();
+            TravellerMob partner = partner();
             return getTarget() == null && !isListening() && partner != null && distanceToSqr(partner) > 3.5 * 3.5;
         }
 
         @Override
         public boolean canContinueToUse() {
-            ExileMob partner = partner();
+            TravellerMob partner = partner();
             return getTarget() == null && !isListening() && partner != null && distanceToSqr(partner) > 2.2 * 2.2;
         }
 
         @Override
         public void tick() {
-            ExileMob partner = partner();
+            TravellerMob partner = partner();
             if (partner == null) {
                 return;
             }

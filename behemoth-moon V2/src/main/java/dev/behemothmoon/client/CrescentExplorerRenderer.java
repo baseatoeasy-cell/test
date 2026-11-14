@@ -14,7 +14,7 @@ import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 
-/** A Crescent explorer of the Emissary's escort: the same scouts as the exiles, with their skins (CrescentSkins). */
+/** A Crescent explorer of the Emissary's escort: the same scouts as the travellers, with their skins (CrescentSkins). */
 public class CrescentExplorerRenderer extends MobRenderer<CrescentExplorer, CrescentExplorerModel> {
 
 

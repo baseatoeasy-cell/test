@@ -4,7 +4,7 @@ Textures of the Selenian content (v2.5, "The Emissary"):
   blocks: selenite (raw turquoise crystal), selenian_meteorite (meteoric rock veined with turquoise light),
           polished_selenite, selenite_pillar (side + top), selenian_altar (top, side, bottom)
   items:  chronicles_of_behemoon, selenian_heart
-  (the explorers' skins now come from tools/mobs/make_exile_skins.py, shared with the Crescent exiles)
+  (the explorers' skins now come from tools/mobs/make_crescent_skins.py, shared with the Crescent travellers)
   gui:    chronicles.png: the Chronicles of Behemoon, a Selenian tome (ivory-jade binding, gold, turquoise)
 
     python tools/make_selenian_assets.py

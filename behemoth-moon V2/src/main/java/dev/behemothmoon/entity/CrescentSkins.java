@@ -3,8 +3,8 @@ package dev.behemothmoon.entity;
 import net.minecraft.util.RandomSource;
 
 /**
- * The skins of the Crescent scouts (v2.6.5), shared by the exiles' explorer and the explorers of the Emissary's escort:
- * 0 violet, 1 night blue, 2 plum, 3 ash (textures/entity/crescent_exile[_n].png, tools/mobs/make_exile_skins.py).
+ * The skins of the Crescent scouts (v2.6.5), shared by the travellers' explorer and the explorers of the Emissary's escort:
+ * 0 violet, 1 night blue, 2 plum, 3 ash (textures/entity/crescent_traveller[_n].png, tools/mobs/make_crescent_skins.py).
  */
 public final class CrescentSkins {
 

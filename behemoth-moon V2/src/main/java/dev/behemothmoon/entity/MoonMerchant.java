@@ -42,14 +42,18 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
 
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+
 import javax.annotation.Nullable;
 import java.util.UUID;
 
 /**
- * The Moon Merchant: comes down from the Behemoth Moon like a violet comet at dawn of the Happy Day, next to one
- * player, in a shower of harmless shooting stars. He floats (on land, over water, in the air), cannot be hurt,
- * congratulates the player, gives them a gift that depends on the monsters they slew, and sells the mod's materials
- * and seals. He goes back to the moon when the Happy Day ends.
+ * The Super Kaelun Merchant (formerly the Moon Merchant): a merchant of the People of the Crescent, more gifted than
+ * the others of his people because he travels between Behemoon and our world at will. He comes down from the Behemoth
+ * Moon like a violet comet at dawn of the Happy Day, next to one player, in a shower of harmless shooting stars. He
+ * floats (on land, over water, in the air), cannot be hurt, congratulates the player, gives them a gift that depends on
+ * the monsters they slew, and sells the mod's materials and seals. When the Happy Day ends, a violet beam opens on him
+ * and he rises back to the moon - the way the Selenian Emissary leaves, in the Crescent's colour (v2.7).
  */
 public class MoonMerchant extends PathfinderMob {
 
@@ -69,6 +73,11 @@ public class MoonMerchant extends PathfinderMob {
     private UUID owner;
     private double hoverY = Double.NaN;
     private int starsLeft;
+    /** Ticks since he started going home; -1 while he stays. */
+    private int departing = -1;
+    private static final int DEPART_STAND = 50;
+    private static final int DEPART_RISE = 100;
+    public static final double MAX_HEALTH = 150.0;
 
     public MoonMerchant(EntityType<? extends MoonMerchant> type, Level level) {
         super(type, level);
@@ -78,7 +87,7 @@ public class MoonMerchant extends PathfinderMob {
 
     public static AttributeSupplier.Builder createAttributes() {
         return Mob.createMobAttributes()
-                .add(Attributes.MAX_HEALTH, 40.0)
+                .add(Attributes.MAX_HEALTH, MAX_HEALTH)
                 .add(Attributes.MOVEMENT_SPEED, 0.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0);
     }
@@ -220,16 +229,53 @@ public class MoonMerchant extends PathfinderMob {
         }
     }
 
-    /** Back to the moon: a column of light, and he is gone. */
+    /**
+     * Back to Behemoon, the way the Selenian Emissary leaves: a violet beam (the Crescent's colour) opens on him, he
+     * stands a moment in the light, then rises into the sky and vanishes among the stars.
+     */
     public void leave() {
-        if (level() instanceof ServerLevel level) {
-            level.sendParticles(ParticleTypes.END_ROD, getX(), getY() + 1.0, getZ(), 50, 0.3, 1.5, 0.3, 0.05);
-            for (int i = 0; i < 20; i++) {
-                level.sendParticles(VIOLET, getX(), getY() + i * 0.6, getZ(), 2, 0.15, 0.1, 0.15, 0);
-            }
-            level.playSound(null, getX(), getY(), getZ(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.AMBIENT, 1.5F, 1.4F);
+        if (departing >= 0) {
+            return;
         }
-        discard();
+        if (!(level() instanceof ServerLevel level)) {
+            discard();
+            return;
+        }
+        departing = 0;
+        entityData.set(FALLING, false);
+        SelenianBeam beam = dev.behemothmoon.registry.ModEntities.SELENIAN_BEAM.get().create(level);
+        if (beam != null) {
+            beam.setColour(SelenianBeam.VIOLET);
+            beam.moveTo(getX(), getY() - 0.5, getZ(), 0.0F, 0.0F);
+            level.addFreshEntity(beam);
+        }
+        level.broadcastEntityEvent(this, EVENT_GREET);
+        level.playSound(null, getX(), getY(), getZ(), SoundEvents.BEACON_ACTIVATE, SoundSource.AMBIENT, 2.0F, 0.9F);
+        level.playSound(null, getX(), getY(), getZ(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.AMBIENT, 2.0F, 1.2F);
+    }
+
+    public boolean isDeparting() {
+        return departing >= 0;
+    }
+
+    private void departTick(ServerLevel level) {
+        departing++;
+        if (departing % 4 == 0) {
+            level.sendParticles(VIOLET, getX(), getY() + 1.0, getZ(), 4, 0.3, 0.8, 0.3, 0.0);
+            level.sendParticles(ParticleTypes.END_ROD, getX(), getY() + 1.0, getZ(), 2, 0.3, 0.8, 0.3, 0.03);
+        }
+        if (departing == DEPART_STAND) {
+            level.playSound(null, getX(), getY(), getZ(), SoundEvents.BEACON_POWER_SELECT, SoundSource.AMBIENT, 2.0F, 1.1F);
+        }
+        if (departing > DEPART_STAND) {
+            double speed = Math.min(1.1, (departing - DEPART_STAND) * 0.02);
+            setPos(getX(), getY() + speed, getZ());
+        }
+        if (departing >= DEPART_STAND + DEPART_RISE) {
+            level.sendParticles(ParticleTypes.END_ROD, getX(), getY() + 1.0, getZ(), 40, 0.6, 0.6, 0.6, 0.15);
+            level.sendParticles(VIOLET, getX(), getY() + 1.0, getZ(), 30, 0.6, 0.6, 0.6, 0.0);
+            discard();
+        }
     }
 
     // ------------------------------------------------------------------ tick
@@ -267,6 +313,10 @@ public class MoonMerchant extends PathfinderMob {
             return;
         }
         if (!(level instanceof ServerLevel server)) {
+            return;
+        }
+        if (departing >= 0) {
+            departTick(server); // going home: nothing else holds him any more
             return;
         }
         if (Double.isNaN(hoverY)) {
@@ -316,7 +366,7 @@ public class MoonMerchant extends PathfinderMob {
 
     @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
-        if (isFalling()) {
+        if (isFalling() || departing >= 0) {
             return InteractionResult.PASS;
         }
         if (player instanceof ServerPlayer serverPlayer && level() instanceof ServerLevel level) {
@@ -405,5 +455,10 @@ public class MoonMerchant extends PathfinderMob {
         hoverY = tag.contains("HoverY") ? tag.getDouble("HoverY") : Double.NaN;
         entityData.set(FALLING, tag.getBoolean("Falling"));
         starsLeft = tag.getInt("StarsLeft");
+        AttributeInstance health = getAttribute(Attributes.MAX_HEALTH);
+        if (health != null && health.getBaseValue() != MAX_HEALTH) {
+            health.setBaseValue(MAX_HEALTH); // the saved attribute of an older version must not win
+            setHealth(getMaxHealth());
+        }
     }
 }

@@ -1,15 +1,15 @@
 """
-The skins of the Crescent scouts (the exiles' explorer and the Emissary's escort share them), v2.6.5. Same body and UV
-layout as crescent_exile.py; only the colours change, all within the Crescent's astral theme:
+The skins of the Crescent scouts (the travellers' explorer and the Emissary's escort share them), v2.6.5. Same body and UV
+layout as crescent_traveller.py; only the colours change, all within the Crescent's astral theme:
 
   0  violet   - the dusty violet mantle (the original)
   1  night    - an indigo mantle of the deep night, silver-blue scarf
   2  plum     - a wine-dark plum mantle, copper scarf, warmer skin
   3  ash      - an ash-lilac mantle bleached by the road, pale violet scarf, greyer skin
 
-Writes textures/entity/crescent_exile_<n>.png and _glow.png (n = 1..3; skin 0 is crescent_exile.png itself).
+Writes textures/entity/crescent_traveller_<n>.png and _glow.png (n = 1..3; skin 0 is crescent_traveller.png itself).
 
-    cd tools/mobs && python make_exile_skins.py
+    cd tools/mobs && python make_crescent_skins.py
 """
 import os
 
@@ -17,7 +17,7 @@ import numpy as np
 from PIL import Image
 
 import crescent_explorer as ce
-import crescent_exile as ex
+import crescent_traveller as ex
 import modelkit as mk
 from materials import MATERIALS, rgb
 
@@ -60,7 +60,7 @@ def main():
         saved = apply(skin)
         root = ex.build()
         tex, glow, _ = mk.paint(root, MATERIALS, ex.TEX_W)
-        save(tex, glow, "crescent_exile_%d" % n)
+        save(tex, glow, "crescent_traveller_%d" % n)
         for module, name, value in saved:
             setattr(module, name, value)
         print("skin", n, "written")

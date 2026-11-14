@@ -40,20 +40,20 @@ import java.util.EnumSet;
 import java.util.UUID;
 
 /**
- * The Crescent exile explorer: he pulls the wheelbarrow with both hands, his sabre of moon-silver sleeping in its
+ * The Crescent traveller explorer: he pulls the wheelbarrow with both hands, his sabre of moon-silver sleeping in its
  * scabbard. When he has to fight, he draws it and takes his guard; he leaps on enemies from afar, and strikes in turn
  * a diagonal cut (which also catches the monsters around), a horizontal sweep, and a lunging thrust - each with a
  * real wind-up. He comes from the endgame moon: stronger than a Behemoth Ravager.
  */
-public class CrescentExile extends ExileMob {
+public class CrescentTraveller extends TravellerMob {
 
     public static final byte EVENT_ATTACK_A = 91;
     public static final byte EVENT_ATTACK_B = 93;
     public static final byte EVENT_ATTACK_C = 94;
     public static final byte EVENT_LEAP = 95;
-    private static final EntityDataAccessor<Boolean> PULLING = SynchedEntityData.defineId(CrescentExile.class, EntityDataSerializers.BOOLEAN);
-    private static final EntityDataAccessor<Boolean> ARMED = SynchedEntityData.defineId(CrescentExile.class, EntityDataSerializers.BOOLEAN);
-    private static final EntityDataAccessor<Integer> SKIN = SynchedEntityData.defineId(CrescentExile.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Boolean> PULLING = SynchedEntityData.defineId(CrescentTraveller.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> ARMED = SynchedEntityData.defineId(CrescentTraveller.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Integer> SKIN = SynchedEntityData.defineId(CrescentTraveller.class, EntityDataSerializers.INT);
     /** Ticks from the start of each strike to the moment the blade lands (matches the animations). */
     private static final int[] WIND_UP = {8, 7, 6};
     private static final float REACH = 3.4F;
@@ -75,7 +75,7 @@ public class CrescentExile extends ExileMob {
     /** Client: no guard stance until the strike's animation is over. */
     private int busyUntil;
 
-    public CrescentExile(EntityType<? extends CrescentExile> type, Level level) {
+    public CrescentTraveller(EntityType<? extends CrescentTraveller> type, Level level) {
         super(type, level);
         if (!level.isClientSide()) {
             entityData.set(SKIN, CrescentSkins.random(random));
@@ -135,30 +135,30 @@ public class CrescentExile extends ExileMob {
         goalSelector.addGoal(5, new TravelGoal(0.55));
         goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 8.0F));
         goalSelector.addGoal(7, new RandomLookAroundGoal(this));
-        targetSelector.addGoal(1, new HurtByTargetGoal(this, ExileMob.class));
+        targetSelector.addGoal(1, new HurtByTargetGoal(this, TravellerMob.class));
         addDefenceGoals(2);
     }
 
     // ------------------------------------------------------------------ the group
 
-    /** The sorcerer and the cart, created next to him when he appears (visit, spawn egg or command). */
+    /** The mage and the cart, created next to him when he appears (visit, spawn egg or command). */
     @Override
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType reason,
                                         @Nullable SpawnGroupData data, @Nullable CompoundTag tag) {
         SpawnGroupData result = super.finalizeSpawn(level, difficulty, reason, data, tag);
         ServerLevel server = level.getLevel();
         if (partnerId == null) {
-            CrescentSorcerer sorcerer = ModEntities.CRESCENT_SORCERER.get().create(server);
-            if (sorcerer != null) {
+            CrescentMage mage = ModEntities.CRESCENT_MAGE.get().create(server);
+            if (mage != null) {
                 Vec3 side = Vec3.directionFromRotation(0.0F, getYRot() + 90.0F).scale(1.5);
-                sorcerer.moveTo(getX() + side.x, getY(), getZ() + side.z, getYRot(), 0.0F);
-                sorcerer.setPartner(getUUID());
-                setPartner(sorcerer.getUUID());
-                server.addFreshEntity(sorcerer);
+                mage.moveTo(getX() + side.x, getY(), getZ() + side.z, getYRot(), 0.0F);
+                mage.setPartner(getUUID());
+                setPartner(mage.getUUID());
+                server.addFreshEntity(mage);
             }
-            ExileCart cart = ModEntities.EXILE_CART.get().create(server);
+            CrescentCart cart = ModEntities.CRESCENT_CART.get().create(server);
             if (cart != null) {
-                Vec3 back = Vec3.directionFromRotation(0.0F, getYRot()).scale(-ExileCart.DISTANCE);
+                Vec3 back = Vec3.directionFromRotation(0.0F, getYRot()).scale(-CrescentCart.DISTANCE);
                 cart.moveTo(getX() + back.x, getY(), getZ() + back.z, getYRot(), 0.0F);
                 cart.setLeader(getUUID());
                 cartId = cart.getUUID();
@@ -171,24 +171,24 @@ public class CrescentExile extends ExileMob {
     @Override
     public void setVisit(long expires) {
         super.setVisit(expires);
-        ExileMob partner = partner();
+        TravellerMob partner = partner();
         if (partner != null) {
             partner.setVisit(expires);
         }
     }
 
     @Nullable
-    public ExileCart cart() {
+    public CrescentCart cart() {
         if (cartId == null || !(level() instanceof ServerLevel server)) {
             return null;
         }
         Entity entity = server.getEntity(cartId);
-        return entity instanceof ExileCart cart && cart.isAlive() ? cart : null;
+        return entity instanceof CrescentCart cart && cart.isAlive() ? cart : null;
     }
 
     @Override
     protected void onLeave(ServerLevel server) {
-        ExileCart cart = cart();
+        CrescentCart cart = cart();
         if (cart != null) {
             cart.discard();
         }
@@ -198,12 +198,12 @@ public class CrescentExile extends ExileMob {
     public void die(DamageSource source) {
         super.die(source);
         if (level() instanceof ServerLevel) {
-            ExileCart cart = cart();
+            CrescentCart cart = cart();
             if (cart != null) {
                 cart.breakApart();
             }
-            if (partner() instanceof CrescentSorcerer sorcerer) {
-                sorcerer.mourn();
+            if (partner() instanceof CrescentMage mage) {
+                mage.mourn();
             }
         }
     }
@@ -320,8 +320,8 @@ public class CrescentExile extends ExileMob {
             Vec3 c = target.position();
             server.sendParticles(ParticleTypes.SWEEP_ATTACK, c.x, c.y + target.getBbHeight() * 0.5, c.z, 1, 0, 0, 0, 0);
             for (LivingEntity other : level().getEntitiesOfClass(LivingEntity.class, target.getBoundingBox().inflate(1.8),
-                    e -> e != target && e != this && e instanceof Enemy && !(e instanceof ExileMob))) {
-                other.hurt(exileDamage(BLADE, null), (float) getAttributeValue(Attributes.ATTACK_DAMAGE) * 0.5F);
+                    e -> e != target && e != this && e instanceof Enemy && !(e instanceof TravellerMob))) {
+                other.hurt(travellerDamage(BLADE, null), (float) getAttributeValue(Attributes.ATTACK_DAMAGE) * 0.5F);
             }
         }
     }
@@ -333,7 +333,7 @@ public class CrescentExile extends ExileMob {
         if (target instanceof LivingEntity living) {
             damage += EnchantmentHelper.getDamageBonus(getMainHandItem(), living.getMobType());
         }
-        boolean hit = target.hurt(exileDamage(BLADE, null), damage);
+        boolean hit = target.hurt(travellerDamage(BLADE, null), damage);
         if (hit) {
             float knockback = (float) getAttributeValue(Attributes.ATTACK_KNOCKBACK);
             if (target instanceof LivingEntity living && knockback > 0.0F) {
@@ -375,7 +375,7 @@ public class CrescentExile extends ExileMob {
     /** Closes in on the target and strikes when in reach (the blow lands after the wind-up, see land). */
     private class SabreGoal extends MeleeAttackGoal {
         SabreGoal() {
-            super(CrescentExile.this, 1.3, true);
+            super(CrescentTraveller.this, 1.3, true);
         }
 
         @Override
@@ -396,7 +396,7 @@ public class CrescentExile extends ExileMob {
 
     /**
      * After a fight, he walks back to the cart he left behind, steps between its handles and turns his back to it;
-     * the cart takes him then (ExileCart), with no jump.
+     * the cart takes him then (CrescentCart), with no jump.
      */
     private class BackToTheCartGoal extends Goal {
         BackToTheCartGoal() {
@@ -405,13 +405,13 @@ public class CrescentExile extends ExileMob {
 
         @Override
         public boolean canUse() {
-            ExileCart cart = cart();
+            CrescentCart cart = cart();
             return getTarget() == null && !isListening() && cart != null && !cart.isHeld();
         }
 
         @Override
         public void tick() {
-            ExileCart cart = cart();
+            CrescentCart cart = cart();
             if (cart == null) {
                 return;
             }

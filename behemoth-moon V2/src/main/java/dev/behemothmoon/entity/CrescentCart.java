@@ -26,10 +26,10 @@ import javax.annotation.Nullable;
 import java.util.UUID;
 
 /**
- * The Crescent exiles' wheelbarrow, full of camp gear. It trails behind the explorer, who pulls it by its handles; it
+ * The Crescent travellers' wheelbarrow, full of camp gear. It trails behind the explorer, who pulls it by its handles; it
  * stays where it is while he fights, and he comes back for it afterwards. If he dies, it breaks and spills its load.
  */
-public class ExileCart extends Entity {
+public class CrescentCart extends Entity {
 
     /** How far behind the explorer it rolls (blocks, centre to centre). */
     public static final double DISTANCE = 1.45;
@@ -37,10 +37,10 @@ public class ExileCart extends Entity {
     public static final double GRAB = 0.9;
     private static final double WHEEL_RADIUS = 4.5 / 16.0;
     /** Held by the handles (tilted up) or resting on its feet. */
-    private static final EntityDataAccessor<Boolean> HELD = SynchedEntityData.defineId(ExileCart.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> HELD = SynchedEntityData.defineId(CrescentCart.class, EntityDataSerializers.BOOLEAN);
     private static final float HELD_TILT = -14.0F * Mth.DEG_TO_RAD;
     /** The explorer's network id, so the client can draw the cart right behind his hands. */
-    private static final EntityDataAccessor<Integer> LEADER_ID = SynchedEntityData.defineId(ExileCart.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> LEADER_ID = SynchedEntityData.defineId(CrescentCart.class, EntityDataSerializers.INT);
 
     @Nullable
     private UUID leaderId;
@@ -54,7 +54,7 @@ public class ExileCart extends Entity {
     private double lastX = Double.NaN;
     private double lastZ;
 
-    public ExileCart(EntityType<? extends ExileCart> type, Level level) {
+    public CrescentCart(EntityType<? extends CrescentCart> type, Level level) {
         super(type, level);
         noPhysics = true;
     }
@@ -88,7 +88,7 @@ public class ExileCart extends Entity {
                 attachTicks = 0;
             } else {
                 // the blend into his hands only runs once he has turned his back to the cart
-                CrescentExile holder = heldBy();
+                CrescentTraveller holder = heldBy();
                 boolean turned = holder != null && Math.abs(Mth.wrapDegrees(holder.yBodyRot - getYRot())) < 25.0F;
                 if (turned || attachTicks > 0 || tickCount < 5) {
                     attachTicks = Math.min(attachTicks + 1, ATTACH_TICKS);
@@ -104,7 +104,7 @@ public class ExileCart extends Entity {
             return;
         }
         Entity found = leaderId != null && level() instanceof ServerLevel server ? server.getEntity(leaderId) : null;
-        CrescentExile leader = found instanceof CrescentExile exile && exile.isAlive() ? exile : null;
+        CrescentTraveller leader = found instanceof CrescentTraveller traveller && traveller.isAlive() ? traveller : null;
         if (leader == null) {
             if (++lonely > 200) {
                 discard(); // the explorer went to another world (or the chunk he is in is not loaded)
@@ -159,12 +159,12 @@ public class ExileCart extends Entity {
 
     /** Client: the explorer holding it by the handles, if he does right now. */
     @Nullable
-    public CrescentExile heldBy() {
+    public CrescentTraveller heldBy() {
         if (!entityData.get(HELD)) {
             return null;
         }
         Entity entity = level().getEntity(entityData.get(LEADER_ID));
-        return entity instanceof CrescentExile exile && exile.isAlive() ? exile : null;
+        return entity instanceof CrescentTraveller traveller && traveller.isAlive() ? traveller : null;
     }
 
     /** Falls down to the ground under it, if there is nothing beneath. */

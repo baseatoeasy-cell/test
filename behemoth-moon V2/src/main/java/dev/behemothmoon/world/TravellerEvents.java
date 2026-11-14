@@ -2,7 +2,7 @@ package dev.behemothmoon.world;
 
 import dev.behemothmoon.BehemothMoon;
 import dev.behemothmoon.config.BMConfig;
-import dev.behemothmoon.entity.CrescentExile;
+import dev.behemothmoon.entity.CrescentTraveller;
 import dev.behemothmoon.registry.ModEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -22,8 +22,8 @@ import javax.annotation.Nullable;
 import java.util.UUID;
 
 /**
- * The Crescent exiles' visits (v2.6). Scouts sent by the People of the Crescent to find a new land, far from the
- * war: every two to four days, each player meets a pair of them (an explorer and a sorcerer with their wheelbarrow)
+ * The Crescent travellers' visits (v2.6). Scouts sent by the People of the Crescent to find a new land, far from the
+ * war: every two to four days, each player meets a pair of them (an explorer and a mage with their wheelbarrow)
  * in any dimension except the Overworld - in the Nether, then later in the Aether, the End... Each player has their
  * own meetings, so several pairs can roam the server at once. Half the time they pass close by, half the time far
  * away (a message tells in which direction their lantern glows). They stay a day and a half, then move on: they
@@ -32,11 +32,11 @@ import java.util.UUID;
  * Monsters that hunt players hunt them too; they kill whatever comes after them.
  */
 @Mod.EventBusSubscriber(modid = BehemothMoon.MOD_ID)
-public final class ExileEvents {
+public final class TravellerEvents {
 
     private static final int VIOLET = 0xC9A0FF;
 
-    private ExileEvents() {
+    private TravellerEvents() {
     }
 
     @SubscribeEvent
@@ -51,11 +51,11 @@ public final class ExileEvents {
     }
 
     private static void tick(MinecraftServer server) {
-        if (!BMConfig.getB(BMConfig.EXILES_ENABLED)) {
+        if (!BMConfig.getB(BMConfig.TRAVELLERS_ENABLED)) {
             return;
         }
         ServerLevel overworld = server.overworld();
-        ExileData data = ExileData.get(overworld);
+        TravellerData data = TravellerData.get(overworld);
         long now = overworld.getGameTime();
         RandomSource random = overworld.random;
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
@@ -70,10 +70,10 @@ public final class ExileEvents {
                 continue;
             }
             ServerLevel level = player.serverLevel();
-            if (now < next || !BMConfig.exilesAllowedIn(level.dimension().location().toString()) || random.nextInt(90) != 0) {
+            if (now < next || !BMConfig.explorersAllowedIn(level.dimension().location().toString()) || random.nextInt(90) != 0) {
                 continue; // never in the Overworld; once due, they show up within a minute or two in another world
             }
-            if (!level.getEntitiesOfClass(CrescentExile.class, player.getBoundingBox().inflate(160.0)).isEmpty()) {
+            if (!level.getEntitiesOfClass(CrescentTraveller.class, player.getBoundingBox().inflate(160.0)).isEmpty()) {
                 data.next.put(id, now + 1200L); // a pair is already around this player
                 data.setDirty();
                 continue;
@@ -86,18 +86,18 @@ public final class ExileEvents {
     }
 
     private static long betweenVisits(RandomSource random) {
-        double min = BMConfig.getD(BMConfig.EXILES_MIN_DAYS);
-        double max = Math.max(min, BMConfig.getD(BMConfig.EXILES_MAX_DAYS));
+        double min = BMConfig.getD(BMConfig.TRAVELLERS_MIN_DAYS);
+        double max = Math.max(min, BMConfig.getD(BMConfig.TRAVELLERS_MAX_DAYS));
         return (long) ((min + random.nextDouble() * (max - min)) * 24000.0);
     }
 
-    /** Brings the exiles near (18-30 blocks) or far (60-96 blocks) from this player. False if there is no room here. */
+    /** Brings the travellers near (18-30 blocks) or far (60-96 blocks) from this player. False if there is no room here. */
     public static boolean visit(ServerLevel level, ServerPlayer player, boolean far) {
         BlockPos at = findSpot(level, player, far, level.random);
         if (at == null) {
             return false;
         }
-        CrescentExile explorer = ModEntities.CRESCENT_EXILE.get().create(level);
+        CrescentTraveller explorer = ModEntities.CRESCENT_TRAVELLER.get().create(level);
         if (explorer == null) {
             return false;
         }
@@ -109,23 +109,23 @@ public final class ExileEvents {
         explorer.setYBodyRot(yaw);
         explorer.finalizeSpawn(level, level.getCurrentDifficultyAt(at), MobSpawnType.EVENT, null, null);
         level.addFreshEntity(explorer);
-        explorer.setVisit(level.getServer().overworld().getGameTime() + (long) (BMConfig.getD(BMConfig.EXILES_VISIT_DAYS) * 24000.0));
+        explorer.setVisit(level.getServer().overworld().getGameTime() + (long) (BMConfig.getD(BMConfig.TRAVELLERS_VISIT_DAYS) * 24000.0));
         if (far) {
-            player.sendSystemMessage(Component.translatable("behemothmoon.exile.far", direction(player, at))
+            player.sendSystemMessage(Component.translatable("behemothmoon.traveller.far", direction(player, at))
                     .withStyle(s -> s.withColor(VIOLET).withItalic(true)));
         }
         return true;
     }
 
     /**
-     * Every monster that hunts players hunts the exiles too (with the same urgency): the same target goal, aimed at
+     * Every monster that hunts players hunts the travellers too (with the same urgency): the same target goal, aimed at
      * them. Neutral mobs (endermen, zombified piglins...) are left alone.
      */
     @SubscribeEvent
     public static void onJoin(net.minecraftforge.event.entity.EntityJoinLevelEvent event) {
         if (event.getLevel().isClientSide() || !(event.getEntity() instanceof net.minecraft.world.entity.Mob mob)
                 || !(mob instanceof net.minecraft.world.entity.monster.Enemy) || mob instanceof net.minecraft.world.entity.NeutralMob
-                || mob instanceof dev.behemothmoon.entity.ExileMob) {
+                || mob instanceof dev.behemothmoon.entity.TravellerMob) {
             return;
         }
         int priority = -1;
@@ -136,7 +136,7 @@ public final class ExileEvents {
         }
         if (priority >= 0) {
             mob.targetSelector.addGoal(priority, new net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal<>(
-                    mob, dev.behemothmoon.entity.ExileMob.class, true));
+                    mob, dev.behemothmoon.entity.TravellerMob.class, true));
         }
     }
 
@@ -187,14 +187,14 @@ public final class ExileEvents {
     }
 
     private static boolean fits(ServerLevel level, BlockPos pos) {
-        return CrescentExile.canStand(level, pos) && level.getBlockState(pos.above(2)).getCollisionShape(level, pos.above(2)).isEmpty()
+        return CrescentTraveller.canStand(level, pos) && level.getBlockState(pos.above(2)).getCollisionShape(level, pos.above(2)).isEmpty()
                 && !EmissaryEvents.isBuilt(level.getBlockState(pos.below())) && level.getFluidState(pos.below()).isEmpty()
                 && !level.getBlockState(pos.below()).is(net.minecraft.world.level.block.Blocks.MAGMA_BLOCK);
     }
 
     /** Ticks until this player's next meeting (for the command). */
     public static long untilNext(ServerLevel overworld, UUID player) {
-        Long next = ExileData.get(overworld).next.get(player);
+        Long next = TravellerData.get(overworld).next.get(player);
         return next == null ? -1L : Math.max(0L, next - overworld.getGameTime());
     }
 }

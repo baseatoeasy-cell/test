@@ -1,4 +1,4 @@
-"""A Crescent exile, the sorcerer: an old astral mage of the People of the Crescent, sent with the explorer to find a new
+"""A Crescent traveller, the mage: an old astral mage of the People of the Crescent, sent with the explorer to find a new
 land. A long midnight robe down to the ankles with an embroidered brass band down the front and a hem of little stars;
 a true mage's hat - wide brim, tall crown that bends back toward its tip, brass band with a crescent buckle and a violet
 gem; a pale lavender face with long silver hair and beard and glowing eyes; a staff of dark star-wood topped with a
@@ -10,8 +10,8 @@ from modelkit import Cube, Part
 from materials import MATERIALS, finish, face_light, smooth_noise, rgb
 from ravager import spike
 
-NAME = "crescent_sorcerer"
-CLASS = "CrescentSorcerer"
+NAME = "crescent_mage"
+CLASS = "CrescentMage"
 TEX_W = 128
 
 ROBE_DARK, ROBE, ROBE_LIGHT = rgb("0f0a24"), rgb("23184a"), rgb("3e2c7a")

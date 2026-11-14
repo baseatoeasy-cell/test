@@ -1,4 +1,4 @@
-"""The Crescent exiles' wheelbarrow: an old cart of dark star-wood with brass fittings, one wheel at the back, two long
+"""The Crescent travellers' wheelbarrow: an old cart of dark star-wood with brass fittings, one wheel at the back, two long
 handles that the explorer holds behind him, and the whole camp piled in it: a rolled violet tent tied with leather,
 its poles, a bedroll, a crate, a cooking pot and a lantern on a pole that glows violet."""
 import numpy as np
@@ -7,8 +7,8 @@ import crescent_explorer as ce  # noqa: F401
 from modelkit import Cube, Part
 from materials import MATERIALS, finish, face_light, smooth_noise, rgb
 
-NAME = "exile_cart"
-CLASS = "ExileCart"
+NAME = "crescent_cart"
+CLASS = "CrescentCart"
 TEX_W = 128
 PREVIEW_SCALE = 9
 

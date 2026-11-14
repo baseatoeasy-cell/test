@@ -23,7 +23,7 @@ import org.joml.Vector3f;
 import javax.annotation.Nullable;
 
 /**
- * The Crescent sorcerer's astral bolt: a knot of violet starlight that bends gently toward its target. Magic damage
+ * The Crescent mage's astral bolt: a knot of violet starlight that bends gently toward its target. Magic damage
  * (armour does not stop it), and it leaves the victim slowed and weakened. Drawn only with particles.
  */
 public class AstralBolt extends Projectile {
@@ -87,14 +87,14 @@ public class AstralBolt extends Projectile {
 
     @Override
     protected boolean canHitEntity(Entity entity) {
-        return super.canHitEntity(entity) && !(entity instanceof ExileMob) && !(entity instanceof ExileCart);
+        return super.canHitEntity(entity) && !(entity instanceof TravellerMob) && !(entity instanceof CrescentCart);
     }
 
     @Override
     protected void onHitEntity(EntityHitResult result) {
         Entity owner = getOwner();
         if (result.getEntity() instanceof LivingEntity living) {
-            living.hurt(owner instanceof ExileMob exile ? exile.exileDamage(ExileMob.ASTRAL, this) : damageSources().indirectMagic(this, owner), DAMAGE);
+            living.hurt(owner instanceof TravellerMob traveller ? traveller.travellerDamage(TravellerMob.ASTRAL, this) : damageSources().indirectMagic(this, owner), DAMAGE);
             living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 1), owner);
             living.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 100, 1), owner);
         }

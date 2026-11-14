@@ -105,26 +105,26 @@ public final class ModEntities {
                     .noSave()
                     .build(BehemothMoon.MOD_ID + ":selenian_beam"));
 
-    /** The Crescent exiles (v2.6): explorer, sorcerer, their wheelbarrow, and the sorcerer's astral bolt. */
-    public static final RegistryObject<EntityType<dev.behemothmoon.entity.CrescentExile>> CRESCENT_EXILE = ENTITIES.register("crescent_exile",
-            () -> EntityType.Builder.<dev.behemothmoon.entity.CrescentExile>of(dev.behemothmoon.entity.CrescentExile::new, MobCategory.MISC)
+    /** The Crescent travellers (v2.6): explorer, mage, their wheelbarrow, and the mage's astral bolt. */
+    public static final RegistryObject<EntityType<dev.behemothmoon.entity.CrescentTraveller>> CRESCENT_TRAVELLER = ENTITIES.register("crescent_traveller",
+            () -> EntityType.Builder.<dev.behemothmoon.entity.CrescentTraveller>of(dev.behemothmoon.entity.CrescentTraveller::new, MobCategory.MISC)
                     .sized(0.6F, 1.95F)
                     .clientTrackingRange(10)
                     .fireImmune()
-                    .build(BehemothMoon.MOD_ID + ":crescent_exile"));
-    public static final RegistryObject<EntityType<dev.behemothmoon.entity.CrescentSorcerer>> CRESCENT_SORCERER = ENTITIES.register("crescent_sorcerer",
-            () -> EntityType.Builder.<dev.behemothmoon.entity.CrescentSorcerer>of(dev.behemothmoon.entity.CrescentSorcerer::new, MobCategory.MISC)
+                    .build(BehemothMoon.MOD_ID + ":crescent_traveller"));
+    public static final RegistryObject<EntityType<dev.behemothmoon.entity.CrescentMage>> CRESCENT_MAGE = ENTITIES.register("crescent_mage",
+            () -> EntityType.Builder.<dev.behemothmoon.entity.CrescentMage>of(dev.behemothmoon.entity.CrescentMage::new, MobCategory.MISC)
                     .sized(0.6F, 2.05F)
                     .clientTrackingRange(10)
                     .fireImmune()
-                    .build(BehemothMoon.MOD_ID + ":crescent_sorcerer"));
-    public static final RegistryObject<EntityType<dev.behemothmoon.entity.ExileCart>> EXILE_CART = ENTITIES.register("exile_cart",
-            () -> EntityType.Builder.<dev.behemothmoon.entity.ExileCart>of(dev.behemothmoon.entity.ExileCart::new, MobCategory.MISC)
+                    .build(BehemothMoon.MOD_ID + ":crescent_mage"));
+    public static final RegistryObject<EntityType<dev.behemothmoon.entity.CrescentCart>> CRESCENT_CART = ENTITIES.register("crescent_cart",
+            () -> EntityType.Builder.<dev.behemothmoon.entity.CrescentCart>of(dev.behemothmoon.entity.CrescentCart::new, MobCategory.MISC)
                     .sized(1.0F, 1.0F)
                     .clientTrackingRange(10)
                     .updateInterval(1)
                     .fireImmune()
-                    .build(BehemothMoon.MOD_ID + ":exile_cart"));
+                    .build(BehemothMoon.MOD_ID + ":crescent_cart"));
     public static final RegistryObject<EntityType<dev.behemothmoon.entity.AstralBolt>> ASTRAL_BOLT = ENTITIES.register("astral_bolt",
             () -> EntityType.Builder.<dev.behemothmoon.entity.AstralBolt>of(dev.behemothmoon.entity.AstralBolt::new, MobCategory.MISC)
                     .sized(0.4F, 0.4F)
@@ -147,8 +147,8 @@ public final class ModEntities {
         event.put(MOON_MERCHANT.get(), dev.behemothmoon.entity.MoonMerchant.createAttributes().build());
         event.put(SELENIAN_EMISSARY.get(), dev.behemothmoon.entity.SelenianEmissary.createAttributes().build());
         event.put(CRESCENT_EXPLORER.get(), dev.behemothmoon.entity.CrescentExplorer.createAttributes().build());
-        event.put(CRESCENT_EXILE.get(), dev.behemothmoon.entity.CrescentExile.createAttributes().build());
-        event.put(CRESCENT_SORCERER.get(), dev.behemothmoon.entity.CrescentSorcerer.createAttributes().build());
+        event.put(CRESCENT_TRAVELLER.get(), dev.behemothmoon.entity.CrescentTraveller.createAttributes().build());
+        event.put(CRESCENT_MAGE.get(), dev.behemothmoon.entity.CrescentMage.createAttributes().build());
         event.put(BEHEMOTH_BURROWER.get(), dev.behemothmoon.entity.BehemothBurrower.createAttributes().build());
         event.put(BEHEMOTH_DEEP_BURROWER.get(), dev.behemothmoon.entity.BehemothDeepBurrower.createAttributes().build());
         event.put(BEHEMOTH_BURROWER_FRAGMENT.get(), dev.behemothmoon.entity.BehemothBurrowerFragment.createAttributes().build());

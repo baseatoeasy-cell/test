@@ -8,19 +8,19 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-/** The Crescent exiles: when each player will next meet them (Overworld game time), saved with the Overworld. */
-public class ExileData extends SavedData {
+/** The Crescent travellers: when each player will next meet them (Overworld game time), saved with the Overworld. */
+public class TravellerData extends SavedData {
 
-    private static final String NAME = "behemothmoon_exiles";
+    private static final String NAME = "behemothmoon_travellers";
 
     public final Map<UUID, Long> next = new HashMap<>();
 
-    public static ExileData get(ServerLevel overworld) {
-        return overworld.getDataStorage().computeIfAbsent(ExileData::load, ExileData::new, NAME);
+    public static TravellerData get(ServerLevel overworld) {
+        return overworld.getDataStorage().computeIfAbsent(TravellerData::load, TravellerData::new, NAME);
     }
 
-    public static ExileData load(CompoundTag tag) {
-        ExileData data = new ExileData();
+    public static TravellerData load(CompoundTag tag) {
+        TravellerData data = new TravellerData();
         CompoundTag n = tag.getCompound("next");
         for (String key : n.getAllKeys()) {
             try {

@@ -61,11 +61,11 @@ public final class BMConfig {
     public static final ForgeConfigSpec.IntValue EMISSARY_MOONS;
     public static final ForgeConfigSpec.IntValue EMISSARY_KILLS;
     public static final ForgeConfigSpec.BooleanValue EMISSARY_PALIERS_MASTER;
-    public static final ForgeConfigSpec.BooleanValue EXILES_ENABLED;
-    public static final ForgeConfigSpec.DoubleValue EXILES_MIN_DAYS;
-    public static final ForgeConfigSpec.DoubleValue EXILES_MAX_DAYS;
-    public static final ForgeConfigSpec.DoubleValue EXILES_VISIT_DAYS;
-    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> EXILES_EXCLUDED_DIMENSIONS;
+    public static final ForgeConfigSpec.BooleanValue TRAVELLERS_ENABLED;
+    public static final ForgeConfigSpec.DoubleValue TRAVELLERS_MIN_DAYS;
+    public static final ForgeConfigSpec.DoubleValue TRAVELLERS_MAX_DAYS;
+    public static final ForgeConfigSpec.DoubleValue TRAVELLERS_VISIT_DAYS;
+    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> TRAVELLERS_EXCLUDED_DIMENSIONS;
     public static final ForgeConfigSpec.DoubleValue WATCHER_DAWN_CHANCE;
     public static final ForgeConfigSpec.DoubleValue WATCHER_DUSK_CHANCE;
     public static final ForgeConfigSpec.BooleanValue DEEP_BURROWER_NATURAL;
@@ -583,7 +583,8 @@ public final class BMConfig {
                 "Gift format: \"item, weight, min_count, max_count\" (items missing from the pack are skipped)."
         ).push("moon_merchant");
         MOON_MERCHANT_ENABLED = b.define("enabled", true);
-        MOON_MERCHANT_NAME = b.define("name", "Moon Merchant");
+        MOON_MERCHANT_NAME = b.comment("His name (left at the default, it follows the game language; \"Moon Merchant\", the old default, counts as the default).")
+                .define("name", "Super Kaelun Merchant");
         STAR_SHOWER = b.comment("A shower of harmless shooting stars accompanies his arrival.").define("star_shower", true);
         STAR_COUNT = b.comment("Shooting stars per arrival.").defineInRange("star_count", 14, 0, 64);
         STAR_SHARD_CHANCE = b.comment("Chance that a shooting star leaves a Behemoth Shard where it lands.")
@@ -705,18 +706,18 @@ public final class BMConfig {
         b.pop();
 
         b.comment(
-                "The Crescent exiles: an explorer and a sorcerer of the People of the Crescent, fleeing the war with their",
+                "The Crescent travellers: an explorer and a mage of the People of the Crescent, fleeing the war with their",
                 "wheelbarrow, wander every dimension. Sometimes they pass near a player, sometimes far away (a message tells",
                 "where). They talk to whoever is kind, and they fight back very hard if attacked."
-        ).push("exiles");
-        EXILES_ENABLED = b.define("enabled", true);
-        EXILES_MIN_DAYS = b.comment("Shortest time between two meetings, per player (in-game days).")
+        ).push("explorers");
+        TRAVELLERS_ENABLED = b.define("enabled", true);
+        TRAVELLERS_MIN_DAYS = b.comment("Shortest time between two meetings, per player (in-game days).")
                 .defineInRange("min_days_between", 2.0, 0.1, 100.0);
-        EXILES_MAX_DAYS = b.comment("Longest time between two meetings, per player (in-game days).")
+        TRAVELLERS_MAX_DAYS = b.comment("Longest time between two meetings, per player (in-game days).")
                 .defineInRange("max_days_between", 4.0, 0.1, 100.0);
-        EXILES_VISIT_DAYS = b.comment("How long they stay in the world before going on to another one (in-game days).")
+        TRAVELLERS_VISIT_DAYS = b.comment("How long they stay in the world before going on to another one (in-game days).")
                 .defineInRange("visit_days", 1.5, 0.1, 30.0);
-        EXILES_EXCLUDED_DIMENSIONS = b.comment("Dimensions where they never appear (regular expressions on the dimension id).",
+        TRAVELLERS_EXCLUDED_DIMENSIONS = b.comment("Dimensions where they never appear (regular expressions on the dimension id).",
                         "They come to every other world: the Nether, the End, the Aether, the Twilight Forest...")
                 .defineListAllowEmpty("excluded_dimensions", List.of(
                         "minecraft:overworld", "ae2:spatial_storage", "irons_spellbooks:pocket_dimension", "flying_stuff:.*"),
@@ -756,12 +757,14 @@ public final class BMConfig {
      */
     public static String textKey(ForgeConfigSpec.ConfigValue<String> value, String key) {
         String text = get(value);
-        return text != null && text.equals(value.getDefault()) ? key : text;
+        boolean legacy = value == MOON_MERCHANT_NAME && "Moon Merchant".equals(text); // the default before v2.7
+        return text != null && (text.equals(value.getDefault()) || legacy) ? key : text;
     }
 
     public static net.minecraft.network.chat.MutableComponent text(ForgeConfigSpec.ConfigValue<String> value, String key) {
         String text = get(value);
-        return text != null && text.equals(value.getDefault())
+        boolean legacy = value == MOON_MERCHANT_NAME && "Moon Merchant".equals(text); // the default before v2.7
+        return text != null && (text.equals(value.getDefault()) || legacy)
                 ? net.minecraft.network.chat.Component.translatable(key)
                 : net.minecraft.network.chat.Component.literal(text == null ? "" : text);
     }
@@ -962,9 +965,9 @@ public final class BMConfig {
         }
     }
 
-    /** Whether the Crescent exiles may appear in this dimension. */
-    public static boolean exilesAllowedIn(String dimension) {
-        for (String pattern : get(EXILES_EXCLUDED_DIMENSIONS)) {
+    /** Whether the Crescent travellers may appear in this dimension. */
+    public static boolean explorersAllowedIn(String dimension) {
+        for (String pattern : get(TRAVELLERS_EXCLUDED_DIMENSIONS)) {
             try {
                 if (dimension.matches(pattern.trim())) {
                     return false;

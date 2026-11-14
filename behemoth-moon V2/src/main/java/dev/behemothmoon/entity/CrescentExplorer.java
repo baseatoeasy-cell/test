@@ -31,7 +31,7 @@ public class CrescentExplorer extends SelenianNpc {
         }
     }
 
-    /** As many as the exiles' explorer: they are the same scouts. */
+    /** As many as the travellers' explorer: they are the same scouts. */
     public static final double MAX_HEALTH = 200.0;
 
     public static AttributeSupplier.Builder createAttributes() {

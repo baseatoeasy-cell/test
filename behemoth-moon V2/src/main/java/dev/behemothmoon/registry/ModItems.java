@@ -124,10 +124,10 @@ public final class ModItems {
     public static final RegistryObject<Item> CRESCENT_EXPLORER_SPAWN_EGG = ITEMS.register("crescent_explorer_spawn_egg",
             () -> new net.minecraftforge.common.ForgeSpawnEggItem(ModEntities.CRESCENT_EXPLORER, 0x40206E, 0xE9DCFF, new Item.Properties()));
 
-    public static final RegistryObject<Item> CRESCENT_EXILE_SPAWN_EGG = ITEMS.register("crescent_exile_spawn_egg",
-            () -> new net.minecraftforge.common.ForgeSpawnEggItem(ModEntities.CRESCENT_EXILE, 0x4A3A5E, 0xC58CFF, new Item.Properties()));
-    public static final RegistryObject<Item> CRESCENT_SORCERER_SPAWN_EGG = ITEMS.register("crescent_sorcerer_spawn_egg",
-            () -> new net.minecraftforge.common.ForgeSpawnEggItem(ModEntities.CRESCENT_SORCERER, 0x23184A, 0xCDB8FF, new Item.Properties()));
+    public static final RegistryObject<Item> CRESCENT_TRAVELLER_SPAWN_EGG = ITEMS.register("crescent_traveller_spawn_egg",
+            () -> new net.minecraftforge.common.ForgeSpawnEggItem(ModEntities.CRESCENT_TRAVELLER, 0x4A3A5E, 0xC58CFF, new Item.Properties()));
+    public static final RegistryObject<Item> CRESCENT_MAGE_SPAWN_EGG = ITEMS.register("crescent_mage_spawn_egg",
+            () -> new net.minecraftforge.common.ForgeSpawnEggItem(ModEntities.CRESCENT_MAGE, 0x23184A, 0xCDB8FF, new Item.Properties()));
 
     public static void onBuildCreativeTabs(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
@@ -156,8 +156,8 @@ public final class ModItems {
             event.accept(BEHEMOTH_BURROWER_FRAGMENT_SPAWN_EGG);
             event.accept(SELENIAN_EMISSARY_SPAWN_EGG);
             event.accept(CRESCENT_EXPLORER_SPAWN_EGG);
-            event.accept(CRESCENT_EXILE_SPAWN_EGG);
-            event.accept(CRESCENT_SORCERER_SPAWN_EGG);
+            event.accept(CRESCENT_TRAVELLER_SPAWN_EGG);
+            event.accept(CRESCENT_MAGE_SPAWN_EGG);
         }
         if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
             event.accept(SELENITE);

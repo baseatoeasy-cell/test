@@ -1,5 +1,5 @@
-"""A Crescent exile, the explorer: one of the People of the Crescent who left Behemoon to flee the war, wandering the
-worlds with a sorcerer and a wheelbarrow full of camp gear. Same people as the Emissary's explorers, but worn by the
+"""A Crescent traveller, the explorer: one of the People of the Crescent who left Behemoon to flee the war, wandering the
+worlds with a mage and a wheelbarrow full of camp gear. Same people as the Emissary's explorers, but worn by the
 road: a dusty, patched violet mantle, a frayed hood, a small pack with a hanging astral lantern, and a crescent sabre
 of moon-silver whose edge glows violet - he does not want trouble, but those who come from the endgame moon know how to
 fight. He pulls the wheelbarrow with his left hand."""
@@ -10,8 +10,8 @@ from modelkit import Cube, Part
 from materials import MATERIALS, finish, face_light, smooth_noise, rgb
 from ravager import spike
 
-NAME = "crescent_exile"
-CLASS = "CrescentExile"
+NAME = "crescent_traveller"
+CLASS = "CrescentTraveller"
 TEX_W = 128
 
 DUST_DARK, DUST, DUST_LIGHT = rgb("231a33"), rgb("4a3a5e"), rgb("75628f")

@@ -3,8 +3,8 @@ package dev.behemothmoon.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import dev.behemothmoon.BehemothMoon;
-import dev.behemothmoon.client.model.CrescentSorcererModel;
-import dev.behemothmoon.entity.CrescentSorcerer;
+import dev.behemothmoon.client.model.CrescentMageModel;
+import dev.behemothmoon.entity.CrescentMage;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -14,29 +14,29 @@ import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 
-/** A Crescent exile sorcerer: his constellations, eyes, staff runes, orb and rune-stones glow. */
-public class CrescentSorcererRenderer extends MobRenderer<CrescentSorcerer, CrescentSorcererModel> {
+/** A Crescent traveller mage: his constellations, eyes, staff runes, orb and rune-stones glow. */
+public class CrescentMageRenderer extends MobRenderer<CrescentMage, CrescentMageModel> {
 
-    private static final ResourceLocation TEXTURE = BehemothMoon.id("textures/entity/crescent_sorcerer.png");
-    private static final ResourceLocation GLOW = BehemothMoon.id("textures/entity/crescent_sorcerer_glow.png");
+    private static final ResourceLocation TEXTURE = BehemothMoon.id("textures/entity/crescent_mage.png");
+    private static final ResourceLocation GLOW = BehemothMoon.id("textures/entity/crescent_mage_glow.png");
 
-    public CrescentSorcererRenderer(EntityRendererProvider.Context context) {
-        super(context, new CrescentSorcererModel(context.bakeLayer(CrescentSorcererModel.LAYER)), 0.45F);
+    public CrescentMageRenderer(EntityRendererProvider.Context context) {
+        super(context, new CrescentMageModel(context.bakeLayer(CrescentMageModel.LAYER)), 0.45F);
         addLayer(new Glow(this));
     }
 
     @Override
-    public ResourceLocation getTextureLocation(CrescentSorcerer entity) {
+    public ResourceLocation getTextureLocation(CrescentMage entity) {
         return TEXTURE;
     }
 
-    private static final class Glow extends RenderLayer<CrescentSorcerer, CrescentSorcererModel> {
-        Glow(RenderLayerParent<CrescentSorcerer, CrescentSorcererModel> parent) {
+    private static final class Glow extends RenderLayer<CrescentMage, CrescentMageModel> {
+        Glow(RenderLayerParent<CrescentMage, CrescentMageModel> parent) {
             super(parent);
         }
 
         @Override
-        public void render(PoseStack pose, MultiBufferSource buffers, int light, CrescentSorcerer entity, float limbSwing,
+        public void render(PoseStack pose, MultiBufferSource buffers, int light, CrescentMage entity, float limbSwing,
                            float limbSwingAmount, float partialTick, float ageInTicks, float netHeadYaw, float headPitch) {
             if (entity.isInvisible()) {
                 return;

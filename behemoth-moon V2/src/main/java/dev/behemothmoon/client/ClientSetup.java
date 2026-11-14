@@ -41,9 +41,9 @@ public final class ClientSetup {
         event.registerEntityRenderer(ModEntities.CRESCENT_EXPLORER.get(), CrescentExplorerRenderer::new);
         event.registerEntityRenderer(ModEntities.SELENIAN_STARFALL.get(), SelenianStarfallRenderer::new);
         event.registerEntityRenderer(ModEntities.SELENIAN_BEAM.get(), SelenianBeamRenderer::new);
-        event.registerEntityRenderer(ModEntities.CRESCENT_EXILE.get(), CrescentExileRenderer::new);
-        event.registerEntityRenderer(ModEntities.CRESCENT_SORCERER.get(), CrescentSorcererRenderer::new);
-        event.registerEntityRenderer(ModEntities.EXILE_CART.get(), ExileCartRenderer::new);
+        event.registerEntityRenderer(ModEntities.CRESCENT_TRAVELLER.get(), CrescentTravellerRenderer::new);
+        event.registerEntityRenderer(ModEntities.CRESCENT_MAGE.get(), CrescentMageRenderer::new);
+        event.registerEntityRenderer(ModEntities.CRESCENT_CART.get(), CrescentCartRenderer::new);
         event.registerEntityRenderer(ModEntities.ASTRAL_BOLT.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
         event.registerBlockEntityRenderer(ModBlocks.SELENIAN_ALTAR_ENTITY.get(), SelenianAltarRenderer::new);
     }
@@ -74,12 +74,12 @@ public final class ClientSetup {
                 dev.behemothmoon.client.model.CrescentExplorerModel::createBodyLayer);
         event.registerLayerDefinition(dev.behemothmoon.client.model.SelenianStarfallModel.LAYER,
                 dev.behemothmoon.client.model.SelenianStarfallModel::createBodyLayer);
-        event.registerLayerDefinition(dev.behemothmoon.client.model.CrescentExileModel.LAYER,
-                dev.behemothmoon.client.model.CrescentExileModel::createBodyLayer);
-        event.registerLayerDefinition(dev.behemothmoon.client.model.CrescentSorcererModel.LAYER,
-                dev.behemothmoon.client.model.CrescentSorcererModel::createBodyLayer);
-        event.registerLayerDefinition(dev.behemothmoon.client.model.ExileCartModel.LAYER,
-                dev.behemothmoon.client.model.ExileCartModel::createBodyLayer);
+        event.registerLayerDefinition(dev.behemothmoon.client.model.CrescentTravellerModel.LAYER,
+                dev.behemothmoon.client.model.CrescentTravellerModel::createBodyLayer);
+        event.registerLayerDefinition(dev.behemothmoon.client.model.CrescentMageModel.LAYER,
+                dev.behemothmoon.client.model.CrescentMageModel::createBodyLayer);
+        event.registerLayerDefinition(dev.behemothmoon.client.model.CrescentCartModel.LAYER,
+                dev.behemothmoon.client.model.CrescentCartModel::createBodyLayer);
         event.registerLayerDefinition(dev.behemothmoon.client.model.BehemothArmorModel.OUTER,
                 dev.behemothmoon.client.model.BehemothArmorModel::createOuterLayer);
         event.registerLayerDefinition(dev.behemothmoon.client.model.BehemothArmorModel.INNER,

@@ -1,4 +1,4 @@
-# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v2.6.5
+# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v2.7.0
 
 Ajoute **une 4ᵉ lune** à Enhanced Celestials, sans toucher aux siennes (Blood, Blue, Harvest et leurs versions « Super » restent intactes), un **Happy Day** le lendemain, et deux objets pour suivre les lunes.
 
@@ -274,18 +274,18 @@ Tout s'applique **en direct**, sauf les réglages marqués `[WORLD RESTART]` (ch
 - **Almanach** : compteur de Lunes Béhémoth valides restantes avant l'Émissaire, sur la première page et dans « Cette nuit » ; progression de la nuit pendant une Lune Béhémoth ; message clair si le palier Maître n'est pas encore atteint.
 - **Autel** : les Chroniques expliquent la construction couche par couche (avec les numéros de couche sur le schéma de côté et la liste des blocs) ; l'autel indique le bloc manquant et ses coordonnées, et montre tous les blocs fautifs avec des étincelles rouges.
 
-## 🏮 Les exilés du Croissant (v2.6.0, revus en v2.6.1)
-- **Qui** : des **éclaireurs** du Peuple du Croissant, envoyés **par paires** dans tous les mondes par les anciens pour trouver une terre où vivre loin de la guerre (leurs camps des Mers de Régolithe tiennent encore… pour l'instant). Un **explorateur** (manteau violet usé et rapiécé, sabre-croissant d'argent lunaire au fourreau sur la hanche) et un **sorcier** (longue robe minuit à bande brodée de laiton, **vrai chapeau de mage** à large bord et pointe recourbée avec boucle en croissant et gemme violette, longs cheveux et barbe d'argent, bâton au croissant et à l'orbe, trois pierres-runes qui tournent autour de lui). L'explorateur tire la **brouette** du campement **à deux mains** derrière lui (poignées levées) ; quand il la lâche, elle se pose sur ses pieds.
+## 🏮 Les explorateurs du Croissant (v2.6.0, revus en v2.6.1)
+- **Qui** : des **éclaireurs** du Peuple du Croissant, envoyés **par paires** dans tous les mondes par les anciens pour trouver une terre où vivre loin de la guerre (leurs camps des Mers de Régolithe tiennent encore… pour l'instant). Un **explorateur** (manteau violet usé et rapiécé, sabre-croissant d'argent lunaire au fourreau sur la hanche) et un **mage** (longue robe minuit à bande brodée de laiton, **vrai chapeau de mage** à large bord et pointe recourbée avec boucle en croissant et gemme violette, longs cheveux et barbe d'argent, bâton au croissant et à l'orbe, trois pierres-runes qui tournent autour de lui). L'explorateur tire la **brouette** du campement **à deux mains** derrière lui (poignées levées) ; quand il la lâche, elle se pose sur ses pieds.
 - **Où et quand** : dans **toutes les dimensions sauf l'Overworld** (Nether, End, Aether, etc.), environ **tous les 2 à 4 jours** par joueur ; quand c'est l'heure et que tu es hors de l'Overworld, ils arrivent dans la minute ou les deux. **Chaque joueur a ses propres rencontres** : plusieurs paires peuvent errer sur le serveur en même temps, dans des dimensions différentes. Une fois sur deux près de toi (18–30 blocs), une fois sur deux au loin (60–96 blocs) avec un message de direction. Ils restent **1,5 jour** puis repartent : ils ne restent jamais immobiles longtemps, de peur que le **Chef des Légions** les retrouve.
 - **Dialogue** (clic droit) : 3 pages chacun + **une page propre à chacune des 11 dimensions** du modpack : Nether, End, Aether, Twilight Forest, Undergarden, Bumblezone, Otherside, Eternal Starlight, Trias, Jurassique, Crétacé (et une page générique avec le nom du monde pour toute autre dimension).
 - **Combat** (ils viennent de la zone endgame, plus forts qu'un Ravageur Béhémoth) — dégâts **propres au mod, identiques quelle que soit la difficulté** (ils blessent même en Paisible) :
   - **Explorateur** : 200 PV, armure 20 (robustesse 10), **26 dégâts** par coup, quasi insensible au recul. Il **dégaine** (le sabre passe du fourreau à la main), prend sa **garde**, **bondit** de loin, et enchaîne trois coups avec une vraie préparation : **taille diagonale** (touche aussi les monstres autour), **balayage horizontal** (idem), **estoc en fente**. Jamais deux fois le même coup d'affilée.
-  - **Sorcier** : 280 PV, armure 12, garde ses distances, **traits astraux** (16 dégâts qui ignorent l'armure + lenteur II + faiblesse II ; volée de 3 tous les 3 sorts), **téléportation** quand on l'approche, **soin** de l'explorateur (+50 PV).
-  - Ils se régénèrent hors combat (4 PV/s). Si l'explorateur meurt, la brouette se brise ; le sorcier finit le combat puis disparaît.
-- **Les monstres** : tout monstre hostile qui chasse les joueurs chasse aussi les exilés (zombies, squelettes, blazes, ghasts, slimes…) ; eux tuent les monstres qui s'en prennent à eux. Les neutres (endermen, piglins zombifiés) ne sont pas concernés.
-- **Sons** : l'explorateur a une voix de guerrier et un bruit de mailles sous son manteau quand il est touché ; le sorcier une voix de vieil homme et sa protection d'étoiles qui tinte.
-- **Commandes de test** : `/behemothmoon exiles` (ou `near`), `exiles far` (marchent aussi dans l'Overworld pour tester), `exiles next`. Œufs : *Exilé du Croissant* (groupe complet) et *Sorcier du Croissant*.
-- **Config** (`[exiles]`) : `enabled`, `min_days_between` (2), `max_days_between` (4), `visit_days` (1.5), `excluded_dimensions` (Overworld, stockage spatial AE2, dimension de poche d'Iron's Spells, Flying Stuff).
+  - **Mage** : 280 PV, armure 12, garde ses distances, **traits astraux** (16 dégâts qui ignorent l'armure + lenteur II + faiblesse II ; volée de 3 tous les 3 sorts), **téléportation** quand on l'approche, **soin** de l'explorateur (+50 PV).
+  - Ils se régénèrent hors combat (4 PV/s). Si l'explorateur meurt, la brouette se brise ; le mage finit le combat puis disparaît.
+- **Les monstres** : tout monstre hostile qui chasse les joueurs chasse aussi les explorateurs (zombies, squelettes, blazes, ghasts, slimes…) ; eux tuent les monstres qui s'en prennent à eux. Les neutres (endermen, piglins zombifiés) ne sont pas concernés.
+- **Sons** : l'explorateur a une voix de guerrier et un bruit de mailles sous son manteau quand il est touché ; le mage une voix de vieil homme et sa protection d'étoiles qui tinte.
+- **Commandes de test** : `/behemothmoon explorers` (ou `near`), `travellers far` (marchent aussi dans l'Overworld pour tester), `travellers next`. Œufs : *Explorateur du Croissant* (groupe complet) et *Mage du Croissant*.
+- **Config** (`[travellers]`) : `enabled`, `min_days_between` (2), `max_days_between` (4), `visit_days` (1.5), `excluded_dimensions` (Overworld, stockage spatial AE2, dimension de poche d'Iron's Spells, Flying Stuff).
 
 ### v2.6.2
 - **Brouette** : côté client, elle est dessinée exactement derrière les mains de l'explorateur (même position lissée, même rotation du corps) : plus de décalage ni de brouette « à côté » quand il tourne.
@@ -293,32 +293,44 @@ Tout s'applique **en direct**, sauf les réglages marqués `[WORLD RESTART]` (ch
 - **Dimensions** : les 11 dimensions du modpack ont chacune leur texte ; les dimensions techniques sont exclues (configurable).
 
 ### v2.6.3
-- **Sorcier redessiné** : vrai chapeau de mage (large bord, couronne en 4 étages qui se recourbe vers l'arrière, bande de laiton, boucle en croissant avec gemme violette), longs cheveux d'argent, barbe en mèches. Plus de capuche (et donc plus de trou dans la pointe).
+- **Mage redessiné** : vrai chapeau de mage (large bord, couronne en 4 étages qui se recourbe vers l'arrière, bande de laiton, boucle en croissant avec gemme violette), longs cheveux d'argent, barbe en mèches. Plus de capuche (et donc plus de trou dans la pointe).
 - **Plus de taches** : les étoiles et pièces posées au hasard sur les manteaux et la robe sont remplacées par des motifs réguliers (ourlet, piqûre de laiton, bande brodée sur le devant).
-- **PV inversés** : le sorcier a 280 PV, l'explorateur 200.
-- **Ils restent ensemble** : le sorcier suit l'explorateur de près (à moins de 3,5 blocs), ne voyage plus seul tant que l'explorateur est là, le rejoint par magie au-delà de 14 blocs ; en combat il ne s'éloigne jamais à plus de 6 blocs de lui et se téléporte **à côté de lui**. Chacun rejoint le combat de l'autre.
+- **PV inversés** : le mage a 280 PV, l'explorateur 200.
+- **Ils restent ensemble** : le mage suit l'explorateur de près (à moins de 3,5 blocs), ne voyage plus seul tant que l'explorateur est là, le rejoint par magie au-delà de 14 blocs ; en combat il ne s'éloigne jamais à plus de 6 blocs de lui et se téléporte **à côté de lui**. Chacun rejoint le combat de l'autre.
 
 ### v2.6.0 — le faisceau de l'autel
 - Il ne disparaît plus quand on lève la tête (il n'est plus « coupé » quand l'autel sort de l'écran).
 - Bien plus impressionnant : trois faisceaux l'un dans l'autre (halo turquoise large, faisceau, cœur blanc) qui respirent, des **anneaux de lumière** qui montent en tournant et se resserrent, une **double hélice** de particules, des particules aspirées depuis la dalle, des lueurs dans la hauteur, un bourdonnement, et une **onde de choc** de lumière + tonnerre au réveil. Le faisceau de départ de l'Émissaire utilise le même rendu.
 
 ### v2.6.4
-- **PV** : les exilés déjà présents dans un monde gardaient les PV max enregistrés avec eux (version précédente) ; au chargement, leurs PV max sont maintenant remis aux valeurs actuelles (sorcier 280, explorateur 200).
+- **PV** : les explorateurs déjà présents dans un monde gardaient les PV max enregistrés avec eux (version précédente) ; au chargement, leurs PV max sont maintenant remis aux valeurs actuelles (mage 280, explorateur 200).
 - **Brouette** : après un combat, l'explorateur revient se placer **entre les poignées**, dos à la brouette, et ne la reprend qu'à ce moment-là ; elle glisse alors doucement dans ses mains (plus de téléportation).
-- **Sorcier** : vraie animation de sort — il **arme son bâton** par-dessus l'épaule, puis le **pointe à l'horizontale vers l'ennemi** (la main glisse vers le pied du bâton pour ne pas traverser le bras), l'autre main ouverte ; il se tourne face à sa cible, reste immobile pendant qu'il vise, et le trait part **de l'orbe** au moment où le bâton pointe. Pour soigner l'explorateur, il pointe le bâton vers lui.
+- **Mage** : vraie animation de sort — il **arme son bâton** par-dessus l'épaule, puis le **pointe à l'horizontale vers l'ennemi** (la main glisse vers le pied du bâton pour ne pas traverser le bras), l'autre main ouverte ; il se tourne face à sa cible, reste immobile pendant qu'il vise, et le trait part **de l'orbe** au moment où le bâton pointe. Pour soigner l'explorateur, il pointe le bâton vers lui.
 - **Arrivée de l'Émissaire** :
   - **en grotte** : il attend que tu sortes jusqu'à midi ; ensuite il descend quand même **à la surface au-dessus de toi** et un message t'indique la direction pour remonter ;
   - **dans les airs** (élytres, vol) : il descend normalement au sol sous toi (tu le vois tomber) ;
   - **sur l'eau** (bateau, nage loin du rivage, rien que la mer autour) : l'étoile tombe dans la mer et sa roche **fait surgir une île** ronde (tuf, gravier, terre) où le cratère, le rocher de sélénite et le camp sont installés ; un message t'indique la direction.
 
 ### v2.6.5
-- **L'escorte de l'Émissaire** : les deux explorateurs du Croissant qui descendent avec lui sont maintenant **les mêmes éclaireurs que les exilés** des autres dimensions : même modèle (manteau, capuche, sabre au fourreau sur la hanche, sac et lanterne), mêmes **200 PV**.
-- **4 skins** dans le thème du Croissant, partagés par l'explorateur exilé et l'escorte : **violet** (l'original), **bleu nuit**, **prune** (écharpe cuivre, peau plus chaude), **cendre** (manteau lilas délavé par la route, peau plus grise). Chacun est tiré au hasard ; les deux explorateurs de l'escorte n'ont jamais le même.
+- **L'escorte de l'Émissaire** : les deux explorateurs du Croissant qui descendent avec lui sont maintenant **les mêmes éclaireurs que les explorateurs** des autres dimensions : même modèle (manteau, capuche, sabre au fourreau sur la hanche, sac et lanterne), mêmes **200 PV**.
+- **4 skins** dans le thème du Croissant, partagés par l'explorateur explorateur et l'escorte : **violet** (l'original), **bleu nuit**, **prune** (écharpe cuivre, peau plus chaude), **cendre** (manteau lilas délavé par la route, peau plus grise). Chacun est tiré au hasard ; les deux explorateurs de l'escorte n'ont jamais le même.
 - **L'Émissaire** : **300 PV** (texture inchangée).
-- Les PV max enregistrés par une ancienne version sont remis aux valeurs actuelles au chargement (escorte comme exilés).
+- Les PV max enregistrés par une ancienne version sont remis aux valeurs actuelles au chargement (escorte comme explorateurs).
+
+### v2.7.0
+- **Nouveau nom : les explorateurs du Croissant** (ce ne sont pas des exilés : ce sont des éclaireurs, un explorateur et un mage, envoyés par leur peuple chercher une terre où s'établir). Renommage complet, en jeu et dans le code :
+  - *Explorateur du Croissant / Crescent Explorer* (`behemothmoon:crescent_traveller`), *Mage du Croissant / Crescent Mage* (`behemothmoon:crescent_mage`), *Brouette des explorateurs* (`behemothmoon:crescent_cart`) ; œufs `crescent_traveller_spawn_egg` et `crescent_mage_spawn_egg` ;
+  - commande `/behemothmoon explorers [near|far|next]`, section de config `[explorers]` ;
+  - ⚠ les ids ont changé : ceux qui erraient dans un monde de test disparaissent (ils reviendront à la prochaine rencontre) ; les réglages de l'ancienne section `[exiles]` sont à recopier dans `[explorers]` si tu les avais modifiés.
+- **Le Super Kaelun Merchant** (ancien Marchand de la Lune) : un marchand du Peuple du Croissant, plus doué que les autres marchands de son peuple car lui seul voyage aussi facilement entre Béhémoon et notre monde. **150 PV**. Quand le Jour Heureux s'achève, il repart **comme l'Émissaire** : un faisceau s'ouvre sur lui (**violet**, la couleur du Croissant, avec ses anneaux), il reste un instant dans la lumière puis s'élève vers les étoiles. L'ancien nom par défaut « Moon Merchant » de la config est reconnu et remplacé automatiquement.
+- **Le portail (l'autel sélénien)** : un vrai **réveil** en deux temps.
+  - **3 secondes de charge** : des fils de lumière descendent des quatre couronnes, des particules tournent en spirale vers l'autel, un grondement monte, le faisceau naît fin et vacillant et **tout ce qui est autour est lentement attiré** vers l'autel.
+  - **L'explosion de lumière** : flash, tonnerre, souffle (sans dégâts), le faisceau **jaillit plus large** puis se stabilise, une **onde de choc lumineuse** roule sur le sol jusqu'à ~14 blocs, et **toutes les créatures et objets à moins de 12 blocs sont projetés en arrière** (moins fort de loin, joueurs compris sauf en vol créatif).
+  - **L'aura** : un grand halo turquoise tourne lentement sur la dalle, avec un anneau de runes qui tourne dans l'autre sens à son bord et un cœur lumineux au centre, qui respirent avec le faisceau.
+  - Les Chroniques préviennent : « Recule-toi : son réveil repousse tout ce qui l'entoure. »
 
 ## 🗺 Feuille de route (idées notées pour plus tard)
 - **La dimension Béhémoon** (endgame) : trois biomes aux transitions propres — Séléniens (plaines, forêts, rivières turquoise, deux soleils, Jardin de Jade et Temple du Grand Gardien, villages avec métiers, écuries, ateliers de magie, fermes, forges, mine), Peuple du Croissant (Mers de Régolithe violettes et transparentes, ciel gris/orange, arbres violets, camps sur îles, bateaux, marchés ; marchand, explorateur, assassin, mage ; l'ancien chef devenu monstre des grottes), Légion Écarlate (terre morne, ciel rouge, lacs de lave, dragons, arbres rouge sang, camps de guerre, navires sur une mer rouge, prisons de Séléniens, donjon de Korvath et Ysmera, château du Chef des Légions). Eau turquoise / violette / rouge. Cela veut dire : **nouveaux blocs, bois, arbres et pousses, minerais, mobs passifs et hostiles, nouvelles mécaniques**.
 - **Khar'Zuul, le Cœur Noir** : île flottante, accessible après le Chef des Légions et ses deux bras (livre + carte).
-- **Exilés du Croissant** : ✅ faits en v2.6.0 (à enrichir : textes propres à chacune des 11 dimensions du modpack).
+- **Explorateurs du Croissant** : ✅ faits en v2.6.0 (à enrichir : textes propres à chacune des 11 dimensions du modpack).
 - Lueur de l'armure sous Epic Fight (connu, non bloquant).

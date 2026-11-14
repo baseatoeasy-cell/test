@@ -24,7 +24,8 @@ public class SelenianBeamRenderer extends EntityRenderer<SelenianBeam> {
         }
         poseStack.pushPose();
         poseStack.translate(-0.5, 0.0, -0.5); // the light is centred on (0.5, 0.5)
-        SelenianLight.render(poseStack, buffers, partialTick, beam.level().getGameTime(), 0, s);
+        SelenianLight.render(poseStack, buffers, partialTick, beam.level().getGameTime(), 0, s,
+                beam.colour() == SelenianBeam.VIOLET ? SelenianLight.VIOLET : SelenianLight.TURQUOISE);
         poseStack.popPose();
     }
 
