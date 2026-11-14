@@ -167,7 +167,8 @@ public class SeafarerModel<T extends Mob & Seafarer> extends HumanoidModel<T> {
         }
 
         // ---- sword fighting: guard stance between blows, keyframed cuts (MeleeMoves)
-        boolean twoHanded = sword && main.getItem() == dev.thievestides.ThievesTides.GREAT_SABER.get();
+        boolean twoHanded = sword && main.getItem() == dev.thievestides.ThievesTides.GREAT_SABER.get()
+                && (entity instanceof dev.thievestides.entity.GrandCorsairEntity || entity instanceof dev.thievestides.entity.NavyCommanderEntity);
         boolean melee = MeleeMoves.has(anim);
         if (sword && !put && (melee || entity.isAggressive())) {
             float[] pose = melee ? MeleeMoves.sample(anim, p, twoHanded) : (twoHanded ? MeleeMoves.GUARD_2H : MeleeMoves.GUARD_1H);

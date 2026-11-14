@@ -163,7 +163,7 @@ public class MerchantEntity extends PathfinderMob implements Seafarer, Merchant 
     @Override
     public void notifyTrade(MerchantOffer offer) {
         offer.increaseUses();
-        playSound(SoundEvents.VILLAGER_YES, 0.8F, 1.0F);
+        playSound(SoundEvents.EXPERIENCE_ORB_PICKUP, 0.5F, 0.7F);
     }
 
     @Override
@@ -184,7 +184,7 @@ public class MerchantEntity extends PathfinderMob implements Seafarer, Merchant 
 
     @Override
     public SoundEvent getNotifyTradeSound() {
-        return SoundEvents.VILLAGER_YES;
+        return SoundEvents.EXPERIENCE_ORB_PICKUP;
     }
 
     @Override
@@ -215,11 +215,11 @@ public class MerchantEntity extends PathfinderMob implements Seafarer, Merchant 
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return SoundEvents.VILLAGER_HURT;
+        return SoundEvents.PLAYER_HURT;
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.VILLAGER_DEATH;
+        return SoundEvents.PLAYER_DEATH;
     }
 }

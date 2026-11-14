@@ -25,7 +25,7 @@ public class NavySwordsmanEntity extends NavyEntity {
 
     @Override
     protected void registerAttackGoals() {
-        goalSelector.addGoal(2, new SaberAttackGoal(this, 1.15, 24, () -> true, SLASH_R, SLASH_L, THRUST));
+        goalSelector.addGoal(2, new SaberAttackGoal(this, 1.2, 15, () -> true, SLASH_R, THRUST, SLASH_L, OVERHEAD));
     }
 
     @Override

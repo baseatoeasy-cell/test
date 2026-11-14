@@ -50,7 +50,7 @@ public class NavyOfficerEntity extends NavyEntity implements Merchant {
 
     @Override
     protected void registerAttackGoals() {
-        goalSelector.addGoal(2, new SaberAttackGoal(this, 1.15, 22, () -> true, SLASH_R, SLASH_L, THRUST));
+        goalSelector.addGoal(2, new SaberAttackGoal(this, 1.2, 13, () -> true, FLOURISH, THRUST, SLASH_R, SLASH_L));
     }
 
     @Override
@@ -71,16 +71,6 @@ public class NavyOfficerEntity extends NavyEntity implements Merchant {
 
     private boolean isFoe(LivingEntity e) {
         return e == getTarget() || e instanceof PirateEntity || (e instanceof Enemy && !(e instanceof NavyEntity));
-    }
-
-    @Override
-    public void playAnim(int anim) {
-        super.playAnim(anim);
-        if (anim == LUNGE && getTarget() != null) {
-            Vec3 dir = getTarget().position().subtract(position()).normalize();
-            setDeltaMovement(getDeltaMovement().add(dir.x * 0.7, 0.12, dir.z * 0.7));
-            hasImpulse = true;
-        }
     }
 
     @Override
@@ -145,7 +135,7 @@ public class NavyOfficerEntity extends NavyEntity implements Merchant {
     @Override
     public void notifyTrade(MerchantOffer offer) {
         offer.increaseUses();
-        playSound(SoundEvents.VILLAGER_YES, 0.8F, 0.8F);
+        playSound(SoundEvents.EXPERIENCE_ORB_PICKUP, 0.8F, 0.8F);
     }
 
     @Override
@@ -166,7 +156,7 @@ public class NavyOfficerEntity extends NavyEntity implements Merchant {
 
     @Override
     public SoundEvent getNotifyTradeSound() {
-        return SoundEvents.VILLAGER_YES;
+        return SoundEvents.EXPERIENCE_ORB_PICKUP;
     }
 
     @Override

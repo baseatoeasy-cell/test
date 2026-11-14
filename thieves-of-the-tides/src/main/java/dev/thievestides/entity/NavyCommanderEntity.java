@@ -35,8 +35,8 @@ public class NavyCommanderEntity extends NavyEntity {
 
     @Override
     protected void registerAttackGoals() {
-        goalSelector.addGoal(2, new SaberAttackGoal(this, 1.2, 20, () -> !gunMode, SLASH_R, THRUST, SLASH_L, OVERHEAD));
-        goalSelector.addGoal(2, new GunAttackGoal(this, 1.0, 26.0F, 20, 55, () -> gunMode));
+        goalSelector.addGoal(2, new SaberAttackGoal(this, 1.25, 17, () -> !gunMode, CLEAVE, THRUST, SWEEP, SWEEP));
+        goalSelector.addGoal(2, new GunAttackGoal(this, 1.0, 32.0F, 18, 50, () -> gunMode));
     }
 
     @Override
@@ -57,7 +57,7 @@ public class NavyCommanderEntity extends NavyEntity {
 
     @Override
     public void fireGun(LivingEntity target) {
-        Guns.shoot(this, target, 12.0F, 3.8F, 2.0F, true);
+        Guns.shoot(this, target, 12.0F, 4.2F, 1.0F, true);
     }
 
     @Override
@@ -66,8 +66,8 @@ public class NavyCommanderEntity extends NavyEntity {
         LivingEntity target = getTarget();
         if (target == null || !target.isAlive()) return;
         double d2 = distanceToSqr(target);
-        boolean want = gunMode ? d2 > 30.0 : d2 > 72.0;
-        if (want != gunMode) {
+        boolean want = gunMode ? d2 > 5.5 * 5.5 : d2 > 6.5 * 6.5;   // musket beyond 6 blocks, great saber within 6
+        if (want != gunMode && crew().anim == 0) {
             gunMode = want;
             setAiming(false);
             setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(gunMode ? ThievesTides.MUSKET.get() : ThievesTides.GREAT_SABER.get()));
