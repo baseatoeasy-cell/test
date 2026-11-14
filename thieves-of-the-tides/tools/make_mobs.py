@@ -34,12 +34,17 @@ FACE = [
     ".....dLLLLd.....",
     "......dddd......",
 ]
+# Beards painted on the face (16 px wide, rows 10..15). J dark hair, H hair, K light hair, y/Y stubble. The mouth (row 13) and the
+# lower lip (row 14, x 6..9) stay visible. Size goes with rank: tier 1 < 2 < 3 < 4 (the strongest has the biggest beard).
 BEARDS = {
-    "stubble": ["", "", "", "", "", "", "", "", "", "", "", "xx..........xx", "xxxx......xxxx", "xxx........xxx", "xxxx......xxxx", "xxxxxxxxxxxxxx"],
-    "mustache": ["", "", "", "", "", "", "", "", "", "", "", "", "...HHHHHHHH...", "..HH......HH..", "", ""],
-    "goatee": ["", "", "", "", "", "", "", "", "", "", "", "", "...HHHHHHHH...", "...HH....HH...", "....HHHHHH....", ".....HHHH....."],
-    "full": ["", "", "", "", "", "", "", "", "", "", "HH..........HH", "HHH........HHH", "HHHHHHHHHHHHHH", "HHHH......HHHH", "HHHHHHHHHHHHHH", "HHHHHHHHHHHHHH"],
+    "stubble": ["", "y..............y", "yy............yy", "yYy...yyyy...yYy", "yYyy.y....y.yyYy", "Yyyy.yy..yy.yyyY", ".yYyyyYyyYyyyYy."],
+    "mustache": ["", "", "....JHHKKHHJ....", "...JH......HJ...", "...J........J...", ""],
+    "goatee": ["", "", "....JHHKKHHJ....", "....H......H....", "....JH....HJ....", ".....JHKKHJ....."],
+    "short": ["J..............J", "JJ............JJ", "JHJ.JHHKKHHJ.JHJ", "JHHJH......HJHHJ", "JHHHJH....HJHHHJ", ".JHHHHKKKKHHHHJ."],
+    "full": ["JJ............JJ", "JHJ..........JHJ", "JHHJJHHKKHHJJHHJ", "JHHHH......HHHHJ", "JHHHKH....HKHHHJ", "JHHHHHKKKKHHHHHJ"],
+    "grand": ["JHJ..........JHJ", "JHHJ........JHHJ", "JHHHJHHKKHHJHHHJ", "JHKHH......HHKHJ", "JHHKHH....HHKHHJ", "JHHHHHKKKKHHHHHJ"],
 }
+BEARD_TIER = {"none": 0, "stubble": 1, "mustache": 1, "goatee": 1, "short": 2, "full": 3, "grand": 4}
 
 
 def face_palette(v):
@@ -47,7 +52,8 @@ def face_palette(v):
     hair = v["hair"]
     return {".": skin, "l": shade(skin, 0.25), "d": shade(skin, -0.22), "D": shade(skin, -0.45), "n": shade(skin, -0.32), "h": shade(skin, 0.2),
             "w": (238, 238, 234), "W": (206, 206, 208), "i": v.get("eyes", (70, 110, 150)), "I": (26, 24, 30), "b": shade(hair, -0.1),
-            "m": (92, 40, 38), "L": shade(skin, -0.12), "x": mix(skin, hair, 0.42), "H": hair, "s": (176, 96, 88), "r": mix(skin, (220, 110, 100), 0.5)}
+            "m": (92, 40, 38), "L": shade(skin, -0.12), "x": mix(skin, hair, 0.42), "H": hair, "s": (176, 96, 88), "r": mix(skin, (220, 110, 100), 0.5),
+            "J": shade(hair, -0.3), "K": shade(hair, 0.22 if sum(hair) > 200 else 0.34), "y": mix(skin, hair, 0.28), "Y": mix(skin, hair, 0.45)}
 
 
 def paint_head(sk, v):
@@ -68,8 +74,9 @@ def paint_head(sk, v):
         for x in (3, 6, 9, 12):
             f.put(x, 3, hair)
     beard = v.get("beard", "none")
+    tier = BEARD_TIER.get(beard, 0)
     if beard in BEARDS:
-        f.rows(BEARDS[beard], pal, ox=1)
+        f.rows(BEARDS[beard], pal, oy=10)
     if v.get("scar"):
         for i in range(6):
             f.put(11 + i // 2, 9 + i, pal["s"])
@@ -85,10 +92,16 @@ def paint_head(sk, v):
             f.rect(0, 0, 16, 5, lambda x, y: sk.noise(hair, 5))
             f.rect(5, 5, 7, 10, hair)
             f.rect(10, 5, 16, 14 if style == "long" else 9, lambda x, y: sk.noise(hair, 5))
-        if beard == "full":
-            f.rect(0, 10, 7, 16, lambda x, y: sk.noise(hair, 4))
+        # jaw on the sides: the front edge of the side faces is x 0..
+        if tier >= 2:
+            for y in range(10 if tier >= 3 else 11, 16):
+                w = 2 + (y - 9) // 2 + (1 if tier >= 3 else 0)
+                for x in range(w):
+                    f.put(x, y, pal["J"] if x == w - 1 else pal["H"] if (x + y) % 3 else pal["K"])
         elif beard == "stubble":
-            f.rect(0, 11, 6, 16, pal["x"])
+            for y in range(12, 16):
+                for x in range(4):
+                    f.put(x, y, pal["y"] if (x + y) % 2 else pal["Y"])
     f = sk.f("head", "back")
     f.fill(lambda x, y: sk.noise(skin, 3))
     if style != "bald":
@@ -121,10 +134,63 @@ def paint_head(sk, v):
             f.put(x, 6 if patch == "R" else 6, BLACK) if (x < ox or x >= ox + 6) else None
         for side in ("left", "right", "back"):
             sk.f("hat", side).rect(0, 6, 16, 7, BLACK)
-    if beard == "full" and not sk.has("beard"):
+    # overlay layer: a little volume on the jaw line for tier 2+ (inner part left clear so the face shows through)
+    if tier >= 2:
         f = sk.f("hat", "front")
-        f.rect(1, 11, 15, 16, lambda x, y: sk.noise(hair, 5))
-        f.rect(5, 12, 11, 13, (0, 0, 0, 0))
+        rows = BEARDS[beard]
+        for j, line in enumerate(rows):
+            for i, ch in enumerate(line):
+                edge = i <= 2 or i >= 13 or j == 5
+                if ch in "JHK" and edge:
+                    f.put(i, 10 + j, pal[ch])
+    if tier >= 3:
+        paint_beard_cubes(sk, v, pal, tier)
+
+
+def paint_beard_cubes(sk, v, pal, tier):
+    """3D beard below the chin (tier 3) or long braided beard (tier 4): hair strands, no noise, shaped with transparency."""
+    J, H, K = pal["J"], pal["H"], pal["K"]
+    if sk.has("beard_chin"):
+        tones = [H, K, H, J, H, K, K, H, J, H, H, K, H, J, K, H, H, J]
+        jit = [0, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 0, 1, 0, 1]
+        for side in ("front", "back", "left", "right", "top", "bottom"):
+            f = sk.f("beard_chin", side)
+            W, Hh = f.W, f.H
+            for y in range(Hh):
+                for x in range(W):
+                    c = tones[(x * 7 + (y // 3)) % len(tones)]
+                    if y >= Hh - 2:
+                        c = J if c != K else H
+                    if side == "front":
+                        cx = (x + 0.5 - W / 2) / (W / 2)
+                        bottom = Hh - (cx * cx) * Hh * (0.55 if tier == 3 else 0.4) - jit[x % len(jit)]
+                        if tier == 4 and abs(cx) < 0.16 and y > Hh * 0.75:
+                            bottom = Hh * 0.75
+                        if y + 0.5 > bottom:
+                            c = (0, 0, 0, 0)
+                        elif y + 1.5 > bottom:
+                            c = J
+                    f.put(x, y, c)
+    if sk.has("mustache"):
+        for side in ("front", "back", "left", "right", "top", "bottom"):
+            f = sk.f("mustache", side)
+            for y in range(f.H):
+                for x in range(f.W):
+                    end = x < 2 or x >= f.W - 2
+                    if side == "front" and end and y == 0:
+                        f.put(x, y, (0, 0, 0, 0))
+                        continue
+                    f.put(x, y, K if (side == "front" and y == 0) else H if (x // 2) % 2 else J)
+    for n in ("braid_l", "braid_r"):
+        if sk.has(n):
+            def fn(f, name):
+                for y in range(f.H):
+                    for x in range(f.W):
+                        f.put(x, y, J if (x + y // 2) % 3 == 0 else H if (y // 2) % 2 else K)
+            sk.all(n, fn)
+    for n in ("braid_ring_l", "braid_ring_r"):
+        if sk.has(n):
+            solid(sk, n, GOLD, "metal")
 
 
 def cloth(sk, color, x, y, folds=True):
@@ -373,7 +439,7 @@ def paint_accessories(sk, v):
     hat_trim = v.get("hat_trim", trim)
     for name, c in sk.cubes.items():
         m = c.mat
-        if m in ("head", "hat", "body", "jacket") or m.endswith(("_arm", "_leg", "_sleeve", "_boot")):
+        if m in ("head", "hat", "body", "jacket", "beardx") or m.endswith(("_arm", "_leg", "_sleeve", "_boot")):
             continue
         if m == "wrap":
             solid(sk, name, wrap)
@@ -654,8 +720,20 @@ def bootcuffs():
             Part("bootcuff_l", "left_leg", cubes=[Cube("bootcuff_l", -2, 4, -2, 4, 2, 4, 0.75, mat="bootcuff")])]
 
 
-def beard(h=4):
-    return [Part("beard", "head", cubes=[Cube("beard", -3, -3, -5, 6, h, 1, (0.3, 0, -0.1), mat="hair")])]
+def beard(tier):
+    """3D beard for the high ranks: tier 3 = full beard just past the chin, tier 4 = long beard with two braids and gold rings."""
+    if tier < 3:
+        return []
+    cubes = [Cube("mustache", -3, -2.3, -4.75, 6, 1, 1, (0.15, -0.15, -0.2), mat="beardx")]
+    if tier == 3:
+        cubes.append(Cube("beard_chin", -3, -0.6, -4.9, 6, 3, 1, (0.0, 0.0, 0.0), mat="beardx"))
+    else:
+        cubes.append(Cube("beard_chin", -3.5, -0.6, -5.0, 7, 6, 1, (0.0, 0.0, 0.0), mat="beardx"))
+        cubes.append(Cube("braid_l", 0.4, 4.6, -4.8, 1, 4, 1, (0.05, 0, 0.05), mat="beardx"))
+        cubes.append(Cube("braid_r", -1.4, 4.6, -4.8, 1, 4, 1, (0.05, 0, 0.05), mat="beardx"))
+        cubes.append(Cube("braid_ring_l", 0.4, 7.0, -4.8, 1, 1, 1, (0.25, 0, 0.25), mat="beardx"))
+        cubes.append(Cube("braid_ring_r", -1.4, 7.0, -4.8, 1, 1, 1, (0.25, 0, 0.25), mat="beardx"))
+    return [Part("beard", "head", cubes=cubes)]
 
 
 def tricorne(feather=True):
@@ -701,23 +779,23 @@ def extras():
 
 # ------------------------------------------------------------------ styles
 def style_pirate():
-    return base_parts(hat=0.28) + bootcuffs() + bandana() + extras() + beard(4) + sash() + scabbard(8) + bottle()
+    return base_parts(hat=0.28) + bootcuffs() + bandana() + extras() + sash() + scabbard(8) + bottle()
 
 
 def style_gunner():
-    return (base_parts() + round_hat(14, 3, feather=True) + extras() + beard(4) + sash(False) + holster() + bottle()
+    return (base_parts() + round_hat(14, 3, feather=True) + extras() + sash(False) + holster() + bottle()
             + [Part("pouch", "body", cubes=[Cube("pouch", 1, 6, -3, 2, 2, 1, (0.1, 0, -0.2), mat="leather")])])
 
 
 def style_captain():
-    return (base_parts(0.35) + tricorne() + extras() + beard(5) + sash() + tails(8) + cape(12, 18) + epaulettes() + cuffs() + bootcuffs()
+    return (base_parts(0.35) + tricorne() + extras() + beard(3) + sash() + tails(8) + cape(12, 18) + epaulettes() + cuffs() + bootcuffs()
             + scabbard(10) + [Part("buckle", "body", cubes=[Cube("buckle", -1, 9, -3, 2, 2, 1, (0.1, 0.1, -0.2), mat="gold")])])
 
 
 def style_corsair():
     return (base_parts(0.4) + round_hat(18, 4, (-0.08, 0, 0.1), feather=True)
             + [Part("feather2", "hat_brim", (2.2, -1.5, 2.2), (-0.95, 0.5, 0.2), [Cube("feather2", 0, -10, -2, 0, 11, 8, mat="feather")])]
-            + extras() + beard(5) + sash() + tails(9) + cape(14, 21) + cuffs(0.8) + bootcuffs() + scabbard(11, (5.0, 9.5, 0.2)) + holster() + bottle()
+            + extras() + beard(4) + sash() + tails(9) + cape(14, 21) + cuffs(0.8) + bootcuffs() + scabbard(11, (5.0, 9.5, 0.2)) + holster() + bottle()
             + [Part("collar", "body", cubes=[Cube("collar", -5, -1, -3, 10, 3, 6, (0.2, 0, 0), mat="fur")]),
                Part("breastplate", "body", cubes=[Cube("breastplate", -4, 1, -2, 8, 8, 4, 0.8)]),
                Part("pauldron_r", "right_arm", (0, 0, 0), (0, 0, -0.12), [Cube("pauldron_r", -4, -3, -3, 5, 3, 6, (0.1, 0, -0.3), mat="pauldron")]),
@@ -732,16 +810,16 @@ def style_marine():
     return (base_parts() + [Part("shako", "head", (0, -8.1, 0), cubes=[Cube("shako", -4, -6, -4, 8, 6, 8, (-0.45, 0, -0.45)),
                                                                      Cube("visor", -4, -1, -7, 8, 1, 3, (-0.4, -0.35, 0), mat="leather"),
                                                                      Cube("pompom", -1, -9, -4, 2, 3, 2, (-0.2, 0, -0.5))])]
-            + extras() + beard(3) + epaulettes("epaulette", False) + cuffs(0.5) + scabbard(8)
+            + extras() + epaulettes("epaulette", False) + cuffs(0.5) + scabbard(8)
             + [Part("pack", "body", cubes=[Cube("pack", -3, 1, 2, 6, 7, 3, (0, 0, -0.3)), Cube("bedroll", -4, -1, 2, 8, 2, 3, (-0.2, -0.1, -0.3))])])
 
 
 def style_officer():
-    return (base_parts(0.35) + bicorne(False) + extras() + beard(3) + sash() + tails(7) + epaulettes() + cuffs() + bootcuffs() + scabbard(12, (4.8, 9.2, 0.2)))
+    return (base_parts(0.35) + bicorne(False) + extras() + sash() + tails(7) + epaulettes() + cuffs() + bootcuffs() + scabbard(12, (4.8, 9.2, 0.2)))
 
 
 def style_commander():
-    return (base_parts(0.4) + bicorne(True) + extras() + beard(4) + sash() + tails(8) + cape(13, 20) + epaulettes() + cuffs(0.7) + bootcuffs()
+    return (base_parts(0.4) + bicorne(True) + extras() + beard(3) + sash() + tails(8) + cape(13, 20) + epaulettes() + cuffs(0.7) + bootcuffs()
             + scabbard(12, (4.9, 9.2, 0.2))
             + [Part("musket_back", "body", (0, 5, 3.4), (0, 0, 0.55), [Cube("musket_stock", -1, -9, 0, 2, 7, 1, (-0.2, 0, 0), mat="gun_wood"),
                                                                       Cube("musket_barrel", -0.5, -2, 0, 1, 13, 1, (0, 0, -0.1), mat="gun_steel")])])
@@ -751,7 +829,7 @@ def style_merchant():
     return (base_parts(0.35) + [Part("beret", "head", (0, -8.0, 0), (0.05, 0, 0.14), [Cube("beret", -6, -2, -6, 12, 2, 12, (0, -0.2, 0)),
                                                                                     Cube("beret_band", -4, -1, -4, 8, 1, 8, 0.35, mat="band")]),
                                 Part("feather", "beret", (4.0, -1.5, 0.5), (-0.6, 0.1, 0.5), [Cube("feather", 0, -9, -2, 0, 10, 7)])]
-            + extras() + beard(4)
+            + extras()
             + [Part("belly", "body", cubes=[Cube("belly", -4, 5, -4, 8, 6, 2, (0.25, 0, 0))]),
                Part("purse", "body", (3.4, 10.4, -3.2), (0, 0, -0.1), [Cube("purse", -1, 0, -1, 2, 3, 2, (0, 0, -0.2))]),
                Part("robe_r", "right_leg", cubes=[Cube("robe_r", -2, 0, -2, 4, 9, 4, (0.5, 0, 0.6), mat="robe")]),
@@ -875,6 +953,22 @@ STYLES = {
           sash=(230, 130, 40), flags=B_FEATHER | B_BEARD),
     ]),
 }
+
+# Beard by rank (bigger beard = stronger): pirates < captains < Grand Corsairs, marines < officers < commanders, merchants small.
+RANK_BEARDS = {
+    "pirate": ["stubble", "short", "goatee", "mustache", "none", "short"],
+    "pirate_gunner": ["stubble", "short", "mustache", "goatee"],
+    "pirate_captain": ["full", "full", "full", "full"],
+    "grand_corsair": ["grand", "grand", "grand"],
+    "marine": ["none", "mustache", "none", "stubble"],
+    "navy_officer": ["short", "short", "short"],
+    "navy_commander": ["full", "full"],
+    "merchant": ["mustache", "goatee", "goatee", "mustache"],
+}
+for _name, (_b, _vs) in STYLES.items():
+    for _v, _beard in zip(_vs, RANK_BEARDS[_name]):
+        _v["beard"] = _beard
+        _v["flags"] = (_v.get("flags", 0) & ~B_BEARD) | (B_BEARD if BEARD_TIER[_beard] >= 3 else 0)
 
 POSES = {
     "idle": {"right_arm": (0, 0, 0.12), "left_arm": (0, 0, -0.12)},

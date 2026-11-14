@@ -45,6 +45,15 @@ public class MusketBallEntity extends ThrowableProjectile {
         }
     }
 
+    /** Balls pass through the shooter's own side (pirates, Navy). */
+    @Override
+    protected boolean canHitEntity(Entity e) {
+        Entity owner = getOwner();
+        if (owner instanceof PirateEntity && e instanceof PirateEntity) return false;
+        if (owner instanceof NavyEntity && e instanceof NavyEntity) return false;
+        return super.canHitEntity(e);
+    }
+
     @Override
     protected void onHitEntity(EntityHitResult result) {
         super.onHitEntity(result);

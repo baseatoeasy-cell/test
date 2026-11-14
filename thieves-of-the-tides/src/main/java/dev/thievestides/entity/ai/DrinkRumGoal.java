@@ -12,7 +12,10 @@ import net.minecraft.world.item.ItemStack;
 
 import java.util.EnumSet;
 
-/** Wounded in a fight: a swig of rum heals and gives a short boost. */
+/**
+ * Wounded in a fight: a swig of rum heals and gives a short boost. Pirates are used to it: only the good effects,
+ * none of the nausea or slowness a player gets from the bottle.
+ */
 public class DrinkRumGoal extends Goal {
     private final PathfinderMob mob;
     private final Seafarer crew;
@@ -59,6 +62,10 @@ public class DrinkRumGoal extends Goal {
             mob.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 400, 0));
             mob.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 400, 0));
             mob.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 400, 0));
+            mob.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 100, 0));
+            for (var bad : new net.minecraft.world.effect.MobEffect[]{MobEffects.CONFUSION, MobEffects.MOVEMENT_SLOWDOWN, MobEffects.WEAKNESS, MobEffects.BLINDNESS}) {
+                mob.removeEffect(bad);
+            }
             crew.useRum();
         }
     }

@@ -29,7 +29,7 @@ public class PirateGunnerEntity extends PirateEntity {
 
     @Override
     protected void registerAttackGoal() {
-        goalSelector.addGoal(2, new GunAttackGoal(this, 1.0, 17.0F, 22, 52, () -> true));
+        goalSelector.addGoal(2, new GunAttackGoal(this, 1.0, 20.0F, 18, 46, () -> true).keepDistance(4.0F));
     }
 
     @Override
@@ -40,6 +40,6 @@ public class PirateGunnerEntity extends PirateEntity {
 
     @Override
     public void fireGun(LivingEntity target) {
-        Guns.shoot(this, target, 6.0F, 3.0F, 7 - level().getDifficulty().getId() * 1.5F, false);
+        Guns.shoot(this, target, 6.0F, 3.2F, 2.6F - level().getDifficulty().getId() * 0.4F, false);
     }
 }

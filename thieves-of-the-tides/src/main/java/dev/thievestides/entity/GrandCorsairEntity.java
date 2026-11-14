@@ -17,8 +17,8 @@ import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 
 /**
- * Grand Corsair: above the captains, commands the men-of-war. Tall, rich and experienced: pistol at range,
- * saber up close, and several bottles of rum to get back on his feet.
+ * Grand Corsair: above the captains, commands the men-of-war. Tall, rich and experienced: musket beyond 6 blocks,
+ * two-handed great saber within 6 blocks, and several bottles of rum to get back on his feet.
  */
 public class GrandCorsairEntity extends PirateCaptainEntity {
     private boolean gunMode;
@@ -75,8 +75,8 @@ public class GrandCorsairEntity extends PirateCaptainEntity {
 
     @Override
     protected void registerAttackGoal() {
-        goalSelector.addGoal(2, new SaberAttackGoal(this, 1.25, 18, () -> !gunMode, SLASH_R, SLASH_L, THRUST, OVERHEAD));
-        goalSelector.addGoal(2, new GunAttackGoal(this, 1.1, 24.0F, 16, 40, () -> gunMode));
+        goalSelector.addGoal(2, new SaberAttackGoal(this, 1.3, 17, () -> !gunMode, CLEAVE, SWEEP, THRUST, SPIN, SWEEP));
+        goalSelector.addGoal(2, new GunAttackGoal(this, 1.0, 30.0F, 18, 48, () -> gunMode));
     }
 
     @Override
@@ -86,14 +86,14 @@ public class GrandCorsairEntity extends PirateCaptainEntity {
     }
 
     private ItemStack saber() {
-        ItemStack saber = new ItemStack(ThievesTides.CAPTAIN_SABER.get());
+        ItemStack saber = new ItemStack(ThievesTides.GREAT_SABER.get());
         saber.enchant(Enchantments.SHARPNESS, 2);
         return saber;
     }
 
     @Override
     public void fireGun(LivingEntity target) {
-        Guns.shoot(this, target, 9.0F, 3.4F, 3.0F, false);
+        Guns.shoot(this, target, 14.0F, 4.2F, 1.4F, true);
     }
 
     @Override
@@ -102,17 +102,18 @@ public class GrandCorsairEntity extends PirateCaptainEntity {
         LivingEntity target = getTarget();
         if (target == null || !target.isAlive()) return;
         double d2 = distanceToSqr(target);
-        boolean want = gunMode ? d2 > 30.0 : d2 > 72.0;     // pistol beyond ~8 blocks, saber within ~5.5
+        boolean want = gunMode ? d2 > 5.5 * 5.5 : d2 > 6.5 * 6.5;  // musket beyond 6 blocks, great saber within 6 (a little margin both ways)
         if (want != gunMode && crew().anim == 0) {
             gunMode = want;
             setAiming(false);
-            setItemSlot(EquipmentSlot.MAINHAND, gunMode ? new ItemStack(ThievesTides.FLINTLOCK.get()) : saber());
+            setItemSlot(EquipmentSlot.MAINHAND, gunMode ? new ItemStack(ThievesTides.MUSKET.get()) : saber());
+            playSound(gunMode ? net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_IRON : net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_CHAIN, 0.8F, 0.8F);
         }
     }
 
     @Override
     protected void dropCustomDeathLoot(net.minecraft.world.damagesource.DamageSource source, int looting, boolean hitByPlayer) {
         super.dropCustomDeathLoot(source, looting, hitByPlayer);
-        if (hitByPlayer && random.nextFloat() < 0.35F) spawnAtLocation(new ItemStack(ThievesTides.CAPTAIN_SABER.get()));
+        if (hitByPlayer && random.nextFloat() < 0.35F) spawnAtLocation(new ItemStack(ThievesTides.GREAT_SABER.get()));
     }
 }

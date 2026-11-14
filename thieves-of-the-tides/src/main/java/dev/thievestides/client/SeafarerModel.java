@@ -87,6 +87,9 @@ public class SeafarerModel<T extends Mob & Seafarer> extends HumanoidModel<T> {
         boolean sword = main.getItem() instanceof SwordItem;
         boolean put = entity.isSheathed();
         rightArmPose = main.isEmpty() || (put && (sword || gun)) ? ArmPose.EMPTY : ArmPose.ITEM;
+        rightLeg.z = leftLeg.z = 0.0F;
+        rightLeg.y = leftLeg.y = 12.0F;
+        body.xRot = 0.0F;
         leftArmPose = entity.getOffhandItem().isEmpty() ? ArmPose.EMPTY : ArmPose.ITEM;
         attackTime = 0.0F;
         for (ModelPart part : new ModelPart[]{cape, tailBack, tailL, tailR, tailFl, tailFr, sashTail, knotR, knotL, feather, feather2}) {
@@ -163,8 +166,42 @@ public class SeafarerModel<T extends Mob & Seafarer> extends HumanoidModel<T> {
             }
         }
 
+        // ---- sword fighting: guard stance between blows, keyframed cuts (MeleeMoves)
+        boolean twoHanded = sword && main.getItem() == dev.thievestides.ThievesTides.GREAT_SABER.get();
+        boolean melee = MeleeMoves.has(anim);
+        if (sword && !put && (melee || entity.isAggressive())) {
+            float[] pose = melee ? MeleeMoves.sample(anim, p, twoHanded) : (twoHanded ? MeleeMoves.GUARD_2H : MeleeMoves.GUARD_1H);
+            float moving = Mth.clamp(limbSwingAmount * 2.5F, 0.0F, 1.0F);
+            float breathe = Mth.sin(age * 0.09F) * 0.04F;
+            rightArm.xRot = pose[0] + breathe;
+            rightArm.yRot = pose[1];
+            rightArm.zRot = pose[2];
+            leftArm.xRot = pose[3] + (twoHanded ? breathe : 0.0F);
+            leftArm.yRot = pose[4];
+            leftArm.zRot = pose[5];
+            float bodyY = pose[6];
+            body.xRot = pose[7];
+            head.xRot += pose[7] * 0.6F;
+            if (!(entity.getVehicle() instanceof ShipEntity)) {
+                rightLeg.xRot = Mth.lerp(melee ? 0.85F : 1.0F - moving, rightLeg.xRot, pose[8]);
+                leftLeg.xRot = Mth.lerp(melee ? 0.85F : 1.0F - moving, leftLeg.xRot, pose[9]);
+                if (body.xRot != 0.0F) {
+                    // lean from the hips: keep the legs under the body
+                    rightLeg.z = leftLeg.z = Mth.sin(body.xRot) * 12.0F;
+                    rightLeg.y = leftLeg.y = 12.0F * Mth.cos(body.xRot);
+                }
+            }
+            twist(bodyY);
+            if (twoHanded) {
+                // second hand on the grip: follow the right hand
+                leftArm.xRot = rightArm.xRot + pose[3];
+                leftArm.yRot = rightArm.yRot + pose[4];
+                leftArm.zRot = rightArm.zRot + pose[5];
+            }
+        }
+
         // ---- one-shot animations
-        switch (anim) {
+        switch (melee ? 0 : anim) {
             case Seafarer.SLASH_R -> {
                 float twist = p < 0.4F ? key(p, 0.0F, 0.4F, 0.0F, -0.45F) : p < 0.62F ? key(p, 0.4F, 0.62F, -0.45F, 0.55F) : key(p, 0.62F, 1.0F, 0.55F, 0.0F);
                 twist(twist);

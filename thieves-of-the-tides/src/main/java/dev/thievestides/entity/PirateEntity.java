@@ -193,7 +193,7 @@ public class PirateEntity extends Monster implements Seafarer {
     }
 
     protected void registerAttackGoal() {
-        goalSelector.addGoal(2, new SaberAttackGoal(this, 1.15, 26, () -> true, SLASH_R, SLASH_L, OVERHEAD));
+        goalSelector.addGoal(2, new SaberAttackGoal(this, 1.2, 15, () -> true, SLASH_R, SLASH_L, OVERHEAD, SLASH_R));
     }
 
     /** Everything is prey, except pirates, bosses, armor stands and sea creatures they can't reach. */

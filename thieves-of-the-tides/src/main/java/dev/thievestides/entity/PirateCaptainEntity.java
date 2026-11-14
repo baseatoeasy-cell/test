@@ -63,12 +63,12 @@ public class PirateCaptainEntity extends PirateEntity {
 
     @Override
     protected int startingRum() {
-        return 0;
+        return 1;
     }
 
     @Override
     protected void registerAttackGoal() {
-        goalSelector.addGoal(2, new dev.thievestides.entity.ai.SaberAttackGoal(this, 1.2, 20, () -> true, SLASH_R, SLASH_L, THRUST, OVERHEAD));
+        goalSelector.addGoal(2, new dev.thievestides.entity.ai.SaberAttackGoal(this, 1.25, 13, () -> true, FLOURISH, THRUST, SLASH_R, LUNGE, SLASH_L));
     }
 
     @Override

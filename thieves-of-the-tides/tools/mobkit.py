@@ -179,7 +179,7 @@ def part_matrix(parts, part, pose):
     return m
 
 
-def preview(parts, tex_img, pose=None, hidden=(), size=(300, 420), yaw=30, pitch=12, scale=9.6):
+def preview(parts, tex_img, pose=None, hidden=(), size=(300, 420), yaw=30, pitch=12, scale=9.6, center=(0, 5.5, 0)):
     pose = pose or {}
     tex = np.array(tex_img)
     sc = Scene()
@@ -198,7 +198,7 @@ def preview(parts, tex_img, pose=None, hidden=(), size=(300, 420), yaw=30, pitch
         m = part_matrix(parts, p, pose)
         for c in p.cubes:
             box_quads(sc, m, c.x, c.y, c.z, c.w, c.h, c.d, c.uv[0], c.uv[1], tex, grow=c.grow, tex_scale=S)
-    return sc.render(size[0], size[1], yaw, pitch, scale, (0, 5.5, 0), up=(0, -1, 0))
+    return sc.render(size[0], size[1], yaw, pitch, scale, center, up=(0, -1, 0))
 
 
 # ------------------------------------------------------------------ Java export
