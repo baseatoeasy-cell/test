@@ -449,7 +449,7 @@ def placed():
         "crescent_tree": ("crescent_tree", [rarity(5), SQUARE, DRY, heightmap("OCEAN_FLOOR"), BIOME, on_ground("regolith", "lunar_stone")]),
         "violet_tuft": ("violet_tuft", [{"type": "minecraft:count", "count": 2}, SQUARE, heightmap("WORLD_SURFACE_WG"), BIOME]),
         # the Legion: lava lakes, burnt dead trees, smouldering shrubs
-        "lava_lake_surface": ("lava_lake", [rarity(14), SQUARE, heightmap("WORLD_SURFACE_WG"), BIOME]),
+        "lava_lake_surface": ("lava_lake", [rarity(6), SQUARE, heightmap("WORLD_SURFACE_WG"), BIOME]),
         "lava_lake_underground": ("lava_lake", [rarity(7), SQUARE,
             {"type": "minecraft:height_range", "height": {"type": "minecraft:uniform", "min_inclusive": {"absolute": 0},
                                                           "max_inclusive": {"below_top": 0}}},
