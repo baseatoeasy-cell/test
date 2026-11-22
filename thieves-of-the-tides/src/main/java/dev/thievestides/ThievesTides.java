@@ -209,6 +209,7 @@ public class ThievesTides {
         STRUCTURE_PIECES.register(modBus);
         TABS.register(modBus);
         modBus.addListener(this::attributes);
+        EpicFightAnimations.register(modBus);
         dev.thievestides.net.TidesNetwork.register();
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, PiratesConfig.SPEC);
         MinecraftForge.EVENT_BUS.register(PirateRaids.class);

@@ -29,6 +29,45 @@ def available():
     return os.path.isdir(os.path.join(ef.AM, "entity"))
 
 
+PISTOL_AIM_JSON = os.path.join(os.path.dirname(__file__), "..", "src", "main", "resources", "assets", "thieves_tides",
+                               "animmodels", "animations", "biped", "pistol_aim.json")
+
+
+def _rotation_between(a, b):
+    a = a / np.linalg.norm(a)
+    b = b / np.linalg.norm(b)
+    v = np.cross(a, b)
+    c = float(np.dot(a, b))
+    if np.linalg.norm(v) < 1e-9:
+        return np.eye(3)
+    k = np.array([[0, -v[2], v[1]], [v[2], 0, -v[0]], [-v[1], v[0], 0]])
+    return np.eye(3) + k + k @ k * (1.0 / (1.0 + c))
+
+
+def pistol_aim_animation(arm):
+    """Writes the pistol aim animation (Epic Fight's idle with the right arm raised straight ahead) and returns its
+    local pose. The upper arm turns about the shoulder so that the hand ends up level with it, straight in front."""
+    src = json.load(open(os.path.join(ef.AM, "animations", "biped", "living", "idle.json")))
+    local = ef.load_anim("biped/living/idle.json", 0.0)
+    world = arm.world(local)
+    parent = world[arm.parent["Arm_R"]]
+    o = world["Arm_R"][:3, 3]
+    h = world["Hand_R"][:3, 3]
+    target = np.array([-0.06, 0.0, -1.0])           # straight ahead, a touch towards the centre line
+    M = np.eye(4)
+    M[:3, :3] = _rotation_between(h - o, target)
+    W = pk.translate(*o) @ M @ pk.translate(*(-o))     # turn about the shoulder, in the world
+    D = np.linalg.inv(parent) @ W @ parent             # the same turn expressed in the parent's frame
+    for j in src["animation"]:
+        if j["name"] == "Arm_R":
+            j["transform"] = [[round(float(x), 6) for x in (D @ ef._m(t)).flatten()] for t in j["transform"]]
+    os.makedirs(os.path.dirname(PISTOL_AIM_JSON), exist_ok=True)
+    with open(PISTOL_AIM_JSON, "w") as f:
+        json.dump(src, f, separators=(",", ":"))
+    local["Arm_R"] = D @ local["Arm_R"]
+    return local
+
+
 def _pose(arm, base, composite=None, joints=None, frame=0.5):
     local = ef.load_anim(base, frame)
     if composite:
@@ -56,11 +95,12 @@ def solve():
     out["flintlock_pistol"] = {"renderer": "minecraft:base", "force_vanilla_first_person": True,
                                "transforms": {"mainhand": {"Tool_R": ef.decompose_skin(C)}}}
     C = ef.skin_correction(out["flintlock_pistol"], "mainhand", "Tool_R")
-    aim = _pose(arm, "biped/combat/crossbow_aim_mid.json")
+    # aiming: our own Epic Fight animation (thieves_tides:biped/pistol_aim, registered in CannonClient): the resting
+    # pose with the right arm raised straight out in front, a duellist's aim; the pistol in that fist, barrel ahead
+    aim = arm.world(pistol_aim_animation(arm))
     # aiming: the pistol held out in both hands in front of the face (where the crossbow's front hand is), barrel
     # straight ahead and well visible, instead of tucked against the cheek like a crossbow stock
-    grip = np.array([0.09, 1.40, -0.60])
-    T = pk.translate(*grip) @ gp.frame((0, 0, -1), (0, 1, 0)) @ pk.scale(0.65 / 16) @ pk.translate(*(-np.array(PISTOL_GRIP)))
+    T = pk.translate(*aim["Tool_R"][:3, 3]) @ gp.frame((0, 0, -1), (0, 1, 0)) @ pk.scale(0.65 / 16) @ pk.translate(*(-np.array(PISTOL_GRIP)))
     D = np.linalg.inv(C) @ np.linalg.inv(aim["Tool_R"]) @ T @ np.linalg.inv(pk.item_base())
     out["_pistol_aiming_display"] = gp.to_item_transform(D)
     # rum: idle pose, hanging from the fist by the neck, label to the front
@@ -95,7 +135,7 @@ def _previews(arm, out):
     p, d, _ = ef.our_item("flintlock_pistol")
     rows.append(ef.scene("biped/living/idle.json", p, d, out["flintlock_pistol"], views=views, arm=arm)[0])
     rows.append(ef.scene("biped/living/walk.json", p, d, out["flintlock_pistol"], views=views, arm=arm)[0])
-    rows.append(ef.scene("biped/combat/crossbow_aim_mid.json", p, out["_pistol_aiming_display"], out["flintlock_pistol"], views=views, arm=arm)[0])
+    rows.append(ef.scene(PISTOL_AIM_JSON, p, out["_pistol_aiming_display"], out["flintlock_pistol"], views=views, arm=arm)[0])
     r, d, _ = ef.our_item("rum")
     rows.append(ef.scene("biped/living/walk.json", r, d, out["rum"], views=views, arm=arm)[0])
     rows.append(ef.scene("biped/living/idle.json", r, out["_rum_drinking_display"], out["rum"], views=views, arm=arm,

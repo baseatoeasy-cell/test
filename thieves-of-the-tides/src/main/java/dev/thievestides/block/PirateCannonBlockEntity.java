@@ -215,7 +215,7 @@ public class PirateCannonBlockEntity extends BlockEntity {
         say(player, "message.thieves_tides.cannon.manned_ready", ChatFormatting.GREEN);
     }
 
-    private static boolean take(Player player, java.util.function.Predicate<ItemStack> what) {
+    public static boolean take(Player player, java.util.function.Predicate<ItemStack> what) {
         var inv = player.getInventory();
         for (int i = 0; i < inv.getContainerSize(); i++) {
             ItemStack s = inv.getItem(i);

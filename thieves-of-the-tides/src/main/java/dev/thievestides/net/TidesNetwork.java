@@ -20,6 +20,9 @@ public final class TidesNetwork {
     public static final int FIRE_GUN = 0;
     public static final int FIRE_CANNON = 1;
     public static final int LOAD_CANNON = 2;
+    /** A player at one of the guns of a captured ship under sail: fire it / go to the next gun. */
+    public static final int SHIP_FIRE = 3;
+    public static final int SHIP_NEXT_GUN = 4;
 
     private TidesNetwork() {}
 
@@ -50,6 +53,10 @@ public final class TidesNetwork {
                 PirateCannonBlockEntity.fireManned(player);
             } else if (msg.action == LOAD_CANNON) {
                 PirateCannonBlockEntity.reloadManned(player);
+            } else if (msg.action == SHIP_FIRE && player.getVehicle() instanceof dev.thievestides.ship.ShipEntity ship) {
+                ship.gunnerFire(player);
+            } else if (msg.action == SHIP_NEXT_GUN && player.getVehicle() instanceof dev.thievestides.ship.ShipEntity ship) {
+                ship.nextGun(player);
             }
             ctx.get().setPacketHandled(true);
         }

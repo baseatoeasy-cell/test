@@ -49,6 +49,8 @@ public final class ShipGuard {
         BlockPos pos = event.getPos();
         for (ShipEntity ship : ShipEntity.anchoredIn(level)) {
             if (ship.isRemoved() || !ship.inside(pos) || ship.blockIndex(pos) >= 0 && ship.design().groups[ship.blockIndex(pos)] >= 100) continue;
+            // a captured ship takes turrets (Sentinelles) on her decks: they sail with her
+            if (ship.isOwned() && ship.blockIndex(pos) < 0 && DeckGuns.carried(event.getPlacedBlock())) continue;
             event.setCanceled(true);
             if (player != null) player.displayClientMessage(Component.translatable("message.thieves_tides.ship_no_build").withStyle(ChatFormatting.GRAY), true);
             return;

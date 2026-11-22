@@ -116,6 +116,8 @@ public final class CannonClient {
     }
 
     public static boolean atGun(Player player) {
+        // at the wheel or at a gun of a captured ship under sail: both hands on it, standing
+        if (ShipHelmClient.ownedShip(player) != null) return true;
         if (player == Minecraft.getInstance().player) return current != null;
         return PirateCannonBlockEntity.mannedBy(player.level(), player) != null;
     }
@@ -136,7 +138,7 @@ public final class CannonClient {
             Object confront = motions.getField("CONFRONT").get(null);
             Class<?> anims = Class.forName("yesman.epicfight.gameasset.Animations");
             Object hold = anims.getField("BIPED_HOLD_MAP_TWOHAND").get(null);
-            Object aim = anims.getField("BIPED_CROSSBOW_AIM").get(null);
+            Object crossbowAim = anims.getField("BIPED_CROSSBOW_AIM").get(null);
             Class<?> accessor = Class.forName("yesman.epicfight.api.asset.AssetAccessor");
             Class<? extends Event> init = (Class<? extends Event>) Class.forName("yesman.epicfight.api.forgeevent.InitAnimatorEvent");
             Method getPatch = init.getMethod("getEntityPatch");
@@ -148,12 +150,16 @@ public final class CannonClient {
                     if (playerPatch.isInstance(getPatch.invoke(e))) {
                         Object animator = getAnimator.invoke(e);
                         addLiving.invoke(animator, admire, hold);      // manning a cannon: both hands on it
-                        addLiving.invoke(animator, confront, aim);     // aiming the pistol: both arms forward
+                        // aiming the pistol: our duellist's aim (right arm straight out), the crossbow aim if it is missing
+                        Object aim = dev.thievestides.EpicFightAnimations.pistolAim;
+                        addLiving.invoke(animator, confront, aim != null ? aim : crossbowAim);
                     }
                 } catch (ReflectiveOperationException ignored) {
                 }
             });
             Class<? extends Event> composite = (Class<? extends Event>) Class.forName("yesman.epicfight.api.client.forgeevent.UpdatePlayerMotionEvent$CompositeLayer");
+            Class<? extends Event> baseLayer = (Class<? extends Event>) Class.forName("yesman.epicfight.api.client.forgeevent.UpdatePlayerMotionEvent$BaseLayer");
+            Object idle = motions.getField("IDLE").get(null);
             Method getOriginal = Class.forName("yesman.epicfight.world.capabilities.entitypatch.LivingEntityPatch").getMethod("getOriginal");
             Method patchOf = Class.forName("yesman.epicfight.api.client.forgeevent.UpdatePlayerMotionEvent").getMethod("getPlayerPatch");
             Method setMotion = Class.forName("yesman.epicfight.api.client.forgeevent.UpdatePlayerMotionEvent").getMethod("setMotion", motionType);
@@ -163,6 +169,13 @@ public final class CannonClient {
                         if (atGun(p)) setMotion.invoke(e, admire);
                         else if (aimingPistol(p)) setMotion.invoke(e, confront);
                     }
+                } catch (ReflectiveOperationException ignored) {
+                }
+            });
+            // aboard a captured ship (wheel or gun) a player stands: no "riding" sitting pose
+            MinecraftForge.EVENT_BUS.addListener(EventPriority.LOW, false, (Class) baseLayer, (Consumer<Event>) e -> {
+                try {
+                    if (getOriginal.invoke(patchOf.invoke(e)) instanceof Player p && ShipHelmClient.ownedShip(p) != null) setMotion.invoke(e, idle);
                 } catch (ReflectiveOperationException ignored) {
                 }
             });

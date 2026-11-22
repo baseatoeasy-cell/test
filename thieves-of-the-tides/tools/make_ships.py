@@ -1096,16 +1096,38 @@ class Ship:
                 mask |= 64
             out += [x, y, z - zoff, index[st], mask]
             groups.append(self.groups.get((x, y, z), 0))
+        # Below the waterline, every open cell the sea cannot reach must be emptied of the ocean's water when she
+        # anchors: flood from outside the hull through open cells (water does not climb, so only below the
+        # waterline) and clear whatever stays dry. (Using the "interior" list alone left a few cells of sea water
+        # inside the hold, under stairs and beside the hatches, which flooded the floor.)
+        xs = [c[0] for c in cells] or [0]
+        zs = [c[2] for c in cells] or [0]
+        ys = [c[1] for c in cells] or [0]
+        lo = (min(xs) - 1, min(ys) - 1, min(zs) - 1)
+        hi = (max(xs) + 1, self.draft - 1, max(zs) + 1)
+        sea = set()
+        stack = [lo]
+        while stack:
+            c = stack.pop()
+            if c in sea or c in cells or any(c[i] < lo[i] or c[i] > hi[i] for i in range(3)):
+                continue
+            sea.add(c)
+            x, y, z = c
+            stack += [(x + 1, y, z), (x - 1, y, z), (x, y + 1, z), (x, y - 1, z), (x, y, z + 1), (x, y, z - 1)]
+        inside = set()
+        for x in range(lo[0], hi[0] + 1):
+            for y in range(lo[1], hi[1] + 1):
+                for z in range(lo[2], hi[2] + 1):
+                    if (x, y, z) not in sea and (x, y, z) not in cells:
+                        inside.add((x, y, z))
         clear = []
-        for (x, y, z) in sorted(self.interior):
-            if y < self.draft and (x, y, z) not in cells:
-                clear += [x, y, z - zoff]
+        for (x, y, z) in sorted(inside | {c for c in self.interior if c[1] < self.draft and c not in cells}):
+            clear += [x, y, z - zoff]
 
         # every cell inside the hull: the game pumps any water out of them while she lies at anchor
         dry = []
-        for (x, y, z) in sorted(self.interior):
-            if abs(x) <= self.hb + 1:
-                dry += [x, y, z - zoff]
+        for (x, y, z) in sorted(inside | {c for c in self.interior if abs(c[0]) <= self.hb + 1}):
+            dry += [x, y, z - zoff]
 
         def mv(v):
             return [v[0], v[1], v[2] - zoff] + list(v[3:]) if v else None

@@ -79,6 +79,10 @@ public class ShipEntity extends Entity {
     private static final EntityDataAccessor<Integer> MISSING_GUNS = SynchedEntityData.defineId(ShipEntity.class, EntityDataSerializers.INT);
     /** Bit i: mast i has fallen (below 20 % health; it comes back when the ship has recovered). */
     private static final EntityDataAccessor<Integer> MASTS_DOWN = SynchedEntityData.defineId(ShipEntity.class, EntityDataSerializers.INT);
+    /** Captured ship under sail: which gun each player aboard (but her captain) stands at (player UUID -> cannon index). */
+    private static final EntityDataAccessor<CompoundTag> GUNNERS = SynchedEntityData.defineId(ShipEntity.class, EntityDataSerializers.COMPOUND_TAG);
+    /** Captured ship: her captain (the one who sails her), so that the clients know too. */
+    private static final EntityDataAccessor<Boolean> OWNED = SynchedEntityData.defineId(ShipEntity.class, EntityDataSerializers.BOOLEAN);
     /** Anchored ships of each level, for the block guard (they cannot be taken apart). */
     private static final Map<Level, Set<ShipEntity>> ANCHORED_SHIPS = new java.util.WeakHashMap<>();
     private static final int PLACE_FLAGS = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
@@ -129,6 +133,21 @@ public class ShipEntity extends Entity {
     private float throttle;
     private int helmless;
     private boolean docking;
+    /** Turrets (Sentinelles) her captain set on her decks: local cell, block (as at heading 0), where it stands now. */
+    private final List<DeckGun> deckGuns = new ArrayList<>();
+
+    private static final class DeckGun {
+        final BlockPos local;
+        final BlockState state;
+        @Nullable
+        BlockPos live;
+
+        DeckGun(BlockPos local, BlockState state, @Nullable BlockPos live) {
+            this.local = local;
+            this.state = state;
+            this.live = live;
+        }
+    }
     @Nullable
     private UUID remount;
     /** Carried by every crew member: they belong to a ship and never despawn like a stray monster. */
@@ -164,6 +183,8 @@ public class ShipEntity extends Entity {
     @Override
     protected void defineSynchedData() {
         entityData.define(HEALTH, 1.0F);
+        entityData.define(GUNNERS, new CompoundTag());
+        entityData.define(OWNED, false);
         entityData.define(SINKING, 0);
         entityData.define(HIT_TIME, 0);
         entityData.define(FIRE, 0);
@@ -1027,10 +1048,15 @@ public class ShipEntity extends Entity {
 
     /** Where the gunner of cannon k stands (behind the breech). */
     private BlockPos gunnerPost(ShipDesign d, int k) {
+        return world(gunnerPost(d, k, false));
+    }
+
+    /** Local cell where the gunner of cannon k stands (behind the breech). */
+    private static BlockPos gunnerPost(ShipDesign d, int k, boolean unused) {
         BlockPos c = d.cannons.get(k).pos();
         BlockPos post = null;
         for (BlockPos g : d.gunners) if (post == null || g.distSqr(c) < post.distSqr(c)) post = g;
-        return world(post == null ? c : post);
+        return post == null ? c : post;
     }
 
     private int recall = -1;
@@ -1084,7 +1110,7 @@ public class ShipEntity extends Entity {
         prisonerIds.clear();
         if (hero instanceof ServerPlayer sp && phase == Phase.ANCHORED && anchorOrigin != null) {
             // she is his now: she stays at anchor, guarded like any ship, and he can sail her from the wheel
-            captain = sp.getUUID();
+            setCaptain(sp.getUUID());
             crewIds.clear();
             ShipDesign d = design();
             for (ShipDesign.Cannon cannon : d.cannons) {
@@ -1104,7 +1130,121 @@ public class ShipEntity extends Entity {
     }
 
     public boolean isOwned() {
-        return captain != null;
+        return level().isClientSide ? entityData.get(OWNED) : captain != null;
+    }
+
+    private void setCaptain(@Nullable UUID id) {
+        captain = id;
+        entityData.set(OWNED, id != null);
+    }
+
+    // ------------------------------------------------------------------ players at the guns of a captured ship
+
+    /** As many players aboard as she has guns (her captain at the wheel counts as one). */
+    private int playerBerths() {
+        int guns = 0;
+        for (int k = 0; k < design().cannons.size(); k++) if (!cannonMissing(k)) guns++;
+        return Math.max(1, guns);
+    }
+
+    /** The gun this player stands at, or -1 (her captain, or nobody). */
+    public int gunOf(Entity e) {
+        CompoundTag t = entityData.get(GUNNERS);
+        String key = e.getUUID().toString();
+        return t.contains(key) ? t.getInt(key) : -1;
+    }
+
+    private void setGun(Entity e, int k) {
+        CompoundTag t = entityData.get(GUNNERS).copy();
+        if (k < 0) t.remove(e.getUUID().toString());
+        else t.putInt(e.getUUID().toString(), k);
+        entityData.set(GUNNERS, t);
+    }
+
+    /** First gun from k (wrapping round) that is still aboard and free; -1 if none. */
+    private int freeGun(int from, @Nullable Entity self) {
+        int n = design().cannons.size();
+        CompoundTag t = entityData.get(GUNNERS);
+        for (int i = 0; i < n; i++) {
+            int k = Math.floorMod(from + i, n);
+            if (cannonMissing(k)) continue;
+            boolean taken = false;
+            for (String key : t.getAllKeys()) {
+                if (t.getInt(key) == k && (self == null || !key.equals(self.getUUID().toString()))) taken = true;
+            }
+            if (!taken) return k;
+        }
+        return -1;
+    }
+
+    /** Ctrl at a gun: go to the next free one. */
+    public void nextGun(ServerPlayer player) {
+        int k = gunOf(player);
+        if (k < 0 || phase != Phase.SAILING) return;
+        int next = freeGun(k + 1, player);
+        if (next >= 0 && next != k) {
+            setGun(player, next);
+            player.displayClientMessage(Component.translatable("message.thieves_tides.gun_number", next + 1, design().cannons.size()).withStyle(ChatFormatting.AQUA), true);
+        }
+    }
+
+    private final Map<UUID, Long> lastGunShot = new java.util.HashMap<>();
+    private final Map<UUID, Long> leftAt = new java.util.HashMap<>();
+
+    /** Left click at a gun: fire it where the player looks (out over her side), 2 s between shots, powder and ball from his pack. */
+    public void gunnerFire(ServerPlayer player) {
+        int k = gunOf(player);
+        if (k < 0 || phase != Phase.SAILING || cannonMissing(k) || sinkingTicks() > 0) return;
+        ServerLevel level = (ServerLevel) level();
+        long now = level.getGameTime();
+        Long last = lastGunShot.get(player.getUUID());
+        if (last != null && now - last < 40) {
+            player.displayClientMessage(Component.translatable("message.thieves_tides.cannon.cooling",
+                    String.format(java.util.Locale.ROOT, "%.1f", (40 - (now - last)) / 20.0F)).withStyle(ChatFormatting.GRAY), true);
+            return;
+        }
+        ShipDesign.Cannon c = design().cannons.get(k);
+        Vec3 look = player.getLookAngle();
+        Vec3 out = toWorld(design().local(c.pos()).add(c.side(), 0, 0)).subtract(toWorld(design().local(c.pos()))).normalize();
+        if (look.dot(out) < 0.15) {
+            player.displayClientMessage(Component.translatable("message.thieves_tides.gun_wrong_side").withStyle(ChatFormatting.GRAY), true);
+            return;
+        }
+        if (!player.getAbilities().instabuild) {
+            boolean powder = false, ball = false;
+            var inv = player.getInventory();
+            for (int i = 0; i < inv.getContainerSize(); i++) {
+                ItemStack s = inv.getItem(i);
+                if (s.is(net.minecraft.world.item.Items.GUNPOWDER)) powder = true;
+                if (s.is(PirateCannonBlockEntity.CANNONBALLS)) ball = true;
+            }
+            if (!powder || !ball) {
+                player.displayClientMessage(Component.translatable("message.thieves_tides.gun_need_ammo").withStyle(ChatFormatting.GRAY), true);
+                return;
+            }
+            PirateCannonBlockEntity.take(player, s -> s.is(net.minecraft.world.item.Items.GUNPOWDER));
+            PirateCannonBlockEntity.take(player, s -> s.is(PirateCannonBlockEntity.CANNONBALLS));
+        }
+        lastGunShot.put(player.getUUID(), now);
+        Vec3 from = toWorld(design().local(c.pos()).add(c.side() * 1.3, 0.6, 0));
+        dev.thievestides.entity.CannonballEntity shot = new dev.thievestides.entity.CannonballEntity(level, from.x, from.y, from.z);
+        shot.setDamage(14.0F);
+        shot.setOwner(player);
+        shot.shoot(look.x, look.y, look.z, Ballistics.SPEED, 0.6F);
+        level.addFreshEntity(shot);
+        Ballistics.blast(level, from, SoundSource.PLAYERS);
+    }
+
+    @Override
+    protected void addPassenger(Entity passenger) {
+        super.addPassenger(passenger);
+        if (!level().isClientSide && captain != null && passenger instanceof Player p && !p.getUUID().equals(captain)) {
+            int k = freeGun(0, p);
+            if (k >= 0) {
+                setGun(p, k);
+                p.displayClientMessage(Component.translatable("message.thieves_tides.gunner_help").withStyle(ChatFormatting.YELLOW), false);
+            }
+        }
     }
 
     /** Client side of a click on a wheel: swing the arm only where the server may answer (an anchored ship's wheel). */
@@ -1128,6 +1268,19 @@ public class ShipEntity extends Entity {
         for (Player p : level.players()) {
             if (p != player && p.isAlive() && !p.isSpectator() && !p.isPassenger() && contains(p.position())) mates.add(p);
         }
+        // turrets on her decks sail with her (they stay real blocks, moved along with her)
+        deckGuns.clear();
+        for (int x = -d.halfBeam - 1; x <= d.halfBeam + 1; x++) {
+            for (int y = 0; y <= d.top + 1; y++) {
+                for (int z = d.minZ - 1; z <= d.maxZ + 1; z++) {
+                    BlockPos c = new BlockPos(x, y, z);
+                    if (d.indexOf(c) >= 0) continue;
+                    BlockPos w = world(c);
+                    BlockState st = level.getBlockState(w);
+                    if (DeckGuns.carried(st)) deckGuns.add(new DeckGun(c, st.rotate(DeckGuns.inverse(anchorRot)), w));
+                }
+            }
+        }
         // what is in her chests, barrels and guns sails with her
         cargo.clear();
         for (int i = 0; i < d.positions.length; i++) {
@@ -1144,7 +1297,7 @@ public class ShipEntity extends Entity {
         helmless = 0;
         player.startRiding(this, true);
         for (Player p : mates) {
-            if (getPassengers().size() < d.seats.size()) p.startRiding(this, true);
+            if (canAddPassenger(p)) p.startRiding(this, true);     // each to a gun, as many as she has guns
         }
         level.playSound(null, blockPosition(), SoundEvents.CHAIN_BREAK, SoundSource.NEUTRAL, 3.0F, 0.5F);
         player.displayClientMessage(Component.translatable("message.thieves_tides.helm_help").withStyle(ChatFormatting.YELLOW), false);
@@ -1158,7 +1311,8 @@ public class ShipEntity extends Entity {
             remount = null;
             if (p != null && p.isAlive() && !p.isPassenger() && p.distanceToSqr(this) < 32 * 32) p.startRiding(this, true);
         }
-        Player helm = getFirstPassenger() instanceof Player p && p.getUUID().equals(captain) ? p : null;
+        Player helm = null;
+        for (Entity e : getPassengers()) if (e instanceof Player p && p.getUUID().equals(captain)) helm = p;
         if (helm == null) {
             throttle = Math.max(0.0F, throttle - 0.02F);
             if (++helmless > 60 && dock(null)) return;     // nobody at the wheel: she drops anchor where she is
@@ -1187,7 +1341,34 @@ public class ShipEntity extends Entity {
         speed += Mth.clamp(goal - speed, -0.006, 0.004);
         advance();
         catchForeignShots();
+        carryDeckGuns();
+        // a player climbing back aboard (from the sea, a boat...) takes a free gun
+        if (age % 10 == 0 && helm != null) {
+            for (Player p : level().getEntitiesOfClass(Player.class, getBoundingBox().inflate(2.0))) {
+                if (p.isPassenger() || !p.isAlive() || p.isSpectator() || !contains(p.position())) continue;
+                Long left = leftAt.get(p.getUUID());
+                if (left != null && level().getGameTime() - left < 60) continue;
+                if (canAddPassenger(p)) p.startRiding(this, true);
+            }
+        }
         age++;
+    }
+
+    /** Each deck turret follows her, block by block (it waits a tick when something is in the way). */
+    private void carryDeckGuns() {
+        if (deckGuns.isEmpty()) return;
+        ServerLevel level = (ServerLevel) level();
+        for (DeckGun g : deckGuns) {
+            if (g.live == null) continue;
+            if (!DeckGuns.carried(level.getBlockState(g.live))) {
+                g.live = null;          // broken or picked up: no longer aboard
+                continue;
+            }
+            BlockPos to = BlockPos.containing(toWorld(design().local(g.local).add(0.5, 0.5, 0.5)));
+            if (to.equals(g.live) || !level.getBlockState(to).isAir()) continue;
+            DeckGuns.move(level, g.live, to, level.getBlockState(g.live));
+            g.live = to;
+        }
     }
 
     /**
@@ -1219,18 +1400,35 @@ public class ShipEntity extends Entity {
             setPos(ox, level().getSeaLevel(), oz);
             return false;
         }
+        // everyone aboard stands again where he was: her captain at the wheel, the others at their guns
         List<Entity> aboard = new ArrayList<>();
-        if (leaving != null) aboard.add(leaving);
-        docking = true;
-        for (Entity e : new ArrayList<>(getPassengers())) {
-            e.stopRiding();
-            aboard.add(e);
+        List<BlockPos> spots = new ArrayList<>();
+        ShipDesign dd = design();
+        if (leaving != null) {
+            aboard.add(leaving);
+            spots.add(dd.helm != null ? dd.helm : dd.seats.get(0));
         }
+        for (Entity e : getPassengers()) {
+            int gun = gunOf(e);
+            aboard.add(e);
+            spots.add(gun >= 0 ? gunnerPost(dd, gun, false) : dd.helm != null && aboard.size() == 1 ? dd.helm : dd.seats.get(Math.min(aboard.size() - 1, dd.seats.size() - 1)));
+        }
+        docking = true;
+        for (Entity e : new ArrayList<>(getPassengers())) e.stopRiding();
         docking = false;
         speed = 0;
         throttle = 0;
         raid = false;
+        ServerLevel lvl = (ServerLevel) level();
+        List<CompoundTag> turretData = new ArrayList<>();
+        for (DeckGun g : deckGuns) turretData.add(g.live != null && DeckGuns.carried(lvl.getBlockState(g.live)) ? DeckGuns.lift(lvl, g.live) : null);
         assemble();
+        for (int i = 0; i < deckGuns.size(); i++) {
+            DeckGun g = deckGuns.get(i);
+            if (g.live == null) continue;
+            DeckGuns.put(lvl, world(g.local), g.state.rotate(anchorRot), turretData.get(i));
+        }
+        deckGuns.clear();
         ServerLevel level = (ServerLevel) level();
         ShipDesign d = design();
         for (Map.Entry<Integer, CompoundTag> e : cargo.entrySet()) {
@@ -1245,8 +1443,7 @@ public class ShipEntity extends Entity {
         }
         cargo.clear();
         for (int i = 0; i < aboard.size(); i++) {
-            BlockPos spot = i == 0 && d.helm != null ? d.helm : d.seats.get(Math.min(i, d.seats.size() - 1));
-            BlockPos w = world(spot);
+            BlockPos w = world(spots.get(i));
             Entity e = aboard.get(i);
             e.teleportTo(w.getX() + 0.5, w.getY(), w.getZ() + 0.5);
             e.setDeltaMovement(Vec3.ZERO);
@@ -1258,6 +1455,8 @@ public class ShipEntity extends Entity {
     @Override
     protected void removePassenger(Entity passenger) {
         super.removePassenger(passenger);
+        if (!level().isClientSide && gunOf(passenger) >= 0) setGun(passenger, -1);
+        if (!level().isClientSide && passenger instanceof Player) leftAt.put(passenger.getUUID(), level().getGameTime());
         if (level().isClientSide || docking || captain == null || phase != Phase.SAILING || isRemoved() || sinkingTicks() > 0) return;
         if (passenger instanceof ServerPlayer p && p.getUUID().equals(captain) && p.isAlive() && !p.hasDisconnected()) {
             if (!dock(p)) {
@@ -1657,6 +1856,10 @@ public class ShipEntity extends Entity {
     }
 
     private void sink() {
+        if (level() instanceof ServerLevel sl) {
+            for (DeckGun g : deckGuns) if (g.live != null && DeckGuns.carried(sl.getBlockState(g.live))) sl.destroyBlock(g.live, true);
+            deckGuns.clear();
+        }
         if (sinkingTicks() > 0) return;
         if (phase == Phase.ANCHORED || isAnchored()) disassemble();
         phase = Phase.SAILING;
@@ -1721,7 +1924,13 @@ public class ShipEntity extends Entity {
 
     @Override
     protected boolean canAddPassenger(Entity passenger) {
-        return (passenger instanceof Mob || captain != null && passenger instanceof Player) && getPassengers().size() < design().seats.size();
+        if (passenger instanceof Player) {
+            if (!isOwned()) return false;
+            int players = 0;
+            for (Entity e : getPassengers()) if (e instanceof Player) players++;
+            return players < playerBerths() && getPassengers().size() < design().seats.size();
+        }
+        return passenger instanceof Mob && getPassengers().size() < design().seats.size();
     }
 
     @Override
@@ -1729,7 +1938,12 @@ public class ShipEntity extends Entity {
         int index = getPassengers().indexOf(passenger);
         if (index < 0) return;
         List<BlockPos> seats = design().seats;
-        Vec3 world = toWorld(design().local(seats.get(Math.min(index, seats.size() - 1))));
+        int gun = passenger instanceof Player ? gunOf(passenger) : -1;
+        // a player at a gun stands behind it; her captain at the wheel
+        BlockPos spot = gun >= 0 && gun < design().cannons.size() ? gunnerPost(design(), gun, false)
+                : passenger instanceof Player && design().helm != null ? design().helm
+                : seats.get(Math.min(index, seats.size() - 1));
+        Vec3 world = toWorld(design().local(spot).add(0.0, 0.0, 0.0));
         move.accept(passenger, world.x, world.y - sinkingTicks() * 0.05, world.z);
         if (index == 0 && passenger instanceof Mob living) {
             // The helmsman faces forward.
@@ -1795,6 +2009,15 @@ public class ShipEntity extends Entity {
                 hold.add(c);
             }
             tag.put("Cargo", hold);
+            net.minecraft.nbt.ListTag guns = new net.minecraft.nbt.ListTag();
+            for (DeckGun g : deckGuns) {
+                CompoundTag c = new CompoundTag();
+                c.put("Local", net.minecraft.nbt.NbtUtils.writeBlockPos(g.local));
+                c.put("State", net.minecraft.nbt.NbtUtils.writeBlockState(g.state));
+                if (g.live != null) c.put("Live", net.minecraft.nbt.NbtUtils.writeBlockPos(g.live));
+                guns.add(c);
+            }
+            tag.put("DeckGuns", guns);
         }
         tag.putString("Mode", mode.name());
         tag.putBoolean("Persistent", persistent);
@@ -1824,12 +2047,19 @@ public class ShipEntity extends Entity {
     @Override
     protected void readAdditionalSaveData(CompoundTag tag) {
         if (tag.contains("Health")) entityData.set(HEALTH, tag.getFloat("Health"));
-        captain = tag.hasUUID("Captain") ? tag.getUUID("Captain") : null;
+        setCaptain(tag.hasUUID("Captain") ? tag.getUUID("Captain") : null);
         throttle = tag.getFloat("Throttle");
         cargo.clear();
         for (Tag t : tag.getList("Cargo", Tag.TAG_COMPOUND)) {
             CompoundTag c = (CompoundTag) t;
             cargo.put(c.getInt("Index"), c.getCompound("Data"));
+        }
+        deckGuns.clear();
+        for (Tag t : tag.getList("DeckGuns", Tag.TAG_COMPOUND)) {
+            CompoundTag c = (CompoundTag) t;
+            deckGuns.add(new DeckGun(net.minecraft.nbt.NbtUtils.readBlockPos(c.getCompound("Local")),
+                    net.minecraft.nbt.NbtUtils.readBlockState(net.minecraft.core.registries.BuiltInRegistries.BLOCK.asLookup(), c.getCompound("State")),
+                    c.contains("Live") ? net.minecraft.nbt.NbtUtils.readBlockPos(c.getCompound("Live")) : null));
         }
         try {
             mode = Mode.valueOf(tag.getString("Mode"));
