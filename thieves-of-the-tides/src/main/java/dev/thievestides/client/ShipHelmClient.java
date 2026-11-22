@@ -9,8 +9,8 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.decoration.ArmorStand;
+import net.minecraft.client.Camera;
+import net.minecraftforge.client.event.ViewportEvent;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
@@ -24,15 +24,14 @@ import net.minecraftforge.fml.common.Mod;
 import org.lwjgl.glfw.GLFW;
 
 /**
- * Sailing a captured ship. Her captain at the wheel sees her from high above and behind (the mouse turns the view
- * around her); the other players aboard each stand at a gun: left click fires it, Ctrl goes to the next one.
+ * Sailing a captured ship. Her captain at the wheel sees her from above and behind in third person (the mouse turns
+ * the view around her, his keys steer her); the other players aboard each stand at a gun: left click fires it, Ctrl goes to the next one.
  */
 @Mod.EventBusSubscriber(modid = ThievesTides.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public final class ShipHelmClient {
     public static final KeyMapping NEXT_GUN = new KeyMapping("key.thieves_tides.next_gun", KeyConflictContext.IN_GAME,
             InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_LEFT_CONTROL, "key.categories.thieves_tides");
 
-    private static ArmorStand eye;
     private static CameraType before;
 
     private ShipHelmClient() {}
@@ -79,49 +78,64 @@ public final class ShipHelmClient {
         event.setCanceled(true);
     }
 
-    /** Every frame: the helmsman's camera hangs above and behind his ship, looking the way he looks. */
-    @SubscribeEvent
-    public static void frame(TickEvent.RenderTickEvent event) {
-        if (event.phase != TickEvent.Phase.START) return;
+    /**
+     * At the wheel the view stays the player's own (so the keys keep steering her); in third person it is simply pulled
+     * up and back to frame the whole ship: same yaw as the mouse, looking a little down at her, a distance that
+     * grows with her length. F5 back to first person gives the normal view.
+     */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void camera(ViewportEvent.ComputeCameraAngles event) {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
-        ShipEntity ship = player != null && atHelm(player) ? ownedShip(player) : null;
-        if (ship == null || mc.level == null) {
-            release(mc);
-            return;
-        }
-        if (eye == null || eye.level() != mc.level) {
-            eye = new ArmorStand(EntityType.ARMOR_STAND, mc.level);
-            eye.setInvisible(true);
-        }
-        if (before == null) {
-            before = mc.options.getCameraType();
-            mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);   // no hands floating in front of the sky view
-        }
-        float pt = event.renderTickTime;
-        float yaw = player.getViewYRot(pt);
-        float pitch = Mth.clamp(player.getViewXRot(pt) + 25.0F, 15.0F, 80.0F);
-        double dist = 10.0 + ship.cls.length * 0.55;
-        Vec3 centre = ship.getPosition(pt).add(0.0, 4.0, 0.0);
-        Vec3 look = Vec3.directionFromRotation(pitch, yaw);
-        Vec3 at = centre.subtract(look.scale(dist)).subtract(0.0, eye.getEyeHeight(), 0.0);
-        eye.setPos(at.x, at.y, at.z);
-        eye.xo = eye.xOld = at.x;
-        eye.yo = eye.yOld = at.y;
-        eye.zo = eye.zOld = at.z;
-        eye.setYRot(yaw);
-        eye.yRotO = yaw;
-        eye.setXRot(pitch);
-        eye.xRotO = pitch;
-        if (mc.getCameraEntity() != eye) mc.setCameraEntity(eye);
+        Camera camera = event.getCamera();
+        if (player == null || camera.getEntity() != player || !camera.isDetached()) return;
+        ShipEntity ship = atHelm(player) ? ownedShip(player) : null;
+        if (ship == null) return;
+        float yaw = event.getYaw();
+        float pitch = Mth.clamp(event.getPitch() + 18.0F, 8.0F, 65.0F);
+        double dist = 9.0 + ship.cls.length * 0.45;
+        Vec3 centre = ship.getPosition((float) event.getPartialTick()).add(0.0, 5.0, 0.0);
+        Vec3 behind = Vec3.directionFromRotation(pitch, yaw).scale(-dist);
+        if (camera.getEntity() == player && mc.options.getCameraType() == CameraType.THIRD_PERSON_FRONT) behind = behind.scale(-1.0);
+        if (setPosition(camera, centre.add(behind))) event.setPitch(mc.options.getCameraType() == CameraType.THIRD_PERSON_FRONT ? -pitch : pitch);
     }
 
-    private static void release(Minecraft mc) {
-        if (eye != null && mc.getCameraEntity() == eye && mc.player != null) mc.setCameraEntity(mc.player);
-        if (before != null) {
+    private static java.lang.reflect.Method setPos;
+    private static boolean looked;
+
+    /** Camera#setPosition(Vec3) is protected: found by its signature (the only one taking a single Vec3). */
+    private static boolean setPosition(Camera camera, Vec3 at) {
+        if (!looked) {
+            looked = true;
+            for (java.lang.reflect.Method m : Camera.class.getDeclaredMethods()) {
+                if (m.getReturnType() == void.class && m.getParameterCount() == 1 && m.getParameterTypes()[0] == Vec3.class) {
+                    m.setAccessible(true);
+                    setPos = m;
+                }
+            }
+        }
+        if (setPos == null) return false;
+        try {
+            setPos.invoke(camera, at);
+            return true;
+        } catch (ReflectiveOperationException e) {
+            setPos = null;
+            return false;
+        }
+    }
+
+    /** Taking the wheel switches to the third person view once (F5 still works); letting go puts the old view back. */
+    @SubscribeEvent
+    public static void view(TickEvent.ClientTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) return;
+        Minecraft mc = Minecraft.getInstance();
+        boolean helm = mc.player != null && atHelm(mc.player);
+        if (helm && before == null) {
+            before = mc.options.getCameraType();
+            mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+        } else if (!helm && before != null) {
             mc.options.setCameraType(before);
             before = null;
         }
-        if (mc.level == null) eye = null;
     }
 }
