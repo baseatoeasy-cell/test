@@ -1,5 +1,7 @@
 package dev.sentinelles.client;
 
+import net.minecraft.world.level.block.state.BlockState;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import dev.sentinelles.Sentinelles;
@@ -38,6 +40,25 @@ public class TurretRenderer implements BlockEntityRenderer<TurretBlockEntity> {
     @Override
     public void render(TurretBlockEntity turret, float partialTick, PoseStack poseStack, MultiBufferSource buffers,
                        int light, int overlay) {
+        BlockState state = turret.getBlockState();
+        if (state.hasProperty(dev.sentinelles.turret.TurretBlock.CARRIED) && state.getValue(dev.sentinelles.turret.TurretBlock.CARRIED)) return;
+        draw(turret, partialTick, poseStack, buffers, light, overlay);
+    }
+
+    /**
+     * Draws a carried turret (base and head) wherever the pose stack says: called by the mod that moves it (Thieves of
+     * the Tides draws the turrets on its ships with the ship, smoothly, instead of at their block).
+     */
+    public static void renderCarried(TurretBlockEntity turret, float partialTick, PoseStack poseStack, MultiBufferSource buffers,
+                                     int light, int overlay) {
+        BlockState state = turret.getBlockState();
+        if (state.hasProperty(dev.sentinelles.turret.TurretBlock.CARRIED)) state = state.setValue(dev.sentinelles.turret.TurretBlock.CARRIED, false);
+        Minecraft.getInstance().getBlockRenderer().renderSingleBlock(state, poseStack, buffers, light, overlay);
+        draw(turret, partialTick, poseStack, buffers, light, overlay);
+    }
+
+    private static void draw(TurretBlockEntity turret, float partialTick, PoseStack poseStack, MultiBufferSource buffers,
+                             int light, int overlay) {
         TurretType type = turret.type();
         BakedModel model = Minecraft.getInstance().getModelManager().getModel(headModel(type));
         float yaw = Mth.rotLerp(partialTick, turret.prevYaw, turret.yaw);

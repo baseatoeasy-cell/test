@@ -58,18 +58,24 @@ public class TurretBlock extends BaseEntityBlock implements SimpleWaterloggedBlo
 
     /** Where the turret points: out of the face it was placed on (UP = on the floor, DOWN = on a ceiling). */
     public static final DirectionProperty FACING = BlockStateProperties.FACING;
+    /**
+     * True while the turret is carried on something that moves (a ship of Thieves of the Tides): the block stays a real
+     * turret (it aims and fires) but is not drawn at its block; the moving thing draws it with
+     * {@link dev.sentinelles.client.TurretRenderer#renderCarried}.
+     */
+    public static final BooleanProperty CARRIED = BooleanProperty.create("carried");
 
     private final TurretType type;
 
     public TurretBlock(TurretType type, Properties properties) {
         super(properties);
         this.type = type;
-        registerDefaultState(stateDefinition.any().setValue(WATERLOGGED, false).setValue(FACING, Direction.UP));
+        registerDefaultState(stateDefinition.any().setValue(WATERLOGGED, false).setValue(FACING, Direction.UP).setValue(CARRIED, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(WATERLOGGED, FACING);
+        builder.add(WATERLOGGED, FACING, CARRIED);
     }
 
     @Override
@@ -106,7 +112,7 @@ public class TurretBlock extends BaseEntityBlock implements SimpleWaterloggedBlo
 
     @Override
     public RenderShape getRenderShape(BlockState state) {
-        return RenderShape.MODEL;
+        return state.getValue(CARRIED) ? RenderShape.INVISIBLE : RenderShape.MODEL;
     }
 
     @Override
