@@ -346,6 +346,27 @@ public class ShipEntity extends Entity {
         persistent = true;
     }
 
+    /** Shots left to fire at the coast before landing the party (raid bombardment). */
+    private int bombardShots;
+    @Nullable private Vec3 bombardAt;
+
+    public void setBombard(int shots) {
+        bombardShots = shots;
+    }
+
+    /** One shot at the hunted player's surroundings, from her side facing the shore. */
+    private void bombard(Player hunted) {
+        ServerLevel level = (ServerLevel) level();
+        if (bombardAt == null) bombardAt = hunted.position();
+        double x = bombardAt.x + (random.nextDouble() - 0.5) * 24, z = bombardAt.z + (random.nextDouble() - 0.5) * 24;
+        int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mth.floor(x), Mth.floor(z));
+        Vec3 aim = new Vec3(x, y, z);
+        Vec3 dir = aim.subtract(position()).multiply(1, 0, 1).normalize();
+        Vec3 from = position().add(dir.scale(cls.beam / 2.0 + 1.0)).add(0, design().draft > 0 ? 2.5 : 2.0, 0);
+        Ballistics.fire(level, from, aim, 1.5F, this, 12.0F, true);
+        bombardShots--;
+    }
+
     public void setRaid(boolean raid) {
         this.raid = raid;
     }
@@ -685,6 +706,12 @@ public class ShipEntity extends Entity {
                 Vec3 tp = hunted.position();
                 desired = headingTo(pos, tp);
                 double dist = Math.sqrt(tp.distanceToSqr(pos));
+                if (bombardShots > 0 && dist < 85 && modeTicks < 20 * 150) {
+                    // the bombardment: she heaves to off the coast and fires on the place before the party lands
+                    wanted = 0;
+                    if (modeTicks % 40 == 0) bombard(hunted);
+                    break;
+                }
                 if (dist < 70) tryBroadside(hunted);
                 if (dist < 28 || (dist < 90 && !pathClear(desired, 6)) || modeTicks > 20 * 90) {
                     unloadRaiders(hunted);
@@ -2193,6 +2220,7 @@ public class ShipEntity extends Entity {
         tag.put("Prisoners", pris);
         if (huntPlayer != null) tag.putUUID("Hunting", huntPlayer);
         if (landing != null) tag.put("Landing", NbtUtils.writeBlockPos(landing));
+        tag.putInt("BombardShots", bombardShots);
         if (phase == Phase.ANCHORED && anchorOrigin != null) {
             tag.put("AnchorOrigin", NbtUtils.writeBlockPos(anchorOrigin));
             tag.putInt("AnchorRot", anchorRot.ordinal());
@@ -2240,6 +2268,7 @@ public class ShipEntity extends Entity {
         for (Tag t : tag.getList("Prisoners", Tag.TAG_INT_ARRAY)) prisonerIds.add(NbtUtils.loadUUID(t));
         if (tag.hasUUID("Hunting")) huntPlayer = tag.getUUID("Hunting");
         if (tag.contains("Landing")) landing = NbtUtils.readBlockPos(tag.getCompound("Landing"));
+        bombardShots = tag.getInt("BombardShots");
         if (tag.contains("AnchorOrigin")) {
             anchorOrigin = NbtUtils.readBlockPos(tag.getCompound("AnchorOrigin"));
             anchorRot = Rotation.values()[Mth.clamp(tag.getInt("AnchorRot"), 0, 3)];

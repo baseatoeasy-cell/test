@@ -21,6 +21,13 @@ public final class TidesCommands {
 
     @SubscribeEvent
     public static void onRegisterCommands(RegisterCommandsEvent event) {
+        // the ransom buttons in the chat (any player)
+        event.getDispatcher().register(Commands.literal("tidesransom")
+                .then(Commands.literal("pay").executes(ctx -> PirateRaids.payRansom(ctx.getSource().getPlayerOrException()) ? 1 : 0))
+                .then(Commands.literal("refuse").executes(ctx -> {
+                    PirateRaids.refuseRansom(ctx.getSource().getPlayerOrException());
+                    return 1;
+                })));
         event.getDispatcher().register(Commands.literal("tides").requires(s -> s.hasPermission(2))
                 .then(Commands.literal("raid").executes(ctx -> {
                     ServerPlayer player = ctx.getSource().getPlayerOrException();

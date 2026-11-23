@@ -27,6 +27,13 @@ public class CannonballEntity extends ThrowableItemProjectile {
         return damage;
     }
 
+    /** Raid bombardment: this shot breaks blocks (never containers, nor anything as strong as obsidian). */
+    private boolean bombard;
+
+    public void setBombard(boolean bombard) {
+        this.bombard = bombard;
+    }
+
 
     public CannonballEntity(EntityType<? extends CannonballEntity> type, Level level) {
         super(type, level);
@@ -85,7 +92,11 @@ public class CannonballEntity extends ThrowableItemProjectile {
         super.onHit(result);
         if (!level().isClientSide) {
             splash();
-            level().explode(this, getX(), getY(), getZ(), 1.6F, Level.ExplosionInteraction.NONE);
+            if (bombard && dev.thievestides.PiratesConfig.BOMBARD_BREAKS.get() && result.getType() == HitResult.Type.BLOCK) {
+                level().explode(this, null, new Bombardment(), getX(), getY(), getZ(), 2.3F, false, Level.ExplosionInteraction.TNT);
+            } else {
+                level().explode(this, getX(), getY(), getZ(), 1.6F, Level.ExplosionInteraction.NONE);
+            }
             discard();
         }
     }
@@ -102,6 +113,21 @@ public class CannonballEntity extends ThrowableItemProjectile {
             e.hurt(damageSources().explosion(this, shooter), hurt);
             Vec3 push = e.position().subtract(position()).normalize().scale(0.6 * (1.0 - d / 4.5));
             e.push(push.x, 0.25, push.z);
+        }
+    }
+
+    /** What a bombarding shot may break: not containers (chests, barrels, anything holding items), not obsidian-strong blocks. */
+    static final class Bombardment extends net.minecraft.world.level.ExplosionDamageCalculator {
+        @Override
+        public boolean shouldBlockExplode(net.minecraft.world.level.Explosion explosion, net.minecraft.world.level.BlockGetter level,
+                                          net.minecraft.core.BlockPos pos, net.minecraft.world.level.block.state.BlockState state, float power) {
+            if (state.isAir()) return false;
+            if (state.getDestroySpeed(level, pos) < 0) return false;
+            if (state.getBlock().getExplosionResistance() >= net.minecraft.world.level.block.Blocks.OBSIDIAN.getExplosionResistance()) return false;
+            net.minecraft.world.level.block.entity.BlockEntity be = level.getBlockEntity(pos);
+            if (be instanceof net.minecraft.world.Container) return false;
+            if (be != null && be.getCapability(net.minecraftforge.common.capabilities.ForgeCapabilities.ITEM_HANDLER).isPresent()) return false;
+            return super.shouldBlockExplode(explosion, level, pos, state, power);
         }
     }
 }

@@ -64,13 +64,23 @@ public final class PirateRaids {
         return Math.round(v0 + (v1 - v0) * Mth.clamp((points - p0) / (float) (p1 - p0), 0.0F, 1.0F));
     }
 
+    /** Grudge points of a whole group are capped here: beyond 100, the raid keeps growing up to twice the size. */
+    public static final int GROUP_MAX = 200;
+
     public static Party partyFor(int points) {
-        int p = Mth.clamp(points, 1, Grudge.MAX);
+        int all = Mth.clamp(points, 1, GROUP_MAX);
+        int p = Math.min(all, Grudge.MAX);
         double scale = PiratesConfig.RAID_SIZE_SCALE.get();
         int melee = p <= 50 ? between(p, 10, 3, 50, 5) : between(p, 50, 5, 100, 10);
         int ranged = p <= 50 ? between(p, 10, 2, 50, 5) : between(p, 50, 5, 100, 10);
         int captains = p >= 80 ? 2 : p >= 40 ? 1 : 0;
         int corsairs = p >= 80 ? 1 : 0;
+        if (all > Grudge.MAX) {                       // a crew of players: more of everything
+            melee = between(all, 100, melee, GROUP_MAX, 18);
+            ranged = between(all, 100, ranged, GROUP_MAX, 18);
+            captains += (all - Grudge.MAX) / 50;
+            corsairs += all >= 180 ? 1 : 0;
+        }
         return new Party(Math.max(1, (int) Math.round(melee * scale)), Math.max(1, (int) Math.round(ranged * scale)), captains, corsairs);
     }
 
@@ -87,12 +97,234 @@ public final class PirateRaids {
             long cooldown = (long) (COOLDOWN_MINUTES[grudge - 1] * PiratesConfig.RAID_COOLDOWN_SCALE.get() * 1200L);
             if (level.getGameTime() - data.getLong(LAST_RAID) < cooldown) continue;
             if (player.getRandom().nextFloat() >= 0.3F) continue;
-            if (launch(level, player)) {
-                data.putLong(LAST_RAID, level.getGameTime());
-                data.putBoolean(RAID_ACTIVE, true);
-                player.getPersistentData().put(Player.PERSISTED_NBT_TAG, data);
+            List<ServerPlayer> group = group(level, player);
+            if (pendingEmissary(level, group) != null) continue;
+            for (ServerPlayer p : group) mark(p, level.getGameTime(), false);   // no other raid for them meanwhile
+            if (!atSea(level, player) && player.getRandom().nextFloat() < PiratesConfig.RANSOM_CHANCE.get()
+                    && sendEmissary(level, player, ransomFor(groupPoints(group)))) continue;
+            startRaid(level, player, group);
+        }
+    }
+
+    // ------------------------------------------------------------------ groups of players
+
+    /** The players near this one (himself first) who get the same raid. */
+    public static List<ServerPlayer> group(ServerLevel level, ServerPlayer leader) {
+        List<ServerPlayer> group = new ArrayList<>();
+        group.add(leader);
+        int r = PiratesConfig.GROUP_RADIUS.get();
+        if (r <= 0) return group;
+        for (ServerPlayer p : level.players()) {
+            if (p != leader && p.isAlive() && !p.isCreative() && !p.isSpectator() && p.distanceToSqr(leader) < (double) r * r) group.add(p);
+        }
+        return group;
+    }
+
+    /** Their grudges added up: the leader's in full, the others' at half (a crew is stronger, but not twice as hated). */
+    public static int groupPoints(List<ServerPlayer> group) {
+        int total = Grudge.points(group.get(0));
+        for (int i = 1; i < group.size(); i++) total += Grudge.points(group.get(i)) / 2;
+        return Mth.clamp(total, 1, GROUP_MAX);
+    }
+
+    private static void mark(ServerPlayer p, long time, boolean active) {
+        CompoundTag data = persisted(p);
+        data.putLong(LAST_RAID, time);
+        data.putBoolean(RAID_ACTIVE, active);
+        p.getPersistentData().put(Player.PERSISTED_NBT_TAG, data);
+    }
+
+    /** Sends the raid on the leader's group. @return true if the pirates are on their way. */
+    public static boolean startRaid(ServerLevel level, ServerPlayer leader, List<ServerPlayer> group) {
+        int points = groupPoints(group);
+        if (!launch(level, leader, points)) return false;
+        for (ServerPlayer p : group) {
+            mark(p, level.getGameTime(), true);
+            if (p != leader) {
+                p.sendSystemMessage(Component.translatable("message.thieves_tides.raid_group", leader.getDisplayName(), points).withStyle(ChatFormatting.DARK_RED));
+                p.playNotifySound(ThievesTides.RAID_HORN.get(), SoundSource.HOSTILE, 0.9F, 1.0F);
             }
         }
+        if (group.size() > 1) {
+            leader.sendSystemMessage(Component.translatable("message.thieves_tides.raid_group_leader", group.size(), points).withStyle(ChatFormatting.DARK_RED));
+        }
+        return true;
+    }
+
+    // ------------------------------------------------------------------ the ransom
+
+    public static int ransomFor(int points) {
+        return 6 + points / 3;
+    }
+
+    @Nullable
+    private static PirateEntity pendingEmissary(ServerLevel level, List<ServerPlayer> group) {
+        for (ServerPlayer p : group) {
+            for (PirateEntity e : level.getEntitiesOfClass(PirateEntity.class, p.getBoundingBox().inflate(128), PirateEntity::isEmissary)) {
+                for (ServerPlayer q : group) if (q.getUUID().equals(e.emissaryFor())) return e;
+            }
+        }
+        return null;
+    }
+
+    /** A pirate under a white flag walks up to the player and offers to spare him for a ransom. */
+    private static boolean sendEmissary(ServerLevel level, ServerPlayer player, int cost) {
+        BlockPos at = null;
+        for (int i = 0; i < 30 && at == null; i++) {
+            double a = level.random.nextDouble() * Math.PI * 2;
+            int d = 18 + level.random.nextInt(8);
+            BlockPos p = standable(level, player.getBlockX() + (int) (Math.cos(a) * d), player.getBlockZ() + (int) (Math.sin(a) * d));
+            if (p != null && Math.abs(p.getY() - player.getBlockY()) < 12) at = p;
+        }
+        if (at == null) return false;
+        PirateEntity e = ThievesTides.PIRATE.get().create(level);
+        if (e == null) return false;
+        e.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, level.random.nextFloat() * 360.0F, 0.0F);
+        e.finalizeSpawn(level, level.getCurrentDifficultyAt(at), MobSpawnType.EVENT, null, null);
+        e.becomeEmissary(player, cost);
+        level.addFreshEntity(e);
+        player.sendSystemMessage(Component.translatable("message.thieves_tides.emissary_coming").withStyle(ChatFormatting.GOLD));
+        player.playNotifySound(net.minecraft.sounds.SoundEvents.BELL_BLOCK, SoundSource.HOSTILE, 1.0F, 0.8F);
+        return true;
+    }
+
+    /** The emissary is in front of the player: the offer, with buttons in the chat. */
+    public static void offerRansom(ServerLevel level, PirateEntity emissary, ServerPlayer leader) {
+        int cost = emissary.ransom();
+        Component pay = Component.translatable("message.thieves_tides.ransom.pay_button", cost).withStyle(s -> s.withColor(ChatFormatting.GREEN).withBold(true)
+                .withClickEvent(new net.minecraft.network.chat.ClickEvent(net.minecraft.network.chat.ClickEvent.Action.RUN_COMMAND, "/tidesransom pay"))
+                .withHoverEvent(new net.minecraft.network.chat.HoverEvent(net.minecraft.network.chat.HoverEvent.Action.SHOW_TEXT,
+                        Component.translatable("message.thieves_tides.ransom.pay_hover", cost))));
+        Component refuse = Component.translatable("message.thieves_tides.ransom.refuse_button").withStyle(s -> s.withColor(ChatFormatting.RED).withBold(true)
+                .withClickEvent(new net.minecraft.network.chat.ClickEvent(net.minecraft.network.chat.ClickEvent.Action.RUN_COMMAND, "/tidesransom refuse"))
+                .withHoverEvent(new net.minecraft.network.chat.HoverEvent(net.minecraft.network.chat.HoverEvent.Action.SHOW_TEXT,
+                        Component.translatable("message.thieves_tides.ransom.refuse_hover"))));
+        for (ServerPlayer p : group(level, leader)) {
+            p.sendSystemMessage(Component.translatable("talk.thieves_tides.say", emissary.getDisplayName(),
+                    Component.translatable("message.thieves_tides.ransom.offer", cost)).withStyle(ChatFormatting.GOLD));
+            p.sendSystemMessage(Component.empty().append(pay).append("   ").append(refuse));
+        }
+    }
+
+    /** Pays the emissary of the raid on this player's group. @return false if there is none or not enough doubloons. */
+    public static boolean payRansom(ServerPlayer payer) {
+        ServerLevel level = payer.serverLevel();
+        PirateEntity e = emissaryFor(level, payer);
+        if (e == null) {
+            payer.sendSystemMessage(Component.translatable("message.thieves_tides.ransom.none").withStyle(ChatFormatting.GRAY));
+            return false;
+        }
+        int cost = e.ransom();
+        var inv = payer.getInventory();
+        int have = 0;
+        for (int i = 0; i < inv.getContainerSize(); i++) if (inv.getItem(i).is(ThievesTides.DOUBLOON.get())) have += inv.getItem(i).getCount();
+        if (have < cost && !payer.isCreative()) {
+            payer.sendSystemMessage(Component.translatable("message.thieves_tides.ransom.poor", cost, have).withStyle(ChatFormatting.RED));
+            return false;
+        }
+        int left = cost;
+        for (int i = 0; i < inv.getContainerSize() && left > 0 && !payer.isCreative(); i++) {
+            var stack = inv.getItem(i);
+            if (!stack.is(ThievesTides.DOUBLOON.get())) continue;
+            int take = Math.min(left, stack.getCount());
+            stack.shrink(take);
+            left -= take;
+        }
+        ServerPlayer leader = level.getPlayerByUUID(e.emissaryFor()) instanceof ServerPlayer l ? l : payer;
+        for (ServerPlayer p : group(level, leader)) {
+            Grudge.add(p, -8);
+            mark(p, level.getGameTime(), false);              // they come back, but only after the usual delay
+            p.sendSystemMessage(Component.translatable("message.thieves_tides.ransom.paid", payer.getDisplayName(), cost).withStyle(ChatFormatting.GOLD));
+        }
+        level.playSound(null, e.blockPosition(), net.minecraft.sounds.SoundEvents.CHAIN_PLACE, SoundSource.HOSTILE, 1.0F, 1.2F);
+        e.leaveInPeace();
+        return true;
+    }
+
+    /** Refused (or no answer, or the messenger was killed): the raid comes now, and the emissary turns on them. */
+    public static void refuseRansom(ServerPlayer player) {
+        PirateEntity e = emissaryFor(player.serverLevel(), player);
+        if (e == null) {
+            player.sendSystemMessage(Component.translatable("message.thieves_tides.ransom.none").withStyle(ChatFormatting.GRAY));
+            return;
+        }
+        ransomRefused(e, false);
+    }
+
+    public static void ransomRefused(PirateEntity emissary, boolean killed) {
+        if (!(emissary.level() instanceof ServerLevel level)) return;
+        java.util.UUID id = emissary.emissaryFor();
+        emissary.endEmissary(!killed);
+        ServerPlayer leader = id != null && level.getPlayerByUUID(id) instanceof ServerPlayer l ? l : null;
+        if (leader == null || !leader.isAlive()) return;
+        List<ServerPlayer> group = group(level, leader);
+        for (ServerPlayer p : group) {
+            p.sendSystemMessage(Component.translatable(killed ? "message.thieves_tides.ransom.killed" : "message.thieves_tides.ransom.refused")
+                    .withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD));
+        }
+        if (!startRaid(level, leader, group)) {
+            for (ServerPlayer p : group) mark(p, level.getGameTime(), false);
+        }
+    }
+
+    @Nullable
+    private static PirateEntity emissaryFor(ServerLevel level, ServerPlayer player) {
+        for (PirateEntity e : level.getEntitiesOfClass(PirateEntity.class, player.getBoundingBox().inflate(48), PirateEntity::isEmissary)) {
+            if (player.getUUID().equals(e.emissaryFor())) return e;
+            if (level.getPlayerByUUID(e.emissaryFor()) instanceof ServerPlayer leader && group(level, leader).contains(player)) return e;
+        }
+        return null;
+    }
+
+    // ------------------------------------------------------------------ the end of a raid
+
+    @SubscribeEvent
+    public static void onPlayerDeath(net.minecraftforge.event.entity.living.LivingDeathEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer player) || !persisted(player).getBoolean(RAID_ACTIVE)) return;
+        CompoundTag data = persisted(player);
+        data.putBoolean(RAID_ACTIVE, false);
+        player.getPersistentData().put(Player.PERSISTED_NBT_TAG, data);
+        player.sendSystemMessage(Component.translatable("message.thieves_tides.raid_lost").withStyle(ChatFormatting.DARK_RED));
+    }
+
+    /** Raid repelled: a chest of what the pirates left behind (or straight into the bags at sea), and the Navy hears of it. */
+    private static void reward(ServerLevel level, ServerPlayer player) {
+        int lvl = Math.max(1, Grudge.level(player));
+        String tier = lvl <= 1 ? "small" : lvl == 2 ? "medium" : lvl <= 4 ? "large" : "huge";
+        net.minecraft.resources.ResourceLocation table = ThievesTides.id("chests/" + tier + "/pirate_hoard");
+        Standing.add(player, 3 + 2 * lvl);
+        BlockPos spot = null;
+        BlockPos c = player.blockPosition();
+        for (int r = 2; r <= 5 && spot == null; r++) {
+            for (int dx = -r; dx <= r && spot == null; dx++) {
+                for (int dz = -r; dz <= r && spot == null; dz++) {
+                    if (Math.max(Math.abs(dx), Math.abs(dz)) != r) continue;
+                    for (int dy = -2; dy <= 2; dy++) {
+                        BlockPos p = c.offset(dx, dy, dz);
+                        if (level.getBlockState(p).isAir() && level.getBlockState(p.above()).isAir()
+                                && level.getBlockState(p.below()).isFaceSturdy(level, p.below(), Direction.UP)) {
+                            spot = p;
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+        if (spot != null) {
+            level.setBlock(spot, net.minecraft.world.level.block.Blocks.CHEST.defaultBlockState(), 3);
+            net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity.setLootTable(level, level.random, spot, table);
+            level.sendParticles(net.minecraft.core.particles.ParticleTypes.HAPPY_VILLAGER, spot.getX() + 0.5, spot.getY() + 1, spot.getZ() + 0.5, 12, 0.4, 0.4, 0.4, 0);
+            player.sendSystemMessage(Component.translatable("message.thieves_tides.raid_reward", spot.getX(), spot.getY(), spot.getZ()).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
+        } else {
+            var params = new net.minecraft.world.level.storage.loot.LootParams.Builder(level)
+                    .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN, player.position())
+                    .create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.CHEST);
+            for (var stack : level.getServer().getLootData().getLootTable(table).getRandomItems(params)) {
+                if (!player.getInventory().add(stack)) player.drop(stack, false);
+            }
+            player.sendSystemMessage(Component.translatable("message.thieves_tides.raid_reward_bags").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
+        }
+        player.playNotifySound(net.minecraft.sounds.SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 0.7F, 1.0F);
     }
 
     private static final String RAID_ACTIVE = "TidesRaidActive";
@@ -122,6 +354,7 @@ public final class PirateRaids {
         data.putBoolean(RAID_ACTIVE, false);
         player.getPersistentData().put(Player.PERSISTED_NBT_TAG, data);
         Grudge.award(player, "weathered_raid");
+        reward(level, player);
     }
 
     private static CompoundTag persisted(Player player) {
@@ -130,9 +363,12 @@ public final class PirateRaids {
 
     /** Sends the party that matches the player's grudge. @return true if the pirates are on their way. */
     public static boolean launch(ServerLevel level, ServerPlayer player) {
-        int points = Math.max(1, Grudge.points(player));
+        return launch(level, player, Math.max(1, Grudge.points(player)));
+    }
+
+    public static boolean launch(ServerLevel level, ServerPlayer player, int points) {
         Party party = partyFor(points);
-        ShipClass cls = ShipClass.hunter(Math.max(1, Grudge.levelFor(points)));
+        ShipClass cls = ShipClass.hunter(Math.max(1, Grudge.levelFor(Math.min(points, Grudge.MAX))));
         boolean sailing = atSea(level, player);
         for (ShipEntity ship : level.getEntitiesOfClass(ShipEntity.class, player.getBoundingBox().inflate(240))) {
             if (ship.cls.isPirate() && ship.isHunting(player)) return false; // already one on the way
@@ -140,6 +376,7 @@ public final class PirateRaids {
         if (sailing || nearCoast(level, player.blockPosition())) {
             ShipEntity ship = SeaSpawner.spawnHunter(level, player, cls, party, !sailing);
             if (ship != null) {
+                if (!sailing && PiratesConfig.BOMBARD.get()) ship.setBombard(3 + 2 * Grudge.levelFor(Math.min(points, Grudge.MAX)));
                 player.sendSystemMessage(Component.translatable(sailing ? "message.thieves_tides.hunter" : "message.thieves_tides.raid_ship", ship.shipName())
                         .withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD));
                 player.playNotifySound(ThievesTides.RAID_HORN.get(), SoundSource.HOSTILE, 0.9F, 1.0F);

@@ -13,6 +13,10 @@ public final class PiratesConfig {
     public static final ForgeConfigSpec.BooleanValue SHIPS_ENABLED;
     public static final ForgeConfigSpec.DoubleValue SHIP_CHANCE;
     public static final ForgeConfigSpec.IntValue MAX_SHIPS;
+    public static final ForgeConfigSpec.DoubleValue RANSOM_CHANCE;
+    public static final ForgeConfigSpec.BooleanValue BOMBARD;
+    public static final ForgeConfigSpec.BooleanValue BOMBARD_BREAKS;
+    public static final ForgeConfigSpec.IntValue GROUP_RADIUS;
 
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -25,6 +29,12 @@ public final class PiratesConfig {
                 .defineInRange("sizeScale", 1.0, 0.2, 3.0);
         RAID_DURATION = b.comment("Seconds before the raiders run back to their ship with their loot").defineInRange("durationSeconds", 300, 30, 3600);
         GRUDGE_DECAY = b.comment("Grudge points forgotten every in-game day").defineInRange("grudgeDecayPerDay", 2, 0, 100);
+        RANSOM_CHANCE = b.comment("Chance that a pirate emissary comes first with a white flag and offers to spare you for a ransom in doubloons (raids on land only)")
+                .defineInRange("ransomChance", 0.6, 0.0, 1.0);
+        BOMBARD = b.comment("Raid ships bombard the coast from the sea before landing their party").define("bombardment", true);
+        BOMBARD_BREAKS = b.comment("The bombardment breaks blocks (never containers, nor blocks as strong as obsidian)").define("bombardmentBreaksBlocks", true);
+        GROUP_RADIUS = b.comment("Players within this many blocks of each other get one raid together, their grudges added up (0 = never)")
+                .defineInRange("groupRadius", 64, 0, 256);
         b.pop();
         b.comment("Ships sailing the oceans: merchants, the Navy and pirates").push("ships");
         SHIPS_ENABLED = b.define("enabled", true);

@@ -18,6 +18,11 @@ public final class Ballistics {
 
     /** @return the elevation angle used, in radians. */
     public static double fire(ServerLevel level, Vec3 from, Vec3 target, float inaccuracy, @Nullable Entity owner, float damage) {
+        return fire(level, from, target, inaccuracy, owner, damage, false);
+    }
+
+    /** @param bombard the shot breaks blocks where it lands (raid bombardment), see {@link dev.thievestides.entity.CannonballEntity}. */
+    public static double fire(ServerLevel level, Vec3 from, Vec3 target, float inaccuracy, @Nullable Entity owner, float damage, boolean bombard) {
         double tx = target.x - from.x, tz = target.z - from.z, ty = target.y - from.y;
         double flat = Math.sqrt(tx * tx + tz * tz);
         double horizontal = flat * 1.08; // air drag
@@ -27,6 +32,7 @@ public final class Ballistics {
         double dx = tx / Math.max(0.001, flat), dz = tz / Math.max(0.001, flat);
         CannonballEntity ball = new CannonballEntity(level, from.x, from.y, from.z);
         ball.setDamage(damage);
+        ball.setBombard(bombard);
         if (owner != null) ball.setOwner(owner);
         ball.shoot(dx * Math.cos(angle), Math.sin(angle), dz * Math.cos(angle), SPEED, inaccuracy);
         level.addFreshEntity(ball);

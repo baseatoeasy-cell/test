@@ -20,6 +20,7 @@ import net.minecraft.nbt.NbtUtils;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.RandomSource;
@@ -308,9 +309,104 @@ public class PirateEntity extends Monster implements Seafarer {
 
     private int blind;
 
+    // ------------------------------------------------------------------ the emissary (white flag, ransom)
+
+    @Nullable private java.util.UUID emissaryFor;
+    private int ransom;
+    private long ransomDeadline;
+    private boolean offered;
+
+    public boolean isEmissary() {
+        return emissaryFor != null;
+    }
+
+    @Nullable
+    public java.util.UUID emissaryFor() {
+        return emissaryFor;
+    }
+
+    public int ransom() {
+        return ransom;
+    }
+
+    public void becomeEmissary(ServerPlayer player, int cost) {
+        emissaryFor = player.getUUID();
+        ransom = cost;
+        offered = false;
+        ransomDeadline = level().getGameTime() + 20 * 150;      // he has 2 min 30 to find the player
+        setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(net.minecraft.world.item.Items.WHITE_BANNER));
+        setDropChance(EquipmentSlot.MAINHAND, 0.0F);
+        setCustomName(Component.translatable("entity.thieves_tides.emissary"));
+        setCustomNameVisible(true);
+        setPersistenceRequired();
+    }
+
+    /** Deal over: he leaves in peace (paid) or draws his saber (refused). */
+    public void endEmissary(boolean fight) {
+        emissaryFor = null;
+        setCustomName(null);
+        setCustomNameVisible(false);
+        if (fight && isAlive()) {
+            setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ThievesTides.PIRATE_SABER.get()));
+            setDropChance(EquipmentSlot.MAINHAND, 0.08F);
+        }
+    }
+
+    public void leaveInPeace() {
+        emissaryFor = null;
+        if (level() instanceof net.minecraft.server.level.ServerLevel sl) {
+            sl.sendParticles(net.minecraft.core.particles.ParticleTypes.CAMPFIRE_COSY_SMOKE, getX(), getY() + 1, getZ(), 20, 0.3, 0.6, 0.3, 0.02);
+        }
+        discard();
+    }
+
+    private void tickEmissary() {
+        setTarget(null);
+        if (isAggressive()) setAggressive(false);
+        if (!(level() instanceof net.minecraft.server.level.ServerLevel sl)) return;
+        long now = sl.getGameTime();
+        Player p = sl.getPlayerByUUID(emissaryFor);
+        if (p == null || !p.isAlive()) {
+            if (now > ransomDeadline) leaveInPeace();           // nobody to talk to
+            return;
+        }
+        double d = distanceTo(p);
+        if (d > 4.0) {
+            if (tickCount % 20 == 0) getNavigation().moveTo(p, 1.0);
+        } else {
+            getNavigation().stop();
+            getLookControl().setLookAt(p);
+            if (!offered && p instanceof ServerPlayer sp) {
+                offered = true;
+                ransomDeadline = now + 20 * 60;                     // one minute to decide
+                dev.thievestides.PirateRaids.offerRansom(sl, this, sp);
+            }
+        }
+        if (offered && p instanceof ServerPlayer sp && (ransomDeadline - now) == 20 * 15) {
+            sp.displayClientMessage(Component.translatable("message.thieves_tides.ransom.hurry").withStyle(ChatFormatting.GOLD), true);
+        }
+        if (now > ransomDeadline) dev.thievestides.PirateRaids.ransomRefused(this, false);
+    }
+
+    @Override
+    protected InteractionResult mobInteract(Player player, net.minecraft.world.InteractionHand hand) {
+        if (isEmissary() && hand == net.minecraft.world.InteractionHand.MAIN_HAND) {
+            if (player instanceof ServerPlayer sp) {
+                if (player.getItemInHand(hand).is(ThievesTides.DOUBLOON.get())) dev.thievestides.PirateRaids.payRansom(sp);
+                else dev.thievestides.PirateRaids.offerRansom((net.minecraft.server.level.ServerLevel) level(), this, sp);
+            }
+            return InteractionResult.sidedSuccess(level().isClientSide);
+        }
+        return super.mobInteract(player, hand);
+    }
+
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
+        if (emissaryFor != null) {
+            tickEmissary();
+            return;
+        }
         if (tickCount % 5 == 0) {
             LivingEntity target = getTarget();
             if (target != null && !Seafarer.worthFighting(target)) {
@@ -385,6 +481,7 @@ public class PirateEntity extends Monster implements Seafarer {
 
     @Override
     public void die(DamageSource source) {
+        if (!level().isClientSide && isEmissary()) dev.thievestides.PirateRaids.ransomRefused(this, true);
         if (!level().isClientSide && source.getEntity() instanceof ServerPlayer player && !player.isCreative()) {
             Grudge.add(player, grudgeValue());
             Contracts.onKill(player, this);
@@ -430,6 +527,12 @@ public class PirateEntity extends Monster implements Seafarer {
         tag.putBoolean(RAIDER_TAG, raider);
         tag.putBoolean("Fleeing", fleeing);
         tag.putInt("RaidTicks", raidTicks);
+        if (emissaryFor != null) {
+            tag.putUUID("EmissaryFor", emissaryFor);
+            tag.putInt("Ransom", ransom);
+            tag.putLong("RansomDeadline", ransomDeadline);
+            tag.putBoolean("RansomOffered", offered);
+        }
         if (raidTarget != null) tag.put("RaidTarget", NbtUtils.writeBlockPos(raidTarget));
         if (landing != null) tag.put("Landing", NbtUtils.writeBlockPos(landing));
         if (mothership != null) tag.putUUID("Mothership", mothership);
@@ -443,6 +546,12 @@ public class PirateEntity extends Monster implements Seafarer {
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         if (tag.contains("PirateLoot", Tag.TAG_LIST)) loot.fromTag(tag.getList("PirateLoot", Tag.TAG_COMPOUND));
+        if (tag.hasUUID("EmissaryFor")) {
+            emissaryFor = tag.getUUID("EmissaryFor");
+            ransom = tag.getInt("Ransom");
+            ransomDeadline = tag.getLong("RansomDeadline");
+            offered = tag.getBoolean("RansomOffered");
+        }
         entityData.set(VARIANT, tag.getInt("Variant"));
         rum = tag.getInt("Rum");
         setFlag(2, rum > 0);
