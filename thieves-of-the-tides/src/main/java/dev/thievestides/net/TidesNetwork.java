@@ -33,6 +33,10 @@ public final class TidesNetwork {
                 .encoder(Action::encode).decoder(Action::decode).consumerMainThread(Action::handle).add();
         CHANNEL.messageBuilder(Logbook.class, 1, NetworkDirection.PLAY_TO_CLIENT)
                 .encoder(Logbook::encode).decoder(Logbook::decode).consumerNetworkThread(Logbook::handle).add();
+        CHANNEL.messageBuilder(FortDesk.class, 2, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(FortDesk::encode).decoder(FortDesk::decode).consumerNetworkThread(FortDesk::handle).add();
+        CHANNEL.messageBuilder(FortAction.class, 3, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(FortAction::encode).decoder(FortAction::decode).consumerMainThread(FortAction::handle).add();
     }
 
     /** Server: opens the logbook of this player on his screen, with what it shows. */
@@ -62,6 +66,85 @@ public final class TidesNetwork {
         static void handle(Logbook m, Supplier<NetworkEvent.Context> ctx) {
             ctx.get().enqueueWork(() -> net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT,
                     () -> () -> dev.thievestides.client.LogbookScreen.open(m)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    // ------------------------------------------------------------------ the fort officer's desk
+
+    public static void sendFortDesk(ServerPlayer player, dev.thievestides.entity.NavyOfficerEntity officer, dev.thievestides.fort.FortData.Fort f) {
+        CHANNEL.send(net.minecraftforge.network.PacketDistributor.PLAYER.with(() -> player), FortDesk.of(player, officer, f));
+    }
+
+    public static void fortAction(int officer, int action) {
+        CHANNEL.sendToServer(new FortAction(officer, action));
+    }
+
+    /** What the desk shows (server -> client). Costs are -1 at the top level; seconds: -1 no raid planned, -2 due now. */
+    public record FortDesk(int officer, String warden, boolean isWarden, boolean fallen, boolean raid, int threat, int repelled, int seconds,
+                           int walls, int cannons, int garrison, int wallCost, int cannonCost, int garrisonCost, int repairCost, int doubloons,
+                           int strength, int raidPoints, int raidSize, int guns, int guards, int standing, int rank, int grudge, int grudgeLevel) {
+        static FortDesk of(ServerPlayer p, dev.thievestides.entity.NavyOfficerEntity officer, dev.thievestides.fort.FortData.Fort f) {
+            long now = p.level().getGameTime();
+            int seconds = f.warden == null ? -1 : f.nextRaid <= now ? -2 : (int) ((f.nextRaid - now) / 20);
+            return new FortDesk(officer.getId(), f.wardenName, p.getUUID().equals(f.warden), f.fallen, f.raid, f.threat, f.repelled, seconds,
+                    f.walls, f.cannons, f.garrison,
+                    dev.thievestides.fort.Forts.cost(p, dev.thievestides.fort.Forts.WALL_COST, f.walls),
+                    dev.thievestides.fort.Forts.cost(p, dev.thievestides.fort.Forts.GUN_COST, f.cannons),
+                    dev.thievestides.fort.Forts.cost(p, dev.thievestides.fort.Forts.GARRISON_COST, f.garrison),
+                    dev.thievestides.fort.Forts.repairCost(p), dev.thievestides.fort.Forts.doubloons(p),
+                    dev.thievestides.fort.Forts.strength(f), dev.thievestides.fort.Forts.raidPoints(f),
+                    dev.thievestides.PirateRaids.partyFor(dev.thievestides.fort.Forts.raidPoints(f)).size(),
+                    dev.thievestides.fort.FortBuilder.cannonCount(f), dev.thievestides.fort.Forts.garrisonSize(f),
+                    dev.thievestides.Standing.points(p), dev.thievestides.Standing.rank(p).ordinal(),
+                    dev.thievestides.Grudge.points(p), dev.thievestides.Grudge.level(p));
+        }
+
+        static void encode(FortDesk m, FriendlyByteBuf buf) {
+            buf.writeVarInt(m.officer);
+            buf.writeUtf(m.warden);
+            buf.writeBoolean(m.isWarden);
+            buf.writeBoolean(m.fallen);
+            buf.writeBoolean(m.raid);
+            for (int v : new int[]{m.threat, m.repelled, m.seconds, m.walls, m.cannons, m.garrison, m.wallCost, m.cannonCost, m.garrisonCost,
+                    m.repairCost, m.doubloons, m.strength, m.raidPoints, m.raidSize, m.guns, m.guards, m.standing, m.rank, m.grudge, m.grudgeLevel}) {
+                buf.writeInt(v);
+            }
+        }
+
+        static FortDesk decode(FriendlyByteBuf buf) {
+            int officer = buf.readVarInt();
+            String warden = buf.readUtf();
+            boolean isWarden = buf.readBoolean(), fallen = buf.readBoolean(), raid = buf.readBoolean();
+            int[] v = new int[20];
+            for (int i = 0; i < v.length; i++) v[i] = buf.readInt();
+            return new FortDesk(officer, warden, isWarden, fallen, raid, v[0], v[1], v[2], v[3], v[4], v[5], v[6], v[7], v[8], v[9], v[10],
+                    v[11], v[12], v[13], v[14], v[15], v[16], v[17], v[18], v[19]);
+        }
+
+        static void handle(FortDesk m, Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT,
+                    () -> () -> dev.thievestides.client.FortScreen.open(m)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** A button of the desk (client -> server). */
+    public record FortAction(int officer, int action) {
+        static void encode(FortAction m, FriendlyByteBuf buf) {
+            buf.writeVarInt(m.officer);
+            buf.writeVarInt(m.action);
+        }
+
+        static FortAction decode(FriendlyByteBuf buf) {
+            return new FortAction(buf.readVarInt(), buf.readVarInt());
+        }
+
+        static void handle(FortAction m, Supplier<NetworkEvent.Context> ctx) {
+            ServerPlayer player = ctx.get().getSender();
+            if (player != null && player.level().getEntity(m.officer) instanceof dev.thievestides.entity.NavyOfficerEntity officer) {
+                dev.thievestides.fort.Forts.action(player, officer, m.action);
+            }
             ctx.get().setPacketHandled(true);
         }
     }

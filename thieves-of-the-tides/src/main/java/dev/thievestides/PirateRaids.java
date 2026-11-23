@@ -432,7 +432,7 @@ public final class PirateRaids {
     }
 
     @Nullable
-    private static BlockPos findLanding(ServerLevel level, BlockPos center, RandomSource random) {
+    public static BlockPos findLanding(ServerLevel level, BlockPos center, RandomSource random) {
         for (int i = 0; i < 80; i++) {
             double a = random.nextDouble() * Math.PI * 2;
             int d = 30 + random.nextInt(16);
@@ -445,7 +445,7 @@ public final class PirateRaids {
         return null;
     }
 
-    private static BlockPos spotNear(ServerLevel level, BlockPos landing, RandomSource random) {
+    public static BlockPos spotNear(ServerLevel level, BlockPos landing, RandomSource random) {
         for (int i = 0; i < 10; i++) {
             BlockPos pos = standable(level, landing.getX() + random.nextInt(9) - 4, landing.getZ() + random.nextInt(9) - 4);
             if (pos != null && Math.abs(pos.getY() - landing.getY()) <= 3) return pos;

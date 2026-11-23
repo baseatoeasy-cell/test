@@ -43,10 +43,27 @@ public final class NavyDesk {
                 sp.getPersistentData().put(Player.PERSISTED_NBT_TAG, data);
                 sp.sendSystemMessage(Component.translatable("message.thieves_tides.navy_welcome").withStyle(ChatFormatting.AQUA));
             }
+            // the officer of a fort: his desk (the fort, its defence, the trade)
+            if (player instanceof ServerPlayer sp && merchant instanceof dev.thievestides.entity.NavyOfficerEntity officer) {
+                dev.thievestides.fort.FortData.Fort fort = dev.thievestides.fort.Forts.fortOf(officer);
+                if (fort != null) {
+                    dev.thievestides.fort.Forts.openDesk(sp, officer, fort);
+                    return InteractionResult.SUCCESS;
+                }
+            }
+            openTrade(player, merchant, title);
+        }
+        return InteractionResult.sidedSuccess(player.level().isClientSide);
+    }
+
+    /** The officer's wares, priced for this player's standing (outlaws are turned away). */
+    public static void openTrade(Player player, Merchant merchant, Component title) {
+        if (merchant.getTradingPlayer() != null) return;
+        {
             Standing.Rank rank = Standing.rank(player);
             if (rank == Standing.Rank.OUTLAW) {
                 player.sendSystemMessage(Component.translatable("message.thieves_tides.navy_refuses").withStyle(ChatFormatting.RED));
-                return InteractionResult.sidedSuccess(false);
+                return;
             }
             // prices and contracts depend on what the Navy thinks of this player
             merchant.overrideOffers(navyOffers(player.getRandom(), rank));
@@ -54,7 +71,6 @@ public final class NavyDesk {
             merchant.setTradingPlayer(player);
             merchant.openTradingScreen(player, title, 1);
         }
-        return InteractionResult.sidedSuccess(player.level().isClientSide);
     }
 
     /** Hand in a captain's medallion. Wanted captains and Grand Corsairs pay a lot more. */

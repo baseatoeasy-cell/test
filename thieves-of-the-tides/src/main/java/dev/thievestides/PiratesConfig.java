@@ -17,6 +17,7 @@ public final class PiratesConfig {
     public static final ForgeConfigSpec.BooleanValue BOMBARD;
     public static final ForgeConfigSpec.BooleanValue BOMBARD_BREAKS;
     public static final ForgeConfigSpec.IntValue GROUP_RADIUS;
+    public static final ForgeConfigSpec.IntValue FORT_RAID_MINUTES;
 
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -35,6 +36,8 @@ public final class PiratesConfig {
         BOMBARD_BREAKS = b.comment("The bombardment breaks blocks (never containers, nor blocks as strong as obsidian)").define("bombardmentBreaksBlocks", true);
         GROUP_RADIUS = b.comment("Players within this many blocks of each other get one raid together, their grudges added up (0 = never)")
                 .defineInRange("groupRadius", 64, 0, 256);
+        FORT_RAID_MINUTES = b.comment("Minutes between two pirate raids on a Navy fort a player has taken charge of (the first comes after half of it).",
+                "A raid waits for the player to be within 160 blocks of the fort.").defineInRange("fortRaidIntervalMinutes", 30, 5, 600);
         b.pop();
         b.comment("Ships sailing the oceans: merchants, the Navy and pirates").push("ships");
         SHIPS_ENABLED = b.define("enabled", true);

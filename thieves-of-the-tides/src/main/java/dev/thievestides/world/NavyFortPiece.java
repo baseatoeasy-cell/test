@@ -162,6 +162,7 @@ public class NavyFortPiece extends StructurePiece {
         mob.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.STRUCTURE, null, null);
         mob.setPersistenceRequired();
         if (mob instanceof PathfinderMob pm) pm.restrictTo(base.offset(0, 1, 0), radius);
+        if (mob instanceof dev.thievestides.entity.NavyOfficerEntity) mob.getPersistentData().putLong(dev.thievestides.fort.Forts.FORT_KEY, base.asLong());
         level.addFreshEntityWithPassengers(mob);
     }
 }

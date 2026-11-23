@@ -121,7 +121,7 @@ public class CannonballEntity extends ThrowableItemProjectile {
         @Override
         public boolean shouldBlockExplode(net.minecraft.world.level.Explosion explosion, net.minecraft.world.level.BlockGetter level,
                                           net.minecraft.core.BlockPos pos, net.minecraft.world.level.block.state.BlockState state, float power) {
-            if (state.isAir()) return false;
+            if (state.isAir() || state.is(dev.thievestides.ThievesTides.CANNON.get())) return false;
             if (state.getDestroySpeed(level, pos) < 0) return false;
             if (state.getBlock().getExplosionResistance() >= net.minecraft.world.level.block.Blocks.OBSIDIAN.getExplosionResistance()) return false;
             net.minecraft.world.level.block.entity.BlockEntity be = level.getBlockEntity(pos);
