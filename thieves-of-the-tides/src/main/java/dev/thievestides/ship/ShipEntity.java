@@ -84,6 +84,7 @@ public class ShipEntity extends Entity {
     /** Captured ship: her captain (the one who sails her), so that the clients know too. */
     private static final EntityDataAccessor<Boolean> OWNED = SynchedEntityData.defineId(ShipEntity.class, EntityDataSerializers.BOOLEAN);
     /** Deck turrets under sail, for the renderer: local cell and the block where the real turret stands now. */
+    private static final EntityDataAccessor<java.util.Optional<UUID>> CAPTAIN_ID = SynchedEntityData.defineId(ShipEntity.class, EntityDataSerializers.OPTIONAL_UUID);
     private static final EntityDataAccessor<CompoundTag> DECK = SynchedEntityData.defineId(ShipEntity.class, EntityDataSerializers.COMPOUND_TAG);
     /** Anchored ships of each level, for the block guard (they cannot be taken apart). */
     private static final Map<Level, Set<ShipEntity>> ANCHORED_SHIPS = new java.util.WeakHashMap<>();
@@ -188,6 +189,7 @@ public class ShipEntity extends Entity {
         entityData.define(GUNNERS, new CompoundTag());
         entityData.define(OWNED, false);
         entityData.define(DECK, new CompoundTag());
+        entityData.define(CAPTAIN_ID, java.util.Optional.empty());
         entityData.define(SINKING, 0);
         entityData.define(HIT_TIME, 0);
         entityData.define(FIRE, 0);
@@ -1143,6 +1145,93 @@ public class ShipEntity extends Entity {
         discard();
     }
 
+    /** Client and server: is this player her captain? */
+    public boolean isCaptain(Player player) {
+        return entityData.get(CAPTAIN_ID).map(player.getUUID()::equals).orElse(false);
+    }
+
+    /**
+     * Her captain scuttles her (button in his inventory): she goes down and vanishes without a wreck, loot or anything
+     * left on the water. What was in her holds goes down with her; turrets mounted on her decks go back to him.
+     */
+    public void scuttle(ServerPlayer player) {
+        if (!player.getUUID().equals(captain) || sinkingTicks() > 0 || isRemoved()) return;
+        ServerLevel level = (ServerLevel) level();
+        // her deck turrets: given back to her captain
+        List<BlockPos> turrets = new ArrayList<>();
+        for (DeckGun g : deckGuns) if (g.live != null) turrets.add(g.live);
+        deckGuns.clear();
+        if (phase == Phase.ANCHORED && anchorOrigin != null) {
+            ShipDesign d = design();
+            for (int x = -d.halfBeam - 1; x <= d.halfBeam + 1; x++) {
+                for (int y = 0; y <= d.top + 1; y++) {
+                    for (int z = d.minZ - 1; z <= d.maxZ + 1; z++) {
+                        BlockPos c = new BlockPos(x, y, z);
+                        if (d.indexOf(c) >= 0) continue;
+                        BlockPos w = world(c);
+                        if (DeckGuns.carried(level.getBlockState(w))) turrets.add(w);
+                    }
+                }
+            }
+        }
+        List<ItemStack> back = new ArrayList<>();
+        for (BlockPos w : turrets) {
+            BlockState st = level.getBlockState(w);
+            if (!DeckGuns.carried(st)) continue;
+            ItemStack item = new ItemStack(st.getBlock().asItem());
+            DeckGuns.lift(level, w);
+            if (!item.isEmpty()) back.add(item);
+        }
+        syncDeck();
+        if (phase == Phase.ANCHORED && anchorOrigin != null) {
+            // what her crew put on her decks (torches, chests, beds...) goes too: nothing floats where she was
+            ShipDesign d = design();
+            int sea = level.getSeaLevel();
+            for (int x = -d.halfBeam; x <= d.halfBeam; x++) {
+                for (int z = d.minZ; z <= d.maxZ; z++) {
+                    int floor = Integer.MAX_VALUE;
+                    for (int y = 0; y <= d.top; y++) if (d.indexOf(new BlockPos(x, y, z)) >= 0) { floor = y; break; }
+                    if (floor == Integer.MAX_VALUE) continue;
+                    for (int y = floor; y <= d.top + 2; y++) {
+                        BlockPos c = new BlockPos(x, y, z);
+                        if (d.indexOf(c) >= 0) continue;
+                        BlockPos w = world(c);
+                        BlockState st = level.getBlockState(w);
+                        if (st.isAir() || st.is(Blocks.WATER)) continue;
+                        BlockEntity be = level.getBlockEntity(w);
+                        if (be != null) {
+                            Clearable.tryClear(be);
+                            level.removeBlockEntity(w);
+                        }
+                        level.setBlock(w, w.getY() < sea ? Blocks.WATER.defaultBlockState() : Blocks.AIR.defaultBlockState(), PLACE_FLAGS);
+                    }
+                }
+            }
+            disassemble();
+        }
+        cargo.clear();
+        for (ItemStack item : back) if (!player.getInventory().add(item)) player.drop(item, false);
+        phase = Phase.SAILING;
+        for (Entity e : new ArrayList<>(getPassengers())) e.stopRiding();
+        entityData.set(SINKING, 1);
+        level.playSound(null, blockPosition(), SoundEvents.GENERIC_EXPLODE, SoundSource.NEUTRAL, 1.6F, 0.5F);
+        player.sendSystemMessage(Component.translatable("message.thieves_tides.scuttled", shipName()).withStyle(ChatFormatting.GRAY));
+        setCaptain(null);
+    }
+
+    /** Server: the ship this captain may scuttle (the one he is aboard, else his nearest within 64 blocks). */
+    @Nullable
+    public static ShipEntity captainsShip(ServerPlayer player) {
+        if (player.getVehicle() instanceof ShipEntity s && player.getUUID().equals(s.captain)) return s;
+        ShipEntity best = null;
+        double bestD = Double.MAX_VALUE;
+        for (ShipEntity s : player.level().getEntitiesOfClass(ShipEntity.class, player.getBoundingBox().inflate(64), s -> player.getUUID().equals(s.captain) && s.sinkingTicks() == 0)) {
+            double dd = s.contains(player.position()) ? -1 : s.distanceToSqr(player);
+            if (dd < bestD) { bestD = dd; best = s; }
+        }
+        return best;
+    }
+
     public boolean isOwned() {
         return level().isClientSide ? entityData.get(OWNED) : captain != null;
     }
@@ -1150,6 +1239,7 @@ public class ShipEntity extends Entity {
     private void setCaptain(@Nullable UUID id) {
         captain = id;
         entityData.set(OWNED, id != null);
+        entityData.set(CAPTAIN_ID, java.util.Optional.ofNullable(id));
     }
 
     // ------------------------------------------------------------------ players at the guns of a captured ship

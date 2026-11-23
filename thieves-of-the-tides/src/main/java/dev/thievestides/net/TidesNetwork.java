@@ -23,6 +23,8 @@ public final class TidesNetwork {
     /** A player at one of the guns of a captured ship under sail: fire it / go to the next gun. */
     public static final int SHIP_FIRE = 3;
     public static final int SHIP_NEXT_GUN = 4;
+    /** Her captain scuttles his ship (inventory button). */
+    public static final int SHIP_SCUTTLE = 5;
 
     private TidesNetwork() {}
 
@@ -57,6 +59,9 @@ public final class TidesNetwork {
                 ship.gunnerFire(player);
             } else if (msg.action == SHIP_NEXT_GUN && player.getVehicle() instanceof dev.thievestides.ship.ShipEntity ship) {
                 ship.nextGun(player);
+            } else if (msg.action == SHIP_SCUTTLE) {
+                dev.thievestides.ship.ShipEntity ship = dev.thievestides.ship.ShipEntity.captainsShip(player);
+                if (ship != null) ship.scuttle(player);
             }
             ctx.get().setPacketHandled(true);
         }
