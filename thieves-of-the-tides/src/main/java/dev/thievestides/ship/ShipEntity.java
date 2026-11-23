@@ -83,6 +83,8 @@ public class ShipEntity extends Entity {
     private static final EntityDataAccessor<CompoundTag> GUNNERS = SynchedEntityData.defineId(ShipEntity.class, EntityDataSerializers.COMPOUND_TAG);
     /** Captured ship: her captain (the one who sails her), so that the clients know too. */
     private static final EntityDataAccessor<Boolean> OWNED = SynchedEntityData.defineId(ShipEntity.class, EntityDataSerializers.BOOLEAN);
+    /** Deck turrets under sail, for the renderer: local cell and the block where the real turret stands now. */
+    private static final EntityDataAccessor<CompoundTag> DECK = SynchedEntityData.defineId(ShipEntity.class, EntityDataSerializers.COMPOUND_TAG);
     /** Anchored ships of each level, for the block guard (they cannot be taken apart). */
     private static final Map<Level, Set<ShipEntity>> ANCHORED_SHIPS = new java.util.WeakHashMap<>();
     private static final int PLACE_FLAGS = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
@@ -185,6 +187,7 @@ public class ShipEntity extends Entity {
         entityData.define(HEALTH, 1.0F);
         entityData.define(GUNNERS, new CompoundTag());
         entityData.define(OWNED, false);
+        entityData.define(DECK, new CompoundTag());
         entityData.define(SINKING, 0);
         entityData.define(HIT_TIME, 0);
         entityData.define(FIRE, 0);
@@ -908,9 +911,19 @@ public class ShipEntity extends Entity {
         for (BlockPos p : cells) {
             if (!level.hasChunkAt(p)) continue;
             BlockEntity be = level.getBlockEntity(p);
-            if (be != null) Clearable.tryClear(be);
+            if (be != null) {
+                // emptied and taken away first: removing the block must never spill what it held (no duplicates)
+                Clearable.tryClear(be);
+                level.removeBlockEntity(p);
+            }
             if (level.getBlockState(p).is(Blocks.FIRE)) fires++;
             level.setBlock(p, p.getY() < sea ? Blocks.WATER.defaultBlockState() : Blocks.AIR.defaultBlockState(), PLACE_FLAGS);
+        }
+        // whatever another mod's container still spilled while her blocks went away (their contents travel in her
+        // cargo or were the NPC ship's loot): gone, so nothing can be picked up twice
+        for (net.minecraft.world.entity.item.ItemEntity drop : level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+                getBoundingBox().inflate(cls.length * 0.6 + 4.0, 24.0, cls.length * 0.6 + 4.0), e -> e.tickCount <= 1)) {
+            drop.discard();
         }
         for (BlockPos c : d.positions) {
             BlockPos above = world(c).above();
@@ -1118,6 +1131,7 @@ public class ShipEntity extends Entity {
             }
             sp.sendSystemMessage(Component.translatable("message.thieves_tides.captured", shipName()).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
             sp.sendSystemMessage(Component.translatable("message.thieves_tides.ship_yours").withStyle(ChatFormatting.YELLOW));
+            if (cls.length > 40) Grudge.award(sp, "ship_of_the_line");
             sp.playNotifySound(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 0.7F, 1.0F);
             return;
         }
@@ -1233,6 +1247,7 @@ public class ShipEntity extends Entity {
         shot.shoot(look.x, look.y, look.z, Ballistics.SPEED, 0.6F);
         level.addFreshEntity(shot);
         Ballistics.blast(level, from, SoundSource.PLAYERS);
+        Grudge.award(player, "broadside");
     }
 
     @Override
@@ -1242,6 +1257,10 @@ public class ShipEntity extends Entity {
             int k = freeGun(0, p);
             if (k >= 0) {
                 setGun(p, k);
+                if (p instanceof ServerPlayer gunner) {
+                    Grudge.award(gunner, "gun_crew");
+                    if (level().getPlayerByUUID(captain) instanceof ServerPlayer cap) Grudge.award(cap, "gun_crew");
+                }
                 p.displayClientMessage(Component.translatable("message.thieves_tides.gunner_help").withStyle(ChatFormatting.YELLOW), false);
             }
         }
@@ -1301,6 +1320,9 @@ public class ShipEntity extends Entity {
         }
         level.playSound(null, blockPosition(), SoundEvents.CHAIN_BREAK, SoundSource.NEUTRAL, 3.0F, 0.5F);
         player.displayClientMessage(Component.translatable("message.thieves_tides.helm_help").withStyle(ChatFormatting.YELLOW), false);
+        Grudge.award(player, "at_the_helm");
+        if (!deckGuns.isEmpty()) Grudge.award(player, "floating_fortress");
+        syncDeck();
         return InteractionResult.SUCCESS;
     }
 
@@ -1364,11 +1386,41 @@ public class ShipEntity extends Entity {
                 g.live = null;          // broken or picked up: no longer aboard
                 continue;
             }
+            BlockState now = level.getBlockState(g.live);
+            if (now != DeckGuns.carriedState(now, true)) {
+                now = DeckGuns.carriedState(now, true);          // drawn with the ship from now on
+                level.setBlock(g.live, now, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+            }
             BlockPos to = BlockPos.containing(toWorld(design().local(g.local).add(0.5, 0.5, 0.5)));
             if (to.equals(g.live) || !level.getBlockState(to).isAir()) continue;
-            DeckGuns.move(level, g.live, to, level.getBlockState(g.live));
+            DeckGuns.move(level, g.live, to, now);
             g.live = to;
         }
+        syncDeck();
+    }
+
+    private void syncDeck() {
+        CompoundTag t = new CompoundTag();
+        net.minecraft.nbt.ListTag list = new net.minecraft.nbt.ListTag();
+        for (DeckGun g : deckGuns) {
+            if (g.live == null) continue;
+            CompoundTag c = new CompoundTag();
+            c.put("L", net.minecraft.nbt.NbtUtils.writeBlockPos(g.local));
+            c.put("W", net.minecraft.nbt.NbtUtils.writeBlockPos(g.live));
+            list.add(c);
+        }
+        t.put("G", list);
+        if (!t.equals(entityData.get(DECK))) entityData.set(DECK, t);
+    }
+
+    /** Client: deck turrets to draw with the ship, as {local cell, real block} pairs. */
+    public List<BlockPos[]> deckTurrets() {
+        List<BlockPos[]> out = new ArrayList<>();
+        for (Tag t : entityData.get(DECK).getList("G", Tag.TAG_COMPOUND)) {
+            CompoundTag c = (CompoundTag) t;
+            out.add(new BlockPos[]{net.minecraft.nbt.NbtUtils.readBlockPos(c.getCompound("L")), net.minecraft.nbt.NbtUtils.readBlockPos(c.getCompound("W"))});
+        }
+        return out;
     }
 
     /**
@@ -1426,9 +1478,10 @@ public class ShipEntity extends Entity {
         for (int i = 0; i < deckGuns.size(); i++) {
             DeckGun g = deckGuns.get(i);
             if (g.live == null) continue;
-            DeckGuns.put(lvl, world(g.local), g.state.rotate(anchorRot), turretData.get(i));
+            DeckGuns.put(lvl, world(g.local), DeckGuns.carriedState(g.state, false).rotate(anchorRot), turretData.get(i));
         }
         deckGuns.clear();
+        syncDeck();
         ServerLevel level = (ServerLevel) level();
         ShipDesign d = design();
         for (Map.Entry<Integer, CompoundTag> e : cargo.entrySet()) {
@@ -1442,6 +1495,10 @@ public class ShipEntity extends Entity {
             level.sendBlockUpdated(w, be.getBlockState(), be.getBlockState(), Block.UPDATE_ALL);
         }
         cargo.clear();
+        for (net.minecraft.world.entity.item.ItemEntity drop : level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+                getBoundingBox().inflate(cls.length * 0.6 + 4.0, 24.0, cls.length * 0.6 + 4.0), e -> e.tickCount <= 1)) {
+            drop.discard();       // nothing spilled while she was put back together can be picked up (no duplicates)
+        }
         for (int i = 0; i < aboard.size(); i++) {
             BlockPos w = world(spots.get(i));
             Entity e = aboard.get(i);
@@ -1857,8 +1914,13 @@ public class ShipEntity extends Entity {
 
     private void sink() {
         if (level() instanceof ServerLevel sl) {
-            for (DeckGun g : deckGuns) if (g.live != null && DeckGuns.carried(sl.getBlockState(g.live))) sl.destroyBlock(g.live, true);
+            for (DeckGun g : deckGuns) {
+                if (g.live == null || !DeckGuns.carried(sl.getBlockState(g.live))) continue;
+                sl.setBlock(g.live, DeckGuns.carriedState(sl.getBlockState(g.live), false), Block.UPDATE_CLIENTS);
+                sl.destroyBlock(g.live, true);
+            }
             deckGuns.clear();
+            syncDeck();
         }
         if (sinkingTicks() > 0) return;
         if (phase == Phase.ANCHORED || isAnchored()) disassemble();

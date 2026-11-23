@@ -80,6 +80,7 @@ public final class PirateRaids {
         if (level.getGameTime() % 400 != 211 || !PiratesConfig.RAIDS_ENABLED.get() || level.getDifficulty() == Difficulty.PEACEFUL) return;
         for (ServerPlayer player : level.players()) {
             if (player.isCreative() || player.isSpectator() || !player.isAlive()) continue;
+            weathered(level, player);
             int grudge = Grudge.level(player);
             if (grudge <= 0) continue;
             CompoundTag data = persisted(player);
@@ -88,9 +89,25 @@ public final class PirateRaids {
             if (player.getRandom().nextFloat() >= 0.3F) continue;
             if (launch(level, player)) {
                 data.putLong(LAST_RAID, level.getGameTime());
+                data.putBoolean(RAID_ACTIVE, true);
                 player.getPersistentData().put(Player.PERSISTED_NBT_TAG, data);
             }
         }
+    }
+
+    private static final String RAID_ACTIVE = "TidesRaidActive";
+
+    /** A raid on this player is over (2 min at least, no raider or hunting ship left around him) and he is alive. */
+    private static void weathered(ServerLevel level, ServerPlayer player) {
+        CompoundTag data = persisted(player);
+        if (!data.getBoolean(RAID_ACTIVE) || level.getGameTime() - data.getLong(LAST_RAID) < 2400) return;
+        if (!level.getEntitiesOfClass(dev.thievestides.entity.PirateEntity.class, player.getBoundingBox().inflate(96), p -> p.isRaider() && p.isAlive()).isEmpty()) return;
+        for (ShipEntity ship : level.getEntitiesOfClass(ShipEntity.class, player.getBoundingBox().inflate(160))) {
+            if (ship.cls.isPirate() && ship.isHunting(player)) return;
+        }
+        data.putBoolean(RAID_ACTIVE, false);
+        player.getPersistentData().put(Player.PERSISTED_NBT_TAG, data);
+        Grudge.award(player, "weathered_raid");
     }
 
     private static CompoundTag persisted(Player player) {

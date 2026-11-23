@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "item": "minecraft:dispenser"
+    },
+    "title": {
+      "translate": "advancements.thieves_tides.floating_fortress.title"
+    },
+    "description": {
+      "translate": "advancements.thieves_tides.floating_fortress.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "thieves_tides:at_the_helm",
+  "rewards": {
+    "experience": 200
+  }
+}

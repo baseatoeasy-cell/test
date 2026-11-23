@@ -61,6 +61,9 @@ public class MusketBallEntity extends ThrowableProjectile {
         Entity owner = getOwner();
         if (owner != null && target == owner) return;
         target.hurt(damageSources().mobProjectile(this, owner instanceof LivingEntity living ? living : null), damage);
+        // a kill with a musket shot from 25 blocks or more
+        if (owner instanceof net.minecraft.server.level.ServerPlayer sp && target instanceof LivingEntity t && !t.isAlive()
+                && sp.distanceTo(t) >= 25.0F) dev.thievestides.Grudge.award(sp, "sharpshooter");
     }
 
     @Override

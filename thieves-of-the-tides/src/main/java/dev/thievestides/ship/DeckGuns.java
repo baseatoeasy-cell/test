@@ -30,6 +30,14 @@ final class DeckGuns {
         return id != null && "sentinelles".equals(id.getNamespace()) && s.hasBlockEntity();
     }
 
+    /** Sentinelles 1.5.1+: a carried turret is drawn by the ship (smoothly), not at its block. */
+    static BlockState carriedState(BlockState s, boolean carried) {
+        for (net.minecraft.world.level.block.state.properties.Property<?> p : s.getProperties()) {
+            if (p.getName().equals("carried") && p instanceof net.minecraft.world.level.block.state.properties.BooleanProperty b) return s.setValue(b, carried);
+        }
+        return s;
+    }
+
     static Rotation inverse(Rotation r) {
         return switch (r) {
             case CLOCKWISE_90 -> Rotation.COUNTERCLOCKWISE_90;

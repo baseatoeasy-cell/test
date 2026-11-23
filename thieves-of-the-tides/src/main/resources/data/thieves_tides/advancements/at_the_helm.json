@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "item": "thieves_tides:ship_wheel"
+    },
+    "title": {
+      "translate": "advancements.thieves_tides.at_the_helm.title"
+    },
+    "description": {
+      "translate": "advancements.thieves_tides.at_the_helm.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "thieves_tides:capture_ship",
+  "rewards": {
+    "experience": 50
+  }
+}

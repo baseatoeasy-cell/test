@@ -185,6 +185,26 @@ L = {
     "advancements.thieves_tides.sink_ship.description": ("Sink a pirate ship", "Coule un navire pirate"),
     "advancements.thieves_tides.capture_ship.title": ("Prize of War", "Prise de guerre"),
     "advancements.thieves_tides.capture_ship.description": ("Board a pirate ship and defeat her whole crew", "Aborde un navire pirate et bats tout son équipage"),
+    "advancements.thieves_tides.navy_fort.title": ("By Order of the Crown", "Au nom de la Couronne"),
+    "advancements.thieves_tides.navy_fort.description": ("Find a navy fort", "Trouve un fort de la marine"),
+    "advancements.thieves_tides.first_shot.title": ("Powder and Shot", "Poudre et plomb"),
+    "advancements.thieves_tides.first_shot.description": ("Fire a flintlock pistol or a musket", "Tire au pistolet à silex ou au mousquet"),
+    "advancements.thieves_tides.sharpshooter.title": ("Eagle Eye", "Œil de faucon"),
+    "advancements.thieves_tides.sharpshooter.description": ("Kill a creature with a musket ball from 25 blocks or more", "Tue une créature d'une balle de mousquet à 25 blocs ou plus"),
+    "advancements.thieves_tides.broadside.title": ("Fire in the Hole!", "Feu à volonté !"),
+    "advancements.thieves_tides.broadside.description": ("Fire a cannon you are manning", "Fais feu avec un canon que tu sers"),
+    "advancements.thieves_tides.pieces_of_eight.title": ("Pieces of Eight", "Pièces de huit"),
+    "advancements.thieves_tides.pieces_of_eight.description": ("Get your hands on a doubloon", "Mets la main sur un doublon"),
+    "advancements.thieves_tides.weathered_raid.title": ("Weathered the Storm", "Tempête essuyée"),
+    "advancements.thieves_tides.weathered_raid.description": ("Survive a pirate raid sent after you", "Survis à un raid pirate lancé contre toi"),
+    "advancements.thieves_tides.at_the_helm.title": ("Captain on Deck", "Capitaine sur le pont"),
+    "advancements.thieves_tides.at_the_helm.description": ("Take the helm of your own ship and set sail", "Prends la barre de ton propre navire et lève l'ancre"),
+    "advancements.thieves_tides.gun_crew.title": ("Gun Crew", "Servants de pièce"),
+    "advancements.thieves_tides.gun_crew.description": ("Sail with a shipmate manning one of your guns", "Navigue avec un camarade aux canons de ton navire"),
+    "advancements.thieves_tides.floating_fortress.title": ("Floating Fortress", "Forteresse flottante"),
+    "advancements.thieves_tides.floating_fortress.description": ("Set sail with turrets mounted on your decks", "Lève l'ancre avec des tourelles montées sur tes ponts"),
+    "advancements.thieves_tides.ship_of_the_line.title": ("Ship of the Line", "Vaisseau de ligne"),
+    "advancements.thieves_tides.ship_of_the_line.description": ("Capture one of the great warships", "Capture l'un des grands navires de guerre"),
     "advancements.thieves_tides.bounty_hunter.title": ("Bounty Hunter", "Chasseur de primes"),
     "advancements.thieves_tides.bounty_hunter.description": ("Bring the medallion of a wanted captain to the Navy", "Rapporte à la Marine le médaillon d'un capitaine recherché"),
     "advancements.thieves_tides.contract.title": ("In the King's Service", "Au service de la Couronne"),
@@ -384,4 +404,17 @@ adv("contract", M + "navy_contract", "task", M + "root", 50)
 adv("corsair_slayer", M + "captain_saber", "challenge", M + "mutiny", 400,
     {"killed": {"trigger": "minecraft:player_killed_entity", "conditions": {"entity": [{"condition": "minecraft:entity_properties", "entity": "this",
                                                                                   "predicate": {"type": M + "grand_corsair"}}]}}})
+# Round G: the player's road through the mod
+adv("navy_fort", "minecraft:blue_banner", "task", M + "root", 20,
+    {"fort": {"trigger": "minecraft:location", "conditions": {"player": {"location": {"structure": M + "navy_fort"}}}}})
+adv("first_shot", M + "flintlock_pistol", "task", M + "root", 10)
+adv("sharpshooter", M + "musket", "challenge", M + "first_shot", 150)
+adv("broadside", M + "cannonball", "task", M + "first_shot", 20)
+adv("pieces_of_eight", M + "doubloon", "task", M + "root", 10,
+    {"doubloon": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": [M + "doubloon"]}]}}})
+adv("weathered_raid", "minecraft:shield", "goal", M + "marked", 80)
+adv("at_the_helm", M + "ship_wheel", "goal", M + "capture_ship", 50)
+adv("gun_crew", M + "pirate_cannon", "task", M + "at_the_helm", 30)
+adv("floating_fortress", "minecraft:dispenser", "challenge", M + "at_the_helm", 200)
+adv("ship_of_the_line", M + "great_saber", "challenge", M + "capture_ship", 500)
 print("data ok")

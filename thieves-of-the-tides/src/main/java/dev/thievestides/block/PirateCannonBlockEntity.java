@@ -183,6 +183,7 @@ public class PirateCannonBlockEntity extends BlockEntity {
         cannon.aimAlong(player, 1.0F);
         cannon.gunner = player.getUUID();
         cannon.fireLoaded((ServerLevel) player.level(), 0.12F);
+        if (player instanceof net.minecraft.server.level.ServerPlayer sp) dev.thievestides.Grudge.award(sp, "broadside");
     }
 
     /** Server: right click while manning: load powder then ball from the inventory, without leaving the gun. */

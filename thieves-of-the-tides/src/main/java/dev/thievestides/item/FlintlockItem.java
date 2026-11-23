@@ -124,6 +124,7 @@ public class FlintlockItem extends ProjectileWeaponItem {
         ball.setPos(eye.x, eye.y - 0.1, eye.z);
         ball.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0F, isLong ? 4.6F : 3.6F, spread);
         level.addFreshEntity(ball);
+        if (player instanceof net.minecraft.server.level.ServerPlayer sp) dev.thievestides.Grudge.award(sp, "first_shot");
         level.playSound(null, player.getX(), player.getY(), player.getZ(), (isLong ? ThievesTides.MUSKET_SHOT : ThievesTides.PISTOL_SHOT).get(), SoundSource.PLAYERS, 1.0F, 1.0F);
         if (level instanceof ServerLevel server) {
             Vec3 look = player.getLookAngle();

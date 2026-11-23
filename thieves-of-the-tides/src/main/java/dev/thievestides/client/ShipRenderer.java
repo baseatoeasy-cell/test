@@ -184,6 +184,19 @@ public class ShipRenderer extends EntityRenderer<ShipEntity> {
             pose.popPose();
         }
 
+        // Turrets (Sentinelles) on her decks: the real blocks move a block at a time and are hidden ("carried"); they
+        // are drawn here, with the ship.
+        for (BlockPos[] t : ship.deckTurrets()) {
+            net.minecraft.world.level.block.entity.BlockEntity be = ship.level().getBlockEntity(t[1]);
+            if (be == null) continue;
+            pose.pushPose();
+            pose.translate(t[0].getX(), t[0].getY(), t[0].getZ());
+            pose.mulPose(Axis.YP.rotationDegrees(yaw));      // the turret aims in world space: undo her heading
+            pose.translate(-0.5, 0.0, -0.5);
+            drawCarried(be, partialTick, pose, buffers, light, overlay);
+            pose.popPose();
+        }
+
         // Fires on deck.
         int fire = ship.fireLevel();
         if (fire > 0 && sinking == 0 && !design.fire.isEmpty()) {
@@ -254,5 +267,28 @@ public class ShipRenderer extends EntityRenderer<ShipEntity> {
             case NORTH, SOUTH -> 0.8F;
             case WEST, EAST -> 0.6F;
         };
+    }
+
+    private static java.lang.reflect.Method renderCarried;
+    private static boolean lookedCarried;
+
+    /** Sentinelles' TurretRenderer.renderCarried (1.5.1+), found by reflection: base and head of a carried turret. */
+    private static void drawCarried(net.minecraft.world.level.block.entity.BlockEntity be, float partialTick, PoseStack pose,
+                                    MultiBufferSource buffers, int light, int overlay) {
+        if (!lookedCarried) {
+            lookedCarried = true;
+            try {
+                Class<?> renderer = Class.forName("dev.sentinelles.client.TurretRenderer");
+                Class<?> turret = Class.forName("dev.sentinelles.turret.TurretBlockEntity");
+                renderCarried = renderer.getMethod("renderCarried", turret, float.class, PoseStack.class, MultiBufferSource.class, int.class, int.class);
+            } catch (ReflectiveOperationException | LinkageError e) {
+                renderCarried = null;
+            }
+        }
+        if (renderCarried == null || !renderCarried.getParameterTypes()[0].isInstance(be)) return;
+        try {
+            renderCarried.invoke(null, be, partialTick, pose, buffers, light, overlay);
+        } catch (ReflectiveOperationException ignored) {
+        }
     }
 }
