@@ -405,6 +405,39 @@ def paper_sprite(kind):
     return outline(img, OUT)
 
 
+def logbook_sprite():
+    """Leather-bound logbook with brass corners, a clasp and a compass rose on the cover, pages showing at the edge."""
+    img = sprite(32)
+    lea = ramp(LEATHER, 5, 0.5)
+    pg = ramp(PARCH, 4, 0.35)
+
+    def fn(x, y):
+        if not (5 <= x <= 27 and 4 <= y <= 29):
+            return None
+        if x > 25 and 5.5 <= y <= 27.5:
+            return pg[2] if int(y) % 2 else pg[1]                      # page edges
+        if y > 27.5 and 6 <= x <= 25:
+            return pg[1]
+        if x < 7.5:
+            return lea[1] if int(y) % 6 else BRASS                     # spine with bands
+        c = lea[3] if (int(x * 1.7) + int(y * 2.3)) % 9 else lea[2]
+        if x > 24 or y > 26.5:
+            c = lea[1]
+        if (x < 10 or x > 22) and (y < 7 or y > 24) and (x > 7.5):
+            c = BRASS if (x + y) % 3 > 0.8 else shade(BRASS, -0.3)    # brass corners
+        d = math.hypot(x - 16, y - 15.5)
+        if 4.2 < d < 5.2:
+            c = GOLD
+        if d < 4.2 and (abs(x - 16) < 0.7 or abs(y - 15.5) < 0.7) or (d < 2.2 and abs(abs(x - 16) - abs(y - 15.5)) < 0.6):
+            c = GOLD                                                   # compass rose
+        if 24 <= x <= 27 and 14 <= y <= 17:
+            c = BRASS                                                  # clasp
+        return c
+
+    paint(img, fn)
+    return outline(img, OUT)
+
+
 # ------------------------------------------------------------------ 3D JSON models
 class JModel:
     """Builds a Minecraft JSON model from boxes textured with material tiles (64x64 texture, 2 texels per model pixel)."""
@@ -779,6 +812,7 @@ def main():
         "captain_medallion": medallion_sprite(),
         "wanted_poster": paper_sprite("poster"),
         "navy_contract": paper_sprite("contract"),
+        "logbook": logbook_sprite(),
     }
     d1, d2, d3 = doubloon_sprites()
     sprites.update({"doubloon": d1, "doubloon_few": d2, "doubloon_pile": d3})

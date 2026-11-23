@@ -25,7 +25,11 @@ public final class NavyDesk {
     public static InteractionResult interact(Player player, InteractionHand hand, Merchant merchant, Component title) {
         ItemStack held = player.getItemInHand(hand);
         if (held.is(ThievesTides.MEDALLION.get())) {
-            if (player instanceof ServerPlayer sp) redeemMedallion(sp, held);
+            if (player instanceof ServerPlayer sp) {
+                boolean big = CaptainMedallionItem.isBounty(held) || held.getTag() != null && held.getTag().getBoolean("Grand");
+                Standing.add(sp, big ? 4 : 1);
+                redeemMedallion(sp, held);
+            }
             return InteractionResult.sidedSuccess(player.level().isClientSide);
         }
         if (held.is(ThievesTides.CONTRACT.get())) {
@@ -39,6 +43,14 @@ public final class NavyDesk {
                 sp.getPersistentData().put(Player.PERSISTED_NBT_TAG, data);
                 sp.sendSystemMessage(Component.translatable("message.thieves_tides.navy_welcome").withStyle(ChatFormatting.AQUA));
             }
+            Standing.Rank rank = Standing.rank(player);
+            if (rank == Standing.Rank.OUTLAW) {
+                player.sendSystemMessage(Component.translatable("message.thieves_tides.navy_refuses").withStyle(ChatFormatting.RED));
+                return InteractionResult.sidedSuccess(false);
+            }
+            // prices and contracts depend on what the Navy thinks of this player
+            merchant.overrideOffers(navyOffers(player.getRandom(), rank));
+            player.displayClientMessage(Component.translatable("message.thieves_tides.navy_prices", rank.title(), (rank.prices > 1.0F ? "+" : "") + Math.round((rank.prices - 1.0F) * 100)).withStyle(ChatFormatting.AQUA), true);
             merchant.setTradingPlayer(player);
             merchant.openTradingScreen(player, title, 1);
         }
@@ -78,19 +90,40 @@ public final class NavyDesk {
         return new MerchantOffer(cost, result, 9999, 0, 0.0F);
     }
 
+    private static float factor = 1.0F;
+
     private static ItemStack doubloons(int n) {
-        return new ItemStack(ThievesTides.DOUBLOON.get(), n);
+        return new ItemStack(ThievesTides.DOUBLOON.get(), Math.max(1, Math.round(n * factor)));
+    }
+
+    private static ItemStack emeralds(int n) {
+        return new ItemStack(Items.EMERALD, Math.max(1, Math.round(n * factor)));
     }
 
     public static MerchantOffers navyOffers(RandomSource random) {
+        return navyOffers(random, Standing.Rank.STRANGER);
+    }
+
+    /** The officer's wares for a player of this standing: cheaper for friends of the Navy, special contracts for the trusted. */
+    public static MerchantOffers navyOffers(RandomSource random, Standing.Rank rank) {
+        factor = rank.prices <= 0 ? 1.0F : rank.prices;
         MerchantOffers offers = new MerchantOffers();
         for (Contracts.Type type : Contracts.Type.values()) {
-            offers.add(offer(new ItemStack(Items.EMERALD, type == Contracts.Type.CORSAIR ? 4 : 1), Contracts.create(type)));
+            if (rank.ordinal() < type.rank.ordinal()) continue;
+            int cost = switch (type) {
+                case CORSAIR -> 4;
+                case RAIDERS -> 3;
+                case FLOTILLA -> 6;
+                case WARSHIP -> 10;
+                default -> 1;
+            };
+            offers.add(offer(emeralds(cost), Contracts.create(type)));
         }
-        offers.add(offer(new ItemStack(Items.EMERALD), new ItemStack(ThievesTides.WANTED_POSTER.get())));
+        offers.add(offer(emeralds(1), new ItemStack(ThievesTides.WANTED_POSTER.get())));
+        offers.add(offer(emeralds(2), new ItemStack(ThievesTides.LOGBOOK.get())));
         offers.add(offer(doubloons(4), new ItemStack(Items.GUNPOWDER, 8)));
         offers.add(offer(doubloons(5), new ItemStack(ThievesTides.CANNONBALL_ITEM.get(), 8)));
-        offers.add(offer(doubloons(6), new ItemStack(Items.EMERALD, 3)));
+        offers.add(offer(new ItemStack(ThievesTides.DOUBLOON.get(), 6), new ItemStack(Items.EMERALD, 3)));   // exchange rate: never discounted
         offers.add(offer(doubloons(8), new ItemStack(Items.SPYGLASS)));
         offers.add(offer(doubloons(16), new ItemStack(ThievesTides.CANNON_ITEM.get())));
         offers.add(offer(doubloons(18), new ItemStack(ThievesTides.FLINTLOCK.get())));
@@ -98,6 +131,7 @@ public final class NavyDesk {
         offers.add(offer(doubloons(28), new ItemStack(ThievesTides.MUSKET.get())));
         offers.add(offer(doubloons(48), new ItemStack(ThievesTides.GREAT_SABER.get())));
         offers.add(offer(doubloons(40), new ItemStack(Items.TOTEM_OF_UNDYING)));
+        factor = 1.0F;
         return offers;
     }
 }

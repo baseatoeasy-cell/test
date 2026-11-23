@@ -21,20 +21,31 @@ import org.jetbrains.annotations.Nullable;
  */
 public final class Contracts {
     public enum Type {
-        PIRATES("pirates", 10, 16, 60),
-        FLEET("fleet", 25, 40, 150),
-        CAPTAIN("captain", 1, 24, 100),
-        SHIP("ship", 1, 30, 120),
-        CORSAIR("corsair", 1, 64, 400);
+        PIRATES("pirates", 10, 16, 60, Standing.Rank.SUSPECT),
+        FLEET("fleet", 25, 40, 150, Standing.Rank.SUSPECT),
+        CAPTAIN("captain", 1, 24, 100, Standing.Rank.SUSPECT),
+        SHIP("ship", 1, 30, 120, Standing.Rank.SUSPECT),
+        CORSAIR("corsair", 1, 64, 400, Standing.Rank.SUSPECT),
+        // special contracts: only for those the Navy trusts
+        RAIDERS("raiders", 15, 48, 250, Standing.Rank.ALLY),
+        FLOTILLA("flotilla", 3, 80, 400, Standing.Rank.PRIVATEER),
+        WARSHIP("warship", 1, 128, 700, Standing.Rank.HERO);
 
         public final String id;
         public final int goal, doubloons, xp;
+        /** The Navy standing needed for an officer to hand it out. */
+        public final Standing.Rank rank;
 
-        Type(String id, int goal, int doubloons, int xp) {
+        Type(String id, int goal, int doubloons, int xp, Standing.Rank rank) {
             this.id = id;
             this.goal = goal;
             this.doubloons = doubloons;
             this.xp = xp;
+            this.rank = rank;
+        }
+
+        public boolean special() {
+            return rank.ordinal() > Standing.Rank.STRANGER.ordinal();
         }
 
         @Nullable
@@ -71,13 +82,16 @@ public final class Contracts {
     public static void onKill(ServerPlayer player, PirateEntity pirate) {
         advance(player, Type.PIRATES);
         advance(player, Type.FLEET);
+        if (pirate.isRaider()) advance(player, Type.RAIDERS);
         if (pirate instanceof GrandCorsairEntity) advance(player, Type.CORSAIR);
         else if (pirate instanceof PirateCaptainEntity) advance(player, Type.CAPTAIN);
     }
 
     /** A pirate ship sunk or captured. */
-    public static void onShip(ServerPlayer player) {
+    public static void onShip(ServerPlayer player, dev.thievestides.ship.ShipClass cls) {
         advance(player, Type.SHIP);
+        advance(player, Type.FLOTILLA);
+        if (cls == dev.thievestides.ship.ShipClass.PIRATE_MAN_OF_WAR) advance(player, Type.WARSHIP);
     }
 
     private static void advance(ServerPlayer player, Type type) {
@@ -120,7 +134,21 @@ public final class Contracts {
                 give(player, new ItemStack(Items.DIAMOND, 4));
                 give(player, new ItemStack(ThievesTides.GREAT_SABER.get()));
             }
+            case RAIDERS -> {
+                give(player, new ItemStack(Items.DIAMOND, 3));
+                give(player, new ItemStack(ThievesTides.CANNONBALL_ITEM.get(), 16));
+            }
+            case FLOTILLA -> {
+                give(player, new ItemStack(Items.NETHERITE_SCRAP, 2));
+                give(player, EnchantmentHelper.enchantItem(player.getRandom(), new ItemStack(Items.BOOK), 30, true));
+            }
+            case WARSHIP -> {
+                give(player, new ItemStack(Items.NETHERITE_INGOT));
+                give(player, new ItemStack(Items.TOTEM_OF_UNDYING));
+                give(player, new ItemStack(Items.DIAMOND, 6));
+            }
         }
+        Standing.add(player, type.special() ? 10 : 5);
         player.giveExperiencePoints(type.xp);
         stack.shrink(1);
         player.sendSystemMessage(Component.translatable("message.thieves_tides.contract.paid", name).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));

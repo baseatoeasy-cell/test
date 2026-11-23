@@ -97,6 +97,20 @@ public final class PirateRaids {
 
     private static final String RAID_ACTIVE = "TidesRaidActive";
 
+    /**
+     * For the logbook: -1 = the pirates don't hunt this player, -2 = a raid is under way, 0 = one may come at any
+     * moment, n = at least n minutes of peace left.
+     */
+    public static int minutesToRaid(ServerPlayer player) {
+        int grudge = Grudge.level(player);
+        if (grudge <= 0 || !PiratesConfig.RAIDS_ENABLED.get()) return -1;
+        CompoundTag data = persisted(player);
+        if (data.getBoolean(RAID_ACTIVE)) return -2;
+        long cooldown = (long) (COOLDOWN_MINUTES[grudge - 1] * PiratesConfig.RAID_COOLDOWN_SCALE.get() * 1200L);
+        long left = cooldown - (player.level().getGameTime() - data.getLong(LAST_RAID));
+        return left <= 0 ? 0 : (int) ((left + 1199) / 1200);
+    }
+
     /** A raid on this player is over (2 min at least, no raider or hunting ship left around him) and he is alive. */
     private static void weathered(ServerLevel level, ServerPlayer player) {
         CompoundTag data = persisted(player);

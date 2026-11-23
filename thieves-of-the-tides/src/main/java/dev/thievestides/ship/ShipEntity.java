@@ -1119,7 +1119,8 @@ public class ShipEntity extends Entity {
         Player hero = lastAttacker != null && lastAttacker.isAlive() ? lastAttacker : level.getNearestPlayer(this, 72);
         if (cls.isPirate() && hero instanceof ServerPlayer sp && !sp.isCreative()) {
             Grudge.add(sp, cls.grudgePoints);
-            Contracts.onShip(sp);
+            dev.thievestides.Standing.add(sp, cls.grudgePoints);
+            Contracts.onShip(sp, cls);
             Grudge.award(sp, "capture_ship");
         }
         prisonerIds.clear();
@@ -1964,6 +1965,7 @@ public class ShipEntity extends Entity {
                 boolean first = provokedBy.add(player.getUUID());
                 if (cls.isPirate() && player instanceof ServerPlayer sp) Grudge.offend(sp);
                 if (first && !cls.isPirate() && player instanceof ServerPlayer sp) {
+                    dev.thievestides.Standing.add(sp, -5);
                     sp.sendSystemMessage(Component.translatable(cls.faction == Faction.NAVY ? "message.thieves_tides.navy_angry" : "message.thieves_tides.merchant_angry")
                             .withStyle(cls.faction == Faction.NAVY ? ChatFormatting.BLUE : ChatFormatting.YELLOW));
                 }
@@ -2019,9 +2021,13 @@ public class ShipEntity extends Entity {
         level().playSound(null, blockPosition(), SoundEvents.GENERIC_EXPLODE, SoundSource.NEUTRAL, 2.0F, 0.6F);
         for (Entity e : new ArrayList<>(getPassengers())) e.stopRiding();
         dropLoot();
+        if (lastAttacker instanceof ServerPlayer sp && !cls.isPirate() && !isOwned() && !sp.isCreative()) {
+            dev.thievestides.Standing.add(sp, cls.faction == Faction.NAVY ? -30 : -20);   // sank a Navy or merchant ship
+        }
         if (lastAttacker instanceof ServerPlayer sp && cls.isPirate() && !sp.isCreative()) {
             Grudge.add(sp, cls.grudgePoints);
-            Contracts.onShip(sp);
+            dev.thievestides.Standing.add(sp, cls.grudgePoints);
+            Contracts.onShip(sp, cls);
             Grudge.award(sp, "sink_ship");
             sp.sendSystemMessage(Component.translatable("message.thieves_tides.sunk", shipName()).withStyle(ChatFormatting.GOLD));
         }

@@ -121,6 +121,7 @@ public abstract class NavyEntity extends PathfinderMob implements Seafarer {
         }
         // pirates, and whoever attacks the Navy (this one or a shipmate)
         Seafarer.retargetNearest(this, e -> e instanceof PirateEntity || e == getLastHurtByMob()
+                || e instanceof Player p && !p.isCreative() && !p.isSpectator() && dev.thievestides.Standing.rank(p) == dev.thievestides.Standing.Rank.OUTLAW
                 || e instanceof Mob m && m.getTarget() instanceof NavyEntity);
     }
 
@@ -189,5 +190,16 @@ public abstract class NavyEntity extends PathfinderMob implements Seafarer {
     @Override
     protected SoundEvent getDeathSound() {
         return SoundEvents.PLAYER_DEATH;
+    }
+
+    /** Right click on a sailor of the Navy: he tells you what the Navy (and the pirates) think of you. */
+    @Override
+    protected net.minecraft.world.InteractionResult mobInteract(Player player, net.minecraft.world.InteractionHand hand) {
+        if (hand != net.minecraft.world.InteractionHand.MAIN_HAND || !isAlive() || getTarget() == player) return net.minecraft.world.InteractionResult.PASS;
+        if (!level().isClientSide && player instanceof net.minecraft.server.level.ServerPlayer sp) {
+            dev.thievestides.Standing.talk(sp, getDisplayName(), false);
+            getLookControl().setLookAt(player);
+        }
+        return net.minecraft.world.InteractionResult.sidedSuccess(level().isClientSide);
     }
 }

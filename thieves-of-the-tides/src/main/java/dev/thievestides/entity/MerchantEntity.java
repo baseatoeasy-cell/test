@@ -90,6 +90,13 @@ public class MerchantEntity extends PathfinderMob implements Seafarer, Merchant 
     @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
         if (!isAlive() || getLastHurtByMob() == player) return InteractionResult.PASS;
+        if (player.isShiftKeyDown()) {
+            // sneak + right click: the merchant tells you what is said about you
+            if (hand == InteractionHand.MAIN_HAND && !level().isClientSide && player instanceof net.minecraft.server.level.ServerPlayer sp) {
+                dev.thievestides.Standing.talk(sp, getDisplayName(), true);
+            }
+            return InteractionResult.sidedSuccess(level().isClientSide);
+        }
         if (!level().isClientSide && tradingPlayer == null && !getOffers().isEmpty()) {
             setTradingPlayer(player);
             openTradingScreen(player, getDisplayName(), 1);

@@ -148,6 +148,8 @@ public class ThievesTides {
             () -> new WantedPosterItem(new Item.Properties().stacksTo(16)));
     public static final RegistryObject<Item> CONTRACT = ITEMS.register("navy_contract",
             () -> new NavyContractItem(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> LOGBOOK = ITEMS.register("logbook",
+            () -> new dev.thievestides.item.LogbookItem(new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> PIRATE_EGG = ITEMS.register("pirate_spawn_egg",
             () -> new ForgeSpawnEggItem(PIRATE, 0x8B1A1A, 0xE8D9B0, new Item.Properties()));
     public static final RegistryObject<Item> GUNNER_EGG = ITEMS.register("pirate_gunner_spawn_egg",
@@ -190,7 +192,7 @@ public class ThievesTides {
             .icon(() -> new ItemStack(CAPTAIN_SABER.get()))
             .displayItems((params, out) -> {
                 for (RegistryObject<Item> item : new RegistryObject[]{PIRATE_SABER, NAVY_CUTLASS, CAPTAIN_SABER, GREAT_SABER, FLINTLOCK, MUSKET, CANNON_ITEM,
-                        CANNONBALL_ITEM, SHIP_WHEEL_ITEM, RUM, DOUBLOON, WANTED_POSTER, MEDALLION, PIRATE_EGG, GUNNER_EGG, CAPTAIN_EGG, CORSAIR_EGG,
+                        CANNONBALL_ITEM, SHIP_WHEEL_ITEM, RUM, DOUBLOON, LOGBOOK, WANTED_POSTER, MEDALLION, PIRATE_EGG, GUNNER_EGG, CAPTAIN_EGG, CORSAIR_EGG,
                         MARINE_EGG, SWORDSMAN_EGG, OFFICER_EGG, COMMANDER_EGG, MERCHANT_EGG}) {
                     out.accept(item.get());
                 }

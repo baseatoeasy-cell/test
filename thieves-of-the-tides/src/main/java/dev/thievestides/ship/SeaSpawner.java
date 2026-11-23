@@ -60,7 +60,10 @@ public final class SeaSpawner {
         if (day > last) {
             data.putLong(DECAY_DAY, day);
             player.getPersistentData().put(Player.PERSISTED_NBT_TAG, data);
-            for (long d = last; d < day && d < last + 10; d++) Grudge.dailyDecay(player);
+            for (long d = last; d < day && d < last + 10; d++) {
+                Grudge.dailyDecay(player);
+                dev.thievestides.Standing.daily(player);
+            }
         }
     }
 
