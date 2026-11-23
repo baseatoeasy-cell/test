@@ -265,6 +265,7 @@ L = {
     "message.thieves_tides.ransom.poor": ("Not enough doubloons: %s needed, you have %s.", "Pas assez de doublons : il en faut %s, tu en as %s."),
     "message.thieves_tides.ransom.paid": ("%s paid the %s doubloons. The pirates leave... for now.", "%s a payé les %s doublons. Les pirates s'en vont... pour cette fois."),
     "message.thieves_tides.ransom.refused": ("☠ No deal! The pirates are coming!", "☠ Pas d'accord ! Les pirates arrivent !"),
+    "message.thieves_tides.ransom.lost": ("☠ The emissary never made it back: the pirates attack!", "☠ L'émissaire n'est jamais revenu : les pirates attaquent !"),
     "message.thieves_tides.ransom.killed": ("☠ You killed the messenger! The pirates are coming for revenge!", "☠ Tu as tué le messager ! Les pirates viennent se venger !"),
     "message.thieves_tides.raid_group": ("☠ The pirates are coming for %s's crew, and you are part of it! (combined grudge: %s)", "☠ Les pirates viennent pour l'équipage de %s, et tu en fais partie ! (rancune cumulée : %s)"),
     "message.thieves_tides.raid_group_leader": ("☠ A raid against your crew of %s players (combined grudge: %s)", "☠ Un raid contre ton équipage de %s joueurs (rancune cumulée : %s)"),

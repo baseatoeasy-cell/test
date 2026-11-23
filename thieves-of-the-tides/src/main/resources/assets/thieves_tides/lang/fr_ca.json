@@ -244,6 +244,7 @@
   "message.thieves_tides.ransom.poor": "Pas assez de doublons : il en faut %s, tu en as %s.",
   "message.thieves_tides.ransom.paid": "%s a payé les %s doublons. Les pirates s'en vont... pour cette fois.",
   "message.thieves_tides.ransom.refused": "☠ Pas d'accord ! Les pirates arrivent !",
+  "message.thieves_tides.ransom.lost": "☠ L'émissaire n'est jamais revenu : les pirates attaquent !",
   "message.thieves_tides.ransom.killed": "☠ Tu as tué le messager ! Les pirates viennent se venger !",
   "message.thieves_tides.raid_group": "☠ Les pirates viennent pour l'équipage de %s, et tu en fais partie ! (rancune cumulée : %s)",
   "message.thieves_tides.raid_group_leader": "☠ Un raid contre ton équipage de %s joueurs (rancune cumulée : %s)",

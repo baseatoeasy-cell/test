@@ -248,19 +248,19 @@ public final class PirateRaids {
             player.sendSystemMessage(Component.translatable("message.thieves_tides.ransom.none").withStyle(ChatFormatting.GRAY));
             return;
         }
-        ransomRefused(e, false);
+        ransomRefused(e, "message.thieves_tides.ransom.refused");
     }
 
-    public static void ransomRefused(PirateEntity emissary, boolean killed) {
+    public static void ransomRefused(PirateEntity emissary, String message) {
         if (!(emissary.level() instanceof ServerLevel level)) return;
         java.util.UUID id = emissary.emissaryFor();
-        emissary.endEmissary(!killed);
+        if (id == null) return;
+        emissary.endEmissary(emissary.isAlive());
         ServerPlayer leader = id != null && level.getPlayerByUUID(id) instanceof ServerPlayer l ? l : null;
         if (leader == null || !leader.isAlive()) return;
         List<ServerPlayer> group = group(level, leader);
         for (ServerPlayer p : group) {
-            p.sendSystemMessage(Component.translatable(killed ? "message.thieves_tides.ransom.killed" : "message.thieves_tides.ransom.refused")
-                    .withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD));
+            p.sendSystemMessage(Component.translatable(message).withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD));
         }
         if (!startRaid(level, leader, group)) {
             for (ServerPlayer p : group) mark(p, level.getGameTime(), false);

@@ -385,7 +385,7 @@ public class PirateEntity extends Monster implements Seafarer {
         if (offered && p instanceof ServerPlayer sp && (ransomDeadline - now) == 20 * 15) {
             sp.displayClientMessage(Component.translatable("message.thieves_tides.ransom.hurry").withStyle(ChatFormatting.GOLD), true);
         }
-        if (now > ransomDeadline) dev.thievestides.PirateRaids.ransomRefused(this, false);
+        if (now > ransomDeadline) dev.thievestides.PirateRaids.ransomRefused(this, "message.thieves_tides.ransom.refused");
     }
 
     @Override
@@ -481,7 +481,10 @@ public class PirateEntity extends Monster implements Seafarer {
 
     @Override
     public void die(DamageSource source) {
-        if (!level().isClientSide && isEmissary()) dev.thievestides.PirateRaids.ransomRefused(this, true);
+        if (!level().isClientSide && isEmissary()) {
+            dev.thievestides.PirateRaids.ransomRefused(this, source.getEntity() instanceof Player
+                    ? "message.thieves_tides.ransom.killed" : "message.thieves_tides.ransom.lost");
+        }
         if (!level().isClientSide && source.getEntity() instanceof ServerPlayer player && !player.isCreative()) {
             Grudge.add(player, grudgeValue());
             Contracts.onKill(player, this);

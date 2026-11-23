@@ -239,7 +239,8 @@ public final class Forts {
         FortData data = FortData.get(level);
         long now = level.getGameTime();
         for (FortData.Fort f : new ArrayList<>(data.all())) {
-            if (!level.isLoaded(f.base)) continue;
+            // the chunk and its entities (officer, garrison): never judge a fort whose people are not loaded yet
+            if (!level.isLoaded(f.base) || !level.areEntitiesLoaded(net.minecraft.world.level.ChunkPos.asLong(f.base))) continue;
             if (f.fallen) {
                 if (f.warden != null || nearPlayer(level, f, 64) != null) checkRetake(level, data, f);
                 continue;
