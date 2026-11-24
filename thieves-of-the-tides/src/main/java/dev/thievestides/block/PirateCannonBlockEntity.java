@@ -455,6 +455,8 @@ public class PirateCannonBlockEntity extends BlockEntity {
             var id = ForgeRegistries.ENTITY_TYPES.getKey(e.getType());
             return id != null && id.getNamespace().equals("recruits");
         }
+        if (crew == Crew.NAVY && e instanceof Player p && !p.isCreative() && !p.isSpectator()
+                && dev.thievestides.Standing.rank(p) == dev.thievestides.Standing.Rank.OUTLAW) return true;   // like the Navy's ships
         return e instanceof PirateEntity || (crew == Crew.NAVY && e instanceof Enemy);
     }
 

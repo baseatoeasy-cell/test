@@ -226,6 +226,10 @@ public class PirateEntity extends Monster implements Seafarer {
         if (e.getPersistentData().contains("behemothmoon_moon") || e.getPersistentData().contains("behemothmoon_night")
                 || "behemothmoon".equals(net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKey(e.getType()).getNamespace())) return false;
         if (e.getPersistentData().getLong("thieves_tides_untouchable_pirate") > e.level().getGameTime()) return false;
+        // what cannot be hurt is not prey (Ars Nouveau's Drygmys, Starbuncles... are invulnerable: endless blows)
+        if (e.isInvulnerable() || !e.isAttackable()) return false;
+        var id = net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKey(e.getType());
+        if (id != null && id.getNamespace().startsWith("ars_")) return false;
         return e instanceof net.minecraft.world.entity.Mob && !(e instanceof net.minecraft.world.entity.ambient.AmbientCreature);
     }
 

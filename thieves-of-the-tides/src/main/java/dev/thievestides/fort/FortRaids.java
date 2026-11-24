@@ -134,12 +134,19 @@ public final class FortRaids {
     private static ShipEntity siegeShip(ServerLevel level, FortData.Fort f, ShipClass cls, List<EntityType<? extends Mob>> crew, int i, int of) {
         int r = Forts.radius(f);
         int side = of <= 1 ? 0 : (i - (of - 1) / 2) * 28;
-        BlockPos sea = FortPlans.world(f.base, f.rotation(), new BlockPos(side, 0, -(r + 70 + (i % 2) * 18)));
         List<EntityType<? extends Mob>> people = new ArrayList<>();
         people.add(ThievesTides.PIRATE.get());                 // stays at the wheel while the others board
         if (crew != null) people.addAll(crew);
-        ShipEntity ship = crew != null ? SeaSpawner.spawnWithCrew(level, cls, sea.getX(), sea.getZ(), null, people)
-                : SeaSpawner.spawnShip(level, cls, sea.getX(), sea.getZ(), null);
+        // off the sea front first; if the sea is not there (a shore of ice, a bay too small), further and wider round
+        ShipEntity ship = null;
+        int[][] tries = {{side, r + 70 + (i % 2) * 18}, {side + 30, r + 90}, {side - 30, r + 90}, {side, r + 120}, {side + 60, r + 60},
+                {side - 60, r + 60}, {side + 90, r + 30}, {side - 90, r + 30}, {side, r + 150}};
+        for (int[] t : tries) {
+            BlockPos sea = FortPlans.world(f.base, f.rotation(), new BlockPos(t[0], 0, -t[1]));
+            ship = crew != null ? SeaSpawner.spawnWithCrew(level, cls, sea.getX(), sea.getZ(), null, people)
+                    : SeaSpawner.spawnShip(level, cls, sea.getX(), sea.getZ(), null);
+            if (ship != null) break;
+        }
         if (ship == null) return null;
         List<BlockPos> breaches = breaches(f);
         int min = f.bonusActive > 0 || crew == null ? 20 * 120 : 20 * (75 + Math.min(10, f.threat) * 8);

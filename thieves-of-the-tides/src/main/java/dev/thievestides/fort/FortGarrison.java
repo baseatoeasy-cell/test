@@ -233,9 +233,19 @@ public final class FortGarrison {
         List<FortPlans.Marker> spots = new ArrayList<>(plan.all("patrol"));
         spots.addAll(plan.all("guard"));
         List<BlockPos> beds = beds(f);
+        BlockPos centre = f.center();
+        int r = Forts.radius(f);
         for (NavyEntity n : men) {
             n.manGun(null);
             n.guard(null);
+            // back inside the walls after a fight, and on with the rounds
+            double away = n.distanceToSqr(centre.getX() + 0.5, n.getY(), centre.getZ() + 0.5);
+            if (away > (r + 2.0) * (r + 2.0) && n.getTarget() == null && !spots.isEmpty()) {
+                BlockPos to = FortPlans.world(f.base, f.rotation(), spots.get(level.random.nextInt(spots.size())).pos());
+                if (away > (r + 48.0) * (r + 48.0)) n.teleportTo(to.getX() + 0.5, to.getY(), to.getZ() + 0.5);
+                else if (n.getNavigation().isDone()) n.walkTo(to);
+                continue;
+            }
             if (!n.idle() || n.isSleeping()) continue;
             if (n.getHealth() < n.getMaxHealth() * 0.75F && !beds.isEmpty()) {
                 BlockPos bed = null;
@@ -254,6 +264,19 @@ public final class FortGarrison {
                 BlockPos to = FortPlans.world(f.base, f.rotation(), spots.get(level.random.nextInt(spots.size())).pos());
                 n.walkTo(to);
             }
+        }
+    }
+
+    /** The raid is over: everyone lets go of the chase and goes back to the rounds. */
+    static void recall(ServerLevel level, FortData.Fort f) {
+        FortPlans.Plan plan = FortPlans.get(Forts.built(f));
+        List<FortPlans.Marker> spots = new ArrayList<>(plan.all("patrol"));
+        spots.addAll(plan.all("guard"));
+        for (NavyEntity n : men(level, f)) {
+            n.manGun(null);
+            n.guard(null);
+            if (n.getTarget() != null && !(n.getTarget() instanceof net.minecraft.world.entity.player.Player)) n.setTarget(null);
+            if (!spots.isEmpty()) n.walkTo(FortPlans.world(f.base, f.rotation(), spots.get(level.random.nextInt(spots.size())).pos()));
         }
     }
 

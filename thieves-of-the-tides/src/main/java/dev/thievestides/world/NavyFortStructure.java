@@ -55,6 +55,22 @@ public class NavyFortStructure extends Structure {
                 rot = i;
             }
         }
+        // the sea front needs open water: close to the walls, and deep enough a little further out for ships to come
+        // (raids, sieges): otherwise the fort is not built here
+        int[] d0 = dirs[rot];
+        int[] side = {-d0[1], d0[0]};
+        for (int d = 18; d <= 30; d += 6) {
+            if (gen.getFirstOccupiedHeight(x + d0[0] * d, z + d0[1] * d, Heightmap.Types.OCEAN_FLOOR_WG, ctx.heightAccessor(), ctx.randomState()) >= sea - 1) {
+                return Optional.empty();
+            }
+        }
+        for (int d = 50; d <= 90; d += 20) {
+            for (int s = -24; s <= 24; s += 24) {
+                int t = gen.getFirstOccupiedHeight(x + d0[0] * d + side[0] * s, z + d0[1] * d + side[1] * s, Heightmap.Types.OCEAN_FLOOR_WG,
+                        ctx.heightAccessor(), ctx.randomState());
+                if (t >= sea - 4) return Optional.empty();
+            }
+        }
         BlockPos base = new BlockPos(x, h, z);
         int turn = rot;
         return Optional.of(new GenerationStub(base, builder -> builder.addPiece(new NavyFortPiece(base, turn))));

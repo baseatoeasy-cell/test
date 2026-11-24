@@ -562,6 +562,7 @@ public final class Forts {
         f.warned = false;
         data.setDirty();
         FortRaids.sinkShips(level, f);
+        FortGarrison.recall(level, f);
         tell(level, f, "message.thieves_tides.fort.repelled", ChatFormatting.GOLD, f.repelled, f.threat);
         level.playSound(null, f.center(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 1.5F, 1.0F);
         // the spoils wait at the officer (no chest in the yard)
