@@ -64,6 +64,26 @@ public class FortScreen extends Screen {
             take.active = d.warden().isEmpty() && d.rank() >= Standing.Rank.STRANGER.ordinal();
             addRenderableWidget(take);
         }
+        // hiring sailors for the garrison
+        String[] kinds = {"swordsman", "rifleman", "officer", "commander"};
+        for (int i = 0; i < kinds.length; i++) {
+            int k = i;
+            Button hire = Button.builder(Component.translatable("gui.thieves_tides.fort.hire." + kinds[i], d.hire()[i]), b -> send(Forts.HIRE + k))
+                    .bounds(bx, y0 + 88 + i * 19, 128, 18)
+                    .tooltip(Tooltip.create(Component.translatable("gui.thieves_tides.fort.hire." + kinds[i] + ".tip", d.hire()[i]))).build();
+            hire.active = d.isWarden() && !d.fallen() && d.builtLevel() > 0 && d.recruits() < d.maxRecruits() && d.doubloons() >= d.hire()[i];
+            addRenderableWidget(hire);
+        }
+        // the endgame raids
+        int n = Math.max(1, Math.min(3, d.bonusOpen()));
+        Component bl = d.bonusOpen() > 0 ? Component.translatable("gui.thieves_tides.fort.bonus", n)
+                : Component.translatable("gui.thieves_tides.fort.bonus.locked");
+        Component bt = d.bonusOpen() > 0 ? Component.translatable("fort.thieves_tides.bonus." + n).withStyle(ChatFormatting.BOLD)
+                .append(Component.literal("\n")).append(Component.translatable("fort.thieves_tides.bonus." + n + ".desc").withStyle(ChatFormatting.RESET))
+                : Component.translatable("gui.thieves_tides.fort.bonus.locked.tip");
+        Button bonus = Button.builder(bl, b -> send(Forts.BONUS + n)).bounds(bx, y0 + 168, 128, 20).tooltip(Tooltip.create(bt)).build();
+        bonus.active = d.isWarden() && d.bonusOpen() > 0 && !d.raid() && !d.fallen() && d.building() == 0;
+        addRenderableWidget(bonus);
         // the next level
         int y = y0 + H - 50;
         boolean top = d.nextCost() < 0;
@@ -109,6 +129,8 @@ public class FortScreen extends Screen {
         g.fill(x0, y0, x0 + W, y0 + H, PAPER);
         g.fill(x0 + 8, y0 + H - 92, x0 + W - 8, y0 + H - 91, 0xFFC4AE80);
 
+        g.drawString(font, Component.translatable("gui.thieves_tides.fort.hire", d.recruits(), d.maxRecruits()).withStyle(ChatFormatting.BOLD),
+                x0 + W - 138, y0 + 77, BLUE, false);
         Component title = this.title.copy().withStyle(ChatFormatting.BOLD);
         g.drawString(font, title, x0 + (W - font.width(title)) / 2, y0 + 9, BLUE, false);
 

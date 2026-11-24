@@ -36,8 +36,8 @@ import java.util.List;
  */
 public final class FortPlans {
     public static final int MAX = 10;
-    /** The plans in use: 2 since 24/11 (forts built with plans 1 are taken down exactly and rebuilt). */
-    public static final int VERSION = 2;
+    /** The plans in use: 3 since 24/11 evening (forts built with older plans are taken down exactly and rebuilt to these). */
+    public static final int VERSION = 3;
     /** Doubloons to reach each level (index = level). */
     public static final int[] COST = {0, 0, 32, 48, 72, 96, 128, 160, 200, 256, 320};
 

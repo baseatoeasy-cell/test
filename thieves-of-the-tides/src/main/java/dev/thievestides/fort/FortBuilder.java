@@ -110,13 +110,17 @@ public final class FortBuilder {
         return job;
     }
 
-    /** Repairs: everything levels 1..level put down that is missing now (floors, walls, towers, guns...). */
+    /**
+     * Repairs: what the fort stands made of at its level and is missing now (walls, floors, towers, guns...), nothing
+     * more (blocks of earlier levels that a later level took away stay away), from the ground up.
+     */
     public static Job repairJob(int level) {
         Job job = new Job(level, true);
-        for (int n = 1; n <= level; n++) {
-            for (FortPlans.Entry e : FortPlans.get(n).blocks) {
-                if (!e.state().isAir()) job.ops.add(new Op(REPAIR, e.pos().getX(), e.pos().getY(), e.pos().getZ(), e.state()));
-            }
+        List<java.util.Map.Entry<Long, BlockState>> all = new ArrayList<>(FortPlans.full(level).entrySet());
+        all.sort((a, b) -> Integer.compare(BlockPos.getY(a.getKey()), BlockPos.getY(b.getKey())));
+        for (java.util.Map.Entry<Long, BlockState> e : all) {
+            long p = e.getKey();
+            job.ops.add(new Op(REPAIR, BlockPos.getX(p), BlockPos.getY(p), BlockPos.getZ(p), e.getValue()));
         }
         return job;
     }
@@ -131,6 +135,15 @@ public final class FortBuilder {
             switch (op.kind) {
                 case SET -> {
                     BlockPos w = FortPlans.world(f.base, rot, new BlockPos(op.x, op.y, op.z));
+                    BlockState now = level.getBlockState(w);
+                    if (!now.isAir() && !FortPlans.natural(now) && !now.liquid() && !now.is(Blocks.FIRE)) {
+                        BlockState was = job.standing.get(BlockPos.asLong(op.x, op.y, op.z));
+                        if ((was == null || !now.is(was.getBlock())) && !now.is(op.state.getBlock())) {
+                            // a player's block (a chest, a gun, a wall...) where the new level builds: it falls as
+                            // items with what it holds, never lost
+                            level.destroyBlock(w, true);
+                        }
+                    }
                     place(level, w, op.state.rotate(rot), Block.UPDATE_ALL);
                     sets++;
                 }

@@ -14,7 +14,7 @@ import java.util.function.Supplier;
 
 /** Client -> server actions: fire the aimed gun, fire the manned cannon. */
 public final class TidesNetwork {
-    private static final String VERSION = "3";
+    private static final String VERSION = "4";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(ThievesTides.id("main"), () -> VERSION, VERSION::equals, VERSION::equals);
 
     public static final int FIRE_GUN = 0;
@@ -83,7 +83,8 @@ public final class TidesNetwork {
     /** What the desk shows (server -> client). Seconds: -1 no raid planned, -2 due now. Cost -1 at the top level. */
     public record FortDesk(int officer, String warden, boolean isWarden, boolean fallen, boolean raid, int threat, int repelled, int seconds,
                            int level, int builtLevel, int building, int nextCost, int nextRank, int repairCost, int doubloons,
-                           int strength, int raidPoints, int raidSize, int guns, int guards, int standing, int rank, int grudge, int grudgeLevel) {
+                           int strength, int raidPoints, int raidSize, int guns, int guards, int standing, int rank, int grudge, int grudgeLevel,
+                           int[] hire, int recruits, int maxRecruits, int bonusOpen, int bonusWon) {
         static FortDesk of(ServerPlayer p, dev.thievestides.entity.NavyOfficerEntity officer, dev.thievestides.fort.FortData.Fort f) {
             long now = p.level().getGameTime();
             int seconds = f.warden == null ? -1 : f.nextRaid <= now ? -2 : (int) ((f.nextRaid - now) / 20);
@@ -97,7 +98,11 @@ public final class TidesNetwork {
                     dev.thievestides.PirateRaids.partyFor(dev.thievestides.fort.Forts.raidPoints(f)).size(),
                     dev.thievestides.fort.FortPlans.get(dev.thievestides.fort.Forts.built(f)).cannons, dev.thievestides.fort.Forts.garrisonSize(f),
                     dev.thievestides.Standing.points(p), dev.thievestides.Standing.rank(p).ordinal(),
-                    dev.thievestides.Grudge.points(p), dev.thievestides.Grudge.level(p));
+                    dev.thievestides.Grudge.points(p), dev.thievestides.Grudge.level(p),
+                    new int[]{dev.thievestides.fort.FortGarrison.recruitCost(p, 0), dev.thievestides.fort.FortGarrison.recruitCost(p, 1),
+                            dev.thievestides.fort.FortGarrison.recruitCost(p, 2), dev.thievestides.fort.FortGarrison.recruitCost(p, 3)},
+                    dev.thievestides.fort.FortGarrison.recruits(p.serverLevel(), f), dev.thievestides.fort.FortGarrison.maxRecruits(f),
+                    f.bonusOpen, f.bonusWon);
         }
 
         static void encode(FortDesk m, FriendlyByteBuf buf) {
@@ -107,7 +112,8 @@ public final class TidesNetwork {
             buf.writeBoolean(m.fallen);
             buf.writeBoolean(m.raid);
             for (int v : new int[]{m.threat, m.repelled, m.seconds, m.level, m.builtLevel, m.building, m.nextCost, m.nextRank,
-                    m.repairCost, m.doubloons, m.strength, m.raidPoints, m.raidSize, m.guns, m.guards, m.standing, m.rank, m.grudge, m.grudgeLevel}) {
+                    m.repairCost, m.doubloons, m.strength, m.raidPoints, m.raidSize, m.guns, m.guards, m.standing, m.rank, m.grudge, m.grudgeLevel,
+                    m.hire[0], m.hire[1], m.hire[2], m.hire[3], m.recruits, m.maxRecruits, m.bonusOpen, m.bonusWon}) {
                 buf.writeInt(v);
             }
         }
@@ -116,10 +122,10 @@ public final class TidesNetwork {
             int officer = buf.readVarInt();
             String warden = buf.readUtf();
             boolean isWarden = buf.readBoolean(), fallen = buf.readBoolean(), raid = buf.readBoolean();
-            int[] v = new int[19];
+            int[] v = new int[27];
             for (int i = 0; i < v.length; i++) v[i] = buf.readInt();
             return new FortDesk(officer, warden, isWarden, fallen, raid, v[0], v[1], v[2], v[3], v[4], v[5], v[6], v[7], v[8], v[9],
-                    v[10], v[11], v[12], v[13], v[14], v[15], v[16], v[17], v[18]);
+                    v[10], v[11], v[12], v[13], v[14], v[15], v[16], v[17], v[18], new int[]{v[19], v[20], v[21], v[22]}, v[23], v[24], v[25], v[26]);
         }
 
         static void handle(FortDesk m, Supplier<NetworkEvent.Context> ctx) {

@@ -93,7 +93,21 @@ public class CannonballEntity extends ThrowableItemProjectile {
         if (!level().isClientSide) {
             splash();
             if (bombard && dev.thievestides.PiratesConfig.BOMBARD_BREAKS.get() && result.getType() == HitResult.Type.BLOCK) {
-                level().explode(this, null, new Bombardment(), getX(), getY(), getZ(), 2.8F, false, Level.ExplosionInteraction.TNT);
+                level().explode(this, null, new Bombardment(), getX(), getY(), getZ(), 3.6F, false, Level.ExplosionInteraction.TNT);
+                // a gun of a Navy fort hit squarely is knocked off its carriage (no gun to pick up from the rubble)
+                if (level() instanceof ServerLevel server) {
+                    for (net.minecraft.core.BlockPos p : net.minecraft.core.BlockPos.betweenClosed(blockPosition().offset(-2, -2, -2), blockPosition().offset(2, 2, 2))) {
+                        if (!server.getBlockState(p).is(ThievesTides.CANNON.get()) || p.distToCenterSqr(position()) > 4.5) continue;
+                        if (!(server.getBlockEntity(p) instanceof dev.thievestides.block.PirateCannonBlockEntity gun)
+                                || gun.getCrew() != dev.thievestides.block.PirateCannonBlockEntity.Crew.NAVY) continue;
+                        net.minecraft.core.BlockPos q = p.immutable();
+                        for (net.minecraft.core.Direction d : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+                            if (server.getBlockState(q.relative(d)).is(ThievesTides.CANNON.get())) server.setBlock(q.relative(d), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3);
+                        }
+                        server.setBlock(q, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3);
+                        server.sendParticles(ParticleTypes.LARGE_SMOKE, q.getX() + 0.5, q.getY() + 0.5, q.getZ() + 0.5, 12, 0.4, 0.4, 0.4, 0.02);
+                    }
+                }
             } else {
                 level().explode(this, getX(), getY(), getZ(), 1.6F, Level.ExplosionInteraction.NONE);
             }
@@ -128,6 +142,14 @@ public class CannonballEntity extends ThrowableItemProjectile {
             if (be instanceof net.minecraft.world.Container) return false;
             if (be != null && be.getCapability(net.minecraftforge.common.capabilities.ForgeCapabilities.ITEM_HANDLER).isPresent()) return false;
             return super.shouldBlockExplode(explosion, level, pos, state, power);
+        }
+
+        /** Round shot smashes masonry: walls give way twice as easily as to a blast of powder. */
+        @Override
+        public java.util.Optional<Float> getBlockExplosionResistance(net.minecraft.world.level.Explosion explosion, net.minecraft.world.level.BlockGetter level,
+                                                                     net.minecraft.core.BlockPos pos, net.minecraft.world.level.block.state.BlockState state,
+                                                                     net.minecraft.world.level.material.FluidState fluid) {
+            return super.getBlockExplosionResistance(explosion, level, pos, state, fluid).map(r -> r * 0.5F);
         }
     }
 }

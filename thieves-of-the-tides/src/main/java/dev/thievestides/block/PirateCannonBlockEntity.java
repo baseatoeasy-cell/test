@@ -92,6 +92,17 @@ public class PirateCannonBlockEntity extends BlockEntity {
         setCrew(pirate ? Crew.PIRATE : Crew.NAVY);
     }
 
+    public Crew getCrew() {
+        return crew;
+    }
+
+    /** True if this gun can fire on e: in range and within its arc. */
+    public boolean covers(Entity e) {
+        Vec3 c = pivot();
+        double d = e.distanceToSqr(c);
+        return d >= 30.0 && d <= RANGE * RANGE && inArc(c, e);
+    }
+
     public boolean isPlayerOperated() {
         return crew == Crew.PLAYER;
     }

@@ -12,6 +12,7 @@ import dev.thievestides.entity.PirateEntity;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
+import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -346,6 +347,137 @@ public class ShipEntity extends Entity {
         persistent = true;
     }
 
+    // ------------------------------------------------------------------ the siege of a Navy fort
+
+    /** Where the landed party goes (the officer), the stretch of sea wall she pounds to open a breach, the fort's guns. */
+    @Nullable private BlockPos siegeTarget, siegeBreach;
+    private final List<BlockPos> siegeGuns = new ArrayList<>();
+    private int siegeTicks, siegeMin, siegeMax, breachAir = -1;
+    private boolean siegeLanding, landed;
+
+    /**
+     * A fort raid: she heaves to off the fort and pounds it (its guns first, then a stretch of wall), for at least
+     * minTicks; once a breach is open or the guns facing her are silenced (or after maxTicks) she runs in at the breach
+     * and her crew climbs in through it, or onto the wall.
+     */
+    public void setSiege(BlockPos target, BlockPos breach, List<BlockPos> guns, int minTicks, int maxTicks) {
+        siegeTarget = target.immutable();
+        siegeBreach = breach.immutable();
+        siegeGuns.clear();
+        siegeGuns.addAll(guns);
+        siegeMin = minTicks;
+        siegeMax = maxTicks;
+        raid = true;
+        persistent = true;
+        mode = Mode.RAID_APPROACH;
+        modeTicks = 0;
+    }
+
+    public boolean isSieging() {
+        return siegeBreach != null && !landed && sinkingTicks() == 0 && !isRemoved();
+    }
+
+    /** End of a fort raid: she goes down at once, whoever is aboard (players are put off, her pirates go with her). */
+    public void sinkNow() {
+        if (sinkingTicks() > 0 || isRemoved()) return;
+        if (phase == Phase.ANCHORED || isAnchored()) disassemble();
+        phase = Phase.SAILING;
+        entityData.set(SINKING, 1);
+        setCaptain(null);
+        for (Entity e : new ArrayList<>(getPassengers())) {
+            e.stopRiding();
+            if (e instanceof PirateEntity) e.discard();
+        }
+        level().playSound(null, blockPosition(), SoundEvents.GENERIC_EXPLODE, SoundSource.NEUTRAL, 2.0F, 0.6F);
+    }
+
+    private int breachAir(ServerLevel level) {
+        int air = 0;
+        for (BlockPos p : BlockPos.betweenClosed(siegeBreach.offset(-1, -1, -1), siegeBreach.offset(1, 1, 1))) {
+            if (level.getBlockState(p).getCollisionShape(level, p).isEmpty()) air++;
+        }
+        return air;
+    }
+
+    private boolean gunsSilenced(ServerLevel level) {
+        boolean any = false;
+        for (BlockPos g : siegeGuns) {
+            if (g.distSqr(blockPosition()) > 70 * 70) continue;
+            any = true;
+            if (level.getBlockState(g).is(ThievesTides.CANNON.get())) return false;
+        }
+        return any;
+    }
+
+    /** One volley at the fort: at a gun still firing on her, or at the stretch of wall to breach. */
+    private void siegeVolley() {
+        ServerLevel level = (ServerLevel) level();
+        int shots = 1 + cls.length / 15;
+        List<BlockPos> guns = new ArrayList<>();
+        for (BlockPos g : siegeGuns) if (g.distSqr(blockPosition()) < 64 * 64 && level.getBlockState(g).is(ThievesTides.CANNON.get())) guns.add(g);
+        for (int i = 0; i < shots; i++) {
+            Vec3 aim;
+            if (!guns.isEmpty() && random.nextInt(3) != 0) {
+                BlockPos g = guns.get(random.nextInt(guns.size()));
+                aim = Vec3.atCenterOf(g);
+            } else {
+                aim = Vec3.atCenterOf(siegeBreach).add((random.nextDouble() - 0.5) * 3.0, (random.nextDouble() - 0.5) * 2.0, (random.nextDouble() - 0.5) * 3.0);
+            }
+            Vec3 dir = aim.subtract(position()).multiply(1, 0, 1).normalize();
+            Vec3 from = position().add(dir.scale(cls.beam / 2.0 + 1.0)).add(0, design().draft > 0 ? 2.5 : 2.0, 0);
+            Ballistics.fire(level, from, aim, 1.0F, this, 12.0F, true);
+        }
+        level.playSound(null, blockPosition(), SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 1.2F, 0.7F);
+    }
+
+    /** Spots her crew can climb to around the breach: the floor of the breach, the wall-walk, the yard behind. */
+    private List<BlockPos> boardingSpots(ServerLevel level) {
+        List<BlockPos> out = new ArrayList<>();
+        for (int dx = -5; dx <= 5; dx++) {
+            for (int dz = -5; dz <= 5; dz++) {
+                for (int y = siegeBreach.getY() + 8; y >= siegeBreach.getY() - 3; y--) {
+                    BlockPos p = siegeBreach.offset(dx, y - siegeBreach.getY(), dz);
+                    BlockState below = level.getBlockState(p.below());
+                    if (!below.isFaceSturdy(level, p.below(), Direction.UP) || below.is(ThievesTides.CANNON.get())) continue;
+                    if (!level.getBlockState(p).getCollisionShape(level, p).isEmpty() || !level.getFluidState(p).isEmpty()) continue;
+                    if (!level.getBlockState(p.above()).getCollisionShape(level, p.above()).isEmpty()) continue;
+                    out.add(p);
+                    break;
+                }
+            }
+        }
+        out.sort((a, b) -> Double.compare(a.distSqr(siegeBreach), b.distSqr(siegeBreach)));
+        return out.size() > 14 ? new ArrayList<>(out.subList(0, 14)) : out;
+    }
+
+    /** She ran in at the breach: her crew climbs in (grapnels and ladders), the helmsman stays at the wheel. */
+    private void boardFort() {
+        ServerLevel level = (ServerLevel) level();
+        List<BlockPos> spots = boardingSpots(level);
+        if (spots.isEmpty()) {
+            BlockPos shore = findShore(Vec3.atCenterOf(siegeBreach));
+            if (shore != null) spots.add(shore);
+        }
+        if (spots.isEmpty()) spots.add(siegeBreach.above());
+        landing = spots.get(0);
+        List<Entity> crew = new ArrayList<>(getPassengers());
+        for (int i = 1; i < crew.size(); i++) {
+            if (crew.get(i) instanceof PirateEntity pirate) {
+                BlockPos s = spots.get(i % spots.size());
+                pirate.stopRiding();
+                pirate.teleportTo(s.getX() + 0.5, s.getY(), s.getZ() + 0.5);
+                pirate.startRaid(siegeTarget, s);
+                pirate.setMothership(getUUID());
+                landedCrew.add(pirate.getUUID());
+                level.sendParticles(ParticleTypes.CLOUD, s.getX() + 0.5, s.getY() + 0.5, s.getZ() + 0.5, 4, 0.3, 0.3, 0.3, 0.02);
+            }
+        }
+        landed = true;
+        mode = Mode.RAID_WAIT;
+        modeTicks = 0;
+        level.playSound(null, landing, ThievesTides.RAID_HORN.get(), SoundSource.HOSTILE, 2.5F, 1.0F);
+    }
+
     /** Shots left to fire at the coast before landing the party (raid bombardment). */
     private int bombardShots;
     @Nullable private Vec3 bombardAt;
@@ -577,7 +709,9 @@ public class ShipEntity extends Entity {
             mode = target != null ? Mode.FLEE : Mode.WANDER;
             return;
         }
-        if (raid && hunted != null) {
+        if (siegeBreach != null && !landed) {
+            mode = Mode.RAID_APPROACH;
+        } else if (raid && hunted != null) {
             mode = Mode.RAID_APPROACH;
         } else {
             mode = target != null ? Mode.HUNT : Mode.WANDER;
@@ -618,6 +752,16 @@ public class ShipEntity extends Entity {
             if (d < bestDist) {
                 bestDist = d;
                 best = ship;
+            }
+        }
+        if (best != null) return best;
+        // passing a Navy fort: she trades shots with the sailors on its walls
+        for (dev.thievestides.entity.NavyEntity n : level.getEntitiesOfClass(dev.thievestides.entity.NavyEntity.class, getBoundingBox().inflate(48, 24, 48),
+                n -> n.isAlive() && !n.isPassenger() && n.getTags().contains(dev.thievestides.fort.Forts.GUARD_TAG))) {
+            double d = n.distanceToSqr(this);
+            if (d < bestDist) {
+                bestDist = d;
+                best = n;
             }
         }
         return best;
@@ -698,6 +842,41 @@ public class ShipEntity extends Entity {
                 wanted *= 1.15;
             }
             case RAID_APPROACH -> {
+                if (siegeBreach != null) {
+                    ServerLevel sl = (ServerLevel) level();
+                    Vec3 br = Vec3.atCenterOf(siegeBreach);
+                    double dist = Math.sqrt(br.distanceToSqr(pos.x, br.y, pos.z));
+                    float bearing = headingTo(pos, br);
+                    siegeTicks++;
+                    if (siegeLanding) {
+                        // runs in at the breach, all sails out
+                        desired = bearing;
+                        if (dist < cls.length / 2.0 + 7 || (dist < 45 && !pathClear(desired, 5)) || siegeTicks > siegeMax + 1200) {
+                            boardFort();
+                            wanted = 0;
+                        }
+                        break;
+                    }
+                    if (dist > 44) {
+                        desired = bearing;
+                        break;
+                    }
+                    if (breachAir < 0) breachAir = breachAir(sl);
+                    // her broadside to the fort, crossing slowly in front of it
+                    float a = bearing + 90.0F, b = bearing - 90.0F;
+                    boolean useA = Math.abs(Mth.wrapDegrees(a - getYRot())) < Math.abs(Mth.wrapDegrees(b - getYRot()));
+                    desired = useA ? a : b;
+                    if (dist > 36) desired += useA ? -20.0F : 20.0F;
+                    else if (dist < 26) desired += useA ? 20.0F : -20.0F;
+                    wanted *= 0.35;
+                    if (siegeTicks % 50 == 0) siegeVolley();
+                    boolean breach = breachAir(sl) >= breachAir + 6;
+                    if (siegeTicks > siegeMin && (breach || gunsSilenced(sl) || siegeTicks > siegeMax)) {
+                        siegeLanding = true;
+                        sl.playSound(null, blockPosition(), ThievesTides.RAID_HORN.get(), SoundSource.HOSTILE, 3.0F, 0.8F);
+                    }
+                    break;
+                }
                 Player hunted = huntPlayer != null ? level().getPlayerByUUID(huntPlayer) : null;
                 if (hunted == null) {
                     mode = Mode.LEAVE;
@@ -2222,6 +2401,12 @@ public class ShipEntity extends Entity {
         if (huntPlayer != null) tag.putUUID("Hunting", huntPlayer);
         if (landing != null) tag.put("Landing", NbtUtils.writeBlockPos(landing));
         tag.putInt("BombardShots", bombardShots);
+        if (siegeBreach != null && siegeTarget != null) {
+            tag.put("SiegeBreach", NbtUtils.writeBlockPos(siegeBreach));
+            tag.put("SiegeTarget", NbtUtils.writeBlockPos(siegeTarget));
+            tag.putLongArray("SiegeGuns", siegeGuns.stream().mapToLong(BlockPos::asLong).toArray());
+            tag.putIntArray("Siege", new int[]{siegeTicks, siegeMin, siegeMax, breachAir, siegeLanding ? 1 : 0, landed ? 1 : 0});
+        }
         if (phase == Phase.ANCHORED && anchorOrigin != null) {
             tag.put("AnchorOrigin", NbtUtils.writeBlockPos(anchorOrigin));
             tag.putInt("AnchorRot", anchorRot.ordinal());
@@ -2270,6 +2455,21 @@ public class ShipEntity extends Entity {
         if (tag.hasUUID("Hunting")) huntPlayer = tag.getUUID("Hunting");
         if (tag.contains("Landing")) landing = NbtUtils.readBlockPos(tag.getCompound("Landing"));
         bombardShots = tag.getInt("BombardShots");
+        if (tag.contains("SiegeBreach")) {
+            siegeBreach = NbtUtils.readBlockPos(tag.getCompound("SiegeBreach"));
+            siegeTarget = NbtUtils.readBlockPos(tag.getCompound("SiegeTarget"));
+            siegeGuns.clear();
+            for (long l : tag.getLongArray("SiegeGuns")) siegeGuns.add(BlockPos.of(l));
+            int[] s = tag.getIntArray("Siege");
+            if (s.length >= 6) {
+                siegeTicks = s[0];
+                siegeMin = s[1];
+                siegeMax = s[2];
+                breachAir = s[3];
+                siegeLanding = s[4] != 0;
+                landed = s[5] != 0;
+            }
+        }
         if (tag.contains("AnchorOrigin")) {
             anchorOrigin = NbtUtils.readBlockPos(tag.getCompound("AnchorOrigin"));
             anchorRot = Rotation.values()[Mth.clamp(tag.getInt("AnchorRot"), 0, 3)];

@@ -19,6 +19,7 @@ public final class PiratesConfig {
     public static final ForgeConfigSpec.IntValue GROUP_RADIUS;
     public static final ForgeConfigSpec.IntValue FORT_RAID_MINUTES;
     public static final ForgeConfigSpec.IntValue RAID_MIN_STAY;
+    public static final ForgeConfigSpec.IntValue FORT_RAID_MAX_ASHORE;
 
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -41,6 +42,9 @@ public final class PiratesConfig {
                 .defineInRange("groupRadius", 64, 0, 256);
         FORT_RAID_MINUTES = b.comment("Minutes between two pirate raids on a Navy fort a player has taken charge of (the first comes after half of it).",
                 "A raid waits for the player to be within 160 blocks of the fort.").defineInRange("fortRaidIntervalMinutes", 30, 5, 600);
+        FORT_RAID_MAX_ASHORE = b.comment("Most pirates of a fort raid's land party ashore at once; the others come in waves as they fall.",
+                "Lower it if the endgame raids (up to 50 pirates ashore, plus the ships' crews) slow the game down.")
+                .defineInRange("fortRaidMaxAshore", 60, 5, 200);
         b.pop();
         b.comment("Ships sailing the oceans: merchants, the Navy and pirates").push("ships");
         SHIPS_ENABLED = b.define("enabled", true);

@@ -84,6 +84,9 @@ class Plan:
         self.soft = set()       # merlons, parapets, palisade tips: opened when a gun fires through them
         self.rings = {}         # name -> (cells, thickness, height)
         self.accesses = []      # (x, ring) columns going down from the inner wall-walk onto a bastion
+        self.flights = []       # (x, y, z, facing): top steps of flights of stairs (the checker wants a landing ahead)
+        self.guns = []          # (ring, positions, facing): wall guns put back each time a wall is raised
+        self.fixtures = []      # lights put by illuminate(): {pos: state}, taken away when something is built there
 
     def copy(self):
         p = Plan()
@@ -94,6 +97,9 @@ class Plan:
         p.soft = set(self.soft)
         p.rings = dict(self.rings)
         p.accesses = list(self.accesses)
+        p.flights = list(self.flights)
+        p.guns = list(self.guns)
+        p.fixtures = [dict(f) for f in self.fixtures]
         return p
 
     def set(self, x, y, z, st):
@@ -134,7 +140,21 @@ class Plan:
                     self.markers.pop((x, y, z), None)
         self.targets = [t for t in self.targets if not (xa <= t[0] <= xb and ya <= t[1] <= yb and za <= t[2] <= zb)]
 
+    def drop_fixtures(self, x0, y0, z0, x1, y1, z1):
+        """Lights in the way of a new building come down (whole: a post with its lantern)."""
+        keep = []
+        for f in self.fixtures:
+            if any(min(x0, x1) <= k[0] <= max(x0, x1) and min(y0, y1) <= k[1] <= max(y0, y1) and min(z0, z1) <= k[2] <= max(z0, z1)
+                   for k in f):
+                for k, st in f.items():
+                    if self.get(*k) == st:
+                        self.clear(*k)
+            else:
+                keep.append(f)
+        self.fixtures = keep
+
     def assert_free(self, x0, y0, z0, x1, y1, z1, what):
+        self.drop_fixtures(x0, y0, z0, x1, y1, z1)
         for x in range(min(x0, x1), max(x0, x1) + 1):
             for y in range(max(1, min(y0, y1)), max(y0, y1) + 1):
                 for z in range(min(z0, z1), max(z0, z1) + 1):
@@ -291,12 +311,22 @@ def tower(p, name, cx, cz, r, height, mix=STONE, roof=None, floors=(), salt=0, g
     spots = [c for c, k in d.items() if k > 1 and c != (lx, lz)]
     if gun:
         gx, gz = DIRS[gun]
-        ring = max((c for c, k in d.items() if k == 1), key=lambda c: (c[0] + 0.5 - cx) * gx + (c[1] + 0.5 - cz) * gz)
-        foot = (ring[0] - gx, ring[1] - gz)
-        if d.get(foot, 1) > 1 and foot != (lx, lz):
+        rim = sorted((c for c, k in d.items() if k == 1), key=lambda c: -((c[0] + 0.5 - cx) * gx + (c[1] + 0.5 - cz) * gz))
+        ring = foot = None
+        for c in rim[:4]:
+            f = (c[0] - gx, c[1] - gz)
+            if d.get(f, 1) > 1 and f != (lx, lz):
+                ring, foot = c, f
+                break
+        if ring:
             for y in (top + 1, top + 2):
                 p.clear(ring[0], y, ring[1])
             cannon(p, ring[0], top + 1, ring[1], gun)
+            for t in (1, 2):                         # an embrasure through the loggia or the merlons in front
+                c = (ring[0] + gx * t, ring[1] + gz * t)
+                if c in d:
+                    for y in (top + 1, top + 2):
+                        p.clear(c[0], y, c[1])
             spots = [c for c in spots if c != foot]
     if spots:
         far = max(spots, key=lambda c: (c[0] - lx) ** 2 + (c[1] - lz) ** 2)
@@ -439,6 +469,8 @@ def wall_stairs(p, ring_name, x, z, direction):
         for yy in range(y + 1, y + 4):
             p.clear(sx, yy, sz)
     lx, lz = x + dx * (H - 1), z + dz * (H - 1)
+    p.flights = [f for f in p.flights if (f[0], f[2]) != (lx, lz)]
+    p.flights.append((lx, H, lz, direction))
     p.drop_targets("stairs %s %d" % (ring_name, x))
     p.target(lx, H + 1, lz, "stairs %s %d" % (ring_name, x))
 
@@ -460,6 +492,8 @@ def bastion_access(p):
             p.set(x, y, z, "minecraft:stone_brick_stairs[facing=south,half=bottom]")
             for yy in range(y + 1, y + 4):
                 p.clear(x, yy, z)
+        p.flights = [f for f in p.flights if (f[0], f[2]) != (x, zk1 - 1)]
+        p.flights.append((x, H, zk1 - 1, "south"))
 
 
 def open_fire_lines(p):
@@ -617,6 +651,8 @@ def stair_flight(p, x, z, direction, y0, steps, mat="minecraft:stone_brick_stair
         p.set(sx, y, sz, "%s[facing=%s,half=bottom]" % (mat, direction))
         for yy in range(y + 1, y + 4):
             p.clear(sx, yy, sz)
+    if steps > 1:
+        p.flights.append((x + dx * (steps - 1), y0 + steps - 1, z + dz * (steps - 1), direction))
 
 
 def crates(p, spots):
@@ -736,13 +772,15 @@ def level2(p):
         p.set(x, 2, z, "minecraft:spruce_slab[type=top]")
         if (x * 3 + z) % 4 == 0:
             p.set(x, 1, z, FENCE)
-    stair_flight(p, -9, 1, "north", 1, 2, mat="minecraft:spruce_stairs", support=[(PLANKS, 1)])
+    stair_flight(p, -9, 0, "west", 1, 2, mat="minecraft:spruce_stairs", support=[(PLANKS, 1)])
     stair_flight(p, 9, 8, "north", 1, 2, mat="minecraft:spruce_stairs", support=[(PLANKS, 1)])
     p.target(-10, 3, -3, "west fighting walk")
     p.target(9, 3, 0, "east fighting walk")
     watchtower(p, 8, 4, 6, "west", "east", roof="minecraft:dark_oak_stairs", roof_slab="minecraft:dark_oak_slab[type=bottom]",
                roof_block="minecraft:dark_oak_planks")
     crates(p, [(4, 1, 8), (5, 1, 8), (4, 2, 8)])
+    for k in ((8, 1, 2), (8, 2, 2), (7, 1, 2)):          # the way out from under the new watchtower
+        p.clear(*k)
     for (x, z) in ((-3, 1), (5, -3)):
         lantern_post(p, x, z)
     # the north-east watchtower gets a gun towards the sea
@@ -750,6 +788,11 @@ def level2(p):
     cannon(p, 8, 7, -6, "north")
     p.drop_targets("watchtower north-east")
     p.target(8, 7, -4, "watchtower north-east")
+    # and the south-west one a gun towards the land
+    p.clear(-9, 6, 7)
+    cannon(p, -9, 6, 7, "west")
+    p.drop_targets("watchtower south-west")
+    p.target(-8, 6, 6, "watchtower south-west")
     p.mark(-6, 1, 5, "#guard")
 
 
@@ -795,6 +838,9 @@ def raise_inner(p, H, stairs_w, stairs_e, salt):
     wall_stairs(p, "inner", -11, stairs_w, "north")
     wall_stairs(p, "inner", 11, stairs_e, "north")
     wall_guns(p, "inner", WALL_GUNS)
+    for (ring, xs, facing) in p.guns:
+        if ring == "inner":
+            wall_guns(p, ring, xs, facing)
     bastion_access(p)
     p.drop_targets("over the gate")
     p.target(-1, H + 1, 12, "wall-walk over the gate")
@@ -821,6 +867,10 @@ def level3(p):
 def level4(p):
     """Fortlet: the commandery (stone and timber, the officer moves in), barracks in the south-west, a well."""
     p.empty(-9, 1, -8, -2, 9, -1)                          # the hut comes down
+    # two more guns: on the south-east tower (land side) and on the west wall
+    args, kw = p.towers["south-east"]
+    p.towers["south-east"] = (args, dict(kw, gun="east"))
+    p.guns.append(("inner", (0,), "west"))
 
     def commandery_inside(q):
         q.set(-4, 1, -7, "minecraft:lectern[facing=south]")
@@ -862,6 +912,7 @@ def level4(p):
     crates(p, [(8, 1, 6), (9, 1, 6), (8, 2, 6)])
     p.mark(0, 1, 3, "#guard")
     p.mark(-2, 1, 7, "#guard")
+    raise_inner(p, 5, 6, 4, 1)
 
 
 def level5(p):
@@ -898,7 +949,8 @@ def level6(p):
     for name, hgt in (("north-east", 13), ("north-west", 12), ("south-east", 11), ("gate west", 11), ("gate east", 11)):
         args, kw = p.towers[name]
         p.towers[name] = (args[:4] + (hgt,), dict(kw, roof="minecraft:deepslate_tiles"))
-    tower(p, "south-west", -11.5, 11.5, 2.6, 11, roof="minecraft:dark_oak_planks", salt=8)
+    tower(p, "south-west", -11.5, 11.5, 2.6, 11, roof="minecraft:dark_oak_planks", salt=8, gun="west")
+    p.guns.append(("inner", (6,), "east"))
     raise_inner(p, 6, 7, 5, 11)
     wd = depth(poly_cells(RING))
     for x in (-4, 0, 8):
@@ -934,9 +986,32 @@ def level7(p):
         args, kw = p.towers[name]
         p.towers[name] = (args[:4] + (max(args[4], 11),), kw)
     raise_inner(p, 7, 8, 6, 33)
+    # the gap between the two sea bastions is closed by the new wall: it becomes a gun terrace joining them
+    ring = poly_cells(RING)
+    terrace = set()
+    for x in range(-9, 5):
+        for z in range(-23, -12):
+            if any(p.get(x, y, z) != AIR for y in range(1, 4)) or p.get(x, 0, z) == AIR:
+                continue
+            terrace.add((x, z))
+            for y in range(1, 4):
+                p.set(x, y, z, pick(STONE_BASE if y <= 1 else STONE, x, y, z, 13))
+                m = p.markers.pop((x, y, z), None)
+                if m and m.startswith("#banner_wall") and p.get(x, 5, z) == AIR:
+                    p.mark(x, 5, z, m)               # the banner moves up the wall, over the terrace
+    for (x, z) in terrace:
+        for dx, dz in DIRS.values():
+            c = (x + dx, 4, z + dz)
+            if c in p.soft:
+                p.clear(*c)
+    p.target(-1, 4, -19, "gun terrace")
     wall_stairs(p, "outer", -24, 2, "north")
     wall_stairs(p, "outer", 23, 6, "north")
     wall_guns(p, "outer", (-18, -12, 12))
+    # the outer wall defends the land sides too
+    wall_guns(p, "outer", (-6, 14), "west")
+    wall_guns(p, "outer", (0,), "east")
+    wall_guns(p, "outer", (-10,), "south")
     for (x, z) in ((-18, 18), (18, 14), (-4, 20)):
         p.mark(x, 1, z, "#guard")
     p.mark(-18, 1, 4, "#reward")
@@ -962,6 +1037,8 @@ def level8(p):
     for (x, z) in ((-21, -10), (19, 16), (-6, 22)):
         lantern_post(p, x, z, height=3)
     wall_guns(p, "outer", (-2, 9))
+    wall_guns(p, "outer", (12,), "east")
+    wall_guns(p, "outer", (4,), "west")
     p.mark(13, 1, 17, "#guard")
 
 
@@ -1035,8 +1112,168 @@ def level10(p):
         conical_roof(p, H + 3, "minecraft:deepslate_tiles", cx, cz, 1.6)
     for name in ("gate west", "gate east"):
         args, kw = p.towers[name]
-        p.towers[name] = (args[:3] + (2.6, 13), dict(kw, roof="minecraft:deepslate_tiles"))
+        p.towers[name] = (args[:3] + (2.6, 13), dict(kw, roof="minecraft:deepslate_tiles", gun="south"))
     raise_inner(p, 7, 8, 6, 33)
+    # two guns on the keep roof, over the sea front
+    for gx in (-5, -2):
+        p.set(gx, H + 1, z0 + 1, AIR)
+        cannon(p, gx, H + 1, z0, "north")
+
+
+# ------------------------------------------------------------------ light: no dark corner where monsters spawn
+
+TORCH = "minecraft:wall_torch[facing=%s]"
+OFFSETS = [(dx, dy, dz) for dx in range(-7, 8) for dy in range(-3, 4) for dz in range(-7, 8) if abs(dx) + abs(dy) + abs(dz) <= 8]
+
+
+def _raise_light(lm, b, src, lv):
+    """Spread a new light source into the light map (light only grows when a source is added)."""
+    if lm.get(src, 0) >= lv:
+        return
+    lm[src] = lv
+    todo = [src]
+    while todo:
+        k = todo.pop()
+        v = lm[k] - 1
+        if v <= 0:
+            continue
+        x, y, z = k
+        for d in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)):
+            n = (x + d[0], y + d[1], z + d[2])
+            if fortcheck.opaque(b.get(n)) or lm.get(n, 0) >= v:
+                continue
+            lm[n] = v
+            todo.append(n)
+
+
+def _light_options(p, c, protected):
+    """Where a light could go to light cell c (feet of a monster): [(cells to set {pos: state}, source pos, level)]."""
+    x, y, z = c
+    out = []
+    # 1. a lantern hanging from the ceiling (on a chain when the ceiling is high)
+    for yy in range(y + 2, y + 13):
+        st = p.get(x, yy, z)
+        if st == AIR:
+            continue
+        n = fortcheck.name(st)
+        hangs = fortcheck.support(st) == 1.0 or (n.endswith("_slab") and "type=top" not in st) or (n.endswith("_stairs") and "half=top" not in st)
+        if hangs and yy - 1 >= y + 2 and not fortcheck.name(st).startswith(("ladder",)):
+            cells = {}
+            low = max(y + 2, yy - 1) if yy - 1 <= y + 4 else y + 3
+            for q in range(low + 1, yy):
+                cells[(x, q, z)] = "minecraft:chain[axis=y]"
+            cells[(x, low, z)] = HANG
+            if all(p.get(*k) == AIR for k in cells):
+                out.append((cells, (x, low, z), 15))
+        break
+    # 2. a torch on a wall beside it (head height, or feet height against a merlon)
+    for nm, (dx, dz) in DIRS.items():
+        for yy in (y + 1, y):
+            w = p.get(x + dx, yy, z + dz)
+            if fortcheck.support(w) == 1.0 and fortcheck.opaque(w) and p.get(x, yy, z) == AIR and (x, yy, z) not in protected:
+                out.append(({(x, yy, z): TORCH % OPP[nm]}, (x, yy, z), 14))
+                break
+    # 3. a lantern standing on a merlon or a crate beside it
+    for nm, (dx, dz) in DIRS.items():
+        nb = (x + dx, y, z + dz)
+        if fortcheck.support(p.get(*nb)) == 1.0 and p.get(nb[0], y + 1, nb[2]) == AIR and p.get(nb[0], y + 2, nb[2]) == AIR \
+                and not fortcheck.name(p.get(*nb)).endswith("cannon"):
+            out.append(({(nb[0], y + 1, nb[2]): LANTERN}, (nb[0], y + 1, nb[2]), 15))
+    # 4. a lantern post in the open
+    if (x, y, z) not in protected and all(p.get(x + dx, yy, z + dz) == AIR for dx in (-1, 0, 1) for dz in (-1, 0, 1) for yy in (y, y + 1)) \
+            and all(p.get(x, yy, z) == AIR for yy in (y + 2, y + 3)):
+        out.append(({(x, y, z): FENCE, (x, y + 1, z): FENCE, (x, y + 2, z): LANTERN}, (x, y + 2, z), 15))
+    return out
+
+
+def illuminate(p):
+    """Lights the fort until no spot a monster could spawn on is dark: lanterns under ceilings, torches on walls,
+    lanterns on merlons, lantern posts in the open (lesson 29)."""
+    # lights of earlier levels that lost a block, or what they hang on, come down first
+    keep = []
+    for f in p.fixtures:
+        ok = all(p.get(*k) == st for k, st in f.items())
+        for (x, y, z), st in f.items():
+            if not ok:
+                break
+            if st.startswith("minecraft:wall_torch"):
+                fc = st[st.index("facing=") + 7:-1]
+                dx, dz = DIRS[OPP[fc]]
+                ok = fortcheck.support(p.get(x + dx, y, z + dz)) == 1.0
+            elif st == HANG:
+                ok = (x, y + 1, z) in f or fortcheck.support(p.get(x, y + 1, z)) is not None or p.get(x, y + 1, z) != AIR
+            elif st == LANTERN or st == FENCE:
+                ok = (x, y - 1, z) in f or p.get(x, y - 1, z) != AIR
+        if ok:
+            keep.append(f)
+        else:
+            for k, st in f.items():
+                if p.get(*k) == st:
+                    p.clear(*k)
+    p.fixtures = keep
+    g = fortcheck.Grid(p, SEA_Z)
+    start = next(((0, 1, z) for z in range(g.z1, g.z0, -1) if (0, 1, z) in g.nodes), None)
+    seen = g.reach(start)
+    fortcheck._COLS.clear()
+    cells = fortcheck.spawn_cells(p, g, seen)
+    if not cells:
+        return 0
+    xs, ys, zs = [c[0] for c in cells], [c[1] for c in cells], [c[2] for c in cells]
+    lm = fortcheck.light_map(p.b, ((min(xs) - 16, -2, min(zs) - 16), (max(xs) + 16, max(ys) + 20, max(zs) + 16)))
+    protected = set(p.markers) | {(t[0], t[1], t[2]) for t in p.targets}
+    for (x, y, z), st in p.b.items():                   # nothing in front of a muzzle
+        if st.startswith(CANNON) and "part=head" in st:
+            f = st[st.index("facing=") + 7:].split(",")[0].split("]")[0]
+            dx, dz = DIRS[f]
+            for t in range(1, 12):
+                protected.add((x + dx * t, y, z + dz * t))
+                protected.add((x + dx * t, y + 1, z + dz * t))
+    dark = {c for c in cells if lm.get(c, 0) == 0}
+    placed = 0
+    for c in sorted(dark, key=lambda c: (-c[1], c[0], c[2])):
+        if c not in dark:
+            continue
+        best = None
+        for (cx, cy, cz) in [(c[0] + dx, c[1], c[2] + dz) for dx in range(-2, 3) for dz in range(-2, 3)]:
+            if (cx, cy, cz) not in dark and (cx, cy, cz) != c:
+                continue
+            for i, (sets, src, lv) in enumerate(_light_options(p, (cx, cy, cz), protected)):
+                if any(k in protected for k in sets):
+                    continue
+                score = sum(1 for o in OFFSETS if (src[0] + o[0], src[1] + o[1], src[2] + o[2]) in dark) - i * 6
+                if best is None or score > best[0]:
+                    best = (score, sets, src, lv)
+        if best is None:
+            continue
+        _, sets, src, lv = best
+        for k, st in sets.items():
+            p.set(*k, st)
+        p.fixtures.append(dict(sets))
+        protected |= set(sets)
+        _raise_light(lm, p.b, src, lv)
+        dark = {d for d in dark if lm.get(d, 0) == 0 and d not in sets}
+        placed += 1
+    return placed
+
+
+def gunner_posts(p):
+    """Where a sailor stands to serve each gun (#gunner, beside the breech): the garrison mans the guns from there."""
+    for k in [k for k, m in p.markers.items() if m == "#gunner"]:
+        del p.markers[k]
+    g = fortcheck.Grid(p, SEA_Z)
+    start = next(((0, 1, z) for z in range(g.z1, g.z0, -1) if (0, 1, z) in g.nodes), None)
+    seen = g.reach(start)
+    for (x, y, z), st in sorted(p.b.items()):
+        if not st.startswith(CANNON) or "part=head" not in st:
+            continue
+        f = st[st.index("facing=") + 7:].split(",")[0].split("]")[0]
+        dx, dz = DIRS[f]
+        fx, fz = x - dx, z - dz
+        for (cx, cz) in ((fx - dx, fz - dz), (fx + dz, fz + dx), (fx - dz, fz - dx), (x + dz, z + dx), (x - dz, z - dx)):
+            spot = next(((cx, yy, cz) for yy in (y, y - 1, y + 1) if (cx, yy, cz) in seen and (cx, yy, cz) not in p.markers), None)
+            if spot:
+                p.mark(*spot, "#gunner")
+                break
 
 
 LEVELS = [None, level1, level2, level3, level4, level5, level6, level7, level8, level9, level10]
@@ -1120,6 +1357,8 @@ def build_all():
                    and "gate" not in v and "torch" not in v and "banner" not in v else v) for k, v in p.b.items()}
         LEVELS[n](p)
         open_fire_lines(p)
+        illuminate(p)
+        gunner_posts(p)
         connect(p)
         plans.append(p)
     return plans
@@ -1158,7 +1397,8 @@ def export(plans):
         xs = [k[0] for k in solid] + [k[0] for k in after.markers]
         zs = [k[2] for k in solid] + [k[2] for k in after.markers]
         data = {"level": n, "name": NAMES[n], "palette": palette, "blocks": blocks,
-                "markers": [[x, y, z, m] for (x, y, z), m in sorted(after.markers.items())],
+                "markers": [[x, y, z, m] for (x, y, z), m in sorted(after.markers.items())]
+                + [[x, y, z, "#patrol"] for (x, y, z) in sorted({(t[0], t[1], t[2]) for t in after.targets}) if (x, y, z) not in after.markers],
                 "footprint": [list(c) for c in cols], "bounds": [min(xs), 0, min(zs), max(xs), top + 3, max(zs)],
                 "cannons": sum(1 for v in solid.values() if v.startswith(CANNON) and "part=head" in v)}
         with open(os.path.join(OUT, "fort_%d.json" % n), "w") as f:
@@ -1168,6 +1408,7 @@ def export(plans):
 
 
 COLORS = [
+    ("mud_brick", (140, 106, 80)), ("packed_mud", (142, 106, 79)), ("wall_torch", (250, 200, 60)), ("chain", (60, 60, 70)),
     ("pirate_cannon", (58, 60, 70)), ("deepslate_tile", (58, 58, 64)), ("deepslate", (72, 72, 78)), ("mossy_stone", (110, 122, 96)),
     ("mossy_cobble", (104, 118, 92)), ("cracked_stone", (118, 116, 114)), ("stone_brick", (128, 126, 124)),
     ("polished_andesite", (138, 140, 138)), ("andesite", (130, 132, 130)), ("cobblestone", (118, 116, 116)), ("tuff", (108, 108, 100)),

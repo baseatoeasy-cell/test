@@ -77,7 +77,10 @@ public abstract class NavyEntity extends PathfinderMob implements Seafarer {
         goalSelector.addGoal(1, new dev.thievestides.entity.ai.CastawayGoal(this, dev.thievestides.ship.Faction.NAVY));
         goalSelector.addGoal(3, new dev.thievestides.entity.ai.RestGoal(this));
         registerAttackGoals();
+        goalSelector.addGoal(1, new PostGoal(this, Post.GUN));
+        goalSelector.addGoal(4, new PostGoal(this, Post.GUARD));
         goalSelector.addGoal(5, new OpenDoorGoal(this, true));
+        goalSelector.addGoal(6, new PostGoal(this, Post.WALK));
         goalSelector.addGoal(7, new MoveTowardsRestrictionGoal(this, 1.0));
         goalSelector.addGoal(8, new WaterAvoidingRandomStrollGoal(this, 0.6));
         goalSelector.addGoal(9, new LookAtPlayerGoal(this, Player.class, 8.0F));
@@ -98,6 +101,110 @@ public abstract class NavyEntity extends PathfinderMob implements Seafarer {
     }
 
     private int blind;
+
+    /** Orders of the fort (given again every second or so by the fort, never saved). */
+    public enum Post { GUN, GUARD, WALK }
+    @Nullable private net.minecraft.core.BlockPos gunPost, guardPost, walkTo;
+    private long ordersAt, walkAt;
+
+    /** Serve the gun from this spot (beside its breech). */
+    public void manGun(@Nullable net.minecraft.core.BlockPos spot) {
+        if (spot != null) walkTo = null;
+        gunPost = spot;
+        ordersAt = level().getGameTime();
+    }
+
+    /** Hold near this spot (the officer), fighting whoever comes. */
+    public void guard(@Nullable net.minecraft.core.BlockPos spot) {
+        if (spot != null) walkTo = null;
+        guardPost = spot;
+        ordersAt = level().getGameTime();
+    }
+
+    /** A walk to this spot of the fort (a round, a visit to a building). */
+    public void walkTo(@Nullable net.minecraft.core.BlockPos spot) {
+        walkTo = spot;
+        walkAt = level().getGameTime();
+    }
+
+    @Nullable
+    public net.minecraft.core.BlockPos gunPost() {
+        return gunPost;
+    }
+
+    public boolean idle() {
+        return gunPost == null && guardPost == null && walkTo == null && getTarget() == null && getNavigation().isDone();
+    }
+
+    @Nullable
+    private net.minecraft.core.BlockPos post(Post kind) {
+        if (level().getGameTime() - ordersAt > 200) gunPost = guardPost = null;   // orders not renewed: the fort forgot them
+        if (level().getGameTime() - walkAt > 900) walkTo = null;                  // a walk that leads nowhere is given up
+        return switch (kind) {
+            case GUN -> gunPost;
+            case GUARD -> guardPost;
+            case WALK -> walkTo;
+        };
+    }
+
+    /** Going to a post and staying there. A gunner stays at his gun unless a foe comes within a few blocks. */
+    static final class PostGoal extends net.minecraft.world.entity.ai.goal.Goal {
+        private final NavyEntity mob;
+        private final Post kind;
+        private int repath;
+
+        PostGoal(NavyEntity mob, Post kind) {
+            this.mob = mob;
+            this.kind = kind;
+            setFlags(java.util.EnumSet.of(Flag.MOVE));
+        }
+
+        private boolean wanted() {
+            net.minecraft.core.BlockPos p = mob.post(kind);
+            if (p == null || mob.isPassenger()) return false;
+            LivingEntity t = mob.getTarget();
+            double d = mob.distanceToSqr(p.getX() + 0.5, p.getY(), p.getZ() + 0.5);
+            return switch (kind) {
+                case GUN -> t == null || t.distanceToSqr(mob) > 25.0 || d > 4.0;
+                case GUARD -> t == null && d > 36.0;
+                case WALK -> t == null;
+            };
+        }
+
+        @Override
+        public boolean canUse() {
+            return wanted();
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return wanted();
+        }
+
+        @Override
+        public void tick() {
+            net.minecraft.core.BlockPos p = mob.post(kind);
+            if (p == null) return;
+            double d = mob.distanceToSqr(p.getX() + 0.5, p.getY(), p.getZ() + 0.5);
+            if (kind == Post.GUN && d < 1.0) {
+                mob.getNavigation().stop();
+                return;
+            }
+            if (kind == Post.WALK && d < 4.0) {
+                mob.walkTo = null;
+                return;
+            }
+            if (--repath <= 0 || mob.getNavigation().isDone()) {
+                repath = 20;
+                mob.getNavigation().moveTo(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, kind == Post.WALK ? 0.6 : 1.0);
+            }
+        }
+
+        @Override
+        public void stop() {
+            mob.getNavigation().stop();
+        }
+    }
 
     @Override
     protected void customServerAiStep() {

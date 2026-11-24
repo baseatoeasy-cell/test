@@ -9,7 +9,9 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.saveddata.SavedData;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.List;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -42,6 +44,14 @@ public class FortData extends SavedData {
         public long raidStart;
         @Nullable public UUID officer;
         public long officerLostAt;
+        /** Rewards of raids repelled, waiting at the officer for each defender: reward tiers ("medium", "bonus2"...). */
+        public final java.util.Map<UUID, List<String>> rewards = new java.util.HashMap<>();
+        /** Endgame raids: how many are open to the commander (after the threat 10 raid), how many he won, the one under way. */
+        public int bonusOpen, bonusWon, bonusActive;
+        /** The ships of the raid under way, and the raiders still to come ashore (waves). Not saved. */
+        public transient List<UUID> raidShips = new ArrayList<>();
+        public transient int reserve;
+        public transient long refillAt;
 
         Fort(BlockPos base) {
             this.base = base.immutable();
@@ -74,6 +84,16 @@ public class FortData extends SavedData {
             t.putLong("RaidStart", raidStart);
             if (officer != null) t.putUUID("Officer", officer);
             t.putLong("OfficerLostAt", officerLostAt);
+            t.putInt("BonusOpen", bonusOpen);
+            t.putInt("BonusWon", bonusWon);
+            t.putInt("BonusActive", bonusActive);
+            CompoundTag r = new CompoundTag();
+            for (var e : rewards.entrySet()) {
+                net.minecraft.nbt.ListTag l = new net.minecraft.nbt.ListTag();
+                for (String s : e.getValue()) l.add(net.minecraft.nbt.StringTag.valueOf(s));
+                r.put(e.getKey().toString(), l);
+            }
+            t.put("Rewards", r);
             return t;
         }
 
@@ -108,6 +128,18 @@ public class FortData extends SavedData {
             f.raidStart = t.getLong("RaidStart");
             f.officer = t.hasUUID("Officer") ? t.getUUID("Officer") : null;
             f.officerLostAt = t.getLong("OfficerLostAt");
+            f.bonusOpen = t.getInt("BonusOpen");
+            f.bonusWon = t.getInt("BonusWon");
+            f.bonusActive = t.getInt("BonusActive");
+            CompoundTag r = t.getCompound("Rewards");
+            for (String k : r.getAllKeys()) {
+                List<String> l = new ArrayList<>();
+                for (net.minecraft.nbt.Tag s : r.getList(k, net.minecraft.nbt.Tag.TAG_STRING)) l.add(s.getAsString());
+                try {
+                    f.rewards.put(UUID.fromString(k), l);
+                } catch (IllegalArgumentException ignored) {
+                }
+            }
             return f;
         }
     }
