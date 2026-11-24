@@ -37,7 +37,7 @@ import java.util.List;
 public final class FortPlans {
     public static final int MAX = 10;
     /** The plans in use: 3 since 24/11 evening (forts built with older plans are taken down exactly and rebuilt to these). */
-    public static final int VERSION = 3;
+    public static final int VERSION = 4;
     /** Doubloons to reach each level (index = level). */
     public static final int[] COST = {0, 0, 32, 48, 72, 96, 128, 160, 200, 256, 320};
 
@@ -109,8 +109,30 @@ public final class FortPlans {
         return PLANS.computeIfAbsent(version * 100 + n, k -> load(version, n));
     }
 
+    /** The guns the war table adds to the legendary fortress, rank 1 or 2 (a delta over level 10, then over rank 1). */
+    public static synchronized Plan extra(int tier) {
+        return PLANS.computeIfAbsent(VERSION * 100 + 50 + tier, k -> load("/data/" + ThievesTides.MODID + "/forts/fort_10_guns" + tier + ".json", MAX));
+    }
+
+    /** What a fort stands made of: its level, plus at level 10 the guns bought at the war table. */
+    public static synchronized java.util.Map<Long, BlockState> standing(int level, int guns) {
+        if (level < MAX || guns <= 0) return full(level);
+        java.util.Map<Long, BlockState> m = FULL.get(VERSION * 100 + 60 + guns);
+        if (m != null) return m;
+        m = new java.util.HashMap<>(standing(level, guns - 1));
+        for (Entry e : extra(guns).blocks) {
+            if (e.state().isAir()) m.remove(e.pos().asLong());
+            else m.put(e.pos().asLong(), e.state());
+        }
+        FULL.put(VERSION * 100 + 60 + guns, m);
+        return m;
+    }
+
     private static Plan load(int version, int n) {
-        String path = "/data/" + ThievesTides.MODID + "/forts/" + (version == VERSION ? "" : "v" + version + "/") + "fort_" + n + ".json";
+        return load("/data/" + ThievesTides.MODID + "/forts/" + (version == VERSION ? "" : "v" + version + "/") + "fort_" + n + ".json", n);
+    }
+
+    private static Plan load(String path, int n) {
         try (InputStream in = FortPlans.class.getResourceAsStream(path)) {
             if (in == null) throw new IllegalStateException("missing " + path);
             JsonObject o = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();

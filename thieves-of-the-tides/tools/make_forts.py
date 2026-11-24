@@ -742,7 +742,7 @@ def level1(p):
         q.set(-4, 1, -6, mod("supplementaries:globe[facing=south]", "minecraft:bookshelf"))
         q.set(-4, 1, -4, "minecraft:chest[facing=west]")
         q.set(-6, 3, -4, HANG)
-        q.mark(-6, 1, -4, "#officer")
+        q.mark(-7, 1, -5, "#officer")                         # at his lectern
     house(p, "the officer's hut", -8, -7, -3, -2, floors=1, lower=[(PLANKS, 70), ("minecraft:stripped_spruce_log[axis=y]", 30)],
           door=("south", -5), inside=hut_inside)
 
@@ -882,16 +882,16 @@ def level4(p):
         q.set(-4, 5, -7, "minecraft:white_bed[facing=north,part=head]")
         q.set(-4, 5, -6, "minecraft:white_bed[facing=north,part=foot]")
         q.set(-2, 5, -7, "minecraft:chest[facing=south]")
-        q.mark(-4, 1, -5, "#officer")
+        q.mark(-4, 1, -6, "#officer")
     house(p, "the commandery", -7, -8, -1, -3, floors=2, door=("south", -4), inside=commandery_inside,
           roof="minecraft:dark_oak_stairs", roof_slab="minecraft:dark_oak_slab[type=bottom]", roof_block="minecraft:dark_oak_planks")
 
     def barracks_inside(q):
-        for z in (4, 6):
+        for z in (4, 6, 7):
             q.set(-7, 1, z, "minecraft:blue_bed[facing=west,part=head]")
             q.set(-6, 1, z, "minecraft:blue_bed[facing=west,part=foot]")
-        q.set(-4, 1, 4, "minecraft:crafting_table")
-        q.set(-4, 1, 7, CRATE)
+        q.set(-4, 1, 7, "minecraft:crafting_table")
+        q.set(-4, 1, 4, CRATE)
         q.set(-5, 3, 5, HANG)
     house(p, "the barracks", -8, 3, -3, 8, floors=1, door=("east", 5), inside=barracks_inside, along="z")
     # the well (the camp moves aside)
@@ -1024,6 +1024,9 @@ def level8(p):
         q.set(-12, 1, 21, "minecraft:anvil[facing=north]")
         q.set(-10, 1, 21, "minecraft:blast_furnace[facing=north]")
         q.set(-12, 3, 20, HANG)
+        for x in (-14, -10):
+            q.set(x, 1, 18, "minecraft:blue_bed[facing=%s,part=head]" % ("west" if x < -12 else "east"))
+            q.set(x + (1 if x < -12 else -1), 1, 18, "minecraft:blue_bed[facing=%s,part=foot]" % ("west" if x < -12 else "east"))
     house(p, "the armoury", -15, 17, -9, 22, floors=1, door=("north", -12), inside=armoury_inside, along="x",
           roof="minecraft:dark_oak_stairs", roof_slab="minecraft:dark_oak_slab[type=bottom]", roof_block="minecraft:dark_oak_planks")
 
@@ -1100,7 +1103,15 @@ def level10(p):
     p.set(-2, 7, -6, "minecraft:white_bed[facing=north,part=foot]")
     for k in [k for k, m in p.markers.items() if m == "#officer"]:
         del p.markers[k]
-    p.mark(-4, 1, -6, "#officer")
+    p.mark(-4, 1, -7, "#officer")
+    # the war table, by the officer (only the legendary fortress has one)
+    p.set(0, 1, -6, "thieves_tides:war_table[facing=west,part=foot]")
+    p.set(0, 1, -5, "thieves_tides:war_table[facing=west,part=head]")
+    p.target(-1, 1, -5, "the war table")
+    # bunks for the keep guard
+    for z in (-3, -1):
+        p.set(0, 7, z - 1, "minecraft:blue_bed[facing=north,part=head]")
+        p.set(0, 7, z, "minecraft:blue_bed[facing=north,part=foot]")
     p.target(-3, 7, -4, "first floor of the keep")
     p.target(-3, 13, -4, "second floor of the keep")
     p.target(-3, H + 1, -4, "roof of the keep")
@@ -1375,6 +1386,144 @@ def check_all(plans, levels=range(1, 11)):
     return total
 
 
+# ------------------------------------------------------------------ war table upgrade: more guns on the legendary fortress
+
+def _gun_spots(p):
+    heads = {}
+    for k, st in p.b.items():
+        if st.startswith(CANNON) and "part=head" in st:
+            heads[k] = st[st.index("facing=") + 7:].split(",")[0].split("]")[0]
+    return heads
+
+
+def extra_guns(p, ring_names, count, salt, banned=()):
+    """Guns added by the war table: on the walls of these rings, spread round every side, each with a clear line out,
+    away from the other guns and from stairs, posts and passages. Returns the new plan (checked by the caller)."""
+    q = p.copy()
+    heads = _gun_spots(q)
+    busy = set()
+    for (x, y, z), f in heads.items():
+        dx, dz = DIRS[f]
+        for t in range(-3, 4):
+            for u in range(-3, 4):
+                busy.add((x + t, z + u))
+        for k in range(1, 17):                       # nothing in front of a muzzle
+            busy.add((x + dx * k, z + dz * k))
+    busy |= set(banned)
+    protected = set(q.markers) | {(t[0], t[1], t[2]) for t in q.targets}
+    placed = []
+    sides = ["north", "east", "south", "west"]
+    tries = []
+    for ring in ring_names:
+        cells, t, H = q.rings[ring]
+        xs = sorted({c[0] for c in cells})
+        zs = sorted({c[1] for c in cells})
+        for f in sides:
+            dx, dz = DIRS[f]
+            line = range(xs[0], xs[-1] + 1) if dz else range(zs[0], zs[-1] + 1)
+            for a in line:
+                tries.append((((a * 7 + salt) * 31) % 97, ring, f, a))
+    tries.sort()
+    per_side = {}
+    for _, ring, f, a in tries:
+        if len(placed) >= count:
+            break
+        if per_side.get((ring, f), 0) >= max(1, count // 4 + 1):
+            continue
+        cells, t, H = q.rings[ring]
+        d = depth(cells)
+        dx, dz = DIRS[f]
+        line = [c for c, k in d.items() if k == 1 and (c[0] == a if dz else c[1] == a)]
+        if not line:
+            continue
+        head = max(line, key=lambda c: c[0] * dx + c[1] * dz)
+        foot = (head[0] - dx, head[1] - dz)
+        if d.get(foot) != 2 or head in busy or foot in busy:
+            continue
+        y = H + 1
+        # the walk under them, nothing standing there now (stairs, posts, lights, people's spots)
+        if fortcheck.support(q.get(head[0], H, head[1])) != 1.0 or fortcheck.support(q.get(foot[0], H, foot[1])) != 1.0:
+            continue
+        if q.get(foot[0], y, foot[1]) != AIR or q.get(foot[0], y + 1, foot[1]) != AIR or q.get(head[0], y + 1, head[1]) != AIR:
+            continue
+        if (head[0], y, head[1]) not in q.soft and q.get(head[0], y, head[1]) != AIR:
+            continue
+        if any((c[0], y, c[1]) in protected for c in (head, foot)):
+            continue
+        # a clear line out over the country
+        if any(fortcheck.solid_line(q.get(head[0] + dx * k, y, head[1] + dz * k)) for k in range(1, 16)):
+            continue
+        cannon(q, head[0], y, head[1], f)
+        placed.append((head, f))
+        for k in range(1, 17):
+            busy.add((head[0] + dx * k, head[1] + dz * k))
+        per_side[(ring, f)] = per_side.get((ring, f), 0) + 1
+        for t2 in range(-3, 4):
+            for u in range(-3, 4):
+                busy.add((head[0] + t2, head[1] + u))
+    open_fire_lines(q)
+    illuminate(q)
+    gunner_posts(q)
+    connect(q)
+    return q, placed
+
+
+def write_delta(before, after, path, level, title, markers=None):
+    changed = {}
+    for k in set(before.b) | set(after.b):
+        a, b = before.b.get(k, AIR), after.b.get(k, AIR)
+        if a != b:
+            changed[k] = b
+    palette, index, blocks = [], {}, []
+    for (x, y, z), st in sorted(changed.items(), key=lambda kv: (kv[0][1], kv[0][0], kv[0][2])):
+        if st not in index:
+            index[st] = len(palette)
+            palette.append(st)
+        blocks.append([x, y, z, index[st]])
+    solid = after.solid()
+    cols = sorted({(x, z) for (x, y, z) in solid if y == 0})
+    top = max(y for (_, y, _) in solid)
+    xs = [k[0] for k in solid] + [k[0] for k in after.markers]
+    zs = [k[2] for k in solid] + [k[2] for k in after.markers]
+    if markers is None:
+        markers = [[x, y, z, m] for (x, y, z), m in sorted(after.markers.items())] \
+            + [[x, y, z, "#patrol"] for (x, y, z) in sorted({(t[0], t[1], t[2]) for t in after.targets}) if (x, y, z) not in after.markers]
+    data = {"level": level, "name": title, "palette": palette, "blocks": blocks, "markers": markers,
+            "footprint": [list(c) for c in cols], "bounds": [min(xs), 0, min(zs), max(xs), top + 3, max(zs)],
+            "cannons": sum(1 for v in solid.values() if v.startswith(CANNON) and "part=head" in v)}
+    with open(path, "w") as f:
+        json.dump(data, f, separators=(",", ":"))
+    return len(blocks), data["cannons"], len(solid), data["bounds"]
+
+
+def export_extras(plans):
+    """fort_10_guns1.json, fort_10_guns2.json: the two ranks of "more artillery" at the war table (deltas over level 10)."""
+    import re
+    base = plans[10]
+
+    def settle(before, rings, count, salt):
+        banned = set()
+        for _ in range(12):
+            q, guns = extra_guns(before, rings, count, salt, banned)
+            pr = fortcheck.check(q, land_z=SEA_Z)
+            if not pr:
+                return q, guns, pr
+            # the gun nearest to a problem goes (and never comes back)
+            spots = [tuple(int(v) for v in m) for line in pr for m in re.findall(r"\((-?\d+), (-?\d+), (-?\d+)\)", line)]
+            worst = min(guns, key=lambda g: min(abs(g[0][0] - x) + abs(g[0][1] - z) for (x, _, z) in spots))
+            banned.add(worst[0])
+        return q, guns, pr
+    q1, g1, _ = settle(base, ("inner", "outer"), 7, 5)
+    q2, g2, _ = settle(q1, ("outer", "inner"), 7, 11)
+    out = []
+    for tier, (before, after, guns) in enumerate(((base, q1, g1), (q1, q2, g2)), 1):
+        pr = fortcheck.check(after, land_z=SEA_Z)
+        new = [[x, y, z, m] for (x, y, z), m in sorted(after.markers.items()) if m == "#gunner" and before.markers.get((x, y, z)) != "#gunner"]
+        write_delta(before, after, os.path.join(OUT, "fort_10_guns%d.json" % tier), 10, "guns %d" % tier, markers=new)
+        out.append((tier, len(guns), pr))
+    return out
+
+
 def export(plans):
     os.makedirs(OUT, exist_ok=True)
     summary = {}
@@ -1461,5 +1610,9 @@ if __name__ == "__main__":
     s = export(plans)
     for n, (changed, guns, total, bounds) in s.items():
         print("level %2d %-16s changes %6d  blocks %6d  guns %2d  bounds %s" % (n, NAMES[n], changed, total, guns, bounds))
+    for tier, n, pr in export_extras(plans):
+        print("war table guns %d: %d guns, %d problem(s)" % (tier, n, len(pr)))
+        for x in pr:
+            print("    " + x)
     if "--preview" in sys.argv:
         print(preview(plans))

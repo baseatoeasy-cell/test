@@ -55,7 +55,7 @@ public final class FortRaids {
     static List<BlockPos> guns(FortData.Fort f) {
         List<BlockPos> out = new ArrayList<>();
         Rotation rot = f.rotation();
-        for (Map.Entry<Long, BlockState> e : FortPlans.full(Forts.built(f)).entrySet()) {
+        for (Map.Entry<Long, BlockState> e : Forts.standing(f).entrySet()) {
             BlockState st = e.getValue();
             if (st.is(ThievesTides.CANNON.get()) && st.getValue(PirateCannonBlock.PART) == BedPart.HEAD) {
                 out.add(FortPlans.world(f.base, rot, BlockPos.of(e.getKey())));

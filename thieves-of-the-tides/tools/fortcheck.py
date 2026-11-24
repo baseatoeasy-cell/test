@@ -392,7 +392,7 @@ LIGHTS = {"lantern": 15, "soul_lantern": 10, "torch": 14, "wall_torch": 14, "cam
 SEE_THROUGH = ("glass", "leaves", "chest", "lectern", "anvil", "cauldron", "bed", "door", "trapdoor", "cannon", "lantern",
                "chain", "iron_bars", "pane", "fence", "fence_gate", "wall", "banner", "carpet", "ladder", "campfire", "sleeping_bag",
                "flower_pot", "globe", "sack", "candle", "end_rod", "torch", "sign", "button", "pressure_plate", "rail", "lever",
-               "brewing_stand", "enchanting_table", "stonecutter", "grindstone", "bell", "conduit", "scaffolding", "water")
+               "brewing_stand", "enchanting_table", "stonecutter", "grindstone", "bell", "conduit", "scaffolding", "water", "war_table")
 
 
 def opaque(st):
@@ -455,7 +455,7 @@ def spawn_floor(st):
         return props(st).get("type") in ("top", "double")
     return not any(k in n for k in ("glass", "leaves", "ice", "barrier", "lantern", "glowstone", "froglight", "sea_lantern",
                                     "shroomlight", "jack_o_lantern", "magma", "slime", "honey", "soul_sand", "hopper", "_bed",
-                                    "chest", "barrel", "lectern", "anvil", "cauldron", "cannon", "sack", "globe"))
+                                    "chest", "barrel", "lectern", "anvil", "cauldron", "cannon", "sack", "globe", "war_table"))
 
 
 def spawn_cells(plan, g, seen):

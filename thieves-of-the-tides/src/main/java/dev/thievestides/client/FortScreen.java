@@ -111,8 +111,10 @@ public class FortScreen extends Screen {
         up.active = ok;
         addRenderableWidget(up);
         Button repair = Button.builder(Component.translatable("gui.thieves_tides.fort.repair", d.repairCost()), b -> send(Forts.REPAIR))
-                .bounds(x0 + W - 168, y + 24, 158, 20).tooltip(Tooltip.create(Component.translatable("gui.thieves_tides.fort.repair.tip"))).build();
-        repair.active = d.isWarden() && !d.raid() && !d.fallen() && d.building() == 0 && d.builtLevel() > 0 && d.doubloons() >= d.repairCost();
+                .bounds(x0 + W - 168, y + 24, 158, 20).tooltip(Tooltip.create(Component.translatable("gui.thieves_tides.fort.repair.tip")
+                        .append(Component.literal("\n")).append(Component.translatable("gui.thieves_tides.fort.integrity", d.integrity())))).build();
+        repair.active = d.isWarden() && !d.raid() && !d.fallen() && d.building() == 0 && d.builtLevel() > 0 && d.doubloons() >= d.repairCost()
+                && d.integrity() < 100;
         addRenderableWidget(repair);
     }
 
@@ -158,7 +160,10 @@ public class FortScreen extends Screen {
         g.drawString(font, Component.translatable("gui.thieves_tides.fort.level", Math.max(1, d.builtLevel()), FortPlans.MAX,
                 Component.translatable("fort.thieves_tides.level." + Math.max(1, d.builtLevel()))).withStyle(ChatFormatting.BOLD), x, ly, BLUE, false);
         ly += 12;
-        line(g, Component.translatable("gui.thieves_tides.fort.defence", d.guns(), d.guards()), x, ly, FADED);
+        ly = line(g, Component.translatable("gui.thieves_tides.fort.defence", d.guns(), d.guards()), x, ly, FADED);
+        if (d.builtLevel() > 0 && d.building() == 0) {
+            line(g, Component.translatable("gui.thieves_tides.fort.integrity", d.integrity()), x, ly, d.integrity() >= 100 ? GREEN : RED);
+        }
         int ny = y0 + H - 50;
         if (d.building() > 0) {
             Component works = d.builtLevel() < d.level() && d.building() == 1

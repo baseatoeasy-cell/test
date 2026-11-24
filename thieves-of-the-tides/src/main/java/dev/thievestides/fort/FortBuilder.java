@@ -3,6 +3,7 @@ package dev.thievestides.fort;
 import dev.thievestides.ThievesTides;
 import dev.thievestides.block.PirateCannonBlock;
 import dev.thievestides.block.PirateCannonBlockEntity;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -38,10 +39,16 @@ public final class FortBuilder {
     public static final class Job {
         public final int level;
         public final boolean repair;
+        /** Guns of the war table (rank 1 or 2) being mounted, 0 for any other works. */
+        public int extra;
         private final List<Op> ops = new ArrayList<>();
         private int index;
         /** The fort as it stands before this level: the clearing never cuts into it. */
         private java.util.Map<Long, BlockState> standing = java.util.Map.of();
+        /** Rebuilds: every block any plan ever put at a spot (so the fort's own blocks are never taken for a player's). */
+        private java.util.Map<Long, java.util.Set<Block>> known = java.util.Map.of();
+        /** What players had left where the works go: handed back near the officer. */
+        private final List<net.minecraft.world.item.ItemStack> lost = new ArrayList<>();
 
         Job(int level, boolean repair) {
             this.level = level;
@@ -79,12 +86,35 @@ public final class FortBuilder {
         return job;
     }
 
+    /** The guns of the war table, rank `tier`: mounted on the walls of the legendary fortress. */
+    public static Job extraJob(int tier) {
+        Job job = new Job(FortPlans.MAX, false);
+        job.extra = tier;
+        job.standing = FortPlans.standing(FortPlans.MAX, tier - 1);
+        for (FortPlans.Entry e : FortPlans.extra(tier).blocks) job.ops.add(new Op(SET, e.pos().getX(), e.pos().getY(), e.pos().getZ(), e.state()));
+        return job;
+    }
+
+    /** How whole the fort is: the share (0..100) of the blocks it stands made of that are in place. */
+    public static int integrity(ServerLevel level, FortData.Fort f) {
+        int total = 0, ok = 0;
+        Rotation rot = f.rotation();
+        for (java.util.Map.Entry<Long, BlockState> e : Forts.standing(f).entrySet()) {
+            BlockPos w = FortPlans.world(f.base, rot, BlockPos.of(e.getKey()));
+            if (!level.isLoaded(w)) continue;
+            total++;
+            if (level.getBlockState(w).is(e.getValue().getBlock())) ok++;
+        }
+        if (total == 0 || ok == total) return 100;
+        return Math.min(99, (int) Math.floor(ok * 100.0 / total));
+    }
+
     /**
      * A fort built with older plans, rebuilt to the current ones at the same level: every block the old plans put down
      * and the new ones do not want is taken away (only if it is still that block: what players added stays), then the
      * levels 1..level of the new plans go up.
      */
-    public static Job rebuildJob(int level, int oldVersion) {
+    public static Job rebuildJob(int level, int oldVersion, int guns) {
         Job job = new Job(level, false);
         java.util.Map<Long, BlockState> now = FortPlans.full(level);
         java.util.Map<Long, BlockState> old = FortPlans.full(oldVersion, level);
@@ -103,10 +133,24 @@ public final class FortBuilder {
             for (long[] c : plan.footprint) job.ops.add(new Op(CLEAR_COLUMN, (int) c[0], plan.top + 12, (int) c[1], null));
             for (long[] c : plan.footprint) job.ops.add(new Op(FOUNDATION, (int) c[0], 0, (int) c[1], null));
         }
+        java.util.Map<Long, java.util.Set<Block>> known = new java.util.HashMap<>();
         for (int n = 1; n <= level; n++) {
-            for (FortPlans.Entry e : FortPlans.get(n).blocks) job.ops.add(new Op(SET, e.pos().getX(), e.pos().getY(), e.pos().getZ(), e.state()));
+            for (FortPlans.Entry e : FortPlans.get(n).blocks) {
+                job.ops.add(new Op(SET, e.pos().getX(), e.pos().getY(), e.pos().getZ(), e.state()));
+                known.computeIfAbsent(e.pos().asLong(), k -> new java.util.HashSet<>()).add(e.state().getBlock());
+            }
+            for (FortPlans.Entry e : FortPlans.get(oldVersion, n).blocks) {
+                known.computeIfAbsent(e.pos().asLong(), k -> new java.util.HashSet<>()).add(e.state().getBlock());
+            }
         }
-        job.standing = now;
+        for (int t = 1; level >= FortPlans.MAX && t <= guns; t++) {
+            for (FortPlans.Entry e : FortPlans.extra(t).blocks) {
+                job.ops.add(new Op(SET, e.pos().getX(), e.pos().getY(), e.pos().getZ(), e.state()));
+                known.computeIfAbsent(e.pos().asLong(), k -> new java.util.HashSet<>()).add(e.state().getBlock());
+            }
+        }
+        job.standing = FortPlans.standing(level, guns);
+        job.known = known;
         return job;
     }
 
@@ -114,9 +158,13 @@ public final class FortBuilder {
      * Repairs: what the fort stands made of at its level and is missing now (walls, floors, towers, guns...), nothing
      * more (blocks of earlier levels that a later level took away stay away), from the ground up.
      */
-    public static Job repairJob(int level) {
+    public static Job repairJob(int level, int guns) {
         Job job = new Job(level, true);
-        List<java.util.Map.Entry<Long, BlockState>> all = new ArrayList<>(FortPlans.full(level).entrySet());
+        // the ground under the walls first: craters filled down to solid ground
+        for (int n = 1; n <= level; n++) {
+            for (long[] c : FortPlans.get(n).footprint) job.ops.add(new Op(FOUNDATION, (int) c[0], 0, (int) c[1], null));
+        }
+        List<java.util.Map.Entry<Long, BlockState>> all = new ArrayList<>(FortPlans.standing(level, guns).entrySet());
         all.sort((a, b) -> Integer.compare(BlockPos.getY(a.getKey()), BlockPos.getY(b.getKey())));
         for (java.util.Map.Entry<Long, BlockState> e : all) {
             long p = e.getKey();
@@ -137,11 +185,18 @@ public final class FortBuilder {
                     BlockPos w = FortPlans.world(f.base, rot, new BlockPos(op.x, op.y, op.z));
                     BlockState now = level.getBlockState(w);
                     if (!now.isAir() && !FortPlans.natural(now) && !now.liquid() && !now.is(Blocks.FIRE)) {
-                        BlockState was = job.standing.get(BlockPos.asLong(op.x, op.y, op.z));
-                        if ((was == null || !now.is(was.getBlock())) && !now.is(op.state.getBlock())) {
-                            // a player's block (a chest, a gun, a wall...) where the new level builds: it falls as
-                            // items with what it holds, never lost
-                            level.destroyBlock(w, true);
+                        long key = BlockPos.asLong(op.x, op.y, op.z);
+                        BlockState was = job.standing.get(key);
+                        java.util.Set<Block> ours = job.known.get(key);
+                        if ((was == null || !now.is(was.getBlock())) && !now.is(op.state.getBlock()) && (ours == null || !ours.contains(now.getBlock()))) {
+                            // a player's block (a chest, a gun, a wall...) where the new level builds: it and what it
+                            // holds are handed back near the officer, never lost
+                            BlockEntity be = level.getBlockEntity(w);
+                            job.lost.addAll(Block.getDrops(now, level, w, be));
+                            if (be instanceof net.minecraft.world.Container c) {
+                                for (int i = 0; i < c.getContainerSize(); i++) if (!c.getItem(i).isEmpty()) job.lost.add(c.getItem(i).copy());
+                            }
+                            take(level, w);
                         }
                     }
                     place(level, w, op.state.rotate(rot), Block.UPDATE_ALL);
@@ -195,6 +250,24 @@ public final class FortBuilder {
                 }
             }
         }
+        // ladders, lanterns, banners... popped off while their wall was rebuilt: no litter in the yard
+        int r0 = FortPlans.get(Math.max(1, job.level)).radius() + 6;
+        for (net.minecraft.world.entity.item.ItemEntity item : level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+                new net.minecraft.world.phys.AABB(f.center()).inflate(r0, 40, r0), it -> it.getAge() < 3)) {
+            item.discard();
+        }
+        if (!job.lost.isEmpty()) {
+            BlockPos at = Forts.officerPost(f);
+            for (net.minecraft.world.item.ItemStack stack : job.lost) {
+                net.minecraft.world.entity.item.ItemEntity item = new net.minecraft.world.entity.item.ItemEntity(level, at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5, stack);
+                item.setDefaultPickUpDelay();
+                item.setUnlimitedLifetime();
+                item.setAge(10);
+                level.addFreshEntity(item);
+            }
+            job.lost.clear();
+            Forts.tell(level, f, "message.thieves_tides.fort.lost_items", ChatFormatting.YELLOW);
+        }
         if (level.random.nextInt(4) == 0 && !job.done()) {
             BlockPos c = f.center();
             int r = FortPlans.get(Math.max(1, job.level)).radius();
@@ -233,10 +306,10 @@ public final class FortBuilder {
     /** Every gun of a built fort, manned by the given crew. */
     public static void crews(ServerLevel level, FortData.Fort f, PirateCannonBlockEntity.Crew crew) {
         Rotation rot = f.rotation();
-        for (int n = 1; n <= Math.max(1, f.builtLevel); n++) {
-            for (FortPlans.Entry e : FortPlans.get(n).blocks) {
-                if (!e.state().is(ThievesTides.CANNON.get()) || e.state().getValue(PirateCannonBlock.PART) != BedPart.HEAD) continue;
-                BlockPos w = FortPlans.world(f.base, rot, e.pos());
+        for (java.util.Map.Entry<Long, BlockState> e : Forts.standing(f).entrySet()) {
+            {
+                if (!e.getValue().is(ThievesTides.CANNON.get()) || e.getValue().getValue(PirateCannonBlock.PART) != BedPart.HEAD) continue;
+                BlockPos w = FortPlans.world(f.base, rot, BlockPos.of(e.getKey()));
                 if (level.getBlockEntity(w) instanceof PirateCannonBlockEntity cannon) cannon.setCrew(crew);
             }
         }

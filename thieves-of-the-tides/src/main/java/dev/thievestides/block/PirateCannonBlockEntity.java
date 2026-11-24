@@ -103,6 +103,15 @@ public class PirateCannonBlockEntity extends BlockEntity {
         return d >= 30.0 && d <= RANGE * RANGE && inArc(c, e);
     }
 
+    /** Nearly in its arc and range: a gun worth manning against this ship. */
+    public boolean nearlyCovers(Entity e) {
+        Vec3 c = pivot();
+        double d = e.distanceToSqr(c);
+        if (d > (RANGE + 24) * (RANGE + 24)) return false;
+        float to = (float) (Mth.atan2(e.getZ() - c.z, e.getX() - c.x) * Mth.RAD_TO_DEG) - 90.0F;
+        return Math.abs(Mth.wrapDegrees(to - facingYaw())) <= ARC + 30.0F;
+    }
+
     public boolean isPlayerOperated() {
         return crew == Crew.PLAYER;
     }
@@ -377,11 +386,15 @@ public class PirateCannonBlockEntity extends BlockEntity {
         }
         if (cannon.crew == Crew.PLAYER || --cannon.cooldown > 0) return;
         cannon.cooldown = 20;
-        if (!cannon.hasOperator(3.6)) return;
+        boolean manned = cannon.hasOperator(3.6);
+        // the war table of a legendary fortress can make its guns fire by themselves
+        int auto = manned || cannon.crew != Crew.NAVY ? 0 : dev.thievestides.fort.FortUpgrades.autoFire(server, pos);
+        if (!manned && auto == 0) return;
         Entity target = cannon.findTarget(server, pos);
         if (target == null) return;
         cannon.fireAt(server, target);
         cannon.cooldown = 90 + level.random.nextInt(40);
+        if (!manned && auto == 1) cannon.cooldown *= 2;
     }
 
     private boolean belongs(LivingEntity e) {

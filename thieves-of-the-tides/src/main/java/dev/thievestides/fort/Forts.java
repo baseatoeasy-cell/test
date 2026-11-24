@@ -273,7 +273,7 @@ public final class Forts {
                 } else if (f.job != null) {
                     say(player, "message.thieves_tides.fort.building", ChatFormatting.GOLD);
                 } else if (pay(player, repairCost(player))) {
-                    f.job = FortBuilder.repairJob(f.builtLevel);
+                    f.job = FortBuilder.repairJob(f.builtLevel, guns(f));
                     say(player, "message.thieves_tides.fort.repairing", ChatFormatting.GOLD);
                 }
             }
@@ -356,7 +356,7 @@ public final class Forts {
             }
             if (f.builtLevel > 0 && f.plans < FortPlans.VERSION) {
                 // built with older plans: taken down exactly and raised again to the new ones, same level
-                f.job = FortBuilder.rebuildJob(f.builtLevel, f.plans);
+                f.job = FortBuilder.rebuildJob(f.builtLevel, f.plans, guns(f));
                 data.setDirty();
                 tell(level, f, "message.thieves_tides.fort.works_start", ChatFormatting.GOLD,
                         Component.translatable("fort.thieves_tides.level." + f.builtLevel));
@@ -401,7 +401,10 @@ public final class Forts {
         data.setDirty();
         afterBuild(level, data, f);
         if (job.repair) {
-            tell(level, f, "message.thieves_tides.fort.repaired", ChatFormatting.GOLD);
+            tell(level, f, "message.thieves_tides.fort.repaired", ChatFormatting.GOLD, FortBuilder.integrity(level, f));
+        } else if (job.extra > 0) {
+            tell(level, f, "message.thieves_tides.fort.guns_mounted", ChatFormatting.GOLD, FortPlans.extra(job.extra).cannons);
+            level.playSound(null, f.center(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.BLOCKS, 1.5F, 1.0F);
         } else {
             tell(level, f, "message.thieves_tides.fort.built", ChatFormatting.GOLD,
                     Component.translatable("fort.thieves_tides.level." + f.builtLevel), f.builtLevel);
@@ -432,13 +435,35 @@ public final class Forts {
             refillGarrison(level, f);
         }
         List<FortPlans.Marker> guards = plan.all("guard");
-        // nobody stuck in a new wall, a floor, or under a bed: back to a free post
-        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, box(f, 4), e -> e.isAlive() && !e.isSpectator()
-                && !level.noCollision(e, e.getBoundingBox().deflate(0.05)))) {
+        // nobody stuck in a new wall, a floor, or under a bed: back to a free post (the officer to his desk). Only what
+        // fills the body counts: a carpet, a slab or a step underfoot is not being stuck
+        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, box(f, 4), e -> e.isAlive() && !e.isSpectator() && stuck(level, e))) {
+            if (e instanceof NavyOfficerEntity o && officer(level, f) == o) {
+                BlockPos post = officerPost(f);
+                o.teleportTo(post.getX() + 0.5, post.getY(), post.getZ() + 0.5);
+                continue;
+            }
             if (guards.isEmpty()) break;
             BlockPos to = FortPlans.world(f.base, rot, guards.get(level.random.nextInt(guards.size())).pos());
             e.teleportTo(to.getX() + 0.5, to.getY(), to.getZ() + 0.5);
         }
+    }
+
+    /** Guns bought at the war table and mounted (legendary fortress only). */
+    static int guns(FortData.Fort f) {
+        return f.builtLevel >= FortPlans.MAX ? f.upgrade(FortUpgrades.GUNS) : 0;
+    }
+
+    /** What the fort stands made of now (its level, and the war table's guns). */
+    static java.util.Map<Long, net.minecraft.world.level.block.state.BlockState> standing(FortData.Fort f) {
+        return FortPlans.standing(built(f), guns(f));
+    }
+
+    static boolean stuck(ServerLevel level, LivingEntity e) {
+        net.minecraft.world.phys.AABB b = e.getBoundingBox();
+        net.minecraft.world.phys.AABB body = new net.minecraft.world.phys.AABB(b.minX + 0.05, b.minY + 0.6, b.minZ + 0.05, b.maxX - 0.05,
+                Math.max(b.minY + 0.7, b.maxY - 0.15), b.maxZ - 0.05);
+        return !level.noCollision(e, body);
     }
 
     /** Which way the sea is from this fort: the plan's north is turned that way. */

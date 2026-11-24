@@ -149,7 +149,8 @@ public class CannonballEntity extends ThrowableItemProjectile {
         public java.util.Optional<Float> getBlockExplosionResistance(net.minecraft.world.level.Explosion explosion, net.minecraft.world.level.BlockGetter level,
                                                                      net.minecraft.core.BlockPos pos, net.minecraft.world.level.block.state.BlockState state,
                                                                      net.minecraft.world.level.material.FluidState fluid) {
-            return super.getBlockExplosionResistance(explosion, level, pos, state, fluid).map(r -> r * 0.5F);
+            float k = level instanceof ServerLevel server ? dev.thievestides.fort.FortUpgrades.walls(server, pos) : 0.5F;
+            return super.getBlockExplosionResistance(explosion, level, pos, state, fluid).map(r -> r * k);
         }
     }
 }

@@ -44,15 +44,17 @@ public final class FortGarrison {
     private FortGarrison() {}
 
     static List<BlockPos[]> gunPosts(FortData.Fort f) {
-        long key = f.base.asLong() * 31 + Forts.built(f) * 4L + Math.max(0, f.rot);
+        long key = (f.base.asLong() * 31 + Forts.built(f) * 4L + Math.max(0, f.rot)) * 7 + Forts.guns(f);
         return POSTS.computeIfAbsent(key, k -> {
             List<BlockPos[]> out = new ArrayList<>();
             List<BlockPos> heads = new ArrayList<>();
-            for (Map.Entry<Long, BlockState> e : FortPlans.full(Forts.built(f)).entrySet()) {
+            for (Map.Entry<Long, BlockState> e : Forts.standing(f).entrySet()) {
                 BlockState st = e.getValue();
                 if (st.is(ThievesTides.CANNON.get()) && st.getValue(PirateCannonBlock.PART) == BedPart.HEAD) heads.add(BlockPos.of(e.getKey()));
             }
-            for (FortPlans.Marker m : FortPlans.get(Forts.built(f)).all("gunner")) {
+            List<FortPlans.Marker> gunners = new ArrayList<>(FortPlans.get(Forts.built(f)).all("gunner"));
+            for (int t = 1; t <= Forts.guns(f); t++) gunners.addAll(FortPlans.extra(t).all("gunner"));
+            for (FortPlans.Marker m : gunners) {
                 BlockPos best = null;
                 double bd = 6.5;
                 for (BlockPos h : heads) {
@@ -78,27 +80,115 @@ public final class FortGarrison {
                 && (!(n instanceof NavyOfficerEntity) || recruit(n)));
     }
 
-    /** Once a second: alert or peace, and what each one does. */
-    static void orders(ServerLevel level, FortData.Fort f) {
-        List<NavyEntity> men = men(level, f);
-        if (men.isEmpty()) return;
-        List<ShipEntity> ships = level.getEntitiesOfClass(ShipEntity.class, Forts.box(f, 56),
-                s -> s.cls.isPirate() && !s.isOwned() && s.sinkingTicks() == 0);
-        List<PirateEntity> raiders = level.getEntitiesOfClass(PirateEntity.class, Forts.box(f, 24), p -> p.isAlive() && !p.isPassenger());
-        if (ships.isEmpty() && raiders.isEmpty()) {
-            peace(level, f, men);
+    private static final Map<Long, List<BlockPos>> BEDS = new HashMap<>();
+
+    /** The beds of the fort as built (world positions of their heads), where the hurt go to heal. */
+    public static List<BlockPos> beds(FortData.Fort f) {
+        long key = f.base.asLong() * 31 + Forts.built(f) * 4L + Math.max(0, f.rot);
+        return BEDS.computeIfAbsent(key, k -> {
+            List<BlockPos> out = new ArrayList<>();
+            for (Map.Entry<Long, BlockState> e : FortPlans.full(Forts.built(f)).entrySet()) {
+                BlockState st = e.getValue();
+                if (st.getBlock() instanceof net.minecraft.world.level.block.BedBlock && st.getValue(net.minecraft.world.level.block.BedBlock.PART) == BedPart.HEAD) {
+                    out.add(FortPlans.world(f.base, f.rotation(), BlockPos.of(e.getKey())));
+                }
+            }
+            return out;
+        });
+    }
+
+    /** How dangerous a sailor is: the strongest guard the officer. */
+    static double strength(NavyEntity n) {
+        var attack = n.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE);
+        return n.getMaxHealth() + 3.0 * (attack == null ? 0.0 : attack.getValue())
+                + (n instanceof NavyCommanderEntity ? 40 : n instanceof NavyOfficerEntity ? 20 : 0);
+    }
+
+    /** The officer keeps to his desk: back there when he strays, put back if he cannot find his way. */
+    static void keepOfficer(ServerLevel level, FortData.Fort f) {
+        NavyOfficerEntity o = Forts.officer(level, f);
+        if (o == null) return;
+        BlockPos post = Forts.officerPost(f);
+        o.restrictTo(post, 2);
+        double d = o.distanceToSqr(post.getX() + 0.5, post.getY(), post.getZ() + 0.5);
+        if (d <= 2.25) {
+            f.officerAway = 0;
             return;
         }
-        // the guns that bear on an enemy get a gunner (riflemen first: swordsmen are wanted in the fight)
-        List<NavyEntity> free = new ArrayList<>(men);
+        if (++f.officerAway > 20 || d > 32 * 32) {
+            o.teleportTo(post.getX() + 0.5, post.getY(), post.getZ() + 0.5);
+            o.getNavigation().stop();
+            f.officerAway = 0;
+        } else if (o.getTarget() == null || o.getTarget().distanceToSqr(o) > 25.0) {
+            o.getNavigation().moveTo(post.getX() + 0.5, post.getY(), post.getZ() + 0.5, 0.9);
+        }
+    }
+
+    /** Upgrades of the war table on the men: drill (health, blows), infirmary (healing in bed). */
+    private static final java.util.UUID DRILL_HEALTH = java.util.UUID.fromString("6c1f7a3e-2b1d-4c8e-9a51-7f0d3e2b9c41");
+    private static final java.util.UUID DRILL_ATTACK = java.util.UUID.fromString("0e9d5b72-8f34-4a6c-b1e2-5c7a9d3f1e08");
+
+    private static void drill(NavyEntity n, java.util.UUID id, net.minecraft.world.entity.ai.attributes.Attribute attr, double amount) {
+        var inst = n.getAttribute(attr);
+        if (inst == null) return;
+        var mod = inst.getModifier(id);
+        if (mod != null && mod.getAmount() == amount) return;
+        if (mod != null) inst.removeModifier(id);
+        if (amount > 0) {
+            inst.addPermanentModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(id, "Fort drill", amount,
+                    net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.MULTIPLY_TOTAL));
+        }
+    }
+
+    private static void upkeep(FortData.Fort f, List<NavyEntity> men) {
+        double drill = 0.25 * f.upgrade(FortUpgrades.DRILL);
+        int infirmary = f.upgrade(FortUpgrades.INFIRMARY);
+        for (NavyEntity n : men) {
+            drill(n, DRILL_HEALTH, net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH, drill);
+            drill(n, DRILL_ATTACK, net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE, drill);
+            if (infirmary > 0 && n.isSleeping()) n.heal(infirmary);
+        }
+    }
+
+    /** Once a second: alert or peace, and what each one does. */
+    static void orders(ServerLevel level, FortData.Fort f) {
+        keepOfficer(level, f);
+        List<NavyEntity> men = men(level, f);
+        if (men.isEmpty()) return;
+        upkeep(f, men);
+        List<ShipEntity> ships = level.getEntitiesOfClass(ShipEntity.class, Forts.box(f, 60),
+                s -> s.cls.isPirate() && !s.isOwned() && s.sinkingTicks() == 0);
+        List<PirateEntity> raiders = level.getEntitiesOfClass(PirateEntity.class, Forts.box(f, 16), p -> p.isAlive() && !p.isPassenger());
+        boolean alert = !ships.isEmpty() || !raiders.isEmpty();
+        BlockPos officer = Forts.officerPost(f);
+        // the four strongest stay by the officer, always (one fewer when that would leave no gunner against a ship)
+        List<NavyEntity> byStrength = new ArrayList<>(men);
+        byStrength.sort((a, b) -> Double.compare(strength(b), strength(a)));
+        int escort = Math.min(4, men.size());
+        if (!ships.isEmpty() && men.size() <= 4 && men.size() > 1) escort = men.size() - 1;
+        for (int i = 0; i < byStrength.size(); i++) {
+            NavyEntity n = byStrength.get(i);
+            if (i < escort) {
+                n.manGun(null);
+                n.walkTo(null);
+                n.guard(officer);
+            }
+        }
+        List<NavyEntity> free = new ArrayList<>(byStrength.subList(escort, byStrength.size()));
+        if (!alert) {
+            peace(level, f, free);
+            return;
+        }
+        // the guns that bear (or nearly) on an enemy get a gunner, riflemen first
         free.sort((a, b) -> Integer.compare(a instanceof MarineEntity ? 0 : 1, b instanceof MarineEntity ? 0 : 1));
-        free.removeIf(n -> n instanceof NavyCommanderEntity || n instanceof NavyOfficerEntity);
-        int keep = raiders.isEmpty() ? 0 : Math.max(2, men.size() / 3);     // some stay by the officer against a landing
-        for (BlockPos[] post : gunPosts(f)) {
-            if (free.size() <= keep) break;
+        List<BlockPos[]> posts = new ArrayList<>(gunPosts(f));
+        // with raiders inside, half of the others go for them with blade and musket
+        int hunters = raiders.isEmpty() ? 0 : (free.size() + 1) / 2;
+        for (BlockPos[] post : posts) {
+            if (free.size() <= hunters) break;
             if (!(level.getBlockEntity(post[1]) instanceof PirateCannonBlockEntity gun) || gun.getCrew() != PirateCannonBlockEntity.Crew.NAVY) continue;
             boolean bears = false;
-            for (ShipEntity s : ships) if (gun.covers(s)) bears = true;
+            for (ShipEntity s : ships) if (gun.nearlyCovers(s)) bears = true;
             for (PirateEntity p : raiders) if (!bears && gun.covers(p)) bears = true;
             if (!bears) continue;
             NavyEntity best = null;
@@ -111,28 +201,56 @@ public final class FortGarrison {
                 }
             }
             if (best == null) break;
-            best.manGun(post[0]);
+            best.walkTo(null);
             best.guard(null);
+            best.manGun(post[0]);
             free.remove(best);
         }
-        BlockPos officer = Forts.officerPost(f);
         for (NavyEntity n : free) {
             n.manGun(null);
-            n.guard(raiders.isEmpty() ? null : officer);
+            n.guard(null);
+            PirateEntity nearest = null;
+            double bd = Double.MAX_VALUE;
+            for (PirateEntity p : raiders) {
+                double d = p.distanceToSqr(n);
+                if (d < bd) {
+                    bd = d;
+                    nearest = p;
+                }
+            }
+            if (nearest != null) {
+                if (n.getTarget() == null || !n.getTarget().isAlive()) n.setTarget(nearest);
+                n.walkTo(nearest.blockPosition());
+            } else {
+                n.guard(officer);
+            }
         }
-        for (NavyEntity n : men) if (n instanceof NavyCommanderEntity || n instanceof NavyOfficerEntity) n.guard(officer);
     }
 
-    /** Peace: rounds from post to post, a visit to a building, the walls, a tower. */
+    /** Peace: rounds from post to post, a visit to a building, the walls, a tower; the hurt go to bed. */
     private static void peace(ServerLevel level, FortData.Fort f, List<NavyEntity> men) {
         FortPlans.Plan plan = FortPlans.get(Forts.built(f));
         List<FortPlans.Marker> spots = new ArrayList<>(plan.all("patrol"));
         spots.addAll(plan.all("guard"));
-        if (spots.isEmpty()) return;
+        List<BlockPos> beds = beds(f);
         for (NavyEntity n : men) {
             n.manGun(null);
             n.guard(null);
-            if (n.idle() && level.random.nextInt(14) == 0) {
+            if (!n.idle() || n.isSleeping()) continue;
+            if (n.getHealth() < n.getMaxHealth() * 0.75F && !beds.isEmpty()) {
+                BlockPos bed = null;
+                double bd = Double.MAX_VALUE;
+                for (BlockPos b : beds) {
+                    double d = b.distSqr(n.blockPosition());
+                    if (d < bd) {
+                        bd = d;
+                        bed = b;
+                    }
+                }
+                if (bd > 100) n.walkTo(bed);           // close enough, the sailor finds a free bed himself
+                continue;
+            }
+            if (!spots.isEmpty() && level.random.nextInt(14) == 0) {
                 BlockPos to = FortPlans.world(f.base, f.rotation(), spots.get(level.random.nextInt(spots.size())).pos());
                 n.walkTo(to);
             }
@@ -151,6 +269,26 @@ public final class FortGarrison {
                 : guards.size() % 2 == 0 ? ThievesTides.MARINE.get() : ThievesTides.NAVY_SWORDSMAN.get();
         Mob m = Forts.spawnInFort(level, f, type);
         if (m != null) m.addTag(Forts.GUARD_TAG);
+    }
+
+    /** Guns of the fort: still standing, of the plan, served right now. */
+    public static int[] gunCount(ServerLevel level, FortData.Fort f) {
+        int standing = 0, total = 0;
+        for (Map.Entry<Long, BlockState> e : Forts.standing(f).entrySet()) {
+            BlockState st = e.getValue();
+            if (!st.is(ThievesTides.CANNON.get()) || st.getValue(PirateCannonBlock.PART) != BedPart.HEAD) continue;
+            total++;
+            if (level.getBlockState(FortPlans.world(f.base, f.rotation(), BlockPos.of(e.getKey()))).is(ThievesTides.CANNON.get())) standing++;
+        }
+        int served = 0;
+        for (NavyEntity n : men(level, f)) {
+            if (n.gunPost() != null && n.distanceToSqr(n.gunPost().getX() + 0.5, n.gunPost().getY(), n.gunPost().getZ() + 0.5) < 4.0) served++;
+        }
+        return new int[]{standing, total, served};
+    }
+
+    public static int regulars(ServerLevel level, FortData.Fort f) {
+        return level.getEntitiesOfClass(NavyEntity.class, Forts.box(f, 3), n -> n.isAlive() && !(n instanceof NavyOfficerEntity) && !recruit(n)).size();
     }
 
     public static int recruits(ServerLevel level, FortData.Fort f) {

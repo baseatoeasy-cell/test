@@ -52,6 +52,13 @@ public class FortData extends SavedData {
         public transient List<UUID> raidShips = new ArrayList<>();
         public transient int reserve;
         public transient long refillAt;
+        public transient int officerAway;
+        /** Upgrades bought at the war table (FortUpgrades), rank 0..2 each. */
+        public int[] upgrades = new int[FortUpgrades.COUNT];
+
+        public int upgrade(int kind) {
+            return kind < upgrades.length ? upgrades[kind] : 0;
+        }
 
         Fort(BlockPos base) {
             this.base = base.immutable();
@@ -85,6 +92,7 @@ public class FortData extends SavedData {
             if (officer != null) t.putUUID("Officer", officer);
             t.putLong("OfficerLostAt", officerLostAt);
             t.putInt("BonusOpen", bonusOpen);
+            t.putIntArray("Upgrades", upgrades);
             t.putInt("BonusWon", bonusWon);
             t.putInt("BonusActive", bonusActive);
             CompoundTag r = new CompoundTag();
@@ -129,6 +137,8 @@ public class FortData extends SavedData {
             f.officer = t.hasUUID("Officer") ? t.getUUID("Officer") : null;
             f.officerLostAt = t.getLong("OfficerLostAt");
             f.bonusOpen = t.getInt("BonusOpen");
+            int[] up = t.getIntArray("Upgrades");
+            System.arraycopy(up, 0, f.upgrades, 0, Math.min(up.length, f.upgrades.length));
             f.bonusWon = t.getInt("BonusWon");
             f.bonusActive = t.getInt("BonusActive");
             CompoundTag r = t.getCompound("Rewards");

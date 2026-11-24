@@ -14,7 +14,7 @@ import java.util.function.Supplier;
 
 /** Client -> server actions: fire the aimed gun, fire the manned cannon. */
 public final class TidesNetwork {
-    private static final String VERSION = "4";
+    private static final String VERSION = "5";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(ThievesTides.id("main"), () -> VERSION, VERSION::equals, VERSION::equals);
 
     public static final int FIRE_GUN = 0;
@@ -37,6 +37,10 @@ public final class TidesNetwork {
                 .encoder(FortDesk::encode).decoder(FortDesk::decode).consumerNetworkThread(FortDesk::handle).add();
         CHANNEL.messageBuilder(FortAction.class, 3, NetworkDirection.PLAY_TO_SERVER)
                 .encoder(FortAction::encode).decoder(FortAction::decode).consumerMainThread(FortAction::handle).add();
+        CHANNEL.messageBuilder(WarTable.class, 4, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(WarTable::encode).decoder(WarTable::decode).consumerNetworkThread(WarTable::handle).add();
+        CHANNEL.messageBuilder(TableAction.class, 5, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(TableAction::encode).decoder(TableAction::decode).consumerMainThread(TableAction::handle).add();
     }
 
     /** Server: opens the logbook of this player on his screen, with what it shows. */
@@ -84,7 +88,7 @@ public final class TidesNetwork {
     public record FortDesk(int officer, String warden, boolean isWarden, boolean fallen, boolean raid, int threat, int repelled, int seconds,
                            int level, int builtLevel, int building, int nextCost, int nextRank, int repairCost, int doubloons,
                            int strength, int raidPoints, int raidSize, int guns, int guards, int standing, int rank, int grudge, int grudgeLevel,
-                           int[] hire, int recruits, int maxRecruits, int bonusOpen, int bonusWon) {
+                           int[] hire, int recruits, int maxRecruits, int bonusOpen, int bonusWon, int integrity) {
         static FortDesk of(ServerPlayer p, dev.thievestides.entity.NavyOfficerEntity officer, dev.thievestides.fort.FortData.Fort f) {
             long now = p.level().getGameTime();
             int seconds = f.warden == null ? -1 : f.nextRaid <= now ? -2 : (int) ((f.nextRaid - now) / 20);
@@ -102,7 +106,7 @@ public final class TidesNetwork {
                     new int[]{dev.thievestides.fort.FortGarrison.recruitCost(p, 0), dev.thievestides.fort.FortGarrison.recruitCost(p, 1),
                             dev.thievestides.fort.FortGarrison.recruitCost(p, 2), dev.thievestides.fort.FortGarrison.recruitCost(p, 3)},
                     dev.thievestides.fort.FortGarrison.recruits(p.serverLevel(), f), dev.thievestides.fort.FortGarrison.maxRecruits(f),
-                    f.bonusOpen, f.bonusWon);
+                    f.bonusOpen, f.bonusWon, f.builtLevel > 0 && f.job == null ? dev.thievestides.fort.FortBuilder.integrity(p.serverLevel(), f) : 100);
         }
 
         static void encode(FortDesk m, FriendlyByteBuf buf) {
@@ -113,7 +117,7 @@ public final class TidesNetwork {
             buf.writeBoolean(m.raid);
             for (int v : new int[]{m.threat, m.repelled, m.seconds, m.level, m.builtLevel, m.building, m.nextCost, m.nextRank,
                     m.repairCost, m.doubloons, m.strength, m.raidPoints, m.raidSize, m.guns, m.guards, m.standing, m.rank, m.grudge, m.grudgeLevel,
-                    m.hire[0], m.hire[1], m.hire[2], m.hire[3], m.recruits, m.maxRecruits, m.bonusOpen, m.bonusWon}) {
+                    m.hire[0], m.hire[1], m.hire[2], m.hire[3], m.recruits, m.maxRecruits, m.bonusOpen, m.bonusWon, m.integrity}) {
                 buf.writeInt(v);
             }
         }
@@ -122,15 +126,98 @@ public final class TidesNetwork {
             int officer = buf.readVarInt();
             String warden = buf.readUtf();
             boolean isWarden = buf.readBoolean(), fallen = buf.readBoolean(), raid = buf.readBoolean();
-            int[] v = new int[27];
+            int[] v = new int[28];
             for (int i = 0; i < v.length; i++) v[i] = buf.readInt();
             return new FortDesk(officer, warden, isWarden, fallen, raid, v[0], v[1], v[2], v[3], v[4], v[5], v[6], v[7], v[8], v[9],
-                    v[10], v[11], v[12], v[13], v[14], v[15], v[16], v[17], v[18], new int[]{v[19], v[20], v[21], v[22]}, v[23], v[24], v[25], v[26]);
+                    v[10], v[11], v[12], v[13], v[14], v[15], v[16], v[17], v[18], new int[]{v[19], v[20], v[21], v[22]}, v[23], v[24], v[25], v[26], v[27]);
         }
 
         static void handle(FortDesk m, Supplier<NetworkEvent.Context> ctx) {
             ctx.get().enqueueWork(() -> net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT,
                     () -> () -> dev.thievestides.client.FortScreen.open(m)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /**
+     * What the war table shows (server -> client). v: 0 level, 1 threat, 2 repelled, 3 seconds to the next raid (-1 none,
+     * -2 due), 4 integrity %, 5 guns standing, 6 guns of the plan, 7 sailors (regular), 8 garrison size, 9 recruits,
+     * 10 most recruits, 11 endgame raids won, 12 endgame raids open, 13 rewards waiting for him, 14 doubloons,
+     * 15 strength, 16 next raid points, 17 beds, 18 gunners at their guns; 19..23 ranks of the 5 improvements;
+     * 24..28 price of their next rank (-1 at the top).
+     */
+    public record WarTable(net.minecraft.core.BlockPos pos, String warden, boolean isWarden, boolean fallen, boolean raid, int[] v) {
+        public static WarTable of(ServerPlayer p, net.minecraft.server.level.ServerLevel level, dev.thievestides.fort.FortData.Fort f,
+                                  net.minecraft.core.BlockPos pos) {
+            long now = level.getGameTime();
+            int[] v = new int[29];
+            v[0] = f.builtLevel;
+            v[1] = f.threat;
+            v[2] = f.repelled;
+            v[3] = f.warden == null ? -1 : f.nextRaid <= now ? -2 : (int) ((f.nextRaid - now) / 20);
+            v[4] = f.job == null ? dev.thievestides.fort.FortBuilder.integrity(level, f) : 100;
+            int[] guns = dev.thievestides.fort.FortGarrison.gunCount(level, f);
+            v[5] = guns[0];
+            v[6] = guns[1];
+            v[18] = guns[2];
+            v[7] = dev.thievestides.fort.FortGarrison.regulars(level, f);
+            v[8] = dev.thievestides.fort.Forts.garrisonSize(f);
+            v[9] = dev.thievestides.fort.FortGarrison.recruits(level, f);
+            v[10] = dev.thievestides.fort.FortGarrison.maxRecruits(f);
+            v[11] = f.bonusWon;
+            v[12] = f.bonusOpen;
+            java.util.List<String> owed = f.rewards.get(p.getUUID());
+            v[13] = owed == null ? 0 : owed.size();
+            v[14] = dev.thievestides.fort.Forts.doubloons(p);
+            v[15] = dev.thievestides.fort.Forts.strength(f);
+            v[16] = dev.thievestides.fort.Forts.raidPoints(f);
+            v[17] = dev.thievestides.fort.FortGarrison.beds(f).size();
+            for (int i = 0; i < dev.thievestides.fort.FortUpgrades.COUNT; i++) {
+                int rank = f.upgrade(i);
+                v[19 + i] = rank;
+                v[24 + i] = rank >= dev.thievestides.fort.FortUpgrades.MAX_RANK ? -1 : dev.thievestides.fort.FortUpgrades.cost(p, i, rank);
+            }
+            return new WarTable(pos, f.wardenName == null ? "" : f.wardenName, p.getUUID().equals(f.warden), f.fallen, f.raid, v);
+        }
+
+        static void encode(WarTable m, FriendlyByteBuf buf) {
+            buf.writeBlockPos(m.pos);
+            buf.writeUtf(m.warden);
+            buf.writeBoolean(m.isWarden);
+            buf.writeBoolean(m.fallen);
+            buf.writeBoolean(m.raid);
+            buf.writeVarIntArray(m.v);
+        }
+
+        static WarTable decode(FriendlyByteBuf buf) {
+            return new WarTable(buf.readBlockPos(), buf.readUtf(), buf.readBoolean(), buf.readBoolean(), buf.readBoolean(), buf.readVarIntArray());
+        }
+
+        static void handle(WarTable m, Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT,
+                    () -> () -> dev.thievestides.client.WarTableScreen.open(m)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    public static void tableAction(net.minecraft.core.BlockPos pos, int action) {
+        CHANNEL.sendToServer(new TableAction(pos, action));
+    }
+
+    /** A button of the war table (client -> server). */
+    public record TableAction(net.minecraft.core.BlockPos pos, int action) {
+        static void encode(TableAction m, FriendlyByteBuf buf) {
+            buf.writeBlockPos(m.pos);
+            buf.writeVarInt(m.action);
+        }
+
+        static TableAction decode(FriendlyByteBuf buf) {
+            return new TableAction(buf.readBlockPos(), buf.readVarInt());
+        }
+
+        static void handle(TableAction m, Supplier<NetworkEvent.Context> ctx) {
+            ServerPlayer player = ctx.get().getSender();
+            if (player != null) dev.thievestides.fort.FortUpgrades.action(player, m.pos, m.action);
             ctx.get().setPacketHandled(true);
         }
     }
