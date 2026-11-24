@@ -57,6 +57,7 @@ import java.util.List;
 public final class Forts {
     public static final String FORT_KEY = "TidesFort";
     public static final String ROT_KEY = "TidesFortRot";
+    public static final String PLANS_KEY = "TidesFortPlans";
     public static final String GUARD_TAG = "thieves_tides_fort_guard";
     public static final String PIRATE_TAG = "thieves_tides_fort_pirate";
     public static final int MAX_THREAT = 10;
@@ -99,6 +100,7 @@ public final class Forts {
             if (officer.getPersistentData().contains(ROT_KEY)) {
                 f.rot = officer.getPersistentData().getInt(ROT_KEY);      // a fort generated with the new plans
                 f.level = f.builtLevel = 1;
+                f.plans = officer.getPersistentData().contains(PLANS_KEY) ? officer.getPersistentData().getInt(PLANS_KEY) : 1;
             } else {
                 f.level = 1;                                              // the fort of the earlier versions
                 f.builtLevel = 0;
@@ -320,6 +322,14 @@ public final class Forts {
                 checkRaid(level, data, f);
                 continue;
             }
+            if (f.builtLevel > 0 && f.plans < FortPlans.VERSION) {
+                // built with older plans: taken down exactly and raised again to the new ones, same level
+                f.job = FortBuilder.rebuildJob(f.builtLevel, f.plans);
+                data.setDirty();
+                tell(level, f, "message.thieves_tides.fort.works_start", ChatFormatting.GOLD,
+                        Component.translatable("fort.thieves_tides.level." + f.builtLevel));
+                continue;
+            }
             if (f.builtLevel < f.level && (f.builtLevel > 0 || f.warden != null || f.renovate)) {
                 startWorks(level, data, f);
                 continue;
@@ -353,6 +363,7 @@ public final class Forts {
         f.job = null;
         if (!job.repair) {
             f.builtLevel = job.level;
+            f.plans = FortPlans.VERSION;
             f.renovate = false;
         }
         data.setDirty();

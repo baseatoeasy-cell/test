@@ -30,6 +30,8 @@ public class FortData extends SavedData {
         public int level = 1, builtLevel = 1;
         /** Turn of the plan (0..3, -1 = not chosen yet: an old fort, faced to the sea when it is rebuilt). */
         public int rot = -1;
+        /** Plans the standing fort was built with (FortPlans.VERSION; 1 = the first plans of 3.1.0, rebuilt). */
+        public int plans = FortPlans.VERSION;
         /** An old fort somebody visited: rebuilt to the new plan even without a commander. */
         public boolean renovate;
         /** Work under way (not saved: started again from the plans after a restart). */
@@ -64,6 +66,7 @@ public class FortData extends SavedData {
             t.putInt("Level", level);
             t.putInt("Built", builtLevel);
             t.putInt("Rot", rot);
+            t.putInt("Plans", plans);
             t.putBoolean("Renovate", renovate);
             t.putBoolean("Fallen", fallen);
             t.putInt("Repelled", repelled);
@@ -86,6 +89,7 @@ public class FortData extends SavedData {
                 f.builtLevel = t.getInt("Built");
                 f.rot = t.getInt("Rot");
                 f.renovate = t.getBoolean("Renovate");
+                f.plans = t.contains("Plans") ? t.getInt("Plans") : 1;
             } else {
                 // a fort upgraded with the first system (battlements, guns, garrison): what was spent buys levels
                 int[] w = {24, 48, 96}, c = {20, 40, 80}, g = {16, 32, 64};

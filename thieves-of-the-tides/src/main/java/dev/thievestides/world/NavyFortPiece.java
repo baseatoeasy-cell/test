@@ -37,12 +37,14 @@ public class NavyFortPiece extends StructurePiece {
     private static final int R = 13;
     private final BlockPos base;
     private final int rot;
+    private final int plans;
 
     public NavyFortPiece(BlockPos base, int rot) {
         super(ThievesTides.FORT_PIECE.get(), 0, new BoundingBox(base.getX() - R, base.getY() - 24, base.getZ() - R,
                 base.getX() + R, base.getY() + 18, base.getZ() + R));
         this.base = base;
         this.rot = rot & 3;
+        this.plans = FortPlans.VERSION;
     }
 
     public NavyFortPiece(CompoundTag tag) {
@@ -50,6 +52,8 @@ public class NavyFortPiece extends StructurePiece {
         this.base = new BlockPos(tag.getInt("BX"), tag.getInt("BY"), tag.getInt("BZ"));
         // pieces planned before the fort plans (no turn saved): built with the plan, unturned
         this.rot = tag.contains("Rot") ? tag.getInt("Rot") : 0;
+        // pieces planned with the first fort plans finish with them (one fort, one plan)
+        this.plans = tag.contains("Plans") ? tag.getInt("Plans") : 1;
     }
 
     @Override
@@ -58,6 +62,7 @@ public class NavyFortPiece extends StructurePiece {
         tag.putInt("BY", base.getY());
         tag.putInt("BZ", base.getZ());
         tag.putInt("Rot", rot);
+        tag.putInt("Plans", plans);
     }
 
     @Override
@@ -65,8 +70,8 @@ public class NavyFortPiece extends StructurePiece {
                             BoundingBox box, ChunkPos chunkPos, BlockPos pivot) {
         if (rot < 0) return;
         Rotation r = Rotation.values()[rot];
-        FortPlans.Plan plan = FortPlans.get(1);
-        java.util.Map<Long, BlockState> mine = FortPlans.full(1);
+        FortPlans.Plan plan = FortPlans.get(plans, 1);
+        java.util.Map<Long, BlockState> mine = FortPlans.full(plans, 1);
         // land cleared over the footprint, foundations down to solid ground
         for (long[] c : plan.footprint) {
             for (int y = plan.top + 2; y >= 1; y--) {
@@ -122,6 +127,7 @@ public class NavyFortPiece extends StructurePiece {
         if (officer) {
             mob.getPersistentData().putLong(Forts.FORT_KEY, base.asLong());
             mob.getPersistentData().putInt(Forts.ROT_KEY, rot);
+            mob.getPersistentData().putInt(Forts.PLANS_KEY, plans);
         } else {
             mob.addTag(Forts.GUARD_TAG);
         }

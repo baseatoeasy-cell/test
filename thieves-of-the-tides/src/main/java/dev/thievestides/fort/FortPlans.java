@@ -36,6 +36,8 @@ import java.util.List;
  */
 public final class FortPlans {
     public static final int MAX = 10;
+    /** The plans in use: 2 since 24/11 (forts built with plans 1 are taken down exactly and rebuilt). */
+    public static final int VERSION = 2;
     /** Doubloons to reach each level (index = level). */
     public static final int[] COST = {0, 0, 32, 48, 72, 96, 128, 160, 200, 256, 320};
 
@@ -75,33 +77,40 @@ public final class FortPlans {
         }
     }
 
-    private static final Plan[] PLANS = new Plan[MAX + 1];
+    private static final java.util.Map<Integer, Plan> PLANS = new java.util.HashMap<>();
     private static final java.util.Map<Integer, java.util.Map<Long, BlockState>> FULL = new java.util.HashMap<>();
 
     /** Everything levels 1..n stand made of (plan space, packed positions): what the land clearing must leave alone. */
-    public static synchronized java.util.Map<Long, BlockState> full(int n) {
+    public static java.util.Map<Long, BlockState> full(int n) {
+        return full(VERSION, n);
+    }
+
+    public static synchronized java.util.Map<Long, BlockState> full(int version, int n) {
         if (n <= 0) return java.util.Map.of();
-        java.util.Map<Long, BlockState> m = FULL.get(n);
+        java.util.Map<Long, BlockState> m = FULL.get(version * 100 + n);
         if (m != null) return m;
-        m = new java.util.HashMap<>(full(n - 1));
-        for (Entry e : get(n).blocks) {
+        m = new java.util.HashMap<>(full(version, n - 1));
+        for (Entry e : get(version, n).blocks) {
             if (e.state().isAir()) m.remove(e.pos().asLong());
             else m.put(e.pos().asLong(), e.state());
         }
-        FULL.put(n, m);
+        FULL.put(version * 100 + n, m);
         return m;
     }
 
     private FortPlans() {}
 
-    public static synchronized Plan get(int level) {
-        int n = Math.max(1, Math.min(MAX, level));
-        if (PLANS[n] == null) PLANS[n] = load(n);
-        return PLANS[n];
+    public static Plan get(int level) {
+        return get(VERSION, level);
     }
 
-    private static Plan load(int n) {
-        String path = "/data/" + ThievesTides.MODID + "/forts/fort_" + n + ".json";
+    public static synchronized Plan get(int version, int level) {
+        int n = Math.max(1, Math.min(MAX, level));
+        return PLANS.computeIfAbsent(version * 100 + n, k -> load(version, n));
+    }
+
+    private static Plan load(int version, int n) {
+        String path = "/data/" + ThievesTides.MODID + "/forts/" + (version == VERSION ? "" : "v" + version + "/") + "fort_" + n + ".json";
         try (InputStream in = FortPlans.class.getResourceAsStream(path)) {
             if (in == null) throw new IllegalStateException("missing " + path);
             JsonObject o = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
@@ -141,13 +150,33 @@ public final class FortPlans {
         }
     }
 
+    /**
+     * "mod:block[k=v,...]|minecraft:fallback[...]": the first block that exists; properties it does not have are ignored
+     * (blocks of other mods: Supplementaries, Comforts... are optional).
+     */
     private static BlockState parse(String s) {
-        try {
-            return BlockStateParser.parseForBlock(BuiltInRegistries.BLOCK.asLookup(), s, false).blockState();
-        } catch (Exception e) {
-            com.mojang.logging.LogUtils.getLogger().warn("Fort plan: unknown block {}", s);
-            return Blocks.STONE_BRICKS.defaultBlockState();
+        for (String alt : s.split("\\|")) {
+            String id = alt.contains("[") ? alt.substring(0, alt.indexOf('[')) : alt;
+            net.minecraft.resources.ResourceLocation rl = net.minecraft.resources.ResourceLocation.tryParse(id);
+            if (rl == null || !BuiltInRegistries.BLOCK.containsKey(rl)) continue;
+            Block block = BuiltInRegistries.BLOCK.get(rl);
+            BlockState st = block.defaultBlockState();
+            if (alt.contains("[")) {
+                for (String kv : alt.substring(alt.indexOf('[') + 1, alt.length() - 1).split(",")) {
+                    int i = kv.indexOf('=');
+                    if (i < 0) continue;
+                    net.minecraft.world.level.block.state.properties.Property<?> prop = block.getStateDefinition().getProperty(kv.substring(0, i));
+                    if (prop != null) st = with(st, prop, kv.substring(i + 1));
+                }
+            }
+            return st;
         }
+        com.mojang.logging.LogUtils.getLogger().warn("Fort plan: unknown block {}", s);
+        return Blocks.STONE_BRICKS.defaultBlockState();
+    }
+
+    private static <T extends Comparable<T>> BlockState with(BlockState st, net.minecraft.world.level.block.state.properties.Property<T> prop, String value) {
+        return prop.getValue(value).map(v -> st.setValue(prop, v)).orElse(st);
     }
 
     // ------------------------------------------------------------------ placing
@@ -159,6 +188,11 @@ public final class FortPlans {
     /** Blocks of the land the fort is built on and may be cut away: soil, rock, sand, snow, plants, trees. */
     public static boolean natural(BlockState s) {
         if (s.isAir()) return false;
+        if (s.is(Blocks.MUSHROOM_STEM) || s.is(Blocks.RED_MUSHROOM_BLOCK) || s.is(Blocks.BROWN_MUSHROOM_BLOCK) || s.is(Blocks.VINE)
+                || s.is(Blocks.GLOW_LICHEN) || s.is(Blocks.MOSS_CARPET) || s.is(BlockTags.WART_BLOCKS) || s.is(Blocks.BEE_NEST)
+                || s.is(Blocks.COCOA) || s.is(Blocks.SNOW_BLOCK) || s.is(Blocks.MANGROVE_ROOTS) || s.is(Blocks.MUDDY_MANGROVE_ROOTS)
+                || s.is(BlockTags.CAVE_VINES) || s.is(Blocks.SEAGRASS) || s.is(Blocks.TALL_SEAGRASS) || s.is(Blocks.KELP) || s.is(Blocks.KELP_PLANT)
+                || s.is(Blocks.SWEET_BERRY_BUSH) || s.is(Blocks.POINTED_DRIPSTONE) || s.is(Blocks.CALCITE) || s.is(Blocks.MUD)) return true;
         return s.is(BlockTags.DIRT) || s.is(BlockTags.SAND) || s.is(BlockTags.BASE_STONE_OVERWORLD) || s.is(BlockTags.LEAVES)
                 || s.is(BlockTags.LOGS) || s.is(BlockTags.SNOW) || s.is(BlockTags.ICE) || s.is(Blocks.GRAVEL) || s.is(Blocks.CLAY)
                 || s.is(BlockTags.TERRACOTTA) || s.is(Blocks.SANDSTONE) || s.is(Blocks.RED_SANDSTONE) || s.is(Blocks.POWDER_SNOW)

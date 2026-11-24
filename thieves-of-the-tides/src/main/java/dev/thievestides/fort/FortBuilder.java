@@ -29,7 +29,7 @@ import java.util.List;
  * what changes from the level before.
  */
 public final class FortBuilder {
-    private static final int SET = 0, CLEAR_COLUMN = 1, FOUNDATION = 2, DEMOLISH = 3, REPAIR = 4;
+    private static final int SET = 0, CLEAR_COLUMN = 1, FOUNDATION = 2, DEMOLISH = 3, REPAIR = 4, UNBUILD = 5;
     private static final int SETS_PER_TICK = 350, VISITS_PER_TICK = 6000;
 
     private record Op(int kind, int x, int y, int z, BlockState state) {}
@@ -72,9 +72,41 @@ public final class FortBuilder {
                 }
             }
         }
-        for (long[] c : plan.footprint) job.ops.add(new Op(CLEAR_COLUMN, (int) c[0], plan.top + 2, (int) c[1], null));
+        // trees and giant mushrooms over the footprint come down whole
+        for (long[] c : plan.footprint) job.ops.add(new Op(CLEAR_COLUMN, (int) c[0], plan.top + 12, (int) c[1], null));
         for (long[] c : plan.footprint) job.ops.add(new Op(FOUNDATION, (int) c[0], 0, (int) c[1], null));
         for (FortPlans.Entry e : plan.blocks) job.ops.add(new Op(SET, e.pos().getX(), e.pos().getY(), e.pos().getZ(), e.state()));
+        return job;
+    }
+
+    /**
+     * A fort built with older plans, rebuilt to the current ones at the same level: every block the old plans put down
+     * and the new ones do not want is taken away (only if it is still that block: what players added stays), then the
+     * levels 1..level of the new plans go up.
+     */
+    public static Job rebuildJob(int level, int oldVersion) {
+        Job job = new Job(level, false);
+        java.util.Map<Long, BlockState> now = FortPlans.full(level);
+        java.util.Map<Long, BlockState> old = FortPlans.full(oldVersion, level);
+        // from the top down: roofs before the walls they rest on
+        List<java.util.Map.Entry<Long, BlockState>> gone = new ArrayList<>();
+        for (java.util.Map.Entry<Long, BlockState> e : old.entrySet()) {
+            if (now.get(e.getKey()) != e.getValue()) gone.add(e);
+        }
+        gone.sort((a, b) -> Integer.compare(BlockPos.getY(b.getKey()), BlockPos.getY(a.getKey())));
+        for (java.util.Map.Entry<Long, BlockState> e : gone) {
+            long p = e.getKey();
+            job.ops.add(new Op(UNBUILD, BlockPos.getX(p), BlockPos.getY(p), BlockPos.getZ(p), e.getValue()));
+        }
+        for (int n = 1; n <= level; n++) {
+            FortPlans.Plan plan = FortPlans.get(n);
+            for (long[] c : plan.footprint) job.ops.add(new Op(CLEAR_COLUMN, (int) c[0], plan.top + 12, (int) c[1], null));
+            for (long[] c : plan.footprint) job.ops.add(new Op(FOUNDATION, (int) c[0], 0, (int) c[1], null));
+        }
+        for (int n = 1; n <= level; n++) {
+            for (FortPlans.Entry e : FortPlans.get(n).blocks) job.ops.add(new Op(SET, e.pos().getX(), e.pos().getY(), e.pos().getZ(), e.state()));
+        }
+        job.standing = now;
         return job;
     }
 
@@ -106,6 +138,14 @@ public final class FortBuilder {
                     BlockPos w = FortPlans.world(f.base, rot, new BlockPos(op.x, op.y, op.z));
                     if (FortPlans.hollow(level.getBlockState(w)) || level.getBlockState(w).is(Blocks.FIRE)) {
                         place(level, w, op.state.rotate(rot), Block.UPDATE_ALL);
+                        sets++;
+                    }
+                }
+                case UNBUILD -> {
+                    BlockPos w = FortPlans.world(f.base, rot, new BlockPos(op.x, op.y, op.z));
+                    BlockState s = level.getBlockState(w);
+                    if (s.is(op.state.getBlock())) {
+                        take(level, w);
                         sets++;
                     }
                 }
