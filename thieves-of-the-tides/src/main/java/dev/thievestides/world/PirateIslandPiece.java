@@ -46,15 +46,21 @@ public class PirateIslandPiece extends StructurePiece {
     public static final ResourceLocation TREASURE = ThievesTides.id("chests/pirate_treasure");
     public static final ResourceLocation SUPPLIES = ThievesTides.id("chests/pirate_supplies");
 
+    public static final ResourceLocation SHIP_HOLD = ThievesTides.id("chests/ship_cargo");
+    public static final ResourceLocation HOARD = ThievesTides.id("chests/medium/pirate_hoard");
+
     private final long seed;
     private final BlockPos center;
     private final int radius;
+    /** 2: the island of tools/make_island.py (24/11); 1: the first island, built in code (pieces saved before keep it). */
+    private final int version;
 
     public PirateIslandPiece(long seed, BlockPos center) {
-        super(ThievesTides.ISLAND_PIECE.get(), 0, box(center, radiusFor(seed)));
+        super(ThievesTides.ISLAND_PIECE.get(), 0, planBox(center, rotation(seed)));
         this.seed = seed;
         this.center = center;
         this.radius = radiusFor(seed);
+        this.version = 2;
     }
 
     public PirateIslandPiece(CompoundTag tag) {
@@ -62,6 +68,20 @@ public class PirateIslandPiece extends StructurePiece {
         this.seed = tag.getLong("Seed");
         this.center = new BlockPos(tag.getInt("CX"), tag.getInt("CY"), tag.getInt("CZ"));
         this.radius = radiusFor(seed);
+        this.version = tag.contains("V") ? tag.getInt("V") : 1;
+    }
+
+    private static net.minecraft.world.level.block.Rotation rotation(long seed) {
+        return net.minecraft.world.level.block.Rotation.values()[(int) Math.floorMod(seed >> 24, 4L)];
+    }
+
+    /** The plan's bounds turned and set at the island's centre, from the sea floor up. */
+    private static BoundingBox planBox(BlockPos c, net.minecraft.world.level.block.Rotation rot) {
+        dev.thievestides.fort.FortPlans.Plan plan = dev.thievestides.fort.FortPlans.island();
+        BlockPos a = dev.thievestides.fort.FortPlans.world(c, rot, new BlockPos(plan.minX, 0, plan.minZ));
+        BlockPos b = dev.thievestides.fort.FortPlans.world(c, rot, new BlockPos(plan.maxX, 0, plan.maxZ));
+        return new BoundingBox(Math.min(a.getX(), b.getX()) - 1, c.getY() - 50, Math.min(a.getZ(), b.getZ()) - 1,
+                Math.max(a.getX(), b.getX()) + 1, c.getY() + plan.top + 2, Math.max(a.getZ(), b.getZ()) + 1);
     }
 
     private static int radiusFor(long seed) {
@@ -79,6 +99,7 @@ public class PirateIslandPiece extends StructurePiece {
         tag.putInt("CX", center.getX());
         tag.putInt("CY", center.getY());
         tag.putInt("CZ", center.getZ());
+        tag.putInt("V", version);
     }
 
     // ------------------------------------------------------------------ shape
@@ -134,6 +155,10 @@ public class PirateIslandPiece extends StructurePiece {
     @Override
     public void postProcess(WorldGenLevel level, StructureManager structures, ChunkGenerator generator, RandomSource random,
                             BoundingBox chunkBox, ChunkPos chunkPos, BlockPos pivot) {
+        if (version >= 2) {
+            fromPlan(level, chunkBox, random);
+            return;
+        }
         Random rnd = new Random(seed);
         terrain(level, chunkBox);
         palms(level, chunkBox, rnd);
@@ -143,6 +168,86 @@ public class PirateIslandPiece extends StructurePiece {
         dock(level, chunkBox, rnd);
         cannons(level, chunkBox, rnd);
         crew(level, chunkBox, rnd);
+    }
+
+    // ------------------------------------------------------------------ the island of the plan
+
+    /** Lowest block of each plan column (plan space), to carry the ground (or a pile) down to the sea floor. */
+    private static java.util.Map<Long, BlockState> lowest;
+
+    private static synchronized java.util.Map<Long, BlockState> lowest(dev.thievestides.fort.FortPlans.Plan plan) {
+        if (lowest != null) return lowest;
+        java.util.Map<Long, Integer> y = new java.util.HashMap<>();
+        java.util.Map<Long, BlockState> st = new java.util.HashMap<>();
+        for (dev.thievestides.fort.FortPlans.Entry e : plan.blocks) {
+            long k = BlockPos.asLong(e.pos().getX(), 0, e.pos().getZ());
+            if (!y.containsKey(k) || e.pos().getY() < y.get(k)) {
+                y.put(k, e.pos().getY());
+                st.put(k, e.pos().getY() == plan.minY ? e.state() : null);
+            }
+        }
+        st.values().removeIf(java.util.Objects::isNull);
+        lowest = st;
+        return lowest;
+    }
+
+    private void fromPlan(WorldGenLevel level, BoundingBox chunkBox, RandomSource random) {
+        dev.thievestides.fort.FortPlans.Plan plan = dev.thievestides.fort.FortPlans.island();
+        net.minecraft.world.level.block.Rotation rot = rotation(seed);
+        int sea = sea();
+        // under the plan: sandstone (or the pier's piles) down to the sea floor
+        for (java.util.Map.Entry<Long, BlockState> e : lowest(plan).entrySet()) {
+            BlockPos col = dev.thievestides.fort.FortPlans.world(center, rot, BlockPos.of(e.getKey()));
+            if (!chunkBox.isInside(new BlockPos(col.getX(), chunkBox.minY(), col.getZ()))) continue;
+            BlockState fill = e.getValue().is(Blocks.SPRUCE_LOG) ? Blocks.SPRUCE_LOG.defaultBlockState() : Blocks.SANDSTONE.defaultBlockState();
+            int floor = level.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, col.getX(), col.getZ());
+            for (int yy = Math.max(floor, sea - 48); yy < sea + plan.minY; yy++) put(level, chunkBox, col.getX(), yy, col.getZ(), fill);
+        }
+        // the island, its buildings and the moored sloop
+        java.util.Set<Long> placed = new java.util.HashSet<>();
+        for (dev.thievestides.fort.FortPlans.Entry e : plan.blocks) {
+            BlockPos w = dev.thievestides.fort.FortPlans.world(center, rot, e.pos());
+            if (!chunkBox.isInside(w)) continue;
+            level.setBlock(w, e.state().rotate(rot), 2);
+            placed.add(w.asLong());
+        }
+        // nothing left standing on the land (snow, ice, kelp out of the water)
+        for (long[] c : plan.footprint) {
+            BlockPos col = dev.thievestides.fort.FortPlans.world(center, rot, new BlockPos((int) c[0], 0, (int) c[1]));
+            for (int yy = sea; yy <= sea + plan.top + 2; yy++) {
+                BlockPos p = new BlockPos(col.getX(), yy, col.getZ());
+                if (!chunkBox.isInside(p) || placed.contains(p.asLong())) continue;
+                if (!level.getBlockState(p).isAir()) level.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
+            }
+        }
+        // the chests' loot, then the crew
+        for (dev.thievestides.fort.FortPlans.Marker m : plan.markers) {
+            BlockPos w = dev.thievestides.fort.FortPlans.world(center, rot, m.pos());
+            if (!chunkBox.isInside(w)) continue;
+            switch (m.kind()) {
+                case "loot" -> {
+                    ResourceLocation table = switch (m.arg()) {
+                        case "treasure" -> TREASURE;
+                        case "ship" -> SHIP_HOLD;
+                        case "hoard" -> HOARD;
+                        default -> SUPPLIES;
+                    };
+                    RandomizableContainerBlockEntity.setLootTable(level, random, w, table);
+                }
+                case "captain", "pirate", "pirate_gunner" -> {
+                    EntityType<? extends PirateEntity> type = m.kind().equals("captain") ? ThievesTides.PIRATE_CAPTAIN.get()
+                            : m.kind().equals("pirate_gunner") ? ThievesTides.PIRATE_GUNNER.get() : ThievesTides.PIRATE.get();
+                    PirateEntity pirate = type.create(level.getLevel());
+                    if (pirate == null) continue;
+                    pirate.moveTo(w.getX() + 0.5, w.getY(), w.getZ() + 0.5, random.nextFloat() * 360.0F, 0.0F);
+                    pirate.finalizeSpawn(level, level.getCurrentDifficultyAt(w), MobSpawnType.STRUCTURE, null, null);
+                    pirate.setHome(m.kind().equals("captain") ? w : new BlockPos(center.getX(), sea + 4, center.getZ()), m.kind().equals("captain") ? 12 : 32);
+                    level.addFreshEntityWithPassengers(pirate);
+                }
+                default -> {
+                }
+            }
+        }
     }
 
     private void terrain(WorldGenLevel level, BoundingBox chunkBox) {

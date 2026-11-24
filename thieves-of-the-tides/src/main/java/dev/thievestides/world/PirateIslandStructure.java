@@ -26,7 +26,8 @@ public class PirateIslandStructure extends Structure {
         int z = chunk.getMiddleBlockZ();
         ChunkGenerator gen = ctx.chunkGenerator();
         int sea = gen.getSeaLevel();
-        for (int[] o : new int[][]{{0, 0}, {28, 0}, {-28, 0}, {0, 28}, {0, -28}, {20, 20}, {-20, -20}, {20, -20}, {-20, 20}}) {
+        // open sea all round the island and its bay (the plan reaches some 34 blocks from the centre)
+        for (int[] o : new int[][]{{0, 0}, {32, 0}, {-32, 0}, {0, 32}, {0, -32}, {24, 24}, {-24, -24}, {24, -24}, {-24, 24}, {16, 0}, {-16, 0}, {0, 16}, {0, -16}}) {
             int floor = gen.getFirstOccupiedHeight(x + o[0], z + o[1], Heightmap.Types.OCEAN_FLOOR_WG, ctx.heightAccessor(), ctx.randomState());
             if (floor > sea - 4 || floor < sea - 45) return Optional.empty();
         }

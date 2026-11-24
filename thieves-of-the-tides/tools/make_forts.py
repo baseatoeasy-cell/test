@@ -1197,7 +1197,7 @@ def _light_options(p, c, protected):
     return out
 
 
-def illuminate(p):
+def illuminate(p, start=None, land_z=None, covered_only=False):
     """Lights the fort until no spot a monster could spawn on is dark: lanterns under ceilings, torches on walls,
     lanterns on merlons, lantern posts in the open (lesson 29)."""
     # lights of earlier levels that lost a block, or what they hang on, come down first
@@ -1222,11 +1222,12 @@ def illuminate(p):
                 if p.get(*k) == st:
                     p.clear(*k)
     p.fixtures = keep
-    g = fortcheck.Grid(p, SEA_Z)
-    start = next(((0, 1, z) for z in range(g.z1, g.z0, -1) if (0, 1, z) in g.nodes), None)
+    g = fortcheck.Grid(p, SEA_Z if land_z is None else land_z)
+    if start is None:
+        start = next(((0, 1, z) for z in range(g.z1, g.z0, -1) if (0, 1, z) in g.nodes), None)
     seen = g.reach(start)
     fortcheck._COLS.clear()
-    cells = fortcheck.spawn_cells(p, g, seen)
+    cells = fortcheck.spawn_cells(p, g, seen, covered_only)
     if not cells:
         return 0
     xs, ys, zs = [c[0] for c in cells], [c[1] for c in cells], [c[2] for c in cells]

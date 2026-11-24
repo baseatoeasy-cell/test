@@ -247,11 +247,12 @@ class Grid:
         return out
 
 
-def check(plan, land_z=0, require_sea=True):
+def check(plan, land_z=0, require_sea=True, start=None, covered_only=False, people=("#officer", "#guard", "#reward")):
     problems = []
     g = Grid(plan, land_z)
-    start = None
     for z in range(g.z1, g.z0, -1):
+        if start is not None:
+            break
         k = (0, 1, z)
         if k in g.nodes:
             start = k
@@ -277,7 +278,7 @@ def check(plan, land_z=0, require_sea=True):
         return False
 
     for (x, y, z), m in plan.markers.items():
-        if m in ("#officer", "#guard", "#reward"):
+        if m in people:
             if (x, y, z) not in seen:
                 problems.append("%s at %s not reachable" % (m, (x, y, z)))
         elif m.startswith("#banner_wall"):
@@ -357,7 +358,7 @@ def check(plan, land_z=0, require_sea=True):
                     comp.append(n)
         if not grounded:
             problems.append("%d floating block(s) near %s (%s)" % (len(comp), comp[0], name(plan.b[comp[0]])))
-    for size, k in groups(dark_spots(plan, g, seen)):
+    for size, k in groups(dark_spots(plan, g, seen, covered_only)):
         problems.append("%d dark cell(s) near %s: monsters can spawn there" % (size, k))
     return problems
 
@@ -458,7 +459,7 @@ def spawn_floor(st):
                                     "chest", "barrel", "lectern", "anvil", "cauldron", "cannon", "sack", "globe", "war_table"))
 
 
-def spawn_cells(plan, g, seen):
+def spawn_cells(plan, g, seen, covered_only=False):
     """Cells a monster could spawn in that the fort cares about: walked on, or under a roof."""
     b = plan.b
     out = []
@@ -471,7 +472,7 @@ def spawn_cells(plan, g, seen):
             if not (spawn_empty(b.get((x, y, z))) and spawn_empty(b.get((x, y + 1, z)))):
                 continue
             covered = any(not is_open(b.get((x, yy, z), AIR)) for yy in range(y + 2, y + 14))
-            if (x, y, z) in seen or covered:
+            if covered or ((x, y, z) in seen and not covered_only):
                 out.append((x, y, z))
     return out
 
@@ -492,8 +493,8 @@ def plan_column(plan, x, z):
     return _COLS["cols"].get((x, z), [])
 
 
-def dark_spots(plan, g, seen):
-    cells = spawn_cells(plan, g, seen)
+def dark_spots(plan, g, seen, covered_only=False):
+    cells = spawn_cells(plan, g, seen, covered_only)
     if not cells:
         return []
     xs = [c[0] for c in cells]

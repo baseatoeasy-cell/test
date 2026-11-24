@@ -52,7 +52,7 @@ public final class FortPlans {
         public final List<Marker> markers = new ArrayList<>();
         /** (x, z) columns with a floor block: the foundations go under them. */
         public final List<long[]> footprint = new ArrayList<>();
-        public int minX, minZ, maxX, maxZ, top, cannons;
+        public int minX, minY, minZ, maxX, maxZ, top, cannons;
 
         Plan(int level, String name) {
             this.level = level;
@@ -109,6 +109,11 @@ public final class FortPlans {
         return PLANS.computeIfAbsent(version * 100 + n, k -> load(version, n));
     }
 
+    /** The pirate island (tools/make_island.py): y 0 is the first layer above the sea. */
+    public static synchronized Plan island() {
+        return PLANS.computeIfAbsent(-1, k -> load("/data/" + ThievesTides.MODID + "/islands/pirate_island.json", 0));
+    }
+
     /** The guns the war table adds to the legendary fortress, rank 1 or 2 (a delta over level 10, then over rank 1). */
     public static synchronized Plan extra(int tier) {
         return PLANS.computeIfAbsent(VERSION * 100 + 50 + tier, k -> load("/data/" + ThievesTides.MODID + "/forts/fort_10_guns" + tier + ".json", MAX));
@@ -161,6 +166,7 @@ public final class FortPlans {
             }
             JsonArray b = o.getAsJsonArray("bounds");
             plan.minX = b.get(0).getAsInt();
+            plan.minY = b.get(1).getAsInt();
             plan.minZ = b.get(2).getAsInt();
             plan.maxX = b.get(3).getAsInt();
             plan.top = b.get(4).getAsInt();
