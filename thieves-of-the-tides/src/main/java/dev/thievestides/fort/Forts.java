@@ -60,6 +60,8 @@ public final class Forts {
     public static final String PLANS_KEY = "TidesFortPlans";
     public static final String GUARD_TAG = "thieves_tides_fort_guard";
     public static final String PIRATE_TAG = "thieves_tides_fort_pirate";
+    /** The pirate chief of a fallen fort: he keeps to the officer's desk; the fort is the Navy's again when he dies. */
+    public static final String CHIEF_TAG = "thieves_tides_fort_chief";
     public static final int MAX_THREAT = 10;
     private static final int REPAIR_COST = 8;
 
@@ -170,6 +172,17 @@ public final class Forts {
         f.level = n;
         if (f.builtLevel == 0) f.renovate = true;
         FortData.get(player.serverLevel()).setDirty();
+        return true;
+    }
+
+    /** /tides fort fall: the nearest fort falls to the pirates now (tests). */
+    public static boolean commandFall(ServerPlayer player) {
+        ServerLevel level = player.serverLevel();
+        FortData.Fort f = nearest(level, player.blockPosition());
+        if (f == null || f.fallen || f.job != null || f.builtLevel <= 0) return false;
+        NavyOfficerEntity o = officer(level, f);
+        if (o != null) o.discard();
+        fall(level, FortData.get(level), f);
         return true;
     }
 
@@ -344,6 +357,7 @@ public final class Forts {
                 continue;
             }
             if (now % 20 == 11 && !f.fallen && f.builtLevel > 0) FortGarrison.orders(level, f);
+            if (now % 20 == 11 && f.fallen) keepChief(level, f);
             if (!slow) continue;
             if (!f.fallen && !f.raid && f.builtLevel > 0) FortGarrison.refill(level, f);
             if (f.fallen) {
@@ -400,7 +414,9 @@ public final class Forts {
         }
         data.setDirty();
         afterBuild(level, data, f);
-        if (job.repair) {
+        if (job.repair && f.fallen) {
+            tell(level, f, "message.thieves_tides.fort.pirates_mended", ChatFormatting.DARK_RED);
+        } else if (job.repair) {
             tell(level, f, "message.thieves_tides.fort.repaired", ChatFormatting.GOLD, FortBuilder.integrity(level, f));
         } else if (job.extra > 0) {
             tell(level, f, "message.thieves_tides.fort.guns_mounted", ChatFormatting.GOLD, FortPlans.extra(job.extra).cannons);
@@ -571,32 +587,75 @@ public final class Forts {
         FortBuilder.crews(level, f, PirateCannonBlockEntity.Crew.PIRATE);
         // the raiders settle in, and a captain takes command
         for (PirateEntity p : level.getEntitiesOfClass(PirateEntity.class, box(f, 30), PirateEntity::isRaider)) p.discard();
-        List<EntityType<? extends PirateEntity>> garrison = new ArrayList<>();
-        garrison.add(f.threat >= 6 ? ThievesTides.GRAND_CORSAIR.get() : ThievesTides.PIRATE_CAPTAIN.get());
-        for (int i = 0; i < 3 + f.threat / 2 + built(f) / 3; i++) garrison.add(i % 3 == 1 ? ThievesTides.PIRATE_GUNNER.get() : ThievesTides.PIRATE.get());
-        for (EntityType<? extends PirateEntity> type : garrison) {
-            Mob m = spawnInFort(level, f, type);
+        spawnChief(level, f);
+        for (int i = 0; i < 3 + f.threat / 2 + built(f) / 3; i++) {
+            Mob m = spawnInFort(level, f, i % 3 == 1 ? ThievesTides.PIRATE_GUNNER.get() : ThievesTides.PIRATE.get());
             if (m != null) m.addTag(PIRATE_TAG);
         }
+        // the pirates mend their prize at once: the fort stands whole again, under the black flag
+        f.job = FortBuilder.repairJob(built(f), guns(f));
         tell(level, f, "message.thieves_tides.fort.fallen", ChatFormatting.DARK_RED);
         ServerPlayer warden = f.warden != null ? level.getServer().getPlayerList().getPlayer(f.warden) : null;
         if (warden != null) Standing.add(warden, -8);
     }
 
+    /** The pirate chief (a Grand Corsair from threat 6) at the officer's desk. */
+    private static void spawnChief(ServerLevel level, FortData.Fort f) {
+        Mob chief = spawnInFort(level, f, f.threat >= 6 ? ThievesTides.GRAND_CORSAIR.get() : ThievesTides.PIRATE_CAPTAIN.get());
+        if (chief == null) return;
+        chief.addTag(PIRATE_TAG);
+        chief.addTag(CHIEF_TAG);
+        chief.setPersistenceRequired();
+        BlockPos post = officerPost(f);
+        chief.moveTo(post.getX() + 0.5, post.getY(), post.getZ() + 0.5, chief.getYRot(), 0.0F);
+        chief.restrictTo(post, 3);
+        f.chief = chief.getUUID();
+    }
+
+    /** The pirate chief keeps to the desk like the officer did (back there when he strays, put back if lost). */
+    private static void keepChief(ServerLevel level, FortData.Fort f) {
+        if (f.chief == null || !(level.getEntity(f.chief) instanceof Mob chief) || !chief.isAlive()) return;
+        BlockPos post = officerPost(f);
+        double d = chief.distanceToSqr(post.getX() + 0.5, post.getY(), post.getZ() + 0.5);
+        if (d <= 4.0) {
+            f.officerAway = 0;
+            return;
+        }
+        boolean fighting = chief.getTarget() != null && chief.getTarget().distanceToSqr(chief) < 64.0;
+        if (!fighting && (++f.officerAway > 25 || d > 40 * 40)) {
+            chief.teleportTo(post.getX() + 0.5, post.getY(), post.getZ() + 0.5);
+            chief.getNavigation().stop();
+            f.officerAway = 0;
+        } else if (!fighting) {
+            chief.getNavigation().moveTo(post.getX() + 0.5, post.getY(), post.getZ() + 0.5, 0.9);
+        }
+    }
+
     private static void checkRetake(ServerLevel level, FortData data, FortData.Fort f) {
-        boolean held = !level.getEntitiesOfClass(PirateEntity.class, box(f, 10), p -> p.isAlive() && p.getTags().contains(PIRATE_TAG)).isEmpty();
+        boolean held = !level.getEntitiesOfClass(Mob.class, box(f, 10), p -> p.isAlive() && p.getTags().contains(CHIEF_TAG)).isEmpty();
         if (held) return;
+        if (f.chief == null) {
+            // a fort fallen before there were chiefs: one takes command now
+            spawnChief(level, f);
+            data.setDirty();
+            return;
+        }
+        f.chief = null;
         f.fallen = false;
         f.threat = Math.max(1, f.threat - 2);
         f.nextRaid = level.getGameTime() + interval();
         f.warned = false;
         data.setDirty();
         afterBuild(level, data, f);
+        // the Navy mends its fort, and owes those who took it back
+        f.job = FortBuilder.repairJob(built(f), guns(f));
         tell(level, f, "message.thieves_tides.fort.retaken", ChatFormatting.AQUA);
         for (ServerPlayer p : level.players()) {
             if (p.distanceToSqr(f.center().getCenter()) < 64 * 64 && !p.isSpectator()) {
-                Standing.add(p, 10);
+                Standing.add(p, 15);
                 Grudge.award(p, "fort_retaken");
+                f.rewards.computeIfAbsent(p.getUUID(), k -> new ArrayList<>()).add("retake");
+                p.sendSystemMessage(Component.translatable("message.thieves_tides.fort.retake_reward").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
             }
         }
     }

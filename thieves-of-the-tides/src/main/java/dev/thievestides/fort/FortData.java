@@ -43,6 +43,8 @@ public class FortData extends SavedData {
         public boolean raid;
         public long raidStart;
         @Nullable public UUID officer;
+        /** The pirate chief holding a fallen fort (kill him to take it back). */
+        @Nullable public UUID chief;
         public long officerLostAt;
         /** Rewards of raids repelled, waiting at the officer for each defender: reward tiers ("medium", "bonus2"...). */
         public final java.util.Map<UUID, List<String>> rewards = new java.util.HashMap<>();
@@ -90,6 +92,7 @@ public class FortData extends SavedData {
             t.putBoolean("Raid", raid);
             t.putLong("RaidStart", raidStart);
             if (officer != null) t.putUUID("Officer", officer);
+            if (chief != null) t.putUUID("Chief", chief);
             t.putLong("OfficerLostAt", officerLostAt);
             t.putInt("BonusOpen", bonusOpen);
             t.putIntArray("Upgrades", upgrades);
@@ -135,6 +138,7 @@ public class FortData extends SavedData {
             f.raid = t.getBoolean("Raid");
             f.raidStart = t.getLong("RaidStart");
             f.officer = t.hasUUID("Officer") ? t.getUUID("Officer") : null;
+            f.chief = t.hasUUID("Chief") ? t.getUUID("Chief") : null;
             f.officerLostAt = t.getLong("OfficerLostAt");
             f.bonusOpen = t.getInt("BonusOpen");
             int[] up = t.getIntArray("Upgrades");

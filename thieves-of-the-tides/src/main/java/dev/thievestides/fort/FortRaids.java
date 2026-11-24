@@ -249,7 +249,11 @@ public final class FortRaids {
         for (String tier : owed) {
             int rolls = 1;
             String table = tier;
-            if (tier.startsWith("bonus")) {
+            if (tier.equals("retake")) {
+                rolls = 2;
+                table = "large";
+                doubloons += 32;
+            } else if (tier.startsWith("bonus")) {
                 int n = Math.max(1, tier.charAt(5) - '0');
                 rolls = n + 1;
                 table = "huge";

@@ -47,9 +47,11 @@ public final class FortUpgrades {
     }
 
     /** Rank of automatic fire of the fort this gun stands in (0: a sailor must serve it). */
-    public static int autoFire(ServerLevel level, BlockPos gun) {
+    public static int autoFire(ServerLevel level, BlockPos gun, dev.thievestides.block.PirateCannonBlockEntity.Crew crew) {
         FortData.Fort f = fortAt(level, gun);
-        return f == null || f.fallen ? 0 : f.upgrade(AUTO);
+        if (f == null) return 0;
+        if (crew == dev.thievestides.block.PirateCannonBlockEntity.Crew.PIRATE) return f.fallen ? 2 : 0;   // a pirate fort fires at will
+        return f.fallen ? 0 : f.upgrade(AUTO);
     }
 
     /** How hard the masonry of the fort at this spot stands up to round shot (1.0 = as against powder). */

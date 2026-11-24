@@ -388,9 +388,11 @@ public class PirateCannonBlockEntity extends BlockEntity {
         cannon.cooldown = 20;
         boolean manned = cannon.hasOperator(3.6);
         // the war table of a legendary fortress can make its guns fire by themselves
-        int auto = manned || cannon.crew != Crew.NAVY ? 0 : dev.thievestides.fort.FortUpgrades.autoFire(server, pos);
+        // and a fort taken by the pirates fires at will, on anyone who is not one of them
+        int auto = cannon.crew == Crew.PIRATE || cannon.crew == Crew.NAVY ? dev.thievestides.fort.FortUpgrades.autoFire(server, pos, cannon.crew) : 0;
+        if (cannon.crew == Crew.NAVY && manned) auto = 0;
         if (!manned && auto == 0) return;
-        Entity target = cannon.findTarget(server, pos);
+        Entity target = cannon.findTarget(server, pos, cannon.crew == Crew.PIRATE && auto > 0);
         if (target == null) return;
         cannon.fireAt(server, target);
         cannon.cooldown = 90 + level.random.nextInt(40);
@@ -417,16 +419,17 @@ public class PirateCannonBlockEntity extends BlockEntity {
     }
 
     @Nullable
-    private Entity findTarget(ServerLevel level, BlockPos pos) {
+    private Entity findTarget(ServerLevel level, BlockPos pos, boolean pirateFort) {
         Vec3 center = pivot();
         AABB area = new AABB(pos).inflate(RANGE, 24.0, RANGE);
         Entity best = null;
         double bestDist = Double.MAX_VALUE;
-        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, area, this::isHostileTo)) {
+        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, area, e -> isHostileTo(e)
+                || pirateFort && e.isAlive() && e instanceof net.minecraft.world.entity.monster.Enemy && !(e instanceof PirateEntity))) {
             double d = e.distanceToSqr(center);
             double range = RANGE;
-            // Before the grudge, pirate cannons only fire at players who come close.
-            if (crew == Crew.PIRATE && e instanceof Player p && !Grudge.has(p)) range = 20.0;
+            // Before the grudge, pirate cannons only fire at players who come close (not those of a pirate fort).
+            if (crew == Crew.PIRATE && !pirateFort && e instanceof Player p && !Grudge.has(p)) range = 20.0;
             if (d < 30.0 || d > range * range || d >= bestDist || !inArc(center, e)) continue;
             bestDist = d;
             best = e;
@@ -448,7 +451,7 @@ public class PirateCannonBlockEntity extends BlockEntity {
         if (!e.isAlive()) return false;
         if (crew == Crew.PIRATE) {
             if (e instanceof Player p) return !p.isCreative() && !p.isSpectator();
-            if (e instanceof NavyEntity) return true;
+            if (e instanceof NavyEntity || e instanceof dev.thievestides.entity.MerchantEntity) return true;
             var id = ForgeRegistries.ENTITY_TYPES.getKey(e.getType());
             return id != null && id.getNamespace().equals("recruits");
         }

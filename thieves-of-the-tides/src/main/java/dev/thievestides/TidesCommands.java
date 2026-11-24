@@ -43,6 +43,12 @@ public final class TidesCommands {
                             else ctx.getSource().sendFailure(Component.translatable("commands.thieves_tides.fort.none"));
                             return ok ? 1 : 0;
                         }))
+                        .then(Commands.literal("fall").executes(ctx -> {
+                            boolean ok = dev.thievestides.fort.Forts.commandFall(ctx.getSource().getPlayerOrException());
+                            if (ok) ctx.getSource().sendSuccess(() -> Component.translatable("commands.thieves_tides.fort.raid"), true);
+                            else ctx.getSource().sendFailure(Component.translatable("commands.thieves_tides.fort.none"));
+                            return ok ? 1 : 0;
+                        }))
                         .then(Commands.literal("bonus").then(Commands.argument("n", IntegerArgumentType.integer(1, 3)).executes(ctx -> {
                             boolean ok = dev.thievestides.fort.Forts.commandBonus(ctx.getSource().getPlayerOrException(), IntegerArgumentType.getInteger(ctx, "n"));
                             if (ok) ctx.getSource().sendSuccess(() -> Component.translatable("commands.thieves_tides.fort.raid"), true);
