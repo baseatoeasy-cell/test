@@ -182,7 +182,7 @@ public final class FortPlans {
      * "mod:block[k=v,...]|minecraft:fallback[...]": the first block that exists; properties it does not have are ignored
      * (blocks of other mods: Supplementaries, Comforts... are optional).
      */
-    private static BlockState parse(String s) {
+    public static BlockState parse(String s) {
         for (String alt : s.split("\\|")) {
             String id = alt.contains("[") ? alt.substring(0, alt.indexOf('[')) : alt;
             net.minecraft.resources.ResourceLocation rl = net.minecraft.resources.ResourceLocation.tryParse(id);

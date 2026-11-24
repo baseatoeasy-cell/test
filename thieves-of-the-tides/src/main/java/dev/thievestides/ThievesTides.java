@@ -73,6 +73,8 @@ public class ThievesTides {
     public static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, MODID);
     public static final DeferredRegister<StructureType<?>> STRUCTURE_TYPES = DeferredRegister.create(Registries.STRUCTURE_TYPE, MODID);
     public static final DeferredRegister<StructurePieceType> STRUCTURE_PIECES = DeferredRegister.create(Registries.STRUCTURE_PIECE, MODID);
+    public static final DeferredRegister<net.minecraft.world.entity.decoration.PaintingVariant> PAINTINGS =
+            DeferredRegister.create(Registries.PAINTING_VARIANT, MODID);
     public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
 
     // ------------------------------------------------------------------ entities
@@ -100,6 +102,13 @@ public class ThievesTides {
     public static final RegistryObject<EntityType<MerchantEntity>> MERCHANT = ENTITIES.register("merchant",
             () -> EntityType.Builder.<MerchantEntity>of(MerchantEntity::new, MobCategory.MISC).sized(0.6F, 1.95F).clientTrackingRange(10).build("merchant"));
 
+    public static final RegistryObject<EntityType<dev.thievestides.entity.CopixEntity>> COPIX = ENTITIES.register("copix",
+            () -> EntityType.Builder.<dev.thievestides.entity.CopixEntity>of(dev.thievestides.entity.CopixEntity::new, MobCategory.MONSTER)
+                    .sized(0.95F, 3.0F).clientTrackingRange(12).build("copix"));
+    public static final RegistryObject<EntityType<dev.thievestides.entity.TortugaTraderEntity>> TORTUGA_TRADER = ENTITIES.register("tortuga_trader",
+            () -> EntityType.Builder.<dev.thievestides.entity.TortugaTraderEntity>of(dev.thievestides.entity.TortugaTraderEntity::new, MobCategory.MISC)
+                    .sized(0.6F, 1.95F).clientTrackingRange(10).build("tortuga_trader"));
+
     private static final Map<ShipClass, RegistryObject<EntityType<ShipEntity>>> SHIPS = new EnumMap<>(ShipClass.class);
 
     static {
@@ -123,6 +132,12 @@ public class ThievesTides {
     public static final RegistryObject<Block> WAR_TABLE = BLOCKS.register("war_table", () -> new dev.thievestides.block.WarTableBlock(
             BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(-1.0F, 3600000.0F).noLootTable().sound(SoundType.WOOD)
                     .noOcclusion().lightLevel(s -> 7)));
+    /** Heaps of doubloons in Tortuga's vaults: eight layers, like snow. */
+    public static final RegistryObject<Block> DOUBLOON_PILE = BLOCKS.register("treasure_pile", () -> new dev.thievestides.block.PileBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).strength(0.8F).sound(SoundType.CHAIN).noOcclusion()));
+    /** A pyramid of cannonballs by the guns. */
+    public static final RegistryObject<Block> CANNONBALL_STACK = BLOCKS.register("cannonball_stack", () -> new dev.thievestides.block.CannonballStackBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(1.5F, 6.0F).sound(SoundType.METAL).noOcclusion()));
     @SuppressWarnings("DataFlowIssue")
     public static final RegistryObject<BlockEntityType<PirateCannonBlockEntity>> CANNON_BE = BLOCK_ENTITIES.register("pirate_cannon",
             () -> BlockEntityType.Builder.of(PirateCannonBlockEntity::new, CANNON.get()).build(null));
@@ -131,6 +146,8 @@ public class ThievesTides {
     public static final RegistryObject<Item> CANNON_ITEM = ITEMS.register("pirate_cannon", () -> new BlockItem(CANNON.get(), new Item.Properties()));
     public static final RegistryObject<Item> SHIP_WHEEL_ITEM = ITEMS.register("ship_wheel", () -> new BlockItem(SHIP_WHEEL.get(), new Item.Properties()));
     public static final RegistryObject<Item> WAR_TABLE_ITEM = ITEMS.register("war_table", () -> new BlockItem(WAR_TABLE.get(), new Item.Properties()));
+    public static final RegistryObject<Item> DOUBLOON_PILE_ITEM = ITEMS.register("treasure_pile", () -> new BlockItem(DOUBLOON_PILE.get(), new Item.Properties()));
+    public static final RegistryObject<Item> CANNONBALL_STACK_ITEM = ITEMS.register("cannonball_stack", () -> new BlockItem(CANNONBALL_STACK.get(), new Item.Properties()));
     public static final RegistryObject<Item> CANNONBALL_ITEM = ITEMS.register("cannonball", () -> new Item(new Item.Properties().stacksTo(16)));
     public static final RegistryObject<Item> DOUBLOON = ITEMS.register("doubloon", () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
     public static final RegistryObject<Item> RUM = ITEMS.register("rum", () -> new RumItem(new Item.Properties().stacksTo(16)));
@@ -171,6 +188,10 @@ public class ThievesTides {
             () -> new ForgeSpawnEggItem(NAVY_OFFICER, 0x182450, 0xE0B440, new Item.Properties()));
     public static final RegistryObject<Item> COMMANDER_EGG = ITEMS.register("navy_commander_spawn_egg",
             () -> new ForgeSpawnEggItem(NAVY_COMMANDER, 0x121C42, 0xF4F0E4, new Item.Properties()));
+    public static final RegistryObject<Item> COPIX_EGG = ITEMS.register("copix_spawn_egg",
+            () -> new ForgeSpawnEggItem(COPIX, 0x2A1C16, 0x9E1B1B, new Item.Properties()));
+    public static final RegistryObject<Item> TRADER_EGG = ITEMS.register("tortuga_trader_spawn_egg",
+            () -> new ForgeSpawnEggItem(TORTUGA_TRADER, 0x6B3F22, 0xD9B44A, new Item.Properties()));
     public static final RegistryObject<Item> MERCHANT_EGG = ITEMS.register("merchant_spawn_egg",
             () -> new ForgeSpawnEggItem(MERCHANT, 0x682C7C, 0xE8BE3E, new Item.Properties()));
 
@@ -192,13 +213,28 @@ public class ThievesTides {
     public static final RegistryObject<StructurePieceType> FORT_PIECE = STRUCTURE_PIECES.register("navy_fort",
             () -> (StructurePieceType.ContextlessType) NavyFortPiece::new);
 
+    public static final RegistryObject<StructureType<dev.thievestides.world.TortugaStructure>> TORTUGA_TYPE = STRUCTURE_TYPES.register("tortuga",
+            () -> () -> dev.thievestides.world.TortugaStructure.CODEC);
+    public static final RegistryObject<StructurePieceType> TORTUGA_PIECE = STRUCTURE_PIECES.register("tortuga",
+            () -> (StructurePieceType.ContextlessType) dev.thievestides.world.TortugaPiece::new);
+
+    /** Pirate paintings (Tortuga's walls; also hung at random by the painting item). */
+    public static final String[][] PAINTING_SIZES = {{"jolly_roger", "2", "2"}, {"kraken", "4", "2"}, {"copix_portrait", "2", "3"},
+            {"treasure_map", "2", "2"}, {"skull_cove", "4", "3"}, {"broadside", "4", "2"}, {"sea_lord", "2", "2"}};
+
+    static {
+        for (String[] p : PAINTING_SIZES) {
+            PAINTINGS.register(p[0], () -> new net.minecraft.world.entity.decoration.PaintingVariant(16 * Integer.parseInt(p[1]), 16 * Integer.parseInt(p[2])));
+        }
+    }
+
     public static final RegistryObject<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.thieves_tides"))
             .icon(() -> new ItemStack(CAPTAIN_SABER.get()))
             .displayItems((params, out) -> {
                 for (RegistryObject<Item> item : new RegistryObject[]{PIRATE_SABER, NAVY_CUTLASS, CAPTAIN_SABER, GREAT_SABER, FLINTLOCK, MUSKET, CANNON_ITEM,
                         CANNONBALL_ITEM, SHIP_WHEEL_ITEM, RUM, DOUBLOON, LOGBOOK, WANTED_POSTER, MEDALLION, PIRATE_EGG, GUNNER_EGG, CAPTAIN_EGG, CORSAIR_EGG,
-                        MARINE_EGG, SWORDSMAN_EGG, OFFICER_EGG, COMMANDER_EGG, MERCHANT_EGG}) {
+                        MARINE_EGG, SWORDSMAN_EGG, OFFICER_EGG, COMMANDER_EGG, MERCHANT_EGG, COPIX_EGG, TRADER_EGG, DOUBLOON_PILE_ITEM, CANNONBALL_STACK_ITEM}) {
                     out.accept(item.get());
                 }
                 for (Contracts.Type type : Contracts.Type.values()) out.accept(Contracts.create(type));
@@ -215,6 +251,7 @@ public class ThievesTides {
         STRUCTURE_TYPES.register(modBus);
         STRUCTURE_PIECES.register(modBus);
         TABS.register(modBus);
+        PAINTINGS.register(modBus);
         modBus.addListener(this::attributes);
         EpicFightAnimations.register(modBus);
         dev.thievestides.net.TidesNetwork.register();
@@ -246,5 +283,7 @@ public class ThievesTides {
         event.put(NAVY_OFFICER.get(), NavyOfficerEntity.createAttributes().build());
         event.put(NAVY_COMMANDER.get(), NavyCommanderEntity.createAttributes().build());
         event.put(MERCHANT.get(), MerchantEntity.createAttributes().build());
+        event.put(COPIX.get(), dev.thievestides.entity.CopixEntity.createCopixAttributes().build());
+        event.put(TORTUGA_TRADER.get(), PirateEntity.createAttributes().build());
     }
 }

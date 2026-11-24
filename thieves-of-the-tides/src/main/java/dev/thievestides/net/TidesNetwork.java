@@ -14,7 +14,7 @@ import java.util.function.Supplier;
 
 /** Client -> server actions: fire the aimed gun, fire the manned cannon. */
 public final class TidesNetwork {
-    private static final String VERSION = "5";
+    private static final String VERSION = "6";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(ThievesTides.id("main"), () -> VERSION, VERSION::equals, VERSION::equals);
 
     public static final int FIRE_GUN = 0;
@@ -49,10 +49,11 @@ public final class TidesNetwork {
     }
 
     /** What the logbook shows (server -> client). */
-    public record Logbook(int grudge, int grudgeLevel, int standing, int rank, int raidMinutes) {
+    public record Logbook(int grudge, int grudgeLevel, int standing, int rank, int raidMinutes, int pirateRep, int pirateRank, int pirateKills) {
         public static Logbook of(ServerPlayer p) {
             return new Logbook(dev.thievestides.Grudge.points(p), dev.thievestides.Grudge.level(p), dev.thievestides.Standing.points(p),
-                    dev.thievestides.Standing.rank(p).ordinal(), dev.thievestides.PirateRaids.minutesToRaid(p));
+                    dev.thievestides.Standing.rank(p).ordinal(), dev.thievestides.PirateRaids.minutesToRaid(p),
+                    dev.thievestides.PirateStanding.points(p), dev.thievestides.PirateStanding.rank(p).ordinal(), dev.thievestides.PirateStanding.kills(p));
         }
 
         static void encode(Logbook m, FriendlyByteBuf buf) {
@@ -61,10 +62,13 @@ public final class TidesNetwork {
             buf.writeInt(m.standing);
             buf.writeVarInt(m.rank);
             buf.writeInt(m.raidMinutes);
+            buf.writeInt(m.pirateRep);
+            buf.writeVarInt(m.pirateRank);
+            buf.writeVarInt(m.pirateKills);
         }
 
         static Logbook decode(FriendlyByteBuf buf) {
-            return new Logbook(buf.readVarInt(), buf.readVarInt(), buf.readInt(), buf.readVarInt(), buf.readInt());
+            return new Logbook(buf.readVarInt(), buf.readVarInt(), buf.readInt(), buf.readVarInt(), buf.readInt(), buf.readInt(), buf.readVarInt(), buf.readVarInt());
         }
 
         static void handle(Logbook m, Supplier<NetworkEvent.Context> ctx) {

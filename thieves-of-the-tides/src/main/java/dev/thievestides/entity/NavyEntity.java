@@ -87,6 +87,9 @@ public abstract class NavyEntity extends PathfinderMob implements Seafarer {
         goalSelector.addGoal(10, new RandomLookAroundGoal(this));
         targetSelector.addGoal(1, new HurtByTargetGoal(this, NavyEntity.class).setAlertOthers());
         targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, PirateEntity.class, true));
+        // an outlaw of the Navy is fought on sight, like the pirates (forts, ships, patrols)
+        targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Player.class, 5, true, false,
+                e -> e instanceof Player p && !p.isCreative() && !p.isSpectator() && dev.thievestides.Standing.rank(p) == dev.thievestides.Standing.Rank.OUTLAW));
         // anything else (monsters, players...) only when it attacks them first (HurtByTargetGoal above)
     }
 

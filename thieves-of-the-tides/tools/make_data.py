@@ -504,6 +504,79 @@ L = {
     "advancements.thieves_tides.corsair_slayer.title": ("Terror of the Seas", "Terreur des mers"),
     "advancements.thieves_tides.corsair_slayer.description": ("Defeat a Grand Corsair", "Bats un Grand Corsaire"),
 }
+# ------------------------------------------------------------------ Tortuga, the pirates' reputation, Copix (24/11)
+L.update({
+    "entity.thieves_tides.copix": ("Copix the Exterminator", "Copix L'exterminateur"),
+    "entity.thieves_tides.tortuga_trader": ("Tortuga Trader", "Marchand de Tortuga"),
+    "entity.thieves_tides.tortuga_trader.gunsmith": ("Gunsmith of Tortuga", "Armurier de Tortuga"),
+    "entity.thieves_tides.tortuga_trader.tavern": ("Keeper of the Black Rum", "Tavernier du Rhum Noir"),
+    "entity.thieves_tides.tortuga_trader.fence": ("Fence of Tortuga", "Receleur de Tortuga"),
+    "entity.thieves_tides.tortuga_trader.cartographer": ("Cartographer of Tortuga", "Cartographe de Tortuga"),
+    "item.thieves_tides.copix_spawn_egg": ("Copix Spawn Egg", "Œuf d'apparition de Copix"),
+    "item.thieves_tides.tortuga_trader_spawn_egg": ("Tortuga Trader Spawn Egg", "Œuf d'apparition de marchand de Tortuga"),
+    "item.thieves_tides.tortuga_map": ("Map to Tortuga", "Carte de Tortuga"),
+    "item.thieves_tides.copix_saber": ("Blade of Copix the Exterminator", "Lame de Copix L'exterminateur"),
+    "block.thieves_tides.treasure_pile": ("Pile of Doubloons", "Tas de doublons"),
+    "block.thieves_tides.cannonball_stack": ("Stack of Cannonballs", "Pile de boulets"),
+    "gui.thieves_tides.copix_shop": ("Copix's Wares", "Marchandises de Copix"),
+    "pirate_standing.thieves_tides.enemy": ("Enemy of the Brethren", "Ennemi des Frères"),
+    "pirate_standing.thieves_tides.stranger": ("Stranger", "Inconnu"),
+    "pirate_standing.thieves_tides.deckhand": ("Deckhand", "Matelot"),
+    "pirate_standing.thieves_tides.brother": ("Brother of the Coast", "Frère de la Côte"),
+    "pirate_standing.thieves_tides.legend": ("Legend of Tortuga", "Légende de Tortuga"),
+    "message.thieves_tides.pirate_rep.up": ("☠ The Brethren of the Coast now call you: %s", "☠ Les Frères de la Côte t'appellent désormais : %s"),
+    "message.thieves_tides.pirate_rep.down": ("☠ Your name has fallen among the pirates: %s", "☠ Ton nom a chuté chez les pirates : %s"),
+    "message.thieves_tides.tortuga.prices": ("Pirate standing: %s (prices %s%%)", "Réputation pirate : %s (prix %s %%)"),
+    "message.thieves_tides.tortuga.map_dropped": ("The pirate carried a map... a red cross on an island: Tortuga!", "Le pirate portait une carte… une croix rouge sur une île : Tortuga !"),
+    "message.thieves_tides.tortuga.map_navy": ("⚓ \"Ten raids held. You've earned this: the map to their den, Tortuga. Bring us the head of Copix.\"", "⚓ « Dix raids tenus. Tu l'as mérité : la carte de leur repaire, Tortuga. Rapporte-nous la tête de Copix. »"),
+    "message.thieves_tides.fort.revoked": ("⚓ \"An outlaw has no command in the Navy. The fort is taken from you.\"", "⚓ « Un hors-la-loi ne commande rien dans la Marine. Le fort t'est retiré. »"),
+    "message.thieves_tides.copix.slain": ("☠ Copix the Exterminator has fallen! The pirates forget your name; the Navy hails you as a hero.", "☠ Copix L'exterminateur est tombé ! Les pirates oublient ton nom ; la Marine t'acclame en héros."),
+    "message.thieves_tides.copix.sea_lord": ("Far out at sea, the Lord of the Seas has lost his right hand... and he knows who took it.", "Au loin sur les flots, le Seigneur des Mers a perdu son bras droit… et il sait qui le lui a pris."),
+    "message.thieves_tides.copix.back": ("A one-armed giant walks Tortuga's docks again: Copix is back.", "Un géant manchot arpente de nouveau les quais de Tortuga : Copix est de retour."),
+    "talk.thieves_tides.tortuga.refuse.enemy": ("You've pirate blood on your hands. Here you'll get steel, not trade.", "T'as du sang de pirate sur les mains. Ici tu auras de l'acier, pas du commerce."),
+    "talk.thieves_tides.tortuga.refuse.stranger": ("Don't know you. Rob a merchant or sink a Navy ship, then come back.", "Je te connais pas. Pille un marchand ou coule un navire de la Marine, et reviens."),
+    "talk.thieves_tides.copix.deckhand": ("A new deckhand in my port. Spend your doubloons and keep your blade sheathed.", "Un nouveau matelot dans mon port. Dépense tes doublons et garde ta lame au fourreau."),
+    "talk.thieves_tides.copix.brother": ("Brother of the Coast! My wares are yours, at a brother's price.", "Frère de la Côte ! Mes marchandises sont à toi, au prix d'un frère."),
+    "talk.thieves_tides.copix.legend": ("A legend in my hall. The Lord of the Seas will hear of you.", "Une légende dans ma salle. Le Seigneur des Mers entendra parler de toi."),
+    "gui.thieves_tides.logbook.page1": ("⚓ The Navy's Esteem", "⚓ L'estime de la Marine"),
+    "gui.thieves_tides.logbook.page2": ("☠ The Brethren of the Coast", "☠ Les Frères de la Côte"),
+    "gui.thieves_tides.logbook.brethren": ("☠ The Brethren of the Coast", "☠ Les Frères de la Côte"),
+    "gui.thieves_tides.logbook.pirate_rep": ("Pirate standing: %s — %s", "Réputation pirate : %s — %s"),
+    "gui.thieves_tides.logbook.tortuga.open": ("Tortuga welcomes you: walk in and trade.", "Tortuga t'accueille : entre et commerce."),
+    "gui.thieves_tides.logbook.tortuga.closed": ("Tortuga is closed to you (Deckhand needed).", "Tortuga t'est fermée (il faut être Matelot)."),
+    "gui.thieves_tides.logbook.navy.gain": ("Gain: kill pirates (+1 to +10), defend a fort (+5 and more), contracts and medallions, retake a fallen fort (+15).",
+                                            "Gagner : tuer des pirates (+1 à +10), défendre un fort (+5 et plus), contrats et médaillons, reprendre un fort tombé (+15)."),
+    "gui.thieves_tides.logbook.navy.lose": ("Lose: hit a sailor or a merchant (-2), kill a sailor (-15) or a merchant (-10), lose your fort (-8).",
+                                            "Perdre : frapper un marin ou un marchand (-2), tuer un marin (-15) ou un marchand (-10), perdre son fort (-8)."),
+    "gui.thieves_tides.logbook.navy.ranks": ("Ranks: Outlaw (-100), Suspect (-39), Stranger (0), Ally (20), Privateer (45), Hero (75).",
+                                             "Grades : Hors-la-loi (-100), Suspect (-39), Inconnu (0), Allié (20), Corsaire (45), Héros (75)."),
+    "gui.thieves_tides.logbook.navy.outlaw": ("Outlaw: sailors and fort guns attack you on sight, the Navy won't trade and takes your fort away.",
+                                              "Hors-la-loi : marins et canons des forts t'attaquent à vue, la Marine refuse de commercer et te retire ton fort."),
+    "gui.thieves_tides.logbook.navy.suspect": ("Suspect or worse: no fort will be given to you.", "Suspect ou pire : aucun fort ne te sera confié."),
+    "gui.thieves_tides.logbook.navy.time": ("A bad name fades by 1 point a day. Fastest way back: hunt pirates.",
+                                            "Une mauvaise réputation remonte de 1 point par jour. Le plus rapide : chasser les pirates."),
+    "gui.thieves_tides.logbook.navy.copix": ("Kill Copix the Exterminator: you become a Hero of the Navy at once.",
+                                             "Tue Copix L'exterminateur : tu deviens aussitôt Héros de la Marine."),
+    "gui.thieves_tides.logbook.brethren.gain": ("Gain: kill merchants (+6), sailors (+5), officers (+10), commanders (+15).",
+                                                "Gagner : tuer des marchands (+6), des marins (+5), des officiers (+10), des commandants (+15)."),
+    "gui.thieves_tides.logbook.brethren.lose": ("Lose: kill pirates (-2 to -40), worse still in Tortuga.", "Perdre : tuer des pirates (-2 à -40), pire encore à Tortuga."),
+    "gui.thieves_tides.logbook.brethren.ranks": ("Ranks: Enemy (<0), Stranger (0), Deckhand (20), Brother of the Coast (50), Legend (80).",
+                                                 "Grades : Ennemi (<0), Inconnu (0), Matelot (20), Frère de la Côte (50), Légende (80)."),
+    "gui.thieves_tides.logbook.brethren.friend": ("Deckhand: Tortuga lets you in and trades (cheaper as you rise). Legend: pirates at sea leave you alone.",
+                                                  "Matelot : Tortuga te laisse entrer et commercer (moins cher en montant). Légende : les pirates du large te laissent en paix."),
+    "gui.thieves_tides.logbook.brethren.map": ("Map to Tortuga: carried by every 25th pirate you kill (%s/%s), or given by a fort officer after 10 raids.",
+                                               "Carte de Tortuga : portée par chaque 25e pirate tué (%s/%s), ou offerte par l'officier d'un fort après 10 raids."),
+    "gui.thieves_tides.logbook.brethren.copix": ("Kill Copix: your pirate standing goes back to zero. He returns 5 days later.",
+                                                 "Tuer Copix remet ta réputation pirate à zéro. Il revient 5 jours plus tard."),
+    "advancements.thieves_tides.tortuga.title": ("Tortuga!", "Tortuga !"),
+    "advancements.thieves_tides.tortuga.description": ("Set foot in Tortuga, the den of the Brethren of the Coast", "Pose le pied à Tortuga, le repaire des Frères de la Côte"),
+    "advancements.thieves_tides.brethren.title": ("Brother of the Coast", "Frère de la Côte"),
+    "advancements.thieves_tides.brethren.description": ("Become a Brother of the Coast", "Deviens Frère de la Côte"),
+    "advancements.thieves_tides.tortuga_legend.title": ("Legend of Tortuga", "Légende de Tortuga"),
+    "advancements.thieves_tides.tortuga_legend.description": ("Reach the highest standing with the pirates", "Atteins la plus haute réputation auprès des pirates"),
+    "advancements.thieves_tides.copix_slain.title": ("The Right Hand Falls", "Le bras droit est tombé"),
+    "advancements.thieves_tides.copix_slain.description": ("Kill Copix the Exterminator, right hand of the Lord of the Seas", "Tue Copix L'exterminateur, bras droit du Seigneur des Mers"),
+})
 w(os.path.join(A, "lang", "en_us.json"), {k: v[0] for k, v in L.items()})
 for code in ("fr_fr", "fr_ca"):
     w(os.path.join(A, "lang", code + ".json"), {k: v[1] for k, v in L.items()})
@@ -596,6 +669,19 @@ for old in ("entities/corsair", "entities/merchant_sailor"):
         os.remove(p)
 table("entities/grand_corsair", "entity", [pool([item(M + "doubloon", 12, 24)]), pool([item("minecraft:gold_ingot", 3, 6)]), pool([item("minecraft:diamond", 1, 3)]),
                                            pool([item(M + "rum", 1, 2)]), pool([item("minecraft:book", 1, 1, 1, STRONG)], chance=0.6)])
+table("entities/copix", "entity", [pool([item(M + "doubloon", 32, 64)]), pool([item("minecraft:gold_block", 2, 4)]), pool([item("minecraft:diamond", 3, 6)]),
+                                    pool([item(M + "rum", 2, 4)]), pool([item("minecraft:book", 1, 1, 1, STRONG)], rolls=2), pool([item("minecraft:netherite_scrap", 1, 2)], chance=0.5),
+                                    pool([item(M + "treasure_pile", 4, 8)])])
+table("entities/tortuga_trader", "entity", [pool([item(M + "doubloon", 1, 4)]), pool([item(M + "rum", 0, 1)])])
+table("chests/tortuga_vault", "chest", [
+    pool([item(M + "doubloon", 12, 30)], rolls=3),
+    pool([item("minecraft:gold_ingot", 4, 10, 10), item("minecraft:gold_block", 1, 3, 4), item("minecraft:emerald", 4, 10, 8), item("minecraft:diamond", 2, 5, 6),
+          item("minecraft:book", 1, 1, 4, STRONG), item(M + "captain_saber", 1, 1, 2), item(M + "great_saber", 1, 1, 1), item("minecraft:heart_of_the_sea", 1, 1, 2),
+          item("minecraft:enchanted_golden_apple", 1, 1, 1), item("minecraft:golden_apple", 1, 3, 4), item("minecraft:netherite_scrap", 1, 1, 1),
+          item(M + "treasure_pile", 2, 6, 4)], rolls=6)])
+table("blocks/treasure_pile", "block", [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": M + "doubloon", "functions": [
+    {"function": "minecraft:set_count", "count": 3}]}]}])
+table("blocks/cannonball_stack", "block", [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": M + "cannonball_stack"}]}])
 table("entities/marine", "entity", [pool([item("minecraft:gunpowder", 0, 2)]), pool([item("minecraft:bread", 0, 2)])])
 table("entities/navy_swordsman", "entity", [pool([item("minecraft:bread", 0, 2)]), pool([item("minecraft:iron_nugget", 0, 4)])])
 table("entities/navy_officer", "entity", [pool([item("minecraft:emerald", 1, 3)])])
@@ -715,6 +801,11 @@ adv("navy_hero", M + "navy_cutlass", "challenge", M + "privateer", 300)
 adv("fort_warden", "minecraft:blue_banner", "task", M + "navy_fort", 30)
 adv("fort_defended", M + "pirate_cannon", "goal", M + "fort_warden", 120)
 adv("fort_retaken", "minecraft:black_banner", "challenge", M + "fort_defended", 250)
+adv("tortuga", "minecraft:filled_map", "goal", M + "root", 100,
+    {"tortuga": {"trigger": "minecraft:location", "conditions": {"player": {"location": {"structure": M + "tortuga"}}}}})
+adv("brethren", M + "doubloon", "goal", M + "tortuga", 100)
+adv("tortuga_legend", M + "treasure_pile", "challenge", M + "brethren", 300)
+adv("copix_slain", M + "great_saber", "challenge", M + "tortuga", 750)
 adv("fortress", "minecraft:obsidian", "challenge", M + "fort_warden", 300)
 adv("fort_bonus_1", "minecraft:red_banner", "challenge", M + "fort_defended", 300)
 adv("fort_bonus_2", M + "pirate_cannon", "challenge", M + "fort_bonus_1", 450)

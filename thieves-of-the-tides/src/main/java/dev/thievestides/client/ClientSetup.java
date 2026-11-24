@@ -60,6 +60,7 @@ public final class ClientSetup {
         event.registerLayerDefinition(SeafarerRenderer.layer("navy_officer"), SeafarerMeshes::navy_officer);
         event.registerLayerDefinition(SeafarerRenderer.layer("navy_commander"), SeafarerMeshes::navy_commander);
         event.registerLayerDefinition(SeafarerRenderer.layer("merchant"), SeafarerMeshes::merchant);
+        event.registerLayerDefinition(SeafarerRenderer.layer("copix"), SeafarerMeshes::copix);
     }
 
     @SubscribeEvent
@@ -73,6 +74,8 @@ public final class ClientSetup {
         event.registerEntityRenderer(ThievesTides.NAVY_OFFICER.get(), ctx -> new SeafarerRenderer<>(ctx, "navy_officer", SeafarerMeshes.NAVY_OFFICER_FLAGS, 1.08F));
         event.registerEntityRenderer(ThievesTides.NAVY_COMMANDER.get(), ctx -> new SeafarerRenderer<>(ctx, "navy_commander", SeafarerMeshes.NAVY_COMMANDER_FLAGS, 1.22F));
         event.registerEntityRenderer(ThievesTides.MERCHANT.get(), ctx -> new SeafarerRenderer<>(ctx, "merchant", SeafarerMeshes.MERCHANT_FLAGS, 1.0F));
+        event.registerEntityRenderer(ThievesTides.COPIX.get(), ctx -> new SeafarerRenderer<>(ctx, "copix", SeafarerMeshes.COPIX_FLAGS, 1.54F));
+        event.registerEntityRenderer(ThievesTides.TORTUGA_TRADER.get(), ctx -> new SeafarerRenderer<>(ctx, "pirate", SeafarerMeshes.PIRATE_FLAGS, 1.0F));
         for (ShipClass cls : ShipClass.values()) event.registerEntityRenderer(ThievesTides.ship(cls), ShipRenderer::new);
         event.registerEntityRenderer(ThievesTides.CANNONBALL.get(), ctx -> new ThrownItemRenderer<>(ctx, 1.5F, false));
         event.registerEntityRenderer(ThievesTides.MUSKET_BALL.get(), NoopRenderer::new);

@@ -194,9 +194,15 @@ public class PirateEntity extends Monster implements Seafarer {
         }
     }
 
-    private boolean wantsToAttack(LivingEntity e) {
-        // pirates attack every player they see (survival); the grudge only makes them hunt from farther away
-        return e instanceof Player;
+    protected boolean wantsToAttack(LivingEntity e) {
+        // pirates attack every player they see (survival); the grudge only makes them hunt from farther away.
+        // In Tortuga the friends of the Brethren walk in peace, and a legend of Tortuga is let alone everywhere.
+        return e instanceof Player p && !dev.thievestides.PirateStanding.spares(this, p);
+    }
+
+    /** Drinks with the hand that holds the weapon (Copix has no other). */
+    public boolean drinksWithWeaponHand() {
+        return false;
     }
 
     /** Grudge points earned by killing this pirate. */
@@ -429,7 +435,7 @@ public class PirateEntity extends Monster implements Seafarer {
             if (fighting != isAggressive()) setAggressive(fighting);
         }
         Seafarer.retargetNearest(this, e -> isPrey(e) || e instanceof Player p && !p.isCreative() && !p.isSpectator()
-                || e == getLastHurtByMob());
+                && !dev.thievestides.PirateStanding.spares(this, p) || e == getLastHurtByMob());
         if (!raider) return;
         raidTicks++;
         // full pockets don't send them home at once: they stay and fight (and burn) a good while before running off

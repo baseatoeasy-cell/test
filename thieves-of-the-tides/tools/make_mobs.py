@@ -14,7 +14,7 @@ SKINS = {"light": (232, 188, 150), "tan": (206, 152, 108), "brown": (154, 106, 7
 HAIRS = {"black": (34, 30, 32), "brown": (88, 56, 32), "red": (156, 66, 28), "blond": (200, 164, 92), "grey": (150, 150, 152), "white": (226, 226, 222)}
 GOLD, STEEL, LEATHER, FELT = (232, 186, 62), (170, 178, 192), (98, 60, 36), (34, 32, 38)
 WHITE, BLACK = (232, 230, 222), (30, 28, 32)
-B_BEARD, B_PONY, B_EARRING, B_FEATHER, B_PATCH = 1, 2, 4, 8, 16
+B_BEARD, B_PONY, B_EARRING, B_FEATHER, B_PATCH, B_ONE_ARM = 1, 2, 4, 8, 16, 32
 
 FACE = [
     "................",
@@ -647,6 +647,28 @@ def paint_accessories(sk, v):
                 f.fill(lambda x, y: sk.noise(shade(bc, -0.1), 3))
                 f.rect(0, 0, 3, f.H, (0, 0, 0, 0))
                 f.rect(f.W - 3, 0, f.W, f.H, (0, 0, 0, 0))
+        elif m == "stump":
+            skin = v["skin"]
+            for side in ("front", "back", "left", "right"):
+                f = sk.f(name, side)
+                f.fill(lambda x, y: sk.noise(skin, 3))
+                f.rect(0, f.H - 5, f.W, f.H, lambda x, y: sk.noise((214, 200, 168), 3))      # the bandage
+                f.rect(0, f.H - 4, f.W, f.H - 3, (170, 150, 120))
+                f.put(2, f.H - 2, (120, 30, 28))
+                f.put(3, f.H - 2, (140, 40, 34))
+            sk.f(name, "top").fill(lambda x, y: sk.noise(skin, 3))
+            sk.f(name, "bottom").fill(lambda x, y: sk.noise((200, 186, 150), 3))
+        elif m == "strap":
+            solid(sk, name, v.get("leather", LEATHER), "leather")
+            for side in ("front", "back"):
+                f = sk.f(name, side)
+                for y in range(2, f.H, 5):
+                    f.put(f.W // 2, y, (200, 200, 206))
+        elif m == "studded":
+            st = v.get("studs", (196, 196, 204))
+            lc = v.get("vest_leather", (70, 50, 40))
+            sk.all(name, lambda f, n: f.fill(lambda x, y: st if (x % 4 == 1 and y % 4 == 1) else sk.noise(shade(lc, 0.08 if n == "top" else 0.0), 3)))
+            trim_edges(sk, name, shade(lc, -0.3))
         elif m == "band":
             solid(sk, name, hat_trim, "metal")
         else:
@@ -842,6 +864,32 @@ def style_merchant():
             + cuffs(0.6))
 
 
+def style_copix():
+    """Copix L'exterminateur: tricorne over a red scarf, long black mane and beard, bare arms, studded leather jerkin,
+    crossed straps, red sash and ragged red cloth, four bottles of rum on the belt, a bandaged stump for a left arm."""
+    return (base_parts(0.4) + tricorne(False) + bandana() + extras() + beard(4) + sash() + bootcuffs() + scabbard(13, (5.0, 9.4, 0.2))
+            + [Part("mane", "head", (0, -6.0, 3.9), (0.16, 0, 0), [Cube("mane", -4, 0, 0, 8, 9, 1, (0.2, 0, 0.2), mat="hair")]),
+               Part("lock_r", "head", (-3.6, -2.5, -1.0), (0, 0, 0.06), [Cube("lock_r", -1.5, 0, -1, 2, 9, 2, (-0.2, 0, 0), mat="hair")]),
+               Part("lock_l", "head", (3.6, -2.5, -1.0), (0, 0, -0.06), [Cube("lock_l", -0.5, 0, -1, 2, 9, 2, (-0.2, 0, 0), mat="hair")]),
+               Part("stump", "body", (5, 2, 0), cubes=[Cube("stump", -1, -2, -2, 4, 5, 4, 0.15, mat="stump")]),
+               Part("pauldron_r", "right_arm", (0, 0, 0), (0, 0, -0.14), [Cube("pauldron_r", -4.2, -3, -3, 5, 4, 6, (0.1, 0, -0.3), mat="studded"),
+                                                                       Cube("pauldron_r2", -4.6, -0.5, -2.5, 2, 3, 5, (0, 0, -0.1), mat="studded")]),
+               Part("bracer_r", "right_arm", cubes=[Cube("bracer_r", -3, 4, -2, 4, 5, 4, 0.55, mat="leather")]),
+               Part("strap_a", "body", (3.3, 0.2, -2.45), (0, 0, 0.57), [Cube("strap_a", -0.5, 0, -0.5, 1, 13, 1, (0.3, 0, -0.15), mat="strap")]),
+               Part("strap_b", "body", (-3.3, 0.2, -2.5), (0, 0, -0.57), [Cube("strap_b", -0.5, 0, -0.5, 1, 13, 1, (0.3, 0, -0.15), mat="strap")]),
+               Part("pendant", "body", cubes=[Cube("pendant", -0.5, 2.5, -3.0, 1, 2, 1, (0, -0.25, -0.25), mat="gold")]),
+               Part("rags", "body", (0, 10.8, 2.2), (0.08, 0, 0), [Cube("rags", -4.5, 0, 0, 9, 10, 1, (0, 0, -0.2), mat="cape")]),
+               Part("rag_side", "body", (-4.2, 10.8, 0), (0, 0, 0.1), [Cube("rag_side", -1, 0, -2, 1, 9, 4, (0, 0, 0), mat="cape")]),
+               Part("bottle", "body", (0, 0, 0), cubes=[Cube("bottle_a", 2.4, 10.2, -3.2, 2, 3, 2, -0.2, mat="bottle"),
+                                                        Cube("bottle_b", 4.2, 10.2, -1.6, 2, 3, 2, -0.2, mat="bottle"),
+                                                        Cube("bottle_c", 4.2, 10.2, 0.6, 2, 3, 2, -0.2, mat="bottle"),
+                                                        Cube("bottle_d", 1.4, 10.2, 2.2, 2, 3, 2, -0.2, mat="bottle"),
+                                                        Cube("cork_a", 2.9, 8.7, -2.7, 1, 2, 1, -0.15, mat="cork"),
+                                                        Cube("cork_b", 4.7, 8.7, -1.1, 1, 2, 1, -0.15, mat="cork"),
+                                                        Cube("cork_c", 4.7, 8.7, 1.1, 1, 2, 1, -0.15, mat="cork"),
+                                                        Cube("cork_d", 1.9, 8.7, 2.7, 1, 2, 1, -0.15, mat="cork")])])
+
+
 def V(**kw):
     kw["skin"] = SKINS[kw.get("skin", "tan")]
     kw["hair"] = HAIRS[kw.get("hair", "black")]
@@ -908,6 +956,13 @@ STYLES = {
           cape=(26, 38, 84), cape_lining=(150, 26, 36), cape_trim=GOLD, sash=(30, 44, 92), fur=(40, 36, 36), flags=B_FEATHER | B_PONY, scar=True, hairstyle="long",
           eyes=(110, 150, 190)),
     ]),
+    "copix": (style_copix, [
+        V(skin="tan", hair="brown", wrap=(150, 26, 30), shirt=(64, 46, 38), neck=3, sleeves="bare", trousers=(48, 46, 52), boots=((92, 60, 38), 13, True),
+          hat_color=(70, 48, 34), hat_trim=(52, 36, 26), jacket=dict(kind="vest", color=(64, 46, 38), length=19, gap=2, trim=(40, 30, 26), buttons=(196, 196, 204)),
+          sash=(160, 30, 34), cape=(150, 24, 28), cape_lining=(110, 20, 24), cape_ragged=True, leather=(96, 62, 38), vest_leather=(74, 52, 40),
+          studs=(186, 186, 194), tattoo=True, scar=True, eyes=(92, 70, 48), hairstyle="long", grip=(40, 30, 26), scabbard=(46, 34, 28),
+          flags=B_BEARD | B_EARRING | B_ONE_ARM),
+    ]),
     "marine": (style_marine, [
         V(skin="light", hair="brown", shirt=WHITE, neck=0, trousers=WHITE, shoes=BLACK, boots=(BLACK, 8, False), buckle=(60, 60, 66), beard="none", hairstyle="short",
           jacket=dict(kind="uniform", color=NAVY, facing=(170, 30, 36), collar=(170, 30, 36), crossbelts=WHITE, waistbelt=WHITE), sleeve=dict(cuff=(170, 30, 36)),
@@ -969,6 +1024,7 @@ RANK_BEARDS = {
     "navy_officer": ["short", "short", "short"],
     "navy_commander": ["full", "full"],
     "merchant": ["mustache", "goatee", "goatee", "mustache"],
+    "copix": ["grand"],
 }
 for _name, (_b, _vs) in STYLES.items():
     for _v, _beard in zip(_vs, RANK_BEARDS[_name]):
@@ -1013,6 +1069,10 @@ def main():
                     hidden.add("earring")
                 if not fl & B_FEATHER:
                     hidden.update(("feather", "feather2"))
+                if fl & B_ONE_ARM:
+                    hidden.add("left_arm")
+                else:
+                    hidden.add("stump")
                 if name == "marine" and i % 2 == 0:
                     hidden.update(("scabbard",))
                 elif name == "marine":
@@ -1021,6 +1081,8 @@ def main():
                 shots.append((name, i, preview(parts, img, pose, hidden, yaw=28), preview(parts, img, pose, hidden, yaw=205)))
                 if i == 0:
                     extra = "aim" if name in ("pirate_gunner", "marine", "navy_commander") else "drink" if name == "pirate" else "slash"
+                    if name == "copix":
+                        extra = "slash"
                     hid2 = set(hidden) | ({"sheathed"} if extra == "slash" else set()) | ({"holstered"} if extra == "aim" else set())
                     shots.append((name, 9, preview(parts, img, POSES[extra], hid2, yaw=40), preview(parts, img, POSES[extra], hid2, yaw=-60)))
     java.append("}")

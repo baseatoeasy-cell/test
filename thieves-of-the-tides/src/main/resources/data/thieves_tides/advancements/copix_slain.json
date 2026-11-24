@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "item": "thieves_tides:great_saber"
+    },
+    "title": {
+      "translate": "advancements.thieves_tides.copix_slain.title"
+    },
+    "description": {
+      "translate": "advancements.thieves_tides.copix_slain.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "thieves_tides:tortuga",
+  "rewards": {
+    "experience": 750
+  }
+}

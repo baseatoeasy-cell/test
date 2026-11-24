@@ -21,6 +21,7 @@ public class DrinkRumGoal extends Goal {
     private final Seafarer crew;
     private int ticks;
     private int lastDrink = -400;
+    private ItemStack weapon = ItemStack.EMPTY;
 
     public DrinkRumGoal(PathfinderMob mob) {
         this.mob = mob;
@@ -44,8 +45,13 @@ public class DrinkRumGoal extends Goal {
         crew.setAiming(false);
         crew.playAnim(Seafarer.DRINK);
         mob.getNavigation().stop();
-        mob.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(ThievesTides.RUM.get()));
-        mob.setDropChance(EquipmentSlot.OFFHAND, 0.0F);
+        if (oneHand()) {
+            weapon = mob.getMainHandItem().copy();
+            mob.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ThievesTides.RUM.get()));
+        } else {
+            mob.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(ThievesTides.RUM.get()));
+            mob.setDropChance(EquipmentSlot.OFFHAND, 0.0F);
+        }
     }
 
     @Override
@@ -74,7 +80,16 @@ public class DrinkRumGoal extends Goal {
 
     @Override
     public void stop() {
-        mob.setItemSlot(EquipmentSlot.OFFHAND, ItemStack.EMPTY);
+        if (oneHand()) {
+            if (!weapon.isEmpty()) mob.setItemSlot(EquipmentSlot.MAINHAND, weapon);
+            weapon = ItemStack.EMPTY;
+        } else {
+            mob.setItemSlot(EquipmentSlot.OFFHAND, ItemStack.EMPTY);
+        }
         lastDrink = mob.tickCount;
+    }
+
+    private boolean oneHand() {
+        return mob instanceof dev.thievestides.entity.PirateEntity p && p.drinksWithWeaponHand();
     }
 }

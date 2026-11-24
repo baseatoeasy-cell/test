@@ -16,9 +16,9 @@ import org.jetbrains.annotations.Nullable;
  * animations: saber cuts, thrusts, spins, aiming and reloading firearms, drinking rum, steering the wheel.
  */
 public class SeafarerModel<T extends Mob & Seafarer> extends HumanoidModel<T> {
-    private static final int BEARD = 1, PONY = 2, EARRING = 4, FEATHER = 8;
+    private static final int BEARD = 1, PONY = 2, EARRING = 4, FEATHER = 8, ONE_ARM = 32;
     @Nullable private final ModelPart beard, ponytail, earring, feather, feather2, cape, tailBack, tailL, tailR, tailFl, tailFr, sashTail,
-            knotR, knotL, sheathed, holstered, bottle, musketBack, scabbard, pack;
+            knotR, knotL, sheathed, holstered, bottle, musketBack, scabbard, pack, stump, rags;
     private int flags;
     private boolean marineSword;
 
@@ -46,6 +46,8 @@ public class SeafarerModel<T extends Mob & Seafarer> extends HumanoidModel<T> {
         bottle = opt(body, "bottle");
         musketBack = opt(body, "musket_back");
         pack = opt(body, "pack");
+        stump = opt(body, "stump");
+        rags = opt(body, "rags");
     }
 
     @Nullable
@@ -92,7 +94,7 @@ public class SeafarerModel<T extends Mob & Seafarer> extends HumanoidModel<T> {
         body.xRot = 0.0F;
         leftArmPose = entity.getOffhandItem().isEmpty() ? ArmPose.EMPTY : ArmPose.ITEM;
         attackTime = 0.0F;
-        for (ModelPart part : new ModelPart[]{cape, tailBack, tailL, tailR, tailFl, tailFr, sashTail, knotR, knotL, feather, feather2}) {
+        for (ModelPart part : new ModelPart[]{cape, tailBack, tailL, tailR, tailFl, tailFr, sashTail, knotR, knotL, feather, feather2, rags}) {
             if (part != null) part.resetPose();
         }
         super.setupAnim(entity, limbSwing, limbSwingAmount, age, headYaw, headPitch);
@@ -107,6 +109,9 @@ public class SeafarerModel<T extends Mob & Seafarer> extends HumanoidModel<T> {
         show(holstered, !gun || put);
         show(bottle, entity.hasRum());
         show(musketBack, !longGun);
+        boolean oneArm = (flags & ONE_ARM) != 0;
+        leftArm.visible = !oneArm;
+        show(stump, oneArm);
         if (pack != null) {
             pack.visible = !marineSword;
             show(scabbard, marineSword);
@@ -116,6 +121,7 @@ public class SeafarerModel<T extends Mob & Seafarer> extends HumanoidModel<T> {
         float sway = Mth.sin(age * 0.07F);
         if (cape != null) cape.xRot += limbSwingAmount * 0.75F + sway * 0.03F + (riding ? 0.0F : 0.0F);
         if (tailBack != null) tailBack.xRot += limbSwingAmount * 0.45F + sway * 0.02F;
+        if (rags != null) rags.xRot += limbSwingAmount * 0.55F + sway * 0.04F;
         if (tailFl != null) tailFl.xRot = Math.min(0.0F, leftLeg.xRot) * 0.8F;
         if (tailFr != null) tailFr.xRot = Math.min(0.0F, rightLeg.xRot) * 0.8F;
         if (tailL != null) tailL.zRot = -limbSwingAmount * 0.12F;
@@ -271,6 +277,15 @@ public class SeafarerModel<T extends Mob & Seafarer> extends HumanoidModel<T> {
             }
             case Seafarer.DRINK -> {
                 float in = Math.min(1.0F, p * 4.0F) * Math.min(1.0F, (1.0F - p) * 6.0F);
+                if ((flags & ONE_ARM) != 0) {
+                    // the only hand left: bottle in the sword hand, head thrown back
+                    rightArm.xRot = Mth.lerp(in, rightArm.xRot, -2.15F + Mth.sin(p * Mth.PI * 5.0F) * 0.06F);
+                    rightArm.yRot = Mth.lerp(in, rightArm.yRot, -0.45F);
+                    rightArm.zRot = Mth.lerp(in, rightArm.zRot, -0.1F);
+                    head.xRot = Mth.lerp(in, head.xRot, -0.5F);
+                    head.yRot = Mth.lerp(in, head.yRot, 0.0F);
+                    break;
+                }
                 leftArm.xRot = Mth.lerp(in, leftArm.xRot, -2.15F + Mth.sin(p * Mth.PI * 5.0F) * 0.06F);
                 leftArm.yRot = Mth.lerp(in, leftArm.yRot, 0.45F);
                 leftArm.zRot = Mth.lerp(in, leftArm.zRot, 0.1F);

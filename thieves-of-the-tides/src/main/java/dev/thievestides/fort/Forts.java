@@ -381,6 +381,15 @@ public final class Forts {
                 continue;
             }
             if (f.warden == null) continue;
+            ServerPlayer outlaw = level.getServer().getPlayerList().getPlayer(f.warden);
+            if (outlaw != null && Standing.rank(outlaw) == Standing.Rank.OUTLAW) {
+                // the Navy does not leave a fort in the hands of an outlaw: the command is withdrawn
+                f.warden = null;
+                f.wardenName = "";
+                data.setDirty();
+                outlaw.sendSystemMessage(Component.translatable("message.thieves_tides.fort.revoked").withStyle(ChatFormatting.RED));
+                continue;
+            }
             replaceOfficer(level, data, f);
             ServerPlayer warden = level.getServer().getPlayerList().getPlayer(f.warden);
             boolean home = warden != null && warden.level() == level && warden.isAlive() && warden.distanceToSqr(f.center().getCenter()) < 160 * 160;
@@ -567,6 +576,15 @@ public final class Forts {
         level.playSound(null, f.center(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 1.5F, 1.0F);
         // the spoils wait at the officer (no chest in the yard)
         FortRaids.reward(level, f, before);
+        if (f.repelled == 10 && f.warden != null) {
+            // ten raids held: the officer hands over what the Navy knows of the pirates' den
+            ServerPlayer warden = level.getServer().getPlayerList().getPlayer(f.warden);
+            net.minecraft.world.item.ItemStack map = dev.thievestides.Tortuga.map(level, f.center());
+            if (warden != null && !map.isEmpty()) {
+                if (!warden.getInventory().add(map)) warden.drop(map, false);
+                warden.sendSystemMessage(Component.translatable("message.thieves_tides.tortuga.map_navy").withStyle(ChatFormatting.AQUA));
+            }
+        }
         for (ServerPlayer p : level.players()) {
             if (p.distanceToSqr(f.center().getCenter()) < 96 * 96 && !p.isSpectator()) {
                 Standing.add(p, 4 + f.threat);

@@ -86,7 +86,30 @@ public final class TidesCommands {
                             Grudge.set(player, IntegerArgumentType.getInteger(ctx, "points"));
                             ctx.getSource().sendSuccess(() -> Component.translatable("commands.thieves_tides.grudge", Grudge.points(player), Grudge.level(player)), true);
                             return 1;
-                        })))));
+                        }))))
+                // tests: the Navy's and the pirates' opinion, a map to Tortuga
+                .then(Commands.literal("navy").then(Commands.argument("points", IntegerArgumentType.integer(-100, 100)).executes(ctx -> {
+                    ServerPlayer player = ctx.getSource().getPlayerOrException();
+                    Standing.set(player, IntegerArgumentType.getInteger(ctx, "points"));
+                    ctx.getSource().sendSuccess(() -> Component.literal("Navy: " + Standing.points(player) + " (" + Standing.rank(player).id + ")"), true);
+                    return 1;
+                })))
+                .then(Commands.literal("pirates").then(Commands.argument("points", IntegerArgumentType.integer(-100, 100)).executes(ctx -> {
+                    ServerPlayer player = ctx.getSource().getPlayerOrException();
+                    PirateStanding.set(player, IntegerArgumentType.getInteger(ctx, "points"));
+                    ctx.getSource().sendSuccess(() -> Component.literal("Pirates: " + PirateStanding.points(player) + " (" + PirateStanding.rank(player).id + ")"), true);
+                    return 1;
+                })))
+                .then(Commands.literal("tortuga").executes(ctx -> {
+                    ServerPlayer player = ctx.getSource().getPlayerOrException();
+                    net.minecraft.world.item.ItemStack map = Tortuga.map(player.serverLevel(), player.blockPosition());
+                    if (map.isEmpty()) {
+                        ctx.getSource().sendFailure(Component.literal("No Tortuga within reach of the map."));
+                        return 0;
+                    }
+                    if (!player.getInventory().add(map)) player.drop(map, false);
+                    return 1;
+                })));
     }
 
     private static int ship(ServerPlayer player, String id, boolean hunt, net.minecraft.commands.CommandSourceStack source) {

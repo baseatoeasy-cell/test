@@ -63,6 +63,7 @@ public final class SeaSpawner {
             for (long d = last; d < day && d < last + 10; d++) {
                 Grudge.dailyDecay(player);
                 dev.thievestides.Standing.daily(player);
+                dev.thievestides.PirateStanding.daily(player);
             }
         }
     }
