@@ -253,7 +253,7 @@ public final class FortBuilder {
         // ladders, lanterns, banners... popped off while their wall was rebuilt: no litter in the yard
         int r0 = FortPlans.get(Math.max(1, job.level)).radius() + 6;
         for (net.minecraft.world.entity.item.ItemEntity item : level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
-                new net.minecraft.world.phys.AABB(f.center()).inflate(r0, 40, r0), it -> it.getAge() < 3)) {
+                new net.minecraft.world.phys.AABB(f.center()).inflate(r0, 40, r0), it -> it.getAge() >= 0 && it.getAge() < 3 && !it.getTags().contains("thieves_tides_kept"))) {
             item.discard();
         }
         if (!job.lost.isEmpty()) {
@@ -262,7 +262,7 @@ public final class FortBuilder {
                 net.minecraft.world.entity.item.ItemEntity item = new net.minecraft.world.entity.item.ItemEntity(level, at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5, stack);
                 item.setDefaultPickUpDelay();
                 item.setUnlimitedLifetime();
-                item.setAge(10);
+                item.addTag("thieves_tides_kept");
                 level.addFreshEntity(item);
             }
             job.lost.clear();
