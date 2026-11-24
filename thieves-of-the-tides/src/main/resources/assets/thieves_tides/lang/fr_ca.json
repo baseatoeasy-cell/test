@@ -232,6 +232,7 @@
   "advancements.thieves_tides.privateer.description": "Deviens Corsaire de la Couronne",
   "advancements.thieves_tides.navy_hero.title": "Héros de la Marine",
   "advancements.thieves_tides.navy_hero.description": "Atteins la plus haute réputation auprès de la Marine",
+  "commands.thieves_tides.raid.emissary": "Un émissaire pirate arrive avec l'offre de rançon (/tides raid direct pour un raid immédiat)",
   "entity.thieves_tides.emissary": "Émissaire pirate",
   "message.thieves_tides.emissary_coming": "Un pirate sous drapeau blanc vient vers toi... il veut parlementer.",
   "message.thieves_tides.ransom.offer": "Le capitaine vous épargnera contre %s doublons. Vous avez une minute.",

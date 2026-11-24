@@ -703,6 +703,38 @@ def rum_model():
     return m
 
 
+BOOK_MATS = [("leather", LEATHER, "cloth"), ("page", PARCH, "flat"), ("brass", BRASS, "gold"), ("gold", GOLD, "gold"),
+             ("ribbon", (150, 30, 30), "cloth"), ("dark", (60, 36, 22), "cloth")]
+
+
+def logbook_model():
+    """The captain's logbook as a real book: leather covers, a block of pages, rounded spine with raised bands, brass
+    corners and clasp, a compass rose on the cover and a red ribbon. Lies in the XY plane like a flat item (thickness
+    along Z, centred on z=8) so the vanilla "generated" hand transforms hold it like any item."""
+    m = JModel("thieves_tides:item/logbook_3d", [x[0] for x in BOOK_MATS])
+    x0, x1, y0, y1 = 3.0, 13.0, 1.5, 15.0
+    m.box((x0, y0, 9.0), (x1, y1, 9.6), "leather")                     # front cover
+    m.box((x0, y0, 6.4), (x1, y1, 7.0), "leather")                     # back cover
+    m.box((x0 + 0.6, y0 + 0.5, 7.0), (x1 - 0.4, y1 - 0.5, 9.0), "page")   # pages
+    m.box((x0 - 0.5, y0, 6.8), (x0 + 0.6, y1, 9.2), "dark")            # spine, rounded
+    m.box((x0 - 0.8, y0 + 0.1, 7.3), (x0, y1 - 0.1, 8.7), "dark")
+    for yb in (3.6, 7.0, 10.4, 13.2):                                  # raised bands on the spine
+        m.box((x0 - 0.95, yb, 7.2), (x0 + 0.1, yb + 0.7, 8.8), "gold")
+    for cx, cy in ((x1 - 1.6, y0), (x1 - 1.6, y1 - 1.6)):               # brass corners, front and back
+        for z0, z1 in ((9.55, 9.75), (6.25, 6.45)):
+            m.box((cx, cy, z0), (cx + 1.7, cy + 1.6, z1), "brass")
+    m.box((x1 - 0.2, 7.2, 6.3), (x1 + 0.5, 9.3, 9.7), "dark")          # clasp strap round the edge
+    m.box((x1 - 1.6, 7.4, 9.6), (x1 + 0.2, 9.1, 9.85), "brass")         # clasp plate
+    cx, cy, z = 8.6, 8.4, 9.6                                           # compass rose on the cover
+    m.box((cx - 0.3, cy - 2.6, z), (cx + 0.3, cy + 2.6, z + 0.15), "gold", faces="s")
+    m.box((cx - 2.6, cy - 0.3, z), (cx + 2.6, cy + 0.3, z + 0.15), "gold", faces="s")
+    m.box((cx - 1.0, cy - 1.0, z), (cx + 1.0, cy + 1.0, z + 0.1), "gold", faces="s")
+    for (a, b) in ((-2.3, -2.3), (2.3, 2.3), (-2.3, 2.3), (2.3, -2.3)):
+        m.box((cx + a - 0.3, cy + b - 0.3, z), (cx + a + 0.3, cy + b + 0.3, z + 0.12), "brass", faces="s")
+    m.box((7.6, y0 - 1.8, 7.8), (8.4, y0 + 0.6, 8.2), "ribbon")         # ribbon out of the bottom
+    return m
+
+
 CANNON_MATS = [("wood", (104, 68, 40), "wood"), ("iron", (58, 60, 70), "metal"), ("bronze", (150, 112, 58), "gold"),
                ("dark", (36, 34, 40), "metal"), ("bore", (10, 9, 12), "flat"), ("rope", (190, 160, 110), "rope"),
                ("wood_dark", (72, 46, 28), "wood"), ("brass", BRASS, "gold")]
@@ -849,6 +881,13 @@ def main():
              "firstperson_righthand": gp["rum"]["first"], "firstperson_lefthand": gp["rum"]["first"]}
     rmodel = rm.model(rdisp)
     separate("rum", "rum", rmodel)
+    book_tex = material_texture(BOOK_MATS, 41)
+    save(book_tex, "item", "logbook_3d.png")
+    # checked with posekit: held upright at the side, cover out (3rd person); spine and cover in the lower right (1st)
+    bdisp = {"thirdperson_righthand": {"rotation": [0, 90, 0], "translation": [0, 3, 1], "scale": [0.55, 0.55, 0.55]},
+             "firstperson_righthand": {"rotation": [-15, 20, 8], "translation": [0.5, 3.0, -3.0], "scale": [0.5, 0.5, 0.5]},
+             "head": {"rotation": [0, 180, 0], "translation": [0, 13, 7], "scale": [1, 1, 1]}}
+    separate("logbook", "logbook", logbook_model().model(bdisp))
     epic_fight_skins()
     # ---------------- blocks
     can_tex = material_texture(CANNON_MATS, 21)

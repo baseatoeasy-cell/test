@@ -18,6 +18,7 @@ public final class PiratesConfig {
     public static final ForgeConfigSpec.BooleanValue BOMBARD_BREAKS;
     public static final ForgeConfigSpec.IntValue GROUP_RADIUS;
     public static final ForgeConfigSpec.IntValue FORT_RAID_MINUTES;
+    public static final ForgeConfigSpec.IntValue RAID_MIN_STAY;
 
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -30,6 +31,8 @@ public final class PiratesConfig {
                 .defineInRange("sizeScale", 1.0, 0.2, 3.0);
         RAID_DURATION = b.comment("Seconds before the raiders run back to their ship with their loot").defineInRange("durationSeconds", 300, 30, 3600);
         GRUDGE_DECAY = b.comment("Grudge points forgotten every in-game day").defineInRange("grudgeDecayPerDay", 2, 0, 100);
+        RAID_MIN_STAY = b.comment("Seconds raiders stay ashore at least, even with their pockets full, before running back to their boat")
+                .defineInRange("raidMinStaySeconds", 180, 0, 3600);
         RANSOM_CHANCE = b.comment("Chance that a pirate emissary comes first with a white flag and offers to spare you for a ransom in doubloons (raids on land only)")
                 .defineInRange("ransomChance", 0.6, 0.0, 1.0);
         BOMBARD = b.comment("Raid ships bombard the coast from the sea before landing their party").define("bombardment", true);

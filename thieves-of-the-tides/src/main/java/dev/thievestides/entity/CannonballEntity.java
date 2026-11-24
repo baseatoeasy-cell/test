@@ -93,7 +93,7 @@ public class CannonballEntity extends ThrowableItemProjectile {
         if (!level().isClientSide) {
             splash();
             if (bombard && dev.thievestides.PiratesConfig.BOMBARD_BREAKS.get() && result.getType() == HitResult.Type.BLOCK) {
-                level().explode(this, null, new Bombardment(), getX(), getY(), getZ(), 2.3F, false, Level.ExplosionInteraction.TNT);
+                level().explode(this, null, new Bombardment(), getX(), getY(), getZ(), 2.8F, false, Level.ExplosionInteraction.TNT);
             } else {
                 level().explode(this, getX(), getY(), getZ(), 1.6F, Level.ExplosionInteraction.NONE);
             }

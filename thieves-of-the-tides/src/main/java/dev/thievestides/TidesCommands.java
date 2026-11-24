@@ -5,6 +5,7 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import dev.thievestides.ship.SeaSpawner;
 import dev.thievestides.ship.ShipClass;
 import dev.thievestides.ship.ShipEntity;
+import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.network.chat.Component;
@@ -29,15 +30,8 @@ public final class TidesCommands {
                     return 1;
                 })));
         event.getDispatcher().register(Commands.literal("tides").requires(s -> s.hasPermission(2))
-                .then(Commands.literal("raid").executes(ctx -> {
-                    ServerPlayer player = ctx.getSource().getPlayerOrException();
-                    if (PirateRaids.launch(player.serverLevel(), player)) {
-                        ctx.getSource().sendSuccess(() -> Component.translatable("commands.thieves_tides.raid.success"), true);
-                        return 1;
-                    }
-                    ctx.getSource().sendFailure(Component.translatable("commands.thieves_tides.raid.failure"));
-                    return 0;
-                }))
+                .then(Commands.literal("raid").executes(ctx -> raid(ctx.getSource(), false))
+                        .then(Commands.literal("direct").executes(ctx -> raid(ctx.getSource(), true))))
                 .then(Commands.literal("ship").then(Commands.argument("class", StringArgumentType.word())
                         .suggests((c, b) -> SharedSuggestionProvider.suggest(Arrays.stream(ShipClass.values()).map(cl -> cl.id), b))
                         .executes(ctx -> ship(ctx.getSource().getPlayerOrException(), StringArgumentType.getString(ctx, "class"), false, ctx.getSource()))
@@ -82,5 +76,19 @@ public final class TidesCommands {
         if (hunt) ship.setHunting(player.getUUID());
         source.sendSuccess(() -> Component.translatable("commands.thieves_tides.ship.success", Component.translatable("entity.thieves_tides." + cls.id)), true);
         return 1;
+    }
+
+    /** /tides raid: the emissary comes first (on land), as in a real raid; /tides raid direct: straight away. */
+    private static int raid(CommandSourceStack source, boolean direct) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer player = source.getPlayerOrException();
+        int r = PirateRaids.commandRaid(player.serverLevel(), player, direct);
+        if (r == 2) {
+            source.sendSuccess(() -> Component.translatable("commands.thieves_tides.raid.emissary"), true);
+        } else if (r == 1) {
+            source.sendSuccess(() -> Component.translatable("commands.thieves_tides.raid.success"), true);
+        } else {
+            source.sendFailure(Component.translatable("commands.thieves_tides.raid.failure"));
+        }
+        return r;
     }
 }

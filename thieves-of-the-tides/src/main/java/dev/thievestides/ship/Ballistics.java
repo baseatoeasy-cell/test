@@ -32,7 +32,8 @@ public final class Ballistics {
         double dx = tx / Math.max(0.001, flat), dz = tz / Math.max(0.001, flat);
         CannonballEntity ball = new CannonballEntity(level, from.x, from.y, from.z);
         ball.setDamage(damage);
-        ball.setBombard(bombard);
+        // every shot from a pirate ship breaks what it hits ashore (never a container): the bombardment, but also broadsides
+        ball.setBombard(bombard || owner instanceof ShipEntity s && s.cls.isPirate() && !s.isOwned());
         if (owner != null) ball.setOwner(owner);
         ball.shoot(dx * Math.cos(angle), Math.sin(angle), dz * Math.cos(angle), SPEED, inaccuracy);
         level.addFreshEntity(ball);

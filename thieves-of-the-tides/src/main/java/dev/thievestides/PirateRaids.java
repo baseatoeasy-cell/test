@@ -167,6 +167,19 @@ public final class PirateRaids {
         return null;
     }
 
+    /**
+     * The /tides raid command, same path as a real raid: on land an emissary comes first with the ransom offer
+     * (always, not by chance), at sea or with {@code direct} the raid comes at once. @return 2 emissary, 1 raid, 0 failed
+     */
+    public static int commandRaid(ServerLevel level, ServerPlayer player, boolean direct) {
+        List<ServerPlayer> group = group(level, player);
+        PirateEntity pending = pendingEmissary(level, group);
+        if (pending != null) pending.leaveInPeace();
+        for (ServerPlayer p : group) mark(p, level.getGameTime(), false);
+        if (!direct && !atSea(level, player) && sendEmissary(level, player, ransomFor(groupPoints(group)))) return 2;
+        return startRaid(level, player, group) ? 1 : 0;
+    }
+
     /** A pirate under a white flag walks up to the player and offers to spare him for a ransom. */
     private static boolean sendEmissary(ServerLevel level, ServerPlayer player, int cost) {
         BlockPos at = null;

@@ -1240,11 +1240,12 @@ public class ShipEntity extends Entity {
         cargo.clear();
         for (ItemStack item : back) if (!player.getInventory().add(item)) player.drop(item, false);
         phase = Phase.SAILING;
-        for (Entity e : new ArrayList<>(getPassengers())) e.stopRiding();
+        // sinking first: whoever leaves her helm now must not drop her anchor (that put her blocks back down)
         entityData.set(SINKING, 1);
+        setCaptain(null);
+        for (Entity e : new ArrayList<>(getPassengers())) e.stopRiding();
         level.playSound(null, blockPosition(), SoundEvents.GENERIC_EXPLODE, SoundSource.NEUTRAL, 1.6F, 0.5F);
         player.sendSystemMessage(Component.translatable("message.thieves_tides.scuttled", shipName()).withStyle(ChatFormatting.GRAY));
-        setCaptain(null);
     }
 
     /** Server: the ship this captain may scuttle (the one he is aboard, else his nearest within 64 blocks). */

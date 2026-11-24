@@ -253,6 +253,7 @@ L = {
     "advancements.thieves_tides.privateer.description": ("Become a Privateer of the Crown", "Deviens Corsaire de la Couronne"),
     "advancements.thieves_tides.navy_hero.title": ("Hero of the Navy", "Héros de la Marine"),
     "advancements.thieves_tides.navy_hero.description": ("Reach the highest standing with the Navy", "Atteins la plus haute réputation auprès de la Marine"),
+    "commands.thieves_tides.raid.emissary": ("A pirate emissary is on his way with the ransom offer (/tides raid direct for a raid at once)", "Un émissaire pirate arrive avec l'offre de rançon (/tides raid direct pour un raid immédiat)"),
     "entity.thieves_tides.emissary": ("Pirate Emissary", "Émissaire pirate"),
     "message.thieves_tides.emissary_coming": ("A pirate under a white flag is coming your way... he wants to talk.", "Un pirate sous drapeau blanc vient vers toi... il veut parlementer."),
     "message.thieves_tides.ransom.offer": ("The captain will spare you for %s doubloons. You have one minute.", "Le capitaine vous épargnera contre %s doublons. Vous avez une minute."),

@@ -428,7 +428,9 @@ public class PirateEntity extends Monster implements Seafarer {
                 || e == getLastHurtByMob());
         if (!raider) return;
         raidTicks++;
-        if (!fleeing && (raidTicks > PiratesConfig.RAID_DURATION.get() * 20 || lootStacks() >= 5)) {
+        // full pockets don't send them home at once: they stay and fight (and burn) a good while before running off
+        if (!fleeing && (raidTicks > PiratesConfig.RAID_DURATION.get() * 20
+                || lootStacks() >= 5 && raidTicks > PiratesConfig.RAID_MIN_STAY.get() * 20)) {
             fleeing = true;
         }
         if (fleeing && mothership != null && landing != null && blockPosition().closerThan(landing, 5.0)
