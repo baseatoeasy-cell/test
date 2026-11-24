@@ -363,9 +363,8 @@ public final class Forts {
             tell(level, f, "message.thieves_tides.fort.built", ChatFormatting.GOLD,
                     Component.translatable("fort.thieves_tides.level." + f.builtLevel), f.builtLevel);
             level.playSound(null, f.center(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.BLOCKS, 1.5F, 1.0F);
-            if (f.builtLevel >= FortPlans.MAX && f.warden != null && level.getServer().getPlayerList().getPlayer(f.warden) instanceof ServerPlayer w) {
-                Grudge.award(w, "fortress");
-            }
+            ServerPlayer w = f.warden != null ? level.getServer().getPlayerList().getPlayer(f.warden) : null;
+            if (f.builtLevel >= FortPlans.MAX && w != null) Grudge.award(w, "fortress");
         }
     }
 
