@@ -24,14 +24,18 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
@@ -43,26 +47,32 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Living Navy forts. A player takes charge of one at the officer's desk; from then on the pirates raid it on a fixed
- * schedule, each raid repelled making the next one harder. Between raids he buys upgrades at the desk (battlements,
- * guns, garrison) and repairs. If the officer falls during a raid, the fort falls: pirate flag, pirate garrison, until
- * it is taken back.
+ * Living Navy forts. They grow in 10 levels (outpost to legendary fortress, see tools/make_forts.py), each one built on
+ * top of the last by a construction site of a few seconds. A player takes charge of a fort at the officer's desk; from
+ * then on the pirates raid it on a schedule, each raid repelled making the next one harder, and he buys the next level at
+ * the desk between raids. If the officer falls during a raid, the fort falls: pirate banners, pirate guns, a pirate
+ * garrison, until it is taken back.
  */
 @Mod.EventBusSubscriber(modid = ThievesTides.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class Forts {
     public static final String FORT_KEY = "TidesFort";
+    public static final String ROT_KEY = "TidesFortRot";
     public static final String GUARD_TAG = "thieves_tides_fort_guard";
     public static final String PIRATE_TAG = "thieves_tides_fort_pirate";
-    public static final int MAX_THREAT = 10, MAX_LEVEL = 3;
-    public static final int[] WALL_COST = {24, 48, 96}, GUN_COST = {20, 40, 80}, GARRISON_COST = {16, 32, 64};
+    public static final int MAX_THREAT = 10;
     private static final int REPAIR_COST = 8;
 
-    public static final int TRADE = 0, TAKE = 1, RELEASE = 2, WALLS = 3, CANNONS = 4, GARRISON = 5, REPAIR = 6;
+    public static final int TRADE = 0, TAKE = 1, RELEASE = 2, UPGRADE = 3, REPAIR = 6;
 
     private Forts() {}
 
     public static long interval() {
         return PiratesConfig.FORT_RAID_MINUTES.get() * 1200L;
+    }
+
+    /** The Navy standing a fort level needs from its commander. */
+    public static Standing.Rank rankFor(int level) {
+        return level >= 10 ? Standing.Rank.HERO : level >= 8 ? Standing.Rank.PRIVATEER : level >= 5 ? Standing.Rank.ALLY : Standing.Rank.STRANGER;
     }
 
     // ------------------------------------------------------------------ which fort
@@ -83,7 +93,19 @@ public final class Forts {
         }
         if (base == null) return null;
         FortData data = FortData.get(level);
+        boolean known = data.get(base) != null;
         FortData.Fort f = data.getOrCreate(base);
+        if (!known) {
+            if (officer.getPersistentData().contains(ROT_KEY)) {
+                f.rot = officer.getPersistentData().getInt(ROT_KEY);      // a fort generated with the new plans
+                f.level = f.builtLevel = 1;
+            } else {
+                f.level = 1;                                              // the fort of the earlier versions
+                f.builtLevel = 0;
+                f.rot = -1;
+            }
+            data.setDirty();
+        }
         if (f.officer == null || !f.officer.equals(officer.getUUID())) {
             f.officer = officer.getUUID();
             data.setDirty();
@@ -91,9 +113,10 @@ public final class Forts {
         return f;
     }
 
-    public static int cost(Player player, int[] table, int level) {
+    public static int upgradeCost(Player player, FortData.Fort f) {
+        if (f.level >= FortPlans.MAX) return -1;
         float k = Math.max(0.5F, Standing.rank(player).prices);
-        return level >= MAX_LEVEL ? -1 : Math.max(1, Math.round(table[level] * k));
+        return Math.max(1, Math.round(FortPlans.COST[f.level + 1] * k));
     }
 
     public static int repairCost(Player player) {
@@ -105,18 +128,70 @@ public final class Forts {
         return 15 + f.threat * 10;
     }
 
+    public static int built(FortData.Fort f) {
+        return Math.max(1, f.builtLevel);
+    }
+
     /** A rough figure of how strong the fort is, to compare with the raid. */
     public static int strength(FortData.Fort f) {
-        return 10 + f.walls * 10 + FortBuilder.cannonCount(f) * 4 + garrisonSize(f) * 3;
+        return 10 + f.builtLevel * 12 + FortPlans.get(built(f)).cannons * 3 + garrisonSize(f) * 2;
     }
 
     public static int garrisonSize(FortData.Fort f) {
-        return 4 + 2 * f.garrison + (f.garrison >= MAX_LEVEL ? 1 : 0);
+        return 2 + built(f) + (built(f) >= 7 ? 1 : 0);
+    }
+
+    public static int radius(FortData.Fort f) {
+        return f.builtLevel <= 0 ? 9 : FortPlans.get(f.builtLevel).radius();
+    }
+
+    /** For the commands: the fort nearest to a spot (within 96 blocks). */
+    @Nullable
+    public static FortData.Fort nearest(ServerLevel level, BlockPos pos) {
+        FortData.Fort best = null;
+        double bd = 96 * 96;
+        for (FortData.Fort f : FortData.get(level).all()) {
+            double d = f.base.distSqr(pos);
+            if (d < bd) {
+                bd = d;
+                best = f;
+            }
+        }
+        return best;
+    }
+
+    /** /tides fort level n: raise the nearest fort to level n (the works run as for a bought level). */
+    public static boolean commandLevel(ServerPlayer player, int n) {
+        FortData.Fort f = nearest(player.serverLevel(), player.blockPosition());
+        if (f == null || f.fallen || f.raid || n <= Math.max(f.level, f.builtLevel) || n > FortPlans.MAX) return false;
+        f.level = n;
+        if (f.builtLevel == 0) f.renovate = true;
+        FortData.get(player.serverLevel()).setDirty();
+        return true;
+    }
+
+    /** /tides fort raid: the nearest fort is raided as soon as possible (the player becomes its commander if it has none). */
+    public static boolean commandRaid(ServerPlayer player) {
+        FortData.Fort f = nearest(player.serverLevel(), player.blockPosition());
+        if (f == null || f.fallen || f.raid) return false;
+        if (f.warden == null) {
+            f.warden = player.getUUID();
+            f.wardenName = player.getGameProfile().getName();
+        }
+        f.nextRaid = player.level().getGameTime();
+        f.warned = true;
+        FortData.get(player.serverLevel()).setDirty();
+        return true;
     }
 
     // ------------------------------------------------------------------ the officer's desk
 
     public static void openDesk(ServerPlayer player, NavyOfficerEntity officer, FortData.Fort f) {
+        if (f.builtLevel == 0 && !f.renovate) {
+            f.renovate = true;                       // an old fort: the Navy rebuilds it to the new plans
+            FortData.get(player.serverLevel()).setDirty();
+            say(player, "message.thieves_tides.fort.renovate", ChatFormatting.AQUA);
+        }
         TidesNetwork.sendFortDesk(player, officer, f);
     }
 
@@ -132,13 +207,13 @@ public final class Forts {
         boolean warden = player.getUUID().equals(f.warden);
         switch (action) {
             case TAKE -> {
+                FortData.Fort other = data.byWarden(player.getUUID());
                 if (f.warden != null && !warden) {
                     say(player, "message.thieves_tides.fort.taken", ChatFormatting.RED, f.wardenName);
                 } else if (Standing.rank(player).ordinal() < Standing.Rank.STRANGER.ordinal()) {
                     say(player, "message.thieves_tides.fort.distrust", ChatFormatting.RED);
-                } else if (data.byWarden(player.getUUID()) != null && data.byWarden(player.getUUID()) != f) {
-                    BlockPos o = data.byWarden(player.getUUID()).base;
-                    say(player, "message.thieves_tides.fort.already", ChatFormatting.RED, o.getX(), o.getZ());
+                } else if (other != null && other != f) {
+                    say(player, "message.thieves_tides.fort.already", ChatFormatting.RED, other.base.getX(), other.base.getZ());
                 } else if (!warden) {
                     f.warden = player.getUUID();
                     f.wardenName = player.getGameProfile().getName();
@@ -146,7 +221,7 @@ public final class Forts {
                     f.warned = false;
                     say(player, "message.thieves_tides.fort.took", ChatFormatting.AQUA, Math.max(1, interval() / 2400));
                     Grudge.award(player, "fort_warden");
-                    refillGarrison(level, f);
+                    if (f.job == null && f.builtLevel > 0) refillGarrison(level, f);
                 }
             }
             case RELEASE -> {
@@ -156,42 +231,33 @@ public final class Forts {
                     say(player, "message.thieves_tides.fort.released", ChatFormatting.GRAY);
                 }
             }
-            case WALLS, CANNONS, GARRISON -> {
+            case UPGRADE -> {
                 if (!warden) {
                     say(player, "message.thieves_tides.fort.not_warden", ChatFormatting.RED);
-                    break;
-                }
-                if (f.raid) {
+                } else if (f.raid || f.fallen) {
                     say(player, "message.thieves_tides.fort.busy", ChatFormatting.RED);
+                } else if (f.job != null || f.builtLevel < f.level) {
+                    say(player, "message.thieves_tides.fort.building", ChatFormatting.GOLD);
+                } else if (f.level >= FortPlans.MAX) {
                     break;
+                } else if (Standing.rank(player).ordinal() < rankFor(f.level + 1).ordinal()) {
+                    say(player, "message.thieves_tides.fort.rank", ChatFormatting.RED, rankFor(f.level + 1).title());
+                } else if (pay(player, upgradeCost(player, f))) {
+                    f.level++;
+                    say(player, "message.thieves_tides.fort.works", ChatFormatting.GOLD,
+                            Component.translatable("fort.thieves_tides.level." + f.level), f.level);
+                    level.playSound(null, f.center(), SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.8F, 1.0F);
                 }
-                int lvl = action == WALLS ? f.walls : action == CANNONS ? f.cannons : f.garrison;
-                int cost = cost(player, action == WALLS ? WALL_COST : action == CANNONS ? GUN_COST : GARRISON_COST, lvl);
-                if (cost < 0 || !pay(player, cost)) break;
-                if (action == WALLS) {
-                    f.walls++;
-                    FortBuilder.walls(level, f.base, f.walls, false);
-                } else if (action == CANNONS) {
-                    f.cannons++;
-                    FortBuilder.cannons(level, f, PirateCannonBlockEntity.Crew.NAVY);
-                } else {
-                    f.garrison++;
-                    refillGarrison(level, f);
-                }
-                level.playSound(null, f.center(), SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.8F, 1.0F);
-                level.sendParticles(ParticleTypes.HAPPY_VILLAGER, f.center().getX() + 0.5, f.center().getY() + 1, f.center().getZ() + 0.5, 30, 5, 2, 5, 0);
-                say(player, "message.thieves_tides.fort.upgraded." + (action == WALLS ? "walls" : action == CANNONS ? "cannons" : "garrison"),
-                        ChatFormatting.GOLD, lvl + 1);
-                if (f.walls >= MAX_LEVEL && f.cannons >= MAX_LEVEL && f.garrison >= MAX_LEVEL) Grudge.award(player, "fortress");
             }
             case REPAIR -> {
-                if (f.raid) {
+                if (f.raid || f.fallen || f.builtLevel <= 0) {
                     say(player, "message.thieves_tides.fort.busy", ChatFormatting.RED);
-                    break;
+                } else if (f.job != null) {
+                    say(player, "message.thieves_tides.fort.building", ChatFormatting.GOLD);
+                } else if (pay(player, repairCost(player))) {
+                    f.job = FortBuilder.repairJob(f.builtLevel);
+                    say(player, "message.thieves_tides.fort.repairing", ChatFormatting.GOLD);
                 }
-                if (!pay(player, repairCost(player))) break;
-                FortBuilder.repair(level, f);
-                say(player, "message.thieves_tides.fort.repaired", ChatFormatting.GOLD);
             }
             default -> {
             }
@@ -201,14 +267,14 @@ public final class Forts {
     }
 
     private static boolean pay(ServerPlayer player, int cost) {
+        if (cost < 0) return false;
         if (player.isCreative()) return true;
-        var inv = player.getInventory();
-        int have = 0;
-        for (int i = 0; i < inv.getContainerSize(); i++) if (inv.getItem(i).is(ThievesTides.DOUBLOON.get())) have += inv.getItem(i).getCount();
+        int have = doubloons(player);
         if (have < cost) {
             say(player, "message.thieves_tides.ransom.poor", ChatFormatting.RED, cost, have);
             return false;
         }
+        var inv = player.getInventory();
         for (int i = 0; i < inv.getContainerSize() && cost > 0; i++) {
             ItemStack s = inv.getItem(i);
             if (!s.is(ThievesTides.DOUBLOON.get())) continue;
@@ -230,26 +296,35 @@ public final class Forts {
         player.sendSystemMessage(Component.translatable(key, args).withStyle(color));
     }
 
-    // ------------------------------------------------------------------ the schedule
+    // ------------------------------------------------------------------ the schedule and the works
 
     @SubscribeEvent
     public static void onLevelTick(TickEvent.LevelTickEvent event) {
         if (event.phase != TickEvent.Phase.END || !(event.level instanceof ServerLevel level) || level.dimension() != Level.OVERWORLD) return;
-        if (level.getGameTime() % 100 != 37) return;
         FortData data = FortData.get(level);
         long now = level.getGameTime();
+        boolean slow = now % 100 == 37;
         for (FortData.Fort f : new ArrayList<>(data.all())) {
             // the chunk and its entities (officer, garrison): never judge a fort whose people are not loaded yet
-            if (!level.isLoaded(f.base) || !level.areEntitiesLoaded(net.minecraft.world.level.ChunkPos.asLong(f.base))) continue;
+            if (!level.isLoaded(f.base) || !level.areEntitiesLoaded(ChunkPos.asLong(f.base))) continue;
+            if (f.job != null) {
+                if (FortBuilder.tick(level, f, f.job)) finishJob(level, data, f);
+                continue;
+            }
+            if (!slow) continue;
             if (f.fallen) {
                 if (f.warden != null || nearPlayer(level, f, 64) != null) checkRetake(level, data, f);
                 continue;
             }
-            if (f.warden == null) continue;
             if (f.raid) {
                 checkRaid(level, data, f);
                 continue;
             }
+            if (f.builtLevel < f.level && (f.builtLevel > 0 || f.warden != null || f.renovate)) {
+                startWorks(level, data, f);
+                continue;
+            }
+            if (f.warden == null) continue;
             replaceOfficer(level, data, f);
             ServerPlayer warden = level.getServer().getPlayerList().getPlayer(f.warden);
             boolean home = warden != null && warden.level() == level && warden.isAlive() && warden.distanceToSqr(f.center().getCenter()) < 160 * 160;
@@ -262,6 +337,85 @@ public final class Forts {
                 startRaid(level, data, f, warden);
             }
         }
+    }
+
+    private static void startWorks(ServerLevel level, FortData data, FortData.Fort f) {
+        boolean legacy = f.builtLevel <= 0;
+        if (f.rot < 0) f.rot = seaRotation(level, f.base);
+        f.job = FortBuilder.levelJob(f.builtLevel + 1, legacy);
+        data.setDirty();
+        tell(level, f, "message.thieves_tides.fort.works_start", ChatFormatting.GOLD,
+                Component.translatable("fort.thieves_tides.level." + (f.builtLevel + 1)));
+    }
+
+    private static void finishJob(ServerLevel level, FortData data, FortData.Fort f) {
+        FortBuilder.Job job = f.job;
+        f.job = null;
+        if (!job.repair) {
+            f.builtLevel = job.level;
+            f.renovate = false;
+        }
+        data.setDirty();
+        afterBuild(level, data, f);
+        if (job.repair) {
+            tell(level, f, "message.thieves_tides.fort.repaired", ChatFormatting.GOLD);
+        } else {
+            tell(level, f, "message.thieves_tides.fort.built", ChatFormatting.GOLD,
+                    Component.translatable("fort.thieves_tides.level." + f.builtLevel), f.builtLevel);
+            level.playSound(null, f.center(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.BLOCKS, 1.5F, 1.0F);
+            if (f.builtLevel >= FortPlans.MAX && f.warden != null && level.getServer().getPlayerList().getPlayer(f.warden) instanceof ServerPlayer w) {
+                Grudge.award(w, "fortress");
+            }
+        }
+    }
+
+    /** Banners, gun crews, the officer at his (maybe new) post, the garrison, nobody stuck in a new wall. */
+    private static void afterBuild(ServerLevel level, FortData data, FortData.Fort f) {
+        FortPlans.Plan plan = FortPlans.get(built(f));
+        Rotation rot = f.rotation();
+        FortPlans.banners(level, f.base, rot, plan, f.fallen);
+        FortBuilder.crews(level, f, f.fallen ? PirateCannonBlockEntity.Crew.PIRATE : PirateCannonBlockEntity.Crew.NAVY);
+        if (!f.fallen) {
+            NavyOfficerEntity o = officer(level, f);
+            BlockPos post = officerPost(f);
+            if (o != null) {
+                o.moveTo(post.getX() + 0.5, post.getY(), post.getZ() + 0.5, o.getYRot(), 0.0F);
+                o.getNavigation().stop();
+                o.restrictTo(post, 4);
+                o.getPersistentData().putLong(FORT_KEY, f.base.asLong());
+                o.getPersistentData().putInt(ROT_KEY, Math.max(0, f.rot));
+            } else {
+                spawnOfficer(level, data, f);
+            }
+            refillGarrison(level, f);
+        }
+        List<FortPlans.Marker> guards = plan.all("guard");
+        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, box(f, 4), e -> e.isAlive() && e.isInWall())) {
+            if (guards.isEmpty()) break;
+            BlockPos to = FortPlans.world(f.base, rot, guards.get(level.random.nextInt(guards.size())).pos());
+            e.teleportTo(to.getX() + 0.5, to.getY(), to.getZ() + 0.5);
+        }
+    }
+
+    /** Which way the sea is from this fort: the plan's north is turned that way. */
+    private static int seaRotation(ServerLevel level, BlockPos base) {
+        Direction[] dirs = {Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST};
+        int best = 0, bestScore = -1;
+        for (int i = 0; i < 4; i++) {
+            int score = 0;
+            for (int d = 10; d <= 40; d += 3) {
+                for (int side = -6; side <= 6; side += 6) {
+                    BlockPos p = base.relative(dirs[i], d).relative(dirs[i].getClockWise(), side);
+                    BlockPos top = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, p);
+                    if (level.getBlockState(top.below()).is(Blocks.WATER)) score++;
+                }
+            }
+            if (score > bestScore) {
+                bestScore = score;
+                best = i;
+            }
+        }
+        return best;     // NONE, CLOCKWISE_90 (north -> east), CLOCKWISE_180, COUNTERCLOCKWISE_90 (north -> west)
     }
 
     @Nullable
@@ -279,7 +433,15 @@ public final class Forts {
     }
 
     private static AABB box(FortData.Fort f, double grow) {
-        return new AABB(f.base).inflate(FortBuilder.R + grow, 8 + grow, FortBuilder.R + grow);
+        int r = radius(f);
+        BlockPos b = f.base;
+        return new AABB(b.getX() - r - grow, b.getY() - 4 - grow, b.getZ() - r - grow, b.getX() + r + 1 + grow, b.getY() + 34 + grow,
+                b.getZ() + r + 1 + grow);
+    }
+
+    private static BlockPos officerPost(FortData.Fort f) {
+        FortPlans.Marker m = FortPlans.get(built(f)).marker("officer");
+        return m == null ? f.center() : FortPlans.world(f.base, f.rotation(), m.pos());
     }
 
     // ------------------------------------------------------------------ a raid on the fort
@@ -305,16 +467,20 @@ public final class Forts {
                 tell(level, f, "message.thieves_tides.fort.ship", ChatFormatting.DARK_RED, ship.shipName());
             }
         }
-        BlockPos landing = PirateRaids.findLanding(level, center, level.random);
-        if (landing == null) landing = PirateRaids.standableNear(level, center.offset(0, 0, FortBuilder.R + 12), level.random, 10);
-        if (landing == null) landing = center.offset(0, 0, FortBuilder.R + 3);
+        // the rest march up from the land side (the plan's south)
+        Rotation rot = f.rotation();
+        int r = radius(f);
+        BlockPos land = FortPlans.world(f.base, rot, new BlockPos(0, 0, r + 12));
+        BlockPos landing = PirateRaids.standableNear(level, land, level.random, 8);
+        if (landing == null) landing = PirateRaids.findLanding(level, center, level.random);
+        if (landing == null) landing = land.above();
         for (EntityType<? extends PirateEntity> type : types) {
             PirateEntity pirate = type.create(level);
             if (pirate == null) continue;
             BlockPos spot = PirateRaids.spotNear(level, landing, level.random);
             pirate.moveTo(spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5, level.random.nextFloat() * 360.0F, 0.0F);
             pirate.finalizeSpawn(level, level.getCurrentDifficultyAt(spot), MobSpawnType.EVENT, null, null);
-            pirate.startRaid(center, landing);
+            pirate.startRaid(officerPost(f), landing);
             level.addFreshEntity(pirate);
         }
         f.raid = true;
@@ -357,18 +523,13 @@ public final class Forts {
         data.setDirty();
         tell(level, f, "message.thieves_tides.fort.repelled", ChatFormatting.GOLD, f.repelled, f.threat);
         level.playSound(null, f.center(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 1.5F, 1.0F);
-        // the spoils, in the courtyard
+        // the spoils, at the fort's spoils spot
         String tier = f.threat <= 2 ? "small" : f.threat <= 4 ? "medium" : f.threat <= 7 ? "large" : "huge";
-        BlockPos chest = null;
-        for (int[] o : new int[][]{{-4, 2}, {4, 2}, {-3, 4}, {3, 4}, {0, 4}}) {
-            BlockPos p = f.base.offset(o[0], 1, o[1]);
-            if (level.getBlockState(p).isAir()) {
-                chest = p;
-                break;
-            }
-        }
-        if (chest != null) {
-            level.setBlock(chest, Blocks.CHEST.defaultBlockState().setValue(net.minecraft.world.level.block.ChestBlock.FACING, Direction.SOUTH), 3);
+        FortPlans.Marker m = FortPlans.get(built(f)).marker("reward");
+        BlockPos chest = m == null ? null : FortPlans.world(f.base, f.rotation(), m.pos());
+        if (chest != null && !level.getBlockState(chest).isAir()) chest = chest.above();
+        if (chest != null && level.getBlockState(chest).isAir()) {
+            level.setBlock(chest, Blocks.CHEST.defaultBlockState(), 3);
             RandomizableContainerBlockEntity.setLootTable(level, level.random, chest, ThievesTides.id("chests/" + tier + "/pirate_hoard"));
         }
         for (ServerPlayer p : level.players()) {
@@ -384,14 +545,15 @@ public final class Forts {
         f.raid = false;
         f.fallen = true;
         f.officer = null;
+        f.job = null;
         data.setDirty();
-        FortBuilder.flag(level, f.base, true);
-        FortBuilder.cannons(level, f, PirateCannonBlockEntity.Crew.PIRATE);
+        FortPlans.banners(level, f.base, f.rotation(), FortPlans.get(built(f)), true);
+        FortBuilder.crews(level, f, PirateCannonBlockEntity.Crew.PIRATE);
         // the raiders settle in, and a captain takes command
         for (PirateEntity p : level.getEntitiesOfClass(PirateEntity.class, box(f, 30), PirateEntity::isRaider)) p.discard();
         List<EntityType<? extends PirateEntity>> garrison = new ArrayList<>();
         garrison.add(f.threat >= 6 ? ThievesTides.GRAND_CORSAIR.get() : ThievesTides.PIRATE_CAPTAIN.get());
-        for (int i = 0; i < 3 + f.threat / 2; i++) garrison.add(i % 3 == 1 ? ThievesTides.PIRATE_GUNNER.get() : ThievesTides.PIRATE.get());
+        for (int i = 0; i < 3 + f.threat / 2 + built(f) / 3; i++) garrison.add(i % 3 == 1 ? ThievesTides.PIRATE_GUNNER.get() : ThievesTides.PIRATE.get());
         for (EntityType<? extends PirateEntity> type : garrison) {
             Mob m = spawnInFort(level, f, type);
             if (m != null) m.addTag(PIRATE_TAG);
@@ -409,10 +571,7 @@ public final class Forts {
         f.nextRaid = level.getGameTime() + interval();
         f.warned = false;
         data.setDirty();
-        FortBuilder.flag(level, f.base, false);
-        FortBuilder.cannons(level, f, PirateCannonBlockEntity.Crew.NAVY);
-        spawnOfficer(level, data, f);
-        refillGarrison(level, f);
+        afterBuild(level, data, f);
         tell(level, f, "message.thieves_tides.fort.retaken", ChatFormatting.AQUA);
         for (ServerPlayer p : level.players()) {
             if (p.distanceToSqr(f.center().getCenter()) < 64 * 64 && !p.isSpectator()) {
@@ -426,28 +585,28 @@ public final class Forts {
 
     @Nullable
     private static Mob spawnInFort(ServerLevel level, FortData.Fort f, EntityType<? extends Mob> type) {
-        int[][] spots = {{-4, 4}, {4, -4}, {4, 4}, {-4, -4}, {-5, 0}, {5, 0}, {0, -5}, {0, 5}, {-3, 5}, {3, 5}, {-5, -3}, {5, -3}};
-        int[] o = spots[level.random.nextInt(spots.length)];
-        BlockPos pos = f.base.offset(o[0], 1, o[1]);
+        List<FortPlans.Marker> guards = FortPlans.get(built(f)).all("guard");
+        BlockPos pos = guards.isEmpty() ? f.center()
+                : FortPlans.world(f.base, f.rotation(), guards.get(level.random.nextInt(guards.size())).pos());
         Mob mob = type.create(level);
         if (mob == null) return null;
         mob.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, level.random.nextFloat() * 360.0F, 0.0F);
         mob.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.EVENT, null, null);
         mob.setPersistenceRequired();
-        if (mob instanceof PathfinderMob pm) pm.restrictTo(f.center(), FortBuilder.R);
+        if (mob instanceof PathfinderMob pm) pm.restrictTo(f.center(), radius(f));
         level.addFreshEntity(mob);
         level.sendParticles(ParticleTypes.CLOUD, pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, 8, 0.3, 0.5, 0.3, 0.02);
         return mob;
     }
 
-    /** Back to full strength: 4 sailors, +2 per garrison level, and a commander at the top level. */
+    /** Back to full strength: 3 sailors at the outpost, one more per level, and a commander from the citadel on. */
     public static void refillGarrison(ServerLevel level, FortData.Fort f) {
-        if (f.fallen) return;
+        if (f.fallen || f.builtLevel <= 0) return;
         List<NavyEntity> guards = level.getEntitiesOfClass(NavyEntity.class, box(f, 3), n -> n.isAlive() && !(n instanceof NavyOfficerEntity));
         boolean commander = guards.stream().anyMatch(n -> n instanceof dev.thievestides.entity.NavyCommanderEntity);
         int missing = garrisonSize(f) - guards.size();
         for (int i = 0; i < missing; i++) {
-            EntityType<? extends Mob> type = f.garrison >= MAX_LEVEL && !commander ? ThievesTides.NAVY_COMMANDER.get()
+            EntityType<? extends Mob> type = built(f) >= 7 && !commander ? ThievesTides.NAVY_COMMANDER.get()
                     : (guards.size() + i) % 2 == 0 ? ThievesTides.MARINE.get() : ThievesTides.NAVY_SWORDSMAN.get();
             if (type == ThievesTides.NAVY_COMMANDER.get()) commander = true;
             Mob m = spawnInFort(level, f, type);
@@ -458,12 +617,13 @@ public final class Forts {
     private static void spawnOfficer(ServerLevel level, FortData data, FortData.Fort f) {
         NavyOfficerEntity o = ThievesTides.NAVY_OFFICER.get().create(level);
         if (o == null) return;
-        BlockPos pos = f.center();
+        BlockPos pos = officerPost(f);
         o.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 180.0F, 0.0F);
         o.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.EVENT, null, null);
         o.setPersistenceRequired();
-        o.restrictTo(pos, 5);
+        o.restrictTo(pos, 4);
         o.getPersistentData().putLong(FORT_KEY, f.base.asLong());
+        o.getPersistentData().putInt(ROT_KEY, Math.max(0, f.rot));
         level.addFreshEntity(o);
         f.officer = o.getUUID();
         f.officerLostAt = 0;

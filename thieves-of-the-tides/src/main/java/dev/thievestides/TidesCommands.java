@@ -30,6 +30,19 @@ public final class TidesCommands {
                     return 1;
                 })));
         event.getDispatcher().register(Commands.literal("tides").requires(s -> s.hasPermission(2))
+                .then(Commands.literal("fort")
+                        .then(Commands.literal("level").then(Commands.argument("level", IntegerArgumentType.integer(1, 10)).executes(ctx -> {
+                            boolean ok = dev.thievestides.fort.Forts.commandLevel(ctx.getSource().getPlayerOrException(), IntegerArgumentType.getInteger(ctx, "level"));
+                            if (ok) ctx.getSource().sendSuccess(() -> Component.translatable("commands.thieves_tides.fort.level"), true);
+                            else ctx.getSource().sendFailure(Component.translatable("commands.thieves_tides.fort.none"));
+                            return ok ? 1 : 0;
+                        })))
+                        .then(Commands.literal("raid").executes(ctx -> {
+                            boolean ok = dev.thievestides.fort.Forts.commandRaid(ctx.getSource().getPlayerOrException());
+                            if (ok) ctx.getSource().sendSuccess(() -> Component.translatable("commands.thieves_tides.fort.raid"), true);
+                            else ctx.getSource().sendFailure(Component.translatable("commands.thieves_tides.fort.none"));
+                            return ok ? 1 : 0;
+                        })))
                 .then(Commands.literal("raid").executes(ctx -> raid(ctx.getSource(), false))
                         .then(Commands.literal("direct").executes(ctx -> raid(ctx.getSource(), true))))
                 .then(Commands.literal("ship").then(Commands.argument("class", StringArgumentType.word())

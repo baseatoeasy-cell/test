@@ -42,8 +42,22 @@ public class NavyFortStructure extends Structure {
             }
         }
         if (!water) return Optional.empty();
+        // the guns face the sea: the plan's north turned towards the lowest sea floor (N, E, S, W = turns 0..3)
+        int[][] dirs = {{0, -1}, {1, 0}, {0, 1}, {-1, 0}};
+        int rot = 0, lowest = Integer.MAX_VALUE;
+        for (int i = 0; i < 4; i++) {
+            int sum = 0;
+            for (int d = 14; d <= 30; d += 8) {
+                sum += gen.getFirstOccupiedHeight(x + dirs[i][0] * d, z + dirs[i][1] * d, Heightmap.Types.OCEAN_FLOOR_WG, ctx.heightAccessor(), ctx.randomState());
+            }
+            if (sum < lowest) {
+                lowest = sum;
+                rot = i;
+            }
+        }
         BlockPos base = new BlockPos(x, h, z);
-        return Optional.of(new GenerationStub(base, builder -> builder.addPiece(new NavyFortPiece(base))));
+        int turn = rot;
+        return Optional.of(new GenerationStub(base, builder -> builder.addPiece(new NavyFortPiece(base, turn))));
     }
 
     @Override
