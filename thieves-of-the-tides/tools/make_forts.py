@@ -1267,6 +1267,21 @@ def illuminate(p):
     return placed
 
 
+def settle_ground(p):
+    """A path under a block turns to dirt in the game (and grass to dirt): put what the game would keep, so the fort reads
+    100 % whole when nothing is broken."""
+    for (x, y, z), st in list(p.b.items()):
+        n = fortcheck.name(st)
+        if n not in ("dirt_path", "grass_block"):
+            continue
+        above = p.get(x, y + 1, z)
+        na = fortcheck.name(above) if above != AIR else "air"
+        if na in ("air", "torch", "wall_torch", "ladder", "lever", "tripwire", "redstone_wire") or any(
+                k in na for k in ("carpet", "banner", "button", "sign", "pressure_plate", "rail", "flower", "grass", "fern")):
+            continue
+        p.set(x, y, z, "minecraft:packed_mud" if n == "dirt_path" else "minecraft:dirt")
+
+
 def gunner_posts(p):
     """Where a sailor stands to serve each gun (#gunner, beside the breech): the garrison mans the guns from there."""
     for k in [k for k, m in p.markers.items() if m == "#gunner"]:
@@ -1370,6 +1385,7 @@ def build_all():
         open_fire_lines(p)
         illuminate(p)
         gunner_posts(p)
+        settle_ground(p)
         connect(p)
         plans.append(p)
     return plans
