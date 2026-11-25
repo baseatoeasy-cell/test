@@ -38,7 +38,7 @@ public class TidesGameTests {
     }
 
     private static void overboard(GameTestHelper h, int x, int z) {
-        PirateEntity p = h.spawn(ThievesTides.PIRATE.get(), x + 0.5, 3.0, z + 0.5);
+        PirateEntity p = h.spawn(ThievesTides.PIRATE.get(), x + 0.5F, 3.0F, z + 0.5F);
         p.setHome(h.absolutePos(new BlockPos(7, 6, 12)), 3);
         h.succeedWhen(() -> {
             h.assertTrue(p.isAlive(), "the pirate died");
