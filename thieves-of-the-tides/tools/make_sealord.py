@@ -601,7 +601,7 @@ def build_anims():
     # draw: the right hand crosses to the hilt on the left hip, pulls the blade out up and across, and down into guard.
     # The sabre leaves the scabbard at tick 9 (SeaLordModel shows it in the hand from then on).
     reach = dict(rest_arms, **{"torso": (0.08, 0.35, 0), "chest": (0.05, 0.25, 0), "head": (0.1, -0.3, 0),
-                               "arm_r": (-0.55, 0.9, -0.25), "forearm_r": (-1.2, 0.3, 0), "hand_r": (0.3, 0, 0.6),
+                               "arm_r": (-0.45, 0.1, -0.85), "forearm_r": (-0.95, 0, 0), "hand_r": (0.9, 0, 0.3),
                                "arm_l": (0.25, 0, -0.35)})
     pull = dict(rest_arms, **{"torso": (-0.06, -0.25, 0), "chest": (-0.08, -0.2, 0), "head": (-0.12, -0.15, 0),
                               "arm_r": (-2.25, -0.35, -0.2), "forearm_r": (-0.35, 0, 0), "hand_r": (0.2, 0, 0.3),
