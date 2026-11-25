@@ -67,6 +67,31 @@ public class TidesGameTests {
         overboard(h, 12, 1);
     }
 
+    /** The Lord of the Seas: draws, cuts, sheathes; dies on his knees and is taken by the sea after 3 seconds. */
+    @GameTest(template = "test_basin", timeoutTicks = 200)
+    public static void seaLordActsAndDies(GameTestHelper h) {
+        for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) h.setBlock(x, 0, z, Blocks.STONE);
+        dev.thievestides.entity.SeaLordEntity lord = h.spawn(ThievesTides.SEA_LORD.get(), 8.5F, 1.0F, 8.5F);
+        lord.setCalm(true);
+        h.runAtTickTime(2, () -> {
+            h.assertFalse(lord.drawn(), "the sabre should start in its scabbard");
+            lord.play(dev.thievestides.entity.SeaLordEntity.DRAW);
+        });
+        h.runAtTickTime(32, () -> {
+            h.assertTrue(lord.drawn() && lord.action() < 0, "the draw did not end with the sabre out");
+            lord.play(dev.thievestides.entity.SeaLordEntity.ATTACK2);
+        });
+        h.runAtTickTime(64, () -> {
+            h.assertTrue(lord.action() < 0, "the cut did not end");
+            lord.kill();
+        });
+        h.runAtTickTime(100, () -> h.assertTrue(lord.isAlive() == false && !lord.isRemoved(), "he should still be kneeling, dying"));
+        h.runAtTickTime(140, () -> {
+            h.assertTrue(lord.isRemoved(), "the sea should have taken him");
+            h.succeed();
+        });
+    }
+
     @GameTest(template = "test_basin", timeoutTicks = 400)
     public static void pirateInCornerClimbsOut(GameTestHelper h) {
         // the screen of 25/11: against the side of a landing, in the corner with the quay wall
