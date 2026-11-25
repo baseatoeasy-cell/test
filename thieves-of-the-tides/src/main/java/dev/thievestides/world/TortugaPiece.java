@@ -203,6 +203,17 @@ public class TortugaPiece extends StructurePiece {
                 pirate.setPersistenceRequired();
                 level.addFreshEntityWithPassengers(pirate);
             }
+            case "guard" -> {
+                EntityType<? extends PirateEntity> type = "gunner".equals(m.arg()) ? ThievesTides.PIRATE_GUNNER.get() : ThievesTides.PIRATE.get();
+                PirateEntity g = type.create(level.getLevel());
+                if (g == null) return;
+                g.moveTo(w.getX() + 0.5, w.getY(), w.getZ() + 0.5, random.nextFloat() * 360.0F, 0.0F);
+                g.finalizeSpawn(level, level.getCurrentDifficultyAt(w), MobSpawnType.STRUCTURE, null, null);
+                g.addTag(Tortuga.RESIDENT);
+                g.addTag(Tortuga.GUARD);
+                g.setHome(w, 3);
+                level.addFreshEntityWithPassengers(g);
+            }
             case "artist" -> {
                 dev.thievestides.entity.CabaretArtistEntity a = ThievesTides.CABARET_ARTIST.get().create(level.getLevel());
                 if (a == null) return;
@@ -219,7 +230,24 @@ public class TortugaPiece extends StructurePiece {
                     Direction d = Direction.byName(a2.length > 1 ? a2[1] : "south");
                     yaw[i] = d == null ? 0.0F : rot.rotate(d).toYRot();
                 }
+                // the way up: the foot of the stairs, the stairs, the gallery, then before and inside each room's door
+                List<FortPlans.Marker> path = new ArrayList<>();
+                List<FortPlans.Marker> doors = new ArrayList<>();
+                for (FortPlans.Marker r : TortugaPlan.get().markers) {
+                    if (r.kind().equals("artist_path")) path.add(r);
+                    if (r.kind().equals("artist_door")) doors.add(r);
+                }
+                path.sort(java.util.Comparator.comparingInt(r -> Integer.parseInt(r.arg().trim())));
+                long[] way = new long[path.size()];
+                for (int i = 0; i < way.length; i++) way[i] = FortPlans.world(center, rot, path.get(i).pos()).asLong();
+                long[] door = new long[rooms.size() * 2];
+                for (FortPlans.Marker r : doors) {
+                    String[] a2 = r.arg().split(",");
+                    int k = Integer.parseInt(a2[0].trim()), i = Integer.parseInt(a2[1].trim());
+                    if (k * 2 + i < door.length) door[k * 2 + i] = FortPlans.world(center, rot, r.pos()).asLong();
+                }
                 a.settle(w, at, yaw, "dancer".equals(m.arg()) ? dev.thievestides.CabaretArtists.DANCER : dev.thievestides.CabaretArtists.SINGER);
+                a.setRoutes(way, door);
                 level.addFreshEntityWithPassengers(a);
             }
             case "tortuga_gun" -> {
@@ -268,6 +296,7 @@ public class TortugaPiece extends StructurePiece {
             int kind = switch (m.kind()) {
                 case "resident" -> "sit".equals(m.arg()) ? 8 : 0;
                 case "seat" -> 9;
+                case "guard" -> "gunner".equals(m.arg()) ? 7 : 6;
                 case "resident_gunner" -> "watch".equals(m.arg()) ? 2 : 1;
                 case "musician" -> 3 + switch (m.arg().split(",")[0]) {
                     case "piano" -> 0;

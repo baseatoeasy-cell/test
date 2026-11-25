@@ -49,6 +49,15 @@ public class ArtistScreen extends Screen {
     protected void init() {
         int x0 = (width - W) / 2 + LEFT + 8, y0 = (height - H) / 2, w = W - LEFT - 16;
         boolean can = !data.busy() && data.doubloons() >= data.price();
+        if (page == 2) {
+            addRenderableWidget(Button.builder(Component.translatable("gui.thieves_tides.artist.stop").withStyle(ChatFormatting.DARK_RED), b -> {
+                TidesNetwork.artistAction(data.artist(), TidesNetwork.ARTIST_STOP, 0);
+                onClose();
+            }).bounds(x0, y0 + H - 50, w, 18).build());
+            addRenderableWidget(Button.builder(Component.translatable("gui.thieves_tides.artist.go_on"), b -> onClose())
+                    .bounds(x0, y0 + H - 28, w, 18).build());
+            return;
+        }
         if (page == 0) {
             Button pay = addRenderableWidget(Button.builder(Component.translatable(singer() ? "gui.thieves_tides.artist.choose" : "gui.thieves_tides.artist.pay",
                     data.price()).withStyle(ChatFormatting.GOLD), b -> {
@@ -115,7 +124,9 @@ public class ArtistScreen extends Screen {
         PirateFrame.parchment(g, px, y0, x0 + W, y0 + H);
         boolean singer = singer();
         PirateFrame.heading(g, font, Component.translatable(singer ? "gui.thieves_tides.artist.singer" : "gui.thieves_tides.artist.dancer"), cx, y0 + 8, cw);
-        if (page == 0) {
+        if (page == 2) {
+            PirateFrame.text(g, font, Component.translatable("gui.thieves_tides.artist.stop_q"), cx, y0 + 24, cw, PirateFrame.INK);
+        } else if (page == 0) {
             int y = PirateFrame.text(g, font, Component.translatable(singer ? "talk.thieves_tides.artist.offer_singer" : "talk.thieves_tides.artist.offer_dancer"),
                     cx, y0 + 24, cw, PirateFrame.INK);
             y += 6;

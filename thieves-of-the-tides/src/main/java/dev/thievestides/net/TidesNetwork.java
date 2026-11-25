@@ -376,7 +376,7 @@ public final class TidesNetwork {
         }
     }
 
-    public static final int ARTIST_PAY = 0, ARTIST_CLOSE = 1;
+    public static final int ARTIST_PAY = 0, ARTIST_CLOSE = 1, ARTIST_STOP = 2;
 
     public static void sendArtist(ServerPlayer player, dev.thievestides.entity.CabaretArtistEntity artist, int page) {
         CHANNEL.send(net.minecraftforge.network.PacketDistributor.PLAYER.with(() -> player), new ArtistTalk(artist.getId(), page, artist.price(),

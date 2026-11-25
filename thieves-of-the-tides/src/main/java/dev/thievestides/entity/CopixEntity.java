@@ -176,8 +176,19 @@ public class CopixEntity extends PirateCaptainEntity implements Merchant {
 
     @Override
     public boolean hurt(DamageSource source, float amount) {
-        if (source.getEntity() instanceof Player p && !p.isCreative()) foes.add(p.getUUID());
+        if (source.getEntity() instanceof Player p && !p.isCreative()) {
+            foes.add(p.getUUID());
+            callGuards(p);
+        }
         return super.hurt(source, amount);
+    }
+
+    /** His guard falls on whoever attacks him. */
+    private void callGuards(Player foe) {
+        for (PirateEntity g : level().getEntitiesOfClass(PirateEntity.class, getBoundingBox().inflate(32.0, 12.0, 32.0),
+                q -> q.isAlive() && q.getTags().contains(Tortuga.GUARD))) {
+            if (g.getTarget() == null) g.setTarget(foe);
+        }
     }
 
     // ------------------------------------------------------------------ the dash
@@ -276,15 +287,31 @@ public class CopixEntity extends PirateCaptainEntity implements Merchant {
         int wanted = 0;
         java.util.List<Long> seats = new java.util.ArrayList<>();
         for (int i = 1; i < spots.length; i += 2) {
-            if (spots[i] < 9) wanted++;
+            if (spots[i] < 9 && spots[i] != 6 && spots[i] != 7) wanted++;
             if (spots[i] == 8 || spots[i] == 9) seats.add(spots[i - 1]);
+        }
+        for (int i = 0; i + 1 < spots.length; i += 2) {
+            int kind = (int) spots[i + 1];
+            if (kind != 6 && kind != 7) continue;
+            BlockPos at = BlockPos.of(spots[i]);
+            if (!level.isLoaded(at) || level.getNearestPlayer(at.getX(), at.getY(), at.getZ(), 12.0, false) != null) continue;
+            if (!level.getEntitiesOfClass(PirateEntity.class, new net.minecraft.world.phys.AABB(at).inflate(6.0, 3.0, 6.0),
+                    q -> q.getTags().contains(Tortuga.GUARD) && q.isAlive() && (q instanceof PirateGunnerEntity) == (kind == 7)).isEmpty()) continue;
+            Mob m = (kind == 7 ? ThievesTides.PIRATE_GUNNER.get() : ThievesTides.PIRATE.get()).create(level);
+            if (!(m instanceof PirateEntity g)) continue;
+            g.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 180.0F, 0.0F);
+            g.finalizeSpawn(level, level.getCurrentDifficultyAt(at), MobSpawnType.EVENT, null, null);
+            g.addTag(Tortuga.RESIDENT);
+            g.addTag(Tortuga.GUARD);
+            g.setHome(at, 3);
+            level.addFreshEntity(g);
         }
         int tries = 3;
         for (int i = 0; i < spots.length && tries > 0; i += 2) {
             int k = (int) ((i / 2 + tickCount / 1200) % (spots.length / 2)) * 2;
             BlockPos at = BlockPos.of(spots[k]);
             int kind = (int) spots[k + 1];
-            if (kind == 9) continue;
+            if (kind == 9 || kind == 6 || kind == 7) continue;
             if (!level.isLoaded(at) || level.getNearestPlayer(at.getX(), at.getY(), at.getZ(), 20.0, false) != null) continue;
             if (kind >= 10) {
                 if (!level.getEntitiesOfClass(TortugaTraderEntity.class, new net.minecraft.world.phys.AABB(at).inflate(5.0)).isEmpty()) continue;
@@ -403,6 +430,7 @@ public class CopixEntity extends PirateCaptainEntity implements Merchant {
                 if (player.isCreative() || player.isSpectator()) return;
                 foes.add(player.getUUID());
                 setTarget(player);
+                callGuards(player);
                 player.sendSystemMessage(Component.translatable("talk.thieves_tides.say", getDisplayName(),
                         Component.translatable("talk.thieves_tides.copix.challenged")).withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD));
                 playSound(SoundEvents.RAVAGER_ROAR, 1.4F, 1.0F);

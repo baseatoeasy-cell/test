@@ -64,6 +64,8 @@ public class PianoBlockEntity extends BlockEntity {
     private long songStart;
     /** A player asked for this tune: it is played once, then the pianist goes back to his own list. */
     private boolean requested;
+    /** Silence asked for on the menu: the pianist does not play again until then (a whole day), or until a tune is asked for. */
+    private long silentUntil;
 
     public PianoBlockEntity(BlockPos pos, BlockState state) {
         super(ThievesTides.PIANO_BE.get(), pos, state);
@@ -78,6 +80,7 @@ public class PianoBlockEntity extends BlockEntity {
         if (level == null || tune < -1 || tune >= Songs.PIANO.length) return;
         start((ServerLevel) level, tune);
         requested = tune >= 0;
+        silentUntil = tune < 0 ? level.getGameTime() + 24000L : 0L;
         if (tune >= 0) {
             player.displayClientMessage(Component.translatable("message.thieves_tides.piano.playing",
                     Component.translatable("song.thieves_tides.piano." + tune)).withStyle(ChatFormatting.GOLD, ChatFormatting.ITALIC), true);
@@ -127,7 +130,7 @@ public class PianoBlockEntity extends BlockEntity {
             List<PirateEntity> band = level.getEntitiesOfClass(PirateEntity.class, new AABB(pos).inflate(12.0, 4.0, 12.0),
                     p -> p.isAlive() && p.role() != 0 && !p.isAggressive());
             boolean pianist = band.stream().anyMatch(p -> p.role() == Seafarer.ROLE_PIANO && p.distanceToSqr(c) < 3.5 * 3.5);
-            boolean audience = level.getNearestPlayer(c.x, c.y, c.z, 40.0, false) != null;
+            boolean audience = level.getNearestPlayer(c.x, c.y, c.z, 40.0, false) != null && now >= piano.silentUntil;
             if (piano.song >= 0 && now - piano.songStart >= Songs.PIANO[piano.song]) {
                 // the tune is over: the pianist plays the next one of his list, or the piano falls silent
                 int next = pianist && audience ? (piano.song + 1) % Songs.PIANO.length : -1;
@@ -184,6 +187,7 @@ public class PianoBlockEntity extends BlockEntity {
         super.saveAdditional(tag);
         tag.putInt("Song", song);
         tag.putLong("SongStart", songStart);
+        tag.putLong("SilentUntil", silentUntil);
     }
 
     @Override
@@ -191,5 +195,6 @@ public class PianoBlockEntity extends BlockEntity {
         super.load(tag);
         song = tag.contains("Song") ? tag.getInt("Song") : -1;
         songStart = tag.getLong("SongStart");
+        silentUntil = tag.getLong("SilentUntil");
     }
 }

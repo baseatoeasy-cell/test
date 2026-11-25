@@ -62,6 +62,12 @@ public class CabaretArtistEntity extends PathfinderMob {
     @Nullable private UUID customer;
     private int song;
     private int stateTicks;
+    /** The way up to the rooms: shared steps, then two per room (before its door, inside). */
+    private long[] path = new long[0];
+    private long[] doors = new long[0];
+    private int step;
+    private double lastDist = Double.MAX_VALUE;
+    private int stuck;
 
     public CabaretArtistEntity(EntityType<? extends CabaretArtistEntity> type, Level level) {
         super(type, level);
@@ -127,6 +133,47 @@ public class CabaretArtistEntity extends PathfinderMob {
         restrictTo(post, 5);
     }
 
+    public void setRoutes(long[] path, long[] doors) {
+        this.path = path;
+        this.doors = doors;
+    }
+
+    /** The steps from the hall to the spot of room k. */
+    private BlockPos[] route(int k) {
+        java.util.List<BlockPos> out = new java.util.ArrayList<>();
+        for (long l : path) out.add(BlockPos.of(l));
+        if (doors.length >= k * 2 + 2) {
+            if (doors[k * 2] != 0L) out.add(BlockPos.of(doors[k * 2]));
+            if (doors[k * 2 + 1] != 0L) out.add(BlockPos.of(doors[k * 2 + 1]));
+        }
+        out.add(BlockPos.of(rooms[k]));
+        return out.toArray(new BlockPos[0]);
+    }
+
+    /** Walks towards a point; true once there. Hops over what blocks her if she makes no headway for three seconds. */
+    private boolean walkTo(BlockPos to, double speed) {
+        Vec3 at = Vec3.atBottomCenterOf(to);
+        double dx = at.x - getX(), dz = at.z - getZ();
+        double d = Math.sqrt(dx * dx + dz * dz);
+        if (d < 0.9 && Math.abs(at.y - getY()) < 1.6) {
+            stuck = 0;
+            lastDist = Double.MAX_VALUE;
+            return true;
+        }
+        if (!getNavigation().isInProgress() || tickCount % 20 == 0) getNavigation().moveTo(at.x, at.y, at.z, speed);
+        if (d < lastDist - 0.3) {
+            lastDist = d;
+            stuck = 0;
+        } else if (++stuck > 60) {
+            stuck = 0;
+            lastDist = Double.MAX_VALUE;
+            getNavigation().stop();
+            moveTo(at.x, at.y, at.z, getYRot(), 0.0F);
+            return true;
+        }
+        return false;
+    }
+
     public int price() {
         return kind() == CabaretArtists.SINGER ? CabaretArtists.SINGER_PRICE : CabaretArtists.DANCER_PRICE;
     }
@@ -167,8 +214,12 @@ public class CabaretArtistEntity extends PathfinderMob {
     @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
         if (!(player instanceof ServerPlayer sp)) return InteractionResult.SUCCESS;
-        if (state() != IDLE && sp.getUUID().equals(customer)) {
-            say(sp, "follow");
+        if (state() != IDLE && state() != RETURNING && sp.getUUID().equals(customer)) {
+            TidesNetwork.sendArtist(sp, this, 2);           // "shall she stop?"
+            return InteractionResult.CONSUME;
+        }
+        if (state() != IDLE) {
+            say(sp, "busy");
             return InteractionResult.CONSUME;
         }
         getNavigation().stop();
@@ -183,6 +234,14 @@ public class CabaretArtistEntity extends PathfinderMob {
     }
 
     public void answer(ServerPlayer player, int action, int arg) {
+        if (action == TidesNetwork.ARTIST_STOP) {
+            if (player.getUUID().equals(customer) && state() != IDLE && state() != RETURNING) {
+                stopMusic();
+                say(player, "stopped");
+                setState(RETURNING);
+            }
+            return;
+        }
         if (action != TidesNetwork.ARTIST_PAY || state() != IDLE) return;
         int free = freeRoom();
         if (free < 0) {
@@ -195,6 +254,7 @@ public class CabaretArtistEntity extends PathfinderMob {
         }
         customer = player.getUUID();
         room = free;
+        step = 0;
         song = Mth.clamp(arg, 0, Songs.SINGER.length - 1);
         setState(LEADING);
         say(player, kind() == CabaretArtists.SINGER ? "lead_singer" : "lead_dancer");
@@ -244,22 +304,16 @@ public class CabaretArtistEntity extends PathfinderMob {
                 }
             }
             case LEADING -> {
-                BlockPos to = BlockPos.of(rooms[room]);
-                Vec3 at = Vec3.atBottomCenterOf(to);
-                if (distanceToSqr(at) < 1.3 * 1.3) {
-                    getNavigation().stop();
-                    setState(WAITING);
-                } else if (guest.distanceToSqr(this) > 9 * 9) {
+                BlockPos[] way = route(room);
+                if (guest.distanceToSqr(this) > 10 * 10) {
                     // she waits for her guest, and looks back at him
                     getNavigation().stop();
                     getLookControl().setLookAt(guest);
+                    stuck = 0;
                     if (stateTicks % 200 == 100) say(guest, "this_way");
-                } else {
-                    if (!getNavigation().isInProgress() || tickCount % 40 == 0) getNavigation().moveTo(at.x, at.y, at.z, 0.62);
-                    if (stateTicks > 900 && level().getNearestPlayer(this, 6.0) == null) {
-                        // lost on the way: she knows a shortcut
-                        moveTo(at.x, at.y, at.z, roomYaw[room], 0.0F);
-                    }
+                } else if (step >= way.length || walkTo(way[step], 0.7) && ++step >= way.length) {
+                    getNavigation().stop();
+                    setState(WAITING);
                 }
             }
             case WAITING -> {
@@ -286,17 +340,17 @@ public class CabaretArtistEntity extends PathfinderMob {
             }
             case RETURNING -> {
                 customer = null;
-                room = -1;
                 if (post == null) {
                     setState(IDLE);
                     break;
                 }
-                Vec3 at = Vec3.atBottomCenterOf(post);
-                if (distanceToSqr(at) < 2.0 * 2.0) {
+                if (stateTicks == 1) step = room >= 0 && room < rooms.length ? route(room).length - 2 : -1;
+                // back the way she came, then to her place in the hall
+                if (step >= 0 && room >= 0 && room < rooms.length) {
+                    if (walkTo(route(room)[step], 0.6)) step--;
+                } else if (walkTo(post, 0.6)) {
+                    room = -1;
                     setState(IDLE);
-                } else {
-                    if (!getNavigation().isInProgress() || tickCount % 40 == 0) getNavigation().moveTo(at.x, at.y, at.z, 0.55);
-                    if (stateTicks > 900 && level().getNearestPlayer(this, 10.0) == null) moveTo(at.x, at.y, at.z, getYRot(), 0.0F);
                 }
             }
             default -> {
@@ -350,6 +404,8 @@ public class CabaretArtistEntity extends PathfinderMob {
         tag.putByte("Variant", (byte) variant());
         if (post != null) tag.putLong("Post", post.asLong());
         tag.putLongArray("Rooms", rooms);
+        tag.putLongArray("Path", path);
+        tag.putLongArray("Doors", doors);
         int[] yaws = new int[roomYaw.length];
         for (int i = 0; i < yaws.length; i++) yaws[i] = Math.round(roomYaw[i]);
         tag.putIntArray("RoomYaw", yaws);
@@ -365,6 +421,8 @@ public class CabaretArtistEntity extends PathfinderMob {
             restrictTo(post, 5);
         }
         rooms = tag.getLongArray("Rooms");
+        path = tag.getLongArray("Path");
+        doors = tag.getLongArray("Doors");
         int[] yaws = tag.getIntArray("RoomYaw");
         roomYaw = new float[rooms.length];
         for (int i = 0; i < roomYaw.length && i < yaws.length; i++) roomYaw[i] = yaws[i];

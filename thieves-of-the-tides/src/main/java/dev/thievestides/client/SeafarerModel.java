@@ -18,7 +18,7 @@ import org.jetbrains.annotations.Nullable;
 public class SeafarerModel<T extends Mob & Seafarer> extends HumanoidModel<T> {
     private static final int BEARD = 1, PONY = 2, EARRING = 4, FEATHER = 8, ONE_ARM = 32;
     @Nullable private final ModelPart beard, ponytail, earring, feather, feather2, cape, tailBack, tailL, tailR, tailFl, tailFr, sashTail,
-            knotR, knotL, sheathed, holstered, bottle, musketBack, scabbard, pack, stump, rags, fiddle, bow, lute, luteNeck;
+            knotR, knotL, sheathed, holstered, bottle, musketBack, scabbard, pack, stump, rags, fiddle, bow, lute, luteNeck, swig, swigR;
     private int flags;
     private boolean marineSword;
 
@@ -44,6 +44,8 @@ public class SeafarerModel<T extends Mob & Seafarer> extends HumanoidModel<T> {
         ModelPart holster = opt(body, "holster");
         holstered = holster == null ? null : opt(holster, "holstered");
         bottle = opt(body, "bottle");
+        swig = opt(leftArm, "swig");
+        swigR = opt(rightArm, "swig_r");
         musketBack = opt(body, "musket_back");
         pack = opt(body, "pack");
         stump = opt(body, "stump");
@@ -185,6 +187,8 @@ public class SeafarerModel<T extends Mob & Seafarer> extends HumanoidModel<T> {
         // ---- standing poses
         float p = entity.crew().progress(entity.tickCount, age - entity.tickCount);
         int anim = p < 0.0F ? 0 : entity.crew().anim;
+        show(swig, anim == Seafarer.DRINK);             // the bottle in the hand while he drinks
+        show(swigR, anim == Seafarer.DRINK);
         int role = entity.isAggressive() ? 0 : entity.role();
         show(fiddle, role == Seafarer.ROLE_FIDDLE);
         show(bow, role == Seafarer.ROLE_FIDDLE);

@@ -9,7 +9,8 @@ public final class CabaretArtists {
     public static final int SINGER_PRICE = 10, DANCER_PRICE = 15;
     /** Their names (made up). */
     public static final String[] NAMES = {"Rosalía", "Marisol", "Céleste", "Zélie", "Isabela", "Nayeli", "Ondine", "Perla", "Esmeralda", "Coralie",
-            "Solène", "Ambre", "Luna", "Inès", "Maëlys", "Carmen"};
+            "Solène", "Ambre", "Luna", "Inès", "Maëlys", "Carmen",
+            "Louna", "Daisy", "Estelle", "Megan", "Lana", "Mia K", "Sabrina"};
 
     private CabaretArtists() {}
 

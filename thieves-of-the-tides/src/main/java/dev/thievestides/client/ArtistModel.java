@@ -134,14 +134,15 @@ public class ArtistModel extends HumanoidModel<CabaretArtistEntity> {
             dance(b);
             flareAmt = flare(b) * 0.75F + Math.abs(sway(b)) * 2.0F;
         } else if (limbSwingAmount < 0.08F) {
-            // at rest: a hand on the hip, a little sway
+            // at rest: arms loose along the body, her weight on one hip, a little sway
             float s = Mth.sin(age * 0.05F);
-            leftArm.xRot = 0.15F;
-            leftArm.yRot = -0.35F;
-            leftArm.zRot = -0.75F;
-            rightArm.zRot = 0.08F + s * 0.03F;
-            body.zRot = s * 0.03F;
-            rightLeg.zRot = 0.06F;
+            leftArm.xRot = 0.05F + s * 0.03F;
+            leftArm.yRot = 0.0F;
+            leftArm.zRot = -0.07F - s * 0.02F;
+            rightArm.xRot = -0.05F - s * 0.03F;
+            rightArm.zRot = 0.07F + s * 0.02F;
+            body.zRot = s * 0.025F;
+            rightLeg.zRot = 0.05F;
             leftLeg.zRot = -0.02F;
         } else if (state == CabaretArtistEntity.LEADING && (int) (age / 40.0F) % 3 == 0) {
             // "this way": she beckons over her shoulder

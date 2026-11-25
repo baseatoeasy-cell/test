@@ -826,12 +826,22 @@ def instruments():
                                                                      Cube("lute_head", 9, -1, -0.7, 2, 2, 1, (0, 0, -0.1), mat="lute")])]
 
 
+def swig(right=False):
+    """A bottle of rum in the hand, shown only while drinking: held upside down along the forearm, so that raised to
+    the mouth its neck points at the lips."""
+    if right:
+        return [Part("swig_r", "right_arm", cubes=[Cube("swig_r_body", -2.0, 7.2, -4.4, 2, 3, 2, mat="bottle"),
+                                                    Cube("swig_r_neck", -1.5, 5.4, -3.9, 1, 2, 1, mat="bottle")])]
+    return [Part("swig", "left_arm", cubes=[Cube("swig_body", 0.0, 7.2, -4.4, 2, 3, 2, mat="bottle"),
+                                            Cube("swig_neck", 0.5, 5.4, -3.9, 1, 2, 1, mat="bottle")])]
+
+
 def style_pirate():
-    return base_parts(hat=0.28) + bootcuffs() + bandana() + extras() + sash() + scabbard(8) + bottle() + instruments()
+    return base_parts(hat=0.28) + bootcuffs() + bandana() + extras() + sash() + scabbard(8) + bottle() + instruments() + swig()
 
 
 def style_gunner():
-    return (base_parts() + round_hat(14, 3, feather=True) + extras() + sash(False) + holster() + bottle()
+    return (base_parts() + round_hat(14, 3, feather=True) + extras() + sash(False) + holster() + bottle() + swig()
             + [Part("pouch", "body", cubes=[Cube("pouch", 1, 6, -3, 2, 2, 1, (0.1, 0, -0.2), mat="leather")])])
 
 
@@ -843,7 +853,7 @@ def style_captain():
 def style_corsair():
     return (base_parts(0.4) + round_hat(18, 4, (-0.08, 0, 0.1), feather=True)
             + [Part("feather2", "hat_brim", (2.2, -1.5, 2.2), (-0.95, 0.5, 0.2), [Cube("feather2", 0, -10, -2, 0, 11, 8, mat="feather")])]
-            + extras() + beard(4) + sash() + tails(9) + cape(14, 21) + cuffs(0.8) + bootcuffs() + scabbard(11, (5.0, 9.5, 0.2)) + holster() + bottle()
+            + extras() + beard(4) + sash() + tails(9) + cape(14, 21) + cuffs(0.8) + bootcuffs() + scabbard(11, (5.0, 9.5, 0.2)) + holster() + bottle() + swig()
             + [Part("collar", "body", cubes=[Cube("collar", -5, -1, -3, 10, 3, 6, (0.2, 0, 0), mat="fur")]),
                Part("breastplate", "body", cubes=[Cube("breastplate", -4, 1, -2, 8, 8, 4, 0.8)]),
                Part("pauldron_r", "right_arm", (0, 0, 0), (0, 0, -0.12), [Cube("pauldron_r", -4, -3, -3, 5, 3, 6, (0.1, 0, -0.3), mat="pauldron")]),
@@ -888,7 +898,7 @@ def style_merchant():
 def style_copix():
     """Copix L'exterminateur: tricorne over a red scarf, long black mane and beard, bare arms, studded leather jerkin,
     crossed straps, red sash and ragged red cloth, four bottles of rum on the belt, a bandaged stump for a left arm."""
-    return (base_parts(0.4) + tricorne(False) + bandana() + extras() + beard(4) + sash() + bootcuffs() + scabbard(13, (5.0, 9.4, 0.2))
+    return (base_parts(0.4) + tricorne(False) + bandana() + extras() + beard(4) + sash() + bootcuffs() + scabbard(13, (5.0, 9.4, 0.2)) + swig(True)
             + [Part("mane", "head", (0, -6.0, 3.9), (0.16, 0, 0), [Cube("mane", -4, 0, 0, 8, 9, 1, (0.2, 0, 0.2), mat="hair")]),
                Part("lock_r", "head", (-3.6, -2.5, -1.0), (0, 0, 0.06), [Cube("lock_r", -1.5, 0, -1, 2, 9, 2, (-0.2, 0, 0), mat="hair")]),
                Part("lock_l", "head", (3.6, -2.5, -1.0), (0, 0, -0.06), [Cube("lock_l", -0.5, 0, -1, 2, 9, 2, (-0.2, 0, 0), mat="hair")]),
@@ -1061,7 +1071,7 @@ POSES = {
     "fiddle": {"left_arm": (-1.55, 0.55, 0), "right_arm": (-1.15, -0.15, 0), "head": (0.15, 0.35, 0.3)},
     "lute": {"left_arm": (-1.0, -0.3, -0.2), "right_arm": (-0.55, -0.5, 0), "head": (0.25, 0, 0)},
 }
-INSTRUMENT_PARTS = ("fiddle", "bow", "lute", "lute_neck")
+INSTRUMENT_PARTS = ("fiddle", "bow", "lute", "lute_neck", "swig", "swig_r")
 
 
 def main():
