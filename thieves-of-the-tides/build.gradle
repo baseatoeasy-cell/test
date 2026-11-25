@@ -22,6 +22,10 @@ minecraft {
         }
         client {}
         server { args '--nogui' }
+        // the game tests (src/main/java/dev/thievestides/test), run by the CI: gradlew runGameTestServer
+        gameTestServer {
+            property 'forge.enabledGameTestNamespaces', mod_id
+        }
     }
 }
 

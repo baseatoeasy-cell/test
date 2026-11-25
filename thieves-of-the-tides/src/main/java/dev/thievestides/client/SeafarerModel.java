@@ -84,6 +84,60 @@ public class SeafarerModel<T extends Mob & Seafarer> extends HumanoidModel<T> {
 
     /** Value going a -> b over [t0, t1] of the animation. */
     /** The musicians of the cabaret: at the piano (seated), with the fiddle under the chin, with the lute. */
+    /** Dancing to In Da Club (90 bpm): three ways of doing it, picked by who he is. */
+    private void dance(int style, float age) {
+        float b = age / (20.0F * 60.0F / 90.0F);            // in beats
+        float beat = Mth.sin(b * Mth.PI);                     // a half swing per beat
+        float bob = Math.abs(beat);
+        float bar = Mth.sin(b * Mth.PI * 0.5F);               // a whole swing over two beats
+        rightLeg.yRot = leftLeg.yRot = 0.0F;
+        switch (style) {
+            case 0 -> {
+                // the fist in the air on every beat, the other hand on the belt, nodding
+                rightArm.xRot = -2.55F - bob * 0.45F;
+                rightArm.yRot = -0.1F;
+                rightArm.zRot = 0.15F;
+                leftArm.xRot = -0.35F;
+                leftArm.zRot = -0.45F;
+                head.xRot = 0.05F + bob * 0.3F;
+                body.zRot = bar * 0.07F;
+                rightLeg.xRot = -beat * 0.18F;
+                leftLeg.xRot = beat * 0.18F;
+            }
+            case 1 -> {
+                // side steps, the arms swinging bent in front, the shoulders turning
+                rightArm.xRot = -0.85F + beat * 0.55F;
+                leftArm.xRot = -0.85F - beat * 0.55F;
+                rightArm.zRot = 0.2F;
+                leftArm.zRot = -0.2F;
+                body.yRot = bar * 0.35F;
+                head.yRot = bar * 0.25F;
+                head.xRot = bob * 0.18F;
+                rightLeg.zRot = 0.08F + Math.max(0.0F, bar) * 0.25F;
+                leftLeg.zRot = -0.08F + Math.min(0.0F, bar) * 0.25F;
+                rightLeg.xRot = leftLeg.xRot = 0.0F;
+            }
+            default -> {
+                // both hands up, waving from side to side
+                rightArm.xRot = -2.85F;
+                leftArm.xRot = -2.85F;
+                rightArm.zRot = 0.25F + bar * 0.35F;
+                leftArm.zRot = -0.25F + bar * 0.35F;
+                body.zRot = bar * 0.12F;
+                head.zRot = bar * 0.1F;
+                head.xRot = bob * 0.15F;
+                rightLeg.xRot = beat * 0.12F;
+                leftLeg.xRot = -beat * 0.12F;
+            }
+        }
+        // the knees give on every beat
+        float drop = bob * 1.2F;
+        head.y += drop;
+        body.y += drop;
+        rightArm.y += drop;
+        leftArm.y += drop;
+    }
+
     private void musician(int role, float age) {
         float beat = age * 0.31F;
         head.zRot = 0.0F;
@@ -194,6 +248,15 @@ public class SeafarerModel<T extends Mob & Seafarer> extends HumanoidModel<T> {
         show(bow, role == Seafarer.ROLE_FIDDLE);
         show(lute, role == Seafarer.ROLE_LUTE);
         show(luteNeck, role == Seafarer.ROLE_LUTE);
+        if (anim == 0 && entity instanceof dev.thievestides.entity.PirateEntity pe && pe.dancing()) {
+            show(fiddle, false);
+            show(bow, false);
+            show(lute, false);
+            show(luteNeck, false);
+            dance(entity.getId() % 3, age + entity.getId() * 3.7F);
+            hat.copyFrom(head);
+            return;
+        }
         if (role != 0 && anim == 0) {
             musician(role, age);
             hat.copyFrom(head);                 // the hat and the beard follow the head (the overlay is a separate part)

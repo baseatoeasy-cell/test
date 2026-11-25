@@ -66,6 +66,8 @@ public class PianoBlockEntity extends BlockEntity {
     private boolean requested;
     /** Silence asked for on the menu: the pianist does not play again until then (a whole day), or until a tune is asked for. */
     private long silentUntil;
+    /** The tune that makes the whole room dance (the piano's menu, third line: In Da Club). */
+    public static final int PARTY_SONG = 2;
 
     public PianoBlockEntity(BlockPos pos, BlockState state) {
         super(ThievesTides.PIANO_BE.get(), pos, state);
@@ -140,6 +142,13 @@ public class PianoBlockEntity extends BlockEntity {
                 piano.start(server, 0);
             } else if (piano.song >= 0 && !piano.requested && (!pianist || !audience)) {
                 piano.start(server, -1);
+            }
+        }
+        if (piano.song == PARTY_SONG && now % 20 == 10) {
+            // In Da Club: every pirate who can hear it dances (not Copix, not the pianist playing it)
+            for (PirateEntity p : level.getEntitiesOfClass(PirateEntity.class, new AABB(pos).inflate(32.0, 10.0, 32.0),
+                    p -> p.isAlive() && !(p instanceof dev.thievestides.entity.CopixEntity) && p.role() != Seafarer.ROLE_PIANO)) {
+                p.dance(now + 45);
             }
         }
         if (piano.song != 0 || now % STEP != 0) return;

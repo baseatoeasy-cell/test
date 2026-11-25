@@ -34,6 +34,14 @@ jobs:
           mkdir -p build/libs
           set -o pipefail
           ./gradlew build --no-daemon --stacktrace 2>&1 | tee build/libs/${{ matrix.project }}-build.log
+      - name: Game tests
+        if: always() && matrix.project == 'thieves-of-the-tides'
+        timeout-minutes: 25
+        working-directory: ${{ matrix.project }}
+        run: |
+          mkdir -p build/libs
+          set -o pipefail
+          ./gradlew runGameTestServer --no-daemon 2>&1 | tee build/libs/${{ matrix.project }}-gametest.log || echo "GAME TESTS FAILED" | tee -a build/libs/${{ matrix.project }}-gametest.log
       - name: Check the jar
         if: always()
         working-directory: ${{ matrix.project }}

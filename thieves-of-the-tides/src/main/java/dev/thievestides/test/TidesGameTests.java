@@ -1,0 +1,68 @@
+package dev.thievestides.test;
+
+import dev.thievestides.ThievesTides;
+import dev.thievestides.entity.PirateEntity;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraftforge.gametest.GameTestHolder;
+import net.minecraftforge.gametest.PrefixGameTestTemplate;
+
+/**
+ * Game tests, run by the CI (gradle runGameTestServer): a harbour basin like Tortuga's (water whose top block is at
+ * y 4, the quay one block higher, its top two blocks above the water's top block) and a pirate overboard in it.
+ */
+@GameTestHolder(ThievesTides.MODID)
+@PrefixGameTestTemplate(false)
+public class TidesGameTests {
+
+    /** Floor, walls, water x 1..14 / z 1..8 / y 1..4, quay z 9..14 up to y 5. */
+    private static void basin(GameTestHelper h, boolean landing) {
+        for (int x = 0; x < 16; x++) {
+            for (int z = 0; z < 16; z++) {
+                h.setBlock(x, 0, z, Blocks.STONE);
+                for (int y = 1; y <= 5; y++) {
+                    boolean wall = x == 0 || x == 15 || z == 0;
+                    boolean quay = z >= 9 && z <= 14;
+                    if (wall || quay) h.setBlock(x, y, z, Blocks.STONE_BRICKS);
+                    else if (z <= 8 && y <= 4) h.setBlock(x, y, z, Blocks.WATER);
+                }
+            }
+        }
+        if (landing) {
+            // Tortuga's landing: two plain blocks at the water's top level against the quay
+            h.setBlock(7, 4, 8, Blocks.MOSSY_STONE_BRICKS);
+            h.setBlock(8, 4, 8, Blocks.MOSSY_STONE_BRICKS);
+        }
+    }
+
+    private static void overboard(GameTestHelper h, int x, int z) {
+        PirateEntity p = h.spawn(ThievesTides.PIRATE.get(), x + 0.5, 3.0, z + 0.5);
+        p.setHome(h.absolutePos(new BlockPos(7, 6, 12)), 3);
+        h.succeedWhen(() -> {
+            h.assertTrue(p.isAlive(), "the pirate died");
+            h.assertFalse(p.isInWater(), "the pirate is still in the water at " + h.relativePos(p.blockPosition()));
+            h.assertTrue(p.getY() >= h.absolutePos(BlockPos.ZERO).getY() + 4.9, "the pirate is not out on the landing or the quay");
+        });
+    }
+
+    @GameTest(template = "test_basin", timeoutTicks = 400)
+    public static void pirateClimbsOutAtLanding(GameTestHelper h) {
+        basin(h, true);
+        overboard(h, 7, 3);
+    }
+
+    @GameTest(template = "test_basin", timeoutTicks = 400)
+    public static void pirateClimbsOutOfQuayWall(GameTestHelper h) {
+        basin(h, false);
+        overboard(h, 3, 4);
+    }
+
+    @GameTest(template = "test_basin", timeoutTicks = 400)
+    public static void pirateInCornerClimbsOut(GameTestHelper h) {
+        // the screen of 25/11: against the side of a landing, in the corner with the quay wall
+        basin(h, true);
+        overboard(h, 9, 8);
+    }
+}

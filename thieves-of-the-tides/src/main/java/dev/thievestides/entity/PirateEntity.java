@@ -66,6 +66,9 @@ public class PirateEntity extends Monster implements Seafarer {
     private static final EntityDataAccessor<Integer> VARIANT = SynchedEntityData.defineId(PirateEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Byte> CREW_FLAGS = SynchedEntityData.defineId(PirateEntity.class, EntityDataSerializers.BYTE);
     private static final EntityDataAccessor<Byte> ROLE = SynchedEntityData.defineId(PirateEntity.class, EntityDataSerializers.BYTE);
+    /** Dancing to the piano (In Da Club): until danceUntil, or until someone attacks him. */
+    private static final EntityDataAccessor<Boolean> DANCING = SynchedEntityData.defineId(PirateEntity.class, EntityDataSerializers.BOOLEAN);
+    private long danceUntil;
     private float roleYaw;
 
     private final CrewState crewState = new CrewState();
@@ -112,6 +115,7 @@ public class PirateEntity extends Monster implements Seafarer {
         entityData.define(VARIANT, 0);
         entityData.define(CREW_FLAGS, (byte) 0);
         entityData.define(ROLE, (byte) 0);
+        entityData.define(DANCING, false);
     }
 
     @Override
@@ -500,34 +504,34 @@ public class PirateEntity extends Monster implements Seafarer {
         return super.mobInteract(player, hand);
     }
 
-    /**
-     * Swimming against a quay, a landing or a bank whose top is at most a block and a half above him, with room to stand
-     * on it: he hauls himself up (a swimmer's kick alone never gets a mob out of the water).
-     */
-    private void climbOutOfWater() {
-        if (!isInWater() || !horizontalCollision || getVehicle() != null || getDeltaMovement().y > 0.2) return;
-        net.minecraft.core.Direction d = net.minecraft.core.Direction.fromYRot(getYRot());
-        for (int dy = 0; dy <= 1; dy++) {
-            BlockPos front = BlockPos.containing(getX() + d.getStepX() * 0.8, getY() + dy, getZ() + d.getStepZ() * 0.8);
-            var shape = level().getBlockState(front).getCollisionShape(level(), front);
-            if (shape.isEmpty()) continue;
-            double top = front.getY() + shape.max(net.minecraft.core.Direction.Axis.Y);
-            double rise = top - getY();
-            boolean room = level().getBlockState(front.above()).getCollisionShape(level(), front.above()).isEmpty()
-                    && level().getBlockState(front.above(2)).getCollisionShape(level(), front.above(2)).isEmpty();
-            if (rise > 0.2 && rise <= 1.5 && room) {
-                setDeltaMovement(d.getStepX() * 0.2, 0.5, d.getStepZ() * 0.2);
-                hasImpulse = true;
-            }
-            return;
+    public boolean dancing() {
+        return entityData.get(DANCING);
+    }
+
+    /** The piano plays the party tune: he dances (getting up from his seat) until the given time, unless he is fighting. */
+    public void dance(long until) {
+        if (getTarget() != null || isAggressive() || !isAlive() || isInWater()) return;
+        danceUntil = until;
+        if (!dancing()) {
+            entityData.set(DANCING, true);
+            if (getVehicle() instanceof SeatEntity) stopRiding();
         }
     }
 
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
+        if (dancing()) {
+            if (getTarget() != null || isAggressive() || level().getGameTime() > danceUntil) {
+                entityData.set(DANCING, false);
+            } else {
+                // he stays where he is and dances: nothing else moves him
+                getNavigation().stop();
+                getMoveControl().setWantedPosition(getX(), getY(), getZ(), 0.0);
+                return;
+            }
+        }
         if (getTarget() != null && getVehicle() instanceof SeatEntity) stopRiding();      // up from his chair to fight
-        climbOutOfWater();
         tickNightLife();
         if (role() != 0 && getTarget() == null && getLastHurtByMob() == null) {
             // a musician stays at his place and plays (the piano plays the tune, see PianoBlockEntity); the pianist on his bench
@@ -611,6 +615,10 @@ public class PirateEntity extends Monster implements Seafarer {
     @Override
     public boolean hurt(DamageSource source, float amount) {
         boolean hurt = super.hurt(source, amount);
+        if (hurt && !level().isClientSide && dancing()) {
+            danceUntil = 0L;
+            entityData.set(DANCING, false);              // attacked: the party is over for him
+        }
         if (hurt && source.getEntity() instanceof ServerPlayer player && !player.isCreative()) Grudge.offend(player);
         if (hurt && !level().isClientSide && source.getEntity() instanceof LivingEntity attacker && !(attacker instanceof PirateEntity)) {
             // The whole crew answers.
