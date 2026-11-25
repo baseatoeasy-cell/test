@@ -314,13 +314,13 @@ public class CopixEntity extends PirateCaptainEntity implements Merchant {
             if (kind == 9 || kind == 6 || kind == 7) continue;
             if (!level.isLoaded(at) || level.getNearestPlayer(at.getX(), at.getY(), at.getZ(), 20.0, false) != null) continue;
             if (kind >= 10) {
-                if (!level.getEntitiesOfClass(TortugaTraderEntity.class, new net.minecraft.world.phys.AABB(at).inflate(5.0)).isEmpty()) continue;
+                if (!level.getEntitiesOfClass(TortugaTraderEntity.class, new net.minecraft.world.phys.AABB(at).inflate(1.5)).isEmpty()) continue;
                 TortugaTraderEntity t = ThievesTides.TORTUGA_TRADER.get().create(level);
                 if (t == null) continue;
                 t.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, random.nextFloat() * 360.0F, 0.0F);
                 t.finalizeSpawn(level, level.getCurrentDifficultyAt(at), MobSpawnType.EVENT, null, null);
                 t.setKind(TortugaTrade.KINDS[Math.min(TortugaTrade.KINDS.length - 2, kind - 10)]);
-                t.setHome(at, 3);
+                t.setHome(at, 1);
                 level.addFreshEntity(t);
                 tries--;
             } else if (residents < wanted) {

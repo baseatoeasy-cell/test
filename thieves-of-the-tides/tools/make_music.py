@@ -265,7 +265,8 @@ PLACEHOLDERS = {
 
 
 def encode(wav_path, out):
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", wav_path, "-ac", "1", "-ar", "44100", "-c:a", "libvorbis", "-q:a", "3", out], check=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", wav_path, "-map_metadata", "-1", "-ac", "1", "-ar", "44100", "-c:a", "libvorbis", "-q:a", "3", out], check=True)
+    check_ogg(out)
 
 
 # The dance: 42 beats (seven figures of six) cut out of a longer recording, from a bar's first beat. Measured on
@@ -282,7 +283,20 @@ def encode_given(path, out, slot):
         length = 42 * 60.0 / DANCE_BPM
         cut = ["-ss", "%.3f" % DANCE_FROM, "-t", "%.3f" % length]
         af = "afade=t=in:d=0.15,afade=t=out:st=%.3f:d=1.2," % (length - 1.2) + af
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error"] + cut + ["-i", path, "-af", af, "-ac", "1", "-ar", "44100", "-c:a", "libvorbis", "-q:a", "2", out], check=True)
+    # only the sound: a cover picture in the mp3 would become a Theora video stream in the ogg, and Minecraft's
+    # decoder then plays nothing at all (the tracks with a cover were silent in the jar U)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error"] + cut + ["-i", path, "-map", "0:a:0", "-vn", "-sn", "-dn", "-map_metadata", "-1",
+                    "-af", af, "-ac", "1", "-ar", "44100", "-c:a", "libvorbis", "-q:a", "2", out], check=True)
+    check_ogg(out)
+
+
+def check_ogg(path):
+    """Exactly one stream, Vorbis, mono, 44.1 kHz: what Minecraft can play."""
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_name,channels,sample_rate", "-of", "json", path],
+                       capture_output=True, text=True, check=True)
+    streams = json.loads(r.stdout)["streams"]
+    if len(streams) != 1 or streams[0]["codec_name"] != "vorbis" or streams[0]["channels"] != 1:
+        raise SystemExit("%s: Minecraft cannot play this (%s)" % (path, streams))
 
 
 def duration(path):

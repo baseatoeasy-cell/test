@@ -500,10 +500,34 @@ public class PirateEntity extends Monster implements Seafarer {
         return super.mobInteract(player, hand);
     }
 
+    /**
+     * Swimming against a quay, a landing or a bank whose top is at most a block and a half above him, with room to stand
+     * on it: he hauls himself up (a swimmer's kick alone never gets a mob out of the water).
+     */
+    private void climbOutOfWater() {
+        if (!isInWater() || !horizontalCollision || getVehicle() != null || getDeltaMovement().y > 0.2) return;
+        net.minecraft.core.Direction d = net.minecraft.core.Direction.fromYRot(getYRot());
+        for (int dy = 0; dy <= 1; dy++) {
+            BlockPos front = BlockPos.containing(getX() + d.getStepX() * 0.8, getY() + dy, getZ() + d.getStepZ() * 0.8);
+            var shape = level().getBlockState(front).getCollisionShape(level(), front);
+            if (shape.isEmpty()) continue;
+            double top = front.getY() + shape.max(net.minecraft.core.Direction.Axis.Y);
+            double rise = top - getY();
+            boolean room = level().getBlockState(front.above()).getCollisionShape(level(), front.above()).isEmpty()
+                    && level().getBlockState(front.above(2)).getCollisionShape(level(), front.above(2)).isEmpty();
+            if (rise > 0.2 && rise <= 1.5 && room) {
+                setDeltaMovement(d.getStepX() * 0.2, 0.5, d.getStepZ() * 0.2);
+                hasImpulse = true;
+            }
+            return;
+        }
+    }
+
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
         if (getTarget() != null && getVehicle() instanceof SeatEntity) stopRiding();      // up from his chair to fight
+        climbOutOfWater();
         tickNightLife();
         if (role() != 0 && getTarget() == null && getLastHurtByMob() == null) {
             // a musician stays at his place and plays (the piano plays the tune, see PianoBlockEntity); the pianist on his bench
@@ -698,7 +722,7 @@ public class PirateEntity extends Monster implements Seafarer {
         if (tag.contains("PirateHome")) {
             home = NbtUtils.readBlockPos(tag.getCompound("PirateHome"));
             homeRadius = tag.getInt("PirateHomeRadius");
-            restrictTo(home, role() != 0 ? homeRadius : Math.max(8, homeRadius));
+            restrictTo(home, role() != 0 || this instanceof TortugaTraderEntity ? homeRadius : Math.max(8, homeRadius));
         }
     }
 }

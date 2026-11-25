@@ -273,7 +273,7 @@ public class TortugaPiece extends StructurePiece {
                 t.moveTo(w.getX() + 0.5, w.getY(), w.getZ() + 0.5, random.nextFloat() * 360.0F, 0.0F);
                 t.finalizeSpawn(level, level.getCurrentDifficultyAt(w), MobSpawnType.STRUCTURE, null, null);
                 t.setKind(m.arg());
-                t.setHome(w, 3);
+                t.setHome(w, 1);                       // behind his counter or his stall: he stays there
                 level.addFreshEntityWithPassengers(t);
             }
             case "copix" -> {

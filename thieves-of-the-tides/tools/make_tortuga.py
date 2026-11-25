@@ -1766,7 +1766,8 @@ def lair(p, L):
     for z in (z0 + 3, z0 + 5, z0 + 7):
         p.set(14, y + 1, z, STOOL % "east")
         p.mark(14, y + 1, z, "#resident[sit]" if z == z0 + 5 else "#seat")
-    p.mark(17, y + 1, z0 + 5, "#trader[tavern]")
+    p.mark(17, y + 1, z0 + 4, "#trader[tavern]")            # two barmen behind his bar
+    p.mark(17, y + 1, z0 + 7, "#trader[tavern]")
     for k in range(4):
         px_, pz_ = 15 + (k >> 1), -74 + (k & 1)
         p.set(px_, y + 1, pz_, "thieves_tides:piano[facing=east,part=%d]" % k)
@@ -2499,11 +2500,15 @@ def water_exits(p, L):
         if any(abs(x - a) + abs(z - b) < 10 for (a, b) in chosen):
             continue
         dx, dz = DIRS[d]
-        up = OPP[d]
-        p.set(x, 1, z, "minecraft:stone_brick_stairs[facing=%s,half=bottom]" % up)
-        p.set(x + dx, 0, z + dz, "minecraft:stone_brick_stairs[facing=%s,half=bottom]" % up)
-        for yy in range(-6, 0):
-            p.set(x + dx, yy, z + dz, "minecraft:stone_bricks")
+        lx, lz = DIRS[LEFT[d]]
+        # a landing of plain blocks just at the water's surface, two wide: a swimmer climbs onto it, then a single
+        # block up onto the quay (mobs do not find their way up stairs out of the water)
+        for o in (0, 1):
+            ox, oz = x + dx + lx * o, z + dz + lz * o
+            if p.get(ox, 1, oz) != AIR:
+                continue
+            for yy in range(-6, 1):
+                p.set(ox, yy, oz, "minecraft:stone_bricks" if yy < 0 else "minecraft:mossy_stone_bricks")
         chosen.append((x, z))
     print("steps out of the water: %d" % len(chosen))
 
