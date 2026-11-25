@@ -203,6 +203,20 @@ public class TortugaPiece extends StructurePiece {
                 pirate.setPersistenceRequired();
                 level.addFreshEntityWithPassengers(pirate);
             }
+            case "prisoner" -> {
+                // Copix's prisoners: a Navy officer and his commando, behind bars
+                EntityType<? extends dev.thievestides.entity.NavyEntity> type = switch (m.arg()) {
+                    case "officer" -> ThievesTides.NAVY_OFFICER.get();
+                    case "marine" -> ThievesTides.MARINE.get();
+                    default -> ThievesTides.NAVY_SWORDSMAN.get();
+                };
+                dev.thievestides.entity.NavyEntity n = type.create(level.getLevel());
+                if (n == null) return;
+                n.moveTo(w.getX() + 0.5, w.getY(), w.getZ() + 0.5, random.nextFloat() * 360.0F, 0.0F);
+                n.finalizeSpawn(level, level.getCurrentDifficultyAt(w), MobSpawnType.STRUCTURE, null, null);
+                n.imprison();
+                level.addFreshEntityWithPassengers(n);
+            }
             case "guard" -> {
                 EntityType<? extends PirateEntity> type = "gunner".equals(m.arg()) ? ThievesTides.PIRATE_GUNNER.get() : ThievesTides.PIRATE.get();
                 PirateEntity g = type.create(level.getLevel());

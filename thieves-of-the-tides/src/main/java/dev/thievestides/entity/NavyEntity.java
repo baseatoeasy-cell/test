@@ -209,9 +209,34 @@ public abstract class NavyEntity extends PathfinderMob implements Seafarer {
         }
     }
 
+    /** Locked up in a cell (Copix's hall at Tortuga): disarmed, he never fights, never targets anyone. */
+    public static final String PRISONER = "thieves_tides_prisoner";
+
+    public boolean prisoner() {
+        return getTags().contains(PRISONER);
+    }
+
+    public void imprison() {
+        addTag(PRISONER);
+        setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, net.minecraft.world.item.ItemStack.EMPTY);
+        setItemSlot(net.minecraft.world.entity.EquipmentSlot.OFFHAND, net.minecraft.world.item.ItemStack.EMPTY);
+        setPersistenceRequired();
+    }
+
+    @Override
+    public void setTarget(@Nullable LivingEntity target) {
+        if (target != null && prisoner()) return;
+        super.setTarget(target);
+    }
+
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
+        if (prisoner()) {
+            if (isAggressive()) setAggressive(false);
+            if (tickCount % 100 == 0 && !getMainHandItem().isEmpty()) setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, net.minecraft.world.item.ItemStack.EMPTY);
+            return;
+        }
         if (tickCount % 5 == 0) {
             LivingEntity target = getTarget();
             if (target != null && !Seafarer.worthFighting(target)) {
@@ -306,6 +331,15 @@ public abstract class NavyEntity extends PathfinderMob implements Seafarer {
     @Override
     protected net.minecraft.world.InteractionResult mobInteract(Player player, net.minecraft.world.InteractionHand hand) {
         if (hand != net.minecraft.world.InteractionHand.MAIN_HAND || !isAlive() || getTarget() == player) return net.minecraft.world.InteractionResult.PASS;
+        if (prisoner()) {
+            if (!level().isClientSide) {
+                player.sendSystemMessage(net.minecraft.network.chat.Component.literal("<").append(getDisplayName()).append("> ")
+                        .append(net.minecraft.network.chat.Component.translatable("talk.thieves_tides.prisoner." + (this instanceof NavyOfficerEntity ? "officer." : "") + random.nextInt(3))
+                                .withStyle(net.minecraft.ChatFormatting.ITALIC)));
+                getLookControl().setLookAt(player);
+            }
+            return net.minecraft.world.InteractionResult.sidedSuccess(level().isClientSide);
+        }
         if (!level().isClientSide && player instanceof net.minecraft.server.level.ServerPlayer sp) {
             dev.thievestides.Standing.talk(sp, getDisplayName(), false);
             getLookControl().setLookAt(player);

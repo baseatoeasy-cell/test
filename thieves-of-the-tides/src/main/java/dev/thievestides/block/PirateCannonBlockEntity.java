@@ -456,7 +456,7 @@ public class PirateCannonBlockEntity extends BlockEntity {
     }
 
     private boolean isHostileTo(LivingEntity e) {
-        if (!e.isAlive()) return false;
+        if (!e.isAlive() || e.getTags().contains(NavyEntity.PRISONER)) return false;
         if (tortuga) {
             // Tortuga's guns: the Navy, and the players the island counts as enemies
             if (e instanceof Player p) return !p.isCreative() && !p.isSpectator() && !dev.thievestides.PirateStanding.friend(p);

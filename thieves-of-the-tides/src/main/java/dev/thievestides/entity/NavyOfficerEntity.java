@@ -94,6 +94,7 @@ public class NavyOfficerEntity extends NavyEntity implements Merchant {
     @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
         if (!isAlive() || getTarget() == player || getLastHurtByMob() == player) return InteractionResult.PASS;
+        if (prisoner()) return super.mobInteract(player, hand);
         return NavyDesk.interact(player, hand, this, getDisplayName());
     }
 

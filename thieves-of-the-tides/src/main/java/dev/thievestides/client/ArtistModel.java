@@ -16,7 +16,9 @@ public class ArtistModel extends HumanoidModel<CabaretArtistEntity> {
     private static final int SKIRT = 1, HAIR_LONG = 2, BANDANA = 4, TOPHAT = 8, TRICORNE = 16, WRAP = 32, FLOWER = 64, POUCHES = 128, SASH = 256,
             EARRINGS = 512, HAIR_SIDES = 1024;
     /** Ticks per beat (112 beats a minute). */
-    public static final float BEAT = 20.0F * 60.0F / 112.0F;
+    public static final float BEAT = 20.0F * 60.0F / dev.thievestides.Songs.DANCE_BPM;
+    /** Each figure lasts six beats: the seven of them fill the track (42 beats). */
+    public static final float FIGURE = 6.0F;
     @Nullable private final ModelPart bust, hairBack, hairSides, skirtF, skirtB, skirtL, skirtR, knot, knotR, knotL, tophat, tricorne, triL, triR, triB,
             feather, wrap, flower, earrings, pouches, sashTail;
     private int flags;
@@ -79,7 +81,7 @@ public class ArtistModel extends HumanoidModel<CabaretArtistEntity> {
 
     /** Which figure of the dance at beat b (0..6). */
     public static int figure(float b) {
-        return Mth.clamp((int) (b / 8.0F), 0, 6);
+        return Mth.clamp((int) (b / FIGURE), 0, 6);
     }
 
     /** The turn of her whole body, in degrees. */
@@ -87,7 +89,7 @@ public class ArtistModel extends HumanoidModel<CabaretArtistEntity> {
         int fig = figure(b);
         float inBar = b % 4.0F;
         if (fig == 3 && inBar < 2.0F) return ease(inBar / 2.0F) * 360.0F;
-        if (fig == 6 && b >= 52.0F && b < 54.0F) return ease((b - 52.0F) / 2.0F) * 720.0F;
+        if (fig == 6 && b >= 38.0F && b < 40.0F) return ease((b - 38.0F) / 2.0F) * 720.0F;
         return 0.0F;
     }
 
@@ -96,7 +98,7 @@ public class ArtistModel extends HumanoidModel<CabaretArtistEntity> {
         int fig = figure(b);
         float inBar = b % 4.0F;
         if (fig == 3 && inBar < 2.0F) return Mth.sin(inBar / 2.0F * Mth.PI);
-        if (fig == 6 && b >= 52.0F && b < 54.0F) return Mth.sin((b - 52.0F) / 2.0F * Mth.PI);
+        if (fig == 6 && b >= 38.0F && b < 40.0F) return Mth.sin((b - 38.0F) / 2.0F * Mth.PI);
         return 0.0F;
     }
 
@@ -257,7 +259,7 @@ public class ArtistModel extends HumanoidModel<CabaretArtistEntity> {
             }
             default -> {
                 // the last figure: hips again, the big double spin, and the arms up to finish
-                float end = ease((b - 54.0F) / 1.5F);
+                float end = ease((b - 40.0F) / 1.5F);
                 body.zRot = -s * 0.1F * (1.0F - end);
                 rightLeg.zRot = Math.max(0.0F, s) * 0.12F * (1.0F - end);
                 leftLeg.zRot = Math.min(0.0F, s) * 0.12F * (1.0F - end);

@@ -5,7 +5,9 @@ public final class Songs {
     private Songs() {}
 
     /** The piano's tunes: 0 is played on note blocks by the piano itself (its length is one round of the tune). */
-    public static final int[] PIANO = {512, 2139, 1917, 1537, 1244};
-    public static final int[] SINGER = {2388, 2010, 1617, 1329, 1180};
-    public static final int DANCE = 600;
+    public static final int[] PIANO = {512, 7066, 3870, 3462, 2139};
+    public static final int[] SINGER = {4274, 2898, 3700, 3024, 2650};
+    public static final int DANCE = 608;
+    /** The dance track's tempo: the dancers keep to it. */
+    public static final float DANCE_BPM = 83.00F;
 }

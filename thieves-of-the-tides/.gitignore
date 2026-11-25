@@ -9,3 +9,6 @@ out/
 bin/
 *.launch
 __pycache__/
+
+# the recordings Alexandre gives for the cabaret (converted into assets by tools/make_music.py)
+tools/music_src/

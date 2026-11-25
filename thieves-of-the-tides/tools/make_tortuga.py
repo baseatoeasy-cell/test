@@ -297,6 +297,9 @@ def smooth_wild(L, slope=2):
     L.top = top.astype(int)
 
 
+DEAD_ENDS = []
+
+
 def road(L, pts, width=3, walls=False, keep_old=False):
     """A road along axis-aligned legs through waypoints (x, z) or (x, z, y): its height follows the ground, never
     more than a block a step (stairs), pinned where a waypoint gives a height. Cut into the slopes, built up on an
@@ -385,6 +388,14 @@ def road(L, pts, width=3, walls=False, keep_old=False):
             cx, cz = up_cell[0] + (-dz) * o, up_cell[1] + dx * o
             if L.is_land(cx, cz) and L.height(cx, cz) == max(prof[i], prof[i - 1]) and (cx, cz) not in old:
                 L.stairs[(cx, cz)] = face
+    # a street never ends in a wall: say so when the ground goes on higher than a step past its end
+    ex, ez, ed = cells[-1]
+    if ed:
+        dx, dz = DIRS[ed]
+        nx, nz = ex + dx, ez + dz
+        if L.is_land(nx, nz) and L.height(nx, nz) > prof[-1] + 1 and (nx, nz) not in L.road:
+            print("   ROAD DEAD END at", (ex, ez), "road", prof[-1], "ground beyond", L.height(nx, nz))
+            DEAD_ENDS.append((ex, ez))
     return prof
 
 
@@ -537,6 +548,9 @@ def corpse(p, x, y, z, salt=0):
 
 
 def crates(p, x, y, z, n=3, salt=0):
+    # each one on the ground (the street may step down beside the first)
+    while n > 0 and not all(p.get(x + k, y, z) != AIR and p.get(x + k, y + 1, z) == AIR for k in range(n)):
+        n -= 1
     for k in range(n):
         st = [CRATE, SACK, "minecraft:barrel[facing=north]", mod("farmersdelight:rice_bag", SACK), "minecraft:hay_block[axis=y]"][int(h(x + k, y, z, salt) * 5)]
         p.set(x + k, y + 1, z, st)
@@ -1737,6 +1751,52 @@ def lair(p, L):
                 for (sx, face) in ((tx - 1, "east"), (tx + 1, "west")):
                     p.set(sx, y + 1, z, CHAIR % face)
                     p.mark(sx, y + 1, z, "#resident[sit]" if z % 6 == 1 else "#seat")
+    # the east aisle: his own bar in the back corner, a piano further down (the hall has its music at night too)
+    for z in range(z0 + 2, z0 + 9):
+        p.set(15, y + 1, z, "minecraft:stripped_dark_oak_log[axis=z]" if z % 3 else "minecraft:barrel[facing=west]")
+        p.set(15, y + 2, z, ON_BAR[z % len(ON_BAR)])
+        p.set(x1 - 1, y + 1, z, RUM_BARREL % "west" if z % 2 else "minecraft:barrel[facing=west]")
+        p.set(x1 - 1, y + 2, z, RUM_BARREL % "west" if z % 2 == 0 else "minecraft:barrel[facing=west]")
+        p.set(x1 - 1, y + 3, z, "minecraft:spruce_slab[type=bottom]")
+        if z % 2:
+            p.set(x1 - 1, y + 4, z, JAR)
+    for x in range(15, x1):
+        p.set(x, y + 1, z0 + 9, "minecraft:stripped_dark_oak_log[axis=x]")
+        p.set(x, y + 2, z0 + 9, ON_BAR[(x + 3) % len(ON_BAR)])
+    for z in (z0 + 3, z0 + 5, z0 + 7):
+        p.set(14, y + 1, z, STOOL % "east")
+        p.mark(14, y + 1, z, "#resident[sit]" if z == z0 + 5 else "#seat")
+    p.mark(17, y + 1, z0 + 5, "#trader[tavern]")
+    for k in range(4):
+        px_, pz_ = 15 + (k >> 1), -74 + (k & 1)
+        p.set(px_, y + 1, pz_, "thieves_tides:piano[facing=east,part=%d]" % k)
+    p.set(14, y + 1, -74, BENCH % "east")
+    p.mark(14, y + 1, -74, "#musician[piano,east]")
+    # the west aisle: the cell, behind bars, where a Navy officer and his commando wait for Copix's pleasure
+    cx0, cz0, cx1, cz1 = x0 + 1, z0 + 1, x0 + 6, z0 + 7          # walls on x = cx1 and z = cz1
+    for x in range(cx0, cx1 + 1):
+        for z in range(cz0, cz1 + 1):
+            front = x == cx1 or z == cz1
+            if not front:
+                p.set(x, y, z, "minecraft:cobblestone" if (x * 7 + z * 3) % 5 else "minecraft:mossy_cobblestone")
+                p.set(x, y + 4, z, "minecraft:polished_blackstone_brick_slab[type=bottom]")
+                continue
+            corner = (x == cx1 and z in (cz0, cz1)) or (z == cz1 and x == cx0)
+            for yy in range(y + 1, y + 4):
+                p.set(x, yy, z, "minecraft:polished_blackstone_bricks" if corner else "minecraft:iron_bars")
+            p.set(x, y + 4, z, "minecraft:polished_blackstone_bricks")
+    dz_ = cz0 + 3                                                   # the iron door, no handle on either side
+    p.set(cx1, y + 1, dz_, "minecraft:iron_door[facing=west,half=lower,hinge=left,open=false]")
+    p.set(cx1, y + 2, dz_, "minecraft:iron_door[facing=west,half=upper,hinge=left,open=false]")
+    p.set(cx1, y + 3, dz_, "minecraft:polished_blackstone_bricks")
+    p.set(cx0, y + 1, cz0, "minecraft:hay_block[axis=y]")
+    p.set(cx0 + 1, y + 1, cz0, "minecraft:hay_block[axis=x]")
+    p.set(cx0, y + 1, cz1 - 1, "minecraft:cauldron")
+    p.set(cx1 - 1, y + 3, cz0, "minecraft:cobweb")
+    p.set(cx0 + 2, y + 3, cz0 + 2, "minecraft:chain")
+    p.set(cx0 + 2, y + 2, cz0 + 2, "minecraft:chain")
+    for (mx, mz, who) in ((cx0 + 2, cz0 + 1, "officer"), (cx0 + 1, cz0 + 3, "swordsman"), (cx0 + 3, cz0 + 4, "marine"), (cx0 + 4, cz0 + 2, "swordsman")):
+        p.mark(mx, y + 1, mz, "#prisoner[%s]" % who)
     # his guard: two swords and two pistols, always at his side
     for (gx, gz, kind) in ((-3, z0 + 7, "blade"), (3, z0 + 7, "blade"), (-6, z0 + 6, "gunner"), (6, z0 + 6, "gunner")):
         p.mark(gx, y + 1, gz, "#guard[%s]" % kind)
@@ -2320,6 +2380,8 @@ VERBOSE = "--verbose" in sys.argv
 OBSTACLES = ("log", "fence", "barrel", "crate", "lantern", "jar", "sack", "rope_coil", "candle", "flower_pot", "cannonball", "hay_block",
              "straw_bale", "bale", "potted", "chest")
 WALL_HUNG = ("wall_torch", "sconce_wall", "fishing_net", "bounty_poster", "wall_sign", "tripwire_hook")
+# goods piled on the streets and quays: never over the void
+PROPS = ("barrel", "crate", "sack", "rice_bag", "hay_block", "straw_bale")
 FLOOR_STANDING = ("torch", "candle", "lantern", "redstone_torch", "soul_torch", "flower_pot", "potted_", "carpet", "pressure_plate",
                   "skull", "jar", "brewing_stand", "rail")
 
@@ -2368,6 +2430,8 @@ def finish(p, L):
             elif n == "lantern" and pr.get("hanging") == "true":
                 above = p.get(x, y + 1, z)
                 ok = above != AIR and not fortcheck.is_open(above) or "chain" in above
+            elif y >= 1 and any(w in st for w in PROPS) and p.get(x, y - 1, z) == AIR:
+                ok = False
             elif any(n == w or n.startswith(w) or n.endswith(w) for w in FLOOR_STANDING) and n not in ("wall_torch",):
                 below = p.get(x, y - 1, z)
                 ok = below != AIR and fortcheck.name(below) not in ("water",) and not (fortcheck.is_open(below) and "carpet" not in below and "light" not in below)
@@ -2761,10 +2825,10 @@ def build():
     flatten_headland(L)
     road(L, [(0, -7, 1), (0, -27, MARKET_Y)], 5)
     road(L, [(0, -43, MARKET_Y), (0, -64, LAIR_Y)], 5, walls=True)
-    road(L, [(-16, -43, MARKET_Y), (-16, -58)], 3)
-    road(L, [(16, -43, MARKET_Y), (16, -58)], 3)
+    road(L, [(-16, -43, MARKET_Y), (-16, -62, LAIR_Y)], 3)
+    road(L, [(16, -43, MARKET_Y), (16, -62, LAIR_Y)], 3)
     road(L, [(36, -3), (36, -58)], 3)
-    road(L, [(-56, -3), (-56, -58)], 3)
+    road(L, [(-56, -3), (-56, -69)], 3)
     road(L, [(55, 40), (100, 40)], 3)
     road(L, [(-48, 8), (-100, 8)], 3)
     road(L, [(46, 72), (63, 72)], 3)

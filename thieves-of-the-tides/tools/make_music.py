@@ -251,10 +251,10 @@ def voice_lead(vowel):
 
 
 PLACEHOLDERS = {
-    "piano_1": ("Greensleeves", lambda: arrangement(GREENSLEEVES, GREENSLEEVES_CHORDS, 112, piano_lead)),
-    "piano_2": ("Auld Lang Syne", lambda: arrangement(AULD, AULD_CHORDS, 84, piano_lead)),
-    "piano_3": ("Amazing Grace", lambda: arrangement(GRACE, GRACE_CHORDS, 78, piano_lead)),
-    "piano_4": ("Drunken Sailor (valse)", lambda: arrangement(SAILOR, SAILOR_CHORDS, 150, piano_lead)),
+    "piano_1": ("Cabaret 1", lambda: arrangement(AULD, AULD_CHORDS, 84, piano_lead)),
+    "piano_2": ("Cabaret 2", lambda: arrangement(GRACE, GRACE_CHORDS, 78, piano_lead)),
+    "piano_3": ("Cabaret 3", lambda: arrangement(SAILOR, SAILOR_CHORDS, 150, piano_lead)),
+    "piano_4": ("Greensleeves", lambda: arrangement(GREENSLEEVES, GREENSLEEVES_CHORDS, 112, piano_lead)),
     "singer_0": ("Greensleeves", lambda: arrangement(GREENSLEEVES, GREENSLEEVES_CHORDS, 100, voice_lead(0))),
     "singer_1": ("Auld Lang Syne", lambda: arrangement(AULD, AULD_CHORDS, 80, voice_lead(1))),
     "singer_2": ("Amazing Grace", lambda: arrangement(GRACE, GRACE_CHORDS, 74, voice_lead(0))),
@@ -268,6 +268,23 @@ def encode(wav_path, out):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", wav_path, "-ac", "1", "-ar", "44100", "-c:a", "libvorbis", "-q:a", "3", out], check=True)
 
 
+# The dance: 42 beats (seven figures of six) cut out of a longer recording, from a bar's first beat. Measured on
+# Alexandre's track (83 bpm, a bar starting at 159.38 s); change both with another track.
+DANCE_BPM = 83.0
+DANCE_FROM = 159.382
+
+
+def encode_given(path, out, slot):
+    """A recording: mono, the loudness evened out between tracks (the dance cut to its 42 beats, faded at the end)."""
+    af = "loudnorm=I=-16:TP=-1.5:LRA=11"
+    cut = []
+    if slot == "dance":
+        length = 42 * 60.0 / DANCE_BPM
+        cut = ["-ss", "%.3f" % DANCE_FROM, "-t", "%.3f" % length]
+        af = "afade=t=in:d=0.15,afade=t=out:st=%.3f:d=1.2," % (length - 1.2) + af
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error"] + cut + ["-i", path, "-af", af, "-ac", "1", "-ar", "44100", "-c:a", "libvorbis", "-q:a", "2", out], check=True)
+
+
 def duration(path):
     r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "json", path], capture_output=True, text=True, check=True)
     return float(json.loads(r.stdout)["format"]["duration"])
@@ -278,9 +295,10 @@ def main():
     ticks = {}
     for slot, (title, make) in PLACEHOLDERS.items():
         out = os.path.join(OUT, slot + ".ogg")
-        given = next((os.path.join(SRC, slot + ext) for ext in (".mp3", ".ogg", ".wav", ".flac", ".m4a") if os.path.exists(os.path.join(SRC, slot + ext))), None)
+        names = (slot + "_full", slot) if slot == "dance" else (slot,)
+        given = next((os.path.join(SRC, n + ext) for n in names for ext in (".mp3", ".ogg", ".wav", ".flac", ".m4a") if os.path.exists(os.path.join(SRC, n + ext))), None)
         if given:
-            encode(given, out)
+            encode_given(given, out, slot)
             src = "file"
         else:
             buf = make()
@@ -303,8 +321,11 @@ public final class Songs {
     public static final int[] PIANO = {512, %s};
     public static final int[] SINGER = {%s};
     public static final int DANCE = %d;
+    /** The dance track's tempo: the dancers keep to it. */
+    public static final float DANCE_BPM = %.2fF;
 }
-""" % (", ".join(str(ticks["piano_%d" % i]) for i in range(1, 5)), ", ".join(str(ticks["singer_%d" % i]) for i in range(5)), ticks["dance"])
+""" % (", ".join(str(ticks["piano_%d" % i]) for i in range(1, 5)), ", ".join(str(ticks["singer_%d" % i]) for i in range(5)), ticks["dance"],
+       DANCE_BPM if any(os.path.exists(os.path.join(SRC, "dance_full" + e)) or os.path.exists(os.path.join(SRC, "dance" + e)) for e in (".mp3", ".ogg", ".wav")) else 112.0)
     with open(JAVA, "w") as f:
         f.write(java)
     print("music ok")
