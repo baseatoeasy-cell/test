@@ -1,0 +1,809 @@
+"""The Lord of the Seas (Seigneur des Mers): his own model, about 5.6 blocks tall, with a full skeleton (pelvis, waist,
+chest, shoulders, elbows, wrists, knees, ankles, epaulettes, hair and a three-piece beard), a coat whose skirts hang in
+six panels of three segments each, his tricorne with the bronze compass rose, and Brise-Horizon, his black sabre with the
+turquoise crack (in his hand, and in its scabbard on his left hip).
+
+Writes:
+  src/.../client/SeaLordMeshes.java     the mesh (LayerDefinition) and the bone names
+  src/.../client/SeaLordAnims.java      the keyframed animations (sampled by SeaLordModel)
+  textures/entity/sea_lord.png          the skin, and sea_lord_glow.png (eyes, the sabre's crack: drawn unlit)
+
+    TIDES_PREVIEW=/tmp python3 tools/make_sealord.py      (also renders turnarounds and poses for checking)
+
+Model space as in Minecraft: x to his left, y down, -z in front; the ground is at y = 24; 1 unit = 1/16 block.
+"""
+import math
+import os
+import sys
+
+import numpy as np
+from PIL import Image
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import mobkit  # noqa: E402
+from art import ASSETS, ROOT, Scene, box_quads, mix, ramp, rot_x, rot_y, rot_z, shade, translate  # noqa: E402
+
+mobkit.S = 1
+mobkit.TEX = 320
+TEX = mobkit.TEX
+PREV = os.environ.get("TIDES_PREVIEW", "")
+
+# ------------------------------------------------------------------ palette
+COAT = (30, 34, 46)          # black with a blue cast
+COAT_TEAL = (44, 78, 80)     # sea-worn mottling
+LINING = (38, 118, 112)      # turquoise lining
+BRONZE = (150, 116, 62)      # aged bronze
+BRONZE_DK = (96, 72, 40)
+VERDIGRIS = (70, 132, 112)
+TROUSERS = (40, 39, 44)
+LEATHER = (30, 27, 30)
+BELT = (56, 42, 34)
+STEEL = (150, 156, 160)
+SKIN = (172, 132, 108)
+HAIR = (34, 33, 37)
+GREY = (116, 116, 122)
+FELT = (24, 24, 29)
+BLADE = (24, 27, 32)
+SEA_GLOW = (96, 255, 228)
+EYE = (120, 255, 236)
+
+
+# ------------------------------------------------------------------ bones and cubes
+class Cube(mobkit.Cube):
+    """Whole-texel sizes (Minecraft's box UV): a fraction becomes a deformation, the box keeps the size asked for."""
+
+    def __init__(self, name, x, y, z, w, h, d, grow=0.0, mat=None):
+        g = grow if isinstance(grow, tuple) else (grow, grow, grow)
+        sz, off = [], []
+        for a, gg in zip((w, h, d), g):
+            n = max(1, int(round(a)))
+            sz.append(n)
+            off.append((a - n) / 2.0 + gg)
+        super().__init__(name, x + (w - sz[0]) / 2.0, y + (h - sz[1]) / 2.0, z + (d - sz[2]) / 2.0, sz[0], sz[1], sz[2], tuple(off), mat=mat)
+
+
+BONES = []
+
+
+def bone(name, parent, pivot, rot=(0, 0, 0), cubes=(), absolute=True):
+    """pivot: absolute model coordinates (when every parent is at rest unrotated), or relative to the parent's pivot."""
+    by = {b.name: b for b in BONES}
+    if absolute and parent is not None:
+        pa = by[parent].abs
+        local = (pivot[0] - pa[0], pivot[1] - pa[1], pivot[2] - pa[2])
+        ab = pivot
+    elif parent is not None:
+        local = pivot
+        pa = by[parent].abs
+        ab = (pa[0] + pivot[0], pa[1] + pivot[1], pa[2] + pivot[2])
+    else:
+        local = ab = pivot
+    b = mobkit.Part(name, parent, local, rot, list(cubes))
+    b.abs = ab
+    BONES.append(b)
+    return b
+
+
+def C(name, x, y, z, w, h, d, grow=0.0, mat=None):
+    return Cube(name, x, y, z, w, h, d, grow, mat)
+
+
+def build():
+    BONES.clear()
+    # ---- pelvis (hips at 38/16 of a block) and the waist
+    bone("pelvis", None, (0, -14, 0), cubes=[
+        C("hips", -13, -8, -8.5, 26, 10, 17),
+        C("belt", -14, -7, -9.5, 28, 3, 19),
+        C("buckle", -3, -8.5, -11, 6, 5, 1),
+        C("pouch_r", -12, -5, -11, 5, 6, 2),
+        C("frog", 13.5, -7, -3, 2, 7, 5),
+    ])
+    bone("torso", "pelvis", (0, -22, 0), cubes=[
+        C("abdomen", -12, -12, -8.5, 24, 12, 17),
+        C("vest", -6, -12, -9.3, 12, 12, 1),
+    ])
+    bone("chest", "torso", (0, -34, 0), cubes=[
+        C("chest", -16, -13, -10, 32, 13, 20),
+        C("lapel_r", -10, -12.5, -10.9, 5, 11, 1),
+        C("lapel_l", 5, -12.5, -10.9, 5, 11, 1),
+        C("collar", -10, -18, 3, 20, 6, 7),
+        C("collar_r", -11, -17, -6, 2, 5, 9),
+        C("collar_l", 9, -17, -6, 2, 5, 9),
+        C("buttons", -5, -12, -10.6, 10, 11, 1),
+    ])
+    bone("baldric", "chest", (2, -5, -10.8), rot=(0, 0, -0.62), absolute=False, cubes=[
+        C("strap", -1.5, -13, -0.5, 3, 28, 1),
+        C("strap_buckle", -2.5, -2, -1.2, 5, 4, 1),
+    ])
+    bone("neck", "chest", (0, -47, 0), cubes=[C("neck", -5, -3, -5, 10, 3, 9)])
+    bone("head", "neck", (0, -49, 0), cubes=[
+        C("head", -7, -13, -7, 14, 13, 14),
+        C("brow", -6.5, -10, -8, 13, 2, 1),
+        C("nose", -1, -8, -9, 2, 4, 2),
+        C("mustache", -5, -4.5, -9.2, 10, 2, 1),
+        C("hair_sides", -8.5, -11, -2, 17, 13, 9, mat="hair_sides"),
+    ])
+    bone("beard", "head", (0, -52, -7), cubes=[C("beard", -7.5, -2, -2.5, 15, 7, 7)])
+    bone("beard_mid", "beard", (0, -48, -11.5), cubes=[C("beard_mid", -6.5, 0, -2, 13, 10, 5)])
+    bone("beard_tip", "beard_mid", (0, 10, 0.5), absolute=False, cubes=[C("beard_tip", -4.5, 0, -2, 9, 7, 4), C("beard_point", -2.5, 7, -1.5, 5, 4, 3)])
+    bone("hair_back", "head", (0, -60, 7), cubes=[C("hair_back", -8, 0, 0, 16, 14, 4)])
+    bone("hair_low", "hair_back", (0, 14, 0.5), absolute=False, cubes=[C("hair_low", -7, 0, -0.5, 14, 9, 3)])
+    # ---- the tricorne: a crown and three upturned walls meeting at a point in front
+    bone("hat", "head", (0, -61, 0), cubes=[
+        C("crown", -8, -7, -8, 16, 7, 16),
+        C("brim", -11, -1, -5, 22, 1, 14),
+        C("brim_front", -5, -1, -11, 10, 1, 6),
+    ])
+    bone("tri_back", "hat", (0, 0, 9.5), rot=(-0.35, 0, 0), absolute=False, cubes=[C("tri_back", -13.5, -9, -1, 27, 9, 2)])
+    bone("tri_left", "hat", (0.6, 0.5, -13.5), rot=(-0.15, -1.02, 0), absolute=False, cubes=[C("tri_left", 0, -9, -1, 26, 9, 2)])
+    bone("tri_right", "hat", (-0.6, 0.5, -13.5), rot=(-0.15, 1.02, 0), absolute=False, cubes=[C("tri_right", -26, -9, -1, 26, 9, 2)])
+    # ---- arms: shoulder (shrug), upper arm, forearm (elbow), hand (wrist); epaulettes on the shoulders
+    for side, sx in (("r", -1), ("l", 1)):
+        bone("shoulder_" + side, "chest", (8 * sx, -46, 0))
+        bone("arm_" + side, "shoulder_" + side, (17.5 * sx, -44, 0), cubes=[
+            C("arm_" + side, -6, -2, -6, 12, 18, 12),
+        ])
+        bone("epaulette_" + side, "arm_" + side, (17.5 * sx, -44, 0), cubes=[C("epaulette_" + side, -7, -4.5, -6.5, 14, 3, 13)])
+        bone("fringe_" + side, "epaulette_" + side, (0, -1.5, 0), absolute=False, cubes=[C("fringe_" + side, -7.5, 0, -7, 15, 5, 14)])
+        bone("forearm_" + side, "arm_" + side, (17.5 * sx, -28, 0), cubes=[
+            C("forearm_" + side, -5, 0, -5, 10, 15, 10),
+            C("cuff_" + side, -6, 6, -6, 12, 7, 12),
+        ])
+        bone("hand_" + side, "forearm_" + side, (17.5 * sx, -13, 0), cubes=[C("hand_" + side, -4.5, 0, -4, 9, 7 if side == "l" else 8, 8)])
+    bone("fingers_l", "hand_l", (0, 7, 0), absolute=False, cubes=[C("fingers_l", -4.5, 0, -3.5, 9, 5, 7)])
+    # ---- legs: thigh, shin in the boot (knee), foot (ankle)
+    for side, sx in (("r", -1), ("l", 1)):
+        bone("thigh_" + side, "pelvis", (7 * sx, -14, 0), cubes=[C("thigh_" + side, -6, 0, -6, 12, 19, 12)])
+        bone("shin_" + side, "thigh_" + side, (7 * sx, 5, 0), cubes=[
+            C("boot_" + side, -6.5, 0, -6.5, 13, 15, 13),
+            C("bootcuff_" + side, -7.5, -2, -7.5, 15, 6, 15),
+            C("bootstrap_" + side, -6.5, 8, -6.5, 13, 2, 13, 0.6),
+        ])
+        bone("foot_" + side, "shin_" + side, (7 * sx, 20, 0), cubes=[
+            C("foot_" + side, -6.5, 0, -10, 13, 4, 16.5),
+            C("heel_" + side, -6.5, 0, 4.5, 13, 4, 2.5, 0.3),
+        ])
+    # ---- the coat's skirts: six panels hanging from the belt, each in three segments
+    panels = [("front_r", (-8, -21, -10.2), (-0.06, 0, 0.06), "x", 11, (10, 9, 9)), ("front_l", (8, -21, -10.2), (-0.06, 0, -0.06), "x", 11, (10, 9, 9)),
+              ("side_r", (-14.8, -21, 0.5), (0, 0, 0.12), "z", 18, (11, 11, 10)), ("side_l", (14.8, -21, 0.5), (0, 0, -0.12), "z", 18, (11, 11, 10)),
+              ("back_r", (-7, -21, 10.2), (0.08, 0, 0.05), "x", 14, (12, 12, 11)), ("back_l", (7, -21, 10.2), (0.08, 0, -0.05), "x", 14, (12, 12, 11))]
+    for name, piv, rot, axis, width, lengths in panels:
+        parent = "pelvis"
+        for k, ln in enumerate(lengths):
+            bn = "coat_%s_%d" % (name, k)
+            if axis == "x":
+                cube = C(bn, -width / 2.0, 0, -1, width, ln + 0.5, 2)
+            else:
+                cube = C(bn, -1, 0, -width / 2.0, 2, ln + 0.5, width)
+            if k == 0:
+                bone(bn, parent, piv, rot=rot, cubes=[cube])
+            else:
+                bone(bn, parent, (0, lengths[k - 1], 0), absolute=False, cubes=[cube])
+            parent = bn
+    # ---- Brise-Horizon in his right fist (grip along z, the blade forward, the edge on the knuckle-bow side: +y)
+    hilt = [
+        C("grip", -1.5, -1.5, -5, 3, 3, 10),
+        C("grip_wrap", -1.5, -1.5, -5, 3, 3, 10, 0.25),
+        C("pommel", -2.5, -2.5, 5, 5, 5, 3),
+        C("pommel_cap", -1.5, -1.5, 8, 3, 3, 1),
+        C("guard", -2, -5, -7.5, 4, 10, 2.5),
+        C("q_up1", -1.5, -11, -7, 3, 6, 2),
+        C("q_up2", -1.5, -13, -11, 3, 2, 6),
+        C("q_up3", -1.5, -12, -12, 3, 3, 2),
+        C("q_dn1", -1.5, 5, -7, 3, 6, 2),
+        C("q_dn2", -1.5, 10, -7, 3, 2, 10),
+        C("q_dn3", -1.5, 7, 1, 3, 4, 2),
+    ]
+    bone("sabre", "hand_r", (0, 4.5, 0), absolute=False, cubes=hilt)
+    bone("rose", "sabre", (0, 0, -8), rot=(0.785, 0, 0), absolute=False, cubes=[C("rose", -2.5, -3.5, -3.5, 5, 7, 7)])
+    blade = [("blade0", (0, 0, -7.5), 0.0, (-1, -4, -11.5, 2, 10, 12)),
+             ("blade1", (0, 0, -11), -0.09, (-1, -4.5, -11, 2, 11, 11.5)),
+             ("blade2", (0, 0, -10.5), -0.13, (-1, -5, -10, 2, 11.5, 10.5)),
+             ("blade3", (0, 0, -9.5), -0.2, (-1, -4.5, -8.5, 2, 10, 9)),
+             ("blade4", (0, 0, -8), -0.3, (-1, -3.5, -6.5, 2, 7.5, 7)),
+             ("blade5", (0, 0, -6), -0.45, (-1, -2.5, -5.5, 2, 4.5, 6))]
+    parent = "sabre"
+    for name, piv, rx, (x, y, z, w, h, d) in blade:
+        cubes = [C(name, x, y, z, w, h, d)]
+        if name == "blade2":
+            cubes.append(C("spike", -1, -7.5, -6, 2, 3, 3.5))   # the notch and spike on the back
+        bone(name, parent, piv, rot=(rx, 0, 0), absolute=False, cubes=cubes)
+        parent = name
+    # ---- the scabbard on his left hip, the hilt standing out of it (shown while the sabre is put away)
+    bone("scabbard", "pelvis", (19, -21, -3), rot=(2.25, 0, -0.18), cubes=[
+        C("sheath0", -1.8, -4.5, -13, 3.6, 11, 13),
+        C("locket", -2.1, -5, -3, 4.2, 12, 3),
+    ])
+    bone("sheath1", "scabbard", (0, 0, -12.5), rot=(-0.12, 0, 0), absolute=False, cubes=[C("sheath1", -1.8, -4.5, -12, 3.6, 11, 12.5)])
+    bone("sheath2", "sheath1", (0, 0, -11.5), rot=(-0.22, 0, 0), absolute=False, cubes=[C("sheath2", -1.8, -3.5, -11, 3.6, 8.5, 11.5)])
+    bone("sheath3", "sheath2", (0, 0, -10.5), rot=(-0.4, 0, 0), absolute=False, cubes=[C("sheath3", -1.8, -2.5, -7, 3.6, 5, 7.5), C("chape", -2.1, -2.8, -8, 4.2, 5.6, 2)])
+    bone("hilt_sheathed", "scabbard", (0, 0, 0), absolute=False, cubes=[Cube(c.name + "_s", c.x, c.y, c.z, c.w, c.h, c.d, c.grow) for c in hilt])
+    bone("rose_sheathed", "hilt_sheathed", (0, 0, -8), rot=(0.785, 0, 0), absolute=False, cubes=[C("rose_s", -2.5, -3.5, -3.5, 5, 7, 7)])
+    return BONES
+
+
+# ------------------------------------------------------------------ texture packing (whole sheet, shelves)
+def pack(parts):
+    todo = [c for p in parts for c in p.cubes]
+    todo.sort(key=lambda c: -(c.d + c.h))
+    x = y = shelf = 0
+    for c in todo:
+        w, h = max(1, 2 * (c.d + c.w)), max(1, c.d + c.h)
+        if x + w > TEX:
+            x, y, shelf = 0, y + shelf, 0
+        if y + h > TEX:
+            raise RuntimeError("texture full at " + c.name)
+        c.uv = (x, y)
+        x += w
+        shelf = max(shelf, h)
+    return y + shelf
+
+
+# ------------------------------------------------------------------ painting
+class Painter:
+    def __init__(self, parts):
+        self.sk = mobkit.Skin(parts)
+        self.glow = mobkit.Skin(parts)
+        self.eyes = mobkit.Skin(parts)            # the glow without the sabre's crack (its sea effects turned off)
+        self.rng = np.random.default_rng(11)
+
+    def n(self, c, amt=5):
+        return self.sk.noise(c, amt)
+
+    def faces(self, cube, fn, which=("front", "back", "left", "right", "top", "bottom")):
+        if not self.sk.has(cube):
+            return
+        for name in which:
+            fn(self.sk.f(cube, name), name)
+
+    def glowpx(self, cube, face, x, y, c, eyes=False):
+        self.glow.f(cube, face).put(x, y, c)
+        if eyes:
+            self.eyes.f(cube, face).put(x, y, c)
+
+
+def _h(x, y, s):
+    v = (x * 374761393 + y * 668265263 + s * 2147483647) & 0xFFFFFFFF
+    v = ((v ^ (v >> 13)) * 1274126177) & 0xFFFFFFFF
+    return (v & 0xFFFF) / 65535.0
+
+
+def coat_px(p, x, y, salt=0):
+    """Heavy wool, black-blue: soft blotches (larger than a texel), sea-stained teal here and there, folds running down."""
+    b = (_h(x // 3, y // 3, salt) + _h((x + 1) // 4, (y + 2) // 4, salt + 7)) / 2.0
+    c = mix(shade(COAT, -0.12), shade(COAT, 0.14), b)
+    if _h(x // 2, y // 2, salt + 3) > 0.93:
+        c = mix(c, COAT_TEAL, 0.55)
+    if (x + salt) % 6 == 0:
+        c = shade(c, -0.14)                    # a fold
+    return p.n(c, 3)
+
+
+def trim(f, w=1, c=BRONZE, sides="lrtb"):
+    for y in range(f.H):
+        for x in range(f.W):
+            edge = ("l" in sides and x < w) or ("r" in sides and x >= f.W - w) or ("t" in sides and y < w) or ("b" in sides and y >= f.H - w)
+            if edge:
+                f.put(x, y, mix(c, VERDIGRIS, 0.35) if (x * 5 + y * 3) % 11 == 0 else (shade(c, 0.12) if (x + y) % 3 == 0 else c))
+
+
+def paint(parts):
+    P = Painter(parts)
+    sk = P.sk
+
+    def fill(cube, fn, which=("front", "back", "left", "right", "top", "bottom")):
+        P.faces(cube, lambda f, name: f.fill(lambda x, y: fn(x, y, name, f)), which)
+
+    # ---- coat: hips, abdomen, chest, sleeves, skirts
+    for k, cube in enumerate(("hips", "abdomen", "chest")):
+        fill(cube, lambda x, y, n, f, k=k: coat_px(P, x, y, k))
+    # the waistcoat and the open front of the coat
+    fill("vest", lambda x, y, n, f: P.n((48, 46, 54), 3) if x not in (0, f.W - 1) else P.n(BRONZE_DK, 4))
+    for x0 in (2, 8):
+        for y in range(1, 12, 3):
+            sk.f("vest", "front").put(x0 + 1, y, BRONZE)
+    fill("buttons", lambda x, y, n, f: None)
+    P.faces("buttons", lambda f, n: f.clear())
+    bf = sk.f("buttons", "front")
+    for yy in (1, 4, 7, 10):
+        for xx in (0, 9):
+            bf.put(xx, yy, shade(BRONZE, 0.15))
+    for lap in ("lapel_r", "lapel_l"):
+        fill(lap, lambda x, y, n, f: coat_px(P, x, y, 7))
+        P.faces(lap, lambda f, n: trim(f, 1, BRONZE, "lr") if n == "front" else None)
+    for c in ("collar", "collar_r", "collar_l"):
+        fill(c, lambda x, y, n, f: coat_px(P, x, y, 3))
+        P.faces(c, lambda f, n: trim(f, 1, BRONZE, "t") if n in ("front", "back", "left", "right") else None)
+    # belt, buckle, pouches, the frog of the scabbard
+    fill("belt", lambda x, y, n, f: P.n(BELT, 4) if 0 < y < f.H - 1 else P.n(shade(BELT, -0.3), 3))
+    fill("buckle", lambda x, y, n, f: (STEEL if (x in (0, f.W - 1) or y in (0, f.H - 1)) else (36, 34, 36)) if n == "front" else P.n(shade(STEEL, -0.2), 3))
+    fill("pouch_r", lambda x, y, n, f: P.n((52, 40, 32), 4) if y > 1 else P.n((40, 30, 26), 3))
+    fill("frog", lambda x, y, n, f: P.n(BELT, 3))
+    fill("strap", lambda x, y, n, f: P.n((58, 44, 34), 4) if 0 < x < f.W - 1 else P.n((38, 28, 22), 3))
+    fill("strap_buckle", lambda x, y, n, f: BRONZE if (x in (0, f.W - 1) or y in (0, f.H - 1)) else (40, 34, 30))
+
+    # ---- skirts: the coat outside, the turquoise lining inside, bronze edges, ragged hems
+    for name in ("front_r", "front_l", "side_r", "side_l", "back_r", "back_l"):
+        side_axis = name.startswith("side")
+        for k in range(3):
+            cube = "coat_%s_%d" % (name, k)
+            outer = ("left" if name.endswith("_l") else "right") if side_axis else ("front" if name.startswith("front") else "back")
+            inner = {"left": "right", "right": "left", "front": "back", "back": "front"}[outer]
+
+            def px(x, y, n, f, k=k, outer=outer, inner=inner):
+                if n == inner:
+                    return P.n(LINING, 6) if (x + y) % 5 else P.n(shade(LINING, -0.15), 4)
+                if n in ("top", "bottom"):
+                    return P.n(BRONZE_DK, 3)
+                return coat_px(P, x, y, k + 5)
+            fill(cube, px)
+            # bronze edging along the opening (front panels) and the sides
+            f = sk.f(cube, outer)
+            if name.startswith("front"):
+                trim(f, 1, BRONZE, "r" if name.endswith("_r") else "l")
+            # ragged hem: points cut into the last segment
+            if k == 2:
+                for fn in (outer, inner, "left" if not side_axis else "front", "right" if not side_axis else "back"):
+                    fc = sk.f(cube, fn)
+                    for x in range(fc.W):
+                        depth = (2, 5, 1, 4, 0, 3, 6, 2, 4, 1)[(x // 2 + (3 if name.endswith("_l") else 0)) % 10]
+                        for y in range(fc.H - depth, fc.H):
+                            fc.put(x, y, (0, 0, 0, 0))
+                        if depth < fc.H and fn == outer:
+                            fc.put(x, fc.H - depth - 1, mix(BRONZE_DK, LINING, 0.3))
+
+    # ---- sleeves, cuffs, epaulettes
+    for s in ("r", "l"):
+        fill("arm_" + s, lambda x, y, n, f: coat_px(P, x, y, 9) if n != "bottom" else P.n(COAT, 3))
+        fill("forearm_" + s, lambda x, y, n, f: coat_px(P, x, y, 10))
+        fill("cuff_" + s, lambda x, y, n, f: coat_px(P, x, y, 2))
+        P.faces("cuff_" + s, lambda f, n: trim(f, 1, BRONZE, "tb") if n in ("front", "back", "left", "right") else None)
+        for n in ("front", "back", "left", "right"):
+            f = sk.f("cuff_" + s, n)
+            for xx in range(2, f.W - 1, 4):
+                f.put(xx, 3, shade(BRONZE, 0.2))            # three buttons on each side of the turned-back cuff
+        fill("epaulette_" + s, lambda x, y, n, f: P.n(COAT, 3) if n == "bottom" else (BRONZE if (x in (0, f.W - 1) or y in (0, f.H - 1)) else P.n(mix(BRONZE, BRONZE_DK, 0.5), 5)))
+
+        def fringe(x, y, n, f):
+            if n in ("top", "bottom"):
+                return (0, 0, 0, 0)
+            if x % 2 == 1 and y > 0:
+                return (0, 0, 0, 0)
+            return shade(BRONZE, 0.1 - 0.05 * y) if y < f.H - 1 else shade(BRONZE, -0.25)
+        fill("fringe_" + s, fringe)
+        # gloves: black leather, a seam, knuckles
+        fill("hand_" + s, lambda x, y, n, f: P.n(LEATHER, 4) if (x + y) % 7 else P.n(shade(LEATHER, 0.25), 3))
+    fill("fingers_l", lambda x, y, n, f: P.n(LEATHER, 4) if (x % 2 == 0 or n in ("top", "back")) else P.n(shade(LEATHER, -0.3), 3))
+
+    # ---- trousers, boots
+    for s in ("r", "l"):
+        fill("thigh_" + s, lambda x, y, n, f: P.n(TROUSERS, 4) if (x * 3 + y) % 9 else P.n(shade(TROUSERS, 0.12), 3))
+        fill("boot_" + s, lambda x, y, n, f: P.n(LEATHER, 4) if (y * 5 + x) % 13 else P.n(shade(LEATHER, 0.3), 3))
+        fill("bootcuff_" + s, lambda x, y, n, f: P.n(shade(LEATHER, 0.12), 4) if y > 0 else P.n(shade(LEATHER, 0.35), 3))
+        fill("bootstrap_" + s, lambda x, y, n, f: P.n(BELT, 3))
+        f = sk.f("bootstrap_" + s, "front")
+        f.rect(4, 0, 9, f.H, lambda x, y: BRONZE if x in (4, 8) or y in (0, f.H - 1) else (30, 26, 24))
+        fill("foot_" + s, lambda x, y, n, f: P.n(LEATHER, 3) if n != "bottom" else (18, 16, 16))
+        fill("heel_" + s, lambda x, y, n, f: P.n((22, 20, 20), 2))
+
+    # ---- the face: weathered, stern, the turquoise eyes
+    sk_r = ramp(SKIN, 5, 0.45)
+    fill("head", lambda x, y, n, f: P.n(SKIN, 3))
+    face = sk.f("head", "front")
+    face.rect(0, 0, 14, 3, lambda x, y: P.n(HAIR, 3))                     # hair line under the hat
+    for y in range(3, 13):
+        face.put(0, y, P.n(HAIR, 3))
+        face.put(13, y, P.n(HAIR, 3))
+    face.rect(1, 3, 13, 4, lambda x, y: shade(SKIN, -0.18) if x % 3 else shade(SKIN, -0.28))   # furrowed forehead
+    for (ex, ey) in ((3, 5), (9, 5)):
+        face.rect(ex - 1, ey - 1, ex + 3, ey, shade(SKIN, -0.4))           # deep sockets
+        face.put(ex, ey, (20, 40, 44))
+        face.put(ex + 1, ey, EYE)
+        P.glowpx("head", "front", ex + 1, ey, EYE, True)
+        P.glowpx("head", "front", ex, ey, (40, 150, 140), True)
+        face.put(ex - 1, ey + 1, shade(SKIN, -0.3))                        # crow's feet
+        face.put(ex + 2, ey + 1, shade(SKIN, -0.3))
+    face.rect(1, 7, 13, 13, lambda x, y: P.n(mix(HAIR, GREY, 0.25 if (x + y) % 3 else 0.55), 4))   # the beard covers the jaw
+    face.rect(5, 6, 9, 7, shade(SKIN, -0.1))
+    for side in ("left", "right"):
+        f = sk.f("head", side)
+        f.rect(0, 0, 14, 4, lambda x, y: P.n(HAIR, 3))
+        f.rect(0, 4, 14, 13, lambda x, y: P.n(mix(HAIR, GREY, 0.3 if (x * 2 + y) % 5 else 0.6), 4) if x < 7 or y > 8 else P.n(SKIN, 3))
+        f.rect(8, 6, 10, 9, shade(SKIN, -0.2))                               # ear
+    fill("brow", lambda x, y, n, f: P.n(mix(HAIR, GREY, 0.35), 3) if n == "front" and x not in (6,) else P.n(shade(SKIN, -0.2), 3))
+    bf = sk.f("brow", "front")
+    for x in range(13):
+        bf.put(x, 0 if x in (0, 1, 2, 10, 11, 12) else 1, P.n(mix(HAIR, GREY, 0.4), 3))    # a scowl: brows lowered in the middle
+    fill("nose", lambda x, y, n, f: P.n(shade(SKIN, -0.05 if n != "bottom" else -0.3), 3))
+    sk.f("nose", "front").put(0, 3, shade(SKIN, -0.35))
+    sk.f("nose", "front").put(1, 3, shade(SKIN, -0.35))
+    for c in ("mustache", "beard", "beard_mid", "beard_tip", "beard_point"):
+        fill(c, lambda x, y, n, f, c=c: P.n(mix(HAIR, GREY, 0.75), 5) if (x % 3 == 1 and (y + x) % 4) else P.n(mix(HAIR, GREY, 0.3 if (x + y) % 2 else 0.15), 4))
+    # the mouth: a hard line in the beard
+    sk.f("beard", "front").rect(4, 2, 11, 3, (22, 18, 20))
+    for c in ("hair_back", "hair_low"):
+        fill(c, lambda x, y, n, f: P.n(HAIR, 4) if (x // 2 + y // 4) % 4 else P.n(mix(HAIR, GREY, 0.5), 4))
+    for c in ("hair_low",):
+        for n in ("front", "back", "left", "right"):
+            f = sk.f(c, n)
+            for x in range(f.W):
+                for y in range(f.H - (x * 7) % 4, f.H):
+                    f.put(x, y, (0, 0, 0, 0))
+    # side hair: only the outer locks show (the box overlaps the head)
+    for n in ("front", "back", "top", "bottom"):
+        sk.f("hair_sides", n).clear()
+    for n in ("left", "right"):
+        f = sk.f("hair_sides", n)
+        f.fill(lambda x, y: P.n(HAIR, 4) if (x + y // 3) % 4 else P.n(mix(HAIR, GREY, 0.45), 4))
+    for n in ("front",):
+        f = sk.f("hair_sides", n)
+        for y in range(f.H):
+            for x in (0, 1, f.W - 2, f.W - 1):
+                f.put(x, y, P.n(HAIR, 4))
+
+    # ---- the tricorne: black felt, bronze piping, the compass rose on the left wing
+    for c in ("crown", "brim", "brim_front", "tri_back", "tri_left", "tri_right"):
+        fill(c, lambda x, y, n, f: P.n(FELT, 3) if (x + y) % 9 else P.n(shade(FELT, 0.2), 2))
+    for c in ("tri_back", "tri_left", "tri_right"):
+        P.faces(c, lambda f, n: trim(f, 1, BRONZE, "t") if n in ("front", "back") else None)
+        P.faces(c, lambda f, n: f.fill(BRONZE) if n == "top" else None)
+    for n in ("front", "back"):
+        f = sk.f("tri_left", n)
+        cx = 4 if n == "front" else f.W - 5
+        rose(f, cx, 3)
+    # ---- Brise-Horizon
+    paint_sabre(P, "")
+    paint_sabre(P, "_s")
+    for c in ("sheath0", "sheath1", "sheath2", "sheath3"):
+        fill(c, lambda x, y, n, f: P.n((22, 20, 24), 3) if (x + y) % 11 else P.n((40, 36, 40), 3))
+    for c in ("locket", "chape"):
+        fill(c, lambda x, y, n, f: BRONZE if (x + y) % 4 else shade(BRONZE, -0.2))
+    img = sk.finish()
+    P.glow_eyes = P.eyes.img
+    return img, (P.glow.img, P.eyes.img)
+
+
+def rose(f, cx, cy):
+    """A bronze compass rose of four points on a face."""
+    for d in range(0, 4):
+        for (dx, dy) in ((d, 0), (-d, 0), (0, d), (0, -d)):
+            f.put(cx + dx, cy + dy, shade(BRONZE, 0.25 - 0.08 * d))
+    for (dx, dy) in ((1, 1), (-1, 1), (1, -1), (-1, -1)):
+        f.put(cx + dx, cy + dy, BRONZE_DK)
+
+
+def paint_sabre(P, sfx):
+    sk = P.sk
+
+    def fill(cube, fn):
+        P.faces(cube + sfx, lambda f, name: f.fill(lambda x, y: fn(x, y, name, f)))
+    # hilt: black wrapped grip, bronze guard, quillons and pommel with verdigris
+    fill("grip", lambda x, y, n, f: P.n((26, 24, 26), 3))
+    fill("grip_wrap", lambda x, y, n, f: (0, 0, 0, 0) if (n in ("front", "back") or (x + y) % 3) else P.n((44, 40, 44), 3))
+    for c in ("pommel", "pommel_cap", "guard", "q_up1", "q_up2", "q_up3", "q_dn1", "q_dn2", "q_dn3"):
+        fill(c, lambda x, y, n, f: mix(BRONZE, VERDIGRIS, 0.4) if (x * 5 + y * 3) % 13 == 0 else (shade(BRONZE, 0.15) if (x + y) % 4 == 0 else BRONZE))
+    rc = "rose" if sfx == "" else "rose_s"
+    P.faces(rc, lambda f, n: f.fill(lambda x, y: BRONZE if (x in (0, f.W - 1) or y in (0, f.H - 1)) else BRONZE_DK))
+    for n in ("left", "right"):
+        f = sk.f(rc, n)
+        rose(f, f.W // 2, f.H // 2)
+    if sfx:
+        return
+    # the blade: black steel, the turquoise of the deep sea rising from the edge (+y), a bright edge, the glowing crack
+    for i in range(6):
+        cube = "blade%d" % i
+
+        def px(x, y, n, f, i=i):
+            if n == "top":                                   # the spine
+                return P.n((52, 56, 62), 3)
+            if n == "bottom":                                # the edge
+                return P.n(STEEL, 4)
+            if n in ("front", "back"):
+                return P.n(BLADE, 3)
+            t = y / max(1, f.H - 1)                          # 0 at the spine, 1 at the edge
+            if y == f.H - 1:
+                return P.n(shade(STEEL, -0.15), 3)
+            base = mix(BLADE, (30, 96, 92), max(0.0, t - 0.45) * 1.4)
+            if (x * 3 + y * 7 + i) % 17 == 0:
+                base = mix(base, (60, 150, 140), 0.5)
+            return P.n(base, 4)
+        fill(cube, px)
+        # the crack: a jagged line along the flat, near the guard, fading towards the middle of the blade
+        if i <= 2:
+            for n in ("left", "right"):
+                f = sk.f(cube, n)
+                y = 3 + i
+                for x in range(f.W):
+                    if (x + i * 5) % 5 == 0:
+                        y += 1 if (x // 5 + i) % 2 else -1
+                    y = max(2, min(f.H - 4, y))
+                    c = SEA_GLOW if i < 2 or x < f.W // 2 else mix(SEA_GLOW, BLADE, 0.4)
+                    f.put(x, y, c)
+                    P.glowpx(cube, n, x, y, c)
+                    if (x * 7 + i) % 9 == 0:
+                        f.put(x, y + 1, c)
+                        P.glowpx(cube, n, x, y + 1, c)
+    P.faces("spike", lambda f, n: f.fill(lambda x, y: P.n((48, 52, 58), 3)))
+
+
+# ------------------------------------------------------------------ animations
+# Each animation: length in ticks, loop, channels {bone: [(t, (rx, ry, rz))]} added to the rest pose, and offsets
+# {bone: [(t, (dx, dy, dz))]} (the pelvis drops for a crouch or a kneel). Between keys: smoothstep.
+B = math.pi
+
+
+def stance():
+    """His guard with the sabre drawn: feet apart, knees bent, the blade low and forward on his right, the left hand
+    open in front of him (the illustration)."""
+    return {
+        "pelvis": (0.0, 0.0, 0.0), "torso": (0.06, 0.12, 0.0), "chest": (0.08, 0.1, 0.0), "head": (-0.1, -0.2, 0.0),
+        "thigh_r": (-0.42, 0.18, 0.12), "shin_r": (0.5, 0, 0), "foot_r": (-0.08, 0, 0),
+        "thigh_l": (0.1, -0.12, -0.16), "shin_l": (0.38, 0, 0), "foot_l": (-0.48, 0, 0),
+        "arm_r": (-0.55, 0.15, 0.32), "forearm_r": (-0.45, 0, 0), "hand_r": (0.35, 0, 0),
+        "arm_l": (-1.05, -0.35, -0.25), "forearm_l": (-0.4, 0, 0), "hand_l": (0.15, 0, 0.2), "fingers_l": (0.35, 0, 0),
+    }
+
+
+def drop(y):
+    return {"pelvis": (0, y, 0)}
+
+
+ANIMS = {}
+
+
+def anim(name, length, loop, keys, offs=None):
+    ANIMS[name] = {"length": length, "loop": loop, "keys": keys, "offs": offs or {}}
+
+
+def poses_to_keys(timeline):
+    """[(t, {bone: rot})] -> {bone: [(t, rot)]}, with every bone present in every key (missing = zero)."""
+    bones = sorted({b for _, p in timeline for b in p})
+    return {b: [(t, p.get(b, (0, 0, 0))) for t, p in timeline] for b in bones}
+
+
+def build_anims():
+    ANIMS.clear()
+    rest_arms = {"arm_r": (0.04, 0, 0.1), "arm_l": (0.04, 0, -0.1), "forearm_r": (-0.18, 0, 0), "forearm_l": (-0.2, 0, 0),
+                 "fingers_l": (0.6, 0, 0), "thigh_r": (0, 0, 0.05), "thigh_l": (0, 0, -0.05)}
+    # idle: still, heavy breathing, a slow look about (the breath itself is added on top in Java, on the chest)
+    idle0 = dict(rest_arms)
+    idle1 = dict(rest_arms, **{"chest": (-0.025, 0, 0), "arm_r": (0.02, 0, 0.13), "arm_l": (0.02, 0, -0.13), "head": (0.04, 0.0, 0.0),
+                                "shoulder_r": (0, 0, -0.03), "shoulder_l": (0, 0, 0.03)})
+    anim("idle", 80, True, poses_to_keys([(0, idle0), (40, idle1), (80, idle0)]))
+    # walk: one cycle = 40 ticks of the clock; Java drives it with the distance walked. Heavy, deliberate steps.
+    def walk(amp, knee, arm, lean, twist, bob, elbow):
+        k = []
+        for i, t in enumerate((0, 10, 20, 30, 40)):
+            ph = i % 4
+            s = (1, 0, -1, 0, 1)[i]
+            p = {
+                "thigh_r": (-amp * s, 0, 0.05), "thigh_l": (amp * s, 0, -0.05),
+                "shin_r": (knee if s < 0 or (ph == 1) else knee * 0.15, 0, 0), "shin_l": (knee if s > 0 or (ph == 3) else knee * 0.15, 0, 0),
+                "foot_r": (amp * s * 0.4, 0, 0), "foot_l": (-amp * s * 0.4, 0, 0),
+                "arm_r": (arm * s, 0, 0.1), "arm_l": (-arm * s, 0, -0.1),
+                "forearm_r": (-elbow - max(0, arm * s) * 0.6, 0, 0), "forearm_l": (-elbow - max(0, -arm * s) * 0.6, 0, 0),
+                "pelvis": (0, twist * s, 0), "torso": (lean, -twist * s * 0.6, 0), "chest": (lean * 0.5, -twist * s * 0.6, 0),
+                "head": (-lean * 0.8, twist * s * 0.5, 0), "fingers_l": (0.6, 0, 0),
+            }
+            k.append((t, p))
+        keys = poses_to_keys(k)
+        offs = {"pelvis": [(t, (0, b, 0)) for t, b in ((0, 0), (5, bob), (10, 0), (15, bob * 0.2), (20, 0), (25, bob), (30, 0), (35, bob * 0.2), (40, 0))]}
+        return keys, offs
+    kw, ow = walk(0.42, 0.55, 0.28, 0.04, 0.07, 0.8, 0.22)
+    # contact poses have the knee nearly straight; passing poses lift the knee of the leg swinging through
+    anim("walk", 40, True, kw, ow)
+    kr, orr = walk(0.85, 1.25, 0.75, 0.22, 0.12, 1.8, 1.0)
+    anim("run", 40, True, kr, orr)
+    # combat idle: the guard, breathing
+    s0 = stance()
+    s1 = dict(s0, **{"chest": (0.11, 0.1, 0.0), "arm_r": (-0.5, 0.15, 0.34), "arm_l": (-1.0, -0.35, -0.27)})
+    anim("stance", 60, True, poses_to_keys([(0, s0), (30, s1), (60, s0)]), {"pelvis": [(0, (0, 1.5, 0)), (30, (0, 2.0, 0)), (60, (0, 1.5, 0))]})
+    # draw: the right hand crosses to the hilt on the left hip, pulls the blade out up and across, and down into guard.
+    # The sabre leaves the scabbard at tick 9 (SeaLordModel shows it in the hand from then on).
+    reach = dict(rest_arms, **{"torso": (0.08, 0.35, 0), "chest": (0.05, 0.25, 0), "head": (0.1, -0.3, 0),
+                               "arm_r": (-0.55, 0.9, -0.25), "forearm_r": (-1.2, 0.3, 0), "hand_r": (0.3, 0, 0.6),
+                               "arm_l": (0.25, 0, -0.35)})
+    pull = dict(rest_arms, **{"torso": (-0.06, -0.25, 0), "chest": (-0.08, -0.2, 0), "head": (-0.12, -0.15, 0),
+                              "arm_r": (-2.25, -0.35, -0.2), "forearm_r": (-0.35, 0, 0), "hand_r": (0.2, 0, 0.3),
+                              "arm_l": (-0.3, 0, -0.45)})
+    anim("draw", 26, False, poses_to_keys([(0, rest_arms), (8, reach), (10, reach), (16, pull), (26, stance())]),
+         {"pelvis": [(0, (0, 0, 0)), (10, (0, 0.5, 0)), (16, (0, 0, 0)), (26, (0, 1.5, 0))]})
+    anim("sheathe", 26, False, poses_to_keys([(0, stance()), (10, pull), (17, reach), (20, reach), (26, rest_arms)]),
+         {"pelvis": [(0, (0, 1.5, 0)), (10, (0, 0, 0)), (20, (0, 0.5, 0)), (26, (0, 0, 0))]})
+    # attack 1: a great horizontal cut from his right to his left (hit at tick 11)
+    # the blade as an extension of the arm (hand turned so the sabre lies along it), the edge leading the cut
+    wind = dict(stance(), **{"pelvis": (0, 0.3, 0), "torso": (0.0, 0.5, 0), "chest": (-0.05, 0.35, 0), "head": (-0.05, -0.5, 0),
+                             "arm_r": (-1.25, 1.05, 0.25), "forearm_r": (-0.35, 0, 0), "hand_r": (1.3, -1.45, 0),
+                             "arm_l": (-0.7, -0.5, -0.45)})
+    cut = dict(stance(), **{"pelvis": (0, -0.3, 0), "torso": (0.12, -0.55, 0), "chest": (0.1, -0.4, 0), "head": (0.05, 0.55, 0),
+                            "arm_r": (-1.5, -0.55, 0.0), "forearm_r": (-0.05, 0, 0), "hand_r": (1.35, -1.45, 0),
+                            "arm_l": (-0.25, 0.1, -0.75), "thigh_r": (-0.6, 0.0, 0.15), "shin_r": (0.7, 0, 0)})
+    follow = dict(cut, **{"torso": (0.14, -0.75, 0), "chest": (0.1, -0.5, 0), "arm_r": (-1.35, -1.25, -0.1), "hand_r": (1.25, -1.45, 0)})
+    anim("attack1", 24, False, poses_to_keys([(0, stance()), (7, wind), (11, cut), (14, follow), (24, stance())]),
+         {"pelvis": [(0, (0, 1.5, 0)), (7, (0, 1.0, 0)), (11, (0, 3.0, 0)), (24, (0, 1.5, 0))]})
+    # attack 2: overhead, the blade brought down with both arms and the whole weight (hit at tick 14)
+    up = dict(stance(), **{"torso": (-0.18, 0.1, 0), "chest": (-0.18, 0.05, 0), "head": (-0.15, -0.1, 0),
+                           "arm_r": (-2.95, -0.25, 0.15), "forearm_r": (-0.6, 0, 0), "hand_r": (-0.4, 0, 0),
+                           "arm_l": (-2.6, 0.45, -0.15), "forearm_l": (-0.8, 0, 0), "fingers_l": (1.1, 0, 0)})
+    down = dict(stance(), **{"torso": (0.42, 0.05, 0), "chest": (0.3, 0, 0), "head": (-0.25, 0, 0),
+                             "arm_r": (-0.75, -0.2, 0.1), "forearm_r": (-0.1, 0, 0), "hand_r": (0.45, 0, 0),
+                             "arm_l": (-0.65, 0.5, -0.05), "forearm_l": (-0.35, 0, 0), "fingers_l": (1.1, 0, 0),
+                             "thigh_r": (-0.75, 0.15, 0.12), "shin_r": (0.95, 0, 0), "thigh_l": (0.3, 0, -0.18), "shin_l": (0.55, 0, 0)})
+    anim("attack2", 28, False, poses_to_keys([(0, stance()), (10, up), (14, down), (19, down), (28, stance())]),
+         {"pelvis": [(0, (0, 1.5, 0)), (10, (0, -1.0, 0)), (14, (0, 5.0, 0)), (19, (0, 5.0, 0)), (28, (0, 1.5, 0))]})
+    # attack 3: a rising backhand from low left to high right (hit at tick 10)
+    low = dict(stance(), **{"torso": (0.2, -0.55, 0), "chest": (0.15, -0.35, 0), "head": (0.0, 0.5, 0),
+                            "arm_r": (-0.55, -0.75, -0.45), "forearm_r": (-0.6, 0, 0), "hand_r": (1.2, -1.2, 0),
+                            "arm_l": (-0.3, 0.2, -0.6)})
+    high = dict(stance(), **{"torso": (-0.12, 0.45, 0), "chest": (-0.1, 0.3, 0), "head": (-0.1, -0.4, 0),
+                             "arm_r": (-2.45, 0.6, 0.45), "forearm_r": (-0.15, 0, 0), "hand_r": (1.0, -1.2, 0),
+                             "arm_l": (-0.4, -0.3, -0.5)})
+    anim("attack3", 22, False, poses_to_keys([(0, stance()), (6, low), (10, high), (13, high), (22, stance())]),
+         {"pelvis": [(0, (0, 1.5, 0)), (6, (0, 3.0, 0)), (10, (0, 0.0, 0)), (22, (0, 1.5, 0))]})
+    # hurt: a jolt back, the head snapping, the left hand coming up (added on top of whatever he is doing)
+    jolt = {"torso": (-0.16, 0.08, 0.04), "chest": (-0.12, 0, 0), "head": (-0.3, 0.1, 0), "arm_l": (-0.5, 0, -0.3), "shoulder_r": (0, 0, -0.08)}
+    anim("hurt", 10, False, poses_to_keys([(0, {}), (3, jolt), (10, {})]))
+    # death: he staggers, drops to one knee planting the sabre, bows his head, slumps (60 ticks; the mist takes him)
+    stagger = dict(stance(), **{"torso": (-0.25, 0.15, 0.08), "chest": (-0.2, 0, 0), "head": (-0.35, 0.2, 0), "arm_l": (-0.3, 0.2, -0.6)})
+    kneel = {"pelvis": (0.05, 0, 0), "torso": (0.32, 0, 0), "chest": (0.12, 0, 0), "head": (0.45, 0, 0),
+             "thigh_r": (0.05, 0, 0.08), "shin_r": (1.5, 0, 0), "foot_r": (0.5, 0, 0),
+             "thigh_l": (-1.45, 0, -0.1), "shin_l": (1.45, 0, 0), "foot_l": (0.0, 0, 0),
+             "arm_r": (-0.95, -0.15, 0.2), "forearm_r": (0.1, 0, 0), "hand_r": (0.95, 0, 0),
+             "arm_l": (-0.6, 0.2, -0.2), "forearm_l": (-0.6, 0, 0), "fingers_l": (0.9, 0, 0)}
+    slump = dict(kneel, **{"torso": (0.55, 0, 0.05), "chest": (0.2, 0, 0), "head": (0.6, 0.1, 0), "arm_l": (0.2, 0, -0.15), "forearm_l": (-0.1, 0, 0)})
+    anim("death", 60, False, poses_to_keys([(0, {}), (8, stagger), (22, kneel), (40, kneel), (52, slump), (60, slump)]),
+         {"pelvis": [(0, (0, 0, 0)), (8, (0, 1, 2)), (22, (0, 16.5, 0)), (40, (0, 16.5, 0)), (60, (0, 17.5, 0))]})
+
+
+def smooth(u):
+    return u * u * (3 - 2 * u)
+
+
+def sample(keys, t, length, loop):
+    if loop:
+        t = t % length
+    if t <= keys[0][0]:
+        return keys[0][1]
+    if t >= keys[-1][0]:
+        return keys[-1][1]
+    for (t0, a), (t1, b) in zip(keys, keys[1:]):
+        if t0 <= t <= t1:
+            u = smooth((t - t0) / max(1e-6, t1 - t0))
+            return tuple(a[i] + (b[i] - a[i]) * u for i in range(3))
+    return keys[-1][1]
+
+
+def pose_at(name, t):
+    a = ANIMS[name]
+    rot = {b: sample(k, t, a["length"], a["loop"]) for b, k in a["keys"].items()}
+    off = {b: sample(k, t, a["length"], a["loop"]) for b, k in a["offs"].items()}
+    return rot, off
+
+
+# ------------------------------------------------------------------ Java export
+def java_anims(bones):
+    idx = {b.name: i for i, b in enumerate(bones)}
+    out = ["package dev.thievestides.client;", "",
+           "/** Generated by tools/make_sealord.py: the Lord of the Seas' keyframes (rotations added to the rest pose, pivot offsets). */",
+           "public final class SeaLordAnims {", "    private SeaLordAnims() {}", ""]
+    names = list(ANIMS)
+    out.append("    public static final String[] NAMES = {%s};" % ", ".join('"%s"' % n for n in names))
+    for i, n in enumerate(names):
+        out.append("    public static final int %s = %d;" % (n.upper(), i))
+    out.append("    public static final int[] LENGTH = {%s};" % ", ".join(str(ANIMS[n]["length"]) for n in names))
+    out.append("    public static final boolean[] LOOP = {%s};" % ", ".join("true" if ANIMS[n]["loop"] else "false" for n in names))
+    out.append("    /** Per animation: channels {bone, kind (0 rotation, 1 offset), key count, then t, x, y, z per key}. */")
+    out.append("    public static final float[][] DATA = {")
+    for n in names:
+        a = ANIMS[n]
+        vals = []
+        for kind, table in ((0, a["keys"]), (1, a["offs"])):
+            for b, keys in table.items():
+                if b not in idx:
+                    raise SystemExit("unknown bone " + b)
+                vals += [idx[b], kind, len(keys)]
+                for t, v in keys:
+                    vals += [t, v[0], v[1], v[2]]
+        out.append("        {%s}," % ", ".join(("%.4f" % v).rstrip("0").rstrip(".") + "F" for v in vals))
+    out.append("    };")
+    out.append("}")
+    return "\n".join(out) + "\n"
+
+
+def java_meshes(bones):
+    lines = ["package dev.thievestides.client;", "",
+             "import net.minecraft.client.model.geom.PartPose;", "import net.minecraft.client.model.geom.builders.CubeDeformation;",
+             "import net.minecraft.client.model.geom.builders.CubeListBuilder;", "import net.minecraft.client.model.geom.builders.LayerDefinition;",
+             "import net.minecraft.client.model.geom.builders.MeshDefinition;", "import net.minecraft.client.model.geom.builders.PartDefinition;", "",
+             "/** Generated by tools/make_sealord.py. Do not edit by hand. */", "public final class SeaLordMeshes {", "    private SeaLordMeshes() {}", "",
+             "    /** The bones, in this order everywhere (SeaLordAnims refers to them by index). */",
+             "    public static final String[] BONES = {%s};" % ", ".join('"%s"' % b.name for b in bones),
+             "    public static final String[] PARENTS = {%s};" % ", ".join('"%s"' % (b.parent or "") for b in bones), "",
+             mobkit.java_layer("seaLord", bones)]
+    lines.append("}")
+    return "\n".join(lines) + "\n"
+
+
+# ------------------------------------------------------------------ preview
+def matrices(bones, rot, off):
+    by = {b.name: b for b in bones}
+    cache = {}
+
+    def m(b):
+        if b.name in cache:
+            return cache[b.name]
+        rx, ry, rz = b.rot
+        dr = rot.get(b.name, (0, 0, 0))
+        do = off.get(b.name, (0, 0, 0))
+        px, py, pz = b.pivot
+        loc = translate(px + do[0], py + do[1], pz + do[2]) @ rot_z(rz + dr[2]) @ rot_y(ry + dr[1]) @ rot_x(rx + dr[0])
+        r = (m(by[b.parent]) @ loc) if b.parent else loc
+        cache[b.name] = r
+        return r
+    return {b.name: m(b) for b in bones}
+
+
+def render(bones, img, rot=None, off=None, hidden=(), yaw=30, pitch=10, size=(420, 560), scale=4.6, center=(0, -22, 0)):
+    tex = np.array(img)
+    ms = matrices(bones, rot or {}, off or {})
+    sc = Scene()
+    by = {b.name: b for b in bones}
+    for b in bones:
+        q, hide = b, False
+        while q:
+            if q.name in hidden:
+                hide = True
+            q = by[q.parent] if q.parent else None
+        if hide:
+            continue
+        for c in b.cubes:
+            box_quads(sc, ms[b.name], c.x, c.y, c.z, c.w, c.h, c.d, c.uv[0], c.uv[1], tex, grow=c.grow, tex_scale=1)
+    return sc.render(size[0], size[1], yaw, pitch, scale, center, up=(0, -1, 0))
+
+
+DRAWN_HIDE = ("scabbard_hilt",)
+
+
+def main():
+    bones = build()
+    used = pack(bones)
+    build_anims()
+    img, (glow, eyes) = paint(bones)
+    tex_dir = os.path.join(ASSETS, "textures", "entity")
+    img.save(os.path.join(tex_dir, "sea_lord.png"))
+    glow.save(os.path.join(tex_dir, "sea_lord_glow.png"))
+    eyes.save(os.path.join(tex_dir, "sea_lord_glow_eyes.png"))
+    jdir = os.path.join(ROOT, "src", "main", "java", "dev", "thievestides", "client")
+    with open(os.path.join(jdir, "SeaLordMeshes.java"), "w") as f:
+        f.write(java_meshes(bones))
+    with open(os.path.join(jdir, "SeaLordAnims.java"), "w") as f:
+        f.write(java_anims(bones))
+    ncubes = sum(len(b.cubes) for b in bones)
+    print("sea lord: %d bones, %d cubes, texture %dx%d (%d rows used), %d animations" % (len(bones), ncubes, TEX, TEX, used, len(ANIMS)))
+    if PREV:
+        sheathed = ("sabre",)
+        drawn = ("hilt_sheathed",)
+        shots = [render(bones, img, hidden=sheathed, yaw=y) for y in (180, 215, 270, 0)]
+        sheet = Image.new("RGB", (420 * 4, 560))
+        for i, s in enumerate(shots):
+            sheet.paste(s, (i * 420, 0))
+        sheet.save(os.path.join(PREV, "sealord_turn.png"))
+        frames = [("stance", 0, drawn), ("draw", 8, ("sabre",)), ("draw", 16, drawn), ("attack1", 7, drawn), ("attack1", 11, drawn),
+                  ("attack2", 10, drawn), ("attack2", 14, drawn), ("attack3", 6, drawn), ("attack3", 10, drawn), ("walk", 10, sheathed),
+                  ("run", 10, drawn), ("death", 22, drawn), ("death", 60, drawn), ("hurt", 3, sheathed)]
+        sheet = Image.new("RGB", (300 * 7, 400 * 2))
+        for i, (a, t, hid) in enumerate(frames):
+            r, o = pose_at(a, t)
+            s = render(bones, img, r, o, hid, yaw=215, size=(300, 400), scale=3.3, center=(0, -18, 0))
+            sheet.paste(s, ((i % 7) * 300, (i // 7) * 400))
+        sheet.save(os.path.join(PREV, "sealord_poses.png"))
+        side = Image.new("RGB", (300 * 4, 400))
+        for i, (a, t) in enumerate((("stance", 0), ("attack1", 11), ("attack2", 14), ("death", 40))):
+            r, o = pose_at(a, t)
+            side.paste(render(bones, img, r, o, drawn, yaw=270, size=(300, 400), scale=3.3, center=(0, -18, 0)), (i * 300, 0))
+        side.save(os.path.join(PREV, "sealord_side.png"))
+        img.resize((TEX * 2, TEX * 2), Image.NEAREST).save(os.path.join(PREV, "sealord_tex.png"))
+
+
+if __name__ == "__main__":
+    main()

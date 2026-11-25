@@ -105,6 +105,10 @@ public class ThievesTides {
     public static final RegistryObject<EntityType<dev.thievestides.entity.CopixEntity>> COPIX = ENTITIES.register("copix",
             () -> EntityType.Builder.<dev.thievestides.entity.CopixEntity>of(dev.thievestides.entity.CopixEntity::new, MobCategory.MONSTER)
                     .sized(0.95F, 3.0F).clientTrackingRange(12).build("copix"));
+    /** The Lord of the Seas (Seigneur des Mers): no natural spawn yet, egg and /tides sealord only. */
+    public static final RegistryObject<EntityType<dev.thievestides.entity.SeaLordEntity>> SEA_LORD = ENTITIES.register("sea_lord",
+            () -> EntityType.Builder.<dev.thievestides.entity.SeaLordEntity>of(dev.thievestides.entity.SeaLordEntity::new, MobCategory.MONSTER)
+                    .sized(1.7F, 5.6F).clientTrackingRange(16).build("sea_lord"));
     public static final RegistryObject<EntityType<dev.thievestides.entity.TortugaTraderEntity>> TORTUGA_TRADER = ENTITIES.register("tortuga_trader",
             () -> EntityType.Builder.<dev.thievestides.entity.TortugaTraderEntity>of(dev.thievestides.entity.TortugaTraderEntity::new, MobCategory.MISC)
                     .sized(0.6F, 1.95F).clientTrackingRange(10).build("tortuga_trader"));
@@ -227,6 +231,8 @@ public class ThievesTides {
             () -> new ForgeSpawnEggItem(NAVY_OFFICER, 0x182450, 0xE0B440, new Item.Properties()));
     public static final RegistryObject<Item> COMMANDER_EGG = ITEMS.register("navy_commander_spawn_egg",
             () -> new ForgeSpawnEggItem(NAVY_COMMANDER, 0x121C42, 0xF4F0E4, new Item.Properties()));
+    public static final RegistryObject<Item> SEA_LORD_EGG = ITEMS.register("sea_lord_spawn_egg",
+            () -> new ForgeSpawnEggItem(SEA_LORD, 0x1A1F2B, 0x52E0C8, new Item.Properties()));
     public static final RegistryObject<Item> COPIX_EGG = ITEMS.register("copix_spawn_egg",
             () -> new ForgeSpawnEggItem(COPIX, 0x2A1C16, 0x9E1B1B, new Item.Properties()));
     public static final RegistryObject<Item> TRADER_EGG = ITEMS.register("tortuga_trader_spawn_egg",
@@ -279,7 +285,7 @@ public class ThievesTides {
             .displayItems((params, out) -> {
                 for (RegistryObject<Item> item : new RegistryObject[]{PIRATE_SABER, NAVY_CUTLASS, CAPTAIN_SABER, GREAT_SABER, FLINTLOCK, MUSKET, CANNON_ITEM,
                         CANNONBALL_ITEM, SHIP_WHEEL_ITEM, RUM, DOUBLOON, LOGBOOK, WANTED_POSTER, MEDALLION, PIRATE_EGG, GUNNER_EGG, CAPTAIN_EGG, CORSAIR_EGG,
-                        MARINE_EGG, SWORDSMAN_EGG, OFFICER_EGG, COMMANDER_EGG, MERCHANT_EGG, COPIX_EGG, TRADER_EGG, DOUBLOON_PILE_ITEM, RUM_BARREL_ITEM, ROPE_COIL_ITEM, HANGING_CAGE_ITEM,
+                        MARINE_EGG, SWORDSMAN_EGG, OFFICER_EGG, COMMANDER_EGG, MERCHANT_EGG, COPIX_EGG, SEA_LORD_EGG, TRADER_EGG, DOUBLOON_PILE_ITEM, RUM_BARREL_ITEM, ROPE_COIL_ITEM, HANGING_CAGE_ITEM,
                         FISHING_NET_ITEM, BOUNTY_POSTER_ITEM, PIANO_ITEM, TAVERN_TABLE_ITEM, TAVERN_CHAIR_ITEM, BAR_STOOL_ITEM, TAVERN_BENCH_ITEM}) {
                     out.accept(item.get());
                 }
@@ -331,6 +337,7 @@ public class ThievesTides {
         event.put(NAVY_COMMANDER.get(), NavyCommanderEntity.createAttributes().build());
         event.put(MERCHANT.get(), MerchantEntity.createAttributes().build());
         event.put(COPIX.get(), dev.thievestides.entity.CopixEntity.createCopixAttributes().build());
+        event.put(SEA_LORD.get(), dev.thievestides.entity.SeaLordEntity.createAttributes().build());
         event.put(TORTUGA_TRADER.get(), PirateEntity.createAttributes().build());
     }
 }

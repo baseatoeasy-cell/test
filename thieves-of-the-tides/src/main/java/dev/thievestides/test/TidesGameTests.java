@@ -40,6 +40,8 @@ public class TidesGameTests {
     private static void overboard(GameTestHelper h, int x, int z) {
         PirateEntity p = h.spawn(ThievesTides.PIRATE.get(), x + 0.5F, 3.0F, z + 0.5F);
         p.setHome(h.absolutePos(new BlockPos(7, 6, 12)), 3);
+        // he really starts in the water (the test means nothing otherwise)
+        h.runAtTickTime(2, () -> h.assertTrue(p.isInWater(), "the pirate did not start in the water"));
         h.succeedWhen(() -> {
             h.assertTrue(p.isAlive(), "the pirate died");
             h.assertFalse(p.isInWater(), "the pirate is still in the water at " + h.relativePos(p.blockPosition()));
@@ -57,6 +59,12 @@ public class TidesGameTests {
     public static void pirateClimbsOutOfQuayWall(GameTestHelper h) {
         basin(h, false);
         overboard(h, 3, 4);
+    }
+
+    @GameTest(template = "test_basin", timeoutTicks = 500)
+    public static void pirateFarOutSwimsBackAndClimbs(GameTestHelper h) {
+        basin(h, false);
+        overboard(h, 12, 1);
     }
 
     @GameTest(template = "test_basin", timeoutTicks = 400)

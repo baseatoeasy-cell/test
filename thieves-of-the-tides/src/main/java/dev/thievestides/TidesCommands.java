@@ -100,6 +100,30 @@ public final class TidesCommands {
                     ctx.getSource().sendSuccess(() -> Component.literal("Pirates: " + PirateStanding.points(player) + " (" + PirateStanding.rank(player).id + ")"), true);
                     return 1;
                 })))
+                .then(Commands.literal("sealord")
+                        .then(Commands.literal("spawn").executes(ctx -> seaLordSpawn(ctx.getSource())))
+                        .then(Commands.literal("anim").then(Commands.argument("name", StringArgumentType.word())
+                                .suggests((c, sb) -> SharedSuggestionProvider.suggest(new String[]{"draw", "sheathe", "attack1", "attack2", "attack3", "hurt", "death"}, sb))
+                                .executes(ctx -> seaLord(ctx.getSource(), lord -> {
+                                    switch (StringArgumentType.getString(ctx, "name")) {
+                                        case "draw" -> lord.play(dev.thievestides.entity.SeaLordEntity.DRAW);
+                                        case "sheathe" -> lord.play(dev.thievestides.entity.SeaLordEntity.SHEATHE);
+                                        case "attack1" -> { if (!lord.drawn()) lord.play(dev.thievestides.entity.SeaLordEntity.DRAW); else lord.play(dev.thievestides.entity.SeaLordEntity.ATTACK1); }
+                                        case "attack2" -> { if (!lord.drawn()) lord.play(dev.thievestides.entity.SeaLordEntity.DRAW); else lord.play(dev.thievestides.entity.SeaLordEntity.ATTACK2); }
+                                        case "attack3" -> { if (!lord.drawn()) lord.play(dev.thievestides.entity.SeaLordEntity.DRAW); else lord.play(dev.thievestides.entity.SeaLordEntity.ATTACK3); }
+                                        case "hurt" -> lord.hurt(lord.damageSources().generic(), 1.0F);
+                                        case "death" -> lord.kill();
+                                        default -> { }
+                                    }
+                                }))))
+                        .then(Commands.literal("aura").then(Commands.argument("level", IntegerArgumentType.integer(0, 3))
+                                .executes(ctx -> seaLord(ctx.getSource(), lord -> lord.setAura(IntegerArgumentType.getInteger(ctx, "level"))))))
+                        .then(Commands.literal("blade")
+                                .then(Commands.literal("on").executes(ctx -> seaLord(ctx.getSource(), lord -> lord.setBladeFx(true))))
+                                .then(Commands.literal("off").executes(ctx -> seaLord(ctx.getSource(), lord -> lord.setBladeFx(false)))))
+                        .then(Commands.literal("calm")
+                                .then(Commands.literal("on").executes(ctx -> seaLord(ctx.getSource(), lord -> lord.setCalm(true))))
+                                .then(Commands.literal("off").executes(ctx -> seaLord(ctx.getSource(), lord -> lord.setCalm(false))))))
                 .then(Commands.literal("tortuga").executes(ctx -> {
                     ServerPlayer player = ctx.getSource().getPlayerOrException();
                     net.minecraft.world.item.ItemStack map = Tortuga.map(player.serverLevel(), player.blockPosition());
@@ -110,6 +134,35 @@ public final class TidesCommands {
                     if (!player.getInventory().add(map)) player.drop(map, false);
                     return 1;
                 })));
+    }
+
+    /** Puts the Lord of the Seas six blocks in front of the player, facing him, calm (to look at him). */
+    private static int seaLordSpawn(CommandSourceStack source) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer player = source.getPlayerOrException();
+        var lord = ThievesTides.SEA_LORD.get().create(player.serverLevel());
+        if (lord == null) return 0;
+        float yaw = player.getYRot() * Mth.DEG_TO_RAD;
+        double x = player.getX() - Mth.sin(yaw) * 6.0, z = player.getZ() + Mth.cos(yaw) * 6.0;
+        lord.moveTo(x, player.getY(), z, player.getYRot() + 180.0F, 0.0F);
+        lord.finalizeSpawn(player.serverLevel(), player.serverLevel().getCurrentDifficultyAt(lord.blockPosition()), net.minecraft.world.entity.MobSpawnType.COMMAND, null, null);
+        lord.setCalm(true);
+        player.serverLevel().addFreshEntity(lord);
+        source.sendSuccess(() -> Component.translatable("commands.thieves_tides.sealord.spawned"), true);
+        return 1;
+    }
+
+    /** Acts on the nearest Lord of the Seas within 64 blocks. */
+    private static int seaLord(CommandSourceStack source, java.util.function.Consumer<dev.thievestides.entity.SeaLordEntity> what) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer player = source.getPlayerOrException();
+        var lords = player.serverLevel().getEntitiesOfClass(dev.thievestides.entity.SeaLordEntity.class, player.getBoundingBox().inflate(64.0), e -> e.isAlive());
+        if (lords.isEmpty()) {
+            source.sendFailure(Component.translatable("commands.thieves_tides.sealord.none"));
+            return 0;
+        }
+        lords.sort(java.util.Comparator.comparingDouble(e -> e.distanceToSqr(player)));
+        what.accept(lords.get(0));
+        source.sendSuccess(() -> Component.translatable("commands.thieves_tides.sealord.done"), false);
+        return 1;
     }
 
     private static int ship(ServerPlayer player, String id, boolean hunt, net.minecraft.commands.CommandSourceStack source) {
