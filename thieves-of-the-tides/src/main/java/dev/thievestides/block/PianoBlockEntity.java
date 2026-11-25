@@ -91,7 +91,7 @@ public class PianoBlockEntity extends BlockEntity {
         step = 0;
         if (tune >= 1) {
             Vec3 c = stage(level);
-            level.playSound(null, c.x, c.y, c.z, ThievesTides.PIANO_SONGS.get(tune - 1).get(), SoundSource.RECORDS, 1.8F, 1.0F);
+            level.playSound(null, c.x, c.y, c.z, ThievesTides.PIANO_SONGS.get(tune - 1).get(), SoundSource.RECORDS, 1.2F, 1.0F);
         }
         setChanged();
     }

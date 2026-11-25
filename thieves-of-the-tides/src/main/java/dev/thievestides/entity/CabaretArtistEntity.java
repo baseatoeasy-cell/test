@@ -66,6 +66,7 @@ public class CabaretArtistEntity extends PathfinderMob {
     public CabaretArtistEntity(EntityType<? extends CabaretArtistEntity> type, Level level) {
         super(type, level);
         setPersistenceRequired();
+        if (getNavigation() instanceof net.minecraft.world.entity.ai.navigation.GroundPathNavigation nav) nav.setCanOpenDoors(true);
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -75,6 +76,7 @@ public class CabaretArtistEntity extends PathfinderMob {
     @Override
     protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
+        goalSelector.addGoal(1, new net.minecraft.world.entity.ai.goal.OpenDoorGoal(this, true));
         goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, 0.45) {
             @Override
             public boolean canUse() {
@@ -319,7 +321,7 @@ public class CabaretArtistEntity extends PathfinderMob {
         entityData.set(SHOW_START, (int) level().getGameTime());
         setState(singer ? SINGING : DANCING);
         SoundEvent sound = singer ? ThievesTides.SINGER_SONGS.get(song).get() : ThievesTides.DANCE_SONG.get();
-        level().playSound(null, getX(), getY() + 1.5, getZ(), sound, SoundSource.RECORDS, 1.4F, 1.0F);
+        level().playSound(null, getX(), getY() + 1.5, getZ(), sound, SoundSource.RECORDS, 1.0F, 1.0F);
         say(guest, singer ? "begin_song" : "begin_dance", Component.translatable("song.thieves_tides.singer." + song));
     }
 
