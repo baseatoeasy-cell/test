@@ -110,7 +110,7 @@ public class SeafarerModel<T extends Mob & Seafarer> extends HumanoidModel<T> {
                 head.zRot = 0.3F;
                 body.yRot = Mth.sin(beat) * 0.06F;
                 rightLeg.xRot = 0.0F;
-                leftLeg.xRot = Mth.max(0.0F, Mth.sin(beat * 2.0F)) * -0.25F;
+                leftLeg.xRot = Math.max(0.0F, Mth.sin(beat * 2.0F)) * -0.25F;
             }
             default -> {
                 leftArm.xRot = -1.0F;
@@ -122,7 +122,7 @@ public class SeafarerModel<T extends Mob & Seafarer> extends HumanoidModel<T> {
                 head.xRot = 0.25F + Mth.sin(beat) * 0.08F;
                 body.yRot = Mth.sin(beat) * 0.05F;
                 rightLeg.xRot = 0.0F;
-                leftLeg.xRot = Mth.max(0.0F, Mth.sin(beat * 2.0F)) * -0.25F;
+                leftLeg.xRot = Math.max(0.0F, Mth.sin(beat * 2.0F)) * -0.25F;
             }
         }
     }
