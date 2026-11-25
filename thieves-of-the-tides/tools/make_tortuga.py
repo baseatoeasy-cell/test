@@ -58,8 +58,17 @@ SKULL = [("minecraft:calcite", 55), ("minecraft:diorite", 20), ("minecraft:bone_
 PLANK_FLOOR = [("minecraft:spruce_planks", 45), ("minecraft:dark_oak_planks", 30), ("minecraft:oak_planks", 15), ("minecraft:jungle_planks", 10)]
 
 DOUBLOONS = "thieves_tides:treasure_pile[layers=%d]"
-BALLS = "thieves_tides:cannonball_stack"
+BALLS = "supplementaries:cannonball[balls=%d]|minecraft:air"
+SCONCE = "supplementaries:sconce_wall[facing=%s,lit=true]|minecraft:wall_torch[facing=%s]"
 ROPE = mod("supplementaries:rope", "minecraft:chain")
+ROPE_COIL = "thieves_tides:rope_coil"
+RUM_BARREL = "thieves_tides:rum_barrel[facing=%s]"
+CAGE = "thieves_tides:hanging_cage"
+NET = "thieves_tides:fishing_net[facing=%s]"
+POSTER = "thieves_tides:bounty_poster[facing=%s]"
+AWNING = "supplementaries:awning_%s[facing=%s,slanted=true,bottom=false]|minecraft:%s_wool"
+BUNTING = "supplementaries:bunting_%s[axis=%s]|minecraft:air"
+CRATES = [mod("farmersdelight:%s_crate" % c, "minecraft:barrel[facing=up]") for c in ("carrot", "potato", "beetroot", "cabbage", "tomato", "onion")]
 HAMMOCK = "comforts:hammock_red[facing=%s,part=%s]|minecraft:red_bed[facing=%s,part=%s]"
 RUG = mod("farmersdelight:canvas_rug", "minecraft:brown_carpet")
 POT = mod("farmersdelight:cooking_pot[facing=%s]", "minecraft:cauldron")
@@ -80,7 +89,7 @@ def h(x, y, z, salt=0):
 # ------------------------------------------------------------------ the land
 
 LAG_C = (0, 40)
-LAG_R = (46, 44)
+LAG_R = (52, 46)
 CHANNEL = (-13, 13, 70)       # x0, x1, from z
 
 
@@ -110,6 +119,7 @@ class Land:
         self.road = set()
         self.reserved = set()
         self.stairs = {}                                 # (x, z) -> facing (stairs on the top block)
+        self.parapet = set()                             # road cells that get a parapet where the ground falls away
         water = np.zeros((n, n), bool)
         land = np.zeros((n, n), bool)
         for i, x in enumerate(xs):
@@ -182,9 +192,9 @@ def noise2(x, z, s=0):
 PEAK = (0, -100)
 LAIR_BOX = (-34, -94, 34, -62)       # x0, z0, x1, z1 of the plateau
 LAIR_Y = 27
-MARKET = (-50, -47, 30, -24)
+MARKET = (-50, -42, 30, -26)
 MARKET_Y = 9
-YARD = (-70, 14, -47, 66)             # the shipyard, flat at the quay's height
+YARD = (-82, 14, -56, 66)             # the shipyard, flat at the quay's height
 
 
 def shape_land(L):
@@ -226,6 +236,28 @@ def shape_land(L):
             if L.is_land(x, z):
                 L.set_h(x, z, 1)
                 L.mat[(x, z)] = "street"
+    # the lair stands on a spur: no slope rises over it nearby (the mountain climbs further back), and the wild
+    # ground never makes a cliff: at most two blocks a step (cliffs only where the sea cuts the coast)
+    for x in range(-N, N + 1):
+        for z in range(-N, N + 1):
+            if L.mat.get((x, z)) != "wild":
+                continue
+            dx = max(LAIR_BOX[0] - x, 0, x - LAIR_BOX[2])
+            dz = max(LAIR_BOX[1] - z, 0, z - LAIR_BOX[3])
+            d = math.hypot(dx, dz)
+            if d < 40:
+                L.set_h(x, z, min(L.height(x, z), LAIR_Y - 1 + int(max(0.0, d - 5) * 1.3)))
+    # two rocky pinnacles on the flanks of the island, seen from the harbour
+    for (px_, pz_, ph, pr) in ((-74, -52, 58, 15), (78, -46, 52, 13), (-88, 30, 34, 10)):
+        for x in range(px_ - pr * 3, px_ + pr * 3):
+            for z in range(pz_ - pr * 3, pz_ + pr * 3):
+                if L.mat.get((x, z)) != "wild":
+                    continue
+                d = math.hypot(x - px_, z - pz_)
+                peak = int(ph * math.exp(-(d / pr) ** 2) + 3 * noise2(x * 3, z * 3, 7.0))
+                if peak > L.height(x, z):
+                    L.set_h(x, z, peak)
+    smooth_wild(L)
     # the town's terraces are streets, the quays stone
     for x in range(-N, N + 1):
         for z in range(-N, N + 1):
@@ -239,6 +271,121 @@ def shape_land(L):
                 L.mat[(x, z)] = "quay"
             elif y in (4, 9, 15) and L.dlag[i, j] <= 52:
                 L.mat[(x, z)] = "street"
+
+
+def smooth_wild(L, slope=2):
+    """No wild slope steeper than `slope` blocks a step towards any lower ground (town or wild)."""
+    top = L.top.astype(float)
+    land = L.land.copy()
+    wild = np.zeros(land.shape, bool)
+    for (x, z), m in L.mat.items():
+        if m in ("wild", "sand"):
+            i, j = L.idx(x, z)
+            wild[i, j] = True
+    big = 10 ** 6
+    for _ in range(80):
+        h_ = np.where(land, top, big)
+        nb = np.full(h_.shape, big, float)
+        nb[1:, :] = np.minimum(nb[1:, :], h_[:-1, :])
+        nb[:-1, :] = np.minimum(nb[:-1, :], h_[1:, :])
+        nb[:, 1:] = np.minimum(nb[:, 1:], h_[:, :-1])
+        nb[:, :-1] = np.minimum(nb[:, :-1], h_[:, 1:])
+        new = np.where(wild, np.minimum(top, nb + slope), top)
+        if np.array_equal(new, top):
+            break
+        top = new
+    L.top = top.astype(int)
+
+
+def road(L, pts, width=3, walls=False, keep_old=False):
+    """A road along axis-aligned legs through waypoints (x, z) or (x, z, y): its height follows the ground, never
+    more than a block a step (stairs), pinned where a waypoint gives a height. Cut into the slopes, built up on an
+    embankment (with a parapet) where the ground falls away."""
+    cells = []
+    x, z = pts[0][0], pts[0][1]
+    pins = {0: pts[0][2]} if len(pts[0]) > 2 else {}
+    cells.append((x, z, None))
+    for pt in pts[1:]:
+        tx, tz = pt[0], pt[1]
+        while (x, z) != (tx, tz):
+            d = "east" if tx > x else "west" if tx < x else "south" if tz > z else "north"
+            dx, dz = DIRS[d]
+            x, z = x + dx, z + dz
+            cells.append((x, z, d))
+        if len(pt) > 2:
+            pins[len(cells) - 1] = pt[2]
+    n = len(cells)
+    half = width // 2
+
+    def ground(c):
+        cx, cz, _ = c
+        hs = [L.height(cx + ox, cz + oz) for ox in range(-half, half + 1) for oz in range(-half, half + 1) if L.is_land(cx + ox, cz + oz)]
+        return int(round(sum(hs) / len(hs))) if hs else 1
+    g = [ground(c) for c in cells]
+    old = set()
+    if keep_old:
+        for i, (cx, cz, _) in enumerate(cells):
+            if (cx, cz) in L.road:
+                pins[i] = L.height(cx, cz)
+        old = set(L.road)
+    fixed = set(pins)
+    if pins:
+        lo = [max(v - abs(i - f) for f, v in pins.items()) for i in range(n)]
+        hi = [min(v + abs(i - f) for f, v in pins.items()) for i in range(n)]
+    else:
+        lo, hi = [-99] * n, [999] * n
+    prof = [pins[i] if i in pins else min(hi[i], max(lo[i], g[i])) for i in range(n)]
+    # cut down (never below what the pins need) until no step is higher than one block
+    for _ in range(400):
+        changed = False
+        for i in list(range(1, n)) + list(range(n - 2, -1, -1)):
+            for j in (i - 1, i + 1):
+                if 0 <= j < n and i not in fixed and prof[i] > prof[j] + 1 and prof[j] + 1 >= lo[i]:
+                    prof[i] = prof[j] + 1
+                    changed = True
+        if not changed:
+            break
+    # no one-block bumps or dips (a step up straight followed by a step down): level them
+    for _ in range(4):
+        for i in range(1, n - 1):
+            if i not in fixed and prof[i - 1] == prof[i + 1] and prof[i] != prof[i - 1]:
+                prof[i] = prof[i - 1]
+    done = set()
+
+    def lay(x2, z2, y, i):
+        if not L.is_land(x2, z2) or (x2, z2) in done or (x2, z2) in old:
+            return
+        done.add((x2, z2))
+        L.set_h(x2, z2, y)
+        L.road.add((x2, z2))
+        if L.mat.get((x2, z2)) != "plaza":
+            L.mat[(x2, z2)] = "street"
+        L.stairs.pop((x2, z2), None)
+        if walls:
+            L.parapet.add((x2, z2))
+    # across the road at each cell (perpendicular to the way it goes), then the corners filled in
+    for i, (cx, cz, d) in enumerate(cells):
+        dd = d or (cells[1][2] if n > 1 else "north")
+        dx, dz = DIRS[dd]
+        for o in range(-half, half + 1):
+            lay(cx + (-dz) * o, cz + dx * o, prof[i], i)
+    for i, (cx, cz, d) in enumerate(cells):
+        if 0 < i < n - 1 and cells[i + 1][2] != d:
+            for ox in range(-half, half + 1):
+                for oz in range(-half, half + 1):
+                    lay(cx + ox, cz + oz, prof[i], i)
+    # the steps: on the higher cell of each change, facing the way up, across the road's width
+    for i in range(1, n):
+        (ax, az, _), (bx, bz, d) = cells[i - 1], cells[i]
+        if prof[i] == prof[i - 1]:
+            continue
+        up_cell, face = ((bx, bz), d) if prof[i] > prof[i - 1] else ((ax, az), OPP[d])
+        dx, dz = DIRS[d]
+        for o in range(-half, half + 1):
+            cx, cz = up_cell[0] + (-dz) * o, up_cell[1] + dx * o
+            if L.is_land(cx, cz) and L.height(cx, cz) == max(prof[i], prof[i - 1]) and (cx, cz) not in old:
+                L.stairs[(cx, cz)] = face
+    return prof
 
 
 def stairway(L, x0, z0, direction, length, width=3):
@@ -398,7 +545,7 @@ def crates(p, x, y, z, n=3, salt=0):
 
 
 def palm(p, L, x, z, salt=0):
-    if not L.is_land(x, z) or (x, z) in L.road:
+    if not L.is_land(x, z) or any((x + dx, z + dz) in L.road or (x + dx, z + dz) in L.reserved for dx in range(-4, 5) for dz in range(-4, 5)):
         return
     y = L.height(x, z)
     hgt = 6 + int(h(x, 0, z, salt) * 4)
@@ -685,18 +832,69 @@ def pier(p, x0, x1, z0, z1):
                 p.set(x, 3, z, LANTERN)
 
 
+def ship_cells(name, sx, sz):
+    d = ship_plan(name)
+    b = d["blocks"]
+    return {(b[i] + sx, b[i + 2] + sz) for i in range(0, len(b), 5)}
+
+
+def clear_berth(L, name, sx, z_range, avoid=(), margin=3):
+    """The z where the ship lies with at least `margin` blocks of water round her (and clear of the piers)."""
+    best, best_d = None, -1
+    for sz in z_range:
+        cells = ship_cells(name, sx, sz)
+        d = min(int(L.dland[L.idx(x, z)]) if not L.land[L.idx(x, z)] else -1 for (x, z) in cells)
+        if any((x, z) in avoid for (x, z) in cells):
+            continue
+        if d > best_d:
+            best, best_d = sz, d
+        if d >= margin + 2:
+            return sz
+    if best_d < margin:
+        raise SystemExit("no berth with %d blocks of water for the %s (best %d)" % (margin, name, best_d))
+    return best
+
+
 def harbour(p, L):
-    # four piers from the north quay into the harbour, ships alongside
-    piers = [(-23, -21), (19, 21)]
-    for (a, b_) in piers:
-        zs = min(z for z in range(-30, 60) if not L.is_land(a, z) and not L.is_land(b_, z)) - 2
-        pier(p, a, b_, zs, 46)
+    """Two timber piers from the north quay far into the harbour; four ships lying alongside with two blocks of water
+    between hull and pier, made fast with chains, fenders over the side, gangways with a rail; cargo on the piers."""
+    piers = {"A": (-22, -20), "B": (8, 10)}
+    ends = 62
+    pier_cells = set()
+    for key, (a, b_) in piers.items():
+        zs = min(z for z in range(-40, 60) if not L.is_land(a, z) and not L.is_land(b_, z)) - 1
+        pier(p, a, b_, zs, ends)
         for x in range(a, b_ + 1):
             L.road.add((x, zs))
-    moor(p, "pirate_frigate", -31, 22, "east", -23)
-    moor(p, "pirate_brig", -13, 18, "west", -21)
-    moor(p, "pirate_man_of_war", 30, 20, "west", 21)
-    moor(p, "pirate_sloop", 11, 26, "east", 19)
+            for z in range(zs, ends + 1):
+                pier_cells.add((x, z))
+        # the pier's head: a crane and stacked cargo
+        crane(p, b_ if key == "A" else a, ends - 2, 1, 1 if key == "A" else -1)
+        for z in range(zs + 4, ends - 6, 9):
+            crates(p, a + 1, 1, z, 1, salt=z)
+            p.set(a + 1, 2, z + 2, ROPE_COIL)
+    fleet = [("pirate_frigate", -32, "east", -22), ("pirate_brig", -11, "west", -20),
+             ("pirate_sloop", 2, "east", 8), ("pirate_man_of_war", 21, "west", 10)]
+    for name, sx, side, pier_x in fleet:
+        sz = clear_berth(L, name, sx, range(16, 48), pier_cells)
+        moor(p, name, sx, sz, side, pier_x)
+        # made fast: chains from the pier's bollards to her side, fenders hanging between
+        cells = ship_cells(name, sx, sz)
+        zs_ = sorted(z for (x, z) in cells)
+        for zz in (zs_[len(zs_) // 5], zs_[4 * len(zs_) // 5]):
+            while any("stairs" in p.get(pier_x, yy, zz + o) for yy in range(1, 7) for o in (-1, 0, 1)):
+                zz += 3
+            hull = [x for (x, z) in cells if z == zz]
+            if not hull:
+                continue
+            hx = max(hull) if side == "east" else min(hull)
+            step = 1 if side == "east" else -1
+            for x in range(hx + step, pier_x, step):
+                p.set(x, 3, zz, "minecraft:chain[axis=x]")
+            p.set(pier_x, 2, zz, "minecraft:spruce_fence")
+            p.set(pier_x, 3, zz, "minecraft:chain[axis=x]")
+            p.set(pier_x + step, 0, zz + 2, "minecraft:barrel[facing=%s]" % ("west" if side == "west" else "east"))
+            p.set(pier_x + step, 0, zz - 2, mod("farmersdelight:straw_bale", "minecraft:hay_block[axis=x]"))
     # lanterns and bollards along the quays
     for x in range(-N, N + 1):
         for z in range(-N, N + 1):
@@ -704,11 +902,24 @@ def harbour(p, L):
                 bollard(p, x, 1, z) if (x + z) % 2 else lamp_post(p, x, 1, z, 3)
 
 
+def crane(p, x, z, y, jib):
+    """A timber cargo crane: a post, a jib over the water, a rope with a net of crates."""
+    for yy in range(y + 1, y + 9):
+        p.set(x, yy, z, "minecraft:spruce_log[axis=y]")
+    for k in range(1, 6):
+        p.set(x + jib * k, y + 8, z, "minecraft:spruce_log[axis=x]")
+    p.set(x + jib, y + 7, z, "minecraft:spruce_fence")
+    for yy in range(y + 4, y + 8):
+        p.set(x + jib * 5, yy, z, ROPE)
+    p.set(x + jib * 5, y + 3, z, CRATE)
+    p.set(x, y + 9, z, LANTERN)
+
+
 def shipyard(p, L):
     """The slipway in the west: a frigate on her keel blocks, half planked, ribs bare; cranes, timber, scaffolding."""
     data = ship_plan("pirate_frigate")
     pal = data["palette"]
-    sx, sz = -58, 40
+    sx, sz = -69, 40
     b = data["blocks"]
     deck = data["deck"]
     for i in range(0, len(b), 5):
@@ -801,25 +1012,48 @@ def giant_wheel(p, cx, gy, cz):
         p.set(cx, y, cz, "minecraft:dark_oak_log[axis=y]")
 
 
-def stall(p, x0, y, z0, face, wool, salt):
-    """A market stall: a counter, posts, a striped awning, goods."""
-    w_, d_ = 5, 3
-    xs = range(x0, x0 + w_)
-    zs = range(z0, z0 + d_)
-    for x in xs:
-        for z in zs:
-            front = (face == "south" and z == z0 + d_ - 1) or (face == "north" and z == z0)
-            if front:
-                p.set(x, y + 1, z, "minecraft:spruce_slab[type=top]" if x not in (x0, x0 + w_ - 1) else "minecraft:dark_oak_log[axis=y]")
-            if x in (x0, x0 + w_ - 1) and z in (z0, z0 + d_ - 1):
+STALL_GOODS = {
+    "fish": ["minecraft:barrel[facing=up]", mod("farmersdelight:rice_bag", SACK), "minecraft:barrel[facing=up]", "minecraft:dried_kelp_block"],
+    "fruit": [mod("farmersdelight:tomato_crate", CRATE), mod("farmersdelight:cabbage_crate", CRATE), "minecraft:melon", "minecraft:pumpkin"],
+    "arms": ["minecraft:barrel[facing=up]", CRATE, "minecraft:smithing_table", "minecraft:anvil[facing=east]"],
+    "maps": [mod("supplementaries:book_pile", "minecraft:bookshelf"), "minecraft:cartography_table", "minecraft:bookshelf", CRATE],
+    "rum": [RUM_BARREL % "east", RUM_BARREL % "east", "minecraft:barrel[facing=up]", SACK],
+    "cloth": ["minecraft:red_wool", "minecraft:white_wool", "minecraft:black_wool", "minecraft:loom[facing=north]"],
+}
+STALL_TOP = {"fish": "minecraft:sea_pickle[pickles=3,waterlogged=false]", "fruit": "minecraft:sweet_berry_bush[age=3]",
+             "arms": BALLS % 3, "maps": GLOBE % ("east", "east"), "rum": JAR, "cloth": "minecraft:white_carpet"}
+
+
+def stall(p, x0, y, z0, face, wool, salt, kind="fruit", trader=None):
+    """A market stall 5 by 4: corner posts, a striped awning sloping to the front, a counter with goods on it, the
+    stock at the back, the trader in between, a lantern under the awning."""
+    w_, d_ = 5, 4
+    front_z = z0 + d_ - 1 if face == "south" else z0
+    back_z = z0 if face == "south" else z0 + d_ - 1
+    mid_z = z0 + 1 if face == "south" else z0 + 2
+    for x in range(x0, x0 + w_):
+        for z in range(z0, z0 + d_):
+            corner = x in (x0, x0 + w_ - 1) and z in (z0, z0 + d_ - 1)
+            if corner:
                 for yy in range(y + 1, y + 4):
                     p.set(x, yy, z, "minecraft:dark_oak_fence" if yy > y + 1 else "minecraft:dark_oak_log[axis=y]")
-            p.set(x, y + 4, z, ("minecraft:%s_wool" % wool) if (x + salt) % 2 else "minecraft:white_wool")
-    back = z0 if face == "south" else z0 + d_ - 1
-    p.set(x0 + 1, y + 1, back, CRATE)
-    p.set(x0 + 3, y + 1, back, SACK)
-    p.set(x0 + 2, y + 1, back, "minecraft:barrel[facing=up]")
-    p.set(x0 + 2, y + 2, (z0 + d_ - 1) if face == "south" else z0, JAR)
+            # the awning: higher at the back, striped
+            ay = y + 4 if z != front_z else y + 3 + (1 if False else 0)
+            st = AWNING % (wool if (x + salt) % 2 else "white", face, wool if (x + salt) % 2 else "white")
+            p.set(x, y + 4, z, st)
+    for x in range(x0 + 1, x0 + w_ - 1):
+        p.set(x, y + 1, front_z, "minecraft:spruce_planks" if x != x0 + 2 else "minecraft:barrel[facing=%s]" % face)
+        p.set(x, y + 2, front_z, STALL_TOP[kind] if x != x0 + 2 else (STALL_GOODS[kind][0] if "jar" in STALL_GOODS[kind][0] else JAR))
+    goods = STALL_GOODS[kind]
+    for i, x in enumerate(range(x0 + 1, x0 + w_ - 1)):
+        p.set(x, y + 1, back_z, goods[(i + salt) % len(goods)])
+        if i != 1:
+            p.set(x, y + 2, back_z, goods[(i + salt + 1) % len(goods)] if "anvil" not in goods[(i + salt + 1) % len(goods)] else CRATE)
+    p.set(x0 + 2, y + 3, mid_z, "minecraft:lantern[hanging=true]")
+    if trader:
+        p.mark(x0 + 2, y + 1, mid_z, "#trader[%s]" % trader)
+    else:
+        p.mark(x0 + 2, y + 1, mid_z, "#resident")
 
 
 def gallows(p, x, y, z):
@@ -834,32 +1068,54 @@ def gallows(p, x, y, z):
             p.set(xx, y + 1, zz, "minecraft:dark_oak_slab[type=bottom]") if p.get(xx, y + 1, zz) == AIR else None
     for nx in (x + 1, x + 3):
         p.set(nx, y + 5, z, "minecraft:chain")
-        p.set(nx, y + 4, z, "minecraft:chain")
-        p.set(nx, y + 3, z, "minecraft:skeleton_skull[rotation=0]")
+        p.set(nx, y + 4, z, CAGE)
     corpse(p, x + 2, y + 1, z + 2, 1)
     corpse(p, x + 6, y, z - 2, 2)
 
 
 def market(p, L):
+    """The market square: the great wheel in the middle, two rows of stalls under striped awnings, strings of
+    lanterns across, barrels, crates and cannonballs everywhere, the gallows, a notice board of wanted men."""
     y = MARKET_Y
-    giant_wheel(p, 0, y, -41)
-    # stalls round the square
-    for k, (sx, face, wool) in enumerate(((-24, "south", "red"), (-14, "south", "black"), (10, "south", "red"), (20, "south", "yellow"))):
-        stall(p, sx, y, -43, face, wool, k)
-    for k, (sx, face, wool) in enumerate(((-24, "north", "blue"), (19, "north", "red"))):
-        stall(p, sx, y, -30, face, wool, k + 4)
-    p.mark(-22, y + 1, -41, "#trader[fence]")
-    p.mark(12, y + 1, -41, "#trader[cartographer]")
-    p.mark(22, y + 1, -41, "#trader[gunsmith]")
-    gallows(p, 12, y, -29)
-    for (lx, lz) in ((-28, -26), (28, -26), (-28, -43), (28, -43), (-8, -26), (8, -26)):
+    giant_wheel(p, 0, y, -34)
+    north = [(-28, "red", "fish", "fence"), (-21, "black", "rum", None), (-14, "yellow", "fruit", None),
+             (8, "blue", "maps", "cartographer"), (15, "red", "arms", "gunsmith"), (22, "green", "cloth", None)]
+    for k, (sx, wool, kind, trader) in enumerate(north):
+        stall(p, sx, y, -41, "south", wool, k, kind, trader)
+    south = [(-28, "orange", "fruit", None), (-21, "red", "fish", None), (15, "black", "rum", None), (22, "yellow", "arms", None)]
+    for k, (sx, wool, kind, trader) in enumerate(south):
+        stall(p, sx, y, -30, "north", wool, k + 6, kind, trader)
+    gallows(p, 6, y, -29)
+    # strings of lanterns across the square, from poles at its corners
+    for z in (-37, -31):
+        for x in range(-29, 30):
+            if abs(x) <= 3 and z == -37:
+                continue                                   # over the wheel
+            p.set(x, y + 7, z, "minecraft:chain[axis=x]")
+            if x % 5 == 0:
+                p.set(x, y + 6, z, "minecraft:lantern[hanging=true]")
+            elif x % 5 == 2:
+                p.set(x, y + 6, z, BUNTING % (["red", "black", "white", "yellow"][(x // 5) % 4], "x"))
+        for x in (-30, 30):
+            for yy in range(y + 1, y + 8):
+                p.set(x, yy, z, "minecraft:dark_oak_log[axis=y]")
+            p.set(x, y + 8, z, LANTERN)
+    for (lx, lz) in ((-8, -27), (8, -27), (-8, -42), (8, -42)):
         lamp_post(p, lx, y, lz, 3)
-    for (bx, bz) in ((-6, -36), (6, -36), (-6, -31), (6, -31)):
-        p.set(bx, y + 1, bz, "minecraft:barrel[facing=up]")
-        p.set(bx, y + 2, bz, BALLS if (bx + bz) % 2 else JAR)
-    for k in range(8):
-        p.mark(-20 + k * 6, y + 1, -34 + (k % 3) * 2, "#resident")
-    p.target(0, y + 1, -34, "the market square")
+    # clutter: barrels, crates, cannonballs, rum on tables
+    for (bx, bz, n) in ((-6, -38, 0), (6, -38, 1), (-9, -30, 2), (11, -36, 3), (-11, -36, 4), (4, -27, 5)):
+        p.set(bx, y + 1, bz, ["minecraft:barrel[facing=up]", RUM_BARREL % "north", CRATE, CRATES[n % 6], SACK, ROPE_COIL][n])
+        if n % 2 == 0:
+            p.set(bx, y + 2, bz, BALLS % 4 if n % 4 == 0 else JAR)
+    for (tx, tz) in ((-6, -29), (-14, -34)):
+        p.set(tx, y + 1, tz, "minecraft:dark_oak_fence")
+        p.set(tx, y + 2, tz, "minecraft:dark_oak_pressure_plate")
+        p.set(tx + 1, y + 1, tz, "minecraft:spruce_stairs[facing=west,half=bottom]")
+        p.set(tx - 1, y + 1, tz, "minecraft:spruce_stairs[facing=east,half=bottom]")
+        p.set(tx, y + 3, tz, "minecraft:air")
+    for k in range(6):
+        p.mark(-20 + k * 7, y + 1, -35 + (k % 3), "#resident")
+    p.target(0, y + 1, -29, "the market square")
     reserve(L, MARKET[0], MARKET[1], MARKET[2], MARKET[3], 0)
 
 
@@ -897,6 +1153,233 @@ def tavern(p, L):
     p.mark(x1 + 1, y + 6, (z0 + z1) // 2 + 3, "#banner_wall[east]")
 
 
+CW = {"north": "east", "east": "south", "south": "west", "west": "north"}
+CCW = {v: k for k, v in CW.items()}
+YAW = {"south": 0.0, "west": 90.0, "north": 180.0, "east": 270.0}
+
+
+class Frame:
+    """Local coordinates of a building whose door faces `face`: u along the facade (left to right seen from the
+    street), v from the front wall (0) to the back; local directions front, back, left, right."""
+
+    def __init__(self, lot):
+        self.face = lot.face
+        self.back = OPP[lot.face]
+        self.right = CW[self.back]
+        self.left = CCW[self.back]
+        bx, bz = DIRS[self.back]
+        rx, rz = DIRS[self.right]
+        ox = lot.x0 if (rx + bx) > 0 else lot.x1
+        oz = lot.z0 if (rz + bz) > 0 else lot.z1
+        self.o = (ox, oz)
+        self.W = (abs(lot.x1 - lot.x0) + 1) if self.right in ("east", "west") else (abs(lot.z1 - lot.z0) + 1)
+        self.D = (abs(lot.z1 - lot.z0) + 1) if self.back in ("north", "south") else (abs(lot.x1 - lot.x0) + 1)
+
+    def at(self, u, v):
+        bx, bz = DIRS[self.back]
+        rx, rz = DIRS[self.right]
+        return self.o[0] + rx * u + bx * v, self.o[1] + rz * u + bz * v
+
+    def d(self, local):
+        return {"front": self.face, "back": self.back, "left": self.left, "right": self.right}[local]
+
+
+def cabaret(p, L):
+    """La Sirène Ivre, the cabaret: a great hall nine blocks high under a red timber front; a stage at the back with
+    its curtains and footlights, the grand piano, a fiddler and a lute player; tables and stools, a long bar of rum
+    barrels, chandeliers, paintings; a wide door on the street under an awning."""
+    W, Dd = 23, 17
+    best = None
+    y = 4
+    for face in ("north", "south", "east", "west"):
+        w_, d_ = (W, Dd) if face in ("north", "south") else (Dd, W)
+        fx, fz = DIRS[face]
+        for x0 in range(-N + 8, N - 8 - w_):
+            for z0 in range(-N + 8, N - 8 - d_):
+                x1, z1 = x0 + w_ - 1, z0 + d_ - 1
+                dx_, dz_ = door_cell(x0, z0, x1, z1, face)
+                # the door faces the harbour
+                if (LAG_C[0] - dx_) * fx + (LAG_C[1] - dz_) * fz <= 0:
+                    continue
+                if not all(L.is_land(dx_ + fx * k + o * fz, dz_ + fz * k + o * fx) and L.height(dx_ + fx * k + o * fz, dz_ + fz * k + o * fx) == y
+                           and (dx_ + fx * k + o * fz, dz_ + fz * k + o * fx) not in L.reserved for k in (1, 2) for o in (-1, 0, 1)):
+                    continue
+                cut = 0
+                ok = True
+                for x in range(x0, x1 + 1):
+                    for z in range(z0, z1 + 1):
+                        if not L.is_land(x, z) or (x, z) in L.road or (x, z) in L.reserved or not y <= L.height(x, z) <= y + 6:
+                            ok = False
+                            break
+                        cut += L.height(x, z) - y
+                    if not ok:
+                        break
+                if not ok:
+                    continue
+                score = cut + 4 * int(L.dlag[L.idx(dx_, dz_)])
+                if best is None or score < best[0]:
+                    best = (score, Lot(x0, z0, x1, z1, y, face))
+    if best is None:
+        print("no room for the cabaret")
+        return None
+    # cut the terrace back: the hall stands on y, its back wall holds the higher ground
+    lb = best[1]
+    for x in range(lb.x0, lb.x1 + 1):
+        for z in range(lb.z0, lb.z1 + 1):
+            for yy in range(y + 1, L.height(x, z) + 1):
+                p.set(x, yy, z, AIR)
+            L.set_h(x, z, y)
+            L.mat[(x, z)] = "street"
+    print("cabaret at", lb.x0, lb.z0, lb.x1, lb.z1, lb.face, "cut", best[0])
+    lot = best[1]
+    f = Frame(lot)
+    y = lot.y
+    H = 9
+    reserve(L, lot.x0 - 1, lot.z0 - 1, lot.x1 + 1, lot.z1 + 1, 0)
+
+    def put(u, v, yy, st):
+        x, z = f.at(u, v)
+        p.set(x, yy, z, st)
+    # floor, walls (stone footing, red planks on a dark frame, a beam at mid-height), windows
+    for u in range(W):
+        for v in range(Dd):
+            edge = u in (0, W - 1) or v in (0, Dd - 1)
+            put(u, v, y, pick(FOUND, *f.at(u, v), y) if edge else ("minecraft:dark_oak_planks" if (u + v) % 2 else "minecraft:spruce_planks"))
+            for yy in range(y + 1, y + H + 1):
+                if not edge:
+                    put(u, v, yy, AIR)
+                    continue
+                post = (u % 4 == 0 and v in (0, Dd - 1)) or (v % 4 == 0 and u in (0, W - 1))
+                if yy == y + 1:
+                    st = pick(FOUND, u, yy, v, 3)
+                elif post:
+                    st = "minecraft:stripped_dark_oak_log[axis=y]"
+                elif yy in (y + 5, y + H):
+                    st = "minecraft:dark_oak_log[axis=%s]" % ("x" if f.d("right") in ("east", "west") and v in (0, Dd - 1) or f.d("back") in ("east", "west") and u in (0, W - 1) else "z")
+                else:
+                    st = "minecraft:mangrove_planks" if (yy + u + v) % 5 else "minecraft:crimson_planks"
+                put(u, v, yy, st)
+    for v in range(2, Dd - 2, 4):
+        for u in (0, W - 1):
+            for yy in (y + 2, y + 3, y + 6, y + 7):
+                put(u, v + 1, yy, "minecraft:glass_pane")
+    for u in range(2, W - 2, 4):
+        if abs(u + 1 - W // 2) > 2:
+            for yy in (y + 2, y + 3, y + 6, y + 7):
+                put(u + 1, 0, yy, "minecraft:glass_pane")
+    # the roof, along the facade
+    xs = [f.at(u, v)[0] for u in (0, W - 1) for v in (0, Dd - 1)]
+    zs = [f.at(u, v)[1] for u in (0, W - 1) for v in (0, Dd - 1)]
+    along = "x" if f.d("right") in ("east", "west") else "z"
+    mf.gable(p, min(xs), max(xs), min(zs), max(zs), y + H + 1, "minecraft:dark_oak_stairs", "minecraft:dark_oak_slab[type=bottom]", "minecraft:dark_oak_planks", along=along)
+    # the door: 3 wide, 4 high, an awning and lanterns, banners
+    mid = W // 2
+    for u in (mid - 1, mid, mid + 1):
+        for yy in range(y + 1, y + 5):
+            put(u, 0, yy, AIR)
+    for u in (mid - 2, mid + 2):
+        for yy in range(y + 1, y + 6):
+            put(u, 0, yy, "minecraft:dark_oak_log[axis=y]")
+    for u in range(mid - 2, mid + 3):
+        put(u, 0, y + 5, "minecraft:dark_oak_log[axis=%s]" % ("x" if f.d("right") in ("east", "west") else "z"))
+        put(u, -1, y + 6, AWNING % ("red", f.face, "red"))
+    fx, fz = DIRS[f.face]
+    for u in (mid - 3, mid + 3):
+        x, z = f.at(u, -1)
+        p.set(x, y + 4, z, SCONCE % (f.face, f.face))
+        p.mark(x, y + 7, z, "#banner_wall[%s]" % f.face)
+    # the stage: one block up, 5 deep, steps in the middle, footlights, curtains
+    s0 = Dd - 6
+    for u in range(1, W - 1):
+        for v in range(s0, Dd - 1):
+            put(u, v, y + 1, "minecraft:spruce_planks" if v > s0 else "minecraft:dark_oak_planks")
+        if mid - 2 <= u <= mid + 2:
+            put(u, s0 - 1, y + 1, "minecraft:dark_oak_stairs[facing=%s,half=bottom]" % f.d("back"))
+        elif u % 3 == 0:
+            put(u, s0, y + 2, "minecraft:candle[candles=3,lit=true]")
+    for u in range(1, W - 1):
+        for yy in range(y + 2, y + H):
+            put(u, Dd - 2, yy, "minecraft:red_wool")
+        put(u, Dd - 2, y + H - 1, "minecraft:yellow_wool")
+    for u in (1, 2, W - 3, W - 2):
+        for v in range(s0, Dd - 2):
+            for yy in range(y + 5, y + H):
+                put(u, v, yy, "minecraft:red_wool")
+    for u in range(1, W - 1):
+        put(u, s0, y + H - 1, "minecraft:red_wool" if u % 2 else "minecraft:yellow_wool")
+    # the piano on the left of the stage, its tail to the left wall; the pianist on the keyboard's side
+    pf = f.d("left")
+    ax_, az_ = f.at(4, s0 + 1)
+    rgt = CW[pf]
+    for k in range(4):
+        dx1, dz1 = DIRS[rgt]
+        dx2, dz2 = DIRS[pf]
+        cx_ = ax_ + dx1 * (k & 1) + dx2 * (k >> 1)
+        cz_ = az_ + dz1 * (k & 1) + dz2 * (k >> 1)
+        p.set(cx_, y + 2, cz_, "thieves_tides:piano[facing=%s,part=%d]" % (pf, k))
+    px_, pz_ = f.at(5, s0 + 1)
+    p.mark(px_, y + 2, pz_, "#musician[piano,%s]" % pf)
+    for (u, kind) in ((mid, "fiddle"), (mid + 3, "lute")):
+        x, z = f.at(u, s0 + 2)
+        p.mark(x, y + 2, z, "#musician[%s,%s]" % (kind, f.face))
+    p.target(*_tgt(f.at(mid, s0 + 1), y + 2), "the cabaret's stage")
+    # tables and stools, candles and rum
+    for u in range(4, W - 7, 5):
+        for v in range(3, s0 - 2, 4):
+            put(u, v, y + 1, "minecraft:dark_oak_fence")
+            put(u, v, y + 2, "minecraft:dark_oak_pressure_plate" if (u + v) % 3 else "minecraft:candle[candles=2,lit=true]")
+            for (du, dv, side) in ((1, 0, "left"), (-1, 0, "right"), (0, 1, "front")):
+                put(u + du, v + dv, y + 1, "minecraft:spruce_stairs[facing=%s,half=bottom]" % f.d(side))
+    for (u, v) in ((6, 5), (11, 9), (16, 5)):
+        x, z = f.at(u, v)
+        p.mark(x, y + 1, z, "#resident")
+    # the bar on the right: a counter, barrels and rum barrels behind it, a lantern over it
+    for v in range(2, s0 - 2):
+        put(W - 5, v, y + 1, "minecraft:stripped_dark_oak_log[axis=%s]" % ("z" if f.d("back") in ("north", "south") else "x") if v % 3 else "minecraft:barrel[facing=up]")
+        put(W - 5, v, y + 2, "minecraft:spruce_slab[type=bottom]" if v % 2 else JAR)
+        put(W - 2, v, y + 1, RUM_BARREL % f.d("left") if v % 2 else "minecraft:barrel[facing=%s]" % f.d("left"))
+        put(W - 2, v, y + 2, RUM_BARREL % f.d("left") if v % 3 == 0 else "minecraft:barrel[facing=up]")
+    x, z = f.at(W - 3, 5)
+    p.mark(x, y + 1, z, "#resident")
+    # a gallery over the entrance, a stair up the left wall, a railing; a pirate leaning on it
+    for u in range(1, W - 1):
+        for v in range(1, 4):
+            put(u, v, y + 5, "minecraft:spruce_slab[type=top]")
+        if u not in (1, 2):
+            put(u, 4, y + 5, "minecraft:spruce_slab[type=top]")
+            put(u, 4, y + 6, "minecraft:dark_oak_fence")
+    put(1, 4, y + 5, "minecraft:spruce_slab[type=top]")
+    put(2, 4, y + 5, "minecraft:spruce_slab[type=top]")
+    for k in range(4):
+        put(1, 8 - k, y + 1 + k, "minecraft:spruce_stairs[facing=%s,half=bottom]" % f.d("front"))
+        put(2, 8 - k, y + 1 + k, "minecraft:spruce_stairs[facing=%s,half=bottom]" % f.d("front"))
+        for yy in range(y + 1, y + 1 + k):
+            put(1, 8 - k, yy, "minecraft:spruce_planks")
+            put(2, 8 - k, yy, "minecraft:spruce_planks")
+    for (u, v) in ((6, 2), (W - 7, 2)):
+        x, z = f.at(u, v)
+        p.mark(x, y + 6, z, "#resident")
+    x, z = f.at(mid, 1)
+    p.set(x, y + 6, z, "minecraft:barrel[facing=up]")
+    p.set(x, y + 7, z, RUM_BARREL % f.d("back"))
+    # chandeliers, paintings, a poster by the door
+    for (u, v) in ((6, 5), (16, 5), (mid, 8)):
+        put(u, v, y + H, "minecraft:chain")
+        put(u, v, y + H - 1, "minecraft:chain")
+        put(u, v, y + H - 2, "minecraft:lantern[hanging=true]")
+    for (u, v, name, side) in ((0, 7, "skull_cove", "right"), (W - 1, 8, "broadside", "left")):
+        bx, bz = DIRS[f.d(side)]
+        x, z = f.at(u, v)
+        p.mark(x + bx, y + 6, z + bz, "#painting[%s,%s]" % (name, f.d(side)))
+    x, z = f.at(mid - 4, 1)
+    p.mark(x, y + 3, z, "#painting[jolly_roger,%s]" % f.d("back"))
+    return lot
+
+
+def _tgt(xz, y):
+    return xz[0], y, xz[1]
+
+
 # ------------------------------------------------------------------ Copix's lair
 
 def lair(p, L):
@@ -917,6 +1400,8 @@ def lair(p, L):
     # buttresses and slit windows
     for x in range(x0 + 4, x1 - 3, 6):
         for z in (z0 - 1, z1 + 1):
+            if z == z1 + 1 and abs(x) <= 10:
+                continue
             for yy in range(y + 1, y + 10):
                 p.set(x, yy, z, pick(LAIR, x, yy, z, 6))
         for z in (z0, z1):
@@ -1112,12 +1597,13 @@ def tower(p, cx, cz, y, r, hgt):
             continue
         gx, gz = cx + (dx if f != "west" else -dx), cz + dz
         p.set(gx, y + hgt + 2, gz, mf.CANNON + "[facing=%s,part=head]" % f)
+        p.mark(gx, y + hgt + 2, gz, "#tortuga_gun")
         bx, bz = DIRS[OPP[f]]
         p.set(gx + bx, y + hgt + 2, gz + bz, mf.CANNON + "[facing=%s,part=foot]" % f)
         ox, oz = DIRS[f]
         p.set(gx + ox, y + hgt + 2, gz + oz, AIR)
-    p.set(cx, y + hgt + 2, cz, BALLS)
-    p.mark(cx + 1, y + hgt + 2, cz, "#resident_gunner")
+    p.set(cx, y + hgt + 2, cz, BALLS % 3)
+    p.mark(cx + 1, y + hgt + 2, cz, "#resident_gunner[watch]")
     p.target(cx - 1, y + hgt + 2, cz, "the top of the tower at %d" % cx)
 
 
@@ -1176,10 +1662,16 @@ def skull_rock(p, L):
         if x % 2 == 0:
             p.set(x, 8, fz - 1, "minecraft:bone_block[axis=y]")
             p.set(x, 7, fz - 1, "minecraft:pointed_dripstone[thickness=tip,vertical_direction=down]")
-        if x % 3 == 0:
-            p.set(x, 0, fz + 1, "minecraft:bone_block[axis=y]")
-            p.set(x, 1, fz + 1, "minecraft:pointed_dripstone[thickness=tip,vertical_direction=up]")
-            p.set(x, -1, fz + 1, pick(SKULL, x, -1, fz + 1))
+    # the lower jaw: a shelf of bone at the water's edge, its teeth standing up, gaps to walk through
+    for x in range(cx - 9, cx + 10):
+        for z in range(fz - 2, fz + 3):
+            for y in range(-4, 1):
+                p.set(x, y, z, pick(SKULL, x, y, z, 7))
+            for y in (1, 2):
+                p.set(x, y, z, AIR)
+        if abs(x - cx) <= 7 and x % 2 == 0 and x != cx:
+            p.set(x, 1, fz + 2, "minecraft:bone_block[axis=y]")
+            p.set(x, 2, fz + 2, "minecraft:pointed_dripstone[thickness=tip,vertical_direction=up]")
     # cracks and moss on the old bone
     for k in range(40):
         x, y = cx - 12 + int(h(k, 1, 2, 3) * 25), 3 + int(h(k, 4, 5, 6) * 26)
@@ -1203,15 +1695,24 @@ def skull_rock(p, L):
     for yy in range(7, 9):
         p.set(cx - 1, yy, cz - 3, "minecraft:chain")
     p.target(cx - 3, 1, cz - 1, "the cave in the Skull's jaws")
-    # a ledge along the skull's east side from the headland to the jaws
-    for z in range(cz - 6, fz + 1):
-        for x in (cx + 9, cx + 10):
-            if p.get(x, 1, z) in (AIR, WATER) or True:
-                p.set(x, 0, z, pick(ROCK, x, 0, z, 3))
-                p.set(x, 1, z, AIR)
-                p.set(x, 2, z, AIR)
-    for x in range(cx, cx + 11):
-        p.set(x, 0, fz - 2, "minecraft:spruce_planks") if p.get(x, 0, fz - 2) in (AIR, WATER) else None
+    # a boardwalk on piles from the shore of the channel to the jaw
+    jx = cx + 10
+    for x in range(jx, jx + 24):
+        if L.is_land(x, fz) and L.height(x, fz) >= 0:
+            for y in range(1, L.height(x, fz) + 1):
+                pass
+            break
+        p.set(x, 0, fz, "minecraft:spruce_planks")
+        p.set(x, 0, fz + 1, "minecraft:spruce_slab[type=top]")
+        for y in (1, 2):
+            p.set(x, y, fz, AIR)
+            p.set(x, y, fz + 1, AIR)
+        if x % 3 == 0:
+            for y in range(-8, 0):
+                p.set(x, y, fz + 1, "minecraft:spruce_log[axis=y]")
+            p.set(x, 1, fz + 1, "minecraft:spruce_fence")
+            if x % 6 == 0:
+                p.set(x, 2, fz + 1, LANTERN)
     for z in range(cz + 1, fz - 1):
         p.set(cx, 0, z, "minecraft:spruce_planks")
         if z % 3 == 0:
@@ -1219,66 +1720,168 @@ def skull_rock(p, L):
     reserve(L, cx - rx - 2, cz - rz - 2, cx + rx + 2, cz + rz + 2, 0)
 
 
-LIGHT = (34, 92)
+LIGHT = (36, 96)
+
+
+def force_land(L, cx, cz, r, y, mat="plaza", rim=3):
+    """An islet of rock: land at height y within r of (cx, cz), falling to the sea over a rocky rim."""
+    for x in range(cx - r - rim, cx + r + rim + 1):
+        for z in range(cz - r - rim, cz + r + rim + 1):
+            d = math.hypot(x - cx, z - cz)
+            if d > r + rim:
+                continue
+            i, j = L.idx(x, z)
+            if not (0 <= i < L.n and 0 <= j < L.n):
+                continue
+            if d <= r:
+                hh, m = y, mat
+            else:
+                hh, m = max(0, int(y - (d - r) * (y + 1) / rim)), "wild"
+                if L.land[i, j] and L.top[i, j] >= hh:
+                    continue
+            L.land[i, j] = True
+            L.water[i, j] = False
+            L.kind[i, j] = 2
+            L.top[i, j] = hh
+            L.mat[(x, z)] = m
 
 
 def flatten_headland(L):
     cx, cz = LIGHT
-    gy = max(1, L.height(cx, cz))
-    for x in range(cx - 8, cx + 9):
-        for z in range(cz - 8, cz + 9):
-            if L.is_land(x, z):
-                L.set_h(x, z, gy)
-                L.mat[(x, z)] = "plaza"
+    force_land(L, cx, cz, 10, 3)
 
 
 def lighthouse(p, L):
-    """The east headland: a stone lighthouse with a fire on top, a battery of six guns looking south."""
+    """The east headland: a striped lighthouse 30 blocks high on its islet of rock. Inside, a spiral stair round a
+    stone core up to the gallery; on top a glass lantern room with its great light, a copper dome and a weathervane;
+    a keeper's hut at its foot and a walled battery of guns looking out to sea."""
     cx, cz = LIGHT
     gy = L.height(cx, cz)
-    r, hgt = 4, 22
-    for x in range(cx - r, cx + r + 1):
-        for z in range(cz - r, cz + r + 1):
-            d = math.hypot(x - cx, z - cz)
-            if d > r + 0.4:
+    hgt = 28
+    # the plinth: an octagon of stone, 3 high, door on the north
+    for x in range(cx - 6, cx + 7):
+        for z in range(cz - 6, cz + 7):
+            if abs(x - cx) + abs(z - cz) > 9:
                 continue
-            wall = d > r - 0.8
-            for yy in range(gy + 1, gy + hgt + 1):
-                stripe = ((yy - gy) // 4) % 2
-                p.set(x, yy, z, ("minecraft:white_terracotta" if stripe else "minecraft:red_terracotta") if wall else AIR)
-            p.set(x, gy + hgt + 1, z, "minecraft:polished_andesite")
-    for yy in (gy + 1, gy + 2):
-        p.set(cx - r, yy, cz, AIR)
-    for yy in range(gy + 1, gy + hgt + 2):
-        p.set(cx + r - 1, yy, cz, "minecraft:ladder[facing=west]")
-    p.set(cx + r - 1, gy + hgt + 1, cz, "minecraft:ladder[facing=west]")
-    top = gy + hgt + 1
-    for x in range(cx - 2, cx + 3):
-        for z in range(cz - 2, cz + 3):
-            if abs(x - cx) == 2 or abs(z - cz) == 2:
-                p.set(x, top + 1, z, "minecraft:iron_bars")
-    p.set(cx + 2, top + 1, cz, AIR)
-    p.set(cx, top + 1, cz, "minecraft:campfire[lit=true,signal_fire=true]")
-    p.set(cx, top, cz, "minecraft:hay_block[axis=y]")
-    for x in range(cx - 2, cx + 3):
-        for z in range(cz - 2, cz + 3):
-            p.set(x, top + 4, z, "minecraft:dark_oak_slab[type=bottom]")
-    for (px_, pz_) in ((cx - 2, cz - 2), (cx + 2, cz - 2), (cx - 2, cz + 2), (cx + 2, cz + 2)):
-        for yy in range(top + 1, top + 4):
-            p.set(px_, yy, pz_, "minecraft:dark_oak_fence")
-    p.target(cx, top + 1, cz - 1, "the top of the lighthouse")
-    # the battery
-    by = gy
-    for k, x in enumerate(range(cx - 14, cx + 9, 4)):
-        z = cz + 6
-        if not L.is_land(x, z):
-            continue
-        p.set(x, by + 1, z, mf.CANNON + "[facing=south,part=head]")
-        p.set(x, by + 1, z - 1, mf.CANNON + "[facing=south,part=foot]")
-        p.set(x + 1, by + 1, z - 1, BALLS)
-        if k % 2:
-            p.mark(x - 1, by + 1, z - 1, "#resident_gunner")
-    reserve(L, cx - 9, cz - 9, cx + 9, cz + 9, 0)
+            for y in range(gy + 1, gy + 4):
+                p.set(x, y, z, pick(MASONRY, x, y, z, 21))
+            p.set(x, gy + 4, z, "minecraft:polished_andesite")
+            if abs(x - cx) + abs(z - cz) >= 8 and (x + z) % 2 == 0:
+                p.set(x, gy + 5, z, "minecraft:stone_brick_wall")
+    # the tower: tapering, red and white bands, a band of stone at each storey
+    top = gy + 4 + hgt
+    for y in range(gy + 1, top + 1):
+        r = 4.4 - 1.2 * (y - gy) / (top - gy)
+        band = (y - gy) % 6 == 0
+        for x in range(cx - 5, cx + 6):
+            for z in range(cz - 5, cz + 6):
+                d = math.hypot(x - cx, z - cz)
+                if d > r:
+                    continue
+                if d <= 1.6:
+                    continue                                   # the stairwell
+                st = "minecraft:polished_andesite" if band else ("minecraft:white_terracotta" if ((y - gy) // 6) % 2 else "minecraft:red_terracotta")
+                p.set(x, y, z, st)
+    # the core and the spiral stair round it (one turn = 8 steps)
+    ring = [(0, -1, "east"), (1, -1, "south"), (1, 0, "south"), (1, 1, "west"), (0, 1, "west"), (-1, 1, "north"), (-1, 0, "north"), (-1, -1, "east")]
+    for y in range(gy + 1, top + 1):
+        p.set(cx, y, cz, "minecraft:stone_bricks" if (y - gy) % 4 else "minecraft:chiseled_stone_bricks")
+        for (dx, dz, _) in ring:
+            p.set(cx + dx, y, cz + dz, AIR)
+    k = 0
+    y = gy + 1
+    while y <= top:
+        dx, dz, face = ring[k % 8]
+        p.set(cx + dx, y, cz + dz, "minecraft:spruce_stairs[facing=%s,half=bottom]" % face)
+        p.flights.append((cx + dx, y, cz + dz, face))
+        if k % 8 == 4:
+            p.set(cx + dx * 2, y + 1, cz + dz * 2, "minecraft:glass_pane")   # a window on each turn
+        if k % 16 == 2:
+            p.set(cx, y + 2, cz, "minecraft:lantern")
+        k += 1
+        y += 1
+    # the door through the plinth (north), lit
+    for (dx, dz) in ((0, -2), (0, -3), (0, -4), (0, -5), (0, -6)):
+        for yy in (gy + 1, gy + 2):
+            p.set(cx + dx, yy, cz + dz, AIR)
+    p.set(cx, gy + 3, cz - 6, "minecraft:stone_brick_stairs[facing=south,half=top]")
+    for (sx_, f) in ((cx - 1, "north"), (cx + 1, "north")):
+        p.set(sx_, gy + 3, cz - 7, SCONCE % (f, f))
+    # the gallery round the lantern room, with a railing (the last step of the stair comes out on it)
+    gyr = top
+    for x in range(cx - 4, cx + 5):
+        for z in range(cz - 4, cz + 5):
+            d = math.hypot(x - cx, z - cz)
+            if d <= 4.3:
+                p.set(x, gyr, z, "minecraft:polished_andesite" if d > 1.5 or (x, z) == (cx, cz) else p.get(x, gyr, z))
+            if 3.5 < d <= 4.3:
+                p.set(x, gyr + 1, z, "minecraft:iron_bars")
+    last = ring[(k - 1) % 8]
+    well = {(ring[(k - j) % 8][0], ring[(k - j) % 8][1]) for j in (2, 3, 4)}
+    for (dx, dz, _) in ring:
+        if (dx, dz) != (last[0], last[1]):
+            p.set(cx + dx, gyr, cz + dz, AIR if (dx, dz) in well else "minecraft:polished_andesite")
+    p.set(cx + last[0], gyr, cz + last[1], "minecraft:spruce_stairs[facing=%s,half=bottom]" % last[2])
+    # the lantern room: glass walls, the light inside (sea lanterns, glowstone, a fire), smoke from the chimney
+    for y in range(gyr + 1, gyr + 5):
+        for x in range(cx - 2, cx + 3):
+            for z in range(cz - 2, cz + 3):
+                d = math.hypot(x - cx, z - cz)
+                if d > 2.9:
+                    continue
+                edge = d > 1.9
+                if edge:
+                    p.set(x, y, z, "minecraft:dark_oak_log[axis=y]" if abs(x - cx) == abs(z - cz) else "minecraft:glass_pane")
+                elif (x, z) == (cx, cz):
+                    p.set(x, y, z, {0: "minecraft:polished_blackstone_bricks", 1: "minecraft:sea_lantern", 2: "minecraft:glowstone", 3: "minecraft:sea_lantern"}[y - gyr - 1])
+                else:
+                    p.set(x, y, z, AIR)
+    p.set(cx, gyr + 1, cz - 2, AIR)
+    p.set(cx, gyr + 2, cz - 2, AIR)
+    for (dx, dz) in ((3, 3), (-3, 3), (3, -3), (-3, -3)):
+        if p.get(cx + dx, gyr + 1, cz + dz) == "minecraft:iron_bars":
+            p.set(cx + dx, gyr + 2, cz + dz, LANTERN)
+    # copper dome, weathervane, the black flag
+    for x in range(cx - 3, cx + 4):
+        for z in range(cz - 3, cz + 4):
+            d = math.hypot(x - cx, z - cz)
+            if d <= 3.2:
+                p.set(x, gyr + 5, z, "minecraft:weathered_cut_copper")
+            if d <= 2.2:
+                p.set(x, gyr + 6, z, "minecraft:weathered_cut_copper")
+            if d <= 1.2:
+                p.set(x, gyr + 7, z, "minecraft:weathered_cut_copper")
+    p.set(cx, gyr + 8, cz, "minecraft:lightning_rod")
+    p.set(cx, gyr + 9, cz, mod("supplementaries:wind_vane", "minecraft:lightning_rod"))
+    p.set(cx + 3, gyr + 1, cz - 3, "minecraft:dark_oak_fence")
+    p.target(cx, gyr + 1, cz - 3, "the gallery of the lighthouse")
+    p.mark(cx - 3, gyr + 1, cz + 1, "#resident_gunner")
+    # the keeper's hut against the plinth (west)
+    hut = Lot(cx - 13, cz - 3, cx - 7, cz + 3, gy, "north")
+    shack(p, L, hut, 1, 61, label="the lighthouse keeper's hut")
+    # the battery: a low wall on the islet's southern edge, four guns
+    for x in range(cx - 9, cx + 10):
+        z = cz + 9
+        if abs(x - cx) in (8, 9) or L.is_land(x, z + 1) is False:
+            pass
+        p.set(x, gy + 1, z, pick(MASONRY, x, gy + 1, z, 22))
+        if x % 2 == 0:
+            p.set(x, gy + 2, z, "minecraft:stone_brick_wall")
+    for gx in (cx - 6, cx - 2, cx + 2, cx + 6):
+        p.set(gx, gy + 1, cz + 9, AIR)
+        p.set(gx, gy + 2, cz + 9, AIR)
+        p.set(gx, gy + 1, cz + 8, mf.CANNON + "[facing=south,part=head]")
+        p.set(gx, gy + 1, cz + 7, mf.CANNON + "[facing=south,part=foot]")
+        p.mark(gx, gy + 1, cz + 8, "#tortuga_gun")
+        p.set(gx + 1, gy + 1, cz + 7, BALLS % 4)
+    p.mark(cx - 4, gy + 1, cz + 7, "#resident_gunner[watch]")
+    p.mark(cx + 4, gy + 1, cz + 7, "#resident_gunner[watch]")
+    p.set(cx + 8, gy + 1, cz + 5, "minecraft:barrel[facing=up]")
+    p.set(cx + 8, gy + 2, cz + 5, mod("supplementaries:gunpowder", "minecraft:air"))
+    p.mark(cx + 7, gy + 2, cz - 7, "#banner[8]") if False else None
+    for (lx, lz) in ((cx - 8, cz - 4), (cx + 8, cz - 4)):
+        lamp_post(p, lx, gy, lz, 3)
+    reserve(L, cx - 12, cz - 12, cx + 12, cz + 12, 0)
 
 
 def waterfall(p, L, x, z, direction, top=None):
@@ -1320,47 +1923,86 @@ def waterfall(p, L, x, z, direction, top=None):
 # ------------------------------------------------------------------ the town
 
 def town(p, L):
-    """Houses on the terraces round the harbour, leaving the terrace's front free as a street."""
+    """Houses on the terraces round the harbour: first along the front of each terrace (nearest the harbour), then
+    behind; each keeps a street before its door."""
     rnd = random.Random(42)
     lots = []
+    sizes = [(9, 7), (8, 7), (8, 6), (7, 6), (6, 6), (6, 5)]
     for y in (4, 9, 15):
-        cand = []
-        for x in range(-N + 4, N - 4):
-            for z in range(-N + 4, N - 4):
-                if L.is_land(x, z) and L.height(x, z) == y and L.mat.get((x, z)) == "street":
-                    cand.append((x, z))
+        cand = [(x, z) for x in range(-N + 4, N - 4) for z in range(-N + 4, N - 4)
+                if L.is_land(x, z) and L.height(x, z) == y and L.mat.get((x, z)) == "street"]
         rnd.shuffle(cand)
+        cand.sort(key=lambda c: int(L.dlag[L.idx(c[0], c[1])]) // 4)
         for (x, z) in cand:
-            w_ = rnd.choice((7, 7, 8, 9, 10))
-            d_ = rnd.choice((6, 7, 7, 8))
-            # front towards the harbour (the lagoon's centre)
-            vx, vz = LAG_C[0] - x, LAG_C[1] - z
-            face = ("east" if vx > 0 else "west") if abs(vx) > abs(vz) else ("south" if vz > 0 else "north")
-            if face in ("east", "west"):
-                w_, d_ = d_, w_
-            x0, z0 = x - w_ // 2, z - d_ // 2
-            x1, z1 = x0 + w_ - 1, z0 + d_ - 1
-            if not free(p, L, x0, z0, x1, z1, y, margin=1):
+            lot = try_lot(p, L, x, z, y, sizes[rnd.randint(0, 2):], rnd)
+            if lot is None:
                 continue
-            # keep a street in front: the cells before the door must be free and at the same height
-            fx, fz = DIRS[face]
-            dxx, dzz = door_cell(x0, z0, x1, z1, face)
-            ok = all(L.is_land(dxx + fx * k + lx, dzz + fz * k + lz) and L.height(dxx + fx * k + lx, dzz + fz * k + lz) == y
-                     and (dxx + fx * k + lx, dzz + fz * k + lz) not in L.reserved
-                     for k in (1, 2) for (lx, lz) in ((0, 0), (-fz, fx), (fz, -fx)))
-            if not ok:
-                continue
-            floors = 1 + (rnd.random() < 0.55) + (rnd.random() < 0.15)
-            lot = Lot(x0, z0, x1, z1, y, face)
+            floors = 1 + (rnd.random() < 0.55) + (rnd.random() < 0.2)
             shack(p, L, lot, floors, len(lots) * 13 + 5, label="house %d" % len(lots))
-            reserve(L, x0 - 1, z0 - 1, x1 + 1, z1 + 1, 0)
+            dress_house(p, L, lot, floors, len(lots))
+            reserve(L, lot.x0 - 1, lot.z0 - 1, lot.x1 + 1, lot.z1 + 1, 0)
             lots.append(lot)
-            if rnd.random() < 0.5:
-                p.mark((x0 + x1) // 2 + fx * (d_ // 2 + 2 if face in ("north", "south") else 0),
-                       y + 1, (z0 + z1) // 2 + fz * (d_ // 2 + 2 if face in ("north", "south") else 0), "#resident")
-            if len(lots) >= 60:
-                break
+            if rnd.random() < 0.45:
+                fx, fz = DIRS[lot.face]
+                dx_, dz_ = door_cell(lot.x0, lot.z0, lot.x1, lot.z1, lot.face)
+                p.mark(dx_ + fx * 2, y + 1, dz_ + fz * 2, "#resident")
+            if len(lots) >= 90:
+                return lots
     return lots
+
+
+def try_lot(p, L, x, z, y, sizes, rnd):
+    vx, vz = LAG_C[0] - x, LAG_C[1] - z
+    face = ("east" if vx > 0 else "west") if abs(vx) > abs(vz) else ("south" if vz > 0 else "north")
+    for (w_, d_) in sizes:
+        if face in ("east", "west"):
+            w_, d_ = d_, w_
+        x0, z0 = x - w_ // 2, z - d_ // 2
+        x1, z1 = x0 + w_ - 1, z0 + d_ - 1
+        if not free(p, L, x0, z0, x1, z1, y, margin=1):
+            continue
+        fx, fz = DIRS[face]
+        dxx, dzz = door_cell(x0, z0, x1, z1, face)
+        if all(L.is_land(dxx + fx * k + lx, dzz + fz * k + lz) and L.height(dxx + fx * k + lx, dzz + fz * k + lz) == y
+               and (dxx + fx * k + lx, dzz + fz * k + lz) not in L.reserved
+               for k in (1, 2) for (lx, lz) in ((0, 0), (-fz, fx), (fz, -fx))):
+            return Lot(x0, z0, x1, z1, y, face)
+    return None
+
+
+def dress_house(p, L, lot, floors, k):
+    """What makes a house lived in: an awning or a lantern over the door, barrels and crates by the wall, a flower
+    box, a rum barrel, a fishing net drying, a wanted poster, a black flag on the gable."""
+    fx, fz = DIRS[lot.face]
+    dx_, dz_ = door_cell(lot.x0, lot.z0, lot.x1, lot.z1, lot.face)
+    y = lot.y
+    lx, lz = DIRS[LEFT[lot.face]]
+    colors = ["red", "black", "brown", "white", "blue", "green"]
+    if k % 3 == 0:
+        p.set(dx_ + fx, y + 4, dz_ + fz, AWNING % (colors[k % 6], lot.face, colors[k % 6]))
+        p.set(dx_ + fx + lx, y + 4, dz_ + fz + lz, AWNING % (colors[k % 6], lot.face, colors[k % 6]))
+        p.set(dx_ + fx - lx, y + 4, dz_ + fz - lz, AWNING % (colors[k % 6], lot.face, colors[k % 6]))
+    else:
+        p.set(dx_ + fx + lx, y + 3, dz_ + fz + lz, SCONCE % (lot.face, lot.face))
+    # against the front wall, beside the door
+    side = [(dx_ + fx + lx * 2, dz_ + fz + lz * 2), (dx_ + fx - lx * 2, dz_ + fz - lz * 2)]
+    things = [RUM_BARREL % LEFT[lot.face], "minecraft:barrel[facing=up]", CRATES[k % len(CRATES)], ROPE_COIL, SACK]
+    for i, (sx, sz) in enumerate(side):
+        if p.get(sx, y + 1, sz) == AIR and L.height(sx, sz) == y:
+            p.set(sx, y + 1, sz, things[(k + i) % len(things)])
+            if i == 0 and k % 2 == 0:
+                p.set(sx, y + 2, sz, JAR)
+    # a poster or a net on the wall
+    wx, wz = dx_ + lx * 2 + fx, dz_ + lz * 2 + fz
+    if p.get(wx, y + 2, wz) == AIR:
+        p.set(wx, y + 2, wz, (POSTER if k % 2 else NET) % lot.face)
+    # the black flag on a pole at a gable end
+    if k % 4 == 1:
+        gx, gz = (lot.x0, lot.z0)
+        top = y + floors * 4 + 1
+        for yy in range(top, top + 6):
+            p.set(gx, yy, gz, "minecraft:dark_oak_fence")
+        p.mark(gx + 1, top + 5, gz, "#banner_wall[east]")
 
 
 def scatter(p, L):
@@ -1392,21 +2034,169 @@ def scatter(p, L):
                     crates(p, x, y, z, 2 + int(r * 40) % 2, salt=x + z)
 
 
-def wreck(p, x0, z0):
-    """A broken hull on the beach: ribs out of the sand, a mast lying across."""
+def plan_watchtowers(L):
+    """Timber watchtowers on the heights round the island, a gun on each looking out to sea, a pirate on watch;
+    a trail climbs to each from the nearest street (planned before the ground is painted)."""
+    spots = []
+    for x in range(-N + 6, N - 6, 2):
+        for z in range(-N + 6, N - 6, 2):
+            if L.mat.get((x, z)) != "wild" or (x, z) in L.reserved:
+                continue
+            i, j = L.idx(x, z)
+            if not (5 <= L.dsea[i, j] <= 22) or (x, z) in L.road:
+                continue
+            hgt = L.height(x, z)
+            if hgt < 12:
+                continue
+            if any(L.height(x + dx, z + dz) > hgt + 1 for dx in range(-4, 5, 2) for dz in range(-4, 5, 2) if L.is_land(x + dx, z + dz)):
+                continue
+            spots.append((hgt, x, z))
+    spots.sort(reverse=True)
+    chosen = []
+    for (hgt, x, z) in spots:
+        if all(math.hypot(x - a, z - b) > 46 for (_, a, b) in chosen):
+            chosen.append((hgt, x, z))
+        if len(chosen) >= 7:
+            break
+    for k, (hgt, x, z) in enumerate(chosen):
+        out = math.atan2(z - 10, x)
+        face = "east" if abs(math.cos(out)) > abs(math.sin(out)) and math.cos(out) > 0 else \
+            "west" if abs(math.cos(out)) > abs(math.sin(out)) else ("south" if math.sin(out) > 0 else "north")
+        trail_to(L, x, z)
+        for xx in range(x - 3, x + 4):
+            for zz in range(z - 3, z + 4):
+                L.reserved.add((xx, zz))
+        chosen[k] = (hgt, x, z, face)
+    return chosen
+
+
+def watchtowers(p, L, towers):
+    for k, (hgt, x, z, face) in enumerate(towers):
+        watchtower(p, L, x, z, face, k)
+
+
+def watchtower(p, L, cx, cz, face, k):
+    """A 5 by 5 timber tower on stilts: four posts, cross braces, a ladder, a railed platform 11 blocks up with a
+    gun, cannonballs, a lantern and the black flag; a little roof on posts."""
+    gy = max(L.height(x, z) for x in range(cx - 2, cx + 3) for z in range(cz - 2, cz + 3) if L.is_land(x, z))
+    floor = gy + 11
+    for (px_, pz_) in ((cx - 2, cz - 2), (cx + 2, cz - 2), (cx - 2, cz + 2), (cx + 2, cz + 2)):
+        for y in range(L.height(px_, pz_) + 1, floor + 5):
+            p.set(px_, y, pz_, "minecraft:spruce_log[axis=y]" if y <= floor else "minecraft:spruce_fence")
+    # cross braces on two sides
+    for y in range(gy + 3, floor - 1, 4):
+        for x in range(cx - 1, cx + 2):
+            p.set(x, y, cz - 2, "minecraft:stripped_spruce_log[axis=x]")
+            p.set(x, y, cz + 2, "minecraft:stripped_spruce_log[axis=x]")
+        for z in range(cz - 1, cz + 2):
+            p.set(cx - 2, y + 2, z, "minecraft:stripped_spruce_log[axis=z]")
+            p.set(cx + 2, y + 2, z, "minecraft:stripped_spruce_log[axis=z]")
+    # the platform, its rail, the ladder up the inside of the south face
+    for x in range(cx - 2, cx + 3):
+        for z in range(cz - 2, cz + 3):
+            p.set(x, floor, z, "minecraft:spruce_planks")
+            if (x in (cx - 2, cx + 2) or z in (cz - 2, cz + 2)) and p.get(x, floor + 1, z) == AIR:
+                p.set(x, floor + 1, z, "minecraft:spruce_fence")
+    for y in range(L.height(cx, cz + 1) + 1, floor + 1):
+        p.set(cx, y, cz + 1, "minecraft:ladder[facing=north]")
+    p.set(cx, floor, cz + 1, "minecraft:ladder[facing=north]")
+    # the ladder hangs on a beam along the south side
+    for y in range(L.height(cx, cz + 2) + 1, floor):
+        if p.get(cx, y, cz + 2) == AIR:
+            p.set(cx, y, cz + 2, "minecraft:stripped_spruce_log[axis=y]")
+    # the roof
+    for x in range(cx - 3, cx + 4):
+        for z in range(cz - 3, cz + 4):
+            r = max(abs(x - cx), abs(z - cz))
+            if r == 3:
+                p.set(x, floor + 5, z, "minecraft:dark_oak_slab[type=bottom]")
+            elif r == 2:
+                p.set(x, floor + 5, z, "minecraft:dark_oak_planks")
+            elif r == 1:
+                p.set(x, floor + 6, z, "minecraft:dark_oak_slab[type=bottom]")
+            else:
+                p.set(x, floor + 6, z, "minecraft:dark_oak_planks")
+    for y in range(floor + 7, floor + 11):
+        p.set(cx, y, cz, "minecraft:dark_oak_fence")
+    p.mark(cx + 1, floor + 10, cz, "#banner_wall[east]")
+    # the gun looking out to sea
+    dx, dz = DIRS[face]
+    hx, hz = cx + dx, cz + dz
+    if (hx, hz) == (cx, cz + 1):
+        hx, hz = cx + 1, cz
+        face = "east"
+        dx, dz = 1, 0
+    p.set(hx, floor + 1, hz, mf.CANNON + "[facing=%s,part=head]" % face)
+    p.set(hx - dx, floor + 1, hz - dz, mf.CANNON + "[facing=%s,part=foot]" % face)
+    p.set(cx + dx * 2, floor + 1, cz + dz * 2, AIR)
+    p.mark(hx, floor + 1, hz, "#tortuga_gun")
+    p.set(cx - 1, floor + 1, cz - 1, BALLS % 4) if (cx - 1, cz - 1) != (hx - dx, hz - dz) else None
+    p.set(cx + 1, floor + 4, cz - 1, "minecraft:lantern[hanging=true]")
+    p.mark(cx - 1, floor + 1, cz, "#resident_gunner[watch]")
+    p.target(cx - 1, floor + 1, cz + 1, "watchtower %d" % k)
+    reserve(L, cx - 3, cz - 3, cx + 3, cz + 3, 0)
+
+
+HALL = (-22, -98, 22, -62)
+
+
+def trail_to(L, x, z):
+    """A path from the nearest street (or the lair's courtyard) up to the foot of the tower at (x, z), a block a step;
+    never across the lair."""
+    def crosses(path):
+        for (ax, az), (bx, bz) in zip(path, path[1:]):
+            for t in range(0, 101):
+                px_ = ax + (bx - ax) * t / 100
+                pz_ = az + (bz - az) * t / 100
+                if HALL[0] <= px_ <= HALL[2] and HALL[1] <= pz_ <= HALL[3]:
+                    return True
+        return False
+    starts = sorted(((abs(rx - x) + abs(rz - z), rx, rz) for (rx, rz) in L.road), key=lambda t: t[0])
+    starts += sorted(((abs(rx - x) + abs(rz - z), rx, rz) for (rx, rz), m in L.mat.items() if m == "plaza"
+                      and LAIR_BOX[0] <= rx <= LAIR_BOX[2] and LAIR_BOX[1] <= rz <= LAIR_BOX[3]), key=lambda t: t[0])
+    starts.sort(key=lambda t: t[0])
+    for (_, rx, rz) in starts[:400]:
+        for path in ([(rx, rz), (x, rz), (x, z + 4)], [(rx, rz), (rx, z + 4), (x, z + 4)]):
+            if not crosses(path):
+                ty = L.height(x, z + 3)
+                road(L, [path[0], path[1], (path[2][0], path[2][1], ty)], 1, keep_old=True)
+                return True
+    return False
+
+
+def wreck(p, L):
+    """A broken hull washed up on a beach: ribs out of the sand, a mast lying across, a chest, a drowned sailor.
+    Only on sand, every piece standing on the ground."""
+    best = None
+    for x0 in range(-N + 10, N - 10, 2):
+        for z0 in range(-N + 10, N - 20, 2):
+            cells = [(x0 + dx, z0 + k) for k in range(12) for dx in range(-4, 5)]
+            if all(L.is_land(x, z) and L.mat.get((x, z)) == "sand" and (x, z) not in L.reserved and L.height(x, z) <= 2 for (x, z) in cells):
+                d = abs(x0 - 60) + abs(z0 - 70)
+                if best is None or d < best[0]:
+                    best = (d, x0, z0)
+    if best is None:
+        return
+    _, x0, z0 = best
+
+    def g(x, z):
+        return L.height(x, z)
     for k in range(0, 12):
         z = z0 + k
         for x in (x0 - 3, x0 + 3):
             for y in range(1, 4 - abs(k - 6) // 3):
-                p.set(x, y, z, "minecraft:stripped_dark_oak_log[axis=y]" if k % 2 == 0 else "minecraft:dark_oak_planks")
+                p.set(x, g(x, z) + y, z, "minecraft:stripped_dark_oak_log[axis=y]" if k % 2 == 0 else "minecraft:dark_oak_planks")
         if k % 3 == 0:
             for x in range(x0 - 2, x0 + 3):
-                p.set(x, 1, z, "minecraft:dark_oak_slab[type=bottom]")
-    for k in range(-2, 9):
-        p.set(x0 + 4 + k // 3, 1, z0 + 3 + k, "minecraft:spruce_log[axis=z]")
-    p.set(x0, 1, z0 + 5, "minecraft:chest[facing=north]")
-    p.mark(x0, 1, z0 + 5, "#loot[ship]")
-    corpse(p, x0 - 1, 0, z0 + 8, 9)
+                p.set(x, g(x, z) + 1, z, "minecraft:dark_oak_slab[type=bottom]")
+    for k in range(0, 9):
+        x, z = x0 + 4 - k // 3, z0 + 2 + k
+        p.set(x, g(x, z) + 1, z, "minecraft:spruce_log[axis=z]")
+    p.set(x0, g(x0, z0 + 5) + 1, z0 + 5, "minecraft:chest[facing=north]")
+    p.mark(x0, g(x0, z0 + 5) + 1, z0 + 5, "#loot[ship]")
+    corpse(p, x0 - 1, g(x0 - 1, z0 + 8), z0 + 8, 9)
+    p.set(x0 + 1, g(x0 + 1, z0 + 9) + 1, z0 + 9, ROPE_COIL)
+    reserve(L, x0 - 4, z0, x0 + 4, z0 + 11, 0)
 
 
 PAINTING_SIZES = {"jolly_roger": (2, 2), "kraken": (4, 2), "copix_portrait": (2, 3), "treasure_map": (2, 2), "skull_cove": (4, 3), "broadside": (4, 2),
@@ -1443,20 +2233,20 @@ def build():
     L = Land()
     shape_land(L)
     print("land shaped %.1fs" % (time.time() - t))
-    # the flights between the terraces (cut into the slopes)
-    stairway(L, 0, -2, "north", 26, 5)                  # quay -> lower town -> market (main avenue)
-    stairway(L, -10, -44, "north", 16, 3)               # market -> upper town (west of the wheel)
-    stairway(L, 10, -44, "north", 16, 3)                # market -> upper town (east)
-    # the climb to the lair: north from the market, east along the slope, north again, west to the gate
-    ramp(L, [(0, -47, MARKET_Y), (0, -52, 14), (14, -52, 27), (14, -62, 27), (0, -62, 27), (0, -64, 27)], 3)
-    stairway(L, -34, 6, "north", 50, 3)
-    stairway(L, 34, 6, "north", 50, 3)
-    stairway(L, 44, 40, "east", 50, 3)
-    stairway(L, -44, 40, "west", 50, 3)
-    stairway(L, 40, 70, "east", 30, 3)
-    stairway(L, -40, 70, "west", 30, 3)
-    # flatten the avenue across the market (the wheel stands beside it)
+    # the roads: the avenue from the harbour to the market, the grand stair from the market to Copix's gate, and the
+    # streets climbing the terraces all round the harbour (each follows the ground, a block a step at most)
     flatten_headland(L)
+    road(L, [(0, -7, 1), (0, -27, MARKET_Y)], 5)
+    road(L, [(0, -43, MARKET_Y), (0, -64, LAIR_Y)], 5, walls=True)
+    road(L, [(-16, -43, MARKET_Y), (-16, -58)], 3)
+    road(L, [(16, -43, MARKET_Y), (16, -58)], 3)
+    road(L, [(36, -3), (36, -58)], 3)
+    road(L, [(-56, -3), (-56, -58)], 3)
+    road(L, [(55, 40), (100, 40)], 3)
+    road(L, [(-48, 8), (-100, 8)], 3)
+    road(L, [(46, 72), (63, 72)], 3)
+    road(L, [(-46, 76), (-90, 76)], 3)
+    towers = plan_watchtowers(L)
     p = Plan()
     base = paint_land(p, L)
     waterfall(p, L, -50, -60, "south")
@@ -1469,7 +2259,9 @@ def build():
     lair(p, L)
     skull_rock(p, L)
     lighthouse(p, L)
-    wreck(p, 60, 84)
+    wreck(p, L)
+    watchtowers(p, L, towers)
+    cab = cabaret(p, L)
     lots = town(p, L)
     print("town: %d houses %.1fs" % (len(lots), time.time() - t))
     scatter(p, L)
@@ -1504,17 +2296,34 @@ class TallGrid(fortcheck.Grid):
         return all(fortcheck.is_open(self.at(x, y, z)) for y in range(math.floor(f) + 1, top + 1))
 
 
-def check(p, start):
+def check(p, start, L=None):
     t = time.time()
+    probs = []
+    if L is not None:
+        # every step of the roads leads somewhere: the ground ahead at its height or one more, behind one lower
+        for (x, z), f in L.stairs.items():
+            y = L.height(x, z)
+            dx, dz = DIRS[f]
+            ahead = L.height(x + dx, z + dz) if L.is_land(x + dx, z + dz) else None
+            behind = L.height(x - dx, z - dz) if L.is_land(x - dx, z - dz) else None
+            if "stairs" not in p.get(x, y, z):
+                continue
+            if (x + dx, z + dz) not in L.road:
+                # the road turns here: one of the side cells must carry it on
+                if any(L.is_land(x + sx, z + sz) and L.height(x + sx, z + sz) in (y, y + 1) for (sx, sz) in ((-dz, dx), (dz, -dx))):
+                    continue
+            if ahead is None or ahead not in (y, y + 1) or p.get(x + dx, y + 1, z + dz) not in (AIR,) and "stairs" not in p.get(x + dx, y + 1, z + dz):
+                probs.append("a step at (%d, %d, %d) facing %s leads into %s" % (x, y, z, f, p.get(x + dx, y + 1, z + dz) if ahead in (y, y + 1) else "a wall (ground %s)" % ahead))
+            if behind is None or behind not in (y - 1, y):
+                probs.append("a step at (%d, %d, %d) facing %s has a drop of %s behind it" % (x, y, z, f, None if behind is None else y - behind))
     g = fortcheck.Grid(p, FAR)
     seen = g.reach(start)
     print("walk: %d places reached of %d (%.1fs)" % (len(seen), len(g.nodes), time.time() - t))
-    probs = []
     for (x, y, z, label) in p.targets:
         if not any((x + dx, y + dy, z + dz) in seen for dx in (-1, 0, 1) for dz in (-1, 0, 1) for dy in (-1, 0, 1)):
             probs.append("cannot reach %s at (%d, %d, %d)" % (label, x, y, z))
     for k, m in p.markers.items():
-        if m.startswith(("#resident", "#trader", "#copix")) and not any((k[0] + dx, k[1] + dy, k[2] + dz) in g.nodes
+        if m.startswith(("#resident", "#trader", "#copix", "#musician")) and not any((k[0] + dx, k[1] + dy, k[2] + dz) in g.nodes
                                                                         for dx in (-1, 0, 1) for dz in (-1, 0, 1) for dy in (0, 1)):
             probs.append("%s cannot stand at %s" % (m, k))
     # the paintings hang where the game will let them (wall behind every block, room in front)
@@ -1652,6 +2461,18 @@ def views(p, outdir="/tmp/tortuga"):
         path = os.path.join(outdir, name + ".png")
         shipview.render(cells, path, color_of, yaw=yaw, pitch=pitch, scale=sc)
         paths.append(path)
+    # the cabaret cut open above its first floor, to see the stage
+    cut = {}
+    for (x, y, z), st in p.b.items():
+        if -34 <= x <= -4 and -30 <= z <= -4 and 3 <= y <= 11 and st not in (AIR, "minecraft:cave_air"):
+            cut[(x, y, z)] = st
+    path = os.path.join(outdir, "cabaret_in.png")
+    shipview.render(cut, path, color_of, yaw=20, pitch=50, scale=9)
+    paths.append(path)
+    cells = {k: v for k, v in vis.items() if -40 <= k[0] <= 0 and -32 <= k[2] <= 0}
+    path = os.path.join(outdir, "cabaret.png")
+    shipview.render(cells, path, color_of, yaw=20, pitch=28, scale=8)
+    paths.append(path)
     return paths
 
 
@@ -1659,7 +2480,7 @@ if __name__ == "__main__":
     p, L, base = build()
     if "--nocheck" not in sys.argv:
         start = (0, 2, -6)
-        probs, seen = check(p, start)
+        probs, seen = check(p, start, L)
         print("problems:", len(probs))
         for x in probs[:80]:
             print("   ", x)

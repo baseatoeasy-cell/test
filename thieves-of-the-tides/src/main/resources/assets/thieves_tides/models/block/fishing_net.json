@@ -1,0 +1,42 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "n": "thieves_tides:block/fishing_net",
+  "particle": "thieves_tides:block/fishing_net"
+ },
+ "render_type": "minecraft:cutout",
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    15.4
+   ],
+   "to": [
+    16,
+    16,
+    15.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "#n",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#n",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    }
+   }
+  }
+ ]
+}

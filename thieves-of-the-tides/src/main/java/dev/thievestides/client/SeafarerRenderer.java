@@ -56,6 +56,7 @@ public class SeafarerRenderer<T extends Mob & Seafarer> extends MobRenderer<T, S
     @Override
     protected void setupRotations(T entity, PoseStack pose, float bob, float bodyYaw, float partialTick) {
         super.setupRotations(entity, pose, bob, bodyYaw, partialTick);
+        if (entity.role() == Seafarer.ROLE_PIANO && !entity.isAggressive()) pose.translate(0.0F, -0.5F * scale, 0.0F);   // seated at the piano
         float p = entity.crew().progress(entity.tickCount, partialTick);
         if (p >= 0.0F && entity.crew().anim == Seafarer.SPIN) {
             float t = p * p * (3.0F - 2.0F * p);

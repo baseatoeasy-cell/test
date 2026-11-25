@@ -53,7 +53,6 @@ def blocks():
     tex = os.path.join(A, "textures", "block")
     os.makedirs(tex, exist_ok=True)
     coins_texture().save(os.path.join(tex, "treasure_pile.png"))
-    cannonball_texture().save(os.path.join(tex, "cannonball_stack.png"))
     # the pile: one model per height, like snow layers
     variants = {}
     for n in range(1, 9):
@@ -71,15 +70,6 @@ def blocks():
     w(os.path.join(A, "blockstates", "treasure_pile.json"), {"variants": variants})
     w(os.path.join(A, "models", "item", "treasure_pile.json"), {"parent": M + "block/treasure_pile_2"})
 
-    def ball(x, y, z, s):
-        return {"from": [x, y, z], "to": [x + s, y + s, z + s], "faces": {f: {"uv": [0, 0, s, s], "texture": "#ball"} for f in ("down", "up", "north", "south", "west", "east")}}
-    els = [ball(1, 0, 1, 5), ball(6, 0, 1, 5), ball(11, 0, 1, 4), ball(1, 0, 6, 5), ball(6, 0, 6, 5), ball(11, 0, 6, 4), ball(1, 0, 11, 4), ball(6, 0, 11, 5),
-           ball(11, 0, 11, 4), ball(3.5, 4.5, 3.5, 5), ball(8, 4.5, 3.5, 5), ball(3.5, 4.5, 8, 5), ball(8, 4.5, 8, 5), ball(5.5, 9, 5.5, 5)]
-    w(os.path.join(A, "models", "block", "cannonball_stack.json"), {"parent": "minecraft:block/block", "textures": {"particle": M + "block/cannonball_stack",
-                                                                                                                  "ball": M + "block/cannonball_stack"},
-                                                                    "elements": els})
-    w(os.path.join(A, "blockstates", "cannonball_stack.json"), {"variants": {"": {"model": M + "block/cannonball_stack"}}})
-    w(os.path.join(A, "models", "item", "cannonball_stack.json"), {"parent": M + "block/cannonball_stack"})
     for egg in ("copix_spawn_egg", "tortuga_trader_spawn_egg"):
         w(os.path.join(A, "models", "item", egg + ".json"), {"parent": "minecraft:item/template_spawn_egg"})
 

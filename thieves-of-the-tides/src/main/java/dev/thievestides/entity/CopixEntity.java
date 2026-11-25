@@ -65,6 +65,9 @@ public class CopixEntity extends PirateCaptainEntity implements Merchant {
     private int dashTicks;
     private Vec3 dashDir = Vec3.ZERO;
     private boolean dashHit;
+    private int chain;
+    private boolean roared;
+    private int patrolClock = 4000;
 
     public CopixEntity(EntityType<? extends CopixEntity> type, Level level) {
         super(type, level);
@@ -144,7 +147,7 @@ public class CopixEntity extends PirateCaptainEntity implements Merchant {
     @Override
     protected void registerAttackGoal() {
         // one arm, one sword: quick cuts, thrusts and a sweeping spin; the dash closes the distance (customServerAiStep)
-        goalSelector.addGoal(2, new SaberAttackGoal(this, 1.3, 14, () -> dashTicks == 0, SLASH_R, THRUST, OVERHEAD, SLASH_L, SPIN, LUNGE));
+        goalSelector.addGoal(2, new SaberAttackGoal(this, 1.35, 9, () -> dashTicks == 0, SLASH_R, THRUST, OVERHEAD, SLASH_L, SPIN, LUNGE));
     }
 
     @Override
@@ -198,18 +201,28 @@ public class CopixEntity extends PirateCaptainEntity implements Merchant {
             return;
         }
         if (target == null || !target.isAlive() || crew().anim != 0 || !onGround()) return;
+        boolean fury = getHealth() < getMaxHealth() * 0.5F;
         if (--dashCooldown > 0) return;
         double d = distanceTo(target);
-        if (d < 3.5 || d > 12.0 || !getSensing().hasLineOfSight(target)) {
-            dashCooldown = 10;
+        if (d < 2.5 || d > 14.0 || !getSensing().hasLineOfSight(target)) {
+            dashCooldown = 6;
             return;
         }
         Vec3 dir = target.position().subtract(position()).multiply(1, 0, 1);
         if (dir.lengthSqr() < 1.0E-4) return;
+        // close in, or now and then cut sideways past the target to come at it from the flank
         dashDir = dir.normalize();
+        if (d < 5.0 && random.nextInt(3) == 0) dashDir = dashDir.yRot((random.nextBoolean() ? 1 : -1) * 1.1F);
         dashTicks = DASH_TICKS;
         dashHit = false;
-        dashCooldown = 70 + random.nextInt(40);
+        // a chain: a second dash right behind the first one, more often once he is wounded
+        if (chain == 0 && random.nextInt(fury ? 2 : 3) == 0) {
+            chain = 1;
+            dashCooldown = 12;
+        } else {
+            chain = 0;
+            dashCooldown = fury ? 22 + random.nextInt(16) : 30 + random.nextInt(21);
+        }
         getNavigation().stop();
         getLookControl().setLookAt(target, 90.0F, 30.0F);
         setYRot((float) (Math.atan2(dashDir.z, dashDir.x) * 180.0 / Math.PI) - 90.0F);
@@ -228,6 +241,34 @@ public class CopixEntity extends PirateCaptainEntity implements Merchant {
             getLookControl().setLookAt(tradingPlayer);
         }
         if (!level().isClientSide && tickCount % 1200 == 600 && getTarget() == null && spots.length >= 2) repopulate((ServerLevel) level());
+        if (!level().isClientSide && !roared && getTarget() != null && getHealth() < getMaxHealth() * 0.5F) {
+            // wounded, he flies into a rage: faster, and his dashes come one after another
+            roared = true;
+            var speed = getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED);
+            if (speed != null) speed.setBaseValue(speed.getBaseValue() * 1.25);
+            playSound(SoundEvents.RAVAGER_ROAR, 1.6F, 0.8F);
+            if (level() instanceof ServerLevel server) server.sendParticles(ParticleTypes.ANGRY_VILLAGER, getX(), getY(1.1), getZ(), 8, 0.6, 0.4, 0.6, 0.0);
+            if (getTarget() instanceof ServerPlayer sp) {
+                sp.sendSystemMessage(Component.translatable("talk.thieves_tides.say", getDisplayName(),
+                        Component.translatable("talk.thieves_tides.copix.fury")).withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD));
+            }
+        }
+        if (!level().isClientSide && home != null && --patrolClock <= 0) {
+            patrolClock = 9000 + random.nextInt(3000);
+            sendPatrol((ServerLevel) level());
+        }
+    }
+
+    /** The Navy keeps an eye on Tortuga: a frigate comes by now and then, and the watchtowers greet her. */
+    private void sendPatrol(ServerLevel level) {
+        Player near = level.getNearestPlayer(home.getX(), home.getY(), home.getZ(), 160.0, false);
+        if (near == null) return;
+        if (!level.getEntitiesOfClass(dev.thievestides.ship.ShipEntity.class, new net.minecraft.world.phys.AABB(home).inflate(220.0, 64.0, 220.0),
+                s -> s.cls.faction == dev.thievestides.ship.Faction.NAVY && s.sinkingTicks() == 0).isEmpty()) return;
+        double a = random.nextDouble() * Math.PI * 2;
+        int r = 125 + random.nextInt(25);
+        int x = home.getX() + (int) (Math.cos(a) * r), z = home.getZ() + 40 + (int) (Math.sin(a) * r);
+        dev.thievestides.ship.SeaSpawner.spawnShip(level, dev.thievestides.ship.ShipClass.NAVY_FRIGATE, x, z, null);
     }
 
     private void repopulate(ServerLevel level) {
@@ -252,12 +293,16 @@ public class CopixEntity extends PirateCaptainEntity implements Merchant {
                 level.addFreshEntity(t);
                 tries--;
             } else if (residents < wanted) {
-                Mob m = (kind == 1 ? ThievesTides.PIRATE_GUNNER.get() : ThievesTides.PIRATE.get()).create(level);
+                if (kind >= 3 && !level.getEntitiesOfClass(PirateEntity.class, new net.minecraft.world.phys.AABB(at).inflate(1.5), q -> q.role() != 0).isEmpty()) continue;
+                Mob m = (kind == 1 || kind == 2 ? ThievesTides.PIRATE_GUNNER.get() : ThievesTides.PIRATE.get()).create(level);
                 if (!(m instanceof PirateEntity p)) continue;
                 p.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, random.nextFloat() * 360.0F, 0.0F);
                 p.finalizeSpawn(level, level.getCurrentDifficultyAt(at), MobSpawnType.EVENT, null, null);
                 p.addTag(Tortuga.RESIDENT);
-                p.setHome(at, 10);
+                if (kind == 2) p.addTag(Tortuga.WATCH);
+                p.setHome(at, kind == 2 ? 2 : kind >= 3 ? 0 : 10);
+                if (kind >= 3) p.setRole(kind - 2, p.getYRot());
+                p.setPersistenceRequired();
                 level.addFreshEntity(p);
                 residents++;
                 tries--;
@@ -305,13 +350,56 @@ public class CopixEntity extends PirateCaptainEntity implements Merchant {
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
         if (!isAlive() || getTarget() == player || foes.contains(player.getUUID())) return InteractionResult.PASS;
         if (player instanceof ServerPlayer sp) {
-            if (PirateStanding.friend(sp)) {
-                sp.sendSystemMessage(Component.translatable("talk.thieves_tides.say", getDisplayName(),
-                        Component.translatable("talk.thieves_tides.copix." + PirateStanding.rank(sp).id)).withStyle(ChatFormatting.GOLD));
-            }
-            TortugaTrade.open(sp, this, "copix", Component.translatable("gui.thieves_tides.copix_shop"), getDisplayName());
+            getNavigation().stop();
+            getLookControl().setLookAt(sp);
+            playSound(SoundEvents.VILLAGER_AMBIENT, 1.0F, 0.55F);
+            dev.thievestides.net.TidesNetwork.sendCopix(sp, this, 0);
         }
         return InteractionResult.sidedSuccess(level().isClientSide);
+    }
+
+    /** He only fights those who struck him, or who called him out. */
+    @Override
+    protected boolean wantsToAttack(LivingEntity e) {
+        return e instanceof Player p && !p.isCreative() && !p.isSpectator() && foes.contains(p.getUUID());
+    }
+
+    /** A choice made on his screen. */
+    public void answer(ServerPlayer player, int action, int arg) {
+        if (foes.contains(player.getUUID())) return;
+        switch (action) {
+            case dev.thievestides.net.TidesNetwork.COPIX_TRADE -> {
+                if (PirateStanding.friend(player)) {
+                    TortugaTrade.open(player, this, "copix", Component.translatable("gui.thieves_tides.copix_shop"), getDisplayName());
+                } else {
+                    player.sendSystemMessage(Component.translatable("talk.thieves_tides.say", getDisplayName(),
+                            Component.translatable("talk.thieves_tides.copix.stranger")).withStyle(ChatFormatting.GOLD));
+                }
+            }
+            case dev.thievestides.net.TidesNetwork.COPIX_TAKE -> {
+                dev.thievestides.CopixJobs.take(player, arg);
+                dev.thievestides.net.TidesNetwork.sendCopix(player, this, 2);
+            }
+            case dev.thievestides.net.TidesNetwork.COPIX_CLAIM -> {
+                dev.thievestides.CopixJobs.claim(player, arg);
+                dev.thievestides.net.TidesNetwork.sendCopix(player, this, 2);
+            }
+            case dev.thievestides.net.TidesNetwork.COPIX_DROP -> {
+                dev.thievestides.CopixJobs.drop(player, arg);
+                dev.thievestides.net.TidesNetwork.sendCopix(player, this, 2);
+            }
+            case dev.thievestides.net.TidesNetwork.COPIX_CHALLENGE -> {
+                if (player.isCreative() || player.isSpectator()) return;
+                foes.add(player.getUUID());
+                setTarget(player);
+                player.sendSystemMessage(Component.translatable("talk.thieves_tides.say", getDisplayName(),
+                        Component.translatable("talk.thieves_tides.copix.challenged")).withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD));
+                playSound(SoundEvents.RAVAGER_ROAR, 1.4F, 1.0F);
+                dashCooldown = 15;
+            }
+            default -> {
+            }
+        }
     }
 
     @Override

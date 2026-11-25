@@ -5,6 +5,7 @@ import dev.thievestides.Tortuga;
 import dev.thievestides.TortugaTrade;
 import dev.thievestides.entity.CopixEntity;
 import dev.thievestides.entity.PirateEntity;
+import dev.thievestides.entity.Seafarer;
 import dev.thievestides.entity.TortugaTraderEntity;
 import dev.thievestides.fort.FortPlans;
 import net.minecraft.core.BlockPos;
@@ -168,8 +169,36 @@ public class TortugaPiece extends StructurePiece {
                 pirate.moveTo(w.getX() + 0.5, w.getY(), w.getZ() + 0.5, random.nextFloat() * 360.0F, 0.0F);
                 pirate.finalizeSpawn(level, level.getCurrentDifficultyAt(w), MobSpawnType.STRUCTURE, null, null);
                 pirate.addTag(Tortuga.RESIDENT);
-                pirate.setHome(w, 10);
+                if ("watch".equals(m.arg())) {
+                    pirate.addTag(Tortuga.WATCH);
+                    pirate.setHome(w, 2);
+                } else {
+                    pirate.setHome(w, 10);
+                }
+                pirate.setPersistenceRequired();
                 level.addFreshEntityWithPassengers(pirate);
+            }
+            case "musician" -> {
+                String[] a = m.arg().split(",");
+                int role = switch (a[0]) {
+                    case "piano" -> Seafarer.ROLE_PIANO;
+                    case "fiddle" -> Seafarer.ROLE_FIDDLE;
+                    default -> Seafarer.ROLE_LUTE;
+                };
+                Direction d = Direction.byName(a.length > 1 ? a[1] : "south");
+                PirateEntity pirate = ThievesTides.PIRATE.get().create(level.getLevel());
+                if (pirate == null) return;
+                float yaw = d == null ? 0.0F : rot.rotate(d).toYRot();
+                pirate.moveTo(w.getX() + 0.5, w.getY(), w.getZ() + 0.5, yaw, 0.0F);
+                pirate.finalizeSpawn(level, level.getCurrentDifficultyAt(w), MobSpawnType.STRUCTURE, null, null);
+                pirate.addTag(Tortuga.RESIDENT);
+                pirate.setHome(w, 0);
+                pirate.setRole(role, yaw);
+                pirate.setPersistenceRequired();
+                level.addFreshEntityWithPassengers(pirate);
+            }
+            case "tortuga_gun" -> {
+                if (level.getBlockEntity(w) instanceof dev.thievestides.block.PirateCannonBlockEntity gun) gun.setTortuga(true);
             }
             case "trader" -> {
                 TortugaTraderEntity t = ThievesTides.TORTUGA_TRADER.get().create(level.getLevel());
@@ -199,7 +228,12 @@ public class TortugaPiece extends StructurePiece {
         for (FortPlans.Marker m : TortugaPlan.get().markers) {
             int kind = switch (m.kind()) {
                 case "resident" -> 0;
-                case "resident_gunner" -> 1;
+                case "resident_gunner" -> "watch".equals(m.arg()) ? 2 : 1;
+                case "musician" -> 3 + switch (m.arg().split(",")[0]) {
+                    case "piano" -> 0;
+                    case "fiddle" -> 1;
+                    default -> 2;
+                };
                 case "trader" -> 10 + TortugaTrade.kindIndex(m.arg());
                 default -> -1;
             };

@@ -42,6 +42,13 @@ public interface Seafarer {
         return anim == FLOURISH ? 10 : -1;
     }
 
+    /** Musicians of Tortuga's cabaret: 0 none, 1 at the piano, 2 the fiddle, 3 the lute. */
+    int ROLE_PIANO = 1, ROLE_FIDDLE = 2, ROLE_LUTE = 3;
+
+    default int role() {
+        return 0;
+    }
+
     CrewState crew();
 
     int getVariant();

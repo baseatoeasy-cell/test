@@ -14,7 +14,7 @@ import java.util.function.Supplier;
 
 /** Client -> server actions: fire the aimed gun, fire the manned cannon. */
 public final class TidesNetwork {
-    private static final String VERSION = "6";
+    private static final String VERSION = "7";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(ThievesTides.id("main"), () -> VERSION, VERSION::equals, VERSION::equals);
 
     public static final int FIRE_GUN = 0;
@@ -41,6 +41,10 @@ public final class TidesNetwork {
                 .encoder(WarTable::encode).decoder(WarTable::decode).consumerNetworkThread(WarTable::handle).add();
         CHANNEL.messageBuilder(TableAction.class, 5, NetworkDirection.PLAY_TO_SERVER)
                 .encoder(TableAction::encode).decoder(TableAction::decode).consumerMainThread(TableAction::handle).add();
+        CHANNEL.messageBuilder(CopixTalk.class, 6, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(CopixTalk::encode).decoder(CopixTalk::decode).consumerNetworkThread(CopixTalk::handle).add();
+        CHANNEL.messageBuilder(CopixAction.class, 7, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(CopixAction::encode).decoder(CopixAction::decode).consumerMainThread(CopixAction::handle).add();
     }
 
     /** Server: opens the logbook of this player on his screen, with what it shows. */
@@ -275,6 +279,65 @@ public final class TidesNetwork {
             } else if (msg.action == SHIP_SCUTTLE) {
                 dev.thievestides.ship.ShipEntity ship = dev.thievestides.ship.ShipEntity.captainsShip(player);
                 if (ship != null) ship.scuttle(player);
+            }
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    // ------------------------------------------------------------------ talking with Copix
+
+    public static final int COPIX_TRADE = 0, COPIX_TAKE = 1, COPIX_CLAIM = 2, COPIX_CHALLENGE = 3, COPIX_DROP = 4;
+
+    /** Server: opens (or refreshes) Copix's screen. tab: the tab to show. */
+    public static void sendCopix(ServerPlayer player, dev.thievestides.entity.CopixEntity copix, int tab) {
+        CHANNEL.send(net.minecraftforge.network.PacketDistributor.PLAYER.with(() -> player), new CopixTalk(copix.getId(), tab,
+                dev.thievestides.PirateStanding.rank(player).ordinal(), dev.thievestides.PirateStanding.points(player),
+                dev.thievestides.PirateStanding.friend(player), dev.thievestides.CopixJobs.state(player)));
+    }
+
+    public static void copixAction(int copix, int action, int arg) {
+        CHANNEL.sendToServer(new CopixAction(copix, action, arg));
+    }
+
+    /** What Copix's screen shows (server -> client): jobs: per contract -1 not taken, else its progress. */
+    public record CopixTalk(int copix, int tab, int rank, int points, boolean friend, int[] jobs) {
+        static void encode(CopixTalk m, FriendlyByteBuf buf) {
+            buf.writeVarInt(m.copix);
+            buf.writeVarInt(m.tab);
+            buf.writeVarInt(m.rank);
+            buf.writeInt(m.points);
+            buf.writeBoolean(m.friend);
+            buf.writeVarIntArray(m.jobs);
+        }
+
+        static CopixTalk decode(FriendlyByteBuf buf) {
+            return new CopixTalk(buf.readVarInt(), buf.readVarInt(), buf.readVarInt(), buf.readInt(), buf.readBoolean(), buf.readVarIntArray(16));
+        }
+
+        static void handle(CopixTalk m, Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT,
+                    () -> () -> dev.thievestides.client.CopixScreen.open(m)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** A choice made on Copix's screen (client -> server). */
+    public record CopixAction(int copix, int action, int arg) {
+        static void encode(CopixAction m, FriendlyByteBuf buf) {
+            buf.writeVarInt(m.copix);
+            buf.writeVarInt(m.action);
+            buf.writeVarInt(m.arg);
+        }
+
+        static CopixAction decode(FriendlyByteBuf buf) {
+            return new CopixAction(buf.readVarInt(), buf.readVarInt(), buf.readVarInt());
+        }
+
+        static void handle(CopixAction m, Supplier<NetworkEvent.Context> ctx) {
+            ServerPlayer player = ctx.get().getSender();
+            if (player != null && player.level().getEntity(m.copix) instanceof dev.thievestides.entity.CopixEntity copix
+                    && copix.isAlive() && copix.distanceToSqr(player) < 10.0 * 10.0) {
+                copix.answer(player, m.action, m.arg);
             }
             ctx.get().setPacketHandled(true);
         }

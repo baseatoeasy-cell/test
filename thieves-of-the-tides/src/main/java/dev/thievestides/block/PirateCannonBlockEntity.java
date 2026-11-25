@@ -57,6 +57,8 @@ public class PirateCannonBlockEntity extends BlockEntity {
     private static final double MAN_RANGE = 3.2;
 
     private Crew crew = Crew.PIRATE;
+    /** A gun of Tortuga's watchtowers: fires on the Navy and on the island's enemies, never on merchants. */
+    private boolean tortuga;
     private boolean powder;
     private boolean ball;
     private float yaw;
@@ -90,6 +92,11 @@ public class PirateCannonBlockEntity extends BlockEntity {
     /** Kept for the island generator: true = pirates, false = Navy. */
     public void setPirate(boolean pirate) {
         setCrew(pirate ? Crew.PIRATE : Crew.NAVY);
+    }
+
+    public void setTortuga(boolean tortuga) {
+        this.tortuga = tortuga;
+        setChanged();
     }
 
     public Crew getCrew() {
@@ -429,7 +436,7 @@ public class PirateCannonBlockEntity extends BlockEntity {
             double d = e.distanceToSqr(center);
             double range = RANGE;
             // Before the grudge, pirate cannons only fire at players who come close (not those of a pirate fort).
-            if (crew == Crew.PIRATE && !pirateFort && e instanceof Player p && !Grudge.has(p)) range = 20.0;
+            if (crew == Crew.PIRATE && !pirateFort && !tortuga && e instanceof Player p && !Grudge.has(p)) range = 20.0;
             if (d < 30.0 || d > range * range || d >= bestDist || !inArc(center, e)) continue;
             bestDist = d;
             best = e;
@@ -444,11 +451,17 @@ public class PirateCannonBlockEntity extends BlockEntity {
     }
 
     private boolean isEnemyShip(ShipEntity ship) {
+        if (tortuga) return ship.cls.faction == Faction.NAVY;
         return crew == Crew.PIRATE ? ship.cls.faction != Faction.PIRATE : ship.cls.faction == Faction.PIRATE;
     }
 
     private boolean isHostileTo(LivingEntity e) {
         if (!e.isAlive()) return false;
+        if (tortuga) {
+            // Tortuga's guns: the Navy, and the players the island counts as enemies
+            if (e instanceof Player p) return !p.isCreative() && !p.isSpectator() && !dev.thievestides.PirateStanding.friend(p);
+            return e instanceof NavyEntity;
+        }
         if (crew == Crew.PIRATE) {
             if (e instanceof Player p) return !p.isCreative() && !p.isSpectator();
             if (e instanceof NavyEntity || e instanceof dev.thievestides.entity.MerchantEntity) return true;
@@ -488,6 +501,7 @@ public class PirateCannonBlockEntity extends BlockEntity {
         tag.putBoolean("Powder", powder);
         tag.putBoolean("Ball", ball);
         tag.putFloat("Yaw", yaw);
+        if (tortuga) tag.putBoolean("Tortuga", true);
         tag.putFloat("Pitch", pitch);
         tag.putInt("Fuse", fuse);
         if (manner != null) tag.putUUID("Manner", manner);
@@ -505,6 +519,7 @@ public class PirateCannonBlockEntity extends BlockEntity {
         } else if (tag.contains("Pirate")) {
             crew = tag.getBoolean("Pirate") ? Crew.PIRATE : Crew.PLAYER;
         }
+        tortuga = tag.getBoolean("Tortuga");
         powder = tag.getBoolean("Powder");
         ball = tag.getBoolean("Ball");
         if (tag.contains("Yaw")) yaw = tag.getFloat("Yaw");

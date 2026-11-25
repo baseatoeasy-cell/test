@@ -779,6 +779,16 @@ public class ShipEntity extends Entity {
             }
         }
         if (best != null) return best;
+        // the watchtowers of Tortuga, whose gunners fire on the Navy
+        for (dev.thievestides.entity.PirateEntity w : level.getEntitiesOfClass(dev.thievestides.entity.PirateEntity.class, getBoundingBox().inflate(70, 40, 70),
+                p -> p.isAlive() && p.getTags().contains(dev.thievestides.Tortuga.WATCH))) {
+            double d = w.distanceToSqr(this);
+            if (d < bestDist) {
+                bestDist = d;
+                best = w;
+            }
+        }
+        if (best != null) return best;
         for (UUID id : provokedBy) {
             Player p = level.getPlayerByUUID(id);
             if (p != null && p.isAlive() && !p.isCreative() && p.distanceToSqr(this) < 76 * 76) return p.getRootVehicle();
@@ -2230,6 +2240,7 @@ public class ShipEntity extends Entity {
         dropLoot();
         if (lastAttacker instanceof ServerPlayer sp && !cls.isPirate() && !isOwned() && !sp.isCreative()) {
             dev.thievestides.Standing.add(sp, cls.faction == Faction.NAVY ? -30 : -20);   // sank a Navy or merchant ship
+            dev.thievestides.CopixJobs.onSunk(sp, cls.faction);
         }
         if (lastAttacker instanceof ServerPlayer sp && cls.isPirate() && !sp.isCreative()) {
             Grudge.add(sp, cls.grudgePoints);

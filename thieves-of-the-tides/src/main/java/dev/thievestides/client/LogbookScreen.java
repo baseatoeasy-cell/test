@@ -117,7 +117,7 @@ public class LogbookScreen extends Screen {
     }
 
     private void pirateRules(GuiGraphics g, int x, int y, int w) {
-        for (String k : new String[]{"gain", "lose", "ranks", "friend", "map", "copix"}) {
+        for (String k : new String[]{"gain", "lose", "ranks", "friend", "map", "jobs", "copix"}) {
             Component c = k.equals("map") ? Component.translatable("gui.thieves_tides.logbook.brethren.map", data.pirateKills() % dev.thievestides.PirateStanding.MAP_EVERY,
                     dev.thievestides.PirateStanding.MAP_EVERY) : Component.translatable("gui.thieves_tides.logbook.brethren." + k);
             y = text(g, c, x, y, w, INK) + 3;

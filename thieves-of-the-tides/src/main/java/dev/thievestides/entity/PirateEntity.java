@@ -65,6 +65,8 @@ public class PirateEntity extends Monster implements Seafarer {
     public static final String RAIDER_TAG = "TidesRaider";
     private static final EntityDataAccessor<Integer> VARIANT = SynchedEntityData.defineId(PirateEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Byte> CREW_FLAGS = SynchedEntityData.defineId(PirateEntity.class, EntityDataSerializers.BYTE);
+    private static final EntityDataAccessor<Byte> ROLE = SynchedEntityData.defineId(PirateEntity.class, EntityDataSerializers.BYTE);
+    private float roleYaw;
 
     private final CrewState crewState = new CrewState();
     private int rum;
@@ -104,6 +106,21 @@ public class PirateEntity extends Monster implements Seafarer {
         super.defineSynchedData();
         entityData.define(VARIANT, 0);
         entityData.define(CREW_FLAGS, (byte) 0);
+        entityData.define(ROLE, (byte) 0);
+    }
+
+    @Override
+    public int role() {
+        return entityData.get(ROLE);
+    }
+
+    /** Makes him one of the cabaret's musicians, facing this way. */
+    public void setRole(int role, float yaw) {
+        entityData.set(ROLE, (byte) role);
+        roleYaw = yaw;
+        setYRot(yaw);
+        yBodyRot = yaw;
+        yHeadRot = yaw;
     }
 
     /** How many texture variants this kind of pirate has. */
@@ -413,6 +430,16 @@ public class PirateEntity extends Monster implements Seafarer {
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
+        if (role() != 0 && getTarget() == null && getLastHurtByMob() == null) {
+            // a musician stays at his place and plays (the piano plays the tune, see PianoBlockEntity)
+            getNavigation().stop();
+            if (home != null && distanceToSqr(home.getX() + 0.5, getY(), home.getZ() + 0.5) > 0.6) {
+                moveTo(home.getX() + 0.5, getY(), home.getZ() + 0.5, roleYaw, 0.0F);
+            }
+            setYRot(roleYaw);
+            yBodyRot = roleYaw;
+            if (tickCount % 40 == 0) yHeadRot = roleYaw + (random.nextFloat() - 0.5F) * 30.0F;
+        }
         if (emissaryFor != null) {
             tickEmissary();
             return;
@@ -539,6 +566,10 @@ public class PirateEntity extends Monster implements Seafarer {
         tag.put("PirateLoot", loot.createTag());
         tag.putInt("Variant", getVariant());
         tag.putInt("Rum", rum);
+        if (role() != 0) {
+            tag.putInt("Role", role());
+            tag.putFloat("RoleYaw", roleYaw);
+        }
         tag.putBoolean(RAIDER_TAG, raider);
         tag.putBoolean("Fleeing", fleeing);
         tag.putInt("RaidTicks", raidTicks);
@@ -569,6 +600,7 @@ public class PirateEntity extends Monster implements Seafarer {
         }
         entityData.set(VARIANT, tag.getInt("Variant"));
         rum = tag.getInt("Rum");
+        if (tag.contains("Role")) setRole(tag.getInt("Role"), tag.getFloat("RoleYaw"));
         setFlag(2, rum > 0);
         raider = tag.getBoolean(RAIDER_TAG);
         fleeing = tag.getBoolean("Fleeing");

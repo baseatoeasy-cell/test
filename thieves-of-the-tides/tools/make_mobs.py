@@ -647,6 +647,14 @@ def paint_accessories(sk, v):
                 f.fill(lambda x, y: sk.noise(shade(bc, -0.1), 3))
                 f.rect(0, 0, 3, f.H, (0, 0, 0, 0))
                 f.rect(f.W - 3, 0, f.W, f.H, (0, 0, 0, 0))
+        elif m in ("fiddle", "lute", "bow", "fingerboard"):
+            col = {"fiddle": (150, 62, 24), "lute": (196, 150, 92), "bow": (74, 44, 26), "fingerboard": (28, 22, 20)}[m]
+            solid(sk, name, col, "leather" if m != "fingerboard" else "metal")
+            if m == "fiddle":
+                f = sk.f(name, "front")
+                for y in range(1, f.H - 1):
+                    f.put(0, y, (20, 14, 12))
+                    f.put(f.W - 1, y, (20, 14, 12))
         elif m == "stump":
             skin = v["skin"]
             for side in ("front", "back", "left", "right"):
@@ -805,8 +813,21 @@ def extras():
 
 
 # ------------------------------------------------------------------ styles
+def instruments():
+    """The cabaret's instruments, shown only on its musicians: a fiddle under the chin with its bow, a lute."""
+    return [Part("fiddle", "left_arm", cubes=[Cube("fiddle_body", -0.5, -1, -4.5, 3, 5, 2, mat="fiddle"),
+                                               Cube("fiddle_neck", 0.5, 4, -4, 1, 6, 1, mat="fingerboard"),
+                                               Cube("fiddle_scroll", 0.5, 10, -4.2, 1, 1, 1, (0, 0, 0.1), mat="fingerboard")]),
+            Part("bow", "right_arm", cubes=[Cube("bow_stick", -1, 9, -1, 11, 1, 1, (0, -0.3, -0.3), mat="bow"),
+                                            Cube("bow_frog", -1, 9, -1.5, 2, 1, 1, mat="fingerboard")]),
+            Part("lute", "body", cubes=[Cube("lute_body", -4, 6, -5.5, 7, 6, 3, mat="lute"),
+                                        Cube("lute_rose", -1.5, 7, -5.3, 2, 2, 1, (0, 0, -0.4), mat="fingerboard")]),
+            Part("lute_neck", "body", (2.0, 7.5, -4.0), (0, 0, -0.75), [Cube("lute_neck", 0, -0.5, -0.5, 9, 1, 1, mat="fingerboard"),
+                                                                     Cube("lute_head", 9, -1, -0.7, 2, 2, 1, (0, 0, -0.1), mat="lute")])]
+
+
 def style_pirate():
-    return base_parts(hat=0.28) + bootcuffs() + bandana() + extras() + sash() + scabbard(8) + bottle()
+    return base_parts(hat=0.28) + bootcuffs() + bandana() + extras() + sash() + scabbard(8) + bottle() + instruments()
 
 
 def style_gunner():
@@ -1036,7 +1057,11 @@ POSES = {
     "aim": {"right_arm": (-1.5, -0.1, 0), "left_arm": (-1.45, 0.55, 0), "head": (0.02, 0, 0)},
     "slash": {"right_arm": (-2.1, 0.35, 0.5), "left_arm": (0.3, 0, -0.25), "body": (0, 0.3, 0), "right_leg": (-0.4, 0, 0), "left_leg": (0.4, 0, 0)},
     "drink": {"left_arm": (-2.2, 0.45, 0.1), "head": (-0.45, 0, 0), "right_arm": (0.1, 0, 0.15)},
+    "piano": {"right_leg": (-1.42, 0.12, 0), "left_leg": (-1.42, -0.12, 0), "right_arm": (-0.95, -0.15, 0), "left_arm": (-0.95, 0.15, 0), "head": (0.3, 0, 0)},
+    "fiddle": {"left_arm": (-1.55, 0.55, 0), "right_arm": (-1.15, -0.15, 0), "head": (0.15, 0.35, 0.3)},
+    "lute": {"left_arm": (-1.0, -0.3, -0.2), "right_arm": (-0.55, -0.5, 0), "head": (0.25, 0, 0)},
 }
+INSTRUMENT_PARTS = ("fiddle", "bow", "lute", "lute_neck")
 
 
 def main():
@@ -1078,7 +1103,12 @@ def main():
                 elif name == "marine":
                     hidden.update(("pack",))
                 pose = POSES["idle"]
+                hidden.update(INSTRUMENT_PARTS)
                 shots.append((name, i, preview(parts, img, pose, hidden, yaw=28), preview(parts, img, pose, hidden, yaw=205)))
+                if name == "pirate" and i == 0:
+                    for mus, show_ in (("fiddle", ("fiddle", "bow")), ("lute", ("lute", "lute_neck")), ("piano", ())):
+                        h3 = (set(hidden) - set(show_)) | {"sheathed"}
+                        shots.append(("musicians", 0, preview(parts, img, POSES[mus], h3, yaw=215), preview(parts, img, POSES[mus], h3, yaw=150)))
                 if i == 0:
                     extra = "aim" if name in ("pirate_gunner", "marine", "navy_commander") else "drink" if name == "pirate" else "slash"
                     if name == "copix":

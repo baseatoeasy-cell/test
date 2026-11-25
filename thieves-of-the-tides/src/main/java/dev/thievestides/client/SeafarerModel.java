@@ -18,7 +18,7 @@ import org.jetbrains.annotations.Nullable;
 public class SeafarerModel<T extends Mob & Seafarer> extends HumanoidModel<T> {
     private static final int BEARD = 1, PONY = 2, EARRING = 4, FEATHER = 8, ONE_ARM = 32;
     @Nullable private final ModelPart beard, ponytail, earring, feather, feather2, cape, tailBack, tailL, tailR, tailFl, tailFr, sashTail,
-            knotR, knotL, sheathed, holstered, bottle, musketBack, scabbard, pack, stump, rags;
+            knotR, knotL, sheathed, holstered, bottle, musketBack, scabbard, pack, stump, rags, fiddle, bow, lute, luteNeck;
     private int flags;
     private boolean marineSword;
 
@@ -47,6 +47,10 @@ public class SeafarerModel<T extends Mob & Seafarer> extends HumanoidModel<T> {
         musketBack = opt(body, "musket_back");
         pack = opt(body, "pack");
         stump = opt(body, "stump");
+        fiddle = opt(leftArm, "fiddle");
+        bow = opt(rightArm, "bow");
+        lute = opt(body, "lute");
+        luteNeck = opt(body, "lute_neck");
         rags = opt(body, "rags");
     }
 
@@ -77,6 +81,52 @@ public class SeafarerModel<T extends Mob & Seafarer> extends HumanoidModel<T> {
     }
 
     /** Value going a -> b over [t0, t1] of the animation. */
+    /** The musicians of the cabaret: at the piano (seated), with the fiddle under the chin, with the lute. */
+    private void musician(int role, float age) {
+        float beat = age * 0.31F;
+        head.zRot = 0.0F;
+        switch (role) {
+            case Seafarer.ROLE_PIANO -> {
+                rightLeg.xRot = leftLeg.xRot = -1.42F;
+                rightLeg.yRot = 0.12F;
+                leftLeg.yRot = -0.12F;
+                rightArm.xRot = -0.95F + Mth.sin(age * 0.9F) * 0.07F;
+                leftArm.xRot = -0.95F + Mth.sin(age * 0.9F + 1.7F) * 0.07F;
+                rightArm.yRot = -0.15F + Mth.sin(age * 0.23F) * 0.22F;
+                leftArm.yRot = 0.15F + Mth.sin(age * 0.19F + 1.0F) * 0.22F;
+                rightArm.zRot = leftArm.zRot = 0.0F;
+                head.xRot = 0.3F + Mth.sin(beat) * 0.08F;
+                body.yRot = Mth.sin(age * 0.1F) * 0.05F;
+            }
+            case Seafarer.ROLE_FIDDLE -> {
+                leftArm.xRot = -1.55F;
+                leftArm.yRot = 0.55F;
+                leftArm.zRot = 0.0F;
+                rightArm.xRot = -1.15F + Mth.sin(beat * 2.0F) * 0.08F;
+                rightArm.yRot = -0.15F + Mth.sin(beat * 2.0F) * 0.45F;
+                rightArm.zRot = 0.0F;
+                head.yRot = 0.35F;
+                head.xRot = 0.15F;
+                head.zRot = 0.3F;
+                body.yRot = Mth.sin(beat) * 0.06F;
+                rightLeg.xRot = 0.0F;
+                leftLeg.xRot = Mth.max(0.0F, Mth.sin(beat * 2.0F)) * -0.25F;
+            }
+            default -> {
+                leftArm.xRot = -1.0F;
+                leftArm.yRot = -0.3F;
+                leftArm.zRot = -0.2F;
+                rightArm.xRot = -0.55F + Mth.sin(age * 1.1F) * 0.18F;
+                rightArm.yRot = -0.5F;
+                rightArm.zRot = 0.0F;
+                head.xRot = 0.25F + Mth.sin(beat) * 0.08F;
+                body.yRot = Mth.sin(beat) * 0.05F;
+                rightLeg.xRot = 0.0F;
+                leftLeg.xRot = Mth.max(0.0F, Mth.sin(beat * 2.0F)) * -0.25F;
+            }
+        }
+    }
+
     private static float key(float p, float t0, float t1, float a, float b) {
         return a + (b - a) * ease((p - t0) / (t1 - t0));
     }
@@ -135,6 +185,15 @@ public class SeafarerModel<T extends Mob & Seafarer> extends HumanoidModel<T> {
         // ---- standing poses
         float p = entity.crew().progress(entity.tickCount, age - entity.tickCount);
         int anim = p < 0.0F ? 0 : entity.crew().anim;
+        int role = entity.isAggressive() ? 0 : entity.role();
+        show(fiddle, role == Seafarer.ROLE_FIDDLE);
+        show(bow, role == Seafarer.ROLE_FIDDLE);
+        show(lute, role == Seafarer.ROLE_LUTE);
+        show(luteNeck, role == Seafarer.ROLE_LUTE);
+        if (role != 0 && anim == 0) {
+            musician(role, age);
+            return;
+        }
         if (entity.getVehicle() instanceof ShipEntity ship) {
             rightLeg.xRot = 0.0F;
             leftLeg.xRot = 0.0F;

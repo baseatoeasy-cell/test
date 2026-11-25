@@ -135,9 +135,23 @@ public class ThievesTides {
     /** Heaps of doubloons in Tortuga's vaults: eight layers, like snow. */
     public static final RegistryObject<Block> DOUBLOON_PILE = BLOCKS.register("treasure_pile", () -> new dev.thievestides.block.PileBlock(
             BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).strength(0.8F).sound(SoundType.CHAIN).noOcclusion()));
-    /** A pyramid of cannonballs by the guns. */
-    public static final RegistryObject<Block> CANNONBALL_STACK = BLOCKS.register("cannonball_stack", () -> new dev.thievestides.block.CannonballStackBlock(
-            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(1.5F, 6.0F).sound(SoundType.METAL).noOcclusion()));
+    /** Tortuga's decoration. */
+    public static final RegistryObject<Block> RUM_BARREL = BLOCKS.register("rum_barrel", () -> new dev.thievestides.block.DecorBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.0F).sound(SoundType.WOOD).noOcclusion(), new double[]{1, 0, 0, 15, 14, 16}, false, true));
+    public static final RegistryObject<Block> ROPE_COIL = BLOCKS.register("rope_coil", () -> new dev.thievestides.block.DecorBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.WOOL).strength(0.5F).sound(SoundType.WOOL).noOcclusion(), new double[]{2, 0, 2, 14, 5, 14}, false, true));
+    public static final RegistryObject<Block> HANGING_CAGE = BLOCKS.register("hanging_cage", () -> new dev.thievestides.block.DecorBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F).sound(SoundType.CHAIN).noOcclusion(), new double[]{3, 0, 3, 13, 16, 13}, false, true));
+    public static final RegistryObject<Block> FISHING_NET = BLOCKS.register("fishing_net", () -> new dev.thievestides.block.DecorBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.WOOL).strength(0.3F).sound(SoundType.WOOL).noOcclusion().noCollission(), new double[]{0, 0, 15, 16, 16, 16}, true, false));
+    public static final RegistryObject<Block> BOUNTY_POSTER = BLOCKS.register("bounty_poster", () -> new dev.thievestides.block.DecorBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(0.3F).sound(SoundType.WOOL).noOcclusion().noCollission(), new double[]{3, 2, 15, 13, 14, 16}, true, false));
+    /** The cabaret's grand piano (2 by 2 blocks). */
+    public static final RegistryObject<Block> PIANO = BLOCKS.register("piano", () -> new dev.thievestides.block.PianoBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(2.5F).sound(SoundType.WOOD).noOcclusion()));
+    @SuppressWarnings("DataFlowIssue")
+    public static final RegistryObject<BlockEntityType<dev.thievestides.block.PianoBlockEntity>> PIANO_BE = BLOCK_ENTITIES.register("piano",
+            () -> BlockEntityType.Builder.of(dev.thievestides.block.PianoBlockEntity::new, PIANO.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
     public static final RegistryObject<BlockEntityType<PirateCannonBlockEntity>> CANNON_BE = BLOCK_ENTITIES.register("pirate_cannon",
             () -> BlockEntityType.Builder.of(PirateCannonBlockEntity::new, CANNON.get()).build(null));
@@ -147,7 +161,12 @@ public class ThievesTides {
     public static final RegistryObject<Item> SHIP_WHEEL_ITEM = ITEMS.register("ship_wheel", () -> new BlockItem(SHIP_WHEEL.get(), new Item.Properties()));
     public static final RegistryObject<Item> WAR_TABLE_ITEM = ITEMS.register("war_table", () -> new BlockItem(WAR_TABLE.get(), new Item.Properties()));
     public static final RegistryObject<Item> DOUBLOON_PILE_ITEM = ITEMS.register("treasure_pile", () -> new BlockItem(DOUBLOON_PILE.get(), new Item.Properties()));
-    public static final RegistryObject<Item> CANNONBALL_STACK_ITEM = ITEMS.register("cannonball_stack", () -> new BlockItem(CANNONBALL_STACK.get(), new Item.Properties()));
+    public static final RegistryObject<Item> RUM_BARREL_ITEM = ITEMS.register("rum_barrel", () -> new BlockItem(RUM_BARREL.get(), new Item.Properties()));
+    public static final RegistryObject<Item> ROPE_COIL_ITEM = ITEMS.register("rope_coil", () -> new BlockItem(ROPE_COIL.get(), new Item.Properties()));
+    public static final RegistryObject<Item> HANGING_CAGE_ITEM = ITEMS.register("hanging_cage", () -> new BlockItem(HANGING_CAGE.get(), new Item.Properties()));
+    public static final RegistryObject<Item> FISHING_NET_ITEM = ITEMS.register("fishing_net", () -> new BlockItem(FISHING_NET.get(), new Item.Properties()));
+    public static final RegistryObject<Item> BOUNTY_POSTER_ITEM = ITEMS.register("bounty_poster", () -> new BlockItem(BOUNTY_POSTER.get(), new Item.Properties()));
+    public static final RegistryObject<Item> PIANO_ITEM = ITEMS.register("piano", () -> new BlockItem(PIANO.get(), new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> CANNONBALL_ITEM = ITEMS.register("cannonball", () -> new Item(new Item.Properties().stacksTo(16)));
     public static final RegistryObject<Item> DOUBLOON = ITEMS.register("doubloon", () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
     public static final RegistryObject<Item> RUM = ITEMS.register("rum", () -> new RumItem(new Item.Properties().stacksTo(16)));
@@ -234,7 +253,8 @@ public class ThievesTides {
             .displayItems((params, out) -> {
                 for (RegistryObject<Item> item : new RegistryObject[]{PIRATE_SABER, NAVY_CUTLASS, CAPTAIN_SABER, GREAT_SABER, FLINTLOCK, MUSKET, CANNON_ITEM,
                         CANNONBALL_ITEM, SHIP_WHEEL_ITEM, RUM, DOUBLOON, LOGBOOK, WANTED_POSTER, MEDALLION, PIRATE_EGG, GUNNER_EGG, CAPTAIN_EGG, CORSAIR_EGG,
-                        MARINE_EGG, SWORDSMAN_EGG, OFFICER_EGG, COMMANDER_EGG, MERCHANT_EGG, COPIX_EGG, TRADER_EGG, DOUBLOON_PILE_ITEM, CANNONBALL_STACK_ITEM}) {
+                        MARINE_EGG, SWORDSMAN_EGG, OFFICER_EGG, COMMANDER_EGG, MERCHANT_EGG, COPIX_EGG, TRADER_EGG, DOUBLOON_PILE_ITEM, RUM_BARREL_ITEM, ROPE_COIL_ITEM, HANGING_CAGE_ITEM,
+                        FISHING_NET_ITEM, BOUNTY_POSTER_ITEM, PIANO_ITEM}) {
                     out.accept(item.get());
                 }
                 for (Contracts.Type type : Contracts.Type.values()) out.accept(Contracts.create(type));

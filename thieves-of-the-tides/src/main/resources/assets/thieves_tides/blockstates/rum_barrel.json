@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "thieves_tides:block/rum_barrel"
+  },
+  "facing=east": {
+   "model": "thieves_tides:block/rum_barrel",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "thieves_tides:block/rum_barrel",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "thieves_tides:block/rum_barrel",
+   "y": 270
+  }
+ }
+}

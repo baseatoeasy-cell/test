@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "thieves_tides:block/bounty_poster"
+  },
+  "facing=east": {
+   "model": "thieves_tides:block/bounty_poster",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "thieves_tides:block/bounty_poster",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "thieves_tides:block/bounty_poster",
+   "y": 270
+  }
+ }
+}

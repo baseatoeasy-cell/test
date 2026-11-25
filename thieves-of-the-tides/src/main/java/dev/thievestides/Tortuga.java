@@ -35,6 +35,8 @@ import java.util.List;
 public final class Tortuga {
     /** Tag of everyone who lives in Tortuga (residents, traders, Copix). */
     public static final String RESIDENT = "thieves_tides_tortuga";
+    /** The gunners of the watchtowers, whom the Navy's ships fire at. */
+    public static final String WATCH = "thieves_tides_watch";
     public static final TagKey<Structure> STRUCTURE = TagKey.create(Registries.STRUCTURE, ThievesTides.id("tortuga"));
     /** Days (of 20 minutes) before Copix is back in a Tortuga where he was killed. */
     public static final int RESPAWN_DAYS = 5;
