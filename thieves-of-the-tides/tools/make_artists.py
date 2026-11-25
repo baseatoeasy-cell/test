@@ -44,7 +44,7 @@ def parts():
     ]
     p += [
         # her figure: the bust, the puffed sleeves of the blouse
-        Part("bust", "body", (0, 2.5, -2.0), (0.28, 0, 0), [Cube("bust", -3.5, 0, -1.9, 7, 3.2, 1.9, 0.05)]),
+        Part("bust", "body", (0, 2.3, -2.0), (0.3, 0, 0), [Cube("bust", -3.7, 0, -3.8, 7.4, 4, 3.8, 0.05)]),
         Part("puff_r", "right_arm", cubes=[Cube("puff_r", -2.6, -2.4, -2.6, 4.2, 5.5, 5.2)]),
         Part("puff_l", "left_arm", cubes=[Cube("puff_l", -1.6, -2.4, -2.6, 4.2, 5.5, 5.2)]),
         # hair
@@ -278,17 +278,27 @@ def paint_body(sk, v):
             if side == "front":
                 s.rect(s.W // 2 - 2, 19, s.W // 2 + 2, 21, GOLD)
     # the bust: the bodice's neckline
-    def bust_px(x, y, s):
-        if y < 1 and v["bodice"] == v["blouse"]:
-            return bl[3]
-        if s in ("top",):
-            return sk.noise(skin, 2) if v["bottom"] == "bodysuit" or v["sleeves"] != "puff_long" else sk.noise(bl[2], 2)
-        if y < 2:
+    def bust_px(x, y, s, W, H):
+        cloth = bod if v["bodice"] != v["blouse"] else bl[2]
+        if s == "top":
+            # the frill of the blouse along the neckline
             return bl[3] if (x + y) % 2 else bl[2]
-        return sk.noise(bod if v["bodice"] != v["blouse"] else bl[2], 2)
+        if s == "bottom":
+            return shade(cloth, -0.25)
+        if s == "front":
+            if y < 2:
+                return bl[3] if (x + y) % 2 else bl[2]
+            if abs(x - (W - 1) / 2.0) < 0.6:
+                return shade(cloth, -0.3)                  # the seam down the middle of the bodice
+            if y == H - 1:
+                return shade(cloth, -0.18)
+            return sk.noise(shade(cloth, 0.06) if y < H // 2 else cloth, 2)
+        if y < 2:
+            return bl[2]
+        return sk.noise(shade(cloth, -0.08), 2)
     for side in ("front", "back", "left", "right", "top", "bottom"):
         s = sk.f("bust", side)
-        s.rect(0, 0, s.W, s.H, lambda x, y, n=side: bust_px(x, y, n))
+        s.rect(0, 0, s.W, s.H, lambda x, y, n=side, W=s.W, H=s.H: bust_px(x, y, n, W, H))
     # pouches, the sash's end
     for c in ("pouch_r", "pouch_l"):
         sk.all(c, lambda s, n: s.fill(lambda x, y: GOLD if (n == "front" and x == s.W // 2 and y == 1) else (96, 62, 38) if (x + y) % 4 else (80, 50, 30)))

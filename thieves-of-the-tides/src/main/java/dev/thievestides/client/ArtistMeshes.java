@@ -41,8 +41,8 @@ public final class ArtistMeshes {
                 .texOffs(0, 48).addBox(-2F, 0F, -2F, 4F, 12F, 4F, new CubeDeformation(0.25F, 0.25F, 0.25F)),
                 PartPose.offset(1.9F, 12F, 0F));
         PartDefinition p7 = p2.addOrReplaceChild("bust", CubeListBuilder.create()
-                .texOffs(64, 76).addBox(-3.5F, 0.1F, -1.95F, 7F, 3F, 2F, new CubeDeformation(0.05F, 0.15F, -0F)),
-                PartPose.offsetAndRotation(0F, 2.5F, -2F, 0.28F, 0F, 0F));
+                .texOffs(64, 76).addBox(-3.5F, 0F, -3.9F, 7F, 4F, 4F, new CubeDeformation(0.25F, 0.05F, -0.05F)),
+                PartPose.offsetAndRotation(0F, 2.3F, -2F, 0.3F, 0F, 0F));
         PartDefinition p8 = p3.addOrReplaceChild("puff_r", CubeListBuilder.create()
                 .texOffs(44, 64).addBox(-2.5F, -2.65F, -2.5F, 4F, 6F, 5F, new CubeDeformation(0.1F, -0.25F, 0.1F)),
                 PartPose.offset(0F, 0F, 0F));
@@ -69,7 +69,7 @@ public final class ArtistMeshes {
                 .texOffs(96, 0).addBox(-0.5F, 0F, -2.5F, 1F, 10F, 5F, new CubeDeformation(0.02F, 0.02F, 0.12F)),
                 PartPose.offsetAndRotation(4.5F, 10.5F, 0F, 0F, 0F, -0.12F));
         PartDefinition p16 = p0.addOrReplaceChild("knot", CubeListBuilder.create()
-                .texOffs(118, 76).addBox(-1F, -6.5F, 4.1F, 2F, 2F, 1F, new CubeDeformation(0F, 0F, 0.1F)),
+                .texOffs(122, 76).addBox(-1F, -6.5F, 4.1F, 2F, 2F, 1F, new CubeDeformation(0F, 0F, 0.1F)),
                 PartPose.offset(0F, 0F, 0F));
         PartDefinition p17 = p0.addOrReplaceChild("knot_tail_r", CubeListBuilder.create()
                 .texOffs(116, 44).addBox(-0.5F, 0F, -0.1F, 1F, 4F, 1F, new CubeDeformation(0F, 0F, -0.1F)),
@@ -81,8 +81,8 @@ public final class ArtistMeshes {
                 .texOffs(64, 44).addBox(-6F, -0.95F, -6F, 12F, 1F, 12F, new CubeDeformation(0F, -0.05F, 0F))
                 .texOffs(76, 16).addBox(-4F, -6.95F, -4F, 8F, 6F, 8F, new CubeDeformation(0F, 0.05F, 0F))
                 .texOffs(32, 76).addBox(-4F, -2.4F, -4F, 8F, 1F, 8F, new CubeDeformation(0.1F, 0.2F, 0.1F))
-                .texOffs(94, 76).addBox(-3.7F, -4.8F, -4.9F, 3F, 3F, 1F, new CubeDeformation(-0.1F, -0.2F, 0F))
-                .texOffs(102, 76).addBox(0.7F, -4.8F, -4.9F, 3F, 3F, 1F, new CubeDeformation(-0.1F, -0.2F, 0F)),
+                .texOffs(98, 76).addBox(-3.7F, -4.8F, -4.9F, 3F, 3F, 1F, new CubeDeformation(-0.1F, -0.2F, 0F))
+                .texOffs(106, 76).addBox(0.7F, -4.8F, -4.9F, 3F, 3F, 1F, new CubeDeformation(-0.1F, -0.2F, 0F)),
                 PartPose.offsetAndRotation(0F, -8F, 0F, -0.06F, 0F, 0.05F));
         PartDefinition p20 = p0.addOrReplaceChild("tricorne", CubeListBuilder.create()
                 .texOffs(0, 76).addBox(-4F, -2.7F, -4F, 8F, 3F, 8F, new CubeDeformation(0.2F, -0.1F, 0.2F))
@@ -102,15 +102,15 @@ public final class ArtistMeshes {
                 PartPose.offsetAndRotation(3.2F, -10.5F, 2F, -0.5F, 0.3F, -0.35F));
         PartDefinition p25 = p0.addOrReplaceChild("wrap", CubeListBuilder.create()
                 .texOffs(64, 30).addBox(-4.5F, -4.4F, -4.4F, 9F, 5F, 9F, new CubeDeformation(0.1F, 0F, -0.2F))
-                .texOffs(82, 76).addBox(-1.5F, -6F, -3.1F, 3F, 2F, 3F, new CubeDeformation(0.1F, 0.2F, -0.1F)),
+                .texOffs(86, 76).addBox(-1.5F, -6F, -3.1F, 3F, 2F, 3F, new CubeDeformation(0.1F, 0.2F, -0.1F)),
                 PartPose.offsetAndRotation(0F, -8F, 0.4F, -0.28F, 0F, 0F));
         PartDefinition p26 = p0.addOrReplaceChild("flower", CubeListBuilder.create()
-                .texOffs(110, 76).addBox(3.4F, -8.6F, -2.6F, 2F, 2F, 2F, new CubeDeformation(0F, 0F, 0F))
+                .texOffs(114, 76).addBox(3.4F, -8.6F, -2.6F, 2F, 2F, 2F, new CubeDeformation(0F, 0F, 0F))
                 .texOffs(84, 57).addBox(3.9F, -7.4F, -3.6F, 1F, 1F, 2F, new CubeDeformation(0.1F, -0.2F, -0.2F)),
                 PartPose.offset(0F, 0F, 0F));
         PartDefinition p27 = p0.addOrReplaceChild("earrings", CubeListBuilder.create()
-                .texOffs(124, 76).addBox(-4.9F, -2.6F, -0.3F, 1F, 2F, 1F, new CubeDeformation(-0.2F, 0F, 0.1F))
-                .texOffs(90, 57).addBox(3.9F, -2.6F, -0.3F, 1F, 2F, 1F, new CubeDeformation(-0.2F, 0F, 0.1F)),
+                .texOffs(90, 57).addBox(-4.9F, -2.6F, -0.3F, 1F, 2F, 1F, new CubeDeformation(-0.2F, 0F, 0.1F))
+                .texOffs(94, 57).addBox(3.9F, -2.6F, -0.3F, 1F, 2F, 1F, new CubeDeformation(-0.2F, 0F, 0.1F)),
                 PartPose.offset(0F, 0F, 0F));
         PartDefinition p28 = p2.addOrReplaceChild("pouches", CubeListBuilder.create()
                 .texOffs(120, 44).addBox(-5.1F, 9F, -2.2F, 2F, 3F, 2F, new CubeDeformation(0.1F, 0F, 0.2F))
