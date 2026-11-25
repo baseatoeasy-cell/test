@@ -30,7 +30,7 @@ def props(st):
 
 THIN = ("carpet", "sleeping_bag", "pressure_plate", "rail", "doormat")
 OPEN = ("air", "ladder", "door", "torch", "flower", "grass", "sapling", "button", "lever", "sign", "banner", "tripwire",
-        "redstone_wire", "cobweb") + THIN
+        "redstone_wire", "cobweb", "light", "fishing_net", "bounty_poster") + THIN
 LOW_FLOOR = ("_slab", "_stairs")
 
 
@@ -88,6 +88,10 @@ def solid_line(st):
 
 
 class Grid:
+    #: strict: the body's own height is checked when stepping half a block up or down (a step under a low lintel
+    #: cannot be climbed: the head hits the lintel before the feet are on the step)
+    strict = False
+
     def __init__(self, plan, land_z):
         self.b = {k: v for k, v in plan.b.items() if v != AIR}
         xs = [k[0] for k in self.b] or [0]
@@ -134,6 +138,12 @@ class Grid:
         if is_open(self.at(x, y + 1, z)):
             self._add(x, y, z, y - 1 + h)
 
+    def clear(self, x, f0, f1, z):
+        """Open from the floor at f0 up to the height f1 in column (x, z)."""
+        import math
+        return all(is_open(self.at(x, y, z)) or is_ladder(self.at(x, y, z)) for y in range(math.floor(f0 + 0.01), math.floor(f1) + 1)
+                   if not (y == math.floor(f0 + 0.01) and low_floor(self.at(x, y, z))))
+
     def head_room(self, x, f, z):
         """Room above the head to jump one block up (the head goes up to f + 2.8)."""
         import math
@@ -164,6 +174,12 @@ class Grid:
                     ok = -1.0 <= d <= 1.0
                 elif d <= 0.5:
                     ok = d >= -max_drop
+                    if ok and self.strict and d > 0:
+                        # half a block up: the body rises in the column it is leaving
+                        ok = self.clear(x, f, nf + 1.79, z)
+                    if ok and self.strict and d < 0:
+                        # going down: the body is still at its old height when it enters the next column
+                        ok = self.clear(x + dx, nf, f + 1.79, z + dz)
                     if ok and d < -1.0:
                         # a drop: the column in front must be open all the way down
                         ok = all(is_open(self.at(x + dx, yy, z + dz)) or is_ladder(self.at(x + dx, yy, z + dz))
@@ -389,11 +405,15 @@ def groups(cells):
 
 LIGHTS = {"lantern": 15, "soul_lantern": 10, "torch": 14, "wall_torch": 14, "campfire": 15, "glowstone": 15, "sea_lantern": 15,
           "jack_o_lantern": 15, "shroomlight": 15, "ochre_froglight": 15, "verdant_froglight": 15, "pearlescent_froglight": 15,
-          "lava": 15, "fire": 15, "soul_torch": 10, "soul_wall_torch": 10, "end_rod": 14}
+          "lava": 15, "fire": 15, "soul_torch": 10, "soul_wall_torch": 10, "end_rod": 14, "sconce_wall": 14, "sconce": 14,
+          "brewing_stand": 1}
 SEE_THROUGH = ("glass", "leaves", "chest", "lectern", "anvil", "cauldron", "bed", "door", "trapdoor", "cannon", "lantern",
                "chain", "iron_bars", "pane", "fence", "fence_gate", "wall", "banner", "carpet", "ladder", "campfire", "sleeping_bag",
                "flower_pot", "globe", "sack", "candle", "end_rod", "torch", "sign", "button", "pressure_plate", "rail", "lever",
-               "brewing_stand", "enchanting_table", "stonecutter", "grindstone", "bell", "conduit", "scaffolding", "water", "war_table")
+               "brewing_stand", "enchanting_table", "stonecutter", "grindstone", "bell", "conduit", "scaffolding", "water", "war_table",
+               "light", "tavern_table", "tavern_chair", "bar_stool", "tavern_bench", "piano", "rum_barrel", "rope_coil", "hanging_cage",
+               "fishing_net", "bounty_poster", "stairs", "slab", "jar", "awning", "bunting", "sconce", "trapdoor", "potted", "skull", "head",
+               "hammock", "treasure_pile", "cannonball", "rope", "item_shelf", "notice_board", "cage")
 
 
 def opaque(st):
@@ -411,6 +431,10 @@ def emission(st):
     n = name(st)
     if n == "campfire" and props(st).get("lit") == "false":
         return 0
+    if n == "light":
+        return int(props(st).get("level", 15))
+    if n.endswith("candle") and props(st).get("lit") == "true":
+        return 3 * int(props(st).get("candles", 1))
     return LIGHTS.get(n, 0)
 
 
@@ -456,7 +480,8 @@ def spawn_floor(st):
         return props(st).get("type") in ("top", "double")
     return not any(k in n for k in ("glass", "leaves", "ice", "barrier", "lantern", "glowstone", "froglight", "sea_lantern",
                                     "shroomlight", "jack_o_lantern", "magma", "slime", "honey", "soul_sand", "hopper", "_bed",
-                                    "chest", "barrel", "lectern", "anvil", "cauldron", "cannon", "sack", "globe", "war_table"))
+                                    "chest", "barrel", "lectern", "anvil", "cauldron", "cannon", "sack", "globe", "war_table",
+                                    "tavern_", "bar_stool", "piano", "rum_barrel", "hanging_cage", "treasure_pile"))
 
 
 def spawn_cells(plan, g, seen, covered_only=False):

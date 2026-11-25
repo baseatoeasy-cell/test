@@ -20,6 +20,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.DifficultyInstance;
@@ -67,7 +68,8 @@ public class CopixEntity extends PirateCaptainEntity implements Merchant {
     private boolean dashHit;
     private int chain;
     private boolean roared;
-    private int patrolClock = 4000;
+    @Nullable private UUID talkingTo;
+    private int talkTicks;
 
     public CopixEntity(EntityType<? extends CopixEntity> type, Level level) {
         super(type, level);
@@ -253,34 +255,36 @@ public class CopixEntity extends PirateCaptainEntity implements Merchant {
                         Component.translatable("talk.thieves_tides.copix.fury")).withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD));
             }
         }
-        if (!level().isClientSide && home != null && --patrolClock <= 0) {
-            patrolClock = 9000 + random.nextInt(3000);
-            sendPatrol((ServerLevel) level());
+        // talking with someone: he stays by him and looks at him
+        if (!level().isClientSide && talkingTo != null) {
+            Player p = level().getPlayerByUUID(talkingTo);
+            if (p == null || !p.isAlive() || p.distanceToSqr(this) > 9 * 9 || ++talkTicks > 2400 || getTarget() != null) {
+                talkingTo = null;
+            } else {
+                getNavigation().stop();
+                getLookControl().setLookAt(p, 30.0F, 30.0F);
+                float to = (float) (Mth.atan2(p.getZ() - getZ(), p.getX() - getX()) * Mth.RAD_TO_DEG) - 90.0F;
+                yBodyRot = Mth.approachDegrees(yBodyRot, to, 12.0F);
+                setYRot(yBodyRot);
+            }
         }
-    }
-
-    /** The Navy keeps an eye on Tortuga: a frigate comes by now and then, and the watchtowers greet her. */
-    private void sendPatrol(ServerLevel level) {
-        Player near = level.getNearestPlayer(home.getX(), home.getY(), home.getZ(), 160.0, false);
-        if (near == null) return;
-        if (!level.getEntitiesOfClass(dev.thievestides.ship.ShipEntity.class, new net.minecraft.world.phys.AABB(home).inflate(220.0, 64.0, 220.0),
-                s -> s.cls.faction == dev.thievestides.ship.Faction.NAVY && s.sinkingTicks() == 0).isEmpty()) return;
-        double a = random.nextDouble() * Math.PI * 2;
-        int r = 125 + random.nextInt(25);
-        int x = home.getX() + (int) (Math.cos(a) * r), z = home.getZ() + 40 + (int) (Math.sin(a) * r);
-        dev.thievestides.ship.SeaSpawner.spawnShip(level, dev.thievestides.ship.ShipClass.NAVY_FRIGATE, x, z, null);
     }
 
     private void repopulate(ServerLevel level) {
         int residents = level.getEntitiesOfClass(PirateEntity.class, getBoundingBox().inflate(110.0, 60.0, 110.0),
                 p -> p.getTags().contains(Tortuga.RESIDENT) && !(p instanceof TortugaTraderEntity) && p != this).size();
         int wanted = 0;
-        for (int i = 1; i < spots.length; i += 2) if (spots[i] < 10) wanted++;
+        java.util.List<Long> seats = new java.util.ArrayList<>();
+        for (int i = 1; i < spots.length; i += 2) {
+            if (spots[i] < 9) wanted++;
+            if (spots[i] == 8 || spots[i] == 9) seats.add(spots[i - 1]);
+        }
         int tries = 3;
         for (int i = 0; i < spots.length && tries > 0; i += 2) {
             int k = (int) ((i / 2 + tickCount / 1200) % (spots.length / 2)) * 2;
             BlockPos at = BlockPos.of(spots[k]);
             int kind = (int) spots[k + 1];
+            if (kind == 9) continue;
             if (!level.isLoaded(at) || level.getNearestPlayer(at.getX(), at.getY(), at.getZ(), 20.0, false) != null) continue;
             if (kind >= 10) {
                 if (!level.getEntitiesOfClass(TortugaTraderEntity.class, new net.minecraft.world.phys.AABB(at).inflate(5.0)).isEmpty()) continue;
@@ -293,15 +297,17 @@ public class CopixEntity extends PirateCaptainEntity implements Merchant {
                 level.addFreshEntity(t);
                 tries--;
             } else if (residents < wanted) {
-                if (kind >= 3 && !level.getEntitiesOfClass(PirateEntity.class, new net.minecraft.world.phys.AABB(at).inflate(1.5), q -> q.role() != 0).isEmpty()) continue;
+                if (kind >= 3 && kind <= 5 && !level.getEntitiesOfClass(PirateEntity.class, new net.minecraft.world.phys.AABB(at).inflate(1.5), q -> q.role() != 0).isEmpty()) continue;
                 Mob m = (kind == 1 || kind == 2 ? ThievesTides.PIRATE_GUNNER.get() : ThievesTides.PIRATE.get()).create(level);
                 if (!(m instanceof PirateEntity p)) continue;
                 p.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, random.nextFloat() * 360.0F, 0.0F);
                 p.finalizeSpawn(level, level.getCurrentDifficultyAt(at), MobSpawnType.EVENT, null, null);
                 p.addTag(Tortuga.RESIDENT);
                 if (kind == 2) p.addTag(Tortuga.WATCH);
-                p.setHome(at, kind == 2 ? 2 : kind >= 3 ? 0 : 10);
-                if (kind >= 3) p.setRole(kind - 2, p.getYRot());
+                p.setHome(at, kind == 2 ? 2 : kind == 8 ? 4 : kind >= 3 ? 0 : 10);
+                if (kind >= 3 && kind <= 5) p.setRole(kind - 2, p.getYRot());
+                if (kind == 8) p.setNightSeat(at, true);
+                else if (kind == 0 && !seats.isEmpty()) p.setNightSeat(BlockPos.of(seats.get(random.nextInt(seats.size()))), false);
                 p.setPersistenceRequired();
                 level.addFreshEntity(p);
                 residents++;
@@ -353,6 +359,8 @@ public class CopixEntity extends PirateCaptainEntity implements Merchant {
             getNavigation().stop();
             getLookControl().setLookAt(sp);
             playSound(SoundEvents.VILLAGER_AMBIENT, 1.0F, 0.55F);
+            talkingTo = sp.getUUID();
+            talkTicks = 0;
             dev.thievestides.net.TidesNetwork.sendCopix(sp, this, 0);
         }
         return InteractionResult.sidedSuccess(level().isClientSide);
@@ -387,6 +395,9 @@ public class CopixEntity extends PirateCaptainEntity implements Merchant {
             case dev.thievestides.net.TidesNetwork.COPIX_DROP -> {
                 dev.thievestides.CopixJobs.drop(player, arg);
                 dev.thievestides.net.TidesNetwork.sendCopix(player, this, 2);
+            }
+            case dev.thievestides.net.TidesNetwork.COPIX_CLOSE -> {
+                if (player.getUUID().equals(talkingTo)) talkingTo = null;
             }
             case dev.thievestides.net.TidesNetwork.COPIX_CHALLENGE -> {
                 if (player.isCreative() || player.isSpectator()) return;

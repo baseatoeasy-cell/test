@@ -59,6 +59,13 @@ public class CopixScreen extends Screen {
         return false;
     }
 
+    @Override
+    public void removed() {
+        // he lets you go (opening his wares closes this screen too)
+        TidesNetwork.copixAction(data.copix(), TidesNetwork.COPIX_CLOSE, 0);
+        super.removed();
+    }
+
     private int x0() {
         return (width - W) / 2;
     }

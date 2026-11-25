@@ -96,7 +96,11 @@ public class PianoBlock extends BaseEntityBlock {
     @Override
     @SuppressWarnings("deprecation")
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        if (!level.isClientSide && level.getBlockEntity(anchor(pos, state)) instanceof PianoBlockEntity piano) piano.toggle(player);
+        if (level.isClientSide) {
+            BlockPos at = anchor(pos, state);
+            net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT,
+                    () -> () -> dev.thievestides.client.PianoScreen.open(at));
+        }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 

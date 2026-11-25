@@ -52,5 +52,105 @@
         "attenuation_distance": 48
       }
     ]
+  },
+  "piano.song.1": {
+    "subtitle": "subtitles.thieves_tides.music",
+    "sounds": [
+      {
+        "name": "thieves_tides:music/piano_1",
+        "stream": true,
+        "attenuation_distance": 28
+      }
+    ]
+  },
+  "piano.song.2": {
+    "subtitle": "subtitles.thieves_tides.music",
+    "sounds": [
+      {
+        "name": "thieves_tides:music/piano_2",
+        "stream": true,
+        "attenuation_distance": 28
+      }
+    ]
+  },
+  "piano.song.3": {
+    "subtitle": "subtitles.thieves_tides.music",
+    "sounds": [
+      {
+        "name": "thieves_tides:music/piano_3",
+        "stream": true,
+        "attenuation_distance": 28
+      }
+    ]
+  },
+  "piano.song.4": {
+    "subtitle": "subtitles.thieves_tides.music",
+    "sounds": [
+      {
+        "name": "thieves_tides:music/piano_4",
+        "stream": true,
+        "attenuation_distance": 28
+      }
+    ]
+  },
+  "singer.song.0": {
+    "subtitle": "subtitles.thieves_tides.music",
+    "sounds": [
+      {
+        "name": "thieves_tides:music/singer_0",
+        "stream": true,
+        "attenuation_distance": 28
+      }
+    ]
+  },
+  "singer.song.1": {
+    "subtitle": "subtitles.thieves_tides.music",
+    "sounds": [
+      {
+        "name": "thieves_tides:music/singer_1",
+        "stream": true,
+        "attenuation_distance": 28
+      }
+    ]
+  },
+  "singer.song.2": {
+    "subtitle": "subtitles.thieves_tides.music",
+    "sounds": [
+      {
+        "name": "thieves_tides:music/singer_2",
+        "stream": true,
+        "attenuation_distance": 28
+      }
+    ]
+  },
+  "singer.song.3": {
+    "subtitle": "subtitles.thieves_tides.music",
+    "sounds": [
+      {
+        "name": "thieves_tides:music/singer_3",
+        "stream": true,
+        "attenuation_distance": 28
+      }
+    ]
+  },
+  "singer.song.4": {
+    "subtitle": "subtitles.thieves_tides.music",
+    "sounds": [
+      {
+        "name": "thieves_tides:music/singer_4",
+        "stream": true,
+        "attenuation_distance": 28
+      }
+    ]
+  },
+  "dance.song": {
+    "subtitle": "subtitles.thieves_tides.music",
+    "sounds": [
+      {
+        "name": "thieves_tides:music/dance",
+        "stream": true,
+        "attenuation_distance": 28
+      }
+    ]
   }
 }

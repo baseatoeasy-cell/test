@@ -186,6 +186,27 @@ def textures():
         for y in range(16):
             strings.putpixel((x, y), (214, 176, 90, 255) if y % 5 else (240, 210, 120, 255))
     save_tex("piano_strings", strings)
+    # furniture: dark oiled wood with grain, red leather, brass nails
+    for name, base, seed in (("tavern_wood", (104, 70, 42), 21), ("tavern_wood_dark", (66, 44, 28), 22)):
+        wd = Image.new("RGBA", (16, 16))
+        noise_fill(wd, base, 6, seed)
+        rnd = random.Random(seed)
+        for x in range(16):
+            if rnd.random() < 0.35:
+                for y in range(16):
+                    c = wd.getpixel((x, y))
+                    wd.putpixel((x, y), (max(0, c[0] - 14), max(0, c[1] - 10), max(0, c[2] - 7), 255))
+        for k in range(2):
+            kx, ky = rnd.randint(2, 13), rnd.randint(2, 13)
+            wd.putpixel((kx, ky), tuple(max(0, c - 30) for c in base) + (255,))
+        save_tex(name, wd)
+    cush = Image.new("RGBA", (16, 16))
+    noise_fill(cush, (128, 30, 34), 6, 23)
+    d = ImageDraw.Draw(cush)
+    d.rectangle([0, 0, 15, 15], outline=(86, 18, 22, 255))
+    for (x, y) in ((1, 1), (14, 1), (1, 14), (14, 14), (7, 1), (7, 14), (1, 7), (14, 7)):
+        cush.putpixel((x, y), (214, 172, 70, 255))
+    save_tex("cushion_red", cush)
     sheet = Image.new("RGBA", (16, 16))
     noise_fill(sheet, (236, 228, 204), 4, 13)
     for y in (3, 7, 11):
@@ -280,7 +301,36 @@ def models():
     mdl["bounty_poster"] = {"parent": "minecraft:block/block", "textures": {"p": M + "block/bounty_poster", "particle": M + "block/bounty_poster"},
                             "elements": [box((3, 2, 15.6), (13, 14, 16), "p", uv=lambda f: [0, 0, 16, 16] if f in ("north", "south") else [0, 0, 1, 16])]}
     mdl["piano"] = piano()
+    mdl.update(furniture())
     return mdl
+
+
+def furniture():
+    """Tables to put a candle or a bottle on, and chairs, stools and benches to sit on (facing north: the sitter
+    looks north, the back of the chair is on the south side)."""
+    W = {"w": M + "block/tavern_wood", "d": M + "block/tavern_wood_dark", "c": M + "block/cushion_red", "particle": M + "block/tavern_wood"}
+    out = {}
+    els = [ebox((0, 14, 0), (16, 16, 16), "w"), ebox((1, 12, 1), (15, 14, 2), "d"), ebox((1, 12, 14), (15, 14, 15), "d"),
+           ebox((1, 12, 2), (2, 14, 14), "d"), ebox((14, 12, 2), (15, 14, 14), "d")]
+    for (x, z) in ((1.5, 1.5), (12.5, 1.5), (1.5, 12.5), (12.5, 12.5)):
+        els.append(ebox((x, 0, z), (x + 2, 12, z + 2), "d"))
+    els.append(ebox((3.5, 3, 7.5), (12.5, 4, 8.5), "d"))
+    out["tavern_table"] = {"parent": "minecraft:block/block", "textures": W, "elements": els}
+    els = [ebox((2, 0, 2), (4, 8, 4), "d"), ebox((12, 0, 2), (14, 8, 4), "d"), ebox((2, 0, 12), (4, 8, 14), "d"), ebox((12, 0, 12), (14, 8, 14), "d"),
+           ebox((4, 3, 2.5), (12, 4, 3.5), "d"), ebox((4, 3, 12.5), (12, 4, 13.5), "d"),
+           ebox((1.5, 7.5, 1.5), (14.5, 8.5, 14.5), "w"), ebox((2.5, 8.5, 2.5), (13.5, 9.3, 12), "c"),
+           ebox((2, 8.5, 12), (4, 21, 14), "d"), ebox((12, 8.5, 12), (14, 21, 14), "d"),
+           ebox((4, 12, 12.5), (12, 13.5, 13.5), "w"), ebox((4, 15.5, 12.5), (12, 17, 13.5), "w"), ebox((3, 19, 12.3), (13, 21.5, 13.7), "w"),
+           ebox((7, 13.5, 12.6), (9, 19, 13.4), "w")]
+    out["tavern_chair"] = {"parent": "minecraft:block/block", "textures": W, "elements": els}
+    els = [ebox((3.5, 0, 3.5), (5, 11, 5), "d"), ebox((11, 0, 3.5), (12.5, 11, 5), "d"), ebox((3.5, 0, 11), (5, 11, 12.5), "d"), ebox((11, 0, 11), (12.5, 11, 12.5), "d"),
+           ebox((5, 4, 3.8), (11, 5, 4.7), "w"), ebox((5, 4, 11.3), (11, 5, 12.2), "w"), ebox((3.8, 4, 5), (4.7, 5, 11), "w"), ebox((11.3, 4, 5), (12.2, 5, 11), "w"),
+           ebox((3, 10.5, 3), (13, 11.5, 13), "w"), ebox((3.5, 11.5, 3.5), (12.5, 12.3, 12.5), "c")]
+    out["bar_stool"] = {"parent": "minecraft:block/block", "textures": W, "elements": els}
+    els = [ebox((0, 7, 3), (16, 8.5, 13), "w"), ebox((1, 0, 4), (3, 7, 12), "d"), ebox((13, 0, 4), (15, 7, 12), "d"), ebox((3, 2, 7), (13, 3, 9), "d"),
+           ebox((0.5, 8.5, 3.5), (15.5, 9, 12.5), "c")]
+    out["tavern_bench"] = {"parent": "minecraft:block/block", "textures": W, "elements": els}
+    return out
 
 
 def piano():
@@ -290,7 +340,7 @@ def piano():
          "m": M + "block/piano_sheet", "particle": M + "block/piano_black"}
     els = []
     # the case: a straight left side, the right side curving in to the tail
-    case = [((1, 9, -2), (31, 16, 11)), ((1, 9, -8), (28, 16, -2)), ((1, 9, -12), (23, 16, -8)), ((1, 9, -15), (15, 16, -12))]
+    case = [((1, 9, -2), (31, 16, 10)), ((1, 9, -8), (28, 16, -2)), ((1, 9, -12), (23, 16, -8)), ((1, 9, -15), (15, 16, -12))]
     for a, b in case:
         els.append(box(a, b, {"north": "k", "south": "k", "east": "k", "west": "k", "up": "s", "down": "k"}, uv=auto_uv(a, b)))
         els.append(ebox((a[0], 8, a[2] + 0.5), (b[0] - 0.5, 9, b[2] - 0.5), "g"))           # gilt moulding under the rim
@@ -299,7 +349,7 @@ def piano():
         els.append(ebox((a[0], 16, a[2]), (b[0], 16.6, b[2]), "k", rot={"angle": 22.5, "axis": "z", "origin": [1, 16.3, 0]}))
     els.append(ebox((24, 16, 2), (24.6, 26, 2.6), "g", rot={"angle": 22.5, "axis": "z", "origin": [24, 16, 2]}))
     # the keyboard: cheeks, key bed, white keys, black keys, the fallboard with its gilt line
-    els += [ebox((1, 10, 11), (3, 15, 16), "k"), ebox((29, 10, 11), (31, 15, 16), "k"), ebox((3, 10, 11), (29, 12, 16), "k")]
+    els += [ebox((1, 9, 10), (3, 15, 16), "k"), ebox((29, 9, 10), (31, 15, 16), "k"), ebox((3, 9, 11), (29, 12, 16), "k")]
     els.append(box((3, 12, 11), (29, 13, 15.5), {"north": "w", "south": "w", "east": "w", "west": "w", "up": "w", "down": "k"},
                    uv=lambda f: [0, 0, 16, 9] if f == "up" else [0, 0, 16, 1]))
     pattern = [1, 1, 0, 1, 1, 1, 0]
@@ -308,7 +358,7 @@ def piano():
         if pattern[i % 7]:
             els.append(ebox((x + 0.6, 13, 11), (x + 1.4, 13.8, 13), "k"))
         x += 1.43
-    els += [ebox((3, 12, 10), (29, 16, 11), "k"), ebox((3, 15.2, 9.9), (29, 15.6, 10), "g")]
+    els += [ebox((3, 9, 10), (29, 16, 11), "k"), ebox((3.5, 15.2, 11), (28.5, 15.6, 11.2), "g")]
     # the music stand with a sheet of music, leaning back
     els.append(box((9, 16, 7), (23, 22, 7.6), {"north": "k", "south": "m", "east": "k", "west": "k", "up": "k", "down": "k"},
                    uv=lambda f: [0, 0, 16, 16] if f == "south" else [0, 0, 1, 6], rot={"angle": -22.5, "axis": "x", "origin": [16, 16, 7.3]}))
@@ -334,7 +384,7 @@ def write():
         w(os.path.join(A, "models", "block", name + ".json"), m)
     w(os.path.join(A, "models", "block", "piano_part.json"), {"textures": {"particle": M + "block/piano_black"}, "elements": []})
     rot = {"north": 0, "east": 90, "south": 180, "west": 270}
-    for name in ("rum_barrel", "rope_coil", "hanging_cage", "fishing_net", "bounty_poster"):
+    for name in ("rum_barrel", "rope_coil", "hanging_cage", "fishing_net", "bounty_poster", "tavern_table", "tavern_chair", "bar_stool", "tavern_bench"):
         w(os.path.join(A, "blockstates", name + ".json"),
           {"variants": {"facing=%s" % f: ({"model": M + "block/" + name, "y": r} if r else {"model": M + "block/" + name}) for f, r in rot.items()}})
         w(os.path.join(A, "models", "item", name + ".json"), {"parent": M + "block/" + name})
@@ -397,16 +447,17 @@ def render(model, size=360, yaw=35, pitch=28, scale=9.0, center=(8, 8, 8)):
 if __name__ == "__main__":
     mdl = write()
     if "--preview" in sys.argv:
-        shots = []
-        for name in ("rum_barrel", "rope_coil", "hanging_cage", "fishing_net", "bounty_poster"):
-            shots.append(render(mdl[name], 240, scale=11))
+        shots = [render(mdl[n], 240, scale=11) for n in ("rum_barrel", "rope_coil", "hanging_cage", "fishing_net", "bounty_poster")]
         shots.append(render(mdl["piano"], 480, yaw=200, pitch=25, scale=11, center=(16, 10, 0)))
         shots.append(render(mdl["piano"], 480, yaw=-30, pitch=30, scale=11, center=(16, 10, 0)))
-        sheet = Image.new("RGB", (240 * 5, 240 + 480), (58, 62, 72))
+        furn = [render(mdl[n], 240, yaw=y, scale=9, center=(8, 10, 8)) for n in ("tavern_table", "tavern_chair", "bar_stool", "tavern_bench") for y in (200, 35)]
+        sheet = Image.new("RGB", (240 * 5, 240 + 480 + 480), (58, 62, 72))
         for i, img in enumerate(shots[:5]):
             sheet.paste(img, (i * 240, 0))
         sheet.paste(shots[5], (0, 240))
         sheet.paste(shots[6], (480, 240))
+        for i, img in enumerate(furn):
+            sheet.paste(img, ((i % 4) * 240 + 120, 720 + (i // 4) * 240))
         sheet.save("/tmp/tortuga_blocks.png")
         print("/tmp/tortuga_blocks.png")
     print("tortuga blocks ok")

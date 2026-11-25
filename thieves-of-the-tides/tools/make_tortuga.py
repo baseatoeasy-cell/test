@@ -493,7 +493,7 @@ def paint_land(p, L):
                     st = pick(SAND, x, yy, z) if yy >= y - 2 else "minecraft:sandstone"
                 elif drop >= 2 and m in ("street", "quay", "plaza") and yy > y - drop:
                     st = pick(MASONRY, x, yy, z, 3)                   # retaining wall of a terrace or a quay
-                elif top and m == "wild" and (drop >= 3 or (y > 24 and noise2(x * 2, z * 2, 5.0) > 0.35)):
+                elif top and m == "wild" and (drop >= 3 or (y > 24 and drop >= 2 and noise2(x * 2, z * 2, 5.0) > 0.35)):
                     st = pick(ROCK, x, yy, z, 4)                      # bare rock on the cliffs and the high slopes
                 elif top:
                     st = pick({"wild": WILD, "street": STREET, "quay": QUAY, "plaza": PLAZA}[m], x, yy, z, 1)
@@ -887,12 +887,24 @@ def harbour(p, L):
             hull = [x for (x, z) in cells if z == zz]
             if not hull:
                 continue
-            hx = max(hull) if side == "east" else min(hull)
             step = 1 if side == "east" else -1
-            for x in range(hx + step, pier_x, step):
-                p.set(x, 3, zz, "minecraft:chain[axis=x]")
-            p.set(pier_x, 2, zz, "minecraft:spruce_fence")
-            p.set(pier_x, 3, zz, "minecraft:chain[axis=x]")
+            # a post on the pier, the chain from it to the first plank of her side at that height
+            for cy in (3, 4, 2, 5):
+                run = []
+                x = pier_x - step
+                while len(run) < 9 and p.get(x, cy, zz) == AIR:
+                    run.append(x)
+                    x -= step
+                if run and len(run) < 9 and fortcheck.support(p.get(x, cy, zz)) is not None or (run and "stairs" in p.get(x, cy, zz)) or (run and "slab" in p.get(x, cy, zz)):
+                    break
+                run = []
+            if not run:
+                continue
+            for yy in range(2, cy + 1):
+                p.set(pier_x, yy, zz, "minecraft:stripped_spruce_log[axis=y]")
+            p.set(pier_x, cy + 1, zz, "minecraft:spruce_trapdoor[facing=north,half=bottom,open=false]")
+            for x in run:
+                p.set(x, cy, zz, "minecraft:chain[axis=x]")
             p.set(pier_x + step, 0, zz + 2, "minecraft:barrel[facing=%s]" % ("west" if side == "west" else "east"))
             p.set(pier_x + step, 0, zz - 2, mod("farmersdelight:straw_bale", "minecraft:hay_block[axis=x]"))
     # lanterns and bollards along the quays
@@ -1087,16 +1099,16 @@ def market(p, L):
         stall(p, sx, y, -30, "north", wool, k + 6, kind, trader)
     gallows(p, 6, y, -29)
     # strings of lanterns across the square, from poles at its corners
-    for z in (-37, -31):
-        for x in range(-29, 30):
-            if abs(x) <= 3 and z == -37:
+    for z in (-39, -31):
+        for x in range(-31, 30):
+            if abs(x) <= 3 and z == -39:
                 continue                                   # over the wheel
             p.set(x, y + 7, z, "minecraft:chain[axis=x]")
             if x % 5 == 0:
                 p.set(x, y + 6, z, "minecraft:lantern[hanging=true]")
             elif x % 5 == 2:
                 p.set(x, y + 6, z, BUNTING % (["red", "black", "white", "yellow"][(x // 5) % 4], "x"))
-        for x in (-30, 30):
+        for x in (30,):                                    # the west end is made fast to the tavern's wall
             for yy in range(y + 1, y + 8):
                 p.set(x, yy, z, "minecraft:dark_oak_log[axis=y]")
             p.set(x, y + 8, z, LANTERN)
@@ -1119,43 +1131,15 @@ def market(p, L):
     reserve(L, MARKET[0], MARKET[1], MARKET[2], MARKET[3], 0)
 
 
-def tavern(p, L):
-    """Le Rhum Noir: three floors of timber over a stone hall, a wide door on the square, a bar of barrels."""
-    x0, z0, x1, z1, y = -48, -46, -32, -28, MARKET_Y
-    for x in range(x0, x1 + 1):
-        for z in range(z0, z1 + 1):
-            L.set_h(x, z, y)
-    lot = Lot(x0, z0, x1, z1, y, "east")
-
-    def inside(p, lot):
-        # the bar along the west wall, the casks behind it, tables and stools
-        for z in range(z0 + 3, z1 - 2):
-            p.set(x0 + 4, y + 1, z, "minecraft:spruce_slab[type=top]" if z % 4 else "minecraft:barrel[facing=east]")
-            p.set(x0 + 1, y + 1, z, "minecraft:barrel[facing=east]")
-            p.set(x0 + 1, y + 2, z, "minecraft:barrel[facing=east]")
-        p.mark(x0 + 2, y + 1, (z0 + z1) // 2, "#trader[tavern]")
-        for (tx, tz) in ((x0 + 8, z0 + 4), (x0 + 8, z1 - 4), (x0 + 12, z0 + 6), (x0 + 12, z1 - 6)):
-            p.set(tx, y + 1, tz, "minecraft:dark_oak_fence")
-            p.set(tx, y + 2, tz, "minecraft:dark_oak_pressure_plate")
-            p.set(tx + 1, y + 1, tz, "minecraft:spruce_stairs[facing=west,half=bottom]")
-            p.set(tx - 1, y + 1, tz, "minecraft:spruce_stairs[facing=east,half=bottom]")
-        p.set(x0 + 6, y + 1, z0 + 1, POT % "south")
-        p.set(x0 + 6, y, z0 + 1, "minecraft:campfire[lit=true,signal_fire=false]")
-        p.mark(x0 + 10, y + 1, (z0 + z1) // 2, "#resident")
-        p.mark(x0 + 6, y + 1, z1 - 2, "#resident")
-        p.mark(x0 + 9, y + 5, (z0 + z1) // 2, "#resident")
-        # paintings on the walls of the hall
-        p.mark(x0 + 9, y + 2, z0 + 1, "#painting[kraken,south]")
-        p.mark(x0 + 9, y + 2, z1 - 1, "#painting[broadside,north]")
-        p.mark(x0 + 4, y + 6, z0 + 1, "#painting[treasure_map,south]")
-    shack(p, L, lot, 3, 31, inside=inside, wide=True, label="the Black Rum tavern")
-    p.mark(x1 + 1, y + 6, (z0 + z1) // 2 - 3, "#banner_wall[east]")
-    p.mark(x1 + 1, y + 6, (z0 + z1) // 2 + 3, "#banner_wall[east]")
-
-
 CW = {"north": "east", "east": "south", "south": "west", "west": "north"}
 CCW = {v: k for k, v in CW.items()}
 YAW = {"south": 0.0, "west": 90.0, "north": 180.0, "east": 270.0}
+TABLE = "thieves_tides:tavern_table[facing=north]"
+CHAIR = "thieves_tides:tavern_chair[facing=%s]"
+STOOL = "thieves_tides:bar_stool[facing=%s]"
+BENCH = "thieves_tides:tavern_bench[facing=%s]"
+ON_TABLE = ["minecraft:candle[candles=2,lit=true]", JAR, "minecraft:candle[candles=3,lit=true]", "minecraft:air", "minecraft:candle[candles=1,lit=true]"]
+ON_BAR = [JAR, "minecraft:candle[candles=2,lit=true]", "minecraft:brewing_stand", JAR, "minecraft:air", "minecraft:candle[candles=1,lit=true]"]
 
 
 class Frame:
@@ -1183,11 +1167,292 @@ class Frame:
     def d(self, local):
         return {"front": self.face, "back": self.back, "left": self.left, "right": self.right}[local]
 
+    def axis(self, local):
+        """Block axis (x or z) of a horizontal log running in this local direction."""
+        return "x" if self.d(local) in ("east", "west") else "z"
+
+
+class Hall:
+    """Writes a building through its Frame."""
+
+    def __init__(self, p, f, y):
+        self.p, self.f, self.y = p, f, y
+
+    def put(self, u, v, yy, st):
+        x, z = self.f.at(u, v)
+        self.p.set(x, yy, z, st)
+
+    def get(self, u, v, yy):
+        x, z = self.f.at(u, v)
+        return self.p.get(x, yy, z)
+
+    def mark(self, u, v, yy, m):
+        x, z = self.f.at(u, v)
+        self.p.mark(x, yy, z, m)
+
+    def target(self, u, v, yy, label):
+        x, z = self.f.at(u, v)
+        self.p.target(x, yy, z, label)
+
+    def shell(self, W, D, top, storeys, walls, accent, salt, beam="minecraft:dark_oak_log", ceiling=True):
+        """Floor, walls with posts every four blocks, a beam at each storey, the inside cleared, the floors of the upper
+        storeys (storeys: the floor height of each storey above the first)."""
+        y = self.y
+        for u in range(W):
+            for v in range(D):
+                edge = u in (0, W - 1) or v in (0, D - 1)
+                self.put(u, v, y, pick(FOUND, u, y, v, salt) if edge else pick(PLANK_FLOOR, u, y, v, salt))
+                for yy in range(y + 1, top + 1):
+                    if not edge:
+                        floor = yy in storeys or (ceiling and yy == top)
+                        self.put(u, v, yy, ("minecraft:dark_oak_planks" if yy == top else pick(PLANK_FLOOR, u, yy, v, salt)) if floor else AIR)
+                        continue
+                    post = (u % 4 == 0 and v in (0, D - 1)) or (v % 4 == 0 and u in (0, W - 1)) or (u in (0, W - 1) and v in (0, D - 1))
+                    if yy == y + 1:
+                        st = pick(FOUND, u, yy, v, salt + 3)
+                    elif post:
+                        st = "minecraft:stripped_dark_oak_log[axis=y]"
+                    elif yy in storeys or yy == top:
+                        st = "%s[axis=%s]" % (beam, self.f.axis("right") if v in (0, D - 1) else self.f.axis("back"))
+                    else:
+                        st = accent if accent and (yy + u + v) % 7 == 0 else pick(walls, u, yy, v, salt + 7)
+                    self.put(u, v, yy, st)
+
+    def windows(self, W, D, levels, skip=()):
+        """Windows on every side, two high, between the posts; open shutters outside."""
+        for base in levels:
+            for yy in (base + 2, base + 3):
+                for u in range(2, W - 2, 4):
+                    for (v, side) in ((0, "front"), (D - 1, "back")):
+                        if (u, v) in skip or (u + 1, v) in skip:
+                            continue
+                        self.put(u, v, yy, "minecraft:glass_pane")
+                        self.put(u + 1, v, yy, "minecraft:glass_pane")
+                for v in range(2, D - 2, 4):
+                    for u in (0, W - 1):
+                        if (u, v) in skip:
+                            continue
+                        self.put(u, v, yy, "minecraft:glass_pane")
+                        self.put(u, v + 1, yy, "minecraft:glass_pane")
+
+    def flight(self, us, v0, dv, y0, rise, travel, rail=True):
+        """A straight flight of stairs from floor y0 up to the floor y0 + rise: steps at v0, v0 + dv... in the columns
+        us, climbing towards `travel` (a local direction). The floor above is opened over the steps you would hit your
+        head on, a railing round the opening."""
+        face = self.f.d(travel)
+        opening = []
+        for k in range(rise):
+            v = v0 + dv * k
+            for u in us:
+                for yy in range(y0 + 1, y0 + 1 + k):
+                    self.put(u, v, yy, "minecraft:spruce_planks")
+                self.put(u, v, y0 + 1 + k, "minecraft:spruce_stairs[facing=%s,half=bottom]" % face)
+                for yy in range(y0 + 2 + k, y0 + rise + 3):
+                    if yy == y0 + rise and not (max(0, rise - 4) <= k <= rise - 2):
+                        continue
+                    self.put(u, v, yy, AIR)
+                if max(0, rise - 4) <= k <= rise - 2:
+                    opening.append((u, v))
+        if not rail:
+            return
+        cells = set(opening)
+        for (u, v) in opening:
+            for (du, dvv) in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                n = (u + du, v + dvv)
+                if n in cells:
+                    continue
+                if n[1] == v0 + dv * (rise - 1) and n[0] in us:
+                    continue                                   # the top step: the way off the stairs
+                st = self.get(n[0], n[1], y0 + rise)
+                if st != AIR and "stairs" not in st and self.get(n[0], n[1], y0 + rise + 1) == AIR:
+                    self.put(n[0], n[1], y0 + rise + 1, "minecraft:dark_oak_fence")
+
+    def table(self, u, v, y, sides, k, seats, sitters=()):
+        """A table with a candle or a bottle, chairs on the given sides (local directions) looking at it."""
+        self.put(u, v, y + 1, TABLE)
+        self.put(u, v, y + 2, ON_TABLE[k % len(ON_TABLE)])
+        opp = {"front": "back", "back": "front", "left": "right", "right": "left"}
+        step = {"front": (0, -1), "back": (0, 1), "left": (-1, 0), "right": (1, 0)}
+        for i, side in enumerate(sides):
+            du, dv = step[side]
+            cu, cv = u + du, v + dv
+            if self.get(cu, cv, y + 1) != AIR:
+                continue
+            self.put(cu, cv, y + 1, CHAIR % self.f.d(opp[side]))
+            self.mark(cu, cv, y + 1, "#resident[sit]" if (k * 4 + i) in sitters else "#seat")
+            seats.append((cu, cv))
+
+    def chandelier(self, u, v, top, drop=2, arms=((2, 0), (-2, 0), (0, 2), (0, -2))):
+        """A wheel of lanterns hanging on a chain from the ceiling."""
+        for k in range(drop):
+            self.put(u, v, top - k, "minecraft:chain")
+        c = top - drop
+        self.put(u, v, c, "minecraft:lantern[hanging=true]")
+        for (du, dv) in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            if (du * 2, dv * 2) in arms:
+                self.put(u + du, v + dv, c + 1, "minecraft:dark_oak_trapdoor[facing=%s,half=top,open=false]" % self.f.d("front"))
+        for (du, dv) in arms:
+            for yy in range(c + 1, top + 1):
+                self.put(u + du, v + dv, yy, "minecraft:chain")
+            self.put(u + du, v + dv, c, "minecraft:lantern[hanging=true]")
+
+    def sconce(self, u, v, yy, side):
+        """A light on the inside of the wall at side (a local direction): it looks away from that wall."""
+        opp = {"front": "back", "back": "front", "left": "right", "right": "left"}
+        d = self.f.d(opp[side])
+        self.put(u, v, yy, SCONCE % (d, d))
+
+
+def tavern(p, L):
+    """Le Rhum Noir: three storeys of timber over a stone footing, a wide door on the market square. On the ground
+    floor the long bar with its stools, the barman, barrels and racks of rum behind, tables and chairs, a fireplace;
+    a staircase to the gaming room (card tables, a banquet table, the captain's chest), and another to the rooms
+    under the roof (beds, sea chests, a map table)."""
+    x0, z0, x1, z1, y = -48, -46, -32, -28, MARKET_Y
+    for x in range(x0, x1 + 1):
+        for z in range(z0, z1 + 1):
+            L.set_h(x, z, y)
+    lot = Lot(x0, z0, x1, z1, y, "east")
+    f = Frame(lot)
+    b = Hall(p, f, y)
+    W, D = f.W, f.D                       # 19 along the square, 17 deep
+    fh = 5
+    s2, s3 = y + fh, y + 2 * fh
+    top = y + 3 * fh
+    b.shell(W, D, top, (s2, s3), WALLS, "minecraft:mangrove_planks", 31)
+    mid = W // 2
+    b.windows(W, D, (y, s2, s3), skip={(mid - 1, 0), (mid, 0), (mid + 1, 0), (mid - 2, 0), (mid + 2, 0)})
+    # the wide door, an awning and lanterns, the sign of the tavern (banners)
+    for u in (mid - 1, mid, mid + 1):
+        for yy in range(y + 1, y + 5):
+            b.put(u, 0, yy, AIR)
+    for u in range(mid - 2, mid + 3):
+        b.put(u, 0, y + 5, "minecraft:dark_oak_log[axis=%s]" % f.axis("right"))
+        b.put(u, -1, y + 5, AWNING % ("black", f.face, "black"))
+    for u in (mid - 2, mid + 2):
+        for yy in range(y + 1, y + 5):
+            b.put(u, 0, yy, "minecraft:dark_oak_log[axis=y]")
+        b.put(u, -1, y + 4, SCONCE % (f.face, f.face))
+    p.doorways.append((f.at(mid, 0), y, f.face, 1))
+    for u in (mid - 4, mid + 4):
+        b.mark(u, -1, s2 + 2, "#banner_wall[%s]" % f.face)
+    seats = []
+
+    # ---- ground floor: the bar along the back
+    bar_v = 11
+    for u in range(2, 12):
+        b.put(u, bar_v, y + 1, "minecraft:stripped_dark_oak_log[axis=%s]" % f.axis("right") if u % 3 else "minecraft:barrel[facing=%s]" % f.face)
+        b.put(u, bar_v, y + 2, ON_BAR[u % len(ON_BAR)])
+    for v in range(bar_v + 1, bar_v + 3):
+        b.put(11, v, y + 1, "minecraft:stripped_dark_oak_log[axis=%s]" % f.axis("back"))
+    for u in range(1, 12):
+        b.put(u, D - 2, y + 1, RUM_BARREL % f.face if u % 2 else "minecraft:barrel[facing=%s]" % f.face)
+        b.put(u, D - 2, y + 2, RUM_BARREL % f.face if u % 2 == 0 else "minecraft:barrel[facing=%s]" % f.face)
+        b.put(u, D - 2, y + 3, "minecraft:spruce_slab[type=bottom]")
+        if u % 3 == 1:
+            b.put(u, D - 2, y + 4, JAR)
+    b.mark(6, bar_v + 2, y + 1, "#trader[tavern]")
+    for u in (3, 5, 7, 9):
+        b.put(u, bar_v - 1, y + 1, STOOL % f.back)
+        b.mark(u, bar_v - 1, y + 1, "#resident[sit]" if u in (5, 9) else "#seat")
+        seats.append((u, bar_v - 1))
+    for u in (3, 8):
+        b.chandelier(u, 12, s2 - 1, 1)
+    # tables and chairs
+    for k, (u, v) in enumerate(((3, 3), (3, 7), (13, 3), (13, 7))):
+        b.table(u, v, y, ("left", "right", "front", "back"), k, seats, sitters=(1, 6, 11))
+    # the fireplace on the left wall
+    for v in (5, 7):
+        for yy in range(y + 1, y + 4):
+            b.put(1, v, yy, "minecraft:bricks")
+    for yy in (y + 3, y + 4):
+        b.put(1, 6, yy, "minecraft:bricks")
+    b.put(1, 6, y + 1, "minecraft:campfire[lit=true,signal_fire=false,facing=%s]" % f.right)
+    b.put(1, 6, y + 2, AIR)
+    b.mark(1, 2, y + 2, "#painting[sea_lord,%s]" % f.right)
+    b.chandelier(7, 5, s2 - 1, 1)
+    for (u, v, side) in ((1, 9, "left"), (W - 2, 2, "right"), (W - 2, 13, "right"), (1, 13, "left")):
+        b.sconce(u, v, y + 3, side)
+    b.mark(4, 1, y + 2, "#painting[jolly_roger,%s]" % f.back)
+    # the stairs up the right wall, towards the back
+    b.flight((W - 3, W - 2), 6, 1, y, fh, "back")
+    b.target(mid, 3, y + 1, "the tavern's hall")
+    b.mark(mid, 5, y + 1, "#resident")
+    b.mark(9, 8, y + 1, "#resident")
+
+    # ---- first floor: the gaming room
+    for k, (u, v) in enumerate(((4, 4), (4, 9))):
+        b.table(u, v, s2, ("left", "right", "front", "back"), k + 4, seats, sitters=(17,))
+    # the banquet table down the middle: three tables in a row, benches on both sides
+    for k, v in enumerate((11, 12, 13)):
+        b.put(9, v, s2 + 1, TABLE)
+        b.put(9, v, s2 + 2, ON_TABLE[(k + 1) % len(ON_TABLE)])
+        for (du, face) in ((-1, f.right), (1, f.left)):
+            b.put(9 + du, v, s2 + 1, BENCH % face)
+            b.mark(9 + du, v, s2 + 1, "#seat")
+            seats.append((9 + du, v))
+    b.put(1, 14, s2 + 1, "minecraft:chest[facing=%s]" % f.right)
+    b.mark(1, 14, s2 + 1, "#loot[supplies]")
+    b.put(1, 13, s2 + 1, "minecraft:barrel[facing=up]")
+    b.put(1, 13, s2 + 2, DOUBLOONS % 3)
+    b.put(2, 14, s2 + 1, "minecraft:barrel[facing=up]")
+    b.chandelier(4, 6, s3 - 1, 1)
+    b.chandelier(9, 12, s3 - 1, 1)
+    for (u, v, side) in ((1, 3, "left"), (W - 2, 12, "right"), (10, D - 2, "back"), (12, 1, "front")):
+        b.sconce(u, v, s2 + 3, side)
+    b.mark(6, D - 2, s2 + 2, "#painting[treasure_map,%s]" % f.face)
+    b.mark(14, D - 2, s2 + 2, "#painting[broadside,%s]" % f.face)
+    # the stairs up the left wall, towards the front
+    b.flight((1, 2), 10, -1, s2, fh, "front")
+    b.target(9, 7, s2 + 1, "the tavern's gaming room")
+    b.mark(7, 7, s2 + 1, "#resident")
+
+    # ---- second floor: the rooms (left: the crew's quarters with the map table; right: two cabins)
+    for yy in range(s3 + 1, top):
+        for v in range(1, D - 1):
+            if v != 6:
+                b.put(9, v, yy, pick(WALLS, 9, yy, v, 5))
+        for u in range(10, W - 1):
+            if u != 12:
+                b.put(u, 8, yy, pick(WALLS, u, yy, 8, 6))
+    b.put(9, 6, s3 + 1, "minecraft:dark_oak_door[facing=%s,half=lower,hinge=left,open=false]" % f.right)
+    b.put(9, 6, s3 + 2, "minecraft:dark_oak_door[facing=%s,half=upper,hinge=left,open=false]" % f.right)
+    b.put(12, 8, s3 + 1, "minecraft:dark_oak_door[facing=%s,half=lower,hinge=left,open=false]" % f.back)
+    b.put(12, 8, s3 + 2, "minecraft:dark_oak_door[facing=%s,half=upper,hinge=left,open=false]" % f.back)
+    for (bu, bv, face) in ((14, 2, f.right), (14, 13, f.right), (4, 2, f.right), (4, 14, f.right)):
+        b.put(bu, bv, s3 + 1, HAMMOCK % (face, "foot", face, "foot"))
+        b.put(bu + 1, bv, s3 + 1, HAMMOCK % (face, "head", face, "head"))
+    for (cu, cv, face) in ((W - 2, 5, f.left), (W - 2, 10, f.left), (7, 1, f.back)):
+        b.put(cu, cv, s3 + 1, "minecraft:chest[facing=%s]" % face)
+        b.mark(cu, cv, s3 + 1, "#loot[supplies]")
+    b.put(5, 11, s3 + 1, TABLE)
+    b.put(5, 11, s3 + 2, GLOBE % (f.back, f.back))
+    b.put(6, 11, s3 + 1, TABLE)
+    b.put(6, 11, s3 + 2, "minecraft:candle[candles=3,lit=true]")
+    b.put(5, 10, s3 + 1, CHAIR % f.back)
+    b.mark(5, 10, s3 + 1, "#seat")
+    seats.append((5, 10))
+    b.put(W - 2, 3, s3 + 1, "minecraft:barrel[facing=up]")
+    b.put(W - 2, 12, s3 + 1, "minecraft:barrel[facing=up]")
+    for (u, v) in ((5, 5), (13, 4), (13, 12)):
+        b.put(u, v, top - 1, "minecraft:lantern[hanging=true]")
+    b.target(5, 8, s3 + 1, "the tavern's top floor")
+    b.target(13, 4, s3 + 1, "a cabin of the tavern")
+    b.target(13, 12, s3 + 1, "a cabin of the tavern")
+    # the roof, along the square
+    xs = [f.at(u, v)[0] for u in (0, W - 1) for v in (0, D - 1)]
+    zs = [f.at(u, v)[1] for u in (0, W - 1) for v in (0, D - 1)]
+    mf.gable(p, min(xs), max(xs), min(zs), max(zs), top + 1, "minecraft:dark_oak_stairs", "minecraft:dark_oak_slab[type=bottom]",
+             "minecraft:dark_oak_planks", along="x" if f.axis("right") == "x" else "z")
+    reserve(L, x0, z0, x1, z1)
+    return lot
+
 
 def cabaret(p, L):
-    """La Sirène Ivre, the cabaret: a great hall nine blocks high under a red timber front; a stage at the back with
-    its curtains and footlights, the grand piano, a fiddler and a lute player; tables and stools, a long bar of rum
-    barrels, chandeliers, paintings; a wide door on the street under an awning."""
+    """La Sirène Ivre, the cabaret: a great hall under a red timber front. At the back the stage with its curtains and
+    footlights, the grand piano, a fiddler and a lute player; tables and chairs, the bar on the right with its
+    stools and its barman; a staircase up the left wall to the gallery, where the singers and dancers have their
+    three rooms."""
     W, Dd = 23, 17
     best = None
     y = 4
@@ -1198,7 +1463,6 @@ def cabaret(p, L):
             for z0 in range(-N + 8, N - 8 - d_):
                 x1, z1 = x0 + w_ - 1, z0 + d_ - 1
                 dx_, dz_ = door_cell(x0, z0, x1, z1, face)
-                # the door faces the harbour
                 if (LAG_C[0] - dx_) * fx + (LAG_C[1] - dz_) * fz <= 0:
                     continue
                 if not all(L.is_land(dx_ + fx * k + o * fz, dz_ + fz * k + o * fx) and L.height(dx_ + fx * k + o * fz, dz_ + fz * k + o * fx) == y
@@ -1222,162 +1486,161 @@ def cabaret(p, L):
     if best is None:
         print("no room for the cabaret")
         return None
-    # cut the terrace back: the hall stands on y, its back wall holds the higher ground
-    lb = best[1]
-    for x in range(lb.x0, lb.x1 + 1):
-        for z in range(lb.z0, lb.z1 + 1):
+    lot = best[1]
+    for x in range(lot.x0, lot.x1 + 1):
+        for z in range(lot.z0, lot.z1 + 1):
             for yy in range(y + 1, L.height(x, z) + 1):
                 p.set(x, yy, z, AIR)
             L.set_h(x, z, y)
             L.mat[(x, z)] = "street"
-    print("cabaret at", lb.x0, lb.z0, lb.x1, lb.z1, lb.face, "cut", best[0])
-    lot = best[1]
+    print("cabaret at", lot.x0, lot.z0, lot.x1, lot.z1, lot.face, "cut", best[0])
     f = Frame(lot)
-    y = lot.y
-    H = 9
+    b = Hall(p, f, y)
+    H = 11
+    top = y + H
+    gal = y + 6                                   # the gallery's floor
     reserve(L, lot.x0 - 1, lot.z0 - 1, lot.x1 + 1, lot.z1 + 1, 0)
-
-    def put(u, v, yy, st):
-        x, z = f.at(u, v)
-        p.set(x, yy, z, st)
-    # floor, walls (stone footing, red planks on a dark frame, a beam at mid-height), windows
-    for u in range(W):
-        for v in range(Dd):
-            edge = u in (0, W - 1) or v in (0, Dd - 1)
-            put(u, v, y, pick(FOUND, *f.at(u, v), y) if edge else ("minecraft:dark_oak_planks" if (u + v) % 2 else "minecraft:spruce_planks"))
-            for yy in range(y + 1, y + H + 1):
-                if not edge:
-                    put(u, v, yy, AIR)
-                    continue
-                post = (u % 4 == 0 and v in (0, Dd - 1)) or (v % 4 == 0 and u in (0, W - 1))
-                if yy == y + 1:
-                    st = pick(FOUND, u, yy, v, 3)
-                elif post:
-                    st = "minecraft:stripped_dark_oak_log[axis=y]"
-                elif yy in (y + 5, y + H):
-                    st = "minecraft:dark_oak_log[axis=%s]" % ("x" if f.d("right") in ("east", "west") and v in (0, Dd - 1) or f.d("back") in ("east", "west") and u in (0, W - 1) else "z")
-                else:
-                    st = "minecraft:mangrove_planks" if (yy + u + v) % 5 else "minecraft:crimson_planks"
-                put(u, v, yy, st)
-    for v in range(2, Dd - 2, 4):
-        for u in (0, W - 1):
-            for yy in (y + 2, y + 3, y + 6, y + 7):
-                put(u, v + 1, yy, "minecraft:glass_pane")
-    for u in range(2, W - 2, 4):
-        if abs(u + 1 - W // 2) > 2:
-            for yy in (y + 2, y + 3, y + 6, y + 7):
-                put(u + 1, 0, yy, "minecraft:glass_pane")
-    # the roof, along the facade
-    xs = [f.at(u, v)[0] for u in (0, W - 1) for v in (0, Dd - 1)]
-    zs = [f.at(u, v)[1] for u in (0, W - 1) for v in (0, Dd - 1)]
-    along = "x" if f.d("right") in ("east", "west") else "z"
-    mf.gable(p, min(xs), max(xs), min(zs), max(zs), y + H + 1, "minecraft:dark_oak_stairs", "minecraft:dark_oak_slab[type=bottom]", "minecraft:dark_oak_planks", along=along)
-    # the door: 3 wide, 4 high, an awning and lanterns, banners
+    red = [("minecraft:mangrove_planks", 55), ("minecraft:crimson_planks", 25), ("minecraft:stripped_mangrove_log[axis=y]", 20)]
+    b.shell(W, Dd, top, (), red, "minecraft:crimson_planks", 41)
     mid = W // 2
+    # windows: the hall's (low) and the rooms' (on the front, high)
+    for yy in (y + 2, y + 3, gal + 2, gal + 3):
+        for v in range(3, Dd - 2, 4):
+            for u in (0, W - 1):
+                b.put(u, v, yy, "minecraft:glass_pane")
+                b.put(u, v + 1, yy, "minecraft:glass_pane")
+    for u in (2, 3, 17, 18, 19):
+        for yy in (gal + 2, gal + 3):
+            b.put(u, 0, yy, "minecraft:glass_pane")
+    for u in (10, 11, 12):
+        for yy in (gal + 2, gal + 3):
+            b.put(u, 0, yy, "minecraft:glass_pane")
+    # the floor of the hall: dark boards; the door, an awning, lanterns, banners, a balcony rail under the high windows
+    for u in range(1, W - 1):
+        for v in range(1, Dd - 1):
+            b.put(u, v, y, "minecraft:dark_oak_planks" if (u + v) % 2 else "minecraft:spruce_planks")
     for u in (mid - 1, mid, mid + 1):
         for yy in range(y + 1, y + 5):
-            put(u, 0, yy, AIR)
+            b.put(u, 0, yy, AIR)
     for u in (mid - 2, mid + 2):
         for yy in range(y + 1, y + 6):
-            put(u, 0, yy, "minecraft:dark_oak_log[axis=y]")
+            b.put(u, 0, yy, "minecraft:dark_oak_log[axis=y]")
     for u in range(mid - 2, mid + 3):
-        put(u, 0, y + 5, "minecraft:dark_oak_log[axis=%s]" % ("x" if f.d("right") in ("east", "west") else "z"))
-        put(u, -1, y + 6, AWNING % ("red", f.face, "red"))
-    fx, fz = DIRS[f.face]
+        b.put(u, 0, y + 5, "minecraft:dark_oak_log[axis=%s]" % f.axis("right"))
+        b.put(u, -1, y + 6, AWNING % ("red", f.face, "red"))
     for u in (mid - 3, mid + 3):
-        x, z = f.at(u, -1)
-        p.set(x, y + 4, z, SCONCE % (f.face, f.face))
-        p.mark(x, y + 7, z, "#banner_wall[%s]" % f.face)
-    # the stage: one block up, 5 deep, steps in the middle, footlights, curtains
-    s0 = Dd - 6
-    for u in range(1, W - 1):
-        for v in range(s0, Dd - 1):
-            put(u, v, y + 1, "minecraft:spruce_planks" if v > s0 else "minecraft:dark_oak_planks")
-        if mid - 2 <= u <= mid + 2:
-            put(u, s0 - 1, y + 1, "minecraft:dark_oak_stairs[facing=%s,half=bottom]" % f.d("back"))
+        b.put(u, -1, y + 4, SCONCE % (f.face, f.face))
+        b.mark(u, -1, y + 8, "#banner_wall[%s]" % f.face)
+    p.doorways.append((f.at(mid, 0), y, f.face, 1))
+    # the roof
+    xs = [f.at(u, v)[0] for u in (0, W - 1) for v in (0, Dd - 1)]
+    zs = [f.at(u, v)[1] for u in (0, W - 1) for v in (0, Dd - 1)]
+    mf.gable(p, min(xs), max(xs), min(zs), max(zs), top + 1, "minecraft:dark_oak_stairs", "minecraft:dark_oak_slab[type=bottom]",
+             "minecraft:dark_oak_planks", along="x" if f.axis("right") == "x" else "z")
+    seats = []
+
+    # ---- the stage at the back: one block up, steps in the middle, footlights, curtains
+    s0, s1 = 11, Dd - 2
+    for u in range(4, 19):
+        for v in range(s0, s1 + 1):
+            b.put(u, v, y + 1, "minecraft:spruce_planks" if v > s0 else "minecraft:stripped_dark_oak_log[axis=%s]" % f.axis("right"))
+        if mid - 1 <= u <= mid + 1:
+            b.put(u, s0 - 1, y + 1, "minecraft:dark_oak_stairs[facing=%s,half=bottom]" % f.back)
         elif u % 3 == 0:
-            put(u, s0, y + 2, "minecraft:candle[candles=3,lit=true]")
-    for u in range(1, W - 1):
-        for yy in range(y + 2, y + H):
-            put(u, Dd - 2, yy, "minecraft:red_wool")
-        put(u, Dd - 2, y + H - 1, "minecraft:yellow_wool")
-    for u in (1, 2, W - 3, W - 2):
-        for v in range(s0, Dd - 2):
-            for yy in range(y + 5, y + H):
-                put(u, v, yy, "minecraft:red_wool")
-    for u in range(1, W - 1):
-        put(u, s0, y + H - 1, "minecraft:red_wool" if u % 2 else "minecraft:yellow_wool")
-    # the piano on the left of the stage, its tail to the left wall; the pianist on the keyboard's side
+            b.put(u, s0, y + 2, "minecraft:candle[candles=3,lit=true]")
+    for u in range(4, 19):
+        for yy in range(y + 2, top):
+            b.put(u, s1, yy, "minecraft:red_wool")
+        b.put(u, s1, top - 1, "minecraft:yellow_wool")
+        b.put(u, s0, top - 1, "minecraft:red_wool" if u % 2 else "minecraft:yellow_wool")
+    for u in (4, 18):
+        for v in range(s0, s1):
+            for yy in range(y + 7, top):
+                b.put(u, v, yy, "minecraft:red_wool")
+    # the grand piano on the left of the stage, its tail to the left; the pianist on his bench
     pf = f.d("left")
-    ax_, az_ = f.at(4, s0 + 1)
-    rgt = CW[pf]
     for k in range(4):
-        dx1, dz1 = DIRS[rgt]
-        dx2, dz2 = DIRS[pf]
-        cx_ = ax_ + dx1 * (k & 1) + dx2 * (k >> 1)
-        cz_ = az_ + dz1 * (k & 1) + dz2 * (k >> 1)
-        p.set(cx_, y + 2, cz_, "thieves_tides:piano[facing=%s,part=%d]" % (pf, k))
-    px_, pz_ = f.at(5, s0 + 1)
-    p.mark(px_, y + 2, pz_, "#musician[piano,%s]" % pf)
-    for (u, kind) in ((mid, "fiddle"), (mid + 3, "lute")):
-        x, z = f.at(u, s0 + 2)
-        p.mark(x, y + 2, z, "#musician[%s,%s]" % (kind, f.face))
-    p.target(*_tgt(f.at(mid, s0 + 1), y + 2), "the cabaret's stage")
-    # tables and stools, candles and rum
-    for u in range(4, W - 7, 5):
-        for v in range(3, s0 - 2, 4):
-            put(u, v, y + 1, "minecraft:dark_oak_fence")
-            put(u, v, y + 2, "minecraft:dark_oak_pressure_plate" if (u + v) % 3 else "minecraft:candle[candles=2,lit=true]")
-            for (du, dv, side) in ((1, 0, "left"), (-1, 0, "right"), (0, 1, "front")):
-                put(u + du, v + dv, y + 1, "minecraft:spruce_stairs[facing=%s,half=bottom]" % f.d(side))
-    for (u, v) in ((6, 5), (11, 9), (16, 5)):
-        x, z = f.at(u, v)
-        p.mark(x, y + 1, z, "#resident")
-    # the bar on the right: a counter, barrels and rum barrels behind it, a lantern over it
-    for v in range(2, s0 - 2):
-        put(W - 5, v, y + 1, "minecraft:stripped_dark_oak_log[axis=%s]" % ("z" if f.d("back") in ("north", "south") else "x") if v % 3 else "minecraft:barrel[facing=up]")
-        put(W - 5, v, y + 2, "minecraft:spruce_slab[type=bottom]" if v % 2 else JAR)
-        put(W - 2, v, y + 1, RUM_BARREL % f.d("left") if v % 2 else "minecraft:barrel[facing=%s]" % f.d("left"))
-        put(W - 2, v, y + 2, RUM_BARREL % f.d("left") if v % 3 == 0 else "minecraft:barrel[facing=up]")
-    x, z = f.at(W - 3, 5)
-    p.mark(x, y + 1, z, "#resident")
-    # a gallery over the entrance, a stair up the left wall, a railing; a pirate leaning on it
+        uu = 6 - (k >> 1)
+        vv = 12 + (k & 1)
+        b.put(uu, vv, y + 2, "thieves_tides:piano[facing=%s,part=%d]" % (pf, k))
+    b.put(7, 12, y + 2, BENCH % pf)
+    b.mark(7, 12, y + 2, "#musician[piano,%s]" % pf)
+    b.mark(11, 13, y + 2, "#musician[fiddle,%s]" % f.face)
+    b.mark(14, 13, y + 2, "#musician[lute,%s]" % f.face)
+    b.target(mid, 12, y + 2, "the cabaret's stage")
+
+    # ---- the bar on the right: counter, stools, the barman, barrels and racks behind
+    for v in range(2, 9):
+        b.put(17, v, y + 1, "minecraft:stripped_dark_oak_log[axis=%s]" % f.axis("back") if v % 3 else "minecraft:barrel[facing=%s]" % f.left)
+        b.put(17, v, y + 2, ON_BAR[v % len(ON_BAR)])
+        b.put(W - 2, v, y + 1, RUM_BARREL % f.left if v % 2 else "minecraft:barrel[facing=%s]" % f.left)
+        b.put(W - 2, v, y + 2, RUM_BARREL % f.left if v % 2 == 0 else "minecraft:barrel[facing=%s]" % f.left)
+        b.put(W - 2, v, y + 3, "minecraft:spruce_slab[type=bottom]")
+        if v % 2:
+            b.put(W - 2, v, y + 4, JAR)
+    for v in (3, 5, 7):
+        b.put(16, v, y + 1, STOOL % f.right)
+        b.mark(16, v, y + 1, "#resident[sit]" if v == 5 else "#seat")
+        seats.append((16, v))
+    b.mark(19, 5, y + 1, "#trader[tavern]")
+    # tables and chairs in the hall
+    for k, (u, v) in enumerate(((5, 3), (5, 7), (8, 5), (13, 3), (13, 7))):
+        b.table(u, v, y, ("left", "right", "front", "back"), k, seats, sitters=(2, 9, 13, 18))
+    # under the gallery and over the hall: chandeliers, sconces, paintings
+    b.chandelier(mid, 10, top - 1, 2, arms=((2, 0), (-2, 0)))
+    b.chandelier(mid - 6, 10, top - 1, 2, arms=((2, 0),))
+    b.chandelier(mid + 6, 10, top - 1, 2, arms=((-2, 0),))
+    for (u, v) in ((5, 5), (13, 5), (19, 4)):
+        b.put(u, v, gal - 1, "minecraft:lantern[hanging=true]")
+    for (u, v, side) in ((1, 6, "left"), (W - 2, 9, "right"), (1, 3, "left")):
+        b.sconce(u, v, y + 3, side)
+    b.mark(W - 2, 12, y + 3, "#painting[skull_cove,%s]" % f.left)
+    b.mark(5, 1, y + 3, "#painting[jolly_roger,%s]" % f.back)
+
+    # ---- the gallery: three rooms over the front, a corridor along them, a rail over the hall
     for u in range(1, W - 1):
-        for v in range(1, 4):
-            put(u, v, y + 5, "minecraft:spruce_slab[type=top]")
-        if u not in (1, 2):
-            put(u, 4, y + 5, "minecraft:spruce_slab[type=top]")
-            put(u, 4, y + 6, "minecraft:dark_oak_fence")
-    put(1, 4, y + 5, "minecraft:spruce_slab[type=top]")
-    put(2, 4, y + 5, "minecraft:spruce_slab[type=top]")
-    for k in range(4):
-        put(1, 8 - k, y + 1 + k, "minecraft:spruce_stairs[facing=%s,half=bottom]" % f.d("front"))
-        put(2, 8 - k, y + 1 + k, "minecraft:spruce_stairs[facing=%s,half=bottom]" % f.d("front"))
-        for yy in range(y + 1, y + 1 + k):
-            put(1, 8 - k, yy, "minecraft:spruce_planks")
-            put(2, 8 - k, yy, "minecraft:spruce_planks")
-    for (u, v) in ((6, 2), (W - 7, 2)):
-        x, z = f.at(u, v)
-        p.mark(x, y + 6, z, "#resident")
-    x, z = f.at(mid, 1)
-    p.set(x, y + 6, z, "minecraft:barrel[facing=up]")
-    p.set(x, y + 7, z, RUM_BARREL % f.d("back"))
-    # chandeliers, paintings, a poster by the door
-    for (u, v) in ((6, 5), (16, 5), (mid, 8)):
-        put(u, v, y + H, "minecraft:chain")
-        put(u, v, y + H - 1, "minecraft:chain")
-        put(u, v, y + H - 2, "minecraft:lantern[hanging=true]")
-    for (u, v, name, side) in ((0, 7, "skull_cove", "right"), (W - 1, 8, "broadside", "left")):
-        bx, bz = DIRS[f.d(side)]
-        x, z = f.at(u, v)
-        p.mark(x + bx, y + 6, z + bz, "#painting[%s,%s]" % (name, f.d(side)))
-    x, z = f.at(mid - 4, 1)
-    p.mark(x, y + 3, z, "#painting[jolly_roger,%s]" % f.d("back"))
+        for v in range(1, 9):
+            b.put(u, v, gal, "minecraft:spruce_planks")
+        b.put(u, 8, gal + 1, "minecraft:dark_oak_fence") if u > 2 else None
+    for yy in range(gal + 1, top):
+        for u in range(1, W - 1):
+            b.put(u, 5, yy, pick(red, u, yy, 5, 9))
+        for v in range(1, 5):
+            b.put(7, v, yy, pick(red, 7, yy, v, 9))
+            b.put(15, v, yy, pick(red, 15, yy, v, 9))
+    rooms = ((4, 1, 6), (11, 8, 14), (18, 16, 21))        # (door, first, last) along u
+    for k, (du, ua, ub) in enumerate(rooms):
+        b.put(du, 5, gal + 1, "minecraft:dark_oak_door[facing=%s,half=lower,hinge=left,open=false]" % f.back)
+        b.put(du, 5, gal + 2, "minecraft:dark_oak_door[facing=%s,half=upper,hinge=left,open=false]" % f.back)
+        b.sconce(du - 1, 6, gal + 3, "front") if du - 1 > 0 else None
+        cu = (ua + ub) // 2
+        # inside: a rug, two chairs for the guest, the performer's place under a lantern, curtains, a candle
+        for u in range(ua, ub + 1):
+            for v in range(1, 5):
+                b.put(u, v, gal + 1, "minecraft:red_carpet" if (u + v) % 5 else "minecraft:yellow_carpet")
+        b.put(cu, 2, gal + 1, AIR)
+        b.mark(cu, 2, gal + 1, "#artist_room[%d,%s]" % (k, f.d("back")))
+        b.put(ua, 4, gal + 1, CHAIR % f.face)
+        b.mark(ua, 4, gal + 1, "#seat")
+        seats.append((ua, 4))
+        b.put(ub, 4, gal + 1, CHAIR % f.face)
+        b.mark(ub, 4, gal + 1, "#seat")
+        seats.append((ub, 4))
+        b.put(cu, 2, top - 1, "minecraft:lantern[hanging=true]")
+        b.put(ua, 1, gal + 1, "minecraft:potted_azalea_bush")
+        b.put(ub, 1, gal + 1, "minecraft:barrel[facing=up]")
+        b.put(ub, 1, gal + 2, "minecraft:candle[candles=3,lit=true]")
+        b.target(cu, 3, gal + 1, "room %d of the cabaret" % k)
+    for u in (3, 9, 13, 19):
+        b.put(u, 7, top - 1, "minecraft:lantern[hanging=true]")
+    # the stairs up the left wall, from the stage's side to the gallery
+    b.flight((1, 2), 14, -1, y, 6, "front", rail=False)
+    b.target(10, 7, gal + 1, "the cabaret's gallery")
+    # the artists wait in the hall
+    for (u, v, kind) in ((3, 9, "singer"), (10, 9, "dancer"), (15, 9, "singer"), (19, 10, "dancer")):
+        b.mark(u, v, y + 1, "#artist[%s]" % kind)
+    b.mark(9, 9, y + 1, "#resident")
     return lot
-
-
-def _tgt(xz, y):
-    return xz[0], y, xz[1]
 
 
 # ------------------------------------------------------------------ Copix's lair
@@ -1483,11 +1746,9 @@ def lair(p, L):
                 p.set(x, yy, z, pick(LAIR, x, yy, z, 9) if edge else (AIR if z != z0 else p.get(x, yy, z)))
             p.set(x, y + 6, z, pick(LAIR, x, y + 6, z, 10))
     for x in (-1, 0, 1):
-        for yy in (y + 1, y + 2):
-            p.set(x, yy, z0, AIR)
-    p.set(0, y + 3, z0, "minecraft:iron_bars")
-    p.set(-1, y + 3, z0, "minecraft:iron_bars")
-    p.set(1, y + 3, z0, "minecraft:iron_bars")
+        for yy in (y + 1, y + 2, y + 3):
+            p.set(x, yy, z0, AIR)                  # three high: the hall's floor is a step above the vault's
+        p.set(x, y + 4, z0, "minecraft:iron_bars")
     # the throne stands in front of the vault's door: a way round it
     for (cx, cz) in ((vx0 + 1, vz0 + 1), (vx1 - 1, vz0 + 1), (vx0 + 1, vz0 + 3), (vx1 - 1, vz0 + 3)):
         p.set(cx, y + 1, cz, "minecraft:chest[facing=%s]" % ("east" if cx < 0 else "west"))
@@ -1805,16 +2066,18 @@ def lighthouse(p, L):
         for yy in (gy + 1, gy + 2):
             p.set(cx + dx, yy, cz + dz, AIR)
     p.set(cx, gy + 3, cz - 6, "minecraft:stone_brick_stairs[facing=south,half=top]")
+    for dz in (-2, -3):
+        p.set(cx, gy + 3, cz + dz, AIR)              # the head rises with the first step before the feet are on it
     for (sx_, f) in ((cx - 1, "north"), (cx + 1, "north")):
         p.set(sx_, gy + 3, cz - 7, SCONCE % (f, f))
     # the gallery round the lantern room, with a railing (the last step of the stair comes out on it)
     gyr = top
-    for x in range(cx - 4, cx + 5):
-        for z in range(cz - 4, cz + 5):
+    for x in range(cx - 5, cx + 6):
+        for z in range(cz - 5, cz + 6):
             d = math.hypot(x - cx, z - cz)
-            if d <= 4.3:
+            if d <= 4.8:
                 p.set(x, gyr, z, "minecraft:polished_andesite" if d > 1.5 or (x, z) == (cx, cz) else p.get(x, gyr, z))
-            if 3.5 < d <= 4.3:
+            if 4.3 < d <= 4.8:
                 p.set(x, gyr + 1, z, "minecraft:iron_bars")
     last = ring[(k - 1) % 8]
     well = {(ring[(k - j) % 8][0], ring[(k - j) % 8][1]) for j in (2, 3, 4)}
@@ -1838,7 +2101,7 @@ def lighthouse(p, L):
                     p.set(x, y, z, AIR)
     p.set(cx, gyr + 1, cz - 2, AIR)
     p.set(cx, gyr + 2, cz - 2, AIR)
-    for (dx, dz) in ((3, 3), (-3, 3), (3, -3), (-3, -3)):
+    for (dx, dz) in ((4, 2), (-4, 2), (4, -2), (-4, -2), (2, 4), (-2, 4), (2, -4), (-2, -4)):
         if p.get(cx + dx, gyr + 1, cz + dz) == "minecraft:iron_bars":
             p.set(cx + dx, gyr + 2, cz + dz, LANTERN)
     # copper dome, weathervane, the black flag
@@ -1983,7 +2246,13 @@ def dress_house(p, L, lot, floors, k):
         p.set(dx_ + fx + lx, y + 4, dz_ + fz + lz, AWNING % (colors[k % 6], lot.face, colors[k % 6]))
         p.set(dx_ + fx - lx, y + 4, dz_ + fz - lz, AWNING % (colors[k % 6], lot.face, colors[k % 6]))
     else:
-        p.set(dx_ + fx + lx, y + 3, dz_ + fz + lz, SCONCE % (lot.face, lot.face))
+        # a light on the front wall beside the door: on a solid piece of wall, not on a window
+        for (o, yy) in ((1, y + 3), (-1, y + 3), (2, y + 3), (-2, y + 3), (1, y + 4), (-1, y + 4)):
+            wx, wz = dx_ + lx * o, dz_ + lz * o
+            w = p.get(wx, yy, wz)
+            if w != AIR and fortcheck.support(w) == 1.0 and "pane" not in w and "bars" not in w and p.get(wx + fx, yy, wz + fz) == AIR:
+                p.set(wx + fx, yy, wz + fz, SCONCE % (lot.face, lot.face))
+                break
     # against the front wall, beside the door
     side = [(dx_ + fx + lx * 2, dz_ + fz + lz * 2), (dx_ + fx - lx * 2, dz_ + fz - lz * 2)]
     things = [RUM_BARREL % LEFT[lot.face], "minecraft:barrel[facing=up]", CRATES[k % len(CRATES)], ROPE_COIL, SACK]
@@ -2003,6 +2272,157 @@ def dress_house(p, L, lot, floors, k):
         for yy in range(top, top + 6):
             p.set(gx, yy, gz, "minecraft:dark_oak_fence")
         p.mark(gx + 1, top + 5, gz, "#banner_wall[east]")
+
+
+# ------------------------------------------------------------------ last touches
+
+VERBOSE = "--verbose" in sys.argv
+OBSTACLES = ("log", "fence", "barrel", "crate", "lantern", "jar", "sack", "rope_coil", "candle", "flower_pot", "cannonball", "hay_block",
+             "straw_bale", "bale", "potted", "chest")
+WALL_HUNG = ("wall_torch", "sconce_wall", "fishing_net", "bounty_poster", "wall_sign", "tripwire_hook")
+FLOOR_STANDING = ("torch", "candle", "lantern", "redstone_torch", "soul_torch", "flower_pot", "potted_", "carpet", "pressure_plate",
+                  "skull", "jar", "brewing_stand", "rail")
+
+
+def finish(p, L):
+    """What would look wrong in the game: things in front of the doors, lights and decorations hanging on nothing,
+    water left above the sea, and the dark corners where monsters would spawn."""
+    # the way through every great door stays free
+    cleared = 0
+    for ((x, z), y, face, half) in p.doorways:
+        fx, fz = DIRS[face]
+        lx, lz = DIRS[LEFT[face]]
+        for k in (1, 2, 3):
+            for o in range(-half - 1, half + 2):
+                for yy in range(y + 1, y + 4):
+                    cx, cz = x + fx * k + lx * o, z + fz * k + lz * o
+                    st = p.get(cx, yy, cz)
+                    if st != AIR and any(w in fortcheck.name(st) for w in OBSTACLES):
+                        p.set(cx, yy, cz, AIR)
+                        cleared += 1
+    # what hangs on a wall needs the wall, what stands needs a floor, a hanging lantern something to hang from
+    dropped = 0
+    for _ in range(3):
+        for (x, y, z), st in list(p.b.items()):
+            if st == AIR:
+                continue
+            n = fortcheck.name(st)
+            pr = fortcheck.props(st)
+            ok = True
+            if any(n == w or n.endswith(w) for w in WALL_HUNG) and "facing" in pr:
+                dx, dz = DIRS.get(pr["facing"], (0, 0))
+                behind = p.get(x - dx, y, z - dz)
+                ok = behind != AIR and not fortcheck.is_open(behind) and "pane" not in behind and "glass" not in behind and "bars" not in behind
+            elif n == "lantern" and pr.get("hanging") == "true":
+                above = p.get(x, y + 1, z)
+                ok = above != AIR and not fortcheck.is_open(above) or "chain" in above
+            elif any(n == w or n.startswith(w) or n.endswith(w) for w in FLOOR_STANDING) and n not in ("wall_torch",):
+                below = p.get(x, y - 1, z)
+                ok = below != AIR and fortcheck.name(below) not in ("water",) and not (fortcheck.is_open(below) and "carpet" not in below and "light" not in below)
+            if not ok:
+                p.set(x, y, z, AIR)
+                dropped += 1
+                if VERBOSE:
+                    print("   removed", st[:50], (x, y, z))
+    # no water above the sea (a pool left over from a waterfall)
+    dried = 0
+    for (x, y, z), st in list(p.b.items()):
+        if y >= 1 and fortcheck.name(st) == "water":
+            below = p.get(x, y - 1, z)
+            p.set(x, y, z, below if below != AIR and "water" not in below else pick(PLAZA, x, y, z, 2))
+            dried += 1
+    print("doorways cleared %d, things hanging on nothing removed %d, water dried %d" % (cleared, dropped, dried))
+    light_up(p, L)
+
+
+PAINT_SIZES = {"jolly_roger": (2, 2), "kraken": (4, 2), "copix_portrait": (2, 3), "treasure_map": (2, 2), "skull_cove": (4, 3), "broadside": (4, 2),
+               "sea_lord": (2, 2)}
+
+
+def framed_cells(p):
+    ccw = {"south": "east", "north": "west", "east": "north", "west": "south"}
+    out = set()
+    for (x, y, z), m in p.markers.items():
+        if not m.startswith("#painting"):
+            continue
+        name, face = m[10:-1].split(",")
+        w_, h_ = PAINT_SIZES[name]
+        ax, az = DIRS[ccw[face]]
+        for i in range(-w_ // 2 - 1, w_ // 2 + 2):
+            for j in range(-h_ // 2 - 1, h_ + 1):
+                out.add((x + ax * i, y + j, z + az * i))
+    return out
+
+
+def light_up(p, L):
+    """Monsters spawn where the block light is 0: every place one could spawn on the island gets some light. Under
+    a roof a lantern hangs from the ceiling when there is room for it, elsewhere an invisible light block."""
+    t = time.time()
+    b = p.b
+    cols = {}
+    for (x, y, z), st in b.items():
+        if st != AIR:
+            cols.setdefault((x, z), []).append(y)
+    cells = []
+    for (x, z), ys in cols.items():
+        if not L.is_land(x, z) and not any(y >= 0 for y in ys):
+            continue
+        for y in ys:
+            if y < 0:
+                continue
+            if fortcheck.spawn_floor(b.get((x, y, z))) and fortcheck.spawn_empty(b.get((x, y + 1, z))) and fortcheck.spawn_empty(b.get((x, y + 2, z))):
+                cells.append((x, y + 1, z))
+    level = {}
+    queue = [[] for _ in range(16)]
+    for k, st in b.items():
+        e = fortcheck.emission(st)
+        if e:
+            level[k] = e
+            queue[e].append(k)
+
+    def spread():
+        for lv in range(15, 1, -1):
+            todo = queue[lv]
+            queue[lv] = []
+            for k in todo:
+                if level.get(k, 0) != lv:
+                    continue
+                x, y, z = k
+                for d in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)):
+                    n = (x + d[0], y + d[1], z + d[2])
+                    if level.get(n, 0) >= lv - 1:
+                        continue
+                    if fortcheck.opaque(b.get(n)):
+                        continue
+                    level[n] = lv - 1
+                    queue[lv - 1].append(n)
+    spread()
+    lamps = lights = 0
+    framed = framed_cells(p)
+    cells.sort(key=lambda c: (c[1], c[0], c[2]))
+    for (x, y, z) in cells:
+        if level.get((x, y, z), 0) >= 2 or b.get((x, y, z), AIR) != AIR and fortcheck.name(b.get((x, y, z))) == "light":
+            continue
+        # a roof over it? hang a lantern from the ceiling if the head stays clear
+        ceil = None
+        for yy in range(y + 2, y + 7):
+            st = b.get((x, yy, z), AIR)
+            if st != AIR:
+                ceil = yy if fortcheck.support(st) == 1.0 and not fortcheck.is_open(st) else None
+                break
+        if ceil is not None and ceil - 1 >= y + 2 and b.get((x, ceil - 1, z), AIR) == AIR and (x, ceil - 1, z) not in framed:
+            pos, st, e = (x, ceil - 1, z), "minecraft:lantern[hanging=true]", 15
+            lamps += 1
+        else:
+            pos, st, e = (x, y + 1, z), "minecraft:light[level=14]", 14
+            if b.get(pos, AIR) != AIR or pos in framed:
+                pos = (x, y, z)
+            lights += 1
+        p.set(pos[0], pos[1], pos[2], st)
+        level[pos] = e
+        queue[e].append(pos)
+        spread()
+    print("lit: %d lanterns, %d light blocks for %d places (%.1fs)" % (lamps, lights, len(cells), time.time() - t))
 
 
 def scatter(p, L):
@@ -2248,9 +2668,8 @@ def build():
     road(L, [(-46, 76), (-90, 76)], 3)
     towers = plan_watchtowers(L)
     p = Plan()
+    p.doorways = []
     base = paint_land(p, L)
-    waterfall(p, L, -50, -60, "south")
-    waterfall(p, L, 50, -60, "south")
     print("land painted %.1fs (%d blocks)" % (time.time() - t, len(p.b)))
     harbour(p, L)
     shipyard(p, L)
@@ -2266,6 +2685,7 @@ def build():
     print("town: %d houses %.1fs" % (len(lots), time.time() - t))
     scatter(p, L)
     wall_up_paintings(p)
+    finish(p, L)
     mf.connect(p)
     return p, L, base
 
@@ -2317,17 +2737,23 @@ def check(p, start, L=None):
             if behind is None or behind not in (y - 1, y):
                 probs.append("a step at (%d, %d, %d) facing %s has a drop of %s behind it" % (x, y, z, f, None if behind is None else y - behind))
     g = fortcheck.Grid(p, FAR)
+    g.strict = True
     seen = g.reach(start)
     print("walk: %d places reached of %d (%.1fs)" % (len(seen), len(g.nodes), time.time() - t))
     for (x, y, z, label) in p.targets:
         if not any((x + dx, y + dy, z + dz) in seen for dx in (-1, 0, 1) for dz in (-1, 0, 1) for dy in (-1, 0, 1)):
             probs.append("cannot reach %s at (%d, %d, %d)" % (label, x, y, z))
     for k, m in p.markers.items():
-        if m.startswith(("#resident", "#trader", "#copix", "#musician")) and not any((k[0] + dx, k[1] + dy, k[2] + dz) in g.nodes
+        if m.startswith(("#resident", "#trader", "#copix", "#musician", "#artist")) and not any((k[0] + dx, k[1] + dy, k[2] + dz) in seen
                                                                         for dx in (-1, 0, 1) for dz in (-1, 0, 1) for dy in (0, 1)):
-            probs.append("%s cannot stand at %s" % (m, k))
+            probs.append("%s cannot be reached at %s" % (m, k))
+    # flights of stairs that make you jump
+    for (a, b) in g.stair_jumps(seen):
+        if L is not None and (a[0], a[2]) in L.stairs:
+            continue                                   # off the side of a street's step onto the slope: not a flight
+        probs.append("a jump from the stairs at %s to %s" % (a, b))
     # the paintings hang where the game will let them (wall behind every block, room in front)
-    sizes = {"jolly_roger": (2, 2), "kraken": (4, 2), "copix_portrait": (2, 3), "treasure_map": (2, 2), "skull_cove": (4, 3), "broadside": (4, 2), "sea_lord": (2, 2)}
+    sizes = PAINT_SIZES
     ccw = {"south": "east", "north": "west", "east": "north", "west": "south"}
     for (x, y, z), m in p.markers.items():
         if not m.startswith("#painting"):

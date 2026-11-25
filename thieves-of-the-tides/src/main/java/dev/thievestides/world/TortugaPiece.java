@@ -172,8 +172,14 @@ public class TortugaPiece extends StructurePiece {
                 if ("watch".equals(m.arg())) {
                     pirate.addTag(Tortuga.WATCH);
                     pirate.setHome(w, 2);
+                } else if ("sit".equals(m.arg())) {
+                    // a regular: his chair in the tavern or the cabaret, day and night
+                    pirate.setHome(w, 4);
+                    pirate.setNightSeat(w, true);
                 } else {
                     pirate.setHome(w, 10);
+                    long[] seats = seats();
+                    if (seats.length > 0) pirate.setNightSeat(BlockPos.of(seats[Math.floorMod(w.hashCode() * 31 + 7, seats.length)]), false);
                 }
                 pirate.setPersistenceRequired();
                 level.addFreshEntityWithPassengers(pirate);
@@ -196,6 +202,25 @@ public class TortugaPiece extends StructurePiece {
                 pirate.setRole(role, yaw);
                 pirate.setPersistenceRequired();
                 level.addFreshEntityWithPassengers(pirate);
+            }
+            case "artist" -> {
+                dev.thievestides.entity.CabaretArtistEntity a = ThievesTides.CABARET_ARTIST.get().create(level.getLevel());
+                if (a == null) return;
+                a.moveTo(w.getX() + 0.5, w.getY(), w.getZ() + 0.5, random.nextFloat() * 360.0F, 0.0F);
+                a.finalizeSpawn(level, level.getCurrentDifficultyAt(w), MobSpawnType.STRUCTURE, null, null);
+                List<FortPlans.Marker> rooms = new ArrayList<>();
+                for (FortPlans.Marker r : TortugaPlan.get().markers) if (r.kind().equals("artist_room")) rooms.add(r);
+                rooms.sort(java.util.Comparator.comparingInt(r -> Integer.parseInt(r.arg().split(",")[0])));
+                long[] at = new long[rooms.size()];
+                float[] yaw = new float[rooms.size()];
+                for (int i = 0; i < at.length; i++) {
+                    at[i] = FortPlans.world(center, rot, rooms.get(i).pos()).asLong();
+                    String[] a2 = rooms.get(i).arg().split(",");
+                    Direction d = Direction.byName(a2.length > 1 ? a2[1] : "south");
+                    yaw[i] = d == null ? 0.0F : rot.rotate(d).toYRot();
+                }
+                a.settle(w, at, yaw, "dancer".equals(m.arg()) ? dev.thievestides.CabaretArtists.DANCER : dev.thievestides.CabaretArtists.SINGER);
+                level.addFreshEntityWithPassengers(a);
             }
             case "tortuga_gun" -> {
                 if (level.getBlockEntity(w) instanceof dev.thievestides.block.PirateCannonBlockEntity gun) gun.setTortuga(true);
@@ -222,12 +247,27 @@ public class TortugaPiece extends StructurePiece {
         }
     }
 
+    private long[] seats;
+
+    /** Every chair, stool and bench of the tavern and the cabaret (where the people of the island spend the night). */
+    private long[] seats() {
+        if (seats != null) return seats;
+        List<Long> out = new ArrayList<>();
+        for (FortPlans.Marker m : TortugaPlan.get().markers) {
+            if (m.kind().equals("seat") || m.kind().equals("resident") && "sit".equals(m.arg())) out.add(FortPlans.world(center, rot, m.pos()).asLong());
+        }
+        seats = new long[out.size()];
+        for (int i = 0; i < seats.length; i++) seats[i] = out.get(i);
+        return seats;
+    }
+
     /** Where the people of the island live, for Copix to fill the empty places: [pos, kind] pairs. */
     private long[] spots() {
         List<Long> out = new ArrayList<>();
         for (FortPlans.Marker m : TortugaPlan.get().markers) {
             int kind = switch (m.kind()) {
-                case "resident" -> 0;
+                case "resident" -> "sit".equals(m.arg()) ? 8 : 0;
+                case "seat" -> 9;
                 case "resident_gunner" -> "watch".equals(m.arg()) ? 2 : 1;
                 case "musician" -> 3 + switch (m.arg().split(",")[0]) {
                     case "piano" -> 0;

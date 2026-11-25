@@ -14,7 +14,7 @@ import java.util.function.Supplier;
 
 /** Client -> server actions: fire the aimed gun, fire the manned cannon. */
 public final class TidesNetwork {
-    private static final String VERSION = "7";
+    private static final String VERSION = "8";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(ThievesTides.id("main"), () -> VERSION, VERSION::equals, VERSION::equals);
 
     public static final int FIRE_GUN = 0;
@@ -45,6 +45,12 @@ public final class TidesNetwork {
                 .encoder(CopixTalk::encode).decoder(CopixTalk::decode).consumerNetworkThread(CopixTalk::handle).add();
         CHANNEL.messageBuilder(CopixAction.class, 7, NetworkDirection.PLAY_TO_SERVER)
                 .encoder(CopixAction::encode).decoder(CopixAction::decode).consumerMainThread(CopixAction::handle).add();
+        CHANNEL.messageBuilder(PianoAction.class, 8, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(PianoAction::encode).decoder(PianoAction::decode).consumerMainThread(PianoAction::handle).add();
+        CHANNEL.messageBuilder(ArtistTalk.class, 9, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(ArtistTalk::encode).decoder(ArtistTalk::decode).consumerNetworkThread(ArtistTalk::handle).add();
+        CHANNEL.messageBuilder(ArtistAction.class, 10, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(ArtistAction::encode).decoder(ArtistAction::decode).consumerMainThread(ArtistAction::handle).add();
     }
 
     /** Server: opens the logbook of this player on his screen, with what it shows. */
@@ -286,7 +292,7 @@ public final class TidesNetwork {
 
     // ------------------------------------------------------------------ talking with Copix
 
-    public static final int COPIX_TRADE = 0, COPIX_TAKE = 1, COPIX_CLAIM = 2, COPIX_CHALLENGE = 3, COPIX_DROP = 4;
+    public static final int COPIX_TRADE = 0, COPIX_TAKE = 1, COPIX_CLAIM = 2, COPIX_CHALLENGE = 3, COPIX_DROP = 4, COPIX_CLOSE = 5;
 
     /** Server: opens (or refreshes) Copix's screen. tab: the tab to show. */
     public static void sendCopix(ServerPlayer player, dev.thievestides.entity.CopixEntity copix, int tab) {
@@ -338,6 +344,87 @@ public final class TidesNetwork {
             if (player != null && player.level().getEntity(m.copix) instanceof dev.thievestides.entity.CopixEntity copix
                     && copix.isAlive() && copix.distanceToSqr(player) < 10.0 * 10.0) {
                 copix.answer(player, m.action, m.arg);
+            }
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    // ------------------------------------------------------------------ the cabaret: the piano's menu, the artists
+
+    public static void pianoAction(net.minecraft.core.BlockPos pos, int song) {
+        CHANNEL.sendToServer(new PianoAction(pos, song));
+    }
+
+    /** A tune chosen on the piano's menu (-1: silence). */
+    public record PianoAction(net.minecraft.core.BlockPos pos, int song) {
+        static void encode(PianoAction m, FriendlyByteBuf buf) {
+            buf.writeBlockPos(m.pos);
+            buf.writeVarInt(m.song + 1);
+        }
+
+        static PianoAction decode(FriendlyByteBuf buf) {
+            return new PianoAction(buf.readBlockPos(), buf.readVarInt() - 1);
+        }
+
+        static void handle(PianoAction m, Supplier<NetworkEvent.Context> ctx) {
+            ServerPlayer player = ctx.get().getSender();
+            if (player != null && player.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(m.pos)) < 8 * 8
+                    && player.level().getBlockEntity(m.pos) instanceof dev.thievestides.block.PianoBlockEntity piano) {
+                piano.request(player, m.song);
+            }
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    public static final int ARTIST_PAY = 0, ARTIST_CLOSE = 1;
+
+    public static void sendArtist(ServerPlayer player, dev.thievestides.entity.CabaretArtistEntity artist, int page) {
+        CHANNEL.send(net.minecraftforge.network.PacketDistributor.PLAYER.with(() -> player), new ArtistTalk(artist.getId(), page, artist.price(),
+                dev.thievestides.CabaretArtists.doubloons(player), artist.busyFor(player)));
+    }
+
+    public static void artistAction(int artist, int action, int arg) {
+        CHANNEL.sendToServer(new ArtistAction(artist, action, arg));
+    }
+
+    /** A singer's or a dancer's offer (server -> client). page 0 her offer, 1 the songs (paid). */
+    public record ArtistTalk(int artist, int page, int price, int doubloons, boolean busy) {
+        static void encode(ArtistTalk m, FriendlyByteBuf buf) {
+            buf.writeVarInt(m.artist);
+            buf.writeVarInt(m.page);
+            buf.writeVarInt(m.price);
+            buf.writeVarInt(m.doubloons);
+            buf.writeBoolean(m.busy);
+        }
+
+        static ArtistTalk decode(FriendlyByteBuf buf) {
+            return new ArtistTalk(buf.readVarInt(), buf.readVarInt(), buf.readVarInt(), buf.readVarInt(), buf.readBoolean());
+        }
+
+        static void handle(ArtistTalk m, Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT,
+                    () -> () -> dev.thievestides.client.ArtistScreen.open(m)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** Paying an artist (with the song chosen for a singer), or leaving her screen (client -> server). */
+    public record ArtistAction(int artist, int action, int arg) {
+        static void encode(ArtistAction m, FriendlyByteBuf buf) {
+            buf.writeVarInt(m.artist);
+            buf.writeVarInt(m.action);
+            buf.writeVarInt(m.arg);
+        }
+
+        static ArtistAction decode(FriendlyByteBuf buf) {
+            return new ArtistAction(buf.readVarInt(), buf.readVarInt(), buf.readVarInt());
+        }
+
+        static void handle(ArtistAction m, Supplier<NetworkEvent.Context> ctx) {
+            ServerPlayer player = ctx.get().getSender();
+            if (player != null && player.level().getEntity(m.artist) instanceof dev.thievestides.entity.CabaretArtistEntity artist
+                    && artist.isAlive() && artist.distanceToSqr(player) < 10.0 * 10.0) {
+                artist.answer(player, m.action, m.arg);
             }
             ctx.get().setPacketHandled(true);
         }

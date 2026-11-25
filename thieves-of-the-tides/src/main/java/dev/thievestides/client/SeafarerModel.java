@@ -192,6 +192,7 @@ public class SeafarerModel<T extends Mob & Seafarer> extends HumanoidModel<T> {
         show(luteNeck, role == Seafarer.ROLE_LUTE);
         if (role != 0 && anim == 0) {
             musician(role, age);
+            hat.copyFrom(head);                 // the hat and the beard follow the head (the overlay is a separate part)
             return;
         }
         if (entity.getVehicle() instanceof ShipEntity ship) {

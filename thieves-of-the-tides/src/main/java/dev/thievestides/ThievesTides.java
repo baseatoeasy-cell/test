@@ -108,6 +108,12 @@ public class ThievesTides {
     public static final RegistryObject<EntityType<dev.thievestides.entity.TortugaTraderEntity>> TORTUGA_TRADER = ENTITIES.register("tortuga_trader",
             () -> EntityType.Builder.<dev.thievestides.entity.TortugaTraderEntity>of(dev.thievestides.entity.TortugaTraderEntity::new, MobCategory.MISC)
                     .sized(0.6F, 1.95F).clientTrackingRange(10).build("tortuga_trader"));
+    public static final RegistryObject<EntityType<dev.thievestides.entity.SeatEntity>> SEAT = ENTITIES.register("seat",
+            () -> EntityType.Builder.<dev.thievestides.entity.SeatEntity>of(dev.thievestides.entity.SeatEntity::new, MobCategory.MISC)
+                    .sized(0.2F, 0.2F).clientTrackingRange(8).noSummon().build("seat"));
+    public static final RegistryObject<EntityType<dev.thievestides.entity.CabaretArtistEntity>> CABARET_ARTIST = ENTITIES.register("cabaret_artist",
+            () -> EntityType.Builder.<dev.thievestides.entity.CabaretArtistEntity>of(dev.thievestides.entity.CabaretArtistEntity::new, MobCategory.MISC)
+                    .sized(0.6F, 1.85F).clientTrackingRange(10).build("cabaret_artist"));
 
     private static final Map<ShipClass, RegistryObject<EntityType<ShipEntity>>> SHIPS = new EnumMap<>(ShipClass.class);
 
@@ -146,6 +152,16 @@ public class ThievesTides {
             BlockBehaviour.Properties.of().mapColor(MapColor.WOOL).strength(0.3F).sound(SoundType.WOOL).noOcclusion().noCollission(), new double[]{0, 0, 15, 16, 16, 16}, true, false));
     public static final RegistryObject<Block> BOUNTY_POSTER = BLOCKS.register("bounty_poster", () -> new dev.thievestides.block.DecorBlock(
             BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(0.3F).sound(SoundType.WOOL).noOcclusion().noCollission(), new double[]{3, 2, 15, 13, 14, 16}, true, false));
+    /** Furniture of the tavern and the cabaret: tables, and chairs, stools and benches one can sit on. */
+    public static final RegistryObject<Block> TAVERN_TABLE = BLOCKS.register("tavern_table", () -> new dev.thievestides.block.DecorBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.5F).sound(SoundType.WOOD).noOcclusion()
+                    .isValidSpawn((st, l, p, t) -> false), new double[]{0, 0, 0, 16, 16, 16}, false, true));
+    public static final RegistryObject<Block> TAVERN_CHAIR = BLOCKS.register("tavern_chair", () -> new dev.thievestides.block.SeatBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.0F).sound(SoundType.WOOD).noOcclusion().isValidSpawn((st, l, p, t) -> false), new double[]{2, 0, 2, 14, 9, 14}, 9));
+    public static final RegistryObject<Block> BAR_STOOL = BLOCKS.register("bar_stool", () -> new dev.thievestides.block.SeatBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.0F).sound(SoundType.WOOD).noOcclusion().isValidSpawn((st, l, p, t) -> false), new double[]{3, 0, 3, 13, 12, 13}, 12));
+    public static final RegistryObject<Block> TAVERN_BENCH = BLOCKS.register("tavern_bench", () -> new dev.thievestides.block.SeatBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.0F).sound(SoundType.WOOD).noOcclusion().isValidSpawn((st, l, p, t) -> false), new double[]{0, 0, 3, 16, 8, 13}, 8));
     /** The cabaret's grand piano (2 by 2 blocks). */
     public static final RegistryObject<Block> PIANO = BLOCKS.register("piano", () -> new dev.thievestides.block.PianoBlock(
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(2.5F).sound(SoundType.WOOD).noOcclusion()));
@@ -166,6 +182,10 @@ public class ThievesTides {
     public static final RegistryObject<Item> HANGING_CAGE_ITEM = ITEMS.register("hanging_cage", () -> new BlockItem(HANGING_CAGE.get(), new Item.Properties()));
     public static final RegistryObject<Item> FISHING_NET_ITEM = ITEMS.register("fishing_net", () -> new BlockItem(FISHING_NET.get(), new Item.Properties()));
     public static final RegistryObject<Item> BOUNTY_POSTER_ITEM = ITEMS.register("bounty_poster", () -> new BlockItem(BOUNTY_POSTER.get(), new Item.Properties()));
+    public static final RegistryObject<Item> TAVERN_TABLE_ITEM = ITEMS.register("tavern_table", () -> new BlockItem(TAVERN_TABLE.get(), new Item.Properties()));
+    public static final RegistryObject<Item> TAVERN_CHAIR_ITEM = ITEMS.register("tavern_chair", () -> new BlockItem(TAVERN_CHAIR.get(), new Item.Properties()));
+    public static final RegistryObject<Item> BAR_STOOL_ITEM = ITEMS.register("bar_stool", () -> new BlockItem(BAR_STOOL.get(), new Item.Properties()));
+    public static final RegistryObject<Item> TAVERN_BENCH_ITEM = ITEMS.register("tavern_bench", () -> new BlockItem(TAVERN_BENCH.get(), new Item.Properties()));
     public static final RegistryObject<Item> PIANO_ITEM = ITEMS.register("piano", () -> new BlockItem(PIANO.get(), new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> CANNONBALL_ITEM = ITEMS.register("cannonball", () -> new Item(new Item.Properties().stacksTo(16)));
     public static final RegistryObject<Item> DOUBLOON = ITEMS.register("doubloon", () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
@@ -221,6 +241,12 @@ public class ThievesTides {
     public static final RegistryObject<SoundEvent> MUSKET_SHOT = sound("musket_shot");
     public static final RegistryObject<SoundEvent> WAR_DRUM = sound("war_drum");
     public static final RegistryObject<SoundEvent> SHIP_BELL = sound("ship_bell");
+    /** The cabaret's music (streamed): the piano's tunes 1 to 4 (0 is played on note blocks), the singers' songs, the dance. */
+    public static final java.util.List<RegistryObject<SoundEvent>> PIANO_SONGS = java.util.List.of(sound("piano.song.1"), sound("piano.song.2"),
+            sound("piano.song.3"), sound("piano.song.4"));
+    public static final java.util.List<RegistryObject<SoundEvent>> SINGER_SONGS = java.util.List.of(sound("singer.song.0"), sound("singer.song.1"),
+            sound("singer.song.2"), sound("singer.song.3"), sound("singer.song.4"));
+    public static final RegistryObject<SoundEvent> DANCE_SONG = sound("dance.song");
 
     // ------------------------------------------------------------------ world generation
     public static final RegistryObject<StructureType<PirateIslandStructure>> ISLAND_TYPE = STRUCTURE_TYPES.register("pirate_island",
@@ -254,7 +280,7 @@ public class ThievesTides {
                 for (RegistryObject<Item> item : new RegistryObject[]{PIRATE_SABER, NAVY_CUTLASS, CAPTAIN_SABER, GREAT_SABER, FLINTLOCK, MUSKET, CANNON_ITEM,
                         CANNONBALL_ITEM, SHIP_WHEEL_ITEM, RUM, DOUBLOON, LOGBOOK, WANTED_POSTER, MEDALLION, PIRATE_EGG, GUNNER_EGG, CAPTAIN_EGG, CORSAIR_EGG,
                         MARINE_EGG, SWORDSMAN_EGG, OFFICER_EGG, COMMANDER_EGG, MERCHANT_EGG, COPIX_EGG, TRADER_EGG, DOUBLOON_PILE_ITEM, RUM_BARREL_ITEM, ROPE_COIL_ITEM, HANGING_CAGE_ITEM,
-                        FISHING_NET_ITEM, BOUNTY_POSTER_ITEM, PIANO_ITEM}) {
+                        FISHING_NET_ITEM, BOUNTY_POSTER_ITEM, PIANO_ITEM, TAVERN_TABLE_ITEM, TAVERN_CHAIR_ITEM, BAR_STOOL_ITEM, TAVERN_BENCH_ITEM}) {
                     out.accept(item.get());
                 }
                 for (Contracts.Type type : Contracts.Type.values()) out.accept(Contracts.create(type));
@@ -295,6 +321,7 @@ public class ThievesTides {
 
     private void attributes(EntityAttributeCreationEvent event) {
         event.put(PIRATE.get(), PirateEntity.createAttributes().build());
+        event.put(CABARET_ARTIST.get(), dev.thievestides.entity.CabaretArtistEntity.createAttributes().build());
         event.put(PIRATE_GUNNER.get(), PirateGunnerEntity.createGunnerAttributes().build());
         event.put(PIRATE_CAPTAIN.get(), PirateCaptainEntity.createCaptainAttributes().build());
         event.put(GRAND_CORSAIR.get(), GrandCorsairEntity.createCorsairAttributes().build());

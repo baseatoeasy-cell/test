@@ -1,0 +1,351 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "w": "thieves_tides:block/tavern_wood",
+  "d": "thieves_tides:block/tavern_wood_dark",
+  "c": "thieves_tides:block/cushion_red",
+  "particle": "thieves_tides:block/tavern_wood"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    7,
+    3
+   ],
+   "to": [
+    16,
+    8.5,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#w",
+     "uv": [
+      0,
+      7.5,
+      16,
+      9
+     ]
+    },
+    "south": {
+     "texture": "#w",
+     "uv": [
+      0,
+      7.5,
+      16,
+      9
+     ]
+    },
+    "east": {
+     "texture": "#w",
+     "uv": [
+      3,
+      7.5,
+      13,
+      9
+     ]
+    },
+    "west": {
+     "texture": "#w",
+     "uv": [
+      3,
+      7.5,
+      13,
+      9
+     ]
+    },
+    "up": {
+     "texture": "#w",
+     "uv": [
+      0,
+      3,
+      16,
+      13
+     ]
+    },
+    "down": {
+     "texture": "#w",
+     "uv": [
+      0,
+      3,
+      16,
+      13
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    1,
+    0,
+    4
+   ],
+   "to": [
+    3,
+    7,
+    12
+   ],
+   "faces": {
+    "north": {
+     "texture": "#d",
+     "uv": [
+      1,
+      9,
+      3,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#d",
+     "uv": [
+      1,
+      9,
+      3,
+      16
+     ]
+    },
+    "east": {
+     "texture": "#d",
+     "uv": [
+      4,
+      9,
+      12,
+      16
+     ]
+    },
+    "west": {
+     "texture": "#d",
+     "uv": [
+      4,
+      9,
+      12,
+      16
+     ]
+    },
+    "up": {
+     "texture": "#d",
+     "uv": [
+      1,
+      4,
+      3,
+      12
+     ]
+    },
+    "down": {
+     "texture": "#d",
+     "uv": [
+      1,
+      4,
+      3,
+      12
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    13,
+    0,
+    4
+   ],
+   "to": [
+    15,
+    7,
+    12
+   ],
+   "faces": {
+    "north": {
+     "texture": "#d",
+     "uv": [
+      13,
+      9,
+      15,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#d",
+     "uv": [
+      13,
+      9,
+      15,
+      16
+     ]
+    },
+    "east": {
+     "texture": "#d",
+     "uv": [
+      4,
+      9,
+      12,
+      16
+     ]
+    },
+    "west": {
+     "texture": "#d",
+     "uv": [
+      4,
+      9,
+      12,
+      16
+     ]
+    },
+    "up": {
+     "texture": "#d",
+     "uv": [
+      13,
+      4,
+      15,
+      12
+     ]
+    },
+    "down": {
+     "texture": "#d",
+     "uv": [
+      13,
+      4,
+      15,
+      12
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    2,
+    7
+   ],
+   "to": [
+    13,
+    3,
+    9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#d",
+     "uv": [
+      3,
+      13,
+      13,
+      14
+     ]
+    },
+    "south": {
+     "texture": "#d",
+     "uv": [
+      3,
+      13,
+      13,
+      14
+     ]
+    },
+    "east": {
+     "texture": "#d",
+     "uv": [
+      7,
+      13,
+      9,
+      14
+     ]
+    },
+    "west": {
+     "texture": "#d",
+     "uv": [
+      7,
+      13,
+      9,
+      14
+     ]
+    },
+    "up": {
+     "texture": "#d",
+     "uv": [
+      3,
+      7,
+      13,
+      9
+     ]
+    },
+    "down": {
+     "texture": "#d",
+     "uv": [
+      3,
+      7,
+      13,
+      9
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    0.5,
+    8.5,
+    3.5
+   ],
+   "to": [
+    15.5,
+    9,
+    12.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#c",
+     "uv": [
+      0.5,
+      7,
+      15.5,
+      7.5
+     ]
+    },
+    "south": {
+     "texture": "#c",
+     "uv": [
+      0.5,
+      7,
+      15.5,
+      7.5
+     ]
+    },
+    "east": {
+     "texture": "#c",
+     "uv": [
+      3.5,
+      7,
+      12.5,
+      7.5
+     ]
+    },
+    "west": {
+     "texture": "#c",
+     "uv": [
+      3.5,
+      7,
+      12.5,
+      7.5
+     ]
+    },
+    "up": {
+     "texture": "#c",
+     "uv": [
+      0.5,
+      3.5,
+      15.5,
+      12.5
+     ]
+    },
+    "down": {
+     "texture": "#c",
+     "uv": [
+      0.5,
+      3.5,
+      15.5,
+      12.5
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -78,6 +78,11 @@ public class PirateEntity extends Monster implements Seafarer {
     @Nullable private BlockPos raidTarget;
     @Nullable private BlockPos landing;
     @Nullable private BlockPos home;
+    private int homeRadius = 10;
+    /** Tortuga: where he sits at night (in the tavern or the cabaret); a sitter sits there day and night. */
+    @Nullable private BlockPos nightSeat;
+    private boolean sitter;
+    private int travel;
     @Nullable private UUID mothership;
 
     public PirateEntity(EntityType<? extends PirateEntity> type, Level level) {
@@ -241,7 +246,7 @@ public class PirateEntity extends Monster implements Seafarer {
      * things (markers, spirits, parts of other mods' creatures), never bosses, never what they cannot see.
      */
     public static boolean isPrey(LivingEntity e) {
-        if (e instanceof PirateEntity || e instanceof Player || e instanceof ArmorStand || e instanceof WaterAnimal) return false;
+        if (e instanceof PirateEntity || e instanceof Player || e instanceof ArmorStand || e instanceof WaterAnimal || e instanceof CabaretArtistEntity) return false;
         if (e.getType().is(Tags.EntityTypes.BOSSES) || !Seafarer.worthFighting(e)) return false;
         // every creature they can reach, passive or hostile (not bats and other ambient flyers, not their own prisoners)
         if (e.getTags().contains("thieves_tides_prisoner")) return false;
@@ -290,8 +295,76 @@ public class PirateEntity extends Monster implements Seafarer {
 
     public void setHome(BlockPos pos, int radius) {
         home = pos.immutable();
+        homeRadius = radius;
         restrictTo(home, radius);
         setPersistenceRequired();
+    }
+
+    /** Tortuga's evenings: where he sits (a sitter stays there all day too). */
+    public void setNightSeat(@Nullable BlockPos seat, boolean sitter) {
+        this.nightSeat = seat == null ? null : seat.immutable();
+        this.sitter = sitter;
+    }
+
+    public static boolean night(Level level) {
+        long t = level.getDayTime() % 24000L;
+        return t >= 12800L && t < 23200L;
+    }
+
+    /**
+     * The people of Tortuga: at nightfall they all go and sit in the tavern or the cabaret, drink and listen to the
+     * music; at dawn they get up and go home. The gunners of the watchtowers, the traders and the musicians stay at
+     * their posts.
+     */
+    private void tickNightLife() {
+        if (nightSeat == null || role() != 0 || getTags().contains(dev.thievestides.Tortuga.WATCH) || this instanceof TortugaTraderEntity) return;
+        boolean seated = getVehicle() instanceof SeatEntity;
+        if (getTarget() != null || isAggressive()) return;
+        if (seated && random.nextInt(600) == 0 && crew().anim == 0) playAnim(DRINK);      // a swig of rum now and then
+        if (tickCount % 20 != 7) return;
+        boolean want = sitter || night(level());
+        if (want) {
+            if (seated) {
+                travel = 0;
+                return;
+            }
+            if (distanceToSqr(net.minecraft.world.phys.Vec3.atBottomCenterOf(nightSeat)) < 2.2 * 2.2) {
+                getNavigation().stop();
+                if (!SeatEntity.sit(this, nightSeat)) {
+                    BlockPos other = freeSeatNear(nightSeat, 6);
+                    if (other != null) {
+                        nightSeat = other;
+                    } else if (!sitter) {
+                        restrictTo(nightSeat, 5);
+                    }
+                }
+                travel = 0;
+                return;
+            }
+            restrictTo(nightSeat, 3);
+            travel += 20;
+            if (!getNavigation().isInProgress() || travel % 100 == 0) {
+                getNavigation().moveTo(nightSeat.getX() + 0.5, nightSeat.getY(), nightSeat.getZ() + 0.5, 0.9);
+            }
+            if (travel > 2400 && level().getNearestPlayer(this, 24.0) == null
+                    && level().getNearestPlayer(nightSeat.getX() + 0.5, nightSeat.getY(), nightSeat.getZ() + 0.5, 24.0, false) == null) {
+                // nobody watching: the long way round is skipped
+                getNavigation().stop();
+                moveTo(nightSeat.getX() + 0.5, nightSeat.getY(), nightSeat.getZ() + 0.5, getYRot(), 0.0F);
+            }
+        } else {
+            if (seated) stopRiding();
+            travel = 0;
+            if (home != null && !home.equals(getRestrictCenter())) restrictTo(home, homeRadius);
+        }
+    }
+
+    @Nullable
+    private BlockPos freeSeatNear(BlockPos at, int r) {
+        for (BlockPos p : BlockPos.betweenClosed(at.offset(-r, -2, -r), at.offset(r, 2, r))) {
+            if (level().getBlockState(p).getBlock() instanceof dev.thievestides.block.SeatBlock && !SeatEntity.occupied(level(), p)) return p.immutable();
+        }
+        return null;
     }
 
     /** Free to roam again (back aboard). */
@@ -430,10 +503,16 @@ public class PirateEntity extends Monster implements Seafarer {
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
+        if (getTarget() != null && getVehicle() instanceof SeatEntity) stopRiding();      // up from his chair to fight
+        tickNightLife();
         if (role() != 0 && getTarget() == null && getLastHurtByMob() == null) {
-            // a musician stays at his place and plays (the piano plays the tune, see PianoBlockEntity)
+            // a musician stays at his place and plays (the piano plays the tune, see PianoBlockEntity); the pianist on his bench
             getNavigation().stop();
-            if (home != null && distanceToSqr(home.getX() + 0.5, getY(), home.getZ() + 0.5) > 0.6) {
+            if (role() == ROLE_PIANO && home != null && !(getVehicle() instanceof SeatEntity) && tickCount % 20 == 3
+                    && level().getBlockState(home).getBlock() instanceof dev.thievestides.block.SeatBlock) {
+                SeatEntity.sit(this, home);
+            }
+            if (home != null && !(getVehicle() instanceof SeatEntity) && distanceToSqr(home.getX() + 0.5, getY(), home.getZ() + 0.5) > 0.6) {
                 moveTo(home.getX() + 0.5, getY(), home.getZ() + 0.5, roleYaw, 0.0F);
             }
             setYRot(roleYaw);
@@ -584,7 +663,11 @@ public class PirateEntity extends Monster implements Seafarer {
         if (mothership != null) tag.putUUID("Mothership", mothership);
         if (home != null) {
             tag.put("PirateHome", NbtUtils.writeBlockPos(home));
-            tag.putInt("PirateHomeRadius", (int) getRestrictRadius());
+            tag.putInt("PirateHomeRadius", homeRadius);
+        }
+        if (nightSeat != null) {
+            tag.putLong("NightSeat", nightSeat.asLong());
+            tag.putBoolean("Sitter", sitter);
         }
     }
 
@@ -601,6 +684,10 @@ public class PirateEntity extends Monster implements Seafarer {
         entityData.set(VARIANT, tag.getInt("Variant"));
         rum = tag.getInt("Rum");
         if (tag.contains("Role")) setRole(tag.getInt("Role"), tag.getFloat("RoleYaw"));
+        if (tag.contains("NightSeat")) {
+            nightSeat = BlockPos.of(tag.getLong("NightSeat"));
+            sitter = tag.getBoolean("Sitter");
+        }
         setFlag(2, rum > 0);
         raider = tag.getBoolean(RAIDER_TAG);
         fleeing = tag.getBoolean("Fleeing");
@@ -610,7 +697,8 @@ public class PirateEntity extends Monster implements Seafarer {
         if (tag.hasUUID("Mothership")) mothership = tag.getUUID("Mothership");
         if (tag.contains("PirateHome")) {
             home = NbtUtils.readBlockPos(tag.getCompound("PirateHome"));
-            restrictTo(home, Math.max(8, tag.getInt("PirateHomeRadius")));
+            homeRadius = tag.getInt("PirateHomeRadius");
+            restrictTo(home, role() != 0 ? homeRadius : Math.max(8, homeRadius));
         }
     }
 }

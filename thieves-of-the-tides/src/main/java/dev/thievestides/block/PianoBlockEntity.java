@@ -1,5 +1,6 @@
 package dev.thievestides.block;
 
+import dev.thievestides.Songs;
 import dev.thievestides.ThievesTides;
 import dev.thievestides.entity.PirateEntity;
 import dev.thievestides.entity.Seafarer;
@@ -9,7 +10,9 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundStopSoundPacket;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -23,9 +26,10 @@ import net.minecraft.world.phys.Vec3;
 import java.util.List;
 
 /**
- * The piano's music: "What shall we do with the drunken sailor" (traditional), an eighth note every 4 ticks. The
- * piano plays the tune and the bass; a fiddler nearby doubles the tune an octave up, a lute player strums the chords
- * with a tambourine on the off-beats.
+ * The piano's music. Its pianist plays his list of five tunes while someone is there to hear; a player can ask for a
+ * tune on the piano's menu. Tune 0, "What shall we do with the drunken sailor" (traditional), is played on note
+ * blocks, an eighth every 4 ticks: the piano plays the tune and the bass, the fiddler doubles the tune and the lute
+ * player strums the chords, each from where he stands. Tunes 1 to 4 are recordings, heard from the middle of the band.
  */
 public class PianoBlockEntity extends BlockEntity {
     /** Tune in eighths: harp pitch (0 = F#3) and length; -1 = rest. Eight lines of two bars (16 eighths). */
@@ -55,73 +59,137 @@ public class PianoBlockEntity extends BlockEntity {
     }
 
     private int step;
-    private long playerUntil;
+    /** The tune being played: -1 none, 0 the drunken sailor on note blocks, 1..4 the recorded tunes. */
+    private int song = -1;
+    private long songStart;
+    /** A player asked for this tune: it is played once, then the pianist goes back to his own list. */
+    private boolean requested;
 
     public PianoBlockEntity(BlockPos pos, BlockState state) {
         super(ThievesTides.PIANO_BE.get(), pos, state);
     }
 
-    public void toggle(Player player) {
-        if (level == null) return;
-        if (playerUntil > level.getGameTime()) {
-            playerUntil = 0;
-        } else {
-            playerUntil = level.getGameTime() + 20 * 120;
-            step = 0;
-            player.displayClientMessage(Component.translatable("message.thieves_tides.piano").withStyle(ChatFormatting.GOLD, ChatFormatting.ITALIC), true);
+    public int song() {
+        return song;
+    }
+
+    /** A player chose a tune on the piano's menu (-1: silence). */
+    public void request(ServerPlayer player, int tune) {
+        if (level == null || tune < -1 || tune >= Songs.PIANO.length) return;
+        start((ServerLevel) level, tune);
+        requested = tune >= 0;
+        if (tune >= 0) {
+            player.displayClientMessage(Component.translatable("message.thieves_tides.piano.playing",
+                    Component.translatable("song.thieves_tides.piano." + tune)).withStyle(ChatFormatting.GOLD, ChatFormatting.ITALIC), true);
+        }
+    }
+
+    private void start(ServerLevel level, int tune) {
+        stopRecording(level);
+        song = tune;
+        songStart = level.getGameTime();
+        step = 0;
+        if (tune >= 1) {
+            Vec3 c = stage(level);
+            level.playSound(null, c.x, c.y, c.z, ThievesTides.PIANO_SONGS.get(tune - 1).get(), SoundSource.RECORDS, 1.8F, 1.0F);
         }
         setChanged();
     }
 
+    /** Stops a recorded tune for everyone around (a note-block tune just stops being played). */
+    private void stopRecording(ServerLevel level) {
+        if (song < 1) return;
+        var id = ThievesTides.PIANO_SONGS.get(song - 1).getId();
+        for (ServerPlayer p : level.players()) {
+            if (p.distanceToSqr(Vec3.atCenterOf(worldPosition)) < 80 * 80) p.connection.send(new ClientboundStopSoundPacket(id, SoundSource.RECORDS));
+        }
+    }
+
+    /** The middle of the band: the piano and its musicians. */
+    private Vec3 stage(ServerLevel level) {
+        Vec3 c = Vec3.atCenterOf(worldPosition);
+        List<PirateEntity> band = level.getEntitiesOfClass(PirateEntity.class, new AABB(worldPosition).inflate(12.0, 4.0, 12.0), p -> p.isAlive() && p.role() != 0);
+        if (band.isEmpty()) return c;
+        double x = c.x, y = c.y, z = c.z;
+        for (PirateEntity p : band) {
+            x += p.getX();
+            y += p.getY() + 1.0;
+            z += p.getZ();
+        }
+        return new Vec3(x / (band.size() + 1), y / (band.size() + 1), z / (band.size() + 1));
+    }
+
     public static void serverTick(Level level, BlockPos pos, BlockState state, PianoBlockEntity piano) {
-        if (level.getGameTime() % STEP != 0 || !(level instanceof ServerLevel server)) return;
+        if (!(level instanceof ServerLevel server)) return;
+        long now = level.getGameTime();
         Vec3 c = Vec3.atCenterOf(pos);
-        boolean byHand = piano.playerUntil > level.getGameTime();
+        if (now % 20 == 0) {
+            List<PirateEntity> band = level.getEntitiesOfClass(PirateEntity.class, new AABB(pos).inflate(12.0, 4.0, 12.0),
+                    p -> p.isAlive() && p.role() != 0 && !p.isAggressive());
+            boolean pianist = band.stream().anyMatch(p -> p.role() == Seafarer.ROLE_PIANO && p.distanceToSqr(c) < 3.5 * 3.5);
+            boolean audience = level.getNearestPlayer(c.x, c.y, c.z, 40.0, false) != null;
+            if (piano.song >= 0 && now - piano.songStart >= Songs.PIANO[piano.song]) {
+                // the tune is over: the pianist plays the next one of his list, or the piano falls silent
+                int next = pianist && audience ? (piano.song + 1) % Songs.PIANO.length : -1;
+                piano.requested = false;
+                piano.start(server, next);
+            } else if (piano.song < 0 && pianist && audience) {
+                piano.start(server, 0);
+            } else if (piano.song >= 0 && !piano.requested && (!pianist || !audience)) {
+                piano.start(server, -1);
+            }
+        }
+        if (piano.song != 0 || now % STEP != 0) return;
+        // the drunken sailor on note blocks: each musician plays his part from where he stands
         List<PirateEntity> band = level.getEntitiesOfClass(PirateEntity.class, new AABB(pos).inflate(12.0, 4.0, 12.0),
                 p -> p.isAlive() && p.role() != 0 && !p.isAggressive());
-        boolean pianist = band.stream().anyMatch(p -> p.role() == Seafarer.ROLE_PIANO && p.distanceToSqr(c) < 3.5 * 3.5);
-        if (!pianist && !byHand) {
-            piano.step = 0;
-            return;
-        }
-        if (level.getNearestPlayer(c.x, c.y, c.z, 48.0, false) == null) return;
-        boolean fiddle = band.stream().anyMatch(p -> p.role() == Seafarer.ROLE_FIDDLE);
-        boolean lute = band.stream().anyMatch(p -> p.role() == Seafarer.ROLE_LUTE);
+        PirateEntity fiddler = band.stream().filter(p -> p.role() == Seafarer.ROLE_FIDDLE).findFirst().orElse(null);
+        PirateEntity luter = band.stream().filter(p -> p.role() == Seafarer.ROLE_LUTE).findFirst().orElse(null);
         int i = piano.step % TUNE.length;
         int note = TUNE[i];
         int beat = i % 8;                          // eighths within the bar
         int chord = BARS[(i / 8) % BARS.length];
         if (note >= 0) {
-            play(server, pos, SoundEvents.NOTE_BLOCK_HARP, note, 1.0F);
-            if (fiddle) play(server, pos, SoundEvents.NOTE_BLOCK_FLUTE, note, 0.55F);
+            play(server, c, SoundEvents.NOTE_BLOCK_HARP, note, 1.0F);
             server.sendParticles(ParticleTypes.NOTE, c.x, c.y + 1.1, c.z, 1, 0.4, 0.1, 0.4, note / 24.0);
+            if (fiddler != null) {
+                Vec3 f = fiddler.position().add(0, 1.5, 0);
+                play(server, f, SoundEvents.NOTE_BLOCK_FLUTE, note, 0.6F);
+                if (beat % 2 == 0) server.sendParticles(ParticleTypes.NOTE, f.x, f.y + 0.6, f.z, 1, 0.2, 0.1, 0.2, (note + 6) / 24.0);
+            }
         }
         // the left hand: root on the first beat, fifth on the third
-        if (beat == 0) play(server, pos, SoundEvents.NOTE_BLOCK_BASS, chord == 0 ? 8 : 6, 0.9F);
-        if (beat == 4) play(server, pos, SoundEvents.NOTE_BLOCK_BASS, chord == 0 ? 3 : 1, 0.8F);
-        if (lute && (beat == 2 || beat == 6)) {
-            int[] tri = chord == 0 ? new int[]{8, 11, 15} : new int[]{6, 10, 13};
-            for (int n : tri) play(server, pos, SoundEvents.NOTE_BLOCK_GUITAR, n, 0.5F);
-            play(server, pos, SoundEvents.NOTE_BLOCK_HAT, 12, 0.35F);
+        if (beat == 0) play(server, c, SoundEvents.NOTE_BLOCK_BASS, chord == 0 ? 8 : 6, 0.9F);
+        if (beat == 4) play(server, c, SoundEvents.NOTE_BLOCK_BASS, chord == 0 ? 3 : 1, 0.8F);
+        if (luter != null) {
+            Vec3 l = luter.position().add(0, 1.0, 0);
+            if (beat == 2 || beat == 6) {
+                int[] tri = chord == 0 ? new int[]{8, 11, 15} : new int[]{6, 10, 13};
+                for (int n : tri) play(server, l, SoundEvents.NOTE_BLOCK_GUITAR, n, 0.55F);
+                play(server, l, SoundEvents.NOTE_BLOCK_HAT, 12, 0.35F);
+                server.sendParticles(ParticleTypes.NOTE, l.x, l.y + 1.2, l.z, 1, 0.2, 0.1, 0.2, tri[1] / 24.0);
+            }
+            if (beat % 4 == 0) play(server, l, SoundEvents.NOTE_BLOCK_BASEDRUM, 6, 0.4F);
         }
-        if (lute && beat % 4 == 0) play(server, pos, SoundEvents.NOTE_BLOCK_BASEDRUM, 6, 0.4F);
         piano.step++;
     }
 
-    private static void play(ServerLevel level, BlockPos pos, Holder<SoundEvent> sound, int note, float volume) {
+    private static void play(ServerLevel level, Vec3 at, Holder<SoundEvent> sound, int note, float volume) {
         float pitch = (float) Math.pow(2.0, (note - 12) / 12.0);
-        level.playSound(null, pos, sound.value(), SoundSource.RECORDS, volume * 1.6F, pitch);
+        level.playSound(null, at.x, at.y, at.z, sound.value(), SoundSource.RECORDS, volume * 1.6F, pitch);
     }
 
     @Override
     protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
-        tag.putLong("PlayerUntil", playerUntil);
+        tag.putInt("Song", song);
+        tag.putLong("SongStart", songStart);
     }
 
     @Override
     public void load(CompoundTag tag) {
         super.load(tag);
-        playerUntil = tag.getLong("PlayerUntil");
+        song = tag.contains("Song") ? tag.getInt("Song") : -1;
+        songStart = tag.getLong("SongStart");
     }
 }
