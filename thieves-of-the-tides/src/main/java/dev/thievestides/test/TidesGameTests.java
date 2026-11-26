@@ -126,8 +126,11 @@ public class TidesGameTests {
         });
     }
 
-    /** Copix walks to his throne and sits on it (facing out), and stands up when someone attacks him. */
-    @GameTest(template = "test_basin", timeoutTicks = 600)
+    /**
+     * Copix walks to his throne and sits on it (facing out), and stands up when someone attacks him. In a batch of its
+     * own: with the other tests beside it he would go after their marines and pirates.
+     */
+    @GameTest(template = "test_basin", timeoutTicks = 600, batch = "throne")
     public static void copixSitsOnHisThrone(GameTestHelper h) {
         for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) h.setBlock(x, 0, z, Blocks.STONE);
         BlockPos throne = new BlockPos(8, 1, 12);
