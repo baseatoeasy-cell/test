@@ -234,6 +234,13 @@ public class CopixEntity extends PirateCaptainEntity implements Merchant {
     private int throneStill;
     private double throneDist;
 
+    /** For the game tests: what he is up to. */
+    public String debugState() {
+        StringBuilder b = new StringBuilder("throne " + throne + " d " + String.format("%.2f", throneDist) + " goals");
+        goalSelector.getRunningGoals().forEach(g -> b.append(' ').append(g.getGoal().getClass().getSimpleName()));
+        return b.toString();
+    }
+
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();

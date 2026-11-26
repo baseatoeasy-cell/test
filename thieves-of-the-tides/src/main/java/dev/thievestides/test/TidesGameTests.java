@@ -155,7 +155,7 @@ public class TidesGameTests {
         });
         h.succeedWhen(() -> {
             h.assertTrue(sat[0], "he never sat on his throne (at " + h.relativePos(copix.blockPosition()) + ", riding " + copix.getVehicle()
-                    + ", target " + copix.getTarget() + ", path " + copix.getNavigation().getPath() + ", alive " + copix.isAlive() + ")");
+                    + ", target " + copix.getTarget() + ", path " + copix.getNavigation().getPath() + ", alive " + copix.isAlive() + ", " + copix.debugState() + ")");
             h.assertFalse(copix.isPassenger(), "he does not stand up to fight");
         });
     }
