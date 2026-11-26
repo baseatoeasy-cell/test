@@ -69,7 +69,7 @@ def paint_mat(name, pos, nrm, attr, texel):
         # the sea has got into the skirts: teal patches, more of them towards the hems
         low = np.clip((2.25 - z) / 1.25, 0, 1) ** 1.3
         patch = vnoise(pos, 0.07, 2) * 0.65 + vnoise(pos, 0.22, 8) * 0.35
-        teal = patch < low * 0.65
+        teal = patch < low * 0.5
         base[teal] = mixc((30, 54, 58), (44, 84, 82), grain[teal] * 0.6 + blot[teal] * 0.4)
         # and a few spots higher up
         spot = (vnoise(pos, 0.06, 9) > 0.97) & (grain > 0.5)
@@ -107,20 +107,20 @@ def paint_mat(name, pos, nrm, attr, texel):
         base[tealish] = (32, 60, 62)
         return base, glow
     if name == "brow":
-        return mixc((16, 15, 17), (30, 28, 30), grain), glow
+        return mixc((34, 32, 34), (48, 46, 48), grain * 0.4 + blot * 0.6), glow
     if name == "hair":
         streak = h3(np.floor(pos[:, 0] * 40).astype(np.int64), np.floor(pos[:, 1] * 40).astype(np.int64), np.zeros(n, np.int64), 6)
-        base = mixc((24, 24, 28), (38, 38, 44), grain * 0.25 + vnoise(pos, 0.1, 14) * 0.75)
-        grey = streak > 0.88
+        base = mixc((28, 28, 32), (40, 40, 46), grain * 0.1 + vnoise(pos, 0.12, 14) * 0.9)
+        grey = (streak > 0.9) & (vnoise(pos, 0.1, 15) > 0.5)
         base[grey] = mixc((66, 66, 72), (92, 92, 98), grain[grey])
         return base, glow
     if name == "beard":
         # dark, going grey: grey streaks running down the locks
         streak = h3(np.floor(pos[:, 0] * 34).astype(np.int64), np.floor(pos[:, 1] * 34).astype(np.int64), np.floor(pos[:, 2] * 5).astype(np.int64), 7)
-        region = vnoise(pos, 0.1, 12)
-        base = mixc((30, 30, 33), (46, 46, 50), region * 0.8 + grain * 0.2)
-        grey = (vnoise(pos, 0.07, 13) > 0.68)
-        base[grey] = mixc((66, 66, 70), (88, 88, 92), region[grey] * 0.7 + grain[grey] * 0.3)
+        region = vnoise(pos, 0.12, 12)
+        base = mixc((36, 36, 40), (50, 50, 55), region * 0.9 + grain * 0.1)
+        grey = (vnoise(pos, 0.09, 13) > 0.7)
+        base[grey] = mixc((68, 68, 72), (84, 84, 88), region[grey] * 0.9 + grain[grey] * 0.1)
         return base, glow
     if name == "skin":
         base = mixc((142, 106, 86), (172, 132, 108), grain * 0.5 + blot * 0.5)

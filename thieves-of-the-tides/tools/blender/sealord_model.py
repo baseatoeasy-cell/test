@@ -414,7 +414,7 @@ def build_head(parts):
         mid = (inner + outer) / 2
         d3 = outer - inner
         R = Matrix.Rotation(math.atan2(d3.z, abs(d3.x)) * sx, 3, "Y") @ Matrix.Rotation(-0.25, 3, "X")
-        box(H, mid, (d3.length + 0.02, 0.08, 0.065), "brow", rot=R)
+        box(H, mid, (d3.length + 0.01, 0.07, 0.05), "brow", rot=R)
         box(H, (sx * 0.105, -0.262, 4.918), (0.085, 0.016, 0.026), "eye")
         box(H, (sx * 0.105, -0.258, 4.918), (0.12, 0.012, 0.06), "brow")          # the dark socket round the eye
         cb = Vector((sx * 0.17, -0.25, 4.84))
@@ -465,11 +465,11 @@ def build_head(parts):
     end = Hr.v((0.0, 0.48, 3.62))
     for j in range(8):
         Hr.face([vs[-1][j], vs[-1][(j + 1) % 8], end], "hair")
-    for x, z, tx, ty, tz, r in ((0.0, 4.3, 0.0, 0.54, 3.55, 0.18), (-0.2, 4.3, -0.32, 0.52, 3.62, 0.17), (0.2, 4.3, 0.32, 0.52, 3.62, 0.17),
-                                (-0.36, 4.45, -0.6, 0.44, 3.86, 0.16), (0.36, 4.45, 0.6, 0.44, 3.86, 0.16),
-                                (-0.1, 4.55, -0.16, 0.62, 3.7, 0.16), (0.1, 4.55, 0.16, 0.62, 3.7, 0.16),
-                                (-0.3, 4.75, -0.5, 0.56, 4.05, 0.15), (0.3, 4.75, 0.5, 0.56, 4.05, 0.15),
-                                (0.0, 4.8, 0.02, 0.66, 3.9, 0.16), (-0.18, 4.95, -0.3, 0.6, 4.3, 0.14), (0.18, 4.95, 0.3, 0.6, 4.3, 0.14)):
+    for x, z, tx, ty, tz, r in ((0.0, 4.2, 0.0, 0.56, 3.55, 0.24), (-0.22, 4.25, -0.36, 0.54, 3.66, 0.22), (0.22, 4.25, 0.36, 0.54, 3.66, 0.22),
+                                (-0.38, 4.45, -0.62, 0.46, 3.9, 0.2), (0.38, 4.45, 0.62, 0.46, 3.9, 0.2),
+                                (-0.12, 4.55, -0.2, 0.64, 3.82, 0.22), (0.12, 4.55, 0.2, 0.64, 3.82, 0.22),
+                                (-0.3, 4.78, -0.52, 0.58, 4.12, 0.2), (0.3, 4.78, 0.52, 0.58, 4.12, 0.2),
+                                (0.0, 4.85, 0.02, 0.68, 4.0, 0.22), (-0.18, 5.0, -0.32, 0.6, 4.4, 0.18), (0.18, 5.0, 0.32, 0.6, 4.4, 0.18)):
         spike(Hr, (x, 0.3 + (z - 4.3) * 0.2, z), r, (tx, ty, tz + RNG.uniform(-0.05, 0.05)), 5, "hair", jitter=0.2)
     for sx in (-1, 1):
         for (y0, z0, tx, ty, tz, r) in ((0.0, 5.0, 0.64, 0.06, 4.42, 0.14), (0.12, 4.95, 0.78, 0.24, 4.28, 0.15),
@@ -491,7 +491,7 @@ def build_hat(parts):
 
     def tilt(p):
         return pivot + Rt @ (Vector(p) - pivot)
-    crown = [[tilt(p) for p in hring((0, 0.02, z), r, r * 1.05, 0.38)] for z, r in ((base_z - 0.02, 0.32), (5.45, 0.31), (5.56, 0.24))]
+    crown = [[tilt(p) for p in hring((0, 0.02, z), r, r * 1.05, 0.38)] for z, r in ((base_z - 0.02, 0.32), (5.4, 0.31), (5.5, 0.24))]
     rings_loft(T, crown, "felt", cap1="felt")
     # the brim: a broad rounded triangle (point in front), turned up into walls, its three points lifted
     n = 36
@@ -519,7 +519,7 @@ def build_hat(parts):
         o = outline(a)
         cdist = min((o - c).length for c in corners)
         dfront = (o - corners[0]).length
-        h = 0.08 + 0.24 * min(1.0, dfront / 1.25) ** 1.2 * (1.0 if cdist > 0.12 else cdist / 0.12 * 0.6 + 0.4)
+        h = 0.1 + 0.3 * min(1.0, dfront / 1.1) ** 0.9 * (1.0 if cdist > 0.12 else cdist / 0.12 * 0.6 + 0.4)
         near = min(range(3), key=lambda i: (o - corners[i]).length)
         lift = (0.16 if near else -0.04) * max(0.0, 1.0 - cdist / 0.6) ** 2     # the back points turn up, the front one dips
         inner.append(Vector((math.cos(a) * 0.31, 0.02 + math.sin(a) * 0.325, base_z - 0.02)))

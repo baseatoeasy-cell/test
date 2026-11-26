@@ -256,17 +256,17 @@ public class SeaLordEntity extends Monster {
             for (int i = 0; i < 2; i++) {
                 if (r.nextFloat() > 0.6F) continue;
                 float u = r.nextFloat() * (pts - 1);
-                int k = (int) u;
-                float f = u - k;
-                int k2 = Math.min(pts - 1, k + 1);
-                double px = bl[k * 3] + (bl[k2 * 3] - bl[k * 3]) * f, py = bl[k * 3 + 1] + (bl[k2 * 3 + 1] - bl[k * 3 + 1]) * f,
-                        pz = bl[k * 3 + 2] + (bl[k2 * 3 + 2] - bl[k * 3 + 2]) * f;
+                int j = (int) u;
+                float f = u - j;
+                int j2 = Math.min(pts - 1, j + 1);
+                double px = bl[j * 3] + (bl[j2 * 3] - bl[j * 3]) * f, py = bl[j * 3 + 1] + (bl[j2 * 3 + 1] - bl[j * 3 + 1]) * f,
+                        pz = bl[j * 3 + 2] + (bl[j2 * 3 + 2] - bl[j * 3 + 2]) * f;
                 level().addParticle(r.nextInt(3) == 0 ? mist : ParticleTypes.GLOW, px + (r.nextDouble() - 0.5) * 0.15, py + (r.nextDouble() - 0.5) * 0.15,
                         pz + (r.nextDouble() - 0.5) * 0.15, 0.0, 0.015, 0.0);
             }
             if (r.nextFloat() < 0.15F) {
-                int k = r.nextInt(pts);
-                level().addParticle(ParticleTypes.DRIPPING_WATER, bl[k * 3], bl[k * 3 + 1], bl[k * 3 + 2], 0.0, 0.0, 0.0);
+                int j = r.nextInt(pts);
+                level().addParticle(ParticleTypes.DRIPPING_WATER, bl[j * 3], bl[j * 3 + 1], bl[j * 3 + 2], 0.0, 0.0, 0.0);
             }
         }
     }
