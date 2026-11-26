@@ -71,14 +71,14 @@ def paint_mat(name, pos, nrm, attr, texel):
         patch = vnoise(pos, 0.07, 2) * 0.65 + vnoise(pos, 0.22, 8) * 0.35
         teal = patch < low * 0.5
         base[teal] = mixc((30, 54, 58), (44, 84, 82), grain[teal] * 0.6 + blot[teal] * 0.4)
-        glow[teal] = base[teal] * 0.35                 # the sea in his coat shines faintly in the dark
+        glow[teal] = base[teal] * 0.55                 # the sea in his coat shines faintly in the dark
         # and a few spots higher up
         spot = (vnoise(pos, 0.06, 9) > 0.97) & (grain > 0.5)
         base[spot] = mixc(base[spot], (40, 74, 76), 0.6)
         return base, glow
     if name == "lining" or name == "collar_glow":
         base = mixc(np.array(LINING) * 0.7, np.array(LINING) * 1.1, blot * 0.5 + grain * 0.5)
-        glow = base * 0.3
+        glow = base * 0.45
         if name == "collar_glow":
             base = mixc((50, 170, 156), (96, 220, 204), grain)
             glow = base * 0.45
