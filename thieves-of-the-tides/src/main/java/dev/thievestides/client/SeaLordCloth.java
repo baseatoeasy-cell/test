@@ -4,14 +4,14 @@ import dev.thievestides.entity.SeaLordEntity;
 import net.minecraft.util.Mth;
 
 /**
- * The swing of the Lord of the Seas' coat: six skirts (front right, front left, side right, side left, back right,
- * back left), each a damped spring in two directions (fore-aft and sideways) pulled by what he does: they trail back
+ * The swing of the Lord of the Seas' coat: four skirts (front right, front left, back right, back left), each a damped
+ * spring in two directions (fore-aft and sideways) pulled by what he does: they trail back
  * when he walks or runs, lag behind when he turns or twists into a cut, lift when he falls, and the sea wind plays in
  * them. One per Lord, kept on the entity (client side), stepped with the real time between frames.
  */
 public class SeaLordCloth {
-    final float[] ax = new float[6], az = new float[6];
-    private final float[] vx = new float[6], vz = new float[6];
+    final float[] ax = new float[4], az = new float[4];
+    private final float[] vx = new float[4], vz = new float[4];
     /** Forward speed felt by the cloth (blocks a tick, smoothed) and turn rate (radians a tick), for hair and beard too. */
     float drag, turn;
     /** Ground covered (blocks, from his real positions: the steps never slide) and the speed now (blocks a tick). */
@@ -53,14 +53,14 @@ public class SeaLordCloth {
         turn = Mth.lerp(Math.min(1.0F, dt * 6.0F), turn, Mth.clamp(-(yawRate + twistRate) * 3.0F, -0.6F, 0.6F));
         float fall = (float) Mth.clamp(-(e.getY() - e.yo) * 2.0, -0.3, 0.8);
         float time = age / 20.0F;
-        for (int p = 0; p < 6; p++) {
-            boolean front = p < 2, sidePanel = p == 2 || p == 3, right = p % 2 == 0;
+        for (int p = 0; p < 4; p++) {
+            boolean front = p < 2, right = p % 2 == 0;
             // fore-aft: trailing back with speed, the falling lifts them, the wind
-            float tx = drag * (front ? 0.55F : sidePanel ? 0.8F : 1.0F) + fall * (front ? -0.6F : 0.6F)
+            float tx = drag * (front ? 0.55F : 1.0F) + fall * (front ? -0.6F : 0.6F)
                     + Mth.sin(time * 1.3F + p * 1.7F) * 0.03F + Mth.sin(time * 2.1F + p) * 0.015F;
-            // sideways: lag behind a turn or a twist, flare out on the sides, a sidestep
-            float tz = turn * (sidePanel ? 1.2F : 0.8F) + side * 1.5F;
-            if (sidePanel) tz += (right ? 1.0F : -1.0F) * (Math.abs(turn) * 0.6F + Math.abs(drag) * 0.2F);
+            // sideways: lag behind a turn or a twist, the back ones flare out to their side, a sidestep
+            float tz = turn * (front ? 0.8F : 1.1F) + side * 1.5F;
+            if (!front) tz += (right ? 1.0F : -1.0F) * (Math.abs(turn) * 0.45F + Math.abs(drag) * 0.15F);
             float k = 55.0F, c = 8.0F;
             vx[p] += ((tx - ax[p]) * k - vx[p] * c) * dt;
             vz[p] += ((tz - az[p]) * k - vz[p] * c) * dt;

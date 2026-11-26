@@ -20,7 +20,10 @@ minecraft {
             workingDirectory project.file('run')
             mods { "${mod_id}" { source sourceSets.main } }
         }
-        client {}
+        // gradlew runClient -Pautoshot=1: the CI's pictures of the mod in the game (client/AutoShot.java)
+        client {
+            property 'thieves_tides.autoshot', (project.findProperty('autoshot') ?: '0').toString()
+        }
         server { args '--nogui' }
         // the game tests (src/main/java/dev/thievestides/test), run by the CI: gradlew runGameTestServer
         gameTestServer {

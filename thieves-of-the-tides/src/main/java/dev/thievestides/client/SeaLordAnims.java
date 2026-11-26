@@ -4,6 +4,8 @@ package dev.thievestides.client;
 public final class SeaLordAnims {
     private SeaLordAnims() {}
 
+    /** The bones the channels refer to (by index), by name: SeaLordModel finds them in the mesh's skeleton. */
+    public static final String[] BONES = {"pelvis", "torso", "chest", "baldric", "neck", "head", "beard", "beard_mid", "beard_tip", "hair_back", "hair_low", "hat", "tri_back", "tri_left", "tri_right", "shoulder_r", "arm_r", "epaulette_r", "fringe_r", "forearm_r", "hand_r", "shoulder_l", "arm_l", "epaulette_l", "fringe_l", "forearm_l", "hand_l", "fingers_l", "thigh_r", "shin_r", "foot_r", "thigh_l", "shin_l", "foot_l", "coat_front_r_0", "coat_front_r_1", "coat_front_r_2", "coat_front_l_0", "coat_front_l_1", "coat_front_l_2", "coat_side_r_0", "coat_side_r_1", "coat_side_r_2", "coat_side_l_0", "coat_side_l_1", "coat_side_l_2", "coat_back_r_0", "coat_back_r_1", "coat_back_r_2", "coat_back_l_0", "coat_back_l_1", "coat_back_l_2", "sabre", "rose", "blade0", "blade1", "blade2", "blade3", "blade4", "blade5", "scabbard", "sheath1", "sheath2", "sheath3", "hilt_sheathed", "rose_sheathed"};
     public static final String[] NAMES = {"idle", "walk", "run", "stance", "draw", "sheathe", "attack1", "attack2", "attack3", "hurt", "death"};
     public static final int IDLE = 0;
     public static final int WALK = 1;

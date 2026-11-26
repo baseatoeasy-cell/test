@@ -1,4 +1,10 @@
-"""The Lord of the Seas as a real polygonal model, built in Blender (bpy) from the turnaround sheet.
+"""The Lord of the Seas as a real polygonal model, built in Blender (bpy) from the turnaround sheet (V3).
+
+V3: the four-view sheet for the shapes and proportions, the cube version (V1) for the Minecraft build (5.5 blocks, the
+blocky mass), V2 for the mesh, the skeleton and the animations. Broad faces with bevelled corners on every limb,
+a thicker chest and a less pinched waist, wide boots set apart, a face of a few large angular planes under a heavy brow,
+a beard of big overlapping polygonal locks, hair falling behind the neck, a high collar, four thick coat skirts that
+overlap and flare at rest (the legs show in front), epaulettes on the shoulders in darkened bronze.
 
     python3 tools/blender/sealord_model.py [--render OUTDIR]
 
@@ -32,7 +38,7 @@ ASSETS = os.path.join(ROOT, "src", "main", "resources", "assets", "thieves_tides
 RNG = random.Random(7)
 
 MATS = ["coat", "lining", "bronze", "belt", "boot", "glove", "trousers", "skin", "hair", "beard", "felt", "steel",
-        "blade", "grip", "eye", "vest", "sole", "collar_glow"]
+        "blade", "grip", "eye", "vest", "sole", "collar_glow", "epaulet", "brow"]
 M = {n: i for i, n in enumerate(MATS)}
 
 
@@ -220,17 +226,37 @@ def by_z(levels, blend=0.1):
 
 # ====================================================================== the body
 # key points (blocks)
-SH = {"r": Vector((-0.88, 0.02, 4.18)), "l": Vector((0.88, 0.02, 4.18))}
-EL = {"r": Vector((-1.16, 0.08, 3.38)), "l": Vector((1.16, 0.08, 3.38))}
-WR = {"r": Vector((-1.3, 0.0, 2.7)), "l": Vector((1.3, 0.0, 2.7))}
-HIP = {"r": Vector((-0.34, 0.0, 2.4)), "l": Vector((0.34, 0.0, 2.4))}
-KN = {"r": Vector((-0.38, -0.03, 1.3)), "l": Vector((0.38, -0.03, 1.3))}
-AN = {"r": Vector((-0.39, 0.02, 0.36)), "l": Vector((0.39, 0.02, 0.36))}
-TORSO_RINGS = [  # z, rx, ry, yc
-    (2.2, 0.5, 0.38, 0.0), (2.55, 0.56, 0.41, 0.0), (2.85, 0.58, 0.43, 0.0), (3.1, 0.6, 0.45, 0.0),
-    (3.42, 0.7, 0.51, -0.01), (3.75, 0.81, 0.55, -0.02), (4.03, 0.84, 0.54, 0.0), (4.24, 0.78, 0.48, 0.02),
-    (4.38, 0.5, 0.37, 0.03), (4.46, 0.22, 0.22, 0.03)]
-SQ = 2.7     # squareness of the torso's section
+SH = {"r": Vector((-0.85, 0.02, 4.2)), "l": Vector((0.85, 0.02, 4.2))}
+EL = {"r": Vector((-1.13, 0.08, 3.42)), "l": Vector((1.13, 0.08, 3.42))}
+WR = {"r": Vector((-1.27, 0.0, 2.74)), "l": Vector((1.27, 0.0, 2.74))}
+HIP = {"r": Vector((-0.3, 0.0, 2.4)), "l": Vector((0.3, 0.0, 2.4))}
+KN = {"r": Vector((-0.36, -0.03, 1.32)), "l": Vector((0.36, -0.03, 1.32))}
+AN = {"r": Vector((-0.4, 0.02, 0.38)), "l": Vector((0.4, 0.02, 0.38))}
+TORSO_RINGS = [  # z, rx, ry, yc: the sheet's widths, a deep chest, the waist hardly narrower than the chest
+    (2.2, 0.55, 0.44, 0.0), (2.55, 0.58, 0.46, 0.0), (2.85, 0.61, 0.48, 0.0), (3.1, 0.63, 0.5, 0.0),
+    (3.42, 0.69, 0.54, -0.01), (3.75, 0.75, 0.58, -0.02), (4.03, 0.77, 0.57, 0.0), (4.24, 0.72, 0.52, 0.02),
+    (4.38, 0.48, 0.4, 0.03), (4.46, 0.22, 0.24, 0.03)]
+SQ = 3.2     # squareness of the torso's section
+
+
+def bevel_pts(a, b, cut=0.3):
+    """The eight corners of a rectangle (half sides a, b) with its corners cut off: broad faces, bevelled edges."""
+    ca, cb = a * (1 - cut), b * (1 - cut)
+    return [(a, -cb), (a, cb), (ca, b), (-ca, b), (-a, cb), (-a, -cb), (-ca, -b), (ca, -b)]
+
+
+def bring(c, axis, a, b, cut=0.3, rot=0.0):
+    """A bevelled ring around the axis through c (a along the axis' sideways u, b along v)."""
+    _, u, v = frame(axis)
+    if rot:
+        R = Matrix.Rotation(rot, 3, Vector(axis).normalized())
+        u, v = R @ u, R @ v
+    return [Vector(c) + u * x + v * y for x, y in bevel_pts(a, b, cut)]
+
+
+def hring(c, rx, ry, cut=0.3):
+    """A horizontal bevelled ring (x across, y front-back)."""
+    return [Vector((c[0] + x, c[1] + y, c[2])) for x, y in bevel_pts(rx, ry, cut)]
 
 
 def torso_at(z):
@@ -256,67 +282,61 @@ def build_body(parts):
     def mat(i, j, c):
         if c.z < 2.95:
             return "trousers"
-        if c.y < 0 and abs(c.x) < 0.2 and c.z < 4.25:
+        if c.y < 0 and abs(c.x) < 0.24 and c.z < 4.25:
             return "vest"
         return "coat"
     rings_loft(P, rings, "coat", cap0="trousers", cap1="coat", mats=mat)
     parts.append(P)
     # ---- neck
     N = Part("neck", by_z([("head", 9), ("neck", 4.62), ("chest", 4.44)], 0.06))
-    rings_loft(N, [ring((0, 0.02, z), 0.17, 0.17, 8) for z in (4.4, 4.7)], "skin")
+    rings_loft(N, [hring((0, 0.03, z), 0.19, 0.19, 0.35) for z in (4.38, 4.7)], "skin")
     parts.append(N)
     # ---- belt and its buckle
     B = Part("belt", rigid("pelvis"))
-    rings_loft(B, [ring((0, yc, z), rx + 0.035, ry + 0.035, 16, rot=-math.pi / 2 + math.pi / 16, p=SQ)
-                   for z, (rx, ry, yc) in ((zz, torso_at(zz)) for zz in (2.84, 3.08))], "belt", cap0="belt", cap1="belt")
-    front = surf(0, 2.96, -1, 0.04)
-    buckle_frame(B, front, 0.28, 0.24, 0.05, "steel", facing=(0, -1, 0))
+    rings_loft(B, [ring((0, yc, z), rx + 0.04, ry + 0.04, 16, rot=-math.pi / 2 + math.pi / 16, p=SQ)
+                   for z, (rx, ry, yc) in ((zz, torso_at(zz)) for zz in (2.82, 3.1))], "belt", cap0="belt", cap1="belt")
+    front = surf(0, 2.96, -1, 0.05)
+    buckle_frame(B, front, 0.34, 0.28, 0.06, "steel", facing=(0, -1, 0))
     parts.append(B)
-    # ---- lapels with bronze edges and studs; the waistcoat's studs
+    # ---- lapels with bronze edges and studs; the waistcoat's two rows of studs
     for sx in (-1, 1):
         L = Part("lapel_" + ("l" if sx > 0 else "r"), by_z([("chest", 9), ("torso", 3.62)], 0.16))
-        outline = [(0.18, 4.36), (0.42, 4.28), (0.36, 3.75), (0.27, 3.3), (0.2, 3.1), (0.12, 3.1), (0.12, 3.8)]
-        strip_on_body(L, [(sx * x, z) for x, z in outline], 0.03, 0.045, "coat", "bronze")
+        outline = [(0.2, 4.36), (0.5, 4.28), (0.44, 3.75), (0.32, 3.3), (0.25, 3.1), (0.15, 3.1), (0.15, 3.8)]
+        strip_on_body(L, [(sx * x, z) for x, z in outline], 0.03, 0.05, "coat", "bronze")
         parts.append(L)
         S = Part("studs_" + ("l" if sx > 0 else "r"), by_z([("chest", 9), ("torso", 3.62)], 0.2))
-        for x, z in ((0.3, 4.05), (0.27, 3.75), (0.23, 3.45)):
-            box(S, surf(sx * x, z, -1, 0.095), (0.075, 0.05, 0.075), "bronze")
-        for x, z in ((0.08, 4.1), (0.08, 3.9), (0.08, 3.7), (0.08, 3.5), (0.08, 3.3)):
-            box(S, surf(sx * x, z, -1, 0.02), (0.06, 0.04, 0.06), "bronze")
+        for x, z in ((0.34, 4.05), (0.31, 3.75), (0.27, 3.45)):
+            box(S, surf(sx * x, z, -1, 0.1), (0.08, 0.05, 0.08), "bronze")
+        for x, z in ((0.1, 4.1), (0.1, 3.88), (0.1, 3.66), (0.1, 3.44), (0.1, 3.22)):
+            box(S, surf(sx * x, z, -1, 0.022), (0.065, 0.045, 0.065), "bronze")
         parts.append(S)
-    # frogging across the waistcoat
-    F = Part("frogging", by_z([("chest", 9), ("torso", 3.62)], 0.16))
-    for z in (3.95, 3.6, 3.3):
-        a, b = surf(-0.16, z, -1, 0.018), surf(0.16, z, -1, 0.018)
-        box(F, (a + b) / 2, (0.32, 0.03, 0.045), "belt")
-    parts.append(F)
     # ---- baldric: from his right shoulder across the chest to the left hip, the square buckle on the chest
     D = Part("baldric", by_z([("chest", 9), ("torso", 3.62), ("pelvis", 3.0)], 0.16))
-    path = [(-0.5, 4.3), (-0.33, 4.1), (-0.12, 3.85), (0.08, 3.6), (0.26, 3.36), (0.42, 3.12), (0.5, 3.0)]
-    ribbon_on_body(D, path, 0.13, 0.05, "belt")
-    bc = surf(-0.12, 3.85, -1, 0.085)
-    buckle_frame(D, bc, 0.2, 0.2, 0.04, "steel", facing=(0, -1, 0.15), rot=-0.75)
+    path = [(-0.54, 4.3), (-0.36, 4.1), (-0.13, 3.85), (0.09, 3.6), (0.29, 3.36), (0.46, 3.12), (0.56, 3.0)]
+    ribbon_on_body(D, path, 0.15, 0.06, "belt")
+    bc = surf(-0.13, 3.85, -1, 0.1)
+    buckle_frame(D, bc, 0.22, 0.22, 0.045, "steel", facing=(0, -1, 0.15), rot=-0.75)
     parts.append(D)
-    # ---- collar: standing high behind and beside the head, turquoise along its edge
+    # ---- the collar: standing up high round the back and the sides of the head, turned out at the top,
+    # turquoise along its edge
     C = Part("collar", by_z([("neck", 9), ("chest", 4.5)], 0.1))
     arcs = []
-    for z, rx, ry in ((4.3, 0.36, 0.33), (4.55, 0.4, 0.36), (4.8, 0.46, 0.4)):
-        arcs.append([Vector((math.cos(a) * rx, 0.04 + math.sin(a) * ry, z)) for a in
-                     (math.radians(d) for d in range(-60, 241, 20))])
-    inner = [[p + (Vector((0, 0.04, p.z)) - p).normalized() * 0.05 * Vector((1, 1, 0)).length for p in arc] for arc in arcs]
+    for z, rx, ry in ((4.3, 0.42, 0.38), (4.52, 0.46, 0.41), (4.72, 0.52, 0.46), (4.8, 0.57, 0.5)):
+        arcs.append([Vector((math.cos(a) * rx, 0.06 + math.sin(a) * ry, z - 0.12 * max(0.0, -math.sin(a)) * (z - 4.3) / 0.5))
+                     for a in (math.radians(d) for d in range(-40, 221, 20))])
+    inner = [[Vector((p.x * 0.86, 0.05 + (p.y - 0.05) * 0.86, p.z)) for p in arc] for arc in arcs]
     shell(C, arcs, inner, "coat", "lining", edge="collar_glow")
     parts.append(C)
-    # ---- the back yoke (a short cape across the shoulders), notched in the middle
+    # ---- the back yoke (a short cape across the shoulders), pointed in the middle
     Y = Part("yoke", rigid("chest"))
-    cols = [-0.7, -0.5, -0.3, -0.1, 0.0, 0.1, 0.3, 0.5, 0.7]
+    cols = [-0.78, -0.56, -0.34, -0.12, 0.0, 0.12, 0.34, 0.56, 0.78]
     rows = [4.33, 4.1, 3.9]
-    bottom = {0.0: 3.92}
     outer, innr = [], []
-    for z in rows + [3.72]:
+    for z in rows + [3.7]:
         o_row, i_row = [], []
         for x in cols:
-            zz = bottom.get(x, 3.7) if z == 3.72 else z
-            o_row.append(surf(x * 0.98, zz, 1, 0.07) + Vector((0, 0, 0)))
+            zz = (3.52 if x == 0.0 else 3.64 if abs(x) < 0.2 else 3.72) if z == 3.7 else z
+            o_row.append(surf(x * 0.98, zz, 1, 0.09))
             i_row.append(surf(x * 0.98, zz, 1, 0.02))
         outer.append(o_row)
         innr.append(i_row)
@@ -383,69 +403,101 @@ def shell(part, outer, inner, mat_out, mat_in, edge=None, closed=False):
 def build_head(parts):
     H = Part("head", rigid("head"))
     rings = []
-    for z, rx, ry, yc in ((4.56, 0.13, 0.16, -0.05), (4.66, 0.205, 0.225, -0.02), (4.8, 0.245, 0.26, 0.0),
-                          (4.95, 0.255, 0.27, 0.0), (5.08, 0.25, 0.27, 0.01), (5.2, 0.22, 0.245, 0.02)):
-        rings.append(ring((0, yc, z), rx, ry, 12, rot=-math.pi / 2, p=3.0))
+    for z, a, b, yc, cut in ((4.56, 0.15, 0.16, -0.04, 0.4), (4.68, 0.22, 0.23, -0.02, 0.36), (4.82, 0.255, 0.26, 0.0, 0.32),
+                             (4.96, 0.265, 0.27, 0.0, 0.3), (5.1, 0.255, 0.27, 0.01, 0.34), (5.22, 0.2, 0.23, 0.02, 0.45)):
+        rings.append(hring((0, yc, z), a, b, cut))
     rings_loft(H, rings, "skin", cap0="skin", cap1="hair")
-    # nose, brows (a scowl: low in the middle), cheekbones, the eyes in their sockets
-    a, b, c = H.v((-0.035, -0.262, 4.99)), H.v((0.035, -0.262, 4.99)), H.v((0, -0.35, 4.8))
-    d, e = H.v((-0.065, -0.262, 4.78)), H.v((0.065, -0.262, 4.78))
-    H.face([a, c, b], "skin"), H.face([a, d, c], "skin"), H.face([b, c, e], "skin"), H.face([c, d, e], "skin")
+    # the face in a few large planes: the brow, a heavy ridge low over the eyes and drawn together (a scowl), the
+    # eyes deep under it, the cheekbones, a big straight nose
     for sx in (-1, 1):
-        inner, outer = Vector((sx * 0.025, -0.282, 4.975)), Vector((sx * 0.225, -0.245, 5.04))
+        inner, outer = Vector((sx * 0.02, -0.3, 4.955)), Vector((sx * 0.25, -0.262, 5.02))
         mid = (inner + outer) / 2
-        d3 = (outer - inner)
-        R = Matrix.Rotation(math.atan2(d3.z, abs(d3.x)) * sx, 3, "Y")
-        box(H, mid, (d3.length, 0.05, 0.05), "hair", rot=R)
-        box(H, (sx * 0.095, -0.262, 4.935), (0.08, 0.02, 0.034), "eye")
-        box(H, (sx * 0.16, -0.24, 4.86), (0.1, 0.04, 0.05), "skin")         # cheekbone
+        d3 = outer - inner
+        R = Matrix.Rotation(math.atan2(d3.z, abs(d3.x)) * sx, 3, "Y") @ Matrix.Rotation(-0.25, 3, "X")
+        box(H, mid, (d3.length + 0.02, 0.08, 0.065), "brow", rot=R)
+        box(H, (sx * 0.105, -0.262, 4.918), (0.085, 0.016, 0.026), "eye")
+        box(H, (sx * 0.105, -0.258, 4.918), (0.12, 0.012, 0.06), "brow")          # the dark socket round the eye
+        cb = Vector((sx * 0.17, -0.25, 4.84))
+        box(H, cb, (0.13, 0.06, 0.06), "skin", rot=Matrix.Rotation(sx * 0.35, 3, "Z") @ Matrix.Rotation(-0.3, 3, "X"))
+    top, tip = H.v((0, -0.3, 4.95)), H.v((0, -0.4, 4.78))
+    wl, wr_, base = H.v((-0.075, -0.29, 4.75)), H.v((0.075, -0.29, 4.75)), H.v((0, -0.31, 4.745))
+    rootl, rootr = H.v((-0.035, -0.27, 4.93)), H.v((0.035, -0.27, 4.93))
+    H.face([top, rootl, wl, tip], "skin"), H.face([top, tip, wr_, rootr], "skin")
+    H.face([tip, wl, base], "skin"), H.face([tip, base, wr_], "skin")
+    # forehead: two flat planes meeting in a shallow ridge above the brows
+    f0, f1, f2 = H.v((-0.22, -0.262, 5.05)), H.v((0, -0.29, 5.06)), H.v((0.22, -0.262, 5.05))
+    g0, g1, g2 = H.v((-0.2, -0.24, 5.17)), H.v((0, -0.262, 5.18)), H.v((0.2, -0.24, 5.17))
+    H.face([f0, f1, g1, g0], "skin"), H.face([f1, f2, g2, g1], "skin")
     parts.append(H)
-    # ---- beard: a long faceted point over the chest, locks at the sides, the mustache
-    Bd = Part("beard", chain([("beard", (0, -0.2, 4.78)), ("beard_mid", (0, -0.4, 4.42)), ("beard_tip", (0, -0.56, 4.15))], 0.08))
+    # ---- the beard: a mass from the jaw to the middle of the chest, under three tiers of big polygonal locks;
+    # a heavy moustache hanging down at the corners
+    Bd = Part("beard", chain([("beard", (0, -0.2, 4.78)), ("beard_mid", (0, -0.4, 4.4)), ("beard_tip", (0, -0.56, 4.08))], 0.09))
     rings = []
-    for z, rx, ry, yc in ((4.84, 0.26, 0.18, -0.13), (4.66, 0.28, 0.21, -0.22), (4.45, 0.24, 0.16, -0.38),
-                          (4.25, 0.17, 0.12, -0.52), (4.08, 0.1, 0.08, -0.6)):
-        rings.append(ring((0, yc, z), rx, ry, 8, rot=-math.pi / 2 + math.pi / 8, jitter=0.07))
+    for z, rx, ry, yc in ((4.72, 0.27, 0.17, -0.13), (4.56, 0.3, 0.2, -0.22), (4.36, 0.25, 0.17, -0.33),
+                          (4.12, 0.17, 0.12, -0.44), (3.9, 0.1, 0.08, -0.52)):
+        rings.append(hring((0, yc, z), rx, ry, 0.35))
     vs = rings_loft(Bd, rings, "beard", cap0="beard")
-    tip = Bd.v((0.0, -0.64, 3.88))
+    tip = Bd.v((0.0, -0.63, 3.6))
     for j in range(8):
         Bd.face([vs[-1][j], vs[-1][(j + 1) % 8], tip], "beard")
+    locks = [  # base, radius, tip (left side; mirrored): three tiers, each over the one below
+        ((0.3, -0.1, 4.7), 0.13, (0.42, -0.22, 4.24)), ((0.27, -0.2, 4.62), 0.14, (0.34, -0.38, 4.02)),
+        ((0.17, -0.3, 4.6), 0.14, (0.22, -0.5, 3.86)), ((0.07, -0.34, 4.52), 0.14, (0.09, -0.58, 3.66)),
+        ((0.3, -0.04, 4.55), 0.12, (0.4, -0.12, 4.02)), ((0.22, -0.3, 4.4), 0.13, (0.27, -0.46, 3.78)),
+        ((0.12, -0.36, 4.3), 0.13, (0.13, -0.56, 3.62)), ((0.2, -0.33, 4.68), 0.11, (0.3, -0.46, 4.3))]
+    for (bx, by, bz), r, (tx, ty, tz) in locks:
+        for sx in (-1, 1):
+            spike(Bd, (sx * bx, by - 0.03, bz), r, (sx * tx + RNG.uniform(-0.02, 0.02), ty - 0.04, tz + RNG.uniform(-0.04, 0.04)), 5, "beard", bend=-0.35, jitter=0.2)
+    spike(Bd, (0, -0.4, 4.48), 0.14, (0.0, -0.66, 3.5), 5, "beard", bend=-0.25)
+    spike(Bd, (0, -0.42, 4.2), 0.11, (0.03, -0.64, 3.56), 5, "beard", bend=-0.2)
     for sx in (-1, 1):
-        spike(Bd, (sx * 0.22, -0.17, 4.7), 0.08, (sx * 0.3, -0.3, 4.38), 5, "beard")
-        spike(Bd, (sx * 0.13, -0.38, 4.4), 0.075, (sx * 0.18, -0.55, 4.02), 5, "beard")
-        spike(Bd, (sx * 0.03, -0.325, 4.78), 0.04, (sx * 0.19, -0.31, 4.58), 4, "hair", bend=-0.2)    # mustache
+        sweep(Bd, [Vector((sx * 0.03, -0.335, 4.745)), Vector((sx * 0.15, -0.35, 4.66)), Vector((sx * 0.22, -0.36, 4.5)),
+                   Vector((sx * 0.235, -0.36, 4.36))], 0.05, 5, "hair", taper=[1.0, 1.1, 0.8, 0.4])
     parts.append(Bd)
-    # ---- hair: a wild mass behind, locks fanning out to the shoulders
-    Hr = Part("hair", chain([("head", (0, 0.1, 5.2)), ("hair_back", (0, 0.24, 4.95)), ("hair_low", (0, 0.36, 4.45))], 0.1))
-    back = [ring((0, 0.12 + 0.06 * i, z), rx, ry, 10, rot=math.pi / 2, jitter=0.06) for i, (z, rx, ry) in
-            enumerate(((5.18, 0.29, 0.22), (4.85, 0.4, 0.25), (4.5, 0.44, 0.22)))]
-    vs = rings_loft(Hr, back, "hair", cap0="hair")
-    for k, (x, z, tx, ty, tz) in enumerate((
-            (0.0, 4.5, 0.0, 0.48, 3.95), (-0.18, 4.5, -0.26, 0.46, 4.0), (0.18, 4.5, 0.26, 0.46, 4.0),
-            (-0.3, 4.6, -0.5, 0.4, 4.12), (0.3, 4.6, 0.5, 0.4, 4.12), (-0.1, 4.55, -0.12, 0.52, 3.88),
-            (0.1, 4.55, 0.12, 0.52, 3.88))):
-        spike(Hr, (x * 1.15, 0.32, z), 0.14, (tx * 1.2, ty + 0.06, tz), 5, "hair")
+    # ---- hair: a full mass from under the hat down behind the neck, locks fanning out to the shoulders
+    Hr = Part("hair", chain([("head", (0, 0.1, 5.2)), ("hair_back", (0, 0.26, 4.95)), ("hair_low", (0, 0.4, 4.4))], 0.1))
+    back = [hring((0, y, z), rx, ry, 0.3) for (y, z, rx, ry) in
+            ((0.12, 5.18, 0.3, 0.22), (0.2, 4.9, 0.44, 0.27), (0.27, 4.55, 0.48, 0.26), (0.34, 4.2, 0.4, 0.2))]
+    rings_loft(Hr, back, "hair", cap0="hair", cap1="hair")
+    mass = [hring((0, y, z), rx, ry, 0.3) for (y, z, rx, ry) in
+            ((0.3, 4.6, 0.42, 0.16), (0.38, 4.2, 0.38, 0.15), (0.44, 3.85, 0.24, 0.12))]
+    vs = rings_loft(Hr, mass, "hair", cap0="hair")
+    end = Hr.v((0.0, 0.48, 3.62))
+    for j in range(8):
+        Hr.face([vs[-1][j], vs[-1][(j + 1) % 8], end], "hair")
+    for x, z, tx, ty, tz, r in ((0.0, 4.3, 0.0, 0.54, 3.55, 0.18), (-0.2, 4.3, -0.32, 0.52, 3.62, 0.17), (0.2, 4.3, 0.32, 0.52, 3.62, 0.17),
+                                (-0.36, 4.45, -0.6, 0.44, 3.86, 0.16), (0.36, 4.45, 0.6, 0.44, 3.86, 0.16),
+                                (-0.1, 4.55, -0.16, 0.62, 3.7, 0.16), (0.1, 4.55, 0.16, 0.62, 3.7, 0.16),
+                                (-0.3, 4.75, -0.5, 0.56, 4.05, 0.15), (0.3, 4.75, 0.5, 0.56, 4.05, 0.15),
+                                (0.0, 4.8, 0.02, 0.66, 3.9, 0.16), (-0.18, 4.95, -0.3, 0.6, 4.3, 0.14), (0.18, 4.95, 0.3, 0.6, 4.3, 0.14)):
+        spike(Hr, (x, 0.3 + (z - 4.3) * 0.2, z), r, (tx, ty, tz + RNG.uniform(-0.05, 0.05)), 5, "hair", jitter=0.2)
     for sx in (-1, 1):
-        for (y0, z0, tx, ty, tz, r) in ((0.0, 5.0, 0.72, 0.08, 4.5, 0.12), (0.12, 4.95, 0.86, 0.25, 4.38, 0.13),
-                                        (0.2, 4.8, 0.76, 0.36, 4.12, 0.13), (-0.08, 5.05, 0.6, -0.02, 4.68, 0.09),
-                                        (0.05, 5.1, 0.5, 0.12, 4.8, 0.08), (0.24, 4.7, 0.55, 0.42, 3.98, 0.12)):
-            spike(Hr, (sx * 0.24, y0, z0), r, (sx * tx, ty, tz), 5, "hair")
+        for (y0, z0, tx, ty, tz, r) in ((0.0, 5.0, 0.64, 0.06, 4.42, 0.14), (0.12, 4.95, 0.78, 0.24, 4.28, 0.15),
+                                        (0.2, 4.8, 0.7, 0.38, 4.0, 0.16), (-0.06, 5.05, 0.56, -0.04, 4.6, 0.11),
+                                        (0.26, 4.7, 0.54, 0.48, 3.86, 0.15), (0.05, 5.1, 0.7, 0.12, 4.62, 0.12)):
+            spike(Hr, (sx * 0.24, y0, z0), r, (sx * tx, ty, tz), 5, "hair", jitter=0.2)
     parts.append(Hr)
-    # ---- tricorne
     build_hat(parts)
+
+
+HAT_TILT = 0.12      # the tricorne sits tipped forward: its front point over the brow, the eyes in its shadow
 
 
 def build_hat(parts):
     T = Part("hat", rigid("head"))
     base_z = 5.16
-    crown = [ring((0, 0.02, z), r, r * 1.05, 12, rot=-math.pi / 2) for z, r in ((base_z, 0.31), (5.47, 0.3), (5.6, 0.23))]
+    pivot = Vector((0, 0.0, base_z))
+    Rt = Matrix.Rotation(-HAT_TILT, 3, "X")
+
+    def tilt(p):
+        return pivot + Rt @ (Vector(p) - pivot)
+    crown = [[tilt(p) for p in hring((0, 0.02, z), r, r * 1.05, 0.38)] for z, r in ((base_z - 0.02, 0.32), (5.45, 0.31), (5.56, 0.24))]
     rings_loft(T, crown, "felt", cap1="felt")
-    # the brim: from the crown's foot out to a rounded triangle (point in front), its edges turned up into walls
+    # the brim: a broad rounded triangle (point in front), turned up into walls, its three points lifted
     n = 36
-    corners = [Vector((0, -0.94, 0)), Vector((0.92, 0.56, 0)), Vector((-0.92, 0.56, 0))]
+    corners = [Vector((0, -0.92, 0)), Vector((0.9, 0.56, 0)), Vector((-0.9, 0.56, 0))]
 
     def outline(a):
-        """Point of the triangle's outline in direction a (angle from +x), rounded at the corners."""
         d = Vector((math.cos(a), math.sin(a), 0))
         best = None
         for i in range(3):
@@ -465,37 +517,39 @@ def build_hat(parts):
     for k in range(n):
         a = -math.pi / 2 + 2 * math.pi * k / n
         o = outline(a)
-        # wall height: highest between the corners, lowest at the points
         cdist = min((o - c).length for c in corners)
-        h = 0.08 + min(0.3, cdist * 0.55)
-        inner.append(Vector((math.cos(a) * 0.3, 0.02 + math.sin(a) * 0.31, base_z - 0.02)))
-        base = Vector((o.x * 0.86, o.y * 0.86, base_z - 0.04))
+        dfront = (o - corners[0]).length
+        h = 0.08 + 0.24 * min(1.0, dfront / 1.25) ** 1.2 * (1.0 if cdist > 0.12 else cdist / 0.12 * 0.6 + 0.4)
+        near = min(range(3), key=lambda i: (o - corners[i]).length)
+        lift = (0.16 if near else -0.04) * max(0.0, 1.0 - cdist / 0.6) ** 2     # the back points turn up, the front one dips
+        inner.append(Vector((math.cos(a) * 0.31, 0.02 + math.sin(a) * 0.325, base_z - 0.02)))
+        base = Vector((o.x * 0.86, o.y * 0.86, base_z - 0.04 + lift * 0.6))
         outer.append(base)
         lean = Vector((o.x, o.y, 0)).normalized() * 0.08
-        outer_top.append(Vector((o.x, o.y, base_z + h)) + lean * 0.4)
-        inner_top.append(outer_top[-1] - Vector((o.x, o.y, 0)).normalized() * 0.04 - Vector((0, 0, 0.02)))
-    vin = [T.v(p) for p in inner]
-    vb = [T.v(p) for p in outer]
-    vt = [T.v(p) for p in outer_top]
-    vit = [T.v(p) for p in inner_top]
-    vbu = [T.v(p + Vector((0, 0, 0.035))) for p in outer]
+        outer_top.append(Vector((o.x, o.y, base_z + h + lift)) + lean * 0.9)
+        inner_top.append(outer_top[-1] - Vector((o.x, o.y, 0)).normalized() * 0.05 - Vector((0, 0, 0.02)))
+    vin = [T.v(tilt(p)) for p in inner]
+    vb = [T.v(tilt(p)) for p in outer]
+    vt = [T.v(tilt(p)) for p in outer_top]
+    vit = [T.v(tilt(p)) for p in inner_top]
+    vbu = [T.v(tilt(p + Vector((0, 0, 0.04)))) for p in outer]
     for k in range(n):
         k2 = (k + 1) % n
-        T.face([vin[k], vin[k2], vb[k2], vb[k]], "felt")            # underside of the brim
-        T.face([vb[k], vb[k2], vt[k2], vt[k]], "felt")              # outside of the wall
-        T.face([vt[k], vt[k2], vit[k2], vit[k]], "bronze")          # the piping along the top
-        T.face([vit[k], vit[k2], vbu[k2], vbu[k]], "felt")          # inside of the wall
-    # top of the brim inside the walls
-    vtop = [T.v(Vector((p.x * 0.97, p.y * 0.97, base_z + 0.0))) for p in inner]
+        T.face([vin[k], vin[k2], vb[k2], vb[k]], "felt")
+        T.face([vb[k], vb[k2], vt[k2], vt[k]], "felt")
+        T.face([vt[k], vt[k2], vit[k2], vit[k]], "bronze")
+        T.face([vit[k], vit[k2], vbu[k2], vbu[k]], "felt")
+    vtop = [T.v(tilt(Vector((p.x * 0.97, p.y * 0.97, base_z)))) for p in inner]
     for k in range(n):
         k2 = (k + 1) % n
         T.face([vbu[k], vbu[k2], vtop[k2], vtop[k]], "felt")
     # the compass rose on the left wing, in bronze
     a = -math.pi / 2 + 2 * math.pi * 6 / n
     o = outline(a)
-    c = Vector((o.x * 0.93, o.y * 0.93, base_z + 0.17))
-    nrm = Vector((o.x, o.y - 0.3, 0.25)).normalized()
-    rose(T, c, nrm, 0.13)
+    cdist = min((o - c).length for c in corners)
+    c = tilt(Vector((o.x * 0.93, o.y * 0.93, base_z + 0.19)))
+    nrm = Rt @ Vector((o.x, o.y - 0.3, 0.25)).normalized()
+    rose(T, c, nrm, 0.14)
     parts.append(T)
 
 
@@ -525,61 +579,69 @@ def build_arms(parts):
         sx = -1 if s == "r" else 1
         sh, el, wr = SH[s], EL[s], WR[s]
         A = Part("arm_" + s, chain([("chest", Vector((sx * 0.45, 0, 4.25))), ("arm_" + s, sh), ("forearm_" + s, el), ("hand_" + s, wr)], 0.14))
-        rings = [ring_at(sh + Vector((sx * -0.1, 0, 0.14)), el - sh, 0.36, 0.4, 8, jitter=0.03),
-                 ring_at(sh.lerp(el, 0.35), el - sh, 0.37, 0.38, 8, jitter=0.03),
-                 ring_at(sh.lerp(el, 0.85), el - sh, 0.31, 0.32, 8),
-                 ring_at(el, wr - sh, 0.31, 0.32, 8),
-                 ring_at(el.lerp(wr, 0.4), wr - el, 0.32, 0.33, 8),
-                 ring_at(el.lerp(wr, 0.95), wr - el, 0.26, 0.27, 8)]
+        ua, fa = el - sh, wr - el
+        # the sleeve: a big square-ish upper arm, narrowing to a marked elbow; the forearm swelling to the cuff
+        rings = [bring(sh + Vector((sx * -0.1, 0, 0.0)), ua, 0.3, 0.33, 0.36),
+                 bring(sh.lerp(el, 0.3), ua, 0.34, 0.35, 0.3),
+                 bring(sh.lerp(el, 0.78), ua, 0.3, 0.31, 0.3),
+                 bring(el, ua.normalized() + fa.normalized(), 0.26, 0.27, 0.36),
+                 bring(el.lerp(wr, 0.3), fa, 0.29, 0.3, 0.3),
+                 bring(el.lerp(wr, 0.96), fa, 0.25, 0.26, 0.3)]
         rings_loft(A, rings, "coat", cap0="coat", cap1="glove")
+        # the elbow: a fold of the sleeve at the back of the joint
+        box(A, el + Vector((0, 0.23, 0.02)), (0.26, 0.1, 0.15), "coat", rot=Matrix.Rotation(sx * 0.3, 3, "Y"))
         # the cuff: a wide band with bronze edges
-        c0, c1 = el.lerp(wr, 0.5), el.lerp(wr, 0.82)
-        rings_loft(A, [ring_at(c0, wr - el, 0.36, 0.37, 8), ring_at(c0.lerp(c1, 0.15), wr - el, 0.38, 0.39, 8),
-                       ring_at(c0.lerp(c1, 0.85), wr - el, 0.38, 0.39, 8), ring_at(c1, wr - el, 0.36, 0.37, 8)], "coat",
+        c0, c1 = el.lerp(wr, 0.5), el.lerp(wr, 0.84)
+        rings_loft(A, [bring(c0, fa, 0.32, 0.33), bring(c0.lerp(c1, 0.15), fa, 0.35, 0.36),
+                       bring(c0.lerp(c1, 0.85), fa, 0.35, 0.36), bring(c1, fa, 0.32, 0.33)], "coat",
                    cap0="coat", cap1="coat", mats=lambda i, j, c: "bronze" if i != 1 else None)
+        for k in range(3):                      # three bronze buttons on the cuff, outside
+            p = c0.lerp(c1, 0.25 + 0.25 * k) + Vector((sx * 0.35, 0, 0))
+            box(A, p, (0.05, 0.08, 0.08), "bronze")
         parts.append(A)
-        # epaulette: a bronze board on the shoulder, fringe tabs around its outer edge
+        # epaulette: a board of darkened bronze sitting on the shoulder, its fringe of tabs hanging over the arm
         E = Part("epaulette_" + s, rigid("epaulette_" + s))
-        board_c = Vector((sx * 0.95, 0.0, 4.46))
-        box(E, board_c, (0.56, 0.62, 0.08), "bronze", rot=Matrix.Rotation(sx * -0.18, 3, "Y"))
-        box(E, board_c + Vector((0, 0, 0.05)), (0.46, 0.52, 0.03), "coat", rot=Matrix.Rotation(sx * -0.18, 3, "Y"))
-        tabs = [(sx * 1.21, y) for y in (-0.23, -0.08, 0.08, 0.23)] + [(sx * x, -0.31) for x in (1.07, 0.92, 0.77)] + \
-               [(sx * x, 0.31) for x in (1.07, 0.92, 0.77)]
-        for x, y in tabs:
-            z = 4.46 - (abs(x) - 0.67) * 0.32 - 0.14
-            box(E, (x, y, z), (0.09 if abs(y) < 0.3 else 0.12, 0.12 if abs(y) < 0.3 else 0.09, 0.25), "bronze")
+        board_c = Vector((sx * 0.8, 0.0, 4.46))
+        Rb = Matrix.Rotation(sx * -0.3, 3, "Y")
+        box(E, board_c, (0.5, 0.6, 0.08), "epaulet", rot=Rb)
+        box(E, board_c + Rb @ Vector((0, 0, 0.05)), (0.4, 0.5, 0.03), "coat", rot=Rb)
+        for k, y in enumerate((-0.25, -0.125, 0.0, 0.125, 0.25)):
+            p = board_c + Rb @ Vector((sx * 0.25, y, -0.13))
+            box(E, p, (0.08, 0.1, 0.24), "epaulet", rot=Rb)
+        for x in (0.1, -0.08):
+            for y in (-0.31, 0.31):
+                box(E, board_c + Rb @ Vector((sx * x, y, -0.1)), (0.1, 0.07, 0.2), "epaulet", rot=Rb)
         parts.append(E)
         build_hand(parts, s, sx, wr, wr + (wr - el).normalized() * 0.3)
 
 
 def build_hand(parts, s, sx, wr, tip):
-    """Gloved hands: the right one closed (on the sabre's grip, along y), the left open like a claw."""
+    """Big gloved hands: the right one closed (on the sabre's grip, along y), the left open like a claw."""
     axis = (tip - wr).normalized()
+    R = Matrix.Rotation(math.atan2(axis.x, -axis.z), 3, "Y")
     if s == "r":
         Hd = Part("hand_r", rigid("hand_r"))
-        c = wr + axis * 0.14
-        R = Matrix.Rotation(math.atan2(axis.x, -axis.z), 3, "Y")
-        box(Hd, c, (0.3, 0.36, 0.34), "glove", rot=R)
-        for k in range(4):                     # the fingers, curled round the grip: four ridges along y
-            y = -0.135 + k * 0.09
-            box(Hd, c + R @ Vector((sx * -0.12, y, -0.09)), (0.12, 0.08, 0.15), "glove", rot=R)
-        box(Hd, c + R @ Vector((sx * -0.02, -0.2, 0.06)), (0.12, 0.1, 0.11), "glove", rot=R)      # thumb over the grip
+        c = wr + axis * 0.17
+        box(Hd, c, (0.38, 0.46, 0.4), "glove", rot=R)
+        for k in range(4):
+            y = -0.17 + k * 0.113
+            box(Hd, c + R @ Vector((sx * -0.16, y, -0.11)), (0.14, 0.1, 0.18), "glove", rot=R)
+        box(Hd, c + R @ Vector((sx * -0.02, -0.25, 0.07)), (0.14, 0.12, 0.13), "glove", rot=R)
         parts.append(Hd)
     else:
         Hd = Part("hand_l", rigid("hand_l"))
-        c = wr + axis * 0.1
-        R = Matrix.Rotation(math.atan2(axis.x, -axis.z), 3, "Y")
-        box(Hd, c, (0.18, 0.36, 0.3), "glove", rot=R)
+        c = wr + axis * 0.12
+        box(Hd, c, (0.24, 0.46, 0.36), "glove", rot=R)
         parts.append(Hd)
         Fg = Part("fingers_l", rigid("fingers_l"))
         for k in range(4):
-            y = -0.135 + k * 0.09
-            base = c + R @ Vector((0.0, y, -0.14))
-            mid = base + R @ Vector((-0.04 * sx, 0, -0.17))
-            end = mid + R @ Vector((-0.09 * sx, 0, -0.12))
-            sweep(Fg, [base, mid, end], 0.042, 4, "glove")
-        tb = c + R @ Vector((-0.07 * sx, -0.19, 0.0))
-        sweep(Fg, [tb, tb + R @ Vector((-0.1 * sx, -0.1, -0.1)), tb + R @ Vector((-0.14 * sx, -0.12, -0.21))], 0.045, 4, "glove")
+            y = -0.17 + k * 0.113
+            base = c + R @ Vector((0.0, y, -0.17))
+            mid = base + R @ Vector((-0.05 * sx, 0, -0.2))
+            end = mid + R @ Vector((-0.11 * sx, 0, -0.14))
+            sweep(Fg, [base, mid, end], 0.055, 4, "glove")
+        tb = c + R @ Vector((-0.09 * sx, -0.24, 0.0))
+        sweep(Fg, [tb, tb + R @ Vector((-0.12 * sx, -0.12, -0.11)), tb + R @ Vector((-0.17 * sx, -0.14, -0.24))], 0.056, 4, "glove")
         parts.append(Fg)
 
 
@@ -589,96 +651,105 @@ def build_legs(parts):
         sx = -1 if s == "r" else 1
         hp, kn, an = HIP[s], KN[s], AN[s]
         L = Part("leg_" + s, chain([("pelvis", Vector((sx * 0.1, 0, 2.7))), ("thigh_" + s, hp), ("shin_" + s, kn), ("foot_" + s, an)], 0.12))
-        rings = [ring_at(hp + Vector((0, 0, 0.12)), kn - hp, 0.35, 0.35, 8), ring_at(hp.lerp(kn, 0.5), kn - hp, 0.33, 0.32, 8),
-                 ring_at(kn + Vector((0, 0, 0.1)), kn - hp, 0.28, 0.28, 8)]
+        th = kn - hp
+        rings = [bring(hp + Vector((0, 0, 0.14)), th, 0.3, 0.3, 0.3), bring(hp.lerp(kn, 0.5), th, 0.28, 0.27, 0.3),
+                 bring(kn + Vector((0, 0, 0.16)), th, 0.23, 0.23, 0.32)]
         rings_loft(L, rings, "trousers", cap0="trousers")
-        # boot shaft, the big folded cuff, the strap at the ankle with its buckle
-        boot = [ring_at(kn + Vector((0, 0, 0.12)), (0, 0, -1), 0.29, 0.29, 8), ring_at(kn.lerp(an, 0.55), (0, 0, -1), 0.27, 0.27, 8),
-                ring_at(an + Vector((0, 0, 0.05)), (0, 0, -1), 0.28, 0.29, 8)]
+        box(L, kn + Vector((0, -0.2, 0.1)), (0.2, 0.08, 0.18), "trousers", rot=Matrix.Rotation(-0.25, 3, "X"))   # the knee
+        # the boot: a wide straight shaft, the folded cuff over the knee, a strap with its buckle above the ankle
+        down = Vector((0, 0, -1))
+        boot = [bring(kn + Vector((0, 0, 0.0)), down, 0.26, 0.26), bring(kn.lerp(an, 0.55), down, 0.27, 0.27),
+                bring(an + Vector((0, 0, 0.06)), down, 0.28, 0.29)]
         rings_loft(L, boot, "boot", cap0="boot", cap1="boot")
-        cuff = [ring_at(kn + Vector((0, 0.0, z)), (0, 0, -1), r, r, 8) for z, r in ((0.14, 0.34), (0.08, 0.39), (-0.22, 0.385), (-0.28, 0.34))]
+        cuff = [bring(kn + Vector((0, 0.0, z)), down, r, r) for z, r in ((-0.06, 0.29), (-0.11, 0.34), (-0.38, 0.335), (-0.44, 0.285))]
         rings_loft(L, cuff, "boot", cap0="boot", cap1="boot")
-        strap = [ring_at(an + Vector((0, 0, z)), (0, 0, -1), 0.315, 0.32, 8) for z in (0.19, 0.05)]
+        strap = [bring(an + Vector((0, 0, z)), down, 0.305, 0.315) for z in (0.27, 0.13)]
         rings_loft(L, strap, "belt", cap0="belt", cap1="belt")
-        buckle_frame(L, an + Vector((sx * 0.14, -0.29, 0.12)), 0.18, 0.15, 0.04, "steel", facing=(sx * 0.4, -1, 0))
+        buckle_frame(L, an + Vector((sx * 0.13, -0.3, 0.2)), 0.18, 0.16, 0.045, "steel", facing=(sx * 0.4, -1, 0))
         parts.append(L)
         Ft = Part("foot_" + s, chain([("shin_" + s, an + Vector((0, 0, 0.2))), ("foot_" + s, an)], 0.05))
         x0 = an.x
-        # the foot: heel to a broad square toe, a thick sole, the heel block
-        prof = [(0.24, 0.0, 0.34), (0.06, 0.0, 0.38), (-0.16, 0.0, 0.3), (-0.38, 0.0, 0.22), (-0.58, 0.02, 0.18)]
+        # the foot: heel to a broad square toe, a thick sole and a heel block
+        prof = [(0.28, 0.0, 0.4), (0.08, 0.0, 0.44), (-0.18, 0.0, 0.34), (-0.42, 0.0, 0.25), (-0.62, 0.02, 0.2)]
         rings = []
         for y, z0, h in prof:
-            w = 0.2 if y > -0.3 else 0.215
-            rings.append([Vector((x0 - w, y, z0 + 0.05)), Vector((x0 + w, y, z0 + 0.05)), Vector((x0 + w * 0.92, y, z0 + h)), Vector((x0 - w * 0.92, y, z0 + h))])
+            w = 0.25 if y > -0.3 else 0.265
+            rings.append([Vector((x0 - w, y, z0 + 0.06)), Vector((x0 + w, y, z0 + 0.06)), Vector((x0 + w * 0.9, y, z0 + h)), Vector((x0 - w * 0.9, y, z0 + h))])
         rings_loft(Ft, rings, "boot", cap0="boot", cap1="boot")
-        box(Ft, (x0, -0.17, 0.03), (0.44, 0.84, 0.06), "sole")
-        box(Ft, (x0, 0.17, 0.08), (0.4, 0.16, 0.1), "sole")
+        box(Ft, (x0, -0.18, 0.035), (0.56, 0.94, 0.07), "sole")
+        box(Ft, (x0, 0.2, 0.09), (0.5, 0.2, 0.12), "sole")
         parts.append(Ft)
 
 
 # ---------------------------------------------------------------------- coat skirts
-PANELS = [  # name, from, to (degrees from the front, + to his left), hem height, points
-    ("front_r", -80, -14, 1.66), ("front_l", 14, 80, 1.66), ("side_r", -134, -72, 1.3), ("side_l", 72, 134, 1.3),
-    ("back_r", -182, -126, 0.98), ("back_l", 126, 182, 0.98)]
+# four thick skirts hanging from the belt: the two in front cut away towards the opening (the legs show), the two
+# behind longer; they overlap at the sides and flare out even at rest; folds stand out of their surface
+PANELS = [  # name, inner angle (at the belt, at the hem), outer angle (degrees from the front, + to his left),
+    #         hem at the inner edge and at the outer edge, how far out (to lie over or under its neighbours)
+    ("front_r", (-16, -40), -110, 1.78, 1.24, 0.05), ("front_l", (16, 40), 110, 1.78, 1.24, 0.05),
+    ("back_r", (-94, -94), -176, 1.18, 0.98, 0.0), ("back_l", (94, 94), 176, 1.18, 0.98, 0.0)]
+TOP = 2.93
 
 
 def skirt_point(phi, z, extra=0.0):
-    """A point of the skirt's surface: hanging from the belt (an ellipse round the waist) and flaring out."""
-    top = 2.92
-    u = max(0.0, min(1.0, (top - z) / (top - 0.5)))
-    rx, ry = 0.64 + 0.26 * u ** 0.9 + extra, 0.5 + 0.22 * u ** 0.9 + extra
-    if math.cos(phi) > 0:             # the front panels fall a little straighter
-        ry -= 0.06 * u * math.cos(phi)
+    """A point of the skirt's surface: from the belt (an ellipse round the waist), flaring out towards the hem."""
+    u = max(0.0, min(1.0, (TOP - z) / (TOP - 0.9)))
+    f = u ** 1.15
+    rx = 0.66 + 0.46 * f + extra
+    back = 0.5 - 0.5 * math.cos(phi)              # 0 in front, 1 behind
+    ry = 0.52 + (0.1 + 0.26 * back) * f + extra
     return Vector((math.sin(phi) * rx, -math.cos(phi) * ry, z))
 
 
 def build_skirts(parts):
-    top = 2.93
-    for name, a0, a1, hem in PANELS:
+    for name, (in0, in1), out_a, hem_in, hem_out, extra in PANELS:
         seg = ["coat_%s_%d" % (name, k) for k in range(3)]
-        L = top - hem
-        P = Part("skirt_" + name, by_z([(seg[0], 9), (seg[1], top - L / 3), (seg[2], top - 2 * L / 3)], 0.12))
-        cols = 5
-        rows = 6
+        L = TOP - min(hem_in, hem_out)
+        P = Part("skirt_" + name, by_z([(seg[0], 9), (seg[1], TOP - L / 3), (seg[2], TOP - 2 * L / 3)], 0.14))
+        cols, rows = 8, 7
         outer, inner = [], []
         for i in range(rows + 1):
             o_row, i_row = [], []
             for j in range(cols + 1):
-                phi = math.radians(a0 + (a1 - a0) * j / cols)
-                z = top - L * i / rows
-                if i == rows:                          # pointed hem
-                    z = hem - (0.16 if j % 2 == 1 else -0.03) - (0.06 if j in (0, cols) else 0.0)
-                    z += RNG.uniform(-0.03, 0.03)
-                o_row.append(skirt_point(phi, z, 0.04))
-                i_row.append(skirt_point(phi, z, 0.0))
+                v = j / cols
+                hem = hem_in + (hem_out - hem_in) * v ** 0.8
+                z = TOP - (TOP - hem) * i / rows
+                u = (TOP - z) / (TOP - 0.9)
+                a_in = in0 + (in1 - in0) * min(1.0, u * 1.3)
+                phi = math.radians(a_in + (out_a - a_in) * v)
+                if i == rows:                          # a hem of points, the corners longest
+                    z = hem - (0.17 if j % 2 == 1 else -0.02) - (0.07 if j in (0, cols) else 0.0) + RNG.uniform(-0.03, 0.03)
+                fold = 0.045 * (j % 2) * min(1.0, i / 2.0)         # the folds: every other column stands out
+                o_row.append(skirt_point(phi, z, 0.07 + extra + fold))
+                i_row.append(skirt_point(phi, z, extra + fold))
             outer.append(o_row)
             inner.append(i_row)
         shell(P, outer, inner, "coat", "lining", edge="bronze")
-        # bronze studs down the front panels
         if name.startswith("front"):
-            for z in (2.6, 2.2):
-                phi = math.radians(a0 + 6) if name.endswith("_l") else math.radians(a1 - 6)
-                box(P, skirt_point(phi, z, 0.07), (0.075, 0.075, 0.075), "bronze")
+            for z in (2.62, 2.3, 1.98):
+                u = (TOP - z) / (TOP - 0.9)
+                a = (in0 + (in1 - in0) * min(1.0, u * 1.3)) + (5 if name.endswith("_l") else -5)
+                box(P, skirt_point(math.radians(a), z, 0.14 + extra), (0.08, 0.08, 0.08), "bronze")
         parts.append(P)
-    # the upper tier at the back and sides: shorter pointed panels over the long ones
-    for name, a0, a1, hem, owner in (("upper_back", 148, 212, 2.0, "back"), ("upper_r", -150, -95, 2.15, "side_r"),
-                                     ("upper_l", 95, 150, 2.15, "side_l")):
-        if owner == "back":
-            w = lambda p: by_z([("coat_back_%s_0" % ("l" if p[0] > 0 else "r"), 9), ("coat_back_%s_1" % ("l" if p[0] > 0 else "r"), 2.2)], 0.12)(p)
+    # short upper tiers over the hips, behind and at the sides, pointed
+    for name, a0, a1, hem, owner, sides in (("upper_back", 146, 214, 2.02, "back", 1), ("upper_r", -146, -84, 2.18, "back_r", 0),
+                                           ("upper_l", 84, 146, 2.18, "back_l", 0)):
+        if sides:
+            w = lambda p: by_z([("coat_back_%s_0" % ("l" if p[0] > 0 else "r"), 9), ("coat_back_%s_1" % ("l" if p[0] > 0 else "r"), 2.25)], 0.12)(p)
         else:
-            w = by_z([("coat_%s_0" % owner, 9), ("coat_%s_1" % owner, 2.2)], 0.12)
+            w = by_z([("coat_%s_0" % owner, 9), ("coat_%s_1" % owner, 2.25)], 0.12)
         P = Part("skirt_" + name, w)
-        cols, rows = 4, 3
+        cols, rows = 6, 3
         outer, inner = [], []
         for i in range(rows + 1):
             o_row, i_row = [], []
             for j in range(cols + 1):
                 phi = math.radians(a0 + (a1 - a0) * j / cols)
-                z = top - (top - hem) * i / rows
+                z = TOP - (TOP - hem) * i / rows
                 if i == rows:
-                    z = hem - (0.2 if j % 2 == 1 else -0.02)
-                o_row.append(skirt_point(phi, z, 0.1))
-                i_row.append(skirt_point(phi, z, 0.065))
+                    z = hem - (0.2 if j % 2 == 1 else -0.02) - (0.12 if sides and j == cols // 2 else 0.0)
+                o_row.append(skirt_point(phi, z, 0.15))
+                i_row.append(skirt_point(phi, z, 0.09))
             outer.append(o_row)
             inner.append(i_row)
         shell(P, outer, inner, "coat", "lining", edge="bronze")
@@ -689,9 +760,13 @@ def build_skirts(parts):
 BLADE_L = 2.1
 
 
+HILT = Vector((0.47, -0.56, 2.96))                        # the sheathed hilt, in front of his left hip
+SCAB_DIR = Vector((0.26, 0.2, -1.0))                       # the scabbard hangs down, a little out and back
+
+
 def _scabbard_rot():
-    d = Vector((0.14, 0.62, -1.0)).normalized()          # where the blade points, sheathed: down and back
-    xw = Vector((0.0, 1.0, 0.0))                          # the flat of the blade faces front and back
+    d = SCAB_DIR.normalized()                              # where the blade points, sheathed
+    xw = Vector((-1.0, 0.0, 0.0))                         # the flat of the blade faces out: its curve follows the hip
     xw = (xw - d * xw.dot(d)).normalized()
     yw = -d
     zw = xw.cross(yw)
@@ -771,7 +846,7 @@ def build_weapons(parts):
     build_sabre(S, Matrix.Translation(fist) @ Matrix.Rotation(0.0, 4, "X"))
     parts.append(S)
     # sheathed on the left hip: hilt up by the belt, the blade down and back in its scabbard
-    hilt = Vector((0.68, -0.3, 2.78))
+    hilt = HILT
     M4 = Matrix.Translation(hilt) @ SCABBARD_ROT
     Sc = Part("scabbard", chain([("hilt_sheathed", hilt + Vector((0, 0, 0.3))), ("scabbard", hilt)], 0.02))
     # the hilt (same as the sabre's) and the scabbard around the blade
@@ -822,31 +897,31 @@ def define_bones():
     for s, sx in (("r", -1), ("l", 1)):
         B["shoulder_" + s] = ((sx * 0.2, 0.02, 4.3), tuple(SH[s]), "chest")
         B["arm_" + s] = (tuple(SH[s]), tuple(EL[s]), "shoulder_" + s)
-        B["epaulette_" + s] = ((sx * 0.95, 0.0, 4.46), (sx * 0.95, 0.0, 4.66), "arm_" + s)
+        B["epaulette_" + s] = ((sx * 0.8, 0.0, 4.47), (sx * 0.8, 0.0, 4.67), "arm_" + s)
         B["forearm_" + s] = (tuple(EL[s]), tuple(WR[s]), "arm_" + s)
         tip = WR[s] + (WR[s] - EL[s]).normalized() * 0.3
         B["hand_" + s] = (tuple(WR[s]), tuple(tip), "forearm_" + s)
         B["thigh_" + s] = (tuple(HIP[s]), tuple(KN[s]), "pelvis")
         B["shin_" + s] = (tuple(KN[s]), tuple(AN[s]), "thigh_" + s)
-        B["foot_" + s] = (tuple(AN[s]), (AN[s].x, -0.5, 0.1), "shin_" + s)
+        B["foot_" + s] = (tuple(AN[s]), (AN[s].x, -0.55, 0.12), "shin_" + s)
     wl, el = WR["l"], EL["l"]
     axis = (wl - el).normalized()
     B["fingers_l"] = (tuple(wl + axis * 0.24), tuple(wl + axis * 0.5), "hand_l")
-    for name, a0, a1, hem in PANELS:
-        mid = math.radians((a0 + a1) / 2)
-        L = 2.93 - hem
+    for name, (in0, in1), out_a, hem_in, hem_out, extra in PANELS:
+        mid = math.radians(((in0 + in1) / 2 + out_a) / 2)
+        L = TOP - min(hem_in, hem_out)
         parent = "pelvis"
         for k in range(3):
-            z0, z1 = 2.93 - L * k / 3, 2.93 - L * (k + 1) / 3
-            h = skirt_point(mid, z0, 0.02)
-            t = skirt_point(mid, z1, 0.02)
+            z0, z1 = TOP - L * k / 3, TOP - L * (k + 1) / 3
+            h = skirt_point(mid, z0, 0.03 + extra)
+            t = skirt_point(mid, z1, 0.03 + extra)
             B["coat_%s_%d" % (name, k)] = (tuple(h), tuple(t), parent)
             parent = "coat_%s_%d" % (name, k)
     wr = WR["r"]
     fist = wr + (wr - EL["r"]).normalized() * 0.14
     B["sabre"] = (tuple(fist), tuple(fist + Vector((0, -0.5, 0))), "hand_r")
-    hilt = Vector((0.68, -0.3, 2.78))
-    B["scabbard"] = (tuple(hilt), tuple(hilt + Vector((0.14, 0.62, -1.0))), "pelvis")
+    hilt = HILT
+    B["scabbard"] = (tuple(hilt), tuple(hilt + SCAB_DIR), "pelvis")
     B["hilt_sheathed"] = (tuple(hilt), tuple(hilt + Vector((0, 0, 0.3))), "scabbard")
 
 
@@ -939,4 +1014,5 @@ def build():
 if __name__ == "__main__":
     rig, body = build()
     print("faces", len(body.data.polygons), "verts", len(body.data.vertices))
-    bpy.ops.wm.save_as_mainfile(filepath="/tmp/sl2/sea_lord_raw.blend")
+    os.makedirs("/tmp/sl3", exist_ok=True)
+    bpy.ops.wm.save_as_mainfile(filepath="/tmp/sl3/sea_lord_raw.blend")

@@ -68,6 +68,8 @@ public class SeaLordEntity extends Monster {
     private int combo;
     /** Client only: the coat's and the hair's swing (SeaLordModel keeps its state here). */
     public Object cloth;
+    /** Client: points along Brise-Horizon in the world (guard to point, x y z), set by the renderer each frame; null when sheathed. */
+    public double[] blade;
 
     public SeaLordEntity(EntityType<? extends SeaLordEntity> type, Level level) {
         super(type, level);
@@ -247,17 +249,31 @@ public class SeaLordEntity extends Monster {
             level().addParticle(ParticleTypes.DRIPPING_WATER, getX() + (r.nextDouble() - 0.5) * 1.6, getY() + 1.0 + r.nextDouble() * 3.0,
                     getZ() + (r.nextDouble() - 0.5) * 1.6, 0.0, 0.0, 0.0);
         }
-        // the blade: a turquoise spray where it is (low and forward on his right, in guard)
-        if (bladeFx() && drawn() && r.nextFloat() < 0.5F) {
-            double yaw = Math.toRadians(yBodyRot);
-            double fx = -Math.sin(yaw), fz = Math.cos(yaw);         // forward
-            double rx = -fz, rz = fx;                                 // his right
-            double along = r.nextDouble();
-            double px = getX() + rx * 1.3 + fx * (0.6 + along * 1.8);
-            double pz = getZ() + rz * 1.3 + fz * (0.6 + along * 1.8);
-            double py = getY() + 1.9 - along * 1.4;
-            level().addParticle(r.nextBoolean() ? ParticleTypes.GLOW : mist, px, py, pz, 0.0, 0.02, 0.0);
+        // the blade: a turquoise spray along it, glowing drops falling off its edge
+        double[] bl = blade;
+        if (bladeFx() && drawn() && bl != null && bl.length >= 6) {
+            int pts = bl.length / 3;
+            for (int i = 0; i < 2; i++) {
+                if (r.nextFloat() > 0.6F) continue;
+                float u = r.nextFloat() * (pts - 1);
+                int k = (int) u;
+                float f = u - k;
+                int k2 = Math.min(pts - 1, k + 1);
+                double px = bl[k * 3] + (bl[k2 * 3] - bl[k * 3]) * f, py = bl[k * 3 + 1] + (bl[k2 * 3 + 1] - bl[k * 3 + 1]) * f,
+                        pz = bl[k * 3 + 2] + (bl[k2 * 3 + 2] - bl[k * 3 + 2]) * f;
+                level().addParticle(r.nextInt(3) == 0 ? mist : ParticleTypes.GLOW, px + (r.nextDouble() - 0.5) * 0.15, py + (r.nextDouble() - 0.5) * 0.15,
+                        pz + (r.nextDouble() - 0.5) * 0.15, 0.0, 0.015, 0.0);
+            }
+            if (r.nextFloat() < 0.15F) {
+                int k = r.nextInt(pts);
+                level().addParticle(ParticleTypes.DRIPPING_WATER, bl[k * 3], bl[k * 3 + 1], bl[k * 3 + 2], 0.0, 0.0, 0.0);
+            }
         }
+    }
+
+    @Override
+    public net.minecraft.world.phys.AABB getBoundingBoxForCulling() {
+        return getBoundingBox().inflate(2.2, 0.6, 2.2);          // his aura reaches past him
     }
 
     @Override

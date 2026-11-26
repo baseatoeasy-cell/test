@@ -42,6 +42,21 @@ jobs:
           mkdir -p build/libs
           set -o pipefail
           ./gradlew runGameTestServer --no-daemon 2>&1 | tee build/libs/${{ matrix.project }}-gametest.log || echo "GAME TESTS FAILED" | tee -a build/libs/${{ matrix.project }}-gametest.log
+      - name: In-game pictures
+        if: always() && matrix.project == 'thieves-of-the-tides'
+        timeout-minutes: 30
+        working-directory: ${{ matrix.project }}
+        run: |
+          sudo apt-get update -qq > /dev/null 2>&1 || true
+          sudo apt-get install -y -qq xvfb libgl1-mesa-dri mesa-utils > /dev/null 2>&1 || true
+          mkdir -p run/config build/libs/shots
+          printf 'onboardAccessibility:false\npauseOnLostFocus:false\nrenderDistance:6\nsimulationDistance:6\nnarrator:0\njoinedFirstServer:true\ntutorialStep:none\nskipMultiplayerWarning:true\nguiScale:2\nfullscreen:false\noverrideWidth:1280\noverrideHeight:720\nfov:0.0\n' > run/options.txt
+          printf 'earlyWindowControl = false\n' > run/config/fml.toml
+          export LIBGL_ALWAYS_SOFTWARE=1
+          timeout 1500 xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runClient --no-daemon -Pautoshot=1 > build/libs/${{ matrix.project }}-client.log 2>&1 || echo "CLIENT EXIT $?" >> build/libs/${{ matrix.project }}-client.log
+          cp run/screenshots/tides_*.png build/libs/shots/ 2>/dev/null || true
+          ls -la build/libs/shots
+          grep -a "autoshot" build/libs/${{ matrix.project }}-client.log | tail -20 || true
       - name: Check the jar
         if: always()
         working-directory: ${{ matrix.project }}
@@ -72,6 +87,7 @@ jobs:
             ${{ matrix.project }}/build/libs/*.log
             ${{ matrix.project }}/build/libs/*.txt
             ${{ matrix.project }}/build/libs/*.zip
+            ${{ matrix.project }}/build/libs/shots/*.png
 
   publish:
     needs: build
@@ -84,7 +100,7 @@ jobs:
       - name: Publish the jars on the "addons-builds" branch
         run: |
           mkdir -p /tmp/out
-          find /tmp/artifacts \( -name '*.jar' -o -name '*.log' -o -name '*.txt' -o -name '*.zip' \) -exec cp {} /tmp/out/ \;
+          find /tmp/artifacts \( -name '*.jar' -o -name '*.log' -o -name '*.txt' -o -name '*.zip' -o -name '*.png' \) -exec cp {} /tmp/out/ \;
           ls -la /tmp/out
           cd /tmp/out
           git init -q -b addons-builds

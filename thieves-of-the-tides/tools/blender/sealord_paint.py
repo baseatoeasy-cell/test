@@ -60,74 +60,83 @@ def paint_mat(name, pos, nrm, attr, texel):
     z = pos[:, 2]
     if name == "coat" or name == "vest":
         # heavy black-blue wool in four tones (the big pixels of the sheet)
-        tones = np.array([(19, 21, 28), (25, 28, 37), (31, 35, 46), (38, 43, 56)], float)
-        k = np.clip((grain * 0.55 + blot * 0.45) * 4.0, 0, 3.999).astype(int)
+        tones = np.array([(25, 27, 32), (29, 32, 38), (33, 36, 43), (38, 41, 49)], float)
+        k = np.clip((grain * 0.3 + vnoise(pos, 0.09, 11) * 0.7) * 4.0, 0, 3.999).astype(int)
         base = tones[k]
         if name == "vest":
-            base = mixc((34, 34, 40), (50, 50, 58), grain)
-        # sea stains: muted teal in clusters, mostly low on the skirts and the sleeves' ends
-        lowness = np.clip((2.5 - z) / 1.6, 0, 1)
-        stain = vnoise(pos, 0.085, 2) * 0.7 + vnoise(pos, 0.3, 8) * 0.3
-        teal = (stain > 0.86 - 0.18 * lowness) & (grain > 0.45)
-        base[teal] = mixc((30, 54, 58), (46, 86, 84), grain[teal])
+            base = mixc((30, 33, 41), (44, 48, 58), grain * 0.6 + blot * 0.4)
+            return base, glow
+        # the sea has got into the skirts: teal patches, more of them towards the hems
+        low = np.clip((2.25 - z) / 1.25, 0, 1) ** 1.3
+        patch = vnoise(pos, 0.07, 2) * 0.65 + vnoise(pos, 0.22, 8) * 0.35
+        teal = patch < low * 0.65
+        base[teal] = mixc((30, 54, 58), (44, 84, 82), grain[teal] * 0.6 + blot[teal] * 0.4)
+        # and a few spots higher up
+        spot = (vnoise(pos, 0.06, 9) > 0.97) & (grain > 0.5)
+        base[spot] = mixc(base[spot], (40, 74, 76), 0.6)
         return base, glow
     if name == "lining" or name == "collar_glow":
-        base = mixc(np.array(LINING) * 0.75, np.array(LINING) * 1.15, blot * 0.5 + grain * 0.5)
+        base = mixc(np.array(LINING) * 0.7, np.array(LINING) * 1.1, blot * 0.5 + grain * 0.5)
         if name == "collar_glow":
-            base = mixc((60, 190, 172), (110, 240, 220), grain)
-            glow = base * 0.55
+            base = mixc((50, 170, 156), (96, 220, 204), grain)
+            glow = base * 0.45
         return base, glow
-    if name == "bronze":
-        base = mixc(BRONZE_DK, BRONZE, 0.55 + 0.45 * grain)
-        base = mixc(base, (196, 160, 98), (grain > 0.85) * 0.6)
+    if name in ("bronze", "epaulet"):
+        lo, hi = ((96, 72, 42), (134, 102, 58)) if name == "epaulet" else ((112, 86, 48), (152, 118, 66))
+        base = mixc(lo, hi, 0.4 + 0.6 * grain)
+        base = mixc(base, (170, 136, 82), (grain > 0.9) * 0.5)
         v = (vnoise(pos, 0.07, 3) > 0.8) & (grain > 0.4)
-        base[v] = mixc(base[v], VERDI, 0.65)
+        base[v] = mixc(base[v], VERDI, 0.55)
         return base, glow
     if name == "belt":
-        return mixc((48, 36, 28), (74, 56, 42), grain * 0.7 + blot * 0.3), glow
+        return mixc((46, 34, 27), (72, 54, 40), grain * 0.7 + blot * 0.3), glow
     if name in ("boot", "glove"):
-        base = mixc((22, 21, 24), (40, 38, 42), grain * 0.7 + blot * 0.3)
-        base[grain > 0.94] = (58, 56, 60)
+        base = mixc((24, 23, 26), (36, 34, 38), grain * 0.6 + blot * 0.4)
+        base[grain > 0.95] = (48, 46, 50)
         return base, glow
     if name == "sole":
         return mixc((16, 14, 14), (28, 24, 22), grain), glow
     if name == "trousers":
-        base = mixc((32, 32, 38), (48, 48, 56), grain * 0.6 + blot * 0.4)
-        return base, glow
+        return mixc((28, 28, 33), (38, 38, 45), grain * 0.5 + blot * 0.5), glow
     if name == "steel":
-        return mixc((104, 110, 116), (176, 182, 186), grain * 0.7 + blot * 0.3), glow
+        return mixc((100, 106, 112), (170, 176, 180), grain * 0.7 + blot * 0.3), glow
     if name == "felt":
         tones = np.array([(14, 14, 18), (20, 20, 25), (27, 27, 33)], float)
         base = tones[np.clip((grain * 0.6 + blot * 0.4) * 3.0, 0, 2.999).astype(int)]
-        tealish = (vnoise(pos, 0.12, 4) > 0.88) & (grain > 0.5)
-        base[tealish] = (34, 66, 66)
+        tealish = (vnoise(pos, 0.12, 4) > 0.9) & (grain > 0.5)
+        base[tealish] = (32, 60, 62)
         return base, glow
+    if name == "brow":
+        return mixc((16, 15, 17), (30, 28, 30), grain), glow
     if name == "hair":
         streak = h3(np.floor(pos[:, 0] * 40).astype(np.int64), np.floor(pos[:, 1] * 40).astype(np.int64), np.zeros(n, np.int64), 6)
-        base = mixc((22, 22, 26), (46, 46, 52), grain * 0.6 + blot * 0.4)
-        grey = streak > 0.82
-        base[grey] = mixc((70, 70, 76), (100, 100, 106), grain[grey])
+        base = mixc((24, 24, 28), (38, 38, 44), grain * 0.25 + vnoise(pos, 0.1, 14) * 0.75)
+        grey = streak > 0.88
+        base[grey] = mixc((66, 66, 72), (92, 92, 98), grain[grey])
         return base, glow
     if name == "beard":
-        streak = h3(np.floor(pos[:, 0] * 30).astype(np.int64), np.floor(pos[:, 2] * 6).astype(np.int64), np.zeros(n, np.int64), 7)
-        base = mixc((36, 36, 40), (92, 92, 98), streak * 0.65 + grain * 0.35)
-        base[grain > 0.9] = (128, 128, 134)
+        # dark, going grey: grey streaks running down the locks
+        streak = h3(np.floor(pos[:, 0] * 34).astype(np.int64), np.floor(pos[:, 1] * 34).astype(np.int64), np.floor(pos[:, 2] * 5).astype(np.int64), 7)
+        region = vnoise(pos, 0.1, 12)
+        base = mixc((30, 30, 33), (46, 46, 50), region * 0.8 + grain * 0.2)
+        grey = (vnoise(pos, 0.07, 13) > 0.68)
+        base[grey] = mixc((66, 66, 70), (88, 88, 92), region[grey] * 0.7 + grain[grey] * 0.3)
         return base, glow
     if name == "skin":
-        base = mixc((150, 112, 90), (184, 142, 116), grain * 0.5 + blot * 0.5)
+        base = mixc((142, 106, 86), (172, 132, 108), grain * 0.5 + blot * 0.5)
+        zz = pos[:, 2]
+        # the shadow of the tricorne over the upper face, deepest round the eyes
+        shade = np.clip((zz - 4.84) / 0.16, 0, 1)
+        base = base * (1.0 - 0.32 * shade)[:, None]
         front = nrm[:, 1] < -0.3
-        x, zz = pos[:, 0], pos[:, 2]
-        # deep sockets under the brows, furrows on the forehead, a hard shadow under the nose
-        socket = front & (np.abs(np.abs(x) - 0.095) < 0.07) & (zz > 4.9) & (zz < 4.98)
-        base[socket] = base[socket] * 0.62
-        furrow = front & (zz > 5.02) & (zz < 5.14) & ((np.floor(zz * 60).astype(int) % 3) == 0)
+        furrow = front & (zz > 5.06) & (zz < 5.16) & ((np.floor(zz * 60).astype(int) % 3) == 0)
         base[furrow] = base[furrow] * 0.8
         return base, glow
     if name == "eye":
-        base = np.tile(np.array((120, 255, 236), float), (n, 1))
-        dark = grain < 0.25
-        base[dark] = (40, 150, 140)
-        return base, base * 1.0
+        base = np.tile(np.array((70, 190, 176), float), (n, 1))
+        dark = grain < 0.3
+        base[dark] = (36, 120, 112)
+        return base, base * 0.7
     if name == "grip":
         u = attr[:, 0]
         base = mixc((22, 20, 22), (44, 40, 44), grain)

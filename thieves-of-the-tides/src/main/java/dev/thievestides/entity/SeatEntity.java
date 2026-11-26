@@ -53,6 +53,11 @@ public class SeatEntity extends Entity {
         return level.getEntitiesOfClass(SeatEntity.class, new AABB(pos), s -> s.isAlive() && s.isVehicle());
     }
 
+    /** The seat block under the sitter (a seat may be a whole block high or more: Copix's throne). */
+    private BlockPos seatBlock() {
+        return BlockPos.containing(getX(), getY() - 0.25, getZ());
+    }
+
     @Override
     protected void defineSynchedData() {}
 
@@ -71,7 +76,7 @@ public class SeatEntity extends Entity {
             return;
         }
         empty = 0;
-        if (!(level().getBlockState(blockPosition()).getBlock() instanceof SeatBlock)) {
+        if (!(level().getBlockState(seatBlock()).getBlock() instanceof SeatBlock)) {
             ejectPassengers();
             discard();
             return;
@@ -112,7 +117,7 @@ public class SeatEntity extends Entity {
 
     @Override
     public Vec3 getDismountLocationForPassenger(LivingEntity passenger) {
-        BlockPos pos = blockPosition();
+        BlockPos pos = seatBlock();
         BlockState st = level().getBlockState(pos);
         if (st.getBlock() instanceof SeatBlock) {
             Direction face = st.getValue(SeatBlock.FACING);

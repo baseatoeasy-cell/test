@@ -4,79 +4,87 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import dev.thievestides.entity.SeaLordEntity;
 import net.minecraft.client.model.EntityModel;
-import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.util.Mth;
-
-import java.util.HashMap;
-import java.util.Map;
+import org.joml.Matrix3f;
+import org.joml.Matrix4f;
 
 /**
- * The Lord of the Seas. Every bone of SeaLordMeshes is posed each frame from the keyframes of SeaLordAnims:
- * a base (idle or guard, blended with the walk and the run by speed), a one-shot action on top (drawing, sheathing,
- * the three cuts), the death, a jolt when hurt, his breathing and where he looks. Then the secondary motion: the six
- * skirts of the coat (three segments each) swing with inertia (SeaLordCloth) and keep clear of the legs, the hair
- * and the beard hang and sway, the epaulettes stay on the shoulders when the arms rise.
+ * The Lord of the Seas: a skinned polygonal mesh (SeaLordMesh, built in Blender), posed each frame from the keyframes
+ * of SeaLordAnims: a base (idle or guard, blended with the walk and the run by speed), a one-shot action on top
+ * (drawing, sheathing, the three cuts), the death, a jolt when hurt, his breathing and where he looks. Then the
+ * secondary motion: the four skirts of the coat (three segments each) swing with inertia (SeaLordCloth) and keep clear
+ * of the legs, the hair and the beard hang and sway, the epaulettes stay on the shoulders when the arms rise.
+ * Every bone turns about its head in Minecraft's model axes (z, y, x order), like a ModelPart; the vertices follow
+ * their bones with their weights (skinning on the CPU), and each triangle is drawn flat with its own normal.
  */
 public class SeaLordModel extends EntityModel<SeaLordEntity> {
-    private final ModelPart root;
-    private final ModelPart[] bones;
-    private final PartPose[] rest;
-    private final Map<String, Integer> index = new HashMap<>();
+    final SeaLordMesh mesh;
     private final int n;
-    private final float[] base, baseOff, tmp, tmpOff;
+    /** Per bone: the pose of this frame (radians; offsets in pixels) and whether it is drawn. */
+    final float[] rot, off;
+    final boolean[] shown;
+    private final float[] base, baseOff, tmp, tmpOff, tmpV1, tmpOffV1;
+    /** The bones of SeaLordAnims (by name) in this mesh. */
+    private final int[] animBone;
+    private final boolean[] upper;
+    private final int pelvis, torso, chest, neck, head, armR, armL, epR, epL, thighR, thighL, sabre, hilt, hairBack, hairLow, beardMid, beardTip,
+            shoulderR, shoulderL;
+    final int[][] panels = new int[4][3];
+    /** Skinning matrices (3 x 4, row-major, blocks) and the skinned vertices of the last frame, in model space. */
+    private final float[] skin, world, skinned;
+    private final float[] nrm = new float[3];
 
     /** One walk cycle (two steps) covers 3.4 blocks, one run cycle 5 blocks: the feet keep to the ground. */
     private static final float WALK_STRIDE = 3.4F, RUN_STRIDE = 5.0F;
-    /** Bones of the upper body: while the sabre is out they keep the guard as he walks. */
-    private final boolean[] upper;
-    private final int pelvis, torso, chest, neck, head, armR, armL, epR, epL, thighR, thighL, sabre, hilt, hairBack, hairLow, beardMid, beardTip, fringeR, fringeL;
-    final int[][] panels = new int[6][3];
 
-    public SeaLordModel(ModelPart root) {
-        this.root = root;
-        n = SeaLordMeshes.BONES.length;
-        bones = new ModelPart[n];
-        rest = new PartPose[n];
-        for (int i = 0; i < n; i++) {
-            String parent = SeaLordMeshes.PARENTS[i];
-            ModelPart p = parent.isEmpty() ? root : bones[index.get(parent)];
-            bones[i] = p.getChild(SeaLordMeshes.BONES[i]);
-            rest[i] = bones[i].storePose();
-            index.put(SeaLordMeshes.BONES[i], i);
-        }
+    public SeaLordModel(SeaLordMesh mesh) {
+        this.mesh = mesh;
+        n = mesh.bones();
+        rot = new float[n * 3];
+        off = new float[n * 3];
+        shown = new boolean[n];
         base = new float[n * 3];
         baseOff = new float[n * 3];
         tmp = new float[n * 3];
         tmpOff = new float[n * 3];
+        tmpV1 = new float[SeaLordAnims.BONES.length * 3];
+        tmpOffV1 = new float[SeaLordAnims.BONES.length * 3];
+        animBone = new int[SeaLordAnims.BONES.length];
+        for (int i = 0; i < animBone.length; i++) animBone[i] = mesh.bone(SeaLordAnims.BONES[i]);
         upper = new boolean[n];
-        for (String b : new String[]{"arm_r", "arm_l", "forearm_r", "forearm_l", "hand_r", "hand_l", "fingers_l", "shoulder_r", "shoulder_l"}) upper[index.get(b)] = true;
-        pelvis = index.get("pelvis");
-        torso = index.get("torso");
-        chest = index.get("chest");
-        neck = index.get("neck");
-        head = index.get("head");
-        armR = index.get("arm_r");
-        armL = index.get("arm_l");
-        epR = index.get("epaulette_r");
-        epL = index.get("epaulette_l");
-        fringeR = index.get("fringe_r");
-        fringeL = index.get("fringe_l");
-        thighR = index.get("thigh_r");
-        thighL = index.get("thigh_l");
-        sabre = index.get("sabre");
-        hilt = index.get("hilt_sheathed");
-        hairBack = index.get("hair_back");
-        hairLow = index.get("hair_low");
-        beardMid = index.get("beard_mid");
-        beardTip = index.get("beard_tip");
-        String[] names = {"front_r", "front_l", "side_r", "side_l", "back_r", "back_l"};
-        for (int p = 0; p < 6; p++) for (int k = 0; k < 3; k++) panels[p][k] = index.get("coat_" + names[p] + "_" + k);
+        for (String b : new String[]{"arm_r", "arm_l", "forearm_r", "forearm_l", "hand_r", "hand_l", "fingers_l", "shoulder_r", "shoulder_l"}) {
+            int i = mesh.bone(b);
+            if (i >= 0) upper[i] = true;
+        }
+        pelvis = mesh.bone("pelvis");
+        torso = mesh.bone("torso");
+        chest = mesh.bone("chest");
+        neck = mesh.bone("neck");
+        head = mesh.bone("head");
+        armR = mesh.bone("arm_r");
+        armL = mesh.bone("arm_l");
+        epR = mesh.bone("epaulette_r");
+        epL = mesh.bone("epaulette_l");
+        thighR = mesh.bone("thigh_r");
+        thighL = mesh.bone("thigh_l");
+        sabre = mesh.bone("sabre");
+        hilt = mesh.bone("hilt_sheathed");
+        hairBack = mesh.bone("hair_back");
+        hairLow = mesh.bone("hair_low");
+        beardMid = mesh.bone("beard_mid");
+        beardTip = mesh.bone("beard_tip");
+        shoulderR = mesh.bone("shoulder_r");
+        shoulderL = mesh.bone("shoulder_l");
+        String[] names = {"front_r", "front_l", "back_r", "back_l"};
+        for (int p = 0; p < 4; p++) for (int k = 0; k < 3; k++) panels[p][k] = mesh.bone("coat_" + names[p] + "_" + k);
+        skin = new float[n * 12];
+        world = new float[n * 12];
+        skinned = new float[mesh.vertices() * 3];
     }
 
     // ------------------------------------------------------------------ keyframes
 
-    /** Samples animation `anim` at tick t into rot/off (bones it does not move stay at zero: the rest pose). */
+    /** Samples animation `anim` at tick t into rot/off (by the bones of SeaLordAnims; zero for bones it leaves alone). */
     static void sample(int anim, float t, float[] rot, float[] off) {
         java.util.Arrays.fill(rot, 0.0F);
         java.util.Arrays.fill(off, 0.0F);
@@ -114,7 +122,22 @@ public class SeaLordModel extends EntityModel<SeaLordEntity> {
         out[bone * 3 + 2] = z;
     }
 
-    /** base := lerp(base, other, w) (the upper body by wUpper). */
+    /** Samples into tmp/tmpOff (this mesh's bones). */
+    private void sampleMesh(int anim, float t) {
+        sample(anim, t, tmpV1, tmpOffV1);
+        java.util.Arrays.fill(tmp, 0.0F);
+        java.util.Arrays.fill(tmpOff, 0.0F);
+        for (int i = 0; i < animBone.length; i++) {
+            int b = animBone[i];
+            if (b < 0) continue;
+            for (int c = 0; c < 3; c++) {
+                tmp[b * 3 + c] = tmpV1[i * 3 + c];
+                tmpOff[b * 3 + c] = tmpOffV1[i * 3 + c];
+            }
+        }
+    }
+
+    /** base := lerp(base, tmp, w) (the upper body by wUpper). */
     private void blend(float w, float wUpper) {
         for (int b = 0; b < n; b++) {
             float ww = upper[b] ? wUpper : w;
@@ -131,7 +154,6 @@ public class SeaLordModel extends EntityModel<SeaLordEntity> {
 
     @Override
     public void setupAnim(SeaLordEntity e, float limbSwing, float limbSwingAmount, float age, float headYaw, float headPitch) {
-        for (int i = 0; i < n; i++) bones[i].loadPose(rest[i]);
         float partial = age - e.tickCount;
         boolean dying = e.deathTime > 0;
         boolean drawn = e.drawn();
@@ -140,14 +162,16 @@ public class SeaLordModel extends EntityModel<SeaLordEntity> {
         SeaLordCloth cloth = e.cloth instanceof SeaLordCloth c ? c : new SeaLordCloth();
         e.cloth = cloth;
         cloth.update(e, age, cloth.lastTwistInput);
-        sample(drawn ? SeaLordAnims.STANCE : SeaLordAnims.IDLE, age, base, baseOff);
+        sampleMesh(drawn ? SeaLordAnims.STANCE : SeaLordAnims.IDLE, age);
+        System.arraycopy(tmp, 0, base, 0, n * 3);
+        System.arraycopy(tmpOff, 0, baseOff, 0, n * 3);
         float speed = cloth.speed;
         float walkW = Mth.clamp((speed - 0.01F) / 0.05F, 0.0F, 1.0F), runW = Mth.clamp((speed - 0.17F) / 0.08F, 0.0F, 1.0F);
         if (walkW > 0.0F && !dying) {
-            sample(SeaLordAnims.WALK, cloth.distance / WALK_STRIDE * SeaLordAnims.LENGTH[SeaLordAnims.WALK], tmp, tmpOff);
+            sampleMesh(SeaLordAnims.WALK, cloth.distance / WALK_STRIDE * SeaLordAnims.LENGTH[SeaLordAnims.WALK]);
             blend(walkW, drawn ? walkW * 0.7F : walkW);
             if (runW > 0.0F) {
-                sample(SeaLordAnims.RUN, cloth.distance / RUN_STRIDE * SeaLordAnims.LENGTH[SeaLordAnims.RUN], tmp, tmpOff);
+                sampleMesh(SeaLordAnims.RUN, cloth.distance / RUN_STRIDE * SeaLordAnims.LENGTH[SeaLordAnims.RUN]);
                 blend(runW, drawn ? runW * 0.8F : runW);
             }
         }
@@ -155,104 +179,230 @@ public class SeaLordModel extends EntityModel<SeaLordEntity> {
         int action = e.action();
         float at = action >= 0 ? e.actionTime(partial) : 0.0F;
         if (action >= 0 && at < SeaLordAnims.LENGTH[action] && !dying) {
-            sample(action, at, tmp, tmpOff);
+            sampleMesh(action, at);
             blend(1.0F, 1.0F);
         }
         if (dying) {
-            sample(SeaLordAnims.DEATH, e.deathTime - 1 + partial, tmp, tmpOff);
+            sampleMesh(SeaLordAnims.DEATH, e.deathTime - 1 + partial);
             blend(1.0F, 1.0F);
         } else if (e.hurtTime > 0) {
-            sample(SeaLordAnims.HURT, 10 - e.hurtTime + partial, tmp, tmpOff);
+            sampleMesh(SeaLordAnims.HURT, 10 - e.hurtTime + partial);
             for (int i = 0; i < n * 3; i++) base[i] += tmp[i];
         }
-        for (int b = 0; b < n; b++) {
-            ModelPart p = bones[b];
-            p.xRot += base[b * 3];
-            p.yRot += base[b * 3 + 1];
-            p.zRot += base[b * 3 + 2];
-            p.x += baseOff[b * 3];
-            p.y += baseOff[b * 3 + 1];
-            p.z += baseOff[b * 3 + 2];
-        }
+        System.arraycopy(base, 0, rot, 0, n * 3);
+        System.arraycopy(baseOff, 0, off, 0, n * 3);
+        java.util.Arrays.fill(shown, true);
         if (!dying) {
             // breathing: the chest rises, the shoulders with it
             float breath = Mth.sin(age * 0.065F);
-            bones[chest].xRot -= breath * 0.022F;
-            bones[index.get("shoulder_r")].zRot -= breath * 0.02F;
-            bones[index.get("shoulder_l")].zRot += breath * 0.02F;
+            rot[chest * 3] -= breath * 0.022F;
+            rot[shoulderR * 3 + 2] -= breath * 0.02F;
+            rot[shoulderL * 3 + 2] += breath * 0.02F;
             // where he looks: the neck takes a third
             float yaw = Mth.clamp(headYaw, -70.0F, 70.0F) * Mth.DEG_TO_RAD, pitch = Mth.clamp(headPitch, -40.0F, 40.0F) * Mth.DEG_TO_RAD;
-            bones[neck].yRot += yaw * 0.35F;
-            bones[head].yRot += yaw * 0.65F;
-            bones[neck].xRot += pitch * 0.3F;
-            bones[head].xRot += pitch * 0.7F;
+            rot[neck * 3 + 1] += yaw * 0.35F;
+            rot[head * 3 + 1] += yaw * 0.65F;
+            rot[neck * 3] += pitch * 0.3F;
+            rot[head * 3] += pitch * 0.7F;
         }
         // the epaulettes stay level on the shoulders whatever the arms do
-        bones[epR].xRot = -base[armR * 3] * 0.75F;
-        bones[epR].yRot = -base[armR * 3 + 1] * 0.5F;
-        bones[epR].zRot = -base[armR * 3 + 2] * 0.75F;
-        bones[epL].xRot = -base[armL * 3] * 0.75F;
-        bones[epL].yRot = -base[armL * 3 + 1] * 0.5F;
-        bones[epL].zRot = -base[armL * 3 + 2] * 0.75F;
+        for (int[] ea : new int[][]{{epR, armR}, {epL, armL}}) {
+            rot[ea[0] * 3] = -base[ea[1] * 3] * 0.75F;
+            rot[ea[0] * 3 + 1] = -base[ea[1] * 3 + 1] * 0.5F;
+            rot[ea[0] * 3 + 2] = -base[ea[1] * 3 + 2] * 0.75F;
+        }
         // the sabre: out of the scabbard from the moment his hand closes on it when drawing, back in it when sheathing
         boolean inHand = drawn;
         if (action == SeaLordEntity.DRAW && at < 9.0F) inHand = false;
         if (action == SeaLordEntity.SHEATHE && at < 19.0F && !dying) inHand = true;
-        bones[sabre].visible = inHand;
-        bones[hilt].visible = !inHand;
+        shown[sabre] = inHand;
+        shown[hilt] = !inHand;
 
         // ---- secondary motion
-        float lean = bones[pelvis].xRot + bones[torso].xRot + bones[chest].xRot + bones[neck].xRot + bones[head].xRot;
-        cloth.lastTwistInput = bones[torso].yRot + bones[pelvis].yRot + bones[chest].yRot;
+        float lean = rot[pelvis * 3] + rot[torso * 3] + rot[chest * 3] + rot[neck * 3] + rot[head * 3];
+        cloth.lastTwistInput = rot[torso * 3 + 1] + rot[pelvis * 3 + 1] + rot[chest * 3 + 1];
         float time = age / 20.0F;
         // hair and beard hang down whatever the head does, and sway
-        bones[hairBack].xRot += -lean * 0.6F + cloth.drag * 0.35F + Mth.sin(time * 1.7F) * 0.025F;
-        bones[hairLow].xRot += cloth.drag * 0.25F + Mth.sin(time * 2.3F + 1.0F) * 0.04F;
-        bones[hairBack].zRot += cloth.turn * 0.5F;
-        bones[beardMid].xRot += -lean * 0.75F + Mth.sin(time * 1.9F) * 0.02F;
-        bones[beardTip].xRot += cloth.drag * 0.15F + Mth.sin(time * 2.6F + 0.7F) * 0.035F;
-        bones[beardMid].zRot += cloth.turn * 0.4F;
-        bones[fringeR].xRot = -bones[epR].xRot - bones[armR].xRot;
-        bones[fringeL].xRot = -bones[epL].xRot - bones[armL].xRot;
+        rot[hairBack * 3] += -lean * 0.6F + cloth.drag * 0.35F + Mth.sin(time * 1.7F) * 0.025F;
+        rot[hairLow * 3] += cloth.drag * 0.25F + Mth.sin(time * 2.3F + 1.0F) * 0.04F;
+        rot[hairBack * 3 + 2] += cloth.turn * 0.5F;
+        rot[beardMid * 3] += -lean * 0.75F + Mth.sin(time * 1.9F) * 0.02F;
+        rot[beardTip * 3] += cloth.drag * 0.15F + Mth.sin(time * 2.6F + 0.7F) * 0.035F;
+        rot[beardMid * 3 + 2] += cloth.turn * 0.4F;
         // the skirts, then kept clear of the legs
-        for (int p = 0; p < 6; p++) {
+        for (int p = 0; p < 4; p++) {
             for (int k = 0; k < 3; k++) {
-                ModelPart s = bones[panels[p][k]];
+                int s = panels[p][k];
                 float share = k == 0 ? 0.55F : k == 1 ? 0.3F : 0.25F;
-                s.xRot += cloth.ax[p] * share + Mth.sin(time * 6.0F - k * 1.2F + p) * 0.04F * Math.min(1.0F, Math.abs(cloth.drag) * 3.0F);
-                s.zRot += cloth.az[p] * share;
-                if (k == 0) s.xRot -= lean * 0.35F;           // the skirts hang when he leans or kneels
+                rot[s * 3] += cloth.ax[p] * share + Mth.sin(time * 6.0F - k * 1.2F + p) * 0.04F * Math.min(1.0F, Math.abs(cloth.drag) * 3.0F);
+                rot[s * 3 + 2] += cloth.az[p] * share;
+                if (k == 0) rot[s * 3] -= lean * 0.35F;           // the skirts hang when he leans or kneels
             }
         }
         clearLeg(0, thighR, true);
         clearLeg(1, thighL, true);
-        clearLeg(4, thighR, false);
-        clearLeg(5, thighL, false);
+        clearLeg(2, thighR, false);
+        clearLeg(3, thighL, false);
     }
 
     /** A front skirt never goes behind the thigh swinging forward, nor a back skirt in front of one swinging back. */
     private void clearLeg(int panel, int thigh, boolean front) {
-        ModelPart top = bones[panels[panel][0]], mid = bones[panels[panel][1]];
-        float leg = bones[thigh].xRot + bones[pelvis].xRot;
+        int top = panels[panel][0], mid = panels[panel][1];
+        float leg = rot[thigh * 3] + rot[pelvis * 3];
         if (front) {
             float max = leg - 0.12F;
-            if (leg < 0.0F && top.xRot > max) {
-                float push = top.xRot - max;
-                top.xRot = max;
-                mid.xRot += push * 0.55F;                     // the lower skirt falls back towards the vertical
+            if (leg < 0.0F && rot[top * 3] > max) {
+                float push = rot[top * 3] - max;
+                rot[top * 3] = max;
+                rot[mid * 3] += push * 0.55F;
             }
         } else {
             float min = leg + 0.12F;
-            if (leg > 0.0F && top.xRot < min) {
-                float push = min - top.xRot;
-                top.xRot = min;
-                mid.xRot -= push * 0.55F;
+            if (leg > 0.0F && rot[top * 3] < min) {
+                float push = min - rot[top * 3];
+                rot[top * 3] = min;
+                rot[mid * 3] -= push * 0.55F;
             }
         }
     }
 
+    // ------------------------------------------------------------------ skinning
+
+    /** The bones' matrices for this pose, then every vertex where its bones take it (model space, blocks). */
+    void skin() {
+        float[] h = mesh.heads;
+        for (int b = 0; b < n; b++) {
+            int p = mesh.parents[b];
+            float tx = (h[b * 3] - (p >= 0 ? h[p * 3] : 0.0F) + off[b * 3]) / 16.0F;
+            float ty = (h[b * 3 + 1] - (p >= 0 ? h[p * 3 + 1] : 0.0F) + off[b * 3 + 1]) / 16.0F;
+            float tz = (h[b * 3 + 2] - (p >= 0 ? h[p * 3 + 2] : 0.0F) + off[b * 3 + 2]) / 16.0F;
+            // local = T * Rz * Ry * Rx
+            float cx = Mth.cos(rot[b * 3]), sx = Mth.sin(rot[b * 3]);
+            float cy = Mth.cos(rot[b * 3 + 1]), sy = Mth.sin(rot[b * 3 + 1]);
+            float cz = Mth.cos(rot[b * 3 + 2]), sz = Mth.sin(rot[b * 3 + 2]);
+            float r00 = cz * cy, r01 = cz * sy * sx - sz * cx, r02 = cz * sy * cx + sz * sx;
+            float r10 = sz * cy, r11 = sz * sy * sx + cz * cx, r12 = sz * sy * cx - cz * sx;
+            float r20 = -sy, r21 = cy * sx, r22 = cy * cx;
+            int o = b * 12;
+            if (p < 0) {
+                world[o] = r00; world[o + 1] = r01; world[o + 2] = r02; world[o + 3] = tx;
+                world[o + 4] = r10; world[o + 5] = r11; world[o + 6] = r12; world[o + 7] = ty;
+                world[o + 8] = r20; world[o + 9] = r21; world[o + 10] = r22; world[o + 11] = tz;
+            } else {
+                int q = p * 12;
+                for (int row = 0; row < 3; row++) {
+                    float a0 = world[q + row * 4], a1 = world[q + row * 4 + 1], a2 = world[q + row * 4 + 2], a3 = world[q + row * 4 + 3];
+                    world[o + row * 4] = a0 * r00 + a1 * r10 + a2 * r20;
+                    world[o + row * 4 + 1] = a0 * r01 + a1 * r11 + a2 * r21;
+                    world[o + row * 4 + 2] = a0 * r02 + a1 * r12 + a2 * r22;
+                    world[o + row * 4 + 3] = a0 * tx + a1 * ty + a2 * tz + a3;
+                }
+            }
+            // skin = world * T(-head)
+            float hx = -h[b * 3] / 16.0F, hy = -h[b * 3 + 1] / 16.0F, hz = -h[b * 3 + 2] / 16.0F;
+            for (int row = 0; row < 3; row++) {
+                int r = o + row * 4;
+                skin[r] = world[r];
+                skin[r + 1] = world[r + 1];
+                skin[r + 2] = world[r + 2];
+                skin[r + 3] = world[r] * hx + world[r + 1] * hy + world[r + 2] * hz + world[r + 3];
+            }
+        }
+        float[] pos = mesh.pos, wts = mesh.vWeights;
+        short[] bns = mesh.vBones;
+        int nv = mesh.vertices();
+        for (int v = 0; v < nv; v++) {
+            float x = pos[v * 3] / 16.0F, y = pos[v * 3 + 1] / 16.0F, z = pos[v * 3 + 2] / 16.0F;
+            float ox = 0, oy = 0, oz = 0;
+            for (int k = 0; k < 4; k++) {
+                float w = wts[v * 4 + k];
+                if (w <= 0.0F) continue;
+                int o = bns[v * 4 + k] * 12;
+                ox += w * (skin[o] * x + skin[o + 1] * y + skin[o + 2] * z + skin[o + 3]);
+                oy += w * (skin[o + 4] * x + skin[o + 5] * y + skin[o + 6] * z + skin[o + 7]);
+                oz += w * (skin[o + 8] * x + skin[o + 9] * y + skin[o + 10] * z + skin[o + 11]);
+            }
+            skinned[v * 3] = ox;
+            skinned[v * 3 + 1] = oy;
+            skinned[v * 3 + 2] = oz;
+        }
+    }
+
+    /** Where vertex v is now (model space, blocks). */
+    float sx(int v) {
+        return skinned[v * 3];
+    }
+
+    float sy(int v) {
+        return skinned[v * 3 + 1];
+    }
+
+    float sz(int v) {
+        return skinned[v * 3 + 2];
+    }
+
     @Override
     public void renderToBuffer(PoseStack pose, VertexConsumer buffer, int light, int overlay, float r, float g, float b, float a) {
-        root.render(pose, buffer, light, overlay, r, g, b, a);
+        skin();
+        draw(pose, buffer, light, overlay, r, g, b, a, false);
+    }
+
+    /** The triangles that may glow (eyes, the collar's edge, the blade's crack), with the pose of the last frame. */
+    void renderGlow(PoseStack pose, VertexConsumer buffer, float bright, boolean blade) {
+        draw(pose, buffer, 0xF000F0, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, bright, bright, bright, 1.0F, true, blade);
+    }
+
+    private void draw(PoseStack pose, VertexConsumer buffer, int light, int overlay, float r, float g, float b, float a, boolean glowOnly) {
+        draw(pose, buffer, light, overlay, r, g, b, a, glowOnly, true);
+    }
+
+    private void draw(PoseStack pose, VertexConsumer buffer, int light, int overlay, float r, float g, float b, float a, boolean glowOnly, boolean blade) {
+        Matrix4f m = pose.last().pose();
+        Matrix3f nm = pose.last().normal();
+        short[] tris = mesh.tris;
+        float[] uv = mesh.uvs;
+        int nt = mesh.triangles();
+        for (int t = 0; t < nt; t++) {
+            if (glowOnly && !mesh.glow[t]) continue;
+            int vb = mesh.vis[t];
+            if (vb >= 0 && !shown[vb]) continue;
+            if (glowOnly && !blade && vb == sabre) continue;
+            int i0 = tris[t * 3], i1 = tris[t * 3 + 1], i2 = tris[t * 3 + 2];
+            float x0 = sx(i0), y0 = sy(i0), z0 = sz(i0);
+            float ax = sx(i1) - x0, ay = sy(i1) - y0, az = sz(i1) - z0;
+            float bx = sx(i2) - x0, by = sy(i2) - y0, bz = sz(i2) - z0;
+            float nx = ay * bz - az * by, ny = az * bx - ax * bz, nz = ax * by - ay * bx;
+            float len = Mth.sqrt(nx * nx + ny * ny + nz * nz);
+            if (len < 1.0E-9F) continue;
+            nx /= len;
+            ny /= len;
+            nz /= len;
+            int u = t * 6;
+            vertex(buffer, m, nm, i0, uv[u], uv[u + 1], light, overlay, r, g, b, a, nx, ny, nz);
+            vertex(buffer, m, nm, i1, uv[u + 2], uv[u + 3], light, overlay, r, g, b, a, nx, ny, nz);
+            vertex(buffer, m, nm, i2, uv[u + 4], uv[u + 5], light, overlay, r, g, b, a, nx, ny, nz);
+            vertex(buffer, m, nm, i2, uv[u + 4], uv[u + 5], light, overlay, r, g, b, a, nx, ny, nz);    // quads: the last corner twice
+        }
+    }
+
+    private void vertex(VertexConsumer buffer, Matrix4f m, Matrix3f nm, int v, float u, float w, int light, int overlay, float r, float g, float b, float a,
+                        float nx, float ny, float nz) {
+        buffer.vertex(m, sx(v), sy(v), sz(v)).color(r, g, b, a).uv(u, w).overlayCoords(overlay).uv2(light).normal(nm, nx, ny, nz).endVertex();
+    }
+
+    /** Model-space position (blocks) of the points along the blade, last frame: guard to point. */
+    float[] bladeLine() {
+        int[] line = mesh.bladeLine;
+        float[] out = new float[line.length * 3];
+        for (int i = 0; i < line.length; i++) {
+            out[i * 3] = sx(line[i]);
+            out[i * 3 + 1] = sy(line[i]);
+            out[i * 3 + 2] = sz(line[i]);
+        }
+        return out;
+    }
+
+    boolean sabreShown() {
+        return shown[sabre];
     }
 }

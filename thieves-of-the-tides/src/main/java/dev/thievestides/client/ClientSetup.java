@@ -22,6 +22,7 @@ public final class ClientSetup {
     @SubscribeEvent
     public static void setup(FMLClientSetupEvent event) {
         CannonClient.hookEpicFight();
+        AutoShot.init();
         event.enqueueWork(() -> {
             // One coin, a few coins or a pile, depending on the size of the stack.
             ItemProperties.register(ThievesTides.DOUBLOON.get(), ThievesTides.id("count"), (stack, level, entity, seed) -> stack.getCount() / 64.0F);
@@ -62,7 +63,6 @@ public final class ClientSetup {
         event.registerLayerDefinition(SeafarerRenderer.layer("merchant"), SeafarerMeshes::merchant);
         event.registerLayerDefinition(SeafarerRenderer.layer("copix"), SeafarerMeshes::copix);
         event.registerLayerDefinition(ArtistRenderer.LAYER, ArtistMeshes::artist);
-        event.registerLayerDefinition(SeaLordRenderer.LAYER, SeaLordMeshes::seaLord);
     }
 
     @SubscribeEvent
