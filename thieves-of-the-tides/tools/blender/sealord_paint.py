@@ -71,12 +71,14 @@ def paint_mat(name, pos, nrm, attr, texel):
         patch = vnoise(pos, 0.07, 2) * 0.65 + vnoise(pos, 0.22, 8) * 0.35
         teal = patch < low * 0.5
         base[teal] = mixc((30, 54, 58), (44, 84, 82), grain[teal] * 0.6 + blot[teal] * 0.4)
+        glow[teal] = base[teal] * 0.35                 # the sea in his coat shines faintly in the dark
         # and a few spots higher up
         spot = (vnoise(pos, 0.06, 9) > 0.97) & (grain > 0.5)
         base[spot] = mixc(base[spot], (40, 74, 76), 0.6)
         return base, glow
     if name == "lining" or name == "collar_glow":
         base = mixc(np.array(LINING) * 0.7, np.array(LINING) * 1.1, blot * 0.5 + grain * 0.5)
+        glow = base * 0.3
         if name == "collar_glow":
             base = mixc((50, 170, 156), (96, 220, 204), grain)
             glow = base * 0.45
@@ -146,6 +148,7 @@ def paint_mat(name, pos, nrm, attr, texel):
         base = mixc((20, 23, 28), (36, 40, 46), grain * 0.7 + blot * 0.3)
         sea = np.clip((across - 0.35) / 0.55, 0, 1) * (0.55 + 0.45 * grain)
         base = mixc(base, (40, 130, 124), sea)
+        glow = np.asarray(base, float) * (sea * 0.45)[:, None]
         base[across > 0.97] = mixc((140, 150, 156), (190, 198, 204), grain[across > 0.97])
         # the crack: a jagged glowing line on the flat, from near the guard towards the middle
         path = 0.5 + 0.1 * np.sin(along * 23.0) + 0.06 * np.sin(along * 61.0 + 1.0)

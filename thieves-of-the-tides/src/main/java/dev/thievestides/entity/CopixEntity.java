@@ -211,19 +211,28 @@ public class CopixEntity extends PirateCaptainEntity implements Merchant {
             }
             if (throne == null) return;
         }
-        // he walks up to the front of it (the throne itself is solid), then sits down
+        // he walks up to the front of it (the throne itself is solid), then sits down; close to it and not getting any
+        // closer (a step, a guard in the way), he just takes his seat
         Vec3 seat = Vec3.atBottomCenterOf(throne);
         net.minecraft.core.Direction face = level().getBlockState(throne).getValue(dev.thievestides.block.DecorBlock.FACING);
         Vec3 front = Vec3.atBottomCenterOf(throne.relative(face));
         double d = position().distanceTo(seat);
         double fx = getX() - front.x, fz = getZ() - front.z;
-        if (d < 2.6 || fx * fx + fz * fz < 1.6 * 1.6 && Math.abs(getY() - front.y) < 1.5) {
+        boolean near = d < 2.6 || fx * fx + fz * fz < 1.6 * 1.6 && Math.abs(getY() - front.y) < 1.5;
+        if (d < 7.0 && Math.abs(d - throneDist) < 0.1) throneStill++;
+        else throneStill = 0;
+        throneDist = d;
+        if (near || throneStill >= 3) {
             getNavigation().stop();
+            throneStill = 0;
             SeatEntity.sit(this, throne);
         } else if (d < 32.0) {
             getNavigation().moveTo(front.x, front.y, front.z, 0.9);
         }
     }
+
+    private int throneStill;
+    private double throneDist;
 
     @Override
     protected void customServerAiStep() {
