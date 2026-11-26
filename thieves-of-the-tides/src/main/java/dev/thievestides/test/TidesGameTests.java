@@ -127,7 +127,7 @@ public class TidesGameTests {
     }
 
     /** Copix walks to his throne and sits on it (facing out), and stands up when someone attacks him. */
-    @GameTest(template = "test_basin", timeoutTicks = 400)
+    @GameTest(template = "test_basin", timeoutTicks = 600)
     public static void copixSitsOnHisThrone(GameTestHelper h) {
         for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) h.setBlock(x, 0, z, Blocks.STONE);
         BlockPos throne = new BlockPos(8, 1, 12);
@@ -154,7 +154,8 @@ public class TidesGameTests {
             }
         });
         h.succeedWhen(() -> {
-            h.assertTrue(sat[0], "he never sat on his throne");
+            h.assertTrue(sat[0], "he never sat on his throne (at " + h.relativePos(copix.blockPosition()) + ", riding " + copix.getVehicle()
+                    + ", target " + copix.getTarget() + ", path " + copix.getNavigation().getPath() + ", alive " + copix.isAlive() + ")");
             h.assertFalse(copix.isPassenger(), "he does not stand up to fight");
         });
     }

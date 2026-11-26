@@ -216,7 +216,8 @@ public class CopixEntity extends PirateCaptainEntity implements Merchant {
         net.minecraft.core.Direction face = level().getBlockState(throne).getValue(dev.thievestides.block.DecorBlock.FACING);
         Vec3 front = Vec3.atBottomCenterOf(throne.relative(face));
         double d = position().distanceTo(seat);
-        if (d < 2.6 || position().distanceTo(front) < 1.2) {
+        double fx = getX() - front.x, fz = getZ() - front.z;
+        if (d < 2.6 || fx * fx + fz * fz < 1.6 * 1.6 && Math.abs(getY() - front.y) < 1.5) {
             getNavigation().stop();
             SeatEntity.sit(this, throne);
         } else if (d < 32.0) {
@@ -228,7 +229,7 @@ public class CopixEntity extends PirateCaptainEntity implements Merchant {
     protected void customServerAiStep() {
         super.customServerAiStep();
         LivingEntity target = getTarget();
-        if (target == null && tradingPlayer == null && dashTicks == 0 && tickCount % 20 == 7) toThrone();
+        if (target == null && tradingPlayer == null && dashTicks == 0 && tickCount % 10 == 7) toThrone();
         if (dashTicks > 0) {
             dashTicks--;
             move(MoverType.SELF, dashDir.scale(DASH_SPEED));
