@@ -657,6 +657,7 @@ L.update({
     "commands.thieves_tides.sealord.spawned": ('The Lord of the Seas stands before you (calm: /tides sealord calm off to let him fight).', "Le Seigneur des Mers se dresse devant toi (calme : /tides sealord calm off pour qu'il se batte)."),
     "commands.thieves_tides.sealord.none": ('No Lord of the Seas within 64 blocks.', 'Aucun Seigneur des Mers à moins de 64 blocs.'),
     "commands.thieves_tides.sealord.done": ('Done.', "C'est fait."),
+    "block.thieves_tides.copix_throne": ("Copix's Throne", 'Trône de Copix'),
     "gui.thieves_tides.logbook.page1": ("⚓ The Navy's Esteem", "⚓ L'estime de la Marine"),
     "gui.thieves_tides.logbook.page2": ("☠ The Brethren of the Coast", "☠ Les Frères de la Côte"),
     "gui.thieves_tides.logbook.brethren": ("☠ The Brethren of the Coast", "☠ Les Frères de la Côte"),

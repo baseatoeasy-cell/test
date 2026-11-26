@@ -330,6 +330,27 @@ def furniture():
     els = [ebox((0, 7, 3), (16, 8.5, 13), "w"), ebox((1, 0, 4), (3, 7, 12), "d"), ebox((13, 0, 4), (15, 7, 12), "d"), ebox((3, 2, 7), (13, 3, 9), "d"),
            ebox((0.5, 8.5, 3.5), (15.5, 9, 12.5), "c")]
     out["tavern_bench"] = {"parent": "minecraft:block/block", "textures": W, "elements": els}
+    # Copix's throne, built to his size (he is drawn half as big again as a man): the seat 12 px high and deep enough
+    # for his hips 2 px in front of the middle, his back against the cushion of the back, the armrests outside his
+    # arms (2.2 blocks wide), a footstool under his boots; dark wood, red cushions, gold
+    T = dict(W, g="minecraft:block/gold_block")
+    els = [ebox((-10, 0, -1), (26, 2, 17), "d"),                                     # the plinth
+           ebox((-5.5, 2, 0), (21.5, 10, 14), "w"), ebox((-5.5, 9.4, -0.4), (21.5, 10.2, 14), "g"),
+           ebox((-5, 10, 0.5), (21, 12, 10.5), "c"),                                  # the seat cushion
+           ebox((-5.5, 2, 10.5), (21.5, 29, 15), "d"), ebox((-3, 13, 9.8), (19, 27.5, 10.5), "c"),   # the back
+           ebox((-7, 29, 9.5), (23, 32, 16), "g"), ebox((-6, 27.5, 10), (22, 29, 15.5), "w"),        # its gilt crest
+           ebox((-7, 2, 10), (-5, 30, 16), "g"), ebox((21, 2, 10), (23, 30, 16), "g")]                # gilt posts
+    for (x0, x1) in ((-9.5, -5.5), (21.5, 25.5)):                                      # armrests, scrolled ends
+        els += [ebox((x0, 2, 1), (x1, 20, 13), "d"), ebox((x0 - 0.5, 20, 0.5), (x1 + 0.5, 21.5, 13.5), "g"),
+                ebox((x0 - 0.5, 13, -1.5), (x1 + 0.5, 22, 1.5), "g"), ebox((x0, 2, -1), (x1, 13, 1), "d")]
+    els += [ebox((-3, 0, -15), (19, 7, -5), "d"), ebox((-2.5, 7, -14.5), (18.5, 9, -5.5), "c"),      # the footstool
+            ebox((-3.3, 6, -15.3), (19.3, 7, -4.7), "g")]
+    out["copix_throne"] = {"parent": "minecraft:block/block", "textures": T, "elements": els,
+                           "display": {"gui": {"rotation": [30, 210, 0], "translation": [0, -2, 0], "scale": [0.45, 0.45, 0.45]},
+                                       "ground": {"translation": [0, 2, 0], "scale": [0.25, 0.25, 0.25]},
+                                       "fixed": {"scale": [0.5, 0.5, 0.5]},
+                                       "thirdperson_righthand": {"rotation": [75, 45, 0], "translation": [0, 2.5, 0], "scale": [0.25, 0.25, 0.25]},
+                                       "firstperson_righthand": {"rotation": [0, 45, 0], "scale": [0.25, 0.25, 0.25]}}}
     return out
 
 
@@ -384,7 +405,7 @@ def write():
         w(os.path.join(A, "models", "block", name + ".json"), m)
     w(os.path.join(A, "models", "block", "piano_part.json"), {"textures": {"particle": M + "block/piano_black"}, "elements": []})
     rot = {"north": 0, "east": 90, "south": 180, "west": 270}
-    for name in ("rum_barrel", "rope_coil", "hanging_cage", "fishing_net", "bounty_poster", "tavern_table", "tavern_chair", "bar_stool", "tavern_bench"):
+    for name in ("rum_barrel", "rope_coil", "hanging_cage", "fishing_net", "bounty_poster", "tavern_table", "tavern_chair", "bar_stool", "tavern_bench", "copix_throne"):
         w(os.path.join(A, "blockstates", name + ".json"),
           {"variants": {"facing=%s" % f: ({"model": M + "block/" + name, "y": r} if r else {"model": M + "block/" + name}) for f, r in rot.items()}})
         w(os.path.join(A, "models", "item", name + ".json"), {"parent": M + "block/" + name})

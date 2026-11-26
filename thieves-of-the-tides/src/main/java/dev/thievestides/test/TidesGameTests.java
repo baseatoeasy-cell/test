@@ -126,6 +126,39 @@ public class TidesGameTests {
         });
     }
 
+    /** Copix walks to his throne and sits on it (facing out), and stands up when someone attacks him. */
+    @GameTest(template = "test_basin", timeoutTicks = 400)
+    public static void copixSitsOnHisThrone(GameTestHelper h) {
+        for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) h.setBlock(x, 0, z, Blocks.STONE);
+        BlockPos throne = new BlockPos(8, 1, 12);
+        h.setBlock(throne, ThievesTides.COPIX_THRONE.get().defaultBlockState()
+                .setValue(dev.thievestides.block.DecorBlock.FACING, net.minecraft.core.Direction.SOUTH));
+        dev.thievestides.entity.CopixEntity copix = h.spawn(ThievesTides.COPIX.get(), 8.5F, 1.0F, 4.5F);
+        copix.settle(h.absolutePos(new BlockPos(8, 1, 6)), new long[0]);
+        boolean[] sat = {false};
+        int[] seated = {0};
+        h.onEachTick(() -> {
+            if (!sat[0] && copix.getVehicle() instanceof dev.thievestides.entity.SeatEntity seat && ++seated[0] >= 5) {
+                h.assertTrue(seat.blockPosition().equals(h.absolutePos(throne)), "he sits somewhere else: " + seat.blockPosition());
+                // his hips 1.155 above his feet at a model scale of 1.54, his thighs 0.19 thick under them
+                BlockPos at = h.absolutePos(throne);
+                double thighs = copix.getY() + 1.155 - 0.19;
+                double cushion = at.getY() + 12.0 / 16.0;
+                h.assertTrue(Math.abs(thighs - cushion) < 0.12, "his thighs are not on the cushion (" + (thighs - cushion) + ")");
+                h.assertTrue(Math.abs(copix.getX() - (at.getX() + 0.5)) < 0.05 && Math.abs(copix.getZ() - (at.getZ() + 0.625)) < 0.05,
+                        "he does not sit in the middle of the seat: " + copix.position());
+                h.assertTrue(Math.abs(net.minecraft.util.Mth.wrapDegrees(copix.yBodyRot)) < 5.0F, "he does not face the hall: " + copix.yBodyRot);
+                sat[0] = true;
+                var foe = h.spawn(net.minecraft.world.entity.EntityType.VILLAGER, 3.5F, 1.0F, 3.5F);
+                copix.setTarget(foe);
+            }
+        });
+        h.succeedWhen(() -> {
+            h.assertTrue(sat[0], "he never sat on his throne");
+            h.assertFalse(copix.isPassenger(), "he does not stand up to fight");
+        });
+    }
+
     @GameTest(template = "test_basin", timeoutTicks = 400)
     public static void pirateInCornerClimbsOut(GameTestHelper h) {
         // the screen of 25/11: against the side of a landing, in the corner with the quay wall

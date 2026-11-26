@@ -18,7 +18,7 @@ import org.jetbrains.annotations.Nullable;
 public class SeafarerModel<T extends Mob & Seafarer> extends HumanoidModel<T> {
     private static final int BEARD = 1, PONY = 2, EARRING = 4, FEATHER = 8, ONE_ARM = 32;
     @Nullable private final ModelPart beard, ponytail, earring, feather, feather2, cape, tailBack, tailL, tailR, tailFl, tailFr, sashTail,
-            knotR, knotL, sheathed, holstered, bottle, musketBack, scabbard, pack, stump, rags, fiddle, bow, lute, luteNeck, swig, swigR;
+            knotR, knotL, sheathed, holstered, bottle, musketBack, scabbard, pack, stump, rags, ragSide, fiddle, bow, lute, luteNeck, swig, swigR;
     private int flags;
     private boolean marineSword;
 
@@ -54,6 +54,7 @@ public class SeafarerModel<T extends Mob & Seafarer> extends HumanoidModel<T> {
         lute = opt(body, "lute");
         luteNeck = opt(body, "lute_neck");
         rags = opt(body, "rags");
+        ragSide = opt(body, "rag_side");
     }
 
     @Nullable
@@ -200,9 +201,11 @@ public class SeafarerModel<T extends Mob & Seafarer> extends HumanoidModel<T> {
         body.xRot = 0.0F;
         leftArmPose = entity.getOffhandItem().isEmpty() ? ArmPose.EMPTY : ArmPose.ITEM;
         attackTime = 0.0F;
-        for (ModelPart part : new ModelPart[]{cape, tailBack, tailL, tailR, tailFl, tailFr, sashTail, knotR, knotL, feather, feather2, rags}) {
+        for (ModelPart part : new ModelPart[]{cape, tailBack, tailL, tailR, tailFl, tailFr, sashTail, knotR, knotL, feather, feather2, rags, ragSide, scabbard}) {
             if (part != null) part.resetPose();
         }
+        show(rags, true);
+        show(ragSide, true);
         super.setupAnim(entity, limbSwing, limbSwingAmount, age, headYaw, headPitch);
 
         // ---- gear that depends on the variant and on what is in the hands
@@ -428,7 +431,38 @@ public class SeafarerModel<T extends Mob & Seafarer> extends HumanoidModel<T> {
             default -> {
             }
         }
+        if (riding && entity instanceof dev.thievestides.entity.CopixEntity) throne(age);
         hat.copyFrom(head);
+    }
+
+    /**
+     * Copix on his throne (SeatEntity puts his thighs on the cushion): settled back against it, the legs out to his
+     * footstool and a little apart, the hand on his knee; what hangs from his belt is laid along his thigh or under him.
+     */
+    private void throne(float age) {
+        float breathe = Mth.sin(age * 0.06F);
+        body.xRot = 0.0F;
+        body.yRot = 0.0F;
+        body.zRot = 0.0F;
+        rightLeg.xRot = -1.4F;
+        leftLeg.xRot = -1.4F;
+        rightLeg.yRot = 0.16F;
+        leftLeg.yRot = -0.16F;
+        rightLeg.zRot = 0.0F;
+        leftLeg.zRot = 0.0F;
+        rightArm.xRot = -0.88F + breathe * 0.02F;
+        rightArm.yRot = 0.1F;
+        rightArm.zRot = 0.12F;
+        leftArm.xRot = -0.88F;
+        leftArm.yRot = -0.1F;
+        leftArm.zRot = -0.12F;
+        if (scabbard != null) {
+            scabbard.xRot = -1.36F;
+            scabbard.zRot = -0.08F;
+        }
+        if (sashTail != null) sashTail.xRot = -1.35F;
+        show(rags, false);
+        show(ragSide, false);
     }
 
     /** Turns the shoulders like a vanilla swing does: the arms follow the body. */

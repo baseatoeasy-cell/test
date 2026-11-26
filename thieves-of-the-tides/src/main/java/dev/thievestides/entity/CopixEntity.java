@@ -193,10 +193,38 @@ public class CopixEntity extends PirateCaptainEntity implements Merchant {
 
     // ------------------------------------------------------------------ the dash
 
+    /** His throne on the dais of his hall (found near his home), where he sits when nothing calls him away. */
+    @Nullable private BlockPos throne;
+    private int throneSearch;
+
+    private void toThrone() {
+        if (isPassenger() || home == null) return;
+        if (throne == null || !level().getBlockState(throne).is(dev.thievestides.ThievesTides.COPIX_THRONE.get())) {
+            throne = null;
+            if (--throneSearch > 0) return;
+            throneSearch = 10;
+            for (BlockPos p : BlockPos.betweenClosed(home.offset(-8, -3, -10), home.offset(8, 4, 10))) {
+                if (level().getBlockState(p).is(dev.thievestides.ThievesTides.COPIX_THRONE.get())) {
+                    throne = p.immutable();
+                    break;
+                }
+            }
+            if (throne == null) return;
+        }
+        Vec3 seat = Vec3.atBottomCenterOf(throne);
+        double d = position().distanceTo(seat);
+        if (d < 3.5) {
+            SeatEntity.sit(this, throne);
+        } else if (d < 32.0) {
+            getNavigation().moveTo(seat.x, seat.y, seat.z, 0.9);
+        }
+    }
+
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
         LivingEntity target = getTarget();
+        if (target == null && tradingPlayer == null && dashTicks == 0 && tickCount % 20 == 7) toThrone();
         if (dashTicks > 0) {
             dashTicks--;
             move(MoverType.SELF, dashDir.scale(DASH_SPEED));

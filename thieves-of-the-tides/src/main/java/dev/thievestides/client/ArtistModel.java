@@ -183,13 +183,13 @@ public class ArtistModel extends HumanoidModel<CabaretArtistEntity> {
 
     /**
      * In Da Club (90 bpm): her own dance. Eight beats bent forward, hands on the thighs, the hips bouncing twice a beat
-     * (a twerk), then four beats upright, the hips swaying and one hand in the air. Returns the skirt's flare.
+     * (a twerk), then eight beats upright shaking the shoulders and the chest (a shimmy), and again. Returns the skirt's flare.
      * The body leans about the neck (HumanoidModel), so the hips go back by themselves; the legs and the arms are moved
      * to stay attached to it.
      */
     private float party(float age) {
         float b = age / (20.0F * 60.0F / 90.0F);
-        float cycle = b % 12.0F;
+        float cycle = b % 16.0F;
         float s = Mth.sin(b * Mth.PI);
         if (cycle < 8.0F) {
             float in = Mth.clamp(cycle * 2.0F, 0.0F, 1.0F) * Mth.clamp((8.0F - cycle) * 2.0F, 0.0F, 1.0F);   // eases in and out of the crouch
@@ -219,19 +219,24 @@ public class ArtistModel extends HumanoidModel<CabaretArtistEntity> {
             leftArm.zRot = -0.32F * in;
             return pop * 0.3F * in;
         }
-        // upright: hips swaying from side to side, one hand up, waving
+        // upright, the chest out: a shimmy, the shoulders shaking fast (four times a beat), hands by the hips
         float u = cycle - 8.0F;
-        float in = Mth.clamp(u * 2.0F, 0.0F, 1.0F) * Mth.clamp((4.0F - u) * 2.0F, 0.0F, 1.0F);
-        body.zRot = -s * 0.12F * in;
-        rightLeg.zRot = Math.max(0.0F, s) * 0.15F * in;
-        leftLeg.zRot = Math.min(0.0F, s) * 0.15F * in;
-        rightArm.xRot = -2.8F * in;
-        rightArm.zRot = (0.15F + Mth.sin(b * Mth.PI * 0.5F) * 0.3F) * in;
-        leftArm.xRot = -0.2F * in;
-        leftArm.zRot = (-0.45F + s * 0.1F) * in;
-        head.zRot = s * 0.08F * in;
-        head.xRot = -0.1F * in;
-        return Math.abs(s) * 0.25F * in;
+        float in = Mth.clamp(u * 2.0F, 0.0F, 1.0F) * Mth.clamp((8.0F - u) * 2.0F, 0.0F, 1.0F);
+        float shake = Mth.sin(b * Mth.PI * 4.0F);
+        body.xRot = -0.08F * in;
+        body.yRot = shake * 0.15F * in;
+        body.zRot = Mth.sin(b * Mth.PI * 0.5F) * 0.05F * in;
+        rightArm.xRot = (-0.25F - shake * 0.25F) * in;
+        leftArm.xRot = (-0.25F + shake * 0.25F) * in;
+        rightArm.zRot = 0.55F * in;
+        leftArm.zRot = -0.55F * in;
+        rightArm.z = -shake * 0.6F * in;
+        leftArm.z = shake * 0.6F * in;
+        rightLeg.zRot = 0.08F * in;
+        leftLeg.zRot = -0.08F * in;
+        head.yRot = -shake * 0.06F * in;
+        head.xRot = (0.05F + Math.abs(s) * 0.06F) * in;
+        return Math.abs(shake) * 0.1F * in;
     }
 
     private void dance(float b) {

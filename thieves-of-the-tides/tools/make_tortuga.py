@@ -1806,9 +1806,9 @@ def lair(p, L):
         for z in range(z0 + 1, z0 + 5):
             p.set(x, y + 1, z, "minecraft:polished_blackstone_bricks")
         p.set(x, y + 1, z0 + 5, "minecraft:polished_blackstone_brick_stairs[facing=north,half=bottom]")
-    p.set(0, y + 2, z0 + 2, "minecraft:dark_oak_stairs[facing=south,half=bottom]")
-    p.set(-1, y + 2, z0 + 2, "minecraft:gold_block")
-    p.set(1, y + 2, z0 + 2, "minecraft:gold_block")
+    p.set(0, y + 2, z0 + 2, "thieves_tides:copix_throne[facing=south]")      # he sits facing his hall
+    p.set(-2, y + 2, z0 + 2, "minecraft:gold_block")
+    p.set(2, y + 2, z0 + 2, "minecraft:gold_block")
     p.set(0, y + 2, z0 + 1, "minecraft:gold_block")
     p.set(0, y + 3, z0 + 1, "minecraft:gold_block")
     p.set(0, y + 4, z0 + 1, "minecraft:wither_skeleton_skull[rotation=8]" if False else "minecraft:skeleton_skull[rotation=0]")

@@ -605,6 +605,7 @@
   "commands.thieves_tides.sealord.spawned": "The Lord of the Seas stands before you (calm: /tides sealord calm off to let him fight).",
   "commands.thieves_tides.sealord.none": "No Lord of the Seas within 64 blocks.",
   "commands.thieves_tides.sealord.done": "Done.",
+  "block.thieves_tides.copix_throne": "Copix's Throne",
   "gui.thieves_tides.logbook.page1": "⚓ The Navy's Esteem",
   "gui.thieves_tides.logbook.page2": "☠ The Brethren of the Coast",
   "gui.thieves_tides.logbook.brethren": "☠ The Brethren of the Coast",

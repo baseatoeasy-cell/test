@@ -411,7 +411,7 @@ SEE_THROUGH = ("glass", "leaves", "chest", "lectern", "anvil", "cauldron", "bed"
                "chain", "iron_bars", "pane", "fence", "fence_gate", "wall", "banner", "carpet", "ladder", "campfire", "sleeping_bag",
                "flower_pot", "globe", "sack", "candle", "end_rod", "torch", "sign", "button", "pressure_plate", "rail", "lever",
                "brewing_stand", "enchanting_table", "stonecutter", "grindstone", "bell", "conduit", "scaffolding", "water", "war_table",
-               "light", "tavern_table", "tavern_chair", "bar_stool", "tavern_bench", "piano", "rum_barrel", "rope_coil", "hanging_cage",
+               "light", "tavern_table", "tavern_chair", "bar_stool", "tavern_bench", "copix_throne", "piano", "rum_barrel", "rope_coil", "hanging_cage",
                "fishing_net", "bounty_poster", "stairs", "slab", "jar", "awning", "bunting", "sconce", "trapdoor", "potted", "skull", "head",
                "hammock", "treasure_pile", "cannonball", "rope", "item_shelf", "notice_board", "cage")
 

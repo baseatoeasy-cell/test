@@ -13,14 +13,26 @@ import net.minecraft.world.phys.BlockHitResult;
 public class SeatBlock extends DecorBlock {
     private final double seat;
 
+    private final double forward;
+
     /** @param seat height of the seat in pixels */
     public SeatBlock(Properties props, double[] box, double seat) {
+        this(props, box, seat, 0.0);
+    }
+
+    /** @param forward how far in front of the block's middle the sitter's hips are, in pixels */
+    public SeatBlock(Properties props, double[] box, double seat, double forward) {
         super(props, box, false, true);
         this.seat = seat / 16.0;
+        this.forward = forward / 16.0;
     }
 
     public double seatHeight() {
         return seat;
+    }
+
+    public double forward() {
+        return forward;
     }
 
     @Override

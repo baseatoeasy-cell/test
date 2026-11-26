@@ -166,6 +166,9 @@ public class ThievesTides {
             BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.0F).sound(SoundType.WOOD).noOcclusion().isValidSpawn((st, l, p, t) -> false), new double[]{3, 0, 3, 13, 12, 13}, 12));
     public static final RegistryObject<Block> TAVERN_BENCH = BLOCKS.register("tavern_bench", () -> new dev.thievestides.block.SeatBlock(
             BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.0F).sound(SoundType.WOOD).noOcclusion().isValidSpawn((st, l, p, t) -> false), new double[]{0, 0, 3, 16, 8, 13}, 8));
+    /** Copix's throne, built to his size: he sits on it in his hall when nothing calls him away. */
+    public static final RegistryObject<Block> COPIX_THRONE = BLOCKS.register("copix_throne", () -> new dev.thievestides.block.SeatBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(3.0F, 6.0F).sound(SoundType.WOOD).noOcclusion().isValidSpawn((st, l, p, t) -> false), new double[]{0, 0, 0, 16, 12, 16}, 12, 2));
     /** The cabaret's grand piano (2 by 2 blocks). */
     public static final RegistryObject<Block> PIANO = BLOCKS.register("piano", () -> new dev.thievestides.block.PianoBlock(
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(2.5F).sound(SoundType.WOOD).noOcclusion()));
@@ -188,6 +191,7 @@ public class ThievesTides {
     public static final RegistryObject<Item> BOUNTY_POSTER_ITEM = ITEMS.register("bounty_poster", () -> new BlockItem(BOUNTY_POSTER.get(), new Item.Properties()));
     public static final RegistryObject<Item> TAVERN_TABLE_ITEM = ITEMS.register("tavern_table", () -> new BlockItem(TAVERN_TABLE.get(), new Item.Properties()));
     public static final RegistryObject<Item> TAVERN_CHAIR_ITEM = ITEMS.register("tavern_chair", () -> new BlockItem(TAVERN_CHAIR.get(), new Item.Properties()));
+    public static final RegistryObject<Item> COPIX_THRONE_ITEM = ITEMS.register("copix_throne", () -> new BlockItem(COPIX_THRONE.get(), new Item.Properties()));
     public static final RegistryObject<Item> BAR_STOOL_ITEM = ITEMS.register("bar_stool", () -> new BlockItem(BAR_STOOL.get(), new Item.Properties()));
     public static final RegistryObject<Item> TAVERN_BENCH_ITEM = ITEMS.register("tavern_bench", () -> new BlockItem(TAVERN_BENCH.get(), new Item.Properties()));
     public static final RegistryObject<Item> PIANO_ITEM = ITEMS.register("piano", () -> new BlockItem(PIANO.get(), new Item.Properties().stacksTo(1)));
@@ -286,7 +290,7 @@ public class ThievesTides {
                 for (RegistryObject<Item> item : new RegistryObject[]{PIRATE_SABER, NAVY_CUTLASS, CAPTAIN_SABER, GREAT_SABER, FLINTLOCK, MUSKET, CANNON_ITEM,
                         CANNONBALL_ITEM, SHIP_WHEEL_ITEM, RUM, DOUBLOON, LOGBOOK, WANTED_POSTER, MEDALLION, PIRATE_EGG, GUNNER_EGG, CAPTAIN_EGG, CORSAIR_EGG,
                         MARINE_EGG, SWORDSMAN_EGG, OFFICER_EGG, COMMANDER_EGG, MERCHANT_EGG, COPIX_EGG, SEA_LORD_EGG, TRADER_EGG, DOUBLOON_PILE_ITEM, RUM_BARREL_ITEM, ROPE_COIL_ITEM, HANGING_CAGE_ITEM,
-                        FISHING_NET_ITEM, BOUNTY_POSTER_ITEM, PIANO_ITEM, TAVERN_TABLE_ITEM, TAVERN_CHAIR_ITEM, BAR_STOOL_ITEM, TAVERN_BENCH_ITEM}) {
+                        FISHING_NET_ITEM, BOUNTY_POSTER_ITEM, PIANO_ITEM, TAVERN_TABLE_ITEM, TAVERN_CHAIR_ITEM, BAR_STOOL_ITEM, TAVERN_BENCH_ITEM, COPIX_THRONE_ITEM}) {
                     out.accept(item.get());
                 }
                 for (Contracts.Type type : Contracts.Type.values()) out.accept(Contracts.create(type));

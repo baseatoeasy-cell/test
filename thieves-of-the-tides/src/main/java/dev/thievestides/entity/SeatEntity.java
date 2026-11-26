@@ -38,7 +38,8 @@ public class SeatEntity extends Entity {
         SeatEntity e = ThievesTides.SEAT.get().create(level);
         if (e == null) return false;
         Direction face = st.getValue(SeatBlock.FACING);
-        e.moveTo(pos.getX() + 0.5, pos.getY() + seat.seatHeight(), pos.getZ() + 0.5, face.toYRot(), 0.0F);
+        e.moveTo(pos.getX() + 0.5 + face.getStepX() * seat.forward(), pos.getY() + seat.seatHeight(), pos.getZ() + 0.5 + face.getStepZ() * seat.forward(),
+                face.toYRot(), 0.0F);
         level.addFreshEntity(e);
         if (who.isPassenger()) who.stopRiding();
         return who.startRiding(e, true);
@@ -86,8 +87,17 @@ public class SeatEntity extends Entity {
 
     @Override
     protected void positionRider(Entity passenger, Entity.MoveFunction move) {
-        // the hips on the seat: about 0.37 of a body's height above its feet
-        move.accept(passenger, getX(), getY() - passenger.getBbHeight() * 0.37, getZ());
+        move.accept(passenger, getX(), getY() - sink(passenger), getZ());
+    }
+
+    /**
+     * How far below the seat the sitter's feet are: his hips are about 0.37 of his height above his feet. Copix is
+     * drawn half as big again as a man (scale 1.54): hips 1.155 above his feet, and his thighs (3.5 px thick at that
+     * size) rest on the cushion rather than in it.
+     */
+    public static double sink(Entity passenger) {
+        if (passenger instanceof CopixEntity) return 0.75 * 1.54 - 0.27;
+        return passenger.getBbHeight() * 0.37;
     }
 
     @Override

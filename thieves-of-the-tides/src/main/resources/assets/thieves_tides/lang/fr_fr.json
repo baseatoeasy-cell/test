@@ -605,6 +605,7 @@
   "commands.thieves_tides.sealord.spawned": "Le Seigneur des Mers se dresse devant toi (calme : /tides sealord calm off pour qu'il se batte).",
   "commands.thieves_tides.sealord.none": "Aucun Seigneur des Mers à moins de 64 blocs.",
   "commands.thieves_tides.sealord.done": "C'est fait.",
+  "block.thieves_tides.copix_throne": "Trône de Copix",
   "gui.thieves_tides.logbook.page1": "⚓ L'estime de la Marine",
   "gui.thieves_tides.logbook.page2": "☠ Les Frères de la Côte",
   "gui.thieves_tides.logbook.brethren": "☠ Les Frères de la Côte",
