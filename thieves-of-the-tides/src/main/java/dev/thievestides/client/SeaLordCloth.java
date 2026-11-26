@@ -14,7 +14,12 @@ public class SeaLordCloth {
     private final float[] vx = new float[6], vz = new float[6];
     /** Forward speed felt by the cloth (blocks a tick, smoothed) and turn rate (radians a tick), for hair and beard too. */
     float drag, turn;
+    /** Ground covered (blocks, from his real positions: the steps never slide) and the speed now (blocks a tick). */
+    float distance, speed;
+    private double lastX = Double.NaN, lastZ;
     private float lastAge = Float.NaN, lastTwist, lastYaw;
+    /** The twist of his upper body at the previous frame (set by the model after posing). */
+    float lastTwistInput;
 
     void update(SeaLordEntity e, float age, float twist) {
         float dt = Float.isNaN(lastAge) ? 0.05F : (age - lastAge) / 20.0F;
@@ -25,6 +30,15 @@ public class SeaLordCloth {
         }
         lastAge = age;
         if (dt <= 0.0F) return;
+        float partial = age - e.tickCount;
+        double px = Mth.lerp(partial, e.xo, e.getX()), pz = Mth.lerp(partial, e.zo, e.getZ());
+        if (!Double.isNaN(lastX)) {
+            float step = (float) Math.sqrt((px - lastX) * (px - lastX) + (pz - lastZ) * (pz - lastZ));
+            if (step < 2.0F) distance += step;           // a teleport is not a step
+            speed = Mth.lerp(Math.min(1.0F, dt * 8.0F), speed, step / (dt * 20.0F));
+        }
+        lastX = px;
+        lastZ = pz;
         dt = Math.min(dt, 0.1F);
         // his own motion, in his frame
         double vxw = e.getX() - e.xo, vzw = e.getZ() - e.zo;

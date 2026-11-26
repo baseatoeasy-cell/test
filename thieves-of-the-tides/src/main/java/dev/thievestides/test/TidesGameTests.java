@@ -92,6 +92,40 @@ public class TidesGameTests {
         });
     }
 
+    /**
+     * The Lord of the Seas fighting (the bug of 26/11: stuck in a cut, then gliding): no action outlasts its length,
+     * he never moves while an action plays, and he walks again between cuts until his foe falls.
+     */
+    @GameTest(template = "test_basin", timeoutTicks = 400)
+    public static void seaLordFightsWithoutSticking(GameTestHelper h) {
+        for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) h.setBlock(x, 0, z, Blocks.STONE);
+        dev.thievestides.entity.SeaLordEntity lord = h.spawn(ThievesTides.SEA_LORD.get(), 2.5F, 1.0F, 2.5F);
+        var foe = h.spawn(net.minecraft.world.entity.EntityType.VILLAGER, 13.5F, 1.0F, 13.5F);
+        int[] actionTicks = {0};
+        double[] last = {lord.getX(), lord.getZ()};
+        boolean[] moved = {false};
+        h.onEachTick(() -> {
+            if (lord.getTarget() != foe && foe.isAlive()) lord.setTarget(foe);
+            double dx = lord.getX() - last[0], dz = lord.getZ() - last[1];
+            double step = Math.sqrt(dx * dx + dz * dz);
+            if (lord.action() >= 0) {
+                actionTicks[0]++;
+                h.assertTrue(actionTicks[0] <= 30, "an action lasted more than 30 ticks: stuck");
+                h.assertTrue(step < 0.06 || actionTicks[0] <= 1, "he glides while acting (" + step + " a tick)");
+            } else {
+                actionTicks[0] = 0;
+                if (step > 0.02) moved[0] = true;
+            }
+            last[0] = lord.getX();
+            last[1] = lord.getZ();
+        });
+        h.succeedWhen(() -> {
+            h.assertTrue(moved[0], "he never walked");
+            h.assertFalse(foe.isAlive(), "the foe still stands");
+            h.assertTrue(lord.action() < 0, "an action is still playing");
+        });
+    }
+
     @GameTest(template = "test_basin", timeoutTicks = 400)
     public static void pirateInCornerClimbsOut(GameTestHelper h) {
         // the screen of 25/11: against the side of a landing, in the corner with the quay wall

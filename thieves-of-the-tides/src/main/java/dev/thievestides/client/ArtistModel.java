@@ -135,6 +135,8 @@ public class ArtistModel extends HumanoidModel<CabaretArtistEntity> {
             float b = e.showTime(age - e.tickCount) / BEAT;
             dance(b);
             flareAmt = flare(b) * 0.75F + Math.abs(sway(b)) * 2.0F;
+        } else if (state == CabaretArtistEntity.IDLE && e.partying()) {
+            flareAmt = party(age + e.getId() * 2.3F);
         } else if (limbSwingAmount < 0.08F) {
             // at rest: arms loose along the body, her weight on one hip, a little sway
             float s = Mth.sin(age * 0.05F);
@@ -177,6 +179,59 @@ public class ArtistModel extends HumanoidModel<CabaretArtistEntity> {
         rightLeg.zRot = 0.05F + Mth.sin(t * 0.05F) * 0.03F;
         leftLeg.zRot = -0.03F;
         rightLeg.xRot = leftLeg.xRot = 0.0F;
+    }
+
+    /**
+     * In Da Club (90 bpm): her own dance. Eight beats bent forward, hands on the thighs, the hips bouncing twice a beat
+     * (a twerk), then four beats upright, the hips swaying and one hand in the air. Returns the skirt's flare.
+     * The body leans about the neck (HumanoidModel), so the hips go back by themselves; the legs and the arms are moved
+     * to stay attached to it.
+     */
+    private float party(float age) {
+        float b = age / (20.0F * 60.0F / 90.0F);
+        float cycle = b % 12.0F;
+        float s = Mth.sin(b * Mth.PI);
+        if (cycle < 8.0F) {
+            float in = Mth.clamp(cycle * 2.0F, 0.0F, 1.0F) * Mth.clamp((8.0F - cycle) * 2.0F, 0.0F, 1.0F);   // eases in and out of the crouch
+            float pop = Math.abs(Mth.sin(b * Mth.PI * 2.0F));                                          // twice a beat
+            float lean = in * (0.52F + pop * 0.14F);
+            float splay = in * 0.32F;
+            body.xRot = lean;
+            body.zRot = Mth.sin(b * Mth.PI) * 0.04F * in;
+            // the hips' place, the body turning about the neck
+            float hipY = 12.0F * Mth.cos(lean), hipZ = 12.0F * Mth.sin(lean);
+            float drop = 24.0F - hipY - 12.0F * Mth.cos(splay);            // so that her feet stay on the ground
+            body.y = drop;
+            head.y = drop;
+            head.xRot = -lean * 0.9F + pop * 0.06F * in;
+            rightLeg.y = leftLeg.y = drop + hipY;
+            rightLeg.z = leftLeg.z = hipZ - 0.5F * in;
+            rightLeg.xRot = leftLeg.xRot = 0.0F;
+            rightLeg.zRot = splay + pop * 0.04F * in;
+            leftLeg.zRot = -splay - pop * 0.04F * in;
+            // hands on the thighs
+            float shY = 2.0F * Mth.cos(lean), shZ = 2.0F * Mth.sin(lean);
+            rightArm.y = leftArm.y = drop + shY;
+            rightArm.z = leftArm.z = shZ;
+            rightArm.xRot = leftArm.xRot = 0.35F * in;
+            rightArm.yRot = leftArm.yRot = 0.0F;
+            rightArm.zRot = 0.32F * in;
+            leftArm.zRot = -0.32F * in;
+            return pop * 0.3F * in;
+        }
+        // upright: hips swaying from side to side, one hand up, waving
+        float u = cycle - 8.0F;
+        float in = Mth.clamp(u * 2.0F, 0.0F, 1.0F) * Mth.clamp((4.0F - u) * 2.0F, 0.0F, 1.0F);
+        body.zRot = -s * 0.12F * in;
+        rightLeg.zRot = Math.max(0.0F, s) * 0.15F * in;
+        leftLeg.zRot = Math.min(0.0F, s) * 0.15F * in;
+        rightArm.xRot = -2.8F * in;
+        rightArm.zRot = (0.15F + Mth.sin(b * Mth.PI * 0.5F) * 0.3F) * in;
+        leftArm.xRot = -0.2F * in;
+        leftArm.zRot = (-0.45F + s * 0.1F) * in;
+        head.zRot = s * 0.08F * in;
+        head.xRot = -0.1F * in;
+        return Math.abs(s) * 0.25F * in;
     }
 
     private void dance(float b) {

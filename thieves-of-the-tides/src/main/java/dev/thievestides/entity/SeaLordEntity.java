@@ -63,6 +63,8 @@ public class SeaLordEntity extends Monster {
     /** For testing his looks: he does not pick fights (he still answers blows). */
     private boolean calm;
     private int idleTicks;
+    /** A breath after each cut before he walks on (the end of the cut blends into his guard). */
+    private int recover;
     private int combo;
     /** Client only: the coat's and the hair's swing (SeaLordModel keeps its state here). */
     public Object cloth;
@@ -173,8 +175,15 @@ public class SeaLordEntity extends Monster {
                 if (t == HIT[a] - 3) playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 1.6F, 0.55F);
                 if (t == HIT[a]) strike(a);
             }
-            if (t >= LENGTH[a]) entityData.set(ACTION, -1);
+            if (t >= LENGTH[a]) {
+                entityData.set(ACTION, -1);
+                recover = 6;
+            }
+            // planted while he draws or cuts: no gliding over the ground
+            getNavigation().stop();
+            setDeltaMovement(0.0, getDeltaMovement().y, 0.0);
         }
+        if (recover > 0) recover--;
         // the sabre goes back into its scabbard after ten quiet seconds
         if (getTarget() == null && drawn() && action() < 0) {
             if (++idleTicks > 200) play(SHEATHE);
@@ -380,6 +389,7 @@ public class SeaLordEntity extends Monster {
                 cooldown = 14;
                 return;
             }
+            if (recover > 0) return;
             if (--repath <= 0) {
                 repath = 8;
                 getNavigation().moveTo(t, d > 10.0 ? 1.45 : 1.0);

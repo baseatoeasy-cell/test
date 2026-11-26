@@ -540,7 +540,7 @@ def stance():
         "thigh_r": (-0.42, 0.18, 0.12), "shin_r": (0.5, 0, 0), "foot_r": (-0.08, 0, 0),
         "thigh_l": (0.1, -0.12, -0.16), "shin_l": (0.38, 0, 0), "foot_l": (-0.48, 0, 0),
         "arm_r": (-0.55, 0.15, 0.32), "forearm_r": (-0.45, 0, 0), "hand_r": (0.35, 0, 0),
-        "arm_l": (-1.05, -0.35, -0.25), "forearm_l": (-0.4, 0, 0), "hand_l": (0.15, 0, 0.2), "fingers_l": (0.35, 0, 0),
+        "arm_l": (-0.5, -0.2, -0.32), "forearm_l": (-0.45, 0, 0), "hand_l": (0.15, 0, 0.2), "fingers_l": (0.5, 0, 0),
     }
 
 
@@ -596,7 +596,7 @@ def build_anims():
     anim("run", 40, True, kr, orr)
     # combat idle: the guard, breathing
     s0 = stance()
-    s1 = dict(s0, **{"chest": (0.11, 0.1, 0.0), "arm_r": (-0.5, 0.15, 0.34), "arm_l": (-1.0, -0.35, -0.27)})
+    s1 = dict(s0, **{"chest": (0.11, 0.1, 0.0), "arm_r": (-0.5, 0.15, 0.34), "arm_l": (-0.46, -0.2, -0.34)})
     anim("stance", 60, True, poses_to_keys([(0, s0), (30, s1), (60, s0)]), {"pelvis": [(0, (0, 1.5, 0)), (30, (0, 2.0, 0)), (60, (0, 1.5, 0))]})
     # draw: the right hand crosses to the hilt on the left hip, pulls the blade out up and across, and down into guard.
     # The sabre leaves the scabbard at tick 9 (SeaLordModel shows it in the hand from then on).

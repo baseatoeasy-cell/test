@@ -55,6 +55,9 @@ public class CabaretArtistEntity extends PathfinderMob {
     private static final EntityDataAccessor<Byte> VARIANT = SynchedEntityData.defineId(CabaretArtistEntity.class, EntityDataSerializers.BYTE);
     private static final EntityDataAccessor<Byte> STATE = SynchedEntityData.defineId(CabaretArtistEntity.class, EntityDataSerializers.BYTE);
     private static final EntityDataAccessor<Integer> SHOW_START = SynchedEntityData.defineId(CabaretArtistEntity.class, EntityDataSerializers.INT);
+    /** In Da Club on the piano: free (not working for a guest), she dances her own dance until it stops. */
+    private static final EntityDataAccessor<Boolean> PARTY = SynchedEntityData.defineId(CabaretArtistEntity.class, EntityDataSerializers.BOOLEAN);
+    private long partyUntil;
     @Nullable private BlockPos post;
     private long[] rooms = new long[0];
     private float[] roomYaw = new float[0];
@@ -100,6 +103,7 @@ public class CabaretArtistEntity extends PathfinderMob {
         entityData.define(VARIANT, (byte) 0);
         entityData.define(STATE, (byte) IDLE);
         entityData.define(SHOW_START, 0);
+        entityData.define(PARTY, false);
     }
 
     public int kind() {
@@ -108,6 +112,17 @@ public class CabaretArtistEntity extends PathfinderMob {
 
     public int variant() {
         return entityData.get(VARIANT);
+    }
+
+    public boolean partying() {
+        return entityData.get(PARTY);
+    }
+
+    /** The party tune plays within earshot: she dances, if she is not busy with a guest. */
+    public void party(long until) {
+        if (state() != IDLE) return;
+        partyUntil = until;
+        if (!partying()) entityData.set(PARTY, true);
     }
 
     public int state() {
@@ -292,6 +307,14 @@ public class CabaretArtistEntity extends PathfinderMob {
         stateTicks++;
         ServerPlayer guest = guest();
         int s = state();
+        if (partying()) {
+            if (s != IDLE || level().getGameTime() > partyUntil) {
+                entityData.set(PARTY, false);
+            } else {
+                getNavigation().stop();
+                return;
+            }
+        }
         if (s != IDLE && s != RETURNING && (guest == null || !guest.isAlive() || guest.distanceToSqr(this) > 40 * 40)) {
             stopMusic();
             setState(RETURNING);

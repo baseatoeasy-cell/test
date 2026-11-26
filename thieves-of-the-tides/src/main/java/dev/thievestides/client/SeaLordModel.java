@@ -26,8 +26,8 @@ public class SeaLordModel extends EntityModel<SeaLordEntity> {
     private final int n;
     private final float[] base, baseOff, tmp, tmpOff;
 
-    /** How fast the walk cycle runs with the distance walked (limbSwing): about one cycle per 2.4 blocks. */
-    private static final float WALK_RATE = 40.0F / 15.0F;
+    /** One walk cycle (two steps) covers 3.4 blocks, one run cycle 5 blocks: the feet keep to the ground. */
+    private static final float WALK_STRIDE = 3.4F, RUN_STRIDE = 5.0F;
     /** Bones of the upper body: while the sabre is out they keep the guard as he walks. */
     private final boolean[] upper;
     private final int pelvis, torso, chest, neck, head, armR, armL, epR, epL, thighR, thighL, sabre, hilt, hairBack, hairLow, beardMid, beardTip, fringeR, fringeL;
@@ -136,16 +136,19 @@ public class SeaLordModel extends EntityModel<SeaLordEntity> {
         boolean dying = e.deathTime > 0;
         boolean drawn = e.drawn();
 
-        // base: still (idle, or the guard when the sabre is out), the walk, the run
+        // base: still (idle, or the guard when the sabre is out), the walk, the run: from how fast he really goes
+        SeaLordCloth cloth = e.cloth instanceof SeaLordCloth c ? c : new SeaLordCloth();
+        e.cloth = cloth;
+        cloth.update(e, age, cloth.lastTwistInput);
         sample(drawn ? SeaLordAnims.STANCE : SeaLordAnims.IDLE, age, base, baseOff);
-        float speed = Mth.clamp(limbSwingAmount, 0.0F, 1.0F);
-        float walkW = Mth.clamp(speed * 2.4F, 0.0F, 1.0F), runW = Mth.clamp((speed - 0.55F) * 3.0F, 0.0F, 1.0F);
+        float speed = cloth.speed;
+        float walkW = Mth.clamp((speed - 0.01F) / 0.05F, 0.0F, 1.0F), runW = Mth.clamp((speed - 0.17F) / 0.08F, 0.0F, 1.0F);
         if (walkW > 0.0F && !dying) {
-            sample(SeaLordAnims.WALK, limbSwing * WALK_RATE, tmp, tmpOff);
-            blend(walkW, drawn ? walkW * 0.3F : walkW);
+            sample(SeaLordAnims.WALK, cloth.distance / WALK_STRIDE * SeaLordAnims.LENGTH[SeaLordAnims.WALK], tmp, tmpOff);
+            blend(walkW, drawn ? walkW * 0.7F : walkW);
             if (runW > 0.0F) {
-                sample(SeaLordAnims.RUN, limbSwing * WALK_RATE * 0.8F, tmp, tmpOff);
-                blend(runW, drawn ? runW * 0.45F : runW);
+                sample(SeaLordAnims.RUN, cloth.distance / RUN_STRIDE * SeaLordAnims.LENGTH[SeaLordAnims.RUN], tmp, tmpOff);
+                blend(runW, drawn ? runW * 0.8F : runW);
             }
         }
         // the action under way, then death over everything
@@ -199,10 +202,8 @@ public class SeaLordModel extends EntityModel<SeaLordEntity> {
         bones[hilt].visible = !inHand;
 
         // ---- secondary motion
-        SeaLordCloth cloth = e.cloth instanceof SeaLordCloth c ? c : new SeaLordCloth();
-        e.cloth = cloth;
         float lean = bones[pelvis].xRot + bones[torso].xRot + bones[chest].xRot + bones[neck].xRot + bones[head].xRot;
-        cloth.update(e, age, bones[torso].yRot + bones[pelvis].yRot + bones[chest].yRot);
+        cloth.lastTwistInput = bones[torso].yRot + bones[pelvis].yRot + bones[chest].yRot;
         float time = age / 20.0F;
         // hair and beard hang down whatever the head does, and sway
         bones[hairBack].xRot += -lean * 0.6F + cloth.drag * 0.35F + Mth.sin(time * 1.7F) * 0.025F;

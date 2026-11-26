@@ -150,6 +150,11 @@ public class PianoBlockEntity extends BlockEntity {
                     p -> p.isAlive() && !(p instanceof dev.thievestides.entity.CopixEntity) && p.role() != Seafarer.ROLE_PIANO)) {
                 p.dance(now + 45);
             }
+            // and the singers and dancers who are free dance their own (CabaretArtistEntity, ArtistModel.twerk)
+            for (dev.thievestides.entity.CabaretArtistEntity a : level.getEntitiesOfClass(dev.thievestides.entity.CabaretArtistEntity.class,
+                    new AABB(pos).inflate(32.0, 10.0, 32.0), a -> a.isAlive())) {
+                a.party(now + 45);
+            }
         }
         if (piano.song != 0 || now % STEP != 0) return;
         // the drunken sailor on note blocks: each musician plays his part from where he stands
