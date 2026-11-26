@@ -219,7 +219,7 @@ public class CopixEntity extends PirateCaptainEntity implements Merchant {
         double d = position().distanceTo(seat);
         double fx = getX() - front.x, fz = getZ() - front.z;
         boolean near = d < 2.6 || fx * fx + fz * fz < 1.6 * 1.6 && Math.abs(getY() - front.y) < 1.5;
-        if (d < 7.0 && Math.abs(d - throneDist) < 0.1) throneStill++;
+        if (d < 10.0 && Math.abs(d - throneDist) < 0.1) throneStill++;
         else throneStill = 0;
         throneDist = d;
         if (near || throneStill >= 3) {
@@ -236,7 +236,9 @@ public class CopixEntity extends PirateCaptainEntity implements Merchant {
 
     /** For the game tests: what he is up to. */
     public String debugState() {
-        StringBuilder b = new StringBuilder("throne " + throne + " d " + String.format("%.2f", throneDist) + " goals");
+        StringBuilder b = new StringBuilder("pos " + position() + " ground " + onGround() + " speed "
+                + getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED) + " nav done " + getNavigation().isDone()
+                + " to " + getNavigation().getTargetPos() + " throne " + throne + " d " + String.format("%.2f", throneDist) + " goals");
         goalSelector.getRunningGoals().forEach(g -> b.append(' ').append(g.getGoal().getClass().getSimpleName()));
         return b.toString();
     }

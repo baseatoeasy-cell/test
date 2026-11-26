@@ -140,6 +140,8 @@ public class TidesGameTests {
         copix.settle(h.absolutePos(new BlockPos(8, 1, 6)), new long[0]);
         boolean[] sat = {false};
         int[] seated = {0};
+        String[] early = {""};
+        h.runAfterDelay(100, () -> early[0] = copix.debugState());
         h.onEachTick(() -> {
             if (!sat[0] && copix.getVehicle() instanceof dev.thievestides.entity.SeatEntity seat && ++seated[0] >= 5) {
                 h.assertTrue(seat.blockPosition().equals(h.absolutePos(throne)), "he sits somewhere else: " + seat.blockPosition());
@@ -158,7 +160,7 @@ public class TidesGameTests {
         });
         h.succeedWhen(() -> {
             h.assertTrue(sat[0], "he never sat on his throne (at " + h.relativePos(copix.blockPosition()) + ", riding " + copix.getVehicle()
-                    + ", target " + copix.getTarget() + ", path " + copix.getNavigation().getPath() + ", alive " + copix.isAlive() + ", " + copix.debugState() + ")");
+                    + ", target " + copix.getTarget() + ", path " + copix.getNavigation().getPath() + ", alive " + copix.isAlive() + ", " + copix.debugState() + "; at 100 ticks: " + early[0] + "; spawned at " + h.absoluteVec(new net.minecraft.world.phys.Vec3(8.5, 1.0, 4.5)) + ")");
             h.assertFalse(copix.isPassenger(), "he does not stand up to fight");
         });
     }
