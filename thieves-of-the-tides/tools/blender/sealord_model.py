@@ -5,6 +5,7 @@ blocky mass), V2 for the mesh, the skeleton and the animations. Broad faces with
 a thicker chest and a less pinched waist, wide boots set apart, a face of a few large angular planes under a heavy brow,
 a beard of big overlapping polygonal locks, hair falling behind the neck, a high collar, four thick coat skirts that
 overlap and flare at rest (the legs show in front), epaulettes on the shoulders in darkened bronze.
+V4.1: the epaulettes 0.25 lower, pressed on the sleeves; slimmer deltoids, an even slope from shoulder to elbow.
 
     python3 tools/blender/sealord_model.py [--render OUTDIR]
 
@@ -229,6 +230,18 @@ def by_z(levels, blend=0.1):
 SH = {"r": Vector((-0.85, 0.02, 4.2)), "l": Vector((0.85, 0.02, 4.2))}
 EL = {"r": Vector((-1.13, 0.08, 3.42)), "l": Vector((1.13, 0.08, 3.42))}
 WR = {"r": Vector((-1.27, 0.0, 2.74)), "l": Vector((1.27, 0.0, 2.74))}
+# V4.1, the sheet's shoulders: the top of the shoulder slopes down outwards (CAP_SLOPE), the epaulettes lie on it,
+# 0.3 lower than in V4 (their top at 4.26 like the sheet's)
+CAP_SLOPE = 0.2
+EPAULETTE = {"r": Vector((-0.8, 0.0, 4.23)), "l": Vector((0.8, 0.0, 4.23))}
+
+
+def cap_centre(sx):
+    return Vector((sx * 0.76, 0.02, 4.195))
+
+
+def cap_axis(sx):
+    return Vector((-CAP_SLOPE * sx, 0, -1)).normalized()
 HIP = {"r": Vector((-0.3, 0.0, 2.4)), "l": Vector((0.3, 0.0, 2.4))}
 KN = {"r": Vector((-0.36, -0.03, 1.32)), "l": Vector((0.36, -0.03, 1.32))}
 AN = {"r": Vector((-0.4, 0.02, 0.38)), "l": Vector((0.4, 0.02, 0.38))}
@@ -337,6 +350,10 @@ def build_body(parts):
         for x in cols:
             if z == 3.56:                              # the lower edge: two points, a notch between them
                 zz = 3.7 if abs(x) < 0.05 else 3.5 if abs(x) < 0.3 else 3.58 if abs(x) < 0.5 else 3.66
+            elif z == rows[0]:                         # V4.1: the top follows the shoulders down under the epaulettes
+                zz = z - max(0.0, abs(x) - 0.45) * 0.5
+            elif z == rows[1]:
+                zz = min(z, rows[0] - max(0.0, abs(x) - 0.45) * 0.5 - 0.1)
             else:
                 zz = z
             o_row.append(surf(x * 0.98, zz, 1, 0.13))
@@ -670,16 +687,24 @@ def build_arms(parts):
         sh, el, wr = SH[s], EL[s], WR[s]
         A = Part("arm_" + s, chain([("chest", Vector((sx * 0.45, 0, 4.25))), ("arm_" + s, sh), ("forearm_" + s, el), ("hand_" + s, wr)], 0.14))
         ua, fa = el - sh, wr - el
-        # the sleeve: a big square-ish upper arm, narrowing to a marked elbow; the forearm swelling to the cuff
-        rings = [bring(sh + Vector((sx * -0.1, 0, 0.0)), ua, 0.3, 0.33, 0.36),
-                 bring(sh.lerp(el, 0.3), ua, 0.34, 0.35, 0.3),
-                 bring(sh.lerp(el, 0.78), ua, 0.3, 0.31, 0.3),
-                 bring(el, ua.normalized() + fa.normalized(), 0.26, 0.27, 0.36),
+        uan, out = ua.normalized(), Vector((sx, 0, 0))
+        down = Vector((0, 0, -1))
+
+        def tilt(w):                            # 0: a level ring, 1: square to the upper arm
+            return (uan * w + down * (1 - w)).normalized()
+        # the sleeve (V4.1, the sheet's shoulders): the top of the shoulder low and sloping down outwards under the
+        # epaulette, the deltoid rounding over it, the upper arm slimmer on the outside and widening gently down to
+        # the elbow (an even slope from shoulder to elbow); the forearm swelling to the cuff as before
+        rings = [bring(cap_centre(sx), cap_axis(sx), 0.27, 0.24, 0.3),
+                 bring(sh + ua * 0.27 - out * 0.13, tilt(0.4), 0.3, 0.24, 0.3),
+                 bring(sh + ua * 0.55 - out * 0.12, tilt(0.8), 0.3, 0.25, 0.3),
+                 bring(sh + ua * 0.82 - out * 0.08, uan, 0.29, 0.27, 0.3),
+                 bring(el - out * 0.05, uan + fa.normalized(), 0.26, 0.25, 0.36),
                  bring(el.lerp(wr, 0.3), fa, 0.29, 0.3, 0.3),
                  bring(el.lerp(wr, 0.96), fa, 0.25, 0.26, 0.3)]
         rings_loft(A, rings, "coat", cap0="coat", cap1="glove")
         # the elbow: a fold of the sleeve at the back of the joint
-        box(A, el + Vector((0, 0.23, 0.02)), (0.26, 0.1, 0.15), "coat", rot=Matrix.Rotation(sx * 0.3, 3, "Y"))
+        box(A, el - out * 0.05 + Vector((0, 0.23, 0.02)), (0.26, 0.1, 0.15), "coat", rot=Matrix.Rotation(sx * 0.3, 3, "Y"))
         # the cuff: a wide band with bronze edges
         c0, c1 = el.lerp(wr, 0.5), el.lerp(wr, 0.84)
         rings_loft(A, [bring(c0, fa, 0.32, 0.33), bring(c0.lerp(c1, 0.15), fa, 0.35, 0.36),
@@ -689,18 +714,27 @@ def build_arms(parts):
             p = c0.lerp(c1, 0.25 + 0.25 * k) + Vector((sx * 0.35, 0, 0))
             box(A, p, (0.05, 0.08, 0.08), "bronze")
         parts.append(A)
-        # epaulette: a board of darkened bronze sitting on the shoulder, its fringe of tabs hanging over the arm
+        # epaulette (V4.1): a board of darkened bronze lying flat on the top of the shoulder (0.25 lower than V4, with
+        # the shoulder's slope), its fringe of tabs pressed on the sleeve all round: down the outside following the
+        # deltoid, and over the front and the back of the shoulder
         E = Part("epaulette_" + s, rigid("epaulette_" + s))
-        board_c = Vector((sx * 0.8, 0.0, 4.46))
-        Rb = Matrix.Rotation(sx * -0.3, 3, "Y")
-        box(E, board_c, (0.5, 0.6, 0.08), "epaulet", rot=Rb)
-        box(E, board_c + Rb @ Vector((0, 0, 0.05)), (0.4, 0.5, 0.03), "coat", rot=Rb)
-        for k, y in enumerate((-0.25, -0.125, 0.0, 0.125, 0.25)):
-            p = board_c + Rb @ Vector((sx * 0.25, y, -0.13))
-            box(E, p, (0.08, 0.1, 0.24), "epaulet", rot=Rb)
-        for x in (0.1, -0.08):
-            for y in (-0.31, 0.31):
-                box(E, board_c + Rb @ Vector((sx * x, y, -0.1)), (0.1, 0.07, 0.2), "epaulet", rot=Rb)
+        board_c = EPAULETTE[s]
+        Rb = Matrix.Rotation(sx * math.atan(CAP_SLOPE), 3, "Y")
+        box(E, board_c, (0.48, 0.58, 0.07), "epaulet", rot=Rb)
+        box(E, board_c + Rb @ Vector((0, 0, 0.045)), (0.38, 0.48, 0.025), "coat", rot=Rb)
+        edge = board_c + Rb @ Vector((sx * 0.235, 0, -0.035))           # the board's outer lower edge
+        lean = 0.42                                                      # the deltoid's slope under the fringe
+        Rt = Matrix.Rotation(-sx * lean, 3, "Y")
+        for y in (-0.2, -0.068, 0.068, 0.2):
+            top = edge + Vector((0, y, 0))
+            box(E, top + Rt @ Vector((sx * -0.01, 0, -0.13)), (0.06, 0.12, 0.26), "epaulet", rot=Rt)
+        hem = edge.z - 0.2                                               # the fringe's lower edge, level
+        for side in (-1, 1):                                             # front (-1) and back (+1)
+            for x in (0.74, 0.86, 0.98):
+                top = board_c + Rb @ Vector((sx * (x - 0.8), side * 0.285, -0.035))
+                L = top.z - hem
+                Rf = Matrix.Rotation(side * 0.12, 3, "X")
+                box(E, top + Rf @ Vector((0, 0, -L / 2)), (0.115, 0.06, L), "epaulet", rot=Rf)
         parts.append(E)
         build_hand(parts, s, sx, wr, wr + (wr - el).normalized() * 0.3)
 
@@ -991,7 +1025,7 @@ def define_bones():
     for s, sx in (("r", -1), ("l", 1)):
         B["shoulder_" + s] = ((sx * 0.2, 0.02, 4.3), tuple(SH[s]), "chest")
         B["arm_" + s] = (tuple(SH[s]), tuple(EL[s]), "shoulder_" + s)
-        B["epaulette_" + s] = ((sx * 0.8, 0.0, 4.47), (sx * 0.8, 0.0, 4.67), "arm_" + s)
+        B["epaulette_" + s] = (tuple(EPAULETTE[s]), tuple(EPAULETTE[s] + Vector((0, 0, 0.2))), "arm_" + s)
         B["forearm_" + s] = (tuple(EL[s]), tuple(WR[s]), "arm_" + s)
         tip = WR[s] + (WR[s] - EL[s]).normalized() * 0.3
         B["hand_" + s] = (tuple(WR[s]), tuple(tip), "forearm_" + s)

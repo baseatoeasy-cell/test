@@ -1,10 +1,11 @@
 """Matte grey renders of the Lord of the Seas in neutral light, to judge the shapes alone (before any texture).
 
-    python3 tools/blender/sealord_grey.py BLEND OUTDIR [views|heads|gif]
+    python3 tools/blender/sealord_grey.py BLEND OUTDIR [views|heads|shoulders|gif|video]
 
 views: front, three-quarters (from his front left, like the sheet), side and back, the whole figure, orthographic;
 heads: close-ups of the head from the front, three-quarters and above;
-gif:   a short loop seen from three-quarters: standing, a few steps, a slight turn, back to standing, with the game's
+shoulders: close-ups of the shoulders and upper arms (front, both three-quarters, side, back);
+gif / video (the same frames; ffmpeg makes the .mp4):   a short loop seen from three-quarters: standing, a few steps, a slight turn, back to standing, with the game's
        animations (SeaLordAnims, by way of make_sealord's keyframes) and the skirts swinging like in the game
        (SeaLordCloth's springs), the frames written as PNG (gif.py makes the .gif from them).
 
@@ -150,6 +151,10 @@ def gif_frames(rig, cam, out):
                 for k in set(offs) | set(wo):
                     a, b = offs.get(k, (0, 0, 0)), wo.get(k, (0, 0, 0))
                     offs[k] = tuple(a[c] + (b[c] - a[c]) * walkW for c in range(3))
+            # the epaulettes stay level on the shoulders whatever the arms do (as SeaLordModel does)
+            for s in ("r", "l"):
+                a = rots.get("arm_" + s, (0, 0, 0))
+                rots["epaulette_" + s] = (-a[0] * 0.75, -a[1] * 0.5, -a[2] * 0.75)
             # breathing and the skirts' springs
             breath = math.sin(tick * 0.065)
             r = list(rots.get("chest", (0, 0, 0)))
@@ -212,7 +217,13 @@ if __name__ == "__main__":
         for yaw, pitch, name in ((0, 2, "head_front"), (35, 4, "head_34"), (28, 62, "head_top")):
             look(cam, yaw, (0, -0.1, 4.82), 8.0, pitch=pitch, scale=1.9)
             shot(os.path.join(out, "grey_%s.png" % name))
-    elif what == "gif":
+    elif what == "shoulders":
+        cam = setup((1000, 640))
+        hide_sabre_in_hand(body)
+        for yaw, pitch, name in ((0, 2, "sh_front"), (35, 6, "sh_34"), (-35, 6, "sh_34b"), (90, 2, "sh_side"), (180, 6, "sh_back")):
+            look(cam, yaw, (0, 0, 3.9), 10.0, pitch=pitch, scale=3.4)
+            shot(os.path.join(out, "grey_%s.png" % name))
+    elif what in ("gif", "video"):
         cam = setup((580, 710))
         hide_sabre_in_hand(body)
         gif_frames(rig, cam, out)
