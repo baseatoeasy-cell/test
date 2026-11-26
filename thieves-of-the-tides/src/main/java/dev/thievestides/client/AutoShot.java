@@ -59,7 +59,8 @@ public final class AutoShot {
                     // the game has loaded: make the world
                     if (mc.getOverlay() != null || ticks < 60) return;
                     log("creating the world");
-                    LevelSettings settings = new LevelSettings("autoshot", GameType.CREATIVE, false, Difficulty.PEACEFUL, true, new GameRules(),
+                    // not peaceful: the pirates are monsters, peaceful would take them away at once
+                    LevelSettings settings = new LevelSettings("autoshot", GameType.CREATIVE, false, Difficulty.NORMAL, true, new GameRules(),
                             WorldDataConfiguration.DEFAULT);
                     mc.createWorldOpenFlows().createFreshLevel("autoshot" + System.currentTimeMillis() % 100000, settings, new WorldOptions(42L, false, false),
                             reg -> reg.registryOrThrow(Registries.WORLD_PRESET).getHolderOrThrow(WorldPresets.FLAT).value().createWorldDimensions());
@@ -73,6 +74,7 @@ public final class AutoShot {
                     }
                     if (ticks < 100) return;
                     mc.options.hideGui = true;
+                    mc.mouseHandler.releaseMouse();
                     origin = mc.player.blockPosition();
                     log("in the world at " + origin);
                     MinecraftServer server = mc.getSingleplayerServer();
@@ -102,8 +104,16 @@ public final class AutoShot {
                     wait = 70;
                 }
                 case 3 -> {
-                    if (--wait > 0) return;
                     Shot s = shots.get(index);
+                    // the camera looks exactly where it should (whatever the mouse of the virtual screen does)
+                    if (mc.player != null) {
+                        mc.player.setYRot(s.yaw());
+                        mc.player.setXRot(s.pitch());
+                        mc.player.yRotO = s.yaw();
+                        mc.player.xRotO = s.pitch();
+                        mc.player.setYHeadRot(s.yaw());
+                    }
+                    if (--wait > 0) return;
                     Screenshot.grab(mc.gameDirectory, "tides_" + s.name() + ".png", mc.getMainRenderTarget(), msg -> log(msg.getString()));
                     log("picture " + s.name());
                     index++;

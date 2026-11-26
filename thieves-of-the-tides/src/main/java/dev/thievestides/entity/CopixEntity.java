@@ -211,12 +211,16 @@ public class CopixEntity extends PirateCaptainEntity implements Merchant {
             }
             if (throne == null) return;
         }
+        // he walks up to the front of it (the throne itself is solid), then sits down
         Vec3 seat = Vec3.atBottomCenterOf(throne);
+        net.minecraft.core.Direction face = level().getBlockState(throne).getValue(dev.thievestides.block.DecorBlock.FACING);
+        Vec3 front = Vec3.atBottomCenterOf(throne.relative(face));
         double d = position().distanceTo(seat);
-        if (d < 3.5) {
+        if (d < 2.6 || position().distanceTo(front) < 1.2) {
+            getNavigation().stop();
             SeatEntity.sit(this, throne);
         } else if (d < 32.0) {
-            getNavigation().moveTo(seat.x, seat.y, seat.z, 0.9);
+            getNavigation().moveTo(front.x, front.y, front.z, 0.9);
         }
     }
 
