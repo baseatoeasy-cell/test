@@ -226,7 +226,8 @@ def main():
             empty = alpha == 0
     from PIL import Image
     d = os.path.dirname(out)
-    rgba = np.dstack([np.clip(img, 0, 255), alpha]).astype(np.uint8)
+    # a little lighter than the sheet: the game shades the sides of a model darker than a render does
+    rgba = np.dstack([np.clip(img * 1.12, 0, 255), alpha]).astype(np.uint8)
     Image.fromarray(rgba, "RGBA").save(os.path.join(d, "sea_lord_tex.png"))
     Image.fromarray(np.clip(gimg, 0, 255).astype(np.uint8), "RGB").save(os.path.join(d, "sea_lord_glow_tex.png"))
     bpy.ops.wm.save_as_mainfile(filepath=out)

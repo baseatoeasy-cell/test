@@ -450,9 +450,9 @@ public class SeafarerModel<T extends Mob & Seafarer> extends HumanoidModel<T> {
         leftLeg.yRot = -0.16F;
         rightLeg.zRot = 0.0F;
         leftLeg.zRot = 0.0F;
-        rightArm.xRot = -0.88F + breathe * 0.02F;
+        rightArm.xRot = -0.62F + breathe * 0.02F;
         rightArm.yRot = 0.1F;
-        rightArm.zRot = 0.12F;
+        rightArm.zRot = -0.04F;
         leftArm.xRot = -0.88F;
         leftArm.yRot = -0.1F;
         leftArm.zRot = -0.12F;

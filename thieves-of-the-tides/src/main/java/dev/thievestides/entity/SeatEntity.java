@@ -93,6 +93,14 @@ public class SeatEntity extends Entity {
     @Override
     protected void positionRider(Entity passenger, Entity.MoveFunction move) {
         move.accept(passenger, getX(), getY() - sink(passenger), getZ());
+        // a creature sits the way the seat faces (after its own tick, which turns the body towards where it looks)
+        if (passenger instanceof Mob mob) {
+            mob.setYRot(getYRot());
+            mob.setYBodyRot(getYRot());
+            mob.yBodyRotO = getYRot();
+            float d = net.minecraft.util.Mth.wrapDegrees(mob.getYHeadRot() - getYRot());
+            if (Math.abs(d) > 60.0F) mob.setYHeadRot(getYRot() + Math.signum(d) * 60.0F);
+        }
     }
 
     /**

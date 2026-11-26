@@ -230,7 +230,7 @@ public class SeaLordEntity extends Monster {
         if (a <= 0) return;
         var r = random;
         float k = a / 3.0F;
-        DustParticleOptions mist = new DustParticleOptions(new Vector3f(0.28F, 0.86F, 0.8F), 1.6F);
+        DustParticleOptions mist = new DustParticleOptions(new Vector3f(0.28F, 0.86F, 0.8F), 0.7F);
         if (r.nextFloat() < 0.55F * k + 0.1F) {
             double ang = r.nextDouble() * Math.PI * 2, rad = 0.6 + r.nextDouble() * 0.9;
             level().addParticle(mist, getX() + Math.cos(ang) * rad, getY() + r.nextDouble() * 1.6, getZ() + Math.sin(ang) * rad, 0.0, 0.0, 0.0);
@@ -261,7 +261,7 @@ public class SeaLordEntity extends Monster {
                 int j2 = Math.min(pts - 1, j + 1);
                 double px = bl[j * 3] + (bl[j2 * 3] - bl[j * 3]) * f, py = bl[j * 3 + 1] + (bl[j2 * 3 + 1] - bl[j * 3 + 1]) * f,
                         pz = bl[j * 3 + 2] + (bl[j2 * 3 + 2] - bl[j * 3 + 2]) * f;
-                level().addParticle(r.nextInt(3) == 0 ? mist : ParticleTypes.GLOW, px + (r.nextDouble() - 0.5) * 0.15, py + (r.nextDouble() - 0.5) * 0.15,
+                level().addParticle(r.nextInt(6) == 0 ? mist : ParticleTypes.GLOW, px + (r.nextDouble() - 0.5) * 0.15, py + (r.nextDouble() - 0.5) * 0.15,
                         pz + (r.nextDouble() - 0.5) * 0.15, 0.0, 0.015, 0.0);
             }
             if (r.nextFloat() < 0.15F) {

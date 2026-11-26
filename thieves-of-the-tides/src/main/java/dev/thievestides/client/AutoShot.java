@@ -94,6 +94,7 @@ public final class AutoShot {
                     server.execute(() -> {
                         ServerLevel level = server.overworld();
                         level.setDayTime(s.time());
+                        level.getEntities(net.minecraft.world.entity.EntityType.SLIME, e -> true).forEach(net.minecraft.world.entity.Entity::discard);
                         if (s.setup() != null) s.setup().run();
                         var p = server.getPlayerList().getPlayers().get(0);
                         p.getAbilities().flying = true;
@@ -107,6 +108,9 @@ public final class AutoShot {
                     Shot s = shots.get(index);
                     // the camera looks exactly where it should (whatever the mouse of the virtual screen does)
                     if (mc.player != null) {
+                        mc.player.getAbilities().flying = true;
+                        mc.player.setDeltaMovement(0.0, 0.0, 0.0);
+                        mc.player.setPos(origin.getX() + 0.5 + s.dx(), origin.getY() + s.dy(), origin.getZ() + 0.5 + s.dz());
                         mc.player.setYRot(s.yaw());
                         mc.player.setXRot(s.pitch());
                         mc.player.yRotO = s.yaw();
@@ -166,26 +170,27 @@ public final class AutoShot {
     /** The camera: (offset from the world's spawn, then yaw and pitch); the Lord stands at +12 south of it, Copix 4 east of him. */
     private void plan() {
         double lx = 2.0, lz = 12.0;          // between the two
-        shots.add(new Shot("pair_front", lx, 1.2, lz + 10.0, 180.0F, 6.0F, 6000L, null));
-        shots.add(new Shot("pair_34", lx + 7.0, 1.6, lz + 8.0, 139.0F, 6.0F, 6000L, null));
-        shots.add(new Shot("lord_side", -9.0, 1.4, lz, -90.0F, 6.0F, 6000L, null));
-        shots.add(new Shot("lord_back", 0.0, 1.4, lz - 10.0, 0.0F, 6.0F, 6000L, null));
-        shots.add(new Shot("lord_face", 0.0, 3.25, lz + 3.4, 180.0F, 1.0F, 6000L, null));
-        shots.add(new Shot("night_aura", lx, 1.4, lz + 10.0, 180.0F, 6.0F, 18000L, () -> {
+        shots.add(new Shot("pair_front", lx, 1.3, lz + 7.5, 180.0F, 0.0F, 6000L, null));
+        shots.add(new Shot("pair_34", lx + 5.5, 1.3, lz + 6.0, 137.0F, 0.0F, 6000L, null));
+        shots.add(new Shot("lord_side", -7.0, 1.3, lz, -90.0F, 0.0F, 6000L, null));
+        shots.add(new Shot("lord_back", 0.0, 1.3, lz - 7.0, 0.0F, 0.0F, 6000L, null));
+        shots.add(new Shot("lord_face", 0.0, 3.3, lz + 2.7, 180.0F, 0.0F, 6000L, null));
+        shots.add(new Shot("night_aura", lx, 1.3, lz + 8.0, 180.0F, 0.0F, 18000L, () -> {
             if (lord != null) {
                 lord.setAura(2);
                 lord.play(SeaLordEntity.DRAW);
             }
         }));
-        shots.add(new Shot("night_aura_34", lx - 8.0, 1.8, lz + 8.0, -135.0F, 8.0F, 18000L, null));
+        shots.add(new Shot("night_aura_34", lx - 6.0, 1.3, lz + 6.0, -135.0F, 0.0F, 18000L, null));
         shots.add(new Shot("night_blade", -1.5, 2.4, lz + 4.0, 200.0F, 8.0F, 18000L, null));
+        shots.add(new Shot("day_guard", lx - 0.5, 1.3, lz + 7.0, 186.0F, 0.0F, 6000L, null));
         shots.add(new Shot("throne", 24.0 + 3.5, 1.8, 12.0 + 6.5, 152.0F, 6.0F, 6000L, () -> {
             if (lord != null) {
                 lord.setAura(1);
                 lord.play(SeaLordEntity.SHEATHE);
             }
         }));
-        shots.add(new Shot("throne_side", 24.0 + 6.0, 1.8, 12.0 + 0.8, 95.0F, 6.0F, 6000L, null));
+        shots.add(new Shot("throne_side", 24.0 + 5.5, 1.4, 12.0 + 3.0, 119.0F, 4.0F, 6000L, null));
     }
 
     private static void quit(Minecraft mc, String why) {
