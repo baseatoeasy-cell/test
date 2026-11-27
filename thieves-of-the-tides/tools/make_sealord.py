@@ -568,26 +568,100 @@ def poses_to_keys(timeline):
     return {b: [(t, p.get(b, (0, 0, 0))) for t, p in timeline] for b in bones}
 
 
-def gait(amp, knee, arm, elbow, lean, twist, bob, sway, length=40, step=4):
-    """A walk or run cycle from smooth curves. Phase ph: the right thigh is furthest forward (heel strike) at pi/2,
-    under the body at pi, furthest back (toes off) at 3 pi/2; the left leg half a cycle later."""
-    def leg(phi):
-        th = -amp * math.sin(phi)
-        swing = max(0.0, math.cos(phi + 0.45)) ** 1.5             # early swing: the knee folds, then reaches out
-        after = (phi - math.pi / 2) % (2 * math.pi)                 # just after the heel strikes: the knee gives a little
-        load = 0.1 * math.sin(after * 3.0) if after < math.pi / 3 else 0.0
-        sh = 0.08 + knee * swing + load
-        return th, sh, -(th + sh) * 0.8                             # the foot kept nearly level
-    timeline, offs = [], []
+# the legs of the Blender skeleton, in his side plane (forward, down), blocks: hip to knee, knee to ankle, and the
+# ankle's height over the sole; the rest pose's own thigh angle (forward) and knee bend
+LEG_L1, LEG_L2, ANKLE_H = math.hypot(0.03, 1.08), math.hypot(0.05, 0.94), 0.38
+LEG_REST_THIGH, LEG_REST_BEND = math.atan2(0.03, 1.08), math.atan2(0.03, 1.08) + math.atan2(0.05, 0.94)
+HIP_H = 2.4
+
+
+def gait(stride, beta, front, lift, leg, arm, elbow, lean, twist, sway, length=40, step=4, leg_step=2):
+    """A walk or run cycle (V4.2b). The feet are placed, the legs follow (two-bone IK in his side plane):
+    - each foot is on the ground for `beta` of the cycle and moves back under him exactly as fast as he goes
+      (`stride` blocks a cycle, the distance Java's clock uses), from `front` ahead of the hip to stride*beta - front
+      behind: the foot never slides;
+    - at the end of its stance the heel rises (the foot rolls onto its toes), then it swings forward, lifted by `lift`,
+      toes up for the next heel strike;
+    - the hips ride as high as the standing leg(s) allow with the knee nearly straight (`leg` = that leg's length);
+      when no foot is down (a run) they follow a small arc.
+    Phase: the right heel strikes at 0. Upper body from smooth curves (arms opposite the legs, a little late)."""
+    D = stride * beta
+    n = length * 8                                           # fine samples for the hips
+    def foot(psi):
+        """(forward of the hip, ankle height, pitch: + toes down, on the ground?) at the foot's own phase psi."""
+        psi %= 1.0
+        if psi < beta:
+            u = psi / beta
+            f = front - D * u
+            roll = smooth(max(0.0, (u - 0.6) / 0.4))
+            rise = 0.22 * roll                               # the heel lifts, the foot turns about its toes
+            up = 0.25 * (1.0 - smooth(min(1.0, u / 0.12)))   # just landed on the heel, toes up: it turns about the heel
+            pitch = math.asin(min(0.9, rise / 0.62)) - up
+            return f, ANKLE_H + rise + 0.28 * math.sin(up), pitch, True
+        s_ = (psi - beta) / (1.0 - beta)
+        v = -D / beta * (1.0 - beta)                         # the stance's speed, in this swing's own time
+        h00, h10, h01, h11 = 2 * s_ ** 3 - 3 * s_ ** 2 + 1, s_ ** 3 - 2 * s_ ** 2 + s_, -2 * s_ ** 3 + 3 * s_ ** 2, s_ ** 3 - s_ ** 2
+        f = h00 * (front - D) + h10 * v + h01 * front + h11 * v
+        p0 = math.asin(0.22 / 0.62)
+        pitch = p0 * (1.0 - smooth(s_)) - 0.25 * smooth(s_)
+        a = ANKLE_H + 0.22 * (1.0 - s_) ** 2 + lift * math.sin(math.pi * s_) + 0.28 * math.sin(0.25 * smooth(s_))
+        return f, a, pitch, False
+    reach = LEG_L1 + LEG_L2 - 0.004
+    hip = []
+    for i in range(n):
+        psi = i / n
+        hs = []
+        for ph in (psi, psi + 0.5):
+            f, a, _, down = foot(ph)
+            if down:
+                hs.append(a + math.sqrt(max(0.0, leg * leg - f * f)))
+        hip.append(min(hs) if hs else None)
+    # flight (a run): an arc from take-off to landing
+    for i in range(n):
+        if hip[i] is None:
+            j0 = i
+            while hip[(j0 - 1) % n] is None:
+                j0 -= 1
+            j1 = i
+            while hip[j1 % n] is None:
+                j1 += 1
+            h0, h1 = hip[(j0 - 1) % n], hip[j1 % n]
+            u = (i - j0 + 1) / (j1 - j0 + 1)
+            hip[i] = h0 + (h1 - h0) * u + 0.1 * math.sin(math.pi * u)
+    # soften the corners where one standing leg takes over from the other, never above what the legs reach
+    soft = []
+    for i in range(n):
+        w = [hip[(i + k) % n] for k in range(-6, 7)]
+        soft.append(min(sum(w) / len(w), hip[i] + 0.004))
+    hip = [min(soft[i], HIP_H + 0.02) for i in range(n)]
+
+    def legs(psi, h):
+        out = []
+        for ph in (psi, psi + 0.5):
+            f, a, pitch, _ = foot(ph)
+            dn = h - a
+            r = min(reach, math.hypot(f, dn))
+            cos_k = (LEG_L1 ** 2 + LEG_L2 ** 2 - r * r) / (2 * LEG_L1 * LEG_L2)
+            bend = math.pi - math.acos(max(-1.0, min(1.0, cos_k)))
+            alpha = math.acos(max(-1.0, min(1.0, (LEG_L1 ** 2 + r * r - LEG_L2 ** 2) / (2 * LEG_L1 * r))))
+            thigh = math.atan2(f, dn) + alpha                 # forward of straight down
+            th = -(thigh - LEG_REST_THIGH)                   # Minecraft: - is forward
+            sh = bend - LEG_REST_BEND
+            out.append((th, sh, -(th + sh) + pitch))
+        return out
+    lk = {}
+    for t in range(0, length + 1, leg_step):
+        psi = (t / length) % 1.0
+        h = hip[int(round(psi * n)) % n]
+        (thr, shr, ftr), (thl, shl, ftl) = legs(psi, h)
+        lk[t] = {"thigh_r": (thr, 0, 0.03), "thigh_l": (thl, 0, -0.03), "shin_r": (shr, 0, 0), "shin_l": (shl, 0, 0),
+                 "foot_r": (ftr, 0, 0), "foot_l": (ftl, 0, 0)}
+    timeline = []
     for t in range(0, length + 1, step):
-        ph = 2 * math.pi * t / length
-        thr, shr, ftr = leg(ph)
-        thl, shl, ftl = leg(ph + math.pi)
-        sw = math.sin(ph - 0.3)                                     # the arms swing a little after the legs
-        el = math.sin(ph - 0.75)                                    # the elbows after the shoulders
-        p = {
-            "thigh_r": (thr, 0, 0.03), "thigh_l": (thl, 0, -0.03),
-            "shin_r": (shr, 0, 0), "shin_l": (shl, 0, 0), "foot_r": (ftr, 0, 0), "foot_l": (ftl, 0, 0),
+        ph = 2 * math.pi * t / length + math.pi / 2              # the right thigh furthest forward at pi/2
+        sw = math.sin(ph - 0.3)
+        el = math.sin(ph - 0.75)
+        timeline.append((t, {
             "arm_r": (arm * sw, 0, 0.03), "arm_l": (-arm * sw, 0, -0.03),
             "forearm_r": (-(elbow + 0.22 * (0.5 - 0.5 * el)), 0, 0), "forearm_l": (-(elbow + 0.22 * (0.5 + 0.5 * el)), 0, 0),
             "hand_r": (0.08 * math.sin(ph - 1.1), 0, 0), "hand_l": (-0.08 * math.sin(ph - 1.1), 0, 0),
@@ -596,11 +670,16 @@ def gait(amp, knee, arm, elbow, lean, twist, bob, sway, length=40, step=4):
             "torso": (lean, -twist * 0.7 * math.sin(ph - 0.15), 0),
             "chest": (lean * 0.5 + 0.012 * math.cos(2 * ph), -twist * 0.6 * math.sin(ph - 0.3), 0),
             "head": (-lean * 0.8 - 0.012 * math.cos(2 * ph), twist * 0.35 * math.sin(ph), 0),
-        }
-        timeline.append((t, p))
-        # lowest as a heel strikes (both feet down), highest over the standing leg; over the standing foot sideways
-        offs.append((t, (sway * math.cos(ph), bob * (0.5 - 0.5 * math.cos(2 * ph)), 0)))
-    return poses_to_keys(timeline), {"pelvis": offs}
+        }))
+    keys = poses_to_keys(timeline)
+    keys.update(poses_to_keys(sorted(lk.items())))
+    offs = []
+    for t in range(0, length + 1, leg_step):
+        psi = (t / length) % 1.0
+        h = hip[int(round(psi * n)) % n]
+        ph = 2 * math.pi * psi + math.pi / 2
+        offs.append((t, (sway * math.cos(ph), (HIP_H - h) * 16.0, 0)))   # Minecraft y is down, in sixteenths
+    return keys, {"pelvis": offs}
 
 
 def build_anims():
@@ -617,9 +696,9 @@ def build_anims():
     # follows the one that drives it a little late (thigh, then shin and foot; shoulder, then elbow, then wrist;
     # hips, then waist, then chest), the body rises over the standing leg and dips as the heel strikes, the weight
     # shifts over the standing foot, the arms swing close to the body.
-    kw, ow = gait(amp=0.42, knee=0.85, arm=0.32, elbow=0.18, lean=0.05, twist=0.07, bob=1.4, sway=0.5)
+    kw, ow = gait(stride=3.4, beta=0.5, front=0.65, lift=0.3, leg=2.015, arm=0.32, elbow=0.18, lean=0.05, twist=0.07, sway=0.5)
     anim("walk", 40, True, kw, ow)
-    kr, orr = gait(amp=0.8, knee=1.4, arm=0.7, elbow=0.9, lean=0.2, twist=0.13, bob=2.4, sway=0.35)
+    kr, orr = gait(stride=5.0, beta=0.36, front=0.8, lift=0.6, leg=1.86, arm=0.7, elbow=0.9, lean=0.2, twist=0.13, sway=0.35)
     anim("run", 40, True, kr, orr)
     # combat idle: the guard, breathing
     s0 = stance()

@@ -16,6 +16,8 @@ public class SeaLordCloth {
     float drag, turn;
     /** Ground covered (blocks, from his real positions: the steps never slide) and the speed now (blocks a tick). */
     float distance, speed;
+    /** Where he is in his stride (cycles, 0..1): the walk and the run share it, so they blend in step (V4.2). */
+    float phase;
     private double lastX = Double.NaN, lastZ;
     private float lastAge = Float.NaN, lastTwist, lastYaw;
     /** The twist of his upper body at the previous frame (set by the model after posing). */
@@ -34,7 +36,11 @@ public class SeaLordCloth {
         double px = Mth.lerp(partial, e.xo, e.getX()), pz = Mth.lerp(partial, e.zo, e.getZ());
         if (!Double.isNaN(lastX)) {
             float step = (float) Math.sqrt((px - lastX) * (px - lastX) + (pz - lastZ) * (pz - lastZ));
-            if (step < 2.0F) distance += step;           // a teleport is not a step
+            if (step < 2.0F) {                             // a teleport is not a step
+                distance += step;
+                float runW = Mth.clamp((speed - 0.17F) / 0.08F, 0.0F, 1.0F);
+                phase = (phase + step / Mth.lerp(runW, SeaLordModel.WALK_STRIDE, SeaLordModel.RUN_STRIDE)) % 1.0F;
+            }
             speed = Mth.lerp(Math.min(1.0F, dt * 8.0F), speed, step / (dt * 20.0F));
         }
         lastX = px;

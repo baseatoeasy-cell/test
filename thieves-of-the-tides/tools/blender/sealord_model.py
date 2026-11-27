@@ -178,8 +178,8 @@ def chain(joints, blend=0.12):
             t = max(0.0, min(1.0, (p - a).dot(ab) / (L * L))) if L > 0 else 0.0
             if i == len(pts) - 2:
                 t = max(0.0, (p - a).dot(ab) / (L * L))
-            if i == 0:
-                t = min(t, 1.0) if (p - a).dot(ab) >= 0 else (p - a).dot(ab) / (L * L)
+            if i == 0:                         # before the first joint: go on past it (a one-bone chain too)
+                t = (min(t, 1.0) if i < len(pts) - 2 else t) if (p - a).dot(ab) >= 0 else (p - a).dot(ab) / (L * L)
             d = (a + ab * t - p).length
             if best is None or d < best - 1e-6:
                 best, sbest = d, acc + t * L

@@ -34,8 +34,9 @@ public class SeaLordModel extends EntityModel<SeaLordEntity> {
     private final float[] skin, world, skinned;
     private final float[] nrm = new float[3];
 
-    /** One walk cycle (two steps) covers 3.4 blocks, one run cycle 5 blocks: the feet keep to the ground. */
-    private static final float WALK_STRIDE = 3.4F, RUN_STRIDE = 5.0F;
+    /** One walk cycle (two steps) covers 3.4 blocks, one run cycle 5 blocks: the feet keep to the ground (the stride
+     *  between them as he speeds up, SeaLordCloth.phase). */
+    static final float WALK_STRIDE = 3.4F, RUN_STRIDE = 5.0F;
 
     public SeaLordModel(SeaLordMesh mesh) {
         this.mesh = mesh;
@@ -192,10 +193,10 @@ public class SeaLordModel extends EntityModel<SeaLordEntity> {
         float speed = cloth.speed;
         float walkW = Mth.clamp((speed - 0.01F) / 0.05F, 0.0F, 1.0F), runW = Mth.clamp((speed - 0.17F) / 0.08F, 0.0F, 1.0F);
         if (walkW > 0.0F && !dying) {
-            sampleMesh(SeaLordAnims.WALK, cloth.distance / WALK_STRIDE * SeaLordAnims.LENGTH[SeaLordAnims.WALK]);
+            sampleMesh(SeaLordAnims.WALK, cloth.phase * SeaLordAnims.LENGTH[SeaLordAnims.WALK]);
             blend(walkW, drawn ? walkW * 0.7F : walkW);
             if (runW > 0.0F) {
-                sampleMesh(SeaLordAnims.RUN, cloth.distance / RUN_STRIDE * SeaLordAnims.LENGTH[SeaLordAnims.RUN]);
+                sampleMesh(SeaLordAnims.RUN, cloth.phase * SeaLordAnims.LENGTH[SeaLordAnims.RUN]);
                 blend(runW, drawn ? runW * 0.8F : runW);
             }
         }

@@ -232,7 +232,7 @@ public final class AutoShot {
             walker = w;
         });
         var p = mc.player;
-        if (p != null) p.setPos(origin.getX() + 0.5 + FILM_X0, origin.getY() + 1.3, origin.getZ() + 0.5 + FILM_Z + 11.0);
+        if (p != null) p.setPos(origin.getX() + 0.5 + FILM_X0, origin.getY() + 1.1, origin.getZ() + 0.5 + FILM_Z + 7.5);
         state = 4;
         wait = 60;
     }
@@ -266,8 +266,8 @@ public final class AutoShot {
             e.xRotO = 0.0F;
             var p = mc.player;
             if (p != null) {
-                // in profile, from his right, a little above his knees, following him
-                double cx = x, cy = y + 1.3, cz = z + 11.0;
+                // in profile, from his right, 7.5 blocks away, following him: his feet and the ground both in view
+                double cx = x, cy = y + 1.1, cz = z + 7.5;
                 p.setPos(cx, cy, cz);
                 p.xo = p.xOld = cx;
                 p.yo = p.yOld = cy;
@@ -276,8 +276,8 @@ public final class AutoShot {
                 p.yRotO = 180.0F;
                 p.setYHeadRot(180.0F);
                 p.yHeadRotO = 180.0F;
-                p.setXRot(4.0F);
-                p.xRotO = 4.0F;
+                p.setXRot(7.0F);
+                p.xRotO = 7.0F;
             }
         } catch (Exception ex) {
             log("film failed: " + ex);
