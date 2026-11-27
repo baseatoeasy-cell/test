@@ -25,8 +25,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class JarBlock extends LanternBlock {
 
-    private static final VoxelShape STANDING = Shapes.or(Block.box(5.0, 0.0, 5.0, 11.0, 9.0, 11.0), Block.box(6.0, 9.0, 6.0, 10.0, 10.0, 10.0));
-    private static final VoxelShape HANGING = Shapes.or(Block.box(5.0, 2.0, 5.0, 11.0, 11.0, 11.0), Block.box(6.0, 11.0, 6.0, 10.0, 12.0, 10.0));
+    private static final VoxelShape SHAPE_STANDING = Shapes.or(Block.box(5.0, 0.0, 5.0, 11.0, 9.0, 11.0), Block.box(6.0, 9.0, 6.0, 10.0, 10.0, 10.0));
+    private static final VoxelShape SHAPE_HANGING = Shapes.or(Block.box(5.0, 2.0, 5.0, 11.0, 11.0, 11.0), Block.box(6.0, 11.0, 6.0, 10.0, 12.0, 10.0));
     private final boolean fireflies;
 
     public JarBlock(boolean fireflies, Properties properties) {
@@ -36,7 +36,7 @@ public class JarBlock extends LanternBlock {
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return state.getValue(HANGING) ? HANGING : STANDING;
+        return state.getValue(HANGING) ? SHAPE_HANGING : SHAPE_STANDING;
     }
 
     @Override
