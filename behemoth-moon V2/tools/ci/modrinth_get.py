@@ -13,9 +13,23 @@ loader = sys.argv[4] if len(sys.argv) > 4 else "forge"
 query = {"game_versions": json.dumps(["1.20.1"])}
 if loader != "any":
     query["loaders"] = json.dumps([loader])
-url = f"https://api.modrinth.com/v2/project/{slug}/version?" + urllib.parse.urlencode(query)
 headers = {"User-Agent": "baseatoeasy-cell/test sky-captures"}
-versions = json.load(urllib.request.urlopen(urllib.request.Request(url, headers=headers)))
+
+
+def fetch(url):
+    return json.load(urllib.request.urlopen(urllib.request.Request(url, headers=headers)))
+
+
+try:
+    fetch(f"https://api.modrinth.com/v2/project/{slug}")
+except Exception:
+    # not a slug: search for the project by name
+    facets = json.dumps([["versions:1.20.1"]] + ([[f"categories:{loader}"]] if loader not in ("any", "iris") else []))
+    hits = fetch("https://api.modrinth.com/v2/search?" + urllib.parse.urlencode({"query": slug.replace("-", " "), "facets": facets, "limit": 5}))["hits"]
+    print("search for", slug, "->", [h["slug"] for h in hits])
+    slug = hits[0]["slug"]
+url = f"https://api.modrinth.com/v2/project/{slug}/version?" + urllib.parse.urlencode(query)
+versions = fetch(url)
 if not versions:  # shader packs are not always tagged with every game version
     query.pop("game_versions")
     url = f"https://api.modrinth.com/v2/project/{slug}/version?" + urllib.parse.urlencode(query)
