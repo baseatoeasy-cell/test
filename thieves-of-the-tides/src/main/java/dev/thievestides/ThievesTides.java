@@ -113,6 +113,10 @@ public class ThievesTides {
     public static final RegistryObject<EntityType<dev.thievestides.entity.WaterBladeEntity>> WATER_BLADE = ENTITIES.register("water_blade",
             () -> EntityType.Builder.<dev.thievestides.entity.WaterBladeEntity>of(dev.thievestides.entity.WaterBladeEntity::new, MobCategory.MISC)
                     .sized(2.6F, 1.8F).clientTrackingRange(10).updateInterval(1).noSummon().build("water_blade"));
+    /** The Lord of the Seas' empty rum barrel, thrown away once drunk. */
+    public static final RegistryObject<EntityType<dev.thievestides.entity.ThrownKegEntity>> THROWN_KEG = ENTITIES.register("thrown_keg",
+            () -> EntityType.Builder.<dev.thievestides.entity.ThrownKegEntity>of(dev.thievestides.entity.ThrownKegEntity::new, MobCategory.MISC)
+                    .sized(0.9F, 0.9F).clientTrackingRange(10).updateInterval(1).noSummon().build("thrown_keg"));
     public static final RegistryObject<EntityType<dev.thievestides.entity.TortugaTraderEntity>> TORTUGA_TRADER = ENTITIES.register("tortuga_trader",
             () -> EntityType.Builder.<dev.thievestides.entity.TortugaTraderEntity>of(dev.thievestides.entity.TortugaTraderEntity::new, MobCategory.MISC)
                     .sized(0.6F, 1.95F).clientTrackingRange(10).build("tortuga_trader"));
@@ -302,6 +306,7 @@ public class ThievesTides {
             .build());
 
     public ThievesTides() {
+        raiseHealthCap();
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
         ENTITIES.register(modBus);
         ITEMS.register(modBus);
@@ -323,6 +328,27 @@ public class ThievesTides {
         MinecraftForge.EVENT_BUS.register(Bounties.class);
         MinecraftForge.EVENT_BUS.register(TidesCommands.class);
         MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.server.ServerAboutToStartEvent e) -> TradeBook.load());
+    }
+
+    /** The game keeps every creature's max health at 1024 or less; the Lord of the Seas has 1500. Raised once, by
+     *  finding the 1024 field of the max health attribute (its name differs between dev and the real game), unless
+     *  another mod (AttributeFix and the like) already raised it. */
+    static void raiseHealthCap() {
+        if (!(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH
+                instanceof net.minecraft.world.entity.ai.attributes.RangedAttribute ranged)) return;
+        if (ranged.getMaxValue() >= 4096.0) return;
+        try {
+            for (java.lang.reflect.Field f : net.minecraft.world.entity.ai.attributes.RangedAttribute.class.getDeclaredFields()) {
+                if (f.getType() != double.class || java.lang.reflect.Modifier.isStatic(f.getModifiers())) continue;
+                f.setAccessible(true);
+                if (f.getDouble(ranged) == ranged.getMaxValue()) {
+                    f.setDouble(ranged, 4096.0);
+                    break;
+                }
+            }
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            org.slf4j.LoggerFactory.getLogger(MODID).warn("Could not raise the max health cap (the Lord of the Seas stays at 1024)", e);
+        }
     }
 
     public static ResourceLocation id(String path) {

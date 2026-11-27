@@ -27,7 +27,7 @@ public class SeaLordModel extends EntityModel<SeaLordEntity> {
     /** The bones of SeaLordAnims (by name) in this mesh. */
     private final int[] animBone;
     private final boolean[] upper;
-    private final int palmR, fistR;
+    private final int palmR, fistR, keg;
     private final int pelvis, torso, chest, neck, head, armR, armL, epR, epL, thighR, thighL, sabre, hilt, hairBack, hairLow, beardMid, beardTip,
             shoulderR, shoulderL;
     final int[][] panels = new int[4][3];
@@ -73,6 +73,7 @@ public class SeaLordModel extends EntityModel<SeaLordEntity> {
         hilt = mesh.bone("hilt_sheathed");
         palmR = mesh.bone("palm_r");
         fistR = mesh.bone("fist_r");
+        keg = mesh.bone("keg");
         hairBack = mesh.bone("hair_back");
         hairLow = mesh.bone("hair_low");
         beardMid = mesh.bone("beard_mid");
@@ -270,7 +271,8 @@ public class SeaLordModel extends EntityModel<SeaLordEntity> {
             rot[shoulderR * 3 + 2] -= breath * 0.02F;
             rot[shoulderL * 3 + 2] += breath * 0.02F;
             // where he looks: the neck takes a third
-            float yaw = Mth.clamp(headYaw, -70.0F, 70.0F) * Mth.DEG_TO_RAD, pitch = Mth.clamp(headPitch, -40.0F, 40.0F) * Mth.DEG_TO_RAD;
+            float look = action == SeaLordEntity.DRINK ? 0.0F : 1.0F;     // drinking: the head goes back, not to his foe
+            float yaw = Mth.clamp(headYaw, -70.0F, 70.0F) * Mth.DEG_TO_RAD * look, pitch = Mth.clamp(headPitch, -40.0F, 40.0F) * Mth.DEG_TO_RAD * look;
             rot[neck * 3 + 1] += yaw * 0.35F;
             rot[head * 3 + 1] += yaw * 0.65F;
             rot[neck * 3] += pitch * 0.3F;
@@ -290,6 +292,8 @@ public class SeaLordModel extends EntityModel<SeaLordEntity> {
         shown[hilt] = !inHand;
         if (palmR >= 0) shown[palmR] = !inHand;            // the right hand open, or closed on the grip (V4.3)
         if (fistR >= 0) shown[fistR] = inHand;
+        // the rum barrel (V4.4): in his left hand from when it comes round from his back until he throws it away
+        if (keg >= 0) shown[keg] = !dying && action == SeaLordEntity.DRINK && at >= 10.5F && at < SeaLordEntity.KEG_THROW_TICK;
 
         // ---- secondary motion
         float lean = rot[pelvis * 3] + rot[torso * 3] + rot[chest * 3] + rot[neck * 3] + rot[head * 3];

@@ -166,6 +166,36 @@ public class TidesGameTests {
         });
     }
 
+    /** The rum barrel (V4.4): low in the second phase he drinks one, healed by 40 % of his life and roused. */
+    @GameTest(template = "test_basin", timeoutTicks = 300)
+    public static void seaLordDrinksRum(GameTestHelper h) {
+        for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) h.setBlock(x, 0, z, Blocks.STONE);
+        dev.thievestides.entity.SeaLordEntity lord = h.spawn(ThievesTides.SEA_LORD.get(), 4.5F, 1.0F, 4.5F);
+        var foe = h.spawn(net.minecraft.world.entity.EntityType.VILLAGER, 12.5F, 1.0F, 12.5F);
+        foe.setNoAi(true);
+        foe.setInvulnerable(true);
+        float[] low = {0.0F};
+        h.runAtTickTime(2, () -> {
+            h.assertTrue(lord.getMaxHealth() == 1500.0F, "his life is not 1500: " + lord.getMaxHealth());
+            lord.forcePhase2();
+        });
+        h.runAtTickTime(60, () -> {
+            lord.setHealth(lord.getMaxHealth() * 0.25F);
+            low[0] = lord.getHealth();
+        });
+        h.onEachTick(() -> {
+            if (foe.isAlive() && lord.getTarget() != foe) lord.setTarget(foe);
+        });
+        h.succeedWhen(() -> {
+            h.assertTrue(low[0] > 0.0F, "not yet wounded");
+            h.assertTrue(lord.kegs() == 1, "no barrel drunk (action " + lord.action() + ", life " + lord.getHealth() + ")");
+            h.assertTrue(lord.getHealth() >= low[0] + lord.getMaxHealth() * 0.35F, "not healed by the rum: " + lord.getHealth());
+            h.assertTrue(lord.hasEffect(net.minecraft.world.effect.MobEffects.DAMAGE_BOOST), "no strength from the rum");
+            h.assertTrue(!h.getLevel().getEntitiesOfClass(dev.thievestides.entity.ThrownKegEntity.class, lord.getBoundingBox().inflate(12.0)).isEmpty()
+                    || lord.action() != dev.thievestides.entity.SeaLordEntity.DRINK, "the barrel was not thrown away");
+        });
+    }
+
     /** Half his life gone: the second phase begins (shielded while it plays), the aura doubles. */
     @GameTest(template = "test_basin", timeoutTicks = 120)
     public static void seaLordSecondPhase(GameTestHelper h) {
