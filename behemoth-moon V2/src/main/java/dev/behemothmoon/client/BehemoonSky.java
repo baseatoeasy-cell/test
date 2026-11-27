@@ -64,16 +64,17 @@ import java.util.List;
  * night. Everything static is built once into GPU buffers; only the air (its colours change) and a few quads are
  * rebuilt each frame.
  * <p>
- * Under shaders (Oculus / Iris, e.g. Complementary): the shader draws its own stars, glare and bloom, so the mod drops
- * its field of stars and the suns' halos, and softens the galaxy and the suns; the air dome is drawn as a textured
- * layer so the shader keeps its colours instead of replacing them (see {@link #domeMode()}).
+ * Under shaders (Oculus / Iris, checked with Complementary Reimagined r5.9.3 in the automatic captures): the shader
+ * paints the air itself (it replaces the dome) and adds its own stars, glare and bloom. So the mod keeps the dome plain
+ * (as a textured dome its colours come out in flat facets), drops its own field of stars, softens the galaxy and the
+ * suns, and lays over the shader's air a soft wash and a glow above the horizon in the colours of the land (constant
+ * colours on smooth textures: no facets), so each land keeps its identity.
  */
 @Mod.EventBusSubscriber(modid = BehemothMoon.MOD_ID, value = Dist.CLIENT)
 public final class BehemoonSky {
 
     private static final String DIR = "textures/environment/behemoon/";
     private static final ResourceLocation SUN = BehemothMoon.id(DIR + "sun.png");
-    private static final ResourceLocation HALO = BehemothMoon.id(DIR + "halo.png");
     private static final ResourceLocation STAR = BehemothMoon.id(DIR + "star.png");
     private static final ResourceLocation LINE = BehemothMoon.id(DIR + "line.png");
     private static final ResourceLocation STREAK = BehemothMoon.id(DIR + "streak.png");
@@ -81,6 +82,8 @@ public final class BehemoonSky {
     private static final ResourceLocation GALAXY = BehemothMoon.id(DIR + "galaxy.png");
     private static final ResourceLocation WORLD = BehemothMoon.id(DIR + "world.png");
     private static final ResourceLocation WHITE = BehemothMoon.id(DIR + "white.png");
+    private static final ResourceLocation AIRGLOW = BehemothMoon.id(DIR + "airglow.png");
+    private static final ResourceLocation WASH = BehemothMoon.id(DIR + "wash.png");
 
     /** The three moons: texture, size, path tilt, drift (degrees per day, against the sun), start. */
     private record Moon(ResourceLocation texture, float size, float tilt, float drift, float start) {
@@ -565,8 +568,11 @@ public final class BehemoonSky {
         RenderSystem.disableCull(); // the quads face the eye whichever way they were built
         FogRenderer.setupNoFog();
 
-        // 1. the air
+        // 1. the air (and, under shaders, the land's colours over the shader's own air)
         dome(pose.last().pose(), light, shaders);
+        if (shaders) {
+            tint(pose.last().pose(), light, clear);
+        }
 
         // 2. the deep sky, turning with the night
         buildStatic();
@@ -655,7 +661,7 @@ public final class BehemoonSky {
         if (forced != null && !forced.isBlank()) {
             return forced;
         }
-        return shaders() ? "textured" : "color";
+        return "color";
     }
 
     private static void dome(Matrix4f m, Light light, boolean shaders) {
@@ -691,6 +697,58 @@ public final class BehemoonSky {
         RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
     }
 
+    /**
+     * Under shaders: a soft wash over the whole sky and a glow above the horizon, each of one constant colour (the
+     * land's, by day or by night) on a smooth texture, so the shader keeps them smooth.
+     */
+    private static void tint(Matrix4f m, Light light, float clear) {
+        float[] zenith = new float[3], horizon = new float[3];
+        air(light, 0.0F, 1.0F, 0.0F, zenith);
+        air(light, 1.0F, 0.02F, 0.0F, horizon);
+        BufferBuilder b = Tesselator.getInstance().getBuilder();
+        RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
+        if (!off("nowash")) {
+            normal();
+            texture(WASH);
+            float a = (0.16F + 0.14F * light.night()) * (0.5F + 0.5F * clear);
+            b.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
+            for (int r = 5; r < RINGS.length - 1; r++) {
+                for (int s = 0; s < SLICES; s++) {
+                    washVertex(b, m, r, s, zenith, a);
+                    washVertex(b, m, r, s + 1, zenith, a);
+                    washVertex(b, m, r + 1, s + 1, zenith, a);
+                    washVertex(b, m, r + 1, s, zenith, a);
+                }
+            }
+            BufferUploader.drawWithShader(b.end());
+        }
+        if (!off("noairglow")) {
+            additive();
+            texture(AIRGLOW);
+            float a = (0.22F + 0.30F * light.night()) * (0.5F + 0.5F * clear);
+            float low = -6.0F * Mth.DEG_TO_RAD, high = 40.0F * Mth.DEG_TO_RAD;
+            float yl = Mth.sin(low) * DOME, rl = Mth.cos(low) * DOME, yh = Mth.sin(high) * DOME, rh = Mth.cos(high) * DOME;
+            b.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
+            for (int s = 0; s < SLICES; s++) {
+                float a0 = s * Mth.TWO_PI / SLICES, a1 = (s + 1) * Mth.TWO_PI / SLICES;
+                vertex(b, m, Mth.cos(a0) * rl, yl, Mth.sin(a0) * rl, 0.0F, 1.0F, horizon[0], horizon[1], horizon[2], a);
+                vertex(b, m, Mth.cos(a1) * rl, yl, Mth.sin(a1) * rl, 1.0F, 1.0F, horizon[0], horizon[1], horizon[2], a);
+                vertex(b, m, Mth.cos(a1) * rh, yh, Mth.sin(a1) * rh, 1.0F, 0.0F, horizon[0], horizon[1], horizon[2], a);
+                vertex(b, m, Mth.cos(a0) * rh, yh, Mth.sin(a0) * rh, 0.0F, 0.0F, horizon[0], horizon[1], horizon[2], a);
+            }
+            BufferUploader.drawWithShader(b.end());
+        }
+        RenderSystem.disableBlend();
+    }
+
+    private static void washVertex(BufferBuilder b, Matrix4f m, int r, int s, float[] c, float a) {
+        float e = RINGS[r] * Mth.DEG_TO_RAD;
+        float angle = (s % SLICES) * Mth.TWO_PI / SLICES;
+        float y = Mth.sin(e) * DOME, cr = Mth.cos(e) * DOME;
+        // the texture fades it out toward the horizon (the glow takes over there): v = 1 at the horizon, 0 at the zenith
+        vertex(b, m, Mth.cos(angle) * cr, y, Mth.sin(angle) * cr, 0.5F, 1.0F - RINGS[r] / 90.0F, c[0], c[1], c[2], a);
+    }
+
     private static void domeVertex(BufferBuilder b, Matrix4f m, int r, int s, boolean textured) {
         float e = RINGS[r] * Mth.DEG_TO_RAD;
         float a = (s % SLICES) * Mth.TWO_PI / SLICES;
@@ -715,9 +773,9 @@ public final class BehemoonSky {
             BufferBuilder b = begin();
             for (int i = g; i < STARS; i += GROUPS) {
                 float bright = random.nextFloat();
-                float size = bright > 0.985F ? 0.55F + random.nextFloat() * 0.25F : 0.14F + random.nextFloat() * 0.26F;
+                float size = bright > 0.98F ? 0.7F + random.nextFloat() * 0.3F : 0.22F + random.nextFloat() * 0.3F;
                 STAR_SIZE[i] = size;
-                float alpha = bright > 0.985F ? 1.0F : 0.28F + random.nextFloat() * 0.55F;
+                float alpha = bright > 0.98F ? 1.0F : 0.4F + random.nextFloat() * 0.5F;
                 float kind = random.nextFloat();
                 float[] c = kind < 0.6F ? new float[]{1.0F, 1.0F, 1.0F} : kind < 0.8F ? new float[]{0.74F, 0.85F, 1.0F}
                         : kind < 0.92F ? new float[]{1.0F, 0.93F, 0.70F} : new float[]{1.0F, 0.70F, 0.56F};
@@ -735,7 +793,7 @@ public final class BehemoonSky {
                 float z = Mth.sin((c.z() + s[1]) * Mth.DEG_TO_RAD);
                 float y = -Mth.sqrt(Math.max(0.0F, 1.0F - x * x - z * z));
                 dirs.add(new float[]{x, y, z});
-                billboard(stars, null, x, y, z, 0.62F, 0, 0, 1, 1, 1.0F, 1.0F, 1.0F, 1.0F);
+                billboard(stars, null, x, y, z, 0.8F, 0, 0, 1, 1, 1.0F, 1.0F, 1.0F, 1.0F);
             }
             for (int[] link : c.links()) {
                 band(links, null, dirs.get(link[0]), dirs.get(link[1]), 0.07F, 1.0F, 1.0F, 1.0F, 1.0F, 1.0F);
@@ -955,9 +1013,6 @@ public final class BehemoonSky {
         pose.mulPose(Axis.YP.rotationDegrees(-90.0F));
         pose.mulPose(Axis.XP.rotationDegrees(timeOfDay * 360.0F));
         Matrix4f m = pose.last().pose();
-        if (!shaders && !off("nohalo")) {
-            flat(HALO, m, 48.0F * size, c1[0], c1[1], c1[2], 0.16F * a1);
-        }
         if (!off("nosun")) {
             flat(SUN, m, 21.0F * size, c1[0], c1[1], c1[2], bright * a1);
         }
@@ -967,9 +1022,6 @@ public final class BehemoonSky {
         pose.mulPose(Axis.ZP.rotationDegrees(22.0F));
         pose.mulPose(Axis.XP.rotationDegrees(timeOfDay * 360.0F + 34.0F));
         m = pose.last().pose();
-        if (!shaders && !off("nohalo")) {
-            flat(HALO, m, 26.0F * secondSize, c2[0], c2[1], c2[2], 0.12F * a2);
-        }
         if (!off("nosun")) {
             flat(SUN, m, 11.5F * secondSize, c2[0], c2[1], c2[2], 0.9F * bright * a2);
         }

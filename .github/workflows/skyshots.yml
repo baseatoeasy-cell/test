@@ -92,6 +92,14 @@ jobs:
           cp "$G/config/oculus.properties" "$G/config/iris.properties"
           bash "behemoth-moon V2/tools/ci/run_game.sh" shaders 960x540 90
           grep -iE "oculus|iris|shader" shaders-latest.log | head -40 || true
+      - name: Captures with Complementary's own sun and moon in the "vanilla" style
+        if: ${{ inputs.shaders == 'true' }}
+        run: |
+          G="$HOME/game"
+          PACK=$(ls "$G/shaderpacks" | grep -i complementary | head -1)
+          python3 "behemoth-moon V2/tools/ci/complementary_options.py" "$G/shaderpacks/$PACK" "$G/shaderpacks/$PACK.txt"
+          cat "$G/shaderpacks/$PACK.txt"
+          EXTRA_JVM=-Dbehemothmoon.skyshots.quick=true bash "behemoth-moon V2/tools/ci/run_game.sh" shopt 960x540 40
       - name: Publish to the skyshots branch
         if: always()
         run: |
@@ -99,7 +107,7 @@ jobs:
           mkdir -p /tmp/out
           python3 "behemoth-moon V2/tools/ci/skyshots_sheets.py" "$G/screenshots" /tmp/out || true
           cp "$G"/screenshots/*.txt /tmp/out/ 2>/dev/null || true
-          for f in plain shaders; do
+          for f in plain shaders shopt; do
             [ -f "$f-latest.log" ] && grep -E "SkyShots|Behemoon\]|ERROR|Exception|WARN.*(behemoth|oculus|iris)" "$f-latest.log" | head -400 > "/tmp/out/$f-log-excerpt.txt"
             [ -f "$f.log" ] && tail -200 "$f.log" > "/tmp/out/$f-launcher-tail.txt"
           done

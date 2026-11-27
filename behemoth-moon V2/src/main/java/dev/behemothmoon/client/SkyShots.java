@@ -237,6 +237,27 @@ public final class SkyShots {
         });
         log("shaders in use: " + BehemoonSky.shaders() + ", dome: " + BehemoonSky.domeMode());
 
+        if (Boolean.getBoolean("behemothmoon.skyshots.quick") && SITES[0] != null) {
+            long dusk = dayTimeForSun(11500, 13500, 0.0F);
+            STEPS.add(mc2 -> teleport(mc2, SITES[0]) ? 400 : 1);
+            for (long time : new long[]{3500, dusk, 18000}) {
+                long dayTime = BASE_DAY + time;
+                STEPS.add(mc2 -> setTime(mc2, dayTime));
+                STEPS.add(mc2 -> look(mc2, dayTime, 0));
+                STEPS.add(mc2 -> shot(mc2, "vale_quick_" + time + "_a"));
+                STEPS.add(mc2 -> look(mc2, dayTime, 1));
+                STEPS.add(mc2 -> shot(mc2, "vale_quick_" + time + "_b"));
+            }
+            for (int m = 0; m < 3; m++) {
+                int moon = m;
+                long dayTime = dayTimeForPhase(moon, 0);
+                STEPS.add(mc2 -> setTime(mc2, dayTime));
+                STEPS.add(mc2 -> aimAt(BehemoonSky.moonDirection(moon, timeOfDay(dayTime), dayTime / 24000.0)));
+                STEPS.add(mc2 -> shot(mc2, "vale_quick_moon" + moon));
+            }
+            log("quick plan: " + STEPS.size() + " steps");
+            return;
+        }
         long sunrise = dayTimeForSun(22000, 24000, 0.04F);
         long sunset = dayTimeForSun(11500, 13500, 0.0F);
         long[] times = {sunrise, 3500, sunset, 18000};
@@ -277,6 +298,25 @@ public final class SkyShots {
                     STEPS.add(mc2 -> shot(mc2, "moon_" + moon + "_" + new String[]{"kaelun", "ilun", "vesh"}[moon] + "_phase" + phase));
                 }
             }
+            // under shaders: the land's colours laid over the shader's air, part by part
+            for (long time : new long[]{3500, sunset, 18000}) {
+                for (String debug : new String[]{"", "nowash", "noairglow", "nowash,noairglow"}) {
+                    long dayTime = BASE_DAY + time;
+                    STEPS.add(mc2 -> {
+                        if (!BehemoonSky.shaders()) {
+                            return 0;
+                        }
+                        System.setProperty("behemothmoon.sky.debug", debug);
+                        setTime(mc2, dayTime);
+                        return look(mc2, dayTime, 1) + 20;
+                    });
+                    STEPS.add(mc2 -> BehemoonSky.shaders() ? shot(mc2, "vale_layers_" + time + "_" + (debug.isEmpty() ? "all" : debug.replace(",", "+"))) : 0);
+                }
+            }
+            STEPS.add(mc2 -> {
+                System.clearProperty("behemothmoon.sky.debug");
+                return 1;
+            });
             STEPS.add(mc2 -> setTime(mc2, BASE_DAY + 3500));
             STEPS.add(mc2 -> {
                 mc2.options.hideGui = false;
@@ -299,39 +339,7 @@ public final class SkyShots {
                 });
                 STEPS.add(mc2 -> shot(mc2, "vale_underwater"));
             }
-            // the suns, part by part (to find what draws what)
-            STEPS.add(mc2 -> setTime(mc2, BASE_DAY + 3500));
-            for (String debug : new String[]{"", "nohalo", "noglow", "nosun", "nohalo,noglow"}) {
-                STEPS.add(mc2 -> {
-                    System.setProperty("behemothmoon.sky.debug", debug);
-                    return look(mc2, BASE_DAY + 3500, 0);
-                });
-                STEPS.add(mc2 -> shot(mc2, "vale_debug_sun_" + (debug.isEmpty() ? "all" : debug.replace(",", "+"))));
-            }
-            STEPS.add(mc2 -> {
-                System.clearProperty("behemothmoon.sky.debug");
-                return 1;
-            });
-            // under shaders, the two ways of drawing the air, side by side
-            STEPS.add(mc2 -> teleport(mc2, SITES[0]) ? 200 : 1);
-            for (String mode : new String[]{"color", "textured"}) {
-                for (long time : new long[]{3500, sunset, 18000}) {
-                    long dayTime = BASE_DAY + time;
-                    STEPS.add(mc2 -> {
-                        if (!BehemoonSky.shaders()) {
-                            return 0;
-                        }
-                        System.setProperty("behemothmoon.sky.dome", mode);
-                        return setTime(mc2, dayTime);
-                    });
-                    STEPS.add(mc2 -> BehemoonSky.shaders() ? look(mc2, dayTime, 1) : 0);
-                    STEPS.add(mc2 -> BehemoonSky.shaders() ? shot(mc2, "vale_dome_" + mode + "_" + time) : 0);
-                }
-            }
-            STEPS.add(mc2 -> {
-                System.clearProperty("behemothmoon.sky.dome");
-                return 1;
-            });
+
         }
         log("plan: " + STEPS.size() + " steps");
     }

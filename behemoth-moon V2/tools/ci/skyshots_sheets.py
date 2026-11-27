@@ -41,10 +41,11 @@ for p in shots:
 tags = sorted({os.path.basename(p).split("_")[0] for p in shots})
 for tag in tags:
     for land in ("vale", "regolith", "wastes", "sea"):
-        paths = sorted(p for p in shots if os.path.basename(p).startswith(f"{tag}_{land}_") and "_dome_" not in p and "_debug_" not in p
+        paths = sorted(p for p in shots if os.path.basename(p).startswith(f"{tag}_{land}_") and "_dome_" not in p and "_debug_" not in p and "_layers_" not in p and "_quick_" not in p
                        and not p.endswith(("_world.png", "_title.png", "_underwater.png")))
         sheet(paths, 3, f"sheet_{tag}_{land}", f"{tag} - {land}: dawn, day, dusk, night / toward the sun, the other way, the zenith")
+    sheet(sorted(p for p in shots if os.path.basename(p).startswith(f"{tag}_vale_quick_")), 3, f"sheet_{tag}_quick", f"{tag} - quick views")
     sheet(sorted(p for p in shots if os.path.basename(p).startswith(f"{tag}_moon_")), 8, f"sheet_{tag}_moons", f"{tag} - moons (Kaelun, Ilun, Vesh) x 8 phases")
-    sheet(sorted(p for p in shots if os.path.basename(p).startswith(tag + "_") and (p.endswith(("_world.png", "_title.png", "_underwater.png")) or "_dome_" in p or "_debug_" in p)),
+    sheet(sorted(p for p in shots if os.path.basename(p).startswith(tag + "_") and (p.endswith(("_world.png", "_title.png", "_underwater.png")) or "_dome_" in p or "_debug_" in p or "_layers_" in p)),
           3, f"sheet_{tag}_extra", f"{tag} - the Overworld, the title, under water, dome variants")
 print(len(shots), "captures")

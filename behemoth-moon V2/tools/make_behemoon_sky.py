@@ -89,6 +89,16 @@ def halo():
     return white(np.exp(-r * r * 6.0) * np.clip((1 - r) / 0.35, 0, 1) ** 2)
 
 
+def wash():
+    """Under shaders: the alpha of the land's wash over the sky, opaque from 25 degrees up, fading to nothing at the
+    horizon (v = 0 is the zenith, v = 1 the horizon)."""
+    _, y = grid(128, 8)
+    v = (y + 1) / 2
+    elevation = (1 - v) * 90
+    t = np.clip(elevation / 25.0, 0, 1)
+    return white(t * t * (3 - 2 * t))
+
+
 def airglow():
     """The glow of the air above the horizon (tinted by the land): strong low, fading up."""
     _, y = grid(128, 8)
@@ -280,6 +290,7 @@ def main():
     import sys
     save(halo(), "halo")
     save(airglow(), "airglow")
+    save(wash(), "wash")
     save(star(), "star")
     save(line(), "line")
     save(streak(), "streak")
