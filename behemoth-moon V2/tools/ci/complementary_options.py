@@ -21,6 +21,14 @@ for n in settings:
         m = re.match(r"\s*#define\s+(\w+)\s+(\S+)\s*//\s*\[([^\]]*)\]", line)
         if m and re.search(r"SUN|MOON|STAR|CLOUD|SKY", m.group(1)):
             defines[m.group(1)] = (m.group(2), m.group(3) + "  in " + n)
+toggles = {}
+for n in settings:
+    for line in z.read(n).decode("utf-8", "replace").splitlines():
+        m = re.match(r"\s*(//)?\s*#define\s+(\w*(?:SUN|MOON|STAR|CLOUD)\w*)\s*(//.*)?$", line)
+        if m and n.endswith("common.glsl"):
+            toggles[m.group(2)] = ("off" if m.group(1) else "on") + "  " + (m.group(3) or "")
+for k, v in sorted(toggles.items()):
+    print(f"toggle {k}: {v}")
 labels = {}
 for n in lang:
     for line in z.read(n).decode("utf-8", "replace").splitlines():
@@ -34,7 +42,7 @@ for k, (default, values) in sorted(defines.items()):
     print(f"{k} = {default}   [{values}]   {labels.get(k, {})}")
 chosen = {}
 for k in defines:
-    if "SUN_MOON_STYLE" in k:
+    if "SUN_MOON_STYLE" in k or "CLOUD_STYLE" in k:
         for v, label in labels.get(k, {}).items():
             if v != "(name)" and "vanilla" in re.sub(r"§.", "", label).lower():
                 chosen[k] = v

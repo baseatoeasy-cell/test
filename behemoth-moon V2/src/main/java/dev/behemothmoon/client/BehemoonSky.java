@@ -67,8 +67,7 @@ import java.util.List;
  * Under shaders (Oculus / Iris, checked with Complementary Reimagined r5.9.3 in the automatic captures): the shader
  * paints the air itself (it replaces the dome) and adds its own stars, glare and bloom. So the mod keeps the dome plain
  * (as a textured dome its colours come out in flat facets), drops its own field of stars, softens the galaxy and the
- * suns, and lays over the shader's air a glow above the horizon in the colours of the land (constant colours on a
- * smooth texture: no facets); the shader takes each land's colours from its biome's sky and fog colours.
+ * suns; the shader takes each land's colours from its biome's sky and fog colours (aligned on the palette).
  */
 @Mod.EventBusSubscriber(modid = BehemothMoon.MOD_ID, value = Dist.CLIENT)
 public final class BehemoonSky {
@@ -560,6 +559,7 @@ public final class BehemoonSky {
             return;
         }
         boolean shaders = shaders();
+        shadersNow = shaders;
         float timeOfDay = level.getTimeOfDay(partial);
         float night = nightFactor(level, partial);
         float clear = 1.0F - level.getRainLevel(partial);
@@ -698,13 +698,14 @@ public final class BehemoonSky {
             }
         }
         BufferUploader.drawWithShader(b.end());
-        RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
+        RenderSystem.setShader(BehemoonSky::texShader);
     }
 
     /**
-     * Under shaders: a glow above the horizon of one constant colour (the land's, by day or by night) on a smooth
-     * texture, so the shader keeps it smooth. (A wash over the whole sky was tried: Complementary draws it as an opaque
-     * dark cap, so it is left out; the shader takes the land's colours from the biome's sky and fog colours.)
+     * Under shaders, for tests only (-Dbehemothmoon.sky.debug=withwash,withairglow): a wash over the sky and a glow
+     * above the horizon in the land's colours. Both are left out: Complementary draws the wash as an opaque dark cap and
+     * the glow's upper edge as a hard circle, and its own sky already takes each land's colours from the biome's sky
+     * and fog colours (aligned on the palette).
      */
     private static void tint(Matrix4f m, Light light, float clear) {
         float[] zenith = new float[3], horizon = new float[3];
@@ -728,7 +729,9 @@ public final class BehemoonSky {
             }
             BufferUploader.drawWithShader(b.end());
         }
-        if (!off("noairglow")) {
+        // the glow: off too (v2.11.0 captures: Complementary draws its upper edge as a hard circle 40 degrees up, and
+        // without it the shader's sky already takes the land's colours); only for tests
+        if (off("withairglow")) {
             additive();
             texture(AIRGLOW);
             float a = (0.22F + 0.30F * light.night()) * (0.5F + 0.5F * clear);
@@ -859,6 +862,24 @@ public final class BehemoonSky {
         return buffer;
     }
 
+    /** The shader of Behemoon's textured sky without shaders (assets/behemothmoon/shaders/core/sky_soft): see there. */
+    @Nullable
+    private static net.minecraft.client.renderer.ShaderInstance softShader;
+    private static boolean shadersNow;
+
+    static void setSoftShader(net.minecraft.client.renderer.ShaderInstance shader) {
+        softShader = shader;
+    }
+
+    /**
+     * The game's textured shader drops every texel under 10 % opacity: soft glows came out with a hard edge (the ring
+     * around the suns, the outline of the galaxy). Without shaders the sky uses its own copy that keeps them; under
+     * shaders, the game's (the shader pack replaces it anyway).
+     */
+    static net.minecraft.client.renderer.ShaderInstance texShader() {
+        return !shadersNow && softShader != null && !off("vanillashader") ? softShader : GameRenderer.getPositionTexColorShader();
+    }
+
     private static void draw(@Nullable VertexBuffer buffer, ResourceLocation tex, Matrix4f m, Matrix4f projection, float r, float g, float b, float a) {
         if (buffer == null || a < 0.003F) {
             return;
@@ -866,7 +887,7 @@ public final class BehemoonSky {
         texture(tex);
         RenderSystem.setShaderColor(r, g, b, a);
         buffer.bind();
-        buffer.drawWithShader(m, projection, GameRenderer.getPositionTexColorShader());
+        buffer.drawWithShader(m, projection, texShader());
         VertexBuffer.unbind();
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
     }

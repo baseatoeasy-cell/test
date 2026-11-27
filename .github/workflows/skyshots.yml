@@ -92,7 +92,7 @@ jobs:
           cp "$G/config/oculus.properties" "$G/config/iris.properties"
           bash "behemoth-moon V2/tools/ci/run_game.sh" shaders 960x540 90
           grep -iE "oculus|iris|shader" shaders-latest.log | head -40 || true
-      - name: Captures with Complementary's own sun and moon in the "vanilla" style
+      - name: Captures with Complementary set to vanilla clouds (and a vanilla sun and moon if it has the option)
         if: ${{ inputs.shaders == 'true' }}
         run: |
           G="$HOME/game"

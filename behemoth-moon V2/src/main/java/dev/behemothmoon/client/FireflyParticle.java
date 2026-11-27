@@ -33,7 +33,8 @@ public class FireflyParticle extends TextureSheetParticle {
         this.yd = vy;
         this.zd = vz;
         this.lifetime = jarred ? 25 + random.nextInt(20) : 120 + random.nextInt(140);
-        this.baseSize = jarred ? 0.025F + random.nextFloat() * 0.015F : 0.06F + random.nextFloat() * 0.05F;
+        // v2.11.0 captures: at 0.06-0.11 they were specks a few blocks away; larger, with a 16 px glow
+        this.baseSize = jarred ? 0.03F + random.nextFloat() * 0.02F : 0.10F + random.nextFloat() * 0.07F;
         this.quadSize = baseSize;
         this.blinkSpeed = 0.08F + random.nextFloat() * 0.12F;
         this.blinkPhase = random.nextFloat() * Mth.TWO_PI;

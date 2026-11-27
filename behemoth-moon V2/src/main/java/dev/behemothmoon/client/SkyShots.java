@@ -229,12 +229,15 @@ public final class SkyShots {
                 SITES[l] = new Vec3(p.getX() + 0.5, Math.max(top, moon.getSeaLevel()) + 6, p.getZ() + 0.5);
                 log("land " + LAND_NAMES[l] + " at " + p.toShortString() + ", camera at y=" + (int) SITES[l].y);
                 if (l == 0) {
-                    for (int r = 0; r < 96 && water == null; r += 4) {
+                    for (int r = 0; r < 200 && water == null; r += 4) {
                         for (int a = 0; a < 16 && water == null; a++) {
                             int x = p.getX() + (int) (Math.cos(a * Math.PI / 8) * r), z = p.getZ() + (int) (Math.sin(a * Math.PI / 8) * r);
                             moon.getChunk(x >> 4, z >> 4);
                             int y = moon.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) - 1;
-                            if (moon.getFluidState(new BlockPos(x, y, z)).isSource() && moon.getFluidState(new BlockPos(x, y - 2, z)).isSource()) {
+                            if (moon.getFluidState(new BlockPos(x, y, z)).isSource() && moon.getFluidState(new BlockPos(x, y - 2, z)).isSource()
+                                    && moon.canSeeSky(new BlockPos(x, y + 1, z)) && moon.getBlockState(new BlockPos(x + 2, y + 3, z)).isAir()
+                                    && moon.getBlockState(new BlockPos(x - 2, y + 3, z)).isAir() && moon.getBlockState(new BlockPos(x, y + 3, z + 2)).isAir()
+                                    && moon.getBlockState(new BlockPos(x, y + 3, z - 2)).isAir()) {
                                 water = new Vec3(x + 0.5, y - 1.5, z + 0.5);
                             }
                         }
@@ -306,23 +309,20 @@ public final class SkyShots {
                     STEPS.add(mc2 -> shot(mc2, "moon_" + moon + "_" + new String[]{"kaelun", "ilun", "vesh"}[moon] + "_phase" + phase));
                 }
             }
-            // under shaders: the land's colours laid over the shader's air, part by part
-            for (long time : new long[]{3500, sunset, 18000}) {
-                for (String debug : new String[]{"", "noairglow"}) {
-                    for (int view = 0; view < 2; view++) {
-                        long dayTime = BASE_DAY + time;
-                        int v = view;
-                        STEPS.add(mc2 -> {
-                            if (!BehemoonSky.shaders()) {
-                                return 0;
-                            }
-                            System.setProperty("behemothmoon.sky.debug", debug);
-                            setTime(mc2, dayTime);
-                            return look(mc2, dayTime, v) + 20;
-                        });
-                        STEPS.add(mc2 -> BehemoonSky.shaders() ? shot(mc2, "vale_layers_" + time + "_" + (debug.isEmpty() ? "all" : debug)
-                                + (v == 0 ? "_sun" : "_opposite")) : 0);
-                    }
+            // without shaders: the sky's own soft shader against the game's (which cut a hard edge into glows)
+            for (long time : new long[]{3500, 18000}) {
+                for (String debug : new String[]{"", "vanillashader"}) {
+                    long dayTime = BASE_DAY + time;
+                    int v = time == 3500 ? 0 : 2;
+                    STEPS.add(mc2 -> {
+                        if (BehemoonSky.shaders()) {
+                            return 0;
+                        }
+                        System.setProperty("behemothmoon.sky.debug", debug);
+                        setTime(mc2, dayTime);
+                        return look(mc2, dayTime, v) + 20;
+                    });
+                    STEPS.add(mc2 -> BehemoonSky.shaders() ? 0 : shot(mc2, "vale_soft_" + time + "_" + (debug.isEmpty() ? "mod" : debug)));
                 }
             }
             STEPS.add(mc2 -> {

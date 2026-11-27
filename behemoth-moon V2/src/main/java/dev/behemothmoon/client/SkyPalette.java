@@ -63,6 +63,17 @@ public final class SkyPalette implements ResourceManagerReloadListener {
         event.registerReloadListener(new SkyPalette());
     }
 
+    /** The sky's own textured shader (v2.11.0): keeps the faint texels of soft glows (see BehemoonSky#texShader). */
+    @SubscribeEvent
+    public static void onRegisterShaders(net.minecraftforge.client.event.RegisterShadersEvent event) {
+        try {
+            event.registerShader(new net.minecraft.client.renderer.ShaderInstance(event.getResourceProvider(), BehemothMoon.id("sky_soft"),
+                    com.mojang.blaze3d.vertex.DefaultVertexFormat.POSITION_TEX_COLOR), BehemoonSky::setSoftShader);
+        } catch (java.io.IOException e) {
+            BehemothMoon.LOGGER.warn("[Behemoon] the sky's soft shader could not be loaded, the game's is used: {}", e.toString());
+        }
+    }
+
     @Override
     public void onResourceManagerReload(ResourceManager manager) {
         defaults();

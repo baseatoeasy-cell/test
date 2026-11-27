@@ -508,10 +508,11 @@ def jar_lid():
 
 
 def firefly_particle():
-    y, x = np.mgrid[0:8, 0:8]
-    r = np.sqrt((x - 3.5) ** 2 + (y - 3.5) ** 2) / 4.0
-    alpha = np.clip(np.exp(-r * r * 5.0) * 1.1, 0, 1)
-    img = np.ones((8, 8, 4)) * 255
+    """16 x 16 (v2.11.0: the 8 x 8 one was a speck): a bright round core and a soft glow."""
+    y, x = np.mgrid[0:16, 0:16]
+    r = np.sqrt((x - 7.5) ** 2 + (y - 7.5) ** 2) / 8.0
+    alpha = np.clip(np.exp(-r * r * 3.0) * 1.6, 0, 1) * (r < 1.0)
+    img = np.ones((16, 16, 4)) * 255
     img[..., 3] = alpha * 255
     return img
 

@@ -130,10 +130,18 @@ public final class BehemoonArrival {
     /** The film goes on even with the screen hidden (F1). */
     @SubscribeEvent
     public static void onClientTick(TickEvent.ClientTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || stage < 0) {
+        if (stage < 0) {
             return;
         }
         Minecraft mc = Minecraft.getInstance();
+        if (event.phase == TickEvent.Phase.START) {
+            // the world still loading behind the white: the traveller waits up there (the game moves the player even
+            // under the loading screen, and the descent would be over before the light opens)
+            if (stage == 0 && mc.player != null) {
+                mc.player.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+            }
+            return;
+        }
         float t = seconds();
         if (stage == 0) {
             if (!loading(mc)) {
