@@ -54,6 +54,31 @@ def chunks(path):
             continue
         yield nbtlib.File.parse(io.BytesIO(raw))
 
+WATCHED = ("selenian_seagrass", "opal_coral", "lumen_frond", "moon_pearls", "jade_blossom_leaves", "moon_lantern")
+WATCHED_COUNT = {}
+
+
+def count_watched(pal, data):
+    """How many blocks of the watched kinds are in a section (all 4096 of them, not only the surface)."""
+    wanted = [i for i, name in enumerate(pal) if name in WATCHED]
+    if not wanted:
+        return
+    if data is None:
+        WATCHED_COUNT[pal[0]] = WATCHED_COUNT.get(pal[0], 0) + 4096
+        return
+    bits = max(4, math.ceil(math.log2(len(pal))))
+    per = 64 // bits
+    mask = (1 << bits) - 1
+    hist = {}
+    for idx in range(4096):
+        v = int(data[idx // per]) & ((1 << 64) - 1)
+        k = (v >> ((idx % per) * bits)) & mask
+        hist[k] = hist.get(k, 0) + 1
+    for i in wanted:
+        if i in hist:
+            WATCHED_COUNT[pal[i]] = WATCHED_COUNT.get(pal[i], 0) + hist[i]
+
+
 def main(folder, out):
     data = {}
     for path in glob.glob(os.path.join(folder, "*.mca")):
@@ -68,8 +93,10 @@ def main(folder, out):
                     continue
                 pal = [str(p["Name"]).split(":")[1] for p in bs["palette"]]
                 secs[int(s["Y"])] = (pal, bs.get("data"))
+                count_watched(pal, bs.get("data"))
             hm = heights(c["Heightmaps"]["WORLD_SURFACE"])
             data[(cx, cz)] = (secs, hm)
+    print("watched blocks (whole chunks):", WATCHED_COUNT)
     if not data:
         print("no chunks"); return
     # one map per group of neighbouring chunks
