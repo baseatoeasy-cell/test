@@ -1,0 +1,70 @@
+{
+  "ordre": "horizon, milieu, zenith",
+  "statut": "proposition DA, non lue par le moteur actuel",
+  "biomes": {
+    "selenian_vale": {
+      "day": [
+        "#BCEBDB",
+        "#86C9D8",
+        "#316A9B"
+      ],
+      "night": [
+        "#345B65",
+        "#182D48",
+        "#090F24"
+      ],
+      "suns": [
+        "#FFF1C9",
+        "#A3F6F0"
+      ]
+    },
+    "regolith_seas": {
+      "day": [
+        "#E3B18E",
+        "#B19EBF",
+        "#6E749E"
+      ],
+      "night": [
+        "#514361",
+        "#29213F",
+        "#100D25"
+      ],
+      "suns": [
+        "#FFD29B",
+        "#C2A6F5"
+      ]
+    },
+    "scarlet_wastes": {
+      "day": [
+        "#F6A16E",
+        "#B95348",
+        "#702C3D"
+      ],
+      "night": [
+        "#642C35",
+        "#341A2B",
+        "#120D1A"
+      ],
+      "suns": [
+        "#FF6652",
+        "#FFAA65"
+      ]
+    },
+    "scarlet_sea": {
+      "day": [
+        "#ED966E",
+        "#9F4D4E",
+        "#54283B"
+      ],
+      "night": [
+        "#572C3B",
+        "#2B192F",
+        "#100D1A"
+      ],
+      "suns": [
+        "#FF6652",
+        "#FFAA65"
+      ]
+    }
+  }
+}

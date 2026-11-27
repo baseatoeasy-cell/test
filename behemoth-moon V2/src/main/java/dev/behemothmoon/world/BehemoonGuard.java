@@ -127,6 +127,11 @@ public final class BehemoonGuard {
         if (moon == null) {
             return;
         }
+        // the Behemoth Moon and the Happy Day belong to the Overworld: their marks fade up here (v2.11.0)
+        for (ServerPlayer player : moon.players()) {
+            player.removeEffect(dev.behemothmoon.registry.ModEffects.BEHEMOTH_MOON.get());
+            player.removeEffect(dev.behemothmoon.registry.ModEffects.HAPPY_DAY.get());
+        }
         for (ServerPlayer player : moon.players()) {
             BlockPos centre = player.blockPosition();
             for (BlockPos pos : BlockPos.betweenClosed(centre.offset(-8, -6, -8), centre.offset(8, 6, 8))) {

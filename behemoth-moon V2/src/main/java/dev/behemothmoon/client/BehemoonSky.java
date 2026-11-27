@@ -7,6 +7,7 @@ import com.mojang.blaze3d.vertex.BufferUploader;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.Tesselator;
+import com.mojang.blaze3d.vertex.VertexBuffer;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import com.mojang.math.Axis;
 import dev.behemothmoon.BehemothMoon;
@@ -28,10 +29,12 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.material.FogType;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.ViewportEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import org.joml.Matrix4f;
+import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
 import javax.annotation.Nullable;
@@ -40,22 +43,30 @@ import java.util.Iterator;
 import java.util.List;
 
 /**
- * Behemoon's sky (v2.9.0), drawn whole by the mod - you are not on the Overworld any more.
- * <ul>
- * <li>By day, two suns whose light changes with the land below: white-gold and turquoise over the Seleniens, amber and
- * violet over the Crescent's seas, a swollen red sun and an ember over the Legion. Each has its corona and its glow in
- * the air.</li>
- * <li>The world you came from hangs in the sky, always at the same place (the moon turns one face to it): faint by day,
- * bright at night.</li>
- * <li>At night, three moons on their own paths, with their own phases: Kaelun the grey-violet (the Crescent's), Ilun the
- * turquoise (the Seleniens'), Vesh the red (the Legion's). Stars that twinkle, some that pulse; the band of the galaxy
- * across the sky with its clouds and dust; far galaxies; constellations (the Great Bear, the Cart, the Lantern, the
- * Scythe) linked by faint lines; shooting stars, and now and then a star that flares up for a while (a nova).</li>
- * <li>The night is the same everywhere, only tinted by the land: turquoise over the Seleniens, violet over the Crescent,
- * red over the Legion (the sky, the fog and the horizon). Tints fade from one land to the next.</li>
- * </ul>
- * Everything is drawn with textures (tools/make_behemoon_sky.py), the lights additively, so shaders such as Complementary
- * keep them and make them glow; the sky's base colour and the fog stay the game's (shaders draw their own).
+ * Behemoon's sky (v2.11.0, rebuilt on the art director's kit: tools/art_kit).
+ * <p>
+ * Layers, from the back to the front:
+ * <ol>
+ * <li><b>The air</b>: one dome around the eye (18 rings, finer near the horizon, 48 slices), coloured vertex by vertex
+ * from the day and night gradients of the land below (SkyPalette), with the glow of dawn and dusk toward the suns and
+ * the light of the suns around them by day. No disc, no ring, no seam: the colour flows from below the horizon to the
+ * zenith. The fog takes the colour of the horizon in the direction you look, so the land melts into the sky.</li>
+ * <li><b>The deep sky</b> (it turns with the night): the band of the galaxy along an arc that rises and sets (its ends and
+ * edges fade), two far galaxies, 1 500 stars of different sizes and colours that twinkle slowly in six groups, the four
+ * constellations (the Great Bear, the Cart, the Lantern, the Scythe) with thin faint links; now and then a nova.</li>
+ * <li><b>The worlds</b>, at night only: the Overworld at its fixed place, and the three moons (Kaelun, Ilun, Vesh) on
+ * their own paths with their eight phases, lit side toward the suns. Their lit part hides the stars.</li>
+ * <li><b>The two suns</b> (the main one where the game's sun is, so the light and the shadows follow it), coloured by the
+ * land, each with a soft halo; they fade as they set.</li>
+ * <li><b>Shooting stars</b>.</li>
+ * </ol>
+ * The lands blend smoothly (the land is sampled around you, then eased over a few seconds), as do dawn, day, dusk and
+ * night. Everything static is built once into GPU buffers; only the air (its colours change) and a few quads are
+ * rebuilt each frame.
+ * <p>
+ * Under shaders (Oculus / Iris, e.g. Complementary): the shader draws its own stars, glare and bloom, so the mod drops
+ * its field of stars and the suns' halos, and softens the galaxy and the suns; the air dome is drawn as a textured
+ * layer so the shader keeps its colours instead of replacing them (see {@link #domeMode()}).
  */
 @Mod.EventBusSubscriber(modid = BehemothMoon.MOD_ID, value = Dist.CLIENT)
 public final class BehemoonSky {
@@ -69,46 +80,44 @@ public final class BehemoonSky {
     private static final ResourceLocation NEBULA = BehemothMoon.id(DIR + "nebula.png");
     private static final ResourceLocation GALAXY = BehemothMoon.id(DIR + "galaxy.png");
     private static final ResourceLocation WORLD = BehemothMoon.id(DIR + "world.png");
-    private static final ResourceLocation AIRGLOW = BehemothMoon.id(DIR + "airglow.png");
+    private static final ResourceLocation WHITE = BehemothMoon.id(DIR + "white.png");
 
-    /** The three moons: texture, size, path tilt, drift (degrees per day, against the sun), start, phase offset. */
+    /** The three moons: texture, size, path tilt, drift (degrees per day, against the sun), start. */
     private record Moon(ResourceLocation texture, float size, float tilt, float drift, float start) {
     }
 
-    private static final Moon[] MOONS = {
-            new Moon(BehemothMoon.id(DIR + "moon_kaelun.png"), 24.0F, 12.0F, -12.2F, 0.0F),
-            new Moon(BehemothMoon.id(DIR + "moon_ilun.png"), 13.0F, -24.0F, 47.0F, 110.0F),
-            new Moon(BehemothMoon.id(DIR + "moon_vesh.png"), 9.5F, 33.0F, -83.0F, 230.0F),
+    static final Moon[] MOONS = {
+            new Moon(BehemothMoon.id(DIR + "moon_kaelun.png"), 15.0F, 12.0F, -12.2F, 0.0F),
+            new Moon(BehemothMoon.id(DIR + "moon_ilun.png"), 10.0F, -24.0F, 47.0F, 110.0F),
+            new Moon(BehemothMoon.id(DIR + "moon_vesh.png"), 7.5F, 33.0F, -83.0F, 230.0F),
     };
 
-    // the lands' colours: Seleniens, Crescent, Legion
-    private static final float[][] SUN_COLOUR = {{1.0F, 0.96F, 0.86F}, {1.0F, 0.76F, 0.46F}, {1.0F, 0.40F, 0.22F}};
-    private static final float[] SUN_SIZE = {1.0F, 1.05F, 1.4F};
-    private static final float[][] SECOND_SUN = {{0.66F, 1.0F, 0.92F}, {0.80F, 0.58F, 1.0F}, {1.0F, 0.30F, 0.14F}};
-    private static final float[] SECOND_SIZE = {1.0F, 0.9F, 0.75F};
-    private static final float[][] NIGHT_TINT = {{0.10F, 0.62F, 0.58F}, {0.46F, 0.20F, 0.78F}, {0.78F, 0.10F, 0.07F}};
-    /** The air's colour by day near the horizon. */
-    private static final float[][] DAY_GLOW = {{0.35F, 1.0F, 0.88F}, {0.72F, 0.48F, 1.0F}, {1.0F, 0.30F, 0.16F}};
+    // per land (vale, regolith seas, scarlet wastes, scarlet sea)
+    private static final float[] SUN_SIZE = {1.0F, 1.05F, 1.3F, 1.3F};
+    private static final float[] SECOND_SIZE = {1.0F, 0.9F, 0.8F, 0.8F};
+    /** How strongly the galaxy shows (the Crescent's seas show it best) and how warm it is. */
+    private static final float[] GALAXY_STRENGTH = {0.85F, 1.0F, 0.7F, 0.72F};
+    private static final float[][] GALAXY_TINT = {{0.92F, 1.0F, 1.0F}, {1.0F, 0.95F, 1.0F}, {1.0F, 0.82F, 0.78F}, {1.0F, 0.80F, 0.84F}};
 
-    /** How much of each land is around (fades from one to the next). */
-    private static final float[] LAND = {1.0F, 0.0F, 0.0F};
+    /** How much of each land is around (eased from one to the next). */
+    private static final float[] LAND = {1.0F, 0.0F, 0.0F, 0.0F};
+    private static final float[] TARGET = new float[4];
     private static boolean placed;
 
-    // ------------------------------------------------------------------ the stars (fixed for the dimension)
+    // ------------------------------------------------------------------ the deep sky (fixed for the dimension)
 
     private static final int STARS = 1500;
+    private static final int GROUPS = 6;
+    /** Each twinkle group's slow pulse: speed (radians per second) and phase. */
+    private static final float[] GROUP_SPEED = {0.31F, 0.47F, 0.23F, 0.62F, 0.38F, 0.53F};
+    private static final float[] GROUP_PHASE = {0.0F, 1.7F, 3.1F, 4.4F, 2.2F, 5.3F};
     private static final float[] STAR_DIR = new float[STARS * 3];
     private static final float[] STAR_SIZE = new float[STARS];
-    private static final float[] STAR_COLOUR = new float[STARS * 3];
-    private static final float[] STAR_ALPHA = new float[STARS];
-    private static final float[] STAR_PHASE = new float[STARS];
-    private static final float[] STAR_SPEED = new float[STARS];
-    private static final float[] STAR_PULSE = new float[STARS];
 
-    /** Constellations, around the zenith of midnight: offsets in degrees, and the links between their stars. */
     private record Constellation(float x, float z, float[][] stars, int[][] links) {
     }
 
+    /** Around the zenith of midnight: offsets in degrees, and the links between the stars. */
     private static final Constellation[] CONSTELLATIONS = {
             // the Great Bear: the dipper and its handle
             new Constellation(-28.0F, 18.0F,
@@ -127,11 +136,24 @@ public final class BehemoonSky {
                     new float[][]{{0, 0}, {2, 6}, {4, 12}, {7, 16}, {11, 17}, {15, 15}, {-1, -4}},
                     new int[][]{{6, 0}, {0, 1}, {1, 2}, {2, 3}, {3, 4}, {4, 5}}),
     };
-    private static final List<float[]> CONSTELLATION_STARS = new ArrayList<>();
-    private static final List<float[]> CONSTELLATION_LINKS = new ArrayList<>();
 
     /** Galaxies far away: direction, size, colour. */
-    private static final float[][] GALAXIES = {{0.55F, -0.62F, -0.56F, 7.0F, 0.85F, 0.80F, 1.0F}, {-0.70F, -0.45F, 0.55F, 4.5F, 1.0F, 0.86F, 0.80F}};
+    private static final float[][] GALAXIES = {{0.55F, -0.62F, -0.56F, 5.0F, 0.85F, 0.80F, 1.0F}, {-0.70F, -0.45F, 0.55F, 3.2F, 1.0F, 0.86F, 0.80F}};
+
+    // GPU buffers of the static layers (built once, kept for the session)
+    @Nullable
+    private static VertexBuffer[] starBuffers;
+    @Nullable
+    private static VertexBuffer nebulaBuffer, galaxyBuffer, linkBuffer, brightStarBuffer;
+
+    // the air dome: elevations of its rings (degrees), finer near the horizon
+    private static final float[] RINGS = {-90, -40, -18, -8, -3, 0, 1.5F, 3.5F, 6, 9.5F, 14, 20, 28, 38, 50, 63, 77, 90};
+    private static final int SLICES = 48;
+    private static final float DOME = 100.0F;
+    private static final float[][][] DOME_COLOUR = new float[RINGS.length][SLICES + 1][3];
+    // the gradients of the lands around, blended once per frame
+    private static final float[][] DAY_NOW = new float[SkyPalette.SIZE][3];
+    private static final float[][] NIGHT_NOW = new float[SkyPalette.SIZE][3];
 
     static {
         RandomSource random = RandomSource.create(1777L);
@@ -147,31 +169,6 @@ public final class BehemoonSky {
             STAR_DIR[i * 3] = (float) (x / d);
             STAR_DIR[i * 3 + 1] = (float) (y / d);
             STAR_DIR[i * 3 + 2] = (float) (z / d);
-            float bright = random.nextFloat();
-            STAR_SIZE[i] = bright > 0.97F ? 0.9F + random.nextFloat() * 0.5F : 0.25F + random.nextFloat() * 0.4F;
-            STAR_ALPHA[i] = bright > 0.97F ? 1.0F : 0.35F + random.nextFloat() * 0.5F;
-            float kind = random.nextFloat();
-            float[] c = kind < 0.6F ? new float[]{1.0F, 1.0F, 1.0F} : kind < 0.8F ? new float[]{0.72F, 0.84F, 1.0F}
-                    : kind < 0.92F ? new float[]{1.0F, 0.92F, 0.66F} : new float[]{1.0F, 0.62F, 0.48F};
-            System.arraycopy(c, 0, STAR_COLOUR, i * 3, 3);
-            STAR_PHASE[i] = random.nextFloat() * Mth.TWO_PI;
-            STAR_SPEED[i] = 0.6F + random.nextFloat() * 2.4F;
-            STAR_PULSE[i] = random.nextFloat() < 0.03F ? 0.85F : 0.3F; // a few variable stars
-        }
-        for (Constellation c : CONSTELLATIONS) {
-            List<float[]> dirs = new ArrayList<>();
-            for (float[] s : c.stars()) {
-                float x = Mth.sin((c.x() + s[0]) * Mth.DEG_TO_RAD);
-                float z = Mth.sin((c.z() + s[1]) * Mth.DEG_TO_RAD);
-                float y = -Mth.sqrt(Math.max(0.0F, 1.0F - x * x - z * z));
-                dirs.add(new float[]{x, y, z});
-                CONSTELLATION_STARS.add(new float[]{x, y, z});
-            }
-            for (int[] link : c.links()) {
-                float[] a = dirs.get(link[0]);
-                float[] b = dirs.get(link[1]);
-                CONSTELLATION_LINKS.add(new float[]{a[0], a[1], a[2], b[0], b[1], b[2]});
-            }
         }
     }
 
@@ -197,6 +194,10 @@ public final class BehemoonSky {
     private static int novaAge;
     private static final int NOVA_LIFE = 1200;
 
+    /** Time spent drawing the sky (for the automatic captures: average milliseconds per frame). */
+    static long renderNanos;
+    static int renderFrames;
+
     private BehemoonSky() {
     }
 
@@ -210,10 +211,7 @@ public final class BehemoonSky {
 
         @Override
         public Vec3 getBrightnessDependentFogColor(Vec3 colour, float brightness) {
-            float[] tint = nightTint();
-            float night = 1.0F - Mth.clamp(brightness, 0.0F, 1.0F);
-            return colour.multiply(brightness * 0.94F + 0.06F, brightness * 0.94F + 0.06F, brightness * 0.91F + 0.09F)
-                    .add(tint[0] * night * 0.07F, tint[1] * night * 0.07F, tint[2] * night * 0.07F);
+            return colour.multiply(brightness * 0.94F + 0.06F, brightness * 0.94F + 0.06F, brightness * 0.91F + 0.09F);
         }
 
         @Override
@@ -221,48 +219,30 @@ public final class BehemoonSky {
             return false;
         }
 
+        /** No vanilla sunrise fan: dawn and dusk are part of the air dome, and of the fog colour. */
         @Nullable
         @Override
         public float[] getSunriseColor(float timeOfDay, float partialTicks) {
-            float f = Mth.cos(timeOfDay * Mth.TWO_PI);
-            if (f < -0.4F || f > 0.4F) {
-                return null;
-            }
-            float t = f / 0.4F * 0.5F + 0.5F;
-            float alpha = 1.0F - (1.0F - Mth.sin(t * Mth.PI)) * 0.99F;
-            alpha *= alpha;
-            float[][] lands = {
-                    {0.62F + t * 0.33F, 0.74F + t * 0.2F, 0.64F - t * 0.24F},   // teal turning to gold
-                    {0.82F + t * 0.18F, 0.36F + t * t * 0.42F, 0.66F - t * 0.36F}, // violet turning to orange
-                    {0.92F, 0.12F + t * t * 0.26F, 0.08F},                         // blood red
-            };
-            float[] out = blend(lands);
-            return new float[]{out[0], out[1], out[2], alpha};
+            return null;
         }
 
         @Override
         public boolean renderSky(ClientLevel level, int ticks, float partialTick, PoseStack poseStack, Camera camera,
                                  Matrix4f projectionMatrix, boolean isFoggy, Runnable setupFog) {
-            BehemoonSky.render(level, partialTick, poseStack, camera, isFoggy, setupFog);
+            long start = System.nanoTime();
+            BehemoonSky.render(level, partialTick, poseStack, projectionMatrix, camera, isFoggy, setupFog);
+            renderNanos += System.nanoTime() - start;
+            renderFrames++;
             return true;
         }
     }
 
-    private static float[] blend(float[][] lands) {
-        float[] out = new float[3];
-        for (int l = 0; l < 3; l++) {
-            for (int c = 0; c < 3; c++) {
-                out[c] += lands[l][c] * LAND[l];
-            }
-        }
-        return out;
-    }
+    // ------------------------------------------------------------------ ticking: the land around, shooting stars
 
-    private static float[] nightTint() {
-        return blend(NIGHT_TINT);
+    /** Snap the lands to where the camera is (the automatic captures use it; entering Behemoon does it too). */
+    static void snapLands() {
+        placed = false;
     }
-
-    // ------------------------------------------------------------------ ticking
 
     @SubscribeEvent
     public static void onClientTick(TickEvent.ClientTickEvent event) {
@@ -271,29 +251,33 @@ public final class BehemoonSky {
         }
         Minecraft mc = Minecraft.getInstance();
         ClientLevel level = mc.level;
-        if (level == null || !Behemoon.is(level) || mc.isPaused()) {
-            if (level == null || !Behemoon.is(level)) {
-                placed = false;
-                METEORS.clear();
-                novaStar = -1;
-            }
+        if (level == null || !Behemoon.is(level)) {
+            placed = false;
+            METEORS.clear();
+            novaStar = -1;
             return;
         }
-        // which land is around
+        if (mc.isPaused()) {
+            return;
+        }
+        // the lands around: a few points within 32 blocks, eased over a few seconds (no jump when flying or teleporting)
         Vec3 at = mc.gameRenderer.getMainCamera().getPosition();
-        Holder<Biome> biome = level.getBiome(BlockPos.containing(at));
-        int land = biome.is(Behemoon.SELENIAN_VALE) ? 0 : biome.is(Behemoon.REGOLITH_SEAS) ? 1 : 2;
-        for (int l = 0; l < 3; l++) {
-            float target = l == land ? 1.0F : 0.0F;
-            LAND[l] = placed ? LAND[l] + (target - LAND[l]) * 0.02F : target;
+        java.util.Arrays.fill(TARGET, 0.0F);
+        addLand(level, at, 0, 0, 0.2F);
+        for (int i = 0; i < 8; i++) {
+            float a = i * Mth.TWO_PI / 8.0F;
+            addLand(level, at, Mth.cos(a) * 32.0F, Mth.sin(a) * 32.0F, 0.1F);
+        }
+        for (int l = 0; l < 4; l++) {
+            LAND[l] = placed ? LAND[l] + (TARGET[l] - LAND[l]) * 0.025F : TARGET[l];
         }
         placed = true;
 
-        // shooting stars, more on some nights; a nova now and then
-        float night = Mth.clamp(level.getStarBrightness(1.0F) * 2.0F, 0.0F, 1.0F);
+        // shooting stars (a shower every seventh night); a nova now and then
+        float night = nightFactor(level, 1.0F);
         RandomSource random = level.getRandom();
         long day = level.getDayTime() / 24000L;
-        int odds = day % 7 == 3 ? 25 : 140; // a shower every seventh night
+        int odds = day % 7 == 3 ? 25 : 140;
         if (night > 0.4F && random.nextInt(odds) == 0 && METEORS.size() < 6) {
             float az = random.nextFloat() * Mth.TWO_PI;
             float el = (25.0F + random.nextFloat() * 50.0F) * Mth.DEG_TO_RAD;
@@ -301,7 +285,7 @@ public final class BehemoonSky {
             Vector3f side = new Vector3f(random.nextFloat() - 0.5F, 0.0F, random.nextFloat() - 0.5F).normalize();
             float length = 0.25F + random.nextFloat() * 0.3F;
             Vector3f to = new Vector3f(from).add(side.mul(length)).add(0.0F, -0.12F - random.nextFloat() * 0.18F, 0.0F).normalize();
-            METEORS.add(new Meteor(from, to, 12 + random.nextInt(14), 0.35F + random.nextFloat() * 0.35F));
+            METEORS.add(new Meteor(from, to, 14 + random.nextInt(14), 0.22F + random.nextFloat() * 0.2F));
         }
         Iterator<Meteor> it = METEORS.iterator();
         while (it.hasNext()) {
@@ -319,9 +303,207 @@ public final class BehemoonSky {
         }
     }
 
+    private static void addLand(ClientLevel level, Vec3 at, float dx, float dz, float weight) {
+        Holder<Biome> biome = level.getBiome(BlockPos.containing(at.x + dx, at.y, at.z + dz));
+        int land = biome.is(Behemoon.REGOLITH_SEAS) ? 1 : biome.is(Behemoon.SCARLET_WASTES) ? 2 : biome.is(Behemoon.SCARLET_SEA) ? 3 : 0;
+        TARGET[land] += weight;
+    }
+
+    // ------------------------------------------------------------------ the time of day
+
+    /** The sun's height: 1 at noon, 0 on the horizon, -1 at midnight. */
+    static float sunHeight(ClientLevel level, float partial) {
+        return Mth.cos(level.getTimeOfDay(partial) * Mth.TWO_PI);
+    }
+
+    /** 0 by day, 1 in full night (eased through dusk and dawn). */
+    static float nightFactor(ClientLevel level, float partial) {
+        return nightFactorAt(level.getTimeOfDay(partial));
+    }
+
+    static float nightFactorAt(float timeOfDay) {
+        return smooth(Mth.clamp((0.06F - Mth.cos(timeOfDay * Mth.TWO_PI)) / 0.30F, 0.0F, 1.0F));
+    }
+
+    private static float smooth(float t) {
+        return t * t * (3.0F - 2.0F * t);
+    }
+
+    /** The main sun's direction (where the game's sun is). */
+    static Vector3f sunDirection(float timeOfDay) {
+        float a = timeOfDay * Mth.TWO_PI;
+        return new Vector3f(-Mth.sin(a), Mth.cos(a), 0.0F);
+    }
+
+    /** The second sun: on its own tilted path, trailing the first by 34 degrees. */
+    static Vector3f secondSunDirection(float timeOfDay) {
+        return new Vector3f(0.0F, 1.0F, 0.0F).rotate(new Quaternionf(Axis.YP.rotationDegrees(-90.0F))
+                .mul(Axis.ZP.rotationDegrees(22.0F)).mul(Axis.XP.rotationDegrees(timeOfDay * 360.0F + 34.0F)));
+    }
+
+    /** A moon's angle from the sun: 0 = opposite (full), 180 = with the sun (new). */
+    static float elongation(int moon, double days) {
+        Moon m = MOONS[moon];
+        return (float) Mth.positiveModulo(m.start() + days * m.drift(), 360.0);
+    }
+
+    static int phase(float elongation) {
+        return Mth.floor((elongation + 22.5F) / 45.0F) & 7;
+    }
+
+    private static Quaternionf moonRotation(int moon, float timeOfDay, float elongation) {
+        return new Quaternionf(Axis.YP.rotationDegrees(-90.0F)).mul(Axis.ZP.rotationDegrees(MOONS[moon].tilt()))
+                .mul(Axis.XP.rotationDegrees(timeOfDay * 360.0F + 180.0F + elongation));
+    }
+
+    /** Where a moon is in the sky (for the automatic captures). */
+    static Vector3f moonDirection(int moon, float timeOfDay, double days) {
+        return new Vector3f(0.0F, 1.0F, 0.0F).rotate(moonRotation(moon, timeOfDay, elongation(moon, days)));
+    }
+
+    private static Quaternionf worldRotation() {
+        return new Quaternionf(Axis.YP.rotationDegrees(145.0F)).mul(Axis.XP.rotationDegrees(59.0F)).mul(Axis.YP.rotationDegrees(-20.0F));
+    }
+
+    /** Where the Overworld hangs (fixed). */
+    static Vector3f worldDirection() {
+        return new Vector3f(0.0F, 1.0F, 0.0F).rotate(worldRotation());
+    }
+
+    // ------------------------------------------------------------------ the air
+
+    private static void blendGradients() {
+        for (int i = 0; i < SkyPalette.SIZE; i++) {
+            for (int c = 0; c < 3; c++) {
+                float d = 0.0F, n = 0.0F;
+                for (int l = 0; l < 4; l++) {
+                    d += SkyPalette.DAY[l][i][c] * LAND[l];
+                    n += SkyPalette.NIGHT[l][i][c] * LAND[l];
+                }
+                DAY_NOW[i][c] = d;
+                NIGHT_NOW[i][c] = n;
+            }
+        }
+    }
+
+    private static float[] blendSun(float[][] suns) {
+        float[] out = new float[3];
+        for (int l = 0; l < 4; l++) {
+            for (int c = 0; c < 3; c++) {
+                out[c] += suns[l][c] * LAND[l];
+            }
+        }
+        return out;
+    }
+
+    /** What lights the air this frame. */
+    private record Light(float day, float night, float twilight, float rain, float thunder, float flash,
+                         Vector3f sun, Vector3f second, float[] sunColour, float[] secondColour, float[] dusk) {
+    }
+
+    private static Light light(ClientLevel level, float partial) {
+        float timeOfDay = level.getTimeOfDay(partial);
+        float h = sunHeight(level, partial);
+        float night = nightFactor(level, partial);
+        float twilight = (float) Math.pow(Mth.clamp(1.0F - Math.abs(h + 0.04F) / 0.34F, 0.0F, 1.0F), 1.6);
+        float[] sun = blendSun(SkyPalette.SUN_MAIN);
+        float[] second = blendSun(SkyPalette.SUN_SECOND);
+        // the glow of dusk: the main sun's colour, warmed
+        float[] dusk = {Mth.lerp(0.45F, sun[0], 1.0F), Mth.lerp(0.45F, sun[1], 0.50F), Mth.lerp(0.45F, sun[2], 0.32F)};
+        return new Light(1.0F - night, night, twilight, level.getRainLevel(partial), level.getThunderLevel(partial),
+                level.getSkyFlashTime() > 0 ? 1.0F : 0.0F, sunDirection(timeOfDay), secondSunDirection(timeOfDay), sun, second, dusk);
+    }
+
+    /** The colour of the air in that direction (x, y, z: a unit vector; y is the height). */
+    private static void air(Light light, float x, float y, float z, float[] out) {
+        float elevation = (float) Math.asin(Mth.clamp(y, -1.0F, 1.0F));
+        float t = elevation > 0.0F ? (float) Math.pow(Mth.sin(elevation), 0.75) : 0.0F;
+        float fi = t * (SkyPalette.SIZE - 1);
+        int i0 = Math.min(SkyPalette.SIZE - 2, (int) fi);
+        float k = fi - i0;
+        for (int c = 0; c < 3; c++) {
+            float d = Mth.lerp(k, DAY_NOW[i0][c], DAY_NOW[i0 + 1][c]);
+            float n = Mth.lerp(k, NIGHT_NOW[i0][c], NIGHT_NOW[i0 + 1][c]);
+            out[c] = Mth.lerp(light.night(), d, n);
+        }
+        // below the horizon the air darkens a little (only seen from high places)
+        if (y < 0.0F) {
+            float dim = 1.0F - 0.4F * Mth.clamp(-y / 0.55F, 0.0F, 1.0F);
+            out[0] *= dim;
+            out[1] *= dim;
+            out[2] *= dim;
+        }
+        Vector3f s = light.sun();
+        // dawn and dusk: a warm glow low on the horizon, strongest toward the sun
+        if (light.twilight() > 0.001F) {
+            float hx = x, hz = z, hl = Mth.sqrt(hx * hx + hz * hz);
+            float sl = Mth.sqrt(s.x * s.x + s.z * s.z);
+            float toward = hl > 1.0E-4F && sl > 1.0E-4F ? (hx * s.x + hz * s.z) / (hl * sl) : 0.0F;
+            float side = (float) Math.pow((toward + 1.0F) * 0.5F, 3.0);
+            float low = (float) Math.exp(-Math.max(0.0F, elevation) / 0.22F) * (y < 0.0F ? Mth.clamp(1.0F + y / 0.25F, 0.0F, 1.0F) : 1.0F);
+            float g = light.twilight() * low * (0.18F + 0.82F * side) * 0.85F;
+            for (int c = 0; c < 3; c++) {
+                out[c] = Mth.lerp(g * 0.7F, out[c], light.dusk()[c]) + light.dusk()[c] * g * 0.18F;
+            }
+        }
+        // by day, the light of the suns around them
+        if (light.day() > 0.001F) {
+            float mu = Math.max(0.0F, x * s.x + y * s.y + z * s.z);
+            float mu2 = Math.max(0.0F, x * light.second().x + y * light.second().y + z * light.second().z);
+            float g1 = (float) Math.pow(mu, 10.0) * 0.22F * light.day();
+            float g2 = (float) Math.pow(mu2, 16.0) * 0.10F * light.day() * Mth.clamp(light.second().y * 4.0F + 0.3F, 0.0F, 1.0F);
+            for (int c = 0; c < 3; c++) {
+                out[c] += light.sunColour()[c] * g1 + light.secondColour()[c] * g2;
+            }
+        }
+        // rain and storms grey the sky; lightning flashes it
+        if (light.rain() > 0.0F) {
+            float lum = out[0] * 0.3F + out[1] * 0.59F + out[2] * 0.11F;
+            float r = light.rain() * 0.7F;
+            float dark = 1.0F - light.rain() * 0.25F - light.thunder() * 0.3F;
+            for (int c = 0; c < 3; c++) {
+                out[c] = Mth.lerp(r, out[c], lum * 0.8F) * dark;
+            }
+        }
+        if (light.flash() > 0.0F) {
+            for (int c = 0; c < 3; c++) {
+                out[c] = Mth.lerp(0.45F, out[c], 0.8F);
+            }
+        }
+        for (int c = 0; c < 3; c++) {
+            out[c] = Mth.clamp(out[c], 0.0F, 1.0F);
+        }
+    }
+
+    /** The fog takes the colour of the horizon in the direction you look: the land melts into the sky. */
+    @SubscribeEvent
+    public static void onFogColour(ViewportEvent.ComputeFogColor event) {
+        Minecraft mc = Minecraft.getInstance();
+        ClientLevel level = mc.level;
+        Camera camera = event.getCamera();
+        if (level == null || !Behemoon.is(level) || camera.getFluidInCamera() != FogType.NONE
+                || camera.getEntity() instanceof LivingEntity living && (living.hasEffect(MobEffects.BLINDNESS) || living.hasEffect(MobEffects.DARKNESS))) {
+            return;
+        }
+        blendGradients();
+        Light light = light(level, (float) event.getPartialTick());
+        Vector3f look = camera.getLookVector();
+        float l = Mth.sqrt(look.x * look.x + look.z * look.z);
+        float[] c = new float[3];
+        if (l < 1.0E-3F) {
+            air(light, 1.0F, 0.03F, 0.0F, c);
+        } else {
+            air(light, look.x / l * 0.9995F, 0.03F, look.z / l * 0.9995F, c);
+        }
+        event.setRed(c[0]);
+        event.setGreen(c[1]);
+        event.setBlue(c[2]);
+    }
+
     // ------------------------------------------------------------------ drawing
 
-    private static void render(ClientLevel level, float partial, PoseStack pose, Camera camera, boolean isFoggy, Runnable setupFog) {
+    private static void render(ClientLevel level, float partial, PoseStack pose, Matrix4f projection, Camera camera,
+                               boolean isFoggy, Runnable setupFog) {
         setupFog.run();
         if (isFoggy) {
             return;
@@ -331,91 +513,256 @@ public final class BehemoonSky {
                 || camera.getEntity() instanceof LivingEntity living && (living.hasEffect(MobEffects.BLINDNESS) || living.hasEffect(MobEffects.DARKNESS))) {
             return;
         }
-        Minecraft mc = Minecraft.getInstance();
-        float night = Mth.clamp(level.getStarBrightness(partial) * 2.0F, 0.0F, 1.0F);
+        boolean shaders = shaders();
+        float timeOfDay = level.getTimeOfDay(partial);
+        float night = nightFactor(level, partial);
         float clear = 1.0F - level.getRainLevel(partial);
         float time = (level.getGameTime() % 240000L + partial) / 20.0F;
         double days = (level.getDayTime() + partial) / 24000.0;
-        float[] tint = nightTint();
+        blendGradients();
+        Light light = light(level, partial);
 
-        // the sky's base: the game's colour for this place, tinted at night by the land
-        Vec3 sky = level.getSkyColor(camera.getPosition(), partial);
-        FogRenderer.levelFogColor();
         RenderSystem.depthMask(false);
-        RenderSystem.setShaderColor((float) sky.x + tint[0] * 0.11F * night, (float) sky.y + tint[1] * 0.11F * night,
-                (float) sky.z + tint[2] * 0.11F * night, 1.0F);
-        RenderSystem.setShader(GameRenderer::getPositionShader);
-        disc(pose.last().pose(), 16.0F);
-        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-        RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
-        sunrise(level, partial, pose);
-
-        FogRenderer.setupNoFog();
         RenderSystem.disableCull(); // the quads face the eye whichever way they were built
-        BufferBuilder buffer = Tesselator.getInstance().getBuilder();
-        RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
-        additive();
+        FogRenderer.setupNoFog();
 
-        boolean shaders = shaders();
-        float[] land = blend(DAY_GLOW);
+        // 1. the air
+        dome(pose.last().pose(), light, shaders);
 
-        // the air above the horizon glows with the colour of the land (also under shaders, which draw their own sky)
-        airglow(buffer, pose.last().pose(), night, clear, tint, land, shaders);
-
-        // the night: the galaxy, the stars, the constellations (they turn with the sky)
+        // 2. the deep sky, turning with the night
+        buildStatic();
         float dark = night * clear;
+        additive();
         pose.pushPose();
         pose.mulPose(Axis.YP.rotationDegrees(-90.0F));
-        pose.mulPose(Axis.XP.rotationDegrees(level.getTimeOfDay(partial) * 360.0F));
+        pose.mulPose(Axis.XP.rotationDegrees(timeOfDay * 360.0F));
         Matrix4f turning = pose.last().pose();
-        if (dark > 0.01F) {
-            nebula(buffer, turning, dark, tint);
-            if (!shaders) {
-                stars(buffer, turning, dark, time); // shaders draw their own field of stars
+        if (dark > 0.005F) {
+            float g = 0.0F;
+            float[] tint = new float[3];
+            for (int l = 0; l < 4; l++) {
+                g += GALAXY_STRENGTH[l] * LAND[l];
+                for (int c = 0; c < 3; c++) {
+                    tint[c] += GALAXY_TINT[l][c] * LAND[l];
+                }
             }
-            galaxies(buffer, turning, dark);
-            constellations(buffer, turning, dark, time);
+            float nebula = dark * g * (shaders ? 0.6F : 0.85F);
+            draw(nebulaBuffer, NEBULA, turning, projection, tint[0], tint[1], tint[2], nebula);
+            draw(galaxyBuffer, GALAXY, turning, projection, 1.0F, 1.0F, 1.0F, dark * (shaders ? 0.5F : 0.75F));
+            if (!shaders) { // shaders draw their own field of stars
+                for (int i = 0; i < GROUPS; i++) {
+                    float twinkle = 0.84F + 0.16F * Mth.sin(time * GROUP_SPEED[i] + GROUP_PHASE[i]);
+                    draw(starBuffers[i], STAR, turning, projection, 1.0F, 1.0F, 1.0F, dark * twinkle);
+                }
+            }
+            draw(linkBuffer, LINE, turning, projection, 0.78F, 0.86F, 1.0F, dark * (shaders ? 0.22F : 0.16F));
+            float pulse = 0.9F + 0.1F * Mth.sin(time * 0.4F);
+            draw(brightStarBuffer, STAR, turning, projection, 0.92F, 0.96F, 1.0F, dark * pulse);
+            if (novaStar >= 0) {
+                nova(turning, dark);
+            }
         }
         pose.popPose();
 
-        // at night only: the world you came from, always at the same place, and the three moons
-        float shown = smooth(Mth.clamp((night - 0.12F) / 0.55F, 0.0F, 1.0F)) * clear;
+        // 3. at night: the Overworld at its fixed place, and the three moons
+        float shown = smooth(Mth.clamp((night - 0.3F) / 0.5F, 0.0F, 1.0F)) * clear;
         if (shown > 0.005F) {
             normal();
-            world(pose, shown);
-            for (Moon moon : MOONS) {
-                moon(pose, level, partial, days, moon, shown);
+            pose.pushPose();
+            pose.mulPose(worldRotation());
+            flat(WORLD, pose.last().pose(), 13.0F, 1.0F, 1.0F, 1.0F, shown * above(worldDirection().y));
+            pose.popPose();
+            for (int i = 0; i < MOONS.length; i++) {
+                moon(pose, i, timeOfDay, days, shown);
             }
         }
 
-        // the two suns
+        // 4. the two suns
         additive();
-        suns(pose, level, partial, clear, shaders);
+        suns(pose, light, timeOfDay, clear, shaders);
 
-        // shooting stars (in the camera's sky, not the turning one)
-        if (dark > 0.01F) {
-            meteors(buffer, pose.last().pose(), dark, partial);
+        // 5. shooting stars (in the camera's sky, not the turning one)
+        if (dark > 0.005F && !METEORS.isEmpty()) {
+            meteors(pose.last().pose(), dark, partial);
         }
 
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
         RenderSystem.enableCull();
         RenderSystem.disableBlend();
         RenderSystem.defaultBlendFunc();
-        setupFog.run();
-
-        // under the horizon, the dark
-        if (mc.player != null && mc.player.getEyePosition(partial).y - level.getLevelData().getHorizonHeight(level) < 0.0) {
-            RenderSystem.setShader(GameRenderer::getPositionShader);
-            RenderSystem.setShaderColor(0.0F, 0.0F, 0.0F, 1.0F);
-            pose.pushPose();
-            pose.translate(0.0F, 12.0F, 0.0F);
-            disc(pose.last().pose(), -16.0F);
-            pose.popPose();
-            RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-        }
         RenderSystem.depthMask(true);
+        setupFog.run();
     }
+
+    /** Fades things as they sink below the horizon. */
+    private static float above(float y) {
+        return smooth(Mth.clamp((y + 0.03F) / 0.09F, 0.0F, 1.0F));
+    }
+
+    /**
+     * How the air is drawn: "color" (plain coloured vertices, what the game itself uses for its sky) or "textured"
+     * (the same, through a white texture: shaders treat it as a sky texture and keep its colours instead of drawing
+     * their own sky there). Default: "color" without shaders, "textured" with them. Can be forced for tests with
+     * -Dbehemothmoon.sky.dome=color|textured.
+     */
+    static String domeMode() {
+        String forced = System.getProperty("behemothmoon.sky.dome");
+        if (forced != null && !forced.isBlank()) {
+            return forced;
+        }
+        return shaders() ? "textured" : "color";
+    }
+
+    private static void dome(Matrix4f m, Light light, boolean shaders) {
+        for (int r = 0; r < RINGS.length; r++) {
+            float e = RINGS[r] * Mth.DEG_TO_RAD;
+            float y = Mth.sin(e), cr = Mth.cos(e);
+            for (int s = 0; s <= SLICES; s++) {
+                float a = s * Mth.TWO_PI / SLICES;
+                air(light, Mth.cos(a) * cr, y, Mth.sin(a) * cr, DOME_COLOUR[r][s]);
+            }
+        }
+        boolean textured = "textured".equals(domeMode());
+        BufferBuilder b = Tesselator.getInstance().getBuilder();
+        if (textured) {
+            RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
+            texture(WHITE);
+            b.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
+        } else {
+            RenderSystem.setShader(GameRenderer::getPositionColorShader);
+            b.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
+        }
+        RenderSystem.disableBlend();
+        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+        for (int r = 0; r < RINGS.length - 1; r++) {
+            for (int s = 0; s < SLICES; s++) {
+                domeVertex(b, m, r, s, textured);
+                domeVertex(b, m, r, s + 1, textured);
+                domeVertex(b, m, r + 1, s + 1, textured);
+                domeVertex(b, m, r + 1, s, textured);
+            }
+        }
+        BufferUploader.drawWithShader(b.end());
+        RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
+    }
+
+    private static void domeVertex(BufferBuilder b, Matrix4f m, int r, int s, boolean textured) {
+        float e = RINGS[r] * Mth.DEG_TO_RAD;
+        float a = (s % SLICES) * Mth.TWO_PI / SLICES;
+        float y = Mth.sin(e) * DOME, cr = Mth.cos(e) * DOME;
+        float[] c = DOME_COLOUR[r][s];
+        b.vertex(m, Mth.cos(a) * cr, y, Mth.sin(a) * cr);
+        if (textured) {
+            b.uv(0.5F, 0.5F);
+        }
+        b.color(c[0], c[1], c[2], 1.0F).endVertex();
+    }
+
+    // ------------------------------------------------------------------ static layers (GPU buffers)
+
+    private static void buildStatic() {
+        if (starBuffers != null) {
+            return;
+        }
+        RandomSource random = RandomSource.create(1777L + 31L);
+        starBuffers = new VertexBuffer[GROUPS];
+        for (int g = 0; g < GROUPS; g++) {
+            BufferBuilder b = begin();
+            for (int i = g; i < STARS; i += GROUPS) {
+                float bright = random.nextFloat();
+                float size = bright > 0.985F ? 0.55F + random.nextFloat() * 0.25F : 0.14F + random.nextFloat() * 0.26F;
+                STAR_SIZE[i] = size;
+                float alpha = bright > 0.985F ? 1.0F : 0.28F + random.nextFloat() * 0.55F;
+                float kind = random.nextFloat();
+                float[] c = kind < 0.6F ? new float[]{1.0F, 1.0F, 1.0F} : kind < 0.8F ? new float[]{0.74F, 0.85F, 1.0F}
+                        : kind < 0.92F ? new float[]{1.0F, 0.93F, 0.70F} : new float[]{1.0F, 0.70F, 0.56F};
+                billboard(b, null, STAR_DIR[i * 3], STAR_DIR[i * 3 + 1], STAR_DIR[i * 3 + 2], size, 0, 0, 1, 1, c[0], c[1], c[2], alpha);
+            }
+            starBuffers[g] = upload(b);
+        }
+        // the constellations: their stars and their thin links
+        BufferBuilder stars = begin();
+        BufferBuilder links = begin();
+        for (Constellation c : CONSTELLATIONS) {
+            List<float[]> dirs = new ArrayList<>();
+            for (float[] s : c.stars()) {
+                float x = Mth.sin((c.x() + s[0]) * Mth.DEG_TO_RAD);
+                float z = Mth.sin((c.z() + s[1]) * Mth.DEG_TO_RAD);
+                float y = -Mth.sqrt(Math.max(0.0F, 1.0F - x * x - z * z));
+                dirs.add(new float[]{x, y, z});
+                billboard(stars, null, x, y, z, 0.62F, 0, 0, 1, 1, 1.0F, 1.0F, 1.0F, 1.0F);
+            }
+            for (int[] link : c.links()) {
+                band(links, null, dirs.get(link[0]), dirs.get(link[1]), 0.07F, 1.0F, 1.0F, 1.0F, 1.0F, 1.0F);
+            }
+        }
+        brightStarBuffer = upload(stars);
+        linkBuffer = upload(links);
+        // two far galaxies
+        BufferBuilder galaxies = begin();
+        for (float[] g : GALAXIES) {
+            float l = Mth.sqrt(g[0] * g[0] + g[1] * g[1] + g[2] * g[2]);
+            billboard(galaxies, null, g[0] / l, g[1] / l, g[2] / l, g[3], 0, 0, 1, 1, g[4], g[5], g[6], 1.0F);
+        }
+        galaxyBuffer = upload(galaxies);
+        // the band of the galaxy: an arc of 220 degrees on a great circle through the zenith of midnight, a little
+        // tilted; the texture fades at its ends and edges, so it rises and sets without a seam
+        BufferBuilder band = begin();
+        Vector3f n = new Vector3f(0.82F, 0.16F, 0.55F).normalize();
+        Vector3f e1 = new Vector3f(0.0F, -1.0F, 0.0F).sub(new Vector3f(n).mul(-n.y)).normalize();
+        Vector3f e2 = new Vector3f(n).cross(e1).normalize();
+        float span = 110.0F * Mth.DEG_TO_RAD, half = 21.0F * Mth.DEG_TO_RAD;
+        int along = 44, across = 4;
+        for (int i = 0; i < along; i++) {
+            for (int j = 0; j < across; j++) {
+                float u0 = (float) i / along, u1 = (float) (i + 1) / along;
+                float v0 = (float) j / across, v1 = (float) (j + 1) / across;
+                float[] p00 = bandPoint(e1, e2, n, u0, v0, span, half), p10 = bandPoint(e1, e2, n, u1, v0, span, half);
+                float[] p11 = bandPoint(e1, e2, n, u1, v1, span, half), p01 = bandPoint(e1, e2, n, u0, v1, span, half);
+                vertex(band, null, p00[0], p00[1], p00[2], u0, v0, 1, 1, 1, 1);
+                vertex(band, null, p10[0], p10[1], p10[2], u1, v0, 1, 1, 1, 1);
+                vertex(band, null, p11[0], p11[1], p11[2], u1, v1, 1, 1, 1, 1);
+                vertex(band, null, p01[0], p01[1], p01[2], u0, v1, 1, 1, 1, 1);
+            }
+        }
+        nebulaBuffer = upload(band);
+    }
+
+    private static float[] bandPoint(Vector3f e1, Vector3f e2, Vector3f n, float u, float v, float span, float half) {
+        float phi = (u * 2.0F - 1.0F) * span;
+        float beta = (v * 2.0F - 1.0F) * half;
+        float cb = Mth.cos(beta), sb = Mth.sin(beta);
+        float cx = e1.x * Mth.cos(phi) + e2.x * Mth.sin(phi), cy = e1.y * Mth.cos(phi) + e2.y * Mth.sin(phi), cz = e1.z * Mth.cos(phi) + e2.z * Mth.sin(phi);
+        return new float[]{(cx * cb + n.x * sb) * 100.0F, (cy * cb + n.y * sb) * 100.0F, (cz * cb + n.z * sb) * 100.0F};
+    }
+
+    private static BufferBuilder begin() {
+        BufferBuilder b = new BufferBuilder(8192);
+        b.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
+        return b;
+    }
+
+    private static VertexBuffer upload(BufferBuilder b) {
+        VertexBuffer buffer = new VertexBuffer(VertexBuffer.Usage.STATIC);
+        buffer.bind();
+        buffer.upload(b.end());
+        VertexBuffer.unbind();
+        return buffer;
+    }
+
+    private static void draw(@Nullable VertexBuffer buffer, ResourceLocation tex, Matrix4f m, Matrix4f projection, float r, float g, float b, float a) {
+        if (buffer == null || a < 0.003F) {
+            return;
+        }
+        texture(tex);
+        RenderSystem.setShaderColor(r, g, b, a);
+        buffer.bind();
+        buffer.drawWithShader(m, projection, GameRenderer.getPositionTexColorShader());
+        VertexBuffer.unbind();
+        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+    }
+
+    // ------------------------------------------------------------------ dynamic quads
 
     private static void additive() {
         RenderSystem.enableBlend();
@@ -434,51 +781,12 @@ public final class BehemoonSky {
         RenderSystem.setShaderTexture(0, texture);
     }
 
-    /** The flat disc of the sky (as the game draws it), above or below. */
-    private static void disc(Matrix4f matrix, float y) {
-        BufferBuilder buffer = Tesselator.getInstance().getBuilder();
-        buffer.begin(VertexFormat.Mode.TRIANGLE_FAN, DefaultVertexFormat.POSITION);
-        float f = Math.signum(y) * 512.0F;
-        buffer.vertex(matrix, 0.0F, y, 0.0F).endVertex();
-        for (int i = -180; i <= 180; i += 45) {
-            buffer.vertex(matrix, f * Mth.cos(i * Mth.DEG_TO_RAD), y, 512.0F * Mth.sin(i * Mth.DEG_TO_RAD)).endVertex();
-        }
-        BufferUploader.drawWithShader(buffer.end());
-    }
-
-    /** The glow of dawn and dusk on the horizon, coloured by the land. */
-    private static void sunrise(ClientLevel level, float partial, PoseStack pose) {
-        float[] c = level.effects().getSunriseColor(level.getTimeOfDay(partial), partial);
-        if (c == null) {
-            return;
-        }
-        RenderSystem.setShader(GameRenderer::getPositionColorShader);
-        pose.pushPose();
-        pose.mulPose(Axis.XP.rotationDegrees(90.0F));
-        pose.mulPose(Axis.ZP.rotationDegrees(Mth.sin(level.getSunAngle(partial)) < 0.0F ? 180.0F : 0.0F));
-        pose.mulPose(Axis.ZP.rotationDegrees(90.0F));
-        Matrix4f m = pose.last().pose();
-        BufferBuilder buffer = Tesselator.getInstance().getBuilder();
-        buffer.begin(VertexFormat.Mode.TRIANGLE_FAN, DefaultVertexFormat.POSITION_COLOR);
-        buffer.vertex(m, 0.0F, 100.0F, 0.0F).color(c[0], c[1], c[2], c[3]).endVertex();
-        for (int i = 0; i <= 16; i++) {
-            float a = i * Mth.TWO_PI / 16.0F;
-            float s = Mth.sin(a);
-            float co = Mth.cos(a);
-            buffer.vertex(m, s * 120.0F, co * 120.0F, -co * 40.0F * c[3]).color(c[0], c[1], c[2], 0.0F).endVertex();
-        }
-        BufferUploader.drawWithShader(buffer.end());
-        pose.popPose();
-    }
-
-    // ------------------------------------------------------------------ quads
-
-    private static void vertex(BufferBuilder b, Matrix4f m, float x, float y, float z, float u, float v, float r, float g, float bl, float a) {
-        b.vertex(m, x, y, z).uv(u, v).color(r, g, bl, a).endVertex();
+    private static void vertex(BufferBuilder b, @Nullable Matrix4f m, float x, float y, float z, float u, float v, float r, float g, float bl, float a) {
+        (m == null ? b.vertex(x, y, z) : b.vertex(m, x, y, z)).uv(u, v).color(r, g, bl, a).endVertex();
     }
 
     /** A square facing the eye, at 100 blocks in that direction. */
-    private static void billboard(BufferBuilder b, Matrix4f m, float dx, float dy, float dz, float size,
+    private static void billboard(BufferBuilder b, @Nullable Matrix4f m, float dx, float dy, float dz, float size,
                                   float u0, float v0, float u1, float v1, float r, float g, float bl, float a) {
         float ux, uy, uz;
         if (Math.abs(dy) > 0.99F) {
@@ -494,7 +802,6 @@ public final class BehemoonSky {
         ux = ux / ul * size;
         uy = uy / ul * size;
         uz = uz / ul * size;
-        // v = d x u
         float vx = dy * uz - dz * uy;
         float vy = dz * ux - dx * uz;
         float vz = dx * uy - dy * ux;
@@ -506,11 +813,10 @@ public final class BehemoonSky {
     }
 
     /** A thin band from one direction to another (at 100 blocks), facing the eye. */
-    private static void band(BufferBuilder b, Matrix4f m, float[] p, float[] q, float width, float r, float g, float bl, float a0, float a1) {
+    private static void band(BufferBuilder b, @Nullable Matrix4f m, float[] p, float[] q, float width, float r, float g, float bl, float a0, float a1) {
         float ax = p[0] * 100.0F, ay = p[1] * 100.0F, az = p[2] * 100.0F;
         float bx = q[0] * 100.0F, by = q[1] * 100.0F, bz = q[2] * 100.0F;
         float dx = bx - ax, dy = by - ay, dz = bz - az;
-        // across = (b - a) x a
         float wx = dy * az - dz * ay;
         float wy = dz * ax - dx * az;
         float wz = dx * ay - dy * ax;
@@ -527,89 +833,103 @@ public final class BehemoonSky {
         vertex(b, m, bx - wx, by - wy, bz - wz, 1.0F, 0.0F, r, g, bl, a1);
     }
 
-    // ------------------------------------------------------------------ the night
-
-    private static void nebula(BufferBuilder b, Matrix4f m, float dark, float[] tint) {
-        texture(NEBULA);
-        b.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
-        // a great circle through the midnight zenith, a little tilted
-        Vector3f n = new Vector3f(0.82F, 0.16F, 0.55F).normalize();
-        Vector3f e1 = new Vector3f(0.0F, 1.0F, 0.0F).sub(new Vector3f(n).mul(n.y)).normalize();
-        Vector3f e2 = new Vector3f(n).cross(e1).normalize();
-        float half = 22.0F * Mth.DEG_TO_RAD;
-        float ch = Mth.cos(half) * 100.0F, sh = Mth.sin(half) * 100.0F;
-        float r = 0.82F + tint[0] * 0.18F, g = 0.82F + tint[1] * 0.18F, bl = 0.82F + tint[2] * 0.18F;
-        float a = dark * 0.9F;
-        int segments = 48;
-        for (int i = 0; i < segments; i++) {
-            float p0 = i * Mth.TWO_PI / segments;
-            float p1 = (i + 1) * Mth.TWO_PI / segments;
-            float c0x = e1.x * Mth.cos(p0) + e2.x * Mth.sin(p0), c0y = e1.y * Mth.cos(p0) + e2.y * Mth.sin(p0), c0z = e1.z * Mth.cos(p0) + e2.z * Mth.sin(p0);
-            float c1x = e1.x * Mth.cos(p1) + e2.x * Mth.sin(p1), c1y = e1.y * Mth.cos(p1) + e2.y * Mth.sin(p1), c1z = e1.z * Mth.cos(p1) + e2.z * Mth.sin(p1);
-            float u0 = (float) i / segments, u1 = (float) (i + 1) / segments;
-            vertex(b, m, c0x * ch - n.x * sh, c0y * ch - n.y * sh, c0z * ch - n.z * sh, u0, 1.0F, r, g, bl, a);
-            vertex(b, m, c1x * ch - n.x * sh, c1y * ch - n.y * sh, c1z * ch - n.z * sh, u1, 1.0F, r, g, bl, a);
-            vertex(b, m, c1x * ch + n.x * sh, c1y * ch + n.y * sh, c1z * ch + n.z * sh, u1, 0.0F, r, g, bl, a);
-            vertex(b, m, c0x * ch + n.x * sh, c0y * ch + n.y * sh, c0z * ch + n.z * sh, u0, 0.0F, r, g, bl, a);
-        }
-        BufferUploader.drawWithShader(b.end());
-    }
-
-    private static void stars(BufferBuilder b, Matrix4f m, float dark, float time) {
-        texture(STAR);
-        b.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
-        for (int i = 0; i < STARS; i++) {
-            float twinkle = 1.0F - STAR_PULSE[i] * (0.5F + 0.5F * Mth.sin(time * STAR_SPEED[i] + STAR_PHASE[i]));
-            float size = STAR_SIZE[i];
-            float a = STAR_ALPHA[i] * twinkle * dark;
-            if (i == novaStar) {
-                float t = (float) novaAge / NOVA_LIFE;
-                float flare = t < 0.08F ? t / 0.08F : (float) Math.pow(1.0F - (t - 0.08F) / 0.92F, 2.0);
-                size += flare * 2.4F;
-                a = Math.max(a, flare * dark);
-            }
-            if (a < 0.02F) {
-                continue;
-            }
-            billboard(b, m, STAR_DIR[i * 3], STAR_DIR[i * 3 + 1], STAR_DIR[i * 3 + 2], size, 0.0F, 0.0F, 1.0F, 1.0F,
-                    STAR_COLOUR[i * 3], STAR_COLOUR[i * 3 + 1], STAR_COLOUR[i * 3 + 2], a);
-        }
-        BufferUploader.drawWithShader(b.end());
-    }
-
-    private static void galaxies(BufferBuilder b, Matrix4f m, float dark) {
-        texture(GALAXY);
-        b.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
-        for (float[] g : GALAXIES) {
-            float l = Mth.sqrt(g[0] * g[0] + g[1] * g[1] + g[2] * g[2]);
-            billboard(b, m, g[0] / l, g[1] / l, g[2] / l, g[3], 0.0F, 0.0F, 1.0F, 1.0F, g[4], g[5], g[6], dark * 0.85F);
-        }
-        BufferUploader.drawWithShader(b.end());
-    }
-
-    private static void constellations(BufferBuilder b, Matrix4f m, float dark, float time) {
-        texture(LINE);
-        b.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
-        for (float[] link : CONSTELLATION_LINKS) {
-            band(b, m, new float[]{link[0], link[1], link[2]}, new float[]{link[3], link[4], link[5]}, 0.12F,
-                    0.75F, 0.85F, 1.0F, dark * 0.22F, dark * 0.22F);
-        }
-        BufferUploader.drawWithShader(b.end());
-        texture(STAR);
-        b.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
-        int i = 0;
-        for (float[] s : CONSTELLATION_STARS) {
-            float twinkle = 0.85F + 0.15F * Mth.sin(time * 1.3F + i++ * 1.7F);
-            billboard(b, m, s[0], s[1], s[2], 1.25F, 0.0F, 0.0F, 1.0F, 1.0F, 0.9F, 0.95F, 1.0F, dark * twinkle);
-        }
-        BufferUploader.drawWithShader(b.end());
-    }
-
-    private static void meteors(BufferBuilder b, Matrix4f m, float dark, float partial) {
-        if (METEORS.isEmpty()) {
+    /**
+     * A square at 100 blocks straight up in the current frame, its texture's u axis along -z (the way back along the
+     * path of the sun and the moons: for the moons, the lit side of the phase faces the suns).
+     */
+    private static void quad(ResourceLocation texture, Matrix4f m, float size, float u0, float v0, float u1, float v1,
+                             float r, float g, float bl, float a) {
+        if (a < 0.003F) {
             return;
         }
+        texture(texture);
+        BufferBuilder b = Tesselator.getInstance().getBuilder();
+        b.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
+        vertex(b, m, -size, 100.0F, size, u0, v0, r, g, bl, a);
+        vertex(b, m, size, 100.0F, size, u0, v1, r, g, bl, a);
+        vertex(b, m, size, 100.0F, -size, u1, v1, r, g, bl, a);
+        vertex(b, m, -size, 100.0F, -size, u1, v0, r, g, bl, a);
+        BufferUploader.drawWithShader(b.end());
+    }
+
+    /** A square at 100 blocks straight up in the current frame, upright (the Overworld, the suns). */
+    private static void flat(ResourceLocation texture, Matrix4f m, float size, float r, float g, float bl, float a) {
+        if (a < 0.003F) {
+            return;
+        }
+        texture(texture);
+        BufferBuilder b = Tesselator.getInstance().getBuilder();
+        b.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
+        vertex(b, m, -size, 100.0F, -size, 0.0F, 0.0F, r, g, bl, a);
+        vertex(b, m, size, 100.0F, -size, 1.0F, 0.0F, r, g, bl, a);
+        vertex(b, m, size, 100.0F, size, 1.0F, 1.0F, r, g, bl, a);
+        vertex(b, m, -size, 100.0F, size, 0.0F, 1.0F, r, g, bl, a);
+        BufferUploader.drawWithShader(b.end());
+    }
+
+    private static void nova(Matrix4f turning, float dark) {
+        float t = (float) novaAge / NOVA_LIFE;
+        float flare = t < 0.08F ? smooth(t / 0.08F) : (float) Math.pow(1.0F - (t - 0.08F) / 0.92F, 2.0);
+        if (flare < 0.01F) {
+            return;
+        }
+        texture(STAR);
+        BufferBuilder b = Tesselator.getInstance().getBuilder();
+        b.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
+        int i = novaStar;
+        billboard(b, turning, STAR_DIR[i * 3], STAR_DIR[i * 3 + 1], STAR_DIR[i * 3 + 2], STAR_SIZE[i] + flare * 1.6F,
+                0, 0, 1, 1, 1.0F, 0.96F, 0.9F, flare * dark);
+        BufferUploader.drawWithShader(b.end());
+    }
+
+    private static void moon(PoseStack pose, int i, float timeOfDay, double days, float shown) {
+        float elongation = elongation(i, days);
+        int phase = phase(elongation);
+        // the atlas: 4 x 2 cells of 128 x 128 (full, then the phases in their native order); half a texel inside
+        float u0 = (phase & 3) * 0.25F + 0.5F / 512.0F, v0 = (phase >> 2) * 0.5F + 0.5F / 256.0F;
+        float u1 = u0 + 0.25F - 1.0F / 512.0F, v1 = v0 + 0.5F - 1.0F / 256.0F;
+        Quaternionf rotation = moonRotation(i, timeOfDay, elongation);
+        float height = new Vector3f(0.0F, 1.0F, 0.0F).rotate(rotation).y;
+        pose.pushPose();
+        pose.mulPose(rotation);
+        quad(MOONS[i].texture(), pose.last().pose(), MOONS[i].size(), u0, v0, u1, v1, 1.0F, 1.0F, 1.0F, shown * above(height));
+        pose.popPose();
+    }
+
+    private static void suns(PoseStack pose, Light light, float timeOfDay, float clear, boolean shaders) {
+        float size = 0.0F, secondSize = 0.0F;
+        for (int l = 0; l < 4; l++) {
+            size += SUN_SIZE[l] * LAND[l];
+            secondSize += SECOND_SIZE[l] * LAND[l];
+        }
+        // shaders add their own glare and bloom: softer suns, no halo
+        float bright = shaders ? 0.6F : 1.0F;
+        float[] c1 = light.sunColour(), c2 = light.secondColour();
+        float a1 = clear * above(light.sun().y), a2 = clear * above(light.second().y);
+        pose.pushPose();
+        pose.mulPose(Axis.YP.rotationDegrees(-90.0F));
+        pose.mulPose(Axis.XP.rotationDegrees(timeOfDay * 360.0F));
+        Matrix4f m = pose.last().pose();
+        if (!shaders) {
+            flat(HALO, m, 48.0F * size, c1[0], c1[1], c1[2], 0.16F * a1);
+        }
+        flat(SUN, m, 21.0F * size, c1[0], c1[1], c1[2], bright * a1);
+        pose.popPose();
+        pose.pushPose();
+        pose.mulPose(Axis.YP.rotationDegrees(-90.0F));
+        pose.mulPose(Axis.ZP.rotationDegrees(22.0F));
+        pose.mulPose(Axis.XP.rotationDegrees(timeOfDay * 360.0F + 34.0F));
+        m = pose.last().pose();
+        if (!shaders) {
+            flat(HALO, m, 26.0F * secondSize, c2[0], c2[1], c2[2], 0.12F * a2);
+        }
+        flat(SUN, m, 11.5F * secondSize, c2[0], c2[1], c2[2], 0.9F * bright * a2);
+        pose.popPose();
+    }
+
+    private static void meteors(Matrix4f m, float dark, float partial) {
         texture(STREAK);
+        BufferBuilder b = Tesselator.getInstance().getBuilder();
         b.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
         List<float[]> heads = new ArrayList<>();
         for (Meteor meteor : METEORS) {
@@ -617,123 +937,22 @@ public final class BehemoonSky {
             if (t > 1.0F) {
                 continue;
             }
-            float a = Mth.sin(t * Mth.PI) * dark;
+            float a = Mth.sin(t * Mth.PI) * dark * 0.85F;
             Vector3f head = new Vector3f(meteor.from).lerp(meteor.to, t).normalize();
-            Vector3f tail = new Vector3f(meteor.from).lerp(meteor.to, Math.max(0.0F, t - 0.35F)).normalize();
-            band(b, m, new float[]{tail.x, tail.y, tail.z}, new float[]{head.x, head.y, head.z}, meteor.width, 1.0F, 0.95F, 0.9F, a, a);
+            Vector3f tail = new Vector3f(meteor.from).lerp(meteor.to, Math.max(0.0F, t - 0.3F)).normalize();
+            band(b, m, new float[]{tail.x, tail.y, tail.z}, new float[]{head.x, head.y, head.z}, meteor.width, 1.0F, 0.96F, 0.92F, a, a);
             heads.add(new float[]{head.x, head.y, head.z, a, meteor.width});
         }
         BufferUploader.drawWithShader(b.end());
+        if (heads.isEmpty()) {
+            return;
+        }
         texture(STAR);
         b.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
         for (float[] h : heads) {
-            billboard(b, m, h[0], h[1], h[2], h[4] * 3.0F, 0.0F, 0.0F, 1.0F, 1.0F, 1.0F, 1.0F, 0.95F, h[3]);
+            billboard(b, m, h[0], h[1], h[2], h[4] * 2.4F, 0, 0, 1, 1, 1.0F, 1.0F, 0.96F, h[3]);
         }
         BufferUploader.drawWithShader(b.end());
-    }
-
-    // ------------------------------------------------------------------ worlds and moons
-
-    /** A square at 100 blocks straight up in the current frame (the way the game draws its sun). */
-    private static void up(BufferBuilder b, Matrix4f m, float size, float u0, float v0, float u1, float v1, float r, float g, float bl, float a) {
-        vertex(b, m, -size, 100.0F, -size, u0, v0, r, g, bl, a);
-        vertex(b, m, size, 100.0F, -size, u1, v0, r, g, bl, a);
-        vertex(b, m, size, 100.0F, size, u1, v1, r, g, bl, a);
-        vertex(b, m, -size, 100.0F, size, u0, v1, r, g, bl, a);
-    }
-
-    private static void draw(ResourceLocation texture, Matrix4f m, float size, float u0, float v0, float u1, float v1, float r, float g, float bl, float a) {
-        if (a < 0.005F) {
-            return;
-        }
-        texture(texture);
-        BufferBuilder b = Tesselator.getInstance().getBuilder();
-        b.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
-        up(b, m, size, u0, v0, u1, v1, r, g, bl, a);
-        BufferUploader.drawWithShader(b.end());
-    }
-
-    private static float smooth(float t) {
-        return t * t * (3.0F - 2.0F * t);
-    }
-
-    /** The glow of the air: a ring above the horizon, coloured by the land; stronger at night. */
-    private static void airglow(BufferBuilder b, Matrix4f m, float night, float clear, float[] tint, float[] day, boolean shaders) {
-        texture(AIRGLOW);
-        b.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
-        float low = -8.0F * Mth.DEG_TO_RAD, high = 58.0F * Mth.DEG_TO_RAD;
-        float yl = Mth.sin(low) * 100.0F, rl = Mth.cos(low) * 100.0F;
-        float yh = Mth.sin(high) * 100.0F, rh = Mth.cos(high) * 100.0F;
-        float a = (night * (shaders ? 0.42F : 0.55F) + (1.0F - night) * 0.16F) * (0.4F + 0.6F * clear);
-        float r = Mth.lerp(night, day[0], tint[0]), g = Mth.lerp(night, day[1], tint[1]), bl = Mth.lerp(night, day[2], tint[2]);
-        int segments = 32;
-        for (int i = 0; i < segments; i++) {
-            float a0 = i * Mth.TWO_PI / segments, a1 = (i + 1) * Mth.TWO_PI / segments;
-            float c0 = Mth.cos(a0), s0 = Mth.sin(a0), c1 = Mth.cos(a1), s1 = Mth.sin(a1);
-            vertex(b, m, c0 * rl, yl, s0 * rl, 0.0F, 1.0F, r, g, bl, a);
-            vertex(b, m, c1 * rl, yl, s1 * rl, 1.0F, 1.0F, r, g, bl, a);
-            vertex(b, m, c1 * rh, yh, s1 * rh, 1.0F, 0.0F, r, g, bl, a);
-            vertex(b, m, c0 * rh, yh, s0 * rh, 0.0F, 0.0F, r, g, bl, a);
-        }
-        BufferUploader.drawWithShader(b.end());
-    }
-
-    private static void world(PoseStack pose, float shown) {
-        pose.pushPose();
-        pose.mulPose(Axis.YP.rotationDegrees(145.0F));
-        pose.mulPose(Axis.XP.rotationDegrees(90.0F - 31.0F));
-        pose.mulPose(Axis.YP.rotationDegrees(-20.0F));
-        draw(WORLD, pose.last().pose(), 15.0F, 0.0F, 0.0F, 1.0F, 1.0F, 1.0F, 1.0F, 1.0F, shown);
-        pose.popPose();
-    }
-
-    private static void moon(PoseStack pose, ClientLevel level, float partial, double days, Moon moon, float shown) {
-        // its angle from the sun: 0 = opposite (full), 180 = with the sun (new)
-        float elongation = (float) Mth.positiveModulo(moon.start() + days * moon.drift(), 360.0);
-        int phase = Mth.floor((elongation + 22.5F) / 45.0F) & 7;
-        float u0 = (phase & 3) * 0.25F;
-        float v0 = (phase >> 2) * 0.5F;
-        pose.pushPose();
-        pose.mulPose(Axis.YP.rotationDegrees(-90.0F));
-        pose.mulPose(Axis.ZP.rotationDegrees(moon.tilt()));
-        pose.mulPose(Axis.XP.rotationDegrees(level.getTimeOfDay(partial) * 360.0F + 180.0F + elongation));
-        // its dark side is painted in the texture: it hides the stars behind it
-        draw(moon.texture(), pose.last().pose(), moon.size(), u0, v0, u0 + 0.25F, v0 + 0.5F, 1.0F, 1.0F, 1.0F, shown);
-        pose.popPose();
-    }
-
-    private static void suns(PoseStack pose, ClientLevel level, float partial, float clear, boolean shaders) {
-        float[] colour = blend(SUN_COLOUR);
-        float[] second = blend(SECOND_SUN);
-        float size = 0.0F, secondSize = 0.0F;
-        for (int l = 0; l < 3; l++) {
-            size += SUN_SIZE[l] * LAND[l];
-            secondSize += SECOND_SIZE[l] * LAND[l];
-        }
-        // shaders make bright things glow by themselves: softer suns, no halo
-        float bright = shaders ? 0.55F : 1.0F;
-        float angle = level.getTimeOfDay(partial) * 360.0F;
-        // the first sun, where the game's sun is (the light and the shadows follow it)
-        pose.pushPose();
-        pose.mulPose(Axis.YP.rotationDegrees(-90.0F));
-        pose.mulPose(Axis.XP.rotationDegrees(angle));
-        Matrix4f m = pose.last().pose();
-        if (!shaders) {
-            draw(HALO, m, 34.0F * size, 0.0F, 0.0F, 1.0F, 1.0F, colour[0], colour[1], colour[2], 0.14F * clear);
-        }
-        draw(SUN, m, 17.0F * size, 0.0F, 0.0F, 1.0F, 1.0F, colour[0], colour[1], colour[2], bright * clear);
-        pose.popPose();
-        // the second sun, on its own path, trailing the first
-        pose.pushPose();
-        pose.mulPose(Axis.YP.rotationDegrees(-90.0F));
-        pose.mulPose(Axis.ZP.rotationDegrees(22.0F));
-        pose.mulPose(Axis.XP.rotationDegrees(angle + 34.0F));
-        m = pose.last().pose();
-        if (!shaders) {
-            draw(HALO, m, 20.0F * secondSize, 0.0F, 0.0F, 1.0F, 1.0F, second[0], second[1], second[2], 0.12F * clear);
-        }
-        draw(SUN, m, 10.0F * secondSize, 0.0F, 0.0F, 1.0F, 1.0F, second[0], second[1], second[2], 0.9F * bright * clear);
-        pose.popPose();
     }
 
     // ------------------------------------------------------------------ shaders
@@ -744,16 +963,18 @@ public final class BehemoonSky {
     private static java.lang.reflect.Method irisInUse;
     private static boolean irisLooked;
 
-    /** Whether a shader pack is in use (Oculus / Iris), asked without depending on them. */
-    private static boolean shaders() {
+    /** Whether a shader pack is in use (Oculus / Iris), asked through Iris' public API without depending on it. */
+    static boolean shaders() {
         if (!irisLooked) {
             irisLooked = true;
             try {
                 Class<?> api = Class.forName("net.irisshaders.iris.api.v0.IrisApi");
                 irisApi = api.getMethod("getInstance").invoke(null);
                 irisInUse = api.getMethod("isShaderPackInUse");
+                BehemothMoon.LOGGER.info("[Behemoon] shader loader found (Iris API): the sky adapts when a shader pack is on");
             } catch (Throwable ignored) {
                 irisInUse = null;
+                BehemothMoon.LOGGER.info("[Behemoon] no shader loader (Iris API) found: the sky is drawn for the plain game");
             }
         }
         if (irisInUse == null) {

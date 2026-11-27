@@ -375,7 +375,7 @@ public final class BifrostTravel {
         player.setDeltaMovement(Vec3.ZERO);
         player.hurtMarked = true;
         player.fallDistance = 0.0F;
-        player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 90 * 20, 0, false, false, true));
+        player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 90 * 20, 0, false, false, false));
         MUST_LEAVE.put(player.getUUID(), server.overworld().getGameTime() + AFTER_ARRIVAL);
         DESCENTS.put(player.getUUID(), new Descent(altar, target.dimension(), toMoon, player.position()));
         ALLOWED_UNTIL.remove(player.getUUID());

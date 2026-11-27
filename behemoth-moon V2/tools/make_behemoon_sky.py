@@ -274,19 +274,26 @@ def moon(seed, dark, light, craters, crack=None, streaks=None, glow=None):
 
 
 def main():
-    save(sun(), "sun")
+    """v2.11.0: sun, nebula, world and the three moons come from the art director's kit (tools/art_kit,
+    Behemoon_Ciel_Kit_Claude_v1): they are no longer generated here, so this script cannot overwrite them. Pass
+    --all to rebuild the old procedural versions (into a separate folder, for comparison only)."""
+    import sys
     save(halo(), "halo")
     save(airglow(), "airglow")
     save(star(), "star")
     save(line(), "line")
     save(streak(), "streak")
-    save(nebula(), "nebula")
     save(galaxy(), "galaxy")
-    save(world(), "world")
-    save(moon(501, [0.42, 0.40, 0.50], [0.82, 0.80, 0.90], 18), "moon_kaelun")
-    save(moon(511, [0.30, 0.62, 0.62], [0.82, 1.0, 0.97], 8, streaks=[0.95, 1.0, 1.0]), "moon_ilun")
-    save(moon(521, [0.35, 0.05, 0.05], [0.80, 0.22, 0.16], 12, crack=[1.0, 0.55, 0.2]), "moon_vesh")
-    print("Behemoon sky textures written")
+    if "--all" in sys.argv:
+        global OUT
+        OUT = os.path.join(os.path.dirname(__file__), "..", "build", "procedural_sky")
+        save(sun(), "sun")
+        save(nebula(), "nebula")
+        save(world(), "world")
+        save(moon(501, [0.42, 0.40, 0.50], [0.82, 0.80, 0.90], 18), "moon_kaelun")
+        save(moon(511, [0.30, 0.62, 0.62], [0.82, 1.0, 0.97], 8, streaks=[0.95, 1.0, 1.0]), "moon_ilun")
+        save(moon(521, [0.35, 0.05, 0.05], [0.80, 0.22, 0.16], 12, crack=[1.0, 0.55, 0.2]), "moon_vesh")
+    print("Behemoon sky textures written (the kit's textures were left untouched)")
 
 
 if __name__ == "__main__":

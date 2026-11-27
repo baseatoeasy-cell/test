@@ -491,14 +491,15 @@ def biome(name, precipitation, temperature, downfall, sky, fog, water, water_fog
 
 
 def biomes():
-    biome("selenian_vale", True, 0.8, 0.5, 0x8FD8F2, 0xC4F2EC, 0x2FD8C8, 0x0F6E66, 0x5FD39A, 0x3FBF8A,
+    # v2.11.0: sky and fog colours from the art director's palettes (the day's middle and horizon): shaders read them
+    biome("selenian_vale", True, 0.8, 0.5, 0x86C9D8, 0xBCEBDB, 0x2FD8C8, 0x0F6E66, 0x5FD39A, 0x3FBF8A,
           features(s9=["jade_giant", "jade_tree", "vale_grass", "vale_tall_plants", "vale_flowers"]))
-    biome("regolith_seas", False, 0.9, 0.0, 0xB39C88, 0xCBA68C, 0x9B6BFF, 0x3A2070, 0x8A78A8, 0x8E5CD6,
+    biome("regolith_seas", False, 0.9, 0.0, 0xB19EBF, 0xE3B18E, 0x9B6BFF, 0x3A2070, 0x8A78A8, 0x8E5CD6,
           features(s9=["crescent_tree", "violet_tuft"]))
     ash = {"options": {"type": "minecraft:ash"}, "probability": 0.012}
-    biome("scarlet_wastes", False, 2.0, 0.0, 0xB3261E, 0x5A1A14, 0xB0221A, 0x3A0A08, 0x6B4A3A, 0x8A1A1A,
+    biome("scarlet_wastes", False, 2.0, 0.0, 0xB95348, 0xF6A16E, 0xB0221A, 0x3A0A08, 0x6B4A3A, 0x8A1A1A,
           features(s1=["lava_lake_underground", "lava_lake_surface"], s9=["charred_tree", "ember_shrub"]), ash)
-    biome("scarlet_sea", False, 2.0, 0.0, 0xB3261E, 0x5A1A14, 0xB0221A, 0x3A0A08, 0x6B4A3A, 0x8A1A1A,
+    biome("scarlet_sea", False, 2.0, 0.0, 0x9F4D4E, 0xED966E, 0xB0221A, 0x3A0A08, 0x6B4A3A, 0x8A1A1A,
           features(s9=["charred_tree", "ember_shrub"]), ash)
 
 

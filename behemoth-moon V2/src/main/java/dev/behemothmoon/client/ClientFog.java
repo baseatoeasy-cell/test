@@ -32,7 +32,8 @@ public final class ClientFog {
             return;
         }
         LocalPlayer player = Minecraft.getInstance().player;
-        boolean active = player != null && BMConfig.getB(BMConfig.FOG_ENABLED) && player.hasEffect(ModEffects.BEHEMOTH_MOON.get());
+        boolean active = player != null && BMConfig.getB(BMConfig.FOG_ENABLED) && player.hasEffect(ModEffects.BEHEMOTH_MOON.get())
+                && !dev.behemothmoon.world.Behemoon.is(player.level()); // no Behemoth Moon up on Behemoon (v2.11.0)
         previousStrength = strength;
         strength = Mth.clamp(strength + (active ? 0.01F : -0.02F), 0.0F, 1.0F);
     }

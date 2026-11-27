@@ -1,0 +1,119 @@
+name: Sky screenshots
+
+# Runs the real game (Forge 1.20.1 + Behemoth Moon) on a virtual screen with software OpenGL, and lets the mod's
+# capture tool (client/SkyShots, -Dbehemothmoon.skyshots=true) photograph Behemoon's sky: without shaders, then with
+# Oculus + Embeddium + Complementary Reimagined. The captures, contact sheets and reports go to the "skyshots" branch.
+
+on:
+  workflow_dispatch:
+    inputs:
+      shaders:
+        description: "Also run with Oculus + Complementary"
+        default: "true"
+      complementary:
+        description: "Complementary Reimagined version hint"
+        default: "5.9.3"
+
+permissions:
+  contents: write
+
+jobs:
+  shots:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build the mod
+        working-directory: "behemoth-moon V2"
+        run: |
+          chmod +x ./gradlew
+          ./gradlew build --no-daemon -q
+          ls build/libs
+      - name: Tools (virtual screen, software OpenGL, launcher)
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q xvfb mesa-utils libgl1-mesa-dri libglx-mesa0 > /dev/null
+          pip install -q portablemc pillow
+          xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1 glxinfo -B | grep -E "renderer|version" || true
+      - name: Install Minecraft 1.20.1 + Forge 47.4.0
+        run: |
+          portablemc --main-dir "$HOME/mc" start forge::1.20.1-47.4.0 --mc-dir "$HOME/game" --dry
+      - name: Mods and options
+        run: |
+          G="$HOME/game"
+          mkdir -p "$G/mods" "$G/config" "$G/shaderpacks"
+          cp "behemoth-moon V2"/build/libs/behemothmoon-*.jar "$G/mods/"
+          rm -f "$G/mods/"*-sources.jar
+          T="behemoth-moon V2/tools/ci"
+          python3 "$T/modrinth_get.py" enhanced-celestials "$G/mods" 5.0.3.3
+          python3 "$T/modrinth_get.py" corgilib "$G/mods" 4.0.3.6
+          cat > "$G/options.txt" <<'OPT'
+          version:3465
+          onboardAccessibility:false
+          skipMultiplayerWarning:true
+          tutorialStep:none
+          joinedFirstServer:true
+          pauseOnLostFocus:false
+          renderDistance:8
+          simulationDistance:6
+          maxFps:60
+          enableVsync:false
+          graphicsMode:1
+          renderClouds:"true"
+          guiScale:2
+          bobView:false
+          narrator:0
+          soundCategory_master:0.0
+          lang:en_us
+          OPT
+          sed -i 's/^ *//' "$G/options.txt"
+          printf 'earlyWindowControl = false\n' > "$G/config/fml.toml"
+          ls -la "$G/mods"
+      - name: Captures without shaders
+        run: |
+          G="$HOME/game"
+          xvfb-run -a -s "-screen 0 1280x720x24" env LIBGL_ALWAYS_SOFTWARE=1 timeout 70m \
+            portablemc --main-dir "$HOME/mc" start forge::1.20.1-47.4.0 --mc-dir "$G" -u SkyTester --resolution 1280x720 \
+            --jvm-arg=-Xmx3G --jvm-arg=-Dbehemothmoon.skyshots=true --jvm-arg=-Dbehemothmoon.skyshots.tag=plain > plain.log 2>&1 || true
+          cp "$G/logs/latest.log" plain-latest.log 2>/dev/null || true
+          grep -E "SkyShots|Behemoon\]|ERROR|Exception" plain-latest.log | head -150 || tail -80 plain.log
+          ls "$G/screenshots" | head
+      - name: Captures with Oculus + Complementary
+        if: ${{ inputs.shaders == 'true' }}
+        run: |
+          G="$HOME/game"
+          T="behemoth-moon V2/tools/ci"
+          python3 "$T/modrinth_get.py" embeddium "$G/mods" 0.3.31
+          python3 "$T/modrinth_get.py" oculus "$G/mods" 1.8.0
+          PACK=$(python3 "$T/modrinth_get.py" complementary-reimagined "$G/shaderpacks" "${{ inputs.complementary }}" iris | tail -1)
+          echo "shader pack: $PACK"
+          printf 'enableShaders=true\nshaderPack=%s\n' "$PACK" > "$G/config/oculus.properties"
+          cp "$G/config/oculus.properties" "$G/config/iris.properties"
+          xvfb-run -a -s "-screen 0 1280x720x24" env LIBGL_ALWAYS_SOFTWARE=1 timeout 90m \
+            portablemc --main-dir "$HOME/mc" start forge::1.20.1-47.4.0 --mc-dir "$G" -u SkyTester --resolution 960x540 \
+            --jvm-arg=-Xmx3G --jvm-arg=-Dbehemothmoon.skyshots=true --jvm-arg=-Dbehemothmoon.skyshots.tag=shaders > shaders.log 2>&1 || true
+          cp "$G/logs/latest.log" shaders-latest.log 2>/dev/null || true
+          grep -iE "SkyShots|Behemoon\]|oculus|iris|shader|ERROR|Exception" shaders-latest.log | head -150 || tail -80 shaders.log
+      - name: Publish to the skyshots branch
+        if: always()
+        run: |
+          G="$HOME/game"
+          mkdir -p /tmp/out
+          python3 "behemoth-moon V2/tools/ci/skyshots_sheets.py" "$G/screenshots" /tmp/out || true
+          cp "$G"/screenshots/*.txt /tmp/out/ 2>/dev/null || true
+          for f in plain shaders; do
+            [ -f "$f-latest.log" ] && grep -E "SkyShots|Behemoon\]|ERROR|Exception|WARN.*(behemoth|oculus|iris)" "$f-latest.log" | head -400 > "/tmp/out/$f-log-excerpt.txt"
+            [ -f "$f.log" ] && tail -200 "$f.log" > "/tmp/out/$f-launcher-tail.txt"
+          done
+          cd /tmp/out
+          git init -q -b skyshots
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Sky captures of ${GITHUB_SHA}"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" skyshots

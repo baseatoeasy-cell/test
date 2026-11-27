@@ -532,5 +532,7 @@
   "block.behemothmoon.selenite_rose": "Rose de sélénite",
   "block.behemothmoon.night_orchid": "Orchidée de nuit",
   "block.behemothmoon.tall_selenian_grass": "Hautes herbes séléniennes",
-  "block.behemothmoon.moon_lantern": "Lanterne-de-lune"
+  "block.behemothmoon.moon_lantern": "Lanterne-de-lune",
+  "travelerstitles.behemothmoon.behemoon": " ",
+  "travelerstitles.behemothmoon.behemoon.color": "5FE8D6"
 }

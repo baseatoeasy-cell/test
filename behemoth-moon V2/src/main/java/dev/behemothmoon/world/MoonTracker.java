@@ -410,7 +410,12 @@ public final class MoonTracker {
         int color = BMConfig.rgb(BMConfig.get(BMConfig.HAPPY_COLOR), 0xFFCC33);
         MutableComponent text = BMConfig.text(message, key)
                 .withStyle(Style.EMPTY.withColor(TextColor.fromRgb(color)).withBold(bold));
-        level.getServer().getPlayerList().broadcastSystemMessage(text, false);
+        // nobody hears of the Happy Day up on Behemoon (v2.11.0)
+        for (ServerPlayer player : level.getServer().getPlayerList().getPlayers()) {
+            if (!Behemoon.is(player.level())) {
+                player.sendSystemMessage(text);
+            }
+        }
     }
 
     // ------------------------------------------------------------------ Behemoth mobs

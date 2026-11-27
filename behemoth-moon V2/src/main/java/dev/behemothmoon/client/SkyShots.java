@@ -1,0 +1,471 @@
+package dev.behemothmoon.client;
+
+import dev.behemothmoon.BehemothMoon;
+import dev.behemothmoon.world.Behemoon;
+import dev.behemothmoon.world.BifrostTravel;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.Screenshot;
+import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Mth;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.LevelSettings;
+import net.minecraft.world.level.WorldDataConfiguration;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.WorldOptions;
+import net.minecraft.world.level.levelgen.presets.WorldPresets;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.ScreenEvent;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import org.joml.Vector3f;
+
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Automatic in-game captures of Behemoon's sky (v2.11.0) - a test tool, inert in normal play.
+ * <p>
+ * Only when the game is started with {@code -Dbehemothmoon.skyshots=true} (the "Sky screenshots" workflow does it on a
+ * virtual screen, without shaders, then with Oculus + Complementary): it creates a creative world, goes to each of the
+ * four lands of Behemoon, and at dawn, by day, at dusk and at night takes screenshots toward the sun, the other way and
+ * the zenith; then the eight phases of each moon, the Overworld, the arrival title and a view from under the water.
+ * It writes a report (time spent drawing the sky, frames per second, shader detection) and quits.
+ */
+@Mod.EventBusSubscriber(modid = BehemothMoon.MOD_ID, value = Dist.CLIENT)
+public final class SkyShots {
+
+    static final boolean ON = Boolean.getBoolean("behemothmoon.skyshots");
+    private static final String TAG = System.getProperty("behemothmoon.skyshots.tag", "plain");
+    private static final long BASE_DAY = 10L * 24000L;
+    private static final String[] LAND_NAMES = {"vale", "regolith", "wastes", "sea"};
+    @SuppressWarnings("unchecked")
+    private static final ResourceKey<Biome>[] LANDS = new ResourceKey[]{Behemoon.SELENIAN_VALE, Behemoon.REGOLITH_SEAS,
+            Behemoon.SCARLET_WASTES, Behemoon.SCARLET_SEA};
+
+    private interface Step {
+        /** Does its work; returns how many ticks to wait afterwards (frames are waited too). */
+        int run(Minecraft mc);
+    }
+
+    private static final List<Step> STEPS = new ArrayList<>();
+    private static int stage;
+    private static int index;
+    private static int waitTicks;
+    private static int waitFrames;
+    private static int idle;
+    private static float yaw, pitch;
+    private static boolean aiming;
+    private static long started;
+    private static PrintWriter report;
+    private static final Vec3[] SITES = new Vec3[4];
+    private static Vec3 water;
+
+    private SkyShots() {
+    }
+
+    @SubscribeEvent
+    public static void onScreenInit(ScreenEvent.Init.Post event) {
+        if (ON && stage == 0 && event.getScreen() instanceof TitleScreen) {
+            stage = 1;
+            started = System.currentTimeMillis();
+        }
+    }
+
+    @SubscribeEvent
+    public static void onRenderTick(TickEvent.RenderTickEvent event) {
+        if (!ON) {
+            return;
+        }
+        if (event.phase == TickEvent.Phase.START) {
+            aim();
+        } else if (waitFrames > 0) {
+            waitFrames--;
+        }
+    }
+
+    @SubscribeEvent
+    public static void onClientTick(TickEvent.ClientTickEvent event) {
+        if (!ON || event.phase != TickEvent.Phase.END) {
+            return;
+        }
+        Minecraft mc = Minecraft.getInstance();
+        if (stage > 0 && System.currentTimeMillis() - started > 75L * 60L * 1000L) {
+            log("watchdog: giving up after 75 minutes");
+            finish(mc);
+            return;
+        }
+        switch (stage) {
+            case 1 -> {
+                stage = 2;
+                log("creating the test world");
+                mc.createWorldOpenFlows().createFreshLevel("skyshots_" + TAG,
+                        new LevelSettings("skyshots_" + TAG, GameType.CREATIVE, false, Difficulty.PEACEFUL, true, new GameRules(),
+                                WorldDataConfiguration.DEFAULT),
+                        new WorldOptions(424242L, false, false), WorldPresets::createNormalWorldDimensions);
+            }
+            case 2 -> {
+                if (mc.level != null && mc.player != null && mc.getSingleplayerServer() != null && mc.screen == null) {
+                    if (++idle > 100) {
+                        stage = 3;
+                        openReport(mc);
+                        mc.options.hideGui = true;
+                        mc.options.bobView().set(false);
+                        plan(mc);
+                    }
+                }
+            }
+            case 3 -> {
+                aim();
+                if (waitTicks > 0) {
+                    waitTicks--;
+                    return;
+                }
+                if (waitFrames > 0) {
+                    return;
+                }
+                if (index >= STEPS.size()) {
+                    stage = 4;
+                    waitTicks = 100;
+                    return;
+                }
+                try {
+                    waitTicks = STEPS.get(index++).run(mc);
+                } catch (Throwable t) {
+                    log("step " + index + " failed: " + t);
+                    BehemothMoon.LOGGER.error("[SkyShots] step failed", t);
+                    waitTicks = 5;
+                }
+                waitFrames = 4;
+            }
+            case 4 -> {
+                if (--waitTicks <= 0) {
+                    finish(mc);
+                }
+            }
+            default -> {
+            }
+        }
+    }
+
+    private static void finish(Minecraft mc) {
+        stage = 5;
+        log("done");
+        if (report != null) {
+            report.close();
+        }
+        mc.stop();
+    }
+
+    // ------------------------------------------------------------------ the plan
+
+    private static void plan(Minecraft mc) {
+        MinecraftServer server = mc.getSingleplayerServer();
+        // find the four lands, and a place above the trees in each; and some water in the vale
+        server.executeBlocking(() -> {
+            ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+            if (moon == null) {
+                log("Behemoon does not exist in this world!");
+                return;
+            }
+            server.getGameRules().getRule(GameRules.RULE_DAYLIGHT).set(false, server);
+            server.getGameRules().getRule(GameRules.RULE_WEATHER_CYCLE).set(false, server);
+            server.overworld().setWeatherParameters(1000000, 0, false, false);
+            for (int l = 0; l < 4; l++) {
+                ResourceKey<Biome> key = LANDS[l];
+                var found = moon.findClosestBiome3d(h -> h.is(key), new BlockPos(0, 100, 0), 6400, 32, 64);
+                if (found == null) {
+                    log("land not found: " + LAND_NAMES[l]);
+                    continue;
+                }
+                BlockPos p = found.getFirst();
+                int top = 0;
+                for (int dx = -6; dx <= 6; dx += 3) {
+                    for (int dz = -6; dz <= 6; dz += 3) {
+                        moon.getChunk((p.getX() + dx) >> 4, (p.getZ() + dz) >> 4);
+                        top = Math.max(top, moon.getHeight(Heightmap.Types.MOTION_BLOCKING, p.getX() + dx, p.getZ() + dz));
+                    }
+                }
+                SITES[l] = new Vec3(p.getX() + 0.5, Math.max(top, moon.getSeaLevel()) + 6, p.getZ() + 0.5);
+                log("land " + LAND_NAMES[l] + " at " + p.toShortString() + ", camera at y=" + (int) SITES[l].y);
+                if (l == 0) {
+                    for (int r = 0; r < 96 && water == null; r += 4) {
+                        for (int a = 0; a < 16 && water == null; a++) {
+                            int x = p.getX() + (int) (Math.cos(a * Math.PI / 8) * r), z = p.getZ() + (int) (Math.sin(a * Math.PI / 8) * r);
+                            moon.getChunk(x >> 4, z >> 4);
+                            int y = moon.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) - 1;
+                            if (moon.getFluidState(new BlockPos(x, y, z)).isSource() && moon.getFluidState(new BlockPos(x, y - 2, z)).isSource()) {
+                                water = new Vec3(x + 0.5, y - 1.5, z + 0.5);
+                            }
+                        }
+                    }
+                }
+            }
+        });
+        log("shaders in use: " + BehemoonSky.shaders() + ", dome: " + BehemoonSky.domeMode());
+
+        long sunrise = dayTimeForSun(22000, 24000, 0.04F);
+        long sunset = dayTimeForSun(11500, 13500, 0.0F);
+        long[] times = {sunrise, 3500, sunset, 18000};
+        String[] timeNames = {"1sunrise", "2day", "3sunset", "4night"};
+        for (int l = 0; l < 4; l++) {
+            int land = l;
+            if (SITES[l] == null) {
+                continue;
+            }
+            STEPS.add(mc2 -> teleport(mc2, SITES[land]) ? (land == 0 ? 400 : 300) : 1);
+            for (int t = 0; t < 4; t++) {
+                long dayTime = BASE_DAY + times[t];
+                String name = LAND_NAMES[land] + "_" + timeNames[t];
+                STEPS.add(mc2 -> setTime(mc2, dayTime));
+                STEPS.add(mc2 -> look(mc2, dayTime, 0));
+                STEPS.add(mc2 -> shot(mc2, name + "_a_sun"));
+                STEPS.add(mc2 -> look(mc2, dayTime, 1));
+                STEPS.add(mc2 -> shot(mc2, name + "_b_opposite"));
+                STEPS.add(mc2 -> look(mc2, dayTime, 2));
+                STEPS.add(mc2 -> shot(mc2, name + "_c_zenith"));
+            }
+        }
+        // in the vale: the Overworld, the eight phases of each moon, the title, under the water
+        if (SITES[0] != null) {
+            STEPS.add(mc2 -> teleport(mc2, SITES[0]) ? 300 : 1);
+            STEPS.add(mc2 -> setTime(mc2, BASE_DAY + 18000));
+            STEPS.add(mc2 -> aimAt(BehemoonSky.worldDirection()));
+            STEPS.add(mc2 -> shot(mc2, "vale_world"));
+            for (int m = 0; m < 3; m++) {
+                for (int k = 0; k < 8; k++) {
+                    int moon = m, phase = k;
+                    long dayTime = dayTimeForPhase(moon, phase);
+                    STEPS.add(mc2 -> setTime(mc2, dayTime));
+                    STEPS.add(mc2 -> {
+                        float tod = timeOfDay(dayTime);
+                        return aimAt(BehemoonSky.moonDirection(moon, tod, dayTime / 24000.0));
+                    });
+                    STEPS.add(mc2 -> shot(mc2, "moon_" + moon + "_" + new String[]{"kaelun", "ilun", "vesh"}[moon] + "_phase" + phase));
+                }
+            }
+            STEPS.add(mc2 -> setTime(mc2, BASE_DAY + 3500));
+            STEPS.add(mc2 -> {
+                mc2.options.hideGui = false;
+                BehemoonTitle.show();
+                yaw = 90.0F;
+                pitch = -10.0F;
+                return 45;
+            });
+            STEPS.add(mc2 -> shot(mc2, "vale_title"));
+            STEPS.add(mc2 -> {
+                mc2.options.hideGui = true;
+                return 1;
+            });
+            if (water != null) {
+                STEPS.add(mc2 -> teleport(mc2, water) ? 120 : 1);
+                STEPS.add(mc2 -> {
+                    yaw = 0.0F;
+                    pitch = -45.0F;
+                    return 10;
+                });
+                STEPS.add(mc2 -> shot(mc2, "vale_underwater"));
+            }
+            // under shaders, the two ways of drawing the air, side by side
+            STEPS.add(mc2 -> teleport(mc2, SITES[0]) ? 200 : 1);
+            for (String mode : new String[]{"color", "textured"}) {
+                for (long time : new long[]{3500, sunset, 18000}) {
+                    long dayTime = BASE_DAY + time;
+                    STEPS.add(mc2 -> {
+                        if (!BehemoonSky.shaders()) {
+                            return 0;
+                        }
+                        System.setProperty("behemothmoon.sky.dome", mode);
+                        return setTime(mc2, dayTime);
+                    });
+                    STEPS.add(mc2 -> BehemoonSky.shaders() ? look(mc2, dayTime, 1) : 0);
+                    STEPS.add(mc2 -> BehemoonSky.shaders() ? shot(mc2, "vale_dome_" + mode + "_" + time) : 0);
+                }
+            }
+            STEPS.add(mc2 -> {
+                System.clearProperty("behemothmoon.sky.dome");
+                return 1;
+            });
+        }
+        log("plan: " + STEPS.size() + " steps");
+    }
+
+    // ------------------------------------------------------------------ steps
+
+    private static boolean teleport(Minecraft mc, Vec3 to) {
+        MinecraftServer server = mc.getSingleplayerServer();
+        boolean[] ok = {false};
+        server.executeBlocking(() -> {
+            ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+            ServerPlayer player = server.getPlayerList().getPlayers().isEmpty() ? null : server.getPlayerList().getPlayers().get(0);
+            if (moon == null || player == null) {
+                return;
+            }
+            BifrostTravel.carry(player, moon, to, yaw, pitch);
+            player.getAbilities().mayfly = true;
+            player.getAbilities().flying = true;
+            player.onUpdateAbilities();
+            ok[0] = true;
+        });
+        if (mc.player != null) {
+            mc.player.getAbilities().flying = true;
+        }
+        BehemoonSky.snapLands();
+        log("teleported to " + (int) to.x + " " + (int) to.y + " " + (int) to.z + " ok=" + ok[0]);
+        return ok[0];
+    }
+
+    private static int setTime(Minecraft mc, long dayTime) {
+        MinecraftServer server = mc.getSingleplayerServer();
+        server.executeBlocking(() -> server.overworld().setDayTime(dayTime));
+        BehemoonSky.snapLands();
+        return 30;
+    }
+
+    /** 0: toward the sun (at night: toward the Overworld), 1: the other way, near the horizon, 2: the zenith. */
+    private static int look(Minecraft mc, long dayTime, int view) {
+        float tod = timeOfDay(dayTime);
+        Vector3f sun = BehemoonSky.sunDirection(tod);
+        boolean night = BehemoonSky.nightFactorAt(tod) > 0.5F;
+        Vector3f target = night ? BehemoonSky.worldDirection() : sun;
+        float targetYaw = yawOf(target);
+        switch (view) {
+            case 0 -> {
+                yaw = targetYaw;
+                pitch = Mth.clamp(pitchOf(target), -70.0F, -6.0F);
+            }
+            case 1 -> {
+                yaw = targetYaw + 180.0F;
+                pitch = -14.0F;
+            }
+            default -> {
+                yaw = targetYaw + 90.0F;
+                pitch = -88.0F;
+            }
+        }
+        aiming = true;
+        return 8;
+    }
+
+    private static int aimAt(Vector3f direction) {
+        yaw = yawOf(direction);
+        pitch = pitchOf(direction);
+        aiming = true;
+        return 8;
+    }
+
+    private static float yawOf(Vector3f d) {
+        return (float) Math.toDegrees(Math.atan2(-d.x, d.z));
+    }
+
+    private static float pitchOf(Vector3f d) {
+        return (float) -Math.toDegrees(Math.asin(Mth.clamp(d.y, -1.0F, 1.0F)));
+    }
+
+    private static void aim() {
+        Minecraft mc = Minecraft.getInstance();
+        if (!aiming || mc.player == null) {
+            return;
+        }
+        mc.player.setYRot(yaw);
+        mc.player.setXRot(pitch);
+        mc.player.yRotO = yaw;
+        mc.player.xRotO = pitch;
+        mc.player.setYHeadRot(yaw);
+        mc.player.yHeadRotO = yaw;
+        mc.player.yBodyRot = yaw;
+        mc.player.yBodyRotO = yaw;
+        mc.player.setDeltaMovement(Vec3.ZERO);
+    }
+
+    private static int shot(Minecraft mc, String name) {
+        String file = TAG + "_" + name + ".png";
+        float ms = BehemoonSky.renderFrames > 0 ? BehemoonSky.renderNanos / 1.0E6F / BehemoonSky.renderFrames : 0.0F;
+        Screenshot.grab(mc.gameDirectory, file, mc.getMainRenderTarget(), message -> {
+        });
+        log(String.format("shot %s  sky=%.3f ms/frame over %d frames  fps=%d  land=%s  dome=%s", file, ms, BehemoonSky.renderFrames,
+                mc.getFps(), mc.level == null ? "?" : mc.level.getBiome(mc.player.blockPosition()).unwrapKey().map(k -> k.location().getPath()).orElse("?"),
+                BehemoonSky.domeMode()));
+        BehemoonSky.renderNanos = 0L;
+        BehemoonSky.renderFrames = 0;
+        return 6;
+    }
+
+    // ------------------------------------------------------------------ time maths
+
+    /** The game's own formula (DimensionType#timeOfDay). */
+    static float timeOfDay(long dayTime) {
+        double d0 = Mth.frac(dayTime / 24000.0 - 0.25);
+        double d1 = 0.5 - Math.cos(d0 * Math.PI) / 2.0;
+        return (float) (d0 * 2.0 + d1) / 3.0F;
+    }
+
+    private static long dayTimeForSun(int from, int to, float height) {
+        long best = from;
+        float bestError = Float.MAX_VALUE;
+        for (int t = from; t <= to; t += 20) {
+            float h = Mth.cos(timeOfDay(t) * Mth.TWO_PI);
+            float error = Math.abs(h - height);
+            if (error < bestError) {
+                bestError = error;
+                best = t;
+            }
+        }
+        return best;
+    }
+
+    /** A night when that moon shows that phase, as high in the sky as it gets. */
+    private static long dayTimeForPhase(int moon, int phase) {
+        long best = BASE_DAY + 18000;
+        float bestHeight = -2.0F;
+        for (long t = BASE_DAY; t < BASE_DAY + 60L * 24000L; t += 250) {
+            double days = t / 24000.0;
+            if (BehemoonSky.phase(BehemoonSky.elongation(moon, days)) != phase) {
+                continue;
+            }
+            float tod = timeOfDay(t);
+            if (BehemoonSky.nightFactorAt(tod) < 0.95F) {
+                continue;
+            }
+            float h = BehemoonSky.moonDirection(moon, tod, days).y;
+            if (h > bestHeight) {
+                bestHeight = h;
+                best = t;
+            }
+        }
+        log("moon " + moon + " phase " + phase + ": day time " + best + ", height " + bestHeight);
+        return best;
+    }
+
+    // ------------------------------------------------------------------ report
+
+    private static void openReport(Minecraft mc) {
+        try {
+            File dir = new File(mc.gameDirectory, "screenshots");
+            dir.mkdirs();
+            report = new PrintWriter(new FileWriter(new File(dir, "skyshots_" + TAG + "_report.txt")), true);
+        } catch (IOException e) {
+            BehemothMoon.LOGGER.error("[SkyShots] cannot write the report", e);
+        }
+    }
+
+    private static void log(String line) {
+        BehemothMoon.LOGGER.info("[SkyShots] {}", line);
+        if (report != null) {
+            report.println(line);
+        }
+    }
+}

@@ -532,5 +532,7 @@
   "block.behemothmoon.selenite_rose": "Selenite Rose",
   "block.behemothmoon.night_orchid": "Night Orchid",
   "block.behemothmoon.tall_selenian_grass": "Tall Selenian Grass",
-  "block.behemothmoon.moon_lantern": "Moon Lantern"
+  "block.behemothmoon.moon_lantern": "Moon Lantern",
+  "travelerstitles.behemothmoon.behemoon": " ",
+  "travelerstitles.behemothmoon.behemoon.color": "5FE8D6"
 }
