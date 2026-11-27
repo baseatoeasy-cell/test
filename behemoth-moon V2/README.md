@@ -1,4 +1,4 @@
-# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v2.10.0
+# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v2.11.0
 
 Ajoute **une 4ᵉ lune** à Enhanced Celestials, sans toucher aux siennes (Blood, Blue, Harvest et leurs versions « Super » restent intactes), un **Happy Day** le lendemain, et deux objets pour suivre les lunes.
 
@@ -341,6 +341,25 @@ Tout s'applique **en direct**, sauf les réglages marqués `[WORLD RESTART]` (ch
 - **Aucune autre route** : tout autre changement de dimension vers ou depuis Béhémoon est annulé (**Waystones**, portails, commandes…), sauf pour un opérateur en mode créatif. Mourir là-haut te ramène à ton point de réapparition.
 - 3 blocs : pierre lunaire (pioche), régolithe et cendre écarlate (pelle). Haut fait « Porté par la lumière » (32 hauts faits). Chroniques : le chemin explique le voyage.
 - Commande de test : `/behemothmoon behemoon` (la lumière t'emporte tout de suite, aller ou retour).
+
+### v2.11.0 — Le ciel de Béhémoon, version finale (kit DA), l'eau du Val et les lucioles
+- **Ciel reconstruit avec le kit du directeur artistique** (`tools/art_kit`, textures dans `textures/environment/behemoon/`) :
+  - **l'air** est un vrai dôme continu autour du joueur (18 anneaux plus serrés près de l'horizon × 48 tranches), coloré sommet par sommet à partir des **dégradés jour et nuit des 4 terres** (lus dans `gradients/*.png` et `sky/palettes.json` à chaque rechargement des ressources) : plus de disque, d'anneau, de bande ni de couture, de l'horizon au zénith ;
+  - **aube et crépuscule** dans le dôme lui-même (lueur chaude vers les soleils), **lumière des soleils** autour d'eux le jour, pluie et orage grisent le ciel, éclairs ;
+  - **la brume prend la couleur de l'horizon** dans la direction du regard : le relief se fond dans le ciel ;
+  - **les 4 terres** (Val, Mers de Régolithe, Terres écarlates, **Mer écarlate** désormais distincte) se mélangent en douceur : 9 points mesurés autour du joueur, puis lissés sur quelques secondes (pas de saut en volant vite ou en se téléportant) ;
+  - textures du kit : soleil, nébuleuse, Overworld, 3 atlas de lunes (8 phases, ordre natif, demi-texel de marge entre les cases) ; la **bande galactique** suit un arc de 220° qui se lève et se couche, bords fondus, plus intense sur les Mers de Régolithe, réchauffée chez la Légion ;
+  - **lunes** : leur face éclairée regarde les soleils ; visibles seulement la nuit ; leur partie éclairée cache les étoiles ;
+  - **soleils** : couleurs du kit par terre, le principal domine, halo doux, ils s'effacent en se couchant ;
+  - **étoiles** : 1 500, tailles et éclats variés, scintillement lent en 6 groupes ; constellations aux traits fins ; étoiles filantes et novas aux mêmes fréquences, plus douces ;
+  - **performances** : tout ce qui est fixe (étoiles, galaxie, nébuleuse, constellations) est construit **une seule fois** sur la carte graphique ; seul le dôme (ses couleurs changent) et quelques carrés sont refaits à chaque image ;
+  - **shaders (Oculus / Complementary)** : détectés par l'API d'Iris ; le mod laisse le shader dessiner ses étoiles et sa lueur, adoucit soleils et galaxie, et dessine l'air de façon que le shader garde ses couleurs. Couleurs de ciel et de brume des biomes alignées sur la palette (le shader les lit).
+- **Captures automatiques en jeu** : un outil de test (inactif en jeu normal, `-Dbehemothmoon.skyshots=true`) et le workflow GitHub « Sky screenshots » lancent le vrai jeu sur un écran virtuel, **sans shader puis avec Oculus + Complementary**, et photographient les 4 terres à l'aube, le jour, au crépuscule et la nuit, les 8 phases de chaque lune, l'Overworld, le titre et une vue sous l'eau.
+- **L'eau du Val** : herbe aquatique sélénienne et corail d'opale (sans lumière), **frondes lumineuses** et **perles de lune** (elles éclairent l'eau) au fond des rivières.
+- **Lucioles** (des lumières, pas des créatures) : la nuit, à ciel ouvert, au-dessus du Val ; elles clignotent doucement. **Bocal en verre** (1 planche au-dessus de 5 verres en U → 2 bocaux) : posé comme une lanterne, ou utilisé dans les airs parmi les lucioles pour en attraper → **bocal à lucioles** (lumière 14, lucioles qui volent dedans ; accroupi main vide pour les relâcher).
+- **Arrivée** : en posant le pied sur la lune, le titre « Behemoon » s'accompagne d'un accord de carillons et de lucioles qui s'élèvent autour de toi.
+- **Plus de Behemoth Moon ni de Happy Day sur Béhémoon** : leurs messages, effets et brume ne concernent que les joueurs restés en bas ; l'icône de chute lente de la descente est masquée.
+- **Traveler's Titles** n'affiche plus « ??? » en arrivant (son titre de dimension est laissé vide : c'est le titre du mod qui s'affiche) ; le nom du biome reste affiché.
 
 ### v2.10.0 — Le ciel retravaillé, les grands arbres du Val
 - **Aucune autre route, dans les deux sens** :

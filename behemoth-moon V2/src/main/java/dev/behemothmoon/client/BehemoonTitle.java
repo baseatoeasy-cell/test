@@ -26,8 +26,24 @@ public final class BehemoonTitle {
     private BehemoonTitle() {
     }
 
+    /** The notes of the arrival (a slow rising chord on the chimes): when (seconds) and pitch. */
+    private static final float[][] CHORD = {{0.0F, 0.75F}, {0.45F, 0.94F}, {0.9F, 1.12F}, {1.5F, 1.5F}, {2.3F, 1.26F}};
+    private static int played;
+
     public static void show() {
         start = System.currentTimeMillis();
+        played = 0;
+        // fireflies rise around you as you set foot on the moon (v2.11.0)
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level != null && mc.player != null) {
+            net.minecraft.util.RandomSource random = mc.level.getRandom();
+            for (int i = 0; i < 40; i++) {
+                double a = random.nextDouble() * Math.PI * 2.0, r = 1.5 + random.nextDouble() * 3.0;
+                mc.level.addParticle(dev.behemothmoon.registry.ModParticles.FIREFLY.get(), mc.player.getX() + Math.cos(a) * r,
+                        mc.player.getY() + random.nextDouble() * 0.6, mc.player.getZ() + Math.sin(a) * r,
+                        Math.cos(a) * 0.01, 0.02 + random.nextDouble() * 0.03, Math.sin(a) * 0.01);
+            }
+        }
     }
 
     @SubscribeEvent
@@ -40,6 +56,15 @@ public final class BehemoonTitle {
         if (t > IN + HOLD + OUT || mc.player == null) {
             start = -1L;
             return;
+        }
+        while (played < CHORD.length && t >= CHORD[played][0]) {
+            mc.getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(
+                    net.minecraft.sounds.SoundEvents.NOTE_BLOCK_CHIME.value(), CHORD[played][1], 0.55F));
+            if (played == 0) {
+                mc.getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(
+                        net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_CHIME, 0.7F, 0.9F));
+            }
+            played++;
         }
         float alpha = t < IN ? t / IN : t < IN + HOLD ? 1.0F : 1.0F - (t - IN - HOLD) / OUT;
         alpha = Mth.clamp(alpha, 0.0F, 1.0F);
