@@ -211,7 +211,7 @@ public final class SkyShots {
                     log("land not found: " + LAND_NAMES[l]);
                     continue;
                 }
-                BlockPos p = found.getFirst();
+                BlockPos p = surfaceOf(moon, found.getFirst(), key, l != 3);
                 int top = 0;
                 for (int dx = -6; dx <= 6; dx += 3) {
                     for (int dz = -6; dz <= 6; dz += 3) {
@@ -299,6 +299,19 @@ public final class SkyShots {
                 });
                 STEPS.add(mc2 -> shot(mc2, "vale_underwater"));
             }
+            // the suns, part by part (to find what draws what)
+            STEPS.add(mc2 -> setTime(mc2, BASE_DAY + 3500));
+            for (String debug : new String[]{"", "nohalo", "noglow", "nosun", "nohalo,noglow"}) {
+                STEPS.add(mc2 -> {
+                    System.setProperty("behemothmoon.sky.debug", debug);
+                    return look(mc2, BASE_DAY + 3500, 0);
+                });
+                STEPS.add(mc2 -> shot(mc2, "vale_debug_sun_" + (debug.isEmpty() ? "all" : debug.replace(",", "+"))));
+            }
+            STEPS.add(mc2 -> {
+                System.clearProperty("behemothmoon.sky.debug");
+                return 1;
+            });
             // under shaders, the two ways of drawing the air, side by side
             STEPS.add(mc2 -> teleport(mc2, SITES[0]) ? 200 : 1);
             for (String mode : new String[]{"color", "textured"}) {
@@ -321,6 +334,24 @@ public final class SkyShots {
             });
         }
         log("plan: " + STEPS.size() + " steps");
+    }
+
+    /** Near that point, a place whose surface really is that land (on land for the lands, on water for the sea). */
+    private static BlockPos surfaceOf(ServerLevel moon, BlockPos near, ResourceKey<Biome> key, boolean land) {
+        for (int r = 0; r <= 256; r += 8) {
+            for (int a = 0; a < Math.max(1, r / 4); a++) {
+                double angle = a * Math.PI * 2.0 / Math.max(1, r / 4);
+                int x = near.getX() + (int) (Math.cos(angle) * r), z = near.getZ() + (int) (Math.sin(angle) * r);
+                moon.getChunk(x >> 4, z >> 4);
+                int y = moon.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+                BlockPos at = new BlockPos(x, y, z);
+                boolean wet = !moon.getFluidState(at.below()).isEmpty();
+                if (moon.getBiome(at).is(key) && (land ? !wet && y > moon.getSeaLevel() + 2 : wet)) {
+                    return at;
+                }
+            }
+        }
+        return near;
     }
 
     // ------------------------------------------------------------------ steps

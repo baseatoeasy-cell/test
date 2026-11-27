@@ -194,6 +194,24 @@ public final class BehemoonSky {
     private static int novaAge;
     private static final int NOVA_LIFE = 1200;
 
+    private static boolean cloudsFaded;
+
+    @SubscribeEvent
+    public static void onFrameEnd(TickEvent.RenderTickEvent event) {
+        if (cloudsFaded && event.phase == TickEvent.Phase.END) {
+            RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+            cloudsFaded = false;
+        }
+    }
+
+    @SubscribeEvent
+    public static void onRenderStage(net.minecraftforge.client.event.RenderLevelStageEvent event) {
+        if (cloudsFaded && event.getStage() == net.minecraftforge.client.event.RenderLevelStageEvent.Stage.AFTER_WEATHER) {
+            RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+            cloudsFaded = false;
+        }
+    }
+
     /** Time spent drawing the sky (for the automatic captures: average milliseconds per frame). */
     static long renderNanos;
     static int renderFrames;
@@ -224,6 +242,27 @@ public final class BehemoonSky {
         @Override
         public float[] getSunriseColor(float timeOfDay, float partialTicks) {
             return null;
+        }
+
+        /**
+         * The game's clouds, faded out as night falls: by night their dark blocks would cut squares out of the stars
+         * and the galaxy. (With rain they stay, as they are.) The fade is the shader colour, put back after the weather.
+         */
+        @Override
+        public boolean renderClouds(ClientLevel level, int ticks, float partialTick, PoseStack poseStack, double camX, double camY,
+                                    double camZ, Matrix4f projectionMatrix) {
+            if (level.getRainLevel(partialTick) > 0.05F) {
+                return false;
+            }
+            float alpha = 1.0F - smooth(Mth.clamp((nightFactor(level, partialTick) - 0.1F) / 0.6F, 0.0F, 1.0F));
+            if (alpha < 0.02F) {
+                return true;
+            }
+            if (alpha < 0.999F) {
+                RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, alpha);
+                cloudsFaded = true;
+            }
+            return false;
         }
 
         @Override
@@ -447,7 +486,7 @@ public final class BehemoonSky {
             }
         }
         // by day, the light of the suns around them
-        if (light.day() > 0.001F) {
+        if (light.day() > 0.001F && !off("noglow")) {
             float mu = Math.max(0.0F, x * s.x + y * s.y + z * s.z);
             float mu2 = Math.max(0.0F, x * light.second().x + y * light.second().y + z * light.second().z);
             float g1 = (float) Math.pow(mu, 10.0) * 0.22F * light.day();
@@ -546,7 +585,7 @@ public final class BehemoonSky {
                     tint[c] += GALAXY_TINT[l][c] * LAND[l];
                 }
             }
-            float nebula = dark * g * (shaders ? 0.6F : 0.85F);
+            float nebula = dark * g * (shaders ? 0.45F : 0.58F);
             draw(nebulaBuffer, NEBULA, turning, projection, tint[0], tint[1], tint[2], nebula);
             draw(galaxyBuffer, GALAXY, turning, projection, 1.0F, 1.0F, 1.0F, dark * (shaders ? 0.5F : 0.75F));
             if (!shaders) { // shaders draw their own field of stars
@@ -592,6 +631,12 @@ public final class BehemoonSky {
         RenderSystem.defaultBlendFunc();
         RenderSystem.depthMask(true);
         setupFog.run();
+    }
+
+    /** Test switches for the automatic captures (-Dbehemothmoon.sky.debug=nohalo,noglow,nosun,...): parts left out. */
+    static boolean off(String part) {
+        String debug = System.getProperty("behemothmoon.sky.debug");
+        return debug != null && debug.contains(part);
     }
 
     /** Fades things as they sink below the horizon. */
@@ -711,7 +756,7 @@ public final class BehemoonSky {
         Vector3f n = new Vector3f(0.82F, 0.16F, 0.55F).normalize();
         Vector3f e1 = new Vector3f(0.0F, -1.0F, 0.0F).sub(new Vector3f(n).mul(-n.y)).normalize();
         Vector3f e2 = new Vector3f(n).cross(e1).normalize();
-        float span = 110.0F * Mth.DEG_TO_RAD, half = 21.0F * Mth.DEG_TO_RAD;
+        float span = 110.0F * Mth.DEG_TO_RAD, half = 30.0F * Mth.DEG_TO_RAD;
         int along = 44, across = 4;
         for (int i = 0; i < along; i++) {
             for (int j = 0; j < across; j++) {
@@ -834,8 +879,8 @@ public final class BehemoonSky {
     }
 
     /**
-     * A square at 100 blocks straight up in the current frame, its texture's u axis along -z (the way back along the
-     * path of the sun and the moons: for the moons, the lit side of the phase faces the suns).
+     * A square at 100 blocks straight up in the current frame, its texture's u axis along +z (the shorter way along the
+     * path toward the sun: for the moons, the lit side of the phase - the right of its atlas cell - faces the suns).
      */
     private static void quad(ResourceLocation texture, Matrix4f m, float size, float u0, float v0, float u1, float v1,
                              float r, float g, float bl, float a) {
@@ -845,10 +890,10 @@ public final class BehemoonSky {
         texture(texture);
         BufferBuilder b = Tesselator.getInstance().getBuilder();
         b.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
-        vertex(b, m, -size, 100.0F, size, u0, v0, r, g, bl, a);
-        vertex(b, m, size, 100.0F, size, u0, v1, r, g, bl, a);
-        vertex(b, m, size, 100.0F, -size, u1, v1, r, g, bl, a);
-        vertex(b, m, -size, 100.0F, -size, u1, v0, r, g, bl, a);
+        vertex(b, m, -size, 100.0F, -size, u0, v0, r, g, bl, a);
+        vertex(b, m, size, 100.0F, -size, u0, v1, r, g, bl, a);
+        vertex(b, m, size, 100.0F, size, u1, v1, r, g, bl, a);
+        vertex(b, m, -size, 100.0F, size, u1, v0, r, g, bl, a);
         BufferUploader.drawWithShader(b.end());
     }
 
@@ -910,20 +955,24 @@ public final class BehemoonSky {
         pose.mulPose(Axis.YP.rotationDegrees(-90.0F));
         pose.mulPose(Axis.XP.rotationDegrees(timeOfDay * 360.0F));
         Matrix4f m = pose.last().pose();
-        if (!shaders) {
+        if (!shaders && !off("nohalo")) {
             flat(HALO, m, 48.0F * size, c1[0], c1[1], c1[2], 0.16F * a1);
         }
-        flat(SUN, m, 21.0F * size, c1[0], c1[1], c1[2], bright * a1);
+        if (!off("nosun")) {
+            flat(SUN, m, 21.0F * size, c1[0], c1[1], c1[2], bright * a1);
+        }
         pose.popPose();
         pose.pushPose();
         pose.mulPose(Axis.YP.rotationDegrees(-90.0F));
         pose.mulPose(Axis.ZP.rotationDegrees(22.0F));
         pose.mulPose(Axis.XP.rotationDegrees(timeOfDay * 360.0F + 34.0F));
         m = pose.last().pose();
-        if (!shaders) {
+        if (!shaders && !off("nohalo")) {
             flat(HALO, m, 26.0F * secondSize, c2[0], c2[1], c2[2], 0.12F * a2);
         }
-        flat(SUN, m, 11.5F * secondSize, c2[0], c2[1], c2[2], 0.9F * bright * a2);
+        if (!off("nosun")) {
+            flat(SUN, m, 11.5F * secondSize, c2[0], c2[1], c2[2], 0.9F * bright * a2);
+        }
         pose.popPose();
     }
 
