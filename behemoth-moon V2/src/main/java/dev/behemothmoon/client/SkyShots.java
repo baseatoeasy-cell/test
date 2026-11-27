@@ -118,8 +118,14 @@ public final class SkyShots {
                         new WorldOptions(424242L, false, false), WorldPresets::createNormalWorldDimensions);
             }
             case 2 -> {
+                if (mc.level != null && mc.player != null) {
+                    closeStrayScreen(mc);
+                    if (++idle % 200 == 0) {
+                        log("in the world, waiting (screen: " + (mc.screen == null ? "none" : mc.screen.getClass().getName()) + ")");
+                    }
+                }
                 if (mc.level != null && mc.player != null && mc.getSingleplayerServer() != null && mc.screen == null) {
-                    if (++idle > 100) {
+                    if (idle > 100) {
                         stage = 3;
                         openReport(mc);
                         mc.options.hideGui = true;
@@ -129,6 +135,7 @@ public final class SkyShots {
                 }
             }
             case 3 -> {
+                closeStrayScreen(mc);
                 aim();
                 if (waitTicks > 0) {
                     waitTicks--;
@@ -159,6 +166,19 @@ public final class SkyShots {
             default -> {
             }
         }
+    }
+
+    /** A pause menu or a message screen opened by itself (the virtual screen has no focus): close it. */
+    private static void closeStrayScreen(Minecraft mc) {
+        if (mc.screen == null || mc.level == null) {
+            return;
+        }
+        String name = mc.screen.getClass().getSimpleName();
+        if (name.contains("Loading") || name.contains("Receiving") || name.contains("Progress") || name.contains("Connect")) {
+            return;
+        }
+        log("closing a stray screen: " + mc.screen.getClass().getName());
+        mc.setScreen(null);
     }
 
     private static void finish(Minecraft mc) {
