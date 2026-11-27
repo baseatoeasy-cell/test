@@ -78,6 +78,8 @@ public final class BifrostTravel {
     private static final int MOON_ARRIVAL_HEIGHT = 60;
     /** Looking a little down at the arrival on Behemoon, so the Vale and its horizon fill the view (degrees). */
     private static final float MOON_ARRIVAL_PITCH = 16.0F;
+    /** The arrival altar stands where the Vale reaches at least this far all around (blocks). */
+    private static final int HEART_REACH = 160;
     /** Longest the descent may last once the traveller moves (ticks), and in all (a very slow loading screen). */
     private static final int DESCENT_MAX = 400;
     private static final int DESCENT_GIVE_UP = 1800;
@@ -400,12 +402,27 @@ public final class BifrostTravel {
             BlockPos saved = data.arrival;
             // a former version could build it at the bottom of the world (heights read before the chunks were generated)
             if (moon.getBlockState(saved).is(ModBlocks.SELENIAN_ALTAR.get()) && saved.getY() >= moon.getSeaLevel() && moon.canSeeSky(saved.above())) {
-                return saved;
+                if (data.arrivalVersion >= 2) {
+                    return saved;
+                }
+                // v2.11.0: an altar built on the edge of the Vale (the Seas of Regolith in view and in its sky) moves once
+                // to the heart of the Vale; the former one stays, awake, and still brings travellers home
+                data.arrivalVersion = 2;
+                data.setDirty();
+                if (BiomeHeart.reach(moon, Behemoon.SELENIAN_VALE, saved.getX(), saved.getZ()) >= HEART_REACH / 2) {
+                    return saved;
+                }
+                BehemothMoon.LOGGER.info("[Behemoon] the arrival altar at {} stands on the edge of the Vale: a new one is built in its heart",
+                        saved.toShortString());
             }
             data.arrival = null;
         }
         Pair<BlockPos, Holder<Biome>> vale = moon.findClosestBiome3d(h -> h.is(Behemoon.SELENIAN_VALE), new BlockPos(0, 80, 0), 6400, 32, 64);
-        BlockPos centre = vale != null ? vale.getFirst() : new BlockPos(0, 80, 0);
+        BlockPos closest = vale != null ? vale.getFirst() : new BlockPos(0, 80, 0);
+        // the heart of the Vale: its prairies and its sky all around (v2.11.0)
+        BlockPos centre = BiomeHeart.find(moon, Behemoon.SELENIAN_VALE, closest, HEART_REACH);
+        BehemothMoon.LOGGER.info("[Behemoon] the heart of the Vale: {} (the Vale reaches {} blocks around it)", centre.toShortString(),
+                BiomeHeart.reach(moon, Behemoon.SELENIAN_VALE, centre.getX(), centre.getZ()));
         BlockPos site = null;
         BlockPos dry = null;
         for (int r = 0; r <= 96 && site == null; r += 4) {
@@ -433,6 +450,7 @@ public final class BifrostTravel {
         }
         buildAltar(moon, site);
         data.arrival = site;
+        data.arrivalVersion = 2;
         data.setDirty();
         return site;
     }

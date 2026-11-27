@@ -67,14 +67,16 @@ import java.util.List;
  * Under shaders (Oculus / Iris, checked with Complementary Reimagined r5.9.3 in the automatic captures): the shader
  * paints the air itself (it replaces the dome) and adds its own stars, glare and bloom. So the mod keeps the dome plain
  * (as a textured dome its colours come out in flat facets), drops its own field of stars, softens the galaxy and the
- * suns, and lays over the shader's air a soft wash and a glow above the horizon in the colours of the land (constant
- * colours on smooth textures: no facets), so each land keeps its identity.
+ * suns, and lays over the shader's air a glow above the horizon in the colours of the land (constant colours on a
+ * smooth texture: no facets); the shader takes each land's colours from its biome's sky and fog colours.
  */
 @Mod.EventBusSubscriber(modid = BehemothMoon.MOD_ID, value = Dist.CLIENT)
 public final class BehemoonSky {
 
     private static final String DIR = "textures/environment/behemoon/";
     private static final ResourceLocation SUN = BehemothMoon.id(DIR + "sun.png");
+    /** Without shaders: the soft glow of the air around each sun (v2.11.0; shaders make their own). */
+    private static final ResourceLocation SUN_GLOW = BehemothMoon.id(DIR + "sun_glow.png");
     private static final ResourceLocation STAR = BehemothMoon.id(DIR + "star.png");
     private static final ResourceLocation LINE = BehemothMoon.id(DIR + "line.png");
     private static final ResourceLocation STREAK = BehemothMoon.id(DIR + "streak.png");
@@ -227,7 +229,9 @@ public final class BehemoonSky {
     /** The dimension's special effects (registered as behemothmoon:behemoon): the sky is drawn by the mod. */
     public static final class Effects extends DimensionSpecialEffects {
         public Effects() {
-            super(192.0F, true, SkyType.NORMAL, false, false);
+            // clouds higher than in the Overworld (v2.11.0): the great jade trees and the hills reach 160 and more, and
+            // at 192 the clouds hung just over them, huge and close
+            super(240.0F, true, SkyType.NORMAL, false, false);
         }
 
         @Override
@@ -698,8 +702,9 @@ public final class BehemoonSky {
     }
 
     /**
-     * Under shaders: a soft wash over the whole sky and a glow above the horizon, each of one constant colour (the
-     * land's, by day or by night) on a smooth texture, so the shader keeps them smooth.
+     * Under shaders: a glow above the horizon of one constant colour (the land's, by day or by night) on a smooth
+     * texture, so the shader keeps it smooth. (A wash over the whole sky was tried: Complementary draws it as an opaque
+     * dark cap, so it is left out; the shader takes the land's colours from the biome's sky and fog colours.)
      */
     private static void tint(Matrix4f m, Light light, float clear) {
         float[] zenith = new float[3], horizon = new float[3];
@@ -707,7 +712,8 @@ public final class BehemoonSky {
         air(light, 1.0F, 0.02F, 0.0F, horizon);
         BufferBuilder b = Tesselator.getInstance().getBuilder();
         RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
-        if (!off("nowash")) {
+        // the wash: off (v2.11.0 captures: Complementary draws it as an opaque dark cap over the sky); only for tests
+        if (off("withwash")) {
             normal();
             texture(WASH);
             float a = (0.16F + 0.14F * light.night()) * (0.5F + 0.5F * clear);
@@ -1013,6 +1019,9 @@ public final class BehemoonSky {
         pose.mulPose(Axis.YP.rotationDegrees(-90.0F));
         pose.mulPose(Axis.XP.rotationDegrees(timeOfDay * 360.0F));
         Matrix4f m = pose.last().pose();
+        if (!shaders && !off("nosunglow")) {
+            flat(SUN_GLOW, m, 21.0F * size * 2.6F, c1[0], c1[1], c1[2], 0.30F * a1);
+        }
         if (!off("nosun")) {
             flat(SUN, m, 21.0F * size, c1[0], c1[1], c1[2], bright * a1);
         }
@@ -1022,6 +1031,9 @@ public final class BehemoonSky {
         pose.mulPose(Axis.ZP.rotationDegrees(22.0F));
         pose.mulPose(Axis.XP.rotationDegrees(timeOfDay * 360.0F + 34.0F));
         m = pose.last().pose();
+        if (!shaders && !off("nosunglow")) {
+            flat(SUN_GLOW, m, 11.5F * secondSize * 2.6F, c2[0], c2[1], c2[2], 0.22F * a2);
+        }
         if (!off("nosun")) {
             flat(SUN, m, 11.5F * secondSize, c2[0], c2[1], c2[2], 0.9F * bright * a2);
         }

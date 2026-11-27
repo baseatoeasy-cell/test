@@ -89,6 +89,19 @@ def halo():
     return white(np.exp(-r * r * 6.0) * np.clip((1 - r) / 0.35, 0, 1) ** 2)
 
 
+def sun_glow():
+    """v2.11.0, without shaders: the soft glow of the air around a sun (drawn added, tinted by the sun). A wide
+    gaussian that reaches exactly nothing before the edge of the square (no ring), lightly dithered (no bands)."""
+    x, y = grid(256)
+    r = np.sqrt(x * x + y * y)
+    g = (np.exp(-r * r * 5.0) - np.exp(-5.0)) / (1.0 - np.exp(-5.0))
+    fade = np.clip((1.0 - r) / 0.3, 0, 1)
+    alpha = np.clip(g, 0, 1) * fade * fade * (3 - 2 * fade)
+    rng = np.random.default_rng(7)
+    alpha = np.clip(alpha + (rng.random(alpha.shape) - 0.5) / 255.0, 0, 1) * (r < 1.0)
+    return white(alpha)
+
+
 def wash():
     """Under shaders: the alpha of the land's wash over the sky, opaque from 25 degrees up, fading to nothing at the
     horizon (v = 0 is the zenith, v = 1 the horizon)."""
@@ -289,6 +302,7 @@ def main():
     --all to rebuild the old procedural versions (into a separate folder, for comparison only)."""
     import sys
     save(halo(), "halo")
+    save(sun_glow(), "sun_glow")
     save(airglow(), "airglow")
     save(wash(), "wash")
     save(star(), "star")

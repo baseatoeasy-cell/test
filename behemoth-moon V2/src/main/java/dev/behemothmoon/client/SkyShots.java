@@ -214,7 +214,11 @@ public final class SkyShots {
                     log("land not found: " + LAND_NAMES[l]);
                     continue;
                 }
-                BlockPos p = surfaceOf(moon, found.getFirst(), key, l != 3);
+                // in the heart of the land, not on its edge (the closest one to the centre touches its neighbour)
+                BlockPos heart = dev.behemothmoon.world.BiomeHeart.find(moon, key, found.getFirst(), 128);
+                log("land " + LAND_NAMES[l] + ": closest at " + found.getFirst().toShortString() + ", heart at " + heart.toShortString()
+                        + " (reach " + dev.behemothmoon.world.BiomeHeart.reach(moon, key, heart.getX(), heart.getZ()) + ")");
+                BlockPos p = surfaceOf(moon, heart, key, l != 3);
                 int top = 0;
                 for (int dx = -6; dx <= 6; dx += 3) {
                     for (int dz = -6; dz <= 6; dz += 3) {
@@ -304,17 +308,21 @@ public final class SkyShots {
             }
             // under shaders: the land's colours laid over the shader's air, part by part
             for (long time : new long[]{3500, sunset, 18000}) {
-                for (String debug : new String[]{"", "nowash", "noairglow", "nowash,noairglow"}) {
-                    long dayTime = BASE_DAY + time;
-                    STEPS.add(mc2 -> {
-                        if (!BehemoonSky.shaders()) {
-                            return 0;
-                        }
-                        System.setProperty("behemothmoon.sky.debug", debug);
-                        setTime(mc2, dayTime);
-                        return look(mc2, dayTime, 1) + 20;
-                    });
-                    STEPS.add(mc2 -> BehemoonSky.shaders() ? shot(mc2, "vale_layers_" + time + "_" + (debug.isEmpty() ? "all" : debug.replace(",", "+"))) : 0);
+                for (String debug : new String[]{"", "noairglow"}) {
+                    for (int view = 0; view < 2; view++) {
+                        long dayTime = BASE_DAY + time;
+                        int v = view;
+                        STEPS.add(mc2 -> {
+                            if (!BehemoonSky.shaders()) {
+                                return 0;
+                            }
+                            System.setProperty("behemothmoon.sky.debug", debug);
+                            setTime(mc2, dayTime);
+                            return look(mc2, dayTime, v) + 20;
+                        });
+                        STEPS.add(mc2 -> BehemoonSky.shaders() ? shot(mc2, "vale_layers_" + time + "_" + (debug.isEmpty() ? "all" : debug)
+                                + (v == 0 ? "_sun" : "_opposite")) : 0);
+                    }
                 }
             }
             STEPS.add(mc2 -> {

@@ -21,6 +21,8 @@ public class BehemoonData extends SavedData {
 
     @Nullable
     public BlockPos arrival;
+    /** 2: the arrival altar was checked to stand in the heart of the Vale (v2.11.0). */
+    public int arrivalVersion;
     public final Map<UUID, Origin> origins = new HashMap<>();
 
     /** The altar a player left from. */
@@ -36,6 +38,7 @@ public class BehemoonData extends SavedData {
         if (tag.contains("Arrival")) {
             data.arrival = NbtUtils.readBlockPos(tag.getCompound("Arrival"));
         }
+        data.arrivalVersion = tag.getInt("ArrivalVersion");
         CompoundTag origins = tag.getCompound("Origins");
         for (String key : origins.getAllKeys()) {
             try {
@@ -52,6 +55,7 @@ public class BehemoonData extends SavedData {
         if (arrival != null) {
             tag.put("Arrival", NbtUtils.writeBlockPos(arrival));
         }
+        tag.putInt("ArrivalVersion", arrivalVersion);
         CompoundTag origins = new CompoundTag();
         this.origins.forEach((id, o) -> {
             CompoundTag t = new CompoundTag();
