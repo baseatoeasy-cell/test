@@ -22,6 +22,9 @@ import net.minecraftforge.fml.common.Mod;
 @Mod.EventBusSubscriber(modid = BehemothMoon.MOD_ID, value = Dist.CLIENT)
 public final class Fireflies {
 
+    /** For the test captures: fireflies tried, and spawned, since the game started. */
+    static int tried, spawned, noSky, notVale, blocked;
+
     private Fireflies() {
     }
 
@@ -62,10 +65,20 @@ public final class Fireflies {
                 continue;
             }
             BlockPos pos = new BlockPos(x, ground + random.nextInt(4), z);
-            if (!level.getBiome(pos).is(Behemoon.SELENIAN_VALE) || level.getBrightness(LightLayer.SKY, pos) < 10
-                    || !level.getBlockState(pos).isAir() && !level.getBlockState(pos).canBeReplaced()) {
+            tried++;
+            if (!level.getBiome(pos).is(Behemoon.SELENIAN_VALE)) {
+                notVale++;
                 continue;
             }
+            if (level.getBrightness(LightLayer.SKY, pos) < 10) {
+                noSky++;
+                continue;
+            }
+            if (!level.getBlockState(pos).isAir() && !level.getBlockState(pos).canBeReplaced() && !level.getBlockState(pos).getCollisionShape(level, pos).isEmpty()) {
+                blocked++;
+                continue;
+            }
+            spawned++;
             level.addParticle(ModParticles.FIREFLY.get(), x + random.nextDouble(), pos.getY() + 0.3 + random.nextDouble(), z + random.nextDouble(),
                     (random.nextDouble() - 0.5) * 0.02, 0.005, (random.nextDouble() - 0.5) * 0.02);
         }

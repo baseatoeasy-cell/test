@@ -576,6 +576,8 @@ public final class BehemoonSky {
         dome(pose.last().pose(), light, shaders);
         if (shaders) {
             tint(pose.last().pose(), light, clear);
+        } else {
+            primeBlend();
         }
 
         // 2. the deep sky, turning with the night
@@ -878,6 +880,17 @@ public final class BehemoonSky {
      */
     static net.minecraft.client.renderer.ShaderInstance texShader() {
         return !shadersNow && softShader != null && !off("vanillashader") ? softShader : GameRenderer.getPositionTexColorShader();
+    }
+
+    /**
+     * A shader applies its own blend mode the first time it draws after another shader, which would undo the
+     * additive / normal blending chosen just before. Applied once here, its mode is the current one, and the blending
+     * set for each layer is kept.
+     */
+    private static void primeBlend() {
+        net.minecraft.client.renderer.ShaderInstance shader = texShader();
+        shader.apply();
+        shader.clear();
     }
 
     private static void draw(@Nullable VertexBuffer buffer, ResourceLocation tex, Matrix4f m, Matrix4f projection, float r, float g, float b, float a) {

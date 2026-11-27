@@ -23,6 +23,8 @@ public class BehemoonData extends SavedData {
     public BlockPos arrival;
     /** 2: the arrival altar was checked to stand in the heart of the Vale (v2.11.0). */
     public int arrivalVersion;
+    /** Which way the traveller faces when the light sets them down: the most open view over the Vale (NaN: not yet known). */
+    public float arrivalYaw = Float.NaN;
     public final Map<UUID, Origin> origins = new HashMap<>();
 
     /** The altar a player left from. */
@@ -39,6 +41,7 @@ public class BehemoonData extends SavedData {
             data.arrival = NbtUtils.readBlockPos(tag.getCompound("Arrival"));
         }
         data.arrivalVersion = tag.getInt("ArrivalVersion");
+        data.arrivalYaw = tag.contains("ArrivalYaw") ? tag.getFloat("ArrivalYaw") : Float.NaN;
         CompoundTag origins = tag.getCompound("Origins");
         for (String key : origins.getAllKeys()) {
             try {
@@ -56,6 +59,9 @@ public class BehemoonData extends SavedData {
             tag.put("Arrival", NbtUtils.writeBlockPos(arrival));
         }
         tag.putInt("ArrivalVersion", arrivalVersion);
+        if (!Float.isNaN(arrivalYaw)) {
+            tag.putFloat("ArrivalYaw", arrivalYaw);
+        }
         CompoundTag origins = new CompoundTag();
         this.origins.forEach((id, o) -> {
             CompoundTag t = new CompoundTag();

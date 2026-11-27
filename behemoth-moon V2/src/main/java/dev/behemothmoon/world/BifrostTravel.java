@@ -366,12 +366,20 @@ public final class BifrostTravel {
             }
         }
         int height = toMoon ? clearPath(target, altar) : ARRIVAL_HEIGHT;
+        float yaw = player.getYRot();
+        if (toMoon) {
+            if (Float.isNaN(data.arrivalYaw)) {
+                data.arrivalYaw = openView(target, altar);
+                data.setDirty();
+            }
+            yaw = data.arrivalYaw;
+        }
         BehemothMoon.LOGGER.info("[Behemoon] {} rides the light from {} to {} (altar at {})",
                 player.getGameProfile().getName(), ascent.from.location(), target.dimension().location(), altar.toShortString());
         ALLOWED.add(player.getUUID());
         ALLOWED_UNTIL.put(player.getUUID(), server.overworld().getGameTime() + 100L);
         try {
-            player.teleportTo(target, altar.getX() + 0.5, altar.getY() + height, altar.getZ() + 0.5, player.getYRot(),
+            player.teleportTo(target, altar.getX() + 0.5, altar.getY() + height, altar.getZ() + 0.5, yaw,
                     toMoon ? MOON_ARRIVAL_PITCH : player.getXRot());
         } finally {
             ALLOWED.remove(player.getUUID());
@@ -451,8 +459,34 @@ public final class BifrostTravel {
         buildAltar(moon, site);
         data.arrival = site;
         data.arrivalVersion = 2;
+        data.arrivalYaw = Float.NaN;
         data.setDirty();
         return site;
+    }
+
+    /**
+     * The way to face when set down above the altar (v2.11.0): of 16 directions, the one where the land (trees
+     * included) stays lowest up to 64 blocks away, so the Vale opens wide in front of the traveller.
+     */
+    private static float openView(ServerLevel moon, BlockPos altar) {
+        float best = 0.0F;
+        double bestScore = -Double.MAX_VALUE;
+        for (int i = 0; i < 16; i++) {
+            float yaw = i * 22.5F;
+            double dx = -Math.sin(Math.toRadians(yaw)), dz = Math.cos(Math.toRadians(yaw));
+            double score = 0.0;
+            for (int d = 16; d <= 64; d += 16) {
+                int x = altar.getX() + (int) Math.round(dx * d), z = altar.getZ() + (int) Math.round(dz * d);
+                moon.getChunk(x >> 4, z >> 4);
+                score -= Math.max(0, moon.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z) - altar.getY());
+            }
+            if (score > bestScore) {
+                bestScore = score;
+                best = yaw;
+            }
+        }
+        BehemothMoon.LOGGER.info("[Behemoon] the arrival faces yaw {} (the most open view over the Vale)", best);
+        return best;
     }
 
     /** The surface height there (the chunk is generated first: an unloaded chunk would read as the bottom of the world). */

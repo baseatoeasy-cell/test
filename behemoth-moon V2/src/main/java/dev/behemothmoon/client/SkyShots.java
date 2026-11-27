@@ -351,7 +351,11 @@ public final class SkyShots {
                 aiming = true;
                 return 60;
             });
-            STEPS.add(mc2 -> shot(mc2, "vale_fireflies"));
+            STEPS.add(mc2 -> {
+                log("fireflies: tried " + Fireflies.tried + ", spawned " + Fireflies.spawned + ", not in the Vale " + Fireflies.notVale
+                        + ", no sky " + Fireflies.noSky + ", blocked " + Fireflies.blocked + "; particles now " + mc2.particleEngine.countParticles());
+                return shot(mc2, "vale_fireflies");
+            });
             if (water != null) {
                 STEPS.add(mc2 -> teleport(mc2, water.add(0, 5.5, 0)) ? 160 : 1);
                 STEPS.add(mc2 -> {
