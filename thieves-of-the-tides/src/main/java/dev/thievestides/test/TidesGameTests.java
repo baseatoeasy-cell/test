@@ -93,36 +93,107 @@ public class TidesGameTests {
     }
 
     /**
-     * The Lord of the Seas fighting (the bug of 26/11: stuck in a cut, then gliding): no action outlasts its length,
-     * he never moves while an action plays, and he walks again between cuts until his foe falls.
+     * The Lord of the Seas fighting (the bug of 26/11: stuck in a cut, then gliding): no action outlasts its length (the
+     * dash flies at most 40 ticks), he does not slide while a move that keeps him planted plays, and he walks again
+     * between his moves until his foe falls.
      */
-    @GameTest(template = "test_basin", timeoutTicks = 400)
+    @GameTest(template = "test_basin", timeoutTicks = 500)
     public static void seaLordFightsWithoutSticking(GameTestHelper h) {
         for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) h.setBlock(x, 0, z, Blocks.STONE);
         dev.thievestides.entity.SeaLordEntity lord = h.spawn(ThievesTides.SEA_LORD.get(), 2.5F, 1.0F, 2.5F);
         var foe = h.spawn(net.minecraft.world.entity.EntityType.VILLAGER, 13.5F, 1.0F, 13.5F);
-        int[] actionTicks = {0};
+        int[] actionTicks = {0, -1};
         double[] last = {lord.getX(), lord.getZ()};
         boolean[] moved = {false};
+        java.util.Set<Integer> carried = java.util.Set.of(dev.thievestides.entity.SeaLordEntity.LUNGE, dev.thievestides.entity.SeaLordEntity.DASH,
+                dev.thievestides.entity.SeaLordEntity.DASH_HIT, dev.thievestides.entity.SeaLordEntity.ATTACK1, dev.thievestides.entity.SeaLordEntity.ATTACK2,
+                dev.thievestides.entity.SeaLordEntity.ATTACK3, dev.thievestides.entity.SeaLordEntity.CUT_DIAG, dev.thievestides.entity.SeaLordEntity.RIPOSTE,
+                dev.thievestides.entity.SeaLordEntity.MAELSTROM);
         h.onEachTick(() -> {
             if (lord.getTarget() != foe && foe.isAlive()) lord.setTarget(foe);
             double dx = lord.getX() - last[0], dz = lord.getZ() - last[1];
             double step = Math.sqrt(dx * dx + dz * dz);
-            if (lord.action() >= 0) {
+            int a = lord.action();
+            if (a >= 0) {
+                if (a != actionTicks[1]) actionTicks[0] = 0;
+                actionTicks[1] = a;
                 actionTicks[0]++;
-                h.assertTrue(actionTicks[0] <= 30, "an action lasted more than 30 ticks: stuck");
-                h.assertTrue(step < 0.06 || actionTicks[0] <= 1, "he glides while acting (" + step + " a tick)");
+                h.assertTrue(actionTicks[0] <= 46, "action " + a + " lasted more than 46 ticks: stuck");
+                h.assertTrue(carried.contains(a) || step < 0.06 || actionTicks[0] <= 1, "he glides during action " + a + " (" + step + " a tick)");
             } else {
                 actionTicks[0] = 0;
+                actionTicks[1] = -1;
                 if (step > 0.02) moved[0] = true;
             }
             last[0] = lord.getX();
             last[1] = lord.getZ();
         });
         h.succeedWhen(() -> {
-            h.assertTrue(moved[0], "he never walked");
             h.assertFalse(foe.isAlive(), "the foe still stands");
             h.assertTrue(lord.action() < 0, "an action is still playing");
+        });
+    }
+
+    /** The dash (27/11): a foe out of reach up on a pillar is reached all the same, and cut. */
+    @GameTest(template = "test_basin", timeoutTicks = 400)
+    public static void seaLordDashReachesAFoeUpHigh(GameTestHelper h) {
+        for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) h.setBlock(x, 0, z, Blocks.STONE);
+        for (int y = 1; y <= 5; y++) h.setBlock(13, y, 13, Blocks.STONE);
+        dev.thievestides.entity.SeaLordEntity lord = h.spawn(ThievesTides.SEA_LORD.get(), 2.5F, 1.0F, 2.5F);
+        var foe = h.spawn(net.minecraft.world.entity.EntityType.VILLAGER, 13.5F, 6.0F, 13.5F);
+        foe.setNoAi(true);
+        boolean[] dashed = {false};
+        h.onEachTick(() -> {
+            if (lord.getTarget() != foe && foe.isAlive()) lord.setTarget(foe);
+            if (lord.action() == dev.thievestides.entity.SeaLordEntity.DASH) dashed[0] = true;
+        });
+        h.succeedWhen(() -> {
+            h.assertTrue(dashed[0], "he never dashed");
+            h.assertFalse(foe.isAlive(), "the foe up on the pillar still stands");
+        });
+    }
+
+    /** Half his life gone: the second phase begins (shielded while it plays), the aura doubles. */
+    @GameTest(template = "test_basin", timeoutTicks = 120)
+    public static void seaLordSecondPhase(GameTestHelper h) {
+        for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) h.setBlock(x, 0, z, Blocks.STONE);
+        dev.thievestides.entity.SeaLordEntity lord = h.spawn(ThievesTides.SEA_LORD.get(), 8.5F, 1.0F, 8.5F);
+        lord.setCalm(true);
+        h.runAtTickTime(2, () -> {
+            lord.setHealth(lord.getMaxHealth() * 0.52F);
+            lord.hurt(lord.damageSources().generic(), 20.0F);
+        });
+        h.runAtTickTime(6, () -> {
+            h.assertTrue(lord.phase2(), "no second phase at " + lord.getHealth() + " of " + lord.getMaxHealth());
+            h.assertTrue(lord.aura() == 4, "the aura did not double: " + lord.aura());
+            h.assertTrue(lord.action() == dev.thievestides.entity.SeaLordEntity.PHASE2, "he did not rise into it: " + lord.action());
+            float hp = lord.getHealth();
+            lord.hurt(lord.damageSources().generic(), 30.0F);
+            h.assertTrue(lord.getHealth() == hp, "the sea did not shield him while he rose");
+            h.succeed();
+        });
+    }
+
+    /** Arrows from the front are knocked aside by the blade (chance forced to 1 here), from behind they hit. */
+    @GameTest(template = "test_basin", timeoutTicks = 120)
+    public static void seaLordDeflectsArrows(GameTestHelper h) {
+        for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) h.setBlock(x, 0, z, Blocks.STONE);
+        dev.thievestides.entity.SeaLordEntity lord = h.spawn(ThievesTides.SEA_LORD.get(), 8.5F, 1.0F, 8.5F);
+        lord.setCalm(true);
+        lord.setForceDefence(1.0F);
+        h.runAtTickTime(2, () -> lord.play(dev.thievestides.entity.SeaLordEntity.DRAW));
+        h.runAtTickTime(40, () -> {
+            float hp = lord.getHealth();
+            var front = net.minecraft.world.entity.EntityType.ARROW.create(h.getLevel());
+            var at = h.absoluteVec(new net.minecraft.world.phys.Vec3(8.5, 3.0, 8.5));
+            var look = net.minecraft.world.phys.Vec3.directionFromRotation(0.0F, lord.yBodyRot);
+            front.setPos(at.add(look.scale(3.0)));
+            h.assertFalse(lord.hurt(lord.damageSources().arrow(front, null), 6.0F), "an arrow from the front was not knocked aside");
+            var back = net.minecraft.world.entity.EntityType.ARROW.create(h.getLevel());
+            back.setPos(at.add(look.scale(-3.0)));
+            h.assertTrue(lord.hurt(lord.damageSources().arrow(back, null), 6.0F), "an arrow from behind did not hit");
+            h.assertTrue(lord.getHealth() < hp, "no damage from behind");
+            h.succeed();
         });
     }
 

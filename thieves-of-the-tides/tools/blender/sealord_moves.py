@@ -1,0 +1,182 @@
+"""The Lord of the Seas' fighting moves, one after the other, as a grey film to judge before building them in the game.
+
+    python3 tools/blender/sealord_moves.py RAW.blend OUTDIR [fps]
+
+The sabre in hand all along. A sequence of actions (make_sealord's keyframes): the five-cut chain, the lunge, the
+whirlwind, a parry and its riposte, a deflection, the water blade, the dash (charge, rush onto a target that jumps,
+blow), the maelstrom and the start of the second phase. Between actions the pose fades from where it was into the
+next one (as SeaLordModel will), quickly inside a chain, a little slower into and out of the guard. His own motion:
+the lunge and the dash carry him forward, the maelstrom is a real jump. Workbench grey, the coat's springs as in
+the game, the camera following from three-quarters. Frames as PNG (ffmpeg makes the MP4).
+"""
+
+import bpy  # noqa: F401  (before mathutils)
+import math
+import os
+import sys
+
+from mathutils import Vector
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+
+import sealord_grey as g  # noqa: E402
+from sealord_render import pose  # noqa: E402
+
+# (action, ticks to play it, fade into it in ticks, forward motion (from tick, to tick, blocks), label)
+SEQ = [
+    ("stance", 30, 0, None),
+    ("attack1", 12, 4, None), ("attack3", 10, 3, None), ("cut_diag", 10, 3, None), ("attack3", 10, 3, None),
+    ("attack2", 28, 3, None),
+    ("stance", 16, 6, None),
+    ("lunge", 24, 5, (6, 11, 4.5)),
+    ("stance", 14, 6, None),
+    ("whirl", 24, 5, None),
+    ("stance", 12, 6, None),
+    ("parry", 9, 3, None), ("riposte", 16, 2, (2, 6, 0.8)),
+    ("stance", 12, 6, None),
+    ("deflect", 9, 3, None),
+    ("stance", 12, 5, None),
+    ("wave", 24, 5, None),
+    ("stance", 16, 6, None),
+    ("dash_charge", 26, 5, None), ("dash", 14, 3, "dash"), ("dash_hit", 18, 2, None),
+    ("stance", 16, 6, None),
+    ("maelstrom", 34, 5, "jump"),
+    ("stance", 14, 6, None),
+    ("phase2", 44, 6, None),
+    ("stance", 30, 6, None),
+]
+DASH_DIST = 11.0
+
+
+def smooth(u):
+    u = max(0.0, min(1.0, u))
+    return u * u * (3 - 2 * u)
+
+
+def lerp_pose(a, b, w):
+    out = {}
+    for k in set(a) | set(b):
+        x, y = a.get(k, (0, 0, 0)), b.get(k, (0, 0, 0))
+        out[k] = tuple(x[i] + (y[i] - x[i]) * w for i in range(3))
+    return out
+
+
+def main():
+    blend, out = sys.argv[1], sys.argv[2]
+    fps = int(sys.argv[3]) if len(sys.argv) > 3 else 60
+    bpy.ops.wm.open_mainfile(filepath=blend)
+    body = bpy.data.objects["SeaLord"]
+    rig = bpy.data.objects["SeaLordRig"]
+    os.makedirs(out, exist_ok=True)
+    cam = g.setup((640, 720))
+    g.hide_sabre_in_hand(body, inhand=True)
+    argv = sys.argv
+    sys.argv = [argv[0]]
+    import make_sealord as ms
+    sys.argv = argv
+    ms.build()
+    ms.build_anims()
+
+    # a target for the dash: a post where the rush ends, that jumps as he comes (the dash follows it)
+    bpy.ops.mesh.primitive_cube_add(size=1.0)
+    dummy = bpy.context.active_object
+    dummy.scale = (0.6, 0.6, 1.8)
+    dummy.data.materials.append(bpy.data.materials.new("dummy"))
+    dummy.hide_render = True
+
+    sub = max(1, int(round(fps / 20)))
+    dt = 1.0 / (20.0 * sub)
+    names = ["front_r", "front_l", "back_r", "back_l"]
+    ax, az, vx, vz = [0.0] * 4, [0.0] * 4, [0.0] * 4, [0.0] * 4
+    pos = Vector((0.0, 0.0, 0.0))
+    last = None
+    prev_x = 0.0
+    frame = 0
+    tick = 0.0
+    drag = 0.0
+    for k, (name, n, fade, motion) in enumerate(SEQ):
+        start_pose = last
+        start_pos = pos.copy()
+        dash_from = None
+        for fi in range(n * sub):
+            t = fi / sub
+            a = ms.ANIMS[name]
+            rots, offs = ms.pose_at(name, t % a["length"] if a["loop"] else min(t, a["length"]))
+            rots, offs = dict(rots), dict(offs)
+            # the fade from where he was
+            if start_pose is not None and fade > 0 and t < fade:
+                w = smooth(t / fade)
+                rots = lerp_pose(start_pose[0], rots, w)
+                offs = lerp_pose(start_pose[1], offs, w)
+            # his own motion
+            v = 0.0
+            if isinstance(motion, tuple):
+                t0, t1, dist = motion
+                f0, f1 = smooth((t - t0) / (t1 - t0)), smooth((t + 1.0 / sub - t0) / (t1 - t0))
+                pos = start_pos + Vector((0, -dist * f0, 0))
+                v = dist * (f1 - f0) * sub
+            elif motion == "dash":
+                # the target jumps as he comes; the rush goes for where it is now, every tick
+                tgt = start_pos + Vector((0, -DASH_DIST, 0))
+                lift = 2.2 * math.sin(math.pi * min(1.0, t / 11.0)) if t < 11 else 0.0
+                tgt.z = lift
+                dummy.hide_render = False
+                dummy.location = (tgt.x, tgt.y - 0.9, tgt.z + 0.9)
+                u = smooth(t / 11.0)
+                pos = start_pos.lerp(Vector((tgt.x, tgt.y, 0.0)), u)
+                pos.z = lift * min(1.0, u * 1.4)
+                v = DASH_DIST / 11.0
+            elif motion == "jump":
+                h = 2.2 * math.sin(math.pi * (t - 7) / 11) if 7 <= t <= 18 else 0.0
+                pos = Vector((start_pos.x, start_pos.y, h))
+            if name == "dash_hit" and t > 2:
+                dummy.hide_render = True
+            if name not in ("dash", "dash_hit") and not (name == "dash_charge"):
+                dummy.hide_render = True
+            # the epaulettes stay level; the breath
+            for s in ("r", "l"):
+                aa = rots.get("arm_" + s, (0, 0, 0))
+                rots["epaulette_" + s] = (-aa[0] * 0.75, -aa[1] * 0.5, -aa[2] * 0.75)
+            # a whole turn (the whirlwind) is no turn at all: what the next fade starts from is wrapped
+            last = ({b: (r[0], math.remainder(r[1], 2 * math.pi), r[2]) for b, r in rots.items()}, dict(offs))
+            breath = math.sin(tick * 0.065)
+            r = list(rots.get("chest", (0, 0, 0)))
+            r[0] -= breath * 0.02
+            rots["chest"] = tuple(r)
+            # the coat's springs: driven by his speed and by the twist of his body (the whirlwind)
+            twist = rots.get("pelvis", (0, 0, 0))[1] + rots.get("torso", (0, 0, 0))[1]
+            twist_rate = (twist - prev_x) / dt / 20.0
+            prev_x = twist
+            drag += (v * 6.0 - drag) * (1.0 - 0.75 ** (1.0 / sub))
+            for p in range(4):
+                front, right = p < 2, p % 2 == 0
+                tx = drag * (0.55 if front else 1.0) + math.sin(tick / 20.0 * 1.3 + p * 1.7) * 0.03
+                tz = max(-0.6, min(0.6, -twist_rate * 3.0)) * (0.8 if front else 1.1)
+                if not front:
+                    tz += (1.0 if right else -1.0) * (abs(tz) * 0.45 + abs(drag) * 0.15)
+                for (arr, varr, target) in ((ax, vx, tx), (az, vz, tz)):
+                    f = 55.0 * (target - arr[p]) - 8.0 * varr[p]
+                    varr[p] += f * dt
+                    arr[p] = max(-0.9, min(1.3, arr[p] + varr[p] * dt))
+            lean = sum(rots.get(b, (0, 0, 0))[0] for b in ("pelvis", "torso", "chest", "neck", "head"))
+            for p, nm in enumerate(names):
+                for j in range(3):
+                    share = 0.55 if j == 0 else 0.3 if j == 1 else 0.25
+                    rx = ax[p] * share - (lean * 0.35 if j == 0 else 0.0)
+                    rots["coat_%s_%d" % (nm, j)] = (rx, 0.0, az[p] * share)
+            rots["hair_back"] = (-lean * 0.6 + drag * 0.35, 0, 0)
+            rots["beard_mid"] = (-lean * 0.75, 0, 0)
+            pose(rig, rots, offs)
+            rig.location = pos
+            bpy.context.view_layer.update()
+            g.look(cam, 35, (pos.x, pos.y - 1.0, 2.9), 16.0, pitch=7.0, scale=8.2)
+            g.shot(os.path.join(out, "m%04d.png" % frame))
+            frame += 1
+            tick += 1.0 / sub
+        print("move", k, name, "to frame", frame, flush=True)
+    print("frames", frame)
+
+
+if __name__ == "__main__":
+    main()

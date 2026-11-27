@@ -27,7 +27,7 @@ sys.path.insert(0, HERE)
 from sealord_model import MATS, ASSETS  # noqa: E402
 
 GLOW_MATS = {"eye", "collar_glow", "blade", "lining", "coat"}
-TOGGLED = ("sabre", "hilt_sheathed")
+TOGGLED = ("sabre", "hilt_sheathed", "palm_r", "fist_r")
 
 
 def mc(v):

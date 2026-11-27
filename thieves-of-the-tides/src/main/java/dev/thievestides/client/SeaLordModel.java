@@ -27,6 +27,7 @@ public class SeaLordModel extends EntityModel<SeaLordEntity> {
     /** The bones of SeaLordAnims (by name) in this mesh. */
     private final int[] animBone;
     private final boolean[] upper;
+    private final int palmR, fistR;
     private final int pelvis, torso, chest, neck, head, armR, armL, epR, epL, thighR, thighL, sabre, hilt, hairBack, hairLow, beardMid, beardTip,
             shoulderR, shoulderL;
     final int[][] panels = new int[4][3];
@@ -70,6 +71,8 @@ public class SeaLordModel extends EntityModel<SeaLordEntity> {
         thighL = mesh.bone("thigh_l");
         sabre = mesh.bone("sabre");
         hilt = mesh.bone("hilt_sheathed");
+        palmR = mesh.bone("palm_r");
+        fistR = mesh.bone("fist_r");
         hairBack = mesh.bone("hair_back");
         hairLow = mesh.bone("hair_low");
         beardMid = mesh.bone("beard_mid");
@@ -162,6 +165,48 @@ public class SeaLordModel extends EntityModel<SeaLordEntity> {
         }
     }
 
+    /**
+     * From one move to the next (or back to the guard), the pose goes over from where it was instead of jumping: a few
+     * ticks inside a chain of cuts, a little longer otherwise. A whole turn (the whirlwind) counts as none.
+     */
+    private void crossFade(SeaLordEntity e, SeaLordCloth c, int action, float age) {
+        if (c.lastBase == null || c.lastBase.length != n * 3) {
+            c.lastBase = new float[n * 3];
+            c.lastOff = new float[n * 3];
+            c.snapBase = new float[n * 3];
+            c.snapOff = new float[n * 3];
+            c.fadeKey = Long.MIN_VALUE;
+        }
+        long key = action < 0 ? -1L : ((long) action << 32) | (e.actionStart() & 0xFFFFFFFFL);
+        if (key != c.fadeKey) {
+            if (c.fadeKey != Long.MIN_VALUE) {
+                for (int i = 0; i < n * 3; i++) {
+                    float v = c.lastBase[i];
+                    c.snapBase[i] = i % 3 == 1 ? v - Mth.TWO_PI * Math.round(v / Mth.TWO_PI) : v;
+                    c.snapOff[i] = c.lastOff[i];
+                }
+                c.fadeFrom = age;
+                c.fadeLen = action < 0 ? 6.0F : FAST_FADE.contains(action) ? 3.0F : 5.0F;
+            }
+            c.fadeKey = key;
+        }
+        float w = c.fadeLen <= 0.0F ? 1.0F : (age - c.fadeFrom) / c.fadeLen;
+        if (w < 1.0F) {
+            w = Mth.clamp(w, 0.0F, 1.0F);
+            w = w * w * (3.0F - 2.0F * w);
+            for (int i = 0; i < n * 3; i++) {
+                base[i] = Mth.lerp(w, c.snapBase[i], base[i]);
+                baseOff[i] = Mth.lerp(w, c.snapOff[i], baseOff[i]);
+            }
+        }
+        System.arraycopy(base, 0, c.lastBase, 0, n * 3);
+        System.arraycopy(baseOff, 0, c.lastOff, 0, n * 3);
+    }
+
+    /** The moves that follow on from the one before quickly (the chained cuts, the riposte, the rush and its blow). */
+    private static final java.util.Set<Integer> FAST_FADE = java.util.Set.of(SeaLordEntity.ATTACK1, SeaLordEntity.ATTACK2, SeaLordEntity.ATTACK3,
+            SeaLordEntity.CUT_DIAG, SeaLordEntity.RIPOSTE, SeaLordEntity.DASH, SeaLordEntity.DASH_HIT);
+
     /** base := lerp(base, tmp, w) (the upper body by wUpper). */
     private void blend(float w, float wUpper) {
         for (int b = 0; b < n; b++) {
@@ -203,10 +248,11 @@ public class SeaLordModel extends EntityModel<SeaLordEntity> {
         // the action under way, then death over everything
         int action = e.action();
         float at = action >= 0 ? e.actionTime(partial) : 0.0F;
-        if (action >= 0 && at < SeaLordAnims.LENGTH[action] && !dying) {
-            sampleMesh(action, at);
+        if (action >= 0 && !dying) {
+            sampleMesh(action, Math.min(at, SeaLordAnims.LENGTH[action]));   // the server ends it (the dash flies on, held)
             blend(1.0F, 1.0F);
         }
+        crossFade(e, cloth, action, age);
         if (dying) {
             sampleMesh(SeaLordAnims.DEATH, e.deathTime - 1 + partial);
             blend(1.0F, 1.0F);
@@ -242,6 +288,8 @@ public class SeaLordModel extends EntityModel<SeaLordEntity> {
         if (action == SeaLordEntity.SHEATHE && at < 19.0F && !dying) inHand = true;
         shown[sabre] = inHand;
         shown[hilt] = !inHand;
+        if (palmR >= 0) shown[palmR] = !inHand;            // the right hand open, or closed on the grip (V4.3)
+        if (fistR >= 0) shown[fistR] = inHand;
 
         // ---- secondary motion
         float lean = rot[pelvis * 3] + rot[torso * 3] + rot[chest * 3] + rot[neck * 3] + rot[head * 3];

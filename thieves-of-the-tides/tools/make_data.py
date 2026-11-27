@@ -654,6 +654,7 @@ L.update({
     "talk.thieves_tides.prisoner.officer.2": ("Officer of His Majesty's Navy. I will not beg a pirate's friend.", 'Officier de la Marine royale. Je ne supplierai pas un ami des pirates.'),
     "entity.thieves_tides.sea_lord": ('Lord of the Seas', 'Seigneur des Mers'),
     "item.thieves_tides.sea_lord_spawn_egg": ('Lord of the Seas Spawn Egg', "Œuf d'apparition du Seigneur des Mers"),
+    "entity.thieves_tides.water_blade": ('Water Blade', "Lame d'eau"),
     "commands.thieves_tides.sealord.spawned": ('The Lord of the Seas stands before you (calm: /tides sealord calm off to let him fight).', "Le Seigneur des Mers se dresse devant toi (calme : /tides sealord calm off pour qu'il se batte)."),
     "commands.thieves_tides.sealord.none": ('No Lord of the Seas within 64 blocks.', 'Aucun Seigneur des Mers à moins de 64 blocs.'),
     "commands.thieves_tides.sealord.done": ('Done.', "C'est fait."),

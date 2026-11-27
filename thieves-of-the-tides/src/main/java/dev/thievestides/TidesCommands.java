@@ -103,20 +103,25 @@ public final class TidesCommands {
                 .then(Commands.literal("sealord")
                         .then(Commands.literal("spawn").executes(ctx -> seaLordSpawn(ctx.getSource())))
                         .then(Commands.literal("anim").then(Commands.argument("name", StringArgumentType.word())
-                                .suggests((c, sb) -> SharedSuggestionProvider.suggest(new String[]{"draw", "sheathe", "attack1", "attack2", "attack3", "hurt", "death"}, sb))
+                                .suggests((c, sb) -> SharedSuggestionProvider.suggest(new String[]{"draw", "sheathe", "attack1", "attack2", "attack3", "cut_diag",
+                                        "lunge", "whirl", "parry", "riposte", "deflect", "wave", "dash_charge", "maelstrom", "phase2", "hurt", "death"}, sb))
                                 .executes(ctx -> seaLord(ctx.getSource(), lord -> {
-                                    switch (StringArgumentType.getString(ctx, "name")) {
+                                    String name = StringArgumentType.getString(ctx, "name");
+                                    switch (name) {
                                         case "draw" -> lord.play(dev.thievestides.entity.SeaLordEntity.DRAW);
                                         case "sheathe" -> lord.play(dev.thievestides.entity.SeaLordEntity.SHEATHE);
-                                        case "attack1" -> { if (!lord.drawn()) lord.play(dev.thievestides.entity.SeaLordEntity.DRAW); else lord.play(dev.thievestides.entity.SeaLordEntity.ATTACK1); }
-                                        case "attack2" -> { if (!lord.drawn()) lord.play(dev.thievestides.entity.SeaLordEntity.DRAW); else lord.play(dev.thievestides.entity.SeaLordEntity.ATTACK2); }
-                                        case "attack3" -> { if (!lord.drawn()) lord.play(dev.thievestides.entity.SeaLordEntity.DRAW); else lord.play(dev.thievestides.entity.SeaLordEntity.ATTACK3); }
                                         case "hurt" -> lord.hurt(lord.damageSources().generic(), 1.0F);
                                         case "death" -> lord.kill();
-                                        default -> { }
+                                        case "phase2" -> lord.forcePhase2();
+                                        default -> {
+                                            int i = java.util.Arrays.asList(dev.thievestides.client.SeaLordAnims.NAMES).indexOf(name);
+                                            if (i < 0) return;
+                                            if (!lord.drawn()) lord.play(dev.thievestides.entity.SeaLordEntity.DRAW);
+                                            else lord.play(i);
+                                        }
                                     }
                                 }))))
-                        .then(Commands.literal("aura").then(Commands.argument("level", IntegerArgumentType.integer(0, 3))
+                        .then(Commands.literal("aura").then(Commands.argument("level", IntegerArgumentType.integer(0, 4))
                                 .executes(ctx -> seaLord(ctx.getSource(), lord -> lord.setAura(IntegerArgumentType.getInteger(ctx, "level"))))))
                         .then(Commands.literal("blade")
                                 .then(Commands.literal("on").executes(ctx -> seaLord(ctx.getSource(), lord -> lord.setBladeFx(true))))

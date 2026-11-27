@@ -18,6 +18,10 @@ public class SeaLordCloth {
     float distance, speed;
     /** Where he is in his stride (cycles, 0..1): the walk and the run share it, so they blend in step (V4.2). */
     float phase;
+    /** The fade between moves (SeaLordModel.crossFade): the last pose drawn, the pose it fades from, since when, how long. */
+    float[] lastBase, lastOff, snapBase, snapOff;
+    long fadeKey;
+    float fadeFrom, fadeLen;
     private double lastX = Double.NaN, lastZ;
     private float lastAge = Float.NaN, lastTwist, lastYaw;
     /** The twist of his upper body at the previous frame (set by the model after posing). */

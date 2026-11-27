@@ -540,15 +540,22 @@ B = math.pi
 
 
 def stance():
-    """His guard with the sabre drawn: feet apart, knees bent, the blade low and forward on his right, the left hand
-    open in front of him (the illustration)."""
+    """His guard with the sabre drawn (V4.3): bladed, right foot forward, knees bent, the sabre low and forward on his
+    right, the point towards the foe; the left arm close to his side, the hand relaxed by the hip (no arms held out)."""
     return {
-        "pelvis": (0.0, 0.0, 0.0), "torso": (0.06, 0.12, 0.0), "chest": (0.08, 0.1, 0.0), "head": (-0.1, -0.2, 0.0),
-        "thigh_r": (-0.42, 0.18, 0.12), "shin_r": (0.5, 0, 0), "foot_r": (-0.08, 0, 0),
-        "thigh_l": (0.1, -0.12, -0.16), "shin_l": (0.38, 0, 0), "foot_l": (-0.48, 0, 0),
-        "arm_r": (-0.55, 0.15, 0.32), "forearm_r": (-0.45, 0, 0), "hand_r": (0.35, 0, 0),
-        "arm_l": (-0.5, -0.2, -0.32), "forearm_l": (-0.45, 0, 0), "hand_l": (0.15, 0, 0.2), "fingers_l": (0.5, 0, 0),
+        "pelvis": (0.0, 0.12, 0.0), "torso": (0.06, 0.1, 0.0), "chest": (0.06, 0.08, 0.0), "head": (-0.08, -0.2, 0.0),
+        "thigh_r": (-0.38, 0.12, 0.08), "shin_r": (0.45, 0, 0), "foot_r": (-0.07, 0, 0),
+        "thigh_l": (0.14, -0.1, -0.1), "shin_l": (0.34, 0, 0), "foot_l": (-0.44, 0, 0),
+        "arm_r": (-0.42, 0.08, 0.1), "forearm_r": (-0.55, 0, 0), "hand_r": (0.4, 0, 0),
+        "arm_l": (-0.12, -0.05, -0.08), "forearm_l": (-0.4, 0, 0), "hand_l": (0.1, 0, 0.05), "fingers_l": (0.3, 0, 0),
     }
+
+
+def P(base=None, **bones):
+    """A pose: the guard (or `base`) with some bones changed."""
+    out = dict(base if base is not None else stance())
+    out.update(bones)
+    return out
 
 
 def drop(y):
@@ -700,52 +707,59 @@ def build_anims():
     anim("walk", 40, True, kw, ow)
     kr, orr = gait(stride=5.0, beta=0.36, front=0.8, lift=0.6, leg=1.86, arm=0.7, elbow=0.9, lean=0.2, twist=0.13, sway=0.35)
     anim("run", 40, True, kr, orr)
-    # combat idle: the guard, breathing
+    # combat idle: the guard, breathing, the blade's point stirring a little (loops, smooth)
     s0 = stance()
-    s1 = dict(s0, **{"chest": (0.11, 0.1, 0.0), "arm_r": (-0.5, 0.15, 0.34), "arm_l": (-0.46, -0.2, -0.34)})
-    anim("stance", 60, True, poses_to_keys([(0, s0), (30, s1), (60, s0)]), {"pelvis": [(0, (0, 1.5, 0)), (30, (0, 2.0, 0)), (60, (0, 1.5, 0))]})
+    s1 = P(chest=(0.09, 0.08, 0.0), arm_r=(-0.46, 0.12, 0.1), hand_r=(0.44, 0.05, 0.0), arm_l=(-0.1, -0.05, -0.1))
+    s2 = P(chest=(0.07, 0.06, 0.0), arm_r=(-0.4, 0.04, 0.1), hand_r=(0.36, -0.05, 0.0))
+    anim("stance", 60, True, poses_to_keys([(0, s0), (20, s1), (40, s2), (60, s0)]),
+         {"pelvis": [(0, (0, 1.5, 0)), (20, (0, 2.0, 0)), (40, (0, 1.7, 0)), (60, (0, 1.5, 0))]})
     # draw: the right hand crosses to the hilt on the left hip, pulls the blade out up and across, and down into guard.
     # The sabre leaves the scabbard at tick 9 (SeaLordModel shows it in the hand from then on).
     reach = dict(rest_arms, **{"torso": (0.08, 0.35, 0), "chest": (0.05, 0.25, 0), "head": (0.1, -0.3, 0),
                                "arm_r": (-0.45, 0.1, -0.85), "forearm_r": (-0.95, 0, 0), "hand_r": (0.9, 0, 0.3),
-                               "arm_l": (0.25, 0, -0.35)})
+                               "arm_l": (0.25, 0, -0.2)})
     pull = dict(rest_arms, **{"torso": (-0.06, -0.25, 0), "chest": (-0.08, -0.2, 0), "head": (-0.12, -0.15, 0),
                               "arm_r": (-2.25, -0.35, -0.2), "forearm_r": (-0.35, 0, 0), "hand_r": (0.2, 0, 0.3),
-                              "arm_l": (-0.3, 0, -0.45)})
+                              "arm_l": (-0.2, 0, -0.2)})
     anim("draw", 26, False, poses_to_keys([(0, rest_arms), (8, reach), (10, reach), (16, pull), (26, stance())]),
          {"pelvis": [(0, (0, 0, 0)), (10, (0, 0.5, 0)), (16, (0, 0, 0)), (26, (0, 1.5, 0))]})
     anim("sheathe", 26, False, poses_to_keys([(0, stance()), (10, pull), (17, reach), (20, reach), (26, rest_arms)]),
          {"pelvis": [(0, (0, 1.5, 0)), (10, (0, 0, 0)), (20, (0, 0.5, 0)), (26, (0, 0, 0))]})
-    # attack 1: a great horizontal cut from his right to his left (hit at tick 11)
-    # the blade as an extension of the arm (hand turned so the sabre lies along it), the edge leading the cut
-    wind = dict(stance(), **{"pelvis": (0, 0.3, 0), "torso": (0.0, 0.5, 0), "chest": (-0.05, 0.35, 0), "head": (-0.05, -0.5, 0),
-                             "arm_r": (-1.25, 1.05, 0.25), "forearm_r": (-0.35, 0, 0), "hand_r": (1.3, -1.45, 0),
-                             "arm_l": (-0.7, -0.5, -0.45)})
-    cut = dict(stance(), **{"pelvis": (0, -0.3, 0), "torso": (0.12, -0.55, 0), "chest": (0.1, -0.4, 0), "head": (0.05, 0.55, 0),
-                            "arm_r": (-1.5, -0.55, 0.0), "forearm_r": (-0.05, 0, 0), "hand_r": (1.35, -1.45, 0),
-                            "arm_l": (-0.25, 0.1, -0.75), "thigh_r": (-0.6, 0.0, 0.15), "shin_r": (0.7, 0, 0)})
-    follow = dict(cut, **{"torso": (0.14, -0.75, 0), "chest": (0.1, -0.5, 0), "arm_r": (-1.35, -1.25, -0.1), "hand_r": (1.25, -1.45, 0)})
-    anim("attack1", 24, False, poses_to_keys([(0, stance()), (7, wind), (11, cut), (14, follow), (24, stance())]),
-         {"pelvis": [(0, (0, 1.5, 0)), (7, (0, 1.0, 0)), (11, (0, 3.0, 0)), (24, (0, 1.5, 0))]})
-    # attack 2: overhead, the blade brought down with both arms and the whole weight (hit at tick 14)
-    up = dict(stance(), **{"torso": (-0.18, 0.1, 0), "chest": (-0.18, 0.05, 0), "head": (-0.15, -0.1, 0),
-                           "arm_r": (-2.95, -0.25, 0.15), "forearm_r": (-0.6, 0, 0), "hand_r": (-0.4, 0, 0),
-                           "arm_l": (-2.6, 0.45, -0.15), "forearm_l": (-0.8, 0, 0), "fingers_l": (1.1, 0, 0)})
-    down = dict(stance(), **{"torso": (0.42, 0.05, 0), "chest": (0.3, 0, 0), "head": (-0.25, 0, 0),
-                             "arm_r": (-0.75, -0.2, 0.1), "forearm_r": (-0.1, 0, 0), "hand_r": (0.45, 0, 0),
-                             "arm_l": (-0.65, 0.5, -0.05), "forearm_l": (-0.35, 0, 0), "fingers_l": (1.1, 0, 0),
-                             "thigh_r": (-0.75, 0.15, 0.12), "shin_r": (0.95, 0, 0), "thigh_l": (0.3, 0, -0.18), "shin_l": (0.55, 0, 0)})
-    anim("attack2", 28, False, poses_to_keys([(0, stance()), (10, up), (14, down), (19, down), (28, stance())]),
-         {"pelvis": [(0, (0, 1.5, 0)), (10, (0, -1.0, 0)), (14, (0, 5.0, 0)), (19, (0, 5.0, 0)), (28, (0, 1.5, 0))]})
-    # attack 3: a rising backhand from low left to high right (hit at tick 10)
-    low = dict(stance(), **{"torso": (0.2, -0.55, 0), "chest": (0.15, -0.35, 0), "head": (0.0, 0.5, 0),
-                            "arm_r": (-0.55, -0.75, -0.45), "forearm_r": (-0.6, 0, 0), "hand_r": (1.2, -1.2, 0),
-                            "arm_l": (-0.3, 0.2, -0.6)})
-    high = dict(stance(), **{"torso": (-0.12, 0.45, 0), "chest": (-0.1, 0.3, 0), "head": (-0.1, -0.4, 0),
-                             "arm_r": (-2.45, 0.6, 0.45), "forearm_r": (-0.15, 0, 0), "hand_r": (1.0, -1.2, 0),
-                             "arm_l": (-0.4, -0.3, -0.5)})
-    anim("attack3", 22, False, poses_to_keys([(0, stance()), (6, low), (10, high), (13, high), (22, stance())]),
-         {"pelvis": [(0, (0, 1.5, 0)), (6, (0, 3.0, 0)), (10, (0, 0.0, 0)), (22, (0, 1.5, 0))]})
+
+    # ---- the swordmaster (V4.3). The cuts chain: each one starts where the one before ended, and ends on its
+    # follow-through (SeaLordModel fades into the next action, or back into the guard when the chain stops).
+    # Their keys are shared below so the ends meet.
+    blade = (1.3, -1.45, 0)                              # the hand turned so the sabre lies along the forearm
+    wind_r = P(pelvis=(0, 0.3, 0), torso=(0.0, 0.5, 0), chest=(-0.05, 0.35, 0), head=(-0.05, -0.5, 0),
+               arm_r=(-1.25, 1.05, 0.25), forearm_r=(-0.35, 0, 0), hand_r=blade, arm_l=(-0.35, -0.3, -0.15))
+    cut_l = P(pelvis=(0, -0.3, 0), torso=(0.12, -0.55, 0), chest=(0.1, -0.4, 0), head=(0.05, 0.55, 0),
+              arm_r=(-1.5, -0.55, 0.0), forearm_r=(-0.05, 0, 0), hand_r=(1.35, -1.45, 0),
+              arm_l=(-0.2, 0.1, -0.35), thigh_r=(-0.6, 0.0, 0.1), shin_r=(0.7, 0, 0))
+    low_l = P(pelvis=(0, -0.35, 0), torso=(0.2, -0.6, 0), chest=(0.15, -0.4, 0), head=(0.0, 0.55, 0),
+              arm_r=(-0.6, -0.8, -0.4), forearm_r=(-0.55, 0, 0), hand_r=(1.2, -1.2, 0), arm_l=(-0.25, 0.2, -0.3),
+              thigh_r=(-0.6, 0.0, 0.1), shin_r=(0.75, 0, 0))
+    high_r = P(pelvis=(0, 0.35, 0), torso=(-0.12, 0.5, 0), chest=(-0.1, 0.32, 0), head=(-0.1, -0.45, 0),
+               arm_r=(-2.45, 0.6, 0.45), forearm_r=(-0.15, 0, 0), hand_r=(1.0, -1.2, 0), arm_l=(-0.3, -0.3, -0.3))
+    top_r = P(high_r, arm_r=(-2.7, 0.75, 0.55), forearm_r=(-0.5, 0, 0), hand_r=(0.9, -1.0, 0), torso=(-0.15, 0.55, 0))
+    diag_l = P(pelvis=(0, -0.25, 0), torso=(0.3, -0.35, 0), chest=(0.2, -0.25, 0), head=(-0.1, 0.35, 0),
+               arm_r=(-0.7, -0.6, -0.25), forearm_r=(-0.25, 0, 0), hand_r=(1.1, -1.3, 0), arm_l=(-0.1, 0.1, -0.25),
+               thigh_r=(-0.7, 0.05, 0.1), shin_r=(0.85, 0, 0), thigh_l=(0.3, -0.05, -0.1), shin_l=(0.5, 0, 0))
+    # 1. the horizontal cut, from his right to his left (hit at 8)
+    anim("attack1", 16, False, poses_to_keys([(0, stance()), (5, wind_r), (8, cut_l), (11, low_l), (16, low_l)]),
+         {"pelvis": [(0, (0, 1.5, 0)), (5, (0, 1.0, 0)), (8, (0, 3.0, 0)), (16, (0, 2.5, 0))]})
+    # 3. the overhead, both hands, the whole weight into it (hit at 13): the finisher, ending in the guard
+    up = P(torso=(-0.18, 0.1, 0), chest=(-0.18, 0.05, 0), head=(-0.15, -0.1, 0),
+           arm_r=(-2.95, -0.25, 0.15), forearm_r=(-0.6, 0, 0), hand_r=(-0.4, 0, 0),
+           arm_l=(-2.6, 0.45, -0.15), forearm_l=(-0.8, 0, 0), fingers_l=(1.1, 0, 0))
+    down = P(torso=(0.42, 0.05, 0), chest=(0.3, 0, 0), head=(-0.25, 0, 0),
+             arm_r=(-0.75, -0.2, 0.1), forearm_r=(-0.1, 0, 0), hand_r=(0.45, 0, 0),
+             arm_l=(-0.65, 0.5, -0.05), forearm_l=(-0.35, 0, 0), fingers_l=(1.1, 0, 0),
+             thigh_r=(-0.75, 0.15, 0.12), shin_r=(0.95, 0, 0), thigh_l=(0.3, 0, -0.18), shin_l=(0.55, 0, 0))
+    anim("attack2", 28, False, poses_to_keys([(0, top_r), (8, up), (13, down), (18, down), (28, stance())]),
+         {"pelvis": [(0, (0, 0.5, 0)), (8, (0, -1.0, 0)), (13, (0, 5.0, 0)), (18, (0, 5.0, 0)), (28, (0, 1.5, 0))]})
+    # 2. the rising backhand, from low on his left to high on his right (hit at 6)
+    anim("attack3", 14, False, poses_to_keys([(0, low_l), (6, high_r), (9, top_r), (14, top_r)]),
+         {"pelvis": [(0, (0, 2.5, 0)), (6, (0, 0.0, 0)), (14, (0, 0.5, 0))]})
     # hurt: a jolt back, the head snapping, the left hand coming up (added on top of whatever he is doing)
     jolt = {"torso": (-0.16, 0.08, 0.04), "chest": (-0.12, 0, 0), "head": (-0.3, 0.1, 0), "arm_l": (-0.5, 0, -0.3), "shoulder_r": (0, 0, -0.08)}
     anim("hurt", 10, False, poses_to_keys([(0, {}), (3, jolt), (10, {})]))
@@ -759,6 +773,87 @@ def build_anims():
     slump = dict(kneel, **{"torso": (0.55, 0, 0.05), "chest": (0.2, 0, 0), "head": (0.6, 0.1, 0), "arm_l": (0.2, 0, -0.15), "forearm_l": (-0.1, 0, 0)})
     anim("death", 60, False, poses_to_keys([(0, {}), (8, stagger), (22, kneel), (40, kneel), (52, slump), (60, slump)]),
          {"pelvis": [(0, (0, 0, 0)), (8, (0, 1, 2)), (22, (0, 16.5, 0)), (40, (0, 16.5, 0)), (60, (0, 17.5, 0))]})
+
+    # ---- V4.3: the swordmaster's other moves (numbers after death: SeaLordAnims keeps the order)
+    # 4. the diagonal down, from high on his right to low on his left (hit at 6): links the rise back to the cut
+    anim("cut_diag", 14, False, poses_to_keys([(0, top_r), (6, diag_l), (9, low_l), (14, low_l)]),
+         {"pelvis": [(0, (0, 0.5, 0)), (6, (0, 3.5, 0)), (14, (0, 2.5, 0))]})
+    # 5. the lunge: drawn back, then a long thrust, the whole body behind the point (he covers 4 to 5 blocks
+    # between 6 and 11, the server moves him); hit at 10; then back into the guard
+    coil = P(pelvis=(0, 0.25, 0), torso=(0.05, 0.4, 0), chest=(0.0, 0.3, 0), head=(-0.05, -0.4, 0),
+             arm_r=(-0.35, 0.9, 0.35), forearm_r=(-1.3, 0, 0), hand_r=(1.4, -1.5, 0), arm_l=(-0.9, 0.2, -0.3), forearm_l=(-0.3, 0, 0),
+             thigh_r=(-0.2, 0.1, 0.05), shin_r=(0.9, 0, 0), thigh_l=(0.4, -0.1, -0.1), shin_l=(0.9, 0, 0))
+    thrust = P(pelvis=(0, -0.2, 0), torso=(0.35, -0.2, 0), chest=(0.15, -0.15, 0), head=(-0.35, 0.3, 0),
+               arm_r=(-1.6, 0.0, 0.0), forearm_r=(0.0, 0, 0), hand_r=(1.55, -1.5, 0), arm_l=(0.7, -0.1, -0.35), forearm_l=(-0.1, 0, 0),
+               thigh_r=(-1.05, 0.0, 0.05), shin_r=(1.0, 0, 0), foot_r=(0.1, 0, 0), thigh_l=(0.75, 0, -0.05), shin_l=(0.15, 0, 0), foot_l=(-0.6, 0, 0))
+    anim("lunge", 24, False, poses_to_keys([(0, stance()), (6, coil), (10, thrust), (14, thrust), (24, stance())]),
+         {"pelvis": [(0, (0, 1.5, 0)), (6, (0, 3.5, 0)), (10, (0, 7.0, 0)), (14, (0, 7.0, 0)), (24, (0, 1.5, 0))]})
+    # 6. the whirlwind: the blade out flat, a whole turn on his feet (hit all round at 11), then the guard
+    spin0 = P(wind_r, pelvis=(0, 0.6, 0), arm_r=(-1.45, 0.9, 0.35))
+    flat = dict(arm_r=(-1.5, 0.0, 0.25), forearm_r=(-0.05, 0, 0), hand_r=blade, arm_l=(-0.4, 0.0, -0.6), forearm_l=(-0.2, 0, 0),
+                thigh_r=(-0.3, 0, 0.1), shin_r=(0.5, 0, 0), thigh_l=(0.1, 0, -0.1), shin_l=(0.5, 0, 0))
+    turn = [(0, stance()), (5, spin0)]
+    for k, t in enumerate((8, 10, 12, 14)):
+        turn.append((t, P(pelvis=(0, 0.6 - (k + 1) * (2 * B + 0.6) / 4, 0), torso=(0.08, 0.15, 0), chest=(0.05, 0.1, 0), head=(0, -0.1, 0), **flat)))
+    turn += [(17, P(pelvis=(0, -2 * B, 0), torso=(0.1, -0.2, 0), arm_r=(-1.2, -0.6, 0.1), hand_r=blade)), (24, P(pelvis=(0, -2 * B, 0)))]
+    anim("whirl", 24, False, poses_to_keys(turn), {"pelvis": [(0, (0, 1.5, 0)), (5, (0, 3.0, 0)), (12, (0, 2.5, 0)), (24, (0, 1.5, 0))]})
+    # 7. the parry: the blade brought up across in front, the flat towards the blow (held 3..8), and 8. the riposte
+    # from it: a quick cut down and across (hit at 5)
+    guard_up = P(torso=(-0.05, 0.25, 0), chest=(-0.05, 0.15, 0), head=(-0.05, -0.25, 0),
+                 arm_r=(-1.7, 0.45, 0.2), forearm_r=(-0.9, 0, 0), hand_r=(0.2, 0.9, 1.2), arm_l=(-0.4, -0.2, -0.25), forearm_l=(-0.5, 0, 0),
+                 thigh_r=(-0.45, 0.1, 0.08), shin_r=(0.6, 0, 0), thigh_l=(0.25, -0.1, -0.1), shin_l=(0.5, 0, 0))
+    anim("parry", 10, False, poses_to_keys([(0, stance()), (3, guard_up), (8, guard_up), (10, guard_up)]),
+         {"pelvis": [(0, (0, 1.5, 0)), (3, (0, 2.5, 0)), (10, (0, 2.5, 0))]})
+    anim("riposte", 16, False, poses_to_keys([(0, guard_up), (2, P(guard_up, arm_r=(-2.0, 0.6, 0.3))), (5, diag_l), (8, low_l), (16, stance())]),
+         {"pelvis": [(0, (0, 2.5, 0)), (5, (0, 4.0, 0)), (16, (0, 1.5, 0))]})
+    # 9. the deflection: a short flick of the blade across his front (an arrow knocked aside)
+    flick = P(arm_r=(-1.25, -0.35, 0.05), forearm_r=(-0.5, 0, 0), hand_r=(0.7, -0.6, 0.4), torso=(0.05, -0.15, 0))
+    anim("deflect", 9, False, poses_to_keys([(0, stance()), (3, flick), (9, stance())]))
+    # 10. the water blade: low on his right, a great rising sweep across, the wave leaves the blade at 12
+    sweep_lo = P(pelvis=(0, 0.45, 0), torso=(0.25, 0.6, 0), chest=(0.15, 0.4, 0), head=(-0.15, -0.55, 0),
+                 arm_r=(-0.3, 0.9, 0.55), forearm_r=(-0.2, 0, 0), hand_r=blade, arm_l=(-0.7, -0.4, -0.3),
+                 thigh_r=(-0.3, 0.1, 0.1), shin_r=(0.85, 0, 0), thigh_l=(0.25, -0.1, -0.1), shin_l=(0.85, 0, 0))
+    sweep_hi = P(pelvis=(0, -0.4, 0), torso=(-0.1, -0.6, 0), chest=(-0.1, -0.4, 0), head=(-0.1, 0.5, 0),
+                 arm_r=(-2.3, -0.7, -0.2), forearm_r=(-0.05, 0, 0), hand_r=blade, arm_l=(-0.2, 0.3, -0.5),
+                 thigh_r=(-0.7, 0.0, 0.1), shin_r=(0.5, 0, 0), thigh_l=(0.35, 0, -0.1), shin_l=(0.3, 0, 0))
+    anim("wave", 24, False, poses_to_keys([(0, stance()), (8, sweep_lo), (12, sweep_hi), (15, sweep_hi), (24, stance())]),
+         {"pelvis": [(0, (0, 1.5, 0)), (8, (0, 5.0, 0)), (12, (0, 0.5, 0)), (24, (0, 1.5, 0))]})
+    # 11. the dash: he sinks low, the sabre drawn back along his side, the left hand reaching towards the foe, the
+    # aura gathering (held, trembling, while he charges); 12. the rush: bent forward, the point first, held while
+    # he flies at his foe; 13. the blow on arrival (hit at 3) and back up into the guard
+    crouch = P(pelvis=(0, 0.5, 0), torso=(0.45, 0.35, 0), chest=(0.2, 0.25, 0), head=(-0.55, -0.45, 0),
+               arm_r=(0.45, 0.6, 0.4), forearm_r=(-0.4, 0, 0), hand_r=(1.4, -1.5, 0.2), arm_l=(-1.45, -0.25, -0.2), forearm_l=(-0.1, 0, 0),
+               fingers_l=(0.2, 0, 0), thigh_r=(-0.85, 0.15, 0.1), shin_r=(1.5, 0, 0), foot_r=(-0.3, 0, 0),
+               thigh_l=(0.25, -0.15, -0.15), shin_l=(1.2, 0, 0), foot_l=(-0.7, 0, 0))
+    crouch2 = P(crouch, chest=(0.24, 0.27, 0), arm_l=(-1.5, -0.22, -0.2), head=(-0.58, -0.43, 0))
+    anim("dash_charge", 24, False, poses_to_keys([(0, stance()), (8, crouch), (12, crouch2), (16, crouch), (20, crouch2), (24, crouch)]),
+         {"pelvis": [(0, (0, 1.5, 0)), (8, (0, 9.0, 0)), (24, (0, 9.0, 0))]})
+    rush = P(pelvis=(0, 0.1, 0), torso=(0.7, 0.05, 0), chest=(0.25, 0.0, 0), head=(-0.85, 0.0, 0),
+             arm_r=(-2.35, 0.1, 0.05), forearm_r=(-0.05, 0, 0), hand_r=(1.55, -1.5, 0), arm_l=(0.1, 0.0, -0.35), forearm_l=(-0.2, 0, 0),
+             thigh_r=(-0.9, 0.0, 0.05), shin_r=(1.2, 0, 0), foot_r=(0.3, 0, 0), thigh_l=(0.8, 0.0, -0.05), shin_l=(0.6, 0, 0), foot_l=(0.4, 0, 0))
+    anim("dash", 10, False, poses_to_keys([(0, crouch), (4, rush), (10, rush)]),
+         {"pelvis": [(0, (0, 9.0, 0)), (4, (0, 4.0, 0)), (10, (0, 4.0, 0))]})
+    anim("dash_hit", 18, False, poses_to_keys([(0, rush), (3, cut_l), (6, low_l), (18, stance())]),
+         {"pelvis": [(0, (0, 4.0, 0)), (3, (0, 4.0, 0)), (18, (0, 1.5, 0))]})
+    # 14. the maelstrom (second phase): down, a leap with the blade raised in both hands (the server makes him jump,
+    # 7 to 18), the blade driven into the ground on landing (18), the wave going out; up again
+    gather = P(pelvis=(0, 0, 0), torso=(0.35, 0, 0), chest=(0.15, 0, 0), head=(-0.3, 0, 0), arm_r=(0.5, 0.3, 0.3), arm_l=(0.5, -0.3, -0.3),
+               thigh_r=(-0.9, 0.1, 0.1), shin_r=(1.6, 0, 0), foot_r=(-0.6, 0, 0), thigh_l=(-0.9, -0.1, -0.1), shin_l=(1.6, 0, 0), foot_l=(-0.6, 0, 0))
+    leap = P(torso=(-0.2, 0, 0), chest=(-0.2, 0, 0), head=(-0.1, 0, 0), arm_r=(-3.0, 0.0, 0.1), forearm_r=(-0.4, 0, 0), hand_r=(-0.3, 0, 0),
+             arm_l=(-2.9, 0.4, -0.1), forearm_l=(-0.7, 0, 0), fingers_l=(1.1, 0, 0),
+             thigh_r=(-1.0, 0, 0.1), shin_r=(1.4, 0, 0), thigh_l=(-0.6, 0, -0.1), shin_l=(1.6, 0, 0))
+    plunge = P(torso=(0.75, 0, 0), chest=(0.35, 0, 0), head=(-0.5, 0, 0), arm_r=(-0.9, -0.25, 0.0), forearm_r=(-0.1, 0, 0), hand_r=(1.2, 0, 0),
+               arm_l=(-0.85, 0.45, 0.0), forearm_l=(-0.2, 0, 0), fingers_l=(1.1, 0, 0),
+               thigh_r=(-1.2, 0.1, 0.1), shin_r=(1.9, 0, 0), foot_r=(-0.5, 0, 0), thigh_l=(0.1, -0.1, -0.1), shin_l=(1.85, 0, 0), foot_l=(-1.0, 0, 0))
+    anim("maelstrom", 34, False, poses_to_keys([(0, stance()), (6, gather), (11, leap), (15, leap), (18, plunge), (24, plunge), (34, stance())]),
+         {"pelvis": [(0, (0, 1.5, 0)), (6, (0, 11.0, 0)), (11, (0, -3.0, 0)), (15, (0, -2.0, 0)), (18, (0, 16.0, 0)), (24, (0, 16.0, 0)), (34, (0, 1.5, 0))]})
+    # 15. the second phase begins (half his life): he plants the sabre, rises, arms open, the sea answering
+    plant = P(torso=(0.3, 0, 0), chest=(0.15, 0, 0), head=(0.25, 0, 0), arm_r=(-0.9, -0.3, 0.0), forearm_r=(-0.2, 0, 0), hand_r=(1.3, 0, 0),
+              arm_l=(-0.85, 0.4, 0.0), forearm_l=(-0.3, 0, 0), fingers_l=(1.0, 0, 0), thigh_r=(-0.4, 0.1, 0.1), shin_r=(0.6, 0, 0))
+    rise = P(torso=(-0.25, 0, 0), chest=(-0.25, 0, 0), head=(-0.4, 0, 0), arm_r=(-0.9, -0.3, 0.0), forearm_r=(-0.2, 0, 0), hand_r=(1.3, 0, 0),
+             arm_l=(-0.4, 0.0, -1.3), forearm_l=(-0.2, 0, 0), fingers_l=(0.0, 0, 0), thigh_r=(-0.3, 0.1, 0.1), shin_r=(0.3, 0, 0), thigh_l=(0.1, 0, -0.1), shin_l=(0.2, 0, 0))
+    anim("phase2", 44, False, poses_to_keys([(0, stance()), (8, plant), (18, plant), (28, rise), (36, rise), (44, stance())]),
+         {"pelvis": [(0, (0, 1.5, 0)), (8, (0, 6.0, 0)), (18, (0, 6.0, 0)), (28, (0, 0.0, 0)), (36, (0, 0.0, 0)), (44, (0, 1.5, 0))]})
 
 
 def smooth(u):

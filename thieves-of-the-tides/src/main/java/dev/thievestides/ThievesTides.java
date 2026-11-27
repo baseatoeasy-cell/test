@@ -109,6 +109,10 @@ public class ThievesTides {
     public static final RegistryObject<EntityType<dev.thievestides.entity.SeaLordEntity>> SEA_LORD = ENTITIES.register("sea_lord",
             () -> EntityType.Builder.<dev.thievestides.entity.SeaLordEntity>of(dev.thievestides.entity.SeaLordEntity::new, MobCategory.MONSTER)
                     .sized(1.7F, 5.6F).clientTrackingRange(16).build("sea_lord"));
+    /** The Lord of the Seas' water blade (sent along the ground by a sweep of his sabre). */
+    public static final RegistryObject<EntityType<dev.thievestides.entity.WaterBladeEntity>> WATER_BLADE = ENTITIES.register("water_blade",
+            () -> EntityType.Builder.<dev.thievestides.entity.WaterBladeEntity>of(dev.thievestides.entity.WaterBladeEntity::new, MobCategory.MISC)
+                    .sized(2.6F, 1.8F).clientTrackingRange(10).updateInterval(1).noSummon().build("water_blade"));
     public static final RegistryObject<EntityType<dev.thievestides.entity.TortugaTraderEntity>> TORTUGA_TRADER = ENTITIES.register("tortuga_trader",
             () -> EntityType.Builder.<dev.thievestides.entity.TortugaTraderEntity>of(dev.thievestides.entity.TortugaTraderEntity::new, MobCategory.MISC)
                     .sized(0.6F, 1.95F).clientTrackingRange(10).build("tortuga_trader"));

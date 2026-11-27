@@ -70,14 +70,25 @@ public class SeaLordRenderer extends MobRenderer<SeaLordEntity, SeaLordModel> {
 
     // ------------------------------------------------------------------ the aura
 
-    /** Ribbons of sea water spiralling up around him, rings spreading over the ground; stronger with the level (1-3). */
+    /**
+     * Ribbons of sea water spiralling up around him, rings spreading over the ground; stronger with the level (1-3);
+     * level 4 is his second phase: twice as many ribbons, wider and taller, three rings. While he charges his dash
+     * the ribbons draw in tight and bright about him.
+     */
     private void aura(SeaLordEntity e, int level, float age, PoseStack pose, MultiBufferSource buffers) {
         VertexConsumer vc = buffers.getBuffer(RenderType.eyes(AURA));
         Matrix4f m = pose.last().pose();
         Matrix3f nm = pose.last().normal();
-        float k = level / 3.0F;
+        boolean second = level >= 4;
+        float k = second ? 1.6F : level / 3.0F;
         float fade = e.deathTime > 0 ? Math.max(0.0F, 1.0F - e.deathTime / 40.0F) : 1.0F;
-        int ribbons = 1 + level;
+        int ribbons = second ? 8 : 1 + level;
+        float wide = second ? 1.35F : 1.0F;
+        if (e.action() == SeaLordEntity.DASH_CHARGE) {
+            float u = Math.min(1.0F, e.actionTime(age - e.tickCount) / 20.0F);
+            wide *= 1.0F - 0.35F * u;
+            k += 0.8F * u;
+        }
         for (int rbn = 0; rbn < ribbons; rbn++) {
             float a0 = rbn * Mth.TWO_PI / ribbons + age * 0.045F * (rbn % 2 == 0 ? 1.0F : -0.8F);
             int steps = 44;
@@ -85,7 +96,7 @@ public class SeaLordRenderer extends MobRenderer<SeaLordEntity, SeaLordModel> {
             for (int i = 0; i <= steps; i++) {
                 float u = i / (float) steps;
                 float ang = a0 + u * 3.4F;
-                float r = 1.25F + 0.3F * Mth.sin(u * 5.0F + rbn * 1.3F + age * 0.06F) + 0.15F * u;
+                float r = (1.25F + 0.3F * Mth.sin(u * 5.0F + rbn * 1.3F + age * 0.06F) + 0.15F * u) * wide;
                 float x = Mth.cos(ang) * r, z = Mth.sin(ang) * r;
                 float y = 0.1F + u * (3.3F + 0.8F * k) + 0.12F * Mth.sin(age * 0.08F + rbn + u * 7.0F);
                 float w = (0.05F + 0.13F * Mth.sin(u * Mth.PI)) * (0.7F + 0.3F * k);
@@ -103,9 +114,10 @@ public class SeaLordRenderer extends MobRenderer<SeaLordEntity, SeaLordModel> {
         }
         // rings on the ground, spreading out and fading (one every second)
         if (e.onGround() || e.deathTime > 0) {
-            for (int ring = 0; ring < 2; ring++) {
-                float t = ((age / 30.0F) + ring * 0.5F) % 1.0F;
-                float rad = 0.8F + t * 1.8F;
+            int rings = second ? 3 : 2;
+            for (int ring = 0; ring < rings; ring++) {
+                float t = ((age / 30.0F) + ring / (float) rings) % 1.0F;
+                float rad = (0.8F + t * 1.8F) * wide;
                 float bright = (1.0F - t) * (0.3F + 0.4F * k) * fade;
                 ring(vc, m, nm, rad, 0.12F + t * 0.1F, 0.04F, bright, age);
             }

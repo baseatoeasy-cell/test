@@ -742,34 +742,99 @@ def build_arms(parts):
         build_hand(parts, s, sx, wr, wr + (wr - el).normalized() * 0.3)
 
 
+def hand_frame(sx, wr, tip):
+    """The hand's own axes: along it (wrist to fingertips), towards his body, forward."""
+    a = (tip - wr).normalized()
+    i = Vector((-sx, 0.0, 0.0))
+    i = (i - a * i.dot(a)).normalized()
+    f = a.cross(i) * (-1.0 if sx > 0 else 1.0)
+    if f.y > 0:
+        f = -f
+    return a, i, f
+
+
+def open_hand(part, sx, wr, tip):
+    """A big gloved hand, open and relaxed (V4.3): the palm, four fingers of two joints curling a little towards the
+    palm (the middle one longest), the thumb forward. The palm faces his thigh."""
+    a, i, f = hand_frame(sx, wr, tip)
+    M = Matrix((i, f, a)).transposed()
+    box(part, wr + a * 0.17 + i * 0.01, (0.13, 0.3, 0.3), "glove", rot=M)
+    box(part, wr + a * 0.04, (0.17, 0.27, 0.1), "glove", rot=M)                   # the glove's cuff at the wrist
+    for k, (off, l1, l2) in enumerate(((0.11, 0.15, 0.12), (0.037, 0.165, 0.13), (-0.037, 0.155, 0.12), (-0.11, 0.125, 0.1))):
+        base = wr + a * 0.31 + f * off + i * 0.0
+        curl = 0.3 + 0.06 * k
+        d1 = (a * math.cos(curl) + i * math.sin(curl)).normalized()
+        d2 = (a * math.cos(curl * 3.0) + i * math.sin(curl * 3.0)).normalized()
+        m = base + d1 * l1
+        sweep(part, [base - a * 0.03, m, m + d2 * l2], 0.041, 4, "glove", taper=[1.0, 0.95, 0.82])
+    tb = wr + a * 0.12 + f * 0.15 + i * 0.04
+    t1 = tb + (a * 0.55 + f * 0.7 + i * 0.25).normalized() * 0.13
+    t2 = t1 + (a * 0.85 + f * 0.25 + i * 0.45).normalized() * 0.12
+    sweep(part, [tb, t1, t2], 0.045, 4, "glove", taper=[1.0, 0.95, 0.82])
+
+
+def fist_on_grip(part, sx, wr, tip, grip):
+    """The right hand closed on Brise-Horizon's grip (along y through `grip`): the palm outside, four fingers round
+    the grip from below to his side of it, the thumb over the top. Shown only with the sabre in hand (V4.3)."""
+    a, i, f = hand_frame(sx, wr, tip)
+    g = Vector((0.0, 1.0, 0.0))
+    ia = (i - g * i.dot(g)).normalized()
+    aa = (a - g * a.dot(g) - ia * a.dot(ia)).normalized()
+    M = Matrix((ia, g, aa)).transposed()
+    box(part, grip - ia * 0.11 - aa * 0.05, (0.12, 0.33, 0.27), "glove", rot=M)    # the palm, outside the grip
+    box(part, wr + a * 0.04, (0.17, 0.27, 0.1), "glove", rot=Matrix((i, f, a)).transposed())
+    rho = 0.068 + 0.044
+
+    def at(theta, y, r=rho):
+        th = math.radians(theta)
+        return grip + ia * (-r * math.cos(th)) + aa * (r * math.sin(th)) + g * y
+    for k in range(4):
+        y = -0.115 + k * 0.077
+        end = 205 - 12 * (k == 3)
+        pts = [at(th, y, rho + (0.03 if th < 30 else 0.0)) for th in (-10, 40, 95, 150, end)]
+        sweep(part, pts, 0.042, 4, "glove", taper=[1.0, 1.05, 1.0, 0.95, 0.85])
+    thumb = [at(th, y, rho + 0.03) for th, y in ((300, -0.12), (262, -0.15), (225, -0.16))]
+    sweep(part, [grip - ia * 0.12 - aa * 0.1 + g * (-0.1)] + thumb, 0.046, 4, "glove", taper=[1.0, 1.0, 0.95, 0.85])
+
+
 def build_hand(parts, s, sx, wr, tip):
-    """Big gloved hands: the right one closed (on the sabre's grip, along y), the left open like a claw."""
-    axis = (tip - wr).normalized()
-    R = Matrix.Rotation(math.atan2(axis.x, -axis.z), 3, "Y")
+    """Big gloved hands, open and relaxed (V4.3, Alexandre: open, the right one closing on the sabre): the right hand
+    is in the mesh twice, open (palm_r, shown with the sabre sheathed) and closed on the grip (fist_r, with the sabre
+    in hand); the left one is open, its fingers on their own bone to close them (the two-handed cuts)."""
     if s == "r":
-        Hd = Part("hand_r", rigid("hand_r"))
-        c = wr + axis * 0.17
-        box(Hd, c, (0.38, 0.46, 0.4), "glove", rot=R)
-        for k in range(4):
-            y = -0.17 + k * 0.113
-            box(Hd, c + R @ Vector((sx * -0.16, y, -0.11)), (0.14, 0.1, 0.18), "glove", rot=R)
-        box(Hd, c + R @ Vector((sx * -0.02, -0.25, 0.07)), (0.14, 0.12, 0.13), "glove", rot=R)
-        parts.append(Hd)
+        parts.append(Part("hand_r", rigid("hand_r")))
+        Op = Part("palm_r", rigid("palm_r"))
+        open_hand(Op, sx, wr, tip)
+        parts.append(Op)
+        Fi = Part("fist_r", rigid("fist_r"))
+        fist_on_grip(Fi, sx, wr, tip, sabre_grip())
+        parts.append(Fi)
     else:
         Hd = Part("hand_l", rigid("hand_l"))
-        c = wr + axis * 0.12
-        box(Hd, c, (0.24, 0.46, 0.36), "glove", rot=R)
+        a, i, f = hand_frame(sx, wr, tip)
+        M = Matrix((i, f, a)).transposed()
+        box(Hd, wr + a * 0.17 + i * 0.01, (0.13, 0.3, 0.3), "glove", rot=M)
+        box(Hd, wr + a * 0.04, (0.17, 0.27, 0.1), "glove", rot=M)
+        tb = wr + a * 0.12 + f * 0.15 + i * 0.04
+        t1 = tb + (a * 0.55 + f * 0.7 + i * 0.25).normalized() * 0.13
+        t2 = t1 + (a * 0.85 + f * 0.25 + i * 0.45).normalized() * 0.12
+        sweep(Hd, [tb, t1, t2], 0.045, 4, "glove", taper=[1.0, 0.95, 0.82])
         parts.append(Hd)
         Fg = Part("fingers_l", rigid("fingers_l"))
-        for k in range(4):
-            y = -0.17 + k * 0.113
-            base = c + R @ Vector((0.0, y, -0.17))
-            mid = base + R @ Vector((-0.05 * sx, 0, -0.2))
-            end = mid + R @ Vector((-0.11 * sx, 0, -0.14))
-            sweep(Fg, [base, mid, end], 0.055, 4, "glove")
-        tb = c + R @ Vector((-0.09 * sx, -0.24, 0.0))
-        sweep(Fg, [tb, tb + R @ Vector((-0.12 * sx, -0.12, -0.11)), tb + R @ Vector((-0.17 * sx, -0.14, -0.24))], 0.056, 4, "glove")
+        for k, (off, l1, l2) in enumerate(((0.11, 0.15, 0.12), (0.037, 0.165, 0.13), (-0.037, 0.155, 0.12), (-0.11, 0.125, 0.1))):
+            base = wr + a * 0.31 + f * off
+            curl = 0.3 + 0.06 * k
+            d1 = (a * math.cos(curl) + i * math.sin(curl)).normalized()
+            d2 = (a * math.cos(curl * 3.0) + i * math.sin(curl * 3.0)).normalized()
+            m = base + d1 * l1
+            sweep(Fg, [base - a * 0.03, m, m + d2 * l2], 0.041, 4, "glove", taper=[1.0, 0.95, 0.82])
         parts.append(Fg)
+
+
+def sabre_grip():
+    """Where the right fist holds the grip: the sabre's own frame is placed so that the middle of its grip is here."""
+    wr, el = WR["r"], EL["r"]
+    return wr + (wr - el).normalized() * 0.14
 
 
 # ---------------------------------------------------------------------- legs and boots
@@ -894,6 +959,7 @@ def build_skirts(parts):
 BLADE_L = 2.1
 
 
+SABRE_GRIP_MID = 0.3                                       # from the guard to the middle of the grip
 HILT = Vector((0.47, -0.56, 2.96))                        # the sheathed hilt, in front of his left hip
 SCAB_DIR = Vector((0.26, 0.2, -1.0))                       # the scabbard hangs down, a little out and back
 
@@ -977,7 +1043,8 @@ def build_weapons(parts):
     axis = (wr - el).normalized()
     fist = wr + axis * 0.14
     S = Part("sabre", rigid("sabre"))
-    build_sabre(S, Matrix.Translation(fist) @ Matrix.Rotation(0.0, 4, "X"))
+    # V4.3: the middle of the grip (0.3 behind the guard) in the fist, not the guard
+    build_sabre(S, Matrix.Translation(fist + Vector((0.0, -SABRE_GRIP_MID, 0.0))))
     parts.append(S)
     # sheathed on the left hip: hilt up by the belt, the blade down and back in its scabbard
     hilt = HILT
@@ -1040,7 +1107,11 @@ def define_bones():
         B["foot_" + s] = (tuple(AN[s]), (AN[s].x, -0.55, 0.12), "shin_" + s)
     wl, el = WR["l"], EL["l"]
     axis = (wl - el).normalized()
-    B["fingers_l"] = (tuple(wl + axis * 0.24), tuple(wl + axis * 0.5), "hand_l")
+    B["fingers_l"] = (tuple(wl + axis * 0.31), tuple(wl + axis * 0.55), "hand_l")
+    wr_, er_ = WR["r"], EL["r"]
+    ar = (wr_ - er_).normalized()
+    B["palm_r"] = (tuple(wr_ + ar * 0.02), tuple(wr_ + ar * 0.3), "hand_r")
+    B["fist_r"] = (tuple(wr_ + ar * 0.02), tuple(wr_ + ar * 0.25), "hand_r")
     for name, (in0, in1), out_a, hem_in, hem_out, extra, swing in PANELS:
         mid = math.radians(((in0 + in1) / 2 + out_a) / 2)
         L = TOP - min(hem_in, hem_out)
