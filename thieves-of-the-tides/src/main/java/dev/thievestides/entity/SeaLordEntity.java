@@ -141,6 +141,9 @@ public class SeaLordEntity extends Monster {
         targetSelector.addGoal(1, new HurtByTargetGoal(this));
         targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false,
                 e -> !calm && e instanceof Player p && !p.isCreative() && !p.isSpectator()));
+        // a pirate: the Navy (sailors, officers) is cut down on sight, but not their prisoners
+        targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, NavyEntity.class, 5, true, false,
+                e -> !calm && e instanceof NavyEntity n && !n.prisoner()));
     }
 
     // ------------------------------------------------------------------ state
@@ -448,6 +451,7 @@ public class SeaLordEntity extends Monster {
     private boolean isFoeToHit(LivingEntity e) {
         if (e == this || !e.isAlive()) return false;
         if (e instanceof Player p && (p.isCreative() || p.isSpectator())) return false;
+        if (e instanceof NavyEntity n && n.prisoner()) return false;
         return !(e instanceof PirateEntity) || getTarget() == e;
     }
 

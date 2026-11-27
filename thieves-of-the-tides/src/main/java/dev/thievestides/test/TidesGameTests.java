@@ -134,6 +134,19 @@ public class TidesGameTests {
         });
     }
 
+    /** A pirate (27/11): he goes for the Navy on sight, no player about, and cuts down a swordsman and an officer. */
+    @GameTest(template = "test_basin", timeoutTicks = 500)
+    public static void seaLordHuntsTheNavy(GameTestHelper h) {
+        for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) h.setBlock(x, 0, z, Blocks.STONE);
+        dev.thievestides.entity.SeaLordEntity lord = h.spawn(ThievesTides.SEA_LORD.get(), 3.5F, 1.0F, 3.5F);
+        var sailor = h.spawn(ThievesTides.NAVY_SWORDSMAN.get(), 12.5F, 1.0F, 12.5F);
+        var officer = h.spawn(ThievesTides.NAVY_OFFICER.get(), 12.5F, 1.0F, 4.5F);
+        h.succeedWhen(() -> {
+            h.assertFalse(sailor.isAlive(), "the swordsman still stands (target: " + lord.getTarget() + ")");
+            h.assertFalse(officer.isAlive(), "the officer still stands (target: " + lord.getTarget() + ")");
+        });
+    }
+
     /** The dash (27/11): a foe out of reach up on a pillar is reached all the same, and cut. */
     @GameTest(template = "test_basin", timeoutTicks = 400)
     public static void seaLordDashReachesAFoeUpHigh(GameTestHelper h) {
