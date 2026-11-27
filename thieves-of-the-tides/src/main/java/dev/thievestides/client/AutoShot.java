@@ -32,7 +32,10 @@ import java.util.List;
 /**
  * Pictures of the mod in the game, taken on its own by the CI (gradlew runClient -Pautoshot=1 under a virtual screen):
  * a flat world is made, the Lord of the Seas stands there beside Copix, Copix sits on his throne further on, and the
- * camera goes round them (day, night with the aura and the sabre out), a screenshot each time; then the game quits.
+ * camera goes round them (day, night with the aura and the sabre out), a screenshot each time. Then a short film:
+ * another Lord, seen in profile, stands, walks, runs and stops (the game is paused and the film's own clock moves him
+ * 1/60 of a second a frame, every frame written to run/screenshots/seq/, so the film is smooth however slow the
+ * virtual screen draws; the CI makes an MP4 of it). Then the game quits.
  * Only when the system property thieves_tides.autoshot is set.
  */
 public final class AutoShot {
@@ -41,7 +44,15 @@ public final class AutoShot {
     private final List<Shot> shots = new ArrayList<>();
     private int ticks, state, index, wait;
     private BlockPos origin;
-    private SeaLordEntity lord;
+    private SeaLordEntity lord, walker;
+    /** The film: its clock (ticks), its frame count, the walker's path (x at each tick of the film, by integrating the speed). */
+    private double filmT;
+    private int frame;
+    private double[] pathX;
+    private java.lang.reflect.Field pausePartial;
+    private java.io.File seqDir;
+    static final int FILM_TICKS = 240;
+    static final double FILM_Z = -14.0, FILM_X0 = -22.0;
 
     public static void init() {
         String p = System.getProperty("thieves_tides.autoshot", "");
@@ -86,7 +97,7 @@ public final class AutoShot {
                 case 2 -> {
                     if (--wait > 0) return;
                     if (index >= shots.size()) {
-                        quit(mc, "all pictures taken");
+                        startFilm(mc);
                         return;
                     }
                     Shot s = shots.get(index);
@@ -124,6 +135,29 @@ public final class AutoShot {
                     state = 2;
                     wait = 5;
                 }
+                case 4 -> {
+                    // the walker is there: pause the game (an invisible pause screen), then the frames come by RenderTickEvent
+                    if (--wait > 0) return;
+                    if (walker != null && mc.level != null) {
+                        var e = mc.level.getEntity(walker.getId());
+                        if (e instanceof SeaLordEntity c) walker = c;
+                    }
+                    if (walker == null || walker.level() != mc.level) {
+                        quit(mc, "the walker never showed up");
+                        return;
+                    }
+                    mc.setScreen(new Freeze());
+                    state = 5;
+                    wait = 10;
+                }
+                case 5 -> {
+                    if (--wait > 0 || !mc.isPaused()) return;
+                    log("film: paused, " + FILM_TICKS + " ticks at 60 frames a second");
+                    filmT = 0.0;
+                    frame = 0;
+                    state = 6;
+                }
+                case 7 -> quit(mc, "all pictures taken, film of " + frame + " frames");
                 default -> {
                 }
             }
@@ -131,6 +165,141 @@ public final class AutoShot {
             log("failed: " + ex);
             ex.printStackTrace();
             quit(mc, "error");
+        }
+    }
+
+    // ------------------------------------------------------------------ the film
+
+    /** An empty pause screen: the game stops ticking (the server too) but goes on drawing the world, with nothing over it. */
+    private static final class Freeze extends net.minecraft.client.gui.screens.Screen {
+        Freeze() {
+            super(net.minecraft.network.chat.Component.empty());
+        }
+
+        @Override
+        public boolean isPauseScreen() {
+            return true;
+        }
+
+        @Override
+        public void render(net.minecraft.client.gui.GuiGraphics g, int mx, int my, float partial) {
+        }
+
+        @Override
+        public void renderBackground(net.minecraft.client.gui.GuiGraphics g) {
+        }
+    }
+
+    /** His speed in blocks a tick at tick t of the film: standing, walking, running, stopping, standing. */
+    static double filmSpeed(double t) {
+        double walk = 0.105, run = 0.28;
+        if (t < 40) return 0.0;
+        if (t < 55) return walk * smooth((t - 40) / 15.0);
+        if (t < 110) return walk;
+        if (t < 125) return walk + (run - walk) * smooth((t - 110) / 15.0);
+        if (t < 175) return run;
+        if (t < 192) return run * (1.0 - smooth((t - 175) / 17.0));
+        return 0.0;
+    }
+
+    private static double smooth(double u) {
+        u = Math.max(0.0, Math.min(1.0, u));
+        return u * u * (3.0 - 2.0 * u);
+    }
+
+    private void startFilm(Minecraft mc) throws Exception {
+        pathX = new double[FILM_TICKS * 30 + 2];
+        double x = 0.0, dt = 1.0 / 30.0;
+        for (int i = 0; i < pathX.length; i++) {
+            pathX[i] = x;
+            x += filmSpeed(i * dt) * dt;
+        }
+        pausePartial = Minecraft.class.getDeclaredField("pausePartialTick");
+        pausePartial.setAccessible(true);
+        seqDir = new java.io.File(mc.gameDirectory, "screenshots/seq");
+        seqDir.mkdirs();
+        MinecraftServer server = mc.getSingleplayerServer();
+        server.execute(() -> {
+            ServerLevel level = server.overworld();
+            level.setDayTime(6000L);
+            level.getEntities(net.minecraft.world.entity.EntityType.SLIME, e -> true).forEach(net.minecraft.world.entity.Entity::discard);
+            if (lord != null) lord.setAura(1);
+            SeaLordEntity w = ThievesTides.SEA_LORD.get().create(level);
+            place(level, w, origin.getX() + 0.5 + FILM_X0, origin.getY(), origin.getZ() + 0.5 + FILM_Z);
+            w.setYRot(-90.0F);
+            w.setYBodyRot(-90.0F);
+            w.setYHeadRot(-90.0F);
+            walker = w;
+        });
+        var p = mc.player;
+        if (p != null) p.setPos(origin.getX() + 0.5 + FILM_X0, origin.getY() + 1.3, origin.getZ() + 0.5 + FILM_Z + 11.0);
+        state = 4;
+        wait = 60;
+    }
+
+    private double filmX(double t) {
+        double f = Math.max(0.0, t * 30.0);
+        int i = Math.min(pathX.length - 2, (int) f);
+        return pathX[i] + (pathX[i + 1] - pathX[i]) * (f - i);
+    }
+
+    /** Before each frame of the film: put the walker and the camera where the film's clock says, as the game would draw them. */
+    @SubscribeEvent
+    public void frameStart(TickEvent.RenderTickEvent event) {
+        if (event.phase != TickEvent.Phase.START || state != 6) return;
+        Minecraft mc = Minecraft.getInstance();
+        try {
+            int whole = (int) Math.floor(filmT);
+            pausePartial.setFloat(mc, (float) (filmT - whole));
+            double x = origin.getX() + 0.5 + FILM_X0 + filmX(filmT), y = origin.getY(), z = origin.getZ() + 0.5 + FILM_Z;
+            SeaLordEntity e = walker;
+            e.tickCount = whole;
+            e.setPos(x, y, z);
+            e.xo = e.xOld = x;
+            e.yo = e.yOld = y;
+            e.zo = e.zOld = z;
+            e.setYRot(-90.0F);
+            e.yRotO = -90.0F;
+            e.yBodyRot = e.yBodyRotO = -90.0F;
+            e.yHeadRot = e.yHeadRotO = -90.0F;
+            e.setXRot(0.0F);
+            e.xRotO = 0.0F;
+            var p = mc.player;
+            if (p != null) {
+                // in profile, from his right, a little above his knees, following him
+                double cx = x, cy = y + 1.3, cz = z + 11.0;
+                p.setPos(cx, cy, cz);
+                p.xo = p.xOld = cx;
+                p.yo = p.yOld = cy;
+                p.zo = p.zOld = cz;
+                p.setYRot(180.0F);
+                p.yRotO = 180.0F;
+                p.setYHeadRot(180.0F);
+                p.yHeadRotO = 180.0F;
+                p.setXRot(4.0F);
+                p.xRotO = 4.0F;
+            }
+        } catch (Exception ex) {
+            log("film failed: " + ex);
+            state = 7;
+        }
+    }
+
+    /** After each frame of the film: write it, move the clock on by 1/60 s. */
+    @SubscribeEvent
+    public void frameEnd(TickEvent.RenderTickEvent event) {
+        if (event.phase != TickEvent.Phase.END || state != 6) return;
+        Minecraft mc = Minecraft.getInstance();
+        try (com.mojang.blaze3d.platform.NativeImage img = Screenshot.takeScreenshot(mc.getMainRenderTarget())) {
+            img.writeToFile(new java.io.File(seqDir, String.format("f%04d.png", frame)));
+        } catch (Exception ex) {
+            log("frame " + frame + " failed: " + ex);
+        }
+        if (frame % 60 == 0) log("film frame " + frame + " at tick " + String.format("%.1f", filmT) + ", speed " + String.format("%.3f", filmSpeed(filmT)));
+        frame++;
+        filmT += 1.0 / 3.0;
+        if (filmT > FILM_TICKS) {
+            state = 7;
         }
     }
 
