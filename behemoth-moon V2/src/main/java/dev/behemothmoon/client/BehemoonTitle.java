@@ -33,7 +33,10 @@ public final class BehemoonTitle {
     public static void show() {
         start = System.currentTimeMillis();
         played = 0;
-        // fireflies rise around you as you set foot on the moon (v2.11.0)
+    }
+
+    /** Fireflies rise around you as you set foot on the moon (v2.11.0). */
+    public static void fireflies() {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level != null && mc.player != null) {
             net.minecraft.util.RandomSource random = mc.level.getRandom();

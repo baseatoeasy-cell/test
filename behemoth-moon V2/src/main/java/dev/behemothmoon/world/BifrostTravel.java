@@ -71,6 +71,13 @@ public final class BifrostTravel {
     private static final int AFTER_ARRIVAL = 200;
     /** Height above the altar where the traveller appears, before coming down slowly in its beam. */
     private static final int ARRIVAL_HEIGHT = 28;
+    /**
+     * On Behemoon the light sets the traveller down from much higher (v2.11.0), above the great jade trees: about ten
+     * seconds of descent with the whole Vale in view.
+     */
+    private static final int MOON_ARRIVAL_HEIGHT = 60;
+    /** Looking a little down at the arrival on Behemoon, so the Vale and its horizon fill the view (degrees). */
+    private static final float MOON_ARRIVAL_PITCH = 16.0F;
     /** Longest the descent may last once the traveller moves (ticks), and in all (a very slow loading screen). */
     private static final int DESCENT_MAX = 400;
     private static final int DESCENT_GIVE_UP = 1800;
@@ -271,7 +278,8 @@ public final class BifrostTravel {
             // gently down the middle of the beam, slower near the end
             double cx = descent.altar.getX() + 0.5 - player.getX();
             double cz = descent.altar.getZ() + 0.5 - player.getZ();
-            double vy = -Mth.clamp(0.06 + height * 0.025, 0.06, 0.55);
+            double vy = descent.toMoon ? -Mth.clamp(0.08 + height * 0.012, 0.08, 0.45) // slower, from higher (v2.11.0)
+                    : -Mth.clamp(0.06 + height * 0.025, 0.06, 0.55);
             player.setDeltaMovement(cx * 0.25, vy, cz * 0.25);
             player.hurtMarked = true;
             player.fallDistance = 0.0F;
@@ -289,8 +297,8 @@ public final class BifrostTravel {
      * the altar where the traveller appears (lower if something built by players stands in the way).
      */
     private static int clearPath(ServerLevel moon, BlockPos altar) {
-        int height = ARRIVAL_HEIGHT;
-        for (int dy = 1; dy <= ARRIVAL_HEIGHT + 3; dy++) {
+        int height = MOON_ARRIVAL_HEIGHT;
+        for (int dy = 1; dy <= MOON_ARRIVAL_HEIGHT + 3; dy++) {
             for (int dx = -1; dx <= 1; dx++) {
                 for (int dz = -1; dz <= 1; dz++) {
                     BlockPos p = altar.offset(dx, dy, dz);
@@ -361,7 +369,8 @@ public final class BifrostTravel {
         ALLOWED.add(player.getUUID());
         ALLOWED_UNTIL.put(player.getUUID(), server.overworld().getGameTime() + 100L);
         try {
-            player.teleportTo(target, altar.getX() + 0.5, altar.getY() + height, altar.getZ() + 0.5, player.getYRot(), player.getXRot());
+            player.teleportTo(target, altar.getX() + 0.5, altar.getY() + height, altar.getZ() + 0.5, player.getYRot(),
+                    toMoon ? MOON_ARRIVAL_PITCH : player.getXRot());
         } finally {
             ALLOWED.remove(player.getUUID());
         }
@@ -379,7 +388,7 @@ public final class BifrostTravel {
         MUST_LEAVE.put(player.getUUID(), server.overworld().getGameTime() + AFTER_ARRIVAL);
         DESCENTS.put(player.getUUID(), new Descent(altar, target.dimension(), toMoon, player.position()));
         ALLOWED_UNTIL.remove(player.getUUID());
-        BMNetwork.bifrost(player, 1);
+        BMNetwork.bifrost(player, toMoon ? 3 : 1); // 3: the film of the arrival on Behemoon (BehemoonArrival)
         target.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 2.0F, 0.8F);
     }
 

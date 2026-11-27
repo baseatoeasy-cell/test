@@ -494,12 +494,14 @@ def write_features():
 CARVERS = {"air": ["minecraft:cave", "minecraft:cave_extra_underground", "minecraft:canyon"]}
 
 
-def biome(name, precipitation, temperature, downfall, sky, fog, water, water_fog, grass, foliage, feats, particle=None):
+def biome(name, precipitation, temperature, downfall, sky, fog, water, water_fog, grass, foliage, feats, particle=None, music=None):
     effects = {"sky_color": sky, "fog_color": fog, "water_color": water, "water_fog_color": water_fog,
                "grass_color": grass, "foliage_color": foliage,
                "mood_sound": {"sound": "minecraft:ambient.cave", "tick_delay": 6000, "block_search_extent": 8, "offset": 2.0}}
     if particle:
         effects["particle"] = particle
+    if music:
+        effects["music"] = {"sound": music, "min_delay": 12000, "max_delay": 24000, "replace_current_music": False}
     write(os.path.join(DATA, "worldgen", "biome", name + ".json"), {
         "has_precipitation": precipitation, "temperature": temperature, "downfall": downfall, "effects": effects,
         "spawners": {}, "spawn_costs": {}, "carvers": CARVERS, "features": feats})
@@ -508,7 +510,8 @@ def biome(name, precipitation, temperature, downfall, sky, fog, water, water_fog
 def biomes():
     # v2.11.0: sky and fog colours from the art director's palettes (the day's middle and horizon): shaders read them
     biome("selenian_vale", True, 0.8, 0.5, 0x86C9D8, 0xBCEBDB, 0x2FD8C8, 0x0F6E66, 0x5FD39A, 0x3FBF8A,
-          features(s9=["jade_giant", "jade_tree", "vale_grass", "vale_tall_plants", "vale_flowers", "vale_water_plants", "vale_moon_pearls"]))
+          features(s9=["jade_giant", "jade_tree", "vale_grass", "vale_tall_plants", "vale_flowers", "vale_water_plants", "vale_moon_pearls"]),
+          music="minecraft:music.overworld.cherry_grove")  # v2.11.0: the Vale has its music (it rises at the arrival)
     biome("regolith_seas", False, 0.9, 0.0, 0xB19EBF, 0xE3B18E, 0x9B6BFF, 0x3A2070, 0x8A78A8, 0x8E5CD6,
           features(s9=["crescent_tree", "violet_tuft"]))
     ash = {"options": {"type": "minecraft:ash"}, "probability": 0.012}

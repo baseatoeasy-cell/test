@@ -69,6 +69,8 @@ public final class SkyShots {
     private static int idle;
     private static float yaw, pitch;
     private static boolean aiming;
+    /** A step that waits for something sets this: it runs again on the next tick, without waiting frames. */
+    private static boolean polling;
     private static long started;
     private static PrintWriter report;
     private static final Vec3[] SITES = new Vec3[4];
@@ -156,7 +158,8 @@ public final class SkyShots {
                     BehemothMoon.LOGGER.error("[SkyShots] step failed", t);
                     waitTicks = 5;
                 }
-                waitFrames = 4;
+                waitFrames = polling ? 0 : 4;
+                polling = false;
             }
             case 4 -> {
                 if (--waitTicks <= 0) {
@@ -258,6 +261,7 @@ public final class SkyShots {
             log("quick plan: " + STEPS.size() + " steps");
             return;
         }
+        arrivalFilm();
         long sunrise = dayTimeForSun(22000, 24000, 0.04F);
         long sunset = dayTimeForSun(11500, 13500, 0.0F);
         long[] times = {sunrise, 3500, sunset, 18000};
@@ -363,6 +367,70 @@ public final class SkyShots {
 
         }
         log("plan: " + STEPS.size() + " steps");
+    }
+
+    /**
+     * The arrival as a player lives it: up the light from the Overworld (as with the command), then the film of the
+     * landing on the Vale, photographed at five moments, with the screen shown (bars, title).
+     */
+    private static void arrivalFilm() {
+        STEPS.add(mc2 -> setTime(mc2, BASE_DAY + 2500));
+        STEPS.add(mc2 -> {
+            MinecraftServer server = mc2.getSingleplayerServer();
+            server.executeBlocking(() -> {
+                ServerPlayer player = server.getPlayerList().getPlayers().isEmpty() ? null : server.getPlayerList().getPlayers().get(0);
+                if (player != null) {
+                    player.getAbilities().flying = false;
+                    player.getAbilities().mayfly = false;
+                    player.onUpdateAbilities();
+                    BifrostTravel.sendNow(player);
+                }
+            });
+            if (mc2.player != null) {
+                mc2.player.getAbilities().flying = false;
+            }
+            aiming = false;
+            mc2.options.hideGui = false;
+            log("arrival: sent up the light");
+            return 10;
+        });
+        STEPS.add(untilFilm(0, 0.0F, "the light"));
+        STEPS.add(untilFilm(1, 0.3F, "the world loaded"));
+        STEPS.add(mc2 -> shot(mc2, "arrival_1_light"));
+        STEPS.add(untilFilm(1, 1.9F, "the light opening"));
+        STEPS.add(mc2 -> shot(mc2, "arrival_2_reveal"));
+        STEPS.add(untilFilm(1, 4.0F, "the title"));
+        STEPS.add(mc2 -> shot(mc2, "arrival_3_title"));
+        STEPS.add(untilFilm(1, 7.0F, "the descent"));
+        STEPS.add(mc2 -> shot(mc2, "arrival_4_descent"));
+        STEPS.add(untilFilm(2, 0.35F, "the landing"));
+        STEPS.add(mc2 -> shot(mc2, "arrival_5_landed"));
+        STEPS.add(mc2 -> {
+            log("arrival: film stage " + BehemoonArrival.filmStage() + ", player at " + (mc2.player == null ? "?" : mc2.player.blockPosition().toShortString()));
+            mc2.options.hideGui = true;
+            return 40;
+        });
+    }
+
+    /** Waits (up to 90 s) until the film of the arrival reaches that stage and that many seconds into it. */
+    private static Step untilFilm(int filmStage, float seconds, String what) {
+        long[] deadline = {0L};
+        return mc2 -> {
+            long now = System.currentTimeMillis();
+            if (deadline[0] == 0L) {
+                deadline[0] = now + 90_000L;
+            }
+            int at = BehemoonArrival.filmStage();
+            boolean reached = filmStage == 0 ? at >= 0 : at > filmStage || at == filmStage && BehemoonArrival.filmSeconds() >= seconds;
+            if (!reached && now < deadline[0]) {
+                index--;
+                polling = true;
+                return 0;
+            }
+            log("arrival: " + what + (reached ? "" : " NOT reached (film stage " + at + ")") + " after "
+                    + (now - deadline[0] + 90_000L) + " ms");
+            return 0;
+        };
     }
 
     /** Near that point, a place whose surface really is that land (on land for the lands, on water for the sea). */

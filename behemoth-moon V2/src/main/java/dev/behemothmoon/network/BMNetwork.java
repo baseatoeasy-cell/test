@@ -48,7 +48,10 @@ public final class BMNetwork {
                 Optional.of(NetworkDirection.PLAY_TO_CLIENT));
     }
 
-    /** The light's journey on this player's screen: 0 = the ascent begins, 1 = arrived (the light fades). */
+    /**
+     * The light's journey on this player's screen: 0 = the ascent begins, 1 = arrived (the light fades), 2 = landed on
+     * Behemoon (title, fireflies), 3 = set down above Behemoon (the film of the arrival).
+     */
     public static void bifrost(ServerPlayer player, int mode) {
         CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new BifrostFx(mode));
     }

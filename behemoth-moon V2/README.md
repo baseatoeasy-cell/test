@@ -359,7 +359,13 @@ Tout s'applique **en direct**, sauf les réglages marqués `[WORLD RESTART]` (ch
 - **Captures automatiques en jeu** : un outil de test (inactif en jeu normal, `-Dbehemothmoon.skyshots=true`) et le workflow GitHub « Sky screenshots » lancent le vrai jeu sur un écran virtuel, **sans shader puis avec Oculus + Complementary**, et photographient les 4 terres à l'aube, le jour, au crépuscule et la nuit, les 8 phases de chaque lune, l'Overworld, le titre et une vue sous l'eau.
 - **L'eau du Val** : herbe aquatique sélénienne et corail d'opale (sans lumière), **frondes lumineuses** et **perles de lune** (elles éclairent l'eau) au fond des rivières.
 - **Lucioles** (des lumières, pas des créatures) : la nuit, à ciel ouvert, au-dessus du Val ; elles clignotent doucement. **Bocal en verre** (1 planche au-dessus de 5 verres en U → 2 bocaux) : posé comme une lanterne, ou utilisé dans les airs parmi les lucioles pour en attraper → **bocal à lucioles** (lumière 14, lucioles qui volent dedans ; accroupi main vide pour les relâcher).
-- **Arrivée** : en posant le pied sur la lune, le titre « Behemoon » s'accompagne d'un accord de carillons et de lucioles qui s'élèvent autour de toi.
+- **L'arrivée sur Béhémoon, comme un court film** :
+  - la lumière te dépose désormais **de 60 blocs de haut** (au-dessus des grands arbres de jade), en **une dizaine de secondes**, le regard un peu baissé vers le Val et son horizon ;
+  - le blanc de la lumière **tient tant que le monde charge** (plus rien de raté derrière l'écran de chargement), puis **s'ouvre lentement sur le Val vu du ciel**, quelques dernières traînées de lumière ralentissent ;
+  - **la musique du Val** monte (le Val a maintenant sa musique : celle de la cerisaie du jeu de base), puis **« Behemoon »** apparaît dans le lettrage du mod avec son accord de carillons, pendant la descente ;
+  - **bandes de cinéma** en haut et en bas, et ni barre d'objets, ni cœurs, ni viseur, ni main pendant toute la descente (le chat, les sous-titres et F3 restent) ;
+  - posé sur l'autel : des **lucioles s'élèvent** autour de toi et l'écran revient ;
+  - le retour vers l'Overworld garde l'ancienne lumière.
 - **Rien ne s'ouvre par-dessus l'arrivée** : sur Béhémoon, le mod n'ouvre pas le menu de Paliers que celui-ci affiche de lui-même en entrant dans une nouvelle dimension (« nouvelle dimension ») ou en changeant de dimension avec un palier prêt (« prêt »). Rien n'est modifié dans Paliers : le menu s'ouvre toujours avec sa touche ou sa commande, et la lune compte toujours comme dimension visitée.
 - **Plus de Behemoth Moon ni de Happy Day sur Béhémoon** : leurs messages, effets et brume ne concernent que les joueurs restés en bas ; l'icône de chute lente de la descente est masquée.
 - **Traveler's Titles** n'affiche plus « ??? » en arrivant (son titre de dimension est laissé vide : c'est le titre du mod qui s'affiche) ; le nom du biome reste affiché.
