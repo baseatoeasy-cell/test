@@ -917,9 +917,14 @@ def java_anims(bones):
         out.append("    public static final int %s = %d;" % (n.upper(), i))
     out.append("    public static final int[] LENGTH = {%s};" % ", ".join(str(ANIMS[n]["length"]) for n in names))
     out.append("    public static final boolean[] LOOP = {%s};" % ", ".join("true" if ANIMS[n]["loop"] else "false" for n in names))
-    out.append("    /** Per animation: channels {bone, kind (0 rotation, 1 offset), key count, then t, x, y, z per key}. */")
-    out.append("    public static final float[][] DATA = {")
-    for n in names:
+    out.append("    /**")
+    out.append("     * Per animation: channels {bone, kind (0 rotation, 1 offset), key count, then t, x, y, z per key}. Kept as text and")
+    out.append("     * read once (as numbers in code they would pass the 64 KB a class may have to set itself up).")
+    out.append("     */")
+    out.append("    public static final float[][] DATA = new float[%d][];" % len(names))
+    out.append("")
+    out.append("    static {")
+    for k, n in enumerate(names):
         a = ANIMS[n]
         vals = []
         for kind, table in ((0, a["keys"]), (1, a["offs"])):
@@ -929,8 +934,18 @@ def java_anims(bones):
                 vals += [idx[b], kind, len(keys)]
                 for t, v in keys:
                     vals += [t, v[0], v[1], v[2]]
-        out.append("        {%s}," % ", ".join(("%.4f" % v).rstrip("0").rstrip(".") + "F" for v in vals))
-    out.append("    };")
+        text = ",".join(("%.4f" % v).rstrip("0").rstrip(".") for v in vals)
+        if len(text) > 60000:
+            raise SystemExit("animation %s too long for one string" % n)
+        out.append('        DATA[%d] = floats("%s");' % (k, text))
+    out.append("    }")
+    out.append("")
+    out.append("    private static float[] floats(String text) {")
+    out.append('        String[] parts = text.split(",");')
+    out.append("        float[] out = new float[parts.length];")
+    out.append("        for (int i = 0; i < parts.length; i++) out[i] = Float.parseFloat(parts[i]);")
+    out.append("        return out;")
+    out.append("    }")
     out.append("}")
     return "\n".join(out) + "\n"
 
