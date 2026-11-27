@@ -330,6 +330,27 @@ public final class SkyShots {
                 mc2.options.hideGui = true;
                 return 1;
             });
+            // the fireflies over the prairie at night, and the glowing river from its bank
+            STEPS.add(mc2 -> setTime(mc2, BASE_DAY + 18000));
+            STEPS.add(mc2 -> teleport(mc2, ground(mc2, SITES[0])) ? 220 : 1);
+            STEPS.add(mc2 -> {
+                yaw = 30.0F;
+                pitch = 8.0F;
+                aiming = true;
+                return 60;
+            });
+            STEPS.add(mc2 -> shot(mc2, "vale_fireflies"));
+            if (water != null) {
+                STEPS.add(mc2 -> teleport(mc2, water.add(0, 5.5, 0)) ? 160 : 1);
+                STEPS.add(mc2 -> {
+                    yaw = 0.0F;
+                    pitch = 55.0F;
+                    aiming = true;
+                    return 20;
+                });
+                STEPS.add(mc2 -> shot(mc2, "vale_river_night"));
+            }
+            STEPS.add(mc2 -> setTime(mc2, BASE_DAY + 3500));
             if (water != null) {
                 STEPS.add(mc2 -> teleport(mc2, water) ? 120 : 1);
                 STEPS.add(mc2 -> {
@@ -385,6 +406,20 @@ public final class SkyShots {
         BehemoonSky.snapLands();
         log("teleported to " + (int) to.x + " " + (int) to.y + " " + (int) to.z + " ok=" + ok[0]);
         return ok[0];
+    }
+
+    /** Standing on the ground there (eyes at 1.6 blocks). */
+    private static Vec3 ground(Minecraft mc, Vec3 near) {
+        MinecraftServer server = mc.getSingleplayerServer();
+        Vec3[] out = {near};
+        server.executeBlocking(() -> {
+            ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+            if (moon != null) {
+                int y = moon.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) Math.floor(near.x), (int) Math.floor(near.z));
+                out[0] = new Vec3(near.x, y + 0.1, near.z);
+            }
+        });
+        return out[0];
     }
 
     private static int setTime(Minecraft mc, long dayTime) {
