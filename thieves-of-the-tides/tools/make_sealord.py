@@ -847,6 +847,27 @@ def build_anims():
                thigh_r=(-1.2, 0.1, 0.1), shin_r=(1.9, 0, 0), foot_r=(-0.5, 0, 0), thigh_l=(0.1, -0.1, -0.1), shin_l=(1.85, 0, 0), foot_l=(-1.0, 0, 0))
     anim("maelstrom", 34, False, poses_to_keys([(0, stance()), (6, gather), (11, leap), (15, leap), (18, plunge), (24, plunge), (34, stance())]),
          {"pelvis": [(0, (0, 1.5, 0)), (6, (0, 11.0, 0)), (11, (0, -3.0, 0)), (15, (0, -2.0, 0)), (18, (0, 16.0, 0)), (24, (0, 16.0, 0)), (34, (0, 1.5, 0))]})
+    # 16. (V4.4) the rum barrel: the left hand reaches behind his back, brings a barrel round (shown 12..54), lifts it
+    # to his mouth, the head going back, three long gulps, he throws it away to his left and wipes his beard with
+    # the back of his wrist. The sabre stays low in the right hand. Healed at 46 (SeaLordEntity).
+    low_r = dict(arm_r=(-0.2, 0.1, 0.14), forearm_r=(-0.35, 0, 0), hand_r=(0.5, 0, 0))
+    behind = P(torso=(0.04, -0.25, 0), chest=(0.02, -0.15, 0), head=(0.0, 0.2, 0), arm_l=(0.95, 0.3, -0.35), forearm_l=(-0.9, 0, 0),
+               hand_l=(0.3, 0, 0), fingers_l=(0.8, 0, 0), **low_r)
+    bring = P(torso=(0.0, 0.05, 0), chest=(0.0, 0.05, 0), head=(0.1, -0.1, 0), arm_l=(-0.95, 0.35, -0.25), forearm_l=(-1.15, 0, 0),
+              hand_l=(0.0, 0.0, 0.0), fingers_l=(1.1, 0, 0), **low_r)
+    # (the drinking arm fitted in Blender: the tap at his mouth, the barrel tipped up in front of him)
+    lift = P(torso=(-0.08, 0.0, 0), chest=(-0.18, 0.0, 0), neck=(-0.25, 0, 0), head=(-0.5, 0.05, 0),
+             arm_l=(-1.59, 0.24, -0.14), forearm_l=(-0.73, 0, 0), hand_l=(-1.43, 0.36, -0.49), fingers_l=(1.1, 0, 0), **low_r)
+    gulp1 = P(lift, head=(-0.56, 0.05, 0), arm_l=(-1.64, 0.24, -0.14))
+    gulp2 = P(lift, head=(-0.47, 0.05, 0), arm_l=(-1.56, 0.24, -0.14))
+    tip = P(lift, chest=(-0.24, 0, 0), head=(-0.64, 0.05, 0), arm_l=(-1.78, 0.24, -0.12), hand_l=(-1.58, 0.36, -0.49))
+    toss = P(torso=(0.05, -0.2, 0), chest=(0.05, -0.15, 0), head=(0.05, 0.35, 0), arm_l=(-1.2, -0.5, -1.0), forearm_l=(-0.3, 0, 0),
+             hand_l=(0.0, 0, 0), fingers_l=(0.1, 0, 0), **low_r)
+    wipe = P(torso=(0.06, 0.1, 0), chest=(0.05, 0.05, 0), head=(0.05, -0.25, 0), arm_l=(-1.45, 0.75, 0.15), forearm_l=(-1.95, 0, 0),
+             hand_l=(0.3, 0, 0.2), fingers_l=(0.7, 0, 0), **low_r)
+    anim("drink", 70, False, poses_to_keys([(0, stance()), (8, behind), (14, bring), (22, lift), (28, gulp1), (33, gulp2), (38, gulp1),
+                                            (44, tip), (48, lift), (54, toss), (61, wipe), (64, wipe), (70, stance())]),
+         {"pelvis": [(0, (0, 1.5, 0)), (8, (0, 1.0, 0)), (22, (0, 0.5, 0)), (44, (0, 0.2, 0)), (54, (0, 1.5, 0)), (70, (0, 1.5, 0))]})
     # 15. the second phase begins (half his life): he plants the sabre, rises, arms open, the sea answering
     plant = P(torso=(0.3, 0, 0), chest=(0.15, 0, 0), head=(0.25, 0, 0), arm_r=(-0.9, -0.3, 0.0), forearm_r=(-0.2, 0, 0), hand_r=(1.3, 0, 0),
               arm_l=(-0.85, 0.4, 0.0), forearm_l=(-0.3, 0, 0), fingers_l=(1.0, 0, 0), thigh_r=(-0.4, 0.1, 0.1), shin_r=(0.6, 0, 0))

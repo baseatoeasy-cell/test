@@ -47,6 +47,35 @@ SEQ = [
     ("stance", 30, 6, None),
 ]
 DASH_DIST = 11.0
+# (V4.4) the rum barrel: drunk twice, from his left front, then in profile (the head going back)
+DRINK = [
+    ("stance", 24, 0, None, 35),
+    ("drink", 70, 6, None, 35),
+    ("stance", 20, 6, None, 35),
+    ("drink", 70, 6, None, 82),
+    ("stance", 24, 6, None, 82),
+]
+KEG_SHOWN = (10.5, 55.0)      # the barrel in his hand between these ticks of the drink
+KEG_THROW = (0.2, 0.08, 0.15)  # then thrown away to his left and behind (blocks per tick, rig space), 0.04 gravity
+
+
+def keg_object(body):
+    """A copy of the barrel's faces as an object of its own, for its flight once thrown."""
+    import bmesh
+    kg = body.vertex_groups["keg"].index
+    keep = {v.index for v in body.data.vertices if any(gg.group == kg and gg.weight > 0.5 for gg in v.groups)}
+    bm = bmesh.new()
+    bm.from_mesh(body.data)
+    bm.verts.ensure_lookup_table()
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.index not in keep], context="VERTS")
+    me = bpy.data.meshes.new("keg_fly")
+    bm.to_mesh(me)
+    for m in body.data.materials:
+        me.materials.append(m)
+    ob = bpy.data.objects.new("keg_fly", me)
+    bpy.context.scene.collection.objects.link(ob)
+    ob.hide_render = True
+    return ob
 
 
 def smooth(u):
@@ -65,12 +94,26 @@ def lerp_pose(a, b, w):
 def main():
     blend, out = sys.argv[1], sys.argv[2]
     fps = int(sys.argv[3]) if len(sys.argv) > 3 else 60
+    film = sys.argv[4] if len(sys.argv) > 4 else "moves"
+    seq = DRINK if film == "drink" else SEQ
     bpy.ops.wm.open_mainfile(filepath=blend)
     body = bpy.data.objects["SeaLord"]
     rig = bpy.data.objects["SeaLordRig"]
     os.makedirs(out, exist_ok=True)
     cam = g.setup((640, 720))
-    g.hide_sabre_in_hand(body, inhand=True)
+    g.hide_sabre_in_hand(body, inhand="drink" if film == "drink" else True)
+    if film == "drink":
+        # two masks: with the barrel shown, and with it hidden too
+        kg = body.vertex_groups["keg"].index
+        hid = body.vertex_groups["_hidden"]
+        both = body.vertex_groups.new(name="_hidden_keg")
+        both.add([v.index for v in body.data.vertices
+                  if any((gg.group == hid.index or gg.group == kg) and gg.weight > 0.5 for gg in v.groups)], 1.0, "REPLACE")
+        fly = keg_object(body)
+        import sealord_model as sm
+        global KEG_PIVOT
+        KEG_PIVOT = tuple(sm.keg_frame()[0])
+        fly_m, fly_v, fly_t = None, None, 0.0
     argv = sys.argv
     sys.argv = [argv[0]]
     import make_sealord as ms
@@ -95,7 +138,9 @@ def main():
     frame = 0
     tick = 0.0
     drag = 0.0
-    for k, (name, n, fade, motion) in enumerate(SEQ):
+    for k, entry in enumerate(seq):
+        name, n, fade, motion = entry[:4]
+        yaw = entry[4] if len(entry) > 4 else 35
         start_pose = last
         start_pos = pos.copy()
         dash_from = None
@@ -167,10 +212,35 @@ def main():
                     rots["coat_%s_%d" % (nm, j)] = (rx, 0.0, az[p] * share)
             rots["hair_back"] = (-lean * 0.6 + drag * 0.35, 0, 0)
             rots["beard_mid"] = (-lean * 0.75, 0, 0)
+            if film == "drink":
+                shown = name == "drink" and KEG_SHOWN[0] <= t < KEG_SHOWN[1]
+                body.modifiers["hide"].vertex_group = "_hidden" if shown else "_hidden_keg"
             pose(rig, rots, offs)
             rig.location = pos
             bpy.context.view_layer.update()
-            g.look(cam, 35, (pos.x, pos.y - 1.0, 2.9), 16.0, pitch=7.0, scale=8.2)
+            if film == "drink":
+                pb = rig.pose.bones["keg"]
+                if name == "drink" and fly_m is None and t >= KEG_SHOWN[1]:
+                    # let go: from where the hand held it, on its own
+                    fly_m = rig.matrix_world @ pb.matrix @ pb.bone.matrix_local.inverted()
+                    fly_v, fly_t = Vector(KEG_THROW), 0.0
+                    fly.hide_render = False
+                if fly_m is not None and not fly.hide_render:
+                    from mathutils import Matrix
+                    tt = fly_t
+                    piv = fly_m @ Vector(KEG_PIVOT)
+                    d = Vector((fly_v.x * tt, fly_v.y * tt, fly_v.z * tt - 0.02 * tt * tt))
+                    spin = Matrix.Translation(piv + d) @ Matrix.Rotation(-0.32 * tt, 4, "Y") @ Matrix.Translation(-piv)
+                    fly.matrix_world = spin @ fly_m
+                    fly_t += 1.0 / sub
+                    if piv.z + d.z < 0.5:
+                        fly.hide_render = True      # it bursts on the deck (wood splinters in the game)
+                if name != "drink":
+                    fly_m = None
+            if film == "drink":
+                g.look(cam, yaw, (pos.x + 0.3, pos.y, 3.3), 16.0, pitch=6.0, scale=6.6)
+            else:
+                g.look(cam, 35, (pos.x, pos.y - 1.0, 2.9), 16.0, pitch=7.0, scale=8.2)
             g.shot(os.path.join(out, "m%04d.png" % frame))
             frame += 1
             tick += 1.0 / sub

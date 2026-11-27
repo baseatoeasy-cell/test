@@ -158,6 +158,18 @@ def paint_mat(name, pos, nrm, attr, texel):
         base[crack] = mixc((70, 220, 200), (120, 255, 235), grain[crack])
         glow[crack] = base[crack]
         return base, glow
+    if name == "keg":
+        # dark oak staves: a darker line between each stave, the grain along them
+        ang = np.arctan2(pos[:, 1], pos[:, 0])
+        stave = (np.floor((ang + np.pi) / (2 * np.pi) * 24).astype(int) % 2)
+        base = mixc((58, 38, 22), (82, 56, 32), grain * 0.6 + blot * 0.4)
+        base[stave == 1] = base[stave == 1] * 0.86
+        return base, glow
+    if name == "hoop":
+        return mixc((40, 40, 44), (70, 70, 76), grain), glow
+    if name == "bone_white":
+        base = mixc((206, 200, 184), (232, 228, 214), grain)
+        return base, glow
     return np.tile(np.array((255, 0, 255), float), (n, 1)), glow
 
 

@@ -70,7 +70,9 @@ def hide_sabre_in_hand(body, inhand=False):
         if mod.type == "MASK":
             body.modifiers.remove(mod)
     # with the sabre in hand: the right fist on it, the open right hand and the sheathed hilt hidden (and the reverse)
-    hide = ("hilt_sheathed", "palm_r") if inhand else ("sabre", "fist_r")
+    hide = ("hilt_sheathed", "palm_r", "keg") if inhand else ("sabre", "fist_r", "keg")
+    if inhand == "drink":
+        hide = ("hilt_sheathed", "palm_r")
     grp = body.vertex_groups.get("_hidden") or body.vertex_groups.new(name="_hidden")
     idx = {body.vertex_groups[n].index for n in hide if n in body.vertex_groups}
     allv = [v.index for v in body.data.vertices]
