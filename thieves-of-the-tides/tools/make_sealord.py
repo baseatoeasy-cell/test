@@ -568,38 +568,58 @@ def poses_to_keys(timeline):
     return {b: [(t, p.get(b, (0, 0, 0))) for t, p in timeline] for b in bones}
 
 
+def gait(amp, knee, arm, elbow, lean, twist, bob, sway, length=40, step=4):
+    """A walk or run cycle from smooth curves. Phase ph: the right thigh is furthest forward (heel strike) at pi/2,
+    under the body at pi, furthest back (toes off) at 3 pi/2; the left leg half a cycle later."""
+    def leg(phi):
+        th = -amp * math.sin(phi)
+        swing = max(0.0, math.cos(phi + 0.45)) ** 1.5             # early swing: the knee folds, then reaches out
+        after = (phi - math.pi / 2) % (2 * math.pi)                 # just after the heel strikes: the knee gives a little
+        load = 0.1 * math.sin(after * 3.0) if after < math.pi / 3 else 0.0
+        sh = 0.08 + knee * swing + load
+        return th, sh, -(th + sh) * 0.8                             # the foot kept nearly level
+    timeline, offs = [], []
+    for t in range(0, length + 1, step):
+        ph = 2 * math.pi * t / length
+        thr, shr, ftr = leg(ph)
+        thl, shl, ftl = leg(ph + math.pi)
+        sw = math.sin(ph - 0.3)                                     # the arms swing a little after the legs
+        el = math.sin(ph - 0.75)                                    # the elbows after the shoulders
+        p = {
+            "thigh_r": (thr, 0, 0.03), "thigh_l": (thl, 0, -0.03),
+            "shin_r": (shr, 0, 0), "shin_l": (shl, 0, 0), "foot_r": (ftr, 0, 0), "foot_l": (ftl, 0, 0),
+            "arm_r": (arm * sw, 0, 0.03), "arm_l": (-arm * sw, 0, -0.03),
+            "forearm_r": (-(elbow + 0.22 * (0.5 - 0.5 * el)), 0, 0), "forearm_l": (-(elbow + 0.22 * (0.5 + 0.5 * el)), 0, 0),
+            "hand_r": (0.08 * math.sin(ph - 1.1), 0, 0), "hand_l": (-0.08 * math.sin(ph - 1.1), 0, 0),
+            "fingers_l": (0.6, 0, 0),
+            "pelvis": (0, twist * math.sin(ph), 0),
+            "torso": (lean, -twist * 0.7 * math.sin(ph - 0.15), 0),
+            "chest": (lean * 0.5 + 0.012 * math.cos(2 * ph), -twist * 0.6 * math.sin(ph - 0.3), 0),
+            "head": (-lean * 0.8 - 0.012 * math.cos(2 * ph), twist * 0.35 * math.sin(ph), 0),
+        }
+        timeline.append((t, p))
+        # lowest as a heel strikes (both feet down), highest over the standing leg; over the standing foot sideways
+        offs.append((t, (sway * math.cos(ph), bob * (0.5 - 0.5 * math.cos(2 * ph)), 0)))
+    return poses_to_keys(timeline), {"pelvis": offs}
+
+
 def build_anims():
     ANIMS.clear()
-    rest_arms = {"arm_r": (0.04, 0, 0.1), "arm_l": (0.04, 0, -0.1), "forearm_r": (-0.18, 0, 0), "forearm_l": (-0.2, 0, 0),
-                 "fingers_l": (0.6, 0, 0), "thigh_r": (0, 0, 0.05), "thigh_l": (0, 0, -0.05)}
+    rest_arms = {"arm_r": (0.04, 0, 0.04), "arm_l": (0.04, 0, -0.04), "forearm_r": (-0.18, 0, 0), "forearm_l": (-0.2, 0, 0),
+                 "fingers_l": (0.6, 0, 0), "thigh_r": (0, 0, 0.03), "thigh_l": (0, 0, -0.03)}
     # idle: still, heavy breathing, a slow look about (the breath itself is added on top in Java, on the chest)
     idle0 = dict(rest_arms)
-    idle1 = dict(rest_arms, **{"chest": (-0.025, 0, 0), "arm_r": (0.02, 0, 0.13), "arm_l": (0.02, 0, -0.13), "head": (0.04, 0.0, 0.0),
+    idle1 = dict(rest_arms, **{"chest": (-0.025, 0, 0), "arm_r": (0.02, 0, 0.06), "arm_l": (0.02, 0, -0.06), "head": (0.04, 0.0, 0.0),
                                 "shoulder_r": (0, 0, -0.03), "shoulder_l": (0, 0, 0.03)})
     anim("idle", 80, True, poses_to_keys([(0, idle0), (40, idle1), (80, idle0)]))
-    # walk: one cycle = 40 ticks of the clock; Java drives it with the distance walked. Heavy, deliberate steps.
-    def walk(amp, knee, arm, lean, twist, bob, elbow):
-        k = []
-        for i, t in enumerate((0, 10, 20, 30, 40)):
-            ph = i % 4
-            s = (1, 0, -1, 0, 1)[i]
-            p = {
-                "thigh_r": (-amp * s, 0, 0.05), "thigh_l": (amp * s, 0, -0.05),
-                "shin_r": (knee if s < 0 or (ph == 1) else knee * 0.15, 0, 0), "shin_l": (knee if s > 0 or (ph == 3) else knee * 0.15, 0, 0),
-                "foot_r": (amp * s * 0.4, 0, 0), "foot_l": (-amp * s * 0.4, 0, 0),
-                "arm_r": (arm * s, 0, 0.1), "arm_l": (-arm * s, 0, -0.1),
-                "forearm_r": (-elbow - max(0, arm * s) * 0.6, 0, 0), "forearm_l": (-elbow - max(0, -arm * s) * 0.6, 0, 0),
-                "pelvis": (0, twist * s, 0), "torso": (lean, -twist * s * 0.6, 0), "chest": (lean * 0.5, -twist * s * 0.6, 0),
-                "head": (-lean * 0.8, twist * s * 0.5, 0), "fingers_l": (0.6, 0, 0),
-            }
-            k.append((t, p))
-        keys = poses_to_keys(k)
-        offs = {"pelvis": [(t, (0, b, 0)) for t, b in ((0, 0), (5, bob), (10, 0), (15, bob * 0.2), (20, 0), (25, bob), (30, 0), (35, bob * 0.2), (40, 0))]}
-        return keys, offs
-    kw, ow = walk(0.42, 0.55, 0.28, 0.04, 0.07, 0.8, 0.22)
-    # contact poses have the knee nearly straight; passing poses lift the knee of the leg swinging through
+    # walk (V4.2): one cycle = 40 ticks of the clock (Java drives it with the distance walked), from smooth curves
+    # sampled every 4 ticks and played back with smooth tangents (sample(): loops never stop at a key). Each part
+    # follows the one that drives it a little late (thigh, then shin and foot; shoulder, then elbow, then wrist;
+    # hips, then waist, then chest), the body rises over the standing leg and dips as the heel strikes, the weight
+    # shifts over the standing foot, the arms swing close to the body.
+    kw, ow = gait(amp=0.42, knee=0.85, arm=0.32, elbow=0.18, lean=0.05, twist=0.07, bob=1.4, sway=0.5)
     anim("walk", 40, True, kw, ow)
-    kr, orr = walk(0.85, 1.25, 0.75, 0.22, 0.12, 1.8, 1.0)
+    kr, orr = gait(amp=0.8, knee=1.4, arm=0.7, elbow=0.9, lean=0.2, twist=0.13, bob=2.4, sway=0.35)
     anim("run", 40, True, kr, orr)
     # combat idle: the guard, breathing
     s0 = stance()
@@ -667,12 +687,34 @@ def smooth(u):
 
 
 def sample(keys, t, length, loop):
+    """One channel at tick t. One-shot animations: smoothstep between keys (holds and snaps stay crisp). Loops
+    (idle, guard, walk, run): cubic Hermite with Catmull-Rom tangents across the wrap, so the motion never stops at a
+    key (SeaLordModel.sample does the same)."""
     if loop:
         t = t % length
     if t <= keys[0][0]:
         return keys[0][1]
     if t >= keys[-1][0]:
         return keys[-1][1]
+    n = len(keys)
+    for i in range(n - 1):
+        (t0, a), (t1, b) = keys[i], keys[i + 1]
+        if t0 <= t <= t1:
+            h = max(1e-6, t1 - t0)
+            u = (t - t0) / h
+            if not loop or n < 3:
+                u = smooth(u)
+                return tuple(a[j] + (b[j] - a[j]) * u for j in range(3))
+            tp, p = (keys[i - 1][0], keys[i - 1][1]) if i > 0 else (keys[n - 2][0] - length, keys[n - 2][1])
+            tn, q = (keys[i + 2][0], keys[i + 2][1]) if i + 2 < n else (keys[i + 3 - n][0] + length, keys[i + 3 - n][1])
+            h00, h10, h01, h11 = 2 * u ** 3 - 3 * u ** 2 + 1, u ** 3 - 2 * u ** 2 + u, -2 * u ** 3 + 3 * u ** 2, u ** 3 - u ** 2
+            out = []
+            for j in range(3):
+                m0 = (b[j] - p[j]) / (t1 - tp)
+                m1 = (q[j] - a[j]) / (tn - t0)
+                out.append(h00 * a[j] + h10 * h * m0 + h01 * b[j] + h11 * h * m1)
+            return tuple(out)
+    return keys[-1][1]
     for (t0, a), (t1, b) in zip(keys, keys[1:]):
         if t0 <= t <= t1:
             u = smooth((t - t0) / max(1e-6, t1 - t0))

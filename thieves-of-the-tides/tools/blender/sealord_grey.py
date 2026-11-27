@@ -5,7 +5,7 @@
 views: front, three-quarters (from his front left, like the sheet), side and back, the whole figure, orthographic;
 heads: close-ups of the head from the front, three-quarters and above;
 shoulders: close-ups of the shoulders and upper arms (front, both three-quarters, side, back);
-gif / video (the same frames; ffmpeg makes the .mp4):   a short loop seen from three-quarters: standing, a few steps, a slight turn, back to standing, with the game's
+gif / video (20 or 60 frames a second, like the game drawing between ticks; ffmpeg makes the .mp4): a short loop seen from three-quarters: standing, a few steps, a slight turn, back to standing, with the game's
        animations (SeaLordAnims, by way of make_sealord's keyframes) and the skirts swinging like in the game
        (SeaLordCloth's springs), the frames written as PNG (gif.py makes the .gif from them).
 
@@ -91,7 +91,7 @@ def shot(path):
 
 
 # ------------------------------------------------------------------ the loop for the gif
-def gif_frames(rig, cam, out):
+def gif_frames(rig, cam, out, fps=20):
     sys.argv_backup = list(sys.argv)
     sys.argv = [sys.argv[0]]
     import make_sealord as ms
@@ -103,7 +103,7 @@ def gif_frames(rig, cam, out):
         rots, offs = ms.pose_at(anim, t)
         return dict(rots), dict(offs)
 
-    FPS = 20
+    sub = max(1, int(round(fps / 20)))       # frames per tick: the game draws between ticks (60 fps = 3 a tick)
     # the plan: 1.5 s standing, 2.4 s walking forward, 1.3 s a slight turn (30 degrees) on the spot, a pause, and
     # turning back the way he faced at the start (the loop joins up)
     phases = [("idle", 30), ("walk", 48), ("turn", 26), ("idle2", 14), ("back", 26)]
@@ -126,10 +126,11 @@ def gif_frames(rig, cam, out):
     os.makedirs(out, exist_ok=True)
     tick = 0
     for phase, n in phases:
-        for i in range(n):
-            u = i / max(1, n - 1)
+        for fi in range(n * sub):
+            i = fi / sub                          # ticks into this phase
+            u = min(1.0, i / max(1, n - 1))
             if phase == "walk":
-                ramp = min(1.0, i / 8.0) * min(1.0, (n - 1 - i) / 8.0 + 0.2)
+                ramp = min(1.0, i / 8.0) * max(0.0, min(1.0, (n - 1 - i) / 8.0 + 0.2))
                 v = speed * ramp
             else:
                 v = 0.0
@@ -137,9 +138,9 @@ def gif_frames(rig, cam, out):
                 yaw = 30.0 * (0.5 - 0.5 * math.cos(math.pi * u))       # turning towards the camera
             elif phase == "back":
                 yaw = 30.0 * (0.5 + 0.5 * math.cos(math.pi * u))       # and back, so the loop joins up
-            dist += v
+            dist += v / sub
             fwd = Vector((math.sin(math.radians(yaw)), -math.cos(math.radians(yaw)), 0))
-            pos += fwd * v
+            pos += fwd * (v / sub)
             # base pose
             rots, offs = sample("idle", tick)
             walkW = max(0.0, min(1.0, (v - 0.01) / 0.05))
@@ -160,10 +161,10 @@ def gif_frames(rig, cam, out):
             r = list(rots.get("chest", (0, 0, 0)))
             r[0] -= breath * 0.022
             rots["chest"] = tuple(r)
-            acc = (v - prev_speed)
-            turn_rate = math.radians(yaw - prev_yaw)
-            drag += ((v * 6.0) - drag) * 0.25
-            dt = 1.0 / 20.0
+            acc = (v - prev_speed) * sub
+            turn_rate = math.radians(yaw - prev_yaw) * sub
+            drag += ((v * 6.0) - drag) * (1.0 - 0.75 ** (1.0 / sub))
+            dt = 1.0 / (20.0 * sub)
             for p in range(4):
                 front, right = p < 2, p % 2 == 0
                 tx = drag * (0.55 if front else 1.0) + math.sin(tick / 20.0 * 1.3 + p * 1.7) * 0.03 - acc * 4.0
@@ -192,9 +193,9 @@ def gif_frames(rig, cam, out):
             bpy.context.view_layer.update()
             # the camera follows him from three-quarters front left, a little above
             look(cam, 35, (pos.x, pos.y, 2.8), 14.0, pitch=6.0, scale=6.3)
-            shot(os.path.join(out, "f%03d.png" % frame))
+            shot(os.path.join(out, "f%04d.png" % frame))
             frame += 1
-            tick += 1
+            tick += 1.0 / sub
             prev_speed, prev_yaw = v, yaw
     print("frames", frame)
 
@@ -226,4 +227,4 @@ if __name__ == "__main__":
     elif what in ("gif", "video"):
         cam = setup((580, 710))
         hide_sabre_in_hand(body)
-        gif_frames(rig, cam, out)
+        gif_frames(rig, cam, out, fps=60 if what == "video" else 20)

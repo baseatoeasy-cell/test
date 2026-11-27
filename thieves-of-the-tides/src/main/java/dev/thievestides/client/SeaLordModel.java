@@ -84,13 +84,18 @@ public class SeaLordModel extends EntityModel<SeaLordEntity> {
 
     // ------------------------------------------------------------------ keyframes
 
-    /** Samples animation `anim` at tick t into rot/off (by the bones of SeaLordAnims; zero for bones it leaves alone). */
+    /**
+     * Samples animation `anim` at tick t into rot/off (by the bones of SeaLordAnims; zero for bones it leaves alone).
+     * One-shot animations: smoothstep between keys (holds and snaps stay crisp). Loops (idle, guard, walk, run): cubic
+     * Hermite with Catmull-Rom tangents across the wrap, so the motion never stops at a key (as make_sealord.sample).
+     */
     static void sample(int anim, float t, float[] rot, float[] off) {
         java.util.Arrays.fill(rot, 0.0F);
         java.util.Arrays.fill(off, 0.0F);
         float[] d = SeaLordAnims.DATA[anim];
         int len = SeaLordAnims.LENGTH[anim];
-        if (SeaLordAnims.LOOP[anim]) t = ((t % len) + len) % len;
+        boolean loop = SeaLordAnims.LOOP[anim];
+        if (loop) t = ((t % len) + len) % len;
         int i = 0;
         while (i < d.length) {
             int bone = (int) d[i], kind = (int) d[i + 1], keys = (int) d[i + 2];
@@ -105,15 +110,34 @@ public class SeaLordModel extends EntityModel<SeaLordEntity> {
                 for (int k = 0; k < keys - 1; k++) {
                     int a = k0 + k * 4, b = a + 4;
                     if (t >= d[a] && t <= d[b]) {
-                        float u = (t - d[a]) / Math.max(1.0E-4F, d[b] - d[a]);
-                        u = u * u * (3.0F - 2.0F * u);
-                        put(out, bone, Mth.lerp(u, d[a + 1], d[b + 1]), Mth.lerp(u, d[a + 2], d[b + 2]), Mth.lerp(u, d[a + 3], d[b + 3]));
+                        float h = Math.max(1.0E-4F, d[b] - d[a]);
+                        float u = (t - d[a]) / h;
+                        if (!loop || keys < 3) {
+                            u = u * u * (3.0F - 2.0F * u);
+                            put(out, bone, Mth.lerp(u, d[a + 1], d[b + 1]), Mth.lerp(u, d[a + 2], d[b + 2]), Mth.lerp(u, d[a + 3], d[b + 3]));
+                            break;
+                        }
+                        // the keys before and after, across the wrap (the last key repeats the first one)
+                        int p = k > 0 ? a - 4 : k0 + (keys - 2) * 4;
+                        float tp = k > 0 ? d[p] : d[p] - len;
+                        int q = k + 2 < keys ? b + 4 : k0 + (k + 3 - keys) * 4;
+                        float tq = k + 2 < keys ? d[q] : d[q] + len;
+                        put(out, bone, hermite(d, a, b, p, q, tp, tq, h, u, 1), hermite(d, a, b, p, q, tp, tq, h, u, 2),
+                                hermite(d, a, b, p, q, tp, tq, h, u, 3));
                         break;
                     }
                 }
             }
             i = k0 + keys * 4;
         }
+    }
+
+    /** Component c of the cubic Hermite between keys a and b (tangents from keys p and q, at times tp and tq). */
+    private static float hermite(float[] d, int a, int b, int p, int q, float tp, float tq, float h, float u, int c) {
+        float u2 = u * u, u3 = u2 * u;
+        float m0 = (d[b + c] - d[p + c]) / (d[b] - tp);
+        float m1 = (d[q + c] - d[a + c]) / (tq - d[a]);
+        return (2 * u3 - 3 * u2 + 1) * d[a + c] + (u3 - 2 * u2 + u) * h * m0 + (-2 * u3 + 3 * u2) * d[b + c] + (u3 - u2) * h * m1;
     }
 
     private static void put(float[] out, int bone, float x, float y, float z) {
