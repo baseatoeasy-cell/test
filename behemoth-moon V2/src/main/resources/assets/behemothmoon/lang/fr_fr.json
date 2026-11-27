@@ -534,5 +534,12 @@
   "block.behemothmoon.tall_selenian_grass": "Hautes herbes séléniennes",
   "block.behemothmoon.moon_lantern": "Lanterne-de-lune",
   "travelerstitles.behemothmoon.behemoon": " ",
-  "travelerstitles.behemothmoon.behemoon.color": "5FE8D6"
+  "travelerstitles.behemothmoon.behemoon.color": "5FE8D6",
+  "block.behemothmoon.selenian_seagrass": "Herbe aquatique sélénienne",
+  "block.behemothmoon.opal_coral": "Corail d'opale",
+  "block.behemothmoon.lumen_frond": "Fronde lumineuse",
+  "block.behemothmoon.moon_pearls": "Perles de lune",
+  "block.behemothmoon.glass_jar": "Bocal en verre",
+  "block.behemothmoon.firefly_jar": "Bocal à lucioles",
+  "behemothmoon.jar.no_fireflies": "Pas de lucioles ici : elles dansent la nuit au-dessus du Val sélénien, à ciel ouvert."
 }

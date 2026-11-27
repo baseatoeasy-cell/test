@@ -3,6 +3,9 @@ package dev.behemothmoon.registry;
 import dev.behemothmoon.BehemothMoon;
 import dev.behemothmoon.block.MoonPlantBlock;
 import dev.behemothmoon.block.MoonSaplingBlock;
+import dev.behemothmoon.block.JarBlock;
+import dev.behemothmoon.block.UnderwaterPlantBlock;
+import dev.behemothmoon.item.GlassJarItem;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.BlockItem;
@@ -115,7 +118,39 @@ public final class BehemoonBlocks {
     public static final RegistryObject<Block> CHARRED_LOG = block("charred_log", () -> log(MapColor.COLOR_BLACK));
     public static final RegistryObject<Block> CHARRED_PLANKS = block("charred_planks", () -> planks(MapColor.COLOR_BLACK));
 
+    // ------------------------------------------------------------------ v2.11.0: the vale's rivers, the fireflies
+
+    /** Ribbons of turquoise seagrass (no light). */
+    public static final RegistryObject<Block> SELENIAN_SEAGRASS = block("selenian_seagrass", () -> new UnderwaterPlantBlock(water(MapColor.COLOR_CYAN, 0).replaceable()));
+    /** A pale fan of coral (no light). */
+    public static final RegistryObject<Block> OPAL_CORAL = block("opal_coral", () -> new UnderwaterPlantBlock(water(MapColor.TERRACOTTA_WHITE, 0)));
+    /** A frond that glows turquoise under the water. */
+    public static final RegistryObject<Block> LUMEN_FROND = block("lumen_frond", () -> new UnderwaterPlantBlock(water(MapColor.COLOR_LIGHT_BLUE, 9).replaceable()));
+    /** Pearls of moonlight on the riverbed: the brightest light of the rivers. */
+    public static final RegistryObject<Block> MOON_PEARLS = block("moon_pearls", () -> new UnderwaterPlantBlock(water(MapColor.SNOW, 13)));
+    /** A glass jar: place it like a lantern, or catch fireflies with it at night in the vale. */
+    public static final RegistryObject<Block> GLASS_JAR = BLOCKS.register("glass_jar", () -> new JarBlock(false, jar(0)));
+    public static final RegistryObject<Item> GLASS_JAR_ITEM = item("glass_jar", () -> new GlassJarItem(GLASS_JAR.get(), new Item.Properties()));
+    /** A jar of fireflies: a soft light that lives. */
+    public static final RegistryObject<Block> FIREFLY_JAR = block("firefly_jar", () -> new JarBlock(true, jar(14)));
+
     private BehemoonBlocks() {
+    }
+
+    private static RegistryObject<Item> item(String name, Supplier<Item> item) {
+        RegistryObject<Item> registered = ITEMS.register(name, item);
+        NATURAL.add(registered);
+        return registered;
+    }
+
+    private static BlockBehaviour.Properties water(MapColor colour, int light) {
+        return BlockBehaviour.Properties.of().mapColor(colour).noCollission().instabreak().sound(SoundType.WET_GRASS)
+                .pushReaction(PushReaction.DESTROY).lightLevel(s -> light);
+    }
+
+    private static BlockBehaviour.Properties jar(int light) {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.NONE).strength(0.3F).sound(SoundType.GLASS).noOcclusion()
+                .pushReaction(PushReaction.DESTROY).lightLevel(s -> light);
     }
 
     private static RegistryObject<Block> block(String name, Supplier<Block> block) {

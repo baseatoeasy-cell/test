@@ -372,6 +372,14 @@ def patch(tries, xz, y, provider):
                        "predicate": {"type": "minecraft:matching_blocks", "blocks": "minecraft:air"}}]}}}
 
 
+def water_patch(tries, xz, y, provider):
+    """Plants of the riverbed: placed only in water (they hold their own water)."""
+    return {"type": "minecraft:random_patch", "config": {"tries": tries, "xz_spread": xz, "y_spread": y, "feature": {
+        "feature": {"type": "minecraft:simple_block", "config": {"to_place": provider}},
+        "placement": [{"type": "minecraft:block_predicate_filter",
+                       "predicate": {"type": "minecraft:matching_blocks", "blocks": "minecraft:water"}}]}}}
+
+
 def configured():
     jade_tree = tree("jade_log", {
         "type": "minecraft:cherry_trunk_placer", "base_height": 6, "height_rand_a": 2, "height_rand_b": 0,
@@ -410,6 +418,11 @@ def configured():
         "vale_tall_plants": patch(24, 6, 3, {"type": "minecraft:weighted_state_provider", "entries": [
             {"weight": 5, "data": state("tall_selenian_grass", half="lower")}, {"weight": 1, "data": state("moon_lantern", half="lower")}]}),
         "violet_tuft": patch(24, 6, 3, simple("violet_tuft")),
+        # v2.11.0: the rivers of the vale - seagrass and coral (no light), lumen fronds and moon pearls (they glow)
+        "vale_water_plants": water_patch(48, 6, 2, {"type": "minecraft:weighted_state_provider", "entries": [
+            {"weight": 6, "data": state("selenian_seagrass")}, {"weight": 2, "data": state("opal_coral")},
+            {"weight": 3, "data": state("lumen_frond")}]}),
+        "vale_moon_pearls": water_patch(10, 5, 2, simple("moon_pearls")),
         "ember_shrub": patch(12, 6, 3, simple("ember_shrub")),
         "lava_lake": {"type": "minecraft:lake", "config": {"fluid": simple("minecraft:lava", level="0"), "barrier": simple("scorched_rock")}},
     }
@@ -447,6 +460,8 @@ def placed():
         "jade_tree": ("jade_tree", [count(10, 4, 1), SQUARE, DRY, heightmap("OCEAN_FLOOR"), BIOME, SURVIVES_JADE]),
         "vale_grass": ("vale_grass", [{"type": "minecraft:count", "count": 7}, SQUARE, heightmap("WORLD_SURFACE_WG"), BIOME]),
         "vale_flowers": ("vale_flowers", [{"type": "minecraft:count", "count": 3}, SQUARE, heightmap("MOTION_BLOCKING"), BIOME]),
+        "vale_water_plants": ("vale_water_plants", [{"type": "minecraft:count", "count": 5}, SQUARE, heightmap("OCEAN_FLOOR"), BIOME]),
+        "vale_moon_pearls": ("vale_moon_pearls", [{"type": "minecraft:count", "count": 2}, SQUARE, heightmap("OCEAN_FLOOR"), BIOME]),
         "vale_tall_plants": ("vale_tall_plants", [{"type": "minecraft:count", "count": 2}, SQUARE, heightmap("MOTION_BLOCKING"), BIOME]),
         # the Crescent's islands: a few trees and tufts
         "crescent_tree": ("crescent_tree", [rarity(5), SQUARE, DRY, heightmap("OCEAN_FLOOR"), BIOME, on_ground("regolith", "lunar_stone")]),
@@ -493,7 +508,7 @@ def biome(name, precipitation, temperature, downfall, sky, fog, water, water_fog
 def biomes():
     # v2.11.0: sky and fog colours from the art director's palettes (the day's middle and horizon): shaders read them
     biome("selenian_vale", True, 0.8, 0.5, 0x86C9D8, 0xBCEBDB, 0x2FD8C8, 0x0F6E66, 0x5FD39A, 0x3FBF8A,
-          features(s9=["jade_giant", "jade_tree", "vale_grass", "vale_tall_plants", "vale_flowers"]))
+          features(s9=["jade_giant", "jade_tree", "vale_grass", "vale_tall_plants", "vale_flowers", "vale_water_plants", "vale_moon_pearls"]))
     biome("regolith_seas", False, 0.9, 0.0, 0xB19EBF, 0xE3B18E, 0x9B6BFF, 0x3A2070, 0x8A78A8, 0x8E5CD6,
           features(s9=["crescent_tree", "violet_tuft"]))
     ash = {"options": {"type": "minecraft:ash"}, "probability": 0.012}

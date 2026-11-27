@@ -440,6 +440,130 @@ def v210():
     leaves_loot("jade_blossom_leaves", "jade_sapling")
 
 
+# ------------------------------------------------------------------ v2.11.0: the rivers of the vale, fireflies, jars
+
+def seagrass():
+    img = sprite()
+    blades(img, ["1f6e66", "2fa89a", "4fd8c4", "8ff0e0"], 221, count=7, tall=(8, 16))
+    return img
+
+
+def opal_coral():
+    img = sprite()
+    for x0, h in ((5, 9), (8, 12), (11, 8)):
+        for k in range(h):
+            put(img, x0 + (1 if k > h * 0.6 and x0 > 8 else (-1 if k > h * 0.6 and x0 < 8 else 0)), 15 - k, "d8cfe0")
+    for x, y in ((4, 6), (6, 5), (8, 3), (10, 4), (12, 7), (7, 8), (9, 6)):
+        put(img, x, y, "f4eef8")
+        put(img, x + 1, y, "e8b8d0")
+    return img
+
+
+def lumen_frond():
+    img = sprite()
+    for x0, h, d in ((5, 11, -1), (8, 14, 0), (11, 10, 1)):
+        for k in range(h):
+            x = x0 + (d if k > h // 2 else 0)
+            put(img, x, 15 - k, "2fc8b8")
+            if k > 2 and k % 2 == 1:
+                put(img, x - 1, 15 - k, "7ff8ec")
+                put(img, x + 1, 15 - k, "7ff8ec")
+        put(img, x0 + d, 15 - h, "e8fffc")
+    return img
+
+
+def moon_pearls():
+    img = sprite()
+    for cx, cy, r in ((6, 12, 2), (10, 13, 2), (8, 9, 2), (11, 9, 1), (5, 8, 1)):
+        for dx in range(-r, r + 1):
+            for dy in range(-r, r + 1):
+                if dx * dx + dy * dy <= r * r + 0.5:
+                    put(img, cx + dx, cy + dy, "f4fbff" if dx < 0 and dy < 0 else ("d8f4f8" if dx * dx + dy * dy < r * r else "a8dce8"))
+    for x in range(3, 14):
+        put(img, x, 15, "5a5568")
+    return img
+
+
+def jar_glass(fireflies):
+    img = np.zeros((16, 16, 4))
+    img[..., :3] = hexa("cfeef0")
+    img[..., 3] = 255 * 0.28
+    for y in range(16):
+        img[y, 6, :3] = hexa("ffffff")
+        img[y, 6, 3] = 255 * 0.5
+    img[:, 5, 3] = 255 * 0.55
+    img[:, 10, 3] = 255 * 0.55
+    if fireflies:
+        rng = np.random.default_rng(231)
+        for _ in range(9):
+            x, y = rng.integers(5, 11), rng.integers(7, 16)
+            img[y, x, :3] = hexa("e8ff9a") if rng.random() < 0.5 else hexa("9ffff0")
+            img[y, x, 3] = 255
+        img[..., :3] = img[..., :3] * 0.85 + hexa("dfffc8") * 0.15
+    return img
+
+
+def jar_lid():
+    return planks("6a5590", "a690cc", 241)
+
+
+def firefly_particle():
+    y, x = np.mgrid[0:8, 0:8]
+    r = np.sqrt((x - 3.5) ** 2 + (y - 3.5) ** 2) / 4.0
+    alpha = np.clip(np.exp(-r * r * 5.0) * 1.1, 0, 1)
+    img = np.ones((8, 8, 4)) * 255
+    img[..., 3] = alpha * 255
+    return img
+
+
+def jar_model(name, glass):
+    def box(f, t, tex, uv_side, uv_top):
+        faces = {d: {"uv": uv_side, "texture": tex} for d in ("north", "south", "east", "west")}
+        faces["up"] = {"uv": uv_top, "texture": tex}
+        faces["down"] = {"uv": uv_top, "texture": tex}
+        return {"from": f, "to": t, "faces": faces}
+
+    for hanging in (False, True):
+        o = 2 if hanging else 0
+        elements = [box([5, o, 5], [11, o + 9, 11], "#glass", [5, 7, 11, 16], [5, 5, 11, 11]),
+                    box([6, o + 9, 6], [10, o + 10, 10], "#lid", [6, 0, 10, 1], [6, 6, 10, 10])]
+        if hanging:
+            elements.append(box([7.5, o + 10, 7.5], [8.5, 16, 8.5], "#lid", [7, 0, 8, 4], [7, 7, 8, 8]))
+        model(name + ("_hanging" if hanging else ""), "minecraft:block/block",
+              {"particle": f"{MOD}:block/{glass}", "glass": f"{MOD}:block/{glass}", "lid": f"{MOD}:block/jar_lid"},
+              "minecraft:translucent")
+        path = os.path.join(ASSETS, "models", "block", name + ("_hanging" if hanging else "") + ".json")
+        m = json.load(open(path))
+        m["elements"] = elements
+        write(path, m)
+    write(os.path.join(ASSETS, "blockstates", name + ".json"), {"variants": {
+        "hanging=false": {"model": f"{MOD}:block/{name}"}, "hanging=true": {"model": f"{MOD}:block/{name}_hanging"}}})
+    item_block(name)
+    loot(name, [self_pool(name)])
+
+
+def v211():
+    for name, draw in (("selenian_seagrass", seagrass), ("opal_coral", opal_coral), ("lumen_frond", lumen_frond), ("moon_pearls", moon_pearls)):
+        save(draw(), name)
+        plant(name)
+        loot(name, [self_pool(name)] if name in ("opal_coral", "moon_pearls") else
+             [{"rolls": 1, "bonus_rolls": 0, "entries": [{"type": "minecraft:item", "name": f"{MOD}:{name}"}], "conditions": [SHEARS]}])
+    save(jar_glass(False), "glass_jar")
+    save(jar_glass(True), "firefly_jar")
+    save(jar_lid(), "jar_lid")
+    jar_model("glass_jar", "glass_jar")
+    jar_model("firefly_jar", "firefly_jar")
+    path = os.path.join(ASSETS, "textures", "particle", "firefly.png")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    Image.fromarray(np.clip(firefly_particle(), 0, 255).astype(np.uint8), "RGBA").save(path)
+    for p in ("firefly", "jar_firefly"):
+        write(os.path.join(ASSETS, "particles", p + ".json"), {"textures": [f"{MOD}:firefly"]})
+    write(os.path.join(DATA, "recipes", "glass_jar.json"), {
+        "type": "minecraft:crafting_shaped", "category": "decorations", "pattern": [" P ", "G G", "GGG"],
+        "key": {"P": {"tag": "minecraft:planks"}, "G": {"item": "minecraft:glass"}},
+        "result": {"item": f"{MOD}:glass_jar", "count": 2}})
+
+
 # ------------------------------------------------------------------ data
 
 def blockstate(name, model=None):
@@ -637,6 +761,7 @@ def main():
         loot(name, [self_pool(name)])
 
     v210()
+    v211()
     recipes()
     tags()
     print("Behemoon blocks written")

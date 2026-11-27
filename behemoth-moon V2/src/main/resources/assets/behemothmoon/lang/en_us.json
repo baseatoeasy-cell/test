@@ -534,5 +534,12 @@
   "block.behemothmoon.tall_selenian_grass": "Tall Selenian Grass",
   "block.behemothmoon.moon_lantern": "Moon Lantern",
   "travelerstitles.behemothmoon.behemoon": " ",
-  "travelerstitles.behemothmoon.behemoon.color": "5FE8D6"
+  "travelerstitles.behemothmoon.behemoon.color": "5FE8D6",
+  "block.behemothmoon.selenian_seagrass": "Selenian Seagrass",
+  "block.behemothmoon.opal_coral": "Opal Coral",
+  "block.behemothmoon.lumen_frond": "Lumen Frond",
+  "block.behemothmoon.moon_pearls": "Moon Pearls",
+  "block.behemothmoon.glass_jar": "Glass Jar",
+  "block.behemothmoon.firefly_jar": "Jar of Fireflies",
+  "behemothmoon.jar.no_fireflies": "No fireflies here: they dance at night over the Selenian Vale, under the open sky."
 }

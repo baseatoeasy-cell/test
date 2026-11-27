@@ -53,6 +53,7 @@ public final class BehemothMoon {
         dev.behemothmoon.registry.BehemoonBlocks.BLOCKS.register(modBus);
         dev.behemothmoon.registry.BehemoonBlocks.ITEMS.register(modBus);
         dev.behemothmoon.registry.ModFeatures.FEATURES.register(modBus);
+        dev.behemothmoon.registry.ModParticles.PARTICLES.register(modBus);
         ModEntities.ENTITIES.register(modBus);
         ModEnchantments.ENCHANTMENTS.register(modBus);
         ModCreativeTabs.TABS.register(modBus);

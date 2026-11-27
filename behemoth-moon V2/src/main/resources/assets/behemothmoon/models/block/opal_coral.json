@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "behemothmoon:block/opal_coral"
+  },
+  "render_type": "minecraft:cutout"
+}

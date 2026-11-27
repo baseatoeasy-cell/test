@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "behemothmoon:block/glass_jar"
+    },
+    "hanging=true": {
+      "model": "behemothmoon:block/glass_jar_hanging"
+    }
+  }
+}

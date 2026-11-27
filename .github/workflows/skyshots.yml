@@ -42,7 +42,8 @@ jobs:
           xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1 glxinfo -B | grep -E "renderer|version" || true
       - name: Install Minecraft 1.20.1 + Forge 47.4.0
         run: |
-          portablemc --main-dir "$HOME/mc" start forge::1.20.1-47.4.0 --mc-dir "$HOME/game" --dry
+          mkdir -p "$HOME/game" "$HOME/mc"
+          portablemc --main-dir "$HOME/mc" start forge::1.20.1-47.4.0 --mc-dir "$HOME/game" --dry 2>&1 | grep -vE "Downloading --" | tail -40
       - name: Mods and options
         run: |
           G="$HOME/game"
@@ -114,6 +115,7 @@ jobs:
           git init -q -b skyshots
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
+          touch README.txt
           git add -A
           git commit -q -m "Sky captures of ${GITHUB_SHA}"
           git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" skyshots

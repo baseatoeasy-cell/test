@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "behemothmoon:block/firefly_jar"
+    },
+    "hanging=true": {
+      "model": "behemothmoon:block/firefly_jar_hanging"
+    }
+  }
+}
