@@ -38,6 +38,26 @@ L = {
     "entity.thieves_tides.pirate_man_of_war": ("Grand Corsair's Man-of-War", "Vaisseau de guerre du Grand Corsaire"),
     "entity.thieves_tides.sea_lord_ship": ("Flagship of the Lord of the Seas", "Vaisseau amiral du Seigneur des Mers"),
     "item.thieves_tides.lord_trident": ("Trident of the Drowned Crown", "Trident de la Couronne engloutie"),
+    "item.thieves_tides.lord_hat": ("Tricorne of the Lord of the Seas", "Tricorne du Seigneur des Mers"),
+    "item.thieves_tides.lord_hat.tip": ("He had taken the whole world. Now it is yours to wear.", "Il avait conquis le monde entier. À toi de le porter."),
+    "advancements.thieves_tides.lord_flagship.title": ("The Flagship", "Le Vaisseau amiral"),
+    "advancements.thieves_tides.lord_flagship.description": ("Set foot aboard the flagship of the Lord of the Seas", "Pose le pied à bord du vaisseau amiral du Seigneur des Mers"),
+    "advancements.thieves_tides.lord_duel.title": ("Crossing Blades", "Croiser le fer"),
+    "advancements.thieves_tides.lord_duel.description": ("Fight the Lord of the Seas", "Affronte le Seigneur des Mers"),
+    "advancements.thieves_tides.lord_drowned.title": ("Swallowed by the Sea", "Englouti"),
+    "advancements.thieves_tides.lord_drowned.description": ("Fall to the Lord of the Seas", "Tombe sous la lame du Seigneur des Mers"),
+    "advancements.thieves_tides.lord_rum.title": ("He Can Hold His Drink", "Il a de la descente"),
+    "advancements.thieves_tides.lord_rum.description": ("Watch the Lord of the Seas empty a whole barrel of rum", "Regarde le Seigneur des Mers vider un tonneau de rhum entier"),
+    "advancements.thieves_tides.lord_slain.title": ("The Lord Has Fallen", "Le Seigneur est tombé"),
+    "advancements.thieves_tides.lord_slain.description": ("Kill the Lord of the Seas", "Tue le Seigneur des Mers"),
+    "advancements.thieves_tides.lord_crown.title": ("Crown of the Seas", "La couronne des mers"),
+    "advancements.thieves_tides.lord_crown.description": ("Take the tricorne of the Lord of the Seas", "Récupère le tricorne du Seigneur des Mers"),
+    "advancements.thieves_tides.lord_hoard.title": ("The Conqueror's Hoard", "Le trésor du conquérant"),
+    "advancements.thieves_tides.lord_hoard.description": ("Break off a piece of the treasure in his hold", "Arrache un morceau du trésor de sa cale"),
+    "advancements.thieves_tides.lord_sunk.title": ("To the Bottom", "Par le fond"),
+    "advancements.thieves_tides.lord_sunk.description": ("Sink the flagship of the Lord of the Seas", "Coule le vaisseau amiral du Seigneur des Mers"),
+    "advancements.thieves_tides.lord_captured.title": ("The Conqueror's Ship", "Le navire du conquérant"),
+    "advancements.thieves_tides.lord_captured.description": ("Capture the flagship of the Lord of the Seas", "Capture le vaisseau amiral du Seigneur des Mers"),
     "item.thieves_tides.lord_blade": ("Blade of the Last Conquest", "Lame de la Dernière Conquête"),
     "commands.thieves_tides.sealord.ship": ("The Lord of the Seas' flagship rises from the deep.", "Le vaisseau amiral du Seigneur des Mers surgit des profondeurs."),
     "commands.thieves_tides.sealord.ship_none": ("No open sea deep enough nearby (she draws 10 blocks of water).", "Pas de mer assez profonde à proximité (il lui faut 10 blocs d'eau sous la coque)."),
@@ -965,4 +985,22 @@ adv("fort_bonus_1", "minecraft:red_banner", "challenge", M + "fort_defended", 30
 adv("fort_bonus_2", M + "pirate_cannon", "challenge", M + "fort_bonus_1", 450)
 adv("fort_bonus_3", "minecraft:nether_star", "challenge", M + "fort_bonus_2", 700)
 adv("ship_of_the_line", M + "great_saber", "challenge", M + "capture_ship", 500)
+
+
+# The Lord of the Seas and his flagship
+def lord_pred(trigger):
+    return {"lord": {"trigger": trigger, "conditions": {"entity": [{"condition": "minecraft:entity_properties", "entity": "this",
+                                                                    "predicate": {"type": M + "sea_lord"}}]}}}
+
+
+adv("lord_flagship", M + "lord_wheel", "goal", M + "root", 100)
+adv("lord_duel", "minecraft:trident", "task", M + "lord_flagship", 50)
+adv("lord_drowned", "minecraft:kelp", "task", M + "lord_duel", 20, lord_pred("minecraft:entity_killed_player"))
+adv("lord_rum", M + "rum_barrel", "task", M + "lord_duel", 30)
+adv("lord_slain", M + "lord_hat", "challenge", M + "lord_duel", 1000, lord_pred("minecraft:player_killed_entity"))
+adv("lord_crown", M + "lord_hat", "goal", M + "lord_slain", 100,
+    {"hat": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": [M + "lord_hat"]}]}}})
+adv("lord_hoard", "minecraft:netherite_block", "goal", M + "lord_flagship", 150)
+adv("lord_sunk", M + "cannonball", "challenge", M + "lord_flagship", 750)
+adv("lord_captured", M + "lord_wheel", "challenge", M + "lord_flagship", 1000)
 print("data ok")

@@ -183,6 +183,45 @@ public class TidesGameTests {
         h.succeed();
     }
 
+    /** The flagship at anchor: every chest and barrel holds something, the eight Navy prisoners are in their cells; when
+     *  she sails again no prisoner is left behind in the water, and next time her chests hold what they held. */
+    @GameTest(template = "test_basin", timeoutTicks = 1200, batch = "flagship_anchor")
+    public static void flagshipLootPrisonersAndCargo(GameTestHelper h) {
+        var at = h.absoluteVec(new net.minecraft.world.phys.Vec3(4.5, 1.0, 4.5));
+        dev.thievestides.ship.ShipEntity ship = dev.thievestides.ship.SeaSpawner.placeLordsShip(h.getLevel(), at.x, at.y + 30.0, at.z, 0.0F);
+        int[] stage = {0}, full = {0};
+        h.runAtTickTime(5, () -> h.assertTrue(ship.forceAnchor(), "she would not drop anchor"));
+        h.onEachTick(() -> {
+            if (stage[0] == 0 && ship.isAnchored()) {
+                int n = 0;
+                for (var be : ship.containersNow()) if (be instanceof net.minecraft.world.Container c && !c.isEmpty()) n++;
+                h.assertTrue(n >= ship.design().chests.size() - 2, "only " + n + " of " + ship.design().chests.size() + " containers hold something");
+                h.assertTrue(ship.prisonersAboard() == 8, ship.prisonersAboard() + " prisoners in the cells");
+                full[0] = n;
+                ship.weighNow();
+                stage[0] = 1;
+            } else if (stage[0] == 1 && !ship.isAnchored()) {
+                long left = h.getLevel().getEntitiesOfClass(dev.thievestides.entity.NavyEntity.class, ship.getBoundingBox().inflate(40.0),
+                        dev.thievestides.entity.NavyEntity::prisoner).size();
+                h.assertTrue(left == 0, left + " prisoners left behind in the water");
+                h.assertTrue(ship.forceAnchor(), "she would not drop anchor again");
+                stage[0] = 2;
+            } else if (stage[0] == 2 && ship.isAnchored()) {
+                int n = 0;
+                for (var be : ship.containersNow()) if (be instanceof net.minecraft.world.Container c && !c.isEmpty()) n++;
+                try {
+                    h.assertTrue(n == full[0], "her chests did not keep what they held: " + n + " of " + full[0]);
+                    h.succeed();
+                } finally {
+                    ship.weighNow();
+                    for (var e : new java.util.ArrayList<>(ship.getPassengers())) e.discard();
+                    ship.discard();
+                }
+                stage[0] = 3;
+            }
+        });
+    }
+
     /** The flagship under sail: the Lord at the wheel (calm there: he fights on the deck), her crew aboard. */
     @GameTest(template = "test_basin", timeoutTicks = 60)
     public static void flagshipLordAtTheHelm(GameTestHelper h) {

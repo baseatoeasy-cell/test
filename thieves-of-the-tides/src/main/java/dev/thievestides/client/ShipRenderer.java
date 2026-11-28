@@ -258,7 +258,7 @@ public class ShipRenderer extends EntityRenderer<ShipEntity> {
     // ------------------------------------------------------------------ the Lord's ghostly sea
 
     private static final int RING_STEPS = 128;
-    private static final float[] RING_T = {0.0F, 0.12F, 0.3F, 0.55F, 1.0F}, RING_GLOW = {1.0F, 0.8F, 0.5F, 0.2F, 0.0F};
+    private static final float[] RING_T = {0.0F, 0.08F, 0.2F, 0.38F, 0.6F, 0.8F, 1.0F}, RING_GLOW = {1.0F, 0.92F, 0.75F, 0.52F, 0.3F, 0.12F, 0.0F};
     private static final Map<ShipClass, float[]> RINGS = new EnumMap<>(ShipClass.class);
 
     /** How far the hull reaches at the waterline, by bearing from her centre (RING_STEPS bearings). */
@@ -296,7 +296,7 @@ public class ShipRenderer extends EntityRenderer<ShipEntity> {
         Matrix4f m = pose.last().pose();
         Matrix3f n = pose.last().normal();
         VertexConsumer vc = buffers.getBuffer(RenderType.eyes(WHITE));
-        float width = 14.0F;
+        float width = 28.0F;
         for (int i = 0; i < RING_STEPS; i++) {
             int j = (i + 1) % RING_STEPS;
             double a0 = i * Math.PI * 2 / RING_STEPS, a1 = j * Math.PI * 2 / RING_STEPS;

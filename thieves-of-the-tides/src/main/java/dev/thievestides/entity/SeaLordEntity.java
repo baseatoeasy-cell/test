@@ -351,6 +351,11 @@ public class SeaLordEntity extends Monster {
         }
         if (t == KEG_HEAL_TICK) {
             heal(getMaxHealth() * KEG_HEAL);
+            if (server != null) {
+                for (net.minecraft.server.level.ServerPlayer p : server.players()) {
+                    if (p.distanceToSqr(this) < 40 * 40) dev.thievestides.Grudge.award(p, "lord_rum");
+                }
+            }
             int more = Math.max(0, kegs - 1);                 // the second barrel rouses him more
             addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 600, 1 + more));
             addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 600, more));
@@ -527,6 +532,7 @@ public class SeaLordEntity extends Monster {
     }
 
     private boolean hitOne(LivingEntity e, float mul, double knock) {
+        if (e instanceof net.minecraft.server.level.ServerPlayer sp) dev.thievestides.Grudge.award(sp, "lord_duel");
         if (!isFoeToHit(e)) return false;
         if (e.hurt(damageSources().mobAttack(this), damage() * mul)) {
             Vec3 to = e.position().subtract(position());
@@ -554,7 +560,14 @@ public class SeaLordEntity extends Monster {
 
     @Override
     public boolean hurt(DamageSource src, float amount) {
+        // the braziers and fires of his own decks do not burn him (he walks through them leaving the wheel)
+        if (src.getEntity() == null && (src.is(net.minecraft.world.damagesource.DamageTypes.IN_FIRE)
+                || src.is(net.minecraft.world.damagesource.DamageTypes.ON_FIRE) || src.is(net.minecraft.world.damagesource.DamageTypes.HOT_FLOOR))) {
+            clearFire();
+            return false;
+        }
         if (level().isClientSide) return super.hurt(src, amount);
+        if (src.getEntity() instanceof net.minecraft.server.level.ServerPlayer sp) dev.thievestides.Grudge.award(sp, "lord_duel");
         if (action() == PHASE2 && !src.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
             playSound(SoundEvents.GENERIC_SPLASH, 1.2F, 1.4F);           // the sea shields him while he rises
             return false;
@@ -698,6 +711,14 @@ public class SeaLordEntity extends Monster {
     @Override
     public net.minecraft.world.phys.AABB getBoundingBoxForCulling() {
         return getBoundingBox().inflate(2.2, 0.6, 2.2);          // his aura reaches past him
+    }
+
+    @Override
+    protected void dropCustomDeathLoot(DamageSource src, int looting, boolean byPlayer) {
+        super.dropCustomDeathLoot(src, looting, byPlayer);
+        // his tricorne: a trophy to wear
+        net.minecraft.world.entity.item.ItemEntity hat = spawnAtLocation(new net.minecraft.world.item.ItemStack(ThievesTides.LORD_HAT.get()), 4.0F);
+        if (hat != null) hat.setExtendedLifetime();
     }
 
     @Override

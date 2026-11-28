@@ -81,23 +81,22 @@ final class ShipBuffers {
             BakedModel model = dispatcher.getBlockModel(state);
             boolean solid = state.isSolidRender(EmptyBlockGetter.INSTANCE, BlockPos.ZERO);
             int light = state.getLightEmission() > 0 ? lit : day;
-            // the flagship: a cold blue over all her hull, a sea-green glow near the water
+            // the flagship: a light cold blue over her (no dark cast), and lit up near the water by the ghostly sea
             float tr = 1.0F, tg = 1.0F, tb = 1.0F;
             if (lords) {
-                float near = Math.max(0.0F, 1.0F - Math.abs(pos.getY() - design.draft) / 4.0F);
-                tr = 0.84F - 0.2F * near;
-                tg = 0.9F - 0.02F * near;
-                tb = 1.0F - 0.04F * near;
+                tr = 0.9F;
+                tg = 0.96F;
+                if (Math.abs(pos.getY() - design.draft) <= 2) light = lit;
             }
             pose.pushPose();
             pose.translate(pos.getX() - 0.5F, pos.getY(), pos.getZ() - 0.5F);
             for (Direction dir : Direction.values()) {
                 if (solid && (mask & (1 << dir.ordinal())) == 0) continue;
                 random.setSeed(42L);
-                for (BakedQuad q : model.getQuads(state, dir, random, ModelData.EMPTY, null)) put(bb, pose, q, tr, tg, tb, light);
+                for (BakedQuad q : model.getQuads(state, dir, random, ModelData.EMPTY, null)) put(bb, pose, q, tr, tg, tb, light, lords);
             }
             random.setSeed(42L);
-            for (BakedQuad q : model.getQuads(state, null, random, ModelData.EMPTY, null)) put(bb, pose, q, tr, tg, tb, light);
+            for (BakedQuad q : model.getQuads(state, null, random, ModelData.EMPTY, null)) put(bb, pose, q, tr, tg, tb, light, lords);
             pose.popPose();
         }
         Map<Integer, VertexBuffer> parts = new java.util.TreeMap<>();
@@ -112,8 +111,8 @@ final class ShipBuffers {
         return parts;
     }
 
-    private static void put(BufferBuilder bb, PoseStack pose, BakedQuad q, float r, float g, float b, int light) {
-        float f = shade(q);
+    private static void put(BufferBuilder bb, PoseStack pose, BakedQuad q, float r, float g, float b, int light, boolean soft) {
+        float f = soft ? 0.82F + 0.18F * shade(q) : shade(q);         // the flagship: hardly any shading (no dark sides)
         bb.putBulkData(pose.last(), q, r * f, g * f, b * f, light, OverlayTexture.NO_OVERLAY);
     }
 

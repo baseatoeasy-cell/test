@@ -12,7 +12,8 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 /**
  * An anchored ship cannot be taken apart: her blocks resist pickaxes and explosions, and nothing can be built on
- * her (it would be left floating when she sails). Only her cannons can be pulled off - she then sails without them.
+ * her (it would be left floating when she sails). Only her cannons can be pulled off - she then sails without them -
+ * and, on the Lord of the Seas' flagship, the treasure of her hold (diamond, netherite, gold, iron, source blocks).
  * A creative player who sneaks can still edit her.
  */
 public final class ShipGuard {
@@ -32,6 +33,11 @@ public final class ShipGuard {
         int index = ship.blockIndex(pos);
         if (ship.design().groups[index] >= 100) {
             ship.cannonRemoved(index);
+            return;
+        }
+        if (ship.treasureBlock(index)) {
+            ship.treasureTaken(index);           // the Lord's hoard: broken off for good, never put back
+            if (event.getPlayer() instanceof net.minecraft.server.level.ServerPlayer sp) dev.thievestides.Grudge.award(sp, "lord_hoard");
             return;
         }
         if (bypass(event.getPlayer())) return;

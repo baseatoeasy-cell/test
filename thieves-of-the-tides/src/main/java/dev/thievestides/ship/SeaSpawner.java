@@ -213,8 +213,8 @@ public final class SeaSpawner {
             case NAVY_MAN_OF_WAR -> add(crew, ThievesTides.NAVY_COMMANDER.get(), 1, ThievesTides.NAVY_OFFICER.get(), 1,
                     ThievesTides.MARINE.get(), 8, ThievesTides.NAVY_SWORDSMAN.get(), 6);
             // the Lord at his wheel, his two Grand Corsairs, his captains, gunners and a deck full of pirates
-            case SEA_LORD_SHIP -> add(crew, ThievesTides.SEA_LORD.get(), 1, ThievesTides.GRAND_CORSAIR.get(), 2, ThievesTides.PIRATE_CAPTAIN.get(), 3,
-                    ThievesTides.PIRATE_GUNNER.get(), 8, ThievesTides.PIRATE.get(), 10);
+            case SEA_LORD_SHIP -> add(crew, ThievesTides.SEA_LORD.get(), 1, ThievesTides.GRAND_CORSAIR.get(), 4, ThievesTides.PIRATE_CAPTAIN.get(), 6,
+                    ThievesTides.PIRATE_GUNNER.get(), 10, ThievesTides.PIRATE.get(), 20);
         }
         return crew;
     }

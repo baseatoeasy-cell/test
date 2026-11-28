@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "item": "minecraft:kelp"
+    },
+    "title": {
+      "translate": "advancements.thieves_tides.lord_drowned.title"
+    },
+    "description": {
+      "translate": "advancements.thieves_tides.lord_drowned.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "lord": {
+      "trigger": "minecraft:entity_killed_player",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "thieves_tides:sea_lord"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "parent": "thieves_tides:lord_duel",
+  "rewards": {
+    "experience": 20
+  }
+}

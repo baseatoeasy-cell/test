@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "item": "thieves_tides:rum_barrel"
+    },
+    "title": {
+      "translate": "advancements.thieves_tides.lord_rum.title"
+    },
+    "description": {
+      "translate": "advancements.thieves_tides.lord_rum.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "thieves_tides:lord_duel",
+  "rewards": {
+    "experience": 30
+  }
+}

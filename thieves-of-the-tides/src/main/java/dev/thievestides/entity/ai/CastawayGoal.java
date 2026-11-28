@@ -142,16 +142,33 @@ public class CastawayGoal extends Goal {
         return null;
     }
 
+    private int climbing;
+
     @Override
     public void tick() {
-        if (++rethink % 40 == 0) think();
+        if (climbing == 0 && ++rethink % 40 == 0) think();
         if (goal == null) return;
         if (ship != null && ship.isAlive()) {
             Vec3 g = ship.nearestGangway(mob.position());
             if (g != null) goal = g;
             double dist = goal.subtract(mob.position()).horizontalDistanceSqr();
-            // at the ladder, or against the hull close to it (the hull bulges out below the gangway)
-            if ((dist < 3.2 * 3.2 || dist < 6.0 * 6.0 && mob.horizontalCollision) && ship.takeAboard(mob)) {
+            if (ship.isAnchored()) {
+                // at anchor: he swims to her boarding ladder and climbs it, rung by rung, up to her deck
+                if (dist < 1.5 * 1.5 || climbing > 0 || dist < 3.0 * 3.0 && mob.horizontalCollision) {
+                    climbing++;
+                    Vec3 h = new Vec3(goal.x - mob.getX(), 0, goal.z - mob.getZ());
+                    Vec3 v = h.lengthSqr() > 0.04 ? h.normalize().scale(0.1) : Vec3.ZERO;
+                    mob.getNavigation().stop();
+                    mob.setDeltaMovement(v.x, 0.2, v.z);
+                    mob.fallDistance = 0.0F;
+                    if (mob.getY() >= goal.y - 0.4 || climbing > 90) {
+                        climbing = 0;
+                        if (ship.takeAboard(mob)) goal = null;
+                    }
+                    return;
+                }
+            } else if ((dist < 3.2 * 3.2 || dist < 6.0 * 6.0 && mob.horizontalCollision) && ship.takeAboard(mob)) {
+                // under sail: at the ladder, or against the hull close to it (the hull bulges out below the gangway)
                 goal = null;
                 return;
             }

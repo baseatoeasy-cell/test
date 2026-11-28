@@ -125,6 +125,10 @@ public class ShipEntity extends Entity {
     private int anchorCooldown;
     private int anchoredTicks;
     private int awayTicks;
+    /** Ticks spent at battle stations since she anchored (a foe at sea delays her leaving, a minute at most). */
+    private int battleTicks;
+    /** The Lord's flagship: treasure blocks of her hold already broken off (design indices; never put back). */
+    private final Set<Integer> taken = new HashSet<>();
     private int abandonedTicks;
     private boolean abandoned;
     @Nullable private BlockPos anchorOrigin;
@@ -230,6 +234,7 @@ public class ShipEntity extends Entity {
 
     /** True if the design block i must not be placed or drawn now (fallen mast, cannon taken off). */
     public boolean skipped(int i) {
+        if (!taken.isEmpty() && taken.contains(i)) return true;
         int g = design().groups[i];
         if (g >= 100) return cannonMissing(g - 100);
         return g >= 1 && mastDown(g - 1);
@@ -274,6 +279,18 @@ public class ShipEntity extends Entity {
     public void cannonRemoved(int designIndex) {
         int g = design().groups[designIndex];
         if (g >= 100) gunGone(g - 100);
+    }
+
+    /** The Lord's flagship only: the treasure of her hold can be broken off (diamond, netherite, gold, iron, source). */
+    public boolean treasureBlock(int designIndex) {
+        if (!cls.isLords()) return false;
+        String id = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getKey(design().states[designIndex].getBlock()).toString();
+        return id.equals("minecraft:diamond_block") || id.equals("minecraft:netherite_block") || id.equals("minecraft:iron_block")
+                || id.equals("minecraft:gold_block") || id.equals("ars_nouveau:source_gem_block") || id.equals("minecraft:amethyst_block");
+    }
+
+    public void treasureTaken(int designIndex) {
+        taken.add(designIndex);
     }
 
     public static Set<ShipEntity> anchoredIn(Level level) {
@@ -996,6 +1013,28 @@ public class ShipEntity extends Entity {
         volley.clear();
     }
 
+    /** Tests: weigh anchor now. */
+    public void weighNow() {
+        if (phase == Phase.ANCHORED) weigh(false);
+    }
+
+    /** Tests: the cells of her design that are containers, as they stand in the world now. */
+    public List<BlockEntity> containersNow() {
+        List<BlockEntity> out = new ArrayList<>();
+        if (anchorOrigin == null) return out;
+        for (ShipDesign.Chest c : design().chests) {
+            BlockEntity be = level().getBlockEntity(world(c.pos()));
+            if (be != null) out.add(be);
+        }
+        return out;
+    }
+
+    public int prisonersAboard() {
+        int n = 0;
+        if (level() instanceof ServerLevel sl) for (UUID id : prisonerIds) if (sl.getEntity(id) instanceof Entity e && e.isAlive()) n++;
+        return n;
+    }
+
     /** Asks the ship to drop anchor as soon as she can (command). */
     public boolean forceAnchor() {
         if (phase != Phase.SAILING || sinkingTicks() > 0) return false;
@@ -1091,6 +1130,17 @@ public class ShipEntity extends Entity {
             }
         }
         lootPlaced = true;
+        if (cls.isLords() && captain == null && !cargo.isEmpty()) {
+            for (Map.Entry<Integer, CompoundTag> e : cargo.entrySet()) {
+                int i = e.getKey();
+                if (i < 0 || i >= d.positions.length || skipped(i)) continue;
+                BlockEntity be = level.getBlockEntity(world(d.positions[i]));
+                if (be == null) continue;
+                be.load(e.getValue());
+                be.setChanged();
+            }
+            cargo.clear();
+        }
         for (ShipDesign.Data data : firstLoot ? d.blockData : List.<ShipDesign.Data>of()) {
             BlockEntity be = level.getBlockEntity(world(data.pos()));
             if (be == null) continue;
@@ -1138,6 +1188,7 @@ public class ShipEntity extends Entity {
         phase = Phase.ANCHORED;
         anchoredTicks = 0;
         awayTicks = 0;
+        battleTicks = 0;
         speed = 0;
         setDeltaMovement(Vec3.ZERO);
         level.playSound(null, blockPosition(), SoundEvents.CHAIN_PLACE, SoundSource.NEUTRAL, 3.0F, 0.5F);
@@ -1233,12 +1284,22 @@ public class ShipEntity extends Entity {
         }
         boolean aboard = false;
         for (Player p : level.players()) {
-            if (!p.isSpectator() && contains(p.position())) aboard = true;
+            if (!p.isSpectator() && contains(p.position())) {
+                aboard = true;
+                if (cls.isLords() && p instanceof ServerPlayer sp) Grudge.award(sp, "lord_flagship");
+            }
         }
         boolean battle = battleStations(level);
         // 10 seconds after the last player went ashore (or back to his own boat), the most dangerous of the crew walks
         // back to the wheel, then she sails.
-        awayTicks = aboard || battle ? 0 : awayTicks + 20;
+        if (aboard) {
+            awayTicks = 0;
+        } else if (battle && battleTicks < 1200) {
+            battleTicks += 20;
+            awayTicks = 0;
+        } else {
+            awayTicks += 20;
+        }
         if (awayTicks < 200) {
             recall = -1;
             helmWatch(level);
@@ -1366,12 +1427,23 @@ public class ShipEntity extends Entity {
     private void weigh(boolean leave) {
         ServerLevel level = (ServerLevel) level();
         collectPrisoners(level);
+        if (cls.isLords() && anchorOrigin != null) {
+            // what is left in her chests and barrels (and on the pedestal) sails with her, to be found next time
+            ShipDesign d = design();
+            cargo.clear();
+            for (int i = 0; i < d.positions.length; i++) {
+                if (skipped(i)) continue;
+                BlockEntity be = level.getBlockEntity(world(d.positions[i]));
+                if (be instanceof net.minecraft.world.Container) cargo.put(i, be.saveWithoutMetadata());
+            }
+        }
         int fires = disassemble();
         phase = Phase.SAILING;
         anchorCooldown = 100;
+        double gather = cls.isLords() ? 160.0 : 56.0;     // the Lord calls all his men back aboard, wherever they are
         for (UUID id : crewIds) {
             Entity e = level.getEntity(id);
-            if (e == null || !e.isAlive() || e.distanceToSqr(this) > 56 * 56) continue;
+            if (e == null || !e.isAlive() || e.distanceToSqr(this) > gather * gather) continue;
             if (e instanceof PathfinderMob mob) mob.clearRestriction();
             if (e instanceof PirateEntity pirate) pirate.clearHome();
             e.startRiding(this, true);
@@ -1405,6 +1477,7 @@ public class ShipEntity extends Entity {
             sp.sendSystemMessage(Component.translatable("message.thieves_tides.captured", shipName()).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
             sp.sendSystemMessage(Component.translatable("message.thieves_tides.ship_yours").withStyle(ChatFormatting.YELLOW));
             if (cls.length > 40) Grudge.award(sp, "ship_of_the_line");
+            if (cls.isLords()) Grudge.award(sp, "lord_captured");
             sp.playNotifySound(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 0.7F, 1.0F);
             return;
         }
@@ -1900,6 +1973,13 @@ public class ShipEntity extends Entity {
             if (p.isSpectator() || !p.isAlive() || p.distanceToSqr(this) > reach * reach) continue;
             Vec3 local = toLocalFrame(p.position());
             double ly = local.y + d.draft;   // design height of the player's feet
+            if (cls.isLords()) {
+                if (lordsBoarding(d, p, local, ly)) {
+                    anchorNow(p);
+                    return;
+                }
+                continue;
+            }
             boolean touch = false;
             for (BlockPos g : d.gangways) {
                 if (Math.abs(local.x - g.getX()) < 2.4 && Math.abs(local.z - g.getZ()) < 2.0 && ly > d.draft - 3 && ly < d.deck + 3) touch = true;
@@ -1914,6 +1994,17 @@ public class ShipEntity extends Entity {
                 return;
             }
         }
+    }
+
+    /** The flagship heaves to only for a swimmer at one of her boarding ladders (in the water or on its rungs), or for
+     *  someone coming in close to her wheel: brushing past her hull or her rigging does not stop her. */
+    private boolean lordsBoarding(ShipDesign d, Player p, Vec3 local, double ly) {
+        for (BlockPos g : d.gangways) {
+            if (Math.abs(local.x - g.getX()) < 2.0 && Math.abs(local.z - g.getZ()) < 2.0 && ly > d.draft - 3 && ly < g.getY() + 1.5
+                    && (p.isInWater() || p.onClimbable() || ly < d.draft + 1.5)) return true;
+        }
+        return d.wheel != null && Math.abs(local.x - d.wheel.getX()) < 3.0 && Math.abs(local.z - d.wheel.getZ()) < 3.0
+                && ly > d.wheel.getY() - 1 && ly < d.wheel.getY() + 5;
     }
 
     private void anchorNow(Player boarder) {
@@ -2044,8 +2135,10 @@ public class ShipEntity extends Entity {
         for (UUID id : new ArrayList<>(prisonerIds)) {
             Entity e = level.getEntity(id);
             if (e == null || !e.isAlive()) continue;
-            boolean caged = false;
-            for (BlockPos c : d.prisoners) if (e.blockPosition().closerThan(world(c), 2.0)) caged = true;
+            // still aboard (in his cell or wandering her decks): he sails on with her, put back in his cell next time;
+            // only one a player led off the ship is free
+            boolean caged = contains(e.position()) || e.distanceToSqr(this) < 4.0;
+            for (BlockPos c : d.prisoners) if (e.blockPosition().closerThan(world(c), 6.0)) caged = true;
             if (caged) e.discard();
             else anyFree = true;
         }
@@ -2324,6 +2417,7 @@ public class ShipEntity extends Entity {
             dev.thievestides.Standing.add(sp, cls.grudgePoints);
             Contracts.onShip(sp, cls);
             Grudge.award(sp, "sink_ship");
+            if (cls.isLords()) Grudge.award(sp, "lord_sunk");
             sp.sendSystemMessage(Component.translatable("message.thieves_tides.sunk", shipName()).withStyle(ChatFormatting.GOLD));
         }
     }
@@ -2483,6 +2577,17 @@ public class ShipEntity extends Entity {
         tag.putInt("Age", age);
         tag.putInt("Fire", fireLevel());
         tag.putBoolean("LootPlaced", lootPlaced);
+        if (!taken.isEmpty()) tag.putIntArray("Taken", taken.stream().mapToInt(Integer::intValue).toArray());
+        if (captain == null && cls.isLords() && !cargo.isEmpty()) {
+            net.minecraft.nbt.ListTag hold = new net.minecraft.nbt.ListTag();
+            for (Map.Entry<Integer, CompoundTag> e : cargo.entrySet()) {
+                CompoundTag c = new CompoundTag();
+                c.putInt("Index", e.getKey());
+                c.put("Data", e.getValue());
+                hold.add(c);
+            }
+            tag.put("Cargo", hold);
+        }
         tag.putLongArray("Placed", placed);
         tag.putInt("PlacedLayout", placedLayout);
         tag.putInt("MissingGuns", entityData.get(MISSING_GUNS));
@@ -2538,6 +2643,8 @@ public class ShipEntity extends Entity {
         age = tag.getInt("Age");
         setFire(tag.getInt("Fire"));
         lootPlaced = tag.getBoolean("LootPlaced");
+        taken.clear();
+        for (int i : tag.getIntArray("Taken")) taken.add(i);
         placed = tag.getLongArray("Placed");
         placedLayout = tag.getInt("PlacedLayout");
         rebuild = tag.contains("AnchorOrigin") && placedLayout != design().layout;
