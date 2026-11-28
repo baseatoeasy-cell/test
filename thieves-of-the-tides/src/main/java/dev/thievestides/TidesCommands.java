@@ -102,9 +102,19 @@ public final class TidesCommands {
                 })))
                 .then(Commands.literal("sealord")
                         .then(Commands.literal("spawn").executes(ctx -> seaLordSpawn(ctx.getSource())))
+                        .then(Commands.literal("ship").executes(ctx -> {
+                            ServerPlayer player = ctx.getSource().getPlayerOrException();
+                            ShipEntity ship = dev.thievestides.ship.SeaSpawner.spawnLordsShip(player.serverLevel(), player);
+                            if (ship == null) {
+                                ctx.getSource().sendFailure(Component.translatable("commands.thieves_tides.sealord.ship_none"));
+                                return 0;
+                            }
+                            ctx.getSource().sendSuccess(() -> Component.translatable("commands.thieves_tides.sealord.ship"), true);
+                            return 1;
+                        }))
                         .then(Commands.literal("anim").then(Commands.argument("name", StringArgumentType.word())
                                 .suggests((c, sb) -> SharedSuggestionProvider.suggest(new String[]{"draw", "sheathe", "attack1", "attack2", "attack3", "cut_diag",
-                                        "lunge", "whirl", "parry", "riposte", "deflect", "wave", "dash_charge", "maelstrom", "phase2", "hurt", "death"}, sb))
+                                        "lunge", "whirl", "parry", "riposte", "deflect", "wave", "dash_charge", "maelstrom", "drink", "phase2", "hurt", "death"}, sb))
                                 .executes(ctx -> seaLord(ctx.getSource(), lord -> {
                                     String name = StringArgumentType.getString(ctx, "name");
                                     switch (name) {

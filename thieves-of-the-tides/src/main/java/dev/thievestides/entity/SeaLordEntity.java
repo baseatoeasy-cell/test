@@ -68,7 +68,10 @@ public class SeaLordEntity extends Monster {
             ATTACK3 = SeaLordAnims.ATTACK3, CUT_DIAG = SeaLordAnims.CUT_DIAG, LUNGE = SeaLordAnims.LUNGE, WHIRL = SeaLordAnims.WHIRL,
             PARRY = SeaLordAnims.PARRY, RIPOSTE = SeaLordAnims.RIPOSTE, DEFLECT = SeaLordAnims.DEFLECT, WAVE = SeaLordAnims.WAVE,
             DASH_CHARGE = SeaLordAnims.DASH_CHARGE, DASH = SeaLordAnims.DASH, DASH_HIT = SeaLordAnims.DASH_HIT,
-            MAELSTROM = SeaLordAnims.MAELSTROM, PHASE2 = SeaLordAnims.PHASE2;
+            MAELSTROM = SeaLordAnims.MAELSTROM, PHASE2 = SeaLordAnims.PHASE2, DRINK = SeaLordAnims.DRINK;
+    /** The rum barrels (V4.4): two at most, in the second phase, once he is under this share of his life. */
+    public static final float KEG_BELOW = 0.3F, KEG_HEAL = 0.4F;
+    public static final int KEGS = 2, KEG_HEAL_TICK = 46, KEG_THROW_TICK = 55;
     /** The chains of cuts: each one starts where the one before ended. */
     private static final int[] CHAIN1 = {ATTACK1, ATTACK3, ATTACK2}, CHAIN2 = {ATTACK1, ATTACK3, CUT_DIAG, ATTACK3, ATTACK2};
     /** The longest a dash may fly before he simply reaches his foe. */
@@ -96,6 +99,8 @@ public class SeaLordEntity extends Monster {
     private LivingEntity riposteTo, dashTarget;
     private int unreachable;
     private boolean phase2, landed;
+    /** Rum barrels drunk, and the wait before the next one. */
+    private int kegs, cdKeg;
     /** Tests: the chance of a parry and of knocking an arrow aside (negative: the usual ones). */
     private float forceDefence = -1.0F;
     /** Client only: the coat's and the hair's swing (SeaLordModel keeps its state here). */
@@ -112,8 +117,8 @@ public class SeaLordEntity extends Monster {
 
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 600.0)
-                .add(Attributes.ATTACK_DAMAGE, 24.0)
+                .add(Attributes.MAX_HEALTH, 1500.0)
+                .add(Attributes.ATTACK_DAMAGE, 48.0)
                 .add(Attributes.ATTACK_KNOCKBACK, 1.5)
                 .add(Attributes.MOVEMENT_SPEED, 0.25)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
@@ -239,6 +244,7 @@ public class SeaLordEntity extends Monster {
         if (cdDash > 0) cdDash--;
         if (cdMaelstrom > 0) cdMaelstrom--;
         if (cdParry > 0) cdParry--;
+        if (cdKeg > 0) cdKeg--;
     }
 
     /** The tick a move's blow lands (or its wave leaves, or he lands). */
@@ -304,6 +310,7 @@ public class SeaLordEntity extends Monster {
             }
         }
         if (a == DASH) dashTick(t);
+        if (a == DRINK) drinkTick(t);
         if (a == DASH_HIT && t == 3 && dashTarget != null) {
             hitOne(dashTarget, 1.35F, 2.0);
             strikeArc(4.6, 0.3, 0.8F, 1.2);
@@ -329,6 +336,47 @@ public class SeaLordEntity extends Monster {
         // planted while he acts, unless the move carries him (cuts stepping in, the lunge, the dash, the leap)
         getNavigation().stop();
         if (a != MAELSTROM) setDeltaMovement(0.0, a == DASH ? 0.0 : getDeltaMovement().y, 0.0);
+    }
+
+    /** The rum barrel: brought round from his back, three long gulps, healed and roused, thrown away to his left. */
+    private void drinkTick(int t) {
+        ServerLevel server = level() instanceof ServerLevel s ? s : null;
+        Vec3 fwd = Vec3.directionFromRotation(0.0F, yBodyRot), left = Vec3.directionFromRotation(0.0F, yBodyRot - 90.0F);
+        if (t == 11) playSound(SoundEvents.WOOD_PLACE, 1.4F, 0.5F);
+        if (t == 24 || t == 29 || t == 34 || t == 39) playSound(SoundEvents.GENERIC_DRINK, 1.8F, 0.5F);
+        if (server != null && t >= 24 && t <= 44 && t % 2 == 0) {
+            // rum running down his beard
+            Vec3 m = position().add(fwd.scale(0.5)).add(0.0, 4.5, 0.0);
+            server.sendParticles(ParticleTypes.FALLING_HONEY, m.x, m.y, m.z, 2, 0.15, 0.05, 0.15, 0.0);
+        }
+        if (t == KEG_HEAL_TICK) {
+            heal(getMaxHealth() * KEG_HEAL);
+            int more = Math.max(0, kegs - 1);                 // the second barrel rouses him more
+            addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 600, 1 + more));
+            addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 600, more));
+            addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600, more));
+            playSound(SoundEvents.PLAYER_BURP, 2.0F, 0.45F);
+            if (server != null) {
+                server.sendParticles(new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(0.28F, 0.86F, 0.8F), 2.0F),
+                        getX(), getY() + 2.8, getZ(), 60, 1.0, 1.6, 1.0, 0.0);
+                server.sendParticles(ParticleTypes.SPLASH, getX(), getY() + 0.4, getZ(), 80, 2.0, 0.3, 2.0, 0.3);
+            }
+        }
+        if (t == 50) playSound(SoundEvents.RAVAGER_ROAR, 1.6F, 0.75F);
+        if (t == KEG_THROW_TICK && server != null) {
+            Vec3 from = position().add(left.scale(1.4)).add(fwd.scale(-0.2)).add(0.0, 4.0, 0.0);
+            ThrownKegEntity.toss(this, from, left.scale(0.32).add(fwd.scale(-0.1)).add(0.0, 0.22, 0.0));
+            playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 1.2F, 0.5F);
+        }
+    }
+
+    /** At the wheel of his ship (her helmsman): the model takes the helm pose. */
+    public boolean atHelm() {
+        return getVehicle() instanceof dev.thievestides.ship.ShipEntity ship && ship.isHelmsman(this);
+    }
+
+    public int kegs() {
+        return kegs;
     }
 
     /** A move is over: chain the next cut, answer a parry, rush after the charge, or go back to the guard. */
@@ -693,6 +741,7 @@ public class SeaLordEntity extends Monster {
         tag.putBoolean("BladeFx", bladeFx());
         tag.putBoolean("Calm", calm);
         tag.putBoolean("Phase2", phase2);
+        tag.putInt("Kegs", kegs);
     }
 
     @Override
@@ -703,6 +752,7 @@ public class SeaLordEntity extends Monster {
         if (tag.contains("BladeFx")) setBladeFx(tag.getBoolean("BladeFx"));
         calm = tag.getBoolean("Calm");
         phase2 = tag.getBoolean("Phase2");
+        kegs = tag.getInt("Kegs");
     }
 
     // ------------------------------------------------------------------ sounds
@@ -752,7 +802,7 @@ public class SeaLordEntity extends Monster {
         @Override
         public boolean canUse() {
             LivingEntity t = getTarget();
-            return t != null && t.isAlive();
+            return t != null && t.isAlive() && !isPassenger();        // at his wheel he sails: the fight is on the deck
         }
 
         @Override
@@ -779,6 +829,14 @@ public class SeaLordEntity extends Monster {
                 return;
             }
             if (recover > 0) return;
+            // low in the second phase: a rum barrel (a moment to strike him, he does not guard while drinking)
+            if (phase2 && kegs < KEGS && cdKeg == 0 && getHealth() <= getMaxHealth() * KEG_BELOW) {
+                kegs++;
+                cdKeg = 300;
+                chainStep = 0;
+                start(DRINK);
+                return;
+            }
             double d = distanceTo(t);
             boolean see = hasLineOfSight(t);
             double up = t.getY() - getY();

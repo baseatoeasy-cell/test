@@ -36,11 +36,17 @@ L = {
     "entity.thieves_tides.pirate_brig": ("Pirate Brig", "Brick pirate"),
     "entity.thieves_tides.pirate_frigate": ("Pirate Frigate", "Frégate pirate"),
     "entity.thieves_tides.pirate_man_of_war": ("Grand Corsair's Man-of-War", "Vaisseau de guerre du Grand Corsaire"),
+    "entity.thieves_tides.sea_lord_ship": ("Flagship of the Lord of the Seas", "Vaisseau amiral du Seigneur des Mers"),
+    "item.thieves_tides.lord_trident": ("Trident of the Drowned Crown", "Trident de la Couronne engloutie"),
+    "item.thieves_tides.lord_blade": ("Blade of the Last Conquest", "Lame de la Dernière Conquête"),
+    "commands.thieves_tides.sealord.ship": ("The Lord of the Seas' flagship rises from the deep.", "Le vaisseau amiral du Seigneur des Mers surgit des profondeurs."),
+    "commands.thieves_tides.sealord.ship_none": ("No open sea deep enough nearby (she draws 10 blocks of water).", "Pas de mer assez profonde à proximité (il lui faut 10 blocs d'eau sous la coque)."),
     "entity.thieves_tides.merchant_ship": ("Merchant Ship", "Navire marchand"),
     "entity.thieves_tides.navy_frigate": ("Navy Frigate", "Frégate de la Marine"),
     "entity.thieves_tides.navy_man_of_war": ("Navy Ship of the Line", "Vaisseau de ligne de la Marine"),
     "block.thieves_tides.pirate_cannon": ("Cannon", "Canon"),
     "block.thieves_tides.ship_wheel": ("Ship's Wheel", "Barre de navire"),
+    "block.thieves_tides.lord_wheel": ("Wheel of the Lord of the Seas", "Barre du Seigneur des Mers"),
     "block.thieves_tides.war_table": ("War Table", "Table de commandement"),
     "item.thieves_tides.cannonball": ("Cannonball", "Boulet de canon"),
     "item.thieves_tides.doubloon": ("Doubloon", "Doublon"),
@@ -655,6 +661,7 @@ L.update({
     "entity.thieves_tides.sea_lord": ('Lord of the Seas', 'Seigneur des Mers'),
     "item.thieves_tides.sea_lord_spawn_egg": ('Lord of the Seas Spawn Egg', "Œuf d'apparition du Seigneur des Mers"),
     "entity.thieves_tides.water_blade": ('Water Blade', "Lame d'eau"),
+    "entity.thieves_tides.thrown_keg": ('Rum Barrel', 'Tonneau de rhum'),
     "commands.thieves_tides.sealord.spawned": ('The Lord of the Seas stands before you (calm: /tides sealord calm off to let him fight).', "Le Seigneur des Mers se dresse devant toi (calme : /tides sealord calm off pour qu'il se batte)."),
     "commands.thieves_tides.sealord.none": ('No Lord of the Seas within 64 blocks.', 'Aucun Seigneur des Mers à moins de 64 blocs.'),
     "commands.thieves_tides.sealord.done": ('Done.', "C'est fait."),
@@ -753,7 +760,7 @@ w(os.path.join(R, "doubloon_to_gold.json"), {"type": "minecraft:crafting_shapele
 # ------------------------------------------------------------------ tags and Epic Fight weapon type
 w(os.path.join(D, "tags", "items", "cannonballs.json"), {"replace": False, "values": [M + "cannonball", {"id": "smallships:cannon_ball", "required": False},
                                                                                      {"id": "supplementaries:cannonball", "required": False}]})
-w(os.path.join(DATA, "minecraft", "tags", "blocks", "mineable", "axe.json"), {"replace": False, "values": [M + "pirate_cannon", M + "ship_wheel"]})
+w(os.path.join(DATA, "minecraft", "tags", "blocks", "mineable", "axe.json"), {"replace": False, "values": [M + "pirate_cannon", M + "ship_wheel", M + "lord_wheel"]})
 w(os.path.join(DATA, "minecraft", "tags", "items", "swords.json"), {"replace": False, "values": [M + "pirate_saber", M + "captain_saber", M + "navy_cutlass", M + "great_saber"]})
 # the musket is held and aimed like a crossbow by Epic Fight (FlintlockItem sets the crossbow "Charged" tag while aiming)
 w(os.path.join(D, "capabilities", "weapons", "musket.json"), {"attributes": {"common": {"impact": 0.8}}, "type": "epicfight:crossbow"})
@@ -813,6 +820,9 @@ table("entities/merchant", "entity", [pool([item(M + "doubloon", 1, 4)]), pool([
 table("blocks/ship_wheel", "block", [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": M + "ship_wheel"}], "conditions": [
     {"condition": "minecraft:survives_explosion"},
     {"condition": "minecraft:block_state_property", "block": M + "ship_wheel", "properties": {"half": "lower"}}]}])
+table("blocks/lord_wheel", "block", [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": M + "lord_wheel"}], "conditions": [
+    {"condition": "minecraft:survives_explosion"},
+    {"condition": "minecraft:block_state_property", "block": M + "lord_wheel", "properties": {"half": "lower"}}]}])
 table("blocks/pirate_cannon", "block", [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": M + "pirate_cannon"}], "conditions": [
     {"condition": "minecraft:survives_explosion"},
     {"condition": "minecraft:block_state_property", "block": M + "pirate_cannon", "properties": {"part": "head"}}]}])
@@ -888,6 +898,27 @@ SHIPS = {
 }
 for name, pools in SHIPS.items():
     table("ships/" + name, "chest", pools)
+
+# ---- the Lord of the Seas' flagship: every container filled, the deeper the richer (his office: LordLoot, in code)
+LORD_VALUE = [item("minecraft:diamond", 2, 6, 8), item("minecraft:emerald", 4, 10, 8), item("minecraft:gold_ingot", 4, 10, 8), item("minecraft:netherite_scrap", 1, 2, 3),
+              item("minecraft:book", 1, 1, 5, STRONG), item("minecraft:golden_apple", 1, 3, 5), item("minecraft:heart_of_the_sea", 1, 1, 2), item(M + "rum", 2, 4, 5),
+              item("minecraft:nautilus_shell", 2, 4, 4), item(M + "captain_saber", 1, 1, 2), item(M + "flintlock_pistol", 1, 1, 2), item("minecraft:amethyst_shard", 4, 10, 3)]
+table("chests/lord/treasure", "chest", [pool([item(M + "doubloon", 24, 48)], rolls=3), pool([item("minecraft:gold_block", 2, 5, 6), item("minecraft:diamond_block", 1, 2, 3),
+                                                                                         item("minecraft:emerald_block", 1, 3, 4), item("minecraft:netherite_ingot", 1, 1, 2),
+                                                                                         item("minecraft:enchanted_golden_apple", 1, 1, 2), item("minecraft:book", 1, 1, 4, STRONG)], rolls=4),
+                                        pool(LORD_VALUE, rolls=6), pool([item("minecraft:totem_of_undying", 1, 1)], chance=0.35)])
+table("chests/lord/hold", "chest", [pool([item(M + "doubloon", 12, 28)], rolls=2), pool(LORD_VALUE, rolls=5),
+                                    pool([item(M + "cannonball", 4, 12, 6), item("minecraft:gunpowder", 4, 10, 6), item("minecraft:iron_ingot", 3, 8, 5)], rolls=2)])
+table("chests/lord/gundeck", "chest", [pool([item(M + "doubloon", 6, 16)]), pool([item(M + "cannonball", 6, 16, 10), item("minecraft:gunpowder", 6, 14, 10), item("minecraft:iron_ingot", 2, 6, 6),
+                                                                                  item(M + "rum", 1, 3, 6), item("minecraft:gold_ingot", 2, 5, 4), item("minecraft:diamond", 1, 2, 2),
+                                                                                  item("minecraft:book", 1, 1, 3, ENCH), item(M + "flintlock_pistol", 1, 1, 1)], rolls=5)])
+table("chests/lord/junk", "chest", [pool([item("minecraft:coal", 2, 8, 10), item("minecraft:cod", 1, 4, 10), item("minecraft:salmon", 1, 3, 8), item("minecraft:string", 1, 5, 10),
+                                          item("minecraft:rotten_flesh", 1, 4, 8), item("minecraft:bone", 1, 4, 8), item("minecraft:stick", 2, 6, 8), item("minecraft:kelp", 2, 8, 8),
+                                          item("minecraft:leather", 1, 2, 4), item("minecraft:bowl", 1, 2, 4), item("minecraft:paper", 1, 4, 5), item("minecraft:ink_sac", 1, 2, 4),
+                                          item("minecraft:pufferfish", 1, 1, 3), item("minecraft:charcoal", 1, 4, 5), item("minecraft:gunpowder", 1, 2, 3)], rolls={"type": "minecraft:uniform", "min": 3, "max": 6})])
+table("ships/sea_lord_ship", "chest", [pool([item(M + "doubloon", 48, 64)], rolls=2), pool([item("minecraft:gold_block", 3, 6)]), pool([item("minecraft:diamond", 4, 10)]),
+                                       pool([item("minecraft:book", 1, 1, 1, STRONG)], rolls=3), pool([item(M + "pirate_cannon", 2, 3)]), pool([item("minecraft:heart_of_the_sea")]),
+                                       pool([item("minecraft:totem_of_undying")], chance=0.6), pool([item("minecraft:netherite_ingot", 1, 2)])])
 
 
 # ------------------------------------------------------------------ advancements

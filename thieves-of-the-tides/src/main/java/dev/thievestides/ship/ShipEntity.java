@@ -78,6 +78,8 @@ public class ShipEntity extends Entity {
     private static final EntityDataAccessor<Boolean> ANCHORED = SynchedEntityData.defineId(ShipEntity.class, EntityDataSerializers.BOOLEAN);
     /** Bit k: cannon k was taken off the ship (she sails without it). */
     private static final EntityDataAccessor<Integer> MISSING_GUNS = SynchedEntityData.defineId(ShipEntity.class, EntityDataSerializers.INT);
+    /** Guns 32 to 63 (the Lord of the Seas' ship has 40). */
+    private static final EntityDataAccessor<Integer> MISSING_GUNS_HI = SynchedEntityData.defineId(ShipEntity.class, EntityDataSerializers.INT);
     /** Bit i: mast i has fallen (below 20 % health; it comes back when the ship has recovered). */
     private static final EntityDataAccessor<Integer> MASTS_DOWN = SynchedEntityData.defineId(ShipEntity.class, EntityDataSerializers.INT);
     /** Captured ship under sail: which gun each player aboard (but her captain) stands at (player UUID -> cannon index). */
@@ -196,6 +198,7 @@ public class ShipEntity extends Entity {
         entityData.define(FIRE, 0);
         entityData.define(ANCHORED, false);
         entityData.define(MISSING_GUNS, 0);
+        entityData.define(MISSING_GUNS_HI, 0);
         entityData.define(MASTS_DOWN, 0);
     }
 
@@ -212,7 +215,7 @@ public class ShipEntity extends Entity {
     }
 
     public boolean cannonMissing(int k) {
-        return (entityData.get(MISSING_GUNS) & (1 << k)) != 0;
+        return k < 32 ? (entityData.get(MISSING_GUNS) & (1 << k)) != 0 : (entityData.get(MISSING_GUNS_HI) & (1 << (k - 32))) != 0;
     }
 
     public boolean mastDown(int i) {
@@ -270,7 +273,7 @@ public class ShipEntity extends Entity {
     /** A cannon block of this anchored ship was broken: she will sail without it. */
     public void cannonRemoved(int designIndex) {
         int g = design().groups[designIndex];
-        if (g >= 100) entityData.set(MISSING_GUNS, entityData.get(MISSING_GUNS) | (1 << (g - 100)));
+        if (g >= 100) gunGone(g - 100);
     }
 
     public static Set<ShipEntity> anchoredIn(Level level) {
@@ -513,6 +516,7 @@ public class ShipEntity extends Entity {
 
     /** How dangerous a crew member is: the most dangerous one takes the wheel. */
     public static int rank(EntityType<?> t) {
+        if (t == ThievesTides.SEA_LORD.get()) return 5;
         if (t == ThievesTides.GRAND_CORSAIR.get() || t == ThievesTides.NAVY_COMMANDER.get()) return 4;
         if (t == ThievesTides.PIRATE_CAPTAIN.get() || t == ThievesTides.NAVY_OFFICER.get()) return 3;
         if (t == ThievesTides.PIRATE_GUNNER.get() || t == ThievesTides.MARINE.get() || t == ThievesTides.NAVY_SWORDSMAN.get()) return 2;
@@ -536,6 +540,8 @@ public class ShipEntity extends Entity {
 
     /** Angle of the wheel in degrees. */
     public float wheelAngle(float partial) {
+        // the Lord's wheel is put over and held (30 degrees), his hands on it, rather than spun
+        if (cls.isLords()) return Mth.clamp(turnSmooth, -1.0F, 1.0F) * 30.0F;
         return Mth.lerp(partial, wheelAngleO, wheelAngle);
     }
 
@@ -636,6 +642,7 @@ public class ShipEntity extends Entity {
 
     private void clientTick() {
         wheelAngleO = wheelAngle;
+        if (cls.isLords() && sinkingTicks() == 0) lordsAura();
         if (isAnchored()) {
             lerpSteps = 0;
             turnSmooth *= 0.8F;
@@ -669,6 +676,34 @@ public class ShipEntity extends Entity {
                 level().addParticle(random.nextInt(4) == 0 ? ParticleTypes.LAVA : ParticleTypes.FLAME, w.x + random.nextGaussian() * 0.3, w.y + 0.2, w.z + random.nextGaussian() * 0.3, 0, 0.03, 0);
                 level().addParticle(ParticleTypes.CAMPFIRE_COSY_SMOKE, true, w.x, w.y + 1.0, w.z, random.nextGaussian() * 0.01, 0.07, random.nextGaussian() * 0.01);
             }
+        }
+    }
+
+    private static final net.minecraft.core.particles.DustParticleOptions LORD_DUST =
+            new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(0.28F, 0.86F, 0.8F), 1.8F);
+
+    /** The flagship gives off the Lord's sea-green aura: motes rising from her hull, a glow and pale blue flames
+     *  along her waterline (the ghostly water round her is drawn by ShipRenderer). */
+    private void lordsAura() {
+        ShipDesign d = design();
+        List<BlockPos> line = d.waterline();
+        if (line.isEmpty()) return;
+        for (int i = 0; i < 2; i++) {
+            BlockPos c = line.get(random.nextInt(line.size()));
+            Vec3 w = toWorld(d.local(c));
+            level().addParticle(ParticleTypes.GLOW, true, w.x + random.nextGaussian() * 0.6, w.y + 0.3, w.z + random.nextGaussian() * 0.6,
+                    0.0, 0.04 + random.nextDouble() * 0.04, 0.0);
+        }
+        if (random.nextInt(3) == 0) {
+            BlockPos c = line.get(random.nextInt(line.size()));
+            Vec3 w = toWorld(d.local(c));
+            level().addParticle(ParticleTypes.SOUL_FIRE_FLAME, w.x, w.y + 0.2, w.z, 0.0, 0.02, 0.0);
+        }
+        for (int i = 0; i < 3; i++) {
+            int k = random.nextInt(d.positions.length);
+            if (d.masks[k] == 0) continue;
+            Vec3 w = toWorld(d.local(d.positions[k]));
+            level().addParticle(LORD_DUST, true, w.x + random.nextGaussian() * 0.5, w.y + 0.5, w.z + random.nextGaussian() * 0.5, 0.0, 0.03, 0.0);
         }
     }
 
@@ -1036,8 +1071,17 @@ public class ShipEntity extends Entity {
         // of her chests and barrels hold something (the others are empty: no sloop full of the same ores).
         int tier = lootTier();
         Map<String, Integer> filled = new java.util.HashMap<>();
+        boolean firstLoot = !lootPlaced;
         for (ShipDesign.Chest chest : d.chests) {
             if (lootPlaced || chest.type().isEmpty()) continue;
+            if (chest.type().startsWith("lord_")) {
+                // the Lord's ship: every container filled, the deeper the richer, his office his own
+                if (level.getBlockEntity(world(chest.pos())) instanceof RandomizableContainerBlockEntity box) {
+                    if (chest.type().equals("lord_office")) LordLoot.fillOffice(box, random);
+                    else box.setLootTable(ThievesTides.id("chests/lord/" + chest.type().substring(5)), random.nextLong());
+                }
+                continue;
+            }
             int count = filled.merge(chest.type(), 1, Integer::sum);
             if (count > LOOT_CAP[tier] * (chest.type().equals("cargo") ? 3 : 1)) continue;   // a merchantman is all cargo
             if (level.getBlockEntity(world(chest.pos())) instanceof RandomizableContainerBlockEntity box) {
@@ -1047,6 +1091,16 @@ public class ShipEntity extends Entity {
             }
         }
         lootPlaced = true;
+        for (ShipDesign.Data data : firstLoot ? d.blockData : List.<ShipDesign.Data>of()) {
+            BlockEntity be = level.getBlockEntity(world(data.pos()));
+            if (be == null) continue;
+            try {
+                be.load(data.tag().copy());
+                be.setChanged();
+            } catch (RuntimeException e) {
+                // another mod's block entity that will not take it: left as it is
+            }
+        }
         PirateCannonBlockEntity.Crew gunCrew = captain != null ? PirateCannonBlockEntity.Crew.PLAYER : switch (cls.faction) {
             case PIRATE -> PirateCannonBlockEntity.Crew.PIRATE;
             case NAVY -> PirateCannonBlockEntity.Crew.NAVY;
@@ -1527,7 +1581,7 @@ public class ShipEntity extends Entity {
         }
         ShipDesign.Cannon c = design().cannons.get(k);
         Vec3 look = player.getLookAngle();
-        Vec3 out = toWorld(design().local(c.pos()).add(c.side(), 0, 0)).subtract(toWorld(design().local(c.pos()))).normalize();
+        Vec3 out = toWorld(design().local(c.pos()).add(c.out())).subtract(toWorld(design().local(c.pos()))).normalize();
         if (look.dot(out) < 0.15) {
             player.displayClientMessage(Component.translatable("message.thieves_tides.gun_wrong_side").withStyle(ChatFormatting.GRAY), true);
             return;
@@ -1548,7 +1602,7 @@ public class ShipEntity extends Entity {
             PirateCannonBlockEntity.take(player, s -> s.is(PirateCannonBlockEntity.CANNONBALLS));
         }
         lastGunShot.put(player.getUUID(), now);
-        Vec3 from = toWorld(design().local(c.pos()).add(c.side() * 1.3, 0.6, 0));
+        Vec3 from = toWorld(design().local(c.pos()).add(c.out().scale(1.3)).add(0, 0.6, 0));
         dev.thievestides.entity.CannonballEntity shot = new dev.thievestides.entity.CannonballEntity(level, from.x, from.y, from.z);
         shot.setDamage(14.0F);
         shot.setOwner(player);
@@ -1900,7 +1954,7 @@ public class ShipEntity extends Entity {
     private void recover() {
         if (sinkingTicks() > 0 || fireLevel() > 0 || target != null || tickCount - lastHurtTick < 600) return;
         if (health() < cls.maxHealth) entityData.set(HEALTH, Math.min(cls.maxHealth, health() + cls.maxHealth * 0.01F));
-        if (entityData.get(MASTS_DOWN) != 0 && health() >= cls.maxHealth * 0.5F) {
+        if (entityData.get(MASTS_DOWN) != 0 && health() >= cls.maxHealth * (cls.isLords() ? 0.65F : 0.5F)) {
             entityData.set(MASTS_DOWN, 0);
             level().playSound(null, blockPosition(), SoundEvents.WOOD_PLACE, SoundSource.NEUTRAL, 2.0F, 0.6F);
         }
@@ -1915,7 +1969,7 @@ public class ShipEntity extends Entity {
             if (cannonMissing(k)) continue;
             Vec3 c = d.local(d.cannons.get(k).pos());
             if (c.distanceToSqr(local.x, local.y, local.z) < 2.5 * 2.5 && random.nextFloat() < 0.4F) {
-                entityData.set(MISSING_GUNS, entityData.get(MISSING_GUNS) | (1 << k));
+                gunGone(k);
                 Vec3 w = toWorld(c);
                 level.playSound(null, w.x, w.y, w.z, SoundEvents.ANVIL_LAND, SoundSource.NEUTRAL, 1.5F, 0.5F);
                 level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.DARK_OAK_PLANKS.defaultBlockState()), w.x, w.y + 0.5, w.z, 30, 0.4, 0.3, 0.4, 0.15);
@@ -1924,13 +1978,27 @@ public class ShipEntity extends Entity {
         }
     }
 
+    private void gunGone(int k) {
+        if (k < 32) entityData.set(MISSING_GUNS, entityData.get(MISSING_GUNS) | (1 << k));
+        else if (k < 64) entityData.set(MISSING_GUNS_HI, entityData.get(MISSING_GUNS_HI) | (1 << (k - 32)));
+    }
+
+    /** How many masts are down at this share of her life: one at 20 %; the Lord's ship loses hers at 60, 40 and 20 %. */
+    private int mastsWanted(float ratio) {
+        if (cls.isLords()) return (ratio <= 0.6F ? 1 : 0) + (ratio <= 0.4F ? 1 : 0) + (ratio <= 0.2F ? 1 : 0);
+        return ratio <= 0.2F ? 1 : 0;
+    }
+
     private void fallMast(ServerLevel level) {
-        if (entityData.get(MASTS_DOWN) != 0 || isAnchored()) return;
+        if (isAnchored()) return;
         ShipDesign d = design();
         if (d.mastBases.isEmpty()) return;
-        // the tallest mast goes
-        int best = 0, bestCount = -1;
+        int down = entityData.get(MASTS_DOWN);
+        if (Integer.bitCount(down) >= Math.min(d.mastBases.size(), mastsWanted(health() / cls.maxHealth))) return;
+        // the tallest mast still standing goes
+        int best = -1, bestCount = -1;
         for (int i = 0; i < d.mastBases.size(); i++) {
+            if ((down & (1 << i)) != 0) continue;
             int count = 0;
             for (int g : d.groups) if (g == i + 1) count++;
             if (count > bestCount) {
@@ -1938,7 +2006,8 @@ public class ShipEntity extends Entity {
                 best = i;
             }
         }
-        entityData.set(MASTS_DOWN, 1 << best);
+        if (best < 0) return;
+        entityData.set(MASTS_DOWN, down | (1 << best));
         Vec3 at = toWorld(d.local(d.mastBases.get(best)));
         level.playSound(null, at.x, at.y, at.z, SoundEvents.ZOMBIE_BREAK_WOODEN_DOOR, SoundSource.NEUTRAL, 3.0F, 0.5F);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_SPLASH, SoundSource.NEUTRAL, 3.0F, 0.6F);
@@ -1953,12 +2022,14 @@ public class ShipEntity extends Entity {
         if (!prisonerIds.isEmpty()) return true;
         for (int i = 0; i < d.prisoners.size(); i++) {
             BlockPos w = world(d.prisoners.get(i));
-            Mob mob = i % 2 == 0 ? EntityType.VILLAGER.create(level) : ThievesTides.MERCHANT.get().create(level);
+            Mob mob = cls.isLords() ? (i % 4 == 3 ? ThievesTides.NAVY_OFFICER.get().create(level) : ThievesTides.MARINE.get().create(level))
+                    : i % 2 == 0 ? EntityType.VILLAGER.create(level) : ThievesTides.MERCHANT.get().create(level);
             if (mob == null) continue;
             mob.moveTo(w.getX() + 0.5, w.getY(), w.getZ() + 0.5, random.nextFloat() * 360.0F, 0.0F);
             mob.finalizeSpawn(level, level.getCurrentDifficultyAt(w), MobSpawnType.EVENT, null, null);
             mob.setPersistenceRequired();
             mob.addTag("thieves_tides_prisoner");
+            if (mob instanceof dev.thievestides.entity.NavyEntity navy) navy.imprison();
             level.addFreshEntity(mob);
             prisonerIds.add(mob.getUUID());
         }
@@ -1985,6 +2056,7 @@ public class ShipEntity extends Entity {
     // ------------------------------------------------------------------ combat
 
     private boolean manned(int cannonIndex) {
+        if (cls.isLords()) return !cannonMissing(cannonIndex);        // the sea mans every gun of the Lord's ship
         return getPassengers().size() > 1 + cannonIndex && !cannonMissing(cannonIndex);
     }
 
@@ -1996,11 +2068,16 @@ public class ShipEntity extends Entity {
         if (!volley.isEmpty()) return;
         Vec3 local = toLocalFrame(target.position());
         int side = local.x > 0 ? 1 : -1;
-        if (Math.abs(local.z) > Math.abs(local.x) * 1.8) return; // not abeam
+        boolean abeam = Math.abs(local.z) <= Math.abs(local.x) * 1.8;
+        // the chasers: guns at the bow (or the stern) fire at what is ahead (or astern)
+        boolean ahead = local.z > 0 && Math.abs(local.x) < local.z * 0.8, astern = local.z < 0 && Math.abs(local.x) < -local.z * 0.8;
+        if (!abeam && !ahead && !astern) return;
         List<ShipDesign.Cannon> cannons = design().cannons;
         int delay = 0;
         for (int i = 0; i < cannons.size(); i++) {
-            if (cannons.get(i).side() == side && manned(i)) {
+            int s = cannons.get(i).side();
+            boolean bears = abeam && s == side || ahead && s == 2 || astern && s == -2;
+            if (bears && manned(i)) {
                 volley.add(new int[]{delay, i});
                 delay += 3 + random.nextInt(4);
             }
@@ -2019,7 +2096,7 @@ public class ShipEntity extends Entity {
             if (--shot[0] <= 0) {
                 volley.remove(shot);
                 ShipDesign.Cannon c = design().cannons.get(shot[1]);
-                Vec3 from = toWorld(design().local(c.pos()).add(c.side() * 1.3, 0.6, 0));
+                Vec3 from = toWorld(design().local(c.pos()).add(c.out().scale(1.3)).add(0, 0.6, 0));
                 Vec3 aim = target.position().add(0, target.getBbHeight() * 0.4, 0);
                 Ballistics.fire((ServerLevel) level(), from, aim, 2.5F + random.nextFloat() * 2.0F, this, 14.0F);
             }
@@ -2158,7 +2235,7 @@ public class ShipEntity extends Entity {
         entityData.set(HEALTH, health() - dmg);
         entityData.set(HIT_TIME, 10);
         lastHurtTick = tickCount;
-        if (health() <= cls.maxHealth * 0.2F && health() > 0) fallMast(level);
+        if (health() > 0 && mastsWanted(health() / cls.maxHealth) > 0) fallMast(level);
         knockOutGun(level, at);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.ZOMBIE_ATTACK_WOODEN_DOOR, SoundSource.NEUTRAL, 1.5F, 0.6F + random.nextFloat() * 0.3F);
         level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.SPRUCE_PLANKS.defaultBlockState()), at.x, at.y, at.z, 24, 0.6, 0.6, 0.6, 0.1);
@@ -2277,7 +2354,7 @@ public class ShipEntity extends Entity {
     }
 
     private void tickDespawn() {
-        if (phase != Phase.SAILING) return;
+        if (phase != Phase.SAILING || cls.isLords()) return;      // the Lord's flagship never sails off on her own
         // Old ambient ships sail away once nobody is watching.
         if (!persistent && age > 24000 && level().getNearestPlayer(this, 96) == null) {
             removeWithCrew();
@@ -2319,7 +2396,12 @@ public class ShipEntity extends Entity {
         BlockPos spot = gun >= 0 && gun < design().cannons.size() ? gunnerPost(design(), gun, false)
                 : passenger instanceof Player && design().helm != null ? design().helm
                 : seats.get(Math.min(index, seats.size() - 1));
-        Vec3 world = toWorld(design().local(spot).add(0.0, 0.0, 0.0));
+        Vec3 at = design().local(spot);
+        if (index == 0 && passenger instanceof dev.thievestides.entity.SeaLordEntity && spot.equals(design().helm)) {
+            // the giant at his wheel: a step back from it, his feet on the deck
+            at = at.add(0.0, -design().floorDrop(spot), -0.35);
+        }
+        Vec3 world = toWorld(at);
         move.accept(passenger, world.x, world.y - sinkingTicks() * 0.05, world.z);
         if (index == 0 && passenger instanceof Mob living) {
             // The helmsman faces forward.
@@ -2404,6 +2486,7 @@ public class ShipEntity extends Entity {
         tag.putLongArray("Placed", placed);
         tag.putInt("PlacedLayout", placedLayout);
         tag.putInt("MissingGuns", entityData.get(MISSING_GUNS));
+        tag.putInt("MissingGunsHi", entityData.get(MISSING_GUNS_HI));
         tag.putInt("MastsDown", entityData.get(MASTS_DOWN));
         tag.putBoolean("PrisonersFreed", prisonersFreed);
         ListTag pris = new ListTag();
@@ -2459,6 +2542,7 @@ public class ShipEntity extends Entity {
         placedLayout = tag.getInt("PlacedLayout");
         rebuild = tag.contains("AnchorOrigin") && placedLayout != design().layout;
         entityData.set(MISSING_GUNS, tag.getInt("MissingGuns"));
+        entityData.set(MISSING_GUNS_HI, tag.getInt("MissingGunsHi"));
         entityData.set(MASTS_DOWN, tag.getInt("MastsDown"));
         prisonersFreed = tag.getBoolean("PrisonersFreed");
         prisonerIds.clear();

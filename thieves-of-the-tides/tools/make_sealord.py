@@ -847,6 +847,27 @@ def build_anims():
                thigh_r=(-1.2, 0.1, 0.1), shin_r=(1.9, 0, 0), foot_r=(-0.5, 0, 0), thigh_l=(0.1, -0.1, -0.1), shin_l=(1.85, 0, 0), foot_l=(-1.0, 0, 0))
     anim("maelstrom", 34, False, poses_to_keys([(0, stance()), (6, gather), (11, leap), (15, leap), (18, plunge), (24, plunge), (34, stance())]),
          {"pelvis": [(0, (0, 1.5, 0)), (6, (0, 11.0, 0)), (11, (0, -3.0, 0)), (15, (0, -2.0, 0)), (18, (0, 16.0, 0)), (24, (0, 16.0, 0)), (34, (0, 1.5, 0))]})
+    # 16. (V4.4) the rum barrel: the left hand reaches behind his back, brings a barrel round (shown 12..54), lifts it
+    # to his mouth, the head going back, three long gulps, he throws it away to his left and wipes his beard with
+    # the back of his wrist. The sabre stays low in the right hand. Healed at 46 (SeaLordEntity).
+    low_r = dict(arm_r=(-0.2, 0.1, 0.14), forearm_r=(-0.35, 0, 0), hand_r=(0.5, 0, 0))
+    behind = P(torso=(0.04, -0.25, 0), chest=(0.02, -0.15, 0), head=(0.0, 0.2, 0), arm_l=(0.95, 0.3, -0.35), forearm_l=(-0.9, 0, 0),
+               hand_l=(0.3, 0, 0), fingers_l=(0.8, 0, 0), **low_r)
+    bring = P(torso=(0.0, 0.05, 0), chest=(0.0, 0.05, 0), head=(0.1, -0.1, 0), arm_l=(-0.95, 0.35, -0.25), forearm_l=(-1.15, 0, 0),
+              hand_l=(0.0, 0.0, 0.0), fingers_l=(1.1, 0, 0), **low_r)
+    # (the drinking arm fitted in Blender: the tap at his mouth, the barrel tipped up in front of him)
+    lift = P(torso=(-0.08, 0.0, 0), chest=(-0.18, 0.0, 0), neck=(-0.25, 0, 0), head=(-0.5, 0.05, 0),
+             arm_l=(-1.59, 0.24, -0.14), forearm_l=(-0.73, 0, 0), hand_l=(-1.43, 0.36, -0.49), fingers_l=(1.1, 0, 0), **low_r)
+    gulp1 = P(lift, head=(-0.56, 0.05, 0), arm_l=(-1.64, 0.24, -0.14))
+    gulp2 = P(lift, head=(-0.47, 0.05, 0), arm_l=(-1.56, 0.24, -0.14))
+    tip = P(lift, chest=(-0.24, 0, 0), head=(-0.64, 0.05, 0), arm_l=(-1.78, 0.24, -0.12), hand_l=(-1.58, 0.36, -0.49))
+    toss = P(torso=(0.05, -0.2, 0), chest=(0.05, -0.15, 0), head=(0.05, 0.35, 0), arm_l=(-1.2, -0.5, -1.0), forearm_l=(-0.3, 0, 0),
+             hand_l=(0.0, 0, 0), fingers_l=(0.1, 0, 0), **low_r)
+    wipe = P(torso=(0.06, 0.1, 0), chest=(0.05, 0.05, 0), head=(0.05, -0.25, 0), arm_l=(-1.45, 0.75, 0.15), forearm_l=(-1.95, 0, 0),
+             hand_l=(0.3, 0, 0.2), fingers_l=(0.7, 0, 0), **low_r)
+    anim("drink", 70, False, poses_to_keys([(0, stance()), (8, behind), (14, bring), (22, lift), (28, gulp1), (33, gulp2), (38, gulp1),
+                                            (44, tip), (48, lift), (54, toss), (61, wipe), (64, wipe), (70, stance())]),
+         {"pelvis": [(0, (0, 1.5, 0)), (8, (0, 1.0, 0)), (22, (0, 0.5, 0)), (44, (0, 0.2, 0)), (54, (0, 1.5, 0)), (70, (0, 1.5, 0))]})
     # 15. the second phase begins (half his life): he plants the sabre, rises, arms open, the sea answering
     plant = P(torso=(0.3, 0, 0), chest=(0.15, 0, 0), head=(0.25, 0, 0), arm_r=(-0.9, -0.3, 0.0), forearm_r=(-0.2, 0, 0), hand_r=(1.3, 0, 0),
               arm_l=(-0.85, 0.4, 0.0), forearm_l=(-0.3, 0, 0), fingers_l=(1.0, 0, 0), thigh_r=(-0.4, 0.1, 0.1), shin_r=(0.6, 0, 0))
@@ -854,6 +875,27 @@ def build_anims():
              arm_l=(-0.4, 0.0, -1.3), forearm_l=(-0.2, 0, 0), fingers_l=(0.0, 0, 0), thigh_r=(-0.3, 0.1, 0.1), shin_r=(0.3, 0, 0), thigh_l=(0.1, 0, -0.1), shin_l=(0.2, 0, 0))
     anim("phase2", 44, False, poses_to_keys([(0, stance()), (8, plant), (18, plant), (28, rise), (36, rise), (44, stance())]),
          {"pelvis": [(0, (0, 1.5, 0)), (8, (0, 6.0, 0)), (18, (0, 6.0, 0)), (28, (0, 0.0, 0)), (36, (0, 0.0, 0)), (44, (0, 1.5, 0))]})
+
+    # 17-19. (V4.4) at the wheel of his flagship (the giant's wheel: its hub 2.75 above his feet, its rim a block ahead).
+    # Hands at ten and two, closed on the rim (both fists: the sabre is sheathed), leaning a little into it, feet apart;
+    # he breathes and looks out over the bow, left, right. Put over to starboard or to port the wheel turns 30 degrees
+    # and his hands go round with it (SeaLordModel blends these by how hard the ship turns). The arms were fitted in
+    # Blender so that the hands hold the rim.
+    def helm_pose(l, r, torso_y=0.0):
+        return {"arm_r": tuple(r[0:3]), "forearm_r": (r[3], 0, 0), "hand_r": tuple(r[4:7]),
+                "arm_l": tuple(l[0:3]), "forearm_l": (l[3], 0, 0), "hand_l": tuple(l[4:7]), "fingers_l": (1.1, 0, 0),
+                "thigh_r": (0, 0, 0.06), "thigh_l": (0, 0, -0.06), "torso": (0.07, torso_y, 0), "chest": (0.05, torso_y * 0.85, 0),
+                "head": (-0.1, 0, 0)}
+    HL = (-0.51, 0.521, -0.072, -0.711, 0.707, -0.253, 0.345)
+    HR = (-0.434, -0.488, -0.041, -0.652, 0.228, -0.012, -0.075)
+    helm0 = helm_pose(HL, HR)
+    helm_a = dict(helm0, chest=(0.03, 0, 0), head=(-0.12, 0.28, 0))
+    helm_b = dict(helm0, chest=(0.06, 0, 0), head=(-0.08, -0.26, 0))
+    anim("helm", 120, True, poses_to_keys([(0, helm0), (30, helm_a), (60, helm0), (90, helm_b), (120, helm0)]))
+    sb = helm_pose((-0.507, 0.446, 0.271, -0.657, 0.287, -0.209, 0.82), (-0.511, -0.471, 0.056, -0.214, 0.083, -0.008, 0.026), -0.06)
+    pt = helm_pose((-0.513, 0.448, -0.048, -0.221, 0.142, -0.01, 0.037), (-0.802, -0.815, 0.177, -0.648, 0.993, 0.155, -0.074), 0.06)
+    anim("helm_starboard", 10, True, poses_to_keys([(0, sb), (10, sb)]))
+    anim("helm_port", 10, True, poses_to_keys([(0, pt), (10, pt)]))
 
 
 def smooth(u):

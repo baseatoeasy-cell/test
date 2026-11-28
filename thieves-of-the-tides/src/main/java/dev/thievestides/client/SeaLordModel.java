@@ -27,7 +27,7 @@ public class SeaLordModel extends EntityModel<SeaLordEntity> {
     /** The bones of SeaLordAnims (by name) in this mesh. */
     private final int[] animBone;
     private final boolean[] upper;
-    private final int palmR, fistR;
+    private final int palmR, fistR, keg;
     private final int pelvis, torso, chest, neck, head, armR, armL, epR, epL, thighR, thighL, sabre, hilt, hairBack, hairLow, beardMid, beardTip,
             shoulderR, shoulderL;
     final int[][] panels = new int[4][3];
@@ -73,6 +73,7 @@ public class SeaLordModel extends EntityModel<SeaLordEntity> {
         hilt = mesh.bone("hilt_sheathed");
         palmR = mesh.bone("palm_r");
         fistR = mesh.bone("fist_r");
+        keg = mesh.bone("keg");
         hairBack = mesh.bone("hair_back");
         hairLow = mesh.bone("hair_low");
         beardMid = mesh.bone("beard_mid");
@@ -237,6 +238,22 @@ public class SeaLordModel extends EntityModel<SeaLordEntity> {
         System.arraycopy(tmpOff, 0, baseOff, 0, n * 3);
         float speed = cloth.speed;
         float walkW = Mth.clamp((speed - 0.01F) / 0.05F, 0.0F, 1.0F), runW = Mth.clamp((speed - 0.17F) / 0.08F, 0.0F, 1.0F);
+        boolean helm = !dying && e.atHelm();
+        if (helm) {
+            // (V4.4) at the wheel of his flagship: hands on the rim, going round with it as the ship turns
+            sampleMesh(SeaLordAnims.HELM, age);
+            System.arraycopy(tmp, 0, base, 0, n * 3);
+            System.arraycopy(tmpOff, 0, baseOff, 0, n * 3);
+            float turn = e.getVehicle() instanceof dev.thievestides.ship.ShipEntity ship ? Mth.clamp(ship.wheelTurn(partial), -1.0F, 1.0F) : 0.0F;
+            if (turn > 0.02F) {
+                sampleMesh(SeaLordAnims.HELM_STARBOARD, age);
+                blend(turn, turn);
+            } else if (turn < -0.02F) {
+                sampleMesh(SeaLordAnims.HELM_PORT, age);
+                blend(-turn, -turn);
+            }
+            walkW = 0.0F;                       // the ship carries him: he does not walk
+        }
         if (walkW > 0.0F && !dying) {
             sampleMesh(SeaLordAnims.WALK, cloth.phase * SeaLordAnims.LENGTH[SeaLordAnims.WALK]);
             blend(walkW, drawn ? walkW * 0.7F : walkW);
@@ -270,7 +287,8 @@ public class SeaLordModel extends EntityModel<SeaLordEntity> {
             rot[shoulderR * 3 + 2] -= breath * 0.02F;
             rot[shoulderL * 3 + 2] += breath * 0.02F;
             // where he looks: the neck takes a third
-            float yaw = Mth.clamp(headYaw, -70.0F, 70.0F) * Mth.DEG_TO_RAD, pitch = Mth.clamp(headPitch, -40.0F, 40.0F) * Mth.DEG_TO_RAD;
+            float look = action == SeaLordEntity.DRINK ? 0.0F : 1.0F;     // drinking: the head goes back, not to his foe
+            float yaw = Mth.clamp(headYaw, -70.0F, 70.0F) * Mth.DEG_TO_RAD * look, pitch = Mth.clamp(headPitch, -40.0F, 40.0F) * Mth.DEG_TO_RAD * look;
             rot[neck * 3 + 1] += yaw * 0.35F;
             rot[head * 3 + 1] += yaw * 0.65F;
             rot[neck * 3] += pitch * 0.3F;
@@ -283,13 +301,15 @@ public class SeaLordModel extends EntityModel<SeaLordEntity> {
             rot[ea[0] * 3 + 2] = -base[ea[1] * 3 + 2] * 0.75F;
         }
         // the sabre: out of the scabbard from the moment his hand closes on it when drawing, back in it when sheathing
-        boolean inHand = drawn;
+        boolean inHand = drawn && !helm;
         if (action == SeaLordEntity.DRAW && at < 9.0F) inHand = false;
         if (action == SeaLordEntity.SHEATHE && at < 19.0F && !dying) inHand = true;
         shown[sabre] = inHand;
         shown[hilt] = !inHand;
-        if (palmR >= 0) shown[palmR] = !inHand;            // the right hand open, or closed on the grip (V4.3)
-        if (fistR >= 0) shown[fistR] = inHand;
+        if (palmR >= 0) shown[palmR] = !inHand && !helm;    // the right hand open, or closed on the grip (V4.3) or the wheel
+        if (fistR >= 0) shown[fistR] = inHand || helm;
+        // the rum barrel (V4.4): in his left hand from when it comes round from his back until he throws it away
+        if (keg >= 0) shown[keg] = !dying && action == SeaLordEntity.DRINK && at >= 10.5F && at < SeaLordEntity.KEG_THROW_TICK;
 
         // ---- secondary motion
         float lean = rot[pelvis * 3] + rot[torso * 3] + rot[chest * 3] + rot[neck * 3] + rot[head * 3];

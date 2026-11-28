@@ -40,7 +40,7 @@ ASSETS = os.path.join(ROOT, "src", "main", "resources", "assets", "thieves_tides
 RNG = random.Random(7)
 
 MATS = ["coat", "lining", "bronze", "belt", "boot", "glove", "trousers", "skin", "hair", "beard", "felt", "steel",
-        "blade", "grip", "eye", "vest", "sole", "collar_glow", "epaulet", "brow"]
+        "blade", "grip", "eye", "vest", "sole", "collar_glow", "epaulet", "brow", "keg", "hoop", "bone_white"]
 M = {n: i for i, n in enumerate(MATS)}
 
 
@@ -740,6 +740,8 @@ def build_arms(parts):
                 box(E, top + Rf @ Vector((0, 0, -L / 2)), (0.115, 0.06, L), "epaulet", rot=Rf)
         parts.append(E)
         build_hand(parts, s, sx, wr, wr + (wr - el).normalized() * 0.3)
+        if s == "l":
+            build_keg(parts)
 
 
 def hand_frame(sx, wr, tip):
@@ -829,6 +831,39 @@ def build_hand(parts, s, sx, wr, tip):
             m = base + d1 * l1
             sweep(Fg, [base - a * 0.03, m, m + d2 * l2], 0.041, 4, "glove", taper=[1.0, 0.95, 0.82])
         parts.append(Fg)
+
+
+def keg_frame():
+    """The rum barrel in his left hand (V4.4): its centre and axis in the rest pose (held by its belly, the palm
+    against it, the axis forward; the drink animation turns the hand to bring its tap to his mouth)."""
+    wl, el = WR["l"], EL["l"]
+    a, i, f = hand_frame(1.0, wl, wl + (wl - el).normalized() * 0.3)
+    return wl + a * 0.26 + i * 0.46, f, a, i
+
+
+def build_keg(parts):
+    """A rum barrel for a giant (1 block long): bulging staves of dark oak, three iron hoops, the lids, a tap at the
+    front, and a little bone skull on its belly (like the pirates' rum barrels). Its own bone (keg, on the left hand),
+    shown only while he drinks."""
+    K = Part("keg", rigid("keg"))
+    c, ax, a, i = keg_frame()
+    L, n = 1.0, 12
+    _, u, v = frame(ax)
+
+    def circ(t, r):
+        return [c + ax * (t * L) + (u * math.cos(k * 2 * math.pi / n) + v * math.sin(k * 2 * math.pi / n)) * r for k in range(n)]
+    rings = [circ(t, r) for t, r in ((-0.5, 0.31), (-0.32, 0.36), (0.0, 0.39), (0.32, 0.36), (0.5, 0.31))]
+    rings_loft(K, rings, "keg", cap0="keg", cap1="keg")
+    for t, r in ((-0.42, 0.355), (0.0, 0.405), (0.42, 0.355)):
+        rings_loft(K, [circ(t - 0.035, r), circ(t + 0.035, r)], "hoop")
+    tap = c + ax * (0.5 * L)
+    sweep(K, [tap - ax * 0.02 + u * 0.12, tap + ax * 0.12 + u * 0.12, tap + ax * 0.14 + u * 0.05], 0.04, 4, "hoop")
+    skull = c - a * 0.0 + (-i) * 0.4
+    nrm = (-i).normalized()
+    M3 = Matrix((nrm.cross(ax).normalized(), ax, nrm)).transposed()
+    box(K, skull, (0.17, 0.15, 0.03), "bone_white", rot=M3)
+    box(K, skull - ax * 0.09, (0.11, 0.06, 0.03), "bone_white", rot=M3)
+    parts.append(K)
 
 
 def sabre_grip():
@@ -1112,6 +1147,8 @@ def define_bones():
     ar = (wr_ - er_).normalized()
     B["palm_r"] = (tuple(wr_ + ar * 0.02), tuple(wr_ + ar * 0.3), "hand_r")
     B["fist_r"] = (tuple(wr_ + ar * 0.02), tuple(wr_ + ar * 0.25), "hand_r")
+    al = (WR["l"] - EL["l"]).normalized()
+    B["keg"] = (tuple(WR["l"] + al * 0.02), tuple(WR["l"] + al * 0.3), "hand_l")
     for name, (in0, in1), out_a, hem_in, hem_out, extra, swing in PANELS:
         mid = math.radians(((in0 + in1) / 2 + out_a) / 2)
         L = TOP - min(hem_in, hem_out)

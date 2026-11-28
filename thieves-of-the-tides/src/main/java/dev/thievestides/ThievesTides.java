@@ -113,6 +113,10 @@ public class ThievesTides {
     public static final RegistryObject<EntityType<dev.thievestides.entity.WaterBladeEntity>> WATER_BLADE = ENTITIES.register("water_blade",
             () -> EntityType.Builder.<dev.thievestides.entity.WaterBladeEntity>of(dev.thievestides.entity.WaterBladeEntity::new, MobCategory.MISC)
                     .sized(2.6F, 1.8F).clientTrackingRange(10).updateInterval(1).noSummon().build("water_blade"));
+    /** The Lord of the Seas' empty rum barrel, thrown away once drunk. */
+    public static final RegistryObject<EntityType<dev.thievestides.entity.ThrownKegEntity>> THROWN_KEG = ENTITIES.register("thrown_keg",
+            () -> EntityType.Builder.<dev.thievestides.entity.ThrownKegEntity>of(dev.thievestides.entity.ThrownKegEntity::new, MobCategory.MISC)
+                    .sized(0.9F, 0.9F).clientTrackingRange(10).updateInterval(1).noSummon().build("thrown_keg"));
     public static final RegistryObject<EntityType<dev.thievestides.entity.TortugaTraderEntity>> TORTUGA_TRADER = ENTITIES.register("tortuga_trader",
             () -> EntityType.Builder.<dev.thievestides.entity.TortugaTraderEntity>of(dev.thievestides.entity.TortugaTraderEntity::new, MobCategory.MISC)
                     .sized(0.6F, 1.95F).clientTrackingRange(10).build("tortuga_trader"));
@@ -142,6 +146,9 @@ public class ThievesTides {
             BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(3.0F, 3.0F).sound(SoundType.WOOD).noOcclusion()));
     public static final RegistryObject<Block> SHIP_WHEEL = BLOCKS.register("ship_wheel", () -> new ShipWheelBlock(
             BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.0F, 5.0F).sound(SoundType.WOOD).noOcclusion()));
+    /** The wheel of the Lord of the Seas' flagship: black wood and iron, a skull of green light on its axle. */
+    public static final RegistryObject<Block> LORD_WHEEL = BLOCKS.register("lord_wheel", () -> new ShipWheelBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(2.0F, 5.0F).sound(SoundType.WOOD).noOcclusion().lightLevel(s -> 7)));
     /** The war table of a legendary Navy fortress: unbreakable, never dropped, never crafted. */
     public static final RegistryObject<Block> WAR_TABLE = BLOCKS.register("war_table", () -> new dev.thievestides.block.WarTableBlock(
             BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(-1.0F, 3600000.0F).noLootTable().sound(SoundType.WOOD)
@@ -186,6 +193,7 @@ public class ThievesTides {
     // ------------------------------------------------------------------ items
     public static final RegistryObject<Item> CANNON_ITEM = ITEMS.register("pirate_cannon", () -> new BlockItem(CANNON.get(), new Item.Properties()));
     public static final RegistryObject<Item> SHIP_WHEEL_ITEM = ITEMS.register("ship_wheel", () -> new BlockItem(SHIP_WHEEL.get(), new Item.Properties()));
+    public static final RegistryObject<Item> LORD_WHEEL_ITEM = ITEMS.register("lord_wheel", () -> new BlockItem(LORD_WHEEL.get(), new Item.Properties().rarity(net.minecraft.world.item.Rarity.EPIC)));
     public static final RegistryObject<Item> WAR_TABLE_ITEM = ITEMS.register("war_table", () -> new BlockItem(WAR_TABLE.get(), new Item.Properties()));
     public static final RegistryObject<Item> DOUBLOON_PILE_ITEM = ITEMS.register("treasure_pile", () -> new BlockItem(DOUBLOON_PILE.get(), new Item.Properties()));
     public static final RegistryObject<Item> RUM_BARREL_ITEM = ITEMS.register("rum_barrel", () -> new BlockItem(RUM_BARREL.get(), new Item.Properties()));
@@ -292,7 +300,7 @@ public class ThievesTides {
             .icon(() -> new ItemStack(CAPTAIN_SABER.get()))
             .displayItems((params, out) -> {
                 for (RegistryObject<Item> item : new RegistryObject[]{PIRATE_SABER, NAVY_CUTLASS, CAPTAIN_SABER, GREAT_SABER, FLINTLOCK, MUSKET, CANNON_ITEM,
-                        CANNONBALL_ITEM, SHIP_WHEEL_ITEM, RUM, DOUBLOON, LOGBOOK, WANTED_POSTER, MEDALLION, PIRATE_EGG, GUNNER_EGG, CAPTAIN_EGG, CORSAIR_EGG,
+                        CANNONBALL_ITEM, SHIP_WHEEL_ITEM, LORD_WHEEL_ITEM, RUM, DOUBLOON, LOGBOOK, WANTED_POSTER, MEDALLION, PIRATE_EGG, GUNNER_EGG, CAPTAIN_EGG, CORSAIR_EGG,
                         MARINE_EGG, SWORDSMAN_EGG, OFFICER_EGG, COMMANDER_EGG, MERCHANT_EGG, COPIX_EGG, SEA_LORD_EGG, TRADER_EGG, DOUBLOON_PILE_ITEM, RUM_BARREL_ITEM, ROPE_COIL_ITEM, HANGING_CAGE_ITEM,
                         FISHING_NET_ITEM, BOUNTY_POSTER_ITEM, PIANO_ITEM, TAVERN_TABLE_ITEM, TAVERN_CHAIR_ITEM, BAR_STOOL_ITEM, TAVERN_BENCH_ITEM, COPIX_THRONE_ITEM}) {
                     out.accept(item.get());
@@ -302,6 +310,7 @@ public class ThievesTides {
             .build());
 
     public ThievesTides() {
+        raiseHealthCap();
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
         ENTITIES.register(modBus);
         ITEMS.register(modBus);
@@ -323,6 +332,27 @@ public class ThievesTides {
         MinecraftForge.EVENT_BUS.register(Bounties.class);
         MinecraftForge.EVENT_BUS.register(TidesCommands.class);
         MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.server.ServerAboutToStartEvent e) -> TradeBook.load());
+    }
+
+    /** The game keeps every creature's max health at 1024 or less; the Lord of the Seas has 1500. Raised once, by
+     *  finding the 1024 field of the max health attribute (its name differs between dev and the real game), unless
+     *  another mod (AttributeFix and the like) already raised it. */
+    static void raiseHealthCap() {
+        if (!(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH
+                instanceof net.minecraft.world.entity.ai.attributes.RangedAttribute ranged)) return;
+        try {
+            // the cap is the one double field of the attribute at 1024 (left alone if another mod already raised it)
+            for (java.lang.reflect.Field f : net.minecraft.world.entity.ai.attributes.RangedAttribute.class.getDeclaredFields()) {
+                if (f.getType() != double.class || java.lang.reflect.Modifier.isStatic(f.getModifiers())) continue;
+                f.setAccessible(true);
+                if (f.getDouble(ranged) == 1024.0) {
+                    f.setDouble(ranged, 4096.0);
+                    break;
+                }
+            }
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            org.slf4j.LoggerFactory.getLogger(MODID).warn("Could not raise the max health cap (the Lord of the Seas stays at 1024)", e);
+        }
     }
 
     public static ResourceLocation id(String path) {

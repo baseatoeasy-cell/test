@@ -166,6 +166,70 @@ public class TidesGameTests {
         });
     }
 
+    /** The Lord's flagship (Alexandre's schematic): her design loads whole, with her guns, masts, cells and his wheel. */
+    @GameTest(template = "test_basin")
+    public static void flagshipDesignLoads(GameTestHelper h) {
+        dev.thievestides.ship.ShipDesign d = dev.thievestides.ship.ShipDesign.get(dev.thievestides.ship.ShipClass.SEA_LORD_SHIP);
+        h.assertTrue(d.positions.length > 13000, "only " + d.positions.length + " blocks");
+        for (var st : d.states) h.assertTrue(st != null, "a block of the flagship did not load");
+        h.assertTrue(d.cannons.size() == 40, d.cannons.size() + " guns");
+        h.assertTrue(d.cannons.stream().filter(c -> c.side() == 2).count() == 4, "the four bow chasers are missing");
+        h.assertTrue(d.mastBases.size() == 3, d.mastBases.size() + " masts");
+        h.assertTrue(d.prisoners.size() == 8, d.prisoners.size() + " prison places");
+        h.assertTrue(d.chests.stream().filter(c -> c.type().equals("lord_office")).count() == 2, "not two chests of his own in the office");
+        h.assertTrue(d.blockData.size() == 1, "the pedestal's item is missing");
+        h.assertTrue(d.helm != null && d.wheel != null && d.stateAt(d.wheel).getBlock() == ThievesTides.LORD_WHEEL.get(), "not his wheel at the helm");
+        h.assertTrue(d.draft == 10, "draft " + d.draft);
+        h.succeed();
+    }
+
+    /** The flagship under sail: the Lord at the wheel (calm there: he fights on the deck), her crew aboard. */
+    @GameTest(template = "test_basin", timeoutTicks = 60)
+    public static void flagshipLordAtTheHelm(GameTestHelper h) {
+        var at = h.absoluteVec(new net.minecraft.world.phys.Vec3(4.5, 1.0, 4.5));
+        dev.thievestides.ship.ShipEntity ship = dev.thievestides.ship.SeaSpawner.placeLordsShip(h.getLevel(), at.x, at.y + 20.0, at.z, 0.0F);
+        h.runAtTickTime(10, () -> {
+            try {
+                h.assertTrue(ship.getPassengers().size() >= 20, "crew of " + ship.getPassengers().size());
+                h.assertTrue(ship.getPassengers().get(0) instanceof dev.thievestides.entity.SeaLordEntity lord && lord.atHelm(), "the Lord is not at the wheel");
+                h.succeed();
+            } finally {
+                for (var e : new java.util.ArrayList<>(ship.getPassengers())) e.discard();
+                ship.discard();
+            }
+        });
+    }
+
+    /** The rum barrel (V4.4): low in the second phase he drinks one, healed by 40 % of his life and roused. */
+    @GameTest(template = "test_basin", timeoutTicks = 300)
+    public static void seaLordDrinksRum(GameTestHelper h) {
+        for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) h.setBlock(x, 0, z, Blocks.STONE);
+        dev.thievestides.entity.SeaLordEntity lord = h.spawn(ThievesTides.SEA_LORD.get(), 4.5F, 1.0F, 4.5F);
+        var foe = h.spawn(net.minecraft.world.entity.EntityType.VILLAGER, 12.5F, 1.0F, 12.5F);
+        foe.setNoAi(true);
+        foe.setInvulnerable(true);
+        float[] low = {0.0F};
+        h.runAtTickTime(2, () -> {
+            h.assertTrue(lord.getMaxHealth() == 1500.0F, "his life is not 1500: " + lord.getMaxHealth());
+            lord.forcePhase2();
+        });
+        h.runAtTickTime(60, () -> {
+            lord.setHealth(lord.getMaxHealth() * 0.25F);
+            low[0] = lord.getHealth();
+        });
+        h.onEachTick(() -> {
+            if (foe.isAlive() && lord.getTarget() != foe) lord.setTarget(foe);
+        });
+        h.succeedWhen(() -> {
+            h.assertTrue(low[0] > 0.0F, "not yet wounded");
+            h.assertTrue(lord.kegs() == 1, "no barrel drunk (action " + lord.action() + ", life " + lord.getHealth() + ")");
+            h.assertTrue(lord.getHealth() >= low[0] + lord.getMaxHealth() * 0.35F, "not healed by the rum: " + lord.getHealth());
+            h.assertTrue(lord.hasEffect(net.minecraft.world.effect.MobEffects.DAMAGE_BOOST), "no strength from the rum");
+            h.assertTrue(!h.getLevel().getEntitiesOfClass(dev.thievestides.entity.ThrownKegEntity.class, lord.getBoundingBox().inflate(12.0)).isEmpty()
+                    || lord.action() != dev.thievestides.entity.SeaLordEntity.DRINK, "the barrel was not thrown away");
+        });
+    }
+
     /** Half his life gone: the second phase begins (shielded while it plays), the aura doubles. */
     @GameTest(template = "test_basin", timeoutTicks = 120)
     public static void seaLordSecondPhase(GameTestHelper h) {

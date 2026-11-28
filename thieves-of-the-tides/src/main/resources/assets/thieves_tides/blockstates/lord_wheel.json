@@ -1,0 +1,124 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "facing": "north",
+    "half": "lower"
+   },
+   "apply": {
+    "model": "thieves_tides:block/lord_wheel_stand",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "half": "upper"
+   },
+   "apply": {
+    "model": "thieves_tides:block/lord_wheel_head",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "half": "upper"
+   },
+   "apply": {
+    "model": "thieves_tides:block/lord_wheel_wheel",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "half": "lower"
+   },
+   "apply": {
+    "model": "thieves_tides:block/lord_wheel_stand",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "half": "upper"
+   },
+   "apply": {
+    "model": "thieves_tides:block/lord_wheel_head",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "half": "upper"
+   },
+   "apply": {
+    "model": "thieves_tides:block/lord_wheel_wheel",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "half": "lower"
+   },
+   "apply": {
+    "model": "thieves_tides:block/lord_wheel_stand",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "half": "upper"
+   },
+   "apply": {
+    "model": "thieves_tides:block/lord_wheel_head",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "half": "upper"
+   },
+   "apply": {
+    "model": "thieves_tides:block/lord_wheel_wheel",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "half": "lower"
+   },
+   "apply": {
+    "model": "thieves_tides:block/lord_wheel_stand",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "half": "upper"
+   },
+   "apply": {
+    "model": "thieves_tides:block/lord_wheel_head",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "half": "upper"
+   },
+   "apply": {
+    "model": "thieves_tides:block/lord_wheel_wheel",
+    "y": 270
+   }
+  }
+ ]
+}
