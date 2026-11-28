@@ -134,6 +134,25 @@ public final class BehemoonBlocks {
     /** A jar of fireflies: a soft light that lives. */
     public static final RegistryObject<Block> FIREFLY_JAR = block("firefly_jar", () -> new JarBlock(true, jar(14)));
 
+    // ------------------------------------------------------------------ v2.11.1: colour and light for the Crescent and the Legion
+
+    /** A small violet that glows on the regolith of the Crescent's islands. */
+    public static final RegistryObject<Block> MOON_VIOLET = block("moon_violet",
+            () -> new MoonPlantBlock(CRESCENT_GROUND, flower(MapColor.COLOR_PURPLE, 9)));
+    /** Long violet ribbons in the Crescent's seas (no light). */
+    public static final RegistryObject<Block> CRESCENT_KELP = block("crescent_kelp", () -> new UnderwaterPlantBlock(water(MapColor.COLOR_PURPLE, 0).replaceable()));
+    /** A lilac fan of coral on the seabed (no light). */
+    public static final RegistryObject<Block> REGOLITH_CORAL = block("regolith_coral", () -> new UnderwaterPlantBlock(water(MapColor.COLOR_MAGENTA, 0)));
+    /** A pale anemone whose arms glow like stars on the seabed. */
+    public static final RegistryObject<Block> STAR_ANEMONE = block("star_anemone", () -> new UnderwaterPlantBlock(water(MapColor.COLOR_PINK, 11)));
+    /** A flower of embers on the Legion's ash: it lights the burnt lands at night. */
+    public static final RegistryObject<Block> EMBER_BLOOM = block("ember_bloom",
+            () -> new MoonPlantBlock(LEGION_GROUND, flower(MapColor.COLOR_ORANGE, 10)));
+    /** Rock still molten under the ash: it glows, and burns those who walk on it, like magma. */
+    public static final RegistryObject<Block> SCARLET_MAGMA = block("scarlet_magma",
+            () -> new net.minecraft.world.level.block.MagmaBlock(BlockBehaviour.Properties.copy(Blocks.MAGMA_BLOCK)
+                    .mapColor(MapColor.COLOR_RED).lightLevel(s -> 12)));
+
     private BehemoonBlocks() {
     }
 

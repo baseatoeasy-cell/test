@@ -623,6 +623,11 @@ public final class BehemoonSky {
             pose.mulPose(worldRotation());
             flat(WORLD, pose.last().pose(), 13.0F, 1.0F, 1.0F, 1.0F, shown * above(worldDirection().y));
             pose.popPose();
+            if (shaders) {
+                // under shaders the moons are added to the sky: their unlit side (opaque in the atlases, to hide the
+                // stars) came out as a dark disc in the shader's lit night haze (seen by Alexandre in Complementary)
+                additive();
+            }
             for (int i = 0; i < MOONS.length; i++) {
                 moon(pose, i, timeOfDay, days, shown);
             }

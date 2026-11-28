@@ -45,8 +45,10 @@
     [],
     [],
     [
+      "behemothmoon:behemoon/scarlet_magma_vent",
       "behemothmoon:behemoon/charred_tree",
-      "behemothmoon:behemoon/ember_shrub"
+      "behemothmoon:behemoon/ember_shrub",
+      "behemothmoon:behemoon/ember_bloom"
     ],
     []
   ]

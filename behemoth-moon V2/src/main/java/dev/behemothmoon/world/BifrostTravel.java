@@ -95,6 +95,14 @@ public final class BifrostTravel {
     private static final Map<UUID, Long> ALLOWED_UNTIL = new HashMap<>();
     /** Coming down in the beam of the altar on the other side, until they stand on it. */
     private static final Map<UUID, Descent> DESCENTS = new HashMap<>();
+    /**
+     * Journeys another mod has put off (v2.11.0: a teleport-animation mod such as TwilightTeleport plays its own effect
+     * first and changes the world a few seconds later): the descent begins when the traveller really arrives.
+     */
+    private static final Map<UUID, Pending> PENDING = new HashMap<>();
+
+    private record Pending(ServerLevel target, BlockPos altar, boolean toMoon, long until) {
+    }
 
     private static final class Charge {
         final BlockPos altar;
@@ -254,6 +262,7 @@ public final class BifrostTravel {
                 arrive(player, ascent);
             }
         }
+        tickPending(server);
         Iterator<Map.Entry<UUID, Descent>> down = DESCENTS.entrySet().iterator();
         while (down.hasNext()) {
             Map.Entry<UUID, Descent> entry = down.next();
@@ -389,7 +398,12 @@ public final class BifrostTravel {
         BehemothMoon.LOGGER.info("[Behemoon] {} rides the light from {} to {} (altar at {})",
                 player.getGameProfile().getName(), ascent.from.location(), target.dimension().location(), altar.toShortString());
         ALLOWED.add(player.getUUID());
-        ALLOWED_UNTIL.put(player.getUUID(), server.overworld().getGameTime() + 100L);
+        ALLOWED_UNTIL.put(player.getUUID(), server.overworld().getGameTime() + PENDING_TICKS);
+        // carried gently even if another mod holds the traveller in this world a few seconds before the change
+        player.setDeltaMovement(Vec3.ZERO);
+        player.hurtMarked = true;
+        player.fallDistance = 0.0F;
+        player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 90 * 20, 0, false, false, false));
         try {
             player.teleportTo(target, altar.getX() + 0.5, altar.getY() + height, altar.getZ() + 0.5, yaw,
                     toMoon ? MOON_ARRIVAL_PITCH : player.getXRot());
@@ -397,12 +411,49 @@ public final class BifrostTravel {
             ALLOWED.remove(player.getUUID());
         }
         if (!player.level().dimension().equals(target.dimension())) {
-            BehemothMoon.LOGGER.warn("[Behemoon] {} could not be carried to {}: another mod refused the change of dimension",
+            BehemothMoon.LOGGER.info("[Behemoon] {} is not on {} yet (another mod puts the change of world off): waiting for them",
                     player.getGameProfile().getName(), target.dimension().location());
-            player.displayClientMessage(Component.literal("The light could not carry you: another mod refused the journey (see the log).")
-                    .withStyle(s -> s.withColor(0xFF8A6A).withItalic(true)), false);
+            PENDING.put(player.getUUID(), new Pending(target, altar, toMoon, server.overworld().getGameTime() + PENDING_TICKS));
             return;
         }
+        arrived(player, target, altar, toMoon);
+    }
+
+    /** How long another mod may put the change of world off (ticks). */
+    private static final long PENDING_TICKS = 600L;
+
+    /** Journeys put off by another mod: the traveller has arrived, or the light gives up. */
+    private static void tickPending(MinecraftServer server) {
+        if (PENDING.isEmpty()) {
+            return;
+        }
+        long now = server.overworld().getGameTime();
+        Iterator<Map.Entry<UUID, Pending>> it = PENDING.entrySet().iterator();
+        while (it.hasNext()) {
+            Map.Entry<UUID, Pending> entry = it.next();
+            ServerPlayer player = server.getPlayerList().getPlayer(entry.getKey());
+            Pending pending = entry.getValue();
+            if (player == null || !player.isAlive()) {
+                it.remove();
+            } else if (player.level().dimension().equals(pending.target().dimension())) {
+                it.remove();
+                BehemothMoon.LOGGER.info("[Behemoon] {} arrived on {} after another mod's delay", player.getGameProfile().getName(),
+                        pending.target().dimension().location());
+                arrived(player, pending.target(), pending.altar(), pending.toMoon());
+            } else if (now > pending.until()) {
+                it.remove();
+                ALLOWED_UNTIL.remove(player.getUUID());
+                BehemothMoon.LOGGER.warn("[Behemoon] {} could not be carried to {}: another mod refused the change of dimension",
+                        player.getGameProfile().getName(), pending.target().dimension().location());
+                player.displayClientMessage(Component.literal("The light could not carry you: another mod refused the journey (see the log).")
+                        .withStyle(s -> s.withColor(0xFF8A6A).withItalic(true)), false);
+            }
+        }
+    }
+
+    /** The traveller is in the world the light brought them to: the descent begins. */
+    private static void arrived(ServerPlayer player, ServerLevel target, BlockPos altar, boolean toMoon) {
+        MinecraftServer server = player.server;
         player.setDeltaMovement(Vec3.ZERO);
         player.hurtMarked = true;
         player.fallDistance = 0.0F;

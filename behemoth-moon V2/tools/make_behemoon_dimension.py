@@ -399,7 +399,8 @@ def configured():
         "type": "minecraft:bending_trunk_placer", "base_height": 5, "height_rand_a": 3, "height_rand_b": 0,
         "bend_length": uniform(1, 2), "min_height_for_leaves": 3},
         leaves_state("crescent_leaves"),
-        {"type": "minecraft:random_spread_foliage_placer", "radius": 3, "offset": 0, "foliage_height": 2, "leaf_placement_attempts": 60},
+        # v2.11.1: round crowns (the random-spread crowns were all cut flat at the same height)
+        {"type": "minecraft:fancy_foliage_placer", "radius": 2, "offset": 3, "height": 4},
         "regolith", two_layers(1, 0, 1))
     charred_tree = tree("charred_log", {"type": "minecraft:forking_trunk_placer", "base_height": 4, "height_rand_a": 3, "height_rand_b": 3},
                         {"type": "minecraft:simple_state_provider", "state": {"Name": "minecraft:air"}},
@@ -424,6 +425,16 @@ def configured():
             {"weight": 3, "data": state("lumen_frond")}]}),
         "vale_moon_pearls": water_patch(10, 5, 2, simple("moon_pearls")),
         "ember_shrub": patch(12, 6, 3, simple("ember_shrub")),
+        # v2.11.1: colour and light for the Crescent's islands and seas, light for the Legion's lands at night
+        "moon_violet": patch(20, 6, 3, simple("moon_violet")),
+        "crescent_sea_plants": water_patch(64, 7, 3, {"type": "minecraft:weighted_state_provider", "entries": [
+            {"weight": 6, "data": simple("crescent_kelp")}, {"weight": 3, "data": simple("regolith_coral")},
+            {"weight": 2, "data": simple("star_anemone")}]}),
+        "ember_bloom": patch(16, 6, 3, simple("ember_bloom")),
+        "scarlet_magma_vent": {"type": "minecraft:disk", "config": {
+            "state_provider": {"fallback": {"type": "minecraft:simple_state_provider", "state": {"Name": f"{MOD}:scarlet_magma"}}, "rules": []},
+            "target": {"type": "minecraft:matching_blocks", "blocks": [f"{MOD}:scarlet_ash", f"{MOD}:scorched_rock"]},
+            "radius": {"type": "minecraft:uniform", "value": {"min_inclusive": 1, "max_inclusive": 2}}, "half_height": 1}},
         "lava_lake": {"type": "minecraft:lake", "config": {"fluid": simple("minecraft:lava", level="0"), "barrier": simple("scorched_rock")}},
     }
 
@@ -480,6 +491,10 @@ def placed():
             BIOME]),
         "charred_tree": ("charred_tree", [count(4, 3, 1), SQUARE, DRY, heightmap("OCEAN_FLOOR"), BIOME, on_ground("scarlet_ash", "scorched_rock")]),
         "ember_shrub": ("ember_shrub", [{"type": "minecraft:count", "count": 2}, SQUARE, heightmap("WORLD_SURFACE_WG"), BIOME]),
+        "moon_violet": ("moon_violet", [{"type": "minecraft:count", "count": 2}, SQUARE, heightmap("WORLD_SURFACE_WG"), BIOME]),
+        "crescent_sea_plants": ("crescent_sea_plants", [{"type": "minecraft:count", "count": 6}, SQUARE, heightmap("OCEAN_FLOOR"), BIOME]),
+        "ember_bloom": ("ember_bloom", [{"type": "minecraft:count", "count": 2}, SQUARE, heightmap("WORLD_SURFACE_WG"), BIOME]),
+        "scarlet_magma_vent": ("scarlet_magma_vent", [{"type": "minecraft:count", "count": 3}, SQUARE, heightmap("WORLD_SURFACE_WG"), BIOME]),
     }
 
 
@@ -513,12 +528,12 @@ def biomes():
           features(s9=["jade_giant", "jade_tree", "vale_grass", "vale_tall_plants", "vale_flowers", "vale_water_plants", "vale_moon_pearls"]),
           music="minecraft:music.overworld.cherry_grove")  # v2.11.0: the Vale has its music (it rises at the arrival)
     biome("regolith_seas", False, 0.9, 0.0, 0xB19EBF, 0xE3B18E, 0x9B6BFF, 0x3A2070, 0x8A78A8, 0x8E5CD6,
-          features(s9=["crescent_tree", "violet_tuft"]))
+          features(s9=["crescent_tree", "violet_tuft", "moon_violet", "crescent_sea_plants"]))
     ash = {"options": {"type": "minecraft:ash"}, "probability": 0.012}
     biome("scarlet_wastes", False, 2.0, 0.0, 0xB95348, 0xF6A16E, 0xB0221A, 0x3A0A08, 0x6B4A3A, 0x8A1A1A,
-          features(s1=["lava_lake_underground", "lava_lake_surface"], s9=["charred_tree", "ember_shrub"]), ash)
+          features(s1=["lava_lake_underground", "lava_lake_surface"], s9=["scarlet_magma_vent", "charred_tree", "ember_shrub", "ember_bloom"]), ash)
     biome("scarlet_sea", False, 2.0, 0.0, 0x9F4D4E, 0xED966E, 0xB0221A, 0x3A0A08, 0x6B4A3A, 0x8A1A1A,
-          features(s9=["charred_tree", "ember_shrub"]), ash)
+          features(s9=["scarlet_magma_vent", "charred_tree", "ember_shrub", "ember_bloom"]), ash)
 
 
 def main():

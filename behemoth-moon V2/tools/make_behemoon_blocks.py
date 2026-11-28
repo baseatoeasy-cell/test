@@ -363,10 +363,33 @@ def night_orchid():
     return img
 
 
-def tall_grass_half(top):
-    img = sprite()
-    blades(img, ["1f7a62", "2fae86"] if not top else ["2fae86", "5fd8a8", "a8f5dc"], 155 + top, count=8, tall=(10, 16) if not top else (4, 13))
+def tall_grass_whole():
+    """v2.11.0: the two halves drawn as one 16 x 32 plant, so each blade runs on from the lower block into the upper one
+    (drawn apart, they looked like two short grasses stacked, with a gap between)."""
+    img = np.zeros((32, 16, 4))
+    rng = np.random.default_rng(156)
+    dark, mid, light, tip = (np.array([int(c[i:i + 2], 16) for i in (0, 2, 4)]) for c in ("1f7a62", "2fae86", "5fd8a8", "a8f5dc"))
+    for x0, top_y, lean in ((2, 9, 1), (4, 4, 0), (7, 2, 1), (9, 11, -1), (11, 5, 0), (13, 8, -1), (5, 16, 1)):
+        height = 31 - top_y
+        for y in range(31, top_y - 1, -1):
+            t = (31 - y) / height  # 0 at the root, 1 at the tip
+            x = int(round(x0 + lean * t * t * 2.0))
+            if not 0 <= x < 16:
+                continue
+            colour = dark + (mid - dark) * min(1, t * 2) if t < 0.5 else mid + (light - mid) * (t - 0.5) * 2
+            if y - top_y < 2:
+                colour = tip
+            img[y, x, :3] = colour
+            img[y, x, 3] = 255
+            if t < 0.25 and x + 1 < 16 and rng.random() < 0.3:  # thicker at the root
+                img[y, x + 1, :3] = dark
+                img[y, x + 1, 3] = 255
     return img
+
+
+def tall_grass_half(top):
+    whole = tall_grass_whole()
+    return whole[:16] if top else whole[16:]
 
 
 def moon_lantern_half(top):
@@ -565,6 +588,142 @@ def v211():
         "result": {"item": f"{MOD}:glass_jar", "count": 2}})
 
 
+# ------------------------------------------------------------------ v2.11.1: the Crescent and the Legion
+
+def moon_violet():
+    img = sprite()
+    for k in range(7):
+        put(img, 8 + (1 if k > 4 else 0), 15 - k, "3e7a5a")
+    put(img, 7, 12, "4f9a6e")
+    put(img, 6, 11, "4f9a6e")
+    put(img, 10, 13, "4f9a6e")
+    cx, cy = 9, 7
+    for dx, dy, c in ((0, -2, "b48cff"), (-1, -2, "9a6aea"), (1, -2, "9a6aea"), (-2, -1, "8a5ae0"), (2, -1, "8a5ae0"),
+                      (-2, 0, "7a4ad0"), (2, 0, "7a4ad0"), (-1, 1, "9a6aea"), (1, 1, "9a6aea"), (0, 2, "7a4ad0"),
+                      (-3, -1, "6a3ac0"), (3, -1, "6a3ac0"), (-1, -1, "d8c4ff"), (1, -1, "d8c4ff"), (-1, 0, "d8c4ff"), (1, 0, "d8c4ff")):
+        put(img, cx + dx, cy + dy, c)
+    put(img, cx, cy - 1, "fff4c8")
+    put(img, cx, cy, "fffbe8")
+    return img
+
+
+def crescent_kelp():
+    img = sprite()
+    for x0, h, phase in ((4, 15, 0), (8, 16, 2), (11, 13, 1)):
+        for k in range(h):
+            x = x0 + (1 if (k + phase) % 6 < 3 else 0)
+            put(img, x, 15 - k, ["3a2068", "5a3498", "7a50c0", "a078e0"][min(3, k * 4 // h)])
+            if k % 5 == 2:
+                put(img, x + 1, 15 - k, "8a60d0")
+    return img
+
+
+def regolith_coral():
+    img = sprite()
+    branches = [((8, 15), (8, 8)), ((8, 11), (5, 6)), ((8, 10), (11, 5)), ((5, 7), (3, 3)), ((6, 7), (7, 3)), ((11, 6), (13, 3)), ((10, 6), (9, 2))]
+    for (x0, y0), (x1, y1) in branches:
+        n = max(abs(x1 - x0), abs(y1 - y0))
+        for i in range(n + 1):
+            put(img, round(x0 + (x1 - x0) * i / n), round(y0 + (y1 - y0) * i / n), "b878c8")
+        put(img, x1, y1, "f0c8f4")
+    for x, y in ((6, 9), (10, 8), (4, 5), (12, 5)):
+        put(img, x, y, "d8a0e0")
+    return img
+
+
+def star_anemone():
+    img = sprite()
+    for x in range(6, 11):
+        for y in range(12, 16):
+            put(img, x, y, "8a5a8a" if (x + y) % 3 else "a070a0")
+    import math
+    for angle, length in ((-55, 7), (-35, 8), (-15, 9), (5, 9), (25, 8), (45, 7), (65, 6)):
+        a = math.radians(angle)
+        for k in range(1, length + 1):
+            bend = 0.06 * k * (1 if angle > 0 else -1)
+            x = round(8 + math.sin(a + bend) * k * 0.75)
+            y = round(11 - math.cos(a + bend) * k)
+            put(img, x, y, "fffbd8" if k == length else ("f0d8f8" if k > length - 3 else "c898d8"))
+    return img
+
+
+def ember_bloom():
+    img = sprite()
+    for k in range(8):
+        put(img, 8, 15 - k, "2a1a18")
+    put(img, 7, 12, "2a1a18")
+    put(img, 6, 11, "3a2420")
+    put(img, 9, 13, "2a1a18")
+    cx, cy = 8, 5
+    for dy in range(-3, 4):
+        for dx in range(-3, 4):
+            d = dx * dx + dy * dy
+            if d <= 10 and not (abs(dx) == 3 and abs(dy) == 3):
+                put(img, cx + dx, cy + dy, "fff0a0" if d <= 1 else ("ffb040" if d <= 4 else ("ff6a20" if d <= 7 else "c8301a")))
+    return img
+
+
+def scarlet_magma():
+    n = tile_noise(16, 4, 301) * 0.6 + tile_noise(16, 2, 302) * 0.4
+    img = mix("3a0e0c", "5e1a14", n)
+    rng = np.random.default_rng(303)
+    # glowing cracks wandering across the tile (they wrap at the edges, so the blocks join)
+    for start in ((2, 3), (10, 1), (6, 10)):
+        x, y = start
+        for _ in range(8):
+            for px, py, c in ((x, y, "ffb040"), ((x + 1) % 16, y, "ff6a20")):
+                img[py % 16, px % 16] = hexa(c)
+            x += int(rng.integers(-1, 2))
+            y += 1 if rng.random() < 0.7 else 0
+            x %= 16
+    for _ in range(6):
+        x, y = rng.integers(0, 16, 2)
+        img[y, x] = hexa("ffe08a")
+    return img
+
+
+def tile_noise(n, cell, seed):
+    """Value noise that wraps at the edges: the blocks join without a seam."""
+    rng = np.random.default_rng(seed)
+    k = n // cell
+    g = rng.random((k, k))
+    y, x = np.mgrid[0:n, 0:n] / cell
+    x0, y0 = x.astype(int), y.astype(int)
+    fx, fy = x - x0, y - y0
+    fx, fy = fx * fx * (3 - 2 * fx), fy * fy * (3 - 2 * fy)
+    a = g[y0 % k, x0 % k] * (1 - fx) + g[y0 % k, (x0 + 1) % k] * fx
+    b = g[(y0 + 1) % k, x0 % k] * (1 - fx) + g[(y0 + 1) % k, (x0 + 1) % k] * fx
+    return a * (1 - fy) + b * fy
+
+
+def scarlet_ash():
+    """v2.11.1, redrawn at Alexandre's request: a soft ash in the game's style (no stripes, no dotted lines)."""
+    n = tile_noise(16, 4, 311) * 0.55 + tile_noise(16, 2, 312) * 0.3 + tile_noise(16, 8, 313) * 0.15
+    img = mix("4e2420", "7a3a30", n)
+    rng = np.random.default_rng(314)
+    for _ in range(22):
+        x, y = rng.integers(0, 16, 2)
+        r = rng.random()
+        img[y, x] = hexa("8e4a3c") if r < 0.45 else (hexa("3a1a18") if r < 0.85 else hexa("c4502a"))
+    return img
+
+
+def v2111():
+    for name, draw in (("moon_violet", moon_violet), ("ember_bloom", ember_bloom)):
+        save(draw(), name)
+        plant(name)
+        loot(name, [self_pool(name)])
+    for name, draw in (("crescent_kelp", crescent_kelp), ("regolith_coral", regolith_coral), ("star_anemone", star_anemone)):
+        save(draw(), name)
+        plant(name)
+        loot(name, [{"rolls": 1, "bonus_rolls": 0, "entries": [{"type": "minecraft:item", "name": f"{MOD}:{name}"}], "conditions": [SHEARS]}]
+             if name == "crescent_kelp" else [self_pool(name)])
+    save(scarlet_magma(), "scarlet_magma")
+    cube("scarlet_magma")
+    loot("scarlet_magma", [self_pool("scarlet_magma")])
+    save(scarlet_ash(), "scarlet_ash")
+
+
 # ------------------------------------------------------------------ data
 
 def blockstate(name, model=None):
@@ -665,7 +824,7 @@ def tags():
     leaves_ = ["jade_leaves", "crescent_leaves"]
     saplings = ["jade_sapling", "crescent_sapling"]
     plants_ = ["selenian_grass", "jade_fern", "violet_tuft", "ember_shrub"]
-    flowers = ["moonbloom", "starpetal"] + list(NEW_FLOWERS)
+    flowers = ["moonbloom", "starpetal"] + list(NEW_FLOWERS) + ["moon_violet", "ember_bloom"]
     leaves_ += ["jade_blossom_leaves"]
     add(root, "tall_flowers", ["moon_lantern"])
     add(items, "tall_flowers", ["moon_lantern"])
@@ -682,7 +841,7 @@ def tags():
     add(root, "mineable/axe", logs + planks_)
     add(root, "mineable/hoe", leaves_)
     add(root, "mineable/shovel", ["selenian_grass_block", "selenian_soil", "pale_sand"])
-    add(root, "mineable/pickaxe", ["scorched_rock"])
+    add(root, "mineable/pickaxe", ["scorched_rock", "scarlet_magma"])
     add(root, "overworld_carver_replaceables", ["selenian_grass_block", "selenian_soil", "pale_sand", "scorched_rock"])
     add(root, "features_cannot_replace", ["lunar_bedrock"])
     add(root, "dragon_immune", ["lunar_bedrock"])
@@ -763,6 +922,7 @@ def main():
 
     v210()
     v211()
+    v2111()
     recipes()
     tags()
     print("Behemoon blocks written")

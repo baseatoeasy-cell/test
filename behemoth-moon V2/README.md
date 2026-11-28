@@ -1,4 +1,4 @@
-# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v2.11.0
+# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v2.11.1
 
 Ajoute **une 4ᵉ lune** à Enhanced Celestials, sans toucher aux siennes (Blood, Blue, Harvest et leurs versions « Super » restent intactes), un **Happy Day** le lendemain, et deux objets pour suivre les lunes.
 
@@ -341,6 +341,20 @@ Tout s'applique **en direct**, sauf les réglages marqués `[WORLD RESTART]` (ch
 - **Aucune autre route** : tout autre changement de dimension vers ou depuis Béhémoon est annulé (**Waystones**, portails, commandes…), sauf pour un opérateur en mode créatif. Mourir là-haut te ramène à ton point de réapparition.
 - 3 blocs : pierre lunaire (pioche), régolithe et cendre écarlate (pelle). Haut fait « Porté par la lumière » (32 hauts faits). Chroniques : le chemin explique le voyage.
 - Commande de test : `/behemothmoon behemoon` (la lumière t'emporte tout de suite, aller ou retour).
+
+### v2.11.1 — Retours d'Alexandre : l'arrivée, le Croissant et la Légion
+
+- **L'arrivée avec un mod d'animation de téléportation** (TwilightTeleport) : ce mod joue son effet puis change de monde quelques secondes plus tard ; la lumière croyait le voyage refusé et ne lançait ni la descente, ni le film, ni le titre, ni la musique. Elle attend maintenant jusqu'à 30 s que le voyageur arrive vraiment, puis tout se déroule normalement (ralenti de chute posé dès le départ pour ne pas tomber pendant l'attente).
+- **Hautes herbes du Val** : redessinées d'un seul tenant sur deux blocs (on voyait deux petites herbes empilées avec un trou au milieu).
+- **Lunes sous shaders** : ajoutées au ciel au lieu d'être posées dessus, leur face non éclairée ne fait plus de disque sombre dans la brume de nuit de Complementary.
+- **Mers de Régolithe** :
+  - arbres violets aux **couronnes arrondies** (elles étaient toutes coupées à plat à la même hauteur) ;
+  - **Violette lunaire** : petite fleur violette qui luit (lumière 9) sur le régolithe des îles ;
+  - dans les mers : **Varech du Croissant** (violet), **Corail de régolithe** (lilas), **Anémone étoilée** (luit, 11) sur les fonds.
+- **Terres écarlates** (et Mer écarlate) :
+  - **Cendre écarlate** redessinée : cendre douce au style du jeu, sans rayures ni pointillés, sans raccord visible ;
+  - **Magma écarlate** : roche encore en fusion sous la cendre, en petites plaques (lumière 12, brûle comme le magma) ;
+  - **Fleur de braise** : fleur qui luit (10) sur la cendre ; de quoi voir les terres de la Légion la nuit.
 
 ### v2.11.0 — Le ciel de Béhémoon, version finale (kit DA), l'eau du Val et les lucioles
 - **Ciel reconstruit avec le kit du directeur artistique** (`tools/art_kit`, textures dans `textures/environment/behemoon/`) :

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "behemothmoon:block/star_anemone"
+  },
+  "render_type": "minecraft:cutout"
+}
