@@ -439,6 +439,9 @@ public final class BifrostTravel {
                 BiomeHeart.reach(moon, Behemoon.SELENIAN_VALE, centre.getX(), centre.getZ()));
         BlockPos site = null;
         BlockPos dry = null;
+        // first in a clearing (v2.11.0: the light comes down beside no great tree, and the Vale opens all around), then
+        // anywhere open, dry and flat enough
+        for (int pass = 0; pass < 2 && site == null; pass++)
         for (int r = 0; r <= 96 && site == null; r += 4) {
             for (int i = 0; i < Math.max(1, r * 2) && site == null; i++) {
                 double a = Math.PI * 2.0 * i / Math.max(1, r * 2);
@@ -454,7 +457,7 @@ public final class BifrostTravel {
                     dry = ground.above();
                 }
                 boolean open = moon.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z) <= y + 1;
-                if (open && moon.getBiome(ground).is(Behemoon.SELENIAN_VALE) && flat(moon, x, y, z)) {
+                if (open && moon.getBiome(ground).is(Behemoon.SELENIAN_VALE) && flat(moon, x, y, z) && (pass == 1 || clearing(moon, x, y, z))) {
                     site = ground.above();
                 }
             }
@@ -468,6 +471,21 @@ public final class BifrostTravel {
         data.arrivalYaw = Float.NaN;
         data.setDirty();
         return site;
+    }
+
+    /** No tree or rock rises more than a few blocks around that place, up to 12 blocks away. */
+    private static boolean clearing(ServerLevel moon, int x, int y, int z) {
+        for (int r : new int[]{6, 12}) {
+            for (int i = 0; i < 8; i++) {
+                double a = Math.PI * 2.0 * i / 8.0;
+                int px = x + (int) Math.round(Math.cos(a) * r), pz = z + (int) Math.round(Math.sin(a) * r);
+                moon.getChunk(px >> 4, pz >> 4);
+                if (moon.getHeight(Heightmap.Types.MOTION_BLOCKING, px, pz) > y + 4) {
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 
     /**
