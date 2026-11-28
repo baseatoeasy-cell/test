@@ -585,9 +585,8 @@ public final class BehemoonSky {
         }
         if (shaders) {
             tint(pose.last().pose(), light, clear);
-        } else {
-            primeBlend();
         }
+        primeBlend(layerShader());
 
         // 2. the deep sky, turning with the night
         buildStatic();
@@ -629,7 +628,9 @@ public final class BehemoonSky {
                 draw(brightStarBuffer, STAR, turning, projection, 0.92F, 0.96F, 1.0F, dark * pulse);
             }
             if (novaStar >= 0) {
+                RenderSystem.setShader(BehemoonSky::layerShader);
                 nova(turning, dark);
+                RenderSystem.setShader(BehemoonSky::texShader);
             }
         }
         pose.popPose();
@@ -660,6 +661,9 @@ public final class BehemoonSky {
 
         // 5. shooting stars (in the camera's sky, not the turning one)
         if (dark > 0.005F && !METEORS.isEmpty() && !off("nometeors")) {
+            RenderSystem.setShader(BehemoonSky::layerShader);
+            primeBlend(layerShader());
+            additive();
             meteors(pose.last().pose(), dark, partial);
         }
 
@@ -925,10 +929,21 @@ public final class BehemoonSky {
      * additive / normal blending chosen just before. Applied once here, its mode is the current one, and the blending
      * set for each layer is kept.
      */
-    private static void primeBlend() {
-        net.minecraft.client.renderer.ShaderInstance shader = texShader();
+    private static void primeBlend(net.minecraft.client.renderer.ShaderInstance shader) {
         shader.apply();
         shader.clear();
+    }
+
+    /**
+     * The shader of the deep sky's layers (band, galaxies, stars, constellations, nova, shooting stars): always the
+     * sky's own, with or without shaders (v2.11.4). Under Oculus, Complementary treats every textured piece of sky on
+     * the sun's half of the sky as the sun itself (its gbuffers_skytextured: "if (sunSideCheck) isSun = true", a
+     * workaround for older Iris versions): those parts turned into orange sparks, and the line between the two halves
+     * of the sky cut the galaxy straight across (Alexandre's screens). Drawn with the sky's own shader, the shader pack
+     * leaves them as they are. The suns, the moons and the Overworld keep the shader pack's handling.
+     */
+    static net.minecraft.client.renderer.ShaderInstance layerShader() {
+        return softShader != null && !off("irislayers") ? softShader : texShader();
     }
 
     private static void draw(@Nullable VertexBuffer buffer, ResourceLocation tex, Matrix4f m, Matrix4f projection, float r, float g, float b, float a) {
@@ -938,7 +953,7 @@ public final class BehemoonSky {
         texture(tex);
         RenderSystem.setShaderColor(r, g, b, a);
         buffer.bind();
-        buffer.drawWithShader(m, projection, texShader());
+        buffer.drawWithShader(m, projection, layerShader());
         VertexBuffer.unbind();
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
     }
