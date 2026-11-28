@@ -9,7 +9,7 @@ lapis blocks only mark the waterline (y 9 is sea: the draft is 10): all four go.
 vanilla fallback ("mod:block[...]|minecraft:block[...]") so that the ship still loads without them.
 
 What the game needs on top of the blocks, found here:
-  - the 40 cannons (head blocks; side -1 starboard, +1 port, 2 the bow chasers) and a gunner's place behind each;
+  - the 42 cannons (40 of his, 2 added) (head blocks; side -1 starboard, +1 port, 2 the bow chasers) and a gunner's place behind each;
   - the three masts (from the deck up, with their yards, sails and rigging) that can fall, and where they break;
   - the wheel and the helm behind it, deck places for the crew, where fires catch;
   - the chests by depth (the deeper the richer), the barrels (junk), the captain's office (the two chests nearest the
@@ -81,6 +81,12 @@ def with_fallback(state):
     return state + "|" + fb + ("[%s]" % kept if kept else "")
 
 
+# Guns Alexandre forgot in his schematic (28/11): one each side on the poop deck, in the gap of the black bulwark by
+# the sconce post, next to its pile of cannonballs. Added at the end of the blocks and of the cannons, so that every
+# block, chest and gun keeps its number (the flagships already in his world keep their cargo and their missing guns).
+ADDED_GUNS = [((7, 20, 20), "east"), ((-7, 20, 20), "west")]
+
+
 def main():
     W, H, L, raw, bes, _ = load(SRC)
     cells = {}
@@ -91,6 +97,13 @@ def main():
         cells[(x - CX, y, z)] = s
     zs = [c[2] for c in cells]
     zoff = (min(zs) + max(zs) + 1) // 2
+    added = set()
+    for (x, y, z), facing in ADDED_GUNS:
+        fx = x - 1 if facing == "east" else x + 1
+        assert (x, y, z) not in cells and (fx, y, z) not in cells, "the added gun's place is taken"
+        cells[(x, y, z)] = "thieves_tides:pirate_cannon[barrel=true,facing=%s,part=head]" % facing
+        cells[(fx, y, z)] = "thieves_tides:pirate_cannon[barrel=true,facing=%s,part=foot]" % facing
+        added |= {(x, y, z), (fx, y, z)}
 
     def at(x, y, z):
         return cells.get((x, y, z))
@@ -107,7 +120,7 @@ def main():
         facing = props(s)["facing"]
         dx, dz, side = {"west": (-1, 0, -1), "east": (1, 0, 1), "south": (0, 1, 2), "north": (0, -1, -2)}[facing]
         cannons.append([x, y, z, side])
-    cannons.sort(key=lambda c: ({-1: 0, 1: 1, 2: 2, -2: 3}[c[3]], c[1], c[2]))
+    cannons.sort(key=lambda c: ((c[0], c[1], c[2]) in added, {-1: 0, 1: 1, 2: 2, -2: 3}[c[3]], c[1], c[2]))
     for k, (x, y, z, side) in enumerate(cannons):
         dx, dz = {-1: (-1, 0), 1: (1, 0), 2: (0, 1), -2: (0, -1)}[side]
         groups[(x, y, z)] = 100 + k
@@ -273,7 +286,7 @@ def main():
 
     palette, index, out, group_list = [], {}, [], []
     dirs = [(0, -1, 0), (0, 1, 0), (0, 0, -1), (0, 0, 1), (-1, 0, 0), (1, 0, 0)]
-    for (x, y, z), st in sorted(cells.items(), key=lambda kv: (kv[0][1], kv[0][2], kv[0][0])):
+    for (x, y, z), st in sorted(cells.items(), key=lambda kv: (kv[0] in added, kv[0][1], kv[0][2], kv[0][0])):
         spec = with_fallback(st)
         if spec not in index:
             index[spec] = len(palette)

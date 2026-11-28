@@ -172,7 +172,7 @@ public class TidesGameTests {
         dev.thievestides.ship.ShipDesign d = dev.thievestides.ship.ShipDesign.get(dev.thievestides.ship.ShipClass.SEA_LORD_SHIP);
         h.assertTrue(d.positions.length > 13000, "only " + d.positions.length + " blocks");
         for (var st : d.states) h.assertTrue(st != null, "a block of the flagship did not load");
-        h.assertTrue(d.cannons.size() == 40, d.cannons.size() + " guns");
+        h.assertTrue(d.cannons.size() == 42, d.cannons.size() + " guns");
         h.assertTrue(d.cannons.stream().filter(c -> c.side() == 2).count() == 4, "the four bow chasers are missing");
         h.assertTrue(d.mastBases.size() == 3, d.mastBases.size() + " masts");
         h.assertTrue(d.prisoners.size() == 8, d.prisoners.size() + " prison places");

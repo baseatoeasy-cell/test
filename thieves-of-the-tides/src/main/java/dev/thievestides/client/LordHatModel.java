@@ -32,9 +32,9 @@ import java.util.zip.GZIPInputStream;
 public class LordHatModel extends HumanoidModel<LivingEntity> {
     /**
      * The hat was cut for the Lord's head (32 pixels from tip to tip): to a player's head (8 wide) it is scaled down to
-     * about 14, its brim (y = -6 in the file) set just under the top of the head (y = -8), so it rests on it.
+     * about 18 (a little wider than the head, Alexandre 28/11), its brim (y = -6 in the file) set just under the top of the head (y = -8), so it rests on it.
      */
-    private static final float SCALE = 0.43F, BRIM = -6.0F, SEAT = -6.7F;
+    private static final float SCALE = 0.56F, BRIM = -6.0F, SEAT = -6.9F;
     private static LordHatModel instance;
 
     private LordHatModel(ModelPart root) {
