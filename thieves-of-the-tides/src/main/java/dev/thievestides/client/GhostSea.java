@@ -159,7 +159,7 @@ public final class GhostSea {
         for (int layer = 0; layer < 2; layer++) {
             float scale = layer == 0 ? 1.0F / 15.0F : 1.0F / 10.0F;
             float su = layer == 0 ? time * 0.0011F : -time * 0.0009F, sv = layer == 0 ? time * 0.0006F : time * 0.0014F;
-            float strength = layer == 0 ? 0.62F : 0.48F;
+            float strength = layer == 0 ? 0.76F : 0.58F;
             for (int i = 0; i + 1 < f.nx; i++) {
                 for (int k = 0; k + 1 < f.nz; k++) {
                     float g00 = g[i * f.nz + k], g10 = g[(i + 1) * f.nz + k], g11 = g[(i + 1) * f.nz + k + 1], g01 = g[i * f.nz + k + 1];
