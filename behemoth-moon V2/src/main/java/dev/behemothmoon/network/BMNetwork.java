@@ -20,7 +20,7 @@ import java.util.function.Supplier;
 public final class BMNetwork {
 
     /** Bumped whenever a packet changes: client and server must run the same version of the mod. */
-    private static final String PROTOCOL = "9";
+    private static final String PROTOCOL = "10";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             BehemothMoon.id("main"), () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
 
@@ -46,6 +46,8 @@ public final class BMNetwork {
                 Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(8, BifrostFx.class, BifrostFx::encode, BifrostFx::decode, BifrostFx::handle,
                 Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(9, SwordPulseFx.class, SwordPulseFx::encode, SwordPulseFx::decode, SwordPulseFx::handle,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT));
     }
 
     /**
@@ -54,6 +56,29 @@ public final class BMNetwork {
      */
     public static void bifrost(ServerPlayer player, int mode) {
         CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new BifrostFx(mode));
+    }
+
+    /** v2.14.0: a full-strength hit of the heliorite sword - its light runs along the blade, for everyone who sees it. */
+    public static void swordPulse(ServerPlayer player) {
+        CHANNEL.send(PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> player), new SwordPulseFx(player.getId()));
+    }
+
+    /** Server -> client: the pulse of the heliorite sword (client/SwordPulse). */
+    public record SwordPulseFx(int entity) {
+
+        public static void encode(SwordPulseFx msg, FriendlyByteBuf buf) {
+            buf.writeVarInt(msg.entity);
+        }
+
+        public static SwordPulseFx decode(FriendlyByteBuf buf) {
+            return new SwordPulseFx(buf.readVarInt());
+        }
+
+        public static void handle(SwordPulseFx msg, Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
+                    () -> () -> dev.behemothmoon.client.SwordPulse.start(msg.entity)));
+            ctx.get().setPacketHandled(true);
+        }
     }
 
     /** Server -> client: the journey through the light (BifrostOverlay). */

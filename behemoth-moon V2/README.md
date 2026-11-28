@@ -1,4 +1,4 @@
-# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v2.13.0
+# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v2.14.0
 
 Ajoute **une 4ᵉ lune** à Enhanced Celestials, sans toucher aux siennes (Blood, Blue, Harvest et leurs versions « Super » restent intactes), un **Happy Day** le lendemain, et deux objets pour suivre les lunes.
 
@@ -341,6 +341,14 @@ Tout s'applique **en direct**, sauf les réglages marqués `[WORLD RESTART]` (ch
 - **Aucune autre route** : tout autre changement de dimension vers ou depuis Béhémoon est annulé (**Waystones**, portails, commandes…), sauf pour un opérateur en mode créatif. Mourir là-haut te ramène à ton point de réapparition.
 - 3 blocs : pierre lunaire (pioche), régolithe et cendre écarlate (pelle). Haut fait « Porté par la lumière » (32 hauts faits). Chroniques : le chemin explique le voyage.
 - Commande de test : `/behemothmoon behemoon` (la lumière t'emporte tout de suite, aller ou retour).
+
+### v2.14.0 — Minerai de Béhémoth, héliorite, armures qui brillent
+
+- **Minerai de Béhémoth** (normal et profond) dans tous les biomes de Béhémoon, commun et lumineux : il donne des **éclats de Béhémoth** (Fortune, toucher de soie). Ceux qui tombent du ciel après la lune rouge viennent de là.
+- **Tous les minerais de la lune** (Béhémoth, sélénite, argent lunaire, sanguinite, héliorite) demandent **au moins une pioche en netherite** (les pioches de la lune marchent aussi).
+- **Armures** : leur lumière ne s'affichait pas sous **Epic Fight** (la compatibilité ne gérait que l'armure du Béhémoth) — corrigé ; et chaque set reçoit de petites pierres brillantes (brassards, bottes, genoux).
+- **Héliorite** (kit ChatGPT) : minerai profond rare (Y −58 à −48, environ un gisement de 1-2 blocs pour 40 chunks, dans tous les biomes), éclat, bloc (balise de beacon), **armure asymétrique en 3D** (grande épaulière champagne à droite, visière et veine d'or), **5 outils** (épée 40 de dégâts à 1,5 coup/s), stats du kit (armure 80, robustesse 52, recul 23 %/pièce). Après un coup **à pleine charge**, une bande de lumière parcourt la lame de l'épée de la garde à la pointe (6 ticks, visible par les autres joueurs). Obtention : à la **table de forge**, une pièce régionale + une héliorite + un lingot de netherite (enchantements gardés).
+- Chroniques : la page « sous les terres » parle des éclats de Béhémoth et de l'héliorite.
 
 ### v2.13.0 — Armures et outils refaits, lumières des bois, grandes grottes
 

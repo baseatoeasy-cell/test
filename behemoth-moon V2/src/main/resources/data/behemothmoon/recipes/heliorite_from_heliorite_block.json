@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "behemothmoon:heliorite_block"
+    }
+  ],
+  "result": {
+    "item": "behemothmoon:heliorite",
+    "count": 9
+  },
+  "group": "heliorite"
+}

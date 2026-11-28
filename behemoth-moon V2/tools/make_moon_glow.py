@@ -77,12 +77,45 @@ ORES = {"selenite_ore": "lunar_stone", "lunar_silver_ore": "lunar_stone", "sangu
         "deep_selenite_ore": "deep_lunar_stone", "deep_lunar_silver_ore": "deep_lunar_stone", "deep_sanguinite_ore": "deep_lunar_stone"}
 
 
+HELIORITE_KIT = os.path.join(HERE, "art_kit_heliorite", "ressources", "assets", "behemothmoon")
+
+
+def behemoth_ore(host, seed):
+    """v2.14.0: shards of the Behemoth in the lunar stone - magenta crystal splinters, as the shards that fall from the
+    sky after the red moon (item/behemoth_shard)."""
+    a = load(os.path.join(BLOCK_TEX, host + ".png")).copy()
+    pal = [hexc("#6d0d3f"), hexc("#c81f69"), hexc("#ff5fae"), hexc("#ffe3f2")]
+    r = np.random.default_rng(seed)
+    for cx, cy in ((3, 3), (11, 3), (7, 8), (12, 11), (3, 12)):
+        cx, cy = cx + int(r.integers(-1, 2)), cy + int(r.integers(-1, 2))
+        length = int(r.integers(2, 4))
+        d = 1 if r.random() < 0.5 else -1
+        for k in range(length):
+            x, y = cx + k * d, cy - k
+            if 0 <= x < 16 and 0 <= y < 16:
+                a[y, x, :3] = pal[min(3, 1 + k)] if k else pal[1]
+            if 0 <= x < 16 and 0 <= y + 1 < 16:
+                a[y + 1, x, :3] = pal[0]
+    return a
+
+
 def ore_glow():
-    for ore, host in ORES.items():
+    # the Behemoth's shards, and the heliorite (kit Héliorite: its block and ore textures)
+    save(behemoth_ore("lunar_stone", 41), os.path.join(BLOCK_TEX, "behemoth_ore.png"))
+    save(behemoth_ore("deep_lunar_stone", 42), os.path.join(BLOCK_TEX, "deep_behemoth_ore.png"))
+    for name in ("deep_heliorite_ore", "heliorite_block"):
+        Image.open(os.path.join(HELIORITE_KIT, "textures", "block", name + ".png")).save(os.path.join(BLOCK_TEX, name + ".png"))
+    write(os.path.join(MODELS, "block", "heliorite_block.json"), {"parent": "minecraft:block/cube_all", "textures": {"all": f"{MOD}:block/heliorite_block"}})
+    for name in ("behemoth_ore", "deep_behemoth_ore", "deep_heliorite_ore", "heliorite_block"):
+        write(os.path.join(STATES, name + ".json"), {"variants": {"": {"model": f"{MOD}:block/{name}"}}})
+        write(os.path.join(MODELS, "item", name + ".json"), {"parent": f"{MOD}:block/{name}"})
+    for ore, host in list(ORES.items()) + [("behemoth_ore", "lunar_stone"), ("deep_behemoth_ore", "deep_lunar_stone"), ("deep_heliorite_ore", None)]:
         a = load(os.path.join(BLOCK_TEX, ore + ".png"))
-        b = load(os.path.join(BLOCK_TEX, host + ".png"))
-        diff = np.abs(a[..., :3] - b[..., :3]).max(axis=2)
-        mask = diff > 0.12
+        if host is None:   # heliorite: its gold veins
+            mask = (a[..., 0] > 0.55) & (a[..., 0] - a[..., 2] > 0.22)
+        else:
+            b = load(os.path.join(BLOCK_TEX, host + ".png"))
+            mask = np.abs(a[..., :3] - b[..., :3]).max(axis=2) > 0.12
         g = np.zeros_like(a)
         g[mask, :3] = np.clip(a[mask, :3] * 1.25, 0, 1)
         g[mask, 3] = 1.0

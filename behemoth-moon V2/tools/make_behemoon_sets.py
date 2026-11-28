@@ -105,6 +105,10 @@ def loot_tables():
     # the crystal bud: only with silk touch, as the amethyst buds
     loot("crescent_bud", [pool([item("crescent_bud", [SILK])])])
     # v2.13.0: the caves
+    silk_or("behemoth_ore", "behemoth_shard", [FORTUNE])
+    silk_or("deep_behemoth_ore", "behemoth_shard", [FORTUNE])
+    silk_or("deep_heliorite_ore", "heliorite", [FORTUNE])
+    self_drop("heliorite_block")
     silk_or("lunar_coal_ore", "minecraft:coal", [FORTUNE])
     silk_or("deep_lunar_coal_ore", "minecraft:coal", [FORTUNE])
     for name in CAVE_BLOCKS:
@@ -219,6 +223,14 @@ def recipes():
             shaped(f"{big}_from_nuggets", ["NNN", "NNN", "NNN"], {"N": small}, big, 1, "misc", big)
         shaped(block, ["III", "III", "III"], {"I": big}, block, 1)
         shapeless(f"{big}_from_{block}", [block], big, 9, "misc", big)
+    # v2.14.0: the heliorite - its block, and the smithing table: a regional piece + a heliorite (the template) + a
+    # netherite ingot = the same piece in heliorite, enchantments kept
+    shaped("heliorite_block", ["III", "III", "III"], {"I": "heliorite"}, "heliorite_block", 1)
+    shapeless("heliorite_from_heliorite_block", ["heliorite_block"], "heliorite", 9, "misc", "heliorite")
+    for piece in ("sword", "pickaxe", "axe", "shovel", "hoe", "helmet", "chestplate", "leggings", "boots"):
+        recipe(f"heliorite_{piece}_smithing", {"type": "minecraft:smithing_transform", "template": ing("heliorite"),
+                                               "base": ing(f"#{MOD}:heliorite_upgradable/{piece}"),
+                                               "addition": ing("minecraft:netherite_ingot"), "result": {"item": m(f"heliorite_{piece}")}})
     # the tools and the armours
     for metal in METALS:
         mat = MATERIAL[metal]
@@ -245,6 +257,14 @@ def add(namespace, kind, tag, names):
     write(path, t)
 
 
+def remove(namespace, kind, tag, names):
+    path = os.path.join(ROOT, "data", namespace, "tags", kind, tag + ".json")
+    if os.path.exists(path):
+        t = json.load(open(path))
+        t["values"] = [v for v in t["values"] if v not in [m(n) for n in names]]
+        write(path, t)
+
+
 def both(namespace, tag, names):
     add(namespace, "blocks", tag, names)
     add(namespace, "items", tag, names)
@@ -254,8 +274,18 @@ def tags():
     ores = list(ORES)
     pick = ["lunar_stone"] + STONES + ores + STORAGE + ["crescent_geode", "crescent_bud", "ember_vein"]
     add("minecraft", "blocks", "mineable/pickaxe", pick)
-    add("minecraft", "blocks", "needs_iron_tool", [o for o in ores if "sanguinite" not in o] + ["selenite_block", "lunar_silver_block", "raw_lunar_silver_block"])
-    add("minecraft", "blocks", "needs_diamond_tool", [o for o in ores if "sanguinite" in o] + ["sanguinite_block", "raw_sanguinite_block"])
+    # v2.14.0 (Alexandre): every ore of the moon wants at least a netherite pickaxe (the moon's own pickaxes can too)
+    moon_ores = ores + ["behemoth_ore", "deep_behemoth_ore", "deep_heliorite_ore"]
+    remove("minecraft", "blocks", "needs_iron_tool", moon_ores)
+    remove("minecraft", "blocks", "needs_diamond_tool", moon_ores)
+    add("forge", "blocks", "needs_netherite_tool", moon_ores)
+    add("minecraft", "blocks", "needs_iron_tool", ["selenite_block", "lunar_silver_block", "raw_lunar_silver_block"])
+    add("minecraft", "blocks", "needs_diamond_tool", ["sanguinite_block", "raw_sanguinite_block", "heliorite_block"])
+    add("minecraft", "blocks", "mineable/pickaxe", ["behemoth_ore", "deep_behemoth_ore", "deep_heliorite_ore", "heliorite_block"])
+    add("minecraft", "blocks", "beacon_base_blocks", ["heliorite_block"])
+    add("minecraft", "items", "beacon_payment_items", ["heliorite"])
+    for piece in ("sword", "pickaxe", "axe", "shovel", "hoe", "helmet", "chestplate", "leggings", "boots"):
+        add(MOD, "items", f"heliorite_upgradable/{piece}", [f"{mt}_{piece}" for mt in METALS])
     add("minecraft", "blocks", "beacon_base_blocks", ["selenite_block", "lunar_silver_block", "sanguinite_block"])
     add("minecraft", "items", "beacon_payment_items", ["selenite_gem", "lunar_silver_ingot", "sanguinite_ingot"])
     add("minecraft", "blocks", "overworld_carver_replaceables", ["deep_lunar_stone"])
@@ -360,6 +390,16 @@ def names():
     put(blk("crescent_bud"), "Crescent Bud", "Pousse du Croissant")
     put(blk("ember_vein"), "Ember Vein", "Veine de braise")
     put(blk("lunar_coal_ore"), "Lunar Coal Ore", "Minerai de charbon lunaire")
+    put(blk("behemoth_ore"), "Behemoth Ore", "Minerai de Béhémoth")
+    put(blk("deep_behemoth_ore"), "Deep Behemoth Ore", "Minerai de Béhémoth profond")
+    # the heliorite (French from the kit Héliorite)
+    put(blk("deep_heliorite_ore"), "Deep Heliorite Ore", "Minerai profond d’héliorite")
+    put(blk("heliorite_block"), "Block of Heliorite", "Bloc d’héliorite")
+    put(itm("heliorite"), "Heliorite", "Héliorite")
+    for key, e, f in (("sword", "Sword", "Épée"), ("pickaxe", "Pickaxe", "Pioche"), ("axe", "Axe", "Hache"), ("shovel", "Shovel", "Pelle"),
+                      ("hoe", "Hoe", "Houe"), ("helmet", "Helmet", "Casque"), ("chestplate", "Chestplate", "Plastron"),
+                      ("leggings", "Leggings", "Jambières"), ("boots", "Boots", "Bottes")):
+        put(itm(f"heliorite_{key}"), f"Heliorite {e}", f"{f} d’héliorite")
     put(blk("deep_lunar_coal_ore"), "Deep Lunar Coal Ore", "Minerai de charbon lunaire profond")
     put(blk("jade_moss"), "Jade Moss", "Mousse de jade")
     put(blk("crescent_moss"), "Crescent Moss", "Mousse du Croissant")

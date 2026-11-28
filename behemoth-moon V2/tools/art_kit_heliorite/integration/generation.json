@@ -1,0 +1,17 @@
+{
+  "dimension": "behemothmoon:behemoon",
+  "biomes": "all_biomes_in_dimension",
+  "target_block": "behemothmoon:deep_lunar_stone",
+  "ore": "behemothmoon:deep_heliorite_ore",
+  "suggested_tuning": {
+    "min_y_inclusive": -58,
+    "max_y_inclusive": -48,
+    "placement_chance_per_chunk": {
+      "one_in": 40
+    },
+    "ore_blocks_per_successful_vein": {
+      "min": 1,
+      "max": 2
+    }
+  }
+}

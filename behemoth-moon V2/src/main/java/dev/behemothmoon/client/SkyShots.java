@@ -571,8 +571,8 @@ public final class SkyShots {
             String[][] sets = {{"selenite_helmet", "selenite_chestplate", "selenite_leggings", "selenite_boots"},
                     {"lunar_silver_helmet", "lunar_silver_chestplate", "lunar_silver_leggings", "lunar_silver_boots"},
                     {"sanguinite_helmet", "sanguinite_chestplate", "sanguinite_leggings", "sanguinite_boots"},
-                    {"selenite_helmet", "sanguinite_chestplate", "lunar_silver_leggings", "selenite_boots"}};
-            String[] swords = {"selenite_sword", "lunar_silver_sword", "sanguinite_sword", "lunar_silver_axe"};
+                    {"heliorite_helmet", "heliorite_chestplate", "heliorite_leggings", "heliorite_boots"}};
+            String[] swords = {"selenite_sword", "lunar_silver_sword", "sanguinite_sword", "heliorite_sword"};
             for (int i = 0; i < 4; i++) {
                 command(server, String.format("summon minecraft:armor_stand %.1f %d %.1f {ShowArms:1b,NoBasePlate:1b,Rotation:[180f,0f]%s,%s,"
                                 + "HandItems:[{id:\"behemothmoon:%s\",Count:1b},{}]}", bx - 4.5 + i * 3, y, bz + 5.5, i < 3 ? walk : "",
@@ -587,8 +587,8 @@ public final class SkyShots {
                 command(server, String.format("summon behemothmoon:%s %.1f %d %.1f {MoonWood:%d,Rotation:[%df,0f]}", i == 1 ? "chest_boat" : "boat",
                         x + 2.5, y, bz + 2.5, i, 90));
             }
-            String[] ores = {"selenite_ore", "deep_selenite_ore", "lunar_silver_ore", "deep_lunar_silver_ore", "sanguinite_ore",
-                    "deep_sanguinite_ore", "lunar_coal_ore", "crescent_bud[facing=up]", "scarlet_crystal[facing=up]"};
+            String[] ores = {"selenite_ore", "deep_selenite_ore", "lunar_silver_ore", "deep_heliorite_ore", "sanguinite_ore",
+                    "deep_sanguinite_ore", "behemoth_ore", "crescent_bud[facing=up]", "scarlet_crystal[facing=up]"};
             for (int i = 0; i < ores.length; i++) {
                 command(server, String.format("setblock %d %d %d behemothmoon:%s", bx - 7 + i * 2 - (i > 6 ? 0 : 0), y + (i > 6 ? 0 : 2), bz + 11, ores[i]));
                 if (i > 6) {

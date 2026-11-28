@@ -3,9 +3,8 @@
   "values": [
     "behemothmoon:behemoth_block",
     "behemothmoon:meteor_beacon",
-    "behemothmoon:sanguinite_ore",
-    "behemothmoon:deep_sanguinite_ore",
     "behemothmoon:sanguinite_block",
-    "behemothmoon:raw_sanguinite_block"
+    "behemothmoon:raw_sanguinite_block",
+    "behemothmoon:heliorite_block"
   ]
 }

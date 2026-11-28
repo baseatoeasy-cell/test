@@ -32,6 +32,10 @@ PAL = {
     "sanguinite": dict(deep=rgb("23070b"), dark=rgb("4e1118"), mid=rgb("8c2229"), light=rgb("c0444a"), shine=rgb("e5767a"),
                        trim=rgb("2b2226"), trim_dark=rgb("140f12"), under=rgb("1d1518"), under_light=rgb("34272c"),
                        glow=rgb("ff8a2a"), hot=rgb("ffe08a")),
+    # v2.14.0, kit Héliorite: dark slate stone, opaque champagne shards, gold veins and visor (the only glow)
+    "heliorite": dict(deep=rgb("161926"), dark=rgb("272c3c"), mid=rgb("3e4559"), light=rgb("5d6680"), shine=rgb("838da9"),
+                      trim=rgb("ecd5a2"), trim_dark=rgb("b08f58"), under=rgb("1e2232"), under_light=rgb("2d3247"),
+                      glow=rgb("ffbf3a"), hot=rgb("fff0b4")),
 }
 
 
@@ -178,6 +182,14 @@ def helm(m):
     p = PAL[m]
 
     def decal(face, col, glow, w, h):
+        if face == "front" and m == "heliorite":
+            # a closed stone helm, one horizontal visor of gold light
+            for x in range(1, w - 1):
+                _set(col, glow, 3, x, p["deep"])
+                _set(col, glow, 5, x, p["deep"])
+            for x in range(2, w - 2):
+                _set(col, glow, 4, x, p["hot"] if 3 <= x < w - 3 else p["glow"], 1.0, p["glow"])
+            return
         if face == "front":
             if m == "sanguinite":
                 # closed great helm: a burning visor slit, a dark nose bar, breathing holes
@@ -259,6 +271,14 @@ def chest(m):
                         d2 = ((x - cx - 1.3) ** 2 + (y - cy + 0.4) ** 2) ** 0.5
                         if d1 <= r and d2 > r - 0.4:
                             _set(col, glow, y, x, p["hot"] if d1 < r - 1 else p["glow"], 1.0, p["glow"])
+            elif m == "heliorite":
+                # a gold vein from the right shoulder (the wearer's) down across to the other hip, with small branches
+                for i in range(h - 3):
+                    x = int(round(1 + i * (w - 3) / (h - 4)))
+                    _set(col, glow, 1 + i, x, p["glow"] if i % 3 else p["hot"], 1.0, p["glow"])
+                    if i in (3, 7):
+                        _set(col, glow, 1 + i, x + 1, p["glow"], 0.9)
+                        _set(col, glow, i, x + 2, p["glow"], 0.8)
             else:
                 # a molten seam down the middle
                 for y in range(2, h - 2):
@@ -329,6 +349,13 @@ def _outer(m):
         Cube((-2, 6, -2), (4, 6, 4), main, inflate=1.0, decal=boot(m)),
         Cube((-2, 10, -4.4), (4, 3, 2), T, inflate=0.15),                    # toe cap
     ])
+    if m != "heliorite":
+        # v2.14.0: small shining stones on the bracers and the boots (Alexandre: "des petits bouts brillants")
+        arm.cubes += [Cube((-1.5, 7, -3.6), (1, 1, 1), G, inflate=0.05), Cube((-4.6, 7, -0.5), (1, 1, 1), G, inflate=0.05)]
+        if m != "sanguinite":
+            leg.cubes += [Cube((-0.5, 7.5, -3.4), (1, 1, 1), G, inflate=0.05)]
+    if m == "heliorite":
+        return _heliorite_outer(head, body, arm, leg)
     if m == "selenite":
         head.cubes += [
             Cube((-1, -9.6, -5.4), (2, 2, 1), G, inflate=0.2),               # forehead crystal
@@ -423,13 +450,45 @@ def _inner(m):
         leg.cubes += [Cube((-0.5, 4.1, -4.4), (1, 1, 1), G, inflate=0.05)]
     elif m == "lunar_silver":
         body.cubes += [Cube((-0.5, 6.9, -4.25), (1, 1, 1), G, inflate=0.1)]
+        leg.cubes += [Cube((-0.5, 4.1, -4.4), (1, 1, 1), G, inflate=0.05)]
         # the two short tassets ride on the thighs (they follow the legs)
         leg.cubes += [Cube((-2.2, -0.2, -3.6), (4, 3, 1), T, inflate=0.05)]
+    elif m == "heliorite":
+        # champagne shards on the thighs, a gold seam on the belt
+        body.cubes += [Cube((-0.5, 6.9, -4.25), (1, 1, 1), G, inflate=0.1)]
+        leg.cubes += [Cube((-3.4, 1.6, -1.5), (1, 3, 3), T, inflate=0.05), Cube((-1.6, 2.2, -3.5), (3, 2, 1), T, inflate=0.05)]
     else:
         body.cubes += [Cube((-0.5, 6.9, -4.25), (1, 1, 1), G, inflate=0.1)]
         leg.children += [Part("right_knee_spike", (0, 4.6, -3.6), (70, 0, 0), cubes=[Cube((-0.5, -2, -0.5), (1, 2, 1), T, inflate=0.15)])]
     return Part("root", children=[Part("head"), Part("hat"), body, Part("right_arm", (-5, 2, 0)), Part("left_arm", (5, 2, 0)),
                                   leg, _left_leg(leg)])
+
+
+def _heliorite_outer(head, body, arm, leg):
+    """The asymmetric heliorite armour (kit Héliorite, references/01): a great champagne pauldron on the wearer's right
+    shoulder, a compact left one, a horizontal visor, a gold vein across the chest, champagne shards breaking out of
+    the stone (opaque, they keep their shading)."""
+    P, T, G, C = "heliorite_plate", "heliorite_trim", "heliorite_gem", "heliorite_crystal"
+    head.cubes += [
+        Cube((-4.6, -10.4, -3.6), (5, 2, 6), T, inflate=0.05),               # the shard crest, set to one side
+        Cube((-2.2, -11.8, -2.2), (3, 2, 4), T, inflate=0.05),
+        Cube((4.6, -6.4, -4.2), (1, 3, 3), T, inflate=0.05),                 # a shard on the cheek
+    ]
+    body.cubes += [
+        Cube((0, 1.2, -3.7), (4, 3, 1), T, inflate=0.1),                     # a champagne shard on the chest
+        Cube((-3.5, 0.4, 2.8), (7, 6, 1), P, inflate=0.1),                   # back plate
+    ]
+    right = Part("right_arm", (-5, 2, 0), cubes=arm.cubes + [
+        Cube((-6.4, -5.0, -3.8), (7, 3, 8), T, inflate=0.05),                # the great pauldron
+        Cube((-6.9, -2.4, -3.4), (5, 2, 7), T, inflate=0.05),
+        Cube((-4.2, -6.6, -2.0), (3, 2, 4), T, inflate=0.05),
+    ], children=[Part("right_pauldron_shard", (-5.8, -4.8, 0.5), (0, 0, -30), cubes=[Cube((-1, -3, -1), (2, 3, 2), T, inflate=0.05)])])
+    left = mirror(Part("right_arm", (-5, 2, 0), cubes=arm.cubes + [
+        Cube((-4.8, -4.2, -3.2), (5, 2, 7), P, inflate=0.05),                # the compact left one
+        Cube((-4.4, -2.6, -2.9), (3, 1, 6), T, inflate=0.05),
+    ]))
+    leg.cubes += [Cube((-2.6, 7.0, 1.0), (1, 2, 2), T, inflate=0.05)]       # heel shard
+    return Part("root", children=[head, Part("hat"), body, right, left, leg, _left_leg(leg)])
 
 
 def _left_leg(leg):

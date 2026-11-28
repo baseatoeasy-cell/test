@@ -19,7 +19,7 @@ import moon_armor  # noqa: E402
 from build_armor import java_children, save_textures, ROOT  # noqa: E402
 
 JAVA = os.path.join(ROOT, "src", "main", "java", "dev", "behemothmoon", "client", "model", "MoonArmorModel.java")
-MATS = ["selenite", "lunar_silver", "sanguinite"]
+MATS = ["selenite", "lunar_silver", "sanguinite", "heliorite"]
 
 TEMPLATE = """package dev.behemothmoon.client.model;
 

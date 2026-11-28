@@ -1,0 +1,1116 @@
+{
+  "name": "heliorite_armor",
+  "texture_size": [
+    128,
+    128
+  ],
+  "units": "model_pixels",
+  "coordinates": "Mojang Y down; coordinates local to parent",
+  "texture": "behemothmoon:textures/models/armor/heliorite_armor.png",
+  "glow": "behemothmoon:textures/models/armor/heliorite_armor_glow.png",
+  "parts": [
+    {
+      "name": "head",
+      "parent": null,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "slot": null,
+      "cubes": []
+    },
+    {
+      "name": "hat",
+      "parent": null,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "slot": null,
+      "cubes": []
+    },
+    {
+      "name": "body",
+      "parent": null,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "slot": null,
+      "cubes": []
+    },
+    {
+      "name": "right_arm",
+      "parent": null,
+      "pivot": [
+        -5,
+        2,
+        0
+      ],
+      "slot": null,
+      "cubes": []
+    },
+    {
+      "name": "left_arm",
+      "parent": null,
+      "pivot": [
+        5,
+        2,
+        0
+      ],
+      "slot": null,
+      "cubes": []
+    },
+    {
+      "name": "right_leg",
+      "parent": null,
+      "pivot": [
+        -1.9,
+        12,
+        0
+      ],
+      "slot": null,
+      "cubes": []
+    },
+    {
+      "name": "left_leg",
+      "parent": null,
+      "pivot": [
+        1.9,
+        12,
+        0
+      ],
+      "slot": null,
+      "cubes": []
+    },
+    {
+      "name": "head_helmet",
+      "parent": "head",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "slot": "helmet",
+      "cubes": [
+        {
+          "name": "coque du casque",
+          "uv": [
+            1,
+            1
+          ],
+          "origin": [
+            -4.5,
+            -8.2,
+            -4.47
+          ],
+          "size": [
+            9,
+            8,
+            9
+          ]
+        },
+        {
+          "name": "mentonnière",
+          "uv": [
+            65,
+            65
+          ],
+          "origin": [
+            -4.0,
+            -3.7,
+            -4.84
+          ],
+          "size": [
+            8,
+            3,
+            1
+          ]
+        },
+        {
+          "name": "retrait du regard",
+          "uv": [
+            85,
+            73
+          ],
+          "origin": [
+            -4.16,
+            -5.82,
+            -4.9
+          ],
+          "size": [
+            8,
+            2,
+            1
+          ]
+        },
+        {
+          "name": "fente horizontale",
+          "uv": [
+            47,
+            79
+          ],
+          "origin": [
+            -3.78,
+            -5.33,
+            -5.27
+          ],
+          "size": [
+            7,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "gradin ivoire bas",
+          "uv": [
+            1,
+            56
+          ],
+          "origin": [
+            -4.75,
+            -7.58,
+            -5.13
+          ],
+          "size": [
+            4,
+            2,
+            5
+          ]
+        },
+        {
+          "name": "gradin champagne central",
+          "uv": [
+            65,
+            20
+          ],
+          "origin": [
+            -2.15,
+            -8.64,
+            -5.04
+          ],
+          "size": [
+            4,
+            2,
+            8
+          ]
+        },
+        {
+          "name": "gradin champagne haut",
+          "uv": [
+            1,
+            20
+          ],
+          "origin": [
+            0.75,
+            -9.35,
+            -4.7
+          ],
+          "size": [
+            4,
+            2,
+            9
+          ]
+        },
+        {
+          "name": "joue droite roche",
+          "uv": [
+            1,
+            45
+          ],
+          "origin": [
+            -4.62,
+            -4.3,
+            -4.14
+          ],
+          "size": [
+            1,
+            3,
+            6
+          ]
+        },
+        {
+          "name": "joue gauche ivoire",
+          "uv": [
+            39,
+            79
+          ],
+          "origin": [
+            2.24,
+            -3.25,
+            -5.3
+          ],
+          "size": [
+            2,
+            2,
+            1
+          ]
+        },
+        {
+          "name": "nuque",
+          "uv": [
+            21,
+            65
+          ],
+          "origin": [
+            -3.9,
+            -4.72,
+            3.9
+          ],
+          "size": [
+            8,
+            4,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "name": "body_chestplate",
+      "parent": "body",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "slot": "chestplate",
+      "cubes": [
+        {
+          "name": "sous cuirasse",
+          "uv": [
+            39,
+            1
+          ],
+          "origin": [
+            -4.5,
+            -0.1,
+            -2.52
+          ],
+          "size": [
+            9,
+            10,
+            5
+          ]
+        },
+        {
+          "name": "cuirasse veinee",
+          "uv": [
+            1,
+            33
+          ],
+          "origin": [
+            -4.66,
+            0.15,
+            -3.26
+          ],
+          "size": [
+            9,
+            9,
+            1
+          ]
+        },
+        {
+          "name": "arête oblique supérieure",
+          "uv": [
+            105,
+            73
+          ],
+          "origin": [
+            0.57,
+            1.5,
+            -3.91
+          ],
+          "size": [
+            4,
+            2,
+            1
+          ]
+        },
+        {
+          "name": "arête oblique basse",
+          "uv": [
+            91,
+            79
+          ],
+          "origin": [
+            0.11,
+            3.35,
+            -3.71
+          ],
+          "size": [
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "strate basse",
+          "uv": [
+            21,
+            79
+          ],
+          "origin": [
+            -3.85,
+            7.5,
+            -3.5
+          ],
+          "size": [
+            3,
+            2,
+            1
+          ]
+        },
+        {
+          "name": "plaque dorsale haute",
+          "uv": [
+            65,
+            56
+          ],
+          "origin": [
+            -4.25,
+            0.7,
+            2.15
+          ],
+          "size": [
+            9,
+            5,
+            1
+          ]
+        },
+        {
+          "name": "plaque dorsale basse",
+          "uv": [
+            85,
+            65
+          ],
+          "origin": [
+            -3.43,
+            5.41,
+            2.21
+          ],
+          "size": [
+            7,
+            3,
+            1
+          ]
+        },
+        {
+          "name": "contrefort dorsal oblique",
+          "uv": [
+            65,
+            79
+          ],
+          "origin": [
+            -3.85,
+            5.87,
+            2.73
+          ],
+          "size": [
+            5,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "name": "right_arm_chestplate",
+      "parent": "right_arm",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "slot": "chestplate",
+      "cubes": [
+        {
+          "name": "socle de l’epaulette",
+          "uv": [
+            91,
+            20
+          ],
+          "origin": [
+            -4.55,
+            -2.0,
+            -3.18
+          ],
+          "size": [
+            6,
+            4,
+            6
+          ]
+        },
+        {
+          "name": "éclat champagne",
+          "uv": [
+            17,
+            45
+          ],
+          "origin": [
+            -4.73,
+            -2.8,
+            -3.32
+          ],
+          "size": [
+            6,
+            2,
+            6
+          ]
+        },
+        {
+          "name": "marche de l’éclat",
+          "uv": [
+            87,
+            56
+          ],
+          "origin": [
+            -3.19,
+            -3.38,
+            -2.82
+          ],
+          "size": [
+            4,
+            1,
+            5
+          ]
+        },
+        {
+          "name": "sommet de l’éclat",
+          "uv": [
+            41,
+            65
+          ],
+          "origin": [
+            -2.14,
+            -4.02,
+            -2.24
+          ],
+          "size": [
+            3,
+            1,
+            4
+          ]
+        },
+        {
+          "name": "manche en tissu",
+          "uv": [
+            69,
+            1
+          ],
+          "origin": [
+            -3.1,
+            0.22,
+            -2.15
+          ],
+          "size": [
+            4,
+            9,
+            4
+          ]
+        },
+        {
+          "name": "brassard ardoise",
+          "uv": [
+            63,
+            33
+          ],
+          "origin": [
+            -3.6,
+            3.87,
+            -2.53
+          ],
+          "size": [
+            5,
+            4,
+            5
+          ]
+        },
+        {
+          "name": "lame de brassard",
+          "uv": [
+            75,
+            73
+          ],
+          "origin": [
+            -3.05,
+            3.77,
+            -3.16
+          ],
+          "size": [
+            3,
+            3,
+            1
+          ]
+        },
+        {
+          "name": "bague d’avant-bras",
+          "uv": [
+            21,
+            56
+          ],
+          "origin": [
+            -3.73,
+            3.75,
+            -2.66
+          ],
+          "size": [
+            5,
+            1,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "name": "left_arm_chestplate",
+      "parent": "left_arm",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "slot": "chestplate",
+      "cubes": [
+        {
+          "name": "epaulette compacte",
+          "uv": [
+            107,
+            33
+          ],
+          "origin": [
+            -1.35,
+            -2.57,
+            -2.72
+          ],
+          "size": [
+            5,
+            4,
+            5
+          ]
+        },
+        {
+          "name": "liseré de l’epaulette",
+          "uv": [
+            79,
+            79
+          ],
+          "origin": [
+            -0.63,
+            -0.52,
+            -3.21
+          ],
+          "size": [
+            4,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "manche en tissu",
+          "uv": [
+            87,
+            1
+          ],
+          "origin": [
+            -0.9,
+            0.22,
+            -2.15
+          ],
+          "size": [
+            4,
+            9,
+            4
+          ]
+        },
+        {
+          "name": "brassard ardoise",
+          "uv": [
+            85,
+            33
+          ],
+          "origin": [
+            -1.4,
+            3.87,
+            -2.53
+          ],
+          "size": [
+            5,
+            4,
+            5
+          ]
+        },
+        {
+          "name": "lame de brassard",
+          "uv": [
+            39,
+            73
+          ],
+          "origin": [
+            -0.45,
+            3.77,
+            -3.16
+          ],
+          "size": [
+            4,
+            3,
+            1
+          ]
+        },
+        {
+          "name": "bague d’avant-bras",
+          "uv": [
+            43,
+            56
+          ],
+          "origin": [
+            -1.27,
+            3.75,
+            -2.66
+          ],
+          "size": [
+            5,
+            1,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "name": "body_leggings",
+      "parent": "body",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "slot": "leggings",
+      "cubes": [
+        {
+          "name": "ceinture ardoise",
+          "uv": [
+            43,
+            45
+          ],
+          "origin": [
+            -4.5,
+            9.82,
+            -2.65
+          ],
+          "size": [
+            9,
+            2,
+            5
+          ]
+        },
+        {
+          "name": "chevauchement à droite",
+          "uv": [
+            117,
+            73
+          ],
+          "origin": [
+            -4.07,
+            11.05,
+            -3.24
+          ],
+          "size": [
+            4,
+            2,
+            1
+          ]
+        },
+        {
+          "name": "contreplaque champagne",
+          "uv": [
+            57,
+            65
+          ],
+          "origin": [
+            2.95,
+            9.39,
+            -3.23
+          ],
+          "size": [
+            2,
+            4,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "name": "right_leg_leggings",
+      "parent": "right_leg",
+      "pivot": [
+        0.0,
+        0,
+        0
+      ],
+      "slot": "leggings",
+      "cubes": [
+        {
+          "name": "cuisse articulée",
+          "uv": [
+            29,
+            20
+          ],
+          "origin": [
+            -2.3,
+            -0.1,
+            -2.14
+          ],
+          "size": [
+            4,
+            7,
+            4
+          ]
+        },
+        {
+          "name": "plaque latérale",
+          "uv": [
+            51,
+            73
+          ],
+          "origin": [
+            -2.6,
+            1.09,
+            -2.59
+          ],
+          "size": [
+            4,
+            3,
+            1
+          ]
+        },
+        {
+          "name": "genouillère ardoise",
+          "uv": [
+            15,
+            73
+          ],
+          "origin": [
+            -2.41,
+            3.78,
+            -2.9
+          ],
+          "size": [
+            4,
+            3,
+            1
+          ]
+        },
+        {
+          "name": "fragment de genouillère haut",
+          "uv": [
+            1,
+            79
+          ],
+          "origin": [
+            -2.2,
+            3.59,
+            -3.39
+          ],
+          "size": [
+            3,
+            2,
+            1
+          ]
+        },
+        {
+          "name": "fragment de genouillère bas",
+          "uv": [
+            101,
+            79
+          ],
+          "origin": [
+            -0.88,
+            5.18,
+            -3.44
+          ],
+          "size": [
+            2,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "name": "left_leg_leggings",
+      "parent": "left_leg",
+      "pivot": [
+        0.0,
+        0,
+        0
+      ],
+      "slot": "leggings",
+      "cubes": [
+        {
+          "name": "cuisse articulée",
+          "uv": [
+            47,
+            20
+          ],
+          "origin": [
+            -1.7,
+            -0.1,
+            -2.14
+          ],
+          "size": [
+            4,
+            7,
+            4
+          ]
+        },
+        {
+          "name": "plaque latérale",
+          "uv": [
+            63,
+            73
+          ],
+          "origin": [
+            -1.4,
+            1.09,
+            -2.59
+          ],
+          "size": [
+            4,
+            3,
+            1
+          ]
+        },
+        {
+          "name": "genouillère ardoise",
+          "uv": [
+            27,
+            73
+          ],
+          "origin": [
+            -1.59,
+            3.78,
+            -2.9
+          ],
+          "size": [
+            4,
+            3,
+            1
+          ]
+        },
+        {
+          "name": "fragment de genouillère haut",
+          "uv": [
+            11,
+            79
+          ],
+          "origin": [
+            -0.8,
+            3.92,
+            -3.39
+          ],
+          "size": [
+            3,
+            2,
+            1
+          ]
+        },
+        {
+          "name": "fragment de genouillère bas",
+          "uv": [
+            109,
+            79
+          ],
+          "origin": [
+            -1.12,
+            5.18,
+            -3.44
+          ],
+          "size": [
+            2,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "name": "right_leg_boots",
+      "parent": "right_leg",
+      "pivot": [
+        0.0,
+        0,
+        0
+      ],
+      "slot": "boots",
+      "cubes": [
+        {
+          "name": "tige",
+          "uv": [
+            23,
+            33
+          ],
+          "origin": [
+            -2.35,
+            6.65,
+            -2.4
+          ],
+          "size": [
+            4,
+            5,
+            5
+          ]
+        },
+        {
+          "name": "semelle",
+          "uv": [
+            73,
+            45
+          ],
+          "origin": [
+            -2.47,
+            10.88,
+            -3.28
+          ],
+          "size": [
+            4,
+            1,
+            6
+          ]
+        },
+        {
+          "name": "coque avant ivoire",
+          "uv": [
+            103,
+            65
+          ],
+          "origin": [
+            -2.54,
+            9.44,
+            -3.39
+          ],
+          "size": [
+            4,
+            2,
+            2
+          ]
+        },
+        {
+          "name": "sangle ardoise",
+          "uv": [
+            107,
+            56
+          ],
+          "origin": [
+            -2.43,
+            7.28,
+            -2.65
+          ],
+          "size": [
+            4,
+            1,
+            5
+          ]
+        },
+        {
+          "name": "fente latérale",
+          "uv": [
+            31,
+            79
+          ],
+          "origin": [
+            0.86,
+            9.74,
+            -2.45
+          ],
+          "size": [
+            1,
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "name": "left_leg_boots",
+      "parent": "left_leg",
+      "pivot": [
+        0.0,
+        0,
+        0
+      ],
+      "slot": "boots",
+      "cubes": [
+        {
+          "name": "tige",
+          "uv": [
+            43,
+            33
+          ],
+          "origin": [
+            -1.65,
+            6.65,
+            -2.4
+          ],
+          "size": [
+            4,
+            5,
+            5
+          ]
+        },
+        {
+          "name": "semelle",
+          "uv": [
+            95,
+            45
+          ],
+          "origin": [
+            -1.53,
+            10.88,
+            -3.28
+          ],
+          "size": [
+            4,
+            1,
+            6
+          ]
+        },
+        {
+          "name": "coque avant ivoire",
+          "uv": [
+            1,
+            73
+          ],
+          "origin": [
+            -1.46,
+            9.44,
+            -3.39
+          ],
+          "size": [
+            4,
+            2,
+            2
+          ]
+        },
+        {
+          "name": "sangle ardoise",
+          "uv": [
+            1,
+            65
+          ],
+          "origin": [
+            -1.57,
+            7.28,
+            -2.65
+          ],
+          "size": [
+            4,
+            1,
+            5
+          ]
+        }
+      ]
+    }
+  ]
+}

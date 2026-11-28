@@ -475,6 +475,10 @@ def underground():
         "lunar_silver_ore": two_rock_ore("lunar_silver", 10),
         "sanguinite_ore": two_rock_ore("sanguinite", 8),
         "lunar_coal_ore": two_rock_ore("lunar_coal", 16),
+        # v2.14.0: the Behemoth's shards lie in every land (common), the heliorite deep down (rare: kit Héliorite)
+        "behemoth_ore": two_rock_ore("behemoth", 6),
+        "heliorite_ore": {"type": "minecraft:ore", "config": {"size": 2, "discard_chance_on_air_exposure": 0.0, "targets": [
+            {"target": {"predicate_type": "minecraft:block_match", "block": f"{MOD}:deep_lunar_stone"}, "state": state("deep_heliorite_ore")}]}},
         "ancient_debris": {"type": "minecraft:ore", "config": {"size": 3, "discard_chance_on_air_exposure": 0.5, "targets": [
             {"target": {"predicate_type": "minecraft:block_match", "block": f"{MOD}:{rock}"}, "state": {"Name": "minecraft:ancient_debris"}}
             for rock in ("lunar_stone", "deep_lunar_stone")]}},
@@ -650,6 +654,8 @@ def placed():
         "sanguinite_ore_deep": ("sanguinite_ore", [{"type": "minecraft:count", "count": 6}, SQUARE, height(-64, -40), BIOME]),
         "ember_vein": ("ember_vein", [{"type": "minecraft:count", "count": 6}, SQUARE, height(-64, -24), BIOME]),
         "lunar_coal_ore": ("lunar_coal_ore", [{"type": "minecraft:count", "count": 18}, SQUARE, trapezoid(-64, 128), BIOME]),
+        "behemoth_ore": ("behemoth_ore", [{"type": "minecraft:count", "count": 12}, SQUARE, height(-60, 96), BIOME]),
+        "heliorite_ore": ("heliorite_ore", [rarity(40), SQUARE, height(-58, -48), BIOME]),
         "ancient_debris": ("ancient_debris", [{"type": "minecraft:count", "count": 2}, SQUARE, height(-64, -8), BIOME]),
         "vale_lava_to_water": ("vale_lava_to_water", [BIOME]),
         "vale_cave_floor": ("vale_cave_floor", cave_floor(70)),
@@ -759,22 +765,22 @@ def biome(name, precipitation, temperature, downfall, sky, fog, water, water_fog
 def biomes():
     # v2.11.0: sky and fog colours from the art director's palettes (the day's middle and horizon): shaders read them
     biome("selenian_vale", True, 0.8, 0.5, 0x86C9D8, 0xBCEBDB, 0x2FD8C8, 0x0F6E66, 0x5FD39A, 0x3FBF8A,
-          features(s2=["vale_lava_to_water"], s6=["lunar_coal_ore", "ancient_debris", "selenite_ore"],
+          features(s2=["vale_lava_to_water"], s6=["lunar_coal_ore", "ancient_debris", "behemoth_ore", "heliorite_ore", "selenite_ore"],
                    s7=["selenite_lichen", "vale_cave_floor", "vale_cave_ceiling", "vale_cave_spikes", "vale_cave_tree"],
                    s9=["jade_giant", "jade_tree", "vale_grass", "vale_tall_plants", "vale_flowers", "vale_water_plants", "vale_moon_pearls"]),
           music="minecraft:music.overworld.cherry_grove")  # v2.11.0: the Vale has its music (it rises at the arrival)
     biome("regolith_seas", False, 0.9, 0.0, 0xB19EBF, 0xE3B18E, 0x9B6BFF, 0x3A2070, 0x8A78A8, 0x8E5CD6,
-          features(s2=["crescent_geode"], s6=["lunar_coal_ore", "ancient_debris", "lunar_silver_ore"],
+          features(s2=["crescent_geode"], s6=["lunar_coal_ore", "ancient_debris", "behemoth_ore", "heliorite_ore", "lunar_silver_ore"],
                    s7=["crescent_cave_floor", "crescent_cave_ceiling", "crescent_cave_spikes"], s9=["crescent_sand_bank", "crescent_reef", "crescent_reef_glow", "lunar_vent", "crescent_tree", "violet_tuft",
                        "moon_violet", "crescent_sea_plants", "moon_lily"]))
     ash = {"options": {"type": "minecraft:ash"}, "probability": 0.012}
     biome("scarlet_wastes", False, 2.0, 0.0, 0xB95348, 0xF6A16E, 0xB0221A, 0x3A0A08, 0x6B4A3A, 0x8A1A1A,
           features(s1=["lava_lake_underground", "lava_lake_surface", "lava_lake_cave"], s2=["scarlet_geode"],
-                   s6=["scarlet_cave_rock", "lunar_coal_ore", "ancient_debris", "sanguinite_ore", "sanguinite_ore_deep", "ember_vein"],
+                   s6=["scarlet_cave_rock", "lunar_coal_ore", "ancient_debris", "behemoth_ore", "heliorite_ore", "sanguinite_ore", "sanguinite_ore_deep", "ember_vein"],
                    s7=["scarlet_cave_magma", "scarlet_cave_spikes", "scarlet_crystal_floor", "scarlet_crystal_ceiling"],
                    s9=["scarlet_magma_vent", "charred_tree", "ember_shrub", "ember_bloom"]), ash)
     biome("scarlet_sea", False, 2.0, 0.0, 0x9F4D4E, 0xED966E, 0xB0221A, 0x3A0A08, 0x6B4A3A, 0x8A1A1A,
-          features(s1=["lava_lake_cave"], s2=["scarlet_geode"], s6=["scarlet_cave_rock", "lunar_coal_ore", "ancient_debris", "sanguinite_ore", "sanguinite_ore_deep", "ember_vein"],
+          features(s1=["lava_lake_cave"], s2=["scarlet_geode"], s6=["scarlet_cave_rock", "lunar_coal_ore", "ancient_debris", "behemoth_ore", "heliorite_ore", "sanguinite_ore", "sanguinite_ore_deep", "ember_vein"],
                    s7=["scarlet_cave_magma", "scarlet_cave_spikes", "scarlet_crystal_floor", "scarlet_crystal_ceiling"],
                    s9=["scarlet_magma_vent", "charred_tree", "ember_shrub", "ember_bloom"]), ash)
 

@@ -32,21 +32,25 @@ RAMP = {
     "selenite": hexes("#0c2f30", "#1b5d5a", "#2f948c", "#62cfc2", "#aef0e6", "#f0fffc"),
     "lunar_silver": hexes("#221b38", "#463f66", "#736c98", "#a6a1c6", "#d6d3ec", "#ffffff"),
     "sanguinite": hexes("#24060a", "#530f16", "#8a1b22", "#bd2f35", "#e75e55", "#ffc79a"),
+    "heliorite": hexes("#4a3518", "#7d5c2c", "#b48e53", "#dcc08a", "#f2e2bb", "#fffaf0"),
 }
 ACCENT = {  # second metal (guards, bands): pearl-silver, violet, blackened iron
     "selenite": hexes("#28343c", "#4c5d68", "#7f929d", "#b4c4cc", "#dfe9ee", "#ffffff"),
     "lunar_silver": hexes("#1c0d38", "#3a1e6a", "#5e35a3", "#8a5cd6", "#b993f2", "#e9dcff"),
     "sanguinite": hexes("#0a0708", "#19121a", "#2b2129", "#433540", "#5f4d5a", "#857380"),
+    "heliorite": hexes("#2a1608", "#4d2c10", "#7a4a1c", "#a8692a", "#cf8f45", "#efc07a"),
 }
 GRIP = {  # the handles
     "selenite": hexes("#10201f", "#1d3a37", "#2c5a54", "#3f7c73", "#5aa197", "#7cc2b6"),
     "lunar_silver": hexes("#140d22", "#271a40", "#3b2a5e", "#53407f", "#6d59a0", "#8c7ac0"),
     "sanguinite": hexes("#0b0607", "#1a0f12", "#2c1a1f", "#3f262c", "#55333a", "#6e434b"),
+    "heliorite": hexes("#1e130b", "#38240f", "#553719", "#704a24", "#8c5f33", "#a87745"),
 }
 GLOW = {  # glowing details: base and hot
     "selenite": hexes("#3ff2e0", "#d8fff9"),
     "lunar_silver": hexes("#c79cff", "#f6eeff"),
     "sanguinite": hexes("#ff7a1c", "#ffe58a"),
+    "heliorite": hexes("#ffc23a", "#fff2b8"),
 }
 
 
@@ -337,11 +341,16 @@ def hoe(m):
 
 # ------------------------------------------------------------------ armour icons
 
+# the heliorite armour is dark slate stone with champagne shards (its icons follow it)
+SHELL = {"heliorite": hexes("#141724", "#252a3a", "#3a4156", "#545d77", "#737d99", "#98a1bb")}
+TRIM = {"heliorite": RAMP["heliorite"]}
+
+
 def helmet(m):
     s = Sprite()
-    s.part("shell", RAMP[m], 1.0)
+    s.part("shell", SHELL.get(m, RAMP[m]), 1.0)
     s.poly("shell", [(6, 25), (6, 12), (9, 7), (16, 5), (23, 7), (26, 12), (26, 25), (21, 25), (21, 17), (11, 17), (11, 25)])
-    s.part("trim", ACCENT[m], 1.6)
+    s.part("trim", TRIM.get(m, ACCENT[m]), 1.6)
     s.poly("trim", [(6, 13), (9, 9), (16, 7), (23, 9), (26, 13), (26, 15), (6, 15)])
     s.part("gem", RAMP[m], 2.0)
     s.disc("gem", (16, 11), 1.6)
@@ -357,9 +366,9 @@ def helmet(m):
 
 def chestplate(m):
     s = Sprite()
-    s.part("shell", RAMP[m], 1.0)
+    s.part("shell", SHELL.get(m, RAMP[m]), 1.0)
     s.poly("shell", [(3, 7), (11, 4), (13, 7), (19, 7), (21, 4), (29, 7), (29, 15), (25, 15), (24, 28), (8, 28), (7, 15), (3, 15)])
-    s.part("trim", ACCENT[m], 1.6)
+    s.part("trim", TRIM.get(m, ACCENT[m]), 1.6)
     s.poly("trim", [(3, 7), (11, 4), (13, 7), (13, 9), (11, 6.5), (3, 9.5)])
     s.poly("trim", [(29, 7), (21, 4), (19, 7), (19, 9), (21, 6.5), (29, 9.5)])
     s.poly("trim", [(8, 25), (24, 25), (24, 28), (8, 28)])
@@ -374,9 +383,9 @@ def chestplate(m):
 
 def leggings(m):
     s = Sprite()
-    s.part("shell", RAMP[m], 1.0)
+    s.part("shell", SHELL.get(m, RAMP[m]), 1.0)
     s.poly("shell", [(7, 5), (25, 5), (26, 28), (19, 28), (17, 13), (15, 13), (13, 28), (6, 28)])
-    s.part("trim", ACCENT[m], 1.6)
+    s.part("trim", TRIM.get(m, ACCENT[m]), 1.6)
     s.poly("trim", [(7, 5), (25, 5), (25, 9), (7, 9)])
     s.poly("trim", [(7, 17), (14, 17), (14, 20), (7, 20)])
     s.poly("trim", [(18, 17), (25, 17), (25, 20), (18, 20)])
@@ -388,10 +397,10 @@ def leggings(m):
 
 def boots(m):
     s = Sprite()
-    s.part("shell", RAMP[m], 1.0)
+    s.part("shell", SHELL.get(m, RAMP[m]), 1.0)
     s.poly("shell", [(4, 10), (13, 10), (13, 24), (15, 26), (15, 28), (3, 28), (3, 24), (4, 22)])
     s.poly("shell", [(17, 10), (26, 10), (26, 22), (28, 24), (28, 28), (16, 28), (16, 24), (17, 22)])
-    s.part("trim", ACCENT[m], 1.6)
+    s.part("trim", TRIM.get(m, ACCENT[m]), 1.6)
     s.poly("trim", [(4, 10), (13, 10), (13, 13), (4, 13)])
     s.poly("trim", [(17, 10), (26, 10), (26, 13), (17, 13)])
     g = GLOW[m]
@@ -462,6 +471,32 @@ TOOLS = {"sword": sword, "pickaxe": pickaxe, "axe": axe, "shovel": shovel, "hoe"
 ARMOUR = {"helmet": helmet, "chestplate": chestplate, "leggings": leggings, "boots": boots}
 
 
+def heliorite_shard():
+    """The heliorite: a long champagne crystal, one bright facet (kit Héliorite, references/00)."""
+    m = "heliorite"
+    s = Sprite()
+    s.part("crystal", RAMP[m], 2.0)
+    s.poly("crystal", [(24.5, 3.0), (28.5, 6.0), (22.0, 17.0), (12.0, 26.5), (5.0, 29.0), (3.5, 26.5), (9.5, 17.0), (17.5, 8.0)])
+    s.part("facet", [c * 1.04 for c in RAMP[m]], 2.4)
+    s.poly("facet", [(23.0, 6.0), (25.0, 8.0), (17.0, 17.0), (11.0, 22.0), (9.0, 20.0), (15.0, 13.0)])
+    s.glow_px([(22, 7), (21, 8), (20, 9)], GLOW[m][1])
+    s.glow_px([(14, 17), (13, 18), (12, 19)], GLOW[m][0])
+    return s
+
+
+PULSE_FRAMES = 6
+
+
+def pulse_band(sprite, k):
+    """The pixels of the blade lit at frame k of the pulse: a band running from the guard (k = 1) to the tip (k = 6)."""
+    yy, xx = np.mgrid[0:N, 0:N] + 0.5
+    g, t = np.array([10.5, 21.5]), np.array([28.5, 3.5])
+    axis = t - g
+    proj = ((xx - g[0]) * axis[0] + (yy - g[1]) * axis[1]) / (axis @ axis)
+    centre = (k - 0.5) / PULSE_FRAMES
+    return sprite.mask["blade"] & (np.abs(proj - centre) < 0.14)
+
+
 def sprites():
     out = {}
     for m in RAMP:
@@ -470,6 +505,7 @@ def sprites():
         for t, f in ARMOUR.items():
             out[f"{m}_{t}"] = (f(m), False)
     out["selenite"] = (gem_item(), False)   # the gem's model points to item/selenite.png
+    out["heliorite"] = (heliorite_shard(), False)
     for m in ("lunar_silver", "sanguinite"):
         out[f"{m}_ingot"] = (ingot(m), False)
         out[f"raw_{m}"] = (raw(m), False)
@@ -495,7 +531,7 @@ GENERATED = {"ground": {"rotation": [0, 0, 0], "translation": [0, 2, 0], "scale"
              "gui": {"rotation": [0, 0, 0], "translation": [0, 0, 0], "scale": [1, 1, 1]}}
 
 
-def model_3d(name, sprite, rgba, held):
+def model_3d(name, sprite, rgba, held, band=None, pulse_tex=None):
     """Box elements from the sprite: one per run of pixels in a row with the same depth and glow; deeper parts (guards,
     pommels, gems) stand out on both sides, glowing pixels are full-bright. 32 px = 16 model units."""
     own = sprite.owner_map
@@ -514,21 +550,24 @@ def model_3d(name, sprite, rgba, held):
             if not solid[y, x]:
                 x += 1
                 continue
-            d, g = depth[y, x], bool(sprite.glow[y, x])
+            lit = band is not None and bool(band[y, x])
+            d, g = depth[y, x], bool(sprite.glow[y, x]) or lit
             x1 = x
-            while x1 + 1 < N and solid[y, x1 + 1] and depth[y, x1 + 1] == d and bool(sprite.glow[y, x1 + 1]) == g:
+            while x1 + 1 < N and solid[y, x1 + 1] and depth[y, x1 + 1] == d and (bool(sprite.glow[y, x1 + 1]) or (band is not None and bool(band[y, x1 + 1]))) == g \
+                    and (band is not None and bool(band[y, x1 + 1])) == lit:
                 x1 += 1
             half = 0.5 * d * px
             fx0, fx1 = x * px, (x1 + 1) * px
             fy0, fy1 = 16 - (y + 1) * px, 16 - y * px
             u0, u1, v0, v1 = x * px, (x1 + 1) * px, y * px, (y + 1) * px
+            tt = "#p" if lit else "#t"
             faces = {
-                "north": {"uv": [u1, v0, u0, v1], "texture": "#t"},
-                "south": {"uv": [u0, v0, u1, v1], "texture": "#t"},
-                "up": {"uv": [u0, v0, u1, v0 + px * 0.5], "texture": "#t"},
-                "down": {"uv": [u0, v1 - px * 0.5, u1, v1], "texture": "#t"},
-                "west": {"uv": [u0, v0, u0 + px * 0.5, v1], "texture": "#t"},
-                "east": {"uv": [u1 - px * 0.5, v0, u1, v1], "texture": "#t"},
+                "north": {"uv": [u1, v0, u0, v1], "texture": tt},
+                "south": {"uv": [u0, v0, u1, v1], "texture": tt},
+                "up": {"uv": [u0, v0, u1, v0 + px * 0.5], "texture": tt},
+                "down": {"uv": [u0, v1 - px * 0.5, u1, v1], "texture": tt},
+                "west": {"uv": [u0, v0, u0 + px * 0.5, v1], "texture": tt},
+                "east": {"uv": [u1 - px * 0.5, v0, u1, v1], "texture": tt},
             }
             el = {"from": [round(fx0, 4), round(fy0, 4), round(8 - half, 4)], "to": [round(fx1, 4), round(fy1, 4), round(8 + half, 4)],
                   "faces": faces}
@@ -536,7 +575,10 @@ def model_3d(name, sprite, rgba, held):
                 el["forge_data"] = {"block_light": 15, "sky_light": 15, "ambient_occlusion": False}
             elements.append(el)
             x = x1 + 1
-    return {"credit": "Behemoth Moon - tools/make_moon_items.py", "gui_light": "front", "textures": {"t": tex, "particle": tex},
+    textures = {"t": tex, "particle": tex}
+    if pulse_tex:
+        textures["p"] = pulse_tex
+    return {"credit": "Behemoth Moon - tools/make_moon_items.py", "gui_light": "front", "textures": textures,
             "elements": elements, "display": HANDHELD if held else GENERATED}
 
 
@@ -544,8 +586,22 @@ def write(name, sprite, rgba, held):
     path = os.path.join(MODELS, name + ".json")
     if name == "selenite":   # the altar's block keeps its item model; the gem's points here
         path = os.path.join(MODELS, "selenite_gem.json")
+    model = model_3d(name, sprite, rgba, held)
+    if name == "heliorite_sword":
+        # v2.14.0: after a full-strength hit, a band of light runs from the guard to the tip (6 frames, chosen by the
+        # item property behemothmoon:pulse, see client/SwordPulse)
+        hot = rgba.copy()
+        blade = sprite.mask["blade"]
+        hot[blade, :3] = np.clip(rgba[blade, :3] * 0.4 + np.array(GLOW["heliorite"][1]) * 0.6, 0, 1)
+        Image.fromarray((np.clip(hot, 0, 1) * 255).astype(np.uint8), "RGBA").save(os.path.join(TEX, "heliorite_sword_pulse.png"))
+        model["overrides"] = []
+        for k in range(1, PULSE_FRAMES + 1):
+            frame = model_3d(name, sprite, rgba, held, pulse_band(sprite, k), "behemothmoon:item/heliorite_sword_pulse")
+            with open(os.path.join(MODELS, f"heliorite_sword_pulse_{k}.json"), "w") as f:
+                json.dump(frame, f, separators=(",", ":"))
+            model["overrides"].append({"predicate": {"behemothmoon:pulse": k / 10.0}, "model": f"behemothmoon:item/heliorite_sword_pulse_{k}"})
     with open(path, "w") as f:
-        json.dump(model_3d(name, sprite, rgba, held), f, separators=(",", ":"))
+        json.dump(model, f, separators=(",", ":"))
 
 
 def main(preview=None):

@@ -109,6 +109,18 @@ public final class MoonSets {
     public static final RegistryObject<Item> SANGUINITE_INGOT = item("sanguinite_ingot", () -> new Item(new Item.Properties().fireResistant()));
     public static final RegistryObject<Item> SANGUINITE_NUGGET = item("sanguinite_nugget", () -> new Item(new Item.Properties().fireResistant()));
 
+    // ------------------------------------------------------------------ v2.14.0: the Behemoth's shards in the rock, and the heliorite
+
+    /** The shards that fall from the sky after the red moon come from here: common in every land, they glow. */
+    public static final RegistryObject<Block> BEHEMOTH_ORE = block("behemoth_ore", () -> new DropExperienceBlock(stone(3.5F).lightLevel(s -> 6), UniformInt.of(2, 5)));
+    public static final RegistryObject<Block> DEEP_BEHEMOTH_ORE = block("deep_behemoth_ore", () -> new DropExperienceBlock(deep(5.0F).lightLevel(s -> 6), UniformInt.of(2, 5)));
+    /** Heliorite: rare, deep in every land (kit Héliorite). */
+    public static final RegistryObject<Block> DEEP_HELIORITE_ORE = block("deep_heliorite_ore",
+            () -> new DropExperienceBlock(deep(6.0F).lightLevel(s -> 9), UniformInt.of(6, 12)));
+    public static final RegistryObject<Block> HELIORITE_BLOCK = block("heliorite_block",
+            () -> new Block(BlockBehaviour.Properties.copy(Blocks.NETHERITE_BLOCK).mapColor(MapColor.GOLD).lightLevel(s -> 7)));
+    public static final RegistryObject<Item> HELIORITE = item("heliorite", () -> new Item(new Item.Properties().fireResistant().rarity(net.minecraft.world.item.Rarity.EPIC)));
+
     // ------------------------------------------------------------------ caves
 
     /** Turquoise lichen, flat on the walls under the Vale. */
@@ -162,6 +174,12 @@ public final class MoonSets {
     public static final RegistryObject<Item> SANGUINITE_AXE = axe("sanguinite", MoonTier.SANGUINITE);
     public static final RegistryObject<Item> SANGUINITE_SHOVEL = item("sanguinite_shovel", () -> new ShovelItem(MoonTier.SANGUINITE, 1.5F, -3.0F, tool(true)));
     public static final RegistryObject<Item> SANGUINITE_HOE = hoe("sanguinite", MoonTier.SANGUINITE);
+    public static final RegistryObject<Item> HELIORITE_SWORD = item("heliorite_sword",
+            () -> new SwordItem(MoonTier.HELIORITE, 29, -2.5F, epic()));
+    public static final RegistryObject<Item> HELIORITE_PICKAXE = item("heliorite_pickaxe", () -> new PickaxeItem(MoonTier.HELIORITE, 12, -2.8F, epic()));
+    public static final RegistryObject<Item> HELIORITE_AXE = item("heliorite_axe", () -> new AxeItem(MoonTier.HELIORITE, 21.0F, -2.95F, epic()));
+    public static final RegistryObject<Item> HELIORITE_SHOVEL = item("heliorite_shovel", () -> new ShovelItem(MoonTier.HELIORITE, 8.0F, -3.0F, epic()));
+    public static final RegistryObject<Item> HELIORITE_HOE = item("heliorite_hoe", () -> new HoeItem(MoonTier.HELIORITE, 1, -2.0F, epic()));
 
     public static final RegistryObject<Item> SELENITE_HELMET = armor("selenite_helmet", MoonArmor.SELENITE, ArmorItem.Type.HELMET);
     public static final RegistryObject<Item> SELENITE_CHESTPLATE = armor("selenite_chestplate", MoonArmor.SELENITE, ArmorItem.Type.CHESTPLATE);
@@ -175,6 +193,10 @@ public final class MoonSets {
     public static final RegistryObject<Item> SANGUINITE_CHESTPLATE = armor("sanguinite_chestplate", MoonArmor.SANGUINITE, ArmorItem.Type.CHESTPLATE);
     public static final RegistryObject<Item> SANGUINITE_LEGGINGS = armor("sanguinite_leggings", MoonArmor.SANGUINITE, ArmorItem.Type.LEGGINGS);
     public static final RegistryObject<Item> SANGUINITE_BOOTS = armor("sanguinite_boots", MoonArmor.SANGUINITE, ArmorItem.Type.BOOTS);
+    public static final RegistryObject<Item> HELIORITE_HELMET = armor("heliorite_helmet", MoonArmor.HELIORITE, ArmorItem.Type.HELMET);
+    public static final RegistryObject<Item> HELIORITE_CHESTPLATE = armor("heliorite_chestplate", MoonArmor.HELIORITE, ArmorItem.Type.CHESTPLATE);
+    public static final RegistryObject<Item> HELIORITE_LEGGINGS = armor("heliorite_leggings", MoonArmor.HELIORITE, ArmorItem.Type.LEGGINGS);
+    public static final RegistryObject<Item> HELIORITE_BOOTS = armor("heliorite_boots", MoonArmor.HELIORITE, ArmorItem.Type.BOOTS);
 
     // ------------------------------------------------------------------ the three woods
 
@@ -297,7 +319,12 @@ public final class MoonSets {
         return item(material + "_hoe", () -> new HoeItem(tier, -(int) tier.getAttackDamageBonus(), 0.0F, tool(tier == MoonTier.SANGUINITE)));
     }
 
+    private static Item.Properties epic() {
+        return new Item.Properties().fireResistant().rarity(net.minecraft.world.item.Rarity.EPIC);
+    }
+
     private static RegistryObject<Item> armor(String name, MoonArmor material, ArmorItem.Type type) {
-        return item(name, () -> new MoonArmorItem(material, type, material == MoonArmor.SANGUINITE ? new Item.Properties().fireResistant() : new Item.Properties()));
+        return item(name, () -> new MoonArmorItem(material, type, material == MoonArmor.HELIORITE ? epic()
+                : material == MoonArmor.SANGUINITE ? new Item.Properties().fireResistant() : new Item.Properties()));
     }
 }

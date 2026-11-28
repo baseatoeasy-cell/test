@@ -95,7 +95,19 @@ public final class EpicFightGlow {
                 if (this.firstPersonRenderer && (slot == EquipmentSlot.HEAD || patch.isFirstPerson() && slot != EquipmentSlot.CHEST)) {
                     continue;
                 }
-                if (!(entity.getItemBySlot(slot).getItem() instanceof BehemothArmorItem armor) || armor.getEquipmentSlot() != slot) {
+                net.minecraft.world.item.Item item = entity.getItemBySlot(slot).getItem();
+                // v2.14.0: the armours of Behemoon too (selenite, lunar silver, sanguinite, heliorite) - without this,
+                // under Epic Fight they had no light at all
+                if (item instanceof dev.behemothmoon.item.MoonArmorItem moon && moon.getEquipmentSlot() == slot) {
+                    SkinnedMesh mesh = WearableItemLayer.getCachedModel(moon);
+                    if (mesh != null) {
+                        float breath = 0.82F + 0.18F * net.minecraft.util.Mth.sin((entity.tickCount + partialTicks) * 0.07F);
+                        mesh.draw(pose, buffers, net.minecraft.client.renderer.RenderType.eyes(new net.minecraft.resources.ResourceLocation(moon.glow(slot))),
+                                LightTexture.FULL_BRIGHT, breath, breath, breath, 1.0F, OverlayTexture.NO_OVERLAY, armature, poses);
+                    }
+                    continue;
+                }
+                if (!(item instanceof BehemothArmorItem armor) || armor.getEquipmentSlot() != slot) {
                     continue;
                 }
                 // The mesh Epic Fight baked from our armour model (cached by its armour layer, drawn just before us).

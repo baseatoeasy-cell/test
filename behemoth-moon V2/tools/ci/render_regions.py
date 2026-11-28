@@ -56,7 +56,7 @@ def chunks(path):
 
 WATCHED = ("selenian_seagrass", "opal_coral", "lumen_frond", "moon_pearls", "jade_blossom_leaves", "moon_lantern", "moon_violet", "crescent_kelp", "regolith_coral", "star_anemone", "ember_bloom", "scarlet_magma", "crescent_leaves", "crescent_crystal", "lumen_crystal", "lunar_vent", "moon_lily", "pale_sand",
            "deep_lunar_stone", "selenite_ore", "deep_selenite_ore", "lunar_silver_ore", "deep_lunar_silver_ore", "sanguinite_ore",
-           "deep_sanguinite_ore", "selenite_lichen", "crescent_geode", "crescent_bud", "ember_vein")
+           "deep_sanguinite_ore", "behemoth_ore", "deep_behemoth_ore", "deep_heliorite_ore", "lunar_coal_ore", "jade_spike", "selenite_lichen", "crescent_geode", "crescent_bud", "ember_vein")
 WATCHED_COUNT = {}
 
 

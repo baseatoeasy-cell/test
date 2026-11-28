@@ -1,0 +1,75 @@
+{
+  "material": "heliorite",
+  "armor": {
+    "total_armor_points": 80,
+    "total_toughness": 52,
+    "pieces": {
+      "helmet": {
+        "armor": 15,
+        "toughness": 13
+      },
+      "chestplate": {
+        "armor": 28,
+        "toughness": 13
+      },
+      "leggings": {
+        "armor": 22,
+        "toughness": 13
+      },
+      "boots": {
+        "armor": 15,
+        "toughness": 13
+      }
+    }
+  },
+  "tool_tier": {
+    "mining_speed": 20.0
+  },
+  "sword": {
+    "fully_charged_unmitigated_hit": 40.0
+  },
+  "suggested_tuning": {
+    "durability": {
+      "tool_max_uses": 5500,
+      "armor_multiplier": 64
+    },
+    "armor_knockback_resistance_per_piece": 0.23,
+    "tool_tier_attack_bonus": 10.0,
+    "melee_without_modifiers": {
+      "sword": {
+        "full_hit": 40,
+        "attacks_per_second": 1.5,
+        "constructor_attack_bonus": 29,
+        "attack_speed_modifier": -2.5
+      },
+      "axe": {
+        "full_hit": 32,
+        "attacks_per_second": 1.05,
+        "constructor_attack_bonus": 21,
+        "attack_speed_modifier": -2.95
+      },
+      "pickaxe": {
+        "full_hit": 23,
+        "attacks_per_second": 1.2,
+        "constructor_attack_bonus": 12,
+        "attack_speed_modifier": -2.8
+      },
+      "shovel": {
+        "full_hit": 19,
+        "attacks_per_second": 1.0,
+        "constructor_attack_bonus": 8,
+        "attack_speed_modifier": -3.0
+      },
+      "hoe": {
+        "full_hit": 12,
+        "attacks_per_second": 2.0,
+        "constructor_attack_bonus": 1,
+        "attack_speed_modifier": -2.0
+      }
+    },
+    "sword_glow": {
+      "trigger": "successful_fully_charged_hit",
+      "duration_ticks": 6
+    }
+  }
+}

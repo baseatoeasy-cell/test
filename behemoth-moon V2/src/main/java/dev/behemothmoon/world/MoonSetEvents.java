@@ -67,6 +67,28 @@ public final class MoonSetEvents {
         return true;
     }
 
+    /** v2.14.0: who struck with the heliorite sword at full strength this tick (the strength is reset right after). */
+    private static final Map<java.util.UUID, Integer> CHARGED = new java.util.HashMap<>();
+
+    @SubscribeEvent
+    public static void onAttack(net.minecraftforge.event.entity.player.AttackEntityEvent event) {
+        Player player = event.getEntity();
+        if (!player.level().isClientSide && player.getMainHandItem().is(MoonSets.HELIORITE_SWORD.get())
+                && player.getAttackStrengthScale(0.5F) > 0.9F) {
+            CHARGED.put(player.getUUID(), player.tickCount);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onHurt(net.minecraftforge.event.entity.living.LivingHurtEvent event) {
+        if (event.getSource().getDirectEntity() instanceof net.minecraft.server.level.ServerPlayer player) {
+            Integer tick = CHARGED.remove(player.getUUID());
+            if (tick != null && tick == player.tickCount) {
+                dev.behemothmoon.network.BMNetwork.swordPulse(player);
+            }
+        }
+    }
+
     @SubscribeEvent
     public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
         if (event.phase != TickEvent.Phase.END || event.side != LogicalSide.CLIENT || event.player.isInvisible() || event.player.isSpectator()) {

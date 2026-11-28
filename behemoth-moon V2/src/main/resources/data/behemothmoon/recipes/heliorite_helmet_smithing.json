@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "behemothmoon:heliorite"
+  },
+  "base": {
+    "tag": "behemothmoon:heliorite_upgradable/helmet"
+  },
+  "addition": {
+    "item": "minecraft:netherite_ingot"
+  },
+  "result": {
+    "item": "behemothmoon:heliorite_helmet"
+  }
+}

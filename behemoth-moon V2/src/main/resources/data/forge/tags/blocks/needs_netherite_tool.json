@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "behemothmoon:selenite_ore",
+    "behemothmoon:deep_selenite_ore",
+    "behemothmoon:lunar_silver_ore",
+    "behemothmoon:deep_lunar_silver_ore",
+    "behemothmoon:sanguinite_ore",
+    "behemothmoon:deep_sanguinite_ore",
+    "behemothmoon:behemoth_ore",
+    "behemothmoon:deep_behemoth_ore",
+    "behemothmoon:deep_heliorite_ore"
+  ]
+}

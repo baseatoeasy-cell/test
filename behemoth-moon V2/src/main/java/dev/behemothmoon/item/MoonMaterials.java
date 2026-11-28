@@ -30,7 +30,9 @@ public final class MoonMaterials {
     public enum MoonTier implements Tier {
         LUNAR_SILVER(3200, 11.0F, 6.0F, 20, 12, -2.3F, () -> Ingredient.of(MoonSets.LUNAR_SILVER_INGOT.get())),
         SELENITE(3800, 13.0F, 6.0F, 16, 14, -2.35F, () -> Ingredient.of(MoonSets.SELENITE_GEM.get())),
-        SANGUINITE(4200, 12.0F, 7.0F, 14, 16, -2.5F, () -> Ingredient.of(MoonSets.SANGUINITE_INGOT.get()));
+        SANGUINITE(4200, 12.0F, 7.0F, 14, 16, -2.5F, () -> Ingredient.of(MoonSets.SANGUINITE_INGOT.get())),
+        /** v2.14.0, the rare one (kit Héliorite): sword 1 + 10 + 29 = 40 at 1.5 attacks per second, mining speed 20. */
+        HELIORITE(5500, 20.0F, 10.0F, 15, 29, -2.5F, () -> Ingredient.of(MoonSets.HELIORITE.get()));
 
         private final int uses;
         private final float speed;
@@ -88,7 +90,10 @@ public final class MoonMaterials {
         SELENITE("selenite", 52, new int[]{10, 20, 16, 10}, 10.0F, 0.18F, 16, SoundEvents.ARMOR_EQUIP_DIAMOND,
                 () -> Ingredient.of(MoonSets.SELENITE_GEM.get())),
         SANGUINITE("sanguinite", 56, new int[]{9, 19, 15, 9}, 9.0F, 0.21F, 14, SoundEvents.ARMOR_EQUIP_NETHERITE,
-                () -> Ingredient.of(MoonSets.SANGUINITE_INGOT.get()));
+                () -> Ingredient.of(MoonSets.SANGUINITE_INGOT.get())),
+        /** v2.14.0: 15 / 28 / 22 / 15 = 80, toughness 13 a piece (52), 23 % knockback a piece. */
+        HELIORITE("heliorite", 64, new int[]{15, 28, 22, 15}, 13.0F, 0.23F, 15, SoundEvents.ARMOR_EQUIP_NETHERITE,
+                () -> Ingredient.of(MoonSets.HELIORITE.get()));
 
         /** Durability by piece, as in the game: helmet 11, chestplate 16, leggings 15, boots 13, times the multiplier. */
         private static final int[] BASE = {11, 16, 15, 13};

@@ -104,6 +104,8 @@ public final class ClientSetup {
         event.registerLayerDefinition(dev.behemothmoon.client.model.MoonArmorModel.layer("lunar_silver", true), () -> dev.behemothmoon.client.model.MoonArmorModel.create("lunar_silver", true));
         event.registerLayerDefinition(dev.behemothmoon.client.model.MoonArmorModel.layer("sanguinite", false), () -> dev.behemothmoon.client.model.MoonArmorModel.create("sanguinite", false));
         event.registerLayerDefinition(dev.behemothmoon.client.model.MoonArmorModel.layer("sanguinite", true), () -> dev.behemothmoon.client.model.MoonArmorModel.create("sanguinite", true));
+        event.registerLayerDefinition(dev.behemothmoon.client.model.MoonArmorModel.layer("heliorite", false), () -> dev.behemothmoon.client.model.MoonArmorModel.create("heliorite", false));
+        event.registerLayerDefinition(dev.behemothmoon.client.model.MoonArmorModel.layer("heliorite", true), () -> dev.behemothmoon.client.model.MoonArmorModel.create("heliorite", true));
         event.registerLayerDefinition(MoonBoatRenderer.layer("jade", false), dev.behemothmoon.client.model.MoonBoatMeshes::createJadeBoat);
         event.registerLayerDefinition(MoonBoatRenderer.layer("jade", true), dev.behemothmoon.client.model.MoonBoatMeshes::createJadeChestBoat);
         event.registerLayerDefinition(MoonBoatRenderer.layer("crescent", false), dev.behemothmoon.client.model.MoonBoatMeshes::createCrescentBoat);
@@ -173,6 +175,7 @@ public final class ClientSetup {
             for (net.minecraft.world.level.block.state.properties.WoodType wood : dev.behemothmoon.registry.MoonSets.WOOD_TYPES) {
                 net.minecraft.client.renderer.Sheets.addWoodType(wood);
             }
+            SwordPulse.register(); // v2.14.0: the heliorite sword's light after a full-strength hit
             ItemProperties.register(ModItems.LUNAR_HOURGLASS.get(), BehemothMoon.id("state"), (stack, level, entity, seed) -> {
                 LivingEntity holder = entity != null ? entity : Minecraft.getInstance().player;
                 if (holder == null) {
