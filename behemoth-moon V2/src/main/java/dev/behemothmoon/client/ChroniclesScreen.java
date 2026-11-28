@@ -276,7 +276,8 @@ public class ChroniclesScreen extends Screen {
             default -> {
                 int paragraphs = switch (c) {
                     case WATCHERS -> 2;
-                    case CRESCENT, BEHEMOON -> 4;
+                    case CRESCENT -> 4;
+                    case BEHEMOON -> 5; // v2.12.0: under the lands (stones, ores, caves, woods, boats)
                     default -> 3;
                 };
                 for (int i = 1; i <= paragraphs; i++) {

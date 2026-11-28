@@ -643,6 +643,11 @@ public final class BehemoonSky {
         // 3. at night: the Overworld at its fixed place, and the three moons
         float shown = smooth(Mth.clamp((night - 0.3F) / 0.5F, 0.0F, 1.0F)) * clear;
         if (shown > 0.005F) {
+            if (glint()) { // v2.12.0: on the sun's half of the sky Complementary turned them orange or black too
+                RenderSystem.setShader(BehemoonSky::layerShader);
+                primeBlend(layerShader());
+                glintNow = true;
+            }
             normal();
             pose.pushPose();
             pose.mulPose(worldRotation());
@@ -658,6 +663,8 @@ public final class BehemoonSky {
             for (int i = 0; i < MOONS.length && !off("nomoons"); i++) {
                 moon(pose, i, timeOfDay, days, shown);
             }
+            glintNow = false;
+            RenderSystem.setShader(BehemoonSky::texShader);
         }
 
         // 4. the two suns
@@ -666,10 +673,11 @@ public final class BehemoonSky {
 
         // 5. shooting stars (in the camera's sky, not the turning one)
         if (dark > 0.005F && !METEORS.isEmpty() && !off("nometeors")) {
-            RenderSystem.setShader(BehemoonSky::meteorShader);
-            primeBlend(meteorShader());
+            RenderSystem.setShader(BehemoonSky::layerShader);
+            primeBlend(layerShader());
             additive();
             meteors(pose.last().pose(), dark, partial);
+            RenderSystem.setShader(BehemoonSky::texShader);
         }
 
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
@@ -965,10 +973,8 @@ public final class BehemoonSky {
         return shadersNow && !off("irislayers");
     }
 
-    /** The shooting stars: the sky's own shader, or under shaders the shader pack's textured sky (as in 2.11.3). */
-    static net.minecraft.client.renderer.ShaderInstance meteorShader() {
-        return shadersNow ? texShader() : layerShader();
-    }
+    /** While the Overworld and the moons are drawn through the glint program: their colour goes in the shader colour. */
+    private static boolean glintNow;
 
     /** The two far galaxies one by one, each with its colour (under shaders: the glint program has no vertex colour). */
     private static void galaxies(Matrix4f turning, float a) {
@@ -1087,7 +1093,7 @@ public final class BehemoonSky {
         vertex(b, m, size, 100.0F, -size, u0, v1, r, g, bl, a);
         vertex(b, m, size, 100.0F, size, u1, v1, r, g, bl, a);
         vertex(b, m, -size, 100.0F, size, u1, v0, r, g, bl, a);
-        BufferUploader.drawWithShader(b.end());
+        glintDraw(b, r, g, bl, a);
     }
 
     /** A square at 100 blocks straight up in the current frame, upright (the Overworld, the suns). */
@@ -1102,7 +1108,19 @@ public final class BehemoonSky {
         vertex(b, m, size, 100.0F, -size, 1.0F, 0.0F, r, g, bl, a);
         vertex(b, m, size, 100.0F, size, 1.0F, 1.0F, r, g, bl, a);
         vertex(b, m, -size, 100.0F, size, 0.0F, 1.0F, r, g, bl, a);
+        glintDraw(b, r, g, bl, a);
+    }
+
+    /** Draws what was built; under the glint program (no vertex colour), with the colour as the shader colour. */
+    private static void glintDraw(BufferBuilder b, float r, float g, float bl, float a) {
+        boolean glint = glintNow;
+        if (glint) {
+            RenderSystem.setShaderColor(r, g, bl, Mth.sqrt(a));
+        }
         BufferUploader.drawWithShader(b.end());
+        if (glint) {
+            RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+        }
     }
 
     private static void nova(Matrix4f turning, float dark) {
@@ -1174,6 +1192,7 @@ public final class BehemoonSky {
     }
 
     private static void meteors(Matrix4f m, float dark, float partial) {
+        boolean glint = glint(); // under shaders: one by one, each with its brightness in the shader colour
         texture(STREAK);
         BufferBuilder b = Tesselator.getInstance().getBuilder();
         b.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
@@ -1188,6 +1207,12 @@ public final class BehemoonSky {
             Vector3f tail = new Vector3f(meteor.from).lerp(meteor.to, Math.max(0.0F, t - 0.3F)).normalize();
             band(b, m, new float[]{tail.x, tail.y, tail.z}, new float[]{head.x, head.y, head.z}, meteor.width, 1.0F, 0.96F, 0.92F, a, a);
             heads.add(new float[]{head.x, head.y, head.z, a, meteor.width});
+            if (glint) {
+                glintNow = true;
+                glintDraw(b, 1.0F, 0.96F, 0.92F, a);
+                glintNow = false;
+                b.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
+            }
         }
         BufferUploader.drawWithShader(b.end());
         if (heads.isEmpty()) {
@@ -1197,6 +1222,12 @@ public final class BehemoonSky {
         b.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
         for (float[] h : heads) {
             billboard(b, m, h[0], h[1], h[2], h[4] * 2.4F, 0, 0, 1, 1, 1.0F, 1.0F, 0.96F, h[3]);
+            if (glint) {
+                glintNow = true;
+                glintDraw(b, 1.0F, 1.0F, 0.96F, h[3]);
+                glintNow = false;
+                b.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
+            }
         }
         BufferUploader.drawWithShader(b.end());
     }

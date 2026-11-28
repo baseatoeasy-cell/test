@@ -1,4 +1,4 @@
-# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v2.11.3
+# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v2.12.0
 
 Ajoute **une 4ᵉ lune** à Enhanced Celestials, sans toucher aux siennes (Blood, Blue, Harvest et leurs versions « Super » restent intactes), un **Happy Day** le lendemain, et deux objets pour suivre les lunes.
 
@@ -341,6 +341,16 @@ Tout s'applique **en direct**, sauf les réglages marqués `[WORLD RESTART]` (ch
 - **Aucune autre route** : tout autre changement de dimension vers ou depuis Béhémoon est annulé (**Waystones**, portails, commandes…), sauf pour un opérateur en mode créatif. Mourir là-haut te ramène à ton point de réapparition.
 - 3 blocs : pierre lunaire (pioche), régolithe et cendre écarlate (pelle). Haut fait « Porté par la lumière » (32 hauts faits). Chroniques : le chemin explique le voyage.
 - Commande de test : `/behemothmoon behemoon` (la lumière t'emporte tout de suite, aller ou retour).
+
+### v2.12.0 — Sous les terres : pierres, minerais, grottes, armures, bois complets et bateaux (kit DA)
+
+- **La coupure nette du ciel sous Complementary, la vraie cause** (lue dans le code de Complementary r5.10) : avec Oculus 1.8, Complementary traite **tout morceau de ciel texturé situé du côté du soleil comme le soleil lui-même** (contournement pour d'anciennes versions d'Iris). La bande de la galaxie, les galaxies et les constellations devenaient noires ou orange de ce côté, d'où la ligne droite. Sous shaders, ces couches passent maintenant par le programme du **reflet d'enchantement** du shader pack (texture × couleur, sans soleil, sans brouillard) ; les lunes, les soleils et les étoiles filantes gardent le rendu du shader pack. Sans shaders, rien ne change.
+- **Pierres** : pierre lunaire (donne de la **pierre lunaire taillée**, toucher de soie : elle-même), polie, briques, briques craquelées, sculptée ; sous Y = 0 (fondu de −8 à +8), la **pierre lunaire profonde** et sa famille (taillée, polie, briques). Four et tailleur de pierre.
+- **Minerais** (chacun sur la texture de sa roche, version profonde sous Y = 0) : **sélénite** (gemme `selenite_gem`, peu profond sous le Val), **argent lunaire** (sous les îles et les fonds des Mers de Régolithe), **sanguinite** (en profondeur sous les terres de la Légion, surtout vers la lave). Fortune, toucher de soie, fonte au four et au haut fourneau, pépites, lingots, blocs (balise de beacon). L'autel garde son bloc `selenite`.
+- **Outils et armures** (3 × 5 outils, 3 × 4 pièces) aux valeurs validées : épée 19 (argent lunaire, 1,70/s), 21 (sélénite, 1,65/s), 24 (sanguinite, 1,50/s) ; armure 46 / 56 / 52, robustesse 8 / 10 / 9 par pièce, recul 64 / 72 / 84 %. Armures en **3D** comme celle du Béhémoth, détails lumineux dans le noir ; set complet de sélénite : quelques lueurs turquoise ; set complet de sanguinite : des braises au combat. Les objets en sanguinite ne brûlent pas s'ils tombent dans la lave (comme la netherite).
+- **Grottes** : lichen de sélénite (turquoise, sous le Val, ciseaux), géodes du Croissant avec leurs pousses (toucher de soie), veines de braise près de la lave profonde.
+- **Bois complets** (jade, bois-croissant, calciné) : bûches écorcées (hache), dalles, escaliers, barrières, portillons, portes, trappes, boutons, plaques de pression, panneaux et panneaux suspendus (éditables), **bateaux** (2 places) et **bateaux avec coffre** (1 place + 27 cases), modèles 3D du kit.
+- Chroniques : une page « sous les terres ».
 
 ### v2.11.3 — La coupure du ciel, la cendre écarlate, le nom des terres
 
