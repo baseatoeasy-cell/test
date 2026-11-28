@@ -1029,6 +1029,16 @@ public class ShipEntity extends Entity {
         return out;
     }
 
+    /** Tests: the first cell in the way of her anchoring here, or "free". */
+    public String whyNotAnchored() {
+        ShipDesign d = design();
+        anchorOrigin = BlockPos.containing(getX(), level().getSeaLevel() - d.draft, getZ());
+        anchorRot = ShipDesign.rotation(getYRot());
+        for (BlockPos c : d.positions) if (!free(world(c))) return "blocked at " + world(c) + " by " + level().getBlockState(world(c)) + " loaded " + level().hasChunkAt(world(c));
+        for (BlockPos c : d.clear) if (!free(world(c))) return "hold blocked at " + world(c);
+        return "free, phase " + phase;
+    }
+
     public int prisonersAboard() {
         int n = 0;
         if (level() instanceof ServerLevel sl) for (UUID id : prisonerIds) {

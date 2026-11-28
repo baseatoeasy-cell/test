@@ -191,10 +191,12 @@ public class TidesGameTests {
         dev.thievestides.ship.ShipEntity ship = dev.thievestides.ship.SeaSpawner.placeLordsShip(h.getLevel(), at.x, at.y + 30.0, at.z, 0.0F);
         int[] stage = {0}, full = {0};
         // her whole length must be loaded for her to drop anchor
-        for (int cx = -5; cx <= 5; cx++) for (int cz = -5; cz <= 5; cz++) h.getLevel().getChunk(((int) at.x >> 4) + cx, ((int) at.z >> 4) + cz);
+        int ccx = (int) Math.floor(at.x) >> 4, ccz = (int) Math.floor(at.z) >> 4;
+        for (int cx = -5; cx <= 5; cx++) for (int cz = -5; cz <= 5; cz++) h.getLevel().setChunkForced(ccx + cx, ccz + cz, true);
         h.runAtTickTime(5, () -> h.assertTrue(ship.forceAnchor(), "she would not drop anchor"));
         h.runAtTickTime(700, () -> {
-            if (stage[0] < 2) h.fail("stage " + stage[0] + ": not anchored (sea level " + h.getLevel().getSeaLevel() + ", at " + ship.position() + ")");
+            if (stage[0] < 2) h.fail("stage " + stage[0] + ": not anchored (sea level " + h.getLevel().getSeaLevel() + ", at " + ship.position() + ", "
+                    + ship.whyNotAnchored() + ")");
         });
         h.onEachTick(() -> {
             if (stage[0] == 0 && ship.isAnchored()) {
@@ -221,6 +223,7 @@ public class TidesGameTests {
                     ship.weighNow();
                     for (var e : new java.util.ArrayList<>(ship.getPassengers())) e.discard();
                     ship.discard();
+                    for (int cx = -5; cx <= 5; cx++) for (int cz = -5; cz <= 5; cz++) h.getLevel().setChunkForced(ccx + cx, ccz + cz, false);
                 }
                 stage[0] = 3;
             }
