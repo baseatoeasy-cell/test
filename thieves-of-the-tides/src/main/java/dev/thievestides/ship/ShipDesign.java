@@ -72,6 +72,7 @@ public final class ShipDesign {
     public final List<BlockPos> gangways = new ArrayList<>();
     public final List<Data> blockData = new ArrayList<>();
     private List<BlockPos> waterline;
+    private java.util.Map<BlockPos, BlockState> byPos;
     private final Map<BlockPos, Integer> cellIndex = new java.util.HashMap<>();
 
     public static ShipDesign get(ShipClass cls) {
@@ -212,5 +213,22 @@ public final class ShipDesign {
             waterline = w;
         }
         return waterline;
+    }
+
+    /** The design's block at a cell (air if none). */
+    public BlockState stateAt(BlockPos cell) {
+        if (byPos == null) {
+            java.util.Map<BlockPos, BlockState> m = new java.util.HashMap<>();
+            for (int i = 0; i < positions.length; i++) m.put(positions[i], states[i]);
+            byPos = m;
+        }
+        return byPos.getOrDefault(cell, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+    }
+
+    /** How far below its cell one stands there: half a block on a bottom slab. */
+    public double floorDrop(BlockPos cell) {
+        BlockState below = stateAt(cell.below());
+        return below.hasProperty(net.minecraft.world.level.block.SlabBlock.TYPE)
+                && below.getValue(net.minecraft.world.level.block.SlabBlock.TYPE) == net.minecraft.world.level.block.state.properties.SlabType.BOTTOM ? 0.5 : 0.0;
     }
 }

@@ -238,6 +238,22 @@ public class SeaLordModel extends EntityModel<SeaLordEntity> {
         System.arraycopy(tmpOff, 0, baseOff, 0, n * 3);
         float speed = cloth.speed;
         float walkW = Mth.clamp((speed - 0.01F) / 0.05F, 0.0F, 1.0F), runW = Mth.clamp((speed - 0.17F) / 0.08F, 0.0F, 1.0F);
+        boolean helm = !dying && e.atHelm();
+        if (helm) {
+            // (V4.4) at the wheel of his flagship: hands on the rim, going round with it as the ship turns
+            sampleMesh(SeaLordAnims.HELM, age);
+            System.arraycopy(tmp, 0, base, 0, n * 3);
+            System.arraycopy(tmpOff, 0, baseOff, 0, n * 3);
+            float turn = e.getVehicle() instanceof dev.thievestides.ship.ShipEntity ship ? Mth.clamp(ship.wheelTurn(partial), -1.0F, 1.0F) : 0.0F;
+            if (turn > 0.02F) {
+                sampleMesh(SeaLordAnims.HELM_STARBOARD, age);
+                blend(turn, turn);
+            } else if (turn < -0.02F) {
+                sampleMesh(SeaLordAnims.HELM_PORT, age);
+                blend(-turn, -turn);
+            }
+            walkW = 0.0F;                       // the ship carries him: he does not walk
+        }
         if (walkW > 0.0F && !dying) {
             sampleMesh(SeaLordAnims.WALK, cloth.phase * SeaLordAnims.LENGTH[SeaLordAnims.WALK]);
             blend(walkW, drawn ? walkW * 0.7F : walkW);
@@ -285,13 +301,13 @@ public class SeaLordModel extends EntityModel<SeaLordEntity> {
             rot[ea[0] * 3 + 2] = -base[ea[1] * 3 + 2] * 0.75F;
         }
         // the sabre: out of the scabbard from the moment his hand closes on it when drawing, back in it when sheathing
-        boolean inHand = drawn;
+        boolean inHand = drawn && !helm;
         if (action == SeaLordEntity.DRAW && at < 9.0F) inHand = false;
         if (action == SeaLordEntity.SHEATHE && at < 19.0F && !dying) inHand = true;
         shown[sabre] = inHand;
         shown[hilt] = !inHand;
-        if (palmR >= 0) shown[palmR] = !inHand;            // the right hand open, or closed on the grip (V4.3)
-        if (fistR >= 0) shown[fistR] = inHand;
+        if (palmR >= 0) shown[palmR] = !inHand && !helm;    // the right hand open, or closed on the grip (V4.3) or the wheel
+        if (fistR >= 0) shown[fistR] = inHand || helm;
         // the rum barrel (V4.4): in his left hand from when it comes round from his back until he throws it away
         if (keg >= 0) shown[keg] = !dying && action == SeaLordEntity.DRINK && at >= 10.5F && at < SeaLordEntity.KEG_THROW_TICK;
 

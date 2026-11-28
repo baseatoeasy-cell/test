@@ -809,52 +809,80 @@ WHEEL_HUB = (8.0, 18.5, 2.0)          # where the helmsman's hands meet the spok
 
 LORD_WHEEL_MATS = [("wood", (40, 42, 58), "wood"), ("wood_dark", (22, 23, 32), "wood"), ("iron", (46, 54, 66), "metal"), ("bone", (150, 236, 170), "flat"),
                    ("eye", (200, 255, 220), "flat"), ("socket", (16, 46, 30), "flat")]
+LORD_HUB = (8.0, 20.0, 2.0)      # in the upper block (2.25 blocks up): a giant holds it at chest height
+
+
+def skull(m, cx, cy, z0, facing):
+    """A skull of pale green light, its face at z0 looking to -z (facing -1) or +z (facing 1)."""
+    def zr(a, b):
+        return (z0 + a, z0 + b) if facing < 0 else (z0 - b, z0 - a)
+    za, zb = zr(0.0, 1.2)
+    m.box((cx - 1.8, cy - 0.4, za), (cx + 1.8, cy + 2.5, zb), "bone", glow=True)          # cranium
+    za, zb = zr(0.15, 1.1)
+    m.box((cx - 1.5, cy + 2.5, za), (cx + 1.5, cy + 2.9, zb), "bone", glow=True)
+    za, zb = zr(0.2, 1.1)
+    m.box((cx - 1.2, cy - 1.7, za), (cx + 1.2, cy - 0.4, zb), "bone", glow=True)          # jaw
+    za, zb = zr(-0.12, 0.0)
+    for sx in (-1, 1):
+        m.box((cx + sx * 0.8 - 0.5, cy + 0.5, za), (cx + sx * 0.8 + 0.5, cy + 1.5, zb), "eye", glow=True)   # eyes
+    za, zb = zr(-0.1, 0.0)
+    m.box((cx - 0.25, cy - 0.05, za), (cx + 0.25, cy + 0.4, zb), "socket")                 # nose
+    za, zb = zr(-0.08, 0.2)
+    for k in range(4):
+        m.box((cx - 1.0 + k * 0.55, cy - 1.45, za), (cx - 0.75 + k * 0.55, cy - 0.75, zb), "socket")   # teeth
 
 
 def lord_wheel_models():
-    """The Lord of the Seas' wheel: the same tall wheel in black wood with a blue sheen and iron, its handles tipped
-    with iron, and on the axle in front of the hub a skull of pale green light (its eyes brighter still). The skull is
-    on the stand: it stays upright while the wheel turns behind it."""
+    """The Lord of the Seas' wheel, sized for a giant: its hub 2.25 blocks up, 1.45 blocks across. Black wood with a
+    blue sheen and iron, iron tips on the handles; a skull of pale green light on the axle before the hub (it stays
+    upright while the wheel turns behind it) and another on the back of the drum, towards the bow. Three models: the
+    post (lower block), the drum with the skulls and the turning wheel (both drawn from the upper block)."""
     names = [x[0] for x in LORD_WHEEL_MATS]
     stand = JModel("thieves_tides:block/lord_wheel", names)
-    hx, hy, hz = WHEEL_HUB
-    stand.box((4.0, 0, 5.5), (12.0, 1.4, 14.5), "wood_dark")
-    stand.box((5.2, 1.4, 6.5), (10.8, 3.0, 13.5), "iron")
-    stand.box((6.2, 3.0, 7.5), (9.8, 15.0, 12.5), "wood")
-    stand.box((5.8, 7.0, 7.1), (10.2, 8.2, 12.9), "iron")
-    stand.box((5.8, 13.0, 7.1), (10.2, 14.2, 12.9), "iron")
-    stand.box((5.4, 15.0, 4.0), (10.6, 22.0, 13.0), "wood")
-    stand.box((5.0, 21.4, 3.6), (11.0, 22.6, 13.4), "iron")
-    stand.box((7.3, hy - 0.7, 0.8), (8.7, hy + 0.7, 4.0), "iron")             # axle, through the hub to the skull
-    # the skull, in front of the hub (the helmsman's side)
-    z0 = hz - 1.9
-    stand.box((hx - 1.8, hy - 0.4, z0), (hx + 1.8, hy + 2.5, z0 + 1.2), "bone", glow=True)          # cranium
-    stand.box((hx - 1.5, hy + 2.5, z0 + 0.15), (hx + 1.5, hy + 2.9, z0 + 1.1), "bone", glow=True)
-    stand.box((hx - 1.2, hy - 1.7, z0 + 0.2), (hx + 1.2, hy - 0.4, z0 + 1.1), "bone", glow=True)    # jaw
-    for sx in (-1, 1):
-        stand.box((hx + sx * 0.8 - 0.5, hy + 0.5, z0 - 0.12), (hx + sx * 0.8 + 0.5, hy + 1.5, z0), "eye", glow=True)   # eyes
-    stand.box((hx - 0.25, hy - 0.05, z0 - 0.1), (hx + 0.25, hy + 0.4, z0), "socket")                 # nose
-    for k in range(4):
-        stand.box((hx - 1.0 + k * 0.55, hy - 1.45, z0 - 0.08), (hx - 0.75 + k * 0.55, hy - 0.75, z0 + 0.2), "socket")   # teeth gaps
+    stand.box((3.6, 0, 5.0), (12.4, 1.4, 15.0), "wood_dark")
+    stand.box((5.0, 1.4, 6.2), (11.0, 3.2, 13.8), "iron")
+    stand.box((6.0, 3.2, 7.2), (10.0, 32.0, 12.8), "wood")
+    for y in (9.0, 21.0):
+        stand.box((5.6, y, 6.8), (10.4, y + 1.3, 13.2), "iron")
+    head = JModel("thieves_tides:block/lord_wheel", names)
+    hx, hy, hz = LORD_HUB
+    head.box((5.2, 13.0, 4.0), (10.8, 26.5, 13.4), "wood")                  # the drum
+    head.box((4.8, 26.0, 3.6), (11.2, 27.4, 13.8), "iron")
+    head.box((4.8, 12.4, 3.6), (11.2, 13.6, 13.8), "iron")
+    head.box((7.2, hy - 0.8, 0.6), (8.8, hy + 0.8, 4.0), "iron")            # axle
+    skull(head, hx, hy - 0.4, hz - 2.0, -1)                                  # before the hub, to the helmsman
+    skull(head, hx, hy - 0.6, 13.4, 1)                                       # on the back of the drum, to the bow
     wheel = JModel("thieves_tides:block/lord_wheel", names)
     c = [hx, hy, hz]
-    r = 5.6
-    seg = 4.8
-    z0, z1 = hz - 0.7, hz + 0.7
+    r, seg = 9.0, 7.6
+    z0, z1 = hz - 0.8, hz + 0.8
     for ang in (0, 45):
-        wheel.box((hx - seg / 2, hy + r - 0.6, z0), (hx + seg / 2, hy + r + 0.6, z1), "wood", rot=(c, "z", ang))
-        wheel.box((hx - seg / 2, hy - r - 0.6, z0), (hx + seg / 2, hy - r + 0.6, z1), "wood", rot=(c, "z", ang))
-        wheel.box((hx + r - 0.6, hy - seg / 2, z0), (hx + r + 0.6, hy + seg / 2, z1), "wood", rot=(c, "z", ang))
-        wheel.box((hx - r - 0.6, hy - seg / 2, z0), (hx - r + 0.6, hy + seg / 2, z1), "wood", rot=(c, "z", ang))
-        wheel.box((hx - 0.45, hy - r - 2.6, z0 + 0.25), (hx + 0.45, hy + r + 2.6, z1 - 0.25), "wood_dark", rot=(c, "z", ang))
-        wheel.box((hx - r - 2.6, hy - 0.45, z0 + 0.25), (hx + r + 2.6, hy + 0.45, z1 - 0.25), "wood_dark", rot=(c, "z", ang))
-        # iron tips on the handles
-        wheel.box((hx - 0.55, hy + r + 2.0, z0 + 0.15), (hx + 0.55, hy + r + 2.8, z1 - 0.15), "iron", rot=(c, "z", ang))
-        wheel.box((hx - 0.55, hy - r - 2.8, z0 + 0.15), (hx + 0.55, hy - r - 2.0, z1 - 0.15), "iron", rot=(c, "z", ang))
-        wheel.box((hx + r + 2.0, hy - 0.55, z0 + 0.15), (hx + r + 2.8, hy + 0.55, z1 - 0.15), "iron", rot=(c, "z", ang))
-        wheel.box((hx - r - 2.8, hy - 0.55, z0 + 0.15), (hx - r - 2.0, hy + 0.55, z1 - 0.15), "iron", rot=(c, "z", ang))
-    wheel.box((hx - 1.5, hy - 1.5, z0 - 0.2), (hx + 1.5, hy + 1.5, z1 + 0.3), "iron")              # hub
-    return stand, wheel
+        wheel.box((hx - seg / 2, hy + r - 0.7, z0), (hx + seg / 2, hy + r + 0.7, z1), "wood", rot=(c, "z", ang))
+        wheel.box((hx - seg / 2, hy - r - 0.7, z0), (hx + seg / 2, hy - r + 0.7, z1), "wood", rot=(c, "z", ang))
+        wheel.box((hx + r - 0.7, hy - seg / 2, z0), (hx + r + 0.7, hy + seg / 2, z1), "wood", rot=(c, "z", ang))
+        wheel.box((hx - r - 0.7, hy - seg / 2, z0), (hx - r + 0.7, hy + seg / 2, z1), "wood", rot=(c, "z", ang))
+        wheel.box((hx - 0.5, hy - r - 2.6, z0 + 0.3), (hx + 0.5, hy + r + 2.6, z1 - 0.3), "wood_dark", rot=(c, "z", ang))
+        wheel.box((hx - r - 2.6, hy - 0.5, z0 + 0.3), (hx + r + 2.6, hy + 0.5, z1 - 0.3), "wood_dark", rot=(c, "z", ang))
+        for sx, sy in ((0, 1), (0, -1), (1, 0), (-1, 0)):
+            cx, cy = hx + sx * (r + 2.2), hy + sy * (r + 2.2)
+            wheel.box((cx - 0.65, cy - 0.65, z0 + 0.15), (cx + 0.65, cy + 0.65, z1 - 0.15), "iron", rot=(c, "z", ang))
+    wheel.box((hx - 1.8, hy - 1.8, z0 - 0.2), (hx + 1.8, hy + 1.8, z1 + 0.3), "iron")
+    return stand, head, wheel
+
+
+def scaled_elements(elements, k, dy=0.0, about=(8.0, 0.0, 8.0)):
+    """The elements moved up by dy then scaled by k about a point (an item model that shows more than one block)."""
+    import copy
+    out = []
+    for e in elements:
+        e = copy.deepcopy(e)
+        for key in ("from", "to"):
+            e[key] = [round(about[i] + (e[key][i] + (dy if i == 1 else 0.0) - about[i]) * k, 3) for i in range(3)]
+        if "rotation" in e:
+            o = e["rotation"]["origin"]
+            e["rotation"]["origin"] = [round(about[i] + (o[i] + (dy if i == 1 else 0.0) - about[i]) * k, 3) for i in range(3)]
+        out.append(e)
+    return out
 
 
 def wheel_models():
@@ -992,18 +1020,25 @@ def main():
     wheel_state["multipart"].append({"when": {"half": "upper"}, "apply": {"model": "thieves_tides:block/ship_wheel_empty"}})
     lwheel_tex = material_texture(LORD_WHEEL_MATS, 34)
     save(lwheel_tex, "block", "lord_wheel.png")
-    lstand, lwheel = lord_wheel_models()
-    write_model("lord_wheel_stand", lstand.model(extra={"parent": "minecraft:block/block", "render_type": "minecraft:cutout"}), "block")
-    write_model("lord_wheel_wheel", lwheel.model(extra={"parent": "minecraft:block/block", "render_type": "minecraft:cutout"}), "block")
-    write_model("lord_wheel_empty", {"textures": {"particle": "thieves_tides:block/lord_wheel"}, "elements": []}, "block")
+    lstand, lhead, lwheel = lord_wheel_models()
+    cut = {"parent": "minecraft:block/block", "render_type": "minecraft:cutout"}
+    write_model("lord_wheel_stand", lstand.model(extra=cut), "block")
+    write_model("lord_wheel_head", lhead.model(extra=cut), "block")
+    write_model("lord_wheel_wheel", lwheel.model(extra=cut), "block")
+    for old in ("lord_wheel_empty",):
+        op = os.path.join(ASSETS, "models", "block", old + ".json")
+        if os.path.exists(op):
+            os.remove(op)
     lfull = JModel("thieves_tides:block/lord_wheel", [x[0] for x in LORD_WHEEL_MATS])
-    lfull.elements = lstand.elements + lwheel.elements
-    write_model("lord_wheel", lfull.model(wdisp, extra={"parent": "minecraft:block/block"}))
+    lfull.elements = scaled_elements(lstand.elements, 0.66) + scaled_elements(lhead.elements + lwheel.elements, 0.66, dy=16.0)
+    ldisp = dict(block_display)
+    ldisp["gui"] = {"rotation": [20, 205, 0], "translation": [0, -2.5, 0], "scale": [0.6, 0.6, 0.6]}
+    write_model("lord_wheel", lfull.model(ldisp, extra={"parent": "minecraft:block/block"}))
     lord_state = {"multipart": []}
     for facing, y in rots.items():
         lord_state["multipart"].append({"when": {"facing": facing, "half": "lower"}, "apply": {"model": "thieves_tides:block/lord_wheel_stand", "y": y}})
-        lord_state["multipart"].append({"when": {"facing": facing, "half": "lower"}, "apply": {"model": "thieves_tides:block/lord_wheel_wheel", "y": y}})
-    lord_state["multipart"].append({"when": {"half": "upper"}, "apply": {"model": "thieves_tides:block/lord_wheel_empty"}})
+        lord_state["multipart"].append({"when": {"facing": facing, "half": "upper"}, "apply": {"model": "thieves_tides:block/lord_wheel_head", "y": y}})
+        lord_state["multipart"].append({"when": {"facing": facing, "half": "upper"}, "apply": {"model": "thieves_tides:block/lord_wheel_wheel", "y": y}})
     for name, st in (("pirate_cannon", cannon_state), ("ship_wheel", wheel_state), ("lord_wheel", lord_state)):
         with open(os.path.join(ASSETS, "blockstates", name + ".json"), "w") as f:
             json.dump(st, f, indent=1)

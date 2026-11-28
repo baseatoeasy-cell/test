@@ -340,12 +340,12 @@ public class ThievesTides {
     static void raiseHealthCap() {
         if (!(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH
                 instanceof net.minecraft.world.entity.ai.attributes.RangedAttribute ranged)) return;
-        if (ranged.getMaxValue() >= 4096.0) return;
         try {
+            // the cap is the one double field of the attribute at 1024 (left alone if another mod already raised it)
             for (java.lang.reflect.Field f : net.minecraft.world.entity.ai.attributes.RangedAttribute.class.getDeclaredFields()) {
                 if (f.getType() != double.class || java.lang.reflect.Modifier.isStatic(f.getModifiers())) continue;
                 f.setAccessible(true);
-                if (f.getDouble(ranged) == ranged.getMaxValue()) {
+                if (f.getDouble(ranged) == 1024.0) {
                     f.setDouble(ranged, 4096.0);
                     break;
                 }

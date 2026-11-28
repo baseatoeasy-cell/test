@@ -54,7 +54,7 @@ public final class LordLoot {
             loot.add(trident);
         } else {
             ItemStack sword = new ItemStack(Items.NETHERITE_SWORD);
-            ench(sword, Enchantments.SHARPNESS, 5, Enchantments.LOOTING, 3, Enchantments.FIRE_ASPECT, 2, Enchantments.SWEEPING_EDGE, 3,
+            ench(sword, Enchantments.SHARPNESS, 5, Enchantments.MOB_LOOTING, 3, Enchantments.FIRE_ASPECT, 2, Enchantments.SWEEPING_EDGE, 3,
                     Enchantments.UNBREAKING, 3, Enchantments.MENDING, 1);
             name(sword, "item.thieves_tides.lord_blade");
             loot.add(sword);

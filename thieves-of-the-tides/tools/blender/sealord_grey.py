@@ -73,6 +73,8 @@ def hide_sabre_in_hand(body, inhand=False):
     hide = ("hilt_sheathed", "palm_r", "keg") if inhand else ("sabre", "fist_r", "keg")
     if inhand == "drink":
         hide = ("hilt_sheathed", "palm_r")
+    if inhand == "helm":
+        hide = ("sabre", "palm_r", "keg")            # both fists closed on the wheel, the sabre sheathed
     grp = body.vertex_groups.get("_hidden") or body.vertex_groups.new(name="_hidden")
     idx = {body.vertex_groups[n].index for n in hide if n in body.vertex_groups}
     allv = [v.index for v in body.data.vertices]

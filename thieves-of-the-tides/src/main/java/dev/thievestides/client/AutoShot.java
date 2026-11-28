@@ -39,7 +39,11 @@ import java.util.List;
  * Only when the system property thieves_tides.autoshot is set.
  */
 public final class AutoShot {
-    private record Shot(String name, double dx, double dy, double dz, float yaw, float pitch, long time, Runnable setup) {}
+    private record Shot(String name, double dx, double dy, double dz, float yaw, float pitch, long time, Runnable setup, int settle) {
+        Shot(String name, double dx, double dy, double dz, float yaw, float pitch, long time, Runnable setup) {
+            this(name, dx, dy, dz, yaw, pitch, time, setup, 70);
+        }
+    }
 
     private final List<Shot> shots = new ArrayList<>();
     private int ticks, state, index, wait;
@@ -113,7 +117,7 @@ public final class AutoShot {
                         p.teleportTo(level, origin.getX() + 0.5 + s.dx(), origin.getY() + s.dy(), origin.getZ() + 0.5 + s.dz(), s.yaw(), s.pitch());
                     });
                     state = 3;
-                    wait = 70;
+                    wait = s.settle();
                 }
                 case 3 -> {
                     Shot s = shots.get(index);
@@ -130,7 +134,7 @@ public final class AutoShot {
                     }
                     if (--wait > 0) return;
                     Screenshot.grab(mc.gameDirectory, "tides_" + s.name() + ".png", mc.getMainRenderTarget(), msg -> log(msg.getString()));
-                    log("picture " + s.name());
+                    log("picture " + s.name() + " (" + mc.getFps() + " fps)");
                     index++;
                     state = 2;
                     wait = 5;
@@ -323,7 +327,18 @@ public final class AutoShot {
         CopixEntity sitter = ThievesTides.COPIX.get().create(level);
         place(level, sitter, seat.getX() + 0.5, seat.getY(), seat.getZ() + 1.5);
         SeatEntity.sit(sitter, seat);
+        // (V4.4) the Lord's flagship, 160 blocks south, bow to the east, on a sheet of sea dug into the flat world,
+        // the Lord at his wheel
+        BlockPos sea = origin.offset(0, 0, FLAG_Z);
+        for (int x = -75; x <= 75; x++) {
+            for (int z = -38; z <= 38; z++) {
+                for (int y = -3; y <= -1; y++) level.setBlock(sea.offset(x, y, z), Blocks.WATER.defaultBlockState(), 2);
+            }
+        }
+        dev.thievestides.ship.SeaSpawner.placeLordsShip(level, sea.getX() + 0.5, origin.getY(), sea.getZ() + 0.5, -90.0F);
     }
+
+    static final int FLAG_Z = 160;
 
     private static void place(ServerLevel level, Mob mob, double x, double y, double z) {
         mob.moveTo(x, y, z, 0.0F, 0.0F);
@@ -360,6 +375,21 @@ public final class AutoShot {
             }
         }));
         shots.add(new Shot("throne_side", 24.0 + 5.5, 1.4, 12.0 + 3.0, 119.0F, 4.0F, 6000L, null));
+        // the rum barrel (V4.4): at his mouth (tick 30 of the drink), then thrown (tick 57)
+        shots.add(new Shot("lord_drink", 7.0, 3.0, 12.0 + 7.0, 135.0F, 0.0F, 6000L, () -> {
+            if (lord != null) {
+                lord.setAura(1);
+                lord.play(SeaLordEntity.DRINK);
+            }
+        }, 30));
+        shots.add(new Shot("lord_drink_throw", 7.0, 3.0, 12.0 + 7.0, 135.0F, 0.0F, 6000L, null, 25));
+        // the flagship (bow east): broadside, from the bow quarter, at night (the ghostly sea), the Lord at his wheel
+        shots.add(new Shot("flagship_side", 0.0, 26.0, FLAG_Z + 78.0, 180.0F, 10.0F, 6000L, null));
+        shots.add(new Shot("flagship_bow", 75.0, 18.0, FLAG_Z + 40.0, 118.0F, 6.0F, 6000L, null));
+        shots.add(new Shot("flagship_night", 0.0, 26.0, FLAG_Z + 78.0, 180.0F, 10.0F, 18000L, null));
+        shots.add(new Shot("flagship_helm", -22.0, 13.5, FLAG_Z - 4.0, 58.0F, 8.0F, 6000L, null));
+        shots.add(new Shot("flagship_wheel", -33.0, 15.0, FLAG_Z - 4.0, -56.0F, 22.0F, 6000L, null));
+        shots.add(new Shot("flagship_helm_night", -22.0, 13.5, FLAG_Z - 4.0, 58.0F, 8.0F, 18000L, null));
     }
 
     private static void quit(Minecraft mc, String why) {

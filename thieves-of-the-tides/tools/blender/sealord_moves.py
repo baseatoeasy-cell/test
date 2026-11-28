@@ -55,6 +55,62 @@ DRINK = [
     ("drink", 70, 6, None, 82),
     ("stance", 24, 6, None, 82),
 ]
+# (V4.4) at the wheel: steady, put over to starboard, back, to port, back; from his left front, from behind, in profile
+HELM = [
+    ("helm", 120, 0, None, 35),
+    ("helm_starboard", 50, 14, None, 35),
+    ("helm", 40, 14, None, 160),
+    ("helm_port", 50, 14, None, 160),
+    ("helm", 70, 14, None, 80),
+]
+HELM_TURN = {"helm_starboard": 30.0, "helm_port": -30.0}
+LORD_WHEEL_COLOURS = [(40, 42, 58), (22, 23, 32), (46, 54, 66), (150, 236, 170), (200, 255, 220), (16, 46, 30)]
+
+
+def wheel_prop():
+    """The giant's wheel (assets lord_wheel_stand / _head / _wheel), where it stands before him at the helm: the post
+    from half a block above his feet (a double slab under it, a bottom slab under him), its rim a block ahead. Returns
+    the turning part, pivoting on the hub."""
+    import json
+    models = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "src", "main", "resources", "assets", "thieves_tides", "models", "block")
+    mats = []
+    for k, c in enumerate(LORD_WHEEL_COLOURS):
+        m = bpy.data.materials.new("wheel%d" % k)
+        m.diffuse_color = (c[0] / 255.0, c[1] / 255.0, c[2] / 255.0, 1.0)
+        mats.append(m)
+    from mathutils import Matrix, Vector
+
+    def to_blender(px, py, pz, up):
+        return Vector((px / 16.0 - 0.5, -(0.85 + pz / 16.0), 0.5 + up + py / 16.0))
+
+    hub = to_blender(8.0, 20.0, 2.0, 1.0)
+    pivot = bpy.data.objects.new("wheel_pivot", None)
+    bpy.context.scene.collection.objects.link(pivot)
+    pivot.location = hub
+    for name, up in (("lord_wheel_stand", 0.0), ("lord_wheel_head", 1.0), ("lord_wheel_wheel", 1.0)):
+        d = json.load(open(os.path.join(models, name + ".json")))
+        for e in d["elements"]:
+            f, t = e["from"], e["to"]
+            uv = next(iter(e["faces"].values()))["uv"]
+            tile = int(uv[0] // 8) + 2 * int(uv[1] // 4)
+            bpy.ops.mesh.primitive_cube_add(size=1.0)
+            ob = bpy.context.active_object
+            lo, hi = to_blender(f[0], f[1], f[2], up), to_blender(t[0], t[1], t[2], up)
+            m = Matrix.Translation((lo + hi) / 2) @ Matrix.Diagonal(Vector((abs(hi.x - lo.x), abs(hi.y - lo.y), abs(hi.z - lo.z), 1.0)))
+            ob.data.materials.append(mats[min(tile, len(mats) - 1)])
+            if "rotation" in e and e["rotation"]["angle"]:
+                r = e["rotation"]
+                o = to_blender(r["origin"][0], r["origin"][1], r["origin"][2], up)
+                axis = {"x": (1, 0, 0), "y": (0, 0, 1), "z": (0, -1, 0)}[r["axis"]]
+                m = Matrix.Translation(o) @ Matrix.Rotation(math.radians(r["angle"]), 4, Vector(axis)) @ Matrix.Translation(-o) @ m
+            if name == "lord_wheel_wheel":
+                ob.parent = pivot
+                ob.matrix_parent_inverse = Matrix.Translation(-hub)
+            ob.matrix_basis = m if name != "lord_wheel_wheel" else m
+    return pivot
+
+
+ONLY = {int(f) for f in os.environ.get("FRAMES", "").split(",") if f}     # (a check: only these frames)
 KEG_SHOWN = (10.5, 55.0)      # the barrel in his hand between these ticks of the drink
 KEG_THROW = (0.2, 0.08, 0.15)  # then thrown away to his left and behind (blocks per tick, rig space), 0.04 gravity
 
@@ -95,13 +151,15 @@ def main():
     blend, out = sys.argv[1], sys.argv[2]
     fps = int(sys.argv[3]) if len(sys.argv) > 3 else 60
     film = sys.argv[4] if len(sys.argv) > 4 else "moves"
-    seq = DRINK if film == "drink" else SEQ
+    seq = DRINK if film == "drink" else HELM if film == "helm" else SEQ
     bpy.ops.wm.open_mainfile(filepath=blend)
     body = bpy.data.objects["SeaLord"]
     rig = bpy.data.objects["SeaLordRig"]
     os.makedirs(out, exist_ok=True)
     cam = g.setup((640, 720))
-    g.hide_sabre_in_hand(body, inhand="drink" if film == "drink" else True)
+    g.hide_sabre_in_hand(body, inhand="drink" if film == "drink" else "helm" if film == "helm" else True)
+    wheel = wheel_prop() if film == "helm" else None
+    wheel_angle = 0.0
     if film == "drink":
         # two masks: with the barrel shown, and with it hidden too
         kg = body.vertex_groups["keg"].index
@@ -237,11 +295,20 @@ def main():
                         fly.hide_render = True      # it bursts on the deck (wood splinters in the game)
                 if name != "drink":
                     fly_m = None
+            if wheel is not None:
+                # the wheel goes over as the ship turns, 30 degrees, his hands with it (MC +z rotation = -y here)
+                target = HELM_TURN.get(name, 0.0)
+                wheel_angle += (target - wheel_angle) * min(1.0, 1.0 / (sub * 5.0))
+                wheel.rotation_euler = (0.0, math.radians(-wheel_angle), 0.0)
+                wheel.location.x = pos.x
             if film == "drink":
                 g.look(cam, yaw, (pos.x + 0.3, pos.y, 3.3), 16.0, pitch=6.0, scale=6.6)
+            elif film == "helm":
+                g.look(cam, yaw, (pos.x, pos.y - 0.6, 3.0), 16.0, pitch=10.0, scale=6.4)
             else:
                 g.look(cam, 35, (pos.x, pos.y - 1.0, 2.9), 16.0, pitch=7.0, scale=8.2)
-            g.shot(os.path.join(out, "m%04d.png" % frame))
+            if not ONLY or frame in ONLY:
+                g.shot(os.path.join(out, "m%04d.png" % frame))
             frame += 1
             tick += 1.0 / sub
         print("move", k, name, "to frame", frame, flush=True)

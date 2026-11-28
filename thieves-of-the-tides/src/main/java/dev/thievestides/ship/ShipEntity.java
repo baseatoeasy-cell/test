@@ -540,6 +540,8 @@ public class ShipEntity extends Entity {
 
     /** Angle of the wheel in degrees. */
     public float wheelAngle(float partial) {
+        // the Lord's wheel is put over and held (30 degrees), his hands on it, rather than spun
+        if (cls.isLords()) return Mth.clamp(turnSmooth, -1.0F, 1.0F) * 30.0F;
         return Mth.lerp(partial, wheelAngleO, wheelAngle);
     }
 
@@ -2352,7 +2354,7 @@ public class ShipEntity extends Entity {
     }
 
     private void tickDespawn() {
-        if (phase != Phase.SAILING) return;
+        if (phase != Phase.SAILING || cls.isLords()) return;      // the Lord's flagship never sails off on her own
         // Old ambient ships sail away once nobody is watching.
         if (!persistent && age > 24000 && level().getNearestPlayer(this, 96) == null) {
             removeWithCrew();
@@ -2394,7 +2396,12 @@ public class ShipEntity extends Entity {
         BlockPos spot = gun >= 0 && gun < design().cannons.size() ? gunnerPost(design(), gun, false)
                 : passenger instanceof Player && design().helm != null ? design().helm
                 : seats.get(Math.min(index, seats.size() - 1));
-        Vec3 world = toWorld(design().local(spot).add(0.0, 0.0, 0.0));
+        Vec3 at = design().local(spot);
+        if (index == 0 && passenger instanceof dev.thievestides.entity.SeaLordEntity && spot.equals(design().helm)) {
+            // the giant at his wheel: a step back from it, his feet on the deck
+            at = at.add(0.0, -design().floorDrop(spot), -0.35);
+        }
+        Vec3 world = toWorld(at);
         move.accept(passenger, world.x, world.y - sinkingTicks() * 0.05, world.z);
         if (index == 0 && passenger instanceof Mob living) {
             // The helmsman faces forward.

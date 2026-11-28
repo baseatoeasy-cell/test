@@ -166,6 +166,40 @@ public class TidesGameTests {
         });
     }
 
+    /** The Lord's flagship (Alexandre's schematic): her design loads whole, with her guns, masts, cells and his wheel. */
+    @GameTest(template = "test_basin")
+    public static void flagshipDesignLoads(GameTestHelper h) {
+        dev.thievestides.ship.ShipDesign d = dev.thievestides.ship.ShipDesign.get(dev.thievestides.ship.ShipClass.SEA_LORD_SHIP);
+        h.assertTrue(d.positions.length > 13000, "only " + d.positions.length + " blocks");
+        for (var st : d.states) h.assertTrue(st != null, "a block of the flagship did not load");
+        h.assertTrue(d.cannons.size() == 40, d.cannons.size() + " guns");
+        h.assertTrue(d.cannons.stream().filter(c -> c.side() == 2).count() == 4, "the four bow chasers are missing");
+        h.assertTrue(d.mastBases.size() == 3, d.mastBases.size() + " masts");
+        h.assertTrue(d.prisoners.size() == 8, d.prisoners.size() + " prison places");
+        h.assertTrue(d.chests.stream().filter(c -> c.type().equals("lord_office")).count() == 2, "not two chests of his own in the office");
+        h.assertTrue(d.blockData.size() == 1, "the pedestal's item is missing");
+        h.assertTrue(d.helm != null && d.wheel != null && d.stateAt(d.wheel).getBlock() == ThievesTides.LORD_WHEEL.get(), "not his wheel at the helm");
+        h.assertTrue(d.draft == 10, "draft " + d.draft);
+        h.succeed();
+    }
+
+    /** The flagship under sail: the Lord at the wheel (calm there: he fights on the deck), her crew aboard. */
+    @GameTest(template = "test_basin", timeoutTicks = 60)
+    public static void flagshipLordAtTheHelm(GameTestHelper h) {
+        var at = h.absoluteVec(new net.minecraft.world.phys.Vec3(4.5, 1.0, 4.5));
+        dev.thievestides.ship.ShipEntity ship = dev.thievestides.ship.SeaSpawner.placeLordsShip(h.getLevel(), at.x, at.y + 20.0, at.z, 0.0F);
+        h.runAtTickTime(10, () -> {
+            try {
+                h.assertTrue(ship.getPassengers().size() >= 20, "crew of " + ship.getPassengers().size());
+                h.assertTrue(ship.getPassengers().get(0) instanceof dev.thievestides.entity.SeaLordEntity lord && lord.atHelm(), "the Lord is not at the wheel");
+                h.succeed();
+            } finally {
+                for (var e : new java.util.ArrayList<>(ship.getPassengers())) e.discard();
+                ship.discard();
+            }
+        });
+    }
+
     /** The rum barrel (V4.4): low in the second phase he drinks one, healed by 40 % of his life and roused. */
     @GameTest(template = "test_basin", timeoutTicks = 300)
     public static void seaLordDrinksRum(GameTestHelper h) {

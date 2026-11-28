@@ -876,6 +876,27 @@ def build_anims():
     anim("phase2", 44, False, poses_to_keys([(0, stance()), (8, plant), (18, plant), (28, rise), (36, rise), (44, stance())]),
          {"pelvis": [(0, (0, 1.5, 0)), (8, (0, 6.0, 0)), (18, (0, 6.0, 0)), (28, (0, 0.0, 0)), (36, (0, 0.0, 0)), (44, (0, 1.5, 0))]})
 
+    # 17-19. (V4.4) at the wheel of his flagship (the giant's wheel: its hub 2.75 above his feet, its rim a block ahead).
+    # Hands at ten and two, closed on the rim (both fists: the sabre is sheathed), leaning a little into it, feet apart;
+    # he breathes and looks out over the bow, left, right. Put over to starboard or to port the wheel turns 30 degrees
+    # and his hands go round with it (SeaLordModel blends these by how hard the ship turns). The arms were fitted in
+    # Blender so that the hands hold the rim.
+    def helm_pose(l, r, torso_y=0.0):
+        return {"arm_r": tuple(r[0:3]), "forearm_r": (r[3], 0, 0), "hand_r": tuple(r[4:7]),
+                "arm_l": tuple(l[0:3]), "forearm_l": (l[3], 0, 0), "hand_l": tuple(l[4:7]), "fingers_l": (1.1, 0, 0),
+                "thigh_r": (0, 0, 0.06), "thigh_l": (0, 0, -0.06), "torso": (0.07, torso_y, 0), "chest": (0.05, torso_y * 0.85, 0),
+                "head": (-0.1, 0, 0)}
+    HL = (-0.51, 0.521, -0.072, -0.711, 0.707, -0.253, 0.345)
+    HR = (-0.434, -0.488, -0.041, -0.652, 0.228, -0.012, -0.075)
+    helm0 = helm_pose(HL, HR)
+    helm_a = dict(helm0, chest=(0.03, 0, 0), head=(-0.12, 0.28, 0))
+    helm_b = dict(helm0, chest=(0.06, 0, 0), head=(-0.08, -0.26, 0))
+    anim("helm", 120, True, poses_to_keys([(0, helm0), (30, helm_a), (60, helm0), (90, helm_b), (120, helm0)]))
+    sb = helm_pose((-0.507, 0.446, 0.271, -0.657, 0.287, -0.209, 0.82), (-0.511, -0.471, 0.056, -0.214, 0.083, -0.008, 0.026), -0.06)
+    pt = helm_pose((-0.513, 0.448, -0.048, -0.221, 0.142, -0.01, 0.037), (-0.802, -0.815, 0.177, -0.648, 0.993, 0.155, -0.074), 0.06)
+    anim("helm_starboard", 10, True, poses_to_keys([(0, sb), (10, sb)]))
+    anim("helm_port", 10, True, poses_to_keys([(0, pt), (10, pt)]))
+
 
 def smooth(u):
     return u * u * (3 - 2 * u)

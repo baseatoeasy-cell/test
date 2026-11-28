@@ -51,6 +51,7 @@ public class ShipRenderer extends EntityRenderer<ShipEntity> {
     public static final ResourceLocation WHEEL = ThievesTides.id("block/ship_wheel_wheel");
     public static final ResourceLocation LORD_WHEEL_STAND = ThievesTides.id("block/lord_wheel_stand");
     public static final ResourceLocation LORD_WHEEL = ThievesTides.id("block/lord_wheel_wheel");
+    public static final ResourceLocation LORD_WHEEL_HEAD = ThievesTides.id("block/lord_wheel_head");
     private static final ResourceLocation WHITE = new ResourceLocation("textures/misc/white.png");
     /** Baked quads of each class, by part: 0 hull, 1+i mast i, 100+k cannon k. */
     private static final Map<ShipClass, Map<Integer, List<BakedQuad>>> CACHE = new EnumMap<>(ShipClass.class);
@@ -193,12 +194,22 @@ public class ShipRenderer extends EntityRenderer<ShipEntity> {
             pose.pushPose();
             pose.translate(design.wheel.getX() - 0.5, design.wheel.getY(), design.wheel.getZ() - 0.5);
             var models = Minecraft.getInstance().getModelManager();
-            boolean lordWheel = ship.cls.isLords();
-            dispatcher.getModelRenderer().renderModel(pose.last(), vc, null, models.getModel(lordWheel ? LORD_WHEEL_STAND : WHEEL_STAND), 1.0F, 1.0F, 1.0F, light, overlay);
-            pose.translate(0.5, 18.5 / 16.0, 0.0);
-            pose.mulPose(Axis.ZP.rotationDegrees(ship.wheelAngle(partialTick)));
-            pose.translate(-0.5, -18.5 / 16.0, 0.0);
-            dispatcher.getModelRenderer().renderModel(pose.last(), vc, null, models.getModel(lordWheel ? LORD_WHEEL : WHEEL), 1.0F, 1.0F, 1.0F, light, overlay);
+            if (ship.cls.isLords()) {
+                // the giant's wheel: the post, then from the block above the drum (with its skulls) and the wheel
+                dispatcher.getModelRenderer().renderModel(pose.last(), vc, null, models.getModel(LORD_WHEEL_STAND), 1.0F, 1.0F, 1.0F, light, overlay);
+                pose.translate(0.0, 1.0, 0.0);
+                dispatcher.getModelRenderer().renderModel(pose.last(), vc, null, models.getModel(LORD_WHEEL_HEAD), 1.0F, 1.0F, 1.0F, light, overlay);
+                pose.translate(0.5, 20.0 / 16.0, 0.0);
+                pose.mulPose(Axis.ZP.rotationDegrees(ship.wheelAngle(partialTick)));
+                pose.translate(-0.5, -20.0 / 16.0, 0.0);
+                dispatcher.getModelRenderer().renderModel(pose.last(), vc, null, models.getModel(LORD_WHEEL), 1.0F, 1.0F, 1.0F, light, overlay);
+            } else {
+                dispatcher.getModelRenderer().renderModel(pose.last(), vc, null, models.getModel(WHEEL_STAND), 1.0F, 1.0F, 1.0F, light, overlay);
+                pose.translate(0.5, 18.5 / 16.0, 0.0);
+                pose.mulPose(Axis.ZP.rotationDegrees(ship.wheelAngle(partialTick)));
+                pose.translate(-0.5, -18.5 / 16.0, 0.0);
+                dispatcher.getModelRenderer().renderModel(pose.last(), vc, null, models.getModel(WHEEL), 1.0F, 1.0F, 1.0F, light, overlay);
+            }
             pose.popPose();
         }
 

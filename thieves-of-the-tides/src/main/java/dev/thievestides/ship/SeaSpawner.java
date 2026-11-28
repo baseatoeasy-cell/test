@@ -150,17 +150,34 @@ public final class SeaSpawner {
         return ship;
     }
 
-    /** /tides sealord ship: his flagship, out on deep water ahead of the player (never met by chance). */
+    /** /tides sealord ship: his flagship, out on deep water ahead of the player (never met by chance). She stays
+     *  until she is sunk or taken: she never sails off on her own. */
     @Nullable
     public static ShipEntity spawnLordsShip(ServerLevel level, ServerPlayer player) {
         net.minecraft.world.phys.Vec3 look = player.getLookAngle();
         double h = Math.max(0.01, Math.sqrt(look.x * look.x + look.z * look.z));
-        for (int d = 80; d <= 160; d += 20) {
+        ShipEntity ship = null;
+        for (int d = 80; d <= 160 && ship == null; d += 20) {
             int x = player.getBlockX() + (int) (look.x / h * d), z = player.getBlockZ() + (int) (look.z / h * d);
-            if (canSail(level, ShipClass.SEA_LORD_SHIP, x, z)) return spawnShip(level, ShipClass.SEA_LORD_SHIP, x, z, player);
+            if (canSail(level, ShipClass.SEA_LORD_SHIP, x, z)) ship = spawnShip(level, ShipClass.SEA_LORD_SHIP, x, z, player);
         }
-        BlockPos spot = findWater(level, player, ShipClass.SEA_LORD_SHIP, 70, 180);
-        return spot == null ? null : spawnShip(level, ShipClass.SEA_LORD_SHIP, spot.getX(), spot.getZ(), player);
+        if (ship == null) {
+            BlockPos spot = findWater(level, player, ShipClass.SEA_LORD_SHIP, 70, 180);
+            if (spot != null) ship = spawnShip(level, ShipClass.SEA_LORD_SHIP, spot.getX(), spot.getZ(), player);
+        }
+        if (ship != null) ship.setPersistent();
+        return ship;
+    }
+
+    /** The flagship and her crew exactly here, water or not (the CI's pictures, on a flat world). */
+    public static ShipEntity placeLordsShip(ServerLevel level, double x, double y, double z, float yaw) {
+        ShipEntity ship = ThievesTides.ship(ShipClass.SEA_LORD_SHIP).create(level);
+        ship.moveTo(x, y, z, yaw, 0.0F);
+        ship.init();
+        ship.setPersistent();
+        level.addFreshEntity(ship);
+        embark(level, ship, usualCrew(ShipClass.SEA_LORD_SHIP, level.random));
+        return ship;
     }
 
     /** The pirates sent after a player: at sea a fighting ship, on the coast a ship that lands the party. */
