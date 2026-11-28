@@ -293,8 +293,14 @@ public final class BifrostTravel {
             player.fallDistance = 0.0F;
             if (descent.moving && descent.ticks % 2 == 0) {
                 ServerLevel level = player.serverLevel();
-                level.sendParticles(ParticleTypes.END_ROD, player.getX(), player.getY() + 0.5, player.getZ(), 2, 0.35, 0.6, 0.35, 0.01);
-                level.sendParticles(TURQUOISE, player.getX(), player.getY() + 1.0, player.getZ(), 3, 0.45, 1.0, 0.45, 0.0);
+                // the others see the traveller come down in sparks; the traveller does not (v2.11.0 captures: right
+                // in front of their eyes, the sparks hid the Vale as big white squares)
+                for (ServerPlayer other : level.players()) {
+                    if (other != player && other.distanceToSqr(player) < 96.0 * 96.0) {
+                        level.sendParticles(other, ParticleTypes.END_ROD, false, player.getX(), player.getY() + 0.5, player.getZ(), 2, 0.35, 0.6, 0.35, 0.01);
+                        level.sendParticles(other, TURQUOISE, false, player.getX(), player.getY() + 1.0, player.getZ(), 3, 0.45, 1.0, 0.45, 0.0);
+                    }
+                }
             }
         }
     }
