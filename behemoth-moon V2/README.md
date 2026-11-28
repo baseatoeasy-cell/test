@@ -1,4 +1,4 @@
-# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v2.11.2
+# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v2.11.3
 
 Ajoute **une 4ᵉ lune** à Enhanced Celestials, sans toucher aux siennes (Blood, Blue, Harvest et leurs versions « Super » restent intactes), un **Happy Day** le lendemain, et deux objets pour suivre les lunes.
 
@@ -341,6 +341,12 @@ Tout s'applique **en direct**, sauf les réglages marqués `[WORLD RESTART]` (ch
 - **Aucune autre route** : tout autre changement de dimension vers ou depuis Béhémoon est annulé (**Waystones**, portails, commandes…), sauf pour un opérateur en mode créatif. Mourir là-haut te ramène à ton point de réapparition.
 - 3 blocs : pierre lunaire (pioche), régolithe et cendre écarlate (pelle). Haut fait « Porté par la lumière » (32 hauts faits). Chroniques : le chemin explique le voyage.
 - Commande de test : `/behemothmoon behemoon` (la lumière t'emporte tout de suite, aller ou retour).
+
+### v2.11.3 — La coupure du ciel, la cendre écarlate, le nom des terres
+
+- **La coupure nette dans le ciel de nuit (sous Complementary)** : reproduite sur les captures automatiques avec Complementary r5.10, à la vue exacte d'Alexandre. C'était **la fin de la bande de la galaxie** : elle s'arrêtait à 110° du zénith de minuit, sa texture s'estompant là, mais Complementary ne tient pas compte de ce fondu et la fin apparaissait comme une coupure droite après le crépuscule. La bande fait maintenant **tout le tour du ciel**, sans fin.
+- **Cendre écarlate** : la nouvelle texture de la 2.11.1 était réécrite par l'ancienne au moment de générer la dimension ; elle est enfin dans le jeu.
+- **Le nom des terres** : en entrant dans une terre de Béhémoon (après 2 s), son nom s'affiche dans le lettrage du mod, aux couleurs de la terre, avec une ligne : « Val sélénien — Terre des Séléniens », « Mers de Régolithe — Les mers du Peuple du Croissant », « Terres écarlates — Domaine de la Légion écarlate », « Mer écarlate — Les eaux rouges de la Légion » (anglais ou français selon la langue du jeu). Jamais pendant le film de l'arrivée : le Val s'annonce juste après.
 
 ### v2.11.2 — Les mers du Croissant, le magma, l'arrivée après le chargement
 

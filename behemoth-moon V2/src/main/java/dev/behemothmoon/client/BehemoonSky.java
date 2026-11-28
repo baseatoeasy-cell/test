@@ -851,14 +851,19 @@ public final class BehemoonSky {
         Vector3f n = new Vector3f(0.82F, 0.16F, 0.55F).normalize();
         Vector3f e1 = new Vector3f(0.0F, -1.0F, 0.0F).sub(new Vector3f(n).mul(-n.y)).normalize();
         Vector3f e2 = new Vector3f(n).cross(e1).normalize();
-        float span = 110.0F * Mth.DEG_TO_RAD, half = 30.0F * Mth.DEG_TO_RAD;
-        int along = 44, across = 4;
+        // v2.11.2: the whole great circle, with no ends. The band used to stop 110 degrees from the midnight zenith,
+        // its texture fading there; Complementary does not weigh that fade, and the end of the band showed as a
+        // straight cut in the sky after dusk (Alexandre's screens, reproduced in the captures). The texture runs from
+        // its middle to near its end and back again (mirrored), so it is continuous all around.
+        float span = 180.0F * Mth.DEG_TO_RAD, half = 30.0F * Mth.DEG_TO_RAD;
+        int along = 96, across = 4;
         for (int i = 0; i < along; i++) {
             for (int j = 0; j < across; j++) {
-                float u0 = (float) i / along, u1 = (float) (i + 1) / along;
+                float a0 = (float) i / along, a1 = (float) (i + 1) / along;
                 float v0 = (float) j / across, v1 = (float) (j + 1) / across;
-                float[] p00 = bandPoint(e1, e2, n, u0, v0, span, half), p10 = bandPoint(e1, e2, n, u1, v0, span, half);
-                float[] p11 = bandPoint(e1, e2, n, u1, v1, span, half), p01 = bandPoint(e1, e2, n, u0, v1, span, half);
+                float u0 = mirrored(a0), u1 = mirrored(a1);
+                float[] p00 = bandPoint(e1, e2, n, a0, v0, span, half), p10 = bandPoint(e1, e2, n, a1, v0, span, half);
+                float[] p11 = bandPoint(e1, e2, n, a1, v1, span, half), p01 = bandPoint(e1, e2, n, a0, v1, span, half);
                 vertex(band, null, p00[0], p00[1], p00[2], u0, v0, 1, 1, 1, 1);
                 vertex(band, null, p10[0], p10[1], p10[2], u1, v0, 1, 1, 1, 1);
                 vertex(band, null, p11[0], p11[1], p11[2], u1, v1, 1, 1, 1, 1);
@@ -866,6 +871,13 @@ public final class BehemoonSky {
             }
         }
         nebulaBuffer = upload(band);
+    }
+
+    /** Along the full circle (0..1, the midnight zenith at 0.5): the texture from its middle to near its ends and back. */
+    private static float mirrored(float a) {
+        float t = (a - 0.5F) * 2.0F; // -1..1
+        float tri = Math.abs(t) <= 0.5F ? t * 2.0F : Math.signum(t) * 2.0F - t * 2.0F; // 0 -> 1 -> 0 on each side
+        return 0.5F + 0.40F * tri;
     }
 
     private static float[] bandPoint(Vector3f e1, Vector3f e2, Vector3f n, float u, float v, float span, float half) {
