@@ -9,7 +9,9 @@ public enum ShipClass {
     PIRATE_MAN_OF_WAR("pirate_man_of_war", Faction.PIRATE, 45, 11, 15, 1200.0F, 0.15, 1.6F, 15),
     MERCHANT_SHIP("merchant_ship", Faction.MERCHANT, 31, 9, 10, 350.0F, 0.16, 2.2F, 0),
     NAVY_FRIGATE("navy_frigate", Faction.NAVY, 35, 9, 12, 750.0F, 0.18, 2.1F, 0),
-    NAVY_MAN_OF_WAR("navy_man_of_war", Faction.NAVY, 45, 11, 15, 1300.0F, 0.16, 1.7F, 0);
+    NAVY_MAN_OF_WAR("navy_man_of_war", Faction.NAVY, 45, 11, 15, 1300.0F, 0.16, 1.7F, 0),
+    /** The Lord of the Seas' own ship (Alexandre's build): never met by chance, only called up (/tides sealord ship). */
+    SEA_LORD_SHIP("sea_lord_ship", Faction.PIRATE, 94, 23, 86, 3000.0F, 0.13, 1.1F, 30);
 
     public final String id;
     public final Faction faction;
@@ -30,6 +32,11 @@ public enum ShipClass {
         this.speed = speed;
         this.turnRate = turnRate;
         this.grudgePoints = grudgePoints;
+    }
+
+    /** The Lord of the Seas' ship: the sea mans all her guns, her masts go one after the other. */
+    public boolean isLords() {
+        return this == SEA_LORD_SHIP;
     }
 
     public boolean isPirate() {

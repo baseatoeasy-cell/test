@@ -30,9 +30,18 @@ import java.util.Map;
 public final class ShipDesign {
     private static final Map<ShipClass, ShipDesign> CACHE = new EnumMap<>(ShipClass.class);
 
-    public record Cannon(BlockPos pos, int side) {}
+    /** A gun: side -1 starboard, 1 port (broadsides), 2 a bow chaser, -2 a stern chaser. */
+    public record Cannon(BlockPos pos, int side) {
+        /** Where the muzzle points, in the ship's frame (x port, z bow). */
+        public Vec3 out() {
+            return side == 2 ? new Vec3(0, 0, 1) : side == -2 ? new Vec3(0, 0, -1) : new Vec3(side, 0, 0);
+        }
+    }
 
     public record Chest(BlockPos pos, String type) {}
+
+    /** What a block entity of the design holds (a pedestal's item...), put back when she anchors. */
+    public record Data(BlockPos pos, net.minecraft.nbt.CompoundTag tag) {}
 
     public final ShipClass cls;
     public final int draft, deck, top, minZ, maxZ, halfBeam;
@@ -61,6 +70,8 @@ public final class ShipDesign {
     /** Where prisoners are kept (big pirate ships). */
     public final List<BlockPos> prisoners = new ArrayList<>();
     public final List<BlockPos> gangways = new ArrayList<>();
+    public final List<Data> blockData = new ArrayList<>();
+    private List<BlockPos> waterline;
     private final Map<BlockPos, Integer> cellIndex = new java.util.HashMap<>();
 
     public static ShipDesign get(ShipClass cls) {
@@ -122,6 +133,15 @@ public final class ShipDesign {
         list(json, "stalls", stalls);
         list(json, "fire", fire);
         for (JsonElement e : json.getAsJsonArray("chests")) chests.add(new Chest(pos(e), e.getAsJsonArray().get(3).getAsString()));
+        if (json.has("nbt")) {
+            for (JsonElement e : json.getAsJsonArray("nbt")) {
+                try {
+                    blockData.add(new Data(pos(e), net.minecraft.nbt.TagParser.parseTag(e.getAsJsonArray().get(3).getAsString())));
+                } catch (Exception ex) {
+                    LogUtils.getLogger().warn("Thieves of the Tides: bad block data in ship {}: {}", cls.id, ex.getMessage());
+                }
+            }
+        }
         seats.add(helm != null ? helm : new BlockPos(0, deck + 1, minZ + 2));
         seats.addAll(gunners);
         seats.addAll(deckSpots);
@@ -179,5 +199,18 @@ public final class ShipDesign {
 
     public int topOfMasts() {
         return top - draft;
+    }
+
+    /** The hull's blocks at the waterline that face the open sea (where the Lord's aura rises from). */
+    public List<BlockPos> waterline() {
+        if (waterline == null) {
+            List<BlockPos> w = new ArrayList<>();
+            for (int i = 0; i < positions.length; i++) {
+                int y = positions[i].getY();
+                if ((y == draft || y == draft - 1) && (masks[i] & 0b111100) != 0) w.add(positions[i]);
+            }
+            waterline = w;
+        }
+        return waterline;
     }
 }

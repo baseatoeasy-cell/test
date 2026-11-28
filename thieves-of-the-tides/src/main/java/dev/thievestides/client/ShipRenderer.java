@@ -49,6 +49,8 @@ import java.util.Map;
 public class ShipRenderer extends EntityRenderer<ShipEntity> {
     public static final ResourceLocation WHEEL_STAND = ThievesTides.id("block/ship_wheel_stand");
     public static final ResourceLocation WHEEL = ThievesTides.id("block/ship_wheel_wheel");
+    public static final ResourceLocation LORD_WHEEL_STAND = ThievesTides.id("block/lord_wheel_stand");
+    public static final ResourceLocation LORD_WHEEL = ThievesTides.id("block/lord_wheel_wheel");
     private static final ResourceLocation WHITE = new ResourceLocation("textures/misc/white.png");
     /** Baked quads of each class, by part: 0 hull, 1+i mast i, 100+k cannon k. */
     private static final Map<ShipClass, Map<Integer, List<BakedQuad>>> CACHE = new EnumMap<>(ShipClass.class);
@@ -63,6 +65,8 @@ public class ShipRenderer extends EntityRenderer<ShipEntity> {
         synchronized (CACHE) {
             CACHE.clear();
         }
+        ShipBuffers.clear();
+        RINGS.clear();
     }
 
     private static Map<Integer, List<BakedQuad>> quads(ShipClass cls) {
@@ -110,12 +114,13 @@ public class ShipRenderer extends EntityRenderer<ShipEntity> {
     @Override
     public void render(ShipEntity ship, float entityYaw, float partialTick, PoseStack pose, MultiBufferSource buffers, int light) {
         ShipDesign design = ship.design();
+        float yaw = Mth.rotLerp(partialTick, ship.yRotO, ship.getYRot());
+        if (ship.cls.isLords() && ship.sinkingTicks() == 0) ghostSea(ship, design, yaw, ship.tickCount + partialTick, pose, buffers);
         if (ship.isAnchored()) {
             // real blocks now: only the health bar
             if (entityRenderDispatcher.distanceToSqr(ship) < 128 * 128) renderBar(ship, design, pose, buffers);
             return;
         }
-        float yaw = Mth.rotLerp(partialTick, ship.yRotO, ship.getYRot());
         float time = ship.tickCount + partialTick;
         int sinking = ship.sinkingTicks();
         int overlay = OverlayTexture.NO_OVERLAY;
@@ -140,7 +145,25 @@ public class ShipRenderer extends EntityRenderer<ShipEntity> {
 
         VertexConsumer vc = buffers.getBuffer(Sheets.cutoutBlockSheet());
         PoseStack.Pose last = pose.last();
-        for (Map.Entry<Integer, List<BakedQuad>> part : quads(ship.cls).entrySet()) {
+        if (ShipBuffers.usable(design)) {
+            // the biggest ships: from buffers on the graphics card, one draw per part
+            for (Map.Entry<Integer, com.mojang.blaze3d.vertex.VertexBuffer> part : ShipBuffers.parts(design).entrySet()) {
+                int g = part.getKey();
+                if (g >= 100 && ship.cannonMissing(g - 100)) continue;
+                if (g >= 1 && g < 100) {
+                    float t = ship.mastFall(g - 1, partialTick);
+                    if (t >= 0.0F) {
+                        if (t > 70.0F || g - 1 >= design.mastBases.size()) continue;
+                        pose.pushPose();
+                        fallPose(pose, design.mastBases.get(g - 1), g, t);
+                        ShipBuffers.draw(part.getValue(), pose.last());
+                        pose.popPose();
+                        continue;
+                    }
+                }
+                ShipBuffers.draw(part.getValue(), last);
+            }
+        } else for (Map.Entry<Integer, List<BakedQuad>> part : quads(ship.cls).entrySet()) {
             int g = part.getKey();
             if (g >= 100 && ship.cannonMissing(g - 100)) continue;
             if (g >= 1 && g < 100) {
@@ -148,14 +171,8 @@ public class ShipRenderer extends EntityRenderer<ShipEntity> {
                 if (t >= 0.0F) {
                     // The mast breaks at the deck and goes over the side, then sinks.
                     if (t > 70.0F || g - 1 >= design.mastBases.size()) continue;
-                    BlockPos base = design.mastBases.get(g - 1);
-                    float k = Mth.clamp(t / 30.0F, 0.0F, 1.0F);
-                    float angle = 92.0F * k * k;
-                    float side = (g % 2 == 0) ? 1.0F : -1.0F;
                     pose.pushPose();
-                    pose.translate(base.getX(), base.getY() + 1.0, base.getZ());
-                    pose.mulPose(Axis.ZP.rotationDegrees(angle * side));
-                    pose.translate(-base.getX(), -(base.getY() + 1.0) - Math.max(0.0F, t - 30.0F) * 0.12F, -base.getZ());
+                    fallPose(pose, design.mastBases.get(g - 1), g, t);
                     PoseStack.Pose fallen = pose.last();
                     for (BakedQuad q : part.getValue()) {
                         float f = shade(q);
@@ -171,16 +188,17 @@ public class ShipRenderer extends EntityRenderer<ShipEntity> {
             }
         }
 
-        // The wheel, turning with the helm.
+        // The wheel, turning with the helm (the Lord's own: black, a skull of green light on its axle).
         if (design.wheel != null) {
             pose.pushPose();
             pose.translate(design.wheel.getX() - 0.5, design.wheel.getY(), design.wheel.getZ() - 0.5);
             var models = Minecraft.getInstance().getModelManager();
-            dispatcher.getModelRenderer().renderModel(pose.last(), vc, null, models.getModel(WHEEL_STAND), 1.0F, 1.0F, 1.0F, light, overlay);
+            boolean lordWheel = ship.cls.isLords();
+            dispatcher.getModelRenderer().renderModel(pose.last(), vc, null, models.getModel(lordWheel ? LORD_WHEEL_STAND : WHEEL_STAND), 1.0F, 1.0F, 1.0F, light, overlay);
             pose.translate(0.5, 18.5 / 16.0, 0.0);
             pose.mulPose(Axis.ZP.rotationDegrees(ship.wheelAngle(partialTick)));
             pose.translate(-0.5, -18.5 / 16.0, 0.0);
-            dispatcher.getModelRenderer().renderModel(pose.last(), vc, null, models.getModel(WHEEL), 1.0F, 1.0F, 1.0F, light, overlay);
+            dispatcher.getModelRenderer().renderModel(pose.last(), vc, null, models.getModel(lordWheel ? LORD_WHEEL : WHEEL), 1.0F, 1.0F, 1.0F, light, overlay);
             pose.popPose();
         }
 
@@ -214,6 +232,86 @@ public class ShipRenderer extends EntityRenderer<ShipEntity> {
 
         if (sinking == 0 && entityRenderDispatcher.distanceToSqr(ship) < 128 * 128) renderBar(ship, design, pose, buffers);
         super.render(ship, entityYaw, partialTick, pose, buffers, light);
+    }
+
+    /** A falling mast: it breaks at the deck and goes over the side, then sinks. */
+    private static void fallPose(PoseStack pose, BlockPos base, int g, float t) {
+        float k = Mth.clamp(t / 30.0F, 0.0F, 1.0F);
+        float angle = 92.0F * k * k;
+        float side = (g % 2 == 0) ? 1.0F : -1.0F;
+        pose.translate(base.getX(), base.getY() + 1.0, base.getZ());
+        pose.mulPose(Axis.ZP.rotationDegrees(angle * side));
+        pose.translate(-base.getX(), -(base.getY() + 1.0) - Math.max(0.0F, t - 30.0F) * 0.12F, -base.getZ());
+    }
+
+    // ------------------------------------------------------------------ the Lord's ghostly sea
+
+    private static final int RING_STEPS = 128;
+    private static final float[] RING_T = {0.0F, 0.12F, 0.3F, 0.55F, 1.0F}, RING_GLOW = {0.62F, 0.48F, 0.28F, 0.1F, 0.0F};
+    private static final Map<ShipClass, float[]> RINGS = new EnumMap<>(ShipClass.class);
+
+    /** How far the hull reaches at the waterline, by bearing from her centre (RING_STEPS bearings). */
+    private static float[] ringInner(ShipDesign d) {
+        synchronized (RINGS) {
+            return RINGS.computeIfAbsent(d.cls, c -> {
+                java.util.Set<Long> foot = new java.util.HashSet<>();
+                for (BlockPos p : d.positions) {
+                    if (p.getY() >= d.draft - 2 && p.getY() <= d.draft + 1) foot.add(((long) p.getX() << 32) ^ (p.getZ() & 0xFFFFFFFFL));
+                }
+                float cz = (d.minZ + d.maxZ) * 0.5F;
+                float[] r = new float[RING_STEPS];
+                for (int i = 0; i < RING_STEPS; i++) {
+                    double a = i * Math.PI * 2 / RING_STEPS;
+                    float far = 0.0F;
+                    for (float s = 0.0F; s < d.maxZ - d.minZ; s += 0.25F) {
+                        int x = Mth.floor(Math.sin(a) * s + 0.5), z = Mth.floor(cz + Math.cos(a) * s + 0.5);
+                        if (foot.contains(((long) x << 32) ^ (z & 0xFFFFFFFFL))) far = s;
+                    }
+                    r[i] = far + 0.6F;
+                }
+                return r;
+            });
+        }
+    }
+
+    /** Round her hull the sea turns pale and ghostly, almost luminous, fading out into the dark water around; slow
+     *  swells of light run outwards. Drawn flat on the water (her rocking does not tilt it), anchored or not. */
+    private static void ghostSea(ShipEntity ship, ShipDesign d, float yaw, float time, PoseStack pose, MultiBufferSource buffers) {
+        float[] inner = ringInner(d);
+        float cz = (d.minZ + d.maxZ) * 0.5F;
+        pose.pushPose();
+        pose.mulPose(Axis.YP.rotationDegrees(-yaw));
+        pose.translate(0.0, 0.07, 0.0);
+        Matrix4f m = pose.last().pose();
+        Matrix3f n = pose.last().normal();
+        VertexConsumer vc = buffers.getBuffer(RenderType.eyes(WHITE));
+        float width = 11.0F;
+        for (int i = 0; i < RING_STEPS; i++) {
+            int j = (i + 1) % RING_STEPS;
+            double a0 = i * Math.PI * 2 / RING_STEPS, a1 = j * Math.PI * 2 / RING_STEPS;
+            for (int k = 0; k + 1 < RING_T.length; k++) {
+                float r00 = inner[i] + RING_T[k] * width, r01 = inner[i] + RING_T[k + 1] * width;
+                float r10 = inner[j] + RING_T[k] * width, r11 = inner[j] + RING_T[k + 1] * width;
+                float g0 = glow(RING_GLOW[k], RING_T[k], time, a0), g1 = glow(RING_GLOW[k + 1], RING_T[k + 1], time, a0);
+                float h0 = glow(RING_GLOW[k], RING_T[k], time, a1), h1 = glow(RING_GLOW[k + 1], RING_T[k + 1], time, a1);
+                seaVertex(vc, m, n, (float) Math.sin(a0) * r00, cz + (float) Math.cos(a0) * r00, g0);
+                seaVertex(vc, m, n, (float) Math.sin(a0) * r01, cz + (float) Math.cos(a0) * r01, g1);
+                seaVertex(vc, m, n, (float) Math.sin(a1) * r11, cz + (float) Math.cos(a1) * r11, h1);
+                seaVertex(vc, m, n, (float) Math.sin(a1) * r10, cz + (float) Math.cos(a1) * r10, h0);
+            }
+        }
+        pose.popPose();
+    }
+
+    private static float glow(float base, float t, float time, double a) {
+        float swell = 0.78F + 0.22F * Mth.sin(time * 0.07F - t * 9.0F + (float) a * 3.0F);
+        return base * swell;
+    }
+
+    private static void seaVertex(VertexConsumer vc, Matrix4f m, Matrix3f n, float x, float z, float g) {
+        // the Lord's sea-green (his aura), added to the water: brighter where it is strong
+        vc.vertex(m, x, 0.0F, z).color(g * 0.36F, g * 0.95F, g * 0.86F, 1.0F).uv(0.5F, 0.5F).overlayCoords(OverlayTexture.NO_OVERLAY)
+                .uv2(0xF000F0).normal(n, 0.0F, 1.0F, 0.0F).endVertex();
     }
 
     /** Name and health bar above the masts, always facing the camera. */

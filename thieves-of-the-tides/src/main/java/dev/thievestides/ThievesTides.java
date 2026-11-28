@@ -146,6 +146,9 @@ public class ThievesTides {
             BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(3.0F, 3.0F).sound(SoundType.WOOD).noOcclusion()));
     public static final RegistryObject<Block> SHIP_WHEEL = BLOCKS.register("ship_wheel", () -> new ShipWheelBlock(
             BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.0F, 5.0F).sound(SoundType.WOOD).noOcclusion()));
+    /** The wheel of the Lord of the Seas' flagship: black wood and iron, a skull of green light on its axle. */
+    public static final RegistryObject<Block> LORD_WHEEL = BLOCKS.register("lord_wheel", () -> new ShipWheelBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(2.0F, 5.0F).sound(SoundType.WOOD).noOcclusion().lightLevel(s -> 7)));
     /** The war table of a legendary Navy fortress: unbreakable, never dropped, never crafted. */
     public static final RegistryObject<Block> WAR_TABLE = BLOCKS.register("war_table", () -> new dev.thievestides.block.WarTableBlock(
             BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(-1.0F, 3600000.0F).noLootTable().sound(SoundType.WOOD)
@@ -190,6 +193,7 @@ public class ThievesTides {
     // ------------------------------------------------------------------ items
     public static final RegistryObject<Item> CANNON_ITEM = ITEMS.register("pirate_cannon", () -> new BlockItem(CANNON.get(), new Item.Properties()));
     public static final RegistryObject<Item> SHIP_WHEEL_ITEM = ITEMS.register("ship_wheel", () -> new BlockItem(SHIP_WHEEL.get(), new Item.Properties()));
+    public static final RegistryObject<Item> LORD_WHEEL_ITEM = ITEMS.register("lord_wheel", () -> new BlockItem(LORD_WHEEL.get(), new Item.Properties().rarity(net.minecraft.world.item.Rarity.EPIC)));
     public static final RegistryObject<Item> WAR_TABLE_ITEM = ITEMS.register("war_table", () -> new BlockItem(WAR_TABLE.get(), new Item.Properties()));
     public static final RegistryObject<Item> DOUBLOON_PILE_ITEM = ITEMS.register("treasure_pile", () -> new BlockItem(DOUBLOON_PILE.get(), new Item.Properties()));
     public static final RegistryObject<Item> RUM_BARREL_ITEM = ITEMS.register("rum_barrel", () -> new BlockItem(RUM_BARREL.get(), new Item.Properties()));
@@ -296,7 +300,7 @@ public class ThievesTides {
             .icon(() -> new ItemStack(CAPTAIN_SABER.get()))
             .displayItems((params, out) -> {
                 for (RegistryObject<Item> item : new RegistryObject[]{PIRATE_SABER, NAVY_CUTLASS, CAPTAIN_SABER, GREAT_SABER, FLINTLOCK, MUSKET, CANNON_ITEM,
-                        CANNONBALL_ITEM, SHIP_WHEEL_ITEM, RUM, DOUBLOON, LOGBOOK, WANTED_POSTER, MEDALLION, PIRATE_EGG, GUNNER_EGG, CAPTAIN_EGG, CORSAIR_EGG,
+                        CANNONBALL_ITEM, SHIP_WHEEL_ITEM, LORD_WHEEL_ITEM, RUM, DOUBLOON, LOGBOOK, WANTED_POSTER, MEDALLION, PIRATE_EGG, GUNNER_EGG, CAPTAIN_EGG, CORSAIR_EGG,
                         MARINE_EGG, SWORDSMAN_EGG, OFFICER_EGG, COMMANDER_EGG, MERCHANT_EGG, COPIX_EGG, SEA_LORD_EGG, TRADER_EGG, DOUBLOON_PILE_ITEM, RUM_BARREL_ITEM, ROPE_COIL_ITEM, HANGING_CAGE_ITEM,
                         FISHING_NET_ITEM, BOUNTY_POSTER_ITEM, PIANO_ITEM, TAVERN_TABLE_ITEM, TAVERN_CHAIR_ITEM, BAR_STOOL_ITEM, TAVERN_BENCH_ITEM, COPIX_THRONE_ITEM}) {
                     out.accept(item.get());

@@ -370,6 +370,11 @@ public class SeaLordEntity extends Monster {
         }
     }
 
+    /** At the wheel of his ship (her helmsman): the model takes the helm pose. */
+    public boolean atHelm() {
+        return getVehicle() instanceof dev.thievestides.ship.ShipEntity ship && ship.isHelmsman(this);
+    }
+
     public int kegs() {
         return kegs;
     }
@@ -797,7 +802,7 @@ public class SeaLordEntity extends Monster {
         @Override
         public boolean canUse() {
             LivingEntity t = getTarget();
-            return t != null && t.isAlive();
+            return t != null && t.isAlive() && !isPassenger();        // at his wheel he sails: the fight is on the deck
         }
 
         @Override

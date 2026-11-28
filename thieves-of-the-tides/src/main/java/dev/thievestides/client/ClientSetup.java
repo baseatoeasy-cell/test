@@ -44,6 +44,8 @@ public final class ClientSetup {
         event.register(CannonRenderer.BARREL);
         event.register(ShipRenderer.WHEEL_STAND);
         event.register(ShipRenderer.WHEEL);
+        event.register(ShipRenderer.LORD_WHEEL_STAND);
+        event.register(ShipRenderer.LORD_WHEEL);
     }
 
     @SubscribeEvent

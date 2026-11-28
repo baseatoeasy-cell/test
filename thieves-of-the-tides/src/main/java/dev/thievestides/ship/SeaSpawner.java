@@ -103,7 +103,7 @@ public final class SeaSpawner {
 
     public static boolean canSail(ServerLevel level, ShipClass cls, int x, int z) {
         int sea = level.getSeaLevel();
-        int depth = cls.length >= 30 ? 4 : 3;
+        int depth = ShipDesign.get(cls).draft + 1;          // (3 or 4 for the usual ships, 11 for the Lord's)
         int r = cls.length / 2 + 2;
         for (int dx = -r; dx <= r; dx += 3) {
             for (int dz = -r; dz <= r; dz += 3) {
@@ -150,6 +150,19 @@ public final class SeaSpawner {
         return ship;
     }
 
+    /** /tides sealord ship: his flagship, out on deep water ahead of the player (never met by chance). */
+    @Nullable
+    public static ShipEntity spawnLordsShip(ServerLevel level, ServerPlayer player) {
+        net.minecraft.world.phys.Vec3 look = player.getLookAngle();
+        double h = Math.max(0.01, Math.sqrt(look.x * look.x + look.z * look.z));
+        for (int d = 80; d <= 160; d += 20) {
+            int x = player.getBlockX() + (int) (look.x / h * d), z = player.getBlockZ() + (int) (look.z / h * d);
+            if (canSail(level, ShipClass.SEA_LORD_SHIP, x, z)) return spawnShip(level, ShipClass.SEA_LORD_SHIP, x, z, player);
+        }
+        BlockPos spot = findWater(level, player, ShipClass.SEA_LORD_SHIP, 70, 180);
+        return spot == null ? null : spawnShip(level, ShipClass.SEA_LORD_SHIP, spot.getX(), spot.getZ(), player);
+    }
+
     /** The pirates sent after a player: at sea a fighting ship, on the coast a ship that lands the party. */
     @Nullable
     public static ShipEntity spawnHunter(ServerLevel level, ServerPlayer player, ShipClass cls, PirateRaids.Party party, boolean raid) {
@@ -182,6 +195,9 @@ public final class SeaSpawner {
             case NAVY_FRIGATE -> add(crew, ThievesTides.NAVY_OFFICER.get(), 1, ThievesTides.MARINE.get(), 5, ThievesTides.NAVY_SWORDSMAN.get(), 4);
             case NAVY_MAN_OF_WAR -> add(crew, ThievesTides.NAVY_COMMANDER.get(), 1, ThievesTides.NAVY_OFFICER.get(), 1,
                     ThievesTides.MARINE.get(), 8, ThievesTides.NAVY_SWORDSMAN.get(), 6);
+            // the Lord at his wheel, his two Grand Corsairs, his captains, gunners and a deck full of pirates
+            case SEA_LORD_SHIP -> add(crew, ThievesTides.SEA_LORD.get(), 1, ThievesTides.GRAND_CORSAIR.get(), 2, ThievesTides.PIRATE_CAPTAIN.get(), 3,
+                    ThievesTides.PIRATE_GUNNER.get(), 8, ThievesTides.PIRATE.get(), 10);
         }
         return crew;
     }
