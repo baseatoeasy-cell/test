@@ -717,7 +717,7 @@ public class SeaLordEntity extends Monster {
     protected void dropCustomDeathLoot(DamageSource src, int looting, boolean byPlayer) {
         super.dropCustomDeathLoot(src, looting, byPlayer);
         // his tricorne: a trophy to wear
-        net.minecraft.world.entity.item.ItemEntity hat = spawnAtLocation(new net.minecraft.world.item.ItemStack(ThievesTides.LORD_HAT.get()), 4.0F);
+        net.minecraft.world.entity.item.ItemEntity hat = spawnAtLocation(new net.minecraft.world.item.ItemStack(dev.thievestides.ThievesTides.LORD_HAT.get()), 4.0F);
         if (hat != null) hat.setExtendedLifetime();
     }
 

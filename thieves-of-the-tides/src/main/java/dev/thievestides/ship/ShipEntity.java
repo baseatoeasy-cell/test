@@ -1031,7 +1031,10 @@ public class ShipEntity extends Entity {
 
     public int prisonersAboard() {
         int n = 0;
-        if (level() instanceof ServerLevel sl) for (UUID id : prisonerIds) if (sl.getEntity(id) instanceof Entity e && e.isAlive()) n++;
+        if (level() instanceof ServerLevel sl) for (UUID id : prisonerIds) {
+            Entity e = sl.getEntity(id);
+            if (e != null && e.isAlive()) n++;
+        }
         return n;
     }
 
