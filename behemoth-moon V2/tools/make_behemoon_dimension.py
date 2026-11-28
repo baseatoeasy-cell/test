@@ -477,7 +477,8 @@ def underground():
         "lunar_coal_ore": two_rock_ore("lunar_coal", 16),
         # v2.14.0: the Behemoth's shards lie in every land (common), the heliorite deep down (rare: kit Héliorite)
         "behemoth_ore": two_rock_ore("behemoth", 6),
-        "heliorite_ore": {"type": "minecraft:ore", "config": {"size": 2, "discard_chance_on_air_exposure": 0.0, "targets": [
+        # 1 or 2 blocks around the chosen point, each only where the deep lunar stone is (scattered, as the ancient debris)
+        "heliorite_ore": {"type": "minecraft:scattered_ore", "config": {"size": 2, "discard_chance_on_air_exposure": 0.0, "targets": [
             {"target": {"predicate_type": "minecraft:block_match", "block": f"{MOD}:deep_lunar_stone"}, "state": state("deep_heliorite_ore")}]}},
         "ancient_debris": {"type": "minecraft:ore", "config": {"size": 3, "discard_chance_on_air_exposure": 0.5, "targets": [
             {"target": {"predicate_type": "minecraft:block_match", "block": f"{MOD}:{rock}"}, "state": {"Name": "minecraft:ancient_debris"}}
@@ -655,7 +656,9 @@ def placed():
         "ember_vein": ("ember_vein", [{"type": "minecraft:count", "count": 6}, SQUARE, height(-64, -24), BIOME]),
         "lunar_coal_ore": ("lunar_coal_ore", [{"type": "minecraft:count", "count": 18}, SQUARE, trapezoid(-64, 128), BIOME]),
         "behemoth_ore": ("behemoth_ore", [{"type": "minecraft:count", "count": 12}, SQUARE, height(-60, 96), BIOME]),
-        "heliorite_ore": ("heliorite_ore", [rarity(40), SQUARE, height(-58, -48), BIOME]),
+        # the kit's 1 in 40 chunks gave none in the smoke test's ~800 chunks (the giant caves and the lava fill that depth):
+        # 1 in 10, from Y -60 to -40
+        "heliorite_ore": ("heliorite_ore", [rarity(10), SQUARE, height(-60, -40), BIOME]),
         "ancient_debris": ("ancient_debris", [{"type": "minecraft:count", "count": 2}, SQUARE, height(-64, -8), BIOME]),
         "vale_lava_to_water": ("vale_lava_to_water", [BIOME]),
         "vale_cave_floor": ("vale_cave_floor", cave_floor(70)),
