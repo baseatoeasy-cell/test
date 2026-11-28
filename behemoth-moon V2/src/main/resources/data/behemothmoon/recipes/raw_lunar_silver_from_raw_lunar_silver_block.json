@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "behemothmoon:raw_lunar_silver_block"
+    }
+  ],
+  "result": {
+    "item": "behemothmoon:raw_lunar_silver",
+    "count": 9
+  },
+  "group": "raw_lunar_silver"
+}

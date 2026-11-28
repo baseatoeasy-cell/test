@@ -141,7 +141,9 @@ def blocks():
         write(path, tag)
     # the caves and canyons carve the moon's rock too
     path = os.path.join(tags, "overworld_carver_replaceables.json")
-    write(path, {"replace": False, "values": [f"{MOD}:{n}" for n in BLOCKS]})
+    tag = json.load(open(path)) if os.path.exists(path) else {"replace": False, "values": []}
+    tag["values"] += [f"{MOD}:{n}" for n in BLOCKS if f"{MOD}:{n}" not in tag["values"]]
+    write(path, tag)
 
 
 # ------------------------------------------------------------------ the dimension
@@ -215,6 +217,10 @@ def surface_rule():
                 cond(floor(add_depth=True), scorched),
             )),
         )),
+        # v2.12.0: the deep lunar stone, under Y = 0 (blended from -8 to +8), before the ores are laid in it
+        cond({"type": "minecraft:vertical_gradient", "random_name": f"{MOD}:deep_lunar_stone",
+              "true_at_and_below": {"absolute": -8}, "false_at_and_above": {"absolute": 8}},
+             block(f"{MOD}:deep_lunar_stone", axis="y")),
     )
 
 
@@ -392,6 +398,51 @@ def water_patch(tries, xz, y, provider):
                        "predicate": {"type": "minecraft:matching_blocks", "blocks": "minecraft:water"}}]}}}
 
 
+def two_rock_ore(name, size, discard=0.0):
+    """v2.12.0: an ore in both rocks - <name>_ore in the lunar stone, deep_<name>_ore in the deep lunar stone."""
+    return {"type": "minecraft:ore", "config": {"size": size, "discard_chance_on_air_exposure": discard, "targets": [
+        {"target": {"predicate_type": "minecraft:block_match", "block": f"{MOD}:lunar_stone"}, "state": state(f"{name}_ore")},
+        {"target": {"predicate_type": "minecraft:block_match", "block": f"{MOD}:deep_lunar_stone"}, "state": state(f"deep_{name}_ore")}]}}
+
+
+def rock_vein(block, size):
+    return {"type": "minecraft:ore", "config": {"size": size, "discard_chance_on_air_exposure": 0.0, "targets": [
+        {"target": {"predicate_type": "minecraft:block_match", "block": f"{MOD}:{rock}"}, "state": state(block)}
+        for rock in ("lunar_stone", "deep_lunar_stone")]}}
+
+
+def simple_provider(name, **props):
+    return {"type": "minecraft:simple_state_provider", "state": state(name, **props)}
+
+
+def underground():
+    """v2.12.0: the ores, the lichen, the geodes and the ember veins (the art director's kit)."""
+    return {
+        "selenite_ore": two_rock_ore("selenite", 6),
+        "lunar_silver_ore": two_rock_ore("lunar_silver", 9),
+        "sanguinite_ore": two_rock_ore("sanguinite", 7),
+        "ember_vein": rock_vein("ember_vein", 12),
+        "selenite_lichen": {"type": "minecraft:multiface_growth", "config": {
+            "block": f"{MOD}:selenite_lichen", "search_range": 6, "chance_of_spreading": 0.35, "can_place_on_floor": False,
+            "can_place_on_ceiling": True, "can_place_on_wall": True,
+            "can_be_placed_on": [f"{MOD}:lunar_stone", f"{MOD}:deep_lunar_stone"]}},
+        "crescent_geode": {"type": "minecraft:geode", "config": {
+            "blocks": {"filling_provider": simple_provider("minecraft:air"),
+                       "inner_layer_provider": simple_provider("crescent_geode"),
+                       "alternate_inner_layer_provider": simple_provider("crescent_geode"),
+                       "middle_layer_provider": simple_provider("polished_lunar_stone"),
+                       "outer_layer_provider": simple_provider("deep_lunar_stone", axis="y"),
+                       "inner_placements": [state("crescent_bud", facing="up", waterlogged="false")],
+                       "cannot_replace": "#minecraft:features_cannot_replace", "invalid_blocks": "#minecraft:geode_invalid_blocks"},
+            "layers": {"filling": 1.7, "inner_layer": 2.2, "middle_layer": 3.2, "outer_layer": 4.2},
+            "crack": {"generate_crack_chance": 0.9, "base_crack_size": 2.0, "crack_point_offset": 2},
+            "use_potential_placements_chance": 0.3, "use_alternate_layer0_chance": 0.0,
+            "placements_require_layer0_alternate": False,
+            "outer_wall_distance": uniform(4, 6), "distribution_points": uniform(3, 4), "point_offset": uniform(1, 2),
+            "min_gen_offset": -16, "max_gen_offset": 16, "noise_multiplier": 0.05, "invalid_blocks_threshold": 1}},
+    }
+
+
 def configured():
     jade_tree = tree("jade_log", {
         "type": "minecraft:cherry_trunk_placer", "base_height": 6, "height_rand_a": 2, "height_rand_b": 0,
@@ -525,11 +576,32 @@ def placed():
         "crescent_sand_bank": ("crescent_sand_bank", [{"type": "minecraft:count", "count": 2}, SQUARE, heightmap("OCEAN_FLOOR_WG"), UNDER_WATER, BIOME]),
         "moon_lily": ("moon_lily", [{"type": "minecraft:count", "count": 2}, SQUARE, heightmap("WORLD_SURFACE_WG"), BIOME]),
         "scarlet_magma_vent": ("scarlet_magma_vent", [{"type": "minecraft:count", "count": 3}, SQUARE, heightmap("WORLD_SURFACE_WG"), BIOME]),
+        # v2.12.0, under the lands: selenite shallow under the Vale, lunar silver under the Crescent's islands and seabeds,
+        # sanguinite deep under the Legion (most of it about the lava, under Y = -40), the lichen on the Vale's cave
+        # walls, the Crescent's geodes, the ember veins by the deep lava
+        "selenite_ore": ("selenite_ore", [{"type": "minecraft:count", "count": 7}, SQUARE, trapezoid(-24, 72), BIOME]),
+        "lunar_silver_ore": ("lunar_silver_ore", [{"type": "minecraft:count", "count": 10}, SQUARE, height(-40, 56), BIOME]),
+        "sanguinite_ore": ("sanguinite_ore", [{"type": "minecraft:count", "count": 6}, SQUARE, trapezoid(-80, 0), BIOME]),
+        "ember_vein": ("ember_vein", [{"type": "minecraft:count", "count": 5}, SQUARE, height(-64, -24), BIOME]),
+        "selenite_lichen": ("selenite_lichen", [{"type": "minecraft:count", "count": uniform(70, 110)}, SQUARE, height(-56, 56),
+                                                {"type": "minecraft:surface_relative_threshold_filter", "heightmap": "OCEAN_FLOOR_WG",
+                                                 "max_inclusive": -12}, BIOME]),
+        "crescent_geode": ("crescent_geode", [rarity(14), SQUARE, height(-50, 20), BIOME]),
     }
 
 
+def height(lo, hi):
+    return {"type": "minecraft:height_range", "height": {"type": "minecraft:uniform", "min_inclusive": {"absolute": lo},
+                                                         "max_inclusive": {"absolute": hi}}}
+
+
+def trapezoid(lo, hi):
+    return {"type": "minecraft:height_range", "height": {"type": "minecraft:trapezoid", "min_inclusive": {"absolute": lo},
+                                                         "max_inclusive": {"absolute": hi}}}
+
+
 def write_features():
-    for name, feature in configured().items():
+    for name, feature in list(configured().items()) + list(underground().items()):
         write(os.path.join(DATA, "worldgen", "configured_feature", "behemoon", name + ".json"), feature)
     for name, (feature, placement) in placed().items():
         write(os.path.join(DATA, "worldgen", "placed_feature", "behemoon", name + ".json"),
@@ -555,16 +627,18 @@ def biome(name, precipitation, temperature, downfall, sky, fog, water, water_fog
 def biomes():
     # v2.11.0: sky and fog colours from the art director's palettes (the day's middle and horizon): shaders read them
     biome("selenian_vale", True, 0.8, 0.5, 0x86C9D8, 0xBCEBDB, 0x2FD8C8, 0x0F6E66, 0x5FD39A, 0x3FBF8A,
-          features(s9=["jade_giant", "jade_tree", "vale_grass", "vale_tall_plants", "vale_flowers", "vale_water_plants", "vale_moon_pearls"]),
+          features(s6=["selenite_ore"], s7=["selenite_lichen"],
+                   s9=["jade_giant", "jade_tree", "vale_grass", "vale_tall_plants", "vale_flowers", "vale_water_plants", "vale_moon_pearls"]),
           music="minecraft:music.overworld.cherry_grove")  # v2.11.0: the Vale has its music (it rises at the arrival)
     biome("regolith_seas", False, 0.9, 0.0, 0xB19EBF, 0xE3B18E, 0x9B6BFF, 0x3A2070, 0x8A78A8, 0x8E5CD6,
-          features(s9=["crescent_sand_bank", "crescent_reef", "crescent_reef_glow", "lunar_vent", "crescent_tree", "violet_tuft",
+          features(s2=["crescent_geode"], s6=["lunar_silver_ore"], s9=["crescent_sand_bank", "crescent_reef", "crescent_reef_glow", "lunar_vent", "crescent_tree", "violet_tuft",
                        "moon_violet", "crescent_sea_plants", "moon_lily"]))
     ash = {"options": {"type": "minecraft:ash"}, "probability": 0.012}
     biome("scarlet_wastes", False, 2.0, 0.0, 0xB95348, 0xF6A16E, 0xB0221A, 0x3A0A08, 0x6B4A3A, 0x8A1A1A,
-          features(s1=["lava_lake_underground", "lava_lake_surface"], s9=["scarlet_magma_vent", "charred_tree", "ember_shrub", "ember_bloom"]), ash)
+          features(s1=["lava_lake_underground", "lava_lake_surface"], s6=["sanguinite_ore", "ember_vein"],
+                   s9=["scarlet_magma_vent", "charred_tree", "ember_shrub", "ember_bloom"]), ash)
     biome("scarlet_sea", False, 2.0, 0.0, 0x9F4D4E, 0xED966E, 0xB0221A, 0x3A0A08, 0x6B4A3A, 0x8A1A1A,
-          features(s9=["scarlet_magma_vent", "charred_tree", "ember_shrub", "ember_bloom"]), ash)
+          features(s6=["sanguinite_ore", "ember_vein"], s9=["scarlet_magma_vent", "charred_tree", "ember_shrub", "ember_bloom"]), ash)
 
 
 def main():
@@ -577,3 +651,8 @@ def main():
 
 if __name__ == "__main__":
     main()
+    # v2.12.0: the art director's kit goes over the procedural textures (logs, planks, lunar stone)
+    import apply_assets_kit
+    apply_assets_kit.main()
+    import make_behemoon_sets  # v2.12.0: the materials' loot, recipes, tags and names
+    make_behemoon_sets.main()

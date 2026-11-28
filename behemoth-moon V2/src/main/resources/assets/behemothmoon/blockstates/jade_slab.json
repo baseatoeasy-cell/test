@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "behemothmoon:block/jade_slab"
+    },
+    "type=double": {
+      "model": "behemothmoon:block/jade_planks"
+    },
+    "type=top": {
+      "model": "behemothmoon:block/jade_slab_top"
+    }
+  }
+}

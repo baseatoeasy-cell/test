@@ -567,6 +567,7 @@ public final class BehemoonSky {
         }
         boolean shaders = shaders();
         shadersNow = shaders;
+        RenderSystem.resetTextureMatrix(); // the glint program reads it (left over from an enchanted item, it would slide)
         float timeOfDay = level.getTimeOfDay(partial);
         float night = nightFactor(level, partial);
         float clear = 1.0F - level.getRainLevel(partial);
@@ -609,7 +610,11 @@ public final class BehemoonSky {
             // the far galaxies first, the band over them (v2.11.2: under Complementary the band seemed cut along a
             // straight line beside the orange galaxy, as if its square hid what was drawn before it)
             if (!off("nogalaxies")) {
-                draw(galaxyBuffer, GALAXY, turning, projection, 1.0F, 1.0F, 1.0F, dark * (shaders ? 0.5F : 0.75F));
+                if (glint()) {
+                    galaxies(turning, dark * 0.5F);
+                } else {
+                    draw(galaxyBuffer, GALAXY, turning, projection, 1.0F, 1.0F, 1.0F, dark * (shaders ? 0.5F : 0.75F));
+                }
             }
             if (!off("nonebula")) {
                 draw(nebulaBuffer, NEBULA, turning, projection, tint[0], tint[1], tint[2], nebula);
@@ -661,8 +666,8 @@ public final class BehemoonSky {
 
         // 5. shooting stars (in the camera's sky, not the turning one)
         if (dark > 0.005F && !METEORS.isEmpty() && !off("nometeors")) {
-            RenderSystem.setShader(BehemoonSky::layerShader);
-            primeBlend(layerShader());
+            RenderSystem.setShader(BehemoonSky::meteorShader);
+            primeBlend(meteorShader());
             additive();
             meteors(pose.last().pose(), dark, partial);
         }
@@ -943,7 +948,44 @@ public final class BehemoonSky {
      * leaves them as they are. The suns, the moons and the Overworld keep the shader pack's handling.
      */
     static net.minecraft.client.renderer.ShaderInstance layerShader() {
+        if (glint()) {
+            return GameRenderer.getRendertypeGlintShader();
+        }
         return softShader != null && !off("irislayers") ? softShader : texShader();
+    }
+
+    /**
+     * v2.11.4, second try: under Oculus our own shader is not drawn at all (Iris only lets its own programs write into
+     * the shader pack's buffers - the captures showed an empty sky). The deep sky's layers go through the shader pack's
+     * program for the enchantment glint instead (gbuffers_armor_glint): the texture times the colour, nothing else -
+     * no sun, no moon, no fog, no darkening - and its colour comes from the shader colour alone (setShaderColor).
+     * Test switch: -Dbehemothmoon.sky.debug=irislayers puts them back on the shader pack's textured sky.
+     */
+    static boolean glint() {
+        return shadersNow && !off("irislayers");
+    }
+
+    /** The shooting stars: the sky's own shader, or under shaders the shader pack's textured sky (as in 2.11.3). */
+    static net.minecraft.client.renderer.ShaderInstance meteorShader() {
+        return shadersNow ? texShader() : layerShader();
+    }
+
+    /** The two far galaxies one by one, each with its colour (under shaders: the glint program has no vertex colour). */
+    private static void galaxies(Matrix4f turning, float a) {
+        if (a < 0.003F) {
+            return;
+        }
+        texture(GALAXY);
+        RenderSystem.setShader(BehemoonSky::layerShader);
+        BufferBuilder b = Tesselator.getInstance().getBuilder();
+        for (float[] g : GALAXIES) {
+            float l = Mth.sqrt(g[0] * g[0] + g[1] * g[1] + g[2] * g[2]);
+            RenderSystem.setShaderColor(g[4], g[5], g[6], Mth.sqrt(a));
+            b.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
+            billboard(b, turning, g[0] / l, g[1] / l, g[2] / l, g[3], 0, 0, 1, 1, 1.0F, 1.0F, 1.0F, 1.0F);
+            BufferUploader.drawWithShader(b.end());
+        }
+        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
     }
 
     private static void draw(@Nullable VertexBuffer buffer, ResourceLocation tex, Matrix4f m, Matrix4f projection, float r, float g, float b, float a) {
@@ -951,7 +993,7 @@ public final class BehemoonSky {
             return;
         }
         texture(tex);
-        RenderSystem.setShaderColor(r, g, b, a);
+        RenderSystem.setShaderColor(r, g, b, glint() ? Mth.sqrt(a) : a);
         buffer.bind();
         buffer.drawWithShader(m, projection, layerShader());
         VertexBuffer.unbind();
@@ -1075,7 +1117,11 @@ public final class BehemoonSky {
         int i = novaStar;
         billboard(b, turning, STAR_DIR[i * 3], STAR_DIR[i * 3 + 1], STAR_DIR[i * 3 + 2], STAR_SIZE[i] + flare * 1.6F,
                 0, 0, 1, 1, 1.0F, 0.96F, 0.9F, flare * dark);
+        if (glint()) { // the glint program has no vertex colour
+            RenderSystem.setShaderColor(1.0F, 0.96F, 0.9F, Mth.sqrt(flare * dark));
+        }
         BufferUploader.drawWithShader(b.end());
+        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
     }
 
     private static void moon(PoseStack pose, int i, float timeOfDay, double days, float shown) {

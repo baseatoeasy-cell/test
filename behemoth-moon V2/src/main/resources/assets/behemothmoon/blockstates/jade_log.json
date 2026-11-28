@@ -1,16 +1,16 @@
 {
   "variants": {
+    "axis=x": {
+      "model": "behemothmoon:block/jade_log_horizontal",
+      "x": 90,
+      "y": 90
+    },
     "axis=y": {
       "model": "behemothmoon:block/jade_log"
     },
     "axis=z": {
-      "model": "behemothmoon:block/jade_log",
+      "model": "behemothmoon:block/jade_log_horizontal",
       "x": 90
-    },
-    "axis=x": {
-      "model": "behemothmoon:block/jade_log",
-      "x": 90,
-      "y": 90
     }
   }
 }

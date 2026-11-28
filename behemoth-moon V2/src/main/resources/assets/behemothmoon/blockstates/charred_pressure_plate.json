@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "behemothmoon:block/charred_pressure_plate"
+    },
+    "powered=true": {
+      "model": "behemothmoon:block/charred_pressure_plate_down"
+    }
+  }
+}

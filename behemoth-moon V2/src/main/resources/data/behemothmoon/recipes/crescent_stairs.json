@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "P  ",
+    "PP ",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "behemothmoon:crescent_planks"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:crescent_stairs",
+    "count": 4
+  },
+  "group": "wooden_stairs"
+}

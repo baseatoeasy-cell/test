@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "behemothmoon:lunar_stone"
+  },
+  "result": "behemothmoon:polished_lunar_stone",
+  "count": 1
+}

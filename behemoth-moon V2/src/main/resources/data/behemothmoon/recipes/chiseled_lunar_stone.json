@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "S",
+    "S"
+  ],
+  "key": {
+    "S": {
+      "item": "behemothmoon:lunar_stone_bricks"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:chiseled_lunar_stone",
+    "count": 1
+  }
+}

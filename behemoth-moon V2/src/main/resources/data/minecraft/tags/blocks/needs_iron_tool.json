@@ -2,6 +2,13 @@
   "replace": false,
   "values": [
     "behemothmoon:selenite",
-    "behemothmoon:selenian_meteorite"
+    "behemothmoon:selenian_meteorite",
+    "behemothmoon:selenite_ore",
+    "behemothmoon:deep_selenite_ore",
+    "behemothmoon:lunar_silver_ore",
+    "behemothmoon:deep_lunar_silver_ore",
+    "behemothmoon:selenite_block",
+    "behemothmoon:lunar_silver_block",
+    "behemothmoon:raw_lunar_silver_block"
   ]
 }

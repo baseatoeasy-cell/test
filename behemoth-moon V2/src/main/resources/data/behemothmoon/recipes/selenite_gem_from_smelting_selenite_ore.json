@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "blocks",
+  "ingredient": {
+    "item": "behemothmoon:selenite_ore"
+  },
+  "result": "behemothmoon:selenite_gem",
+  "experience": 1.0,
+  "cookingtime": 200
+}

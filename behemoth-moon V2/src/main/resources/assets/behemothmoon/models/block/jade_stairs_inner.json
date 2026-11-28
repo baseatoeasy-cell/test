@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "behemothmoon:block/jade_planks",
+    "side": "behemothmoon:block/jade_planks",
+    "top": "behemothmoon:block/jade_planks"
+  }
+}

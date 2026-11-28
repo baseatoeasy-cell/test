@@ -3,6 +3,9 @@
   "values": [
     "behemothmoon:jade_log",
     "behemothmoon:crescent_log",
-    "behemothmoon:charred_log"
+    "behemothmoon:charred_log",
+    "behemothmoon:stripped_jade_log",
+    "behemothmoon:stripped_crescent_log",
+    "behemothmoon:stripped_charred_log"
   ]
 }

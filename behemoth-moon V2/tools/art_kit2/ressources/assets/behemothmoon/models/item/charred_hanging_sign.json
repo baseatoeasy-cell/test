@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "behemothmoon:item/charred_hanging_sign_item"
+  }
+}

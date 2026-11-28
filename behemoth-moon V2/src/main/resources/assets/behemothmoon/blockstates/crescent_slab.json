@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "behemothmoon:block/crescent_slab"
+    },
+    "type=double": {
+      "model": "behemothmoon:block/crescent_planks"
+    },
+    "type=top": {
+      "model": "behemothmoon:block/crescent_slab_top"
+    }
+  }
+}

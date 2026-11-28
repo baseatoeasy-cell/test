@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "III",
+    "III",
+    "III"
+  ],
+  "key": {
+    "I": {
+      "item": "behemothmoon:raw_sanguinite"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:raw_sanguinite_block",
+    "count": 1
+  }
+}

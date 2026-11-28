@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "behemothmoon:block/charred_slab"
+    },
+    "type=double": {
+      "model": "behemothmoon:block/charred_planks"
+    },
+    "type=top": {
+      "model": "behemothmoon:block/charred_slab_top"
+    }
+  }
+}

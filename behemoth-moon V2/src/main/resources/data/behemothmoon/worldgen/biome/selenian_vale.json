@@ -38,8 +38,12 @@
     [],
     [],
     [],
-    [],
-    [],
+    [
+      "behemothmoon:behemoon/selenite_ore"
+    ],
+    [
+      "behemothmoon:behemoon/selenite_lichen"
+    ],
     [],
     [
       "behemothmoon:behemoon/jade_giant",

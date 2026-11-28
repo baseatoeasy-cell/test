@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "behemothmoon:block/deep_lunar_silver_ore"
+  }
+}

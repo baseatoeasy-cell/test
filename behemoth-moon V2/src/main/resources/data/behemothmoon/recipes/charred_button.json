@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    {
+      "item": "behemothmoon:charred_planks"
+    }
+  ],
+  "result": {
+    "item": "behemothmoon:charred_button",
+    "count": 1
+  },
+  "group": "wooden_button"
+}

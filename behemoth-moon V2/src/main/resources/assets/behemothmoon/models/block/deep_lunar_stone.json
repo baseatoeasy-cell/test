@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "behemothmoon:block/deep_lunar_stone_top",
+    "side": "behemothmoon:block/deep_lunar_stone"
+  }
+}

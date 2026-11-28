@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "behemothmoon:block/jade_log_top",
+    "side": "behemothmoon:block/jade_log"
+  }
+}

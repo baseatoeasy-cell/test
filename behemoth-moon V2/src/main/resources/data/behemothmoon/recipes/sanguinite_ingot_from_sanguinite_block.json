@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "behemothmoon:sanguinite_block"
+    }
+  ],
+  "result": {
+    "item": "behemothmoon:sanguinite_ingot",
+    "count": 9
+  },
+  "group": "sanguinite_ingot"
+}

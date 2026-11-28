@@ -1,0 +1,1082 @@
+{
+  "name": "lunar_silver_armor",
+  "texture_size": [
+    128,
+    128
+  ],
+  "units": "model_pixels",
+  "coordinates": "Mojang Y down; coordinates local to parent",
+  "texture": "behemothmoon:textures/models/armor/lunar_silver_armor.png",
+  "glow": "behemothmoon:textures/models/armor/lunar_silver_armor_glow.png",
+  "parts": [
+    {
+      "name": "head",
+      "parent": null,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "slot": null,
+      "cubes": []
+    },
+    {
+      "name": "hat",
+      "parent": null,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "slot": null,
+      "cubes": []
+    },
+    {
+      "name": "body",
+      "parent": null,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "slot": null,
+      "cubes": []
+    },
+    {
+      "name": "right_arm",
+      "parent": null,
+      "pivot": [
+        -5,
+        2,
+        0
+      ],
+      "slot": null,
+      "cubes": []
+    },
+    {
+      "name": "left_arm",
+      "parent": null,
+      "pivot": [
+        5,
+        2,
+        0
+      ],
+      "slot": null,
+      "cubes": []
+    },
+    {
+      "name": "right_leg",
+      "parent": null,
+      "pivot": [
+        -1.9,
+        12,
+        0
+      ],
+      "slot": null,
+      "cubes": []
+    },
+    {
+      "name": "left_leg",
+      "parent": null,
+      "pivot": [
+        1.9,
+        12,
+        0
+      ],
+      "slot": null,
+      "cubes": []
+    },
+    {
+      "name": "head_helmet",
+      "parent": "head",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "slot": "helmet",
+      "cubes": [
+        {
+          "name": "calotte",
+          "uv": [
+            1,
+            18
+          ],
+          "origin": [
+            -4.5,
+            -8.9,
+            -4.5
+          ],
+          "size": [
+            9,
+            2,
+            9
+          ]
+        },
+        {
+          "name": "sommet",
+          "uv": [
+            95,
+            31
+          ],
+          "origin": [
+            -3.5,
+            -9.25,
+            -3.25
+          ],
+          "size": [
+            7,
+            1,
+            7
+          ]
+        },
+        {
+          "name": "nuque",
+          "uv": [
+            45,
+            42
+          ],
+          "origin": [
+            -4.5,
+            -7.8,
+            3.65
+          ],
+          "size": [
+            9,
+            7,
+            1
+          ]
+        },
+        {
+          "name": "bande arrière",
+          "uv": [
+            25,
+            75
+          ],
+          "origin": [
+            -3.5,
+            -4.6,
+            4.16
+          ],
+          "size": [
+            7,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "joue_r",
+          "uv": [
+            51,
+            1
+          ],
+          "origin": [
+            -5,
+            -8,
+            -3.8
+          ],
+          "size": [
+            1,
+            7,
+            8
+          ]
+        },
+        {
+          "name": "garde joue_r",
+          "uv": [
+            17,
+            75
+          ],
+          "origin": [
+            -4.8,
+            -2.9,
+            -4.7
+          ],
+          "size": [
+            2,
+            2,
+            1
+          ]
+        },
+        {
+          "name": "joue_l",
+          "uv": [
+            31,
+            1
+          ],
+          "origin": [
+            4,
+            -8,
+            -3.8
+          ],
+          "size": [
+            1,
+            7,
+            8
+          ]
+        },
+        {
+          "name": "garde joue_l",
+          "uv": [
+            9,
+            75
+          ],
+          "origin": [
+            2.8,
+            -2.9,
+            -4.7
+          ],
+          "size": [
+            2,
+            2,
+            1
+          ]
+        },
+        {
+          "name": "bandeau",
+          "uv": [
+            71,
+            69
+          ],
+          "origin": [
+            -4.5,
+            -7.6,
+            -4.85
+          ],
+          "size": [
+            9,
+            2,
+            1
+          ]
+        },
+        {
+          "name": "ornement du front",
+          "uv": [
+            61,
+            69
+          ],
+          "origin": [
+            -1.5,
+            -8.0,
+            -5.25
+          ],
+          "size": [
+            3,
+            3,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "name": "body_chestplate",
+      "parent": "body",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "slot": "chestplate",
+      "cubes": [
+        {
+          "name": "cuirasse",
+          "uv": [
+            1,
+            1
+          ],
+          "origin": [
+            -4.5,
+            0,
+            -2.47
+          ],
+          "size": [
+            9,
+            10,
+            5
+          ]
+        },
+        {
+          "name": "haut du dos",
+          "uv": [
+            1,
+            61
+          ],
+          "origin": [
+            -4.0,
+            0.9,
+            2.15
+          ],
+          "size": [
+            8,
+            5,
+            1
+          ]
+        },
+        {
+          "name": "bas du dos",
+          "uv": [
+            71,
+            61
+          ],
+          "origin": [
+            -3.0,
+            5.5,
+            2.22
+          ],
+          "size": [
+            6,
+            3,
+            1
+          ]
+        },
+        {
+          "name": "buste argent",
+          "uv": [
+            21,
+            61
+          ],
+          "origin": [
+            -3.5,
+            0.6,
+            -3.24
+          ],
+          "size": [
+            7,
+            5,
+            1
+          ]
+        },
+        {
+          "name": "bordure inclinée haute",
+          "uv": [
+            103,
+            69
+          ],
+          "origin": [
+            -3.9,
+            0.8,
+            -3.74
+          ],
+          "size": [
+            2,
+            2,
+            1
+          ]
+        },
+        {
+          "name": "chevron bas",
+          "uv": [
+            119,
+            69
+          ],
+          "origin": [
+            -2.8,
+            2.4,
+            -3.81
+          ],
+          "size": [
+            2,
+            2,
+            1
+          ]
+        },
+        {
+          "name": "bordure inclinée haute",
+          "uv": [
+            111,
+            69
+          ],
+          "origin": [
+            1.9,
+            0.8,
+            -3.74
+          ],
+          "size": [
+            2,
+            2,
+            1
+          ]
+        },
+        {
+          "name": "chevron bas",
+          "uv": [
+            1,
+            75
+          ],
+          "origin": [
+            0.8,
+            2.4,
+            -3.81
+          ],
+          "size": [
+            2,
+            2,
+            1
+          ]
+        },
+        {
+          "name": "agrafe du Croissant",
+          "uv": [
+            59,
+            61
+          ],
+          "origin": [
+            -1.35,
+            0.7,
+            -4.32
+          ],
+          "size": [
+            4,
+            4,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "name": "right_arm_chestplate",
+      "parent": "right_arm",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "slot": "chestplate",
+      "cubes": [
+        {
+          "name": "sous épaulette",
+          "uv": [
+            51,
+            31
+          ],
+          "origin": [
+            -3.5,
+            -1.45,
+            -2.5
+          ],
+          "size": [
+            5,
+            4,
+            5
+          ]
+        },
+        {
+          "name": "épaulette",
+          "uv": [
+            27,
+            31
+          ],
+          "origin": [
+            -3.8,
+            -2.25,
+            -3
+          ],
+          "size": [
+            5,
+            3,
+            6
+          ]
+        },
+        {
+          "name": "crête épaulière",
+          "uv": [
+            67,
+            52
+          ],
+          "origin": [
+            -3.35,
+            -3.15,
+            -2.5
+          ],
+          "size": [
+            4,
+            2,
+            5
+          ]
+        },
+        {
+          "name": "bras souple",
+          "uv": [
+            39,
+            18
+          ],
+          "origin": [
+            -3.0,
+            1.8,
+            -2.15
+          ],
+          "size": [
+            4,
+            7,
+            4
+          ]
+        },
+        {
+          "name": "bracelet",
+          "uv": [
+            1,
+            52
+          ],
+          "origin": [
+            -3.5,
+            5.7,
+            -2.48
+          ],
+          "size": [
+            5,
+            2,
+            5
+          ]
+        },
+        {
+          "name": "garde avant bras",
+          "uv": [
+            87,
+            61
+          ],
+          "origin": [
+            -3.0,
+            3.6,
+            -2.95
+          ],
+          "size": [
+            4,
+            3,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "name": "left_arm_chestplate",
+      "parent": "left_arm",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "slot": "chestplate",
+      "cubes": [
+        {
+          "name": "sous épaulette",
+          "uv": [
+            73,
+            31
+          ],
+          "origin": [
+            -1.5,
+            -1.45,
+            -2.5
+          ],
+          "size": [
+            5,
+            4,
+            5
+          ]
+        },
+        {
+          "name": "épaulette",
+          "uv": [
+            1,
+            31
+          ],
+          "origin": [
+            -1.7,
+            -2.25,
+            -3
+          ],
+          "size": [
+            6,
+            3,
+            6
+          ]
+        },
+        {
+          "name": "crête épaulière",
+          "uv": [
+            45,
+            52
+          ],
+          "origin": [
+            -1.15,
+            -3.15,
+            -2.5
+          ],
+          "size": [
+            5,
+            2,
+            5
+          ]
+        },
+        {
+          "name": "plaque asymétrique",
+          "uv": [
+            67,
+            42
+          ],
+          "origin": [
+            0.75,
+            -1.75,
+            -3.34
+          ],
+          "size": [
+            3,
+            2,
+            6
+          ]
+        },
+        {
+          "name": "bras souple",
+          "uv": [
+            57,
+            18
+          ],
+          "origin": [
+            -1.0,
+            1.8,
+            -2.15
+          ],
+          "size": [
+            4,
+            7,
+            4
+          ]
+        },
+        {
+          "name": "bracelet",
+          "uv": [
+            23,
+            52
+          ],
+          "origin": [
+            -1.5,
+            5.7,
+            -2.48
+          ],
+          "size": [
+            5,
+            2,
+            5
+          ]
+        },
+        {
+          "name": "garde avant bras",
+          "uv": [
+            99,
+            61
+          ],
+          "origin": [
+            -1.0,
+            3.6,
+            -2.95
+          ],
+          "size": [
+            4,
+            3,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "name": "body_leggings",
+      "parent": "body",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "slot": "leggings",
+      "cubes": [
+        {
+          "name": "ceinturon",
+          "uv": [
+            87,
+            42
+          ],
+          "origin": [
+            -4.5,
+            9.8,
+            -2.6
+          ],
+          "size": [
+            9,
+            2,
+            5
+          ]
+        },
+        {
+          "name": "boucle",
+          "uv": [
+            93,
+            69
+          ],
+          "origin": [
+            -1.5,
+            9.55,
+            -3.15
+          ],
+          "size": [
+            3,
+            2,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "name": "right_leg_leggings",
+      "parent": "right_leg",
+      "pivot": [
+        0.0,
+        0,
+        0
+      ],
+      "slot": "leggings",
+      "cubes": [
+        {
+          "name": "cuisse",
+          "uv": [
+            71,
+            1
+          ],
+          "origin": [
+            -2.27,
+            -0.1,
+            -2.25
+          ],
+          "size": [
+            4,
+            8,
+            5
+          ]
+        },
+        {
+          "name": "plaque cuisse",
+          "uv": [
+            37,
+            69
+          ],
+          "origin": [
+            -2.27,
+            0.75,
+            -2.69
+          ],
+          "size": [
+            4,
+            3,
+            1
+          ]
+        },
+        {
+          "name": "genouillère",
+          "uv": [
+            111,
+            61
+          ],
+          "origin": [
+            -2.27,
+            3.85,
+            -2.96
+          ],
+          "size": [
+            4,
+            3,
+            1
+          ]
+        },
+        {
+          "name": "pan du mantelet",
+          "uv": [
+            39,
+            61
+          ],
+          "origin": [
+            -1.77,
+            -1.5,
+            2.58
+          ],
+          "size": [
+            3,
+            5,
+            1
+          ]
+        },
+        {
+          "name": "bord du mantelet",
+          "uv": [
+            43,
+            75
+          ],
+          "origin": [
+            -1.77,
+            2.9,
+            2.79
+          ],
+          "size": [
+            3,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "name": "left_leg_leggings",
+      "parent": "left_leg",
+      "pivot": [
+        0.0,
+        0,
+        0
+      ],
+      "slot": "leggings",
+      "cubes": [
+        {
+          "name": "cuisse",
+          "uv": [
+            91,
+            1
+          ],
+          "origin": [
+            -1.73,
+            -0.1,
+            -2.25
+          ],
+          "size": [
+            4,
+            8,
+            5
+          ]
+        },
+        {
+          "name": "plaque cuisse",
+          "uv": [
+            49,
+            69
+          ],
+          "origin": [
+            -1.73,
+            0.75,
+            -2.69
+          ],
+          "size": [
+            4,
+            3,
+            1
+          ]
+        },
+        {
+          "name": "genouillère",
+          "uv": [
+            1,
+            69
+          ],
+          "origin": [
+            -1.73,
+            3.85,
+            -2.96
+          ],
+          "size": [
+            4,
+            3,
+            1
+          ]
+        },
+        {
+          "name": "pan du mantelet",
+          "uv": [
+            49,
+            61
+          ],
+          "origin": [
+            -1.23,
+            -1.5,
+            2.58
+          ],
+          "size": [
+            3,
+            5,
+            1
+          ]
+        },
+        {
+          "name": "bord du mantelet",
+          "uv": [
+            53,
+            75
+          ],
+          "origin": [
+            -1.23,
+            2.9,
+            2.79
+          ],
+          "size": [
+            3,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "name": "right_leg_boots",
+      "parent": "right_leg",
+      "pivot": [
+        0.0,
+        0,
+        0
+      ],
+      "slot": "boots",
+      "cubes": [
+        {
+          "name": "tige",
+          "uv": [
+            75,
+            18
+          ],
+          "origin": [
+            -2.27,
+            6.6,
+            -2.5
+          ],
+          "size": [
+            4,
+            5,
+            5
+          ]
+        },
+        {
+          "name": "bout renforcé",
+          "uv": [
+            1,
+            42
+          ],
+          "origin": [
+            -2.27,
+            9.75,
+            -3.05
+          ],
+          "size": [
+            4,
+            2,
+            6
+          ]
+        },
+        {
+          "name": "jambière de botte",
+          "uv": [
+            13,
+            69
+          ],
+          "origin": [
+            -2.27,
+            7,
+            -3.01
+          ],
+          "size": [
+            4,
+            3,
+            1
+          ]
+        },
+        {
+          "name": "bord de tige",
+          "uv": [
+            87,
+            52
+          ],
+          "origin": [
+            -2.27,
+            6.55,
+            -2.72
+          ],
+          "size": [
+            4,
+            1,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "name": "left_leg_boots",
+      "parent": "left_leg",
+      "pivot": [
+        0.0,
+        0,
+        0
+      ],
+      "slot": "boots",
+      "cubes": [
+        {
+          "name": "tige",
+          "uv": [
+            95,
+            18
+          ],
+          "origin": [
+            -1.73,
+            6.6,
+            -2.5
+          ],
+          "size": [
+            4,
+            5,
+            5
+          ]
+        },
+        {
+          "name": "bout renforcé",
+          "uv": [
+            23,
+            42
+          ],
+          "origin": [
+            -1.73,
+            9.75,
+            -3.05
+          ],
+          "size": [
+            4,
+            2,
+            6
+          ]
+        },
+        {
+          "name": "jambière de botte",
+          "uv": [
+            25,
+            69
+          ],
+          "origin": [
+            -1.73,
+            7,
+            -3.01
+          ],
+          "size": [
+            4,
+            3,
+            1
+          ]
+        },
+        {
+          "name": "bord de tige",
+          "uv": [
+            107,
+            52
+          ],
+          "origin": [
+            -1.73,
+            6.55,
+            -2.72
+          ],
+          "size": [
+            4,
+            1,
+            5
+          ]
+        }
+      ]
+    }
+  ]
+}

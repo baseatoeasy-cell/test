@@ -41,7 +41,10 @@
     [],
     [],
     [],
-    [],
+    [
+      "behemothmoon:behemoon/sanguinite_ore",
+      "behemothmoon:behemoon/ember_vein"
+    ],
     [],
     [],
     [

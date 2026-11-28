@@ -45,6 +45,17 @@ public class BehemothArmorGlowLayer<T extends LivingEntity, M extends HumanoidMo
         }
         for (EquipmentSlot slot : SLOTS) {
             ItemStack stack = entity.getItemBySlot(slot);
+            // v2.12.0: the armours of Behemoon glow the same way, on their own 3D model
+            if (stack.getItem() instanceof dev.behemothmoon.item.MoonArmorItem moon && moon.getEquipmentSlot() == slot) {
+                dev.behemothmoon.client.model.MoonArmorModel model = MoonArmorModels.get(moon.moon);
+                if (model != null) {
+                    ((HumanoidModel) this.getParentModel()).copyPropertiesTo(model);
+                    model.showParts(slot);
+                    model.renderToBuffer(poseStack, buffers.getBuffer(RenderType.eyes(new ResourceLocation(moon.glow()))),
+                            LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
+                }
+                continue;
+            }
             if (!(stack.getItem() instanceof BehemothArmorItem piece) || piece.getEquipmentSlot() != slot) {
                 continue;
             }

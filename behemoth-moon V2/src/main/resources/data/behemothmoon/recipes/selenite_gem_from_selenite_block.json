@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "behemothmoon:selenite_block"
+    }
+  ],
+  "result": {
+    "item": "behemothmoon:selenite_gem",
+    "count": 9
+  },
+  "group": "selenite_gem"
+}

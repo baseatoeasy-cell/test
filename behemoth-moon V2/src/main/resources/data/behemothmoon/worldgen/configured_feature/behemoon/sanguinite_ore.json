@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:ore",
+  "config": {
+    "size": 7,
+    "discard_chance_on_air_exposure": 0.0,
+    "targets": [
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "behemothmoon:lunar_stone"
+        },
+        "state": {
+          "Name": "behemothmoon:sanguinite_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "behemothmoon:deep_lunar_stone"
+        },
+        "state": {
+          "Name": "behemothmoon:deep_sanguinite_ore"
+        }
+      }
+    ]
+  }
+}

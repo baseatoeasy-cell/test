@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "behemothmoon:behemoth_block"
+    "behemothmoon:behemoth_block",
+    "behemothmoon:selenite_block",
+    "behemothmoon:lunar_silver_block",
+    "behemothmoon:sanguinite_block"
   ]
 }

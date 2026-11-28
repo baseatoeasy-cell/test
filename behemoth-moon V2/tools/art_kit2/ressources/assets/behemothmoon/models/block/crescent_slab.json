@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "behemothmoon:block/crescent_planks",
+    "side": "behemothmoon:block/crescent_planks",
+    "top": "behemothmoon:block/crescent_planks"
+  }
+}

@@ -28,11 +28,15 @@
   "features": [
     [],
     [],
+    [
+      "behemothmoon:behemoon/crescent_geode"
+    ],
     [],
     [],
     [],
-    [],
-    [],
+    [
+      "behemothmoon:behemoon/lunar_silver_ore"
+    ],
     [],
     [],
     [

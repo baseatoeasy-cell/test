@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "MMM",
+    "M M"
+  ],
+  "key": {
+    "M": {
+      "item": "behemothmoon:sanguinite_ingot"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:sanguinite_helmet",
+    "count": 1
+  }
+}

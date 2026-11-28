@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "P P",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "behemothmoon:jade_planks"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:jade_boat",
+    "count": 1
+  },
+  "group": "boat"
+}

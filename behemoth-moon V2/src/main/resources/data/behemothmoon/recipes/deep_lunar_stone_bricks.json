@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SS",
+    "SS"
+  ],
+  "key": {
+    "S": {
+      "item": "behemothmoon:polished_deep_lunar_stone"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:deep_lunar_stone_bricks",
+    "count": 4
+  }
+}

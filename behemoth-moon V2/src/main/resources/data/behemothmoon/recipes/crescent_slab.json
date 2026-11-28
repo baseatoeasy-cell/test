@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "behemothmoon:crescent_planks"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:crescent_slab",
+    "count": 6
+  },
+  "group": "wooden_slab"
+}

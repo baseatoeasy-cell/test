@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "C C",
+    "LLL",
+    "LLL"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:chain"
+    },
+    "L": {
+      "item": "behemothmoon:stripped_crescent_log"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:crescent_hanging_sign",
+    "count": 6
+  },
+  "group": "hanging_sign"
+}

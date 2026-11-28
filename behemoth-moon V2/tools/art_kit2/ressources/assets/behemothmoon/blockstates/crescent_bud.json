@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "behemothmoon:block/crescent_bud",
+      "x": 180
+    },
+    "facing=east": {
+      "model": "behemothmoon:block/crescent_bud",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north": {
+      "model": "behemothmoon:block/crescent_bud",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "behemothmoon:block/crescent_bud",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up": {
+      "model": "behemothmoon:block/crescent_bud"
+    },
+    "facing=west": {
+      "model": "behemothmoon:block/crescent_bud",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

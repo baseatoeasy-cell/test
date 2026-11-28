@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "behemothmoon:lunar_stone_bricks"
+  },
+  "result": "behemothmoon:chiseled_lunar_stone",
+  "count": 1
+}

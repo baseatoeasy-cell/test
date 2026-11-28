@@ -22,6 +22,7 @@ public final class ModCreativeTabs {
             .displayItems((parameters, output) -> {
                 ModItems.ITEMS.getEntries().forEach(item -> output.accept(item.get()));
                 BehemoonBlocks.NATURAL.forEach(item -> output.accept(item.get()));
+                MoonSets.TAB.forEach(item -> output.accept(item.get())); // v2.12.0: stones, ores, woods, tools, armours
                 for (RegistryObject<Enchantment> enchantment : ModEnchantments.all()) {
                     for (int level = 1; level <= enchantment.get().getMaxLevel(); level++) {
                         output.accept(EnchantedBookItem.createForEnchantment(new EnchantmentInstance(enchantment.get(), level)));

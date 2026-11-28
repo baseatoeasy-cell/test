@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/fence_post",
+  "textures": {
+    "texture": "behemothmoon:block/crescent_planks"
+  }
+}

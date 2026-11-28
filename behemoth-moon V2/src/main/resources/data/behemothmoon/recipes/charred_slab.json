@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "behemothmoon:charred_planks"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:charred_slab",
+    "count": 6
+  },
+  "group": "wooden_slab"
+}

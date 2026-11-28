@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:multiface_growth",
+  "config": {
+    "block": "behemothmoon:selenite_lichen",
+    "search_range": 6,
+    "chance_of_spreading": 0.35,
+    "can_place_on_floor": false,
+    "can_place_on_ceiling": true,
+    "can_place_on_wall": true,
+    "can_be_placed_on": [
+      "behemothmoon:lunar_stone",
+      "behemothmoon:deep_lunar_stone"
+    ]
+  }
+}

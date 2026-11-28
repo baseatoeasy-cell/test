@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "blocks",
+  "ingredient": {
+    "item": "behemothmoon:deep_sanguinite_ore"
+  },
+  "result": "behemothmoon:sanguinite_ingot",
+  "experience": 1.0,
+  "cookingtime": 200
+}

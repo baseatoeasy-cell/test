@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "NNN",
+    "NNN",
+    "NNN"
+  ],
+  "key": {
+    "N": {
+      "item": "behemothmoon:lunar_silver_nugget"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:lunar_silver_ingot",
+    "count": 1
+  },
+  "group": "lunar_silver_ingot"
+}

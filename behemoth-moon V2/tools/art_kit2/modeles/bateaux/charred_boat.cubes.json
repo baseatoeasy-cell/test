@@ -1,0 +1,792 @@
+{
+  "name": "charred_boat",
+  "texture_size": [
+    128,
+    256
+  ],
+  "units": "model_pixels",
+  "coordinates": "Mojang Y down; coordinates local to parent",
+  "texture": "behemothmoon:textures/entity/boats_3d/charred_boat.png",
+  "glow": null,
+  "parts": [
+    {
+      "name": "hull",
+      "parent": null,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "slot": null,
+      "cubes": [
+        {
+          "name": "quille",
+          "uv": [
+            1,
+            27
+          ],
+          "origin": [
+            -8.0,
+            -2,
+            -10.5
+          ],
+          "size": [
+            16,
+            2,
+            21
+          ]
+        },
+        {
+          "name": "plancher",
+          "uv": [
+            45,
+            52
+          ],
+          "origin": [
+            -8.0,
+            -2.2,
+            -10.5
+          ],
+          "size": [
+            16,
+            1,
+            21
+          ]
+        },
+        {
+          "name": "plancher d’extrémité",
+          "uv": [
+            1,
+            122
+          ],
+          "origin": [
+            -7.0,
+            -2.2,
+            -13.1
+          ],
+          "size": [
+            14,
+            1,
+            3
+          ]
+        },
+        {
+          "name": "quille d’extrémité",
+          "uv": [
+            1,
+            108
+          ],
+          "origin": [
+            -6.5,
+            -2.35,
+            -12.95
+          ],
+          "size": [
+            13,
+            2,
+            3
+          ]
+        },
+        {
+          "name": "plancher d’extrémité",
+          "uv": [
+            37,
+            122
+          ],
+          "origin": [
+            -7.0,
+            -2.2,
+            10.5
+          ],
+          "size": [
+            14,
+            1,
+            3
+          ]
+        },
+        {
+          "name": "quille d’extrémité",
+          "uv": [
+            35,
+            108
+          ],
+          "origin": [
+            -6.5,
+            -2.35,
+            10.65
+          ],
+          "size": [
+            13,
+            2,
+            3
+          ]
+        },
+        {
+          "name": "plat bord long",
+          "uv": [
+            77,
+            27
+          ],
+          "origin": [
+            8,
+            -5.65,
+            -9.5
+          ],
+          "size": [
+            2,
+            4,
+            19
+          ]
+        },
+        {
+          "name": "lisse longue",
+          "uv": [
+            1,
+            77
+          ],
+          "origin": [
+            7.9,
+            -6.21,
+            -9.5
+          ],
+          "size": [
+            2,
+            1,
+            19
+          ]
+        },
+        {
+          "name": "épaulement de coque",
+          "uv": [
+            89,
+            77
+          ],
+          "origin": [
+            7,
+            -5.6,
+            -12.5
+          ],
+          "size": [
+            2,
+            4,
+            3
+          ]
+        },
+        {
+          "name": "lisse de raccord",
+          "uv": [
+            73,
+            122
+          ],
+          "origin": [
+            6.92,
+            -6.2,
+            -12.5
+          ],
+          "size": [
+            2,
+            1,
+            3
+          ]
+        },
+        {
+          "name": "épaulement de coque",
+          "uv": [
+            101,
+            77
+          ],
+          "origin": [
+            7,
+            -5.6,
+            9.5
+          ],
+          "size": [
+            2,
+            4,
+            3
+          ]
+        },
+        {
+          "name": "lisse de raccord",
+          "uv": [
+            85,
+            122
+          ],
+          "origin": [
+            6.92,
+            -6.2,
+            9.5
+          ],
+          "size": [
+            2,
+            1,
+            3
+          ]
+        },
+        {
+          "name": "épaulement terminal",
+          "uv": [
+            77,
+            99
+          ],
+          "origin": [
+            6,
+            -5.74,
+            -13.6
+          ],
+          "size": [
+            2,
+            4,
+            2
+          ]
+        },
+        {
+          "name": "lisse terminale",
+          "uv": [
+            65,
+            128
+          ],
+          "origin": [
+            5.93,
+            -6.25,
+            -13.6
+          ],
+          "size": [
+            2,
+            1,
+            2
+          ]
+        },
+        {
+          "name": "épaulement terminal",
+          "uv": [
+            87,
+            99
+          ],
+          "origin": [
+            6,
+            -5.74,
+            12.35
+          ],
+          "size": [
+            2,
+            4,
+            2
+          ]
+        },
+        {
+          "name": "lisse terminale",
+          "uv": [
+            75,
+            128
+          ],
+          "origin": [
+            5.93,
+            -6.25,
+            12.35
+          ],
+          "size": [
+            2,
+            1,
+            2
+          ]
+        },
+        {
+          "name": "cerclage",
+          "uv": [
+            109,
+            108
+          ],
+          "origin": [
+            7.86,
+            -5.85,
+            -8
+          ],
+          "size": [
+            2,
+            4,
+            1
+          ]
+        },
+        {
+          "name": "cerclage",
+          "uv": [
+            117,
+            108
+          ],
+          "origin": [
+            7.86,
+            -5.85,
+            7
+          ],
+          "size": [
+            2,
+            4,
+            1
+          ]
+        },
+        {
+          "name": "tolet",
+          "uv": [
+            105,
+            128
+          ],
+          "origin": [
+            7.7,
+            -6.85,
+            0.2
+          ],
+          "size": [
+            2,
+            1,
+            2
+          ]
+        },
+        {
+          "name": "plat bord long",
+          "uv": [
+            1,
+            52
+          ],
+          "origin": [
+            -10,
+            -5.65,
+            -9.5
+          ],
+          "size": [
+            2,
+            4,
+            19
+          ]
+        },
+        {
+          "name": "lisse longue",
+          "uv": [
+            45,
+            77
+          ],
+          "origin": [
+            -10.1,
+            -6.21,
+            -9.5
+          ],
+          "size": [
+            2,
+            1,
+            19
+          ]
+        },
+        {
+          "name": "épaulement de coque",
+          "uv": [
+            113,
+            77
+          ],
+          "origin": [
+            -9,
+            -5.6,
+            -12.5
+          ],
+          "size": [
+            2,
+            4,
+            3
+          ]
+        },
+        {
+          "name": "lisse de raccord",
+          "uv": [
+            97,
+            122
+          ],
+          "origin": [
+            -9.08,
+            -6.2,
+            -12.5
+          ],
+          "size": [
+            2,
+            1,
+            3
+          ]
+        },
+        {
+          "name": "épaulement de coque",
+          "uv": [
+            1,
+            99
+          ],
+          "origin": [
+            -9,
+            -5.6,
+            9.5
+          ],
+          "size": [
+            2,
+            4,
+            3
+          ]
+        },
+        {
+          "name": "lisse de raccord",
+          "uv": [
+            109,
+            122
+          ],
+          "origin": [
+            -9.08,
+            -6.2,
+            9.5
+          ],
+          "size": [
+            2,
+            1,
+            3
+          ]
+        },
+        {
+          "name": "épaulement terminal",
+          "uv": [
+            97,
+            99
+          ],
+          "origin": [
+            -8,
+            -5.74,
+            -13.6
+          ],
+          "size": [
+            2,
+            4,
+            2
+          ]
+        },
+        {
+          "name": "lisse terminale",
+          "uv": [
+            85,
+            128
+          ],
+          "origin": [
+            -8.07,
+            -6.25,
+            -13.6
+          ],
+          "size": [
+            2,
+            1,
+            2
+          ]
+        },
+        {
+          "name": "épaulement terminal",
+          "uv": [
+            107,
+            99
+          ],
+          "origin": [
+            -8,
+            -5.74,
+            12.35
+          ],
+          "size": [
+            2,
+            4,
+            2
+          ]
+        },
+        {
+          "name": "lisse terminale",
+          "uv": [
+            95,
+            128
+          ],
+          "origin": [
+            -8.07,
+            -6.25,
+            12.35
+          ],
+          "size": [
+            2,
+            1,
+            2
+          ]
+        },
+        {
+          "name": "cerclage",
+          "uv": [
+            1,
+            115
+          ],
+          "origin": [
+            -10.14,
+            -5.85,
+            -8
+          ],
+          "size": [
+            2,
+            4,
+            1
+          ]
+        },
+        {
+          "name": "cerclage",
+          "uv": [
+            9,
+            115
+          ],
+          "origin": [
+            -10.14,
+            -5.85,
+            7
+          ],
+          "size": [
+            2,
+            4,
+            1
+          ]
+        },
+        {
+          "name": "tolet",
+          "uv": [
+            115,
+            128
+          ],
+          "origin": [
+            -9.7,
+            -6.85,
+            0.2
+          ],
+          "size": [
+            2,
+            1,
+            2
+          ]
+        },
+        {
+          "name": "tableau",
+          "uv": [
+            13,
+            99
+          ],
+          "origin": [
+            -6.5,
+            -5.7,
+            -14
+          ],
+          "size": [
+            13,
+            4,
+            2
+          ]
+        },
+        {
+          "name": "lisse du tableau",
+          "uv": [
+            1,
+            128
+          ],
+          "origin": [
+            -6.5,
+            -6.25,
+            -14.05
+          ],
+          "size": [
+            13,
+            1,
+            2
+          ]
+        },
+        {
+          "name": "tableau",
+          "uv": [
+            45,
+            99
+          ],
+          "origin": [
+            -6.5,
+            -5.7,
+            12.25
+          ],
+          "size": [
+            13,
+            4,
+            2
+          ]
+        },
+        {
+          "name": "lisse du tableau",
+          "uv": [
+            33,
+            128
+          ],
+          "origin": [
+            -6.5,
+            -6.25,
+            12.2
+          ],
+          "size": [
+            13,
+            1,
+            2
+          ]
+        },
+        {
+          "name": "banc avant",
+          "uv": [
+            57,
+            115
+          ],
+          "origin": [
+            -8.0,
+            -4.7,
+            -5.5
+          ],
+          "size": [
+            16,
+            1,
+            3
+          ]
+        },
+        {
+          "name": "banc arrière",
+          "uv": [
+            17,
+            115
+          ],
+          "origin": [
+            -8.0,
+            -4.7,
+            4
+          ],
+          "size": [
+            16,
+            1,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "name": "left_paddle",
+      "parent": null,
+      "pivot": [
+        9,
+        -4,
+        1
+      ],
+      "slot": null,
+      "cubes": [
+        {
+          "name": "manche",
+          "uv": [
+            1,
+            133
+          ],
+          "origin": [
+            -1.6,
+            -0.55,
+            -0.5
+          ],
+          "size": [
+            9,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "pale",
+          "uv": [
+            69,
+            108
+          ],
+          "origin": [
+            6.15,
+            -0.15,
+            -1.8
+          ],
+          "size": [
+            5,
+            1,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "name": "right_paddle",
+      "parent": null,
+      "pivot": [
+        -9,
+        -4,
+        1
+      ],
+      "slot": null,
+      "cubes": [
+        {
+          "name": "manche",
+          "uv": [
+            23,
+            133
+          ],
+          "origin": [
+            -7.4,
+            -0.55,
+            -0.5
+          ],
+          "size": [
+            9,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "pale",
+          "uv": [
+            89,
+            108
+          ],
+          "origin": [
+            -11.15,
+            -0.15,
+            -1.8
+          ],
+          "size": [
+            5,
+            1,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "name": "water_patch",
+      "parent": null,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "slot": null,
+      "cubes": [
+        {
+          "name": "masque intérieur",
+          "uv": [
+            1,
+            1
+          ],
+          "origin": [
+            -8.0,
+            -2.5,
+            -11.5
+          ],
+          "size": [
+            16,
+            1,
+            23
+          ]
+        }
+      ]
+    }
+  ]
+}

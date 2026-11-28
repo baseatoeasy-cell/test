@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "M M",
+    "MMM",
+    "MMM"
+  ],
+  "key": {
+    "M": {
+      "item": "behemothmoon:lunar_silver_ingot"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:lunar_silver_chestplate",
+    "count": 1
+  }
+}

@@ -45,6 +45,10 @@ public final class ClientSetup {
         event.registerEntityRenderer(ModEntities.CRESCENT_MAGE.get(), CrescentMageRenderer::new);
         event.registerEntityRenderer(ModEntities.CRESCENT_CART.get(), CrescentCartRenderer::new);
         event.registerEntityRenderer(ModEntities.ASTRAL_BOLT.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
+        event.registerEntityRenderer(dev.behemothmoon.registry.MoonSets.BOAT.get(), c -> new MoonBoatRenderer(c, false));
+        event.registerEntityRenderer(dev.behemothmoon.registry.MoonSets.CHEST_BOAT.get(), c -> new MoonBoatRenderer(c, true));
+        event.registerBlockEntityRenderer(dev.behemothmoon.registry.MoonSets.SIGN_ENTITY.get(), net.minecraft.client.renderer.blockentity.SignRenderer::new);
+        event.registerBlockEntityRenderer(dev.behemothmoon.registry.MoonSets.HANGING_SIGN_ENTITY.get(), net.minecraft.client.renderer.blockentity.HangingSignRenderer::new);
         event.registerBlockEntityRenderer(ModBlocks.SELENIAN_ALTAR_ENTITY.get(), SelenianAltarRenderer::new);
     }
 
@@ -93,6 +97,16 @@ public final class ClientSetup {
                 () -> dev.behemothmoon.client.model.BehemothArmorModel.createTrimLayer(false));
         event.registerLayerDefinition(dev.behemothmoon.client.model.BehemothArmorModel.INNER_TRIM,
                 () -> dev.behemothmoon.client.model.BehemothArmorModel.createTrimLayer(true));
+        // v2.12.0: the armours and boats of Behemoon
+        event.registerLayerDefinition(dev.behemothmoon.client.model.MoonArmorModel.layer("selenite"), dev.behemothmoon.client.model.MoonArmorMeshes::createSelenite);
+        event.registerLayerDefinition(dev.behemothmoon.client.model.MoonArmorModel.layer("lunar_silver"), dev.behemothmoon.client.model.MoonArmorMeshes::createLunarSilver);
+        event.registerLayerDefinition(dev.behemothmoon.client.model.MoonArmorModel.layer("sanguinite"), dev.behemothmoon.client.model.MoonArmorMeshes::createSanguinite);
+        event.registerLayerDefinition(MoonBoatRenderer.layer("jade", false), dev.behemothmoon.client.model.MoonBoatMeshes::createJadeBoat);
+        event.registerLayerDefinition(MoonBoatRenderer.layer("jade", true), dev.behemothmoon.client.model.MoonBoatMeshes::createJadeChestBoat);
+        event.registerLayerDefinition(MoonBoatRenderer.layer("crescent", false), dev.behemothmoon.client.model.MoonBoatMeshes::createCrescentBoat);
+        event.registerLayerDefinition(MoonBoatRenderer.layer("crescent", true), dev.behemothmoon.client.model.MoonBoatMeshes::createCrescentChestBoat);
+        event.registerLayerDefinition(MoonBoatRenderer.layer("charred", false), dev.behemothmoon.client.model.MoonBoatMeshes::createCharredBoat);
+        event.registerLayerDefinition(MoonBoatRenderer.layer("charred", true), dev.behemothmoon.client.model.MoonBoatMeshes::createCharredChestBoat);
     }
 
     /** The glow of the 3D Behemoth armour, on every humanoid that can wear armour (players, armour stands, mobs). */
@@ -152,6 +166,10 @@ public final class ClientSetup {
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
+            // v2.12.0: the signs of the three woods (textures/entity/signs/<wood>.png and signs/hanging/<wood>.png)
+            for (net.minecraft.world.level.block.state.properties.WoodType wood : dev.behemothmoon.registry.MoonSets.WOOD_TYPES) {
+                net.minecraft.client.renderer.Sheets.addWoodType(wood);
+            }
             ItemProperties.register(ModItems.LUNAR_HOURGLASS.get(), BehemothMoon.id("state"), (stack, level, entity, seed) -> {
                 LivingEntity holder = entity != null ? entity : Minecraft.getInstance().player;
                 if (holder == null) {

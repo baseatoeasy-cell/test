@@ -881,7 +881,7 @@ def recipes():
     for wood in ("jade", "crescent", "charred"):
         write(os.path.join(rec, f"{wood}_planks.json"), {
             "type": "minecraft:crafting_shapeless", "category": "building", "group": "planks",
-            "ingredients": [{"item": f"{MOD}:{wood}_log"}], "result": {"item": f"{MOD}:{wood}_planks", "count": 4}})
+            "ingredients": [{"tag": f"{MOD}:{wood}_logs"}], "result": {"item": f"{MOD}:{wood}_planks", "count": 4}})
     write(os.path.join(rec, "pale_glass.json"), {
         "type": "minecraft:smelting", "category": "blocks", "ingredient": {"item": f"{MOD}:pale_sand"},
         "result": "minecraft:glass", "experience": 0.1, "cookingtime": 200})
@@ -1011,3 +1011,8 @@ def main():
 
 if __name__ == "__main__":
     main()
+    # v2.12.0: the art director's kit goes over the procedural textures (logs, planks, lunar stone)
+    import apply_assets_kit
+    apply_assets_kit.main()
+    import make_behemoon_sets  # v2.12.0: the materials' loot, recipes, tags and names
+    make_behemoon_sets.main()

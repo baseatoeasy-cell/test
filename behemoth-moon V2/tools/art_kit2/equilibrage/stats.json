@@ -1,0 +1,118 @@
+{
+  "slots": [
+    "helmet",
+    "chestplate",
+    "leggings",
+    "boots"
+  ],
+  "materials": {
+    "behemoth": {
+      "name": "Béhémoth",
+      "armor_points": [
+        7,
+        16,
+        12,
+        7
+      ],
+      "armor_total": 42,
+      "toughness_per_piece": 7,
+      "toughness_total": 28,
+      "knockback_resistance_per_piece": 0.15,
+      "knockback_resistance_total": 0.6,
+      "armor_durability_multiplier": 42,
+      "armor_durability_per_piece": [
+        462,
+        672,
+        630,
+        546
+      ],
+      "tool_durability": 2800,
+      "mining_speed": 10,
+      "sword_damage_full_charge": 16,
+      "sword_attack_speed": 1.6,
+      "sword_attack_speed_modifier": -2.4,
+      "reference_in_jar": true
+    },
+    "lunar_silver": {
+      "name": "Argent lunaire",
+      "armor_points": [
+        8,
+        17,
+        13,
+        8
+      ],
+      "armor_total": 46,
+      "toughness_per_piece": 8,
+      "toughness_total": 32,
+      "knockback_resistance_per_piece": 0.16,
+      "knockback_resistance_total": 0.64,
+      "armor_durability_multiplier": 46,
+      "armor_durability_per_piece": [
+        506,
+        736,
+        690,
+        598
+      ],
+      "tool_durability": 3200,
+      "mining_speed": 11,
+      "sword_damage_full_charge": 19,
+      "sword_attack_speed": 1.7,
+      "sword_attack_speed_modifier": -2.3,
+      "reference_in_jar": false
+    },
+    "selenite": {
+      "name": "Sélénite",
+      "armor_points": [
+        10,
+        20,
+        16,
+        10
+      ],
+      "armor_total": 56,
+      "toughness_per_piece": 10,
+      "toughness_total": 40,
+      "knockback_resistance_per_piece": 0.18,
+      "knockback_resistance_total": 0.72,
+      "armor_durability_multiplier": 52,
+      "armor_durability_per_piece": [
+        572,
+        832,
+        780,
+        676
+      ],
+      "tool_durability": 3800,
+      "mining_speed": 13,
+      "sword_damage_full_charge": 21,
+      "sword_attack_speed": 1.65,
+      "sword_attack_speed_modifier": -2.35,
+      "reference_in_jar": false
+    },
+    "sanguinite": {
+      "name": "Sanguinite",
+      "armor_points": [
+        9,
+        19,
+        15,
+        9
+      ],
+      "armor_total": 52,
+      "toughness_per_piece": 9,
+      "toughness_total": 36,
+      "knockback_resistance_per_piece": 0.21,
+      "knockback_resistance_total": 0.84,
+      "armor_durability_multiplier": 56,
+      "armor_durability_per_piece": [
+        616,
+        896,
+        840,
+        728
+      ],
+      "tool_durability": 4200,
+      "mining_speed": 12,
+      "sword_damage_full_charge": 24,
+      "sword_attack_speed": 1.5,
+      "sword_attack_speed_modifier": -2.5,
+      "reference_in_jar": false
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "blocks",
+  "ingredient": {
+    "item": "behemothmoon:deep_lunar_silver_ore"
+  },
+  "result": "behemothmoon:lunar_silver_ingot",
+  "experience": 1.0,
+  "cookingtime": 200
+}

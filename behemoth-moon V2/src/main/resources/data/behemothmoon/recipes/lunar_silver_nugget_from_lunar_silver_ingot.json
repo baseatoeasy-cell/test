@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "behemothmoon:lunar_silver_ingot"
+    }
+  ],
+  "result": {
+    "item": "behemothmoon:lunar_silver_nugget",
+    "count": 9
+  }
+}
