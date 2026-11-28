@@ -428,8 +428,8 @@ def configured():
         # v2.11.1: colour and light for the Crescent's islands and seas, light for the Legion's lands at night
         "moon_violet": patch(20, 6, 3, simple("moon_violet")),
         "crescent_sea_plants": water_patch(64, 7, 3, {"type": "minecraft:weighted_state_provider", "entries": [
-            {"weight": 6, "data": simple("crescent_kelp")}, {"weight": 3, "data": simple("regolith_coral")},
-            {"weight": 2, "data": simple("star_anemone")}]}),
+            {"weight": 6, "data": state("crescent_kelp")}, {"weight": 3, "data": state("regolith_coral")},
+            {"weight": 2, "data": state("star_anemone")}]}),
         "ember_bloom": patch(16, 6, 3, simple("ember_bloom")),
         "scarlet_magma_vent": {"type": "minecraft:disk", "config": {
             "state_provider": {"fallback": {"type": "minecraft:simple_state_provider", "state": {"Name": f"{MOD}:scarlet_magma"}}, "rules": []},

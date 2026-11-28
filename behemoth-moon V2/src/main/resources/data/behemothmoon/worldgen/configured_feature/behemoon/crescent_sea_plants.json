@@ -14,28 +14,19 @@
               {
                 "weight": 6,
                 "data": {
-                  "type": "minecraft:simple_state_provider",
-                  "state": {
-                    "Name": "behemothmoon:crescent_kelp"
-                  }
+                  "Name": "behemothmoon:crescent_kelp"
                 }
               },
               {
                 "weight": 3,
                 "data": {
-                  "type": "minecraft:simple_state_provider",
-                  "state": {
-                    "Name": "behemothmoon:regolith_coral"
-                  }
+                  "Name": "behemothmoon:regolith_coral"
                 }
               },
               {
                 "weight": 2,
                 "data": {
-                  "type": "minecraft:simple_state_provider",
-                  "state": {
-                    "Name": "behemothmoon:star_anemone"
-                  }
+                  "Name": "behemothmoon:star_anemone"
                 }
               }
             ]
