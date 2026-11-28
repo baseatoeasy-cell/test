@@ -54,7 +54,7 @@ public class LordHatModel extends HumanoidModel<LivingEntity> {
             for (int i = 0; i < t.length; i++) t[i] = d.readFloat();
             return t;
         } catch (Exception e) {
-            ThievesTides.LOGGER.warn("Lord's hat model missing", e);
+            com.mojang.logging.LogUtils.getLogger().warn("Lord's hat model missing", e);
             return new float[0];
         }
     }

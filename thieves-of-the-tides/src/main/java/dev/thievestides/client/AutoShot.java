@@ -339,11 +339,11 @@ public final class AutoShot {
         place(level, sitter, seat.getX() + 0.5, seat.getY(), seat.getZ() + 1.5);
         SeatEntity.sit(sitter, seat);
         // the Lord's tricorne worn: a zombie and an armour stand, 12 blocks west of the Lord
-        net.minecraft.world.entity.monster.Zombie z = net.minecraft.world.entity.EntityType.ZOMBIE.create(level);
-        place(level, z, origin.getX() - 11.5, origin.getY(), origin.getZ() + 12.5);
-        z.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, new net.minecraft.world.item.ItemStack(ThievesTides.LORD_HAT.get()));
-        z.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, net.minecraft.world.item.ItemStack.EMPTY);
-        z.setYHeadRot(0.0F);
+        net.minecraft.world.entity.monster.Zombie hatZombie = net.minecraft.world.entity.EntityType.ZOMBIE.create(level);
+        place(level, hatZombie, origin.getX() - 11.5, origin.getY(), origin.getZ() + 12.5);
+        hatZombie.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, new net.minecraft.world.item.ItemStack(ThievesTides.LORD_HAT.get()));
+        hatZombie.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, net.minecraft.world.item.ItemStack.EMPTY);
+        hatZombie.setYHeadRot(0.0F);
         net.minecraft.world.entity.decoration.ArmorStand stand = net.minecraft.world.entity.EntityType.ARMOR_STAND.create(level);
         stand.moveTo(origin.getX() - 13.5, origin.getY(), origin.getZ() + 12.5, 0.0F, 0.0F);
         stand.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, new net.minecraft.world.item.ItemStack(ThievesTides.LORD_HAT.get()));
