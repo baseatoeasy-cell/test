@@ -125,14 +125,17 @@ public final class BifrostTravel {
         final boolean toMoon;
         final Vec3 start;
         boolean moving;
+        /** Ticks the traveller actually came down (not while their game is still loading the world). */
         int ticks;
         int total;
+        double lastY;
 
         Descent(BlockPos altar, ResourceKey<Level> dimension, boolean toMoon, Vec3 start) {
             this.altar = altar;
             this.dimension = dimension;
             this.toMoon = toMoon;
             this.start = start;
+            this.lastY = start.y;
         }
     }
 
@@ -265,9 +268,12 @@ public final class BifrostTravel {
             if (!descent.moving && player.position().distanceToSqr(descent.start) > 0.01) {
                 descent.moving = true;
             }
-            if (descent.moving) {
+            // v2.11.0: only the ticks where the traveller comes down count (a game slow to load the moon held the
+            // traveller up there, and the descent was cut short in mid-air)
+            if (descent.moving && player.getY() < descent.lastY - 0.005) {
                 descent.ticks++;
             }
+            descent.lastY = player.getY();
             double floor = descent.altar.getY() + 1.0;
             double height = player.getY() - floor;
             MUST_LEAVE.put(player.getUUID(), now + AFTER_ARRIVAL);

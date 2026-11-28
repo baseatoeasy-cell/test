@@ -8,7 +8,8 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.LightLayer;
-import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
 import net.minecraftforge.event.TickEvent;
@@ -55,13 +56,24 @@ public final class Fireflies {
             return;
         }
         RandomSource random = level.getRandom();
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
         BlockPos at = mc.player.blockPosition();
         int tries = night > 0.8F ? 3 : 1;
         for (int i = 0; i < tries; i++) {
             int x = at.getX() + random.nextInt(33) - 16;
             int z = at.getZ() + random.nextInt(33) - 16;
-            int ground = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
-            if (Math.abs(ground - at.getY()) > 24) {
+            // the ground there, looked for from a little above you (v2.11.0 captures: the game's height map of the
+            // ground without leaves is not kept on the client, and no firefly ever rose)
+            int ground = Integer.MIN_VALUE;
+            for (int y = at.getY() + 8; y >= at.getY() - 16; y--) {
+                cursor.set(x, y, z);
+                BlockState state = level.getBlockState(cursor);
+                if (!level.getFluidState(cursor).isEmpty() || state.blocksMotion() && !state.is(BlockTags.LEAVES)) {
+                    ground = y + 1; // over the grass, or over the water of the rivers
+                    break;
+                }
+            }
+            if (ground == Integer.MIN_VALUE) {
                 continue;
             }
             BlockPos pos = new BlockPos(x, ground + random.nextInt(4), z);
