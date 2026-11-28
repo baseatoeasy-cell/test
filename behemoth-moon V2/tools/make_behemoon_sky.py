@@ -178,6 +178,8 @@ def galaxy():
     img = white(np.clip(alpha, 0, 1))
     img[..., 0] = np.clip(0.8 + np.exp(-rr * 6) * 0.2, 0, 1)
     img[..., 1] = np.clip(0.82 + arms * 0.1, 0, 1)
+    # v2.11.2: no colour under the clear pixels (a shader that does not weigh them by their opacity showed the square)
+    img[..., :3] *= np.clip(img[..., 3:4] * 255.0 / 24.0, 0, 1)
     return img
 
 

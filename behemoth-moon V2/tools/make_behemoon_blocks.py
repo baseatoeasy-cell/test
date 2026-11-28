@@ -724,6 +724,86 @@ def v2111():
     save(scarlet_ash(), "scarlet_ash")
 
 
+# ------------------------------------------------------------------ v2.11.2: the Crescent's seas
+
+def crystal(dark, mid, light, seed, glow=False):
+    n = tile_noise(16, 4, seed) * 0.6 + tile_noise(16, 2, seed + 1) * 0.4
+    img = mix(dark, mid, n)
+    rng = np.random.default_rng(seed + 2)
+    # facets: light diagonal streaks, as on amethyst
+    for _ in range(5):
+        x, y = rng.integers(0, 16, 2)
+        for k in range(int(rng.integers(3, 6))):
+            img[(y + k) % 16, (x + k) % 16] = hexa(light)
+            img[(y + k) % 16, (x + k + 1) % 16] = img[(y + k) % 16, (x + k + 1) % 16] * 0.6 + hexa(light) * 0.4
+    if glow:
+        for _ in range(7):
+            x, y = rng.integers(0, 16, 2)
+            img[y, x] = hexa("fff4ff")
+    return img
+
+
+def lunar_vent_top():
+    n = tile_noise(16, 4, 331) * 0.6 + tile_noise(16, 2, 332) * 0.4
+    img = mix("4a4552", "6e6878", n)
+    y, x = np.mgrid[0:16, 0:16]
+    r = np.sqrt((x - 7.5) ** 2 + (y - 7.5) ** 2)
+    glow = np.clip(1.0 - (r - 2.0) / 3.5, 0, 1)[..., None]
+    img = img * (1 - glow) + (hexa("8ff8ec") * 0.6 + hexa("ffffff") * 0.4) * glow
+    img[r < 2.2] = hexa("e8fffc")
+    return img
+
+
+def lunar_vent_side():
+    n = tile_noise(16, 4, 333) * 0.6 + tile_noise(16, 2, 334) * 0.4
+    img = mix("3e3a46", "625c6c", n)
+    rng = np.random.default_rng(335)
+    for _ in range(4):
+        x = int(rng.integers(1, 15))
+        for yy in range(0, int(rng.integers(3, 7))):
+            img[yy, x] = hexa("5fd8c8") * 0.7 + img[yy, x] * 0.3
+    return img
+
+
+def moon_lily():
+    img = sprite()
+    y, x = np.mgrid[0:16, 0:16]
+    r = np.sqrt((x - 7.5) ** 2 + (y - 7.5) ** 2)
+    pad = (r <= 7.2) & ~((x >= 8) & (np.abs(y - 7.5) < 1.2 + (x - 8) * 0.35))  # a pad with its notch
+    img[pad] = np.concatenate([hexa("3a2a6e"), [255]])
+    img[pad & (r > 5.8)] = np.concatenate([hexa("2a1e52"), [255]])
+    for k in range(1, 7):  # veins
+        for vx, vy in ((7 - k, 7), (7, 7 - k), (7, 8 + k), (7 - k, 8 + k // 2)):
+            if 0 <= vx < 16 and 0 <= vy < 16 and pad[vy, vx]:
+                img[vy, vx, :3] = hexa("5a48a0")
+    # the flower, glowing
+    for dx, dy, c in ((0, 0, "fffbe8"), (-1, 0, "e8d8ff"), (1, 0, "e8d8ff"), (0, -1, "e8d8ff"), (0, 1, "e8d8ff"),
+                      (-2, 0, "b490ff"), (2, 0, "b490ff"), (0, -2, "b490ff"), (0, 2, "b490ff"),
+                      (-1, -1, "c8a8ff"), (1, 1, "c8a8ff"), (-1, 1, "c8a8ff"), (1, -1, "c8a8ff")):
+        put(img, 5 + dx, 6 + dy, c)
+    return img
+
+
+def v2112():
+    save(crystal("4a2a7a", "7a4ab8", "c8a0ff", 321), "crescent_crystal")
+    save(crystal("7a3aa8", "b070e0", "ffe0ff", 324, glow=True), "lumen_crystal")
+    for name in ("crescent_crystal", "lumen_crystal"):
+        cube(name)
+        loot(name, [self_pool(name)])
+    save(lunar_vent_top(), "lunar_vent_top")
+    save(lunar_vent_side(), "lunar_vent_side")
+    blockstate("lunar_vent")
+    model("lunar_vent", "minecraft:block/cube_bottom_top", {"top": f"{MOD}:block/lunar_vent_top", "bottom": f"{MOD}:block/lunar_vent_side",
+                                                           "side": f"{MOD}:block/lunar_vent_side"})
+    item_block("lunar_vent")
+    loot("lunar_vent", [self_pool("lunar_vent")])
+    save(moon_lily(), "moon_lily")
+    blockstate("moon_lily")
+    model("moon_lily", "minecraft:block/lily_pad", {"texture": f"{MOD}:block/moon_lily", "particle": f"{MOD}:block/moon_lily"}, "minecraft:cutout")
+    item_sprite("moon_lily")
+    loot("moon_lily", [self_pool("moon_lily")])
+
+
 # ------------------------------------------------------------------ data
 
 def blockstate(name, model=None):
@@ -841,7 +921,7 @@ def tags():
     add(root, "mineable/axe", logs + planks_)
     add(root, "mineable/hoe", leaves_)
     add(root, "mineable/shovel", ["selenian_grass_block", "selenian_soil", "pale_sand"])
-    add(root, "mineable/pickaxe", ["scorched_rock", "scarlet_magma"])
+    add(root, "mineable/pickaxe", ["scorched_rock", "scarlet_magma", "crescent_crystal", "lumen_crystal", "lunar_vent"])
     add(root, "overworld_carver_replaceables", ["selenian_grass_block", "selenian_soil", "pale_sand", "scorched_rock"])
     add(root, "features_cannot_replace", ["lunar_bedrock"])
     add(root, "dragon_immune", ["lunar_bedrock"])
@@ -923,6 +1003,7 @@ def main():
     v210()
     v211()
     v2111()
+    v2112()
     recipes()
     tags()
     print("Behemoon blocks written")

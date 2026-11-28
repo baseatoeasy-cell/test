@@ -262,7 +262,8 @@ def density_functions():
     # land is strong, and steeply; the Legion has its red sea and wide lands.
     write(os.path.join(out, "continents.json"), by_land(
         linear(c, [(-1.2, -0.32), (1.0, 0.78)]),
-        linear(c, [(-1.2, -1.0), (-0.1, -0.35), (0.05, -0.12), (0.2, 0.2), (1.0, 0.55)]),
+        # v2.11.2: above all a sea, with islands only where the land is strongest (Alexandre found only mountains)
+        linear(c, [(-1.2, -0.62), (0.25, -0.35), (0.42, -0.12), (0.6, 0.12), (1.0, 0.45)]),
         linear(c, [(-1.2, -0.71), (1.0, 1.05)])))
     # erosion: high = flat, low = mountains. Prairies and small hills; mountainous islands; great mountains.
     write(os.path.join(out, "erosion.json"), by_land(
@@ -372,6 +373,16 @@ def patch(tries, xz, y, provider):
                        "predicate": {"type": "minecraft:matching_blocks", "blocks": "minecraft:air"}}]}}}
 
 
+UNDER_WATER = {"type": "minecraft:block_predicate_filter", "predicate": {"type": "minecraft:matching_blocks", "blocks": "minecraft:water"}}
+
+
+def ore_in_sea(name, size):
+    """A blob of crystal on the seabed (v2.11.2): it takes the place of the water and of the floor around it."""
+    return {"type": "minecraft:ore", "config": {"size": size, "discard_chance_on_air_exposure": 0.0, "targets": [
+        {"target": {"predicate_type": "minecraft:block_match", "block": block}, "state": state(name)}
+        for block in ("minecraft:water", f"{MOD}:regolith", f"{MOD}:lunar_stone", f"{MOD}:pale_sand")]}}
+
+
 def water_patch(tries, xz, y, provider):
     """Plants of the riverbed: placed only in water (they hold their own water)."""
     return {"type": "minecraft:random_patch", "config": {"tries": tries, "xz_spread": xz, "y_spread": y, "feature": {
@@ -431,6 +442,19 @@ def configured():
             {"weight": 6, "data": state("crescent_kelp")}, {"weight": 3, "data": state("regolith_coral")},
             {"weight": 2, "data": state("star_anemone")}]}),
         "ember_bloom": patch(16, 6, 3, simple("ember_bloom")),
+        # v2.11.2: the Crescent's seas: crystal reefs, lunar vents, banks of pale sand, glowing water lilies
+        "crescent_reef": ore_in_sea("crescent_crystal", 22),
+        "crescent_reef_glow": ore_in_sea("lumen_crystal", 7),
+        "lunar_vent": {"type": "minecraft:block_column", "config": {
+            "direction": "up", "allowed_placement": {"type": "minecraft:matching_blocks", "blocks": "minecraft:water"},
+            "prioritize_tip": True, "layers": [
+                {"height": {"type": "minecraft:uniform", "value": {"min_inclusive": 1, "max_inclusive": 4}}, "provider": simple("lunar_stone")},
+                {"height": 1, "provider": simple("lunar_vent")}]}},
+        "crescent_sand_bank": {"type": "minecraft:disk", "config": {
+            "state_provider": {"fallback": {"type": "minecraft:simple_state_provider", "state": state("pale_sand")}, "rules": []},
+            "target": {"type": "minecraft:matching_blocks", "blocks": [f"{MOD}:regolith", f"{MOD}:lunar_stone"]},
+            "radius": {"type": "minecraft:uniform", "value": {"min_inclusive": 2, "max_inclusive": 5}}, "half_height": 1}},
+        "moon_lily": patch(10, 7, 3, simple("moon_lily")),
         "scarlet_magma_vent": {"type": "minecraft:disk", "config": {
             "state_provider": {"fallback": {"type": "minecraft:simple_state_provider", "state": {"Name": f"{MOD}:scarlet_magma"}}, "rules": []},
             "target": {"type": "minecraft:matching_blocks", "blocks": [f"{MOD}:scarlet_ash", f"{MOD}:scorched_rock"]},
@@ -494,6 +518,11 @@ def placed():
         "moon_violet": ("moon_violet", [{"type": "minecraft:count", "count": 2}, SQUARE, heightmap("WORLD_SURFACE_WG"), BIOME]),
         "crescent_sea_plants": ("crescent_sea_plants", [{"type": "minecraft:count", "count": 6}, SQUARE, heightmap("OCEAN_FLOOR"), BIOME]),
         "ember_bloom": ("ember_bloom", [{"type": "minecraft:count", "count": 2}, SQUARE, heightmap("WORLD_SURFACE_WG"), BIOME]),
+        "crescent_reef": ("crescent_reef", [{"type": "minecraft:count", "count": 2}, SQUARE, heightmap("OCEAN_FLOOR_WG"), UNDER_WATER, BIOME]),
+        "crescent_reef_glow": ("crescent_reef_glow", [{"type": "minecraft:count", "count": 2}, SQUARE, heightmap("OCEAN_FLOOR_WG"), UNDER_WATER, BIOME]),
+        "lunar_vent": ("lunar_vent", [rarity(2), SQUARE, heightmap("OCEAN_FLOOR_WG"), UNDER_WATER, BIOME]),
+        "crescent_sand_bank": ("crescent_sand_bank", [{"type": "minecraft:count", "count": 2}, SQUARE, heightmap("OCEAN_FLOOR_WG"), UNDER_WATER, BIOME]),
+        "moon_lily": ("moon_lily", [{"type": "minecraft:count", "count": 2}, SQUARE, heightmap("WORLD_SURFACE_WG"), BIOME]),
         "scarlet_magma_vent": ("scarlet_magma_vent", [{"type": "minecraft:count", "count": 3}, SQUARE, heightmap("WORLD_SURFACE_WG"), BIOME]),
     }
 
@@ -528,7 +557,8 @@ def biomes():
           features(s9=["jade_giant", "jade_tree", "vale_grass", "vale_tall_plants", "vale_flowers", "vale_water_plants", "vale_moon_pearls"]),
           music="minecraft:music.overworld.cherry_grove")  # v2.11.0: the Vale has its music (it rises at the arrival)
     biome("regolith_seas", False, 0.9, 0.0, 0xB19EBF, 0xE3B18E, 0x9B6BFF, 0x3A2070, 0x8A78A8, 0x8E5CD6,
-          features(s9=["crescent_tree", "violet_tuft", "moon_violet", "crescent_sea_plants"]))
+          features(s9=["crescent_sand_bank", "crescent_reef", "crescent_reef_glow", "lunar_vent", "crescent_tree", "violet_tuft",
+                       "moon_violet", "crescent_sea_plants", "moon_lily"]))
     ash = {"options": {"type": "minecraft:ash"}, "probability": 0.012}
     biome("scarlet_wastes", False, 2.0, 0.0, 0xB95348, 0xF6A16E, 0xB0221A, 0x3A0A08, 0x6B4A3A, 0x8A1A1A,
           features(s1=["lava_lake_underground", "lava_lake_surface"], s9=["scarlet_magma_vent", "charred_tree", "ember_shrub", "ember_bloom"]), ash)

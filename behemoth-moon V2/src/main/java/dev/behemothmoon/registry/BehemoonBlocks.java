@@ -150,10 +150,31 @@ public final class BehemoonBlocks {
     /** A flower of embers on the Legion's ash: it lights the burnt lands at night. */
     public static final RegistryObject<Block> EMBER_BLOOM = block("ember_bloom",
             () -> new MoonPlantBlock(LEGION_GROUND, flower(MapColor.COLOR_ORANGE, 10)));
-    /** Rock still molten under the ash: it glows, and burns those who walk on it, like magma. */
+    /** Rock still molten under the ash: it glows, and burns those who walk on it like magma, four times as hard. */
     public static final RegistryObject<Block> SCARLET_MAGMA = block("scarlet_magma",
-            () -> new net.minecraft.world.level.block.MagmaBlock(BlockBehaviour.Properties.copy(Blocks.MAGMA_BLOCK)
+            () -> new dev.behemothmoon.block.ScarletMagmaBlock(BlockBehaviour.Properties.copy(Blocks.MAGMA_BLOCK)
                     .mapColor(MapColor.COLOR_RED).lightLevel(s -> 12)));
+
+    // ------------------------------------------------------------------ v2.11.2: the Crescent's seas
+
+    /** Violet crystal of the reefs, on the floor of the Crescent's seas. */
+    public static final RegistryObject<Block> CRESCENT_CRYSTAL = block("crescent_crystal",
+            () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(1.5F).sound(SoundType.AMETHYST)
+                    .requiresCorrectToolForDrops()));
+    /** The reefs' glowing crystal. */
+    public static final RegistryObject<Block> LUMEN_CRYSTAL = block("lumen_crystal",
+            () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_MAGENTA).strength(1.5F).sound(SoundType.AMETHYST)
+                    .requiresCorrectToolForDrops().lightLevel(s -> 12)));
+    /** The top of a chimney of lunar stone on the seabed: it glows, and bubbles rise from it. */
+    public static final RegistryObject<Block> LUNAR_VENT = block("lunar_vent",
+            () -> new dev.behemothmoon.block.LunarVentBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F)
+                    .sound(SoundType.STONE).requiresCorrectToolForDrops().lightLevel(s -> 10)));
+    /** A water lily of the Crescent's seas: its flower glows softly. */
+    public static final RegistryObject<Block> MOON_LILY = BLOCKS.register("moon_lily",
+            () -> new dev.behemothmoon.block.MoonLilyBlock(BlockBehaviour.Properties.copy(Blocks.LILY_PAD).mapColor(MapColor.COLOR_PURPLE)
+                    .lightLevel(s -> 8)));
+    public static final RegistryObject<Item> MOON_LILY_ITEM = item("moon_lily",
+            () -> new net.minecraft.world.item.PlaceOnWaterBlockItem(MOON_LILY.get(), new Item.Properties()));
 
     private BehemoonBlocks() {
     }

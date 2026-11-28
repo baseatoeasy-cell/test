@@ -54,7 +54,7 @@ def chunks(path):
             continue
         yield nbtlib.File.parse(io.BytesIO(raw))
 
-WATCHED = ("selenian_seagrass", "opal_coral", "lumen_frond", "moon_pearls", "jade_blossom_leaves", "moon_lantern", "moon_violet", "crescent_kelp", "regolith_coral", "star_anemone", "ember_bloom", "scarlet_magma", "crescent_leaves")
+WATCHED = ("selenian_seagrass", "opal_coral", "lumen_frond", "moon_pearls", "jade_blossom_leaves", "moon_lantern", "moon_violet", "crescent_kelp", "regolith_coral", "star_anemone", "ember_bloom", "scarlet_magma", "crescent_leaves", "crescent_crystal", "lumen_crystal", "lunar_vent", "moon_lily", "pale_sand")
 WATCHED_COUNT = {}
 
 

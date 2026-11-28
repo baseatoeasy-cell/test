@@ -1,4 +1,4 @@
-# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v2.11.1
+# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v2.11.2
 
 Ajoute **une 4ᵉ lune** à Enhanced Celestials, sans toucher aux siennes (Blood, Blue, Harvest et leurs versions « Super » restent intactes), un **Happy Day** le lendemain, et deux objets pour suivre les lunes.
 
@@ -341,6 +341,14 @@ Tout s'applique **en direct**, sauf les réglages marqués `[WORLD RESTART]` (ch
 - **Aucune autre route** : tout autre changement de dimension vers ou depuis Béhémoon est annulé (**Waystones**, portails, commandes…), sauf pour un opérateur en mode créatif. Mourir là-haut te ramène à ton point de réapparition.
 - 3 blocs : pierre lunaire (pioche), régolithe et cendre écarlate (pelle). Haut fait « Porté par la lumière » (32 hauts faits). Chroniques : le chemin explique le voyage.
 - Commande de test : `/behemothmoon behemoon` (la lumière t'emporte tout de suite, aller ou retour).
+
+### v2.11.2 — Les mers du Croissant, le magma, l'arrivée après le chargement
+
+- **Mers de Régolithe : surtout une mer**, avec des îles plus ou moins grosses (il n'y avait presque que des montagnes violettes). Seules les nouvelles zones changent.
+- Dans ces mers : **récifs de Cristal du Croissant** (violet) et de **Cristal lumineux**, **bancs de sable pâle**, **cheminées de pierre lunaire** coiffées d'un **Évent lunaire** qui luit et souffle des bulles, et en surface des **Nénuphars de lune** qui luisent.
+- **Magma écarlate** : brûle **4 fois plus** qu'un bloc de magma (4 dégâts au lieu de 1) ; accroupi, on ne brûle pas (même règle que le magma).
+- **L'arrivée** n'ouvre sur le Val qu'une fois le monde vraiment affiché : plus aucun écran par-dessus (y compris un écran « chargement des chunks » d'un autre mod), les chunks autour reçus, et 0,7 s de stabilité. Le titre, la musique et le haut fait n'arrivent plus derrière un écran noir.
+- **Galaxie sous Complementary** : les galaxies lointaines sont dessinées avant la bande, et la texture de galaxie n'a plus de couleur sous ses pixels transparents (piste de la coupure nette vue à côté de la galaxie orange).
 
 ### v2.11.1 — Retours d'Alexandre : l'arrivée, le Croissant et la Légion
 

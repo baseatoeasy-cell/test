@@ -36,10 +36,15 @@
     [],
     [],
     [
+      "behemothmoon:behemoon/crescent_sand_bank",
+      "behemothmoon:behemoon/crescent_reef",
+      "behemothmoon:behemoon/crescent_reef_glow",
+      "behemothmoon:behemoon/lunar_vent",
       "behemothmoon:behemoon/crescent_tree",
       "behemothmoon:behemoon/violet_tuft",
       "behemothmoon:behemoon/moon_violet",
-      "behemothmoon:behemoon/crescent_sea_plants"
+      "behemothmoon:behemoon/crescent_sea_plants",
+      "behemothmoon:behemoon/moon_lily"
     ],
     []
   ]

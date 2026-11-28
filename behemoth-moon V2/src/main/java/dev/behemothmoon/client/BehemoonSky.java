@@ -410,6 +410,13 @@ public final class BehemoonSky {
         return new Quaternionf(Axis.YP.rotationDegrees(145.0F)).mul(Axis.XP.rotationDegrees(59.0F)).mul(Axis.YP.rotationDegrees(-20.0F));
     }
 
+    /** Where a far galaxy is at that time (they turn with the stars). */
+    static Vector3f galaxyDirection(int galaxy, float timeOfDay) {
+        float[] g = GALAXIES[galaxy];
+        return new Vector3f(g[0], g[1], g[2]).normalize().rotate(new Quaternionf(Axis.YP.rotationDegrees(-90.0F))
+                .mul(Axis.XP.rotationDegrees(timeOfDay * 360.0F)));
+    }
+
     /** Where the Overworld hangs (fixed). */
     static Vector3f worldDirection() {
         return new Vector3f(0.0F, 1.0F, 0.0F).rotate(worldRotation());
@@ -598,8 +605,10 @@ public final class BehemoonSky {
                 }
             }
             float nebula = dark * g * (shaders ? 0.45F : 0.58F);
-            draw(nebulaBuffer, NEBULA, turning, projection, tint[0], tint[1], tint[2], nebula);
+            // the far galaxies first, the band over them (v2.11.2: under Complementary the band seemed cut along a
+            // straight line beside the orange galaxy, as if its square hid what was drawn before it)
             draw(galaxyBuffer, GALAXY, turning, projection, 1.0F, 1.0F, 1.0F, dark * (shaders ? 0.5F : 0.75F));
+            draw(nebulaBuffer, NEBULA, turning, projection, tint[0], tint[1], tint[2], nebula);
             if (!shaders) { // shaders draw their own field of stars
                 for (int i = 0; i < GROUPS; i++) {
                     float twinkle = 0.84F + 0.16F * Mth.sin(time * GROUP_SPEED[i] + GROUP_PHASE[i]);

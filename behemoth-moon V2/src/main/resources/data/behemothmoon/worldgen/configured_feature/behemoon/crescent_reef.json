@@ -1,0 +1,45 @@
+{
+  "type": "minecraft:ore",
+  "config": {
+    "size": 22,
+    "discard_chance_on_air_exposure": 0.0,
+    "targets": [
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "minecraft:water"
+        },
+        "state": {
+          "Name": "behemothmoon:crescent_crystal"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "behemothmoon:regolith"
+        },
+        "state": {
+          "Name": "behemothmoon:crescent_crystal"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "behemothmoon:lunar_stone"
+        },
+        "state": {
+          "Name": "behemothmoon:crescent_crystal"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "behemothmoon:pale_sand"
+        },
+        "state": {
+          "Name": "behemothmoon:crescent_crystal"
+        }
+      }
+    ]
+  }
+}

@@ -4,7 +4,6 @@ import dev.behemothmoon.BehemothMoon;
 import dev.behemothmoon.world.Behemoon;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.screens.ReceivingLevelScreen;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.Music;
 import net.minecraft.sounds.SoundEvents;
@@ -98,10 +97,28 @@ public final class BehemoonArrival {
         return (System.currentTimeMillis() - since) / 1000.0F;
     }
 
+    /**
+     * The world is not shown yet: no world, or a screen over it (the game's loading screen, or a mod's "loading chunks"
+     * screen: v2.11.2, Alexandre heard the title and the advancement behind such a black screen), or the ground under
+     * the traveller not yet received.
+     */
     private static boolean loading(Minecraft mc) {
-        return mc.level == null || mc.player == null || mc.screen instanceof ReceivingLevelScreen
-                || !mc.level.dimension().equals(Behemoon.LEVEL);
+        if (mc.level == null || mc.player == null || mc.screen != null || !mc.level.dimension().equals(Behemoon.LEVEL)) {
+            return true;
+        }
+        int cx = mc.player.getBlockX() >> 4, cz = mc.player.getBlockZ() >> 4;
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                if (!mc.level.getChunkSource().hasChunk(cx + dx, cz + dz)) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
+
+    /** Wall clock since the world has been shown without a break (the film waits a little: some screens flicker). */
+    private static long shownSince;
 
     /** 0..1: how white the screen is. */
     private static float white() {
@@ -144,9 +161,15 @@ public final class BehemoonArrival {
         }
         float t = seconds();
         if (stage == 0) {
-            if (!loading(mc)) {
-                stage = 1; // the world is there: the light opens on it
+            if (loading(mc)) {
+                shownSince = 0L;
+            } else if (shownSince == 0L) {
+                shownSince = System.currentTimeMillis();
+            }
+            if (shownSince != 0L && System.currentTimeMillis() - shownSince > 700L) {
+                stage = 1; // the world is there, for good: the light opens on it
                 since = System.currentTimeMillis();
+                shownSince = 0L;
             } else if (t > GIVE_UP) {
                 stage = -1;
             }

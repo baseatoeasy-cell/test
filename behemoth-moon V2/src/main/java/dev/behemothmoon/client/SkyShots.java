@@ -297,6 +297,18 @@ public final class SkyShots {
             STEPS.add(mc2 -> setTime(mc2, BASE_DAY + 18000));
             STEPS.add(mc2 -> aimAt(BehemoonSky.worldDirection()));
             STEPS.add(mc2 -> shot(mc2, "vale_world"));
+            // the two far galaxies (Alexandre saw the band of the galaxy cut along a straight line beside the orange one)
+            for (int gi = 0; gi < 2; gi++) {
+                int galaxy = gi;
+                STEPS.add(mc2 -> {
+                    Vector3f d = BehemoonSky.galaxyDirection(galaxy, timeOfDay(BASE_DAY + 18000));
+                    if (d.y < 0.05F) {
+                        log("galaxy " + galaxy + " below the horizon at 18000");
+                    }
+                    return aimAt(d);
+                });
+                STEPS.add(mc2 -> shot(mc2, "vale_galaxy_" + galaxy));
+            }
             for (int m = 0; m < 3; m++) {
                 for (int k = 0; k < 8; k++) {
                     int moon = m, phase = k;
