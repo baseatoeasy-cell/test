@@ -851,7 +851,7 @@ def lord_wheel_models():
     head.box((4.8, 12.4, 3.6), (11.2, 13.6, 13.8), "iron")
     head.box((7.2, hy - 0.8, 0.6), (8.8, hy + 0.8, 4.0), "iron")            # axle
     skull(head, hx, hy - 0.4, hz - 2.0, -1)                                  # before the hub, to the helmsman
-    skull(head, hx, hy - 0.6, 13.4, 1)                                       # on the back of the drum, to the bow
+    skull(head, hx, hy - 0.6, 14.6, 1)                                       # on the back of the drum, to the bow
     wheel = JModel("thieves_tides:block/lord_wheel", names)
     c = [hx, hy, hz]
     r, seg = 9.0, 7.6
