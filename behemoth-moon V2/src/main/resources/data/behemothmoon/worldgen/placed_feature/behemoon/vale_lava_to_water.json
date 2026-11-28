@@ -1,0 +1,8 @@
+{
+  "feature": "behemothmoon:behemoon/vale_lava_to_water",
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

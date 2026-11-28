@@ -98,9 +98,12 @@ public final class ClientSetup {
         event.registerLayerDefinition(dev.behemothmoon.client.model.BehemothArmorModel.INNER_TRIM,
                 () -> dev.behemothmoon.client.model.BehemothArmorModel.createTrimLayer(true));
         // v2.12.0: the armours and boats of Behemoon
-        event.registerLayerDefinition(dev.behemothmoon.client.model.MoonArmorModel.layer("selenite"), dev.behemothmoon.client.model.MoonArmorMeshes::createSelenite);
-        event.registerLayerDefinition(dev.behemothmoon.client.model.MoonArmorModel.layer("lunar_silver"), dev.behemothmoon.client.model.MoonArmorMeshes::createLunarSilver);
-        event.registerLayerDefinition(dev.behemothmoon.client.model.MoonArmorModel.layer("sanguinite"), dev.behemothmoon.client.model.MoonArmorMeshes::createSanguinite);
+        event.registerLayerDefinition(dev.behemothmoon.client.model.MoonArmorModel.layer("selenite", false), () -> dev.behemothmoon.client.model.MoonArmorModel.create("selenite", false));
+        event.registerLayerDefinition(dev.behemothmoon.client.model.MoonArmorModel.layer("selenite", true), () -> dev.behemothmoon.client.model.MoonArmorModel.create("selenite", true));
+        event.registerLayerDefinition(dev.behemothmoon.client.model.MoonArmorModel.layer("lunar_silver", false), () -> dev.behemothmoon.client.model.MoonArmorModel.create("lunar_silver", false));
+        event.registerLayerDefinition(dev.behemothmoon.client.model.MoonArmorModel.layer("lunar_silver", true), () -> dev.behemothmoon.client.model.MoonArmorModel.create("lunar_silver", true));
+        event.registerLayerDefinition(dev.behemothmoon.client.model.MoonArmorModel.layer("sanguinite", false), () -> dev.behemothmoon.client.model.MoonArmorModel.create("sanguinite", false));
+        event.registerLayerDefinition(dev.behemothmoon.client.model.MoonArmorModel.layer("sanguinite", true), () -> dev.behemothmoon.client.model.MoonArmorModel.create("sanguinite", true));
         event.registerLayerDefinition(MoonBoatRenderer.layer("jade", false), dev.behemothmoon.client.model.MoonBoatMeshes::createJadeBoat);
         event.registerLayerDefinition(MoonBoatRenderer.layer("jade", true), dev.behemothmoon.client.model.MoonBoatMeshes::createJadeChestBoat);
         event.registerLayerDefinition(MoonBoatRenderer.layer("crescent", false), dev.behemothmoon.client.model.MoonBoatMeshes::createCrescentBoat);

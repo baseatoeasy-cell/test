@@ -24,19 +24,20 @@ public class MoonArmorItem extends ArmorItem {
         this.moon = material;
     }
 
-    /** The 128 x 128 atlas of the 3D model (the flat _layer_1 / _layer_2 textures stay for renderers without it). */
-    public String atlas() {
-        return "behemothmoon:textures/models/armor/" + moon.id + "_armor.png";
+    /** The texture of the 3D model of this slot (outer: helmet, chestplate, boots; inner: leggings). */
+    public String atlas(EquipmentSlot slot) {
+        return "behemothmoon:textures/models/armor/" + moon.id + (slot == EquipmentSlot.LEGS ? "_inner.png" : "_outer.png");
     }
 
-    public String glow() {
-        return "behemothmoon:textures/models/armor/" + moon.id + "_armor_glow.png";
+    /** Its glowing parts, drawn full-bright by BehemothArmorGlowLayer. */
+    public String glow(EquipmentSlot slot) {
+        return "behemothmoon:textures/models/armor/" + moon.id + (slot == EquipmentSlot.LEGS ? "_inner_glow.png" : "_outer_glow.png");
     }
 
     @Override
     public String getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, String type) {
         if (dev.behemothmoon.client.MoonArmorModels.available(moon)) {
-            return atlas();
+            return atlas(slot);
         }
         return "behemothmoon:textures/models/armor/" + moon.id + (slot == EquipmentSlot.LEGS ? "_layer_2.png" : "_layer_1.png");
     }

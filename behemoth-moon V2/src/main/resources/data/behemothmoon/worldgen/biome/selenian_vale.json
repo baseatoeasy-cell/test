@@ -28,21 +28,30 @@
     "air": [
       "minecraft:cave",
       "minecraft:cave_extra_underground",
-      "minecraft:canyon"
+      "minecraft:canyon",
+      "behemothmoon:giant_cave"
     ]
   },
   "features": [
     [],
     [],
-    [],
+    [
+      "behemothmoon:behemoon/vale_lava_to_water"
+    ],
     [],
     [],
     [],
     [
+      "behemothmoon:behemoon/lunar_coal_ore",
+      "behemothmoon:behemoon/ancient_debris",
       "behemothmoon:behemoon/selenite_ore"
     ],
     [
-      "behemothmoon:behemoon/selenite_lichen"
+      "behemothmoon:behemoon/selenite_lichen",
+      "behemothmoon:behemoon/vale_cave_floor",
+      "behemothmoon:behemoon/vale_cave_ceiling",
+      "behemothmoon:behemoon/vale_cave_spikes",
+      "behemothmoon:behemoon/vale_cave_tree"
     ],
     [],
     [

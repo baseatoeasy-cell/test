@@ -247,6 +247,11 @@ public final class SkyShots {
         });
         log("shaders in use: " + BehemoonSky.shaders() + ", dome: " + BehemoonSky.domeMode());
 
+        if (Boolean.getBoolean("behemothmoon.skyshots.showcase") && SITES[0] != null) {
+            showcase(mc);
+            log("showcase plan: " + STEPS.size() + " steps");
+            return;
+        }
         if (Boolean.getBoolean("behemothmoon.skyshots.repro")) {
             // Alexandre's view of the cut in the sky (v2.11.2): Scarlet wastes, day 0 at 14428, yaw 25.3, pitch -41.5,
             // with each layer of the sky left out in turn, to find the one that draws it
@@ -533,6 +538,224 @@ public final class SkyShots {
     }
 
     /** Standing on the ground there (eyes at 1.6 blocks). */
+    // ------------------------------------------------------------------ v2.13.0: the showcase (armours, items, lights, caves)
+
+    private static void command(MinecraftServer server, String line) {
+        ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+        server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withLevel(moon).withSuppressedOutput()
+                .withPermission(4), line);
+    }
+
+    private static String armour(String head, String chest, String legs, String feet) {
+        return "ArmorItems:[{id:\"behemothmoon:" + feet + "\",Count:1b},{id:\"behemothmoon:" + legs + "\",Count:1b},{id:\"behemothmoon:"
+                + chest + "\",Count:1b},{id:\"behemothmoon:" + head + "\",Count:1b}]";
+    }
+
+    /**
+     * A little stage in the Vale: four armour stands (the three full sets, walking, and a mixed set), the doors,
+     * trapdoors and boats of the three woods, the ores and the crystals, by day and by night; the tools in the hand and
+     * the hotbar; then a great cave under each land, with and without night vision.
+     */
+    private static void showcase(Minecraft mc) {
+        MinecraftServer server = mc.getSingleplayerServer();
+        BlockPos[] stage = new BlockPos[1];
+        server.executeBlocking(() -> {
+            ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+            int bx = (int) Math.floor(SITES[0].x), bz = (int) Math.floor(SITES[0].z);
+            moon.getChunk(bx >> 4, bz >> 4);
+            int y = moon.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, bx, bz);
+            stage[0] = new BlockPos(bx, y, bz);
+            command(server, String.format("fill %d %d %d %d %d %d behemothmoon:polished_lunar_stone", bx - 8, y - 1, bz - 3, bx + 8, y - 1, bz + 11));
+            command(server, String.format("fill %d %d %d %d %d %d air", bx - 8, y, bz - 3, bx + 8, y + 9, bz + 11));
+            String walk = ",Pose:{LeftLeg:[-28f,0f,0f],RightLeg:[28f,0f,0f],LeftArm:[30f,0f,-8f],RightArm:[-35f,0f,8f]}";
+            String[][] sets = {{"selenite_helmet", "selenite_chestplate", "selenite_leggings", "selenite_boots"},
+                    {"lunar_silver_helmet", "lunar_silver_chestplate", "lunar_silver_leggings", "lunar_silver_boots"},
+                    {"sanguinite_helmet", "sanguinite_chestplate", "sanguinite_leggings", "sanguinite_boots"},
+                    {"selenite_helmet", "sanguinite_chestplate", "lunar_silver_leggings", "selenite_boots"}};
+            String[] swords = {"selenite_sword", "lunar_silver_sword", "sanguinite_sword", "lunar_silver_axe"};
+            for (int i = 0; i < 4; i++) {
+                command(server, String.format("summon minecraft:armor_stand %.1f %d %.1f {ShowArms:1b,NoBasePlate:1b,Rotation:[180f,0f]%s,%s,"
+                                + "HandItems:[{id:\"behemothmoon:%s\",Count:1b},{}]}", bx - 4.5 + i * 3, y, bz + 5.5, i < 3 ? walk : "",
+                        armour(sets[i][0], sets[i][1], sets[i][2], sets[i][3]), swords[i]));
+            }
+            String[] woods = {"jade", "crescent", "charred"};
+            for (int i = 0; i < 3; i++) {
+                int x = bx - 6 + i * 6;
+                command(server, String.format("setblock %d %d %d behemothmoon:%s_door[half=lower,facing=north]", x, y, bz + 10, woods[i]));
+                command(server, String.format("setblock %d %d %d behemothmoon:%s_door[half=upper,facing=north]", x, y + 1, bz + 10, woods[i]));
+                command(server, String.format("setblock %d %d %d behemothmoon:%s_trapdoor[half=bottom,open=false]", x + 1, y, bz + 9, woods[i]));
+                command(server, String.format("summon behemothmoon:%s %.1f %d %.1f {MoonWood:%d,Rotation:[%df,0f]}", i == 1 ? "chest_boat" : "boat",
+                        x + 2.5, y, bz + 2.5, i, 90));
+            }
+            String[] ores = {"selenite_ore", "deep_selenite_ore", "lunar_silver_ore", "deep_lunar_silver_ore", "sanguinite_ore",
+                    "deep_sanguinite_ore", "lunar_coal_ore", "crescent_bud[facing=up]", "scarlet_crystal[facing=up]"};
+            for (int i = 0; i < ores.length; i++) {
+                command(server, String.format("setblock %d %d %d behemothmoon:%s", bx - 7 + i * 2 - (i > 6 ? 0 : 0), y + (i > 6 ? 0 : 2), bz + 11, ores[i]));
+                if (i > 6) {
+                    command(server, String.format("setblock %d %d %d behemothmoon:polished_lunar_stone", bx - 7 + i * 2, y - 1, bz + 11));
+                }
+            }
+            for (int i = 0; i < 7; i++) {
+                command(server, String.format("setblock %d %d %d behemothmoon:polished_lunar_stone", bx - 7 + i * 2, y + 1, bz + 11));
+                command(server, String.format("setblock %d %d %d behemothmoon:polished_lunar_stone", bx - 7 + i * 2, y, bz + 11));
+            }
+            String[] spikes = {"jade_spike", "crescent_spike", "scarlet_spike"};
+            for (int i = 0; i < 3; i++) {
+                int x = bx + 3 + i * 2;
+                command(server, String.format("setblock %d %d %d behemothmoon:%s[vertical_direction=up,thickness=base]", x, y, bz + 8, spikes[i]));
+                command(server, String.format("setblock %d %d %d behemothmoon:%s[vertical_direction=up,thickness=frustum]", x, y + 1, bz + 8, spikes[i]));
+                command(server, String.format("setblock %d %d %d behemothmoon:%s[vertical_direction=up,thickness=tip]", x, y + 2, bz + 8, spikes[i]));
+            }
+            command(server, String.format("setblock %d %d %d behemothmoon:jade_moss", bx - 7, y - 1, bz + 8));
+            command(server, String.format("setblock %d %d %d behemothmoon:crescent_moss", bx - 6, y - 1, bz + 8));
+        });
+        BlockPos st = stage[0];
+        Vec3 front = new Vec3(st.getX() + 0.5, st.getY() + 0.2, st.getZ() - 1.5);
+        STEPS.add(mc2 -> {
+            yaw = 0.0F;
+            pitch = 12.0F;
+            return 0;
+        });
+        STEPS.add(mc2 -> teleport(mc2, front) ? 400 : 1);
+        for (long time : new long[]{6000, 18000}) {
+            long dayTime = BASE_DAY + time;
+            STEPS.add(mc2 -> setTime(mc2, dayTime));
+            STEPS.add(mc2 -> {
+                yaw = 0.0F;
+                pitch = 12.0F;
+                aiming = true;
+                return 40;
+            });
+            STEPS.add(mc2 -> shot(mc2, "showcase_" + time + "_stage"));
+            // close to the armour stands: from the front, the side and the back
+            for (float[] v : new float[][]{{0.0F, 2.6F, 0.0F, 8.0F}, {-6.0F, 5.5F, -90.0F, 6.0F}, {0.0F, 9.2F, 180.0F, 8.0F}}) {
+                Vec3 at = new Vec3(st.getX() + 0.5 + v[0], st.getY() + 0.4, st.getZ() + v[1]);
+                STEPS.add(mc2 -> {
+                    yaw = v[2];
+                    pitch = v[3];
+                    return 0;
+                });
+                STEPS.add(mc2 -> teleport(mc2, at) ? 60 : 1);
+                STEPS.add(mc2 -> shot(mc2, "showcase_" + time + "_armour_" + Math.round(v[2] < 0 ? 360 + v[2] : v[2])));
+            }
+        }
+        // the tools in the hand and in the hotbar
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerPlayer player = server.getPlayerList().getPlayers().get(0);
+                String[] items = {"sanguinite_sword", "selenite_pickaxe", "lunar_silver_axe", "sanguinite_shovel", "selenite_hoe",
+                        "selenite_gem", "lunar_silver_ingot", "raw_sanguinite", "sanguinite_ingot"};
+                for (int i = 0; i < items.length; i++) {
+                    player.getInventory().setItem(i, new net.minecraft.world.item.ItemStack(
+                            net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(BehothId.of(items[i]))));
+                }
+                player.getInventory().selected = 0;
+            });
+            mc2.options.hideGui = false;
+            yaw = 0.0F;
+            pitch = 20.0F;
+            return 40;
+        });
+        STEPS.add(mc2 -> teleport(mc2, front) ? 60 : 1);
+        STEPS.add(mc2 -> shot(mc2, "showcase_hand_sword"));
+        STEPS.add(mc2 -> {
+            if (mc2.player != null) {
+                mc2.player.getInventory().selected = 1;
+            }
+            server.executeBlocking(() -> server.getPlayerList().getPlayers().get(0).getInventory().selected = 1);
+            return 30;
+        });
+        STEPS.add(mc2 -> shot(mc2, "showcase_hand_pickaxe"));
+        STEPS.add(mc2 -> {
+            mc2.options.hideGui = true;
+            return 1;
+        });
+        // a great cave under the Vale, the Crescent's seas and the Legion's wastes
+        for (int l = 0; l < 3; l++) {
+            int land = l;
+            if (SITES[land] == null) {
+                continue;
+            }
+            float[] look = new float[1];
+            Vec3[] cave = new Vec3[1];
+            STEPS.add(mc2 -> {
+                server.executeBlocking(() -> {
+                    ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                    cave[0] = findCave(moon, SITES[land], look);
+                });
+                log("cave under " + LAND_NAMES[land] + ": " + (cave[0] == null ? "none found" : cave[0].toString()));
+                if (cave[0] == null) {
+                    return 1;
+                }
+                yaw = look[0];
+                pitch = 8.0F;
+                server.executeBlocking(() -> server.getPlayerList().getPlayers().get(0).addEffect(
+                        new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.NIGHT_VISION, 20 * 120, 0, false, false)));
+                return teleport(mc2, cave[0]) ? 260 : 1;
+            });
+            STEPS.add(mc2 -> cave[0] == null ? 1 : shot(mc2, "cave_" + LAND_NAMES[land] + "_seen"));
+            STEPS.add(mc2 -> {
+                yaw += 120.0F;
+                return 40;
+            });
+            STEPS.add(mc2 -> cave[0] == null ? 1 : shot(mc2, "cave_" + LAND_NAMES[land] + "_seen_b"));
+            STEPS.add(mc2 -> {
+                yaw -= 120.0F;
+                server.executeBlocking(() -> server.getPlayerList().getPlayers().get(0).removeEffect(net.minecraft.world.effect.MobEffects.NIGHT_VISION));
+                return 60;
+            });
+            STEPS.add(mc2 -> cave[0] == null ? 1 : shot(mc2, "cave_" + LAND_NAMES[land] + "_dark"));
+        }
+    }
+
+    /** A point in a great cave under a site (air far around it), and the most open way to look. */
+    private static Vec3 findCave(ServerLevel moon, Vec3 site, float[] look) {
+        int best = 0;
+        Vec3 found = null;
+        for (int r = 0; r <= 96; r += 12) {
+            for (int a = 0; a < (r == 0 ? 1 : 8); a++) {
+                int x = (int) site.x + (int) (Math.cos(a * Math.PI / 4) * r), z = (int) site.z + (int) (Math.sin(a * Math.PI / 4) * r);
+                moon.getChunk(x >> 4, z >> 4);
+                for (int y = 40; y > -52; y -= 2) {
+                    BlockPos p = new BlockPos(x, y, z);
+                    if (!moon.getBlockState(p).isAir() || !moon.getBlockState(p.above(3)).isAir()) {
+                        continue;
+                    }
+                    int open = 0;
+                    float dirYaw = 0.0F;
+                    int longest = 0;
+                    for (int d = 0; d < 8; d++) {
+                        double ang = d * Math.PI / 4;
+                        int run = 0;
+                        while (run < 24 && moon.getBlockState(p.offset((int) Math.round(-Math.sin(ang) * run), 0, (int) Math.round(Math.cos(ang) * run))).isAir()) {
+                            run++;
+                        }
+                        open += run;
+                        if (run > longest) {
+                            longest = run;
+                            dirYaw = (float) Math.toDegrees(ang);
+                        }
+                    }
+                    if (open > best) {
+                        best = open;
+                        found = new Vec3(x + 0.5, y, z + 0.5);
+                        look[0] = dirYaw;
+                    }
+                }
+            }
+            if (best > 110) {
+                break;
+            }
+        }
+        return found;
+    }
+
+    private static final class BehothId {
+        static net.minecraft.resources.ResourceLocation of(String name) {
+            return BehemothMoon.id(name);
+        }
+    }
+
     private static Vec3 ground(Minecraft mc, Vec3 near) {
         MinecraftServer server = mc.getSingleplayerServer();
         Vec3[] out = {near};

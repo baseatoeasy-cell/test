@@ -1,4 +1,4 @@
-# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v2.12.0
+# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v2.13.0
 
 Ajoute **une 4ᵉ lune** à Enhanced Celestials, sans toucher aux siennes (Blood, Blue, Harvest et leurs versions « Super » restent intactes), un **Happy Day** le lendemain, et deux objets pour suivre les lunes.
 
@@ -341,6 +341,18 @@ Tout s'applique **en direct**, sauf les réglages marqués `[WORLD RESTART]` (ch
 - **Aucune autre route** : tout autre changement de dimension vers ou depuis Béhémoon est annulé (**Waystones**, portails, commandes…), sauf pour un opérateur en mode créatif. Mourir là-haut te ramène à ton point de réapparition.
 - 3 blocs : pierre lunaire (pioche), régolithe et cendre écarlate (pelle). Haut fait « Porté par la lumière » (32 hauts faits). Chroniques : le chemin explique le voyage.
 - Commande de test : `/behemothmoon behemoon` (la lumière t'emporte tout de suite, aller ou retour).
+
+### v2.13.0 — Armures et outils refaits, lumières des bois, grandes grottes
+
+- **Armures refaites** sur le système du Béhémoth (un modèle « extérieur » casque/plastron/bottes et un « intérieur » jambières) : jambes **entièrement couvertes**, ceinture qui ferme l'**entrejambe**, chaque couche à sa propre épaisseur (plus aucune face qui scintille, vérifié par le générateur). Plus de reliefs (ailerons et éclats de cristal de la sélénite, épaulière lourde et croissant lumineux de l'argent lunaire, cornes, pointes et fissures en fusion de la sanguinite), lumière qui « respire » la nuit (passe émissive, aussi sous shaders). Particules du set complet : lueurs turquoise (sélénite), poussière de lune lilas (argent lunaire), braises puis flammes au combat (sanguinite), et une traînée en marchant.
+- **Outils, gemme, lingots, bruts, pépites et icônes d'armure redessinés** en 32×32 (contour, biseau en 5 tons, gemmes et fils lumineux). En main : un vrai **volume 3D** (garde, pommeau et gemmes en relief) et les parties lumineuses brillent dans le noir.
+- **Portes, trappes et bateaux** : leurs motifs s'allument (turquoise pour le jade, violet pour le bois-croissant, braise pour le calciné) ; portes et trappes donnent une petite lumière.
+- **Grandes grottes** : cavernes bien plus vastes (bruit des grottes élargi, plus des « salles géantes ») dans les trois terres.
+  - **Val** : mousse de jade avec herbes, fougères et fleurs, lianes de jade aux bourgeons lumineux, piques de cristal de jade (stalagmites et stalactites), arbres de jade lumineux ; **plus de lave** (changée en eau).
+  - **Croissant** : mousse violette, violettes de lune, lianes violettes, piques de cristal violet, géodes plus fréquentes aux **pousses qui brillent en violet**.
+  - **Légion** : lacs de lave, plaques de magma écarlate, géodes et grappes de **cristal écarlate**, piques rouges.
+  - **Minerais deux fois plus fréquents et lumineux** (ils éclairent et leurs éclats brillent de loin), **charbon** et **débris antiques** (netherite) dans toutes les roches.
+- Chroniques : la page « sous les terres » parle des grottes.
 
 ### v2.12.0 — Sous les terres : pierres, minerais, grottes, armures, bois complets et bateaux (kit DA)
 

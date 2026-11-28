@@ -297,6 +297,15 @@ def noise_settings():
     base["surface_rule"] = surface_rule()
     renamed = density_functions()
     router = renamed(base["noise_router"])
+    # v2.13.0: great caverns (Alexandre: "je veux pas que ce soit des petits tunnels"): the cheese caves open wider
+    # (a lower threshold), larger (a slower noise) and taller (a thinner layering)
+    text = json.dumps(router)
+    cheese = '"argument1": 0.27, "argument2": {"type": "minecraft:noise", "noise": "minecraft:cave_cheese", "xz_scale": 1.0, "y_scale": 0.6666666666666666}'
+    layer = '"argument1": 4.0, "argument2": {"type": "minecraft:square", "argument": {"type": "minecraft:noise", "noise": "minecraft:cave_layer"'
+    assert cheese in text and layer in text
+    text = text.replace(cheese, '"argument1": 0.1, "argument2": {"type": "minecraft:noise", "noise": "minecraft:cave_cheese", "xz_scale": 0.62, "y_scale": 0.45}')
+    text = text.replace(layer, layer.replace("4.0", "2.5"))
+    router = json.loads(text)
     router["temperature"] = DF + "temperature"
     base["noise_router"] = router
     return base
@@ -415,31 +424,82 @@ def simple_provider(name, **props):
     return {"type": "minecraft:simple_state_provider", "state": state(name, **props)}
 
 
+def geode(inner, middle, outer, bud):
+    return {"type": "minecraft:geode", "config": {
+        "blocks": {"filling_provider": simple_provider("minecraft:air"),
+                   "inner_layer_provider": simple_provider(inner),
+                   "alternate_inner_layer_provider": simple_provider(inner),
+                   "middle_layer_provider": simple_provider(middle),
+                   "outer_layer_provider": simple_provider(outer, axis="y") if outer == "deep_lunar_stone" else simple_provider(outer),
+                   "inner_placements": [state(bud, facing="up", waterlogged="false")],
+                   "cannot_replace": "#minecraft:features_cannot_replace", "invalid_blocks": "#minecraft:geode_invalid_blocks"},
+        "layers": {"filling": 1.7, "inner_layer": 2.2, "middle_layer": 3.2, "outer_layer": 4.2},
+        "crack": {"generate_crack_chance": 0.9, "base_crack_size": 2.0, "crack_point_offset": 2},
+        "use_potential_placements_chance": 0.35, "use_alternate_layer0_chance": 0.0,
+        "placements_require_layer0_alternate": False,
+        "outer_wall_distance": uniform(4, 6), "distribution_points": uniform(3, 4), "point_offset": uniform(1, 2),
+        "min_gen_offset": -16, "max_gen_offset": 16, "noise_multiplier": 0.05, "invalid_blocks_threshold": 1}}
+
+
+def weighted(*pairs):
+    return {"type": "minecraft:weighted_state_provider", "entries": [{"weight": w, "data": state(n)} for n, w in pairs]}
+
+
+def moss_patch(ground, surface, vegetation, chance, radius=(4, 7)):
+    """v2.13.0: a carpet of moss on a cave floor or ceiling, with plants (or vines) on it."""
+    return {"type": "minecraft:vegetation_patch", "config": {
+        "replaceable": f"#{MOD}:cave_replaceable", "ground_state": simple_provider(ground), "surface": surface,
+        "depth": 1, "extra_bottom_block_chance": 0.0, "vertical_range": 5, "vegetation_chance": chance,
+        "xz_radius": uniform(*radius), "extra_edge_column_chance": 0.3,
+        "vegetation_feature": {"feature": vegetation, "placement": []}}}
+
+
+def plants(*pairs):
+    return {"type": "minecraft:simple_block", "config": {"to_place": weighted(*pairs)}}
+
+
+def vines(name):
+    return {"type": "minecraft:block_column", "config": {
+        "direction": "down", "allowed_placement": {"type": "minecraft:matching_blocks", "blocks": "minecraft:air"}, "prioritize_tip": True,
+        "layers": [{"height": uniform(1, 6), "provider": simple_provider(name, tip="false")},
+                   {"height": 1, "provider": simple_provider(name, tip="true")}]}}
+
+
 def underground():
-    """v2.12.0: the ores, the lichen, the geodes and the ember veins (the art director's kit)."""
+    """v2.12.0: the ores, the lichen, the geodes and the ember veins (the art director's kit). v2.13.0: more ore (and it
+    glows), coal and ancient debris everywhere, and the great caves' life: moss, plants, vines, crystal spikes, glowing
+    jade trees under the Vale; violet moss, vines and spikes under the Crescent; magma, red crystal and spikes, lava
+    lakes under the Legion."""
     return {
-        "selenite_ore": two_rock_ore("selenite", 6),
-        "lunar_silver_ore": two_rock_ore("lunar_silver", 9),
-        "sanguinite_ore": two_rock_ore("sanguinite", 7),
+        "selenite_ore": two_rock_ore("selenite", 8),
+        "lunar_silver_ore": two_rock_ore("lunar_silver", 10),
+        "sanguinite_ore": two_rock_ore("sanguinite", 8),
+        "lunar_coal_ore": two_rock_ore("lunar_coal", 16),
+        "ancient_debris": {"type": "minecraft:ore", "config": {"size": 3, "discard_chance_on_air_exposure": 0.5, "targets": [
+            {"target": {"predicate_type": "minecraft:block_match", "block": f"{MOD}:{rock}"}, "state": {"Name": "minecraft:ancient_debris"}}
+            for rock in ("lunar_stone", "deep_lunar_stone")]}},
+        "vale_lava_to_water": {"type": f"{MOD}:lava_to_water", "config": {}},
+        "vale_cave_floor": moss_patch("jade_moss", "floor", plants(("selenian_grass", 12), ("jade_fern", 6), ("moonbloom", 3),
+                                                                   ("starpetal", 2)), 0.55),
+        "vale_cave_ceiling": moss_patch("jade_moss", "ceiling", vines("jade_vines"), 0.14),
+        "vale_cave_spikes": {"type": f"{MOD}:cave_spikes", "config": {"state": state("jade_spike")}},
+        "vale_cave_tree": {"type": "minecraft:huge_red_mushroom", "config": {
+            "cap_provider": simple_provider("jade_blossom_leaves", distance="1", persistent="true", waterlogged="false"),
+            "stem_provider": simple_provider("jade_log", axis="y"), "foliage_radius": 3}},
+        "crescent_cave_floor": moss_patch("crescent_moss", "floor", plants(("violet_tuft", 10), ("moon_violet", 5)), 0.5),
+        "crescent_cave_ceiling": moss_patch("crescent_moss", "ceiling", vines("violet_vines"), 0.14),
+        "crescent_cave_spikes": {"type": f"{MOD}:cave_spikes", "config": {"state": state("crescent_spike")}},
+        "scarlet_cave_magma": moss_patch("scarlet_magma", "floor", plants(("ember_shrub", 3), ("ember_bloom", 2)), 0.12, (2, 5)),
+        "scarlet_cave_spikes": {"type": f"{MOD}:cave_spikes", "config": {"state": state("scarlet_spike")}},
+        "scarlet_geode": geode("scarlet_crystal_block", "scorched_rock", "deep_lunar_stone", "scarlet_crystal"),
+        "scarlet_crystal_floor": {"type": "minecraft:simple_block", "config": {"to_place": simple_provider("scarlet_crystal", facing="up", waterlogged="false")}},
+        "scarlet_crystal_ceiling": {"type": "minecraft:simple_block", "config": {"to_place": simple_provider("scarlet_crystal", facing="down", waterlogged="false")}},
         "ember_vein": rock_vein("ember_vein", 12),
         "selenite_lichen": {"type": "minecraft:multiface_growth", "config": {
             "block": f"{MOD}:selenite_lichen", "search_range": 6, "chance_of_spreading": 0.35, "can_place_on_floor": False,
             "can_place_on_ceiling": True, "can_place_on_wall": True,
             "can_be_placed_on": [f"{MOD}:lunar_stone", f"{MOD}:deep_lunar_stone"]}},
-        "crescent_geode": {"type": "minecraft:geode", "config": {
-            "blocks": {"filling_provider": simple_provider("minecraft:air"),
-                       "inner_layer_provider": simple_provider("crescent_geode"),
-                       "alternate_inner_layer_provider": simple_provider("crescent_geode"),
-                       "middle_layer_provider": simple_provider("polished_lunar_stone"),
-                       "outer_layer_provider": simple_provider("deep_lunar_stone", axis="y"),
-                       "inner_placements": [state("crescent_bud", facing="up", waterlogged="false")],
-                       "cannot_replace": "#minecraft:features_cannot_replace", "invalid_blocks": "#minecraft:geode_invalid_blocks"},
-            "layers": {"filling": 1.7, "inner_layer": 2.2, "middle_layer": 3.2, "outer_layer": 4.2},
-            "crack": {"generate_crack_chance": 0.9, "base_crack_size": 2.0, "crack_point_offset": 2},
-            "use_potential_placements_chance": 0.3, "use_alternate_layer0_chance": 0.0,
-            "placements_require_layer0_alternate": False,
-            "outer_wall_distance": uniform(4, 6), "distribution_points": uniform(3, 4), "point_offset": uniform(1, 2),
-            "min_gen_offset": -16, "max_gen_offset": 16, "noise_multiplier": 0.05, "invalid_blocks_threshold": 1}},
+        "crescent_geode": geode("crescent_geode", "polished_lunar_stone", "deep_lunar_stone", "crescent_bud"),
     }
 
 
@@ -579,15 +639,67 @@ def placed():
         # v2.12.0, under the lands: selenite shallow under the Vale, lunar silver under the Crescent's islands and seabeds,
         # sanguinite deep under the Legion (most of it about the lava, under Y = -40), the lichen on the Vale's cave
         # walls, the Crescent's geodes, the ember veins by the deep lava
-        "selenite_ore": ("selenite_ore", [{"type": "minecraft:count", "count": 7}, SQUARE, trapezoid(-24, 72), BIOME]),
-        "lunar_silver_ore": ("lunar_silver_ore", [{"type": "minecraft:count", "count": 10}, SQUARE, height(-40, 56), BIOME]),
-        "sanguinite_ore": ("sanguinite_ore", [{"type": "minecraft:count", "count": 6}, SQUARE, trapezoid(-80, 0), BIOME]),
-        "ember_vein": ("ember_vein", [{"type": "minecraft:count", "count": 5}, SQUARE, height(-64, -24), BIOME]),
+        # v2.13.0: Alexandre found none in spectator mode: about twice as much, and they glow
+        "selenite_ore": ("selenite_ore", [{"type": "minecraft:count", "count": 14}, SQUARE, trapezoid(-32, 80), BIOME]),
+        "lunar_silver_ore": ("lunar_silver_ore", [{"type": "minecraft:count", "count": 16}, SQUARE, height(-48, 64), BIOME]),
+        "sanguinite_ore": ("sanguinite_ore", [{"type": "minecraft:count", "count": 10}, SQUARE, trapezoid(-80, 8), BIOME]),
+        "sanguinite_ore_deep": ("sanguinite_ore", [{"type": "minecraft:count", "count": 6}, SQUARE, height(-64, -40), BIOME]),
+        "ember_vein": ("ember_vein", [{"type": "minecraft:count", "count": 6}, SQUARE, height(-64, -24), BIOME]),
+        "lunar_coal_ore": ("lunar_coal_ore", [{"type": "minecraft:count", "count": 18}, SQUARE, trapezoid(-64, 128), BIOME]),
+        "ancient_debris": ("ancient_debris", [{"type": "minecraft:count", "count": 2}, SQUARE, height(-64, -8), BIOME]),
+        "vale_lava_to_water": ("vale_lava_to_water", [BIOME]),
+        "vale_cave_floor": ("vale_cave_floor", cave_floor(70)),
+        "vale_cave_ceiling": ("vale_cave_ceiling", cave_ceiling(45)),
+        "vale_cave_spikes": ("vale_cave_spikes", cave_air(10)),
+        "vale_cave_tree": ("vale_cave_tree", cave_floor(14)),
+        "crescent_cave_floor": ("crescent_cave_floor", cave_floor(60)),
+        "crescent_cave_ceiling": ("crescent_cave_ceiling", cave_ceiling(40)),
+        "crescent_cave_spikes": ("crescent_cave_spikes", cave_air(12)),
+        "scarlet_cave_magma": ("scarlet_cave_magma", cave_floor(40)),
+        "scarlet_cave_spikes": ("scarlet_cave_spikes", cave_air(12)),
+        "scarlet_geode": ("scarlet_geode", [rarity(8), SQUARE, height(-56, 20), BIOME]),
+        "scarlet_crystal_floor": ("scarlet_crystal_floor", cave_floor(24)),
+        "scarlet_crystal_ceiling": ("scarlet_crystal_ceiling", cave_ceiling(24)),
+        "lava_lake_cave": ("lava_lake", [{"type": "minecraft:count", "count": 2}, SQUARE, height(-56, 30),
+            {"type": "minecraft:environment_scan", "direction_of_search": "down", "max_steps": 32,
+             "target_condition": {"type": "minecraft:all_of", "predicates": [
+                 {"type": "minecraft:not", "predicate": {"type": "minecraft:matching_blocks", "blocks": "minecraft:air"}},
+                 {"type": "minecraft:inside_world_bounds", "offset": [0, -5, 0]}]},
+             "allowed_search_condition": {"type": "minecraft:matching_blocks", "blocks": "minecraft:air"}},
+            {"type": "minecraft:surface_relative_threshold_filter", "heightmap": "OCEAN_FLOOR_WG", "max_inclusive": -8}, BIOME]),
         "selenite_lichen": ("selenite_lichen", [{"type": "minecraft:count", "count": uniform(70, 110)}, SQUARE, height(-56, 56),
                                                 {"type": "minecraft:surface_relative_threshold_filter", "heightmap": "OCEAN_FLOOR_WG",
                                                  "max_inclusive": -12}, BIOME]),
-        "crescent_geode": ("crescent_geode", [rarity(14), SQUARE, height(-50, 20), BIOME]),
+        "crescent_geode": ("crescent_geode", [rarity(6), SQUARE, height(-50, 20), BIOME]),
     }
+
+
+UNDERGROUND = {"type": "minecraft:surface_relative_threshold_filter", "heightmap": "OCEAN_FLOOR_WG", "max_inclusive": -8}
+
+
+def cave_floor(count, lo=-58, hi=56):
+    """In a cave, just above its floor."""
+    return [{"type": "minecraft:count", "count": count}, SQUARE, height(lo, hi),
+            {"type": "minecraft:environment_scan", "direction_of_search": "down", "max_steps": 12,
+             "target_condition": {"type": "minecraft:solid"},
+             "allowed_search_condition": {"type": "minecraft:matching_blocks", "blocks": "minecraft:air"}},
+            {"type": "minecraft:random_offset", "xz_spread": 0, "y_spread": 1}, UNDERGROUND, BIOME]
+
+
+def cave_ceiling(count, lo=-58, hi=56):
+    """In a cave, just under its ceiling."""
+    return [{"type": "minecraft:count", "count": count}, SQUARE, height(lo, hi),
+            {"type": "minecraft:environment_scan", "direction_of_search": "up", "max_steps": 12,
+             "target_condition": {"type": "minecraft:solid"},
+             "allowed_search_condition": {"type": "minecraft:matching_blocks", "blocks": "minecraft:air"}},
+            {"type": "minecraft:random_offset", "xz_spread": 0, "y_spread": -1}, UNDERGROUND, BIOME]
+
+
+def cave_air(count, lo=-58, hi=56):
+    """Anywhere in a cave's air (the feature finds its floor and ceiling)."""
+    return [{"type": "minecraft:count", "count": count}, SQUARE, height(lo, hi),
+            {"type": "minecraft:block_predicate_filter", "predicate": {"type": "minecraft:matching_blocks", "blocks": "minecraft:air"}},
+            UNDERGROUND, BIOME]
 
 
 def height(lo, hi):
@@ -608,7 +720,22 @@ def write_features():
               {"feature": f"{MOD}:behemoon/{feature}", "placement": placement})
 
 
-CARVERS = {"air": ["minecraft:cave", "minecraft:cave_extra_underground", "minecraft:canyon"]}
+CARVERS = {"air": ["minecraft:cave", "minecraft:cave_extra_underground", "minecraft:canyon", f"{MOD}:giant_cave"]}
+
+
+def carvers():
+    """v2.13.0: great halls carved two to three times wider and taller than the game's caves."""
+    write(os.path.join(DATA, "worldgen", "configured_carver", "giant_cave.json"), {"type": "minecraft:cave", "config": {
+        "probability": 0.09, "y": {"type": "minecraft:uniform", "min_inclusive": {"above_bottom": 10}, "max_inclusive": {"absolute": 40}},
+        "yScale": {"type": "minecraft:uniform", "value": {"min_inclusive": 0.5, "max_exclusive": 1.2}},
+        "lava_level": {"above_bottom": 8}, "replaceable": "#minecraft:overworld_carver_replaceables",
+        "horizontal_radius_multiplier": {"type": "minecraft:uniform", "value": {"min_inclusive": 2.0, "max_exclusive": 3.4}},
+        "vertical_radius_multiplier": {"type": "minecraft:uniform", "value": {"min_inclusive": 1.8, "max_exclusive": 2.8}},
+        "floor_level": {"type": "minecraft:uniform", "value": {"min_inclusive": -1.0, "max_exclusive": -0.4}}}})
+    # what the caves' moss may replace
+    write(os.path.join(DATA, "tags", "blocks", "cave_replaceable.json"), {"replace": False, "values": [
+        f"{MOD}:{b}" for b in ("lunar_stone", "deep_lunar_stone", "regolith", "scorched_rock", "pale_sand", "scarlet_ash",
+                               "selenian_soil", "lunar_coal_ore")]})
 
 
 def biome(name, precipitation, temperature, downfall, sky, fog, water, water_fog, grass, foliage, feats, particle=None, music=None):
@@ -627,24 +754,31 @@ def biome(name, precipitation, temperature, downfall, sky, fog, water, water_fog
 def biomes():
     # v2.11.0: sky and fog colours from the art director's palettes (the day's middle and horizon): shaders read them
     biome("selenian_vale", True, 0.8, 0.5, 0x86C9D8, 0xBCEBDB, 0x2FD8C8, 0x0F6E66, 0x5FD39A, 0x3FBF8A,
-          features(s6=["selenite_ore"], s7=["selenite_lichen"],
+          features(s2=["vale_lava_to_water"], s6=["lunar_coal_ore", "ancient_debris", "selenite_ore"],
+                   s7=["selenite_lichen", "vale_cave_floor", "vale_cave_ceiling", "vale_cave_spikes", "vale_cave_tree"],
                    s9=["jade_giant", "jade_tree", "vale_grass", "vale_tall_plants", "vale_flowers", "vale_water_plants", "vale_moon_pearls"]),
           music="minecraft:music.overworld.cherry_grove")  # v2.11.0: the Vale has its music (it rises at the arrival)
     biome("regolith_seas", False, 0.9, 0.0, 0xB19EBF, 0xE3B18E, 0x9B6BFF, 0x3A2070, 0x8A78A8, 0x8E5CD6,
-          features(s2=["crescent_geode"], s6=["lunar_silver_ore"], s9=["crescent_sand_bank", "crescent_reef", "crescent_reef_glow", "lunar_vent", "crescent_tree", "violet_tuft",
+          features(s2=["crescent_geode"], s6=["lunar_coal_ore", "ancient_debris", "lunar_silver_ore"],
+                   s7=["crescent_cave_floor", "crescent_cave_ceiling", "crescent_cave_spikes"], s9=["crescent_sand_bank", "crescent_reef", "crescent_reef_glow", "lunar_vent", "crescent_tree", "violet_tuft",
                        "moon_violet", "crescent_sea_plants", "moon_lily"]))
     ash = {"options": {"type": "minecraft:ash"}, "probability": 0.012}
     biome("scarlet_wastes", False, 2.0, 0.0, 0xB95348, 0xF6A16E, 0xB0221A, 0x3A0A08, 0x6B4A3A, 0x8A1A1A,
-          features(s1=["lava_lake_underground", "lava_lake_surface"], s6=["sanguinite_ore", "ember_vein"],
+          features(s1=["lava_lake_underground", "lava_lake_surface", "lava_lake_cave"], s2=["scarlet_geode"],
+                   s6=["lunar_coal_ore", "ancient_debris", "sanguinite_ore", "sanguinite_ore_deep", "ember_vein"],
+                   s7=["scarlet_cave_magma", "scarlet_cave_spikes", "scarlet_crystal_floor", "scarlet_crystal_ceiling"],
                    s9=["scarlet_magma_vent", "charred_tree", "ember_shrub", "ember_bloom"]), ash)
     biome("scarlet_sea", False, 2.0, 0.0, 0x9F4D4E, 0xED966E, 0xB0221A, 0x3A0A08, 0x6B4A3A, 0x8A1A1A,
-          features(s6=["sanguinite_ore", "ember_vein"], s9=["scarlet_magma_vent", "charred_tree", "ember_shrub", "ember_bloom"]), ash)
+          features(s1=["lava_lake_cave"], s2=["scarlet_geode"], s6=["lunar_coal_ore", "ancient_debris", "sanguinite_ore", "sanguinite_ore_deep", "ember_vein"],
+                   s7=["scarlet_cave_magma", "scarlet_cave_spikes", "scarlet_crystal_floor", "scarlet_crystal_ceiling"],
+                   s9=["scarlet_magma_vent", "charred_tree", "ember_shrub", "ember_bloom"]), ash)
 
 
 def main():
     blocks()
     dimension()
     biomes()
+    carvers()
     write_features()
     print("Behemoon: dimension, 4 biomes and 3 blocks written")
 

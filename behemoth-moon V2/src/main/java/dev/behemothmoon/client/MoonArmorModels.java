@@ -6,25 +6,29 @@ import dev.behemothmoon.item.MoonMaterials;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.EquipmentSlot;
 
-import java.util.EnumMap;
+import java.util.HashMap;
 import java.util.Map;
 
-/** The three baked 3D armour models of Behemoon (v2.12.0), built on first use. */
+/**
+ * The baked 3D armour models of Behemoon (v2.13.0: two per material, like the Behemoth armour - outer for the helmet,
+ * chestplate and boots, inner for the leggings), built on first use.
+ */
 public final class MoonArmorModels {
 
-    private static final Map<MoonMaterials.MoonArmor, MoonArmorModel> MODELS = new EnumMap<>(MoonMaterials.MoonArmor.class);
+    private static final Map<String, MoonArmorModel> MODELS = new HashMap<>();
     private static boolean broken;
 
     private MoonArmorModels() {
     }
 
-    public static MoonArmorModel get(MoonMaterials.MoonArmor material) {
+    public static MoonArmorModel forSlot(MoonMaterials.MoonArmor material, EquipmentSlot slot) {
         if (broken) {
             return null;
         }
+        boolean inner = slot == EquipmentSlot.LEGS;
         try {
-            return MODELS.computeIfAbsent(material, m -> new MoonArmorModel(
-                    Minecraft.getInstance().getEntityModels().bakeLayer(MoonArmorModel.layer(m.id))));
+            return MODELS.computeIfAbsent(material.id + (inner ? "/inner" : "/outer"), k -> new MoonArmorModel(
+                    Minecraft.getInstance().getEntityModels().bakeLayer(MoonArmorModel.layer(material.id, inner))));
         } catch (RuntimeException e) {
             broken = true;
             BehemothMoon.LOGGER.warn("[Behemoon] the 3D armour models could not be built, the flat ones are used: {}", e.toString());
@@ -32,15 +36,10 @@ public final class MoonArmorModels {
         }
     }
 
-    public static MoonArmorModel forSlot(MoonMaterials.MoonArmor material, EquipmentSlot slot) {
-        MoonArmorModel model = get(material);
-        return model == null ? null : model.forSlot(slot);
-    }
-
-    /** Whether the 3D model can be used (on a dedicated server, or if it failed: no). */
+    /** Whether the 3D models can be used (on a dedicated server, or if they failed: no). */
     public static boolean available(MoonMaterials.MoonArmor material) {
         try {
-            return !broken && net.minecraftforge.fml.loading.FMLEnvironment.dist.isClient() && get(material) != null;
+            return !broken && net.minecraftforge.fml.loading.FMLEnvironment.dist.isClient() && forSlot(material, EquipmentSlot.CHEST) != null;
         } catch (Throwable t) {
             return false;
         }

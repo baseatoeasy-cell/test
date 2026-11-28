@@ -23,6 +23,8 @@ STONES = ["cobbled_lunar_stone", "polished_lunar_stone", "lunar_stone_bricks", "
           "deep_lunar_stone", "cobbled_deep_lunar_stone", "polished_deep_lunar_stone", "deep_lunar_stone_bricks"]
 ORES = {"selenite_ore": "selenite_gem", "deep_selenite_ore": "selenite_gem", "lunar_silver_ore": "raw_lunar_silver",
         "deep_lunar_silver_ore": "raw_lunar_silver", "sanguinite_ore": "raw_sanguinite", "deep_sanguinite_ore": "raw_sanguinite"}
+CAVE_BLOCKS = ["lunar_coal_ore", "deep_lunar_coal_ore", "jade_moss", "crescent_moss", "jade_vines", "violet_vines", "jade_spike",
+               "crescent_spike", "scarlet_spike", "scarlet_crystal_block", "scarlet_crystal"]
 STORAGE = ["selenite_block", "lunar_silver_block", "sanguinite_block", "raw_lunar_silver_block", "raw_sanguinite_block"]
 
 
@@ -102,6 +104,12 @@ def loot_tables():
         {"function": "minecraft:set_count", "add": True, "count": -1}, {"function": "minecraft:explosion_decay"}])])])
     # the crystal bud: only with silk touch, as the amethyst buds
     loot("crescent_bud", [pool([item("crescent_bud", [SILK])])])
+    # v2.13.0: the caves
+    silk_or("lunar_coal_ore", "minecraft:coal", [FORTUNE])
+    silk_or("deep_lunar_coal_ore", "minecraft:coal", [FORTUNE])
+    for name in CAVE_BLOCKS:
+        if name not in ("lunar_coal_ore", "deep_lunar_coal_ore"):
+            self_drop(name)
     for w in WOODS:
         b = wood_blocks(w)
         for key in ("stripped_log", "stairs", "fence", "fence_gate", "trapdoor", "button", "pressure_plate"):
@@ -251,6 +259,15 @@ def tags():
     add("minecraft", "blocks", "beacon_base_blocks", ["selenite_block", "lunar_silver_block", "sanguinite_block"])
     add("minecraft", "items", "beacon_payment_items", ["selenite_gem", "lunar_silver_ingot", "sanguinite_ingot"])
     add("minecraft", "blocks", "overworld_carver_replaceables", ["deep_lunar_stone"])
+    # v2.13.0: the caves
+    add("minecraft", "blocks", "mineable/pickaxe", ["lunar_coal_ore", "deep_lunar_coal_ore", "jade_spike", "crescent_spike", "scarlet_spike",
+                                                    "scarlet_crystal_block", "scarlet_crystal"])
+    add("minecraft", "blocks", "mineable/hoe", ["jade_moss", "crescent_moss"])
+    add("minecraft", "blocks", "dirt", ["jade_moss", "crescent_moss"])
+    add("minecraft", "items", "dirt", ["jade_moss", "crescent_moss"])
+    add("minecraft", "blocks", "climbable", ["jade_vines", "violet_vines"])
+    both("forge", "ores", ["lunar_coal_ore", "deep_lunar_coal_ore"])
+    both("forge", "ores/coal", ["lunar_coal_ore", "deep_lunar_coal_ore"])
     add("minecraft", "items", "stone_crafting_materials", ["cobbled_lunar_stone", "cobbled_deep_lunar_stone"])
     add("minecraft", "items", "stone_tool_materials", ["cobbled_lunar_stone", "cobbled_deep_lunar_stone"])
     axe = []
@@ -342,6 +359,17 @@ def names():
     put(blk("crescent_geode"), "Crescent Geode", "Géode du Croissant")
     put(blk("crescent_bud"), "Crescent Bud", "Pousse du Croissant")
     put(blk("ember_vein"), "Ember Vein", "Veine de braise")
+    put(blk("lunar_coal_ore"), "Lunar Coal Ore", "Minerai de charbon lunaire")
+    put(blk("deep_lunar_coal_ore"), "Deep Lunar Coal Ore", "Minerai de charbon lunaire profond")
+    put(blk("jade_moss"), "Jade Moss", "Mousse de jade")
+    put(blk("crescent_moss"), "Crescent Moss", "Mousse du Croissant")
+    put(blk("jade_vines"), "Jade Vines", "Lianes de jade")
+    put(blk("violet_vines"), "Violet Vines", "Lianes violettes")
+    put(blk("jade_spike"), "Jade Spike", "Pique de jade")
+    put(blk("crescent_spike"), "Crescent Spike", "Pique du Croissant")
+    put(blk("scarlet_spike"), "Scarlet Spike", "Pique écarlate")
+    put(blk("scarlet_crystal_block"), "Block of Scarlet Crystal", "Bloc de cristal écarlate")
+    put(blk("scarlet_crystal"), "Scarlet Crystal", "Cristal écarlate")
     tools = [("sword", "Sword", "Épée"), ("pickaxe", "Pickaxe", "Pioche"), ("axe", "Axe", "Hache"), ("shovel", "Shovel", "Pelle"),
              ("hoe", "Hoe", "Houe"), ("helmet", "Helmet", "Casque"), ("chestplate", "Chestplate", "Plastron"),
              ("leggings", "Leggings", "Jambières"), ("boots", "Boots", "Bottes")]

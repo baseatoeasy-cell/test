@@ -2,6 +2,8 @@
   "replace": false,
   "values": [
     "behemothmoon:selenian_grass_block",
-    "behemothmoon:selenian_soil"
+    "behemothmoon:selenian_soil",
+    "behemothmoon:jade_moss",
+    "behemothmoon:crescent_moss"
   ]
 }

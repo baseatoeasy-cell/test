@@ -92,7 +92,7 @@
                                     "type": "minecraft:add",
                                     "argument1": {
                                       "type": "minecraft:mul",
-                                      "argument1": 4.0,
+                                      "argument1": 2.5,
                                       "argument2": {
                                         "type": "minecraft:square",
                                         "argument": {
@@ -109,12 +109,12 @@
                                         "type": "minecraft:clamp",
                                         "input": {
                                           "type": "minecraft:add",
-                                          "argument1": 0.27,
+                                          "argument1": 0.1,
                                           "argument2": {
                                             "type": "minecraft:noise",
                                             "noise": "minecraft:cave_cheese",
-                                            "xz_scale": 1.0,
-                                            "y_scale": 0.6666666666666666
+                                            "xz_scale": 0.62,
+                                            "y_scale": 0.45
                                           }
                                         },
                                         "max": 1.0,

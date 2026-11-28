@@ -1,0 +1,39 @@
+{
+  "variants": {
+    "thickness=tip_merge,vertical_direction=up": {
+      "model": "behemothmoon:block/scarlet_spike_tip"
+    },
+    "thickness=tip,vertical_direction=up": {
+      "model": "behemothmoon:block/scarlet_spike_tip"
+    },
+    "thickness=frustum,vertical_direction=up": {
+      "model": "behemothmoon:block/scarlet_spike_frustum"
+    },
+    "thickness=middle,vertical_direction=up": {
+      "model": "behemothmoon:block/scarlet_spike_middle"
+    },
+    "thickness=base,vertical_direction=up": {
+      "model": "behemothmoon:block/scarlet_spike_base"
+    },
+    "thickness=tip_merge,vertical_direction=down": {
+      "model": "behemothmoon:block/scarlet_spike_tip",
+      "x": 180
+    },
+    "thickness=tip,vertical_direction=down": {
+      "model": "behemothmoon:block/scarlet_spike_tip",
+      "x": 180
+    },
+    "thickness=frustum,vertical_direction=down": {
+      "model": "behemothmoon:block/scarlet_spike_frustum",
+      "x": 180
+    },
+    "thickness=middle,vertical_direction=down": {
+      "model": "behemothmoon:block/scarlet_spike_middle",
+      "x": 180
+    },
+    "thickness=base,vertical_direction=down": {
+      "model": "behemothmoon:block/scarlet_spike_base",
+      "x": 180
+    }
+  }
+}

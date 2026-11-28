@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "tip=false": {
+      "model": "behemothmoon:block/violet_vines"
+    },
+    "tip=true": {
+      "model": "behemothmoon:block/violet_vines_tip"
+    }
+  }
+}

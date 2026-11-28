@@ -85,6 +85,6 @@ def boats():
 
 
 if __name__ == "__main__":
-    armour()
+    # v2.13.0: the armours are built by build_moon_armor.py (outer / inner models, full coverage)
     boats()
     print("moon armour and boat meshes written")

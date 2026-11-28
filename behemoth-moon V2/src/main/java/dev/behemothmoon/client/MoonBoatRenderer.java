@@ -27,6 +27,8 @@ public class MoonBoatRenderer extends EntityRenderer<Boat> {
 
     private final MoonBoatModel[] models = new MoonBoatModel[MoonSets.WOODS.length];
     private final ResourceLocation[] textures = new ResourceLocation[MoonSets.WOODS.length];
+    /** v2.13.0: the glowing inlays along the gunwales (and the chest's lock), drawn full-bright. */
+    private final ResourceLocation[] glows = new ResourceLocation[MoonSets.WOODS.length];
 
     public MoonBoatRenderer(EntityRendererProvider.Context context, boolean chest) {
         super(context);
@@ -35,6 +37,7 @@ public class MoonBoatRenderer extends EntityRenderer<Boat> {
             String wood = MoonSets.WOODS[i].name;
             models[i] = new MoonBoatModel(context.bakeLayer(layer(wood, chest)));
             textures[i] = BehemothMoon.id("textures/entity/boats_3d/" + wood + (chest ? "_chest_boat" : "_boat") + ".png");
+            glows[i] = BehemothMoon.id("textures/entity/boats_3d/" + wood + (chest ? "_chest_boat" : "_boat") + "_glow.png");
         }
     }
 
@@ -68,6 +71,8 @@ public class MoonBoatRenderer extends EntityRenderer<Boat> {
         MoonBoatModel model = models[wood];
         model.setupAnim(boat, partialTicks, 0.0F, -0.1F, 0.0F, 0.0F);
         model.renderToBuffer(pose, buffers.getBuffer(model.renderType(textures[wood])), light, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
+        model.renderToBuffer(pose, buffers.getBuffer(RenderType.eyes(glows[wood])), net.minecraft.client.renderer.LightTexture.FULL_BRIGHT,
+                OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
         if (!boat.isUnderWater()) {
             model.waterPatch().render(pose, buffers.getBuffer(RenderType.waterMask()), light, OverlayTexture.NO_OVERLAY);
         }

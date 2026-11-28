@@ -28,21 +28,34 @@
     "air": [
       "minecraft:cave",
       "minecraft:cave_extra_underground",
-      "minecraft:canyon"
+      "minecraft:canyon",
+      "behemothmoon:giant_cave"
     ]
   },
   "features": [
     [],
-    [],
-    [],
+    [
+      "behemothmoon:behemoon/lava_lake_cave"
+    ],
+    [
+      "behemothmoon:behemoon/scarlet_geode"
+    ],
     [],
     [],
     [],
     [
+      "behemothmoon:behemoon/lunar_coal_ore",
+      "behemothmoon:behemoon/ancient_debris",
       "behemothmoon:behemoon/sanguinite_ore",
+      "behemothmoon:behemoon/sanguinite_ore_deep",
       "behemothmoon:behemoon/ember_vein"
     ],
-    [],
+    [
+      "behemothmoon:behemoon/scarlet_cave_magma",
+      "behemothmoon:behemoon/scarlet_cave_spikes",
+      "behemothmoon:behemoon/scarlet_crystal_floor",
+      "behemothmoon:behemoon/scarlet_crystal_ceiling"
+    ],
     [],
     [
       "behemothmoon:behemoon/scarlet_magma_vent",

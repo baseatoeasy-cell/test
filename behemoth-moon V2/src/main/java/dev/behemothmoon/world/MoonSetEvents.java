@@ -74,19 +74,55 @@ public final class MoonSetEvents {
         }
         Player player = event.player;
         RandomSource random = player.getRandom();
+        boolean moving = player.getDeltaMovement().horizontalDistanceSqr() > 0.002D;
         if (fullSet(player, MoonArmor.SELENITE)) {
-            if (random.nextInt(6) == 0) {
-                mote(player, random, ParticleTypes.GLOW, 0.012);
+            // the Seleniens' light: turquoise motes rising around the wearer, a few bright sparks
+            if (random.nextInt(4) == 0) {
+                mote(player, random, TURQUOISE, 0.015);
+            }
+            if (random.nextInt(12) == 0) {
+                mote(player, random, ParticleTypes.GLOW, 0.02);
+            }
+            if (moving && random.nextInt(3) == 0) {
+                trail(player, random, TURQUOISE);
+            }
+        } else if (fullSet(player, MoonArmor.LUNAR_SILVER)) {
+            // the Crescent's moon dust: lilac and silver motes drifting down
+            if (random.nextInt(4) == 0) {
+                mote(player, random, random.nextBoolean() ? LILAC : SILVER, -0.01);
+            }
+            if (moving && random.nextInt(3) == 0) {
+                trail(player, random, LILAC);
             }
         } else if (fullSet(player, MoonArmor.SANGUINITE)) {
+            // the Legion's fire: embers always, flames while fighting
+            if (random.nextInt(5) == 0) {
+                mote(player, random, EMBER, 0.03);
+            }
             if (player.hurtTime > 0 || player.swinging) {
                 FIGHTING.put(player, player.tickCount + 60);
             }
             Integer until = FIGHTING.get(player);
-            if (until != null && player.tickCount <= until && random.nextInt(3) == 0) {
-                mote(player, random, ParticleTypes.SMALL_FLAME, 0.03);
+            if (until != null && player.tickCount <= until) {
+                if (random.nextInt(2) == 0) {
+                    mote(player, random, ParticleTypes.SMALL_FLAME, 0.03);
+                }
+                if (random.nextInt(10) == 0) {
+                    mote(player, random, ParticleTypes.LAVA, 0.0);
+                }
             }
         }
+    }
+
+    private static final ParticleOptions TURQUOISE = new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(0.25F, 0.95F, 0.85F), 0.7F);
+    private static final ParticleOptions LILAC = new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(0.80F, 0.62F, 1.0F), 0.7F);
+    private static final ParticleOptions SILVER = new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(0.92F, 0.90F, 1.0F), 0.5F);
+    private static final ParticleOptions EMBER = new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(1.0F, 0.45F, 0.10F), 0.6F);
+
+    /** A few motes left at the feet while walking. */
+    private static void trail(Player player, RandomSource random, ParticleOptions particle) {
+        player.level().addParticle(particle, player.getX() + (random.nextDouble() - 0.5D) * 0.5D, player.getY() + 0.1D,
+                player.getZ() + (random.nextDouble() - 0.5D) * 0.5D, 0.0D, 0.01D, 0.0D);
     }
 
     private static void mote(Player player, RandomSource random, ParticleOptions particle, double rise) {

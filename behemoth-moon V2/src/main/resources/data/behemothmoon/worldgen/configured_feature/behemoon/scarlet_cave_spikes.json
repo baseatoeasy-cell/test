@@ -1,0 +1,8 @@
+{
+  "type": "behemothmoon:cave_spikes",
+  "config": {
+    "state": {
+      "Name": "behemothmoon:scarlet_spike"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "behemothmoon:lunar_stone",
+    "behemothmoon:deep_lunar_stone",
+    "behemothmoon:regolith",
+    "behemothmoon:scorched_rock",
+    "behemothmoon:pale_sand",
+    "behemothmoon:scarlet_ash",
+    "behemothmoon:selenian_soil",
+    "behemothmoon:lunar_coal_ore"
+  ]
+}

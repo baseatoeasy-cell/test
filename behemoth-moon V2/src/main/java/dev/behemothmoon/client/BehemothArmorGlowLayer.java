@@ -45,14 +45,16 @@ public class BehemothArmorGlowLayer<T extends LivingEntity, M extends HumanoidMo
         }
         for (EquipmentSlot slot : SLOTS) {
             ItemStack stack = entity.getItemBySlot(slot);
-            // v2.12.0: the armours of Behemoon glow the same way, on their own 3D model
+            // v2.12.0: the armours of Behemoon glow the same way, on their own 3D models (v2.13.0: outer / inner), and
+            // their light breathes slowly
             if (stack.getItem() instanceof dev.behemothmoon.item.MoonArmorItem moon && moon.getEquipmentSlot() == slot) {
-                dev.behemothmoon.client.model.MoonArmorModel model = MoonArmorModels.get(moon.moon);
+                dev.behemothmoon.client.model.MoonArmorModel model = MoonArmorModels.forSlot(moon.moon, slot);
                 if (model != null) {
                     ((HumanoidModel) this.getParentModel()).copyPropertiesTo(model);
-                    model.showParts(slot);
-                    model.renderToBuffer(poseStack, buffers.getBuffer(RenderType.eyes(new ResourceLocation(moon.glow()))),
-                            LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
+                    show(model, slot);
+                    float breath = 0.82F + 0.18F * net.minecraft.util.Mth.sin(ageInTicks * 0.07F);
+                    model.renderToBuffer(poseStack, buffers.getBuffer(RenderType.eyes(new ResourceLocation(moon.glow(slot)))),
+                            LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, breath, breath, breath, 1.0F);
                 }
                 continue;
             }
@@ -64,29 +66,34 @@ public class BehemothArmorGlowLayer<T extends LivingEntity, M extends HumanoidMo
                 continue;
             }
             ((HumanoidModel) this.getParentModel()).copyPropertiesTo(model);
-            model.setAllVisible(false);
-            switch (slot) {
-                case HEAD -> {
-                    model.head.visible = true;
-                    model.hat.visible = true;
-                }
-                case CHEST -> {
-                    model.body.visible = true;
-                    model.rightArm.visible = true;
-                    model.leftArm.visible = true;
-                }
-                case LEGS -> {
-                    model.body.visible = true;
-                    model.rightLeg.visible = true;
-                    model.leftLeg.visible = true;
-                }
-                default -> {
-                    model.rightLeg.visible = true;
-                    model.leftLeg.visible = true;
-                }
-            }
+            show(model, slot);
             model.renderToBuffer(poseStack, buffers.getBuffer(glowType(slot)),
                     LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
+        }
+    }
+
+    /** Only the parts of the piece in this slot, as the armour layer shows them. */
+    private static void show(HumanoidModel<?> model, EquipmentSlot slot) {
+        model.setAllVisible(false);
+        switch (slot) {
+            case HEAD -> {
+                model.head.visible = true;
+                model.hat.visible = true;
+            }
+            case CHEST -> {
+                model.body.visible = true;
+                model.rightArm.visible = true;
+                model.leftArm.visible = true;
+            }
+            case LEGS -> {
+                model.body.visible = true;
+                model.rightLeg.visible = true;
+                model.leftLeg.visible = true;
+            }
+            default -> {
+                model.rightLeg.visible = true;
+                model.leftLeg.visible = true;
+            }
         }
     }
 }

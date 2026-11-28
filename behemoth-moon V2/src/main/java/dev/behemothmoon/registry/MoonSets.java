@@ -82,12 +82,12 @@ public final class MoonSets {
 
     // ------------------------------------------------------------------ ores
 
-    public static final RegistryObject<Block> SELENITE_ORE = block("selenite_ore", () -> new DropExperienceBlock(stone(3.0F), UniformInt.of(3, 7)));
-    public static final RegistryObject<Block> DEEP_SELENITE_ORE = block("deep_selenite_ore", () -> new DropExperienceBlock(deep(4.5F), UniformInt.of(3, 7)));
-    public static final RegistryObject<Block> LUNAR_SILVER_ORE = block("lunar_silver_ore", () -> new Block(stone(3.0F)));
-    public static final RegistryObject<Block> DEEP_LUNAR_SILVER_ORE = block("deep_lunar_silver_ore", () -> new Block(deep(4.5F)));
-    public static final RegistryObject<Block> SANGUINITE_ORE = block("sanguinite_ore", () -> new Block(stone(3.0F)));
-    public static final RegistryObject<Block> DEEP_SANGUINITE_ORE = block("deep_sanguinite_ore", () -> new Block(deep(4.5F)));
+    public static final RegistryObject<Block> SELENITE_ORE = block("selenite_ore", () -> new DropExperienceBlock(stone(3.0F).lightLevel(s -> 7), UniformInt.of(3, 7)));
+    public static final RegistryObject<Block> DEEP_SELENITE_ORE = block("deep_selenite_ore", () -> new DropExperienceBlock(deep(4.5F).lightLevel(s -> 7), UniformInt.of(3, 7)));
+    public static final RegistryObject<Block> LUNAR_SILVER_ORE = block("lunar_silver_ore", () -> new Block(stone(3.0F).lightLevel(s -> 6)));
+    public static final RegistryObject<Block> DEEP_LUNAR_SILVER_ORE = block("deep_lunar_silver_ore", () -> new Block(deep(4.5F).lightLevel(s -> 6)));
+    public static final RegistryObject<Block> SANGUINITE_ORE = block("sanguinite_ore", () -> new Block(stone(3.0F).lightLevel(s -> 7)));
+    public static final RegistryObject<Block> DEEP_SANGUINITE_ORE = block("deep_sanguinite_ore", () -> new Block(deep(4.5F).lightLevel(s -> 7)));
 
     public static final RegistryObject<Block> SELENITE_BLOCK = block("selenite_block",
             () -> new Block(BlockBehaviour.Properties.copy(Blocks.DIAMOND_BLOCK).mapColor(MapColor.COLOR_CYAN).lightLevel(s -> 4)));
@@ -118,9 +118,32 @@ public final class MoonSets {
     public static final RegistryObject<Block> CRESCENT_GEODE = block("crescent_geode",
             () -> new Block(BlockBehaviour.Properties.copy(Blocks.AMETHYST_BLOCK).mapColor(MapColor.COLOR_PURPLE).requiresCorrectToolForDrops()));
     public static final RegistryObject<Block> CRESCENT_BUD = block("crescent_bud",
-            () -> new AmethystClusterBlock(5, 3, BlockBehaviour.Properties.copy(Blocks.LARGE_AMETHYST_BUD).mapColor(MapColor.COLOR_PURPLE).lightLevel(s -> 5)));
+            () -> new AmethystClusterBlock(5, 3, BlockBehaviour.Properties.copy(Blocks.LARGE_AMETHYST_BUD).mapColor(MapColor.COLOR_PURPLE).lightLevel(s -> 10)));
     /** Lunar stone veined with embers, near the lava under the Legion's lands. */
     public static final RegistryObject<Block> EMBER_VEIN = block("ember_vein", () -> new Block(stone(3.0F).lightLevel(s -> 8)));
+
+    // ------------------------------------------------------------------ v2.13.0: the great caves
+
+    /** Coal in the lunar stone, everywhere under Behemoon. */
+    public static final RegistryObject<Block> LUNAR_COAL_ORE = block("lunar_coal_ore", () -> new DropExperienceBlock(stone(3.0F), UniformInt.of(0, 2)));
+    public static final RegistryObject<Block> DEEP_LUNAR_COAL_ORE = block("deep_lunar_coal_ore", () -> new DropExperienceBlock(deep(4.5F), UniformInt.of(0, 2)));
+    /** The mosses of the caves: jade under the Vale, violet under the Crescent (plants of their land grow on them). */
+    public static final RegistryObject<Block> JADE_MOSS = block("jade_moss",
+            () -> new Block(BlockBehaviour.Properties.copy(Blocks.MOSS_BLOCK).mapColor(MapColor.COLOR_CYAN).lightLevel(s -> 3)));
+    public static final RegistryObject<Block> CRESCENT_MOSS = block("crescent_moss",
+            () -> new Block(BlockBehaviour.Properties.copy(Blocks.MOSS_BLOCK).mapColor(MapColor.COLOR_PURPLE).lightLevel(s -> 3)));
+    /** Hanging vines with a glowing bud at their tip. */
+    public static final RegistryObject<Block> JADE_VINES = block("jade_vines", () -> new dev.behemothmoon.block.MoonVineBlock(vine(MapColor.COLOR_CYAN)));
+    public static final RegistryObject<Block> VIOLET_VINES = block("violet_vines", () -> new dev.behemothmoon.block.MoonVineBlock(vine(MapColor.COLOR_PURPLE)));
+    /** Crystal stalagmites and stalactites. */
+    public static final RegistryObject<Block> JADE_SPIKE = block("jade_spike", () -> new dev.behemothmoon.block.MoonSpikeBlock(spike(MapColor.COLOR_CYAN, 8)));
+    public static final RegistryObject<Block> CRESCENT_SPIKE = block("crescent_spike", () -> new dev.behemothmoon.block.MoonSpikeBlock(spike(MapColor.COLOR_PURPLE, 8)));
+    public static final RegistryObject<Block> SCARLET_SPIKE = block("scarlet_spike", () -> new dev.behemothmoon.block.MoonSpikeBlock(spike(MapColor.COLOR_RED, 7)));
+    /** The Legion's red crystal: geodes, and clusters on the walls of its caves. */
+    public static final RegistryObject<Block> SCARLET_CRYSTAL_BLOCK = block("scarlet_crystal_block",
+            () -> new Block(BlockBehaviour.Properties.copy(Blocks.AMETHYST_BLOCK).mapColor(MapColor.COLOR_RED).lightLevel(s -> 6).requiresCorrectToolForDrops()));
+    public static final RegistryObject<Block> SCARLET_CRYSTAL = block("scarlet_crystal",
+            () -> new AmethystClusterBlock(7, 3, BlockBehaviour.Properties.copy(Blocks.AMETHYST_CLUSTER).mapColor(MapColor.COLOR_RED).lightLevel(s -> 10)));
 
     // ------------------------------------------------------------------ tools and armour
 
@@ -194,9 +217,10 @@ public final class MoonSets {
             stairs = block(name + "_stairs", () -> new StairBlock(() -> planks.get().defaultBlockState(), wood.get()));
             fence = block(name + "_fence", () -> new FenceBlock(wood.get()));
             fenceGate = block(name + "_fence_gate", () -> new FenceGateBlock(wood.get(), type));
-            door = BLOCKS.register(name + "_door", () -> new DoorBlock(BlockBehaviour.Properties.copy(Blocks.OAK_DOOR).mapColor(colour), set));
+            // v2.13.0: their inlays glow (turquoise, violet, embers): a soft light
+            door = BLOCKS.register(name + "_door", () -> new DoorBlock(BlockBehaviour.Properties.copy(Blocks.OAK_DOOR).mapColor(colour).lightLevel(s -> 5), set));
             item(name + "_door", () -> new DoubleHighBlockItem(door.get(), new Item.Properties()));
-            trapdoor = block(name + "_trapdoor", () -> new TrapDoorBlock(BlockBehaviour.Properties.copy(Blocks.OAK_TRAPDOOR).mapColor(colour), set));
+            trapdoor = block(name + "_trapdoor", () -> new TrapDoorBlock(BlockBehaviour.Properties.copy(Blocks.OAK_TRAPDOOR).mapColor(colour).lightLevel(s -> 4), set));
             button = block(name + "_button", () -> new ButtonBlock(BlockBehaviour.Properties.copy(Blocks.OAK_BUTTON), set, 30, true));
             pressurePlate = block(name + "_pressure_plate", () -> new PressurePlateBlock(PressurePlateBlock.Sensitivity.EVERYTHING,
                     BlockBehaviour.Properties.copy(Blocks.OAK_PRESSURE_PLATE).mapColor(colour), set));
@@ -242,6 +266,17 @@ public final class MoonSets {
 
     private static BlockBehaviour.Properties deep(float hardness) {
         return BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLUE).requiresCorrectToolForDrops().strength(hardness, 6.0F).sound(SoundType.DEEPSLATE);
+    }
+
+    private static BlockBehaviour.Properties vine(MapColor colour) {
+        return BlockBehaviour.Properties.of().mapColor(colour).noCollission().instabreak().sound(SoundType.CAVE_VINES)
+                .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)
+                .lightLevel(s -> s.getValue(dev.behemothmoon.block.MoonVineBlock.TIP) ? 12 : 3);
+    }
+
+    private static BlockBehaviour.Properties spike(MapColor colour, int light) {
+        return BlockBehaviour.Properties.of().mapColor(colour).noOcclusion().strength(1.5F, 3.0F).sound(SoundType.AMETHYST)
+                .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY).lightLevel(s -> light);
     }
 
     private static Item.Properties tool(boolean fireproof) {

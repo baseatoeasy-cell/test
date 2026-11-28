@@ -22,7 +22,8 @@
     "air": [
       "minecraft:cave",
       "minecraft:cave_extra_underground",
-      "minecraft:canyon"
+      "minecraft:canyon",
+      "behemothmoon:giant_cave"
     ]
   },
   "features": [
@@ -35,9 +36,15 @@
     [],
     [],
     [
+      "behemothmoon:behemoon/lunar_coal_ore",
+      "behemothmoon:behemoon/ancient_debris",
       "behemothmoon:behemoon/lunar_silver_ore"
     ],
-    [],
+    [
+      "behemothmoon:behemoon/crescent_cave_floor",
+      "behemothmoon:behemoon/crescent_cave_ceiling",
+      "behemothmoon:behemoon/crescent_cave_spikes"
+    ],
     [],
     [
       "behemothmoon:behemoon/crescent_sand_bank",

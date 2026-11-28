@@ -58,7 +58,7 @@
       "base_crack_size": 2.0,
       "crack_point_offset": 2
     },
-    "use_potential_placements_chance": 0.3,
+    "use_potential_placements_chance": 0.35,
     "use_alternate_layer0_chance": 0.0,
     "placements_require_layer0_alternate": false,
     "outer_wall_distance": {

@@ -23,6 +23,11 @@ def main():
             shutil.copyfile(src, dst)
             n += 1
     print(f"asset kit applied: {n} files")
+    # v2.13.0: over the kit, our redrawn items (32 x 32, 3D in the hand) and the light of ores, doors, boats and caves
+    import make_moon_items
+    import make_moon_glow
+    make_moon_items.main()
+    make_moon_glow.main()
 
 
 if __name__ == "__main__":
