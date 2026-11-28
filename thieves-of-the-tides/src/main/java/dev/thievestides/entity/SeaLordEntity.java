@@ -221,6 +221,7 @@ public class SeaLordEntity extends Monster {
             return;
         }
         tickCooldowns();
+        aboardWatch();
         int a = action();
         if (a >= 0) {
             int t = (int) actionTime(0.0F);
@@ -924,10 +925,40 @@ public class SeaLordEntity extends Monster {
      * about a while, and comes back to the wheel. Never into the sea: should he end up in the water or off his ship
      * (a fight, a blast), he heads back aboard, and is put there when he cannot find the way.
      */
+    private int offDeck;
+
+    /**
+     * At anchor with nobody to fight, he never stays in the sea or off his ship: after 5 seconds so (whatever goal
+     * moves him, the swim back to a ladder too, too narrow for him), he is put back at his wheel in a swirl of souls.
+     */
+    private void aboardWatch() {
+        if (tickCount % 10 != 0) return;
+        if (getTarget() != null || isPassenger()) {
+            offDeck = 0;
+            return;
+        }
+        dev.thievestides.ship.ShipEntity ship = dev.thievestides.ship.ShipEntity.anchoredShipOf(this);
+        BlockPos helm = ship == null ? null : ship.helmSpot();
+        if (helm == null || ship.contains(position()) && !isInWater()) {
+            offDeck = 0;
+            return;
+        }
+        offDeck += 10;
+        if (offDeck < 100) return;
+        offDeck = 0;
+        if (level() instanceof net.minecraft.server.level.ServerLevel sl) {
+            sl.sendParticles(net.minecraft.core.particles.ParticleTypes.SOUL, getX(), getY() + 1.5, getZ(), 20, 0.6, 1.0, 0.6, 0.02);
+            sl.sendParticles(net.minecraft.core.particles.ParticleTypes.SOUL, helm.getX() + 0.5, helm.getY() + 1.5, helm.getZ() + 0.5, 20, 0.6, 1.0, 0.6, 0.02);
+        }
+        getNavigation().stop();
+        teleportTo(helm.getX() + 0.5, helm.getY(), helm.getZ() + 0.5);
+        setDeltaMovement(Vec3.ZERO);
+    }
+
     private class DeckGoal extends Goal {
         @Nullable private dev.thievestides.ship.ShipEntity ship;
         @Nullable private BlockPos goal;
-        private int stay, walk, lost;
+        private int stay, walk;
 
         DeckGoal() {
             setFlags(EnumSet.of(Flag.MOVE));
@@ -950,7 +981,6 @@ public class SeaLordEntity extends Monster {
             goal = null;
             stay = 40 + random.nextInt(200);
             walk = 0;
-            lost = 0;
         }
 
         @Override
@@ -970,28 +1000,12 @@ public class SeaLordEntity extends Monster {
             BlockPos helm = ship.helmSpot();
             if (helm == null) return;
             boolean aboard = ship.contains(position()) && !isInWater();
-            // in the sea or off his ship: back aboard (put there after a few seconds if no way is found)
-            lost = aboard ? 0 : lost + 1;
             if (ship.recalling() || !aboard && goal == null) goal = helm;   // she is leaving, or he is off her: to the wheel
             else if (goal == null && --stay <= 0) {
                 // three times in four back to his wheel, else a stroll on deck
                 BlockPos here = blockPosition();
                 goal = here.closerThan(helm, 2.5) || random.nextInt(4) == 0 ? ship.deckSpot(random) : helm;
                 walk = 0;
-            }
-            if (lost > 100) {
-                BlockPos to = goal != null ? goal : helm;
-                if (level() instanceof net.minecraft.server.level.ServerLevel sl) {
-                    sl.sendParticles(net.minecraft.core.particles.ParticleTypes.SOUL, getX(), getY() + 1.5, getZ(), 20, 0.6, 1.0, 0.6, 0.02);
-                    sl.sendParticles(net.minecraft.core.particles.ParticleTypes.SOUL, to.getX() + 0.5, to.getY() + 1.5, to.getZ() + 0.5, 20, 0.6, 1.0, 0.6, 0.02);
-                }
-                getNavigation().stop();
-                teleportTo(to.getX() + 0.5, to.getY(), to.getZ() + 0.5);
-                setDeltaMovement(Vec3.ZERO);
-                lost = 0;
-                goal = null;
-                stay = 100 + random.nextInt(200);
-                return;
             }
             if (goal == null) {
                 if (blockPosition().closerThan(helm, 1.5)) {
