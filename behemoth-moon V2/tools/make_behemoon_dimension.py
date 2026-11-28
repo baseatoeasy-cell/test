@@ -491,6 +491,10 @@ def underground():
         "crescent_cave_spikes": {"type": f"{MOD}:cave_spikes", "config": {"state": state("crescent_spike")}},
         "scarlet_cave_magma": moss_patch("scarlet_magma", "floor", plants(("ember_shrub", 3), ("ember_bloom", 2)), 0.12, (2, 5)),
         "scarlet_cave_spikes": {"type": f"{MOD}:cave_spikes", "config": {"state": state("scarlet_spike")}},
+        # the Legion's rock is burnt deep down too: great masses of scorched rock in the walls of its caves
+        "scarlet_cave_rock": {"type": "minecraft:ore", "config": {"size": 56, "discard_chance_on_air_exposure": 0.0, "targets": [
+            {"target": {"predicate_type": "minecraft:block_match", "block": f"{MOD}:{rock}"}, "state": state("scorched_rock")}
+            for rock in ("lunar_stone", "deep_lunar_stone")]}},
         "scarlet_geode": geode("scarlet_crystal_block", "scorched_rock", "deep_lunar_stone", "scarlet_crystal"),
         "scarlet_crystal_floor": {"type": "minecraft:simple_block", "config": {"to_place": simple_provider("scarlet_crystal", facing="up", waterlogged="false")}},
         "scarlet_crystal_ceiling": {"type": "minecraft:simple_block", "config": {"to_place": simple_provider("scarlet_crystal", facing="down", waterlogged="false")}},
@@ -657,6 +661,7 @@ def placed():
         "crescent_cave_spikes": ("crescent_cave_spikes", cave_air(12)),
         "scarlet_cave_magma": ("scarlet_cave_magma", cave_floor(40)),
         "scarlet_cave_spikes": ("scarlet_cave_spikes", cave_air(12)),
+        "scarlet_cave_rock": ("scarlet_cave_rock", [{"type": "minecraft:count", "count": 10}, SQUARE, height(-62, 40), BIOME]),
         "scarlet_geode": ("scarlet_geode", [rarity(8), SQUARE, height(-56, 20), BIOME]),
         "scarlet_crystal_floor": ("scarlet_crystal_floor", cave_floor(24)),
         "scarlet_crystal_ceiling": ("scarlet_crystal_ceiling", cave_ceiling(24)),
@@ -765,11 +770,11 @@ def biomes():
     ash = {"options": {"type": "minecraft:ash"}, "probability": 0.012}
     biome("scarlet_wastes", False, 2.0, 0.0, 0xB95348, 0xF6A16E, 0xB0221A, 0x3A0A08, 0x6B4A3A, 0x8A1A1A,
           features(s1=["lava_lake_underground", "lava_lake_surface", "lava_lake_cave"], s2=["scarlet_geode"],
-                   s6=["lunar_coal_ore", "ancient_debris", "sanguinite_ore", "sanguinite_ore_deep", "ember_vein"],
+                   s6=["scarlet_cave_rock", "lunar_coal_ore", "ancient_debris", "sanguinite_ore", "sanguinite_ore_deep", "ember_vein"],
                    s7=["scarlet_cave_magma", "scarlet_cave_spikes", "scarlet_crystal_floor", "scarlet_crystal_ceiling"],
                    s9=["scarlet_magma_vent", "charred_tree", "ember_shrub", "ember_bloom"]), ash)
     biome("scarlet_sea", False, 2.0, 0.0, 0x9F4D4E, 0xED966E, 0xB0221A, 0x3A0A08, 0x6B4A3A, 0x8A1A1A,
-          features(s1=["lava_lake_cave"], s2=["scarlet_geode"], s6=["lunar_coal_ore", "ancient_debris", "sanguinite_ore", "sanguinite_ore_deep", "ember_vein"],
+          features(s1=["lava_lake_cave"], s2=["scarlet_geode"], s6=["scarlet_cave_rock", "lunar_coal_ore", "ancient_debris", "sanguinite_ore", "sanguinite_ore_deep", "ember_vein"],
                    s7=["scarlet_cave_magma", "scarlet_cave_spikes", "scarlet_crystal_floor", "scarlet_crystal_ceiling"],
                    s9=["scarlet_magma_vent", "charred_tree", "ember_shrub", "ember_bloom"]), ash)
 
