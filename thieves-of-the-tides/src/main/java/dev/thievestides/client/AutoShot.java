@@ -135,6 +135,12 @@ public final class AutoShot {
                     if (--wait > 0) return;
                     Screenshot.grab(mc.gameDirectory, "tides_" + s.name() + ".png", mc.getMainRenderTarget(), msg -> log(msg.getString()));
                     log("picture " + s.name() + " (" + mc.getFps() + " fps)");
+                    if (s.name().startsWith("flagship") && mc.level != null) {
+                        long seen = java.util.stream.StreamSupport.stream(mc.level.entitiesForRendering().spliterator(), false)
+                                .filter(e -> e instanceof dev.thievestides.ship.ShipEntity).count();
+                        log("  flagship: " + seen + " ship(s) on the client; on the server " + (flagship == null ? "none"
+                                : (flagship.isRemoved() ? "removed (" + flagship.getRemovalReason() + ")" : "at " + flagship.position()) + ", crew " + flagship.getPassengers().size()));
+                    }
                     index++;
                     state = 2;
                     wait = 5;
@@ -335,8 +341,9 @@ public final class AutoShot {
                 for (int y = -3; y <= -1; y++) level.setBlock(sea.offset(x, y, z), Blocks.WATER.defaultBlockState(), 2);
             }
         }
-        dev.thievestides.ship.SeaSpawner.placeLordsShip(level, sea.getX() + 0.5, origin.getY(), sea.getZ() + 0.5, -90.0F);
     }
+
+    private static dev.thievestides.ship.ShipEntity flagship;
 
     static final int FLAG_Z = 160;
 
@@ -384,9 +391,13 @@ public final class AutoShot {
         }, 30));
         shots.add(new Shot("lord_drink_throw", 7.0, 3.0, 12.0 + 7.0, 135.0F, 0.0F, 6000L, null, 25));
         // the flagship (bow east): broadside, from the bow quarter, at night (the ghostly sea), the Lord at his wheel
-        shots.add(new Shot("flagship_side", 0.0, 26.0, FLAG_Z + 78.0, 180.0F, 10.0F, 6000L, null));
+        // (she is put to sea when the camera gets there: her chunks were only loaded for the water before)
+        shots.add(new Shot("flagship_side", 0.0, 24.0, FLAG_Z + 68.0, 180.0F, 10.0F, 6000L, () -> {
+            ServerLevel level = Minecraft.getInstance().getSingleplayerServer().overworld();
+            flagship = dev.thievestides.ship.SeaSpawner.placeLordsShip(level, origin.getX() + 0.5, origin.getY(), origin.getZ() + FLAG_Z + 0.5, -90.0F);
+        }, 100));
         shots.add(new Shot("flagship_bow", 75.0, 18.0, FLAG_Z + 40.0, 118.0F, 6.0F, 6000L, null));
-        shots.add(new Shot("flagship_night", 0.0, 26.0, FLAG_Z + 78.0, 180.0F, 10.0F, 18000L, null));
+        shots.add(new Shot("flagship_night", 0.0, 24.0, FLAG_Z + 68.0, 180.0F, 10.0F, 18000L, null));
         shots.add(new Shot("flagship_helm", -22.0, 13.5, FLAG_Z - 4.0, 58.0F, 8.0F, 6000L, null));
         shots.add(new Shot("flagship_wheel", -33.0, 15.0, FLAG_Z - 4.0, -56.0F, 22.0F, 6000L, null));
         shots.add(new Shot("flagship_helm_night", -22.0, 13.5, FLAG_Z - 4.0, 58.0F, 8.0F, 18000L, null));

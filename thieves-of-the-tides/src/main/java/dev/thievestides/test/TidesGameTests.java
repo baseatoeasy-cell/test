@@ -192,6 +192,16 @@ public class TidesGameTests {
             try {
                 h.assertTrue(ship.getPassengers().size() >= 20, "crew of " + ship.getPassengers().size());
                 h.assertTrue(ship.getPassengers().get(0) instanceof dev.thievestides.entity.SeaLordEntity lord && lord.atHelm(), "the Lord is not at the wheel");
+                // saved with her crew and loaded back (a chunk that unloads and comes back)
+                net.minecraft.nbt.CompoundTag tag = new net.minecraft.nbt.CompoundTag();
+                h.assertTrue(ship.save(tag), "the flagship was not saved");
+                net.minecraft.world.entity.Entity copy = net.minecraft.world.entity.EntityType.loadEntityRecursive(tag, h.getLevel(), e -> e);
+                h.assertTrue(copy instanceof dev.thievestides.ship.ShipEntity && copy.getPassengers().size() == ship.getPassengers().size(),
+                        "not loaded back whole: " + copy + (copy == null ? "" : ", crew " + copy.getPassengers().size()));
+                if (copy != null) {
+                    for (var e : new java.util.ArrayList<>(copy.getPassengers())) e.discard();
+                    copy.discard();
+                }
                 h.succeed();
             } finally {
                 for (var e : new java.util.ArrayList<>(ship.getPassengers())) e.discard();
@@ -237,8 +247,8 @@ public class TidesGameTests {
         dev.thievestides.entity.SeaLordEntity lord = h.spawn(ThievesTides.SEA_LORD.get(), 8.5F, 1.0F, 8.5F);
         lord.setCalm(true);
         h.runAtTickTime(2, () -> {
-            lord.setHealth(lord.getMaxHealth() * 0.52F);
-            lord.hurt(lord.damageSources().generic(), 20.0F);
+            lord.setHealth(lord.getMaxHealth() * 0.505F);           // (1500 life: a hit of 40 takes him under half)
+            lord.hurt(lord.damageSources().generic(), 40.0F);
         });
         h.runAtTickTime(6, () -> {
             h.assertTrue(lord.phase2(), "no second phase at " + lord.getHealth() + " of " + lord.getMaxHealth());
