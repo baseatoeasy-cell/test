@@ -551,5 +551,9 @@
   "block.behemothmoon.moon_lily": "Nénuphar de lune",
   "block.behemothmoon.glass_jar": "Bocal en verre",
   "block.behemothmoon.firefly_jar": "Bocal à lucioles",
-  "behemothmoon.jar.no_fireflies": "Pas de lucioles ici : elles dansent la nuit au-dessus du Val sélénien, à ciel ouvert."
+  "behemothmoon.jar.no_fireflies": "Pas de lucioles ici : elles dansent la nuit au-dessus du Val sélénien, à ciel ouvert.",
+  "behemothmoon.land.selenian_vale.subtitle": "Terre des Séléniens",
+  "behemothmoon.land.regolith_seas.subtitle": "Les mers du Peuple du Croissant",
+  "behemothmoon.land.scarlet_wastes.subtitle": "Domaine de la Légion écarlate",
+  "behemothmoon.land.scarlet_sea.subtitle": "Les eaux rouges de la Légion"
 }

@@ -551,5 +551,9 @@
   "block.behemothmoon.moon_lily": "Moon Lily",
   "block.behemothmoon.glass_jar": "Glass Jar",
   "block.behemothmoon.firefly_jar": "Jar of Fireflies",
-  "behemothmoon.jar.no_fireflies": "No fireflies here: they dance at night over the Selenian Vale, under the open sky."
+  "behemothmoon.jar.no_fireflies": "No fireflies here: they dance at night over the Selenian Vale, under the open sky.",
+  "behemothmoon.land.selenian_vale.subtitle": "Land of the Seleniens",
+  "behemothmoon.land.regolith_seas.subtitle": "Seas of the People of the Crescent",
+  "behemothmoon.land.scarlet_wastes.subtitle": "Domain of the Scarlet Legion",
+  "behemothmoon.land.scarlet_sea.subtitle": "The Legion's red waters"
 }

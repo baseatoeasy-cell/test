@@ -250,7 +250,7 @@ public final class SkyShots {
         if (Boolean.getBoolean("behemothmoon.skyshots.repro")) {
             // Alexandre's view of the cut in the sky (v2.11.2): Scarlet wastes, day 0 at 14428, yaw 25.3, pitch -41.5,
             // with each layer of the sky left out in turn, to find the one that draws it
-            BlockPos site = SITES[2] != null ? SITES[2] : SITES[0];
+            net.minecraft.world.phys.Vec3 site = SITES[2] != null ? SITES[2] : SITES[0];
             if (site != null) {
                 STEPS.add(mc2 -> teleport(mc2, site) ? 400 : 1);
                 for (long dayTime : new long[]{14428, 16000}) {
