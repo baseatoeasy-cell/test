@@ -114,7 +114,9 @@ public final class AutoShot {
                         var p = server.getPlayerList().getPlayers().get(0);
                         p.getAbilities().flying = true;
                         p.onUpdateAbilities();
-                        p.teleportTo(level, origin.getX() + 0.5 + s.dx(), origin.getY() + s.dy(), origin.getZ() + 0.5 + s.dz(), s.yaw(), s.pitch());
+                        double[] fc = flagCam(s.name(), flagship);
+                        if (fc != null) p.teleportTo(level, fc[0], fc[1], fc[2], (float) fc[3], (float) fc[4]);
+                        else p.teleportTo(level, origin.getX() + 0.5 + s.dx(), origin.getY() + s.dy(), origin.getZ() + 0.5 + s.dz(), s.yaw(), s.pitch());
                     });
                     state = 3;
                     wait = s.settle();
@@ -123,14 +125,17 @@ public final class AutoShot {
                     Shot s = shots.get(index);
                     // the camera looks exactly where it should (whatever the mouse of the virtual screen does)
                     if (mc.player != null) {
+                        double[] fc = flagship == null || mc.level == null ? null : flagCam(s.name(), mc.level.getEntity(flagship.getId()));
+                        float yaw = fc != null ? (float) fc[3] : s.yaw(), pitch = fc != null ? (float) fc[4] : s.pitch();
                         mc.player.getAbilities().flying = true;
                         mc.player.setDeltaMovement(0.0, 0.0, 0.0);
-                        mc.player.setPos(origin.getX() + 0.5 + s.dx(), origin.getY() + s.dy(), origin.getZ() + 0.5 + s.dz());
-                        mc.player.setYRot(s.yaw());
-                        mc.player.setXRot(s.pitch());
-                        mc.player.yRotO = s.yaw();
-                        mc.player.xRotO = s.pitch();
-                        mc.player.setYHeadRot(s.yaw());
+                        if (fc != null) mc.player.setPos(fc[0], fc[1], fc[2]);
+                        else mc.player.setPos(origin.getX() + 0.5 + s.dx(), origin.getY() + s.dy(), origin.getZ() + 0.5 + s.dz());
+                        mc.player.setYRot(yaw);
+                        mc.player.setXRot(pitch);
+                        mc.player.yRotO = yaw;
+                        mc.player.xRotO = pitch;
+                        mc.player.setYHeadRot(yaw);
                     }
                     if (--wait > 0) return;
                     Screenshot.grab(mc.gameDirectory, "tides_" + s.name() + ".png", mc.getMainRenderTarget(), msg -> log(msg.getString()));
@@ -347,6 +352,31 @@ public final class AutoShot {
     }
 
     private static dev.thievestides.ship.ShipEntity flagship;
+
+    /** The flagship's pictures follow her (she sails a little while the camera waits): the camera and what it looks at,
+     *  in her frame (x port, y above the sea, z towards the bow). */
+    private static final java.util.Map<String, double[]> FLAG_CAMS = java.util.Map.of(
+            "flagship_side", new double[]{-66.0, 20.0, 4.0, 0.0, 16.0, 0.0},
+            "flagship_bow", new double[]{-42.0, 15.0, 72.0, 0.0, 15.0, 4.0},
+            "flagship_night", new double[]{-66.0, 20.0, 4.0, 0.0, 16.0, 0.0},
+            "flagship_helm", new double[]{5.0, 14.0, -21.5, 0.0, 12.5, -28.0},
+            "flagship_wheel", new double[]{3.5, 16.0, -34.0, 0.0, 11.5, -27.0},
+            "flagship_helm_night", new double[]{5.0, 14.0, -21.5, 0.0, 12.5, -28.0});
+
+    /** x, y, z, yaw, pitch of a flagship picture's camera, from where she is now. */
+    @org.jetbrains.annotations.Nullable
+    private static double[] flagCam(String name, @org.jetbrains.annotations.Nullable net.minecraft.world.entity.Entity ship) {
+        double[] c = FLAG_CAMS.get(name);
+        if (c == null || ship == null) return null;
+        double t = Math.toRadians(-ship.getYRot()), cos = Math.cos(t), sin = Math.sin(t);
+        double cx = ship.getX() + c[0] * cos + c[2] * sin, cz = ship.getZ() - c[0] * sin + c[2] * cos;
+        double tx = ship.getX() + c[3] * cos + c[5] * sin, tz = ship.getZ() - c[3] * sin + c[5] * cos;
+        double cy = ship.getY() + c[1], ty = ship.getY() + c[4];
+        double dx = tx - cx, dy = ty - cy, dz = tz - cz;
+        float yaw = (float) Math.toDegrees(Math.atan2(-dx, dz));
+        float pitch = (float) -Math.toDegrees(Math.atan2(dy, Math.sqrt(dx * dx + dz * dz)));
+        return new double[]{cx, cy - 1.62, cz, yaw, pitch};
+    }
 
     static final int FLAG_Z = 160, SEA = 63;
 
