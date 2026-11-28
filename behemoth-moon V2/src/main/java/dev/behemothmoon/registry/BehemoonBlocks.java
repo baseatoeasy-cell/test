@@ -42,7 +42,9 @@ public final class BehemoonBlocks {
     public static final List<RegistryObject<Item>> NATURAL = new ArrayList<>();
 
     private static final Predicate<BlockState> SELENIAN_GROUND = s -> s.is(BlockTags.DIRT);
-    private static final Predicate<BlockState> CRESCENT_GROUND = s -> s.is(BlockTags.SAND) || s.is(BlockTags.DIRT);
+    // v2.11.1: the regolith itself (the islands' ground): until now the violets only found the rare sand
+    private static final Predicate<BlockState> CRESCENT_GROUND = s -> s.is(BlockTags.SAND) || s.is(BlockTags.DIRT)
+            || s.is(ModBlocks.REGOLITH.get()) || s.is(ModBlocks.LUNAR_STONE.get());
     private static final Predicate<BlockState> LEGION_GROUND = s -> s.is(ModBlocks.SCARLET_ASH.get()) || s.is(BehemoonBlocks.SCORCHED_ROCK.get())
             || s.is(BlockTags.DIRT);
 
