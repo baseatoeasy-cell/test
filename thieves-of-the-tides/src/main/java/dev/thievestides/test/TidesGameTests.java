@@ -193,6 +193,17 @@ public class TidesGameTests {
         // her whole length must be loaded for her to drop anchor
         int ccx = (int) Math.floor(at.x) >> 4, ccz = (int) Math.floor(at.z) >> 4;
         for (int cx = -5; cx <= 5; cx++) for (int cz = -5; cz <= 5; cz++) h.getLevel().setChunkForced(ccx + cx, ccz + cz, true);
+        // the test world has land here: a basin of open air where she lies (water up to the sea level, then air)
+        h.runAtTickTime(2, () -> {
+            var lvl = h.getLevel();
+            BlockPos c = BlockPos.containing(ship.getX(), 0, ship.getZ());
+            BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
+            for (int x = -22; x <= 22; x++) for (int z = -52; z <= 52; z++) for (int y = 45; y <= 150; y++) {
+                m.set(c.getX() + x, y, c.getZ() + z);
+                var want = y < lvl.getSeaLevel() ? Blocks.WATER.defaultBlockState() : Blocks.AIR.defaultBlockState();
+                if (lvl.getBlockState(m) != want) lvl.setBlock(m, want, 2);
+            }
+        });
         h.runAtTickTime(5, () -> h.assertTrue(ship.forceAnchor(), "she would not drop anchor"));
         h.runAtTickTime(700, () -> {
             if (stage[0] < 2) h.fail("stage " + stage[0] + ": not anchored (sea level " + h.getLevel().getSeaLevel() + ", at " + ship.position() + ", "
