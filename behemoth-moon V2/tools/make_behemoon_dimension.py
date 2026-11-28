@@ -121,7 +121,8 @@ BLOCKS = {"lunar_stone": (lunar_stone, "pickaxe"), "regolith": (regolith, "shove
 
 def blocks():
     for name, (paint, tool) in BLOCKS.items():
-        save_png(paint(), name)
+        if name != "scarlet_ash":  # v2.11.2: its texture is drawn by make_behemoon_blocks.py (redrawn at Alexandre's request)
+            save_png(paint(), name)
         write(os.path.join(ASSETS, "blockstates", name + ".json"), {"variants": {"": {"model": f"{MOD}:block/{name}"}}})
         write(os.path.join(ASSETS, "models", "block", name + ".json"),
               {"parent": "minecraft:block/cube_all", "textures": {"all": f"{MOD}:block/{name}"}})

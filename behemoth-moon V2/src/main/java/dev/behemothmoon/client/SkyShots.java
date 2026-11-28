@@ -247,6 +247,38 @@ public final class SkyShots {
         });
         log("shaders in use: " + BehemoonSky.shaders() + ", dome: " + BehemoonSky.domeMode());
 
+        if (Boolean.getBoolean("behemothmoon.skyshots.repro")) {
+            // Alexandre's view of the cut in the sky (v2.11.2): Scarlet wastes, day 0 at 14428, yaw 25.3, pitch -41.5,
+            // with each layer of the sky left out in turn, to find the one that draws it
+            BlockPos site = SITES[2] != null ? SITES[2] : SITES[0];
+            if (site != null) {
+                STEPS.add(mc2 -> teleport(mc2, site) ? 400 : 1);
+                for (long dayTime : new long[]{14428, 16000}) {
+                    STEPS.add(mc2 -> setTime(mc2, dayTime));
+                    for (float[] view : new float[][]{{25.3F, -41.5F}, {25.3F, -70.0F}, {65.0F, -41.5F}, {-15.0F, -41.5F}}) {
+                        for (String debug : new String[]{"", "nonebula", "nogalaxies", "nomoons,noworld", "nometeors,nolinks,nobright", "nodome",
+                                "nonebula,nogalaxies,nomoons,noworld,nometeors,nolinks,nobright,nosun"}) {
+                            STEPS.add(mc2 -> {
+                                System.setProperty("behemothmoon.sky.debug", debug);
+                                yaw = view[0];
+                                pitch = view[1];
+                                aiming = true;
+                                return 30;
+                            });
+                            String name = "repro_" + dayTime + "_" + Math.round(view[0]) + "_" + Math.round(-view[1]) + "_"
+                                    + (debug.isEmpty() ? "all" : debug.length() > 40 ? "bare" : debug.replace(",", "+"));
+                            STEPS.add(mc2 -> shot(mc2, name));
+                        }
+                    }
+                }
+                STEPS.add(mc2 -> {
+                    System.clearProperty("behemothmoon.sky.debug");
+                    return 0;
+                });
+            }
+            log("repro plan: " + STEPS.size() + " steps");
+            return;
+        }
         if (Boolean.getBoolean("behemothmoon.skyshots.quick") && SITES[0] != null) {
             long dusk = dayTimeForSun(11500, 13500, 0.0F);
             STEPS.add(mc2 -> teleport(mc2, SITES[0]) ? 400 : 1);

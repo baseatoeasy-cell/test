@@ -45,6 +45,9 @@ for tag in tags:
                        and not p.endswith(("_world.png", "_title.png", "_underwater.png", "_fireflies.png", "_river_night.png")))
         sheet(paths, 3, f"sheet_{tag}_{land}", f"{tag} - {land}: dawn, day, dusk, night / toward the sun, the other way, the zenith")
     sheet(sorted(p for p in shots if os.path.basename(p).startswith(f"{tag}_vale_quick_")), 3, f"sheet_{tag}_quick", f"{tag} - quick views")
+    for t in ("14428", "16000"):
+        sheet([p for p in shots if os.path.basename(p).startswith(f"{tag}_repro_{t}_")], 7, f"sheet_{tag}_repro_{t}",
+              f"{tag} - repro {t}: all / nonebula / nogalaxies / nomoons+noworld / nometeors+nolinks+nobright / nodome / bare")
     sheet(sorted(p for p in shots if os.path.basename(p).startswith(f"{tag}_arrival_")), 5, f"sheet_{tag}_arrival",
           f"{tag} - the arrival: the light, opening on the Vale, the title, the descent, landed")
     sheet(sorted(p for p in shots if os.path.basename(p).startswith(f"{tag}_moon_")), 8, f"sheet_{tag}_moons", f"{tag} - moons (Kaelun, Ilun, Vesh) x 8 phases")

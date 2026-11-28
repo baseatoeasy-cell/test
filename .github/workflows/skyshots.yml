@@ -13,6 +13,9 @@ on:
       complementary:
         description: "Complementary Reimagined version hint"
         default: "5.9.3"
+      plan:
+        description: "full, or repro (a few views with the sky's layers left out in turn)"
+        default: "full"
 
 permissions:
   contents: write
@@ -78,6 +81,7 @@ jobs:
           ls -la "$G/mods"
       - name: Captures without shaders
         run: |
+          if [ "${{ inputs.plan }}" = "repro" ]; then export EXTRA_JVM=-Dbehemothmoon.skyshots.repro=true; fi
           bash "behemoth-moon V2/tools/ci/run_game.sh" plain 1280x720 60
       - name: Captures with Oculus + Complementary
         if: ${{ inputs.shaders == 'true' }}
@@ -90,10 +94,11 @@ jobs:
           echo "shader pack: $PACK"
           printf 'enableShaders=true\nshaderPack=%s\n' "$PACK" > "$G/config/oculus.properties"
           cp "$G/config/oculus.properties" "$G/config/iris.properties"
+          if [ "${{ inputs.plan }}" = "repro" ]; then export EXTRA_JVM=-Dbehemothmoon.skyshots.repro=true; fi
           bash "behemoth-moon V2/tools/ci/run_game.sh" shaders 960x540 90
           grep -iE "oculus|iris|shader" shaders-latest.log | head -40 || true
       - name: Captures with Complementary set to vanilla clouds (and a vanilla sun and moon if it has the option)
-        if: ${{ inputs.shaders == 'true' }}
+        if: ${{ inputs.shaders == 'true' && inputs.plan != 'repro' }}
         run: |
           G="$HOME/game"
           PACK=$(ls "$G/shaderpacks" | grep -i complementary | head -1)

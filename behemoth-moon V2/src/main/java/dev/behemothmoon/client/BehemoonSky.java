@@ -580,7 +580,9 @@ public final class BehemoonSky {
         FogRenderer.setupNoFog();
 
         // 1. the air (and, under shaders, the land's colours over the shader's own air)
-        dome(pose.last().pose(), light, shaders);
+        if (!off("nodome")) {
+            dome(pose.last().pose(), light, shaders);
+        }
         if (shaders) {
             tint(pose.last().pose(), light, clear);
         } else {
@@ -607,17 +609,25 @@ public final class BehemoonSky {
             float nebula = dark * g * (shaders ? 0.45F : 0.58F);
             // the far galaxies first, the band over them (v2.11.2: under Complementary the band seemed cut along a
             // straight line beside the orange galaxy, as if its square hid what was drawn before it)
-            draw(galaxyBuffer, GALAXY, turning, projection, 1.0F, 1.0F, 1.0F, dark * (shaders ? 0.5F : 0.75F));
-            draw(nebulaBuffer, NEBULA, turning, projection, tint[0], tint[1], tint[2], nebula);
+            if (!off("nogalaxies")) {
+                draw(galaxyBuffer, GALAXY, turning, projection, 1.0F, 1.0F, 1.0F, dark * (shaders ? 0.5F : 0.75F));
+            }
+            if (!off("nonebula")) {
+                draw(nebulaBuffer, NEBULA, turning, projection, tint[0], tint[1], tint[2], nebula);
+            }
             if (!shaders) { // shaders draw their own field of stars
                 for (int i = 0; i < GROUPS; i++) {
                     float twinkle = 0.84F + 0.16F * Mth.sin(time * GROUP_SPEED[i] + GROUP_PHASE[i]);
                     draw(starBuffers[i], STAR, turning, projection, 1.0F, 1.0F, 1.0F, dark * twinkle);
                 }
             }
-            draw(linkBuffer, LINE, turning, projection, 0.78F, 0.86F, 1.0F, dark * (shaders ? 0.22F : 0.16F));
+            if (!off("nolinks")) {
+                draw(linkBuffer, LINE, turning, projection, 0.78F, 0.86F, 1.0F, dark * (shaders ? 0.22F : 0.16F));
+            }
             float pulse = 0.9F + 0.1F * Mth.sin(time * 0.4F);
-            draw(brightStarBuffer, STAR, turning, projection, 0.92F, 0.96F, 1.0F, dark * pulse);
+            if (!off("nobright")) {
+                draw(brightStarBuffer, STAR, turning, projection, 0.92F, 0.96F, 1.0F, dark * pulse);
+            }
             if (novaStar >= 0) {
                 nova(turning, dark);
             }
@@ -630,14 +640,16 @@ public final class BehemoonSky {
             normal();
             pose.pushPose();
             pose.mulPose(worldRotation());
-            flat(WORLD, pose.last().pose(), 13.0F, 1.0F, 1.0F, 1.0F, shown * above(worldDirection().y));
+            if (!off("noworld")) {
+                flat(WORLD, pose.last().pose(), 13.0F, 1.0F, 1.0F, 1.0F, shown * above(worldDirection().y));
+            }
             pose.popPose();
             if (shaders) {
                 // under shaders the moons are added to the sky: their unlit side (opaque in the atlases, to hide the
                 // stars) came out as a dark disc in the shader's lit night haze (seen by Alexandre in Complementary)
                 additive();
             }
-            for (int i = 0; i < MOONS.length; i++) {
+            for (int i = 0; i < MOONS.length && !off("nomoons"); i++) {
                 moon(pose, i, timeOfDay, days, shown);
             }
         }
@@ -647,7 +659,7 @@ public final class BehemoonSky {
         suns(pose, light, timeOfDay, clear, shaders);
 
         // 5. shooting stars (in the camera's sky, not the turning one)
-        if (dark > 0.005F && !METEORS.isEmpty()) {
+        if (dark > 0.005F && !METEORS.isEmpty() && !off("nometeors")) {
             meteors(pose.last().pose(), dark, partial);
         }
 
