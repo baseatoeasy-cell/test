@@ -40,7 +40,8 @@ public final class ShipMusic {
         if (mc.level.getGameTime() % 10 != 0) return;
         boolean near = false;
         for (Entity e : mc.level.entitiesForRendering()) {
-            if (!(e instanceof ShipEntity ship) || !ship.cls.isLords() || ship.sinkingTicks() > 0) continue;
+            // silent once she is taken (her Lord beaten, the ship someone's own)
+            if (!(e instanceof ShipEntity ship) || !ship.cls.isLords() || ship.sinkingTicks() > 0 || ship.isOwned()) continue;
             double d = ship.distanceTo(mc.player);
             if (d > HEAR) continue;
             if (d < HEAR * 0.75) near = true;
@@ -73,7 +74,7 @@ public final class ShipMusic {
         public void tick() {
             age++;
             Minecraft mc = Minecraft.getInstance();
-            if (ship.isRemoved() || ship.sinkingTicks() > 0 || mc.player == null || ship.level() != mc.player.level()
+            if (ship.isRemoved() || ship.sinkingTicks() > 0 || ship.isOwned() || mc.player == null || ship.level() != mc.player.level()
                     || ship.distanceTo(mc.player) > HEAR + 10.0) {
                 // fades out, then stops
                 volume -= 0.05F;

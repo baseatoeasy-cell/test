@@ -169,6 +169,27 @@ public final class SeaSpawner {
         return ship;
     }
 
+    /** The Lord's hunt: his flagship 55 to 95 blocks before the player's eyes (else anywhere on open water around). */
+    @Nullable
+    public static ShipEntity spawnLordsShipNear(ServerLevel level, ServerPlayer player) {
+        net.minecraft.world.phys.Vec3 look = player.getLookAngle();
+        double h = Math.max(0.01, Math.sqrt(look.x * look.x + look.z * look.z));
+        ShipEntity ship = null;
+        for (int d = 55; d <= 95 && ship == null; d += 10) {
+            for (int side = 0; side < 3 && ship == null; side++) {
+                double a = Math.atan2(look.z / h, look.x / h) + (side == 0 ? 0 : side == 1 ? 0.5 : -0.5);
+                int x = player.getBlockX() + (int) (Math.cos(a) * d), z = player.getBlockZ() + (int) (Math.sin(a) * d);
+                if (canSail(level, ShipClass.SEA_LORD_SHIP, x, z)) ship = spawnShip(level, ShipClass.SEA_LORD_SHIP, x, z, player);
+            }
+        }
+        if (ship == null) {
+            BlockPos spot = findWater(level, player, ShipClass.SEA_LORD_SHIP, 55, 140);
+            if (spot != null) ship = spawnShip(level, ShipClass.SEA_LORD_SHIP, spot.getX(), spot.getZ(), player);
+        }
+        if (ship != null) ship.setPersistent();
+        return ship;
+    }
+
     /** The flagship and her crew exactly here, water or not (the CI's pictures, on a flat world). */
     public static ShipEntity placeLordsShip(ServerLevel level, double x, double y, double z, float yaw) {
         ShipEntity ship = ThievesTides.ship(ShipClass.SEA_LORD_SHIP).create(level);

@@ -136,20 +136,31 @@ public final class GhostSea {
         for (Entity e : mc.level.entitiesForRendering()) {
             if (!(e instanceof ShipEntity ship) || !ship.cls.isLords() || ship.sinkingTicks() > 0) continue;
             if (ship.distanceToSqr(cam) > 320.0 * 320.0) continue;
+            // coming down out of the fog: the glow only once she touches the water
+            int arrival = ship.arrival();
+            if (arrival > ShipEntity.LANDS_AT) continue;
+            float fade = arrival > 0 ? 1.0F - (arrival - partial) / ShipEntity.LANDS_AT : 1.0F;
             PoseStack pose = event.getPoseStack();
             pose.pushPose();
             double x = Mth.lerp(partial, ship.xo, ship.getX()), z = Mth.lerp(partial, ship.zo, ship.getZ());
+            float yaw = Mth.rotLerp(partial, ship.yRotO, ship.getYRot());
+            if (ship.isAnchored()) {
+                // at anchor she is real blocks, set on the block grid and turned to the nearest quarter
+                x = Mth.floor(ship.getX()) + 0.5;
+                z = Mth.floor(ship.getZ()) + 0.5;
+                yaw = Math.round(ship.getYRot() / 90.0F) * 90.0F;
+            }
             double y = mc.level.getSeaLevel() + SURFACE;
             pose.translate(x - cam.x, y - cam.y, z - cam.z);
-            pose.mulPose(Axis.YP.rotationDegrees(-Mth.rotLerp(partial, ship.yRotO, ship.getYRot())));
-            draw(ship.design(), ship.tickCount + partial, pose, src.getBuffer(type));
+            pose.mulPose(Axis.YP.rotationDegrees(-yaw));
+            draw(ship.design(), ship.tickCount + partial, Mth.clamp(fade, 0.0F, 1.0F), pose, src.getBuffer(type));
             pose.popPose();
             any = true;
         }
         if (any) src.endBatch(type);
     }
 
-    private static void draw(ShipDesign d, float time, PoseStack pose, VertexConsumer vc) {
+    private static void draw(ShipDesign d, float time, float fade, PoseStack pose, VertexConsumer vc) {
         Field f = field(d);
         Matrix4f m = pose.last().pose();
         Matrix3f n = pose.last().normal();
@@ -159,7 +170,7 @@ public final class GhostSea {
         for (int layer = 0; layer < 2; layer++) {
             float scale = layer == 0 ? 1.0F / 15.0F : 1.0F / 10.0F;
             float su = layer == 0 ? time * 0.0011F : -time * 0.0009F, sv = layer == 0 ? time * 0.0006F : time * 0.0014F;
-            float strength = layer == 0 ? 0.76F : 0.58F;
+            float strength = (layer == 0 ? 0.76F : 0.58F) * fade;
             for (int i = 0; i + 1 < f.nx; i++) {
                 for (int k = 0; k + 1 < f.nz; k++) {
                     float g00 = g[i * f.nz + k], g10 = g[(i + 1) * f.nz + k], g11 = g[(i + 1) * f.nz + k + 1], g01 = g[i * f.nz + k + 1];

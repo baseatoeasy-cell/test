@@ -127,6 +127,9 @@ public class ShipRenderer extends EntityRenderer<ShipEntity> {
         BlockRenderDispatcher dispatcher = Minecraft.getInstance().getBlockRenderer();
 
         pose.pushPose();
+        // the Lord's flagship coming down out of the fog (her arrival)
+        float lift = ship.arrivalLift(partialTick);
+        if (lift > 0.0F) pose.translate(0.0F, lift, 0.0F);
         pose.mulPose(Axis.YP.rotationDegrees(-yaw));
         // Gentle rocking on the swell.
         pose.mulPose(Axis.ZP.rotationDegrees(Mth.sin(time * 0.05F) * 1.4F));

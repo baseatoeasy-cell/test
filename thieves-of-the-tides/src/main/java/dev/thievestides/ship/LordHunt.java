@@ -130,17 +130,24 @@ public final class LordHunt {
     private static ShipEntity come(ServerLevel level, ServerPlayer p) {
         ShipEntity ship = null;
         for (Entity e : level.getAllEntities()) {
-            if (e instanceof ShipEntity s && s.isAlive() && s.cls.isLords() && s.sinkingTicks() == 0 && s.distanceToSqr(p) < 400.0 * 400.0) {
+            // his own flagship still at sea after another hunted player (never one taken by players, nor at anchor)
+            if (e instanceof ShipEntity s && s.isAlive() && s.cls.isLords() && s.sinkingTicks() == 0 && !s.isOwned() && !s.isAnchored()
+                    && s.lordsHunt() && s.distanceToSqr(p) < 300.0 * 300.0) {
                 ship = s;
                 break;
             }
         }
-        if (ship == null) ship = SeaSpawner.spawnLordsShip(level, p);
+        boolean fresh = ship == null;
+        if (fresh) ship = SeaSpawner.spawnLordsShipNear(level, p);
         if (ship == null) return null;
-        if (!ship.isAnchored()) ship.setHunting(p.getUUID());
+        ship.setHunting(p.getUUID());
         ship.setLordsHunt(true);
+        if (fresh) {
+            // out of a fog and a storm, down onto the sea before his eyes, her broadside to him
+            ship.setYRot((float) Math.toDegrees(Math.atan2(p.getZ() - ship.getZ(), p.getX() - ship.getX())));
+            ship.beginArrival();
+        }
         p.sendSystemMessage(Component.translatable("message.thieves_tides.lord_hunt.found").withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD));
-        level.playSound(null, p.blockPosition(), ThievesTides.RAID_HORN.get(), SoundSource.HOSTILE, 2.0F, 0.6F);
         Grudge.award(p, "lord_found");
         return ship;
     }

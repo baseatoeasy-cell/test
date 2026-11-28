@@ -76,6 +76,8 @@ public class ShipEntity extends Entity {
     private static final EntityDataAccessor<Integer> HIT_TIME = SynchedEntityData.defineId(ShipEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> FIRE = SynchedEntityData.defineId(ShipEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> ANCHORED = SynchedEntityData.defineId(ShipEntity.class, EntityDataSerializers.BOOLEAN);
+    /** The Lord's flagship coming out of the fog (LordHunt): ticks left of her arrival. */
+    private static final EntityDataAccessor<Integer> ARRIVAL = SynchedEntityData.defineId(ShipEntity.class, EntityDataSerializers.INT);
     /** Bit k: cannon k was taken off the ship (she sails without it). */
     private static final EntityDataAccessor<Integer> MISSING_GUNS = SynchedEntityData.defineId(ShipEntity.class, EntityDataSerializers.INT);
     /** Guns 32 to 63 (the Lord of the Seas' ship has 40). */
@@ -204,6 +206,7 @@ public class ShipEntity extends Entity {
         entityData.define(HIT_TIME, 0);
         entityData.define(FIRE, 0);
         entityData.define(ANCHORED, false);
+        entityData.define(ARRIVAL, 0);
         entityData.define(MISSING_GUNS, 0);
         entityData.define(MISSING_GUNS_HI, 0);
         entityData.define(MASTS_DOWN, 0);
@@ -412,6 +415,74 @@ public class ShipEntity extends Entity {
         huntPlayer = null;
         mode = Mode.LEAVE;
         modeTicks = 0;
+    }
+
+    /** Length of her arrival: the fog rolls in, she comes down out of it, lands, and the fog clears. */
+    public static final int ARRIVAL_TICKS = 170, LANDS_AT = 45;
+
+    /** The Lord's flagship sent after a player comes out of a fog and a storm, down from the sky onto the sea. */
+    public void beginArrival() {
+        entityData.set(ARRIVAL, ARRIVAL_TICKS);
+    }
+
+    public int arrival() {
+        return entityData.get(ARRIVAL);
+    }
+
+    /** How high above the sea she is during her arrival (blocks), coming down slower and slower until she lands. */
+    public float arrivalLift(float partial) {
+        float t = entityData.get(ARRIVAL) - partial;
+        if (t <= LANDS_AT) return 0.0F;
+        float u = Math.min(1.0F, (t - LANDS_AT) / (ARRIVAL_TICKS - 25 - LANDS_AT));
+        return 60.0F * u * u;
+    }
+
+    /** 0 to 1: how thick her arrival's fog is (rolling in, then clearing once she has landed). */
+    public float arrivalFog(float partial) {
+        float t = entityData.get(ARRIVAL) - partial;
+        if (t <= 0.0F) return 0.0F;
+        if (t > ARRIVAL_TICKS - 25) return (ARRIVAL_TICKS - t) / 25.0F;
+        if (t < LANDS_AT) return t / LANDS_AT;
+        return 1.0F;
+    }
+
+    private void tickArrival() {
+        ServerLevel level = (ServerLevel) level();
+        int t = entityData.get(ARRIVAL) - 1;
+        entityData.set(ARRIVAL, t);
+        setDeltaMovement(Vec3.ZERO);
+        speed = 0;
+        double sea = level.getSeaLevel();
+        if (t == ARRIVAL_TICKS - 1) {
+            level.playSound(null, getX(), sea, getZ(), SoundEvents.ELDER_GUARDIAN_CURSE, SoundSource.HOSTILE, 4.0F, 0.5F);
+        }
+        // the storm: lightning all around her while she comes down
+        if (t > LANDS_AT - 10 && t % 7 == 0) {
+            double a = random.nextDouble() * Math.PI * 2, r = 20 + random.nextDouble() * 60;
+            net.minecraft.world.entity.LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level);
+            if (bolt != null) {
+                bolt.moveTo(getX() + Math.cos(a) * r, sea, getZ() + Math.sin(a) * r);
+                bolt.setVisualOnly(true);
+                level.addFreshEntity(bolt);
+            }
+        }
+        if (t > LANDS_AT && t % 4 == 0) {
+            // mist pouring off her as she comes down
+            double lift = arrivalLift(0.0F);
+            level.sendParticles(ParticleTypes.CLOUD, getX(), sea + lift + 6, getZ(), 30, cls.length * 0.3, 4.0, cls.length * 0.3, 0.02);
+        }
+        if (t == LANDS_AT) {
+            // she lands: a great splash all along her hull, the horn
+            ShipDesign d = design();
+            for (int z = d.minZ; z <= d.maxZ; z += 3) {
+                Vec3 w = toWorld(new Vec3(0, 0, z));
+                level.sendParticles(ParticleTypes.SPLASH, w.x, sea + 0.5, w.z, 60, d.halfBeam * 0.8, 0.4, 1.5, 0.4);
+                level.sendParticles(ParticleTypes.CLOUD, w.x, sea + 1.0, w.z, 8, d.halfBeam * 0.8, 0.5, 1.5, 0.08);
+            }
+            level.playSound(null, getX(), sea, getZ(), SoundEvents.GENERIC_SPLASH, SoundSource.HOSTILE, 6.0F, 0.5F);
+            level.playSound(null, getX(), sea, getZ(), SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.WEATHER, 8.0F, 0.6F);
+            level.playSound(null, getX(), sea, getZ(), ThievesTides.RAID_HORN.get(), SoundSource.HOSTILE, 6.0F, 0.6F);
+        }
     }
 
     public boolean isHunting(Player player) {
@@ -687,6 +758,10 @@ public class ShipEntity extends Entity {
             tickSinking();
             return;
         }
+        if (entityData.get(ARRIVAL) > 0) {
+            tickArrival();
+            return;
+        }
         if (anchorCooldown > 0) anchorCooldown--;
         if (phase == Phase.ANCHORED) {
             tickAnchored();
@@ -716,6 +791,14 @@ public class ShipEntity extends Entity {
         wheelAngleO = wheelAngle;
         if (cls.isLords() && sinkingTicks() == 0) lordsAura();
         if (isAnchored()) {
+            // where the server set her down (her blocks are laid from there): taken at once
+            if (lerpSteps > 0) {
+                setPos(lerpX, lerpY, lerpZ);
+                setYRot((float) lerpYRot);
+                yRotO = getYRot();
+                xo = lerpX;
+                zo = lerpZ;
+            }
             lerpSteps = 0;
             turnSmooth *= 0.8F;
             return;
@@ -2053,6 +2136,12 @@ public class ShipEntity extends Entity {
         return true;
     }
 
+    /** Leaving her: he stays where he is (behind the wheel when she drops anchor), never on top of her box. */
+    @Override
+    public Vec3 getDismountLocationForPassenger(LivingEntity passenger) {
+        return passenger.position();
+    }
+
     @Override
     protected void removePassenger(Entity passenger) {
         super.removePassenger(passenger);
@@ -2628,7 +2717,7 @@ public class ShipEntity extends Entity {
             at = at.add(0.0, -design().floorDrop(spot), -0.35);
         }
         Vec3 world = toWorld(at);
-        move.accept(passenger, world.x, world.y - sinkingTicks() * 0.05, world.z);
+        move.accept(passenger, world.x, world.y - sinkingTicks() * 0.05 + arrivalLift(0.0F), world.z);
         if (index == 0 && passenger instanceof Mob living) {
             // The helmsman faces forward.
             living.yBodyRot = getYRot();

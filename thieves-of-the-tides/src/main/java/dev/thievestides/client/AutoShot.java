@@ -365,16 +365,18 @@ public final class AutoShot {
 
     /** The flagship's pictures follow her (she sails a little while the camera waits): the camera and what it looks at,
      *  in her frame (x port, y above the sea, z towards the bow). */
-    private static final java.util.Map<String, double[]> FLAG_CAMS = java.util.Map.of(
-            "flagship_side", new double[]{-66.0, 20.0, 4.0, 0.0, 16.0, 0.0},
-            "flagship_bow", new double[]{-42.0, 15.0, 72.0, 0.0, 15.0, 4.0},
-            "flagship_night", new double[]{-66.0, 20.0, 4.0, 0.0, 16.0, 0.0},
-            "flagship_helm", new double[]{5.0, 14.0, -21.5, 0.0, 12.5, -28.0},
-            "flagship_wheel", new double[]{3.5, 16.0, -34.0, 0.0, 11.5, -27.0},
-            "flagship_helm_night", new double[]{5.0, 14.0, -21.5, 0.0, 12.5, -28.0},
-            "flagship_glow_low", new double[]{-36.0, 2.2, 6.0, 0.0, 0.6, 2.0},
-            "flagship_glow_top", new double[]{-34.0, 46.0, -18.0, -4.0, 0.0, -2.0},
-            "flagship_glow_stern", new double[]{-18.0, 7.0, -78.0, 0.0, 1.0, -30.0});
+    private static final java.util.Map<String, double[]> FLAG_CAMS = java.util.Map.ofEntries(
+            java.util.Map.entry("flagship_side", new double[]{-66.0, 20.0, 4.0, 0.0, 16.0, 0.0}),
+            java.util.Map.entry("flagship_bow", new double[]{-42.0, 15.0, 72.0, 0.0, 15.0, 4.0}),
+            java.util.Map.entry("flagship_night", new double[]{-66.0, 20.0, 4.0, 0.0, 16.0, 0.0}),
+            java.util.Map.entry("flagship_helm", new double[]{5.0, 14.0, -21.5, 0.0, 12.5, -28.0}),
+            java.util.Map.entry("flagship_wheel", new double[]{3.5, 16.0, -34.0, 0.0, 11.5, -27.0}),
+            java.util.Map.entry("flagship_helm_night", new double[]{5.0, 14.0, -21.5, 0.0, 12.5, -28.0}),
+            java.util.Map.entry("flagship_glow_low", new double[]{-36.0, 2.2, 6.0, 0.0, 0.6, 2.0}),
+            java.util.Map.entry("flagship_glow_top", new double[]{-34.0, 46.0, -18.0, -4.0, 0.0, -2.0}),
+            java.util.Map.entry("flagship_glow_stern", new double[]{-18.0, 7.0, -78.0, 0.0, 1.0, -30.0}),
+            java.util.Map.entry("flagship_arrival_fog", new double[]{-75.0, 6.0, 0.0, 0.0, 28.0, 0.0}),
+            java.util.Map.entry("flagship_arrival_landed", new double[]{-75.0, 6.0, 0.0, 0.0, 10.0, 0.0}));
 
     /** x, y, z, yaw, pitch of a flagship picture's camera, from where she is now. */
     @org.jetbrains.annotations.Nullable
@@ -453,6 +455,11 @@ public final class AutoShot {
         shots.add(new Shot("flagship_glow_top", 0.0, SEA - origin.getY() + 46.0, FLAG_Z + 40.0, 180.0F, 50.0F, 18000L, null));
         shots.add(new Shot("flagship_glow_stern", 0.0, SEA - origin.getY() + 7.0, FLAG_Z - 80.0, 0.0F, 0.0F, 18000L, null));
         shots.add(new Shot("flagship_helm_night", -22.0, SEA - origin.getY() + 13.5, FLAG_Z - 4.0, 58.0F, 8.0F, 18000L, null));
+        // the Lord's hunt: she comes down out of a fog and a storm, then lands (the fog clearing)
+        shots.add(new Shot("flagship_arrival_fog", 0.0, 0.0, 0.0, 90.0F, 0.0F, 18000L, () -> {
+            if (flagship != null) flagship.beginArrival();
+        }, 75));
+        shots.add(new Shot("flagship_arrival_landed", 0.0, 0.0, 0.0, 90.0F, 0.0F, 18000L, null, 75));
     }
 
     private static void quit(Minecraft mc, String why) {
