@@ -338,6 +338,16 @@ public final class AutoShot {
         CopixEntity sitter = ThievesTides.COPIX.get().create(level);
         place(level, sitter, seat.getX() + 0.5, seat.getY(), seat.getZ() + 1.5);
         SeatEntity.sit(sitter, seat);
+        // the Lord's tricorne worn: a zombie and an armour stand, 12 blocks west of the Lord
+        net.minecraft.world.entity.monster.Zombie z = net.minecraft.world.entity.EntityType.ZOMBIE.create(level);
+        place(level, z, origin.getX() - 11.5, origin.getY(), origin.getZ() + 12.5);
+        z.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, new net.minecraft.world.item.ItemStack(ThievesTides.LORD_HAT.get()));
+        z.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, net.minecraft.world.item.ItemStack.EMPTY);
+        z.setYHeadRot(0.0F);
+        net.minecraft.world.entity.decoration.ArmorStand stand = net.minecraft.world.entity.EntityType.ARMOR_STAND.create(level);
+        stand.moveTo(origin.getX() - 13.5, origin.getY(), origin.getZ() + 12.5, 0.0F, 0.0F);
+        stand.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, new net.minecraft.world.item.ItemStack(ThievesTides.LORD_HAT.get()));
+        level.addFreshEntity(stand);
         // (V4.4) the Lord's flagship, 160 blocks south, bow to the east, on a sheet of sea dug into the flat world,
         // the Lord at his wheel
         // (ships ride at the sea level, 63, even on a flat world: a basin of glass up there, three blocks of water)
@@ -361,7 +371,10 @@ public final class AutoShot {
             "flagship_night", new double[]{-66.0, 20.0, 4.0, 0.0, 16.0, 0.0},
             "flagship_helm", new double[]{5.0, 14.0, -21.5, 0.0, 12.5, -28.0},
             "flagship_wheel", new double[]{3.5, 16.0, -34.0, 0.0, 11.5, -27.0},
-            "flagship_helm_night", new double[]{5.0, 14.0, -21.5, 0.0, 12.5, -28.0});
+            "flagship_helm_night", new double[]{5.0, 14.0, -21.5, 0.0, 12.5, -28.0},
+            "flagship_glow_low", new double[]{-36.0, 2.2, 6.0, 0.0, 0.6, 2.0},
+            "flagship_glow_top", new double[]{-34.0, 46.0, -18.0, -4.0, 0.0, -2.0},
+            "flagship_glow_stern", new double[]{-18.0, 7.0, -78.0, 0.0, 1.0, -30.0});
 
     /** x, y, z, yaw, pitch of a flagship picture's camera, from where she is now. */
     @org.jetbrains.annotations.Nullable
@@ -408,6 +421,9 @@ public final class AutoShot {
         shots.add(new Shot("night_aura_34", lx - 6.0, 1.3, lz + 6.0, -135.0F, 0.0F, 18000L, null));
         shots.add(new Shot("night_blade", -1.5, 2.4, lz + 4.0, 200.0F, 8.0F, 18000L, null));
         shots.add(new Shot("day_guard", lx - 0.5, 1.3, lz + 7.0, 186.0F, 0.0F, 6000L, null));
+        shots.add(new Shot("hat_front", -12.5, 1.6, lz + 3.2, 180.0F, 10.0F, 6000L, null));
+        shots.add(new Shot("hat_34", -15.0, 2.4, lz + 2.4, -135.0F, 22.0F, 6000L, null));
+        shots.add(new Shot("hat_side", -8.6, 1.9, lz, 90.0F, 12.0F, 6000L, null));
         shots.add(new Shot("throne", 24.0 + 3.5, 1.8, 12.0 + 6.5, 152.0F, 6.0F, 6000L, () -> {
             if (lord != null) {
                 lord.setAura(1);
@@ -433,6 +449,9 @@ public final class AutoShot {
         shots.add(new Shot("flagship_night", 0.0, SEA - origin.getY() + 24.0, FLAG_Z + 68.0, 180.0F, 10.0F, 18000L, null));
         shots.add(new Shot("flagship_helm", -22.0, SEA - origin.getY() + 13.5, FLAG_Z - 4.0, 58.0F, 8.0F, 6000L, null));
         shots.add(new Shot("flagship_wheel", -33.0, SEA - origin.getY() + 15.0, FLAG_Z - 4.0, -56.0F, 22.0F, 6000L, null));
+        shots.add(new Shot("flagship_glow_low", 0.0, SEA - origin.getY() + 3.0, FLAG_Z + 40.0, 180.0F, 0.0F, 18000L, null));
+        shots.add(new Shot("flagship_glow_top", 0.0, SEA - origin.getY() + 46.0, FLAG_Z + 40.0, 180.0F, 50.0F, 18000L, null));
+        shots.add(new Shot("flagship_glow_stern", 0.0, SEA - origin.getY() + 7.0, FLAG_Z - 80.0, 0.0F, 0.0F, 18000L, null));
         shots.add(new Shot("flagship_helm_night", -22.0, SEA - origin.getY() + 13.5, FLAG_Z - 4.0, 58.0F, 8.0F, 18000L, null));
     }
 

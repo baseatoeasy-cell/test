@@ -408,9 +408,8 @@ public class CopixEntity extends PirateCaptainEntity implements Merchant {
             PirateStanding.set(p, 0);
             Standing.set(p, Standing.MAX);
             Grudge.award(p, "copix_slain");
-            var data = p.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
-            data.putBoolean("TidesSeaLordAwake", true);
-            p.getPersistentData().put(Player.PERSISTED_NBT_TAG, data);
+            // the Lord of the Seas will hunt him at sea (LordHunt)
+            dev.thievestides.ship.LordHunt.mark(p);
         }
         for (ServerPlayer p : level.players()) {
             if (p.distanceToSqr(this) < 200 * 200) {

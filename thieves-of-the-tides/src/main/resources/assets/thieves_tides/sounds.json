@@ -152,5 +152,15 @@
         "attenuation_distance": 28
       }
     ]
+  },
+  "lord_ship.music": {
+    "subtitle": "subtitles.thieves_tides.lord_music",
+    "sounds": [
+      {
+        "name": "thieves_tides:music/sea_lord_ship",
+        "stream": true,
+        "attenuation_distance": 112
+      }
+    ]
   }
 }

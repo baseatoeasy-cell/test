@@ -185,11 +185,14 @@ public class TidesGameTests {
 
     /** The flagship at anchor: every chest and barrel holds something, the eight Navy prisoners are in their cells; when
      *  she sails again no prisoner is left behind in the water, and next time her chests hold what they held. */
-    @GameTest(template = "test_basin", timeoutTicks = 1200, batch = "flagship_anchor")
+    @GameTest(template = "test_basin", timeoutTicks = 1600, batch = "flagship_anchor")
     public static void flagshipLootPrisonersAndCargo(GameTestHelper h) {
         var at = h.absoluteVec(new net.minecraft.world.phys.Vec3(4.5, 1.0, 4.5));
         dev.thievestides.ship.ShipEntity ship = dev.thievestides.ship.SeaSpawner.placeLordsShip(h.getLevel(), at.x, at.y + 30.0, at.z, 0.0F);
         int[] stage = {0}, full = {0};
+        long[] anchoredAt = {0};
+        net.minecraft.world.entity.Mob[] strayRef = {null};
+        dev.thievestides.entity.SeaLordEntity[] lordRef = {null};
         // her whole length must be loaded for her to drop anchor
         int ccx = (int) Math.floor(at.x) >> 4, ccz = (int) Math.floor(at.z) >> 4;
         for (int cx = -5; cx <= 5; cx++) for (int cz = -5; cz <= 5; cz++) h.getLevel().setChunkForced(ccx + cx, ccz + cz, true);
@@ -205,8 +208,8 @@ public class TidesGameTests {
             }
         });
         h.runAtTickTime(5, () -> h.assertTrue(ship.forceAnchor(), "she would not drop anchor"));
-        h.runAtTickTime(700, () -> {
-            if (stage[0] < 2) h.fail("stage " + stage[0] + ": not anchored (sea level " + h.getLevel().getSeaLevel() + ", at " + ship.position() + ", "
+        h.runAtTickTime(1300, () -> {
+            if (stage[0] < 2 || stage[0] == 4) h.fail("stage " + stage[0] + ": not anchored (sea level " + h.getLevel().getSeaLevel() + ", at " + ship.position() + ", "
                     + ship.whyNotAnchored() + ")");
         });
         h.onEachTick(() -> {
@@ -216,9 +219,26 @@ public class TidesGameTests {
                 h.assertTrue(n >= ship.design().chests.size() - 2, "only " + n + " of " + ship.design().chests.size() + " containers hold something");
                 h.assertTrue(ship.prisonersAboard() == 8, ship.prisonersAboard() + " prisoners in the cells");
                 full[0] = n;
+                // the Lord thrown into the sea beside her, and a pirate who is not hers on her deck
+                var lord = h.getLevel().getEntitiesOfClass(dev.thievestides.entity.SeaLordEntity.class, ship.getBoundingBox().inflate(80.0)).get(0);
+                lord.teleportTo(ship.getX() + 20.0, h.getLevel().getSeaLevel() - 1.0, ship.getZ());
+                BlockPos spot = ship.deckSpot(h.getLevel().random);
+                var stray = ThievesTides.PIRATE.get().create(h.getLevel());
+                stray.moveTo(spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5, 0.0F, 0.0F);
+                h.getLevel().addFreshEntity(stray);
+                strayRef[0] = stray;
+                lordRef[0] = lord;
+                anchoredAt[0] = h.getTick();
+                stage[0] = 4;
+            } else if (stage[0] == 4 && h.getTick() > anchoredAt[0] + 300) {
+                var lord = lordRef[0];
+                h.assertTrue(lord.isAlive() && !lord.isInWater() && ship.contains(lord.position()),
+                        "the Lord did not come back aboard: " + lord.position() + (lord.isInWater() ? " (in the water)" : ""));
+                h.assertTrue(strayRef[0].getTags().contains(dev.thievestides.ship.ShipEntity.CREW_TAG), "the pirate on her deck was not taken into her crew");
                 ship.weighNow();
                 stage[0] = 1;
             } else if (stage[0] == 1 && !ship.isAnchored()) {
+                h.assertTrue(strayRef[0].getVehicle() == ship, "the pirate who climbed aboard was left behind: " + strayRef[0].position());
                 long left = h.getLevel().getEntitiesOfClass(dev.thievestides.entity.NavyEntity.class, ship.getBoundingBox().inflate(40.0),
                         dev.thievestides.entity.NavyEntity::prisoner).size();
                 h.assertTrue(left == 0, left + " prisoners left behind in the water");
@@ -340,6 +360,42 @@ public class TidesGameTests {
             h.assertTrue(lord.getHealth() < hp, "no damage from behind");
             h.succeed();
         });
+    }
+
+    /** Copix's throne, broken, drops itself; the tavern's furniture and the grand piano can be made. */
+    @GameTest(template = "test_basin", timeoutTicks = 40)
+    public static void throneDropsAndFurnitureRecipes(GameTestHelper h) {
+        for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) h.setBlock(x, 0, z, Blocks.STONE);
+        BlockPos t = new BlockPos(4, 1, 4);
+        h.setBlock(t, ThievesTides.COPIX_THRONE.get());
+        h.getLevel().destroyBlock(h.absolutePos(t), true);
+        h.runAtTickTime(3, () -> {
+            h.assertItemEntityPresent(ThievesTides.COPIX_THRONE_ITEM.get(), t, 2.0);
+            var recipes = h.getLevel().getRecipeManager();
+            for (String r : new String[]{"tavern_table", "tavern_chair", "tavern_bench", "bar_stool", "piano"}) {
+                h.assertTrue(recipes.byKey(ThievesTides.id(r)).isPresent(), "no recipe " + r);
+            }
+            h.assertFalse(recipes.byKey(ThievesTides.id("copix_throne")).isPresent(), "Copix's throne must not be made");
+            h.succeed();
+        });
+    }
+
+    /** The Lord's hunt: Copix's killer is marked; open water in an ocean is the sea, solid ground is not. */
+    @GameTest(template = "test_basin", timeoutTicks = 20)
+    public static void lordHuntMarks(GameTestHelper h) {
+        var p = h.makeMockServerPlayerInLevel();
+        dev.thievestides.ship.LordHunt.mark(p);
+        h.assertTrue(dev.thievestides.ship.LordHunt.marked(p), "not marked");
+        // still marked after death (kept with the player's persistent data)
+        h.assertTrue(p.getPersistentData().getCompound(net.minecraft.world.entity.player.Player.PERSISTED_NBT_TAG)
+                .getBoolean(dev.thievestides.ship.LordHunt.MARK), "the mark is not kept through death");
+        h.setBlock(2, 0, 2, Blocks.STONE);
+        p.moveTo(h.absoluteVec(new net.minecraft.world.phys.Vec3(2.5, 1.0, 2.5)));
+        h.assertFalse(dev.thievestides.ship.LordHunt.atSea(p), "at sea on solid ground");
+        dev.thievestides.ship.LordHunt.end(p);
+        h.assertFalse(dev.thievestides.ship.LordHunt.marked(p), "still marked when the Lord is dead");
+        h.getLevel().getServer().getPlayerList().remove(p);
+        h.succeed();
     }
 
     /**

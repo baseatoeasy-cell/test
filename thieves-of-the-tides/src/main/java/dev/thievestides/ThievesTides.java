@@ -271,6 +271,8 @@ public class ThievesTides {
     public static final java.util.List<RegistryObject<SoundEvent>> SINGER_SONGS = java.util.List.of(sound("singer.song.0"), sound("singer.song.1"),
             sound("singer.song.2"), sound("singer.song.3"), sound("singer.song.4"));
     public static final RegistryObject<SoundEvent> DANCE_SONG = sound("dance.song");
+    /** The Lord of the Seas' flagship: her dark music, looping, heard around her. */
+    public static final RegistryObject<SoundEvent> LORD_SHIP_MUSIC = sound("lord_ship.music");
 
     // ------------------------------------------------------------------ world generation
     public static final RegistryObject<StructureType<PirateIslandStructure>> ISLAND_TYPE = STRUCTURE_TYPES.register("pirate_island",

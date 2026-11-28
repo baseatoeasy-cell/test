@@ -67,7 +67,7 @@ public class ShipRenderer extends EntityRenderer<ShipEntity> {
             CACHE.clear();
         }
         ShipBuffers.clear();
-        RINGS.clear();
+        GhostSea.clearCache();
     }
 
     private static Map<Integer, List<BakedQuad>> quads(ShipClass cls) {
@@ -116,7 +116,6 @@ public class ShipRenderer extends EntityRenderer<ShipEntity> {
     public void render(ShipEntity ship, float entityYaw, float partialTick, PoseStack pose, MultiBufferSource buffers, int light) {
         ShipDesign design = ship.design();
         float yaw = Mth.rotLerp(partialTick, ship.yRotO, ship.getYRot());
-        if (ship.cls.isLords() && ship.sinkingTicks() == 0) ghostSea(ship, design, yaw, ship.tickCount + partialTick, pose, buffers);
         if (ship.isAnchored()) {
             // real blocks now: only the health bar
             if (entityRenderDispatcher.distanceToSqr(ship) < 128 * 128) renderBar(ship, design, pose, buffers);
@@ -253,76 +252,6 @@ public class ShipRenderer extends EntityRenderer<ShipEntity> {
         pose.translate(base.getX(), base.getY() + 1.0, base.getZ());
         pose.mulPose(Axis.ZP.rotationDegrees(angle * side));
         pose.translate(-base.getX(), -(base.getY() + 1.0) - Math.max(0.0F, t - 30.0F) * 0.12F, -base.getZ());
-    }
-
-    // ------------------------------------------------------------------ the Lord's ghostly sea
-
-    private static final int RING_STEPS = 128;
-    private static final float[] RING_T = {0.0F, 0.08F, 0.2F, 0.38F, 0.6F, 0.8F, 1.0F}, RING_GLOW = {1.0F, 0.92F, 0.75F, 0.52F, 0.3F, 0.12F, 0.0F};
-    private static final Map<ShipClass, float[]> RINGS = new EnumMap<>(ShipClass.class);
-
-    /** How far the hull reaches at the waterline, by bearing from her centre (RING_STEPS bearings). */
-    private static float[] ringInner(ShipDesign d) {
-        synchronized (RINGS) {
-            return RINGS.computeIfAbsent(d.cls, c -> {
-                java.util.Set<Long> foot = new java.util.HashSet<>();
-                for (BlockPos p : d.positions) {
-                    if (p.getY() >= d.draft - 2 && p.getY() <= d.draft + 1) foot.add(((long) p.getX() << 32) ^ (p.getZ() & 0xFFFFFFFFL));
-                }
-                float cz = (d.minZ + d.maxZ) * 0.5F;
-                float[] r = new float[RING_STEPS];
-                for (int i = 0; i < RING_STEPS; i++) {
-                    double a = i * Math.PI * 2 / RING_STEPS;
-                    float far = 0.0F;
-                    for (float s = 0.0F; s < d.maxZ - d.minZ; s += 0.25F) {
-                        int x = Mth.floor(Math.sin(a) * s + 0.5), z = Mth.floor(cz + Math.cos(a) * s + 0.5);
-                        if (foot.contains(((long) x << 32) ^ (z & 0xFFFFFFFFL))) far = s;
-                    }
-                    r[i] = far + 0.6F;
-                }
-                return r;
-            });
-        }
-    }
-
-    /** Round her hull the sea turns pale and ghostly, almost luminous, fading out into the dark water around; slow
-     *  swells of light run outwards. Drawn flat on the water (her rocking does not tilt it), anchored or not. */
-    private static void ghostSea(ShipEntity ship, ShipDesign d, float yaw, float time, PoseStack pose, MultiBufferSource buffers) {
-        float[] inner = ringInner(d);
-        float cz = (d.minZ + d.maxZ) * 0.5F;
-        pose.pushPose();
-        pose.mulPose(Axis.YP.rotationDegrees(-yaw));
-        pose.translate(0.0, 0.07, 0.0);
-        Matrix4f m = pose.last().pose();
-        Matrix3f n = pose.last().normal();
-        VertexConsumer vc = buffers.getBuffer(RenderType.eyes(WHITE));
-        float width = 28.0F;
-        for (int i = 0; i < RING_STEPS; i++) {
-            int j = (i + 1) % RING_STEPS;
-            double a0 = i * Math.PI * 2 / RING_STEPS, a1 = j * Math.PI * 2 / RING_STEPS;
-            for (int k = 0; k + 1 < RING_T.length; k++) {
-                float r00 = inner[i] + RING_T[k] * width, r01 = inner[i] + RING_T[k + 1] * width;
-                float r10 = inner[j] + RING_T[k] * width, r11 = inner[j] + RING_T[k + 1] * width;
-                float g0 = glow(RING_GLOW[k], RING_T[k], time, a0), g1 = glow(RING_GLOW[k + 1], RING_T[k + 1], time, a0);
-                float h0 = glow(RING_GLOW[k], RING_T[k], time, a1), h1 = glow(RING_GLOW[k + 1], RING_T[k + 1], time, a1);
-                seaVertex(vc, m, n, (float) Math.sin(a0) * r00, cz + (float) Math.cos(a0) * r00, g0);
-                seaVertex(vc, m, n, (float) Math.sin(a0) * r01, cz + (float) Math.cos(a0) * r01, g1);
-                seaVertex(vc, m, n, (float) Math.sin(a1) * r11, cz + (float) Math.cos(a1) * r11, h1);
-                seaVertex(vc, m, n, (float) Math.sin(a1) * r10, cz + (float) Math.cos(a1) * r10, h0);
-            }
-        }
-        pose.popPose();
-    }
-
-    private static float glow(float base, float t, float time, double a) {
-        float swell = 0.78F + 0.22F * Mth.sin(time * 0.07F - t * 9.0F + (float) a * 3.0F);
-        return base * swell;
-    }
-
-    private static void seaVertex(VertexConsumer vc, Matrix4f m, Matrix3f n, float x, float z, float g) {
-        // the Lord's sea-green (his aura), added to the water: brighter where it is strong
-        vc.vertex(m, x, 0.0F, z).color(g * 0.36F, g * 0.95F, g * 0.86F, 1.0F).uv(0.5F, 0.5F).overlayCoords(OverlayTexture.NO_OVERLAY)
-                .uv2(0xF000F0).normal(n, 0.0F, 1.0F, 0.0F).endVertex();
     }
 
     /** Name and health bar above the masts, always facing the camera. */

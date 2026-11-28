@@ -41,6 +41,28 @@ L = {
     "item.thieves_tides.lord_hat": ("Tricorne of the Lord of the Seas", "Tricorne du Seigneur des Mers"),
     "item.thieves_tides.lord_hat.tip": ("He had taken the whole world. Now it is yours to wear.", "Il avait conquis le monde entier. À toi de le porter."),
     "advancements.thieves_tides.lord_flagship.title": ("The Flagship", "Le Vaisseau amiral"),
+    "advancements.thieves_tides.lord_hunted.title": ("Hunted", "Traqué"),
+    "advancements.thieves_tides.lord_hunted.description": ("Kill Copix and draw the wrath of the Lord of the Seas upon you", "Tue Copix et attire sur toi la colère du Seigneur des Mers"),
+    "advancements.thieves_tides.lord_found.title": ("He Found You", "Il t'a trouvé"),
+    "advancements.thieves_tides.lord_found.description": ("Stay too long at sea while the Lord of the Seas hunts you", "Reste trop longtemps en mer pendant que le Seigneur des Mers te traque"),
+    "advancements.thieves_tides.lord_escaped.title": ("Lost in the Fog", "Perdu dans la brume"),
+    "advancements.thieves_tides.lord_escaped.description": ("Shake off the flagship of the Lord of the Seas sent after you", "Sème le vaisseau du Seigneur des Mers lancé à ta poursuite"),
+    "advancements.thieves_tides.tavern_furniture.title": ("Make Yourself at Home", "Fais comme chez toi"),
+    "advancements.thieves_tides.tavern_furniture.description": ("Make a piece of tavern furniture: a table, a chair, a bench or a bar stool", "Fabrique un meuble de taverne : une table, une chaise, un banc ou un tabouret de bar"),
+    "advancements.thieves_tides.grand_piano.title": ("The Maestro", "Le Maestro"),
+    "advancements.thieves_tides.grand_piano.description": ("Make a grand piano for your own cabaret", "Fabrique un piano à queue pour ton propre cabaret"),
+    "advancements.thieves_tides.copix_throne.title": ("Usurper", "Usurpateur"),
+    "advancements.thieves_tides.copix_throne.description": ("Take Copix's throne for yourself", "Prends le trône de Copix pour toi"),
+    "commands.thieves_tides.sealord.hunt": ("Marked by the Lord: 10 more seconds at sea and he comes", "Marqué par le Seigneur : encore 10 secondes en mer et il arrive"),
+    "message.thieves_tides.lord_hunt.marked": ("☠ Copix has fallen... The Lord of the Seas felt the death of his right hand. He will try to hunt you down: do not stay too long at sea.",
+                                               "☠ Copix est tombé… Le Seigneur des Mers a senti la mort de son bras droit. Il va essayer de vous traquer : ne restez pas trop longtemps en mer."),
+    "message.thieves_tides.lord_hunt.warning": ("A cold fog rises from the water... The Lord of the Seas is looking for you. Make for dry land.",
+                                                "Une brume froide monte de l'eau… Le Seigneur des Mers vous cherche. Regagnez la terre ferme."),
+    "message.thieves_tides.lord_hunt.found": ("☠ The Lord of the Seas has found you! His ship looms out of the fog.",
+                                              "☠ Le Seigneur des Mers vous a trouvé ! Son vaisseau surgit de la brume."),
+    "message.thieves_tides.lord_hunt.lost": ("The Lord of the Seas has lost your trail... this time.", "Le Seigneur des Mers a perdu votre trace… pour cette fois."),
+    "message.thieves_tides.lord_hunt.over": ("The hunt is over: the Lord of the Seas will never come looking for you again.",
+                                             "La traque est finie : le Seigneur des Mers ne viendra plus jamais vous chercher."),
     "advancements.thieves_tides.lord_flagship.description": ("Set foot aboard the flagship of the Lord of the Seas", "Pose le pied à bord du vaisseau amiral du Seigneur des Mers"),
     "advancements.thieves_tides.lord_duel.title": ("Crossing Blades", "Croiser le fer"),
     "advancements.thieves_tides.lord_duel.description": ("Fight the Lord of the Seas", "Affronte le Seigneur des Mers"),
@@ -631,6 +653,7 @@ L.update({
     "entity.thieves_tides.cabaret_artist": ('Cabaret Artist', 'Artiste du cabaret'),
     "entity.thieves_tides.seat": ('Seat', 'Siège'),
     "subtitles.thieves_tides.music": ('Music plays', 'De la musique joue'),
+    "subtitles.thieves_tides.lord_music": ("The Lord's ship sings in the dark", 'Le navire du Seigneur chante dans le noir'),
     "gui.thieves_tides.piano": ('The Grand Piano', 'Le piano à queue'),
     "gui.thieves_tides.piano.stop": ('Silence', 'Silence'),
     "message.thieves_tides.piano.playing": ('♫ The piano strikes up: %s', '♫ Le piano entonne : %s'),
@@ -736,6 +759,8 @@ for name, dist in (("cannon_fire", 64), ("pistol_shot", 28), ("musket_shot", 32)
 for name, path in ([("piano.song.%d" % i, "piano_%d" % i) for i in range(1, 5)] + [("singer.song.%d" % i, "singer_%d" % i) for i in range(5)]
                    + [("dance.song", "dance")]):
     sounds[name] = {"subtitle": "subtitles.thieves_tides.music", "sounds": [{"name": M + "music/" + path, "stream": True, "attenuation_distance": 28}]}
+# the Lord's flagship: her dark music, heard all around her (tools/make_lord_music.py)
+sounds["lord_ship.music"] = {"subtitle": "subtitles.thieves_tides.lord_music", "sounds": [{"name": M + "music/sea_lord_ship", "stream": True, "attenuation_distance": 112}]}
 w(os.path.join(A, "sounds.json"), sounds)
 
 # ------------------------------------------------------------------ recipes
@@ -743,8 +768,8 @@ R = os.path.join(D, "recipes")
 shutil.rmtree(R, ignore_errors=True)
 
 
-def shaped(name, pattern, key, result, count=1, cond=None):
-    r = {"type": "minecraft:crafting_shaped", "category": "equipment", "pattern": pattern,
+def shaped(name, pattern, key, result, count=1, cond=None, category="equipment"):
+    r = {"type": "minecraft:crafting_shaped", "category": category, "pattern": pattern,
          "key": {k: ({"tag": v[1:]} if v.startswith("#") else {"item": v}) for k, v in key.items()}, "result": {"item": result, "count": count}}
     if cond:
         r = {"type": "forge:conditional", "recipes": [{"conditions": [{"type": "forge:mod_loaded", "modid": cond}], "recipe": r}]}
@@ -764,6 +789,13 @@ shaped("cannonball", ["NIN", "III", "NIN"], {"N": "minecraft:iron_nugget", "I": 
 shaped("pirate_cannon", ["III", "LGL", "S S"], {"I": "minecraft:iron_block", "L": "#minecraft:logs", "G": "minecraft:gunpowder", "S": "#minecraft:wooden_slabs"}, M + "pirate_cannon")
 shaped("pirate_cannon_steel", ["TTT", "LGL", "S S"], {"T": "#forge:storage_blocks/steel", "L": "#minecraft:logs", "G": "minecraft:gunpowder", "S": "#minecraft:wooden_slabs"},
        M + "pirate_cannon", 2, cond="mekanism")
+# the tavern's and the cabaret's furniture (Copix's throne is not made: it is taken from him)
+shaped("tavern_table", ["PPP", "S S", "S S"], {"P": "#minecraft:planks", "S": "minecraft:stick"}, M + "tavern_table", 1, category="building")
+shaped("tavern_chair", ["S  ", "LLL", "S S"], {"L": "#minecraft:wooden_slabs", "S": "minecraft:stick"}, M + "tavern_chair", 2, category="building")
+shaped("tavern_bench", ["LLL", "S S"], {"L": "#minecraft:wooden_slabs", "S": "minecraft:stick"}, M + "tavern_bench", 2, category="building")
+shaped("bar_stool", [" L ", "S S"], {"L": "#minecraft:wooden_slabs", "S": "minecraft:stick"}, M + "bar_stool", 2, category="building")
+shaped("piano", ["QQQ", "DND", "DID"], {"Q": "minecraft:quartz", "D": "minecraft:dark_oak_planks", "N": "minecraft:note_block", "I": "minecraft:iron_ingot"},
+       M + "piano", 1, category="building")
 w(os.path.join(R, "logbook.json"), {"type": "minecraft:crafting_shapeless", "category": "misc",
     "ingredients": [{"item": "minecraft:book"}, {"item": "minecraft:ink_sac"}, {"item": M + "doubloon"}], "result": {"item": M + "logbook"}})
 shaped("ship_wheel", ["SSS", "SPS", "SFS"], {"S": "minecraft:stick", "P": "#minecraft:planks", "F": "#minecraft:wooden_fences"}, M + "ship_wheel")
@@ -1003,4 +1035,15 @@ adv("lord_crown", M + "lord_hat", "goal", M + "lord_slain", 100,
 adv("lord_hoard", "minecraft:netherite_block", "goal", M + "lord_flagship", 150)
 adv("lord_sunk", M + "cannonball", "challenge", M + "lord_flagship", 750)
 adv("lord_captured", M + "lord_wheel", "challenge", M + "lord_flagship", 1000)
+# the hunt: once Copix is dead the Lord comes for whoever stays too long at sea
+adv("lord_hunted", "minecraft:wither_rose", "task", M + "copix_slain", 50)
+adv("lord_found", M + "lord_wheel", "goal", M + "lord_hunted", 100)
+adv("lord_escaped", "minecraft:feather", "challenge", M + "lord_found", 300)
+# the tavern's furniture and Copix's throne
+adv("tavern_furniture", M + "tavern_chair", "task", M + "tortuga", 10,
+    {"made": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": [M + "tavern_table", M + "tavern_chair", M + "tavern_bench", M + "bar_stool"]}]}}})
+adv("grand_piano", M + "piano", "goal", M + "tavern_furniture", 30,
+    {"piano": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": [M + "piano"]}]}}})
+adv("copix_throne", M + "copix_throne", "challenge", M + "copix_slain", 200,
+    {"throne": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": [M + "copix_throne"]}]}}})
 print("data ok")

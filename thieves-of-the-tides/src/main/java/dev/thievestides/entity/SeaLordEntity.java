@@ -140,7 +140,14 @@ public class SeaLordEntity extends Monster {
     protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
         goalSelector.addGoal(1, new FightGoal());
-        goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, 0.6));
+        goalSelector.addGoal(5, new DeckGoal());
+        goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, 0.6) {
+            @Override
+            public boolean canUse() {
+                // aboard his anchored ship he walks her deck (DeckGoal), never off it
+                return dev.thievestides.ship.ShipEntity.anchoredShipOf(SeaLordEntity.this) == null && super.canUse();
+            }
+        });
         goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 20.0F));
         goalSelector.addGoal(8, new RandomLookAroundGoal(this));
         targetSelector.addGoal(1, new HurtByTargetGoal(this));
@@ -714,6 +721,17 @@ public class SeaLordEntity extends Monster {
     }
 
     @Override
+    public void die(DamageSource source) {
+        super.die(source);
+        if (level() instanceof net.minecraft.server.level.ServerLevel sl) {
+            // the Lord is dead: the hunt is over for everybody around
+            for (net.minecraft.server.level.ServerPlayer p : sl.players()) {
+                if (p.distanceToSqr(this) < 160.0 * 160.0) dev.thievestides.ship.LordHunt.end(p);
+            }
+        }
+    }
+
+    @Override
     protected void dropCustomDeathLoot(DamageSource src, int looting, boolean byPlayer) {
         super.dropCustomDeathLoot(src, looting, byPlayer);
         // his tricorne: a trophy to wear
@@ -898,6 +916,109 @@ public class SeaLordEntity extends Monster {
             LivingEntity t = getTarget();
             if (t != null) turnTo(t, 180.0F);
             play(move);
+        }
+    }
+
+    /**
+     * At anchor with nobody to fight: he stays at his wheel, now and then walks to a spot of his upper decks, looks
+     * about a while, and comes back to the wheel. Never into the sea: should he end up in the water or off his ship
+     * (a fight, a blast), he heads back aboard, and is put there when he cannot find the way.
+     */
+    private class DeckGoal extends Goal {
+        @Nullable private dev.thievestides.ship.ShipEntity ship;
+        @Nullable private BlockPos goal;
+        private int stay, walk, lost;
+
+        DeckGoal() {
+            setFlags(EnumSet.of(Flag.MOVE));
+        }
+
+        @Override
+        public boolean canUse() {
+            if (getTarget() != null || isPassenger() || tickCount % 10 != 0) return false;
+            ship = dev.thievestides.ship.ShipEntity.anchoredShipOf(SeaLordEntity.this);
+            return ship != null && ship.helmSpot() != null;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return getTarget() == null && !isPassenger() && ship != null && ship.isAlive() && ship.isAnchored() && ship.helmSpot() != null;
+        }
+
+        @Override
+        public void start() {
+            goal = null;
+            stay = 40 + random.nextInt(200);
+            walk = 0;
+            lost = 0;
+        }
+
+        @Override
+        public void stop() {
+            getNavigation().stop();
+            ship = null;
+        }
+
+        @Override
+        public boolean requiresUpdateEveryTick() {
+            return true;
+        }
+
+        @Override
+        public void tick() {
+            if (ship == null) return;
+            BlockPos helm = ship.helmSpot();
+            if (helm == null) return;
+            boolean aboard = ship.contains(position()) && !isInWater();
+            // in the sea or off his ship: back aboard (put there after a few seconds if no way is found)
+            lost = aboard ? 0 : lost + 1;
+            if (ship.recalling() || !aboard && goal == null) goal = helm;   // she is leaving, or he is off her: to the wheel
+            else if (goal == null && --stay <= 0) {
+                // three times in four back to his wheel, else a stroll on deck
+                BlockPos here = blockPosition();
+                goal = here.closerThan(helm, 2.5) || random.nextInt(4) == 0 ? ship.deckSpot(random) : helm;
+                walk = 0;
+            }
+            if (lost > 100) {
+                BlockPos to = goal != null ? goal : helm;
+                if (level() instanceof net.minecraft.server.level.ServerLevel sl) {
+                    sl.sendParticles(net.minecraft.core.particles.ParticleTypes.SOUL, getX(), getY() + 1.5, getZ(), 20, 0.6, 1.0, 0.6, 0.02);
+                    sl.sendParticles(net.minecraft.core.particles.ParticleTypes.SOUL, to.getX() + 0.5, to.getY() + 1.5, to.getZ() + 0.5, 20, 0.6, 1.0, 0.6, 0.02);
+                }
+                getNavigation().stop();
+                teleportTo(to.getX() + 0.5, to.getY(), to.getZ() + 0.5);
+                setDeltaMovement(Vec3.ZERO);
+                lost = 0;
+                goal = null;
+                stay = 100 + random.nextInt(200);
+                return;
+            }
+            if (goal == null) {
+                if (blockPosition().closerThan(helm, 1.5)) {
+                    // at the wheel: facing the bow, as when he steers
+                    setYRot(ship.getYRot());
+                    yBodyRot = ship.getYRot();
+                }
+                return;
+            }
+            if (blockPosition().closerThan(goal, 1.6)) {
+                getNavigation().stop();
+                boolean atHelm = goal.equals(helm);
+                goal = null;
+                stay = atHelm ? 300 + random.nextInt(500) : 80 + random.nextInt(160);
+                return;
+            }
+            if (++walk % 20 == 1 && !getNavigation().moveTo(goal.getX() + 0.5, goal.getY(), goal.getZ() + 0.5, 0.6)) {
+                if (walk > 200) {
+                    // no way there (a broken stair, a crowd): he gives it up
+                    goal = null;
+                    stay = 100;
+                }
+            }
+            if (walk > 600) {
+                goal = null;
+                stay = 100;
+            }
         }
     }
 

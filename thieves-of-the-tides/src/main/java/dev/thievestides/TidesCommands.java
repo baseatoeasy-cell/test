@@ -112,6 +112,16 @@ public final class TidesCommands {
                             ctx.getSource().sendSuccess(() -> Component.translatable("commands.thieves_tides.sealord.ship"), true);
                             return 1;
                         }))
+                        .then(Commands.literal("hunt").executes(ctx -> {
+                            // tests the hunt: marked as if Copix had just died, and 10 seconds at sea from his coming
+                            ServerPlayer player = ctx.getSource().getPlayerOrException();
+                            dev.thievestides.ship.LordHunt.mark(player);
+                            net.minecraft.nbt.CompoundTag d = player.getPersistentData().getCompound(net.minecraft.world.entity.player.Player.PERSISTED_NBT_TAG);
+                            d.putInt(dev.thievestides.ship.LordHunt.SEA, dev.thievestides.ship.LordHunt.COME - 10);
+                            player.getPersistentData().put(net.minecraft.world.entity.player.Player.PERSISTED_NBT_TAG, d);
+                            ctx.getSource().sendSuccess(() -> Component.translatable("commands.thieves_tides.sealord.hunt"), true);
+                            return 1;
+                        }))
                         .then(Commands.literal("anim").then(Commands.argument("name", StringArgumentType.word())
                                 .suggests((c, sb) -> SharedSuggestionProvider.suggest(new String[]{"draw", "sheathe", "attack1", "attack2", "attack3", "cut_diag",
                                         "lunge", "whirl", "parry", "riposte", "deflect", "wave", "dash_charge", "maelstrom", "drink", "phase2", "hurt", "death"}, sb))

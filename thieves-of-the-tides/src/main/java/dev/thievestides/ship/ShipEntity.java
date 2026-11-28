@@ -103,6 +103,9 @@ public class ShipEntity extends Entity {
     private double speed;
     @Nullable private Vec3 destination;
     @Nullable private UUID huntPlayer;
+    /** The Lord's flagship sent after a player (LordHunt): she gives up when he is out of reach, then vanishes. */
+    private boolean lordsHunt;
+    private int lostTicks;
     @Nullable private Entity target;
     private final Set<UUID> provokedBy = new HashSet<>();
     private final List<UUID> landedCrew = new ArrayList<>();
@@ -300,6 +303,35 @@ public class ShipEntity extends Entity {
         }
     }
 
+    /** The anchored ship this mob is crew of (null when none). */
+    @Nullable
+    public static ShipEntity anchoredShipOf(Entity mob) {
+        if (!mob.getTags().contains(CREW_TAG)) return null;
+        for (ShipEntity s : anchoredIn(mob.level())) {
+            if (s.anchorOrigin != null && s.phase == Phase.ANCHORED && s.crewIds.contains(mob.getUUID())) return s;
+        }
+        return null;
+    }
+
+    /** At anchor: where her wheel's helmsman stands (world), or null. */
+    @Nullable
+    public BlockPos helmSpot() {
+        return anchorOrigin == null || design().helm == null ? null : world(design().helm);
+    }
+
+    /** At anchor: one of the spots of her upper decks (world), where the crew walks. */
+    @Nullable
+    public BlockPos deckSpot(net.minecraft.util.RandomSource random) {
+        ShipDesign d = design();
+        if (anchorOrigin == null || d.deckSpots.isEmpty()) return helmSpot();
+        return world(d.deckSpots.get(random.nextInt(d.deckSpots.size())));
+    }
+
+    /** At anchor, nobody left aboard: her helmsman is called back to the wheel, she is about to sail. */
+    public boolean recalling() {
+        return phase == Phase.ANCHORED && recall >= 0;
+    }
+
     private void register(boolean anchored) {
         synchronized (ANCHORED_SHIPS) {
             Set<ShipEntity> set = ANCHORED_SHIPS.computeIfAbsent(level(), l -> new HashSet<>());
@@ -357,6 +389,29 @@ public class ShipEntity extends Entity {
         huntPlayer = player;
         mode = Mode.HUNT;
         persistent = true;
+    }
+
+    public void setLordsHunt(boolean on) {
+        lordsHunt = on;
+        lostTicks = 0;
+    }
+
+    public boolean lordsHunt() {
+        return lordsHunt;
+    }
+
+    /** The Lord's hunt, once a second: out of her reach (ashore, far, gone) for 2 minutes, she loses his trail. */
+    private void huntWatch(ServerLevel level) {
+        if (!lordsHunt || huntPlayer == null || phase != Phase.SAILING) return;
+        Player hp = level.getPlayerByUUID(huntPlayer);
+        boolean reach = hp != null && hp.isAlive() && hp.distanceToSqr(this) < 220 * 220 && LordHunt.atSea(hp);
+        lostTicks = reach ? 0 : lostTicks + 20;
+        if (lostTicks < 20 * 120) return;
+        // a player who respawned meanwhile (his entity is newer than the chase) was caught, not lost
+        if (hp instanceof ServerPlayer sp && sp.tickCount > lostTicks) LordHunt.lost(sp);
+        huntPlayer = null;
+        mode = Mode.LEAVE;
+        modeTicks = 0;
     }
 
     public boolean isHunting(Player player) {
@@ -739,6 +794,7 @@ public class ShipEntity extends Entity {
             return;
         }
         abandonedTicks = 0;
+        huntWatch(level);
         Player hunted = huntPlayer != null ? level.getPlayerByUUID(huntPlayer) : null;
         if (hunted != null && (!hunted.isAlive() || hunted.isSpectator() || hunted.distanceToSqr(this) > 220 * 220)) hunted = null;
 
@@ -1187,7 +1243,7 @@ public class ShipEntity extends Entity {
         int stall = 0;
         for (int i = 0; i < crew.size(); i++) {
             Entity e = crew.get(i);
-            BlockPos seat = d.seats.get(Math.min(i, d.seats.size() - 1));
+            BlockPos seat = berth(d, i);
             if (e instanceof MerchantEntity && stall < d.stalls.size()) seat = d.stalls.get(stall++);
             BlockPos w = world(seat);
             e.stopRiding();
@@ -1302,6 +1358,13 @@ public class ShipEntity extends Entity {
                 if (cls.isLords() && p instanceof ServerPlayer sp) Grudge.award(sp, "lord_flagship");
             }
         }
+        for (Mob m : strays(level)) {
+            // a sailor of her side who climbed aboard is one of her crew from now on
+            if (!contains(m.position()) || m.isInWater()) continue;
+            crewIds.add(m.getUUID());
+            m.addTag(CREW_TAG);
+            if (m instanceof PathfinderMob pm) pm.restrictTo(world(new BlockPos(0, design().deck + 1, 0)), cls.length / 2 + 4);
+        }
         boolean battle = battleStations(level);
         // 10 seconds after the last player went ashore (or back to his own boat), the most dangerous of the crew walks
         // back to the wheel, then she sails.
@@ -1319,6 +1382,30 @@ public class ShipEntity extends Entity {
         } else if (backAtTheWheel(level)) {
             weigh(false);
         }
+    }
+
+    /**
+     * Sailors of her side on her decks or on her ladders who are not her crew (yet): pirates for a pirate ship, Navy
+     * sailors (not prisoners) for a Navy ship. Never another ship's crew, nor traders.
+     */
+    private List<Mob> strays(ServerLevel level) {
+        List<Mob> out = new ArrayList<>();
+        if (anchorOrigin == null || cls.faction == Faction.MERCHANT || captain != null) return out;
+        double r = cls.length / 2.0 + 6.0;
+        AABB box = new AABB(getX() - r, getY() - design().draft - 2, getZ() - r, getX() + r, getY() + design().top + 2, getZ() + r);
+        for (Mob m : level.getEntitiesOfClass(Mob.class, box, e -> e.isAlive() && !e.isPassenger())) {
+            if (crewIds.contains(m.getUUID()) || prisonerIds.contains(m.getUUID())) continue;
+            boolean ours = cls.isPirate() ? m instanceof PirateEntity && !(m instanceof dev.thievestides.entity.TortugaTraderEntity)
+                    && !(m instanceof dev.thievestides.entity.CopixEntity) && !((PirateEntity) m).isEmissary()
+                    || m instanceof dev.thievestides.entity.SeaLordEntity
+                    : m instanceof dev.thievestides.entity.NavyEntity n && !n.prisoner();
+            if (!ours) continue;
+            ShipEntity other = anchoredShipOf(m);
+            if (other != null && other != this) continue;
+            Vec3 g = nearestGangway(m.position());
+            if (contains(m.position()) && !m.isInWater() || g != null && g.distanceToSqr(m.position()) < 5.0 * 5.0) out.add(m);
+        }
+        return out;
     }
 
     /** No water inside the hull at anchor (whatever let it in: rain on an open hatch, a splash, a mod...). */
@@ -1352,6 +1439,7 @@ public class ShipEntity extends Entity {
         ShipDesign d = design();
         Mob helm = helmsman(level);
         if (helm == null || d.helm == null || anchorOrigin == null || helm.getTarget() != null) return;
+        if (helm instanceof dev.thievestides.entity.SeaLordEntity) return;     // he walks his own deck (DeckGoal)
         BlockPos at = world(d.helm);
         if (!helm.blockPosition().closerThan(at, 1.5) && helm.getNavigation().isDone()) {
             helm.getNavigation().moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 1.0);
@@ -1450,6 +1538,7 @@ public class ShipEntity extends Entity {
                 if (be instanceof net.minecraft.world.Container) cargo.put(i, be.saveWithoutMetadata());
             }
         }
+        List<Mob> aboardNow = strays(level);
         int fires = disassemble();
         phase = Phase.SAILING;
         anchorCooldown = 100;
@@ -1462,6 +1551,13 @@ public class ShipEntity extends Entity {
             e.startRiding(this, true);
         }
         crewIds.clear();
+        // and whoever of her side climbed aboard (or is still on her ladders) sails with her too
+        for (Mob m : aboardNow) {
+            if (!m.isAlive() || m.isPassenger()) continue;
+            if (m instanceof PathfinderMob pm) pm.clearRestriction();
+            if (m instanceof PirateEntity pirate) pirate.clearHome();
+            m.startRiding(this, true);
+        }
         if (fires > 0) setFire(Math.min(100, 10 + fires * 4));
         mode = leave ? Mode.LEAVE : Mode.WANDER;
         modeTicks = 0;
@@ -2310,13 +2406,13 @@ public class ShipEntity extends Entity {
             if (mob instanceof PathfinderMob pm) pm.restrictTo(deck, cls.length / 2 + 4);
             return true;
         }
-        if (getPassengers().size() >= d.seats.size()) return false;
+        if (getPassengers().size() >= mobBerths()) return false;
         return mob.startRiding(this, true);
     }
 
     /** A raider coming back aboard. */
     public boolean reboard(PirateEntity pirate) {
-        if (sinkingTicks() > 0 || isAnchored() || getPassengers().size() >= design().seats.size()) return false;
+        if (sinkingTicks() > 0 || isAnchored() || getPassengers().size() >= mobBerths()) return false;
         pirate.clearHome();
         return pirate.startRiding(this, true);
     }
@@ -2461,6 +2557,12 @@ public class ShipEntity extends Entity {
     }
 
     private void tickDespawn() {
+        if (phase == Phase.SAILING && cls.isLords() && lordsHunt && huntPlayer == null) {
+            // she lost her prey: she fades into the fog once nobody sees her
+            if (level().getNearestPlayer(this, 160) != null) lonelyTicks = 0;
+            else if ((lonelyTicks += 20) > 20 * 30) removeWithCrew();
+            return;
+        }
         if (phase != Phase.SAILING || cls.isLords()) return;      // the Lord's flagship never sails off on her own
         // Old ambient ships sail away once nobody is watching.
         if (!persistent && age > 24000 && level().getNearestPlayer(this, 96) == null) {
@@ -2490,7 +2592,19 @@ public class ShipEntity extends Entity {
             for (Entity e : getPassengers()) if (e instanceof Player) players++;
             return players < playerBerths() && getPassengers().size() < design().seats.size();
         }
-        return passenger instanceof Mob && getPassengers().size() < design().seats.size();
+        return passenger instanceof Mob && getPassengers().size() < mobBerths();
+    }
+
+    /** Sailors she carries at most: one per post, and as many again standing on her decks (whoever climbed aboard). */
+    private int mobBerths() {
+        return design().seats.size() * 2;
+    }
+
+    /** Where passenger number index stands (design cell): the wheel, the guns, the deck spots, then extra hands on deck. */
+    private static BlockPos berth(ShipDesign d, int index) {
+        if (index < d.seats.size()) return d.seats.get(index);
+        if (d.deckSpots.isEmpty()) return d.seats.get(d.seats.size() - 1);
+        return d.deckSpots.get((index - d.seats.size()) % d.deckSpots.size());
     }
 
     @Override
@@ -2502,8 +2616,13 @@ public class ShipEntity extends Entity {
         // a player at a gun stands behind it; her captain at the wheel
         BlockPos spot = gun >= 0 && gun < design().cannons.size() ? gunnerPost(design(), gun, false)
                 : passenger instanceof Player && design().helm != null ? design().helm
-                : seats.get(Math.min(index, seats.size() - 1));
+                : berth(design(), index);
         Vec3 at = design().local(spot);
+        if (index >= seats.size() && !(passenger instanceof Player)) {
+            // an extra hand beside the one already standing there
+            int k = (index - seats.size()) / Math.max(1, design().deckSpots.size()) + 1;
+            at = at.add((k % 2 == 0 ? -0.55 : 0.55) * ((k + 1) / 2), 0.0, 0.0);
+        }
         if (index == 0 && passenger instanceof dev.thievestides.entity.SeaLordEntity && spot.equals(design().helm)) {
             // the giant at his wheel: a step back from it, his feet on the deck
             at = at.add(0.0, -design().floorDrop(spot), -0.35);
@@ -2611,6 +2730,8 @@ public class ShipEntity extends Entity {
         for (UUID id : prisonerIds) pris.add(NbtUtils.createUUID(id));
         tag.put("Prisoners", pris);
         if (huntPlayer != null) tag.putUUID("Hunting", huntPlayer);
+        tag.putBoolean("LordsHunt", lordsHunt);
+        tag.putInt("LostTicks", lostTicks);
         if (landing != null) tag.put("Landing", NbtUtils.writeBlockPos(landing));
         tag.putInt("BombardShots", bombardShots);
         if (siegeBreach != null && siegeTarget != null) {
@@ -2668,6 +2789,8 @@ public class ShipEntity extends Entity {
         prisonerIds.clear();
         for (Tag t : tag.getList("Prisoners", Tag.TAG_INT_ARRAY)) prisonerIds.add(NbtUtils.loadUUID(t));
         if (tag.hasUUID("Hunting")) huntPlayer = tag.getUUID("Hunting");
+        lordsHunt = tag.getBoolean("LordsHunt");
+        lostTicks = tag.getInt("LostTicks");
         if (tag.contains("Landing")) landing = NbtUtils.readBlockPos(tag.getCompound("Landing"));
         bombardShots = tag.getInt("BombardShots");
         if (tag.contains("SiegeBreach")) {
