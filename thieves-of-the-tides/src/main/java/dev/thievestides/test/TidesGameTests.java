@@ -383,7 +383,9 @@ public class TidesGameTests {
     /** The Lord's hunt: Copix's killer is marked; open water in an ocean is the sea, solid ground is not. */
     @GameTest(template = "test_basin", timeoutTicks = 20)
     public static void lordHuntMarks(GameTestHelper h) {
-        var p = h.makeMockServerPlayerInLevel();
+        var p = net.minecraftforge.common.util.FakePlayerFactory.get(h.getLevel(),
+                new com.mojang.authlib.GameProfile(java.util.UUID.fromString("5ea10ad0-0000-4000-8000-000000000001"), "lord_hunt_test"));
+        p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
         dev.thievestides.ship.LordHunt.mark(p);
         h.assertTrue(dev.thievestides.ship.LordHunt.marked(p), "not marked");
         // still marked after death (kept with the player's persistent data)
@@ -394,7 +396,6 @@ public class TidesGameTests {
         h.assertFalse(dev.thievestides.ship.LordHunt.atSea(p), "at sea on solid ground");
         dev.thievestides.ship.LordHunt.end(p);
         h.assertFalse(dev.thievestides.ship.LordHunt.marked(p), "still marked when the Lord is dead");
-        h.getLevel().getServer().getPlayerList().remove(p);
         h.succeed();
     }
 

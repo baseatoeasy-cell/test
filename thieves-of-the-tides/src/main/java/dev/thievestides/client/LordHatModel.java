@@ -30,6 +30,11 @@ import java.util.zip.GZIPInputStream;
  * the plain head cube of the old model instead of the hat. Vanilla draws the same cubes.
  */
 public class LordHatModel extends HumanoidModel<LivingEntity> {
+    /**
+     * The hat was cut for the Lord's head (32 pixels from tip to tip): to a player's head (8 wide) it is scaled down to
+     * about 14, its brim (y = -6 in the file) set just under the top of the head (y = -8), so it rests on it.
+     */
+    private static final float SCALE = 0.43F, BRIM = -6.0F, SEAT = -6.7F;
     private static LordHatModel instance;
 
     private LordHatModel(ModelPart root) {
@@ -52,6 +57,11 @@ public class LordHatModel extends HumanoidModel<LivingEntity> {
             int n = d.readInt();
             float[] t = new float[n * 15];
             for (int i = 0; i < t.length; i++) t[i] = d.readFloat();
+            for (int i = 0; i < t.length; i += 5) {
+                t[i] *= SCALE;
+                t[i + 1] = (t[i + 1] - BRIM) * SCALE + SEAT;
+                t[i + 2] *= SCALE;
+            }
             return t;
         } catch (Exception e) {
             com.mojang.logging.LogUtils.getLogger().warn("Lord's hat model missing", e);
