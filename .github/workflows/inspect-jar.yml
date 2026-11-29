@@ -1,0 +1,25 @@
+name: Inspect a mod jar
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        default: "epic-fight"
+      version:
+        default: ""
+      classes:
+        default: "yesman.epicfight.client.renderer.patched.layer.WearableItemLayer"
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: |
+          mkdir -p /tmp/m
+          python3 "behemoth-moon V2/tools/ci/modrinth_get.py" "${{ inputs.slug }}" /tmp/m "${{ inputs.version }}"
+          J=$(ls /tmp/m/*.jar | head -1)
+          for c in ${{ inputs.classes }}; do echo "=== $c"; javap -p -cp "$J" "$c" || true; done
+          unzip -l "$J" | grep -i "layer/\|SkinnedMesh\|PatchedRenderersEvent" | head -60
