@@ -470,7 +470,7 @@ public final class AutoShot {
         shots.add(new Shot("admiral_side", -8.0, 1.0, az, -90.0F, 0.0F, 6000L, null));
         shots.add(new Shot("admiral_back", 0.0, 1.0, az - 8.0, 0.0F, 0.0F, 6000L, null));
         shots.add(new Shot("admiral_back_34", -5.5, 1.0, az - 6.0, -42.0F, 0.0F, 6000L, null));
-        shots.add(new Shot("admiral_face", 0.4, 2.45, az + 2.6, 172.0F, 2.0F, 6000L, null));
+        shots.add(new Shot("admiral_face", 0.4, 2.75, az + 3.2, 172.0F, 4.0F, 6000L, null));
         shots.add(new Shot("admiral_night_drawn", 1.5, 1.0, az + 7.5, 168.0F, 0.0F, 18000L, () -> admiralDoes(-1, true)));
         shots.add(new Shot("admiral_night_34", -5.5, 1.4, az + 5.5, -135.0F, 0.0F, 18000L, null));
         shots.add(new Shot("admiral_day_drawn", 1.5, 1.0, az + 7.5, 168.0F, 0.0F, 6000L, null));
@@ -480,6 +480,10 @@ public final class AutoShot {
                 () -> admiralDoes(dev.thievestides.entity.AdmiralEntity.CLEAVE, false), 13));
         shots.add(new Shot("admiral_sweep", 6.0, 1.0, az + 5.0, 130.0F, 0.0F, 6000L,
                 () -> admiralDoes(dev.thievestides.entity.AdmiralEntity.SWEEP, false), 8));
+        shots.add(new Shot("admiral_inferno", 0.0, 3.0, az + 10.0, 180.0F, 14.0F, 18000L,
+                () -> admiralDoes(dev.thievestides.entity.AdmiralEntity.INFERNO, false), 14));
+        shots.add(new Shot("admiral_inferno_day", 0.0, 3.0, az + 10.0, 180.0F, 14.0F, 6000L,
+                () -> admiralDoes(dev.thievestides.entity.AdmiralEntity.INFERNO, false), 15));
         shots.add(new Shot("admiral_bite_coil", 8.0, 1.0, az + 2.5, 90.0F, 0.0F, 18000L,
                 () -> admiralDoes(dev.thievestides.entity.AdmiralEntity.LAVA_BITE, false), 9));
         shots.add(new Shot("admiral_bite_trail", 9.0, 1.5, az + 3.5, 90.0F, 4.0F, 18000L,
@@ -488,10 +492,6 @@ public final class AutoShot {
                 () -> admiralDoes(dev.thievestides.entity.AdmiralEntity.FLAME_TIDE, false), 12));
         shots.add(new Shot("admiral_tide_geysers", 10.0, 2.0, az + 5.0, 90.0F, 6.0F, 18000L,
                 () -> admiralDoes(dev.thievestides.entity.AdmiralEntity.FLAME_TIDE, false), 22));
-        shots.add(new Shot("admiral_inferno", 0.0, 3.0, az + 10.0, 180.0F, 14.0F, 18000L,
-                () -> admiralDoes(dev.thievestides.entity.AdmiralEntity.INFERNO, false), 14));
-        shots.add(new Shot("admiral_inferno_day", 0.0, 3.0, az + 10.0, 180.0F, 14.0F, 6000L,
-                () -> admiralDoes(dev.thievestides.entity.AdmiralEntity.INFERNO, false), 15));
         // the flagship (bow east): broadside, from the bow quarter, at night (the ghostly sea), the Lord at his wheel
         // (she is put to sea when the camera gets there: her chunks were only loaded for the water before)
         shots.add(new Shot("flagship_side", 0.0, SEA - origin.getY() + 24.0, FLAG_Z + 68.0, 180.0F, 10.0F, 6000L, () -> {

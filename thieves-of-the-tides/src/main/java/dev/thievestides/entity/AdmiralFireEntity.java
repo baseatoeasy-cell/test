@@ -116,8 +116,8 @@ public class AdmiralFireEntity extends Entity {
                     server.sendParticles(ParticleTypes.FLAME, getX() + (random.nextDouble() - 0.5) * 0.8, getY() + 0.2, getZ() + (random.nextDouble() - 0.5) * 0.8,
                             0, (random.nextDouble() - 0.5) * 0.2, 1.0, (random.nextDouble() - 0.5) * 0.2, 0.35 + random.nextDouble() * 0.35);
                 }
-                server.sendParticles(ParticleTypes.LAVA, getX(), getY() + 0.5, getZ(), 6, 0.3, 0.3, 0.3, 0.0);
-                server.sendParticles(ParticleTypes.LARGE_SMOKE, getX(), getY() + 2.5, getZ(), 6, 0.4, 0.8, 0.4, 0.02);
+                server.sendParticles(ParticleTypes.LAVA, getX(), getY() + 0.5, getZ(), 2, 0.3, 0.3, 0.3, 0.0);
+                server.sendParticles(ParticleTypes.SMOKE, getX(), getY() + 3.0, getZ(), 4, 0.3, 0.5, 0.3, 0.02);
             }
             burn(admiral, by, new AABB(getX() - 1.4, getY() - 0.5, getZ() - 1.4, getX() + 1.4, getY() + 3.6, getZ() + 1.4), damage, 0.75, 5);
         } else if (kind == RING) {
@@ -126,7 +126,7 @@ public class AdmiralFireEntity extends Entity {
             for (LivingEntity e : level().getEntitiesOfClass(LivingEntity.class, box, e -> e.isAlive() && e != by)) {
                 double dx = e.getX() - getX(), dz = e.getZ() - getZ(), d = Math.sqrt(dx * dx + dz * dz);
                 if (Math.abs(d - r) > 0.8 + e.getBbWidth() * 0.5 || !hit.add(e.getUUID())) continue;
-                if (admiral != null && !admiral.isFoeToHit(e)) continue;
+                if (admiral != null ? !admiral.isFoeToHit(e) : e instanceof NavyEntity) continue;
                 if (e.hurt(src(by), damage)) {
                     double k = d < 0.01 ? 0 : 1.0 / d;
                     e.knockback(1.3, -dx * k, -dz * k);
@@ -169,7 +169,7 @@ public class AdmiralFireEntity extends Entity {
             return;
         }
         float s = size();
-        if (r.nextFloat() < 0.5F) {
+        if (r.nextFloat() < 0.2F) {
             level().addParticle(ParticleTypes.SMOKE, getX() + (r.nextDouble() - 0.5) * s * 1.6, getY() + 0.8 + r.nextDouble() * 0.5,
                     getZ() + (r.nextDouble() - 0.5) * s * 1.6, 0.0, 0.04, 0.0);
         }
@@ -177,7 +177,7 @@ public class AdmiralFireEntity extends Entity {
             level().addParticle(ParticleTypes.FLAME, getX() + (r.nextDouble() - 0.5) * s * 1.6, getY() + 0.1 + r.nextDouble() * 0.4,
                     getZ() + (r.nextDouble() - 0.5) * s * 1.6, 0.0, 0.03, 0.0);
         }
-        if (r.nextFloat() < 0.06F) level().addParticle(ParticleTypes.LAVA, getX(), getY() + 0.2, getZ(), 0.0, 0.0, 0.0);
+        if (r.nextFloat() < 0.02F) level().addParticle(ParticleTypes.LAVA, getX(), getY() + 0.2, getZ(), 0.0, 0.0, 0.0);
         if (kind == GEYSER && tickCount >= BURST && tickCount < BURST + 8) {
             for (int i = 0; i < 3; i++) {
                 level().addParticle(ParticleTypes.FLAME, getX() + (r.nextDouble() - 0.5) * 0.6, getY() + r.nextDouble() * 3.0,

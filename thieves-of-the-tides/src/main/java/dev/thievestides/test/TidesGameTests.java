@@ -497,7 +497,9 @@ public class TidesGameTests {
         });
         h.runAtTickTime(116, () -> h.assertTrue(fires(h, adm, dev.thievestides.entity.AdmiralFireEntity.RING).size() == 1, "no ring of fire"));
         h.runAtTickTime(160, () -> {
-            h.assertTrue(marine.getHealth() >= marine.getMaxHealth() && !marine.isOnFire(), "the marine beside him was burnt");
+            // (another test's pirate may come by and cut him: only the Admiral's blows and fire count here)
+            h.assertTrue(marine.getLastHurtByMob() != adm && !marine.isOnFire() && !adm.isFoeToHit(marine),
+                    "the marine beside him was burnt (" + marine.getHealth() + "/" + marine.getMaxHealth() + ", " + marine.getLastDamageSource() + ")");
             h.assertTrue(adm.action() < 0, "the Inferno Circle did not end");
             adm.kill();
         });

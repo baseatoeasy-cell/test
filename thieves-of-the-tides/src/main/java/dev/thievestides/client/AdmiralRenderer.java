@@ -94,10 +94,10 @@ public class AdmiralRenderer extends MobRenderer<AdmiralEntity, AdmiralModel> {
                 sy = (bl[i * 3 + 1] - last[i * 3 + 1]) / dtTicks;
                 sz = (bl[i * 3 + 2] - last[i * 3 + 2]) / dtTicks;
                 double s = Math.sqrt(sx * sx + sy * sy + sz * sz);
-                if (s > 1.2) {
-                    sx *= 1.2 / s;
-                    sy *= 1.2 / s;
-                    sz *= 1.2 / s;
+                if (s > 0.6) {
+                    sx *= 0.6 / s;
+                    sy *= 0.6 / s;
+                    sz *= 0.6 / s;
                 }
             }
             float flick = 0.75F + 0.15F * Mth.sin(age * 0.9F + i * 2.3F) + 0.1F * Mth.sin(age * 2.3F + i * 1.1F);
@@ -106,7 +106,7 @@ public class AdmiralRenderer extends MobRenderer<AdmiralEntity, AdmiralModel> {
             float w = (0.24F + 0.1F * Mth.sin(u * Mth.PI)) * (0.75F + 0.25F * k);
             float bright = Math.min(1.0F, 0.55F + 0.3F * k);
             int frame = (int) (age * 0.45F + i * 1.7F) & 3;
-            flame(vc, m, nm, cam, ex, ey, ez, x, y - 0.08, z, w, h, -sx * 0.8, -sy * 0.5, -sz * 0.8, frame, bright);
+            flame(vc, m, nm, cam, ex, ey, ez, x, y - 0.08, z, w, h, -sx * 0.5, -sy * 0.3, -sz * 0.5, frame, bright);
         }
         double[] keep = new double[bl.length + 1];
         System.arraycopy(bl, 0, keep, 0, bl.length);

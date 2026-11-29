@@ -344,7 +344,7 @@ public class AdmiralEntity extends PathfinderMob {
                 playSound(SoundEvents.GENERIC_EXPLODE, 1.2F, 0.6F);
                 if (server != null) {
                     Vec3 c = position().add(Vec3.directionFromRotation(0.0F, yBodyRot).scale(1.8));
-                    server.sendParticles(ParticleTypes.LAVA, c.x, c.y + 0.3, c.z, 14, 0.5, 0.2, 0.5, 0.0);
+                    server.sendParticles(ParticleTypes.LAVA, c.x, c.y + 0.3, c.z, 5, 0.5, 0.2, 0.5, 0.0);
                     server.sendParticles(ParticleTypes.FLAME, c.x, c.y + 0.3, c.z, 40, 0.8, 0.3, 0.8, 0.08);
                 }
             }
@@ -440,7 +440,7 @@ public class AdmiralEntity extends PathfinderMob {
                 double ang = Math.toRadians(yBodyRot) + (random.nextDouble() - 0.5) * (minCos < -1 ? 6.3 : 2.0);
                 double r = 1.5 + random.nextDouble() * 3.0;
                 double x = getX() - Math.sin(ang) * r, z = getZ() + Math.cos(ang) * r, y = getY() + 0.5 + random.nextDouble() * 2.0;
-                server.sendParticles(i % 4 == 0 ? ParticleTypes.LAVA : ParticleTypes.FLAME, x, y, z, 2, 0.1, 0.1, 0.1, 0.04);
+                server.sendParticles(i % 8 == 0 ? ParticleTypes.LAVA : ParticleTypes.FLAME, x, y, z, 2, 0.1, 0.1, 0.1, 0.04);
             }
         }
     }
@@ -475,13 +475,9 @@ public class AdmiralEntity extends PathfinderMob {
                 level().addParticle(r.nextInt(3) == 0 ? ParticleTypes.SMALL_FLAME : ParticleTypes.FLAME, bl[j * 3] + (r.nextDouble() - 0.5) * 0.15,
                         bl[j * 3 + 1] + (r.nextDouble() - 0.5) * 0.15, bl[j * 3 + 2] + (r.nextDouble() - 0.5) * 0.15, 0.0, 0.02 + 0.02 * fury, 0.0);
             }
-            if (r.nextFloat() < 0.08F * fury) {
+            if (r.nextFloat() < 0.03F * fury) {
                 int j = r.nextInt(pts);
                 level().addParticle(ParticleTypes.LAVA, bl[j * 3], bl[j * 3 + 1], bl[j * 3 + 2], 0.0, 0.0, 0.0);
-            }
-            if (r.nextFloat() < 0.12F) {
-                int j = pts - 1 - r.nextInt(3);
-                level().addParticle(ParticleTypes.SMOKE, bl[j * 3], bl[j * 3 + 1] + 0.3, bl[j * 3 + 2], 0.0, 0.03, 0.0);
             }
         }
         double[] c = cigar;
