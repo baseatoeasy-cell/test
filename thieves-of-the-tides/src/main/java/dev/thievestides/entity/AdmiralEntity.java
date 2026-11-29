@@ -481,8 +481,10 @@ public class AdmiralEntity extends PathfinderMob {
             }
         }
         double[] c = cigar;
-        if (c != null && deathTime == 0 && tickCount % 5 == 0) {
-            level().addParticle(ParticleTypes.SMOKE, c[0], c[1] + 0.05, c[2], (r.nextDouble() - 0.5) * 0.005, 0.025, (r.nextDouble() - 0.5) * 0.005);
+        if (c != null && deathTime == 0 && tickCount % 3 == 0) {
+            // the cigar's thread of smoke: small pale grey wisps
+            level().addParticle(new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(0.78F, 0.78F, 0.8F), 0.45F),
+                    c[0], c[1] + 0.04, c[2], 0.0, 0.03, 0.0);
         }
         if (fury > 0.0F && tickCount % 40 == 0 && r.nextInt(2) == 0) {
             level().playLocalSound(getX(), getY() + 2.0, getZ(), SoundEvents.FIRE_AMBIENT, SoundSource.HOSTILE, 0.8F, 0.6F + r.nextFloat() * 0.2F, false);

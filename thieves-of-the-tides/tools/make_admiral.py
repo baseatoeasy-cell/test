@@ -261,7 +261,7 @@ def flame_texture():
                     continue
                 k = (1.0 - d * d) * (1.0 - v ** 1.6) * (0.85 + 0.15 * rnd.random())
                 r, g, b = min(1.0, 1.6 * k), min(1.0, 1.25 * k * k), min(1.0, 0.9 * k ** 4)
-                px[x, f * H + (H - 1 - y)] = (int(255 * r), int(255 * g), int(255 * b))
+                px[x, f * H + y] = (int(255 * r), int(255 * g), int(255 * b))      # row y: v = 1 at the top
     d = os.path.join(ROOT, "src", "main", "resources", "assets", "thieves_tides", "textures", "entity")
     img.save(os.path.join(d, "admiral_flame.png"))
 
