@@ -84,6 +84,15 @@ public class SeaLordEntity extends Monster {
     private static final EntityDataAccessor<Integer> ACTION_START = SynchedEntityData.defineId(SeaLordEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Byte> AURA = SynchedEntityData.defineId(SeaLordEntity.class, EntityDataSerializers.BYTE);
     private static final EntityDataAccessor<Boolean> BLADE_FX = SynchedEntityData.defineId(SeaLordEntity.class, EntityDataSerializers.BOOLEAN);
+    /** What he says in a fight (BossSpeech) and when: shown under his bar (client/BossBars). */
+    public static final EntityDataAccessor<String> SPEECH = SynchedEntityData.defineId(SeaLordEntity.class, EntityDataSerializers.STRING);
+    public static final EntityDataAccessor<Integer> SPEECH_AT = SynchedEntityData.defineId(SeaLordEntity.class, EntityDataSerializers.INT);
+    private final BossSpeech speech = new BossSpeech(SPEECH, SPEECH_AT, "sea_lord", new float[]{0.75F, 0.5F, 0.3F, 0.15F},
+            new String[]{"life75", "life50", "life30", "life15"}, 5);
+    /** His bar (drawn by client/BossBars in his own frame: blue, purple in his second phase). */
+    private final net.minecraft.server.level.ServerBossEvent bossEvent = new net.minecraft.server.level.ServerBossEvent(
+            net.minecraft.network.chat.Component.translatable("entity.thieves_tides.sea_lord"),
+            net.minecraft.world.BossEvent.BossBarColor.BLUE, net.minecraft.world.BossEvent.BossBarOverlay.NOTCHED_10);
 
     public static final int DEATH_TICKS = 60;
     /** For testing his looks: he does not pick fights (he still answers blows). */
@@ -134,6 +143,7 @@ public class SeaLordEntity extends Monster {
         entityData.define(ACTION_START, 0);
         entityData.define(AURA, (byte) 1);
         entityData.define(BLADE_FX, true);
+        speech.define(entityData);
     }
 
     @Override
@@ -224,6 +234,8 @@ public class SeaLordEntity extends Monster {
         }
         tickCooldowns();
         aboardWatch();
+        speech.tick(this, action() >= 0);
+        bossEvent.setProgress(getHealth() / getMaxHealth());
         int a = action();
         if (a >= 0) {
             int t = (int) actionTime(0.0F);
@@ -638,6 +650,7 @@ public class SeaLordEntity extends Monster {
             dmg.addPermanentModifier(new AttributeModifier(PHASE2_DAMAGE, "sea lord second phase", 0.2, AttributeModifier.Operation.MULTIPLY_BASE));
         cdMaelstrom = 60;
         cdDash = 40;
+        bossEvent.setColor(net.minecraft.world.BossEvent.BossBarColor.PURPLE);
         play(PHASE2);
     }
 
@@ -724,7 +737,31 @@ public class SeaLordEntity extends Monster {
     }
 
     @Override
+    public void startSeenByPlayer(net.minecraft.server.level.ServerPlayer player) {
+        super.startSeenByPlayer(player);
+        bossEvent.addPlayer(player);
+    }
+
+    @Override
+    public void stopSeenByPlayer(net.minecraft.server.level.ServerPlayer player) {
+        super.stopSeenByPlayer(player);
+        bossEvent.removePlayer(player);
+    }
+
+    /** Says one of his lines now (the CI's pictures, /tides). */
+    public void sayForShow(String id) {
+        speech.say(this, id);
+    }
+
+    @Override
+    public boolean killedEntity(ServerLevel level, LivingEntity killed) {
+        if (killed instanceof Player) speech.say(this, "kill");
+        return super.killedEntity(level, killed);
+    }
+
+    @Override
     public void die(DamageSource source) {
+        if (!level().isClientSide && !isRemoved() && !dead) speech.say(this, "death");
         super.die(source);
         if (level() instanceof net.minecraft.server.level.ServerLevel sl) {
             // the Lord is dead: the hunt is over for everybody around
@@ -784,6 +821,7 @@ public class SeaLordEntity extends Monster {
         tag.putBoolean("Calm", calm);
         tag.putBoolean("Phase2", phase2);
         tag.putInt("Kegs", kegs);
+        speech.save(tag);
     }
 
     @Override
@@ -795,6 +833,8 @@ public class SeaLordEntity extends Monster {
         calm = tag.getBoolean("Calm");
         phase2 = tag.getBoolean("Phase2");
         kegs = tag.getInt("Kegs");
+        speech.load(tag);
+        if (phase2) bossEvent.setColor(net.minecraft.world.BossEvent.BossBarColor.PURPLE);
     }
 
     // ------------------------------------------------------------------ sounds

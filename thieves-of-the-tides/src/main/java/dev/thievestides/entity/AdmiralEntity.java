@@ -76,7 +76,14 @@ import java.util.EnumSet;
 public class AdmiralEntity extends PathfinderMob {
     public static final int TURN_DRAW = AdmiralAnims.TURN_DRAW, SHEATHE = AdmiralAnims.SHEATHE, CLEAVE = AdmiralAnims.CLEAVE,
             BACKHAND = AdmiralAnims.BACKHAND, SWEEP = AdmiralAnims.SWEEP, LAVA_BITE = AdmiralAnims.LAVA_BITE,
-            FLAME_TIDE = AdmiralAnims.FLAME_TIDE, INFERNO = AdmiralAnims.INFERNO;
+            FLAME_TIDE = AdmiralAnims.FLAME_TIDE, INFERNO = AdmiralAnims.INFERNO, PHASE2 = AdmiralAnims.PHASE2;
+    /** The second phase (29/11, Alexandre): at 40% of his life; back to 80%; his moves 1.25 times faster. */
+    public static final float PHASE2_AT = 0.4F, PHASE2_HEALS_TO = 0.8F, FAST = 1.25F;
+    /** In the second phase's animation: the cigar taken from his mouth, thrown (it bursts), the eruption, the healing. */
+    public static final int CIGAR_TAKEN = 30, CIGAR_THROWN = 47, ERUPTS = 52, HEALED = 70;
+    private static final java.util.UUID P2_SPEED = java.util.UUID.fromString("3b0d5c62-8b41-4d7e-9a57-0c8e1f2a6d31"),
+            P2_DAMAGE = java.util.UUID.fromString("9e47a1d0-2f63-4c88-b1a5-7d3e6c0b9f42"),
+            P2_ARMOR = java.util.UUID.fromString("c1f8e2a4-5b39-4e07-8d6a-2a9b4c7e1f53");
     /** The Mad Dog's Fangs: each blow starts where the one before ended. */
     private static final int[] FANGS = {CLEAVE, BACKHAND, SWEEP};
     /** The tick the sword leaves the scabbard (and catches fire) when drawing, and goes back in when sheathing. */
@@ -89,6 +96,11 @@ public class AdmiralEntity extends PathfinderMob {
     private static final EntityDataAccessor<Boolean> DRAWN = SynchedEntityData.defineId(AdmiralEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Integer> ACTION = SynchedEntityData.defineId(AdmiralEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> ACTION_START = SynchedEntityData.defineId(AdmiralEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Boolean> SECOND = SynchedEntityData.defineId(AdmiralEntity.class, EntityDataSerializers.BOOLEAN);
+    public static final EntityDataAccessor<String> SPEECH = SynchedEntityData.defineId(AdmiralEntity.class, EntityDataSerializers.STRING);
+    public static final EntityDataAccessor<Integer> SPEECH_AT = SynchedEntityData.defineId(AdmiralEntity.class, EntityDataSerializers.INT);
+    private final BossSpeech speech = new BossSpeech(SPEECH, SPEECH_AT, "admiral", new float[]{0.7F, PHASE2_AT, 0.2F},
+            new String[]{"life70", "life40", "life20"}, 5);
 
     private final ServerBossEvent bossEvent = new ServerBossEvent(Component.translatable("entity.thieves_tides.admiral"),
             BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_10);
@@ -96,6 +108,10 @@ public class AdmiralEntity extends PathfinderMob {
     private boolean calm;
     private int idleTicks, recover, chainStep;
     private int cdBite, cdTide, cdInferno;
+    /** The move whose ticks were last played, when it began, its last tick played. */
+    private int lastAction = -1, lastStart, lastT = -1;
+    /** The second phase: his life when it began (healed from there). */
+    private float healFrom;
     /** The Lava Bite's rush (blocks a tick, along its heading) and the Flame Tide's line (where it starts, which way). */
     private double biteStep;
     private float biteYaw;
@@ -104,7 +120,7 @@ public class AdmiralEntity extends PathfinderMob {
     /** Client only: the coat's swing (AdmiralModel keeps its state here). */
     public Object cloth;
     /** Client: the blade's points in the world (guard to point, x y z) and the cigar's tip, set by the renderer each frame. */
-    public double[] blade, cigar;
+    public double[] blade, cigar, body;
 
     public AdmiralEntity(EntityType<? extends AdmiralEntity> type, Level level) {
         super(type, level);
@@ -131,6 +147,8 @@ public class AdmiralEntity extends PathfinderMob {
         entityData.define(DRAWN, false);
         entityData.define(ACTION, -1);
         entityData.define(ACTION_START, 0);
+        entityData.define(SECOND, false);
+        speech.define(entityData);
     }
 
     @Override
@@ -168,7 +186,19 @@ public class AdmiralEntity extends PathfinderMob {
 
     /** Ticks since the current action began (with the partial tick, for the model). */
     public float actionTime(float partial) {
-        return (float) (level().getGameTime() - entityData.get(ACTION_START)) + partial;
+        float t = (float) (level().getGameTime() - entityData.get(ACTION_START)) + partial;
+        int a = action();
+        return phase2() && a != PHASE2 && a != TURN_DRAW && a != SHEATHE ? t * FAST : t;   // the second phase: faster
+    }
+
+    /** In his second phase (synced: the model burns all over, the bar turns). */
+    public boolean phase2() {
+        return entityData.get(SECOND);
+    }
+
+    /** /tides admiral phase2 and the tests: straight into it. */
+    public void forcePhase2() {
+        if (!phase2()) startPhase2();
     }
 
     public void setCalm(boolean calm) {
@@ -211,11 +241,42 @@ public class AdmiralEntity extends PathfinderMob {
         int a = action();
         float at = a >= 0 ? actionTime(partial) : 0.0F;
         if (a == TURN_DRAW) return Mth.clamp((at - DRAWN_AT) / 6.0F, 0.15F, 1.0F);
+        if (a == PHASE2) return 1.3F + 0.5F * Mth.clamp((at - 4) / 30.0F, 0.0F, 1.0F) + (at >= ERUPTS && at <= HELD_ROAR ? 1.0F : 0.0F);
+        if (phase2()) return 1.45F * (a == LAVA_BITE ? 1.0F + 0.9F * ramp(at, 2, 11, 17) : a == FLAME_TIDE ? 1.0F + 1.1F * ramp(at, 5, 14, 20)
+                : a == INFERNO ? 1.0F + 0.8F * ramp(at, 4, 9, 18) : 1.0F);
         if (a == LAVA_BITE) return 1.0F + 0.9F * ramp(at, 2, 11, 17);
         if (a == FLAME_TIDE) return 1.0F + 1.1F * ramp(at, 5, 14, 20);
         if (a == INFERNO) return 1.0F + 0.8F * ramp(at, 4, 9, 18);
         if (a == SWEEP || a == CLEAVE || a == BACKHAND) return 1.15F;
         return 1.0F;
+    }
+
+    private static final int HELD_ROAR = 70;
+
+    /**
+     * How much he burns all over (0 before the second phase): rising with the eruption, then for good; the renderer's
+     * flames out of his shoulders, arms, back and legs follow it.
+     */
+    public float blaze(float partial) {
+        if (!phase2() || deathTime > 0) return deathTime > 0 && phase2() ? Math.max(0.0F, 1.4F - deathTime / 20.0F) : 0.0F;
+        if (action() == PHASE2) {
+            float at = actionTime(partial);
+            if (at < ERUPTS - 1) return 0.0F;
+            if (at < ERUPTS + 3) return 2.2F * (at - ERUPTS + 1) / 4.0F;
+            if (at < HELD_ROAR) return 2.2F;
+            return 2.2F - 0.8F * Mth.clamp((at - HELD_ROAR) / 12.0F, 0.0F, 1.0F);
+        }
+        return 1.4F;
+    }
+
+    /** Where the cigar is: 0 in his mouth, 1 in his left hand, 2 gone (thrown, the second phase). */
+    public int cigarState(float partial) {
+        if (!phase2()) return 0;
+        if (action() == PHASE2) {
+            float at = actionTime(partial);
+            return at < CIGAR_TAKEN ? 0 : at < CIGAR_THROWN ? 1 : 2;
+        }
+        return 2;
     }
 
     /** 0 before `from`, up to 1 at `full`, held, back to 0 by `end`. */
@@ -239,13 +300,23 @@ public class AdmiralEntity extends PathfinderMob {
         if (cdInferno > 0) cdInferno--;
         int a = action();
         if (a >= 0) {
-            int t = (int) actionTime(0.0F);
+            int now = (int) actionTime(0.0F);
             LivingEntity foe = getTarget();
-            // square to his foe until the blow (the rush keeps its heading; the turn of the circle is his own)
-            if (foe != null && t < hitTick(a) && a != INFERNO && !(a == LAVA_BITE && t >= 11)) turnTo(foe, a == TURN_DRAW ? 14.0F : 22.0F);
-            act(a, t, foe);
-            if (action() == a && t >= endTick(a)) endAction(a, foe);
+            if (a != lastAction || actionStart() != lastStart) {
+                lastAction = a;
+                lastStart = actionStart();
+                lastT = -1;
+            }
+            // every tick of the move once, even those the second phase's pace skips
+            for (int t = Math.max(0, lastT + 1); t <= now && action() == a && actionStart() == lastStart; t++) {
+                // square to his foe until the blow (the rush keeps its heading; the turn of the circle is his own)
+                if (foe != null && t < hitTick(a) && a != INFERNO && a != PHASE2 && !(a == LAVA_BITE && t >= 11)) turnTo(foe, a == TURN_DRAW ? 14.0F : 22.0F);
+                act(a, t, foe);
+                lastT = t;
+                if (action() == a && t >= endTick(a)) endAction(a, foe);
+            }
         }
+        speech.tick(this, action() >= 0);
         if (recover > 0) recover--;
         if (getTarget() == null && drawn() && action() < 0) {
             if (++idleTicks > 200) play(SHEATHE);
@@ -278,6 +349,7 @@ public class AdmiralEntity extends PathfinderMob {
     private void act(int a, int t, @Nullable LivingEntity foe) {
         double dist = foe == null ? 99.0 : distanceTo(foe);
         ServerLevel server = level() instanceof ServerLevel s ? s : null;
+        if (a == PHASE2) phase2Tick(t, server);
         if (a == TURN_DRAW) {
             if (t == DRAWN_AT) {
                 playSound(SoundEvents.ARMOR_EQUIP_IRON, 1.3F, 0.6F);
@@ -372,10 +444,78 @@ public class AdmiralEntity extends PathfinderMob {
         setDeltaMovement(0.0, getDeltaMovement().y, 0.0);
     }
 
+    /** 40% of his life: he stands his ground, throws his cigar down and bursts into flames. */
+    private void startPhase2() {
+        entityData.set(SECOND, true);
+        chainStep = 0;
+        healFrom = getHealth();
+        bossEvent.setColor(BossEvent.BossBarColor.YELLOW);
+        var speed = getAttribute(Attributes.MOVEMENT_SPEED);
+        if (speed != null && speed.getModifier(P2_SPEED) == null)
+            speed.addPermanentModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(P2_SPEED, "admiral second phase", 0.2,
+                    net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.MULTIPLY_BASE));
+        var dmg = getAttribute(Attributes.ATTACK_DAMAGE);
+        if (dmg != null && dmg.getModifier(P2_DAMAGE) == null)
+            dmg.addPermanentModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(P2_DAMAGE, "admiral second phase", 0.25,
+                    net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.MULTIPLY_BASE));
+        var armor = getAttribute(Attributes.ARMOR);
+        if (armor != null && armor.getModifier(P2_ARMOR) == null)
+            armor.addPermanentModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(P2_ARMOR, "admiral second phase", 6.0,
+                    net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADDITION));
+        cdBite = 20;
+        cdTide = 40;
+        cdInferno = 30;
+        getNavigation().stop();
+        play(PHASE2);
+    }
+
+    /** The second phase's moments: the fire gathering, the cigar thrown, the eruption, the healing. */
+    private void phase2Tick(int t, @Nullable ServerLevel server) {
+        Vec3 fwd = Vec3.directionFromRotation(0.0F, yBodyRot), left = Vec3.directionFromRotation(0.0F, yBodyRot - 90.0F);
+        if (t == 2) {
+            playSound(SoundEvents.BLAZE_AMBIENT, 2.0F, 0.4F);
+            playSound(SoundEvents.FIRE_AMBIENT, 2.0F, 0.5F);
+        }
+        if (server != null && t >= 4 && t <= 50 && t % 2 == 0) {
+            // the fire gathering round him, rising
+            float u = (t - 4) / 46.0F;
+            for (int i = 0; i < 6; i++) {
+                double ang = random.nextDouble() * Math.PI * 2, r = 1.4 + random.nextDouble() * 1.0;
+                server.sendParticles(ParticleTypes.FLAME, getX() + Math.cos(ang) * r, getY() + 0.1, getZ() + Math.sin(ang) * r,
+                        0, 0.0, 1.0, 0.0, 0.05 + 0.15 * u);
+            }
+        }
+        if (t == CIGAR_TAKEN) playSound(SoundEvents.FLINTANDSTEEL_USE, 1.0F, 0.7F);
+        if (t == CIGAR_THROWN) {
+            Vec3 hand = position().add(fwd.scale(0.9)).add(left.scale(0.6)).add(0, 2.4, 0);
+            Vec3 land = position().add(fwd.scale(1.9)).add(left.scale(0.5));
+            AdmiralFireEntity.throwCigar(this, hand, land, damage() * 0.4F);
+            playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 1.0F, 1.4F);
+        }
+        if (t == ERUPTS) {
+            playSound(SoundEvents.RAVAGER_ROAR, 2.0F, 0.6F);
+            playSound(SoundEvents.BLAZE_SHOOT, 2.0F, 0.4F);
+            playSound(SoundEvents.GENERIC_EXPLODE, 1.4F, 0.7F);
+            AdmiralFireEntity.set(this, AdmiralFireEntity.RING, position().add(0, 0.05, 0), 18, 7.0F, damage() * 0.5F);
+            if (server != null) {
+                server.sendParticles(ParticleTypes.FLAME, getX(), getY() + 2.0, getZ(), 120, 1.2, 1.6, 1.2, 0.12);
+                server.sendParticles(ParticleTypes.LAVA, getX(), getY() + 1.5, getZ(), 24, 1.0, 1.0, 1.0, 0.0);
+            }
+        }
+        if (t >= ERUPTS && t < HEALED) {
+            // his life back to 80%
+            float goal = getMaxHealth() * PHASE2_HEALS_TO;
+            heal(Math.max(0.0F, (goal - healFrom) / (HEALED - ERUPTS)));
+            if (server != null && t % 3 == 0) server.sendParticles(ParticleTypes.FLAME, getX(), getY() + 2.0, getZ(), 30, 1.0, 1.8, 1.0, 0.06);
+        }
+        if (t == HEALED && getHealth() < getMaxHealth() * PHASE2_HEALS_TO) setHealth(getMaxHealth() * PHASE2_HEALS_TO);
+    }
+
     /** A move is over: the next of the Fangs, or back to his guard. */
     private void endAction(int a, @Nullable LivingEntity foe) {
         entityData.set(ACTION, -1);
         recover = a == LAVA_BITE || a == FLAME_TIDE || a == INFERNO ? 5 : 3;
+        if (phase2()) recover = Math.max(1, recover - 2);
         boolean near = foe != null && foe.isAlive() && distanceTo(foe) <= 5.8;
         if (near && chainStep > 0 && chainStep < FANGS.length && FANGS[chainStep - 1] == a) {
             play(FANGS[chainStep++]);
@@ -454,7 +594,13 @@ public class AdmiralEntity extends PathfinderMob {
         }
         if (src.getEntity() instanceof NavyEntity) return false;
         if (!level().isClientSide && src.getEntity() instanceof ServerPlayer sp) Grudge.award(sp, "admiral_duel");
-        return super.hurt(src, amount);
+        if (!level().isClientSide && action() == PHASE2 && !src.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            playSound(SoundEvents.FIRE_EXTINGUISH, 1.0F, 1.5F);      // the fire round him takes the blow
+            return false;
+        }
+        boolean r = super.hurt(src, amount);
+        if (r && !level().isClientSide && !phase2() && isAlive() && getHealth() <= getMaxHealth() * PHASE2_AT) startPhase2();
+        return r;
     }
 
     @Override
@@ -481,10 +627,23 @@ public class AdmiralEntity extends PathfinderMob {
             }
         }
         double[] c = cigar;
-        if (c != null && deathTime == 0 && tickCount % 3 == 0) {
+        if (c != null && deathTime == 0 && tickCount % 3 == 0 && cigarState(0.0F) == 0) {
             // the cigar's thread of smoke: small pale grey wisps
             level().addParticle(new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(0.78F, 0.78F, 0.8F), 0.45F),
                     c[0], c[1] + 0.04, c[2], 0.0, 0.03, 0.0);
+        }
+        float blaze = blaze(0.0F);
+        if (blaze > 0.0F) {
+            // embers off him, smoke above
+            for (int i = 0; i < (blaze > 1.6F ? 4 : 2); i++) {
+                level().addParticle(r.nextInt(4) == 0 ? ParticleTypes.SMALL_FLAME : ParticleTypes.FLAME, getX() + (r.nextDouble() - 0.5) * 1.6,
+                        getY() + 0.8 + r.nextDouble() * 3.2, getZ() + (r.nextDouble() - 0.5) * 1.6, 0.0, 0.03 + 0.02 * blaze, 0.0);
+            }
+            if (r.nextFloat() < 0.15F * blaze) level().addParticle(ParticleTypes.SMOKE, getX() + (r.nextDouble() - 0.5), getY() + 4.4, getZ() + (r.nextDouble() - 0.5), 0.0, 0.05, 0.0);
+            if (onGround() && r.nextFloat() < 0.3F) {
+                double ang = r.nextDouble() * Math.PI * 2, rad = 0.8 + r.nextDouble() * 0.6;
+                level().addParticle(ParticleTypes.FLAME, getX() + Math.cos(ang) * rad, getY() + 0.05, getZ() + Math.sin(ang) * rad, 0.0, 0.01, 0.0);
+            }
         }
         if (fury > 0.0F && tickCount % 40 == 0 && r.nextInt(2) == 0) {
             level().playLocalSound(getX(), getY() + 2.0, getZ(), SoundEvents.FIRE_AMBIENT, SoundSource.HOSTILE, 0.8F, 0.6F + r.nextFloat() * 0.2F, false);
@@ -508,8 +667,20 @@ public class AdmiralEntity extends PathfinderMob {
         bossEvent.removePlayer(player);
     }
 
+    /** Says one of his lines now (the CI's pictures, /tides). */
+    public void sayForShow(String id) {
+        speech.say(this, id);
+    }
+
+    @Override
+    public boolean killedEntity(ServerLevel level, LivingEntity killed) {
+        if (killed instanceof Player) speech.say(this, "kill");
+        return super.killedEntity(level, killed);
+    }
+
     @Override
     public void die(DamageSource source) {
+        if (!level().isClientSide && !isRemoved() && !dead) speech.say(this, "death");
         super.die(source);
         if (source.getEntity() instanceof ServerPlayer sp) Grudge.award(sp, "admiral_slain");
     }
@@ -561,6 +732,8 @@ public class AdmiralEntity extends PathfinderMob {
         super.addAdditionalSaveData(tag);
         tag.putBoolean("Drawn", drawn());
         tag.putBoolean("Calm", calm);
+        tag.putBoolean("Phase2", phase2());
+        speech.save(tag);
     }
 
     @Override
@@ -568,6 +741,9 @@ public class AdmiralEntity extends PathfinderMob {
         super.readAdditionalSaveData(tag);
         entityData.set(DRAWN, tag.getBoolean("Drawn"));
         calm = tag.getBoolean("Calm");
+        entityData.set(SECOND, tag.getBoolean("Phase2"));
+        if (phase2()) bossEvent.setColor(BossEvent.BossBarColor.YELLOW);
+        speech.load(tag);
         if (hasCustomName()) bossEvent.setName(getDisplayName());
     }
 
@@ -655,16 +831,16 @@ public class AdmiralEntity extends PathfinderMob {
             boolean tide = cdTide == 0 && d > 4.0 && d <= GEYSER_FROM + GEYSERS * GEYSER_STEP && see && Math.abs(up) < 3.0;
 
             if (cdInferno == 0 && d < 5.5 && (foesWithin(5.5) >= 2 || behind)) {
-                cdInferno = 110;
+                cdInferno = phase2() ? 70 : 110;
                 start(INFERNO, true);
             } else if (d <= 4.8 && Math.abs(up) < 3.0) {
                 chainStep = 1;
                 start(FANGS[0], true);
             } else if (bite && (!tide || random.nextBoolean())) {
-                cdBite = 70;
+                cdBite = phase2() ? 45 : 70;
                 start(LAVA_BITE, true);
             } else if (tide) {
-                cdTide = 120;
+                cdTide = phase2() ? 80 : 120;
                 start(FLAME_TIDE, true);
             } else if (--repath <= 0) {
                 repath = 8;

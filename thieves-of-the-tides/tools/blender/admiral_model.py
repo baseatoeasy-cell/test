@@ -23,6 +23,7 @@ The same tools as the Lord's (sealord_model: rings, bevelled rings, shells, smoo
 Blender axes: z up, he faces -y, his right is -x. One unit = one block.
 """
 import math
+import random
 import os
 import sys
 
@@ -36,7 +37,7 @@ import sealord_model as sm  # noqa: E402
 
 MATS = ["jacket", "gold", "belt", "boot", "sole", "glove", "trousers", "skin", "hair", "stubble", "eye", "brow", "cap",
         "band", "visor", "coat", "lining", "emblem", "rose", "cigar", "ember", "steel", "grip", "scabbard", "mouth", "bar",
-        "blade", "magma"]
+        "blade", "magma", "skin_dark", "lip", "stubble_dark"]
 # the generic tools of sealord_model pick face materials from its table: it is the Admiral's here
 sm.MATS[:] = MATS
 sm.M.clear()
@@ -52,7 +53,8 @@ COLOURS = {"jacket": (0.36, 0.05, 0.07), "gold": (0.78, 0.56, 0.2), "belt": (0.0
            "cap": (0.06, 0.08, 0.17), "band": (0.82, 0.78, 0.68), "visor": (0.03, 0.03, 0.035), "coat": (0.84, 0.78, 0.64),
            "lining": (0.06, 0.09, 0.22), "emblem": (0.08, 0.1, 0.2), "rose": (0.72, 0.08, 0.08), "cigar": (0.32, 0.17, 0.08),
            "ember": (1.0, 0.42, 0.08), "steel": (0.72, 0.74, 0.76), "grip": (0.08, 0.07, 0.07), "scabbard": (0.11, 0.08, 0.07),
-           "mouth": (0.3, 0.14, 0.12), "bar": (0.25, 0.16, 0.06), "blade": (0.16, 0.12, 0.11), "magma": (1.0, 0.62, 0.12)}
+           "mouth": (0.3, 0.14, 0.12), "bar": (0.25, 0.16, 0.06), "blade": (0.16, 0.12, 0.11), "magma": (1.0, 0.62, 0.12),
+           "skin_dark": (0.33, 0.19, 0.13), "lip": (0.42, 0.21, 0.17), "stubble_dark": (0.25, 0.23, 0.22)}
 
 # ====================================================================== key points (blocks)
 SH = {"r": Vector((-0.74, 0.02, 3.38)), "l": Vector((0.74, 0.02, 3.38))}
@@ -171,61 +173,249 @@ def build_head(parts):
     for P in parts[n0:]:
         for v in P.bm.verts:
             v.co = hx(v.co)
+    build_cigar_held(parts)
+
+
+class _RestBone:
+    def __init__(self, name, head, parent):
+        self.name, self.head_local, self.parent = name, Vector(head), parent
+
+
+def rest_bones():
+    out = {}
+    for name, (h, t, p) in BONES.items():
+        out[name] = _RestBone(name, h, None)
+    for name, (h, t, p) in BONES.items():
+        out[name].parent = out[p] if p else None
+    return out
+
+
+def build_cigar_held(parts):
+    """The cigar in his left hand (phase 2): the one in his mouth, moved into the hand as the phase's pose has it at
+    the moment he takes it (make_admiral: phase2 at tick 26), so the one swaps for the other without a jump."""
+    sys.path.insert(0, os.path.dirname(HERE))
+    import make_admiral as ma
+    ma.build_anims()
+    rots, offs = ma.pose_at("phase2", 26)
+    bones = rest_bones()
+    pc, Wc = fk(bones, rots, offs, "cigar")
+    ph, Wh = fk(bones, rots, offs, "hand_l")
+    Whi = Wh.inverted()
+    tmp = []
+    build_cigar(tmp)
+    held = tmp[0]
+    held.name = "cigar_held"
+    held.weights = rigid("cigar_held")
+    hc, hh = bones["cigar"].head_local, bones["hand_l"].head_local
+    for v in held.bm.verts:
+        w = pc + Wc @ (hx(v.co) - hc)
+        v.co = hh + Whi @ (w - ph)
+    parts.append(held)
+
+
+# The head's surface (blocks, before hx): a squarish superellipse per height (profile below), the face pushed forward
+# or back by smooth bumps (chin, muzzle, cheekbones, brow ridge, eye sockets, cheek hollows). Everything on the face
+# is placed on this same surface (head_pt / face_pt), never guessed.
+HEAD_PROF = [(3.545, 0.15, 0.135, -0.045), (3.585, 0.19, 0.185, -0.035), (3.63, 0.205, 0.205, -0.03), (3.7, 0.212, 0.218, -0.02),
+             (3.75, 0.215, 0.225, -0.01), (3.88, 0.218, 0.232, 0.0), (3.98, 0.205, 0.225, 0.01), (4.06, 0.17, 0.2, 0.02),
+             (4.1, 0.11, 0.14, 0.02)]
+HEAD_P = 2.6
+# (x, z, width x, width z, forward amount; mirrored when x != 0)
+FACE_BUMPS = [(0.0, 3.585, 0.075, 0.028, 0.045),        # the heavy square chin
+              (0.0, 3.69, 0.085, 0.03, 0.016),          # the muzzle round the mouth
+              (0.155, 3.7, 0.03, 0.035, -0.014),        # the hollow under the cheekbone
+              (0.135, 3.795, 0.04, 0.025, 0.02),        # the cheekbone
+              (0.085, 3.856, 0.042, 0.02, -0.024),      # the eye socket, deep
+              (0.0, 3.905, 0.17, 0.018, 0.024),         # the brow ridge
+              (0.0, 3.868, 0.02, 0.03, 0.01),           # the root of the nose
+              (0.19, 3.9, 0.03, 0.05, -0.008)]          # the temple
+HEAD_ROWS = [3.545, 3.565, 3.585, 3.605, 3.63, 3.655, 3.68, 3.705, 3.73, 3.755, 3.78, 3.805, 3.83, 3.855, 3.88, 3.905, 3.93,
+             3.96, 3.99, 4.03, 4.07, 4.1]
+
+
+def _head_prof(z):
+    P = HEAD_PROF
+    if z <= P[0][0]:
+        return P[0][1:]
+    for (z0, a0, b0, c0), (z1, a1, b1, c1) in zip(P, P[1:]):
+        if z0 <= z <= z1:
+            u = (z - z0) / (z1 - z0)
+            return a0 + (a1 - a0) * u, b0 + (b1 - b0) * u, c0 + (c1 - c0) * u
+    return P[-1][1:]
+
+
+def _bump(x, z):
+    f = 0.0
+    for bx, bz, wx, wz, amt in FACE_BUMPS:
+        for sx in ((1, -1) if bx else (1,)):
+            f += amt * math.exp(-((x - sx * bx) / wx) ** 2 - ((z - bz) / wz) ** 2)
+    return f
+
+
+def head_pt(th, z, off=0.0):
+    """The head's surface at angle th (0 in front, + towards his left, +x) and height z, pushed out by off."""
+    rx, ry, yc = _head_prof(z)
+    sn, cs = math.sin(th), math.cos(th)
+    e = 2.0 / HEAD_P
+    x = rx * math.copysign(abs(sn) ** e, sn)
+    y = yc - ry * math.copysign(abs(cs) ** e, cs)
+    n = Vector((x / rx ** 2, (y - yc) / ry ** 2, 0.0)).normalized()
+    if cs > 0:
+        y -= _bump(x, z) * min(1.0, cs * 1.6) ** 2
+    return Vector((x, y, z)) + n * off
+
+
+def face_pt(x, z, off=0.0):
+    """The point of the face (front half) at across x and height z."""
+    lo, hi = -math.pi / 2, math.pi / 2
+    for _ in range(40):
+        mid = (lo + hi) / 2
+        if head_pt(mid, z).x < x:
+            lo = mid
+        else:
+            hi = mid
+    return head_pt((lo + hi) / 2, z, off)
+
+
+def face_strip(part, pts, width, off, mat, widths=None):
+    """A ribbon laid on the face along (x, z) points (a crease, a lip, an eyebrow), width across its path."""
+    P = [face_pt(x, z, off) for x, z in pts]
+    out = []
+    for i, p in enumerate(P):
+        t = (P[min(i + 1, len(P) - 1)] - P[max(i - 1, 0)]).normalized()
+        n = (face_pt(pts[i][0], pts[i][1], off + 0.01) - p).normalized()
+        side = n.cross(t).normalized() * (width * (widths[i] if widths else 1.0) / 2)
+        out.append((part.v(p - side), part.v(p + side)))
+    for (a, b), (c, d) in zip(out, out[1:]):
+        part.face([a, b, d, c], mat)
+    return P
 
 
 def _build_head(parts):
     Hd = Part("head", rigid("head"))
-    rings = []
-    for z, a, b, yc, cut in ((3.56, 0.14, 0.13, -0.05, 0.42), (3.63, 0.2, 0.205, -0.03, 0.3), (3.75, 0.215, 0.225, -0.01, 0.26),
-                             (3.88, 0.218, 0.232, 0.0, 0.28), (3.98, 0.205, 0.225, 0.01, 0.36), (4.06, 0.17, 0.2, 0.02, 0.45)):
-        rings.append(hring((0, yc, z), a, b, cut))
+    N = 44
+    rings = [[head_pt(2 * math.pi * k / N, z) for k in range(N)] for z in HEAD_ROWS]
 
     def mat(i, j, c):
-        if c.z < 3.74 and (c.y > -0.12 or abs(c.x) > 0.11):
-            return "stubble"                                   # the short beard along the jaw
-        if c.z > 3.8 and c.y > -0.05:
+        th = 2 * math.pi * (j + 0.5) / N
+        if c.z > 3.82 and math.cos(th) < 0.3:
             return "hair"                                      # cut short at the sides and the back
         return None
     rings_loft(Hd, rings, "skin", cap0="stubble", cap1="hair", mats=mat)
-    # the beard on the chin, square
-    box(Hd, (0, -0.205, 3.585), (0.2, 0.06, 0.07), "stubble")
-    # sideburns
+    _beard(Hd)
+    _eyes_and_brows(Hd)
+    _nose(Hd)
+    _mouth(Hd)
+    # the lines of a hard, older face: down from the nose's wings (into the beard), under the eyes, the frown between
+    # the brows, crow's feet
     for sx in (-1, 1):
-        box(Hd, (sx * 0.205, -0.02, 3.8), (0.035, 0.12, 0.16), "hair")
-        box(Hd, (sx * 0.222, 0.03, 3.83), (0.03, 0.08, 0.11), "skin")              # the ear
-    # heavy brows, nearly level, frowning (lower by the nose), the eyes deep under them
-    for sx in (-1, 1):
-        inner, outer = Vector((sx * 0.025, -0.245, 3.9)), Vector((sx * 0.19, -0.222, 3.925))
-        mid = (inner + outer) / 2
-        d3 = outer - inner
-        phi = math.atan2(d3.z, abs(d3.x))
-        R = Matrix.Rotation(-sx * phi, 3, "Y") @ Matrix.Rotation(sx * 0.12, 3, "Z") @ Matrix.Rotation(-0.3, 3, "X")
-        box(Hd, mid, (d3.length + 0.02, 0.07, 0.042), "brow", rot=R)
-        box(Hd, (sx * 0.09, -0.241, 3.858), (0.085, 0.012, 0.03), "eye")            # dark red, glowing
-        box(Hd, (sx * 0.09, -0.236, 3.862), (0.12, 0.01, 0.055), "brow")           # the socket's shadow
-        box(Hd, (sx * 0.14, -0.2, 3.8), (0.1, 0.025, 0.06), "skin",
-            rot=Matrix.Rotation(sx * 0.5, 3, "Z") @ Matrix.Rotation(-0.4, 3, "X"))   # cheekbone
+        face_strip(Hd, [(sx * 0.052, 3.752), (sx * 0.072, 3.728), (sx * 0.09, 3.7), (sx * 0.1, 3.672)], 0.011, 0.003, "skin_dark",
+                   widths=[0.6, 1.0, 1.0, 0.7])
+        face_strip(Hd, [(sx * 0.048, 3.834), (sx * 0.085, 3.826), (sx * 0.125, 3.834)], 0.008, 0.003, "skin_dark", widths=[0.5, 1.0, 0.5])
+        face_strip(Hd, [(sx * 0.016, 3.872), (sx * 0.022, 3.912)], 0.008, 0.004, "skin_dark")
+        for dz in (0.014, -0.006):
+            face_strip(Hd, [(sx * 0.148, 3.858), (sx * 0.178, 3.858 + dz * 1.6)], 0.006, 0.003, "skin_dark", widths=[1.0, 0.4])
+        # the ears: the shell, its rim, the dark hollow
+        ec = head_pt(sx * math.pi / 2, 3.83, 0.008)
+        box(Hd, ec + Vector((sx * 0.006, 0.02, 0.0)), (0.026, 0.085, 0.12), "skin")
+        box(Hd, ec + Vector((sx * 0.02, 0.012, -0.005)), (0.008, 0.045, 0.07), "skin_dark")
     # a scar across his right brow (the sheet's mark)
-    box(Hd, (-0.11, -0.232, 3.92), (0.016, 0.01, 0.12), "mouth", rot=Matrix.Rotation(0.35, 3, "Y"))
-    # the nose: a straight wedge
-    root_l, root_r = Hd.v((-0.026, -0.24, 3.885)), Hd.v((0.026, -0.24, 3.885))
-    ridge = Hd.v((0.0, -0.262, 3.87))
-    tip = Hd.v((0.0, -0.325, 3.75))
-    wl, wr_ = Hd.v((-0.062, -0.245, 3.735)), Hd.v((0.062, -0.245, 3.735))
-    base = Hd.v((0.0, -0.27, 3.728))
-    Hd.face([ridge, root_l, wl, tip], "skin")
-    Hd.face([ridge, tip, wr_, root_r], "skin")
-    Hd.face([tip, wl, base], "skin")
-    Hd.face([tip, base, wr_], "skin")
-    # the mouth, a hard straight line; a moustache trimmed short over it
-    box(Hd, (0.0, -0.228, 3.685), (0.13, 0.012, 0.016), "mouth")
-    box(Hd, (0.0, -0.235, 3.708), (0.16, 0.03, 0.03), "stubble")
+    face_strip(Hd, [(-0.135, 3.965), (-0.118, 3.92), (-0.104, 3.885), (-0.095, 3.86)], 0.012, 0.03, "mouth", widths=[0.5, 1.0, 1.0, 0.6])
     parts.append(Hd)
     build_cigar(parts)
     build_cap(parts)
 
 
-CIGAR_ROOT = Vector((0.065, -0.228, 3.69))
+def _eyes_and_brows(Hd):
+    for sx in (-1, 1):
+        # the socket's shadow, the glowing eye (a narrow slit, hard), the heavy lid over it
+        face_strip(Hd, [(sx * 0.038, 3.857), (sx * 0.085, 3.853), (sx * 0.138, 3.858)], 0.042, 0.002, "skin_dark", widths=[0.7, 1.0, 0.7])
+        face_strip(Hd, [(sx * 0.052, 3.857), (sx * 0.088, 3.854), (sx * 0.124, 3.86)], 0.023, 0.007, "eye", widths=[0.7, 1.0, 0.6])
+        face_strip(Hd, [(sx * 0.045, 3.871), (sx * 0.09, 3.87), (sx * 0.135, 3.876)], 0.009, 0.012, "skin", widths=[0.6, 1.0, 0.6])
+        # the brows: thick, lowered towards the nose (the frown), in three tufts
+        pts = [(sx * 0.016, 3.888), (sx * 0.06, 3.9), (sx * 0.11, 3.912), (sx * 0.16, 3.915), (sx * 0.195, 3.905)]
+        face_strip(Hd, pts, 0.042, 0.022, "brow", widths=[0.75, 1.0, 1.0, 0.85, 0.5])
+        face_strip(Hd, [(x, z + 0.012) for x, z in pts[:4]], 0.018, 0.03, "brow", widths=[0.6, 1.0, 0.9, 0.5])
+
+
+def _nose(Hd):
+    """A straight, strong nose: the bridge, the tip, the wings, the nostrils underneath."""
+    def q(x, z, off):
+        return Hd.v(face_pt(x, z, off))
+    r_l, r_r = q(-0.022, 3.87, 0.004), q(0.022, 3.87, 0.004)
+    b_l, b_r = q(-0.022, 3.81, 0.03), q(0.022, 3.81, 0.03)
+    ridge_top, ridge = q(0.0, 3.872, 0.012), q(0.0, 3.81, 0.045)
+    tip = q(0.0, 3.758, 0.072)
+    t_l, t_r = q(-0.026, 3.75, 0.05), q(0.026, 3.75, 0.05)
+    w_l, w_r = q(-0.06, 3.742, 0.008), q(0.06, 3.742, 0.008)
+    base = q(0.0, 3.732, 0.035)
+    sk = "skin"
+    Hd.face([ridge_top, r_l, b_l, ridge], sk)
+    Hd.face([ridge_top, ridge, b_r, r_r], sk)
+    Hd.face([ridge, b_l, t_l, tip], sk)
+    Hd.face([ridge, tip, t_r, b_r], sk)
+    Hd.face([b_l, w_l, t_l], sk)
+    Hd.face([b_r, t_r, w_r], sk)
+    Hd.face([r_l, w_l, b_l], sk)
+    Hd.face([r_r, b_r, w_r], sk)
+    Hd.face([tip, t_l, base], "skin_dark")
+    Hd.face([tip, base, t_r], "skin_dark")
+    Hd.face([t_l, w_l, base], "skin_dark")
+    Hd.face([t_r, base, w_r], "skin_dark")
+
+
+def _mouth(Hd):
+    """A hard mouth turned down at the corners: the line, a thin lower lip under it."""
+    line = [(-0.07, 3.676), (-0.045, 3.684), (0.0, 3.686), (0.045, 3.684), (0.07, 3.676)]
+    face_strip(Hd, line, 0.011, 0.006, "mouth", widths=[0.5, 1.0, 1.0, 1.0, 0.5])
+    face_strip(Hd, [(x * 0.85, z - 0.012) for x, z in line], 0.013, 0.006, "lip", widths=[0.3, 0.9, 1.0, 0.9, 0.3])
+    face_strip(Hd, [(x * 0.8, z + 0.009) for x, z in line[1:-1]], 0.008, 0.007, "lip")
+
+
+def _beard_top(th):
+    """How high the beard comes at angle th: under the lower lip in front, up the cheeks, into the sideburns."""
+    d = abs(math.degrees(th))
+    if d <= 18:
+        return 3.664
+    if d <= 50:
+        return 3.664 + (3.71 - 3.664) * (d - 18) / 32
+    return 3.71 + (3.845 - 3.71) * min(1.0, (d - 50) / 42)
+
+
+def _beard(Hd):
+    """A short, dense beard, trimmed square: from the sideburns along the jaw and round the chin (a shell over the
+    skin with small tufts, two shades, a ragged edge under the jaw), and the moustache over the mouth into it."""
+    rng = random.Random(29)
+    K = 30
+    ths = [math.radians(-100 + 200 * k / K) for k in range(K + 1)]
+    rows = 6
+    grid = []
+    for th in ths:
+        top = _beard_top(th)
+        col = []
+        for r in range(rows + 1):
+            u = r / rows
+            z = 3.548 + (top - 3.548) * u
+            edge = r in (0, rows)
+            off = 0.004 if r == rows else 0.016 + rng.uniform(-0.004, 0.006)
+            col.append(head_pt(th, z, off))
+        # under the jaw: folded in towards the neck, ragged
+        under = head_pt(th, 3.548, 0.0)
+        rx, ry, yc = _head_prof(3.548)
+        centre = Vector((0.0, yc, 3.53))
+        col.insert(0, under.lerp(centre, 0.45 + rng.uniform(-0.06, 0.06)) + Vector((0, 0, -0.012 + rng.uniform(-0.006, 0.006))))
+        grid.append([Hd.v(p) for p in col])
+    for i in range(K):
+        for r in range(rows + 1):
+            m = "stubble_dark" if rng.random() < 0.26 else "stubble"
+            Hd.face([grid[i][r], grid[i + 1][r], grid[i + 1][r + 1], grid[i][r + 1]], m)
+    # the moustache: thick over the lip, its ends turned down into the beard
+    must = [(-0.092, 3.668), (-0.075, 3.69), (-0.045, 3.705), (-0.015, 3.71), (0.015, 3.71), (0.045, 3.705), (0.075, 3.69), (0.092, 3.668)]
+    face_strip(Hd, must, 0.03, 0.022, "stubble", widths=[0.6, 0.9, 1.0, 0.9, 0.9, 1.0, 0.9, 0.6])
+    face_strip(Hd, [(x, z + 0.006) for x, z in must[1:-1]], 0.016, 0.03, "stubble_dark", widths=[0.6, 1.0, 1.0, 1.0, 1.0, 0.6])
+
+
+CIGAR_ROOT = face_pt(0.062, 3.681, 0.006)        # in the corner of his mouth, on his left
 CIGAR_DIR = Vector((0.42, -0.86, -0.28)).normalized()
 CIGAR_LEN = 0.24
 
@@ -323,6 +513,39 @@ def hand_frame(sx, wr, tip):
     if f.y > 0:
         f = -f
     return a, i, f
+
+
+def pinch_point():
+    """Between the left hand's thumb and fingers (where it takes the cigar), at rest."""
+    wr = WR["l"]
+    tip = wr + (wr - EL["l"]).normalized() * 0.3
+    a, i, f = hand_frame(1, wr, tip)
+    return wr + a * 0.3 + f * 0.1 + i * 0.06
+
+
+_C = Matrix(((1, 0, 0), (0, 0, 1), (0, -1, 0)))       # Minecraft's model axes -> Blender's
+
+
+def fk(bones, rots, offs, name):
+    """Where bone `name` is in a pose of the game's convention (rots per bone, offs in pixels): its head's position
+    and its rotation, in the rest's frame (bones: rest heads and parents, as the armature's)."""
+    chain = []
+    b = bones[name]
+    while b is not None:
+        chain.append(b)
+        b = b.parent
+    chain.reverse()
+    W = Matrix.Identity(3)
+    pos = None
+    prev = None
+    for b in chain:
+        h = b.head_local.copy()
+        o = _C @ Vector(offs.get(b.name, (0, 0, 0))) / 16.0
+        pos = h + o if prev is None else pos + W @ (h - prev.head_local + o)
+        rx, ry, rz = rots.get(b.name, (0, 0, 0))
+        W = W @ (_C @ (Matrix.Rotation(rz, 3, "Z") @ Matrix.Rotation(ry, 3, "Y") @ Matrix.Rotation(rx, 3, "X")) @ _C.inverted())
+        prev = b
+    return pos, W
 
 
 def relaxed_hand(part, sx, wr, tip, curl0=0.85):
@@ -659,8 +882,11 @@ BLADE_L = 1.85
 BLADE_W = 0.15
 GRIP_MID = 0.17
 GRIP_L = 0.46
-HILT = Vector((0.5, -0.36, 2.44))                        # the sheathed hilt, at the belt on his left, in front
-SCAB_DIR = Vector((0.2, -0.14, -1.0))                    # the scabbard hangs down outside his left leg, its end forward
+# (29/11, Alexandre: the sheathed sword went into his chest) worn on the left hip, slanted: the hilt in front of the
+# belt, its grip rising forward and across towards his right hand (drawn across the body), the scabbard going down
+# and back outside the left leg
+HILT = Vector((0.4, -0.5, 2.46))
+SCAB_DIR = Vector((0.22, 0.44, -0.87))
 
 
 def sabre_grip():
@@ -781,6 +1007,7 @@ def define_bones():
     B["neck"] = ((0, 0.0, 3.54), (0, 0.0, 3.66), "chest")
     B["head"] = (tuple(HEAD_PIVOT), (0, 0.0, 4.3), "neck")
     B["cigar"] = (tuple(hx(CIGAR_ROOT)), tuple(hx(cigar_tip())), "head")
+    B["cigar_held"] = (tuple(WR["l"]), tuple(WR["l"] + Vector((0, 0, -0.1))), "hand_l")
     for s, sx in (("r", -1), ("l", 1)):
         B["shoulder_" + s] = ((sx * 0.2, 0.02, 3.42), tuple(SH[s]), "chest")
         B["arm_" + s] = (tuple(SH[s]), tuple(EL[s]), "shoulder_" + s)

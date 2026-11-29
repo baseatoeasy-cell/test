@@ -550,4 +550,41 @@ public class TidesGameTests {
             h.assertTrue(adm.isAlive(), "the Admiral died");
         });
     }
+
+    /**
+     * The Admiral's second phase (29/11): under 40% of his life he stops, no blow reaches him while he throws his cigar
+     * down and erupts, and he stands again at 80% of his life, faster and stronger; his line at 40% is said.
+     */
+    @GameTest(template = "test_basin", timeoutTicks = 200, batch = "admiral_phase2")
+    public static void admiralSecondPhase(GameTestHelper h) {
+        for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) h.setBlock(x, 0, z, Blocks.STONE);
+        dev.thievestides.entity.AdmiralEntity adm = h.spawn(ThievesTides.ADMIRAL.get(), 8.5F, 1.0F, 8.5F);
+        adm.setNoAi(true);
+        adm.setCalm(true);
+        double[] speed0 = {0};
+        h.runAtTickTime(2, () -> {
+            adm.play(dev.thievestides.entity.AdmiralEntity.TURN_DRAW);
+            speed0[0] = adm.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED);
+            adm.setHealth(adm.getMaxHealth() * 0.41F);
+        });
+        h.runAtTickTime(34, () -> {
+            adm.hurt(adm.damageSources().generic(), 60.0F);
+            h.assertTrue(adm.phase2() && adm.action() == dev.thievestides.entity.AdmiralEntity.PHASE2,
+                    "no second phase under 40%: " + adm.getHealth() / adm.getMaxHealth());
+        });
+        float[] life = {0};
+        h.runAtTickTime(46, () -> {
+            life[0] = adm.getHealth();
+            adm.invulnerableTime = 0;
+            adm.hurt(adm.damageSources().generic(), 60.0F);
+            h.assertTrue(adm.getHealth() >= life[0], "a blow went through while he rose into it");
+        });
+        h.runAtTickTime(130, () -> {
+            h.assertTrue(adm.action() < 0, "the second phase did not end: " + adm.action());
+            h.assertTrue(adm.getHealth() >= adm.getMaxHealth() * 0.79F, "not healed to 80%: " + adm.getHealth() / adm.getMaxHealth());
+            h.assertTrue(adm.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED) > speed0[0], "not faster");
+            h.assertTrue(adm.cigarState(0.0F) == 2, "the cigar is still there");
+            h.succeed();
+        });
+    }
 }

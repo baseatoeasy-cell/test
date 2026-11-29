@@ -45,6 +45,11 @@ public class AdmiralFireRenderer extends EntityRenderer<AdmiralFireEntity> {
         float fade = Mth.clamp(age / 4.0F, 0.0F, 1.0F) * Mth.clamp((life - age) / 15.0F, 0.0F, 1.0F);
         if (fade <= 0.0F) return;
         int seed = e.getId() * 31;
+        if (e.kind() == AdmiralFireEntity.CIGAR) {
+            // the cigar in the air: its glowing tip and a little flame
+            AdmiralRenderer.flame(vc, m, nm, cam, ex, ey, ez, 0.0, -0.08, 0.0, 0.22, 0.35, 0, 0, 0, (int) (age * 0.8F) & 3, 1.0F);
+            return;
+        }
         if (e.kind() == AdmiralFireEntity.RING) {
             float r = e.ringRadius(partial);
             int count = Math.max(12, (int) (r * 6.0F));

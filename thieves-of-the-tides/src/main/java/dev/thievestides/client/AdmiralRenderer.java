@@ -62,7 +62,10 @@ public class AdmiralRenderer extends MobRenderer<AdmiralEntity, AdmiralModel> {
     @Override
     public void render(AdmiralEntity e, float yaw, float partial, PoseStack pose, MultiBufferSource buffers, int light) {
         super.render(e, yaw, partial, pose, buffers, light);
-        if (!e.isInvisible()) swordFire(e, partial, pose, buffers);
+        if (!e.isInvisible()) {
+            swordFire(e, partial, pose, buffers);
+            bodyFire(e, partial, pose, buffers);
+        }
     }
 
     // ------------------------------------------------------------------ the sword's fire
@@ -114,6 +117,27 @@ public class AdmiralRenderer extends MobRenderer<AdmiralEntity, AdmiralModel> {
         LAST.put(e, keep);
     }
 
+    /** The second phase: flames out of his shoulders, arms, chest, back and legs, rising, flickering each its own way. */
+    private void bodyFire(AdmiralEntity e, float partial, PoseStack pose, MultiBufferSource buffers) {
+        double[] pts = e.body;
+        float blaze = e.blaze(partial);
+        if (pts == null || blaze <= 0.0F) return;
+        double ex = Mth.lerp(partial, e.xo, e.getX()), ey = Mth.lerp(partial, e.yo, e.getY()), ez = Mth.lerp(partial, e.zo, e.getZ());
+        Vec3 cam = entityRenderDispatcher.camera.getPosition();
+        float age = e.tickCount + partial;
+        VertexConsumer vc = buffers.getBuffer(RenderType.eyes(FLAME));
+        Matrix4f m = pose.last().pose();
+        Matrix3f nm = pose.last().normal();
+        double vx = (e.getX() - e.xo) * 2.0, vz = (e.getZ() - e.zo) * 2.0;     // swept back as he moves
+        for (int i = 0; i < pts.length / 3; i++) {
+            float flick = 0.62F + 0.22F * Mth.sin(age * 0.9F + i * 2.3F) + 0.16F * Mth.sin(age * 2.3F + i * 1.1F);
+            float h = 0.62F * blaze * flick, w = 0.26F * Math.min(1.6F, blaze);
+            int frame = (int) (age * 0.5F + i * 1.3F) & 3;
+            flame(vc, m, nm, cam, ex, ey, ez, pts[i * 3] - ex, pts[i * 3 + 1] - ey - 0.1, pts[i * 3 + 2] - ez, w, h, -vx, 0, -vz, frame,
+                    Math.min(1.0F, 0.6F + 0.25F * blaze));
+        }
+    }
+
     /**
      * A tongue of fire: a quad turned to the camera about the vertical, its base at (x, y, z) (relative to the
      * entity), its top up by h and swept by (tx, ty, tz); one of the four frames of the flame texture.
@@ -154,7 +178,8 @@ public class AdmiralRenderer extends MobRenderer<AdmiralEntity, AdmiralModel> {
             if (e.isInvisible()) return;
             AdmiralModel model = getParentModel();
             float fury = e.fury(partial);
-            float pulse = 0.8F + 0.12F * Mth.sin(age * 0.5F) + 0.08F * Mth.sin(age * 1.7F) + 0.1F * Math.max(0.0F, fury - 1.0F);
+            float pulse = 0.8F + 0.12F * Mth.sin(age * 0.5F) + 0.08F * Mth.sin(age * 1.7F) + 0.1F * Math.max(0.0F, fury - 1.0F)
+                    + 0.2F * e.blaze(partial);
             model.renderGlow(pose, buffers.getBuffer(RenderType.eyes(GLOW)), Math.min(1.0F, pulse));
             // model space back to the world (LivingEntityRenderer: turned by the body's yaw, flipped, lowered by 1.501)
             float yaw = (180.0F - Mth.rotLerp(partial, e.yBodyRotO, e.yBodyRot)) * Mth.DEG_TO_RAD;
@@ -162,6 +187,7 @@ public class AdmiralRenderer extends MobRenderer<AdmiralEntity, AdmiralModel> {
             double ex = Mth.lerp(partial, e.xo, e.getX()), ey = Mth.lerp(partial, e.yo, e.getY()), ez = Mth.lerp(partial, e.zo, e.getZ());
             e.blade = model.swordShown() ? toWorld(model.bladeLine(), c, s, ex, ey, ez) : null;
             e.cigar = toWorld(model.cigarTip(), c, s, ex, ey, ez);
+            e.body = e.blaze(partial) > 0.0F ? toWorld(model.bodyFlames(), c, s, ex, ey, ez) : null;
         }
 
         private static double[] toWorld(float[] line, float c, float s, double ex, double ey, double ez) {

@@ -153,7 +153,7 @@ public final class TidesCommands {
                         .then(Commands.literal("spawn").executes(ctx -> admiralSpawn(ctx.getSource())))
                         .then(Commands.literal("anim").then(Commands.argument("name", StringArgumentType.word())
                                 .suggests((c, sb) -> SharedSuggestionProvider.suggest(new String[]{"draw", "sheathe", "cleave", "backhand", "sweep",
-                                        "lava_bite", "flame_tide", "inferno", "hurt", "death"}, sb))
+                                        "lava_bite", "flame_tide", "inferno", "phase2", "hurt", "death"}, sb))
                                 .executes(ctx -> admiral(ctx.getSource(), adm -> {
                                     String name = StringArgumentType.getString(ctx, "name");
                                     switch (name) {
@@ -161,6 +161,7 @@ public final class TidesCommands {
                                         case "sheathe" -> adm.play(dev.thievestides.entity.AdmiralEntity.SHEATHE);
                                         case "hurt" -> adm.hurt(adm.damageSources().generic(), 1.0F);
                                         case "death" -> adm.kill();
+                                        case "phase2" -> adm.forcePhase2();
                                         default -> {
                                             int i = java.util.Arrays.asList(dev.thievestides.client.AdmiralAnims.NAMES).indexOf(name);
                                             if (i < 0) return;

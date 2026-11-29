@@ -7,5 +7,8 @@ public final class AdmiralPoints {
     /** Along the fire sword's blade, guard to point (carried by the bone "sabre"). */
     public static final float[] BLADE = {-14.217F, -7.739F, -4.930F, -14.217F, -7.761F, -7.713F, -14.217F, -7.836F, -10.495F, -14.217F, -7.968F, -13.278F, -14.217F, -8.158F, -16.060F, -14.217F, -8.407F, -18.842F, -14.217F, -8.714F, -21.625F, -14.217F, -9.076F, -24.407F, -14.217F, -9.488F, -27.190F, -14.217F, -10.019F, -29.972F, -14.217F, -10.743F, -32.754F};
     /** The glowing tip of his cigar (bone "cigar"). */
-    public static final float[] CIGAR_TIP = {3.003F, -34.809F, -7.864F};
+    public static final float[] CIGAR_TIP = {2.980F, -34.646F, -8.226F};
+    /** Where the flames come out of him in his second phase: the bone carrying each, and the point. */
+    public static final String[] BODY_BONES = {"epaulette_r", "epaulette_l", "arm_r", "arm_l", "forearm_r", "forearm_l", "chest", "chest", "torso", "coat", "coat_back_r_0", "coat_back_l_0", "thigh_r", "thigh_l", "neck", "hand_l", "shoulder_r", "shoulder_l", "coat_side_r_0", "coat_side_l_0", "shin_r", "shin_l"};
+    public static final float[] BODY = {-11.520F, -34.560F, 0.480F, 11.520F, -34.560F, 0.480F, -12.640F, -24.960F, 0.720F, 12.640F, -24.960F, 0.720F, -13.696F, -16.000F, 0.608F, 13.696F, -16.000F, 0.608F, 0.000F, -31.520F, 0.000F, 0.000F, -26.720F, 0.000F, 0.000F, -19.760F, 0.000F, 0.000F, -31.360F, 1.600F, -7.741F, -17.600F, 10.443F, 7.741F, -17.600F, 10.443F, -4.464F, -3.776F, -0.144F, 4.464F, -3.776F, -0.144F, 0.000F, -34.560F, 0.000F, 14.238F, -7.866F, -0.477F, -8.384F, -30.336F, 0.320F, 8.384F, -30.336F, 0.320F, -17.251F, -18.720F, 6.396F, 17.251F, -18.720F, 6.396F, -4.864F, 8.640F, -0.320F, 4.864F, 8.640F, -0.320F};
 }

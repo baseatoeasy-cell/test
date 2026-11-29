@@ -26,7 +26,7 @@ LEG["LEG_REST_BEND"] = math.atan2(0.03, 0.88) + math.atan2(0.05, 0.8)
 ANIMS = {}
 PX = 0.8
 # his skeleton (tools/blender/admiral_model.py, define_bones), in the order AdmiralAnims refers to them
-BONES = ["pelvis", "torso", "chest", "neck", "head", "cigar", "shoulder_r", "arm_r", "epaulette_r", "forearm_r", "hand_r",
+BONES = ["cigar_held", "pelvis", "torso", "chest", "neck", "head", "cigar", "shoulder_r", "arm_r", "epaulette_r", "forearm_r", "hand_r",
          "shoulder_l", "arm_l", "epaulette_l", "forearm_l", "hand_l", "thigh_r", "shin_r", "foot_r", "thigh_l", "shin_l", "foot_l",
          "palm_r", "fist_r", "sabre", "scabbard", "hilt_sheathed", "coat"] + \
     ["coat_%s_%d" % (p, k) for p in ("side_r", "back_r", "back_l", "side_l") for k in range(3)] + \
@@ -71,6 +71,25 @@ def P(base=None, **bones):
     return out
 
 
+# the hand on the hilt and the sword pulled out (tools/blender/admiral_reach.py, for HILT and SCAB_DIR of admiral_model)
+REACH = {'torso': {1: -0.1, 0: 0.152}, 'chest': {1: -0.051, 0: 0.12}, 'shoulder_r': {1: -0.194, 2: -0.4}, 'pelvis': {1: -0.0}, 'arm_r': {0: -0.266, 1: 0.495, 2: -1.226}, 'forearm_r': {0: -0.887}, 'hand_r': {0: 1.264, 1: 2.112, 2: 0.907}}
+# the left hand on the cigar at his mouth (phase 2): solved the same way (tools/blender/admiral_reach.py cigar)
+TAKE = {"arm_l": {0: -1.49, 1: 0.225, 2: -1.0}, "forearm_l": {0: -1.935}, "hand_l": {0: 0.745, 1: 0.121, 2: 0.138}}
+PULL_OUT = {'torso': {1: -0.04, 0: 0.12}, 'chest': {1: -0.1, 0: 0.021}, 'shoulder_r': {1: -0.45, 2: -0.141}, 'pelvis': {1: 0.001}, 'arm_r': {0: -1.237, 1: -0.756, 2: -0.821}, 'forearm_r': {0: -0.863}, 'hand_r': {0: 0.099, 1: 2.016, 2: 1.38}}
+
+
+def with_solved(base, sol):
+    """base with the solved bones put in (the head kept level: it takes back the lean)."""
+    out = {b: list(v) for b, v in base.items()}
+    for b, comps in sol.items():
+        cur = out.setdefault(b, [0.0, 0.0, 0.0])
+        for i, v in comps.items():
+            cur[i] = v
+    lean = out.get("torso", [0, 0, 0])[0] + out.get("chest", [0, 0, 0])[0]
+    out["head"] = [-lean * 0.85, out.get("head", [0, 0, 0])[1], 0.0]
+    return {b: tuple(v) for b, v in out.items()}
+
+
 def build_anims():
     ANIMS.clear()
     k = ms.poses_to_keys
@@ -103,14 +122,18 @@ def build_anims():
     reach = dict(REST, torso=(0.1, 0.3, 0), chest=(0.06, 0.22, 0), head=(0.05, -0.3, 0),
                  arm_r=(-0.45, 0.1, -0.85), forearm_r=(-0.95, 0, 0), hand_r=(0.9, 0, 0.3), arm_l=(-0.2, 0, -0.1),
                  thigh_r=(-0.25, 0.1, 0.1), shin_r=(0.35, 0, 0), thigh_l=(0.15, -0.1, -0.12), shin_l=(0.3, 0, 0))
+    # (29/11) the hand on the hilt of the slanted scabbard, the sword then pulled out along it: solved by
+    # tools/blender/admiral_reach.py (the in-hand sword exactly on the sheathed one); the head kept on his prey
+    reach = with_solved(reach, REACH)
+    out = with_solved(reach, PULL_OUT)
     pull = dict(REST, torso=(-0.05, -0.25, 0), chest=(-0.08, -0.2, 0), head=(-0.12, -0.15, 0),
                 arm_r=(-2.3, -0.35, -0.2), forearm_r=(-0.35, 0, 0), hand_r=(0.2, 0, 0.3), arm_l=(-0.2, 0, -0.2),
                 thigh_r=(-0.35, 0.1, 0.12), shin_r=(0.4, 0, 0), thigh_l=(0.15, -0.1, -0.14), shin_l=(0.35, 0, 0))
-    anim("turn_draw", 26, False, k([(0, REST), (3, look), (8, reach), (10, reach), (16, pull), (26, stance())]),
-         {"pelvis": [(0, (0, 0, 0)), (4, (0, 1.2, 0)), (10, (0, 1.0, 0)), (16, (0, 0.5, 0)), (26, (0, 1.6, 0))]})
+    anim("turn_draw", 26, False, k([(0, REST), (3, look), (8, reach), (10, reach), (13, out), (17, pull), (26, stance())]),
+         {"pelvis": [(0, (0, 0, 0)), (4, (0, 1.2, 0)), (10, (0, 1.0, 0)), (17, (0, 0.5, 0)), (26, (0, 1.6, 0))]})
     # putting it back (ten quiet seconds after the fight): the draw backwards, the blade raised out of the guard and
     # brought down into the scabbard (in it from tick 15), the hand leaving the hilt
-    anim("sheathe", 26, False, k([(0, stance()), (8, pull), (15, reach), (18, reach), (26, REST)]),
+    anim("sheathe", 26, False, k([(0, stance()), (7, pull), (11, out), (14, reach), (18, reach), (26, REST)]),
          {"pelvis": [(0, (0, 1.6, 0)), (8, (0, 0.5, 0)), (15, (0, 1.0, 0)), (26, (0, 0, 0))]})
     # 1. the cleave: the sabre drawn up high over his right shoulder, the chest turned away, the weight on the back
     # foot (held: you see it coming), then down across him to the left with a step in, the shoulders and chest
@@ -178,6 +201,29 @@ def build_anims():
         keys.append((t, P(pelvis=(0, 0.6 - (n_ + 1) * (2 * B + 0.6) / 4, 0), torso=(0.12, 0.15, 0), chest=(0.06, 0.1, 0), head=(0, -0.1, 0), **flat)))
     keys += [(18, P(pelvis=(0, -2 * B, 0), torso=(0.12, -0.2, 0), arm_r=(-1.2, -0.6, 0.1), hand_r=blade)), (28, P(pelvis=(0, -2 * B, 0)))]
     anim("inferno", 28, False, k(keys), {"pelvis": [(0, (0, 1.6, 0)), (6, (0, 3.5, 0)), (12, (0, 3.0, 0)), (28, (0, 1.6, 0))]})
+    # 7. the second phase (29/11, Alexandre: at 40% of his life): he stops and stands his ground, the sword lowered at
+    # his side, the fire gathering round him (breathing hard); he takes the cigar from his mouth (left hand, 26), looks
+    # at it, raises it and throws it down before him (released at 46; it bursts on the ground); then he erupts, arms
+    # out, chest up, roaring (52..70: flames from all over him, his life back to 80%), and falls back into his guard
+    brace = P(pelvis=(0, 0.0, 0), torso=(0.12, 0.0, 0), chest=(0.1, 0.0, 0), head=(0.25, 0.0, 0),
+              arm_r=(0.05, 0.05, 0.3), forearm_r=(-0.35, 0, 0), hand_r=(1.25, -0.3, 0.2), arm_l=(0.02, 0, -0.18), forearm_l=(-0.35, 0, 0), hand_l=(0, 0, 0),
+              thigh_r=(-0.15, 0.1, 0.16), shin_r=(0.3, 0, 0), foot_r=(-0.15, 0, 0), thigh_l=(0.1, -0.1, -0.16), shin_l=(0.3, 0, 0), foot_l=(-0.2, 0, 0))
+    breathe = P(brace, chest=(-0.06, 0.0, 0), head=(0.12, 0.0, 0), shoulder_r=(0, 0, 0.06), shoulder_l=(0, 0, -0.06))
+    take = with_solved(P(brace, head=(0.05, 0.12, 0)), TAKE)
+    look_c = P(brace, head=(0.38, 0.3, 0), arm_l=(-0.75, 0.35, 0.05), forearm_l=(-1.35, 0, 0), hand_l=(0.2, 0, 0.3))
+    wind_c = P(brace, torso=(0.0, 0.25, 0), chest=(-0.08, 0.2, 0), head=(0.1, -0.1, 0),
+               arm_l=(-2.6, 0.3, -0.35), forearm_l=(-1.0, 0, 0), hand_l=(0.4, 0, 0))
+    throw_c = P(brace, torso=(0.25, -0.15, 0), chest=(0.15, -0.12, 0), head=(0.3, 0.15, 0),
+                arm_l=(-0.65, -0.1, -0.12), forearm_l=(-0.15, 0, 0), hand_l=(-0.3, 0, 0))
+    erupt = P(pelvis=(0, 0.0, 0), torso=(-0.12, 0.0, 0), chest=(-0.22, 0.0, 0), head=(-0.45, 0.0, 0),
+              arm_r=(-0.35, -0.15, 1.05), forearm_r=(-0.3, 0, 0), hand_r=(1.0, -0.6, 0.2), arm_l=(-0.35, 0.15, -1.05), forearm_l=(-0.3, 0, 0),
+              hand_l=(0, 0, 0), shoulder_r=(0, 0, 0.12), shoulder_l=(0, 0, -0.12),
+              thigh_r=(-0.3, 0.1, 0.2), shin_r=(0.5, 0, 0), foot_r=(-0.2, 0, 0), thigh_l=(0.15, -0.1, -0.2), shin_l=(0.5, 0, 0), foot_l=(-0.35, 0, 0))
+    roar = P(erupt, chest=(-0.28, 0.0, 0), head=(-0.55, 0.0, 0), arm_r=(-0.45, -0.2, 1.15), arm_l=(-0.45, 0.2, -1.15))
+    anim("phase2", 84, False, k([(0, stance()), (6, brace), (12, breathe), (18, brace), (21, breathe), (26, take), (30, take),
+                                 (36, look_c), (42, wind_c), (44, wind_c), (47, throw_c), (51, throw_c), (55, erupt), (62, roar),
+                                 (70, roar), (84, stance())]),
+         {"pelvis": [(0, (0, 1.6, 0)), (6, (0, 1.0, 0)), (47, (0, 1.6, 0)), (55, (0, 3.5, 0)), (70, (0, 3.5, 0)), (84, (0, 1.6, 0))]})
     # hurt and death: the Lord's (a jolt; he staggers, drops to one knee planting the sword, slumps), on his bones
     ms.build_anims()
     for n in ("hurt", "death"):
@@ -185,7 +231,7 @@ def build_anims():
         anim(n, a["length"], a["loop"], {b: v for b, v in a["keys"].items() if b in BONES},
              {b: v for b, v in a["offs"].items() if b in BONES})
     # his pelvis drops are the Lord's scaled to his size (the walks' come from his own legs)
-    for n in ("stance", "turn_draw", "sheathe", "cleave", "backhand", "sweep", "lava_bite", "flame_tide", "inferno", "death"):
+    for n in ("stance", "turn_draw", "sheathe", "cleave", "backhand", "sweep", "lava_bite", "flame_tide", "inferno", "phase2", "death"):
         a = ANIMS[n]
         a["offs"]["pelvis"] = [(t, (v[0], v[1] * PX, v[2])) for t, v in a["offs"]["pelvis"]]
 
@@ -199,7 +245,7 @@ def pose_at(name, t):
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ORDER = ["idle", "walk", "advance", "stance", "turn_draw", "sheathe", "cleave", "backhand", "sweep", "lava_bite",
-         "flame_tide", "inferno", "hurt", "death"]
+         "flame_tide", "inferno", "hurt", "death", "phase2"]
 
 
 def java_anims():

@@ -38,7 +38,10 @@ import java.util.UUID;
  * not outlive a reload. Who it spares is the Admiral's choice (AdmiralEntity.isFoeToHit).
  */
 public class AdmiralFireEntity extends Entity {
-    public static final int GROUND = 0, GEYSER = 1, RING = 2;
+    public static final int GROUND = 0, GEYSER = 1, RING = 2, CIGAR = 3;
+    /** The thrown cigar: its flight (ticks) and its fall. */
+    public static final int CIGAR_FLIGHT = 5;
+    private static final double CIGAR_G = 0.08;
     private static final EntityDataAccessor<Byte> KIND = SynchedEntityData.defineId(AdmiralFireEntity.class, EntityDataSerializers.BYTE);
     private static final EntityDataAccessor<Integer> LIFE = SynchedEntityData.defineId(AdmiralFireEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Float> SIZE = SynchedEntityData.defineId(AdmiralFireEntity.class, EntityDataSerializers.FLOAT);
@@ -64,6 +67,25 @@ public class AdmiralFireEntity extends Entity {
         f.entityData.set(KIND, (byte) kind);
         f.entityData.set(LIFE, life);
         f.entityData.set(SIZE, size);
+        admiral.level().addFreshEntity(f);
+        return f;
+    }
+
+    /**
+     * The cigar the Admiral throws down when his second phase begins: from his hand to the ground before him in five
+     * ticks (the client flies it the same way, from the velocity it is sent with), and it bursts there.
+     */
+    public static AdmiralFireEntity throwCigar(LivingEntity admiral, Vec3 from, Vec3 land, float damage) {
+        AdmiralFireEntity f = new AdmiralFireEntity(ThievesTides.ADMIRAL_FIRE.get(), admiral.level());
+        f.owner = admiral.getUUID();
+        f.damage = damage;
+        f.moveTo(from.x, from.y, from.z, 0.0F, 0.0F);
+        f.entityData.set(KIND, (byte) CIGAR);
+        f.entityData.set(LIFE, CIGAR_FLIGHT + 2);
+        f.entityData.set(SIZE, 0.2F);
+        Vec3 g = ground(admiral.level(), land.x, land.y, land.z);
+        double ly = g != null ? g.y : land.y;
+        f.setDeltaMovement((land.x - from.x) / CIGAR_FLIGHT, (ly - from.y + CIGAR_G * 10.0) / CIGAR_FLIGHT, (land.z - from.z) / CIGAR_FLIGHT);
         admiral.level().addFreshEntity(f);
         return f;
     }
@@ -98,6 +120,10 @@ public class AdmiralFireEntity extends Entity {
     public void tick() {
         super.tick();
         int kind = kind();
+        if (kind == CIGAR) {
+            cigarTick();
+            return;
+        }
         if (level().isClientSide) {
             clientEffects(kind);
             return;
@@ -139,6 +165,40 @@ public class AdmiralFireEntity extends Entity {
             float s = size();
             burn(admiral, by, new AABB(getX() - s, getY() - 0.3, getZ() - s, getX() + s, getY() + 1.4, getZ() + s), Math.min(damage, 4.0F), 0.0, 3);
         }
+    }
+
+    private void cigarTick() {
+        Vec3 v = getDeltaMovement();
+        setPos(getX() + v.x, getY() + v.y, getZ() + v.z);
+        setDeltaMovement(v.x, v.y - CIGAR_G, v.z);
+        if (level().isClientSide) {
+            level().addParticle(ParticleTypes.SMOKE, getX(), getY(), getZ(), 0.0, 0.02, 0.0);
+            level().addParticle(ParticleTypes.SMALL_FLAME, getX(), getY(), getZ(), 0.0, 0.0, 0.0);
+            return;
+        }
+        if (tickCount < CIGAR_FLIGHT) return;
+        // the burst
+        Entity by = owner == null ? null : ((ServerLevel) level()).getEntity(owner);
+        AdmiralEntity admiral = by instanceof AdmiralEntity a ? a : null;
+        playSound(SoundEvents.GENERIC_EXPLODE, 1.3F, 1.25F);
+        playSound(SoundEvents.FIRECHARGE_USE, 1.4F, 0.6F);
+        if (level() instanceof ServerLevel server) {
+            server.sendParticles(ParticleTypes.EXPLOSION, getX(), getY() + 0.3, getZ(), 2, 0.3, 0.2, 0.3, 0.0);
+            server.sendParticles(ParticleTypes.FLAME, getX(), getY() + 0.3, getZ(), 50, 0.4, 0.3, 0.4, 0.15);
+            server.sendParticles(ParticleTypes.LAVA, getX(), getY() + 0.3, getZ(), 10, 0.3, 0.2, 0.3, 0.0);
+        }
+        for (LivingEntity e : level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(2.5, 1.5, 2.5), e -> e.isAlive() && e != by)) {
+            if (admiral != null ? !admiral.isFoeToHit(e) : e instanceof NavyEntity) continue;
+            if (e instanceof net.minecraft.world.entity.player.Player p && (p.isCreative() || p.isSpectator())) continue;
+            if (e.hurt(src(by), damage)) {
+                Vec3 to = e.position().subtract(position());
+                double d = Math.max(0.1, Math.sqrt(to.x * to.x + to.z * to.z));
+                e.knockback(1.0, -to.x / d, -to.z / d);
+                e.setSecondsOnFire(4);
+            }
+        }
+        if (admiral != null) set(admiral, GROUND, position(), 60, 1.0F, 4.0F);
+        discard();
     }
 
     private net.minecraft.world.damagesource.DamageSource src(@Nullable Entity by) {

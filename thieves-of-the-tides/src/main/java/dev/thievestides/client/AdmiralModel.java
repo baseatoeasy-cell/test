@@ -25,7 +25,8 @@ public class AdmiralModel extends EntityModel<AdmiralEntity> {
     private final float[] base, baseOff, tmp, tmpOff, tmpA, tmpOffA;
     private final int[] animBone;
     private final boolean[] upper;
-    private final int pelvis, torso, chest, neck, head, armR, armL, shoulderR, shoulderL, thighR, thighL, sabre, hilt, palmR, fistR, cigar;
+    private final int pelvis, torso, chest, neck, head, armR, armL, shoulderR, shoulderL, thighR, thighL, sabre, hilt, palmR, fistR, cigar, cigarHeld;
+    private final int[] bodyBone;
     private final int[] panels = new int[12], sleeves = new int[4];
     private final float[] skin, world, skinned;
 
@@ -67,6 +68,9 @@ public class AdmiralModel extends EntityModel<AdmiralEntity> {
         palmR = mesh.bone("palm_r");
         fistR = mesh.bone("fist_r");
         cigar = mesh.bone("cigar");
+        cigarHeld = mesh.bone("cigar_held");
+        bodyBone = new int[AdmiralPoints.BODY_BONES.length];
+        for (int i = 0; i < bodyBone.length; i++) bodyBone[i] = mesh.bone(AdmiralPoints.BODY_BONES[i]);
         for (int p = 0; p < 4; p++) for (int k = 0; k < 3; k++) panels[p * 3 + k] = mesh.bone("coat_" + AdmiralCloth.PANELS[p] + "_" + k);
         for (int s = 0; s < 2; s++) for (int k = 0; k < 2; k++) sleeves[s * 2 + k] = mesh.bone("sleeve_" + (s == 0 ? "r" : "l") + "_" + k);
         skin = new float[n * 12];
@@ -259,6 +263,10 @@ public class AdmiralModel extends EntityModel<AdmiralEntity> {
         shown[hilt] = !inHand;
         if (palmR >= 0) shown[palmR] = !inHand;
         if (fistR >= 0) shown[fistR] = inHand;
+        // the cigar: in his mouth, in his left hand (the second phase), thrown
+        int cs = e.cigarState(partial);
+        if (cigar >= 0) shown[cigar] = cs == 0;
+        if (cigarHeld >= 0) shown[cigarHeld] = cs == 1;
 
         // ---- the coat
         float lean = rot[pelvis * 3] + rot[torso * 3] + rot[chest * 3];
@@ -358,6 +366,18 @@ public class AdmiralModel extends EntityModel<AdmiralEntity> {
 
     float[] bladeLine() {
         return carried(sabre, AdmiralPoints.BLADE);
+    }
+
+    /** The points the flames come out of in his second phase (model space, blocks). */
+    float[] bodyFlames() {
+        float[] out = new float[AdmiralPoints.BODY.length];
+        float[] one = new float[3];
+        for (int i = 0; i < bodyBone.length; i++) {
+            System.arraycopy(AdmiralPoints.BODY, i * 3, one, 0, 3);
+            float[] p = carried(bodyBone[i], one);
+            System.arraycopy(p, 0, out, i * 3, 3);
+        }
+        return out;
     }
 
     float[] cigarTip() {

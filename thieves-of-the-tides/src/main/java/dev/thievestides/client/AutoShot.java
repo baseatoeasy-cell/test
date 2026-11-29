@@ -120,6 +120,7 @@ public final class AutoShot {
                         if (fc != null) p.teleportTo(level, fc[0], fc[1], fc[2], (float) fc[3], (float) fc[4]);
                         else p.teleportTo(level, origin.getX() + 0.5 + s.dx(), origin.getY() + s.dy(), origin.getZ() + 0.5 + s.dz(), s.yaw(), s.pitch());
                     });
+                    mc.options.hideGui = !s.name().startsWith("bar_");
                     state = 3;
                     wait = s.settle();
                 }
@@ -488,6 +489,21 @@ public final class AutoShot {
                 () -> admiralDoes(dev.thievestides.entity.AdmiralEntity.LAVA_BITE, false), 9));
         shots.add(new Shot("admiral_bite_trail", 9.0, 1.5, az + 3.5, 90.0F, 4.0F, 18000L,
                 () -> admiralDoes(dev.thievestides.entity.AdmiralEntity.LAVA_BITE, false), 22));
+        // the second phase: the fire gathering, the cigar in his hand, the eruption, burning for good; his bar and his line
+        shots.add(new Shot("admiral_phase2_gather", 6.0, 1.0, az + 6.0, 135.0F, 0.0F, 18000L, () -> {
+            admiralDoes(-1, false);
+            if (admiral != null) admiral.forcePhase2();
+        }, 24));
+        shots.add(new Shot("admiral_phase2_cigar", 3.0, 2.2, az + 3.5, 140.0F, 6.0F, 18000L,
+                () -> admiralDoes(dev.thievestides.entity.AdmiralEntity.PHASE2, false), 40));
+        shots.add(new Shot("admiral_phase2_erupt", 6.0, 1.0, az + 7.0, 140.0F, 0.0F, 18000L,
+                () -> admiralDoes(dev.thievestides.entity.AdmiralEntity.PHASE2, false), 60));
+        shots.add(new Shot("admiral_phase2_burning", 1.5, 1.0, az + 7.5, 168.0F, 0.0F, 18000L, null, 90));
+        shots.add(new Shot("admiral_phase2_day", 5.8, 1.0, az + 6.2, 137.0F, 0.0F, 6000L, null, 30));
+        shots.add(new Shot("bar_bosses", 2.0, 1.0, az - 12.0, 180.0F, 0.0F, 6000L, () -> {
+            if (admiral != null) admiral.sayForShow("life40");
+            if (lord != null) lord.sayForShow("taunt.1");
+        }, 30));
         shots.add(new Shot("admiral_tide_raise", 9.0, 1.5, az + 4.0, 90.0F, 2.0F, 18000L,
                 () -> admiralDoes(dev.thievestides.entity.AdmiralEntity.FLAME_TIDE, false), 12));
         shots.add(new Shot("admiral_tide_geysers", 10.0, 2.0, az + 5.0, 90.0F, 6.0F, 18000L,
