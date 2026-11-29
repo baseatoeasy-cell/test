@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "item": "minecraft:blaze_powder"
+    },
+    "title": {
+      "translate": "advancements.thieves_tides.admiral_slain.title"
+    },
+    "description": {
+      "translate": "advancements.thieves_tides.admiral_slain.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "admiral": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "thieves_tides:admiral"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "parent": "thieves_tides:admiral_duel",
+  "rewards": {
+    "experience": 1000
+  }
+}

@@ -708,6 +708,21 @@ L.update({
     "commands.thieves_tides.sealord.spawned": ('The Lord of the Seas stands before you (calm: /tides sealord calm off to let him fight).', "Le Seigneur des Mers se dresse devant toi (calme : /tides sealord calm off pour qu'il se batte)."),
     "commands.thieves_tides.sealord.none": ('No Lord of the Seas within 64 blocks.', 'Aucun Seigneur des Mers à moins de 64 blocs.'),
     "commands.thieves_tides.sealord.done": ('Done.', "C'est fait."),
+    "entity.thieves_tides.admiral": ('The Admiral, "Mad Dog"', "L'Amiral, « le Chien fou »"),
+    "item.thieves_tides.admiral_spawn_egg": ('Admiral Spawn Egg', "Œuf d'apparition de l'Amiral"),
+    "entity.thieves_tides.admiral_fire": ("Admiral's Fire", "Feu de l'Amiral"),
+    "commands.thieves_tides.admiral.spawned": ('The Admiral stands before you (calm: /tides admiral calm off to let him fight).', "L'Amiral se dresse devant toi (calme : /tides admiral calm off pour qu'il se batte)."),
+    "commands.thieves_tides.admiral.none": ('No Admiral within 64 blocks.', 'Aucun Amiral à moins de 64 blocs.'),
+    "advancements.thieves_tides.admiral_seen.title": ('The Mad Dog', 'Le Chien fou'),
+    "advancements.thieves_tides.admiral_seen.description": ('Be there when the Admiral draws his sword of fire', "Sois là quand l'Amiral dégaine son épée de feu"),
+    "advancements.thieves_tides.admiral_duel.title": ('Steel Against Fire', 'Le fer contre le feu'),
+    "advancements.thieves_tides.admiral_duel.description": ('Fight the Admiral', "Affronte l'Amiral"),
+    "advancements.thieves_tides.admiral_inferno.title": ('Through the Circle of Fire', 'À travers le cercle de feu'),
+    "advancements.thieves_tides.admiral_inferno.description": ("Survive the Admiral's Inferno Circle", "Survis au Cercle infernal de l'Amiral"),
+    "advancements.thieves_tides.admiral_burned.title": ('Burnt to Ashes', 'Réduit en cendres'),
+    "advancements.thieves_tides.admiral_burned.description": ('Be killed by the Admiral', "Fais-toi tuer par l'Amiral"),
+    "advancements.thieves_tides.admiral_slain.title": ('The Mad Dog Is Put Down', 'Le Chien fou est abattu'),
+    "advancements.thieves_tides.admiral_slain.description": ('Kill the Admiral', "Tue l'Amiral"),
     "block.thieves_tides.copix_throne": ("Copix's Throne", 'Trône de Copix'),
     "gui.thieves_tides.logbook.page1": ("⚓ The Navy's Esteem", "⚓ L'estime de la Marine"),
     "gui.thieves_tides.logbook.page2": ("☠ The Brethren of the Coast", "☠ Les Frères de la Côte"),
@@ -1039,6 +1054,19 @@ adv("lord_captured", M + "lord_wheel", "challenge", M + "lord_flagship", 1000)
 adv("lord_hunted", "minecraft:wither_rose", "task", M + "copix_slain", 50)
 adv("lord_found", M + "lord_wheel", "goal", M + "lord_hunted", 100)
 adv("lord_escaped", "minecraft:feather", "challenge", M + "lord_found", 300)
+
+
+# The Admiral, "the Mad Dog"
+def admiral_pred(trigger):
+    return {"admiral": {"trigger": trigger, "conditions": {"entity": [{"condition": "minecraft:entity_properties", "entity": "this",
+                                                                       "predicate": {"type": M + "admiral"}}]}}}
+
+
+adv("admiral_seen", "minecraft:blaze_rod", "task", M + "root", 30)
+adv("admiral_duel", "minecraft:fire_charge", "task", M + "admiral_seen", 50)
+adv("admiral_inferno", "minecraft:magma_cream", "goal", M + "admiral_duel", 120)
+adv("admiral_burned", "minecraft:charcoal", "task", M + "admiral_duel", 20, admiral_pred("minecraft:entity_killed_player"))
+adv("admiral_slain", "minecraft:blaze_powder", "challenge", M + "admiral_duel", 1000, admiral_pred("minecraft:player_killed_entity"))
 # the tavern's furniture and Copix's throne
 adv("tavern_furniture", M + "tavern_chair", "task", M + "tortuga", 10,
     {"made": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": [M + "tavern_table", M + "tavern_chair", M + "tavern_bench", M + "bar_stool"]}]}}})

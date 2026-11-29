@@ -70,7 +70,7 @@ def blocks():
     w(os.path.join(A, "blockstates", "treasure_pile.json"), {"variants": variants})
     w(os.path.join(A, "models", "item", "treasure_pile.json"), {"parent": M + "block/treasure_pile_2"})
 
-    for egg in ("copix_spawn_egg", "tortuga_trader_spawn_egg", "sea_lord_spawn_egg"):
+    for egg in ("copix_spawn_egg", "tortuga_trader_spawn_egg", "sea_lord_spawn_egg", "admiral_spawn_egg"):
         w(os.path.join(A, "models", "item", egg + ".json"), {"parent": "minecraft:item/template_spawn_egg"})
 
 

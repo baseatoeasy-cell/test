@@ -113,11 +113,16 @@ public final class SeaLordMesh {
     }
 
     public static SeaLordMesh load() {
-        try (InputStream raw = Minecraft.getInstance().getResourceManager().open(FILE);
+        return load(FILE);
+    }
+
+    /** Another mesh of the same format (the Admiral's, tools/blender/admiral_export.py). */
+    public static SeaLordMesh load(ResourceLocation file) {
+        try (InputStream raw = Minecraft.getInstance().getResourceManager().open(file);
              DataInputStream in = new DataInputStream(new GZIPInputStream(raw))) {
             return new SeaLordMesh(in);
         } catch (IOException e) {
-            throw new IllegalStateException("cannot read " + FILE, e);
+            throw new IllegalStateException("cannot read " + file, e);
         }
     }
 }

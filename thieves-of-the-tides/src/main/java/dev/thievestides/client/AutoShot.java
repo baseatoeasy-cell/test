@@ -48,7 +48,9 @@ public final class AutoShot {
     private final List<Shot> shots = new ArrayList<>();
     private int ticks, state, index, wait;
     private BlockPos origin;
-    private SeaLordEntity lord, walker;
+    private SeaLordEntity lord;
+    /** The Admiral (29/11): his pictures; the film's walker. */
+    private dev.thievestides.entity.AdmiralEntity admiral, walker;
     /** The film: its clock (ticks), its frame count, the walker's path (x at each tick of the film, by integrating the speed). */
     private double filmT;
     private int frame;
@@ -155,7 +157,7 @@ public final class AutoShot {
                     if (--wait > 0) return;
                     if (walker != null && mc.level != null) {
                         var e = mc.level.getEntity(walker.getId());
-                        if (e instanceof SeaLordEntity c) walker = c;
+                        if (e instanceof dev.thievestides.entity.AdmiralEntity c) walker = c;
                     }
                     if (walker == null || walker.level() != mc.level) {
                         quit(mc, "the walker never showed up");
@@ -205,17 +207,20 @@ public final class AutoShot {
         }
     }
 
-    /** His speed in blocks a tick at tick t of the film: standing, walking, running, stopping, standing. */
+    /** The Admiral's speed in blocks a tick at tick t of the film: standing, his patrol step, then (the sword out at
+     *  tick 118) closing in, stopping, his guard. */
     static double filmSpeed(double t) {
-        double walk = 0.105, run = 0.28;
-        if (t < 40) return 0.0;
-        if (t < 55) return walk * smooth((t - 40) / 15.0);
-        if (t < 110) return walk;
-        if (t < 125) return walk + (run - walk) * smooth((t - 110) / 15.0);
-        if (t < 175) return run;
-        if (t < 192) return run * (1.0 - smooth((t - 175) / 17.0));
+        double walk = 0.0725, advance = 0.15;
+        if (t < 30) return 0.0;
+        if (t < 45) return walk * smooth((t - 30) / 15.0);
+        if (t < 112) return walk;
+        if (t < 130) return walk + (advance - walk) * smooth((t - 112) / 18.0);
+        if (t < 185) return advance;
+        if (t < 200) return advance * (1.0 - smooth((t - 185) / 15.0));
         return 0.0;
     }
+
+    static final double FILM_DRAW = 118.0;
 
     private static double smooth(double u) {
         u = Math.max(0.0, Math.min(1.0, u));
@@ -239,7 +244,7 @@ public final class AutoShot {
             level.setDayTime(6000L);
             level.getEntities(net.minecraft.world.entity.EntityType.SLIME, e -> true).forEach(net.minecraft.world.entity.Entity::discard);
             if (lord != null) lord.setAura(1);
-            SeaLordEntity w = ThievesTides.SEA_LORD.get().create(level);
+            dev.thievestides.entity.AdmiralEntity w = ThievesTides.ADMIRAL.get().create(level);
             place(level, w, origin.getX() + 0.5 + FILM_X0, origin.getY(), origin.getZ() + 0.5 + FILM_Z);
             w.setYRot(-90.0F);
             w.setYBodyRot(-90.0F);
@@ -267,8 +272,9 @@ public final class AutoShot {
             int whole = (int) Math.floor(filmT);
             pausePartial.setFloat(mc, (float) (filmT - whole));
             double x = origin.getX() + 0.5 + FILM_X0 + filmX(filmT), y = origin.getY(), z = origin.getZ() + 0.5 + FILM_Z;
-            SeaLordEntity e = walker;
+            dev.thievestides.entity.AdmiralEntity e = walker;
             e.tickCount = whole;
+            if (filmT >= FILM_DRAW && !e.drawn()) e.setDrawnForFilm(true);
             e.setPos(x, y, z);
             e.xo = e.xOld = x;
             e.yo = e.yOld = y;
@@ -338,6 +344,9 @@ public final class AutoShot {
         CopixEntity sitter = ThievesTides.COPIX.get().create(level);
         place(level, sitter, seat.getX() + 0.5, seat.getY(), seat.getZ() + 1.5);
         SeatEntity.sit(sitter, seat);
+        // the Admiral (29/11), 34 blocks south of the spawn, facing south
+        admiral = ThievesTides.ADMIRAL.get().create(level);
+        place(level, admiral, origin.getX() + 0.5, origin.getY(), origin.getZ() + ADM_Z + 0.5);
         // the Lord's tricorne worn: a zombie and an armour stand, 12 blocks west of the Lord
         net.minecraft.world.entity.monster.Zombie hatZombie = net.minecraft.world.entity.EntityType.ZOMBIE.create(level);
         place(level, hatZombie, origin.getX() - 11.5, origin.getY(), origin.getZ() + 12.5);
@@ -406,6 +415,19 @@ public final class AutoShot {
         level.addFreshEntity(mob);
     }
 
+    static final int ADM_Z = 34;
+
+    /** The Admiral back on his spot, facing south, then a move (or none: -1). */
+    private void admiralDoes(int action, boolean draw) {
+        if (admiral == null) return;
+        admiral.teleportTo(origin.getX() + 0.5, origin.getY(), origin.getZ() + ADM_Z + 0.5);
+        admiral.setYRot(0.0F);
+        admiral.setYBodyRot(0.0F);
+        admiral.setYHeadRot(0.0F);
+        if (draw && !admiral.drawn()) admiral.play(dev.thievestides.entity.AdmiralEntity.TURN_DRAW);
+        else if (action >= 0) admiral.play(action);
+    }
+
     /** The camera: (offset from the world's spawn, then yaw and pitch); the Lord stands at +12 south of it, Copix 4 east of him. */
     private void plan() {
         double lx = 2.0, lz = 12.0;          // between the two
@@ -441,6 +463,35 @@ public final class AutoShot {
             }
         }, 30));
         shots.add(new Shot("lord_drink_throw", 7.0, 3.0, 12.0 + 7.0, 135.0F, 0.0F, 6000L, null, 25));
+        // the Admiral: around him sheathed (day), his face and cigar, drawn at night (the sword of fire), his moves
+        double az = ADM_Z;
+        shots.add(new Shot("admiral_front", 0.0, 1.0, az + 8.0, 180.0F, 0.0F, 6000L, null));
+        shots.add(new Shot("admiral_34", 5.8, 1.0, az + 6.2, 137.0F, 0.0F, 6000L, null));
+        shots.add(new Shot("admiral_side", -8.0, 1.0, az, -90.0F, 0.0F, 6000L, null));
+        shots.add(new Shot("admiral_back", 0.0, 1.0, az - 8.0, 0.0F, 0.0F, 6000L, null));
+        shots.add(new Shot("admiral_back_34", -5.5, 1.0, az - 6.0, -42.0F, 0.0F, 6000L, null));
+        shots.add(new Shot("admiral_face", 0.4, 2.45, az + 2.6, 172.0F, 2.0F, 6000L, null));
+        shots.add(new Shot("admiral_night_drawn", 1.5, 1.0, az + 7.5, 168.0F, 0.0F, 18000L, () -> admiralDoes(-1, true)));
+        shots.add(new Shot("admiral_night_34", -5.5, 1.4, az + 5.5, -135.0F, 0.0F, 18000L, null));
+        shots.add(new Shot("admiral_day_drawn", 1.5, 1.0, az + 7.5, 168.0F, 0.0F, 6000L, null));
+        shots.add(new Shot("admiral_cleave_wind", 6.0, 1.0, az + 5.0, 130.0F, 0.0F, 6000L,
+                () -> admiralDoes(dev.thievestides.entity.AdmiralEntity.CLEAVE, false), 10));
+        shots.add(new Shot("admiral_cleave_hit", 6.0, 1.0, az + 5.0, 130.0F, 0.0F, 6000L,
+                () -> admiralDoes(dev.thievestides.entity.AdmiralEntity.CLEAVE, false), 13));
+        shots.add(new Shot("admiral_sweep", 6.0, 1.0, az + 5.0, 130.0F, 0.0F, 6000L,
+                () -> admiralDoes(dev.thievestides.entity.AdmiralEntity.SWEEP, false), 8));
+        shots.add(new Shot("admiral_bite_coil", 8.0, 1.0, az + 2.5, 90.0F, 0.0F, 18000L,
+                () -> admiralDoes(dev.thievestides.entity.AdmiralEntity.LAVA_BITE, false), 9));
+        shots.add(new Shot("admiral_bite_trail", 9.0, 1.5, az + 3.5, 90.0F, 4.0F, 18000L,
+                () -> admiralDoes(dev.thievestides.entity.AdmiralEntity.LAVA_BITE, false), 22));
+        shots.add(new Shot("admiral_tide_raise", 9.0, 1.5, az + 4.0, 90.0F, 2.0F, 18000L,
+                () -> admiralDoes(dev.thievestides.entity.AdmiralEntity.FLAME_TIDE, false), 12));
+        shots.add(new Shot("admiral_tide_geysers", 10.0, 2.0, az + 5.0, 90.0F, 6.0F, 18000L,
+                () -> admiralDoes(dev.thievestides.entity.AdmiralEntity.FLAME_TIDE, false), 22));
+        shots.add(new Shot("admiral_inferno", 0.0, 3.0, az + 10.0, 180.0F, 14.0F, 18000L,
+                () -> admiralDoes(dev.thievestides.entity.AdmiralEntity.INFERNO, false), 14));
+        shots.add(new Shot("admiral_inferno_day", 0.0, 3.0, az + 10.0, 180.0F, 14.0F, 6000L,
+                () -> admiralDoes(dev.thievestides.entity.AdmiralEntity.INFERNO, false), 15));
         // the flagship (bow east): broadside, from the bow quarter, at night (the ghostly sea), the Lord at his wheel
         // (she is put to sea when the camera gets there: her chunks were only loaded for the water before)
         shots.add(new Shot("flagship_side", 0.0, SEA - origin.getY() + 24.0, FLAG_Z + 68.0, 180.0F, 10.0F, 6000L, () -> {

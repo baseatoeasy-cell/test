@@ -84,6 +84,8 @@ public final class ClientSetup {
         event.registerEntityRenderer(ThievesTides.CABARET_ARTIST.get(), ArtistRenderer::new);
         event.registerEntityRenderer(ThievesTides.SEA_LORD.get(), SeaLordRenderer::new);
         event.registerEntityRenderer(ThievesTides.WATER_BLADE.get(), WaterBladeRenderer::new);
+        event.registerEntityRenderer(ThievesTides.ADMIRAL.get(), AdmiralRenderer::new);
+        event.registerEntityRenderer(ThievesTides.ADMIRAL_FIRE.get(), AdmiralFireRenderer::new);
         event.registerEntityRenderer(ThievesTides.THROWN_KEG.get(), ThrownKegRenderer::new);
         event.registerEntityRenderer(ThievesTides.TORTUGA_TRADER.get(), ctx -> new SeafarerRenderer<>(ctx, "pirate", SeafarerMeshes.PIRATE_FLAGS, 1.0F));
         for (ShipClass cls : ShipClass.values()) event.registerEntityRenderer(ThievesTides.ship(cls), ShipRenderer::new);

@@ -444,4 +444,106 @@ public class TidesGameTests {
         basin(h, true);
         overboard(h, 9, 8);
     }
+
+    // ------------------------------------------------------------------ the Admiral, "the Mad Dog"
+
+    private static java.util.List<dev.thievestides.entity.AdmiralFireEntity> fires(GameTestHelper h, net.minecraft.world.entity.Entity near, int kind) {
+        return h.getLevel().getEntitiesOfClass(dev.thievestides.entity.AdmiralFireEntity.class, near.getBoundingBox().inflate(20.0), f -> f.kind() == kind);
+    }
+
+    /**
+     * The Admiral: draws (the sword out at its tick), the Lava Bite carries him forward and leaves fire on the ground, the
+     * Flame Tide sends out its geysers, the Inferno Circle its ring; a marine beside him is never burnt; he dies on his
+     * knees, his fire going out with him after 3 seconds.
+     */
+    @GameTest(template = "test_basin", timeoutTicks = 400)
+    public static void admiralFireMovesAndDies(GameTestHelper h) {
+        for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) h.setBlock(x, 0, z, Blocks.STONE);
+        dev.thievestides.entity.AdmiralEntity adm = h.spawn(ThievesTides.ADMIRAL.get(), 2.5F, 1.0F, 8.5F);
+        var marine = h.spawn(ThievesTides.MARINE.get(), 4.5F, 1.0F, 11.5F);
+        marine.setNoAi(true);
+        adm.setNoAi(true);
+        adm.setCalm(true);
+        Runnable face = () -> {
+            adm.setYRot(-90.0F);
+            adm.yBodyRot = -90.0F;
+            adm.setYHeadRot(-90.0F);
+        };
+        double[] x0 = {0};
+        h.runAtTickTime(2, () -> {
+            face.run();
+            h.assertFalse(adm.drawn() || adm.swordInHand(0.0F), "the sword should start in its scabbard");
+            adm.play(dev.thievestides.entity.AdmiralEntity.TURN_DRAW);
+        });
+        h.runAtTickTime(8, () -> h.assertFalse(adm.swordInHand(0.0F), "the sword is out before his hand reaches it"));
+        h.runAtTickTime(14, () -> h.assertTrue(adm.swordInHand(0.0F) && adm.fury(0.0F) > 0.0F, "the sword is not out and burning"));
+        h.runAtTickTime(32, () -> {
+            h.assertTrue(adm.drawn() && adm.action() < 0, "the draw did not end with the sword out");
+            face.run();
+            x0[0] = adm.getX();
+            adm.play(dev.thievestides.entity.AdmiralEntity.LAVA_BITE);
+        });
+        h.runAtTickTime(66, () -> {
+            h.assertTrue(adm.action() < 0, "the Lava Bite did not end");
+            h.assertTrue(adm.getX() - x0[0] > 3.0, "the Lava Bite did not carry him forward: " + (adm.getX() - x0[0]));
+            h.assertTrue(fires(h, adm, dev.thievestides.entity.AdmiralFireEntity.GROUND).size() >= 3, "no fire left on the ground behind him");
+            adm.teleportTo(adm.getX() - 4.0, adm.getY(), adm.getZ());
+            face.run();
+            adm.play(dev.thievestides.entity.AdmiralEntity.FLAME_TIDE);
+        });
+        h.runAtTickTime(100, () -> {
+            h.assertTrue(fires(h, adm, dev.thievestides.entity.AdmiralFireEntity.GEYSER).size() >= 4, "the Flame Tide sent out no geysers");
+            adm.play(dev.thievestides.entity.AdmiralEntity.INFERNO);
+        });
+        h.runAtTickTime(116, () -> h.assertTrue(fires(h, adm, dev.thievestides.entity.AdmiralFireEntity.RING).size() == 1, "no ring of fire"));
+        h.runAtTickTime(160, () -> {
+            h.assertTrue(marine.getHealth() >= marine.getMaxHealth() && !marine.isOnFire(), "the marine beside him was burnt");
+            h.assertTrue(adm.action() < 0, "the Inferno Circle did not end");
+            adm.kill();
+        });
+        h.runAtTickTime(200, () -> h.assertTrue(!adm.isAlive() && !adm.isRemoved(), "he should still be kneeling, dying"));
+        h.runAtTickTime(240, () -> {
+            h.assertTrue(adm.isRemoved(), "he should be gone");
+            h.succeed();
+        });
+    }
+
+    /**
+     * The Admiral goes for a pirate on sight (no target given), draws, chains his moves without sticking in one or
+     * gliding while planted, and cuts him down.
+     */
+    @GameTest(template = "test_basin", timeoutTicks = 600)
+    public static void admiralHuntsAPirate(GameTestHelper h) {
+        for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) h.setBlock(x, 0, z, Blocks.STONE);
+        dev.thievestides.entity.AdmiralEntity adm = h.spawn(ThievesTides.ADMIRAL.get(), 2.5F, 1.0F, 2.5F);
+        PirateEntity pirate = h.spawn(ThievesTides.PIRATE.get(), 12.5F, 1.0F, 12.5F);
+        int[] actionTicks = {0, -1};
+        double[] last = {adm.getX(), adm.getZ()};
+        boolean[] drew = {false};
+        java.util.Set<Integer> carried = java.util.Set.of(dev.thievestides.entity.AdmiralEntity.CLEAVE, dev.thievestides.entity.AdmiralEntity.BACKHAND,
+                dev.thievestides.entity.AdmiralEntity.SWEEP, dev.thievestides.entity.AdmiralEntity.LAVA_BITE, dev.thievestides.entity.AdmiralEntity.FLAME_TIDE);
+        h.onEachTick(() -> {
+            double dx = adm.getX() - last[0], dz = adm.getZ() - last[1];
+            double step = Math.sqrt(dx * dx + dz * dz);
+            int a = adm.action();
+            if (a == dev.thievestides.entity.AdmiralEntity.TURN_DRAW) drew[0] = true;
+            if (a >= 0) {
+                if (a != actionTicks[1]) actionTicks[0] = 0;
+                actionTicks[1] = a;
+                actionTicks[0]++;
+                h.assertTrue(actionTicks[0] <= 40, "action " + a + " lasted more than 40 ticks: stuck");
+                h.assertTrue(carried.contains(a) || step < 0.06 || actionTicks[0] <= 1, "he glides during action " + a + " (" + step + " a tick)");
+            } else {
+                actionTicks[0] = 0;
+                actionTicks[1] = -1;
+            }
+            last[0] = adm.getX();
+            last[1] = adm.getZ();
+        });
+        h.succeedWhen(() -> {
+            h.assertTrue(drew[0], "he never drew his sword");
+            h.assertFalse(pirate.isAlive(), "the pirate still stands");
+            h.assertTrue(adm.isAlive(), "the Admiral died");
+        });
+    }
 }

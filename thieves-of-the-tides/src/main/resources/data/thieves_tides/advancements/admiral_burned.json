@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "item": "minecraft:charcoal"
+    },
+    "title": {
+      "translate": "advancements.thieves_tides.admiral_burned.title"
+    },
+    "description": {
+      "translate": "advancements.thieves_tides.admiral_burned.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "admiral": {
+      "trigger": "minecraft:entity_killed_player",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "thieves_tides:admiral"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "parent": "thieves_tides:admiral_duel",
+  "rewards": {
+    "experience": 20
+  }
+}

@@ -149,6 +149,29 @@ public final class TidesCommands {
                         .then(Commands.literal("calm")
                                 .then(Commands.literal("on").executes(ctx -> seaLord(ctx.getSource(), lord -> lord.setCalm(true))))
                                 .then(Commands.literal("off").executes(ctx -> seaLord(ctx.getSource(), lord -> lord.setCalm(false))))))
+                .then(Commands.literal("admiral")
+                        .then(Commands.literal("spawn").executes(ctx -> admiralSpawn(ctx.getSource())))
+                        .then(Commands.literal("anim").then(Commands.argument("name", StringArgumentType.word())
+                                .suggests((c, sb) -> SharedSuggestionProvider.suggest(new String[]{"draw", "sheathe", "cleave", "backhand", "sweep",
+                                        "lava_bite", "flame_tide", "inferno", "hurt", "death"}, sb))
+                                .executes(ctx -> admiral(ctx.getSource(), adm -> {
+                                    String name = StringArgumentType.getString(ctx, "name");
+                                    switch (name) {
+                                        case "draw" -> adm.play(dev.thievestides.entity.AdmiralEntity.TURN_DRAW);
+                                        case "sheathe" -> adm.play(dev.thievestides.entity.AdmiralEntity.SHEATHE);
+                                        case "hurt" -> adm.hurt(adm.damageSources().generic(), 1.0F);
+                                        case "death" -> adm.kill();
+                                        default -> {
+                                            int i = java.util.Arrays.asList(dev.thievestides.client.AdmiralAnims.NAMES).indexOf(name);
+                                            if (i < 0) return;
+                                            if (!adm.drawn()) adm.play(dev.thievestides.entity.AdmiralEntity.TURN_DRAW);
+                                            else adm.play(i);
+                                        }
+                                    }
+                                }))))
+                        .then(Commands.literal("calm")
+                                .then(Commands.literal("on").executes(ctx -> admiral(ctx.getSource(), adm -> adm.setCalm(true))))
+                                .then(Commands.literal("off").executes(ctx -> admiral(ctx.getSource(), adm -> adm.setCalm(false))))))
                 .then(Commands.literal("tortuga").executes(ctx -> {
                     ServerPlayer player = ctx.getSource().getPlayerOrException();
                     net.minecraft.world.item.ItemStack map = Tortuga.map(player.serverLevel(), player.blockPosition());
@@ -173,6 +196,37 @@ public final class TidesCommands {
         lord.setCalm(true);
         player.serverLevel().addFreshEntity(lord);
         source.sendSuccess(() -> Component.translatable("commands.thieves_tides.sealord.spawned"), true);
+        return 1;
+    }
+
+    /** Puts the Admiral six blocks in front of the player, facing him, calm (to look at him). */
+    private static int admiralSpawn(CommandSourceStack source) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer player = source.getPlayerOrException();
+        var adm = ThievesTides.ADMIRAL.get().create(player.serverLevel());
+        if (adm == null) return 0;
+        float yaw = player.getYRot() * Mth.DEG_TO_RAD;
+        double x = player.getX() - Mth.sin(yaw) * 6.0, z = player.getZ() + Mth.cos(yaw) * 6.0;
+        adm.moveTo(x, player.getY(), z, player.getYRot() + 180.0F, 0.0F);
+        adm.setYBodyRot(player.getYRot() + 180.0F);
+        adm.setYHeadRot(player.getYRot() + 180.0F);
+        adm.finalizeSpawn(player.serverLevel(), player.serverLevel().getCurrentDifficultyAt(adm.blockPosition()), net.minecraft.world.entity.MobSpawnType.COMMAND, null, null);
+        adm.setCalm(true);
+        player.serverLevel().addFreshEntity(adm);
+        source.sendSuccess(() -> Component.translatable("commands.thieves_tides.admiral.spawned"), true);
+        return 1;
+    }
+
+    /** Acts on the nearest Admiral within 64 blocks. */
+    private static int admiral(CommandSourceStack source, java.util.function.Consumer<dev.thievestides.entity.AdmiralEntity> what) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer player = source.getPlayerOrException();
+        var all = player.serverLevel().getEntitiesOfClass(dev.thievestides.entity.AdmiralEntity.class, player.getBoundingBox().inflate(64.0), e -> e.isAlive());
+        if (all.isEmpty()) {
+            source.sendFailure(Component.translatable("commands.thieves_tides.admiral.none"));
+            return 0;
+        }
+        all.sort(java.util.Comparator.comparingDouble(e -> e.distanceToSqr(player)));
+        what.accept(all.get(0));
+        source.sendSuccess(() -> Component.translatable("commands.thieves_tides.sealord.done"), false);
         return 1;
     }
 

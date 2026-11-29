@@ -109,6 +109,14 @@ public class ThievesTides {
     public static final RegistryObject<EntityType<dev.thievestides.entity.SeaLordEntity>> SEA_LORD = ENTITIES.register("sea_lord",
             () -> EntityType.Builder.<dev.thievestides.entity.SeaLordEntity>of(dev.thievestides.entity.SeaLordEntity::new, MobCategory.MONSTER)
                     .sized(1.7F, 5.6F).clientTrackingRange(16).build("sea_lord"));
+    /** The Admiral, "the Mad Dog" (l'Amiral, le Chien fou): no natural spawn yet (his fortress will come), egg and /tides admiral only. */
+    public static final RegistryObject<EntityType<dev.thievestides.entity.AdmiralEntity>> ADMIRAL = ENTITIES.register("admiral",
+            () -> EntityType.Builder.<dev.thievestides.entity.AdmiralEntity>of(dev.thievestides.entity.AdmiralEntity::new, MobCategory.MISC)
+                    .sized(1.5F, 4.6F).fireImmune().clientTrackingRange(16).build("admiral"));
+    /** The Admiral's fire on the ground: patches, geysers, the spreading ring. */
+    public static final RegistryObject<EntityType<dev.thievestides.entity.AdmiralFireEntity>> ADMIRAL_FIRE = ENTITIES.register("admiral_fire",
+            () -> EntityType.Builder.<dev.thievestides.entity.AdmiralFireEntity>of(dev.thievestides.entity.AdmiralFireEntity::new, MobCategory.MISC)
+                    .sized(1.0F, 0.6F).fireImmune().clientTrackingRange(10).updateInterval(2).noSummon().build("admiral_fire"));
     /** The Lord of the Seas' water blade (sent along the ground by a sweep of his sabre). */
     public static final RegistryObject<EntityType<dev.thievestides.entity.WaterBladeEntity>> WATER_BLADE = ENTITIES.register("water_blade",
             () -> EntityType.Builder.<dev.thievestides.entity.WaterBladeEntity>of(dev.thievestides.entity.WaterBladeEntity::new, MobCategory.MISC)
@@ -251,6 +259,8 @@ public class ThievesTides {
             () -> new ForgeSpawnEggItem(NAVY_COMMANDER, 0x121C42, 0xF4F0E4, new Item.Properties()));
     public static final RegistryObject<Item> SEA_LORD_EGG = ITEMS.register("sea_lord_spawn_egg",
             () -> new ForgeSpawnEggItem(SEA_LORD, 0x1A1F2B, 0x52E0C8, new Item.Properties()));
+    public static final RegistryObject<Item> ADMIRAL_EGG = ITEMS.register("admiral_spawn_egg",
+            () -> new ForgeSpawnEggItem(ADMIRAL, 0x5C0D12, 0xD8CBA6, new Item.Properties()));
     public static final RegistryObject<Item> COPIX_EGG = ITEMS.register("copix_spawn_egg",
             () -> new ForgeSpawnEggItem(COPIX, 0x2A1C16, 0x9E1B1B, new Item.Properties()));
     public static final RegistryObject<Item> TRADER_EGG = ITEMS.register("tortuga_trader_spawn_egg",
@@ -305,7 +315,7 @@ public class ThievesTides {
             .displayItems((params, out) -> {
                 for (RegistryObject<Item> item : new RegistryObject[]{PIRATE_SABER, NAVY_CUTLASS, CAPTAIN_SABER, GREAT_SABER, FLINTLOCK, MUSKET, CANNON_ITEM,
                         CANNONBALL_ITEM, SHIP_WHEEL_ITEM, LORD_WHEEL_ITEM, LORD_HAT, RUM, DOUBLOON, LOGBOOK, WANTED_POSTER, MEDALLION, PIRATE_EGG, GUNNER_EGG, CAPTAIN_EGG, CORSAIR_EGG,
-                        MARINE_EGG, SWORDSMAN_EGG, OFFICER_EGG, COMMANDER_EGG, MERCHANT_EGG, COPIX_EGG, SEA_LORD_EGG, TRADER_EGG, DOUBLOON_PILE_ITEM, RUM_BARREL_ITEM, ROPE_COIL_ITEM, HANGING_CAGE_ITEM,
+                        MARINE_EGG, SWORDSMAN_EGG, OFFICER_EGG, COMMANDER_EGG, MERCHANT_EGG, COPIX_EGG, SEA_LORD_EGG, ADMIRAL_EGG, TRADER_EGG, DOUBLOON_PILE_ITEM, RUM_BARREL_ITEM, ROPE_COIL_ITEM, HANGING_CAGE_ITEM,
                         FISHING_NET_ITEM, BOUNTY_POSTER_ITEM, PIANO_ITEM, TAVERN_TABLE_ITEM, TAVERN_CHAIR_ITEM, BAR_STOOL_ITEM, TAVERN_BENCH_ITEM, COPIX_THRONE_ITEM}) {
                     out.accept(item.get());
                 }
@@ -380,6 +390,7 @@ public class ThievesTides {
         event.put(MERCHANT.get(), MerchantEntity.createAttributes().build());
         event.put(COPIX.get(), dev.thievestides.entity.CopixEntity.createCopixAttributes().build());
         event.put(SEA_LORD.get(), dev.thievestides.entity.SeaLordEntity.createAttributes().build());
+        event.put(ADMIRAL.get(), dev.thievestides.entity.AdmiralEntity.createAttributes().build());
         event.put(TORTUGA_TRADER.get(), PirateEntity.createAttributes().build());
     }
 }
