@@ -451,12 +451,14 @@ public class TidesGameTests {
         return h.getLevel().getEntitiesOfClass(dev.thievestides.entity.AdmiralFireEntity.class, near.getBoundingBox().inflate(20.0), f -> f.kind() == kind);
     }
 
+    // (the Admiral's tests run in batches of their own: he would go for the Lord of the next test, his fire reaches far)
+
     /**
      * The Admiral: draws (the sword out at its tick), the Lava Bite carries him forward and leaves fire on the ground, the
      * Flame Tide sends out its geysers, the Inferno Circle its ring; a marine beside him is never burnt; he dies on his
      * knees, his fire going out with him after 3 seconds.
      */
-    @GameTest(template = "test_basin", timeoutTicks = 400)
+    @GameTest(template = "test_basin", timeoutTicks = 400, batch = "admiral_fire")
     public static void admiralFireMovesAndDies(GameTestHelper h) {
         for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) h.setBlock(x, 0, z, Blocks.STONE);
         dev.thievestides.entity.AdmiralEntity adm = h.spawn(ThievesTides.ADMIRAL.get(), 2.5F, 1.0F, 8.5F);
@@ -514,7 +516,7 @@ public class TidesGameTests {
      * The Admiral goes for a pirate on sight (no target given), draws, chains his moves without sticking in one or
      * gliding while planted, and cuts him down.
      */
-    @GameTest(template = "test_basin", timeoutTicks = 600)
+    @GameTest(template = "test_basin", timeoutTicks = 600, batch = "admiral_hunt")
     public static void admiralHuntsAPirate(GameTestHelper h) {
         for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) h.setBlock(x, 0, z, Blocks.STONE);
         dev.thievestides.entity.AdmiralEntity adm = h.spawn(ThievesTides.ADMIRAL.get(), 2.5F, 1.0F, 2.5F);
