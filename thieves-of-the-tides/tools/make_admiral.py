@@ -123,8 +123,53 @@ def build_anims():
              thigh_r=(-0.55, 0.1, 0.12), shin_r=(0.55, 0, 0), thigh_l=(0.25, -0.12, -0.16), shin_l=(0.45, 0, 0))
     anim("backhand", 22, False, k([(0, low), (4, coil), (7, rise), (10, P(rise, arm_r=(-2.6, 0.75, 0.55))), (22, stance())]),
          {"pelvis": [(0, (0, 3.0, 0)), (4, (0, 3.4, 0)), (7, (0, 0.8, 0)), (22, (0, 1.6, 0))]})
+    # 3. the sweep (the combo's third blow): from high on his right, drawn back flat at shoulder height (read it),
+    # then across him to the left with a long step in and the whole chest turning through (hit at 8)
+    blade = (1.3, -1.45, 0)                                    # the hand turned so the sword lies along the forearm
+    flat_r = P(pelvis=(0, 0.3, 0), torso=(0.0, 0.42, 0), chest=(-0.05, 0.3, 0), head=(-0.05, -0.45, 0),
+               arm_r=(-1.3, 1.0, 0.3), forearm_r=(-0.35, 0, 0), hand_r=blade, arm_l=(-0.5, -0.2, -0.1), forearm_l=(-1.1, 0, 0),
+               thigh_r=(-0.35, 0.1, 0.12), shin_r=(0.45, 0, 0), thigh_l=(0.25, -0.12, -0.16), shin_l=(0.5, 0, 0))
+    across = P(pelvis=(0, -0.3, 0), torso=(0.12, -0.5, 0), chest=(0.08, -0.36, 0), head=(0.0, 0.5, 0),
+               arm_r=(-1.5, -0.55, 0.0), forearm_r=(-0.05, 0, 0), hand_r=(1.35, -1.45, 0), arm_l=(-0.45, 0.2, -0.08), forearm_l=(-1.2, 0, 0),
+               thigh_r=(-0.75, 0.0, 0.12), shin_r=(0.8, 0, 0), thigh_l=(0.45, -0.05, -0.12), shin_l=(0.4, 0, 0), foot_l=(-0.5, 0, 0))
+    anim("sweep", 22, False, k([(0, P(rise, arm_r=(-2.6, 0.75, 0.55))), (5, flat_r), (6, flat_r), (8, across),
+                                (11, P(across, arm_r=(-1.2, -0.95, -0.25), torso=(0.15, -0.62, 0))), (22, stance())]),
+         {"pelvis": [(0, (0, 0.8, 0)), (5, (0, 1.0, 0)), (8, (0, 3.6, 0)), (11, (0, 3.6, 0)), (22, (0, 1.6, 0))]})
+    # 4. the lava bite: he sinks low, the sword drawn back at his right hip, point forward, the left hand aimed at his
+    # prey (held: the blade glows hotter, 2..11), then he hurls himself forward five blocks (12..16, the server moves
+    # him) and runs him through; fire left on the ground behind him
+    coil = P(pelvis=(0, 0.35, 0), torso=(0.25, 0.42, 0), chest=(0.05, 0.3, 0), head=(-0.3, -0.42, 0),
+             arm_r=(0.35, 0.65, 0.3), forearm_r=(-1.45, 0, 0), hand_r=(1.45, -1.5, 0), arm_l=(-1.45, 0.15, -0.15), forearm_l=(-0.1, 0, 0),
+             thigh_r=(-0.2, 0.1, 0.08), shin_r=(1.0, 0, 0), foot_r=(-0.4, 0, 0), thigh_l=(0.5, -0.1, -0.1), shin_l=(1.0, 0, 0), foot_l=(-0.7, 0, 0))
+    thrust = P(pelvis=(0, -0.2, 0), torso=(0.4, -0.2, 0), chest=(0.15, -0.15, 0), head=(-0.4, 0.3, 0),
+               arm_r=(-1.6, 0.0, 0.0), forearm_r=(0.0, 0, 0), hand_r=(1.55, -1.5, 0), arm_l=(0.6, -0.1, -0.2), forearm_l=(-0.4, 0, 0),
+               thigh_r=(-1.1, 0.0, 0.05), shin_r=(1.0, 0, 0), foot_r=(0.1, 0, 0), thigh_l=(0.8, 0, -0.05), shin_l=(0.2, 0, 0), foot_l=(-0.6, 0, 0))
+    anim("lava_bite", 30, False, k([(0, stance()), (5, coil), (11, coil), (14, thrust), (19, thrust), (30, stance())]),
+         {"pelvis": [(0, (0, 1.6, 0)), (5, (0, 6.5, 0)), (11, (0, 7.0, 0)), (14, (0, 6.5, 0)), (19, (0, 6.5, 0)), (30, (0, 1.6, 0))]})
+    # 5. the flame tide: the sword raised high behind his head in both hands, the flames roaring (held 6..14), then
+    # brought down into the ground in front of him (hit at 16): a line of fire geysers runs out from the blow
+    raise_ = P(pelvis=(0, 0.0, 0), torso=(-0.28, 0.0, 0), chest=(-0.22, 0.0, 0), head=(-0.15, 0.0, 0),
+               arm_r=(-3.05, 0.25, 0.25), forearm_r=(-0.8, 0, 0), hand_r=(-0.2, 0, 0), arm_l=(-3.0, -0.25, -0.35), forearm_l=(-0.9, 0, 0),
+               thigh_r=(-0.45, 0.1, 0.12), shin_r=(0.5, 0, 0), thigh_l=(0.3, -0.12, -0.16), shin_l=(0.45, 0, 0))
+    slam = P(pelvis=(0, 0.0, 0), torso=(0.55, 0.0, 0), chest=(0.3, 0.0, 0), head=(-0.45, 0.0, 0),
+             arm_r=(-1.0, -0.1, 0.05), forearm_r=(-0.1, 0, 0), hand_r=(1.0, 0, 0), arm_l=(-1.0, 0.35, 0.0), forearm_l=(-0.35, 0, 0),
+             thigh_r=(-1.0, 0.1, 0.12), shin_r=(1.5, 0, 0), foot_r=(-0.5, 0, 0), thigh_l=(0.25, -0.1, -0.12), shin_l=(1.35, 0, 0), foot_l=(-0.9, 0, 0))
+    anim("flame_tide", 36, False, k([(0, stance()), (6, raise_), (14, P(raise_, arm_r=(-3.15, 0.25, 0.25), torso=(-0.32, 0, 0))),
+                                     (16, slam), (22, slam), (36, stance())]),
+         {"pelvis": [(0, (0, 1.6, 0)), (6, (0, -1.0, 0)), (14, (0, -1.5, 0)), (16, (0, 9.0, 0)), (22, (0, 9.0, 0)), (36, (0, 1.6, 0))]})
+    # 6. the inferno circle: the blade swung out flat and a whole turn on his feet (8..16), the fire going out round
+    # him in a ring; the guard
+    B = math.pi
+    spin0 = P(flat_r, pelvis=(0, 0.6, 0), arm_r=(-1.45, 0.9, 0.35))
+    flat = dict(arm_r=(-1.5, 0.0, 0.25), forearm_r=(-0.05, 0, 0), hand_r=blade, arm_l=(-0.4, 0.0, -0.5), forearm_l=(-1.0, 0, 0),
+                thigh_r=(-0.3, 0, 0.1), shin_r=(0.55, 0, 0), thigh_l=(0.1, 0, -0.1), shin_l=(0.55, 0, 0))
+    keys = [(0, stance()), (6, spin0), (7, spin0)]
+    for n_, t in enumerate((9, 11, 13, 15)):
+        keys.append((t, P(pelvis=(0, 0.6 - (n_ + 1) * (2 * B + 0.6) / 4, 0), torso=(0.12, 0.15, 0), chest=(0.06, 0.1, 0), head=(0, -0.1, 0), **flat)))
+    keys += [(18, P(pelvis=(0, -2 * B, 0), torso=(0.12, -0.2, 0), arm_r=(-1.2, -0.6, 0.1), hand_r=blade)), (28, P(pelvis=(0, -2 * B, 0)))]
+    anim("inferno", 28, False, k(keys), {"pelvis": [(0, (0, 1.6, 0)), (6, (0, 3.5, 0)), (12, (0, 3.0, 0)), (28, (0, 1.6, 0))]})
     # his pelvis drops are the Lord's scaled to his size (the walks' come from his own legs)
-    for n in ("stance", "turn_draw", "cleave", "backhand"):
+    for n in ("stance", "turn_draw", "cleave", "backhand", "sweep", "lava_bite", "flame_tide", "inferno"):
         a = ANIMS[n]
         a["offs"]["pelvis"] = [(t, (v[0], v[1] * PX, v[2])) for t, v in a["offs"]["pelvis"]]
 

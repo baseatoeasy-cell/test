@@ -35,7 +35,8 @@ sys.path.insert(0, HERE)
 import sealord_model as sm  # noqa: E402
 
 MATS = ["jacket", "gold", "belt", "boot", "sole", "glove", "trousers", "skin", "hair", "stubble", "eye", "brow", "cap",
-        "band", "visor", "coat", "lining", "emblem", "rose", "cigar", "ember", "steel", "grip", "scabbard", "mouth", "bar"]
+        "band", "visor", "coat", "lining", "emblem", "rose", "cigar", "ember", "steel", "grip", "scabbard", "mouth", "bar",
+        "blade", "magma"]
 # the generic tools of sealord_model pick face materials from its table: it is the Admiral's here
 sm.MATS[:] = MATS
 sm.M.clear()
@@ -51,7 +52,7 @@ COLOURS = {"jacket": (0.36, 0.05, 0.07), "gold": (0.78, 0.56, 0.2), "belt": (0.0
            "cap": (0.06, 0.08, 0.17), "band": (0.82, 0.78, 0.68), "visor": (0.03, 0.03, 0.035), "coat": (0.84, 0.78, 0.64),
            "lining": (0.06, 0.09, 0.22), "emblem": (0.08, 0.1, 0.2), "rose": (0.72, 0.08, 0.08), "cigar": (0.32, 0.17, 0.08),
            "ember": (1.0, 0.42, 0.08), "steel": (0.72, 0.74, 0.76), "grip": (0.08, 0.07, 0.07), "scabbard": (0.11, 0.08, 0.07),
-           "mouth": (0.3, 0.14, 0.12), "bar": (0.25, 0.16, 0.06)}
+           "mouth": (0.3, 0.14, 0.12), "bar": (0.25, 0.16, 0.06), "blade": (0.16, 0.12, 0.11), "magma": (1.0, 0.62, 0.12)}
 
 # ====================================================================== key points (blocks)
 SH = {"r": Vector((-0.74, 0.02, 3.38)), "l": Vector((0.74, 0.02, 3.38))}
@@ -246,6 +247,10 @@ def build_cigar(parts):
     parts.append(Cg)
 
 
+CROWN = ((4.07, 0.245, 0.262, 0.015), (4.15, 0.31, 0.33, -0.02), (4.25, 0.36, 0.37, -0.04), (4.29, 0.36, 0.37, -0.04),
+         (4.32, 0.3, 0.31, -0.03))
+
+
 def build_cap(parts):
     """The navy officer's cap: the ivory band round the head, the crown wider than it, flat on top and a little tilted
     forward, the black peak over his brow, the gold anchor and wave on the front of the crown."""
@@ -257,9 +262,7 @@ def build_cap(parts):
         return O + tilt @ (Vector(p) - O)
     band = [[t(p) for p in ring((0, 0.015, z), 0.245, 0.262, 16, rot=math.pi / 16)] for z in (3.97, 4.07)]
     rings_loft(T, band, "band")
-    crown = [[t(p) for p in ring((0, yc, z), rx, ry, 16, rot=math.pi / 16, p=2.3)]
-             for z, rx, ry, yc in ((4.07, 0.245, 0.262, 0.015), (4.15, 0.31, 0.33, -0.02), (4.25, 0.36, 0.37, -0.04),
-                                   (4.29, 0.36, 0.37, -0.04), (4.32, 0.3, 0.31, -0.03))]
+    crown = [[t(p) for p in ring((0, yc, z), rx, ry, 16, rot=math.pi / 16, p=2.3)] for z, rx, ry, yc in CROWN]
     vs = rings_loft(T, crown, "cap")
     top = T.v(t((0, -0.03, 4.33)))
     for j in range(16):
@@ -282,24 +285,32 @@ def build_cap(parts):
     # a gold cord over the peak
     cord = [t(Vector((math.cos(a) * 0.245, 0.015 + math.sin(a) * 0.262, 4.0))) for a in (math.radians(d) for d in range(-150, -29, 15))]
     sweep(T, cord, 0.012, 4, "gold")
-    # the emblem: the anchor and its wave, gold, on the front of the crown
-    nrm = (tilt @ Vector((0, -1, 0.35))).normalized()
-    c = t((0, -0.33, 4.17))
-    _, u, v = frame(nrm)
-    up = (tilt @ Vector((0, 0.35, 1))).normalized()
+    # the emblem: the anchor and its wave, gold, flat on the front of the crown, in its middle. The crown flares out
+    # as it rises, so its front faces forward and a little down: the point and the slope are taken from its rings
+    # (the front of a ring of 16 is the flat between its two front corners, at 0.983 of its depth)
+    def front(z):
+        for (z0, rx0, ry0, y0), (z1, rx1, ry1, y1) in zip(CROWN, CROWN[1:]):
+            if z0 <= z <= z1:
+                u = (z - z0) / (z1 - z0)
+                return y0 + (y1 - y0) * u - 0.983 * (ry0 + (ry1 - ry0) * u)
+        return None
+    zc = 4.18
+    slope = (front(zc + 0.02) - front(zc - 0.02)) / 0.04
+    up = (tilt @ Vector((0, slope, 1))).normalized()
+    nrm = (tilt @ Vector((0, -1, -slope))).normalized()
+    c = t((0, front(zc), zc))
     side = up.cross(nrm).normalized()
     M3 = Matrix((side, up, nrm)).transposed()
 
     def piece(dx, dz, w, h, rot=0.0):
-        box(T, c + side * dx + up * dz + nrm * 0.01, (w, h, 0.02), "gold", rot=M3 @ Matrix.Rotation(rot, 3, "Z"))
-    piece(0, 0.01, 0.022, 0.13)                       # the shank
-    piece(0, 0.055, 0.075, 0.02)                      # the stock
-    piece(0, 0.085, 0.032, 0.032)                     # the ring
+        box(T, c + side * dx + up * dz + nrm * 0.008, (w, h, 0.016), "gold", rot=M3 @ Matrix.Rotation(rot, 3, "Z"))
+    piece(0, 0.012, 0.022, 0.12)                      # the shank
+    piece(0, 0.058, 0.07, 0.018)                      # the stock
+    piece(0, 0.084, 0.03, 0.03)                       # the ring
     for sx in (-1, 1):
-        piece(sx * 0.035, -0.045, 0.07, 0.018, rot=sx * 0.45)  # the arms
-        piece(sx * 0.066, -0.028, 0.018, 0.04)                 # the flukes
-    for sx in (-1, 1):                                          # the wave below: a wide chevron
-        piece(sx * 0.045, -0.095, 0.1, 0.02, rot=-sx * 0.35)
+        piece(sx * 0.028, -0.04, 0.052, 0.018, rot=sx * 0.55)  # the arms, curving up
+        piece(sx * 0.052, -0.022, 0.018, 0.034)                # the flukes
+        piece(sx * 0.04, -0.082, 0.085, 0.018, rot=-sx * 0.32)  # the wave below: a wide chevron
     parts.append(T)
 
 
@@ -640,11 +651,16 @@ def build_coat(parts):
         parts.append(Sl)
 
 
-# ====================================================================== the sabre
-BLADE_L = 1.3
+# ====================================================================== the sword of fire
+# Bigger than an officer's sabre (Alexandre, 29/11: "plus grande et impressionnante, une épée de feu"): a broad, heavy,
+# curved blade of dark steel, its edge glowing like molten rock, a vein of lava down each flat; a big brass guard whose
+# quillons rise like flames; a grip long enough for both hands.
+BLADE_L = 1.85
+BLADE_W = 0.15
 GRIP_MID = 0.17
-HILT = Vector((0.46, -0.38, 2.44))                       # the sheathed hilt, at the belt on his left, in front
-SCAB_DIR = Vector((0.06, -0.16, -1.0))                   # the scabbard hangs nearly straight down, its end forward
+GRIP_L = 0.46
+HILT = Vector((0.5, -0.36, 2.44))                        # the sheathed hilt, at the belt on his left, in front
+SCAB_DIR = Vector((0.2, -0.14, -1.0))                    # the scabbard hangs down outside his left leg, its end forward
 
 
 def sabre_grip():
@@ -652,38 +668,63 @@ def sabre_grip():
     return wr + (wr - el).normalized() * 0.13
 
 
+def blade_row(u):
+    """The blade's section at u (0 at the guard, 1 at the point), in the sword's frame: (s, back z, edge z, thickness)."""
+    s = BLADE_L * u
+    rise = 0.16 * u ** 2                                  # the curve: the point rises
+    if u < 0.82:
+        w = BLADE_W * (1.0 + 0.25 * math.sin(math.pi * u / 0.82) - 0.15 * u)   # broadening towards the clip
+    else:
+        w = BLADE_W * 1.03 * max(0.0, 1.0 - (u - 0.82) / 0.18) ** 0.8
+    t = 0.03 * (1.0 - 0.45 * u)
+    return s, rise + w * 0.32, rise - w * 0.68, t
+
+
 def build_sabre(part, M4, blade=True):
-    """In its own frame: grip along +y behind the guard, the blade along -y, its back up (+z), lightly curved."""
+    """In its own frame: grip along +y behind the guard, the blade along -y, its back up (+z), curved."""
     def P(x, y, z):
         return (M4 @ Vector((x, y, z, 1.0))).to_3d()
+    R3 = M4.to_3x3()
     if blade:
-        steps = 14
+        steps = 18
         rows = []
         for i in range(steps + 1):
-            u = i / steps
-            s = BLADE_L * u
-            rise = 0.1 * u ** 2                       # the curve: the point rises
-            w = 0.075 * (1.0 - 0.25 * u) if u < 0.9 else 0.075 * 0.775 * (1.0 - (u - 0.9) / 0.1)
-            back, edge = rise + w * 0.35, rise - w * 0.65
-            t = 0.022 * (1.0 - 0.5 * u)
-            rows.append([(t, -s, back), (t * 0.6, -s, (back + edge) / 2), (0.003, -s, edge), (-0.003, -s, edge),
-                         (-t * 0.6, -s, (back + edge) / 2), (-t, -s, back)])
+            s, back, edge, t = blade_row(i / steps)
+            band = edge + (back - edge) * 0.26             # where the glowing edge starts
+            mid = edge + (back - edge) * 0.62
+            rows.append([(t, -s, back), (t * 0.9, -s, mid), (t * 0.45, -s, band), (0.004, -s, edge), (-0.004, -s, edge),
+                         (-t * 0.45, -s, band), (-t * 0.9, -s, mid), (-t, -s, back)])
         vs = [[part.v(P(*p)) for p in r] for r in rows]
+        n = 8
         for i in range(steps):
-            for j in range(6):
-                part.face([vs[i][j], vs[i][(j + 1) % 6], vs[i + 1][(j + 1) % 6], vs[i + 1][j]], "steel")
-        part.face(list(reversed(vs[0])), "steel")
-    # the guard: a brass shell, its knuckle bow sweeping round the fist to the pommel
-    R3 = M4.to_3x3()
-    box(part, P(0, 0.01, 0.0), (0.09, 0.05, 0.2), "gold", rot=R3)
-    sweep(part, [P(0, 0.0, -0.1), P(0, 0.06, -0.15), P(0, 0.2, -0.16), P(0, 0.33, -0.12), P(0, 0.38, -0.04)], 0.022, 4, "gold")
-    # the grip, wrapped, and the pommel cap
-    for k in range(5):
-        y0 = 0.04 + k * 0.06
-        rings_loft(part, [ring_at(P(0, y0, 0.0), R3 @ Vector((0, 1, 0)), r, r, 8) for r in (0.04, 0.046)] +
-                   [ring_at(P(0, y0 + 0.055, 0.0), R3 @ Vector((0, 1, 0)), 0.04, 0.04, 8)], "grip", cap0="grip", cap1="grip")
-    rings_loft(part, [ring_at(P(0, y, 0.0), R3 @ Vector((0, 1, 0)), r, r, 8, rot=math.pi / 8)
-                      for y, r in ((0.34, 0.05), (0.36, 0.06), (0.41, 0.055), (0.43, 0.035))], "gold", cap0="gold", cap1="gold")
+            for j in range(n):
+                m = "ember" if j in (2, 3, 4) else "blade"
+                part.face([vs[i][j], vs[i][(j + 1) % n], vs[i + 1][(j + 1) % n], vs[i + 1][j]], m)
+        part.face(list(reversed(vs[0])), "blade")
+        # the vein of lava down each flat, from the guard to two thirds of the blade
+        for sx in (1, -1):
+            for i in range(1, int(steps * 0.72)):
+                s0, b0, e0, t0 = blade_row(i / steps)
+                s1, b1, e1, t1 = blade_row((i + 1) / steps)
+                m0, m1 = e0 + (b0 - e0) * 0.66, e1 + (b1 - e1) * 0.66
+                hw = 0.011 * (1.0 + 0.6 * math.sin(i * 1.7))          # a crack, not a stripe: it swells and narrows
+                q = [part.v(P(sx * (t0 * 0.9 + 0.003), -s0, m0 - hw)), part.v(P(sx * (t1 * 0.9 + 0.003), -s1, m1 - hw)),
+                     part.v(P(sx * (t1 * 0.9 + 0.003), -s1, m1 + hw)), part.v(P(sx * (t0 * 0.9 + 0.003), -s0, m0 + hw))]
+                part.face(q if sx > 0 else list(reversed(q)), "magma")
+    # the guard: a heavy brass shell, two quillons rising like flames, the knuckle bow round the fist
+    box(part, P(0, 0.01, 0.0), (0.12, 0.07, 0.3), "gold", rot=R3)
+    for sz in (1, -1):
+        sweep(part, [P(0, 0.0, sz * 0.14), P(0, -0.06, sz * 0.22), P(0, -0.15, sz * 0.25), P(0, -0.2, sz * 0.31)], 0.026, 4, "gold",
+              taper=[1.0, 0.9, 0.7, 0.35])
+    sweep(part, [P(0, 0.02, -0.15), P(0, 0.1, -0.2), P(0, 0.28, -0.21), P(0, 0.44, -0.15), P(0, GRIP_L + 0.04, -0.05)], 0.026, 4, "gold")
+    # the long grip, wrapped, and a heavy pommel
+    ax = R3 @ Vector((0, 1, 0))
+    for k in range(7):
+        y0 = 0.05 + k * 0.06
+        rings_loft(part, [ring_at(P(0, y0, 0.0), ax, r, r, 8) for r in (0.045, 0.052)] +
+                   [ring_at(P(0, y0 + 0.055, 0.0), ax, 0.045, 0.045, 8)], "grip", cap0="grip", cap1="grip")
+    rings_loft(part, [ring_at(P(0, y, 0.0), ax, r, r, 8, rot=math.pi / 8)
+                      for y, r in ((GRIP_L, 0.055), (GRIP_L + 0.02, 0.07), (GRIP_L + 0.08, 0.065), (GRIP_L + 0.1, 0.04))], "gold", cap0="gold", cap1="gold")
 
 
 def _scabbard_rot():
@@ -712,12 +753,16 @@ def build_weapons(parts):
     rows = []
     steps = 8
     for i in range(steps + 1):
-        u = i / steps
-        s = (BLADE_L + 0.02) * u
-        rise = 0.1 * u ** 2
-        w = 0.085 * (1.0 - 0.2 * u)
-        rows.append([Pp(0.035, -s, rise + w * 0.4), Pp(0.035, -s, rise - w * 0.6), Pp(-0.035, -s, rise - w * 0.6), Pp(-0.035, -s, rise + w * 0.4)])
+        u = min(1.0, i / steps * 1.01)
+        s, back, edge, t = blade_row(min(u, 0.82))
+        s = (BLADE_L + 0.03) * (i / steps)
+        rows.append([Pp(0.05, -s, back + 0.025), Pp(0.05, -s, edge - 0.025), Pp(-0.05, -s, edge - 0.025), Pp(-0.05, -s, back + 0.025)])
     rings_loft(Sc, rows, "scabbard", cap0="gold", cap1="gold", mats=lambda i, j, c: "gold" if i in (0, 3, 7) else None)
+    # the scabbard glows through its seams (the blade inside is hot)
+    for i in (1, 2, 4, 5, 6):
+        a, b = rows[i], rows[i + 1]
+        mid0, mid1 = (a[1] + a[2]) / 2, (b[1] + b[2]) / 2
+        box(Sc, mid0.lerp(mid1, 0.5), (0.11, 0.02, 0.02), "ember")
     # the frog: a strap from the belt to the scabbard's mouth
     box(Sc, HILT + Vector((0.02, 0.06, 0.02)), (0.07, 0.04, 0.16), "belt")
     parts.append(Sc)
