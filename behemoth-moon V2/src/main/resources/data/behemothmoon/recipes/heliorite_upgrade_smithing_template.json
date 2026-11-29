@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BDB",
+    "DHD",
+    "BDB"
+  ],
+  "key": {
+    "B": {
+      "item": "behemothmoon:behemoth_shard"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "H": {
+      "item": "behemothmoon:heliorite"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:heliorite_upgrade_smithing_template",
+    "count": 1
+  }
+}

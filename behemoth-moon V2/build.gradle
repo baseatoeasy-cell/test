@@ -90,6 +90,7 @@ tasks.named('jar', Jar).configure {
     }
     // The Epic Fight stubs must never ship (they would shadow the real Epic Fight classes).
     exclude 'yesman/**'
+    exclude 'mezz/**'
 
     // Remap to production names so the jar runs in a normal Forge install.
     finalizedBy 'reobfJar'

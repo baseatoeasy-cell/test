@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "behemothmoon:block/charred_crafting_table_front",
+    "north": "behemothmoon:block/charred_crafting_table_front",
+    "south": "behemothmoon:block/charred_crafting_table_side",
+    "east": "behemothmoon:block/charred_crafting_table_side",
+    "west": "behemothmoon:block/charred_crafting_table_front",
+    "up": "behemothmoon:block/charred_crafting_table_top",
+    "down": "behemothmoon:block/charred_planks"
+  }
+}

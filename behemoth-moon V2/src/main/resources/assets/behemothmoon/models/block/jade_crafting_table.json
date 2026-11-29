@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "behemothmoon:block/jade_crafting_table_front",
+    "north": "behemothmoon:block/jade_crafting_table_front",
+    "south": "behemothmoon:block/jade_crafting_table_side",
+    "east": "behemothmoon:block/jade_crafting_table_side",
+    "west": "behemothmoon:block/jade_crafting_table_front",
+    "up": "behemothmoon:block/jade_crafting_table_top",
+    "down": "behemothmoon:block/jade_planks"
+  }
+}

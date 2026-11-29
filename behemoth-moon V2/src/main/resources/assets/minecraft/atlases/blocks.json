@@ -1,0 +1,14 @@
+{
+  "sources": [
+    {
+      "type": "paletted_permutations",
+      "textures": [
+        "minecraft:item/netherite_upgrade_smithing_template"
+      ],
+      "palette_key": "behemothmoon:palettes/template_key",
+      "permutations": {
+        "behemothmoon_heliorite": "behemothmoon:palettes/heliorite_template"
+      }
+    }
+  ]
+}

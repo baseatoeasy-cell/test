@@ -1,4 +1,4 @@
-# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v2.14.0
+# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v2.15.0
 
 Ajoute **une 4ᵉ lune** à Enhanced Celestials, sans toucher aux siennes (Blood, Blue, Harvest et leurs versions « Super » restent intactes), un **Happy Day** le lendemain, et deux objets pour suivre les lunes.
 
@@ -341,6 +341,17 @@ Tout s'applique **en direct**, sauf les réglages marqués `[WORLD RESTART]` (ch
 - **Aucune autre route** : tout autre changement de dimension vers ou depuis Béhémoon est annulé (**Waystones**, portails, commandes…), sauf pour un opérateur en mode créatif. Mourir là-haut te ramène à ton point de réapparition.
 - 3 blocs : pierre lunaire (pioche), régolithe et cendre écarlate (pelle). Haut fait « Porté par la lumière » (32 hauts faits). Chroniques : le chemin explique le voyage.
 - Commande de test : `/behemothmoon behemoon` (la lumière t'emporte tout de suite, aller ou retour).
+
+### v2.15.0 — Tables et coffres des bois, charbon lunaire, JEI, plus de pluie
+
+- **Tables de craft et coffres** (simples et doubles) pour le jade, le bois-croissant et le calciné, aux textures de leur bois (serrure de la couleur du bois). Recettes : table = 2 planches sur 2 bûches ; coffre = 4 planches et 4 bûches (la recette du jeu, avec n'importe quelles planches, donne toujours ceux en chêne).
+- **Charbon lunaire** : un objet à lui (bloc de nuit violet aux petites étoiles), brûle comme le charbon et sert aux torches et feux de camp.
+- **JEI** : une page d'information sur les minerais (où, à quelle hauteur, quelle pioche), les matériaux, l'héliorite et son modèle, les sets d'armure, l'épée d'héliorite, les blocs des grottes, les tables et coffres ; les tables de la lune sont des postes de craft.
+- **Plus de pluie ni de neige** sur Béhémoon : seulement le jour et la nuit, une seule température.
+- **Modèle de forge d'héliorite** dans le style du jeu (le modèle netherite recoloré en ardoise et or) : modèle + pièce régionale + héliorite. Premier modèle : 4 éclats de Béhémoth, 4 diamants, 1 héliorite ; copie : 7 diamants + pierre lunaire profonde.
+- **Explorateurs du Croissant** : ils n'apparaissent plus sur Béhémoon (ils y sont chez eux).
+- **Sous les Mers de Régolithe** : plus de lave, de l'eau à la place (la lave reste à la Légion).
+- **Héliorite** un peu moins rare (1 chance sur 6 par chunk, Y −62 à −38) et commande **`/behemothmoon heliorite [rayon]`** pour trouver la plus proche (avec un lien de téléportation).
 
 ### v2.14.0 — Minerai de Béhémoth, héliorite, armures qui brillent
 

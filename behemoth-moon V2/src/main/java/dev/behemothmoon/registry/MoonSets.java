@@ -119,6 +119,16 @@ public final class MoonSets {
             () -> new DropExperienceBlock(deep(6.0F).lightLevel(s -> 9), UniformInt.of(6, 12)));
     public static final RegistryObject<Block> HELIORITE_BLOCK = block("heliorite_block",
             () -> new Block(BlockBehaviour.Properties.copy(Blocks.NETHERITE_BLOCK).mapColor(MapColor.GOLD).lightLevel(s -> 7)));
+    /** v2.15.0: the coal of the moon - burns as long as coal, lights torches and campfires (#minecraft:coals). */
+    public static final RegistryObject<Item> LUNAR_COAL = item("lunar_coal", () -> new Item(new Item.Properties()) {
+        @Override
+        public int getBurnTime(net.minecraft.world.item.ItemStack stack, @org.jetbrains.annotations.Nullable net.minecraft.world.item.crafting.RecipeType<?> type) {
+            return 1600;
+        }
+    });
+    /** v2.15.0: the template of the heliorite upgrade, in the game's own style (the netherite template, recoloured). */
+    public static final RegistryObject<Item> HELIORITE_UPGRADE_TEMPLATE = item("heliorite_upgrade_smithing_template",
+            dev.behemothmoon.item.HelioriteTemplate::create);
     public static final RegistryObject<Item> HELIORITE = item("heliorite", () -> new Item(new Item.Properties().fireResistant().rarity(net.minecraft.world.item.Rarity.EPIC)));
 
     // ------------------------------------------------------------------ caves
@@ -213,6 +223,10 @@ public final class MoonSets {
             () -> BlockEntityType.Builder.of(MoonSigns.HangingSignEntity::new, JADE.hangingSign.get(), JADE.wallHangingSign.get(),
                     CRESCENT.hangingSign.get(), CRESCENT.wallHangingSign.get(), CHARRED.hangingSign.get(), CHARRED.wallHangingSign.get()).build(null));
 
+    public static final RegistryObject<BlockEntityType<dev.behemothmoon.block.MoonChestBlock.Entity>> CHEST_ENTITY = BLOCK_ENTITIES.register("chest",
+            () -> BlockEntityType.Builder.of(dev.behemothmoon.block.MoonChestBlock.Entity::new, JADE.chest.get(), CRESCENT.chest.get(),
+                    CHARRED.chest.get()).build(null));
+
     public static final RegistryObject<EntityType<MoonBoat>> BOAT = ENTITIES.register("boat",
             () -> EntityType.Builder.<MoonBoat>of(MoonBoat::new, MobCategory.MISC).sized(1.375F, 0.5625F).clientTrackingRange(10).build("boat"));
     public static final RegistryObject<EntityType<MoonChestBoat>> CHEST_BOAT = ENTITIES.register("chest_boat",
@@ -227,6 +241,8 @@ public final class MoonSets {
         public final RegistryObject<Block> strippedLog, slab, stairs, fence, fenceGate, door, trapdoor, button, pressurePlate;
         public final RegistryObject<Block> sign, wallSign, hangingSign, wallHangingSign;
         public final RegistryObject<Item> signItem, hangingSignItem, boat, chestBoat;
+        /** v2.15.0: a crafting table and a chest of this wood. */
+        public final RegistryObject<Block> craftingTable, chest;
 
         Wood(int index, String name, Supplier<Block> planks, MapColor colour) {
             this.index = index;
@@ -257,6 +273,11 @@ public final class MoonSets {
             hangingSignItem = item(name + "_hanging_sign", () -> new HangingSignItem(hangingSign.get(), wallHangingSign.get(), new Item.Properties().stacksTo(16)));
             boat = item(name + "_boat", () -> new MoonBoatItem(index, false, new Item.Properties().stacksTo(1)));
             chestBoat = item(name + "_chest_boat", () -> new MoonBoatItem(index, true, new Item.Properties().stacksTo(1)));
+            craftingTable = block(name + "_crafting_table", () -> new dev.behemothmoon.block.MoonCraftingTable(
+                    BlockBehaviour.Properties.copy(Blocks.CRAFTING_TABLE).mapColor(colour)));
+            chest = BLOCKS.register(name + "_chest", () -> new dev.behemothmoon.block.MoonChestBlock(
+                    BlockBehaviour.Properties.copy(Blocks.CHEST).mapColor(colour), index));
+            item(name + "_chest", () -> new dev.behemothmoon.item.MoonChestItem(chest.get(), new Item.Properties()));
         }
     }
 

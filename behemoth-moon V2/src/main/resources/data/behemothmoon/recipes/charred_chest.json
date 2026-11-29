@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PLP",
+    "L L",
+    "PLP"
+  ],
+  "key": {
+    "P": {
+      "item": "behemothmoon:charred_planks"
+    },
+    "L": {
+      "tag": "behemothmoon:charred_logs"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:charred_chest",
+    "count": 1
+  }
+}

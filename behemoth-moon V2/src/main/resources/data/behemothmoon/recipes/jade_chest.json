@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PLP",
+    "L L",
+    "PLP"
+  ],
+  "key": {
+    "P": {
+      "item": "behemothmoon:jade_planks"
+    },
+    "L": {
+      "tag": "behemothmoon:jade_logs"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:jade_chest",
+    "count": 1
+  }
+}

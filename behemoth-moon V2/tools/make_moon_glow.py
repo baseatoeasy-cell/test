@@ -451,12 +451,159 @@ def caves():
     write(os.path.join(MODELS, "item", "scarlet_crystal.json"), {"parent": "minecraft:item/generated", "textures": {"layer0": f"{MOD}:block/scarlet_crystal"}})
 
 
+# ------------------------------------------------------------------ v2.15.0: crafting tables and chests of the three woods
+
+WOOD_ACCENT = {"jade": ("#2fd8c8", "#c8fff6"), "crescent": ("#9a64e6", "#eedcff"), "charred": ("#ff7a1c", "#ffd27a")}
+
+
+def _shade(rgb, k):
+    return np.clip(rgb * k, 0, 1)
+
+
+def _px(a, x, y, col):
+    if 0 <= y < a.shape[0] and 0 <= x < a.shape[1]:
+        a[y, x, :3] = col
+        a[y, x, 3] = 1.0
+
+
+def tables():
+    for wood in WOOD_GLOW:
+        planks = load(os.path.join(BLOCK_TEX, f"{wood}_planks.png"))
+        log = load(os.path.join(BLOCK_TEX, f"{wood}_log.png"))
+        acc, hot = (hexc(c) for c in WOOD_ACCENT[wood])
+        dark = _shade(planks[..., :3].mean(axis=(0, 1)), 0.45)
+        metal = np.array(hexc("#9aa0a8")) if wood != "charred" else np.array(hexc("#5a5258"))
+        # top: the work surface, a 3 x 3 grid inlaid in the planks, a log frame
+        top = planks.copy()
+        top[[0, 15], :, :3] = log[[0, 15], :, :3]
+        top[:, [0, 15], :3] = log[:, [0, 15], :3]
+        for k in (5, 10):
+            top[2:14, k, :3] = _shade(top[2:14, k, :3], 0.6)
+            top[k, 2:14, :3] = _shade(top[k, 2:14, :3], 0.6)
+        for (x, y) in ((2, 2), (13, 2), (2, 13), (13, 13)):
+            _px(top, x, y, acc)
+        # sides: a thick top edge of log, the planks below; the front has a saw and a hammer, the side tongs and a
+        # pickaxe hanging, and a small inlay of the wood's light
+        def side(kind):
+            a = planks.copy()
+            a[0:3, :, :3] = _shade(log[0:3, :, :3], 1.0)
+            a[3, :, :3] = dark
+            a[:, [0, 15], :3] = _shade(a[:, [0, 15], :3], 0.75)
+            if kind == "front":
+                for y in range(5, 13):                       # saw: blade and handle
+                    for x in range(3, 6):
+                        _px(a, x, y, metal * (1.0 if x != 5 else 0.8))
+                for y in range(5, 13, 2):
+                    _px(a, 6, y, metal * 0.7)
+                for y in range(13, 15):
+                    _px(a, 4, y, dark)
+                for y in range(6, 14):                       # hammer: handle and head
+                    _px(a, 11, y, dark)
+                for x in range(9, 14):
+                    _px(a, x, 5, metal)
+                    _px(a, x, 6, metal * 0.8)
+            else:
+                for y in range(5, 13):                       # tongs
+                    _px(a, 3 + (y - 5) // 4, y, metal)
+                    _px(a, 6 - (y - 5) // 4, y, metal * 0.8)
+                for x in range(9, 14):                       # pickaxe head and handle
+                    _px(a, x, 6 if x in (9, 13) else 5, metal)
+                for y in range(6, 14):
+                    _px(a, 11, y, dark)
+            _px(a, 7, 1, acc)
+            _px(a, 8, 1, hot)
+            return a
+        save(top, os.path.join(BLOCK_TEX, f"{wood}_crafting_table_top.png"))
+        save(side("front"), os.path.join(BLOCK_TEX, f"{wood}_crafting_table_front.png"))
+        save(side("side"), os.path.join(BLOCK_TEX, f"{wood}_crafting_table_side.png"))
+        name = f"{wood}_crafting_table"
+        write(os.path.join(MODELS, "block", name + ".json"), {"parent": "minecraft:block/cube", "textures": {
+            "particle": f"{MOD}:block/{name}_front", "north": f"{MOD}:block/{name}_front", "south": f"{MOD}:block/{name}_side",
+            "east": f"{MOD}:block/{name}_side", "west": f"{MOD}:block/{name}_front", "up": f"{MOD}:block/{name}_top",
+            "down": f"{MOD}:block/{wood}_planks"}})
+        write(os.path.join(STATES, name + ".json"), {"variants": {"": {"model": f"{MOD}:block/{name}"}}})
+        write(os.path.join(MODELS, "item", name + ".json"), {"parent": f"{MOD}:block/{name}"})
+
+
+def _box_faces(u, v, w, h, d):
+    return {"top": (u + d, v, w, d), "bottom": (u + d + w, v, w, d), "right": (u, v + d, d, h), "front": (u + d, v + d, w, h),
+            "left": (u + d + w, v + d, d, h), "back": (u + 2 * d + w, v + d, w, h)}
+
+
+def chests():
+    """The chest atlases (64 x 64, the game's layout): planks with a darker frame, iron-like corners, a lock of the
+    wood's light; single, left and right halves."""
+    for wood in WOOD_GLOW:
+        planks = load(os.path.join(BLOCK_TEX, f"{wood}_planks.png"))
+        log = load(os.path.join(BLOCK_TEX, f"stripped_{wood}_log.png"))
+        acc, hot = (hexc(c) for c in WOOD_ACCENT[wood])
+        band = np.array(hexc("#3b3f46")) if wood != "charred" else np.array(hexc("#1c1618"))
+        for kind, w, lock in (("", 14, (2, 4, 1)), ("_left", 15, (1, 4, 1)), ("_right", 15, (1, 4, 1))):
+            a = np.zeros((64, 64, 4))
+
+            def paint(rect, src, frame=True, tall=False):
+                x0, y0, fw, fh = rect
+                for yy in range(fh):
+                    for xx in range(fw):
+                        c = src[(yy + y0) % 16, (xx + x0) % 16, :3]
+                        if frame and (yy in (0, fh - 1) or xx in (0, fw - 1)):
+                            c = _shade(c, 0.62)
+                        a[y0 + yy, x0 + xx, :3] = c
+                        a[y0 + yy, x0 + xx, 3] = 1.0
+
+            for (u, v, h) in ((0, 0, 5), (0, 19, 10)):
+                for face, rect in _box_faces(u, v, w, h, 14).items():
+                    paint(rect, log if face in ("top", "bottom") else planks)
+                    x0, y0, fw, fh = rect
+                    if face not in ("top", "bottom"):
+                        # metal bands at the corners
+                        for yy in range(fh):
+                            for xx in (0, fw - 1):
+                                a[y0 + yy, x0 + xx, :3] = band
+                        if v == 0:
+                            a[y0 + fh - 1, x0:x0 + fw, :3] = band
+                        else:
+                            a[y0, x0:x0 + fw, :3] = band
+            # the lock, of the wood's light
+            for face, rect in _box_faces(0, 0, *lock).items():
+                x0, y0, fw, fh = rect
+                a[y0:y0 + fh, x0:x0 + fw, :3] = acc
+                a[y0:y0 + fh, x0:x0 + fw, 3] = 1.0
+                if fh > 1 and fw > 0:
+                    a[y0 + fh // 2, x0:x0 + fw, :3] = hot
+            save(a, os.path.join(ASSETS, "textures", "entity", "chest", f"{wood}{kind}.png"))
+        name = f"{wood}_chest"
+        write(os.path.join(MODELS, "block", name + ".json"), {"textures": {"particle": f"{MOD}:block/{wood}_planks"}})
+        write(os.path.join(STATES, name + ".json"), {"variants": {"": {"model": f"{MOD}:block/{name}"}}})
+        write(os.path.join(MODELS, "item", name + ".json"), {"parent": "minecraft:item/chest", "textures": {"particle": f"{MOD}:block/{wood}_planks"}})
+
+
+def template():
+    """The heliorite template: the game's netherite template recoloured at load time (a palette swap, no texture of
+    the game copied): the stone tablet in slate, the inlay in champagne and gold."""
+    key = ["#340e0e", "#511515", "#652828", "#723232", "#854242", "#209ab8", "#4bc9c9", "#60e8e8"]
+    heliorite = ["#141724", "#232838", "#343b50", "#434b63", "#59627d", "#b88a3a", "#e8c86a", "#fff0b4"]
+    for name, cols in (("template_key", key), ("heliorite_template", heliorite)):
+        a = np.ones((1, len(cols), 4))
+        for i, c in enumerate(cols):
+            a[0, i, :3] = hexc(c)
+        save(a, os.path.join(ASSETS, "textures", "palettes", name + ".png"))
+    write(os.path.join(ASSETS, "..", "minecraft", "atlases", "blocks.json"), {"sources": [{
+        "type": "paletted_permutations", "textures": ["minecraft:item/netherite_upgrade_smithing_template"],
+        "palette_key": f"{MOD}:palettes/template_key", "permutations": {"behemothmoon_heliorite": f"{MOD}:palettes/heliorite_template"}}]})
+    write(os.path.join(MODELS, "item", "heliorite_upgrade_smithing_template.json"), {"parent": "minecraft:item/generated", "textures": {
+        "layer0": "minecraft:item/netherite_upgrade_smithing_template_behemothmoon_heliorite"}})
+
+
 def main():
     ore_glow()
     bud_glow()
     doors()
     boats()
     caves()
+    tables()
+    chests()
+    template()
     print("moon glow: ores, buds, doors, trapdoors, boats and cave blocks written")
 
 

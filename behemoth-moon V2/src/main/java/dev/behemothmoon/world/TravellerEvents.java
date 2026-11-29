@@ -70,7 +70,9 @@ public final class TravellerEvents {
                 continue;
             }
             ServerLevel level = player.serverLevel();
-            if (now < next || !BMConfig.explorersAllowedIn(level.dimension().location().toString()) || random.nextInt(90) != 0) {
+            // v2.15.0: never on Behemoon - the explorers of the Crescent are at home there, they explore the other worlds
+            if (now < next || level.dimension().equals(Behemoon.LEVEL)
+                    || !BMConfig.explorersAllowedIn(level.dimension().location().toString()) || random.nextInt(90) != 0) {
                 continue; // never in the Overworld; once due, they show up within a minute or two in another world
             }
             if (!level.getEntitiesOfClass(CrescentTraveller.class, player.getBoundingBox().inflate(160.0)).isEmpty()) {

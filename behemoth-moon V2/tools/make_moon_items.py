@@ -484,6 +484,23 @@ def heliorite_shard():
     return s
 
 
+def lunar_coal():
+    """v2.15.0: the coal of the moon - a faceted lump of night, violet-black, with little stars caught inside."""
+    s = Sprite()
+    night = hexes("#07050d", "#141026", "#241c40", "#3a2f63", "#5b4c8f", "#8c7cc4")
+    s.part("lump", night, 2.0)
+    s.poly("lump", [(9, 7), (18, 4), (26, 9), (28, 18), (23, 26), (13, 28), (5, 23), (4, 14)])
+    s.part("facet", [c * 1.15 for c in night], 2.4)
+    s.poly("facet", [(10, 9), (18, 6.5), (21, 12), (15, 17), (8.5, 14)])
+    s.part("facet2", [c * 0.85 for c in night], 2.2)
+    s.poly("facet2", [(18, 17), (25, 14), (25.5, 21), (20, 25), (15, 24)])
+    star, bright = hexes("#c9b8ff", "#ffffff")
+    s.glow_px([(13, 11), (21, 20), (9, 19), (24, 12), (16, 23)], star)
+    s.glow_px([(17, 15), (12, 21)], bright)
+    s.extra += [(10, 12, night[5], False), (11, 13, night[5], False)]
+    return s
+
+
 PULSE_FRAMES = 6
 
 
@@ -506,6 +523,7 @@ def sprites():
             out[f"{m}_{t}"] = (f(m), False)
     out["selenite"] = (gem_item(), False)   # the gem's model points to item/selenite.png
     out["heliorite"] = (heliorite_shard(), False)
+    out["lunar_coal"] = (lunar_coal(), False)
     for m in ("lunar_silver", "sanguinite"):
         out[f"{m}_ingot"] = (ingot(m), False)
         out[f"raw_{m}"] = (raw(m), False)

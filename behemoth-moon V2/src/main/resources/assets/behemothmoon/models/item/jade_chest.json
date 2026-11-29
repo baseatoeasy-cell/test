@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/chest",
+  "textures": {
+    "particle": "behemothmoon:block/jade_planks"
+  }
+}

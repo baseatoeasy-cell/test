@@ -1,13 +1,13 @@
 {
   "type": "minecraft:smithing_transform",
   "template": {
-    "item": "behemothmoon:heliorite"
+    "item": "behemothmoon:heliorite_upgrade_smithing_template"
   },
   "base": {
     "tag": "behemothmoon:heliorite_upgradable/pickaxe"
   },
   "addition": {
-    "item": "minecraft:netherite_ingot"
+    "item": "behemothmoon:heliorite"
   },
   "result": {
     "item": "behemothmoon:heliorite_pickaxe"

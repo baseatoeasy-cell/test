@@ -1,6 +1,6 @@
 {
   "has_precipitation": false,
-  "temperature": 0.9,
+  "temperature": 0.8,
   "downfall": 0.0,
   "effects": {
     "sky_color": 11640511,
@@ -30,6 +30,7 @@
     [],
     [],
     [
+      "behemothmoon:behemoon/vale_lava_to_water",
       "behemothmoon:behemoon/crescent_geode"
     ],
     [],

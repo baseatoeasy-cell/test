@@ -658,7 +658,8 @@ def placed():
         "behemoth_ore": ("behemoth_ore", [{"type": "minecraft:count", "count": 12}, SQUARE, height(-60, 96), BIOME]),
         # the kit's 1 in 40 chunks gave none in the smoke test's ~800 chunks (the giant caves and the lava fill that depth):
         # 1 in 10, from Y -60 to -40
-        "heliorite_ore": ("heliorite_ore", [rarity(10), SQUARE, height(-60, -40), BIOME]),
+        # v2.15.0 (Alexandre could not find any): 1 in 6, still very rare (about 1 block per 11 chunks)
+        "heliorite_ore": ("heliorite_ore", [rarity(6), SQUARE, height(-62, -38), BIOME]),
         "ancient_debris": ("ancient_debris", [{"type": "minecraft:count", "count": 2}, SQUARE, height(-64, -8), BIOME]),
         "vale_lava_to_water": ("vale_lava_to_water", [BIOME]),
         "vale_cave_floor": ("vale_cave_floor", cave_floor(70)),
@@ -761,7 +762,8 @@ def biome(name, precipitation, temperature, downfall, sky, fog, water, water_fog
     if music:
         effects["music"] = {"sound": music, "min_delay": 12000, "max_delay": 24000, "replace_current_music": False}
     write(os.path.join(DATA, "worldgen", "biome", name + ".json"), {
-        "has_precipitation": precipitation, "temperature": temperature, "downfall": downfall, "effects": effects,
+        # v2.15.0 (Alexandre): only day and night on the moon - no rain nor snow, one mild temperature everywhere
+        "has_precipitation": False, "temperature": 0.8, "downfall": 0.0, "effects": effects,
         "spawners": {}, "spawn_costs": {}, "carvers": CARVERS, "features": feats})
 
 
@@ -773,7 +775,7 @@ def biomes():
                    s9=["jade_giant", "jade_tree", "vale_grass", "vale_tall_plants", "vale_flowers", "vale_water_plants", "vale_moon_pearls"]),
           music="minecraft:music.overworld.cherry_grove")  # v2.11.0: the Vale has its music (it rises at the arrival)
     biome("regolith_seas", False, 0.9, 0.0, 0xB19EBF, 0xE3B18E, 0x9B6BFF, 0x3A2070, 0x8A78A8, 0x8E5CD6,
-          features(s2=["crescent_geode"], s6=["lunar_coal_ore", "ancient_debris", "behemoth_ore", "heliorite_ore", "lunar_silver_ore"],
+          features(s2=["vale_lava_to_water", "crescent_geode"], s6=["lunar_coal_ore", "ancient_debris", "behemoth_ore", "heliorite_ore", "lunar_silver_ore"],
                    s7=["crescent_cave_floor", "crescent_cave_ceiling", "crescent_cave_spikes"], s9=["crescent_sand_bank", "crescent_reef", "crescent_reef_glow", "lunar_vent", "crescent_tree", "violet_tuft",
                        "moon_violet", "crescent_sea_plants", "moon_lily"]))
     ash = {"options": {"type": "minecraft:ash"}, "probability": 0.012}

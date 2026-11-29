@@ -53,6 +53,10 @@ public final class BMCommand {
                 .requires(source -> source.hasPermission(2))
                 .executes(ctx -> help(ctx.getSource()))
                 .then(Commands.literal("status").executes(ctx -> status(ctx.getSource())))
+                // v2.15.0: find the nearest heliorite (to check that it generates)
+                .then(Commands.literal("heliorite").executes(ctx -> heliorite(ctx.getSource(), 8))
+                        .then(Commands.argument("radius", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 32))
+                                .executes(ctx -> heliorite(ctx.getSource(), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "radius")))))
                 .then(Commands.literal("check").executes(ctx -> check(ctx.getSource())))
                 .then(Commands.literal("sweep").executes(ctx -> sweep(ctx.getSource())))
                 .then(Commands.literal("presence")
@@ -368,5 +372,64 @@ public final class BMCommand {
         Set<String> namespaces = new TreeSet<>();
         ForgeRegistries.ENTITY_TYPES.getKeys().forEach(id -> namespaces.add(id.getNamespace()));
         return namespaces;
+    }
+
+    /**
+     * The nearest deep heliorite ore around the player, within a radius in chunks (the chunks are generated if they
+     * were not), with a clickable teleport. Searches the depth it generates at (Y -64 to -36).
+     */
+    private static int heliorite(CommandSourceStack source, int radius) {
+        net.minecraft.server.level.ServerLevel level = source.getLevel();
+        net.minecraft.core.BlockPos origin = net.minecraft.core.BlockPos.containing(source.getPosition());
+        net.minecraft.world.level.block.Block ore = dev.behemothmoon.registry.MoonSets.DEEP_HELIORITE_ORE.get();
+        int cx = origin.getX() >> 4, cz = origin.getZ() >> 4;
+        net.minecraft.core.BlockPos best = null;
+        double bestDist = Double.MAX_VALUE;
+        int found = 0;
+        int minY = Math.max(level.getMinBuildHeight(), -64), maxY = -36;
+        net.minecraft.core.BlockPos.MutableBlockPos p = new net.minecraft.core.BlockPos.MutableBlockPos();
+        for (int r = 0; r <= radius; r++) {
+            for (int dx = -r; dx <= r; dx++) {
+                for (int dz = -r; dz <= r; dz++) {
+                    if (Math.max(Math.abs(dx), Math.abs(dz)) != r) {
+                        continue;
+                    }
+                    net.minecraft.world.level.chunk.LevelChunk chunk = level.getChunk(cx + dx, cz + dz);
+                    int x0 = (cx + dx) << 4, z0 = (cz + dz) << 4;
+                    for (int x = 0; x < 16; x++) {
+                        for (int z = 0; z < 16; z++) {
+                            for (int y = minY; y <= maxY; y++) {
+                                p.set(x0 + x, y, z0 + z);
+                                if (chunk.getBlockState(p).is(ore)) {
+                                    found++;
+                                    double d = p.distSqr(origin);
+                                    if (d < bestDist) {
+                                        bestDist = d;
+                                        best = p.immutable();
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            if (best != null && r >= 2) {
+                break; // the nearest ring that has some, and one more ring around it for a fair "nearest"
+            }
+        }
+        if (best == null) {
+            int r = radius;
+            source.sendFailure(net.minecraft.network.chat.Component.literal("No heliorite within " + r + " chunks."));
+            return 0;
+        }
+        net.minecraft.core.BlockPos b = best;
+        String tp = "/tp @s " + b.getX() + " " + (b.getY() + 1) + " " + b.getZ();
+        int count = found;
+        source.sendSuccess(() -> net.minecraft.network.chat.Component.literal("Heliorite at " + b.getX() + " " + b.getY() + " " + b.getZ()
+                        + " (" + (int) Math.sqrt(b.distSqr(origin)) + " blocks; " + count + " found) ")
+                .append(net.minecraft.network.chat.Component.literal("[teleport]").withStyle(style -> style
+                        .withColor(net.minecraft.ChatFormatting.GOLD).withUnderlined(true)
+                        .withClickEvent(new net.minecraft.network.chat.ClickEvent(net.minecraft.network.chat.ClickEvent.Action.RUN_COMMAND, tp)))), false);
+        return count;
     }
 }

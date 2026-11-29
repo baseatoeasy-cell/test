@@ -49,6 +49,7 @@ public final class ClientSetup {
         event.registerEntityRenderer(dev.behemothmoon.registry.MoonSets.CHEST_BOAT.get(), c -> new MoonBoatRenderer(c, true));
         event.registerBlockEntityRenderer(dev.behemothmoon.registry.MoonSets.SIGN_ENTITY.get(), net.minecraft.client.renderer.blockentity.SignRenderer::new);
         event.registerBlockEntityRenderer(dev.behemothmoon.registry.MoonSets.HANGING_SIGN_ENTITY.get(), net.minecraft.client.renderer.blockentity.HangingSignRenderer::new);
+        event.registerBlockEntityRenderer(dev.behemothmoon.registry.MoonSets.CHEST_ENTITY.get(), MoonChestRenderer::new);
         event.registerBlockEntityRenderer(ModBlocks.SELENIAN_ALTAR_ENTITY.get(), SelenianAltarRenderer::new);
     }
 

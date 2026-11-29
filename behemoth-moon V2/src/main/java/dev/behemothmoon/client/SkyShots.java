@@ -607,6 +607,14 @@ public final class SkyShots {
                 command(server, String.format("setblock %d %d %d behemothmoon:%s[vertical_direction=up,thickness=tip]", x, y + 2, bz + 8, spikes[i]));
             }
             command(server, String.format("setblock %d %d %d behemothmoon:jade_moss", bx - 7, y - 1, bz + 8));
+            // v2.15.0: the crafting tables and chests of the three woods (a double crescent chest)
+            command(server, String.format("setblock %d %d %d behemothmoon:jade_crafting_table", bx - 7, y, bz + 3));
+            command(server, String.format("setblock %d %d %d behemothmoon:jade_chest[facing=north]", bx - 7, y, bz + 1));
+            command(server, String.format("setblock %d %d %d behemothmoon:crescent_crafting_table", bx + 7, y, bz + 3));
+            command(server, String.format("setblock %d %d %d behemothmoon:crescent_chest[facing=north,type=right]", bx + 6, y, bz + 1));
+            command(server, String.format("setblock %d %d %d behemothmoon:crescent_chest[facing=north,type=left]", bx + 7, y, bz + 1));
+            command(server, String.format("setblock %d %d %d behemothmoon:charred_crafting_table", bx - 7, y, bz + 5));
+            command(server, String.format("setblock %d %d %d behemothmoon:charred_chest[facing=north]", bx + 7, y, bz + 5));
             command(server, String.format("setblock %d %d %d behemothmoon:crescent_moss", bx - 6, y - 1, bz + 8));
         });
         BlockPos st = stage[0];
@@ -669,6 +677,32 @@ public final class SkyShots {
         STEPS.add(mc2 -> {
             mc2.options.hideGui = true;
             return 1;
+        });
+        // v2.15.0: the player wearing each set, seen from the front at night (with Epic Fight in the CI: its glow)
+        String[] sets = {"selenite", "lunar_silver", "sanguinite", "heliorite"};
+        for (String set : sets) {
+            STEPS.add(mc2 -> {
+                server.executeBlocking(() -> {
+                    ServerPlayer player = server.getPlayerList().getPlayers().get(0);
+                    String[] slots = {"head", "chest", "legs", "feet"};
+                    String[] pieces = {"helmet", "chestplate", "leggings", "boots"};
+                    for (int i = 0; i < 4; i++) {
+                        command(server, "item replace entity @p armor." + slots[i] + " with behemothmoon:" + set + "_" + pieces[i]);
+                    }
+                    command(server, "item replace entity @p weapon.mainhand with behemothmoon:" + set + "_sword");
+                });
+                mc2.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
+                yaw = 0.0F;
+                pitch = 5.0F;
+                return 60;
+            });
+            STEPS.add(mc2 -> teleport(mc2, front) ? 60 : 1);
+            STEPS.add(mc2 -> shot(mc2, "player_" + set + "_night"));
+        }
+        STEPS.add(mc2 -> {
+            mc2.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+            server.executeBlocking(() -> command(server, "clear @p"));
+            return 5;
         });
         // a great cave under the Vale, the Crescent's seas and the Legion's wastes
         for (int l = 0; l < 3; l++) {

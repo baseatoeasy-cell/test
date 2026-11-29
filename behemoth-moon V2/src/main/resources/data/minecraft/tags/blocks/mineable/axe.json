@@ -45,6 +45,12 @@
     "behemothmoon:charred_sign",
     "behemothmoon:charred_wall_sign",
     "behemothmoon:charred_hanging_sign",
-    "behemothmoon:charred_wall_hanging_sign"
+    "behemothmoon:charred_wall_hanging_sign",
+    "behemothmoon:jade_crafting_table",
+    "behemothmoon:jade_chest",
+    "behemothmoon:crescent_crafting_table",
+    "behemothmoon:crescent_chest",
+    "behemothmoon:charred_crafting_table",
+    "behemothmoon:charred_chest"
   ]
 }
