@@ -202,7 +202,7 @@ public class TidesGameTests {
             BlockPos c = BlockPos.containing(ship.getX(), 0, ship.getZ());
             BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
             // (wide: once weighed she sails on a little before dropping anchor again)
-            for (int x = -64; x <= 64; x++) for (int z = -64; z <= 64; z++) for (int y = 48; y <= 120; y++) {
+            for (int x = -64; x <= 64; x++) for (int z = -64; z <= 64; z++) for (int y = 44; y <= 120; y++) {
                 m.set(c.getX() + x, y, c.getZ() + z);
                 var want = y < lvl.getSeaLevel() ? Blocks.WATER.defaultBlockState() : Blocks.AIR.defaultBlockState();
                 if (lvl.getBlockState(m) != want) lvl.setBlock(m, want, 2);
