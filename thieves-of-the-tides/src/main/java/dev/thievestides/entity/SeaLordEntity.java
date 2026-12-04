@@ -143,7 +143,8 @@ public class SeaLordEntity extends Monster {
         entityData.define(ACTION_START, 0);
         entityData.define(AURA, (byte) 1);
         entityData.define(BLADE_FX, true);
-        speech.define(entityData);
+        entityData.define(SPEECH, "");          // (the speech object is not made yet: this runs in Entity's constructor)
+        entityData.define(SPEECH_AT, 0);
     }
 
     @Override

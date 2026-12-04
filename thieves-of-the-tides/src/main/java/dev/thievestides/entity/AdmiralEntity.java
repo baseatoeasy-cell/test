@@ -148,7 +148,8 @@ public class AdmiralEntity extends PathfinderMob {
         entityData.define(ACTION, -1);
         entityData.define(ACTION_START, 0);
         entityData.define(SECOND, false);
-        speech.define(entityData);
+        entityData.define(SPEECH, "");          // (the speech object is not made yet: this runs in Entity's constructor)
+        entityData.define(SPEECH_AT, 0);
     }
 
     @Override
