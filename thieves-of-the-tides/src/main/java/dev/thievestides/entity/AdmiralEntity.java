@@ -568,7 +568,11 @@ public class AdmiralEntity extends PathfinderMob {
             heal(Math.max(0.0F, (goal - healFrom) / (HEALED - ERUPTS)));
             if (server != null && t % 3 == 0) server.sendParticles(ParticleTypes.FLAME, getX(), getY() + 2.0, getZ(), 30, 1.0, 1.8, 1.0, 0.06);
         }
-        if (t == HEALED && getHealth() < getMaxHealth() * PHASE2_HEALS_TO) setHealth(getMaxHealth() * PHASE2_HEALS_TO);
+        if (t >= HEALED && healFrom >= 0.0F) {
+            // (once, whatever ticks were lost on the way) his 80%
+            if (getHealth() < getMaxHealth() * PHASE2_HEALS_TO) setHealth(getMaxHealth() * PHASE2_HEALS_TO);
+            healFrom = -1.0F;
+        }
     }
 
     /** A move is over: the next of the Fangs, or back to his guard. */

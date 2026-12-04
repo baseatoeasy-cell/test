@@ -19,7 +19,18 @@ from PIL import Image, ImageDraw
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import make_tortuga_blocks as tb  # noqa: E402
-from make_tortuga_blocks import A, D, M, box, ebox, w  # noqa: E402
+from make_tortuga_blocks import A, D, M, auto_uv, box, w  # noqa: E402
+
+
+def ebox(a, b, tex, rot=None, only=None):
+    e = tb.ebox(a, b, tex, rot, only)
+    e["_auto"] = True
+    return e
+
+
+def clean(model):
+    """The model as written: without the marks kept while building it."""
+    return dict(model, elements=[{k: v for k, v in el.items() if not k.startswith("_")} for el in model["elements"]])
 from art import Canvas, json_model_quads, rot_x, rot_y, tex_array, translate  # noqa: E402
 
 TEX = tb.TEX
@@ -141,6 +152,44 @@ def seat():
                         "firstperson_righthand": {"rotation": [0, 45, 0], "scale": [0.2, 0.2, 0.2]}}}
 
 
+def split(model, at=32.0):
+    """A model whose elements reach above 2 blocks (Minecraft refuses any beyond -16..32) cut in two: below `at`, and
+    above it lowered by a block (the upper block's own model). Faces keep their texture where they were (auto UVs are
+    worked out again from the new bounds: they follow the absolute height, so the halves join; set UVs are cut)."""
+    lo, hi = [], []
+    for el in model["elements"]:
+        (x0, y0, z0), (x1, y1, z1) = el["from"], el["to"]
+        for part, (a, b) in (("lo", (y0, min(y1, at))), ("hi", (max(y0, at), y1))):
+            if b - a <= 1e-6:
+                continue
+            e = {"from": [x0, a, z0], "to": [x1, b, z1], "faces": {}}
+            for f, face in el["faces"].items():
+                face = dict(face)
+                if f in ("north", "south", "east", "west") and "uv" in face:
+                    u0, v0, u1, v1 = face["uv"]
+                    if el.get("_auto"):
+                        face["uv"] = auto_uv((x0, a, z0), (x1, b, z1))(f)
+                    else:
+                        k0, k1 = (y1 - b) / (y1 - y0), (y1 - a) / (y1 - y0)
+                        face["uv"] = [u0, v0 + (v1 - v0) * k0, u1, v0 + (v1 - v0) * k1]
+                e["faces"][f] = face
+            if "rotation" in el:
+                e["rotation"] = dict(el["rotation"])
+            if part == "hi":
+                e["from"][1] -= 16
+                e["to"][1] -= 16
+                if "rotation" in e:
+                    o = list(e["rotation"]["origin"])
+                    o[1] -= 16
+                    e["rotation"]["origin"] = o
+                hi.append(e)
+            else:
+                lo.append(e)
+    base = {k: v for k, v in model.items() if k != "elements"}
+    top = {"textures": model["textures"], "elements": hi}
+    return dict(base, elements=lo), top
+
+
 def desk():
     """Facing north: the anchor on the north front; the one who sits at it is on the south side, his left to the west
     (part left at x -16..0, centre 0..16, right 16..32). Top 24 px high."""
@@ -168,12 +217,11 @@ def desk():
             ebox((5, 24.3, 9), (14, 24.6, 13.5), "p"),                                  # a chart, unrolled
             ebox((5.3, 24.6, 8.6), (6.3, 25.6, 13.9), "p"), ebox((12.7, 24.6, 8.6), (13.7, 25.6, 13.9), "p"),
             ebox((19, 24.3, 9), (22, 27, 12), "k"), ebox((19.3, 27, 9.3), (21.7, 27.6, 11.7), "g"),
-            ebox((20.2, 26, 10.2), (20.8, 33, 10.8), "p", rot("z", -22.5, (20.5, 27, 10.5))),
+            ebox((20.2, 26, 10.2), (20.8, 32, 10.8), "p", rot("z", -22.5, (20.5, 27, 10.5))),
             ebox((-13, 24.3, 6), (-7, 25.2, 12), "g"),                                 # the globe, on its stand
-            ebox((-10.6, 25.2, 8.4), (-9.4, 27, 9.6), "g"),
-            ebox((-13.5, 28, 6.5), (-6.5, 33, 11.5), "o"), ebox((-13, 27.5, 6), (-7, 33.5, 12), "o"),
-            ebox((-12.5, 27, 5.5), (-7.5, 34, 12.5), "o"),
-            ebox((-14.2, 30, 8.6), (-5.8, 30.8, 9.4), "g", rot("z", 22.5, (-10, 30.4, 9))),
+            ebox((-10.6, 25.2, 8.4), (-9.4, 27.4, 9.6), "g"),
+            ebox((-13, 27.4, 6.5), (-7, 31.6, 11.5), "o"), ebox((-12.5, 27, 6), (-7.5, 32, 12), "o"),
+            ebox((-13.5, 29.3, 8.6), (-6.5, 30.1, 9.4), "g", rot("z", 22.5, (-10, 29.7, 9))),
             ebox((0, 24.3, 3.6), (11, 26, 5.2), "g", rot("y", -22.5, (5.5, 25, 4.4))),  # the spyglass
             ebox((10.5, 24.1, 3.4), (12.3, 26.2, 5.4), "w", rot("y", -22.5, (5.5, 25, 4.4))),
             ebox((25, 24.3, 4), (29, 25, 8), "g"), ebox((26.2, 25, 5.2), (27.8, 30, 6.8), "p"),     # the candle
@@ -230,13 +278,27 @@ def write():
     textures()
     handcuffs()
     mdl = {"admiral_seat": seat(), "admiral_desk": desk()}
-    for name, m in mdl.items():
-        w(os.path.join(A, "models", "block", name + ".json"), m)
+    low, top = split(mdl["admiral_seat"])
+    w(os.path.join(A, "models", "block", "admiral_seat.json"), clean(low))
+    w(os.path.join(A, "models", "block", "admiral_seat_top.json"), clean(top))
+    w(os.path.join(A, "models", "block", "admiral_desk.json"), clean(mdl["admiral_desk"]))
+    for name in mdl:
         w(os.path.join(A, "models", "item", name + ".json"), {"parent": M + "block/" + name})
+    for name, m in (("admiral_seat", low), ("admiral_seat_top", top), ("admiral_desk", mdl["admiral_desk"])):
+        for el in m["elements"]:
+            for c in el["from"] + el["to"]:
+                assert -16 <= c <= 32, (name, el["from"], el["to"])
+    mdl["admiral_seat_low"], mdl["admiral_seat_top"] = low, top
     w(os.path.join(A, "models", "block", "admiral_desk_part.json"), {"textures": {"particle": M + "block/tavern_wood_dark"}, "elements": []})
     turn = {"north": 0, "east": 90, "south": 180, "west": 270}
-    w(os.path.join(A, "blockstates", "admiral_seat.json"),
-      {"variants": {"facing=%s" % f: ({"model": M + "block/admiral_seat", "y": r} if r else {"model": M + "block/admiral_seat"}) for f, r in turn.items()}})
+    sv = {}
+    for f, r in turn.items():
+        for half, model in (("lower", "admiral_seat"), ("upper", "admiral_seat_top")):
+            mm = {"model": M + "block/" + model}
+            if r:
+                mm["y"] = r
+            sv["facing=%s,half=%s" % (f, half)] = mm
+    w(os.path.join(A, "blockstates", "admiral_seat.json"), {"variants": sv})
     v = {}
     for f, r in turn.items():
         for part in ("left", "center", "right"):
@@ -246,7 +308,8 @@ def write():
             v["facing=%s,part=%s" % (f, part)] = mm
     w(os.path.join(A, "blockstates", "admiral_desk.json"), {"variants": v})
     w(os.path.join(D, "loot_tables", "blocks", "admiral_seat.json"), {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [
-        {"type": "minecraft:item", "name": M + "admiral_seat"}], "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+        {"type": "minecraft:item", "name": M + "admiral_seat"}], "conditions": [
+        {"condition": "minecraft:block_state_property", "block": M + "admiral_seat", "properties": {"half": "lower"}}]}]})
     w(os.path.join(D, "loot_tables", "blocks", "admiral_desk.json"), {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [
         {"type": "minecraft:item", "name": M + "admiral_desk"}], "conditions": [
         {"condition": "minecraft:block_state_property", "block": M + "admiral_desk", "properties": {"part": "center"}}]}]})

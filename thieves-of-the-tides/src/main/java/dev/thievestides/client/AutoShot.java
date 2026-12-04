@@ -117,6 +117,12 @@ public final class AutoShot {
                         var p = server.getPlayerList().getPlayers().get(0);
                         p.getAbilities().flying = true;
                         p.onUpdateAbilities();
+                        // the fortress's prison and rooms are dark: the camera sees them as with a torch
+                        if (s.name().startsWith("navybase_") && !s.name().endsWith("night")) {
+                            p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.NIGHT_VISION, 600, 0, false, false));
+                        } else {
+                            p.removeEffect(net.minecraft.world.effect.MobEffects.NIGHT_VISION);
+                        }
                         double[] fc = flagCam(s.name(), flagship);
                         if (fc != null) p.teleportTo(level, fc[0], fc[1], fc[2], (float) fc[3], (float) fc[4]);
                         else p.teleportTo(level, origin.getX() + 0.5 + s.dx(), origin.getY() + s.dy(), origin.getZ() + 0.5 + s.dz(), s.yaw(), s.pitch());
@@ -374,9 +380,9 @@ public final class AutoShot {
         // waves: 36 blocks of water on a glass floor), as it is built in the world, with its garrison and prisoners
         BlockPos nb = new BlockPos(origin.getX() + NB_X, SEA, origin.getZ() + NB_Z);
         BlockState glass = Blocks.GLASS.defaultBlockState(), water = Blocks.WATER.defaultBlockState();
-        for (int x = -88; x <= 88; x++) {
-            for (int z = -78; z <= 78; z++) {
-                boolean rim = Math.abs(x) == 88 || Math.abs(z) == 78;
+        for (int x = -108; x <= 108; x++) {
+            for (int z = -104; z <= 104; z++) {
+                boolean rim = Math.abs(x) == 108 || Math.abs(z) == 104;
                 level.setBlock(nb.offset(x, -37, z), glass, 2);
                 for (int y = -36; y <= -1; y++) level.setBlock(nb.offset(x, y, z), rim ? glass : water, 2);
             }
@@ -533,13 +539,13 @@ public final class AutoShot {
         // the Admiral's fortress: from the sky and from the sea, by day and by night; its gate, its pier and a tower with
         // their gunners, the ramparts and their patrols, his office (seat and desk), the rest rooms, the three floors of
         // the prison (the guards on their chairs, the prisoners in their cells), the beast behind the netherite door
-        shots.add(nbShot("navybase_aerial", 196.0, 110.0, 186.0, 135.0F, 30.0F, 6000L, 260));
-        shots.add(nbShot("navybase_sea", 76.5, 37.0, 180.0, 180.0F, -4.0F, 6000L, 120));
-        shots.add(nbShot("navybase_aerial_night", 196.0, 110.0, 186.0, 135.0F, 30.0F, 18000L, 80));
+        shots.add(nbShot("navybase_aerial", 128.0, 100.0, 118.0, 135.0F, 38.0F, 6000L, 260));
+        shots.add(nbShot("navybase_sea", 76.5, 37.5, 164.0, 180.0F, -6.0F, 6000L, 120));
+        shots.add(nbShot("navybase_aerial_night", 128.0, 100.0, 118.0, 135.0F, 38.0F, 18000L, 80));
         shots.add(nbShot("navybase_gate", 76.5, 44.0, 112.0, 180.0F, 10.0F, 6000L, 100));
-        shots.add(nbShot("navybase_pier", 76.5, 50.0, -16.0, 0.0F, 14.0F, 6000L, 100));
+        shots.add(nbShot("navybase_pier", 76.5, 48.0, -30.0, 0.0F, 10.0F, 6000L, 100));
         shots.add(nbShot("navybase_tower", 41.0, 66.0, 92.0, 142.0F, 22.0F, 6000L, 80));
-        shots.add(nbShot("navybase_walls", 50.0, 56.0, 52.0, 131.0F, 12.0F, 6000L, 80));
+        shots.add(nbShot("navybase_walls", 44.5, 50.0, 17.5, 63.0F, 6.0F, 6000L, 80));
         shots.add(nbShot("navybase_office", 76.5, 83.2, 37.0, 180.0F, 12.0F, 6000L, 80));
         shots.add(nbShot("navybase_infirmary", 58.5, 48.2, 45.0, 180.0F, 15.0F, 6000L, 80));
         shots.add(nbShot("navybase_prison_top", 76.5, 33.2, 64.5, 180.0F, 4.0F, 6000L, 80));

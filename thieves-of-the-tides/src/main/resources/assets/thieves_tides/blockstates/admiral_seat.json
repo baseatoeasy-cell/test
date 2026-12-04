@@ -1,18 +1,33 @@
 {
  "variants": {
-  "facing=north": {
+  "facing=north,half=lower": {
    "model": "thieves_tides:block/admiral_seat"
   },
-  "facing=east": {
+  "facing=north,half=upper": {
+   "model": "thieves_tides:block/admiral_seat_top"
+  },
+  "facing=east,half=lower": {
    "model": "thieves_tides:block/admiral_seat",
    "y": 90
   },
-  "facing=south": {
+  "facing=east,half=upper": {
+   "model": "thieves_tides:block/admiral_seat_top",
+   "y": 90
+  },
+  "facing=south,half=lower": {
    "model": "thieves_tides:block/admiral_seat",
    "y": 180
   },
-  "facing=west": {
+  "facing=south,half=upper": {
+   "model": "thieves_tides:block/admiral_seat_top",
+   "y": 180
+  },
+  "facing=west,half=lower": {
    "model": "thieves_tides:block/admiral_seat",
+   "y": 270
+  },
+  "facing=west,half=upper": {
+   "model": "thieves_tides:block/admiral_seat_top",
    "y": 270
   }
  }

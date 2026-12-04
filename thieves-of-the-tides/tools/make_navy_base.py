@@ -138,7 +138,8 @@ class Build:
         desk before him (x 75..77, z 33), facing south, the stairs and the rest of the room."""
         for y in (83, 84, 85):
             self.set(76, y, 34, "minecraft:air")
-        self.set(76, 83, 31, "thieves_tides:admiral_seat[facing=south]")
+        self.set(76, 83, 31, "thieves_tides:admiral_seat[facing=south,half=lower]")
+        self.set(76, 84, 31, "thieves_tides:admiral_seat[facing=south,half=upper]")
         for x, part in ((75, "right"), (76, "center"), (77, "left")):
             self.set(x, 83, 33, "thieves_tides:admiral_desk[facing=south,part=%s]" % part)
         self.mark(76, 83, 31, "admiral", "0")
