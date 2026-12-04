@@ -588,7 +588,8 @@ public class TidesGameTests {
             if (h.getTick() >= 96 && h.getTick() % 3 == 0) trace.append(h.getTick()).append(':').append(Math.round(adm.getHealth()))
                     .append(adm.action() >= 0 ? "a" + adm.action() : "").append(' ');
         });
-        h.runAtTickTime(130, () -> {
+        // (checked as soon as it is over: a boss left by another test, Copix, may come and strike him afterwards)
+        h.runAtTickTime(121, () -> {
             h.assertTrue(adm.action() < 0, "the second phase did not end: " + adm.action());
             h.assertTrue(adm.getHealth() >= adm.getMaxHealth() * 0.79F, "not healed to 80%: " + adm.getHealth() / adm.getMaxHealth()
                     + " of " + adm.getMaxHealth() + ", last hurt by " + (adm.getLastDamageSource() == null ? "-" : adm.getLastDamageSource().getMsgId())
