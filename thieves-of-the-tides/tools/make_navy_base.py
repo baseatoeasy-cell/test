@@ -155,7 +155,7 @@ class Build:
         chairs, his sabres and guns on the wall, flags behind his seat, a sideboard with a globe and an hourglass,
         seized rum and doubloons, sea chests, plants; lit by sconces, hanging lanterns and candles."""
         y = 83
-        self.set(78, y, 34, "minecraft:air")                                   # the lantern on the floor
+        self.set(79, y, 34, "minecraft:air")                                   # the lantern on the floor
         # the rug: gold border, navy field, from the seat to the visitors' chairs
         for x in range(70, 83):
             for z in range(29, 37):

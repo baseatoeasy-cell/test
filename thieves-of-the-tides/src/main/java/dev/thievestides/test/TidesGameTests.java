@@ -185,7 +185,7 @@ public class TidesGameTests {
 
     /** The flagship at anchor: every chest and barrel holds something, the eight Navy prisoners are in their cells; when
      *  she sails again no prisoner is left behind in the water, and next time her chests hold what they held. */
-    @GameTest(template = "test_basin", timeoutTicks = 1600, batch = "flagship_anchor")
+    @GameTest(template = "test_basin", timeoutTicks = 2600, batch = "flagship_anchor")
     public static void flagshipLootPrisonersAndCargo(GameTestHelper h) {
         var at = h.absoluteVec(new net.minecraft.world.phys.Vec3(4.5, 1.0, 4.5));
         dev.thievestides.ship.ShipEntity ship = dev.thievestides.ship.SeaSpawner.placeLordsShip(h.getLevel(), at.x, at.y + 30.0, at.z, 0.0F);
@@ -211,6 +211,9 @@ public class TidesGameTests {
         h.runAtTickTime(1300, () -> {
             if (stage[0] < 2 || stage[0] == 4) h.fail("stage " + stage[0] + ": not anchored (sea level " + h.getLevel().getSeaLevel() + ", at " + ship.position() + ", "
                     + ship.whyNotAnchored() + ")");
+        });
+        h.runAtTickTime(2550, () -> {
+            if (stage[0] != 3) h.fail("stage " + stage[0] + ": not anchored again (at " + ship.position() + ", " + ship.whyNotAnchored() + ")");
         });
         h.onEachTick(() -> {
             if (stage[0] == 0 && ship.isAnchored()) {
