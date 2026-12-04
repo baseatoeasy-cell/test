@@ -52,6 +52,19 @@ public final class EpicFightGlow {
 
     @SuppressWarnings({"rawtypes", "unchecked"})
     private static void onModifyRenderers(PatchedRenderersEvent.Modify event) {
+        // v2.15.0: Epic Fight 20.15 looks the layers up in a global claim table too - the player renderers (one per
+        // skin) are not always reachable through event.get(type), so claim ours for every renderer at once.
+        try {
+            java.lang.reflect.Method claim = PatchedLivingEntityRenderer.class.getMethod("claimLayer", Class.class, java.util.function.Supplier.class);
+            final Glow shared = new Glow(false);
+            java.util.function.Supplier<Object> supplier = () -> shared;
+            claim.invoke(null, BehemothArmorGlowLayer.class, supplier);
+            dev.behemothmoon.BehemothMoon.LOGGER.info("Behemoth Moon: armour glow claimed for every Epic Fight renderer");
+        } catch (NoSuchMethodException older) {
+            // Epic Fight before 20.15: the per-renderer registration below is enough
+        } catch (Throwable t) {
+            dev.behemothmoon.BehemothMoon.LOGGER.warn("Behemoth Moon: could not claim the Epic Fight glow layer ({})", t.toString());
+        }
         for (EntityType<?> type : ForgeRegistries.ENTITY_TYPES.getValues()) {
             try {
                 PatchedEntityRenderer renderer = event.get(type);
@@ -101,6 +114,10 @@ public final class EpicFightGlow {
                 // under Epic Fight they had no light at all
                 if (item instanceof dev.behemothmoon.item.MoonArmorItem moon && moon.getEquipmentSlot() == slot) {
                     SkinnedMesh mesh = cached(moon, slot);
+                    if (!loggedMoon) {
+                        loggedMoon = true;
+                        dev.behemothmoon.BehemothMoon.LOGGER.info("Behemoth Moon: Epic Fight glow layer active ({} mesh {})", slot, mesh != null ? "found" : "missing");
+                    }
                     if (mesh != null) {
                         float breath = 0.82F + 0.18F * net.minecraft.util.Mth.sin((entity.tickCount + partialTicks) * 0.07F);
                         mesh.draw(pose, buffers, net.minecraft.client.renderer.RenderType.eyes(new net.minecraft.resources.ResourceLocation(moon.glow(slot))),
@@ -126,6 +143,7 @@ public final class EpicFightGlow {
     }
 
     /** v2.15.0: Epic Fight 20.15 changed getCachedModel(Item) into getCachedModel(Item, EquipmentSlot) - resolve whichever exists. */
+    private static boolean loggedMoon;
     private static java.lang.reflect.Method cacheMethod;
     private static boolean cacheTwoArgs;
     private static boolean cacheBroken;
