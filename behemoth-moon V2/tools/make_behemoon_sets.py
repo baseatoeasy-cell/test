@@ -25,7 +25,7 @@ ORES = {"selenite_ore": "selenite_gem", "deep_selenite_ore": "selenite_gem", "lu
         "deep_lunar_silver_ore": "raw_lunar_silver", "sanguinite_ore": "raw_sanguinite", "deep_sanguinite_ore": "raw_sanguinite"}
 CAVE_BLOCKS = ["lunar_coal_ore", "deep_lunar_coal_ore", "jade_moss", "crescent_moss", "jade_vines", "violet_vines", "jade_spike",
                "crescent_spike", "scarlet_spike", "scarlet_crystal_block", "scarlet_crystal"]
-STORAGE = ["selenite_block", "lunar_silver_block", "sanguinite_block", "raw_lunar_silver_block", "raw_sanguinite_block"]
+STORAGE = ["selenite_block", "lunar_silver_block", "sanguinite_block", "raw_lunar_silver_block", "raw_sanguinite_block", "lunar_coal_block"]
 
 
 def write(path, obj):
@@ -230,6 +230,8 @@ def recipes():
     # netherite ingot = the same piece in heliorite, enchantments kept
     shaped("heliorite_block", ["III", "III", "III"], {"I": "heliorite"}, "heliorite_block", 1)
     shapeless("heliorite_from_heliorite_block", ["heliorite_block"], "heliorite", 9, "misc", "heliorite")
+    shaped("lunar_coal_block", ["CCC", "CCC", "CCC"], {"C": "lunar_coal"}, "lunar_coal_block", 1)
+    shapeless("lunar_coal_from_lunar_coal_block", ["lunar_coal_block"], "lunar_coal", 9, "misc", "lunar_coal")
     # v2.15.0: with a template in the game's style - template + regional piece + heliorite = the heliorite piece
     for piece in ("sword", "pickaxe", "axe", "shovel", "hoe", "helmet", "chestplate", "leggings", "boots"):
         recipe(f"heliorite_{piece}_smithing", {"type": "minecraft:smithing_transform", "template": ing("heliorite_upgrade_smithing_template"),
@@ -395,8 +397,10 @@ JEI_INFO = {
                            f"Héliorite : très rare, dans la pierre lunaire profonde de toutes les terres, de Y -62 à -38, un ou deux blocs à la fois. Ses veines d'or luisent. Les opérateurs trouvent la plus proche avec /behemothmoon heliorite. {ORES_FR}"),
     "lunar_coal_ore": ("Lunar coal: everywhere under Behemoon, from Y -64 to 128. Gives lunar coal.", "Charbon lunaire : partout sous Béhémoon, de Y -64 à 128. Donne du charbon lunaire."),
     "deep_lunar_coal_ore": ("The lunar coal of the deep lunar stone.", "Le charbon lunaire de la pierre lunaire profonde."),
-    "lunar_coal": ("Burns as long as coal (8 items in a furnace); makes torches and campfires like coal.",
-                   "Brûle aussi longtemps que le charbon (8 objets au four) ; fait des torches et des feux de camp comme le charbon."),
+    "lunar_coal": ("A very strong fuel: one lunar coal smelts 64 items in a furnace. Makes torches and campfires like coal; 9 make a block of lunar coal.",
+                   "Un combustible très puissant : un charbon lunaire cuit 64 objets au four. Fait des torches et des feux de camp comme le charbon ; 9 donnent un bloc de charbon lunaire."),
+    "lunar_coal_block": ("Nine lunar coals packed together, stars caught inside. The strongest fuel: smelts 640 items in a furnace (ten times a lunar coal).",
+                         "Neuf charbons lunaires tassés, des étoiles prises dedans. Le combustible le plus puissant : cuit 640 objets au four (dix fois un charbon lunaire)."),
     "heliorite": ("The rarest crystal of the moon. With the heliorite upgrade template at the smithing table, raises a piece of selenite, lunar silver or sanguinite to heliorite (enchantments kept).",
                   "Le cristal le plus rare de la lune. Avec le modèle d'amélioration en héliorite, à la table de forge, élève une pièce en sélénite, argent lunaire ou sanguinite en héliorite (enchantements gardés)."),
     "heliorite_upgrade_smithing_template": ("Smithing table: this template + a selenite, lunar silver or sanguinite piece + a heliorite = the heliorite piece. The first one is crafted from Behemoth shards, diamonds and a heliorite; then copied with 7 diamonds and deep lunar stone.",
@@ -483,6 +487,7 @@ def names():
     put(blk("lunar_coal_ore"), "Lunar Coal Ore", "Minerai de charbon lunaire")
     put(blk("behemoth_ore"), "Behemoth Ore", "Minerai de Béhémoth")
     put(itm("lunar_coal"), "Lunar Coal", "Charbon lunaire")
+    put(blk("lunar_coal_block"), "Block of Lunar Coal", "Bloc de charbon lunaire")
     put(itm("heliorite_upgrade_smithing_template"), "Smithing Template", "Modèle de forge")
     tm = f"item.{MOD}.smithing_template.heliorite_upgrade."
     put(tm + "applies_to", "Moon Equipment", "Équipement de la lune")

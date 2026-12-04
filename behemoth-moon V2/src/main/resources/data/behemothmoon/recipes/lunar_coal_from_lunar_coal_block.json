@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "behemothmoon:lunar_coal_block"
+    }
+  ],
+  "result": {
+    "item": "behemothmoon:lunar_coal",
+    "count": 9
+  },
+  "group": "lunar_coal"
+}

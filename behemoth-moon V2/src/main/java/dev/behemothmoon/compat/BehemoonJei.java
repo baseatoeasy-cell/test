@@ -26,7 +26,7 @@ public class BehemoonJei implements IModPlugin {
     /** Every item with an information page (one lang key each). */
     public static final String[] INFO = {
             "behemoth_ore", "deep_behemoth_ore", "selenite_ore", "deep_selenite_ore", "lunar_silver_ore", "deep_lunar_silver_ore",
-            "sanguinite_ore", "deep_sanguinite_ore", "deep_heliorite_ore", "lunar_coal_ore", "deep_lunar_coal_ore", "lunar_coal",
+            "sanguinite_ore", "deep_sanguinite_ore", "deep_heliorite_ore", "lunar_coal_ore", "deep_lunar_coal_ore", "lunar_coal", "lunar_coal_block",
             "heliorite", "heliorite_upgrade_smithing_template", "heliorite_sword", "selenite_gem", "raw_lunar_silver", "raw_sanguinite",
             "behemoth_shard", "selenite_helmet", "lunar_silver_helmet", "sanguinite_helmet", "heliorite_helmet",
             "crescent_bud", "crescent_geode", "selenite_lichen", "ember_vein", "jade_spike", "crescent_spike", "scarlet_spike",

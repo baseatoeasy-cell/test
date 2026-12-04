@@ -57,6 +57,14 @@ public final class MoonSetEvents {
         }
     }
 
+    /** v2.15.0: the block of lunar coal burns ten times as long as a lunar coal (640 items). */
+    @SubscribeEvent
+    public static void onFuel(net.minecraftforge.event.furnace.FurnaceFuelBurnTimeEvent event) {
+        if (event.getItemStack().is(MoonSets.LUNAR_COAL_BLOCK.get().asItem())) {
+            event.setBurnTime(128000);
+        }
+    }
+
     private static boolean fullSet(Player player, MoonArmor material) {
         for (EquipmentSlot slot : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
             ItemStack stack = player.getItemBySlot(slot);
@@ -116,6 +124,17 @@ public final class MoonSetEvents {
             if (moving && random.nextInt(3) == 0) {
                 trail(player, random, LILAC);
             }
+        } else if (fullSet(player, MoonArmor.HELIORITE)) {
+            // v2.15.0, the heliorite's light: champagne and gold motes rising slowly, a white spark now and then
+            if (random.nextInt(4) == 0) {
+                mote(player, random, random.nextInt(3) == 0 ? CHAMPAGNE : GOLD, 0.012);
+            }
+            if (random.nextInt(16) == 0) {
+                mote(player, random, ParticleTypes.END_ROD, 0.01);
+            }
+            if (moving && random.nextInt(3) == 0) {
+                trail(player, random, GOLD);
+            }
         } else if (fullSet(player, MoonArmor.SANGUINITE)) {
             // the Legion's fire: embers always, flames while fighting
             if (random.nextInt(5) == 0) {
@@ -139,6 +158,8 @@ public final class MoonSetEvents {
     private static final ParticleOptions TURQUOISE = new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(0.25F, 0.95F, 0.85F), 0.7F);
     private static final ParticleOptions LILAC = new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(0.80F, 0.62F, 1.0F), 0.7F);
     private static final ParticleOptions SILVER = new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(0.92F, 0.90F, 1.0F), 0.5F);
+    private static final ParticleOptions GOLD = new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(1.0F, 0.80F, 0.30F), 0.7F);
+    private static final ParticleOptions CHAMPAGNE = new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(0.98F, 0.92F, 0.72F), 0.6F);
     private static final ParticleOptions EMBER = new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(1.0F, 0.45F, 0.10F), 0.6F);
 
     /** A few motes left at the feet while walking. */

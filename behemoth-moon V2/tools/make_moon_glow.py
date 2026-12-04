@@ -564,6 +564,17 @@ def chests():
                             a[y0 + fh - 1, x0:x0 + fw, :3] = band
                         else:
                             a[y0, x0:x0 + fw, :3] = band
+            # v2.15.0: the inside, as the game's chest: the lid's underside (first square of the lid) dark wood,
+            # the floor (second square of the body) near black, each with a one-pixel rim of planks - no rim on
+            # the edge where the two halves of a double chest meet (left half: its first column, right: its last)
+            for (x0, y0), tone in (((14, 0), 0.30), ((14 + w, 19), 0.06)):
+                for yy in range(14):
+                    for xx in range(w):
+                        inner = kind == "_left" and xx == 0 or kind == "_right" and xx == w - 1
+                        rim = (yy in (0, 13) or xx in (0, w - 1)) and not inner
+                        c = planks[yy % 16, xx % 16, :3]
+                        a[y0 + yy, x0 + xx, :3] = c if rim else _shade(c, tone)
+                        a[y0 + yy, x0 + xx, 3] = 1.0
             # the lock, of the wood's light
             for face, rect in _box_faces(0, 0, *lock).items():
                 x0, y0, fw, fh = rect
@@ -576,6 +587,48 @@ def chests():
         write(os.path.join(MODELS, "block", name + ".json"), {"textures": {"particle": f"{MOD}:block/{wood}_planks"}})
         write(os.path.join(STATES, name + ".json"), {"variants": {"": {"model": f"{MOD}:block/{name}"}}})
         write(os.path.join(MODELS, "item", name + ".json"), {"parent": "minecraft:item/chest", "textures": {"particle": f"{MOD}:block/{wood}_planks"}})
+
+
+def lunar_coal_block():
+    """v2.15.0: the block of lunar coal - packed lumps of night, violet-black, with seams, a crescent and little stars
+    that glow in the dark (as the lunar coal item)."""
+    night = [hexc(c) for c in ("#07050d", "#141026", "#241c40", "#3a2f63", "#5b4c8f")]
+    n = noise(cell=3.0, seed=71) * 0.75 + noise(cell=1.5, seed=72) * 0.25
+    rgb = ramp(n * 0.85, night)
+    # seams between the packed lumps
+    for (x0, y0, x1, y1) in ((0, 5, 7, 4), (7, 4, 16, 6), (4, 5, 3, 16), (11, 6, 12, 16), (3, 11, 11, 12)):
+        steps = max(abs(x1 - x0), abs(y1 - y0)) + 1
+        for k in range(steps):
+            x = int(round(x0 + (x1 - x0) * k / max(1, steps - 1))) % 16
+            y = int(round(y0 + (y1 - y0) * k / max(1, steps - 1))) % 16
+            rgb[y, x] = night[0]
+    # lit facet edges
+    for (x, y) in ((1, 1), (2, 1), (8, 7), (9, 7), (5, 7), (13, 8), (14, 8), (6, 13), (7, 13), (13, 13)):
+        rgb[y, x] = night[4]
+    a = opaque(rgb)
+    g = np.zeros_like(a)
+    star, bright = hexc("#c9b8ff"), hexc("#ffffff")
+    for (x, y) in ((3, 2), (13, 2), (9, 10), (1, 8), (14, 12), (7, 15)):
+        a[y, x, :3] = star
+        g[y, x, :3], g[y, x, 3] = star, 1.0
+    for (x, y) in ((10, 2), (2, 13)):
+        a[y, x, :3] = bright
+        g[y, x, :3], g[y, x, 3] = bright, 1.0
+    # a small pale crescent
+    for (x, y) in ((6, 1), (5, 2), (5, 3), (6, 4), (7, 4)):
+        a[y, x, :3] = hexc("#e4dcff")
+        g[y, x, :3], g[y, x, 3] = hexc("#e4dcff"), 0.85
+    name = "lunar_coal_block"
+    save(a, os.path.join(BLOCK_TEX, name + ".png"))
+    save(g, os.path.join(BLOCK_TEX, name + "_glow.png"))
+    tex = {"particle": f"{MOD}:block/{name}", "all": f"{MOD}:block/{name}", "glow": f"{MOD}:block/{name}_glow"}
+    cube = {"from": [0, 0, 0], "to": [16, 16, 16], "faces": {d: {"uv": [0, 0, 16, 16], "texture": "#all", "cullface": d}
+                                                             for d in ("down", "up", "north", "south", "west", "east")}}
+    write(os.path.join(MODELS, "block", name + ".json"),
+          {"parent": "minecraft:block/block", "render_type": "minecraft:cutout", "textures": tex,
+           "elements": with_glow([cube], {"#all": "#glow"})})
+    write(os.path.join(STATES, name + ".json"), {"variants": {"": {"model": f"{MOD}:block/{name}"}}})
+    write(os.path.join(MODELS, "item", name + ".json"), {"parent": f"{MOD}:block/{name}"})
 
 
 def template():
@@ -603,6 +656,7 @@ def main():
     caves()
     tables()
     chests()
+    lunar_coal_block()
     template()
     print("moon glow: ores, buds, doors, trapdoors, boats and cave blocks written")
 

@@ -119,13 +119,16 @@ public final class MoonSets {
             () -> new DropExperienceBlock(deep(6.0F).lightLevel(s -> 9), UniformInt.of(6, 12)));
     public static final RegistryObject<Block> HELIORITE_BLOCK = block("heliorite_block",
             () -> new Block(BlockBehaviour.Properties.copy(Blocks.NETHERITE_BLOCK).mapColor(MapColor.GOLD).lightLevel(s -> 7)));
-    /** v2.15.0: the coal of the moon - burns as long as coal, lights torches and campfires (#minecraft:coals). */
+    /** v2.15.0: the coal of the moon - a very strong fuel (64 items), lights torches and campfires (#minecraft:coals). */
     public static final RegistryObject<Item> LUNAR_COAL = item("lunar_coal", () -> new Item(new Item.Properties()) {
         @Override
         public int getBurnTime(net.minecraft.world.item.ItemStack stack, @org.jetbrains.annotations.Nullable net.minecraft.world.item.crafting.RecipeType<?> type) {
-            return 1600;
+            return 12800;
         }
     });
+    /** v2.15.0: nine lunar coals packed - the strongest fuel (640 items, see MoonSetEvents.onFuel). */
+    public static final RegistryObject<Block> LUNAR_COAL_BLOCK = block("lunar_coal_block",
+            () -> new Block(BlockBehaviour.Properties.copy(Blocks.COAL_BLOCK).mapColor(MapColor.COLOR_PURPLE).lightLevel(s -> 3)));
     /** v2.15.0: the template of the heliorite upgrade, in the game's own style (the netherite template, recoloured). */
     public static final RegistryObject<Item> HELIORITE_UPGRADE_TEMPLATE = item("heliorite_upgrade_smithing_template",
             dev.behemothmoon.item.HelioriteTemplate::create);

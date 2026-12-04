@@ -615,6 +615,10 @@ public final class SkyShots {
             command(server, String.format("setblock %d %d %d behemothmoon:crescent_chest[facing=north,type=left]", bx + 7, y, bz + 1));
             command(server, String.format("setblock %d %d %d behemothmoon:charred_crafting_table", bx - 7, y, bz + 5));
             command(server, String.format("setblock %d %d %d behemothmoon:charred_chest[facing=north]", bx + 7, y, bz + 5));
+            // open the jade chest and the double crescent one, to see their inside
+            for (BlockPos open : new BlockPos[]{new BlockPos(bx - 7, y, bz + 1), new BlockPos(bx + 6, y, bz + 1), new BlockPos(bx + 7, y, bz + 1)}) {
+                moon.blockEvent(open, moon.getBlockState(open).getBlock(), 1, 1);
+            }
             command(server, String.format("setblock %d %d %d behemothmoon:crescent_moss", bx - 6, y - 1, bz + 8));
         });
         BlockPos st = stage[0];

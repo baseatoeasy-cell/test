@@ -167,11 +167,17 @@ public class GiantJadeTreeFeature extends Feature<NoneFeatureConfiguration> {
             }
         }
 
-        /** A wide, slightly flattened cloud of leaves with a ragged edge, glowing blossoms, and curtains hanging under it. */
+        /**
+         * A wide, slightly flattened cloud of leaves with a ragged edge, glowing blossoms, and curtains hanging under it.
+         * v2.15.0: only the leaves joined to the heart of the cloud are kept (the ragged edge left lone blocks in the
+         * air), and each curtain hangs from the lowest leaf of its own column (they used to start below the cloud's
+         * middle, leaving a gap under the outer columns).
+         */
         void canopy(Vec3 c, double rx, double ry) {
             double max = REACH - Math.max(Math.abs(c.x - origin.getX() - 0.5), Math.abs(c.z - origin.getZ() - 0.5));
             rx = Math.max(2.5, Math.min(rx, max));
             int ix = Mth.ceil(rx), iy = Mth.ceil(ry);
+            java.util.Set<BlockPos> cloud = new java.util.HashSet<>();
             for (int dx = -ix; dx <= ix; dx++) {
                 for (int dz = -ix; dz <= ix; dz++) {
                     for (int dy = -iy; dy <= iy; dy++) {
@@ -180,25 +186,66 @@ public class GiantJadeTreeFeature extends Feature<NoneFeatureConfiguration> {
                         if (d > 1.0 - random.nextDouble() * 0.22) {
                             continue;
                         }
-                        leaf(BlockPos.containing(c.x + dx, c.y + dy, c.z + dz));
+                        cloud.add(BlockPos.containing(c.x + dx, c.y + dy, c.z + dz));
                     }
-                    // curtains of leaves under the canopy
-                    if ((dx * dx + dz * dz) < rx * rx * 0.75 && random.nextInt(7) == 0) {
-                        int below = (int) (c.y - ry * 0.55) - 1;
-                        int length = 2 + random.nextInt(6);
-                        for (int k = 0; k < length; k++) {
-                            leaf(BlockPos.containing(c.x + dx, below - k, c.z + dz));
+                }
+            }
+            // keep what is joined to the heart (6 neighbours), the rest would float
+            BlockPos heart = BlockPos.containing(c.x, c.y, c.z);
+            cloud.add(heart);
+            java.util.Set<BlockPos> kept = new java.util.HashSet<>();
+            java.util.ArrayDeque<BlockPos> open = new java.util.ArrayDeque<>();
+            open.add(heart);
+            kept.add(heart);
+            while (!open.isEmpty()) {
+                BlockPos p = open.poll();
+                for (Direction dir : Direction.values()) {
+                    BlockPos n = p.relative(dir);
+                    if (cloud.contains(n) && kept.add(n)) {
+                        open.add(n);
+                    }
+                }
+            }
+            java.util.Map<Long, Integer> lowest = new java.util.HashMap<>();
+            for (BlockPos p : kept) {
+                if (leaf(p)) {
+                    lowest.merge(BlockPos.asLong(p.getX(), 0, p.getZ()), p.getY(), Math::min);
+                }
+            }
+            // curtains of leaves under the canopy, hanging from the bottom of their column
+            for (int dx = -ix; dx <= ix; dx++) {
+                for (int dz = -ix; dz <= ix; dz++) {
+                    if ((dx * dx + dz * dz) >= rx * rx * 0.75 || random.nextInt(7) != 0) {
+                        continue;
+                    }
+                    int x = Mth.floor(c.x + dx), z = Mth.floor(c.z + dz);
+                    Integer bottom = lowest.get(BlockPos.asLong(x, 0, z));
+                    if (bottom == null) {
+                        continue;
+                    }
+                    int length = 2 + random.nextInt(6);
+                    for (int k = 1; k <= length; k++) {
+                        if (!leaf(new BlockPos(x, bottom - k, z))) {
+                            break;
                         }
                     }
                 }
             }
         }
 
-        private void leaf(BlockPos p) {
-            if (!inReach(p) || !level.getBlockState(p).isAir() && !level.getBlockState(p).canBeReplaced()) {
-                return;
+        private boolean leaf(BlockPos p) {
+            if (!inReach(p)) {
+                return false;
+            }
+            BlockState here = level.getBlockState(p);
+            if (here.getBlock() instanceof LeavesBlock) {
+                return true;
+            }
+            if (!here.isAir() && !here.canBeReplaced()) {
+                return false;
             }
             level.setBlock(p, random.nextInt(28) == 0 ? blossom : leaves, 2);
+            return true;
         }
     }
 }

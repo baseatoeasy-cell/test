@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "CCC",
+    "CCC",
+    "CCC"
+  ],
+  "key": {
+    "C": {
+      "item": "behemothmoon:lunar_coal"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:lunar_coal_block",
+    "count": 1
+  }
+}
