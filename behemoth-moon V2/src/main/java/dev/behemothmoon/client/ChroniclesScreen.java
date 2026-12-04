@@ -98,6 +98,18 @@ public class ChroniclesScreen extends Screen {
         Minecraft.getInstance().setScreen(new ChroniclesScreen());
     }
 
+    /** v2.16.0, for the CI captures: the book open on a chapter (by its key, e.g. "path"), at a spread. */
+    public static void openAt(String key, int spreadIndex) {
+        ChroniclesScreen screen = new ChroniclesScreen();
+        Minecraft.getInstance().setScreen(screen);
+        for (Chapter c : Chapter.values()) {
+            if (c.key.equals(key)) {
+                screen.openChapter(c);
+            }
+        }
+        screen.turn(spreadIndex);
+    }
+
     // ------------------------------------------------------------------ lifecycle
 
     @Override

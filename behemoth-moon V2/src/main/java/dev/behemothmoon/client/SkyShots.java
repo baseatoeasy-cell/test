@@ -172,8 +172,11 @@ public final class SkyShots {
     }
 
     /** A pause menu or a message screen opened by itself (the virtual screen has no focus): close it. */
+    /** v2.16.0: a screen opened on purpose by a step (menus to capture): left open. */
+    private static boolean keepScreen;
+
     private static void closeStrayScreen(Minecraft mc) {
-        if (mc.screen == null || mc.level == null) {
+        if (keepScreen || mc.screen == null || mc.level == null) {
             return;
         }
         String name = mc.screen.getClass().getSimpleName();
@@ -247,6 +250,11 @@ public final class SkyShots {
         });
         log("shaders in use: " + BehemoonSky.shaders() + ", dome: " + BehemoonSky.domeMode());
 
+        if (Boolean.getBoolean("behemothmoon.skyshots.ui")) {
+            ui(mc);
+            log("ui plan: " + STEPS.size() + " steps");
+            return;
+        }
         if (Boolean.getBoolean("behemothmoon.skyshots.showcase") && SITES[0] != null) {
             showcase(mc);
             log("showcase plan: " + STEPS.size() + " steps");
@@ -538,6 +546,128 @@ public final class SkyShots {
     }
 
     /** Standing on the ground there (eyes at 1.6 blocks). */
+
+    // ------------------------------------------------------------------ v2.16.0: the interface (Paliers, Chronicles)
+
+    /** Runs a command as the player (so that screens open on their client). */
+    private static void asPlayer(MinecraftServer server, String line) {
+        server.executeBlocking(() -> {
+            ServerPlayer player = server.getPlayerList().getPlayers().get(0);
+            server.getCommands().performPrefixedCommand(player.createCommandSourceStack().withPermission(4), line);
+        });
+    }
+
+    private static void press(Minecraft mc, int key) {
+        if (mc.screen != null) {
+            mc.screen.keyPressed(key, 0, 0);
+        }
+    }
+
+    /**
+     * The Paliers menu around the two astral tiers (if Paliers is installed): Legend with Ascendant next, the arrival
+     * (advancement behemothmoon:behemoon) giving Ascendant, the reserved victory giving Astral Hero; then the Chronicles
+     * open on "The Path" (the Star of Passage). In English, then in French.
+     */
+    private static void ui(Minecraft mc) {
+        MinecraftServer server = mc.getSingleplayerServer();
+        boolean paliers = net.minecraftforge.fml.ModList.get().isLoaded("paliers");
+        log("paliers installed: " + paliers);
+        for (String lang : new String[]{"en_us", "fr_fr"}) {
+            STEPS.add(mc2 -> {
+                keepScreen = false;
+                mc2.setScreen(null);
+                mc2.options.hideGui = false;
+                if (!mc2.options.languageCode.equals(lang)) {
+                    mc2.options.languageCode = lang;
+                    mc2.getLanguageManager().setSelected(lang);
+                    mc2.reloadResourcePacks();
+                    return 400;
+                }
+                return 20;
+            });
+            if (paliers) {
+                STEPS.add(mc2 -> {
+                    asPlayer(server, "advancement revoke @s only behemothmoon:kharzuul_first_victory");
+                    asPlayer(server, "advancement revoke @s only behemothmoon:behemoon");
+                    asPlayer(server, "paliers set @s 4");
+                    return 120;
+                });
+                STEPS.add(mc2 -> {
+                    keepScreen = true;
+                    asPlayer(server, "paliers menu");
+                    return 40;
+                });
+                STEPS.add(mc2 -> shot(mc2, "ui_" + lang + "_paliers_legend"));
+                STEPS.add(mc2 -> {
+                    press(mc2, org.lwjgl.glfw.GLFW.GLFW_KEY_RIGHT);
+                    return 20;
+                });
+                STEPS.add(mc2 -> shot(mc2, "ui_" + lang + "_paliers_ascendant_next"));
+                STEPS.add(mc2 -> {
+                    press(mc2, org.lwjgl.glfw.GLFW.GLFW_KEY_RIGHT);
+                    return 20;
+                });
+                STEPS.add(mc2 -> shot(mc2, "ui_" + lang + "_paliers_hero_next"));
+                STEPS.add(mc2 -> {
+                    keepScreen = false;
+                    mc2.setScreen(null);
+                    // the first arrival through the light: Paliers gives Ascendant
+                    asPlayer(server, "advancement grant @s only behemothmoon:behemoon");
+                    return 50;
+                });
+                STEPS.add(mc2 -> shot(mc2, "ui_" + lang + "_ascendant_title"));
+                STEPS.add(mc2 -> {
+                    keepScreen = true;
+                    asPlayer(server, "paliers menu");
+                    return 40;
+                });
+                STEPS.add(mc2 -> shot(mc2, "ui_" + lang + "_paliers_ascendant"));
+                STEPS.add(mc2 -> {
+                    keepScreen = false;
+                    mc2.setScreen(null);
+                    asPlayer(server, "advancement grant @s only behemothmoon:kharzuul_first_victory");
+                    return 50;
+                });
+                STEPS.add(mc2 -> shot(mc2, "ui_" + lang + "_hero_title"));
+                STEPS.add(mc2 -> {
+                    keepScreen = true;
+                    asPlayer(server, "paliers menu");
+                    return 40;
+                });
+                STEPS.add(mc2 -> shot(mc2, "ui_" + lang + "_paliers_hero"));
+                STEPS.add(mc2 -> {
+                    keepScreen = false;
+                    mc2.setScreen(null);
+                    asPlayer(server, "paliers");
+                    mc2.setScreen(new net.minecraft.client.gui.screens.ChatScreen(""));
+                    keepScreen = true;
+                    return 30;
+                });
+                STEPS.add(mc2 -> shot(mc2, "ui_" + lang + "_chat_badge"));
+            }
+            for (int spread = 0; spread < 2; spread++) {
+                int at = spread;
+                STEPS.add(mc2 -> {
+                    keepScreen = true;
+                    ChroniclesScreen.openAt("path", at);
+                    return 30;
+                });
+                STEPS.add(mc2 -> shot(mc2, "ui_" + lang + "_chronicles_path_" + at));
+            }
+            STEPS.add(mc2 -> {
+                keepScreen = true;
+                EmissaryScreen.openPage(5); // talk.6: the Star of Passage
+                return 30;
+            });
+            STEPS.add(mc2 -> shot(mc2, "ui_" + lang + "_emissary"));
+        }
+        STEPS.add(mc2 -> {
+            keepScreen = false;
+            mc2.setScreen(null);
+            return 5;
+        });
+    }
+
     // ------------------------------------------------------------------ v2.13.0: the showcase (armours, items, lights, caves)
 
     private static void command(MinecraftServer server, String line) {

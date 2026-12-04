@@ -59,6 +59,11 @@ public class EmissaryScreen extends Screen {
     }
 
     /** Opens the dialogue, or refreshes it (after the gifts) on the page it was on. */
+    /** v2.16.0, for the CI captures: the Emissary's dialogue open on a page. */
+    public static void openPage(int page) {
+        Minecraft.getInstance().setScreen(new EmissaryScreen(-1, 0, 0, false, true, page));
+    }
+
     public static void open(int entityId, int kind, int variant, boolean hasBook, boolean hasHeart) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.screen instanceof EmissaryScreen current && current.entityId == entityId) {
