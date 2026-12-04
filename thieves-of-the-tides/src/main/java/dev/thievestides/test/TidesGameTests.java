@@ -195,13 +195,14 @@ public class TidesGameTests {
         dev.thievestides.entity.SeaLordEntity[] lordRef = {null};
         // her whole length must be loaded for her to drop anchor
         int ccx = (int) Math.floor(at.x) >> 4, ccz = (int) Math.floor(at.z) >> 4;
-        for (int cx = -5; cx <= 5; cx++) for (int cz = -5; cz <= 5; cz++) h.getLevel().setChunkForced(ccx + cx, ccz + cz, true);
+        for (int cx = -6; cx <= 6; cx++) for (int cz = -6; cz <= 6; cz++) h.getLevel().setChunkForced(ccx + cx, ccz + cz, true);
         // the test world has land here: a basin of open air where she lies (water up to the sea level, then air)
         h.runAtTickTime(2, () -> {
             var lvl = h.getLevel();
             BlockPos c = BlockPos.containing(ship.getX(), 0, ship.getZ());
             BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
-            for (int x = -22; x <= 22; x++) for (int z = -52; z <= 52; z++) for (int y = 45; y <= 150; y++) {
+            // (wide: once weighed she sails on a little before dropping anchor again)
+            for (int x = -64; x <= 64; x++) for (int z = -64; z <= 64; z++) for (int y = 48; y <= 120; y++) {
                 m.set(c.getX() + x, y, c.getZ() + z);
                 var want = y < lvl.getSeaLevel() ? Blocks.WATER.defaultBlockState() : Blocks.AIR.defaultBlockState();
                 if (lvl.getBlockState(m) != want) lvl.setBlock(m, want, 2);
@@ -257,7 +258,7 @@ public class TidesGameTests {
                     ship.weighNow();
                     for (var e : new java.util.ArrayList<>(ship.getPassengers())) e.discard();
                     ship.discard();
-                    for (int cx = -5; cx <= 5; cx++) for (int cz = -5; cz <= 5; cz++) h.getLevel().setChunkForced(ccx + cx, ccz + cz, false);
+                    for (int cx = -6; cx <= 6; cx++) for (int cz = -6; cz <= 6; cz++) h.getLevel().setChunkForced(ccx + cx, ccz + cz, false);
                 }
                 stage[0] = 3;
             }
@@ -582,9 +583,16 @@ public class TidesGameTests {
             adm.hurt(adm.damageSources().generic(), 60.0F);
             h.assertTrue(adm.getHealth() >= life[0], "a blow went through while he rose into it");
         });
+        StringBuilder trace = new StringBuilder();
+        h.onEachTick(() -> {
+            if (h.getTick() >= 96 && h.getTick() % 3 == 0) trace.append(h.getTick()).append(':').append(Math.round(adm.getHealth()))
+                    .append(adm.action() >= 0 ? "a" + adm.action() : "").append(' ');
+        });
         h.runAtTickTime(130, () -> {
             h.assertTrue(adm.action() < 0, "the second phase did not end: " + adm.action());
-            h.assertTrue(adm.getHealth() >= adm.getMaxHealth() * 0.79F, "not healed to 80%: " + adm.getHealth() / adm.getMaxHealth());
+            h.assertTrue(adm.getHealth() >= adm.getMaxHealth() * 0.79F, "not healed to 80%: " + adm.getHealth() / adm.getMaxHealth()
+                    + " of " + adm.getMaxHealth() + ", last hurt by " + (adm.getLastDamageSource() == null ? "-" : adm.getLastDamageSource().getMsgId())
+                    + " at " + adm.getLastHurtByMobTimestamp() + ", " + trace);
             h.assertTrue(adm.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED) > speed0[0], "not faster");
             h.assertTrue(adm.cigarState(0.0F) == 2, "the cigar is still there");
             h.succeed();
