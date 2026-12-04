@@ -163,9 +163,9 @@ class Build:
                     continue
                 border = x in (70, 82) or z in (29, 36)
                 self.set(x, y, z, "minecraft:yellow_carpet" if border else "minecraft:blue_carpet")
-        # two chairs for his visitors, before the desk (a cfm chair's facing is its back)
+        # two chairs for his visitors, before the desk: the mod's own (players and the crews sit on them), facing him
         for x in (75, 77):
-            self.set(x, y, 35, "cfm:spruce_chair[facing=south]")
+            self.set(x, y, 35, "thieves_tides:tavern_chair[facing=north]")
         # north wall, behind his seat: the Navy's flags, two seascapes, plants
         for x in (73, 79):
             self.set(x, 86, 28, "minecraft:blue_wall_banner[facing=south]")
@@ -188,6 +188,7 @@ class Build:
                 self.set(67, yy, z, "minecraft:bookshelf" if (z + yy) % 3 else "irons_spellbooks:wisewood_bookshelf")
         self.set(67, 86, 30, "minecraft:lantern[hanging=false]")
         self.set(67, 86, 32, "irons_spellbooks:book_stack")
+        self.set(69, y, 31, "thieves_tides:tavern_chair[facing=west]")          # a chair to read in, by the shelves
         self.set(67, y, 35, "minecraft:lectern[facing=east]")
         self.set(67, y, 36, "minecraft:cartography_table")
         self.set(67, 84, 36, "minecraft:white_candle[candles=1,lit=true]")
@@ -208,7 +209,7 @@ class Build:
             self.set(85, 84, z, "minecraft:air")
             self.set(85, 85, z, "minecraft:polished_blackstone_bricks")
             self.set(84, y, z, "minecraft:white_carpet")
-            self.set(82, y, z, "cfm:spruce_chair[facing=west]")
+            self.set(82, y, z, "thieves_tides:tavern_chair[facing=east]")
         for z in range(33, 37):
             self.set(85, 86, z, "minecraft:deepslate_tile_slab[type=top]")
         self.set(85, 87, 34, "minecraft:blue_candle[candles=2,lit=true]")
