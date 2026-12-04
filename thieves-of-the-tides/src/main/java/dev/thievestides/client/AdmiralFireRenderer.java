@@ -47,7 +47,7 @@ public class AdmiralFireRenderer extends EntityRenderer<AdmiralFireEntity> {
         int seed = e.getId() * 31;
         if (e.kind() == AdmiralFireEntity.CIGAR) {
             // the cigar in the air: its glowing tip and a little flame
-            AdmiralRenderer.flame(vc, m, nm, cam, ex, ey, ez, 0.0, -0.08, 0.0, 0.22, 0.35, 0, 0, 0, (int) (age * 0.8F) & 3, 1.0F);
+            AdmiralRenderer.flame(vc, m, nm, cam, ex, ey, ez, 0.0, -0.08, 0.0, 0.22F, 0.35F, 0, 0, 0, (int) (age * 0.8F) & 3, 1.0F);
             return;
         }
         if (e.kind() == AdmiralFireEntity.RING) {
