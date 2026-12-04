@@ -1,0 +1,18 @@
+{
+  "width": 0.9,
+  "height": 0.75,
+  "health": 8,
+  "speed": 0.2,
+  "category": "creature",
+  "idle": "veille",
+  "walk": "marche",
+  "walk_speed": 0.37426900584795325,
+  "sheet": "Sonde-roche v0.1: 8 HP, hitbox 0.9 x 0.75, walk 0.64 block / 1.71 s",
+  "model": "sonde_roche",
+  "clips": {
+    "veille": 2.75,
+    "marche": 1.75,
+    "sondage": 2.5417,
+    "repli": 1.5417
+  }
+}

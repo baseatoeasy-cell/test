@@ -1,0 +1,23 @@
+{
+  "width": 0.5,
+  "height": 0.4,
+  "health": 3,
+  "speed": 0.7,
+  "category": "fish",
+  "aquatic": true,
+  "idle": "stationnaire",
+  "walk": "nage-banc",
+  "walk_speed": 1.2,
+  "sheet": "Poisson de jade v0.1: no HP in the sheet (3 = test), schools of 6-10 in open river water",
+  "model": "poisson_de_jade",
+  "clips": {
+    "stationnaire": 2.7083,
+    "nage-banc": 1.4583,
+    "virage-banc": 1.7083,
+    "fuite": 1.3333,
+    "regroupement": 2.0417,
+    "approche-flotteur": 2.0833,
+    "ferrage": 1.0833,
+    "hors-eau": 1.4167
+  }
+}

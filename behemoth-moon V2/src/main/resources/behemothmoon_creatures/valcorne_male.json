@@ -1,0 +1,32 @@
+{
+  "variant_of": "valcorne",
+  "width": 1.5,
+  "height": 2.5,
+  "health": 30,
+  "speed": 0.22,
+  "attack": 6,
+  "category": "creature",
+  "idle": "repos",
+  "walk": "marche",
+  "walk_speed": 0.9,
+  "run": "trot",
+  "run_speed": 2.2,
+  "sheet": "Valcorne male: 2.3 blocks at the withers, 4 with the antlers (HP and speeds: test values)",
+  "model": "valcorne_male",
+  "clips": {
+    "repos": 2.4333,
+    "marche": 1.3333,
+    "trot": 0.8,
+    "broute": 2.8333,
+    "boit": 2.6333,
+    "sommeil": 2.8333,
+    "alerte": 1.1,
+    "avertit-du-sabot": 1.3,
+    "veille-sur-petit": 2.3333,
+    "se-couche": 1.7667,
+    "se-releve": 1.7333,
+    "prend-fourrage": 2.2333,
+    "appel-troupeau": 1.4667,
+    "coup-de-bois": 1.5
+  }
+}

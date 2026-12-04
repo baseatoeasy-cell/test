@@ -44,6 +44,12 @@ public final class CreatureSpecies {
     public final float runSpeed;
     public final String death;
     public final String hurt;
+    /** Variants drawn by one entity (Valcorne: male, female, young): ids of other species files; empty otherwise. */
+    public final java.util.List<String> variants;
+    /** Weight of each variant when the creature appears without a given variant. */
+    public final java.util.List<Integer> variantWeights;
+    /** In water: breathes there and is not slowed by it (the swimmers of the bestiary). */
+    public final boolean aquatic;
 
     private CreatureSpecies(String id, JsonObject o) {
         this.id = id;
@@ -71,6 +77,22 @@ public final class CreatureSpecies {
         runSpeed = (float) dbl(o, "run_speed", 3.0);
         death = str(o, "death", "");
         hurt = str(o, "hurt", "");
+        java.util.List<String> v = new java.util.ArrayList<>();
+        java.util.List<Integer> w = new java.util.ArrayList<>();
+        if (o.has("variants")) {
+            for (JsonElement e : o.getAsJsonArray("variants")) {
+                if (e.isJsonObject()) {
+                    v.add(e.getAsJsonObject().get("id").getAsString());
+                    w.add(e.getAsJsonObject().has("weight") ? e.getAsJsonObject().get("weight").getAsInt() : 1);
+                } else {
+                    v.add(e.getAsString());
+                    w.add(1);
+                }
+            }
+        }
+        variants = Collections.unmodifiableList(v);
+        variantWeights = Collections.unmodifiableList(w);
+        aquatic = o.has("aquatic") && o.get("aquatic").getAsBoolean();
     }
 
     public float duration(String clip) {

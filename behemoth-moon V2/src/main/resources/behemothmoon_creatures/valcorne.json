@@ -1,0 +1,23 @@
+{
+  "variants": [
+    {
+      "id": "valcorne_male",
+      "weight": 2
+    },
+    {
+      "id": "valcorne_femelle",
+      "weight": 2
+    },
+    {
+      "id": "valcorne_petit",
+      "weight": 1
+    }
+  ],
+  "sheet": "Valcorne v0.2: one entity, male / female / young synchronised",
+  "width": 1.5,
+  "height": 2.5,
+  "health": 30,
+  "speed": 0.22,
+  "category": "creature",
+  "model": "valcorne_male"
+}

@@ -1,0 +1,29 @@
+{
+  "variant_of": "valcorne",
+  "width": 0.7,
+  "height": 1.2,
+  "health": 12,
+  "speed": 0.24,
+  "category": "creature",
+  "idle": "repos",
+  "walk": "marche",
+  "walk_speed": 0.7,
+  "run": "trot",
+  "run_speed": 1.8,
+  "sheet": "Valcorne young: 1.1 block at the withers",
+  "model": "valcorne_petit",
+  "clips": {
+    "repos": 2.4333,
+    "marche": 1,
+    "trot": 0.7,
+    "broute": 2.8333,
+    "boit": 2.6333,
+    "sommeil": 2.8333,
+    "se-met-a-l-abri": 1.5,
+    "cherche-adulte": 2.0667,
+    "se-couche": 1.4667,
+    "se-releve": 1.4667,
+    "prend-fourrage": 1.9667,
+    "depart-trot": 1.0667
+  }
+}

@@ -30,19 +30,102 @@ public class BehemoonCreature extends PathfinderMob {
     private static final EntityDataAccessor<Boolean> CLIP_LOOP = SynchedEntityData.defineId(BehemoonCreature.class, EntityDataSerializers.BOOLEAN);
     /** A clip forced by the test command: kept until another command. */
     private static final EntityDataAccessor<Boolean> CLIP_HELD = SynchedEntityData.defineId(BehemoonCreature.class, EntityDataSerializers.BOOLEAN);
+    /** Index in the species' variants (Valcorne: male, female, young); 0 when it has none. */
+    private static final EntityDataAccessor<Integer> VARIANT = SynchedEntityData.defineId(BehemoonCreature.class, EntityDataSerializers.INT);
 
+    private CreatureSpecies base;
     private CreatureSpecies species;
+    private int speciesVariant = -1;
 
     public BehemoonCreature(EntityType<? extends BehemoonCreature> type, Level level) {
         super(type, level);
     }
 
-    public CreatureSpecies species() {
-        if (species == null) {
+    /** The species of the entity type (with its list of variants, if any). */
+    public CreatureSpecies baseSpecies() {
+        if (base == null) {
             var key = ForgeRegistries.ENTITY_TYPES.getKey(getType());
-            species = CreatureSpecies.get(key == null ? "unknown" : key.getPath());
+            base = CreatureSpecies.get(key == null ? "unknown" : key.getPath());
+        }
+        return base;
+    }
+
+    /** What this one is drawn and moved as: its variant's species, or the base one. */
+    public CreatureSpecies species() {
+        int v = entityData.get(VARIANT);
+        if (species == null || v != speciesVariant) {
+            CreatureSpecies b = baseSpecies();
+            species = b.variants.isEmpty() ? b : CreatureSpecies.get(b.variants.get(Math.floorMod(v, b.variants.size())));
+            speciesVariant = v;
         }
         return species;
+    }
+
+    public int variant() {
+        return entityData.get(VARIANT);
+    }
+
+    public void setVariant(int variant) {
+        entityData.set(VARIANT, variant);
+        refreshDimensions();
+    }
+
+    @Override
+    public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
+        super.onSyncedDataUpdated(key);
+        if (VARIANT.equals(key)) {
+            refreshDimensions();
+        }
+    }
+
+    @Override
+    public net.minecraft.world.entity.EntityDimensions getDimensions(net.minecraft.world.entity.Pose pose) {
+        CreatureSpecies s = species();
+        return net.minecraft.world.entity.EntityDimensions.scalable(s.width, s.height);
+    }
+
+    @Override
+    public net.minecraft.world.entity.SpawnGroupData finalizeSpawn(net.minecraft.world.level.ServerLevelAccessor level,
+            net.minecraft.world.DifficultyInstance difficulty, net.minecraft.world.entity.MobSpawnType reason,
+            @org.jetbrains.annotations.Nullable net.minecraft.world.entity.SpawnGroupData data, @org.jetbrains.annotations.Nullable CompoundTag tag) {
+        CreatureSpecies b = baseSpecies();
+        if (!b.variants.isEmpty() && (tag == null || !tag.contains("Variant"))) {
+            int total = b.variantWeights.stream().mapToInt(Integer::intValue).sum();
+            int roll = getRandom().nextInt(Math.max(1, total));
+            for (int i = 0; i < b.variants.size(); i++) {
+                roll -= b.variantWeights.get(i);
+                if (roll < 0) {
+                    setVariant(i);
+                    break;
+                }
+            }
+        }
+        applySpeciesAttributes();
+        return super.finalizeSpawn(level, difficulty, reason, data, tag);
+    }
+
+    /** A variant has its own health and speed (the young Valcorne is not the male). */
+    private void applySpeciesAttributes() {
+        CreatureSpecies s = species();
+        var health = getAttribute(Attributes.MAX_HEALTH);
+        if (health != null && health.getBaseValue() != s.health) {
+            health.setBaseValue(s.health);
+            setHealth(getMaxHealth());
+        }
+        var speed = getAttribute(Attributes.MOVEMENT_SPEED);
+        if (speed != null) {
+            speed.setBaseValue(s.speed);
+        }
+    }
+
+    @Override
+    public boolean canBreatheUnderwater() {
+        return species().aquatic || super.canBreatheUnderwater();
+    }
+
+    @Override
+    public boolean isPushedByFluid() {
+        return !species().aquatic && super.isPushedByFluid();
     }
 
     public static AttributeSupplier.Builder attributes(CreatureSpecies s) {
@@ -61,6 +144,7 @@ public class BehemoonCreature extends PathfinderMob {
         entityData.define(CLIP_START, 0);
         entityData.define(CLIP_LOOP, true);
         entityData.define(CLIP_HELD, false);
+        entityData.define(VARIANT, 0);
     }
 
     @Override
@@ -147,11 +231,26 @@ public class BehemoonCreature extends PathfinderMob {
     @Override
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
+        CreatureSpecies b = baseSpecies();
+        if (!b.variants.isEmpty()) {
+            tag.putString("Variant", b.variants.get(Math.floorMod(variant(), b.variants.size())));
+        }
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
+        CreatureSpecies b = baseSpecies();
+        if (tag.contains("Variant") && !b.variants.isEmpty()) {
+            String name = tag.getString("Variant");
+            for (int i = 0; i < b.variants.size(); i++) {
+                // "valcorne_petit" or just "petit"
+                if (b.variants.get(i).equals(name) || b.variants.get(i).endsWith("_" + name)) {
+                    setVariant(i);
+                    applySpeciesAttributes();
+                }
+            }
+        }
     }
 
     /** The big ones are drawn beyond their hitbox (wings, tails): keep them on screen. */

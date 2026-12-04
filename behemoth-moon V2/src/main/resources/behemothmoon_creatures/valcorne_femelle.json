@@ -1,0 +1,33 @@
+{
+  "variant_of": "valcorne",
+  "width": 1.3,
+  "height": 2.2,
+  "health": 26,
+  "speed": 0.22,
+  "attack": 5,
+  "category": "creature",
+  "idle": "repos",
+  "walk": "marche",
+  "walk_speed": 0.9,
+  "run": "trot",
+  "run_speed": 2.2,
+  "sheet": "Valcorne female: 2.1 blocks at the withers",
+  "model": "valcorne_femelle",
+  "clips": {
+    "repos": 2.4333,
+    "marche": 1.2667,
+    "trot": 0.8,
+    "broute": 2.8333,
+    "boit": 2.6333,
+    "sommeil": 2.8333,
+    "alerte": 1.1,
+    "avertit-du-sabot": 1.3,
+    "veille-sur-petit": 2.3333,
+    "se-couche": 1.7667,
+    "se-releve": 1.7333,
+    "prend-fourrage": 2.2333,
+    "appel-troupeau": 1.4667,
+    "rassemble-petit": 2.1333,
+    "repousse-de-cote": 1.3667
+  }
+}

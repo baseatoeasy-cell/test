@@ -1,0 +1,24 @@
+{
+  "width": 0.8,
+  "height": 2.0,
+  "health": 10,
+  "speed": 0.2,
+  "category": "creature",
+  "idle": "veille",
+  "walk": "marche-gue",
+  "walk_speed": 0.496,
+  "sheet": "Echassier d'Ilun v0.1: no HP in the sheet (10 = test), hitbox 0.8 x 2.0 (test), wading walk 0.62 block / 1.25 s",
+  "model": "echassier_ilun",
+  "clips": {
+    "veille": 3.2917,
+    "marche-gue": 1.2917,
+    "picore": 2.4583,
+    "lisse-plumes": 2.7917,
+    "perche": 3.5417,
+    "alerte": 1.125,
+    "decolle": 1.7917,
+    "vol-rase": 1.375,
+    "virage": 1.7917,
+    "atterrit": 2.0417
+  }
+}

@@ -753,5 +753,19 @@
   "entity.behemothmoon.lynx_du_val": "Lynx du Val",
   "item.behemothmoon.lynx_du_val_spawn_egg": "Œuf d'apparition de Lynx du Val",
   "entity.behemothmoon.dragon_de_jade": "Dragon de jade",
-  "item.behemothmoon.dragon_de_jade_spawn_egg": "Œuf d'apparition de Dragon de jade"
+  "item.behemothmoon.dragon_de_jade_spawn_egg": "Œuf d'apparition de Dragon de jade",
+  "entity.behemothmoon.valcorne": "Valcorne",
+  "item.behemothmoon.valcorne_spawn_egg": "Œuf d'apparition de Valcorne",
+  "entity.behemothmoon.plieur_de_cime": "Plieur de cime",
+  "item.behemothmoon.plieur_de_cime_spawn_egg": "Œuf d'apparition de Plieur de cime",
+  "entity.behemothmoon.oriflamme_du_val": "Oriflamme du Val",
+  "item.behemothmoon.oriflamme_du_val_spawn_egg": "Œuf d'apparition d'Oriflamme du Val",
+  "entity.behemothmoon.deux_rames": "Deux-Rames",
+  "item.behemothmoon.deux_rames_spawn_egg": "Œuf d'apparition de Deux-Rames",
+  "entity.behemothmoon.sonde_roche": "Sonde-roche",
+  "item.behemothmoon.sonde_roche_spawn_egg": "Œuf d'apparition de Sonde-roche",
+  "entity.behemothmoon.echassier_ilun": "Échassier d'Ilun",
+  "item.behemothmoon.echassier_ilun_spawn_egg": "Œuf d'apparition d'Échassier d'Ilun",
+  "entity.behemothmoon.poisson_de_jade": "Poisson de jade",
+  "item.behemothmoon.poisson_de_jade_spawn_egg": "Œuf d'apparition de Poisson de jade"
 }

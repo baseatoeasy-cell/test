@@ -576,15 +576,32 @@ public final class SkyShots {
         double cx = st.getX() + 0.5, cz = st.getZ() + 0.5;
         int y = st.getY();
         STEPS.add(mc2 -> setTime(mc2, BASE_DAY + 6000));
-        for (var entry : dev.behemothmoon.registry.ModCreatures.TYPES.entrySet()) {
-            String id = entry.getKey();
-            dev.behemothmoon.creature.CreatureSpecies s = dev.behemothmoon.creature.CreatureSpecies.get(id);
-            double d = Math.max(2.2, Math.max(s.height, s.width) * 2.6 + 1.0);
+        java.util.List<String[]> shown = new java.util.ArrayList<>(); // {entity id, species (variant) id, summon NBT}
+        String only = System.getProperty("behemothmoon.skyshots.only", "");
+        for (String id : dev.behemothmoon.registry.ModCreatures.TYPES.keySet()) {
+            if (!only.isEmpty() && !java.util.Arrays.asList(only.split(",")).contains(id)) {
+                continue;
+            }
+            dev.behemothmoon.creature.CreatureSpecies b = dev.behemothmoon.creature.CreatureSpecies.get(id);
+            if (b.variants.isEmpty()) {
+                shown.add(new String[]{id, id, ""});
+            } else {
+                for (String v : b.variants) {
+                    shown.add(new String[]{id, v, ",Variant:\"" + v + "\""});
+                }
+            }
+        }
+        for (String[] entry : shown) {
+            String id = entry[0];
+            String shot = entry[1];
+            String extra = entry[2];
+            dev.behemothmoon.creature.CreatureSpecies s = dev.behemothmoon.creature.CreatureSpecies.get(entry[1]);
+            double d = Math.max(1.6, Math.max(s.height, s.width) * 2.2 + 0.8);
             Vec3 front = new Vec3(cx, y + Math.max(0.1, s.height * 0.35), cz - d);
             Vec3 side = new Vec3(cx - d, y + Math.max(0.1, s.height * 0.35), cz);
             STEPS.add(mc2 -> {
                 command(server, "kill @e[type=!player,distance=..40,x=" + cx + ",y=" + y + ",z=" + cz + "]");
-                command(server, String.format("summon behemothmoon:%s %.2f %d %.2f {NoAI:1b,Rotation:[180f,0f],PersistenceRequired:1b}", id, cx, y, cz));
+                command(server, String.format("summon behemothmoon:%s %.2f %d %.2f {NoAI:1b,Rotation:[180f,0f],PersistenceRequired:1b%s}", id, cx, y, cz, extra));
                 yaw = 0.0F;
                 pitch = 8.0F;
                 aiming = true;
@@ -598,7 +615,7 @@ public final class SkyShots {
                     command(server, String.format("execute positioned %.2f %d %.2f run behemothmoon creature play \"%s\"", cx, y, cz, name));
                     return half;
                 });
-                STEPS.add(mc2 -> shot(mc2, "creature_" + id + "_" + name.replace('.', '_')));
+                STEPS.add(mc2 -> shot(mc2, "creature_" + shot + "_" + name.replace('.', '_')));
             }
             STEPS.add(mc2 -> {
                 command(server, String.format("execute positioned %.2f %d %.2f run behemothmoon creature play \"%s\"", cx, y, cz, s.idle));
@@ -607,7 +624,7 @@ public final class SkyShots {
                 return 0;
             });
             STEPS.add(mc2 -> teleport(mc2, side) ? 60 : 1);
-            STEPS.add(mc2 -> shot(mc2, "creature_" + id + "_profile"));
+            STEPS.add(mc2 -> shot(mc2, "creature_" + shot + "_profile"));
         }
     }
 
