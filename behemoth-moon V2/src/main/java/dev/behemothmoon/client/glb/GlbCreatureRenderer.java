@@ -1,0 +1,189 @@
+package dev.behemothmoon.client.glb;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.math.Axis;
+import dev.behemothmoon.creature.BehemoonCreature;
+import dev.behemothmoon.creature.CreatureSpecies;
+import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.EntityRenderer;
+import net.minecraft.client.renderer.entity.LivingEntityRenderer;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
+import org.joml.Matrix3f;
+import org.joml.Matrix4f;
+
+import java.util.Map;
+import java.util.WeakHashMap;
+
+/**
+ * v2.17.0 - draws a bestiary creature from its GLB: the pose of the synchronised clip (with a short fade from the
+ * previous one), skinned on the CPU, as triangles in the entity render types - the colour atlas (cutout, or
+ * translucent for the BLEND materials), then the emissive atlas full-bright and additive (the "eyes" pass, which
+ * shader packs treat as emissive). glTF +Y up and +Z forward = the entity's facing.
+ */
+public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRenderer<T> {
+
+    private static final float FADE = 0.2F;
+
+    private static final class State {
+        final GlbPose pose;
+        String clip = "";
+        int start;
+        String fromClip = "";
+        float fromTime;
+        double fadeStart = -1.0;
+
+        State(Glb glb) {
+            pose = new GlbPose(glb);
+        }
+    }
+
+    private final Map<T, State> states = new WeakHashMap<>();
+
+    public GlbCreatureRenderer(EntityRendererProvider.Context context) {
+        super(context);
+        shadowRadius = 0.5F;
+    }
+
+    @Override
+    public ResourceLocation getTextureLocation(T entity) {
+        return net.minecraft.client.renderer.texture.MissingTextureAtlasSprite.getLocation();
+    }
+
+    @Override
+    public void render(T entity, float entityYaw, float partialTick, PoseStack poseStack, MultiBufferSource buffers, int light) {
+        CreatureSpecies species = entity.species();
+        GlbModels.Loaded model = GlbModels.INSTANCE.get(species.model);
+        if (model == null) {
+            super.render(entity, entityYaw, partialTick, poseStack, buffers, light);
+            return;
+        }
+        shadowRadius = species.width * 0.5F * species.scale;
+        State st = states.get(entity);
+        if (st == null || st.pose == null) {
+            st = new State(model.glb);
+            states.put(entity, st);
+        }
+        double now = entity.level().getGameTime() + partialTick;
+        String clip = entity.clip();
+        if (!clip.equals(st.clip) || entity.clipStart() != st.start) {
+            // fade from where the old clip was
+            st.fromClip = st.clip;
+            st.fromTime = time(entity, species, st.clip, st.start, now, true);
+            st.fadeStart = now;
+            st.clip = clip;
+            st.start = entity.clipStart();
+        }
+        GlbPose pose = st.pose;
+        pose.rest();
+        Glb.Clip from = model.glb.clips.get(st.fromClip);
+        Glb.Clip current = model.glb.clips.get(clip);
+        float k = st.fadeStart < 0 ? 1.0F : (float) Mth.clamp((now - st.fadeStart) / 20.0 / FADE, 0.0, 1.0);
+        if (from != null && k < 1.0F) {
+            pose.apply(from, st.fromTime, 1.0F);
+        }
+        if (current != null) {
+            pose.apply(current, time(entity, species, clip, st.start, now, entity.clipLoops()), from != null ? k : 1.0F);
+        }
+        pose.bake();
+
+        poseStack.pushPose();
+        float bodyYaw = Mth.rotLerp(partialTick, entity.yBodyRotO, entity.yBodyRot);
+        poseStack.mulPose(Axis.YP.rotationDegrees(-bodyYaw + species.yaw));
+        if (entity.deathTime > 0) {
+            float f = Math.min(1.0F, (entity.deathTime + partialTick - 1.0F) / 20.0F * 1.6F);
+            poseStack.mulPose(Axis.ZP.rotationDegrees((float) Math.sqrt(f) * 90.0F));
+        }
+        poseStack.scale(species.scale, species.scale, species.scale);
+        int overlay = LivingEntityRenderer.getOverlayCoords(entity, 0.0F);
+        draw(model, pose, poseStack, buffers, light, overlay);
+        poseStack.popPose();
+        super.render(entity, entityYaw, partialTick, poseStack, buffers, light);
+    }
+
+    /** Time in the clip (seconds): looping cycles wrap; walk and run follow the real ground speed. */
+    private static float time(BehemoonCreature entity, CreatureSpecies species, String clip, int start, double now, boolean loop) {
+        float duration = species.duration(clip);
+        if (clip.isEmpty() || duration <= 0.0F) {
+            return 0.0F;
+        }
+        float rate = 1.0F;
+        float v = entity.groundSpeed();
+        if (clip.equals(species.walk) && species.walkSpeed > 0.0F) {
+            rate = Mth.clamp(v / species.walkSpeed, 0.5F, 2.0F);
+        } else if (clip.equals(species.run) && species.runSpeed > 0.0F) {
+            rate = Mth.clamp(v / species.runSpeed, 0.5F, 2.0F);
+        }
+        float t = (float) ((now - start) / 20.0) * rate;
+        if (loop) {
+            t %= duration;
+            if (t < 0) {
+                t += duration;
+            }
+        } else {
+            t = Mth.clamp(t, 0.0F, duration);
+        }
+        return t;
+    }
+
+    private void draw(GlbModels.Loaded model, GlbPose pose, PoseStack poseStack, MultiBufferSource buffers, int light, int overlay) {
+        Glb glb = model.glb;
+        Matrix4f m = poseStack.last().pose();
+        Matrix3f n = poseStack.last().normal();
+        for (int i = 0; i < glb.nodes.size(); i++) {
+            Glb.Node node = glb.nodes.get(i);
+            if (node.mesh < 0) {
+                continue;
+            }
+            Glb.Mesh mesh = glb.meshes.get(node.mesh);
+            for (int p = 0; p < mesh.primitives.size(); p++) {
+                Glb.Primitive prim = mesh.primitives.get(p);
+                Glb.Material mat = prim.material >= 0 && prim.material < glb.materials.size() ? glb.materials.get(prim.material) : null;
+                ResourceLocation color = mat != null && mat.colorTexture >= 0 && mat.colorTexture < model.textures.length
+                        ? model.textures[mat.colorTexture] : null;
+                if (color == null) {
+                    continue;
+                }
+                float[] pos = pose.positions[node.mesh][p];
+                float[] nor = pose.normals[node.mesh][p];
+                float[] tint = mat.colorFactor;
+                RenderType base = mat.blend ? RenderType.entityTranslucent(color) : RenderType.entityCutoutNoCull(color);
+                triangles(buffers.getBuffer(base), m, n, prim, pos, nor, tint[0], tint[1], tint[2], tint[3], light, overlay);
+                if (mat.emissiveTexture >= 0 && mat.emissiveTexture < model.textures.length && model.textures[mat.emissiveTexture] != null) {
+                    triangles(buffers.getBuffer(RenderType.eyes(model.textures[mat.emissiveTexture])), m, n, prim, pos, nor,
+                            1.0F, 1.0F, 1.0F, 1.0F, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                }
+            }
+        }
+    }
+
+    /** Each triangle as a quad whose last corner repeats the third (the entity render types are quads). */
+    private static void triangles(VertexConsumer out, Matrix4f m, Matrix3f n, Glb.Primitive prim, float[] pos, float[] nor,
+                                  float r, float g, float b, float a, int light, int overlay) {
+        int[] idx = prim.indices;
+        float[] uv = prim.uvs;
+        for (int t = 0; t + 2 < idx.length; t += 3) {
+            for (int c = 0; c < 4; c++) {
+                int v = idx[t + Math.min(c, 2)];
+                float x = pos[v * 3];
+                float y = pos[v * 3 + 1];
+                float z = pos[v * 3 + 2];
+                float px = m.m00() * x + m.m10() * y + m.m20() * z + m.m30();
+                float py = m.m01() * x + m.m11() * y + m.m21() * z + m.m31();
+                float pz = m.m02() * x + m.m12() * y + m.m22() * z + m.m32();
+                float nx = nor[v * 3];
+                float ny = nor[v * 3 + 1];
+                float nz = nor[v * 3 + 2];
+                float qx = n.m00() * nx + n.m10() * ny + n.m20() * nz;
+                float qy = n.m01() * nx + n.m11() * ny + n.m21() * nz;
+                float qz = n.m02() * nx + n.m12() * ny + n.m22() * nz;
+                out.vertex(px, py, pz, r, g, b, a, uv[v * 2], uv[v * 2 + 1], overlay, light, qx, qy, qz);
+            }
+        }
+    }
+}

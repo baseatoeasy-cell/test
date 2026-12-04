@@ -50,6 +50,7 @@ public final class BehemothMoon {
         ModLootModifiers.SERIALIZERS.register(modBus);
         ModBlocks.BLOCKS.register(modBus);
         ModBlocks.BLOCK_ENTITIES.register(modBus);
+        dev.behemothmoon.registry.ModCreatures.init(); // v2.17.0: the bestiary's entities and their eggs
         ModItems.ITEMS.register(modBus);
         dev.behemothmoon.registry.BehemoonBlocks.BLOCKS.register(modBus);
         dev.behemothmoon.registry.BehemoonBlocks.ITEMS.register(modBus);

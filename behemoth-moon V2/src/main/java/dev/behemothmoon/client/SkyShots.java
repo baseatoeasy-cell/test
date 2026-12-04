@@ -250,6 +250,11 @@ public final class SkyShots {
         });
         log("shaders in use: " + BehemoonSky.shaders() + ", dome: " + BehemoonSky.domeMode());
 
+        if (Boolean.getBoolean("behemothmoon.skyshots.creatures") && SITES[0] != null) {
+            creatures(mc);
+            log("creatures plan: " + STEPS.size() + " steps");
+            return;
+        }
         if (Boolean.getBoolean("behemothmoon.skyshots.ui")) {
             ui(mc);
             log("ui plan: " + STEPS.size() + " steps");
@@ -546,6 +551,65 @@ public final class SkyShots {
     }
 
     /** Standing on the ground there (eyes at 1.6 blocks). */
+
+
+    // ------------------------------------------------------------------ v2.17.0: the bestiary's creatures (GLB pipeline)
+
+    /**
+     * Each creature of the bestiary on a stage in the Vale, still (NoAI), facing the camera: one shot per clip at
+     * the middle of the clip, then a profile view - the authentic check of the GLB pipeline (size, orientation,
+     * textures, emissive pass, skinning).
+     */
+    private static void creatures(Minecraft mc) {
+        MinecraftServer server = mc.getSingleplayerServer();
+        BlockPos[] stage = new BlockPos[1];
+        server.executeBlocking(() -> {
+            ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+            int bx = (int) Math.floor(SITES[0].x), bz = (int) Math.floor(SITES[0].z);
+            moon.getChunk(bx >> 4, bz >> 4);
+            int y = moon.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, bx, bz);
+            stage[0] = new BlockPos(bx, y, bz);
+            command(server, String.format("fill %d %d %d %d %d %d behemothmoon:polished_lunar_stone", bx - 14, y - 1, bz - 22, bx + 14, y - 1, bz + 14));
+            command(server, String.format("fill %d %d %d %d %d %d air", bx - 14, y, bz - 22, bx + 14, y + 16, bz + 14));
+        });
+        BlockPos st = stage[0];
+        double cx = st.getX() + 0.5, cz = st.getZ() + 0.5;
+        int y = st.getY();
+        STEPS.add(mc2 -> setTime(mc2, BASE_DAY + 6000));
+        for (var entry : dev.behemothmoon.registry.ModCreatures.TYPES.entrySet()) {
+            String id = entry.getKey();
+            dev.behemothmoon.creature.CreatureSpecies s = dev.behemothmoon.creature.CreatureSpecies.get(id);
+            double d = Math.max(2.2, Math.max(s.height, s.width) * 2.6 + 1.0);
+            Vec3 front = new Vec3(cx, y + Math.max(0.1, s.height * 0.35), cz - d);
+            Vec3 side = new Vec3(cx - d, y + Math.max(0.1, s.height * 0.35), cz);
+            STEPS.add(mc2 -> {
+                command(server, "kill @e[type=!player,distance=..40,x=" + cx + ",y=" + y + ",z=" + cz + "]");
+                command(server, String.format("summon behemothmoon:%s %.2f %d %.2f {NoAI:1b,Rotation:[180f,0f],PersistenceRequired:1b}", id, cx, y, cz));
+                yaw = 0.0F;
+                pitch = 8.0F;
+                aiming = true;
+                return 0;
+            });
+            STEPS.add(mc2 -> teleport(mc2, front) ? 200 : 1);
+            for (var clip : s.clips.entrySet()) {
+                String name = clip.getKey();
+                int half = Math.max(4, Math.round(clip.getValue() * 10.0F));
+                STEPS.add(mc2 -> {
+                    command(server, String.format("execute positioned %.2f %d %.2f run behemothmoon creature play \"%s\"", cx, y, cz, name));
+                    return half;
+                });
+                STEPS.add(mc2 -> shot(mc2, "creature_" + id + "_" + name.replace('.', '_')));
+            }
+            STEPS.add(mc2 -> {
+                command(server, String.format("execute positioned %.2f %d %.2f run behemothmoon creature play \"%s\"", cx, y, cz, s.idle));
+                yaw = -90.0F;
+                pitch = 8.0F;
+                return 0;
+            });
+            STEPS.add(mc2 -> teleport(mc2, side) ? 60 : 1);
+            STEPS.add(mc2 -> shot(mc2, "creature_" + id + "_profile"));
+        }
+    }
 
     // ------------------------------------------------------------------ v2.16.0: the interface (Paliers, Chronicles)
 

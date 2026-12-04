@@ -61,6 +61,7 @@ public final class SkyPalette implements ResourceManagerReloadListener {
     @SubscribeEvent
     public static void onRegisterReloadListeners(RegisterClientReloadListenersEvent event) {
         event.registerReloadListener(new SkyPalette());
+        event.registerReloadListener(dev.behemothmoon.client.glb.GlbModels.INSTANCE); // v2.17.0: the creatures' GLB
     }
 
     /** The sky's own textured shader (v2.11.0): keeps the faint texels of soft glows (see BehemoonSky#texShader). */

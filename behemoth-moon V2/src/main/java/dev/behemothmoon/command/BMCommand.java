@@ -57,6 +57,17 @@ public final class BMCommand {
                 .then(Commands.literal("heliorite").executes(ctx -> heliorite(ctx.getSource(), 8))
                         .then(Commands.argument("radius", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 32))
                                 .executes(ctx -> heliorite(ctx.getSource(), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "radius")))))
+                // v2.17.0: the bestiary's creatures - list, play or release a clip on the nearest one (16 blocks)
+                .then(Commands.literal("creature")
+                        .then(Commands.literal("clips").executes(ctx -> creature(ctx.getSource(), null)))
+                        .then(Commands.literal("release").executes(ctx -> creature(ctx.getSource(), "")))
+                        .then(Commands.literal("play").then(Commands.argument("clip", StringArgumentType.string())
+                                .suggests((ctx, b) -> {
+                                    dev.behemothmoon.creature.BehemoonCreature c = nearestCreature(ctx.getSource());
+                                    return SharedSuggestionProvider.suggest(c == null ? java.util.List.of()
+                                            : c.species().clips.keySet().stream().map(k -> "\"" + k + "\"").toList(), b);
+                                })
+                                .executes(ctx -> creature(ctx.getSource(), StringArgumentType.getString(ctx, "clip"))))))
                 .then(Commands.literal("check").executes(ctx -> check(ctx.getSource())))
                 .then(Commands.literal("sweep").executes(ctx -> sweep(ctx.getSource())))
                 .then(Commands.literal("presence")
@@ -378,6 +389,35 @@ public final class BMCommand {
      * The nearest deep heliorite ore around the player, within a radius in chunks (the chunks are generated if they
      * were not), with a clickable teleport. Searches the depth it generates at (Y -64 to -36).
      */
+    @org.jetbrains.annotations.Nullable
+    private static dev.behemothmoon.creature.BehemoonCreature nearestCreature(CommandSourceStack source) {
+        var box = new net.minecraft.world.phys.AABB(source.getPosition(), source.getPosition()).inflate(16.0);
+        return source.getLevel().getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class, box).stream()
+                .min(java.util.Comparator.comparingDouble(e -> e.distanceToSqr(source.getPosition()))).orElse(null);
+    }
+
+    /** null: list the clips; "": release the forced clip; otherwise play and keep that clip (test of the animations). */
+    private static int creature(CommandSourceStack source, @org.jetbrains.annotations.Nullable String clip) {
+        dev.behemothmoon.creature.BehemoonCreature c = nearestCreature(source);
+        if (c == null) {
+            source.sendFailure(Component.literal("No creature of the bestiary within 16 blocks."));
+            return 0;
+        }
+        if (clip == null) {
+            StringBuilder sb = new StringBuilder();
+            c.species().clips.forEach((k, v) -> sb.append(sb.length() == 0 ? "" : ", ").append(k).append(String.format(" (%.2f s)", v)));
+            source.sendSuccess(() -> Component.literal(c.species().id + ": " + sb), false);
+            return 1;
+        }
+        if (!c.hold(clip)) {
+            source.sendFailure(Component.literal("No clip \"" + clip + "\" on " + c.species().id + "."));
+            return 0;
+        }
+        source.sendSuccess(() -> Component.literal(clip.isEmpty() ? c.species().id + ": back to its own clips"
+                : c.species().id + " plays \"" + clip + "\" in a loop (release: /behemothmoon creature release)"), false);
+        return 1;
+    }
+
     private static int heliorite(CommandSourceStack source, int radius) {
         net.minecraft.server.level.ServerLevel level = source.getLevel();
         net.minecraft.core.BlockPos origin = net.minecraft.core.BlockPos.containing(source.getPosition());

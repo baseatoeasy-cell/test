@@ -747,5 +747,11 @@
   "behemothmoon.chronicles.path.astre_sources": "En haut : un bloc d’Ignitium (Ignis), un bras mécanique (Create), un bloc d’or ancien (Golden Warden). Au milieu : un tribut des Wilden (la Chimère des Wilden), un bloc de Béhémoth (les éclats des Lunes Béhémoth), un bloc d’Insanium (Mystical Agradditions). En bas : un bloc de structure SPS (Mekanism), un stockage d’autocraft 256k (AE2), un bloc de draconium éveillé (Draconic Evolution).",
   "behemothmoon.bifrost.need_legend": "La lumière ne t’emporte pas encore : il faut avoir atteint le palier Légende pour rejoindre Béhémoon.",
   "advancements.behemothmoon.kharzuul_first_victory.title": "Héros astral",
-  "advancements.behemothmoon.kharzuul_first_victory.description": "Vaincre Khar'Zuul pour la première fois."
+  "advancements.behemothmoon.kharzuul_first_victory.description": "Vaincre Khar'Zuul pour la première fois.",
+  "entity.behemothmoon.picore_lune": "Picore-lune",
+  "item.behemothmoon.picore_lune_spawn_egg": "Œuf d'apparition de Picore-lune",
+  "entity.behemothmoon.lynx_du_val": "Lynx du Val",
+  "item.behemothmoon.lynx_du_val_spawn_egg": "Œuf d'apparition de Lynx du Val",
+  "entity.behemothmoon.dragon_de_jade": "Dragon de jade",
+  "item.behemothmoon.dragon_de_jade_spawn_egg": "Œuf d'apparition de Dragon de jade"
 }

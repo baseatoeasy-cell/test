@@ -747,5 +747,11 @@
   "behemothmoon.chronicles.path.astre_sources": "Top: a block of Ignitium (Ignis), a mechanical arm (Create), a block of ancient gold (Golden Warden). Middle: a Wilden tribute (the Wilden Chimera), a Behemoth block (the shards of the Behemoth Moons), a block of Insanium (Mystical Agradditions). Bottom: an SPS casing (Mekanism), a 256k crafting storage (AE2), an awakened draconium block (Draconic Evolution).",
   "behemothmoon.bifrost.need_legend": "The light does not carry you yet: you must have reached the Legend tier to join Behemoon.",
   "advancements.behemothmoon.kharzuul_first_victory.title": "Astral Hero",
-  "advancements.behemothmoon.kharzuul_first_victory.description": "Defeat Khar'Zuul for the first time."
+  "advancements.behemothmoon.kharzuul_first_victory.description": "Defeat Khar'Zuul for the first time.",
+  "entity.behemothmoon.picore_lune": "Picore-lune",
+  "item.behemothmoon.picore_lune_spawn_egg": "Picore-lune Spawn Egg",
+  "entity.behemothmoon.lynx_du_val": "Vale Lynx",
+  "item.behemothmoon.lynx_du_val_spawn_egg": "Vale Lynx Spawn Egg",
+  "entity.behemothmoon.dragon_de_jade": "Jade Dragon",
+  "item.behemothmoon.dragon_de_jade_spawn_egg": "Jade Dragon Spawn Egg"
 }

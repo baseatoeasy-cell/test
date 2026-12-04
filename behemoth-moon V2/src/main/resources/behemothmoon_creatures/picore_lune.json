@@ -1,0 +1,26 @@
+{
+  "width": 0.45,
+  "height": 0.45,
+  "health": 4,
+  "speed": 0.2,
+  "category": "creature",
+  "idle": "perche",
+  "walk": "marche-sol",
+  "walk_speed": 0.25,
+  "sheet": "Picore-lune v0.2 (Mers de Regolithe): GLB already at the 0.40 scale, not doubled",
+  "model": "picore_lune",
+  "clips": {
+    "perche": 2.4,
+    "saut-perchoir": 0.6667,
+    "decollage": 0.8,
+    "vol": 0.3,
+    "vire-gauche": 0.6,
+    "vire-droit": 0.6,
+    "freinage": 0.6333,
+    "atterrit-branche": 0.7833,
+    "atterrit-sol": 0.7833,
+    "marche-sol": 0.6833,
+    "picore": 1.45,
+    "alerte": 0.8
+  }
+}

@@ -144,6 +144,7 @@ public final class ModEntities {
     }
 
     public static void onAttributes(EntityAttributeCreationEvent event) {
+        ModCreatures.attributes(event);
         event.put(MOON_MERCHANT.get(), dev.behemothmoon.entity.MoonMerchant.createAttributes().build());
         event.put(SELENIAN_EMISSARY.get(), dev.behemothmoon.entity.SelenianEmissary.createAttributes().build());
         event.put(CRESCENT_EXPLORER.get(), dev.behemothmoon.entity.CrescentExplorer.createAttributes().build());

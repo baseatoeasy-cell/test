@@ -1,0 +1,30 @@
+{
+  "width": 0.8,
+  "height": 1.3,
+  "health": 24,
+  "speed": 0.28,
+  "attack": 5,
+  "category": "creature",
+  "idle": "veille",
+  "walk": "marche",
+  "walk_speed": 0.6769230769230768,
+  "run": "fuite",
+  "run_speed": 2.757142857142857,
+  "sheet": "Lynx du Val v0.4: walk 0.88 block / 1.30 s, gallop 1.93 block / 0.70 s",
+  "model": "lynx_du_val",
+  "clips": {
+    "veille": 2.8167,
+    "elan": 0.85,
+    "bond": 0.65,
+    "reception": 0.75,
+    "feule": 1.1833,
+    "coup-de-patte": 0.6833,
+    "se-couche": 1.25,
+    "repos-couche": 2.6167,
+    "se-releve": 1.1833,
+    "marche": 1.3167,
+    "traque": 1.8167,
+    "fuite": 0.7167,
+    "freine": 0.7667
+  }
+}

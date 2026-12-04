@@ -164,6 +164,7 @@ public final class ModItems {
             event.accept(CRESCENT_EXPLORER_SPAWN_EGG);
             event.accept(CRESCENT_TRAVELLER_SPAWN_EGG);
             event.accept(CRESCENT_MAGE_SPAWN_EGG);
+            dev.behemothmoon.registry.ModCreatures.SPAWN_EGGS.values().forEach(event::accept);
         }
         if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
             event.accept(SELENITE);
