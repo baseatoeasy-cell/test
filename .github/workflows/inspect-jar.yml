@@ -8,6 +8,8 @@ on:
         default: ""
       classes:
         default: "yesman.epicfight.client.renderer.patched.layer.WearableItemLayer"
+      flags:
+        default: "-p"
 jobs:
   inspect:
     runs-on: ubuntu-24.04
@@ -21,5 +23,5 @@ jobs:
           mkdir -p /tmp/m
           python3 "behemoth-moon V2/tools/ci/modrinth_get.py" "${{ inputs.slug }}" /tmp/m "${{ inputs.version }}"
           J=$(ls /tmp/m/*.jar | head -1)
-          for c in ${{ inputs.classes }}; do echo "=== $c"; javap -p -cp "$J" "$c" || true; done
+          for c in ${{ inputs.classes }}; do echo "=== $c"; javap ${{ inputs.flags }} -cp "$J" "$c" || true; done
           unzip -l "$J" | grep -i "layer/\|SkinnedMesh\|PatchedRenderersEvent" | head -60
