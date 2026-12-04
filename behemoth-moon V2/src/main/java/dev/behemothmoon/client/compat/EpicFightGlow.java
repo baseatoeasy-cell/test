@@ -120,7 +120,7 @@ public final class EpicFightGlow {
                     }
                     if (mesh != null) {
                         float breath = 0.82F + 0.18F * net.minecraft.util.Mth.sin((entity.tickCount + partialTicks) * 0.07F);
-                        mesh.draw(pose, buffers, net.minecraft.client.renderer.RenderType.eyes(new net.minecraft.resources.ResourceLocation(moon.glow(slot))),
+                        mesh.draw(pose, buffers, dev.behemothmoon.client.ArmorGlowType.of(new net.minecraft.resources.ResourceLocation(moon.glow(slot))),
                                 LightTexture.FULL_BRIGHT, breath, breath, breath, 1.0F, OverlayTexture.NO_OVERLAY, armature, poses);
                     }
                     continue;

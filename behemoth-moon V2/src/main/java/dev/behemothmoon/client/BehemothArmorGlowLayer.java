@@ -23,8 +23,8 @@ import net.minecraft.world.item.ItemStack;
  */
 public class BehemothArmorGlowLayer<T extends LivingEntity, M extends HumanoidModel<T>> extends RenderLayer<T, M> {
 
-    private static final RenderType OUTER_GLOW = RenderType.eyes(new ResourceLocation(BehemothMoon.MOD_ID, "textures/models/armor/behemoth_outer_glow.png"));
-    private static final RenderType INNER_GLOW = RenderType.eyes(new ResourceLocation(BehemothMoon.MOD_ID, "textures/models/armor/behemoth_inner_glow.png"));
+    private static final RenderType OUTER_GLOW = ArmorGlowType.of(new ResourceLocation(BehemothMoon.MOD_ID, "textures/models/armor/behemoth_outer_glow.png"));
+    private static final RenderType INNER_GLOW = ArmorGlowType.of(new ResourceLocation(BehemothMoon.MOD_ID, "textures/models/armor/behemoth_inner_glow.png"));
     private static final EquipmentSlot[] SLOTS = {EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET, EquipmentSlot.HEAD};
 
     public BehemothArmorGlowLayer(RenderLayerParent<T, M> parent) {
@@ -53,7 +53,7 @@ public class BehemothArmorGlowLayer<T extends LivingEntity, M extends HumanoidMo
                     ((HumanoidModel) this.getParentModel()).copyPropertiesTo(model);
                     show(model, slot);
                     float breath = 0.82F + 0.18F * net.minecraft.util.Mth.sin(ageInTicks * 0.07F);
-                    model.renderToBuffer(poseStack, buffers.getBuffer(RenderType.eyes(new ResourceLocation(moon.glow(slot)))),
+                    model.renderToBuffer(poseStack, buffers.getBuffer(ArmorGlowType.of(new ResourceLocation(moon.glow(slot)))),
                             LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, breath, breath, breath, 1.0F);
                 }
                 continue;
