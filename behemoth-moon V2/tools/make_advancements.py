@@ -13,6 +13,7 @@ import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "src", "main", "resources", "data", "behemothmoon", "advancements")
+HIDDEN = {"kharzuul_first_victory"}
 XP = {"common": 0, "rare": 20, "epic": 100, "legendary": 300}
 
 
@@ -99,6 +100,11 @@ TREE = {
     "behemoon": ("selenian_altar", "behemothmoon:lunar_stone", "challenge", "legendary",
                  {"light": event("behemoon")}, "any"),
 
+    # v2.16.0: reserved for the first narrative victory over Khar'Zuul (granted by the future fight; read by Paliers
+    # 1.5.0 for the Astral Hero tier). Hidden until earned.
+    "kharzuul_first_victory": ("behemoon", "minecraft:nether_star", "challenge", "legendary",
+                               {"victory": event("kharzuul_first_victory")}, "any"),
+
     "lunar_book": ("behemoth_shard", "minecraft:enchanted_book", "task", "rare",
                    {"colossus_slayer": book("colossus_slayer"), "starfall": book("starfall"),
                     "lunar_aegis": book("lunar_aegis")}, "any"),
@@ -145,11 +151,14 @@ def main():
         adv = {
             "parent": "behemothmoon:" + parent,
             "display": display(name, icon, frame),
+            **({"_hidden": True} if name in HIDDEN else {}),
             "criteria": criteria,
             "requirements": [list(criteria)] if req == "any" else [[c] for c in criteria],
         }
         if XP[rarity]:
             adv["rewards"] = {"experience": XP[rarity]}
+        if adv.pop("_hidden", False):
+            adv["display"]["hidden"] = True
         files[name] = adv
     for name, adv in files.items():
         with open(os.path.join(OUT, name + ".json"), "w") as f:

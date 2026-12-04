@@ -62,6 +62,8 @@ public final class BMConfig {
     public static final ForgeConfigSpec.IntValue EMISSARY_KILLS;
     public static final ForgeConfigSpec.BooleanValue EMISSARY_PALIERS_MASTER;
     public static final ForgeConfigSpec.BooleanValue ALTAR_ANY_TIME;
+    public static final ForgeConfigSpec.BooleanValue ALTAR_REQUIRES_LEGEND;
+    public static final ForgeConfigSpec.BooleanValue STAR_OF_PASSAGE_RECIPE;
     public static final ForgeConfigSpec.BooleanValue TRAVELLERS_ENABLED;
     public static final ForgeConfigSpec.DoubleValue TRAVELLERS_MIN_DAYS;
     public static final ForgeConfigSpec.DoubleValue TRAVELLERS_MAX_DAYS;
@@ -694,7 +696,7 @@ public final class BMConfig {
         b.comment(
                 "The Selenian Emissary: after enough Behemoth Moons fought, a turquoise meteorite falls near the player",
                 "(during the day, away from their base) and the Emissary of the Seleniens walks out of it with two",
-                "Crescent explorers. They stay at the crater: he gives the Chronicles of Behemoon and the Selenian Heart."
+                "Crescent explorers. They stay at the crater: he gives the Chronicles of Behemoon (which explain how to craft the Star of Passage)."
         ).push("emissary");
         EMISSARY_ENABLED = b.define("enabled", true);
         EMISSARY_MOONS = b.comment("Behemoth Moons a player must fight before the Emissary comes to them.")
@@ -707,6 +709,13 @@ public final class BMConfig {
         ALTAR_ANY_TIME = b.comment("The Selenian altar can be awakened at any hour, day or night, whatever the moon (it still needs the open sky).",
                         "false: only at night (from dusk to dawn).")
                 .define("altar_any_time", true);
+        ALTAR_REQUIRES_LEGEND = b.comment("With the Paliers mod: the altar's beam only carries to Behemoon players who reached the Legend tier",
+                        "(Ascendant, given on arrival, then always follows Legend). Coming back from Behemoon is never blocked.")
+                .define("altar_requires_legend", true);
+        STAR_OF_PASSAGE_RECIPE = b.comment("The provisional crafting grid of the Star of Passage (behemothmoon:selenian_heart): nine blocks and items",
+                        "of Cataclysm, Create, Golden Warden, Ars Nouveau, Mystical Agradditions, Mekanism, AE2, Draconic Evolution and",
+                        "a Behemoth block. Each needs its mod installed; false removes the recipe (needs a restart).")
+                .define("star_of_passage_recipe", true);
         b.pop();
 
         b.comment(

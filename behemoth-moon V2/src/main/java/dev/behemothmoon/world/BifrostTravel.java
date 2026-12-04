@@ -212,6 +212,10 @@ public final class BifrostTravel {
             player.displayClientMessage(Component.translatable("behemothmoon.bifrost.no_moon").withStyle(s -> s.withColor(0xFF8A6A)), false);
             return;
         }
+        if (!Behemoon.is(level) && !EmissaryEvents.legendForVoyage(level.getServer(), player.getUUID())) {
+            player.displayClientMessage(Component.translatable("behemothmoon.bifrost.need_legend").withStyle(s -> s.withColor(0xFF8A6A)), false);
+            return;
+        }
         ASCENTS.put(player.getUUID(), new Ascent(altar, level.dimension()));
         BMNetwork.bifrost(player, 0);
         level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.BEACON_POWER_SELECT, SoundSource.PLAYERS, 2.0F, 0.6F);

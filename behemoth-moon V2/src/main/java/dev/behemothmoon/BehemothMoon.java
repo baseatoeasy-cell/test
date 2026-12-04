@@ -43,6 +43,7 @@ public final class BehemothMoon {
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
 
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, BMConfig.SPEC, MOD_ID + "-common.toml");
+        net.minecraftforge.common.crafting.CraftingHelper.register(dev.behemothmoon.recipe.StarRecipeCondition.SERIALIZER);
 
         ModSounds.SOUNDS.register(modBus);
         ModEffects.EFFECTS.register(modBus);

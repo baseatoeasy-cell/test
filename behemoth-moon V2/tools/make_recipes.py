@@ -181,8 +181,10 @@ RECIPES.update({
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
+    # v2.16.0: only rewrite our own recipes - other tools and hand-made files (selenian_altar, selenian_heart...) live here too
     for old in os.listdir(OUT):
-        os.remove(os.path.join(OUT, old))
+        if old[:-5].split("_from_")[0] in RECIPES:
+            os.remove(os.path.join(OUT, old))
     for name, recipe in RECIPES.items():
         variants = recipe if "type" not in recipe else {"": recipe}
         for suffix, r in variants.items():

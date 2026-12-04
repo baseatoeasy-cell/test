@@ -142,6 +142,29 @@ public final class EmissaryEvents {
         return paliersMasterTier;
     }
 
+    private static int paliersLegendTier = 4;
+
+    /**
+     * v2.16.0 (Alexandre's decision, 04/12): the altar's beam only carries to Behemoon players who reached the Legend
+     * tier of Paliers, so that Ascendant (given on arrival) always comes after Legend. True without Paliers or with the
+     * option off.
+     */
+    public static boolean legendForVoyage(MinecraftServer server, UUID player) {
+        if (!BMConfig.getB(BMConfig.ALTAR_REQUIRES_LEGEND)) {
+            return true;
+        }
+        int tier = paliersTier(server, player);
+        if (tier == NO_PALIERS) {
+            return true;
+        }
+        try {
+            paliersLegendTier = Class.forName("dev.behemoon.paliers.Tier").getField("LEGENDE").getInt(null);
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError ignored) {
+            // keep 4
+        }
+        return tier >= paliersLegendTier;
+    }
+
     // ------------------------------------------------------------------ the arrival
 
     /** Every second (Overworld): sends the meteorite to whoever has fought enough moons, by day, outdoors (one try every 5 s). */
@@ -752,11 +775,11 @@ public final class EmissaryEvents {
         int kind = npc instanceof SelenianEmissary ? 0 : 1;
         int variant = npc instanceof CrescentExplorer explorer ? explorer.variant() : 0;
         boolean hasBook = has(player, ModItems.CHRONICLES_OF_BEHEMOON.get());
-        boolean hasHeart = has(player, ModItems.SELENIAN_HEART.get());
-        BMNetwork.openEmissary(player, npc.getId(), kind, variant, hasBook, hasHeart);
+        // v2.16.0: the Emissary no longer gives the Star of Passage (it is crafted): only the book matters here
+        BMNetwork.openEmissary(player, npc.getId(), kind, variant, hasBook, true);
     }
 
-    /** From the dialogue screen. action 0: receive the Chronicles of Behemoon and the Selenian Heart. */
+    /** From the dialogue screen. action 0: receive the Chronicles of Behemoon. */
     public static void action(ServerPlayer player, int entityId, int action) {
         Entity entity = player.level().getEntity(entityId);
         if (!(entity instanceof SelenianEmissary emissary) || player.distanceToSqr(entity) > 10 * 10 || action != 0) {
@@ -777,18 +800,17 @@ public final class EmissaryEvents {
         talk(player, emissary);
     }
 
-    /** The Chronicles of Behemoon and the Selenian Heart, if the player does not have them (no Heart once an altar is awake). */
+    /**
+     * The Chronicles of Behemoon, if the player does not have them. v2.16.0: the Emissary only gives the book - it
+     * explains how to craft the Star of Passage (behemothmoon:selenian_heart, the former Selenian Heart), which he no
+     * longer hands out, in person or carried by the light.
+     */
     private static boolean giveGifts(ServerPlayer player) {
-        boolean gave = false;
         if (!has(player, ModItems.CHRONICLES_OF_BEHEMOON.get())) {
             give(player, new ItemStack(ModItems.CHRONICLES_OF_BEHEMOON.get()));
-            gave = true;
+            return true;
         }
-        if (!has(player, ModItems.SELENIAN_HEART.get()) && !EmissaryData.get(player.server.overworld()).awakened.contains(player.getUUID())) {
-            give(player, new ItemStack(ModItems.SELENIAN_HEART.get()));
-            gave = true;
-        }
-        return gave;
+        return false;
     }
 
     /** The Emissary went away before the player came to him: his gifts reach them anyway, carried by the light. */

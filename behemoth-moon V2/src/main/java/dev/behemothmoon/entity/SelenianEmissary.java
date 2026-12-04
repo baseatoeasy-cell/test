@@ -12,7 +12,7 @@ import org.joml.Vector3f;
 /**
  * The Selenian Emissary: sent by the Great Guardian to the 25th Behemoth Moon a player fought since becoming a Master.
  * He came down in a turquoise meteorite with two Crescent explorers, and stays at its crater: he tells the story of
- * Behemoon, gives the Chronicles of Behemoon and the Selenian Heart, and teaches how to build the altar that leads there.
+ * Behemoon, gives the Chronicles of Behemoon, and teaches how to craft the Star of Passage and build the altar that leads there.
  */
 public class SelenianEmissary extends SelenianNpc {
 

@@ -255,6 +255,14 @@ public class ChroniclesScreen extends Screen {
             case PATH -> {
                 out.add(new Para(t("path.p1"), INK, false));
                 out.add(new Divider());
+                // v2.16.0: the Star of Passage (behemothmoon:selenian_heart) - its grid is read from the active recipe,
+                // so the book always shows what the crafting table and JEI expect
+                keepTogether(out, new Para(t("path.astre").copy().withStyle(ChatFormatting.BOLD), TITLE, true), new Spacer(2),
+                        new Para(t("path.astre_p"), INK, false), new Spacer(2),
+                        new ItemRow(new ItemStack(ModItems.SELENIAN_HEART.get()), ModItems.SELENIAN_HEART.get().getDescription()),
+                        new RecipeGrid(BehemothMoon.id("selenian_heart")));
+                out.add(new Para(t("path.astre_sources"), MUTED, false));
+                out.add(new PageBreak());
                 for (int i = 2; i <= 7; i++) {
                     keepTogether(out, new Para(t("path.p" + i), INK, false), new Spacer(3)); // a step never splits
                 }

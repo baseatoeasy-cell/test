@@ -262,6 +262,7 @@ if __name__ == "__main__":
     save(altar_side(), BLOCKS, "selenian_altar_side")
     save(altar_bottom(), BLOCKS, "selenian_altar_bottom")
     save(chronicles_icon(), ITEMS, "chronicles_of_behemoon")
-    save(heart_icon(), ITEMS, "selenian_heart")
+    # v2.16.0: the Star of Passage (ex Selenian Heart) uses the approved 32x32 art of the DA - not regenerated here
+    # save(heart_icon(), ITEMS, "selenian_heart")
     chronicles_gui()
     print("selenian assets done")

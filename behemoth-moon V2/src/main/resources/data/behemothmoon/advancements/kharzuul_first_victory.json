@@ -1,0 +1,34 @@
+{
+  "parent": "behemothmoon:behemoon",
+  "display": {
+    "icon": {
+      "item": "minecraft:nether_star"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.kharzuul_first_victory.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.kharzuul_first_victory.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "victory": {
+      "trigger": "behemothmoon:event",
+      "conditions": {
+        "event": "kharzuul_first_victory"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "victory"
+    ]
+  ],
+  "rewards": {
+    "experience": 300
+  }
+}

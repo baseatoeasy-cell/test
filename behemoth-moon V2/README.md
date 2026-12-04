@@ -1,4 +1,4 @@
-# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v2.15.0
+# Behemoth Moon — addon pour Enhanced Celestials (Forge 1.20.1) — v2.16.0
 
 Ajoute **une 4ᵉ lune** à Enhanced Celestials, sans toucher aux siennes (Blood, Blue, Harvest et leurs versions « Super » restent intactes), un **Happy Day** le lendemain, et deux objets pour suivre les lunes.
 
@@ -341,6 +341,12 @@ Tout s'applique **en direct**, sauf les réglages marqués `[WORLD RESTART]` (ch
 - **Aucune autre route** : tout autre changement de dimension vers ou depuis Béhémoon est annulé (**Waystones**, portails, commandes…), sauf pour un opérateur en mode créatif. Mourir là-haut te ramène à ton point de réapparition.
 - 3 blocs : pierre lunaire (pioche), régolithe et cendre écarlate (pelle). Haut fait « Porté par la lumière » (32 hauts faits). Chroniques : le chemin explique le voyage.
 - Commande de test : `/behemothmoon behemoon` (la lumière t'emporte tout de suite, aller ou retour).
+
+### v2.16.0 — Lore v1.8, Astre du Passage, accès en Légende
+- **Astre du Passage** (`behemothmoon:selenian_heart`, ancien Cœur sélénien, même id) : texture 32×32 et modèle de la DA, noms FR/FR-CA/EN. L'Émissaire ne remet plus que les Chroniques (dialogue, bouton, remise différée). Recette **provisoire** à la table de craft (bloc d'Ignitium, bras mécanique, bloc d'or ancien / tribut des Wilden, bloc de Béhémoth, bloc d'Insanium / bloc de structure SPS, stockage d'autocraft 256k, bloc de draconium éveillé), chargée seulement si les 8 mods sont présents (`forge:mod_loaded`) et si `star_of_passage_recipe = true` (condition `behemothmoon:star_of_passage_recipe`). Les Chroniques (« Le Chemin ») montrent la grille active, lue dans les recettes du jeu.
+- **Voyage en Légende** : avec Paliers, le faisceau de l'autel n'emporte vers Béhémoon que les joueurs Légende (`altar_requires_legend = true`) ; le retour n'est jamais bloqué.
+- **Lore v1.8** : Chroniques corrigées (seule la Légion convoite le pouvoir, Légion venue d'un autre monde, Croissant présent avant elle, Thalven nommé, Korvath et Ysmera soldats devenus redoutables).
+- Progrès caché `kharzuul_first_victory` réservé (lu par Paliers 1.5.0 pour Héros astral ; rien ne le donne encore).
 
 ### v2.15.0 — Tables et coffres des bois, charbon lunaire, JEI, plus de pluie
 
