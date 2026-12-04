@@ -25,7 +25,7 @@ import admiral_model as am  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(HERE))
 ASSETS = os.path.join(ROOT, "src", "main", "resources", "assets", "thieves_tides")
 GLOW_MATS = {"eye", "ember", "magma"}
-TOGGLED = ("sabre", "hilt_sheathed", "palm_r", "fist_r", "cigar", "cigar_held")
+TOGGLED = ("sabre", "hilt_sheathed", "palm_r", "fist_r", "cigar", "cigar_held", "quill")
 COLS, CELL = 8, 4
 
 

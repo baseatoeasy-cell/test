@@ -190,7 +190,7 @@ public class ThievesTides {
             BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(3.0F, 6.0F).sound(SoundType.WOOD).noOcclusion().isValidSpawn((st, l, p, t) -> false), new double[]{0, 0, 0, 16, 12, 16}, 12, 2));
     /** The Admiral's office, built to his size: his seat, and his desk three blocks wide. */
     public static final RegistryObject<Block> ADMIRAL_SEAT = BLOCKS.register("admiral_seat", () -> new dev.thievestides.block.AdmiralSeatBlock(
-            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLUE).strength(3.0F, 6.0F).sound(SoundType.WOOD).noOcclusion().isValidSpawn((st, l, p, t) -> false), new double[]{0, 0, 0, 16, 20, 16}, 20, 3));
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLUE).strength(3.0F, 6.0F).sound(SoundType.WOOD).noOcclusion().isValidSpawn((st, l, p, t) -> false), new double[]{0, 0, 0, 16, 16, 16}, 16, 3));
     public static final RegistryObject<Block> ADMIRAL_DESK = BLOCKS.register("admiral_desk", () -> new dev.thievestides.block.AdmiralDeskBlock(
             BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(3.0F, 6.0F).sound(SoundType.WOOD).noOcclusion().isValidSpawn((st, l, p, t) -> false)));
     /** The cabaret's grand piano (2 by 2 blocks). */

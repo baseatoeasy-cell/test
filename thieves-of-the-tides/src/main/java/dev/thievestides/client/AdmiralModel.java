@@ -25,7 +25,7 @@ public class AdmiralModel extends EntityModel<AdmiralEntity> {
     private final float[] base, baseOff, tmp, tmpOff, tmpA, tmpOffA;
     private final int[] animBone;
     private final boolean[] upper;
-    private final int pelvis, torso, chest, neck, head, armR, armL, shoulderR, shoulderL, thighR, thighL, sabre, hilt, palmR, fistR, cigar, cigarHeld;
+    private final int pelvis, torso, chest, neck, head, armR, armL, shoulderR, shoulderL, thighR, thighL, sabre, hilt, palmR, fistR, cigar, cigarHeld, quill;
     private final int[] bodyBone;
     private final int[] panels = new int[12], sleeves = new int[4];
     private final float[] skin, world, skinned;
@@ -69,6 +69,7 @@ public class AdmiralModel extends EntityModel<AdmiralEntity> {
         fistR = mesh.bone("fist_r");
         cigar = mesh.bone("cigar");
         cigarHeld = mesh.bone("cigar_held");
+        quill = mesh.bone("quill");
         bodyBone = new int[AdmiralPoints.BODY_BONES.length];
         for (int i = 0; i < bodyBone.length; i++) bodyBone[i] = mesh.bone(AdmiralPoints.BODY_BONES[i]);
         for (int p = 0; p < 4; p++) for (int k = 0; k < 3; k++) panels[p * 3 + k] = mesh.bone("coat_" + AdmiralCloth.PANELS[p] + "_" + k);
@@ -171,7 +172,7 @@ public class AdmiralModel extends EntityModel<AdmiralEntity> {
             c.snapOff = new float[n * 3];
             c.fadeKey = Long.MIN_VALUE;
         }
-        long key = action < 0 ? -1L : ((long) action << 32) | (e.actionStart() & 0xFFFFFFFFL);
+        long key = action < 0 ? -1L - e.deskMode() : ((long) action << 32) | (e.actionStart() & 0xFFFFFFFFL);
         if (key != c.fadeKey) {
             if (c.fadeKey != Long.MIN_VALUE) {
                 for (int i = 0; i < n * 3; i++) {
@@ -181,7 +182,8 @@ public class AdmiralModel extends EntityModel<AdmiralEntity> {
                 }
                 c.fadeFrom = age;
                 boolean fang = action == AdmiralEntity.BACKHAND || action == AdmiralEntity.SWEEP;
-                c.fadeLen = action < 0 ? 6.0F : fang ? 2.0F : 3.5F;
+                boolean deskSwitch = action < 0 && e.deskMode() != AdmiralEntity.DESK_NONE;
+                c.fadeLen = deskSwitch ? 16.0F : action < 0 ? 6.0F : fang ? 2.0F : 3.5F;
             }
             c.fadeKey = key;
         }
@@ -211,14 +213,17 @@ public class AdmiralModel extends EntityModel<AdmiralEntity> {
         float bodyYaw = Mth.rotLerp(partial, e.yBodyRotO, e.yBodyRot);
         float dt = cloth.advance(age, px, pz, bodyYaw, drawn ? ADVANCE_STRIDE : WALK_STRIDE);
 
-        sampleMesh(drawn ? AdmiralAnims.STANCE : AdmiralAnims.IDLE, age);
+        int desk = e.deskMode();
+        int baseAnim = desk == AdmiralEntity.DESK_WORK ? AdmiralAnims.SIT_WORK : desk == AdmiralEntity.DESK_SIT ? AdmiralAnims.SIT
+                : drawn ? AdmiralAnims.STANCE : AdmiralAnims.IDLE;
+        sampleMesh(baseAnim, age);
         System.arraycopy(tmp, 0, base, 0, n * 3);
         System.arraycopy(tmpOff, 0, baseOff, 0, n * 3);
         float speed = cloth.speed;
         float walkW = Mth.clamp((speed - 0.01F) / 0.04F, 0.0F, 1.0F);
         int action = e.action();
         float at = action >= 0 ? e.actionTime(partial) : 0.0F;
-        if (walkW > 0.0F && !dying && action < 0) {
+        if (walkW > 0.0F && !dying && action < 0 && desk == AdmiralEntity.DESK_NONE) {
             int gait = drawn ? AdmiralAnims.ADVANCE : AdmiralAnims.WALK;
             sampleMesh(gait, cloth.phase * AdmiralAnims.LENGTH[gait]);
             blend(walkW, walkW);
@@ -243,7 +248,8 @@ public class AdmiralModel extends EntityModel<AdmiralEntity> {
             rot[chest * 3] -= breath * 0.02F;
             rot[shoulderR * 3 + 2] -= breath * 0.015F;
             rot[shoulderL * 3 + 2] += breath * 0.015F;
-            float look = action == AdmiralEntity.INFERNO || action == AdmiralEntity.FLAME_TIDE ? 0.3F : 1.0F;
+            float look = action == AdmiralEntity.INFERNO || action == AdmiralEntity.FLAME_TIDE ? 0.3F
+                    : desk == AdmiralEntity.DESK_WORK || action == AdmiralEntity.SIT_DOWN || action == AdmiralEntity.STAND_UP ? 0.25F : 1.0F;
             float yaw = Mth.clamp(headYaw, -70.0F, 70.0F) * Mth.DEG_TO_RAD * look, pitch = Mth.clamp(headPitch, -40.0F, 40.0F) * Mth.DEG_TO_RAD * look;
             rot[neck * 3 + 1] += yaw * 0.35F;
             rot[head * 3 + 1] += yaw * 0.65F;
@@ -267,6 +273,10 @@ public class AdmiralModel extends EntityModel<AdmiralEntity> {
         int cs = e.cigarState(partial);
         if (cigar >= 0) shown[cigar] = cs == 0;
         if (cigarHeld >= 0) shown[cigarHeld] = cs == 1;
+        // his quill: in his hand while he works at his desk
+        if (quill >= 0) shown[quill] = desk == AdmiralEntity.DESK_WORK && action < 0;
+        // seated (and sitting down, getting up), the coat lies as the animation lays it: no swing
+        boolean still = desk != AdmiralEntity.DESK_NONE || action == AdmiralEntity.SIT_DOWN || action == AdmiralEntity.STAND_UP;
 
         // ---- the coat
         float lean = rot[pelvis * 3] + rot[torso * 3] + rot[chest * 3];
@@ -280,12 +290,14 @@ public class AdmiralModel extends EntityModel<AdmiralEntity> {
         for (int i = 0; i < 12; i++) {
             int b = panels[i];
             if (b < 0) continue;
+            if (still) continue;
             rot[b * 3] += cloth.ax[i] + Mth.sin(time * 1.3F + i * 0.9F) * 0.008F;
             rot[b * 3 + 2] += cloth.az[i];
         }
         for (int i = 0; i < 4; i++) {
             int b = sleeves[i];
             if (b < 0) continue;
+            if (still) continue;
             rot[b * 3] += cloth.sx[i];
             rot[b * 3 + 2] += cloth.sz[i];
         }

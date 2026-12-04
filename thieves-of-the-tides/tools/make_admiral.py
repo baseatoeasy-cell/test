@@ -224,6 +224,11 @@ def build_anims():
                                  (36, look_c), (42, wind_c), (44, wind_c), (47, throw_c), (51, throw_c), (55, erupt), (62, roar),
                                  (70, roar), (84, stance())]),
          {"pelvis": [(0, (0, 1.6, 0)), (6, (0, 1.0, 0)), (47, (0, 1.6, 0)), (55, (0, 3.5, 0)), (70, (0, 3.5, 0)), (84, (0, 1.6, 0))]})
+    # 8. (04/12) at his desk: sitting down (the feet planted in front of the seat, the hips going back and down, the
+    # hands finding the armrests), seated on his throne, at work (writing a line, dipping the quill, writing on, sliding
+    # a sheet over and reading it, looking up), getting up. Poses solved on his skeleton: tools/admiral_sit_poses.json
+    # (tools/blender/admiral_sit_solve.py); the coat draped over the seat.
+    sit_anims()
     # hurt and death: the Lord's (a jolt; he staggers, drops to one knee planting the sword, slumps), on his bones
     ms.build_anims()
     for n in ("hurt", "death"):
@@ -236,6 +241,59 @@ def build_anims():
         a["offs"]["pelvis"] = [(t, (v[0], v[1] * PX, v[2])) for t, v in a["offs"]["pelvis"]]
 
 
+SIT_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "admiral_sit_poses.json")
+
+
+def seated_coat(rots, offs, seated):
+    """The coat when he sits (seated 0..1): its sides laid over his thighs and falling past the knees, the tails under
+    him (he sits on them), the empty sleeves hanging straight from his shoulders."""
+    out = dict(rots)
+    lean = out.get("torso", (0, 0, 0))[0] + out.get("chest", (0, 0, 0))[0]
+    for side, sg in (("r", 1.0), ("l", -1.0)):
+        th = out.get("thigh_" + side, (0, 0, 0))[0]
+        out["coat_side_%s_1" % side] = (seated * (th * 0.92 - lean), 0.0, sg * 0.12 * seated)
+        out["coat_side_%s_2" % side] = (seated * -th * 0.7, 0.0, 0.0)
+        # (he sits on the tails: along under his thighs, then down into the seat, hidden by it)
+        out["coat_back_%s_1" % side] = (seated * (th * 0.95 - lean), 0.0, sg * 0.05 * seated)
+        out["coat_back_%s_2" % side] = (seated * -th * 0.95, 0.0, 0.0)
+        out["sleeve_%s_0" % side] = (-lean * 0.9, 0.0, sg * -0.08 * seated)
+    return out
+
+
+def sit_anims():
+    import json
+    if not os.path.exists(SIT_FILE):
+        return
+    with open(SIT_FILE) as f:
+        S = json.load(f)
+    k = ms.poses_to_keys
+
+    def p(name, seated=1.0, **extra):
+        r = {b: tuple(v) for b, v in S[name]["rots"].items()}
+        r.update(extra)
+        return seated_coat(r, None, seated)
+
+    def o(name):
+        return tuple(S[name]["offs"]["pelvis"])
+    sit = p("sit")
+    breathe = p("sit", chest=(-0.07, 0.0, 0.0), head=(0.02, 0.0, 0.0))
+    anim("sit_down", 32, False, k([(0, p("stand_front", 0.0)), (11, p("bend", 0.4)), (22, p("lower", 0.9)), (32, sit)]),
+         {"pelvis": [(0, o("stand_front")), (11, o("bend")), (22, o("lower")), (32, o("sit"))]})
+    anim("stand_up", 30, False, k([(0, sit), (8, p("lower", 0.9)), (18, p("bend", 0.4)), (30, p("stand_front", 0.0))]),
+         {"pelvis": [(0, o("sit")), (8, o("lower")), (18, o("bend")), (30, o("stand_front"))]})
+    anim("sit", 120, True, k([(0, sit), (30, breathe), (50, p("sit", head=(0.0, 0.3, 0.0))), (70, breathe),
+                              (90, p("sit", head=(0.05, -0.2, 0.0))), (120, sit)]),
+         {"pelvis": [(0, o("sit")), (120, o("sit"))]})
+    w = [p("write_%d" % i) for i in range(10)]
+    keys = [(0, w[9]), (5, w[0]), (9, w[1]), (13, w[2]), (16, w[3]), (19, w[4]), (23, w[5]), (27, w[6]), (30, w[7]), (36, w[8]), (40, w[9]),
+            (44, w[0]), (48, w[1]), (51, w[2]), (54, w[3]), (58, w[4]), (62, w[6]), (66, w[7]),
+            (74, p("dip_up")), (80, p("dip")), (86, p("dip")), (92, p("dip_up")), (100, w[9]),
+            (104, w[0]), (108, w[1]), (112, w[2]), (115, w[3]), (118, w[4]), (122, w[5]), (126, w[6]), (129, w[7]), (134, w[8]),
+            (146, p("reach_paper")), (154, p("reach_paper")), (164, p("read")), (196, p("read", head=(0.3, 0.06, 0.0))),
+            (206, p("look_up")), (226, p("look_up")), (240, w[9])]
+    anim("sit_work", 240, True, k(keys), {"pelvis": [(0, o("sit")), (240, o("sit"))]})
+
+
 def pose_at(name, t):
     a = ANIMS[name]
     rot = {b: ms.sample(kk, t, a["length"], a["loop"]) for b, kk in a["keys"].items()}
@@ -245,7 +303,7 @@ def pose_at(name, t):
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ORDER = ["idle", "walk", "advance", "stance", "turn_draw", "sheathe", "cleave", "backhand", "sweep", "lava_bite",
-         "flame_tide", "inferno", "hurt", "death", "phase2"]
+         "flame_tide", "inferno", "hurt", "death", "phase2", "sit_down", "sit", "sit_work", "stand_up"]
 
 
 def java_anims():

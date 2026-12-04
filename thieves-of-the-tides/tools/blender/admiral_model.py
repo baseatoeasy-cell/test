@@ -515,6 +515,39 @@ def hand_frame(sx, wr, tip):
     return a, i, f
 
 
+def pinch_point_r():
+    """Between the right hand's thumb and fingers (where he holds his quill), at rest: the left's, mirrored."""
+    wr = WR["r"]
+    tip = wr + (wr - EL["r"]).normalized() * 0.3
+    a, i, f = hand_frame(-1, wr, tip)
+    return wr + a * 0.3 + f * 0.1 + i * 0.06
+
+
+def quill_axis():
+    """The quill's direction in his right hand at rest (nib first): along the fingers, its feather back over the hand."""
+    wr = WR["r"]
+    tip = wr + (wr - EL["r"]).normalized() * 0.3
+    a, i, f = hand_frame(-1, wr, tip)
+    return (a - f * 0.35 - i * 0.25).normalized()
+
+
+def build_quill(parts):
+    """(04/12) His quill, in his right hand when he writes at his desk: a long white feather, its shaft, a dark nib."""
+    Q = Part("quill", rigid("quill"))
+    p, d = pinch_point_r(), quill_axis()
+    nib, top = p + d * 0.14, p - d * 0.66
+    sweep(Q, [nib, p + d * 0.08], 0.008, 4, "belt", taper=[0.3, 1.0])
+    sweep(Q, [p + d * 0.08, p.lerp(top, 0.4), top], 0.011, 5, "band", taper=[1.0, 0.9, 0.5])
+    _, u, v = frame(d)
+    for k in range(6):
+        t0, t1 = 0.2 + k * 0.13, 0.33 + k * 0.13
+        c0, c1 = p - d * (0.66 * t0), p - d * (0.66 * min(1.0, t1))
+        wdt = 0.05 * math.sin(math.pi * (0.2 + 0.8 * (k + 0.5) / 6))
+        Q.face([Q.v(q) for q in (c0 + u * 0.004, c1 + u * 0.004, c1 + u * (wdt + 0.004) - d * 0.02, c0 + u * (wdt * 0.8 + 0.004))], "coat")
+        Q.face([Q.v(q) for q in (c0 - u * 0.004, c0 - u * (wdt * 0.6 + 0.004), c1 - u * (wdt * 0.8 + 0.004) - d * 0.02, c1 - u * 0.004)], "coat")
+    parts.append(Q)
+
+
 def pinch_point():
     """Between the left hand's thumb and fingers (where it takes the cigar), at rest."""
     wr = WR["l"]
@@ -1021,6 +1054,7 @@ def define_bones():
     wr_, er_ = WR["r"], EL["r"]
     ar = (wr_ - er_).normalized()
     B["palm_r"] = (tuple(wr_ + ar * 0.02), tuple(wr_ + ar * 0.3), "hand_r")
+    B["quill"] = (tuple(pinch_point_r()), tuple(pinch_point_r() - quill_axis() * 0.5), "hand_r")
     B["fist_r"] = (tuple(wr_ + ar * 0.02), tuple(wr_ + ar * 0.25), "hand_r")
     grip = sabre_grip()
     B["sabre"] = (tuple(grip), tuple(grip + Vector((0, -0.5, 0))), "hand_r")
@@ -1111,6 +1145,7 @@ def build():
     build_legs(parts)
     build_coat(parts)
     build_weapons(parts)
+    build_quill(parts)
     rig = make_armature()
     body = assemble(parts, rig)
     return rig, body

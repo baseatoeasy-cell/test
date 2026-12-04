@@ -131,22 +131,22 @@ def rot(axis, angle, origin):
 
 
 def seat():
-    """Facing north: he looks north, the back of the seat on the south side. Seat 20 px high, 20 deep, 36 wide."""
+    """Facing north: he looks north, the back of the seat on the south side. Seat 16 px high (04/12: lowered for his legs: 1 block), 20 deep, 36 wide."""
     els = [ebox((-14, 0, -7), (30, 2, 23), "w"),                                      # the plinth
            ebox((-14.3, 1.6, -7.3), (30.3, 2.3, 23.3), "g"),
-           ebox((-10, 2, -4), (26, 17, 17), "w"), ebox((-10.3, 16.4, -4.3), (26.3, 17.4, 17), "g"),   # the seat, gilt band
-           ebox((-9.5, 17, -4.5), (25.5, 20, 16), "v"),                                # its cushion
+           ebox((-10, 2, -4), (26, 13, 17), "w"), ebox((-10.3, 12.4, -4.3), (26.3, 13.4, 17), "g"),   # the seat, gilt band
+           ebox((-9.5, 13, -4.5), (25.5, 16, 16), "v"),                                # its cushion
            ebox((-10, 2, 16), (26, 42, 21), "w"),                                       # the back
-           ebox((-7, 20, 15.3), (23, 40, 16), "v"),                                     # its velvet panel
-           ebox((-7.5, 19.5, 15.1), (23.5, 20.2, 16.2), "g"), ebox((-7.5, 39.8, 15.1), (23.5, 40.5, 16.2), "g"),
+           ebox((-7, 16.5, 15.3), (23, 40, 16), "v"),                                     # its velvet panel
+           ebox((-7.5, 16, 15.1), (23.5, 16.7, 16.2), "g"), ebox((-7.5, 39.8, 15.1), (23.5, 40.5, 16.2), "g"),
            ebox((-12, 42, 15), (28, 45, 22), "g"), ebox((-10, 41, 15.5), (26, 42, 21.5), "w"),    # the crest
            ebox((2, 45, 16.5), (14, 48, 20.5), "g"),                                    # its centre: room for the anchor
            ebox((-13, 2, 14.5), (-9, 46, 22.5), "g"), ebox((25, 2, 14.5), (29, 46, 22.5), "g"),   # gilt posts
            ebox((-13.5, 46, 14), (-8.5, 48, 23), "g"), ebox((24.5, 46, 14), (29.5, 48, 23), "g")]
     for (x0, x1) in ((-15, -10), (26, 31)):                                               # the armrests
-        els += [ebox((x0, 2, -3), (x1, 25, 15), "w"),
-                ebox((x0 - 0.3, 25, -3.5), (x1 + 0.3, 27.5, 15), "v"),
-                ebox((x0 - 0.5, 16, -5), (x1 + 0.5, 28, -2.5), "g"),                    # scrolled gilt fronts
+        els += [ebox((x0, 2, -3), (x1, 21, 15), "w"),
+                ebox((x0 - 0.3, 21, -3.5), (x1 + 0.3, 23.5, 15), "v"),
+                ebox((x0 - 0.5, 12, -5), (x1 + 0.5, 24, -2.5), "g"),                    # scrolled gilt fronts
                 ebox((x0 - 0.4, 2, -4), (x1 + 0.4, 4, 15.5), "g")]
     # the back seen from behind: a panel with the Navy's anchor
     els.append(box((-6, 12, 21), (22, 38, 21.5), {"south": "f", "north": "w", "east": "w", "west": "w", "up": "w", "down": "w"},

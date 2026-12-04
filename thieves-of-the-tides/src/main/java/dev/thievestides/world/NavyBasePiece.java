@@ -256,6 +256,22 @@ public class NavyBasePiece extends StructurePiece {
                 p.imprison(w);
                 level.addFreshEntityWithPassengers(p);
             }
+            case "admiral" -> {
+                // (04/12) the Admiral at his desk: seated in his seat, at work, from the moment the fortress rises
+                if (!(level.getBlockState(w).getBlock() instanceof dev.thievestides.block.SeatBlock seat)) return;
+                net.minecraft.core.Direction face = level.getBlockState(w).getValue(dev.thievestides.block.SeatBlock.FACING);
+                dev.thievestides.entity.AdmiralEntity adm = ThievesTides.ADMIRAL.get().create(level.getLevel());
+                dev.thievestides.entity.SeatEntity mount = ThievesTides.SEAT.get().create(level.getLevel());
+                if (adm == null || mount == null) return;
+                double x = w.getX() + 0.5 + face.getStepX() * seat.forward(), z = w.getZ() + 0.5 + face.getStepZ() * seat.forward();
+                mount.moveTo(x, w.getY() + seat.seatHeight(), z, face.toYRot(), 0.0F);
+                adm.moveTo(x, w.getY(), z, face.toYRot(), 0.0F);
+                adm.setYBodyRot(face.toYRot());
+                adm.setYHeadRot(face.toYRot());
+                adm.finalizeSpawn(level, level.getCurrentDifficultyAt(w), MobSpawnType.STRUCTURE, null, null);
+                adm.seatAt(w, mount);
+                level.addFreshEntityWithPassengers(mount);
+            }
             case "beast" -> {
                 EntityType<?> type = EntityType.byString("behemothmoon:behemoth_ravager").orElse(EntityType.RAVAGER);
                 if (!(type.create(level.getLevel()) instanceof Mob beast)) return;

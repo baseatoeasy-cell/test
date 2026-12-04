@@ -646,4 +646,39 @@ public class TidesGameTests {
             h.succeed();
         });
     }
+
+    /**
+     * (04/12) The Admiral at his desk: given his seat, he walks to it, sits down (riding it, his feet on its floor) and
+     * works; a pirate he must fight, and he gets up (off the seat, before it) to fight him.
+     */
+    @GameTest(template = "test_basin", timeoutTicks = 600, batch = "admiral_desk")
+    public static void admiralSitsAtHisDesk(GameTestHelper h) {
+        for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) h.setBlock(x, 0, z, Blocks.STONE);
+        var seatState = ThievesTides.ADMIRAL_SEAT.get().defaultBlockState().setValue(dev.thievestides.block.SeatBlock.FACING, net.minecraft.core.Direction.SOUTH);
+        h.setBlock(8, 1, 4, seatState);
+        h.setBlock(8, 2, 4, seatState.setValue(dev.thievestides.block.AdmiralSeatBlock.HALF, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER));
+        net.minecraft.core.BlockPos seat = h.absolutePos(new net.minecraft.core.BlockPos(8, 1, 4));
+        dev.thievestides.entity.AdmiralEntity adm = h.spawn(ThievesTides.ADMIRAL.get(), 8.5F, 1.0F, 11.5F);
+        adm.setCalm(true);
+        adm.setDesk(seat);
+        int[] stage = {0};
+        long[] at = {0};
+        h.onEachTick(() -> {
+            if (stage[0] == 0 && adm.isPassenger() && adm.deskMode() != dev.thievestides.entity.AdmiralEntity.DESK_NONE) {
+                h.assertTrue(Math.abs(adm.getY() - seat.getY()) < 0.05, "seated, his feet not on the seat's floor: " + adm.getY() + " / " + seat.getY());
+                var pirate = h.spawn(ThievesTides.PIRATE.get(), 8.5F, 1.0F, 13.5F);
+                adm.setTarget(pirate);
+                at[0] = h.getTick();
+                stage[0] = 1;
+            } else if (stage[0] == 1 && !adm.isPassenger() && adm.deskMode() == dev.thievestides.entity.AdmiralEntity.DESK_NONE
+                    && adm.action() != dev.thievestides.entity.AdmiralEntity.STAND_UP) {
+                h.assertTrue(h.getTick() - at[0] < 80, "too slow getting up: " + (h.getTick() - at[0]));
+                h.assertTrue(adm.getZ() > seat.getZ() + 1.0, "he got up behind his seat: " + adm.position());
+                stage[0] = 2;
+                h.succeed();
+            }
+        });
+        h.runAtTickTime(590, () -> h.fail("stage " + stage[0] + ": at " + adm.position() + ", passenger " + adm.isPassenger() + ", desk "
+                + adm.deskMode() + ", action " + adm.action() + ", target " + adm.getTarget() + ", navigation done " + adm.getNavigation().isDone()));
+    }
 }

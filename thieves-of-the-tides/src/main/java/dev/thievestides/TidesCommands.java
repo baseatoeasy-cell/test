@@ -170,6 +170,24 @@ public final class TidesCommands {
                                         }
                                     }
                                 }))))
+                        .then(Commands.literal("desk").executes(ctx -> {
+                            // (04/12) his desk: the Admiral's seat nearest the player (16 blocks) becomes his; he goes and sits
+                            ServerPlayer player = ctx.getSource().getPlayerOrException();
+                            net.minecraft.core.BlockPos found = null;
+                            for (net.minecraft.core.BlockPos p : net.minecraft.core.BlockPos.betweenClosed(player.blockPosition().offset(-16, -6, -16),
+                                    player.blockPosition().offset(16, 6, 16))) {
+                                var st = player.level().getBlockState(p);
+                                if (st.is(dev.thievestides.ThievesTides.ADMIRAL_SEAT.get())
+                                        && st.getValue(dev.thievestides.block.AdmiralSeatBlock.HALF) == net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER
+                                        && (found == null || p.distSqr(player.blockPosition()) < found.distSqr(player.blockPosition()))) found = p.immutable();
+                            }
+                            if (found == null) {
+                                ctx.getSource().sendFailure(Component.literal("No Admiral's seat within 16 blocks"));
+                                return 0;
+                            }
+                            net.minecraft.core.BlockPos seat = found;
+                            return admiral(ctx.getSource(), adm -> adm.setDesk(seat));
+                        }))
                         .then(Commands.literal("calm")
                                 .then(Commands.literal("on").executes(ctx -> admiral(ctx.getSource(), adm -> adm.setCalm(true))))
                                 .then(Commands.literal("off").executes(ctx -> admiral(ctx.getSource(), adm -> adm.setCalm(false))))))

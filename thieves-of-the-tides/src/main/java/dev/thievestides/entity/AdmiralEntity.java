@@ -4,6 +4,7 @@ import dev.thievestides.Grudge;
 import dev.thievestides.ThievesTides;
 import dev.thievestides.client.AdmiralAnims;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -76,7 +77,12 @@ import java.util.EnumSet;
 public class AdmiralEntity extends PathfinderMob {
     public static final int TURN_DRAW = AdmiralAnims.TURN_DRAW, SHEATHE = AdmiralAnims.SHEATHE, CLEAVE = AdmiralAnims.CLEAVE,
             BACKHAND = AdmiralAnims.BACKHAND, SWEEP = AdmiralAnims.SWEEP, LAVA_BITE = AdmiralAnims.LAVA_BITE,
-            FLAME_TIDE = AdmiralAnims.FLAME_TIDE, INFERNO = AdmiralAnims.INFERNO, PHASE2 = AdmiralAnims.PHASE2;
+            FLAME_TIDE = AdmiralAnims.FLAME_TIDE, INFERNO = AdmiralAnims.INFERNO, PHASE2 = AdmiralAnims.PHASE2,
+            SIT_DOWN = AdmiralAnims.SIT_DOWN, STAND_UP = AdmiralAnims.STAND_UP;
+    /** (04/12) At his desk: not seated, seated back on his throne, at work over the chart. */
+    public static final int DESK_NONE = 0, DESK_SIT = 1, DESK_WORK = 2;
+    /** Standing before his seat (where he sits down from and gets up to): this far in front of where he sits. */
+    public static final double DESK_FRONT = 14.0 / 16.0;
     /** The second phase (29/11, Alexandre): at 40% of his life; back to 80%; his moves 1.25 times faster. */
     public static final float PHASE2_AT = 0.4F, PHASE2_HEALS_TO = 0.8F, FAST = 1.25F;
     /** In the second phase's animation: the cigar taken from his mouth, thrown (it bursts), the eruption, the healing. */
@@ -99,6 +105,9 @@ public class AdmiralEntity extends PathfinderMob {
     private static final EntityDataAccessor<Boolean> SECOND = SynchedEntityData.defineId(AdmiralEntity.class, EntityDataSerializers.BOOLEAN);
     public static final EntityDataAccessor<String> SPEECH = SynchedEntityData.defineId(AdmiralEntity.class, EntityDataSerializers.STRING);
     public static final EntityDataAccessor<Integer> SPEECH_AT = SynchedEntityData.defineId(AdmiralEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> DESK_MODE = SynchedEntityData.defineId(AdmiralEntity.class, EntityDataSerializers.INT);
+    /** Narrower while about his desk (the gap between his seat and his desk is a block wide). */
+    private static final EntityDataAccessor<Boolean> NARROW = SynchedEntityData.defineId(AdmiralEntity.class, EntityDataSerializers.BOOLEAN);
     private final BossSpeech speech = new BossSpeech(SPEECH, SPEECH_AT, "admiral", new float[]{0.7F, PHASE2_AT, 0.2F},
             new String[]{"life70", "life40", "life20"}, 5);
 
@@ -112,6 +121,11 @@ public class AdmiralEntity extends PathfinderMob {
     private int lastAction = -1, lastStart, lastT = -1;
     /** The second phase: his life when it began (healed from there). */
     private float healFrom;
+    /** His seat (the lower block of the Admiral's seat in his office), if he has one; how long till he changes task. */
+    @Nullable private BlockPos desk;
+    private int deskTimer, deskQuiet;
+    /** While a player talks with him at his desk: what he was doing (taken up again after). */
+    private int deskBefore = -1;
     /** The Lava Bite's rush (blocks a tick, along its heading) and the Flame Tide's line (where it starts, which way). */
     private double biteStep;
     private float biteYaw;
@@ -150,6 +164,8 @@ public class AdmiralEntity extends PathfinderMob {
         entityData.define(SECOND, false);
         entityData.define(SPEECH, "");          // (the speech object is not made yet: this runs in Entity's constructor)
         entityData.define(SPEECH_AT, 0);
+        entityData.define(DESK_MODE, DESK_NONE);
+        entityData.define(NARROW, false);
     }
 
     @Override
@@ -220,6 +236,10 @@ public class AdmiralEntity extends PathfinderMob {
             getNavigation().stop();
             getLookControl().setLookAt(sp);
             talkingTo = sp.getUUID();
+            if (deskMode() == DESK_WORK) {
+                deskBefore = DESK_WORK;
+                entityData.set(DESK_MODE, DESK_SIT);              // he puts down his quill and looks up
+            }
             dev.thievestides.Grudge.award(sp, "admiral_audience");
             dev.thievestides.net.TidesNetwork.sendAdmiral(sp, this, 0);
         }
@@ -241,7 +261,11 @@ public class AdmiralEntity extends PathfinderMob {
                 dev.thievestides.net.TidesNetwork.sendAdmiral(player, this, 1);
             }
             case dev.thievestides.net.TidesNetwork.ADMIRAL_CLOSE -> {
-                if (player.getUUID().equals(talkingTo)) talkingTo = null;
+                if (player.getUUID().equals(talkingTo)) {
+                    talkingTo = null;
+                    if (deskBefore >= 0 && deskMode() == DESK_SIT) entityData.set(DESK_MODE, deskBefore);
+                    deskBefore = -1;
+                }
             }
             default -> {
             }
@@ -258,6 +282,115 @@ public class AdmiralEntity extends PathfinderMob {
         }
         getNavigation().stop();
         getLookControl().setLookAt(p, 20.0F, 20.0F);
+    }
+
+    // ------------------------------------------------------------------ at his desk (04/12)
+
+    /** His seat: he goes back to it when there is nobody to fight, sits, and works at his desk. */
+    public void setDesk(@Nullable BlockPos seat) {
+        desk = seat == null ? null : seat.immutable();
+    }
+
+    @Nullable
+    public BlockPos desk() {
+        return desk;
+    }
+
+    public int deskMode() {
+        return entityData.get(DESK_MODE);
+    }
+
+    /** Seated at once (his fortress raised with him in it): rides his seat, at work. */
+    public void seatAt(BlockPos seat, Entity mount) {
+        setDesk(seat);
+        startRiding(mount, true);
+        entityData.set(DESK_MODE, DESK_WORK);
+        entityData.set(NARROW, true);
+        deskTimer = 200 + random.nextInt(400);
+    }
+
+    /** Where he stands before his seat, and which way the seat faces. */
+    @Nullable
+    private Vec3 deskFront() {
+        if (desk == null) return null;
+        BlockState st = level().getBlockState(desk);
+        if (!(st.getBlock() instanceof dev.thievestides.block.SeatBlock seat)) return null;
+        Direction f = st.getValue(dev.thievestides.block.SeatBlock.FACING);
+        double fw = seat.forward() + DESK_FRONT;
+        return new Vec3(desk.getX() + 0.5 + f.getStepX() * fw, desk.getY(), desk.getZ() + 0.5 + f.getStepZ() * fw);
+    }
+
+    private void leaveSeat() {
+        Vec3 front = deskFront();
+        if (isPassenger()) stopRiding();
+        if (front != null) moveTo(front.x, front.y, front.z, getYRot(), 0.0F);
+        entityData.set(DESK_MODE, DESK_NONE);
+        deskQuiet = 0;
+    }
+
+    private void deskTick() {
+        boolean near = desk != null && distanceToSqr(Vec3.atCenterOf(desk)) < 4.0 * 4.0;
+        if (entityData.get(NARROW) != near) entityData.set(NARROW, near);
+        if (desk == null || deathTime > 0) return;
+        int mode = deskMode();
+        int a = action();
+        LivingEntity foe = getTarget();
+        if (mode != DESK_NONE) {
+            // seated: up the moment there is someone to fight (or his seat is gone)
+            boolean seatGone = !(getVehicle() instanceof SeatEntity);
+            if (seatGone && a != STAND_UP) {
+                leaveSeat();
+                return;
+            }
+            if (foe != null && a < 0) {
+                entityData.set(DESK_MODE, DESK_NONE);
+                play(STAND_UP);
+                return;
+            }
+            if (a < 0 && talkingTo == null && --deskTimer <= 0) {
+                entityData.set(DESK_MODE, mode == DESK_WORK ? DESK_SIT : DESK_WORK);
+                deskTimer = mode == DESK_WORK ? 160 + random.nextInt(240) : 500 + random.nextInt(700);
+            }
+            return;
+        }
+        if (a >= 0 || foe != null || drawn() || isPassenger()) {
+            deskQuiet = 0;
+            return;
+        }
+        // calm, the sword put away: back to his desk
+        if (++deskQuiet < 60) return;
+        Vec3 front = deskFront();
+        if (front == null) {
+            desk = null;
+            return;
+        }
+        double d = position().distanceToSqr(front);
+        if (d > 64 * 64) return;                               // too far: he does not know the way back
+        if (d > 0.35 * 0.35) {
+            if (tickCount % 10 == 0 || getNavigation().isDone()) getNavigation().moveTo(front.x, front.y, front.z, 0.8);
+            if (d < 1.2 * 1.2 && getNavigation().isDone()) moveTo(front.x, front.y, front.z, getYRot(), 0.0F);
+            return;
+        }
+        // before his seat: he turns his back to it and sits down
+        getNavigation().stop();
+        BlockState st = level().getBlockState(desk);
+        if (!(st.getBlock() instanceof dev.thievestides.block.SeatBlock) || !SeatEntity.sit(this, desk)) {
+            deskQuiet = 0;
+            return;
+        }
+        play(SIT_DOWN);
+    }
+
+    @Override
+    public net.minecraft.world.entity.EntityDimensions getDimensions(net.minecraft.world.entity.Pose pose) {
+        net.minecraft.world.entity.EntityDimensions d = super.getDimensions(pose);
+        return entityData.get(NARROW) ? net.minecraft.world.entity.EntityDimensions.scalable(0.9F, d.height) : d;
+    }
+
+    @Override
+    public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
+        super.onSyncedDataUpdated(key);
+        if (NARROW.equals(key)) refreshDimensions();
     }
 
     public void setCalm(boolean calm) {
@@ -355,6 +488,7 @@ public class AdmiralEntity extends PathfinderMob {
             return;
         }
         tickTalk();
+        deskTick();
         if (cdBite > 0) cdBite--;
         if (cdTide > 0) cdTide--;
         if (cdInferno > 0) cdInferno--;
@@ -384,6 +518,8 @@ public class AdmiralEntity extends PathfinderMob {
             idleTicks = 0;
         }
         bossEvent.setProgress(getHealth() / getMaxHealth());
+        // his bar only when he fights (not while he works at his desk with a visitor near)
+        bossEvent.setVisible(getTarget() != null || getHealth() < getMaxHealth() * 0.995F && getLastHurtByMob() != null && tickCount - getLastHurtByMobTimestamp() < 200);
     }
 
     /** The tick a move's blow lands (the turn to the foe stops there). */
@@ -578,6 +714,15 @@ public class AdmiralEntity extends PathfinderMob {
     /** A move is over: the next of the Fangs, or back to his guard. */
     private void endAction(int a, @Nullable LivingEntity foe) {
         entityData.set(ACTION, -1);
+        if (a == SIT_DOWN) {
+            entityData.set(DESK_MODE, random.nextInt(3) == 0 ? DESK_SIT : DESK_WORK);
+            deskTimer = 300 + random.nextInt(400);
+            return;
+        }
+        if (a == STAND_UP) {
+            leaveSeat();
+            return;
+        }
         recover = a == LAVA_BITE || a == FLAME_TIDE || a == INFERNO ? 5 : 3;
         if (phase2()) recover = Math.max(1, recover - 2);
         boolean near = foe != null && foe.isAlive() && distanceTo(foe) <= 5.8;
@@ -794,6 +939,8 @@ public class AdmiralEntity extends PathfinderMob {
     @Override
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
+        if (desk != null) tag.putLong("Desk", desk.asLong());
+        tag.putInt("DeskMode", deskMode());
         tag.putBoolean("Drawn", drawn());
         tag.putBoolean("Calm", calm);
         tag.putBoolean("Phase2", phase2());
@@ -803,6 +950,8 @@ public class AdmiralEntity extends PathfinderMob {
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
+        desk = tag.contains("Desk") ? BlockPos.of(tag.getLong("Desk")) : null;
+        entityData.set(DESK_MODE, tag.getInt("DeskMode"));
         entityData.set(DRAWN, tag.getBoolean("Drawn"));
         calm = tag.getBoolean("Calm");
         entityData.set(SECOND, tag.getBoolean("Phase2"));
@@ -858,7 +1007,12 @@ public class AdmiralEntity extends PathfinderMob {
         @Override
         public boolean canUse() {
             LivingEntity t = getTarget();
-            return t != null && t.isAlive();
+            return t != null && t.isAlive() && deskMode() == DESK_NONE && action() != SIT_DOWN && action() != STAND_UP && !isPassenger();
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return canUse();
         }
 
         @Override
