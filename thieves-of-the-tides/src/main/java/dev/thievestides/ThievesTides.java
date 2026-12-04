@@ -188,6 +188,11 @@ public class ThievesTides {
     /** Copix's throne, built to his size: he sits on it in his hall when nothing calls him away. */
     public static final RegistryObject<Block> COPIX_THRONE = BLOCKS.register("copix_throne", () -> new dev.thievestides.block.SeatBlock(
             BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(3.0F, 6.0F).sound(SoundType.WOOD).noOcclusion().isValidSpawn((st, l, p, t) -> false), new double[]{0, 0, 0, 16, 12, 16}, 12, 2));
+    /** The Admiral's office, built to his size: his seat, and his desk three blocks wide. */
+    public static final RegistryObject<Block> ADMIRAL_SEAT = BLOCKS.register("admiral_seat", () -> new dev.thievestides.block.SeatBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLUE).strength(3.0F, 6.0F).sound(SoundType.WOOD).noOcclusion().isValidSpawn((st, l, p, t) -> false), new double[]{0, 0, 0, 16, 20, 16}, 20, 3));
+    public static final RegistryObject<Block> ADMIRAL_DESK = BLOCKS.register("admiral_desk", () -> new dev.thievestides.block.AdmiralDeskBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(3.0F, 6.0F).sound(SoundType.WOOD).noOcclusion().isValidSpawn((st, l, p, t) -> false)));
     /** The cabaret's grand piano (2 by 2 blocks). */
     public static final RegistryObject<Block> PIANO = BLOCKS.register("piano", () -> new dev.thievestides.block.PianoBlock(
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(2.5F).sound(SoundType.WOOD).noOcclusion()));
@@ -214,6 +219,10 @@ public class ThievesTides {
     public static final RegistryObject<Item> TAVERN_TABLE_ITEM = ITEMS.register("tavern_table", () -> new BlockItem(TAVERN_TABLE.get(), new Item.Properties()));
     public static final RegistryObject<Item> TAVERN_CHAIR_ITEM = ITEMS.register("tavern_chair", () -> new BlockItem(TAVERN_CHAIR.get(), new Item.Properties()));
     public static final RegistryObject<Item> COPIX_THRONE_ITEM = ITEMS.register("copix_throne", () -> new BlockItem(COPIX_THRONE.get(), new Item.Properties()));
+    /** To take a pirate alive (the Admiral's order of captures). */
+    public static final RegistryObject<Item> HANDCUFFS = ITEMS.register("handcuffs", () -> new dev.thievestides.item.HandcuffsItem(new Item.Properties().stacksTo(16)));
+    public static final RegistryObject<Item> ADMIRAL_SEAT_ITEM = ITEMS.register("admiral_seat", () -> new BlockItem(ADMIRAL_SEAT.get(), new Item.Properties()));
+    public static final RegistryObject<Item> ADMIRAL_DESK_ITEM = ITEMS.register("admiral_desk", () -> new BlockItem(ADMIRAL_DESK.get(), new Item.Properties()));
     public static final RegistryObject<Item> BAR_STOOL_ITEM = ITEMS.register("bar_stool", () -> new BlockItem(BAR_STOOL.get(), new Item.Properties()));
     public static final RegistryObject<Item> TAVERN_BENCH_ITEM = ITEMS.register("tavern_bench", () -> new BlockItem(TAVERN_BENCH.get(), new Item.Properties()));
     public static final RegistryObject<Item> PIANO_ITEM = ITEMS.register("piano", () -> new BlockItem(PIANO.get(), new Item.Properties().stacksTo(1)));
@@ -320,7 +329,7 @@ public class ThievesTides {
                 for (RegistryObject<Item> item : new RegistryObject[]{PIRATE_SABER, NAVY_CUTLASS, CAPTAIN_SABER, GREAT_SABER, FLINTLOCK, MUSKET, CANNON_ITEM,
                         CANNONBALL_ITEM, SHIP_WHEEL_ITEM, LORD_WHEEL_ITEM, LORD_HAT, RUM, DOUBLOON, LOGBOOK, WANTED_POSTER, MEDALLION, PIRATE_EGG, GUNNER_EGG, CAPTAIN_EGG, CORSAIR_EGG,
                         MARINE_EGG, SWORDSMAN_EGG, OFFICER_EGG, COMMANDER_EGG, MERCHANT_EGG, COPIX_EGG, SEA_LORD_EGG, ADMIRAL_EGG, TRADER_EGG, DOUBLOON_PILE_ITEM, RUM_BARREL_ITEM, ROPE_COIL_ITEM, HANGING_CAGE_ITEM,
-                        FISHING_NET_ITEM, BOUNTY_POSTER_ITEM, PIANO_ITEM, TAVERN_TABLE_ITEM, TAVERN_CHAIR_ITEM, BAR_STOOL_ITEM, TAVERN_BENCH_ITEM, COPIX_THRONE_ITEM}) {
+                        FISHING_NET_ITEM, BOUNTY_POSTER_ITEM, PIANO_ITEM, TAVERN_TABLE_ITEM, TAVERN_CHAIR_ITEM, BAR_STOOL_ITEM, TAVERN_BENCH_ITEM, COPIX_THRONE_ITEM, ADMIRAL_SEAT_ITEM, ADMIRAL_DESK_ITEM, HANDCUFFS}) {
                     out.accept(item.get());
                 }
                 for (Contracts.Type type : Contracts.Type.values()) out.accept(Contracts.create(type));

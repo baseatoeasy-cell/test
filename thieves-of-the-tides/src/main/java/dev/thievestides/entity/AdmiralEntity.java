@@ -201,6 +201,64 @@ public class AdmiralEntity extends PathfinderMob {
         if (!phase2()) startPhase2();
     }
 
+    // ------------------------------------------------------------------ talking with him
+
+    /** Who he is talking with (he stays where he is, facing him, while the screen is open). */
+    @Nullable private java.util.UUID talkingTo;
+
+    @Override
+    protected net.minecraft.world.InteractionResult mobInteract(Player player, net.minecraft.world.InteractionHand hand) {
+        if (!isAlive() || getTarget() != null || action() >= 0 || hand != net.minecraft.world.InteractionHand.MAIN_HAND) return net.minecraft.world.InteractionResult.PASS;
+        if (player instanceof net.minecraft.server.level.ServerPlayer sp) {
+            if (!dev.thievestides.AdmiralJobs.trusted(sp)) {
+                // the Navy's enemies get no audience
+                sp.sendSystemMessage(Component.translatable("talk.thieves_tides.say", getDisplayName(),
+                        Component.translatable("talk.thieves_tides.admiral.refused")).withStyle(net.minecraft.ChatFormatting.RED));
+                return net.minecraft.world.InteractionResult.CONSUME;
+            }
+            getNavigation().stop();
+            getLookControl().setLookAt(sp);
+            talkingTo = sp.getUUID();
+            dev.thievestides.Grudge.award(sp, "admiral_audience");
+            dev.thievestides.net.TidesNetwork.sendAdmiral(sp, this, 0);
+        }
+        return net.minecraft.world.InteractionResult.sidedSuccess(level().isClientSide);
+    }
+
+    public void answer(net.minecraft.server.level.ServerPlayer player, int action, int arg) {
+        switch (action) {
+            case dev.thievestides.net.TidesNetwork.ADMIRAL_TAKE -> {
+                dev.thievestides.AdmiralJobs.take(player, arg);
+                dev.thievestides.net.TidesNetwork.sendAdmiral(player, this, 1);
+            }
+            case dev.thievestides.net.TidesNetwork.ADMIRAL_CLAIM -> {
+                dev.thievestides.AdmiralJobs.claim(player, arg);
+                dev.thievestides.net.TidesNetwork.sendAdmiral(player, this, 1);
+            }
+            case dev.thievestides.net.TidesNetwork.ADMIRAL_DROP -> {
+                dev.thievestides.AdmiralJobs.drop(player, arg);
+                dev.thievestides.net.TidesNetwork.sendAdmiral(player, this, 1);
+            }
+            case dev.thievestides.net.TidesNetwork.ADMIRAL_CLOSE -> {
+                if (player.getUUID().equals(talkingTo)) talkingTo = null;
+            }
+            default -> {
+            }
+        }
+    }
+
+    /** While a player talks with him: he stays, and looks at him. */
+    private void tickTalk() {
+        if (talkingTo == null) return;
+        Player p = level().getPlayerByUUID(talkingTo);
+        if (p == null || getTarget() != null || distanceToSqr(p) > 12 * 12) {
+            talkingTo = null;
+            return;
+        }
+        getNavigation().stop();
+        getLookControl().setLookAt(p, 20.0F, 20.0F);
+    }
+
     public void setCalm(boolean calm) {
         this.calm = calm;
         if (calm) setTarget(null);
@@ -295,6 +353,7 @@ public class AdmiralEntity extends PathfinderMob {
             fireEffects();
             return;
         }
+        tickTalk();
         if (cdBite > 0) cdBite--;
         if (cdTide > 0) cdTide--;
         if (cdInferno > 0) cdInferno--;

@@ -20,6 +20,7 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.LevelSettings;
 import net.minecraft.world.level.WorldDataConfiguration;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
 import net.minecraftforge.common.MinecraftForge;
@@ -369,6 +370,27 @@ public final class AutoShot {
                 for (int y = -3; y <= -1; y++) level.setBlock(sea.offset(x, y, z), rim ? Blocks.GLASS.defaultBlockState() : Blocks.WATER.defaultBlockState(), 2);
             }
         }
+        // (04/12) the Admiral's fortress, 400 blocks west, raised out of a deep basin of sea (its prison is under the
+        // waves: 36 blocks of water on a glass floor), as it is built in the world, with its garrison and prisoners
+        BlockPos nb = new BlockPos(origin.getX() + NB_X, SEA, origin.getZ() + NB_Z);
+        BlockState glass = Blocks.GLASS.defaultBlockState(), water = Blocks.WATER.defaultBlockState();
+        for (int x = -88; x <= 88; x++) {
+            for (int z = -78; z <= 78; z++) {
+                boolean rim = Math.abs(x) == 88 || Math.abs(z) == 78;
+                level.setBlock(nb.offset(x, -37, z), glass, 2);
+                for (int y = -36; y <= -1; y++) level.setBlock(nb.offset(x, y, z), rim ? glass : water, 2);
+            }
+        }
+        dev.thievestides.world.NavyBasePiece.buildNow(level, nb, net.minecraft.world.level.block.Rotation.NONE);
+        log("navy base raised at " + nb);
+    }
+
+    /** Where the Admiral's fortress stands, from the spawn (its centre at the sea level). */
+    static final int NB_X = -400, NB_Z = 0;
+
+    /** A picture of the fortress: the camera in the schematic's coordinates (tools/make_navy_base.py: its centre 76, 35, 66). */
+    private Shot nbShot(String name, double sx, double sy, double sz, float yaw, float pitch, long time, int settle) {
+        return new Shot(name, NB_X + sx - 76.5, SEA - origin.getY() + sy - 35.0, NB_Z + sz - 66.5, yaw, pitch, time, null, settle);
     }
 
     private static dev.thievestides.ship.ShipEntity flagship;
@@ -508,6 +530,22 @@ public final class AutoShot {
                 () -> admiralDoes(dev.thievestides.entity.AdmiralEntity.FLAME_TIDE, false), 12));
         shots.add(new Shot("admiral_tide_geysers", 10.0, 2.0, az + 5.0, 90.0F, 6.0F, 18000L,
                 () -> admiralDoes(dev.thievestides.entity.AdmiralEntity.FLAME_TIDE, false), 22));
+        // the Admiral's fortress: from the sky and from the sea, by day and by night; its gate, its pier and a tower with
+        // their gunners, the ramparts and their patrols, his office (seat and desk), the rest rooms, the three floors of
+        // the prison (the guards on their chairs, the prisoners in their cells), the beast behind the netherite door
+        shots.add(nbShot("navybase_aerial", 196.0, 110.0, 186.0, 135.0F, 30.0F, 6000L, 260));
+        shots.add(nbShot("navybase_sea", 76.5, 37.0, 180.0, 180.0F, -4.0F, 6000L, 120));
+        shots.add(nbShot("navybase_aerial_night", 196.0, 110.0, 186.0, 135.0F, 30.0F, 18000L, 80));
+        shots.add(nbShot("navybase_gate", 76.5, 44.0, 112.0, 180.0F, 10.0F, 6000L, 100));
+        shots.add(nbShot("navybase_pier", 76.5, 50.0, -16.0, 0.0F, 14.0F, 6000L, 100));
+        shots.add(nbShot("navybase_tower", 41.0, 66.0, 92.0, 142.0F, 22.0F, 6000L, 80));
+        shots.add(nbShot("navybase_walls", 50.0, 56.0, 52.0, 131.0F, 12.0F, 6000L, 80));
+        shots.add(nbShot("navybase_office", 76.5, 83.2, 37.0, 180.0F, 12.0F, 6000L, 80));
+        shots.add(nbShot("navybase_infirmary", 58.5, 48.2, 45.0, 180.0F, 15.0F, 6000L, 80));
+        shots.add(nbShot("navybase_prison_top", 76.5, 33.2, 64.5, 180.0F, 4.0F, 6000L, 80));
+        shots.add(nbShot("navybase_prison_mid", 60.5, 20.2, 47.5, -90.0F, 0.0F, 6000L, 80));
+        shots.add(nbShot("navybase_prison_deep", 76.5, 7.2, 58.5, 180.0F, 0.0F, 6000L, 80));
+        shots.add(nbShot("navybase_beast", 76.5, 7.2, 57.0, 0.0F, 6.0F, 6000L, 80));
         // the flagship (bow east): broadside, from the bow quarter, at night (the ghostly sea), the Lord at his wheel
         // (she is put to sea when the camera gets there: her chunks were only loaded for the water before)
         shots.add(new Shot("flagship_side", 0.0, SEA - origin.getY() + 24.0, FLAG_Z + 68.0, 180.0F, 10.0F, 6000L, () -> {

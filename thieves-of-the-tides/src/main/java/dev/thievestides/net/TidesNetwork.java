@@ -51,6 +51,10 @@ public final class TidesNetwork {
                 .encoder(ArtistTalk::encode).decoder(ArtistTalk::decode).consumerNetworkThread(ArtistTalk::handle).add();
         CHANNEL.messageBuilder(ArtistAction.class, 10, NetworkDirection.PLAY_TO_SERVER)
                 .encoder(ArtistAction::encode).decoder(ArtistAction::decode).consumerMainThread(ArtistAction::handle).add();
+        CHANNEL.messageBuilder(AdmiralTalk.class, 11, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(AdmiralTalk::encode).decoder(AdmiralTalk::decode).consumerNetworkThread(AdmiralTalk::handle).add();
+        CHANNEL.messageBuilder(AdmiralAction.class, 12, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(AdmiralAction::encode).decoder(AdmiralAction::decode).consumerMainThread(AdmiralAction::handle).add();
     }
 
     /** Server: opens the logbook of this player on his screen, with what it shows. */
@@ -344,6 +348,65 @@ public final class TidesNetwork {
             if (player != null && player.level().getEntity(m.copix) instanceof dev.thievestides.entity.CopixEntity copix
                     && copix.isAlive() && copix.distanceToSqr(player) < 10.0 * 10.0) {
                 copix.answer(player, m.action, m.arg);
+            }
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    // ------------------------------------------------------------------ talking with the Admiral
+
+    public static final int ADMIRAL_TAKE = 1, ADMIRAL_CLAIM = 2, ADMIRAL_DROP = 4, ADMIRAL_CLOSE = 5;
+
+    /** Server: opens (or refreshes) the Admiral's screen. */
+    public static void sendAdmiral(ServerPlayer player, dev.thievestides.entity.AdmiralEntity admiral, int tab) {
+        CHANNEL.send(net.minecraftforge.network.PacketDistributor.PLAYER.with(() -> player), new AdmiralTalk(admiral.getId(), tab,
+                dev.thievestides.Standing.rank(player).ordinal(), dev.thievestides.Standing.points(player),
+                dev.thievestides.AdmiralJobs.trusted(player), dev.thievestides.AdmiralJobs.state(player)));
+    }
+
+    public static void admiralAction(int admiral, int action, int arg) {
+        CHANNEL.sendToServer(new AdmiralAction(admiral, action, arg));
+    }
+
+    /** What the Admiral's screen shows: jobs: per order -1 not taken, else its progress; then times done. */
+    public record AdmiralTalk(int admiral, int tab, int rank, int points, boolean trusted, int[] jobs) {
+        static void encode(AdmiralTalk m, FriendlyByteBuf buf) {
+            buf.writeVarInt(m.admiral);
+            buf.writeVarInt(m.tab);
+            buf.writeVarInt(m.rank);
+            buf.writeInt(m.points);
+            buf.writeBoolean(m.trusted);
+            buf.writeVarIntArray(m.jobs);
+        }
+
+        static AdmiralTalk decode(FriendlyByteBuf buf) {
+            return new AdmiralTalk(buf.readVarInt(), buf.readVarInt(), buf.readVarInt(), buf.readInt(), buf.readBoolean(), buf.readVarIntArray(16));
+        }
+
+        static void handle(AdmiralTalk m, Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT,
+                    () -> () -> dev.thievestides.client.AdmiralScreen.open(m)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** A choice made on the Admiral's screen (client -> server). */
+    public record AdmiralAction(int admiral, int action, int arg) {
+        static void encode(AdmiralAction m, FriendlyByteBuf buf) {
+            buf.writeVarInt(m.admiral);
+            buf.writeVarInt(m.action);
+            buf.writeVarInt(m.arg);
+        }
+
+        static AdmiralAction decode(FriendlyByteBuf buf) {
+            return new AdmiralAction(buf.readVarInt(), buf.readVarInt(), buf.readVarInt());
+        }
+
+        static void handle(AdmiralAction m, Supplier<NetworkEvent.Context> ctx) {
+            ServerPlayer player = ctx.get().getSender();
+            if (player != null && player.level().getEntity(m.admiral) instanceof dev.thievestides.entity.AdmiralEntity adm
+                    && adm.isAlive() && adm.distanceToSqr(player) < 12.0 * 12.0) {
+                adm.answer(player, m.action, m.arg);
             }
             ctx.get().setPacketHandled(true);
         }

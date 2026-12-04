@@ -336,13 +336,23 @@ public class PirateEntity extends Monster implements Seafarer {
         return captor;
     }
 
+    private int captorLost;
+
     /** The captive follows his captor (by the chain), and is brought along when he falls too far behind. */
     private void followCaptor() {
         Player p = level().getPlayerByUUID(captor);
         if (p == null || !p.isAlive() || p.level() != level()) {
             getNavigation().stop();
+            // left alone a minute: he slips his cuffs
+            if (++captorLost > 1200) {
+                captor = null;
+                captorLost = 0;
+                removeTag(NavyEntity.PRISONER);
+            }
             return;
         }
+        captorLost = 0;
+        if (tickCount % 20 == 0 && p instanceof net.minecraft.server.level.ServerPlayer sp && handOver(sp)) return;
         double d = distanceToSqr(p);
         if (d > 24 * 24 || p.isPassenger() && d > 6 * 6) {
             moveTo(p.getX(), p.getY(), p.getZ(), getYRot(), 0.0F);
@@ -353,6 +363,31 @@ public class PirateEntity extends Monster implements Seafarer {
             getNavigation().stop();
         }
         getLookControl().setLookAt(p, 30.0F, 30.0F);
+    }
+
+    /** Near an officer, a commander or the Admiral (his captor not far): handed over to the Navy, taken away. */
+    private boolean handOver(net.minecraft.server.level.ServerPlayer by) {
+        if (distanceToSqr(by) > 10 * 10) return false;
+        LivingEntity taker = null;
+        for (LivingEntity e : level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(5.0),
+                e -> e.isAlive() && (e instanceof NavyOfficerEntity || e instanceof NavyCommanderEntity || e instanceof AdmiralEntity))) {
+            taker = e;
+            break;
+        }
+        if (taker == null) return false;
+        dev.thievestides.AdmiralJobs.onDelivered(by);
+        dev.thievestides.Standing.add(by, 3);
+        net.minecraft.world.item.ItemStack pay = new net.minecraft.world.item.ItemStack(dev.thievestides.ThievesTides.DOUBLOON.get(), 4);
+        if (!by.getInventory().add(pay)) by.drop(pay, false);
+        by.sendSystemMessage(Component.translatable("message.thieves_tides.handcuffs.delivered", getDisplayName(), taker.getDisplayName())
+                .withStyle(net.minecraft.ChatFormatting.AQUA));
+        dev.thievestides.Grudge.award(by, "prisoner_delivered");
+        if (level() instanceof net.minecraft.server.level.ServerLevel sl) {
+            sl.sendParticles(net.minecraft.core.particles.ParticleTypes.CLOUD, getX(), getY() + 1.0, getZ(), 12, 0.3, 0.6, 0.3, 0.02);
+        }
+        playSound(SoundEvents.CHAIN_BREAK, 1.0F, 0.8F);
+        discard();
+        return true;
     }
 
     public void setHome(BlockPos pos, int radius) {

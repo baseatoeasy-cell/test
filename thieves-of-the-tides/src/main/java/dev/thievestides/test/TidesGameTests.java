@@ -587,4 +587,51 @@ public class TidesGameTests {
             h.succeed();
         });
     }
+
+    /**
+     * The Admiral's fortress (04/12): its plan loads, with all its people and its two pieces of furniture (resolved to
+     * the mod's blocks, not to their fallbacks).
+     */
+    @GameTest(template = "test_basin", timeoutTicks = 40, batch = "navy_base")
+    public static void navyBasePlanLoads(GameTestHelper h) {
+        dev.thievestides.world.TortugaPlan plan = dev.thievestides.world.TortugaPlan.navyBase();
+        java.util.Map<String, Integer> n = new java.util.HashMap<>();
+        for (dev.thievestides.fort.FortPlans.Marker m : plan.markers) n.merge(m.kind(), 1, Integer::sum);
+        h.assertTrue(n.getOrDefault("gunner", 0) >= 60, "gunners: " + n.get("gunner"));
+        h.assertTrue(n.getOrDefault("prisoner", 0) >= 30, "prisoners: " + n.get("prisoner"));
+        h.assertTrue(n.getOrDefault("jailer", 0) == 3 && n.getOrDefault("beast", 0) == 1 && n.getOrDefault("admiral", 0) == 1, "jailers, beast, office: " + n);
+        h.assertTrue(n.getOrDefault("infirmary", 0) > 10, "beds: " + n.get("infirmary"));
+        boolean seat = false, desk = false;
+        for (net.minecraft.world.level.block.state.BlockState st : plan.palette) {
+            if (st.is(ThievesTides.ADMIRAL_SEAT.get())) seat = true;
+            if (st.is(ThievesTides.ADMIRAL_DESK.get())) desk = true;
+        }
+        h.assertTrue(seat && desk, "the office: seat " + seat + ", desk " + desk);
+        h.succeed();
+    }
+
+    /**
+     * Prisoners fight nobody and nobody (but a player) fights them: an imprisoned pirate and a chained ravager beside
+     * a marine and a swordsman of the Navy, a hundred ticks long, and nobody has a target.
+     */
+    @GameTest(template = "test_basin", timeoutTicks = 200, batch = "navy_base_prison")
+    public static void prisonersFightNobody(GameTestHelper h) {
+        for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) h.setBlock(x, 0, z, Blocks.STONE);
+        PirateEntity pirate = h.spawn(ThievesTides.PIRATE.get(), 5.5F, 1.0F, 5.5F);
+        pirate.imprison(h.absolutePos(new net.minecraft.core.BlockPos(5, 1, 5)));
+        net.minecraft.world.entity.monster.Ravager beast = h.spawn(net.minecraft.world.entity.EntityType.RAVAGER, 11.5F, 1.0F, 11.5F);
+        dev.thievestides.NavyBase.chain(beast, h.absolutePos(new net.minecraft.core.BlockPos(11, 1, 11)));
+        dev.thievestides.entity.NavyEntity marine = h.spawn(ThievesTides.MARINE.get(), 8.5F, 1.0F, 5.5F);
+        dev.thievestides.entity.NavyEntity blade = h.spawn(ThievesTides.NAVY_SWORDSMAN.get(), 5.5F, 1.0F, 9.5F);
+        h.onEachTick(() -> {
+            h.assertTrue(pirate.getTarget() == null, "the prisoner has a target: " + pirate.getTarget());
+            h.assertTrue(beast.getTarget() == null, "the ravager has a target: " + beast.getTarget());
+            h.assertTrue(marine.getTarget() == null && blade.getTarget() == null, "the Navy goes for a prisoner");
+        });
+        h.runAfterDelay(120, () -> {
+            h.assertTrue(pirate.isAlive() && beast.isAlive() && marine.isAlive() && blade.isAlive(), "someone died");
+            h.assertTrue(pirate.getMainHandItem().isEmpty(), "the prisoner is armed");
+            h.succeed();
+        });
+    }
 }

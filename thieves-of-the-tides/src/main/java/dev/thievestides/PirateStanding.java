@@ -126,6 +126,7 @@ public final class PirateStanding {
     public static void onDeath(LivingDeathEvent event) {
         if (event.getEntity().level().isClientSide || !(event.getSource().getEntity() instanceof ServerPlayer player)) return;
         var dead = event.getEntity();
+        AdmiralJobs.onKill(player, dead);
         if (dead instanceof CopixEntity) return;              // Copix settles it himself (CopixEntity.die)
         CopixJobs.onKill(player, dead);
         if (dead instanceof NavyCommanderEntity) add(player, 15);

@@ -2610,6 +2610,7 @@ public class ShipEntity extends Entity {
             dev.thievestides.Standing.add(sp, cls.faction == Faction.NAVY ? -30 : -20);   // sank a Navy or merchant ship
             dev.thievestides.CopixJobs.onSunk(sp, cls.faction);
         }
+        if (lastAttacker instanceof ServerPlayer sp && cls.isPirate() && !isOwned() && !sp.isCreative()) dev.thievestides.AdmiralJobs.onSunk(sp, cls.faction);
         if (lastAttacker instanceof ServerPlayer sp && cls.isPirate() && !sp.isCreative()) {
             Grudge.add(sp, cls.grudgePoints);
             dev.thievestides.Standing.add(sp, cls.grudgePoints);

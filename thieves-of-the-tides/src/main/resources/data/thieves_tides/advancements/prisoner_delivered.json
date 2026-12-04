@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "item": "minecraft:chain"
+    },
+    "title": {
+      "translate": "advancements.thieves_tides.prisoner_delivered.title"
+    },
+    "description": {
+      "translate": "advancements.thieves_tides.prisoner_delivered.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "thieves_tides:handcuffs",
+  "rewards": {
+    "experience": 60
+  }
+}

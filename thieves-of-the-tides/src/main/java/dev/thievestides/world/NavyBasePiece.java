@@ -68,7 +68,7 @@ public class NavyBasePiece extends StructurePiece {
         TortugaPlan plan = TortugaPlan.navyBase();
         BlockPos a = FortPlans.world(c, rot, new BlockPos(plan.minX, 0, plan.minZ));
         BlockPos b = FortPlans.world(c, rot, new BlockPos(plan.maxX, 0, plan.maxZ));
-        return new BoundingBox(Math.min(a.getX(), b.getX()), c.getY() + plan.minY - 30, Math.min(a.getZ(), b.getZ()),
+        return new BoundingBox(Math.min(a.getX(), b.getX()), c.getY() + plan.minY - 42, Math.min(a.getZ(), b.getZ()),
                 Math.max(a.getX(), b.getX()), c.getY() + plan.top + 2, Math.max(a.getZ(), b.getZ()));
     }
 

@@ -722,6 +722,63 @@ L.update({
     "speech.thieves_tides.sea_lord.life15": ("Impossible... the Lord of the Seas does not fall to a gnat!", "Impossible... Le Seigneur des Mers ne tombe pas devant un moucheron !"),
     "speech.thieves_tides.sea_lord.kill": ("One more for the abyss.", "Un de plus pour les abysses."),
     "speech.thieves_tides.sea_lord.death": ("The sea... takes me back... Tell the Golden Knight... he is alone now...", "La mer... me reprend... Dis au Chevalier doré... qu'il est seul, désormais..."),
+    # ---------------- an audience with the Admiral (client/AdmiralScreen), his orders (AdmiralJobs), the handcuffs
+    "talk.thieves_tides.admiral.refused": ("You dare come before me? Out of my sight, before I change my mind and have you thrown in a cell below.", "Tu oses te présenter devant moi ? Hors de ma vue, avant que je change d'avis et te fasse jeter dans une cellule en bas."),
+    "talk.thieves_tides.admiral.outlaw": ("A pirate in my office. Speak quickly.", "Un pirate dans mon bureau. Parle vite."),
+    "talk.thieves_tides.admiral.suspect": ("Your name comes up in too many reports. Watch yourself.", "Ton nom revient dans trop de rapports. Tiens-toi à carreau."),
+    "talk.thieves_tides.admiral.stranger": ("At ease. I do not know you yet, but my officers say you have not raised a blade against the Navy. That is a beginning. Pirates cross my waters every day: if you have a steady hand, I have work for you.", "Repos. Je ne te connais pas encore, mais mes officiers disent que tu n'as jamais levé la lame contre la Marine. C'est un début. Des pirates traversent mes eaux chaque jour : si tu as la main sûre, j'ai du travail pour toi."),
+    "talk.thieves_tides.admiral.ally": ("Ah, you again. The reports speak well of you. The sea is a little cleaner since you started sailing it. Sit, if you can find a chair your size.", "Ah, te revoilà. Les rapports parlent bien de toi. La mer est un peu plus propre depuis que tu la navigues. Assieds-toi, si tu trouves une chaise à ta taille."),
+    "talk.thieves_tides.admiral.privateer": ("My privateer. Half the Navy would not dare do what you do. I sign your letters of marque with pleasure: every pirate you sink is one less I have to burn.", "Mon corsaire. La moitié de la Marine n'oserait pas faire ce que tu fais. Je signe tes lettres de marque avec plaisir : chaque pirate que tu coules, c'est un de moins que j'aurai à brûler."),
+    "talk.thieves_tides.admiral.hero": ("The hero of the Navy, in my office. They sing your name in every fort from here to the ice. If the day comes when I can no longer hold this rock, I would want it to be you who holds it.", "Le héros de la Marine, dans mon bureau. On chante ton nom dans chaque fort d'ici jusqu'aux glaces. Si un jour je ne peux plus tenir ce roc, je voudrais que ce soit toi qui le tiennes."),
+    "talk.thieves_tides.admiral.story.1": ("I am the Admiral of the Navy. My men call me the Mad Dog, when they think I cannot hear them. I keep the name: a dog does not let go once it has bitten. My justice is absolute. A pirate is a pirate, whatever flag he hides behind.", "Je suis l'Amiral de la Marine. Mes hommes m'appellent le Chien fou, quand ils croient que je ne les entends pas. Je garde le surnom : un chien ne lâche pas, une fois qu'il a mordu. Ma justice est absolue. Un pirate reste un pirate, quel que soit le pavillon derrière lequel il se cache."),
+    "talk.thieves_tides.admiral.story.2": ("The Burning Reef. Copix's fleet, caught in the strait at dawn. I set the reef ablaze and my grapeshot took his left arm. He fell into the sea and I believed him dead. The sea gave him back. Now he rules Tortuga, and every doubloon of that cursed island pays for the next ship they take from us. I never finish a job halfway.", "Le Récif Ardent. La flotte de Copix, prise dans le détroit à l'aube. J'ai embrasé le récif et ma mitraille lui a arraché le bras gauche. Il est tombé à la mer, je l'ai cru mort. La mer l'a recraché. Aujourd'hui il règne sur Tortuga, et chaque doublon de cette île maudite paie le prochain navire qu'ils nous prennent. Je ne laisse jamais un travail à moitié fait."),
+    "talk.thieves_tides.admiral.story.3": ("Above Copix there is the Lord of the Seas. He boasts he has conquered every shore of this world. He is wrong. The land belongs to the Navy, and the Navy belongs to no one. Only one man ever stood before him and came back: the Golden Knight. Even I have only heard his name in whispers.", "Au-dessus de Copix, il y a le Seigneur des Mers. Il se vante d'avoir conquis toute la surface de cette terre. Il se trompe. La terre appartient à la Marine, et la Marine n'appartient à personne. Un seul homme lui a tenu tête et en est revenu : le Chevalier doré. Même moi, je n'ai entendu son nom qu'en murmures."),
+    "talk.thieves_tides.admiral.story.4": ("You are standing on my rock. Two hundred blocks of open water all around: no ship comes near without my gunners seeing her. Below the waves, the prison: the deeper the cell, the worse the pirate. At the very bottom, the corsairs. And behind the netherite door... a beast we brought back from a Behemoth Moon. Do not feed it.", "Tu es sur mon roc. Deux cents blocs d'eau libre tout autour : aucun navire n'approche sans que mes canonniers le voient. Sous les vagues, la prison : plus la cellule est profonde, pire est le pirate. Tout au fond, les corsaires. Et derrière la porte de netherite... une bête que nous avons ramenée d'une Lune du Béhémoth. Ne la nourris pas."),
+    "talk.thieves_tides.admiral.story.5": ("My orders are simple. Finish what I started at the Burning Reef. Send pirate ships to the bottom. Bring me pirates alive: weaken them, put the cuffs on, and walk them to me or to any of my officers. And if you meet a Grand Corsair, do not try to cuff him: kill him.", "Mes ordres sont simples. Finis ce que j'ai commencé au Récif Ardent. Envoie des navires pirates par le fond. Ramène-moi des pirates vivants : affaiblis-les, passe-leur les menottes, et conduis-les jusqu'à moi ou à n'importe lequel de mes officiers. Et si tu croises un Grand Corsaire, n'essaie pas de le menotter : tue-le."),
+    "talk.thieves_tides.admiral.story.6": ("One last thing. My men are wounded, they rest, they go back to their posts. My guns never sleep. Raise your blade against the Navy, even once, and you will learn why the reef still burns.", "Une dernière chose. Mes hommes sont blessés, ils se reposent, ils retournent à leur poste. Mes canons ne dorment jamais. Lève ta lame contre la Marine, ne serait-ce qu'une fois, et tu apprendras pourquoi le récif brûle encore."),
+    "gui.thieves_tides.admiral.tab.talk": ("Audience", "Audience"),
+    "gui.thieves_tides.admiral.tab.orders": ("Orders", "Ordres"),
+    "gui.thieves_tides.admiral.story_title.0": ("At Ease", "Repos"),
+    "gui.thieves_tides.admiral.story_title.1": ("The Mad Dog", "Le Chien fou"),
+    "gui.thieves_tides.admiral.story_title.2": ("The Burning Reef", "Le Récif Ardent"),
+    "gui.thieves_tides.admiral.story_title.3": ("The Lord of the Seas", "Le Seigneur des Mers"),
+    "gui.thieves_tides.admiral.story_title.4": ("The Admiral's Rock", "Le Roc de l'Amiral"),
+    "gui.thieves_tides.admiral.story_title.5": ("Orders", "Les ordres"),
+    "gui.thieves_tides.admiral.story_title.6": ("A Warning", "Un avertissement"),
+    "gui.thieves_tides.admiral.job.copix": ("Kill Copix the Exterminator", "Tuer Copix l'Exterminateur"),
+    "gui.thieves_tides.admiral.job.ships": ("Sink 3 pirate ships", "Couler 3 navires pirates"),
+    "gui.thieves_tides.admiral.job.captures": ("Bring 5 pirates alive", "Ramener 5 pirates vivants"),
+    "gui.thieves_tides.admiral.job.corsair": ("Kill a Grand Corsair", "Tuer un Grand Corsaire"),
+    "gui.thieves_tides.admiral.hint.copix": ("Finish what he started at the Burning Reef", "Finir ce qu'il a commencé au Récif Ardent"),
+    "gui.thieves_tides.admiral.hint.ships": ("Any pirate ship, as long as it sinks", "N'importe quel navire pirate, tant qu'il coule"),
+    "gui.thieves_tides.admiral.hint.captures": ("Handcuffs given; hand them to an officer", "Menottes fournies ; livre-les à un officier"),
+    "gui.thieves_tides.admiral.hint.corsair": ("They are too strong to be cuffed", "Trop forts pour être menottés"),
+    "gui.thieves_tides.admiral.done_times": ("Done %s time(s)", "Accompli %s fois"),
+    "gui.thieves_tides.admiral.pay": ("%s doubloons, +%s Navy standing", "%s doublons, +%s réputation Marine"),
+    "gui.thieves_tides.admiral.take": ("Accept", "Accepter"),
+    "gui.thieves_tides.admiral.claim": ("Report", "Rendre compte"),
+    "gui.thieves_tides.admiral.drop": ("Give up", "Abandonner"),
+    "message.thieves_tides.admiral.paid": ("⚓ The Admiral pays you %s doubloons: %s", "⚓ L'Amiral te verse %s doublons : %s"),
+    "message.thieves_tides.admiral.job_done": ("⚓ Order carried out: %s. Report to the Admiral.", "⚓ Ordre exécuté : %s. Va rendre compte à l'Amiral."),
+    "message.thieves_tides.admiral.job_progress": ("⚓ %s: %s / %s", "⚓ %s : %s / %s"),
+    "item.thieves_tides.handcuffs": ("Handcuffs", "Menottes"),
+    "item.thieves_tides.handcuffs.tip": ("Use on a pirate worn down to a third of his life", "S'utilise sur un pirate réduit au tiers de sa vie"),
+    "message.thieves_tides.handcuffs.too_strong": ("Too strong to be bound: kill him.", "Trop fort pour être menotté : tue-le."),
+    "message.thieves_tides.handcuffs.too_fresh": ("Still too strong: wear him down first.", "Encore trop vigoureux : affaiblis-le d'abord."),
+    "message.thieves_tides.handcuffs.taken": ("%s is in irons. Bring him to a Navy officer.", "%s est aux fers. Conduis-le à un officier de la Marine."),
+    "message.thieves_tides.handcuffs.delivered": ("%s is handed over to %s. +4 doubloons.", "%s est remis à %s. +4 doublons."),
+    "advancements.thieves_tides.admiral_audience.title": ("An Audience", "Une audience"),
+    "advancements.thieves_tides.admiral_audience.description": ("Speak with the Admiral", "Parle avec l'Amiral"),
+    "advancements.thieves_tides.admiral_order.title": ("Under Orders", "Aux ordres"),
+    "advancements.thieves_tides.admiral_order.description": ("Carry out one of the Admiral's orders", "Exécute un des ordres de l'Amiral"),
+    "advancements.thieves_tides.admiral_copix.title": ("The Burning Reef, Finished", "Le Récif Ardent, achevé"),
+    "advancements.thieves_tides.admiral_copix.description": ("Finish what the Admiral started: report Copix's death to him", "Finis ce que l'Amiral a commencé : rends-lui compte de la mort de Copix"),
+    "advancements.thieves_tides.admiral_all_orders.title": ("The Admiral's Right Hand", "Le bras droit de l'Amiral"),
+    "advancements.thieves_tides.admiral_all_orders.description": ("Carry out all four of the Admiral's orders", "Exécute les quatre ordres de l'Amiral"),
+    "advancements.thieves_tides.handcuffs.title": ("In Irons", "Aux fers"),
+    "advancements.thieves_tides.handcuffs.description": ("Take a pirate alive with handcuffs", "Capture un pirate vivant avec des menottes"),
+    "advancements.thieves_tides.prisoner_delivered.title": ("Delivered", "Livré"),
+    "advancements.thieves_tides.prisoner_delivered.description": ("Hand a captured pirate over to the Navy", "Remets un pirate capturé à la Marine"),
     "speech.thieves_tides.admiral.engage": ("A pirate. Your only place is at the end of my blade.", "Un pirate. Ta seule place est au bout de ma lame."),
     "speech.thieves_tides.admiral.taunt.0": ("Absolute justice knows no mercy.", "La justice absolue ne connaît pas la pitié."),
     "speech.thieves_tides.admiral.taunt.1": ("I took Copix's arm. I will take your head.", "J'ai pris le bras de Copix. Je prendrai ta tête."),
@@ -753,6 +810,10 @@ L.update({
     "advancements.thieves_tides.admiral_slain.title": ('The Mad Dog Is Put Down', 'Le Chien fou est abattu'),
     "advancements.thieves_tides.admiral_slain.description": ('Kill the Admiral', "Tue l'Amiral"),
     "block.thieves_tides.copix_throne": ("Copix's Throne", 'Trône de Copix'),
+    "block.thieves_tides.admiral_seat": ("Admiral's Seat", "Siège de l'Amiral"),
+    "block.thieves_tides.admiral_desk": ("Admiral's Desk", "Bureau de l'Amiral"),
+    "advancements.thieves_tides.admiral_office.title": ("Change of Command", "Passation de commandement"),
+    "advancements.thieves_tides.admiral_office.description": ("Take the Admiral's seat or his desk", "Prends le siège ou le bureau de l'Amiral"),
     "gui.thieves_tides.logbook.page1": ("⚓ The Navy's Esteem", "⚓ L'estime de la Marine"),
     "gui.thieves_tides.logbook.page2": ("☠ The Brethren of the Coast", "☠ Les Frères de la Côte"),
     "gui.thieves_tides.logbook.brethren": ("☠ The Brethren of the Coast", "☠ Les Frères de la Côte"),
@@ -834,6 +895,7 @@ shaped("pirate_cannon", ["III", "LGL", "S S"], {"I": "minecraft:iron_block", "L"
 shaped("pirate_cannon_steel", ["TTT", "LGL", "S S"], {"T": "#forge:storage_blocks/steel", "L": "#minecraft:logs", "G": "minecraft:gunpowder", "S": "#minecraft:wooden_slabs"},
        M + "pirate_cannon", 2, cond="mekanism")
 # the tavern's and the cabaret's furniture (Copix's throne is not made: it is taken from him)
+shaped("handcuffs", ["ICI"], {"I": "minecraft:iron_ingot", "C": "minecraft:chain"}, M + "handcuffs", 2, category="equipment")
 shaped("tavern_table", ["PPP", "S S", "S S"], {"P": "#minecraft:planks", "S": "minecraft:stick"}, M + "tavern_table", 1, category="building")
 shaped("tavern_chair", ["S  ", "LLL", "S S"], {"L": "#minecraft:wooden_slabs", "S": "minecraft:stick"}, M + "tavern_chair", 2, category="building")
 shaped("tavern_bench", ["LLL", "S S"], {"L": "#minecraft:wooden_slabs", "S": "minecraft:stick"}, M + "tavern_bench", 2, category="building")
@@ -1095,6 +1157,14 @@ adv("admiral_seen", "minecraft:blaze_rod", "task", M + "root", 30)
 adv("navy_base", "minecraft:lapis_block", "goal", M + "root", 120,
     {"navy_base": {"trigger": "minecraft:location", "conditions": {"player": {"location": {"structure": M + "navy_base"}}}}})
 adv("navy_base_prison", "minecraft:iron_bars", "task", M + "navy_base", 60)
+adv("admiral_audience", "minecraft:writable_book", "task", M + "root", 30)
+adv("admiral_order", M + "doubloon", "goal", M + "admiral_audience", 80)
+adv("admiral_copix", M + "great_saber", "challenge", M + "admiral_order", 400)
+adv("admiral_all_orders", "minecraft:nether_star", "challenge", M + "admiral_order", 500)
+adv("handcuffs", M + "handcuffs", "task", M + "admiral_audience", 40)
+adv("prisoner_delivered", "minecraft:chain", "goal", M + "handcuffs", 60)
+adv("admiral_office", M + "admiral_seat", "challenge", M + "navy_base", 200,
+    {"office": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": [M + "admiral_seat", M + "admiral_desk"]}]}}})
 adv("admiral_duel", "minecraft:fire_charge", "task", M + "admiral_seen", 50)
 adv("admiral_inferno", "minecraft:magma_cream", "goal", M + "admiral_duel", 120)
 adv("admiral_burned", "minecraft:charcoal", "task", M + "admiral_duel", 20, admiral_pred("minecraft:entity_killed_player"))
