@@ -32,11 +32,17 @@ public final class TortugaPlan {
     public final Map<Long, List<FortPlans.Marker>> markerBuckets = new HashMap<>();
     public int minX, minY, minZ, maxX, top, maxZ;
 
-    private static TortugaPlan plan;
+    private static TortugaPlan plan, navyBase;
 
     public static synchronized TortugaPlan get() {
         if (plan == null) plan = load("/data/" + ThievesTides.MODID + "/islands/tortuga.json.gz");
         return plan;
+    }
+
+    /** The Admiral's base (tools/make_navy_base.py): the same format, its runs differing from the sea (see NavyBasePiece). */
+    public static synchronized TortugaPlan navyBase() {
+        if (navyBase == null) navyBase = load("/data/" + ThievesTides.MODID + "/islands/navy_base.json.gz");
+        return navyBase;
     }
 
     public static long bucket(int x, int z) {
@@ -78,7 +84,7 @@ public final class TortugaPlan {
             p.maxZ = b.get(5).getAsInt();
             return p;
         } catch (Exception e) {
-            throw new IllegalStateException("Thieves of the Tides: cannot read the plan of Tortuga", e);
+            throw new IllegalStateException("Thieves of the Tides: cannot read the plan " + path, e);
         }
     }
 }

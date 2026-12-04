@@ -738,6 +738,10 @@ L.update({
     "entity.thieves_tides.admiral_fire": ("Admiral's Fire", "Feu de l'Amiral"),
     "commands.thieves_tides.admiral.spawned": ('The Admiral stands before you (calm: /tides admiral calm off to let him fight).', "L'Amiral se dresse devant toi (calme : /tides admiral calm off pour qu'il se batte)."),
     "commands.thieves_tides.admiral.none": ('No Admiral within 64 blocks.', 'Aucun Amiral à moins de 64 blocs.'),
+    "advancements.thieves_tides.navy_base.title": ("The Admiral's Rock", "Le Roc de l'Amiral"),
+    "advancements.thieves_tides.navy_base.description": ("Find the Admiral's fortress, alone in the open sea", "Trouve la forteresse de l'Amiral, seule en pleine mer"),
+    "advancements.thieves_tides.navy_base_prison.title": ("Below the Waves", "Sous les vagues"),
+    "advancements.thieves_tides.navy_base_prison.description": ("Go down to the deepest floor of the Admiral's prison", "Descends au plus profond de la prison de l'Amiral"),
     "advancements.thieves_tides.admiral_seen.title": ('The Mad Dog', 'Le Chien fou'),
     "advancements.thieves_tides.admiral_seen.description": ('Be there when the Admiral draws his sword of fire', "Sois là quand l'Amiral dégaine son épée de feu"),
     "advancements.thieves_tides.admiral_duel.title": ('Steel Against Fire', 'Le fer contre le feu'),
@@ -1088,6 +1092,9 @@ def admiral_pred(trigger):
 
 
 adv("admiral_seen", "minecraft:blaze_rod", "task", M + "root", 30)
+adv("navy_base", "minecraft:lapis_block", "goal", M + "root", 120,
+    {"navy_base": {"trigger": "minecraft:location", "conditions": {"player": {"location": {"structure": M + "navy_base"}}}}})
+adv("navy_base_prison", "minecraft:iron_bars", "task", M + "navy_base", 60)
 adv("admiral_duel", "minecraft:fire_charge", "task", M + "admiral_seen", 50)
 adv("admiral_inferno", "minecraft:magma_cream", "goal", M + "admiral_duel", 120)
 adv("admiral_burned", "minecraft:charcoal", "task", M + "admiral_duel", 20, admiral_pred("minecraft:entity_killed_player"))

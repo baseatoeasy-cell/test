@@ -45,6 +45,29 @@ public class SeatEntity extends Entity {
         return who.startRiding(e, true);
     }
 
+    /**
+     * Sits this creature on another mod's chair (MrCrayfish's in the Admiral's base: those of the officers and of the
+     * prison's guards), facing yaw, the seat `height` above the block's floor.
+     */
+    public static boolean sitAt(LivingEntity who, BlockPos pos, float yaw, double height) {
+        Level level = who.level();
+        if (!isSeat(level.getBlockState(pos)) || occupied(level, pos)) return false;
+        SeatEntity e = ThievesTides.SEAT.get().create(level);
+        if (e == null) return false;
+        e.moveTo(pos.getX() + 0.5, pos.getY() + height, pos.getZ() + 0.5, yaw, 0.0F);
+        level.addFreshEntity(e);
+        if (who.isPassenger()) who.stopRiding();
+        return who.startRiding(e, true);
+    }
+
+    /** Ours (SeatBlock), or another mod's chair, bench, stool, sofa or throne. */
+    public static boolean isSeat(BlockState st) {
+        if (st.getBlock() instanceof SeatBlock) return true;
+        String p = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(st.getBlock()).getPath();
+        return p.contains("chair") || p.contains("bench") || p.contains("stool") || p.contains("sofa") || p.contains("throne")
+                || p.endsWith("_stairs") && st.getBlock() != net.minecraft.world.level.block.Blocks.AIR;
+    }
+
     public static boolean occupied(Level level, BlockPos pos) {
         return !seatsAt(level, pos).isEmpty();
     }
@@ -76,7 +99,7 @@ public class SeatEntity extends Entity {
             return;
         }
         empty = 0;
-        if (!(level().getBlockState(seatBlock()).getBlock() instanceof SeatBlock)) {
+        if (!isSeat(level().getBlockState(seatBlock()))) {
             ejectPassengers();
             discard();
             return;

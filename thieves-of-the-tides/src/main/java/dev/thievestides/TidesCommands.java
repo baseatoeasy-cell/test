@@ -173,6 +173,17 @@ public final class TidesCommands {
                         .then(Commands.literal("calm")
                                 .then(Commands.literal("on").executes(ctx -> admiral(ctx.getSource(), adm -> adm.setCalm(true))))
                                 .then(Commands.literal("off").executes(ctx -> admiral(ctx.getSource(), adm -> adm.setCalm(false))))))
+                .then(Commands.literal("navybase")
+                        .then(Commands.literal("build").executes(ctx -> {
+                            // the Admiral's fortress raised on the sea, its centre where the player stands (to test it)
+                            ServerPlayer player = ctx.getSource().getPlayerOrException();
+                            net.minecraft.server.level.ServerLevel level = player.serverLevel();
+                            net.minecraft.core.BlockPos c = new net.minecraft.core.BlockPos(player.getBlockX(), level.getSeaLevel(), player.getBlockZ());
+                            dev.thievestides.world.NavyBasePiece.buildNow(level, c, net.minecraft.world.level.block.Rotation.NONE);
+                            player.teleportTo(c.getX() + 0.5, c.getY() + 2, c.getZ() + 72.5);
+                            ctx.getSource().sendSuccess(() -> Component.literal("Navy base raised at " + c.toShortString()), true);
+                            return 1;
+                        })))
                 .then(Commands.literal("tortuga").executes(ctx -> {
                     ServerPlayer player = ctx.getSource().getPlayerOrException();
                     net.minecraft.world.item.ItemStack map = Tortuga.map(player.serverLevel(), player.blockPosition());

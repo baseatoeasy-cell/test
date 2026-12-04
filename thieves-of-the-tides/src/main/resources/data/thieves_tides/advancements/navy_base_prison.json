@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "item": "minecraft:iron_bars"
+    },
+    "title": {
+      "translate": "advancements.thieves_tides.navy_base_prison.title"
+    },
+    "description": {
+      "translate": "advancements.thieves_tides.navy_base_prison.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "thieves_tides:navy_base",
+  "rewards": {
+    "experience": 60
+  }
+}

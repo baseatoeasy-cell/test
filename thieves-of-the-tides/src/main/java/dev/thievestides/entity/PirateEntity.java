@@ -297,6 +297,64 @@ public class PirateEntity extends Monster implements Seafarer {
         setPersistenceRequired();
     }
 
+    // ------------------------------------------------------------------ prisoners and captives
+
+    /** A prisoner of the Navy: locked in his cell (the Admiral's base), disarmed; he fights nobody, nobody fights him. */
+    public void imprison(BlockPos cell) {
+        addTag(NavyEntity.PRISONER);
+        setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, net.minecraft.world.item.ItemStack.EMPTY);
+        setItemSlot(net.minecraft.world.entity.EquipmentSlot.OFFHAND, net.minecraft.world.item.ItemStack.EMPTY);
+        setDropChance(net.minecraft.world.entity.EquipmentSlot.MAINHAND, 0.0F);
+        setHome(cell, 3);
+        setCanPickUpLoot(false);
+    }
+
+    public boolean prisoner() {
+        return getTags().contains(NavyEntity.PRISONER);
+    }
+
+    /** Handcuffed by a player (item/HandcuffsItem): he follows him, a prisoner, until he is handed over to the Navy. */
+    @Nullable private java.util.UUID captor;
+
+    public void capture(Player by) {
+        captor = by.getUUID();
+        addTag(NavyEntity.PRISONER);
+        setTarget(null);
+        setAggressive(false);
+        if (getVehicle() != null) stopRiding();
+        setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, net.minecraft.world.item.ItemStack.EMPTY);
+        setItemSlot(net.minecraft.world.entity.EquipmentSlot.OFFHAND, net.minecraft.world.item.ItemStack.EMPTY);
+        setDropChance(net.minecraft.world.entity.EquipmentSlot.MAINHAND, 0.0F);
+        setPersistenceRequired();
+        clearRestriction();
+        home = null;
+        nightSeat = null;
+    }
+
+    @Nullable
+    public java.util.UUID captor() {
+        return captor;
+    }
+
+    /** The captive follows his captor (by the chain), and is brought along when he falls too far behind. */
+    private void followCaptor() {
+        Player p = level().getPlayerByUUID(captor);
+        if (p == null || !p.isAlive() || p.level() != level()) {
+            getNavigation().stop();
+            return;
+        }
+        double d = distanceToSqr(p);
+        if (d > 24 * 24 || p.isPassenger() && d > 6 * 6) {
+            moveTo(p.getX(), p.getY(), p.getZ(), getYRot(), 0.0F);
+            getNavigation().stop();
+        } else if (d > 2.6 * 2.6) {
+            if (tickCount % 10 == 0 || getNavigation().isDone()) getNavigation().moveTo(p, d > 64 ? 1.2 : 1.0);
+        } else {
+            getNavigation().stop();
+        }
+        getLookControl().setLookAt(p, 30.0F, 30.0F);
+    }
+
     public void setHome(BlockPos pos, int radius) {
         home = pos.immutable();
         homeRadius = radius;
@@ -521,6 +579,15 @@ public class PirateEntity extends Monster implements Seafarer {
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
+        if (prisoner()) {
+            // a prisoner never fights: no target, no weapon; a captive follows the one who took him
+            if (getTarget() != null) super.setTarget(null);
+            if (isAggressive()) setAggressive(false);
+            if (tickCount % 100 == 0 && !getMainHandItem().isEmpty()) setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, net.minecraft.world.item.ItemStack.EMPTY);
+            if (getVehicle() instanceof SeatEntity) stopRiding();
+            if (captor != null) followCaptor();
+            return;
+        }
         if (dancing()) {
             if (getTarget() != null || isAggressive() || level().getGameTime() > danceUntil) {
                 entityData.set(DANCING, false);
@@ -674,6 +741,7 @@ public class PirateEntity extends Monster implements Seafarer {
     @Override
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
+        if (captor != null) tag.putUUID("Captor", captor);
         tag.put("PirateLoot", loot.createTag());
         tag.putInt("Variant", getVariant());
         tag.putInt("Rum", rum);
@@ -706,6 +774,7 @@ public class PirateEntity extends Monster implements Seafarer {
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
+        captor = tag.hasUUID("Captor") ? tag.getUUID("Captor") : null;
         if (tag.contains("PirateLoot", Tag.TAG_LIST)) loot.fromTag(tag.getList("PirateLoot", Tag.TAG_COMPOUND));
         if (tag.hasUUID("EmissaryFor")) {
             emissaryFor = tag.getUUID("EmissaryFor");

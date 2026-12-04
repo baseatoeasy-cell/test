@@ -298,6 +298,10 @@ public class ThievesTides {
             () -> () -> dev.thievestides.world.TortugaStructure.CODEC);
     public static final RegistryObject<StructurePieceType> TORTUGA_PIECE = STRUCTURE_PIECES.register("tortuga",
             () -> (StructurePieceType.ContextlessType) dev.thievestides.world.TortugaPiece::new);
+    public static final RegistryObject<StructureType<dev.thievestides.world.NavyBaseStructure>> NAVY_BASE_TYPE = STRUCTURE_TYPES.register("navy_base",
+            () -> () -> dev.thievestides.world.NavyBaseStructure.CODEC);
+    public static final RegistryObject<StructurePieceType> NAVY_BASE_PIECE = STRUCTURE_PIECES.register("navy_base",
+            () -> (StructurePieceType.ContextlessType) dev.thievestides.world.NavyBasePiece::new);
 
     /** Pirate paintings (Tortuga's walls; also hung at random by the painting item). */
     public static final String[][] PAINTING_SIZES = {{"jolly_roger", "2", "2"}, {"kraken", "4", "2"}, {"copix_portrait", "2", "3"},

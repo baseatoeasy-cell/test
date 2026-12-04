@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "thieves_tides:navy_base",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 104,
+    "separation": 44,
+    "salt": 1720419385,
+    "exclusion_zone": {
+      "other_set": "thieves_tides:tortugas",
+      "chunk_count": 12
+    }
+  }
+}
