@@ -110,11 +110,20 @@ def textures():
     d.line([(3, 9), (4, 12), (7, 13), (8, 13), (11, 12), (12, 9)], fill=gold)  # the arms
     d.point([(3, 8), (12, 8), (2, 9), (13, 9)], fill=gold)                    # the flukes
     tb.save_tex("admiral_desk_front", f)
+    c = Image.new("RGBA", (16, 16))
+    px_noise(c, (110, 66, 36), 8, 18)
+    d = ImageDraw.Draw(c)
+    d.line([(0, 6), (15, 6)], fill=(200, 160, 70, 255))                     # the band
+    tb.save_tex("admiral_cigar", c)
+    e = Image.new("RGBA", (16, 16))
+    px_noise(e, (230, 96, 30), 20, 19)
+    tb.save_tex("admiral_ember", e)
 
 
 T = {"w": M + "block/tavern_wood_dark", "v": M + "block/admiral_velvet", "g": M + "block/admiral_gold",
      "l": M + "block/admiral_leather", "p": M + "block/admiral_paper", "k": M + "block/admiral_ink",
-     "o": M + "block/admiral_globe", "f": M + "block/admiral_desk_front", "particle": M + "block/tavern_wood_dark"}
+     "o": M + "block/admiral_globe", "f": M + "block/admiral_desk_front", "c": M + "block/admiral_cigar",
+     "e": M + "block/admiral_ember", "particle": M + "block/tavern_wood_dark"}
 
 
 def rot(axis, angle, origin):
@@ -144,7 +153,7 @@ def seat():
                    uv=lambda f: [0, 0, 16, 16] if f == "south" else [0, 0, 1, 16]))
     # the anchor on the crest (gold on gold, raised), seen from the front
     els += [ebox((7.3, 43.5, 15.3), (8.7, 47.5, 15.6), "w"), ebox((5.5, 46.5, 15.3), (10.5, 47.2, 15.6), "w")]
-    return {"parent": "minecraft:block/block", "textures": T, "elements": els,
+    return {"parent": "minecraft:block/block", "ambientocclusion": False, "textures": T, "elements": els,
             "display": {"gui": {"rotation": [30, 210, 0], "translation": [0, -3, 0], "scale": [0.33, 0.33, 0.33]},
                         "ground": {"translation": [0, 2, 0], "scale": [0.2, 0.2, 0.2]},
                         "fixed": {"scale": [0.4, 0.4, 0.4]},
@@ -186,7 +195,7 @@ def split(model, at=32.0):
             else:
                 lo.append(e)
     base = {k: v for k, v in model.items() if k != "elements"}
-    top = {"textures": model["textures"], "elements": hi}
+    top = {"ambientocclusion": False, "textures": model["textures"], "elements": hi}
     return dict(base, elements=lo), top
 
 
@@ -220,13 +229,17 @@ def desk():
             ebox((20.2, 26, 10.2), (20.8, 32, 10.8), "p", rot("z", -22.5, (20.5, 27, 10.5))),
             ebox((-13, 24.3, 6), (-7, 25.2, 12), "g"),                                 # the globe, on its stand
             ebox((-10.6, 25.2, 8.4), (-9.4, 27.4, 9.6), "g"),
-            ebox((-13, 27.4, 6.5), (-7, 31.6, 11.5), "o"), ebox((-12.5, 27, 6), (-7.5, 32, 12), "o"),
-            ebox((-13.5, 29.3, 8.6), (-6.5, 30.1, 9.4), "g", rot("z", 22.5, (-10, 29.7, 9))),
+            ebox((-13.2, 27.8, 7), (-6.8, 31.2, 11), "o"), ebox((-12.6, 27.2, 6.4), (-7.4, 31.8, 11.6), "o"),
+            ebox((-12, 26.8, 6.0), (-8, 32, 12), "o"),
+            ebox((-13.6, 26.6, 8.7), (-13.0, 32, 9.3), "g"), ebox((-7.0, 26.6, 8.7), (-6.4, 32, 9.3), "g"),
+            ebox((-13.6, 26.4, 8.7), (-6.4, 27.0, 9.3), "g"),
             ebox((0, 24.3, 3.6), (11, 26, 5.2), "g", rot("y", -22.5, (5.5, 25, 4.4))),  # the spyglass
             ebox((10.5, 24.1, 3.4), (12.3, 26.2, 5.4), "w", rot("y", -22.5, (5.5, 25, 4.4))),
             ebox((25, 24.3, 4), (29, 25, 8), "g"), ebox((26.2, 25, 5.2), (27.8, 30, 6.8), "p"),     # the candle
+            ebox((24, 24.3, 10), (28.5, 25.3, 14), "g"), ebox((24.6, 24.9, 10.6), (27.9, 25.35, 13.4), "k"),   # his ashtray
+            ebox((22.5, 25.3, 11.6), (27, 26.3, 12.6), "c"), ebox((22.3, 25.4, 11.7), (22.7, 26.2, 12.5), "e"),  # and cigar
             ebox((26.8, 30, 5.8), (27.2, 31, 6.2), "k")]
-    return {"parent": "minecraft:block/block", "textures": T, "elements": els,
+    return {"parent": "minecraft:block/block", "ambientocclusion": False, "textures": T, "elements": els,
             "display": {"gui": {"rotation": [30, 210, 0], "translation": [0, -1, 0], "scale": [0.3, 0.3, 0.3]},
                         "ground": {"translation": [0, 2, 0], "scale": [0.2, 0.2, 0.2]},
                         "fixed": {"scale": [0.35, 0.35, 0.35]},

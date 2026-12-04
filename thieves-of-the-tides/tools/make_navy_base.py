@@ -54,6 +54,7 @@ FALLBACK = {
     "supplementaries:netherite_door": "minecraft:iron_door", "supplementaries:sconce_wall": "minecraft:wall_torch",
     "supplementaries:sconce_wall_soul": "minecraft:soul_wall_torch", "supplementaries:sconce": "minecraft:torch",
     "supplementaries:sconce_soul": "minecraft:soul_torch",
+    "irons_spellbooks:wisewood_bookshelf": "minecraft:bookshelf",
 }
 FALLBACK_AIR = ("farmersdelight:", "irons_spellbooks:book_stack", "mcwholidays:", "supplementaries:")
 # block entities whose data is kept (the rest are filled by the game: beds, empty furniture; chests get loot)
@@ -143,6 +144,134 @@ class Build:
         for x, part in ((75, "right"), (76, "center"), (77, "left")):
             self.set(x, 83, 33, "thieves_tides:admiral_desk[facing=south,part=%s]" % part)
         self.mark(76, 83, 31, "admiral", "0")
+
+    # the room (x 67..85, z 28..41, floor at y 82, 5 blocks high), the way down (the opening in the floor, x 71..75,
+    # z 37..40): everything stands along the walls; the middle stays free for him (1.5 wide, 4.6 high) to get up, walk
+    # round his desk and go down (office_check)
+    OFFICE = (67, 85, 28, 41, 83)
+
+    def office_furnish(self):
+        """His office lived in: a Navy rug, bookshelves and charts, the wall of the wanted, a fireplace with two
+        chairs, his sabres and guns on the wall, flags behind his seat, a sideboard with a globe and an hourglass,
+        seized rum and doubloons, sea chests, plants; lit by sconces, hanging lanterns and candles."""
+        y = 83
+        self.set(78, y, 34, "minecraft:air")                                   # the lantern on the floor
+        # the rug: gold border, navy field, from the seat to the visitors' chairs
+        for x in range(70, 83):
+            for z in range(29, 37):
+                if self.name(x, y, z) != "minecraft:air":
+                    continue
+                border = x in (70, 82) or z in (29, 36)
+                self.set(x, y, z, "minecraft:yellow_carpet" if border else "minecraft:blue_carpet")
+        # two chairs for his visitors, before the desk (a cfm chair's facing is its back)
+        for x in (75, 77):
+            self.set(x, y, 35, "cfm:spruce_chair[facing=south]")
+        # north wall, behind his seat: the Navy's flags, two seascapes, plants
+        for x in (73, 79):
+            self.set(x, 86, 28, "minecraft:blue_wall_banner[facing=south]")
+            self.mark(x, 86, 28, "nbt", '{Patterns:[{Pattern:"bo",Color:4},{Pattern:"flo",Color:0},{Pattern:"bts",Color:4}]}')
+        self.mark(69, 85, 28, "painting", "minecraft:sea,south")
+        self.mark(83, 85, 28, "painting", "minecraft:sunset,south")
+        for x, plant in ((67, "minecraft:potted_fern"), (85, "minecraft:potted_fern")):
+            self.set(x, y, 28, plant)
+        for x in (68, 69, 70):
+            self.set(x, y, 28, "cfm:spruce_cabinet[facing=south]")
+        self.set(68, 84, 28, "supplementaries:hourglass[facing=south]")
+        self.set(70, 84, 28, "minecraft:blue_candle[candles=3,lit=true]")
+        for x in (82, 83, 84):
+            self.set(x, y, 28, "cfm:spruce_cabinet[facing=south]")
+        self.set(82, 84, 28, "minecraft:white_candle[candles=2,lit=true]")
+        self.set(84, 84, 28, "thieves_tides:treasure_pile[facing=south]")
+        # west wall: his library, the charts (lectern, cartography table), the wall of the wanted, a sea chest
+        for z in range(29, 34):
+            for yy in (83, 84, 85):
+                self.set(67, yy, z, "minecraft:bookshelf" if (z + yy) % 3 else "irons_spellbooks:wisewood_bookshelf")
+        self.set(67, 86, 30, "minecraft:lantern[hanging=false]")
+        self.set(67, 86, 32, "irons_spellbooks:book_stack")
+        self.set(67, y, 35, "minecraft:lectern[facing=east]")
+        self.set(67, y, 36, "minecraft:cartography_table")
+        self.set(67, 84, 36, "minecraft:white_candle[candles=1,lit=true]")
+        for z in (37, 38, 39, 40):
+            for yy in (84, 85):
+                self.set(67, yy, z, "thieves_tides:bounty_poster[facing=east]")
+        self.set(67, y, 41, "minecraft:chest[facing=east]")
+        self.mark(67, y, 41, "loot", "navy")
+        self.set(68, y, 41, "minecraft:barrel[facing=up]")
+        self.mark(68, y, 41, "loot", "ammo")
+        self.set(69, y, 41, "minecraft:potted_azure_bluet")
+        # east wall: the fireplace and its two chairs, a white rug, the sabres and the guns on the wall, a sea chest
+        for z in (33, 36):
+            for yy in (83, 84, 85):
+                self.set(85, yy, z, "minecraft:polished_deepslate")
+        for z in (34, 35):
+            self.set(85, y, z, "minecraft:campfire[facing=west,lit=true,signal_fire=false]")
+            self.set(85, 84, z, "minecraft:air")
+            self.set(85, 85, z, "minecraft:polished_blackstone_bricks")
+            self.set(84, y, z, "minecraft:white_carpet")
+            self.set(82, y, z, "cfm:spruce_chair[facing=west]")
+        for z in range(33, 37):
+            self.set(85, 86, z, "minecraft:deepslate_tile_slab[type=top]")
+        self.set(85, 87, 34, "minecraft:blue_candle[candles=2,lit=true]")
+        self.set(85, 87, 35, "supplementaries:clock_block[facing=west]")
+        self.set(83, y, 34, "cfm:spruce_coffee_table")
+        self.set(83, y, 35, "cfm:spruce_coffee_table")
+        self.set(83, 84, 35, "minecraft:white_candle[candles=1,lit=true]")
+        self.mark(85, 85, 30, "frame", "west,thieves_tides:great_saber")
+        self.mark(85, 85, 31, "frame", "west,thieves_tides:navy_cutlass")
+        self.mark(85, 85, 38, "frame", "west,thieves_tides:musket")
+        self.mark(85, 85, 39, "frame", "west,thieves_tides:flintlock_pistol")
+        self.set(85, y, 29, "minecraft:chest[facing=west]")
+        self.mark(85, y, 29, "loot", "navy")
+        self.set(85, y, 30, "thieves_tides:rope_coil[facing=west]")
+        # south wall: the sideboard (a globe, an hourglass, candles, a bottle), the seized rum, a seascape above
+        for x in range(79, 84):
+            self.set(x, y, 41, "cfm:spruce_cabinet[facing=north]")
+        self.set(79, 84, 41, "supplementaries:globe[facing=north]")
+        self.set(81, 84, 41, "minecraft:blue_candle[candles=4,lit=true]")
+        self.set(82, 84, 41, "supplementaries:hourglass[facing=north]")
+        self.set(83, 84, 41, "minecraft:brewing_stand")
+        self.mark(80, 86, 41, "painting", "minecraft:water,north")
+        self.set(84, y, 41, "thieves_tides:rum_barrel[facing=north]")
+        self.set(85, y, 41, "thieves_tides:rum_barrel[facing=west]")
+        self.set(85, y, 40, "minecraft:barrel[facing=up]")
+        self.mark(85, y, 40, "loot", "food")
+        # light: sconces on the walls, lanterns hanging over the shelves and the sideboard (never over his way)
+        for (x, yy, z, f) in ((67, 85, 34, "east"), (72, 85, 28, "south"), (80, 85, 28, "south"), (85, 84, 32, "west"),
+                              (85, 84, 37, "west"), (77, 85, 41, "north"), (84, 85, 41, "north")):
+            self.set(x, yy, z, "supplementaries:sconce_wall[facing=%s,lit=true]" % f)
+        for (x, z) in ((68, 31), (81, 40)):
+            self.set(x, 87, z, "minecraft:lantern[hanging=true]")
+
+    def office_check(self):
+        """Can he (1.5 wide: 2 by 2 blocks, 4.6 high: 5 blocks) get up from his seat, walk round his desk and reach the
+        way down? A walk over 2 x 2 squares of the room whose 5 blocks above are free."""
+        x0, x1, z0, z1, y = self.OFFICE
+        soft = ("air", "carpet", "banner", "bounty_poster", "sconce")
+
+        def free(x, z):
+            for dx in (0, 1):
+                for dz in (0, 1):
+                    for yy in range(y, y + 5):
+                        n = self.name(x + dx, yy, z + dz).split("[")[0].split(":")[1]
+                        if not any(k in n for k in soft):
+                            return False
+            return True
+        ok = {(x, z) for x in range(x0, x1) for z in range(z0, z1) if free(x, z)}
+        starts = [(x, z) for (x, z) in ok if abs(x + 1 - 76.5) <= 3.6 and 29 <= z <= 32 and (x > 76 or x + 1 < 76)]
+        assert starts, "no room to stand up beside the seat"
+        seen, todo = set(starts), list(starts)
+        while todo:
+            x, z = todo.pop()
+            for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                q = (x + dx, z + dz)
+                if q in ok and q not in seen:
+                    seen.add(q)
+                    todo.append(q)
+        down = [(x, z) for (x, z) in seen if self.name(x, y - 1, z) == "minecraft:air" and self.name(x + 1, y - 1, z + 1) == "minecraft:air"]
+        assert down, "the way down cannot be reached"
+        sides = {("west" if x < 76 else "east") for (x, z) in seen if 29 <= z <= 32}
+        assert sides == {"west", "east"}, "he can only get round his desk by one side: %s" % sides
+        return len(seen), len(down)
 
     # ------------------------------------------------------------------ who lives there
 
@@ -339,6 +468,8 @@ def main():
     b = Build()
     b.repair_cell()
     b.office()
+    b.office_furnish()
+    walk = b.office_check()
     guns = b.guns()
     b.seats()
     g = b.guards()
@@ -350,6 +481,7 @@ def main():
     print("guns %d (posts %d), guards %d, prisoners %s, infirmary beds %d, loot %s" % (len(guns), sum(1 for g_ in guns if g_[2] == "post"), g,
                                                                                     dict(prisoners), beds, dict(loot)))
     print("markers", dict(kinds))
+    print("office: %d squares where he can stand, %d over the way down" % walk)
     print("palette %d, columns %d, %d bytes" % (np_, nc, size))
     if "--map" in sys.argv:
         from PIL import Image

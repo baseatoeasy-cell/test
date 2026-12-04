@@ -1,5 +1,6 @@
 {
  "parent": "minecraft:block/block",
+ "ambientocclusion": false,
  "textures": {
   "w": "thieves_tides:block/tavern_wood_dark",
   "v": "thieves_tides:block/admiral_velvet",
@@ -9,6 +10,8 @@
   "k": "thieves_tides:block/admiral_ink",
   "o": "thieves_tides:block/admiral_globe",
   "f": "thieves_tides:block/admiral_desk_front",
+  "c": "thieves_tides:block/admiral_cigar",
+  "e": "thieves_tides:block/admiral_ember",
   "particle": "thieves_tides:block/tavern_wood_dark"
  },
  "display": {

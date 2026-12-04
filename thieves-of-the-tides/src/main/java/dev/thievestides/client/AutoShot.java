@@ -546,7 +546,10 @@ public final class AutoShot {
         shots.add(nbShot("navybase_pier", 76.5, 48.0, -30.0, 0.0F, 10.0F, 6000L, 100));
         shots.add(nbShot("navybase_tower", 41.0, 66.0, 92.0, 142.0F, 22.0F, 6000L, 80));
         shots.add(nbShot("navybase_walls", 44.5, 50.0, 17.5, 63.0F, 6.0F, 6000L, 80));
-        shots.add(nbShot("navybase_office", 76.5, 83.2, 37.0, 180.0F, 12.0F, 6000L, 80));
+        shots.add(nbShot("navybase_office", 76.5, 84.0, 39.5, 180.0F, 14.0F, 6000L, 80));
+        shots.add(nbShot("navybase_office_west", 83.5, 84.0, 39.5, 125.0F, 14.0F, 6000L, 60));
+        shots.add(nbShot("navybase_office_east", 70.0, 84.0, 30.0, -70.0F, 12.0F, 6000L, 60));
+        shots.add(nbShot("navybase_office_back", 76.5, 85.5, 29.6, 0.0F, 25.0F, 6000L, 60));
         shots.add(nbShot("navybase_infirmary", 58.5, 48.2, 45.0, 180.0F, 15.0F, 6000L, 80));
         shots.add(nbShot("navybase_prison_top", 76.5, 33.2, 64.5, 180.0F, 4.0F, 6000L, 80));
         shots.add(nbShot("navybase_prison_mid", 60.5, 20.2, 47.5, -90.0F, 0.0F, 6000L, 80));

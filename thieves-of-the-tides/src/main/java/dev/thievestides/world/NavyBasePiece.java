@@ -194,6 +194,25 @@ public class NavyBasePiece extends StructurePiece {
                 } catch (Exception ignored) {
                 }
             }
+            case "frame" -> {
+                // an item frame on the wall behind it (the Admiral's sabres and guns)
+                String[] a = m.arg().split(",");
+                net.minecraft.core.Direction d = rot.rotate(net.minecraft.core.Direction.byName(a[0].trim()));
+                net.minecraft.world.item.Item item = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(new ResourceLocation(a[1].trim()));
+                if (d == null) return;
+                net.minecraft.world.entity.decoration.ItemFrame frame = new net.minecraft.world.entity.decoration.ItemFrame(level.getLevel(), w, d);
+                frame.setItem(new net.minecraft.world.item.ItemStack(item), false);
+                frame.setRotation(1);
+                level.addFreshEntity(frame);
+            }
+            case "painting" -> {
+                String[] a = m.arg().split(",");
+                net.minecraft.core.Direction d = rot.rotate(net.minecraft.core.Direction.byName(a[1].trim()));
+                var variant = net.minecraft.core.registries.BuiltInRegistries.PAINTING_VARIANT.getHolder(net.minecraft.resources.ResourceKey.create(
+                        net.minecraft.core.registries.Registries.PAINTING_VARIANT, new ResourceLocation(a[0].trim())));
+                if (d == null || variant.isEmpty()) return;
+                level.addFreshEntity(new net.minecraft.world.entity.decoration.Painting(level.getLevel(), w, d, variant.get()));
+            }
             case "navy_gun" -> {
                 if (level.getBlockEntity(w) instanceof dev.thievestides.block.PirateCannonBlockEntity gun) {
                     gun.setCrew(dev.thievestides.block.PirateCannonBlockEntity.Crew.NAVY);
