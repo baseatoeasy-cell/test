@@ -89,6 +89,7 @@ public final class EpicFightGlow {
             if (entity.isInvisible()) {
                 return;
             }
+            try {
             Armature armature = patch.getArmature();
             for (EquipmentSlot slot : SLOTS) {
                 // Same pieces as Epic Fight's own armour layer: in first person, only the chest piece (the arms).
@@ -99,7 +100,7 @@ public final class EpicFightGlow {
                 // v2.14.0: the armours of Behemoon too (selenite, lunar silver, sanguinite, heliorite) - without this,
                 // under Epic Fight they had no light at all
                 if (item instanceof dev.behemothmoon.item.MoonArmorItem moon && moon.getEquipmentSlot() == slot) {
-                    SkinnedMesh mesh = WearableItemLayer.getCachedModel(moon);
+                    SkinnedMesh mesh = cached(moon, slot);
                     if (mesh != null) {
                         float breath = 0.82F + 0.18F * net.minecraft.util.Mth.sin((entity.tickCount + partialTicks) * 0.07F);
                         mesh.draw(pose, buffers, net.minecraft.client.renderer.RenderType.eyes(new net.minecraft.resources.ResourceLocation(moon.glow(slot))),
@@ -111,13 +112,44 @@ public final class EpicFightGlow {
                     continue;
                 }
                 // The mesh Epic Fight baked from our armour model (cached by its armour layer, drawn just before us).
-                SkinnedMesh mesh = WearableItemLayer.getCachedModel(armor);
+                SkinnedMesh mesh = cached(armor, slot);
                 if (mesh == null) {
                     continue;
                 }
                 mesh.draw(pose, buffers, BehemothArmorGlowLayer.glowType(slot), LightTexture.FULL_BRIGHT,
                         1.0F, 1.0F, 1.0F, 1.0F, OverlayTexture.NO_OVERLAY, armature, poses);
             }
+            } catch (LinkageError e) {
+                // an Epic Fight we don't know: never crash the game for a glow
+            }
+        }
+    }
+
+    /** v2.15.0: Epic Fight 20.15 changed getCachedModel(Item) into getCachedModel(Item, EquipmentSlot) - resolve whichever exists. */
+    private static java.lang.reflect.Method cacheMethod;
+    private static boolean cacheTwoArgs;
+    private static boolean cacheBroken;
+
+    static SkinnedMesh cached(net.minecraft.world.item.Item item, EquipmentSlot slot) {
+        if (cacheBroken) {
+            return null;
+        }
+        try {
+            if (cacheMethod == null) {
+                try {
+                    cacheMethod = WearableItemLayer.class.getMethod("getCachedModel", net.minecraft.world.item.Item.class, EquipmentSlot.class);
+                    cacheTwoArgs = true;
+                } catch (NoSuchMethodException e) {
+                    cacheMethod = WearableItemLayer.class.getMethod("getCachedModel", net.minecraft.world.item.Item.class);
+                    cacheTwoArgs = false;
+                }
+            }
+            Object mesh = cacheTwoArgs ? cacheMethod.invoke(null, item, slot) : cacheMethod.invoke(null, item);
+            return mesh instanceof SkinnedMesh skinned ? skinned : null;
+        } catch (Throwable t) {
+            cacheBroken = true;
+            dev.behemothmoon.BehemothMoon.LOGGER.warn("Behemoth Moon: Epic Fight armour glow disabled ({})", t.toString());
+            return null;
         }
     }
 }
