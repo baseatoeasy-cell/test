@@ -464,6 +464,7 @@ public class TidesGameTests {
      */
     @GameTest(template = "test_basin", timeoutTicks = 400, batch = "admiral_fire")
     public static void admiralFireMovesAndDies(GameTestHelper h) {
+        clearBosses(h);
         for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) h.setBlock(x, 0, z, Blocks.STONE);
         dev.thievestides.entity.AdmiralEntity adm = h.spawn(ThievesTides.ADMIRAL.get(), 2.5F, 1.0F, 8.5F);
         var marine = h.spawn(ThievesTides.MARINE.get(), 4.5F, 1.0F, 11.5F);
@@ -522,6 +523,7 @@ public class TidesGameTests {
      */
     @GameTest(template = "test_basin", timeoutTicks = 600, batch = "admiral_hunt")
     public static void admiralHuntsAPirate(GameTestHelper h) {
+        clearBosses(h);
         for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) h.setBlock(x, 0, z, Blocks.STONE);
         dev.thievestides.entity.AdmiralEntity adm = h.spawn(ThievesTides.ADMIRAL.get(), 2.5F, 1.0F, 2.5F);
         PirateEntity pirate = h.spawn(ThievesTides.PIRATE.get(), 12.5F, 1.0F, 12.5F);
@@ -561,6 +563,7 @@ public class TidesGameTests {
      */
     @GameTest(template = "test_basin", timeoutTicks = 200, batch = "admiral_phase2")
     public static void admiralSecondPhase(GameTestHelper h) {
+        clearBosses(h);
         for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) h.setBlock(x, 0, z, Blocks.STONE);
         dev.thievestides.entity.AdmiralEntity adm = h.spawn(ThievesTides.ADMIRAL.get(), 8.5F, 1.0F, 8.5F);
         adm.setNoAi(true);
@@ -653,6 +656,7 @@ public class TidesGameTests {
      */
     @GameTest(template = "test_basin", timeoutTicks = 600, batch = "admiral_desk")
     public static void admiralSitsAtHisDesk(GameTestHelper h) {
+        clearBosses(h);
         for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) h.setBlock(x, 0, z, Blocks.STONE);
         var seatState = ThievesTides.ADMIRAL_SEAT.get().defaultBlockState().setValue(dev.thievestides.block.SeatBlock.FACING, net.minecraft.core.Direction.SOUTH);
         h.setBlock(8, 1, 4, seatState);
@@ -680,5 +684,16 @@ public class TidesGameTests {
         });
         h.runAtTickTime(590, () -> h.fail("stage " + stage[0] + ": at " + adm.position() + ", passenger " + adm.isPassenger() + ", desk "
                 + adm.deskMode() + ", action " + adm.action() + ", target " + adm.getTarget() + ", navigation done " + adm.getNavigation().isDone()));
+    }
+
+    /** The bosses left by the tests before (the Lord, Copix, other Admirals) taken away: they would come and fight. */
+    private static void clearBosses(GameTestHelper h) {
+        var c = h.absoluteVec(new net.minecraft.world.phys.Vec3(8, 1, 8));
+        for (var e : h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, new net.minecraft.world.phys.AABB(c, c).inflate(160.0),
+                e -> e instanceof dev.thievestides.entity.SeaLordEntity || e instanceof dev.thievestides.entity.CopixEntity
+                        || e instanceof dev.thievestides.entity.AdmiralEntity)) {
+            if (e.getVehicle() != null) e.stopRiding();
+            e.discard();
+        }
     }
 }
