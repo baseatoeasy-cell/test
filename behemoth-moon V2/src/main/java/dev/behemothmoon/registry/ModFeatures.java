@@ -16,6 +16,10 @@ public final class ModFeatures {
     /** behemothmoon:giant_jade_tree - the great trees of the Selenian vale. */
     public static final RegistryObject<Feature<NoneFeatureConfiguration>> GIANT_JADE_TREE = FEATURES.register("giant_jade_tree", GiantJadeTreeFeature::new);
 
+    /** v2.18.1: one great jade with a Jade Dragon's den per territory of the Vale. */
+    public static final RegistryObject<Feature<NoneFeatureConfiguration>> JADE_DRAGON_DEN = FEATURES.register("jade_dragon_den",
+            dev.behemothmoon.worldgen.JadeDenFeature::new);
+
     /** v2.13.0: clusters of crystal stalagmites and stalactites (config: the spike block). */
     public static final RegistryObject<Feature<net.minecraft.world.level.levelgen.feature.configurations.BlockStateConfiguration>> CAVE_SPIKES =
             FEATURES.register("cave_spikes", () -> new dev.behemothmoon.worldgen.CaveSpikeFeature(

@@ -31,9 +31,11 @@ public class GiantJadeTreeFeature extends Feature<NoneFeatureConfiguration> {
 
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-        WorldGenLevel level = context.level();
-        BlockPos origin = context.origin();
-        RandomSource random = context.random();
+        return grow(context.level(), context.origin(), context.random(), Boolean.getBoolean("behemothmoon.den.always"));
+    }
+
+    /** A great jade at origin; with a den (and its dragon) when asked - see JadeDenFeature. */
+    public static boolean grow(WorldGenLevel level, BlockPos origin, RandomSource random, boolean withDen) {
         if (!level.getBlockState(origin.below()).is(BlockTags.DIRT)) {
             return false;
         }
@@ -75,7 +77,7 @@ public class GiantJadeTreeFeature extends Feature<NoneFeatureConfiguration> {
         }
 
         // v2.18.1 (Alexandre): one great jade in four keeps a den among its roots, and its Jade Dragon
-        if (denSlot(level, origin) || Boolean.getBoolean("behemothmoon.den.always")) {
+        if (withDen) {
             den(level, origin, random, base);
         }
 
@@ -110,19 +112,14 @@ public class GiantJadeTreeFeature extends Feature<NoneFeatureConfiguration> {
 
     /**
      * One territory, one dragon (the sheet): the world is cut in cells of 192 blocks, each with one spot drawn from the
-     * seed; only a great jade growing within 24 blocks of that spot keeps a den. About one dragon per cell where great
-     * jades grow, rarely two.
+     * seed, where JadeDenFeature grows a great jade with its den.
      */
-    private static boolean denSlot(WorldGenLevel level, BlockPos origin) {
-        int cx = Math.floorDiv(origin.getX(), 192), cz = Math.floorDiv(origin.getZ(), 192);
-        long h = level.getSeed() ^ (cx * 0x9E3779B97F4A7C15L) ^ (cz * 0xC2B2AE3D27D4EB4FL);
+    public static BlockPos denSlot(long seed, int cellX, int cellZ) {
+        long h = seed ^ (cellX * 0x9E3779B97F4A7C15L) ^ (cellZ * 0xC2B2AE3D27D4EB4FL);
         h ^= h >>> 29;
         h *= 0xBF58476D1CE4E5B9L;
         h ^= h >>> 32;
-        int sx = cx * 192 + 24 + (int) Math.floorMod(h, 144L);
-        int sz = cz * 192 + 24 + (int) Math.floorMod(h >>> 20, 144L);
-        long ddx = origin.getX() - sx, ddz = origin.getZ() - sz;
-        return ddx * ddx + ddz * ddz <= 24L * 24L;
+        return new BlockPos(cellX * 192 + 24 + (int) Math.floorMod(h, 144L), 0, cellZ * 192 + 24 + (int) Math.floorMod(h >>> 20, 144L));
     }
 
     /**
