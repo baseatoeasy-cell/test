@@ -22,7 +22,7 @@ on:
         required: false
         default: "false"
       plan:
-        description: "full, repro (a few views with the sky's layers left out in turn), showcase (armours, items, lights, caves), ui (Paliers menus, Chronicles, Emissary) or creatures (the bestiary, clip by clip)"
+        description: "full, repro (a few views with the sky's layers left out in turn), showcase (armours, items, lights, caves), ui (Paliers menus, Chronicles, Emissary), creatures (the bestiary, clip by clip) or habitat (the creatures living in an arranged corner of the Vale)"
         default: "full"
 
 permissions:
@@ -95,6 +95,7 @@ jobs:
           if [ "${{ inputs.plan }}" = "showcase" ]; then export EXTRA_JVM=-Dbehemothmoon.skyshots.showcase=true; fi
           if [ "${{ inputs.plan }}" = "ui" ]; then export EXTRA_JVM=-Dbehemothmoon.skyshots.ui=true; fi
           if [ "${{ inputs.plan }}" = "creatures" ]; then export EXTRA_JVM=-Dbehemothmoon.skyshots.creatures=true; fi
+          if [ "${{ inputs.plan }}" = "habitat" ]; then export EXTRA_JVM=-Dbehemothmoon.skyshots.habitat=true; fi
           bash "behemoth-moon V2/tools/ci/run_game.sh" plain 1280x720 60
       - name: Captures with Oculus + Complementary
         if: ${{ inputs.shaders == 'true' }}

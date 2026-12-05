@@ -37,9 +37,18 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
         String fromClip = "";
         float fromTime;
         double fadeStart = -1.0;
+        /** v2.18.0 - the looping clips advance by an accumulated phase at a smoothed rate (no jumps when the speed changes). */
+        float phase;
+        float rate = 1.0F;
+        double last = -1.0;
+        float speed;
+        final Map<String, Integer> bones = new java.util.HashMap<>();
 
         State(Glb glb) {
             pose = new GlbPose(glb);
+            for (int i = 0; i < glb.nodes.size(); i++) {
+                bones.putIfAbsent(glb.nodes.get(i).name, i);
+            }
         }
     }
 
@@ -74,28 +83,46 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
         if (!clip.equals(st.clip) || entity.clipStart() != st.start) {
             // fade from where the old clip was
             st.fromClip = st.clip;
-            st.fromTime = time(entity, species, st.clip, st.start, now, true);
+            st.fromTime = st.phase;
             st.fadeStart = now;
             st.clip = clip;
             st.start = entity.clipStart();
+            st.phase = 0.0F;
         }
+        advance(entity, species, st, now);
         GlbPose pose = st.pose;
         pose.rest();
         Glb.Clip from = model.glb.clips.get(st.fromClip);
         Glb.Clip current = model.glb.clips.get(clip);
         float k = st.fadeStart < 0 ? 1.0F : (float) Mth.clamp((now - st.fadeStart) / 20.0 / FADE, 0.0, 1.0);
+        k = k * k * (3.0F - 2.0F * k);
         if (from != null && k < 1.0F) {
             pose.apply(from, st.fromTime, 1.0F);
         }
+        float kc = from != null ? k : 1.0F;
         if (current != null) {
-            pose.apply(current, time(entity, species, clip, st.start, now, entity.clipLoops()), from != null ? k : 1.0F);
+            pose.apply(current, st.phase, kc);
+        }
+        // v2.18.0 - the species' pose corrections, weighted like the clips they belong to
+        for (CreatureSpecies.Correction c : species.corrections) {
+            float w = 0.0F;
+            if (current != null && c.clips.contains(clip)) {
+                w += kc * c.weight(clip, st.phase, species.duration(clip));
+            }
+            if (from != null && k < 1.0F && c.clips.contains(st.fromClip)) {
+                w += (1.0F - k) * c.weight(st.fromClip, st.fromTime, species.duration(st.fromClip));
+            }
+            Integer bone = st.bones.get(c.bone);
+            if (w > 0.0F && bone != null) {
+                pose.rotateLocal(bone, c.ax, c.ay, c.az, c.angle * w);
+            }
         }
         pose.bake();
 
         poseStack.pushPose();
         float bodyYaw = Mth.rotLerp(partialTick, entity.yBodyRotO, entity.yBodyRot);
         poseStack.mulPose(Axis.YP.rotationDegrees(-bodyYaw + species.yaw));
-        if (entity.deathTime > 0) {
+        if (entity.deathTime > 0 && !species.has(species.death)) {
             float f = Math.min(1.0F, (entity.deathTime + partialTick - 1.0F) / 20.0F * 1.6F);
             poseStack.mulPose(Axis.ZP.rotationDegrees((float) Math.sqrt(f) * 90.0F));
         }
@@ -106,29 +133,31 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
         super.render(entity, entityYaw, partialTick, poseStack, buffers, light);
     }
 
-    /** Time in the clip (seconds): looping cycles wrap; walk and run follow the real ground speed. */
-    private static float time(BehemoonCreature entity, CreatureSpecies species, String clip, int start, double now, boolean loop) {
-        float duration = species.duration(clip);
-        if (clip.isEmpty() || duration <= 0.0F) {
-            return 0.0F;
+    /**
+     * v2.18.0 - moves the clip time on. Actions (not looping) follow the server's clock from their start; cycles add
+     * up their own phase at a rate that eases toward the one keeping the feet on the ground (walk / run / swim).
+     */
+    private static void advance(BehemoonCreature entity, CreatureSpecies species, State st, double now) {
+        float duration = species.duration(st.clip);
+        double dt = st.last < 0.0 ? 0.0 : Mth.clamp(now - st.last, 0.0, 10.0);
+        st.last = now;
+        if (st.clip.isEmpty() || duration <= 0.0F) {
+            st.phase = 0.0F;
+            return;
         }
-        float rate = 1.0F;
-        float v = entity.groundSpeed();
-        if (clip.equals(species.walk) && species.walkSpeed > 0.0F) {
-            rate = Mth.clamp(v / species.walkSpeed, 0.5F, 2.0F);
-        } else if (clip.equals(species.run) && species.runSpeed > 0.0F) {
-            rate = Mth.clamp(v / species.runSpeed, 0.5F, 2.0F);
+        if (!entity.clipLoops()) {
+            st.phase = (float) Mth.clamp((now - st.start) / 20.0, 0.0, duration);
+            return;
         }
-        float t = (float) ((now - start) / 20.0) * rate;
-        if (loop) {
-            t %= duration;
-            if (t < 0) {
-                t += duration;
-            }
-        } else {
-            t = Mth.clamp(t, 0.0F, duration);
+        st.speed += (entity.groundSpeed() - st.speed) * (float) Math.min(1.0, dt * 0.25);
+        float target = 1.0F;
+        if (st.clip.equals(species.walk) && species.walkSpeed > 0.0F) {
+            target = Mth.clamp(st.speed / species.walkSpeed, 0.6F, 2.5F);
+        } else if (st.clip.equals(species.run) && species.runSpeed > 0.0F) {
+            target = Mth.clamp(st.speed / species.runSpeed, 0.6F, 2.5F);
         }
-        return t;
+        st.rate += (target - st.rate) * (float) Math.min(1.0, dt * 0.15);
+        st.phase = (float) ((st.phase + dt / 20.0 * st.rate) % duration);
     }
 
     private void draw(GlbModels.Loaded model, GlbPose pose, PoseStack poseStack, MultiBufferSource buffers, int light, int overlay) {

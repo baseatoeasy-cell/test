@@ -3,10 +3,42 @@
   "height": 0.75,
   "health": 8,
   "speed": 0.2,
-  "category": "creature",
+  "category": "ambient",
   "idle": "veille",
   "walk": "marche",
   "walk_speed": 0.37426900584795325,
+  "behavior": {
+    "underground": true,
+    "action_interval": 120,
+    "actions": [
+      {
+        "seq": [
+          "sondage"
+        ],
+        "weight": 4,
+        "when": [
+          "wall",
+          "no_dragon"
+        ]
+      },
+      {
+        "seq": [
+          "veille*"
+        ],
+        "hold": [
+          3,
+          8
+        ],
+        "weight": 2
+      }
+    ],
+    "flee": {
+      "radius": 5,
+      "near": 3,
+      "pre": "repli",
+      "distance": 8
+    }
+  },
   "sheet": "Sonde-roche v0.1: 8 HP, hitbox 0.9 x 0.75, walk 0.64 block / 1.71 s",
   "model": "sonde_roche",
   "clips": {

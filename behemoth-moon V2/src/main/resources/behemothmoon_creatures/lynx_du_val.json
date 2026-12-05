@@ -10,6 +10,49 @@
   "walk_speed": 0.6769230769230768,
   "run": "fuite",
   "run_speed": 2.757142857142857,
+  "speed_factor": 1.75,
+  "behavior": {
+    "persistent": true,
+    "action_interval": 220,
+    "actions": [
+      {
+        "seq": [
+          "se-couche",
+          "repos-couche*",
+          "se-releve"
+        ],
+        "hold": [
+          20,
+          60
+        ],
+        "weight": 3
+      },
+      {
+        "seq": [
+          "veille*"
+        ],
+        "hold": [
+          4,
+          10
+        ],
+        "weight": 2
+      }
+    ],
+    "flee": {
+      "radius": 4,
+      "near": 3,
+      "step_aside": true,
+      "dragon": true,
+      "after": "freine",
+      "distance": 16
+    },
+    "attack": {
+      "warn": "feule",
+      "clip": "coup-de-patte",
+      "hit": 0.3,
+      "reach": 1.4
+    }
+  },
   "sheet": "Lynx du Val v0.4: walk 0.88 block / 1.30 s, gallop 1.93 block / 0.70 s",
   "model": "lynx_du_val",
   "clips": {

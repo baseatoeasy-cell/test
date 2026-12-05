@@ -7,6 +7,32 @@
   "idle": "perche",
   "walk": "marche-sol",
   "walk_speed": 0.25,
+  "behavior": {
+    "actions": [
+      {
+        "seq": [
+          "picore"
+        ],
+        "weight": 3
+      },
+      {
+        "seq": [
+          "perche*"
+        ],
+        "hold": [
+          3,
+          8
+        ],
+        "weight": 2
+      }
+    ],
+    "flee": {
+      "radius": 6,
+      "near": 2.5,
+      "alert": "alerte",
+      "distance": 8
+    }
+  },
   "sheet": "Picore-lune v0.2 (Mers de Regolithe): GLB already at the 0.40 scale, not doubled",
   "model": "picore_lune",
   "clips": {

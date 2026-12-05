@@ -44,6 +44,7 @@ public final class BehemothMoon {
 
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, BMConfig.SPEC, MOD_ID + "-common.toml");
         net.minecraftforge.common.crafting.CraftingHelper.register(dev.behemothmoon.recipe.StarRecipeCondition.SERIALIZER);
+        dev.behemothmoon.recipe.StarOfPassageRecipe.register(modBus);
 
         ModSounds.SOUNDS.register(modBus);
         ModEffects.EFFECTS.register(modBus);

@@ -2,12 +2,37 @@
   "width": 0.5,
   "height": 0.4,
   "health": 3,
-  "speed": 0.7,
+  "speed": 0.06,
   "category": "fish",
   "aquatic": true,
   "idle": "stationnaire",
   "walk": "nage-banc",
   "walk_speed": 1.2,
+  "run": "fuite",
+  "run_speed": 3.5,
+  "behavior": {
+    "move": "swim",
+    "turn_clip": "virage-banc",
+    "wander_interval": 50,
+    "actions": [
+      {
+        "seq": [
+          "stationnaire*"
+        ],
+        "hold": [
+          2,
+          6
+        ],
+        "weight": 2
+      }
+    ],
+    "flee": {
+      "radius": 6,
+      "near": 3,
+      "after": "regroupement",
+      "distance": 8
+    }
+  },
   "sheet": "Poisson de jade v0.1: no HP in the sheet (3 = test), schools of 6-10 in open river water",
   "model": "poisson_de_jade",
   "clips": {

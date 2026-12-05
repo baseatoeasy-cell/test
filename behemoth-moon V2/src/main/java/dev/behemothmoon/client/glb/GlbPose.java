@@ -255,6 +255,19 @@ public final class GlbPose {
         }
     }
 
+    /** v2.18.0 - turns a node about one of its local axes, after the clips (pose corrections). */
+    public void rotateLocal(int node, float ax, float ay, float az, float angle) {
+        if (node < 0 || node >= trs.length || angle == 0.0F) {
+            return;
+        }
+        float[] o = trs[node];
+        qa.set(o[3], o[4], o[5], o[6]).mul(qb.identity().rotationAxis(angle, ax, ay, az)).normalize();
+        o[3] = qa.x;
+        o[4] = qa.y;
+        o[5] = qa.z;
+        o[6] = qa.w;
+    }
+
     /** World matrix of a node (after bake): anchors for effects (mouth, breath...). */
     public Matrix4f world(int node) {
         return world[node];

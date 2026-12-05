@@ -250,6 +250,11 @@ public final class SkyShots {
         });
         log("shaders in use: " + BehemoonSky.shaders() + ", dome: " + BehemoonSky.domeMode());
 
+        if (Boolean.getBoolean("behemothmoon.skyshots.habitat") && SITES[0] != null) {
+            habitat(mc);
+            log("habitat plan: " + STEPS.size() + " steps");
+            return;
+        }
         if (Boolean.getBoolean("behemothmoon.skyshots.creatures") && SITES[0] != null) {
             creatures(mc);
             log("creatures plan: " + STEPS.size() + " steps");
@@ -626,6 +631,142 @@ public final class SkyShots {
             STEPS.add(mc2 -> teleport(mc2, side) ? 60 : 1);
             STEPS.add(mc2 -> shot(mc2, "creature_" + shot + "_profile"));
         }
+    }
+
+    // ------------------------------------------------------------------ v2.18.0: the creatures living in their habitat
+
+    /**
+     * A corner of the Vale arranged for each species (meadow, pond with shallows and fronds, a jade tree, a stone
+     * gallery), the creatures summoned with their AI on, then shots over time from several cameras: the herd grazing
+     * and following, the fish schooling under the surface, the Echassier wading, the Plieurs on the canopy, the
+     * Oriflammes in the air, the Sonde-roches against the wall, the Dragon at home; then the night.
+     */
+    private static void habitat(Minecraft mc) {
+        MinecraftServer server = mc.getSingleplayerServer();
+        int[] base = new int[3];
+        server.executeBlocking(() -> {
+            ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+            int bx = (int) Math.floor(SITES[0].x), bz = (int) Math.floor(SITES[0].z);
+            for (int dx = -48; dx <= 48; dx += 16) {
+                for (int dz = -48; dz <= 48; dz += 16) {
+                    moon.getChunk((bx + dx) >> 4, (bz + dz) >> 4);
+                }
+            }
+            int y = moon.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, bx, bz);
+            base[0] = bx;
+            base[1] = y;
+            base[2] = bz;
+            server.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(false, server);
+            command(server, "kill @e[type=!player]");
+            String f = "fill %d %d %d %d %d %d %s";
+            command(server, String.format(f, bx - 24, y - 6, bz - 24, bx + 24, y - 2, bz + 24, "behemothmoon:selenian_soil"));
+            command(server, String.format(f, bx - 24, y - 1, bz - 24, bx + 24, y - 1, bz + 24, "behemothmoon:selenian_grass_block"));
+            for (int k = 0; k < 4; k++) {
+                command(server, String.format(f, bx - 24, y + k * 8, bz - 24, bx + 24, y + k * 8 + 7, bz + 24, "air"));
+            }
+            // the pond: 3 deep, with a shallow edge (1 deep) and lumen fronds at the bottom
+            command(server, String.format(f, bx + 4, y - 3, bz - 6, bx + 13, y - 1, bz + 5, "water"));
+            command(server, String.format(f, bx + 2, y - 1, bz - 6, bx + 3, y - 1, bz + 5, "water"));
+            for (int[] fr : new int[][]{{6, -4}, {9, 2}, {12, -1}, {5, 3}}) {
+                command(server, String.format("setblock %d %d %d behemothmoon:lumen_frond", bx + fr[0], y - 3, bz + fr[1]));
+            }
+            // a jade tree, and the gallery: a block of stone with a lit corridor
+            command(server, String.format("place feature behemothmoon:behemoon/jade_tree %d %d %d", bx - 10, y, bz - 6));
+            command(server, String.format(f, bx - 22, y, bz + 8, bx - 12, y + 5, bz + 22, "behemothmoon:lunar_stone"));
+            command(server, String.format(f, bx - 19, y, bz + 9, bx - 15, y + 2, bz + 21, "air"));
+            command(server, String.format(f, bx - 17, y + 2, bz + 11, bx - 17, y + 2, bz + 19, "minecraft:light[level=12]"));
+        });
+        double x = base[0] + 0.5, z = base[2] + 0.5;
+        int y = base[1];
+        String sum = "summon behemothmoon:%s %.2f %.2f %.2f {PersistenceRequired:1b%s}";
+        STEPS.add(mc2 -> setTime(mc2, BASE_DAY + 4000));
+        STEPS.add(mc2 -> {
+            String[] herd = {"valcorne_male", "valcorne_femelle", "valcorne_femelle", "valcorne_petit", "valcorne_male"};
+            for (int i = 0; i < herd.length; i++) {
+                command(server, String.format(sum, "valcorne", x - 6 + i * 2.5, (double) y, z - 2 + (i % 2) * 3.0, ",Variant:\"" + herd[i] + "\""));
+            }
+            for (int i = 0; i < 8; i++) {
+                command(server, String.format(sum, "poisson_de_jade", x + 8 + (i % 4) * 0.8, y - 2.0, z - 2 + (i / 4) * 0.8, ""));
+            }
+            for (int i = 0; i < 5; i++) {
+                command(server, String.format(sum, "deux_rames", x + 10.5, y - 2.5, z + 2 + i * 0.6, ""));
+            }
+            command(server, String.format(sum, "echassier_ilun", x + 2.5, (double) y - 1, z - 3, ""));
+            command(server, String.format(sum, "echassier_ilun", x + 3.0, (double) y - 1, z + 2, ""));
+            command(server, String.format(sum, "sonde_roche", x - 17, (double) y, z + 14, ""));
+            command(server, String.format(sum, "sonde_roche", x - 16.5, (double) y, z + 18, ""));
+            command(server, String.format(sum, "lynx_du_val", x - 4, (double) y, z - 14, ""));
+            command(server, String.format(sum, "dragon_de_jade", x + 10, (double) y, z + 16, ""));
+            for (int i = 0; i < 3; i++) {
+                command(server, String.format(sum, "oriflamme_du_val", x - 2 + i * 2.0, y + 8.0 + i, z + 8, ""));
+            }
+            return 20;
+        });
+        STEPS.add(mc2 -> {
+            // the Plieurs on the top of the tree's canopy
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                int n = 0;
+                for (int dx = -2; dx <= 2 && n < 3; dx += 2) {
+                    int tx = (int) Math.floor(x - 10 + dx);
+                    int tz = (int) Math.floor(z - 6 + dx * 0.5);
+                    int top = moon.getHeight(Heightmap.Types.MOTION_BLOCKING, tx, tz);
+                    if (moon.getBlockState(new BlockPos(tx, top - 1, tz)).is(net.minecraft.tags.BlockTags.LEAVES)) {
+                        command(server, String.format(sum, "plieur_de_cime", tx + 0.5, (double) top, tz + 0.5, ""));
+                        n++;
+                    }
+                }
+                log("habitat: " + n + " plieurs on the canopy");
+            });
+            return 20;
+        });
+        Object[][] cams = {
+                {"overview", new Vec3(x, y + 16, z - 30), 0.0F, 28.0F},
+                {"herd", new Vec3(x - 3, y + 3.5, z - 13), 0.0F, 10.0F},
+                {"pond", new Vec3(x + 8, y + 6, z - 10), 0.0F, 38.0F},
+                {"underwater", new Vec3(x + 8, y - 2.0, z - 5.5), 0.0F, 5.0F},
+                {"tree", new Vec3(x - 10, y + 9, z - 20), 0.0F, 12.0F},
+                {"sky", new Vec3(x, y + 4, z - 6), 0.0F, -28.0F},
+                {"gallery", new Vec3(x - 17, y + 1.0, z + 9.6), 0.0F, 8.0F},
+                {"dragon", new Vec3(x + 10, y + 5, z + 4), 0.0F, 15.0F},
+        };
+        for (int round = 0; round < 3; round++) {
+            int r = round;
+            for (Object[] cam : cams) {
+                STEPS.add(mc2 -> {
+                    yaw = (Float) cam[2];
+                    pitch = (Float) cam[3];
+                    aiming = true;
+                    return teleport(mc2, (Vec3) cam[1]) ? 60 : 1;
+                });
+                STEPS.add(mc2 -> shot(mc2, "habitat_" + cam[0] + "_" + r));
+            }
+            STEPS.add(mc2 -> 400);
+        }
+        // night: the herd lies down, the Echassier rests on one leg, the Dragon sleeps
+        STEPS.add(mc2 -> setTime(mc2, BASE_DAY + 17000));
+        STEPS.add(mc2 -> 900);
+        for (Object[] cam : new Object[][]{cams[0], cams[1], cams[2], cams[7]}) {
+            STEPS.add(mc2 -> {
+                yaw = (Float) cam[2];
+                pitch = (Float) cam[3];
+                aiming = true;
+                return teleport(mc2, (Vec3) cam[1]) ? 60 : 1;
+            });
+            STEPS.add(mc2 -> shot(mc2, "habitat_" + cam[0] + "_night"));
+        }
+        STEPS.add(mc2 -> {
+            // where each one is, what it plays: the log tells what the shots cannot
+            server.executeBlocking(() -> {
+                for (var e : server.getLevel(Behemoon.LEVEL).getAllEntities()) {
+                    if (e instanceof dev.behemothmoon.creature.BehemoonCreature c) {
+                        log("habitat " + c.species().id + " at " + c.blockPosition().toShortString() + " clip " + c.clip()
+                                + (c.isInWater() ? " in water" : "") + (c.onGround() ? " on ground" : ""));
+                    }
+                }
+            });
+            return 1;
+        });
     }
 
     // ------------------------------------------------------------------ v2.16.0: the interface (Paliers, Chronicles)

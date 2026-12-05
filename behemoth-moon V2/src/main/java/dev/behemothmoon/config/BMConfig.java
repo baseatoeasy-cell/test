@@ -714,7 +714,7 @@ public final class BMConfig {
                 .define("altar_requires_legend", true);
         STAR_OF_PASSAGE_RECIPE = b.comment("The provisional crafting grid of the Star of Passage (behemothmoon:selenian_heart): nine blocks and items",
                         "of Cataclysm, Create, Golden Warden, Ars Nouveau, Mystical Agradditions, Mekanism, AE2, Draconic Evolution and",
-                        "a Behemoth block. Each needs its mod installed; false removes the recipe (needs a restart).")
+                        "a Behemoth block. A slot whose mod is missing takes a vanilla stand-in; false removes the recipe (needs a restart).")
                 .define("star_of_passage_recipe", true);
         b.pop();
 

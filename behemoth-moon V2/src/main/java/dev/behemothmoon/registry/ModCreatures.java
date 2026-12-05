@@ -5,6 +5,7 @@ import dev.behemothmoon.creature.BehemoonCreature;
 import dev.behemothmoon.creature.CreatureSpecies;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.common.ForgeSpawnEggItem;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
@@ -48,6 +49,8 @@ public final class ModCreatures {
                 case "monster" -> MobCategory.MONSTER;
                 case "water" -> MobCategory.WATER_CREATURE;
                 case "fish" -> MobCategory.WATER_AMBIENT;
+                // v2.18.0: canopy, air and gallery dwellers - spawned by ValLife near the players, not by the biome
+                case "ambient" -> MobCategory.AMBIENT;
                 default -> MobCategory.CREATURE;
             };
             RegistryObject<EntityType<BehemoonCreature>> type = ModEntities.ENTITIES.register(id,
@@ -67,6 +70,52 @@ public final class ModCreatures {
     /** Called from ModEntities.onAttributes. */
     public static void attributes(EntityAttributeCreationEvent event) {
         TYPES.forEach((id, type) -> event.put(type.get(), BehemoonCreature.attributes(CreatureSpecies.get(id)).build()));
+    }
+
+    /**
+     * v2.18.0 - where the biome may make them appear (the Vale's biome lists Valcorne, Lynx, Echassier and the two
+     * fish; the canopy, air and gallery ones come from dev.behemothmoon.world.ValLife).
+     */
+    public static void placements(net.minecraftforge.event.entity.SpawnPlacementRegisterEvent event) {
+        var ground = net.minecraft.world.entity.SpawnPlacements.Type.ON_GROUND;
+        var water = net.minecraft.world.entity.SpawnPlacements.Type.IN_WATER;
+        var surface = net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES;
+        var floor = net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR;
+        var replace = net.minecraftforge.event.entity.SpawnPlacementRegisterEvent.Operation.REPLACE;
+        TYPES.forEach((id, type) -> {
+            switch (id) {
+                case "valcorne", "lynx_du_val" -> event.register(type.get(), ground, surface, (t, level, reason, pos, random) ->
+                        level.getBlockState(pos.below()).is(BehemoonBlocks.SELENIAN_GRASS_BLOCK.get()) && level.getRawBrightness(pos, 0) > 8, replace);
+                case "echassier_ilun" -> event.register(type.get(), ground, surface, (t, level, reason, pos, random) -> {
+                    if (!level.getBlockState(pos.below()).isSolidRender(level, pos.below())) {
+                        return false;
+                    }
+                    for (BlockPos p : BlockPos.betweenClosed(pos.offset(-4, -1, -4), pos.offset(4, 0, 4))) {
+                        if (level.getFluidState(p).is(net.minecraft.tags.FluidTags.WATER)) {
+                            return true;
+                        }
+                    }
+                    return false;
+                }, replace);
+                case "deux_rames" -> event.register(type.get(), water, floor, (t, level, reason, pos, random) ->
+                        level.getFluidState(pos).is(net.minecraft.tags.FluidTags.WATER) && depth(level, pos) <= 3, replace);
+                case "poisson_de_jade" -> event.register(type.get(), water, floor, (t, level, reason, pos, random) ->
+                        level.getFluidState(pos).is(net.minecraft.tags.FluidTags.WATER) && level.getFluidState(pos.above()).is(net.minecraft.tags.FluidTags.WATER), replace);
+                default -> event.register(type.get(), net.minecraft.world.entity.SpawnPlacements.Type.NO_RESTRICTION, surface,
+                        (t, level, reason, pos, random) -> true, replace);
+            }
+        });
+    }
+
+    /** Blocks of water above this one, up to the surface. */
+    private static int depth(net.minecraft.world.level.LevelAccessor level, BlockPos pos) {
+        int d = 0;
+        BlockPos p = pos;
+        while (d < 8 && level.getFluidState(p.above()).is(net.minecraft.tags.FluidTags.WATER)) {
+            p = p.above();
+            d++;
+        }
+        return d + 1;
     }
 
     /** Forces the static registration (before the registries are frozen). */

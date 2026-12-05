@@ -3,10 +3,30 @@
   "height": 0.65,
   "health": 6,
   "speed": 0.2,
-  "category": "creature",
+  "category": "ambient",
   "idle": "perche",
   "walk": "marche-branche",
   "walk_speed": 0.3140495867768595,
+  "behavior": {
+    "move": "glide",
+    "rests_at_night": true,
+    "wander_interval": 160,
+    "actions": [
+      {
+        "seq": [
+          "perche*"
+        ],
+        "hold": [
+          5,
+          15
+        ],
+        "weight": 3,
+        "when": [
+          "leaves"
+        ]
+      }
+    ]
+  },
   "sheet": "Plieur de cime v0.1: 6 HP, hitbox 0.65 x 0.65, branch walk 0.38 block / 1.21 s",
   "model": "plieur_de_cime",
   "clips": {

@@ -10,6 +10,97 @@
   "walk_speed": 0.7,
   "run": "trot",
   "run_speed": 1.8,
+  "behavior": {
+    "rests_at_night": true,
+    "actions": [
+      {
+        "seq": [
+          "broute*"
+        ],
+        "hold": [
+          5,
+          12
+        ],
+        "weight": 5,
+        "when": [
+          "grass"
+        ]
+      },
+      {
+        "seq": [
+          "boit*"
+        ],
+        "hold": [
+          3,
+          6
+        ],
+        "weight": 2,
+        "when": [
+          "water"
+        ]
+      },
+      {
+        "seq": [
+          "se-couche",
+          "sommeil*",
+          "se-releve"
+        ],
+        "hold": [
+          60,
+          180
+        ],
+        "weight": 10,
+        "when": [
+          "night"
+        ]
+      },
+      {
+        "seq": [
+          "depart-trot"
+        ],
+        "weight": 1,
+        "when": [
+          "calm"
+        ]
+      },
+      {
+        "seq": [
+          "repos*"
+        ],
+        "hold": [
+          3,
+          8
+        ],
+        "weight": 2
+      }
+    ]
+  },
+  "corrections": [
+    {
+      "clips": [
+        "broute"
+      ],
+      "bone": "encolure",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "angle": 10
+    },
+    {
+      "clips": [
+        "broute"
+      ],
+      "bone": "tete",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "angle": 4
+    }
+  ],
   "sheet": "Valcorne young: 1.1 block at the withers",
   "model": "valcorne_petit",
   "clips": {

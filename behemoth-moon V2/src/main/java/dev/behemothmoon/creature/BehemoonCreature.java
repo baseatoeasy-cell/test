@@ -8,10 +8,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.goal.FloatGoal;
-import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
-import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
-import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -21,7 +17,8 @@ import net.minecraftforge.registries.ForgeRegistries;
  * and synchronised (clip name, game time it started, looping or not). Without an action clip, the server picks the
  * standing / walking / running clip from the real ground speed; the client plays it at the speed that keeps the
  * feet on the ground (the clips are cycles in place: the entity moves once, by its own physics).
- * <p>This first version has a plain wandering behaviour; each species gets its own behaviour from its sheet later.
+ * <p>v2.18.0 - each species lives by its sheet (CreatureBrain): movement kind (ground, swim, hover, glide, flyer),
+ * routine actions played as clip sequences (the body holds still and keeps its heading meanwhile), reactions.
  */
 public class BehemoonCreature extends PathfinderMob {
 
@@ -101,6 +98,12 @@ public class BehemoonCreature extends PathfinderMob {
             }
         }
         applySpeciesAttributes();
+        if (home == null) {
+            home = blockPosition();
+        }
+        if ("hover".equals(baseSpecies().move())) {
+            setNoGravity(true);
+        }
         return super.finalizeSpawn(level, difficulty, reason, data, tag);
     }
 
@@ -149,10 +152,299 @@ public class BehemoonCreature extends PathfinderMob {
 
     @Override
     protected void registerGoals() {
-        goalSelector.addGoal(0, new FloatGoal(this));
-        goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, 0.8));
-        goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 8.0F));
-        goalSelector.addGoal(8, new RandomLookAroundGoal(this));
+        CreatureBrain.install(this, goalSelector, targetSelector);
+    }
+
+    // ------------------------------------------------------------------ movement kinds (v2.18.0)
+
+    @Override
+    protected net.minecraft.world.entity.ai.navigation.PathNavigation createNavigation(Level level) {
+        String move = baseSpecies().move();
+        if ("swim".equals(move)) {
+            moveControl = new net.minecraft.world.entity.ai.control.SmoothSwimmingMoveControl(this, 85, 10, 1.0F, 0.1F, false);
+            lookControl = new net.minecraft.world.entity.ai.control.SmoothSwimmingLookControl(this, 10);
+            setPathfindingMalus(net.minecraft.world.level.pathfinder.BlockPathTypes.WATER, 0.0F);
+            return new net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation(this, level);
+        }
+        if (baseSpecies().behavior.has("wade")) {
+            setPathfindingMalus(net.minecraft.world.level.pathfinder.BlockPathTypes.WATER, 0.0F);
+            setPathfindingMalus(net.minecraft.world.level.pathfinder.BlockPathTypes.WATER_BORDER, 0.0F);
+        }
+        if ("glide".equals(move)) {
+            setPathfindingMalus(net.minecraft.world.level.pathfinder.BlockPathTypes.LEAVES, 0.0F);
+        }
+        return super.createNavigation(level);
+    }
+
+    public boolean swimmer() {
+        return "swim".equals(baseSpecies().move());
+    }
+
+    /** Hover (Oriflamme) or in flight / gliding: moved by steer(), without gravity. */
+    public boolean airborne() {
+        return airborne || "hover".equals(baseSpecies().move());
+    }
+
+    public void setAirborne(boolean on) {
+        airborne = on;
+        setNoGravity(on || "hover".equals(baseSpecies().move()));
+        if (!on) {
+            motion = null;
+        }
+    }
+
+    /** Ground-speed multiplier (of the movement attribute) that gives this ground speed in blocks per second. */
+    public double modifierFor(float blocksPerSecond) {
+        CreatureSpecies s = species();
+        double attr = Math.max(0.01, getAttributeValue(Attributes.MOVEMENT_SPEED));
+        if (swimmer()) {
+            return blocksPerSecond * s.speedFactor / 20.0 / attr;
+        }
+        return Math.sqrt(blocksPerSecond * s.speedFactor / 44.0) / attr;
+    }
+
+    public double walkModifier() {
+        return modifierFor(species().walkSpeed);
+    }
+
+    public double runModifier() {
+        CreatureSpecies s = species();
+        return modifierFor(s.has(s.run) ? s.runSpeed : s.walkSpeed * 2.2F);
+    }
+
+    /** Flies / glides / hovers toward a point at this speed (blocks per second), turning at most turn degrees a tick. */
+    public void steer(net.minecraft.world.phys.Vec3 target, double blocksPerSecond, float turn) {
+        net.minecraft.world.phys.Vec3 d = target.subtract(position());
+        double len = d.length();
+        net.minecraft.world.phys.Vec3 want = len < 1.0E-3 ? net.minecraft.world.phys.Vec3.ZERO
+                : d.scale(Math.min(blocksPerSecond / 20.0, len) / len);
+        setDeltaMovement(getDeltaMovement().lerp(want, 0.12));
+        net.minecraft.world.phys.Vec3 v = getDeltaMovement();
+        if (v.horizontalDistanceSqr() > 1.0E-4) {
+            faceYaw((float) (net.minecraft.util.Mth.atan2(v.z, v.x) * (180.0 / Math.PI)) - 90.0F, turn);
+        }
+    }
+
+    /** Turns the whole body toward a heading, at most turn degrees. */
+    public void faceYaw(float yaw, float turn) {
+        float y = net.minecraft.util.Mth.approachDegrees(getYRot(), yaw, turn);
+        setYRot(y);
+        yBodyRot = y;
+        yHeadRot = y;
+    }
+
+    public float yawTo(net.minecraft.world.phys.Vec3 p) {
+        return (float) (net.minecraft.util.Mth.atan2(p.z - getZ(), p.x - getX()) * (180.0 / Math.PI)) - 90.0F;
+    }
+
+    @Override
+    public void travel(net.minecraft.world.phys.Vec3 input) {
+        if (isEffectiveAi() && airborne()) {
+            move(net.minecraft.world.entity.MoverType.SELF, getDeltaMovement());
+            setDeltaMovement(getDeltaMovement().scale(0.96));
+            calculateEntityAnimation(false);
+            return;
+        }
+        if (isEffectiveAi() && swimmer() && isInWater()) {
+            net.minecraft.world.phys.Vec3 dir = new net.minecraft.world.phys.Vec3(xxa, yya, zza);
+            if (dir.lengthSqr() > 1.0E-6) {
+                dir = dir.normalize();
+            }
+            moveRelative(getSpeed() * 0.1F, dir);
+            move(net.minecraft.world.entity.MoverType.SELF, getDeltaMovement());
+            setDeltaMovement(getDeltaMovement().scale(0.9));
+            if (getTarget() == null && navigation.isDone()) {
+                // a fish holds its depth: no rise to the surface
+                setDeltaMovement(getDeltaMovement().add(0.0, -0.003, 0.0));
+            }
+            return;
+        }
+        super.travel(input);
+    }
+
+    @Override
+    public void aiStep() {
+        super.aiStep();
+        if (!level().isClientSide && swimmer() && !isInWater() && onGround() && verticalCollision && getRandom().nextInt(12) == 0) {
+            // out of the water: it flops (no walking on land), toward the water when there is some
+            setDeltaMovement(getDeltaMovement().add((getRandom().nextFloat() * 2.0F - 1.0F) * 0.05F, 0.35, (getRandom().nextFloat() * 2.0F - 1.0F) * 0.05F));
+            setOnGround(false);
+            hasImpulse = true;
+        }
+    }
+
+    @Override
+    protected void handleAirSupply(int air) {
+        if (swimmer() && isAlive() && !isInWaterOrBubble()) {
+            setAirSupply(air - 1);
+            if (getAirSupply() == -20) {
+                setAirSupply(0);
+                hurt(damageSources().drown(), 2.0F);
+            }
+        } else if (swimmer()) {
+            setAirSupply(300);
+        } else {
+            super.handleAirSupply(air);
+        }
+    }
+
+    @Override
+    public int getMaxAirSupply() {
+        return swimmer() ? 300 : super.getMaxAirSupply();
+    }
+
+    @Override
+    public boolean causeFallDamage(float distance, float multiplier, net.minecraft.world.damagesource.DamageSource source) {
+        String move = baseSpecies().move();
+        return !"hover".equals(move) && !"glide".equals(move) && !"flyer".equals(move) && super.causeFallDamage(distance, multiplier, source);
+    }
+
+    @Override
+    protected void checkFallDamage(double y, boolean onGround, net.minecraft.world.level.block.state.BlockState state, net.minecraft.core.BlockPos pos) {
+        if (!airborne()) {
+            super.checkFallDamage(y, onGround, state, pos);
+        }
+    }
+
+    /** The Plieur climbs the jade trunks it walks into. */
+    @Override
+    public boolean onClimbable() {
+        if ("glide".equals(baseSpecies().move()) && horizontalCollision) {
+            return true;
+        }
+        return super.onClimbable();
+    }
+
+    @Override
+    public boolean removeWhenFarAway(double distance) {
+        return !baseSpecies().behavior.has("persistent") && !hasCustomName();
+    }
+
+    @Override
+    public net.minecraft.world.InteractionResult mobInteract(Player player, net.minecraft.world.InteractionHand hand) {
+        net.minecraft.world.InteractionResult r = CreatureBrain.interact(this, player, hand);
+        return r != null ? r : super.mobInteract(player, hand);
+    }
+
+    @Override
+    public boolean hurt(net.minecraft.world.damagesource.DamageSource source, float amount) {
+        boolean hurt = super.hurt(source, amount);
+        if (hurt && !level().isClientSide && isAlive()) {
+            CreatureBrain.onHurt(this, source);
+        }
+        return hurt;
+    }
+
+    /** With a defeat clip, the body stays the time of the clip before vanishing. */
+    @Override
+    protected void tickDeath() {
+        CreatureSpecies s = species();
+        if (s.has(s.death)) {
+            if (deathTime == 0 && !level().isClientSide) {
+                steps.clear();
+                play(s.death, false);
+            }
+            ++deathTime;
+            if (deathTime >= (int) (s.duration(s.death) * 20.0F) + 10 && !level().isClientSide && !isRemoved()) {
+                level().broadcastEntityEvent(this, (byte) 60);
+                remove(RemovalReason.KILLED);
+            }
+            return;
+        }
+        super.tickDeath();
+    }
+
+    // ------------------------------------------------------------------ actions (v2.18.0)
+
+    /** One clip of an action: looping ones are held for their ticks, the others play once. */
+    private record Step(String clip, boolean loop, int ticks) {
+    }
+
+    private final java.util.ArrayDeque<Step> steps = new java.util.ArrayDeque<>();
+    private long stepEnd;
+    private float lockedYaw = Float.NaN;
+    private boolean airborne;
+    /** A looping clip imposed by a goal while it moves the creature (flight, glide, stalking); null otherwise. */
+    public String motion;
+    /** Fleeing: its run clip as soon as it moves. */
+    public boolean fleeing;
+    private int movingTicks;
+    private int stillTicks;
+    private boolean moving;
+    private float yawRate;
+    /** Territory anchor (Dragon) and trust gained with fodder (Valcorne). */
+    public net.minecraft.core.BlockPos home;
+    public int habituation;
+    /** Last alarm (hit, herd call) and where the threat was. */
+    public long lastAlarm = -1000L;
+    public net.minecraft.world.phys.Vec3 threat;
+    /** Oriflamme: rising until this game time. */
+    public long riseUntil;
+    /** A flight asked for (Echassier fleeing, Dragon changing spot): where to land; low = skims the ground or water. */
+    public net.minecraft.world.phys.Vec3 flightTarget;
+    public boolean flightLow;
+    public boolean flying;
+
+    /**
+     * Plays a sequence ("se-couche", "sommeil*", "se-releve": the starred clip loops for hold ticks) with the body
+     * still, facing yaw (NaN = as it is).
+     */
+    public void perform(int hold, float yaw, String... seq) {
+        steps.clear();
+        CreatureSpecies s = species();
+        for (String c : seq) {
+            boolean loop = c.endsWith("*");
+            String clip = loop ? c.substring(0, c.length() - 1) : c;
+            if (s.has(clip)) {
+                steps.add(new Step(clip, loop, loop ? Math.max(20, hold) : Math.max(1, (int) (s.duration(clip) * 20.0F))));
+            }
+        }
+        lockedYaw = Float.isNaN(yaw) ? getYRot() : yaw;
+        stepEnd = 0;
+        nextStep();
+    }
+
+    public boolean busy() {
+        return !steps.isEmpty() || stepEnd > level().getGameTime();
+    }
+
+    public void stopActions() {
+        steps.clear();
+        stepEnd = 0;
+        lockedYaw = Float.NaN;
+    }
+
+    /** Time (seconds) since the current action clip started. */
+    public float clipTime() {
+        return (level().getGameTime() - clipStart()) / 20.0F;
+    }
+
+    private void nextStep() {
+        Step st = steps.poll();
+        if (st == null) {
+            stepEnd = 0;
+            lockedYaw = Float.NaN;
+            return;
+        }
+        play(st.clip, st.loop);
+        stepEnd = level().getGameTime() + st.ticks;
+    }
+
+    private void tickActions() {
+        if (stepEnd == 0 && steps.isEmpty()) {
+            return;
+        }
+        if (level().getGameTime() >= stepEnd) {
+            nextStep();
+        }
+        if (!Float.isNaN(lockedYaw)) {
+            navigation.stop();
+            setYRot(lockedYaw);
+            yBodyRot = lockedYaw;
+            yHeadRot = lockedYaw;
+            setXxa(0.0F);
+            setZza(0.0F);
+        }
     }
 
     // ------------------------------------------------------------------ clips
@@ -183,13 +475,16 @@ public class BehemoonCreature extends PathfinderMob {
     public boolean hold(String clip) {
         if (clip == null || clip.isEmpty()) {
             entityData.set(CLIP_HELD, false);
+            lockedYaw = Float.NaN;
             return true;
         }
+        stopActions();
         if (!species().clips.containsKey(clip)) {
             return false;
         }
         play(clip, true);
         entityData.set(CLIP_HELD, true);
+        lockedYaw = getYRot();
         return true;
     }
 
@@ -204,25 +499,76 @@ public class BehemoonCreature extends PathfinderMob {
     public void tick() {
         super.tick();
         if (!level().isClientSide) {
+            if (entityData.get(CLIP_HELD)) {
+                // test command: the clip plays in place, facing where it was (the dragon's crystals stay in their axis)
+                navigation.stop();
+                if (Float.isNaN(lockedYaw)) {
+                    lockedYaw = getYRot();
+                }
+                setYRot(lockedYaw);
+                yBodyRot = lockedYaw;
+                yHeadRot = lockedYaw;
+            } else {
+                tickActions();
+            }
             updateClip();
         }
     }
 
-    /** No action under way: the standing, walking or running cycle that matches the movement. */
+    /**
+     * No action under way: the standing, walking or running cycle that matches the movement, with some hysteresis
+     * (no flicker between standing and walking), or the motion clip a goal imposes.
+     */
     protected void updateClip() {
-        if (entityData.get(CLIP_HELD)) {
+        if (entityData.get(CLIP_HELD) || isDeadOrDying()) {
             return;
         }
         CreatureSpecies s = species();
         String current = clip();
+        if (stepEnd != 0 || !steps.isEmpty()) {
+            return;
+        }
         boolean actionRunning = !clipLoops() && !current.isEmpty()
                 && level().getGameTime() - clipStart() < s.duration(current) * 20.0F;
         if (actionRunning) {
             return;
         }
-        float v = groundSpeed();
-        String wanted = v > (s.walkSpeed + s.runSpeed) * 0.5F && !s.run.isEmpty() ? s.run
-                : v > 0.15F && !s.walk.isEmpty() ? s.walk : s.idle;
+        if (!Float.isNaN(lockedYaw) && entityData.get(CLIP_HELD) == Boolean.FALSE) {
+            lockedYaw = Float.NaN;
+        }
+        float v = swimmer() || airborne() ? (float) getDeltaMovement().length() * 20.0F : groundSpeed();
+        if (v > 0.25F) {
+            movingTicks++;
+            stillTicks = 0;
+        } else if (v < 0.1F) {
+            stillTicks++;
+            movingTicks = 0;
+        }
+        if (!moving && movingTicks >= 3) {
+            moving = true;
+        } else if (moving && stillTicks >= 6) {
+            moving = false;
+        }
+        yawRate += (Math.abs(net.minecraft.util.Mth.wrapDegrees(getYRot() - yRotO)) - yawRate) * 0.3F;
+        String wanted;
+        if (motion != null && s.has(motion)) {
+            wanted = motion;
+        } else if (swimmer() && !isInWater()) {
+            wanted = s.has("hors-eau") ? "hors-eau" : s.idle;
+        } else if (moving && fleeing && s.has(s.run)) {
+            wanted = s.run;
+        } else if (moving) {
+            String turn = s.behavior.has("turn_clip") ? s.behavior.get("turn_clip").getAsString() : "";
+            if (s.has(turn) && yawRate > 7.0F && getRandom().nextInt(4) == 0) {
+                play(turn, false);
+                return;
+            }
+            boolean run = s.has(s.run) && v > (s.walkSpeed + s.runSpeed) * 0.5F * s.speedFactor
+                    && !(current.equals(s.walk) && v < (s.walkSpeed + s.runSpeed) * 0.6F * s.speedFactor);
+            wanted = run ? s.run : s.has(s.walk) ? s.walk : s.idle;
+        } else {
+            wanted = s.idle;
+        }
         if (!wanted.isEmpty() && (!wanted.equals(current) || !clipLoops())) {
             play(wanted, true);
         }
@@ -235,11 +581,21 @@ public class BehemoonCreature extends PathfinderMob {
         if (!b.variants.isEmpty()) {
             tag.putString("Variant", b.variants.get(Math.floorMod(variant(), b.variants.size())));
         }
+        if (home != null) {
+            tag.putLong("Home", home.asLong());
+        }
+        if (habituation > 0) {
+            tag.putInt("Habituation", habituation);
+        }
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
+        if (tag.contains("Home")) {
+            home = net.minecraft.core.BlockPos.of(tag.getLong("Home"));
+        }
+        habituation = tag.getInt("Habituation");
         CreatureSpecies b = baseSpecies();
         if (tag.contains("Variant") && !b.variants.isEmpty()) {
             String name = tag.getString("Variant");

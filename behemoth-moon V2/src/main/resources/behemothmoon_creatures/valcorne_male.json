@@ -8,9 +8,119 @@
   "category": "creature",
   "idle": "repos",
   "walk": "marche",
-  "walk_speed": 0.9,
+  "walk_speed": 0.8692307692307691,
   "run": "trot",
-  "run_speed": 2.2,
+  "run_speed": 2.0990873533246415,
+  "behavior": {
+    "rests_at_night": true,
+    "actions": [
+      {
+        "seq": [
+          "broute*"
+        ],
+        "hold": [
+          6,
+          14
+        ],
+        "weight": 6,
+        "when": [
+          "grass"
+        ]
+      },
+      {
+        "seq": [
+          "boit*"
+        ],
+        "hold": [
+          4,
+          8
+        ],
+        "weight": 2,
+        "when": [
+          "water"
+        ]
+      },
+      {
+        "seq": [
+          "se-couche",
+          "sommeil*",
+          "se-releve"
+        ],
+        "hold": [
+          60,
+          180
+        ],
+        "weight": 10,
+        "when": [
+          "night"
+        ]
+      },
+      {
+        "seq": [
+          "appel-troupeau"
+        ],
+        "weight": 1,
+        "when": [
+          "herd_far"
+        ]
+      },
+      {
+        "seq": [
+          "repos*"
+        ],
+        "hold": [
+          4,
+          10
+        ],
+        "weight": 2
+      },
+      {
+        "seq": [
+          "veille-sur-petit*"
+        ],
+        "hold": [
+          4,
+          8
+        ],
+        "weight": 2,
+        "when": [
+          "young_near"
+        ]
+      }
+    ],
+    "attack": {
+      "warn": "avertit-du-sabot",
+      "clip": "coup-de-bois",
+      "hit": 0.79,
+      "reach": 1.8
+    }
+  },
+  "corrections": [
+    {
+      "clips": [
+        "broute"
+      ],
+      "bone": "encolure",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "angle": 16
+    },
+    {
+      "clips": [
+        "broute"
+      ],
+      "bone": "tete",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "angle": 4
+    }
+  ],
   "sheet": "Valcorne male: 2.3 blocks at the withers, 4 with the antlers (HP and speeds: test values)",
   "model": "valcorne_male",
   "clips": {

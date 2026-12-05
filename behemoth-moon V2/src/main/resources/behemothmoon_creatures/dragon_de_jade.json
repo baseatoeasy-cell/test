@@ -10,6 +10,270 @@
   "walk_speed": 0.528,
   "death": "defaite",
   "hurt": "touche",
+  "behavior": {
+    "move": "flyer",
+    "persistent": true,
+    "territory": 12,
+    "action_interval": 200,
+    "wander_interval": 240,
+    "rests_at_night": true,
+    "actions": [
+      {
+        "seq": [
+          "se-couche",
+          "sommeil*",
+          "reveil",
+          "se-releve"
+        ],
+        "hold": [
+          40,
+          120
+        ],
+        "weight": 6,
+        "when": [
+          "night"
+        ]
+      },
+      {
+        "seq": [
+          "se-couche",
+          "sommeil*",
+          "reveil",
+          "se-releve"
+        ],
+        "hold": [
+          20,
+          50
+        ],
+        "weight": 1,
+        "when": [
+          "day"
+        ]
+      },
+      {
+        "seq": [
+          "repos*"
+        ],
+        "hold": [
+          6,
+          14
+        ],
+        "weight": 3
+      }
+    ]
+  },
+  "corrections": [
+    {
+      "clips": [
+        "plane",
+        "vol",
+        "virage-gauche",
+        "virage-droite",
+        "decolle",
+        "atterrit"
+      ],
+      "bone": "aile_G",
+      "axis": [
+        0.017718927680781246,
+        0.9193806347444181,
+        0.3929698309778936
+      ],
+      "angle": 44.862883143095516,
+      "ramp": {
+        "decolle": "in",
+        "atterrit": "out"
+      }
+    },
+    {
+      "clips": [
+        "plane",
+        "vol",
+        "virage-gauche",
+        "virage-droite",
+        "decolle",
+        "atterrit"
+      ],
+      "bone": "poignet_G",
+      "axis": [
+        0.9049140066537735,
+        0.17174910761637163,
+        0.389400673593144
+      ],
+      "angle": 22.787185909455943,
+      "ramp": {
+        "decolle": "in",
+        "atterrit": "out"
+      }
+    },
+    {
+      "clips": [
+        "plane",
+        "vol",
+        "virage-gauche",
+        "virage-droite",
+        "decolle",
+        "atterrit"
+      ],
+      "bone": "doigt_ext_G",
+      "axis": [
+        0.15275375972374083,
+        -0.40273355446186243,
+        -0.9024810097729346
+      ],
+      "angle": 15.423984689011293,
+      "ramp": {
+        "decolle": "in",
+        "atterrit": "out"
+      }
+    },
+    {
+      "clips": [
+        "plane",
+        "vol",
+        "virage-gauche",
+        "virage-droite",
+        "decolle",
+        "atterrit"
+      ],
+      "bone": "doigt_med_G",
+      "axis": [
+        0.794305000731198,
+        0.26931631235516756,
+        0.5445624754909444
+      ],
+      "angle": 7.500897970884993,
+      "ramp": {
+        "decolle": "in",
+        "atterrit": "out"
+      }
+    },
+    {
+      "clips": [
+        "plane",
+        "vol",
+        "virage-gauche",
+        "virage-droite",
+        "decolle",
+        "atterrit"
+      ],
+      "bone": "doigt_int_G",
+      "axis": [
+        0.2679167355250263,
+        0.6434957890390454,
+        0.7170312352433676
+      ],
+      "angle": 22.23962303457036,
+      "ramp": {
+        "decolle": "in",
+        "atterrit": "out"
+      }
+    },
+    {
+      "clips": [
+        "plane",
+        "vol",
+        "virage-gauche",
+        "virage-droite",
+        "decolle",
+        "atterrit"
+      ],
+      "bone": "aile_D",
+      "axis": [
+        0.016474007582957174,
+        -0.8997768266903867,
+        -0.4360392977991024
+      ],
+      "angle": 43.71762805100675,
+      "ramp": {
+        "decolle": "in",
+        "atterrit": "out"
+      }
+    },
+    {
+      "clips": [
+        "plane",
+        "vol",
+        "virage-gauche",
+        "virage-droite",
+        "decolle",
+        "atterrit"
+      ],
+      "bone": "poignet_D",
+      "axis": [
+        0.9050398117834232,
+        -0.16662299453630133,
+        -0.3913307000208155
+      ],
+      "angle": 23.74210359360514,
+      "ramp": {
+        "decolle": "in",
+        "atterrit": "out"
+      }
+    },
+    {
+      "clips": [
+        "plane",
+        "vol",
+        "virage-gauche",
+        "virage-droite",
+        "decolle",
+        "atterrit"
+      ],
+      "bone": "doigt_ext_D",
+      "axis": [
+        0.14382372902970067,
+        0.40602142331349794,
+        0.90247511809383
+      ],
+      "angle": 15.56819547876724,
+      "ramp": {
+        "decolle": "in",
+        "atterrit": "out"
+      }
+    },
+    {
+      "clips": [
+        "plane",
+        "vol",
+        "virage-gauche",
+        "virage-droite",
+        "decolle",
+        "atterrit"
+      ],
+      "bone": "doigt_med_D",
+      "axis": [
+        0.8083211935732479,
+        -0.24294175940169951,
+        -0.5362799171693146
+      ],
+      "angle": 7.619150479430572,
+      "ramp": {
+        "decolle": "in",
+        "atterrit": "out"
+      }
+    },
+    {
+      "clips": [
+        "plane",
+        "vol",
+        "virage-gauche",
+        "virage-droite",
+        "decolle",
+        "atterrit"
+      ],
+      "bone": "doigt_int_D",
+      "axis": [
+        0.28853350985646625,
+        -0.6343108984942895,
+        -0.71721551694123
+      ],
+      "angle": 22.3423593723364,
+      "ramp": {
+        "decolle": "in",
+        "atterrit": "out"
+      }
+    }
+  ],
   "sheet": "Dragon de jade v0.4: 80 HP, trunk box 2.6 x 2.4, walk 1.32 block / 2.50 s",
   "model": "dragon_de_jade",
   "clips": {

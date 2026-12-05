@@ -50,6 +50,44 @@ public final class CreatureSpecies {
     public final java.util.List<Integer> variantWeights;
     /** In water: breathes there and is not slowed by it (the swimmers of the bestiary). */
     public final boolean aquatic;
+    /** v2.18.0 - the behaviour block of the species file (movement kind, routine actions, reactions): see CreatureBrain. */
+    public final JsonObject behavior;
+    /** v2.18.0 - ground speed over the sheet's clip speed (Lynx: faster, its clips play faster to keep the feet planted). */
+    public final float speedFactor;
+    /** v2.18.0 - pose corrections added over some clips (bone, local axis, angle), e.g. the dragon's wings in flight. */
+    public final java.util.List<Correction> corrections;
+
+    /** A local rotation of one bone, added over the listed clips; a ramp fades it in or out along a clip. */
+    public static final class Correction {
+        public final java.util.Set<String> clips;
+        public final String bone;
+        public final float ax, ay, az, angle;
+        public final Map<String, String> ramp;
+
+        Correction(JsonObject o) {
+            java.util.Set<String> c = new java.util.HashSet<>();
+            o.getAsJsonArray("clips").forEach(e -> c.add(e.getAsString()));
+            clips = c;
+            bone = o.get("bone").getAsString();
+            var a = o.getAsJsonArray("axis");
+            float x = a.get(0).getAsFloat(), y = a.get(1).getAsFloat(), z = a.get(2).getAsFloat();
+            float l = (float) Math.sqrt(x * x + y * y + z * z);
+            ax = x / l; ay = y / l; az = z / l;
+            angle = (float) Math.toRadians(o.get("angle").getAsDouble());
+            Map<String, String> r = new java.util.HashMap<>();
+            if (o.has("ramp")) {
+                o.getAsJsonObject("ramp").entrySet().forEach(e -> r.put(e.getKey(), e.getValue().getAsString()));
+            }
+            ramp = r;
+        }
+
+        /** Weight of the correction at this time of the clip (1, or a ramp in / out). */
+        public float weight(String clip, float time, float duration) {
+            String r = ramp.get(clip);
+            float f = duration > 0.0F ? Math.min(1.0F, Math.max(0.0F, time / duration)) : 1.0F;
+            return "in".equals(r) ? f : "out".equals(r) ? 1.0F - f : 1.0F;
+        }
+    }
 
     private CreatureSpecies(String id, JsonObject o) {
         this.id = id;
@@ -93,10 +131,28 @@ public final class CreatureSpecies {
         variants = Collections.unmodifiableList(v);
         variantWeights = Collections.unmodifiableList(w);
         aquatic = o.has("aquatic") && o.get("aquatic").getAsBoolean();
+        behavior = o.has("behavior") ? o.getAsJsonObject("behavior") : new JsonObject();
+        speedFactor = (float) dbl(o, "speed_factor", 1.0);
+        java.util.List<Correction> cs = new java.util.ArrayList<>();
+        if (o.has("corrections")) {
+            for (JsonElement e : o.getAsJsonArray("corrections")) {
+                cs.add(new Correction(e.getAsJsonObject()));
+            }
+        }
+        corrections = Collections.unmodifiableList(cs);
     }
 
     public float duration(String clip) {
         return clips.getOrDefault(clip, 0.0F);
+    }
+
+    public boolean has(String clip) {
+        return clip != null && !clip.isEmpty() && clips.containsKey(clip);
+    }
+
+    /** The behaviour's movement kind: ground (default), swim, hover, glide (perches and glides) or flyer (walks and flies). */
+    public String move() {
+        return behavior.has("move") ? behavior.get("move").getAsString() : aquatic ? "swim" : "ground";
     }
 
     public static CreatureSpecies get(String id) {

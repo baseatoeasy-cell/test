@@ -753,7 +753,7 @@ def carvers():
                                "selenian_soil", "lunar_coal_ore")]})
 
 
-def biome(name, precipitation, temperature, downfall, sky, fog, water, water_fog, grass, foliage, feats, particle=None, music=None):
+def biome(name, precipitation, temperature, downfall, sky, fog, water, water_fog, grass, foliage, feats, particle=None, music=None, spawners=None):
     effects = {"sky_color": sky, "fog_color": fog, "water_color": water, "water_fog_color": water_fog,
                "grass_color": grass, "foliage_color": foliage,
                "mood_sound": {"sound": "minecraft:ambient.cave", "tick_delay": 6000, "block_search_extent": 8, "offset": 2.0}}
@@ -764,7 +764,23 @@ def biome(name, precipitation, temperature, downfall, sky, fog, water, water_fog
     write(os.path.join(DATA, "worldgen", "biome", name + ".json"), {
         # v2.15.0 (Alexandre): only day and night on the moon - no rain nor snow, one mild temperature everywhere
         "has_precipitation": False, "temperature": 0.8, "downfall": 0.0, "effects": effects,
-        "spawners": {}, "spawn_costs": {}, "carvers": CARVERS, "features": feats})
+        "spawners": spawners or {}, "spawn_costs": {}, "carvers": CARVERS, "features": feats})
+
+
+# v2.18.0: the Vale's fauna from the sheets (05-Reglages-initiaux.json): herds of Valcornes on the meadows, a lone
+# Lynx now and then, Echassiers by the shallows, schools of Deux-Rames along the banks and of jade fish in the rivers.
+# The Plieurs (canopy), Oriflammes (air), Sonde-roches (galleries) and the Dragon (one per territory) come from ValLife.
+VALE_SPAWNS = {
+    "creature": [
+        {"type": f"{MOD}:valcorne", "weight": 10, "minCount": 3, "maxCount": 6},
+        {"type": f"{MOD}:lynx_du_val", "weight": 2, "minCount": 1, "maxCount": 1},
+        {"type": f"{MOD}:echassier_ilun", "weight": 4, "minCount": 1, "maxCount": 2},
+    ],
+    "water_ambient": [
+        {"type": f"{MOD}:deux_rames", "weight": 10, "minCount": 3, "maxCount": 6},
+        {"type": f"{MOD}:poisson_de_jade", "weight": 15, "minCount": 6, "maxCount": 10},
+    ],
+}
 
 
 def biomes():
@@ -773,7 +789,7 @@ def biomes():
           features(s2=["vale_lava_to_water"], s6=["lunar_coal_ore", "ancient_debris", "behemoth_ore", "heliorite_ore", "selenite_ore"],
                    s7=["selenite_lichen", "vale_cave_floor", "vale_cave_ceiling", "vale_cave_spikes", "vale_cave_tree"],
                    s9=["jade_giant", "jade_tree", "vale_grass", "vale_tall_plants", "vale_flowers", "vale_water_plants", "vale_moon_pearls"]),
-          music="minecraft:music.overworld.cherry_grove")  # v2.11.0: the Vale has its music (it rises at the arrival)
+          music="minecraft:music.overworld.cherry_grove", spawners=VALE_SPAWNS)  # v2.11.0: the Vale has its music (it rises at the arrival)
     biome("regolith_seas", False, 0.9, 0.0, 0xB19EBF, 0xE3B18E, 0x9B6BFF, 0x3A2070, 0x8A78A8, 0x8E5CD6,
           features(s2=["vale_lava_to_water", "crescent_geode"], s6=["lunar_coal_ore", "ancient_debris", "behemoth_ore", "heliorite_ore", "lunar_silver_ore"],
                    s7=["crescent_cave_floor", "crescent_cave_ceiling", "crescent_cave_spikes"], s9=["crescent_sand_bank", "crescent_reef", "crescent_reef_glow", "lunar_vent", "crescent_tree", "violet_tuft",

@@ -235,6 +235,7 @@ public final class BifrostTravel {
             return;
         }
         long now = server.overworld().getGameTime();
+        firstSteps(server, now);
         CHARGES.values().removeIf(c -> now - c.seen > 4); // left the beam
         MUST_LEAVE.values().removeIf(t -> now - t > 4);
         Iterator<Map.Entry<UUID, Ascent>> it = ASCENTS.entrySet().iterator();
@@ -360,6 +361,47 @@ public final class BifrostTravel {
         if (descent.toMoon) {
             BMNetwork.bifrost(player, 2); // the title of Behemoon, in the mod's lettering
             dev.behemothmoon.advancement.ModTriggers.award(player, "behemoon");
+            STEPS.put(player.getUUID(), new Steps(descent.altar, player.server.overworld().getGameTime()));
+        }
+    }
+
+    /** v2.18.0: who landed on Behemoon and has not yet walked off the altar (for Paliers' Ascendant). */
+    private record Steps(BlockPos altar, long landed) {
+    }
+
+    private static final Map<UUID, Steps> STEPS = new java.util.HashMap<>();
+
+    /**
+     * v2.18.0 (Alexandre): Ascendant only once the traveller has truly set foot on Behemoon - the title has gone (6 s),
+     * they walked off the altar (3.5 blocks from its centre) and stand on the ground. Then Paliers is told
+     * (dev.behemoon.paliers.logic.AstralTiers.firstSteps), which gives the tier to a Legend; nothing without Paliers.
+     */
+    private static void firstSteps(MinecraftServer server, long now) {
+        if (STEPS.isEmpty()) {
+            return;
+        }
+        Iterator<Map.Entry<UUID, Steps>> it = STEPS.entrySet().iterator();
+        while (it.hasNext()) {
+            Map.Entry<UUID, Steps> e = it.next();
+            ServerPlayer player = server.getPlayerList().getPlayer(e.getKey());
+            if (player == null || !Behemoon.is(player.level())) {
+                it.remove();
+                continue;
+            }
+            Steps st = e.getValue();
+            double dx = player.getX() - (st.altar.getX() + 0.5);
+            double dz = player.getZ() - (st.altar.getZ() + 0.5);
+            if (now - st.landed < 120 || !player.onGround() || dx * dx + dz * dz < 3.5 * 3.5) {
+                continue;
+            }
+            it.remove();
+            try {
+                Class.forName("dev.behemoon.paliers.logic.AstralTiers").getMethod("firstSteps", ServerPlayer.class).invoke(null, player);
+            } catch (ClassNotFoundException | NoSuchMethodException absent) {
+                // no Paliers (or an older one): nothing to give
+            } catch (ReflectiveOperationException | RuntimeException | LinkageError err) {
+                BehemothMoon.LOGGER.warn("Behemoth Moon: Paliers' Ascendant could not be given ({})", err.toString());
+            }
         }
     }
 

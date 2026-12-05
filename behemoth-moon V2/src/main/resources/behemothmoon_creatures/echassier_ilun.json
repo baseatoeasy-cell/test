@@ -7,6 +7,76 @@
   "idle": "veille",
   "walk": "marche-gue",
   "walk_speed": 0.496,
+  "behavior": {
+    "move": "flyer",
+    "wade": true,
+    "persistent": true,
+    "rests_at_night": true,
+    "action_interval": 140,
+    "actions": [
+      {
+        "seq": [
+          "picore"
+        ],
+        "weight": 6,
+        "when": [
+          "water",
+          "twilight"
+        ]
+      },
+      {
+        "seq": [
+          "picore"
+        ],
+        "weight": 2,
+        "when": [
+          "water"
+        ]
+      },
+      {
+        "seq": [
+          "lisse-plumes"
+        ],
+        "weight": 2,
+        "when": [
+          "dry"
+        ]
+      },
+      {
+        "seq": [
+          "perche*"
+        ],
+        "hold": [
+          8,
+          25
+        ],
+        "weight": 2,
+        "when": [
+          "dry"
+        ]
+      },
+      {
+        "seq": [
+          "perche*"
+        ],
+        "hold": [
+          30,
+          90
+        ],
+        "weight": 6,
+        "when": [
+          "night"
+        ]
+      }
+    ],
+    "flee": {
+      "radius": 10,
+      "near": 4,
+      "alert": "alerte",
+      "fly": true,
+      "distance": 14
+    }
+  },
   "sheet": "Echassier d'Ilun v0.1: no HP in the sheet (10 = test), hitbox 0.8 x 2.0 (test), wading walk 0.62 block / 1.25 s",
   "model": "echassier_ilun",
   "clips": {

@@ -3,10 +3,13 @@
   "height": 0.9,
   "health": 4,
   "speed": 0.15,
-  "category": "creature",
+  "category": "ambient",
   "idle": "flotte",
   "walk": "derive",
   "walk_speed": 0.5,
+  "behavior": {
+    "move": "hover"
+  },
   "sheet": "Oriflamme du Val v0.1: 4 HP, hitbox 0.7 x 0.9 (pouch), groups 2-4, 6-15 blocks above the ground",
   "model": "oriflamme_du_val",
   "clips": {

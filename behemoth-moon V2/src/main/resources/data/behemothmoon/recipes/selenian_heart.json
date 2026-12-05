@@ -2,41 +2,9 @@
   "conditions": [
     {
       "type": "behemothmoon:star_of_passage_recipe"
-    },
-    {
-      "type": "forge:mod_loaded",
-      "modid": "cataclysm"
-    },
-    {
-      "type": "forge:mod_loaded",
-      "modid": "create"
-    },
-    {
-      "type": "forge:mod_loaded",
-      "modid": "goldenwarden"
-    },
-    {
-      "type": "forge:mod_loaded",
-      "modid": "ars_nouveau"
-    },
-    {
-      "type": "forge:mod_loaded",
-      "modid": "mysticalagradditions"
-    },
-    {
-      "type": "forge:mod_loaded",
-      "modid": "mekanism"
-    },
-    {
-      "type": "forge:mod_loaded",
-      "modid": "ae2"
-    },
-    {
-      "type": "forge:mod_loaded",
-      "modid": "draconicevolution"
     }
   ],
-  "type": "minecraft:crafting_shaped",
+  "type": "behemothmoon:shaped_alternatives",
   "category": "misc",
   "pattern": [
     "IAG",
@@ -44,33 +12,73 @@
     "SCD"
   ],
   "key": {
-    "I": {
-      "item": "cataclysm:ignitium_block"
-    },
-    "A": {
-      "item": "create:mechanical_arm"
-    },
-    "G": {
-      "item": "goldenwarden:ancient_gold_block"
-    },
-    "W": {
-      "item": "ars_nouveau:wilden_tribute"
-    },
+    "I": [
+      {
+        "item": "cataclysm:ignitium_block"
+      },
+      {
+        "item": "minecraft:netherite_block"
+      }
+    ],
+    "A": [
+      {
+        "item": "create:mechanical_arm"
+      },
+      {
+        "item": "minecraft:conduit"
+      }
+    ],
+    "G": [
+      {
+        "item": "goldenwarden:ancient_gold_block"
+      },
+      {
+        "item": "minecraft:totem_of_undying"
+      }
+    ],
+    "W": [
+      {
+        "item": "ars_nouveau:wilden_tribute"
+      },
+      {
+        "item": "minecraft:dragon_breath"
+      }
+    ],
     "B": {
       "item": "behemothmoon:behemoth_block"
     },
-    "N": {
-      "item": "mysticalagradditions:insanium_block"
-    },
-    "S": {
-      "item": "mekanism:sps_casing"
-    },
-    "C": {
-      "item": "ae2:256k_crafting_storage"
-    },
-    "D": {
-      "item": "draconicevolution:awakened_draconium_block"
-    }
+    "N": [
+      {
+        "item": "mysticalagradditions:insanium_block"
+      },
+      {
+        "item": "minecraft:diamond_block"
+      }
+    ],
+    "S": [
+      {
+        "item": "mekanism:sps_casing"
+      },
+      {
+        "item": "minecraft:end_crystal"
+      }
+    ],
+    "C": [
+      {
+        "item": "ae2:256k_crafting_storage"
+      },
+      {
+        "item": "minecraft:recovery_compass"
+      }
+    ],
+    "D": [
+      {
+        "item": "draconicevolution:awakened_draconium_block"
+      },
+      {
+        "item": "minecraft:dragon_head"
+      }
+    ]
   },
   "result": {
     "item": "behemothmoon:selenian_heart"

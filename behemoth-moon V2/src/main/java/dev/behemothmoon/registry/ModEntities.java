@@ -141,6 +141,7 @@ public final class ModEntities {
                 net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 dev.behemothmoon.entity.BehemothDeepBurrower::checkNaturalSpawn,
                 net.minecraftforge.event.entity.SpawnPlacementRegisterEvent.Operation.REPLACE);
+        ModCreatures.placements(event);
     }
 
     public static void onAttributes(EntityAttributeCreationEvent event) {
