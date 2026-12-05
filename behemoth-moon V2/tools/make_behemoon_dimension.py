@@ -767,14 +767,14 @@ def biome(name, precipitation, temperature, downfall, sky, fog, water, water_fog
         "spawners": spawners or {}, "spawn_costs": {}, "carvers": CARVERS, "features": feats})
 
 
-# v2.18.0: the Vale's fauna from the sheets (05-Reglages-initiaux.json): herds of Valcornes on the meadows, a lone
+# v2.18.1: fewer Valcornes (Alexandre). v2.18.0: the Vale's fauna from the sheets (05-Reglages-initiaux.json): herds of Valcornes on the meadows, a lone
 # Lynx now and then, Echassiers by the shallows, schools of Deux-Rames along the banks and of jade fish in the rivers.
 # The Plieurs (canopy), Oriflammes (air), Sonde-roches (galleries) and the Dragon (one per territory) come from ValLife.
 VALE_SPAWNS = {
     "creature": [
-        {"type": f"{MOD}:valcorne", "weight": 10, "minCount": 3, "maxCount": 6},
+        {"type": f"{MOD}:valcorne", "weight": 5, "minCount": 2, "maxCount": 4},
         {"type": f"{MOD}:lynx_du_val", "weight": 2, "minCount": 1, "maxCount": 1},
-        {"type": f"{MOD}:echassier_ilun", "weight": 4, "minCount": 1, "maxCount": 2},
+        {"type": f"{MOD}:echassier_ilun", "weight": 5, "minCount": 1, "maxCount": 2},
     ],
     "water_ambient": [
         {"type": f"{MOD}:deux_rames", "weight": 10, "minCount": 3, "maxCount": 6},

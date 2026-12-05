@@ -672,6 +672,12 @@ public final class SkyShots {
             }
             // a jade tree, and the gallery: a block of stone with a lit corridor
             command(server, String.format("place feature behemothmoon:behemoon/jade_tree %d %d %d", bx - 10, y, bz - 6));
+            // v2.18.1: a great jade with its den (forced by -Dbehemothmoon.den.always in this plan)
+            System.setProperty("behemothmoon.den.always", "true");
+            command(server, String.format(f, bx - 50, y - 1, bz - 16, bx - 25, y - 1, bz + 16, "behemothmoon:selenian_grass_block"));
+            command(server, String.format(f, bx - 50, y, bz - 16, bx - 25, y + 30, bz + 16, "air"));
+            command(server, String.format("place feature behemothmoon:behemoon/jade_giant %d %d %d", bx - 38, y, bz));
+            System.clearProperty("behemothmoon.den.always");
             command(server, String.format(f, bx - 22, y, bz + 8, bx - 12, y + 5, bz + 22, "behemothmoon:lunar_stone"));
             command(server, String.format(f, bx - 19, y, bz + 9, bx - 15, y + 2, bz + 21, "air"));
             command(server, String.format(f, bx - 17, y + 2, bz + 11, bx - 17, y + 2, bz + 19, "minecraft:light[level=12]"));
@@ -746,6 +752,8 @@ public final class SkyShots {
                 {"sky", new Vec3(x, y + 4, z - 6), 0.0F, -28.0F},
                 {"gallery", new Vec3(x - 17, y + 1.0, z + 9.6), 0.0F, 8.0F},
                 {"dragon", new Vec3(x + 10, y + 5, z + 4), 0.0F, 15.0F},
+                {"den", new Vec3(x - 22, y + 6, z), 90.0F, 18.0F},
+                {"den_back", new Vec3(x - 54, y + 6, z), -90.0F, 18.0F},
         };
         for (int round = 0; round < 3; round++) {
             int r = round;

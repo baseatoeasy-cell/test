@@ -1413,6 +1413,10 @@ public final class CreatureBrain {
         @Override
         public void tick() {
             ticks++;
+            if (to == null) {
+                // landed during the previous tick: the goal ends at its next check
+                return;
+            }
             m.steer(to.add(0.0, 0.2, 0.0), 3.0, 8.0F);
             if (m.position().distanceTo(to) < 1.0 || (ticks > 10 && m.verticalCollision && m.getDeltaMovement().y <= 0.0)) {
                 m.setAirborne(false);
@@ -1474,6 +1478,9 @@ public final class CreatureBrain {
         @Override
         public void tick() {
             ticks++;
+            if (log == null) {
+                return;
+            }
             Vec3 c = Vec3.atBottomCenterOf(log);
             if (m.position().multiply(1, 0, 1).distanceTo(c.multiply(1, 0, 1)) < 1.6) {
                 m.getMoveControl().setWantedPosition(c.x, m.getY() + 1.0, c.z, m.walkModifier());

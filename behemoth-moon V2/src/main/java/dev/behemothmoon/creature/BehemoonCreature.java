@@ -316,6 +316,12 @@ public class BehemoonCreature extends PathfinderMob {
         return super.onClimbable();
     }
 
+    /** v2.18.1 - the swimmers spawn in the water (a plain mob refuses any liquid in its box: no fish ever spawned). */
+    @Override
+    public boolean checkSpawnObstruction(net.minecraft.world.level.LevelReader level) {
+        return swimmer() ? level.isUnobstructed(this) : super.checkSpawnObstruction(level);
+    }
+
     @Override
     public boolean removeWhenFarAway(double distance) {
         return !baseSpecies().behavior.has("persistent") && !hasCustomName();

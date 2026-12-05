@@ -46,11 +46,11 @@ public final class ValLife {
                 continue;
             }
             RandomSource r = level.random;
-            switch (r.nextInt(4)) {
+            // v2.18.1: the Jade Dragons live in the dens generated with one great jade in four (GiantJadeTreeFeature)
+            switch (r.nextInt(3)) {
                 case 0 -> plieurs(level, player, r);
                 case 1 -> oriflammes(level, player, r);
-                case 2 -> sondes(level, player, r);
-                default -> dragon(level, player, r);
+                default -> sondes(level, player, r);
             }
         }
     }

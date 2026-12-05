@@ -74,6 +74,11 @@ public class GiantJadeTreeFeature extends Feature<NoneFeatureConfiguration> {
             }
         }
 
+        // v2.18.1 (Alexandre): one great jade in four keeps a den among its roots, and its Jade Dragon
+        if (random.nextInt(4) == 0 || Boolean.getBoolean("behemothmoon.den.always")) {
+            den(level, origin, random, base);
+        }
+
         // great branches, each with its cloud of leaves
         int branches = 5 + random.nextInt(4);
         for (int i = 0; i < branches; i++) {
@@ -97,6 +102,86 @@ public class GiantJadeTreeFeature extends Feature<NoneFeatureConfiguration> {
         Vec3 top = tree.centre(height, height, leanX, leanZ);
         tree.canopy(top.add(0, 1.0, 0), 5.5 + random.nextDouble() * 1.5, 3.2 + random.nextDouble());
         return true;
+    }
+
+    /**
+     * A hollow dug under the flare of the trunk on one side, roofed and walled by roots, open toward the outside:
+     * floor of jade moss, a few lumen crystals in the roof, the dragon lying there (its anchor = the den).
+     */
+    private static void den(WorldGenLevel level, BlockPos origin, RandomSource random, double base) {
+        double a = random.nextDouble() * Math.PI * 2.0;
+        double dx = Math.cos(a), dz = Math.sin(a);
+        double cx = origin.getX() + 0.5 + dx * (base + 3.5), cz = origin.getZ() + 0.5 + dz * (base + 3.5);
+        double cy = origin.getY() - 0.5;
+        double rh = 5.0, rv = 3.6;
+        BlockState air = net.minecraft.world.level.block.Blocks.AIR.defaultBlockState();
+        BlockState root = BehemoonBlocks.JADE_LOG.get().defaultBlockState();
+        BlockState moss = dev.behemothmoon.registry.MoonSets.JADE_MOSS.get().defaultBlockState();
+        BlockState light = BehemoonBlocks.LUMEN_CRYSTAL.get().defaultBlockState();
+        int ir = (int) Math.ceil(rh * 1.4);
+        int iv = (int) Math.ceil(rv * 1.4);
+        for (int x = -ir; x <= ir; x++) {
+            for (int z = -ir; z <= ir; z++) {
+                for (int y = -iv; y <= iv; y++) {
+                    BlockPos p = BlockPos.containing(cx + x, cy + y, cz + z);
+                    if (Math.abs(p.getX() - origin.getX()) > REACH || Math.abs(p.getZ() - origin.getZ()) > REACH || level.isOutsideBuildHeight(p)) {
+                        continue;
+                    }
+                    double ox = p.getX() + 0.5 - cx, oy = p.getY() + 0.5 - cy, oz = p.getZ() + 0.5 - cz;
+                    double e = Math.sqrt((ox * ox + oz * oz) / (rh * rh) + oy * oy / (rv * rv));
+                    double hl = Math.sqrt(ox * ox + oz * oz);
+                    double front = hl < 1.0E-3 ? 0.0 : (ox * dx + oz * dz) / hl;
+                    boolean floor = oy < -rv * 0.55;
+                    if (e < 1.0 && !floor) {
+                        // dug under the ground; above it, the trunk's flare and the roots stay as pillars
+                        if (oy < 0.5 || !level.getBlockState(p).is(BlockTags.LOGS)) {
+                            level.setBlock(p, air, 2);
+                        }
+                    } else if (e < 1.0 && floor) {
+                        level.setBlock(p, moss, 2);
+                    } else if (e < 1.3 && oy > -0.5 && front < 0.45) {
+                        // roof and back wall of roots; the front stays open
+                        BlockState here = level.getBlockState(p);
+                        if (free(here) || here.is(BlockTags.DIRT)) {
+                            level.setBlock(p, random.nextInt(9) == 0 && oy > rv * 0.6 ? light : root, 2);
+                        }
+                    }
+                }
+            }
+        }
+        // the way out: the ground in front is lowered to the floor of the den
+        for (double s = rh * 0.6; s <= rh + 4.0; s += 0.5) {
+            for (int w = -2; w <= 2; w++) {
+                double px = cx + dx * s - dz * w, pz = cz + dz * s + dx * w;
+                BlockPos col = BlockPos.containing(px, cy, pz);
+                if (Math.abs(col.getX() - origin.getX()) > REACH || Math.abs(col.getZ() - origin.getZ()) > REACH) {
+                    continue;
+                }
+                int floorY = (int) Math.floor(cy - rv * 0.55) + 1 + (int) Math.max(0, (s - rh) * 0.8);
+                for (int y = floorY; y < floorY + 4; y++) {
+                    BlockPos q = new BlockPos(col.getX(), y, col.getZ());
+                    if (!level.getBlockState(q).is(BlockTags.LOGS)) {
+                        level.setBlock(q, air, 2);
+                    }
+                }
+            }
+        }
+        // the dragon of this tree
+        try {
+            var type = dev.behemothmoon.registry.ModCreatures.TYPES.get("dragon_de_jade").get();
+            dev.behemothmoon.creature.BehemoonCreature dragon = type.create(level.getLevel());
+            if (dragon != null) {
+                BlockPos at = BlockPos.containing(cx, Math.floor(cy - rv * 0.55) + 1, cz);
+                dragon.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, (float) Math.toDegrees(Math.atan2(dz, dx)) - 90.0F, 0.0F);
+                dragon.home = at;
+                dragon.setPersistenceRequired();
+                dragon.finalizeSpawn(level, level.getCurrentDifficultyAt(at), net.minecraft.world.entity.MobSpawnType.STRUCTURE, null, null);
+                level.addFreshEntityWithPassengers(dragon);
+                dev.behemothmoon.BehemothMoon.LOGGER.info("Behemoth Moon: jade dragon den at {}", at);
+            }
+        } catch (RuntimeException ex) {
+            dev.behemothmoon.BehemothMoon.LOGGER.warn("Behemoth Moon: no dragon in the den at {}", origin, ex);
+        }
     }
 
     private static boolean free(BlockState state) {
