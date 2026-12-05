@@ -707,13 +707,16 @@ public final class SkyShots {
             server.executeBlocking(() -> {
                 ServerLevel moon = server.getLevel(Behemoon.LEVEL);
                 int n = 0;
-                for (int dx = -2; dx <= 2 && n < 3; dx += 2) {
-                    int tx = (int) Math.floor(x - 10 + dx);
-                    int tz = (int) Math.floor(z - 6 + dx * 0.5);
-                    int top = moon.getHeight(Heightmap.Types.MOTION_BLOCKING, tx, tz);
-                    if (moon.getBlockState(new BlockPos(tx, top - 1, tz)).is(net.minecraft.tags.BlockTags.LEAVES)) {
-                        command(server, String.format(sum, "plieur_de_cime", tx + 0.5, (double) top, tz + 0.5, ""));
-                        n++;
+                for (int dx = -4; dx <= 4 && n < 3; dx++) {
+                    for (int dz = -4; dz <= 4 && n < 3; dz += 3) {
+                        int tx = (int) Math.floor(x - 10 + dx);
+                        int tz = (int) Math.floor(z - 6 + dz);
+                        int top = moon.getHeight(Heightmap.Types.MOTION_BLOCKING, tx, tz);
+                        if (top > y + 2 && moon.getBlockState(new BlockPos(tx, top - 1, tz)).is(net.minecraft.tags.BlockTags.LEAVES)) {
+                            command(server, String.format(sum, "plieur_de_cime", tx + 0.5, (double) top, tz + 0.5, ""));
+                            n++;
+                            dx += 2;
+                        }
                     }
                 }
                 log("habitat: " + n + " plieurs on the canopy");
@@ -737,7 +740,7 @@ public final class SkyShots {
                     yaw = (Float) cam[2];
                     pitch = (Float) cam[3];
                     aiming = true;
-                    return teleport(mc2, (Vec3) cam[1]) ? 60 : 1;
+                    return teleport(mc2, (Vec3) cam[1]) ? (r == 0 ? 160 : 60) : 1;
                 });
                 STEPS.add(mc2 -> shot(mc2, "habitat_" + cam[0] + "_" + r));
             }
@@ -755,6 +758,37 @@ public final class SkyShots {
             });
             STEPS.add(mc2 -> shot(mc2, "habitat_" + cam[0] + "_night"));
         }
+        // the pose corrections at work: a Valcorne grazing (muzzle on the grass), the Dragon gliding (wings spread)
+        STEPS.add(mc2 -> setTime(mc2, BASE_DAY + 6000));
+        double sx = x + 16, sz = z - 16;
+        STEPS.add(mc2 -> {
+            command(server, String.format(sum, "valcorne", sx, (double) y, sz, ",NoAI:1b,Rotation:[90f,0f],Variant:\"valcorne_male\""));
+            command(server, String.format(sum, "dragon_de_jade", sx, y + 6.0, sz + 8, ",NoAI:1b,NoGravity:1b,Rotation:[0f,0f]"));
+            command(server, String.format("execute positioned %.2f %d %.2f run behemothmoon creature play \"broute\"", sx, y, sz));
+            command(server, String.format("execute positioned %.2f %.2f %.2f run behemothmoon creature play \"plane\"", sx, y + 6.0, sz + 8));
+            return 60;
+        });
+        STEPS.add(mc2 -> {
+            yaw = 0.0F;
+            pitch = 5.0F;
+            aiming = true;
+            return teleport(mc2, new Vec3(sx, y + 1.0, sz - 5.5)) ? 60 : 1;
+        });
+        STEPS.add(mc2 -> shot(mc2, "habitat_graze_profile"));
+        STEPS.add(mc2 -> {
+            yaw = 0.0F;
+            pitch = 89.0F;
+            aiming = true;
+            return teleport(mc2, new Vec3(sx, y + 16.0, sz + 8)) ? 60 : 1;
+        });
+        STEPS.add(mc2 -> shot(mc2, "habitat_dragon_glide_top"));
+        STEPS.add(mc2 -> {
+            yaw = 180.0F;
+            pitch = 5.0F;
+            aiming = true;
+            return teleport(mc2, new Vec3(sx, y + 6.5, sz + 17)) ? 60 : 1;
+        });
+        STEPS.add(mc2 -> shot(mc2, "habitat_dragon_glide_front"));
         STEPS.add(mc2 -> {
             // where each one is, what it plays: the log tells what the shots cannot
             server.executeBlocking(() -> {
