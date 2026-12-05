@@ -273,18 +273,22 @@ public class BehemoonCreature extends PathfinderMob {
         }
     }
 
+    /** The swimmers suffocate out of the water (15 s), like the fish. */
     @Override
-    protected void handleAirSupply(int air) {
-        if (swimmer() && isAlive() && !isInWaterOrBubble()) {
+    public void baseTick() {
+        int air = getAirSupply();
+        super.baseTick();
+        if (!swimmer() || level().isClientSide) {
+            return;
+        }
+        if (isAlive() && !isInWaterOrBubble()) {
             setAirSupply(air - 1);
             if (getAirSupply() == -20) {
                 setAirSupply(0);
                 hurt(damageSources().drown(), 2.0F);
             }
-        } else if (swimmer()) {
-            setAirSupply(300);
         } else {
-            super.handleAirSupply(air);
+            setAirSupply(300);
         }
     }
 
@@ -401,7 +405,7 @@ public class BehemoonCreature extends PathfinderMob {
         }
         lockedYaw = Float.isNaN(yaw) ? getYRot() : yaw;
         stepEnd = 0;
-        nextStep();
+        advanceStep();
     }
 
     public boolean busy() {
@@ -419,7 +423,7 @@ public class BehemoonCreature extends PathfinderMob {
         return (level().getGameTime() - clipStart()) / 20.0F;
     }
 
-    private void nextStep() {
+    private void advanceStep() {
         Step st = steps.poll();
         if (st == null) {
             stepEnd = 0;
@@ -435,7 +439,7 @@ public class BehemoonCreature extends PathfinderMob {
             return;
         }
         if (level().getGameTime() >= stepEnd) {
-            nextStep();
+            advanceStep();
         }
         if (!Float.isNaN(lockedYaw)) {
             navigation.stop();

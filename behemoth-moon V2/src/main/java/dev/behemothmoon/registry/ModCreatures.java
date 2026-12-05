@@ -101,7 +101,7 @@ public final class ModCreatures {
                         level.getFluidState(pos).is(net.minecraft.tags.FluidTags.WATER) && depth(level, pos) <= 3, replace);
                 case "poisson_de_jade" -> event.register(type.get(), water, floor, (t, level, reason, pos, random) ->
                         level.getFluidState(pos).is(net.minecraft.tags.FluidTags.WATER) && level.getFluidState(pos.above()).is(net.minecraft.tags.FluidTags.WATER), replace);
-                default -> event.register(type.get(), net.minecraft.world.entity.SpawnPlacements.Type.NO_RESTRICTION, surface,
+                default -> event.register(type.get(), net.minecraft.world.entity.SpawnPlacements.Type.NO_RESTRICTIONS, surface,
                         (t, level, reason, pos, random) -> true, replace);
             }
         });
