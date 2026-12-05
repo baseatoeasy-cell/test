@@ -170,9 +170,6 @@ public class BehemoonCreature extends PathfinderMob {
             setPathfindingMalus(net.minecraft.world.level.pathfinder.BlockPathTypes.WATER, 0.0F);
             setPathfindingMalus(net.minecraft.world.level.pathfinder.BlockPathTypes.WATER_BORDER, 0.0F);
         }
-        if ("glide".equals(move)) {
-            setPathfindingMalus(net.minecraft.world.level.pathfinder.BlockPathTypes.LEAVES, 0.0F);
-        }
         return super.createNavigation(level);
     }
 
