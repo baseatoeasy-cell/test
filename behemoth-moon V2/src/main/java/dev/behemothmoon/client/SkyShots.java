@@ -722,7 +722,7 @@ public final class SkyShots {
                         }
                     }
                 }
-                tops.sort(java.util.Comparator.comparingInt(BlockPos::getY).reversed());
+                tops.sort((p1, p2) -> p2.getY() - p1.getY());
                 for (BlockPos q : tops) {
                     if (n >= 3) {
                         break;
