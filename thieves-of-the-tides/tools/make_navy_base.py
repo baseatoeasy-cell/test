@@ -94,6 +94,7 @@ class Build:
         self.names = dict(pal)
         self.ids = {v: k for k, v in pal.items()}
         self.markers = []
+        self.cell_cells = {}
 
     def name(self, x, y, z):
         if 0 <= x < self.W and 0 <= y < self.H and 0 <= z < self.L:
@@ -120,6 +121,35 @@ class Build:
         self.markers.append((x - CX, y - SEA, z - CZ, "#" + kind + ("[" + arg + "]" if arg else "")))
 
     # ------------------------------------------------------------------ fixes
+
+    def seal_sea(self):
+        """(05/12: Alexandre's trenches in the sea) The schematic's border is air all round, down to its bottom: below
+        the sea, every air block the open sea reaches (through air or water) is the sea."""
+        from collections import deque
+        W, L = self.W, self.L
+
+        def fluid(x, y, z):
+            n = self.name(x, y, z).split("[")[0]
+            return n == "minecraft:air" or n in ("minecraft:water", "minecraft:seagrass", "minecraft:tall_seagrass", "minecraft:kelp", "minecraft:kelp_plant")
+        seen, q = set(), deque()
+        for y in range(SEA):
+            for x in range(W):
+                q.extend([(x, y, 0), (x, y, L - 1)])
+            for z in range(L):
+                q.extend([(0, y, z), (W - 1, y, z)])
+        while q:
+            p = q.popleft()
+            x, y, z = p
+            if p in seen or not (0 <= x < W and 0 <= z < L and 0 <= y < SEA) or not fluid(x, y, z):
+                continue
+            seen.add(p)
+            q.extend([(x + 1, y, z), (x - 1, y, z), (x, y + 1, z), (x, y - 1, z), (x, y, z + 1), (x, y, z - 1)])
+        n = 0
+        for p in seen:
+            if self.name(*p) == "minecraft:air":
+                self.set(*p, "minecraft:water[level=0]")
+                n += 1
+        return n
 
     def repair_cell(self):
         """The cell broken by an explosion: middle floor, lower right row, the first cell (x 94..100): its floor, door,
@@ -297,11 +327,194 @@ class Build:
             heads.append(((x, y, z), spot, kind))
             if kind == "wall":
                 rings[0 if y >= 49 else 1].append(spot)
-        for ring, spots in rings.items():
-            spots.sort(key=lambda s: math.atan2(s[2] - 50, s[0] - CX))
-            for i, s in enumerate(spots):
-                self.mark(*s, "patrol", "%d,%d" % (ring, i))
+        self.wall_spots = rings[0] + rings[1]
         return heads
+
+    # ------------------------------------------------------------------ (05/12) the life of the fortress
+
+    ROOMS = {
+        # kind: [(y, x0, x1, z0, z1)] -- what the seats of these rooms are for
+        "eat": [(44, 28, 47, 34, 65), (44, 104, 124, 33, 67)],             # the two mess halls (and the kitchen's table)
+        "study": [(58, 84, 105, 17, 34), (68, 84, 99, 19, 33)],            # the two classrooms
+        "read": [(58, 47, 69, 16, 54), (58, 84, 105, 36, 54), (68, 53, 68, 36, 51)],   # the library, the study, the clerks' office
+        "meet": [(68, 84, 99, 36, 49)],                                    # the war room
+    }
+    WORKSHOP = (48, 84, 105, 16, 56)
+
+    def chair_yaw(self, x, y, z):
+        n = self.name(x, y, z)
+        if "facing=" not in n:
+            return 0
+        f = n.split("facing=")[1].split(",")[0].split("]")[0]
+        return YAW[OPP[f]] if n.startswith("cfm:") else YAW[f]
+
+    def sky(self, x, y, z):
+        return all(self.passable(x, yy, z) for yy in range(y, min(self.H, y + 30)))
+
+    def life(self, wall_spots):
+        """Where the garrison lives: the seats of the mess halls, the classrooms, the library and the war room, the
+        teachers' chairs, the dummies of the training ground, the workbenches of the armoury, the stoves, the beds of the
+        dormitories, the benches of the courtyard; who lives there (residents, cooks, teachers); the rounds of the
+        ramparts and of the prison's floors and who walks them; the gunners of the walls."""
+        acts = Counter()
+        chairs_used = set()
+
+        def act(x, y, z, kind, yaw):
+            self.mark(x, y, z, "act", "%s,%d" % (kind, yaw))
+            acts[kind] += 1
+        for kind, rooms in self.ROOMS.items():
+            lists = []
+            for (y, x0, x1, z0, z1) in rooms:
+                chairs = [(x, y, z) for x in range(x0, x1 + 1) for z in range(z0, z1 + 1)
+                          if any(k in self.name(x, y, z) for k in ("_chair", "sofa", "park_bench"))
+                          and (kind == "eat" or "bench" not in self.name(x, y, z))]
+                if not chairs:
+                    continue
+                if kind == "study":
+                    # the teacher stands before his desk (the row of desks facing the class), facing his pupils; they
+                    # take the seats nearest him first
+                    desks = [(x, z) for x in range(x0, x1 + 1) for z in range(z0, z1 + 1) if "_desk" in self.name(x, y, z)]
+                    if desks:
+                        dx_ = sorted(d[0] for d in desks)[len(desks) // 2]
+                        dz_ = min(d[1] for d in desks)
+                        t = next(((dx_, y, dz_ - k) for k in (1, 2) if self.standable(dx_, y, dz_ - k)), None)
+                        if t:
+                            act(*t, "teach", 180)
+                            chairs = [c for c in chairs if c[2] < dz_ - 1]          # not behind the teacher's desk
+                            chairs.sort(key=lambda c: (c[0] - t[0]) ** 2 + (c[2] - t[2]) ** 2)
+                lists.append(chairs)
+            # the classes fill side by side (a pupil for one, a pupil for the other...); the rest room by room
+            order = [c for k in range(max(map(len, lists), default=0)) for l in lists for c in l[k:k + 1]] if kind == "study" else [c for l in lists for c in l]
+            for c in order:
+                act(*c, kind, self.chair_yaw(*c))
+                chairs_used.add(c)
+        # the dummies of the training ground (a target, a hay bale on it): a man before each, facing it
+        for y in range(SEA, self.H):
+            for z in range(self.L):
+                for x in range(self.W):
+                    if "target" in self.name(x, y, z) and "hay_block" in self.name(x, y + 1, z):
+                        for dx, dz in ((0, -2), (0, 2), (2, 0), (-2, 0)):
+                            sy = next((yy for yy in (y - 1, y) if self.standable(x + dx, yy, z + dz)), None)
+                            if sy is not None:
+                                act(x + dx, sy, z + dz, "train", int(math.degrees(math.atan2(dx, -dz))) % 360)
+                                break
+        # the workbenches of the armoury and the stoves of the kitchen: a man at each, facing it, with his tool
+        y0, x0, x1, z0, z1 = self.WORKSHOP
+        tools = (("smithing_table", "minecraft:iron_ingot"), ("anvil", "minecraft:iron_ingot"), ("fletching_table", "minecraft:arrow"),
+                 ("cartography_table", "minecraft:map"))
+        for (x, y, z, kinds, what) in [(x, y0, z, tools, "work") for x in range(x0, x1 + 1) for z in range(z0, z1 + 1)] + \
+                [(x, 44, z, (("stove", "farmersdelight:skillet|minecraft:bowl"),), "cook") for x in range(100, 126) for z in range(30, 45)]:
+            prop = next((t for k, t in kinds if k in self.name(x, y, z)), None)
+            if prop is None:
+                continue
+            for dx, dz in DIRS.values():
+                if self.standable(x + dx, y, z + dz):
+                    self.mark(x + dx, y, z + dz, "act", "%s,%d,%s" % (what, int(math.degrees(math.atan2(dx, -dz))) % 360, prop))
+                    acts[what] += 1
+                    break
+        # the dormitories' beds; the benches of the courtyard, then men chatting in pairs in the courtyard
+        bid = [k for k, v in self.names.items() if v.startswith("minecraft:white_bed") and "part=head" in v]
+        ys, zs, xs = np.nonzero(np.isin(self.a, bid))
+        beds = [(x, y, z) for x, y, z in zip(xs.tolist(), ys.tolist(), zs.tolist()) if y >= SEA]
+        for b in beds:
+            act(*b, "sleep", 0)
+        for y in (42, 44):
+            for z in range(self.L):
+                for x in range(self.W):
+                    if "park_bench" in self.name(x, y, z) and (x, y, z) not in chairs_used:
+                        act(x, y, z, "lounge", self.chair_yaw(x, y, z))
+        yard = [(x, 44, z) for z in range(56, 92) for x in range(44, 110)
+                if all(self.standable(x + dx, 44, z) and self.sky(x + dx, 46, z) for dx in (-2, -1, 0, 1, 2, 3))
+                and all(self.standable(x, 44, z + dz) and self.sky(x, 46, z + dz) for dz in (-2, -1, 1, 2))]
+        pairs = []
+        for c in yard:
+            if all(abs(c[0] - p[0]) + abs(c[2] - p[2]) > 7 for p in pairs):
+                pairs.append(c)
+        for (x, y, z) in pairs[:7]:
+            act(x, y, z, "lounge", 90)                     # facing west, at his mate
+            act(x + 1, y, z, "lounge", 270)
+        # who lives there: residents (cooks and teachers among them), each with his bed
+        teach = sum(1 for m in self.markers if m[3].startswith("#act[teach"))
+        duties = ["cook"] * 3 + ["teach"] * teach + [""] * 20
+        for i, duty in enumerate(duties):
+            bx, by, bz = beds[(i * 4) % len(beds)]
+            self.mark(bx, by, bz, "resident", "%d,%s" % (i, duty))
+        n_res = len(duties)
+        routes = self.routes(wall_spots)
+        return acts, n_res, routes
+
+    def route_of(self, cells_ok, start, hy=2):
+        """The longest way through the walkable cells reached from start (two passes of a breadth-first walk), as
+        waypoints every few blocks."""
+        from collections import deque
+
+        def bfs(src):
+            prev, q = {src: None}, deque([src])
+            last = src
+            while q:
+                c = q.popleft()
+                last = c
+                x, y, z = c
+                for dx, dz in DIRS.values():
+                    for dy in (0, 1, -1):
+                        n = (x + dx, y + dy, z + dz)
+                        if n not in prev and cells_ok(*n) and abs(n[1] - start[1]) <= hy:
+                            prev[n] = c
+                            q.append(n)
+                            break
+            return last, prev
+        a, comp = bfs(start)
+        self.last_comp = set(comp)
+        b, prev = bfs(a)
+        path = [b]
+        while prev[path[-1]] is not None:
+            path.append(prev[path[-1]])
+        self.last_path = path
+        return path[::5] + ([path[-1]] if (len(path) - 1) % 5 else []), len(path)
+
+    def routes(self, wall_spots):
+        """The rounds: along each stretch of rampart (open to the sky, at the height of its guns), and along each floor
+        of the prison (its corridors, never into a cell). Half of the wall guns get a gunner of their own."""
+        out = []
+        used = set()
+        spots = sorted(wall_spots)
+        manned = []
+        for sp in spots:
+            if all(abs(sp[0] - m[0]) + abs(sp[2] - m[2]) > 11 or sp[1] != m[1] for m in manned):
+                manned.append(sp)
+        for sp in manned:
+            self.mark(*sp, "gunner", "post")
+        r = 0
+        for sp in spots:
+            if sp in used:
+                continue
+            ok = lambda x, y, z: self.standable(x, y, z) and self.sky(x, y + 2, z)
+            if not ok(*sp):
+                continue
+            pts, length = self.route_of(ok, sp)
+            covered = [w for w in spots if w in self.last_comp]
+            used |= set(covered)
+            if length < 12:
+                continue
+            for i, p in enumerate(pts):
+                self.mark(*p, "route", "w%d,%d" % (r, i))
+            for k in range(1 if length < 70 else 2):
+                self.mark(*pts[(k * len(pts)) // 2], "patroller", "w%d,%d" % (r, k))
+            out.append(("w%d" % r, length))
+            r += 1
+        # the prison: a round on each floor, from the guard's chair along the corridor
+        for floor, (y, chair) in enumerate(((33, (76, 33, 50)), (20, (76, 20, 50)), (7, (76, 7, 51)))):
+            start = next(((chair[0] + dx, y, chair[2] + dz) for dx, dz in ((0, 2), (0, -2), (2, 0), (-2, 0), (0, 3)) if self.standable(chair[0] + dx, y, chair[2] + dz)), None)
+            if start is None:
+                continue
+            ok = lambda x, yy, z, y=y: yy == y and self.standable(x, yy, z) and (x, z) not in self.cell_cells.get(y, set())
+            pts, length = self.route_of(ok, start, hy=0)
+            for i, p in enumerate(pts):
+                self.mark(*p, "route", "p%d,%d" % (floor, i))
+            for k in range(2):
+                self.mark(*pts[(k * len(pts)) // 2], "warden", "%d,%d" % (floor, k))
+            out.append(("p%d" % floor, length))
+        return out
 
     def seats(self):
         """The officers and commanders at their desks; the guards of the prison's floors."""
@@ -313,8 +526,8 @@ class Build:
             self.mark(x, y, z, "officer", str(chair(x, y, z)))
         for (x, y, z) in ((66, 58, 22), (66, 68, 39)):
             self.mark(x, y, z, "commander", str(chair(x, y, z)))
-        for (x, y, z), who in (((76, 33, 50), "swordsman"), ((76, 20, 50), "officer"), ((76, 7, 51), "commander")):
-            self.mark(x, y, z, "jailer", "%s,%d" % (who, chair(x, y, z)))
+        for rank, (x, y, z) in enumerate(((76, 33, 50), (76, 20, 50), (76, 7, 51))):
+            self.mark(x, y, z, "jailer", "%d,%d" % (rank, chair(x, y, z)))      # the prison's guards: the deeper, the higher
 
     def guards(self):
         """Swordsmen on the front stairs and at the pier behind."""
@@ -352,6 +565,7 @@ class Build:
                 if len(cell) >= 300:
                     continue                                 # not closed: the corridor
                 seen |= cell
+                self.cell_cells.setdefault(level, set()).update(cell)
                 free = sorted(p for p in cell if self.standable(p[0], level, p[1]))
                 if not free:
                     continue
@@ -468,6 +682,7 @@ def main():
     worldgen()
     b = Build()
     b.repair_cell()
+    sealed = b.seal_sea()
     b.office()
     b.office_furnish()
     walk = b.office_check()
@@ -475,6 +690,7 @@ def main():
     b.seats()
     g = b.guards()
     prisoners = b.prison()
+    acts, n_res, routes = b.life(b.wall_spots)
     beds = b.infirmary()
     loot = b.blocks_data()
     np_, nc, size = b.export()
@@ -483,6 +699,8 @@ def main():
                                                                                     dict(prisoners), beds, dict(loot)))
     print("markers", dict(kinds))
     print("office: %d squares where he can stand, %d over the way down" % walk)
+    print("life: acts %s, residents %d, routes %s" % (dict(acts), n_res, routes))
+    print("sea sealed: %d air blocks under the sea turned to water" % sealed)
     print("palette %d, columns %d, %d bytes" % (np_, nc, size))
     if "--map" in sys.argv:
         from PIL import Image

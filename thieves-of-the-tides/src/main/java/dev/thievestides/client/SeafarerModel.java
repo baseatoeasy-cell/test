@@ -184,6 +184,98 @@ public class SeafarerModel<T extends Mob & Seafarer> extends HumanoidModel<T> {
         }
     }
 
+    /** The arms and the head at a task of the fortress, looping with the time `a` (its phase differs from man to man). */
+    private void activity(int act, float a) {
+        switch (act) {
+            case dev.thievestides.entity.NavyEntity.ACT_EAT -> {
+                // the food to the mouth and back to the table, every two seconds; the other hand on the table
+                float c = (a % 40.0F) / 40.0F;
+                float up = c < 0.25F ? ease(c / 0.25F) : c < 0.5F ? 1.0F : c < 0.7F ? 1.0F - ease((c - 0.5F) / 0.2F) : 0.0F;
+                rightArm.xRot = Mth.lerp(up, -0.75F, -1.95F);
+                rightArm.yRot = Mth.lerp(up, -0.1F, 0.45F);
+                rightArm.zRot = 0.0F;
+                leftArm.xRot = -0.7F;
+                leftArm.yRot = 0.2F;
+                leftArm.zRot = 0.0F;
+                head.xRot = Mth.lerp(up, 0.35F, 0.05F) + Mth.sin(a * 0.9F) * up * 0.04F;
+                head.yRot *= 0.3F;
+            }
+            case dev.thievestides.entity.NavyEntity.ACT_READ -> {
+                // the book in both hands, the eyes down on it; a page turned now and then
+                float turn = Math.max(0.0F, Mth.sin(a * 0.04F) - 0.9F) * 8.0F;
+                rightArm.xRot = -0.95F;
+                rightArm.yRot = -0.35F;
+                rightArm.zRot = 0.0F;
+                leftArm.xRot = -0.95F + turn * 0.15F;
+                leftArm.yRot = 0.4F - turn * 0.5F;
+                leftArm.zRot = 0.0F;
+                head.xRot = 0.5F;
+                head.yRot = Mth.sin(a * 0.05F) * 0.12F;
+            }
+            case dev.thievestides.entity.NavyEntity.ACT_MEET -> {
+                // bent over the map on the war room's table, a finger on it, now and then pointing out a place
+                float point = Math.max(0.0F, Mth.sin(a * 0.035F) - 0.6F) * 2.5F;
+                rightArm.xRot = -0.8F - point * 0.45F;
+                rightArm.yRot = -0.15F + point * 0.25F;
+                rightArm.zRot = 0.0F;
+                leftArm.xRot = -0.65F;
+                leftArm.yRot = 0.35F;
+                leftArm.zRot = 0.0F;
+                head.xRot = 0.55F - point * 0.3F;
+                head.yRot = Mth.sin(a * 0.02F) * 0.25F;
+            }
+            case dev.thievestides.entity.NavyEntity.ACT_WORK -> {
+                // at the bench: the right hand works (the hammer's blows), the left holds the piece
+                float blow = Mth.sin(a * 0.3F);
+                rightArm.xRot = -1.25F + blow * 0.55F;
+                rightArm.yRot = -0.1F;
+                rightArm.zRot = 0.0F;
+                leftArm.xRot = -0.85F;
+                leftArm.yRot = 0.35F;
+                leftArm.zRot = 0.0F;
+                head.xRot = 0.55F;
+                head.yRot *= 0.2F;
+            }
+            case dev.thievestides.entity.NavyEntity.ACT_COOK -> {
+                // stirring the pan on the stove, the other hand on its handle
+                rightArm.xRot = -0.95F + Mth.cos(a * 0.25F) * 0.12F;
+                rightArm.yRot = -0.15F + Mth.sin(a * 0.25F) * 0.2F;
+                rightArm.zRot = 0.0F;
+                leftArm.xRot = -0.7F;
+                leftArm.yRot = 0.3F;
+                leftArm.zRot = 0.0F;
+                head.xRot = 0.45F;
+                head.yRot = Mth.sin(a * 0.03F) * 0.15F;
+            }
+            case dev.thievestides.entity.NavyEntity.ACT_TEACH -> {
+                // before the class: the pointer raised to the board, the eyes sweeping the rows, the left hand behind the back
+                float sweep = Mth.sin(a * 0.03F);
+                float raise = Math.max(0.0F, Mth.sin(a * 0.05F + 1.0F));
+                rightArm.xRot = -0.6F - raise * 1.3F;
+                rightArm.yRot = -0.2F + sweep * 0.35F;
+                rightArm.zRot = 0.0F;
+                leftArm.xRot = 0.45F;
+                leftArm.yRot = 0.0F;
+                leftArm.zRot = -0.15F;
+                head.yRot = sweep * 0.45F;
+                head.xRot = -0.05F;
+            }
+            case dev.thievestides.entity.NavyEntity.ACT_CHAT -> {
+                // standing at ease, the hands behind the back; now and then a gesture as he speaks
+                float talk = Math.max(0.0F, Mth.sin(a * 0.06F) - 0.55F) * 2.2F;
+                rightArm.xRot = Mth.lerp(talk, 0.4F, -0.9F + Mth.sin(a * 0.5F) * 0.15F);
+                rightArm.yRot = Mth.lerp(talk, 0.0F, -0.3F);
+                rightArm.zRot = Mth.lerp(talk, 0.15F, 0.0F);
+                leftArm.xRot = 0.4F;
+                leftArm.yRot = 0.0F;
+                leftArm.zRot = -0.15F;
+                head.xRot = Mth.sin(a * 0.11F) * 0.06F;
+            }
+            default -> {
+            }
+        }
+    }
+
     private static float key(float p, float t0, float t1, float a, float b) {
         return a + (b - a) * ease((p - t0) / (t1 - t0));
     }
@@ -344,6 +436,11 @@ public class SeafarerModel<T extends Mob & Seafarer> extends HumanoidModel<T> {
                 leftArm.yRot = rightArm.yRot + pose[4];
                 leftArm.zRot = rightArm.zRot + pose[5];
             }
+        }
+
+        // ---- (05/12) the garrison at its tasks: loops of the arms and the head (NavyEntity.ACT_*)
+        if (anim == 0 && !entity.isAggressive() && entity instanceof dev.thievestides.entity.NavyEntity ne && ne.activity() != 0) {
+            activity(ne.activity(), age + entity.getId() * 13.0F);
         }
 
         // ---- one-shot animations

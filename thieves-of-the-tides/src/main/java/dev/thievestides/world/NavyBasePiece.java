@@ -218,30 +218,6 @@ public class NavyBasePiece extends StructurePiece {
                     gun.setCrew(dev.thievestides.block.PirateCannonBlockEntity.Crew.NAVY);
                 }
             }
-            case "gunner" -> {
-                if ("post".equals(m.arg())) navy(level, ThievesTides.MARINE.get(), w, random.nextFloat() * 360.0F, NavyBase.ROLE_GUNNER, w);
-            }
-            case "patrol" -> {
-                String[] a = m.arg().split(",");
-                int ring = Integer.parseInt(a[0].trim()), i = Integer.parseInt(a[1].trim());
-                // a few men walk each round: one every so many points
-                if (i % (ring == 0 ? 6 : 5) == 0) {
-                    EntityType<? extends NavyEntity> type = i % 2 == 0 ? ThievesTides.NAVY_SWORDSMAN.get() : ThievesTides.MARINE.get();
-                    navy(level, type, w, random.nextFloat() * 360.0F, NavyBase.ROLE_PATROL + ring, w);
-                }
-            }
-            case "guard" -> navy(level, ThievesTides.NAVY_SWORDSMAN.get(), w, random.nextFloat() * 360.0F, NavyBase.ROLE_GUARD, w);
-            case "officer" -> navy(level, ThievesTides.NAVY_OFFICER.get(), w, yaw(m.arg()), NavyBase.ROLE_SEATED, w);
-            case "commander" -> navy(level, ThievesTides.NAVY_COMMANDER.get(), w, yaw(m.arg()), NavyBase.ROLE_SEATED, w);
-            case "jailer" -> {
-                String[] a = m.arg().split(",");
-                EntityType<? extends NavyEntity> type = switch (a[0]) {
-                    case "commander" -> ThievesTides.NAVY_COMMANDER.get();
-                    case "officer" -> ThievesTides.NAVY_OFFICER.get();
-                    default -> ThievesTides.NAVY_SWORDSMAN.get();
-                };
-                navy(level, type, w, yaw(a.length > 1 ? a[1] : "0"), NavyBase.ROLE_SEATED, w);
-            }
             case "prisoner" -> {
                 EntityType<? extends PirateEntity> type = switch (m.arg()) {
                     case "corsair" -> ThievesTides.GRAND_CORSAIR.get();
@@ -281,24 +257,12 @@ public class NavyBasePiece extends StructurePiece {
                 level.addFreshEntityWithPassengers(beast);
             }
             default -> {
+                // the men of the garrison (gunners, guards, officers, the prison's guards, the patrols, the residents)
+                NavyBase.Slot slot = NavyBase.slot(m, w, rot);
+                if (slot == null) return;
+                NavyEntity n = NavyBase.recruit(level, slot, center, w, MobSpawnType.STRUCTURE);
+                if (n != null) level.addFreshEntityWithPassengers(n);
             }
         }
-    }
-
-    private float yaw(String s) {
-        try {
-            return rot.rotate(net.minecraft.core.Direction.fromYRot(Float.parseFloat(s.trim()))).toYRot();
-        } catch (NumberFormatException e) {
-            return 0.0F;
-        }
-    }
-
-    private void navy(WorldGenLevel level, EntityType<? extends NavyEntity> type, BlockPos w, float yaw, String role, BlockPos post) {
-        NavyEntity n = type.create(level.getLevel());
-        if (n == null) return;
-        n.moveTo(w.getX() + 0.5, w.getY(), w.getZ() + 0.5, yaw, 0.0F);
-        n.finalizeSpawn(level, level.getCurrentDifficultyAt(w), MobSpawnType.STRUCTURE, null, null);
-        NavyBase.enlist(n, center, role, post, yaw);
-        level.addFreshEntityWithPassengers(n);
     }
 }

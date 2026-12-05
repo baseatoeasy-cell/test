@@ -440,7 +440,47 @@ public class SeaLordEntity extends Monster {
         if (a == PHASE2) recover = 0;
     }
 
-    /** The rush: straight at where his foe is now, every tick (up into the air too); a wall cannot stop him. */
+    /**
+     * The rush: straight at where his foe is now, every tick (up into the air too). (05/12: Alexandre saw him dash into
+     * the Admiral's fortress and stay stuck in its walls, hurt without end.) A wall stops him: the sea then carries him
+     * to a free spot by his foe, or the dash ends where he is; he never goes through blocks.
+     */
+    /** Carried by the sea to a free spot beside his foe (his whole body clear of blocks): false if there is none. */
+    private boolean seaCarries(LivingEntity f, Vec3 to, double reach) {
+        Vec3 want = f.position().subtract(to.normalize().scale(reach));
+        Vec3 at = freeSpotNear(want, 4);
+        if (at == null) at = freeSpotNear(f.position(), 4);
+        if (at == null) return false;
+        if (level() instanceof ServerLevel server) server.sendParticles(ParticleTypes.SPLASH, getX(), getY() + 2.0, getZ(), 60, 1.0, 1.5, 1.0, 0.2);
+        teleportTo(at.x, at.y, at.z);
+        return true;
+    }
+
+    /** The nearest place to `near` (within r blocks) where his body stands clear of every block, on something solid. */
+    @javax.annotation.Nullable
+    public Vec3 freeSpotNear(Vec3 near, int r) {
+        BlockPos c = BlockPos.containing(near);
+        Vec3 best = null;
+        double bd = Double.MAX_VALUE;
+        for (int dy = -3; dy <= 4; dy++) {
+            for (int dx = -r; dx <= r; dx++) {
+                for (int dz = -r; dz <= r; dz++) {
+                    BlockPos p = c.offset(dx, dy, dz);
+                    Vec3 v = new Vec3(p.getX() + 0.5, p.getY(), p.getZ() + 0.5);
+                    double d = v.distanceToSqr(near);
+                    if (d >= bd) continue;
+                    if (!level().noCollision(this, getDimensions(getPose()).makeBoundingBox(v))) continue;
+                    boolean floor = level().getBlockState(p.below()).isFaceSturdy(level(), p.below(), net.minecraft.core.Direction.UP)
+                            || !level().getFluidState(p.below()).isEmpty() || !level().getFluidState(p).isEmpty();
+                    if (!floor) continue;
+                    bd = d;
+                    best = v;
+                }
+            }
+        }
+        return best;
+    }
+
     private void dashTick(int t) {
         LivingEntity f = dashTarget;
         if (f == null || !f.isAlive()) {
@@ -453,11 +493,10 @@ public class SeaLordEntity extends Monster {
         double d = to.length();
         double reach = 1.6 + f.getBbWidth() * 0.5 + getBbWidth() * 0.5;
         if (d <= reach + 0.4 || t >= DASH_MAX - 1) {
-            if (d > reach + 0.4) {
-                // too long (a maze, a wall): the sea carries him to his foe
-                Vec3 at = f.position().subtract(to.normalize().scale(reach));
-                if (level() instanceof ServerLevel server) server.sendParticles(ParticleTypes.SPLASH, getX(), getY() + 2.0, getZ(), 60, 1.0, 1.5, 1.0, 0.2);
-                teleportTo(at.x, Math.max(at.y, f.getY() - 1.0), at.z);
+            if (d > reach + 0.4 && !seaCarries(f, to, reach)) {
+                setNoGravity(false);
+                entityData.set(ACTION, -1);
+                return;
             }
             setNoGravity(false);
             play(DASH_HIT);
@@ -468,8 +507,15 @@ public class SeaLordEntity extends Monster {
         Vec3 before = position();
         move(MoverType.SELF, stepV);
         if (position().distanceTo(before) < stepV.length() * 0.3 && t > 3) {
-            // blocked: through it, he will not be stopped
-            setPos(getX() + stepV.x, getY() + stepV.y, getZ() + stepV.z);
+            // blocked by a wall: the sea carries him to his foe (to a free spot), or the dash stops here
+            if (seaCarries(f, to, reach)) {
+                setNoGravity(false);
+                play(DASH_HIT);
+            } else {
+                setNoGravity(false);
+                entityData.set(ACTION, -1);
+            }
+            return;
         }
         if (level() instanceof ServerLevel server) {
             server.sendParticles(ParticleTypes.SPLASH, getX(), getY() + 1.5, getZ(), 8, 0.6, 1.2, 0.6, 0.05);
@@ -590,6 +636,12 @@ public class SeaLordEntity extends Monster {
             return false;
         }
         if (level().isClientSide) return super.hurt(src, amount);
+        if (src.is(net.minecraft.world.damagesource.DamageTypes.IN_WALL)) {
+            // caught in blocks (pushed, a wall built round him): he steps out to the nearest free place, unhurt
+            Vec3 out = freeSpotNear(position(), 6);
+            if (out != null) teleportTo(out.x, out.y, out.z);
+            return false;
+        }
         if (src.getEntity() instanceof net.minecraft.server.level.ServerPlayer sp) dev.thievestides.Grudge.award(sp, "lord_duel");
         if (action() == PHASE2 && !src.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
             playSound(SoundEvents.GENERIC_SPLASH, 1.2F, 1.4F);           // the sea shields him while he rises

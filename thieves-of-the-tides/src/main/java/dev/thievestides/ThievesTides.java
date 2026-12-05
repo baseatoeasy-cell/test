@@ -7,6 +7,7 @@ import dev.thievestides.block.ShipWheelBlock;
 import dev.thievestides.entity.GrandCorsairEntity;
 import dev.thievestides.entity.MerchantEntity;
 import dev.thievestides.entity.NavyCommanderEntity;
+import dev.thievestides.entity.NavyWardenEntity;
 import dev.thievestides.entity.NavySwordsmanEntity;
 import dev.thievestides.item.NavyContractItem;
 import dev.thievestides.entity.MarineEntity;
@@ -99,6 +100,8 @@ public class ThievesTides {
             () -> EntityType.Builder.<NavyOfficerEntity>of(NavyOfficerEntity::new, MobCategory.MISC).sized(0.65F, 2.1F).clientTrackingRange(10).build("navy_officer"));
     public static final RegistryObject<EntityType<NavyCommanderEntity>> NAVY_COMMANDER = ENTITIES.register("navy_commander",
             () -> EntityType.Builder.<NavyCommanderEntity>of(NavyCommanderEntity::new, MobCategory.MISC).sized(0.75F, 2.38F).clientTrackingRange(10).build("navy_commander"));
+    public static final RegistryObject<EntityType<NavyWardenEntity>> NAVY_WARDEN = ENTITIES.register("navy_warden",
+            () -> EntityType.Builder.<NavyWardenEntity>of(NavyWardenEntity::new, MobCategory.MISC).sized(0.6F, 1.95F).clientTrackingRange(10).build("navy_warden"));
     public static final RegistryObject<EntityType<MerchantEntity>> MERCHANT = ENTITIES.register("merchant",
             () -> EntityType.Builder.<MerchantEntity>of(MerchantEntity::new, MobCategory.MISC).sized(0.6F, 1.95F).clientTrackingRange(10).build("merchant"));
 
@@ -266,6 +269,8 @@ public class ThievesTides {
             () -> new ForgeSpawnEggItem(NAVY_OFFICER, 0x182450, 0xE0B440, new Item.Properties()));
     public static final RegistryObject<Item> COMMANDER_EGG = ITEMS.register("navy_commander_spawn_egg",
             () -> new ForgeSpawnEggItem(NAVY_COMMANDER, 0x121C42, 0xF4F0E4, new Item.Properties()));
+    public static final RegistryObject<Item> WARDEN_EGG = ITEMS.register("navy_warden_spawn_egg",
+            () -> new ForgeSpawnEggItem(NAVY_WARDEN, 0x3E4048, 0x9AA0AC, new Item.Properties()));
     public static final RegistryObject<Item> SEA_LORD_EGG = ITEMS.register("sea_lord_spawn_egg",
             () -> new ForgeSpawnEggItem(SEA_LORD, 0x1A1F2B, 0x52E0C8, new Item.Properties()));
     public static final RegistryObject<Item> ADMIRAL_EGG = ITEMS.register("admiral_spawn_egg",
@@ -328,7 +333,7 @@ public class ThievesTides {
             .displayItems((params, out) -> {
                 for (RegistryObject<Item> item : new RegistryObject[]{PIRATE_SABER, NAVY_CUTLASS, CAPTAIN_SABER, GREAT_SABER, FLINTLOCK, MUSKET, CANNON_ITEM,
                         CANNONBALL_ITEM, SHIP_WHEEL_ITEM, LORD_WHEEL_ITEM, LORD_HAT, RUM, DOUBLOON, LOGBOOK, WANTED_POSTER, MEDALLION, PIRATE_EGG, GUNNER_EGG, CAPTAIN_EGG, CORSAIR_EGG,
-                        MARINE_EGG, SWORDSMAN_EGG, OFFICER_EGG, COMMANDER_EGG, MERCHANT_EGG, COPIX_EGG, SEA_LORD_EGG, ADMIRAL_EGG, TRADER_EGG, DOUBLOON_PILE_ITEM, RUM_BARREL_ITEM, ROPE_COIL_ITEM, HANGING_CAGE_ITEM,
+                        MARINE_EGG, SWORDSMAN_EGG, OFFICER_EGG, COMMANDER_EGG, WARDEN_EGG, MERCHANT_EGG, COPIX_EGG, SEA_LORD_EGG, ADMIRAL_EGG, TRADER_EGG, DOUBLOON_PILE_ITEM, RUM_BARREL_ITEM, ROPE_COIL_ITEM, HANGING_CAGE_ITEM,
                         FISHING_NET_ITEM, BOUNTY_POSTER_ITEM, PIANO_ITEM, TAVERN_TABLE_ITEM, TAVERN_CHAIR_ITEM, BAR_STOOL_ITEM, TAVERN_BENCH_ITEM, COPIX_THRONE_ITEM, ADMIRAL_SEAT_ITEM, ADMIRAL_DESK_ITEM, HANDCUFFS}) {
                     out.accept(item.get());
                 }
@@ -400,6 +405,7 @@ public class ThievesTides {
         event.put(NAVY_SWORDSMAN.get(), NavySwordsmanEntity.createAttributes().build());
         event.put(NAVY_OFFICER.get(), NavyOfficerEntity.createAttributes().build());
         event.put(NAVY_COMMANDER.get(), NavyCommanderEntity.createAttributes().build());
+        event.put(NAVY_WARDEN.get(), NavyWardenEntity.createAttributes().build());
         event.put(MERCHANT.get(), MerchantEntity.createAttributes().build());
         event.put(COPIX.get(), dev.thievestides.entity.CopixEntity.createCopixAttributes().build());
         event.put(SEA_LORD.get(), dev.thievestides.entity.SeaLordEntity.createAttributes().build());

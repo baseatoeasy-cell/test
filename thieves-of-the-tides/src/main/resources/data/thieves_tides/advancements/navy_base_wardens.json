@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "item": "minecraft:tripwire_hook"
+    },
+    "title": {
+      "translate": "advancements.thieves_tides.navy_base_wardens.title"
+    },
+    "description": {
+      "translate": "advancements.thieves_tides.navy_base_wardens.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "thieves_tides:navy_base_prison",
+  "rewards": {
+    "experience": 60
+  }
+}

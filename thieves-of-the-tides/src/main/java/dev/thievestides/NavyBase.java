@@ -6,6 +6,7 @@ import dev.thievestides.entity.NavyCommanderEntity;
 import dev.thievestides.entity.NavyEntity;
 import dev.thievestides.entity.NavyOfficerEntity;
 import dev.thievestides.entity.NavySwordsmanEntity;
+import dev.thievestides.entity.NavyWardenEntity;
 import dev.thievestides.entity.PirateEntity;
 import dev.thievestides.entity.SeatEntity;
 import dev.thievestides.fort.FortPlans;
@@ -21,6 +22,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -52,9 +54,14 @@ import java.util.Map;
  * The Admiral's base (world/NavyBasePiece) once raised: its garrison's orders, given once a second while a player is
  * near.
  * <ul>
- * <li>the gunners of the towers and of the pier stay by their guns (a gun fires only with a sailor beside it);</li>
- * <li>the patrols walk their round of the ramparts or of the quay; when a pirate ship comes within range, they run to
- * the guns of the walls that bear on her;</li>
+ * <li>the gunners of the towers, of the pier and of every other gun of the walls stay by their guns (a gun fires only
+ * with a sailor beside it);</li>
+ * <li>(05/12) the patrols walk their stretch of rampart back and forth (never off it: one gone astray is brought back);
+ * when a pirate ship comes within range, they run to the guns of the walls that bear on her; the guards of the prison
+ * walk the corridors of their floor;</li>
+ * <li>(05/12) the garrison lives there: breakfast, classes, the library, the training ground and the workshops in the
+ * morning, lunch, duty again (the officers in the war room), dinner, the courtyard, the dormitories at night; the cooks
+ * at their stoves, the instructors before their classes; the bell for the meals, the horn at dawn;</li>
  * <li>the guards hold the front stairs and the pier; the officers and commanders sit at their desks, the guards of
  * the prison at theirs, up from their chairs the moment there is someone to fight, back when it is over;</li>
  * <li>the wounded go to the rest rooms, lie down on a free bed until they are well, then go back to their posts;</li>
@@ -70,9 +77,12 @@ public final class NavyBase {
     /** Every man of a base (his base, role, post and facing in his persistent data). */
     public static final String MEMBER = "thieves_tides_base";
     public static final String ROLE_GUNNER = "gunner", ROLE_PATROL = "patrol", ROLE_GUARD = "guard", ROLE_SEATED = "seated";
+    /** (05/12) A round (its route: "round:w3", "round:p0"), a man who lives in the fortress (his day: NavyBase.day). */
+    public static final String ROLE_ROUND = "round:", ROLE_RESIDENT = "resident";
     private static final String K_BASE = "TidesBase", K_ROLE = "TidesRole", K_POST = "TidesPost", K_YAW = "TidesYaw", K_STEP = "TidesStep", K_TYPE = "TidesType";
+    private static final String K_DIR = "TidesDir", K_IDX = "TidesIdx", K_DUTY = "TidesDuty", K_LOST = "TidesLost", K_LAST = "TidesLast";
     /** A cfm chair's seat, above its block. */
-    private static final double CHAIR = 0.55;
+    private static final double CHAIR = NavyEntity.CHAIR;
     private static final int RESPAWN = 2400;
 
     private NavyBase() {}
@@ -124,18 +134,116 @@ public final class NavyBase {
     static Map<String, List<BlockPos>> markers(Base b) {
         return MARKERS.computeIfAbsent(b.center.immutable(), k -> {
             Map<String, List<BlockPos>> out = new HashMap<>();
+            Map<String, List<FortPlans.Marker>> routes = new HashMap<>();
             for (FortPlans.Marker m : TortugaPlan.navyBase().markers) {
-                String key = m.kind() + (m.kind().equals("patrol") ? ":" + m.arg().split(",")[0] : m.kind().equals("navy_gun") || m.kind().equals("gunner") ? ":" + m.arg() : "");
+                if (m.kind().equals("route")) {
+                    routes.computeIfAbsent("route:" + m.arg().split(",")[0].trim(), x -> new ArrayList<>()).add(m);
+                    continue;
+                }
+                if (m.kind().equals("act")) continue;                  // NavyBase.acts
+                String key = m.kind() + (m.kind().equals("navy_gun") || m.kind().equals("gunner") ? ":" + m.arg() : "");
                 out.computeIfAbsent(key, x -> new ArrayList<>()).add(FortPlans.world(b.center, b.rot, m.pos()));
             }
-            // the rounds in their order
-            for (String ring : new String[]{"patrol:0", "patrol:1"}) {
-                List<FortPlans.Marker> ms = new ArrayList<>();
-                for (FortPlans.Marker m : TortugaPlan.navyBase().markers) if (m.kind().equals("patrol") && m.arg().startsWith(ring.substring(7) + ",")) ms.add(m);
+            // the rounds, their points in order
+            routes.forEach((key, ms) -> {
                 ms.sort(java.util.Comparator.comparingInt(m -> Integer.parseInt(m.arg().split(",")[1].trim())));
                 List<BlockPos> w = new ArrayList<>();
                 for (FortPlans.Marker m : ms) w.add(FortPlans.world(b.center, b.rot, m.pos()));
-                out.put(ring, w);
+                out.put(key, w);
+            });
+            return out;
+        });
+    }
+
+    /** A place where a man of the garrison spends an hour: where, facing where, with what in hand ("": as he is). */
+    public record Spot(BlockPos pos, float yaw, String prop) {}
+
+    private static final Map<BlockPos, Map<String, List<Spot>>> ACTS = new HashMap<>();
+
+    /** The places of the day, by what is done there (eat, study, read, meet, teach, train, work, cook, sleep, lounge). */
+    static Map<String, List<Spot>> acts(Base b) {
+        return ACTS.computeIfAbsent(b.center.immutable(), k -> {
+            Map<String, List<Spot>> out = new HashMap<>();
+            for (FortPlans.Marker m : TortugaPlan.navyBase().markers) {
+                if (!m.kind().equals("act")) continue;
+                String[] a = m.arg().split(",", 3);
+                float yaw = a.length > 1 ? yaw(b.rot, a[1]) : 0.0F;
+                out.computeIfAbsent(a[0].trim(), x -> new ArrayList<>()).add(new Spot(FortPlans.world(b.center, b.rot, m.pos()), yaw, a.length > 2 ? a[2].trim() : ""));
+            }
+            return out;
+        });
+    }
+
+    /** A yaw of the plan (degrees, 0: south), turned with the base. */
+    public static float yaw(Rotation rot, String s) {
+        try {
+            float y = Float.parseFloat(s.trim());
+            return rot.rotate(net.minecraft.core.Direction.fromYRot(y)).toYRot();
+        } catch (NumberFormatException e) {
+            return 0.0F;
+        }
+    }
+
+    /** A man of the garrison, as the plan places him: his role, his kind, his post (where he is first raised). */
+    public record Slot(String role, EntityType<? extends NavyEntity> type, BlockPos post, float yaw, int idx, String duty, int rank) {}
+
+    /** The man of the garrison a marker of the plan stands for, or null (not a man, or not raised: wall gunners are the patrols'). */
+    @Nullable
+    public static Slot slot(FortPlans.Marker m, BlockPos w, Rotation rot) {
+        String[] a = m.arg().split(",");
+        return switch (m.kind()) {
+            case "gunner" -> "post".equals(m.arg()) ? new Slot(ROLE_GUNNER, ThievesTides.MARINE.get(), w, 0.0F, 0, "", 0) : null;
+            case "guard" -> new Slot(ROLE_GUARD, ThievesTides.NAVY_SWORDSMAN.get(), w, 0.0F, 0, "", 0);
+            case "officer" -> new Slot(ROLE_SEATED, ThievesTides.NAVY_OFFICER.get(), w, yaw(rot, m.arg()), 0, "", 0);
+            case "commander" -> new Slot(ROLE_SEATED, ThievesTides.NAVY_COMMANDER.get(), w, yaw(rot, m.arg()), 0, "", 0);
+            case "jailer" -> new Slot(ROLE_SEATED, ThievesTides.NAVY_WARDEN.get(), w, yaw(rot, a.length > 1 ? a[1] : "0"), 0, "", num(a[0]));
+            case "patroller" -> new Slot(ROLE_ROUND + a[0].trim(), num(a[1]) % 2 == 0 ? ThievesTides.NAVY_SWORDSMAN.get() : ThievesTides.MARINE.get(), w, 0.0F, 0, "", 0);
+            case "warden" -> new Slot(ROLE_ROUND + "p" + a[0].trim(), ThievesTides.NAVY_WARDEN.get(), w, 0.0F, 0, "", num(a[0]));
+            case "resident" -> {
+                int i = num(a[0]);
+                String duty = a.length > 1 ? a[1].trim() : "";
+                EntityType<? extends NavyEntity> t = duty.equals("cook") ? ThievesTides.MARINE.get() : duty.equals("teach") || i % 5 == 4 ? ThievesTides.NAVY_OFFICER.get()
+                        : i % 2 == 1 ? ThievesTides.NAVY_SWORDSMAN.get() : ThievesTides.MARINE.get();
+                yield new Slot(ROLE_RESIDENT, t, w, 0.0F, i, duty, 0);
+            }
+            default -> null;
+        };
+    }
+
+    private static int num(String s) {
+        try {
+            return Integer.parseInt(s.trim());
+        } catch (NumberFormatException e) {
+            return 0;
+        }
+    }
+
+    /** Raises the man of a slot at `at` (not yet added to the world), enlisted in the base at `center`. */
+    @Nullable
+    public static NavyEntity recruit(net.minecraft.world.level.ServerLevelAccessor level, Slot s, BlockPos center, BlockPos at, MobSpawnType why) {
+        NavyEntity n = s.type().create(level.getLevel());
+        if (n == null) return null;
+        double y = at.getY() + (level.getBlockState(at).getBlock() instanceof BedBlock ? 0.6 : 0.0);
+        n.moveTo(at.getX() + 0.5, y, at.getZ() + 0.5, s.role().equals(ROLE_SEATED) ? s.yaw() : level.getRandom().nextFloat() * 360.0F, 0.0F);
+        n.finalizeSpawn(level, level.getCurrentDifficultyAt(at), why, null, null);
+        if (n instanceof NavyWardenEntity w) w.setRank(s.rank());
+        enlist(n, center, s.role(), s.post(), s.yaw());
+        CompoundTag d = n.getPersistentData();
+        d.putInt(K_IDX, s.idx());
+        d.putString(K_DUTY, s.duty());
+        // a man of the fortress finds his way across it (the dormitories are far from the mess halls)
+        if (!s.role().startsWith(ROLE_GUNNER)) n.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.FOLLOW_RANGE).setBaseValue(48.0);
+        return n;
+    }
+
+    private static final Map<BlockPos, List<Slot>> SLOTS = new HashMap<>();
+
+    static List<Slot> slots(Base b) {
+        return SLOTS.computeIfAbsent(b.center.immutable(), k -> {
+            List<Slot> out = new ArrayList<>();
+            for (FortPlans.Marker m : TortugaPlan.navyBase().markers) {
+                Slot s = slot(m, FortPlans.world(b.center, b.rot, m.pos()), b.rot);
+                if (s != null) out.add(s);
             }
             return out;
         });
@@ -225,16 +333,19 @@ public final class NavyBase {
             }
         }
         boolean fight = !ships.isEmpty();
-        List<NavyEntity> free = new ArrayList<>();
+        List<NavyEntity> free = new ArrayList<>(), rounds = new ArrayList<>(), residents = new ArrayList<>();
         for (NavyEntity n : men) {
             String role = role(n);
             BlockPos post = post(n);
             if (n.getTarget() != null) fight = true;
-            // the wounded: to the rest rooms, until they are well
+            // the wounded: to the rest rooms, until they are well (a man asleep in his own bed at night is not wounded)
+            boolean resident = ROLE_RESIDENT.equals(role);
             boolean hurt = n.getHealth() < n.getMaxHealth() * 0.6F || n.isSleeping() && n.getHealth() < n.getMaxHealth() * 0.95F;
-            if (hurt && n.getTarget() == null && !ROLE_SEATED.equals(role) || n.isSleeping()) {
+            if (hurt && n.getTarget() == null && !ROLE_SEATED.equals(role) && !(resident && n.isSleeping() && n.hasTask())
+                    || n.isSleeping() && !resident) {
                 n.manGun(null);
                 n.guard(null);
+                n.task(null, 0.0F, "", "");
                 if (n.isPassenger()) n.stopRiding();
                 if (!n.isSleeping() && n.tickCount % 3 == 0) {
                     BlockPos bed = freeBed(level, mk.getOrDefault("infirmary", List.of()), n.blockPosition());
@@ -242,16 +353,25 @@ public final class NavyBase {
                 }
                 continue;
             }
+            if (role.startsWith(ROLE_PATROL)) {
+                // a patrol of the old rounds (before 05/12): to the stretch of rampart nearest him
+                role = ROLE_ROUND + nearestRoute(mk, n.blockPosition(), "w");
+                n.getPersistentData().putString(K_ROLE, role);
+            }
             switch (role) {
                 case ROLE_GUNNER -> n.manGun(post);
                 case ROLE_GUARD -> n.guard(post);
                 case ROLE_SEATED -> seat(n, post);
+                case ROLE_RESIDENT -> residents.add(n);
                 default -> {
-                    if (role.startsWith(ROLE_PATROL)) free.add(n);
+                    if (role.startsWith(ROLE_ROUND)) {
+                        rounds.add(n);
+                        if (role.startsWith(ROLE_ROUND + "w")) free.add(n);
+                    }
                 }
             }
         }
-        // the patrols: to the guns that bear, or on their round
+        // the patrols of the walls: to the guns that bear, or on their round
         for (BlockPos spot : wanted) {
             NavyEntity best = null;
             double bd = Double.MAX_VALUE;
@@ -266,27 +386,202 @@ public final class NavyBase {
             best.walkTo(null);
             best.manGun(spot);
             free.remove(best);
+            rounds.remove(best);
         }
-        for (NavyEntity n : free) {
+        for (NavyEntity n : rounds) {
             n.manGun(null);
-            List<BlockPos> round = mk.getOrDefault(ROLE_PATROL + ":" + role(n).substring(ROLE_PATROL.length()), List.of());
+            List<BlockPos> round = mk.getOrDefault("route:" + role(n).substring(ROLE_ROUND.length()), List.of());
             if (round.isEmpty() || n.getTarget() != null) continue;
-            CompoundTag d = n.getPersistentData();
-            int step = Math.floorMod(d.getInt(K_STEP), round.size());
-            BlockPos to = round.get(step);
-            if (n.blockPosition().distSqr(to) < 6 || n.idle() && n.tickCount % 200 < 20) {
-                step = (step + 1) % round.size();
-                d.putInt(K_STEP, step);
-                to = round.get(step);
-            }
-            n.walkTo(to);
+            walkRound(level, n, round);
         }
+        day(level, b, residents);
         if (fight) e.quiet = 0;
         else e.quiet += 20;
         // the fallen are replaced, one every two minutes of quiet
         if (!fight && e.quiet >= RESPAWN && level.getNearestPlayer(b.center.getX(), b.center.getY(), b.center.getZ(), 150, false) != null) {
             e.quiet = RESPAWN - 400;
             replace(level, b, men);
+        }
+    }
+
+    // ------------------------------------------------------------------ (05/12) the rounds
+
+    /** The route (its id: "w3") of this kind ("w": the walls, "p": the prison) nearest to `at`. */
+    private static String nearestRoute(Map<String, List<BlockPos>> mk, BlockPos at, String kind) {
+        String best = kind + "0";
+        double bd = Double.MAX_VALUE;
+        for (Map.Entry<String, List<BlockPos>> en : mk.entrySet()) {
+            if (!en.getKey().startsWith("route:" + kind)) continue;
+            for (BlockPos p : en.getValue()) {
+                double d = p.distSqr(at);
+                if (d < bd) {
+                    bd = d;
+                    best = en.getKey().substring(6);
+                }
+            }
+        }
+        return best;
+    }
+
+    /**
+     * Back and forth along his route, point after point. Gone astray (off the route for half a minute, pushed off a
+     * wall, lost in the courtyard), he is brought back to it when no player is there to see it.
+     */
+    private static void walkRound(ServerLevel level, NavyEntity n, List<BlockPos> round) {
+        CompoundTag d = n.getPersistentData();
+        int dir = d.getInt(K_DIR) == 0 ? 1 : d.getInt(K_DIR);
+        int step = Mth.clamp(d.getInt(K_STEP), 0, round.size() - 1);
+        BlockPos near = nearest(round, n.blockPosition());
+        if (near != null && near.distSqr(n.blockPosition()) > 10 * 10) {
+            int lost = d.getInt(K_LOST) + 20;
+            d.putInt(K_LOST, lost);
+            if (lost >= 600 && unseen(level, n.blockPosition(), near)) {
+                n.teleportTo(near.getX() + 0.5, near.getY(), near.getZ() + 0.5);
+                n.getNavigation().stop();
+                step = round.indexOf(near);
+                d.putInt(K_LOST, 0);
+            }
+        } else {
+            d.putInt(K_LOST, 0);
+        }
+        BlockPos to = round.get(step);
+        if (round.size() > 1 && (n.blockPosition().distSqr(to) < 5 || n.idle() && n.tickCount % 200 < 20)) {
+            if (step + dir < 0 || step + dir >= round.size()) dir = -dir;
+            step += dir;
+            to = round.get(step);
+        }
+        d.putInt(K_STEP, step);
+        d.putInt(K_DIR, dir);
+        n.walkTo(to);
+    }
+
+    /** No player near enough to see a man moved from `a` to `b`. */
+    private static boolean unseen(ServerLevel level, BlockPos a, BlockPos b) {
+        for (ServerPlayer p : level.players()) {
+            if (p.isSpectator()) continue;
+            if (p.blockPosition().distSqr(a) < 20 * 20 || p.blockPosition().distSqr(b) < 20 * 20) return false;
+        }
+        return true;
+    }
+
+    // ------------------------------------------------------------------ (05/12) the day of the garrison
+
+    /** Morning duties, in turn by man; the officers in the war room in the afternoon. */
+    private static final String[] MORNING = {"study", "read", "train", "work"}, AFTERNOON = {"train", "work", "read", "study"};
+    /** Lines said aloud now and then (talk.thieves_tides.life.&lt;kind&gt;.N): how many by kind. */
+    private static final Map<String, Integer> LINES = Map.of("teach", 8, "cook", 5, "eat", 5, "train", 4, "lounge", 4, "work", 3);
+
+    /**
+     * What a man of the fortress does at this hour of the day (day time 0: six in the morning): breakfast, duty, lunch,
+     * duty, the courtyard, dinner, the courtyard, his bed; the cooks at their stoves from dawn to the evening meal, the
+     * instructors before their classes when the others have duty.
+     */
+    public static String hour(long dayTime, int idx, String duty, boolean officer) {
+        int t = (int) Math.floorMod(dayTime, 24000L);
+        if (t >= 13500 && t < 23000) return "sleep";
+        if (t >= 23000) return "lounge";
+        if (duty.equals("cook")) return t < 12500 ? "cook" : "lounge";
+        if (t < 1000 || t >= 5000 && t < 6500 || t >= 11000 && t < 12500) return "eat";
+        if (t >= 10500) return "lounge";
+        if (duty.equals("teach")) return "teach";
+        if (t < 5000) return MORNING[Math.floorMod(idx, MORNING.length)];
+        return officer ? "meet" : AFTERNOON[Math.floorMod(idx + 1, AFTERNOON.length)];
+    }
+
+    private static void day(ServerLevel level, Base b, List<NavyEntity> residents) {
+        Map<String, List<Spot>> acts = acts(b);
+        long time = level.getDayTime();
+        int t = (int) Math.floorMod(time, 24000L);
+        // the bell for the meals, the horn at dawn
+        if (!residents.isEmpty()) {
+            List<Spot> stoves = acts.getOrDefault("cook", List.of());
+            BlockPos kitchen = stoves.isEmpty() ? b.center.above(9) : stoves.get(0).pos();
+            for (int meal : new int[]{0, 5000, 11000}) {
+                if (t >= meal && t < meal + 20) {
+                    level.playSound(null, kitchen, net.minecraft.sounds.SoundEvents.BELL_BLOCK, net.minecraft.sounds.SoundSource.NEUTRAL, 3.0F, 1.0F);
+                    level.playSound(null, b.center.above(9), net.minecraft.sounds.SoundEvents.BELL_BLOCK, net.minecraft.sounds.SoundSource.NEUTRAL, 3.0F, 0.9F);
+                }
+            }
+            if (t >= 23000 && t < 23020) {
+                level.playSound(null, b.center.above(12), net.minecraft.sounds.SoundEvents.GOAT_HORN_SOUND_VARIANTS.get(1).value(),
+                        net.minecraft.sounds.SoundSource.NEUTRAL, 6.0F, 1.0F);
+            }
+        }
+        residents.sort(java.util.Comparator.comparingInt(n -> n.getPersistentData().getInt(K_IDX)));
+        Map<String, Integer> taken = new HashMap<>();
+        for (NavyEntity n : residents) {
+            if (n.getTarget() != null) continue;
+            CompoundTag d = n.getPersistentData();
+            String what = hour(time, d.getInt(K_IDX), d.getString(K_DUTY), n instanceof NavyOfficerEntity);
+            Spot spot;
+            if (what.equals("sleep")) {
+                BlockPos bed = post(n);
+                BlockState st = level.getBlockState(bed);
+                boolean mine = n.isSleeping() && n.getSleepingPos().map(bed::equals).orElse(false);
+                if (!(st.getBlock() instanceof BedBlock) || st.getValue(BedBlock.OCCUPIED) && !mine) {
+                    // his bed is taken (a wounded man in it): the nearest free one
+                    BlockPos other = n.isSleeping() ? n.getSleepingPos().orElse(null) : freeBed(level, acts.getOrDefault("sleep", List.of()).stream().map(Spot::pos).toList(), bed);
+                    if (other == null) continue;
+                    bed = other;
+                }
+                spot = new Spot(bed, 0.0F, "");
+            } else {
+                List<Spot> list = acts.getOrDefault(what, List.of());
+                if (list.isEmpty()) {
+                    n.task(null, 0.0F, "", "");
+                    continue;
+                }
+                int j = taken.merge(what, 1, Integer::sum) - 1;
+                spot = list.get(j % list.size());
+            }
+            n.task(spot.pos(), spot.yaw(), what, spot.prop());
+            astray(level, n, spot.pos());
+            if (n.atTask()) life(level, n, what);
+        }
+    }
+
+    /** A man who cannot find his way (half a minute without getting closer): put there when nobody sees it. */
+    private static void astray(ServerLevel level, NavyEntity n, BlockPos to) {
+        CompoundTag d = n.getPersistentData();
+        float dist = (float) Math.sqrt(n.blockPosition().distSqr(to));
+        if (dist < 3.0F || n.atTask()) {
+            d.putInt(K_LOST, 0);
+            d.putFloat(K_LAST, dist);
+            return;
+        }
+        if (dist < d.getFloat(K_LAST) - 0.75F) {
+            d.putInt(K_LOST, 0);
+            d.putFloat(K_LAST, dist);
+            return;
+        }
+        int lost = d.getInt(K_LOST) + 20;
+        d.putInt(K_LOST, lost);
+        if (lost >= 600 && unseen(level, n.blockPosition(), to)) {
+            if (n.isPassenger()) n.stopRiding();
+            n.teleportTo(to.getX() + 0.5, to.getY() + (level.getBlockState(to).getBlock() instanceof BedBlock ? 0.6 : 0.0), to.getZ() + 0.5);
+            n.getNavigation().stop();
+            d.putInt(K_LOST, 0);
+            d.putFloat(K_LAST, 0.0F);
+        }
+    }
+
+    /** What is heard near a man at his task: a line now and then (the instructor more often), the advancements. */
+    private static void life(ServerLevel level, NavyEntity n, String what) {
+        List<ServerPlayer> near = new ArrayList<>();
+        for (ServerPlayer p : level.players()) if (!p.isSpectator() && p.distanceToSqr(n) < 12 * 12) near.add(p);
+        if (near.isEmpty()) return;
+        if (what.equals("eat")) for (ServerPlayer p : near) if (p.distanceToSqr(n) < 8 * 8) Grudge.award(p, "navy_base_mess");
+        Integer count = LINES.get(what);
+        if (count == null || level.random.nextInt(what.equals("teach") ? 10 : 45) != 0) return;
+        net.minecraft.network.chat.Component msg = net.minecraft.network.chat.Component.empty()
+                .append(net.minecraft.network.chat.Component.literal("<").withStyle(net.minecraft.ChatFormatting.DARK_GRAY))
+                .append(n.getDisplayName().copy().withStyle(net.minecraft.ChatFormatting.DARK_AQUA))
+                .append(net.minecraft.network.chat.Component.literal("> ").withStyle(net.minecraft.ChatFormatting.DARK_GRAY))
+                .append(net.minecraft.network.chat.Component.translatable("talk.thieves_tides.life." + what + "." + level.random.nextInt(count))
+                        .withStyle(net.minecraft.ChatFormatting.ITALIC));
+        for (ServerPlayer p : near) {
+            p.sendSystemMessage(msg);
+            if (what.equals("teach")) Grudge.award(p, "navy_base_class");
         }
     }
 
@@ -348,37 +643,19 @@ public final class NavyBase {
         Map<String, List<BlockPos>> mk = markers(b);
         java.util.Set<Long> held = new java.util.HashSet<>();
         for (NavyEntity n : men) held.add(n.getPersistentData().getLong(K_POST));
-        String role = null, type = null;
-        BlockPos post = null;
-        float yaw = 0.0F;
-        for (BlockPos p : mk.getOrDefault("gunner:post", List.of())) {
-            if (!held.contains(p.asLong())) {
-                role = ROLE_GUNNER;
-                post = p;
-                type = "thieves_tides:marine";
+        Slot slot = null;
+        for (Slot s : slots(b)) {
+            if (!held.contains(s.post().asLong())) {
+                slot = s;
                 break;
             }
         }
-        if (post == null) {
-            for (BlockPos p : mk.getOrDefault("guard", List.of())) {
-                if (!held.contains(p.asLong())) {
-                    role = ROLE_GUARD;
-                    post = p;
-                    type = "thieves_tides:navy_swordsman";
-                    break;
-                }
-            }
-        }
-        if (post == null) return;
+        if (slot == null) return;
         List<BlockPos> beds = mk.getOrDefault("infirmary", List.of());
         if (beds.isEmpty()) return;
         BlockPos from = beds.get(level.random.nextInt(beds.size())).above();
-        EntityType<?> t = EntityType.byString(type).orElse(null);
-        if (t == null || !(t.create(level) instanceof NavyEntity n)) return;
-        n.moveTo(from.getX() + 0.5, from.getY(), from.getZ() + 0.5, level.random.nextFloat() * 360.0F, 0.0F);
-        n.finalizeSpawn(level, level.getCurrentDifficultyAt(from), MobSpawnType.EVENT, null, null);
-        enlist(n, b.center, role, post, yaw);
-        level.addFreshEntity(n);
+        NavyEntity n = recruit(level, slot, b.center, from, MobSpawnType.EVENT);
+        if (n != null) level.addFreshEntity(n);
     }
 
     // ------------------------------------------------------------------ saved
@@ -426,6 +703,35 @@ public final class NavyBase {
             }
             tag.put("Bases", list);
             return tag;
+        }
+    }
+
+    /**
+     * Everyone of the bases near a player at once where his hour wants him (the residents at their places, the rounds on
+     * their routes): for the pictures (AutoShot) and /tides navybase settle.
+     */
+    public static void settle(ServerLevel level) {
+        Data data = Data.get(level);
+        for (Data.Entry e : data.bases) {
+            if (!level.isLoaded(e.base.center)) continue;
+            orders(level, data, e);
+            Map<String, List<BlockPos>> mk = markers(e.base);
+            for (NavyEntity n : men(level, e.base)) {
+                String role = role(n);
+                BlockPos to = null;
+                if (ROLE_RESIDENT.equals(role)) to = n.taskAt();
+                else if (role.startsWith(ROLE_ROUND)) {
+                    List<BlockPos> round = mk.getOrDefault("route:" + role.substring(ROLE_ROUND.length()), List.of());
+                    if (!round.isEmpty()) to = round.get(Mth.clamp(n.getPersistentData().getInt(K_STEP), 0, round.size() - 1));
+                }
+                if (to == null || n.atTask()) continue;
+                if (n.isPassenger()) n.stopRiding();
+                if (n.isSleeping()) n.stopSleeping();
+                boolean bed = level.getBlockState(to).getBlock() instanceof BedBlock;
+                // beside a seat or a bed (he sits or lies down by himself), on a spot to stand on
+                n.teleportTo(to.getX() + 0.5, to.getY() + (bed ? 0.6 : 0.0), to.getZ() + 0.5);
+                n.getNavigation().stop();
+            }
         }
     }
 

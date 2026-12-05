@@ -38,6 +38,8 @@ import org.jetbrains.annotations.Nullable;
 public abstract class NavyEntity extends PathfinderMob implements Seafarer {
     private static final EntityDataAccessor<Integer> VARIANT = SynchedEntityData.defineId(NavyEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Byte> CREW_FLAGS = SynchedEntityData.defineId(NavyEntity.class, EntityDataSerializers.BYTE);
+    /** (05/12) What he is busy with in his fortress (ACT_*: the arms' loop on the client), 0: nothing. */
+    private static final EntityDataAccessor<Byte> ACTIVITY = SynchedEntityData.defineId(NavyEntity.class, EntityDataSerializers.BYTE);
     private final CrewState crewState = new CrewState();
 
     protected NavyEntity(EntityType<? extends NavyEntity> type, Level level) {
@@ -69,6 +71,7 @@ public abstract class NavyEntity extends PathfinderMob implements Seafarer {
         super.defineSynchedData();
         entityData.define(VARIANT, 0);
         entityData.define(CREW_FLAGS, (byte) 0);
+        entityData.define(ACTIVITY, (byte) 0);
     }
 
     @Override
@@ -80,6 +83,7 @@ public abstract class NavyEntity extends PathfinderMob implements Seafarer {
         goalSelector.addGoal(1, new PostGoal(this, Post.GUN));
         goalSelector.addGoal(4, new PostGoal(this, Post.GUARD));
         goalSelector.addGoal(5, new OpenDoorGoal(this, true));
+        goalSelector.addGoal(5, new TaskGoal(this));
         goalSelector.addGoal(6, new PostGoal(this, Post.WALK));
         goalSelector.addGoal(7, new MoveTowardsRestrictionGoal(this, 1.0));
         goalSelector.addGoal(8, new WaterAvoidingRandomStrollGoal(this, 0.6));
@@ -210,6 +214,270 @@ public abstract class NavyEntity extends PathfinderMob implements Seafarer {
         }
     }
 
+    // ------------------------------------------------------------------ (05/12) the day of the fortress
+
+    public static final int ACT_EAT = 1, ACT_READ = 2, ACT_WORK = 3, ACT_COOK = 4, ACT_TEACH = 5, ACT_MEET = 6, ACT_CHAT = 7, ACT_TRAIN = 8;
+    /** A chair's seat above its block (a cfm chair, a bench). */
+    public static final double CHAIR = 0.55;
+    private static final String[] MEALS = {"minecraft:bread", "minecraft:cooked_cod", "minecraft:baked_potato", "farmersdelight:fish_stew|minecraft:mushroom_stew",
+            "minecraft:cooked_beef", "minecraft:cooked_salmon", "farmersdelight:beef_stew|minecraft:rabbit_stew", "minecraft:apple"};
+    @Nullable private net.minecraft.core.BlockPos taskAt;
+    private float taskYaw;
+    private String taskKind = "";
+    private String taskProp = "";
+    private long taskTime;
+
+    public int activity() {
+        return entityData.get(ACTIVITY);
+    }
+
+    private void setActivity(int a) {
+        if (activity() != a) entityData.set(ACTIVITY, (byte) a);
+    }
+
+    /**
+     * His task of the hour, given by the fortress (and given again every second, or forgotten): where (a seat, a bed,
+     * a spot to stand on), facing where, what (eat, study, read, meet, teach, train, work, cook, sleep, lounge) and with
+     * what in his hand ("" for his own weapon, "a|b": a, or b without the mod of a).
+     */
+    public void task(@Nullable net.minecraft.core.BlockPos at, float yaw, String kind, String prop) {
+        if (at == null) {
+            if (taskAt != null) leaveTask();
+            taskAt = null;
+            return;
+        }
+        if (!at.equals(taskAt) || !kind.equals(taskKind)) leaveTask();
+        taskAt = at.immutable();
+        taskYaw = yaw;
+        taskKind = kind;
+        taskProp = prop;
+        taskTime = level().getGameTime();
+    }
+
+    public boolean hasTask() {
+        return taskAt != null && level().getGameTime() - taskTime <= 200;
+    }
+
+    @Nullable
+    public net.minecraft.core.BlockPos taskAt() {
+        return hasTask() ? taskAt : null;
+    }
+
+    public String taskKind() {
+        return hasTask() ? taskKind : "";
+    }
+
+    /** At his task: in his seat, in his bed, or on his spot. */
+    public boolean atTask() {
+        net.minecraft.core.BlockPos p = taskAt();
+        if (p == null) return false;
+        return isSleeping() || getVehicle() instanceof SeatEntity || distanceToSqr(p.getX() + 0.5, p.getY(), p.getZ() + 0.5) < 0.8;
+    }
+
+    /** Up from his seat or his bed. */
+    private void leaveTask() {
+        if (getVehicle() instanceof SeatEntity) stopRiding();
+        if (isSleeping() && "sleep".equals(taskKind)) stopSleeping();
+        setActivity(0);
+    }
+
+    private void setProp(String id) {
+        net.minecraft.world.item.Item item = null;
+        for (String one : id.split("\\|")) {
+            item = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation(one.trim()));
+            if (item != null && item != net.minecraft.world.item.Items.AIR) break;
+            item = null;
+        }
+        if (item == null) return;
+        setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new net.minecraft.world.item.ItemStack(item));
+        setDropChance(net.minecraft.world.entity.EquipmentSlot.MAINHAND, 0.0F);
+        entityData.set(CREW_FLAGS, (byte) (entityData.get(CREW_FLAGS) | 2));
+    }
+
+    /** His own weapon back in his hand. */
+    public void clearProp() {
+        if (!holdsProp()) return;
+        entityData.set(CREW_FLAGS, (byte) (entityData.get(CREW_FLAGS) & ~2));
+        equip();
+    }
+
+    private String propFor(String kind) {
+        return switch (kind) {
+            case "eat" -> MEALS[Math.floorMod(getId() + (int) (level().getDayTime() / 24000L), MEALS.length)];
+            case "study", "read" -> "minecraft:book";
+            case "teach" -> "minecraft:stick";
+            case "meet" -> "minecraft:map";
+            case "train" -> "minecraft:wooden_sword";
+            default -> taskProp;
+        };
+    }
+
+    private int actOf(String kind, boolean seated) {
+        return switch (kind) {
+            case "eat" -> ACT_EAT;
+            case "study", "read" -> ACT_READ;
+            case "meet" -> ACT_MEET;
+            case "work" -> ACT_WORK;
+            case "cook" -> ACT_COOK;
+            case "teach" -> ACT_TEACH;
+            case "train" -> ACT_TRAIN;
+            case "lounge" -> seated ? 0 : ACT_CHAT;
+            default -> 0;
+        };
+    }
+
+    /** The sounds and the gestures of the task, once there (each tick). */
+    private void doTask(int t, boolean seated) {
+        if (!(level() instanceof net.minecraft.server.level.ServerLevel sl)) return;
+        String kind = taskKind;
+        String prop = propFor(kind);
+        if (!prop.isEmpty() && !holdsProp()) setProp(prop);
+        setActivity(actOf(kind, seated));
+        int phase = (t + getId() * 7) % 400;
+        double fx = -Math.sin(Math.toRadians(taskYaw)), fz = Math.cos(Math.toRadians(taskYaw));
+        net.minecraft.world.phys.Vec3 front = position().add(fx, 0.0, fz);
+        switch (kind) {
+            case "eat" -> {
+                if (phase % 40 == 16) {
+                    playSound(SoundEvents.GENERIC_EAT, 0.35F, 0.9F + random.nextFloat() * 0.2F);
+                    sl.sendParticles(new net.minecraft.core.particles.ItemParticleOption(net.minecraft.core.particles.ParticleTypes.ITEM, getMainHandItem()),
+                            getX() + fx * 0.3, getEyeY() - 0.15, getZ() + fz * 0.3, 4, 0.08, 0.05, 0.08, 0.04);
+                }
+            }
+            case "study", "read", "meet" -> {
+                if (phase % 160 == 40) playSound(SoundEvents.BOOK_PAGE_TURN, 0.5F, 0.9F + random.nextFloat() * 0.2F);
+            }
+            case "train" -> {
+                if (phase % 22 == 0) playAnim(new int[]{SLASH_R, SLASH_L, THRUST, OVERHEAD}[random.nextInt(4)]);
+                if (phase % 22 == 9) {
+                    playSound(SoundEvents.ARMOR_STAND_HIT, 0.5F, 0.8F + random.nextFloat() * 0.3F);
+                    sl.sendParticles(net.minecraft.core.particles.ParticleTypes.CRIT, getX() + fx * 2.0, getY() + 1.3, getZ() + fz * 2.0, 4, 0.2, 0.2, 0.2, 0.1);
+                }
+            }
+            case "work" -> {
+                if (prop.contains("iron")) {
+                    if (phase % 21 == 5) playSound(SoundEvents.ANVIL_USE, 0.18F, 1.4F + random.nextFloat() * 0.2F);
+                } else if (phase % 80 == 30) {
+                    playSound(prop.contains("arrow") ? SoundEvents.VILLAGER_WORK_FLETCHER : SoundEvents.VILLAGER_WORK_CARTOGRAPHER, 0.6F, 1.0F);
+                }
+            }
+            case "cook" -> {
+                if (phase % 60 == 10) playSound(SoundEvents.CAMPFIRE_CRACKLE, 0.8F, 1.0F);
+                if (phase % 12 == 0) sl.sendParticles(net.minecraft.core.particles.ParticleTypes.SMOKE, front.x, getY() + 1.05, front.z, 1, 0.15, 0.02, 0.15, 0.01);
+                if (phase % 90 == 45) sl.sendParticles(net.minecraft.core.particles.ParticleTypes.CAMPFIRE_COSY_SMOKE, front.x, getY() + 1.1, front.z, 1, 0.05, 0.0, 0.05, 0.01);
+            }
+            default -> {
+            }
+        }
+    }
+
+    /** Going to the task of the hour and doing it: in a seat, in a bed, or standing on the spot, facing his work. */
+    static final class TaskGoal extends net.minecraft.world.entity.ai.goal.Goal {
+        private final NavyEntity mob;
+        private int repath, t;
+
+        TaskGoal(NavyEntity mob) {
+            this.mob = mob;
+            setFlags(java.util.EnumSet.of(Flag.MOVE, Flag.LOOK));
+        }
+
+        private boolean wanted() {
+            return mob.hasTask() && mob.getTarget() == null && !mob.prisoner() && !(mob.getVehicle() instanceof ShipEntity);
+        }
+
+        @Override
+        public boolean canUse() {
+            return wanted();
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return wanted();
+        }
+
+        @Override
+        public boolean requiresUpdateEveryTick() {
+            return true;
+        }
+
+        @Override
+        public void start() {
+            t = 0;
+            repath = 0;
+        }
+
+        @Override
+        public void stop() {
+            mob.leaveTask();
+            mob.clearProp();
+            mob.getNavigation().stop();
+        }
+
+        @Override
+        public void tick() {
+            t++;
+            net.minecraft.core.BlockPos p = mob.taskAt;
+            if (p == null) return;
+            net.minecraft.world.level.block.state.BlockState st = mob.level().getBlockState(p);
+            boolean bed = st.getBlock() instanceof net.minecraft.world.level.block.BedBlock, seat = !bed && SeatEntity.isSeat(st);
+            double ex = p.getX() + 0.5, ez = p.getZ() + 0.5;
+            if (mob.isSleeping() || mob.getVehicle() instanceof SeatEntity) {
+                mob.getNavigation().stop();
+                if (!mob.isSleeping()) {
+                    look();
+                    mob.doTask(t, true);
+                }
+                return;
+            }
+            double d = mob.distanceToSqr(ex, p.getY(), ez);
+            if ((seat || bed) && d < 2.2 * 2.2) {
+                mob.getNavigation().stop();
+                if (bed) {
+                    if (!st.getValue(net.minecraft.world.level.block.BedBlock.OCCUPIED)) mob.startSleeping(p);
+                } else if (!SeatEntity.sitAt(mob, p, mob.taskYaw, CHAIR)) {
+                    face();                                         // his seat is taken: he stands by it
+                }
+                return;
+            }
+            if (!seat && !bed && d < 1.6 * 1.6) {
+                mob.getNavigation().stop();
+                if (d > 0.04) mob.getMoveControl().setWantedPosition(ex, p.getY(), ez, 0.5);
+                if (d < 0.8) {
+                    face();
+                    mob.doTask(t, false);
+                }
+                return;
+            }
+            mob.setActivity(0);
+            if (--repath <= 0 || mob.getNavigation().isDone()) {
+                repath = 20;
+                mob.getNavigation().moveTo(ex, p.getY(), ez, 0.75);
+            }
+        }
+
+        private void face() {
+            mob.setYRot(mob.taskYaw);
+            mob.setYBodyRot(mob.taskYaw);
+            look();
+        }
+
+        /** At his work, the eyes on it (or on a player who comes close). */
+        private void look() {
+            Player near = mob.level().getNearestPlayer(mob, 3.5);
+            if (near != null && !near.isSpectator()) {
+                mob.getLookControl().setLookAt(near);
+                return;
+            }
+            double fx = -Math.sin(Math.toRadians(mob.taskYaw)), fz = Math.cos(Math.toRadians(mob.taskYaw));
+            double down = switch (mob.taskKind) {
+                case "teach", "lounge" -> 0.0;
+                case "train" -> 0.2;
+                default -> 0.9;
+            };
+            mob.getLookControl().setLookAt(mob.getX() + fx * 2.0, mob.getEyeY() - down, mob.getZ() + fz * 2.0);
+        }
+    }
+
     /** Locked up in a cell (Copix's hall at Tortuga): disarmed, he never fights, never targets anyone. */
     public static final String PRISONER = "thieves_tides_prisoner";
 
@@ -233,6 +501,7 @@ public abstract class NavyEntity extends PathfinderMob implements Seafarer {
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
+        if (tickCount % 20 == 7 && holdsProp() && (getTarget() != null || !hasTask())) clearProp();
         if (prisoner()) {
             if (isAggressive()) setAggressive(false);
             if (tickCount % 100 == 0 && !getMainHandItem().isEmpty()) setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, net.minecraft.world.item.ItemStack.EMPTY);
@@ -271,6 +540,10 @@ public abstract class NavyEntity extends PathfinderMob implements Seafarer {
         return entityData.get(VARIANT);
     }
 
+    protected void setVariant(int v) {
+        entityData.set(VARIANT, v);
+    }
+
     @Override
     public boolean isAiming() {
         return (entityData.get(CREW_FLAGS) & 1) != 0;
@@ -278,7 +551,17 @@ public abstract class NavyEntity extends PathfinderMob implements Seafarer {
 
     @Override
     public void setAiming(boolean aiming) {
-        if (aiming != isAiming()) entityData.set(CREW_FLAGS, (byte) (aiming ? 1 : 0));
+        if (aiming != isAiming()) entityData.set(CREW_FLAGS, (byte) (entityData.get(CREW_FLAGS) & ~1 | (aiming ? 1 : 0)));
+    }
+
+    /** Holding the tool of his task (a book, a spoon, a practice sword...): shown, never sheathed. */
+    public boolean holdsProp() {
+        return (entityData.get(CREW_FLAGS) & 2) != 0;
+    }
+
+    @Override
+    public boolean isSheathed() {
+        return !holdsProp() && Seafarer.super.isSheathed();
     }
 
     @Override
@@ -300,6 +583,7 @@ public abstract class NavyEntity extends PathfinderMob implements Seafarer {
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         tag.putInt("Variant", getVariant());
+        if (holdsProp()) tag.putBoolean("TidesProp", true);
         if (hasRestriction()) {
             tag.put("TidesHome", NbtUtils.writeBlockPos(getRestrictCenter()));
             tag.putInt("TidesHomeRadius", (int) getRestrictRadius());
@@ -310,6 +594,7 @@ public abstract class NavyEntity extends PathfinderMob implements Seafarer {
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         entityData.set(VARIANT, tag.getInt("Variant"));
+        if (tag.getBoolean("TidesProp")) entityData.set(CREW_FLAGS, (byte) (entityData.get(CREW_FLAGS) | 2));
         if (tag.contains("TidesHome")) restrictTo(NbtUtils.readBlockPos(tag.getCompound("TidesHome")), Math.max(4, tag.getInt("TidesHomeRadius")));
     }
 

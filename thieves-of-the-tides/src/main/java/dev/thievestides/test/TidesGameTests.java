@@ -616,12 +616,88 @@ public class TidesGameTests {
         h.assertTrue(n.getOrDefault("prisoner", 0) >= 30, "prisoners: " + n.get("prisoner"));
         h.assertTrue(n.getOrDefault("jailer", 0) == 3 && n.getOrDefault("beast", 0) == 1 && n.getOrDefault("admiral", 0) == 1, "jailers, beast, office: " + n);
         h.assertTrue(n.getOrDefault("infirmary", 0) > 10, "beds: " + n.get("infirmary"));
+        // (05/12) the life of the fortress: its residents, the places of their day, the rounds of the walls and of the prison
+        h.assertTrue(n.getOrDefault("resident", 0) >= 20 && n.getOrDefault("warden", 0) == 6 && n.getOrDefault("patroller", 0) >= 6, "garrison: " + n);
+        java.util.Set<String> acts = new java.util.HashSet<>(), routes = new java.util.HashSet<>();
+        for (dev.thievestides.fort.FortPlans.Marker m : plan.markers) {
+            if (m.kind().equals("act")) acts.add(m.arg().split(",")[0]);
+            if (m.kind().equals("route")) routes.add(m.arg().split(",")[0]);
+        }
+        h.assertTrue(acts.containsAll(java.util.List.of("eat", "study", "teach", "read", "meet", "train", "work", "cook", "sleep", "lounge")), "places of the day: " + acts);
+        h.assertTrue(routes.containsAll(java.util.List.of("w0", "p0", "p1", "p2")), "rounds: " + routes);
         boolean seat = false, desk = false;
         for (net.minecraft.world.level.block.state.BlockState st : plan.palette) {
             if (st.is(ThievesTides.ADMIRAL_SEAT.get())) seat = true;
             if (st.is(ThievesTides.ADMIRAL_DESK.get())) desk = true;
         }
         h.assertTrue(seat && desk, "the office: seat " + seat + ", desk " + desk);
+        h.succeed();
+    }
+
+    /** (05/12) The garrison's day: meals, duties, the war room for the officers, the cooks, the instructors, the night. */
+    @GameTest(template = "test_basin", timeoutTicks = 20, batch = "navy_base")
+    public static void garrisonDay(GameTestHelper h) {
+        java.util.function.BiConsumer<String, String> eq = (got, want) -> h.assertTrue(got.equals(want), "expected " + want + ", got " + got);
+        eq.accept(dev.thievestides.NavyBase.hour(500, 0, "", false), "eat");
+        eq.accept(dev.thievestides.NavyBase.hour(2500, 0, "", false), "study");
+        eq.accept(dev.thievestides.NavyBase.hour(2500, 2, "", false), "train");
+        eq.accept(dev.thievestides.NavyBase.hour(2500, 0, "cook", false), "cook");
+        eq.accept(dev.thievestides.NavyBase.hour(2500, 3, "teach", true), "teach");
+        eq.accept(dev.thievestides.NavyBase.hour(5800, 3, "teach", true), "eat");
+        eq.accept(dev.thievestides.NavyBase.hour(8000, 4, "", true), "meet");
+        eq.accept(dev.thievestides.NavyBase.hour(11500, 1, "", false), "eat");
+        eq.accept(dev.thievestides.NavyBase.hour(12800, 1, "", false), "lounge");
+        eq.accept(dev.thievestides.NavyBase.hour(18000, 1, "cook", false), "sleep");
+        eq.accept(dev.thievestides.NavyBase.hour(24000L * 3 + 18000, 1, "", false), "sleep");
+        h.succeed();
+    }
+
+    /**
+     * (05/12) A marine told to eat at a chair goes to it, sits, the food in his hand, eating; told nothing more, he
+     * gets up and has his musket back. Told to sleep in a bed, he lies down in it.
+     */
+    @GameTest(template = "test_basin", timeoutTicks = 400, batch = "navy_base_life")
+    public static void marineEatsThenSleeps(GameTestHelper h) {
+        for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) h.setBlock(x, 0, z, Blocks.STONE);
+        net.minecraft.core.BlockPos chair = new net.minecraft.core.BlockPos(10, 1, 5);
+        h.setBlock(chair, ThievesTides.TAVERN_CHAIR.get().defaultBlockState());
+        net.minecraft.core.BlockPos head = new net.minecraft.core.BlockPos(4, 1, 11), foot = head.south();
+        h.setBlock(foot, Blocks.WHITE_BED.defaultBlockState().setValue(net.minecraft.world.level.block.BedBlock.FACING, net.minecraft.core.Direction.NORTH)
+                .setValue(net.minecraft.world.level.block.BedBlock.PART, net.minecraft.world.level.block.state.properties.BedPart.FOOT));
+        h.setBlock(head, Blocks.WHITE_BED.defaultBlockState().setValue(net.minecraft.world.level.block.BedBlock.FACING, net.minecraft.core.Direction.NORTH)
+                .setValue(net.minecraft.world.level.block.BedBlock.PART, net.minecraft.world.level.block.state.properties.BedPart.HEAD));
+        dev.thievestides.entity.NavyEntity m = h.spawn(ThievesTides.MARINE.get(), 4.5F, 1.0F, 4.5F);
+        net.minecraft.core.BlockPos c = h.absolutePos(chair), b = h.absolutePos(head);
+        int[] phase = {0};
+        boolean[] ate = {false};
+        h.onEachTick(() -> {
+            long t = h.getTick();
+            if (t % 20 == 0 && t < 160) m.task(c, 0.0F, "eat", "");
+            if (t > 40 && t < 160 && m.getVehicle() instanceof dev.thievestides.entity.SeatEntity && m.activity() == dev.thievestides.entity.NavyEntity.ACT_EAT
+                    && m.getMainHandItem().isEdible()) ate[0] = true;
+            if (t == 165) {
+                h.assertTrue(ate[0], "he never sat down to eat (riding " + m.getVehicle() + ", activity " + m.activity() + ", hand " + m.getMainHandItem() + ")");
+                m.task(null, 0.0F, "", "");
+            }
+            if (t == 200) {
+                h.assertTrue(!m.isPassenger() && m.getMainHandItem().is(ThievesTides.MUSKET.get()), "not up with his musket: " + m.getVehicle() + " " + m.getMainHandItem());
+                phase[0] = 1;
+            }
+            if (phase[0] == 1 && t % 20 == 0) m.task(b, 0.0F, "sleep", "");
+            if (phase[0] == 1 && t > 220 && m.isSleeping()) h.succeed();
+        });
+    }
+
+    /** (05/12) The prison's guards: the deeper, the higher the rank, and the stronger. */
+    @GameTest(template = "test_basin", timeoutTicks = 20, batch = "navy_base")
+    public static void wardenRanks(GameTestHelper h) {
+        dev.thievestides.entity.NavyWardenEntity w = h.spawn(ThievesTides.NAVY_WARDEN.get(), 5.5F, 1.0F, 5.5F);
+        w.setRank(2);
+        h.assertTrue(w.rank() == 2 && w.getMaxHealth() >= 89.0F && w.getHealth() == w.getMaxHealth(), "rank 2: " + w.rank() + " " + w.getMaxHealth());
+        h.assertTrue(w.getDisplayName().getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents tc
+                && tc.getKey().equals("entity.thieves_tides.navy_warden.rank2"), "name: " + w.getDisplayName());
+        w.setRank(0);
+        h.assertTrue(w.getMaxHealth() <= 41.0F, "rank 0: " + w.getMaxHealth());
         h.succeed();
     }
 

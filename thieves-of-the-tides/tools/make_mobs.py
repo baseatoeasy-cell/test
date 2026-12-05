@@ -883,6 +883,19 @@ def style_commander():
                                                                       Cube("musket_barrel", -0.5, -2, 0, 1, 13, 1, (0, 0, -0.1), mat="gun_steel")])])
 
 
+def style_warden():
+    """(05/12) The guards of the Admiral's prison: a kepi with a short visor, a dark uniform, the ring of keys of the cells
+    at the belt, the cutlass on the other side; the deeper their floor, the higher their rank (steel, then gold)."""
+    return (base_parts(0.35) + [Part("kepi", "head", (0, -8.1, 0), cubes=[Cube("shako", -4, -3, -4, 8, 3, 8, (-0.45, 0, -0.45)),
+                                                                        Cube("visor", -4, -1, -7, 8, 1, 3, (-0.4, -0.35, 0), mat="leather")])]
+            + extras() + epaulettes("epaulette", False) + cuffs(0.5) + bootcuffs() + scabbard(10)
+            + [Part("keys", "body", (-2.6, 9.4, -2.6), (0.05, 0, 0.12), [Cube("key_ring", -1.5, 0, -0.5, 3, 2, 1, (0, 0, -0.1), mat="steel"),
+                                                                         Cube("key_a", -1.6, 1.6, -0.6, 1, 4, 1, (-0.1, 0, -0.15), mat="steel"),
+                                                                         Cube("key_b", -0.3, 1.6, -0.9, 1, 5, 1, (-0.1, 0, -0.15), mat="gold"),
+                                                                         Cube("key_c", 0.9, 1.6, -0.6, 1, 4, 1, (-0.1, 0, -0.15), mat="steel")]),
+               Part("belt_pouch", "body", cubes=[Cube("belt_pouch", 1, 9, -3, 3, 2, 1, (0.1, 0, -0.2), mat="leather")])])
+
+
 def style_merchant():
     return (base_parts(0.35) + [Part("beret", "head", (0, -8.0, 0), (0.05, 0, 0.14), [Cube("beret", -6, -2, -6, 12, 2, 12, (0, -0.2, 0)),
                                                                                     Cube("beret_band", -4, -1, -4, 8, 1, 8, 0.35, mat="band")]),
@@ -1029,6 +1042,23 @@ STYLES = {
           sleeve=dict(cuff=(170, 30, 36), shoulder=GOLD), cuff=GOLD, sash=(214, 170, 50), cape=(236, 234, 226), cape_lining=(22, 34, 78), cape_trim=GOLD,
           cockade=((236, 234, 226), (40, 70, 160)), scabbard=(26, 26, 36), grip=(30, 40, 84), flags=B_FEATHER | B_BEARD),
     ]),
+    "navy_warden": (style_warden, [
+        # Gardien (first floor): charcoal grey, black facings, no braid
+        V(skin="tan", hair="brown", shirt=(200, 196, 188), neck=0, trousers=(50, 50, 58), boots=(BLACK, 10, False), beard="none", hairstyle="short",
+          hat_color=(46, 46, 54), hat_trim=(30, 30, 34), jacket=dict(kind="uniform", color=(62, 64, 72), facing=(30, 30, 36), collar=(30, 30, 36), trim=(40, 40, 46),
+          crossbelts=(36, 32, 30), waistbelt=(36, 32, 30), buttons=(150, 150, 160)), sleeve=dict(cuff=(30, 30, 36)), cuff=(30, 30, 36), epaulette=(62, 64, 72),
+          scabbard=(36, 32, 30), grip=(36, 32, 30), leather=(52, 40, 32), steel=(150, 154, 164), flags=0),
+        # Gardien-chef (second floor): slate, red facings, steel braid
+        V(skin="light", hair="black", shirt=(200, 196, 188), neck=0, trousers=(44, 44, 52), boots=(BLACK, 12, False), beard="mustache", hairstyle="short",
+          hat_color=(40, 42, 50), hat_trim=STEEL, jacket=dict(kind="uniform", color=(50, 54, 64), facing=(120, 26, 30), collar=STEEL, trim=STEEL,
+          crossbelts=(30, 28, 28), waistbelt=(30, 28, 28), buttons=STEEL), sleeve=dict(cuff=(120, 26, 30), shoulder=STEEL), cuff=(120, 26, 30), epaulette=STEEL,
+          scabbard=(30, 28, 28), grip=(120, 26, 30), leather=(46, 36, 30), steel=(170, 176, 188), flags=0, scar=True),
+        # Maitre geolier (deepest floor): black, blood-red facings, gold braid
+        V(skin="brown", hair="grey", shirt=(190, 186, 178), neck=0, trousers=(30, 30, 36), boots=(BLACK, 13, False), beard="full", hairstyle="short",
+          hat_color=(26, 26, 30), hat_trim=GOLD, jacket=dict(kind="uniform", color=(28, 28, 34), facing=(110, 18, 24), collar=GOLD, trim=GOLD,
+          crossbelts=(24, 22, 24), waistbelt=(24, 22, 24), buttons=GOLD), sleeve=dict(cuff=(110, 18, 24), shoulder=GOLD), cuff=(110, 18, 24), epaulette=GOLD,
+          scabbard=(24, 22, 24), grip=(110, 18, 24), leather=(40, 30, 26), steel=(150, 150, 160), flags=B_BEARD, eyes=(90, 70, 50)),
+    ]),
     "merchant": (style_merchant, [
         V(skin="light", hair="brown", shirt=CREAM, neck=1, trousers=(60, 40, 70), shoes=(70, 44, 30), beard="mustache", rosy=True, hat_color=(104, 44, 124),
           hat_trim=GOLD, feather=(236, 200, 60), jacket=dict(kind="robe", color=(104, 44, 124), trim=GOLD, facing=None), sleeve=dict(cuff=GOLD), cuff=(196, 150, 40),
@@ -1054,6 +1084,7 @@ RANK_BEARDS = {
     "marine": ["none", "mustache", "none", "stubble"],
     "navy_officer": ["short", "short", "short"],
     "navy_commander": ["full", "full"],
+    "navy_warden": ["none", "mustache", "full"],
     "merchant": ["mustache", "goatee", "goatee", "mustache"],
     "copix": ["grand"],
 }
@@ -1129,10 +1160,7 @@ def main():
     out = os.path.join(ROOT, "src", "main", "java", "dev", "thievestides", "client", "SeafarerMeshes.java")
     with open(out, "w") as f:
         f.write("\n".join(java) + "\n")
-    old = os.path.join(ASSETS, "textures", "entity")
-    for fn in os.listdir(old):
-        if fn.endswith(".png"):
-            os.remove(os.path.join(old, fn))
+    # (the old flat textures, entity/<name>.png, were removed long ago: the bosses' own textures live there now)
     if PREV:
         groups = {}
         for name, i, a, b in shots:

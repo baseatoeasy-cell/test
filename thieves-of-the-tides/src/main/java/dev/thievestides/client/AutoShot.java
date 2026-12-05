@@ -396,7 +396,11 @@ public final class AutoShot {
 
     /** A picture of the fortress: the camera in the schematic's coordinates (tools/make_navy_base.py: its centre 76, 35, 66). */
     private Shot nbShot(String name, double sx, double sy, double sz, float yaw, float pitch, long time, int settle) {
-        return new Shot(name, NB_X + sx - 76.5, SEA - origin.getY() + sy - 35.0, NB_Z + sz - 66.5, yaw, pitch, time, null, settle);
+        // (05/12) the garrison at its places for the hour of the picture (they get there by themselves; not in 4 seconds)
+        return new Shot(name, NB_X + sx - 76.5, SEA - origin.getY() + sy - 35.0, NB_Z + sz - 66.5, yaw, pitch, time, () -> {
+            net.minecraft.server.level.ServerLevel level = Minecraft.getInstance().getSingleplayerServer().overworld();
+            dev.thievestides.NavyBase.settle(level);
+        }, settle);
     }
 
     private static dev.thievestides.ship.ShipEntity flagship;
@@ -557,6 +561,20 @@ public final class AutoShot {
         shots.add(nbShot("navybase_prison_mid", 60.5, 20.2, 47.5, -90.0F, 0.0F, 6000L, 80));
         shots.add(nbShot("navybase_prison_deep", 76.5, 7.2, 58.5, 180.0F, 0.0F, 6000L, 80));
         shots.add(nbShot("navybase_beast", 76.5, 7.2, 57.0, 0.0F, 6.0F, 6000L, 80));
+        // (05/12) the life of the fortress: the meals, the classes, the library, the training ground, the workshops, the
+        // war room, the courtyard in the evening, the dormitories at night, the ramparts and their patrols
+        shots.add(nbShot("navybase_mess", 45.5, 46.6, 64.0, 140.0F, 18.0F, 5800L, 140));
+        shots.add(nbShot("navybase_kitchen", 114.5, 46.4, 46.0, 180.0F, 16.0F, 5800L, 100));
+        shots.add(nbShot("navybase_class", 102.5, 60.8, 19.5, 40.0F, 18.0F, 2500L, 140));
+        shots.add(nbShot("navybase_class_front", 94.5, 60.6, 33.6, 180.0F, 18.0F, 2500L, 80));
+        shots.add(nbShot("navybase_library", 66.5, 60.5, 52.0, 150.0F, 15.0F, 2500L, 100));
+        shots.add(nbShot("navybase_training", 57.5, 48.5, 76.0, 180.0F, 22.0F, 2500L, 100));
+        shots.add(nbShot("navybase_workshop", 102.5, 50.5, 54.0, 150.0F, 15.0F, 2500L, 100));
+        shots.add(nbShot("navybase_warroom", 97.5, 70.5, 48.5, 140.0F, 22.0F, 8000L, 140));
+        shots.add(nbShot("navybase_courtyard", 76.5, 50.0, 76.0, 180.0F, 25.0F, 12800L, 120));
+        shots.add(nbShot("navybase_dormitory", 66.5, 50.5, 54.5, 140.0F, 20.0F, 18000L, 160));
+        shots.add(nbShot("navybase_rampart", 40.5, 54.0, 98.0, 120.0F, 25.0F, 6000L, 100));
+        shots.add(nbShot("navybase_prison_guard", 76.5, 34.6, 54.5, 180.0F, 18.0F, 6000L, 60));
         // the flagship (bow east): broadside, from the bow quarter, at night (the ghostly sea), the Lord at his wheel
         // (she is put to sea when the camera gets there: her chunks were only loaded for the water before)
         shots.add(new Shot("flagship_side", 0.0, SEA - origin.getY() + 24.0, FLAG_Z + 68.0, 180.0F, 10.0F, 6000L, () -> {

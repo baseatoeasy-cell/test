@@ -63,6 +63,7 @@ public final class ClientSetup {
         event.registerLayerDefinition(SeafarerRenderer.layer("marine"), SeafarerMeshes::marine);
         event.registerLayerDefinition(SeafarerRenderer.layer("navy_officer"), SeafarerMeshes::navy_officer);
         event.registerLayerDefinition(SeafarerRenderer.layer("navy_commander"), SeafarerMeshes::navy_commander);
+        event.registerLayerDefinition(SeafarerRenderer.layer("navy_warden"), SeafarerMeshes::navy_warden);
         event.registerLayerDefinition(SeafarerRenderer.layer("merchant"), SeafarerMeshes::merchant);
         event.registerLayerDefinition(SeafarerRenderer.layer("copix"), SeafarerMeshes::copix);
         event.registerLayerDefinition(ArtistRenderer.LAYER, ArtistMeshes::artist);
@@ -78,6 +79,7 @@ public final class ClientSetup {
         event.registerEntityRenderer(ThievesTides.NAVY_SWORDSMAN.get(), ctx -> new SeafarerRenderer<>(ctx, "marine", SeafarerMeshes.MARINE_FLAGS, 1.0F));
         event.registerEntityRenderer(ThievesTides.NAVY_OFFICER.get(), ctx -> new SeafarerRenderer<>(ctx, "navy_officer", SeafarerMeshes.NAVY_OFFICER_FLAGS, 1.08F));
         event.registerEntityRenderer(ThievesTides.NAVY_COMMANDER.get(), ctx -> new SeafarerRenderer<>(ctx, "navy_commander", SeafarerMeshes.NAVY_COMMANDER_FLAGS, 1.22F));
+        event.registerEntityRenderer(ThievesTides.NAVY_WARDEN.get(), ctx -> new SeafarerRenderer<>(ctx, "navy_warden", SeafarerMeshes.NAVY_WARDEN_FLAGS, 1.0F));
         event.registerEntityRenderer(ThievesTides.MERCHANT.get(), ctx -> new SeafarerRenderer<>(ctx, "merchant", SeafarerMeshes.MERCHANT_FLAGS, 1.0F));
         event.registerEntityRenderer(ThievesTides.COPIX.get(), ctx -> new SeafarerRenderer<>(ctx, "copix", SeafarerMeshes.COPIX_FLAGS, 1.54F));
         event.registerEntityRenderer(ThievesTides.SEAT.get(), NoopRenderer::new);
