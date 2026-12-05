@@ -755,6 +755,19 @@ public final class SkyShots {
                 {"den", new Vec3(x - 22, y + 6, z), 90.0F, 18.0F},
                 {"den_back", new Vec3(x - 54, y + 6, z), -90.0F, 18.0F},
         };
+        STEPS.add(mc2 -> {
+            // the den seen from its opening
+            Vec3 d = dev.behemothmoon.worldgen.GiantJadeTreeFeature.lastDen, dir = dev.behemothmoon.worldgen.GiantJadeTreeFeature.lastDenDir;
+            if (d == null) {
+                return 1;
+            }
+            Vec3 eye = d.add(dir.scale(12.0)).add(0, 3.0, 0);
+            yaw = (float) Math.toDegrees(Math.atan2(-dir.x, dir.z)) + 180.0F;
+            pitch = 12.0F;
+            aiming = true;
+            return teleport(mc2, eye) ? 160 : 1;
+        });
+        STEPS.add(mc2 -> shot(mc2, "habitat_den_front"));
         for (int round = 0; round < 3; round++) {
             int r = round;
             for (Object[] cam : cams) {

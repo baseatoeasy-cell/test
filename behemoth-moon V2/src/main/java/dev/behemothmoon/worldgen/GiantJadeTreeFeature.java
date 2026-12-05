@@ -75,7 +75,7 @@ public class GiantJadeTreeFeature extends Feature<NoneFeatureConfiguration> {
         }
 
         // v2.18.1 (Alexandre): one great jade in four keeps a den among its roots, and its Jade Dragon
-        if (random.nextInt(4) == 0 || Boolean.getBoolean("behemothmoon.den.always")) {
+        if (denSlot(level, origin) || Boolean.getBoolean("behemothmoon.den.always")) {
             den(level, origin, random, base);
         }
 
@@ -104,6 +104,27 @@ public class GiantJadeTreeFeature extends Feature<NoneFeatureConfiguration> {
         return true;
     }
 
+    /** Last den made (for the CI captures): its floor centre and the direction it opens to. */
+    public static volatile Vec3 lastDen;
+    public static volatile Vec3 lastDenDir;
+
+    /**
+     * One territory, one dragon (the sheet): the world is cut in cells of 192 blocks, each with one spot drawn from the
+     * seed; only a great jade growing within 24 blocks of that spot keeps a den. About one dragon per cell where great
+     * jades grow, rarely two.
+     */
+    private static boolean denSlot(WorldGenLevel level, BlockPos origin) {
+        int cx = Math.floorDiv(origin.getX(), 192), cz = Math.floorDiv(origin.getZ(), 192);
+        long h = level.getSeed() ^ (cx * 0x9E3779B97F4A7C15L) ^ (cz * 0xC2B2AE3D27D4EB4FL);
+        h ^= h >>> 29;
+        h *= 0xBF58476D1CE4E5B9L;
+        h ^= h >>> 32;
+        int sx = cx * 192 + 24 + (int) Math.floorMod(h, 144L);
+        int sz = cz * 192 + 24 + (int) Math.floorMod(h >>> 20, 144L);
+        long ddx = origin.getX() - sx, ddz = origin.getZ() - sz;
+        return ddx * ddx + ddz * ddz <= 24L * 24L;
+    }
+
     /**
      * A hollow dug under the flare of the trunk on one side, roofed and walled by roots, open toward the outside:
      * floor of jade moss, a few lumen crystals in the roof, the dragon lying there (its anchor = the den).
@@ -117,7 +138,7 @@ public class GiantJadeTreeFeature extends Feature<NoneFeatureConfiguration> {
         BlockState air = net.minecraft.world.level.block.Blocks.AIR.defaultBlockState();
         BlockState root = BehemoonBlocks.JADE_LOG.get().defaultBlockState();
         BlockState moss = dev.behemothmoon.registry.MoonSets.JADE_MOSS.get().defaultBlockState();
-        BlockState light = BehemoonBlocks.LUMEN_CRYSTAL.get().defaultBlockState();
+        BlockState vine = dev.behemothmoon.registry.MoonSets.JADE_VINES.get().defaultBlockState();
         int ir = (int) Math.ceil(rh * 1.4);
         int iv = (int) Math.ceil(rv * 1.4);
         for (int x = -ir; x <= ir; x++) {
@@ -139,16 +160,29 @@ public class GiantJadeTreeFeature extends Feature<NoneFeatureConfiguration> {
                         }
                     } else if (e < 1.0 && floor) {
                         level.setBlock(p, moss, 2);
-                    } else if (e < 1.3 && oy > -0.5 && front < 0.45) {
-                        // roof and back wall of roots; the front stays open
+                    } else if (e < 1.3 && oy > -0.5 && front < 0.45 && (oy < rv * 0.5 || random.nextInt(6) != 0)) {
+                        // roof and back wall of roots lying outward from the trunk (a few gaps); the front stays open
                         BlockState here = level.getBlockState(p);
                         if (free(here) || here.is(BlockTags.DIRT)) {
-                            level.setBlock(p, random.nextInt(9) == 0 && oy > rv * 0.6 ? light : root, 2);
+                            Direction.Axis axis = Math.abs(p.getX() - origin.getX()) > Math.abs(p.getZ() - origin.getZ()) ? Direction.Axis.X : Direction.Axis.Z;
+                            level.setBlock(p, root.setValue(RotatedPillarBlock.AXIS, axis), 2);
                         }
                     }
                 }
             }
         }
+        // jade vines hanging from the roof inside, their tips glowing
+        for (int i = 0; i < 6; i++) {
+            BlockPos v = BlockPos.containing(cx + (random.nextDouble() - 0.5) * rh * 1.2, cy + rv * 0.6, cz + (random.nextDouble() - 0.5) * rh * 1.2);
+            while (level.getBlockState(v).isAir() && v.getY() < cy + rv * 1.4) {
+                v = v.above();
+            }
+            if (!level.getBlockState(v).isAir() && level.getBlockState(v.below()).isAir()) {
+                level.setBlock(v.below(), vine, 2);
+            }
+        }
+        lastDen = new Vec3(cx, Math.floor(cy - rv * 0.55) + 1, cz);
+        lastDenDir = new Vec3(dx, 0, dz);
         // the way out: the ground in front is lowered to the floor of the den
         for (double s = rh * 0.6; s <= rh + 4.0; s += 0.5) {
             for (int w = -2; w <= 2; w++) {
