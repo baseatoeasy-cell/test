@@ -565,7 +565,7 @@ public final class AutoShot {
         // war room, the courtyard in the evening, the dormitories at night, the ramparts and their patrols
         shots.add(nbShot("navybase_mess", 42.0, 46.8, 65.0, 150.0F, 22.0F, 5800L, 140));
         shots.add(nbShot("navybase_mess_close", 44.0, 45.6, 58.5, 90.0F, 12.0F, 5800L, 60));
-        shots.add(nbShot("navybase_cooks_close", 106.5, 45.8, 37.0, 260.0F, 15.0F, 5800L, 60));
+        shots.add(nbShot("navybase_cooks_close", 118.5, 45.9, 38.5, 110.0F, 18.0F, 5800L, 60));
         shots.add(nbShot("navybase_kitchen", 114.5, 46.4, 46.0, 180.0F, 16.0F, 5800L, 100));
         shots.add(nbShot("navybase_class", 102.5, 60.8, 19.5, 40.0F, 18.0F, 2500L, 140));
         shots.add(nbShot("navybase_class_front", 94.5, 60.6, 33.6, 180.0F, 18.0F, 2500L, 80));
