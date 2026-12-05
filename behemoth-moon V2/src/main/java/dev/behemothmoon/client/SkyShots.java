@@ -707,18 +707,32 @@ public final class SkyShots {
             server.executeBlocking(() -> {
                 ServerLevel moon = server.getLevel(Behemoon.LEVEL);
                 int n = 0;
-                for (int dx = -4; dx <= 4 && n < 3; dx++) {
-                    for (int dz = -4; dz <= 4 && n < 3; dz += 3) {
-                        int tx = (int) Math.floor(x - 10 + dx);
-                        int tz = (int) Math.floor(z - 6 + dz);
-                        int top = moon.getHeight(Heightmap.Types.MOTION_BLOCKING, tx, tz);
-                        if (top > y + 2 && moon.getBlockState(new BlockPos(tx, top - 1, tz)).is(net.minecraft.tags.BlockTags.LEAVES)) {
-                            command(server, String.format(sum, "plieur_de_cime", tx + 0.5, (double) top, tz + 0.5, ""));
-                            n++;
-                            dx += 2;
+                // the highest leaves with air above, anywhere around the tree (whatever its exact shape)
+                java.util.List<BlockPos> tops = new java.util.ArrayList<>();
+                for (int dx = -7; dx <= 7; dx++) {
+                    for (int dz = -7; dz <= 7; dz++) {
+                        for (int h = y + 25; h > y + 1; h--) {
+                            BlockPos q = new BlockPos((int) Math.floor(x - 10 + dx), h, (int) Math.floor(z - 6 + dz));
+                            if (moon.getBlockState(q).is(net.minecraft.tags.BlockTags.LEAVES)) {
+                                if (moon.getBlockState(q.above()).isAir() && moon.getBlockState(q.above(2)).isAir()) {
+                                    tops.add(q.above());
+                                }
+                                break;
+                            }
                         }
                     }
                 }
+                tops.sort(java.util.Comparator.comparingInt(BlockPos::getY).reversed());
+                for (BlockPos q : tops) {
+                    if (n >= 3) {
+                        break;
+                    }
+                    if (n == 0 || Math.abs(q.getX() - tops.get(0).getX()) + Math.abs(q.getZ() - tops.get(0).getZ()) > n) {
+                        command(server, String.format(sum, "plieur_de_cime", q.getX() + 0.5, (double) q.getY(), q.getZ() + 0.5, ""));
+                        n++;
+                    }
+                }
+                log("habitat: canopy tops " + tops.size());
                 log("habitat: " + n + " plieurs on the canopy");
             });
             return 20;
