@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "item": "minecraft:turtle_helmet"
+    },
+    "title": {
+      "translate": "advancements.thieves_tides.sea_wolf.title"
+    },
+    "description": {
+      "translate": "advancements.thieves_tides.sea_wolf.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "thieves_tides:root",
+  "rewards": {
+    "experience": 20
+  }
+}

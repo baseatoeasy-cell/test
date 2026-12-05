@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "item": "minecraft:leather_boots"
+    },
+    "title": {
+      "translate": "advancements.thieves_tides.sea_legs.title"
+    },
+    "description": {
+      "translate": "advancements.thieves_tides.sea_legs.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "thieves_tides:root",
+  "rewards": {
+    "experience": 20
+  }
+}

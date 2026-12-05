@@ -815,7 +815,7 @@ L.update({
     "enchantment.thieves_tides.lunge": ("Lunge", "Fente"),
     "enchantment.thieves_tides.lunge.desc": ("The Lunge key (G) throws you forward, striking everyone in your way. Further and more often with each level.",
                                              "La touche Fente (G) te projette en avant et frappe tous ceux sur ton passage. Plus loin et plus souvent à chaque niveau."),
-    "enchantment.thieves_tides.plunder": ("Plunder", "Butin"),
+    "enchantment.thieves_tides.plunder": ("Plunder", "Pillage"),
     "enchantment.thieves_tides.plunder.desc": ("Pirates and Navy men you kill with it may drop doubloons.", "Les pirates et les marins de la Marine tués avec peuvent lâcher des doublons."),
     "key.thieves_tides.lunge": ("Lunge (enchanted sword)", "Fente (épée enchantée)"),
     "advancements.thieves_tides.enchanted_shot.title": ("Custom Powder", "Poudre sur mesure"),
@@ -823,7 +823,19 @@ L.update({
     "advancements.thieves_tides.lunge_hit.title": ("En Garde!", "En garde !"),
     "advancements.thieves_tides.lunge_hit.description": ("Strike an enemy with a lunge", "Frappe un ennemi d'une fente"),
     "advancements.thieves_tides.plunder.title": ("Spoils of War", "Butin de guerre"),
-    "advancements.thieves_tides.plunder.description": ("Plunder doubloons from a fallen pirate or Navy man", "Récupère des doublons sur un pirate ou un marin tombé grâce à Butin"),
+    "advancements.thieves_tides.plunder.description": ("Plunder doubloons from a fallen pirate or Navy man", "Récupère des doublons sur un pirate ou un marin tombé grâce à Pillage"),
+    "enchantment.thieves_tides.broadside": ("Broadside", "Bordée"),
+    "enchantment.thieves_tides.broadside.desc": ("Pistol only: fires two shots before reloading.", "Pistolet seulement : tire deux coups avant de recharger."),
+    "enchantment.thieves_tides.sea_legs": ("Sea Legs", "Pied marin"),
+    "enchantment.thieves_tides.sea_legs.desc": ("Boots: on a ship, no more knockback and you walk 25% faster.", "Bottes : sur un navire, plus aucun recul et tu marches 25 % plus vite."),
+    "enchantment.thieves_tides.sea_wolf": ("Sea Wolf", "Loup de mer"),
+    "enchantment.thieves_tides.sea_wolf.desc": ("Helmet: under water, you breathe and see in the dark.", "Casque : sous l'eau, tu respires et tu vois dans le noir."),
+    "advancements.thieves_tides.broadside.title": ("Full Broadside", "Bordée complète"),
+    "advancements.thieves_tides.broadside.description": ("Fire both shots of a Broadside pistol", "Tire les deux coups d'un pistolet Bordée"),
+    "advancements.thieves_tides.sea_legs.title": ("Steady as She Goes", "Bien campé"),
+    "advancements.thieves_tides.sea_legs.description": ("Take a blow on a ship without taking a step back, thanks to Sea Legs", "Encaisse un coup sur un navire sans reculer d'un pas, grâce à Pied marin"),
+    "advancements.thieves_tides.sea_wolf.title": ("Old Sea Wolf", "Vieux loup de mer"),
+    "advancements.thieves_tides.sea_wolf.description": ("Dive with a Sea Wolf helmet", "Plonge avec un casque Loup de mer"),
     "entity.thieves_tides.navy_warden": ("Prison Guard", "Gardien de prison"),
     "entity.thieves_tides.navy_warden.rank0": ("Prison Guard", "Gardien"),
     "entity.thieves_tides.navy_warden.rank1": ("Head Guard", "Gardien-chef"),
@@ -1265,6 +1277,9 @@ adv("admiral_inspection", "minecraft:bell", "task", M + "navy_base", 30)
 adv("enchanted_shot", "minecraft:enchanted_book", "task", M + "first_shot", 20)
 adv("lunge_hit", "minecraft:iron_sword", "task", M + "root", 20)
 adv("plunder", M + "doubloon", "task", M + "root", 20)
+adv("broadside", M + "flintlock_pistol", "task", M + "enchanted_shot", 20)
+adv("sea_legs", "minecraft:leather_boots", "task", M + "root", 20)
+adv("sea_wolf", "minecraft:turtle_helmet", "task", M + "root", 20)
 adv("admiral_audience", "minecraft:writable_book", "task", M + "root", 30)
 adv("admiral_order", M + "doubloon", "goal", M + "admiral_audience", 80)
 adv("admiral_copix", M + "great_saber", "challenge", M + "admiral_order", 400)

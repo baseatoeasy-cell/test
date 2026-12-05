@@ -717,6 +717,12 @@ public class TidesGameTests {
         h.assertTrue(!dev.thievestides.TidesEnchantments.QUICK_RELOAD.get().canEnchant(sword) && dev.thievestides.TidesEnchantments.LUNGE.get().canEnchant(sword)
                 && dev.thievestides.TidesEnchantments.PLUNDER.get().canEnchant(sword) && dev.thievestides.TidesEnchantments.PLUNDER.get().canEnchant(musket), "sword enchantments");
         h.assertTrue(!dev.thievestides.TidesEnchantments.GRAPESHOT.get().isCompatibleWith(dev.thievestides.TidesEnchantments.PIERCING_BALL.get()), "grapeshot and piercing");
+        net.minecraft.world.item.ItemStack pistol = new net.minecraft.world.item.ItemStack(ThievesTides.FLINTLOCK.get());
+        h.assertTrue(dev.thievestides.TidesEnchantments.BROADSIDE.get().canEnchant(pistol) && !dev.thievestides.TidesEnchantments.BROADSIDE.get().canEnchant(musket),
+                "broadside: the pistol only");
+        h.assertTrue(dev.thievestides.TidesEnchantments.SEA_LEGS.get().canEnchant(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_BOOTS))
+                && dev.thievestides.TidesEnchantments.SEA_WOLF.get().canEnchant(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_HELMET))
+                && !dev.thievestides.TidesEnchantments.SEA_WOLF.get().canEnchant(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_BOOTS)), "sea legs, sea wolf");
         musket.enchant(dev.thievestides.TidesEnchantments.HEAVY_CALIBER.get(), 3);
         h.assertTrue(dev.thievestides.TidesEnchantments.level(dev.thievestides.TidesEnchantments.HEAVY_CALIBER, musket) == 3
                 && dev.thievestides.TidesEnchantments.anyOurs(musket), "heavy caliber III");

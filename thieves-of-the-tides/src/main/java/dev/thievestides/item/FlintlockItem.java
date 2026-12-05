@@ -35,6 +35,8 @@ import java.util.function.Predicate;
  */
 public class FlintlockItem extends ProjectileWeaponItem {
     private static final String CHARGED = "Charged";
+    /** (05/12) Broadside: the first of its two shots is fired. */
+    private static final String SECOND = "TidesSecondShot";
     private final float damage;
     private final int reload;
     private final boolean isLong;
@@ -144,6 +146,16 @@ public class FlintlockItem extends ProjectileWeaponItem {
         if (!free) {
             player.getInventory().getItem(powder).shrink(1);
             gun.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
+        }
+        // (05/12) Broadside: the second barrel fires before the reload
+        if (dev.thievestides.TidesEnchantments.level(dev.thievestides.TidesEnchantments.BROADSIDE, gun) > 0 && !gun.getOrCreateTag().getBoolean(SECOND)) {
+            gun.getOrCreateTag().putBoolean(SECOND, true);
+            player.getCooldowns().addCooldown(this, 6);
+            return;
+        }
+        if (gun.hasTag() && gun.getTag().getBoolean(SECOND)) {
+            gun.getTag().remove(SECOND);
+            if (player instanceof net.minecraft.server.level.ServerPlayer sp) dev.thievestides.Grudge.award(sp, "broadside");
         }
         int quick = dev.thievestides.TidesEnchantments.level(dev.thievestides.TidesEnchantments.QUICK_RELOAD, gun);
         player.getCooldowns().addCooldown(this, Math.max(6, Math.round(reload * (1.0F - 0.2F * quick))));

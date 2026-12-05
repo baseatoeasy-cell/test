@@ -38,8 +38,12 @@ import net.minecraftforge.registries.RegistryObject;
  * <li>Piercing Ball (I-II, pistol and musket): the ball goes through one more foe per level;</li>
  * <li>Grapeshot (I, pistol and musket): five balls in a cone, each a third of the shot (not with Piercing Ball);</li>
  * <li>Lunge (I-III, swords): the Lunge key (G) throws you forward, the blade striking whoever you go through;</li>
- * <li>Plunder (I-III, swords, axes and firearms): a pirate or a Navy man killed with it may drop doubloons.</li>
+ * <li>Plunder (I-III, swords, axes and firearms): a pirate or a Navy man killed with it may drop doubloons;</li>
+ * <li>Broadside (I, pistol): two shots before the reload;</li>
+ * <li>Sea Legs (I, boots): on a ship, no knockback and a quicker step;</li>
+ * <li>Sea Wolf (I, helmet): under water, breathing and seeing in the dark.</li>
  * </ul>
+ * Their books tell what they do (TidesEnchantments.Tooltips), unless Enchantment Descriptions does.
  */
 @Mod.EventBusSubscriber(modid = ThievesTides.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class TidesEnchantments {
@@ -47,6 +51,8 @@ public final class TidesEnchantments {
     public static final EnchantmentCategory FIREARM = EnchantmentCategory.create("THIEVES_TIDES_FIREARM", item -> item instanceof FlintlockItem);
     public static final EnchantmentCategory BLADE_OR_GUN = EnchantmentCategory.create("THIEVES_TIDES_BLADE_OR_GUN",
             item -> item instanceof SwordItem || item instanceof AxeItem || item instanceof FlintlockItem);
+
+    public static final EnchantmentCategory PISTOL = EnchantmentCategory.create("THIEVES_TIDES_PISTOL", item -> item instanceof FlintlockItem f && !f.isLong());
 
     public static final RegistryObject<Enchantment> QUICK_RELOAD = ENCHANTMENTS.register("quick_reload",
             () -> new Sea(Enchantment.Rarity.UNCOMMON, FIREARM, 3, 12, 20, false));
@@ -61,6 +67,13 @@ public final class TidesEnchantments {
     public static final RegistryObject<Enchantment> PLUNDER = ENCHANTMENTS.register("plunder",
             () -> new Sea(Enchantment.Rarity.RARE, BLADE_OR_GUN, 3, 15, 18, false));
 
+    public static final RegistryObject<Enchantment> BROADSIDE = ENCHANTMENTS.register("broadside",
+            () -> new Sea(Enchantment.Rarity.RARE, PISTOL, 1, 20, 0, false, EquipmentSlot.MAINHAND));
+    public static final RegistryObject<Enchantment> SEA_LEGS = ENCHANTMENTS.register("sea_legs",
+            () -> new Sea(Enchantment.Rarity.UNCOMMON, EnchantmentCategory.ARMOR_FEET, 1, 15, 0, false, EquipmentSlot.FEET));
+    public static final RegistryObject<Enchantment> SEA_WOLF = ENCHANTMENTS.register("sea_wolf",
+            () -> new Sea(Enchantment.Rarity.RARE, EnchantmentCategory.ARMOR_HEAD, 1, 20, 0, false, EquipmentSlot.HEAD));
+
     private TidesEnchantments() {}
 
     /** An enchantment of ours: its levels, its costs at the table, what it does not go with. */
@@ -69,7 +82,11 @@ public final class TidesEnchantments {
         private final boolean treasure;
 
         Sea(Rarity rarity, EnchantmentCategory category, int max, int base, int per, boolean treasure) {
-            super(rarity, category, new EquipmentSlot[]{EquipmentSlot.MAINHAND});
+            this(rarity, category, max, base, per, treasure, EquipmentSlot.MAINHAND);
+        }
+
+        Sea(Rarity rarity, EnchantmentCategory category, int max, int base, int per, boolean treasure, EquipmentSlot slot) {
+            super(rarity, category, new EquipmentSlot[]{slot});
             this.max = max;
             this.base = base;
             this.per = per;
@@ -174,6 +191,60 @@ public final class TidesEnchantments {
             hit = more;
         }
         d.putIntArray(LUNGE_HIT, hit);
+    }
+
+    // ------------------------------------------------------------------ Sea Legs, Sea Wolf
+
+    private static final java.util.UUID SEA_LEGS_SPEED = java.util.UUID.fromString("6f1d2c3e-8b1a-4c55-9d1e-5a7e0b3c2d41");
+    private static final String SEA_WOLF_SIGHT = "thieves_tides_sea_wolf";
+
+    /** On (or in) a ship: one whose hull or decks hold this point. */
+    public static boolean onShip(LivingEntity who) {
+        if (who.getVehicle() instanceof dev.thievestides.ship.ShipEntity) return true;
+        for (dev.thievestides.ship.ShipEntity ship : who.level().getEntitiesOfClass(dev.thievestides.ship.ShipEntity.class, who.getBoundingBox().inflate(40.0))) {
+            if (ship.contains(who.position())) return true;
+        }
+        return false;
+    }
+
+    @SubscribeEvent
+    public static void seaTick(TickEvent.PlayerTickEvent event) {
+        if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer player) || player.tickCount % 10 != 0) return;
+        // Sea Legs: a quicker step on a ship's deck
+        net.minecraft.world.entity.ai.attributes.AttributeInstance speed = player.getAttribute(Attributes.MOVEMENT_SPEED);
+        boolean legs = level(SEA_LEGS, player.getItemBySlot(EquipmentSlot.FEET)) > 0 && onShip(player);
+        if (speed != null) {
+            boolean has = speed.getModifier(SEA_LEGS_SPEED) != null;
+            if (legs && !has) {
+                speed.addTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(SEA_LEGS_SPEED, "Sea Legs", 0.25,
+                        net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.MULTIPLY_BASE));
+            } else if (!legs && has) {
+                speed.removeModifier(SEA_LEGS_SPEED);
+            }
+        }
+        // Sea Wolf: under water, breath and sight (the sight goes when the head is out)
+        CompoundTag d = player.getPersistentData();
+        boolean under = level(SEA_WOLF, player.getItemBySlot(EquipmentSlot.HEAD)) > 0 && player.isEyeInFluid(net.minecraft.tags.FluidTags.WATER);
+        if (under) {
+            player.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.WATER_BREATHING, 60, 0, true, false, true));
+            player.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.NIGHT_VISION, 260, 0, true, false, true));
+            d.putBoolean(SEA_WOLF_SIGHT, true);
+            Grudge.award(player, "sea_wolf");
+        } else if (d.getBoolean(SEA_WOLF_SIGHT)) {
+            net.minecraft.world.effect.MobEffectInstance nv = player.getEffect(net.minecraft.world.effect.MobEffects.NIGHT_VISION);
+            if (nv != null && nv.isAmbient() && nv.getDuration() <= 260) player.removeEffect(net.minecraft.world.effect.MobEffects.NIGHT_VISION);
+            d.remove(SEA_WOLF_SIGHT);
+        }
+    }
+
+    /** Sea Legs: on a ship, not a step back (blows, blasts, the roll of the sea). */
+    @SubscribeEvent
+    public static void seaLegsKnockback(net.minecraftforge.event.entity.living.LivingKnockBackEvent event) {
+        LivingEntity who = event.getEntity();
+        if (level(SEA_LEGS, who.getItemBySlot(EquipmentSlot.FEET)) > 0 && onShip(who)) {
+            event.setCanceled(true);
+            if (who instanceof ServerPlayer sp) Grudge.award(sp, "sea_legs");
+        }
     }
 
     // ------------------------------------------------------------------ Plunder

@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "item": "thieves_tides:cannonball"
+      "item": "thieves_tides:flintlock_pistol"
     },
     "title": {
       "translate": "advancements.thieves_tides.broadside.title"
@@ -19,7 +19,7 @@
       "trigger": "minecraft:impossible"
     }
   },
-  "parent": "thieves_tides:first_shot",
+  "parent": "thieves_tides:enchanted_shot",
   "rewards": {
     "experience": 20
   }
