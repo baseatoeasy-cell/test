@@ -136,7 +136,7 @@ public class TortugaPiece extends StructurePiece {
         for (int i = 0; i + 2 < r.length; i += 3) {
             int y0 = sea + r[i];
             for (; y < y0; y++) level.setBlock(p.set(x, y, z), y < sea ? water : air, 2);
-            BlockState st = plan.palette.get(r[i + 1]).rotate(rot);
+            BlockState st = plan.palette.get(r[i + 1]).rotate(level, p, rot);     // (05/12) the Forge rotate: MrCrayfish's furniture only turns with it
             for (int k = 0; k < r[i + 2]; k++, y++) level.setBlock(p.set(x, y, z), st, 2);
         }
         // nothing left standing over the island (trees, snow, the sea's surface where the land now is)

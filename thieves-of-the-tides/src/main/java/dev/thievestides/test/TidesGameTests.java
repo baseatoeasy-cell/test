@@ -624,7 +624,7 @@ public class TidesGameTests {
             if (m.kind().equals("route")) routes.add(m.arg().split(",")[0]);
         }
         h.assertTrue(acts.containsAll(java.util.List.of("eat", "study", "teach", "read", "meet", "train", "work", "cook", "sleep", "lounge")), "places of the day: " + acts);
-        h.assertTrue(routes.containsAll(java.util.List.of("w0", "p0", "p1", "p2")), "rounds: " + routes);
+        h.assertTrue(routes.containsAll(java.util.List.of("w0", "p0", "p1", "p2", "adm")) && n.getOrDefault("inspect_exit", 0) == 1, "rounds: " + routes);
         boolean seat = false, desk = false;
         for (net.minecraft.world.level.block.state.BlockState st : plan.palette) {
             if (st.is(ThievesTides.ADMIRAL_SEAT.get())) seat = true;
@@ -686,6 +686,41 @@ public class TidesGameTests {
             if (phase[0] == 1 && t % 20 == 0) m.task(b, 0.0F, "sleep", "");
             if (phase[0] == 1 && t > 220 && m.isSleeping()) h.succeed();
         });
+    }
+
+    /** (05/12) The Admiral on his inspection walks his way; a marine he passes salutes him. */
+    @GameTest(template = "test_basin", timeoutTicks = 500, batch = "admiral_inspection")
+    public static void admiralInspectionSalute(GameTestHelper h) {
+        clearBosses(h);
+        for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) h.setBlock(x, 0, z, Blocks.STONE);
+        dev.thievestides.entity.AdmiralEntity a = h.spawn(ThievesTides.ADMIRAL.get(), 3.5F, 1.0F, 3.5F);
+        java.util.List<net.minecraft.core.BlockPos> way = java.util.List.of(h.absolutePos(new net.minecraft.core.BlockPos(3, 1, 3)),
+                h.absolutePos(new net.minecraft.core.BlockPos(3, 1, 12)), h.absolutePos(new net.minecraft.core.BlockPos(12, 1, 12)));
+        a.setInspection(way, h.absolutePos(new net.minecraft.core.BlockPos(12, 1, 3)));
+        h.assertTrue(a.startInspection(1), "no inspection");
+        dev.thievestides.entity.NavyEntity m = h.spawn(ThievesTides.MARINE.get(), 8.5F, 1.0F, 9.5F);
+        boolean[] saluted = {false};
+        h.onEachTick(() -> {
+            if (m.activity() == dev.thievestides.entity.NavyEntity.ACT_SALUTE) saluted[0] = true;
+            if (saluted[0] && !a.inspecting()) h.succeed();
+            if (h.getTick() == 480) h.fail("saluted " + saluted[0] + ", inspecting " + a.inspecting() + " at " + a.blockPosition());
+        });
+    }
+
+    /** (05/12) The enchantments of the seas: on what they go, what they do not go with. */
+    @GameTest(template = "test_basin", timeoutTicks = 20, batch = "navy_base")
+    public static void seaEnchantments(GameTestHelper h) {
+        net.minecraft.world.item.ItemStack musket = new net.minecraft.world.item.ItemStack(ThievesTides.MUSKET.get());
+        net.minecraft.world.item.ItemStack sword = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_SWORD);
+        h.assertTrue(dev.thievestides.TidesEnchantments.QUICK_RELOAD.get().canEnchant(musket) && dev.thievestides.TidesEnchantments.GRAPESHOT.get().canEnchant(musket),
+                "firearm enchantments on the musket");
+        h.assertTrue(!dev.thievestides.TidesEnchantments.QUICK_RELOAD.get().canEnchant(sword) && dev.thievestides.TidesEnchantments.LUNGE.get().canEnchant(sword)
+                && dev.thievestides.TidesEnchantments.PLUNDER.get().canEnchant(sword) && dev.thievestides.TidesEnchantments.PLUNDER.get().canEnchant(musket), "sword enchantments");
+        h.assertTrue(!dev.thievestides.TidesEnchantments.GRAPESHOT.get().isCompatibleWith(dev.thievestides.TidesEnchantments.PIERCING_BALL.get()), "grapeshot and piercing");
+        musket.enchant(dev.thievestides.TidesEnchantments.HEAVY_CALIBER.get(), 3);
+        h.assertTrue(dev.thievestides.TidesEnchantments.level(dev.thievestides.TidesEnchantments.HEAVY_CALIBER, musket) == 3
+                && dev.thievestides.TidesEnchantments.anyOurs(musket), "heavy caliber III");
+        h.succeed();
     }
 
     /** (05/12) The prison's guards: the deeper, the higher the rank, and the stronger. */

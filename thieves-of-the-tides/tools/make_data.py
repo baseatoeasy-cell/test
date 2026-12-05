@@ -800,6 +800,30 @@ L.update({
     "advancements.thieves_tides.navy_base_prison.title": ("Below the Waves", "Sous les vagues"),
     "advancements.thieves_tides.navy_base_prison.description": ("Go down to the deepest floor of the Admiral's prison", "Descends au plus profond de la prison de l'Amiral"),
     # ---------------- (05/12) the life of the fortress: the prison's guards, the garrison's day
+    "advancements.thieves_tides.admiral_inspection.title": ("Attention!", "Garde-à-vous !"),
+    "advancements.thieves_tides.admiral_inspection.description": ("Be there when the Admiral inspects his fortress and his men salute him",
+                                                                  "Sois là quand l'Amiral inspecte sa forteresse et que ses hommes le saluent"),
+    # ---------------- (05/12) the enchantments of the seas
+    "enchantment.thieves_tides.quick_reload": ("Quick Reload", "Rechargement rapide"),
+    "enchantment.thieves_tides.quick_reload.desc": ("Pistols and muskets reload 20% faster per level.", "Les pistolets et mousquets rechargent 20 % plus vite par niveau."),
+    "enchantment.thieves_tides.heavy_caliber": ("Heavy Caliber", "Gros calibre"),
+    "enchantment.thieves_tides.heavy_caliber.desc": ("Pistol and musket balls deal 15% more damage per level.", "Les balles de pistolet et de mousquet infligent 15 % de dégâts en plus par niveau."),
+    "enchantment.thieves_tides.piercing_ball": ("Piercing Ball", "Balle perforante"),
+    "enchantment.thieves_tides.piercing_ball.desc": ("The ball goes through one more enemy per level.", "La balle traverse un ennemi de plus par niveau."),
+    "enchantment.thieves_tides.grapeshot": ("Grapeshot", "Mitraille"),
+    "enchantment.thieves_tides.grapeshot.desc": ("Fires five balls in a cone, each with a third of the damage.", "Tire cinq balles en cône, chacune avec un tiers des dégâts."),
+    "enchantment.thieves_tides.lunge": ("Lunge", "Fente"),
+    "enchantment.thieves_tides.lunge.desc": ("The Lunge key (G) throws you forward, striking everyone in your way. Further and more often with each level.",
+                                             "La touche Fente (G) te projette en avant et frappe tous ceux sur ton passage. Plus loin et plus souvent à chaque niveau."),
+    "enchantment.thieves_tides.plunder": ("Plunder", "Butin"),
+    "enchantment.thieves_tides.plunder.desc": ("Pirates and Navy men you kill with it may drop doubloons.", "Les pirates et les marins de la Marine tués avec peuvent lâcher des doublons."),
+    "key.thieves_tides.lunge": ("Lunge (enchanted sword)", "Fente (épée enchantée)"),
+    "advancements.thieves_tides.enchanted_shot.title": ("Custom Powder", "Poudre sur mesure"),
+    "advancements.thieves_tides.enchanted_shot.description": ("Fire a pistol or a musket with an enchantment of the seas", "Tire avec un pistolet ou un mousquet portant un enchantement des mers"),
+    "advancements.thieves_tides.lunge_hit.title": ("En Garde!", "En garde !"),
+    "advancements.thieves_tides.lunge_hit.description": ("Strike an enemy with a lunge", "Frappe un ennemi d'une fente"),
+    "advancements.thieves_tides.plunder.title": ("Spoils of War", "Butin de guerre"),
+    "advancements.thieves_tides.plunder.description": ("Plunder doubloons from a fallen pirate or Navy man", "Récupère des doublons sur un pirate ou un marin tombé grâce à Butin"),
     "entity.thieves_tides.navy_warden": ("Prison Guard", "Gardien de prison"),
     "entity.thieves_tides.navy_warden.rank0": ("Prison Guard", "Gardien"),
     "entity.thieves_tides.navy_warden.rank1": ("Head Guard", "Gardien-chef"),
@@ -1237,6 +1261,10 @@ adv("navy_base_prison", "minecraft:iron_bars", "task", M + "navy_base", 60)
 adv("navy_base_mess", "minecraft:bread", "task", M + "navy_base", 20)
 adv("navy_base_class", "minecraft:book", "task", M + "navy_base", 20)
 adv("navy_base_wardens", "minecraft:tripwire_hook", "goal", M + "navy_base_prison", 60)
+adv("admiral_inspection", "minecraft:bell", "task", M + "navy_base", 30)
+adv("enchanted_shot", "minecraft:enchanted_book", "task", M + "first_shot", 20)
+adv("lunge_hit", "minecraft:iron_sword", "task", M + "root", 20)
+adv("plunder", M + "doubloon", "task", M + "root", 20)
 adv("admiral_audience", "minecraft:writable_book", "task", M + "root", 30)
 adv("admiral_order", M + "doubloon", "goal", M + "admiral_audience", 80)
 adv("admiral_copix", M + "great_saber", "challenge", M + "admiral_order", 400)

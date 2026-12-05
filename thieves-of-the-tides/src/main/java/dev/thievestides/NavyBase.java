@@ -3,6 +3,7 @@ package dev.thievestides;
 import dev.thievestides.block.PirateCannonBlockEntity;
 import dev.thievestides.entity.MarineEntity;
 import dev.thievestides.entity.NavyCommanderEntity;
+import dev.thievestides.entity.AdmiralEntity;
 import dev.thievestides.entity.NavyEntity;
 import dev.thievestides.entity.NavyOfficerEntity;
 import dev.thievestides.entity.NavySwordsmanEntity;
@@ -395,6 +396,7 @@ public final class NavyBase {
             walkRound(level, n, round);
         }
         day(level, b, residents);
+        admiral(level, b, mk);
         if (fight) e.quiet = 0;
         else e.quiet += 20;
         // the fallen are replaced, one every two minutes of quiet
@@ -462,6 +464,37 @@ public final class NavyBase {
             if (p.blockPosition().distSqr(a) < 20 * 20 || p.blockPosition().distSqr(b) < 20 * 20) return false;
         }
         return true;
+    }
+
+    // ------------------------------------------------------------------ (05/12) the Admiral's inspection
+
+    /** When the Admiral goes round (day time: half past three in the afternoon), out of his office, round the courtyard. */
+    public static final int INSPECTION = 9800;
+
+    private static void admiral(ServerLevel level, Base b, Map<String, List<BlockPos>> mk) {
+        List<BlockPos> way = mk.getOrDefault("route:adm", List.of());
+        List<BlockPos> exit = mk.getOrDefault("inspect_exit", List.of());
+        if (way.isEmpty() || exit.isEmpty()) return;
+        int t = (int) Math.floorMod(level.getDayTime(), 24000L);
+        for (AdmiralEntity a : level.getEntitiesOfClass(AdmiralEntity.class, box(b.center), AdmiralEntity::isAlive)) {
+            a.setInspection(way, exit.get(0));
+            if (t >= INSPECTION && t < INSPECTION + 20 && !a.inspecting() && a.desk() != null) a.startInspection(0);
+        }
+    }
+
+    /** The Admiral of the bases near a player off on his inspection now, at `step` of his way (/tides admiral inspect, the pictures). */
+    public static int inspectNow(ServerLevel level, int step) {
+        Data data = Data.get(level);
+        int n = 0;
+        for (Data.Entry e : data.bases) {
+            if (!level.isLoaded(e.base.center)) continue;
+            Map<String, List<BlockPos>> mk = markers(e.base);
+            admiral(level, e.base, mk);
+            for (AdmiralEntity a : level.getEntitiesOfClass(AdmiralEntity.class, box(e.base.center), AdmiralEntity::isAlive)) {
+                if (a.startInspection(step)) n++;
+            }
+        }
+        return n;
     }
 
     // ------------------------------------------------------------------ (05/12) the day of the garrison

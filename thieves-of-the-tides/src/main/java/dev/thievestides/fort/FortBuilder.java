@@ -199,13 +199,13 @@ public final class FortBuilder {
                             take(level, w);
                         }
                     }
-                    place(level, w, op.state.rotate(rot), Block.UPDATE_ALL);
+                    place(level, w, op.state.rotate(level, w, rot), Block.UPDATE_ALL);
                     sets++;
                 }
                 case REPAIR -> {
                     BlockPos w = FortPlans.world(f.base, rot, new BlockPos(op.x, op.y, op.z));
                     if (FortPlans.hollow(level.getBlockState(w)) || level.getBlockState(w).is(Blocks.FIRE)) {
-                        place(level, w, op.state.rotate(rot), Block.UPDATE_ALL);
+                        place(level, w, op.state.rotate(level, w, rot), Block.UPDATE_ALL);
                         sets++;
                     }
                 }

@@ -31,6 +31,9 @@ import org.lwjgl.glfw.GLFW;
 public final class ShipHelmClient {
     public static final KeyMapping NEXT_GUN = new KeyMapping("key.thieves_tides.next_gun", KeyConflictContext.IN_GAME,
             InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_LEFT_CONTROL, "key.categories.thieves_tides");
+    /** (05/12) Lunge: forward with a sword enchanted with Lunge. */
+    public static final KeyMapping LUNGE = new KeyMapping("key.thieves_tides.lunge", KeyConflictContext.IN_GAME,
+            InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_G, "key.categories.thieves_tides");
 
     private static CameraType before;
 
@@ -41,6 +44,7 @@ public final class ShipHelmClient {
         @SubscribeEvent
         public static void register(RegisterKeyMappingsEvent event) {
             event.register(NEXT_GUN);
+            event.register(LUNGE);
         }
     }
 
@@ -65,6 +69,11 @@ public final class ShipHelmClient {
         Minecraft mc = Minecraft.getInstance();
         while (NEXT_GUN.consumeClick()) {
             if (mc.player != null && atShipGun(mc.player)) TidesNetwork.send(TidesNetwork.SHIP_NEXT_GUN);
+        }
+        while (LUNGE.consumeClick()) {
+            if (mc.player != null && mc.screen == null && dev.thievestides.TidesEnchantments.level(dev.thievestides.TidesEnchantments.LUNGE, mc.player.getMainHandItem()) > 0) {
+                TidesNetwork.send(TidesNetwork.LUNGE);
+            }
         }
     }
 

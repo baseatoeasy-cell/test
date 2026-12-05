@@ -55,12 +55,14 @@ def pose(act, a):
         talk = max(0.0, sin(a * 0.06) - 0.55) * 2.2
         return {"right_arm": (lerp(talk, 0.4, -0.9 + sin(a * 0.5) * 0.15), lerp(talk, 0, -0.3), lerp(talk, 0.15, 0)), "left_arm": (0.4, 0, -0.15),
                 "head": (sin(a * 0.11) * 0.06, 0, 0)}
+    if act == "SALUTE":
+        return {"right_arm": (-2.8, -0.6, -0.05), "left_arm": (0, 0, -0.04), "head": (-0.08, 0, 0)}
     return {}
 
 
 ACTS = [("EAT", "marine", 0, "Manger (assis)"), ("READ", "marine", 2, "Lire / etudier (assis)"), ("MEET", "navy_officer", 0, "Salle de guerre (assis)"),
         ("TEACH", "navy_officer", 1, "Instructeur"), ("WORK", "marine", 1, "Atelier"), ("COOK", "marine", 3, "Cuisinier"),
-        ("CHAT", "navy_swordsman", 0, "Discussion (cour)"), ("REST", "navy_warden", 2, "Maitre geolier")]
+        ("CHAT", "navy_swordsman", 0, "Discussion (cour)"), ("SALUTE", "navy_warden", 1, "Salut (inspection)")]
 
 
 def hidden_for(name, i, v):
@@ -104,7 +106,7 @@ def main():
             parts, variants = models[st]
             v = variants[var]
             img = mm.paint(parts, v)
-            p = pose(act, a + k * 13.0) if act != "REST" else {"right_arm": (0, 0, 0.12), "left_arm": (0, 0, -0.12)}
+            p = pose(act, a + k * 13.0)
             yaw = 240 if act in ("EAT", "READ", "MEET", "WORK", "COOK") else 205
             pic = mm.preview(parts, img, p, hidden_for(st, var, v), size=(W, H), yaw=yaw)
             sheet.paste(pic, ((k % 4) * W, (k // 4) * H))

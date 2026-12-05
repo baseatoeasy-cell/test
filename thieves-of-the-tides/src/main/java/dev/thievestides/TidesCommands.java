@@ -190,7 +190,13 @@ public final class TidesCommands {
                         }))
                         .then(Commands.literal("calm")
                                 .then(Commands.literal("on").executes(ctx -> admiral(ctx.getSource(), adm -> adm.setCalm(true))))
-                                .then(Commands.literal("off").executes(ctx -> admiral(ctx.getSource(), adm -> adm.setCalm(false))))))
+                                .then(Commands.literal("off").executes(ctx -> admiral(ctx.getSource(), adm -> adm.setCalm(false)))))
+                        .then(Commands.literal("inspect").executes(ctx -> {
+                            // (05/12) the Admiral of the fortress off on his daily inspection now
+                            int n = dev.thievestides.NavyBase.inspectNow(ctx.getSource().getLevel(), 0);
+                            ctx.getSource().sendSuccess(() -> Component.literal(n > 0 ? "The Admiral goes on his inspection" : "No Admiral at his fortress here"), false);
+                            return n;
+                        })))
                 .then(Commands.literal("navybase")
                         .then(Commands.literal("build").executes(ctx -> {
                             // the Admiral's fortress raised on the sea, its centre where the player stands (to test it)

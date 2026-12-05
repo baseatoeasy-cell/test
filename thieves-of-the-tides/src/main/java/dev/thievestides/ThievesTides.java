@@ -353,6 +353,7 @@ public class ThievesTides {
         STRUCTURE_PIECES.register(modBus);
         TABS.register(modBus);
         PAINTINGS.register(modBus);
+        TidesEnchantments.ENCHANTMENTS.register(modBus);
         modBus.addListener(this::attributes);
         EpicFightAnimations.register(modBus);
         dev.thievestides.net.TidesNetwork.register();

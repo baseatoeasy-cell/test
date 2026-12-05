@@ -260,6 +260,18 @@ public class SeafarerModel<T extends Mob & Seafarer> extends HumanoidModel<T> {
                 head.yRot = sweep * 0.45F;
                 head.xRot = -0.05F;
             }
+            case dev.thievestides.entity.NavyEntity.ACT_SALUTE -> {
+                // to attention: the right hand to the brow, the left arm straight down, the chin up
+                rightArm.xRot = -2.8F;
+                rightArm.yRot = -0.6F;
+                rightArm.zRot = -0.05F;
+                leftArm.xRot = 0.0F;
+                leftArm.yRot = 0.0F;
+                leftArm.zRot = -0.04F;
+                rightLeg.xRot = 0.0F;
+                leftLeg.xRot = 0.0F;
+                head.xRot = -0.08F;
+            }
             case dev.thievestides.entity.NavyEntity.ACT_CHAT -> {
                 // standing at ease, the hands behind the back; now and then a gesture as he speaks
                 float talk = Math.max(0.0F, Mth.sin(a * 0.06F) - 0.55F) * 2.2F;

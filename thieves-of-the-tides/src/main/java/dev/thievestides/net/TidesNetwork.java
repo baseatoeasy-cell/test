@@ -25,6 +25,8 @@ public final class TidesNetwork {
     public static final int SHIP_NEXT_GUN = 4;
     /** Her captain scuttles his ship (inventory button). */
     public static final int SHIP_SCUTTLE = 5;
+    /** (05/12) The Lunge key: forward with an enchanted sword. */
+    public static final int LUNGE = 6;
 
     private TidesNetwork() {}
 
@@ -286,6 +288,8 @@ public final class TidesNetwork {
                 ship.gunnerFire(player);
             } else if (msg.action == SHIP_NEXT_GUN && player.getVehicle() instanceof dev.thievestides.ship.ShipEntity ship) {
                 ship.nextGun(player);
+            } else if (msg.action == LUNGE) {
+                dev.thievestides.TidesEnchantments.lunge(player);
             } else if (msg.action == SHIP_SCUTTLE) {
                 dev.thievestides.ship.ShipEntity ship = dev.thievestides.ship.ShipEntity.captainsShip(player);
                 if (ship != null) ship.scuttle(player);

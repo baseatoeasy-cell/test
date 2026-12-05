@@ -51,6 +51,44 @@ public abstract class NavyEntity extends PathfinderMob implements Seafarer {
         xpReward = 5;
     }
 
+    @Override
+    protected net.minecraft.world.entity.ai.navigation.PathNavigation createNavigation(Level level) {
+        return new Nav(this, level);
+    }
+
+    /**
+     * (05/12) His legs, with a second, longer reach: across the whole fortress to the place of his task (from a
+     * dormitory to the mess hall, three floors down), in one path rather than by guesses at what lies closer. The
+     * ordinary paths (a foe, a post nearby) keep the short reach, and their cost.
+     */
+    public static final class Nav extends GroundPathNavigation {
+        private static final float FAR = 96.0F;
+        private net.minecraft.world.level.pathfinder.PathFinder far;
+        private net.minecraft.world.level.pathfinder.WalkNodeEvaluator farNodes;
+
+        Nav(Mob mob, Level level) {
+            super(mob, level);
+        }
+
+        /** A path the whole way to `to` (false: there is none, even far round). */
+        public boolean goFar(net.minecraft.core.BlockPos to, double speed) {
+            if (far == null) {
+                farNodes = new net.minecraft.world.level.pathfinder.WalkNodeEvaluator();
+                farNodes.setCanPassDoors(true);
+                farNodes.setCanOpenDoors(true);
+                farNodes.setCanFloat(true);
+                far = new net.minecraft.world.level.pathfinder.PathFinder(farNodes, 4000);
+            }
+            net.minecraft.core.BlockPos from = mob.blockPosition();
+            int r = (int) FAR + 8;
+            net.minecraft.world.level.PathNavigationRegion region = new net.minecraft.world.level.PathNavigationRegion(level, from.offset(-r, -r, -r), from.offset(r, r, r));
+            net.minecraft.world.level.pathfinder.Path path = far.findPath(region, mob, com.google.common.collect.ImmutableSet.of(to), FAR, 1, 1.0F);
+            if (path == null) return false;
+            moveTo(path, speed);
+            return path.canReach();
+        }
+    }
+
     public static AttributeSupplier.Builder navyAttributes(double health, double damage, double armor) {
         return Mob.createMobAttributes()
                 .add(Attributes.MAX_HEALTH, health)
@@ -83,6 +121,7 @@ public abstract class NavyEntity extends PathfinderMob implements Seafarer {
         goalSelector.addGoal(1, new PostGoal(this, Post.GUN));
         goalSelector.addGoal(4, new PostGoal(this, Post.GUARD));
         goalSelector.addGoal(5, new OpenDoorGoal(this, true));
+        goalSelector.addGoal(2, new SaluteGoal(this));
         goalSelector.addGoal(5, new TaskGoal(this));
         goalSelector.addGoal(6, new PostGoal(this, Post.WALK));
         goalSelector.addGoal(7, new MoveTowardsRestrictionGoal(this, 1.0));
@@ -216,7 +255,7 @@ public abstract class NavyEntity extends PathfinderMob implements Seafarer {
 
     // ------------------------------------------------------------------ (05/12) the day of the fortress
 
-    public static final int ACT_EAT = 1, ACT_READ = 2, ACT_WORK = 3, ACT_COOK = 4, ACT_TEACH = 5, ACT_MEET = 6, ACT_CHAT = 7, ACT_TRAIN = 8;
+    public static final int ACT_EAT = 1, ACT_READ = 2, ACT_WORK = 3, ACT_COOK = 4, ACT_TEACH = 5, ACT_MEET = 6, ACT_CHAT = 7, ACT_TRAIN = 8, ACT_SALUTE = 9;
     /** A chair's seat above its block (a cfm chair, a bench). */
     public static final double CHAIR = 0.55;
     private static final String[] MEALS = {"minecraft:bread", "minecraft:cooked_cod", "minecraft:baked_potato", "farmersdelight:fish_stew|minecraft:mushroom_stew",
@@ -371,6 +410,85 @@ public abstract class NavyEntity extends PathfinderMob implements Seafarer {
         }
     }
 
+    /**
+     * (05/12) The Admiral passes on his inspection: up from his seat, his task left, the man stands to attention facing
+     * him, the hand to the brow, until he has gone by (once a pass); then back to what he was doing.
+     */
+    static final class SaluteGoal extends net.minecraft.world.entity.ai.goal.Goal {
+        private final NavyEntity mob;
+        @Nullable private AdmiralEntity admiral;
+        private int t, rest;
+
+        SaluteGoal(NavyEntity mob) {
+            this.mob = mob;
+            setFlags(java.util.EnumSet.of(Flag.MOVE, Flag.LOOK));
+        }
+
+        private boolean free() {
+            return mob.getTarget() == null && !mob.prisoner() && !mob.isSleeping() && !(mob.getVehicle() instanceof ShipEntity);
+        }
+
+        @Override
+        public boolean canUse() {
+            if (rest > 0) {
+                rest -= 10;
+                return false;
+            }
+            if ((mob.tickCount + mob.getId()) % 10 != 0 || !free()) return false;
+            for (AdmiralEntity a : mob.level().getEntitiesOfClass(AdmiralEntity.class, mob.getBoundingBox().inflate(7.0, 3.0, 7.0))) {
+                if (a.isAlive() && a.inspecting() && a.getTarget() == null && mob.hasLineOfSight(a)) {
+                    admiral = a;
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return admiral != null && admiral.isAlive() && admiral.inspecting() && admiral.getTarget() == null && free()
+                    && mob.distanceToSqr(admiral) < 10.0 * 10.0 && t < 400;
+        }
+
+        @Override
+        public boolean requiresUpdateEveryTick() {
+            return true;
+        }
+
+        @Override
+        public void start() {
+            t = 0;
+            if (mob.getVehicle() instanceof SeatEntity) mob.stopRiding();
+            mob.clearProp();
+            mob.getNavigation().stop();
+            if (admiral != null && mob.level() instanceof net.minecraft.server.level.ServerLevel sl) {
+                for (net.minecraft.server.level.ServerPlayer p : sl.players()) {
+                    if (!p.isSpectator() && p.distanceToSqr(admiral) < 16.0 * 16.0) dev.thievestides.Grudge.award(p, "admiral_inspection");
+                }
+            }
+        }
+
+        @Override
+        public void stop() {
+            mob.setActivity(0);
+            admiral = null;
+            rest = 600;                                      // not twice in the same pass
+        }
+
+        @Override
+        public void tick() {
+            t++;
+            if (admiral == null) return;
+            mob.getNavigation().stop();
+            mob.getLookControl().setLookAt(admiral, 30.0F, 30.0F);
+            double dx = admiral.getX() - mob.getX(), dz = admiral.getZ() - mob.getZ();
+            float yaw = (float) (Math.toDegrees(Math.atan2(dz, dx)) - 90.0);
+            mob.setYRot(yaw);
+            mob.setYBodyRot(yaw);
+            mob.setActivity(t > 6 ? ACT_SALUTE : 0);           // a beat to turn, then the salute
+        }
+    }
+
     /** Going to the task of the hour and doing it: in a seat, in a bed, or standing on the spot, facing his work. */
     static final class TaskGoal extends net.minecraft.world.entity.ai.goal.Goal {
         private final NavyEntity mob;
@@ -403,7 +521,7 @@ public abstract class NavyEntity extends PathfinderMob implements Seafarer {
         @Override
         public void start() {
             t = 0;
-            repath = 0;
+            repath = 100;
         }
 
         @Override
@@ -449,9 +567,11 @@ public abstract class NavyEntity extends PathfinderMob implements Seafarer {
                 return;
             }
             mob.setActivity(0);
-            if (--repath <= 0 || mob.getNavigation().isDone()) {
-                repath = 20;
-                mob.getNavigation().moveTo(ex, p.getY(), ez, 0.75);
+            // straight there: one path the whole way, again only when it is walked (or every 5 s, the way changed)
+            repath++;
+            if (repath >= 100 || mob.getNavigation().isDone() && repath >= 20) {
+                repath = 0;
+                if (!(mob.getNavigation() instanceof Nav nav && nav.goFar(p, 0.85))) mob.getNavigation().moveTo(ex, p.getY(), ez, 0.85);
             }
         }
 

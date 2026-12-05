@@ -172,7 +172,12 @@ public class AdmiralEntity extends PathfinderMob {
     protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
         goalSelector.addGoal(1, new FightGoal());
-        goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, 0.55));
+        goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, 0.55) {
+            @Override
+            public boolean canUse() {
+                return !inspecting() && super.canUse();       // (05/12) on his inspection, he keeps to his way
+            }
+        });
         goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 20.0F));
         goalSelector.addGoal(8, new RandomLookAroundGoal(this));
         // whoever strikes him (never the Navy's own), then the pirates, the Lord, the Navy's outlaws
@@ -357,7 +362,11 @@ public class AdmiralEntity extends PathfinderMob {
             deskQuiet = 0;
             return;
         }
-        // calm, the sword put away: back to his desk
+        // calm, the sword put away: back to his desk (not while on his inspection)
+        if (inspecting()) {
+            deskQuiet = 0;
+            return;
+        }
         if (++deskQuiet < 60) return;
         Vec3 front = deskFront();
         if (front == null) {
@@ -379,6 +388,132 @@ public class AdmiralEntity extends PathfinderMob {
             return;
         }
         play(SIT_DOWN);
+    }
+
+    // ------------------------------------------------------------------ his daily inspection (05/12)
+
+    /** The way of his inspection (the main hall, out, round the courtyard, back), the spot of his office by the way down. */
+    private java.util.List<BlockPos> inspectWay = java.util.List.of();
+    @Nullable private BlockPos inspectExit;
+    /** 0: at his business; 1: going to the way down; 2: walking his inspection (inspectStep); 3: back up to his office. */
+    private int inspectPhase, inspectStep, inspectWait, inspectStuck;
+    private double inspectLast = Double.MAX_VALUE;
+
+    public boolean inspecting() {
+        return inspectPhase != 0;
+    }
+
+    /** His fortress tells him the way (every second it runs). */
+    public void setInspection(java.util.List<BlockPos> way, @Nullable BlockPos exit) {
+        inspectWay = way;
+        inspectExit = exit;
+    }
+
+    /** Off on his inspection, at `step` of it (0: from his office). False: he has no way, or is not at peace. */
+    public boolean startInspection(int step) {
+        if (inspectWay.isEmpty() || inspectExit == null || getTarget() != null) return false;
+        if (step <= 0) {
+            inspectPhase = 1;
+        } else {
+            if (isPassenger()) stopRiding();
+            entityData.set(DESK_MODE, DESK_NONE);
+            inspectPhase = 2;
+            inspectStep = Math.min(step, inspectWay.size() - 1);
+            place(inspectWay.get(inspectStep));
+        }
+        inspectWait = 0;
+        inspectStuck = 0;
+        inspectLast = Double.MAX_VALUE;
+        return true;
+    }
+
+    private void inspectTick() {
+        if (inspectPhase == 0 || deathTime > 0) return;
+        if (getTarget() != null || action() >= 0) return;          // a fight first; then he goes on
+        if (inspectWay.isEmpty() || inspectExit == null) {
+            inspectPhase = 0;
+            return;
+        }
+        if (deskMode() != DESK_NONE) {
+            // up from his desk
+            entityData.set(DESK_MODE, DESK_NONE);
+            play(STAND_UP);
+            return;
+        }
+        if (isPassenger()) return;
+        switch (inspectPhase) {
+            case 1 -> {
+                // to the way down; there, out of sight, down to the main hall
+                if (walkTowards(inspectExit) || ++inspectWait > 600) {
+                    if (unseen() || inspectWait > 1200) {
+                        place(inspectWay.get(0));
+                        inspectPhase = 2;
+                        inspectStep = 1;
+                        inspectWait = 0;
+                    }
+                }
+            }
+            case 2 -> {
+                if (inspectStep >= inspectWay.size()) {
+                    inspectPhase = 3;
+                    inspectWait = 0;
+                    return;
+                }
+                BlockPos to = inspectWay.get(inspectStep);
+                if (walkTowards(to)) {
+                    inspectStep++;
+                    inspectStuck = 0;
+                    inspectLast = Double.MAX_VALUE;
+                } else if (inspectStuck > 160 && unseen()) {
+                    place(to);
+                    inspectStuck = 0;
+                }
+            }
+            default -> {
+                // back in the main hall: up to his office, out of sight (or after a minute), and to his desk
+                getNavigation().stop();
+                if (unseen() || ++inspectWait > 1200) {
+                    place(inspectExit);
+                    inspectPhase = 0;
+                    deskQuiet = 60;
+                }
+            }
+        }
+    }
+
+    /** A step of his way: true when he is there. */
+    private boolean walkTowards(BlockPos to) {
+        double d = distanceToSqr(to.getX() + 0.5, to.getY(), to.getZ() + 0.5);
+        if (d < 2.6 * 2.6) return true;
+        if (d < inspectLast - 0.5) {
+            inspectLast = d;
+            inspectStuck = 0;
+        } else {
+            inspectStuck++;
+        }
+        if (tickCount % 20 == 0 || getNavigation().isDone()) getNavigation().moveTo(to.getX() + 0.5, to.getY(), to.getZ() + 0.5, 0.5);
+        return false;
+    }
+
+    /** No player within 24 blocks to see him go (or come). */
+    private boolean unseen() {
+        return level().getNearestPlayer(this, 24.0) == null;
+    }
+
+    /** Put at the 2 by 2 footing at `c` (the cell at +1,+1 of it, turned with the fortress): the free corner of it. */
+    private void place(BlockPos c) {
+        net.minecraft.world.entity.EntityDimensions dim = getDimensions(getPose());
+        double[][] tries = {{0.0, 0.0}, {1.0, 0.0}, {0.0, 1.0}, {1.0, 1.0}, {0.5, 0.5}};
+        for (double[] t : tries) {
+            double x = c.getX() + t[0], z = c.getZ() + t[1];
+            if (level().noCollision(this, dim.makeBoundingBox(x, c.getY(), z))) {
+                teleportTo(x, c.getY(), z);
+                getNavigation().stop();
+                return;
+            }
+        }
+        teleportTo(c.getX() + 0.5, c.getY(), c.getZ() + 0.5);
+        getNavigation().stop();
     }
 
     @Override
@@ -488,6 +623,7 @@ public class AdmiralEntity extends PathfinderMob {
             return;
         }
         tickTalk();
+        inspectTick();
         deskTick();
         if (cdBite > 0) cdBite--;
         if (cdTide > 0) cdTide--;
@@ -944,6 +1080,8 @@ public class AdmiralEntity extends PathfinderMob {
         tag.putBoolean("Drawn", drawn());
         tag.putBoolean("Calm", calm);
         tag.putBoolean("Phase2", phase2());
+        tag.putInt("Inspect", inspectPhase);
+        tag.putInt("InspectStep", inspectStep);
         speech.save(tag);
     }
 
@@ -954,6 +1092,8 @@ public class AdmiralEntity extends PathfinderMob {
         entityData.set(DESK_MODE, tag.getInt("DeskMode"));
         entityData.set(DRAWN, tag.getBoolean("Drawn"));
         calm = tag.getBoolean("Calm");
+        inspectPhase = tag.getInt("Inspect");
+        inspectStep = tag.getInt("InspectStep");
         entityData.set(SECOND, tag.getBoolean("Phase2"));
         if (phase2()) bossEvent.setColor(BossEvent.BossBarColor.YELLOW);
         speech.load(tag);

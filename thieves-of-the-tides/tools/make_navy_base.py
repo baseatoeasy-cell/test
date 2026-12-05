@@ -304,6 +304,81 @@ class Build:
         assert sides == {"west", "east"}, "he can only get round his desk by one side: %s" % sides
         return len(seen), len(down)
 
+    def inspection(self):
+        """(05/12) The Admiral's daily inspection: his way (1.5 wide, 4.6 high: 2 by 2 blocks, 5 high) from the main
+        hall out by the great door, round the courtyard (the training ground, the far side) and back, and the spot of
+        his office by the way down. Markers: route[adm,i] (the cell at +1,+1 of his 2 by 2 footing) and inspect_exit.
+        Between the office and the hall he is not walked (the stairs of the building are too low for him): he goes
+        down out of sight."""
+        from collections import deque
+        H, L, W = self.a.shape
+        pas = np.zeros(max(self.names) + 1, bool)
+        for k, v in self.names.items():
+            n = v.split("[")[0].split(":")[1]
+            pas[k] = any(q in n for q in PASSABLE) and "stairs" not in n and "water" not in v
+        P = pas[self.a]
+        c1 = P.copy()
+        for dy in range(1, 5):
+            c1[:-dy] &= P[dy:]
+        c1[-4:] = False
+        c2 = c1[:, :-1, :-1] & c1[:, 1:, :-1] & c1[:, :-1, 1:] & c1[:, 1:, 1:]
+        fl = np.zeros_like(P)
+        fl[1:] = ~P[:-1]
+        f2 = fl[:, :-1, :-1].astype(int) + fl[:, 1:, :-1] + fl[:, :-1, 1:] + fl[:, 1:, 1:]
+        ok = c2 & (f2 >= 2)
+
+        def nb(c):
+            y, z, x = c
+            for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                X, Z = x + dx, z + dz
+                if not (0 <= X < W - 1 and 0 <= Z < L - 1):
+                    continue
+                for dy in (0, 1, -1):
+                    Y = y + dy
+                    if 0 <= Y < H - 5 and ok[Y, Z, X]:
+                        yield (Y, Z, X)
+                        break
+
+        def path(a, b):
+            prev, q = {a: None}, deque([a])
+            while q:
+                c = q.popleft()
+                if c == b:
+                    break
+                for n in nb(c):
+                    if n not in prev:
+                        prev[n] = c
+                        q.append(n)
+            assert b in prev, "the Admiral cannot walk from %s to %s" % (a, b)
+            out = [b]
+            while prev[out[-1]] is not None:
+                out.append(prev[out[-1]])
+            return out[::-1]
+
+        def near(x, y, z):
+            best, bd = None, 1e9
+            for Y in range(y - 2, y + 3):
+                for Z in range(z - 6, z + 7):
+                    for X in range(x - 6, x + 7):
+                        if ok[Y, Z, X]:
+                            d = (X - x) ** 2 + (Z - z) ** 2 + 4 * (Y - y) ** 2
+                            if d < bd:
+                                best, bd = (Y, Z, X), d
+            assert best, "no room for the Admiral near %s" % ((x, y, z),)
+            return best
+        stops = [near(*t) for t in ((75, 48, 46), (75, 44, 64), (55, 44, 70), (75, 44, 73), (98, 44, 68), (75, 44, 64), (75, 48, 46))]
+        way = [stops[0]]
+        for a, b in zip(stops, stops[1:]):
+            way += path(a, b)[1:]
+        pts = way[::4] + ([way[-1]] if (len(way) - 1) % 4 else [])
+        for i, (y, z, x) in enumerate(pts):
+            self.mark(x + 1, y, z + 1, "route", "adm,%d" % i)
+        # his office: the cell nearest the way down
+        x0, x1, z0, z1, y = self.OFFICE
+        ex = min(((x, z) for x in range(x0, x1) for z in range(z0, z1) if ok[y, z, x]), key=lambda c: (c[0] + 1 - 73) ** 2 + (c[1] + 1 - 38) ** 2)
+        self.mark(ex[0] + 1, y, ex[1] + 1, "inspect_exit")
+        return len(pts), len(way)
+
     # ------------------------------------------------------------------ who lives there
 
     def guns(self):
@@ -691,6 +766,7 @@ def main():
     g = b.guards()
     prisoners = b.prison()
     acts, n_res, routes = b.life(b.wall_spots)
+    print("inspection: %d points, %d steps" % b.inspection())
     beds = b.infirmary()
     loot = b.blocks_data()
     np_, nc, size = b.export()

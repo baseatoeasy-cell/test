@@ -118,13 +118,24 @@ public class FlintlockItem extends ProjectileWeaponItem {
         }
         int aimed = player.getTicksUsingItem();
         float spread = isLong ? (aimed > 8 ? 0.12F : 0.6F) : (aimed > 6 ? 0.45F : 1.1F);
-        MusketBallEntity ball = new MusketBallEntity(level, player);
-        ball.setDamage(damage);
+        // (05/12) the enchantments of the seas: heavier balls, balls that go through, grapeshot
+        float dmg = damage * (1.0F + 0.15F * dev.thievestides.TidesEnchantments.level(dev.thievestides.TidesEnchantments.HEAVY_CALIBER, gun));
+        int pierce = dev.thievestides.TidesEnchantments.level(dev.thievestides.TidesEnchantments.PIERCING_BALL, gun);
+        boolean grape = dev.thievestides.TidesEnchantments.level(dev.thievestides.TidesEnchantments.GRAPESHOT, gun) > 0;
         Vec3 eye = player.getEyePosition();
-        ball.setPos(eye.x, eye.y - 0.1, eye.z);
-        ball.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0F, isLong ? 4.6F : 3.6F, spread);
-        level.addFreshEntity(ball);
-        if (player instanceof net.minecraft.server.level.ServerPlayer sp) dev.thievestides.Grudge.award(sp, "first_shot");
+        for (int i = 0; i < (grape ? 5 : 1); i++) {
+            MusketBallEntity ball = new MusketBallEntity(level, player);
+            ball.setDamage(grape ? dmg * 0.34F : dmg);
+            ball.setPierce(pierce);
+            ball.setPellet(grape);
+            ball.setPos(eye.x, eye.y - 0.1, eye.z);
+            ball.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0F, isLong ? 4.6F : 3.6F, grape ? spread + 6.0F : spread);
+            level.addFreshEntity(ball);
+        }
+        if (player instanceof net.minecraft.server.level.ServerPlayer sp) {
+            dev.thievestides.Grudge.award(sp, "first_shot");
+            if (dev.thievestides.TidesEnchantments.anyOurs(gun)) dev.thievestides.Grudge.award(sp, "enchanted_shot");
+        }
         level.playSound(null, player.getX(), player.getY(), player.getZ(), (isLong ? ThievesTides.MUSKET_SHOT : ThievesTides.PISTOL_SHOT).get(), SoundSource.PLAYERS, 1.0F, 1.0F);
         if (level instanceof ServerLevel server) {
             Vec3 look = player.getLookAngle();
@@ -134,7 +145,14 @@ public class FlintlockItem extends ProjectileWeaponItem {
             player.getInventory().getItem(powder).shrink(1);
             gun.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
         }
-        player.getCooldowns().addCooldown(this, reload);
+        int quick = dev.thievestides.TidesEnchantments.level(dev.thievestides.TidesEnchantments.QUICK_RELOAD, gun);
+        player.getCooldowns().addCooldown(this, Math.max(6, Math.round(reload * (1.0F - 0.2F * quick))));
+    }
+
+    /** (05/12) Enchantable at the table too (the books at the anvil always work). */
+    @Override
+    public int getEnchantmentValue() {
+        return 12;
     }
 
     private static int findPowder(Player player) {

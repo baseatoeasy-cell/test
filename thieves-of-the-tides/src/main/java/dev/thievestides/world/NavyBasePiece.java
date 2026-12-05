@@ -157,7 +157,7 @@ public class NavyBasePiece extends StructurePiece {
         for (int i = 0; i + 2 < r.length; i += 3) {
             int y0 = sea + r[i];
             for (; y < y0; y++) sea(level, p.set(x, y, z), y < sea ? water : air);
-            BlockState st = plan.palette.get(r[i + 1]).rotate(rot);
+            BlockState st = plan.palette.get(r[i + 1]).rotate(level, p, rot);     // (05/12) the Forge rotate: MrCrayfish's furniture only turns with it
             for (int k = 0; k < r[i + 2]; k++, y++) level.setBlock(p.set(x, y, z), st, 2);
         }
         for (; y <= sea + plan.top + 2; y++) sea(level, p.set(x, y, z), y < sea ? water : air);

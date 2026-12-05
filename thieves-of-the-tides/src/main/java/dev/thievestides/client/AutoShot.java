@@ -577,6 +577,12 @@ public final class AutoShot {
         shots.add(nbShot("navybase_courtyard", 76.5, 50.0, 76.0, 180.0F, 25.0F, 12800L, 120));
         shots.add(nbShot("navybase_dormitory", 66.5, 50.5, 54.5, 140.0F, 20.0F, 18000L, 160));
         shots.add(nbShot("navybase_rampart", 40.5, 54.0, 98.0, 120.0F, 25.0F, 6000L, 100));
+        // (05/12) the Admiral's inspection: on the training ground, his men saluting him
+        shots.add(new Shot("navybase_inspection", NB_X + 62.5 - 76.5, SEA - origin.getY() + 48.0 - 35.0, NB_Z + 79.0 - 66.5, 170.0F, 20.0F, 8000L, () -> {
+            net.minecraft.server.level.ServerLevel level = Minecraft.getInstance().getSingleplayerServer().overworld();
+            dev.thievestides.NavyBase.settle(level);
+            dev.thievestides.NavyBase.inspectNow(level, 11);
+        }, 70));
         shots.add(nbShot("navybase_prison_guard", 76.5, 34.6, 54.5, 180.0F, 18.0F, 6000L, 60));
         // the flagship (bow east): broadside, from the bow quarter, at night (the ghostly sea), the Lord at his wheel
         // (she is put to sea when the camera gets there: her chunks were only loaded for the water before)

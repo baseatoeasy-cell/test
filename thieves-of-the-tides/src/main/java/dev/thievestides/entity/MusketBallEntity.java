@@ -27,6 +27,21 @@ public class MusketBallEntity extends ThrowableProjectile {
         this.damage = damage;
     }
 
+    /** (05/12) Piercing Ball: through this many foes more. */
+    private int pierce;
+    private final java.util.Set<Integer> struck = new java.util.HashSet<>();
+
+    public void setPierce(int pierce) {
+        this.pierce = pierce;
+    }
+
+    /** (05/12) A ball of grapeshot: each one of the volley wounds (no grace after the first). */
+    private boolean pellet;
+
+    public void setPellet(boolean pellet) {
+        this.pellet = pellet;
+    }
+
     @Override
     protected void defineSynchedData() {}
 
@@ -51,6 +66,7 @@ public class MusketBallEntity extends ThrowableProjectile {
         Entity owner = getOwner();
         if (owner instanceof PirateEntity && e instanceof PirateEntity) return false;
         if (owner instanceof NavyEntity && e instanceof NavyEntity) return false;
+        if (struck.contains(e.getId())) return false;
         return super.canHitEntity(e);
     }
 
@@ -60,6 +76,7 @@ public class MusketBallEntity extends ThrowableProjectile {
         Entity target = result.getEntity();
         Entity owner = getOwner();
         if (owner != null && target == owner) return;
+        if (pellet) target.invulnerableTime = 0;
         target.hurt(damageSources().mobProjectile(this, owner instanceof LivingEntity living ? living : null), damage);
         // a kill with a musket shot from 25 blocks or more
         if (owner instanceof net.minecraft.server.level.ServerPlayer sp && target instanceof LivingEntity t && !t.isAlive()
@@ -68,6 +85,12 @@ public class MusketBallEntity extends ThrowableProjectile {
 
     @Override
     protected void onHit(HitResult result) {
+        if (result instanceof EntityHitResult eh && !level().isClientSide && struck.size() < pierce) {
+            // through him, on to the next
+            onHitEntity(eh);
+            struck.add(eh.getEntity().getId());
+            return;
+        }
         super.onHit(result);
         if (!level().isClientSide) {
             level().broadcastEntityEvent(this, (byte) 3);
@@ -90,11 +113,13 @@ public class MusketBallEntity extends ThrowableProjectile {
     protected void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         tag.putFloat("Damage", damage);
+        tag.putInt("Pierce", pierce);
     }
 
     @Override
     protected void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         if (tag.contains("Damage")) damage = tag.getFloat("Damage");
+        pierce = tag.getInt("Pierce");
     }
 }

@@ -208,7 +208,7 @@ public class PirateIslandPiece extends StructurePiece {
         for (dev.thievestides.fort.FortPlans.Entry e : plan.blocks) {
             BlockPos w = dev.thievestides.fort.FortPlans.world(center, rot, e.pos());
             if (!chunkBox.isInside(w)) continue;
-            level.setBlock(w, e.state().rotate(rot), 2);
+            level.setBlock(w, e.state().rotate(level, w, rot), 2);
             placed.add(w.asLong());
         }
         // nothing left standing on the land (snow, ice, kelp out of the water)
