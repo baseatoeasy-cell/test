@@ -417,7 +417,7 @@ public abstract class NavyEntity extends PathfinderMob implements Seafarer {
     static final class SaluteGoal extends net.minecraft.world.entity.ai.goal.Goal {
         private final NavyEntity mob;
         @Nullable private AdmiralEntity admiral;
-        private int t, rest;
+        private int t, rest, look;
 
         SaluteGoal(NavyEntity mob) {
             this.mob = mob;
@@ -430,11 +430,14 @@ public abstract class NavyEntity extends PathfinderMob implements Seafarer {
 
         @Override
         public boolean canUse() {
+            // looked for twice a second (canUse runs every other tick: a modulo of the tick count could never match)
+            if (++look < 5) return false;
+            look = 0;
             if (rest > 0) {
                 rest -= 10;
                 return false;
             }
-            if ((mob.tickCount + mob.getId()) % 10 != 0 || !free()) return false;
+            if (!free()) return false;
             for (AdmiralEntity a : mob.level().getEntitiesOfClass(AdmiralEntity.class, mob.getBoundingBox().inflate(7.0, 3.0, 7.0))) {
                 if (a.isAlive() && a.inspecting() && a.getTarget() == null && mob.hasLineOfSight(a)) {
                     admiral = a;
