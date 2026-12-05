@@ -91,7 +91,8 @@ public final class ModCreatures {
                         return false;
                     }
                     for (BlockPos p : BlockPos.betweenClosed(pos.offset(-4, -1, -4), pos.offset(4, 0, 4))) {
-                        if (level.getFluidState(p).is(net.minecraft.tags.FluidTags.WATER)) {
+                        // at world generation the level is a one-chunk region: never read past it
+                        if (level.hasChunkAt(p) && level.getFluidState(p).is(net.minecraft.tags.FluidTags.WATER)) {
                             return true;
                         }
                     }
