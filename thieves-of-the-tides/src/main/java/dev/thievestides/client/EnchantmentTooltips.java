@@ -38,7 +38,7 @@ public final class EnchantmentTooltips {
         for (Map.Entry<Enchantment, Integer> en : EnchantmentHelper.getEnchantments(stack).entrySet()) {
             ResourceLocation id = ForgeRegistries.ENCHANTMENTS.getKey(en.getKey());
             if (id == null || !id.getNamespace().equals(ThievesTides.MODID)) continue;
-            String name = en.getKey().getFullName(en.getValue()).getString();
+            String name = en.getKey().getFullname(en.getValue()).getString();
             int at = lines.size();
             for (int i = 0; i < lines.size(); i++) {
                 if (lines.get(i).getString().equals(name)) {
