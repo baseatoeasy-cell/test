@@ -431,8 +431,8 @@ class Build:
             if all(abs(c[0] - p[0]) + abs(c[2] - p[2]) > 7 for p in pairs):
                 pairs.append(c)
         for (x, y, z) in pairs[:7]:
-            act(x, y, z, "lounge", 90)                     # facing west, at his mate
-            act(x + 1, y, z, "lounge", 270)
+            act(x, y, z, "lounge", 270)                    # facing east, at his mate (yaw 270: +x)
+            act(x + 1, y, z, "lounge", 90)
         # who lives there: residents (cooks and teachers among them), each with his bed
         teach = sum(1 for m in self.markers if m[3].startswith("#act[teach"))
         duties = ["cook"] * 3 + ["teach"] * teach + [""] * 20
