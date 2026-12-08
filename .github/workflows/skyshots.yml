@@ -71,7 +71,7 @@ jobs:
           python3 "$T/modrinth_get.py" data-anchor "$G/mods" 1.0.0.24
           if [ "${{ inputs.epicfight }}" = "true" ]; then python3 "$T/modrinth_get.py" epic-fight "$G/mods" || true; fi
           if [ "${{ inputs.paliers }}" = "true" ]; then cp ci-extra/paliers-*.jar "$G/mods/"; fi
-          if [ "${{ inputs.jei }}" = "true" ]; then python3 "$T/modrinth_get.py" jei "$G/mods" || true; fi
+          if [ "${{ inputs.jei }}" = "true" ]; then python3 "$T/modrinth_get.py" jei "$G/mods" 15.2.0. || python3 "$T/modrinth_get.py" jei "$G/mods" || true; fi
           cat > "$G/options.txt" <<'OPT'
           version:3465
           onboardAccessibility:false

@@ -841,16 +841,23 @@ public final class CreatureBrain {
 
         @Override
         public boolean canUse() {
-            if (m.busy() || m.getTarget() != null || m.partner != null || m.isPassenger()) {
+            if (m.fleeing || m.getTarget() != null || m.partner != null || m.isPassenger() || m.tickCount % 4 != m.getId() % 4) {
                 return false;
             }
             player = find();
+            if (player != null && m.busy() && m.clip().equals("prend-fourrage")) {
+                return false; // eating what it was given
+            }
+            if (player != null && m.busy()) {
+                // grazing, drinking, resting: it leaves that for the fodder (CI 2.21.0: a stag grazing 12 s let the player go)
+                m.stopActions();
+            }
             return player != null;
         }
 
         @Override
         public boolean canContinueToUse() {
-            return player != null && player.isAlive() && !m.busy() && m.getTarget() == null && m.partner == null && find() == player;
+            return player != null && player.isAlive() && !m.fleeing && m.getTarget() == null && m.partner == null && find() == player;
         }
 
         @Override
