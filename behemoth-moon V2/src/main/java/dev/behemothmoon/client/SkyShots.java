@@ -675,7 +675,21 @@ public final class SkyShots {
     @SubscribeEvent
     public static void onSound(net.minecraftforge.event.PlayLevelSoundEvent event) {
         if (listening && event.getSound() != null) {
-            HEARD.merge(event.getSound().get().getLocation().toString(), 1, Integer::sum);
+            String id = event.getSound().get().getLocation().toString();
+            HEARD.merge(id, 1, Integer::sum);
+            if (id.endsWith("generic.splash") || id.endsWith("generic.swim")) {
+                String who = event instanceof net.minecraftforge.event.PlayLevelSoundEvent.AtEntity at && at.getEntity() != null
+                        ? String.valueOf(net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKey(at.getEntity().getType())) : "position";
+                HEARD.merge("  " + id.substring(id.lastIndexOf('.') + 1) + " by " + who + " in " + event.getLevel().dimension().location(), 1, Integer::sum);
+            }
+        }
+    }
+
+    /** What hurts the creatures during the census (species and cause). */
+    @SubscribeEvent
+    public static void onHurt(net.minecraftforge.event.entity.living.LivingHurtEvent event) {
+        if (listening && event.getEntity() instanceof dev.behemothmoon.creature.BehemoonCreature c && !c.level().isClientSide) {
+            HEARD.merge("  hurt " + c.species().id + " by " + event.getSource().getMsgId(), 1, Integer::sum);
         }
     }
 
@@ -913,10 +927,13 @@ public final class SkyShots {
                             sip++;
                         } else if (e.species().id.equals("mousselet_des_corniches")) {
                             if (dev.behemothmoon.creature.CreatureBrain.flankRock(e) == null) {
-                                // a rock put by its flank for the test
-                                BlockPos side = e.blockPosition().east();
-                                if (moon.getBlockState(side).canBeReplaced()) {
-                                    moon.setBlockAndUpdate(side, dev.behemothmoon.registry.ModBlocks.LUNAR_STONE.get().defaultBlockState());
+                                // a rock put by its flank for the test (where it does not touch its body)
+                                for (net.minecraft.core.Direction d : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+                                    BlockPos side = e.blockPosition().relative(d);
+                                    if (moon.getBlockState(side).canBeReplaced() && !new net.minecraft.world.phys.AABB(side).intersects(e.getBoundingBox())) {
+                                        moon.setBlockAndUpdate(side, dev.behemothmoon.registry.ModBlocks.LUNAR_STONE.get().defaultBlockState());
+                                        break;
+                                    }
                                 }
                             }
                             if (dev.behemothmoon.creature.CreatureBrain.flankRock(e) != null) {
@@ -1113,15 +1130,15 @@ public final class SkyShots {
                 }
                 log("farm life: 12 Valcornes from the egg: " + sexes);
                 command(server, "kill @e[type=behemothmoon:valcorne]");
-                command(server, String.format("summon behemothmoon:valcorne %.1f %d %.1f {Variant:\"male\",PersistenceRequired:1b}", x + 8, y, z + 9));
-                command(server, String.format("summon behemothmoon:valcorne %.1f %d %.1f {Variant:\"femelle\",PersistenceRequired:1b}", x + 10, y, z + 9));
+                command(server, String.format("summon behemothmoon:valcorne %.1f %d %.1f {Variant:\"male\",PersistenceRequired:1b}", x + 4, y, z - 3));
+                command(server, String.format("summon behemothmoon:valcorne %.1f %d %.1f {Variant:\"femelle\",PersistenceRequired:1b}", x + 13, y, z - 3));
                 sp.setGameMode(GameType.CREATIVE);
                 sp.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(dev.behemothmoon.registry.ValeFarm.FOURRAGE.get(), 16));
             });
             yaw = 0.0F;
             pitch = 20.0F;
             aiming = true;
-            return teleport(mc2, new Vec3(x + 9, y + 0.1, z)) ? 20 : 1;
+            return teleport(mc2, new Vec3(x + 9, y + 0.1, z - 11)) ? 20 : 1;
         });
         double[] d0 = new double[1];
         STEPS.add(mc2 -> {
@@ -1167,6 +1184,7 @@ public final class SkyShots {
                             e -> e.species().id.equals("valcorne_petit")).size();
                     log("farm life: egg used on an adult -> calves now " + calves);
                     // the experience of a kill by a player
+                    log("farm life: player experience points before the kill " + sp.totalExperience);
                     adult.hurt(sp.damageSources().playerAttack(sp), 1000.0F);
                 }
             });
@@ -1177,7 +1195,8 @@ public final class SkyShots {
                 ServerLevel moon = server.getLevel(Behemoon.LEVEL);
                 ServerPlayer sp = server.getPlayerList().getPlayers().get(0);
                 var orbs = moon.getEntitiesOfClass(net.minecraft.world.entity.ExperienceOrb.class, sp.getBoundingBox().inflate(30));
-                log("farm life: after the kill, experience orbs " + orbs.size() + " worth " + orbs.stream().mapToInt(o -> o.getValue()).sum());
+                log("farm life: after the kill, experience orbs " + orbs.size() + " worth " + orbs.stream().mapToInt(o -> o.getValue()).sum()
+                        + "; player experience points now " + sp.totalExperience);
             });
             return shot(mc2, "farm_valcorne_calf");
         });

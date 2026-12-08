@@ -875,7 +875,11 @@ public final class CreatureBrain {
             }
             if (--recalc <= 0) {
                 recalc = 10;
-                m.getNavigation().moveTo(player, d > 12.0 * 12.0 ? m.runModifier() : m.walkModifier());
+                double speed = d > 12.0 * 12.0 ? m.runModifier() : m.walkModifier();
+                if (!m.getNavigation().moveTo(player, speed)) {
+                    // no path found (a big stag among fences and water): straight toward the player
+                    m.getMoveControl().setWantedPosition(player.getX(), player.getY(), player.getZ(), speed);
+                }
             }
         }
 
