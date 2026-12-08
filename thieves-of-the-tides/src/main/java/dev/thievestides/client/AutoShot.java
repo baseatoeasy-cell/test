@@ -248,47 +248,55 @@ public final class AutoShot {
      * it to find the next. At the end: how long, and where he was stuck.
      */
     private void trialStart(Minecraft mc) {
+        // over the fortress first: its chunks (and its Admiral) loaded
         MinecraftServer server = mc.getSingleplayerServer();
         server.execute(() -> {
             ServerLevel level = server.overworld();
             level.setDayTime(2000L);
             BlockPos c = origin.offset(NB_X, 0, NB_Z);
-            var list = level.getEntitiesOfClass(dev.thievestides.entity.AdmiralEntity.class, new net.minecraft.world.phys.AABB(c).inflate(160.0, 160.0, 160.0));
-            if (list.isEmpty()) {
-                log("trial: no Admiral at the fortress");
-                return;
-            }
-            trialAdm = list.get(0);
-            dev.thievestides.NavyBase.inspectNow(level, -1);           // his way given (not started: -1 is refused below)
-            trialAdm.stopInspection();
-            java.util.List<BlockPos> way = trialAdm.inspectWay();
-            if (way.isEmpty()) {
-                log("trial: the Admiral has no way");
-                trialAdm = null;
-                return;
-            }
-            trialAdm.teleportTo(way.get(0).getX() + 0.5, way.get(0).getY(), way.get(0).getZ() + 0.5);
-            dev.thievestides.entity.AdmiralEntity.noHelp = true;
             var p = server.getPlayerList().getPlayers().get(0);
-            p.teleportTo(level, c.getX() + 0.5, origin.getY() + 90.0, c.getZ() + 0.5, 0.0F, 90.0F);
-            log("trial: the Admiral at " + trialAdm.blockPosition() + ", way of " + way.size() + " blocks; to his desk first");
+            p.teleportTo(level, c.getX() + 0.5, SEA + 60.0, c.getZ() + 0.5, 0.0F, 90.0F);
         });
         state = 8;
         trialTicks = 0;
+        trialAdm = null;
+    }
+
+    private void trialFind(ServerLevel level) {
+        BlockPos c = origin.offset(NB_X, 0, NB_Z);
+        var list = level.getEntitiesOfClass(dev.thievestides.entity.AdmiralEntity.class,
+                new net.minecraft.world.phys.AABB(c.getX() - 160, level.getMinBuildHeight(), c.getZ() - 160, c.getX() + 160, level.getMaxBuildHeight(), c.getZ() + 160));
+        if (list.isEmpty()) {
+            log("trial: no Admiral at the fortress");
+            return;
+        }
+        var a = list.get(0);
+        dev.thievestides.NavyBase.inspectNow(level, -1);               // his way given (-1: not started)
+        a.stopInspection();
+        java.util.List<BlockPos> way = a.inspectWay();
+        if (way.isEmpty()) {
+            log("trial: the Admiral has no way");
+            return;
+        }
+        a.teleportTo(way.get(0).getX() + 0.5, way.get(0).getY(), way.get(0).getZ() + 0.5);
+        dev.thievestides.entity.AdmiralEntity.noHelp = true;
+        trialAdm = a;
+        log("trial: the Admiral at " + a.blockPosition() + ", way of " + way.size() + " blocks; to his desk first");
     }
 
     private void trialTick(Minecraft mc) throws Exception {
         trialTicks++;
         MinecraftServer server = mc.getSingleplayerServer();
         if (state == 8) {
-            // seated at his desk (or 15 s), then off
-            if (trialTicks < 40) return;
+            // over the fortress for 5 s; the Admiral found and set before his desk; seated (or 15 s more), then off
+            if (trialTicks == 100) server.execute(() -> trialFind(server.overworld()));
+            if (trialTicks < 140) return;
             if (trialAdm == null) {
                 log("trial: skipped");
                 startFilm(mc);
                 return;
             }
-            if (trialTicks < 300 && !trialAdm.isPassenger()) return;
+            if (trialTicks < 440 && !trialAdm.isPassenger()) return;
             log("trial: seated " + trialAdm.isPassenger() + " after " + trialTicks + " ticks; the inspection starts");
             server.execute(() -> trialAdm.startInspection(0));
             state = 9;
