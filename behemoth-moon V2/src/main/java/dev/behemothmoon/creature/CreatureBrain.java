@@ -827,8 +827,8 @@ public final class CreatureBrain {
 
         private Player find() {
             long now = m.level().getGameTime();
-            if (m.calledBy != null && now < m.calledUntil && m.level().getPlayerByUUID(m.calledBy) instanceof Player caller
-                    && !caller.isSpectator() && caller.distanceToSqr(m) < 64.0 * 64.0) {
+            Player caller = m.calledBy != null && now < m.calledUntil ? m.level().getPlayerByUUID(m.calledBy) : null;
+            if (caller != null && !caller.isSpectator() && caller.distanceToSqr(m) < 64.0 * 64.0) {
                 return caller;
             }
             for (Player p : m.level().players()) {
