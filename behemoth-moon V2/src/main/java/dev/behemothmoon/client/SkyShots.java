@@ -1189,6 +1189,11 @@ public final class SkyShots {
         server.executeBlocking(() -> {
             ServerLevel moon = server.getLevel(Behemoon.LEVEL);
             int bx = (int) Math.floor(SITES[0].x), bz = (int) Math.floor(SITES[0].z);
+            for (int dx = -2; dx <= 2; dx++) {
+                for (int dz = -2; dz <= 2; dz++) {
+                    moon.getChunk((bx >> 4) + dx, (bz >> 4) + dz); // loaded before reading its height (CI flake: y=4)
+                }
+            }
             int y = moon.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, bx, bz);
             base[0] = bx;
             base[1] = y;
