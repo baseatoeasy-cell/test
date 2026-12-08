@@ -251,6 +251,16 @@ public final class SkyShots {
         });
         log("shaders in use: " + BehemoonSky.shaders() + ", dome: " + BehemoonSky.domeMode());
 
+        if (Boolean.getBoolean("behemothmoon.skyshots.census") && SITES[0] != null) {
+            census(mc);
+            log("census plan: " + STEPS.size() + " steps");
+            return;
+        }
+        if (Boolean.getBoolean("behemothmoon.skyshots.jei") && SITES[0] != null) {
+            jei(mc);
+            log("jei plan: " + STEPS.size() + " steps");
+            return;
+        }
         if (Boolean.getBoolean("behemothmoon.skyshots.farm") && SITES[0] != null) {
             farm(mc);
             log("farm plan: " + STEPS.size() + " steps");
@@ -655,6 +665,445 @@ public final class SkyShots {
      * d'Envol de jade: worn on the ground, then gliding (wings open), seen from behind and the side; and the speed: the
      * same glide (same start, same pitch, no input, 40 ticks) with elytra and with the chestplate, distances logged.
      */
+    // ------------------------------------------------------------------ v2.21.0: the Vale as it is generated
+
+    /** Sounds heard by the client during the census (id -> count). */
+    static final java.util.Map<String, Integer> HEARD = new java.util.TreeMap<>();
+    static boolean listening;
+
+    @SubscribeEvent
+    public static void onSound(net.minecraftforge.client.event.sound.PlaySoundEvent event) {
+        if (listening && event.getSound() != null) {
+            HEARD.merge(event.getSound().getLocation().toString(), 1, Integer::sum);
+        }
+    }
+
+    private static String census(ServerLevel moon, Vec3 at, double r) {
+        java.util.Map<String, Integer> n = new java.util.TreeMap<>();
+        for (dev.behemothmoon.creature.BehemoonCreature c : moon.getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class,
+                new net.minecraft.world.phys.AABB(at, at).inflate(r))) {
+            n.merge(c.species().id, 1, Integer::sum);
+        }
+        return n.toString();
+    }
+
+    private static void health(ServerLevel moon, Vec3 at) {
+        java.util.Set<String> seen = new java.util.HashSet<>();
+        for (net.minecraft.world.entity.Mob c : moon.getEntitiesOfClass(net.minecraft.world.entity.Mob.class,
+                new net.minecraft.world.phys.AABB(at, at).inflate(96))) {
+            String id = c instanceof dev.behemothmoon.creature.BehemoonCreature b ? b.species().id
+                    : net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKey(c.getType()).toString();
+            if (!seen.add(id)) {
+                continue;
+            }
+            var attr = c.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
+            log("census health: " + id + " hp " + Math.round(c.getHealth()) + "/" + Math.round(c.getMaxHealth()) + " base " + (attr == null ? "-" : Math.round(attr.getBaseValue()))
+                    + " level " + c.getPersistentData().getInt("paliers.level") + " res " + Math.round(c.getPersistentData().getFloat("paliers.resistance") * 100) + "%");
+        }
+    }
+
+    /**
+     * The Vale as it is generated (no arranged corner): who lives around a meadow by day (ValLife and the biome), the
+     * sounds heard, the fireflies' swarm by night at the ground, 20 and 50 blocks up and back down, the nearest dragon
+     * den (the locate command) and its dragon, then a cave of the Vale with its moths and mosslings.
+     */
+    private static void census(Minecraft mc) {
+        MinecraftServer server = mc.getSingleplayerServer();
+        Vec3 site = ground(mc, SITES[0]);
+        Vec3[] cave = {null};
+        server.executeBlocking(() -> {
+            server.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(true, server);
+            server.setDifficulty(Difficulty.NORMAL, true);
+        });
+        STEPS.add(mc2 -> setTime(mc2, BASE_DAY + 2000));
+        STEPS.add(mc2 -> {
+            yaw = 30.0F;
+            pitch = 10.0F;
+            aiming = true;
+            listening = true;
+            return teleport(mc2, site.add(0, 1.0, 0)) ? 220 : 1;
+        });
+        for (int k = 1; k <= 4; k++) {
+            int kk = k;
+            STEPS.add(mc2 -> {
+                server.executeBlocking(() -> log("census day +" + (kk * 30) + " s: " + census(server.getLevel(Behemoon.LEVEL), site, 96)));
+                return 600;
+            });
+        }
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> health(server.getLevel(Behemoon.LEVEL), site));
+            log("census sounds by day: " + HEARD);
+            HEARD.clear();
+            return shot(mc2, "census_meadow");
+        });
+        // the plieurs: a picture of one if there is one
+        STEPS.add(mc2 -> {
+            Vec3[] p = {null};
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                var list = moon.getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class, new net.minecraft.world.phys.AABB(site, site).inflate(96),
+                        e -> e.species().id.equals("plieur_de_cime"));
+                if (!list.isEmpty()) {
+                    p[0] = list.get(0).position();
+                    log("census plieur at " + BlockPos.containing(p[0]).toShortString() + " on " + moon.getBlockState(list.get(0).blockPosition().below()).getBlock()
+                            + " clip " + list.get(0).clip());
+                }
+            });
+            if (p[0] == null) {
+                log("census: no plieur to show");
+                return 1;
+            }
+            yaw = 0.0F;
+            pitch = 30.0F;
+            return teleport(mc2, p[0].add(0, 3.0, -5.0)) ? 80 : 1;
+        });
+        STEPS.add(mc2 -> shot(mc2, "census_plieur"));
+        // night: the fireflies around you, then up, then down again
+        STEPS.add(mc2 -> {
+            setTime(mc2, BASE_DAY + 18000);
+            yaw = 30.0F;
+            pitch = 8.0F;
+            return teleport(mc2, site.add(0, 1.0, 0)) ? 260 : 1;
+        });
+        STEPS.add(mc2 -> {
+            log("census fireflies at the ground: " + Fireflies.alive() + " (spawned " + Fireflies.spawned + ")");
+            HEARD.clear();
+            return shot(mc2, "census_fireflies_ground");
+        });
+        for (int up : new int[]{20, 50}) {
+            STEPS.add(mc2 -> teleport(mc2, site.add(0, up, 0)) ? 120 : 1);
+            STEPS.add(mc2 -> {
+                log("census fireflies " + up + " blocks up: " + Fireflies.alive());
+                return 1;
+            });
+        }
+        STEPS.add(mc2 -> {
+            int before = Fireflies.spawned;
+            teleport(mc2, site.add(0, 1.0, 0));
+            STEPS.add(index, mc3 -> {
+                log("census fireflies 1 s after coming down: " + Fireflies.alive() + " (" + (Fireflies.spawned - before) + " new)");
+                return 100;
+            });
+            return 20;
+        });
+        STEPS.add(mc2 -> {
+            log("census fireflies 6 s after coming down: " + Fireflies.alive() + "; sounds by night: " + HEARD);
+            return shot(mc2, "census_fireflies_back");
+        });
+        // the nearest den, as the command gives it, and its dragon
+        Vec3[] den = {null};
+        STEPS.add(mc2 -> {
+            setTime(mc2, BASE_DAY + 4000);
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                ServerPlayer sp = server.getPlayerList().getPlayers().get(0);
+                server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(4), "behemothmoon locate dragon");
+                var dens = dev.behemothmoon.worldgen.JadeDens.near(moon.getSeed(), (int) site.x, (int) site.z, 6, 3,
+                        moon.getChunkSource().getGenerator(), moon.getChunkSource().randomState(), moon);
+                log("census dens: " + dens);
+                if (!dens.isEmpty()) {
+                    den[0] = Vec3.atBottomCenterOf(dens.get(0));
+                }
+            });
+            if (den[0] == null) {
+                return 1;
+            }
+            yaw = 0.0F;
+            pitch = 35.0F;
+            return teleport(mc2, den[0].add(0, 24, -18)) ? 400 : 1;
+        });
+        STEPS.add(mc2 -> {
+            if (den[0] == null) {
+                return 1;
+            }
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                var d = moon.getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class, new net.minecraft.world.phys.AABB(den[0], den[0]).inflate(40, 30, 40),
+                        e -> e.species().id.equals("dragon_de_jade"));
+                log("census den " + BlockPos.containing(den[0]).toShortString() + ": " + (d.isEmpty() ? "no dragon" : "dragon at "
+                        + d.get(0).blockPosition().toShortString() + " hp " + Math.round(d.get(0).getHealth()) + "/" + Math.round(d.get(0).getMaxHealth())));
+                // the tree: is anything of it floating? logs with air under them below the trunk's foot
+                BlockPos c = BlockPos.containing(den[0]);
+                int floating = 0;
+                for (BlockPos q : BlockPos.betweenClosed(c.offset(-14, -2, -14), c.offset(14, 8, 14))) {
+                    if (moon.getBlockState(q).is(dev.behemothmoon.registry.BehemoonBlocks.JADE_LOG.get()) && moon.getBlockState(q.below()).isAir()
+                            && q.getY() < c.getY() + 3) {
+                        floating++;
+                    }
+                }
+                log("census den tree: logs over air near the foot " + floating);
+            });
+            return shot(mc2, "census_den");
+        });
+        // a cave of the Vale: vines hanging in the dark, room to stand
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                BlockPos s = BlockPos.containing(site);
+                int best = -1;
+                for (int r = 0; r <= 96 && cave[0] == null; r += 8) {
+                    for (int a = 0; a < 16 && cave[0] == null; a++) {
+                        int x = s.getX() + (int) (Math.cos(a * Math.PI / 8) * r), z = s.getZ() + (int) (Math.sin(a * Math.PI / 8) * r);
+                        moon.getChunk(x >> 4, z >> 4);
+                        int top = moon.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+                        for (int y = top - 12; y > -40 && cave[0] == null; y--) {
+                            BlockPos q = new BlockPos(x, y, z);
+                            if (moon.getBlockState(q).getBlock() instanceof dev.behemothmoon.block.MoonVineBlock
+                                    && moon.getBrightness(net.minecraft.world.level.LightLayer.SKY, q) == 0) {
+                                int vines = 0;
+                                for (BlockPos v : BlockPos.betweenClosed(q.offset(-5, -5, -5), q.offset(5, 5, 5))) {
+                                    if (moon.getBlockState(v).getBlock() instanceof dev.behemothmoon.block.MoonVineBlock) {
+                                        vines++;
+                                    }
+                                }
+                                if (vines >= 6) {
+                                    cave[0] = Vec3.atCenterOf(q).add(2.5, 0, 0);
+                                    log("census cave: vines " + vines + " around " + q.toShortString());
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+            if (cave[0] == null) {
+                log("census: no cave of the Vale with vines found");
+                return 1;
+            }
+            HEARD.clear();
+            yaw = 90.0F;
+            pitch = 10.0F;
+            return teleport(mc2, cave[0]) ? 200 : 1;
+        });
+        for (int k = 1; k <= 3; k++) {
+            int kk = k;
+            STEPS.add(mc2 -> {
+                if (cave[0] != null) {
+                    server.executeBlocking(() -> log("census cave +" + (kk * 20) + " s: " + census(server.getLevel(Behemoon.LEVEL), cave[0], 40)));
+                }
+                return 400;
+            });
+        }
+        for (String who : new String[]{"papillon_des_voutes", "mousselet_des_corniches"}) {
+            STEPS.add(mc2 -> {
+                Vec3[] p = {null};
+                if (cave[0] != null) {
+                    server.executeBlocking(() -> {
+                        ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                        var list = moon.getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class,
+                                new net.minecraft.world.phys.AABB(cave[0], cave[0]).inflate(48), e -> e.species().id.equals(who));
+                        for (var e : list) {
+                            log("census " + who + " at " + e.blockPosition().toShortString() + " clip " + e.clip() + " pitch " + Math.round(e.bodyPitch())
+                                    + " on " + moon.getBlockState(e.blockPosition()).getBlock());
+                        }
+                        if (!list.isEmpty()) {
+                            var e = list.get(0);
+                            // a still camera 2.5 blocks from it, facing it
+                            Vec3 eye = e.position().add(e.getLookAngle().multiply(1, 0, 1).normalize().scale(2.5)).add(0, 0.6, 0);
+                            p[0] = eye;
+                            Vec3 d = e.position().add(0, 0.2, 0).subtract(eye);
+                            yaw = (float) (Mth.atan2(d.z, d.x) * (180.0 / Math.PI)) - 90.0F;
+                            pitch = (float) -(Mth.atan2(d.y, Math.sqrt(d.x * d.x + d.z * d.z)) * (180.0 / Math.PI));
+                        }
+                    });
+                }
+                if (p[0] == null) {
+                    log("census: no " + who + " to show");
+                    return 1;
+                }
+                return teleport(mc2, p[0]) ? 60 : 1;
+            });
+            STEPS.add(mc2 -> shot(mc2, "census_" + who));
+        }
+        STEPS.add(mc2 -> {
+            log("census sounds in the cave: " + HEARD);
+            listening = false;
+            return 1;
+        });
+    }
+
+    /** v2.21.0 - JEI's pages: how many of the Vale's items have one, and a few opened as with the U key (French). */
+    private static void jei(Minecraft mc) {
+        STEPS.add(mc2 -> {
+            yaw = 0.0F;
+            pitch = 10.0F;
+            aiming = true;
+            return teleport(mc2, ground(mc2, SITES[0]).add(0, 1.0, 0)) ? 200 : 1;
+        });
+        STEPS.add(mc2 -> {
+            try {
+                java.lang.reflect.Method info = Class.forName("dev.behemothmoon.compat.BehemoonJei").getMethod("infoPages", net.minecraft.world.item.ItemStack.class);
+                List<String> ids = new ArrayList<>();
+                try (var in = SkyShots.class.getResourceAsStream("/behemothmoon_creatures/jei_info.json")) {
+                    com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8)).getAsJsonArray()
+                            .forEach(e -> ids.add(e.getAsString()));
+                }
+                List<String> missing = new ArrayList<>();
+                for (String id : ids) {
+                    var item = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(BehemothMoon.id(id));
+                    int n = item == null ? 0 : (int) info.invoke(null, new net.minecraft.world.item.ItemStack(item));
+                    if (n <= 0) {
+                        missing.add(id + "(" + n + ")");
+                    }
+                }
+                log("jei: " + (ids.size() - missing.size()) + "/" + ids.size() + " items of the Vale have an information page; missing " + missing);
+            } catch (Throwable t) {
+                log("jei: not available: " + t);
+            }
+            return 1;
+        });
+        for (String id : new String[]{"fourrage_val", "feve_treille", "selenian_farmland", "cor_patre", "valcorne_spawn_egg", "papillon_des_voutes_spawn_egg"}) {
+            STEPS.add(mc2 -> {
+                try {
+                    var item = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(BehemothMoon.id(id));
+                    keepScreen = true;
+                    Class.forName("dev.behemothmoon.compat.BehemoonJei").getMethod("showUses", net.minecraft.world.item.ItemStack.class)
+                            .invoke(null, new net.minecraft.world.item.ItemStack(item));
+                    log("jei: uses of " + id + " -> " + (mc2.screen == null ? "no screen" : mc2.screen.getClass().getSimpleName()));
+                } catch (Throwable t) {
+                    log("jei: show " + id + " failed: " + t);
+                }
+                return 40;
+            });
+            STEPS.add(mc2 -> shot(mc2, "jei_" + id));
+            STEPS.add(mc2 -> {
+                mc2.setScreen(null);
+                keepScreen = false;
+                return 5;
+            });
+        }
+    }
+
+    /**
+     * v2.21.0 - the Vale's farming as the Overworld's, tested on the server with a real player: hoe and shovel on the
+     * Selenian grass, seeds on the Selenian farmland, antler powder; the dried frond block's burn time; the Valcorne:
+     * spawn eggs (adults of both sexes), following the fodder, love, the birth, a calf from an egg used on an adult, the
+     * experience of a kill.
+     */
+    private static void farmLife(Minecraft mc, double x, int y, double z) {
+        MinecraftServer server = mc.getSingleplayerServer();
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                ServerPlayer sp = server.getPlayerList().getPlayers().get(0);
+                sp.setGameMode(GameType.SURVIVAL);
+                BlockPos g = new BlockPos((int) Math.floor(x) + 9, y - 1, (int) Math.floor(z) - 9);
+                String[] tools = {"minecraft:iron_hoe", "minecraft:iron_shovel"};
+                for (int k = 0; k < 2; k++) {
+                    BlockPos p = g.offset(k * 2, 0, 0);
+                    moon.setBlockAndUpdate(p, dev.behemothmoon.registry.BehemoonBlocks.SELENIAN_GRASS_BLOCK.get().defaultBlockState());
+                    moon.setBlockAndUpdate(p.above(), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+                    var stack = new net.minecraft.world.item.ItemStack(net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation(tools[k])));
+                    sp.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, stack);
+                    var r = stack.useOn(new net.minecraft.world.item.context.UseOnContext(sp, net.minecraft.world.InteractionHand.MAIN_HAND,
+                            new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(p).add(0, 0.5, 0), net.minecraft.core.Direction.UP, p, false)));
+                    log("farm life: " + tools[k] + " on Selenian grass -> " + moon.getBlockState(p).getBlock() + " (" + r + ")");
+                }
+                // barley seeds on the Selenian farmland, then antler powder
+                var seeds = new net.minecraft.world.item.ItemStack(dev.behemothmoon.registry.ValeFarm.GRAINES_ORGE.get(), 4);
+                sp.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, seeds);
+                var r = seeds.useOn(new net.minecraft.world.item.context.UseOnContext(sp, net.minecraft.world.InteractionHand.MAIN_HAND,
+                        new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(g).add(0, 0.5, 0), net.minecraft.core.Direction.UP, g, false)));
+                log("farm life: barley seeds on Selenian farmland -> " + moon.getBlockState(g.above()) + " (" + r + ")");
+                var powder = new net.minecraft.world.item.ItemStack(dev.behemothmoon.registry.ValeFarm.POUDRE_RAMURE.get(), 8);
+                sp.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, powder);
+                for (int k = 0; k < 3; k++) {
+                    powder.useOn(new net.minecraft.world.item.context.UseOnContext(sp, net.minecraft.world.InteractionHand.MAIN_HAND,
+                            new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(g.above()), net.minecraft.core.Direction.UP, g.above(), false)));
+                }
+                log("farm life: after 3 antler powders -> " + moon.getBlockState(g.above()) + ", powder left " + powder.getCount());
+                // wheat of the Overworld on the Selenian farmland too
+                BlockPos w = g.offset(0, 0, 2);
+                moon.setBlockAndUpdate(w, dev.behemothmoon.registry.ValeFarm.SELENIAN_FARMLAND.get().defaultBlockState());
+                var wheat = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.WHEAT_SEEDS, 2);
+                sp.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, wheat);
+                wheat.useOn(new net.minecraft.world.item.context.UseOnContext(sp, net.minecraft.world.InteractionHand.MAIN_HAND,
+                        new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(w).add(0, 0.5, 0), net.minecraft.core.Direction.UP, w, false)));
+                log("farm life: wheat seeds on Selenian farmland -> " + moon.getBlockState(w.above()).getBlock());
+                log("farm life: dried frond block burns " + net.minecraftforge.common.ForgeHooks.getBurnTime(
+                        new net.minecraft.world.item.ItemStack(dev.behemothmoon.registry.ValeFarm.BLOC_FRONDES_ITEM.get()), null) + " ticks");
+                // the Valcornes: twelve from the egg
+                var egg = new net.minecraft.world.item.ItemStack(dev.behemothmoon.registry.ModCreatures.SPAWN_EGGS.get("valcorne").get());
+                var type = dev.behemothmoon.registry.ModCreatures.TYPES.get("valcorne").get();
+                java.util.Map<String, Integer> sexes = new java.util.TreeMap<>();
+                for (int k = 0; k < 12; k++) {
+                    var e = type.spawn(moon, egg, sp, new BlockPos((int) x + 30, y + 40, (int) z + 30 + k * 4), net.minecraft.world.entity.MobSpawnType.SPAWN_EGG, true, false);
+                    if (e != null) {
+                        sexes.merge(e.species().id, 1, Integer::sum);
+                        e.discard();
+                    }
+                }
+                log("farm life: 12 Valcornes from the egg: " + sexes);
+                command(server, "kill @e[type=behemothmoon:valcorne]");
+                command(server, String.format("summon behemothmoon:valcorne %.1f %d %.1f {Variant:\"male\",PersistenceRequired:1b}", x + 8, y, z + 9));
+                command(server, String.format("summon behemothmoon:valcorne %.1f %d %.1f {Variant:\"femelle\",PersistenceRequired:1b}", x + 10, y, z + 9));
+                sp.setGameMode(GameType.CREATIVE);
+                sp.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(dev.behemothmoon.registry.ValeFarm.FOURRAGE.get(), 16));
+            });
+            yaw = 0.0F;
+            pitch = 20.0F;
+            aiming = true;
+            return teleport(mc2, new Vec3(x + 9, y + 0.1, z)) ? 20 : 1;
+        });
+        double[] d0 = new double[1];
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                ServerPlayer sp = server.getPlayerList().getPlayers().get(0);
+                for (var v : moon.getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class, sp.getBoundingBox().inflate(30), e -> e.baseSpecies().id.equals("valcorne"))) {
+                    d0[0] = Math.max(d0[0], v.distanceTo(sp));
+                    log("farm life: " + v.species().id + " " + String.format("%.1f", v.distanceTo(sp)) + " blocks away, fodder in hand");
+                }
+            });
+            return 300;
+        });
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                ServerPlayer sp = server.getPlayerList().getPlayers().get(0);
+                for (var v : moon.getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class, sp.getBoundingBox().inflate(30), e -> e.baseSpecies().id.equals("valcorne"))) {
+                    log("farm life: after 15 s, " + v.species().id + " " + String.format("%.1f", v.distanceTo(sp)) + " blocks away (was up to "
+                            + String.format("%.1f", d0[0]) + ")");
+                    var res = v.mobInteract(sp, net.minecraft.world.InteractionHand.MAIN_HAND);
+                    log("farm life: fed " + v.species().id + " -> " + res + ", in love until " + v.loveUntil + " (now " + moon.getGameTime() + ")");
+                }
+            });
+            return 300;
+        });
+        STEPS.add(mc2 -> shot(mc2, "farm_valcorne_love"));
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                ServerPlayer sp = server.getPlayerList().getPlayers().get(0);
+                var all = moon.getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class, sp.getBoundingBox().inflate(30), e -> e.baseSpecies().id.equals("valcorne"));
+                java.util.Map<String, Integer> n = new java.util.TreeMap<>();
+                all.forEach(v -> n.merge(v.species().id, 1, Integer::sum));
+                int orbs = moon.getEntitiesOfClass(net.minecraft.world.entity.ExperienceOrb.class, sp.getBoundingBox().inflate(30)).size();
+                log("farm life: after 30 s: " + n + ", experience orbs " + orbs);
+                // a spawn egg used on an adult gives a calf
+                var adult = all.stream().filter(v -> !v.species().id.equals("valcorne_petit")).findFirst().orElse(null);
+                if (adult != null) {
+                    sp.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(dev.behemothmoon.registry.ModCreatures.SPAWN_EGGS.get("valcorne").get()));
+                    adult.mobInteract(sp, net.minecraft.world.InteractionHand.MAIN_HAND);
+                    long calves = moon.getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class, sp.getBoundingBox().inflate(30),
+                            e -> e.species().id.equals("valcorne_petit")).size();
+                    log("farm life: egg used on an adult -> calves now " + calves);
+                    // the experience of a kill by a player
+                    adult.hurt(sp.damageSources().playerAttack(sp), 1000.0F);
+                }
+            });
+            return 40;
+        });
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                ServerPlayer sp = server.getPlayerList().getPlayers().get(0);
+                var orbs = moon.getEntitiesOfClass(net.minecraft.world.entity.ExperienceOrb.class, sp.getBoundingBox().inflate(30));
+                log("farm life: after the kill, experience orbs " + orbs.size() + " worth " + orbs.stream().mapToInt(o -> o.getValue()).sum());
+            });
+            return shot(mc2, "farm_valcorne_calf");
+        });
+    }
+
     private static void farm(Minecraft mc) {
         MinecraftServer server = mc.getSingleplayerServer();
         int[] base = new int[3];
@@ -825,6 +1274,7 @@ public final class SkyShots {
             mc2.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
             return 1;
         });
+        farmLife(mc, x, y, z);
     }
 
     /** The den placed by the habitat plan (CI): its floor centre and its opening. */

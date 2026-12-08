@@ -97,4 +97,58 @@ public class BehemoonJei implements IModPlugin {
             BehemothMoon.LOGGER.warn("[Behemoon] JEI crafting stations failed: {}", t.toString());
         }
     }
+
+    /** v2.21.0 - for the test captures (SkyShots, plan jei): the running JEI, reached by reflection only. */
+    private static Object runtime;
+
+    @Override
+    public void onRuntimeAvailable(mezz.jei.api.runtime.IJeiRuntime jeiRuntime) {
+        runtime = jeiRuntime;
+    }
+
+    private static Object focus(ItemStack stack) throws Exception {
+        Class<?> rt = Class.forName("mezz.jei.api.runtime.IJeiRuntime");
+        Object helpers = rt.getMethod("getJeiHelpers").invoke(runtime);
+        Object ff = Class.forName("mezz.jei.api.helpers.IJeiHelpers").getMethod("getFocusFactory").invoke(helpers);
+        Class<?> role = Class.forName("mezz.jei.api.recipe.RecipeIngredientRole");
+        @SuppressWarnings({"unchecked", "rawtypes"})
+        Object input = Enum.valueOf((Class) role, "INPUT");
+        Object itemType = Class.forName("mezz.jei.api.constants.VanillaTypes").getField("ITEM_STACK").get(null);
+        return Class.forName("mezz.jei.api.recipe.IFocusFactory").getMethod("createFocus", role, Class.forName("mezz.jei.api.ingredients.IIngredientType"), Object.class)
+                .invoke(ff, input, itemType, stack);
+    }
+
+    /** Opens JEI's page of the uses of an item (the U key). */
+    public static boolean showUses(ItemStack stack) {
+        try {
+            Object gui = Class.forName("mezz.jei.api.runtime.IJeiRuntime").getMethod("getRecipesGui").invoke(runtime);
+            Class.forName("mezz.jei.api.runtime.IRecipesGui").getMethod("show", Class.forName("mezz.jei.api.recipe.IFocus")).invoke(gui, focus(stack));
+            return true;
+        } catch (Throwable t) {
+            BehothLog.warn("JEI show failed: " + t);
+            return false;
+        }
+    }
+
+    /** How many information pages JEI has for an item (its uses, U). */
+    public static int infoPages(ItemStack stack) {
+        try {
+            Object manager = Class.forName("mezz.jei.api.runtime.IJeiRuntime").getMethod("getRecipeManager").invoke(runtime);
+            Object type = Class.forName("mezz.jei.api.constants.RecipeTypes").getField("INFORMATION").get(null);
+            Object lookup = Class.forName("mezz.jei.api.recipe.IRecipeManager").getMethod("createRecipeLookup", Class.forName("mezz.jei.api.recipe.RecipeType"))
+                    .invoke(manager, type);
+            Class<?> lk = Class.forName("mezz.jei.api.recipe.IRecipeLookup");
+            lookup = lk.getMethod("limitFocus", java.util.Collection.class).invoke(lookup, java.util.List.of(focus(stack)));
+            return (int) ((java.util.stream.Stream<?>) lk.getMethod("get").invoke(lookup)).count();
+        } catch (Throwable t) {
+            BehothLog.warn("JEI lookup failed: " + t);
+            return -1;
+        }
+    }
+
+    private static final class BehothLog {
+        static void warn(String s) {
+            BehemothMoon.LOGGER.warn("[Behemoon] " + s);
+        }
+    }
 }

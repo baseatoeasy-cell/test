@@ -13,4 +13,7 @@ public interface IModPlugin {
 
     default void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
     }
+
+    default void onRuntimeAvailable(mezz.jei.api.runtime.IJeiRuntime jeiRuntime) {
+    }
 }

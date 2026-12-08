@@ -408,7 +408,7 @@ public class BehemoonCreature extends PathfinderMob {
     }
 
     @Override
-    protected boolean shouldDropExperience() {
+    public boolean shouldDropExperience() {
         return !(ValcorneLife.is(this) && ValcorneLife.young(this)) && super.shouldDropExperience();
     }
 

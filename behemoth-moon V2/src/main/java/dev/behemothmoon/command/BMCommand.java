@@ -450,8 +450,9 @@ public final class BMCommand {
                         new net.minecraft.world.phys.AABB(den).inflate(40.0, 24.0, 40.0), e -> e.baseSpecies().id.equals("dragon_de_jade")).isEmpty();
                 state = alive ? "home" : "away";
             }
+            String st = state;
             source.sendSuccess(() -> Component.translatable("behemothmoon.locate.dragon.found", coords, dist,
-                    Component.translatable("behemothmoon.locate.dragon." + state)), false);
+                    Component.translatable("behemothmoon.locate.dragon." + st)), false);
         }
         return dens.size();
     }
