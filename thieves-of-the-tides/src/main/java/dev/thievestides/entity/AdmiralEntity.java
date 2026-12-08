@@ -108,7 +108,7 @@ public class AdmiralEntity extends PathfinderMob {
     private static final EntityDataAccessor<Integer> DESK_MODE = SynchedEntityData.defineId(AdmiralEntity.class, EntityDataSerializers.INT);
     /** Narrower while about his desk (the gap between his seat and his desk is a block wide). */
     private static final EntityDataAccessor<Boolean> NARROW = SynchedEntityData.defineId(AdmiralEntity.class, EntityDataSerializers.BOOLEAN);
-    /** (08/12) On his inspection: down the stairs of his building (4 blocks high), a slimmer box (0.9 by 3.9). */
+    /** (08/12) On his inspection: down the stairs of his building (4 blocks high), a slimmer box (0.9 by 2.9). */
     private static final EntityDataAccessor<Boolean> SLIM = SynchedEntityData.defineId(AdmiralEntity.class, EntityDataSerializers.BOOLEAN);
     private final BossSpeech speech = new BossSpeech(SPEECH, SPEECH_AT, "admiral", new float[]{0.7F, PHASE2_AT, 0.2F},
             new String[]{"life70", "life40", "life20"}, 5);
@@ -503,7 +503,7 @@ public class AdmiralEntity extends PathfinderMob {
     private boolean walkTowards(BlockPos to) {
         double cx = to.getX() + 0.5, cz = to.getZ() + 0.5;
         double dx = cx - getX(), dz = cz - getZ(), h = dx * dx + dz * dz;
-        if (h < 0.3 * 0.3 && Math.abs(to.getY() - getY()) < 1.2) return true;
+        if (h < 0.5 * 0.5 && Math.abs(to.getY() - getY()) < 1.2) return true;
         if (h < inspectLast - 0.01) {
             inspectLast = h;
             inspectStuck = 0;
@@ -539,7 +539,7 @@ public class AdmiralEntity extends PathfinderMob {
     @Override
     public net.minecraft.world.entity.EntityDimensions getDimensions(net.minecraft.world.entity.Pose pose) {
         net.minecraft.world.entity.EntityDimensions d = super.getDimensions(pose);
-        if (entityData.get(SLIM)) return net.minecraft.world.entity.EntityDimensions.scalable(0.9F, 3.9F);
+        if (entityData.get(SLIM)) return net.minecraft.world.entity.EntityDimensions.scalable(0.9F, 2.9F);
         return entityData.get(NARROW) ? net.minecraft.world.entity.EntityDimensions.scalable(0.9F, d.height) : d;
     }
 

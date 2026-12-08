@@ -319,8 +319,9 @@ class Build:
         """(05/12, walked the whole way on 08/12) The Admiral's daily inspection, on foot from his desk: out of his
         office, down the stairs of the building to the main hall, out by the great door, round the courtyard (the
         training ground, the far side) and back the same way to his desk. The stairs and corridors are 4 blocks high
-        and the Admiral 4.6: on his inspection he walks with a slimmer box (0.9 by 3.9, AdmiralEntity.getDimensions),
-        his hat brushing the ceilings. Markers: route[adm,i] (every block of the way, 1 by 1 by 4 free, no lantern, chain
+        and the Admiral 4.6: on his inspection he walks with a slimmer box (0.9 by 2.9, AdmiralEntity.getDimensions:
+        a box of 3.9 caught on the ceiling of each flight as he went down it, AutoShot's trial of 08/12), his hat
+        brushing the ceilings. Markers: route[adm,i] (every block of the way, 1 by 1 by 4 free, no lantern, chain
         or candle in it) and
         inspect_exit (his desk's front, where it starts and ends)."""
         from collections import deque
@@ -336,8 +337,17 @@ class Build:
         for dy in range(1, 4):
             ok[:-dy] &= P[dy:]
         ok[-3:] = False
+        # (08/12) a floor to walk on: not his desk, his seat, a table, a chair, a bed, a barrel... (no climbing on the furniture)
+        floor = np.zeros(max(self.names) + 1, bool)
+        for k, v in self.names.items():
+            n = v.split("[")[0]
+            floor[k] = not pas[k] and not any(q in n for q in ("thieves_tides:", "cfm:", "table", "chair", "desk", "fence", "bed", "barrel",
+                                                                "lectern", "chest", "anvil", "bench", "stove", "smoker", "furnace", "bookshelf", "crate",
+                                                                "farmersdelight:", "supplementaries:", "pot", "cauldron", "lantern", "chain", "candle",
+                                                                "skeleton", "cobweb", "carpet", "button", "sign", "banner", "torch"))
+        F = floor[self.a]
         fl = np.zeros_like(P)
-        fl[1:] = ~P[:-1]
+        fl[1:] = F[:-1]
         ok &= fl
 
         def nb(c):
@@ -348,6 +358,8 @@ class Build:
                     continue
                 for dy in (0, 1, -1):
                     Y = y + dy
+                    # (his box is 2.9 high on his way: stepping down, his head passes over the lower block at the
+                    # height he leaves, which these 4 free blocks hold; the same stepping up)
                     if 0 <= Y < H - 4 and ok[Y, Z, X]:
                         yield (Y, Z, X)
                         break
