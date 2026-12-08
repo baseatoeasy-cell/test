@@ -772,17 +772,47 @@ public final class SkyShots {
                 log("farm: glide start with " + chest + " at " + mc2.player.blockPosition().toShortString() + " flying " + mc2.player.isFallFlying());
                 return 20;
             });
-            STEPS.add(mc2 -> shot(mc2, "plastron_glide_" + (ours ? "plastron" : "elytra")));
             STEPS.add(mc2 -> {
                 double d = Math.sqrt(Math.pow(mc2.player.getX() - gl[ours ? 0 : 3], 2) + Math.pow(mc2.player.getY() - gl[ours ? 1 : 4], 2)
                         + Math.pow(mc2.player.getZ() - gl[ours ? 2 : 5], 2));
                 log("farm: glide " + chest + ": " + String.format("%.2f", d) + " blocks in about 21 ticks, flying " + mc2.player.isFallFlying());
-                if (ours) {
-                    mc2.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
-                }
                 return 2;
             });
             if (ours) {
+                // the pictures: a short, low glide over the garden, where the world around is drawn
+                STEPS.add(mc2 -> {
+                    freeMotion = false;
+                    server.executeBlocking(() -> {
+                        ServerPlayer sp = server.getPlayerList().getPlayers().get(0);
+                        sp.getAbilities().flying = true;
+                        sp.onUpdateAbilities();
+                    });
+                    return teleport(mc2, new Vec3(x, y + 14, z - 30)) ? 60 : 1;
+                });
+                STEPS.add(mc2 -> {
+                    server.executeBlocking(() -> {
+                        ServerPlayer sp = server.getPlayerList().getPlayers().get(0);
+                        sp.getAbilities().flying = false;
+                        sp.onUpdateAbilities();
+                    });
+                    mc2.player.getAbilities().flying = false;
+                    freeMotion = true;
+                    return 3;
+                });
+                STEPS.add(mc2 -> {
+                    mc2.player.startFallFlying();
+                    mc2.player.connection.send(new net.minecraft.network.protocol.game.ServerboundPlayerCommandPacket(mc2.player,
+                            net.minecraft.network.protocol.game.ServerboundPlayerCommandPacket.Action.START_FALL_FLYING));
+                    return 6;
+                });
+                STEPS.add(mc2 -> {
+                    log("farm: low glide at " + mc2.player.blockPosition().toShortString() + " flying " + mc2.player.isFallFlying());
+                    return shot(mc2, "plastron_glide_plastron");
+                });
+                STEPS.add(mc2 -> {
+                    mc2.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
+                    return 2;
+                });
                 STEPS.add(mc2 -> shot(mc2, "plastron_glide_front"));
             }
             STEPS.add(mc2 -> {
