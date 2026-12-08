@@ -132,7 +132,7 @@ KINDS = {
     "papillon_des_voutes": {
         "ambient": ("Papillon des voûtes bat des ailes", "Vault Moth flutters", own("creature/papillon/flutter1", "creature/papillon/flutter2", volume=0.25, att=8)),
         "flutter": ("Ailes qui battent", "Wings beat", own("creature/papillon/flutter1", "creature/papillon/flutter2", volume=0.2, att=8)),
-        "sip": ("Papillon butine", "Vault Moth sips", mc(*rng("block/flowering_azalea/step", 1, 6), volume=0.25, pitch=1.3, att=8)),
+        "sip": ("Papillon butine", "Vault Moth sips", mc(*rng("block/azalea_leaves/step", 1, 5), volume=0.25, pitch=1.5, att=8)),
         "hurt": ("Papillon touché", "Vault Moth hurts", own("creature/papillon/flutter1", volume=0.5, pitch=1.4, att=10)),
         "death": ("Papillon tombe", "Vault Moth falls", mc(*rng("block/azalea_leaves/break", 1, 5), volume=0.6, pitch=1.2, att=10)),
     },

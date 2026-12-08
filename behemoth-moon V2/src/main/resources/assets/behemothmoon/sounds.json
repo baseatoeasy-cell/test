@@ -1766,39 +1766,33 @@
     "subtitle": "subtitles.behemothmoon.creature.papillon_des_voutes.sip",
     "sounds": [
       {
-        "name": "minecraft:block/flowering_azalea/step1",
+        "name": "minecraft:block/azalea_leaves/step1",
         "volume": 0.25,
-        "pitch": 1.3,
+        "pitch": 1.5,
         "attenuation_distance": 8
       },
       {
-        "name": "minecraft:block/flowering_azalea/step2",
+        "name": "minecraft:block/azalea_leaves/step2",
         "volume": 0.25,
-        "pitch": 1.3,
+        "pitch": 1.5,
         "attenuation_distance": 8
       },
       {
-        "name": "minecraft:block/flowering_azalea/step3",
+        "name": "minecraft:block/azalea_leaves/step3",
         "volume": 0.25,
-        "pitch": 1.3,
+        "pitch": 1.5,
         "attenuation_distance": 8
       },
       {
-        "name": "minecraft:block/flowering_azalea/step4",
+        "name": "minecraft:block/azalea_leaves/step4",
         "volume": 0.25,
-        "pitch": 1.3,
+        "pitch": 1.5,
         "attenuation_distance": 8
       },
       {
-        "name": "minecraft:block/flowering_azalea/step5",
+        "name": "minecraft:block/azalea_leaves/step5",
         "volume": 0.25,
-        "pitch": 1.3,
-        "attenuation_distance": 8
-      },
-      {
-        "name": "minecraft:block/flowering_azalea/step6",
-        "volume": 0.25,
-        "pitch": 1.3,
+        "pitch": 1.5,
         "attenuation_distance": 8
       }
     ]

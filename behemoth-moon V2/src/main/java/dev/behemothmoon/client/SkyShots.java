@@ -668,13 +668,14 @@ public final class SkyShots {
     // ------------------------------------------------------------------ v2.21.0: the Vale as it is generated
 
     /** Sounds heard by the client during the census (id -> count). */
-    static final java.util.Map<String, Integer> HEARD = new java.util.TreeMap<>();
-    static boolean listening;
+    static final java.util.Map<String, Integer> HEARD = new java.util.concurrent.ConcurrentSkipListMap<>();
+    static volatile boolean listening;
 
+    /** The sounds the world plays (the CI's client has no sound device: the server side is counted). */
     @SubscribeEvent
-    public static void onSound(net.minecraftforge.client.event.sound.PlaySoundEvent event) {
+    public static void onSound(net.minecraftforge.event.PlayLevelSoundEvent event) {
         if (listening && event.getSound() != null) {
-            HEARD.merge(event.getSound().getLocation().toString(), 1, Integer::sum);
+            HEARD.merge(event.getSound().get().getLocation().toString(), 1, Integer::sum);
         }
     }
 
@@ -732,6 +733,13 @@ public final class SkyShots {
         }
         STEPS.add(mc2 -> {
             server.executeBlocking(() -> health(server.getLevel(Behemoon.LEVEL), site));
+            // what the client sees (Jade reads it there)
+            java.util.Set<String> seen = new java.util.HashSet<>();
+            for (var e : mc2.level.entitiesForRendering()) {
+                if (e instanceof dev.behemothmoon.creature.BehemoonCreature c && seen.add(c.species().id)) {
+                    log("census client health: " + c.species().id + " " + Math.round(c.getHealth()) + "/" + Math.round(c.getMaxHealth()));
+                }
+            }
             log("census sounds by day: " + HEARD);
             HEARD.clear();
             return shot(mc2, "census_meadow");
@@ -824,14 +832,22 @@ public final class SkyShots {
                         + d.get(0).blockPosition().toShortString() + " hp " + Math.round(d.get(0).getHealth()) + "/" + Math.round(d.get(0).getMaxHealth())));
                 // the tree: is anything of it floating? logs with air under them below the trunk's foot
                 BlockPos c = BlockPos.containing(den[0]);
-                int floating = 0;
-                for (BlockPos q : BlockPos.betweenClosed(c.offset(-14, -2, -14), c.offset(14, 8, 14))) {
-                    if (moon.getBlockState(q).is(dev.behemothmoon.registry.BehemoonBlocks.JADE_LOG.get()) && moon.getBlockState(q.below()).isAir()
-                            && q.getY() < c.getY() + 3) {
+                int floating = 0, arches = 0;
+                for (BlockPos q : BlockPos.betweenClosed(c.offset(-14, -4, -14), c.offset(14, 6, 14))) {
+                    if (!moon.getBlockState(q).is(dev.behemothmoon.registry.BehemoonBlocks.JADE_LOG.get()) || !moon.getBlockState(q.below()).isAir()) {
+                        continue;
+                    }
+                    int gap = 0;
+                    while (gap < 12 && moon.getBlockState(q.below(gap + 1)).isAir()) {
+                        gap++;
+                    }
+                    if (gap >= 4) {
                         floating++;
+                    } else {
+                        arches++;
                     }
                 }
-                log("census den tree: logs over air near the foot " + floating);
+                log("census den tree: root/foot logs 4+ blocks over the void " + floating + ", low arches " + arches);
             });
             return shot(mc2, "census_den");
         });
@@ -883,36 +899,89 @@ public final class SkyShots {
                 return 400;
             });
         }
+        // their goods: a sip at a flowering vine, a rub against a rock (the delays cleared for the test)
+        STEPS.add(mc2 -> {
+            if (cave[0] != null) {
+                server.executeBlocking(() -> {
+                    ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                    command(server, "effect give @a minecraft:night_vision 600 0 true");
+                    int sip = 0, rub = 0;
+                    for (var e : moon.getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class, new net.minecraft.world.phys.AABB(cave[0], cave[0]).inflate(48))) {
+                        if (e.species().id.equals("papillon_des_voutes") && e.clip().equals("papillon.perche")) {
+                            e.goodsNext[0] = 0L;
+                            e.play("papillon.butinage", false);
+                            sip++;
+                        } else if (e.species().id.equals("mousselet_des_corniches") && dev.behemothmoon.creature.CreatureBrain.flankRock(e) != null) {
+                            e.goodsNext[0] = 0L;
+                            e.play("mousselet.frottement", false);
+                            rub++;
+                        }
+                    }
+                    log("census cave goods: " + sip + " papillons sip, " + rub + " mousselets rub");
+                });
+            }
+            return 60;
+        });
+        STEPS.add(mc2 -> {
+            if (cave[0] != null) {
+                server.executeBlocking(() -> {
+                    ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                    int flakes = 0, moss = 0;
+                    for (var it : moon.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(cave[0], cave[0]).inflate(48))) {
+                        if (it.getItem().is(dev.behemothmoon.registry.ValeFarm.PAILLETTE.get())) {
+                            flakes++;
+                        } else if (it.getItem().is(dev.behemothmoon.registry.ValeFarm.MOUSSE_DOUCE.get())) {
+                            moss++;
+                        }
+                    }
+                    log("census cave goods: paillettes on the ground " + flakes + ", mousses douces " + moss);
+                });
+            }
+            return 1;
+        });
         for (String who : new String[]{"papillon_des_voutes", "mousselet_des_corniches"}) {
-            STEPS.add(mc2 -> {
-                Vec3[] p = {null};
-                if (cave[0] != null) {
-                    server.executeBlocking(() -> {
-                        ServerLevel moon = server.getLevel(Behemoon.LEVEL);
-                        var list = moon.getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class,
-                                new net.minecraft.world.phys.AABB(cave[0], cave[0]).inflate(48), e -> e.species().id.equals(who));
-                        for (var e : list) {
-                            log("census " + who + " at " + e.blockPosition().toShortString() + " clip " + e.clip() + " pitch " + Math.round(e.bodyPitch())
-                                    + " on " + moon.getBlockState(e.blockPosition()).getBlock());
-                        }
-                        if (!list.isEmpty()) {
-                            var e = list.get(0);
-                            // a still camera 2.5 blocks from it, facing it
-                            Vec3 eye = e.position().add(e.getLookAngle().multiply(1, 0, 1).normalize().scale(2.5)).add(0, 0.6, 0);
-                            p[0] = eye;
-                            Vec3 d = e.position().add(0, 0.2, 0).subtract(eye);
-                            yaw = (float) (Mth.atan2(d.z, d.x) * (180.0 / Math.PI)) - 90.0F;
-                            pitch = (float) -(Mth.atan2(d.y, Math.sqrt(d.x * d.x + d.z * d.z)) * (180.0 / Math.PI));
-                        }
-                    });
-                }
-                if (p[0] == null) {
-                    log("census: no " + who + " to show");
-                    return 1;
-                }
-                return teleport(mc2, p[0]) ? 60 : 1;
-            });
-            STEPS.add(mc2 -> shot(mc2, "census_" + who));
+            for (int nth = 0; nth < 2; nth++) {
+                int which = nth;
+                STEPS.add(mc2 -> {
+                    Vec3[] p = {null};
+                    if (cave[0] != null) {
+                        server.executeBlocking(() -> {
+                            ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                            var list = moon.getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class,
+                                    new net.minecraft.world.phys.AABB(cave[0], cave[0]).inflate(48), e -> e.species().id.equals(who));
+                            if (which == 0) {
+                                for (var e : list) {
+                                    log("census " + who + " at " + e.blockPosition().toShortString() + " clip " + e.clip() + " pitch " + Math.round(e.bodyPitch())
+                                            + " in " + moon.getBlockState(e.blockPosition()).getBlock() + " on " + moon.getBlockState(e.blockPosition().below()).getBlock());
+                                }
+                            }
+                            if (list.size() > which) {
+                                var e = list.get(which);
+                                Vec3 c = e.position().add(0, e.getBbHeight() * 0.5, 0);
+                                // a still camera 2 blocks off, on a side with a clear view of it
+                                for (int a = 0; a < 16 && p[0] == null; a++) {
+                                    double ang = a * Math.PI / 8 + e.getYRot() * Math.PI / 180.0 + Math.PI / 2;
+                                    Vec3 eye = c.add(Math.cos(ang) * 2.2, 0.5, Math.sin(ang) * 2.2);
+                                    if (moon.getBlockState(BlockPos.containing(eye)).isAir()
+                                            && moon.clip(new net.minecraft.world.level.ClipContext(eye, c, net.minecraft.world.level.ClipContext.Block.COLLIDER,
+                                            net.minecraft.world.level.ClipContext.Fluid.NONE, e)).getType() == net.minecraft.world.phys.HitResult.Type.MISS) {
+                                        p[0] = eye.subtract(0, 1.62, 0);
+                                        Vec3 d = c.subtract(eye);
+                                        yaw = (float) (Mth.atan2(d.z, d.x) * (180.0 / Math.PI)) - 90.0F;
+                                        pitch = (float) -(Mth.atan2(d.y, Math.sqrt(d.x * d.x + d.z * d.z)) * (180.0 / Math.PI));
+                                    }
+                                }
+                            }
+                        });
+                    }
+                    if (p[0] == null) {
+                        log("census: no " + who + " (" + which + ") to show");
+                        return 1;
+                    }
+                    return teleport(mc2, p[0]) ? 40 : 1;
+                });
+                STEPS.add(mc2 -> shot(mc2, "census_" + who + "_" + which));
+            }
         }
         STEPS.add(mc2 -> {
             log("census sounds in the cave: " + HEARD);
