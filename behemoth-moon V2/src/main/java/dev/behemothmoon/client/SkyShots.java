@@ -69,6 +69,7 @@ public final class SkyShots {
     private static int idle;
     private static float yaw, pitch;
     private static boolean aiming;
+    private static boolean freeMotion;
     /** A step that waits for something sets this: it runs again on the next tick, without waiting frames. */
     private static boolean polling;
     private static long started;
@@ -757,10 +758,8 @@ public final class SkyShots {
                     sp.onUpdateAbilities();
                 });
                 mc2.player.getAbilities().flying = false;
-                // free the body (aim() holds it still every frame): face south, nose 15 degrees down
-                aiming = false;
-                mc2.player.setYRot(0.0F);
-                mc2.player.setXRot(15.0F);
+                // keep the view fixed (south, nose 15 degrees down) but let the body move
+                freeMotion = true;
                 return 6;
             });
             STEPS.add(mc2 -> {
@@ -786,6 +785,11 @@ public final class SkyShots {
             if (ours) {
                 STEPS.add(mc2 -> shot(mc2, "plastron_glide_front"));
             }
+            STEPS.add(mc2 -> {
+                freeMotion = false;
+                mc2.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
+                return 1;
+            });
         }
         STEPS.add(mc2 -> {
             mc2.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
@@ -1458,7 +1462,9 @@ public final class SkyShots {
         mc.player.yHeadRotO = yaw;
         mc.player.yBodyRot = yaw;
         mc.player.yBodyRotO = yaw;
-        mc.player.setDeltaMovement(Vec3.ZERO);
+        if (!freeMotion) {
+            mc.player.setDeltaMovement(Vec3.ZERO);
+        }
     }
 
     private static int shot(Minecraft mc, String name) {
