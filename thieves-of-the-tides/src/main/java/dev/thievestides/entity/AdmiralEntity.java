@@ -185,11 +185,33 @@ public class AdmiralEntity extends PathfinderMob {
         goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 20.0F));
         goalSelector.addGoal(8, new RandomLookAroundGoal(this));
         // whoever strikes him (never the Navy's own), then the pirates, the Lord, the Navy's outlaws
-        targetSelector.addGoal(1, new HurtByTargetGoal(this, NavyEntity.class, AdmiralEntity.class));
-        targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, PirateEntity.class, 10, true, false, e -> !calm));
-        targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, SeaLordEntity.class, 10, true, false, e -> !calm));
-        targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false,
-                e -> !calm && e instanceof Player p && !p.isCreative() && !p.isSpectator() && outlaw(p)));
+        // (08/12) once he has a foe he keeps it: out of sight (up a flight, round a corner) for minutes, and as far as 128
+        // blocks; he only lets go when the foe is gone far away (or dead)
+        targetSelector.addGoal(1, stubborn(new HurtByTargetGoal(this, NavyEntity.class, AdmiralEntity.class) {
+            @Override
+            protected double getFollowDistance() {
+                return KEEP;
+            }
+        }));
+        targetSelector.addGoal(2, stubborn(new NearestAttackableTargetGoal<>(this, PirateEntity.class, 10, true, false, e -> !calm) {
+            @Override
+            protected double getFollowDistance() {
+                return getTarget() != null ? KEEP : super.getFollowDistance();
+            }
+        }));
+        targetSelector.addGoal(2, stubborn(new NearestAttackableTargetGoal<>(this, SeaLordEntity.class, 10, true, false, e -> !calm) {
+            @Override
+            protected double getFollowDistance() {
+                return getTarget() != null ? KEEP : super.getFollowDistance();
+            }
+        }));
+        targetSelector.addGoal(3, stubborn(new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false,
+                e -> !calm && e instanceof Player p && !p.isCreative() && !p.isSpectator() && outlaw(p)) {
+            @Override
+            protected double getFollowDistance() {
+                return getTarget() != null ? KEEP : super.getFollowDistance();
+            }
+        }));
     }
 
     private static boolean outlaw(Player p) {
@@ -367,11 +389,13 @@ public class AdmiralEntity extends PathfinderMob {
         }
         if (a >= 0 || foe != null || drawn() || isPassenger()) {
             deskQuiet = 0;
+            homeStep = -1;
             return;
         }
         // calm, the sword put away: back to his desk (not while on his inspection)
         if (inspecting()) {
             deskQuiet = 0;
+            homeStep = -1;
             return;
         }
         if (++deskQuiet < 60) return;
@@ -381,7 +405,10 @@ public class AdmiralEntity extends PathfinderMob {
             return;
         }
         double d = position().distanceToSqr(front);
-        if (d > 64 * 64) return;                               // too far: he does not know the way back
+        // (08/12) away from his office (after a fight down the stairs, in the hall, in the courtyard): home by the way of
+        // his inspection, block by block (both its ends are before his desk)
+        if (d > 3.0 * 3.0 && homeward()) return;
+        if (d > 64 * 64) return;                               // too far, and off his way: he does not know the way back
         if (d > 0.35 * 0.35) {
             if (tickCount % 10 == 0 || getNavigation().isDone()) getNavigation().moveTo(front.x, front.y, front.z, 0.8);
             if (d < 1.2 * 1.2 && getNavigation().isDone()) moveTo(front.x, front.y, front.z, getYRot(), 0.0F);
@@ -424,7 +451,6 @@ public class AdmiralEntity extends PathfinderMob {
         if (step > 0) {
             if (isPassenger()) stopRiding();
             entityData.set(DESK_MODE, DESK_NONE);
-            entityData.set(SLIM, true);
             place(inspectWay.get(inspectStep));
         }
         inspectWait = 0;
@@ -439,9 +465,14 @@ public class AdmiralEntity extends PathfinderMob {
      * (NavyEntity.SaluteGoal). A fight first, then he goes on. Only a man stuck for a long while is helped on, out of sight.
      */
     private void inspectTick() {
-        // his own size back as soon as there is room for it (at rest, or to fight)
-        boolean rest = inspectPhase == 0 || getTarget() != null;
-        if (rest && entityData.get(SLIM) && tickCount % 10 == 0 && level().noCollision(this, unslimmed().makeBoundingBox(position()))) entityData.set(SLIM, false);
+        // (08/12) under a roof (his office, the stairs, the halls: 4 or 5 blocks high) his box is 0.9 by 2.9, for his
+        // way and for a fight alike (in a fight he followed a foe down the stairs and stuck there); out under the sky,
+        // his own size back as soon as there is room for it
+        if (tickCount % 10 == 0) {
+            boolean roofed = !level().canSeeSky(BlockPos.containing(getX(), getY() + 1.0, getZ()));
+            if (roofed && !entityData.get(SLIM)) entityData.set(SLIM, true);
+            else if (!roofed && entityData.get(SLIM) && level().noCollision(this, unslimmed().makeBoundingBox(position()))) entityData.set(SLIM, false);
+        }
         if (inspectPhase == 0 || deathTime > 0) return;
         if (getTarget() != null || action() >= 0) return;          // a fight first; then he goes on
         if (inspectWay.isEmpty()) {
@@ -455,7 +486,6 @@ public class AdmiralEntity extends PathfinderMob {
             return;
         }
         if (isPassenger()) return;
-        if (!entityData.get(SLIM)) entityData.set(SLIM, true);
         if (inspectStep >= inspectWay.size()) {
             // back before his desk: he sits down again (deskTick)
             inspectPhase = 0;
@@ -466,6 +496,27 @@ public class AdmiralEntity extends PathfinderMob {
         // (08/12) block by block along his way (every block of it, worked out in the plan with room for him): no path to
         // find, no detour, no corner to catch on
         BlockPos to = inspectWay.get(inspectStep);
+        if (distanceToSqr(Vec3.atBottomCenterOf(to)) > 3.0 * 3.0) {
+            // off his way (a fight took him elsewhere): back to the nearest block of it, and on from there
+            int best = inspectStep;
+            double bd = Double.MAX_VALUE;
+            for (int i = 0; i < inspectWay.size(); i++) {
+                double dd = distanceToSqr(Vec3.atBottomCenterOf(inspectWay.get(i)));
+                if (dd < bd) {
+                    bd = dd;
+                    best = i;
+                }
+            }
+            if (bd > 2.5 * 2.5) {
+                BlockPos c = inspectWay.get(best);
+                if (tickCount % 20 == 0 || getNavigation().isDone()) getNavigation().moveTo(c.getX() + 0.5, c.getY(), c.getZ() + 0.5, 1.0);
+                return;
+            }
+            inspectStep = best;
+            to = inspectWay.get(inspectStep);
+            inspectStuck = 0;
+            inspectLast = Double.MAX_VALUE;
+        }
         if (walkTowards(to)) {
             inspectStep++;
             inspectStuck = 0;
@@ -474,6 +525,51 @@ public class AdmiralEntity extends PathfinderMob {
             place(to);
             inspectStuck = 0;
         }
+    }
+
+    /** On his way home (the block of his inspection's way he is making for, and which way along it), -1: not. */
+    private int homeStep = -1, homeDir;
+
+    /** A step home along the way of his inspection; false when he is off it (too far) or at its end, before his desk. */
+    private boolean homeward() {
+        java.util.List<BlockPos> way = inspectWay;
+        if (way.isEmpty()) return false;
+        if (homeStep < 0 || homeStep >= way.size()) {
+            int best = -1;
+            double bd = Double.MAX_VALUE;
+            for (int i = 0; i < way.size(); i++) {
+                double dd = distanceToSqr(Vec3.atBottomCenterOf(way.get(i)));
+                if (dd < bd) {
+                    bd = dd;
+                    best = i;
+                }
+            }
+            if (best < 0 || bd > 48.0 * 48.0) return false;
+            if (bd > 2.5 * 2.5) {
+                // to his way first
+                BlockPos c = way.get(best);
+                if (tickCount % 20 == 0 || getNavigation().isDone()) getNavigation().moveTo(c.getX() + 0.5, c.getY(), c.getZ() + 0.5, 1.0);
+                return true;
+            }
+            homeStep = best;
+            homeDir = best < way.size() / 2 ? -1 : 1;              // to the nearer end
+            inspectStuck = 0;
+            inspectLast = Double.MAX_VALUE;
+        }
+        BlockPos to = way.get(homeStep);
+        if (walkTowards(to)) {
+            homeStep += homeDir;
+            inspectStuck = 0;
+            inspectLast = Double.MAX_VALUE;
+            if (homeStep < 0 || homeStep >= way.size()) {
+                homeStep = -1;
+                return false;                                       // before his desk
+            }
+        } else if (inspectStuck > 200 && unseen()) {
+            place(to);
+            inspectStuck = 0;
+        }
+        return true;
     }
 
     /** No help on his way (AutoShot's trial of the inspection: where he would be stuck, it says so). */
@@ -1165,6 +1261,14 @@ public class AdmiralEntity extends PathfinderMob {
     }
 
     /** His next move when none is playing: the draw, the Fangs up close, his fire moves at range, or he closes in. */
+    /** How far a foe must get from him for him to let go (08/12). */
+    private static final double KEEP = 128.0;
+
+    private static <T extends net.minecraft.world.entity.ai.goal.target.TargetGoal> T stubborn(T goal) {
+        goal.setUnseenMemoryTicks(20 * 60 * 5);
+        return goal;
+    }
+
     private class FightGoal extends Goal {
         private int repath;
 

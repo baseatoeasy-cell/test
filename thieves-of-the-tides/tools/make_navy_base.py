@@ -202,6 +202,9 @@ class Build:
             for z in range(29, 37):
                 if self.name(x, y, z) != "minecraft:air":
                     continue
+                below = self.name(x, y - 1, z)
+                if any(k in below for k in ("stairs", "slab", "trapdoor", "air")):
+                    continue                                   # (08/12) never on a step: the stairs up from below end here
                 border = x in (70, 82) or z in (29, 36)
                 self.set(x, y, z, "minecraft:yellow_carpet" if border else "minecraft:blue_carpet")
         # two chairs for his visitors, before the desk: the mod's own (players and the crews sit on them), facing him

@@ -285,6 +285,108 @@ public final class AutoShot {
         log("trial: the Admiral at " + a.blockPosition() + ", way of " + way.size() + " blocks; to his desk first");
     }
 
+    /**
+     * (08/12) The fights of the trial, as Alexandre fought him: a pirate (who does not fight back nor die) in his office,
+     * then down the stairs in the main hall (he must follow, and not lose him), back up in the office, gone (he must go
+     * back to his seat); again in his office, in the hall, gone there (home up the stairs, to his seat). Each step logged;
+     * a step not done in time is a FIGHT failure in the report.
+     */
+    private static final String[] STAGES = {"office", "hall", "office", "home", "office", "hall", "home"};
+    private int trialStage = -1, trialStageAt;
+    private boolean trialLost;
+
+    private void fightTrial(MinecraftServer server) {
+        var a = trialAdm;
+        if (trialStage < 0 || trialStageAt < 0) {
+            trialStage++;
+            if (trialStage >= STAGES.length) {
+                log("trial: fights over; the inspection starts");
+                server.execute(() -> a.startInspection(0));
+                state = 9;
+                trialTicks = 0;
+                trialLastStep = -1;
+                return;
+            }
+            trialStageAt = trialTicks;
+            trialLost = false;
+            String st = STAGES[trialStage];
+            server.execute(() -> {
+                ServerLevel level = server.overworld();
+                java.util.List<BlockPos> way = a.inspectWay();
+                if (st.equals("home")) {
+                    if (trialFoe != null) trialFoe.discard();
+                    trialFoe = null;
+                    return;
+                }
+                BlockPos at = way.get(0).offset(-6, 0, 6);
+                if (st.equals("hall")) {
+                    for (BlockPos p : way) if (p.getY() <= way.get(0).getY() - 34) {
+                        at = p;
+                        break;
+                    }
+                }
+                if (trialFoe == null || !trialFoe.isAlive()) {
+                    var pirate = ThievesTides.PIRATE.get().create(level);
+                    pirate.setNoAi(true);
+                    pirate.setPersistenceRequired();
+                    pirate.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(1000000.0);
+                    pirate.setHealth(pirate.getMaxHealth());
+                    pirate.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 0.0F, 0.0F);
+                    level.addFreshEntity(pirate);
+                    trialFoe = pirate;
+                } else {
+                    trialFoe.teleportTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5);
+                }
+            });
+            log("trial: FIGHT stage " + trialStage + " (" + st + ") at tick " + trialTicks);
+            return;
+        }
+        if ((trialTicks - trialStageAt) % 20 != 0 || trialTicks - trialStageAt < 20) return;
+        int t = trialTicks - trialStageAt;
+        String st = STAGES[trialStage];
+        if (st.equals("home")) {
+            if (a.isPassenger()) {
+                log("trial: FIGHT stage " + trialStage + " (home): back in his seat after " + t + " ticks");
+                trialStageAt = -1;
+            } else if (t >= 1800) {
+                String msg = "FIGHT stage " + trialStage + " (home): not back in his seat in 90 s: at " + String.format("%.2f %.2f %.2f", a.getX(), a.getY(), a.getZ())
+                        + ", box " + a.getBbWidth() + "x" + a.getBbHeight() + ", desk mode " + a.deskMode() + ", target " + a.getTarget();
+                log("trial: " + msg);
+                trialReport.add(msg);
+                trialStucks++;
+                server.execute(() -> a.teleportTo(a.inspectWay().get(0).getX() + 0.5, a.inspectWay().get(0).getY(), a.inspectWay().get(0).getZ() + 0.5));
+                trialStageAt = -1;
+            }
+            return;
+        }
+        var foe = trialFoe;
+        if (foe == null) return;
+        server.execute(() -> {
+            foe.setHealth(foe.getMaxHealth());
+            foe.clearFire();
+        });
+        if (a.getTarget() != foe && !trialLost && t >= 100) {
+            trialLost = true;
+            String msg = "FIGHT stage " + trialStage + " (" + st + "): his foe is not his target (" + a.getTarget() + ") at " + a.blockPosition();
+            log("trial: " + msg);
+            trialReport.add(msg);
+            trialStucks++;
+        }
+        double d = a.distanceTo(foe);
+        if (d < 4.5) {
+            log("trial: FIGHT stage " + trialStage + " (" + st + "): at his foe after " + t + " ticks");
+            trialStageAt = -1;
+        } else if (t >= 1200) {
+            String msg = "FIGHT stage " + trialStage + " (" + st + "): not at his foe in 60 s: at " + String.format("%.2f %.2f %.2f", a.getX(), a.getY(), a.getZ())
+                    + ", foe at " + foe.blockPosition() + ", distance " + String.format("%.1f", d) + ", box " + a.getBbWidth() + "x" + a.getBbHeight()
+                    + ", action " + a.action() + ", target " + (a.getTarget() == foe ? "his foe" : String.valueOf(a.getTarget())) + ", navigation done " + a.getNavigation().isDone();
+            log("trial: " + msg);
+            trialReport.add(msg);
+            trialStucks++;
+            trialStageAt = -1;
+        }
+    }
+
     private void trialTick(Minecraft mc) throws Exception {
         trialTicks++;
         MinecraftServer server = mc.getSingleplayerServer();
@@ -298,67 +400,14 @@ public final class AutoShot {
                 return;
             }
             if (trialTicks < 440 && !trialAdm.isPassenger()) return;
-            log("trial: seated " + trialAdm.isPassenger() + " after " + trialTicks + " ticks; a foe in his office");
-            // (08/12) a fight from his desk first: a foe at the far side of his office (an armour stand, 6 blocks off)
-            server.execute(() -> {
-                ServerLevel level = server.overworld();
-                BlockPos at = trialAdm.inspectWay().get(0).offset(-6, 0, 6);
-                trialFoe = net.minecraft.world.entity.EntityType.ARMOR_STAND.create(level);
-                trialFoe.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 0.0F, 0.0F);
-                level.addFreshEntity(trialFoe);
-                trialAdm.setTarget(trialFoe);
-            });
+            log("trial: seated " + trialAdm.isPassenger() + " after " + trialTicks + " ticks; the fights start");
             state = 10;
             trialTicks = 0;
+            trialStage = -1;
             return;
         }
         if (state == 10) {
-            // up, round his desk, at his foe (or it is gone: struck down); then, the foe gone, back to his seat
-            if (trialTicks < 20) return;                               // the foe is set on the server thread
-            if (trialTicks == 20 && trialFoe == null) log("trial: FIGHT: no foe was set");
-            if (trialFoe != null && trialTicks % 20 != 0) return;
-            if (trialFoe != null) {
-                double d = trialAdm.distanceTo(trialFoe);
-                if (trialFoe.isRemoved() || !trialFoe.isAlive() || d < 4.0) {
-                    log("trial: FIGHT reached his foe after " + trialTicks + " ticks (distance " + String.format("%.1f", d) + ")");
-                    var foe = trialFoe;
-                    server.execute(() -> {
-                        foe.discard();
-                        trialAdm.setTarget(null);
-                    });
-                    trialFoe = null;
-                    trialSince = trialTicks;
-                } else if (trialTicks >= 400) {
-                    String msg = "FIGHT: never reached his foe in 20 s: at " + String.format("%.2f %.2f %.2f", trialAdm.getX(), trialAdm.getY(), trialAdm.getZ())
-                            + ", foe at " + trialFoe.blockPosition() + ", distance " + String.format("%.1f", d) + ", action " + trialAdm.action()
-                            + ", box " + trialAdm.getBbWidth() + "x" + trialAdm.getBbHeight() + ", navigation done " + trialAdm.getNavigation().isDone();
-                    log("trial: " + msg);
-                    trialReport.add(msg);
-                    trialStucks++;
-                    var foe = trialFoe;
-                    server.execute(() -> {
-                        foe.discard();
-                        trialAdm.setTarget(null);
-                    });
-                    trialFoe = null;
-                    trialSince = trialTicks;
-                }
-                return;
-            }
-            if (trialFoe != null) return;
-            if (!trialAdm.isPassenger() && trialTicks - trialSince < 900) return;
-            if (!trialAdm.isPassenger()) {
-                String msg = "FIGHT: not back in his seat 45 s after the fight: at " + trialAdm.blockPosition() + ", desk mode " + trialAdm.deskMode();
-                log("trial: " + msg);
-                trialReport.add(msg);
-                trialStucks++;
-            } else {
-                log("trial: back in his seat " + (trialTicks - trialSince) + " ticks after the fight; the inspection starts");
-            }
-            server.execute(() -> trialAdm.startInspection(0));
-            state = 9;
-            trialTicks = 0;
-            trialLastStep = -1;
+            fightTrial(server);
             return;
         }
         var a = trialAdm;
