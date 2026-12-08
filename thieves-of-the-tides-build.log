@@ -1,0 +1,64 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.8/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Task :compileJava
+[22:15:15] [main/INFO]: Writing debug log file accesstransform.log
+[22:15:15] [main/INFO]: Access Transformer processor running version 8.2.14
+[22:15:15] [main/INFO]: Command line arguments [--inJar, /home/runner/work/test/test/thieves-of-the-tides/build/fg_cache/net/minecraftforge/forge/1.20.1-47.4.0/forge-1.20.1-47.4.0-injected.jar, --outJar, /home/runner/work/test/test/thieves-of-the-tides/build/fg_cache/net/minecraftforge/forge/1.20.1-47.4.0_mapped_official_1.20.1/forge-1.20.1-47.4.0_mapped_official_1.20.1.jar, --logFile, accesstransform.log, --atFile, /home/runner/work/test/test/thieves-of-the-tides/src/main/resources/META-INF/accesstransformer.cfg, --atFile, /home/runner/work/test/test/thieves-of-the-tides/build/_atJar_4/parent_at.cfg]
+[22:15:15] [main/INFO]: Reading from /home/runner/work/test/test/thieves-of-the-tides/build/fg_cache/net/minecraftforge/forge/1.20.1-47.4.0/forge-1.20.1-47.4.0-injected.jar
+[22:15:15] [main/INFO]: Writing to /home/runner/work/test/test/thieves-of-the-tides/build/fg_cache/net/minecraftforge/forge/1.20.1-47.4.0_mapped_official_1.20.1/forge-1.20.1-47.4.0_mapped_official_1.20.1.jar
+[22:15:15] [main/INFO]: Transformer file /home/runner/work/test/test/thieves-of-the-tides/src/main/resources/META-INF/accesstransformer.cfg
+[22:15:15] [main/INFO]: Transformer file /home/runner/work/test/test/thieves-of-the-tides/build/_atJar_4/parent_at.cfg
+[22:15:15] [main/WARN]: Found existing output jar /home/runner/work/test/test/thieves-of-the-tides/build/fg_cache/net/minecraftforge/forge/1.20.1-47.4.0_mapped_official_1.20.1/forge-1.20.1-47.4.0_mapped_official_1.20.1.jar, overwriting
+[22:15:20] [main/INFO]: JAR transformation complete /home/runner/work/test/test/thieves-of-the-tides/build/fg_cache/net/minecraftforge/forge/1.20.1-47.4.0_mapped_official_1.20.1/forge-1.20.1-47.4.0_mapped_official_1.20.1.jar
+Creating SRG -> MCP TSRG
+/home/runner/work/test/test/thieves-of-the-tides/src/main/java/dev/thievestides/entity/NavyEntity.java:326: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+            item = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation(one.trim()));
+                                                                                ^
+/home/runner/work/test/test/thieves-of-the-tides/src/main/java/dev/thievestides/client/ShipRenderer.java:55: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+    private static final ResourceLocation WHITE = new ResourceLocation("textures/misc/white.png");
+                                                  ^
+/home/runner/work/test/test/thieves-of-the-tides/src/main/java/dev/thievestides/world/NavyBasePiece.java:201: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+                net.minecraft.world.item.Item item = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(new ResourceLocation(a[1].trim()));
+                                                                                                              ^
+/home/runner/work/test/test/thieves-of-the-tides/src/main/java/dev/thievestides/world/NavyBasePiece.java:212: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+                        net.minecraft.core.registries.Registries.PAINTING_VARIANT, new ResourceLocation(a[0].trim())));
+                                                                                   ^
+/home/runner/work/test/test/thieves-of-the-tides/src/main/java/dev/thievestides/ThievesTides.java:346: warning: [removal] get() in FMLJavaModLoadingContext has been deprecated and marked for removal
+        IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
+                                                   ^
+/home/runner/work/test/test/thieves-of-the-tides/src/main/java/dev/thievestides/ThievesTides.java:360: warning: [removal] get() in ModLoadingContext has been deprecated and marked for removal
+        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, PiratesConfig.SPEC);
+                         ^
+/home/runner/work/test/test/thieves-of-the-tides/src/main/java/dev/thievestides/ThievesTides.java:392: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        return new ResourceLocation(MODID, path);
+               ^
+/home/runner/work/test/test/thieves-of-the-tides/src/main/java/dev/thievestides/ship/LordLoot.java:93: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+            Item item = ForgeRegistries.ITEMS.getValue(new ResourceLocation(id));
+                                                       ^
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: /home/runner/work/test/test/thieves-of-the-tides/src/main/java/dev/thievestides/ThievesTides.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+8 warnings
+
+> Task :processResources
+> Task :classes
+> Task :jar
+> Task :downloadMcpConfig
+> Task :extractSrg
+> Task :createMcpToSrg
+> Task :reobfJar
+> Task :jarJar SKIPPED
+> Task :reobfJarJar SKIPPED
+> Task :assemble
+> Task :compileTestJava NO-SOURCE
+> Task :processTestResources NO-SOURCE
+> Task :testClasses UP-TO-DATE
+> Task :test NO-SOURCE
+> Task :check UP-TO-DATE
+> Task :build
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796768089301.json
+
+BUILD SUCCESSFUL in 1m 20s
+7 actionable tasks: 7 executed

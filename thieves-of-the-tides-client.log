@@ -1,0 +1,506 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.8/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :downloadMcpConfig
+> Task :extractSrg UP-TO-DATE
+> Task :createSrgToMcp UP-TO-DATE
+> Task :downloadMCMeta UP-TO-DATE
+> Task :downloadAssets UP-TO-DATE
+> Task :extractNatives UP-TO-DATE
+> Task :makeSrcDirs
+> Task :prepareRuns
+> Task :prepareRunClient
+> Task :prepareRunClientCompile UP-TO-DATE
+
+> Task :runClient
+2026-12-08 22:20:07,076 main WARN Advanced terminal features are not available in this environment
+[22:20:07] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeclientuserdev, --version, MOD_DEV, --assetIndex, 5, --assetsDir, /home/runner/.gradle/caches/forge_gradle/assets, --gameDir, ., --fml.forgeVersion, 47.4.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412]
+[22:20:07] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1020-azure
+[22:20:07] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file /home/runner/work/test/test/thieves-of-the-tides/run/config/fml.toml is not correct. Correcting
+[22:20:07] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowHeight] was corrected from null to 480
+[22:20:07] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [versionCheck] was corrected from null to true
+[22:20:07] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowFBScale] was corrected from null to 1
+[22:20:07] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowProvider] was corrected from null to fmlearlywindow
+[22:20:07] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowWidth] was corrected from null to 854
+[22:20:07] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowMaximized] was corrected from null to false
+[22:20:07] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [defaultConfigPath] was corrected from null to defaultconfigs
+[22:20:07] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [disableOptimizedDFU] was corrected from null to true
+[22:20:07] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[22:20:07] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowLogHelpMessage] was corrected from null to true
+[22:20:07] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [maxThreads] was corrected from null to -1
+[22:20:07] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[22:20:07] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[22:20:07] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because splash screen is disabled
+[22:20:07] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/home/runner/.gradle/caches/modules-2/files-2.1/org.spongepowered/mixin/0.8.5/9d1c0c3a304ae6697ecd477218fa61b850bf57fc/mixin-0.8.5.jar%23116!/ Service=ModLauncher Env=CLIENT
+[22:20:07] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/javafmllanguage/1.20.1-47.4.0/f0c0b352173d0a378cbdcec9cfc4ba65899a721/javafmllanguage-1.20.1-47.4.0.jar is missing mods.toml file
+[22:20:07] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/lowcodelanguage/1.20.1-47.4.0/e862740d8c84d08dbfedea412bef88fe42e727c5/lowcodelanguage-1.20.1-47.4.0.jar is missing mods.toml file
+[22:20:07] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/mclanguage/1.20.1-47.4.0/5719b3a297a33f877ed5dde4cb4bd75c859096af/mclanguage-1.20.1-47.4.0.jar is missing mods.toml file
+[22:20:07] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/fmlcore/1.20.1-47.4.0/235975dafa4309945b59c56b53f31dc5b65a6051/fmlcore-1.20.1-47.4.0.jar is missing mods.toml file
+[22:20:08] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: No dependencies to load found. Skipping!
+[22:20:10] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeclientuserdev' with arguments [--version, MOD_DEV, --gameDir, ., --assetsDir, /home/runner/.gradle/caches/forge_gradle/assets, --assetIndex, 5]
+[22:20:17] [Datafixer Bootstrap/INFO] [mojang/DataFixerBuilder]: 188 Datafixer optimizations took 458 milliseconds
+[22:20:19] [Render thread/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/test/test/thieves-of-the-tides/build/fg_cache/net/minecraftforge/forge/1.20.1-47.4.0_mapped_official_1.20.1/forge-1.20.1-47.4.0_mapped_official_1.20.1.jar%23181!/assets/.mcassetsroot' uses unexpected schema
+[22:20:19] [Render thread/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/test/test/thieves-of-the-tides/build/fg_cache/net/minecraftforge/forge/1.20.1-47.4.0_mapped_official_1.20.1/forge-1.20.1-47.4.0_mapped_official_1.20.1.jar%23181!/data/.mcassetsroot' uses unexpected schema
+[22:20:19] [Render thread/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[22:20:19] [Render thread/INFO] [minecraft/Minecraft]: Setting user: Dev
+[22:20:20] [Render thread/INFO] [minecraft/Minecraft]: Backend library: LWJGL version 3.3.1 build 7
+[22:20:21] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.4.0, for MC 1.20.1 with MCP 20230612.114412
+[22:20:21] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.4.0 Initialized
+[ALSOFT] (EE) Failed to set real-time priority for thread: Operation not permitted (1)
+[22:20:23] [Render thread/INFO] [ne.mi.ga.ForgeGameTestHooks/]: Enabled Gametest Namespaces: []
+[22:20:23] [Render thread/INFO] [minecraft/ReloadableResourceManager]: Reloading ResourceManager: vanilla, mod_resources
+[22:20:23] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Configuration file /home/runner/work/test/test/thieves-of-the-tides/run/config/forge-client.toml is not correct. Correcting
+[22:20:23] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key client was corrected from null to its default, SimpleCommentedConfig:{}. 
+[22:20:23] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key client.alwaysSetupTerrainOffThread was corrected from null to its default, false. 
+[22:20:23] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key client.experimentalForgeLightPipelineEnabled was corrected from null to its default, false. 
+[22:20:23] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key client.showLoadWarnings was corrected from null to its default, true. 
+[22:20:23] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key client.useCombinedDepthStencilAttachment was corrected from null to its default, false. 
+[22:20:23] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key client.compressLanIPv6Addresses was corrected from null to its default, true. 
+[22:20:23] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key client.calculateAllNormals was corrected from null to its default, false. 
+[22:20:23] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key client.stabilizeDirectionGetNearest was corrected from null to its default, true. 
+[22:20:23] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key client.allowMipmapLowering was corrected from null to its default, false. 
+[22:20:24] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[22:20:24] [Worker-Main-1/INFO] [minecraft/UnihexProvider]: Found unifont_all_no_pua-15.0.06.hex, loading
+[22:20:24] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Found status: OUTDATED Current: 47.4.0 Target: 47.4.28
+[22:20:38] [Render thread/WARN] [minecraft/SoundEngine]: Missing sound for event: minecraft:item.goat_horn.play
+[22:20:38] [Render thread/WARN] [minecraft/SoundEngine]: Missing sound for event: minecraft:entity.goat.screaming.horn_break
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+[22:20:38] [Render thread/ERROR] [minecraft/SoundEngine]: Error starting SoundSystem. Turning off sounds & music
+java.lang.IllegalStateException: Failed to open OpenAL device
+	at com.mojang.blaze3d.audio.Library.openDeviceOrFallback(Library.java:283) ~[forge-1.20.1-47.4.0_mapped_official_1.20.1.jar:?] {re:classloading,pl:runtimedistcleaner:A}
+	at com.mojang.blaze3d.audio.Library.init(Library.java:153) ~[forge-1.20.1-47.4.0_mapped_official_1.20.1.jar:?] {re:classloading,pl:runtimedistcleaner:A}
+	at net.minecraft.client.sounds.SoundEngine.loadLibrary(SoundEngine.java:104) ~[forge-1.20.1-47.4.0_mapped_official_1.20.1.jar:?] {re:classloading,pl:accesstransformer:B,pl:runtimedistcleaner:A}
+	at net.minecraft.client.sounds.SoundEngine.reload(SoundEngine.java:96) ~[forge-1.20.1-47.4.0_mapped_official_1.20.1.jar:?] {re:classloading,pl:accesstransformer:B,pl:runtimedistcleaner:A}
+	at net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:125) ~[forge-1.20.1-47.4.0_mapped_official_1.20.1.jar:?] {re:classloading,pl:runtimedistcleaner:A}
+	at net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:40) ~[forge-1.20.1-47.4.0_mapped_official_1.20.1.jar:?] {re:classloading,pl:runtimedistcleaner:A}
+	at net.minecraft.server.packs.resources.SimplePreparableReloadListener.lambda$reload$1(SimplePreparableReloadListener.java:13) ~[forge-1.20.1-47.4.0_mapped_official_1.20.1.jar:?] {re:classloading}
+	at java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:718) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:482) ~[?:?] {}
+	at net.minecraft.server.packs.resources.SimpleReloadInstance.lambda$new$3(SimpleReloadInstance.java:69) ~[forge-1.20.1-47.4.0_mapped_official_1.20.1.jar:?] {re:classloading}
+	at net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:156) ~[forge-1.20.1-47.4.0_mapped_official_1.20.1.jar:?] {re:classloading,pl:accesstransformer:B}
+	at net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:23) ~[forge-1.20.1-47.4.0_mapped_official_1.20.1.jar:?] {re:classloading}
+	at net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:130) ~[forge-1.20.1-47.4.0_mapped_official_1.20.1.jar:?] {re:classloading,pl:accesstransformer:B}
+	at net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:115) ~[forge-1.20.1-47.4.0_mapped_official_1.20.1.jar:?] {re:classloading,pl:accesstransformer:B}
+	at net.minecraft.client.Minecraft.runTick(Minecraft.java:1106) ~[forge-1.20.1-47.4.0_mapped_official_1.20.1.jar:?] {re:classloading,pl:accesstransformer:B,pl:runtimedistcleaner:A}
+	at net.minecraft.client.Minecraft.run(Minecraft.java:718) ~[forge-1.20.1-47.4.0_mapped_official_1.20.1.jar:?] {re:classloading,pl:accesstransformer:B,pl:runtimedistcleaner:A}
+	at net.minecraft.client.main.Main.main(Main.java:218) ~[forge-1.20.1-47.4.0_mapped_official_1.20.1.jar:?] {re:classloading,pl:runtimedistcleaner:A}
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:?] {}
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[?:?] {}
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:?] {}
+	at java.lang.reflect.Method.invoke(Method.java:569) ~[?:?] {}
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111) ~[fmlloader-1.20.1-47.4.0.jar:?] {}
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99) ~[fmlloader-1.20.1-47.4.0.jar:?] {}
+	at net.minecraftforge.fml.loading.targets.ForgeClientUserdevLaunchHandler.devService(ForgeClientUserdevLaunchHandler.java:19) ~[fmlloader-1.20.1-47.4.0.jar:?] {}
+	at net.minecraftforge.fml.loading.targets.CommonDevLaunchHandler.lambda$makeService$7(CommonDevLaunchHandler.java:135) ~[fmlloader-1.20.1-47.4.0.jar:?] {}
+	at cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.modlauncher.Launcher.run(Launcher.java:108) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.modlauncher.Launcher.main(Launcher.java:78) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:141) ~[bootstraplauncher-1.1.2.jar:?] {}
+[22:20:38] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x512x4 minecraft:textures/atlas/blocks.png-atlas
+[22:20:38] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x4 minecraft:textures/atlas/signs.png-atlas
+[22:20:38] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x4 minecraft:textures/atlas/banner_patterns.png-atlas
+[22:20:38] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x4 minecraft:textures/atlas/shield_patterns.png-atlas
+[22:20:38] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x1024x4 minecraft:textures/atlas/armor_trims.png-atlas
+[22:20:38] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x4 minecraft:textures/atlas/chest.png-atlas
+[22:20:38] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 128x64x4 minecraft:textures/atlas/decorated_pot.png-atlas
+[22:20:38] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
+[22:20:38] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
+[22:20:39] [Render thread/WARN] [minecraft/ShaderInstance]: Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
+[22:20:39] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x0 minecraft:textures/atlas/particles.png-atlas
+[22:20:39] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[22:20:39] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 128x128x0 minecraft:textures/atlas/mob_effects.png-atlas
+[22:20:40] [Realms Notification Availability checker #1/INFO] [mojang/RealmsClient]: Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: 0
+[22:20:42] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] creating the world
+[22:20:45] [Render thread/INFO] [minecraft/RecipeManager]: Skipping loading recipe thieves_tides:pirate_cannon_steel as it's serializer returned null
+[22:20:45] [Render thread/INFO] [minecraft/RecipeManager]: Skipping loading recipe thieves_tides:pirate_saber_steel as it's serializer returned null
+[22:20:46] [Render thread/INFO] [minecraft/RecipeManager]: Skipping loading recipe thieves_tides:cannonball_compacting as it's serializer returned null
+[22:20:46] [Render thread/INFO] [minecraft/RecipeManager]: Skipping loading recipe thieves_tides:flintlock_pistol_brass as it's serializer returned null
+[22:20:46] [Render thread/INFO] [minecraft/RecipeManager]: Skipping loading recipe thieves_tides:rum_cooking_pot as it's serializer returned null
+[22:20:46] [Render thread/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[22:20:46] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 1345 advancements
+[22:20:47] [Server thread/INFO] [minecraft/IntegratedServer]: Starting integrated minecraft server version 1.20.1
+[22:20:47] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[22:20:47] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Configuration file ./saves/autoshot42613/serverconfig/forge-server.toml is not correct. Correcting
+[22:20:47] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server was corrected from null to its default, SimpleCommentedConfig:{}. 
+[22:20:47] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringBlockEntities was corrected from null to its default, false. 
+[22:20:47] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringEntities was corrected from null to its default, false. 
+[22:20:47] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.fullBoundingBoxLadders was corrected from null to its default, false. 
+[22:20:47] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.zombieBaseSummonChance was corrected from null to its default, 0.1. 
+[22:20:47] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.zombieBabyChance was corrected from null to its default, 0.05. 
+[22:20:47] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.permissionHandler was corrected from null to its default, forge:default_handler. 
+[22:20:47] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.advertiseDedicatedServerToLan was corrected from null to its default, true. 
+[22:20:47] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.useItemWithDurationZero was corrected from null to its default, false. 
+[22:20:48] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[22:20:50] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:20:50] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:20:50] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:20:50] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:20:51] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:20:51] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:20:52] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:20:52] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:20:53] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:20:53] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:20:54] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:20:54] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 57%
+[22:20:54] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[22:20:54] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 5950 ms
+[22:20:55] [Server thread/INFO] [minecraft/IntegratedServer]: Changing view distance to 6, from 10
+[22:20:55] [Server thread/INFO] [minecraft/IntegratedServer]: Changing simulation distance to 6, from 0
+[22:20:55] [Render thread/WARN] [io.ne.ut.in.SystemPropertyUtil/]: Unable to parse the boolean system property 'java.net.preferIPv6Addresses':system - using the default value: false
+[22:20:56] [Netty Local Client IO #0/INFO] [ne.mi.ne.NetworkHooks/]: Connected to a modded server.
+[22:20:56] [Server thread/INFO] [minecraft/PlayerList]: Dev[local:E:26956f9b] logged in with entity id 1 at (8.5, -60.0, -3.5)
+[22:20:56] [Server thread/INFO] [minecraft/MinecraftServer]: Dev joined the game
+[22:20:57] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 2 advancements
+[22:21:01] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] in the world at BlockPos{x=8, y=-60, z=-4}
+[22:21:10] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture pair_front (6 fps)
+[22:21:10] [IO-Worker-9/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_pair_front.png
+[22:21:14] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture pair_34 (7 fps)
+[22:21:14] [IO-Worker-9/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_pair_34.png
+[22:21:17] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture lord_side (7 fps)
+[22:21:18] [IO-Worker-6/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_lord_side.png
+[22:21:21] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture lord_back (7 fps)
+[22:21:21] [IO-Worker-6/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_lord_back.png
+[22:21:25] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture lord_face (7 fps)
+[22:21:25] [IO-Worker-9/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_lord_face.png
+[22:21:28] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture night_aura (8 fps)
+[22:21:29] [IO-Worker-9/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_night_aura.png
+[22:21:32] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture night_aura_34 (9 fps)
+[22:21:33] [IO-Worker-6/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_night_aura_34.png
+[22:21:36] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture night_blade (9 fps)
+[22:21:36] [IO-Worker-3/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_night_blade.png
+[22:21:40] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture day_guard (9 fps)
+[22:21:40] [IO-Worker-6/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_day_guard.png
+[22:21:44] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture hat_front (7 fps)
+[22:21:44] [IO-Worker-6/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_hat_front.png
+[22:21:47] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture hat_34 (10 fps)
+[22:21:48] [IO-Worker-3/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_hat_34.png
+[22:21:51] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture hat_side (8 fps)
+[22:21:51] [IO-Worker-3/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_hat_side.png
+[22:21:55] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture throne (8 fps)
+[22:21:55] [IO-Worker-3/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_throne.png
+[22:21:55] [Server thread/INFO] [de.th.cl.AutoShot/]: [autoshot] navy base raised at BlockPos{x=-392, y=63, z=-4}
+[22:21:55] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 54831ms or 1096 ticks behind
+[22:21:59] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture throne_side (7 fps)
+[22:21:59] [IO-Worker-6/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_throne_side.png
+[22:22:00] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture lord_drink (5 fps)
+[22:22:01] [IO-Worker-2/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_lord_drink.png
+[22:22:01] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has made the advancement [He Can Hold His Drink]
+[22:22:01] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev has made the advancement [He Can Hold His Drink]
+[22:22:01] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 6 advancements
+[22:22:02] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture lord_drink_throw (5 fps)
+[22:22:02] [IO-Worker-9/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_lord_drink_throw.png
+[22:22:06] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture admiral_front (6 fps)
+[22:22:06] [IO-Worker-4/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_admiral_front.png
+[22:22:09] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture admiral_34 (7 fps)
+[22:22:10] [IO-Worker-5/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_admiral_34.png
+[22:22:13] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture admiral_side (10 fps)
+[22:22:13] [IO-Worker-5/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_admiral_side.png
+[22:22:17] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture admiral_back (19 fps)
+[22:22:17] [IO-Worker-5/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_admiral_back.png
+[22:22:20] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture admiral_back_34 (21 fps)
+[22:22:21] [IO-Worker-5/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_admiral_back_34.png
+[22:22:24] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture admiral_face (15 fps)
+[22:22:24] [IO-Worker-5/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_admiral_face.png
+[22:22:25] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has made the advancement [The Mad Dog]
+[22:22:25] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev has made the advancement [The Mad Dog]
+[22:22:25] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 11 advancements
+[22:22:28] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture admiral_night_drawn (17 fps)
+[22:22:28] [IO-Worker-5/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_admiral_night_drawn.png
+[22:22:32] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture admiral_night_34 (17 fps)
+[22:22:32] [IO-Worker-4/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_admiral_night_34.png
+[22:22:35] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture admiral_day_drawn (16 fps)
+[22:22:36] [IO-Worker-4/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_admiral_day_drawn.png
+[22:22:36] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture admiral_cleave_wind (16 fps)
+[22:22:36] [IO-Worker-4/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_admiral_cleave_wind.png
+[22:22:37] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture admiral_cleave_hit (16 fps)
+[22:22:37] [IO-Worker-4/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_admiral_cleave_hit.png
+[22:22:38] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture admiral_sweep (17 fps)
+[22:22:38] [IO-Worker-4/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_admiral_sweep.png
+[22:22:39] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture admiral_inferno (17 fps)
+[22:22:39] [IO-Worker-4/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_admiral_inferno.png
+[22:22:40] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture admiral_inferno_day (14 fps)
+[22:22:40] [IO-Worker-4/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_admiral_inferno_day.png
+[22:22:40] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture admiral_bite_coil (14 fps)
+[22:22:41] [IO-Worker-4/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_admiral_bite_coil.png
+[22:22:42] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture admiral_bite_trail (17 fps)
+[22:22:42] [IO-Worker-4/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_admiral_bite_trail.png
+[22:22:43] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture admiral_phase2_gather (8 fps)
+[22:22:44] [IO-Worker-4/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_admiral_phase2_gather.png
+[22:22:45] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture admiral_phase2_cigar (16 fps)
+[22:22:46] [IO-Worker-4/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_admiral_phase2_cigar.png
+[22:22:49] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture admiral_phase2_erupt (17 fps)
+[22:22:49] [IO-Worker-4/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_admiral_phase2_erupt.png
+[22:22:53] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture admiral_phase2_burning (17 fps)
+[22:22:54] [IO-Worker-4/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_admiral_phase2_burning.png
+[22:22:55] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture admiral_phase2_day (18 fps)
+[22:22:55] [IO-Worker-4/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_admiral_phase2_day.png
+[22:22:56] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [The Admiral, "Mad Dog"] You made me put out my cigar... Burn!
+[22:22:56] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Lord of the Seas] I have seen your kind before. They all sleep at the bottom of the sea.
+[22:22:57] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture bar_bosses (11 fps)
+[22:22:57] [IO-Worker-4/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_bar_bosses.png
+[22:22:58] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture admiral_tide_raise (15 fps)
+[22:22:58] [IO-Worker-4/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_admiral_tide_raise.png
+[22:22:59] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture admiral_tide_geysers (16 fps)
+[22:22:59] [IO-Worker-4/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_admiral_tide_geysers.png
+[22:23:03] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2228ms or 44 ticks behind
+[22:23:12] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture navybase_aerial (17 fps)
+[22:23:13] [IO-Worker-4/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_navybase_aerial.png
+[22:23:19] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture navybase_sea (8 fps)
+[22:23:19] [IO-Worker-6/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_navybase_sea.png
+[22:23:22] [Render thread/WARN] [minecraft/ClientPacketListener]: Received passengers for unknown entity
+[22:23:22] [Render thread/WARN] [minecraft/ClientPacketListener]: Received passengers for unknown entity
+[22:23:23] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture navybase_aerial_night (8 fps)
+[22:23:24] [IO-Worker-10/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_navybase_aerial_night.png
+[22:23:28] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture navybase_gate (6 fps)
+[22:23:29] [IO-Worker-6/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_navybase_gate.png
+[22:23:33] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture navybase_pier (7 fps)
+[22:23:34] [Render thread/WARN] [minecraft/ClientPacketListener]: Received passengers for unknown entity
+[22:23:34] [Render thread/WARN] [minecraft/ClientPacketListener]: Received passengers for unknown entity
+[22:23:34] [Render thread/WARN] [minecraft/ClientPacketListener]: Received passengers for unknown entity
+[22:23:34] [Render thread/WARN] [minecraft/ClientPacketListener]: Received passengers for unknown entity
+[22:23:34] [Render thread/WARN] [minecraft/ClientPacketListener]: Received passengers for unknown entity
+[22:23:34] [Render thread/WARN] [minecraft/ClientPacketListener]: Received passengers for unknown entity
+[22:23:34] [Render thread/WARN] [minecraft/ClientPacketListener]: Received passengers for unknown entity
+[22:23:34] [IO-Worker-3/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_navybase_pier.png
+[22:23:38] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture navybase_tower (6 fps)
+[22:23:38] [IO-Worker-6/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_navybase_tower.png
+[22:23:42] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture navybase_walls (9 fps)
+[22:23:42] [IO-Worker-4/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_navybase_walls.png
+[22:23:46] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture navybase_office (5 fps)
+[22:23:47] [IO-Worker-3/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_navybase_office.png
+[22:23:49] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture navybase_office_west (6 fps)
+[22:23:50] [IO-Worker-3/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_navybase_office_west.png
+[22:23:53] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture navybase_office_east (6 fps)
+[22:23:53] [IO-Worker-3/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_navybase_office_east.png
+[22:23:56] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture navybase_office_back (5 fps)
+[22:23:56] [IO-Worker-3/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_navybase_office_back.png
+[22:23:59] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture navybase_admiral_desk (9 fps)
+[22:24:00] [IO-Worker-3/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_navybase_admiral_desk.png
+[22:24:02] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture navybase_admiral_desk_side (8 fps)
+[22:24:03] [IO-Worker-3/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_navybase_admiral_desk_side.png
+[22:24:07] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture navybase_infirmary (8 fps)
+[22:24:07] [IO-Worker-3/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_navybase_infirmary.png
+[22:24:11] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture navybase_prison_top (6 fps)
+[22:24:11] [IO-Worker-3/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_navybase_prison_top.png
+[22:24:15] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture navybase_prison_mid (8 fps)
+[22:24:15] [IO-Worker-3/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_navybase_prison_mid.png
+[22:24:16] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has made the advancement [Below the Waves]
+[22:24:16] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev has made the advancement [Below the Waves]
+[22:24:16] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 14 advancements
+[22:24:20] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture navybase_prison_deep (11 fps)
+[22:24:20] [IO-Worker-3/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_navybase_prison_deep.png
+[22:24:24] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture navybase_beast (19 fps)
+[22:24:24] [IO-Worker-3/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_navybase_beast.png
+[22:24:31] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture navybase_mess (8 fps)
+[22:24:31] [IO-Worker-3/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_navybase_mess.png
+[22:24:34] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture navybase_mess_close (10 fps)
+[22:24:35] [IO-Worker-3/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_navybase_mess_close.png
+[22:24:35] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has made the advancement [Soup's On!]
+[22:24:35] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev has made the advancement [Soup's On!]
+[22:24:35] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 15 advancements
+[22:24:37] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture navybase_cooks_close (6 fps)
+[22:24:38] [IO-Worker-3/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_navybase_cooks_close.png
+[22:24:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] <Navy Swordsman> They say the Admiral sank three pirate ships by himself last month.
+[22:24:40] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] <Navy Rifleman> Did you hear the beast down below last night?
+[22:24:43] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture navybase_kitchen (5 fps)
+[22:24:43] [IO-Worker-3/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_navybase_kitchen.png
+[22:24:50] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture navybase_class (5 fps)
+[22:24:50] [IO-Worker-3/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_navybase_class.png
+[22:24:54] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture navybase_class_front (10 fps)
+[22:24:54] [IO-Worker-3/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_navybase_class_front.png
+[22:24:55] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has made the advancement [Front Row]
+[22:24:55] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] <Navy Officer> A pirate always runs before the wind. Take the wind from him, and you have him.
+[22:24:55] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev has made the advancement [Front Row]
+[22:24:55] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 16 advancements
+[22:24:57] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture navybase_class_side (7 fps)
+[22:24:58] [IO-Worker-3/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_navybase_class_side.png
+[22:25:03] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture navybase_library (7 fps)
+[22:25:03] [IO-Worker-3/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_navybase_library.png
+[22:25:08] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture navybase_training (7 fps)
+[22:25:08] [IO-Worker-3/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_navybase_training.png
+[22:25:13] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture navybase_workshop (6 fps)
+[22:25:13] [IO-Worker-3/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_navybase_workshop.png
+[22:25:20] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture navybase_warroom (6 fps)
+[22:25:21] [IO-Worker-3/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_navybase_warroom.png
+[22:25:27] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture navybase_courtyard (6 fps)
+[22:25:27] [IO-Worker-3/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_navybase_courtyard.png
+[22:25:35] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture navybase_dormitory (8 fps)
+[22:25:35] [IO-Worker-3/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_navybase_dormitory.png
+[22:25:40] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture navybase_rampart (11 fps)
+[22:25:40] [IO-Worker-3/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_navybase_rampart.png
+[22:25:44] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture navybase_inspection (5 fps)
+[22:25:44] [IO-Worker-3/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_navybase_inspection.png
+[22:25:47] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture navybase_prison_guard (6 fps)
+[22:25:47] [IO-Worker-6/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_navybase_prison_guard.png
+[22:25:48] [Render thread/WARN] [minecraft/ClientPacketListener]: Received passengers for unknown entity
+[22:25:48] [Render thread/WARN] [minecraft/ClientPacketListener]: Received passengers for unknown entity
+[22:25:48] [Render thread/WARN] [minecraft/ClientPacketListener]: Received passengers for unknown entity
+[22:25:48] [Render thread/WARN] [minecraft/ClientPacketListener]: Received passengers for unknown entity
+[22:25:48] [Render thread/WARN] [minecraft/ClientPacketListener]: Received passengers for unknown entity
+[22:25:48] [Render thread/WARN] [minecraft/ClientPacketListener]: Received passengers for unknown entity
+[22:25:48] [Render thread/WARN] [minecraft/ClientPacketListener]: Received passengers for unknown entity
+[22:25:48] [Render thread/WARN] [minecraft/ClientPacketListener]: Received passengers for unknown entity
+[22:25:48] [Render thread/WARN] [minecraft/ClientPacketListener]: Received passengers for unknown entity
+[22:25:48] [Render thread/WARN] [minecraft/ClientPacketListener]: Received passengers for unknown entity
+[22:25:48] [Render thread/WARN] [minecraft/ClientPacketListener]: Received passengers for unknown entity
+[22:25:48] [Render thread/WARN] [minecraft/ClientPacketListener]: Received passengers for unknown entity
+[22:25:48] [Render thread/WARN] [minecraft/ClientPacketListener]: Received passengers for unknown entity
+[22:25:48] [Render thread/WARN] [minecraft/ClientPacketListener]: Received passengers for unknown entity
+[22:25:48] [Render thread/WARN] [minecraft/ClientPacketListener]: Received passengers for unknown entity
+[22:25:48] [Render thread/WARN] [minecraft/ClientPacketListener]: Received passengers for unknown entity
+[22:25:48] [Render thread/WARN] [minecraft/ClientPacketListener]: Received passengers for unknown entity
+[22:25:48] [Render thread/WARN] [minecraft/ClientPacketListener]: Received passengers for unknown entity
+[22:25:48] [Render thread/WARN] [minecraft/ClientPacketListener]: Received passengers for unknown entity
+[22:25:48] [Render thread/WARN] [minecraft/ClientPacketListener]: Received passengers for unknown entity
+[22:25:48] [Render thread/WARN] [minecraft/ClientPacketListener]: Received passengers for unknown entity
+[22:25:48] [Render thread/WARN] [minecraft/ClientPacketListener]: Received passengers for unknown entity
+[22:25:48] [Render thread/WARN] [minecraft/ClientPacketListener]: Received passengers for unknown entity
+[22:25:48] [Render thread/WARN] [minecraft/ClientPacketListener]: Received passengers for unknown entity
+[22:25:48] [Render thread/WARN] [minecraft/ClientPacketListener]: Received passengers for unknown entity
+[22:25:48] [Render thread/WARN] [minecraft/ClientPacketListener]: Received passengers for unknown entity
+[22:25:48] [Render thread/WARN] [minecraft/ClientPacketListener]: Received passengers for unknown entity
+[22:25:48] [Render thread/WARN] [minecraft/ClientPacketListener]: Received passengers for unknown entity
+[22:25:48] [Render thread/WARN] [minecraft/ClientPacketListener]: Received passengers for unknown entity
+[22:25:48] [Render thread/WARN] [minecraft/ClientPacketListener]: Received passengers for unknown entity
+[22:25:48] [Render thread/WARN] [minecraft/ClientPacketListener]: Received passengers for unknown entity
+[22:25:48] [Render thread/WARN] [minecraft/ClientPacketListener]: Received passengers for unknown entity
+[22:25:48] [Render thread/WARN] [minecraft/ClientPacketListener]: Received passengers for unknown entity
+[22:25:48] [Render thread/WARN] [minecraft/ClientPacketListener]: Received passengers for unknown entity
+[22:25:48] [Render thread/WARN] [minecraft/ClientPacketListener]: Received passengers for unknown entity
+[22:25:48] [Render thread/WARN] [minecraft/ClientPacketListener]: Received passengers for unknown entity
+[22:25:48] [Render thread/WARN] [minecraft/ClientPacketListener]: Received passengers for unknown entity
+[22:25:48] [Render thread/WARN] [minecraft/ClientPacketListener]: Received passengers for unknown entity
+[22:25:53] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture flagship_side (12 fps)
+[22:25:53] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot]   flagship: 1 ship(s) on the client; on the server at (8.5, 63.0, 156.5), crew 41
+[22:25:53] [IO-Worker-3/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_flagship_side.png
+[22:25:56] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture flagship_bow (9 fps)
+[22:25:56] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot]   flagship: 1 ship(s) on the client; on the server at (8.5, 63.0, 156.5), crew 41
+[22:25:56] [IO-Worker-13/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_flagship_bow.png
+[22:26:00] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture flagship_night (7 fps)
+[22:26:00] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot]   flagship: 1 ship(s) on the client; on the server at (8.5, 63.0, 156.5), crew 41
+[22:26:00] [IO-Worker-4/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_flagship_night.png
+[22:26:04] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture flagship_helm (7 fps)
+[22:26:04] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot]   flagship: 1 ship(s) on the client; on the server at (8.5, 63.0, 156.5), crew 41
+[22:26:04] [IO-Worker-4/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_flagship_helm.png
+[22:26:04] [Render thread/WARN] [minecraft/ClientPacketListener]: Received passengers for unknown entity
+[22:26:08] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture flagship_wheel (4 fps)
+[22:26:08] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot]   flagship: 1 ship(s) on the client; on the server at (8.5, 63.0, 156.5), crew 41
+[22:26:08] [IO-Worker-3/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_flagship_wheel.png
+[22:26:11] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture flagship_glow_low (6 fps)
+[22:26:11] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot]   flagship: 1 ship(s) on the client; on the server at (8.5, 63.0, 156.5), crew 41
+[22:26:12] [IO-Worker-12/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_flagship_glow_low.png
+[22:26:15] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture flagship_glow_top (7 fps)
+[22:26:15] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot]   flagship: 1 ship(s) on the client; on the server at (8.5, 63.0, 156.5), crew 41
+[22:26:15] [IO-Worker-12/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_flagship_glow_top.png
+[22:26:16] [Render thread/WARN] [minecraft/ClientPacketListener]: Received passengers for unknown entity
+[22:26:19] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture flagship_glow_stern (7 fps)
+[22:26:19] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot]   flagship: 1 ship(s) on the client; on the server at (8.5, 63.0, 156.5), crew 41
+[22:26:19] [IO-Worker-12/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_flagship_glow_stern.png
+[22:26:22] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture flagship_helm_night (8 fps)
+[22:26:22] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot]   flagship: 1 ship(s) on the client; on the server at (8.5, 63.0, 156.5), crew 41
+[22:26:23] [IO-Worker-12/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_flagship_helm_night.png
+[22:26:27] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture flagship_arrival_fog (8 fps)
+[22:26:27] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot]   flagship: 1 ship(s) on the client; on the server at (8.5, 63.0, 156.5), crew 41
+[22:26:27] [IO-Worker-4/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_flagship_arrival_fog.png
+[22:26:30] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] picture flagship_arrival_landed (7 fps)
+[22:26:30] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot]   flagship: 1 ship(s) on the client; on the server at (8.5, 63.0, 156.5), crew 41
+[22:26:31] [IO-Worker-4/INFO] [de.th.cl.AutoShot/]: [autoshot] Saved screenshot as tides_flagship_arrival_landed.png
+[22:26:36] [Server thread/INFO] [de.th.cl.AutoShot/]: [autoshot] trial: the Admiral at BlockPos{x=-392, y=111, z=-38}, way of 271 blocks; to his desk first
+[22:26:38] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] trial: seated true after 140 ticks; the fights start
+[22:26:38] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] trial: FIGHT stage 0 (office) at tick 1
+[22:26:43] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] trial: FIGHT stage 0 (office): at his foe after 100 ticks
+[22:26:43] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] trial: FIGHT stage 1 (hall) at tick 102
+[22:26:55] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] trial: FIGHT stage 1 (hall): at his foe after 240 ticks
+[22:26:55] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] trial: FIGHT stage 2 (office) at tick 343
+[22:27:07] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] trial: FIGHT stage 2 (office): at his foe after 240 ticks
+[22:27:07] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] trial: FIGHT stage 3 (home) at tick 584
+[22:27:27] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] trial: FIGHT stage 3 (home): back in his seat after 400 ticks
+[22:27:27] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] trial: FIGHT stage 4 (office) at tick 985
+[22:27:32] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] trial: FIGHT stage 4 (office): at his foe after 100 ticks
+[22:27:32] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] trial: FIGHT stage 5 (hall) at tick 1086
+[22:27:45] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] trial: FIGHT stage 5 (hall): at his foe after 260 ticks
+[22:27:45] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] trial: FIGHT stage 6 (home) at tick 1347
+[22:28:22] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] trial: FIGHT stage 6 (home): back in his seat after 740 ticks
+[22:28:22] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] trial: fights over; the inspection starts
+[22:28:22] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] trial: block 0/271 at tick 1
+[22:28:25] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] trial: block 1/271 at tick 59
+[22:28:33] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] trial: block 20/271 at tick 225
+[22:28:44] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] trial: block 40/271 at tick 427
+[22:28:53] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] trial: block 60/271 at tick 616
+[22:29:01] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] trial: block 80/271 at tick 770
+[22:29:08] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] trial: block 100/271 at tick 921
+[22:29:15] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] trial: block 120/271 at tick 1065
+[22:29:23] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] trial: block 140/271 at tick 1207
+[22:29:30] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] trial: block 160/271 at tick 1352
+[22:29:37] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] trial: block 180/271 at tick 1496
+[22:29:44] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] trial: block 200/271 at tick 1644
+[22:29:52] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] trial: block 220/271 at tick 1787
+[22:29:59] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] trial: block 240/271 at tick 1929
+[22:30:07] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] trial: block 260/271 at tick 2089
+[22:30:11] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] trial: ended at tick 2172, inspecting false, block 271/271, stuck 0 time(s)
+[22:30:14] [Server thread/INFO] [minecraft/IntegratedServer]: Saving and pausing game...
+[22:30:14] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[autoshot]'/minecraft:overworld
+[22:30:14] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[autoshot]'/minecraft:the_nether
+[22:30:14] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[autoshot]'/minecraft:the_end
+[22:30:14] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] film: paused, 240 ticks at 60 frames a second
+[22:30:14] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] film frame 0 at tick 0.0, speed 0.000
+[22:30:22] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] film frame 60 at tick 20.0, speed 0.000
+[22:30:29] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] film frame 120 at tick 40.0, speed 0.054
+[22:30:37] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] film frame 180 at tick 60.0, speed 0.073
+[22:30:44] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] film frame 240 at tick 80.0, speed 0.073
+[22:30:52] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] film frame 300 at tick 100.0, speed 0.073
+[22:30:59] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] film frame 360 at tick 120.0, speed 0.105
+[22:31:06] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] film frame 420 at tick 140.0, speed 0.150
+[22:31:13] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] film frame 480 at tick 160.0, speed 0.150
+[22:31:21] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] film frame 540 at tick 180.0, speed 0.150
+[22:31:28] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] film frame 600 at tick 200.0, speed 0.000
+[22:31:35] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] film frame 660 at tick 220.0, speed 0.000
+[22:31:43] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] done: all pictures taken, film of 720 frames
+[22:31:43] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] done: all pictures taken, film of 720 frames
+[22:31:43] [Render thread/INFO] [de.th.cl.AutoShot/]: [autoshot] done: all pictures taken, film of 720 frames
+[22:31:43] [Render thread/INFO] [minecraft/Minecraft]: Stopping!
+[22:31:43] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Dev lost connection: Disconnected
+[22:31:43] [Server thread/INFO] [minecraft/MinecraftServer]: Dev left the game
+[22:31:43] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Stopping singleplayer server as player logged out
+[22:31:43] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[22:31:43] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[22:31:43] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[22:31:44] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[autoshot]'/minecraft:overworld
+[22:31:44] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[autoshot]'/minecraft:the_nether
+[22:31:44] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[autoshot]'/minecraft:the_end
+[22:31:44] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (autoshot42613): All chunks are saved
+[22:31:44] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[22:31:44] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[22:31:44] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796768396385.json
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.8/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 11m 55s
+10 actionable tasks: 3 executed, 7 up-to-date
