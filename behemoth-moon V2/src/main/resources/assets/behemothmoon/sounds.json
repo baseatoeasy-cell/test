@@ -1090,38 +1090,45 @@
     "sounds": [
       {
         "name": "minecraft:entity/fish/swim1",
-        "volume": 0.35,
-        "pitch": 0.9
+        "volume": 0.15,
+        "pitch": 0.9,
+        "attenuation_distance": 8
       },
       {
         "name": "minecraft:entity/fish/swim2",
-        "volume": 0.35,
-        "pitch": 0.9
+        "volume": 0.15,
+        "pitch": 0.9,
+        "attenuation_distance": 8
       },
       {
         "name": "minecraft:entity/fish/swim3",
-        "volume": 0.35,
-        "pitch": 0.9
+        "volume": 0.15,
+        "pitch": 0.9,
+        "attenuation_distance": 8
       },
       {
         "name": "minecraft:entity/fish/swim4",
-        "volume": 0.35,
-        "pitch": 0.9
+        "volume": 0.15,
+        "pitch": 0.9,
+        "attenuation_distance": 8
       },
       {
         "name": "minecraft:entity/fish/swim5",
-        "volume": 0.35,
-        "pitch": 0.9
+        "volume": 0.15,
+        "pitch": 0.9,
+        "attenuation_distance": 8
       },
       {
         "name": "minecraft:entity/fish/swim6",
-        "volume": 0.35,
-        "pitch": 0.9
+        "volume": 0.15,
+        "pitch": 0.9,
+        "attenuation_distance": 8
       },
       {
         "name": "minecraft:entity/fish/swim7",
-        "volume": 0.35,
-        "pitch": 0.9
+        "volume": 0.15,
+        "pitch": 0.9,
+        "attenuation_distance": 8
       }
     ]
   },
@@ -1235,38 +1242,45 @@
     "sounds": [
       {
         "name": "minecraft:entity/fish/swim1",
-        "volume": 0.3,
-        "pitch": 1.2
+        "volume": 0.12,
+        "pitch": 1.2,
+        "attenuation_distance": 8
       },
       {
         "name": "minecraft:entity/fish/swim2",
-        "volume": 0.3,
-        "pitch": 1.2
+        "volume": 0.12,
+        "pitch": 1.2,
+        "attenuation_distance": 8
       },
       {
         "name": "minecraft:entity/fish/swim3",
-        "volume": 0.3,
-        "pitch": 1.2
+        "volume": 0.12,
+        "pitch": 1.2,
+        "attenuation_distance": 8
       },
       {
         "name": "minecraft:entity/fish/swim4",
-        "volume": 0.3,
-        "pitch": 1.2
+        "volume": 0.12,
+        "pitch": 1.2,
+        "attenuation_distance": 8
       },
       {
         "name": "minecraft:entity/fish/swim5",
-        "volume": 0.3,
-        "pitch": 1.2
+        "volume": 0.12,
+        "pitch": 1.2,
+        "attenuation_distance": 8
       },
       {
         "name": "minecraft:entity/fish/swim6",
-        "volume": 0.3,
-        "pitch": 1.2
+        "volume": 0.12,
+        "pitch": 1.2,
+        "attenuation_distance": 8
       },
       {
         "name": "minecraft:entity/fish/swim7",
-        "volume": 0.3,
-        "pitch": 1.2
+        "volume": 0.12,
+        "pitch": 1.2,
+        "attenuation_distance": 8
       }
     ]
   },

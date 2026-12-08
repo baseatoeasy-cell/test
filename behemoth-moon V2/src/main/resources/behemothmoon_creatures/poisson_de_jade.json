@@ -54,12 +54,6 @@
       "death": "behemothmoon:creature.poisson_de_jade.death"
     },
     "clips": {
-      "nage-banc": [
-        [
-          0.3,
-          "swim"
-        ]
-      ],
       "regroupement": [
         [
           0.2,

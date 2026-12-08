@@ -911,10 +911,20 @@ public final class SkyShots {
                             e.goodsNext[0] = 0L;
                             e.play("papillon.butinage", false);
                             sip++;
-                        } else if (e.species().id.equals("mousselet_des_corniches") && dev.behemothmoon.creature.CreatureBrain.flankRock(e) != null) {
-                            e.goodsNext[0] = 0L;
-                            e.play("mousselet.frottement", false);
-                            rub++;
+                        } else if (e.species().id.equals("mousselet_des_corniches")) {
+                            if (dev.behemothmoon.creature.CreatureBrain.flankRock(e) == null) {
+                                // a rock put by its flank for the test
+                                BlockPos side = e.blockPosition().east();
+                                if (moon.getBlockState(side).canBeReplaced()) {
+                                    moon.setBlockAndUpdate(side, dev.behemothmoon.registry.ModBlocks.LUNAR_STONE.get().defaultBlockState());
+                                }
+                            }
+                            if (dev.behemothmoon.creature.CreatureBrain.flankRock(e) != null) {
+                                e.goodsNext[0] = 0L;
+                                e.getNavigation().stop();
+                                e.play("mousselet.frottement", false);
+                                rub++;
+                            }
                         }
                     }
                     log("census cave goods: " + sip + " papillons sip, " + rub + " mousselets rub");

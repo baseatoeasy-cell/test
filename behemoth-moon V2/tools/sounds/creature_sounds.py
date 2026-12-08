@@ -97,14 +97,14 @@ KINDS = {
         "death": ("Oriflamme se déchire", "Oriflamme tears", mc(*rng("block/amethyst/break", 1, 4), volume=0.8, pitch=1.4)),
     },
     "deux_rames": {
-        "swim": ("Deux-Rames nage", "Two-Oars swims", mc(*rng("entity/fish/swim", 1, 7), volume=0.35, pitch=0.9)),
+        "swim": ("Deux-Rames nage", "Two-Oars swims", mc(*rng("entity/fish/swim", 1, 7), volume=0.15, pitch=0.9, att=8)),
         "flop": ("Deux-Rames se débat", "Two-Oars flops", mc(*rng("entity/fish/flop", 1, 4), volume=0.8, pitch=0.95)),
         "dig": ("Deux-Rames fouille", "Two-Oars digs", mc(*rng("step/sand", 1, 5), volume=0.5, pitch=1.2)),
         "hurt": ("Deux-Rames blessé", "Two-Oars hurts", mc(*rng("entity/fish/hurt", 1, 4), volume=0.8, pitch=1.0)),
         "death": ("Deux-Rames meurt", "Two-Oars dies", mc(*rng("entity/fish/hurt", 1, 4), volume=0.8, pitch=0.85)),
     },
     "poisson_de_jade": {
-        "swim": ("Poisson de jade nage", "Jade Fish swims", mc(*rng("entity/fish/swim", 1, 7), volume=0.3, pitch=1.2)),
+        "swim": ("Poisson de jade nage", "Jade Fish swims", mc(*rng("entity/fish/swim", 1, 7), volume=0.12, pitch=1.2, att=8)),
         "flop": ("Poisson de jade se débat", "Jade Fish flops", mc(*rng("entity/fish/flop", 1, 4), volume=0.8, pitch=1.15)),
         "regroup": ("Le banc se regroupe", "The school regroups", mc(*rng("entity/fish/swim", 4, 7), volume=0.35, pitch=1.35)),
         "hurt": ("Poisson de jade blessé", "Jade Fish hurts", mc(*rng("entity/fish/hurt", 1, 4), volume=0.8, pitch=1.15)),
@@ -172,8 +172,8 @@ CLIPS = {
     "mousselet_des_corniches": {"pature": [(0.6, "chew"), (1.3, "chew")], "frottement": [(0.6, "rub"), (1.37, "rub")],
                                 "reveil": [(0.3, "ambient")], "se_couche": [(0.8, "ambient")]},
     "oriflamme_du_val": {"dispersion": [(0.7, "dispersion")], "ascension": [(0.1, "rise")]},
-    "deux_rames": {"nage": [(0.3, "swim")], "fouille-rive": [(0.7, "dig"), (1.1, "dig")], "hors-eau": [(0.2, "flop")]},
-    "poisson_de_jade": {"nage-banc": [(0.3, "swim")], "regroupement": [(0.2, "regroup")], "hors-eau": [(0.2, "flop")]},
+    "deux_rames": { "fouille-rive": [(0.7, "dig"), (1.1, "dig")], "hors-eau": [(0.2, "flop")]},
+    "poisson_de_jade": {"regroupement": [(0.2, "regroup")], "hors-eau": [(0.2, "flop")]},
     "sonde_roche": {"sondage": [(0.95, "knock"), (1.70, "knock")], "repli": [(0.1, "retreat")]},
     "echassier_ilun": {
         "alerte": [(0.1, "alarm")], "decolle": [(0.5, "wings"), (1.0, "wings")], "vol-rase": [(0.3, "wings")],

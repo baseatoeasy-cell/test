@@ -399,6 +399,37 @@ public class BehemoonCreature extends PathfinderMob {
         super.checkDespawn();
     }
 
+    /**
+     * v2.21.0 (Alexandre: noises for nothing all the time; the CI counted 2 000 splashes in 2 minutes) - the fish live
+     * in the water: no splash each time their back breaks the surface, no generic swimming sound (their clips have
+     * their own, soft); the others splash at most once every 5 s.
+     */
+    private int lastSplash = -1000;
+
+    @Override
+    protected void doWaterSplashEffect() {
+        if (swimmer() || tickCount - lastSplash < 100) {
+            return;
+        }
+        lastSplash = tickCount;
+        super.doWaterSplashEffect();
+    }
+
+    private int lastSwim = -1000;
+
+    @Override
+    protected void playSwimSound(float volume) {
+        if (tickCount - lastSwim < (swimmer() ? 60 : 40)) {
+            return;
+        }
+        lastSwim = tickCount;
+        if (swimmer()) {
+            playKind("swim"); // its own soft swish, at most every 3 s
+        } else {
+            super.playSwimSound(volume * 0.5F);
+        }
+    }
+
     /** v2.21.0 - experience when a player kills it, as the Overworld's creatures ("xp": [min, max] in the species file). */
     @Override
     public int getExperienceReward() {

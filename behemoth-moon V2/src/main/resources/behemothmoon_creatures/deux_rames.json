@@ -66,12 +66,6 @@
       "death": "behemothmoon:creature.deux_rames.death"
     },
     "clips": {
-      "nage": [
-        [
-          0.3,
-          "swim"
-        ]
-      ],
       "fouille-rive": [
         [
           0.7,
