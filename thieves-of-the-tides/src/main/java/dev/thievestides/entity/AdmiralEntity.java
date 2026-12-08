@@ -498,7 +498,9 @@ public class AdmiralEntity extends PathfinderMob {
         // (08/12) block by block along his way (every block of it, worked out in the plan with room for him): no path to
         // find, no detour, no corner to catch on
         BlockPos to = inspectWay.get(inspectStep);
-        if (distanceToSqr(Vec3.atBottomCenterOf(to)) > 3.0 * 3.0) {
+        // (far from the block he makes for and from the one he left: not on his way any more)
+        if (distanceToSqr(Vec3.atBottomCenterOf(to)) > 3.0 * 3.0
+                && (inspectStep == 0 || distanceToSqr(Vec3.atBottomCenterOf(inspectWay.get(inspectStep - 1))) > 3.0 * 3.0)) {
             // off his way (a fight took him elsewhere): back to the nearest block of it, and on from there
             int best = inspectStep;
             double bd = Double.MAX_VALUE;
