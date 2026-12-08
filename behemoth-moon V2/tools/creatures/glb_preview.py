@@ -73,7 +73,12 @@ def correction_axis(j, node, axis):
     return axis
 
 
-def pose(j, bn, clip, t, fixes=()):
+def local_trs(j, bn, clip, t):
+    """Local translation / rotation / scale of every node at time t of a clip (no corrections)."""
+    return pose(j, bn, clip, t, (), local_only=True)
+
+
+def pose(j, bn, clip, t, fixes=(), local_only=False):
     trs = []
     for n in j["nodes"]:
         trs.append([list(n.get("translation", [0, 0, 0])), list(n.get("rotation", [0, 0, 0, 1])), list(n.get("scale", [1, 1, 1]))])
@@ -99,6 +104,8 @@ def pose(j, bn, clip, t, fixes=()):
                 trs[node][1] = list(slerp(vals[k], vals[k2], f))
             else:
                 trs[node][0 if path == "translation" else 2] = list(vals[k] + (vals[k2] - vals[k]) * f)
+    if local_only:
+        return trs
     names = [n.get("name") for n in j["nodes"]]
     dur = max((acc(j, bn, sm["input"])[:, 0].max() for a in j.get("animations", []) if a.get("name") == clip for sm in a["samplers"]), default=1)
     for fx in fixes:

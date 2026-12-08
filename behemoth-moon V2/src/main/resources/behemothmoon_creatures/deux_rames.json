@@ -56,5 +56,39 @@
     "nage": 1.6667,
     "fouille-rive": 2.4583,
     "fuite": 1.4583
+  },
+  "sounds": {
+    "events": {
+      "swim": "behemothmoon:creature.deux_rames.swim",
+      "flop": "behemothmoon:creature.deux_rames.flop",
+      "dig": "behemothmoon:creature.deux_rames.dig",
+      "hurt": "behemothmoon:creature.deux_rames.hurt",
+      "death": "behemothmoon:creature.deux_rames.death"
+    },
+    "clips": {
+      "nage": [
+        [
+          0.3,
+          "swim"
+        ]
+      ],
+      "fouille-rive": [
+        [
+          0.7,
+          "dig"
+        ],
+        [
+          1.1,
+          "dig"
+        ]
+      ],
+      "hors-eau": [
+        [
+          0.2,
+          "flop"
+        ]
+      ]
+    },
+    "interval": 240
   }
 }

@@ -829,7 +829,7 @@ public final class SkyShots {
             server.executeBlocking(() -> {
                 for (var e : server.getLevel(Behemoon.LEVEL).getAllEntities()) {
                     if (e instanceof dev.behemothmoon.creature.BehemoonCreature c) {
-                        log("habitat " + c.species().id + " at " + c.blockPosition().toShortString() + " clip " + c.clip()
+                        log("habitat " + c.species().id + " at " + c.blockPosition().toShortString() + " hp " + (int) c.getHealth() + "/" + (int) c.getMaxHealth() + " clip " + c.clip()
                                 + (c.isInWater() ? " in water" : "") + (c.onGround() ? " on ground" : ""));
                     }
                 }

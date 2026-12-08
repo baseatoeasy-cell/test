@@ -8,7 +8,7 @@
   "walk": "marche",
   "walk_speed": 0.37426900584795325,
   "behavior": {
-    "underground": true,
+    "rocky": true,
     "action_interval": 120,
     "actions": [
       {
@@ -46,5 +46,34 @@
     "marche": 1.75,
     "sondage": 2.5417,
     "repli": 1.5417
+  },
+  "sounds": {
+    "events": {
+      "ambient": "behemothmoon:creature.sonde_roche.ambient",
+      "knock": "behemothmoon:creature.sonde_roche.knock",
+      "retreat": "behemothmoon:creature.sonde_roche.retreat",
+      "step": "behemothmoon:creature.sonde_roche.step",
+      "hurt": "behemothmoon:creature.sonde_roche.hurt",
+      "death": "behemothmoon:creature.sonde_roche.death"
+    },
+    "clips": {
+      "sondage": [
+        [
+          0.95,
+          "knock"
+        ],
+        [
+          1.7,
+          "knock"
+        ]
+      ],
+      "repli": [
+        [
+          0.1,
+          "retreat"
+        ]
+      ]
+    },
+    "interval": 320
   }
 }

@@ -316,6 +316,24 @@ public class BehemoonCreature extends PathfinderMob {
         return super.onClimbable();
     }
 
+    /** The world position and direction of a model-space effect point ({x,y,z,dx,dy,dz}), for the body's heading. */
+    public net.minecraft.world.phys.Vec3[] fxWorld(float[] local, float yaw) {
+        float r = yaw * net.minecraft.util.Mth.DEG_TO_RAD;
+        float c = net.minecraft.util.Mth.cos(r), sn = net.minecraft.util.Mth.sin(r);
+        net.minecraft.world.phys.Vec3 p = position().add(local[0] * c - local[2] * sn, local[1], local[0] * sn + local[2] * c);
+        net.minecraft.world.phys.Vec3 d = new net.minecraft.world.phys.Vec3(local[3] * c - local[5] * sn, local[4], local[3] * sn + local[5] * c);
+        return new net.minecraft.world.phys.Vec3[]{p, d.normalize()};
+    }
+
+    /** v2.19.0 - the Dragon does not choke in the roots of its den (its box is small for its body). */
+    @Override
+    public boolean isInvulnerableTo(net.minecraft.world.damagesource.DamageSource source) {
+        if (baseSpecies().behavior.has("no_suffocation") && source.is(net.minecraft.world.damagesource.DamageTypes.IN_WALL)) {
+            return true;
+        }
+        return super.isInvulnerableTo(source);
+    }
+
     /** v2.18.1 - the swimmers spawn in the water (a plain mob refuses any liquid in its box: no fish ever spawned). */
     @Override
     public boolean checkSpawnObstruction(net.minecraft.world.level.LevelReader level) {
@@ -359,6 +377,105 @@ public class BehemoonCreature extends PathfinderMob {
             return;
         }
         super.tickDeath();
+    }
+
+    // ------------------------------------------------------------------ sounds (v2.19.0)
+
+    /** The sound event of a kind in the species' "sounds" block (young variants try "young_<kind>" first). */
+    public net.minecraft.sounds.SoundEvent sound(String kind) {
+        CreatureSpecies s = species();
+        if (!s.behaviorSounds().has("events")) {
+            return null;
+        }
+        var ev = s.behaviorSounds().getAsJsonObject("events");
+        if (s.id.endsWith("_petit") && ev.has("young_" + kind)) {
+            kind = "young_" + kind;
+        }
+        return ev.has(kind) ? dev.behemothmoon.registry.ModCreatureSounds.byName(ev.get(kind).getAsString()) : null;
+    }
+
+    public void playKind(String kind) {
+        net.minecraft.sounds.SoundEvent e = sound(kind);
+        if (e != null) {
+            playSound(e, getSoundVolume(), getVoicePitch());
+        }
+    }
+
+    @Override
+    protected net.minecraft.sounds.SoundEvent getAmbientSound() {
+        if (isInWater() && swimmer() || clip().equals("sommeil")) {
+            return null;
+        }
+        return sound("ambient");
+    }
+
+    @Override
+    public int getAmbientSoundInterval() {
+        var snd = species().behaviorSounds();
+        return snd.has("interval") ? snd.get("interval").getAsInt() : 240;
+    }
+
+    @Override
+    protected net.minecraft.sounds.SoundEvent getHurtSound(net.minecraft.world.damagesource.DamageSource source) {
+        net.minecraft.sounds.SoundEvent e = sound("hurt");
+        return e != null ? e : super.getHurtSound(source);
+    }
+
+    @Override
+    protected net.minecraft.sounds.SoundEvent getDeathSound() {
+        net.minecraft.sounds.SoundEvent e = sound("death");
+        return e != null ? e : super.getDeathSound();
+    }
+
+    @Override
+    protected void playStepSound(net.minecraft.core.BlockPos pos, net.minecraft.world.level.block.state.BlockState state) {
+        net.minecraft.sounds.SoundEvent e = isInWater() && sound("wade") != null ? sound("wade") : sound("step");
+        if (e != null) {
+            playSound(e, 1.0F, getVoicePitch());
+        } else if (!airborne()) {
+            super.playStepSound(pos, state);
+        }
+    }
+
+    @Override
+    public float getVoicePitch() {
+        return 0.95F + getRandom().nextFloat() * 0.1F;
+    }
+
+    private String soundClip = "";
+    private float soundClipTime = -1.0F;
+
+    /** Server: the sounds a clip carries at given times ("sondage": the two knocks), every cycle for the loops. */
+    private void tickClipSounds() {
+        CreatureSpecies s = species();
+        var snd = s.behaviorSounds();
+        String c = clip();
+        if (!snd.has("clips") || c.isEmpty()) {
+            return;
+        }
+        float dur = s.duration(c);
+        float t = (level().getGameTime() - clipStart()) / 20.0F;
+        if (!c.equals(soundClip)) {
+            soundClip = c;
+            soundClipTime = -0.001F;
+        }
+        if (clipLoops() && dur > 0.0F) {
+            t = t % dur;
+        }
+        float prev = soundClipTime;
+        soundClipTime = t;
+        var clips = snd.getAsJsonObject("clips");
+        if (!clips.has(c)) {
+            return;
+        }
+        for (var e : clips.getAsJsonArray(c)) {
+            var a = e.getAsJsonArray();
+            float at = a.get(0).getAsFloat();
+            boolean crossed = prev <= t ? prev < at && at <= t : at > prev || at <= t;
+            if (crossed) {
+                playKind(a.get(1).getAsString());
+            }
+        }
     }
 
     // ------------------------------------------------------------------ actions (v2.18.0)
@@ -519,6 +636,7 @@ public class BehemoonCreature extends PathfinderMob {
                 tickActions();
             }
             updateClip();
+            tickClipSounds();
         }
     }
 

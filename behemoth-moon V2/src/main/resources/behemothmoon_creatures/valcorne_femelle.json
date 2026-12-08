@@ -148,5 +148,94 @@
     "appel-troupeau": 1.4667,
     "rassemble-petit": 2.1333,
     "repousse-de-cote": 1.3667
+  },
+  "sounds": {
+    "events": {
+      "ambient": "behemothmoon:creature.valcorne.ambient",
+      "young_ambient": "behemothmoon:creature.valcorne.young_ambient",
+      "call": "behemothmoon:creature.valcorne.call",
+      "young_call": "behemothmoon:creature.valcorne.young_call",
+      "alert": "behemothmoon:creature.valcorne.alert",
+      "step": "behemothmoon:creature.valcorne.step",
+      "eat": "behemothmoon:creature.valcorne.eat",
+      "drink": "behemothmoon:creature.valcorne.drink",
+      "warn": "behemothmoon:creature.valcorne.warn",
+      "strike": "behemothmoon:creature.valcorne.strike",
+      "hurt": "behemothmoon:creature.valcorne.hurt",
+      "death": "behemothmoon:creature.valcorne.death",
+      "young_hurt": "behemothmoon:creature.valcorne.young_hurt",
+      "young_death": "behemothmoon:creature.valcorne.young_death"
+    },
+    "clips": {
+      "appel-troupeau": [
+        [
+          0.1,
+          "call"
+        ]
+      ],
+      "cherche-adulte": [
+        [
+          0.1,
+          "young_call"
+        ]
+      ],
+      "alerte": [
+        [
+          0.15,
+          "alert"
+        ]
+      ],
+      "se-met-a-l-abri": [
+        [
+          0.1,
+          "young_call"
+        ]
+      ],
+      "broute": [
+        [
+          0.9,
+          "eat"
+        ],
+        [
+          2.0,
+          "eat"
+        ]
+      ],
+      "boit": [
+        [
+          0.8,
+          "drink"
+        ],
+        [
+          1.9,
+          "drink"
+        ]
+      ],
+      "avertit-du-sabot": [
+        [
+          0.55,
+          "warn"
+        ]
+      ],
+      "coup-de-bois": [
+        [
+          0.79,
+          "strike"
+        ]
+      ],
+      "repousse-de-cote": [
+        [
+          0.73,
+          "strike"
+        ]
+      ],
+      "prend-fourrage": [
+        [
+          1.0,
+          "eat"
+        ]
+      ]
+    },
+    "interval": 200
   }
 }

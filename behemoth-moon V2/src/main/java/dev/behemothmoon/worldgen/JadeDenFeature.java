@@ -25,13 +25,15 @@ public class JadeDenFeature extends Feature<NoneFeatureConfiguration> {
         WorldGenLevel level = context.level();
         BlockPos o = context.origin();
         int chunkX = o.getX() >> 4, chunkZ = o.getZ() >> 4;
-        BlockPos slot = GiantJadeTreeFeature.denSlot(level.getSeed(), Math.floorDiv(o.getX(), 192), Math.floorDiv(o.getZ(), 192));
+        int cell = GiantJadeTreeFeature.TERRITORY;
+        BlockPos slot = GiantJadeTreeFeature.denSlot(level.getSeed(), Math.floorDiv(o.getX(), cell), Math.floorDiv(o.getZ(), cell));
         if (slot.getX() >> 4 != chunkX || slot.getZ() >> 4 != chunkZ) {
             return false;
         }
         for (int i = 0; i < 8; i++) {
-            int x = i == 0 ? slot.getX() : (chunkX << 4) + context.random().nextInt(16);
-            int z = i == 0 ? slot.getZ() : (chunkZ << 4) + context.random().nextInt(16);
+            // v2.19.0: near the middle of the chunk, so that the den and its ramp stay in the chunks it may write
+            int x = (chunkX << 4) + 7 + (i == 0 ? 0 : context.random().nextInt(3) - 1);
+            int z = (chunkZ << 4) + 7 + (i == 0 ? 0 : context.random().nextInt(3) - 1);
             int y = level.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, x, z);
             BlockPos at = new BlockPos(x, y, z);
             if (!level.getBiome(at).is(Behemoon.SELENIAN_VALE) || !level.getFluidState(at).isEmpty()

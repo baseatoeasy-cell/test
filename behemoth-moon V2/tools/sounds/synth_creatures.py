@@ -1,0 +1,246 @@
+"""v2.19.0 - the Vale's own creature sounds, synthesised (no recording, nothing taken from Minecraft): the Valcorne's
+bugle and grunts, the Plieur's trill, the Oriflamme's airy hum, the Sonde-roche's resonant knocks, the Echassier's
+croak, and the Vale's wind chimes and breeze. Writes mono Ogg Vorbis files into
+src/main/resources/assets/behemothmoon/sounds/creature/ and .../ambient/.
+
+    python3 tools/sounds/synth_creatures.py
+"""
+import os
+import subprocess
+import tempfile
+import wave
+
+import numpy as np
+from scipy import signal
+
+SR = 44100
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "src", "main", "resources", "assets", "behemothmoon", "sounds")
+rng = np.random.default_rng(7)
+
+
+def t_(d):
+    return np.arange(int(SR * d)) / SR
+
+
+def env(n, a, r, hold=None):
+    e = np.ones(n)
+    na, nr = max(1, int(a * SR)), max(1, int(r * SR))
+    e[:na] = np.linspace(0, 1, na) ** 1.5
+    e[-nr:] *= np.linspace(1, 0, nr) ** 2
+    return e
+
+
+def bp(x, lo, hi, order=2):
+    b, a = signal.butter(order, [lo / (SR / 2), hi / (SR / 2)], btype="band")
+    return signal.lfilter(b, a, x)
+
+
+def lp(x, f, order=2):
+    b, a = signal.butter(order, f / (SR / 2))
+    return signal.lfilter(b, a, x)
+
+
+def hp(x, f, order=2):
+    b, a = signal.butter(order, f / (SR / 2), btype="high")
+    return signal.lfilter(b, a, x)
+
+
+def formant(x, f, q=6.0):
+    b, a = signal.iirpeak(f / (SR / 2), q)
+    return signal.lfilter(b, a, x)
+
+
+def osc(freq):
+    """Oscillator following a frequency curve (array), returns the phase."""
+    return 2 * np.pi * np.cumsum(freq) / SR
+
+
+def reverb(x, size=0.25, mix=0.25):
+    n = int(SR * size)
+    ir = rng.standard_normal(n) * np.exp(-np.linspace(0, 6, n))
+    ir = lp(ir, 3200)
+    y = np.convolve(x, ir)[: len(x) + n // 2]
+    y = y / (np.max(np.abs(y)) + 1e-9) * np.max(np.abs(x))
+    out = np.zeros(len(y))
+    out[: len(x)] += x * (1 - mix)
+    out += y * mix
+    return out
+
+
+def save(x, rel):
+    x = np.asarray(x, dtype=np.float64)
+    x = x - np.mean(x)
+    peak = np.max(np.abs(x)) + 1e-9
+    x = x / peak * 0.89
+    fade = int(0.01 * SR)
+    x[-fade:] *= np.linspace(1, 0, fade)
+    path = os.path.join(ROOT, rel + ".ogg")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as f:
+        tmp = f.name
+    with wave.open(tmp, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(SR)
+        w.writeframes((x * 32767).astype(np.int16).tobytes())
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp, "-ac", "1", "-c:a", "libvorbis", "-q:a", "4", path], check=True)
+    os.remove(tmp)
+    print(rel, round(len(x) / SR, 2), "s")
+
+
+# ---------------------------------------------------------------- Valcorne
+
+def bugle(f0, rise, hold, drop, young=False):
+    """A deer's bugle: a breathy rise to a long whistled note with vibrato, then a fall and two grunts."""
+    d = rise + hold + drop
+    t = t_(d)
+    f = np.interp(t, [0, rise * 0.4, rise, rise + hold, d], [f0 * 0.32, f0 * 0.6, f0, f0 * 1.04, f0 * 0.42])
+    f = f * (1 + 0.012 * np.sin(2 * np.pi * 5.5 * t) * (t > rise))
+    ph = osc(f)
+    tone = np.sin(ph) + 0.45 * np.sin(2 * ph) + 0.18 * np.sin(3 * ph) + 0.08 * np.sin(4 * ph)
+    breath = bp(rng.standard_normal(len(t)), 900, 4200) * 0.16
+    x = tone * env(len(t), 0.12, 0.35) + breath * env(len(t), 0.05, 0.2)
+    if not young:
+        for k, start in enumerate([d - 0.05, d + 0.28]):
+            g = grunt(105 + k * 8, 0.22)
+            pad = np.zeros(int((start) * SR) + len(g))
+            pad[int(start * SR):] += g * 0.8
+            x = np.concatenate([x, np.zeros(len(pad) - len(x))]) + pad
+    return reverb(x, 0.35, 0.18)
+
+
+def grunt(f0, d):
+    t = t_(d)
+    f = f0 * (1 + 0.15 * np.exp(-t * 12)) * (1 + 0.02 * rng.standard_normal(len(t)).cumsum() / np.sqrt(len(t)))
+    ph = osc(f)
+    pulses = signal.sawtooth(ph) + 0.3 * rng.standard_normal(len(t))
+    v = formant(pulses, 480, 4) + 0.7 * formant(pulses, 1150, 5) + 0.3 * formant(pulses, 2400, 6)
+    return lp(v, 3500) * env(len(t), 0.02, d * 0.6)
+
+
+# ---------------------------------------------------------------- Plieur de cime
+
+def trill(base, notes, gap):
+    out = []
+    for i in range(notes):
+        d = 0.055 + rng.random() * 0.03
+        t = t_(d)
+        f = base * (1 + 0.25 * t / d) * (1 + 0.06 * i)
+        x = np.sin(osc(f)) * env(len(t), 0.005, d * 0.7) + 0.2 * np.sin(2 * osc(f)) * env(len(t), 0.005, d * 0.7)
+        out.append(x)
+        out.append(np.zeros(int(gap * SR * (0.7 + rng.random() * 0.6))))
+    return reverb(np.concatenate(out), 0.2, 0.2)
+
+
+# ---------------------------------------------------------------- Oriflamme du Val
+
+def hum(f0, d):
+    t = t_(d)
+    x = np.zeros(len(t))
+    for k, (m, a) in enumerate([(1, 1.0), (1.5, 0.5), (2.0, 0.35), (3.01, 0.15)]):
+        det = 1 + 0.003 * np.sin(2 * np.pi * (0.3 + k * 0.17) * t)
+        x += a * np.sin(osc(f0 * m * det))
+    x *= 0.6 + 0.4 * np.sin(2 * np.pi * 1.7 * t) ** 2
+    air = bp(rng.standard_normal(len(t)), 1500, 6000) * 0.25 * (0.5 + 0.5 * np.sin(2 * np.pi * 0.6 * t))
+    return reverb((x + air) * env(len(t), 0.4, 0.8), 0.5, 0.35)
+
+
+def puff(d=1.6):
+    t = t_(d)
+    n = lp(rng.standard_normal(len(t)), 1800) * env(len(t), 0.03, d * 0.8)
+    sparkle = np.zeros(len(t))
+    for i in range(14):
+        s = int(rng.random() * (d - 0.3) * SR)
+        f = 2500 + rng.random() * 3500
+        dd = 0.18
+        tt = t_(dd)
+        sparkle[s:s + len(tt)] += np.sin(osc(np.full(len(tt), f))) * np.exp(-tt * 18) * 0.25
+    return reverb(n * 0.7 + sparkle, 0.4, 0.3)
+
+
+# ---------------------------------------------------------------- Sonde-roche
+
+def knock(pitch):
+    d = 0.45
+    t = t_(d)
+    hit = bp(rng.standard_normal(len(t)), 600, 3000) * np.exp(-t * 90)
+    modes = sum(a * np.sin(osc(np.full(len(t), f * pitch))) * np.exp(-t * dec)
+                for f, a, dec in [(820, 0.7, 14), (1340, 0.5, 18), (2210, 0.35, 24), (3480, 0.2, 30)])
+    return reverb(hit * 1.2 + modes * 0.6, 0.25, 0.25)
+
+
+def clicks(n):
+    out = []
+    for i in range(n):
+        t = t_(0.03)
+        out.append(hp(rng.standard_normal(len(t)), 1500) * np.exp(-t * 200) * (0.5 + rng.random() * 0.5))
+        out.append(np.zeros(int((0.05 + rng.random() * 0.09) * SR)))
+    return reverb(np.concatenate(out), 0.15, 0.2)
+
+
+# ---------------------------------------------------------------- Echassier d'Ilun
+
+def croak(f0, d, harsh=1.0):
+    t = t_(d)
+    f = f0 * (1 + 0.08 * np.sin(np.pi * t / d)) * (1 + 0.03 * rng.standard_normal(len(t)))
+    ph = osc(f)
+    src = signal.square(ph, 0.3) + harsh * 0.6 * rng.standard_normal(len(t))
+    v = formant(src, 760, 4) + 0.8 * formant(src, 1450, 5) + 0.4 * formant(src, 2600, 6)
+    am = 0.7 + 0.3 * np.sign(np.sin(2 * np.pi * 38 * t))
+    return reverb(lp(v * am, 4500) * env(len(t), 0.015, d * 0.4), 0.3, 0.2)
+
+
+# ---------------------------------------------------------------- the Vale
+
+def chimes(d=3.0, count=5, base=880):
+    t = t_(d)
+    x = np.zeros(len(t))
+    scale = [1, 9 / 8, 5 / 4, 3 / 2, 5 / 3, 2]
+    for i in range(count):
+        s = int(rng.random() * (d - 1.2) * SR)
+        f = base * scale[rng.integers(len(scale))]
+        tt = t_(1.2)
+        bell = sum(a * np.sin(osc(np.full(len(tt), f * m))) * np.exp(-tt * dec) for m, a, dec in [(1, 1, 3), (2.76, 0.4, 6), (5.4, 0.2, 9)])
+        x[s:s + len(tt)] += bell * (0.4 + rng.random() * 0.5)
+    return reverb(x, 0.8, 0.45)
+
+
+def breeze(d=4.0):
+    t = t_(d)
+    n = rng.standard_normal(len(t))
+    sweep = 400 + 600 * (0.5 + 0.5 * np.sin(2 * np.pi * t / d - np.pi / 2))
+    y = np.zeros(len(t))
+    block = 2048
+    for i in range(0, len(t), block):
+        f = sweep[i]
+        b, a = signal.butter(2, [f * 0.7 / (SR / 2), f * 1.6 / (SR / 2)], btype="band")
+        y[i:i + block] = signal.lfilter(b, a, n[i:i + block])
+    return y * np.sin(np.pi * t / d) ** 2
+
+
+if __name__ == "__main__":
+    save(bugle(980, 0.55, 0.9, 0.35), "creature/valcorne/call1")
+    save(bugle(900, 0.45, 1.1, 0.4), "creature/valcorne/call2")
+    save(bugle(1500, 0.25, 0.45, 0.2, young=True), "creature/valcorne/young_call1")
+    save(bugle(1650, 0.2, 0.35, 0.2, young=True), "creature/valcorne/young_call2")
+    for i, (f, d) in enumerate([(98, 0.32), (112, 0.26), (90, 0.4)]):
+        save(grunt(f, d), f"creature/valcorne/grunt{i + 1}")
+    for i, (f, d) in enumerate([(165, 0.2), (180, 0.16)]):
+        save(grunt(f, d), f"creature/valcorne/young_grunt{i + 1}")
+    for i, (b, n) in enumerate([(3600, 5), (4200, 4), (3300, 6)]):
+        save(trill(b, n, 0.045), f"creature/plieur/trill{i + 1}")
+    save(hum(392, 2.2), "creature/oriflamme/hum1")
+    save(hum(440, 1.9), "creature/oriflamme/hum2")
+    save(puff(), "creature/oriflamme/dispersion")
+    for i, p in enumerate([1.0, 0.92, 1.08]):
+        save(knock(p), f"creature/sonde/knock{i + 1}")
+    save(clicks(5), "creature/sonde/clicks1")
+    save(clicks(8), "creature/sonde/clicks2")
+    save(croak(230, 0.36), "creature/echassier/croak1")
+    save(croak(205, 0.42), "creature/echassier/croak2")
+    a = croak(290, 0.18, 1.4)
+    save(np.concatenate([a, np.zeros(int(0.08 * SR)), croak(300, 0.2, 1.4)]), "creature/echassier/alarm")
+    for i, b in enumerate([880, 784, 988]):
+        save(chimes(3.2, 5, b), f"ambient/vale/chimes{i + 1}")
+    save(breeze(4.5), "ambient/vale/breeze1")
+    save(breeze(5.5), "ambient/vale/breeze2")

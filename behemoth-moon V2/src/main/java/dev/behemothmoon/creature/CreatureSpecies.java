@@ -56,6 +56,9 @@ public final class CreatureSpecies {
     public final float speedFactor;
     /** v2.18.0 - pose corrections added over some clips (bone, local axis, angle), e.g. the dragon's wings in flight. */
     public final java.util.List<Correction> corrections;
+    /** v2.19.0 - effect points along some clips: [time, x, y, z, dx, dy, dz] in model space (+Z ahead), e.g. the mouth. */
+    public final Map<String, float[][]> fx;
+    private final JsonObject sounds;
 
     /** A local rotation of one bone, added over the listed clips; a ramp fades it in or out along a clip. */
     public static final class Correction {
@@ -140,10 +143,51 @@ public final class CreatureSpecies {
             }
         }
         corrections = Collections.unmodifiableList(cs);
+        Map<String, float[][]> f = new java.util.HashMap<>();
+        if (o.has("fx")) {
+            for (var e : o.getAsJsonObject("fx").entrySet()) {
+                var arr = e.getValue().getAsJsonArray();
+                float[][] rows = new float[arr.size()][];
+                for (int i = 0; i < rows.length; i++) {
+                    var r = arr.get(i).getAsJsonArray();
+                    rows[i] = new float[r.size()];
+                    for (int k = 0; k < r.size(); k++) {
+                        rows[i][k] = r.get(k).getAsFloat();
+                    }
+                }
+                f.put(e.getKey(), rows);
+            }
+        }
+        fx = f;
+        sounds = o.has("sounds") ? o.getAsJsonObject("sounds") : new JsonObject();
     }
 
     public float duration(String clip) {
         return clips.getOrDefault(clip, 0.0F);
+    }
+
+    /** The effect point of a clip at time t (interpolated), or null: {x, y, z, dx, dy, dz} in model space. */
+    public float[] fxAt(String clip, float t) {
+        float[][] rows = fx.get(clip);
+        if (rows == null || rows.length == 0) {
+            return null;
+        }
+        int k = 0;
+        while (k < rows.length - 2 && rows[k + 1][0] < t) {
+            k++;
+        }
+        float[] a = rows[k], b = rows[Math.min(k + 1, rows.length - 1)];
+        float f = b[0] == a[0] ? 0.0F : Math.max(0.0F, Math.min(1.0F, (t - a[0]) / (b[0] - a[0])));
+        float[] out = new float[6];
+        for (int i = 0; i < 6; i++) {
+            out[i] = (a[i + 1] + (b[i + 1] - a[i + 1]) * f) * (i < 3 ? scale : 1.0F);
+        }
+        return out;
+    }
+
+    /** v2.19.0 - the "sounds" block of the species file (events by kind, clip times, ambient interval). */
+    public JsonObject behaviorSounds() {
+        return sounds;
     }
 
     public boolean has(String clip) {

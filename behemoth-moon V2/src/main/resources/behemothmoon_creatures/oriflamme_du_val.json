@@ -17,5 +17,29 @@
     "ascension": 2.625,
     "derive": 3.0417,
     "dispersion": 2.9583
+  },
+  "sounds": {
+    "events": {
+      "ambient": "behemothmoon:creature.oriflamme_du_val.ambient",
+      "dispersion": "behemothmoon:creature.oriflamme_du_val.dispersion",
+      "rise": "behemothmoon:creature.oriflamme_du_val.rise",
+      "hurt": "behemothmoon:creature.oriflamme_du_val.hurt",
+      "death": "behemothmoon:creature.oriflamme_du_val.death"
+    },
+    "clips": {
+      "dispersion": [
+        [
+          0.7,
+          "dispersion"
+        ]
+      ],
+      "ascension": [
+        [
+          0.1,
+          "rise"
+        ]
+      ]
+    },
+    "interval": 220
   }
 }

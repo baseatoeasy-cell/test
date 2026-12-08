@@ -112,10 +112,9 @@ public final class AdvancementEvents {
             return;
         }
         Style style = Style.EMPTY.withColor(TextColor.fromRgb(rarity.color));
-        MutableComponent tag = Component.literal("✦ ").append(Component.translatable("behemothmoon.rarity." + rarity.key))
-                .append(" ✦").withStyle(style.withBold(true));
-        Component line = Component.translatable("behemothmoon.advancement.announce", tag, player.getDisplayName(),
-                advancement.getChatComponent()).withStyle(style);
+        // v2.19.0 (Alexandre): the same lines as Minecraft's own (task / goal / challenge), plus one orange line for
+        // the legendary ones
+        Component line = announcement(player, advancement, rarity == Rarity.LEGENDARY);
         if (player.serverLevel().getGameRules().getBoolean(GameRules.RULE_ANNOUNCE_ADVANCEMENTS)) {
             player.server.getPlayerList().broadcastSystemMessage(line, false);
         } else {
@@ -132,6 +131,23 @@ public final class AdvancementEvents {
         if (path.equals("full_behemoth_armor")) {
             armorFanfare(player, advancement, style);
         }
+    }
+
+    /**
+     * The chat line of an advancement, as Minecraft writes it ("X a réalisé le progrès [..]", "a atteint l'objectif",
+     * "a relevé le défi"), or for a legendary one "X a accompli l'exploit légendaire [..]" with the title in orange.
+     */
+    public static Component announcement(ServerPlayer player, Advancement advancement, boolean legendary) {
+        if (!legendary) {
+            return Component.translatable("chat.type.advancement." + advancement.getDisplay().getFrame().getName(),
+                    player.getDisplayName(), advancement.getChatComponent());
+        }
+        net.minecraft.advancements.DisplayInfo d = advancement.getDisplay();
+        MutableComponent hover = d.getTitle().copy().withStyle(net.minecraft.ChatFormatting.GOLD).append("\n").append(d.getDescription());
+        MutableComponent title = net.minecraft.network.chat.ComponentUtils.wrapInSquareBrackets(d.getTitle().copy()
+                .withStyle(st -> st.withHoverEvent(new net.minecraft.network.chat.HoverEvent(net.minecraft.network.chat.HoverEvent.Action.SHOW_TEXT, hover))))
+                .withStyle(net.minecraft.ChatFormatting.GOLD);
+        return Component.translatable("behemothmoon.advancement.legendary", player.getDisplayName(), title);
     }
 
     /** Full Behemoth armor: big on-screen title, a roar everyone nearby hears and a violet burst. */

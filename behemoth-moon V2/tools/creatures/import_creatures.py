@@ -15,6 +15,10 @@ import shutil
 import struct
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "sounds"))
+import creature_sounds  # noqa: E402
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
 RES = os.path.join(ROOT, "src", "main", "resources")
@@ -55,7 +59,7 @@ SPECIES = {
         glb="01-Val-selenien/dragon-de-jade/Behemoon-Val-Selenien-Claude-v01/mobs/dragon-de-jade/dragon-de-jade.glb",
         width=2.6, height=2.4, health=80, speed=0.22, attack=8, category="creature",
         idle="repos", walk="marche", walk_speed=1.32 / 2.50, death="defaite", hurt="touche",
-        behavior={"move": "flyer", "persistent": True, "territory": 12, "action_interval": 200, "wander_interval": 240,
+        behavior={"move": "flyer", "persistent": True, "territory": 12, "no_suffocation": True, "action_interval": 200, "wander_interval": 240,
                   "rests_at_night": True,
                   "actions": [{"seq": ["se-couche", "sommeil*", "reveil", "se-releve"], "hold": [40, 120], "weight": 6, "when": ["night"]},
                               {"seq": ["se-couche", "sommeil*", "reveil", "se-releve"], "hold": [20, 50], "weight": 1, "when": ["day"]},
@@ -90,7 +94,7 @@ SPECIES = {
         glb="01-Val-selenien/sonde-roche/Behemoon-Val-Selenien-Claude-v01/mobs/sonde-roche/sonde-roche.glb",
         width=0.9, height=0.75, health=8, speed=0.2, category="ambient",
         idle="veille", walk="marche", walk_speed=0.64 / 1.71,
-        behavior={"underground": True, "action_interval": 120,
+        behavior={"rocky": True, "action_interval": 120,
                   "actions": [{"seq": ["sondage"], "weight": 4, "when": ["wall", "no_dragon"]},
                               {"seq": ["veille*"], "hold": [3, 8], "weight": 2}],
                   "flee": {"radius": 5, "near": 3, "pre": "repli", "distance": 8}},
@@ -193,6 +197,107 @@ def patch_lynx_eyes(path, shift=0.03):
     return moved
 
 
+def add_clip(path, name, base, duration, offsets, axis=(1, 0, 0), fps=30):
+    """v2.19.0 - appends a clip to the mod's copy of a GLB: every channel of the base clip (looping), with local
+    rotations added on some bones, {bone: [(time s, degrees), ...]} interpolated linearly. The delivered GLB is not
+    touched. Used for the Jade Dragon's bite (Alexandre: an attack with the mouth), built on its rest pose."""
+    import numpy as np
+    import glb_preview as gp
+    b = bytearray(open(path, "rb").read())
+    n = struct.unpack("<I", b[12:16])[0]
+    j = json.loads(b[20:20 + n])
+    binlen = struct.unpack("<I", b[20 + n:24 + n])[0]
+    bin_ = bytearray(b[28 + n:28 + n + binlen])
+    if any(a.get("name") == name for a in j.get("animations", [])):
+        return
+    gj, gbn = j, bytes(bin_)
+    base_anim = [a for a in j["animations"] if a["name"] == base][0]
+    base_dur = max(float(gp.acc(gj, gbn, sm["input"])[:, 0].max()) for sm in base_anim["samplers"])
+    names = [nd.get("name") for nd in j["nodes"]]
+    times = np.arange(0.0, duration + 1e-6, 1.0 / fps, dtype=np.float32)
+    if times[-1] < duration:
+        times = np.append(times, np.float32(duration))
+    frames = [gp.local_trs(gj, gbn, base, float(t) % base_dur) for t in times]
+    targets = {}
+    for ch in base_anim["channels"]:
+        if ch["target"]["path"] in ("translation", "rotation", "scale"):
+            targets[(ch["target"]["node"], ch["target"]["path"])] = True
+    for bone in offsets:
+        targets[(names.index(bone), "rotation")] = True
+
+    def offset_at(keys, t):
+        for (t0, a0), (t1, a1) in zip(keys, keys[1:]):
+            if t0 <= t <= t1:
+                f = 0.0 if t1 == t0 else (t - t0) / (t1 - t0)
+                f = f * f * (3 - 2 * f)
+                return a0 + (a1 - a0) * f
+        return keys[-1][1]
+
+    def push(arr, comp_type, typ, count, extra=None):
+        while len(bin_) % 4:
+            bin_.append(0)
+        off = len(bin_)
+        bin_.extend(arr.astype(np.float32).tobytes())
+        j["bufferViews"].append({"buffer": 0, "byteOffset": off, "byteLength": arr.nbytes})
+        acc_ = {"bufferView": len(j["bufferViews"]) - 1, "componentType": 5126, "count": count, "type": typ}
+        if extra:
+            acc_.update(extra)
+        j["accessors"].append(acc_)
+        return len(j["accessors"]) - 1
+
+    tin = push(times, 5126, "SCALAR", len(times), {"min": [float(times[0])], "max": [float(times[-1])]})
+    anim = {"name": name, "channels": [], "samplers": []}
+    for (node, path_), _ in targets.items():
+        k = {"translation": 0, "rotation": 1, "scale": 2}[path_]
+        vals = []
+        for t, fr in zip(times, frames):
+            v = list(fr[node][k])
+            if path_ == "rotation" and names[node] in offsets:
+                v = list(gp.qmul(v, gp.axis_angle(list(axis), offset_at(offsets[names[node]], float(t)))))
+            vals.append(v)
+        out = push(np.array(vals), 5126, "VEC4" if path_ == "rotation" else "VEC3", len(vals))
+        anim["samplers"].append({"input": tin, "output": out, "interpolation": "LINEAR"})
+        anim["channels"].append({"sampler": len(anim["samplers"]) - 1, "target": {"node": node, "path": path_}})
+    j["animations"].append(anim)
+    j["buffers"][0]["byteLength"] = len(bin_)
+    while len(bin_) % 4:
+        bin_.append(0)
+    js = json.dumps(j, separators=(",", ":")).encode()
+    js += b" " * ((4 - len(js) % 4) % 4)
+    out = bytearray(b"glTF") + struct.pack("<I", 2) + b"\0\0\0\0" + struct.pack("<I", len(js)) + b"JSON" + js \
+        + struct.pack("<I", len(bin_)) + b"BIN\0" + bin_
+    out[8:12] = struct.pack("<I", len(out))
+    open(path, "wb").write(out)
+
+
+# v2.19.0: the dragon's bite - windup (neck up, jaw open), lunge (neck forward and down, jaw wide), snap at 0.56 s
+DRAGON_BITE = {
+    "cou_1": [(0, 0), (0.30, -10), (0.50, 26), (0.62, 26), (0.85, 8), (1.1, 0)],
+    "cou_2": [(0, 0), (0.30, -8), (0.50, 12), (0.62, 12), (0.85, 4), (1.1, 0)],
+    "cou_3": [(0, 0), (0.30, -6), (0.50, 2), (0.62, 2), (0.85, 1), (1.1, 0)],
+    "tete": [(0, 0), (0.30, -4), (0.50, -16), (0.62, -12), (0.85, -4), (1.1, 0)],
+    "machoire": [(0, 0), (0.30, 18), (0.50, 30), (0.56, 0), (1.1, 0)],
+}
+
+
+def fx_samples(path, clip, mouth, axis_node, step=0.1):
+    """Where the mouth is and where it points along a clip (entity space: +Z ahead, +Y up), for the server."""
+    import numpy as np
+    import glb_preview as gp
+    j, bn = gp.load(path)
+    idx = {nd.get("name"): i for i, nd in enumerate(j["nodes"])}
+    dur = max(float(gp.acc(j, bn, sm["input"])[:, 0].max()) for a in j["animations"] if a["name"] == clip for sm in a["samplers"])
+    out = []
+    for t in np.arange(0.0, dur + 1e-6, step):
+        w = gp.pose(j, bn, clip, float(t))
+        m = w[idx[mouth]][:3, 3]
+        a = w[idx[axis_node]][:3, 3]
+        d = a - m
+        d = d / max(1e-6, np.linalg.norm(d))
+        out.append([round(float(t), 3)] + [round(float(x), 3) for x in m] + [round(float(x), 3) for x in d])
+    return out
+
+
 def clips(path):
     b = open(path, "rb").read()
     n = struct.unpack("<I", b[12:16])[0]
@@ -229,6 +334,9 @@ def main():
             continue
         if sid == "lynx_du_val":
             print("  lynx eyes: moved", patch_lynx_eyes(dst), "vertices")
+        if sid == "dragon_de_jade":
+            add_clip(dst, "morsure", "repos", 1.1, DRAGON_BITE)
+            print("  dragon: clip morsure added")
         data = {k: v for k, v in spec.items() if k not in ("glb",)}
         if isinstance(data.get("corrections"), str):
             # pose corrections computed with glb_preview.py (e.g. the dragon's wings in flight)
@@ -236,6 +344,14 @@ def main():
                 data["corrections"] = json.load(f)
         data["model"] = sid
         data["clips"] = clips(dst)
+        # v2.19.0: the creature's own sounds (tools/sounds/creature_sounds.py)
+        snd = creature_sounds.sounds_for(spec.get("variant_of", sid))
+        if snd:
+            data["sounds"] = snd
+        if sid == "dragon_de_jade":
+            # v2.19.0: the breath leaves the mouth (bouche_fx) along axe_souffle_fx; the bite hits at the snap
+            data["fx"] = {"souffle-vert": fx_samples(dst, "souffle-vert", "bouche_fx", "axe_souffle_fx"),
+                          "morsure": fx_samples(dst, "morsure", "bouche_fx", "axe_souffle_fx")}
         for key in ("idle", "walk", "run", "death", "hurt"):
             if data.get(key) and data[key] not in data["clips"]:
                 raise SystemExit(f"{sid}: no clip {data[key]} in {list(data['clips'])}")

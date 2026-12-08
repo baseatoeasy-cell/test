@@ -87,5 +87,1766 @@
         "name": "behemothmoon:presence_dusk_gaze"
       }
     ]
+  },
+  "creature.valcorne.ambient": {
+    "subtitle": "subtitles.behemothmoon.creature.valcorne.ambient",
+    "sounds": [
+      {
+        "name": "behemothmoon:creature/valcorne/grunt1",
+        "volume": 0.8,
+        "pitch": 1.0
+      },
+      {
+        "name": "behemothmoon:creature/valcorne/grunt2",
+        "volume": 0.8,
+        "pitch": 1.0
+      },
+      {
+        "name": "behemothmoon:creature/valcorne/grunt3",
+        "volume": 0.8,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.valcorne.young_ambient": {
+    "subtitle": "subtitles.behemothmoon.creature.valcorne.young_ambient",
+    "sounds": [
+      {
+        "name": "behemothmoon:creature/valcorne/young_grunt1",
+        "volume": 0.7,
+        "pitch": 1.0
+      },
+      {
+        "name": "behemothmoon:creature/valcorne/young_grunt2",
+        "volume": 0.7,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.valcorne.call": {
+    "subtitle": "subtitles.behemothmoon.creature.valcorne.call",
+    "sounds": [
+      {
+        "name": "behemothmoon:creature/valcorne/call1",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 64
+      },
+      {
+        "name": "behemothmoon:creature/valcorne/call2",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "creature.valcorne.young_call": {
+    "subtitle": "subtitles.behemothmoon.creature.valcorne.young_call",
+    "sounds": [
+      {
+        "name": "behemothmoon:creature/valcorne/young_call1",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 40
+      },
+      {
+        "name": "behemothmoon:creature/valcorne/young_call2",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "creature.valcorne.alert": {
+    "subtitle": "subtitles.behemothmoon.creature.valcorne.alert",
+    "sounds": [
+      {
+        "name": "minecraft:mob/horse/breathe1",
+        "volume": 0.9,
+        "pitch": 0.75
+      },
+      {
+        "name": "minecraft:mob/horse/breathe2",
+        "volume": 0.9,
+        "pitch": 0.75
+      },
+      {
+        "name": "minecraft:mob/horse/breathe3",
+        "volume": 0.9,
+        "pitch": 0.75
+      }
+    ]
+  },
+  "creature.valcorne.step": {
+    "subtitle": "subtitles.behemothmoon.creature.valcorne.step",
+    "sounds": [
+      {
+        "name": "minecraft:mob/horse/soft1",
+        "volume": 0.4,
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:mob/horse/soft2",
+        "volume": 0.4,
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:mob/horse/soft3",
+        "volume": 0.4,
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:mob/horse/soft4",
+        "volume": 0.4,
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:mob/horse/soft5",
+        "volume": 0.4,
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:mob/horse/soft6",
+        "volume": 0.4,
+        "pitch": 0.8
+      }
+    ]
+  },
+  "creature.valcorne.eat": {
+    "subtitle": "subtitles.behemothmoon.creature.valcorne.eat",
+    "sounds": [
+      {
+        "name": "minecraft:entity/horse/eat1",
+        "volume": 0.6,
+        "pitch": 0.75
+      },
+      {
+        "name": "minecraft:entity/horse/eat2",
+        "volume": 0.6,
+        "pitch": 0.75
+      },
+      {
+        "name": "minecraft:entity/horse/eat3",
+        "volume": 0.6,
+        "pitch": 0.75
+      },
+      {
+        "name": "minecraft:entity/horse/eat4",
+        "volume": 0.6,
+        "pitch": 0.75
+      },
+      {
+        "name": "minecraft:entity/horse/eat5",
+        "volume": 0.6,
+        "pitch": 0.75
+      }
+    ]
+  },
+  "creature.valcorne.drink": {
+    "subtitle": "subtitles.behemothmoon.creature.valcorne.drink",
+    "sounds": [
+      {
+        "name": "minecraft:random/drink",
+        "volume": 0.5,
+        "pitch": 0.65
+      }
+    ]
+  },
+  "creature.valcorne.warn": {
+    "subtitle": "subtitles.behemothmoon.creature.valcorne.warn",
+    "sounds": [
+      {
+        "name": "minecraft:mob/horse/land",
+        "volume": 0.9,
+        "pitch": 0.8
+      }
+    ]
+  },
+  "creature.valcorne.strike": {
+    "subtitle": "subtitles.behemothmoon.creature.valcorne.strike",
+    "sounds": [
+      {
+        "name": "minecraft:mob/goat/impact1",
+        "volume": 1.0,
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:mob/goat/impact2",
+        "volume": 1.0,
+        "pitch": 0.8
+      }
+    ]
+  },
+  "creature.valcorne.hurt": {
+    "subtitle": "subtitles.behemothmoon.creature.valcorne.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:mob/goat/hurt1",
+        "volume": 0.9,
+        "pitch": 0.6
+      },
+      {
+        "name": "minecraft:mob/goat/hurt2",
+        "volume": 0.9,
+        "pitch": 0.6
+      },
+      {
+        "name": "minecraft:mob/goat/hurt3",
+        "volume": 0.9,
+        "pitch": 0.6
+      },
+      {
+        "name": "minecraft:mob/goat/hurt4",
+        "volume": 0.9,
+        "pitch": 0.6
+      }
+    ]
+  },
+  "creature.valcorne.death": {
+    "subtitle": "subtitles.behemothmoon.creature.valcorne.death",
+    "sounds": [
+      {
+        "name": "minecraft:mob/goat/death1",
+        "volume": 1.0,
+        "pitch": 0.55
+      },
+      {
+        "name": "minecraft:mob/goat/death2",
+        "volume": 1.0,
+        "pitch": 0.55
+      },
+      {
+        "name": "minecraft:mob/goat/death3",
+        "volume": 1.0,
+        "pitch": 0.55
+      },
+      {
+        "name": "minecraft:mob/goat/death4",
+        "volume": 1.0,
+        "pitch": 0.55
+      },
+      {
+        "name": "minecraft:mob/goat/death5",
+        "volume": 1.0,
+        "pitch": 0.55
+      }
+    ]
+  },
+  "creature.valcorne.young_hurt": {
+    "subtitle": "subtitles.behemothmoon.creature.valcorne.young_hurt",
+    "sounds": [
+      {
+        "name": "minecraft:mob/goat/hurt1",
+        "volume": 0.7,
+        "pitch": 1.05
+      },
+      {
+        "name": "minecraft:mob/goat/hurt2",
+        "volume": 0.7,
+        "pitch": 1.05
+      },
+      {
+        "name": "minecraft:mob/goat/hurt3",
+        "volume": 0.7,
+        "pitch": 1.05
+      },
+      {
+        "name": "minecraft:mob/goat/hurt4",
+        "volume": 0.7,
+        "pitch": 1.05
+      }
+    ]
+  },
+  "creature.valcorne.young_death": {
+    "subtitle": "subtitles.behemothmoon.creature.valcorne.young_death",
+    "sounds": [
+      {
+        "name": "minecraft:mob/goat/death1",
+        "volume": 0.8,
+        "pitch": 1.05
+      },
+      {
+        "name": "minecraft:mob/goat/death2",
+        "volume": 0.8,
+        "pitch": 1.05
+      },
+      {
+        "name": "minecraft:mob/goat/death3",
+        "volume": 0.8,
+        "pitch": 1.05
+      },
+      {
+        "name": "minecraft:mob/goat/death4",
+        "volume": 0.8,
+        "pitch": 1.05
+      },
+      {
+        "name": "minecraft:mob/goat/death5",
+        "volume": 0.8,
+        "pitch": 1.05
+      }
+    ]
+  },
+  "creature.lynx_du_val.ambient": {
+    "subtitle": "subtitles.behemothmoon.creature.lynx_du_val.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:mob/cat/ocelot/idle1",
+        "volume": 0.5,
+        "pitch": 0.65
+      },
+      {
+        "name": "minecraft:mob/cat/ocelot/idle2",
+        "volume": 0.5,
+        "pitch": 0.65
+      },
+      {
+        "name": "minecraft:mob/cat/ocelot/idle3",
+        "volume": 0.5,
+        "pitch": 0.65
+      },
+      {
+        "name": "minecraft:mob/cat/ocelot/idle4",
+        "volume": 0.5,
+        "pitch": 0.65
+      }
+    ]
+  },
+  "creature.lynx_du_val.growl": {
+    "subtitle": "subtitles.behemothmoon.creature.lynx_du_val.growl",
+    "sounds": [
+      {
+        "name": "minecraft:mob/cat/hiss1",
+        "volume": 1.0,
+        "pitch": 0.7
+      },
+      {
+        "name": "minecraft:mob/cat/hiss2",
+        "volume": 1.0,
+        "pitch": 0.7
+      },
+      {
+        "name": "minecraft:mob/cat/hiss3",
+        "volume": 1.0,
+        "pitch": 0.7
+      }
+    ]
+  },
+  "creature.lynx_du_val.swipe": {
+    "subtitle": "subtitles.behemothmoon.creature.lynx_du_val.swipe",
+    "sounds": [
+      {
+        "name": "minecraft:entity/player/attack/sweep1",
+        "volume": 0.6,
+        "pitch": 1.4
+      },
+      {
+        "name": "minecraft:entity/player/attack/sweep2",
+        "volume": 0.6,
+        "pitch": 1.4
+      },
+      {
+        "name": "minecraft:entity/player/attack/sweep3",
+        "volume": 0.6,
+        "pitch": 1.4
+      },
+      {
+        "name": "minecraft:entity/player/attack/sweep4",
+        "volume": 0.6,
+        "pitch": 1.4
+      },
+      {
+        "name": "minecraft:entity/player/attack/sweep5",
+        "volume": 0.6,
+        "pitch": 1.4
+      }
+    ]
+  },
+  "creature.lynx_du_val.pounce": {
+    "subtitle": "subtitles.behemothmoon.creature.lynx_du_val.pounce",
+    "sounds": [
+      {
+        "name": "minecraft:entity/player/attack/sweep1",
+        "volume": 0.5,
+        "pitch": 0.9
+      },
+      {
+        "name": "minecraft:entity/player/attack/sweep2",
+        "volume": 0.5,
+        "pitch": 0.9
+      },
+      {
+        "name": "minecraft:entity/player/attack/sweep3",
+        "volume": 0.5,
+        "pitch": 0.9
+      },
+      {
+        "name": "minecraft:entity/player/attack/sweep4",
+        "volume": 0.5,
+        "pitch": 0.9
+      },
+      {
+        "name": "minecraft:entity/player/attack/sweep5",
+        "volume": 0.5,
+        "pitch": 0.9
+      }
+    ]
+  },
+  "creature.lynx_du_val.step": {
+    "subtitle": "subtitles.behemothmoon.creature.lynx_du_val.step",
+    "sounds": [
+      {
+        "name": "minecraft:mob/wolf/step1",
+        "volume": 0.2,
+        "pitch": 1.2
+      },
+      {
+        "name": "minecraft:mob/wolf/step2",
+        "volume": 0.2,
+        "pitch": 1.2
+      },
+      {
+        "name": "minecraft:mob/wolf/step3",
+        "volume": 0.2,
+        "pitch": 1.2
+      },
+      {
+        "name": "minecraft:mob/wolf/step4",
+        "volume": 0.2,
+        "pitch": 1.2
+      },
+      {
+        "name": "minecraft:mob/wolf/step5",
+        "volume": 0.2,
+        "pitch": 1.2
+      }
+    ]
+  },
+  "creature.lynx_du_val.hurt": {
+    "subtitle": "subtitles.behemothmoon.creature.lynx_du_val.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:mob/cat/hitt1",
+        "volume": 0.9,
+        "pitch": 0.7
+      },
+      {
+        "name": "minecraft:mob/cat/hitt2",
+        "volume": 0.9,
+        "pitch": 0.7
+      },
+      {
+        "name": "minecraft:mob/cat/hitt3",
+        "volume": 0.9,
+        "pitch": 0.7
+      }
+    ]
+  },
+  "creature.lynx_du_val.death": {
+    "subtitle": "subtitles.behemothmoon.creature.lynx_du_val.death",
+    "sounds": [
+      {
+        "name": "minecraft:mob/cat/hitt1",
+        "volume": 1.0,
+        "pitch": 0.55
+      },
+      {
+        "name": "minecraft:mob/cat/hitt2",
+        "volume": 1.0,
+        "pitch": 0.55
+      },
+      {
+        "name": "minecraft:mob/cat/hitt3",
+        "volume": 1.0,
+        "pitch": 0.55
+      }
+    ]
+  },
+  "creature.dragon_de_jade.ambient": {
+    "subtitle": "subtitles.behemothmoon.creature.dragon_de_jade.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:mob/ravager/idle1",
+        "volume": 1.0,
+        "pitch": 0.7
+      },
+      {
+        "name": "minecraft:mob/ravager/idle2",
+        "volume": 1.0,
+        "pitch": 0.7
+      },
+      {
+        "name": "minecraft:mob/ravager/idle3",
+        "volume": 1.0,
+        "pitch": 0.7
+      },
+      {
+        "name": "minecraft:mob/ravager/idle4",
+        "volume": 1.0,
+        "pitch": 0.7
+      },
+      {
+        "name": "minecraft:mob/ravager/idle5",
+        "volume": 1.0,
+        "pitch": 0.7
+      },
+      {
+        "name": "minecraft:mob/enderdragon/growl1",
+        "volume": 0.8,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:mob/enderdragon/growl2",
+        "volume": 0.8,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:mob/enderdragon/growl3",
+        "volume": 0.8,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:mob/enderdragon/growl4",
+        "volume": 0.8,
+        "pitch": 1.3
+      }
+    ]
+  },
+  "creature.dragon_de_jade.warn": {
+    "subtitle": "subtitles.behemothmoon.creature.dragon_de_jade.warn",
+    "sounds": [
+      {
+        "name": "minecraft:mob/ravager/roar1",
+        "volume": 1.5,
+        "pitch": 0.85,
+        "attenuation_distance": 48
+      },
+      {
+        "name": "minecraft:mob/ravager/roar2",
+        "volume": 1.5,
+        "pitch": 0.85,
+        "attenuation_distance": 48
+      },
+      {
+        "name": "minecraft:mob/ravager/roar3",
+        "volume": 1.5,
+        "pitch": 0.85,
+        "attenuation_distance": 48
+      },
+      {
+        "name": "minecraft:mob/ravager/roar4",
+        "volume": 1.5,
+        "pitch": 0.85,
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "creature.dragon_de_jade.breath": {
+    "subtitle": "subtitles.behemothmoon.creature.dragon_de_jade.breath",
+    "sounds": [
+      {
+        "name": "minecraft:mob/blaze/breathe1",
+        "volume": 1.4,
+        "pitch": 0.5,
+        "attenuation_distance": 32
+      },
+      {
+        "name": "minecraft:mob/blaze/breathe2",
+        "volume": 1.4,
+        "pitch": 0.5,
+        "attenuation_distance": 32
+      },
+      {
+        "name": "minecraft:mob/blaze/breathe3",
+        "volume": 1.4,
+        "pitch": 0.5,
+        "attenuation_distance": 32
+      },
+      {
+        "name": "minecraft:mob/blaze/breathe4",
+        "volume": 1.4,
+        "pitch": 0.5,
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "creature.dragon_de_jade.slam": {
+    "subtitle": "subtitles.behemothmoon.creature.dragon_de_jade.slam",
+    "sounds": [
+      {
+        "name": "minecraft:random/explode1",
+        "volume": 0.7,
+        "pitch": 1.5,
+        "attenuation_distance": 40
+      },
+      {
+        "name": "minecraft:random/explode2",
+        "volume": 0.7,
+        "pitch": 1.5,
+        "attenuation_distance": 40
+      },
+      {
+        "name": "minecraft:random/explode3",
+        "volume": 0.7,
+        "pitch": 1.5,
+        "attenuation_distance": 40
+      },
+      {
+        "name": "minecraft:random/explode4",
+        "volume": 0.7,
+        "pitch": 1.5,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "creature.dragon_de_jade.bite": {
+    "subtitle": "subtitles.behemothmoon.creature.dragon_de_jade.bite",
+    "sounds": [
+      {
+        "name": "minecraft:mob/ravager/bite1",
+        "volume": 1.2,
+        "pitch": 0.85
+      },
+      {
+        "name": "minecraft:mob/ravager/bite2",
+        "volume": 1.2,
+        "pitch": 0.85
+      },
+      {
+        "name": "minecraft:mob/ravager/bite3",
+        "volume": 1.2,
+        "pitch": 0.85
+      }
+    ]
+  },
+  "creature.dragon_de_jade.wings": {
+    "subtitle": "subtitles.behemothmoon.creature.dragon_de_jade.wings",
+    "sounds": [
+      {
+        "name": "minecraft:mob/enderdragon/wings1",
+        "volume": 0.8,
+        "pitch": 1.15,
+        "attenuation_distance": 40
+      },
+      {
+        "name": "minecraft:mob/enderdragon/wings2",
+        "volume": 0.8,
+        "pitch": 1.15,
+        "attenuation_distance": 40
+      },
+      {
+        "name": "minecraft:mob/enderdragon/wings3",
+        "volume": 0.8,
+        "pitch": 1.15,
+        "attenuation_distance": 40
+      },
+      {
+        "name": "minecraft:mob/enderdragon/wings4",
+        "volume": 0.8,
+        "pitch": 1.15,
+        "attenuation_distance": 40
+      },
+      {
+        "name": "minecraft:mob/enderdragon/wings5",
+        "volume": 0.8,
+        "pitch": 1.15,
+        "attenuation_distance": 40
+      },
+      {
+        "name": "minecraft:mob/enderdragon/wings6",
+        "volume": 0.8,
+        "pitch": 1.15,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "creature.dragon_de_jade.step": {
+    "subtitle": "subtitles.behemothmoon.creature.dragon_de_jade.step",
+    "sounds": [
+      {
+        "name": "minecraft:mob/ravager/step1",
+        "volume": 0.5,
+        "pitch": 0.95
+      },
+      {
+        "name": "minecraft:mob/ravager/step2",
+        "volume": 0.5,
+        "pitch": 0.95
+      },
+      {
+        "name": "minecraft:mob/ravager/step3",
+        "volume": 0.5,
+        "pitch": 0.95
+      },
+      {
+        "name": "minecraft:mob/ravager/step4",
+        "volume": 0.5,
+        "pitch": 0.95
+      },
+      {
+        "name": "minecraft:mob/ravager/step5",
+        "volume": 0.5,
+        "pitch": 0.95
+      }
+    ]
+  },
+  "creature.dragon_de_jade.sleep": {
+    "subtitle": "subtitles.behemothmoon.creature.dragon_de_jade.sleep",
+    "sounds": [
+      {
+        "name": "minecraft:mob/fox/sleep1",
+        "volume": 0.8,
+        "pitch": 0.45
+      },
+      {
+        "name": "minecraft:mob/fox/sleep2",
+        "volume": 0.8,
+        "pitch": 0.45
+      },
+      {
+        "name": "minecraft:mob/fox/sleep3",
+        "volume": 0.8,
+        "pitch": 0.45
+      },
+      {
+        "name": "minecraft:mob/fox/sleep4",
+        "volume": 0.8,
+        "pitch": 0.45
+      },
+      {
+        "name": "minecraft:mob/fox/sleep5",
+        "volume": 0.8,
+        "pitch": 0.45
+      }
+    ]
+  },
+  "creature.dragon_de_jade.hurt": {
+    "subtitle": "subtitles.behemothmoon.creature.dragon_de_jade.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:mob/enderdragon/hit1",
+        "volume": 1.0,
+        "pitch": 1.15
+      },
+      {
+        "name": "minecraft:mob/enderdragon/hit2",
+        "volume": 1.0,
+        "pitch": 1.15
+      },
+      {
+        "name": "minecraft:mob/enderdragon/hit3",
+        "volume": 1.0,
+        "pitch": 1.15
+      },
+      {
+        "name": "minecraft:mob/enderdragon/hit4",
+        "volume": 1.0,
+        "pitch": 1.15
+      }
+    ]
+  },
+  "creature.dragon_de_jade.death": {
+    "subtitle": "subtitles.behemothmoon.creature.dragon_de_jade.death",
+    "sounds": [
+      {
+        "name": "minecraft:mob/ravager/death1",
+        "volume": 1.5,
+        "pitch": 0.7,
+        "attenuation_distance": 48
+      },
+      {
+        "name": "minecraft:mob/ravager/death2",
+        "volume": 1.5,
+        "pitch": 0.7,
+        "attenuation_distance": 48
+      },
+      {
+        "name": "minecraft:mob/ravager/death3",
+        "volume": 1.5,
+        "pitch": 0.7,
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "creature.plieur_de_cime.ambient": {
+    "subtitle": "subtitles.behemothmoon.creature.plieur_de_cime.ambient",
+    "sounds": [
+      {
+        "name": "behemothmoon:creature/plieur/trill1",
+        "volume": 0.6,
+        "pitch": 1.0
+      },
+      {
+        "name": "behemothmoon:creature/plieur/trill2",
+        "volume": 0.6,
+        "pitch": 1.0
+      },
+      {
+        "name": "behemothmoon:creature/plieur/trill3",
+        "volume": 0.6,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.plieur_de_cime.glide": {
+    "subtitle": "subtitles.behemothmoon.creature.plieur_de_cime.glide",
+    "sounds": [
+      {
+        "name": "minecraft:mob/phantom/swoop1",
+        "volume": 0.3,
+        "pitch": 1.8
+      },
+      {
+        "name": "minecraft:mob/phantom/swoop2",
+        "volume": 0.3,
+        "pitch": 1.8
+      },
+      {
+        "name": "minecraft:mob/phantom/swoop3",
+        "volume": 0.3,
+        "pitch": 1.8
+      },
+      {
+        "name": "minecraft:mob/phantom/swoop4",
+        "volume": 0.3,
+        "pitch": 1.8
+      }
+    ]
+  },
+  "creature.plieur_de_cime.flap": {
+    "subtitle": "subtitles.behemothmoon.creature.plieur_de_cime.flap",
+    "sounds": [
+      {
+        "name": "minecraft:mob/parrot/fly1",
+        "volume": 0.5,
+        "pitch": 1.2
+      },
+      {
+        "name": "minecraft:mob/parrot/fly2",
+        "volume": 0.5,
+        "pitch": 1.2
+      },
+      {
+        "name": "minecraft:mob/parrot/fly3",
+        "volume": 0.5,
+        "pitch": 1.2
+      },
+      {
+        "name": "minecraft:mob/parrot/fly4",
+        "volume": 0.5,
+        "pitch": 1.2
+      },
+      {
+        "name": "minecraft:mob/parrot/fly5",
+        "volume": 0.5,
+        "pitch": 1.2
+      },
+      {
+        "name": "minecraft:mob/parrot/fly6",
+        "volume": 0.5,
+        "pitch": 1.2
+      },
+      {
+        "name": "minecraft:mob/parrot/fly7",
+        "volume": 0.5,
+        "pitch": 1.2
+      },
+      {
+        "name": "minecraft:mob/parrot/fly8",
+        "volume": 0.5,
+        "pitch": 1.2
+      }
+    ]
+  },
+  "creature.plieur_de_cime.hurt": {
+    "subtitle": "subtitles.behemothmoon.creature.plieur_de_cime.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:mob/bat/hurt1",
+        "volume": 0.7,
+        "pitch": 1.1
+      },
+      {
+        "name": "minecraft:mob/bat/hurt2",
+        "volume": 0.7,
+        "pitch": 1.1
+      },
+      {
+        "name": "minecraft:mob/bat/hurt3",
+        "volume": 0.7,
+        "pitch": 1.1
+      },
+      {
+        "name": "minecraft:mob/bat/hurt4",
+        "volume": 0.7,
+        "pitch": 1.1
+      }
+    ]
+  },
+  "creature.plieur_de_cime.death": {
+    "subtitle": "subtitles.behemothmoon.creature.plieur_de_cime.death",
+    "sounds": [
+      {
+        "name": "minecraft:mob/bat/death",
+        "volume": 0.7,
+        "pitch": 1.2
+      }
+    ]
+  },
+  "creature.oriflamme_du_val.ambient": {
+    "subtitle": "subtitles.behemothmoon.creature.oriflamme_du_val.ambient",
+    "sounds": [
+      {
+        "name": "behemothmoon:creature/oriflamme/hum1",
+        "volume": 0.55,
+        "pitch": 1.0
+      },
+      {
+        "name": "behemothmoon:creature/oriflamme/hum2",
+        "volume": 0.55,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.oriflamme_du_val.dispersion": {
+    "subtitle": "subtitles.behemothmoon.creature.oriflamme_du_val.dispersion",
+    "sounds": [
+      {
+        "name": "behemothmoon:creature/oriflamme/dispersion",
+        "volume": 0.7,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.oriflamme_du_val.rise": {
+    "subtitle": "subtitles.behemothmoon.creature.oriflamme_du_val.rise",
+    "sounds": [
+      {
+        "name": "minecraft:mob/phantom/swoop1",
+        "volume": 0.3,
+        "pitch": 2.0
+      },
+      {
+        "name": "minecraft:mob/phantom/swoop2",
+        "volume": 0.3,
+        "pitch": 2.0
+      },
+      {
+        "name": "minecraft:mob/phantom/swoop3",
+        "volume": 0.3,
+        "pitch": 2.0
+      },
+      {
+        "name": "minecraft:mob/phantom/swoop4",
+        "volume": 0.3,
+        "pitch": 2.0
+      }
+    ]
+  },
+  "creature.oriflamme_du_val.hurt": {
+    "subtitle": "subtitles.behemothmoon.creature.oriflamme_du_val.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:block/amethyst/step1",
+        "volume": 0.8,
+        "pitch": 1.4
+      },
+      {
+        "name": "minecraft:block/amethyst/step2",
+        "volume": 0.8,
+        "pitch": 1.4
+      },
+      {
+        "name": "minecraft:block/amethyst/step3",
+        "volume": 0.8,
+        "pitch": 1.4
+      },
+      {
+        "name": "minecraft:block/amethyst/step4",
+        "volume": 0.8,
+        "pitch": 1.4
+      },
+      {
+        "name": "minecraft:block/amethyst/step5",
+        "volume": 0.8,
+        "pitch": 1.4
+      }
+    ]
+  },
+  "creature.oriflamme_du_val.death": {
+    "subtitle": "subtitles.behemothmoon.creature.oriflamme_du_val.death",
+    "sounds": [
+      {
+        "name": "minecraft:block/amethyst/break1",
+        "volume": 0.8,
+        "pitch": 1.4
+      },
+      {
+        "name": "minecraft:block/amethyst/break2",
+        "volume": 0.8,
+        "pitch": 1.4
+      },
+      {
+        "name": "minecraft:block/amethyst/break3",
+        "volume": 0.8,
+        "pitch": 1.4
+      },
+      {
+        "name": "minecraft:block/amethyst/break4",
+        "volume": 0.8,
+        "pitch": 1.4
+      }
+    ]
+  },
+  "creature.deux_rames.swim": {
+    "subtitle": "subtitles.behemothmoon.creature.deux_rames.swim",
+    "sounds": [
+      {
+        "name": "minecraft:entity/fish/swim1",
+        "volume": 0.35,
+        "pitch": 0.9
+      },
+      {
+        "name": "minecraft:entity/fish/swim2",
+        "volume": 0.35,
+        "pitch": 0.9
+      },
+      {
+        "name": "minecraft:entity/fish/swim3",
+        "volume": 0.35,
+        "pitch": 0.9
+      },
+      {
+        "name": "minecraft:entity/fish/swim4",
+        "volume": 0.35,
+        "pitch": 0.9
+      },
+      {
+        "name": "minecraft:entity/fish/swim5",
+        "volume": 0.35,
+        "pitch": 0.9
+      },
+      {
+        "name": "minecraft:entity/fish/swim6",
+        "volume": 0.35,
+        "pitch": 0.9
+      },
+      {
+        "name": "minecraft:entity/fish/swim7",
+        "volume": 0.35,
+        "pitch": 0.9
+      }
+    ]
+  },
+  "creature.deux_rames.flop": {
+    "subtitle": "subtitles.behemothmoon.creature.deux_rames.flop",
+    "sounds": [
+      {
+        "name": "minecraft:entity/fish/flop1",
+        "volume": 0.8,
+        "pitch": 0.95
+      },
+      {
+        "name": "minecraft:entity/fish/flop2",
+        "volume": 0.8,
+        "pitch": 0.95
+      },
+      {
+        "name": "minecraft:entity/fish/flop3",
+        "volume": 0.8,
+        "pitch": 0.95
+      },
+      {
+        "name": "minecraft:entity/fish/flop4",
+        "volume": 0.8,
+        "pitch": 0.95
+      }
+    ]
+  },
+  "creature.deux_rames.dig": {
+    "subtitle": "subtitles.behemothmoon.creature.deux_rames.dig",
+    "sounds": [
+      {
+        "name": "minecraft:step/sand1",
+        "volume": 0.5,
+        "pitch": 1.2
+      },
+      {
+        "name": "minecraft:step/sand2",
+        "volume": 0.5,
+        "pitch": 1.2
+      },
+      {
+        "name": "minecraft:step/sand3",
+        "volume": 0.5,
+        "pitch": 1.2
+      },
+      {
+        "name": "minecraft:step/sand4",
+        "volume": 0.5,
+        "pitch": 1.2
+      },
+      {
+        "name": "minecraft:step/sand5",
+        "volume": 0.5,
+        "pitch": 1.2
+      }
+    ]
+  },
+  "creature.deux_rames.hurt": {
+    "subtitle": "subtitles.behemothmoon.creature.deux_rames.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity/fish/hurt1",
+        "volume": 0.8,
+        "pitch": 1.0
+      },
+      {
+        "name": "minecraft:entity/fish/hurt2",
+        "volume": 0.8,
+        "pitch": 1.0
+      },
+      {
+        "name": "minecraft:entity/fish/hurt3",
+        "volume": 0.8,
+        "pitch": 1.0
+      },
+      {
+        "name": "minecraft:entity/fish/hurt4",
+        "volume": 0.8,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.deux_rames.death": {
+    "subtitle": "subtitles.behemothmoon.creature.deux_rames.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity/fish/hurt1",
+        "volume": 0.8,
+        "pitch": 0.85
+      },
+      {
+        "name": "minecraft:entity/fish/hurt2",
+        "volume": 0.8,
+        "pitch": 0.85
+      },
+      {
+        "name": "minecraft:entity/fish/hurt3",
+        "volume": 0.8,
+        "pitch": 0.85
+      },
+      {
+        "name": "minecraft:entity/fish/hurt4",
+        "volume": 0.8,
+        "pitch": 0.85
+      }
+    ]
+  },
+  "creature.poisson_de_jade.swim": {
+    "subtitle": "subtitles.behemothmoon.creature.poisson_de_jade.swim",
+    "sounds": [
+      {
+        "name": "minecraft:entity/fish/swim1",
+        "volume": 0.3,
+        "pitch": 1.2
+      },
+      {
+        "name": "minecraft:entity/fish/swim2",
+        "volume": 0.3,
+        "pitch": 1.2
+      },
+      {
+        "name": "minecraft:entity/fish/swim3",
+        "volume": 0.3,
+        "pitch": 1.2
+      },
+      {
+        "name": "minecraft:entity/fish/swim4",
+        "volume": 0.3,
+        "pitch": 1.2
+      },
+      {
+        "name": "minecraft:entity/fish/swim5",
+        "volume": 0.3,
+        "pitch": 1.2
+      },
+      {
+        "name": "minecraft:entity/fish/swim6",
+        "volume": 0.3,
+        "pitch": 1.2
+      },
+      {
+        "name": "minecraft:entity/fish/swim7",
+        "volume": 0.3,
+        "pitch": 1.2
+      }
+    ]
+  },
+  "creature.poisson_de_jade.flop": {
+    "subtitle": "subtitles.behemothmoon.creature.poisson_de_jade.flop",
+    "sounds": [
+      {
+        "name": "minecraft:entity/fish/flop1",
+        "volume": 0.8,
+        "pitch": 1.15
+      },
+      {
+        "name": "minecraft:entity/fish/flop2",
+        "volume": 0.8,
+        "pitch": 1.15
+      },
+      {
+        "name": "minecraft:entity/fish/flop3",
+        "volume": 0.8,
+        "pitch": 1.15
+      },
+      {
+        "name": "minecraft:entity/fish/flop4",
+        "volume": 0.8,
+        "pitch": 1.15
+      }
+    ]
+  },
+  "creature.poisson_de_jade.regroup": {
+    "subtitle": "subtitles.behemothmoon.creature.poisson_de_jade.regroup",
+    "sounds": [
+      {
+        "name": "minecraft:entity/fish/swim4",
+        "volume": 0.35,
+        "pitch": 1.35
+      },
+      {
+        "name": "minecraft:entity/fish/swim5",
+        "volume": 0.35,
+        "pitch": 1.35
+      },
+      {
+        "name": "minecraft:entity/fish/swim6",
+        "volume": 0.35,
+        "pitch": 1.35
+      },
+      {
+        "name": "minecraft:entity/fish/swim7",
+        "volume": 0.35,
+        "pitch": 1.35
+      }
+    ]
+  },
+  "creature.poisson_de_jade.hurt": {
+    "subtitle": "subtitles.behemothmoon.creature.poisson_de_jade.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity/fish/hurt1",
+        "volume": 0.8,
+        "pitch": 1.15
+      },
+      {
+        "name": "minecraft:entity/fish/hurt2",
+        "volume": 0.8,
+        "pitch": 1.15
+      },
+      {
+        "name": "minecraft:entity/fish/hurt3",
+        "volume": 0.8,
+        "pitch": 1.15
+      },
+      {
+        "name": "minecraft:entity/fish/hurt4",
+        "volume": 0.8,
+        "pitch": 1.15
+      }
+    ]
+  },
+  "creature.poisson_de_jade.death": {
+    "subtitle": "subtitles.behemothmoon.creature.poisson_de_jade.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity/fish/hurt1",
+        "volume": 0.8,
+        "pitch": 1.0
+      },
+      {
+        "name": "minecraft:entity/fish/hurt2",
+        "volume": 0.8,
+        "pitch": 1.0
+      },
+      {
+        "name": "minecraft:entity/fish/hurt3",
+        "volume": 0.8,
+        "pitch": 1.0
+      },
+      {
+        "name": "minecraft:entity/fish/hurt4",
+        "volume": 0.8,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.sonde_roche.ambient": {
+    "subtitle": "subtitles.behemothmoon.creature.sonde_roche.ambient",
+    "sounds": [
+      {
+        "name": "behemothmoon:creature/sonde/clicks1",
+        "volume": 0.5,
+        "pitch": 1.0
+      },
+      {
+        "name": "behemothmoon:creature/sonde/clicks2",
+        "volume": 0.5,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.sonde_roche.knock": {
+    "subtitle": "subtitles.behemothmoon.creature.sonde_roche.knock",
+    "sounds": [
+      {
+        "name": "behemothmoon:creature/sonde/knock1",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 32
+      },
+      {
+        "name": "behemothmoon:creature/sonde/knock2",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 32
+      },
+      {
+        "name": "behemothmoon:creature/sonde/knock3",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "creature.sonde_roche.retreat": {
+    "subtitle": "subtitles.behemothmoon.creature.sonde_roche.retreat",
+    "sounds": [
+      {
+        "name": "minecraft:block/tuff/step1",
+        "volume": 0.8,
+        "pitch": 0.7
+      },
+      {
+        "name": "minecraft:block/tuff/step2",
+        "volume": 0.8,
+        "pitch": 0.7
+      },
+      {
+        "name": "minecraft:block/tuff/step3",
+        "volume": 0.8,
+        "pitch": 0.7
+      },
+      {
+        "name": "minecraft:block/tuff/step4",
+        "volume": 0.8,
+        "pitch": 0.7
+      },
+      {
+        "name": "minecraft:block/tuff/step5",
+        "volume": 0.8,
+        "pitch": 0.7
+      }
+    ]
+  },
+  "creature.sonde_roche.step": {
+    "subtitle": "subtitles.behemothmoon.creature.sonde_roche.step",
+    "sounds": [
+      {
+        "name": "minecraft:step/stone1",
+        "volume": 0.25,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:step/stone2",
+        "volume": 0.25,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:step/stone3",
+        "volume": 0.25,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:step/stone4",
+        "volume": 0.25,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:step/stone5",
+        "volume": 0.25,
+        "pitch": 1.3
+      }
+    ]
+  },
+  "creature.sonde_roche.hurt": {
+    "subtitle": "subtitles.behemothmoon.creature.sonde_roche.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:mob/turtle/hurt1",
+        "volume": 0.8,
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:mob/turtle/hurt2",
+        "volume": 0.8,
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:mob/turtle/hurt3",
+        "volume": 0.8,
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:mob/turtle/hurt4",
+        "volume": 0.8,
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:mob/turtle/hurt5",
+        "volume": 0.8,
+        "pitch": 0.8
+      }
+    ]
+  },
+  "creature.sonde_roche.death": {
+    "subtitle": "subtitles.behemothmoon.creature.sonde_roche.death",
+    "sounds": [
+      {
+        "name": "minecraft:mob/turtle/death1",
+        "volume": 0.8,
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:mob/turtle/death2",
+        "volume": 0.8,
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:mob/turtle/death3",
+        "volume": 0.8,
+        "pitch": 0.8
+      }
+    ]
+  },
+  "creature.echassier_ilun.ambient": {
+    "subtitle": "subtitles.behemothmoon.creature.echassier_ilun.ambient",
+    "sounds": [
+      {
+        "name": "behemothmoon:creature/echassier/croak1",
+        "volume": 0.8,
+        "pitch": 1.0,
+        "attenuation_distance": 32
+      },
+      {
+        "name": "behemothmoon:creature/echassier/croak2",
+        "volume": 0.8,
+        "pitch": 1.0,
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "creature.echassier_ilun.alarm": {
+    "subtitle": "subtitles.behemothmoon.creature.echassier_ilun.alarm",
+    "sounds": [
+      {
+        "name": "behemothmoon:creature/echassier/alarm",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "creature.echassier_ilun.wings": {
+    "subtitle": "subtitles.behemothmoon.creature.echassier_ilun.wings",
+    "sounds": [
+      {
+        "name": "minecraft:mob/parrot/fly1",
+        "volume": 0.9,
+        "pitch": 0.55
+      },
+      {
+        "name": "minecraft:mob/parrot/fly2",
+        "volume": 0.9,
+        "pitch": 0.55
+      },
+      {
+        "name": "minecraft:mob/parrot/fly3",
+        "volume": 0.9,
+        "pitch": 0.55
+      },
+      {
+        "name": "minecraft:mob/parrot/fly4",
+        "volume": 0.9,
+        "pitch": 0.55
+      },
+      {
+        "name": "minecraft:mob/parrot/fly5",
+        "volume": 0.9,
+        "pitch": 0.55
+      },
+      {
+        "name": "minecraft:mob/parrot/fly6",
+        "volume": 0.9,
+        "pitch": 0.55
+      },
+      {
+        "name": "minecraft:mob/parrot/fly7",
+        "volume": 0.9,
+        "pitch": 0.55
+      },
+      {
+        "name": "minecraft:mob/parrot/fly8",
+        "volume": 0.9,
+        "pitch": 0.55
+      }
+    ]
+  },
+  "creature.echassier_ilun.wade": {
+    "subtitle": "subtitles.behemothmoon.creature.echassier_ilun.wade",
+    "sounds": [
+      {
+        "name": "minecraft:liquid/swim1",
+        "volume": 0.15,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:liquid/swim2",
+        "volume": 0.15,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:liquid/swim3",
+        "volume": 0.15,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:liquid/swim4",
+        "volume": 0.15,
+        "pitch": 1.3
+      }
+    ]
+  },
+  "creature.echassier_ilun.step": {
+    "subtitle": "subtitles.behemothmoon.creature.echassier_ilun.step",
+    "sounds": [
+      {
+        "name": "minecraft:mob/chicken/step1",
+        "volume": 0.3,
+        "pitch": 0.7
+      },
+      {
+        "name": "minecraft:mob/chicken/step2",
+        "volume": 0.3,
+        "pitch": 0.7
+      }
+    ]
+  },
+  "creature.echassier_ilun.peck": {
+    "subtitle": "subtitles.behemothmoon.creature.echassier_ilun.peck",
+    "sounds": [
+      {
+        "name": "minecraft:liquid/splash",
+        "volume": 0.15,
+        "pitch": 2.0
+      }
+    ]
+  },
+  "creature.echassier_ilun.preen": {
+    "subtitle": "subtitles.behemothmoon.creature.echassier_ilun.preen",
+    "sounds": [
+      {
+        "name": "minecraft:mob/parrot/fly1",
+        "volume": 0.3,
+        "pitch": 1.6
+      },
+      {
+        "name": "minecraft:mob/parrot/fly2",
+        "volume": 0.3,
+        "pitch": 1.6
+      },
+      {
+        "name": "minecraft:mob/parrot/fly3",
+        "volume": 0.3,
+        "pitch": 1.6
+      },
+      {
+        "name": "minecraft:mob/parrot/fly4",
+        "volume": 0.3,
+        "pitch": 1.6
+      },
+      {
+        "name": "minecraft:mob/parrot/fly5",
+        "volume": 0.3,
+        "pitch": 1.6
+      },
+      {
+        "name": "minecraft:mob/parrot/fly6",
+        "volume": 0.3,
+        "pitch": 1.6
+      },
+      {
+        "name": "minecraft:mob/parrot/fly7",
+        "volume": 0.3,
+        "pitch": 1.6
+      },
+      {
+        "name": "minecraft:mob/parrot/fly8",
+        "volume": 0.3,
+        "pitch": 1.6
+      }
+    ]
+  },
+  "creature.echassier_ilun.hurt": {
+    "subtitle": "subtitles.behemothmoon.creature.echassier_ilun.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:mob/parrot/hurt1",
+        "volume": 0.9,
+        "pitch": 0.6
+      },
+      {
+        "name": "minecraft:mob/parrot/hurt2",
+        "volume": 0.9,
+        "pitch": 0.6
+      }
+    ]
+  },
+  "creature.echassier_ilun.death": {
+    "subtitle": "subtitles.behemothmoon.creature.echassier_ilun.death",
+    "sounds": [
+      {
+        "name": "minecraft:mob/parrot/death1",
+        "volume": 0.9,
+        "pitch": 0.6
+      },
+      {
+        "name": "minecraft:mob/parrot/death2",
+        "volume": 0.9,
+        "pitch": 0.6
+      },
+      {
+        "name": "minecraft:mob/parrot/death3",
+        "volume": 0.9,
+        "pitch": 0.6
+      },
+      {
+        "name": "minecraft:mob/parrot/death4",
+        "volume": 0.9,
+        "pitch": 0.6
+      }
+    ]
+  },
+  "creature.picore_lune.ambient": {
+    "subtitle": "subtitles.behemothmoon.creature.picore_lune.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:mob/parrot/idle1",
+        "volume": 0.6,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:mob/parrot/idle2",
+        "volume": 0.6,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:mob/parrot/idle3",
+        "volume": 0.6,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:mob/parrot/idle4",
+        "volume": 0.6,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:mob/parrot/idle5",
+        "volume": 0.6,
+        "pitch": 1.3
+      }
+    ]
+  },
+  "creature.picore_lune.hurt": {
+    "subtitle": "subtitles.behemothmoon.creature.picore_lune.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:mob/parrot/hurt1",
+        "volume": 0.7,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:mob/parrot/hurt2",
+        "volume": 0.7,
+        "pitch": 1.3
+      }
+    ]
+  },
+  "creature.picore_lune.death": {
+    "subtitle": "subtitles.behemothmoon.creature.picore_lune.death",
+    "sounds": [
+      {
+        "name": "minecraft:mob/parrot/death1",
+        "volume": 0.7,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:mob/parrot/death2",
+        "volume": 0.7,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:mob/parrot/death3",
+        "volume": 0.7,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:mob/parrot/death4",
+        "volume": 0.7,
+        "pitch": 1.3
+      }
+    ]
+  },
+  "ambient.vale.additions": {
+    "subtitle": "subtitles.behemothmoon.ambient.vale.additions",
+    "sounds": [
+      {
+        "name": "behemothmoon:ambient/vale/chimes1",
+        "volume": 0.35,
+        "pitch": 1.0
+      },
+      {
+        "name": "behemothmoon:ambient/vale/chimes2",
+        "volume": 0.35,
+        "pitch": 1.0
+      },
+      {
+        "name": "behemothmoon:ambient/vale/chimes3",
+        "volume": 0.35,
+        "pitch": 1.0
+      },
+      {
+        "name": "behemothmoon:ambient/vale/breeze1",
+        "volume": 0.5,
+        "pitch": 1.0
+      },
+      {
+        "name": "behemothmoon:ambient/vale/breeze2",
+        "volume": 0.5,
+        "pitch": 1.0
+      },
+      {
+        "name": "behemothmoon:creature/valcorne/call1",
+        "volume": 0.12,
+        "pitch": 0.9
+      },
+      {
+        "name": "behemothmoon:creature/valcorne/call2",
+        "volume": 0.12,
+        "pitch": 0.9
+      }
+    ]
   }
 }

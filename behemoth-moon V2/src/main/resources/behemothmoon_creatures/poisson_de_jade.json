@@ -44,5 +44,35 @@
     "approche-flotteur": 2.0833,
     "ferrage": 1.0833,
     "hors-eau": 1.4167
+  },
+  "sounds": {
+    "events": {
+      "swim": "behemothmoon:creature.poisson_de_jade.swim",
+      "flop": "behemothmoon:creature.poisson_de_jade.flop",
+      "regroup": "behemothmoon:creature.poisson_de_jade.regroup",
+      "hurt": "behemothmoon:creature.poisson_de_jade.hurt",
+      "death": "behemothmoon:creature.poisson_de_jade.death"
+    },
+    "clips": {
+      "nage-banc": [
+        [
+          0.3,
+          "swim"
+        ]
+      ],
+      "regroupement": [
+        [
+          0.2,
+          "regroup"
+        ]
+      ],
+      "hors-eau": [
+        [
+          0.2,
+          "flop"
+        ]
+      ]
+    },
+    "interval": 240
   }
 }

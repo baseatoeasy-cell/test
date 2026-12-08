@@ -110,109 +110,148 @@ public class GiantJadeTreeFeature extends Feature<NoneFeatureConfiguration> {
     public static volatile Vec3 lastDen;
     public static volatile Vec3 lastDenDir;
 
+    /** v2.19.0: territories of 320 blocks (Alexandre: still too many dragons with 192). */
+    public static final int TERRITORY = 320;
+
     /**
-     * One territory, one dragon (the sheet): the world is cut in cells of 192 blocks, each with one spot drawn from the
-     * seed, where JadeDenFeature grows a great jade with its den.
+     * One territory, one dragon (the sheet): the world is cut in cells, each with one spot drawn from the seed, where
+     * JadeDenFeature grows a great jade with its den.
      */
     public static BlockPos denSlot(long seed, int cellX, int cellZ) {
         long h = seed ^ (cellX * 0x9E3779B97F4A7C15L) ^ (cellZ * 0xC2B2AE3D27D4EB4FL);
         h ^= h >>> 29;
         h *= 0xBF58476D1CE4E5B9L;
         h ^= h >>> 32;
-        return new BlockPos(cellX * 192 + 24 + (int) Math.floorMod(h, 144L), 0, cellZ * 192 + 24 + (int) Math.floorMod(h >>> 20, 144L));
+        int span = TERRITORY - 64;
+        return new BlockPos(cellX * TERRITORY + 32 + (int) Math.floorMod(h, (long) span), 0,
+                cellZ * TERRITORY + 32 + (int) Math.floorMod(h >>> 20, (long) span));
     }
 
     /**
-     * A hollow dug under the flare of the trunk on one side, roofed and walled by roots, open toward the outside:
-     * floor of jade moss, a few lumen crystals in the roof, the dragon lying there (its anchor = the den).
+     * v2.19.0 - the den, sized for the dragon (body about 11 blocks from tail to muzzle, 7 wide with its wings folded,
+     * 4.7 high when it stands): a long hollow dug under the roots, its floor 5 blocks down, its axis pointing away from
+     * the trunk, a ramp climbing to the open air, a roof of roots where it rises above the ground. Everything inside is
+     * cleared (roots included) except the trunk itself; the dragon is put on the floor only where its box is free.
+     * The origin must be the middle of the decorated chunk (JadeDenFeature): the den writes up to 23 blocks around it.
      */
     private static void den(WorldGenLevel level, BlockPos origin, RandomSource random, double base) {
+        final int reach = Boolean.getBoolean("behemothmoon.den.always") ? 40 : 23;
         double a = random.nextDouble() * Math.PI * 2.0;
         double dx = Math.cos(a), dz = Math.sin(a);
-        double cx = origin.getX() + 0.5 + dx * (base + 3.5), cz = origin.getZ() + 0.5 + dz * (base + 3.5);
-        double cy = origin.getY() - 0.5;
-        double rh = 5.0, rv = 3.6;
+        double ra = 7.5, rc = 5.0, rv = 7.0;
+        double cx = origin.getX() + 0.5 + dx * (base + 4.0), cz = origin.getZ() + 0.5 + dz * (base + 4.0);
+        int floorY = origin.getY() - 5;
+        double cy = floorY + 2.5;
         BlockState air = net.minecraft.world.level.block.Blocks.AIR.defaultBlockState();
         BlockState root = BehemoonBlocks.JADE_LOG.get().defaultBlockState();
         BlockState moss = dev.behemothmoon.registry.MoonSets.JADE_MOSS.get().defaultBlockState();
         BlockState vine = dev.behemothmoon.registry.MoonSets.JADE_VINES.get().defaultBlockState();
-        int ir = (int) Math.ceil(rh * 1.4);
-        int iv = (int) Math.ceil(rv * 1.4);
+        java.util.function.Predicate<BlockPos> inReach = p -> Math.abs(p.getX() - origin.getX()) <= reach
+                && Math.abs(p.getZ() - origin.getZ()) <= reach && !level.isOutsideBuildHeight(p);
+        int ir = (int) Math.ceil(ra * 1.3) + 1;
         for (int x = -ir; x <= ir; x++) {
             for (int z = -ir; z <= ir; z++) {
-                for (int y = -iv; y <= iv; y++) {
-                    BlockPos p = BlockPos.containing(cx + x, cy + y, cz + z);
-                    if (Math.abs(p.getX() - origin.getX()) > REACH || Math.abs(p.getZ() - origin.getZ()) > REACH || level.isOutsideBuildHeight(p)) {
+                for (int y = -2; y <= (int) Math.ceil(rv * 2.4); y++) {
+                    BlockPos p = new BlockPos((int) Math.floor(cx + x), floorY - 1 + y, (int) Math.floor(cz + z));
+                    if (!inReach.test(p)) {
                         continue;
                     }
-                    double ox = p.getX() + 0.5 - cx, oy = p.getY() + 0.5 - cy, oz = p.getZ() + 0.5 - cz;
-                    double e = Math.sqrt((ox * ox + oz * oz) / (rh * rh) + oy * oy / (rv * rv));
-                    double hl = Math.sqrt(ox * ox + oz * oz);
-                    double front = hl < 1.0E-3 ? 0.0 : (ox * dx + oz * dz) / hl;
-                    boolean floor = oy < -rv * 0.55;
-                    if (e < 1.0 && !floor) {
-                        // dug under the ground; above it, the trunk's flare and the roots stay as pillars
-                        if (oy < 0.5 || !level.getBlockState(p).is(BlockTags.LOGS)) {
-                            level.setBlock(p, air, 2);
+                    double ox = p.getX() + 0.5 - cx, oz = p.getZ() + 0.5 - cz;
+                    double along = ox * dx + oz * dz, across = -ox * dz + oz * dx;
+                    double oy = p.getY() + 0.5 - cy;
+                    double e = Math.sqrt(along * along / (ra * ra) + across * across / (rc * rc) + Math.max(0.0, oy) * Math.max(0.0, oy) / (rv * rv * 0.25));
+                    double tx = p.getX() + 0.5 - origin.getX() - 0.5, tz = p.getZ() + 0.5 - origin.getZ() - 0.5;
+                    boolean trunk = p.getY() >= origin.getY() && tx * tx + tz * tz < (base - 0.3) * (base - 0.3);
+                    if (trunk) {
+                        continue;
+                    }
+                    if (p.getY() < floorY) {
+                        if (e < 1.0 && p.getY() == floorY - 1) {
+                            level.setBlock(p, moss, 2);
                         }
-                    } else if (e < 1.0 && floor) {
-                        level.setBlock(p, moss, 2);
-                    } else if (e < 1.3 && oy > -0.5 && front < 0.45 && (oy < rv * 0.5 || random.nextInt(6) != 0)) {
-                        // roof and back wall of roots lying outward from the trunk (a few gaps); the front stays open
+                        continue;
+                    }
+                    if (e < 1.0) {
+                        level.setBlock(p, air, 2);
+                    } else if (e < 1.22 && along < ra * 0.55) {
+                        // walls and roof: roots lying outward from the trunk where it shows, earth elsewhere
                         BlockState here = level.getBlockState(p);
-                        if (free(here) || here.is(BlockTags.DIRT)) {
-                            Direction.Axis axis = Math.abs(p.getX() - origin.getX()) > Math.abs(p.getZ() - origin.getZ()) ? Direction.Axis.X : Direction.Axis.Z;
+                        boolean open = here.isAir() || free(here);
+                        if ((open && p.getY() >= origin.getY() - 1) || (!open && random.nextInt(3) == 0)) {
+                            Direction.Axis axis = Math.abs(dx) > Math.abs(dz) ? Direction.Axis.X : Direction.Axis.Z;
                             level.setBlock(p, root.setValue(RotatedPillarBlock.AXIS, axis), 2);
                         }
                     }
                 }
             }
         }
-        // jade vines hanging from the roof inside, their tips glowing
-        for (int i = 0; i < 6; i++) {
-            BlockPos v = BlockPos.containing(cx + (random.nextDouble() - 0.5) * rh * 1.2, cy + rv * 0.6, cz + (random.nextDouble() - 0.5) * rh * 1.2);
-            while (level.getBlockState(v).isAir() && v.getY() < cy + rv * 1.4) {
-                v = v.above();
-            }
-            if (!level.getBlockState(v).isAir() && level.getBlockState(v.below()).isAir()) {
-                level.setBlock(v.below(), vine, 2);
-            }
-        }
-        lastDen = new Vec3(cx, Math.floor(cy - rv * 0.55) + 1, cz);
-        lastDenDir = new Vec3(dx, 0, dz);
-        // the way out: the ground in front is lowered to the floor of the den
-        for (double s = rh * 0.6; s <= rh + 4.0; s += 0.5) {
-            for (int w = -2; w <= 2; w++) {
-                double px = cx + dx * s - dz * w, pz = cz + dz * s + dx * w;
-                BlockPos col = BlockPos.containing(px, cy, pz);
-                if (Math.abs(col.getX() - origin.getX()) > REACH || Math.abs(col.getZ() - origin.getZ()) > REACH) {
+        // the ramp: from the far end of the den up to the ground, 7 wide and 6 high above it
+        int ground = origin.getY();
+        double s0 = ra * 0.4, s1 = ra + 9.0;
+        for (double st = s0; st <= s1; st += 0.4) {
+            int rampY = floorY + (int) Math.round(Math.max(0.0, (st - s0) / (s1 - s0)) * (ground - floorY));
+            for (double w = -3.4; w <= 3.4; w += 0.5) {
+                BlockPos col = BlockPos.containing(cx + dx * st - dz * w, rampY, cz + dz * st + dx * w);
+                if (!inReach.test(col)) {
                     continue;
                 }
-                int floorY = (int) Math.floor(cy - rv * 0.55) + 1 + (int) Math.max(0, (s - rh) * 0.8);
-                for (int y = floorY; y < floorY + 4; y++) {
+                for (int y = rampY; y < rampY + 6; y++) {
                     BlockPos q = new BlockPos(col.getX(), y, col.getZ());
-                    if (!level.getBlockState(q).is(BlockTags.LOGS)) {
+                    double tx = q.getX() - origin.getX(), tz = q.getZ() - origin.getZ();
+                    if (tx * tx + tz * tz > base * base || y < origin.getY()) {
                         level.setBlock(q, air, 2);
                     }
                 }
+                BlockPos under = new BlockPos(col.getX(), rampY - 1, col.getZ());
+                if (level.getBlockState(under).isAir()) {
+                    level.setBlock(under, moss, 2);
+                }
             }
         }
-        // the dragon of this tree
+        // jade vines from the roof, their tips glowing
+        for (int i = 0; i < 8; i++) {
+            BlockPos v = BlockPos.containing(cx + (random.nextDouble() - 0.5) * ra, floorY + 3, cz + (random.nextDouble() - 0.5) * rc);
+            while (inReach.test(v) && level.getBlockState(v).isAir() && v.getY() < floorY + 10) {
+                v = v.above();
+            }
+            if (inReach.test(v) && !level.getBlockState(v).isAir() && level.getBlockState(v.below()).isAir()
+                    && level.getBlockState(v.below(2)).isAir() && v.getY() - floorY > 5) {
+                level.setBlock(v.below(), vine, 2);
+            }
+        }
+        lastDen = new Vec3(cx, floorY, cz);
+        lastDenDir = new Vec3(dx, 0, dz);
+        // the dragon, lying in the den facing the way out, where its box is free
         try {
             var type = dev.behemothmoon.registry.ModCreatures.TYPES.get("dragon_de_jade").get();
             dev.behemothmoon.creature.BehemoonCreature dragon = type.create(level.getLevel());
             if (dragon != null) {
-                BlockPos at = BlockPos.containing(cx, Math.floor(cy - rv * 0.55) + 1, cz);
-                dragon.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, (float) Math.toDegrees(Math.atan2(dz, dx)) - 90.0F, 0.0F);
-                dragon.home = at;
-                dragon.setPersistenceRequired();
-                dragon.finalizeSpawn(level, level.getCurrentDifficultyAt(at), net.minecraft.world.entity.MobSpawnType.STRUCTURE, null, null);
-                level.addFreshEntityWithPassengers(dragon);
-                dev.behemothmoon.BehemothMoon.LOGGER.info("Behemoth Moon: jade dragon den at {}", at);
+                for (double back = 0.0; back <= 3.0; back += 1.0) {
+                    BlockPos at = BlockPos.containing(cx - dx * back, floorY, cz - dz * back);
+                    dragon.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, (float) Math.toDegrees(Math.atan2(dz, dx)) - 90.0F, 0.0F);
+                    if (!boxFree(level, dragon.getBoundingBox().inflate(0.3, 0.0, 0.3))) {
+                        continue;
+                    }
+                    dragon.home = at;
+                    dragon.setPersistenceRequired();
+                    dragon.finalizeSpawn(level, level.getCurrentDifficultyAt(at), net.minecraft.world.entity.MobSpawnType.STRUCTURE, null, null);
+                    level.addFreshEntityWithPassengers(dragon);
+                    dev.behemothmoon.BehemothMoon.LOGGER.info("Behemoth Moon: jade dragon den at {}", at);
+                    break;
+                }
             }
         } catch (RuntimeException ex) {
             dev.behemothmoon.BehemothMoon.LOGGER.warn("Behemoth Moon: no dragon in the den at {}", origin, ex);
         }
+    }
+
+    private static boolean boxFree(WorldGenLevel level, net.minecraft.world.phys.AABB box) {
+        for (BlockPos p : BlockPos.betweenClosed(BlockPos.containing(box.minX, box.minY, box.minZ), BlockPos.containing(box.maxX, box.maxY, box.maxZ))) {
+            if (!level.getBlockState(p).getCollisionShape(level, p).isEmpty()) {
+                return false;
+            }
+        }
+        return true;
     }
 
     private static boolean free(BlockState state) {

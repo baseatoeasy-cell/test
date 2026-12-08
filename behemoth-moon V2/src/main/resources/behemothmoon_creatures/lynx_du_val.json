@@ -69,5 +69,37 @@
     "traque": 1.8167,
     "fuite": 0.7167,
     "freine": 0.7667
+  },
+  "sounds": {
+    "events": {
+      "ambient": "behemothmoon:creature.lynx_du_val.ambient",
+      "growl": "behemothmoon:creature.lynx_du_val.growl",
+      "swipe": "behemothmoon:creature.lynx_du_val.swipe",
+      "pounce": "behemothmoon:creature.lynx_du_val.pounce",
+      "step": "behemothmoon:creature.lynx_du_val.step",
+      "hurt": "behemothmoon:creature.lynx_du_val.hurt",
+      "death": "behemothmoon:creature.lynx_du_val.death"
+    },
+    "clips": {
+      "feule": [
+        [
+          0.2,
+          "growl"
+        ]
+      ],
+      "coup-de-patte": [
+        [
+          0.25,
+          "swipe"
+        ]
+      ],
+      "bond": [
+        [
+          0.0,
+          "pounce"
+        ]
+      ]
+    },
+    "interval": 700
   }
 }

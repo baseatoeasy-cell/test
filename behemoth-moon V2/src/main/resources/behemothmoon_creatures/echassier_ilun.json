@@ -90,5 +90,75 @@
     "vol-rase": 1.375,
     "virage": 1.7917,
     "atterrit": 2.0417
+  },
+  "sounds": {
+    "events": {
+      "ambient": "behemothmoon:creature.echassier_ilun.ambient",
+      "alarm": "behemothmoon:creature.echassier_ilun.alarm",
+      "wings": "behemothmoon:creature.echassier_ilun.wings",
+      "wade": "behemothmoon:creature.echassier_ilun.wade",
+      "step": "behemothmoon:creature.echassier_ilun.step",
+      "peck": "behemothmoon:creature.echassier_ilun.peck",
+      "preen": "behemothmoon:creature.echassier_ilun.preen",
+      "hurt": "behemothmoon:creature.echassier_ilun.hurt",
+      "death": "behemothmoon:creature.echassier_ilun.death"
+    },
+    "clips": {
+      "alerte": [
+        [
+          0.1,
+          "alarm"
+        ]
+      ],
+      "decolle": [
+        [
+          0.5,
+          "wings"
+        ],
+        [
+          1.0,
+          "wings"
+        ]
+      ],
+      "vol-rase": [
+        [
+          0.3,
+          "wings"
+        ]
+      ],
+      "virage": [
+        [
+          0.4,
+          "wings"
+        ]
+      ],
+      "atterrit": [
+        [
+          0.3,
+          "wings"
+        ],
+        [
+          1.4,
+          "wade"
+        ]
+      ],
+      "picore": [
+        [
+          1.0,
+          "peck"
+        ]
+      ],
+      "lisse-plumes": [
+        [
+          0.6,
+          "preen"
+        ],
+        [
+          1.6,
+          "preen"
+        ]
+      ]
+    },
+    "interval": 420
   }
 }

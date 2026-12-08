@@ -15,6 +15,10 @@
       "block_search_extent": 8,
       "offset": 2.0
     },
+    "additions_sound": {
+      "sound": "behemothmoon:ambient.vale.additions",
+      "tick_chance": 0.0111
+    },
     "music": {
       "sound": "minecraft:music.overworld.cherry_grove",
       "min_delay": 12000,

@@ -48,5 +48,14 @@
     "marche-sol": 0.6833,
     "picore": 1.45,
     "alerte": 0.8
+  },
+  "sounds": {
+    "events": {
+      "ambient": "behemothmoon:creature.picore_lune.ambient",
+      "hurt": "behemothmoon:creature.picore_lune.hurt",
+      "death": "behemothmoon:creature.picore_lune.death"
+    },
+    "clips": {},
+    "interval": 240
   }
 }

@@ -220,12 +220,21 @@ public final class CreatureBrain {
         for (Direction d : Direction.Plane.HORIZONTAL) {
             for (int k = 1; k <= 2; k++) {
                 BlockPos p = at.relative(d, k);
-                if (l.getBlockState(p).isSolidRender(l, p) && l.getBlockState(p.above()).isSolidRender(l, p.above())) {
+                // v2.19.0: a rock at the height of its cheek is enough (outcrops on the surface)
+                if (l.getBlockState(p).isSolidRender(l, p) && (rocky(l.getBlockState(p)) || l.getBlockState(p.above()).isSolidRender(l, p.above()))) {
                     return p;
                 }
             }
         }
         return null;
+    }
+
+    /** Bare mineral ground: sand, gravel, stone of any kind (the Sonde-roche's ground). */
+    static boolean rocky(BlockState st) {
+        return st.is(BlockTags.SAND) || st.is(BlockTags.BASE_STONE_OVERWORLD) || st.is(net.minecraft.world.level.block.Blocks.GRAVEL)
+                || st.is(BehemoonBlocks.PALE_SAND.get()) || st.is(dev.behemothmoon.registry.ModBlocks.LUNAR_STONE.get())
+                || st.is(dev.behemothmoon.registry.ModBlocks.REGOLITH.get()) || st.is(BehemoonBlocks.SELENIAN_SOIL.get())
+                || st.getSoundType() == net.minecraft.world.level.block.SoundType.STONE;
     }
 
     static boolean dragonNear(BehemoonCreature m, double r) {
@@ -469,10 +478,11 @@ public final class CreatureBrain {
                     }
                 }
             }
-            if (m.baseSpecies().behavior.has("underground")) {
-                for (int i = 0; i < 10; i++) {
+            if (m.baseSpecies().behavior.has("rocky")) {
+                // v2.19.0: it keeps to bare ground - beaches, rocks sticking out, galleries
+                for (int i = 0; i < 12; i++) {
                     Vec3 v = LandRandomPos.getPos(m, 10, 4);
-                    if (v != null && !l.canSeeSky(BlockPos.containing(v))) {
+                    if (v != null && rocky(l.getBlockState(BlockPos.containing(v).below()))) {
                         return v;
                     }
                 }
@@ -1060,12 +1070,14 @@ public final class CreatureBrain {
                 float time = (now - start) / 20.0F;
                 if (attack.equals("souffle-vert")) {
                     breath(level, time, now);
+                } else if (attack.equals("morsure")) {
+                    bite(level, time, t);
                 } else {
                     crystals(level, time);
                 }
                 if (!m.busy()) {
+                    cooldown = attack.equals("morsure") ? 14 + m.getRandom().nextInt(16) : 40 + m.getRandom().nextInt(40);
                     attack = "";
-                    cooldown = 40 + m.getRandom().nextInt(40);
                 }
                 return;
             }
@@ -1076,11 +1088,15 @@ public final class CreatureBrain {
                 cooldown--;
             }
             double d = m.distanceTo(t);
-            boolean breathOk = d < 11.0;
-            boolean crystalOk = d > 4.0 && d < 16.0;
-            if (cooldown == 0 && (breathOk || crystalOk) && m.hasLineOfSight(t)) {
-                attack = crystalOk && (crystalsNext || !breathOk) ? "colonnes-cristal" : "souffle-vert";
-                crystalsNext = !attack.equals("colonnes-cristal");
+            // v2.19.0: close up it bites (Alexandre), further it breathes or raises the crystals
+            boolean biteOk = d < 5.0 && m.species().has("morsure");
+            boolean breathOk = d < 11.0 && !biteOk;
+            boolean crystalOk = d > 5.0 && d < 16.0;
+            if (cooldown == 0 && (biteOk || breathOk || crystalOk) && m.hasLineOfSight(t)) {
+                attack = biteOk ? "morsure" : crystalOk && (crystalsNext || !breathOk) ? "colonnes-cristal" : "souffle-vert";
+                if (!attack.equals("morsure")) {
+                    crystalsNext = !attack.equals("colonnes-cristal");
+                }
                 yaw = m.yawTo(t.position());
                 start = now;
                 hitZones.clear();
@@ -1096,7 +1112,7 @@ public final class CreatureBrain {
                 }
                 return;
             }
-            if (d > 6.0 || !m.hasLineOfSight(t)) {
+            if (d > 4.5 || !m.hasLineOfSight(t)) {
                 if (m.getNavigation().isDone() || now % 20 == 0) {
                     m.getNavigation().moveTo(t, m.walkModifier() * 1.6);
                 }
@@ -1122,14 +1138,25 @@ public final class CreatureBrain {
             if (time < 1.04F || time > 2.76F) {
                 return;
             }
-            Vec3 f = forward(yaw);
-            Vec3 mouth = m.position().add(f.scale(m.getBbWidth() * 0.6 + 0.8)).add(0.0, m.getBbHeight() * 0.55, 0.0);
-            for (int i = 0; i < 6; i++) {
-                double k = 1.0 + m.getRandom().nextDouble() * 11.0;
-                double spread = k * 0.25;
-                Vec3 p = mouth.add(f.scale(k)).add((m.getRandom().nextDouble() - 0.5) * spread, (m.getRandom().nextDouble() - 0.6) * spread,
+            // v2.19.0: from the mouth (bouche_fx) along the breath axis (axe_souffle_fx) of the clip, not from the body
+            float[] local = m.species().fxAt("souffle-vert", time);
+            Vec3 mouth;
+            Vec3 f;
+            if (local != null) {
+                Vec3[] w = m.fxWorld(local, yaw);
+                mouth = w[0];
+                f = w[1];
+            } else {
+                f = forward(yaw);
+                mouth = m.position().add(f.scale(m.getBbWidth() * 0.6 + 0.8)).add(0.0, m.getBbHeight() * 0.55, 0.0);
+            }
+            for (int i = 0; i < 8; i++) {
+                double k = 0.3 + m.getRandom().nextDouble() * 11.5;
+                double spread = k * 0.22;
+                Vec3 p = mouth.add(f.scale(k)).add((m.getRandom().nextDouble() - 0.5) * spread, (m.getRandom().nextDouble() - 0.5) * spread,
                         (m.getRandom().nextDouble() - 0.5) * spread);
-                level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, p.x, p.y, p.z, 1, 0.05, 0.05, 0.05, 0.01);
+                Vec3 v = f.scale(0.25 + m.getRandom().nextDouble() * 0.2);
+                level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, p.x, p.y, p.z, 0, v.x, v.y, v.z, 1.0);
                 level.sendParticles(new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(0.3F, 0.95F, 0.5F), 1.4F),
                         p.x, p.y, p.z, 1, 0.1, 0.1, 0.1, 0.0);
             }
@@ -1143,8 +1170,7 @@ public final class CreatureBrain {
                 if (len > 12.0 || len < 1.0E-3) {
                     continue;
                 }
-                // half-angle 14 degrees, with some room for the target's size
-                double c = to.normalize().dot(f.add(0.0, -0.1, 0.0).normalize());
+                double c = to.normalize().dot(f);
                 if (c < cos - e.getBbWidth() / Math.max(2.0, len)) {
                     continue;
                 }
@@ -1153,6 +1179,29 @@ public final class CreatureBrain {
                     continue;
                 }
                 hit(m, e, 0.5F);
+            }
+        }
+
+        /** The bite: the jaws close at 0.56 s on what is within reach of the mouth. */
+        private boolean bitten;
+
+        private void bite(ServerLevel level, float time, LivingEntity target) {
+            if (time < 0.05F) {
+                bitten = false;
+            }
+            if (bitten || time < 0.52F) {
+                return;
+            }
+            bitten = true;
+            float[] local = m.species().fxAt("morsure", 0.55F);
+            Vec3 mouth = local != null ? m.fxWorld(local, yaw)[0] : m.position().add(forward(yaw).scale(3.5)).add(0, 1.8, 0);
+            for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(mouth, mouth).inflate(2.2), e -> e != m && e.isAlive())) {
+                if (e.getBoundingBox().inflate(1.0).contains(mouth) || e.getBoundingBox().getCenter().distanceTo(mouth) < 2.2) {
+                    hit(m, e, 1.3F);
+                    Vec3 push = e.position().subtract(m.position()).multiply(1, 0, 1).normalize();
+                    e.push(push.x * 0.8, 0.3, push.z * 0.8);
+                    e.hurtMarked = true;
+                }
             }
         }
 

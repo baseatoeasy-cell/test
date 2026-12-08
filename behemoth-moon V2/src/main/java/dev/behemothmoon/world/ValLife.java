@@ -133,100 +133,35 @@ public final class ValLife {
         }
     }
 
-    /** 1 or 2 on the floor of a stone gallery under the Vale (a wall within reach), at most 3 around. */
+    /**
+     * v2.19.0 (Alexandre: none to be seen) - 1 or 2 on the surface where the ground is bare: a beach of pale sand by the
+     * water, or rock sticking out of the meadow; at most 3 around.
+     */
     private static void sondes(ServerLevel level, ServerPlayer p, RandomSource r) {
-        BlockPos c = column(p, r, 12, 40);
-        if (!vale(level, c)) {
-            return;
-        }
-        int surface = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, c.getX(), c.getZ());
-        int y = Math.min(surface - 6, (int) p.getY() + 16) - r.nextInt(40);
-        for (int k = 0; k < 24; k++, y--) {
-            BlockPos q = new BlockPos(c.getX(), y, c.getZ());
-            if (y <= level.getMinBuildHeight() + 2) {
-                return;
-            }
-            if (level.getBlockState(q).isAir() && level.getBlockState(q.above()).isAir()
-                    && level.getBlockState(q.below()).isSolidRender(level, q.below()) && !level.canSeeSky(q)) {
-                boolean wall = false;
-                for (var d : net.minecraft.core.Direction.Plane.HORIZONTAL) {
-                    for (int s = 1; s <= 2 && !wall; s++) {
-                        BlockPos w = q.relative(d, s);
-                        wall = level.getBlockState(w).isSolidRender(level, w);
-                    }
-                }
-                if (!wall || around(level, q, "sonde_roche", 40) >= 3 || level.getBrightness(net.minecraft.world.level.LightLayer.SKY, q) > 0) {
-                    return;
-                }
-                int n = 1 + (r.nextInt(3) == 0 ? 1 : 0);
-                for (int i = 0; i < n; i++) {
-                    spawn(level, "sonde_roche", q.getX() + 0.5 + i * 0.8, q.getY(), q.getZ() + 0.5);
-                }
-                return;
-            }
-        }
-    }
-
-    /** One adult per territory: at the foot of a giant jade, on firm ground with room for its body and its wings. */
-    private static void dragon(ServerLevel level, ServerPlayer p, RandomSource r) {
-        long cell = net.minecraft.world.level.ChunkPos.asLong(p.getBlockX() >> 8, p.getBlockZ() >> 8);
-        Territories t = Territories.get(level);
-        if (t.decided.contains(cell)) {
-            return;
-        }
-        // one territory in three keeps a dragon (decided from the world seed, the same on every server run)
-        long h = cell * 0x9E3779B97F4A7C15L ^ level.getSeed();
-        boolean has = Math.floorMod(h >>> 17, 3) == 0;
-        if (!has) {
-            t.add(cell);
-            return;
-        }
         for (int i = 0; i < 6; i++) {
-            BlockPos c = column(p, r, 24, 64);
-            if (!vale(level, c) || (c.getX() >> 8) != (p.getBlockX() >> 8) || (c.getZ() >> 8) != (p.getBlockZ() >> 8)) {
+            BlockPos c = column(p, r, 16, 44);
+            if (!vale(level, c)) {
                 continue;
             }
-            int ground = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, c.getX(), c.getZ());
-            // a giant jade: a jade trunk standing at least 12 blocks high from the ground
-            BlockPos base = null;
-            for (BlockPos q : BlockPos.betweenClosed(new BlockPos(c.getX() - 6, ground - 1, c.getZ() - 6), new BlockPos(c.getX() + 6, ground + 1, c.getZ() + 6))) {
-                if (level.getBlockState(q).is(BehemoonBlocks.JADE_LOG.get()) && !level.getBlockState(q.below()).is(BehemoonBlocks.JADE_LOG.get())
-                        && level.getBlockState(q.above(11)).is(BehemoonBlocks.JADE_LOG.get())) {
-                    base = q.immutable();
-                    break;
-                }
-            }
-            if (base == null) {
+            int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, c.getX(), c.getZ());
+            BlockPos at = new BlockPos(c.getX(), y, c.getZ());
+            var below = level.getBlockState(at.below());
+            boolean sand = below.is(BehemoonBlocks.PALE_SAND.get()) || below.is(BlockTags.SAND);
+            boolean rock = below.is(dev.behemothmoon.registry.ModBlocks.LUNAR_STONE.get()) || below.is(BlockTags.BASE_STONE_OVERWORLD)
+                    || below.getSoundType() == net.minecraft.world.level.block.SoundType.STONE;
+            if (!(sand || rock) || !level.getFluidState(at).isEmpty() || !level.getBlockState(at).isAir()
+                    || around(level, at, "sonde_roche", 40) >= 3) {
                 continue;
             }
-            for (int k = 0; k < 12; k++) {
-                double a = r.nextDouble() * Math.PI * 2.0;
-                double d = 4.0 + r.nextDouble() * 5.0;
-                int x = (int) Math.floor(base.getX() + Math.cos(a) * d);
-                int z = (int) Math.floor(base.getZ() + Math.sin(a) * d);
-                int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
-                BlockPos at = new BlockPos(x, y, z);
-                if (!level.getFluidState(at.below()).isEmpty() || !level.getBlockState(at.below()).isSolidRender(level, at.below())) {
-                    continue;
-                }
-                boolean room = true;
-                for (BlockPos q : BlockPos.betweenClosed(at.offset(-2, 0, -2), at.offset(2, 3, 2))) {
-                    if (!level.getBlockState(q).getCollisionShape(level, q).isEmpty()) {
-                        room = false;
-                        break;
-                    }
-                }
-                if (room) {
-                    spawn(level, "dragon_de_jade", x + 0.5, y, z + 0.5);
-                    t.add(cell);
-                    BehemothMoon.LOGGER.info("Behemoth Moon: a jade dragon settles at {} {} {}", x, y, z);
-                    return;
-                }
+            int n = 1 + (r.nextInt(3) == 0 ? 1 : 0);
+            for (int k = 0; k < n; k++) {
+                spawn(level, "sonde_roche", at.getX() + 0.5 + k * 0.9, at.getY(), at.getZ() + 0.5);
             }
+            return;
         }
     }
 
-    /** The territories already decided (with or without a dragon): saved with the Behemoon level. */
+    /** Old territory records (2.18.0, the dragon is now generated with its den): kept so old saves load. */
     public static final class Territories extends SavedData {
         final Set<Long> decided = new HashSet<>();
 

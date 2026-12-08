@@ -10,6 +10,11 @@ public final class ModSounds {
 
     public static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, BehemothMoon.MOD_ID);
 
+    static {
+        // v2.19.0: the creatures' own sounds
+        ModCreatureSounds.init();
+    }
+
     /** One-shot boss roar played when the Behemoth Moon rises. */
     public static final RegistryObject<SoundEvent> BEHEMOTH_RISE = register("behemoth_rise");
     /** Looping dark drone used as the moon's soundtrack by Enhanced Celestials. */
