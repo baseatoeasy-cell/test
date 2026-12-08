@@ -21,6 +21,10 @@ on:
         description: "Also install Paliers (ci-extra/paliers-*.jar)"
         required: false
         default: "false"
+      jei:
+        description: "Also install JEI (plan jei: the information pages)"
+        required: false
+        default: "false"
       plan:
         description: "full, repro (a few views with the sky's layers left out in turn), showcase (armours, items, lights, caves), ui (Paliers menus, Chronicles, Emissary), creatures (the bestiary, clip by clip), habitat (the creatures living in an arranged corner of the Vale) or farm (crops, beacon, Plastron d Envol)"
         default: "full"
@@ -67,6 +71,7 @@ jobs:
           python3 "$T/modrinth_get.py" data-anchor "$G/mods" 1.0.0.24
           if [ "${{ inputs.epicfight }}" = "true" ]; then python3 "$T/modrinth_get.py" epic-fight "$G/mods" || true; fi
           if [ "${{ inputs.paliers }}" = "true" ]; then cp ci-extra/paliers-*.jar "$G/mods/"; fi
+          if [ "${{ inputs.jei }}" = "true" ]; then python3 "$T/modrinth_get.py" jei "$G/mods" || true; fi
           cat > "$G/options.txt" <<'OPT'
           version:3465
           onboardAccessibility:false
@@ -87,6 +92,7 @@ jobs:
           lang:en_us
           OPT
           sed -i 's/^ *//' "$G/options.txt"
+          if [ "${{ inputs.plan }}" = "jei" ]; then sed -i 's/^lang:en_us/lang:fr_fr/' "$G/options.txt"; fi
           printf 'earlyWindowControl = false\n' > "$G/config/fml.toml"
           ls -la "$G/mods"
       - name: Captures without shaders
@@ -97,6 +103,8 @@ jobs:
           if [ "${{ inputs.plan }}" = "creatures" ]; then export EXTRA_JVM=-Dbehemothmoon.skyshots.creatures=true; fi
           if [ "${{ inputs.plan }}" = "habitat" ]; then export EXTRA_JVM=-Dbehemothmoon.skyshots.habitat=true; fi
           if [ "${{ inputs.plan }}" = "farm" ]; then export EXTRA_JVM=-Dbehemothmoon.skyshots.farm=true; fi
+          if [ "${{ inputs.plan }}" = "census" ]; then export EXTRA_JVM=-Dbehemothmoon.skyshots.census=true; fi
+          if [ "${{ inputs.plan }}" = "jei" ]; then export EXTRA_JVM=-Dbehemothmoon.skyshots.jei=true; fi
           bash "behemoth-moon V2/tools/ci/run_game.sh" plain 1280x720 60
       - name: Captures with Oculus + Complementary
         if: ${{ inputs.shaders == 'true' }}
@@ -129,7 +137,7 @@ jobs:
           python3 "behemoth-moon V2/tools/ci/skyshots_sheets.py" "$G/screenshots" /tmp/out || true
           cp "$G"/screenshots/*.txt /tmp/out/ 2>/dev/null || true
           for f in plain shaders shopt; do
-            [ -f "$f-latest.log" ] && grep -E "SkyShots|Behemoon\]|ERROR|Exception|WARN.*(behemoth|oculus|iris)" "$f-latest.log" | head -400 > "/tmp/out/$f-log-excerpt.txt"
+            [ -f "$f-latest.log" ] && grep -E "SkyShots|Behemoon\]|CHAT|ERROR|Exception|WARN.*(behemoth|oculus|iris)" "$f-latest.log" | head -900 > "/tmp/out/$f-log-excerpt.txt"
             [ -f "$f.log" ] && tail -200 "$f.log" > "/tmp/out/$f-launcher-tail.txt"
           done
           cd /tmp/out
@@ -140,3 +148,4 @@ jobs:
           git add -A
           git commit -q -m "Sky captures of ${GITHUB_SHA}"
           git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" skyshots
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" skyshots:skyshots-${{ inputs.plan }}
