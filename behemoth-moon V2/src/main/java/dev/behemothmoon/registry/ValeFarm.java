@@ -125,7 +125,8 @@ public final class ValeFarm {
     // ---------------------------------------------------------------- equipment (sheet 07)
     public static final RegistryObject<Item> PLASTRON_ENVOL = ITEMS.register("plastron_envol_jade",
             () -> new dev.behemothmoon.item.PlastronEnvolItem(new Item.Properties().durability(
-                    net.minecraft.world.item.ArmorItem.Type.CHESTPLATE.getDurability(52)).rarity(net.minecraft.world.item.Rarity.EPIC)));
+                    dev.behemothmoon.item.MoonMaterials.MoonArmor.SELENITE.getDurabilityForType(net.minecraft.world.item.ArmorItem.Type.CHESTPLATE))
+                    .rarity(net.minecraft.world.item.Rarity.EPIC)));
 
     private ValeFarm() {
     }

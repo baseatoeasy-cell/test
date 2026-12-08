@@ -65,7 +65,9 @@ public class MelonStemBlock extends BushBlock implements BonemealableBlock {
         if (level.getRawBrightness(pos, 0) < 9) {
             return;
         }
-        float speed = net.minecraft.world.level.block.CropBlock.getGrowthSpeed(this, level, pos);
+        BlockState soil = level.getBlockState(pos.below());
+        float speed = soil.hasProperty(net.minecraft.world.level.block.FarmBlock.MOISTURE)
+                && soil.getValue(net.minecraft.world.level.block.FarmBlock.MOISTURE) > 0 ? 4.0F : 2.0F;
         if (!net.minecraftforge.common.ForgeHooks.onCropsGrowPre(level, pos, state, random.nextInt((int) (25.0F / speed) + 1) == 0)) {
             return;
         }
