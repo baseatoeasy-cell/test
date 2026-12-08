@@ -237,8 +237,9 @@ def add_clip(path, name, base, duration, offsets, axis=(1, 0, 0), fps=30):
         while len(bin_) % 4:
             bin_.append(0)
         off = len(bin_)
-        bin_.extend(arr.astype(np.float32).tobytes())
-        j["bufferViews"].append({"buffer": 0, "byteOffset": off, "byteLength": arr.nbytes})
+        data_ = np.ascontiguousarray(arr, dtype=np.float32).tobytes()
+        bin_.extend(data_)
+        j["bufferViews"].append({"buffer": 0, "byteOffset": off, "byteLength": len(data_)})
         acc_ = {"bufferView": len(j["bufferViews"]) - 1, "componentType": 5126, "count": count, "type": typ}
         if extra:
             acc_.update(extra)

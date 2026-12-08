@@ -752,20 +752,31 @@ public final class SkyShots {
                 {"sky", new Vec3(x, y + 4, z - 6), 0.0F, -28.0F},
                 {"gallery", new Vec3(x - 17, y + 1.0, z + 9.6), 0.0F, 8.0F},
                 {"dragon", new Vec3(x + 10, y + 5, z + 4), 0.0F, 15.0F},
-                {"den", new Vec3(x - 22, y + 6, z), 90.0F, 18.0F},
-                {"den_back", new Vec3(x - 54, y + 6, z), -90.0F, 18.0F},
         };
         STEPS.add(mc2 -> {
-            // the den seen from its opening
+            // inside the den, looking at the dragon from the foot of the tunnel
             Vec3 d = dev.behemothmoon.worldgen.GiantJadeTreeFeature.lastDen, dir = dev.behemothmoon.worldgen.GiantJadeTreeFeature.lastDenDir;
             if (d == null) {
                 return 1;
             }
-            Vec3 eye = d.add(dir.scale(12.0)).add(0, 3.0, 0);
-            yaw = (float) Math.toDegrees(Math.atan2(-dir.x, dir.z)) + 180.0F;
-            pitch = 12.0F;
+            Vec3 eye = d.add(dir.scale(6.0)).add(0, 3.5, 0);
+            yaw = (float) Math.toDegrees(Math.atan2(dir.x, -dir.z));
+            pitch = 20.0F;
             aiming = true;
             return teleport(mc2, eye) ? 160 : 1;
+        });
+        STEPS.add(mc2 -> shot(mc2, "habitat_den_inside"));
+        STEPS.add(mc2 -> {
+            // the mouth of the tunnel, from outside
+            Vec3 d = dev.behemothmoon.worldgen.GiantJadeTreeFeature.lastDen, dir = dev.behemothmoon.worldgen.GiantJadeTreeFeature.lastDenDir;
+            if (d == null) {
+                return 1;
+            }
+            Vec3 eye = d.add(dir.scale(27.0)).add(0, 15.0, 0);
+            yaw = (float) Math.toDegrees(Math.atan2(dir.x, -dir.z));
+            pitch = 30.0F;
+            aiming = true;
+            return teleport(mc2, eye) ? 60 : 1;
         });
         STEPS.add(mc2 -> shot(mc2, "habitat_den_front"));
         for (int round = 0; round < 3; round++) {
