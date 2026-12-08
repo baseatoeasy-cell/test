@@ -787,7 +787,7 @@ public final class SkyShots {
                         sp.getAbilities().flying = true;
                         sp.onUpdateAbilities();
                     });
-                    return teleport(mc2, new Vec3(x, y + 14, z - 30)) ? 60 : 1;
+                    return teleport(mc2, new Vec3(x, y + 16, z - 6)) ? 60 : 1;
                 });
                 STEPS.add(mc2 -> {
                     server.executeBlocking(() -> {
