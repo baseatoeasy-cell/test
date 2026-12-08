@@ -511,7 +511,7 @@ public class AdmiralEntity extends PathfinderMob {
             inspectStuck++;
         }
         getNavigation().stop();
-        getMoveControl().setWantedPosition(cx, to.getY(), cz, 0.55);
+        getMoveControl().setWantedPosition(cx, to.getY(), cz, 1.0);              // a mob walks at its speed squared: 1.0 is his pace
         return false;
     }
 
