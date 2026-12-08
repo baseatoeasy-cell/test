@@ -787,7 +787,7 @@ public final class SkyShots {
                         sp.getAbilities().flying = true;
                         sp.onUpdateAbilities();
                     });
-                    return teleport(mc2, new Vec3(x, y + 16, z - 6)) ? 60 : 1;
+                    return teleport(mc2, new Vec3(x, y + 36, z - 24)) ? 220 : 1;
                 });
                 STEPS.add(mc2 -> {
                     server.executeBlocking(() -> {
@@ -797,13 +797,11 @@ public final class SkyShots {
                     });
                     mc2.player.getAbilities().flying = false;
                     freeMotion = true;
-                    return 3;
-                });
-                STEPS.add(mc2 -> {
+                    mc2.player.setDeltaMovement(0, -0.3, 0.6);
                     mc2.player.startFallFlying();
                     mc2.player.connection.send(new net.minecraft.network.protocol.game.ServerboundPlayerCommandPacket(mc2.player,
                             net.minecraft.network.protocol.game.ServerboundPlayerCommandPacket.Action.START_FALL_FLYING));
-                    return 6;
+                    return 8;
                 });
                 STEPS.add(mc2 -> {
                     log("farm: low glide at " + mc2.player.blockPosition().toShortString() + " flying " + mc2.player.isFallFlying());
