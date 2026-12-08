@@ -787,6 +787,8 @@ public final class SkyShots {
                         sp.getAbilities().flying = true;
                         sp.onUpdateAbilities();
                     });
+                    // not exactly along the motion: vanilla's glide pose takes acos of (view . motion), NaN at 1 + epsilon
+                    yaw = 4.0F;
                     return teleport(mc2, new Vec3(x, y + 36, z - 24)) ? 220 : 1;
                 });
                 STEPS.add(mc2 -> {
