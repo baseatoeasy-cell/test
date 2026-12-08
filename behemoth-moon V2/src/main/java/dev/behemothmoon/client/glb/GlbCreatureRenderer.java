@@ -42,6 +42,8 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
         float rate = 1.0F;
         double last = -1.0;
         float speed;
+        /** v2.21.0 - the body's pitch, eased toward the entity's. */
+        float pitch;
         final Map<String, Integer> bones = new java.util.HashMap<>();
 
         State(Glb glb) {
@@ -122,6 +124,11 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
         poseStack.pushPose();
         float bodyYaw = Mth.rotLerp(partialTick, entity.yBodyRotO, entity.yBodyRot);
         poseStack.mulPose(Axis.YP.rotationDegrees(-bodyYaw + species.yaw));
+        // v2.21.0 - the whole body pitched (the Papillon des voutes clings head up to a hanging vine)
+        st.pitch += (entity.bodyPitch() - st.pitch) * 0.2F;
+        if (Math.abs(st.pitch) > 0.05F) {
+            poseStack.mulPose(Axis.XP.rotationDegrees(st.pitch));
+        }
         if (entity.deathTime > 0 && !species.has(species.death)) {
             float f = Math.min(1.0F, (entity.deathTime + partialTick - 1.0F) / 20.0F * 1.6F);
             poseStack.mulPose(Axis.ZP.rotationDegrees((float) Math.sqrt(f) * 90.0F));

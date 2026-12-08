@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "moisture=0": {
+      "model": "behemothmoon:block/selenian_farmland"
+    },
+    "moisture=1": {
+      "model": "behemothmoon:block/selenian_farmland"
+    },
+    "moisture=2": {
+      "model": "behemothmoon:block/selenian_farmland"
+    },
+    "moisture=3": {
+      "model": "behemothmoon:block/selenian_farmland"
+    },
+    "moisture=4": {
+      "model": "behemothmoon:block/selenian_farmland"
+    },
+    "moisture=5": {
+      "model": "behemothmoon:block/selenian_farmland"
+    },
+    "moisture=6": {
+      "model": "behemothmoon:block/selenian_farmland"
+    },
+    "moisture=7": {
+      "model": "behemothmoon:block/selenian_farmland_moist"
+    }
+  }
+}

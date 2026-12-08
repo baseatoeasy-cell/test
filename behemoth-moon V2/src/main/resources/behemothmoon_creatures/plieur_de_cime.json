@@ -38,18 +38,11 @@
   "sounds": {
     "events": {
       "ambient": "behemothmoon:creature.plieur_de_cime.ambient",
-      "glide": "behemothmoon:creature.plieur_de_cime.glide",
       "flap": "behemothmoon:creature.plieur_de_cime.flap",
       "hurt": "behemothmoon:creature.plieur_de_cime.hurt",
       "death": "behemothmoon:creature.plieur_de_cime.death"
     },
     "clips": {
-      "planer": [
-        [
-          0.05,
-          "glide"
-        ]
-      ],
       "atterrissage": [
         [
           0.2,
@@ -57,6 +50,6 @@
         ]
       ]
     },
-    "interval": 260
+    "interval": 700
   }
 }

@@ -1,0 +1,127 @@
+{
+  "width": 0.74,
+  "height": 0.55,
+  "health": 8,
+  "speed": 0.15,
+  "category": "ambient",
+  "idle": "mousselet.veille",
+  "walk": "mousselet.marche",
+  "walk_speed": 0.33,
+  "run": "mousselet.fuite",
+  "run_speed": 0.76,
+  "behavior": {
+    "action_interval": 120,
+    "wander_interval": 140,
+    "actions": [
+      {
+        "seq": [
+          "mousselet.pature"
+        ],
+        "weight": 5,
+        "when": [
+          "fern"
+        ]
+      },
+      {
+        "seq": [
+          "mousselet.frottement"
+        ],
+        "weight": 3,
+        "when": [
+          "flank_wall"
+        ]
+      },
+      {
+        "seq": [
+          "mousselet.se_couche",
+          "mousselet.sommeil*",
+          "mousselet.reveil"
+        ],
+        "hold": [
+          8,
+          14
+        ],
+        "weight": 3,
+        "when": [
+          "calm"
+        ]
+      },
+      {
+        "seq": [
+          "mousselet.veille*"
+        ],
+        "hold": [
+          3,
+          6
+        ],
+        "weight": 2
+      }
+    ],
+    "flee": {
+      "radius": 6,
+      "near": 2.5,
+      "wake": "mousselet.reveil",
+      "refuge": true,
+      "distance": 8,
+      "after": "mousselet.veille"
+    }
+  },
+  "sheet": "Mousselet des corniches v0.2: collision 0.74 x 0.55, walk 0.33 block/s, flight trot 0.76 block/s, groups 2-3",
+  "model": "mousselet_des_corniches",
+  "clips": {
+    "mousselet.frottement": 2.2083,
+    "mousselet.fuite": 0.5833,
+    "mousselet.marche": 1.0833,
+    "mousselet.pature": 2,
+    "mousselet.reveil": 1.2083,
+    "mousselet.se_couche": 1.125,
+    "mousselet.sommeil": 2,
+    "mousselet.veille": 2
+  },
+  "sounds": {
+    "events": {
+      "ambient": "behemothmoon:creature.mousselet_des_corniches.ambient",
+      "chew": "behemothmoon:creature.mousselet_des_corniches.chew",
+      "rub": "behemothmoon:creature.mousselet_des_corniches.rub",
+      "alarm": "behemothmoon:creature.mousselet_des_corniches.alarm",
+      "step": "behemothmoon:creature.mousselet_des_corniches.step",
+      "hurt": "behemothmoon:creature.mousselet_des_corniches.hurt",
+      "death": "behemothmoon:creature.mousselet_des_corniches.death"
+    },
+    "clips": {
+      "pature": [
+        [
+          0.6,
+          "chew"
+        ],
+        [
+          1.3,
+          "chew"
+        ]
+      ],
+      "frottement": [
+        [
+          0.6,
+          "rub"
+        ],
+        [
+          1.37,
+          "rub"
+        ]
+      ],
+      "reveil": [
+        [
+          0.3,
+          "ambient"
+        ]
+      ],
+      "se_couche": [
+        [
+          0.8,
+          "ambient"
+        ]
+      ]
+    },
+    "interval": 500
+  }
+}

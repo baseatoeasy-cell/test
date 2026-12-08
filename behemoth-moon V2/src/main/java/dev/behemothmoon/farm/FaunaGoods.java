@@ -103,6 +103,57 @@ public final class FaunaGoods {
                     m.spawnAtLocation(new ItemStack(ValeFarm.MEMBRANE.get()));
                 }
             }
+            // v2.21.0 - the caves (delivery "Faune des grottes")
+            case "papillon_des_voutes" -> {
+                // at the end of the sip (tick 25 of butinage), once per 12 000 ticks: a Paillette on the ledge under it
+                if (clip.equals("papillon.butinage") && prev < 1.24F && now >= 1.24F && time >= m.goodsNext[0]) {
+                    BlockPos vine = null;
+                    for (BlockPos q : BlockPos.betweenClosed(m.blockPosition().offset(-1, -1, -1), m.blockPosition().offset(1, 1, 1))) {
+                        if (level.getBlockState(q).getBlock() instanceof dev.behemothmoon.block.MoonVineBlock) {
+                            vine = q.immutable();
+                            break;
+                        }
+                    }
+                    if (vine == null || !dev.behemothmoon.creature.CreatureBrain.flowering(level, vine)) {
+                        return;
+                    }
+                    BlockPos ledge = null;
+                    for (int k = 1; k <= 10; k++) {
+                        BlockPos q = m.blockPosition().below(k);
+                        if (level.getBlockState(q).isFaceSturdy(level, q, net.minecraft.core.Direction.UP)) {
+                            if (level.getBlockState(q.above()).getCollisionShape(level, q.above()).isEmpty()) {
+                                ledge = q.above();
+                            }
+                            break;
+                        }
+                    }
+                    if (ledge == null) {
+                        return;
+                    }
+                    m.goodsNext[0] = time + 12000L;
+                    net.minecraft.world.entity.item.ItemEntity flake = new net.minecraft.world.entity.item.ItemEntity(level,
+                            m.getX(), m.getY() - 0.1, m.getZ(), new ItemStack(ValeFarm.PAILLETTE.get()));
+                    flake.setDeltaMovement(0, -0.02, 0);
+                    level.addFreshEntity(flake);
+                    level.sendParticles(net.minecraft.core.particles.ParticleTypes.GLOW, m.getX(), m.getY(), m.getZ(), 6, 0.1, 0.1, 0.1, 0.01);
+                }
+            }
+            case "mousselet_des_corniches" -> {
+                // the flank against the rock at 1.37 s of frottement, once per 18 000 ticks: one Mousse douce beside it
+                if (clip.equals("mousselet.frottement") && prev < 1.37F && now >= 1.37F && time >= m.goodsNext[0]) {
+                    BlockPos rock = dev.behemothmoon.creature.CreatureBrain.flankRock(m);
+                    BlockPos at = m.blockPosition();
+                    if (rock == null || !level.getBlockState(at).getCollisionShape(level, at).isEmpty()) {
+                        return;
+                    }
+                    m.goodsNext[0] = time + 18000L;
+                    net.minecraft.world.phys.Vec3 c = net.minecraft.world.phys.Vec3.atBottomCenterOf(at).lerp(net.minecraft.world.phys.Vec3.atBottomCenterOf(rock), 0.3);
+                    net.minecraft.world.entity.item.ItemEntity moss = new net.minecraft.world.entity.item.ItemEntity(level, c.x, at.getY() + 0.2, c.z,
+                            new ItemStack(ValeFarm.MOUSSE_DOUCE.get()));
+                    moss.setDeltaMovement(0, 0.05, 0);
+                    level.addFreshEntity(moss);
+                }
+            }
             case "sonde_roche" -> {
                 if (clip.equals("sondage") && prev < 1.70F && now >= 1.70F && time >= m.goodsNext[0] && m.getRandom().nextInt(3) == 0) {
                     m.goodsNext[0] = time + 6000L;

@@ -3,6 +3,7 @@ package dev.behemothmoon.creature;
 import dev.behemothmoon.registry.ValeFarm;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -15,18 +16,20 @@ import net.minecraft.world.phys.Vec3;
 import java.util.List;
 
 /**
- * v2.20.0 - the Valcorne's husbandry and hunting (sheet 03, delivery v0.3), on the server, by the world's game time:
+ * v2.20.0 - the Valcorne's husbandry and hunting (sheet 03, delivery v0.3), on the server, by the world's game time.
+ * v2.21.0 (Alexandre: "comme dans l'Overworld"): it works like the Overworld's cows and sheep.
  * <ul>
- * <li>Habituation: a ration of Fourrage du Val to a calm adult, one every 3 s at most, plays prend-fourrage; after
- * three the adult is used to people (less flight distance, still protects the young).</li>
- * <li>Pairing: a used-to adult fed again, calm and off its 5-minute recovery, looks for a mate for 30 s: a used-to
- * adult of the other sex fed too and free. They come within 3 blocks; after 8 s together one young is born on a safe
- * spot next to them (it waits for one); both go into recovery. One pair at a time for each.</li>
- * <li>Growth: a young follows an adult, grows over 24 000 ticks (20 minutes) - it gets bigger - then becomes the male
- * or the female drawn at its birth, once there is room for the adult body. A young does not breed.</li>
+ * <li>Tempted: a player holding Fourrage du Val within 10 blocks is followed (no flight from that player); the
+ * herder's horn (Cor du pâtre) calls the Valcornes around for 30 s the same way.</li>
+ * <li>Fed an adult: one Fourrage puts it in love for 30 s (hearts), unless it is already in love or rests after a
+ * birth (5 minutes). Two adults in love, a male and a female (the female has the short antlers and the paler coat;
+ * Jade and the name say which), come together within 8 blocks; after 3 s side by side the female gives birth to one
+ * young, with a little experience, as in the Overworld.</li>
+ * <li>Fed a young: it grows a tenth of what it has left. A young grows into an adult in 20 minutes (it gets
+ * bigger), into the male or the female drawn at its birth, once there is room for the adult body.</li>
  * <li>Moult: a calm adult drops 1-2 mane strands on firm ground every 36 000 ticks (30 minutes) at most.</li>
  * <li>Loot: adults 2-4 meat (roasted if it died burning) plus up to 2 with Looting, 1-2 hides, the male 1 antler; the
- * young nothing.</li>
+ * young nothing. Experience: 1-3 for an adult killed by a player, as the Overworld's animals.</li>
  * </ul>
  */
 public final class ValcorneLife {
@@ -49,34 +52,71 @@ public final class ValcorneLife {
 
     // ---------------------------------------------------------------- feeding
 
+    public static boolean food(ItemStack stack) {
+        return stack.is(ValeFarm.FOURRAGE.get());
+    }
+
+    /** This player is tempting the Valcorne (fodder in a hand) or has called it with the horn: it comes, it does not flee. */
+    public static boolean tempting(BehemoonCreature m, Player p) {
+        if (!is(m) || p == null || p.isSpectator()) {
+            return false;
+        }
+        if (m.calledBy != null && m.calledBy.equals(p.getUUID()) && m.level().getGameTime() < m.calledUntil) {
+            return true;
+        }
+        return food(p.getMainHandItem()) || food(p.getOffhandItem());
+    }
+
     public static InteractionResult feed(BehemoonCreature m, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (!stack.is(ValeFarm.FOURRAGE.get()) || young(m) || m.busy() || m.fleeing || m.getTarget() != null) {
+        if (!food(stack) || m.getTarget() != null) {
             return null;
+        }
+        long now = m.level().getGameTime();
+        boolean canLove = !young(m) && now >= m.breedCooldownUntil && now > m.loveUntil;
+        if (!young(m) && !canLove) {
+            return null; // in love already, or resting after a birth: as in the Overworld, nothing
         }
         if (m.level().isClientSide) {
             return InteractionResult.SUCCESS;
         }
-        long now = m.level().getGameTime();
-        if (now - m.lastFeed < 60) {
-            return InteractionResult.CONSUME;
-        }
-        m.lastFeed = now;
-        boolean wasUsed = m.habituation >= 3;
-        m.getNavigation().stop();
-        m.perform(0, m.yawTo(player.position()), "prend-fourrage");
         if (!player.getAbilities().instabuild) {
             stack.shrink(1);
         }
+        m.lastFeed = now;
         m.habituation = Math.min(5, m.habituation + 1);
         ServerLevel level = (ServerLevel) m.level();
-        if (wasUsed && now >= m.breedCooldownUntil && m.partner == null) {
-            m.loveUntil = now + 600;
-            level.sendParticles(ParticleTypes.HEART, m.getX(), m.getY() + m.getBbHeight(), m.getZ(), 4, 0.4, 0.3, 0.4, 0.0);
+        if (!m.busy() && !m.fleeing) {
+            m.getNavigation().stop();
+            m.perform(0, m.yawTo(player.position()), "prend-fourrage");
+        }
+        if (young(m)) {
+            // a tenth of what it has left to grow
+            long left = Math.max(0L, GROW_TICKS - (now - m.bornAt));
+            m.bornAt -= left / 10;
+            level.sendParticles(ParticleTypes.HAPPY_VILLAGER, m.getX(), m.getY() + m.getBbHeight() * 0.8, m.getZ(), 5, 0.3, 0.3, 0.3, 0.0);
         } else {
-            level.sendParticles(ParticleTypes.HAPPY_VILLAGER, m.getX(), m.getY() + m.getBbHeight() * 0.8, m.getZ(), 5, 0.4, 0.3, 0.4, 0.0);
+            m.loveUntil = now + 600;
+            m.partner = null;
+            m.pairSince = 0L;
+            level.sendParticles(ParticleTypes.HEART, m.getX(), m.getY() + m.getBbHeight(), m.getZ(), 4, 0.4, 0.3, 0.4, 0.0);
         }
         return InteractionResult.CONSUME;
+    }
+
+    /** The herder's horn: the Valcornes within 48 blocks come to this player for 30 s. Returns how many heard it. */
+    public static int call(Player player) {
+        long now = player.level().getGameTime();
+        int n = 0;
+        for (BehemoonCreature m : player.level().getEntitiesOfClass(BehemoonCreature.class, player.getBoundingBox().inflate(48.0), ValcorneLife::is)) {
+            if (m.getTarget() != null) {
+                continue;
+            }
+            m.calledBy = player.getUUID();
+            m.calledUntil = now + 600;
+            n++;
+        }
+        return n;
     }
 
     // ---------------------------------------------------------------- every 10 ticks
@@ -99,24 +139,35 @@ public final class ValcorneLife {
     }
 
     private static void breed(BehemoonCreature m, ServerLevel level, long now) {
+        boolean inLove = now <= m.loveUntil;
+        if (inLove && now % 20 == m.getId() % 20) {
+            level.sendParticles(ParticleTypes.HEART, m.getX(), m.getY() + m.getBbHeight(), m.getZ(), 1, 0.3, 0.2, 0.3, 0.0);
+        }
         if (m.partner == null) {
-            if (now > m.loveUntil) {
+            if (!inLove) {
                 return;
             }
             int want = m.variant() == MALE ? FEMALE : MALE;
-            List<BehemoonCreature> mates = level.getEntitiesOfClass(BehemoonCreature.class, m.getBoundingBox().inflate(16.0),
-                    o -> o != m && is(o) && o.variant() == want && o.partner == null && now <= o.loveUntil && o.isAlive());
-            if (!mates.isEmpty()) {
-                BehemoonCreature o = mates.get(0);
-                m.partner = o.getUUID();
-                o.partner = m.getUUID();
+            BehemoonCreature best = null;
+            double bd = Double.MAX_VALUE;
+            for (BehemoonCreature o : level.getEntitiesOfClass(BehemoonCreature.class, m.getBoundingBox().inflate(8.0),
+                    o -> o != m && is(o) && o.variant() == want && o.partner == null && now <= o.loveUntil && o.isAlive())) {
+                double d = o.distanceToSqr(m);
+                if (d < bd) {
+                    bd = d;
+                    best = o;
+                }
+            }
+            if (best != null) {
+                m.partner = best.getUUID();
+                best.partner = m.getUUID();
                 m.pairSince = 0L;
-                o.pairSince = 0L;
+                best.pairSince = 0L;
             }
             return;
         }
         BehemoonCreature o = level.getEntity(m.partner) instanceof BehemoonCreature c && c.isAlive() ? c : null;
-        if (o == null || !m.getUUID().equals(o.partner) || (now > m.loveUntil + 1200 && m.pairSince == 0L)) {
+        if (o == null || !m.getUUID().equals(o.partner) || now > m.loveUntil || now > o.loveUntil) {
             m.partner = null;
             m.pairSince = 0L;
             return;
@@ -130,11 +181,12 @@ public final class ValcorneLife {
             return;
         }
         m.getNavigation().stop();
+        m.getLookControl().setLookAt(o, 30.0F, 30.0F);
         if (m.pairSince == 0L) {
             m.pairSince = now;
         }
-        // the female (lower id if ever two of a kind) brings the young, once
-        if (m.variant() != FEMALE || now - m.pairSince < 160) {
+        // the female brings the young, after 3 s side by side (the Overworld's 60 ticks)
+        if (m.variant() != FEMALE || now - m.pairSince < 60) {
             return;
         }
         BlockPos spot = safeSpot(level, m, o);
@@ -146,19 +198,43 @@ public final class ValcorneLife {
             return;
         }
         calf.moveTo(spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5, m.getYRot(), 0.0F);
-        calf.finalizeSpawn(level, level.getCurrentDifficultyAt(spot), MobSpawnType.BREEDING, null, null);
+        CompoundTag young = new CompoundTag();
+        young.putString("Variant", "petit");
+        calf.finalizeSpawn(level, level.getCurrentDifficultyAt(spot), MobSpawnType.BREEDING, null, young);
         calf.setVariant(YOUNG);
+        calf.applySpeciesAttributes();
         calf.sex = m.getRandom().nextBoolean() ? MALE : FEMALE;
         calf.bornAt = now;
         calf.setPersistenceRequired();
         level.addFreshEntity(calf);
         level.sendParticles(ParticleTypes.HEART, spot.getX() + 0.5, spot.getY() + 1.0, spot.getZ() + 0.5, 7, 0.5, 0.4, 0.5, 0.0);
+        if (level.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_DOMOBLOOT)) {
+            level.addFreshEntity(new net.minecraft.world.entity.ExperienceOrb(level, m.getX(), m.getY(), m.getZ(), m.getRandom().nextInt(7) + 1));
+        }
         for (BehemoonCreature p : new BehemoonCreature[]{m, o}) {
             p.partner = null;
             p.pairSince = 0L;
             p.loveUntil = 0L;
             p.breedCooldownUntil = now + 6000L;
         }
+    }
+
+    /** A young from a spawn egg used on an adult (as in the Overworld). */
+    public static void youngFromEgg(BehemoonCreature adult, Player player) {
+        ServerLevel level = (ServerLevel) adult.level();
+        BehemoonCreature calf = (BehemoonCreature) adult.getType().create(level);
+        if (calf == null) {
+            return;
+        }
+        calf.moveTo(adult.getX(), adult.getY(), adult.getZ(), adult.getYRot(), 0.0F);
+        CompoundTag young = new CompoundTag();
+        young.putString("Variant", "petit");
+        calf.finalizeSpawn(level, level.getCurrentDifficultyAt(adult.blockPosition()), MobSpawnType.SPAWN_EGG, null, young);
+        calf.setVariant(YOUNG);
+        calf.applySpeciesAttributes();
+        calf.sex = adult.getRandom().nextBoolean() ? MALE : FEMALE;
+        calf.bornAt = level.getGameTime();
+        level.addFreshEntity(calf);
     }
 
     private static BlockPos safeSpot(ServerLevel level, BehemoonCreature a, BehemoonCreature b) {

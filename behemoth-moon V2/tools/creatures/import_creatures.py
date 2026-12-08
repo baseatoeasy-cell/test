@@ -119,6 +119,24 @@ SPECIES = {
                   "actions": [{"seq": ["stationnaire*"], "hold": [2, 6], "weight": 2}],
                   "flee": {"radius": 6, "near": 3, "after": "regroupement", "distance": 8}},
         sheet="Poisson de jade v0.1: no HP in the sheet (3 = test), schools of 6-10 in open river water"),
+    # ---- v2.21.0: the Vale's caves (delivery "Faune des grottes", IA/Reglages.json)
+    "papillon_des_voutes": dict(
+        glb="Val-selenien/Papillon-des-Voutes/Behemoon-Papillon-des-Voutes-v01.glb",
+        width=0.4, height=0.3, health=3, speed=0.1, category="ambient",
+        idle="papillon.perche", walk="papillon.vol", walk_speed=1.6,
+        behavior={"move": "moth"},
+        sheet="Papillon des voutes v0.1: wingspan 0.7 block, groups 2-5 on flowering vines, hops of 3.2 blocks at most"),
+    "mousselet_des_corniches": dict(
+        glb="Val-selenien/Mousselet-des-Corniches/Behemoon-Mousselet-des-Corniches-v02.glb",
+        width=0.74, height=0.55, health=8, speed=0.15, category="ambient",
+        idle="mousselet.veille", walk="mousselet.marche", walk_speed=0.33, run="mousselet.fuite", run_speed=0.76,
+        behavior={"action_interval": 120, "wander_interval": 140,
+                  "actions": [{"seq": ["mousselet.pature"], "weight": 5, "when": ["fern"]},
+                              {"seq": ["mousselet.frottement"], "weight": 3, "when": ["flank_wall"]},
+                              {"seq": ["mousselet.se_couche", "mousselet.sommeil*", "mousselet.reveil"], "hold": [8, 14], "weight": 3, "when": ["calm"]},
+                              {"seq": ["mousselet.veille*"], "hold": [3, 6], "weight": 2}],
+                  "flee": {"radius": 6, "near": 2.5, "wake": "mousselet.reveil", "refuge": True, "distance": 8, "after": "mousselet.veille"}},
+        sheet="Mousselet des corniches v0.2: collision 0.74 x 0.55, walk 0.33 block/s, flight trot 0.76 block/s, groups 2-3"),
     "valcorne": dict(
         variants=[{"id": "valcorne_male", "weight": 2}, {"id": "valcorne_femelle", "weight": 2}, {"id": "valcorne_petit", "weight": 1}],
         # the herd's reaction (one entity type): alerte then trot away; the young shelters first

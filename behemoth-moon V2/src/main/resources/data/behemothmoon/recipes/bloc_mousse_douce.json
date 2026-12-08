@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MM",
+    "MM"
+  ],
+  "key": {
+    "M": {
+      "item": "behemothmoon:mousse_douce"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:bloc_mousse_douce",
+    "count": 1
+  }
+}

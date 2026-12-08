@@ -233,7 +233,104 @@ def ping(f0, d=1.2):
     return reverb(np.pad(k, (0, max(0, len(t) - len(k))))[: len(t)] * 0.6 + tone * 0.8, 0.5, 0.35)
 
 
+# ---------------------------------------------------------------- v2.21.0: softer voices (Alexandre: shrill sounds everywhere)
+
+def chitter(f0, syll):
+    """Plieur de cime: a soft chitter of a small glider, low and short (no whistle): voiced chirps around f0."""
+    out = []
+    for i in range(syll):
+        d = 0.05 + rng.random() * 0.04
+        t = t_(d)
+        f = f0 * (1.08 - 0.16 * t / d) * (1 + 0.04 * rng.standard_normal())
+        src = signal.sawtooth(osc(f), 0.5) * 0.6 + 0.4 * rng.standard_normal(len(t))
+        v = formant(src, f0 * 1.2, 5) + 0.5 * formant(src, f0 * 2.1, 6)
+        out.append(lp(v, 2600) * env(len(t), 0.008, d * 0.6))
+        out.append(np.zeros(int((0.04 + rng.random() * 0.05) * SR)))
+    return reverb(np.concatenate(out), 0.18, 0.15)
+
+
+def pebbles(n):
+    """Sonde-roche: the little taps of its claws on a pebble, dull and low (no hiss)."""
+    out = []
+    for i in range(n):
+        d = 0.09
+        t = t_(d)
+        p = 0.85 + rng.random() * 0.3
+        modes = sum(a * np.sin(osc(np.full(len(t), f * p))) * np.exp(-t * dec)
+                    for f, a, dec in [(520, 0.8, 60), (910, 0.45, 75), (1380, 0.2, 90)])
+        hit = lp(rng.standard_normal(len(t)), 1200) * np.exp(-t * 160) * 0.5
+        out.append((modes + hit) * (0.6 + rng.random() * 0.4))
+        out.append(np.zeros(int((0.08 + rng.random() * 0.12) * SR)))
+    return reverb(np.concatenate(out), 0.2, 0.2)
+
+
+def drone(f0, d):
+    """Oriflamme du Val: a low, soft hum of a floating sail (no high harmonics, no air hiss)."""
+    t = t_(d)
+    x = np.zeros(len(t))
+    for k, (m, a) in enumerate([(1, 1.0), (2.0, 0.3), (3.0, 0.08)]):
+        det = 1 + 0.004 * np.sin(2 * np.pi * (0.25 + k * 0.13) * t)
+        x += a * np.sin(osc(f0 * m * det))
+    x *= 0.7 + 0.3 * np.sin(2 * np.pi * 0.9 * t) ** 2
+    return reverb(lp(x, 900) * env(len(t), 0.5, 0.9), 0.5, 0.3)
+
+
+def rustle(d=1.4):
+    """Oriflamme's seeds let go: a soft rustle, low-passed."""
+    t = t_(d)
+    n = lp(rng.standard_normal(len(t)), 900) * env(len(t), 0.06, d * 0.7)
+    grains = np.zeros(len(t))
+    for i in range(10):
+        s = int(rng.random() * (d - 0.2) * SR)
+        tt = t_(0.06)
+        grains[s:s + len(tt)] += lp(rng.standard_normal(len(tt)), 1500) * np.exp(-tt * 50) * 0.4
+    return reverb(n * 0.6 + grains, 0.35, 0.25)
+
+
+def flutter(d, rate=18.0):
+    """Papillon des voutes: the soft beat of four wings, a breath of air (very quiet)."""
+    t = t_(d)
+    beat = 0.5 + 0.5 * np.sin(2 * np.pi * rate * t + 0.3 * np.sin(2 * np.pi * 1.3 * t))
+    n = bp(rng.standard_normal(len(t)), 150, 700) * beat ** 3
+    return n * env(len(t), 0.05, 0.25)
+
+
+def chuff(f0, d):
+    """Mousselet des corniches: a soft nasal chuff (a small grazer content)."""
+    t = t_(d)
+    f = f0 * (1 - 0.15 * t / d)
+    src = 0.5 * signal.sawtooth(osc(f), 0.4) + 0.8 * lp(rng.standard_normal(len(t)), 1400)
+    v = formant(src, 420, 3) + 0.5 * formant(src, 950, 4)
+    return reverb(lp(v, 1800) * env(len(t), 0.02, d * 0.6), 0.25, 0.2)
+
+
+def squeak(f0, d):
+    """Mousselet: a short, low squeak when startled (not shrill)."""
+    t = t_(d)
+    f = f0 * (1 + 0.3 * np.sin(np.pi * t / d))
+    x = np.sin(osc(f)) + 0.3 * np.sin(2 * osc(f))
+    return reverb(lp(x, 2200) * env(len(t), 0.01, d * 0.5), 0.2, 0.2)
+
+
+
 if __name__ == "__main__":
+    import sys
+    if "--v221" in sys.argv:
+        # only the voices redone in v2.21.0 (the others are kept as they are)
+        for i, (f, n) in enumerate([(1500, 3), (1350, 4), (1650, 2)]):
+            save(chitter(f, n), f"creature/plieur/trill{i + 1}")
+        save(pebbles(3), "creature/sonde/clicks1")
+        save(pebbles(5), "creature/sonde/clicks2")
+        save(drone(196, 2.2), "creature/oriflamme/hum1")
+        save(drone(175, 1.9), "creature/oriflamme/hum2")
+        save(rustle(), "creature/oriflamme/dispersion")
+        save(flutter(0.9), "creature/papillon/flutter1")
+        save(flutter(1.2, 15.0), "creature/papillon/flutter2")
+        for i, (f, d) in enumerate([(150, 0.22), (135, 0.28), (165, 0.18)]):
+            save(chuff(f, d), f"creature/mousselet/chuff{i + 1}")
+        save(squeak(780, 0.16), "creature/mousselet/squeak1")
+        save(squeak(700, 0.2), "creature/mousselet/squeak2")
+        sys.exit(0)
     save(bell(1318), "item/clochette_jade")
     save(ping(988), "block/balise_echo")
     save(bugle(980, 0.55, 0.9, 0.35), "creature/valcorne/call1")
@@ -257,7 +354,4 @@ if __name__ == "__main__":
     save(croak(205, 0.42), "creature/echassier/croak2")
     a = croak(290, 0.18, 1.4)
     save(np.concatenate([a, np.zeros(int(0.08 * SR)), croak(300, 0.2, 1.4)]), "creature/echassier/alarm")
-    for i, b in enumerate([880, 784, 988]):
-        save(chimes(3.2, 5, b), f"ambient/vale/chimes{i + 1}")
-    save(breeze(4.5), "ambient/vale/breeze1")
-    save(breeze(5.5), "ambient/vale/breeze2")
+    # v2.21.0: the Vale's chimes and breeze are gone (Alexandre: only the animals)

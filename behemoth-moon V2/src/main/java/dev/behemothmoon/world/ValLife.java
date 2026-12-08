@@ -46,10 +46,19 @@ public final class ValLife {
                 continue;
             }
             RandomSource r = level.random;
-            // v2.18.1: the Jade Dragons live in the dens generated with one great jade in four (GiantJadeTreeFeature)
-            switch (r.nextInt(3)) {
-                case 0 -> plieurs(level, player, r);
-                case 1 -> oriflammes(level, player, r);
+            // v2.21.0: under the surface (a cave of the Vale), the cave dwellers; on it, the others
+            int surface = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, player.getBlockX(), player.getBlockZ());
+            if (player.getY() < surface - 6) {
+                if (r.nextBoolean()) {
+                    papillons(level, player, r);
+                } else {
+                    mousselets(level, player, r);
+                }
+                continue;
+            }
+            switch (r.nextInt(5)) {
+                case 0, 1 -> plieurs(level, player, r);
+                case 2, 3 -> oriflammes(level, player, r);
                 default -> sondes(level, player, r);
             }
         }
@@ -88,27 +97,38 @@ public final class ValLife {
         return level.isLoaded(p) && level.getBiome(p).is(Behemoon.SELENIAN_VALE);
     }
 
-    /** 1 to 3 on the top of a jade canopy, at most 4 around. */
+    /**
+     * v2.21.0 (Alexandre: never seen one) - 1 to 3 on the crown of a small tree (its top within 14 blocks of the
+     * ground, where they glide from tree to tree), sometimes a great jade; 16 to 40 blocks away; at most 4 around.
+     */
     private static void plieurs(ServerLevel level, ServerPlayer p, RandomSource r) {
-        BlockPos c = column(p, r, 20, 48);
-        if (!vale(level, c) || level.isNight()) {
+        if (level.isNight() || around(level, p.blockPosition(), "plieur_de_cime", 48) >= 4) {
             return;
         }
-        int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING, c.getX(), c.getZ());
-        BlockPos at = new BlockPos(c.getX(), top, c.getZ());
-        if (!level.getBlockState(at.below()).is(BlockTags.LEAVES) || around(level, at, "plieur_de_cime", 48) >= 4) {
-            return;
-        }
-        int n = 1 + r.nextInt(3);
-        for (int i = 0; i < n * 4 && n > 0; i++) {
-            int x = at.getX() + r.nextInt(5) - 2;
-            int z = at.getZ() + r.nextInt(5) - 2;
-            int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z);
-            BlockPos q = new BlockPos(x, y, z);
-            if (level.getBlockState(q.below()).is(BlockTags.LEAVES) && level.getBlockState(q).isAir()) {
-                spawn(level, "plieur_de_cime", x + 0.5, y, z + 0.5);
-                n--;
+        for (int t = 0; t < 8; t++) {
+            BlockPos c = column(p, r, 16, 40);
+            if (!vale(level, c)) {
+                continue;
             }
+            int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING, c.getX(), c.getZ());
+            int ground = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, c.getX(), c.getZ());
+            BlockPos at = new BlockPos(c.getX(), top, c.getZ());
+            boolean small = top - ground <= 14;
+            if (!level.getBlockState(at.below()).is(BlockTags.LEAVES) || (!small && r.nextInt(4) != 0)) {
+                continue;
+            }
+            int n = 1 + r.nextInt(3);
+            for (int i = 0; i < n * 4 && n > 0; i++) {
+                int x = at.getX() + r.nextInt(5) - 2;
+                int z = at.getZ() + r.nextInt(5) - 2;
+                int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z);
+                BlockPos q = new BlockPos(x, y, z);
+                if (level.getBlockState(q.below()).is(BlockTags.LEAVES) && level.getBlockState(q).isAir()) {
+                    spawn(level, "plieur_de_cime", x + 0.5, y, z + 0.5);
+                    n--;
+                }
+            }
+            return;
         }
     }
 
@@ -134,10 +154,14 @@ public final class ValLife {
     }
 
     /**
-     * v2.19.0 (Alexandre: none to be seen) - 1 or 2 on the surface where the ground is bare: a beach of pale sand by the
-     * water, or rock sticking out of the meadow; at most 3 around.
+     * v2.19.0 (Alexandre: none to be seen) - on the surface where the ground is bare. v2.21.0 (Alexandre: too many on the
+     * beaches): one at a time, rock outcrops three times more often than the beaches, at most 2 within 64 blocks.
      */
     private static void sondes(ServerLevel level, ServerPlayer p, RandomSource r) {
+        if (around(level, p.blockPosition(), "sonde_roche", 64) >= 2) {
+            return;
+        }
+        boolean beach = r.nextInt(4) == 0;
         for (int i = 0; i < 6; i++) {
             BlockPos c = column(p, r, 16, 44);
             if (!vale(level, c)) {
@@ -149,16 +173,121 @@ public final class ValLife {
             boolean sand = below.is(BehemoonBlocks.PALE_SAND.get()) || below.is(BlockTags.SAND);
             boolean rock = below.is(dev.behemothmoon.registry.ModBlocks.LUNAR_STONE.get()) || below.is(BlockTags.BASE_STONE_OVERWORLD)
                     || below.getSoundType() == net.minecraft.world.level.block.SoundType.STONE;
-            if (!(sand || rock) || !level.getFluidState(at).isEmpty() || !level.getBlockState(at).isAir()
-                    || around(level, at, "sonde_roche", 40) >= 3) {
+            if (!(beach ? sand : rock) || !level.getFluidState(at).isEmpty() || !level.getBlockState(at).isAir()) {
                 continue;
             }
-            int n = 1 + (r.nextInt(3) == 0 ? 1 : 0);
-            for (int k = 0; k < n; k++) {
-                spawn(level, "sonde_roche", at.getX() + 0.5 + k * 0.9, at.getY(), at.getZ() + 0.5);
+            spawn(level, "sonde_roche", at.getX() + 0.5, at.getY(), at.getZ() + 0.5);
+            return;
+        }
+    }
+
+    // ---------------------------------------------------------------- v2.21.0: the caves of the Vale
+
+    /** A point in the cave around the player: 8 to 28 blocks away, within 12 blocks up or down, under the surface. */
+    private static BlockPos cave(ServerPlayer p, RandomSource r) {
+        BlockPos c = column(p, r, 8, 28);
+        return c.offset(0, r.nextInt(25) - 12, 0);
+    }
+
+    private static boolean underground(ServerLevel level, BlockPos p) {
+        return vale(level, p) && level.getBrightness(net.minecraft.world.level.LightLayer.SKY, p) == 0;
+    }
+
+    /** 2 to 5 Papillons des voutes on the hanging vines of a cave (flowering ones first), at most 6 around. */
+    private static void papillons(ServerLevel level, ServerPlayer p, RandomSource r) {
+        if (around(level, p.blockPosition(), "papillon_des_voutes", 40) >= 6) {
+            return;
+        }
+        for (int t = 0; t < 4; t++) {
+            BlockPos c = cave(p, r);
+            if (!level.isLoaded(c)) {
+                continue;
+            }
+            java.util.List<BlockPos> vines = new java.util.ArrayList<>();
+            for (BlockPos q : BlockPos.betweenClosed(c.offset(-5, -5, -5), c.offset(5, 5, 5))) {
+                if (level.getBlockState(q).getBlock() instanceof dev.behemothmoon.block.MoonVineBlock && underground(level, q)) {
+                    vines.add(q.immutable());
+                }
+            }
+            if (vines.size() < 2) {
+                continue;
+            }
+            int n = Math.min(vines.size(), 2 + r.nextInt(4));
+            java.util.Collections.shuffle(vines, new java.util.Random(r.nextLong()));
+            int made = 0;
+            for (BlockPos v : vines) {
+                if (made >= n) {
+                    break;
+                }
+                for (net.minecraft.core.Direction d : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+                    BlockPos out = v.relative(d);
+                    if (level.getBlockState(out).isAir()) {
+                        // next to the vine, in the air: it goes to perch by itself
+                        spawn(level, "papillon_des_voutes", out.getX() + 0.5, out.getY() + 0.2, out.getZ() + 0.5);
+                        made++;
+                        break;
+                    }
+                }
             }
             return;
         }
+    }
+
+    /**
+     * 2 or 3 Mousselets des corniches on a mossy terrace of a cave: jade moss (or Selenian grass) underfoot, a fern near,
+     * firm ground all around (away from the drops); at most 4 around.
+     */
+    private static void mousselets(ServerLevel level, ServerPlayer p, RandomSource r) {
+        if (around(level, p.blockPosition(), "mousselet_des_corniches", 40) >= 4) {
+            return;
+        }
+        for (int t = 0; t < 4; t++) {
+            BlockPos c = cave(p, r);
+            if (!level.isLoaded(c)) {
+                continue;
+            }
+            for (BlockPos q : BlockPos.betweenClosed(c.offset(-5, -4, -5), c.offset(5, 4, 5))) {
+                if (!terrace(level, q)) {
+                    continue;
+                }
+                boolean fern = false;
+                for (BlockPos f : BlockPos.betweenClosed(q.offset(-3, -1, -3), q.offset(3, 1, 3))) {
+                    if (level.getBlockState(f).is(BehemoonBlocks.JADE_FERN.get())) {
+                        fern = true;
+                        break;
+                    }
+                }
+                if (!fern) {
+                    continue;
+                }
+                int n = 2 + r.nextInt(2);
+                for (int k = 0; k < n; k++) {
+                    BlockPos s = q.offset(r.nextInt(3) - 1, 0, r.nextInt(3) - 1);
+                    if (terrace(level, s)) {
+                        spawn(level, "mousselet_des_corniches", s.getX() + 0.5, s.getY(), s.getZ() + 0.5);
+                    }
+                }
+                return;
+            }
+        }
+    }
+
+    /** A place to stand on a cave terrace: moss or grass under it, room for the body, firm ground around (no drop). */
+    private static boolean terrace(ServerLevel level, BlockPos q) {
+        var under = level.getBlockState(q.below());
+        if (!(under.is(dev.behemothmoon.registry.MoonSets.JADE_MOSS.get()) || under.is(BehemoonBlocks.SELENIAN_GRASS_BLOCK.get()))
+                || !level.getBlockState(q).getCollisionShape(level, q).isEmpty() || !level.getFluidState(q).isEmpty()
+                || !underground(level, q)) {
+            return false;
+        }
+        for (net.minecraft.core.Direction d : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+            BlockPos n = q.relative(d);
+            if (level.getBlockState(n.below()).getCollisionShape(level, n.below()).isEmpty()
+                    && level.getBlockState(n.below(2)).getCollisionShape(level, n.below(2)).isEmpty()) {
+                return false; // a drop right there
+            }
+        }
+        return true;
     }
 
     /** Old territory records (2.18.0, the dragon is now generated with its den): kept so old saves load. */

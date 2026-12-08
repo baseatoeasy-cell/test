@@ -31,6 +31,8 @@ public class BehemoonCreature extends PathfinderMob {
     private static final EntityDataAccessor<Integer> VARIANT = SynchedEntityData.defineId(BehemoonCreature.class, EntityDataSerializers.INT);
     /** v2.20.0 - how far a young has grown (0-1): it gets bigger before becoming an adult. */
     private static final EntityDataAccessor<Float> GROWTH = SynchedEntityData.defineId(BehemoonCreature.class, EntityDataSerializers.FLOAT);
+    /** v2.21.0 - the whole body's pitch in degrees (-90: nose up), for the Papillon clinging to a hanging vine. */
+    private static final EntityDataAccessor<Float> BODY_PITCH = SynchedEntityData.defineId(BehemoonCreature.class, EntityDataSerializers.FLOAT);
 
     private CreatureSpecies base;
     private CreatureSpecies species;
@@ -104,10 +106,16 @@ public class BehemoonCreature extends PathfinderMob {
             @org.jetbrains.annotations.Nullable net.minecraft.world.entity.SpawnGroupData data, @org.jetbrains.annotations.Nullable CompoundTag tag) {
         CreatureSpecies b = baseSpecies();
         if (!b.variants.isEmpty() && (tag == null || !tag.contains("Variant"))) {
-            int total = b.variantWeights.stream().mapToInt(Integer::intValue).sum();
+            // v2.21.0: a spawn egg (or a command) gives an adult, male or female alike, as in the Overworld
+            boolean adultOnly = reason == net.minecraft.world.entity.MobSpawnType.SPAWN_EGG || reason == net.minecraft.world.entity.MobSpawnType.COMMAND
+                    || reason == net.minecraft.world.entity.MobSpawnType.DISPENSER;
+            int total = 0;
+            for (int i = 0; i < b.variants.size(); i++) {
+                total += adultOnly && b.variants.get(i).endsWith("_petit") ? 0 : adultOnly ? 1 : b.variantWeights.get(i);
+            }
             int roll = getRandom().nextInt(Math.max(1, total));
             for (int i = 0; i < b.variants.size(); i++) {
-                roll -= b.variantWeights.get(i);
+                roll -= adultOnly && b.variants.get(i).endsWith("_petit") ? 0 : adultOnly ? 1 : b.variantWeights.get(i);
                 if (roll < 0) {
                     setVariant(i);
                     break;
@@ -166,6 +174,17 @@ public class BehemoonCreature extends PathfinderMob {
         entityData.define(CLIP_HELD, false);
         entityData.define(VARIANT, 0);
         entityData.define(GROWTH, 0.0F);
+        entityData.define(BODY_PITCH, 0.0F);
+    }
+
+    public float bodyPitch() {
+        return entityData.get(BODY_PITCH);
+    }
+
+    public void setBodyPitch(float degrees) {
+        if (Math.abs(degrees - bodyPitch()) > 0.5F) {
+            entityData.set(BODY_PITCH, degrees);
+        }
     }
 
     @Override
@@ -358,6 +377,50 @@ public class BehemoonCreature extends PathfinderMob {
         return swimmer() ? level.isUnobstructed(this) : super.checkSpawnObstruction(level);
     }
 
+    /**
+     * v2.21.0 - the small life ValLife places (canopies, air, galleries, caves) stays while someone is within 96 blocks
+     * (it used to vanish at random beyond 32 blocks, before anyone could see it); the caps keep their number low.
+     */
+    @Override
+    public void checkDespawn() {
+        if ("ambient".equals(baseSpecies().category) && !baseSpecies().behavior.has("persistent") && !hasCustomName() && !isPersistenceRequired()) {
+            if (level().getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL && shouldDespawnInPeaceful()) {
+                discard();
+                return;
+            }
+            Player p = level().getNearestPlayer(this, -1.0);
+            if (p == null || p.distanceToSqr(this) > 96.0 * 96.0) {
+                discard();
+            } else {
+                noActionTime = 0;
+            }
+            return;
+        }
+        super.checkDespawn();
+    }
+
+    /** v2.21.0 - experience when a player kills it, as the Overworld's creatures ("xp": [min, max] in the species file). */
+    @Override
+    public int getExperienceReward() {
+        CreatureSpecies s = baseSpecies();
+        int min = s.xp[0], max = s.xp[1];
+        return min + (max > min ? getRandom().nextInt(max - min + 1) : 0);
+    }
+
+    @Override
+    protected boolean shouldDropExperience() {
+        return !(ValcorneLife.is(this) && ValcorneLife.young(this)) && super.shouldDropExperience();
+    }
+
+    /** v2.21.0 - the variant says what it is: "Valcorne mâle", "Valcorne femelle", "Petit Valcorne". */
+    @Override
+    protected net.minecraft.network.chat.Component getTypeName() {
+        if (!baseSpecies().variants.isEmpty()) {
+            return net.minecraft.network.chat.Component.translatable("entity.behemothmoon." + species().id);
+        }
+        return super.getTypeName();
+    }
+
     @Override
     public boolean removeWhenFarAway(double distance) {
         return !baseSpecies().behavior.has("persistent") && !hasCustomName();
@@ -365,6 +428,18 @@ public class BehemoonCreature extends PathfinderMob {
 
     @Override
     public net.minecraft.world.InteractionResult mobInteract(Player player, net.minecraft.world.InteractionHand hand) {
+        net.minecraft.world.item.ItemStack held = player.getItemInHand(hand);
+        if (held.getItem() instanceof net.minecraft.world.item.SpawnEggItem egg && egg.spawnsEntity(held.getTag(), getType())
+                && ValcorneLife.is(this) && !ValcorneLife.young(this)) {
+            // v2.21.0: as in the Overworld, a spawn egg used on an adult gives a young
+            if (!level().isClientSide) {
+                ValcorneLife.youngFromEgg(this, player);
+                if (!player.getAbilities().instabuild) {
+                    held.shrink(1);
+                }
+            }
+            return net.minecraft.world.InteractionResult.sidedSuccess(level().isClientSide);
+        }
         net.minecraft.world.InteractionResult r = CreatureBrain.interact(this, player, hand);
         return r != null ? r : super.mobInteract(player, hand);
     }
@@ -528,6 +603,9 @@ public class BehemoonCreature extends PathfinderMob {
     public int habituation;
     /** v2.20.0 - Valcorne husbandry (ValcorneLife): feeding, pairing, recovery, growth, moult; game-time deadlines. */
     public long lastFeed = -1000L;
+    /** v2.21.0 - called by the herder's horn: who, and until when (not saved). */
+    public java.util.UUID calledBy;
+    public long calledUntil;
     public long loveUntil;
     public java.util.UUID partner;
     public long pairSince;

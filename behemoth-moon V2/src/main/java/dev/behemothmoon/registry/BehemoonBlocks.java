@@ -52,7 +52,8 @@ public final class BehemoonBlocks {
 
     /** The Seleniens' jade grass. */
     public static final RegistryObject<Block> SELENIAN_GRASS_BLOCK = block("selenian_grass_block",
-            () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN).strength(0.6F).sound(SoundType.GRASS)));
+            () -> new dev.behemothmoon.farm.SelenianGrassBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN).strength(0.6F)
+                    .randomTicks().sound(SoundType.GRASS)));
     public static final RegistryObject<Block> SELENIAN_SOIL = block("selenian_soil",
             () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_CYAN).strength(0.5F).sound(SoundType.GRAVEL)));
     /** The white sand of the vale's shores and rivers. */
@@ -70,7 +71,7 @@ public final class BehemoonBlocks {
     // ------------------------------------------------------------------ plants
 
     public static final RegistryObject<Block> SELENIAN_GRASS = block("selenian_grass",
-            () -> new MoonPlantBlock(SELENIAN_GROUND, plant(MapColor.COLOR_CYAN, 0)));
+            () -> new dev.behemothmoon.farm.SelenianShortGrassBlock(SELENIAN_GROUND, plant(MapColor.COLOR_CYAN, 0)));
     public static final RegistryObject<Block> JADE_FERN = block("jade_fern",
             () -> new MoonPlantBlock(SELENIAN_GROUND, plant(MapColor.COLOR_GREEN, 0)));
     /** A turquoise flower that glows softly at night. */

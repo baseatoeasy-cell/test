@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_farmland",
+  "textures": {
+    "dirt": "behemothmoon:block/selenian_soil",
+    "top": "behemothmoon:block/selenian_farmland"
+  }
+}

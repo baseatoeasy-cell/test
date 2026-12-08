@@ -170,4 +170,44 @@ public final class FaunaItems {
             return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
         }
     }
+
+    /**
+     * v2.21.0 - Cor du pâtre (Valcorne antler and hide): blown like a goat horn (7 s before the next call), the
+     * Valcornes within 48 blocks hear it and come to whoever blew it for 30 s, without fleeing - to bring a herd home.
+     */
+    public static class HerderHorn extends Item {
+        public HerderHorn(Properties p) {
+            super(p);
+        }
+
+        @Override
+        public net.minecraft.world.InteractionResultHolder<net.minecraft.world.item.ItemStack> use(Level level, net.minecraft.world.entity.player.Player player,
+                net.minecraft.world.InteractionHand hand) {
+            net.minecraft.world.item.ItemStack stack = player.getItemInHand(hand);
+            player.startUsingItem(hand);
+            if (!level.isClientSide) {
+                net.minecraft.sounds.SoundEvent sound = dev.behemothmoon.registry.ModCreatureSounds.byName("item.cor_patre");
+                if (sound != null) {
+                    level.playSound(null, player, sound, net.minecraft.sounds.SoundSource.RECORDS, 4.0F, 1.0F);
+                }
+                level.gameEvent(net.minecraft.world.level.gameevent.GameEvent.INSTRUMENT_PLAY, player.position(),
+                        net.minecraft.world.level.gameevent.GameEvent.Context.of(player));
+                int n = dev.behemothmoon.creature.ValcorneLife.call(player);
+                player.displayClientMessage(net.minecraft.network.chat.Component.translatable(
+                        n == 0 ? "behemothmoon.cor_patre.none" : "behemothmoon.cor_patre.heard", n), true);
+            }
+            player.getCooldowns().addCooldown(this, 140);
+            return net.minecraft.world.InteractionResultHolder.consume(stack);
+        }
+
+        @Override
+        public int getUseDuration(net.minecraft.world.item.ItemStack stack) {
+            return 40;
+        }
+
+        @Override
+        public net.minecraft.world.item.UseAnim getUseAnimation(net.minecraft.world.item.ItemStack stack) {
+            return net.minecraft.world.item.UseAnim.TOOT_HORN;
+        }
+    }
 }

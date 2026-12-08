@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/dirt_path",
+  "textures": {
+    "top": "behemothmoon:block/selenian_path_top",
+    "side": "behemothmoon:block/selenian_path_side",
+    "bottom": "behemothmoon:block/selenian_soil",
+    "particle": "behemothmoon:block/selenian_soil"
+  }
+}

@@ -48,8 +48,8 @@ KINDS = {
     "valcorne": {
         "ambient": ("Valcorne grogne", "Valcorne grunts", own(*rng("creature/valcorne/grunt", 1, 3), volume=0.8)),
         "young_ambient": ("Petit Valcorne grogne", "Valcorne calf grunts", own(*rng("creature/valcorne/young_grunt", 1, 2), volume=0.7)),
-        "call": ("Valcorne brame", "Valcorne bugles", own("creature/valcorne/call1", "creature/valcorne/call2", volume=1.0, att=64)),
-        "young_call": ("Petit Valcorne appelle", "Valcorne calf calls", own("creature/valcorne/young_call1", "creature/valcorne/young_call2", att=40)),
+        "call": ("Valcorne brame", "Valcorne bugles", own("creature/valcorne/call1", "creature/valcorne/call2", volume=0.8, att=40)),
+        "young_call": ("Petit Valcorne appelle", "Valcorne calf calls", own("creature/valcorne/young_call1", "creature/valcorne/young_call2", volume=0.6, att=24)),
         "alert": ("Valcorne s'ébroue", "Valcorne snorts", mc(*rng("mob/horse/breathe", 1, 3), volume=0.9, pitch=0.75)),
         "step": ("Sabots", "Hooves", mc(*rng("mob/horse/soft", 1, 6), volume=0.4, pitch=0.8)),
         "eat": ("Valcorne broute", "Valcorne grazes", mc(*rng("entity/horse/eat", 1, 5), volume=0.6, pitch=0.75)),
@@ -84,16 +84,15 @@ KINDS = {
         "death": ("Dragon de jade vaincu", "Jade Dragon falls", mc(*rng("mob/ravager/death", 1, 3), volume=1.5, pitch=0.7, att=48)),
     },
     "plieur_de_cime": {
-        "ambient": ("Plieur gazouille", "Treetop Folder trills", own(*rng("creature/plieur/trill", 1, 3), volume=0.6)),
-        "glide": ("Plieur plane", "Treetop Folder glides", mc(*rng("mob/phantom/swoop", 1, 4), volume=0.3, pitch=1.8)),
-        "flap": ("Plieur se pose", "Treetop Folder lands", mc(*rng("mob/parrot/fly", 1, 8), volume=0.5, pitch=1.2)),
+        "ambient": ("Plieur babille", "Treetop Folder chitters", own(*rng("creature/plieur/trill", 1, 3), volume=0.35, att=12)),
+        "flap": ("Plieur se pose", "Treetop Folder lands", mc(*rng("block/azalea_leaves/step", 1, 5), volume=0.5, pitch=0.9, att=12)),
         "hurt": ("Plieur blessé", "Treetop Folder hurts", mc(*rng("mob/bat/hurt", 1, 4), volume=0.7, pitch=1.1)),
         "death": ("Plieur meurt", "Treetop Folder dies", mc("mob/bat/death", volume=0.7, pitch=1.2)),
     },
     "oriflamme_du_val": {
-        "ambient": ("Oriflamme bourdonne", "Oriflamme hums", own("creature/oriflamme/hum1", "creature/oriflamme/hum2", volume=0.55)),
-        "dispersion": ("Oriflamme sème", "Oriflamme sows", own("creature/oriflamme/dispersion", volume=0.7)),
-        "rise": ("Oriflamme s'élève", "Oriflamme rises", mc(*rng("mob/phantom/swoop", 1, 4), volume=0.3, pitch=2.0)),
+        "ambient": ("Oriflamme bourdonne", "Oriflamme hums", own("creature/oriflamme/hum1", "creature/oriflamme/hum2", volume=0.3, att=12)),
+        "dispersion": ("Oriflamme sème", "Oriflamme sows", own("creature/oriflamme/dispersion", volume=0.5, att=12)),
+        "rise": ("Oriflamme s'élève", "Oriflamme rises", mc(*rng("mob/phantom/flap", 1, 6), volume=0.25, pitch=0.8, att=12)),
         "hurt": ("Oriflamme touchée", "Oriflamme hurts", mc(*rng("block/amethyst/step", 1, 5), volume=0.8, pitch=1.4)),
         "death": ("Oriflamme se déchire", "Oriflamme tears", mc(*rng("block/amethyst/break", 1, 4), volume=0.8, pitch=1.4)),
     },
@@ -112,7 +111,7 @@ KINDS = {
         "death": ("Poisson de jade meurt", "Jade Fish dies", mc(*rng("entity/fish/hurt", 1, 4), volume=0.8, pitch=1.0)),
     },
     "sonde_roche": {
-        "ambient": ("Sonde-roche cliquette", "Rock Sounder clicks", own("creature/sonde/clicks1", "creature/sonde/clicks2", volume=0.5)),
+        "ambient": ("Sonde-roche tapote", "Rock Sounder taps", own("creature/sonde/clicks1", "creature/sonde/clicks2", volume=0.4, att=12)),
         "knock": ("Sonde-roche sonde la roche", "Rock Sounder knocks", own(*rng("creature/sonde/knock", 1, 3), volume=1.0, att=32)),
         "retreat": ("Sonde-roche se replie", "Rock Sounder curls up", mc(*rng("block/tuff/step", 1, 5), volume=0.8, pitch=0.7)),
         "step": ("Griffes sur la pierre", "Claws on stone", mc(*rng("step/stone", 1, 5), volume=0.25, pitch=1.3)),
@@ -129,6 +128,22 @@ KINDS = {
         "preen": ("Échassier lisse ses plumes", "Ilun Wader preens", mc(*rng("mob/parrot/fly", 1, 8), volume=0.3, pitch=1.6)),
         "hurt": ("Échassier blessé", "Ilun Wader hurts", mc("mob/parrot/hurt1", "mob/parrot/hurt2", volume=0.9, pitch=0.6)),
         "death": ("Échassier meurt", "Ilun Wader dies", mc(*rng("mob/parrot/death", 1, 4), volume=0.9, pitch=0.6)),
+    },
+    "papillon_des_voutes": {
+        "ambient": ("Papillon des voûtes bat des ailes", "Vault Moth flutters", own("creature/papillon/flutter1", "creature/papillon/flutter2", volume=0.25, att=8)),
+        "flutter": ("Ailes qui battent", "Wings beat", own("creature/papillon/flutter1", "creature/papillon/flutter2", volume=0.2, att=8)),
+        "sip": ("Papillon butine", "Vault Moth sips", mc(*rng("block/flowering_azalea/step", 1, 6), volume=0.25, pitch=1.3, att=8)),
+        "hurt": ("Papillon touché", "Vault Moth hurts", own("creature/papillon/flutter1", volume=0.5, pitch=1.4, att=10)),
+        "death": ("Papillon tombe", "Vault Moth falls", mc(*rng("block/azalea_leaves/break", 1, 5), volume=0.6, pitch=1.2, att=10)),
+    },
+    "mousselet_des_corniches": {
+        "ambient": ("Mousselet souffle", "Ledge Mossling chuffs", own(*rng("creature/mousselet/chuff", 1, 3), volume=0.5, att=12)),
+        "chew": ("Mousselet broute", "Ledge Mossling chews", mc(*rng("entity/horse/eat", 1, 5), volume=0.3, pitch=1.4, att=10)),
+        "rub": ("Mousselet se frotte", "Ledge Mossling rubs", mc(*rng("block/moss/step", 1, 6), volume=0.6, pitch=0.8, att=10)),
+        "alarm": ("Mousselet couine", "Ledge Mossling squeaks", own("creature/mousselet/squeak1", "creature/mousselet/squeak2", volume=0.6, att=16)),
+        "step": ("Petits pas", "Little steps", mc(*rng("block/moss/step", 1, 6), volume=0.15, pitch=1.3)),
+        "hurt": ("Mousselet blessé", "Ledge Mossling hurts", own("creature/mousselet/squeak1", "creature/mousselet/squeak2", volume=0.8, pitch=0.9, att=16)),
+        "death": ("Mousselet meurt", "Ledge Mossling dies", own("creature/mousselet/squeak2", volume=0.8, pitch=0.7, att=16)),
     },
     "picore_lune": {
         "ambient": ("Picore-lune pépie", "Moon Pecker chirps", mc(*rng("mob/parrot/idle", 1, 5), volume=0.6, pitch=1.3)),
@@ -152,7 +167,10 @@ CLIPS = {
         "atterrit": [(0.5, "wings"), (2.4, "step")], "virage-gauche": [(0.5, "wings")], "virage-droite": [(0.5, "wings")],
         "sommeil": [(0.4, "sleep"), (2.7, "sleep")], "se-couche": [(1.6, "step")],
     },
-    "plieur_de_cime": {"planer": [(0.05, "glide")], "atterrissage": [(0.2, "flap")]},
+    "plieur_de_cime": {"atterrissage": [(0.2, "flap")]},
+    "papillon_des_voutes": {"envol": [(0.15, "flutter")], "fuite": [(0.1, "flutter")], "butinage": [(0.6, "sip")]},
+    "mousselet_des_corniches": {"pature": [(0.6, "chew"), (1.3, "chew")], "frottement": [(0.6, "rub"), (1.37, "rub")],
+                                "reveil": [(0.3, "ambient")], "se_couche": [(0.8, "ambient")]},
     "oriflamme_du_val": {"dispersion": [(0.7, "dispersion")], "ascension": [(0.1, "rise")]},
     "deux_rames": {"nage": [(0.3, "swim")], "fouille-rive": [(0.7, "dig"), (1.1, "dig")], "hors-eau": [(0.2, "flop")]},
     "poisson_de_jade": {"nage-banc": [(0.3, "swim")], "regroupement": [(0.2, "regroup")], "hors-eau": [(0.2, "flop")]},
@@ -164,17 +182,16 @@ CLIPS = {
     },
 }
 
-INTERVAL = {"valcorne": 200, "lynx_du_val": 700, "dragon_de_jade": 500, "plieur_de_cime": 260, "oriflamme_du_val": 220,
-            "sonde_roche": 320, "echassier_ilun": 420, "picore_lune": 240}
+# v2.21.0: rarer (Alexandre: sounds all the time for nothing)
+INTERVAL = {"valcorne": 320, "lynx_du_val": 900, "dragon_de_jade": 600, "plieur_de_cime": 700, "oriflamme_du_val": 600,
+            "sonde_roche": 900, "echassier_ilun": 600, "picore_lune": 400, "papillon_des_voutes": 500, "mousselet_des_corniches": 500}
 
-# the Vale: random additions near the player (wind chimes, breeze, a distant bugle)
+# v2.21.0: no more sounds of the Vale itself (Alexandre: only the animals); the jade bell and the echo beacon
 AMBIENT = {
     "echo.clochette": ("La clochette de jade tinte", "Jade bell rings", own("item/clochette_jade", volume=1.0, att=32)),
     "echo.balise": ("Une balise d'écho répond", "An echo beacon answers", own("block/balise_echo", volume=1.0, att=32)),
-    "ambient.vale.additions": ("Le vent dans le Val", "Wind in the Vale",
-                               own("ambient/vale/chimes1", "ambient/vale/chimes2", "ambient/vale/chimes3", volume=0.35)
-                               + own("ambient/vale/breeze1", "ambient/vale/breeze2", volume=0.5)
-                               + own("creature/valcorne/call1", "creature/valcorne/call2", volume=0.12, pitch=0.9)),
+    # v2.21.0: the herder's horn (a goat horn's call, lower: an antler horn)
+    "item.cor_patre": ("Le cor du pâtre sonne", "Herder's horn sounds", mc("item/goat_horn/call2", "item/goat_horn/call5", volume=1.0, pitch=0.8, att=64)),
 }
 
 
@@ -195,7 +212,7 @@ def main():
     path = os.path.join(ROOT, "assets", MOD, "sounds.json")
     with open(path, encoding="utf-8") as f:
         sounds = json.load(f, object_pairs_hook=collections.OrderedDict)
-    for k in [k for k in sounds if k.startswith("creature.") or k.startswith("ambient.vale") or k.startswith("echo.")]:
+    for k in [k for k in sounds if k.startswith("creature.") or k.startswith("ambient.vale") or k.startswith("echo.") or k.startswith("item.cor_patre")]:
         del sounds[k]
     events = []
     subs = {}

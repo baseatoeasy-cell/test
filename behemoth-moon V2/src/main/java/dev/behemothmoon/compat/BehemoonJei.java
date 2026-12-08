@@ -40,6 +40,39 @@ public class BehemoonJei implements IModPlugin {
 
     @Override
     public void registerRecipes(IRecipeRegistration registration) {
+        // v2.21.0 (Alexandre: everything explained with U): every item of the Vale, its creatures (by their eggs) -
+        // the list in /behemothmoon_creatures/jei_info.json (tools/vale221_data.py), one or more paragraphs each
+        java.util.List<String> vale = new java.util.ArrayList<>();
+        try (var in = BehemoonJei.class.getResourceAsStream("/behemothmoon_creatures/jei_info.json")) {
+            if (in != null) {
+                com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8))
+                        .getAsJsonArray().forEach(e -> vale.add(e.getAsString()));
+            }
+        } catch (Exception e) {
+            BehemothMoon.LOGGER.warn("[Behemoon] JEI page list unreadable: {}", e.toString());
+        }
+        int pages = 0;
+        for (String name : vale) {
+            Item item = ForgeRegistries.ITEMS.getValue(BehemothMoon.id(name));
+            if (item == null || item == net.minecraft.world.item.Items.AIR) {
+                BehemothMoon.LOGGER.warn("[Behemoon] JEI page for a missing item: {}", name);
+                continue;
+            }
+            java.util.List<Component> text = new java.util.ArrayList<>();
+            String key = "jei.behemothmoon.info." + name;
+            text.add(Component.translatable(key));
+            for (int i = 2; net.minecraft.client.resources.language.I18n.exists(key + "." + i); i++) {
+                text.add(Component.translatable(key + "." + i));
+            }
+            try {
+                registration.addItemStackInfo(new ItemStack(item), text.toArray(new Component[0]));
+                pages++;
+            } catch (Throwable t) {
+                BehemothMoon.LOGGER.warn("[Behemoon] JEI information page for {} failed: {}", name, t.toString());
+                return;
+            }
+        }
+        BehemothMoon.LOGGER.info("[Behemoon] JEI: {} pages of the Vale", pages);
         for (String name : INFO) {
             Item item = ForgeRegistries.ITEMS.getValue(BehemothMoon.id(name));
             if (item == null || item == net.minecraft.world.item.Items.AIR) {

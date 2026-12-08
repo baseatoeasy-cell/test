@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "behemothmoon:block/selenian_path"
+      },
+      {
+        "model": "behemothmoon:block/selenian_path",
+        "y": 90
+      },
+      {
+        "model": "behemothmoon:block/selenian_path",
+        "y": 180
+      },
+      {
+        "model": "behemothmoon:block/selenian_path",
+        "y": 270
+      }
+    ]
+  }
+}

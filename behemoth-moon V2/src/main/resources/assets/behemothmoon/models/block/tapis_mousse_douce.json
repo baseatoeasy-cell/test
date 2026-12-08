@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/carpet",
+  "textures": {
+    "wool": "behemothmoon:block/bloc_mousse_douce"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " R",
+    "PS"
+  ],
+  "key": {
+    "R": {
+      "item": "behemothmoon:ramure_valcorne"
+    },
+    "P": {
+      "item": "behemothmoon:peau_valcorne"
+    },
+    "S": {
+      "item": "minecraft:string"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:cor_patre",
+    "count": 1
+  }
+}

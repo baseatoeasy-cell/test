@@ -7,6 +7,7 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -36,12 +37,23 @@ public class GiantJadeTreeFeature extends Feature<NoneFeatureConfiguration> {
 
     /** A great jade at origin; with a den (and its dragon) when asked - see JadeDenFeature. */
     public static boolean grow(WorldGenLevel level, BlockPos origin, RandomSource random, boolean withDen) {
-        if (!level.getBlockState(origin.below()).is(BlockTags.DIRT)) {
-            return false;
-        }
-        for (int y = 0; y < 10; y++) {
-            if (!free(level.getBlockState(origin.above(y)))) {
+        return grow(level, origin, random, withDen, false);
+    }
+
+    /** sited: a den's site, already checked (JadeDens.site) and cleared - it grows. */
+    public static boolean grow(WorldGenLevel level, BlockPos origin, RandomSource random, boolean withDen, boolean sited) {
+        if (!sited) {
+            if (!level.getBlockState(origin.below()).is(BlockTags.DIRT)) {
                 return false;
+            }
+            // v2.21.0 (Alexandre: half a tree floating over a cliff) - only on ground that is nearly level around the foot
+            if (!levelGround(level, origin, 6, 4)) {
+                return false;
+            }
+            for (int y = 0; y < 10; y++) {
+                if (!free(level.getBlockState(origin.above(y)))) {
+                    return false;
+                }
             }
         }
         Tree tree = new Tree(level, origin, random);
@@ -57,6 +69,21 @@ public class GiantJadeTreeFeature extends Feature<NoneFeatureConfiguration> {
             Vec3 c = tree.centre(y, height, leanX, leanZ);
             tree.disc(c, r, y, LogAxis.Y);
         }
+        // v2.21.0 - where the ground falls away under the flared foot, the trunk goes down to it (no floating bark)
+        double foot = base + 1.8;
+        int fr = Mth.ceil(foot);
+        for (int dx = -fr; dx <= fr; dx++) {
+            for (int dz = -fr; dz <= fr; dz++) {
+                if (dx * dx + dz * dz > foot * foot) {
+                    continue;
+                }
+                int x = origin.getX() + dx, z = origin.getZ() + dz;
+                int ground = level.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, x, z);
+                for (int y = origin.getY() - 4; y >= ground - 2 && y > origin.getY() - 16; y--) {
+                    tree.log(new BlockPos(x, y, z), LogAxis.Y, true);
+                }
+            }
+        }
 
         // roots: arching out and down into the ground
         int roots = 5 + random.nextInt(3);
@@ -68,9 +95,13 @@ public class GiantJadeTreeFeature extends Feature<NoneFeatureConfiguration> {
             for (double s = 0; s <= length + 3.0; s += 0.5) {
                 double out = base + s;
                 double y = start - Math.pow(s / length, 1.6) * (start + 2.0);
-                Vec3 p = new Vec3(origin.getX() + 0.5 + dx * out, origin.getY() + y, origin.getZ() + 0.5 + dz * out);
+                double px = origin.getX() + 0.5 + dx * out, pz = origin.getZ() + 0.5 + dz * out;
+                // v2.21.0 - the root follows the ground down a slope instead of reaching out into the air
+                int ground = level.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, Mth.floor(px), Mth.floor(pz)) - origin.getY();
+                y += Math.min(0, ground) * Math.min(1.0, Math.pow(s / length, 1.2));
+                Vec3 p = new Vec3(px, origin.getY() + y, pz);
                 tree.ball(p, s < length * 0.5 ? 1.0 : 0.7, Math.abs(dx) > Math.abs(dz) ? LogAxis.X : LogAxis.Z, true);
-                if (y < -2.5) {
+                if (y < Math.min(0, ground) - 2.5) {
                     break;
                 }
             }
@@ -103,6 +134,21 @@ public class GiantJadeTreeFeature extends Feature<NoneFeatureConfiguration> {
         // the crown
         Vec3 top = tree.centre(height, height, leanX, leanZ);
         tree.canopy(top.add(0, 1.0, 0), 5.5 + random.nextDouble() * 1.5, 3.2 + random.nextDouble());
+        return true;
+    }
+
+    /** v2.21.0 - the ground within r blocks of the foot rises or falls at most by maxDrop blocks (12 points of a ring). */
+    static boolean levelGround(WorldGenLevel level, BlockPos origin, int r, int maxDrop) {
+        int y = level.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, origin.getX(), origin.getZ());
+        for (int i = 0; i < 12; i++) {
+            double a = i * Math.PI * 2.0 / 12;
+            for (int k : new int[]{r / 2, r}) {
+                int x = origin.getX() + (int) Math.round(Math.cos(a) * k), z = origin.getZ() + (int) Math.round(Math.sin(a) * k);
+                if (Math.abs(level.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, x, z) - y) > maxDrop) {
+                    return false;
+                }
+            }
+        }
         return true;
     }
 

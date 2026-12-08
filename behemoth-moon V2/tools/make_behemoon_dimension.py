@@ -797,7 +797,7 @@ def biomes():
                    s7=["selenite_lichen", "vale_cave_floor", "vale_cave_ceiling", "vale_cave_spikes", "vale_cave_tree"],
                    s9=["jade_den", "jade_giant", "jade_tree", "vale_grass", "vale_tall_plants", "vale_flowers", "vale_water_plants", "vale_moon_pearls"]),
           music="minecraft:music.overworld.cherry_grove", spawners=VALE_SPAWNS,
-          additions=f"{MOD}:ambient.vale.additions")  # v2.11.0: the Vale has its music (it rises at the arrival)
+          )  # v2.11.0: the Vale has its music (it rises at the arrival); v2.21.0: no additions (only the animals sound)
     biome("regolith_seas", False, 0.9, 0.0, 0xB19EBF, 0xE3B18E, 0x9B6BFF, 0x3A2070, 0x8A78A8, 0x8E5CD6,
           features(s2=["vale_lava_to_water", "crescent_geode"], s6=["lunar_coal_ore", "ancient_debris", "behemoth_ore", "heliorite_ore", "lunar_silver_ore"],
                    s7=["crescent_cave_floor", "crescent_cave_ceiling", "crescent_cave_spikes"], s9=["crescent_sand_bank", "crescent_reef", "crescent_reef_glow", "lunar_vent", "crescent_tree", "violet_tuft",

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "FFF",
+    "FFF",
+    "FFF"
+  ],
+  "key": {
+    "F": {
+      "item": "behemothmoon:fronde_sechee"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:bloc_frondes_sechees",
+    "count": 1
+  }
+}

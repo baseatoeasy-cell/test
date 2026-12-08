@@ -86,6 +86,7 @@ public final class BehemothMoon {
         event.enqueueWork(() -> {
             BMNetwork.register();
             ModTriggers.register();
+            dev.behemothmoon.farm.ValeFarmEvents.compost();
         });
     }
 

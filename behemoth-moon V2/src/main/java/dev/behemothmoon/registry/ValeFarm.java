@@ -128,6 +128,48 @@ public final class ValeFarm {
                     dev.behemothmoon.item.MoonMaterials.MoonArmor.SELENITE.getDurabilityForType(net.minecraft.world.item.ArmorItem.Type.CHESTPLATE))
                     .rarity(net.minecraft.world.item.Rarity.EPIC)));
 
+    // ---------------------------------------------------------------- v2.21.0: the Selenian soil worked (as the Overworld's)
+    public static final RegistryObject<Block> SELENIAN_FARMLAND = BLOCKS.register("selenian_farmland",
+            () -> new dev.behemothmoon.farm.SelenianFarmlandBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_CYAN).randomTicks()
+                    .strength(0.6F).sound(SoundType.GRAVEL).isViewBlocking((st, l, ps) -> true).isSuffocating((st, l, ps) -> true)));
+    public static final RegistryObject<Item> SELENIAN_FARMLAND_ITEM = ITEMS.register("selenian_farmland",
+            () -> new BlockItem(SELENIAN_FARMLAND.get(), new Item.Properties()));
+    public static final RegistryObject<Block> SELENIAN_PATH = BLOCKS.register("selenian_path",
+            () -> new dev.behemothmoon.farm.SelenianPathBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_CYAN)
+                    .strength(0.65F).sound(SoundType.GRASS).isViewBlocking((st, l, ps) -> true).isSuffocating((st, l, ps) -> true)));
+    public static final RegistryObject<Item> SELENIAN_PATH_ITEM = ITEMS.register("selenian_path",
+            () -> new BlockItem(SELENIAN_PATH.get(), new Item.Properties()));
+
+    // the Fronde lumineuse dried, as the kelp: a snack, and a block that burns long
+    public static final RegistryObject<Item> FRONDE_SECHEE = ITEMS.register("fronde_sechee",
+            () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(1).saturationMod(0.3F).fast().build())));
+    public static final RegistryObject<Block> BLOC_FRONDES = BLOCKS.register("bloc_frondes_sechees",
+            () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(0.5F, 2.5F).sound(SoundType.GRASS)
+                    .lightLevel(st -> 2)));
+    public static final RegistryObject<Item> BLOC_FRONDES_ITEM = ITEMS.register("bloc_frondes_sechees",
+            () -> new BlockItem(BLOC_FRONDES.get(), new Item.Properties()));
+
+    // what the Valcorne gives, put to use
+    public static final RegistryObject<Item> POUDRE_RAMURE = ITEMS.register("poudre_ramure",
+            () -> new net.minecraft.world.item.BoneMealItem(new Item.Properties()));
+    public static final RegistryObject<Item> COR_PATRE = ITEMS.register("cor_patre",
+            () -> new dev.behemothmoon.farm.FaunaItems.HerderHorn(new Item.Properties().stacksTo(1)));
+
+    // ---------------------------------------------------------------- v2.21.0: the caves (delivery "Faune des grottes")
+    public static final RegistryObject<Item> PAILLETTE = ITEMS.register("paillette_voute",
+            () -> new net.minecraft.world.item.GlowInkSacItem(new Item.Properties()));
+    public static final RegistryObject<Item> MOUSSE_DOUCE = ITEMS.register("mousse_douce", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Block> BLOC_MOUSSE_DOUCE = BLOCKS.register("bloc_mousse_douce",
+            () -> new dev.behemothmoon.farm.SoftMossBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(0.8F)
+                    .sound(SoundType.MOSS).ignitedByLava()));
+    public static final RegistryObject<Item> BLOC_MOUSSE_DOUCE_ITEM = ITEMS.register("bloc_mousse_douce",
+            () -> new BlockItem(BLOC_MOUSSE_DOUCE.get(), new Item.Properties()));
+    public static final RegistryObject<Block> TAPIS_MOUSSE_DOUCE = BLOCKS.register("tapis_mousse_douce",
+            () -> new dev.behemothmoon.farm.SoftMossBlock.Carpet(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(0.1F)
+                    .sound(SoundType.MOSS_CARPET).ignitedByLava()));
+    public static final RegistryObject<Item> TAPIS_MOUSSE_DOUCE_ITEM = ITEMS.register("tapis_mousse_douce",
+            () -> new BlockItem(TAPIS_MOUSSE_DOUCE.get(), new Item.Properties()));
+
     private ValeFarm() {
     }
 }

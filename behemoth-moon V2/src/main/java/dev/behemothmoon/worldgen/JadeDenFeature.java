@@ -30,20 +30,23 @@ public class JadeDenFeature extends Feature<NoneFeatureConfiguration> {
         if (slot.getX() >> 4 != chunkX || slot.getZ() >> 4 != chunkZ) {
             return false;
         }
-        for (int i = 0; i < 8; i++) {
-            // v2.19.0: near the middle of the chunk, so that the den and its ramp stay in the chunks it may write
-            int x = (chunkX << 4) + 7 + (i == 0 ? 0 : context.random().nextInt(3) - 1);
-            int z = (chunkZ << 4) + 7 + (i == 0 ? 0 : context.random().nextInt(3) - 1);
-            int y = level.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, x, z);
-            BlockPos at = new BlockPos(x, y, z);
-            if (!level.getBiome(at).is(Behemoon.SELENIAN_VALE) || !level.getFluidState(at).isEmpty()
-                    || !level.getBlockState(at.below()).is(BlockTags.DIRT)) {
-                continue;
-            }
-            if (GiantJadeTreeFeature.grow(level, at, context.random(), true)) {
-                return true;
+        // v2.21.0 - the site the locate command finds: the same test, read from the generator's noise
+        BlockPos site = JadeDens.site(level.getSeed(), Math.floorDiv(o.getX(), cell), Math.floorDiv(o.getZ(), cell),
+                context.chunkGenerator(), level.getLevel().getChunkSource().randomState(), level);
+        if (site == null) {
+            return false;
+        }
+        int y = level.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, site.getX(), site.getZ());
+        BlockPos at = new BlockPos(site.getX(), y, site.getZ());
+        if (!level.getBlockState(at.below()).is(BlockTags.DIRT)) {
+            // a strip of sand or stone at the surface: grass there, the tree needs earth
+            level.setBlock(at.below(), dev.behemothmoon.registry.BehemoonBlocks.SELENIAN_GRASS_BLOCK.get().defaultBlockState(), 2);
+        }
+        for (int k = 0; k < 10; k++) {
+            if (!level.getBlockState(at.above(k)).canBeReplaced()) {
+                level.setBlock(at.above(k), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
             }
         }
-        return false;
+        return GiantJadeTreeFeature.grow(level, at, context.random(), true, true);
     }
 }

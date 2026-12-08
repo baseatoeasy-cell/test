@@ -36,6 +36,9 @@ public final class ModCreatures {
         EGGS.put("sonde_roche", new int[]{0x5B6470, 0x7FE0D0});
         EGGS.put("echassier_ilun", new int[]{0xD8E8E4, 0x3FB8A8});
         EGGS.put("poisson_de_jade", new int[]{0x2E9C7E, 0xBFF2E4});
+        // v2.21.0 - the Vale's caves
+        EGGS.put("papillon_des_voutes", new int[]{0xEFE6CF, 0x6FD9C8});
+        EGGS.put("mousselet_des_corniches", new int[]{0x9C8A72, 0x6FA15A});
     }
 
     public static final Map<String, RegistryObject<EntityType<BehemoonCreature>>> TYPES = new LinkedHashMap<>();

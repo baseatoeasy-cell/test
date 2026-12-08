@@ -57,7 +57,7 @@ public class MelonStemBlock extends BushBlock implements BonemealableBlock {
 
     @Override
     protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
-        return state.is(Blocks.FARMLAND);
+        return state.getBlock() instanceof net.minecraft.world.level.block.FarmBlock; // v2.21.0: Selenian farmland too
     }
 
     @Override
@@ -84,7 +84,7 @@ public class MelonStemBlock extends BushBlock implements BonemealableBlock {
         Direction d = Direction.Plane.HORIZONTAL.getRandomDirection(random);
         BlockPos at = pos.relative(d);
         BlockState below = level.getBlockState(at.below());
-        if (level.getBlockState(at).isAir() && (below.is(BlockTags.DIRT) || below.is(Blocks.FARMLAND))) {
+        if (level.getBlockState(at).isAir() && (below.is(BlockTags.DIRT) || below.getBlock() instanceof net.minecraft.world.level.block.FarmBlock)) {
             level.setBlockAndUpdate(at, fruit.get().defaultBlockState());
             level.setBlockAndUpdate(pos, attached.get().defaultBlockState().setValue(MelonAttachedStemBlock.FACING, d));
         }

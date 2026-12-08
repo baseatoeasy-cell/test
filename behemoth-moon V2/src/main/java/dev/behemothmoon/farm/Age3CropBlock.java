@@ -46,4 +46,11 @@ public class Age3CropBlock extends CropBlock {
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(AGE);
     }
+
+    /** v2.21.0 - on the Overworld's farmland or the Selenian one. */
+    @Override
+    protected boolean mayPlaceOn(net.minecraft.world.level.block.state.BlockState state, net.minecraft.world.level.BlockGetter level,
+            net.minecraft.core.BlockPos pos) {
+        return state.getBlock() instanceof net.minecraft.world.level.block.FarmBlock;
+    }
 }

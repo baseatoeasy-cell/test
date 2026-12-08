@@ -47,7 +47,7 @@ public class MelonAttachedStemBlock extends BushBlock {
 
     @Override
     protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
-        return state.is(Blocks.FARMLAND);
+        return state.getBlock() instanceof net.minecraft.world.level.block.FarmBlock; // v2.21.0: Selenian farmland too
     }
 
     @Override

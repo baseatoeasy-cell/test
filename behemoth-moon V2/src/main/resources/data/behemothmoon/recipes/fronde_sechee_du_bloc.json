@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "behemothmoon:bloc_frondes_sechees"
+    }
+  ],
+  "result": {
+    "item": "behemothmoon:fronde_sechee",
+    "count": 9
+  }
+}

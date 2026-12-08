@@ -1,0 +1,424 @@
+"""v2.21.0 - data and assets of the Vale's retouch (Alexandre's feedback of 08/12) and of its caves (delivery
+"Faune des grottes"): Selenian farmland and path, dried fronds, antler powder, herder's horn, the caves' Paillette
+and Mousse douce with their blocks, the two cave creatures' eggs; loot, recipes, tags; names, messages and the JEI
+pages (key U / R) of everything the Vale has, in EN / FR / FR-CA.
+
+    python3 tools/vale221_data.py [delivery4]
+"""
+import json
+import os
+import shutil
+import sys
+
+ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+RES = os.path.join(ROOT, "src", "main", "resources")
+ASSETS = os.path.join(RES, "assets", "behemothmoon")
+DATA = os.path.join(RES, "data", "behemothmoon")
+MOD = "behemothmoon"
+
+
+def write(path, obj):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(obj, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+
+
+def read(path):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def m(name):
+    return f"{MOD}:{name}"
+
+
+# ---------------------------------------------------------------- models and block states
+
+def models():
+    item = os.path.join(ASSETS, "models", "item")
+    block = os.path.join(ASSETS, "models", "block")
+    states = os.path.join(ASSETS, "blockstates")
+    for name in ("poudre_ramure", "cor_patre", "fronde_sechee", "paillette_voute", "mousse_douce"):
+        write(os.path.join(item, name + ".json"), {"parent": "minecraft:item/generated", "textures": {"layer0": m("item/" + name)}})
+    for egg in ("papillon_des_voutes", "mousselet_des_corniches"):
+        write(os.path.join(item, egg + "_spawn_egg.json"), {"parent": "minecraft:item/template_spawn_egg"})
+    # Selenian farmland: dry and wet, like the Overworld's
+    write(os.path.join(block, "selenian_farmland.json"), {"parent": "minecraft:block/template_farmland",
+                                                          "textures": {"dirt": m("block/selenian_soil"), "top": m("block/selenian_farmland")}})
+    write(os.path.join(block, "selenian_farmland_moist.json"), {"parent": "minecraft:block/template_farmland",
+                                                                "textures": {"dirt": m("block/selenian_soil"), "top": m("block/selenian_farmland_moist")}})
+    write(os.path.join(states, "selenian_farmland.json"), {"variants": {
+        f"moisture={i}": {"model": m("block/selenian_farmland_moist" if i == 7 else "block/selenian_farmland")} for i in range(8)}})
+    write(os.path.join(item, "selenian_farmland.json"), {"parent": m("block/selenian_farmland")})
+    # the path: the Overworld's shape, the moon's textures
+    write(os.path.join(block, "selenian_path.json"), {"parent": "minecraft:block/dirt_path", "textures": {
+        "top": m("block/selenian_path_top"), "side": m("block/selenian_path_side"), "bottom": m("block/selenian_soil"),
+        "particle": m("block/selenian_soil")}})
+    write(os.path.join(states, "selenian_path.json"), {"variants": {"": [{"model": m("block/selenian_path")}, {"model": m("block/selenian_path"), "y": 90},
+                                                                         {"model": m("block/selenian_path"), "y": 180}, {"model": m("block/selenian_path"), "y": 270}]}})
+    write(os.path.join(item, "selenian_path.json"), {"parent": m("block/selenian_path")})
+    # dried frond block (a bundle, like dried kelp)
+    write(os.path.join(block, "bloc_frondes_sechees.json"), {"parent": "minecraft:block/cube_column", "textures": {
+        "end": m("block/bloc_frondes_sechees_top"), "side": m("block/bloc_frondes_sechees_side")}})
+    write(os.path.join(states, "bloc_frondes_sechees.json"), {"variants": {"": {"model": m("block/bloc_frondes_sechees")}}})
+    write(os.path.join(item, "bloc_frondes_sechees.json"), {"parent": m("block/bloc_frondes_sechees")})
+    # soft moss block and carpet
+    write(os.path.join(block, "bloc_mousse_douce.json"), {"parent": "minecraft:block/cube_all", "textures": {"all": m("block/bloc_mousse_douce")}})
+    write(os.path.join(states, "bloc_mousse_douce.json"), {"variants": {"": {"model": m("block/bloc_mousse_douce")}}})
+    write(os.path.join(item, "bloc_mousse_douce.json"), {"parent": m("block/bloc_mousse_douce")})
+    write(os.path.join(block, "tapis_mousse_douce.json"), {"parent": "minecraft:block/carpet", "textures": {"wool": m("block/bloc_mousse_douce")}})
+    write(os.path.join(states, "tapis_mousse_douce.json"), {"variants": {"": {"model": m("block/tapis_mousse_douce")}}})
+    write(os.path.join(item, "tapis_mousse_douce.json"), {"parent": m("block/tapis_mousse_douce")})
+
+
+# ---------------------------------------------------------------- loot, recipes, tags
+
+def self_drop(name):
+    return {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": m(name)}],
+                                                  "conditions": [{"condition": "minecraft:survives_explosion"}]}]}
+
+
+def loot():
+    lt = os.path.join(DATA, "loot_tables", "blocks")
+    for name in ("selenian_farmland", "selenian_path"):
+        write(os.path.join(lt, name + ".json"), {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": m("selenian_soil")}],
+                                                                                        "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+    for name in ("bloc_frondes_sechees", "bloc_mousse_douce", "tapis_mousse_douce"):
+        write(os.path.join(lt, name + ".json"), self_drop(name))
+
+
+def shapeless(name, ingredients, result, count=1):
+    write(os.path.join(DATA, "recipes", name + ".json"), {"type": "minecraft:crafting_shapeless",
+                                                          "ingredients": [{"item": i} for i in ingredients],
+                                                          "result": {"item": result, "count": count}})
+
+
+def shaped(name, pattern, key, result, count=1):
+    write(os.path.join(DATA, "recipes", name + ".json"), {"type": "minecraft:crafting_shaped", "pattern": pattern,
+                                                          "key": {k: {"item": v} for k, v in key.items()},
+                                                          "result": {"item": result, "count": count}})
+
+
+def cooking(name, ingredient, result, xp=0.1):
+    for kind, t in (("smelting", 200), ("smoking", 100), ("campfire_cooking", 600)):
+        write(os.path.join(DATA, "recipes", f"{name}_{kind}.json"), {"type": "minecraft:" + kind, "ingredient": {"item": ingredient},
+                                                                     "result": result, "experience": xp, "cookingtime": t})
+
+
+def recipes():
+    cooking("fronde_sechee", m("lumen_frond"), m("fronde_sechee"))
+    shaped("bloc_frondes_sechees", ["FFF", "FFF", "FFF"], {"F": m("fronde_sechee")}, m("bloc_frondes_sechees"))
+    shapeless("fronde_sechee_du_bloc", [m("bloc_frondes_sechees")], m("fronde_sechee"), 9)
+    shapeless("poudre_ramure", [m("ramure_valcorne")], m("poudre_ramure"), 3)
+    shaped("cor_patre", [" R", "PS"], {"R": m("ramure_valcorne"), "P": m("peau_valcorne"), "S": "minecraft:string"}, m("cor_patre"))
+    shaped("bloc_mousse_douce", ["MM", "MM"], {"M": m("mousse_douce")}, m("bloc_mousse_douce"))
+    shaped("tapis_mousse_douce", ["BB"], {"B": m("bloc_mousse_douce")}, m("tapis_mousse_douce"), 3)
+    shapeless("colorant_cyan_de_paillette", [m("paillette_voute")], "minecraft:cyan_dye")
+    shapeless("laine_verte_d_etoffe", [m("etoffe_vert_mousse")], "minecraft:green_wool")
+
+
+def merge_tag(path, values):
+    d = read(path) if os.path.exists(path) else {"replace": False, "values": []}
+    for v in values:
+        if v not in d["values"]:
+            d["values"].append(v)
+    write(path, d)
+
+
+def tags():
+    mc = os.path.join(RES, "data", "minecraft", "tags")
+    merge_tag(os.path.join(mc, "blocks", "mineable", "shovel.json"), [m("selenian_farmland"), m("selenian_path")])
+    merge_tag(os.path.join(mc, "blocks", "mineable", "hoe.json"), [m("bloc_frondes_sechees"), m("bloc_mousse_douce"), m("tapis_mousse_douce")])
+    for t in ("dampens_vibrations", "occludes_vibration_signals"):
+        merge_tag(os.path.join(mc, "blocks", t + ".json"), [m("bloc_mousse_douce"), m("tapis_mousse_douce")])
+    merge_tag(os.path.join(mc, "blocks", "enderman_holdable.json"), [m("bloc_mousse_douce")])
+
+
+# ---------------------------------------------------------------- names, messages
+
+NAMES = {
+    # id: (FR, EN)
+    "block.behemothmoon.selenian_farmland": ("Terre labourée sélénienne", "Selenian Farmland"),
+    "block.behemothmoon.selenian_path": ("Chemin sélénien", "Selenian Path"),
+    "item.behemothmoon.fronde_sechee": ("Fronde séchée", "Dried Frond"),
+    "block.behemothmoon.bloc_frondes_sechees": ("Bloc de frondes séchées", "Dried Frond Block"),
+    "item.behemothmoon.poudre_ramure": ("Poudre de ramure", "Antler Powder"),
+    "item.behemothmoon.cor_patre": ("Cor du pâtre", "Herder's Horn"),
+    "item.behemothmoon.paillette_voute": ("Paillette de voûte", "Vault Spangle"),
+    "item.behemothmoon.mousse_douce": ("Mousse douce", "Soft Moss"),
+    "block.behemothmoon.bloc_mousse_douce": ("Bloc de mousse douce", "Soft Moss Block"),
+    "block.behemothmoon.tapis_mousse_douce": ("Tapis de mousse douce", "Soft Moss Carpet"),
+    "entity.behemothmoon.papillon_des_voutes": ("Papillon des voûtes", "Vault Moth"),
+    "entity.behemothmoon.mousselet_des_corniches": ("Mousselet des corniches", "Ledge Mossling"),
+    "item.behemothmoon.papillon_des_voutes_spawn_egg": ("Œuf d'apparition de Papillon des voûtes", "Vault Moth Spawn Egg"),
+    "item.behemothmoon.mousselet_des_corniches_spawn_egg": ("Œuf d'apparition de Mousselet des corniches", "Ledge Mossling Spawn Egg"),
+    "entity.behemothmoon.valcorne_male": ("Valcorne mâle", "Valcorne Stag"),
+    "entity.behemothmoon.valcorne_femelle": ("Valcorne femelle", "Valcorne Doe"),
+    "entity.behemothmoon.valcorne_petit": ("Petit Valcorne", "Valcorne Calf"),
+    "behemothmoon.feve.need_support": ("La fève de treille se plante contre une barrière ou un muret (posé juste à côté).",
+                                       "The trellis bean is planted against a fence or a wall (right next to it)."),
+    "behemothmoon.feve.need_farmland": ("La fève de treille se plante sur une terre labourée.", "The trellis bean is planted on farmland."),
+    "behemothmoon.feve.need_room": ("Il faut de la place au-dessus : la fève grimpe sur 2 blocs.", "It needs room above: the bean climbs 2 blocks high."),
+    "behemothmoon.cor_patre.heard": ("%s Valcorne(s) vous ont entendu et arrivent.", "%s Valcorne(s) heard you and are coming."),
+    "behemothmoon.cor_patre.none": ("Aucun Valcorne à portée (48 blocs).", "No Valcorne within reach (48 blocks)."),
+    "subtitles.behemothmoon.item.cor_patre": ("Le cor du pâtre sonne", "Herder's horn sounds"),
+    "behemothmoon.locate.dragon.found": ("Tanière d'un Dragon de jade : %s, à %s blocs (%s)", "A Jade Dragon's den: %s, %s blocks away (%s)"),
+    "behemothmoon.locate.dragon.home": ("le dragon est là", "the dragon is there"),
+    "behemothmoon.locate.dragon.away": ("le dragon n'y est pas en ce moment", "the dragon is not there now"),
+    "behemothmoon.locate.dragon.unknown": ("pas encore explorée", "not explored yet"),
+    "behemothmoon.locate.dragon.none": ("Aucune tanière à moins de 2 000 blocs.", "No den within 2,000 blocks."),
+    "behemothmoon.chronicles.seleniens.p4": (
+        "La faune du Val : les Valcornes paissent en troupeaux sur les prairies et se couchent la nuit ; les adultes protègent les petits. Le Lynx du Val vit seul, s’écarte du voyageur calme et fuit le Dragon. "
+        "Les Plieurs de cime vivent sur les couronnes des petits jades et planent d’un arbre à l’autre ; les Oriflammes flottent au-dessus des clairières. Dans les rivières passent des bancs de Poissons de jade et de Deux-Rames, "
+        "et l’Échassier d’Ilun arpente les gués à l’aube et au crépuscule. Le Sonde-roche sonde la pierre des rochers qui affleurent. Dans les grottes, les Papillons des voûtes butinent les lianes fleuries "
+        "et les Mousselets des corniches broutent les fougères des terrasses. Sous un jade géant, dans sa tanière, veille un Dragon de jade : il avertit avant de frapper. "
+        "Approche-toi lentement : une bête qu’on brusque s’enfuit.",
+        "The Vale's wildlife: Valcornes graze in herds on the meadows and lie down at night; the adults protect the young. The Vale Lynx lives alone, steps aside from a calm traveller and flees the Dragon. "
+        "Treetop Folders live on the crowns of the small jades and glide from tree to tree; Oriflammes float above the clearings. Schools of Jade Fish and Two-Oars pass in the rivers, "
+        "and the Ilun Wader walks the fords at dawn and dusk. The Rock Sounder sounds the stone of the rocks that stick out. In the caves, Vault Moths sip at the flowering vines "
+        "and Ledge Mosslings graze the ferns of the terraces. Under a great jade, in its den, a Jade Dragon keeps watch: it warns before it strikes. "
+        "Come near slowly: a startled beast runs away."),
+    "behemothmoon.chronicles.seleniens.p5": (
+        "Vivre dans le Val : la houe fait de l’herbe sélénienne une terre labourée sélénienne, où tout pousse ; l’herbe du Val cache des graines d’orge d’Ilun (et plus rarement un navet nacré, une fève de treille ou une graine de melon-lanterne). "
+        "L’orge donne le pain d’Ilun et le fourrage du Val ; la fève grimpe contre une barrière ou un muret et se récolte aux cisailles, le melon-lanterne pousse à côté de sa tige, la fronde séchée brûle comme le varech. "
+        "Le Valcorne suit qui tient du fourrage ; un mâle et une femelle nourris donnent un petit, et le cor du pâtre rappelle le troupeau. La ramure se broie en engrais. "
+        "Les rivières, les rives à frondes et les bassins sous les racines ont leurs propres poissons ; les bêtes laissent des présents : pollen, membrane, plaquettes, écailles, paillettes, mousse douce. "
+        "Quatre écailles greffées sur un plastron de sélénite donnent le Plastron d’Envol de jade. (JEI : la touche U explique chaque chose du Val.)",
+        "Living in the Vale: a hoe turns Selenian grass into Selenian farmland, where everything grows; the Vale's grass hides Ilun barley seeds (and, more rarely, a pearly turnip, a trellis bean or a lantern melon seed). "
+        "Barley makes Ilun bread and Vale fodder; the bean climbs a fence or a wall and is harvested with shears, the lantern melon grows next to its stem, the dried frond burns like kelp. "
+        "The Valcorne follows whoever holds fodder; a fed stag and doe have a calf, and the herder's horn calls the herd. Antlers grind into fertiliser. "
+        "The rivers, the frond banks and the pools under the roots have their own fish; the beasts leave gifts: pollen, membrane, plates, scales, spangles, soft moss. "
+        "Four scales grafted onto a selenite chestplate make the Jade Flight Plate. (JEI: the U key explains every thing of the Vale.)"),
+    "behemothmoon.locate.dragon.not_here": ("Les Dragons de jade vivent sur Béhémoon, dans le Val sélénien.", "Jade Dragons live on Behemoon, in the Selenian Vale."),
+}
+
+# ---------------------------------------------------------------- the JEI pages (U on an item: what it is for; R: how to get it)
+# One entry per item; a "|" starts a new paragraph.
+JEI = {
+    # ---- the soil
+    "selenian_grass_block": (
+        "Herbe des Séléniens. Comme l'herbe de l'Overworld : elle s'étend sur la terre sélénienne voisine à la lumière, et redevient terre sous un bloc qui la couvre.|"
+        "Houe (rien au-dessus) : terre labourée sélénienne. Pelle : chemin sélénien. Poudre d'os ou poudre de ramure : herbe et fleurs du Val autour.",
+        "The Seleniens' grass. Like the Overworld's: it spreads to the Selenian soil around it in the light, and turns back to soil under a block that covers it.|"
+        "Hoe (nothing above): Selenian farmland. Shovel: Selenian path. Bone meal or antler powder: grass and flowers of the Vale around it."),
+    "selenian_soil": (
+        "Terre des Séléniens. Houe : terre labourée sélénienne. Pelle : chemin sélénien. L'herbe sélénienne voisine s'y étend à la lumière.",
+        "The Seleniens' soil. Hoe: Selenian farmland. Shovel: Selenian path. Selenian grass next to it spreads onto it in the light."),
+    "selenian_grass": (
+        "Herbe sélénienne (la plante). Cassée sans cisaille : parfois des graines du Val (orge d'Ilun 1 fois sur 8 ; navet nacré, fève de treille et graines de melon-lanterne 1 fois sur 50 chacune). À la cisaille : la plante elle-même.|"
+        "Poudre d'os ou poudre de ramure : elle devient de l'herbe sélénienne haute.",
+        "Selenian grass (the plant). Broken without shears: sometimes a seed of the Vale (Ilun barley 1 in 8; pearly turnip, trellis bean and lantern melon seeds 1 in 50 each). With shears: the plant itself.|"
+        "Bone meal or antler powder: it grows into tall Selenian grass."),
+    "selenian_farmland": (
+        "Faite à la houe sur l'herbe, la terre ou le chemin sélénien (rien au-dessus). C'est la terre labourée de Béhémoon : toutes les cultures y poussent, celles du Val comme celles de l'Overworld.|"
+        "Humide (plus sombre) avec de l'eau à 4 blocs ou sous la pluie : les cultures poussent deux fois plus vite. Sèche et sans culture, elle redevient terre ; sauter dessus la piétine.",
+        "Made with a hoe on Selenian grass, soil or path (nothing above). It is Behemoon's farmland: every crop grows on it, the Vale's and the Overworld's.|"
+        "Wet (darker) with water within 4 blocks or in the rain: crops grow twice as fast. Dry with nothing planted, it turns back to soil; jumping on it tramples it."),
+    "selenian_path": (
+        "Fait à la pelle sur l'herbe ou la terre sélénienne : un chemin, comme celui de l'Overworld. Une houe en fait une terre labourée.",
+        "Made with a shovel on Selenian grass or soil: a path, like the Overworld's. A hoe turns it into farmland."),
+    # ---- the crops
+    "graines_orge_ilun": (
+        "Où : en cassant l'herbe sélénienne du Val (1 fois sur 8). Aussi en récoltant l'orge mûre.|"
+        "Plantation : sur une terre labourée (houe sur l'herbe ou la terre sélénienne), à la lumière. 8 stades ; deux fois plus vite sur une terre humide (eau à 4 blocs). La poudre de ramure ou la poudre d'os fait gagner des stades.|"
+        "Mûre (épis dorés) : 1 à 2 orges d'Ilun et des graines.",
+        "Where: by breaking the Selenian grass of the Vale (1 in 8). Also from the ripe barley.|"
+        "Planting: on farmland (a hoe on Selenian grass or soil), in the light. 8 stages; twice as fast on wet farmland (water within 4 blocks). Antler powder or bone meal skips stages.|"
+        "Ripe (golden ears): 1 to 2 Ilun barley and seeds."),
+    "orge_ilun": (
+        "Récoltée sur l'orge d'Ilun mûre.|3 orges en ligne : pain d'Ilun. 2 orges : fourrage du Val, la nourriture des Valcornes. Va au composteur.",
+        "Harvested from ripe Ilun barley.|3 barley in a row: Ilun bread. 2 barley: Vale fodder, the Valcornes' food. Goes in the composter."),
+    "pain_ilun": ("Le pain du Val : 3 orges d'Ilun en ligne. Nourrit autant que le pain.", "The Vale's bread: 3 Ilun barley in a row. As filling as bread."),
+    "fourrage_val": (
+        "2 orges d'Ilun. La nourriture des Valcornes, comme le blé pour les vaches.|"
+        "Tenu en main : les Valcornes à 10 blocs vous suivent et ne fuient plus. Donné à un adulte : il tombe amoureux pendant 30 s (cœurs). Un mâle et une femelle amoureux à moins de 8 blocs se rejoignent, et la femelle donne naissance à un petit (avec un peu d'expérience). Ensuite, 5 minutes de repos.|"
+        "Donné à un petit : il grandit plus vite (il devient adulte en 20 minutes). La femelle a une ramure courte et une robe plus claire ; son nom l'indique (Valcorne femelle).",
+        "2 Ilun barley. The Valcornes' food, as wheat is for cows.|"
+        "Held in a hand: the Valcornes within 10 blocks follow you and stop fleeing. Given to an adult: it falls in love for 30 s (hearts). A male and a female in love within 8 blocks come together and the female gives birth to a calf (with a little experience). Then 5 minutes of rest.|"
+        "Given to a calf: it grows faster (adult in 20 minutes). The doe has short antlers and a paler coat; its name says it (Valcorne Doe)."),
+    "navet_nacre": (
+        "Graine et légume à la fois. Où : en cassant l'herbe du Val (rare, 1 fois sur 50), ou en récoltant des navets.|"
+        "Plantation : sur une terre labourée, à la lumière ; 4 stades. Se mange cru, se rôtit (four, fumoir, feu de camp), entre dans le ragoût de treille.",
+        "Seed and vegetable at once. Where: by breaking the Vale's grass (rare, 1 in 50), or harvesting turnips.|"
+        "Planting: on farmland, in the light; 4 stages. Eaten raw, roasted (furnace, smoker, campfire), part of the trellis stew."),
+    "navet_nacre_roti": ("Navet nacré rôti au four, au fumoir ou sur un feu de camp.", "Pearly turnip roasted in a furnace, a smoker or on a campfire."),
+    "feve_treille": (
+        "Où : en cassant l'herbe du Val (rare, 1 fois sur 50), ou d'une gousse (2 fèves).|"
+        "Plantation : sur une terre labourée, CONTRE un support : une barrière ou un muret posé juste à côté de la plante (sur l'un de ses 4 côtés), avec de l'air au-dessus. Elle grimpe sur 2 blocs le long du support. Sans support, elle reste petite.|"
+        "Mûre : clic droit avec une cisaille sur la plante : 1 à 2 gousses, et elle repousse. Se cuisine dans le ragoût de treille.",
+        "Where: by breaking the Vale's grass (rare, 1 in 50), or from a pod (2 beans).|"
+        "Planting: on farmland, AGAINST a support: a fence or a wall standing right next to the plant (on one of its 4 sides), with air above. It climbs 2 blocks up the support. Without a support it stays small.|"
+        "Ripe: right-click the plant with shears: 1 to 2 pods, and it grows again. Cooked in the trellis stew."),
+    "gousse_treille": ("Récoltée à la cisaille sur une fève de treille mûre. Donne 2 fèves (à replanter ou à cuisiner).",
+                       "Harvested with shears from a ripe trellis bean. Gives 2 beans (to plant again or to cook)."),
+    "ragout_treille": ("Bol + fève de treille + navet nacré. Le bol est rendu.", "Bowl + trellis bean + pearly turnip. The bowl comes back."),
+    "graines_melon_lanterne": (
+        "Où : en cassant l'herbe du Val (rare, 1 fois sur 50), ou d'une tranche de melon-lanterne (2 graines).|"
+        "Plantation : sur une terre labourée. La tige grandit, puis un melon-lanterne pousse sur un bloc libre à côté d'elle (terre, herbe ou terre labourée en dessous). Comme le melon de l'Overworld, la tige reste et en refait.",
+        "Where: by breaking the Vale's grass (rare, 1 in 50), or from a lantern melon slice (2 seeds).|"
+        "Planting: on farmland. The stem grows, then a lantern melon grows on a free block next to it (soil, grass or farmland under it). Like the Overworld's melon, the stem stays and grows more."),
+    "melon_lanterne": ("Pousse à côté de sa tige. Il éclaire (lumière 4). Cassé : 3 à 5 tranches (Fortune en donne plus) ; au Toucher de soie, le bloc.",
+                       "Grows next to its stem. It glows (light 4). Broken: 3 to 5 slices (more with Fortune); with Silk Touch, the block."),
+    "tranche_melon_lanterne": ("Se mange. Une tranche donne 2 graines de melon-lanterne.", "Eaten. One slice gives 2 lantern melon seeds."),
+    "lumen_frond": (
+        "Pousse dans l'eau du Val (rivières, lacs) et s'y replante. Elle éclaire de plus en plus en grandissant ; les Deux-Rames viennent la fouiller (perles).|"
+        "À la cisaille sur une fronde haute : 1 fronde, et la plante repart et repousse.|"
+        "Cuite (four, fumoir, feu de camp) : fronde séchée, comme le varech.",
+        "Grows in the Vale's water (rivers, lakes) and is planted back there. It glows more as it grows; the Two-Oars come to search it (pearls).|"
+        "Shears on a tall frond: 1 frond, and the plant starts again and regrows.|"
+        "Cooked (furnace, smoker, campfire): a dried frond, like kelp."),
+    "fronde_sechee": ("Fronde lumineuse cuite : un petit en-cas qui se mange vite. 9 frondes séchées : un bloc de frondes séchées (combustible).",
+                      "A cooked lumen frond: a small snack eaten quickly. 9 dried fronds: a dried frond block (fuel)."),
+    "bloc_frondes_sechees": ("Combustible : un bloc cuit 20 objets dans un four, comme le bloc de varech séché. Il luit faiblement. Se défait en 9 frondes séchées ; va au composteur.",
+                             "Fuel: one block smelts 20 items, like a dried kelp block. It glows faintly. Breaks down into 9 dried fronds; goes in the composter."),
+    # ---- the Valcorne
+    "viande_valcorne_crue": ("Sur un Valcorne adulte (2 à 4, plus avec Butin). Cuite si l'animal brûlait. Se cuit au four, au fumoir ou sur un feu de camp.",
+                             "From an adult Valcorne (2 to 4, more with Looting). Cooked if the animal was burning. Cooked in a furnace, smoker or on a campfire."),
+    "viande_valcorne_cuite": ("Viande de Valcorne cuite : nourrit autant qu'un steak.", "Cooked Valcorne meat: as filling as a steak."),
+    "peau_valcorne": (
+        "Sur un Valcorne adulte (1 à 2).|Seule : un cuir. Avec une ramure et une ficelle : le cor du pâtre.",
+        "From an adult Valcorne (1 to 2).|Alone: one leather. With an antler and a string: the herder's horn."),
+    "ramure_valcorne": (
+        "Sur un Valcorne mâle (la grande ramure).|Seule : 3 poudres de ramure (engrais, comme la poudre d'os). Avec une peau et une ficelle : le cor du pâtre.",
+        "From a Valcorne stag (the great antlers).|Alone: 3 antler powder (fertiliser, like bone meal). With a hide and a string: the herder's horn."),
+    "poudre_ramure": ("Engrais, comme la poudre d'os : fait pousser les cultures (du Val et de l'Overworld), les pousses d'arbres, l'herbe et les fleurs du Val.",
+                      "Fertiliser, like bone meal: grows crops (the Vale's and the Overworld's), saplings, the Vale's grass and flowers."),
+    "cor_patre": (
+        "Ramure + peau de Valcorne + ficelle.|Sonné (clic droit maintenu) : tous les Valcornes à 48 blocs l'entendent et viennent vers vous pendant 30 s, sans fuir. Pratique pour ramener un troupeau à l'enclos. 7 s entre deux appels.",
+        "Antler + Valcorne hide + string.|Blown (hold right-click): every Valcorne within 48 blocks hears it and comes to you for 30 s, without fleeing. Handy to bring a herd to its pen. 7 s between two calls."),
+    "criniere_valcorne": ("Laissée par un Valcorne adulte au calme quand il mue (environ toutes les 30 minutes) : un élevage vivant en donne. 4 brins : étoffe vert mousse.",
+                          "Dropped by a calm adult Valcorne when it moults (about every 30 minutes): a living herd gives some. 4 strands: moss-green cloth."),
+    "etoffe_vert_mousse": ("4 brins de crinière de Valcorne. Se change en laine verte (lits, tapis, bannières).",
+                           "4 Valcorne mane strands. Turns into green wool (beds, carpets, banners)."),
+    # ---- fishing
+    "poisson_jade_cru": ("Pêché dans les eaux du Val (en rivière surtout). Se cuit au four, au fumoir ou sur un feu de camp.", "Fished in the Vale's waters (mostly rivers). Cooked in a furnace, smoker or on a campfire."),
+    "deux_rames_cru": ("Pêché dans les eaux du Val (près des frondes surtout). Se cuit.", "Fished in the Vale's waters (mostly near the fronds). Cooked."),
+    "goujon_fronde_cru": ("Pêché dans les eaux du Val, entre les frondes lumineuses. Se cuit.", "Fished in the Vale's waters, among the lumen fronds. Cooked."),
+    "truite_ilun_cru": ("Pêchée dans les rivières du Val. Se cuit.", "Fished in the Vale's rivers. Cooked."),
+    "anguille_racines_cru": ("Pêchée dans les eaux du Val, sous les racines des jades. Se cuit.", "Fished in the Vale's waters, under the jades' roots. Cooked."),
+    # ---- the wildlife's goods
+    "pollen_jade": ("Laissé par les Plieurs de cime perchés sur les feuilles en fleurs d'un jade. Sur les feuilles d'un jade que vous avez planté : une branche fleurit.",
+                    "Dropped by Treetop Folders perched on a jade's flowering leaves. On the leaves of a jade you planted: a branch flowers."),
+    "membrane_mue_plieur": ("Mue des Plieurs de cime (rare). Clic droit : chute lente pendant 4 s ; 15 s entre deux usages.",
+                            "A Treetop Folder's moult (rare). Right-click: slow falling for 4 s; 15 s between two uses."),
+    "plaquette_resonance": ("Tombée quand un Sonde-roche sonde la roche (rochers, plages du Val). Sert à la clochette de jade et à la balise d'écho.",
+                            "Dropped when a Rock Sounder sounds the rock (rocks and beaches of the Vale). Used for the jade bell and the echo beacon."),
+    "clochette_jade": ("Plaquette de résonance + lingot de cuivre + bâton. Sonnée : les 3 balises d'écho les plus proches (24 blocs) répondent en s'allumant ; les Sonde-roches se tournent vers vous.",
+                       "Resonance plate + copper ingot + stick. Rung: the 3 nearest echo beacons (24 blocks) answer and light up; the Rock Sounders turn toward you."),
+    "balise_echo": ("Plaquette de résonance + 2 pierres lunaires. Posée, elle répond à la clochette de jade : elle s'allume et sonne. Pour baliser un chemin ou retrouver un endroit.",
+                    "Resonance plate + 2 lunar stones. Placed, it answers the jade bell: it lights up and rings. To mark a way or find a place again."),
+    "ecaille_draconique": (
+        "Un Dragon de jade qui se relève calmement après son sommeil (personne ne l'a dérangé depuis une minute) en laisse 2, au plus toutes les 40 minutes. La première victoire sur le dragon d'un territoire en donne 1.|"
+        "4 écailles + plastron de sélénite : plastron d'Envol de jade. Garniture « jade draconique » à la table de forge. Répare le plastron d'Envol.",
+        "A Jade Dragon getting up calmly after its sleep (no one disturbed it for a minute) leaves 2, at most every 40 minutes. The first victory over a territory's dragon gives 1.|"
+        "4 scales + a selenite chestplate: the Jade Flight Plate. 'Draconic jade' trim at the smithing table. Repairs the Flight Plate."),
+    "plastron_envol_jade": (
+        "À l'établi : plastron de sélénite au centre, 4 écailles draconiques aux coins (il garde ses enchantements).|"
+        "Porté, il vole comme des élytres, deux fois plus vite. 1 de durabilité par seconde de vol ; se répare avec des écailles draconiques.",
+        "Crafting table: a selenite chestplate in the middle, 4 draconic scales in the corners (it keeps its enchantments).|"
+        "Worn, it flies like elytra, twice as fast. 1 durability per second of flight; repaired with draconic scales."),
+    "moon_pearls": ("Laissées par les Deux-Rames qui fouillent les frondes lumineuses mûres.", "Dropped by the Two-Oars searching ripe lumen fronds."),
+    # ---- the caves
+    "paillette_voute": (
+        "Laissée par un Papillon des voûtes après avoir butiné une liane fleurie, dans les grottes du Val (au plus une fois toutes les 10 minutes par papillon). Elle tombe sur la tablette sous la liane.|"
+        "Un pigment : sur un panneau, elle fait briller le texte (comme l'encre luisante). Seule : un colorant cyan.",
+        "Dropped by a Vault Moth after sipping at a flowering vine, in the Vale's caves (at most once every 10 minutes per moth). It falls on the ledge under the vine.|"
+        "A pigment: on a sign, it makes the text glow (like glow ink). Alone: cyan dye."),
+    "mousse_douce": (
+        "Laissée par un Mousselet des corniches qui se frotte le flanc contre un rocher, dans les grottes du Val (au plus une fois toutes les 15 minutes par mousselet).|"
+        "4 mousses douces : un bloc de mousse douce. Va au composteur.",
+        "Dropped by a Ledge Mossling rubbing its flank against a rock, in the Vale's caves (at most once every 15 minutes per mossling).|"
+        "4 soft moss: a soft moss block. Goes in the composter."),
+    "bloc_mousse_douce": ("4 mousses douces. Doux comme la laine : il étouffe les pas et les sons (le sculk ne les entend pas), amortit les chutes (80 % de dégâts en moins), brûle. 2 blocs : 3 tapis.",
+                          "4 soft moss. Soft as wool: it muffles steps and sounds (the sculk does not hear them), softens falls (80 % less damage), burns. 2 blocks: 3 carpets."),
+    "tapis_mousse_douce": ("2 blocs de mousse douce : 3 tapis. Doux, il étouffe les pas comme un tapis de laine.", "2 soft moss blocks: 3 carpets. Soft, it muffles steps like a wool carpet."),
+    # ---- the creatures (their spawn eggs)
+    "valcorne_spawn_egg": (
+        "Valcorne : un cervidé paisible des prairies du Val, en troupeaux. Le mâle porte la grande ramure ; la femelle une ramure courte et une robe plus claire ; le petit suit sa mère. Les noms (et Jade) disent lequel est lequel.|"
+        "Il fuit qui court ou s'approche trop, sauf si vous tenez du fourrage du Val : il vous suit alors. Un mâle défend un petit attaqué.|"
+        "Élevage : fourrage du Val à un mâle et à une femelle, ils s'accouplent et la femelle a un petit. Cet œuf utilisé sur un adulte donne un petit.|"
+        "Butin : viande, peau ; ramure (mâle). Mue : brins de crinière. Expérience : 1 à 3.",
+        "Valcorne: a peaceful deer of the Vale's meadows, in herds. The stag has the great antlers; the doe short antlers and a paler coat; the calf follows its mother. The names (and Jade) say which is which.|"
+        "It flees whoever runs or comes too close, unless you hold Vale fodder: then it follows you. A stag defends an attacked calf.|"
+        "Breeding: Vale fodder to a stag and a doe, they mate and the doe has a calf. This egg used on an adult gives a calf.|"
+        "Loot: meat, hide; antlers (stag). Moult: mane strands. Experience: 1 to 3."),
+    "lynx_du_val_spawn_egg": (
+        "Lynx du Val : un félin solitaire. Il s'écarte d'un joueur calme, chasse parfois un Plieur ou un Picore, fuit le Dragon de jade. Frappé, il feule puis riposte d'un coup de patte, et fuit quand il est blessé. Expérience : 3 à 5.",
+        "Vale Lynx: a solitary cat. It steps away from a calm player, sometimes hunts a Treetop Folder or a Moon Pecker, flees the Jade Dragon. Hit, it hisses then strikes back with its paw, and flees when hurt. Experience: 3 to 5."),
+    "dragon_de_jade_spawn_egg": (
+        "Dragon de jade : un par territoire (320 blocs), dans une tanière creusée sous un grand jade, sur un sol plat et sec du Val. La commande /behemothmoon locate dragon donne les tanières les plus proches.|"
+        "Il dort la nuit. Approché, il avertit deux fois, puis attaque : morsure, souffle de jade, vague de cristal. Il vole parfois autour de son territoire.|"
+        "S'il se relève calmement de son sommeil (personne ne l'a dérangé), il laisse des écailles draconiques ; la première victoire sur le dragon d'un territoire en donne aussi. Expérience : 40 à 50.",
+        "Jade Dragon: one per territory (320 blocks), in a den dug under a great jade, on level, dry ground of the Vale. The command /behemothmoon locate dragon gives the nearest dens.|"
+        "It sleeps at night. Approached, it warns twice, then attacks: bite, jade breath, crystal wave. It sometimes flies around its territory.|"
+        "If it gets up calmly from its sleep (no one disturbed it), it leaves draconic scales; the first victory over a territory's dragon gives some too. Experience: 40 to 50."),
+    "plieur_de_cime_spawn_egg": (
+        "Plieur de cime : un petit planeur des arbres du Val, le jour. Il vit sur les couronnes des petits jades, plane d'un arbre à l'autre ; s'il tombe court, il marche jusqu'au tronc le plus proche et y remonte.|"
+        "Perché sur des feuilles en fleurs, il laisse du pollen de jade ; parfois sa mue (membrane). Expérience : 1 à 3.",
+        "Treetop Folder: a small glider of the Vale's trees, by day. It lives on the crowns of the small jades and glides from tree to tree; if it falls short, it walks to the nearest trunk and climbs back up.|"
+        "Perched on flowering leaves, it leaves jade pollen; sometimes its moult (membrane). Experience: 1 to 3."),
+    "oriflamme_du_val_spawn_egg": (
+        "Oriflamme du Val : une voile vivante qui flotte en groupe, de 6 à 15 blocs au-dessus des prairies dégagées. Dérangée, elle s'élève ; parfois elle sème ses graines. Expérience : 1 à 3.",
+        "Vale Oriflamme: a living sail floating in groups 6 to 15 blocks above the open meadows. Disturbed, it rises; sometimes it sows its seeds. Experience: 1 to 3."),
+    "deux_rames_spawn_egg": (
+        "Deux-Rames : un poisson des berges peu profondes du Val, en bancs. Il fouille les frondes lumineuses mûres et y laisse des perles de lune. Se pêche. Expérience : 1 à 3.",
+        "Two-Oars: a fish of the Vale's shallow banks, in schools. It searches ripe lumen fronds and leaves moon pearls there. Can be fished. Experience: 1 to 3."),
+    "sonde_roche_spawn_egg": (
+        "Sonde-roche : il vit sur les rochers qui affleurent et, plus rarement, sur les plages du Val. Il sonde la pierre de la joue et laisse alors des plaquettes de résonance. Il se replie si on court vers lui. Il se tourne vers la clochette de jade. Expérience : 1 à 3.",
+        "Rock Sounder: it lives on the rocks sticking out of the Vale and, more rarely, on its beaches. It sounds the stone with its cheek and then leaves resonance plates. It curls up if you run at it. It turns toward the jade bell. Experience: 1 to 3."),
+    "echassier_ilun_spawn_egg": (
+        "Échassier d'Ilun : un grand oiseau des gués, à l'aube et au crépuscule. Il picore dans l'eau, se lisse les plumes, dort sur une patte la nuit ; dérangé, il s'envole au ras de l'eau. Expérience : 1 à 3.",
+        "Ilun Wader: a tall bird of the fords, at dawn and dusk. It pecks in the water, preens, sleeps on one leg at night; disturbed, it flies off low over the water. Experience: 1 to 3."),
+    "poisson_de_jade_spawn_egg": ("Poisson de jade : en bancs dans les rivières du Val. Se pêche. Expérience : 1 à 3.", "Jade Fish: in schools in the Vale's rivers. Can be fished. Experience: 1 to 3."),
+    "papillon_des_voutes_spawn_egg": (
+        "Papillon des voûtes : dans les grottes du Val, en petits groupes sur les lianes de jade suspendues. Accroché tête en haut à une liane, il butine les lianes fleuries (bout lumineux) et laisse parfois une paillette de voûte sur la tablette en dessous ; puis il vole vers une autre liane libre.|"
+        "Il s'envole si l'on court près de lui ou si on le frappe. Expérience : 1 à 3.",
+        "Vault Moth: in the Vale's caves, in small groups on the hanging jade vines. Clinging head up to a vine, it sips at the flowering vines (glowing tip) and sometimes leaves a vault spangle on the ledge below; then it flies to another free vine.|"
+        "It flies off if you run near it or hit it. Experience: 1 to 3."),
+    "mousselet_des_corniches_spawn_egg": (
+        "Mousselet des corniches : un petit brouteur des terrasses moussues des grottes du Val, en retrait du vide. Il broute les fougères sans les casser, se frotte au rocher (il laisse alors de la mousse douce) et fait la sieste.|"
+        "Dérangé, il se réveille et court se cacher dans un renfoncement. Expérience : 1 à 3.",
+        "Ledge Mossling: a small grazer of the mossy terraces of the Vale's caves, away from the drops. It grazes the ferns without breaking them, rubs against the rock (leaving soft moss) and naps.|"
+        "Disturbed, it wakes up and runs to hide in a recess. Experience: 1 to 3."),
+    "picore_lune_spawn_egg": ("Picore-lune : un petit oiseau des Mers de Régolithe. Il picore, se perche, s'enfuit si on s'approche.",
+                              "Moon Pecker: a small bird of the Regolith Seas. It pecks, perches, flies off when approached."),
+}
+
+
+def lang():
+    keys_fr, keys_en = {}, {}
+    for k, (fr, en) in NAMES.items():
+        keys_fr[k], keys_en[k] = fr, en
+    for item, (fr, en) in JEI.items():
+        for i, (pf, pe) in enumerate(zip(fr.split("|"), en.split("|"))):
+            k = f"jei.behemothmoon.info.{item}" + ("" if i == 0 else f".{i + 1}")
+            keys_fr[k], keys_en[k] = pf, pe
+    for code in ("fr_fr", "fr_ca", "en_us"):
+        p = os.path.join(ASSETS, "lang", code + ".json")
+        d = read(p)
+        # paragraphs of an earlier text that are gone now
+        for k in [k for k in d if k.startswith("jei.behemothmoon.info.") and k.rsplit(".", 1)[-1].isdigit()]:
+            del d[k]
+        d.update(keys_en if code == "en_us" else keys_fr)
+        write(p, d)
+    with open(os.path.join(RES, "behemothmoon_creatures", "jei_info.json"), "w", encoding="utf-8") as f:
+        json.dump(sorted(JEI), f, indent=1)
+        f.write("\n")
+
+
+def textures(delivery):
+    for name in ("paillette_voute", "mousse_douce"):
+        src = os.path.join(delivery, "assets", "behemothmoon", "textures", "item", name + ".png")
+        if os.path.exists(src):
+            shutil.copyfile(src, os.path.join(ASSETS, "textures", "item", name + ".png"))
+
+
+if __name__ == "__main__":
+    textures(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "..", "delivery4"))
+    models()
+    loot()
+    recipes()
+    tags()
+    lang()
+    print("vale 2.21 data:", len(JEI), "JEI pages")

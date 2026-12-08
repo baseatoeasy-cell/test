@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "behemothmoon:block/bloc_frondes_sechees_top",
+    "side": "behemothmoon:block/bloc_frondes_sechees_side"
+  }
+}

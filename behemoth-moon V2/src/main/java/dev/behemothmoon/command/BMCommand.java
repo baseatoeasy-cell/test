@@ -57,6 +57,8 @@ public final class BMCommand {
                 .then(Commands.literal("heliorite").executes(ctx -> heliorite(ctx.getSource(), 8))
                         .then(Commands.argument("radius", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 32))
                                 .executes(ctx -> heliorite(ctx.getSource(), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "radius")))))
+                // v2.21.0 (Alexandre: the dragon is rarer, a command to find one): the nearest Jade Dragons' dens
+                .then(Commands.literal("locate").then(Commands.literal("dragon").executes(ctx -> locateDragon(ctx.getSource()))))
                 // v2.17.0: the bestiary's creatures - list, play or release a clip on the nearest one (16 blocks)
                 .then(Commands.literal("creature")
                         .then(Commands.literal("clips").executes(ctx -> creature(ctx.getSource(), null)))
@@ -416,6 +418,42 @@ public final class BMCommand {
         source.sendSuccess(() -> Component.literal(clip.isEmpty() ? c.species().id + ": back to its own clips"
                 : c.species().id + " plays \"" + clip + "\" in a loop (release: /behemothmoon creature release)"), false);
         return 1;
+    }
+
+    /** The three nearest dens of the Jade Dragon (one per territory of 320 blocks, where the Vale is level and dry). */
+    private static int locateDragon(CommandSourceStack source) {
+        net.minecraft.server.level.ServerLevel level = source.getLevel();
+        if (!level.dimension().equals(dev.behemothmoon.world.Behemoon.LEVEL)) {
+            source.sendFailure(Component.translatable("behemothmoon.locate.dragon.not_here"));
+            return 0;
+        }
+        net.minecraft.core.BlockPos at = net.minecraft.core.BlockPos.containing(source.getPosition());
+        var gen = level.getChunkSource().getGenerator();
+        var rs = level.getChunkSource().randomState();
+        java.util.List<net.minecraft.core.BlockPos> dens = dev.behemothmoon.worldgen.JadeDens.near(level.getSeed(), at.getX(), at.getZ(), 6, 3, gen, rs, level);
+        if (dens.isEmpty()) {
+            source.sendFailure(Component.translatable("behemothmoon.locate.dragon.none"));
+            return 0;
+        }
+        for (net.minecraft.core.BlockPos den : dens) {
+            int dist = (int) Math.round(Math.sqrt(den.distSqr(new net.minecraft.core.BlockPos(at.getX(), den.getY(), at.getZ()))));
+            Component coords = net.minecraft.network.chat.ComponentUtils.wrapInSquareBrackets(
+                    Component.translatable("chat.coordinates", den.getX(), den.getY(), den.getZ())).withStyle(st -> st
+                    .withColor(net.minecraft.ChatFormatting.GREEN)
+                    .withClickEvent(new net.minecraft.network.chat.ClickEvent(net.minecraft.network.chat.ClickEvent.Action.SUGGEST_COMMAND,
+                            "/tp @s " + den.getX() + " " + (den.getY() + 1) + " " + den.getZ()))
+                    .withHoverEvent(new net.minecraft.network.chat.HoverEvent(net.minecraft.network.chat.HoverEvent.Action.SHOW_TEXT,
+                            Component.translatable("chat.coordinates.tooltip"))));
+            String state = "unknown";
+            if (level.hasChunkAt(den)) {
+                boolean alive = !level.getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class,
+                        new net.minecraft.world.phys.AABB(den).inflate(40.0, 24.0, 40.0), e -> e.baseSpecies().id.equals("dragon_de_jade")).isEmpty();
+                state = alive ? "home" : "away";
+            }
+            source.sendSuccess(() -> Component.translatable("behemothmoon.locate.dragon.found", coords, dist,
+                    Component.translatable("behemothmoon.locate.dragon." + state)), false);
+        }
+        return dens.size();
     }
 
     private static int heliorite(CommandSourceStack source, int radius) {

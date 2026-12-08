@@ -35,6 +35,8 @@ public final class CreatureSpecies {
     public final double armor;
     public final double attack;
     public final String category;
+    /** v2.21.0 - experience given when a player kills it: [min, max]. */
+    public final int[] xp;
     public final Map<String, Float> clips;
     public final String idle;
     public final String walk;
@@ -104,6 +106,16 @@ public final class CreatureSpecies {
         armor = dbl(o, "armor", 0.0);
         attack = dbl(o, "attack", 0.0);
         category = str(o, "category", "creature");
+        if (o.has("xp") && o.get("xp").isJsonArray()) {
+            xp = new int[]{o.getAsJsonArray("xp").get(0).getAsInt(), o.getAsJsonArray("xp").get(1).getAsInt()};
+        } else {
+            // as the Overworld: animals 1-3, hunters 3-5, the Dragon like a guardian of its land
+            xp = switch (id) {
+                case "dragon_de_jade" -> new int[]{40, 50};
+                case "lynx_du_val" -> new int[]{3, 5};
+                default -> "monster".equals(category) ? new int[]{5, 5} : new int[]{1, 3};
+            };
+        }
         Map<String, Float> c = new LinkedHashMap<>();
         if (o.has("clips")) {
             for (Map.Entry<String, JsonElement> e : o.getAsJsonObject("clips").entrySet()) {

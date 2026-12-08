@@ -1,0 +1,54 @@
+{
+  "width": 0.4,
+  "height": 0.3,
+  "health": 3,
+  "speed": 0.1,
+  "category": "ambient",
+  "idle": "papillon.perche",
+  "walk": "papillon.vol",
+  "walk_speed": 1.6,
+  "behavior": {
+    "move": "moth"
+  },
+  "sheet": "Papillon des voutes v0.1: wingspan 0.7 block, groups 2-5 on flowering vines, hops of 3.2 blocks at most",
+  "model": "papillon_des_voutes",
+  "clips": {
+    "papillon.approche": 0.6667,
+    "papillon.butinage": 1.6,
+    "papillon.envol": 0.8333,
+    "papillon.fuite": 0.8333,
+    "papillon.perche": 2,
+    "papillon.pose": 0.9,
+    "papillon.vol": 1.5
+  },
+  "sounds": {
+    "events": {
+      "ambient": "behemothmoon:creature.papillon_des_voutes.ambient",
+      "flutter": "behemothmoon:creature.papillon_des_voutes.flutter",
+      "sip": "behemothmoon:creature.papillon_des_voutes.sip",
+      "hurt": "behemothmoon:creature.papillon_des_voutes.hurt",
+      "death": "behemothmoon:creature.papillon_des_voutes.death"
+    },
+    "clips": {
+      "envol": [
+        [
+          0.15,
+          "flutter"
+        ]
+      ],
+      "fuite": [
+        [
+          0.1,
+          "flutter"
+        ]
+      ],
+      "butinage": [
+        [
+          0.6,
+          "sip"
+        ]
+      ]
+    },
+    "interval": 500
+  }
+}

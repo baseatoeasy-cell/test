@@ -59,6 +59,7 @@ public final class CreatureBrain {
         switch (id) {
             case "valcorne" -> {
                 goals.addGoal(1, new MeleeClipGoal(m));
+                goals.addGoal(3, new TemptGoal(m));
                 goals.addGoal(4, new HerdGoal(m));
                 targets.addGoal(1, new HurtByTargetGoal(m) {
                     @Override
@@ -90,6 +91,8 @@ public final class CreatureBrain {
                 goals.addGoal(4, new ClimbGoal(m));
             }
             case "oriflamme_du_val" -> goals.addGoal(5, new HoverGoal(m));
+            // v2.21.0 - the caves of the Vale
+            case "papillon_des_voutes" -> goals.addGoal(1, new MothGoal(m));
             default -> {
             }
         }
@@ -97,10 +100,10 @@ public final class CreatureBrain {
             goals.addGoal(5, new SchoolGoal(m));
         }
         goals.addGoal(6, new ActionGoal(m));
-        if (!"hover".equals(move)) {
+        if (!"hover".equals(move) && !"moth".equals(move)) {
             goals.addGoal(7, new WanderGoal(m));
         }
-        if (!"swim".equals(move) && !"hover".equals(move)) {
+        if (!"swim".equals(move) && !"hover".equals(move) && !"moth".equals(move)) {
             goals.addGoal(8, new LookAtPlayerGoal(m, Player.class, 8.0F));
             goals.addGoal(9, new RandomLookAroundGoal(m));
         }
@@ -206,6 +209,58 @@ public final class CreatureBrain {
                 if (l.getBlockState(p).isSolidRender(l, p) && (rocky(l.getBlockState(p)) || l.getBlockState(p.above()).isSolidRender(l, p.above()))) {
                     return p;
                 }
+            }
+        }
+        return null;
+    }
+
+    /** v2.21.0 - a flowering vine (its glowing tip within two blocks under this one). */
+    public static boolean flowering(Level l, BlockPos vine) {
+        return MothGoal.flowering(l, vine);
+    }
+
+    /**
+     * v2.21.0 - a recess to hide in (Mousselet): a standing place with rock on three sides or a low ceiling, reachable,
+     * the farthest from the threat within r blocks.
+     */
+    static Vec3 refuge(BehemoonCreature m, Vec3 threat, int r) {
+        Level l = m.level();
+        BlockPos at = m.blockPosition();
+        BlockPos best = null;
+        double bestScore = -1.0;
+        for (BlockPos p : BlockPos.betweenClosed(at.offset(-r, -2, -r), at.offset(r, 2, r))) {
+            if (!l.getBlockState(p).getCollisionShape(l, p).isEmpty() || !l.getBlockState(p.below()).isFaceSturdy(l, p.below(), Direction.UP)
+                    || !l.getFluidState(p).isEmpty()) {
+                continue;
+            }
+            int walls = 0;
+            for (Direction d : Direction.Plane.HORIZONTAL) {
+                if (l.getBlockState(p.relative(d)).isSolidRender(l, p.relative(d))) {
+                    walls++;
+                }
+            }
+            boolean roof = l.getBlockState(p.above()).isSolidRender(l, p.above()) || l.getBlockState(p.above(2)).isSolidRender(l, p.above(2));
+            if (walls < 3 && !(walls >= 2 && roof)) {
+                continue;
+            }
+            double score = Vec3.atBottomCenterOf(p).distanceTo(threat) - Vec3.atBottomCenterOf(p).distanceTo(m.position()) * 0.3;
+            if (score > bestScore && m.getNavigation().createPath(p, 0) != null) {
+                bestScore = score;
+                best = p.immutable();
+            }
+        }
+        return best == null ? null : Vec3.atBottomCenterOf(best);
+    }
+
+    /** v2.21.0 - a rock right beside the body, at the height of its flank, with room to stand along it. */
+    public static BlockPos flankRock(BehemoonCreature m) {
+        Level l = m.level();
+        BlockPos at = m.blockPosition();
+        for (Direction d : Direction.Plane.HORIZONTAL) {
+            BlockPos p = at.relative(d);
+            BlockState st = l.getBlockState(p);
+            if (st.isSolidRender(l, p) && (rocky(st) || st.getSoundType() == net.minecraft.world.level.block.SoundType.MOSS)) {
+                return p;
             }
         }
         return null;
@@ -345,6 +400,23 @@ public final class CreatureBrain {
                     case "herd_far" -> mates(m, 14.0).isEmpty() && !mates(m, 40.0).isEmpty();
                     case "no_dragon" -> !dragonNear(m, 24.0);
                     case "frond" -> near(m, 3, p -> l.getBlockState(p).is(BehemoonBlocks.LUMEN_FROND.get())) != null;
+                    // v2.21.0 - the Mousselet: a fern (or a tuft of Selenian grass) at the muzzle, a rock at the flank
+                    case "fern" -> {
+                        BlockPos f = near(m, 1, p -> l.getBlockState(p).is(BehemoonBlocks.JADE_FERN.get())
+                                || l.getBlockState(p).is(BehemoonBlocks.SELENIAN_GRASS.get()));
+                        if (f != null) {
+                            face[0] = m.yawTo(Vec3.atCenterOf(f));
+                        }
+                        yield f != null;
+                    }
+                    case "flank_wall" -> {
+                        BlockPos w = flankRock(m);
+                        if (w != null) {
+                            // the flank to the rock: the rock on its right
+                            face[0] = m.yawTo(Vec3.atCenterOf(w)) - 90.0F;
+                        }
+                        yield w != null;
+                    }
                     case "calm" -> player(m, 10.0) == null;
                     default -> true;
                 };
@@ -538,8 +610,8 @@ public final class CreatureBrain {
                 }
             }
             Player p = player(m, radius);
-            if (p == null) {
-                return false;
+            if (p == null || ValcorneLife.tempting(m, p)) {
+                return false; // v2.21.0: fodder in the hand (or the horn's call): it comes instead
             }
             double d = p.distanceTo(m);
             boolean fast = p.isSprinting() || (m.swimmer() && p.isInWater() && d < radius * 0.6);
@@ -559,6 +631,10 @@ public final class CreatureBrain {
             m.getNavigation().stop();
             String alert = stepAside ? "" : str(cfg, m.species().id.equals("valcorne_petit") ? "alert_young" : "alert");
             String pre = stepAside ? "" : str(cfg, "pre");
+            // v2.21.0 - asleep, it wakes up before it flees (Mousselet: reveil)
+            if (cfg.has("wake") && m.clip().contains("sommeil")) {
+                pre = str(cfg, "wake");
+            }
             if (!alert.isEmpty() || !pre.isEmpty()) {
                 m.perform(0, m.yawTo(m.threat), alert.isEmpty() ? pre : alert);
             }
@@ -592,7 +668,10 @@ public final class CreatureBrain {
                     ticks = 1000;
                     return;
                 }
-                Vec3 to = DefaultRandomPos.getPosAway(m, (int) (stepAside ? 5 : dist), 7, m.threat);
+                Vec3 to = cfg.has("refuge") && !stepAside ? refuge(m, m.threat, (int) dist) : null;
+                if (to == null) {
+                    to = DefaultRandomPos.getPosAway(m, (int) (stepAside ? 5 : dist), 7, m.threat);
+                }
                 if (to == null && m.swimmer()) {
                     to = m.position().add(m.position().subtract(m.threat).normalize().scale(6.0));
                 }
@@ -732,6 +811,74 @@ public final class CreatureBrain {
     // ------------------------------------------------------------------ Valcorne
 
     /** The herd keeps together; the young keeps an adult (its mother first) within reach. */
+    /**
+     * v2.21.0 - the Valcorne follows a player holding Fourrage du Val (10 blocks), or the one who called it with the
+     * herder's horn (48 blocks, 30 s), as the Overworld's cows follow wheat; it stops 2.5 blocks away and looks at them.
+     */
+    static final class TemptGoal extends Goal {
+        private final BehemoonCreature m;
+        private Player player;
+        private int recalc;
+
+        TemptGoal(BehemoonCreature m) {
+            this.m = m;
+            setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
+        }
+
+        private Player find() {
+            long now = m.level().getGameTime();
+            if (m.calledBy != null && now < m.calledUntil && m.level().getPlayerByUUID(m.calledBy) instanceof Player caller
+                    && !caller.isSpectator() && caller.distanceToSqr(m) < 64.0 * 64.0) {
+                return caller;
+            }
+            for (Player p : m.level().players()) {
+                if (!p.isSpectator() && p.distanceToSqr(m) < 100.0 && ValcorneLife.tempting(m, p)) {
+                    return p;
+                }
+            }
+            return null;
+        }
+
+        @Override
+        public boolean canUse() {
+            if (m.busy() || m.getTarget() != null || m.partner != null || m.isPassenger()) {
+                return false;
+            }
+            player = find();
+            return player != null;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return player != null && player.isAlive() && !m.busy() && m.getTarget() == null && m.partner == null && find() == player;
+        }
+
+        @Override
+        public void start() {
+            recalc = 0;
+        }
+
+        @Override
+        public void tick() {
+            m.getLookControl().setLookAt(player, 30.0F, m.getMaxHeadXRot());
+            double d = m.distanceToSqr(player);
+            if (d < 2.5 * 2.5) {
+                m.getNavigation().stop();
+                return;
+            }
+            if (--recalc <= 0) {
+                recalc = 10;
+                m.getNavigation().moveTo(player, d > 12.0 * 12.0 ? m.runModifier() : m.walkModifier());
+            }
+        }
+
+        @Override
+        public void stop() {
+            player = null;
+            m.getNavigation().stop();
+        }
+    }
+
     static final class HerdGoal extends Goal {
         private final BehemoonCreature m;
         private BehemoonCreature lead;
@@ -1402,15 +1549,17 @@ public final class CreatureBrain {
             }
             Player p = player(m, 6.0);
             boolean scared = p != null && p.isSprinting();
-            if (!scared && (night(m.level()) || m.getRandom().nextInt(500) != 0)) {
+            // v2.21.0 (Alexandre: tree to tree, gliding): every 8 s or so by day
+            if (!scared && (night(m.level()) || m.getRandom().nextInt(160) != 0)) {
                 return false;
             }
             Level l = m.level();
-            for (int i = 0; i < 30; i++) {
+            // another tree's crown, 5 to 16 blocks away, lower or level
+            for (int i = 0; i < 40; i++) {
                 double a = m.getRandom().nextDouble() * Math.PI * 2.0;
-                double r = 4.0 + m.getRandom().nextDouble() * 8.0;
-                BlockPos c = BlockPos.containing(m.getX() + Math.cos(a) * r, m.getY() - 2 - m.getRandom().nextInt(7), m.getZ() + Math.sin(a) * r);
-                for (int dy = 0; dy < 3; dy++) {
+                double r = 5.0 + m.getRandom().nextDouble() * 11.0;
+                BlockPos c = BlockPos.containing(m.getX() + Math.cos(a) * r, m.getY() - m.getRandom().nextInt(10), m.getZ() + Math.sin(a) * r);
+                for (int dy = 0; dy < 4; dy++) {
                     BlockPos q = c.above(dy);
                     BlockState below = l.getBlockState(q.below());
                     if ((leaves(below) || below.is(BehemoonBlocks.JADE_LOG.get())) && l.getBlockState(q).isAir() && l.getBlockState(q.above()).isAir()) {
@@ -1420,6 +1569,21 @@ public final class CreatureBrain {
                             to = dest;
                             return true;
                         }
+                    }
+                }
+            }
+            // none in reach: a glide that falls short, to the ground near a trunk - it walks there and climbs up
+            for (int i = 0; i < 12; i++) {
+                double a = m.getRandom().nextDouble() * Math.PI * 2.0;
+                double r = 5.0 + m.getRandom().nextDouble() * 9.0;
+                int x = Mth.floor(m.getX() + Math.cos(a) * r), z = Mth.floor(m.getZ() + Math.sin(a) * r);
+                int y = l.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+                BlockPos q = new BlockPos(x, y, z);
+                if (y < m.getY() - 1 && l.getBlockState(q).isAir() && l.getFluidState(q.below()).isEmpty()) {
+                    Vec3 dest = Vec3.atBottomCenterOf(q);
+                    if (l.clip(new ClipContext(m.position().add(0.0, 0.5, 0.0), dest.add(0.0, 0.5, 0.0), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, m)).getType() == HitResult.Type.MISS) {
+                        to = dest;
+                        return true;
                     }
                 }
             }
@@ -1490,7 +1654,7 @@ public final class CreatureBrain {
                     || m.getRandom().nextInt(40) != 0) {
                 return false;
             }
-            log = near(m, 10, p -> l.getBlockState(p).is(BehemoonBlocks.JADE_LOG.get()) && l.getBlockState(p.below()).isSolidRender(l, p.below())
+            log = near(m, 14, p -> l.getBlockState(p).is(BehemoonBlocks.JADE_LOG.get()) && l.getBlockState(p.below()).isSolidRender(l, p.below())
                     && !l.getBlockState(p.below()).is(BehemoonBlocks.JADE_LOG.get()));
             return log != null;
         }
