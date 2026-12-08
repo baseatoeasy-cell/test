@@ -108,6 +108,8 @@ public class AdmiralEntity extends PathfinderMob {
     private static final EntityDataAccessor<Integer> DESK_MODE = SynchedEntityData.defineId(AdmiralEntity.class, EntityDataSerializers.INT);
     /** Narrower while about his desk (the gap between his seat and his desk is a block wide). */
     private static final EntityDataAccessor<Boolean> NARROW = SynchedEntityData.defineId(AdmiralEntity.class, EntityDataSerializers.BOOLEAN);
+    /** (08/12) On his inspection: down the stairs of his building (4 blocks high), a slimmer box (0.9 by 3.9). */
+    private static final EntityDataAccessor<Boolean> SLIM = SynchedEntityData.defineId(AdmiralEntity.class, EntityDataSerializers.BOOLEAN);
     private final BossSpeech speech = new BossSpeech(SPEECH, SPEECH_AT, "admiral", new float[]{0.7F, PHASE2_AT, 0.2F},
             new String[]{"life70", "life40", "life20"}, 5);
 
@@ -166,6 +168,7 @@ public class AdmiralEntity extends PathfinderMob {
         entityData.define(SPEECH_AT, 0);
         entityData.define(DESK_MODE, DESK_NONE);
         entityData.define(NARROW, false);
+        entityData.define(SLIM, false);
     }
 
     @Override
@@ -334,7 +337,10 @@ public class AdmiralEntity extends PathfinderMob {
     }
 
     private void deskTick() {
-        boolean near = desk != null && distanceToSqr(Vec3.atCenterOf(desk)) < 4.0 * 4.0;
+        // (08/12) narrow in the whole of his office (between his seat and his desk, round the desk, past the chairs):
+        // he walks out and fights there without being caught on his furniture
+        boolean near = desk != null && Math.abs(getY() - desk.getY()) < 3.0
+                && (getX() - desk.getX() - 0.5) * (getX() - desk.getX() - 0.5) + (getZ() - desk.getZ() - 0.5) * (getZ() - desk.getZ() - 0.5) < 10.0 * 10.0;
         if (entityData.get(NARROW) != near) entityData.set(NARROW, near);
         if (desk == null || deathTime > 0) return;
         int mode = deskMode();
@@ -409,16 +415,15 @@ public class AdmiralEntity extends PathfinderMob {
         inspectExit = exit;
     }
 
-    /** Off on his inspection, at `step` of it (0: from his office). False: he has no way, or is not at peace. */
+    /** Off on his inspection, at `step` of his way (0: from his desk). False: he has no way, or is not at peace. */
     public boolean startInspection(int step) {
-        if (inspectWay.isEmpty() || inspectExit == null || getTarget() != null) return false;
-        if (step <= 0) {
-            inspectPhase = 1;
-        } else {
+        if (inspectWay.isEmpty() || getTarget() != null) return false;
+        inspectPhase = 1;
+        inspectStep = Mth.clamp(step, 0, inspectWay.size() - 1);
+        if (step > 0) {
             if (isPassenger()) stopRiding();
             entityData.set(DESK_MODE, DESK_NONE);
-            inspectPhase = 2;
-            inspectStep = Math.min(step, inspectWay.size() - 1);
+            entityData.set(SLIM, true);
             place(inspectWay.get(inspectStep));
         }
         inspectWait = 0;
@@ -427,10 +432,18 @@ public class AdmiralEntity extends PathfinderMob {
         return true;
     }
 
+    /**
+     * (08/12) His inspection, on foot the whole way: up from his desk, out of his office, down the stairs, through the
+     * main hall, round the courtyard and back up the same way to his desk; the men he passes salute him
+     * (NavyEntity.SaluteGoal). A fight first, then he goes on. Only a man stuck for a long while is helped on, out of sight.
+     */
     private void inspectTick() {
+        // his own size back as soon as there is room for it (at rest, or to fight)
+        boolean rest = inspectPhase == 0 || getTarget() != null;
+        if (rest && entityData.get(SLIM) && tickCount % 10 == 0 && level().noCollision(this, unslimmed().makeBoundingBox(position()))) entityData.set(SLIM, false);
         if (inspectPhase == 0 || deathTime > 0) return;
         if (getTarget() != null || action() >= 0) return;          // a fight first; then he goes on
-        if (inspectWay.isEmpty() || inspectExit == null) {
+        if (inspectWay.isEmpty()) {
             inspectPhase = 0;
             return;
         }
@@ -441,57 +454,36 @@ public class AdmiralEntity extends PathfinderMob {
             return;
         }
         if (isPassenger()) return;
-        switch (inspectPhase) {
-            case 1 -> {
-                // to the way down; there, out of sight, down to the main hall
-                if (walkTowards(inspectExit) || ++inspectWait > 600) {
-                    if (unseen() || inspectWait > 1200) {
-                        place(inspectWay.get(0));
-                        inspectPhase = 2;
-                        inspectStep = 1;
-                        inspectWait = 0;
-                    }
-                }
-            }
-            case 2 -> {
-                if (inspectStep >= inspectWay.size()) {
-                    inspectPhase = 3;
-                    inspectWait = 0;
-                    return;
-                }
-                BlockPos to = inspectWay.get(inspectStep);
-                if (walkTowards(to)) {
-                    inspectStep++;
-                    inspectStuck = 0;
-                    inspectLast = Double.MAX_VALUE;
-                } else if (inspectStuck > 160 && unseen()) {
-                    place(to);
-                    inspectStuck = 0;
-                }
-            }
-            default -> {
-                // back in the main hall: up to his office, out of sight (or after a minute), and to his desk
-                getNavigation().stop();
-                if (unseen() || ++inspectWait > 1200) {
-                    place(inspectExit);
-                    inspectPhase = 0;
-                    deskQuiet = 60;
-                }
-            }
+        if (!entityData.get(SLIM)) entityData.set(SLIM, true);
+        if (inspectStep >= inspectWay.size()) {
+            // back before his desk: he sits down again (deskTick)
+            inspectPhase = 0;
+            deskQuiet = 60;
+            getNavigation().stop();
+            return;
+        }
+        BlockPos to = inspectWay.get(inspectStep);
+        if (walkTowards(to)) {
+            inspectStep++;
+            inspectStuck = 0;
+            inspectLast = Double.MAX_VALUE;
+        } else if (inspectStuck > 160 && unseen() || inspectStuck > 600) {
+            place(to);
+            inspectStuck = 0;
         }
     }
 
     /** A step of his way: true when he is there. */
     private boolean walkTowards(BlockPos to) {
         double d = distanceToSqr(to.getX() + 0.5, to.getY(), to.getZ() + 0.5);
-        if (d < 2.6 * 2.6) return true;
+        if (d < 1.6 * 1.6) return true;
         if (d < inspectLast - 0.5) {
             inspectLast = d;
             inspectStuck = 0;
         } else {
             inspectStuck++;
         }
-        if (tickCount % 20 == 0 || getNavigation().isDone()) getNavigation().moveTo(to.getX() + 0.5, to.getY(), to.getZ() + 0.5, 0.5);
+        if (tickCount % 20 == 0 || getNavigation().isDone()) getNavigation().moveTo(to.getX() + 0.5, to.getY(), to.getZ() + 0.5, 0.6);
         return false;
     }
 
@@ -519,13 +511,20 @@ public class AdmiralEntity extends PathfinderMob {
     @Override
     public net.minecraft.world.entity.EntityDimensions getDimensions(net.minecraft.world.entity.Pose pose) {
         net.minecraft.world.entity.EntityDimensions d = super.getDimensions(pose);
+        if (entityData.get(SLIM)) return net.minecraft.world.entity.EntityDimensions.scalable(0.9F, 3.9F);
+        return entityData.get(NARROW) ? net.minecraft.world.entity.EntityDimensions.scalable(0.9F, d.height) : d;
+    }
+
+    /** His size without the slim box of his inspection. */
+    private net.minecraft.world.entity.EntityDimensions unslimmed() {
+        net.minecraft.world.entity.EntityDimensions d = super.getDimensions(getPose());
         return entityData.get(NARROW) ? net.minecraft.world.entity.EntityDimensions.scalable(0.9F, d.height) : d;
     }
 
     @Override
     public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
         super.onSyncedDataUpdated(key);
-        if (NARROW.equals(key)) refreshDimensions();
+        if (NARROW.equals(key) || SLIM.equals(key)) refreshDimensions();
     }
 
     public void setCalm(boolean calm) {

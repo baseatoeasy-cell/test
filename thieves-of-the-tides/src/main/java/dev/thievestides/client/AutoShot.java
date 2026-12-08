@@ -581,7 +581,7 @@ public final class AutoShot {
         shots.add(new Shot("navybase_inspection", NB_X + 64.5 - 76.5, SEA - origin.getY() + 48.5 - 35.0, NB_Z + 74.5 - 66.5, 120.0F, 22.0F, 8000L, () -> {
             net.minecraft.server.level.ServerLevel level = Minecraft.getInstance().getSingleplayerServer().overworld();
             dev.thievestides.NavyBase.settle(level);
-            dev.thievestides.NavyBase.inspectNow(level, 12);
+            dev.thievestides.NavyBase.inspectNow(level, 34);
         }, 70));
         shots.add(nbShot("navybase_prison_guard", 76.5, 34.6, 54.5, 180.0F, 18.0F, 6000L, 60));
         // the flagship (bow east): broadside, from the bow quarter, at night (the ghostly sea), the Lord at his wheel

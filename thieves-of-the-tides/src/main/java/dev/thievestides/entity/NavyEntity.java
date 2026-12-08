@@ -438,7 +438,7 @@ public abstract class NavyEntity extends PathfinderMob implements Seafarer {
                 return false;
             }
             if (!free()) return false;
-            for (AdmiralEntity a : mob.level().getEntitiesOfClass(AdmiralEntity.class, mob.getBoundingBox().inflate(7.0, 3.0, 7.0))) {
+            for (AdmiralEntity a : mob.level().getEntitiesOfClass(AdmiralEntity.class, mob.getBoundingBox().inflate(12.0, 4.0, 12.0))) {
                 // seen, or so close he cannot be missed (a dummy, a crate between them)
                 if (a.isAlive() && a.inspecting() && a.getTarget() == null && (mob.distanceToSqr(a) < 5.0 * 5.0 || mob.hasLineOfSight(a))) {
                     admiral = a;
@@ -451,7 +451,7 @@ public abstract class NavyEntity extends PathfinderMob implements Seafarer {
         @Override
         public boolean canContinueToUse() {
             return admiral != null && admiral.isAlive() && admiral.inspecting() && admiral.getTarget() == null && free()
-                    && mob.distanceToSqr(admiral) < 10.0 * 10.0 && t < 400;
+                    && mob.distanceToSqr(admiral) < 14.0 * 14.0 && t < 400;
         }
 
         @Override

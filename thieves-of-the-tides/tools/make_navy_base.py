@@ -151,6 +151,17 @@ class Build:
                 n += 1
         return n
 
+    def clear_marks(self):
+        """(08/12) The two redstone blocks Alexandre set at opposite corners to place the schematic: gone (air; the
+        one under the sea becomes water with seal_sea)."""
+        air = next(k for k, v in self.names.items() if v == "minecraft:air")
+        n = 0
+        for k, v in list(self.names.items()):
+            if v == "minecraft:redstone_block":
+                n += int((self.a == k).sum())
+                self.a[self.a == k] = air
+        return n
+
     def repair_cell(self):
         """The cell broken by an explosion: middle floor, lower right row, the first cell (x 94..100): its floor, door,
         walls and bed as the next cell's (x 101..107)."""
@@ -305,11 +316,12 @@ class Build:
         return len(seen), len(down)
 
     def inspection(self):
-        """(05/12) The Admiral's daily inspection: his way (1.5 wide, 4.6 high: 2 by 2 blocks, 5 high) from the main
-        hall out by the great door, round the courtyard (the training ground, the far side) and back, and the spot of
-        his office by the way down. Markers: route[adm,i] (the cell at +1,+1 of his 2 by 2 footing) and inspect_exit.
-        Between the office and the hall he is not walked (the stairs of the building are too low for him): he goes
-        down out of sight."""
+        """(05/12, walked the whole way on 08/12) The Admiral's daily inspection, on foot from his desk: out of his
+        office, down the stairs of the building to the main hall, out by the great door, round the courtyard (the
+        training ground, the far side) and back the same way to his desk. The stairs and corridors are 4 blocks high
+        and the Admiral 4.6: on his inspection he walks with a slimmer box (0.9 by 3.9, AdmiralEntity.getDimensions),
+        his hat brushing the ceilings. Markers: route[adm,i] (a cell every 3 steps of the way, 1 by 1 by 4 free) and
+        inspect_exit (his desk's front, where it starts and ends)."""
         from collections import deque
         H, L, W = self.a.shape
         pas = np.zeros(max(self.names) + 1, bool)
@@ -317,25 +329,23 @@ class Build:
             n = v.split("[")[0].split(":")[1]
             pas[k] = any(q in n for q in PASSABLE) and "stairs" not in n and "water" not in v
         P = pas[self.a]
-        c1 = P.copy()
-        for dy in range(1, 5):
-            c1[:-dy] &= P[dy:]
-        c1[-4:] = False
-        c2 = c1[:, :-1, :-1] & c1[:, 1:, :-1] & c1[:, :-1, 1:] & c1[:, 1:, 1:]
+        ok = P.copy()
+        for dy in range(1, 4):
+            ok[:-dy] &= P[dy:]
+        ok[-3:] = False
         fl = np.zeros_like(P)
         fl[1:] = ~P[:-1]
-        f2 = fl[:, :-1, :-1].astype(int) + fl[:, 1:, :-1] + fl[:, :-1, 1:] + fl[:, 1:, 1:]
-        ok = c2 & (f2 >= 2)
+        ok &= fl
 
         def nb(c):
             y, z, x = c
             for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
                 X, Z = x + dx, z + dz
-                if not (0 <= X < W - 1 and 0 <= Z < L - 1):
+                if not (0 <= X < W and 0 <= Z < L):
                     continue
                 for dy in (0, 1, -1):
                     Y = y + dy
-                    if 0 <= Y < H - 5 and ok[Y, Z, X]:
+                    if 0 <= Y < H - 4 and ok[Y, Z, X]:
                         yield (Y, Z, X)
                         break
 
@@ -366,17 +376,16 @@ class Build:
                                 best, bd = (Y, Z, X), d
             assert best, "no room for the Admiral near %s" % ((x, y, z),)
             return best
-        stops = [near(*t) for t in ((75, 48, 46), (75, 44, 64), (55, 44, 70), (75, 44, 73), (98, 44, 68), (75, 44, 64), (75, 48, 46))]
+        x0, x1, z0, z1, oy = self.OFFICE
+        desk = near(76, oy, 32)                      # before his desk, between it and his seat
+        stops = [desk] + [near(*t) for t in ((75, 48, 46), (75, 44, 64), (55, 44, 70), (75, 44, 73), (98, 44, 68), (75, 44, 64), (75, 48, 46))] + [desk]
         way = [stops[0]]
         for a, b in zip(stops, stops[1:]):
             way += path(a, b)[1:]
-        pts = way[::4] + ([way[-1]] if (len(way) - 1) % 4 else [])
+        pts = way[::3] + ([way[-1]] if (len(way) - 1) % 3 else [])
         for i, (y, z, x) in enumerate(pts):
-            self.mark(x + 1, y, z + 1, "route", "adm,%d" % i)
-        # his office: the cell nearest the way down
-        x0, x1, z0, z1, y = self.OFFICE
-        ex = min(((x, z) for x in range(x0, x1) for z in range(z0, z1) if ok[y, z, x]), key=lambda c: (c[0] + 1 - 73) ** 2 + (c[1] + 1 - 38) ** 2)
-        self.mark(ex[0] + 1, y, ex[1] + 1, "inspect_exit")
+            self.mark(x, y, z, "route", "adm,%d" % i)
+        self.mark(desk[2], desk[0], desk[1], "inspect_exit")
         return len(pts), len(way)
 
     # ------------------------------------------------------------------ who lives there
@@ -460,6 +469,12 @@ class Build:
                 lists.append(chairs)
             # the classes fill side by side (a pupil for one, a pupil for the other...); the rest room by room
             order = [c for k in range(max(map(len, lists), default=0)) for l in lists for c in l[k:k + 1]] if kind == "study" else [c for l in lists for c in l]
+            if kind == "eat":
+                # (08/12) the tables laid with food first (Farmer's Delight dishes on them): the rest only when they are full
+                food = [(x, z) for (y, x0, x1, z0, z1) in rooms for x in range(x0, x1 + 1) for z in range(z0, z1 + 1)
+                        if "table" in self.name(x, y, z) and self.name(x, y + 1, z).startswith("farmersdelight:")]
+                if food:
+                    order.sort(key=lambda c: min((c[0] - f[0]) ** 2 + (c[2] - f[1]) ** 2 for f in food))
             for c in order:
                 act(*c, kind, self.chair_yaw(*c))
                 chairs_used.add(c)
@@ -756,6 +771,7 @@ def worldgen():
 def main():
     worldgen()
     b = Build()
+    print("marks cleared: %d" % b.clear_marks())
     b.repair_cell()
     sealed = b.seal_sea()
     b.office()
