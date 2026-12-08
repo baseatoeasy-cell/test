@@ -641,6 +641,10 @@ public final class SkyShots {
      * and following, the fish schooling under the surface, the Echassier wading, the Plieurs on the canopy, the
      * Oriflammes in the air, the Sonde-roches against the wall, the Dragon at home; then the night.
      */
+    /** The den placed by the habitat plan (CI): its floor centre and its opening. */
+    private static Vec3 denAt;
+    private static Vec3 denDir;
+
     private static void habitat(Minecraft mc) {
         MinecraftServer server = mc.getSingleplayerServer();
         int[] base = new int[3];
@@ -678,6 +682,9 @@ public final class SkyShots {
             command(server, String.format(f, bx - 50, y, bz - 16, bx - 25, y + 30, bz + 16, "air"));
             command(server, String.format("place feature behemothmoon:behemoon/jade_giant %d %d %d", bx - 38, y, bz));
             System.clearProperty("behemothmoon.den.always");
+            denAt = dev.behemothmoon.worldgen.GiantJadeTreeFeature.lastDen;
+            denDir = dev.behemothmoon.worldgen.GiantJadeTreeFeature.lastDenDir;
+            log("habitat: den at " + denAt + " opening " + denDir);
             command(server, String.format(f, bx - 22, y, bz + 8, bx - 12, y + 5, bz + 22, "behemothmoon:lunar_stone"));
             command(server, String.format(f, bx - 19, y, bz + 9, bx - 15, y + 2, bz + 21, "air"));
             command(server, String.format(f, bx - 17, y + 2, bz + 11, bx - 17, y + 2, bz + 19, "minecraft:light[level=12]"));
@@ -755,7 +762,7 @@ public final class SkyShots {
         };
         STEPS.add(mc2 -> {
             // inside the den, looking at the dragon from the foot of the tunnel
-            Vec3 d = dev.behemothmoon.worldgen.GiantJadeTreeFeature.lastDen, dir = dev.behemothmoon.worldgen.GiantJadeTreeFeature.lastDenDir;
+            Vec3 d = denAt, dir = denDir;
             if (d == null) {
                 return 1;
             }
@@ -763,12 +770,12 @@ public final class SkyShots {
             yaw = (float) Math.toDegrees(Math.atan2(dir.x, -dir.z));
             pitch = 20.0F;
             aiming = true;
-            return teleport(mc2, eye) ? 160 : 1;
+            return teleport(mc2, eye) ? 300 : 1;
         });
         STEPS.add(mc2 -> shot(mc2, "habitat_den_inside"));
         STEPS.add(mc2 -> {
             // the mouth of the tunnel, from outside
-            Vec3 d = dev.behemothmoon.worldgen.GiantJadeTreeFeature.lastDen, dir = dev.behemothmoon.worldgen.GiantJadeTreeFeature.lastDenDir;
+            Vec3 d = denAt, dir = denDir;
             if (d == null) {
                 return 1;
             }
