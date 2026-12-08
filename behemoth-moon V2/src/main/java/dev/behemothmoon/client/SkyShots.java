@@ -711,7 +711,7 @@ public final class SkyShots {
                 yaw = (Float) cam[2];
                 pitch = (Float) cam[3];
                 aiming = true;
-                return teleport(mc2, (Vec3) cam[1]) ? 120 : 1;
+                return teleport(mc2, (Vec3) cam[1]) ? 220 : 1;
             });
             STEPS.add(mc2 -> shot(mc2, (String) cam[0]));
         }
@@ -737,41 +737,53 @@ public final class SkyShots {
             return 20;
         });
         STEPS.add(mc2 -> shot(mc2, "plastron_ground_front"));
-        // gliding: wings open
+        // gliding: wings open; then the same glide with elytra, for the speed
         double[] gl = new double[6];
         for (String chest : new String[]{"plastron_envol_jade", "minecraft:elytra"}) {
             boolean ours = chest.startsWith("plastron");
             STEPS.add(mc2 -> {
                 command(server, "item replace entity @p armor.chest with " + (ours ? "behemothmoon:" : "") + chest);
-                mc2.player.getAbilities().flying = false;
-                mc2.player.onUpdateAbilities();
                 mc2.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
                 yaw = 0.0F;
-                pitch = 10.0F;
+                pitch = 15.0F;
                 aiming = true;
-                return teleport(mc2, new Vec3(x, y + 60, z - 40)) ? 4 : 1;
+                return teleport(mc2, new Vec3(x, y + 70, z - 60)) ? 40 : 1;
             });
             STEPS.add(mc2 -> {
-                mc2.player.setDeltaMovement(0, -0.2, 0.6);
+                // let it fall: no creative flight on either side
+                server.executeBlocking(() -> {
+                    ServerPlayer sp = server.getPlayerList().getPlayers().get(0);
+                    sp.getAbilities().flying = false;
+                    sp.onUpdateAbilities();
+                });
+                mc2.player.getAbilities().flying = false;
+                // free the body (aim() holds it still every frame): face south, nose 15 degrees down
+                aiming = false;
+                mc2.player.setYRot(0.0F);
+                mc2.player.setXRot(15.0F);
+                return 6;
+            });
+            STEPS.add(mc2 -> {
                 mc2.player.startFallFlying();
                 mc2.player.connection.send(new net.minecraft.network.protocol.game.ServerboundPlayerCommandPacket(mc2.player,
                         net.minecraft.network.protocol.game.ServerboundPlayerCommandPacket.Action.START_FALL_FLYING));
                 gl[ours ? 0 : 3] = mc2.player.getX();
                 gl[ours ? 1 : 4] = mc2.player.getY();
                 gl[ours ? 2 : 5] = mc2.player.getZ();
-                return 40;
+                log("farm: glide start with " + chest + " at " + mc2.player.blockPosition().toShortString() + " flying " + mc2.player.isFallFlying());
+                return 20;
             });
+            STEPS.add(mc2 -> shot(mc2, "plastron_glide_" + (ours ? "plastron" : "elytra")));
             STEPS.add(mc2 -> {
                 double d = Math.sqrt(Math.pow(mc2.player.getX() - gl[ours ? 0 : 3], 2) + Math.pow(mc2.player.getY() - gl[ours ? 1 : 4], 2)
                         + Math.pow(mc2.player.getZ() - gl[ours ? 2 : 5], 2));
-                log("farm: glide 40 ticks with " + chest + ": " + String.format("%.2f", d) + " blocks, flying " + mc2.player.isFallFlying());
-                return shot(mc2, "plastron_glide_" + (ours ? "plastron" : "elytra"));
+                log("farm: glide " + chest + ": " + String.format("%.2f", d) + " blocks in about 21 ticks, flying " + mc2.player.isFallFlying());
+                if (ours) {
+                    mc2.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
+                }
+                return 2;
             });
             if (ours) {
-                STEPS.add(mc2 -> {
-                    mc2.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
-                    return 4;
-                });
                 STEPS.add(mc2 -> shot(mc2, "plastron_glide_front"));
             }
         }
