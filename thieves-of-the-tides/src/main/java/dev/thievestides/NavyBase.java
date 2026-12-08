@@ -468,8 +468,8 @@ public final class NavyBase {
 
     // ------------------------------------------------------------------ (05/12) the Admiral's inspection
 
-    /** When the Admiral goes round (day time: half past three in the afternoon), out of his office, round the courtyard. */
-    public static final int INSPECTION = 9800;
+    /** When the Admiral goes round (day time: half past eight in the morning, half past three in the afternoon). */
+    public static final int[] INSPECTIONS = {2600, 9800};
 
     private static void admiral(ServerLevel level, Base b, Map<String, List<BlockPos>> mk) {
         List<BlockPos> way = mk.getOrDefault("route:adm", List.of());
@@ -478,7 +478,9 @@ public final class NavyBase {
         int t = (int) Math.floorMod(level.getDayTime(), 24000L);
         for (AdmiralEntity a : level.getEntitiesOfClass(AdmiralEntity.class, box(b.center), AdmiralEntity::isAlive)) {
             a.setInspection(way, exit.get(0));
-            if (t >= INSPECTION && t < INSPECTION + 20 && !a.inspecting() && a.desk() != null) a.startInspection(0);
+            for (int when : INSPECTIONS) {
+                if (t >= when && t < when + 20 && !a.inspecting() && a.desk() != null) a.startInspection(0);
+            }
         }
     }
 

@@ -183,7 +183,7 @@ public final class AutoShot {
                     state = 6;
                 }
                 case 7 -> quit(mc, "all pictures taken, film of " + frame + " frames");
-                case 8, 9 -> trialTick(mc);
+                case 8, 9, 10 -> trialTick(mc);
                 default -> {
                 }
             }
@@ -239,6 +239,7 @@ public final class AutoShot {
     // ------------------------------------------------------------------ (08/12) the trial of the Admiral's inspection
 
     private dev.thievestides.entity.AdmiralEntity trialAdm;
+    private net.minecraft.world.entity.LivingEntity trialFoe;
     private int trialTicks, trialLastStep = -1, trialSince, trialStucks;
     private final java.util.List<String> trialReport = new java.util.ArrayList<>();
 
@@ -297,7 +298,60 @@ public final class AutoShot {
                 return;
             }
             if (trialTicks < 440 && !trialAdm.isPassenger()) return;
-            log("trial: seated " + trialAdm.isPassenger() + " after " + trialTicks + " ticks; the inspection starts");
+            log("trial: seated " + trialAdm.isPassenger() + " after " + trialTicks + " ticks; a foe in his office");
+            // (08/12) a fight from his desk first: a foe at the far side of his office (an armour stand, 6 blocks off)
+            server.execute(() -> {
+                ServerLevel level = server.overworld();
+                BlockPos at = trialAdm.inspectWay().get(0).offset(-6, 0, 6);
+                trialFoe = net.minecraft.world.entity.EntityType.ARMOR_STAND.create(level);
+                trialFoe.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 0.0F, 0.0F);
+                level.addFreshEntity(trialFoe);
+                trialAdm.setTarget(trialFoe);
+            });
+            state = 10;
+            trialTicks = 0;
+            return;
+        }
+        if (state == 10) {
+            // up, round his desk, at his foe (or it is gone: struck down); then, the foe gone, back to his seat
+            if (trialTicks % 20 == 0 && trialFoe != null) {
+                double d = trialAdm.distanceTo(trialFoe);
+                if (trialFoe.isRemoved() || !trialFoe.isAlive() || d < 4.0) {
+                    log("trial: FIGHT reached his foe after " + trialTicks + " ticks (distance " + String.format("%.1f", d) + ")");
+                    var foe = trialFoe;
+                    server.execute(() -> {
+                        foe.discard();
+                        trialAdm.setTarget(null);
+                    });
+                    trialFoe = null;
+                    trialSince = trialTicks;
+                } else if (trialTicks >= 400) {
+                    String msg = "FIGHT: never reached his foe in 20 s: at " + String.format("%.2f %.2f %.2f", trialAdm.getX(), trialAdm.getY(), trialAdm.getZ())
+                            + ", foe at " + trialFoe.blockPosition() + ", distance " + String.format("%.1f", d) + ", action " + trialAdm.action()
+                            + ", box " + trialAdm.getBbWidth() + "x" + trialAdm.getBbHeight() + ", navigation done " + trialAdm.getNavigation().isDone();
+                    log("trial: " + msg);
+                    trialReport.add(msg);
+                    trialStucks++;
+                    var foe = trialFoe;
+                    server.execute(() -> {
+                        foe.discard();
+                        trialAdm.setTarget(null);
+                    });
+                    trialFoe = null;
+                    trialSince = trialTicks;
+                }
+                return;
+            }
+            if (trialFoe != null) return;
+            if (!trialAdm.isPassenger() && trialTicks - trialSince < 900) return;
+            if (!trialAdm.isPassenger()) {
+                String msg = "FIGHT: not back in his seat 45 s after the fight: at " + trialAdm.blockPosition() + ", desk mode " + trialAdm.deskMode();
+                log("trial: " + msg);
+                trialReport.add(msg);
+                trialStucks++;
+            } else {
+                log("trial: back in his seat " + (trialTicks - trialSince) + " ticks after the fight; the inspection starts");
+            }
             server.execute(() -> trialAdm.startInspection(0));
             state = 9;
             trialTicks = 0;

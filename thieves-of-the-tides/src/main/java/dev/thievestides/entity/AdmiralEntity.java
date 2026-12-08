@@ -82,7 +82,8 @@ public class AdmiralEntity extends PathfinderMob {
     /** (04/12) At his desk: not seated, seated back on his throne, at work over the chart. */
     public static final int DESK_NONE = 0, DESK_SIT = 1, DESK_WORK = 2;
     /** Standing before his seat (where he sits down from and gets up to): this far in front of where he sits. */
-    public static final double DESK_FRONT = 14.0 / 16.0;
+    /** (08/12) Before his seat, clear of his desk: at 14/16 his box (0.9) went 0.01 into the desk, and he could not path out of it (stuck there in a fight). */
+    public static final double DESK_FRONT = 13.0 / 16.0;
     /** The second phase (29/11, Alexandre): at 40% of his life; back to 80%; his moves 1.25 times faster. */
     public static final float PHASE2_AT = 0.4F, PHASE2_HEALS_TO = 0.8F, FAST = 1.25F;
     /** In the second phase's animation: the cigar taken from his mouth, thrown (it bursts), the eruption, the healing. */
