@@ -689,6 +689,8 @@ public final class SkyShots {
                         var e = near.get(0);
                         who = String.valueOf(net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKey(e.getType()))
                                 + (e instanceof dev.behemothmoon.creature.BehemoonCreature c ? "/" + c.species().id : "")
+                                + (e instanceof net.minecraft.world.entity.item.ItemEntity it ? "/" + net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(it.getItem().getItem())
+                                + " age " + (it.getAge() / 200 * 10) + "s" : "")
                                 + (event.getLevel().isClientSide() ? " (client)" : " (server)");
                     }
                 }
