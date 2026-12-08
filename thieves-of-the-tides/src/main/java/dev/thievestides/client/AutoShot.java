@@ -333,7 +333,7 @@ public final class AutoShot {
             server.execute(a::nudge);
             trialSince = trialTicks;
         }
-        if (!a.inspecting() || trialTicks > 12000 || trialStucks > 25) {
+        if (trialTicks > 60 && !a.inspecting() || trialTicks > 12000 || trialStucks > 25) {
             log("trial: ended at tick " + trialTicks + ", inspecting " + a.inspecting() + ", block " + step + "/" + way.size() + ", stuck " + trialStucks + " time(s)");
             for (String r : trialReport) log("trial report: " + r);
             dev.thievestides.entity.AdmiralEntity.noHelp = false;
