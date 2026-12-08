@@ -469,7 +469,9 @@ public class AdmiralEntity extends PathfinderMob {
         // way and for a fight alike (in a fight he followed a foe down the stairs and stuck there); out under the sky,
         // his own size back as soon as there is room for it
         if (tickCount % 10 == 0) {
-            boolean roofed = !level().canSeeSky(BlockPos.containing(getX(), getY() + 1.0, getZ()));
+            // (and all his inspection long: its way is worked out block by block for that box; at his own size he caught
+            // on the training dummies beside it, AutoShot's trial)
+            boolean roofed = inspectPhase != 0 || !level().canSeeSky(BlockPos.containing(getX(), getY() + 1.0, getZ()));
             if (roofed && !entityData.get(SLIM)) entityData.set(SLIM, true);
             else if (!roofed && entityData.get(SLIM) && level().noCollision(this, unslimmed().makeBoundingBox(position()))) entityData.set(SLIM, false);
         }
