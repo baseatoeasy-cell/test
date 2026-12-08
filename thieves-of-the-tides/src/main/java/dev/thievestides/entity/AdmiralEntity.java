@@ -417,7 +417,7 @@ public class AdmiralEntity extends PathfinderMob {
 
     /** Off on his inspection, at `step` of his way (0: from his desk). False: he has no way, or is not at peace. */
     public boolean startInspection(int step) {
-        if (inspectWay.isEmpty() || getTarget() != null) return false;
+        if (step < 0 || inspectWay.isEmpty() || getTarget() != null) return false;
         inspectPhase = 1;
         inspectStep = Mth.clamp(step, 0, inspectWay.size() - 1);
         if (step > 0) {
@@ -462,28 +462,56 @@ public class AdmiralEntity extends PathfinderMob {
             getNavigation().stop();
             return;
         }
+        // (08/12) block by block along his way (every block of it, worked out in the plan with room for him): no path to
+        // find, no detour, no corner to catch on
         BlockPos to = inspectWay.get(inspectStep);
         if (walkTowards(to)) {
             inspectStep++;
             inspectStuck = 0;
             inspectLast = Double.MAX_VALUE;
-        } else if (inspectStuck > 160 && unseen() || inspectStuck > 600) {
+        } else if (!noHelp && (inspectStuck > 160 && unseen() || inspectStuck > 600)) {
             place(to);
             inspectStuck = 0;
         }
     }
 
-    /** A step of his way: true when he is there. */
+    /** No help on his way (AutoShot's trial of the inspection: where he would be stuck, it says so). */
+    public static boolean noHelp;
+
+    public int inspectStep() {
+        return inspectStep;
+    }
+
+    public java.util.List<BlockPos> inspectWay() {
+        return inspectWay;
+    }
+
+    public int inspectStuck() {
+        return inspectStuck;
+    }
+
+    /** Put on the block of his way he is making for (AutoShot's trial, past a place where he is stuck). */
+    public void nudge() {
+        if (inspectPhase != 0 && inspectStep < inspectWay.size()) place(inspectWay.get(inspectStep));
+    }
+
+    public void stopInspection() {
+        inspectPhase = 0;
+    }
+
+    /** A step of his way: true when he is on that block. */
     private boolean walkTowards(BlockPos to) {
-        double d = distanceToSqr(to.getX() + 0.5, to.getY(), to.getZ() + 0.5);
-        if (d < 1.6 * 1.6) return true;
-        if (d < inspectLast - 0.5) {
-            inspectLast = d;
+        double cx = to.getX() + 0.5, cz = to.getZ() + 0.5;
+        double dx = cx - getX(), dz = cz - getZ(), h = dx * dx + dz * dz;
+        if (h < 0.3 * 0.3 && Math.abs(to.getY() - getY()) < 1.2) return true;
+        if (h < inspectLast - 0.01) {
+            inspectLast = h;
             inspectStuck = 0;
         } else {
             inspectStuck++;
         }
-        if (tickCount % 20 == 0 || getNavigation().isDone()) getNavigation().moveTo(to.getX() + 0.5, to.getY(), to.getZ() + 0.5, 0.6);
+        getNavigation().stop();
+        getMoveControl().setWantedPosition(cx, to.getY(), cz, 0.55);
         return false;
     }
 
@@ -492,10 +520,10 @@ public class AdmiralEntity extends PathfinderMob {
         return level().getNearestPlayer(this, 24.0) == null;
     }
 
-    /** Put at the 2 by 2 footing at `c` (the cell at +1,+1 of it, turned with the fortress): the free corner of it. */
+    /** Put on the block `c` of his way (or, without room there, at a free corner of it). */
     private void place(BlockPos c) {
         net.minecraft.world.entity.EntityDimensions dim = getDimensions(getPose());
-        double[][] tries = {{0.0, 0.0}, {1.0, 0.0}, {0.0, 1.0}, {1.0, 1.0}, {0.5, 0.5}};
+        double[][] tries = {{0.5, 0.5}, {0.0, 0.0}, {1.0, 0.0}, {0.0, 1.0}, {1.0, 1.0}};
         for (double[] t : tries) {
             double x = c.getX() + t[0], z = c.getZ() + t[1];
             if (level().noCollision(this, dim.makeBoundingBox(x, c.getY(), z))) {

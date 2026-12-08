@@ -320,14 +320,17 @@ class Build:
         office, down the stairs of the building to the main hall, out by the great door, round the courtyard (the
         training ground, the far side) and back the same way to his desk. The stairs and corridors are 4 blocks high
         and the Admiral 4.6: on his inspection he walks with a slimmer box (0.9 by 3.9, AdmiralEntity.getDimensions),
-        his hat brushing the ceilings. Markers: route[adm,i] (a cell every 3 steps of the way, 1 by 1 by 4 free) and
+        his hat brushing the ceilings. Markers: route[adm,i] (every block of the way, 1 by 1 by 4 free, no lantern, chain
+        or candle in it) and
         inspect_exit (his desk's front, where it starts and ends)."""
         from collections import deque
         H, L, W = self.a.shape
         pas = np.zeros(max(self.names) + 1, bool)
         for k, v in self.names.items():
             n = v.split("[")[0].split(":")[1]
-            pas[k] = any(q in n for q in PASSABLE) and "stairs" not in n and "water" not in v
+            # (08/12) what he would knock his head or his shins on is in his way: lanterns, chains, candles
+            pas[k] = any(q in n for q in PASSABLE) and "stairs" not in n and "water" not in v \
+                and not any(q in n for q in ("lantern", "chain", "candle", "skeleton", "flower_pot", "cobweb"))
         P = pas[self.a]
         ok = P.copy()
         for dy in range(1, 4):
@@ -382,7 +385,7 @@ class Build:
         way = [stops[0]]
         for a, b in zip(stops, stops[1:]):
             way += path(a, b)[1:]
-        pts = way[::3] + ([way[-1]] if (len(way) - 1) % 3 else [])
+        pts = way                                    # every block of it: he walks it block by block
         for i, (y, z, x) in enumerate(pts):
             self.mark(x, y, z, "route", "adm,%d" % i)
         self.mark(desk[2], desk[0], desk[1], "inspect_exit")

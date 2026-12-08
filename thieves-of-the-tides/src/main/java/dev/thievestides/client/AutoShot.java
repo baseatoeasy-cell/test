@@ -104,7 +104,7 @@ public final class AutoShot {
                 case 2 -> {
                     if (--wait > 0) return;
                     if (index >= shots.size()) {
-                        startFilm(mc);
+                        trialStart(mc);
                         return;
                     }
                     Shot s = shots.get(index);
@@ -183,6 +183,7 @@ public final class AutoShot {
                     state = 6;
                 }
                 case 7 -> quit(mc, "all pictures taken, film of " + frame + " frames");
+                case 8, 9 -> trialTick(mc);
                 default -> {
                 }
             }
@@ -233,6 +234,103 @@ public final class AutoShot {
     private static double smooth(double u) {
         u = Math.max(0.0, Math.min(1.0, u));
         return u * u * (3.0 - 2.0 * u);
+    }
+
+    // ------------------------------------------------------------------ (08/12) the trial of the Admiral's inspection
+
+    private dev.thievestides.entity.AdmiralEntity trialAdm;
+    private int trialTicks, trialLastStep = -1, trialSince, trialStucks;
+    private final java.util.List<String> trialReport = new java.util.ArrayList<>();
+
+    /**
+     * The Admiral of the fortress back at his desk, then off on his inspection with no help on his way: every block of
+     * it is logged as he reaches it, every place he is stuck for 10 s too (with what is around him), and he is put past
+     * it to find the next. At the end: how long, and where he was stuck.
+     */
+    private void trialStart(Minecraft mc) {
+        MinecraftServer server = mc.getSingleplayerServer();
+        server.execute(() -> {
+            ServerLevel level = server.overworld();
+            level.setDayTime(2000L);
+            BlockPos c = origin.offset(NB_X, 0, NB_Z);
+            var list = level.getEntitiesOfClass(dev.thievestides.entity.AdmiralEntity.class, new net.minecraft.world.phys.AABB(c).inflate(160.0, 160.0, 160.0));
+            if (list.isEmpty()) {
+                log("trial: no Admiral at the fortress");
+                return;
+            }
+            trialAdm = list.get(0);
+            dev.thievestides.NavyBase.inspectNow(level, -1);           // his way given (not started: -1 is refused below)
+            trialAdm.stopInspection();
+            java.util.List<BlockPos> way = trialAdm.inspectWay();
+            if (way.isEmpty()) {
+                log("trial: the Admiral has no way");
+                trialAdm = null;
+                return;
+            }
+            trialAdm.teleportTo(way.get(0).getX() + 0.5, way.get(0).getY(), way.get(0).getZ() + 0.5);
+            dev.thievestides.entity.AdmiralEntity.noHelp = true;
+            var p = server.getPlayerList().getPlayers().get(0);
+            p.teleportTo(level, c.getX() + 0.5, origin.getY() + 90.0, c.getZ() + 0.5, 0.0F, 90.0F);
+            log("trial: the Admiral at " + trialAdm.blockPosition() + ", way of " + way.size() + " blocks; to his desk first");
+        });
+        state = 8;
+        trialTicks = 0;
+    }
+
+    private void trialTick(Minecraft mc) throws Exception {
+        trialTicks++;
+        MinecraftServer server = mc.getSingleplayerServer();
+        if (state == 8) {
+            // seated at his desk (or 15 s), then off
+            if (trialTicks < 40) return;
+            if (trialAdm == null) {
+                log("trial: skipped");
+                startFilm(mc);
+                return;
+            }
+            if (trialTicks < 300 && !trialAdm.isPassenger()) return;
+            log("trial: seated " + trialAdm.isPassenger() + " after " + trialTicks + " ticks; the inspection starts");
+            server.execute(() -> trialAdm.startInspection(0));
+            state = 9;
+            trialTicks = 0;
+            trialLastStep = -1;
+            return;
+        }
+        var a = trialAdm;
+        java.util.List<BlockPos> way = a.inspectWay();
+        int step = a.inspectStep();
+        if (step != trialLastStep) {
+            if (step % 20 == 0 || trialTicks - trialSince > 40) log("trial: block " + step + "/" + way.size() + " at tick " + trialTicks);
+            trialLastStep = step;
+            trialSince = trialTicks;
+        } else if (trialTicks - trialSince == 200 && step < way.size()) {
+            BlockPos to = way.get(step);
+            StringBuilder around = new StringBuilder();
+            ServerLevel level = server.overworld();
+            BlockPos at = a.blockPosition();
+            for (int dy = -1; dy <= 4; dy++) {
+                around.append(" y").append(dy).append(':');
+                for (int[] d : new int[][]{{0, 0}, {1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
+                    var st = level.getBlockState(at.offset(d[0], dy, d[1]));
+                    around.append(st.isAir() ? "." : net.minecraftforge.registries.ForgeRegistries.BLOCKS.getKey(st.getBlock()).getPath()).append(',');
+                }
+            }
+            BlockPos rel = to.subtract(origin.offset(NB_X, 0, NB_Z));
+            String msg = "STUCK at block " + step + " for 10 s: going to " + to + " (plan " + (rel.getX() + 76) + "," + (to.getY() - origin.getY() + 35) + "," + (rel.getZ() + 66)
+                    + "), at " + String.format("%.2f %.2f %.2f", a.getX(), a.getY(), a.getZ()) + ", box " + a.getBbWidth() + "x" + a.getBbHeight()
+                    + ", desk mode " + a.deskMode() + ", action " + a.action() + ", riding " + a.isPassenger() + ", around:" + around;
+            log("trial: " + msg);
+            trialReport.add(msg);
+            trialStucks++;
+            server.execute(a::nudge);
+            trialSince = trialTicks;
+        }
+        if (!a.inspecting() || trialTicks > 12000 || trialStucks > 25) {
+            log("trial: ended at tick " + trialTicks + ", inspecting " + a.inspecting() + ", block " + step + "/" + way.size() + ", stuck " + trialStucks + " time(s)");
+            for (String r : trialReport) log("trial report: " + r);
+            dev.thievestides.entity.AdmiralEntity.noHelp = false;
+            startFilm(mc);
+        }
     }
 
     private void startFilm(Minecraft mc) throws Exception {
