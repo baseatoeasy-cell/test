@@ -38,6 +38,15 @@ public class MoonSaplingBlock extends SaplingBlock {
         };
     }
 
+    /** v2.20.0 - a tree grown from a sapling is remembered as planted (the Pollen de jade flowers only those). */
+    @Override
+    public void advanceTree(net.minecraft.server.level.ServerLevel level, BlockPos pos, BlockState state, RandomSource random) {
+        super.advanceTree(level, pos, state, random);
+        if (level.getBlockState(pos).is(net.minecraft.tags.BlockTags.LOGS)) {
+            dev.behemothmoon.farm.PlantedTrees.get(level).add(pos);
+        }
+    }
+
     @Override
     protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
         return ground.test(state);

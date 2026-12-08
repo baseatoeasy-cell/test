@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "behemothmoon:block/melon_lanterne_tige_stage0"
+    },
+    "age=1": {
+      "model": "behemothmoon:block/melon_lanterne_tige_stage1"
+    },
+    "age=2": {
+      "model": "behemothmoon:block/melon_lanterne_tige_stage2"
+    },
+    "age=3": {
+      "model": "behemothmoon:block/melon_lanterne_tige_stage3"
+    }
+  }
+}

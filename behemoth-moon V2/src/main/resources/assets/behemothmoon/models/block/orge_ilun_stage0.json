@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/crop",
+  "textures": {
+    "crop": "behemothmoon:block/orge_ilun_stage0"
+  },
+  "render_type": "minecraft:cutout"
+}

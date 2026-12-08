@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "behemothmoon:poisson_jade_cru",
+    "behemothmoon:poisson_jade_cuit",
+    "behemothmoon:deux_rames_cru",
+    "behemothmoon:deux_rames_cuit",
+    "behemothmoon:goujon_fronde_cru",
+    "behemothmoon:goujon_fronde_cuit",
+    "behemothmoon:truite_ilun_cru",
+    "behemothmoon:truite_ilun_cuit",
+    "behemothmoon:anguille_racines_cru",
+    "behemothmoon:anguille_racines_cuit"
+  ]
+}

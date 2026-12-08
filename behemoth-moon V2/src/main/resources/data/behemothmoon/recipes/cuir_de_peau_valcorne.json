@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "behemothmoon:peau_valcorne"
+    }
+  ],
+  "result": {
+    "item": "minecraft:leather"
+  }
+}

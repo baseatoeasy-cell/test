@@ -1,0 +1,9 @@
+{
+  "asset_name": "jade_draconique",
+  "ingredient": "behemothmoon:ecaille_draconique",
+  "item_model_index": 0.85,
+  "description": {
+    "translate": "trim_material.behemothmoon.jade_draconique",
+    "color": "#3F9A6E"
+  }
+}

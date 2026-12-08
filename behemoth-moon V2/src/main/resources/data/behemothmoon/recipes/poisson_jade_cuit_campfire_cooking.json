@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": {
+    "item": "behemothmoon:poisson_jade_cru"
+  },
+  "result": "behemothmoon:poisson_jade_cuit",
+  "experience": 0.35,
+  "cookingtime": 600
+}

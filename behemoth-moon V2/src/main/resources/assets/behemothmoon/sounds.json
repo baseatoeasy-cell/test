@@ -1809,6 +1809,28 @@
       }
     ]
   },
+  "echo.clochette": {
+    "subtitle": "subtitles.behemothmoon.echo.clochette",
+    "sounds": [
+      {
+        "name": "behemothmoon:item/clochette_jade",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "echo.balise": {
+    "subtitle": "subtitles.behemothmoon.echo.balise",
+    "sounds": [
+      {
+        "name": "behemothmoon:block/balise_echo",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 32
+      }
+    ]
+  },
   "ambient.vale.additions": {
     "subtitle": "subtitles.behemothmoon.ambient.vale.additions",
     "sounds": [

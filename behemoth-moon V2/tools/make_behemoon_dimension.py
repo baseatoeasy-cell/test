@@ -830,3 +830,6 @@ if __name__ == "__main__":
     apply_assets_kit.main()
     import make_behemoon_sets  # v2.12.0: the materials' loot, recipes, tags and names
     make_behemoon_sets.main()
+    import make_vale_farm  # v2.20.0: the Vale's farming (seeds in the grass, crop loot and tags) after the plant loot
+    make_vale_farm.loot()
+    make_vale_farm.tags()

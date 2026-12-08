@@ -108,27 +108,9 @@ public final class CreatureBrain {
 
     // ------------------------------------------------------------------ events
 
-    /** Valcorne: fodder held out by a player (stand-in items until the Vale's fodder exists). */
+    /** Valcorne: the Fourrage du Val held out by a player (sheet 03): see ValcorneLife. */
     public static InteractionResult interact(BehemoonCreature m, Player player, InteractionHand hand) {
-        ItemStack stack = player.getItemInHand(hand);
-        if (!m.baseSpecies().id.equals("valcorne") || m.species().id.equals("valcorne_petit") || !isFodder(stack) || m.busy()) {
-            return null;
-        }
-        if (!m.level().isClientSide) {
-            m.getNavigation().stop();
-            m.perform(0, m.yawTo(player.position()), "prend-fourrage");
-            if (!player.getAbilities().instabuild) {
-                stack.shrink(1);
-            }
-            m.habituation = Math.min(5, m.habituation + 1);
-            ((ServerLevel) m.level()).sendParticles(ParticleTypes.HAPPY_VILLAGER, m.getX(), m.getY() + m.getBbHeight() * 0.8, m.getZ(),
-                    5, 0.4, 0.3, 0.4, 0.0);
-        }
-        return InteractionResult.sidedSuccess(m.level().isClientSide);
-    }
-
-    private static boolean isFodder(ItemStack stack) {
-        return stack.is(Items.WHEAT) || stack.is(BehemoonBlocks.SELENIAN_GRASS.get().asItem()) || stack.is(Items.HAY_BLOCK);
+        return ValcorneLife.is(m) ? ValcorneLife.feed(m, player, hand) : null;
     }
 
     public static void onHurt(BehemoonCreature m, DamageSource source) {

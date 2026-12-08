@@ -127,7 +127,9 @@ public final class BehemoonBlocks {
     /** A pale fan of coral (no light). */
     public static final RegistryObject<Block> OPAL_CORAL = block("opal_coral", () -> new UnderwaterPlantBlock(water(MapColor.TERRACOTTA_WHITE, 0)));
     /** A frond that glows turquoise under the water. */
-    public static final RegistryObject<Block> LUMEN_FROND = block("lumen_frond", () -> new UnderwaterPlantBlock(water(MapColor.COLOR_LIGHT_BLUE, 9).replaceable()));
+    // v2.20.0: it grows (ages 0-3, the world's fronds are mature) and is harvested with shears
+    public static final RegistryObject<Block> LUMEN_FROND = block("lumen_frond", () -> new dev.behemothmoon.farm.LumenFrondBlock(
+            water(MapColor.COLOR_LIGHT_BLUE, 9).lightLevel(dev.behemothmoon.farm.LumenFrondBlock::light)));
     /** Pearls of moonlight on the riverbed: the brightest light of the rivers. */
     public static final RegistryObject<Block> MOON_PEARLS = block("moon_pearls", () -> new UnderwaterPlantBlock(water(MapColor.SNOW, 13)));
     /** A glass jar: place it like a lantern, or catch fireflies with it at night in the vale. */

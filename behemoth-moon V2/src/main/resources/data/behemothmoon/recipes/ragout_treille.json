@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:bowl"
+    },
+    {
+      "item": "behemothmoon:feve_treille"
+    },
+    {
+      "item": "behemothmoon:navet_nacre"
+    }
+  ],
+  "result": {
+    "item": "behemothmoon:ragout_treille",
+    "count": 1
+  }
+}

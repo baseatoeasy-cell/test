@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": {
+    "item": "behemothmoon:navet_nacre"
+  },
+  "result": "behemothmoon:navet_nacre_roti",
+  "experience": 0.35,
+  "cookingtime": 600
+}

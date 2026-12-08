@@ -125,6 +125,10 @@ public final class ClientSetup {
             net.minecraft.client.renderer.entity.LivingEntityRenderer renderer = event.getSkin(skin);
             if (renderer != null) {
                 renderer.addLayer(new BehemothArmorGlowLayer(renderer));
+                // v2.20.0: the Plastron d'Envol de jade and its wings
+                if (renderer instanceof net.minecraft.client.renderer.entity.player.PlayerRenderer player) {
+                    player.addLayer(new PlastronLayer(player));
+                }
             }
         }
         for (net.minecraft.world.entity.EntityType<?> type : net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getValues()) {

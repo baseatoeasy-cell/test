@@ -250,6 +250,11 @@ public final class SkyShots {
         });
         log("shaders in use: " + BehemoonSky.shaders() + ", dome: " + BehemoonSky.domeMode());
 
+        if (Boolean.getBoolean("behemothmoon.skyshots.farm") && SITES[0] != null) {
+            farm(mc);
+            log("farm plan: " + STEPS.size() + " steps");
+            return;
+        }
         if (Boolean.getBoolean("behemothmoon.skyshots.habitat") && SITES[0] != null) {
             habitat(mc);
             log("habitat plan: " + STEPS.size() + " steps");
@@ -641,6 +646,141 @@ public final class SkyShots {
      * and following, the fish schooling under the surface, the Echassier wading, the Plieurs on the canopy, the
      * Oriflammes in the air, the Sonde-roches against the wall, the Dragon at home; then the night.
      */
+    // ------------------------------------------------------------------ v2.20.0: living in the Vale
+
+    /**
+     * A garden of the Vale: every crop at every age (barley, turnip, trellis bean against a fence, lantern melon with its
+     * fruit), the frond's four ages in a pool, an echo beacon lit and unlit; day and night shots. Then the Plastron
+     * d'Envol de jade: worn on the ground, then gliding (wings open), seen from behind and the side; and the speed: the
+     * same glide (same start, same pitch, no input, 40 ticks) with elytra and with the chestplate, distances logged.
+     */
+    private static void farm(Minecraft mc) {
+        MinecraftServer server = mc.getSingleplayerServer();
+        int[] base = new int[3];
+        server.executeBlocking(() -> {
+            ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+            int bx = (int) Math.floor(SITES[0].x), bz = (int) Math.floor(SITES[0].z);
+            int y = moon.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, bx, bz);
+            base[0] = bx;
+            base[1] = y;
+            base[2] = bz;
+            server.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(false, server);
+            server.getGameRules().getRule(GameRules.RULE_RANDOMTICKING).set(0, server);
+            command(server, "kill @e[type=!player]");
+            String f = "fill %d %d %d %d %d %d %s";
+            command(server, String.format(f, bx - 12, y - 3, bz - 12, bx + 12, y - 2, bz + 12, "behemothmoon:selenian_soil"));
+            command(server, String.format(f, bx - 12, y - 1, bz - 12, bx + 12, y - 1, bz + 12, "behemothmoon:selenian_grass_block"));
+            command(server, String.format(f, bx - 12, y, bz - 12, bx + 12, y + 12, bz + 12, "air"));
+            // rows of tilled earth, water at their ends
+            for (int row = 0; row < 4; row++) {
+                int z = bz - 6 + row * 3;
+                command(server, String.format(f, bx - 8, y - 1, z, bx + 8, y - 1, z, "minecraft:farmland[moisture=7]"));
+                command(server, String.format("setblock %d %d %d water", bx - 9, y - 1, z));
+            }
+            for (int a = 0; a < 8; a++) {
+                command(server, String.format("setblock %d %d %d behemothmoon:orge_ilun_culture[age=%d]", bx - 8 + a * 2, y, bz - 6, a));
+            }
+            for (int a = 0; a < 4; a++) {
+                command(server, String.format("setblock %d %d %d behemothmoon:navet_nacre_culture[age=%d]", bx - 8 + a * 3, y, bz - 3, a));
+                command(server, String.format("setblock %d %d %d minecraft:oak_fence", bx - 8 + a * 3, y, bz + 1));
+                command(server, String.format("setblock %d %d %d minecraft:oak_fence", bx - 8 + a * 3, y + 1, bz + 1));
+                command(server, String.format("setblock %d %d %d behemothmoon:feve_treille_culture[age=%d]", bx - 8 + a * 3, y, bz));
+                command(server, String.format("setblock %d %d %d behemothmoon:melon_lanterne_tige[age=%d]", bx - 8 + a * 3, y, bz + 3));
+            }
+            command(server, String.format("setblock %d %d %d behemothmoon:melon_lanterne", bx + 5, y, bz + 3));
+            command(server, String.format("setblock %d %d %d behemothmoon:melon_lanterne_tige_liee[facing=east]", bx + 4, y, bz + 3));
+            // the frond's ages in a pool
+            command(server, String.format(f, bx + 2, y - 2, bz + 6, bx + 9, y - 1, bz + 8, "water"));
+            for (int a = 0; a < 4; a++) {
+                command(server, String.format("setblock %d %d %d behemothmoon:lumen_frond[age=%d]", bx + 3 + a * 2, y - 2, bz + 7, a));
+            }
+            command(server, String.format("setblock %d %d %d behemothmoon:balise_echo[facing=north,lit=false]", bx - 4, y, bz + 7));
+            command(server, String.format("setblock %d %d %d behemothmoon:balise_echo[facing=north,lit=true]", bx - 2, y, bz + 7));
+        });
+        double x = base[0] + 0.5, z = base[2] + 0.5;
+        int y = base[1];
+        STEPS.add(mc2 -> setTime(mc2, BASE_DAY + 4000));
+        Object[][] cams = {
+                {"farm_overview", new Vec3(x, y + 9, z - 16), 0.0F, 30.0F},
+                {"farm_barley", new Vec3(x - 1, y + 2.2, z - 10), 0.0F, 15.0F},
+                {"farm_rows", new Vec3(x - 2, y + 3.5, z - 5.5), 0.0F, 25.0F},
+                {"farm_pool", new Vec3(x + 6, y + 2.5, z + 3.5), 0.0F, 40.0F},
+        };
+        for (Object[] cam : cams) {
+            STEPS.add(mc2 -> {
+                yaw = (Float) cam[2];
+                pitch = (Float) cam[3];
+                aiming = true;
+                return teleport(mc2, (Vec3) cam[1]) ? 120 : 1;
+            });
+            STEPS.add(mc2 -> shot(mc2, (String) cam[0]));
+        }
+        STEPS.add(mc2 -> setTime(mc2, BASE_DAY + 18000));
+        STEPS.add(mc2 -> {
+            yaw = 0.0F;
+            pitch = 30.0F;
+            aiming = true;
+            return teleport(mc2, new Vec3(x, y + 6, z - 8)) ? 80 : 1;
+        });
+        STEPS.add(mc2 -> shot(mc2, "farm_night"));
+        STEPS.add(mc2 -> setTime(mc2, BASE_DAY + 4000));
+        // the chestplate, worn on the ground
+        STEPS.add(mc2 -> {
+            command(server, "item replace entity @p armor.chest with behemothmoon:plastron_envol_jade");
+            aiming = false;
+            mc2.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
+            return teleport(mc2, new Vec3(x + 9, y, z - 9)) ? 60 : 1;
+        });
+        STEPS.add(mc2 -> shot(mc2, "plastron_ground_back"));
+        STEPS.add(mc2 -> {
+            mc2.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
+            return 20;
+        });
+        STEPS.add(mc2 -> shot(mc2, "plastron_ground_front"));
+        // gliding: wings open
+        double[] gl = new double[6];
+        for (String chest : new String[]{"plastron_envol_jade", "minecraft:elytra"}) {
+            boolean ours = chest.startsWith("plastron");
+            STEPS.add(mc2 -> {
+                command(server, "item replace entity @p armor.chest with " + (ours ? "behemothmoon:" : "") + chest);
+                mc2.player.getAbilities().flying = false;
+                mc2.player.onUpdateAbilities();
+                mc2.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
+                yaw = 0.0F;
+                pitch = 10.0F;
+                aiming = true;
+                return teleport(mc2, new Vec3(x, y + 60, z - 40)) ? 4 : 1;
+            });
+            STEPS.add(mc2 -> {
+                mc2.player.setDeltaMovement(0, -0.2, 0.6);
+                mc2.player.startFallFlying();
+                mc2.player.connection.send(new net.minecraft.network.protocol.game.ServerboundPlayerCommandPacket(mc2.player,
+                        net.minecraft.network.protocol.game.ServerboundPlayerCommandPacket.Action.START_FALL_FLYING));
+                gl[ours ? 0 : 3] = mc2.player.getX();
+                gl[ours ? 1 : 4] = mc2.player.getY();
+                gl[ours ? 2 : 5] = mc2.player.getZ();
+                return 40;
+            });
+            STEPS.add(mc2 -> {
+                double d = Math.sqrt(Math.pow(mc2.player.getX() - gl[ours ? 0 : 3], 2) + Math.pow(mc2.player.getY() - gl[ours ? 1 : 4], 2)
+                        + Math.pow(mc2.player.getZ() - gl[ours ? 2 : 5], 2));
+                log("farm: glide 40 ticks with " + chest + ": " + String.format("%.2f", d) + " blocks, flying " + mc2.player.isFallFlying());
+                return shot(mc2, "plastron_glide_" + (ours ? "plastron" : "elytra"));
+            });
+            if (ours) {
+                STEPS.add(mc2 -> {
+                    mc2.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
+                    return 4;
+                });
+                STEPS.add(mc2 -> shot(mc2, "plastron_glide_front"));
+            }
+        }
+        STEPS.add(mc2 -> {
+            mc2.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+            return 1;
+        });
+    }
+
     /** The den placed by the habitat plan (CI): its floor centre and its opening. */
     private static Vec3 denAt;
     private static Vec3 denDir;

@@ -1,0 +1,222 @@
+package dev.behemothmoon.farm;
+
+import dev.behemothmoon.BehemothMoon;
+import dev.behemothmoon.creature.BehemoonCreature;
+import dev.behemothmoon.registry.BehemoonBlocks;
+import dev.behemothmoon.registry.ValeFarm;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.LongArrayTag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.armortrim.ArmorTrim;
+import net.minecraft.world.level.saveddata.SavedData;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.minecraftforge.event.entity.living.LivingEquipmentChangeEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Set;
+import java.util.UUID;
+
+/**
+ * v2.20.0 - what the Vale's wildlife leaves behind (sheet 05), on the server, by the world's game time:
+ * <ul>
+ * <li>Plieur de cime: perched on a jade in flower, now and then 1 Pollen de jade on the leaves (6 000 ticks between two
+ * for one Plieur); perched, 1 Membrane de mue every 48 000 ticks at most.</li>
+ * <li>Sonde-roche: at the second knock of a sounding, 1 Plaquette de résonance by the wall (6 000 ticks at most).</li>
+ * <li>Deux-Rames: digging at the foot of an adult frond, at tick 22, dislodges 1 Perle de lune (one per 8 x 8 water
+ * sector every 6 000 ticks, shared by the fish there).</li>
+ * <li>Dragon de jade: rising calm after its rest, 2 Écailles draconiques where it lay (48 000 ticks at most); defeated
+ * for the first time in its territory, 1 scale (remembered for the world).</li>
+ * <li>Jade draconique trim: 5 % knockback resistance per trimmed piece, 15 % at most.</li>
+ * </ul>
+ */
+@Mod.EventBusSubscriber(modid = BehemothMoon.MOD_ID)
+public final class FaunaGoods {
+
+    private record Task(ServerLevel level, long at, Runnable run) {
+    }
+
+    private static final List<Task> TASKS = new ArrayList<>();
+    private static final java.util.Map<Long, Long> PEARL_SECTORS = new java.util.HashMap<>();
+    private static final UUID TRIM_KNOCKBACK = UUID.fromString("6d1d2f5e-5c2e-4b9a-9d6b-1a5e0a7d3c11");
+
+    private FaunaGoods() {
+    }
+
+    /** Runs a task on the server after some ticks. */
+    public static void later(ServerLevel level, int ticks, Runnable run) {
+        synchronized (TASKS) {
+            TASKS.add(new Task(level, level.getGameTime() + ticks, run));
+        }
+    }
+
+    @SubscribeEvent
+    public static void onServerTick(TickEvent.ServerTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) {
+            return;
+        }
+        List<Task> due = new ArrayList<>();
+        synchronized (TASKS) {
+            for (Iterator<Task> it = TASKS.iterator(); it.hasNext(); ) {
+                Task t = it.next();
+                if (t.level.getGameTime() >= t.at) {
+                    due.add(t);
+                    it.remove();
+                }
+            }
+        }
+        due.forEach(t -> t.run.run());
+    }
+
+    /** Called every tick by the creatures (server), after their clip moved on. */
+    public static void tick(BehemoonCreature m, String clip, float prev, float now) {
+        ServerLevel level = (ServerLevel) m.level();
+        long time = level.getGameTime();
+        switch (m.baseSpecies().id) {
+            case "plieur_de_cime" -> {
+                if (!clip.equals("perche") || m.tickCount % 100 != 0) {
+                    return;
+                }
+                BlockPos below = m.blockPosition().below();
+                if (level.getBlockState(below).is(BehemoonBlocks.JADE_BLOSSOM_LEAVES.get()) && time >= m.goodsNext[0] && m.getRandom().nextInt(4) == 0) {
+                    m.goodsNext[0] = time + 6000L;
+                    m.spawnAtLocation(new ItemStack(ValeFarm.POLLEN.get()));
+                }
+                if (m.goodsNext[1] == 0L) {
+                    m.goodsNext[1] = time + 12000L + m.getRandom().nextInt(36000);
+                }
+                if (time >= m.goodsNext[1] && level.getBlockState(below).is(net.minecraft.tags.BlockTags.LEAVES)) {
+                    m.goodsNext[1] = time + 48000L;
+                    m.spawnAtLocation(new ItemStack(ValeFarm.MEMBRANE.get()));
+                }
+            }
+            case "sonde_roche" -> {
+                if (clip.equals("sondage") && prev < 1.70F && now >= 1.70F && time >= m.goodsNext[0] && m.getRandom().nextInt(3) == 0) {
+                    m.goodsNext[0] = time + 6000L;
+                    m.spawnAtLocation(new ItemStack(ValeFarm.PLAQUETTE.get()));
+                }
+            }
+            case "deux_rames" -> {
+                if (clip.equals("fouille-rive") && prev < 1.1F && now >= 1.1F) {
+                    BlockPos frond = null;
+                    for (BlockPos p : BlockPos.betweenClosed(m.blockPosition().offset(-2, -2, -2), m.blockPosition().offset(2, 1, 2))) {
+                        var s = level.getBlockState(p);
+                        if (s.is(BehemoonBlocks.LUMEN_FROND.get()) && s.getValue(LumenFrondBlock.AGE) == 3) {
+                            frond = p.immutable();
+                            break;
+                        }
+                    }
+                    long sector = (((long) (m.getBlockX() >> 3)) << 32) ^ ((m.getBlockZ() >> 3) & 0xffffffffL);
+                    Long last = PEARL_SECTORS.get(sector);
+                    if (frond != null && (last == null || time - last >= 6000L)) {
+                        PEARL_SECTORS.put(sector, time);
+                        net.minecraft.world.entity.item.ItemEntity pearl = new net.minecraft.world.entity.item.ItemEntity(level,
+                                frond.getX() + 0.5, frond.getY() + 0.2, frond.getZ() + 0.5, new ItemStack(BehemoonBlocks.MOON_PEARLS.get()));
+                        pearl.setDeltaMovement(0, 0.05, 0);
+                        level.addFreshEntity(pearl);
+                    }
+                }
+            }
+            case "dragon_de_jade" -> {
+                // the moult: getting up calm after a rest
+                if (clip.equals("se-releve") && prev < 1.5F && now >= 1.5F && time - m.lastAlarm > 1200 && m.getTarget() == null) {
+                    if (m.goodsNext[0] == 0L) {
+                        m.goodsNext[0] = time;
+                    }
+                    if (time >= m.goodsNext[0]) {
+                        m.goodsNext[0] = time + 48000L;
+                        m.spawnAtLocation(new ItemStack(ValeFarm.ECAILLE.get(), 2));
+                    }
+                }
+            }
+            default -> {
+            }
+        }
+    }
+
+    /** The first victory over the dragon of a territory gives one scale (once for the world, whoever wins it). */
+    @SubscribeEvent
+    public static void onDeath(LivingDeathEvent event) {
+        if (!(event.getEntity() instanceof BehemoonCreature m) || m.level().isClientSide || !m.baseSpecies().id.equals("dragon_de_jade")
+                || !(event.getSource().getEntity() instanceof Player)) {
+            return;
+        }
+        BlockPos home = m.home != null ? m.home : m.blockPosition();
+        Victories v = Victories.get((ServerLevel) m.level());
+        long cell = net.minecraft.world.level.ChunkPos.asLong(Math.floorDiv(home.getX(), 320), Math.floorDiv(home.getZ(), 320));
+        if (v.add(cell)) {
+            m.spawnAtLocation(new ItemStack(ValeFarm.ECAILLE.get()));
+        }
+    }
+
+    /** Jade draconique trims: knockback resistance, applied once on each change of armour. */
+    @SubscribeEvent
+    public static void onEquip(LivingEquipmentChangeEvent event) {
+        LivingEntity e = event.getEntity();
+        if (e.level().isClientSide || event.getSlot().getType() != EquipmentSlot.Type.ARMOR) {
+            return;
+        }
+        int n = 0;
+        for (EquipmentSlot slot : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
+            ItemStack s = e.getItemBySlot(slot);
+            var trim = ArmorTrim.getTrim(e.level().registryAccess(), s);
+            if (trim.isPresent() && trim.get().material().unwrapKey().map(k -> k.location().getPath().equals("jade_draconique")
+                    && k.location().getNamespace().equals(BehemothMoon.MOD_ID)).orElse(false)) {
+                n++;
+            }
+        }
+        AttributeInstance kb = e.getAttribute(Attributes.KNOCKBACK_RESISTANCE);
+        if (kb == null) {
+            return;
+        }
+        kb.removeModifier(TRIM_KNOCKBACK);
+        if (n > 0) {
+            kb.addTransientModifier(new AttributeModifier(TRIM_KNOCKBACK, "Jade draconique trim", Math.min(0.15, 0.05 * n),
+                    AttributeModifier.Operation.ADDITION));
+        }
+    }
+
+    /** The territories whose dragon has been beaten once. */
+    public static final class Victories extends SavedData {
+        private final Set<Long> cells = new HashSet<>();
+
+        static Victories get(ServerLevel level) {
+            return level.getDataStorage().computeIfAbsent(Victories::load, Victories::new, "behemothmoon_dragon_victories");
+        }
+
+        static Victories load(CompoundTag tag) {
+            Victories v = new Victories();
+            for (long l : tag.getLongArray("Cells")) {
+                v.cells.add(l);
+            }
+            return v;
+        }
+
+        boolean add(long cell) {
+            boolean added = cells.add(cell);
+            if (added) {
+                setDirty();
+            }
+            return added;
+        }
+
+        @Override
+        public CompoundTag save(CompoundTag tag) {
+            tag.put("Cells", new LongArrayTag(cells.stream().mapToLong(Long::longValue).toArray()));
+            return tag;
+        }
+    }
+}

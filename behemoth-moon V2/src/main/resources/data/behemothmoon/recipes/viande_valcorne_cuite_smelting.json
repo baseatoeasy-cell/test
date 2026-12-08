@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "ingredient": {
+    "item": "behemothmoon:viande_valcorne_crue"
+  },
+  "result": "behemothmoon:viande_valcorne_cuite",
+  "experience": 0.35,
+  "cookingtime": 200
+}

@@ -29,6 +29,8 @@ public class BehemoonCreature extends PathfinderMob {
     private static final EntityDataAccessor<Boolean> CLIP_HELD = SynchedEntityData.defineId(BehemoonCreature.class, EntityDataSerializers.BOOLEAN);
     /** Index in the species' variants (Valcorne: male, female, young); 0 when it has none. */
     private static final EntityDataAccessor<Integer> VARIANT = SynchedEntityData.defineId(BehemoonCreature.class, EntityDataSerializers.INT);
+    /** v2.20.0 - how far a young has grown (0-1): it gets bigger before becoming an adult. */
+    private static final EntityDataAccessor<Float> GROWTH = SynchedEntityData.defineId(BehemoonCreature.class, EntityDataSerializers.FLOAT);
 
     private CreatureSpecies base;
     private CreatureSpecies species;
@@ -67,10 +69,24 @@ public class BehemoonCreature extends PathfinderMob {
         refreshDimensions();
     }
 
+    public float growth() {
+        return entityData.get(GROWTH);
+    }
+
+    public void setGrowth(float g) {
+        entityData.set(GROWTH, g);
+        refreshDimensions();
+    }
+
+    /** Render and body scale of a growing young (1 to 1.6 before it becomes an adult). */
+    public float growthScale() {
+        return 1.0F + 0.6F * growth();
+    }
+
     @Override
     public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
         super.onSyncedDataUpdated(key);
-        if (VARIANT.equals(key)) {
+        if (VARIANT.equals(key) || GROWTH.equals(key)) {
             refreshDimensions();
         }
     }
@@ -78,7 +94,8 @@ public class BehemoonCreature extends PathfinderMob {
     @Override
     public net.minecraft.world.entity.EntityDimensions getDimensions(net.minecraft.world.entity.Pose pose) {
         CreatureSpecies s = species();
-        return net.minecraft.world.entity.EntityDimensions.scalable(s.width, s.height);
+        float k = growthScale();
+        return net.minecraft.world.entity.EntityDimensions.scalable(s.width * k, s.height * k);
     }
 
     @Override
@@ -108,7 +125,7 @@ public class BehemoonCreature extends PathfinderMob {
     }
 
     /** A variant has its own health and speed (the young Valcorne is not the male). */
-    private void applySpeciesAttributes() {
+    public void applySpeciesAttributes() {
         CreatureSpecies s = species();
         var health = getAttribute(Attributes.MAX_HEALTH);
         if (health != null && health.getBaseValue() != s.health) {
@@ -148,6 +165,7 @@ public class BehemoonCreature extends PathfinderMob {
         entityData.define(CLIP_LOOP, true);
         entityData.define(CLIP_HELD, false);
         entityData.define(VARIANT, 0);
+        entityData.define(GROWTH, 0.0F);
     }
 
     @Override
@@ -360,6 +378,14 @@ public class BehemoonCreature extends PathfinderMob {
         return hurt;
     }
 
+    @Override
+    protected void dropCustomDeathLoot(net.minecraft.world.damagesource.DamageSource source, int looting, boolean recentlyHit) {
+        super.dropCustomDeathLoot(source, looting, recentlyHit);
+        if (ValcorneLife.is(this)) {
+            ValcorneLife.drops(this, source, looting);
+        }
+    }
+
     /** With a defeat clip, the body stays the time of the clip before vanishing. */
     @Override
     protected void tickDeath() {
@@ -464,6 +490,7 @@ public class BehemoonCreature extends PathfinderMob {
         }
         float prev = soundClipTime;
         soundClipTime = t;
+        dev.behemothmoon.farm.FaunaGoods.tick(this, c, prev, t);
         var clips = snd.getAsJsonObject("clips");
         if (!clips.has(c)) {
             return;
@@ -499,6 +526,17 @@ public class BehemoonCreature extends PathfinderMob {
     /** Territory anchor (Dragon) and trust gained with fodder (Valcorne). */
     public net.minecraft.core.BlockPos home;
     public int habituation;
+    /** v2.20.0 - Valcorne husbandry (ValcorneLife): feeding, pairing, recovery, growth, moult; game-time deadlines. */
+    public long lastFeed = -1000L;
+    public long loveUntil;
+    public java.util.UUID partner;
+    public long pairSince;
+    public long breedCooldownUntil;
+    public long bornAt = -1L;
+    public int sex = -1;
+    public long mueNext;
+    /** v2.20.0 - deadlines of what the creature leaves (FaunaGoods): [0] pollen/plaquette/scales, [1] membrane. */
+    public final long[] goodsNext = new long[2];
     /** Last alarm (hit, herd call) and where the threat was. */
     public long lastAlarm = -1000L;
     public net.minecraft.world.phys.Vec3 threat;
@@ -637,6 +675,9 @@ public class BehemoonCreature extends PathfinderMob {
             }
             updateClip();
             tickClipSounds();
+            if (tickCount % 10 == 0 && ValcorneLife.is(this) && isAlive()) {
+                ValcorneLife.tick(this);
+            }
         }
     }
 
@@ -712,6 +753,19 @@ public class BehemoonCreature extends PathfinderMob {
         if (habituation > 0) {
             tag.putInt("Habituation", habituation);
         }
+        tag.putLongArray("GoodsNext", goodsNext);
+        if (ValcorneLife.is(this)) {
+            tag.putLong("LoveUntil", loveUntil);
+            if (partner != null) {
+                tag.putUUID("Partner", partner);
+            }
+            tag.putLong("PairSince", pairSince);
+            tag.putLong("BreedCooldownUntil", breedCooldownUntil);
+            tag.putLong("BornAt", bornAt);
+            tag.putInt("Sex", sex);
+            tag.putLong("MoultNext", mueNext);
+            tag.putFloat("Growth", growth());
+        }
     }
 
     @Override
@@ -721,6 +775,18 @@ public class BehemoonCreature extends PathfinderMob {
             home = net.minecraft.core.BlockPos.of(tag.getLong("Home"));
         }
         habituation = tag.getInt("Habituation");
+        long[] gn = tag.getLongArray("GoodsNext");
+        System.arraycopy(gn, 0, goodsNext, 0, Math.min(gn.length, goodsNext.length));
+        if (tag.contains("BornAt")) {
+            loveUntil = tag.getLong("LoveUntil");
+            partner = tag.hasUUID("Partner") ? tag.getUUID("Partner") : null;
+            pairSince = tag.getLong("PairSince");
+            breedCooldownUntil = tag.getLong("BreedCooldownUntil");
+            bornAt = tag.getLong("BornAt");
+            sex = tag.getInt("Sex");
+            mueNext = tag.getLong("MoultNext");
+            setGrowth(tag.getFloat("Growth"));
+        }
         CreatureSpecies b = baseSpecies();
         if (tag.contains("Variant") && !b.variants.isEmpty()) {
             String name = tag.getString("Variant");

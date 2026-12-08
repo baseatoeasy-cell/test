@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "behemothmoon:block/balise_echo_top",
+    "side": "behemothmoon:block/balise_echo_side",
+    "front": "behemothmoon:block/balise_echo_front"
+  }
+}

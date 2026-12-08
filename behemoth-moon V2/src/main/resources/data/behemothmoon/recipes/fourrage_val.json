@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "behemothmoon:orge_ilun"
+    },
+    {
+      "item": "behemothmoon:orge_ilun"
+    }
+  ],
+  "result": {
+    "item": "behemothmoon:fourrage_val",
+    "count": 1
+  }
+}

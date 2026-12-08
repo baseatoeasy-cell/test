@@ -25,6 +25,8 @@ public final class StarOfPassageRecipe {
     public static final DeferredRegister<RecipeSerializer<?>> SERIALIZERS = DeferredRegister.create(ForgeRegistries.RECIPE_SERIALIZERS, BehemothMoon.MOD_ID);
 
     public static final RegistryObject<RecipeSerializer<ShapedRecipe>> SERIALIZER = SERIALIZERS.register("shaped_alternatives", Serializer::new);
+    /** v2.20.0: grafts that keep the grafted item's tag (Plastron d'Envol de jade). */
+    public static final RegistryObject<RecipeSerializer<GraftRecipe>> GRAFT = SERIALIZERS.register("graft", () -> GraftRecipe.SERIALIZER);
 
     private StarOfPassageRecipe() {
     }

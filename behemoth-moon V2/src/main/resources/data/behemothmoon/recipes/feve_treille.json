@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "behemothmoon:gousse_treille"
+    }
+  ],
+  "result": {
+    "item": "behemothmoon:feve_treille",
+    "count": 2
+  }
+}

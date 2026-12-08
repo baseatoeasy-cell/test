@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "behemothmoon:block/melon_lanterne_tige_liee",
+      "y": 0
+    },
+    "facing=south": {
+      "model": "behemothmoon:block/melon_lanterne_tige_liee",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "behemothmoon:block/melon_lanterne_tige_liee",
+      "y": 180
+    },
+    "facing=north": {
+      "model": "behemothmoon:block/melon_lanterne_tige_liee",
+      "y": 270
+    }
+  }
+}

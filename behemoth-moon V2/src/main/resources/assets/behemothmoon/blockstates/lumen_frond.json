@@ -1,7 +1,16 @@
 {
   "variants": {
-    "": {
-      "model": "behemothmoon:block/lumen_frond"
+    "age=0": {
+      "model": "behemothmoon:block/lumen_frond_stage0"
+    },
+    "age=1": {
+      "model": "behemothmoon:block/lumen_frond_stage1"
+    },
+    "age=2": {
+      "model": "behemothmoon:block/lumen_frond_stage2"
+    },
+    "age=3": {
+      "model": "behemothmoon:block/lumen_frond_stage3"
     }
   }
 }

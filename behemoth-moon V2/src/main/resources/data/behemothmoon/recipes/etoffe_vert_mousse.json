@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "behemothmoon:criniere_valcorne"
+    },
+    {
+      "item": "behemothmoon:criniere_valcorne"
+    },
+    {
+      "item": "behemothmoon:criniere_valcorne"
+    },
+    {
+      "item": "behemothmoon:criniere_valcorne"
+    }
+  ],
+  "result": {
+    "item": "behemothmoon:etoffe_vert_mousse",
+    "count": 1
+  }
+}

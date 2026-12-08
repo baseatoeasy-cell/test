@@ -169,6 +169,8 @@ INTERVAL = {"valcorne": 200, "lynx_du_val": 700, "dragon_de_jade": 500, "plieur_
 
 # the Vale: random additions near the player (wind chimes, breeze, a distant bugle)
 AMBIENT = {
+    "echo.clochette": ("La clochette de jade tinte", "Jade bell rings", own("item/clochette_jade", volume=1.0, att=32)),
+    "echo.balise": ("Une balise d'écho répond", "An echo beacon answers", own("block/balise_echo", volume=1.0, att=32)),
     "ambient.vale.additions": ("Le vent dans le Val", "Wind in the Vale",
                                own("ambient/vale/chimes1", "ambient/vale/chimes2", "ambient/vale/chimes3", volume=0.35)
                                + own("ambient/vale/breeze1", "ambient/vale/breeze2", volume=0.5)
@@ -193,7 +195,7 @@ def main():
     path = os.path.join(ROOT, "assets", MOD, "sounds.json")
     with open(path, encoding="utf-8") as f:
         sounds = json.load(f, object_pairs_hook=collections.OrderedDict)
-    for k in [k for k in sounds if k.startswith("creature.") or k.startswith("ambient.vale")]:
+    for k in [k for k in sounds if k.startswith("creature.") or k.startswith("ambient.vale") or k.startswith("echo.")]:
         del sounds[k]
     events = []
     subs = {}

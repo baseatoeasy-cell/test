@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": {
+    "item": "behemothmoon:goujon_fronde_cru"
+  },
+  "result": "behemothmoon:goujon_fronde_cuit",
+  "experience": 0.35,
+  "cookingtime": 600
+}

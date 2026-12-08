@@ -218,7 +218,24 @@ def breeze(d=4.0):
     return y * np.sin(np.pi * t / d) ** 2
 
 
+def bell(f0, d=2.2):
+    t = t_(d)
+    x = sum(a * np.sin(osc(np.full(len(t), f0 * m))) * np.exp(-t * dec) for m, a, dec in
+            [(1, 1.0, 2.2), (2.0, 0.5, 3.0), (2.76, 0.45, 4.0), (5.4, 0.25, 7.0), (8.93, 0.12, 10.0)])
+    strike = hp(rng.standard_normal(len(t)), 3000) * np.exp(-t * 120) * 0.3
+    return reverb(x + strike, 0.6, 0.3)
+
+
+def ping(f0, d=1.2):
+    t = t_(d)
+    k = knock(1.15)[: len(t)]
+    tone = sum(a * np.sin(osc(np.full(len(t), f0 * m))) * np.exp(-t * dec) for m, a, dec in [(1, 1.0, 4), (2.0, 0.3, 6), (3.01, 0.15, 9)])
+    return reverb(np.pad(k, (0, max(0, len(t) - len(k))))[: len(t)] * 0.6 + tone * 0.8, 0.5, 0.35)
+
+
 if __name__ == "__main__":
+    save(bell(1318), "item/clochette_jade")
+    save(ping(988), "block/balise_echo")
     save(bugle(980, 0.55, 0.9, 0.35), "creature/valcorne/call1")
     save(bugle(900, 0.45, 1.1, 0.4), "creature/valcorne/call2")
     save(bugle(1500, 0.25, 0.45, 0.2, young=True), "creature/valcorne/young_call1")

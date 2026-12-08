@@ -68,5 +68,7 @@
  "creature.picore_lune.ambient",
  "creature.picore_lune.hurt",
  "creature.picore_lune.death",
+ "echo.clochette",
+ "echo.balise",
  "ambient.vale.additions"
 ]

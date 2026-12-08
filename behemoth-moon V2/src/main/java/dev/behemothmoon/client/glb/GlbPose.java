@@ -11,6 +11,11 @@ import org.joml.Quaternionf;
 public final class GlbPose {
 
     private final Glb glb;
+
+    /** The model this pose belongs to. */
+    public Glb glb() {
+        return glb;
+    }
     /** Per node: tx ty tz, rx ry rz rw, sx sy sz. */
     final float[][] trs;
     final float[][] morph;

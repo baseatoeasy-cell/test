@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "age=2": {
+      "model": "behemothmoon:block/feve_treille_haut_stage2"
+    },
+    "age=3": {
+      "model": "behemothmoon:block/feve_treille_haut_stage3"
+    }
+  }
+}

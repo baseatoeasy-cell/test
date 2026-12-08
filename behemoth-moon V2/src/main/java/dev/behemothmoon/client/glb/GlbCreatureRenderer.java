@@ -126,7 +126,8 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
             float f = Math.min(1.0F, (entity.deathTime + partialTick - 1.0F) / 20.0F * 1.6F);
             poseStack.mulPose(Axis.ZP.rotationDegrees((float) Math.sqrt(f) * 90.0F));
         }
-        poseStack.scale(species.scale, species.scale, species.scale);
+        float growK = species.scale * entity.growthScale(); // v2.20.0: a growing young gets bigger
+        poseStack.scale(growK, growK, growK);
         int overlay = LivingEntityRenderer.getOverlayCoords(entity, 0.0F);
         draw(model, pose, poseStack, buffers, light, overlay);
         poseStack.popPose();
@@ -160,7 +161,7 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
         st.phase = (float) ((st.phase + dt / 20.0 * st.rate) % duration);
     }
 
-    private void draw(GlbModels.Loaded model, GlbPose pose, PoseStack poseStack, MultiBufferSource buffers, int light, int overlay) {
+    public static void draw(GlbModels.Loaded model, GlbPose pose, PoseStack poseStack, MultiBufferSource buffers, int light, int overlay) {
         Glb glb = model.glb;
         Matrix4f m = poseStack.last().pose();
         Matrix3f n = poseStack.last().normal();

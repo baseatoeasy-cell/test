@@ -1,0 +1,20 @@
+{
+  "type": "behemothmoon:graft",
+  "category": "equipment",
+  "pattern": [
+    "E E",
+    " P ",
+    "E E"
+  ],
+  "key": {
+    "E": {
+      "item": "behemothmoon:ecaille_draconique"
+    },
+    "P": {
+      "item": "behemothmoon:selenite_chestplate"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:plastron_envol_jade"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "ingredient": {
+    "item": "behemothmoon:truite_ilun_cru"
+  },
+  "result": "behemothmoon:truite_ilun_cuit",
+  "experience": 0.35,
+  "cookingtime": 100
+}

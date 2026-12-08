@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "behemothmoon:plaquette_resonance"
+    },
+    {
+      "item": "behemothmoon:lunar_stone"
+    },
+    {
+      "item": "behemothmoon:lunar_stone"
+    }
+  ],
+  "result": {
+    "item": "behemothmoon:balise_echo"
+  }
+}

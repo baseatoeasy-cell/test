@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "behemothmoon:tranche_melon_lanterne"
+    }
+  ],
+  "result": {
+    "item": "behemothmoon:graines_melon_lanterne",
+    "count": 2
+  }
+}

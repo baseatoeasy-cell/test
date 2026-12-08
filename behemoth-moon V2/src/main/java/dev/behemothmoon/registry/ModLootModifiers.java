@@ -20,6 +20,10 @@ public final class ModLootModifiers {
     public static final RegistryObject<Codec<dev.behemothmoon.world.LunarFortuneModifier>> LUNAR_FORTUNE =
             SERIALIZERS.register("lunar_fortune", dev.behemothmoon.world.LunarFortuneModifier.CODEC);
 
+    /** v2.20.0: fishing in the Vale. */
+    public static final RegistryObject<Codec<dev.behemothmoon.farm.ValeFishingModifier>> VALE_FISHING =
+            SERIALIZERS.register("vale_fishing", dev.behemothmoon.farm.ValeFishingModifier.CODEC);
+
     public static final RegistryObject<Codec<LunarBookLootModifier>> LUNAR_BOOKS =
             SERIALIZERS.register("lunar_books", LunarBookLootModifier.CODEC);
 
