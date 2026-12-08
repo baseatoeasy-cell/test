@@ -841,7 +841,7 @@ public final class CreatureBrain {
 
         @Override
         public boolean canUse() {
-            if (m.fleeing || m.getTarget() != null || m.partner != null || m.isPassenger() || m.tickCount % 4 != m.getId() % 4) {
+            if (m.fleeing || m.getTarget() != null || m.partner != null || m.isPassenger()) {
                 return false;
             }
             player = find();
@@ -903,7 +903,7 @@ public final class CreatureBrain {
 
         @Override
         public boolean canUse() {
-            if (m.busy() || m.fleeing || m.getTarget() != null || m.level().getGameTime() % 20 != m.getId() % 20) {
+            if (m.busy() || m.fleeing || m.getTarget() != null || Math.floorMod(m.level().getGameTime() - m.getId(), 20L) >= 2) {
                 return false;
             }
             List<BehemoonCreature> mates = mates(m, 32.0);
@@ -1844,7 +1844,7 @@ public final class CreatureBrain {
 
         @Override
         public boolean canUse() {
-            if (!m.isInWater() || m.fleeing || m.busy() || m.level().getGameTime() % 10 != m.getId() % 10) {
+            if (!m.isInWater() || m.fleeing || m.busy() || Math.floorMod(m.level().getGameTime() - m.getId(), 10L) >= 2) {
                 return false;
             }
             lead = leaderOf(m);

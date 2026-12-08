@@ -678,8 +678,20 @@ public final class SkyShots {
             String id = event.getSound().get().getLocation().toString();
             HEARD.merge(id, 1, Integer::sum);
             if (id.endsWith("generic.splash") || id.endsWith("generic.swim")) {
-                String who = event instanceof net.minecraftforge.event.PlayLevelSoundEvent.AtEntity at && at.getEntity() != null
-                        ? String.valueOf(net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKey(at.getEntity().getType())) : "position";
+                String who = "position";
+                if (event instanceof net.minecraftforge.event.PlayLevelSoundEvent.AtEntity at && at.getEntity() != null) {
+                    who = String.valueOf(net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKey(at.getEntity().getType()));
+                } else if (event instanceof net.minecraftforge.event.PlayLevelSoundEvent.AtPosition at) {
+                    // the entity standing there (the splash is played at its feet)
+                    Vec3 p = at.getPosition();
+                    var near = event.getLevel().getEntities((net.minecraft.world.entity.Entity) null, new net.minecraft.world.phys.AABB(p, p).inflate(1.5), e -> true);
+                    if (!near.isEmpty()) {
+                        var e = near.get(0);
+                        who = String.valueOf(net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKey(e.getType()))
+                                + (e instanceof dev.behemothmoon.creature.BehemoonCreature c ? "/" + c.species().id : "")
+                                + (event.getLevel().isClientSide() ? " (client)" : " (server)");
+                    }
+                }
                 HEARD.merge("  " + id.substring(id.lastIndexOf('.') + 1) + " by " + who + " in " + event.getLevel().dimension().location(), 1, Integer::sum);
             }
         }
