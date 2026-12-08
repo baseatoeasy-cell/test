@@ -314,7 +314,10 @@ public final class AutoShot {
         }
         if (state == 10) {
             // up, round his desk, at his foe (or it is gone: struck down); then, the foe gone, back to his seat
-            if (trialTicks % 20 == 0 && trialFoe != null) {
+            if (trialTicks < 20) return;                               // the foe is set on the server thread
+            if (trialTicks == 20 && trialFoe == null) log("trial: FIGHT: no foe was set");
+            if (trialFoe != null && trialTicks % 20 != 0) return;
+            if (trialFoe != null) {
                 double d = trialAdm.distanceTo(trialFoe);
                 if (trialFoe.isRemoved() || !trialFoe.isAlive() || d < 4.0) {
                     log("trial: FIGHT reached his foe after " + trialTicks + " ticks (distance " + String.format("%.1f", d) + ")");
