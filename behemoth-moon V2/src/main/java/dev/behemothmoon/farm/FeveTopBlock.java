@@ -14,7 +14,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -23,7 +22,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 /** v2.20.0 - the climbing top of the Fève de treille (ages 2 and 3): it lives on its base and harvests through it. */
 public class FeveTopBlock extends Block {
 
-    public static final IntegerProperty AGE = BlockStateProperties.AGE_3;
+    /** Only the ages it exists at (2 and 3). */
+    public static final IntegerProperty AGE = IntegerProperty.create("age", 2, 3);
     private static final VoxelShape SHAPE = Block.box(2, 0, 2, 14, 16, 14);
 
     public FeveTopBlock(Properties properties) {

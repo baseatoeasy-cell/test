@@ -298,7 +298,7 @@ public class ChroniclesScreen extends Screen {
                     case WATCHERS -> 2;
                     case CRESCENT -> 4;
                     case BEHEMOON -> 5; // v2.12.0: under the lands (stones, ores, caves, woods, boats)
-                    case SELENIENS -> 4; // v2.18.0: the Vale's wildlife
+                    case SELENIENS -> 5; // v2.18.0: the Vale's wildlife; v2.20.0: living in the Vale
                     default -> 3;
                 };
                 for (int i = 1; i <= paragraphs; i++) {

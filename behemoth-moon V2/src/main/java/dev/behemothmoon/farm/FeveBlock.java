@@ -87,7 +87,7 @@ public class FeveBlock extends Age3CropBlock {
         BlockState above = level.getBlockState(pos.above());
         int age = feve.getAge(base);
         if (age >= 2 && supported(level, pos)) {
-            BlockState want = feve.top.get().defaultBlockState().setValue(AGE, age);
+            BlockState want = feve.top.get().defaultBlockState().setValue(FeveTopBlock.AGE, Math.max(2, Math.min(3, age)));
             if (above.isAir() || (above.is(feve.top.get()) && above != want)) {
                 level.setBlock(pos.above(), want, 3);
             }

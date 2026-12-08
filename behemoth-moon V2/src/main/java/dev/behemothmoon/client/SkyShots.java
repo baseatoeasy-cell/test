@@ -684,8 +684,8 @@ public final class SkyShots {
                 command(server, String.format("setblock %d %d %d behemothmoon:navet_nacre_culture[age=%d]", bx - 8 + a * 3, y, bz - 3, a));
                 command(server, String.format("setblock %d %d %d minecraft:oak_fence", bx - 8 + a * 3, y, bz + 1));
                 command(server, String.format("setblock %d %d %d minecraft:oak_fence", bx - 8 + a * 3, y + 1, bz + 1));
-                command(server, String.format("setblock %d %d %d behemothmoon:feve_treille_culture[age=%d]", bx - 8 + a * 3, y, bz));
-                command(server, String.format("setblock %d %d %d behemothmoon:melon_lanterne_tige[age=%d]", bx - 8 + a * 3, y, bz + 3));
+                command(server, String.format("setblock %d %d %d behemothmoon:feve_treille_culture[age=%d]", bx - 8 + a * 3, y, bz, a));
+                command(server, String.format("setblock %d %d %d behemothmoon:melon_lanterne_tige[age=%d]", bx - 8 + a * 3, y, bz + 3, a));
             }
             command(server, String.format("setblock %d %d %d behemothmoon:melon_lanterne", bx + 5, y, bz + 3));
             command(server, String.format("setblock %d %d %d behemothmoon:melon_lanterne_tige_liee[facing=east]", bx + 4, y, bz + 3));
