@@ -216,12 +216,13 @@ public final class RegolithBrain {
 
         @Override
         public boolean canUse() {
-            if (m.isPassenger() || m.isInWater()) {
+            if (m.isPassenger()) {
                 return false;
             }
             long now = m.level().getGameTime();
             Player p = near(m, 8.0);
-            alarmed = now - m.lastAlarm < 40 || (p != null && !p.isShiftKeyDown() && (p.distanceTo(m) < 3.0F || p.isSprinting()));
+            // in the water it flies off to a perch at once (CI 2.22.0: some drowned by the shore)
+            alarmed = m.isInWater() || now - m.lastAlarm < 40 || (p != null && !p.isShiftKeyDown() && (p.distanceTo(m) < 3.0F || p.isSprinting()));
             if (alarmed) {
                 Vec3 threat = p != null ? p.position() : m.threat;
                 to = perch(12, threat);
@@ -479,7 +480,8 @@ public final class RegolithBrain {
                 } else if (warnUntil != 0 && now > warnUntil + 20) {
                     warnUntil = 0; // the intruder left: back to its post
                 }
-                if (m.getTarget() == null && Math.floorMod(now - m.getId(), 20L) < 2) {
+                // no hunting while an intruder is at the refuge (CI 2.22.0: it went for a Retourne-galet in the middle of its warning)
+                if (m.getTarget() == null && warnUntil == 0 && p == null && Math.floorMod(now - m.getId(), 20L) < 2) {
                     List<BehemoonCreature> prey = m.level().getEntitiesOfClass(BehemoonCreature.class, m.getBoundingBox().inflate(PREY),
                             e -> e.isAlive() && e.baseSpecies().id.equals("retourne_galet") && m.hasLineOfSight(e));
                     if (!prey.isEmpty()) {

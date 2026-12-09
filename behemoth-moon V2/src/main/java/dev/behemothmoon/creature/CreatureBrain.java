@@ -100,6 +100,11 @@ public final class CreatureBrain {
             default -> {
             }
         }
+        // v2.22.0 - the land creatures swim up instead of drowning, as the Overworld's do
+        if (!b.aquatic && !"fixed".equals(move) && !"hover".equals(move) && !"moth".equals(move)) {
+            m.getNavigation().setCanFloat(true);
+            goals.addGoal(0, new net.minecraft.world.entity.ai.goal.FloatGoal(m));
+        }
         // v2.22.0 - lot 3: the Mers de Regolithe
         if (RegolithBrain.IDS.contains(id)) {
             RegolithBrain.install(m, goals, targets, id);
