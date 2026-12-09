@@ -1052,15 +1052,15 @@ public final class CreatureBrain {
             }
             // v2.22.0 - the prey of the species file ("hunt": {"prey": [...]}); the Lynx: Plieurs and Picore-lunes
             JsonObject h = RegolithBrain.hunt(m);
-            java.util.Set<String> prey = new java.util.HashSet<>();
+            java.util.Set<String> preyIds = new java.util.HashSet<>();
             if (h != null && h.has("prey")) {
-                h.getAsJsonArray("prey").forEach(e -> prey.add(e.getAsString()));
+                h.getAsJsonArray("prey").forEach(e -> preyIds.add(e.getAsString()));
             } else {
-                prey.add("plieur_de_cime");
-                prey.add("picore_lune");
+                preyIds.add("plieur_de_cime");
+                preyIds.add("picore_lune");
             }
             List<BehemoonCreature> list = m.level().getEntitiesOfClass(BehemoonCreature.class, m.getBoundingBox().inflate(16.0, 3.0, 16.0),
-                    e -> e.isAlive() && prey.contains(e.baseSpecies().id));
+                    e -> e.isAlive() && preyIds.contains(e.baseSpecies().id));
             next = now + 1200 + m.getRandom().nextInt(2400);
             if (list.isEmpty()) {
                 return false;
