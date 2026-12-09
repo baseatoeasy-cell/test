@@ -237,10 +237,10 @@ public final class ValLife {
      * firm ground all around (away from the drops); at most 4 around.
      */
     private static void mousselets(ServerLevel level, ServerPlayer p, RandomSource r) {
-        if (around(level, p.blockPosition(), "mousselet_des_corniches", 40) >= 6) {
+        if (around(level, p.blockPosition(), "mousselet_des_corniches", 40) >= 8) {
             return;
         }
-        for (int t = 0; t < 4; t++) {
+        for (int t = 0; t < 8; t++) {
             BlockPos c = cave(p, r);
             if (!level.isLoaded(c)) {
                 continue;
@@ -256,8 +256,8 @@ public final class ValLife {
                         break;
                     }
                 }
-                if (!fern) {
-                    continue;
+                if (!fern && r.nextInt(3) != 0) {
+                    continue; // v2.21.1: a fern near is their liking, not a must (more of them, Alexandre)
                 }
                 int n = r.nextInt(5) == 0 ? 2 : 1;
                 for (int k = 0; k < n; k++) {

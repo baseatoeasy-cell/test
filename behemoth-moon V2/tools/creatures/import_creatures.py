@@ -138,7 +138,7 @@ SPECIES = {
                   "flee": {"radius": 6, "near": 2.5, "wake": "mousselet.reveil", "refuge": True, "distance": 8, "after": "mousselet.veille"}},
         sheet="Mousselet des corniches v0.2: collision 0.74 x 0.55, walk 0.33 block/s, flight trot 0.76 block/s, groups 2-3"),
     "valcorne": dict(
-        variants=[{"id": "valcorne_male", "weight": 2}, {"id": "valcorne_femelle", "weight": 2}, {"id": "valcorne_petit", "weight": 1}],
+        variants=[{"id": "valcorne_male", "weight": 1}, {"id": "valcorne_femelle", "weight": 2}, {"id": "valcorne_petit", "weight": 1}],
         # the herd's reaction (one entity type): alerte then trot away; the young shelters first
         behavior={"persistent": True,
                   "flee": {"radius": 12, "near": 4, "alert": "alerte", "alert_young": "se-met-a-l-abri", "distance": 14}},
