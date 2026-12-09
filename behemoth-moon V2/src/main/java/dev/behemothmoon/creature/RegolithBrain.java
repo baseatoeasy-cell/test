@@ -635,7 +635,7 @@ public final class RegolithBrain {
                 return;
             }
             // swims at it, a little under it
-            m.steer(t.position().add(0.0, -1.0, 0.0), d > 10.0 ? 4.0 : 2.5, 6.0F);
+            m.steer(t.position().add(0.0, -1.0, 0.0), d > 10.0 ? 7.5 : 5.0, 6.0F); // (a swimmer keeps about half the asked speed)
         }
     }
 
@@ -725,7 +725,7 @@ public final class RegolithBrain {
             long now = m.level().getGameTime();
             switch (phase) {
                 case 0 -> {
-                    m.steer(to, 0.8, 4.0F);
+                    m.steer(to, 1.6, 4.0F);
                     if (m.position().distanceTo(to) < 0.6 || ticks > 300) {
                         phase = 1;
                         m.perform(0, Float.NaN, "relache-bulle");
@@ -741,7 +741,7 @@ public final class RegolithBrain {
                 }
                 case 2 -> {
                     if (!m.busy()) {
-                        m.steer(to, 0.6, 4.0F);
+                        m.steer(to, 1.2, 4.0F);
                         if (m.position().distanceTo(to) < 0.8 || ticks > 480) {
                             phase = 3;
                         }
@@ -867,14 +867,14 @@ public final class RegolithBrain {
             switch (phase) {
                 case 0 -> {
                     // the sail rises (the clip lifts the model 0.64 block: the body only climbs to its sailing depth)
-                    m.steer(new Vec3(m.getX(), y, m.getZ()), 1.0, 4.0F);
+                    m.steer(new Vec3(m.getX(), y, m.getZ()), 2.0, 4.0F);
                     if (now - phaseStart >= m.species().duration("remontee") * 20.0F) {
                         phase = 1;
                     }
                 }
                 case 1 -> {
                     m.motion = "navigation";
-                    m.steer(new Vec3(shelter.x, y, shelter.z), 1.2, 3.0F);
+                    m.steer(new Vec3(shelter.x, y, shelter.z), 2.4, 3.0F);
                     if (new Vec3(shelter.x - m.getX(), 0, shelter.z - m.getZ()).length() < 1.5) {
                         phase = 2;
                     }
@@ -882,7 +882,7 @@ public final class RegolithBrain {
                 case 2 -> {
                     // in the cove until morning, the sail at the surface
                     m.motion = "navigation";
-                    m.steer(new Vec3(shelter.x, y, shelter.z), 0.3, 2.0F);
+                    m.steer(new Vec3(shelter.x, y, shelter.z), 0.6, 2.0F);
                     if (!evening()) {
                         phase = 3;
                     }
@@ -991,7 +991,7 @@ public final class RegolithBrain {
         public void start() {
             phase = 0;
             phaseStart = m.level().getGameTime();
-            cruiseUntil = phaseStart + 600 + m.getRandom().nextInt(1200);
+            cruiseUntil = phaseStart + 300 + m.getRandom().nextInt(600);
             way = null;
         }
 
@@ -1060,7 +1060,7 @@ public final class RegolithBrain {
                         }
                     }
                     float before = m.getYRot();
-                    m.steer(way, 1.4, 1.5F);
+                    m.steer(way, 2.8, 1.5F);
                     if (!m.busy()) {
                         m.motion = Math.abs(Mth.wrapDegrees(m.yawTo(way) - before)) > 20.0F ? "virage" : null;
                     }
@@ -1074,7 +1074,7 @@ public final class RegolithBrain {
                 case 1 -> {
                     // remontee: the crests break the surface
                     Vec3 up = m.position().add(Vec3.directionFromRotation(0.0F, m.getYRot()).scale(2.0));
-                    m.steer(new Vec3(up.x, surfaceY() - 1.3, up.z), 1.2, 1.5F);
+                    m.steer(new Vec3(up.x, surfaceY() - 1.0, up.z), 2.4, 1.5F);
                     if (t >= s.duration("remontee")) {
                         phase = 2;
                         phaseStart = now;
@@ -1082,7 +1082,7 @@ public final class RegolithBrain {
                     }
                 }
                 case 2 -> {
-                    m.steer(new Vec3(m.getX(), surfaceY() - 1.3, m.getZ()), 0.3, 1.0F);
+                    m.steer(new Vec3(m.getX(), surfaceY() - 1.0, m.getZ()), 0.6, 1.0F);
                     if (t >= s.duration("veille-surface")) {
                         phase = 3;
                         phaseStart = now;
@@ -1092,7 +1092,7 @@ public final class RegolithBrain {
                     }
                 }
                 case 3 -> {
-                    m.steer(new Vec3(m.getX(), surfaceY() - 1.3, m.getZ()), 0.3, 1.0F);
+                    m.steer(new Vec3(m.getX(), surfaceY() - 1.0, m.getZ()), 0.6, 1.0F);
                     if (!blown && t >= 0.8F) {
                         blown = true;
                         blow();
@@ -1106,7 +1106,7 @@ public final class RegolithBrain {
                 }
                 case 4 -> {
                     Vec3 ahead = m.position().add(Vec3.directionFromRotation(0.0F, m.getYRot()).scale(4.0));
-                    m.steer(new Vec3(ahead.x, surfaceY() - 1.3, ahead.z), 1.0, 1.0F);
+                    m.steer(new Vec3(ahead.x, surfaceY() - 1.0, ahead.z), 2.0, 1.0F);
                     if (t >= s.duration("sillage")) {
                         phase = 5;
                         phaseStart = now;
@@ -1115,7 +1115,7 @@ public final class RegolithBrain {
                 }
                 case 5 -> {
                     Vec3 down = m.position().add(Vec3.directionFromRotation(0.0F, m.getYRot()).scale(4.0));
-                    m.steer(new Vec3(down.x, surfaceY() - 6.0, down.z), 1.4, 1.5F);
+                    m.steer(new Vec3(down.x, surfaceY() - 6.0, down.z), 2.8, 1.5F);
                     if (t >= Math.max(s.duration("plongeon"), s.duration("evitement"))) {
                         phase = 0;
                         phaseStart = now;
@@ -1134,7 +1134,7 @@ public final class RegolithBrain {
                 return;
             }
             Vec3 vent = m.fxWorld(new float[]{0.0F, 1.22F, 2.63F, 0.0F, 1.0F, 0.0F}, m.getYRot())[0];
-            if (water(level, BlockPos.containing(vent))) {
+            if (water(level, BlockPos.containing(vent.add(0.0, 0.3, 0.0)))) {
                 return;
             }
             level.sendParticles(ParticleTypes.CLOUD, vent.x, vent.y + 0.5, vent.z, 30, 0.25, 1.2, 0.25, 0.08);

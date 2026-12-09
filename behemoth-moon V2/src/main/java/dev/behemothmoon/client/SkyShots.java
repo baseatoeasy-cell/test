@@ -1242,7 +1242,7 @@ public final class SkyShots {
         java.util.List<String[]> shown = new java.util.ArrayList<>(); // {entity id, species (variant) id, summon NBT}
         String only = System.getProperty("behemothmoon.skyshots.only", "");
         for (String id : dev.behemothmoon.registry.ModCreatures.TYPES.keySet()) {
-            if (!only.isEmpty() && !java.util.Arrays.asList(only.split(",")).contains(id)) {
+            if (!only.isEmpty() && !java.util.Arrays.asList(only.split("[,+]")).contains(id)) {
                 continue;
             }
             dev.behemothmoon.creature.CreatureSpecies b = dev.behemothmoon.creature.CreatureSpecies.get(id);

@@ -43,6 +43,11 @@ public final class RegolithLife {
                 continue;
             }
             RandomSource r = level.random;
+            // the Behemoth's beasts (sheet 02: the trio at night only on the islands, the burrowers in the caves)
+            if (r.nextInt(3) == 0 && level.getDifficulty() != net.minecraft.world.Difficulty.PEACEFUL) {
+                behemoths(level, player, r);
+                continue;
+            }
             switch (r.nextInt(8)) {
                 case 0, 1 -> picores(level, player, r);
                 case 2, 3 -> retournes(level, player, r);
@@ -324,5 +329,92 @@ public final class RegolithLife {
                 return;
             }
         }
+    }
+
+    private static int aroundType(ServerLevel level, BlockPos at, EntityType<?> type, double r) {
+        return level.getEntities(type, new net.minecraft.world.phys.AABB(at).inflate(r), e -> true).size();
+    }
+
+    /**
+     * The six beasts of the Behemoth already in the mod, where sheet 02 puts them in the Mers de Regolithe: Stalkers
+     * (2-3) and, rarely, a Ravager (it breaks into its minions when it dies) on the islands' firm ground at night only;
+     * a Burrower in the islands' caves; a Deep Burrower in the deep caves (its fragments come from it). Not in the
+     * Overworld, no change to the Behemoth Moon's own spawns.
+     */
+    private static void behemoths(ServerLevel level, ServerPlayer p, RandomSource r) {
+        boolean underground = p.getY() < level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, p.getBlockX(), p.getBlockZ()) - 8;
+        if (underground) {
+            boolean deep = p.getY() < 0;
+            EntityType<?> type = deep ? dev.behemothmoon.registry.ModEntities.BEHEMOTH_DEEP_BURROWER.get() : dev.behemothmoon.registry.ModEntities.BEHEMOTH_BURROWER.get();
+            if (aroundType(level, p.blockPosition(), type, 64) >= (deep ? 1 : 2) || r.nextInt(3) != 0) {
+                return;
+            }
+            for (int t = 0; t < 24; t++) {
+                BlockPos c = column(p, r, 16, 32).atY(p.getBlockY() + r.nextInt(17) - 8);
+                if (!seas(level, c) || !level.getBlockState(c).isAir()) {
+                    continue;
+                }
+                BlockPos q = c;
+                for (int d = 0; d < 10 && level.getBlockState(q.below()).getCollisionShape(level, q.below()).isEmpty(); d++) {
+                    q = q.below();
+                }
+                if (level.getBrightness(net.minecraft.world.level.LightLayer.SKY, q) > 0 || !level.getBlockState(q.below()).isFaceSturdy(level, q.below(), Direction.UP)
+                        || !level.getFluidState(q).isEmpty()) {
+                    continue;
+                }
+                mob(level, type, q, r);
+                return;
+            }
+            return;
+        }
+        if (!level.isNight()) {
+            return;
+        }
+        boolean ravager = r.nextInt(6) == 0;
+        EntityType<?> type = ravager ? dev.behemothmoon.registry.ModEntities.BEHEMOTH_RAVAGER.get() : dev.behemothmoon.registry.ModEntities.BEHEMOTH_STALKER.get();
+        if (aroundType(level, p.blockPosition(), type, ravager ? 128 : 64) >= (ravager ? 1 : 4)) {
+            return;
+        }
+        for (int t = 0; t < 16; t++) {
+            BlockPos c = column(p, r, 24, 48);
+            if (!seas(level, c)) {
+                continue;
+            }
+            int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, c.getX(), c.getZ());
+            BlockPos at = new BlockPos(c.getX(), y, c.getZ());
+            if (!level.getFluidState(at).isEmpty() || !level.getFluidState(at.below()).isEmpty() || level.getBlockState(at.below()).is(BlockTags.LEAVES)
+                    || !level.getBlockState(at.below()).isFaceSturdy(level, at.below(), Direction.UP)) {
+                continue;
+            }
+            int n = ravager ? 1 : 2 + r.nextInt(2);
+            for (int i = 0; i < n; i++) {
+                BlockPos q = i == 0 ? at : new BlockPos(at.getX() + r.nextInt(5) - 2, 0, at.getZ() + r.nextInt(5) - 2);
+                if (i > 0) {
+                    q = q.atY(level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, q.getX(), q.getZ()));
+                    if (!level.getFluidState(q).isEmpty() || !level.getFluidState(q.below()).isEmpty()) {
+                        continue;
+                    }
+                }
+                mob(level, type, q, r);
+            }
+            return;
+        }
+    }
+
+    private static void mob(ServerLevel level, EntityType<?> type, BlockPos at, RandomSource r) {
+        var e = type.create(level);
+        if (!(e instanceof net.minecraft.world.entity.Mob mob)) {
+            if (e != null) {
+                e.discard();
+            }
+            return;
+        }
+        mob.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, r.nextFloat() * 360.0F, 0.0F);
+        if (!level.noCollision(mob)) {
+            mob.discard();
+            return;
+        }
+        mob.finalizeSpawn(level, level.getCurrentDifficultyAt(at), MobSpawnType.NATURAL, null, null);
+        level.addFreshEntity(mob);
     }
 }
