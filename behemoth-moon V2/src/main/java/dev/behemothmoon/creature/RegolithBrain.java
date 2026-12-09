@@ -357,7 +357,13 @@ public final class RegolithBrain {
 
         WolfWarnGoal(BehemoonCreature m) {
             this.m = m;
-            setFlags(EnumSet.of(Flag.LOOK));
+            // it stops and stares while it growls (CI 2.22.0: wandering off, it let the intruder come within 2 blocks unbitten)
+            setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
+        }
+
+        @Override
+        public void start() {
+            m.getNavigation().stop();
         }
 
         @Override
@@ -370,7 +376,7 @@ public final class RegolithBrain {
                 return false;
             }
             long now = m.level().getGameTime();
-            if (who != null && who == p && now - warned > 30 && now - warned < 400 && p.distanceTo(m) < 3.0F) {
+            if (who != null && who == p && now - warned > 30 && now - warned < 400 && p.distanceTo(m) < 3.5F) {
                 m.setTarget(p);
                 for (BehemoonCreature mate : CreatureBrain.mates(m, 12.0)) {
                     if (mate.getTarget() == null) {
@@ -392,12 +398,22 @@ public final class RegolithBrain {
         public void tick() {
             if (who != null) {
                 m.getLookControl().setLookAt(who, 30.0F, 30.0F);
+                if (who.distanceTo(m) < 3.5F && !who.isShiftKeyDown() && m.level().getGameTime() - warned > 30) {
+                    // it held its ground and the intruder kept coming: the pack bites
+                    m.setTarget(who);
+                    for (BehemoonCreature mate : CreatureBrain.mates(m, 12.0)) {
+                        if (mate.getTarget() == null) {
+                            mate.setTarget(who);
+                        }
+                    }
+                }
             }
         }
 
         @Override
         public boolean canContinueToUse() {
-            return who != null && who.isAlive() && m.level().getGameTime() - warned < 60 && m.getTarget() == null;
+            return who != null && who.isAlive() && m.level().getGameTime() - warned < 100 && m.getTarget() == null
+                    && who.distanceTo(m) < 8.0F;
         }
     }
 
