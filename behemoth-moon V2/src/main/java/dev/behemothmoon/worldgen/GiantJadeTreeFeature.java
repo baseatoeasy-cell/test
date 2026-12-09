@@ -392,8 +392,8 @@ public class GiantJadeTreeFeature extends Feature<NoneFeatureConfiguration> {
                     break;
                 }
             }
-        } catch (RuntimeException ex) {
-            dev.behemothmoon.BehemothMoon.LOGGER.warn("Behemoth Moon: no dragon in the den at {}", origin, ex);
+        } catch (RuntimeException failure) {
+            dev.behemothmoon.BehemothMoon.LOGGER.warn("Behemoth Moon: no dragon in the den at {}", origin, failure);
         }
     }
 
