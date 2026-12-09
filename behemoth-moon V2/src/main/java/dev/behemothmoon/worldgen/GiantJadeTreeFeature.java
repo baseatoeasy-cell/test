@@ -237,44 +237,130 @@ public class GiantJadeTreeFeature extends Feature<NoneFeatureConfiguration> {
                 level.setBlock(q, root, 2);
             }
         }
-        // the tunnel: 6 wide, 6 high, from the far end of the chamber up to the surface
-        double s0 = ra * 0.7, s1 = s0 + 14.0;
-        for (double st = s0; st <= s1; st += 0.35) {
-            double k = (st - s0) / (s1 - s0);
-            int fy = floorY + (int) Math.round(k * 10.0);
-            for (double w = -3.0; w <= 3.0; w += 0.5) {
-                BlockPos col = BlockPos.containing(cx + dx * st - dz * w, fy, cz + dz * st + dx * w);
-                if (!inReach.test(col)) {
-                    continue;
-                }
-                for (int y = fy; y < fy + height; y++) {
-                    BlockPos q = new BlockPos(col.getX(), y, col.getZ());
-                    if (!level.getBlockState(q).is(BlockTags.LOGS)) {
+        // v2.21.1 (Alexandre: "on voit les marches de très loin", it must look dug by the dragon) - the tunnel is a
+        // burrow: a round bore of about 6 blocks, uneven, bending a little, climbing from the chamber's far end to the
+        // surface under a crust of earth; it only opens to the sky at its mouth, an oval hole with the spoil heaped
+        // on both sides and a root arching over it.
+        double bend = (random.nextDouble() - 0.5) * 5.0;
+        double ph1 = random.nextDouble() * 6.3, ph2 = random.nextDouble() * 6.3;
+        double s0 = ra * 0.6, len = 13.0;
+        double ax0 = cx + dx * s0, az0 = cz + dz * s0;
+        double ex = ax0 + dx * len, ez = az0 + dz * len;
+        int exitGround = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG, (int) Math.floor(ex), (int) Math.floor(ez));
+        double y0 = floorY + 2.6, y1 = exitGround + 0.8;
+        BlockState soil = BehemoonBlocks.SELENIAN_SOIL.get().defaultBlockState();
+        java.util.Set<BlockPos> floor = new java.util.HashSet<>();
+        double mouthFrom = Double.MAX_VALUE;
+        for (double st = 0.0; st <= len; st += 0.3) {
+            double k = st / len;
+            // gentle out of the chamber, steepest at the end (about 45 degrees): the mouth stays short
+            double sm = Math.pow(k, 1.6);
+            double side = Math.sin(k * Math.PI) * bend;
+            double px = ax0 + dx * st - dz * side, pz = az0 + dz * st + dx * side;
+            double py = Mth.lerp(sm, y0, y1);
+            double r = 3.0 + 0.45 * Math.sin(st * 0.9 + ph1) + 0.3 * Math.sin(st * 2.3 + ph2);
+            int ir2 = (int) Math.ceil(r) + 1;
+            for (int ox = -ir2; ox <= ir2; ox++) {
+                for (int oz = -ir2; oz <= ir2; oz++) {
+                    for (int oy = -ir2; oy <= ir2; oy++) {
+                        BlockPos q = BlockPos.containing(px + ox, py + oy, pz + oz);
+                        if (!inReach.test(q)) {
+                            continue;
+                        }
+                        double qx = q.getX() + 0.5 - px, qy = q.getY() + 0.5 - py, qz = q.getZ() + 0.5 - pz;
+                        // a bore a little wider than high, its floor flattened for the dragon's feet
+                        if (qx * qx / (r * r * 1.1) + qy * qy / (r * r * 0.9) + qz * qz / (r * r * 1.1) >= 1.0 || qy < -2.2) {
+                            continue;
+                        }
+                        int top = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG, q.getX(), q.getZ()) - 1;
+                        boolean mouth = py + 2.0 > top - 1;
+                        if (mouth) {
+                            mouthFrom = Math.min(mouthFrom, st);
+                        }
+                        // under a crust of earth (two blocks) until the mouth
+                        if (!mouth && q.getY() >= top - 1) {
+                            continue;
+                        }
+                        BlockState here = level.getBlockState(q);
+                        double fromTrunk = Math.hypot(q.getX() + 0.5 - origin.getX() - 0.5, q.getZ() + 0.5 - origin.getZ() - 0.5);
+                        // the roots it dug through are cut; the trunk is not
+                        if (here.isAir() || here.is(BlockTags.LOGS) && fromTrunk < base + 2.0) {
+                            continue;
+                        }
                         level.setBlock(q, air, 2);
+                        if (qy < -1.2) {
+                            floor.add(q.below());
+                        }
                     }
-                }
-                BlockPos under = col.below();
-                if (level.getBlockState(under).isAir() || !level.getFluidState(under).isEmpty()) {
-                    level.setBlock(under, moss, 2);
-                } else if (level.getBlockState(under).is(BlockTags.DIRT)) {
-                    level.setBlock(under, moss, 2);
                 }
             }
         }
-        // nothing left floating above the mouth of the tunnel
-        for (double st = s0; st <= s1 + 2.0; st += 0.5) {
-            for (double w = -4.0; w <= 4.0; w += 0.5) {
-                BlockPos col = BlockPos.containing(cx + dx * st - dz * w, origin.getY(), cz + dz * st + dx * w);
+        // the floor: jade moss inside, trodden earth toward the mouth
+        for (BlockPos f : floor) {
+            BlockState st2 = level.getBlockState(f);
+            if (!st2.isAir() && level.getBlockState(f.above()).isAir() && !st2.is(BlockTags.LOGS)) {
+                boolean open = level.canSeeSkyFromBelowWater(f.above());
+                level.setBlock(f, open ? soil : moss, 2);
+            }
+        }
+        // nothing left floating around the mouth (tufts, flowers, a block of earth over the void)
+        for (int ox = -6; ox <= 6; ox++) {
+            for (int oz = -6; oz <= 6; oz++) {
+                BlockPos col = BlockPos.containing(ex + ox, exitGround, ez + oz);
                 if (!inReach.test(col)) {
                     continue;
                 }
-                for (int y = origin.getY() + 3; y >= floorY; y--) {
+                for (int y = exitGround + 3; y >= floorY; y--) {
                     BlockPos q = new BlockPos(col.getX(), y, col.getZ());
                     BlockState st2 = level.getBlockState(q);
-                    if (!st2.isAir() && !st2.is(BlockTags.LOGS) && level.getBlockState(q.below()).isAir()
-                            && level.canSeeSkyFromBelowWater(q.above())) {
+                    if (st2.isAir() || st2.is(BlockTags.LOGS) || !level.getBlockState(q.below()).isAir()) {
+                        continue;
+                    }
+                    int open = 0;
+                    for (net.minecraft.core.Direction d : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+                        if (level.getBlockState(q.relative(d)).isAir()) {
+                            open++;
+                        }
+                    }
+                    // a tuft or a flower over the void, or a lump of earth hanging alone; the crust stays
+                    if (st2.canBeReplaced() || open >= 3) {
                         level.setBlock(q, air, 2);
                     }
+                }
+            }
+        }
+        // the spoil: heaps of dug earth on both sides of the mouth, lower toward the outside
+        for (int sgn = -1; sgn <= 1; sgn += 2) {
+            double hx = ex - dx * 1.5 - dz * sgn * 4.2, hz = ez - dz * 1.5 + dx * sgn * 4.2;
+            for (int ox = -3; ox <= 3; ox++) {
+                for (int oz = -3; oz <= 3; oz++) {
+                    double d2 = (ox * ox + oz * oz) / 9.0 + random.nextDouble() * 0.25;
+                    if (d2 >= 1.0) {
+                        continue;
+                    }
+                    int x = (int) Math.floor(hx) + ox, z = (int) Math.floor(hz) + oz;
+                    int h = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG, x, z);
+                    BlockPos q = new BlockPos(x, h, z);
+                    if (!inReach.test(q) || !level.getBlockState(q.below()).is(BlockTags.DIRT)) {
+                        continue;
+                    }
+                    level.setBlock(q.below(), soil, 2);
+                    if (d2 < 0.45 && level.getBlockState(q).canBeReplaced()) {
+                        level.setBlock(q, soil, 2);
+                    }
+                }
+            }
+        }
+        // a root arching over the mouth, from one bank to the other
+        {
+            double mx = ex - dx * 2.0, mz = ez - dz * 2.0;
+            for (double t = 0.0; t <= 1.0; t += 0.05) {
+                double w = (t - 0.5) * 9.0;
+                double h = Math.sin(t * Math.PI) * 2.4;
+                BlockPos q = BlockPos.containing(mx - dz * w, exitGround + h - 0.4, mz + dx * w);
+                if (inReach.test(q) && level.getBlockState(q).canBeReplaced() || inReach.test(q) && level.getBlockState(q).isAir()) {
+                    level.setBlock(q, root.setValue(net.minecraft.world.level.block.RotatedPillarBlock.AXIS,
+                            Math.abs(dx) > Math.abs(dz) ? net.minecraft.core.Direction.Axis.Z : net.minecraft.core.Direction.Axis.X), 2);
                 }
             }
         }

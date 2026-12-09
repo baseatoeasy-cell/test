@@ -11,6 +11,7 @@ import dev.behemothmoon.farm.OrgeBlock;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.BowlFoodItem;
@@ -51,20 +52,38 @@ public final class ValeFarm {
         return new FoodProperties.Builder().nutrition(hunger).saturationMod(saturation).meat().build();
     }
 
+    /**
+     * v2.21.1 (Alexandre: the Vale's food must be worth more than the Overworld's): more filling, and a short, useful
+     * effect when eaten (shown in the tooltip and in JEI).
+     */
+    private static FoodProperties fed(int hunger, float saturation, boolean meat, Object... effects) {
+        FoodProperties.Builder b = new FoodProperties.Builder().nutrition(hunger).saturationMod(saturation);
+        if (meat) {
+            b.meat();
+        }
+        for (int i = 0; i < effects.length; i += 2) {
+            net.minecraft.world.effect.MobEffect e = (net.minecraft.world.effect.MobEffect) effects[i];
+            int ticks = (Integer) effects[i + 1];
+            b.effect(() -> new net.minecraft.world.effect.MobEffectInstance(e, ticks, 0), 1.0F);
+        }
+        return b.build();
+    }
+
     // ---------------------------------------------------------------- crops
     public static final RegistryObject<Block> ORGE_CULTURE = BLOCKS.register("orge_ilun_culture",
             () -> new OrgeBlock(crop(), () -> ValeFarm.GRAINES_ORGE.get()));
     public static final RegistryObject<Item> GRAINES_ORGE = ITEMS.register("graines_orge_ilun",
             () -> new ItemNameBlockItem(ORGE_CULTURE.get(), new Item.Properties()));
     public static final RegistryObject<Item> ORGE = ITEMS.register("orge_ilun", () -> new Item(new Item.Properties()));
-    public static final RegistryObject<Item> PAIN = ITEMS.register("pain_ilun", () -> new Item(new Item.Properties().food(food(6, 0.6F))));
+    public static final RegistryObject<Item> PAIN = ITEMS.register("pain_ilun", () -> new Item(new Item.Properties().food(fed(7, 0.75F, false, MobEffects.DIG_SPEED, 900))));
     public static final RegistryObject<Item> FOURRAGE = ITEMS.register("fourrage_val", () -> new Item(new Item.Properties()));
 
     public static final RegistryObject<Block> NAVET_CULTURE = BLOCKS.register("navet_nacre_culture",
             () -> new Age3CropBlock(crop(), () -> ValeFarm.NAVET.get()));
     public static final RegistryObject<Item> NAVET = ITEMS.register("navet_nacre",
-            () -> new ItemNameBlockItem(NAVET_CULTURE.get(), new Item.Properties().food(food(2, 0.2F))));
-    public static final RegistryObject<Item> NAVET_ROTI = ITEMS.register("navet_nacre_roti", () -> new Item(new Item.Properties().food(food(5, 0.6F))));
+            () -> new ItemNameBlockItem(NAVET_CULTURE.get(), new Item.Properties().food(food(3, 0.4F))));
+    public static final RegistryObject<Item> NAVET_ROTI = ITEMS.register("navet_nacre_roti",
+            () -> new Item(new Item.Properties().food(fed(7, 0.7F, false, MobEffects.ABSORPTION, 1200))));
 
     public static final RegistryObject<Block> FEVE_HAUT = BLOCKS.register("feve_treille_haut",
             () -> new FeveTopBlock(crop().noLootTable()));
@@ -74,7 +93,7 @@ public final class ValeFarm {
             () -> new FeveSeedItem(FEVE_CULTURE.get(), new Item.Properties()));
     public static final RegistryObject<Item> GOUSSE = ITEMS.register("gousse_treille", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> RAGOUT = ITEMS.register("ragout_treille",
-            () -> new BowlFoodItem(new Item.Properties().stacksTo(1).food(food(7, 0.65F))));
+            () -> new BowlFoodItem(new Item.Properties().stacksTo(1).food(fed(11, 0.8F, false, MobEffects.REGENERATION, 200, MobEffects.DAMAGE_RESISTANCE, 600))));
 
     public static final RegistryObject<Block> MELON = BLOCKS.register("melon_lanterne",
             () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GREEN).strength(1.0F).sound(SoundType.WOOD)
@@ -87,11 +106,12 @@ public final class ValeFarm {
             () -> new ItemNameBlockItem(MELON_TIGE.get(), new Item.Properties()));
     public static final RegistryObject<Item> MELON_ITEM = ITEMS.register("melon_lanterne", () -> new BlockItem(MELON.get(), new Item.Properties()));
     public static final RegistryObject<Item> TRANCHE_MELON = ITEMS.register("tranche_melon_lanterne",
-            () -> new Item(new Item.Properties().food(food(3, 0.25F))));
+            () -> new Item(new Item.Properties().food(fed(3, 0.4F, false, MobEffects.NIGHT_VISION, 400))));
 
     // ---------------------------------------------------------------- Valcorne
     public static final RegistryObject<Item> VIANDE_CRUE = ITEMS.register("viande_valcorne_crue", () -> new Item(new Item.Properties().food(meat(3, 0.3F))));
-    public static final RegistryObject<Item> VIANDE_CUITE = ITEMS.register("viande_valcorne_cuite", () -> new Item(new Item.Properties().food(meat(8, 0.8F))));
+    public static final RegistryObject<Item> VIANDE_CUITE = ITEMS.register("viande_valcorne_cuite",
+            () -> new Item(new Item.Properties().food(fed(9, 0.9F, true, MobEffects.DAMAGE_BOOST, 600))));
     public static final RegistryObject<Item> PEAU = ITEMS.register("peau_valcorne", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> RAMURE = ITEMS.register("ramure_valcorne", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> CRINIERE = ITEMS.register("criniere_valcorne", () -> new Item(new Item.Properties()));
@@ -99,15 +119,15 @@ public final class ValeFarm {
 
     // ---------------------------------------------------------------- fishing (sheet 04)
     public static final RegistryObject<Item> POISSON_JADE_CRU = ITEMS.register("poisson_jade_cru", () -> new Item(new Item.Properties().food(food(2, 0.2F))));
-    public static final RegistryObject<Item> POISSON_JADE_CUIT = ITEMS.register("poisson_jade_cuit", () -> new Item(new Item.Properties().food(food(5, 0.6F))));
+    public static final RegistryObject<Item> POISSON_JADE_CUIT = ITEMS.register("poisson_jade_cuit", () -> new Item(new Item.Properties().food(fed(6, 0.7F, false, MobEffects.DOLPHINS_GRACE, 400))));
     public static final RegistryObject<Item> DEUX_RAMES_CRU = ITEMS.register("deux_rames_cru", () -> new Item(new Item.Properties().food(food(2, 0.2F))));
-    public static final RegistryObject<Item> DEUX_RAMES_CUIT = ITEMS.register("deux_rames_cuit", () -> new Item(new Item.Properties().food(food(4, 0.5F))));
+    public static final RegistryObject<Item> DEUX_RAMES_CUIT = ITEMS.register("deux_rames_cuit", () -> new Item(new Item.Properties().food(fed(5, 0.65F, false, MobEffects.WATER_BREATHING, 600))));
     public static final RegistryObject<Item> GOUJON_CRU = ITEMS.register("goujon_fronde_cru", () -> new Item(new Item.Properties().food(food(1, 0.1F))));
-    public static final RegistryObject<Item> GOUJON_CUIT = ITEMS.register("goujon_fronde_cuit", () -> new Item(new Item.Properties().food(food(3, 0.4F))));
+    public static final RegistryObject<Item> GOUJON_CUIT = ITEMS.register("goujon_fronde_cuit", () -> new Item(new Item.Properties().food(fed(4, 0.6F, false, MobEffects.MOVEMENT_SPEED, 400))));
     public static final RegistryObject<Item> TRUITE_CRU = ITEMS.register("truite_ilun_cru", () -> new Item(new Item.Properties().food(food(3, 0.25F))));
-    public static final RegistryObject<Item> TRUITE_CUIT = ITEMS.register("truite_ilun_cuit", () -> new Item(new Item.Properties().food(food(6, 0.65F))));
+    public static final RegistryObject<Item> TRUITE_CUIT = ITEMS.register("truite_ilun_cuit", () -> new Item(new Item.Properties().food(fed(7, 0.8F, false, MobEffects.JUMP, 600))));
     public static final RegistryObject<Item> ANGUILLE_CRU = ITEMS.register("anguille_racines_cru", () -> new Item(new Item.Properties().food(food(2, 0.25F))));
-    public static final RegistryObject<Item> ANGUILLE_CUIT = ITEMS.register("anguille_racines_cuit", () -> new Item(new Item.Properties().food(food(6, 0.7F))));
+    public static final RegistryObject<Item> ANGUILLE_CUIT = ITEMS.register("anguille_racines_cuit", () -> new Item(new Item.Properties().food(fed(7, 0.8F, false, MobEffects.REGENERATION, 120))));
 
     // ---------------------------------------------------------------- the wildlife's goods (sheet 05)
     public static final RegistryObject<Item> POLLEN = ITEMS.register("pollen_jade", () -> new dev.behemothmoon.farm.FaunaItems.Pollen(new Item.Properties()));
@@ -142,7 +162,8 @@ public final class ValeFarm {
 
     // the Fronde lumineuse dried, as the kelp: a snack, and a block that burns long
     public static final RegistryObject<Item> FRONDE_SECHEE = ITEMS.register("fronde_sechee",
-            () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(1).saturationMod(0.3F).fast().build())));
+            () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationMod(0.4F).fast()
+                    .effect(() -> new net.minecraft.world.effect.MobEffectInstance(MobEffects.WATER_BREATHING, 200, 0), 1.0F).build())));
     public static final RegistryObject<Block> BLOC_FRONDES = BLOCKS.register("bloc_frondes_sechees",
             () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(0.5F, 2.5F).sound(SoundType.GRASS)
                     .lightLevel(st -> 2)));

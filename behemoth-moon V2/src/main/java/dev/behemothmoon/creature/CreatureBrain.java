@@ -75,9 +75,13 @@ public final class CreatureBrain {
                 targets.addGoal(1, new HurtByTargetGoal(m) {
                     @Override
                     public boolean canUse() {
-                        return m.getHealth() > m.getMaxHealth() * 0.4F && super.canUse();
+                        return m.getHealth() > m.getMaxHealth() * 0.25F && super.canUse();
                     }
                 });
+                // v2.21.1 (Alexandre: the beasts that can fight are aggressive here): a player within 10 blocks is
+                // stalked and attacked (feule, then coup-de-patte); it breaks off under a quarter of its health
+                targets.addGoal(2, new net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal<>(m, Player.class, 10, true, false,
+                        p -> p.distanceTo(m) < 10.0F && m.getHealth() > m.getMaxHealth() * 0.25F && !dragonNear(m, 16.0)));
             }
             case "dragon_de_jade" -> {
                 goals.addGoal(1, new DragonAttackGoal(m));
@@ -783,7 +787,7 @@ public final class CreatureBrain {
             double d = m.distanceTo(t);
             if (d > reach) {
                 m.fleeing = true;
-                if (m.getNavigation().isDone() || now % 10 == 0) {
+                if (m.getNavigation().isDone() || now % 10 < 2) {
                     m.getNavigation().moveTo(t, m.runModifier());
                 }
                 return;
@@ -955,7 +959,7 @@ public final class CreatureBrain {
                 return;
             }
             if (lead != null) {
-                if (m.getNavigation().isDone() || m.level().getGameTime() % 10 == 0) {
+                if (m.getNavigation().isDone() || m.level().getGameTime() % 10 < 2) {
                     m.getNavigation().moveTo(lead, lead.distanceTo(m) > 10.0F ? m.runModifier() : m.walkModifier());
                 }
             } else if (m.getNavigation().isDone()) {
@@ -1051,7 +1055,7 @@ public final class CreatureBrain {
             switch (phase) {
                 case 0 -> {
                     if (d > 5.0) {
-                        if (m.getNavigation().isDone() || now % 10 == 0) {
+                        if (m.getNavigation().isDone() || now % 10 < 2) {
                             m.getNavigation().moveTo(prey, m.modifierFor(0.6F));
                         }
                     } else {
@@ -1092,7 +1096,11 @@ public final class CreatureBrain {
 
     // ------------------------------------------------------------------ Dragon de jade
 
-    /** It tolerates the edge of its territory; closer, it turns and warns; after two warnings it fights. */
+    /**
+     * It tolerates the edge of its territory; closer, it turns and warns; after two warnings it fights. v2.21.1
+     * (Alexandre: the hardest dimension, the beasts that can fight must be dangerous): one warning only, from 16
+     * blocks; whoever comes within 12 after it, or within 6 at once, is attacked.
+     */
     static final class TerritoryGoal extends Goal {
         private final BehemoonCreature m;
         private int warnings;
@@ -1104,12 +1112,12 @@ public final class CreatureBrain {
 
         @Override
         public boolean canUse() {
-            return m.getTarget() == null && !m.airborne() && m.level().getGameTime() % 10 == 0 && player(m, 14.0) != null;
+            return m.getTarget() == null && !m.airborne() && m.level().getGameTime() % 10 < 2 && player(m, 18.0) != null;
         }
 
         @Override
         public void start() {
-            Player p = player(m, 14.0);
+            Player p = player(m, 18.0);
             long now = m.level().getGameTime();
             if (p == null) {
                 return;
@@ -1117,11 +1125,12 @@ public final class CreatureBrain {
             if (now - lastWarn > 600) {
                 warnings = 0;
             }
-            if (warnings >= 2 && p.distanceTo(m) < 9.0F && now - lastWarn > 50) {
+            float d = p.distanceTo(m);
+            if (d < 6.0F || warnings >= 1 && d < 12.0F && now - lastWarn > 40) {
                 m.setTarget(p);
                 return;
             }
-            if (!m.busy() && now - lastWarn > 100 && p.distanceTo(m) < 12.0F) {
+            if (!m.busy() && now - lastWarn > 80 && d < 16.0F) {
                 if (m.clip().equals("sommeil")) {
                     m.perform(0, m.yawTo(p.position()), "reveil", "se-releve", "avertissement");
                 } else {
@@ -1141,7 +1150,7 @@ public final class CreatureBrain {
     /**
      * Its two attacks from the sheet and Effets-et-evenements.json: the jade breath (cone of 12 blocks, half-angle 14
      * degrees, from 1.04 s to 2.76 s, a contact every 6 ticks) and the crystal wave (six columns from 4.38 to 16 blocks,
-     * the direction locked at the start). Chases up to 28 blocks around its anchor, then goes back.
+     * the direction locked at the start). Chases up to 40 blocks around its anchor (28 before v2.21.1), then goes back.
      */
     static final class DragonAttackGoal extends Goal {
         private static final float[][] ZONES = {
@@ -1172,7 +1181,7 @@ public final class CreatureBrain {
             if (!attack.isEmpty()) {
                 return true;
             }
-            return canUse() && t != null && (m.home == null || t.position().distanceTo(Vec3.atCenterOf(m.home)) < 28.0);
+            return canUse() && t != null && (m.home == null || t.position().distanceTo(Vec3.atCenterOf(m.home)) < 40.0); // v2.21.1: 40 (28 before)
         }
 
         @Override
@@ -1253,7 +1262,7 @@ public final class CreatureBrain {
                 return;
             }
             if (d > 4.5 || !m.hasLineOfSight(t)) {
-                if (m.getNavigation().isDone() || now % 20 == 0) {
+                if (m.getNavigation().isDone() || now % 20 < 2) {
                     m.getNavigation().moveTo(t, m.walkModifier() * 1.6);
                 }
             } else {
@@ -1853,7 +1862,7 @@ public final class CreatureBrain {
 
         @Override
         public void tick() {
-            if (m.level().getGameTime() % 10 == 0) {
+            if (m.level().getGameTime() % 10 < 2) {
                 Vec3 offset = new Vec3((m.getId() % 5 - 2) * 0.7, (m.getId() % 3 - 1) * 0.4, ((m.getId() / 5) % 5 - 2) * 0.7);
                 Vec3 p = lead.position().add(offset);
                 m.getNavigation().moveTo(p.x, p.y, p.z, lead.distanceTo(m) > 6.0F ? m.runModifier() : m.walkModifier());

@@ -181,36 +181,53 @@ public final class FaunaGoods {
                     }
                 }
             }
-            case "dragon_de_jade" -> {
-                // the moult: getting up calm after a rest
-                if (clip.equals("se-releve") && prev < 1.5F && now >= 1.5F && time - m.lastAlarm > 1200 && m.getTarget() == null) {
-                    if (m.goodsNext[0] == 0L) {
-                        m.goodsNext[0] = time;
-                    }
-                    if (time >= m.goodsNext[0]) {
-                        m.goodsNext[0] = time + 48000L;
-                        m.spawnAtLocation(new ItemStack(ValeFarm.ECAILLE.get(), 2));
-                    }
-                }
-            }
+            // v2.21.1 (Alexandre): no more scales lying about - only an axe of Behemoon on the dragon, or its death
             default -> {
             }
         }
     }
 
-    /** The first victory over the dragon of a territory gives one scale (once for the world, whoever wins it). */
+    /**
+     * v2.21.1 - the Jade Dragon's scales (Alexandre: only by an axe of the dimension on the dragon, or by killing it):
+     * on its death, 3 to 5 scales and one more per level of Looting.
+     */
     @SubscribeEvent
     public static void onDeath(LivingDeathEvent event) {
-        if (!(event.getEntity() instanceof BehemoonCreature m) || m.level().isClientSide || !m.baseSpecies().id.equals("dragon_de_jade")
-                || !(event.getSource().getEntity() instanceof Player)) {
+        if (!(event.getEntity() instanceof BehemoonCreature m) || m.level().isClientSide || !m.baseSpecies().id.equals("dragon_de_jade")) {
             return;
         }
-        BlockPos home = m.home != null ? m.home : m.blockPosition();
-        Victories v = Victories.get((ServerLevel) m.level());
-        long cell = net.minecraft.world.level.ChunkPos.asLong(Math.floorDiv(home.getX(), 320), Math.floorDiv(home.getZ(), 320));
-        if (v.add(cell)) {
-            m.spawnAtLocation(new ItemStack(ValeFarm.ECAILLE.get()));
+        int looting = event.getSource().getEntity() instanceof LivingEntity killer
+                ? net.minecraft.world.item.enchantment.EnchantmentHelper.getMobLooting(killer) : 0;
+        m.spawnAtLocation(new ItemStack(ValeFarm.ECAILLE.get(), 3 + m.getRandom().nextInt(3) + looting));
+    }
+
+    /**
+     * v2.21.1 - scaling a living dragon: right-click it with an axe of Behemoon (tag behemothmoon:dragon_scale_axes:
+     * lunar silver, selenite, sanguinite, heliorite). 1 or 2 scales, 8 of the axe's durability; the scales grow back in
+     * 10 minutes. It does not like it: awake or asleep, it turns on whoever did it.
+     */
+    public static net.minecraft.world.InteractionResult scale(BehemoonCreature m, Player player, net.minecraft.world.InteractionHand hand) {
+        ItemStack axe = player.getItemInHand(hand);
+        if (!m.baseSpecies().id.equals("dragon_de_jade") || !axe.is(net.minecraft.tags.ItemTags.create(BehemothMoon.id("dragon_scale_axes")))) {
+            return null;
         }
+        if (m.level().isClientSide) {
+            return net.minecraft.world.InteractionResult.SUCCESS;
+        }
+        long now = m.level().getGameTime();
+        if (now < m.goodsNext[1]) {
+            player.displayClientMessage(net.minecraft.network.chat.Component.translatable("behemothmoon.dragon.scales_regrowing"), true);
+            return net.minecraft.world.InteractionResult.CONSUME;
+        }
+        m.goodsNext[1] = now + 12000L;
+        m.spawnAtLocation(new ItemStack(ValeFarm.ECAILLE.get(), 1 + m.getRandom().nextInt(2)));
+        axe.hurtAndBreak(8, player, p -> p.broadcastBreakEvent(hand));
+        m.level().playSound(null, m, net.minecraft.sounds.SoundEvents.SHEEP_SHEAR, net.minecraft.sounds.SoundSource.NEUTRAL, 1.0F, 0.5F);
+        if (!player.getAbilities().instabuild) {
+            m.setTarget(player);
+        }
+        m.lastAlarm = now;
+        return net.minecraft.world.InteractionResult.CONSUME;
     }
 
     /** Jade draconique trims: knockback resistance, applied once on each change of armour. */

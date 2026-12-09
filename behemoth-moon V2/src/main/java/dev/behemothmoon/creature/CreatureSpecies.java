@@ -33,6 +33,8 @@ public final class CreatureSpecies {
     public final double health;
     public final double speed;
     public final double armor;
+    /** v2.21.1 - armour toughness and knockback resistance (the Dragon). */
+    public final double toughness, knockback;
     public final double attack;
     public final String category;
     /** v2.21.0 - experience given when a player kills it: [min, max]. */
@@ -104,6 +106,8 @@ public final class CreatureSpecies {
         health = dbl(o, "health", 10.0);
         speed = dbl(o, "speed", 0.25);
         armor = dbl(o, "armor", 0.0);
+        toughness = dbl(o, "toughness", 0.0);
+        knockback = dbl(o, "knockback_resistance", 0.0);
         attack = dbl(o, "attack", 0.0);
         category = str(o, "category", "creature");
         if (o.has("xp") && o.get("xp").isJsonArray()) {

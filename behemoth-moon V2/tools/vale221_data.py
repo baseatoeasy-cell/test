@@ -133,6 +133,9 @@ def tags():
     for t in ("dampens_vibrations", "occludes_vibration_signals"):
         merge_tag(os.path.join(mc, "blocks", t + ".json"), [m("bloc_mousse_douce"), m("tapis_mousse_douce")])
     merge_tag(os.path.join(mc, "blocks", "enderman_holdable.json"), [m("bloc_mousse_douce")])
+    # v2.21.1: the axes that can take a Jade Dragon's scales (the dimension's own metals)
+    merge_tag(os.path.join(DATA, "tags", "items", "dragon_scale_axes.json"),
+              [m("lunar_silver_axe"), m("selenite_axe"), m("sanguinite_axe"), m("heliorite_axe")])
 
 
 # ---------------------------------------------------------------- names, messages
@@ -190,6 +193,8 @@ NAMES = {
         "The Valcorne follows whoever holds fodder; a fed stag and doe have a calf, and the herder's horn calls the herd. Antlers grind into fertiliser. "
         "The rivers, the frond banks and the pools under the roots have their own fish; the beasts leave gifts: pollen, membrane, plates, scales, spangles, soft moss. "
         "Four scales grafted onto a selenite chestplate make the Jade Flight Plate. (JEI: the U key explains every thing of the Vale.)"),
+    "behemothmoon.dragon.scales_regrowing": ("Ses écailles n'ont pas encore repoussé.", "Its scales have not grown back yet."),
+    "behemothmoon.food.when_eaten": ("Une fois mangé :", "When eaten:"),
     "behemothmoon.locate.dragon.not_here": ("Les Dragons de jade vivent sur Béhémoon, dans le Val sélénien.", "Jade Dragons live on Behemoon, in the Selenian Vale."),
 }
 
@@ -229,7 +234,8 @@ JEI = {
     "orge_ilun": (
         "Récoltée sur l'orge d'Ilun mûre.|3 orges en ligne : pain d'Ilun. 2 orges : fourrage du Val, la nourriture des Valcornes. Va au composteur.",
         "Harvested from ripe Ilun barley.|3 barley in a row: Ilun bread. 2 barley: Vale fodder, the Valcornes' food. Goes in the composter."),
-    "pain_ilun": ("Le pain du Val : 3 orges d'Ilun en ligne. Nourrit autant que le pain.", "The Vale's bread: 3 Ilun barley in a row. As filling as bread."),
+    "pain_ilun": ("Le pain du Val : 3 orges d'Ilun en ligne. Plus nourrissant que le pain (7), et il donne Hâte I pendant 45 s.",
+                  "The Vale's bread: 3 Ilun barley in a row. More filling than bread (7), and it gives Haste I for 45 s."),
     "fourrage_val": (
         "2 orges d'Ilun. La nourriture des Valcornes, comme le blé pour les vaches.|"
         "Tenu en main : les Valcornes à 10 blocs vous suivent et ne fuient plus. Donné à un adulte : il tombe amoureux pendant 30 s (cœurs). Un mâle et une femelle amoureux à moins de 8 blocs se rejoignent, et la femelle donne naissance à un petit (avec un peu d'expérience). Ensuite, 5 minutes de repos.|"
@@ -242,7 +248,8 @@ JEI = {
         "Plantation : sur une terre labourée, à la lumière ; 4 stades. Se mange cru, se rôtit (four, fumoir, feu de camp), entre dans le ragoût de treille.",
         "Seed and vegetable at once. Where: by breaking the Vale's grass (rare, 1 in 50), or harvesting turnips.|"
         "Planting: on farmland, in the light; 4 stages. Eaten raw, roasted (furnace, smoker, campfire), part of the trellis stew."),
-    "navet_nacre_roti": ("Navet nacré rôti au four, au fumoir ou sur un feu de camp.", "Pearly turnip roasted in a furnace, a smoker or on a campfire."),
+    "navet_nacre_roti": ("Navet nacré rôti au four, au fumoir ou sur un feu de camp. Nourrit 7 et donne Absorption I (2 cœurs de plus) pendant 60 s.",
+                         "Pearly turnip roasted in a furnace, a smoker or on a campfire. Fills 7 and gives Absorption I (2 extra hearts) for 60 s."),
     "feve_treille": (
         "Où : en cassant l'herbe du Val (rare, 1 fois sur 50), ou d'une gousse (2 fèves).|"
         "Plantation : sur une terre labourée, CONTRE un support : une barrière ou un muret posé juste à côté de la plante (sur l'un de ses 4 côtés), avec de l'air au-dessus. Elle grimpe sur 2 blocs le long du support. Sans support, elle reste petite.|"
@@ -252,7 +259,8 @@ JEI = {
         "Ripe: right-click the plant with shears: 1 to 2 pods, and it grows again. Cooked in the trellis stew."),
     "gousse_treille": ("Récoltée à la cisaille sur une fève de treille mûre. Donne 2 fèves (à replanter ou à cuisiner).",
                        "Harvested with shears from a ripe trellis bean. Gives 2 beans (to plant again or to cook)."),
-    "ragout_treille": ("Bol + fève de treille + navet nacré. Le bol est rendu.", "Bowl + trellis bean + pearly turnip. The bowl comes back."),
+    "ragout_treille": ("Bol + fève de treille + navet nacré. Le bol est rendu. Le repas le plus copieux du Val (11) : Régénération I 10 s et Résistance I 30 s.",
+                       "Bowl + trellis bean + pearly turnip. The bowl comes back. The Vale's heartiest meal (11): Regeneration I 10 s and Resistance I 30 s."),
     "graines_melon_lanterne": (
         "Où : en cassant l'herbe du Val (rare, 1 fois sur 50), ou d'une tranche de melon-lanterne (2 graines).|"
         "Plantation : sur une terre labourée. La tige grandit, puis un melon-lanterne pousse sur un bloc libre à côté d'elle (terre, herbe ou terre labourée en dessous). Comme le melon de l'Overworld, la tige reste et en refait.",
@@ -260,7 +268,8 @@ JEI = {
         "Planting: on farmland. The stem grows, then a lantern melon grows on a free block next to it (soil, grass or farmland under it). Like the Overworld's melon, the stem stays and grows more."),
     "melon_lanterne": ("Pousse à côté de sa tige. Il éclaire (lumière 4). Cassé : 3 à 5 tranches (Fortune en donne plus) ; au Toucher de soie, le bloc.",
                        "Grows next to its stem. It glows (light 4). Broken: 3 to 5 slices (more with Fortune); with Silk Touch, the block."),
-    "tranche_melon_lanterne": ("Se mange. Une tranche donne 2 graines de melon-lanterne.", "Eaten. One slice gives 2 lantern melon seeds."),
+    "tranche_melon_lanterne": ("Se mange (3) et donne Vision nocturne pendant 20 s : la lumière du melon. Une tranche donne aussi 2 graines de melon-lanterne.",
+                               "Eaten (3), it gives Night Vision for 20 s: the melon's light. One slice also gives 2 lantern melon seeds."),
     "lumen_frond": (
         "Pousse dans l'eau du Val (rivières, lacs) et s'y replante. Elle éclaire de plus en plus en grandissant ; les Deux-Rames viennent la fouiller (perles).|"
         "À la cisaille sur une fronde haute : 1 fronde, et la plante repart et repousse.|"
@@ -268,14 +277,14 @@ JEI = {
         "Grows in the Vale's water (rivers, lakes) and is planted back there. It glows more as it grows; the Two-Oars come to search it (pearls).|"
         "Shears on a tall frond: 1 frond, and the plant starts again and regrows.|"
         "Cooked (furnace, smoker, campfire): a dried frond, like kelp."),
-    "fronde_sechee": ("Fronde lumineuse cuite : un petit en-cas qui se mange vite. 9 frondes séchées : un bloc de frondes séchées (combustible).",
-                      "A cooked lumen frond: a small snack eaten quickly. 9 dried fronds: a dried frond block (fuel)."),
+    "fronde_sechee": ("Fronde lumineuse cuite : un petit en-cas qui se mange vite (2) et donne Respiration aquatique 10 s. 9 frondes séchées : un bloc de frondes séchées (combustible).",
+                      "A cooked lumen frond: a small snack eaten quickly (2), it gives Water Breathing for 10 s. 9 dried fronds: a dried frond block (fuel)."),
     "bloc_frondes_sechees": ("Combustible : un bloc cuit 20 objets dans un four, comme le bloc de varech séché. Il luit faiblement. Se défait en 9 frondes séchées ; va au composteur.",
                              "Fuel: one block smelts 20 items, like a dried kelp block. It glows faintly. Breaks down into 9 dried fronds; goes in the composter."),
     # ---- the Valcorne
     "viande_valcorne_crue": ("Sur un Valcorne adulte (2 à 4, plus avec Butin). Cuite si l'animal brûlait. Se cuit au four, au fumoir ou sur un feu de camp.",
                              "From an adult Valcorne (2 to 4, more with Looting). Cooked if the animal was burning. Cooked in a furnace, smoker or on a campfire."),
-    "viande_valcorne_cuite": ("Viande de Valcorne cuite : nourrit autant qu'un steak.", "Cooked Valcorne meat: as filling as a steak."),
+    "viande_valcorne_cuite": ("Viande de Valcorne cuite : plus nourrissante qu'un steak (9), et elle donne Force I pendant 30 s.", "Cooked Valcorne meat: more filling than a steak (9), and it gives Strength I for 30 s."),
     "peau_valcorne": (
         "Sur un Valcorne adulte (1 à 2).|Seule : un cuir. Avec une ramure et une ficelle : le cor du pâtre.",
         "From an adult Valcorne (1 to 2).|Alone: one leather. With an antler and a string: the herder's horn."),
@@ -292,11 +301,11 @@ JEI = {
     "etoffe_vert_mousse": ("4 brins de crinière de Valcorne. Se change en laine verte (lits, tapis, bannières).",
                            "4 Valcorne mane strands. Turns into green wool (beds, carpets, banners)."),
     # ---- fishing
-    "poisson_jade_cru": ("Pêché dans les eaux du Val (en rivière surtout). Se cuit au four, au fumoir ou sur un feu de camp.", "Fished in the Vale's waters (mostly rivers). Cooked in a furnace, smoker or on a campfire."),
-    "deux_rames_cru": ("Pêché dans les eaux du Val (près des frondes surtout). Se cuit.", "Fished in the Vale's waters (mostly near the fronds). Cooked."),
-    "goujon_fronde_cru": ("Pêché dans les eaux du Val, entre les frondes lumineuses. Se cuit.", "Fished in the Vale's waters, among the lumen fronds. Cooked."),
-    "truite_ilun_cru": ("Pêchée dans les rivières du Val. Se cuit.", "Fished in the Vale's rivers. Cooked."),
-    "anguille_racines_cru": ("Pêchée dans les eaux du Val, sous les racines des jades. Se cuit.", "Fished in the Vale's waters, under the jades' roots. Cooked."),
+    "poisson_jade_cru": ("Pêché dans les eaux du Val (en rivière surtout). Se cuit au four, au fumoir ou sur un feu de camp. Cuit : nourrit 6 et donne Grâce du dauphin 20 s.", "Fished in the Vale's waters (mostly rivers). Cooked in a furnace, smoker or on a campfire. Cooked: fills 6 and gives Dolphin's Grace for 20 s."),
+    "deux_rames_cru": ("Pêché dans les eaux du Val (près des frondes surtout). Se cuit. Cuit : nourrit 5 et donne Respiration aquatique 30 s.", "Fished in the Vale's waters (mostly near the fronds). Cooked. Cooked: fills 5 and gives Water Breathing for 30 s."),
+    "goujon_fronde_cru": ("Pêché dans les eaux du Val, entre les frondes lumineuses. Se cuit. Cuit : nourrit 4 et donne Vitesse I 20 s.", "Fished in the Vale's waters, among the lumen fronds. Cooked. Cooked: fills 4 and gives Speed I for 20 s."),
+    "truite_ilun_cru": ("Pêchée dans les rivières du Val. Se cuit. Cuite : nourrit 7 et donne Saut amélioré I 30 s.", "Fished in the Vale's rivers. Cooked. Cooked: fills 7 and gives Jump Boost I for 30 s."),
+    "anguille_racines_cru": ("Pêchée dans les eaux du Val, sous les racines des jades. Se cuit. Cuite : nourrit 7 et donne Régénération I 6 s.", "Fished in the Vale's waters, under the jades' roots. Cooked. Cooked: fills 7 and gives Regeneration I for 6 s."),
     # ---- the wildlife's goods
     "pollen_jade": ("Laissé par les Plieurs de cime perchés sur les feuilles en fleurs d'un jade. Sur les feuilles d'un jade que vous avez planté : une branche fleurit.",
                     "Dropped by Treetop Folders perched on a jade's flowering leaves. On the leaves of a jade you planted: a branch flowers."),
@@ -309,9 +318,9 @@ JEI = {
     "balise_echo": ("Plaquette de résonance + 2 pierres lunaires. Posée, elle répond à la clochette de jade : elle s'allume et sonne. Pour baliser un chemin ou retrouver un endroit.",
                     "Resonance plate + 2 lunar stones. Placed, it answers the jade bell: it lights up and rings. To mark a way or find a place again."),
     "ecaille_draconique": (
-        "Un Dragon de jade qui se relève calmement après son sommeil (personne ne l'a dérangé depuis une minute) en laisse 2, au plus toutes les 40 minutes. La première victoire sur le dragon d'un territoire en donne 1.|"
+        "Deux façons seulement. 1) Clic droit sur un Dragon de jade avec une hache de Béhémoon (argent lunaire, sélénite, sanguinite ou héliorite) : 1 à 2 écailles, 8 de durabilité de la hache ; elles repoussent en 10 minutes, et le dragon, réveillé ou non, se retourne contre vous. 2) En tuant le dragon : 3 à 5 écailles (plus avec Butin).|"
         "4 écailles + plastron de sélénite : plastron d'Envol de jade. Garniture « jade draconique » à la table de forge. Répare le plastron d'Envol.",
-        "A Jade Dragon getting up calmly after its sleep (no one disturbed it for a minute) leaves 2, at most every 40 minutes. The first victory over a territory's dragon gives 1.|"
+        "Two ways only. 1) Right-click a Jade Dragon with an axe of Behemoon (lunar silver, selenite, sanguinite or heliorite): 1 to 2 scales, 8 durability off the axe; they grow back in 10 minutes, and the dragon, awake or asleep, turns on you. 2) By killing the dragon: 3 to 5 scales (more with Looting).|"
         "4 scales + a selenite chestplate: the Jade Flight Plate. 'Draconic jade' trim at the smithing table. Repairs the Flight Plate."),
     "plastron_envol_jade": (
         "À l'établi : plastron de sélénite au centre, 4 écailles draconiques aux coins (il garde ses enchantements).|"
@@ -333,6 +342,15 @@ JEI = {
     "bloc_mousse_douce": ("4 mousses douces. Doux comme la laine : il étouffe les pas et les sons (le sculk ne les entend pas), amortit les chutes (80 % de dégâts en moins), brûle. 2 blocs : 3 tapis.",
                           "4 soft moss. Soft as wool: it muffles steps and sounds (the sculk does not hear them), softens falls (80 % less damage), burns. 2 blocks: 3 carpets."),
     "tapis_mousse_douce": ("2 blocs de mousse douce : 3 tapis. Doux, il étouffe les pas comme un tapis de laine.", "2 soft moss blocks: 3 carpets. Soft, it muffles steps like a wool carpet."),
+    # ---- v2.21.1: the axes that take a dragon's scales
+    "lunar_silver_axe": ("Hache de Béhémoon : en clic droit sur un Dragon de jade, elle prélève 1 à 2 écailles draconiques (8 de durabilité ; elles repoussent en 10 minutes, et le dragon se met en colère).",
+                "An axe of Behemoon: right-clicked on a Jade Dragon, it takes 1 to 2 draconic scales (8 durability; they grow back in 10 minutes, and the dragon gets angry)."),
+    "selenite_axe": ("Hache de Béhémoon : en clic droit sur un Dragon de jade, elle prélève 1 à 2 écailles draconiques (8 de durabilité ; elles repoussent en 10 minutes, et le dragon se met en colère).",
+                "An axe of Behemoon: right-clicked on a Jade Dragon, it takes 1 to 2 draconic scales (8 durability; they grow back in 10 minutes, and the dragon gets angry)."),
+    "sanguinite_axe": ("Hache de Béhémoon : en clic droit sur un Dragon de jade, elle prélève 1 à 2 écailles draconiques (8 de durabilité ; elles repoussent en 10 minutes, et le dragon se met en colère).",
+                "An axe of Behemoon: right-clicked on a Jade Dragon, it takes 1 to 2 draconic scales (8 durability; they grow back in 10 minutes, and the dragon gets angry)."),
+    "heliorite_axe": ("Hache de Béhémoon : en clic droit sur un Dragon de jade, elle prélève 1 à 2 écailles draconiques (8 de durabilité ; elles repoussent en 10 minutes, et le dragon se met en colère).",
+                "An axe of Behemoon: right-clicked on a Jade Dragon, it takes 1 to 2 draconic scales (8 durability; they grow back in 10 minutes, and the dragon gets angry)."),
     # ---- the creatures (their spawn eggs)
     "valcorne_spawn_egg": (
         "Valcorne : un cervidé paisible des prairies du Val, en troupeaux. Le mâle porte la grande ramure ; la femelle une ramure courte et une robe plus claire ; le petit suit sa mère. Les noms (et Jade) disent lequel est lequel.|"
@@ -344,15 +362,15 @@ JEI = {
         "Breeding: Vale fodder to a stag and a doe, they mate and the doe has a calf. This egg used on an adult gives a calf.|"
         "Loot: meat, hide; antlers (stag). Moult: mane strands. Experience: 1 to 3."),
     "lynx_du_val_spawn_egg": (
-        "Lynx du Val : un félin solitaire. Il s'écarte d'un joueur calme, chasse parfois un Plieur ou un Picore, fuit le Dragon de jade. Frappé, il feule puis riposte d'un coup de patte, et fuit quand il est blessé. Expérience : 3 à 5.",
-        "Vale Lynx: a solitary cat. It steps away from a calm player, sometimes hunts a Treetop Folder or a Moon Pecker, flees the Jade Dragon. Hit, it hisses then strikes back with its paw, and flees when hurt. Experience: 3 to 5."),
+        "Lynx du Val : un félin solitaire et dangereux (60 PV avant le bonus de niveau). Un joueur à moins de 10 blocs est traqué : il feule, puis attaque d'un coup de patte ; il ne lâche prise que sous un quart de sa vie. Il chasse aussi les Plieurs et fuit le Dragon de jade. Expérience : 6 à 10.",
+        "Vale Lynx: a solitary, dangerous cat (60 health before the level bonus). A player within 10 blocks is stalked: it hisses, then strikes with its paw; it only lets go under a quarter of its health. It also hunts Treetop Folders and flees the Jade Dragon. Experience: 6 to 10."),
     "dragon_de_jade_spawn_egg": (
         "Dragon de jade : un par territoire (320 blocs), dans une tanière creusée sous un grand jade, sur un sol plat et sec du Val. La commande /behemothmoon locate dragon donne les tanières les plus proches.|"
-        "Il dort la nuit. Approché, il avertit deux fois, puis attaque : morsure, souffle de jade, vague de cristal. Il vole parfois autour de son territoire.|"
-        "S'il se relève calmement de son sommeil (personne ne l'a dérangé), il laisse des écailles draconiques ; la première victoire sur le dragon d'un territoire en donne aussi. Expérience : 40 à 50.",
+        "Le plus redoutable du Val : 500 PV avant le bonus de niveau, une armure épaisse, presque pas de recul. Il dort la nuit. À 16 blocs il avertit une fois ; ensuite, à moins de 12 blocs (ou à moins de 6 tout de suite), il attaque : morsure, souffle de jade, vague de cristal, et poursuit jusqu'à 40 blocs de sa tanière. Il vole parfois autour de son territoire.|"
+        "Écailles draconiques : une hache de Béhémoon en clic droit sur lui (il se met en colère), ou sa mort (3 à 5). Expérience : 80 à 100.",
         "Jade Dragon: one per territory (320 blocks), in a den dug under a great jade, on level, dry ground of the Vale. The command /behemothmoon locate dragon gives the nearest dens.|"
-        "It sleeps at night. Approached, it warns twice, then attacks: bite, jade breath, crystal wave. It sometimes flies around its territory.|"
-        "If it gets up calmly from its sleep (no one disturbed it), it leaves draconic scales; the first victory over a territory's dragon gives some too. Experience: 40 to 50."),
+        "The most dangerous beast of the Vale: 500 health before the level bonus, thick armour, hardly any knockback. It sleeps at night. At 16 blocks it warns once; then, within 12 blocks (or within 6 at once), it attacks: bite, jade breath, crystal wave, and chases up to 40 blocks from its den. It sometimes flies around its territory.|"
+        "Draconic scales: an axe of Behemoon right-clicked on it (it gets angry), or its death (3 to 5). Experience: 80 to 100."),
     "plieur_de_cime_spawn_egg": (
         "Plieur de cime : un petit planeur des arbres du Val, le jour. Il vit sur les couronnes des petits jades, plane d'un arbre à l'autre ; s'il tombe court, il marche jusqu'au tronc le plus proche et y remonte.|"
         "Perché sur des feuilles en fleurs, il laisse du pollen de jade ; parfois sa mue (membrane). Expérience : 1 à 3.",

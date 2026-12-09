@@ -49,11 +49,9 @@ public final class ValLife {
             // v2.21.0: under the surface (a cave of the Vale), the cave dwellers; on it, the others
             int surface = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, player.getBlockX(), player.getBlockZ());
             if (player.getY() < surface - 6) {
-                if (r.nextBoolean()) {
-                    papillons(level, player, r);
-                } else {
-                    mousselets(level, player, r);
-                }
+                // v2.21.1 (Alexandre: too few, always two by two): both every time, mostly alone
+                papillons(level, player, r);
+                mousselets(level, player, r);
                 continue;
             }
             switch (r.nextInt(5)) {
@@ -193,9 +191,9 @@ public final class ValLife {
         return vale(level, p) && level.getBrightness(net.minecraft.world.level.LightLayer.SKY, p) == 0;
     }
 
-    /** 2 to 5 Papillons des voutes on the hanging vines of a cave (flowering ones first), at most 6 around. */
+    /** Papillons des voutes on the hanging vines of a cave: mostly alone (1: 60 %, 2: 30 %, 3: 10 %), at most 10 around (v2.21.1). */
     private static void papillons(ServerLevel level, ServerPlayer p, RandomSource r) {
-        if (around(level, p.blockPosition(), "papillon_des_voutes", 40) >= 6) {
+        if (around(level, p.blockPosition(), "papillon_des_voutes", 40) >= 10) {
             return;
         }
         for (int t = 0; t < 4; t++) {
@@ -209,10 +207,11 @@ public final class ValLife {
                     vines.add(q.immutable());
                 }
             }
-            if (vines.size() < 2) {
+            if (vines.isEmpty()) {
                 continue;
             }
-            int n = Math.min(vines.size(), 2 + r.nextInt(4));
+            int roll = r.nextInt(10);
+            int n = Math.min(vines.size(), roll < 6 ? 1 : roll < 9 ? 2 : 3);
             java.util.Collections.shuffle(vines, new java.util.Random(r.nextLong()));
             int made = 0;
             for (BlockPos v : vines) {
@@ -234,11 +233,11 @@ public final class ValLife {
     }
 
     /**
-     * 2 or 3 Mousselets des corniches on a mossy terrace of a cave: jade moss (or Selenian grass) underfoot, a fern near,
+     * Mousselets des corniches (alone, one time in five a pair; at most 6 around - v2.21.1) on a mossy terrace of a cave: jade moss (or Selenian grass) underfoot, a fern near,
      * firm ground all around (away from the drops); at most 4 around.
      */
     private static void mousselets(ServerLevel level, ServerPlayer p, RandomSource r) {
-        if (around(level, p.blockPosition(), "mousselet_des_corniches", 40) >= 4) {
+        if (around(level, p.blockPosition(), "mousselet_des_corniches", 40) >= 6) {
             return;
         }
         for (int t = 0; t < 4; t++) {
@@ -251,7 +250,7 @@ public final class ValLife {
                     continue;
                 }
                 boolean fern = false;
-                for (BlockPos f : BlockPos.betweenClosed(q.offset(-3, -1, -3), q.offset(3, 1, 3))) {
+                for (BlockPos f : BlockPos.betweenClosed(q.offset(-4, -1, -4), q.offset(4, 1, 4))) {
                     if (level.getBlockState(f).is(BehemoonBlocks.JADE_FERN.get())) {
                         fern = true;
                         break;
@@ -260,7 +259,7 @@ public final class ValLife {
                 if (!fern) {
                     continue;
                 }
-                int n = 2 + r.nextInt(2);
+                int n = r.nextInt(5) == 0 ? 2 : 1;
                 for (int k = 0; k < n; k++) {
                     BlockPos s = q.offset(r.nextInt(3) - 1, 0, r.nextInt(3) - 1);
                     if (terrace(level, s)) {

@@ -1,9 +1,9 @@
 {
   "width": 0.8,
   "height": 1.3,
-  "health": 24,
+  "health": 60,
   "speed": 0.28,
-  "attack": 5,
+  "attack": 12,
   "category": "creature",
   "idle": "veille",
   "walk": "marche",
@@ -41,7 +41,6 @@
     "flee": {
       "radius": 4,
       "near": 3,
-      "step_aside": true,
       "dragon": true,
       "after": "freine",
       "distance": 16
@@ -101,5 +100,11 @@
       ]
     },
     "interval": 900
-  }
+  },
+  "armor": 6,
+  "toughness": 2,
+  "xp": [
+    6,
+    10
+  ]
 }

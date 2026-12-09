@@ -2,7 +2,7 @@
   "variant_of": "valcorne",
   "width": 0.7,
   "height": 1.2,
-  "health": 12,
+  "health": 16,
   "speed": 0.24,
   "category": "creature",
   "idle": "repos",

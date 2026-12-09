@@ -2,9 +2,9 @@
   "variant_of": "valcorne",
   "width": 1.5,
   "height": 2.5,
-  "health": 30,
+  "health": 45,
   "speed": 0.22,
-  "attack": 6,
+  "attack": 10,
   "category": "creature",
   "idle": "repos",
   "walk": "marche",
@@ -227,5 +227,6 @@
       ]
     },
     "interval": 320
-  }
+  },
+  "armor": 2
 }

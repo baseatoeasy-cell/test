@@ -876,9 +876,45 @@ public final class SkyShots {
                     }
                 }
                 log("census den tree: root/foot logs 4+ blocks over the void " + floating + ", low arches " + arches);
+                // v2.21.1: scales only by an axe of Behemoon (or its death); the dragon turns on whoever takes them
+                if (!d.isEmpty()) {
+                    ServerPlayer sp = server.getPlayerList().getPlayers().get(0);
+                    var dragon = d.get(0);
+                    int before = moon.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, dragon.getBoundingBox().inflate(8),
+                            it -> it.getItem().is(dev.behemothmoon.registry.ValeFarm.ECAILLE.get())).size();
+                    sp.setGameMode(GameType.SURVIVAL);
+                    sp.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND_AXE));
+                    var r1 = dragon.mobInteract(sp, net.minecraft.world.InteractionHand.MAIN_HAND);
+                    sp.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(dev.behemothmoon.registry.MoonSets.SELENITE_AXE.get()));
+                    var r2 = dragon.mobInteract(sp, net.minecraft.world.InteractionHand.MAIN_HAND);
+                    int after = moon.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, dragon.getBoundingBox().inflate(8),
+                            it -> it.getItem().is(dev.behemothmoon.registry.ValeFarm.ECAILLE.get())).size();
+                    log("census dragon scales: diamond axe " + r1 + ", selenite axe " + r2 + " -> scale items " + before + " -> " + after
+                            + ", axe damage " + sp.getMainHandItem().getDamageValue() + ", dragon target " + (dragon.getTarget() == sp));
+                    dragon.setTarget(null);
+                    sp.setGameMode(GameType.CREATIVE);
+                    sp.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, net.minecraft.world.item.ItemStack.EMPTY);
+                }
             });
             return shot(mc2, "census_den");
         });
+        // the burrow's mouth, near then from afar (v2.21.1: no steps seen from far away)
+        for (double far : new double[]{10.0, 30.0}) {
+            STEPS.add(mc2 -> {
+                Vec3 d = dev.behemothmoon.worldgen.GiantJadeTreeFeature.lastDen, dir = dev.behemothmoon.worldgen.GiantJadeTreeFeature.lastDenDir;
+                if (den[0] == null || d == null || dir == null || d.distanceTo(den[0]) > 40.0) {
+                    log("census: no den mouth to show");
+                    return 1;
+                }
+                Vec3 mouth = d.add(dir.scale(4.5 + 13.0));
+                Vec3 eye = mouth.add(dir.scale(far)).add(0, 9.0 + far * 0.15 + (mouth.y < d.y + 8 ? 8 : 0), 0);
+                Vec3 look = mouth.add(0, 8.0, 0).subtract(eye);
+                yaw = (float) (Mth.atan2(look.z, look.x) * (180.0 / Math.PI)) - 90.0F;
+                pitch = (float) -(Mth.atan2(look.y, Math.sqrt(look.x * look.x + look.z * look.z)) * (180.0 / Math.PI));
+                return teleport(mc2, eye.subtract(0, 1.62, 0)) ? 160 : 1;
+            });
+            STEPS.add(mc2 -> shot(mc2, "census_den_mouth_" + (int) far));
+        }
         // a cave of the Vale: vines hanging in the dark, room to stand
         STEPS.add(mc2 -> {
             server.executeBlocking(() -> {
@@ -1129,6 +1165,16 @@ public final class SkyShots {
                 wheat.useOn(new net.minecraft.world.item.context.UseOnContext(sp, net.minecraft.world.InteractionHand.MAIN_HAND,
                         new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(w).add(0, 0.5, 0), net.minecraft.core.Direction.UP, w, false)));
                 log("farm life: wheat seeds on Selenian farmland -> " + moon.getBlockState(w.above()).getBlock());
+                // v2.21.1: the Vale's food gives its effect
+                for (var food : new net.minecraft.world.item.Item[]{dev.behemothmoon.registry.ValeFarm.PAIN.get(), dev.behemothmoon.registry.ValeFarm.RAGOUT.get(),
+                        dev.behemothmoon.registry.ValeFarm.TRANCHE_MELON.get(), dev.behemothmoon.registry.ValeFarm.VIANDE_CUITE.get()}) {
+                    sp.removeAllEffects();
+                    sp.getFoodData().setFoodLevel(2);
+                    sp.eat(moon, new net.minecraft.world.item.ItemStack(food));
+                    log("farm life: ate " + net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(food).getPath() + " -> food " + sp.getFoodData().getFoodLevel()
+                            + ", effects " + sp.getActiveEffects().stream().map(e -> e.getEffect().getDescriptionId().replace("effect.minecraft.", "") + " " + e.getDuration() / 20 + "s").toList());
+                }
+                sp.removeAllEffects();
                 log("farm life: dried frond block burns " + net.minecraftforge.common.ForgeHooks.getBurnTime(
                         new net.minecraft.world.item.ItemStack(dev.behemothmoon.registry.ValeFarm.BLOC_FRONDES_ITEM.get()), null) + " ticks");
                 // the Valcornes: twelve from the egg

@@ -37,7 +37,8 @@ import java.util.Map;
  * <li>The ground is found per column under the trees' crowns and remembered a few seconds (no heavy scan).</li>
  * <li>They come in where you are not looking at them first: at the edge of the swarm, ahead of you when you move,
  * fading in slowly; the ones left behind fade out slowly. No pop, no blink: a slow glow.</li>
- * <li>The higher you are above the ground, the fewer: none once you are above the great jades' crowns (40 blocks).</li>
+ * <li>Up to 30 blocks above the ground all of them (spread wider as you rise, up to 50 blocks around, and drawn a
+ * little bigger from afar), then fewer, none above the great jades' crowns (60 blocks) - v2.21.1.</li>
  * <li>The particle setting is honoured (All 48, Decreased 24, Minimal 8).</li>
  * </ul>
  */
@@ -47,7 +48,7 @@ public final class Fireflies {
     /** For the test captures. */
     static int tried, spawned, noSky, notVale, blocked;
 
-    private static final double RADIUS = 26.0;
+    private static double radius = 26.0;
     private static final List<FireflyParticle> SWARM = new ArrayList<>();
     private static final Map<Long, long[]> GROUND = new HashMap<>();
     private static ClientLevel swarmLevel;
@@ -101,11 +102,18 @@ public final class Fireflies {
             float night = BehemoonSky.nightFactor(level, 1.0F);
             ParticleStatus status = mc.options.particles().get();
             int full = status == ParticleStatus.ALL ? 48 : status == ParticleStatus.DECREASED ? 24 : 8;
-            int below = groundAt(level, Mth.floor(eye.x), Mth.floor(eye.z), Mth.floor(eye.y), now);
+            // v2.21.1 (Alexandre: up a hillside, none left): the height above the nearest ground (the player's column
+            // and four around it - a slope, a cliff), all of them until 30 blocks, none above the great jades (60)
+            int below = Integer.MIN_VALUE;
+            for (int[] o : new int[][]{{0, 0}, {8, 0}, {-8, 0}, {0, 8}, {0, -8}}) {
+                below = Math.max(below, groundAt(level, Mth.floor(eye.x) + o[0], Mth.floor(eye.z) + o[1], Mth.floor(eye.y), now));
+            }
             double altitude = below == Integer.MIN_VALUE ? 99.0 : eye.y - below;
-            float high = (float) Mth.clamp(1.0 - (altitude - 12.0) / 28.0, 0.0, 1.0);
+            float high = (float) Mth.clamp(1.0 - (altitude - 30.0) / 30.0, 0.0, 1.0);
             float dusk = Mth.clamp((night - 0.15F) / 0.5F, 0.0F, 1.0F);
-            target = Math.round(full * dusk * high);
+            // higher up you see more ground: the swarm spreads wider (26 to 50 blocks), a few more of them
+            radius = 26.0 + Mth.clamp(altitude - 6.0, 0.0, 30.0) * 0.8;
+            target = Math.round(full * dusk * high * (float) (radius / 26.0));
         }
 
         // the ones too far behind (or all of them, out of the Vale or at day) fade out
@@ -113,7 +121,7 @@ public final class Fireflies {
         for (Iterator<FireflyParticle> it = SWARM.iterator(); it.hasNext(); ) {
             FireflyParticle p = it.next();
             double dx = p.x() - eye.x, dz = p.z() - eye.z;
-            boolean far = dx * dx + dz * dz > (RADIUS + 6.0) * (RADIUS + 6.0) || Math.abs(p.y() - eye.y) > 48.0;
+            boolean far = dx * dx + dz * dz > (radius + 6.0) * (radius + 6.0) || Math.abs(p.y() - eye.y) > 72.0;
             if (far || kept >= target) {
                 p.fadeOut();
                 it.remove();
@@ -135,7 +143,7 @@ public final class Fireflies {
                 a = random.nextDouble() * Math.PI * 2.0;
             }
             // a first fill (just arrived, just landed) spreads them over the whole disc, then at the edge
-            double r = SWARM.size() < target / 3 ? 4.0 + random.nextDouble() * (RADIUS - 4.0) : RADIUS * (0.6 + random.nextDouble() * 0.4);
+            double r = SWARM.size() < target / 3 ? 4.0 + random.nextDouble() * (radius - 4.0) : radius * (0.6 + random.nextDouble() * 0.4);
             int x = Mth.floor(eye.x + Math.cos(a) * r);
             int z = Mth.floor(eye.z + Math.sin(a) * r);
             tried++;

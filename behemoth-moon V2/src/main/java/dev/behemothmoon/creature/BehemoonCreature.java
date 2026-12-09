@@ -144,6 +144,18 @@ public class BehemoonCreature extends PathfinderMob {
         if (speed != null) {
             speed.setBaseValue(s.speed);
         }
+        // v2.21.1 - the fighting figures follow the species file too (a world saved before keeps nothing old)
+        setBase(Attributes.ATTACK_DAMAGE, Math.max(1.0, s.attack));
+        setBase(Attributes.ARMOR, s.armor);
+        setBase(Attributes.ARMOR_TOUGHNESS, s.toughness);
+        setBase(Attributes.KNOCKBACK_RESISTANCE, s.knockback);
+    }
+
+    private void setBase(net.minecraft.world.entity.ai.attributes.Attribute a, double v) {
+        var inst = getAttribute(a);
+        if (inst != null && inst.getBaseValue() != v) {
+            inst.setBaseValue(v);
+        }
     }
 
     @Override
@@ -161,6 +173,8 @@ public class BehemoonCreature extends PathfinderMob {
                 .add(Attributes.MAX_HEALTH, s.health)
                 .add(Attributes.MOVEMENT_SPEED, s.speed)
                 .add(Attributes.ARMOR, s.armor)
+                .add(Attributes.ARMOR_TOUGHNESS, s.toughness)
+                .add(Attributes.KNOCKBACK_RESISTANCE, s.knockback)
                 .add(Attributes.ATTACK_DAMAGE, Math.max(1.0, s.attack))
                 .add(Attributes.FOLLOW_RANGE, 24.0);
     }
@@ -470,6 +484,10 @@ public class BehemoonCreature extends PathfinderMob {
                 }
             }
             return net.minecraft.world.InteractionResult.sidedSuccess(level().isClientSide);
+        }
+        net.minecraft.world.InteractionResult scaled = dev.behemothmoon.farm.FaunaGoods.scale(this, player, hand);
+        if (scaled != null) {
+            return scaled;
         }
         net.minecraft.world.InteractionResult r = CreatureBrain.interact(this, player, hand);
         return r != null ? r : super.mobInteract(player, hand);

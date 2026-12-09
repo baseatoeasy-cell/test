@@ -44,7 +44,7 @@ SPECIES = {
         sheet="Picore-lune v0.2 (Mers de Regolithe): GLB already at the 0.40 scale, not doubled"),
     "lynx_du_val": dict(
         glb="Val-selenien/Lynx-du-Val-v04/Lynx-du-Val-v04.glb",
-        width=0.8, height=1.3, health=24, speed=0.28, attack=5, category="creature",
+        width=0.8, height=1.3, health=60, speed=0.28, attack=12, armor=6, toughness=2, xp=[6, 10], category="creature",  # v2.21.1
         idle="veille", walk="marche", walk_speed=0.88 / 1.30, run="fuite", run_speed=1.93 / 0.70,
         # v2.18.0 (Alexandre: too slow) - 1.75 times the sheet's pace, the clips play faster to keep the feet planted
         speed_factor=1.75,
@@ -52,12 +52,12 @@ SPECIES = {
                   "actions": [{"seq": ["se-couche", "repos-couche*", "se-releve"], "hold": [20, 60], "weight": 3},
                               {"seq": ["veille*"], "hold": [4, 10], "weight": 2}],
                   # neutral: steps aside from a calm player, flees a running one and a jade dragon (fuite -> freine)
-                  "flee": {"radius": 4, "near": 3, "step_aside": True, "dragon": True, "after": "freine", "distance": 16},
+                  "flee": {"radius": 4, "near": 3, "dragon": True, "after": "freine", "distance": 16},
                   "attack": {"warn": "feule", "clip": "coup-de-patte", "hit": 0.3, "reach": 1.4}},
         sheet="Lynx du Val v0.4: walk 0.88 block / 1.30 s, gallop 1.93 block / 0.70 s"),
     "dragon_de_jade": dict(
         glb="01-Val-selenien/dragon-de-jade/Behemoon-Val-Selenien-Claude-v01/mobs/dragon-de-jade/dragon-de-jade.glb",
-        width=2.6, height=2.4, health=80, speed=0.22, attack=8, category="creature",
+        width=2.6, height=2.4, health=500, speed=0.22, attack=20, armor=14, toughness=8, knockback_resistance=0.9, xp=[80, 100], category="creature",  # v2.21.1: the hardest dimension
         idle="repos", walk="marche", walk_speed=1.32 / 2.50, death="defaite", hurt="touche",
         behavior={"move": "flyer", "persistent": True, "territory": 12, "no_suffocation": True, "action_interval": 200, "wander_interval": 240,
                   "rests_at_night": True,
@@ -145,7 +145,7 @@ SPECIES = {
         sheet="Valcorne v0.2: one entity, male / female / young synchronised"),
     "valcorne_male": dict(
         glb="Val-selenien/Valcorne-v02/male/Valcorne-male.glb", variant_of="valcorne",
-        width=1.5, height=2.5, health=30, speed=0.22, attack=6, category="creature",
+        width=1.5, height=2.5, health=45, armor=2, speed=0.22, attack=10, category="creature",
         idle="repos", walk="marche", walk_speed=1.13 / 1.30, run="trot", run_speed=1.61 / 0.767,
         behavior={"rests_at_night": True, "actions": VALCORNE_ADULT + [{"seq": ["veille-sur-petit*"], "hold": [4, 8], "weight": 2, "when": ["young_near"]}],
                   "attack": {"warn": "avertit-du-sabot", "clip": "coup-de-bois", "hit": 0.79, "reach": 1.8}},
@@ -154,7 +154,7 @@ SPECIES = {
         sheet="Valcorne male: 2.3 blocks at the withers, 4 with the antlers (HP and speeds: test values)"),
     "valcorne_femelle": dict(
         glb="Val-selenien/Valcorne-v02/femelle/Valcorne-femelle.glb", variant_of="valcorne",
-        width=1.3, height=2.2, health=26, speed=0.22, attack=5, category="creature",
+        width=1.3, height=2.2, health=36, armor=1, speed=0.22, attack=7, category="creature",
         idle="repos", walk="marche", walk_speed=1.13 / 1.30, run="trot", run_speed=1.61 / 0.767,
         behavior={"rests_at_night": True, "actions": VALCORNE_ADULT + [{"seq": ["veille-sur-petit*"], "hold": [4, 8], "weight": 3, "when": ["young_near"]},
                                                                       {"seq": ["rassemble-petit"], "weight": 1, "when": ["young_near"]}],
@@ -164,7 +164,7 @@ SPECIES = {
         sheet="Valcorne female: 2.1 blocks at the withers"),
     "valcorne_petit": dict(
         glb="Val-selenien/Valcorne-v02/petit/Valcorne-petit.glb", variant_of="valcorne",
-        width=0.7, height=1.2, health=12, speed=0.24, category="creature",
+        width=0.7, height=1.2, health=16, speed=0.24, category="creature",
         idle="repos", walk="marche", walk_speed=0.7, run="trot", run_speed=1.8,
         behavior={"rests_at_night": True,
                   "actions": [{"seq": ["broute*"], "hold": [5, 12], "weight": 5, "when": ["grass"]},

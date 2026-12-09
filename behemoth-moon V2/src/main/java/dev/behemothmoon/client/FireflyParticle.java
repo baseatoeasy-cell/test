@@ -135,6 +135,18 @@ public class FireflyParticle extends TextureSheetParticle {
         this.quadSize = baseSize * (0.9F + 0.15F * glow);
     }
 
+    /** v2.21.1 - seen from afar (from up a hill, in flight), a swarm firefly stays a visible spark. */
+    @Override
+    public float getQuadSize(float partialTicks) {
+        float size = super.getQuadSize(partialTicks);
+        if (swarm) {
+            net.minecraft.world.phys.Vec3 cam = net.minecraft.client.Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
+            double d = Math.sqrt(cam.distanceToSqr(x, y, z));
+            size *= (float) Mth.clamp(d / 14.0, 1.0, 2.6);
+        }
+        return size;
+    }
+
     @Override
     public ParticleRenderType getRenderType() {
         return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
