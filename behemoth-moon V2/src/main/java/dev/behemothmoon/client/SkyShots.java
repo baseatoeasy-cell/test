@@ -689,6 +689,15 @@ public final class SkyShots {
         return server.getPlayerList().getPlayers().get(0);
     }
 
+    /** The CI tester has no armour: Resistance IV for the fights (a real player comes over-equipped), full health. */
+    private static void armoured(ServerPlayer p) {
+        p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        p.getAbilities().flying = false;
+        p.onUpdateAbilities();
+        p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, 2400, 3, false, false));
+        p.setHealth(p.getMaxHealth());
+    }
+
     /**
      * The Mers de Regolithe: who lives there as generated (day, then dusk), and each new behaviour tried on the spot:
      * the Pelerin's surfacing and blow, the Fusants in its wake, the Kraken's grab and its release, the Meduse's
@@ -793,6 +802,12 @@ public final class SkyShots {
                             e -> e.species().id.equals("pelerin_du_croissant"));
                     if (!pel.isEmpty()) {
                         var pp = pel.get(0);
+                        if (pp.clip().equals("veille-surface") || pp.clip().equals("souffle") || pp.clip().equals("remontee")) {
+                            // a school 12 blocks away when it surfaces (the first ones were left far behind)
+                            for (int i = 0; i < 8; i++) {
+                                put(moon, "fusant_amethyste", pp.getX() + 12 + (i % 3), pp.getY() - 1 + (i / 3) * 0.6, pp.getZ() + (i % 2), 0.0F);
+                            }
+                        }
                         long behind = moon.getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class, pp.getBoundingBox().inflate(14),
                                 e -> e.species().id.equals("fusant_amethyste")).size();
                         log("regolith pelerin +" + (kk * 15) + " s: at " + pp.blockPosition().toShortString() + " clip " + pp.clip()
@@ -846,8 +861,8 @@ public final class SkyShots {
                 }
                 var j = jelly.get(0);
                 ServerPlayer p = sp(server);
-                p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
-                p.teleportTo(moon, j.getX() + 0.6, j.getY() + 0.5, j.getZ(), 0.0F, 0.0F);
+                armoured(p);
+                p.teleportTo(moon, j.getX() + 0.6, j.getY() - 1.5, j.getZ(), 0.0F, 0.0F);
                 p.setAirSupply(40);
                 int before = p.getAirSupply();
                 dev.behemothmoon.creature.RegolithBrain.testBubble(j);
@@ -868,11 +883,8 @@ public final class SkyShots {
                 command(server, String.format("kill @e[type=behemothmoon:pelerin_du_croissant,x=%d,y=%d,z=%d,distance=..120]", w.getX(), w.getY(), w.getZ()));
                 var k = put(moon, "kraken_des_profondeurs", w.getX() + 0.5, w.getY() - 9, w.getZ() + 7.5, 180.0F);
                 ServerPlayer p = sp(server);
-                p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
-                p.getAbilities().flying = false;
-                p.onUpdateAbilities();
+                armoured(p);
                 p.teleportTo(moon, w.getX() + 0.5, w.getY() - 7, w.getZ() + 0.5, 0.0F, 0.0F);
-                p.setHealth(p.getMaxHealth());
                 log("regolith kraken: hp " + (k == null ? "-" : Math.round(k.getHealth()) + "/" + Math.round(k.getMaxHealth())) + ", diver in water " + p.isInWater());
             });
             yaw = 0.0F;
@@ -995,7 +1007,7 @@ public final class SkyShots {
                     return;
                 }
                 ServerPlayer p = sp(server);
-                p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+                armoured(p);
                 p.teleportTo(moon, herd.get(0).getX() + 3, herd.get(0).getY(), herd.get(0).getZ(), 0.0F, 0.0F);
                 p.setSprinting(true);
             });
@@ -1023,10 +1035,7 @@ public final class SkyShots {
                 put(moon, "loup_des_iles", s0.getX() + 4.5, y0, s0.getZ() - 3.5, 0.0F);
                 put(moon, "loup_des_iles", s0.getX() + 5.5, y0, s0.getZ() - 4.5, 0.0F);
                 ServerPlayer p = sp(server);
-                p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
-                p.getAbilities().flying = false;
-                p.onUpdateAbilities();
-                p.setHealth(p.getMaxHealth());
+                armoured(p);
                 p.teleportTo(moon, s0.getX() + 4.5, y0, s0.getZ() + 1.0, 180.0F, 0.0F);
                 HEARD.clear();
             });
@@ -1105,10 +1114,7 @@ public final class SkyShots {
                     return;
                 }
                 ServerPlayer p = sp(server);
-                p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
-                p.getAbilities().flying = false;
-                p.onUpdateAbilities();
-                p.setHealth(p.getMaxHealth());
+                armoured(p);
                 p.teleportTo(moon, fe.get(0).getX() + 3.2, fe.get(0).getY() + 0.5, fe.get(0).getZ(), 90.0F, 0.0F);
             });
             return 20;
@@ -1151,6 +1157,20 @@ public final class SkyShots {
                             leaf[0] = new BlockPos(x, y, z);
                         }
                     }
+                }
+                if (leaf[0] == null && shoreAt[0] != null) {
+                    BlockPos t0 = shoreAt[0].offset(-3, 0, 3);
+                    t0 = t0.atY(moon.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, t0.getX(), t0.getZ()));
+                    command(server, String.format("place feature behemothmoon:behemoon/crescent_tree %d %d %d", t0.getX(), t0.getY(), t0.getZ()));
+                    for (int dx = -4; dx <= 4 && leaf[0] == null; dx++) {
+                        for (int dz = -4; dz <= 4 && leaf[0] == null; dz++) {
+                            int y = moon.getHeight(Heightmap.Types.MOTION_BLOCKING, t0.getX() + dx, t0.getZ() + dz);
+                            if (moon.getBlockState(new BlockPos(t0.getX() + dx, y - 1, t0.getZ() + dz)).is(net.minecraft.tags.BlockTags.LEAVES)) {
+                                leaf[0] = new BlockPos(t0.getX() + dx, y, t0.getZ() + dz);
+                            }
+                        }
+                    }
+                    log("regolith: a crescent tree grown at " + t0.toShortString() + ", leaves " + leaf[0]);
                 }
                 if (leaf[0] != null) {
                     command(server, String.format("kill @e[type=!player,x=%d,y=%d,z=%d,distance=..40]", leaf[0].getX(), leaf[0].getY(), leaf[0].getZ()));

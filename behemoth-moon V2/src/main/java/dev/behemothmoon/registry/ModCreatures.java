@@ -122,7 +122,8 @@ public final class ModCreatures {
                     var under = level.getBlockState(pos.below());
                     return (under.is(ModBlocks.REGOLITH.get()) || under.is(BlockTags.DIRT) || under.is(BlockTags.BASE_STONE_OVERWORLD)
                             || under.getSoundType() == net.minecraft.world.level.block.SoundType.STONE) && level.getRawBrightness(pos, 0) > 8
-                            && level.getFluidState(pos).isEmpty();
+                            && level.getFluidState(pos).isEmpty() && level.getFluidState(pos.below()).isEmpty()
+                            && level.canSeeSky(pos); // on the islands, not in their caves (CI 2.22.0: some spawned 60 blocks down)
                 }, replace);
                 case "fusant_amethyste" -> event.register(type.get(), water, floor, (t, level, reason, pos, random) ->
                         level.getFluidState(pos).is(net.minecraft.tags.FluidTags.WATER) && depth(level, pos) >= 5, replace);
