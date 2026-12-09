@@ -1,0 +1,57 @@
+{
+  "width": 4.0,
+  "height": 3.0,
+  "health": 160,
+  "speed": 0.06,
+  "armor": 6,
+  "knockback_resistance": 1.0,
+  "xp": [
+    10,
+    15
+  ],
+  "category": "water",
+  "aquatic": true,
+  "idle": "croisiere",
+  "walk": "croisiere",
+  "walk_speed": 1.4,
+  "behavior": {
+    "move": "swim",
+    "solitary": true
+  },
+  "sheet": "Pelerin du Croissant v0.1: rare and alone in the open sea; croisiere -> remontee -> veille-surface -> souffle (0.80 s, souffle_fx) -> sillage -> plongeon",
+  "model": "pelerin_du_croissant",
+  "clips": {
+    "croisiere": 4,
+    "veille-surface": 3.5417,
+    "remontee": 3.875,
+    "souffle": 3.4583,
+    "sillage": 4.4167,
+    "plongeon": 4.0417,
+    "virage": 4.1667,
+    "evitement": 3.0417
+  },
+  "sounds": {
+    "events": {
+      "ambient": "behemothmoon:creature.pelerin_du_croissant.ambient",
+      "blow": "behemothmoon:creature.pelerin_du_croissant.blow",
+      "dive": "behemothmoon:creature.pelerin_du_croissant.dive",
+      "hurt": "behemothmoon:creature.pelerin_du_croissant.hurt",
+      "death": "behemothmoon:creature.pelerin_du_croissant.death"
+    },
+    "clips": {
+      "souffle": [
+        [
+          0.8,
+          "blow"
+        ]
+      ],
+      "plongeon": [
+        [
+          1.6,
+          "dive"
+        ]
+      ]
+    },
+    "interval": 900
+  }
+}

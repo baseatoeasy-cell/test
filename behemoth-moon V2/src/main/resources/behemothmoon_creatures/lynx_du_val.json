@@ -4,6 +4,12 @@
   "health": 60,
   "speed": 0.28,
   "attack": 12,
+  "armor": 6,
+  "toughness": 2,
+  "xp": [
+    6,
+    10
+  ],
   "category": "creature",
   "idle": "veille",
   "walk": "marche",
@@ -100,11 +106,5 @@
       ]
     },
     "interval": 900
-  },
-  "armor": 6,
-  "toughness": 2,
-  "xp": [
-    6,
-    10
-  ]
+  }
 }

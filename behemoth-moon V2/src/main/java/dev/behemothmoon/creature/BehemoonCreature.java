@@ -126,7 +126,7 @@ public class BehemoonCreature extends PathfinderMob {
         if (home == null) {
             home = blockPosition();
         }
-        if ("hover".equals(baseSpecies().move())) {
+        if ("hover".equals(baseSpecies().move()) || "fixed".equals(baseSpecies().move())) {
             setNoGravity(true);
         }
         return super.finalizeSpawn(level, difficulty, reason, data, tag);
@@ -217,6 +217,14 @@ public class BehemoonCreature extends PathfinderMob {
             setPathfindingMalus(net.minecraft.world.level.pathfinder.BlockPathTypes.WATER, 0.0F);
             return new net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation(this, level);
         }
+        if ("amphibious".equals(move)) {
+            // v2.22.0 - the Fendecume: walks on the rocks and swims in the pools (as the axolotl does)
+            moveControl = new net.minecraft.world.entity.ai.control.SmoothSwimmingMoveControl(this, 85, 10, 0.5F, 1.0F, false);
+            lookControl = new net.minecraft.world.entity.ai.control.SmoothSwimmingLookControl(this, 20);
+            setPathfindingMalus(net.minecraft.world.level.pathfinder.BlockPathTypes.WATER, 0.0F);
+            setPathfindingMalus(net.minecraft.world.level.pathfinder.BlockPathTypes.WATER_BORDER, 0.0F);
+            return new net.minecraft.world.entity.ai.navigation.AmphibiousPathNavigation(this, level);
+        }
         if (baseSpecies().behavior.has("wade")) {
             setPathfindingMalus(net.minecraft.world.level.pathfinder.BlockPathTypes.WATER, 0.0F);
             setPathfindingMalus(net.minecraft.world.level.pathfinder.BlockPathTypes.WATER_BORDER, 0.0F);
@@ -291,6 +299,17 @@ public class BehemoonCreature extends PathfinderMob {
             move(net.minecraft.world.entity.MoverType.SELF, getDeltaMovement());
             setDeltaMovement(getDeltaMovement().scale(0.96));
             calculateEntityAnimation(false);
+            return;
+        }
+        if ("fixed".equals(baseSpecies().move())) {
+            // v2.22.0 - the Rosace des tombants stays where it grew, its back to the rock
+            setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+            return;
+        }
+        if (isEffectiveAi() && "amphibious".equals(baseSpecies().move()) && isInWater()) {
+            moveRelative(getSpeed(), input);
+            move(net.minecraft.world.entity.MoverType.SELF, getDeltaMovement());
+            setDeltaMovement(getDeltaMovement().scale(0.9));
             return;
         }
         if (isEffectiveAi() && swimmer() && isInWater()) {
@@ -673,6 +692,11 @@ public class BehemoonCreature extends PathfinderMob {
     public net.minecraft.world.phys.Vec3 flightTarget;
     public boolean flightLow;
     public boolean flying;
+    /** v2.22.0 - the Kraken's hold: who it holds and until when (not saved: a reload frees him). */
+    public java.util.UUID held;
+    public long heldUntil;
+    /** v2.22.0 - the Pelerin's wake, open to the Fusants until this game time. */
+    public long wakeUntil;
 
     /**
      * Plays a sequence ("se-couche", "sommeil*", "se-releve": the starred clip loops for hold ticks) with the body
@@ -784,10 +808,48 @@ public class BehemoonCreature extends PathfinderMob {
         return (float) Math.sqrt(dx * dx + dz * dz) * 20.0F;
     }
 
+    /** v2.22.0 - a leap that plays its clips ("jump": [leap, landing]; Sautefaille, Loup des iles); landing pending. */
+    private boolean leapt;
+    private boolean wasInWater;
+
+    @Override
+    protected void jumpFromGround() {
+        super.jumpFromGround();
+        CreatureSpecies s = species();
+        if (!level().isClientSide && s.behavior.has("jump") && !busy()) {
+            var seq = s.behavior.getAsJsonArray("jump");
+            if (seq.size() > 0 && s.has(seq.get(0).getAsString())) {
+                play(seq.get(0).getAsString(), false);
+                leapt = true;
+            }
+        }
+    }
+
+    @Override
+    public boolean isPushable() {
+        return !"fixed".equals(baseSpecies().move()) && super.isPushable();
+    }
+
     @Override
     public void tick() {
         super.tick();
         if (!level().isClientSide) {
+            CreatureSpecies sp = species();
+            if (leapt && onGround() && tickCount > 1) {
+                leapt = false;
+                var seq = sp.behavior.has("jump") ? sp.behavior.getAsJsonArray("jump") : null;
+                if (seq != null && seq.size() > 1 && !busy()) {
+                    play(seq.get(1).getAsString(), false);
+                }
+            }
+            boolean inWater = isInWater();
+            if (inWater && !wasInWater && sp.behavior.has("dive") && !busy() && tickCount > 20) {
+                play(sp.behavior.get("dive").getAsString(), false); // Fendecume: plongee as it goes in
+            }
+            wasInWater = inWater;
+            if (isAlive()) {
+                RegolithBrain.tick(this);
+            }
             if (entityData.get(CLIP_HELD)) {
                 // test command: the clip plays in place, facing where it was (the dragon's crystals stay in their axis)
                 navigation.stop();
@@ -844,8 +906,12 @@ public class BehemoonCreature extends PathfinderMob {
         }
         yawRate += (Math.abs(net.minecraft.util.Mth.wrapDegrees(getYRot() - yRotO)) - yawRate) * 0.3F;
         String wanted;
+        String waterMove = s.behavior.has("water_move") ? s.behavior.get("water_move").getAsString() : "";
         if (motion != null && s.has(motion)) {
             wanted = motion;
+        } else if (!waterMove.isEmpty() && isInWater() && !onGround()) {
+            // v2.22.0 - an amphibian swims in the water (Fendecume: nage), on the lookout when still (affut)
+            wanted = moving ? waterMove : s.behavior.has("water_idle") ? s.behavior.get("water_idle").getAsString() : s.idle;
         } else if (swimmer() && !isInWater()) {
             wanted = s.has("hors-eau") ? "hors-eau" : s.idle;
         } else if (moving && fleeing && s.has(s.run)) {

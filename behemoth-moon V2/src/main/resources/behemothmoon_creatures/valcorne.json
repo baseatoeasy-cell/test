@@ -26,7 +26,7 @@
   "sheet": "Valcorne v0.2: one entity, male / female / young synchronised",
   "width": 1.5,
   "height": 2.5,
-  "health": 30,
+  "health": 45,
   "speed": 0.22,
   "category": "creature",
   "model": "valcorne_male"

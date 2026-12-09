@@ -313,8 +313,129 @@ def squeak(f0, d):
 
 
 
+# ---------------------------------------------------------------- v2.22.0: the Mers de Regolithe (low voices, no shrill highs)
+
+def bleat(f0, d):
+    """Sautefaille: a short nasal bleat of a small leaping grazer (wobbling pitch, two formants)."""
+    t = t_(d)
+    f = f0 * (1 + 0.08 * np.sin(2 * np.pi * 9.0 * t)) * np.interp(t, [0, d * 0.3, d], [0.92, 1.05, 0.85])
+    ph = osc(f)
+    pulses = signal.sawtooth(ph) * 0.8 + 0.15 * rng.standard_normal(len(t))
+    v = formant(pulses, 620, 4) + 0.8 * formant(pulses, 1450, 5)
+    return reverb(lp(v, 3000) * env(len(t), 0.03, d * 0.5), 0.2, 0.15)
+
+
+def howl(f0, d):
+    """Loup des iles: a low howl rising to a held note then falling (breathy, no whistle)."""
+    t = t_(d)
+    f = np.interp(t, [0, d * 0.25, d * 0.7, d], [f0 * 0.7, f0, f0 * 1.03, f0 * 0.6])
+    f = f * (1 + 0.01 * np.sin(2 * np.pi * 5.0 * t))
+    ph = osc(f)
+    tone = np.sin(ph) + 0.35 * np.sin(2 * ph) + 0.1 * np.sin(3 * ph)
+    breath = bp(rng.standard_normal(len(t)), 300, 2200) * 0.12
+    return reverb(lp(tone + breath, 2500) * env(len(t), 0.25, d * 0.4), 0.45, 0.3)
+
+
+def snarl(f0, d):
+    """Loup des iles / Fendecume: a growl, rough pulses under a low formant."""
+    t = t_(d)
+    am = 0.6 + 0.4 * np.sin(2 * np.pi * 28 * t + rng.random() * 6)
+    ph = osc(f0 * (1 + 0.05 * rng.standard_normal(len(t)).cumsum() / np.sqrt(len(t))))
+    x = (signal.sawtooth(ph) + 0.6 * rng.standard_normal(len(t))) * am
+    v = formant(x, 380, 3) + 0.6 * formant(x, 900, 4)
+    return lp(v, 2200) * env(len(t), 0.04, d * 0.4)
+
+
+def rumble(f0, d):
+    """Kraken: a deep rumble under the water, slow beats."""
+    t = t_(d)
+    x = np.sin(osc(f0 * (1 + 0.03 * np.sin(2 * np.pi * 0.7 * t)))) + 0.5 * np.sin(osc(f0 * 1.5))
+    x = x * (0.7 + 0.3 * np.sin(2 * np.pi * 3.0 * t)) + 0.3 * lp(rng.standard_normal(len(t)), 300)
+    return reverb(lp(x, 600) * env(len(t), 0.3, d * 0.5), 0.6, 0.35)
+
+
+def blub(n, base=220):
+    """Meduse-lanterne: a few soft bubbles rising (low glides, no pop)."""
+    out = []
+    for i in range(n):
+        d = 0.07 + rng.random() * 0.05
+        t = t_(d)
+        f = base * (1 + i * 0.12) * np.interp(t, [0, d], [1.0, 2.2])
+        out.append(np.sin(osc(f)) * env(len(t), 0.01, d * 0.7))
+        out.append(np.zeros(int((0.05 + rng.random() * 0.08) * SR)))
+    return reverb(lp(np.concatenate(out), 1800), 0.3, 0.3)
+
+
+def moan(f0, d):
+    """Pelerin du Croissant: a long low song of a great sea animal."""
+    t = t_(d)
+    f = np.interp(t, [0, d * 0.4, d * 0.8, d], [f0, f0 * 1.35, f0 * 1.2, f0 * 0.8])
+    ph = osc(f)
+    x = np.sin(ph) + 0.4 * np.sin(2 * ph) + 0.15 * np.sin(3 * ph)
+    return reverb(lp(x, 1200) * env(len(t), 0.4, d * 0.4), 0.8, 0.4)
+
+
+def blow(d=1.4):
+    """Pelerin: the blow of its vent, a low breath burst."""
+    t = t_(d)
+    x = bp(rng.standard_normal(len(t)), 120, 1600) * np.exp(-t * 2.2) * env(len(t), 0.04, 0.5)
+    return reverb(x, 0.4, 0.25)
+
+
+def glass(f0, d):
+    """Rosace des tombants: a soft, low resonant hum while its crown opens (no high chime)."""
+    t = t_(d)
+    x = np.sin(osc(np.full(len(t), f0))) + 0.5 * np.sin(osc(np.full(len(t), f0 * 1.5))) + 0.2 * np.sin(osc(np.full(len(t), f0 * 2.01)))
+    x = x * (0.75 + 0.25 * np.sin(2 * np.pi * 1.3 * t))
+    return reverb(lp(x, 1400) * env(len(t), 0.5, d * 0.5), 0.6, 0.35)
+
+
+def rattle(d):
+    """Fendecume: the rattle of its opening gills, rough and dry, low."""
+    t = t_(d)
+    am = (np.sin(2 * np.pi * 34 * t) > 0.2).astype(float)
+    x = bp(rng.standard_normal(len(t)), 250, 2400) * am
+    return lp(x, 2600) * env(len(t), 0.02, d * 0.3)
+
+
+def chirp(f0, d):
+    """Picore-lune: a soft low chirp (two quick syllables, not shrill)."""
+    out = []
+    for k in range(2):
+        tt = t_(d)
+        f = f0 * np.interp(tt, [0, d], [1.0, 1.25 - 0.1 * k])
+        out.append(np.sin(osc(f)) * env(len(tt), 0.006, d * 0.6) + 0.2 * np.sin(2 * osc(f)) * env(len(tt), 0.006, d * 0.6))
+        out.append(np.zeros(int(0.05 * SR)))
+    return reverb(lp(np.concatenate(out), 3000), 0.2, 0.2)
+
+
 if __name__ == "__main__":
     import sys
+    if "--v222" in sys.argv:
+        # v2.22.0: the Mers de Regolithe
+        for i, (f, d) in enumerate([(300, 0.32), (340, 0.26), (280, 0.38)]):
+            save(bleat(f, d), f"creature/sautefaille/bleat{i + 1}")
+        save(howl(330, 2.4), "creature/loup/howl1")
+        save(howl(300, 2.0), "creature/loup/howl2")
+        for i, (f, d) in enumerate([(90, 0.6), (80, 0.8)]):
+            save(snarl(f, d), f"creature/loup/growl{i + 1}")
+        for i, (f, d) in enumerate([(70, 0.7), (60, 0.9)]):
+            save(snarl(f, d), f"creature/fendecume/growl{i + 1}")
+        save(rattle(1.1), "creature/fendecume/rattle")
+        save(rumble(42, 2.6), "creature/kraken/rumble1")
+        save(rumble(36, 3.0), "creature/kraken/rumble2")
+        save(blub(4), "creature/meduse/bubble1")
+        save(blub(6, 200), "creature/meduse/bubble2")
+        save(moan(95, 3.2), "creature/pelerin/song1")
+        save(moan(82, 3.8), "creature/pelerin/song2")
+        save(blow(), "creature/pelerin/blow")
+        save(glass(196, 2.4), "creature/rosace/hum1")
+        save(glass(174, 2.8), "creature/rosace/hum2")
+        save(chirp(900, 0.07), "creature/picore/chirp1")
+        save(chirp(820, 0.09), "creature/picore/chirp2")
+        save(pebbles(4), "creature/retourne/clicks1")
+        save(pebbles(6), "creature/retourne/clicks2")
+        sys.exit(0)
     if "--v221" in sys.argv:
         # only the voices redone in v2.21.0 (the others are kept as they are)
         for i, (f, n) in enumerate([(1500, 3), (1350, 4), (1650, 2)]):

@@ -1,0 +1,42 @@
+{
+  "width": 0.9,
+  "height": 1.2,
+  "health": 8,
+  "speed": 0.04,
+  "xp": [
+    1,
+    2
+  ],
+  "category": "water",
+  "aquatic": true,
+  "idle": "pulsation",
+  "walk": "pulsation",
+  "walk_speed": 0.4,
+  "behavior": {
+    "move": "swim",
+    "drift": true
+  },
+  "sheet": "Meduse-lanterne v0.2: passive, drifts in small groups; a bubble at 1.19 s of relache-bulle gives some air",
+  "model": "meduse_lanterne",
+  "clips": {
+    "pulsation": 2.375,
+    "relache-bulle": 2.8333
+  },
+  "sounds": {
+    "events": {
+      "ambient": "behemothmoon:creature.meduse_lanterne.ambient",
+      "bubble": "behemothmoon:creature.meduse_lanterne.bubble",
+      "hurt": "behemothmoon:creature.meduse_lanterne.hurt",
+      "death": "behemothmoon:creature.meduse_lanterne.death"
+    },
+    "clips": {
+      "relache-bulle": [
+        [
+          1.19,
+          "bubble"
+        ]
+      ]
+    },
+    "interval": 900
+  }
+}

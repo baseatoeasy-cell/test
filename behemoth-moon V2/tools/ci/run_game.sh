@@ -9,7 +9,7 @@ mkdir -p "$G/logs"
 rm -f "$G/logs/latest.log"
 xvfb-run -a -s "-screen 0 1280x720x24" env LIBGL_ALWAYS_SOFTWARE=1 \
   portablemc --main-dir "$HOME/mc" start forge::1.20.1-47.4.0 --mc-dir "$G" -u SkyTester --resolution "$RES" \
-  --jvm-arg=-Xmx3G --jvm-arg=-Dbehemothmoon.skyshots=true --jvm-arg="-Dbehemothmoon.skyshots.tag=$TAG" ${EXTRA_JVM:+--jvm-arg=$EXTRA_JVM} > "$TAG.log" 2>&1 &
+  --jvm-arg=-Xmx3G --jvm-arg=-Dbehemothmoon.skyshots=true --jvm-arg="-Dbehemothmoon.skyshots.tag=$TAG" $(for a in $EXTRA_JVM; do printf -- "--jvm-arg=%s " "$a"; done) > "$TAG.log" 2>&1 &
 PID=$!
 END=$((SECONDS + MAX * 60))
 SEEN=0

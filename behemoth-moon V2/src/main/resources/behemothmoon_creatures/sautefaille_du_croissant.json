@@ -1,0 +1,133 @@
+{
+  "width": 1.0,
+  "height": 1.4,
+  "health": 22,
+  "speed": 0.24,
+  "xp": [
+    1,
+    3
+  ],
+  "category": "creature",
+  "idle": "veille",
+  "walk": "marche",
+  "walk_speed": 0.6,
+  "run": "fuite",
+  "run_speed": 1.8281036834924966,
+  "behavior": {
+    "persistent": true,
+    "rests_at_night": true,
+    "herd": true,
+    "jump": [
+      "saut-faille",
+      "reception"
+    ],
+    "actions": [
+      {
+        "seq": [
+          "broute*"
+        ],
+        "hold": [
+          5,
+          12
+        ],
+        "weight": 6,
+        "when": [
+          "grass"
+        ]
+      },
+      {
+        "seq": [
+          "se-couche",
+          "repos-couche*",
+          "se-releve"
+        ],
+        "hold": [
+          40,
+          120
+        ],
+        "weight": 10,
+        "when": [
+          "night",
+          "calm"
+        ]
+      },
+      {
+        "seq": [
+          "veille*"
+        ],
+        "hold": [
+          3,
+          8
+        ],
+        "weight": 2
+      }
+    ],
+    "flee": {
+      "radius": 10,
+      "near": 4,
+      "alert": "alerte",
+      "wake": "se-releve",
+      "distance": 14,
+      "wolf": true
+    }
+  },
+  "sheet": "Sautefaille du Croissant V02: walk 0.78 block / 1.3 s, flight 1.34 block / 0.733 s; leaps the cracks of the terraces",
+  "model": "sautefaille_du_croissant",
+  "clips": {
+    "veille": 2.4,
+    "marche": 1.3,
+    "broute": 2.9,
+    "alerte": 0.9167,
+    "fuite": 0.7333,
+    "impulsion": 0.75,
+    "saut-faille": 0.65,
+    "reception": 0.8333,
+    "grimpe-marche": 2.2,
+    "se-couche": 1.3,
+    "repos-couche": 2.4,
+    "se-releve": 1.1667
+  },
+  "sounds": {
+    "events": {
+      "ambient": "behemothmoon:creature.sautefaille_du_croissant.ambient",
+      "alert": "behemothmoon:creature.sautefaille_du_croissant.alert",
+      "eat": "behemothmoon:creature.sautefaille_du_croissant.eat",
+      "step": "behemothmoon:creature.sautefaille_du_croissant.step",
+      "leap": "behemothmoon:creature.sautefaille_du_croissant.leap",
+      "land": "behemothmoon:creature.sautefaille_du_croissant.land",
+      "hurt": "behemothmoon:creature.sautefaille_du_croissant.hurt",
+      "death": "behemothmoon:creature.sautefaille_du_croissant.death"
+    },
+    "clips": {
+      "alerte": [
+        [
+          0.1,
+          "alert"
+        ]
+      ],
+      "broute": [
+        [
+          0.9,
+          "eat"
+        ],
+        [
+          2.1,
+          "eat"
+        ]
+      ],
+      "saut-faille": [
+        [
+          0.0,
+          "leap"
+        ]
+      ],
+      "reception": [
+        [
+          0.05,
+          "land"
+        ]
+      ]
+    },
+    "interval": 420
+  }
+}

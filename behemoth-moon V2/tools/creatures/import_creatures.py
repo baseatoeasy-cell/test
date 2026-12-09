@@ -35,13 +35,17 @@ VALCORNE_ADULT = [
 ]
 
 SPECIES = {
+    # v2.22.0 - lot 3: the Mers de Regolithe (Regolithe-1/2.zip, Sautefaille and Picore-lune V02, Fendecume v01).
+    # The beasts that can fight have plenty of health and are aggressive (Alexandre, 09/12: the hardest dimension).
     "picore_lune": dict(
-        glb="Mers-de-Regolithe/Picore-lune-v02/Picore-lune-v02.glb",
-        width=0.45, height=0.45, health=4, speed=0.2, category="creature",
+        glb="02-Mers-de-Regolithe/Picore-lune-v02/Behemoon-Nouveautes-Claude/Mers-de-Regolithe/Picore-lune-v02/Picore-lune-v02.glb",
+        width=0.45, height=0.45, health=6, speed=0.2, xp=[1, 2], category="ambient",
         idle="perche", walk="marche-sol", walk_speed=0.25,
-        behavior={"actions": [{"seq": ["picore"], "weight": 3}, {"seq": ["perche*"], "hold": [3, 8], "weight": 2}],
-                  "flee": {"radius": 6, "near": 2.5, "alert": "alerte", "distance": 8}},
-        sheet="Picore-lune v0.2 (Mers de Regolithe): GLB already at the 0.40 scale, not doubled"),
+        behavior={"move": "perch",
+                  "actions": [{"seq": ["picore"], "weight": 4, "when": ["dry", "ground"]},
+                              {"seq": ["perche*"], "hold": [4, 10], "weight": 3, "when": ["leaves"]},
+                              {"seq": ["saut-perchoir"], "weight": 1, "when": ["leaves"]}]},
+        sheet="Picore-lune V02 (Mers de Regolithe): GLB already at the 0.40 scale; short flights tree to tree, pecks seeds, dawn and dusk"),
     "lynx_du_val": dict(
         glb="Val-selenien/Lynx-du-Val-v04/Lynx-du-Val-v04.glb",
         width=0.8, height=1.3, health=60, speed=0.28, attack=12, armor=6, toughness=2, xp=[6, 10], category="creature",  # v2.21.1
@@ -175,6 +179,84 @@ SPECIES = {
         corrections=[{"clips": ["broute"], "bone": "encolure", "axis": [1, 0, 0], "angle": 10},
                      {"clips": ["broute"], "bone": "tete", "axis": [1, 0, 0], "angle": 4}],
         sheet="Valcorne young: 1.1 block at the withers"),
+    "sautefaille_du_croissant": dict(
+        glb="02-Mers-de-Regolithe/Sautefaille-du-Croissant-v02/Behemoon-Nouveautes-Claude/Mers-de-Regolithe/Sautefaille-du-Croissant-v02/Sautefaille-du-Croissant-v02.glb",
+        width=1.0, height=1.4, health=22, speed=0.24, xp=[1, 3], category="creature",
+        idle="veille", walk="marche", walk_speed=0.78 / 1.30, run="fuite", run_speed=1.34 / 0.733,
+        behavior={"persistent": True, "rests_at_night": True, "herd": True,
+                  "jump": ["saut-faille", "reception"],
+                  "actions": [{"seq": ["broute*"], "hold": [5, 12], "weight": 6, "when": ["grass"]},
+                              {"seq": ["se-couche", "repos-couche*", "se-releve"], "hold": [40, 120], "weight": 10, "when": ["night", "calm"]},
+                              {"seq": ["veille*"], "hold": [3, 8], "weight": 2}],
+                  "flee": {"radius": 10, "near": 4, "alert": "alerte", "wake": "se-releve", "distance": 14, "wolf": True}},
+        sheet="Sautefaille du Croissant V02: walk 0.78 block / 1.3 s, flight 1.34 block / 0.733 s; leaps the cracks of the terraces"),
+    "loup_des_iles": dict(
+        glb="02-Mers-de-Regolithe/loup-des-iles/Behemoon-Regolithe-Claude-v01/mobs/loup-des-iles/loup-des-iles.glb",
+        width=0.9, height=1.5, health=50, speed=0.28, attack=9, armor=4, toughness=1, xp=[5, 8], category="creature",
+        idle="repos", walk="marche", walk_speed=1.04 / 1.38,
+        speed_factor=1.4,
+        behavior={"persistent": True, "pack": True, "jump": ["bond"],
+                  "actions": [{"seq": ["repos*"], "hold": [6, 14], "weight": 3}],
+                  "attack": {"clip": "riposte", "hit": 0.76, "reach": 1.6},
+                  "hunt": {"prey": ["sautefaille_du_croissant", "retourne_galet"], "leap": "bond", "leap_at": 0.49}},
+        sheet="Loup des iles v0.2: neutral, the pack answers a blow (riposte, bite at 0.76 s); walk 1.04 block / 1.38 s"),
+    "fendecume": dict(
+        glb="02-Mers-de-Regolithe/Fendecume-v01/Behemoon-Nouveautes-Claude/Mers-de-Regolithe/Fendecume-v01/Behemoon-Fendecume-v01.glb",
+        width=1.4, height=1.0, health=70, speed=0.22, attack=10, armor=6, toughness=2, xp=[8, 12], category="creature",
+        aquatic=True, yaw=-90.0,
+        idle="fendecume.affut", walk="fendecume.marche", walk_speed=1.0,
+        behavior={"move": "amphibious", "persistent": True, "water_move": "fendecume.nage", "water_idle": "fendecume.affut",
+                  "dive": "fendecume.plongee"},
+        sheet="Fendecume v01: refuge radius 6, alarm 3.8, tail 2.45 (tick 11, cooldown 44), bite 1.15 (tick 5, cooldown 27), hunts the Retourne-galet within 4.8"),
+    "kraken_des_profondeurs": dict(
+        glb="02-Mers-de-Regolithe/kraken/Behemoon-Regolithe-Claude-v01/mobs/kraken/kraken.glb",
+        width=3.0, height=3.5, health=300, speed=0.12, attack=16, armor=10, toughness=4, knockback_resistance=0.8, xp=[40, 60],
+        category="monster", aquatic=True,
+        idle="nage", walk="nage", walk_speed=1.6,
+        behavior={"move": "swim", "solitary": True},
+        sheet="Kraken v0.2: hostile to a player in the water; saisie: signal 0.15-0.89 s, arm thrown at 1.11 s, released by a blow"),
+    "meduse_lanterne": dict(
+        glb="02-Mers-de-Regolithe/meduse-lanterne/Behemoon-Regolithe-Claude-v01/mobs/meduse-lanterne/meduse-lanterne.glb",
+        width=0.9, height=1.2, health=8, speed=0.04, xp=[1, 2], category="water", aquatic=True,
+        idle="pulsation", walk="pulsation", walk_speed=0.4,
+        behavior={"move": "swim", "drift": True},
+        sheet="Meduse-lanterne v0.2: passive, drifts in small groups; a bubble at 1.19 s of relache-bulle gives some air"),
+    "voilier_des_brisants": dict(
+        glb="02-Mers-de-Regolithe/voilier-des-brisants/Behemoon-Regolithe-Claude-v01/mobs/voilier-des-brisants/voilier-des-brisants.glb",
+        width=1.6, height=0.9, health=14, speed=0.06, xp=[1, 3], category="water", aquatic=True,
+        idle="nage", walk="nage", walk_speed=1.2,
+        behavior={"move": "swim", "flee": {"radius": 5, "near": 3, "distance": 10, "dive": True}},
+        sheet="Voilier des brisants v0.1: 10 HP, 2-3 near the reefs; at dusk the sail rises (remontee 0.64 block) and they reach an island's shelter"),
+    "retourne_galet": dict(
+        glb="02-Mers-de-Regolithe/retourne-galet/Behemoon-Regolithe-Claude-v01/mobs/retourne-galet/retourne-galet.glb",
+        width=0.9, height=0.5, health=8, speed=0.15, xp=[1, 2], category="ambient",
+        idle="veille", walk="marche-laterale", walk_speed=0.30 / 1.38,
+        behavior={"sideways": True, "action_interval": 140, "wander_interval": 160,
+                  "actions": [{"seq": ["souleve-galet"], "weight": 5, "when": ["beach"]},
+                              {"seq": ["veille*"], "hold": [3, 8], "weight": 2}],
+                  "flee": {"radius": 5, "near": 2.5, "pre": "repli", "distance": 6, "wolf": True}},
+        sheet="Retourne-galet v0.1: 6 HP, 1-3 on the shores; side walk 0.30 block / 1.33 s; the pebble shows only while it lifts it"),
+    "fusant_amethyste": dict(
+        glb="02-Mers-de-Regolithe/fusant-amethyste/Behemoon-Regolithe-Claude-v01/mobs/fusant-amethyste/fusant-amethyste.glb",
+        width=0.5, height=0.5, health=4, speed=1.4 / 20, xp=[1, 2], category="fish", aquatic=True,
+        idle="veille-eau", walk="nage-banc", walk_speed=1.4, run="dispersion", run_speed=4.0,
+        behavior={"move": "swim", "turn_clip": "virage-banc", "wander_interval": 50,
+                  "actions": [{"seq": ["chasse-surface"], "weight": 2, "when": ["surface"]},
+                              {"seq": ["veille-eau*"], "hold": [2, 5], "weight": 2}],
+                  "flee": {"radius": 6, "near": 3, "distance": 9}},
+        sheet="Fusant d'amethyste v0.1: schools of 8-12 in the open sea between the islands; follows a Pelerin's wake"),
+    "pelerin_du_croissant": dict(
+        glb="02-Mers-de-Regolithe/pelerin-croissant/Behemoon-Regolithe-Claude-v01/mobs/pelerin-croissant/pelerin-croissant.glb",
+        width=4.0, height=3.0, health=160, speed=0.06, armor=6, knockback_resistance=1.0, xp=[10, 15], category="water", aquatic=True,
+        idle="croisiere", walk="croisiere", walk_speed=1.4,
+        behavior={"move": "swim", "solitary": True},
+        sheet="Pelerin du Croissant v0.1: rare and alone in the open sea; croisiere -> remontee -> veille-surface -> souffle (0.80 s, souffle_fx) -> sillage -> plongeon"),
+    "rosace_des_tombants": dict(
+        glb="02-Mers-de-Regolithe/rosace-tombants/Behemoon-Regolithe-Claude-v01/mobs/rosace-tombants/rosace-tombants.glb",
+        width=1.0, height=2.0, health=10, speed=0.0, xp=[1, 2], category="water", aquatic=True,
+        idle="filtration", walk="filtration", walk_speed=0.0,
+        behavior={"move": "fixed", "no_suffocation": True},
+        sheet="Rosace des tombants v0.1: fixed on an underwater cliff, its back to the rock; closes when a diver comes near"),
 }
 
 
@@ -351,7 +433,8 @@ def main():
         if not os.path.exists(dst):
             print("missing", src)
             continue
-        if sid == "lynx_du_val":
+        if sid == "lynx_du_val" and os.path.exists(src):
+            # only on a fresh copy of the delivery (v2.22.0: re-running without it moved the eyes twice)
             print("  lynx eyes: moved", patch_lynx_eyes(dst), "vertices")
         if sid == "dragon_de_jade":
             add_clip(dst, "morsure", "repos", 1.1, DRAGON_BITE)

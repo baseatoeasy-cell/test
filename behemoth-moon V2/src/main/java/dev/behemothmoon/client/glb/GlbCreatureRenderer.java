@@ -44,6 +44,8 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
         float speed;
         /** v2.21.0 - the body's pitch, eased toward the entity's. */
         float pitch;
+        /** v2.22.0 - the side walk (Retourne-galet): the body turned a quarter to its heading while it walks. */
+        float side;
         final Map<String, Integer> bones = new java.util.HashMap<>();
 
         State(Glb glb) {
@@ -123,7 +125,10 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
 
         poseStack.pushPose();
         float bodyYaw = Mth.rotLerp(partialTick, entity.yBodyRotO, entity.yBodyRot);
-        poseStack.mulPose(Axis.YP.rotationDegrees(-bodyYaw + species.yaw));
+        // v2.22.0 - a crab walks sideways: its flank leads while the side-walk clip plays
+        float sideTarget = species.behavior.has("sideways") && clip.equals(species.walk) ? -90.0F : 0.0F;
+        st.side += (sideTarget - st.side) * 0.15F;
+        poseStack.mulPose(Axis.YP.rotationDegrees(-bodyYaw + species.yaw + st.side));
         // v2.21.0 - the whole body pitched (the Papillon des voutes clings head up to a hanging vine)
         st.pitch += (entity.bodyPitch() - st.pitch) * 0.2F;
         if (Math.abs(st.pitch) > 0.05F) {

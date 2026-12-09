@@ -100,14 +100,18 @@ public final class CreatureBrain {
             default -> {
             }
         }
-        if ("swim".equals(move)) {
+        // v2.22.0 - lot 3: the Mers de Regolithe
+        if (RegolithBrain.IDS.contains(id)) {
+            RegolithBrain.install(m, goals, targets, id);
+        }
+        if ("swim".equals(move) && !beh.has("solitary")) {
             goals.addGoal(5, new SchoolGoal(m));
         }
         goals.addGoal(6, new ActionGoal(m));
-        if (!"hover".equals(move) && !"moth".equals(move)) {
+        if (!"hover".equals(move) && !"moth".equals(move) && !"perch".equals(move) && !"fixed".equals(move)) {
             goals.addGoal(7, new WanderGoal(m));
         }
-        if (!"swim".equals(move) && !"hover".equals(move) && !"moth".equals(move)) {
+        if (!"swim".equals(move) && !"hover".equals(move) && !"moth".equals(move) && !"fixed".equals(move)) {
             goals.addGoal(8, new LookAtPlayerGoal(m, Player.class, 8.0F));
             goals.addGoal(9, new RandomLookAroundGoal(m));
         }
@@ -143,6 +147,7 @@ public final class CreatureBrain {
             if (m.baseSpecies().id.equals("oriflamme_du_val")) {
                 m.riseUntil = m.level().getGameTime() + 60;
             }
+            RegolithBrain.onHurt(m, source);
         }
     }
 
@@ -371,8 +376,26 @@ public final class CreatureBrain {
                     case "twilight" -> twilight(l);
                     case "grass" -> {
                         BlockState below = l.getBlockState(m.blockPosition().below());
-                        yield below.is(BlockTags.DIRT) || is(below, BehemoonBlocks.SELENIAN_GRASS_BLOCK)
-                                || l.getBlockState(m.blockPosition()).is(BehemoonBlocks.SELENIAN_GRASS.get());
+                        if (below.is(BlockTags.DIRT) || is(below, BehemoonBlocks.SELENIAN_GRASS_BLOCK)
+                                || l.getBlockState(m.blockPosition()).is(BehemoonBlocks.SELENIAN_GRASS.get())) {
+                            yield true;
+                        }
+                        // v2.22.0 - the Sautefaille grazes the young shoots and the moon violets of the islands
+                        BlockPos f = near(m, 1, p -> l.getBlockState(p).is(BehemoonBlocks.VIOLET_TUFT.get()) || l.getBlockState(p).is(BehemoonBlocks.MOON_VIOLET.get()));
+                        if (f != null) {
+                            face[0] = m.yawTo(Vec3.atCenterOf(f));
+                        }
+                        yield f != null;
+                    }
+                    case "ground" -> m.onGround() && !leaves(l.getBlockState(m.blockPosition().below())) && !m.isInWater();
+                    case "surface" -> {
+                        double sf = RegolithBrain.surface(l, m.position());
+                        yield !Double.isNaN(sf) && sf - m.getY() < 2.5;
+                    }
+                    case "beach" -> {
+                        // v2.22.0 - the Retourne-galet: on mineral ground at the water's edge
+                        BlockPos w = water(m, 3);
+                        yield m.onGround() && w != null && rocky(l.getBlockState(m.blockPosition().below())) && RegolithBrain.wolfNear(m, 6.0) == null;
                     }
                     case "water" -> {
                         BlockPos w = water(m, 2);
@@ -606,6 +629,14 @@ public final class CreatureBrain {
             if (now - m.lastAlarm < 60 && m.threat != null) {
                 return true;
             }
+            if (cfg.has("wolf")) {
+                // v2.22.0 - a wild Loup des iles close by (the Sautefaille's and the Retourne-galet's predator)
+                Vec3 w = RegolithBrain.wolfNear(m, 8.0);
+                if (w != null) {
+                    m.threat = w;
+                    return true;
+                }
+            }
             if (cfg.has("dragon") && !m.baseSpecies().id.equals("dragon_de_jade")) {
                 for (BehemoonCreature d : m.level().getEntitiesOfClass(BehemoonCreature.class, m.getBoundingBox().inflate(16.0),
                         e -> e.baseSpecies().id.equals("dragon_de_jade"))) {
@@ -678,6 +709,9 @@ public final class CreatureBrain {
                 }
                 if (to == null && m.swimmer()) {
                     to = m.position().add(m.position().subtract(m.threat).normalize().scale(6.0));
+                }
+                if (to != null && m.swimmer() && cfg.has("dive")) {
+                    to = to.add(0.0, -3.0, 0.0); // v2.22.0 - the Voilier dives away
                 }
                 if (to != null) {
                     m.fleeing = !stepAside;
@@ -999,6 +1033,7 @@ public final class CreatureBrain {
         private long next;
         private int phase;
         private long phaseEnd;
+        private long leapAt;
 
         HuntGoal(BehemoonCreature m) {
             this.m = m;
@@ -1015,8 +1050,17 @@ public final class CreatureBrain {
                 next = now + 600 + m.getRandom().nextInt(1200);
                 return false;
             }
+            // v2.22.0 - the prey of the species file ("hunt": {"prey": [...]}); the Lynx: Plieurs and Picore-lunes
+            JsonObject h = RegolithBrain.hunt(m);
+            java.util.Set<String> prey = new java.util.HashSet<>();
+            if (h != null && h.has("prey")) {
+                h.getAsJsonArray("prey").forEach(e -> prey.add(e.getAsString()));
+            } else {
+                prey.add("plieur_de_cime");
+                prey.add("picore_lune");
+            }
             List<BehemoonCreature> list = m.level().getEntitiesOfClass(BehemoonCreature.class, m.getBoundingBox().inflate(16.0, 3.0, 16.0),
-                    e -> e.isAlive() && (e.baseSpecies().id.equals("plieur_de_cime") || e.baseSpecies().id.equals("picore_lune")));
+                    e -> e.isAlive() && prey.contains(e.baseSpecies().id));
             next = now + 1200 + m.getRandom().nextInt(2400);
             if (list.isEmpty()) {
                 return false;
@@ -1028,7 +1072,8 @@ public final class CreatureBrain {
         @Override
         public void start() {
             phase = 0;
-            m.motion = "traque";
+            leapAt = 0;
+            m.motion = m.species().has("traque") ? "traque" : null;
         }
 
         @Override
@@ -1065,13 +1110,29 @@ public final class CreatureBrain {
                     }
                 }
                 case 1 -> {
-                    if (!m.busy()) {
+                    JsonObject hc = RegolithBrain.hunt(m);
+                    if (hc != null && hc.has("leap") && leapAt == 0 && !m.busy()) {
+                        // v2.22.0 - the Loup des iles: its bond clip, the push at its take-off (0.49 s)
+                        m.faceYaw(m.yawTo(prey.position()), 90.0F);
+                        m.play(hc.get("leap").getAsString(), false);
+                        leapAt = now + (long) (range(hc, "leap_at", 0.4F) * 20.0F);
+                        return;
+                    }
+                    if (leapAt != 0 && now < leapAt) {
+                        m.faceYaw(m.yawTo(prey.position()), 30.0F);
+                        return;
+                    }
+                    if (leapAt != 0 || !m.busy()) {
+                        boolean own = leapAt != 0;
+                        leapAt = 0;
                         Vec3 to = prey.position().subtract(m.position());
                         double h = Math.sqrt(to.x * to.x + to.z * to.z);
                         m.faceYaw(m.yawTo(prey.position()), 90.0F);
                         m.setDeltaMovement(to.x / Math.max(1.0, h) * Math.min(0.9, h / 9.0), 0.42 + Math.max(0.0, to.y) * 0.12,
                                 to.z / Math.max(1.0, h) * Math.min(0.9, h / 9.0));
-                        m.play("bond", false);
+                        if (!own) {
+                            m.play("bond", false);
+                        }
                         phase = 2;
                         phaseEnd = now + 14;
                     }

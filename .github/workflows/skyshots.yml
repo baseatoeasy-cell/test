@@ -25,6 +25,10 @@ on:
         description: "Also install JEI (plan jei: the information pages)"
         required: false
         default: "false"
+      only:
+        description: "plan creatures: only these ids (comma-separated)"
+        required: false
+        default: ""
       plan:
         description: "full, repro (a few views with the sky's layers left out in turn), showcase (armours, items, lights, caves), ui (Paliers menus, Chronicles, Emissary), creatures (the bestiary, clip by clip), habitat (the creatures living in an arranged corner of the Vale) or farm (crops, beacon, Plastron d Envol)"
         default: "full"
@@ -105,6 +109,8 @@ jobs:
           if [ "${{ inputs.plan }}" = "farm" ]; then export EXTRA_JVM=-Dbehemothmoon.skyshots.farm=true; fi
           if [ "${{ inputs.plan }}" = "census" ]; then export EXTRA_JVM=-Dbehemothmoon.skyshots.census=true; fi
           if [ "${{ inputs.plan }}" = "jei" ]; then export EXTRA_JVM=-Dbehemothmoon.skyshots.jei=true; fi
+          if [ "${{ inputs.plan }}" = "regolith" ]; then export EXTRA_JVM=-Dbehemothmoon.skyshots.regolith=true; fi
+          if [ -n "${{ inputs.only }}" ]; then export EXTRA_JVM="$EXTRA_JVM -Dbehemothmoon.skyshots.only=${{ inputs.only }}"; fi
           bash "behemoth-moon V2/tools/ci/run_game.sh" plain 1280x720 60
       - name: Captures with Oculus + Complementary
         if: ${{ inputs.shaders == 'true' }}

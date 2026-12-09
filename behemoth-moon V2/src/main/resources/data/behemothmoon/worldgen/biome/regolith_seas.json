@@ -16,7 +16,44 @@
       "offset": 2.0
     }
   },
-  "spawners": {},
+  "spawners": {
+    "creature": [
+      {
+        "type": "behemothmoon:sautefaille_du_croissant",
+        "weight": 6,
+        "minCount": 3,
+        "maxCount": 5
+      },
+      {
+        "type": "behemothmoon:loup_des_iles",
+        "weight": 2,
+        "minCount": 2,
+        "maxCount": 3
+      }
+    ],
+    "water_creature": [
+      {
+        "type": "behemothmoon:meduse_lanterne",
+        "weight": 6,
+        "minCount": 3,
+        "maxCount": 5
+      },
+      {
+        "type": "behemothmoon:voilier_des_brisants",
+        "weight": 4,
+        "minCount": 2,
+        "maxCount": 3
+      }
+    ],
+    "water_ambient": [
+      {
+        "type": "behemothmoon:fusant_amethyste",
+        "weight": 12,
+        "minCount": 8,
+        "maxCount": 12
+      }
+    ]
+  },
   "spawn_costs": {},
   "carvers": {
     "air": [
@@ -61,5 +98,6 @@
       "behemothmoon:behemoon/moon_lily"
     ],
     []
-  ]
+  ],
+  "creature_spawn_probability": 0.12
 }

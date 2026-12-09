@@ -1,0 +1,51 @@
+{
+  "width": 3.0,
+  "height": 3.5,
+  "health": 300,
+  "speed": 0.12,
+  "attack": 16,
+  "armor": 10,
+  "toughness": 4,
+  "knockback_resistance": 0.8,
+  "xp": [
+    40,
+    60
+  ],
+  "category": "monster",
+  "aquatic": true,
+  "idle": "nage",
+  "walk": "nage",
+  "walk_speed": 1.6,
+  "behavior": {
+    "move": "swim",
+    "solitary": true
+  },
+  "sheet": "Kraken v0.2: hostile to a player in the water; saisie: signal 0.15-0.89 s, arm thrown at 1.11 s, released by a blow",
+  "model": "kraken_des_profondeurs",
+  "clips": {
+    "nage": 2.7083,
+    "saisie": 2.625
+  },
+  "sounds": {
+    "events": {
+      "ambient": "behemothmoon:creature.kraken_des_profondeurs.ambient",
+      "grab": "behemothmoon:creature.kraken_des_profondeurs.grab",
+      "hold": "behemothmoon:creature.kraken_des_profondeurs.hold",
+      "hurt": "behemothmoon:creature.kraken_des_profondeurs.hurt",
+      "death": "behemothmoon:creature.kraken_des_profondeurs.death"
+    },
+    "clips": {
+      "saisie": [
+        [
+          0.2,
+          "ambient"
+        ],
+        [
+          1.11,
+          "grab"
+        ]
+      ]
+    },
+    "interval": 500
+  }
+}

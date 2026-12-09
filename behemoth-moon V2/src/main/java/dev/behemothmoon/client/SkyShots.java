@@ -256,6 +256,11 @@ public final class SkyShots {
             log("census plan: " + STEPS.size() + " steps");
             return;
         }
+        if (Boolean.getBoolean("behemothmoon.skyshots.regolith") && SITES[1] != null) {
+            regolith(mc);
+            log("regolith plan: " + STEPS.size() + " steps");
+            return;
+        }
         if (Boolean.getBoolean("behemothmoon.skyshots.jei") && SITES[0] != null) {
             jei(mc);
             log("jei plan: " + STEPS.size() + " steps");
@@ -573,6 +578,643 @@ public final class SkyShots {
 
     /** Standing on the ground there (eyes at 1.6 blocks). */
 
+
+
+    // ------------------------------------------------------------------ v2.22.0: the Mers de Regolithe
+
+    /** Clip sequences seen per creature (species/entity id -> clips in order), filled on the server while watching. */
+    static final java.util.Map<String, java.util.List<String>> CLIPS_SEEN = new java.util.concurrent.ConcurrentSkipListMap<>();
+    static volatile boolean watchClips;
+
+    @SubscribeEvent
+    public static void onServerTick(net.minecraftforge.event.TickEvent.ServerTickEvent event) {
+        if (!watchClips || event.phase != net.minecraftforge.event.TickEvent.Phase.END) {
+            return;
+        }
+        ServerLevel moon = event.getServer().getLevel(Behemoon.LEVEL);
+        if (moon == null || moon.players().isEmpty()) {
+            return;
+        }
+        Vec3 at = moon.players().get(0).position();
+        for (dev.behemothmoon.creature.BehemoonCreature c : moon.getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class,
+                new net.minecraft.world.phys.AABB(at, at).inflate(96))) {
+            var list = CLIPS_SEEN.computeIfAbsent(c.species().id + "#" + c.getId(), k -> new java.util.ArrayList<>());
+            String clip = c.clip();
+            if ((list.isEmpty() || !list.get(list.size() - 1).equals(clip)) && list.size() < 40) {
+                list.add(clip);
+            }
+        }
+    }
+
+    private static void clipsLog(String what, String species) {
+        CLIPS_SEEN.forEach((k, v) -> {
+            if (k.startsWith(species + "#")) {
+                log(what + " " + k + ": " + v);
+            }
+        });
+    }
+
+    /** The first water column around the site with at least this depth (its top water block), or null. */
+    private static BlockPos sea(ServerLevel moon, Vec3 near, int minDepth, int maxDepth) {
+        for (int r = 0; r < 160; r += 4) {
+            for (int a = 0; a < 24; a++) {
+                int x = (int) (near.x + Math.cos(a * Math.PI / 12) * r), z = (int) (near.z + Math.sin(a * Math.PI / 12) * r);
+                moon.getChunk(x >> 4, z >> 4);
+                if (!moon.getBiome(new BlockPos(x, 60, z)).is(Behemoon.REGOLITH_SEAS)) {
+                    continue;
+                }
+                int y = moon.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) - 1;
+                BlockPos top = new BlockPos(x, y, z);
+                int d = 0;
+                while (d < 60 && moon.getFluidState(top.below(d)).is(net.minecraft.tags.FluidTags.WATER)) {
+                    d++;
+                }
+                if (d >= minDepth && d <= maxDepth) {
+                    return top;
+                }
+            }
+        }
+        return null;
+    }
+
+    /** A dry standing place at the water's edge (mineral ground, water within 2 blocks), or null. */
+    private static BlockPos shore(ServerLevel moon, Vec3 near) {
+        for (int r = 0; r < 160; r += 3) {
+            for (int a = 0; a < 24; a++) {
+                int x = (int) (near.x + Math.cos(a * Math.PI / 12) * r), z = (int) (near.z + Math.sin(a * Math.PI / 12) * r);
+                moon.getChunk(x >> 4, z >> 4);
+                int y = moon.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+                BlockPos p = new BlockPos(x, y, z);
+                if (!moon.getFluidState(p).isEmpty() || !moon.getFluidState(p.below()).isEmpty() || !moon.getBiome(p).is(Behemoon.REGOLITH_SEAS)) {
+                    continue;
+                }
+                boolean w = false;
+                for (BlockPos q : BlockPos.betweenClosed(p.offset(-2, -1, -2), p.offset(2, 0, 2))) {
+                    if (moon.getFluidState(q).is(net.minecraft.tags.FluidTags.WATER)) {
+                        w = true;
+                        break;
+                    }
+                }
+                // and dry ground around (room for the herd and the pack)
+                int dry = 0;
+                for (int dx = -6; dx <= 6; dx += 3) {
+                    for (int dz = -6; dz <= 6; dz += 3) {
+                        BlockPos q = new BlockPos(x + dx, moon.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x + dx, z + dz), z + dz);
+                        if (moon.getFluidState(q).isEmpty() && moon.getFluidState(q.below()).isEmpty()) {
+                            dry++;
+                        }
+                    }
+                }
+                if (w && dry >= 14) {
+                    return p;
+                }
+            }
+        }
+        return null;
+    }
+
+    private static dev.behemothmoon.creature.BehemoonCreature put(ServerLevel moon, String id, double x, double y, double z, float yaw) {
+        var c = dev.behemothmoon.registry.ModCreatures.TYPES.get(id).get().create(moon);
+        if (c == null) {
+            return null;
+        }
+        c.moveTo(x, y, z, yaw, 0.0F);
+        c.finalizeSpawn(moon, moon.getCurrentDifficultyAt(c.blockPosition()), net.minecraft.world.entity.MobSpawnType.COMMAND, null, null);
+        c.setPersistenceRequired();
+        moon.addFreshEntity(c);
+        return c;
+    }
+
+    private static ServerPlayer sp(MinecraftServer server) {
+        return server.getPlayerList().getPlayers().get(0);
+    }
+
+    /**
+     * The Mers de Regolithe: who lives there as generated (day, then dusk), and each new behaviour tried on the spot:
+     * the Pelerin's surfacing and blow, the Fusants in its wake, the Kraken's grab and its release, the Meduse's
+     * bubble, the Rosace closing and opening, the Fendecume's warning and attack, the wolves' growl and bite, the
+     * Sautefaille's flight, the Retourne-galet's pebble, the Picore-lune's flights, the Voilier's sail at dusk.
+     */
+    private static void regolith(Minecraft mc) {
+        MinecraftServer server = mc.getSingleplayerServer();
+        Vec3 site = SITES[1];
+        BlockPos[] deep = {null}, shoreAt = {null}, shallow = {null};
+        server.executeBlocking(() -> {
+            server.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(true, server);
+            server.setDifficulty(Difficulty.NORMAL, true);
+            ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+            deep[0] = sea(moon, site, 16, 60);
+            shoreAt[0] = shore(moon, site);
+            shallow[0] = sea(moon, shoreAt[0] != null ? Vec3.atCenterOf(shoreAt[0]) : site, 1, 2);
+            log("regolith: deep water " + deep[0] + ", shore " + shoreAt[0] + ", shallow " + shallow[0]);
+        });
+        Vec3 view = site;
+        // 1. as generated: two minutes by day around the heart of the land
+        STEPS.add(mc2 -> setTime(mc2, BASE_DAY + 2000));
+        STEPS.add(mc2 -> {
+            yaw = 30.0F;
+            pitch = 15.0F;
+            aiming = true;
+            listening = true;
+            return teleport(mc2, view) ? 200 : 1;
+        });
+        for (int k = 1; k <= 4; k++) {
+            int kk = k;
+            STEPS.add(mc2 -> {
+                server.executeBlocking(() -> log("regolith day +" + (kk * 30) + " s: " + census(server.getLevel(Behemoon.LEVEL), view, 128)));
+                return 600;
+            });
+        }
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> health(server.getLevel(Behemoon.LEVEL), view));
+            log("regolith sounds by day: " + HEARD);
+            HEARD.clear();
+            return shot(mc2, "regolith_view");
+        });
+        // a picture of each creature found
+        for (String id : new String[]{"sautefaille_du_croissant", "loup_des_iles", "picore_lune", "retourne_galet", "meduse_lanterne",
+                "voilier_des_brisants", "fusant_amethyste", "rosace_des_tombants", "fendecume", "kraken_des_profondeurs", "pelerin_du_croissant"}) {
+            STEPS.add(mc2 -> {
+                Vec3[] p = {null};
+                float[] size = {1.0F};
+                server.executeBlocking(() -> {
+                    var list = server.getLevel(Behemoon.LEVEL).getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class,
+                            new net.minecraft.world.phys.AABB(view, view).inflate(128), e -> e.species().id.equals(id));
+                    if (!list.isEmpty()) {
+                        p[0] = list.get(0).position();
+                        size[0] = Math.max(list.get(0).getBbWidth(), list.get(0).getBbHeight());
+                        log("regolith " + id + " at " + BlockPos.containing(p[0]).toShortString() + " clip " + list.get(0).clip()
+                                + " in " + server.getLevel(Behemoon.LEVEL).getBlockState(list.get(0).blockPosition()).getBlock());
+                    }
+                });
+                if (p[0] == null) {
+                    log("regolith: no " + id + " found by day");
+                    return 1;
+                }
+                yaw = 0.0F;
+                pitch = 25.0F;
+                double d = 2.0 + size[0] * 2.2;
+                return teleport(mc2, p[0].add(0, d * 0.5 + 0.8, -d)) ? 60 : 1;
+            });
+            STEPS.add(mc2 -> shot(mc2, "regolith_found_" + id));
+        }
+        // 2. the sea: Pelerin, Fusants, Kraken, Meduses, Rosace
+        STEPS.add(mc2 -> {
+            if (deep[0] == null) {
+                log("regolith: no deep water found");
+                return 1;
+            }
+            BlockPos w = deep[0];
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                server.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(false, server);
+                command(server, String.format("kill @e[type=!player,x=%d,y=%d,z=%d,distance=..80]", w.getX(), w.getY(), w.getZ()));
+                put(moon, "pelerin_du_croissant", w.getX() + 0.5, w.getY() - 6, w.getZ() + 0.5, 0.0F);
+                for (int i = 0; i < 10; i++) {
+                    put(moon, "fusant_amethyste", w.getX() + 0.5 + (i % 4) - 2, w.getY() - 3, w.getZ() - 14.5 + i / 4, 0.0F);
+                }
+                for (int i = 0; i < 3; i++) {
+                    put(moon, "meduse_lanterne", w.getX() + 6.5 + i, w.getY() - 3, w.getZ() + 4.5, 0.0F);
+                }
+            });
+            CLIPS_SEEN.clear();
+            watchClips = true;
+            yaw = 0.0F;
+            pitch = 20.0F;
+            return teleport(mc2, Vec3.atCenterOf(w).add(0, 10, -24)) ? 100 : 1;
+        });
+        STEPS.add(mc2 -> shot(mc2, "regolith_pelerin_start"));
+        for (int k = 1; k <= 6; k++) {
+            int kk = k;
+            STEPS.add(mc2 -> {
+                server.executeBlocking(() -> {
+                    ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                    var pel = moon.getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class, new net.minecraft.world.phys.AABB(Vec3.atCenterOf(deep[0]), Vec3.atCenterOf(deep[0])).inflate(80),
+                            e -> e.species().id.equals("pelerin_du_croissant"));
+                    if (!pel.isEmpty()) {
+                        var pp = pel.get(0);
+                        long behind = moon.getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class, pp.getBoundingBox().inflate(14),
+                                e -> e.species().id.equals("fusant_amethyste")).size();
+                        log("regolith pelerin +" + (kk * 15) + " s: at " + pp.blockPosition().toShortString() + " clip " + pp.clip()
+                                + " wake " + (pp.wakeUntil > moon.getGameTime()) + ", fusants within 14: " + behind);
+                    }
+                });
+                return 300;
+            });
+            if (k == 3 || k == 5) {
+                STEPS.add(mc2 -> {
+                    Vec3[] p = {null};
+                    server.executeBlocking(() -> {
+                        var pel = server.getLevel(Behemoon.LEVEL).getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class,
+                                new net.minecraft.world.phys.AABB(Vec3.atCenterOf(deep[0]), Vec3.atCenterOf(deep[0])).inflate(80), e -> e.species().id.equals("pelerin_du_croissant"));
+                        if (!pel.isEmpty()) {
+                            p[0] = pel.get(0).position();
+                        }
+                    });
+                    if (p[0] == null) {
+                        return 1;
+                    }
+                    yaw = 0.0F;
+                    pitch = 20.0F;
+                    return teleport(mc2, p[0].add(0, 9, -20)) ? 40 : 1;
+                });
+                STEPS.add(mc2 -> shot(mc2, "regolith_pelerin_" + kk));
+            }
+        }
+        STEPS.add(mc2 -> {
+            clipsLog("regolith clips", "pelerin_du_croissant");
+            clipsLog("regolith clips", "meduse_lanterne");
+            CLIPS_SEEN.forEach((k, v) -> {
+                if (k.startsWith("fusant_amethyste#") && v.size() > 1) {
+                    log("regolith clips " + k + ": " + v);
+                }
+            });
+            return 1;
+        });
+        // the Meduse's bubble: a diver short of air beside it
+        STEPS.add(mc2 -> {
+            if (deep[0] == null) {
+                return 1;
+            }
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                var jelly = moon.getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class, new net.minecraft.world.phys.AABB(Vec3.atCenterOf(deep[0]), Vec3.atCenterOf(deep[0])).inflate(40),
+                        e -> e.species().id.equals("meduse_lanterne"));
+                if (jelly.isEmpty()) {
+                    log("regolith bubble: no jelly");
+                    return;
+                }
+                var j = jelly.get(0);
+                ServerPlayer p = sp(server);
+                p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+                p.teleportTo(moon, j.getX() + 0.6, j.getY() + 0.5, j.getZ(), 0.0F, 0.0F);
+                p.setAirSupply(40);
+                int before = p.getAirSupply();
+                dev.behemothmoon.creature.RegolithBrain.testBubble(j);
+                log("regolith bubble: diver's air " + before + " -> " + p.getAirSupply() + " (eyes in water " + p.isEyeInFluid(net.minecraft.tags.FluidTags.WATER) + ")");
+                p.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+                p.setAirSupply(p.getMaxAirSupply());
+            });
+            return 20;
+        });
+        // the Kraken: a diver 6 blocks from it
+        STEPS.add(mc2 -> {
+            if (deep[0] == null) {
+                return 1;
+            }
+            BlockPos w = deep[0];
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                command(server, String.format("kill @e[type=behemothmoon:pelerin_du_croissant,x=%d,y=%d,z=%d,distance=..120]", w.getX(), w.getY(), w.getZ()));
+                var k = put(moon, "kraken_des_profondeurs", w.getX() + 0.5, w.getY() - 9, w.getZ() + 7.5, 180.0F);
+                ServerPlayer p = sp(server);
+                p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+                p.getAbilities().flying = false;
+                p.onUpdateAbilities();
+                p.teleportTo(moon, w.getX() + 0.5, w.getY() - 7, w.getZ() + 0.5, 0.0F, 0.0F);
+                p.setHealth(p.getMaxHealth());
+                log("regolith kraken: hp " + (k == null ? "-" : Math.round(k.getHealth()) + "/" + Math.round(k.getMaxHealth())) + ", diver in water " + p.isInWater());
+            });
+            yaw = 0.0F;
+            pitch = 10.0F;
+            return 1;
+        });
+        for (int k = 1; k <= 4; k++) {
+            int kk = k;
+            STEPS.add(mc2 -> {
+                server.executeBlocking(() -> {
+                    ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                    ServerPlayer p = sp(server);
+                    var kr = moon.getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class, p.getBoundingBox().inflate(30),
+                            e -> e.species().id.equals("kraken_des_profondeurs"));
+                    if (kr.isEmpty()) {
+                        log("regolith kraken +" + kk + " s: none");
+                        return;
+                    }
+                    var kraken = kr.get(0);
+                    log("regolith kraken +" + kk + " s: clip " + kraken.clip() + ", target " + (kraken.getTarget() == p) + ", holds the diver "
+                            + p.getUUID().equals(kraken.held) + ", distance " + String.format("%.1f", kraken.distanceTo(p)) + ", diver hp " + Math.round(p.getHealth()));
+                    if (kk == 4 && p.getUUID().equals(kraken.held)) {
+                        p.attack(kraken);
+                        log("regolith kraken: the diver strikes -> still held " + p.getUUID().equals(kraken.held));
+                    }
+                });
+                return kk == 2 ? 1 : 20;
+            });
+            if (k == 2) {
+                STEPS.add(mc2 -> shot(mc2, "regolith_kraken"));
+            }
+        }
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerPlayer p = sp(server);
+                p.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+                p.setHealth(p.getMaxHealth());
+                p.setAirSupply(p.getMaxAirSupply());
+                command(server, String.format("kill @e[type=behemothmoon:kraken_des_profondeurs,x=%d,y=%d,z=%d,distance=..60]", deep[0].getX(), deep[0].getY(), deep[0].getZ()));
+            });
+            return 1;
+        });
+        // the Rosace: a little underwater cliff, a diver comes close then goes away
+        STEPS.add(mc2 -> {
+            if (deep[0] == null) {
+                return 1;
+            }
+            BlockPos w = deep[0].offset(10, -6, -6);
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                command(server, String.format("fill %d %d %d %d %d %d behemothmoon:lunar_stone", w.getX() + 1, w.getY() - 3, w.getZ() - 2, w.getX() + 2, w.getY() + 3, w.getZ() + 2));
+                var r = put(moon, "rosace_des_tombants", w.getX() + 0.85, w.getY() - 0.2, w.getZ() + 0.5, net.minecraft.core.Direction.WEST.toYRot());
+                log("regolith rosace placed, clip " + (r == null ? "-" : r.clip()));
+            });
+            yaw = 90.0F;
+            pitch = 5.0F;
+            return teleport(mc2, Vec3.atCenterOf(w).add(-9, 0.6, 0)) ? 80 : 1;
+        });
+        STEPS.add(mc2 -> shot(mc2, "regolith_rosace_open"));
+        STEPS.add(mc2 -> teleport(mc2, Vec3.atCenterOf(deep[0].offset(10, -6, -6)).add(-2.5, 0.6, 0)) ? 50 : 1);
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                var r = server.getLevel(Behemoon.LEVEL).getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class, sp(server).getBoundingBox().inflate(6),
+                        e -> e.species().id.equals("rosace_des_tombants"));
+                log("regolith rosace with a diver 2.5 blocks away: " + (r.isEmpty() ? "none" : r.get(0).clip() + " (motion " + r.get(0).motion + ")"));
+            });
+            return 1;
+        });
+        STEPS.add(mc2 -> teleport(mc2, Vec3.atCenterOf(deep[0].offset(10, -6, -6)).add(-9, 0.6, 0)) ? 40 : 1);
+        STEPS.add(mc2 -> shot(mc2, "regolith_rosace_closed"));
+        STEPS.add(mc2 -> 140);
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> clipsLog("regolith clips", "rosace_des_tombants"));
+            return shot(mc2, "regolith_rosace_reopened");
+        });
+        // 3. the shore: wolves, Sautefailles, Retourne-galets, Fendecume, Picore-lunes
+        STEPS.add(mc2 -> {
+            if (shoreAt[0] == null) {
+                log("regolith: no shore found");
+                return 1;
+            }
+            BlockPos s0 = shoreAt[0];
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                command(server, String.format("kill @e[type=!player,x=%d,y=%d,z=%d,distance=..60]", s0.getX(), s0.getY(), s0.getZ()));
+                CLIPS_SEEN.clear();
+                for (int i = 0; i < 2; i++) {
+                    put(moon, "retourne_galet", s0.getX() + 0.5 + i, s0.getY(), s0.getZ() + 0.5, 0.0F);
+                }
+                java.util.function.BiFunction<Integer, Integer, double[]> at = (dx, dz) -> new double[]{s0.getX() + dx + 0.5,
+                        moon.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, s0.getX() + dx, s0.getZ() + dz), s0.getZ() + dz + 0.5};
+                for (int i = 0; i < 3; i++) {
+                    double[] a = at.apply(-6 + i, 6);
+                    put(moon, "sautefaille_du_croissant", a[0], a[1], a[2], 0.0F);
+                }
+            });
+            yaw = 0.0F;
+            pitch = 30.0F;
+            return teleport(mc2, Vec3.atCenterOf(s0).add(0, 4, -6)) ? 300 : 1;
+        });
+        STEPS.add(mc2 -> shot(mc2, "regolith_shore"));
+        STEPS.add(mc2 -> 300);
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                clipsLog("regolith clips", "retourne_galet");
+                clipsLog("regolith clips", "sautefaille_du_croissant");
+            });
+            return 1;
+        });
+        // a Sautefaille fleeing a running player; then the wolves
+        STEPS.add(mc2 -> {
+            if (shoreAt[0] == null) {
+                return 1;
+            }
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                var herd = moon.getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class, new net.minecraft.world.phys.AABB(shoreAt[0]).inflate(24),
+                        e -> e.species().id.equals("sautefaille_du_croissant"));
+                if (herd.isEmpty()) {
+                    return;
+                }
+                ServerPlayer p = sp(server);
+                p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+                p.teleportTo(moon, herd.get(0).getX() + 3, herd.get(0).getY(), herd.get(0).getZ(), 0.0F, 0.0F);
+                p.setSprinting(true);
+            });
+            return 60;
+        });
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                sp(server).setSprinting(false);
+                for (var h : moon.getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class, new net.minecraft.world.phys.AABB(shoreAt[0]).inflate(30),
+                        e -> e.species().id.equals("sautefaille_du_croissant"))) {
+                    log("regolith sautefaille after a running player: clip " + h.clip() + ", fleeing " + h.fleeing + ", distance " + String.format("%.1f", h.distanceTo(sp(server))));
+                }
+            });
+            return 1;
+        });
+        STEPS.add(mc2 -> {
+            if (shoreAt[0] == null) {
+                return 1;
+            }
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                BlockPos s0 = shoreAt[0];
+                int y0 = moon.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, s0.getX() + 4, s0.getZ() - 4);
+                put(moon, "loup_des_iles", s0.getX() + 4.5, y0, s0.getZ() - 3.5, 0.0F);
+                put(moon, "loup_des_iles", s0.getX() + 5.5, y0, s0.getZ() - 4.5, 0.0F);
+                ServerPlayer p = sp(server);
+                p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+                p.getAbilities().flying = false;
+                p.onUpdateAbilities();
+                p.setHealth(p.getMaxHealth());
+                p.teleportTo(moon, s0.getX() + 4.5, y0, s0.getZ() + 1.0, 180.0F, 0.0F);
+                HEARD.clear();
+            });
+            return 80;
+        });
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                ServerPlayer p = sp(server);
+                var wolves = moon.getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class, p.getBoundingBox().inflate(16),
+                        e -> e.species().id.equals("loup_des_iles"));
+                log("regolith wolves, a player standing " + (wolves.isEmpty() ? "-" : String.format("%.1f", wolves.get(0).distanceTo(p))) + " blocks away: growl heard "
+                        + HEARD.getOrDefault("behemothmoon:creature.loup_des_iles.growl", 0) + ", targets " + wolves.stream().filter(w -> w.getTarget() == p).count());
+                if (!wolves.isEmpty()) {
+                    p.teleportTo(moon, wolves.get(0).getX(), wolves.get(0).getY(), wolves.get(0).getZ() + 2.0, 180.0F, 0.0F);
+                }
+            });
+            return 100;
+        });
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                ServerPlayer p = sp(server);
+                var wolves = moon.getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class, p.getBoundingBox().inflate(16),
+                        e -> e.species().id.equals("loup_des_iles"));
+                log("regolith wolves after the player stayed at 2 blocks: targets " + wolves.stream().filter(w -> w.getTarget() == p).count()
+                        + ", player hp " + Math.round(p.getHealth()) + "/" + Math.round(p.getMaxHealth()));
+                clipsLog("regolith clips", "loup_des_iles");
+            });
+            return shot(mc2, "regolith_wolves");
+        });
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerPlayer p = sp(server);
+                p.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+                p.setHealth(p.getMaxHealth());
+                command(server, String.format("kill @e[type=behemothmoon:loup_des_iles,x=%d,y=%d,z=%d,distance=..60]", shoreAt[0].getX(), shoreAt[0].getY(), shoreAt[0].getZ()));
+            });
+            return 1;
+        });
+        // the Fendecume at its pool
+        STEPS.add(mc2 -> {
+            if (shallow[0] == null) {
+                log("regolith: no shallow water for the Fendecume");
+                return 1;
+            }
+            BlockPos f = shallow[0];
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                int d = 0;
+                while (d < 4 && moon.getFluidState(f.below(d + 1)).is(net.minecraft.tags.FluidTags.WATER)) {
+                    d++;
+                }
+                var fe = put(moon, "fendecume", f.getX() + 0.5, f.getY() - d, f.getZ() + 0.5, 0.0F);
+                if (fe != null) {
+                    fe.home = fe.blockPosition();
+                }
+                HEARD.clear();
+                CLIPS_SEEN.clear();
+            });
+            yaw = 0.0F;
+            pitch = 30.0F;
+            return teleport(mc2, Vec3.atCenterOf(f).add(0, 5, -7)) ? 80 : 1;
+        });
+        STEPS.add(mc2 -> shot(mc2, "regolith_fendecume"));
+        STEPS.add(mc2 -> {
+            if (shallow[0] == null) {
+                return 1;
+            }
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                var fe = moon.getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class, new net.minecraft.world.phys.AABB(shallow[0]).inflate(16),
+                        e -> e.species().id.equals("fendecume"));
+                if (fe.isEmpty()) {
+                    log("regolith fendecume: gone");
+                    return;
+                }
+                ServerPlayer p = sp(server);
+                p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+                p.getAbilities().flying = false;
+                p.onUpdateAbilities();
+                p.setHealth(p.getMaxHealth());
+                p.teleportTo(moon, fe.get(0).getX() + 3.2, fe.get(0).getY() + 0.5, fe.get(0).getZ(), 90.0F, 0.0F);
+            });
+            return 20;
+        });
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                var fe = moon.getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class, new net.minecraft.world.phys.AABB(shallow[0]).inflate(16),
+                        e -> e.species().id.equals("fendecume"));
+                log("regolith fendecume 1 s after a player came 3 blocks away: " + (fe.isEmpty() ? "-" : fe.get(0).clip()) + ", warn heard "
+                        + HEARD.getOrDefault("behemothmoon:creature.fendecume.warn", 0));
+            });
+            return 80;
+        });
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                ServerPlayer p = sp(server);
+                var fe = moon.getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class, new net.minecraft.world.phys.AABB(shallow[0]).inflate(16),
+                        e -> e.species().id.equals("fendecume"));
+                log("regolith fendecume after 5 s: target " + (!fe.isEmpty() && fe.get(0).getTarget() == p) + ", player hp " + Math.round(p.getHealth()) + "/"
+                        + Math.round(p.getMaxHealth()));
+                clipsLog("regolith clips", "fendecume");
+                p.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+                p.setHealth(p.getMaxHealth());
+            });
+            return shot(mc2, "regolith_fendecume_attack");
+        });
+        // the Picore-lunes on a crescent tree
+        STEPS.add(mc2 -> {
+            BlockPos[] leaf = {null};
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                for (int r = 0; r < 160 && leaf[0] == null; r += 4) {
+                    for (int a = 0; a < 24 && leaf[0] == null; a++) {
+                        int x = (int) (site.x + Math.cos(a * Math.PI / 12) * r), z = (int) (site.z + Math.sin(a * Math.PI / 12) * r);
+                        moon.getChunk(x >> 4, z >> 4);
+                        int y = moon.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z);
+                        if (moon.getBlockState(new BlockPos(x, y - 1, z)).is(net.minecraft.tags.BlockTags.LEAVES) && moon.getBiome(new BlockPos(x, y, z)).is(Behemoon.REGOLITH_SEAS)) {
+                            leaf[0] = new BlockPos(x, y, z);
+                        }
+                    }
+                }
+                if (leaf[0] != null) {
+                    command(server, String.format("kill @e[type=!player,x=%d,y=%d,z=%d,distance=..40]", leaf[0].getX(), leaf[0].getY(), leaf[0].getZ()));
+                    put(moon, "picore_lune", leaf[0].getX() + 0.5, leaf[0].getY(), leaf[0].getZ() + 0.5, 0.0F);
+                    put(moon, "picore_lune", leaf[0].getX() + 0.5, leaf[0].getY(), leaf[0].getZ() + 0.5, 90.0F);
+                    CLIPS_SEEN.clear();
+                    log("regolith picores on the leaves at " + leaf[0].toShortString());
+                }
+            });
+            if (leaf[0] == null) {
+                log("regolith: no crescent tree found");
+                return 1;
+            }
+            setTime(mc2, BASE_DAY + 23200); // dawn: their busy time
+            yaw = 0.0F;
+            pitch = 25.0F;
+            return teleport(mc2, Vec3.atCenterOf(leaf[0]).add(0, 5, -9)) ? 600 : 1;
+        });
+        STEPS.add(mc2 -> shot(mc2, "regolith_picore"));
+        STEPS.add(mc2 -> 600);
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> clipsLog("regolith clips", "picore_lune"));
+            return 1;
+        });
+        // the Voiliers at dusk
+        STEPS.add(mc2 -> {
+            BlockPos s0 = shoreAt[0] != null ? shoreAt[0] : deep[0];
+            if (s0 == null) {
+                return 1;
+            }
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                BlockPos w = sea(moon, Vec3.atCenterOf(s0), 5, 40);
+                if (w == null) {
+                    log("regolith: no water for the voiliers");
+                    return;
+                }
+                CLIPS_SEEN.clear();
+                for (int i = 0; i < 2; i++) {
+                    put(moon, "voilier_des_brisants", w.getX() + 0.5 + i * 2, w.getY() - 3, w.getZ() + 0.5, 0.0F);
+                }
+                log("regolith voiliers placed at " + w.toShortString());
+            });
+            return setTime(mc2, BASE_DAY + 12600) + 1200;
+        });
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                for (var v : moon.getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class, sp(server).getBoundingBox().inflate(120),
+                        e -> e.species().id.equals("voilier_des_brisants"))) {
+                    double s = dev.behemothmoon.creature.RegolithBrain.surface(moon, v.position());
+                    log("regolith voilier at dusk: clip " + v.clip() + ", " + String.format("%.2f", Double.isNaN(s) ? -1 : s - v.getY()) + " blocks under the surface");
+                }
+                clipsLog("regolith clips", "voilier_des_brisants");
+            });
+            return 1;
+        });
+        STEPS.add(mc2 -> {
+            watchClips = false;
+            listening = false;
+            log("regolith sounds: " + HEARD);
+            return 1;
+        });
+    }
 
     // ------------------------------------------------------------------ v2.17.0: the bestiary's creatures (GLB pipeline)
 

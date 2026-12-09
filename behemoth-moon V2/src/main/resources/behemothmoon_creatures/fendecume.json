@@ -1,0 +1,77 @@
+{
+  "width": 1.4,
+  "height": 1.0,
+  "health": 70,
+  "speed": 0.22,
+  "attack": 10,
+  "armor": 6,
+  "toughness": 2,
+  "xp": [
+    8,
+    12
+  ],
+  "category": "creature",
+  "aquatic": true,
+  "yaw": -90.0,
+  "idle": "fendecume.affut",
+  "walk": "fendecume.marche",
+  "walk_speed": 1.0,
+  "behavior": {
+    "move": "amphibious",
+    "persistent": true,
+    "water_move": "fendecume.nage",
+    "water_idle": "fendecume.affut",
+    "dive": "fendecume.plongee"
+  },
+  "sheet": "Fendecume v01: refuge radius 6, alarm 3.8, tail 2.45 (tick 11, cooldown 44), bite 1.15 (tick 5, cooldown 27), hunts the Retourne-galet within 4.8",
+  "model": "fendecume",
+  "clips": {
+    "fendecume.affut": 2,
+    "fendecume.avertissement": 1.6667,
+    "fendecume.marche": 1.4167,
+    "fendecume.morsure": 0.75,
+    "fendecume.nage": 1.1667,
+    "fendecume.plongee": 1.5833,
+    "fendecume.queue": 1.25,
+    "fendecume.retour": 1.4167
+  },
+  "sounds": {
+    "events": {
+      "ambient": "behemothmoon:creature.fendecume.ambient",
+      "warn": "behemothmoon:creature.fendecume.warn",
+      "bite": "behemothmoon:creature.fendecume.bite",
+      "tail": "behemothmoon:creature.fendecume.tail",
+      "dive": "behemothmoon:creature.fendecume.dive",
+      "step": "behemothmoon:creature.fendecume.step",
+      "hurt": "behemothmoon:creature.fendecume.hurt",
+      "death": "behemothmoon:creature.fendecume.death"
+    },
+    "clips": {
+      "fendecume.avertissement": [
+        [
+          0.1,
+          "warn"
+        ]
+      ],
+      "fendecume.morsure": [
+        [
+          0.25,
+          "bite"
+        ]
+      ],
+      "fendecume.queue": [
+        [
+          0.55,
+          "tail"
+        ]
+      ],
+      "fendecume.plongee": [
+        [
+          0.4,
+          "dive"
+        ]
+      ]
+    },
+    "interval": 700
+  }
+}

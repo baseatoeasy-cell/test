@@ -1,39 +1,54 @@
 {
   "width": 0.45,
   "height": 0.45,
-  "health": 4,
+  "health": 6,
   "speed": 0.2,
-  "category": "creature",
+  "xp": [
+    1,
+    2
+  ],
+  "category": "ambient",
   "idle": "perche",
   "walk": "marche-sol",
   "walk_speed": 0.25,
   "behavior": {
+    "move": "perch",
     "actions": [
       {
         "seq": [
           "picore"
         ],
-        "weight": 3
+        "weight": 4,
+        "when": [
+          "dry",
+          "ground"
+        ]
       },
       {
         "seq": [
           "perche*"
         ],
         "hold": [
-          3,
-          8
+          4,
+          10
         ],
-        "weight": 2
+        "weight": 3,
+        "when": [
+          "leaves"
+        ]
+      },
+      {
+        "seq": [
+          "saut-perchoir"
+        ],
+        "weight": 1,
+        "when": [
+          "leaves"
+        ]
       }
-    ],
-    "flee": {
-      "radius": 6,
-      "near": 2.5,
-      "alert": "alerte",
-      "distance": 8
-    }
+    ]
   },
-  "sheet": "Picore-lune v0.2 (Mers de Regolithe): GLB already at the 0.40 scale, not doubled",
+  "sheet": "Picore-lune V02 (Mers de Regolithe): GLB already at the 0.40 scale; short flights tree to tree, pecks seeds, dawn and dusk",
   "model": "picore_lune",
   "clips": {
     "perche": 2.4,
@@ -52,10 +67,42 @@
   "sounds": {
     "events": {
       "ambient": "behemothmoon:creature.picore_lune.ambient",
+      "wings": "behemothmoon:creature.picore_lune.wings",
+      "peck": "behemothmoon:creature.picore_lune.peck",
+      "alarm": "behemothmoon:creature.picore_lune.alarm",
       "hurt": "behemothmoon:creature.picore_lune.hurt",
       "death": "behemothmoon:creature.picore_lune.death"
     },
-    "clips": {},
-    "interval": 400
+    "clips": {
+      "decollage": [
+        [
+          0.4,
+          "wings"
+        ]
+      ],
+      "freinage": [
+        [
+          0.3,
+          "wings"
+        ]
+      ],
+      "picore": [
+        [
+          0.39,
+          "peck"
+        ],
+        [
+          0.88,
+          "peck"
+        ]
+      ],
+      "alerte": [
+        [
+          0.1,
+          "alarm"
+        ]
+      ]
+    },
+    "interval": 500
   }
 }

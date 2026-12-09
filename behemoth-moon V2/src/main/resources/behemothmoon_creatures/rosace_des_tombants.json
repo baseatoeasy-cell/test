@@ -1,0 +1,52 @@
+{
+  "width": 1.0,
+  "height": 2.0,
+  "health": 10,
+  "speed": 0.0,
+  "xp": [
+    1,
+    2
+  ],
+  "category": "water",
+  "aquatic": true,
+  "idle": "filtration",
+  "walk": "filtration",
+  "walk_speed": 0.0,
+  "behavior": {
+    "move": "fixed",
+    "no_suffocation": true
+  },
+  "sheet": "Rosace des tombants v0.1: fixed on an underwater cliff, its back to the rock; closes when a diver comes near",
+  "model": "rosace_des_tombants",
+  "clips": {
+    "filtration": 4.5417,
+    "courant-fort": 3.1667,
+    "repli": 1.8333,
+    "fermee": 3.7083,
+    "reouverture": 2.75,
+    "onde-lumineuse": 3.9583
+  },
+  "sounds": {
+    "events": {
+      "ambient": "behemothmoon:creature.rosace_des_tombants.ambient",
+      "close": "behemothmoon:creature.rosace_des_tombants.close",
+      "hurt": "behemothmoon:creature.rosace_des_tombants.hurt",
+      "death": "behemothmoon:creature.rosace_des_tombants.death"
+    },
+    "clips": {
+      "repli": [
+        [
+          0.1,
+          "close"
+        ]
+      ],
+      "reouverture": [
+        [
+          1.54,
+          "ambient"
+        ]
+      ]
+    },
+    "interval": 900
+  }
+}

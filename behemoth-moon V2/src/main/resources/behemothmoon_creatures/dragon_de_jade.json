@@ -4,6 +4,13 @@
   "health": 500,
   "speed": 0.22,
   "attack": 20,
+  "armor": 14,
+  "toughness": 8,
+  "knockback_resistance": 0.9,
+  "xp": [
+    80,
+    100
+  ],
   "category": "creature",
   "idle": "repos",
   "walk": "marche",
@@ -883,12 +890,5 @@
         0.973
       ]
     ]
-  },
-  "armor": 14,
-  "toughness": 8,
-  "knockback_resistance": 0.9,
-  "xp": [
-    80,
-    100
-  ]
+  }
 }

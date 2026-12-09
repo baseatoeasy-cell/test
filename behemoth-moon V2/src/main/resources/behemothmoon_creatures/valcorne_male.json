@@ -3,6 +3,7 @@
   "width": 1.5,
   "height": 2.5,
   "health": 45,
+  "armor": 2,
   "speed": 0.22,
   "attack": 10,
   "category": "creature",
@@ -227,6 +228,5 @@
       ]
     },
     "interval": 320
-  },
-  "armor": 2
+  }
 }

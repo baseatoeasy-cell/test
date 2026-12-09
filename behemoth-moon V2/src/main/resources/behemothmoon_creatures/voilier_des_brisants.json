@@ -1,0 +1,49 @@
+{
+  "width": 1.6,
+  "height": 0.9,
+  "health": 14,
+  "speed": 0.06,
+  "xp": [
+    1,
+    3
+  ],
+  "category": "water",
+  "aquatic": true,
+  "idle": "nage",
+  "walk": "nage",
+  "walk_speed": 1.2,
+  "behavior": {
+    "move": "swim",
+    "flee": {
+      "radius": 5,
+      "near": 3,
+      "distance": 10,
+      "dive": true
+    }
+  },
+  "sheet": "Voilier des brisants v0.1: 10 HP, 2-3 near the reefs; at dusk the sail rises (remontee 0.64 block) and they reach an island's shelter",
+  "model": "voilier_des_brisants",
+  "clips": {
+    "nage": 2.5417,
+    "remontee": 2.4583,
+    "navigation": 2.625
+  },
+  "sounds": {
+    "events": {
+      "swim": "behemothmoon:creature.voilier_des_brisants.swim",
+      "surface": "behemothmoon:creature.voilier_des_brisants.surface",
+      "dive": "behemothmoon:creature.voilier_des_brisants.dive",
+      "hurt": "behemothmoon:creature.voilier_des_brisants.hurt",
+      "death": "behemothmoon:creature.voilier_des_brisants.death"
+    },
+    "clips": {
+      "remontee": [
+        [
+          1.8,
+          "surface"
+        ]
+      ]
+    },
+    "interval": 900
+  }
+}

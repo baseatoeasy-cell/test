@@ -6,6 +6,7 @@ import dev.behemothmoon.creature.CreatureSpecies;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.core.BlockPos;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.common.ForgeSpawnEggItem;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
@@ -39,6 +40,17 @@ public final class ModCreatures {
         // v2.21.0 - the Vale's caves
         EGGS.put("papillon_des_voutes", new int[]{0xEFE6CF, 0x6FD9C8});
         EGGS.put("mousselet_des_corniches", new int[]{0x9C8A72, 0x6FA15A});
+        // v2.22.0 - lot 3: the Mers de Regolithe (the Picore-lune, a pilot of lot 0, is one of them)
+        EGGS.put("sautefaille_du_croissant", new int[]{0x6E5C86, 0xC9B8FF});
+        EGGS.put("loup_des_iles", new int[]{0x7A6E8C, 0xB79CFF});
+        EGGS.put("fendecume", new int[]{0x2E2740, 0xA77BFF});
+        EGGS.put("kraken_des_profondeurs", new int[]{0x241C38, 0x9C7BE8});
+        EGGS.put("meduse_lanterne", new int[]{0x6A7FD0, 0xE6DAFF});
+        EGGS.put("voilier_des_brisants", new int[]{0x3B3F5C, 0xD8CCFF});
+        EGGS.put("retourne_galet", new int[]{0x5C5470, 0xB8A6D9});
+        EGGS.put("fusant_amethyste", new int[]{0x3A2F6B, 0xC7C9E0});
+        EGGS.put("pelerin_du_croissant", new int[]{0x2F3366, 0xE0D4FF});
+        EGGS.put("rosace_des_tombants", new int[]{0x7E5AA8, 0xF0C8FF});
     }
 
     public static final Map<String, RegistryObject<EntityType<BehemoonCreature>>> TYPES = new LinkedHashMap<>();
@@ -105,6 +117,17 @@ public final class ModCreatures {
                         level.getFluidState(pos).is(net.minecraft.tags.FluidTags.WATER) && depth(level, pos) <= 3, replace);
                 case "poisson_de_jade" -> event.register(type.get(), water, floor, (t, level, reason, pos, random) ->
                         level.getFluidState(pos).is(net.minecraft.tags.FluidTags.WATER) && level.getFluidState(pos.above()).is(net.minecraft.tags.FluidTags.WATER), replace);
+                // v2.22.0 - the Mers de Regolithe: the herds and packs on the islands' firm ground, the schools in open water
+                case "sautefaille_du_croissant", "loup_des_iles" -> event.register(type.get(), ground, surface, (t, level, reason, pos, random) -> {
+                    var under = level.getBlockState(pos.below());
+                    return (under.is(ModBlocks.REGOLITH.get()) || under.is(BlockTags.DIRT) || under.is(BlockTags.BASE_STONE_OVERWORLD)
+                            || under.getSoundType() == net.minecraft.world.level.block.SoundType.STONE) && level.getRawBrightness(pos, 0) > 8
+                            && level.getFluidState(pos).isEmpty();
+                }, replace);
+                case "fusant_amethyste" -> event.register(type.get(), water, floor, (t, level, reason, pos, random) ->
+                        level.getFluidState(pos).is(net.minecraft.tags.FluidTags.WATER) && depth(level, pos) >= 5, replace);
+                case "meduse_lanterne", "voilier_des_brisants" -> event.register(type.get(), water, floor, (t, level, reason, pos, random) ->
+                        level.getFluidState(pos).is(net.minecraft.tags.FluidTags.WATER) && depth(level, pos) >= 3, replace);
                 default -> event.register(type.get(), net.minecraft.world.entity.SpawnPlacements.Type.NO_RESTRICTIONS, surface,
                         (t, level, reason, pos, random) -> true, replace);
             }

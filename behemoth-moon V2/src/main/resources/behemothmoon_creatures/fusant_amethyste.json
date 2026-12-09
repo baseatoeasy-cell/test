@@ -1,0 +1,84 @@
+{
+  "width": 0.5,
+  "height": 0.5,
+  "health": 4,
+  "speed": 0.06999999999999999,
+  "xp": [
+    1,
+    2
+  ],
+  "category": "fish",
+  "aquatic": true,
+  "idle": "veille-eau",
+  "walk": "nage-banc",
+  "walk_speed": 1.4,
+  "run": "dispersion",
+  "run_speed": 4.0,
+  "behavior": {
+    "move": "swim",
+    "turn_clip": "virage-banc",
+    "wander_interval": 50,
+    "actions": [
+      {
+        "seq": [
+          "chasse-surface"
+        ],
+        "weight": 2,
+        "when": [
+          "surface"
+        ]
+      },
+      {
+        "seq": [
+          "veille-eau*"
+        ],
+        "hold": [
+          2,
+          5
+        ],
+        "weight": 2
+      }
+    ],
+    "flee": {
+      "radius": 6,
+      "near": 3,
+      "distance": 9
+    }
+  },
+  "sheet": "Fusant d'amethyste v0.1: schools of 8-12 in the open sea between the islands; follows a Pelerin's wake",
+  "model": "fusant_amethyste",
+  "clips": {
+    "veille-eau": 2.7083,
+    "nage-banc": 1.4583,
+    "chasse-surface": 2.3333,
+    "virage-banc": 1.75,
+    "dispersion": 1.4583,
+    "approche-flotteur": 1.9583,
+    "ferrage": 1.0417,
+    "hors-eau": 1.3333
+  },
+  "sounds": {
+    "events": {
+      "swim": "behemothmoon:creature.fusant_amethyste.swim",
+      "flop": "behemothmoon:creature.fusant_amethyste.flop",
+      "hunt": "behemothmoon:creature.fusant_amethyste.hunt",
+      "hurt": "behemothmoon:creature.fusant_amethyste.hurt",
+      "death": "behemothmoon:creature.fusant_amethyste.death"
+    },
+    "clips": {
+      "chasse-surface": [
+        [
+          0.5,
+          "hunt"
+        ]
+      ],
+      "hors-eau": [
+        [
+          0.2,
+          "flop"
+        ]
+      ]
+    },
+    "interval": 900
+  }
+}

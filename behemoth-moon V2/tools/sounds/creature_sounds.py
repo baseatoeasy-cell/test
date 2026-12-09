@@ -145,10 +145,91 @@ KINDS = {
         "hurt": ("Mousselet blessé", "Ledge Mossling hurts", own("creature/mousselet/squeak1", "creature/mousselet/squeak2", volume=0.8, pitch=0.9, att=16)),
         "death": ("Mousselet meurt", "Ledge Mossling dies", own("creature/mousselet/squeak2", volume=0.8, pitch=0.7, att=16)),
     },
+    # v2.22.0 - the Mers de Regolithe
     "picore_lune": {
-        "ambient": ("Picore-lune pépie", "Moon Pecker chirps", mc(*rng("mob/parrot/idle", 1, 5), volume=0.6, pitch=1.3)),
-        "hurt": ("Picore-lune blessé", "Moon Pecker hurts", mc("mob/parrot/hurt1", "mob/parrot/hurt2", volume=0.7, pitch=1.3)),
-        "death": ("Picore-lune meurt", "Moon Pecker dies", mc(*rng("mob/parrot/death", 1, 4), volume=0.7, pitch=1.3)),
+        "ambient": ("Picore-lune pépie", "Moon Pecker chirps", own("creature/picore/chirp1", "creature/picore/chirp2", volume=0.45, att=16)),
+        "wings": ("Battement d'ailes", "Wing beat", mc(*rng("mob/parrot/fly", 1, 8), volume=0.4, pitch=1.2, att=12)),
+        "peck": ("Picore-lune picore", "Moon Pecker pecks", mc(*rng("step/sand", 1, 5), volume=0.3, pitch=1.6, att=8)),
+        "alarm": ("Picore-lune s'alarme", "Moon Pecker alarms", own("creature/picore/chirp2", volume=0.7, pitch=1.1, att=20)),
+        "hurt": ("Picore-lune blessé", "Moon Pecker hurts", mc("mob/parrot/hurt1", "mob/parrot/hurt2", volume=0.7, pitch=1.0)),
+        "death": ("Picore-lune meurt", "Moon Pecker dies", mc(*rng("mob/parrot/death", 1, 4), volume=0.7, pitch=1.0)),
+    },
+    "sautefaille_du_croissant": {
+        "ambient": ("Sautefaille bêle", "Rift Leaper bleats", own(*rng("creature/sautefaille/bleat", 1, 3), volume=0.6, att=16)),
+        "alert": ("Sautefaille s'alarme", "Rift Leaper alarms", own("creature/sautefaille/bleat2", volume=0.9, pitch=1.15, att=24)),
+        "eat": ("Sautefaille broute", "Rift Leaper grazes", mc(*rng("entity/horse/eat", 1, 5), volume=0.45, pitch=1.1)),
+        "step": ("Sabots sur la roche", "Hooves on rock", mc(*rng("step/stone", 1, 5), volume=0.25, pitch=1.3)),
+        "leap": ("Sautefaille bondit", "Rift Leaper leaps", mc(*rng("mob/horse/soft", 1, 6), volume=0.6, pitch=1.2)),
+        "land": ("Sautefaille se reçoit", "Rift Leaper lands", mc("mob/horse/land", volume=0.5, pitch=1.3)),
+        "hurt": ("Sautefaille blessé", "Rift Leaper hurts", mc(*rng("mob/goat/hurt", 1, 4), volume=0.8, pitch=1.15)),
+        "death": ("Sautefaille meurt", "Rift Leaper dies", mc(*rng("mob/goat/death", 1, 5), volume=0.9, pitch=1.1)),
+    },
+    "loup_des_iles": {
+        "ambient": ("Loup des îles hurle", "Isle Wolf howls", own("creature/loup/howl1", "creature/loup/howl2", volume=0.7, att=48)),
+        "growl": ("Loup des îles gronde", "Isle Wolf growls", own("creature/loup/growl1", "creature/loup/growl2", volume=0.9, att=16)),
+        "bite": ("Morsure", "Bite", mc(*rng("mob/ravager/bite", 1, 3), volume=0.8, pitch=1.4)),
+        "leap": ("Loup des îles bondit", "Isle Wolf leaps", mc(*rng("entity/player/attack/sweep", 1, 5), volume=0.4, pitch=0.8)),
+        "step": ("Pas feutrés", "Padded steps", mc(*rng("mob/wolf/step", 1, 5), volume=0.25, pitch=0.85)),
+        "hurt": ("Loup des îles blessé", "Isle Wolf hurts", mc(*rng("mob/wolf/hurt", 1, 3), volume=0.9, pitch=0.75)),
+        "death": ("Loup des îles meurt", "Isle Wolf dies", mc("mob/wolf/death", volume=1.0, pitch=0.7)),
+    },
+    "fendecume": {
+        "ambient": ("Fendécume gronde", "Foamsplitter growls", own("creature/fendecume/growl1", volume=0.6, att=12)),
+        "warn": ("Fendécume ouvre ses ouïes", "Foamsplitter flares its gills", own("creature/fendecume/rattle", volume=1.0, att=20)),
+        "bite": ("Morsure", "Bite", mc(*rng("mob/ravager/bite", 1, 3), volume=0.9, pitch=1.2)),
+        "tail": ("Coup de queue", "Tail sweep", mc(*rng("entity/player/attack/sweep", 1, 5), volume=0.8, pitch=0.7)),
+        "dive": ("Fendécume plonge", "Foamsplitter dives", mc("liquid/splash", volume=0.5, pitch=0.8)),
+        "step": ("Griffes mouillées", "Wet claws", mc(*rng("step/stone", 1, 5), volume=0.25, pitch=0.8)),
+        "hurt": ("Fendécume blessé", "Foamsplitter hurts", own("creature/fendecume/growl2", volume=1.0, pitch=1.2, att=16)),
+        "death": ("Fendécume meurt", "Foamsplitter dies", own("creature/fendecume/growl2", volume=1.0, pitch=0.8, att=16)),
+    },
+    "kraken_des_profondeurs": {
+        "ambient": ("Kraken gronde dans les profondeurs", "Kraken rumbles in the deep", own("creature/kraken/rumble1", "creature/kraken/rumble2", volume=1.0, att=40)),
+        "grab": ("Le Kraken lance un bras", "Kraken lashes an arm", mc(*rng("entity/player/attack/sweep", 1, 5), volume=1.0, pitch=0.5, att=24)),
+        "hold": ("Le Kraken serre", "Kraken squeezes", mc(*rng("mob/ravager/bite", 1, 3), volume=1.0, pitch=0.55, att=24)),
+        "hurt": ("Kraken blessé", "Kraken hurts", mc(*rng("mob/enderdragon/hit", 1, 4), volume=1.0, pitch=0.7)),
+        "death": ("Kraken vaincu", "Kraken defeated", mc(*rng("mob/ravager/death", 1, 3), volume=1.4, pitch=0.5, att=48)),
+    },
+    "meduse_lanterne": {
+        "ambient": ("Méduse-lanterne pulse", "Lantern Jelly pulses", own("creature/meduse/bubble1", volume=0.3, att=10)),
+        "bubble": ("Une bulle d'air remonte", "An air bubble rises", own("creature/meduse/bubble2", volume=0.8, att=16)),
+        "hurt": ("Méduse-lanterne touchée", "Lantern Jelly hurts", mc(*rng("block/amethyst/step", 1, 5), volume=0.6, pitch=0.6)),
+        "death": ("Méduse-lanterne s'éteint", "Lantern Jelly fades", own("creature/meduse/bubble2", volume=0.8, pitch=0.7, att=12)),
+    },
+    "voilier_des_brisants": {
+        "swim": ("Voilier nage", "Breaker Sailray swims", mc(*rng("entity/fish/swim", 1, 7), volume=0.2, pitch=0.6, att=10)),
+        "surface": ("Une voile fend la surface", "A sail breaks the surface", mc(*rng("liquid/swim", 1, 4), volume=0.4, pitch=0.7, att=20)),
+        "dive": ("Voilier plonge", "Breaker Sailray dives", mc("liquid/splash", volume=0.5, pitch=0.7)),
+        "hurt": ("Voilier blessé", "Breaker Sailray hurts", mc(*rng("entity/fish/hurt", 1, 4), volume=0.8, pitch=0.6)),
+        "death": ("Voilier meurt", "Breaker Sailray dies", mc(*rng("entity/fish/hurt", 1, 4), volume=0.8, pitch=0.5)),
+    },
+    "retourne_galet": {
+        "ambient": ("Retourne-galet cliquette", "Pebble Flipper clicks", own("creature/retourne/clicks1", "creature/retourne/clicks2", volume=0.4, att=10)),
+        "lift": ("Un galet se soulève", "A pebble is lifted", mc(*rng("block/tuff/step", 1, 5), volume=0.6, pitch=1.1, att=10)),
+        "retreat": ("Retourne-galet se replie", "Pebble Flipper tucks in", mc(*rng("mob/turtle/hurt", 1, 5), volume=0.4, pitch=1.5)),
+        "step": ("Petites pattes", "Little legs", mc(*rng("step/sand", 1, 5), volume=0.15, pitch=1.6)),
+        "hurt": ("Retourne-galet blessé", "Pebble Flipper hurts", mc(*rng("mob/turtle/hurt", 1, 5), volume=0.8, pitch=1.4)),
+        "death": ("Retourne-galet meurt", "Pebble Flipper dies", mc(*rng("mob/turtle/death", 1, 3), volume=0.8, pitch=1.4)),
+    },
+    "fusant_amethyste": {
+        "swim": ("Fusant nage", "Amethyst Darter swims", mc(*rng("entity/fish/swim", 1, 7), volume=0.12, pitch=1.1, att=8)),
+        "flop": ("Fusant se débat", "Amethyst Darter flops", mc(*rng("entity/fish/flop", 1, 4), volume=0.8, pitch=1.1)),
+        "hunt": ("Le banc chasse en surface", "The school hunts at the surface", mc("liquid/splash", volume=0.35, pitch=1.4, att=24)),
+        "hurt": ("Fusant blessé", "Amethyst Darter hurts", mc(*rng("entity/fish/hurt", 1, 4), volume=0.8, pitch=1.1)),
+        "death": ("Fusant meurt", "Amethyst Darter dies", mc(*rng("entity/fish/hurt", 1, 4), volume=0.8, pitch=0.95)),
+    },
+    "pelerin_du_croissant": {
+        "ambient": ("Pèlerin chante", "Crescent Pilgrim sings", own("creature/pelerin/song1", "creature/pelerin/song2", volume=1.0, att=64)),
+        "blow": ("Pèlerin souffle", "Crescent Pilgrim blows", own("creature/pelerin/blow", volume=1.2, att=64)),
+        "dive": ("Pèlerin plonge", "Crescent Pilgrim dives", mc("liquid/splash", volume=1.0, pitch=0.5, att=40)),
+        "hurt": ("Pèlerin blessé", "Crescent Pilgrim hurts", mc(*rng("mob/turtle/hurt", 1, 5), volume=1.0, pitch=0.45)),
+        "death": ("Pèlerin meurt", "Crescent Pilgrim dies", own("creature/pelerin/song2", volume=1.2, pitch=0.7, att=64)),
+    },
+    "rosace_des_tombants": {
+        "ambient": ("Rosace des tombants vibre", "Cliff Rosette hums", own("creature/rosace/hum1", "creature/rosace/hum2", volume=0.35, att=12)),
+        "close": ("Rosace se referme", "Cliff Rosette closes", mc(*rng("block/tuff/step", 1, 5), volume=0.5, pitch=0.8, att=12)),
+        "hurt": ("Rosace touchée", "Cliff Rosette hurts", mc(*rng("block/amethyst/step", 1, 5), volume=0.7, pitch=0.6)),
+        "death": ("Rosace s'éteint", "Cliff Rosette dies", own("creature/rosace/hum2", volume=0.7, pitch=0.6, att=12)),
     },
 }
 
@@ -175,6 +256,20 @@ CLIPS = {
     "deux_rames": { "fouille-rive": [(0.7, "dig"), (1.1, "dig")], "hors-eau": [(0.2, "flop")]},
     "poisson_de_jade": {"regroupement": [(0.2, "regroup")], "hors-eau": [(0.2, "flop")]},
     "sonde_roche": {"sondage": [(0.95, "knock"), (1.70, "knock")], "repli": [(0.1, "retreat")]},
+    # v2.22.0 - the Mers de Regolithe
+    "picore_lune": {"decollage": [(0.4, "wings")], "freinage": [(0.3, "wings")], "picore": [(0.39, "peck"), (0.88, "peck")], "alerte": [(0.1, "alarm")]},
+    "sautefaille_du_croissant": {"alerte": [(0.1, "alert")], "broute": [(0.9, "eat"), (2.1, "eat")], "saut-faille": [(0.0, "leap")],
+                                 "reception": [(0.05, "land")]},
+    "loup_des_iles": {"riposte": [(0.3, "growl"), (0.76, "bite")], "bond": [(0.49, "leap")]},
+    "fendecume": {"fendecume.avertissement": [(0.1, "warn")], "fendecume.morsure": [(0.25, "bite")], "fendecume.queue": [(0.55, "tail")],
+                  "fendecume.plongee": [(0.4, "dive")]},
+    "kraken_des_profondeurs": {"saisie": [(0.2, "ambient"), (1.11, "grab")]},
+    "meduse_lanterne": {"relache-bulle": [(1.19, "bubble")]},
+    "voilier_des_brisants": {"remontee": [(1.8, "surface")]},
+    "retourne_galet": {"souleve-galet": [(0.9, "lift"), (2.2, "lift")], "repli": [(0.1, "retreat")]},
+    "fusant_amethyste": {"chasse-surface": [(0.5, "hunt")], "hors-eau": [(0.2, "flop")]},
+    "pelerin_du_croissant": {"souffle": [(0.8, "blow")], "plongeon": [(1.6, "dive")]},
+    "rosace_des_tombants": {"repli": [(0.1, "close")], "reouverture": [(1.54, "ambient")]},
     "echassier_ilun": {
         "alerte": [(0.1, "alarm")], "decolle": [(0.5, "wings"), (1.0, "wings")], "vol-rase": [(0.3, "wings")],
         "virage": [(0.4, "wings")], "atterrit": [(0.3, "wings"), (1.4, "wade")], "picore": [(1.0, "peck")],
@@ -184,7 +279,10 @@ CLIPS = {
 
 # v2.21.0: rarer (Alexandre: sounds all the time for nothing)
 INTERVAL = {"valcorne": 320, "lynx_du_val": 900, "dragon_de_jade": 600, "plieur_de_cime": 700, "oriflamme_du_val": 600,
-            "sonde_roche": 900, "echassier_ilun": 600, "picore_lune": 400, "papillon_des_voutes": 500, "mousselet_des_corniches": 500}
+            "sonde_roche": 900, "echassier_ilun": 600, "picore_lune": 500, "papillon_des_voutes": 500, "mousselet_des_corniches": 500,
+            # v2.22.0
+            "sautefaille_du_croissant": 420, "loup_des_iles": 1600, "fendecume": 700, "kraken_des_profondeurs": 500, "meduse_lanterne": 900,
+            "voilier_des_brisants": 900, "retourne_galet": 700, "fusant_amethyste": 900, "pelerin_du_croissant": 900, "rosace_des_tombants": 900}
 
 # v2.21.0: no more sounds of the Vale itself (Alexandre: only the animals); the jade bell and the echo beacon
 AMBIENT = {

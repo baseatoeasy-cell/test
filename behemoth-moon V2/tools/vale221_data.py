@@ -41,7 +41,10 @@ def models():
     states = os.path.join(ASSETS, "blockstates")
     for name in ("poudre_ramure", "cor_patre", "fronde_sechee", "paillette_voute", "mousse_douce"):
         write(os.path.join(item, name + ".json"), {"parent": "minecraft:item/generated", "textures": {"layer0": m("item/" + name)}})
-    for egg in ("papillon_des_voutes", "mousselet_des_corniches"):
+    for egg in ("papillon_des_voutes", "mousselet_des_corniches",
+                # v2.22.0 - the Mers de Regolithe
+                "sautefaille_du_croissant", "loup_des_iles", "fendecume", "kraken_des_profondeurs", "meduse_lanterne",
+                "voilier_des_brisants", "retourne_galet", "fusant_amethyste", "pelerin_du_croissant", "rosace_des_tombants"):
         write(os.path.join(item, egg + "_spawn_egg.json"), {"parent": "minecraft:item/template_spawn_egg"})
     # Selenian farmland: dry and wet, like the Overworld's
     write(os.path.join(block, "selenian_farmland.json"), {"parent": "minecraft:block/template_farmland",
@@ -141,6 +144,27 @@ def tags():
 # ---------------------------------------------------------------- names, messages
 
 NAMES = {
+    # v2.22.0 - the Mers de Regolithe
+    "entity.behemothmoon.sautefaille_du_croissant": ("Sautefaille du Croissant", "Crescent Rift Leaper"),
+    "entity.behemothmoon.loup_des_iles": ("Loup des îles", "Isle Wolf"),
+    "entity.behemothmoon.fendecume": ("Fendécume", "Foamsplitter"),
+    "entity.behemothmoon.kraken_des_profondeurs": ("Kraken des profondeurs", "Deep Kraken"),
+    "entity.behemothmoon.meduse_lanterne": ("Méduse-lanterne", "Lantern Jelly"),
+    "entity.behemothmoon.voilier_des_brisants": ("Voilier des brisants", "Breaker Sailray"),
+    "entity.behemothmoon.retourne_galet": ("Retourne-galet", "Pebble Flipper"),
+    "entity.behemothmoon.fusant_amethyste": ("Fusant d'améthyste", "Amethyst Darter"),
+    "entity.behemothmoon.pelerin_du_croissant": ("Pèlerin du Croissant", "Crescent Pilgrim"),
+    "entity.behemothmoon.rosace_des_tombants": ("Rosace des tombants", "Cliff Rosette"),
+    "item.behemothmoon.sautefaille_du_croissant_spawn_egg": ("Œuf d'apparition de Sautefaille du Croissant", "Crescent Rift Leaper Spawn Egg"),
+    "item.behemothmoon.loup_des_iles_spawn_egg": ("Œuf d'apparition de Loup des îles", "Isle Wolf Spawn Egg"),
+    "item.behemothmoon.fendecume_spawn_egg": ("Œuf d'apparition de Fendécume", "Foamsplitter Spawn Egg"),
+    "item.behemothmoon.kraken_des_profondeurs_spawn_egg": ("Œuf d'apparition de Kraken des profondeurs", "Deep Kraken Spawn Egg"),
+    "item.behemothmoon.meduse_lanterne_spawn_egg": ("Œuf d'apparition de Méduse-lanterne", "Lantern Jelly Spawn Egg"),
+    "item.behemothmoon.voilier_des_brisants_spawn_egg": ("Œuf d'apparition de Voilier des brisants", "Breaker Sailray Spawn Egg"),
+    "item.behemothmoon.retourne_galet_spawn_egg": ("Œuf d'apparition de Retourne-galet", "Pebble Flipper Spawn Egg"),
+    "item.behemothmoon.fusant_amethyste_spawn_egg": ("Œuf d'apparition de Fusant d'améthyste", "Amethyst Darter Spawn Egg"),
+    "item.behemothmoon.pelerin_du_croissant_spawn_egg": ("Œuf d'apparition de Pèlerin du Croissant", "Crescent Pilgrim Spawn Egg"),
+    "item.behemothmoon.rosace_des_tombants_spawn_egg": ("Œuf d'apparition de Rosace des tombants", "Cliff Rosette Spawn Egg"),
     # id: (FR, EN)
     "block.behemothmoon.selenian_farmland": ("Terre labourée sélénienne", "Selenian Farmland"),
     "block.behemothmoon.selenian_path": ("Chemin sélénien", "Selenian Path"),
@@ -399,8 +423,60 @@ JEI = {
         "Dérangé, il se réveille et court se cacher dans un renfoncement. Expérience : 1 à 3.",
         "Ledge Mossling: a small grazer of the mossy terraces of the Vale's caves, away from the drops. It grazes the ferns without breaking them, rubs against the rock (leaving soft moss) and naps.|"
         "Disturbed, it wakes up and runs to hide in a recess. Experience: 1 to 3."),
-    "picore_lune_spawn_egg": ("Picore-lune : un petit oiseau des Mers de Régolithe. Il picore, se perche, s'enfuit si on s'approche.",
-                              "Moon Pecker: a small bird of the Regolith Seas. It pecks, perches, flies off when approached."),
+    # ---- v2.22.0 - the Mers de Regolithe
+    "picore_lune_spawn_egg": (
+        "Picore-lune : un petit oiseau des arbres du Croissant, sur les îles. Il saute de branche en branche, vole d'un arbre à l'autre (surtout à l'aube et au crépuscule), descend picorer au sol puis remonte se percher.|"
+        "Si l'on court vers lui, s'approche à moins de 3 blocs debout ou le frappe, il s'alarme et s'envole vers un arbre plus loin. Accroupi, on peut l'observer de près. Expérience : 1 à 2.",
+        "Moon Pecker: a small bird of the crescent trees on the islands. It hops along the branches, flies from tree to tree (mostly at dawn and dusk), comes down to peck on the ground, then goes back up to a perch.|"
+        "If you run at it, come within 3 blocks standing up or hit it, it raises the alarm and flies to a tree farther away. Crouching, you can watch it up close. Experience: 1 to 2."),
+    "sautefaille_du_croissant_spawn_egg": (
+        "Sautefaille du Croissant : un petit brouteur des terrasses rocheuses des îles, en troupeaux de 3 à 5. Il broute les violettes lunaires et les touffes, se couche la nuit sur un replat ; il franchit les failles d'un bond.|"
+        "Prudent : il s'alarme et fuit qui court ou s'approche trop (accroupi, on peut l'approcher), et fuit le Loup des îles, son prédateur. Expérience : 1 à 3.",
+        "Crescent Rift Leaper: a small grazer of the islands' rocky terraces, in herds of 3 to 5. It grazes the moon violets and tufts, lies down at night on a ledge, and leaps over the cracks.|"
+        "Wary: it raises the alarm and flees whoever runs or comes too close (crouching, you can get near), and flees the Isle Wolf, its predator. Experience: 1 to 3."),
+    "loup_des_iles_spawn_egg": (
+        "Loup des îles : un loup en meute de 2 ou 3 sur la terre ferme des îles (50 PV avant le bonus de niveau). Il chasse les Sautefailles et les Retourne-galets d'un bond.|"
+        "Approchez-le accroupi : debout à moins de 5 blocs, il gronde ; si vous insistez à moins de 3 blocs, il mord, et toute la meute avec lui. Frapper un loup lance toute la meute sur vous. Expérience : 5 à 8.",
+        "Isle Wolf: a wolf in packs of 2 or 3 on the islands' firm ground (50 health before the level bonus). It hunts Rift Leapers and Pebble Flippers with a leap.|"
+        "Approach it crouching: standing within 5 blocks, it growls; if you keep coming within 3 blocks, it bites, and the whole pack with it. Hitting a wolf sets the whole pack on you. Experience: 5 to 8."),
+    "fendecume_spawn_egg": (
+        "Fendécume : un prédateur amphibie des mares rocheuses, au bord des îles (70 PV avant le bonus de niveau). Il garde son refuge : il patrouille autour, marche sur la roche et nage dans la mare. Il chasse les Retourne-galets.|"
+        "À moins de 4 blocs, il ouvre ses ouïes lumineuses et avertit ; si vous restez, il attaque : morsure de près, puissant coup de queue qui repousse. Il vous poursuit jusqu'à 14 blocs de son refuge, puis y retourne. Expérience : 8 à 12.",
+        "Foamsplitter: an amphibious predator of the rock pools at the islands' edge (70 health before the level bonus). It guards its refuge: it patrols around it, walks on the rock and swims in the pool. It hunts Pebble Flippers.|"
+        "Within 4 blocks, it flares its glowing gills and warns; if you stay, it attacks: a bite up close, a strong tail sweep that knocks you back. It chases you up to 14 blocks from its refuge, then goes back. Experience: 8 to 12."),
+    "kraken_des_profondeurs_spawn_egg": (
+        "Kraken des profondeurs : rare et seul, dans l'eau profonde (12 blocs ou plus) des Mers de Régolithe. Le plus dangereux de la mer : 300 PV avant le bonus de niveau, une armure épaisse.|"
+        "Il chasse tout joueur dans l'eau à moins de 24 blocs. Ses zones nacrées s'allument, puis il lance un bras : s'il vous attrape, il vous tire contre lui et vous serre chaque seconde. Frappez-le pour vous libérer. En barque, on ne craint rien. Expérience : 40 à 60.",
+        "Deep Kraken: rare and alone, in the deep water (12 blocks or more) of the Regolith Seas. The most dangerous beast of the sea: 300 health before the level bonus, thick armour.|"
+        "It hunts any player in the water within 24 blocks. Its pearly patches light up, then it lashes an arm: if it catches you, it pulls you against it and squeezes every second. Strike it to break free. In a boat, you are safe. Experience: 40 to 60."),
+    "meduse_lanterne_spawn_egg": (
+        "Méduse-lanterne : une méduse paisible qui dérive en petits bancs. De temps en temps, elle remonte sous la surface, garde de l'air sous sa cloche et le relâche en bulle.|"
+        "Plongeur : passez dans la bulle, elle vous rend un peu d'air (une fois toutes les 10 secondes). Expérience : 1 à 2.",
+        "Lantern Jelly: a peaceful jellyfish drifting in small schools. Now and then it rises under the surface, keeps air under its bell and lets it go as a bubble.|"
+        "Diver: swim through the bubble, it gives you back some air (once every 10 seconds). Experience: 1 to 2."),
+    "voilier_des_brisants_spawn_egg": (
+        "Voilier des brisants : une raie paisible des récifs côtiers, par 2 ou 3. Le jour, elle nage près du fond ; au crépuscule, sa voile remonte à fleur d'eau et elle gagne l'abri d'une île par les chenaux, jusqu'au matin. On peut la suivre en barque.|"
+        "Touchée, elle plonge et s'éloigne. Expérience : 1 à 3.",
+        "Breaker Sailray: a peaceful ray of the coastal reefs, in twos or threes. By day it swims near the bottom; at dusk its sail rises to the surface and it reaches the shelter of an island through the channels, until morning. You can follow it by boat.|"
+        "Hit, it dives and swims away. Experience: 1 to 3."),
+    "retourne_galet_spawn_egg": (
+        "Retourne-galet : un petit crustacé des grèves de régolithe, au bord de l'eau. Il marche de côté, s'arrête et soulève un galet pour manger dessous.|"
+        "Un coup, quelqu'un qui court vers lui ou un loup tout près : il se replie sous sa carapace puis s'éloigne. Accroupi, on peut le regarder de près. Proie du Loup des îles et du Fendécume. Expérience : 1 à 2.",
+        "Pebble Flipper: a small crustacean of the regolith shores, at the water's edge. It walks sideways, stops and lifts a pebble to eat what is under it.|"
+        "A blow, someone running at it or a wolf close by: it tucks in under its shell, then moves away. Crouching, you can watch it up close. Prey of the Isle Wolf and the Foamsplitter. Experience: 1 to 2."),
+    "fusant_amethyste_spawn_egg": (
+        "Fusant d'améthyste : un poisson du large, en bancs de 8 à 12 entre les îles. Le banc vire ensemble, chasse parfois à la surface (remous visibles de la barque) et suit un moment le sillage d'un Pèlerin qui vient de souffler. Expérience : 1 à 2.",
+        "Amethyst Darter: an open-sea fish, in schools of 8 to 12 between the islands. The school turns together, sometimes hunts at the surface (ripples you can see from a boat) and follows for a while the wake of a Pilgrim that has just blown. Experience: 1 to 2."),
+    "pelerin_du_croissant_spawn_egg": (
+        "Pèlerin du Croissant : un grand animal marin paisible, rare et solitaire au large. Il croise lentement en profondeur, remonte, montre ses crêtes, souffle (un panache visible de loin), file en surface puis replonge. Il s'écarte d'une barque qui arrive devant lui.|"
+        "Suivre son souffle mène souvent à un banc de Fusants dans son sillage. Expérience : 10 à 15.",
+        "Crescent Pilgrim: a great, peaceful sea animal, rare and alone in the open sea. It cruises slowly at depth, rises, shows its crests, blows (a plume seen from afar), swims at the surface, then dives again. It turns away from a boat coming at it.|"
+        "Following its blow often leads to a school of Darters in its wake. Experience: 10 to 15."),
+    "rosace_des_tombants_spawn_egg": (
+        "Rosace des tombants : fixée aux falaises sous-marines, sous les récifs. Ouverte, elle filtre l'eau et ses pointes lilas s'illuminent par vagues : elle signale le relief avant la descente.|"
+        "Un plongeur à moins de 4 blocs (ou un coup) : elle s'éteint et se referme ; elle se rouvre après un moment de calme. Expérience : 1 à 2.",
+        "Cliff Rosette: fixed to the underwater cliffs below the reefs. Open, it filters the water and its lilac tips light up in waves: it shows the relief before you dive.|"
+        "A diver within 4 blocks (or a blow): it goes dark and closes; it opens again after a calm while. Experience: 1 to 2."),
 }
 
 
