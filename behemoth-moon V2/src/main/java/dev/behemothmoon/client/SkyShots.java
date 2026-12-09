@@ -1381,6 +1381,11 @@ public final class SkyShots {
         if (listening && event.getEntity() instanceof dev.behemothmoon.creature.BehemoonCreature c && !c.level().isClientSide) {
             HEARD.merge("  hurt " + c.species().id + " by " + event.getSource().getMsgId(), 1, Integer::sum);
         }
+        // v2.22.0 - who hurts the tester (the Regolithe's fights)
+        if (listening && event.getEntity() instanceof net.minecraft.world.entity.player.Player && !event.getEntity().level().isClientSide
+                && event.getSource().getEntity() instanceof dev.behemothmoon.creature.BehemoonCreature c) {
+            HEARD.merge("  player hurt by " + c.species().id + String.format(" (%.1f)", event.getAmount()), 1, Integer::sum);
+        }
     }
 
     private static String census(ServerLevel moon, Vec3 at, double r) {

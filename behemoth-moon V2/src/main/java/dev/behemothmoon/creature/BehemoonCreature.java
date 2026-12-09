@@ -367,7 +367,8 @@ public class BehemoonCreature extends PathfinderMob {
     @Override
     public boolean causeFallDamage(float distance, float multiplier, net.minecraft.world.damagesource.DamageSource source) {
         String move = baseSpecies().move();
-        return !"hover".equals(move) && !"glide".equals(move) && !"flyer".equals(move) && super.causeFallDamage(distance, multiplier, source);
+        return !"hover".equals(move) && !"glide".equals(move) && !"flyer".equals(move) && !"perch".equals(move)
+                && super.causeFallDamage(distance, multiplier, source); // v2.22.0: nor the Picore-lune (CI: hurt by fall)
     }
 
     @Override
