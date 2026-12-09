@@ -240,34 +240,38 @@ public final class ValLife {
         if (around(level, p.blockPosition(), "mousselet_des_corniches", 40) >= 8) {
             return;
         }
-        for (int t = 0; t < 8; t++) {
-            BlockPos c = cave(p, r);
-            if (!level.isLoaded(c)) {
+        // v2.21.1: look for the cave's floor itself (a random point in the open air of a cave, then down to its floor):
+        // the old box around a random point mostly fell in the rock
+        for (int t = 0; t < 48; t++) {
+            BlockPos c = column(p, r, 6, 28).atY(p.getBlockY() + r.nextInt(21) - 10);
+            if (!level.isLoaded(c) || !level.getBlockState(c).isAir()) {
                 continue;
             }
-            for (BlockPos q : BlockPos.betweenClosed(c.offset(-5, -4, -5), c.offset(5, 4, 5))) {
-                if (!terrace(level, q)) {
-                    continue;
-                }
-                boolean fern = false;
-                for (BlockPos f : BlockPos.betweenClosed(q.offset(-4, -1, -4), q.offset(4, 1, 4))) {
-                    if (level.getBlockState(f).is(BehemoonBlocks.JADE_FERN.get())) {
-                        fern = true;
-                        break;
-                    }
-                }
-                if (!fern && r.nextInt(3) != 0) {
-                    continue; // v2.21.1: a fern near is their liking, not a must (more of them, Alexandre)
-                }
-                int n = r.nextInt(5) == 0 ? 2 : 1;
-                for (int k = 0; k < n; k++) {
-                    BlockPos s = q.offset(r.nextInt(3) - 1, 0, r.nextInt(3) - 1);
-                    if (terrace(level, s)) {
-                        spawn(level, "mousselet_des_corniches", s.getX() + 0.5, s.getY(), s.getZ() + 0.5);
-                    }
-                }
-                return;
+            BlockPos q = c;
+            for (int d = 0; d < 10 && level.getBlockState(q.below()).getCollisionShape(level, q.below()).isEmpty(); d++) {
+                q = q.below();
             }
+            if (!terrace(level, q)) {
+                continue;
+            }
+            boolean fern = false;
+            for (BlockPos f : BlockPos.betweenClosed(q.offset(-4, -1, -4), q.offset(4, 1, 4))) {
+                if (level.getBlockState(f).is(BehemoonBlocks.JADE_FERN.get())) {
+                    fern = true;
+                    break;
+                }
+            }
+            if (!fern && r.nextInt(3) != 0) {
+                continue; // a fern near is their liking, not a must
+            }
+            int n = r.nextInt(5) == 0 ? 2 : 1;
+            for (int k = 0; k < n; k++) {
+                BlockPos s = k == 0 ? q : q.offset(r.nextInt(3) - 1, 0, r.nextInt(3) - 1);
+                if (terrace(level, s)) {
+                    spawn(level, "mousselet_des_corniches", s.getX() + 0.5, s.getY(), s.getZ() + 0.5);
+                }
+            }
+            return;
         }
     }
 
