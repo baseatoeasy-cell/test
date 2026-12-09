@@ -864,8 +864,22 @@ public final class SkyShots {
                 armoured(p);
                 p.teleportTo(moon, j.getX() + 0.6, j.getY() - 1.5, j.getZ(), 0.0F, 0.0F);
                 p.setAirSupply(40);
+            });
+            return 10;
+        });
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                ServerPlayer p = sp(server);
+                var jelly = moon.getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class, p.getBoundingBox().inflate(4),
+                        e -> e.species().id.equals("meduse_lanterne"));
+                if (jelly.isEmpty()) {
+                    log("regolith bubble: the jelly drifted away");
+                    return;
+                }
+                p.setAirSupply(40);
                 int before = p.getAirSupply();
-                dev.behemothmoon.creature.RegolithBrain.testBubble(j);
+                dev.behemothmoon.creature.RegolithBrain.testBubble(jelly.get(0));
                 log("regolith bubble: diver's air " + before + " -> " + p.getAirSupply() + " (eyes in water " + p.isEyeInFluid(net.minecraft.tags.FluidTags.WATER) + ")");
                 p.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
                 p.setAirSupply(p.getMaxAirSupply());
@@ -906,7 +920,7 @@ public final class SkyShots {
                     var kraken = kr.get(0);
                     log("regolith kraken +" + kk + " s: clip " + kraken.clip() + ", target " + (kraken.getTarget() == p) + ", holds the diver "
                             + p.getUUID().equals(kraken.held) + ", distance " + String.format("%.1f", kraken.distanceTo(p)) + ", diver hp " + Math.round(p.getHealth()));
-                    if (kk == 4 && p.getUUID().equals(kraken.held)) {
+                    if (kk >= 3 && p.getUUID().equals(kraken.held)) {
                         p.attack(kraken);
                         log("regolith kraken: the diver strikes -> still held " + p.getUUID().equals(kraken.held));
                     }

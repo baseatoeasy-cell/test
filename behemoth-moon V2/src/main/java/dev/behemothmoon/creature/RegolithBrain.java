@@ -454,6 +454,14 @@ public final class RegolithBrain {
                 m.setTarget(null);
                 target = null;
             }
+            // an intruder at the refuge comes before the prey (CI 2.22.0: busy with a Retourne-galet, it let a player in)
+            if (target != null && !(target instanceof Player) && warnUntil == 0) {
+                Player in = near(m, ALARM + m.getBbWidth() * 0.5 + 0.5);
+                if (in != null && in.position().distanceTo(home()) < REFUGE + 4.0) {
+                    m.setTarget(null);
+                    target = null;
+                }
+            }
             if (target == null) {
                 Player p = near(m, ALARM + m.getBbWidth() * 0.5 + 0.5);
                 if (p != null && p.position().distanceTo(home()) < REFUGE + 4.0) {

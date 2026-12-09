@@ -205,7 +205,7 @@ SPECIES = {
         width=1.4, height=1.0, health=70, speed=0.22, attack=10, armor=6, toughness=2, xp=[8, 12], category="creature",
         aquatic=True, yaw=-90.0,
         idle="fendecume.affut", walk="fendecume.marche", walk_speed=1.0,
-        behavior={"move": "amphibious", "persistent": True, "water_move": "fendecume.nage", "water_idle": "fendecume.affut",
+        behavior={"move": "amphibious", "persistent": True, "no_suffocation": True, "water_move": "fendecume.nage", "water_idle": "fendecume.affut",
                   "dive": "fendecume.plongee"},
         sheet="Fendecume v01: refuge radius 6, alarm 3.8, tail 2.45 (tick 11, cooldown 44), bite 1.15 (tick 5, cooldown 27), hunts the Retourne-galet within 4.8"),
     "kraken_des_profondeurs": dict(

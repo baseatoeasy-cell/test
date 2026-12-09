@@ -48,13 +48,14 @@ public final class RegolithLife {
                 behemoths(level, player, r);
                 continue;
             }
-            switch (r.nextInt(8)) {
+            switch (r.nextInt(10)) {
                 case 0, 1 -> picores(level, player, r);
                 case 2, 3 -> retournes(level, player, r);
                 case 4 -> rosaces(level, player, r);
                 case 5 -> fendecume(level, player, r);
                 case 6 -> kraken(level, player, r);
-                default -> pelerin(level, player, r);
+                case 7 -> pelerin(level, player, r);
+                default -> herds(level, player, r);
             }
         }
     }
@@ -116,6 +117,42 @@ public final class RegolithLife {
     private static boolean rocky(BlockState st) {
         return st.is(dev.behemothmoon.registry.ModBlocks.REGOLITH.get()) || st.is(dev.behemothmoon.registry.ModBlocks.LUNAR_STONE.get())
                 || st.is(BehemoonBlocks.PALE_SAND.get()) || st.is(BlockTags.SAND) || st.is(BlockTags.BASE_STONE_OVERWORLD);
+    }
+
+    /**
+     * The islands are small and far apart: the biome's lists alone leave most of them empty. Sautefailles in herds of
+     * 3 to 5 (at most 10 within 64 blocks) and, one time in four, a pack of 2 or 3 Loups des iles (at most 3 within 96)
+     * on an island's firm ground under the sky, 24 to 48 blocks away.
+     */
+    private static void herds(ServerLevel level, ServerPlayer p, RandomSource r) {
+        boolean wolves = r.nextInt(4) == 0;
+        String id = wolves ? "loup_des_iles" : "sautefaille_du_croissant";
+        if (around(level, p.blockPosition(), id, wolves ? 96 : 64) >= (wolves ? 3 : 10)) {
+            return;
+        }
+        for (int t = 0; t < 16; t++) {
+            BlockPos c = column(p, r, 24, 48);
+            if (!seas(level, c)) {
+                continue;
+            }
+            int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, c.getX(), c.getZ());
+            BlockPos at = new BlockPos(c.getX(), y, c.getZ());
+            if (!level.getFluidState(at).isEmpty() || !level.getFluidState(at.below()).isEmpty() || level.getBlockState(at.below()).is(BlockTags.LEAVES)
+                    || !level.getBlockState(at.below()).isFaceSturdy(level, at.below(), Direction.UP) || !level.canSeeSky(at)) {
+                continue;
+            }
+            int n = wolves ? 2 + r.nextInt(2) : 3 + r.nextInt(3);
+            for (int i = 0; i < n * 3 && n > 0; i++) {
+                int x = at.getX() + r.nextInt(7) - 3, z = at.getZ() + r.nextInt(7) - 3;
+                int yy = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+                BlockPos q = new BlockPos(x, yy, z);
+                if (level.getFluidState(q).isEmpty() && level.getFluidState(q.below()).isEmpty() && !level.getBlockState(q.below()).is(BlockTags.LEAVES)
+                        && spawn(level, id, x + 0.5, yy, z + 0.5, r.nextFloat() * 360.0F, true) != null) {
+                    n--;
+                }
+            }
+            return;
+        }
     }
 
     /** Picore-lunes: 1 to 3 on the top of a crescent tree's leaves, 16-40 blocks away; at most 8 around. */

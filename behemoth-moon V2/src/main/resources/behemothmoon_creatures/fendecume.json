@@ -19,6 +19,7 @@
   "behavior": {
     "move": "amphibious",
     "persistent": true,
+    "no_suffocation": true,
     "water_move": "fendecume.nage",
     "water_idle": "fendecume.affut",
     "dive": "fendecume.plongee"
