@@ -1473,7 +1473,8 @@ public final class CreatureBrain {
                 return;
             }
             // v2.22.1 (Alexandre: struck from its den's mouth, it did not come up): out of the den by its tunnel, flying
-            if (underground() && (t.getY() > m.getY() + 3.0 || !m.hasLineOfSight(t)) && !m.busy()) {
+            // (only when what it chases is out under the sky: one in the den with it, behind a root, is not a reason to leave)
+            if (underground() && m.level().canSeeSky(t.blockPosition().above()) && (t.getY() > m.getY() + 3.0 || !m.hasLineOfSight(t)) && !m.busy()) {
                 if (exit == null || now - exitAt > 200) {
                     exit = exitPath(level);
                     exitIdx = 0;
@@ -1514,7 +1515,7 @@ public final class CreatureBrain {
             }
             double d = m.distanceTo(t);
             // v2.19.0: close up it bites (Alexandre), further it breathes or raises the crystals
-            boolean biteOk = d < 5.0 && m.species().has("morsure");
+            boolean biteOk = d < 5.0 && t.getY() - m.getY() < m.getBbHeight() + 1.0 && m.species().has("morsure");
             boolean breathOk = d < 11.0 && !biteOk;
             boolean crystalOk = d > 5.0 && d < 16.0;
             if (cooldown == 0 && (biteOk || breathOk || crystalOk) && m.hasLineOfSight(t)) {
@@ -1641,7 +1642,10 @@ public final class CreatureBrain {
             for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, m.getBoundingBox().inflate(5.5, 3.0, 5.5), e -> e != m && e.isAlive())) {
                 Vec3 to = e.position().subtract(m.position()).multiply(1, 0, 1);
                 double ahead = to.length() < 0.01 ? 1.0 : to.normalize().dot(f);
-                boolean inCone = to.length() < 5.5 + e.getBbWidth() * 0.5 && ahead > 0.64 && Math.abs(e.getY() - m.getY()) < 3.0;
+                // it rears its head: what stands up to its height above its feet is in reach (CI: a player on a root
+                // 3 blocks up was bitten at the air, again and again)
+                double dy = e.getY() - m.getY();
+                boolean inCone = to.length() < 5.5 + e.getBbWidth() * 0.5 && ahead > 0.64 && dy > -3.0 && dy < m.getBbHeight() + 1.0;
                 if (inCone || e.getBoundingBox().inflate(1.0).contains(mouth) || e.getBoundingBox().getCenter().distanceTo(mouth) < 2.2) {
                     hit(m, e, 1.3F);
                     Vec3 push = e.position().subtract(m.position()).multiply(1, 0, 1).normalize();

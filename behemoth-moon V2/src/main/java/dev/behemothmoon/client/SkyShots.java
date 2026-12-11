@@ -1853,7 +1853,7 @@ public final class SkyShots {
                 ServerPlayer sp = server.getPlayerList().getPlayers().get(0);
                 Vec3 f = Vec3.directionFromRotation(0.0F, dragon.getYRot());
                 sp.setGameMode(GameType.SURVIVAL);
-                sp.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, 1200, 4, false, false));
+                sp.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, 1200, 3, false, false));
                 sp.teleportTo(moon, dragon.getX() + f.x * 4.5, dragon.getY(), dragon.getZ() + f.z * 4.5, dragon.getYRot() + 180.0F, 0.0F);
                 HEARD.clear();
                 CLIPS_SEEN.clear();
@@ -1935,7 +1935,8 @@ public final class SkyShots {
                         if (!d.isEmpty()) {
                             var dragon = d.get(0);
                             log("census den exit +" + (kk * 5) + " s: dragon at " + dragon.blockPosition().toShortString() + " sky " + moon.canSeeSky(dragon.blockPosition().above(3))
-                                    + ", clip " + dragon.clip() + ", distance to the player " + String.format("%.1f", dragon.distanceTo(sp)) + ", target " + (dragon.getTarget() == sp));
+                                    + ", clip " + dragon.clip() + ", distance to the player " + String.format("%.1f (%.1f above)", dragon.distanceTo(sp), sp.getY() - dragon.getY())
+                                    + ", target " + (dragon.getTarget() == sp) + ", player hp " + Math.round(sp.getHealth()));
                         }
                     });
                 }
