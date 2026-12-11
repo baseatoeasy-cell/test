@@ -39,8 +39,8 @@
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "min": 0,
-                "max": 2
+                "min": 1,
+                "max": 3
               }
             },
             {
@@ -48,8 +48,8 @@
               "enchantment": "minecraft:fortune",
               "formula": "minecraft:binomial_with_bonus_count",
               "parameters": {
-                "extra": 1,
-                "probability": 0.5
+                "extra": 0,
+                "probability": 0.5714286
               }
             }
           ]

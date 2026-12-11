@@ -579,9 +579,9 @@ JEI.update({
         "Channel Bait, in the off hand while fishing in the Mers de Regolithe: each catch uses one and makes the spot's fish likelier (goby on the shore, sailray at the reef, darter in the open sea and the wake)."),
     "mangeoire_croissant": (
         "Mangeoire du Croissant : clic droit avec des graines de seigle (jusqu'à 4) ; elle paraît garnie dès la première.|"
-        "Un Picore-lune à 8 blocs ou moins vient s'y poser et picore : une graine à chaque coup de bec. En s'y nourrissant, il y laisse parfois une Plume lilas (au plus une toutes les 6 minutes par oiseau). Cassée, elle rend ses graines.",
+        "Un Picore-lune à 8 blocs ou moins vient s'y poser et picore : une graine à chaque coup de bec, deux coups par visite, une visite toutes les 30 à 60 secondes. En s'y nourrissant, il y laisse une Plume lilas toutes les 6 minutes. Cassée, elle rend ses graines.",
         "Crescent Feeder: right-click with spray rye seeds (up to 4); it looks filled from the first one.|"
-        "A Moonpecker within 8 blocks comes to perch on it and pecks: one seed each peck. Feeding there, it sometimes leaves a Lilac Feather (at most one every 6 minutes per bird). Broken, it gives its seeds back."),
+        "A Moonpecker within 8 blocks comes to perch on it and pecks: one seed each peck, two pecks a visit, a visit every 30 to 60 seconds. Feeding there, it leaves a Lilac Feather every 6 minutes. Broken, it gives its seeds back."),
     "balise_de_plongee": (
         "Balise de plongée : une lanterne de nacre qui éclaire (7) et se pose sous l'eau. Elle envoie une colonne de bulles jusqu'à la surface et la marque de remous lumineux : on retrouve de loin son point de plongée.",
         "Diving Beacon: a pearl lantern that gives light (7) and can be placed under water. It sends a column of bubbles up to the surface and marks it with glowing ripples: you find your diving spot again from afar."),
@@ -613,8 +613,8 @@ JEI.update({
         "Peau de Sautefaille : à l'établi, elle donne un cuir.",
         "Rift Leaper hide: at the crafting table, it gives leather."),
     "plume_lilas": (
-        "Plume lilas : laissée par un Picore-lune qui se nourrit à une Mangeoire du Croissant. Elle donne de la teinture violette.",
-        "Lilac Feather: left by a Moonpecker feeding at a Crescent Feeder. It gives purple dye."),
+        "Plume lilas : un Picore-lune qui se nourrit à une Mangeoire du Croissant en laisse une toutes les 6 minutes (la première 1 à 3 minutes après son premier repas). Elle donne de la teinture violette.",
+        "Lilac Feather: a Moonpecker feeding at a Crescent Feeder leaves one every 6 minutes (the first 1 to 3 minutes after its first meal). It gives purple dye."),
     "membrane_de_voile": (
         "Membrane de voile : un Voilier des brisants en laisse une en muant près d'un récif (environ toutes les 6 minutes). Elle sert à la Voile de traversée.",
         "Sail Membrane: a Breaker Sailray leaves one when it moults near a reef (about every 6 minutes). It makes the Crossing Sail."),

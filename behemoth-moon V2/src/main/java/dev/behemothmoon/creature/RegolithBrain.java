@@ -264,7 +264,7 @@ public final class RegolithBrain {
                 boolean feeder = m.level().getBlockState(food).getBlock() instanceof dev.behemothmoon.farm.MangeoireBlock;
                 to = feeder ? new Vec3(food.getX() + 0.5, food.getY() + 0.875, food.getZ() + 0.5) : Vec3.atBottomCenterOf(food);
                 toLeaves = feeder;
-                next = now + 100 + m.getRandom().nextInt(200);
+                next = now + 600 + m.getRandom().nextInt(600); // the next meal in 30 to 60 s
                 return true;
             }
             if (onLeaves() && m.getRandom().nextInt(5) < 2) {
@@ -397,7 +397,7 @@ public final class RegolithBrain {
                     }
                     if (t >= s.duration("picore")) {
                         pecks++;
-                        boolean more = pecks < 3 && m.level().getBlockState(food).getBlock() instanceof dev.behemothmoon.farm.MangeoireBlock
+                        boolean more = pecks < 2 && m.level().getBlockState(food).getBlock() instanceof dev.behemothmoon.farm.MangeoireBlock
                                 && m.level().getBlockState(food).getValue(dev.behemothmoon.farm.MangeoireBlock.GRAINS) > 0;
                         if (more) {
                             phaseStart = now;

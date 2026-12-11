@@ -57,9 +57,10 @@ def loot():
         {"entries": [{"type": "minecraft:alternatives", "children": [
             item("seigle_embruns", conditions=[age("culture_seigle_embruns", 7)]),
             item("graines_seigle_embruns")]}]},
-        {"entries": [item("graines_seigle_embruns", count={"type": "minecraft:uniform", "min": 0, "max": 2},
+        # ripe: 1 to 3 seeds (sheet 01), Fortune adds as for wheat
+        {"entries": [item("graines_seigle_embruns", count={"type": "minecraft:uniform", "min": 1, "max": 3},
                           functions=[{"function": "minecraft:apply_bonus", "enchantment": "minecraft:fortune",
-                                      "formula": "minecraft:binomial_with_bonus_count", "parameters": {"extra": 1, "probability": 0.5}}])],
+                                      "formula": "minecraft:binomial_with_bonus_count", "parameters": {"extra": 0, "probability": 0.5714286}}])],
          "conditions": [age("culture_seigle_embruns", 7)]}))
     # the prunellier: its cutting back; ripe, 2 or 3 sloes too
     write(os.path.join(d, "prunellier_du_croissant.json"), table(

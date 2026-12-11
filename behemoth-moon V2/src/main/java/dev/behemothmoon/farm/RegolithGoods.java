@@ -52,8 +52,8 @@ import java.util.UUID;
  * <li>Moults, on the server, at most once a deadline: the Voilier's sail membrane near a reef (7 200 ticks), the
  * Retourne-galet's moult shard on its shore (9 600), the Meduse's pearly veil (9 600), the Fendecume's membrane near its
  * refuge (12 000). The Kraken leaves an abyssal tendon when it dies.</li>
- * <li>The Picore-lune at the Mangeoire: a seed for each first touch of its beak; a lilac feather now and then (7 200
- * ticks a bird).</li>
+ * <li>The Picore-lune at the Mangeoire: a seed for each first touch of its beak (two pecks a visit, a visit every 30 to 60
+ * s); a lilac feather a bird every 7 200 ticks (the first one 1 to 3 minutes after its first meal there).</li>
  * <li>The travelling explorers of the Croissant hand a first sachet of seeds and two cuttings to whoever speaks to them
  * (once a player and an explorer); the ripe seigle then gives 1 to 3 seeds.</li>
  * </ul>
@@ -103,6 +103,7 @@ public final class RegolithGoods {
         }
         m.lastFeed = now;
         m.habituation = Math.min(5, m.habituation + 1);
+        m.setPersistenceRequired(); // a fed animal is kept: never thinned out nor despawned
         ServerLevel level = (ServerLevel) m.level();
         if (!m.busy() && !m.fleeing && m.species().has("broute")) {
             m.getNavigation().stop();
@@ -508,9 +509,15 @@ public final class RegolithGoods {
             if (!MangeoireBlock.peck(level, pos)) {
                 return false;
             }
-            if (now >= m.goodsNext[0] && m.getRandom().nextInt(3) == 0) {
+            // a feather at the feeder, once the bird's delay (7 200 ticks, counted from its first meal) is over
+            if (m.goodsNext[0] == 0L) {
+                m.goodsNext[0] = now + 1200L + m.getRandom().nextInt(2400);
+            } else if (now >= m.goodsNext[0]) {
                 m.goodsNext[0] = now + 7200L;
-                m.spawnAtLocation(new ItemStack(RegolithFarm.PLUME.get()));
+                net.minecraft.world.entity.item.ItemEntity feather = new net.minecraft.world.entity.item.ItemEntity(level,
+                        pos.getX() + 0.5, pos.getY() + 0.9, pos.getZ() + 0.5, new ItemStack(RegolithFarm.PLUME.get()));
+                feather.setDeltaMovement(0.0, 0.05, 0.0);
+                level.addFreshEntity(feather);
             }
             return true;
         }

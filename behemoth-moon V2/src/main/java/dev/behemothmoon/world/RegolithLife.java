@@ -159,13 +159,13 @@ public final class RegolithLife {
     }
 
     /**
-     * v2.22.1 (Alexandre: an island covered with Sautefailles) - at most 10 Sautefailles and 6 Loups des iles within 64
-     * blocks of a player: the extra ones, out of sight (more than 24 blocks from every player), unnamed and not bred,
-     * are taken away. It also clears the herds that the 2.22.0 had piled up in existing worlds.
+     * v2.22.1 (Alexandre: an island covered with Sautefailles) - at most 8 Sautefailles and 6 Loups des iles within 64
+     * blocks of a player: the extra wild ones, out of sight (more than 24 blocks from every player), unnamed, never fed,
+     * bred nor tamed, are taken away. It also clears the herds that the 2.22.0 had piled up in existing worlds.
      */
     private static void thin(ServerLevel level, ServerPlayer p) {
         for (String id : new String[]{"sautefaille_du_croissant", "loup_des_iles"}) {
-            int max = id.equals("loup_des_iles") ? 6 : 10;
+            int max = id.equals("loup_des_iles") ? 6 : 8; // v2.23.0: 8 (10 before; Alexandre: still too many)
             var list = level.getEntities(type(id), new net.minecraft.world.phys.AABB(p.blockPosition()).inflate(64), e -> e.isAlive());
             if (list.size() <= max) {
                 continue;

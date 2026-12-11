@@ -1913,54 +1913,60 @@ public final class SkyShots {
             return shot(mc2, "census_den_exit");
         });
         // v2.22.1 - the Vale is peaceful: a dragon in the open, a player standing 9 blocks away; then the bite
+        dev.behemothmoon.creature.BehemoonCreature[] calm = {null};
         STEPS.add(mc2 -> {
             server.executeBlocking(() -> {
                 ServerLevel moon = server.getLevel(Behemoon.LEVEL);
                 ServerPlayer sp = server.getPlayerList().getPlayers().get(0);
-                // a platform in the air, high over the Vale (CI 2.22.1: on the ground, the spot was over the void and the
-                // dragon fell out of the world)
+                // a platform in the air, high over the Vale (CI 2.22.1: on the ground, the spot was over the void)
                 int x = (int) site.x + 30, z = (int) site.z + 30;
-                int y = Math.max(140, moon.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z) + 12);
                 moon.getChunk(x >> 4, z >> 4);
-                command(server, String.format("fill %d %d %d %d %d %d behemothmoon:selenian_grass_block", x - 12, y - 1, z - 12, x + 12, y - 1, z + 12));
-                command(server, String.format("fill %d %d %d %d %d %d air", x - 12, y, z - 12, x + 12, y + 8, z + 12));
+                int y = Math.max(140, moon.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z) + 12);
+                command(server, String.format("fill %d %d %d %d %d %d behemothmoon:selenian_grass_block", x - 14, y - 1, z - 14, x + 14, y - 1, z + 14));
+                command(server, String.format("fill %d %d %d %d %d %d air", x - 14, y, z - 14, x + 14, y + 10, z + 14));
                 command(server, String.format("kill @e[type=!player,x=%d,y=%d,z=%d,distance=..30]", x, y, z));
                 var c = dev.behemothmoon.registry.ModCreatures.TYPES.get("dragon_de_jade").get().create(moon);
                 c.moveTo(x + 0.5, y, z + 0.5, 0.0F, 0.0F);
                 c.finalizeSpawn(moon, moon.getCurrentDifficultyAt(c.blockPosition()), net.minecraft.world.entity.MobSpawnType.COMMAND, null, null);
                 c.home = c.blockPosition();
+                c.setPersistenceRequired();
                 moon.addFreshEntity(c);
+                calm[0] = c;
                 sp.setGameMode(GameType.SURVIVAL);
+                sp.getAbilities().flying = false;
+                sp.onUpdateAbilities();
                 sp.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, 1200, 3, false, false));
                 sp.setHealth(sp.getMaxHealth());
                 sp.teleportTo(moon, x + 0.5, y, z + 9.5, 180.0F, 0.0F);
                 HEARD.clear();
+                CLIPS_SEEN.clear();
+                watchClips = true;
+                log("census peaceful dragon placed at " + c.blockPosition().toShortString() + ", the player at " + sp.blockPosition().toShortString());
             });
             return 100;
         });
         STEPS.add(mc2 -> {
             server.executeBlocking(() -> {
                 ServerPlayer sp = server.getPlayerList().getPlayers().get(0);
-                var d = sp.level().getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class, sp.getBoundingBox().inflate(20),
-                        e -> e.species().id.equals("dragon_de_jade"));
-                log("census peaceful dragon, a player 9 blocks away for 5 s: target " + (!d.isEmpty() && d.get(0).getTarget() == sp) + ", clip " + (d.isEmpty() ? "-" : d.get(0).clip())
-                        + (d.isEmpty() ? "" : ", dragon at " + d.get(0).blockPosition().toShortString() + ", player at " + sp.blockPosition().toShortString()));
+                var c = calm[0];
+                log("census peaceful dragon, a player 9 blocks away for 5 s: alive " + (c != null && c.isAlive()) + ", target " + (c != null && c.getTarget() == sp)
+                        + ", clip " + (c == null ? "-" : c.clip()) + ", at " + (c == null ? "-" : c.blockPosition().toShortString()) + String.format(", distance %.1f", c == null ? -1.0F : c.distanceTo(sp)));
             });
             return 200;
         });
         STEPS.add(mc2 -> {
             server.executeBlocking(() -> {
                 ServerPlayer sp = server.getPlayerList().getPlayers().get(0);
-                var d = sp.level().getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class, sp.getBoundingBox().inflate(20),
-                        e -> e.species().id.equals("dragon_de_jade"));
-                log("census peaceful dragon, the player stayed 15 s: target " + (!d.isEmpty() && d.get(0).getTarget() == sp) + ", clips seen " + HEARD.keySet().stream()
-                        .filter(k -> k.contains("dragon")).toList());
-                if (!d.isEmpty()) {
+                var c = calm[0];
+                log("census peaceful dragon, the player stayed 15 s: target " + (c != null && c.getTarget() == sp) + ", clip " + (c == null ? "-" : c.clip())
+                        + String.format(", distance %.1f", c == null ? -1.0F : c.distanceTo(sp)) + ", sounds " + HEARD.keySet().stream().filter(k -> k.contains("dragon")).toList());
+                if (c != null && c.isAlive()) {
                     // the bite: the player right in front of its jaws
-                    var dragon = d.get(0);
-                    Vec3 f = Vec3.directionFromRotation(0.0F, dragon.getYRot());
-                    sp.teleportTo((ServerLevel) sp.level(), dragon.getX() + f.x * 3.2, dragon.getY(), dragon.getZ() + f.z * 3.2, dragon.getYRot() + 180.0F, 0.0F);
-                    dragon.setTarget(sp);
+                    c.setTarget(null);
+                    Vec3 f = Vec3.directionFromRotation(0.0F, c.getYRot());
+                    sp.teleportTo((ServerLevel) sp.level(), c.getX() + f.x * 3.2, c.getY(), c.getZ() + f.z * 3.2, c.getYRot() + 180.0F, 0.0F);
+                    c.setTarget(sp);
+                    HEARD.clear();
                 }
             });
             return 120;
@@ -1968,11 +1974,17 @@ public final class SkyShots {
         STEPS.add(mc2 -> {
             server.executeBlocking(() -> {
                 ServerPlayer sp = server.getPlayerList().getPlayers().get(0);
+                var c = calm[0];
                 log("census dragon bite: " + HEARD.entrySet().stream().filter(e -> e.getKey().contains("player hurt")).toList() + ", player hp "
-                        + Math.round(sp.getHealth()) + "/" + Math.round(sp.getMaxHealth()));
+                        + Math.round(sp.getHealth()) + "/" + Math.round(sp.getMaxHealth()) + ", clips " + (c == null ? "-" : c.clip())
+                        + String.format(", distance %.1f", c == null ? -1.0F : c.distanceTo(sp)));
+                clipsLog("census dragon clips", "dragon_de_jade");
+                watchClips = false;
                 sp.setGameMode(GameType.CREATIVE);
                 sp.setHealth(sp.getMaxHealth());
-                command(server, String.format("kill @e[type=behemothmoon:dragon_de_jade,x=%d,y=%d,z=%d,distance=..40]", (int) sp.getX(), (int) sp.getY(), (int) sp.getZ()));
+                if (c != null) {
+                    c.discard();
+                }
             });
             return shot(mc2, "census_dragon_bite");
         });
@@ -2366,6 +2378,26 @@ public final class SkyShots {
                     moon.getChunk((bx >> 4) + dx, (bz >> 4) + dz);
                 }
             }
+            // the sea's spots first, before the terrace is built (CI 2.23.0: the scans found the terrace's own pool)
+            deep[0] = sea(moon, site, 8, 60);
+            shallow[0] = shore(moon, site);
+            // a real reef: the surface over a regolith or opal coral of the sea
+            for (int r = 0; r <= 96 && reefAt[0] == null; r += 4) {
+                for (int a = 0; a < 24 && reefAt[0] == null; a++) {
+                    int cx = (int) (site.x + Math.cos(a * Math.PI / 12) * r), cz = (int) (site.z + Math.sin(a * Math.PI / 12) * r);
+                    moon.getChunk(cx >> 4, cz >> 4);
+                    int top = Math.min(100, moon.getHeight(Heightmap.Types.WORLD_SURFACE, cx, cz) - 1);
+                    if (!moon.getFluidState(new BlockPos(cx, top, cz)).is(net.minecraft.tags.FluidTags.WATER)) {
+                        continue;
+                    }
+                    for (BlockPos q : BlockPos.betweenClosed(new BlockPos(cx - 2, top - 8, cz - 2), new BlockPos(cx + 2, top, cz + 2))) {
+                        if (moon.getBlockState(q).is(dev.behemothmoon.registry.RegolithFarm.REEFS)) {
+                            reefAt[0] = new BlockPos(cx, top, cz);
+                            break;
+                        }
+                    }
+                }
+            }
             server.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(false, server);
             server.getGameRules().getRule(GameRules.RULE_RANDOMTICKING).set(0, server);
             server.setDifficulty(Difficulty.NORMAL, true);
@@ -2401,25 +2433,6 @@ public final class SkyShots {
             command(server, String.format(f, bx + 16, by - 3, bz + 16, bx + 24, by, bz + 160, "minecraft:glass"));
             command(server, String.format(f, bx + 17, by - 2, bz + 17, bx + 23, by - 1, bz + 159, "water"));
             command(server, String.format(f, bx + 17, by, bz + 17, bx + 23, by + 4, bz + 159, "air"));
-            deep[0] = sea(moon, site, 8, 60);
-            shallow[0] = shore(moon, site);
-            // a real reef: the surface over a regolith or opal coral of the sea
-            for (int r = 0; r <= 96 && reefAt[0] == null; r += 4) {
-                for (int a = 0; a < 24 && reefAt[0] == null; a++) {
-                    int cx = (int) (site.x + Math.cos(a * Math.PI / 12) * r), cz = (int) (site.z + Math.sin(a * Math.PI / 12) * r);
-                    moon.getChunk(cx >> 4, cz >> 4);
-                    int top = moon.getHeight(Heightmap.Types.WORLD_SURFACE, cx, cz) - 1;
-                    if (!moon.getFluidState(new BlockPos(cx, top, cz)).is(net.minecraft.tags.FluidTags.WATER)) {
-                        continue;
-                    }
-                    for (BlockPos q : BlockPos.betweenClosed(new BlockPos(cx - 2, top - 8, cz - 2), new BlockPos(cx + 2, top, cz + 2))) {
-                        if (moon.getBlockState(q).is(dev.behemothmoon.registry.RegolithFarm.REEFS)) {
-                            reefAt[0] = new BlockPos(cx, top, cz);
-                            break;
-                        }
-                    }
-                }
-            }
             log("terraces: base " + bx + " " + by + " " + bz + ", deep " + deep[0] + ", shore " + shallow[0] + ", reef " + reefAt[0]);
             // the delivery's data: recipes and loot tables loaded
             int recipes = 0;
@@ -2503,7 +2516,8 @@ public final class SkyShots {
                         + ", prunellier " + moon.getBlockState(new BlockPos(bx - 8, by, bz - 3)) + ", varech " + moon.getBlockState(new BlockPos(bx + 6, by - 5, bz + 7)));
                 // 3. a Picore-lune by the filled feeder, the player standing 10 blocks off
                 command(server, String.format("kill @e[type=!player,x=%d,y=%d,z=%d,distance=..30]", bx, by, bz));
-                put(moon, "picore_lune", bx - 4 + 0.5, by + 4, bz + 4 + 0.5, 0.0F);
+                var bird = put(moon, "picore_lune", bx - 4 + 0.5, by + 4, bz + 4 + 0.5, 0.0F);
+                bird.goodsNext[0] = 1L; // its feather delay over: the next meal at the feeder leaves one
                 ServerPlayer p = sp(server);
                 p.teleportTo(moon, bx + 0.5, by, bz - 6.5, 0.0F, 20.0F);
                 watchClips = true;
@@ -2540,7 +2554,9 @@ public final class SkyShots {
                 clipsLog("terraces picore clips", "picore_lune");
                 // the ripe field next: the feeder empty, three ripe ears
                 command(server, String.format("setblock %d %d %d behemothmoon:mangeoire_croissant", bx, by, bz + 4));
+                command(server, String.format("setblock %d %d %d water", bx, by - 1, bz + 1));
                 for (int i = 1; i <= 3; i++) {
+                    command(server, String.format("setblock %d %d %d minecraft:farmland[moisture=7]", bx + i, by - 1, bz + 1));
                     command(server, String.format("setblock %d %d %d behemothmoon:culture_seigle_embruns[age=7]", bx + i, by, bz + 1));
                 }
                 CLIPS_SEEN.clear();
@@ -2552,7 +2568,8 @@ public final class SkyShots {
                 ServerLevel moon = server.getLevel(Behemoon.LEVEL);
                 StringBuilder ages = new StringBuilder();
                 for (int i = 1; i <= 3; i++) {
-                    ages.append(moon.getBlockState(new BlockPos(bx + i, by, bz + 1)).getValue(net.minecraft.world.level.block.CropBlock.AGE)).append(' ');
+                    var st = moon.getBlockState(new BlockPos(bx + i, by, bz + 1));
+                    ages.append(st.hasProperty(net.minecraft.world.level.block.CropBlock.AGE) ? String.valueOf(st.getValue(net.minecraft.world.level.block.CropBlock.AGE)) : st.toString()).append(' ');
                 }
                 log("terraces picore on the ripe field, 30 s: ages " + ages + "(7 untouched, 6 pecked; one a plot every 60 s)");
                 clipsLog("terraces picore clips (field)", "picore_lune");
@@ -2634,7 +2651,7 @@ public final class SkyShots {
                 }
                 log("terraces after growing up: " + sb);
                 // drops: an adult, a burning adult, a young
-                var adult = all.get(0);
+                var adult = all.isEmpty() ? put(moon, "sautefaille_du_croissant", bx - 6.5, by, bz + 12.5, 0.0F) : all.get(0);
                 adult.hurt(moon.damageSources().playerAttack(p), 10000.0F);
                 var burning = put(moon, "sautefaille_du_croissant", bx - 9.5, by, bz + 12.5, 0.0F);
                 burning.setSecondsOnFire(5);
@@ -2718,8 +2735,6 @@ public final class SkyShots {
                 command(server, String.format("kill @e[type=!player,x=%d,y=%d,z=%d,distance=..30]", bx, by, bz));
                 // 7. the fins, the seeds of an explorer, the feeder broken full
                 command(server, "item replace entity @p armor.feet with behemothmoon:palmes_des_criques");
-                log(String.format("terraces fins worn: swim speed %.2f", p.getAttributeValue(net.minecraftforge.common.ForgeMod.SWIM_SPEED.get())));
-                command(server, "item replace entity @p armor.feet with minecraft:air");
                 int before = count(p, dev.behemothmoon.registry.RegolithFarm.GRAINES_SEIGLE.get());
                 var tr = dev.behemothmoon.registry.ModEntities.CRESCENT_TRAVELLER.get().create(moon);
                 tr.moveTo(bx + 2.5, by, bz - 8.5, 0.0F, 0.0F);
@@ -2747,7 +2762,21 @@ public final class SkyShots {
             if (mc2.screen != null) {
                 mc2.setScreen(null); // the explorer's dialogue
             }
-            return 10;
+            server.executeBlocking(() -> {
+                ServerPlayer p = sp(server);
+                log(String.format("terraces fins worn: swim speed %.2f", p.getAttributeValue(net.minecraftforge.common.ForgeMod.SWIM_SPEED.get())));
+                command(server, "item replace entity @p armor.feet with minecraft:air");
+                // the real Fusants and a Pelerin swimming by the deep spot, a second before the casts
+                if (deep[0] != null) {
+                    ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                    Vec3 o = Vec3.atCenterOf(deep[0]);
+                    for (int i = 0; i < 3; i++) {
+                        put(moon, "fusant_amethyste", o.x + i, o.y - 2, o.z + 1, 0.0F);
+                    }
+                    put(moon, "voilier_des_brisants", o.x - 3, o.y - 3, o.z, 0.0F);
+                }
+            });
+            return 30;
         });
         // 8. fishing: each spot's table, 400 casts each; the bait; a real Fusant taken
         STEPS.add(mc2 -> {
@@ -2819,13 +2848,17 @@ public final class SkyShots {
                 p.setGameMode(GameType.CREATIVE);
                 if (deep[0] != null) {
                     Vec3 o = Vec3.atCenterOf(deep[0]);
-                    for (int i = 0; i < 3; i++) {
-                        put(moon, "fusant_amethyste", o.x + i, o.y - 2, o.z + 1, 0.0F);
+                    var near = moon.getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class, new net.minecraft.world.phys.AABB(o, o).inflate(10), e -> e.isAlive());
+                    var fus = near.stream().filter(e -> e.species().id.equals("fusant_amethyste")).toList();
+                    var sail = near.stream().filter(e -> e.species().id.equals("voilier_des_brisants")).findFirst().orElse(null);
+                    log("terraces deep spot, quiet: " + dev.behemothmoon.farm.RegolithFishingModifier.spot(moon, o));
+                    if (sail != null && !fus.isEmpty()) {
+                        sail.hunting = fus.get(0);
+                        log("terraces deep spot, a Voilier hunting the Fusants within 10 blocks: " + dev.behemothmoon.farm.RegolithFishingModifier.spot(moon, o));
+                        sail.hunting = null;
+                        sail.discard();
                     }
-                    var pel = put(moon, "pelerin_du_croissant", o.x + 4, o.y - 4, o.z, 0.0F);
-                    pel.setDeltaMovement(0.3, 0.0, 0.0);
-                    log("terraces a Pelerin swimming by the deep spot: " + dev.behemothmoon.farm.RegolithFishingModifier.spot(moon, o));
-                    pel.discard();
+                    int before = fus.size();
                     int taken = 0;
                     for (int i = 0; i < 40; i++) {
                         var params = new net.minecraft.world.level.storage.loot.LootParams.Builder(moon)
@@ -2841,7 +2874,7 @@ public final class SkyShots {
                     }
                     int left = moon.getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class, new net.minecraft.world.phys.AABB(o, o).inflate(12),
                             e -> e.species().id.equals("fusant_amethyste") && e.isAlive()).size();
-                    log("terraces real fusants: 3 swimming, " + taken + " fusants caught, " + left + " left in the water");
+                    log("terraces real fusants: " + before + " swimming within 10 blocks, " + taken + " fusants caught, " + left + " left in the water");
                 }
                 hook.discard();
             });
@@ -2858,7 +2891,7 @@ public final class SkyShots {
                         p.stopRiding();
                         boat[0].discard();
                     }
-                    var b = new dev.behemothmoon.entity.MoonBoat(moon, bx + 20.5, by - 1 + 0.1, bz + 20.5, 1);
+                    var b = new dev.behemothmoon.entity.MoonBoat(moon, bx + 20.5, by - 0.12, bz + 20.5, 1);
                     b.setYRot(0.0F);
                     b.setSail(ps == 1);
                     moon.addFreshEntity(b);
@@ -2866,13 +2899,22 @@ public final class SkyShots {
                     p.setGameMode(GameType.SURVIVAL);
                     p.getAbilities().flying = false;
                     p.onUpdateAbilities();
-                    p.teleportTo(moon, bx + 20.5, by, bz + 20.5, 0.0F, 10.0F);
-                    p.startRiding(b, true);
+                    p.teleportTo(moon, bx + 20.5, by + 0.5, bz + 19.0, 0.0F, 10.0F);
                 });
                 aiming = false;
-                return 40;
+                return 20;
             });
             STEPS.add(mc2 -> {
+                server.executeBlocking(() -> {
+                    ServerPlayer p = sp(server);
+                    boolean ok = p.startRiding(boat[0], true);
+                    log("terraces boat mounted: " + ok + ", vehicle " + p.getVehicle() + ", boat at " + BlockPos.containing(boat[0].position()).toShortString()
+                            + ", in water " + boat[0].isInWater());
+                });
+                return 20;
+            });
+            STEPS.add(mc2 -> {
+                log("terraces boat, client side: vehicle " + (mc2.player == null ? "-" : mc2.player.getVehicle()));
                 if (mc2.player != null) {
                     mc2.player.input = new net.minecraft.client.player.Input() {
                         @Override
@@ -2888,6 +2930,9 @@ public final class SkyShots {
                 if (mc2.player != null && mc2.player.getVehicle() != null) {
                     run[0] = mc2.player.getVehicle().getZ();
                     run[1] = mc2.level.getGameTime();
+                } else {
+                    log("terraces boat after 6 s: the player is not in the boat (client " + (mc2.player == null ? "-" : mc2.player.position()) + ", server vehicle "
+                            + sp(server).getVehicle() + ", boat " + (boat[0] == null ? "-" : boat[0].position() + " alive " + boat[0].isAlive()) + ")");
                 }
                 return 40;
             });
@@ -2955,7 +3000,58 @@ public final class SkyShots {
             });
             return 1;
         });
-        // 11. the beacon at night
+        // 11. two wild wolves set on a player 15 blocks away: they run (clip course), faster than they walk
+        double[] wolfAt = new double[3];
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                command(server, String.format("kill @e[type=!player,x=%d,y=%d,z=%d,distance=..30]", bx, by, bz));
+                var w1 = put(moon, "loup_des_iles", bx - 10.5, by, bz + 10.5, 0.0F);
+                var w2 = put(moon, "loup_des_iles", bx - 9.5, by, bz + 11.5, 0.0F);
+                ServerPlayer p = sp(server);
+                armoured(p);
+                p.teleportTo(moon, bx + 0.5, by, bz + 0.5, 0.0F, 0.0F);
+                w1.setTarget(p);
+                w2.setTarget(p);
+            });
+            return 15;
+        });
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                var w = moon.getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class, sp(server).getBoundingBox().inflate(30), e -> e.species().id.equals("loup_des_iles"));
+                if (!w.isEmpty()) {
+                    wolfAt[0] = w.get(0).getX();
+                    wolfAt[1] = w.get(0).getZ();
+                    wolfAt[2] = moon.getGameTime();
+                    log("terraces wolf chasing: clip " + w.get(0).clip() + ", distance " + String.format("%.1f", w.get(0).distanceTo(sp(server))));
+                }
+            });
+            return 10;
+        });
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                var w = moon.getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class, sp(server).getBoundingBox().inflate(30), e -> e.species().id.equals("loup_des_iles"));
+                if (!w.isEmpty()) {
+                    var c = w.get(0);
+                    double d = Math.hypot(c.getX() - wolfAt[0], c.getZ() - wolfAt[1]) / Math.max(1, moon.getGameTime() - wolfAt[2]) * 20.0;
+                    log(String.format("terraces wolf chasing 0.5 s later: clip %s, %.2f blocks a second (walk %.2f), distance %.1f", c.clip(), d,
+                            c.species().walkSpeed, c.distanceTo(sp(server))));
+                }
+            });
+            return 60;
+        });
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                log("terraces wolves on the player: " + HEARD.entrySet().stream().filter(e -> e.getKey().contains("player hurt")).toList()
+                        + ", player hp " + Math.round(sp(server).getHealth()));
+                sp(server).setGameMode(GameType.CREATIVE);
+                command(server, String.format("kill @e[type=!player,x=%d,y=%d,z=%d,distance=..30]", bx, by, bz));
+            });
+            return 1;
+        });
+        // 12. the beacon at night
         STEPS.add(mc2 -> setTime(mc2, BASE_DAY + 18000));
         STEPS.add(mc2 -> {
             yaw = 0.0F;
