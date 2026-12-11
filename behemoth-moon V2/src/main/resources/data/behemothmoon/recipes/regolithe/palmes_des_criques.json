@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "behemothmoon:membrane_de_fendecume"
+    },
+    {
+      "item": "behemothmoon:membrane_de_fendecume"
+    },
+    {
+      "item": "minecraft:leather"
+    },
+    {
+      "item": "minecraft:leather"
+    }
+  ],
+  "result": {
+    "item": "behemothmoon:palmes_des_criques",
+    "count": 1
+  }
+}

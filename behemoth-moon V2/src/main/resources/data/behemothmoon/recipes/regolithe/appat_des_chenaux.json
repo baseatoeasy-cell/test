@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "behemothmoon:seigle_embruns"
+    },
+    {
+      "item": "behemothmoon:lamelle_varech_du_croissant"
+    }
+  ],
+  "result": {
+    "item": "behemothmoon:appat_des_chenaux",
+    "count": 2
+  }
+}

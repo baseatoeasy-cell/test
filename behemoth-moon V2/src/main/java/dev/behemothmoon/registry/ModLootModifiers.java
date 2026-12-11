@@ -24,6 +24,10 @@ public final class ModLootModifiers {
     public static final RegistryObject<Codec<dev.behemothmoon.farm.ValeFishingModifier>> VALE_FISHING =
             SERIALIZERS.register("vale_fishing", dev.behemothmoon.farm.ValeFishingModifier.CODEC);
 
+    /** v2.23.0: fishing in the Mers de Regolithe. */
+    public static final RegistryObject<Codec<dev.behemothmoon.farm.RegolithFishingModifier>> REGOLITH_FISHING =
+            SERIALIZERS.register("regolith_fishing", dev.behemothmoon.farm.RegolithFishingModifier.CODEC);
+
     public static final RegistryObject<Codec<LunarBookLootModifier>> LUNAR_BOOKS =
             SERIALIZERS.register("lunar_books", LunarBookLootModifier.CODEC);
 

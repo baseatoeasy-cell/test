@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "behemothmoon:item/graines_seigle_embruns"
+  }
+}

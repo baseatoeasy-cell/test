@@ -32,6 +32,8 @@ public class BehemoonCreature extends PathfinderMob {
     private static final EntityDataAccessor<Integer> VARIANT = SynchedEntityData.defineId(BehemoonCreature.class, EntityDataSerializers.INT);
     /** v2.20.0 - how far a young has grown (0-1): it gets bigger before becoming an adult. */
     private static final EntityDataAccessor<Float> GROWTH = SynchedEntityData.defineId(BehemoonCreature.class, EntityDataSerializers.FLOAT);
+    /** v2.23.0 - a young of a species without a young model (Sautefaille): the adult drawn smaller (52 % to 100 %). */
+    private static final EntityDataAccessor<Boolean> BABY = SynchedEntityData.defineId(BehemoonCreature.class, EntityDataSerializers.BOOLEAN);
     /** v2.21.0 - the whole body's pitch in degrees (-90: nose up), for the Papillon clinging to a hanging vine. */
     private static final EntityDataAccessor<Float> BODY_PITCH = SynchedEntityData.defineId(BehemoonCreature.class, EntityDataSerializers.FLOAT);
 
@@ -81,15 +83,29 @@ public class BehemoonCreature extends PathfinderMob {
         refreshDimensions();
     }
 
-    /** Render and body scale of a growing young (1 to 1.6 before it becomes an adult). */
+    /** Render and body scale of a growing young (1 to 1.6 before it becomes an adult; a Sautefaille young 0.52 to 1). */
     public float growthScale() {
-        return 1.0F + 0.6F * growth();
+        return baby() ? 0.52F + 0.48F * growth() : 1.0F + 0.6F * growth();
+    }
+
+    public boolean baby() {
+        return entityData.get(BABY);
+    }
+
+    public void setBaby(boolean b) {
+        entityData.set(BABY, b);
+        refreshDimensions();
+    }
+
+    @Override
+    public boolean isBaby() {
+        return baby();
     }
 
     @Override
     public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
         super.onSyncedDataUpdated(key);
-        if (VARIANT.equals(key) || GROWTH.equals(key)) {
+        if (VARIANT.equals(key) || GROWTH.equals(key) || BABY.equals(key)) {
             refreshDimensions();
         }
     }
@@ -177,7 +193,8 @@ public class BehemoonCreature extends PathfinderMob {
                 .add(Attributes.ARMOR_TOUGHNESS, s.toughness)
                 .add(Attributes.KNOCKBACK_RESISTANCE, s.knockback)
                 .add(Attributes.ATTACK_DAMAGE, Math.max(1.0, s.attack))
-                .add(Attributes.FOLLOW_RANGE, 24.0);
+                // the Jade Dragon follows 64 blocks (up out of its den, over its territory); the others 24
+                .add(Attributes.FOLLOW_RANGE, s.id.equals("dragon_de_jade") ? 64.0 : 24.0);
     }
 
     @Override
@@ -189,6 +206,7 @@ public class BehemoonCreature extends PathfinderMob {
         entityData.define(CLIP_HELD, false);
         entityData.define(VARIANT, 0);
         entityData.define(GROWTH, 0.0F);
+        entityData.define(BABY, false);
         entityData.define(BODY_PITCH, 0.0F);
     }
 
@@ -475,7 +493,7 @@ public class BehemoonCreature extends PathfinderMob {
 
     @Override
     public boolean shouldDropExperience() {
-        return !(ValcorneLife.is(this) && ValcorneLife.young(this)) && super.shouldDropExperience();
+        return !(ValcorneLife.is(this) && ValcorneLife.young(this)) && !baby() && super.shouldDropExperience();
     }
 
     /** v2.21.0 - the variant says what it is: "Valcorne mâle", "Valcorne femelle", "Petit Valcorne". */
@@ -489,7 +507,7 @@ public class BehemoonCreature extends PathfinderMob {
 
     @Override
     public boolean removeWhenFarAway(double distance) {
-        return !baseSpecies().behavior.has("persistent") && !hasCustomName();
+        return !baseSpecies().behavior.has("persistent") && !hasCustomName() && owner == null;
     }
 
     @Override
@@ -703,6 +721,11 @@ public class BehemoonCreature extends PathfinderMob {
     public LivingEntity hunting;
     /** v2.23.0 - the player who tamed it (Loup des iles), saved. */
     public java.util.UUID owner;
+    /** v2.23.0 - a tamed wolf: sitting, harnessed, its next brushing, called back by the whistle until. */
+    public boolean sitting;
+    public boolean harnessed;
+    public long brushNext;
+    public long recalled;
 
     /**
      * Plays a sequence ("se-couche", "sommeil*", "se-releve": the starred clip loops for hold ticks) with the body
@@ -870,6 +893,12 @@ public class BehemoonCreature extends PathfinderMob {
             }
             updateClip();
             tickClipSounds();
+            if (tickCount % 10 == 0 && isAlive() && baseSpecies().id.equals("sautefaille_du_croissant")) {
+                dev.behemothmoon.farm.RegolithGoods.tickSautefaille(this); // v2.23.0
+            }
+            if (tickCount % 20 == 7 && isAlive()) {
+                dev.behemothmoon.farm.RegolithGoods.moult(this); // v2.23.0: the Regolithe's moults
+            }
             if (tickCount % 10 == 0 && ValcorneLife.is(this) && isAlive()) {
                 ValcorneLife.tick(this);
             }
@@ -953,6 +982,23 @@ public class BehemoonCreature extends PathfinderMob {
             tag.putInt("Habituation", habituation);
         }
         tag.putLongArray("GoodsNext", goodsNext);
+        // v2.23.0 - the Regolithe: moults, the Sautefaille's young and love, the tamed wolf
+        tag.putLong("MoultNext", mueNext);
+        if (baby()) {
+            tag.putBoolean("Baby", true);
+        }
+        if (baseSpecies().id.equals("sautefaille_du_croissant")) {
+            tag.putLong("LoveUntil", loveUntil);
+            tag.putLong("BreedCooldownUntil", breedCooldownUntil);
+            tag.putLong("BornAt2", bornAt);
+            tag.putFloat("Growth", growth());
+        }
+        if (owner != null) {
+            tag.putUUID("Owner", owner);
+            tag.putBoolean("Sitting", sitting);
+            tag.putBoolean("Harnessed", harnessed);
+            tag.putLong("BrushNext", brushNext);
+        }
         if (ValcorneLife.is(this)) {
             tag.putLong("LoveUntil", loveUntil);
             if (partner != null) {
@@ -974,6 +1020,26 @@ public class BehemoonCreature extends PathfinderMob {
             home = net.minecraft.core.BlockPos.of(tag.getLong("Home"));
         }
         habituation = tag.getInt("Habituation");
+        if (tag.contains("MoultNext")) {
+            mueNext = tag.getLong("MoultNext");
+        }
+        if (tag.getBoolean("Baby")) {
+            setBaby(true);
+        }
+        if (tag.contains("BornAt2")) {
+            loveUntil = tag.getLong("LoveUntil");
+            breedCooldownUntil = tag.getLong("BreedCooldownUntil");
+            bornAt = tag.getLong("BornAt2");
+            setGrowth(tag.getFloat("Growth"));
+        }
+        if (tag.hasUUID("Owner")) {
+            owner = tag.getUUID("Owner");
+            sitting = tag.getBoolean("Sitting");
+            brushNext = tag.getLong("BrushNext");
+            if (tag.getBoolean("Harnessed")) {
+                dev.behemothmoon.farm.RegolithGoods.harness(this, true);
+            }
+        }
         long[] gn = tag.getLongArray("GoodsNext");
         System.arraycopy(gn, 0, goodsNext, 0, Math.min(gn.length, goodsNext.length));
         if (tag.contains("BornAt")) {

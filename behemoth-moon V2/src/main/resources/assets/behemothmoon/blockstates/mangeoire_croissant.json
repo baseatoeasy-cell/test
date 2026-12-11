@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "garnie=false": {
+      "model": "behemothmoon:block/mangeoire_croissant_false"
+    },
+    "garnie=true": {
+      "model": "behemothmoon:block/mangeoire_croissant_true"
+    }
+  }
+}

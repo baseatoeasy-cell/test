@@ -217,6 +217,9 @@ public abstract class TravellerMob extends PathfinderMob {
             partner.lookAt(player, 180.0F, 180.0F);
         }
         BMNetwork.openEmissary(serverPlayer, getId(), dialogueKind(), 0, true, true);
+        if (this instanceof CrescentTraveller) {
+            dev.behemothmoon.farm.RegolithGoods.seedsGift(this, serverPlayer); // v2.23.0: the first seeds and cuttings
+        }
         return InteractionResult.CONSUME;
     }
 

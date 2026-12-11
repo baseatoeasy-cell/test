@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "behemothmoon:eclat_de_mue"
+    },
+    {
+      "item": "behemothmoon:crescent_planks"
+    }
+  ],
+  "result": {
+    "item": "behemothmoon:sifflet_de_rappel",
+    "count": 1
+  }
+}

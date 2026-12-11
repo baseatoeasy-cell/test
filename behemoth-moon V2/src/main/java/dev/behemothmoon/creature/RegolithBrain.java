@@ -64,13 +64,23 @@ public final class RegolithBrain {
     static void install(BehemoonCreature m, GoalSelector goals, GoalSelector targets, String id) {
         switch (id) {
             case "picore_lune" -> goals.addGoal(1, new PerchFlightGoal(m));
-            case "sautefaille_du_croissant" -> goals.addGoal(4, new CreatureBrain.HerdGoal(m));
+            case "sautefaille_du_croissant" -> {
+                goals.addGoal(3, new CreatureBrain.TemptGoal(m)); // v2.23.0: the Fourrage des iles
+                goals.addGoal(4, new CreatureBrain.HerdGoal(m));
+            }
             case "loup_des_iles" -> {
+                goals.addGoal(0, new TamedWolfGoal(m)); // v2.23.0: the tamed one follows its master, sits
                 goals.addGoal(1, new CreatureBrain.MeleeClipGoal(m));
                 goals.addGoal(3, new WolfWarnGoal(m));
                 goals.addGoal(4, new PackHuntGoal(m)); // v2.22.1: a real hunt, running, the pack together
                 goals.addGoal(5, new CreatureBrain.HerdGoal(m));
-                targets.addGoal(1, new HurtByTargetGoal(m));
+                targets.addGoal(1, new HurtByTargetGoal(m) {
+                    @Override
+                    public boolean canUse() {
+                        // its master's blow is not answered
+                        return !(m.getLastHurtByMob() instanceof Player p && p.getUUID().equals(m.owner)) && super.canUse();
+                    }
+                });
             }
             case "fendecume" -> {
                 goals.addGoal(1, new FendecumeGoal(m));
@@ -112,7 +122,7 @@ public final class RegolithBrain {
     static void onHurt(BehemoonCreature m, DamageSource source) {
         String id = m.baseSpecies().id;
         Entity attacker = source.getEntity();
-        if (id.equals("loup_des_iles") && attacker instanceof LivingEntity living && !(attacker instanceof Player p && (p.isCreative() || p.isSpectator()))) {
+        if (id.equals("loup_des_iles") && m.owner == null && attacker instanceof LivingEntity living && !(attacker instanceof Player p && (p.isCreative() || p.isSpectator()))) {
             for (BehemoonCreature mate : CreatureBrain.mates(m, 16.0)) {
                 if (mate.getTarget() == null) {
                     mate.setTarget(living);
@@ -169,6 +179,10 @@ public final class RegolithBrain {
         private long next;
         private int ticks;
         private boolean alarmed;
+        /** v2.23.0 - the Mangeoire or the ripe ear it flies to, and its pecks there. */
+        private BlockPos food;
+        private int pecks;
+        private boolean pecked;
 
         PerchFlightGoal(BehemoonCreature m) {
             this.m = m;
@@ -232,6 +246,7 @@ public final class RegolithBrain {
                 Vec3 threat = p != null ? p.position() : m.threat;
                 to = perch(12, threat);
                 toLeaves = true;
+                food = null;
                 return to != null;
             }
             if (m.busy() || now < next) {
@@ -242,6 +257,15 @@ public final class RegolithBrain {
             next = now + (dusk ? 160 : 360) + m.getRandom().nextInt(dusk ? 240 : 600);
             if (CreatureBrain.night(m.level()) && !dusk) {
                 return false;
+            }
+            // v2.23.0: a filled Mangeoire within 8 blocks first, else a ripe ear of seigle
+            food = dev.behemothmoon.farm.RegolithGoods.food(m);
+            if (food != null) {
+                boolean feeder = m.level().getBlockState(food).getBlock() instanceof dev.behemothmoon.farm.MangeoireBlock;
+                to = feeder ? new Vec3(food.getX() + 0.5, food.getY() + 0.875, food.getZ() + 0.5) : Vec3.atBottomCenterOf(food);
+                toLeaves = feeder;
+                next = now + 100 + m.getRandom().nextInt(200);
+                return true;
             }
             if (onLeaves() && m.getRandom().nextInt(5) < 2) {
                 to = ground();
@@ -257,6 +281,8 @@ public final class RegolithBrain {
         public void start() {
             phase = 0;
             ticks = 0;
+            pecks = 0;
+            pecked = false;
             phaseStart = m.level().getGameTime();
             m.stopActions();
             m.getNavigation().stop();
@@ -271,6 +297,15 @@ public final class RegolithBrain {
 
         @Override
         public boolean canContinueToUse() {
+            if (phase >= 5) {
+                return false;
+            }
+            if (phase == 4) {
+                // at the food: a player rushing or a blow sends it off (the next canUse takes it to a perch away)
+                Player p = near(m, 8.0);
+                return m.isAlive() && m.level().getGameTime() - m.lastAlarm >= 40 && !m.isInWater()
+                        && (p == null || p.isShiftKeyDown() || p.distanceTo(m) >= 3.0F && !p.isSprinting());
+            }
             return phase < 4 && ticks < 240 && m.isAlive();
         }
 
@@ -343,7 +378,34 @@ public final class RegolithBrain {
                 }
                 case 3 -> {
                     if (t >= s.duration(toLeaves ? "atterrit-branche" : "atterrit-sol")) {
-                        phase = 4;
+                        phase = food != null && m.position().distanceTo(to) < 1.0 ? 4 : 5;
+                        phaseStart = now;
+                        if (phase == 4) {
+                            m.faceYaw(m.yawTo(Vec3.atCenterOf(food)), 180.0F);
+                            m.play("picore", false);
+                        }
+                    }
+                }
+                case 4 -> {
+                    // the first touch of the beak, at 27 % of the clip: one seed, or the ear back to stage 6
+                    if (!pecked && t >= s.duration("picore") * 0.27F) {
+                        pecked = true;
+                        m.playKind("peck");
+                        if (!dev.behemothmoon.farm.RegolithGoods.peck(m, food)) {
+                            pecks = 99; // emptied or broken meanwhile: the spot is free for the next one
+                        }
+                    }
+                    if (t >= s.duration("picore")) {
+                        pecks++;
+                        boolean more = pecks < 3 && m.level().getBlockState(food).getBlock() instanceof dev.behemothmoon.farm.MangeoireBlock
+                                && m.level().getBlockState(food).getValue(dev.behemothmoon.farm.MangeoireBlock.GRAINS) > 0;
+                        if (more) {
+                            phaseStart = now;
+                            pecked = false;
+                            m.play("picore", false);
+                        } else {
+                            phase = 5;
+                        }
                     }
                 }
                 default -> {
@@ -373,7 +435,7 @@ public final class RegolithBrain {
 
         @Override
         public boolean canUse() {
-            if (m.getTarget() != null || Math.floorMod(m.level().getGameTime() - m.getId(), 10L) >= 2) {
+            if (m.getTarget() != null || m.owner != null || Math.floorMod(m.level().getGameTime() - m.getId(), 10L) >= 2) {
                 return false;
             }
             Player p = near(m, 5.0);
@@ -647,6 +709,83 @@ public final class RegolithBrain {
             Vec3 snout = m.position().add(Vec3.directionFromRotation(0.0F, m.getYRot()).scale(m.getBbWidth() * 0.5)).add(0.0, m.getBbHeight() * 0.5, 0.0);
             if (snout.distanceTo(prey.position().add(0.0, prey.getBbHeight() * 0.5, 0.0)) < reach) {
                 devour(m, prey);
+            }
+        }
+    }
+
+    /**
+     * v2.23.0 - a tamed Loup des iles: sits where it was told (repos), else follows its master (runs if he is far; if he
+     * is more than 24 blocks away on firm ground, it joins him, as the Overworld's wolves do); answers the whistle.
+     */
+    static final class TamedWolfGoal extends Goal {
+        private final BehemoonCreature m;
+
+        TamedWolfGoal(BehemoonCreature m) {
+            this.m = m;
+            setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK, Flag.JUMP));
+        }
+
+        private Player master() {
+            return m.owner == null ? null : m.level().getPlayerByUUID(m.owner);
+        }
+
+        @Override
+        public boolean canUse() {
+            if (m.owner == null || m.getTarget() != null) {
+                return false;
+            }
+            if (m.sitting) {
+                return true;
+            }
+            Player p = master();
+            return p != null && !p.isSpectator() && (m.distanceTo(p) > 6.0F || m.level().getGameTime() < m.recalled);
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            Player p = master();
+            return m.owner != null && m.getTarget() == null && (m.sitting || p != null && m.distanceTo(p) > 3.0F);
+        }
+
+        @Override
+        public void stop() {
+            m.motion = null;
+            m.fleeing = false;
+        }
+
+        @Override
+        public boolean requiresUpdateEveryTick() {
+            return true;
+        }
+
+        @Override
+        public void tick() {
+            if (m.sitting) {
+                m.getNavigation().stop();
+                m.motion = "repos";
+                return;
+            }
+            m.motion = null;
+            Player p = master();
+            if (p == null) {
+                return;
+            }
+            m.getLookControl().setLookAt(p, 20.0F, 20.0F);
+            float d = m.distanceTo(p);
+            if (d > 24.0F && p.onGround() && m.level().getGameTime() % 20 == 0) {
+                for (int i = 0; i < 10; i++) {
+                    BlockPos q = p.blockPosition().offset(m.getRandom().nextInt(7) - 3, 0, m.getRandom().nextInt(7) - 3);
+                    if (m.level().getBlockState(q.below()).isFaceSturdy(m.level(), q.below(), net.minecraft.core.Direction.UP)
+                            && m.level().noCollision(m, m.getBoundingBox().move(q.getX() + 0.5 - m.getX(), q.getY() - m.getY(), q.getZ() + 0.5 - m.getZ()))) {
+                        m.moveTo(q.getX() + 0.5, q.getY(), q.getZ() + 0.5, m.getYRot(), 0.0F);
+                        m.getNavigation().stop();
+                        return;
+                    }
+                }
+            }
+            m.fleeing = d > 10.0F; // the run clip
+            if (m.getNavigation().isDone() || m.level().getGameTime() % 10 == 0) {
+                m.getNavigation().moveTo(p, d > 10.0F ? m.runModifier() : m.walkModifier() * 1.4);
             }
         }
     }

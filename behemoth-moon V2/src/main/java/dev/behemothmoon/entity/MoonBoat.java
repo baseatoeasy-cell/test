@@ -16,6 +16,18 @@ import net.minecraft.world.level.Level;
 public class MoonBoat extends Boat {
 
     private static final EntityDataAccessor<Integer> WOOD = SynchedEntityData.defineId(MoonBoat.class, EntityDataSerializers.INT);
+    /** v2.23.0 - the Voile de traversee rigged on a boat of crescent wood. */
+    private static final EntityDataAccessor<Boolean> SAIL = SynchedEntityData.defineId(MoonBoat.class, EntityDataSerializers.BOOLEAN);
+    /** The sail's thrust: +12 % top speed after 3 s straight ahead on the water; gone in 1 s. */
+    public static final double SAIL_BONUS = 0.12;
+    public static final int SAIL_STEADY = 60;
+    public static final int SAIL_FADE = 20;
+
+    private boolean inLeft, inRight, inUp;
+    private int steady;
+    /** 0 to 1: how much of the sail's thrust is on (the pilot's side computes it; the renderer bows the sail with it). */
+    public float wind;
+    private float lastYaw;
 
     public MoonBoat(EntityType<? extends Boat> type, Level level) {
         super(type, level);
@@ -38,6 +50,68 @@ public class MoonBoat extends Boat {
     protected void defineSynchedData() {
         super.defineSynchedData();
         entityData.define(WOOD, 0);
+        entityData.define(SAIL, false);
+    }
+
+    public boolean hasSail() {
+        return entityData.get(SAIL);
+    }
+
+    public void setSail(boolean on) {
+        entityData.set(SAIL, on);
+    }
+
+    @Override
+    public void setInput(boolean left, boolean right, boolean up, boolean down) {
+        super.setInput(left, right, up, down);
+        inLeft = left;
+        inRight = right;
+        inUp = up && !down;
+    }
+
+    /**
+     * The sail, where the boat is driven (the pilot's game): straight ahead on the water for 3 s, the wind fills it and
+     * adds up to 12 % to the top speed (0.36 to 0.40 blocks a tick); a turn, a knock, leaving the water or letting go
+     * of the forward key takes it back to nothing in 1 s.
+     */
+    @Override
+    public void tick() {
+        super.tick();
+        if (!hasSail()) {
+            wind = 0.0F;
+            return;
+        }
+        if (!isControlledByLocalInstance()) {
+            // the others see it bow with the boat's speed
+            double v = Math.sqrt((getX() - xo) * (getX() - xo) + (getZ() - zo) * (getZ() - zo));
+            wind = (float) Mth.clamp((v - 0.2) / 0.18, 0.0, 1.0);
+            return;
+        }
+        float turn = Math.abs(Mth.wrapDegrees(getYRot() - lastYaw));
+        lastYaw = getYRot();
+        boolean onWater = level().getFluidState(blockPosition()).is(net.minecraft.tags.FluidTags.WATER)
+                || level().getFluidState(blockPosition().below()).is(net.minecraft.tags.FluidTags.WATER);
+        boolean straight = getControllingPassenger() != null && inUp && !inLeft && !inRight && turn <= 1.0F && !horizontalCollision && onWater;
+        steady = straight ? steady + 1 : 0;
+        if (steady >= SAIL_STEADY) {
+            wind = Math.min(1.0F, wind + 1.0F / SAIL_FADE);
+        } else {
+            wind = Math.max(0.0F, wind - 1.0F / SAIL_FADE);
+        }
+        if (wind > 0.0F && straight) {
+            // the boat's terminal speed is 9 x its push (0.04): the sail adds 12 % of it
+            float a = getYRot() * ((float) Math.PI / 180.0F);
+            double push = 0.04 * SAIL_BONUS * wind;
+            setDeltaMovement(getDeltaMovement().add(-Mth.sin(a) * push, 0.0, Mth.cos(a) * push));
+        }
+    }
+
+    @Override
+    protected void destroy(net.minecraft.world.damagesource.DamageSource source) {
+        super.destroy(source);
+        if (hasSail()) {
+            spawnAtLocation(dev.behemothmoon.registry.RegolithFarm.VOILE.get());
+        }
     }
 
     public int wood() {
@@ -52,12 +126,14 @@ public class MoonBoat extends Boat {
     protected void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         tag.putInt("MoonWood", wood());
+        tag.putBoolean("Sail", hasSail());
     }
 
     @Override
     protected void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         setWood(tag.getInt("MoonWood"));
+        setSail(tag.getBoolean("Sail"));
     }
 
     @Override

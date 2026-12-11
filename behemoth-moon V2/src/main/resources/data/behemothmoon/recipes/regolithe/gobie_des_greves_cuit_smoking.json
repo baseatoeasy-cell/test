@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "ingredient": {
+    "item": "behemothmoon:gobie_des_greves_cru"
+  },
+  "result": "behemothmoon:gobie_des_greves_cuit",
+  "experience": 0.35,
+  "cookingtime": 100
+}

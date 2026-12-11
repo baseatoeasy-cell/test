@@ -87,7 +87,9 @@ public final class CreatureBrain {
                 // v2.22.1 - peaceful until disturbed: struck, or someone staying by it (12 blocks for 12 s, 6 blocks for 5 s)
                 goals.addGoal(2, new LingerGoal(m, 12.0, 6.0, 240, 100, "avertissement"));
                 goals.addGoal(5, new FlightGoal(m));
-                targets.addGoal(1, new HurtByTargetGoal(m));
+                // v2.22.1 (CI: struck, then the player out of sight up the den's tunnel - after 3 s the game's goal let
+                // it go and the dragon stayed below): it keeps whoever struck it 20 s out of sight
+                targets.addGoal(1, new HurtByTargetGoal(m).setUnseenMemoryTicks(400));
             }
             case "echassier_ilun" -> goals.addGoal(3, new FlightGoal(m));
             case "plieur_de_cime" -> {
@@ -126,7 +128,17 @@ public final class CreatureBrain {
 
     /** Valcorne: the Fourrage du Val held out by a player (sheet 03): see ValcorneLife. */
     public static InteractionResult interact(BehemoonCreature m, Player player, InteractionHand hand) {
-        return ValcorneLife.is(m) ? ValcorneLife.feed(m, player, hand) : null;
+        if (ValcorneLife.is(m)) {
+            return ValcorneLife.feed(m, player, hand);
+        }
+        // v2.23.0 - the Sautefaille's fodder, the Loup des iles' taming
+        InteractionResult r = dev.behemothmoon.farm.RegolithGoods.feedSautefaille(m, player, hand);
+        return r != null ? r : dev.behemothmoon.farm.RegolithGoods.wolfInteract(m, player, hand);
+    }
+
+    /** Someone tempting it with its fodder (Valcorne: Fourrage du Val; Sautefaille: Fourrage des iles). */
+    static boolean tempts(BehemoonCreature m, Player p) {
+        return ValcorneLife.tempting(m, p) || dev.behemothmoon.farm.RegolithGoods.tempting(m, p);
     }
 
     public static void onHurt(BehemoonCreature m, DamageSource source) {
@@ -661,7 +673,7 @@ public final class CreatureBrain {
                 }
             }
             Player p = player(m, radius);
-            if (p == null || ValcorneLife.tempting(m, p)) {
+            if (p == null || tempts(m, p)) {
                 return false; // v2.21.0: fodder in the hand (or the horn's call): it comes instead
             }
             double d = p.distanceTo(m);
@@ -886,7 +898,7 @@ public final class CreatureBrain {
                 return caller;
             }
             for (Player p : m.level().players()) {
-                if (!p.isSpectator() && p.distanceToSqr(m) < 100.0 && ValcorneLife.tempting(m, p)) {
+                if (!p.isSpectator() && p.distanceToSqr(m) < 100.0 && tempts(m, p)) {
                     return p;
                 }
             }

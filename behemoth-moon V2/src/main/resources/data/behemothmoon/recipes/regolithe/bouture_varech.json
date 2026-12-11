@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "behemothmoon:crescent_kelp"
+    }
+  ],
+  "result": {
+    "item": "behemothmoon:bouture_varech_du_croissant",
+    "count": 1
+  }
+}

@@ -69,6 +69,14 @@ public final class ValeFarmEvents {
         add.accept(ValeFarm.BLOC_MOUSSE_DOUCE_ITEM.get(), 0.65F);
         add.accept(ValeFarm.NAVET_ROTI.get(), 0.85F);
         add.accept(ValeFarm.PAIN.get(), 0.85F);
+        // v2.23.0 - the Croissant's terraces
+        add.accept(dev.behemothmoon.registry.RegolithFarm.GRAINES_SEIGLE.get(), 0.3F);
+        add.accept(dev.behemothmoon.registry.RegolithFarm.BOUTURE_PRUNELLIER.get(), 0.3F);
+        add.accept(dev.behemothmoon.registry.RegolithFarm.LAMELLE.get(), 0.3F);
+        add.accept(dev.behemothmoon.registry.RegolithFarm.PRUNELLE.get(), 0.5F);
+        add.accept(dev.behemothmoon.registry.RegolithFarm.SEIGLE.get(), 0.65F);
+        add.accept(dev.behemothmoon.registry.RegolithFarm.FOURRAGE.get(), 0.65F);
+        add.accept(dev.behemothmoon.registry.RegolithFarm.PAIN.get(), 0.85F);
         add.accept(BehemoonBlocks.SELENIAN_GRASS.get(), 0.3F);
         add.accept(BehemoonBlocks.JADE_FERN.get(), 0.65F);
         add.accept(BehemoonBlocks.TALL_SELENIAN_GRASS.get(), 0.5F);

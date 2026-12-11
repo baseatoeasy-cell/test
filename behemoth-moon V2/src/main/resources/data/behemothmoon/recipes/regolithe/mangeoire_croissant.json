@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "P P",
+    "PPP",
+    " B "
+  ],
+  "key": {
+    "P": {
+      "item": "behemothmoon:crescent_planks"
+    },
+    "B": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:mangeoire_croissant",
+    "count": 1
+  }
+}

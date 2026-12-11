@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "behemothmoon:seigle_embruns"
+    }
+  ],
+  "result": {
+    "item": "behemothmoon:fourrage_des_iles",
+    "count": 1
+  }
+}

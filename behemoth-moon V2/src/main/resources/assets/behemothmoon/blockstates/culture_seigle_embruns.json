@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "behemothmoon:block/culture_seigle_embruns_0"
+    },
+    "age=1": {
+      "model": "behemothmoon:block/culture_seigle_embruns_1"
+    },
+    "age=2": {
+      "model": "behemothmoon:block/culture_seigle_embruns_2"
+    },
+    "age=3": {
+      "model": "behemothmoon:block/culture_seigle_embruns_3"
+    },
+    "age=4": {
+      "model": "behemothmoon:block/culture_seigle_embruns_4"
+    },
+    "age=5": {
+      "model": "behemothmoon:block/culture_seigle_embruns_5"
+    },
+    "age=6": {
+      "model": "behemothmoon:block/culture_seigle_embruns_6"
+    },
+    "age=7": {
+      "model": "behemothmoon:block/culture_seigle_embruns_7"
+    }
+  }
+}

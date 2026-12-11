@@ -387,7 +387,7 @@ JEI = {
         "Loot: meat, hide; antlers (stag). Moult: mane strands. Experience: 1 to 3."),
     "lynx_du_val_spawn_egg": (
         "Lynx du Val : un félin solitaire et dangereux (60 PV avant le bonus de niveau). Le Val est paisible : il ne vous attaque que si vous le frappez, ou si vous restez près de lui (10 secondes à moins de 8 blocs, ou 4 secondes à moins de 4) ; il feule d'abord. Il ne lâche prise que sous un quart de sa vie. Il chasse les Plieurs et les Picore-lunes et fuit le Dragon de jade. Expérience : 6 à 10.",
-        "Vale Lynx: a solitary, dangerous cat (60 health before the level bonus). The Vale is peaceful: it only attacks you if you hit it, or if you stay by it (10 seconds within 8 blocks, or 4 seconds within 4); it hisses first. It only lets go under a quarter of its health. It hunts Treetop Folders and Moon Peckers and flees the Jade Dragon. Experience: 6 to 10."),
+        "Vale Lynx: a solitary, dangerous cat (60 health before the level bonus). The Vale is peaceful: it only attacks you if you hit it, or if you stay by it (10 seconds within 8 blocks, or 4 seconds within 4); it hisses first. It only lets go under a quarter of its health. It hunts Treetop Folders and Moonpeckers and flees the Jade Dragon. Experience: 6 to 10."),
     "dragon_de_jade_spawn_egg": (
         "Dragon de jade : un par territoire (320 blocs), dans une tanière creusée sous un grand jade, sur un sol plat et sec du Val. La commande /behemothmoon locate dragon donne les tanières les plus proches.|"
         "Le plus redoutable du Val, mais le Val est paisible : il ne vous attaque que si vous le frappez, ou si vous restez près de lui (12 secondes à moins de 12 blocs, ou 5 secondes à moins de 6) ; il se réveille et avertit d'abord. 500 PV avant le bonus de niveau, une armure épaisse, presque pas de recul. Dérangé, il sort de sa tanière en volant par son tunnel, mord, souffle le jade, lève une vague de cristal et poursuit jusqu'à 40 blocs de sa tanière. Il dort la nuit et vole parfois autour de son territoire.|"
@@ -427,7 +427,7 @@ JEI = {
     "picore_lune_spawn_egg": (
         "Picore-lune : un petit oiseau des arbres du Croissant, sur les îles. Il saute de branche en branche, vole d'un arbre à l'autre (surtout à l'aube et au crépuscule), descend picorer au sol puis remonte se percher.|"
         "Si l'on court vers lui, s'approche à moins de 3 blocs debout ou le frappe, il s'alarme et s'envole vers un arbre plus loin. Accroupi, on peut l'observer de près. Expérience : 1 à 2.",
-        "Moon Pecker: a small bird of the crescent trees on the islands. It hops along the branches, flies from tree to tree (mostly at dawn and dusk), comes down to peck on the ground, then goes back up to a perch.|"
+        "Moonpecker: a small bird of the crescent trees on the islands. It hops along the branches, flies from tree to tree (mostly at dawn and dusk), comes down to peck on the ground, then goes back up to a perch.|"
         "If you run at it, come within 3 blocks standing up or hit it, it raises the alarm and flies to a tree farther away. Crouching, you can watch it up close. Experience: 1 to 2."),
     "sautefaille_du_croissant_spawn_egg": (
         "Sautefaille du Croissant : un petit brouteur des terrasses rocheuses des îles, en troupeaux de 3 à 5. Il broute les violettes lunaires et les touffes, se couche la nuit sur un replat ; il franchit les failles d'un bond.|"
@@ -478,6 +478,195 @@ JEI = {
         "Cliff Rosette: fixed to the underwater cliffs below the reefs. Open, it filters the water and its lilac tips light up in waves: it shows the relief before you dive.|"
         "A diver moving within 4 blocks, touching it, or a blow: it goes dark and closes; it opens again after 5 calm seconds. Keep still beside it to watch it open and light up. Experience: 1 to 2."),
 }
+
+
+# ======================================================================== v2.23.0 - the Croissant's terraces
+NAMES.update({
+    "item.behemothmoon.graines_seigle_embruns": ("Graines de seigle des embruns", "Spray Rye Seeds"),
+    "item.behemothmoon.seigle_embruns": ("Seigle des embruns", "Spray Rye"),
+    "item.behemothmoon.pain_des_embruns": ("Pain des embruns", "Spray Bread"),
+    "item.behemothmoon.fourrage_des_iles": ("Fourrage des îles", "Isle Fodder"),
+    "item.behemothmoon.bouture_prunellier": ("Bouture de prunellier", "Blackthorn Cutting"),
+    "item.behemothmoon.prunelle_du_croissant": ("Prunelle du Croissant", "Crescent Sloe"),
+    "item.behemothmoon.compote_de_prunelles": ("Compote de prunelles", "Sloe Compote"),
+    "item.behemothmoon.bouture_varech_du_croissant": ("Bouture de varech du Croissant", "Crescent Kelp Cutting"),
+    "item.behemothmoon.lamelle_varech_du_croissant": ("Lamelle de varech du Croissant", "Crescent Kelp Blade"),
+    "item.behemothmoon.appat_des_chenaux": ("Appât des chenaux", "Channel Bait"),
+    "item.behemothmoon.gobie_des_greves_cru": ("Gobie des grèves cru", "Raw Shore Goby"),
+    "item.behemothmoon.gobie_des_greves_cuit": ("Gobie des grèves cuit", "Cooked Shore Goby"),
+    "item.behemothmoon.hareng_de_brume_cru": ("Hareng de brume cru", "Raw Mist Herring"),
+    "item.behemothmoon.hareng_de_brume_cuit": ("Hareng de brume cuit", "Cooked Mist Herring"),
+    "item.behemothmoon.chabot_du_corail_cru": ("Chabot du corail cru", "Raw Coral Sculpin"),
+    "item.behemothmoon.chabot_du_corail_cuit": ("Chabot du corail cuit", "Cooked Coral Sculpin"),
+    "item.behemothmoon.fusant_amethyste_cru": ("Fusant d'améthyste cru", "Raw Amethyst Darter"),
+    "item.behemothmoon.fusant_amethyste_cuit": ("Fusant d'améthyste cuit", "Cooked Amethyst Darter"),
+    "item.behemothmoon.voilier_des_brisants_cru": ("Voilier des brisants cru", "Raw Breaker Sailray"),
+    "item.behemothmoon.voilier_des_brisants_cuit": ("Voilier des brisants cuit", "Cooked Breaker Sailray"),
+    "item.behemothmoon.sautefaille_cru": ("Viande de Sautefaille crue", "Raw Rift Leaper Meat"),
+    "item.behemothmoon.sautefaille_cuit": ("Viande de Sautefaille cuite", "Cooked Rift Leaper Meat"),
+    "item.behemothmoon.peau_de_sautefaille": ("Peau de Sautefaille", "Rift Leaper Hide"),
+    "item.behemothmoon.plume_lilas": ("Plume lilas", "Lilac Feather"),
+    "item.behemothmoon.membrane_de_voile": ("Membrane de voile", "Sail Membrane"),
+    "item.behemothmoon.voile_de_traversee": ("Voile de traversée", "Crossing Sail"),
+    "item.behemothmoon.eclat_de_mue": ("Éclat de mue", "Moult Shard"),
+    "item.behemothmoon.sifflet_de_rappel": ("Sifflet de rappel", "Recall Whistle"),
+    "item.behemothmoon.voile_nacre": ("Voile nacré", "Pearly Veil"),
+    "item.behemothmoon.duvet_de_collerette": ("Duvet de collerette", "Ruff Down"),
+    "item.behemothmoon.harnais_du_croissant": ("Harnais du Croissant", "Crescent Harness"),
+    "item.behemothmoon.tendon_abyssal": ("Tendon abyssal", "Abyssal Tendon"),
+    "item.behemothmoon.grappin_de_plongee": ("Grappin de plongée", "Diving Grapple"),
+    "item.behemothmoon.membrane_de_fendecume": ("Membrane de Fendécume", "Foamsplitter Membrane"),
+    "item.behemothmoon.palmes_des_criques": ("Palmes des criques", "Cove Fins"),
+    "block.behemothmoon.culture_seigle_embruns": ("Seigle des embruns", "Spray Rye"),
+    "block.behemothmoon.prunellier_du_croissant": ("Prunellier du Croissant", "Crescent Blackthorn"),
+    "block.behemothmoon.varech_du_croissant_cultive": ("Varech du Croissant cultivé", "Farmed Crescent Kelp"),
+    "block.behemothmoon.mangeoire_croissant": ("Mangeoire du Croissant", "Crescent Feeder"),
+    "block.behemothmoon.balise_de_plongee": ("Balise de plongée", "Diving Beacon"),
+    "item.behemothmoon.voile_de_traversee.hint": ("Sur une barque en bois du Croissant : +12 % de vitesse en ligne droite.", "On a boat of crescent wood: +12% speed going straight."),
+    "item.behemothmoon.sifflet_de_rappel.hint": ("Rappelle vos Loups des îles apprivoisés à 24 blocs.", "Calls back your tamed Isle Wolves within 24 blocks."),
+    "item.behemothmoon.harnais_du_croissant.hint": ("Sur votre Loup des îles : +6 d'armure, +20 % de vie.", "On your Isle Wolf: +6 armour, +20% health."),
+    "item.behemothmoon.grappin_de_plongee.hint": ("Sous l'eau : vous tire vers un bloc visé à 20 blocs.", "Under water: pulls you to a block aimed at within 20 blocks."),
+    "behemothmoon.whistle.called": ("%s loup(s) accourent.", "%s wolf/wolves come running."),
+    "behemothmoon.whistle.none": ("Aucun de vos loups ne peut venir d'ici.", "None of your wolves can come from here."),
+    "behemothmoon.grapple.water": ("Le grappin ne sert que sous l'eau.", "The grapple only works under water."),
+    "behemothmoon.wolf.tamed": ("Le Loup des îles vous accepte.", "The Isle Wolf accepts you."),
+    "behemothmoon.wolf.brushed": ("Sa collerette repousse encore.", "Its ruff is still growing back."),
+    "behemothmoon.wolf.sit": ("Le loup reste ici.", "The wolf stays here."),
+    "behemothmoon.wolf.follow": ("Le loup vous suit.", "The wolf follows you."),
+    "behemothmoon.sail.already": ("Cette barque a déjà une voile.", "This boat already has a sail."),
+    "behemothmoon.sail.crescent": ("La voile ne s'installe que sur une barque en bois du Croissant.", "The sail only fits a boat of crescent wood."),
+    "behemothmoon.traveller.seeds": ("« Tenez, pour vos terrasses : du seigle des embruns et deux boutures de prunellier. »", "\"Here, for your terraces: spray rye seeds and two blackthorn cuttings.\""),
+})
+
+JEI.update({
+    "graines_seigle_embruns": (
+        "Graines de seigle des embruns. Un explorateur du Croissant en donne un premier sachet (et deux boutures de prunellier) la première fois que vous lui parlez.|"
+        "À planter sur une terre labourée (sélénienne ou de l'Overworld). 8 stades ; mûr (tiges lilas, grains blonds) il donne 1 seigle et 1 à 3 graines. Elles garnissent aussi la Mangeoire du Croissant.",
+        "Spray rye seeds. A Crescent explorer gives you a first sachet (and two blackthorn cuttings) the first time you speak to him.|"
+        "Plant on farmland (Selenian or the Overworld's). 8 stages; ripe (lilac stems, blond grain) it gives 1 rye and 1 to 3 seeds. They also fill the Crescent Feeder."),
+    "seigle_embruns": (
+        "Seigle des embruns, récolté mûr. 3 seigles : 1 Pain des embruns. 1 seigle : 1 Fourrage des îles. Avec une lamelle de varech : 2 Appâts des chenaux.",
+        "Spray rye, harvested ripe. 3 rye: 1 Spray Bread. 1 rye: 1 Isle Fodder. With a kelp blade: 2 Channel Baits."),
+    "pain_des_embruns": (
+        "Pain des embruns : 7 points de faim (plus que le pain de l'Overworld) et 45 secondes de respiration aquatique, pour une plongée.",
+        "Spray Bread: 7 hunger points (more than the Overworld's bread) and 45 seconds of water breathing, for a dive."),
+    "fourrage_des_iles": (
+        "Fourrage des îles, fait d'un seigle. Tenu en main, il attire les Sautefailles. Donné à un adulte : il entre en reproduction 30 secondes ; deux adultes ainsi nourris se rejoignent et un seul petit naît, puis les parents se reposent 5 minutes.|"
+        "Donné à un petit : il retire 10 % de son temps de croissance restant (un petit grandit en un jour de jeu, 20 minutes).",
+        "Isle Fodder, made from one rye. Held, it draws the Rift Leapers. Given to an adult: it is ready to breed for 30 seconds; two adults fed so come together and a single young is born, then the parents rest 5 minutes.|"
+        "Given to a young one: it takes 10% off its remaining growth time (a young one grows up in one game day, 20 minutes)."),
+    "bouture_prunellier": (
+        "Bouture de prunellier, d'un explorateur du Croissant ou d'un prunellier mûr (accroupi, cisailles). À planter sur une terre labourée, à la lumière (8 ou plus).|"
+        "5 stades. Mûr, clic droit : 2 à 3 prunelles, et le buisson repart au stade 2. Poudre d'os : il pousse.",
+        "Blackthorn cutting, from a Crescent explorer or a ripe blackthorn (crouching, shears). Plant on farmland, in the light (8 or more).|"
+        "5 stages. Ripe, right-click: 2 to 3 sloes, and the bush goes back to stage 2. Bone meal: it grows."),
+    "prunelle_du_croissant": (
+        "Prunelle du Croissant : 3 points de faim. 3 prunelles, du sucre et un bol : une Compote de prunelles.",
+        "Crescent sloe: 3 hunger points. 3 sloes, sugar and a bowl: a Sloe Compote."),
+    "compote_de_prunelles": (
+        "Compote de prunelles : 7 points de faim et 8 secondes de régénération.",
+        "Sloe Compote: 7 hunger points and 8 seconds of regeneration."),
+    "bouture_varech_du_croissant": (
+        "Bouture de varech, faite à l'établi d'un varech du Croissant sauvage. À planter dans une eau source sur un fond solide, avec au moins deux blocs d'eau source au-dessus.|"
+        "4 stades. Mûr, cisailles : 2 à 3 lamelles, et le pied repart au stade 1. Retiré, il laisse l'eau source.",
+        "Kelp cutting, made at the crafting table from wild Crescent kelp. Plant it in a water source on a solid floor, with at least two water source blocks above.|"
+        "4 stages. Ripe, shears: 2 to 3 blades, and the plant goes back to stage 1. Removed, it leaves the water source."),
+    "lamelle_varech_du_croissant": (
+        "Lamelle de varech : 2 points de faim, se mange vite. Avec un seigle : 2 Appâts des chenaux.",
+        "Kelp blade: 2 hunger points, eaten fast. With one rye: 2 Channel Baits."),
+    "appat_des_chenaux": (
+        "Appât des chenaux, dans la main secondaire en pêchant dans les Mers de Régolithe : chaque prise en use un, et rend plus probable le poisson du lieu (gobie sur la grève, voilier au récif, fusant au large et dans le sillage).",
+        "Channel Bait, in the off hand while fishing in the Mers de Regolithe: each catch uses one and makes the spot's fish likelier (goby on the shore, sailray at the reef, darter in the open sea and the wake)."),
+    "mangeoire_croissant": (
+        "Mangeoire du Croissant : clic droit avec des graines de seigle (jusqu'à 4) ; elle paraît garnie dès la première.|"
+        "Un Picore-lune à 8 blocs ou moins vient s'y poser et picore : une graine à chaque coup de bec. En s'y nourrissant, il y laisse parfois une Plume lilas (au plus une toutes les 6 minutes par oiseau). Cassée, elle rend ses graines.",
+        "Crescent Feeder: right-click with spray rye seeds (up to 4); it looks filled from the first one.|"
+        "A Moonpecker within 8 blocks comes to perch on it and pecks: one seed each peck. Feeding there, it sometimes leaves a Lilac Feather (at most one every 6 minutes per bird). Broken, it gives its seeds back."),
+    "balise_de_plongee": (
+        "Balise de plongée : une lanterne de nacre qui éclaire (7) et se pose sous l'eau. Elle envoie une colonne de bulles jusqu'à la surface et la marque de remous lumineux : on retrouve de loin son point de plongée.",
+        "Diving Beacon: a pearl lantern that gives light (7) and can be placed under water. It sends a column of bubbles up to the surface and marks it with glowing ripples: you find your diving spot again from afar."),
+    "gobie_des_greves_cru": (
+        "La pêche dans les Mers de Régolithe : une canne ordinaire, le lieu du flotteur décide du poisson.|"
+        "Grève (8 blocs ou moins d'une rive, 1 à 4 blocs d'eau) : gobie 65, hareng 25, chabot 10. Récif (un corail de régolithe ou d'opale à 4 blocs) : chabot 45, hareng 30, gobie 20, voilier 5.|"
+        "Large (5 blocs d'eau ou plus, aucune rive à moins de 6 blocs) : hareng 50, fusant 50. Sillage (un Pèlerin qui nage, un Voilier en chasse ou un banc de Fusants en fuite à 10 blocs) : hareng 25, fusant 75. Une mare isolée garde la pêche ordinaire.|"
+        "Gobie cuit : 6 points de faim et 20 secondes de vitesse.",
+        "Fishing in the Mers de Regolithe: an ordinary rod, the float's spot decides the fish.|"
+        "Shore (within 8 blocks of a shore, 1 to 4 blocks of water): goby 65, herring 25, sculpin 10. Reef (a regolith or opal coral within 4 blocks): sculpin 45, herring 30, goby 20, sailray 5.|"
+        "Open sea (5 blocks of water or more, no shore within 6 blocks): herring 50, darter 50. Wake (a Pilgrim swimming, a Sailray hunting or a school of Darters fleeing within 10 blocks): herring 25, darter 75. An isolated pool keeps the ordinary fishing.|"
+        "Cooked goby: 6 hunger points and 20 seconds of speed."),
+    "hareng_de_brume_cru": (
+        "Hareng de brume : sur la grève, au récif, au large et dans le sillage. Cuit : 7 points de faim et 20 secondes de grâce du dauphin.",
+        "Mist herring: on the shore, at the reef, in the open sea and the wake. Cooked: 7 hunger points and 20 seconds of dolphin's grace."),
+    "chabot_du_corail_cru": (
+        "Chabot du corail : surtout au récif. Cuit : 7 points de faim et 20 secondes de résistance.",
+        "Coral sculpin: mostly at the reef. Cooked: 7 hunger points and 20 seconds of resistance."),
+    "fusant_amethyste_cru": (
+        "Fusant d'améthyste : au large et surtout dans le sillage. S'il nage un vrai Fusant à 10 blocs du flotteur, c'est lui qui est pris. Cuit : 8 points de faim et 30 secondes de vision nocturne.",
+        "Amethyst darter: in the open sea and mostly in the wake. If a real Darter swims within 10 blocks of the float, it is the one caught. Cooked: 8 hunger points and 30 seconds of night vision."),
+    "voilier_des_brisants_cru": (
+        "Voilier des brisants : une prise rare du récif (plus fréquente avec un Appât des chenaux). Cuit : 8 points de faim et 20 secondes de chute lente.",
+        "Breaker sailray: a rare catch at the reef (more frequent with a Channel Bait). Cooked: 8 hunger points and 20 seconds of slow falling."),
+    "sautefaille_cru": (
+        "Viande de Sautefaille : un adulte en donne 1 à 3 (cuite s'il brûlait), et 0 à 1 Peau. Les petits ne donnent rien. Cuite : 9 points de faim et 30 secondes de saut amélioré.",
+        "Rift Leaper meat: an adult gives 1 to 3 (cooked if it was burning), and 0 to 1 Hide. Young ones give nothing. Cooked: 9 hunger points and 30 seconds of jump boost."),
+    "peau_de_sautefaille": (
+        "Peau de Sautefaille : à l'établi, elle donne un cuir.",
+        "Rift Leaper hide: at the crafting table, it gives leather."),
+    "plume_lilas": (
+        "Plume lilas : laissée par un Picore-lune qui se nourrit à une Mangeoire du Croissant. Elle donne de la teinture violette.",
+        "Lilac Feather: left by a Moonpecker feeding at a Crescent Feeder. It gives purple dye."),
+    "membrane_de_voile": (
+        "Membrane de voile : un Voilier des brisants en laisse une en muant près d'un récif (environ toutes les 6 minutes). Elle sert à la Voile de traversée.",
+        "Sail Membrane: a Breaker Sailray leaves one when it moults near a reef (about every 6 minutes). It makes the Crossing Sail."),
+    "voile_de_traversee": (
+        "Voile de traversée : clic droit sur une barque en bois du Croissant pour la gréer (mât, vergue, voile). Après 3 secondes en ligne droite sur l'eau, le vent la gonfle : +12 % de vitesse de pointe.|"
+        "Un virage, un choc, la sortie de l'eau ou le relâchement de la touche avancer la font retomber en 1 seconde. Accroupi, cisailles : on la reprend ; la barque cassée la rend.",
+        "Crossing Sail: right-click a boat of crescent wood to rig it (mast, yard, sail). After 3 seconds straight ahead on the water, the wind fills it: +12% top speed.|"
+        "A turn, a knock, leaving the water or letting go of the forward key brings it down in 1 second. Crouching, shears: you take it back; the broken boat gives it back."),
+    "eclat_de_mue": (
+        "Éclat de mue : un Retourne-galet en laisse un en muant sur sa grève (environ toutes les 8 minutes). Il sert au Sifflet de rappel.",
+        "Moult Shard: a Pebble Flipper leaves one when it moults on its shore (about every 8 minutes). It makes the Recall Whistle."),
+    "sifflet_de_rappel": (
+        "Sifflet de rappel : vos Loups des îles apprivoisés à 24 blocs ou moins se lèvent et accourent, s'ils peuvent vous rejoindre.",
+        "Recall Whistle: your tamed Isle Wolves within 24 blocks stand up and come running, if they can reach you."),
+    "voile_nacre": (
+        "Voile nacré : une Méduse-lanterne en laisse un en muant (environ toutes les 8 minutes). Il sert à la Balise de plongée.",
+        "Pearly Veil: a Lantern Jelly leaves one when it moults (about every 8 minutes). It makes the Diving Beacon."),
+    "duvet_de_collerette": (
+        "Duvet de collerette : brossez votre Loup des îles apprivoisé (une brosse, clic droit) ; sa collerette repousse en 5 minutes. Il sert au Harnais du Croissant.",
+        "Ruff Down: brush your tamed Isle Wolf (a brush, right-click); its ruff grows back in 5 minutes. It makes the Crescent Harness."),
+    "harnais_du_croissant": (
+        "Harnais du Croissant : clic droit sur votre Loup des îles apprivoisé. Un harnais matelassé, pas une selle : +6 d'armure, +20 % de vie, un tiers de recul en moins. Cisailles : on le reprend.",
+        "Crescent Harness: right-click your tamed Isle Wolf. A padded harness, not a saddle: +6 armour, +20% health, a third less knockback. Shears: you take it back."),
+    "tendon_abyssal": (
+        "Tendon abyssal : le Kraken des profondeurs en laisse un en mourant (deux avec Butin parfois). Il sert au Grappin de plongée.",
+        "Abyssal Tendon: the Deep Kraken leaves one when it dies (sometimes two with Looting). It makes the Diving Grapple."),
+    "grappin_de_plongee": (
+        "Grappin de plongée : sous l'eau, visez un bloc solide à 20 blocs ou moins : le grappin s'y accroche et vous tire jusqu'à lui en une seconde environ. 1,5 seconde entre deux lancers ; 128 utilisations.",
+        "Diving Grapple: under water, aim at a solid block within 20 blocks: the grapple hooks there and pulls you to it in about a second. 1.5 seconds between two throws; 128 uses."),
+    "membrane_de_fendecume": (
+        "Membrane de Fendécume : un Fendécume en laisse une en muant près de son refuge (environ toutes les 10 minutes). Elle sert aux Palmes des criques et les répare.",
+        "Foamsplitter Membrane: a Foamsplitter leaves one when it moults near its refuge (about every 10 minutes). It makes the Cove Fins and repairs them."),
+    "palmes_des_criques": (
+        "Palmes des criques : des bottes (1 d'armure) qui donnent +15 % de vitesse de nage.",
+        "Cove Fins: boots (1 armour) that give +15% swimming speed."),
+})
+for _k, _fr, _en in (
+        ("sautefaille_du_croissant_spawn_egg",
+         "|Le Fourrage des îles les attire et les fait se reproduire : un seul petit par couple, à la moitié de la taille d'un adulte, qui suit un adulte et grandit en un jour de jeu.",
+         "|Isle Fodder draws them and makes them breed: a single young per pair, half the size of an adult, that follows an adult and grows up in one game day."),
+        ("loup_des_iles_spawn_egg",
+         "|Apprivoiser : accroupi, donnez-lui un poisson cru (une chance sur trois). Apprivoisé, il vous suit, s'assoit ou se lève (main vide), vous défend et attaque ce que vous attaquez ; un poisson cru le soigne. Brosse : Duvet de collerette. Ce n'est pas une monture.",
+         "|Taming: crouching, give it a raw fish (one chance in three). Tamed, it follows you, sits or stands up (empty hand), defends you and attacks what you attack; a raw fish heals it. Brush: Ruff Down. It is not a mount."),
+        ("picore_lune_spawn_egg",
+         "|Il va d'abord à une Mangeoire du Croissant garnie à 8 blocs ou moins, sinon à un épi de seigle mûr (qu'il fait revenir au stade 6). À la mangeoire, il laisse parfois une Plume lilas.",
+         "|It goes first to a filled Crescent Feeder within 8 blocks, else to a ripe ear of rye (which goes back to stage 6). At the feeder it sometimes leaves a Lilac Feather."),
+        ("retourne_galet_spawn_egg", " Il mue sur sa grève : Éclat de mue.", " It moults on its shore: Moult Shard."),
+        ("meduse_lanterne_spawn_egg", " Elle mue : Voile nacré.", " It moults: Pearly Veil."),
+        ("voilier_des_brisants_spawn_egg", " Il mue près d'un récif : Membrane de voile.", " It moults near a reef: Sail Membrane."),
+        ("fendecume_spawn_egg", " Il mue près de son refuge : Membrane de Fendécume.", " It moults near its refuge: Foamsplitter Membrane."),
+        ("kraken_des_profondeurs_spawn_egg", " Mort, il laisse un Tendon abyssal.", " Dead, it leaves an Abyssal Tendon.")):
+    JEI[_k] = (JEI[_k][0] + _fr, JEI[_k][1] + _en)
 
 
 def lang():

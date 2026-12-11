@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": {
+    "item": "behemothmoon:fusant_amethyste_cru"
+  },
+  "result": "behemothmoon:fusant_amethyste_cuit",
+  "experience": 0.35,
+  "cookingtime": 600
+}

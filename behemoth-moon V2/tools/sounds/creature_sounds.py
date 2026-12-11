@@ -147,12 +147,12 @@ KINDS = {
     },
     # v2.22.0 - the Mers de Regolithe
     "picore_lune": {
-        "ambient": ("Picore-lune pépie", "Moon Pecker chirps", own("creature/picore/chirp1", "creature/picore/chirp2", volume=0.45, att=16)),
+        "ambient": ("Picore-lune pépie", "Moonpecker chirps", own("creature/picore/chirp1", "creature/picore/chirp2", volume=0.45, att=16)),
         "wings": ("Battement d'ailes", "Wing beat", mc(*rng("mob/parrot/fly", 1, 8), volume=0.4, pitch=1.2, att=12)),
-        "peck": ("Picore-lune picore", "Moon Pecker pecks", mc(*rng("step/sand", 1, 5), volume=0.3, pitch=1.6, att=8)),
-        "alarm": ("Picore-lune s'alarme", "Moon Pecker alarms", own("creature/picore/chirp2", volume=0.7, pitch=1.1, att=20)),
-        "hurt": ("Picore-lune blessé", "Moon Pecker hurts", mc("mob/parrot/hurt1", "mob/parrot/hurt2", volume=0.7, pitch=1.0)),
-        "death": ("Picore-lune meurt", "Moon Pecker dies", mc(*rng("mob/parrot/death", 1, 4), volume=0.7, pitch=1.0)),
+        "peck": ("Picore-lune picore", "Moonpecker pecks", mc(*rng("step/sand", 1, 5), volume=0.3, pitch=1.6, att=8)),
+        "alarm": ("Picore-lune s'alarme", "Moonpecker alarms", own("creature/picore/chirp2", volume=0.7, pitch=1.1, att=20)),
+        "hurt": ("Picore-lune blessé", "Moonpecker hurts", mc("mob/parrot/hurt1", "mob/parrot/hurt2", volume=0.7, pitch=1.0)),
+        "death": ("Picore-lune meurt", "Moonpecker dies", mc(*rng("mob/parrot/death", 1, 4), volume=0.7, pitch=1.0)),
     },
     "sautefaille_du_croissant": {
         "ambient": ("Sautefaille bêle", "Rift Leaper bleats", own(*rng("creature/sautefaille/bleat", 1, 3), volume=0.6, att=16)),

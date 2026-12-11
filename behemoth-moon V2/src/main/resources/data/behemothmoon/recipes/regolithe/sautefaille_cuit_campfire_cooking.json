@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": {
+    "item": "behemothmoon:sautefaille_cru"
+  },
+  "result": "behemothmoon:sautefaille_cuit",
+  "experience": 0.35,
+  "cookingtime": 600
+}

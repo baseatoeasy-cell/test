@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": {
+    "item": "behemothmoon:chabot_du_corail_cru"
+  },
+  "result": "behemothmoon:chabot_du_corail_cuit",
+  "experience": 0.35,
+  "cookingtime": 600
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "behemothmoon:seigle_embruns"
+    },
+    {
+      "item": "behemothmoon:seigle_embruns"
+    },
+    {
+      "item": "behemothmoon:seigle_embruns"
+    }
+  ],
+  "result": {
+    "item": "behemothmoon:pain_des_embruns",
+    "count": 1
+  }
+}

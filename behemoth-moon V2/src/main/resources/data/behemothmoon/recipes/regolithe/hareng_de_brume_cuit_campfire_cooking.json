@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": {
+    "item": "behemothmoon:hareng_de_brume_cru"
+  },
+  "result": "behemothmoon:hareng_de_brume_cuit",
+  "experience": 0.35,
+  "cookingtime": 600
+}
