@@ -1543,8 +1543,10 @@ public final class CreatureBrain {
                     var path = m.getNavigation().getPath();
                     noWay = ok && path != null && path.canReach() ? 0 : noWay + 1;
                 }
-                // no way on foot for 2 s, under the open sky: it takes off and flies to it
-                if (noWay >= 2 && !underground() && !m.busy()) {
+                // no way on foot for 2 s, under the open sky, and far enough for a flight to bring it closer (CI: by a
+                // player 4 blocks off on a root, it took off and landed again and again instead of biting): it flies there
+                double flat = new Vec3(t.getX() - m.getX(), 0.0, t.getZ() - m.getZ()).length();
+                if (noWay >= 2 && !underground() && !m.busy() && flat > 6.0 + m.getBbWidth() * 0.5) {
                     m.getNavigation().stop();
                     flyingTo = true;
                     flyAt = now;
