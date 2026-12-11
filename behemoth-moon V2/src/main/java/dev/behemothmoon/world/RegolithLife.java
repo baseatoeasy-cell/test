@@ -43,8 +43,11 @@ public final class RegolithLife {
                 continue;
             }
             RandomSource r = level.random;
+            thin(level, player);
             // the Behemoth's beasts (sheet 02: the trio at night only on the islands, the burrowers in the caves)
-            if (r.nextInt(3) == 0 && level.getDifficulty() != net.minecraft.world.Difficulty.PEACEFUL) {
+            // v2.22.1: the night's trio and the cave beasts get every other turn (Alexandre: no Stalker seen at night)
+            boolean underground = player.getY() < level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, player.getBlockX(), player.getBlockZ()) - 8;
+            if ((night(level) || underground) && r.nextBoolean() && level.getDifficulty() != net.minecraft.world.Difficulty.PEACEFUL) {
                 behemoths(level, player, r);
                 continue;
             }
@@ -120,14 +123,14 @@ public final class RegolithLife {
     }
 
     /**
-     * The islands are small and far apart: the biome's lists alone leave most of them empty. Sautefailles in herds of
-     * 3 to 5 (at most 10 within 64 blocks) and, one time in four, a pack of 2 or 3 Loups des iles (at most 3 within 96)
-     * on an island's firm ground under the sky, 24 to 48 blocks away.
+     * The islands are small and far apart: packs of 2 or 3 Loups des iles (at most 3 within 96 blocks) on an island's
+     * firm ground under the sky, 24 to 48 blocks away; Sautefailles only to bring back a herd where the wolves have eaten
+     * them all (2 or 3, none within 64 blocks). v2.22.1 (Alexandre: far too many Sautefailles).
      */
     private static void herds(ServerLevel level, ServerPlayer p, RandomSource r) {
-        boolean wolves = r.nextInt(4) == 0;
+        boolean wolves = r.nextInt(3) != 0;
         String id = wolves ? "loup_des_iles" : "sautefaille_du_croissant";
-        if (around(level, p.blockPosition(), id, wolves ? 96 : 64) >= (wolves ? 3 : 10)) {
+        if (around(level, p.blockPosition(), id, wolves ? 96 : 64) >= (wolves ? 3 : 1)) {
             return;
         }
         for (int t = 0; t < 16; t++) {
@@ -141,7 +144,7 @@ public final class RegolithLife {
                     || !level.getBlockState(at.below()).isFaceSturdy(level, at.below(), Direction.UP) || !level.canSeeSky(at)) {
                 continue;
             }
-            int n = wolves ? 2 + r.nextInt(2) : 3 + r.nextInt(3);
+            int n = 2 + r.nextInt(2);
             for (int i = 0; i < n * 3 && n > 0; i++) {
                 int x = at.getX() + r.nextInt(7) - 3, z = at.getZ() + r.nextInt(7) - 3;
                 int yy = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
@@ -155,24 +158,85 @@ public final class RegolithLife {
         }
     }
 
-    /** Picore-lunes: 1 to 3 on the top of a crescent tree's leaves, 16-40 blocks away; at most 8 around. */
+    /**
+     * v2.22.1 (Alexandre: an island covered with Sautefailles) - at most 10 Sautefailles and 6 Loups des iles within 64
+     * blocks of a player: the extra ones, out of sight (more than 24 blocks from every player), unnamed and not bred,
+     * are taken away. It also clears the herds that the 2.22.0 had piled up in existing worlds.
+     */
+    private static void thin(ServerLevel level, ServerPlayer p) {
+        for (String id : new String[]{"sautefaille_du_croissant", "loup_des_iles"}) {
+            int max = id.equals("loup_des_iles") ? 6 : 10;
+            var list = level.getEntities(type(id), new net.minecraft.world.phys.AABB(p.blockPosition()).inflate(64), e -> e.isAlive());
+            if (list.size() <= max) {
+                continue;
+            }
+            list.sort(java.util.Comparator.comparingDouble(e -> -e.distanceToSqr(p)));
+            int extra = list.size() - max;
+            for (BehemoonCreature c : list) {
+                if (extra <= 0) {
+                    break;
+                }
+                if (c.hasCustomName() || c.isPersistenceRequired() || c.isLeashed() || c.owner != null) {
+                    continue;
+                }
+                boolean seen = false;
+                for (ServerPlayer o : level.players()) {
+                    if (o.distanceToSqr(c) < 24 * 24) {
+                        seen = true;
+                        break;
+                    }
+                }
+                if (!seen) {
+                    c.discard();
+                    extra--;
+                }
+            }
+        }
+    }
+
+    /** v2.22.1 - night by the day clock (as the creatures' brains read it). */
+    static boolean night(ServerLevel level) {
+        long t = Math.floorMod(level.getDayTime(), 24000L);
+        return t > 13000 && t < 23000;
+    }
+
+    /**
+     * The columns of a ring around the player (every 2 blocks, 8 to {@code max} blocks), in a random order: the
+     * spawners look over the whole ring instead of a few random columns (v2.22.1: the Picore-lunes and Retourne-galets
+     * were never found, their places are narrow - a tree top, a strip of shore).
+     */
+    private static java.util.List<int[]> ring(ServerPlayer p, RandomSource r, int min, int max) {
+        java.util.List<int[]> out = new java.util.ArrayList<>();
+        for (int dx = -max; dx <= max; dx += 2) {
+            for (int dz = -max; dz <= max; dz += 2) {
+                int d2 = dx * dx + dz * dz;
+                if (d2 >= min * min && d2 <= max * max) {
+                    out.add(new int[]{p.getBlockX() + dx + r.nextInt(2), p.getBlockZ() + dz + r.nextInt(2)});
+                }
+            }
+        }
+        java.util.Collections.shuffle(out, new java.util.Random(r.nextLong()));
+        return out;
+    }
+
+    /** Picore-lunes: 1 to 3 on the top of a tree's leaves of the islands, 12-40 blocks away; at most 8 around. */
     private static void picores(ServerLevel level, ServerPlayer p, RandomSource r) {
         if (around(level, p.blockPosition(), "picore_lune", 48) >= 8) {
             return;
         }
-        for (int t = 0; t < 10; t++) {
-            BlockPos c = column(p, r, 16, 40);
-            if (!seas(level, c)) {
+        for (int[] c : ring(p, r, 12, 40)) {
+            BlockPos col = new BlockPos(c[0], 0, c[1]);
+            if (!level.isLoaded(col)) {
                 continue;
             }
-            int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING, c.getX(), c.getZ());
-            BlockPos at = new BlockPos(c.getX(), top, c.getZ());
-            if (!level.getBlockState(at.below()).is(BlockTags.LEAVES)) {
+            int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING, c[0], c[1]);
+            BlockPos at = new BlockPos(c[0], top, c[1]);
+            if (!level.getBlockState(at.below()).is(BlockTags.LEAVES) || !level.getBlockState(at).isAir() || !seas(level, at)) {
                 continue;
             }
             int n = 1 + (r.nextInt(3) == 0 ? 1 + r.nextInt(2) : 0);
             for (int i = 0; i < n * 4 && n > 0; i++) {
-                int x = at.getX() + r.nextInt(5) - 2, z = at.getZ() + r.nextInt(5) - 2;
+                int x = c[0] + r.nextInt(5) - 2, z = c[1] + r.nextInt(5) - 2;
                 int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z);
                 BlockPos q = new BlockPos(x, y, z);
                 if (level.getBlockState(q.below()).is(BlockTags.LEAVES) && level.getBlockState(q).isAir()
@@ -184,23 +248,25 @@ public final class RegolithLife {
         }
     }
 
-    /** Retourne-galets: 1 to 3 on mineral ground at the water's edge, under the sky; at most 6 around. */
+    /** Retourne-galets: 1 to 3 on mineral ground at the water's edge, under the sky, 10-36 blocks away; at most 6 around. */
     private static void retournes(ServerLevel level, ServerPlayer p, RandomSource r) {
         if (around(level, p.blockPosition(), "retourne_galet", 40) >= 6) {
             return;
         }
-        for (int t = 0; t < 16; t++) {
-            BlockPos c = column(p, r, 10, 32);
-            if (!seas(level, c)) {
+        for (int[] c : ring(p, r, 10, 36)) {
+            BlockPos col = new BlockPos(c[0], 0, c[1]);
+            if (!level.isLoaded(col)) {
                 continue;
             }
-            int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, c.getX(), c.getZ());
-            BlockPos at = new BlockPos(c.getX(), y, c.getZ());
-            if (!rocky(level.getBlockState(at.below())) || !level.getFluidState(at).isEmpty() || !level.canSeeSky(at)) {
+            int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, c[0], c[1]);
+            BlockPos at = new BlockPos(c[0], y, c[1]);
+            BlockState under = level.getBlockState(at.below());
+            if (!level.getFluidState(at).isEmpty() || !level.getFluidState(at.below()).isEmpty() || under.is(BlockTags.LEAVES)
+                    || !under.isFaceSturdy(level, at.below(), Direction.UP) || !level.canSeeSky(at) || !seas(level, at)) {
                 continue;
             }
             boolean shore = false;
-            for (BlockPos q : BlockPos.betweenClosed(at.offset(-2, -1, -2), at.offset(2, 0, 2))) {
+            for (BlockPos q : BlockPos.betweenClosed(at.offset(-2, -2, -2), at.offset(2, 0, 2))) {
                 if (water(level, q)) {
                     shore = true;
                     break;
@@ -211,10 +277,10 @@ public final class RegolithLife {
             }
             int n = 1 + r.nextInt(3);
             for (int i = 0; i < n * 3 && n > 0; i++) {
-                int x = at.getX() + r.nextInt(3) - 1, z = at.getZ() + r.nextInt(3) - 1;
+                int x = c[0] + r.nextInt(3) - 1, z = c[1] + r.nextInt(3) - 1;
                 int yy = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
                 BlockPos q = new BlockPos(x, yy, z);
-                if (rocky(level.getBlockState(q.below())) && level.getFluidState(q).isEmpty()
+                if (level.getFluidState(q).isEmpty() && level.getFluidState(q.below()).isEmpty()
                         && spawn(level, "retourne_galet", x + 0.5, yy, z + 0.5, r.nextFloat() * 360.0F, true) != null) {
                     n--;
                 }
@@ -224,47 +290,50 @@ public final class RegolithLife {
     }
 
     /**
-     * Rosaces des tombants: on the face of an underwater cliff (rock behind, 3 blocks of water in front, 3 or more
-     * under the surface), better near a reef; their back to the rock; at most 6 around, never two within 5 blocks.
+     * Rosaces des tombants: 1 to 3 on the faces of an underwater cliff (solid rock behind and above, 2 blocks of water in
+     * front, 3 or more under the surface), their back to the rock; at most 8 around, never two within 3 blocks.
+     * v2.22.1: any solid rock (only a few stones before) and the whole ring looked over (Alexandre found none).
      */
     private static void rosaces(ServerLevel level, ServerPlayer p, RandomSource r) {
-        if (around(level, p.blockPosition(), "rosace_des_tombants", 40) >= 6) {
+        if (around(level, p.blockPosition(), "rosace_des_tombants", 40) >= 8) {
             return;
         }
-        for (int t = 0; t < 24; t++) {
-            BlockPos c = column(p, r, 8, 32);
-            if (!seas(level, c)) {
+        int placed = 0, want = 1 + r.nextInt(3);
+        for (int[] c : ring(p, r, 6, 36)) {
+            BlockPos col = new BlockPos(c[0], 0, c[1]);
+            if (!level.isLoaded(col)) {
                 continue;
             }
-            BlockPos top = seaTop(level, c.getX(), c.getZ());
-            if (top == null) {
+            BlockPos top = seaTop(level, c[0], c[1]);
+            if (top == null || !seas(level, top)) {
                 continue;
             }
             int d = depth(level, top);
-            if (d < 6) {
+            if (d < 5) {
                 continue;
             }
-            BlockPos w = top.below(3 + r.nextInt(d - 4));
-            for (Direction dir : Direction.Plane.HORIZONTAL) {
-                BlockPos rock = w.relative(dir);
-                BlockState st = level.getBlockState(rock);
-                if (!st.isSolidRender(level, rock) || !rocky(st) && !st.is(BehemoonBlocks.CRESCENT_CRYSTAL.get())) {
-                    continue;
+            for (int k = 3; k < d - 1 && placed < want; k++) {
+                BlockPos w = top.below(k);
+                for (Direction dir : Direction.Plane.HORIZONTAL) {
+                    BlockPos rock = w.relative(dir);
+                    if (!level.getBlockState(rock).isSolidRender(level, rock) || !level.getBlockState(rock.above()).isSolidRender(level, rock.above())
+                            || !level.getBlockState(rock.below()).isSolidRender(level, rock.below())
+                            || !water(level, w.above()) || !water(level, w.below()) || !water(level, w.relative(dir.getOpposite()))
+                            || !water(level, w.relative(dir.getOpposite(), 2))) {
+                        continue;
+                    }
+                    if (around(level, w, "rosace_des_tombants", 3) > 0) {
+                        break;
+                    }
+                    double x = w.getX() + 0.5 - dir.getStepX() * 0.35, z = w.getZ() + 0.5 - dir.getStepZ() * 0.35;
+                    if (spawn(level, "rosace_des_tombants", x, w.getY() - 0.2, z, dir.getOpposite().toYRot(), false) != null) {
+                        placed++;
+                        k += 3;
+                    }
+                    break;
                 }
-                // a wall: rock above the face too, water in front and above
-                if (!level.getBlockState(rock.above()).isSolidRender(level, rock.above()) || !water(level, w.above())
-                        || !water(level, w.relative(dir.getOpposite())) || !water(level, w.relative(dir.getOpposite(), 2))
-                        || !water(level, w.above().relative(dir.getOpposite()))) {
-                    continue;
-                }
-                if (around(level, w, "rosace_des_tombants", 5) > 0) {
-                    return;
-                }
-                // its back against the rock: facing away from it, the base just off the face
-                Direction out = dir.getOpposite();
-                double x = w.getX() + 0.5 - dir.getStepX() * 0.35, z = w.getZ() + 0.5 - dir.getStepZ() * 0.35;
-                float yaw = out.toYRot();
-                spawn(level, "rosace_des_tombants", x, w.getY() - 0.2, z, yaw, false);
+            }
+            if (placed >= want) {
                 return;
             }
         }
@@ -383,11 +452,11 @@ public final class RegolithLife {
         if (underground) {
             boolean deep = p.getY() < 0;
             EntityType<?> type = deep ? dev.behemothmoon.registry.ModEntities.BEHEMOTH_DEEP_BURROWER.get() : dev.behemothmoon.registry.ModEntities.BEHEMOTH_BURROWER.get();
-            if (aroundType(level, p.blockPosition(), type, 64) >= (deep ? 1 : 2) || r.nextInt(3) != 0) {
+            if (aroundType(level, p.blockPosition(), type, 64) >= (deep ? 1 : 3)) {
                 return;
             }
-            for (int t = 0; t < 24; t++) {
-                BlockPos c = column(p, r, 16, 32).atY(p.getBlockY() + r.nextInt(17) - 8);
+            for (int t = 0; t < 96; t++) {
+                BlockPos c = column(p, r, 10, 32).atY(p.getBlockY() + r.nextInt(17) - 8);
                 if (!seas(level, c) || !level.getBlockState(c).isAir()) {
                     continue;
                 }
@@ -404,7 +473,7 @@ public final class RegolithLife {
             }
             return;
         }
-        if (!level.isNight()) {
+        if (!night(level)) {
             return;
         }
         boolean ravager = r.nextInt(6) == 0;

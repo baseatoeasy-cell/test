@@ -193,7 +193,7 @@ SPECIES = {
     "loup_des_iles": dict(
         glb="02-Mers-de-Regolithe/loup-des-iles/Behemoon-Regolithe-Claude-v01/mobs/loup-des-iles/loup-des-iles.glb",
         width=0.9, height=1.5, health=50, speed=0.28, attack=9, armor=4, toughness=1, xp=[5, 8], category="creature",
-        idle="repos", walk="marche", walk_speed=1.04 / 1.38,
+        idle="repos", walk="marche", walk_speed=1.04 / 1.38, run="course", run_speed=5.0,
         speed_factor=1.4,
         behavior={"persistent": True, "pack": True, "jump": ["bond"],
                   "actions": [{"seq": ["repos*"], "hold": [6, 14], "weight": 3}],
@@ -225,7 +225,8 @@ SPECIES = {
         glb="02-Mers-de-Regolithe/voilier-des-brisants/Behemoon-Regolithe-Claude-v01/mobs/voilier-des-brisants/voilier-des-brisants.glb",
         width=1.6, height=0.9, health=14, speed=0.06, xp=[1, 3], category="water", aquatic=True,
         idle="nage", walk="nage", walk_speed=1.2,
-        behavior={"move": "swim", "flee": {"radius": 5, "near": 3, "distance": 10, "dive": True}},
+        behavior={"move": "swim", "flee": {"radius": 5, "near": 3, "distance": 10, "dive": True,
+                                           "predators": ["pelerin_du_croissant", "kraken_des_profondeurs"]}},
         sheet="Voilier des brisants v0.1: 10 HP, 2-3 near the reefs; at dusk the sail rises (remontee 0.64 block) and they reach an island's shelter"),
     "retourne_galet": dict(
         glb="02-Mers-de-Regolithe/retourne-galet/Behemoon-Regolithe-Claude-v01/mobs/retourne-galet/retourne-galet.glb",
@@ -243,7 +244,8 @@ SPECIES = {
         behavior={"move": "swim", "turn_clip": "virage-banc", "wander_interval": 50,
                   "actions": [{"seq": ["chasse-surface"], "weight": 2, "when": ["surface"]},
                               {"seq": ["veille-eau*"], "hold": [2, 5], "weight": 2}],
-                  "flee": {"radius": 6, "near": 3, "distance": 9}},
+                  "flee": {"radius": 6, "near": 3, "distance": 9,
+                           "predators": ["voilier_des_brisants", "pelerin_du_croissant", "kraken_des_profondeurs"]}},
         sheet="Fusant d'amethyste v0.1: schools of 8-12 in the open sea between the islands; follows a Pelerin's wake"),
     "pelerin_du_croissant": dict(
         glb="02-Mers-de-Regolithe/pelerin-croissant/Behemoon-Regolithe-Claude-v01/mobs/pelerin-croissant/pelerin-croissant.glb",
@@ -371,6 +373,101 @@ def add_clip(path, name, base, duration, offsets, axis=(1, 0, 0), fps=30):
     open(path, "wb").write(out)
 
 
+def add_run_clip(path, name="course", base="marche", period=0.6, amp=1.55, bob=0.07, fps=30):
+    """v2.22.1 - a run built from the species' own walk (Alexandre: the wolves chasing just walked): the same cycle at
+    {period} s, the legs' and tail's swings widened by {amp} around their mean pose, the body bobbing twice a cycle.
+    The other bones keep their walk motion. Appended to the mod's copy of the GLB; the delivery is not touched."""
+    import numpy as np
+    import glb_preview as gp
+    b = bytearray(open(path, "rb").read())
+    n = struct.unpack("<I", b[12:16])[0]
+    j = json.loads(b[20:20 + n])
+    binlen = struct.unpack("<I", b[20 + n:24 + n])[0]
+    bin_ = bytearray(b[28 + n:28 + n + binlen])
+    if any(a.get("name") == name for a in j.get("animations", [])):
+        return False
+    gj, gbn = j, bytes(bin_)
+    base_anim = [a for a in j["animations"] if a["name"] == base][0]
+    base_dur = max(float(gp.acc(gj, gbn, sm["input"])[:, 0].max()) for sm in base_anim["samplers"])
+    names = [nd.get("name") for nd in j["nodes"]]
+    times = np.arange(0.0, period + 1e-6, 1.0 / fps, dtype=np.float32)
+    if abs(times[-1] - period) > 1e-4:
+        times = np.append(times, np.float32(period))
+    frames = [gp.local_trs(gj, gbn, base, float(t) / period * base_dur % base_dur) for t in times]
+    swing = [i for i, nm in enumerate(names) if nm and (nm.startswith("avant_") or nm.startswith("arriere_") or nm.startswith("queue"))]
+    # the mean rotation of each swinging bone over the walk cycle
+    mean = {}
+    for i in swing:
+        q = np.array([fr[i][1] for fr in frames], dtype=np.float64)
+        q[np.sum(q * q[0], axis=1) < 0] *= -1
+        m = q.mean(axis=0)
+        mean[i] = m / np.linalg.norm(m)
+
+    def qinv(q):
+        return [-q[0], -q[1], -q[2], q[3]]
+
+    def qpow(q, e):
+        # q = (x, y, z, w) unit quaternion raised to e (its angle times e)
+        w = max(-1.0, min(1.0, q[3]))
+        ang = 2.0 * np.arccos(w)
+        sn = np.sqrt(max(0.0, 1.0 - w * w))
+        if sn < 1e-6:
+            return [0.0, 0.0, 0.0, 1.0]
+        ax = [q[0] / sn, q[1] / sn, q[2] / sn]
+        if ang > np.pi:
+            ang -= 2.0 * np.pi
+        h = ang * e / 2.0
+        return [ax[0] * np.sin(h), ax[1] * np.sin(h), ax[2] * np.sin(h), np.cos(h)]
+
+    def push(arr, typ, count, extra=None):
+        while len(bin_) % 4:
+            bin_.append(0)
+        off = len(bin_)
+        data_ = np.ascontiguousarray(arr, dtype=np.float32).tobytes()
+        bin_.extend(data_)
+        j["bufferViews"].append({"buffer": 0, "byteOffset": off, "byteLength": len(data_)})
+        acc_ = {"bufferView": len(j["bufferViews"]) - 1, "componentType": 5126, "count": count, "type": typ}
+        if extra:
+            acc_.update(extra)
+        j["accessors"].append(acc_)
+        return len(j["accessors"]) - 1
+
+    tin = push(times, "SCALAR", len(times), {"min": [float(times[0])], "max": [float(times[-1])]})
+    anim = {"name": name, "channels": [], "samplers": []}
+    root = names.index("racine") if "racine" in names else None
+    for ch in base_anim["channels"]:
+        node, path_ = ch["target"]["node"], ch["target"]["path"]
+        if path_ not in ("translation", "rotation", "scale"):
+            continue
+        k = {"translation": 0, "rotation": 1, "scale": 2}[path_]
+        vals = []
+        for t, fr in zip(times, frames):
+            v = list(fr[node][k])
+            if path_ == "rotation" and node in mean:
+                mq = list(mean[node])
+                d = gp.qmul(qinv(mq), v)
+                if d[3] < 0:
+                    d = [-c for c in d]
+                v = list(gp.qmul(mq, qpow(d, amp)))
+            if path_ == "translation" and node == root:
+                v[1] = v[1] + bob * abs(np.sin(2.0 * np.pi * float(t) / period))
+            vals.append(v)
+        out = push(np.array(vals), "VEC4" if path_ == "rotation" else "VEC3", len(vals))
+        anim["samplers"].append({"input": tin, "output": out, "interpolation": "LINEAR"})
+        anim["channels"].append({"sampler": len(anim["samplers"]) - 1, "target": {"node": node, "path": path_}})
+    j["animations"].append(anim)
+    j["buffers"][0]["byteLength"] = len(bin_)
+    while len(bin_) % 4:
+        bin_.append(0)
+    js = json.dumps(j, separators=(",", ":")).encode()
+    js += b" " * ((4 - len(js) % 4) % 4)
+    out = bytearray(b"glTF") + struct.pack("<I", 2) + b"\0\0\0\0" + struct.pack("<I", len(js)) + b"JSON" + js \
+        + struct.pack("<I", len(bin_)) + b"BIN\0" + bin_
+    out[8:12] = struct.pack("<I", len(out))
+    open(path, "wb").write(out)
+    return True
+
+
 # v2.19.0: the dragon's bite - windup (neck up, jaw open), lunge (neck forward and down, jaw wide), snap at 0.56 s
 DRAGON_BITE = {
     "cou_1": [(0, 0), (0.30, -10), (0.50, 26), (0.62, 26), (0.85, 8), (1.1, 0)],
@@ -438,6 +535,8 @@ def main():
             print("  lynx eyes: moved", patch_lynx_eyes(dst), "vertices")
         if sid == "dragon_de_jade":
             add_clip(dst, "morsure", "repos", 1.1, DRAGON_BITE)
+        if sid == "loup_des_iles":
+            print("  wolf run clip added:", add_run_clip(dst))
             print("  dragon: clip morsure added")
         data = {k: v for k, v in spec.items() if k not in ("glb",)}
         if isinstance(data.get("corrections"), str):

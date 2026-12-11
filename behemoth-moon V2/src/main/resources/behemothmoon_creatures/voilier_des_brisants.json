@@ -18,7 +18,11 @@
       "radius": 5,
       "near": 3,
       "distance": 10,
-      "dive": true
+      "dive": true,
+      "predators": [
+        "pelerin_du_croissant",
+        "kraken_des_profondeurs"
+      ]
     }
   },
   "sheet": "Voilier des brisants v0.1: 10 HP, 2-3 near the reefs; at dusk the sail rises (remontee 0.64 block) and they reach an island's shelter",

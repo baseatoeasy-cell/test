@@ -14,6 +14,8 @@
   "idle": "repos",
   "walk": "marche",
   "walk_speed": 0.7536231884057972,
+  "run": "course",
+  "run_speed": 5.0,
   "speed_factor": 1.4,
   "behavior": {
     "persistent": true,
@@ -53,7 +55,8 @@
     "repos": 10.0417,
     "marche": 1.375,
     "riposte": 1.4583,
-    "bond": 1.7917
+    "bond": 1.7917,
+    "course": 0.6
   },
   "sounds": {
     "events": {

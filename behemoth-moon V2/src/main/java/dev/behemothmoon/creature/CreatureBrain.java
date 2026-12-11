@@ -78,14 +78,14 @@ public final class CreatureBrain {
                         return m.getHealth() > m.getMaxHealth() * 0.25F && super.canUse();
                     }
                 });
-                // v2.21.1 (Alexandre: the beasts that can fight are aggressive here): a player within 10 blocks is
-                // stalked and attacked (feule, then coup-de-patte); it breaks off under a quarter of its health
-                targets.addGoal(2, new net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal<>(m, Player.class, 10, true, false,
-                        p -> p.distanceTo(m) < 10.0F && m.getHealth() > m.getMaxHealth() * 0.25F && !dragonNear(m, 16.0)));
+                // v2.22.1 - the Vale is peaceful (Alexandre, 11/12): it fights when struck, or when someone lingers by it
+                // (8 blocks for 10 s, or 4 blocks for 4 s; it hisses first)
+                goals.addGoal(2, new LingerGoal(m, 8.0, 4.0, 200, 80, "feule"));
             }
             case "dragon_de_jade" -> {
                 goals.addGoal(1, new DragonAttackGoal(m));
-                goals.addGoal(2, new TerritoryGoal(m));
+                // v2.22.1 - peaceful until disturbed: struck, or someone staying by it (12 blocks for 12 s, 6 blocks for 5 s)
+                goals.addGoal(2, new LingerGoal(m, 12.0, 6.0, 240, 100, "avertissement"));
                 goals.addGoal(5, new FlightGoal(m));
                 targets.addGoal(1, new HurtByTargetGoal(m));
             }
@@ -634,6 +634,17 @@ public final class CreatureBrain {
             if (now - m.lastAlarm < 60 && m.threat != null) {
                 return true;
             }
+            if (cfg.has("predators")) {
+                // v2.22.1 - the sea's food chain: a hunter of theirs within the flee radius, coming for one of them
+                java.util.Set<String> ids = new java.util.HashSet<>();
+                cfg.getAsJsonArray("predators").forEach(e -> ids.add(e.getAsString()));
+                double pr = range(cfg, "radius", 6.0F);
+                for (BehemoonCreature h : m.level().getEntitiesOfClass(BehemoonCreature.class, m.getBoundingBox().inflate(pr),
+                        e -> e.isAlive() && ids.contains(e.baseSpecies().id) && e.hunting != null)) {
+                    m.threat = h.position();
+                    return true;
+                }
+            }
             if (cfg.has("wolf")) {
                 // v2.22.0 - a wild Loup des iles close by (the Sautefaille's and the Retourne-galet's predator)
                 Vec3 w = RegolithBrain.wolfNear(m, 8.0);
@@ -1167,6 +1178,67 @@ public final class CreatureBrain {
      * (Alexandre: the hardest dimension, the beasts that can fight must be dangerous): one warning only, from 16
      * blocks; whoever comes within 12 after it, or within 6 at once, is attacked.
      */
+    /**
+     * v2.22.1 - the Vale is a peaceful land (its documentation, Alexandre 11/12): a beast that can fight attacks only if
+     * it is struck (HurtByTargetGoal) or if a player lingers by it: within {@code near} blocks for {@code nearTicks}, or
+     * within {@code close} blocks for {@code closeTicks}. It warns first (wakes up if it sleeps). Leaving resets it.
+     */
+    static final class LingerGoal extends Goal {
+        private final BehemoonCreature m;
+        private final double near, close;
+        private final int nearTicks, closeTicks;
+        private final String warn;
+        private java.util.UUID who;
+        private long insideSince, closeSince, lastWarn = -10000;
+
+        LingerGoal(BehemoonCreature m, double near, double close, int nearTicks, int closeTicks, String warn) {
+            this.m = m;
+            this.near = near;
+            this.close = close;
+            this.nearTicks = nearTicks;
+            this.closeTicks = closeTicks;
+            this.warn = warn;
+        }
+
+        @Override
+        public boolean canUse() {
+            long now = m.level().getGameTime();
+            if (m.getTarget() != null || m.airborne() || Math.floorMod(now - m.getId(), 10L) >= 2) {
+                return false;
+            }
+            Player p = player(m, near + 4.0);
+            if (p == null) {
+                who = null;
+                insideSince = 0;
+                closeSince = 0;
+                return false;
+            }
+            if (who == null || !who.equals(p.getUUID())) {
+                who = p.getUUID();
+                insideSince = 0;
+                closeSince = 0;
+            }
+            float d = p.distanceTo(m);
+            insideSince = d < near ? (insideSince == 0 ? now : insideSince) : 0;
+            closeSince = d < close ? (closeSince == 0 ? now : closeSince) : 0;
+            if (insideSince != 0 && now - insideSince > nearTicks || closeSince != 0 && now - closeSince > closeTicks) {
+                m.setTarget(p); // it stayed too long: the beast defends its place
+                insideSince = 0;
+                closeSince = 0;
+                return false;
+            }
+            if (!m.busy() && now - lastWarn > 300 && (insideSince != 0 || closeSince != 0) && m.species().has(warn)) {
+                lastWarn = now;
+                if (m.clip().equals("sommeil") && m.species().has("reveil")) {
+                    m.perform(0, m.yawTo(p.position()), "reveil", "se-releve", warn);
+                } else {
+                    m.perform(0, m.yawTo(p.position()), warn);
+                }
+            }
+            return false;
+        }
+    }
+
     static final class TerritoryGoal extends Goal {
         private final BehemoonCreature m;
         private int warnings;
@@ -1235,10 +1307,78 @@ public final class CreatureBrain {
             setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK, Flag.JUMP));
         }
 
+        /** v2.22.1 - the way out of its den, block by block, when what it chases is up in the open (BFS through the air). */
+        private java.util.List<BlockPos> exit;
+        private int exitIdx;
+        private long exitAt;
+        private boolean exiting;
+
         @Override
         public boolean canUse() {
             LivingEntity t = m.getTarget();
-            return t != null && t.isAlive() && !m.airborne() && !(t instanceof Player p && (p.isCreative() || p.isSpectator()));
+            return t != null && t.isAlive() && (!m.airborne() || exiting) && !(t instanceof Player p && (p.isCreative() || p.isSpectator()));
+        }
+
+        private boolean underground() {
+            return !m.level().canSeeSky(BlockPos.containing(m.getX(), m.getY() + m.getBbHeight() + 0.5, m.getZ()));
+        }
+
+        /**
+         * The shortest way through the air from the dragon to a place under the open sky (its den's mouth): 2 blocks of
+         * clearance, at most 48 blocks around, 16 000 steps. Null if there is none.
+         */
+        private java.util.List<BlockPos> exitPath(ServerLevel level) {
+            BlockPos start = m.blockPosition().above();
+            java.util.Map<Long, Long> parent = new java.util.HashMap<>();
+            java.util.ArrayDeque<BlockPos> queue = new java.util.ArrayDeque<>();
+            parent.put(start.asLong(), Long.MIN_VALUE);
+            queue.add(start);
+            BlockPos found = null;
+            while (!queue.isEmpty() && parent.size() < 16000) {
+                BlockPos c = queue.poll();
+                if (level.canSeeSky(c) && c.getY() > start.getY()) {
+                    found = c;
+                    break;
+                }
+                for (net.minecraft.core.Direction dir : net.minecraft.core.Direction.values()) {
+                    BlockPos n = c.relative(dir);
+                    if (parent.containsKey(n.asLong()) || n.distManhattan(start) > 48 || !level.isLoaded(n)) {
+                        continue;
+                    }
+                    if (level.getBlockState(n).getCollisionShape(level, n).isEmpty() && level.getBlockState(n.above()).getCollisionShape(level, n.above()).isEmpty()
+                            && level.getFluidState(n).isEmpty()) {
+                        parent.put(n.asLong(), c.asLong());
+                        queue.add(n);
+                    }
+                }
+            }
+            if (found == null) {
+                return null;
+            }
+            java.util.LinkedList<BlockPos> path = new java.util.LinkedList<>();
+            for (long k = found.asLong(); k != Long.MIN_VALUE; k = parent.get(k)) {
+                path.addFirst(BlockPos.of(k));
+            }
+            // and a few blocks up into the open
+            BlockPos top = path.getLast();
+            path.add(top.above(2));
+            java.util.List<BlockPos> thin = new java.util.ArrayList<>();
+            for (int i = 0; i < path.size(); i++) {
+                if (i % 2 == 1 || i == path.size() - 1) {
+                    thin.add(path.get(i));
+                }
+            }
+            return thin;
+        }
+
+        private void endExit() {
+            if (exiting) {
+                exiting = false;
+                m.noPhysics = false;
+                m.setAirborne(false);
+                m.flying = false;
+                m.motion = null;
+            }
         }
 
         @Override
@@ -1259,6 +1399,8 @@ public final class CreatureBrain {
 
         @Override
         public void stop() {
+            endExit();
+            exit = null;
             m.setTarget(null);
             attack = "";
             if (m.home != null) {
@@ -1298,6 +1440,32 @@ public final class CreatureBrain {
             }
             if (t == null) {
                 return;
+            }
+            // v2.22.1 (Alexandre: struck from its den's mouth, it did not come up): out of the den by its tunnel, flying
+            if (underground() && (t.getY() > m.getY() + 3.0 || !m.hasLineOfSight(t)) && !m.busy()) {
+                if (exit == null || now - exitAt > 200) {
+                    exit = exitPath(level);
+                    exitIdx = 0;
+                    exitAt = now;
+                }
+                if (exit != null && exitIdx < exit.size()) {
+                    exiting = true;
+                    m.getNavigation().stop();
+                    m.setAirborne(true);
+                    m.flying = true;
+                    m.noPhysics = true; // its 2.6 blocks brush the tunnel's sides: it does not get caught on them
+                    m.motion = m.species().has("vol") ? "vol" : null;
+                    Vec3 c = Vec3.atBottomCenterOf(exit.get(exitIdx));
+                    m.steer(c, 5.0, 25.0F);
+                    if (m.position().distanceTo(c) < 1.4) {
+                        exitIdx++;
+                    }
+                    return;
+                }
+            }
+            if (exiting && !underground()) {
+                endExit();
+                exit = null;
             }
             if (cooldown > 0) {
                 cooldown--;
@@ -1410,8 +1578,14 @@ public final class CreatureBrain {
             bitten = true;
             float[] local = m.species().fxAt("morsure", 0.55F);
             Vec3 mouth = local != null ? m.fxWorld(local, yaw)[0] : m.position().add(forward(yaw).scale(3.5)).add(0, 1.8, 0);
-            for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(mouth, mouth).inflate(2.2), e -> e != m && e.isAlive())) {
-                if (e.getBoundingBox().inflate(1.0).contains(mouth) || e.getBoundingBox().getCenter().distanceTo(mouth) < 2.2) {
+            Vec3 f = forward(yaw);
+            // v2.22.1 (Alexandre: the bite did no damage): whatever stands between its chest and its jaws, in a 50-degree
+            // cone ahead, is bitten - not only what the jaws' tip touches (a player close in was behind the tip)
+            for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, m.getBoundingBox().inflate(5.5, 3.0, 5.5), e -> e != m && e.isAlive())) {
+                Vec3 to = e.position().subtract(m.position()).multiply(1, 0, 1);
+                double ahead = to.length() < 0.01 ? 1.0 : to.normalize().dot(f);
+                boolean inCone = to.length() < 5.5 + e.getBbWidth() * 0.5 && ahead > 0.64 && Math.abs(e.getY() - m.getY()) < 3.0;
+                if (inCone || e.getBoundingBox().inflate(1.0).contains(mouth) || e.getBoundingBox().getCenter().distanceTo(mouth) < 2.2) {
                     hit(m, e, 1.3F);
                     Vec3 push = e.position().subtract(m.position()).multiply(1, 0, 1).normalize();
                     e.push(push.x * 0.8, 0.3, push.z * 0.8);

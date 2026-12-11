@@ -386,14 +386,14 @@ JEI = {
         "Breeding: Vale fodder to a stag and a doe, they mate and the doe has a calf. This egg used on an adult gives a calf.|"
         "Loot: meat, hide; antlers (stag). Moult: mane strands. Experience: 1 to 3."),
     "lynx_du_val_spawn_egg": (
-        "Lynx du Val : un félin solitaire et dangereux (60 PV avant le bonus de niveau). Un joueur à moins de 10 blocs est traqué : il feule, puis attaque d'un coup de patte ; il ne lâche prise que sous un quart de sa vie. Il chasse aussi les Plieurs et fuit le Dragon de jade. Expérience : 6 à 10.",
-        "Vale Lynx: a solitary, dangerous cat (60 health before the level bonus). A player within 10 blocks is stalked: it hisses, then strikes with its paw; it only lets go under a quarter of its health. It also hunts Treetop Folders and flees the Jade Dragon. Experience: 6 to 10."),
+        "Lynx du Val : un félin solitaire et dangereux (60 PV avant le bonus de niveau). Le Val est paisible : il ne vous attaque que si vous le frappez, ou si vous restez près de lui (10 secondes à moins de 8 blocs, ou 4 secondes à moins de 4) ; il feule d'abord. Il ne lâche prise que sous un quart de sa vie. Il chasse les Plieurs et les Picore-lunes et fuit le Dragon de jade. Expérience : 6 à 10.",
+        "Vale Lynx: a solitary, dangerous cat (60 health before the level bonus). The Vale is peaceful: it only attacks you if you hit it, or if you stay by it (10 seconds within 8 blocks, or 4 seconds within 4); it hisses first. It only lets go under a quarter of its health. It hunts Treetop Folders and Moon Peckers and flees the Jade Dragon. Experience: 6 to 10."),
     "dragon_de_jade_spawn_egg": (
         "Dragon de jade : un par territoire (320 blocs), dans une tanière creusée sous un grand jade, sur un sol plat et sec du Val. La commande /behemothmoon locate dragon donne les tanières les plus proches.|"
-        "Le plus redoutable du Val : 500 PV avant le bonus de niveau, une armure épaisse, presque pas de recul. Il dort la nuit. À 16 blocs il avertit une fois ; ensuite, à moins de 12 blocs (ou à moins de 6 tout de suite), il attaque : morsure, souffle de jade, vague de cristal, et poursuit jusqu'à 40 blocs de sa tanière. Il vole parfois autour de son territoire.|"
+        "Le plus redoutable du Val, mais le Val est paisible : il ne vous attaque que si vous le frappez, ou si vous restez près de lui (12 secondes à moins de 12 blocs, ou 5 secondes à moins de 6) ; il se réveille et avertit d'abord. 500 PV avant le bonus de niveau, une armure épaisse, presque pas de recul. Dérangé, il sort de sa tanière en volant par son tunnel, mord, souffle le jade, lève une vague de cristal et poursuit jusqu'à 40 blocs de sa tanière. Il dort la nuit et vole parfois autour de son territoire.|"
         "Écailles draconiques : une hache de Béhémoon en clic droit sur lui (il se met en colère), ou sa mort (3 à 5). Expérience : 80 à 100.",
         "Jade Dragon: one per territory (320 blocks), in a den dug under a great jade, on level, dry ground of the Vale. The command /behemothmoon locate dragon gives the nearest dens.|"
-        "The most dangerous beast of the Vale: 500 health before the level bonus, thick armour, hardly any knockback. It sleeps at night. At 16 blocks it warns once; then, within 12 blocks (or within 6 at once), it attacks: bite, jade breath, crystal wave, and chases up to 40 blocks from its den. It sometimes flies around its territory.|"
+        "The most dangerous beast of the Vale, but the Vale is peaceful: it only attacks you if you hit it, or if you stay by it (12 seconds within 12 blocks, or 5 seconds within 6); it wakes up and warns first. 500 health before the level bonus, thick armour, hardly any knockback. Disturbed, it flies out of its den through its tunnel, bites, breathes jade, raises a crystal wave and chases up to 40 blocks from its den. It sleeps at night and sometimes flies around its territory.|"
         "Draconic scales: an axe of Behemoon right-clicked on it (it gets angry), or its death (3 to 5). Experience: 80 to 100."),
     "plieur_de_cime_spawn_egg": (
         "Plieur de cime : un petit planeur des arbres du Val, le jour. Il vit sur les couronnes des petits jades, plane d'un arbre à l'autre ; s'il tombe court, il marche jusqu'au tronc le plus proche et y remonte.|"
@@ -436,9 +436,9 @@ JEI = {
         "Wary: it raises the alarm and flees whoever runs or comes too close (crouching, you can get near), and flees the Isle Wolf, its predator. Experience: 1 to 3."),
     "loup_des_iles_spawn_egg": (
         "Loup des îles : un loup en meute de 2 ou 3 sur la terre ferme des îles (50 PV avant le bonus de niveau). Il chasse les Sautefailles et les Retourne-galets d'un bond.|"
-        "Approchez-le accroupi : debout à moins de 5 blocs, il gronde ; si vous insistez à moins de 3 blocs, il mord, et toute la meute avec lui. Frapper un loup lance toute la meute sur vous. Expérience : 5 à 8.",
+        "Approchez-le accroupi : debout à moins de 5 blocs, il gronde ; si vous insistez à moins de 3 blocs, il mord, et toute la meute avec lui. Frapper un loup lance toute la meute sur vous, en courant. La meute chasse ensemble : elle court après une proie, bondit puis mord jusqu'à la faire tomber, puis se repose quelques minutes. Expérience : 5 à 8.",
         "Isle Wolf: a wolf in packs of 2 or 3 on the islands' firm ground (50 health before the level bonus). It hunts Rift Leapers and Pebble Flippers with a leap.|"
-        "Approach it crouching: standing within 5 blocks, it growls; if you keep coming within 3 blocks, it bites, and the whole pack with it. Hitting a wolf sets the whole pack on you. Experience: 5 to 8."),
+        "Approach it crouching: standing within 5 blocks, it growls; if you keep coming within 3 blocks, it bites, and the whole pack with it. Hitting a wolf sets the whole pack running at you. The pack hunts together: it runs after a prey, leaps, then bites until it falls, then rests for a few minutes. Experience: 5 to 8."),
     "fendecume_spawn_egg": (
         "Fendécume : un prédateur amphibie des mares rocheuses, au bord des îles (70 PV avant le bonus de niveau). Il garde son refuge : il patrouille autour, marche sur la roche et nage dans la mare. Il chasse les Retourne-galets.|"
         "À moins de 4 blocs, il ouvre ses ouïes lumineuses et avertit ; si vous restez, il attaque : morsure de près, puissant coup de queue qui repousse. Il vous poursuit jusqu'à 14 blocs de son refuge, puis y retourne. Expérience : 8 à 12.",
@@ -446,9 +446,9 @@ JEI = {
         "Within 4 blocks, it flares its glowing gills and warns; if you stay, it attacks: a bite up close, a strong tail sweep that knocks you back. It chases you up to 14 blocks from its refuge, then goes back. Experience: 8 to 12."),
     "kraken_des_profondeurs_spawn_egg": (
         "Kraken des profondeurs : rare et seul, dans l'eau profonde (12 blocs ou plus) des Mers de Régolithe. Le plus dangereux de la mer : 300 PV avant le bonus de niveau, une armure épaisse.|"
-        "Il chasse tout joueur dans l'eau à moins de 24 blocs. Ses zones nacrées s'allument, puis il lance un bras : s'il vous attrape, il vous tire contre lui et vous serre chaque seconde. Frappez-le pour vous libérer. En barque, on ne craint rien. Expérience : 40 à 60.",
+        "Il chasse tout joueur dans l'eau à moins de 24 blocs, et sinon se nourrit de Voiliers, de Fusants et de Méduses. Ses zones nacrées s'allument, puis il lance un bras : s'il vous attrape, il vous tire contre lui et vous serre chaque seconde. Frappez-le pour vous libérer. En barque, on ne craint rien. Expérience : 40 à 60.",
         "Deep Kraken: rare and alone, in the deep water (12 blocks or more) of the Regolith Seas. The most dangerous beast of the sea: 300 health before the level bonus, thick armour.|"
-        "It hunts any player in the water within 24 blocks. Its pearly patches light up, then it lashes an arm: if it catches you, it pulls you against it and squeezes every second. Strike it to break free. In a boat, you are safe. Experience: 40 to 60."),
+        "It hunts any player in the water within 24 blocks, and otherwise feeds on Sailrays, Darters and Jellies. Its pearly patches light up, then it lashes an arm: if it catches you, it pulls you against it and squeezes every second. Strike it to break free. In a boat, you are safe. Experience: 40 to 60."),
     "meduse_lanterne_spawn_egg": (
         "Méduse-lanterne : une méduse paisible qui dérive en petits bancs. De temps en temps, elle remonte sous la surface, garde de l'air sous sa cloche et le relâche en bulle.|"
         "Plongeur : passez dans la bulle, elle vous rend un peu d'air (une fois toutes les 10 secondes). Expérience : 1 à 2.",
@@ -456,27 +456,27 @@ JEI = {
         "Diver: swim through the bubble, it gives you back some air (once every 10 seconds). Experience: 1 to 2."),
     "voilier_des_brisants_spawn_egg": (
         "Voilier des brisants : une raie paisible des récifs côtiers, par 2 ou 3. Le jour, elle nage près du fond ; au crépuscule, sa voile remonte à fleur d'eau et elle gagne l'abri d'une île par les chenaux, jusqu'au matin. On peut la suivre en barque.|"
-        "Touchée, elle plonge et s'éloigne. Expérience : 1 à 3.",
+        "Le jour, elle chasse les Fusants d'une course rapide ; elle fuit le Pèlerin et le Kraken, qui la chassent. Touchée, elle plonge et s'éloigne. Expérience : 1 à 3.",
         "Breaker Sailray: a peaceful ray of the coastal reefs, in twos or threes. By day it swims near the bottom; at dusk its sail rises to the surface and it reaches the shelter of an island through the channels, until morning. You can follow it by boat.|"
-        "Hit, it dives and swims away. Experience: 1 to 3."),
+        "By day it hunts the Darters with a quick dash; it flees the Pilgrim and the Kraken, which hunt it. Hit, it dives and swims away. Experience: 1 to 3."),
     "retourne_galet_spawn_egg": (
         "Retourne-galet : un petit crustacé des grèves de régolithe, au bord de l'eau. Il marche de côté, s'arrête et soulève un galet pour manger dessous.|"
         "Un coup, quelqu'un qui court vers lui ou un loup tout près : il se replie sous sa carapace puis s'éloigne. Accroupi, on peut le regarder de près. Proie du Loup des îles et du Fendécume. Expérience : 1 à 2.",
         "Pebble Flipper: a small crustacean of the regolith shores, at the water's edge. It walks sideways, stops and lifts a pebble to eat what is under it.|"
         "A blow, someone running at it or a wolf close by: it tucks in under its shell, then moves away. Crouching, you can watch it up close. Prey of the Isle Wolf and the Foamsplitter. Experience: 1 to 2."),
     "fusant_amethyste_spawn_egg": (
-        "Fusant d'améthyste : un poisson du large, en bancs de 8 à 12 entre les îles. Le banc vire ensemble, chasse parfois à la surface (remous visibles de la barque) et suit un moment le sillage d'un Pèlerin qui vient de souffler. Expérience : 1 à 2.",
-        "Amethyst Darter: an open-sea fish, in schools of 8 to 12 between the islands. The school turns together, sometimes hunts at the surface (ripples you can see from a boat) and follows for a while the wake of a Pilgrim that has just blown. Experience: 1 to 2."),
+        "Fusant d'améthyste : un poisson du large, en bancs de 8 à 12 entre les îles. Proie du Voilier, du Pèlerin et du Kraken : le banc se disperse quand l'un d'eux charge. Le banc vire ensemble, chasse parfois à la surface (remous visibles de la barque) et suit un moment le sillage d'un Pèlerin qui vient de souffler. Expérience : 1 à 2.",
+        "Amethyst Darter: an open-sea fish, in schools of 8 to 12 between the islands. Prey of the Sailray, the Pilgrim and the Kraken: the school scatters when one of them charges. The school turns together, sometimes hunts at the surface (ripples you can see from a boat) and follows for a while the wake of a Pilgrim that has just blown. Experience: 1 to 2."),
     "pelerin_du_croissant_spawn_egg": (
         "Pèlerin du Croissant : un grand animal marin paisible, rare et solitaire au large. Il croise lentement en profondeur, remonte, montre ses crêtes, souffle (un panache visible de loin), file en surface puis replonge. Il s'écarte d'une barque qui arrive devant lui.|"
-        "Suivre son souffle mène souvent à un banc de Fusants dans son sillage. Expérience : 10 à 15.",
+        "Il se nourrit de Méduses-lanternes et, parfois, de Voiliers : il les poursuit en larges virages et les avale. Suivre son souffle mène souvent à un banc de Fusants dans son sillage. Expérience : 10 à 15.",
         "Crescent Pilgrim: a great, peaceful sea animal, rare and alone in the open sea. It cruises slowly at depth, rises, shows its crests, blows (a plume seen from afar), swims at the surface, then dives again. It turns away from a boat coming at it.|"
-        "Following its blow often leads to a school of Darters in its wake. Experience: 10 to 15."),
+        "It feeds on Lantern Jellies and, sometimes, Sailrays: it chases them in wide turns and swallows them. Following its blow often leads to a school of Darters in its wake. Experience: 10 to 15."),
     "rosace_des_tombants_spawn_egg": (
         "Rosace des tombants : fixée aux falaises sous-marines, sous les récifs. Ouverte, elle filtre l'eau et ses pointes lilas s'illuminent par vagues : elle signale le relief avant la descente.|"
-        "Un plongeur à moins de 4 blocs (ou un coup) : elle s'éteint et se referme ; elle se rouvre après un moment de calme. Expérience : 1 à 2.",
+        "Un plongeur qui bouge à moins de 4 blocs, qui la touche, ou un coup : elle s'éteint et se referme ; elle se rouvre après 5 secondes de calme. Restez immobile à côté d'elle pour la voir s'ouvrir et s'illuminer. Expérience : 1 à 2.",
         "Cliff Rosette: fixed to the underwater cliffs below the reefs. Open, it filters the water and its lilac tips light up in waves: it shows the relief before you dive.|"
-        "A diver within 4 blocks (or a blow): it goes dark and closes; it opens again after a calm while. Experience: 1 to 2."),
+        "A diver moving within 4 blocks, touching it, or a blow: it goes dark and closes; it opens again after 5 calm seconds. Keep still beside it to watch it open and light up. Experience: 1 to 2."),
 }
 
 

@@ -68,7 +68,7 @@ public final class RegolithBrain {
             case "loup_des_iles" -> {
                 goals.addGoal(1, new CreatureBrain.MeleeClipGoal(m));
                 goals.addGoal(3, new WolfWarnGoal(m));
-                goals.addGoal(4, new CreatureBrain.HuntGoal(m));
+                goals.addGoal(4, new PackHuntGoal(m)); // v2.22.1: a real hunt, running, the pack together
                 goals.addGoal(5, new CreatureBrain.HerdGoal(m));
                 targets.addGoal(1, new HurtByTargetGoal(m));
             }
@@ -78,12 +78,17 @@ public final class RegolithBrain {
             }
             case "kraken_des_profondeurs" -> {
                 goals.addGoal(1, new KrakenGoal(m));
+                goals.addGoal(3, new KrakenFeedGoal(m));
                 targets.addGoal(1, new HurtByTargetGoal(m));
                 targets.addGoal(2, new NearestAttackableTargetGoal<>(m, Player.class, 10, false, false,
                         p -> p.isInWater() && p.distanceTo(m) < 24.0F));
             }
             case "meduse_lanterne" -> goals.addGoal(3, new JellyGoal(m));
-            case "voilier_des_brisants" -> goals.addGoal(3, new VoilierGoal(m));
+            case "voilier_des_brisants" -> {
+                goals.addGoal(3, new VoilierGoal(m));
+                // v2.22.1 (Alexandre: the sea must live) - by day it hunts the Fusants
+                goals.addGoal(4, new SeaHuntGoal(m, java.util.Set.of("fusant_amethyste"), 16.0, 9.0, 1.6, 600, 1200));
+            }
             case "fusant_amethyste" -> goals.addGoal(4, new WakeGoal(m));
             case "pelerin_du_croissant" -> goals.addGoal(1, new PelerinGoal(m));
             case "rosace_des_tombants" -> goals.addGoal(1, new RosaceGoal(m));
@@ -417,6 +422,235 @@ public final class RegolithBrain {
         }
     }
 
+    // ------------------------------------------------------------------ v2.22.1: hunting (Alexandre, 11/12: the wolves never
+    // hunted; the sea must live - the Pelerin eats the Meduses and the Voiliers, the Voiliers hunt the Fusants)
+
+    /** A prey swallowed whole in the sea: a puff of bubbles and lilac scraps, a gulp; the prey is gone (no loot). */
+    static void devour(BehemoonCreature predator, LivingEntity prey) {
+        if (predator.level() instanceof ServerLevel level) {
+            Vec3 c = prey.position().add(0.0, prey.getBbHeight() * 0.5, 0.0);
+            level.sendParticles(ParticleTypes.BUBBLE, c.x, c.y, c.z, 20, 0.4, 0.4, 0.4, 0.05);
+            level.sendParticles(new DustParticleOptions(new Vector3f(0.72F, 0.6F, 0.95F), 1.0F), c.x, c.y, c.z, 12, 0.3, 0.3, 0.3, 0.0);
+            level.playSound(null, c.x, c.y, c.z, net.minecraft.sounds.SoundEvents.GENERIC_EAT, net.minecraft.sounds.SoundSource.NEUTRAL, 0.7F, 0.5F);
+        }
+        prey.discard();
+    }
+
+    /**
+     * The wolves' hunt: every 30-90 s a pack that is not busy picks a Sautefaille (or a Retourne-galet) within 24
+     * blocks; the pack runs after it together (the run clip), the first within 4 blocks leaps (bond, push at 0.49 s), then
+     * they bite (riposte, the bite at 0.76 s) until it falls, or give up after 25 s or 28 blocks. A kill feeds the pack
+     * for 3 to 5 minutes. The prey flee the wolves (their flee "wolf").
+     */
+    static final class PackHuntGoal extends Goal {
+        private final BehemoonCreature m;
+        private LivingEntity prey;
+        private long next;
+        private long started;
+        private long leapAt;
+        private long biteAt;
+        private long nextBite;
+
+        PackHuntGoal(BehemoonCreature m) {
+            this.m = m;
+            setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK, Flag.JUMP));
+        }
+
+        @Override
+        public boolean canUse() {
+            long now = m.level().getGameTime();
+            if (m.getTarget() != null || m.fleeing || m.owner != null || Math.floorMod(now - m.getId(), 20L) >= 2) {
+                return false;
+            }
+            // a mate already on a hunt: join it
+            for (BehemoonCreature mate : CreatureBrain.mates(m, 16.0)) {
+                if (mate.hunting != null && mate.hunting.isAlive() && mate.owner == null) {
+                    prey = mate.hunting;
+                    return true;
+                }
+            }
+            if (next == 0) {
+                next = now + 600 + m.getRandom().nextInt(1200);
+                return false;
+            }
+            if (now < next || m.busy()) {
+                return false;
+            }
+            next = now + 600 + m.getRandom().nextInt(1200);
+            List<BehemoonCreature> list = m.level().getEntitiesOfClass(BehemoonCreature.class, m.getBoundingBox().inflate(24.0, 6.0, 24.0),
+                    e -> e.isAlive() && (e.baseSpecies().id.equals("sautefaille_du_croissant") || e.baseSpecies().id.equals("retourne_galet"))
+                            && !e.hasCustomName() && m.hasLineOfSight(e));
+            if (list.isEmpty()) {
+                return false;
+            }
+            list.sort(java.util.Comparator.comparingDouble(e -> e.distanceToSqr(m)));
+            prey = list.get(0);
+            return true;
+        }
+
+        @Override
+        public void start() {
+            started = m.level().getGameTime();
+            m.hunting = prey;
+            leapAt = 0;
+            biteAt = 0;
+            m.stopActions();
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            long now = m.level().getGameTime();
+            return prey != null && prey.isAlive() && m.getTarget() == null && now - started < 500 && m.distanceTo(prey) < 28.0F;
+        }
+
+        @Override
+        public void stop() {
+            long now = m.level().getGameTime();
+            if (prey != null && !prey.isAlive()) {
+                next = now + 3600 + m.getRandom().nextInt(2400); // fed
+                for (BehemoonCreature mate : CreatureBrain.mates(m, 16.0)) {
+                    mate.hunting = null;
+                }
+            }
+            m.hunting = null;
+            prey = null;
+            m.fleeing = false;
+            m.getNavigation().stop();
+        }
+
+        @Override
+        public boolean requiresUpdateEveryTick() {
+            return true;
+        }
+
+        @Override
+        public void tick() {
+            long now = m.level().getGameTime();
+            double gap = m.distanceTo(prey) - m.getBbWidth() * 0.5 - prey.getBbWidth() * 0.5;
+            if (leapAt != 0) {
+                if (now >= leapAt) {
+                    leapAt = 0;
+                    Vec3 to = prey.position().subtract(m.position());
+                    double h = Math.sqrt(to.x * to.x + to.z * to.z);
+                    m.setDeltaMovement(to.x / Math.max(1.0, h) * Math.min(0.9, h / 6.0), 0.4, to.z / Math.max(1.0, h) * Math.min(0.9, h / 6.0));
+                    biteAt = now + 10;
+                }
+                return;
+            }
+            if (biteAt != 0 && now >= biteAt) {
+                biteAt = 0;
+                if (gap < 1.6) {
+                    CreatureBrain.hit(m, prey, 1.0F);
+                }
+            }
+            if (m.busy()) {
+                return;
+            }
+            if (gap < 3.5 && gap > 1.2 && now >= nextBite && m.onGround() && m.species().has("bond") && now - started > 20) {
+                // the leap
+                m.faceYaw(m.yawTo(prey.position()), 90.0F);
+                m.play("bond", false);
+                leapAt = now + 10;
+                nextBite = now + 30;
+                return;
+            }
+            if (gap <= 1.2 && now >= nextBite) {
+                m.getNavigation().stop();
+                m.perform(0, m.yawTo(prey.position()), "riposte");
+                biteAt = now + 15;
+                nextBite = now + 22;
+                return;
+            }
+            // runs after it (the run clip through "fleeing": the run speed)
+            m.fleeing = true;
+            if (m.getNavigation().isDone() || now % 6 < 2) {
+                m.getNavigation().moveTo(prey, m.runModifier());
+            }
+        }
+    }
+
+    /**
+     * A sea hunter (the Voilier on the Fusants): every {@code min}-{@code max} ticks, by day, a prey within {@code radius};
+     * a dash at {@code speed} blocks a second, the prey taken when it is within {@code reach} of the snout; gives up after
+     * 10 s. The prey flee (their flee "predators").
+     */
+    static final class SeaHuntGoal extends Goal {
+        private final BehemoonCreature m;
+        private final Set<String> preyIds;
+        private final double radius, speed, reach;
+        private final int min, max;
+        private LivingEntity prey;
+        private long next;
+        private long started;
+
+        SeaHuntGoal(BehemoonCreature m, Set<String> preyIds, double radius, double speed, double reach, int min, int max) {
+            this.m = m;
+            this.preyIds = preyIds;
+            this.radius = radius;
+            this.speed = speed;
+            this.reach = reach;
+            this.min = min;
+            this.max = max;
+            setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
+        }
+
+        @Override
+        public boolean canUse() {
+            long now = m.level().getGameTime();
+            if (!m.isInWater() || m.fleeing || m.busy() || CreatureBrain.night(m.level()) || Math.floorMod(now - m.getId(), 20L) >= 2) {
+                return false;
+            }
+            if (next == 0) {
+                next = now + min / 2 + m.getRandom().nextInt(Math.max(1, max - min));
+                return false;
+            }
+            if (now < next) {
+                return false;
+            }
+            next = now + min + m.getRandom().nextInt(Math.max(1, max - min));
+            List<BehemoonCreature> list = m.level().getEntitiesOfClass(BehemoonCreature.class, m.getBoundingBox().inflate(radius),
+                    e -> e.isAlive() && e.isInWater() && preyIds.contains(e.baseSpecies().id) && !e.hasCustomName());
+            if (list.isEmpty()) {
+                return false;
+            }
+            list.sort(java.util.Comparator.comparingDouble(e -> e.distanceToSqr(m)));
+            prey = list.get(0);
+            return true;
+        }
+
+        @Override
+        public void start() {
+            started = m.level().getGameTime();
+            m.getNavigation().stop();
+            m.hunting = prey;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return prey != null && prey.isAlive() && m.isInWater() && m.level().getGameTime() - started < 200 && m.distanceTo(prey) < radius + 8.0;
+        }
+
+        @Override
+        public void stop() {
+            m.hunting = null;
+            prey = null;
+        }
+
+        @Override
+        public boolean requiresUpdateEveryTick() {
+            return true;
+        }
+
+        @Override
+        public void tick() {
+            m.steer(prey.position().add(0.0, prey.getBbHeight() * 0.4, 0.0), speed, 12.0F);
+            Vec3 snout = m.position().add(Vec3.directionFromRotation(0.0F, m.getYRot()).scale(m.getBbWidth() * 0.5)).add(0.0, m.getBbHeight() * 0.5, 0.0);
+            if (snout.distanceTo(prey.position().add(0.0, prey.getBbHeight() * 0.5, 0.0)) < reach) {
+                devour(m, prey);
+            }
+        }
+    }
+
     // ------------------------------------------------------------------ Fendecume
 
     /** IA/comportement.json: refuge 6, alarm 3.8, tail 2.45 (tick 11, cooldown 44), bite 1.15 (tick 5, cooldown 27), prey 4.8. */
@@ -662,6 +896,95 @@ public final class RegolithBrain {
             }
             // swims at it, a little under it
             m.steer(t.position().add(0.0, -1.0, 0.0), d > 10.0 ? 7.5 : 5.0, 6.0F); // (a swimmer keeps about half the asked speed)
+        }
+    }
+
+    /**
+     * v2.22.1 - the Kraken feeds when no player is in reach: every 60-120 s a Voilier, a Fusant or a Meduse within 20
+     * blocks; it swims at it and throws its arm (saisie, 1.11 s); taken if within 6 blocks ahead.
+     */
+    static final class KrakenFeedGoal extends Goal {
+        private final BehemoonCreature m;
+        private LivingEntity prey;
+        private long next;
+        private long grabAt;
+        private long started;
+
+        KrakenFeedGoal(BehemoonCreature m) {
+            this.m = m;
+            setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
+        }
+
+        @Override
+        public boolean canUse() {
+            long now = m.level().getGameTime();
+            if (m.getTarget() != null || m.held != null || !m.isInWater() || Math.floorMod(now - m.getId(), 20L) >= 2) {
+                return false;
+            }
+            if (next == 0) {
+                next = now + 600 + m.getRandom().nextInt(1200);
+                return false;
+            }
+            if (now < next) {
+                return false;
+            }
+            next = now + 1200 + m.getRandom().nextInt(1200);
+            List<BehemoonCreature> list = m.level().getEntitiesOfClass(BehemoonCreature.class, m.getBoundingBox().inflate(20.0),
+                    e -> e.isAlive() && e.isInWater() && !e.hasCustomName() && (e.baseSpecies().id.equals("voilier_des_brisants")
+                            || e.baseSpecies().id.equals("fusant_amethyste") || e.baseSpecies().id.equals("meduse_lanterne")));
+            if (list.isEmpty()) {
+                return false;
+            }
+            prey = list.get(m.getRandom().nextInt(list.size()));
+            return true;
+        }
+
+        @Override
+        public void start() {
+            started = m.level().getGameTime();
+            grabAt = 0;
+            m.hunting = prey;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return prey != null && prey.isAlive() && m.getTarget() == null && m.level().getGameTime() - started < 400;
+        }
+
+        @Override
+        public void stop() {
+            m.hunting = null;
+            prey = null;
+        }
+
+        @Override
+        public boolean requiresUpdateEveryTick() {
+            return true;
+        }
+
+        @Override
+        public void tick() {
+            long now = m.level().getGameTime();
+            if (grabAt > 0) {
+                m.faceYaw(m.yawTo(prey.position()), 8.0F);
+                if (now >= grabAt) {
+                    grabAt = 0;
+                    Vec3 to = prey.position().subtract(m.position());
+                    if (to.length() < 6.5 + m.getBbWidth() * 0.5 && to.multiply(1, 0, 1).normalize().dot(Vec3.directionFromRotation(0.0F, m.getYRot())) > 0.2) {
+                        devour(m, prey);
+                    }
+                }
+                return;
+            }
+            if (m.busy()) {
+                return;
+            }
+            if (m.distanceTo(prey) < 5.5 + m.getBbWidth() * 0.5) {
+                m.perform(0, m.yawTo(prey.position()), "saisie");
+                grabAt = now + 22;
+                return;
+            }
+            m.steer(prey.position().add(0.0, -1.0, 0.0), 4.0, 6.0F);
         }
     }
 
@@ -992,6 +1315,9 @@ public final class RegolithBrain {
         private long cruiseUntil;
         private boolean blown;
         private long nextAvoid;
+        private long nextMeal;
+        private LivingEntity meal;
+        private boolean opened;
 
         PelerinGoal(BehemoonCreature m) {
             this.m = m;
@@ -1018,6 +1344,7 @@ public final class RegolithBrain {
             phase = 0;
             phaseStart = m.level().getGameTime();
             cruiseUntil = phaseStart + 300 + m.getRandom().nextInt(600);
+            nextMeal = phaseStart + 400 + m.getRandom().nextInt(600);
             way = null;
         }
 
@@ -1059,7 +1386,7 @@ public final class RegolithBrain {
             float t = (now - phaseStart) / 20.0F;
             CreatureSpecies s = m.species();
             // a boat ahead: palettes open, turn away
-            if (phase != 3 && now >= nextAvoid) {
+            if (phase != 3 && phase != 6 && now >= nextAvoid) {
                 Vec3 fwd = Vec3.directionFromRotation(0.0F, m.getYRot());
                 for (Boat b : m.level().getEntitiesOfClass(Boat.class, m.getBoundingBox().inflate(12.0, 6.0, 12.0))) {
                     Vec3 to = b.position().subtract(m.position()).multiply(1, 0, 1);
@@ -1090,11 +1417,54 @@ public final class RegolithBrain {
                     if (!m.busy()) {
                         m.motion = Math.abs(Mth.wrapDegrees(m.yawTo(way) - before)) > 20.0F ? "virage" : null;
                     }
+                    if (now >= nextMeal && !m.busy() && now % 20 < 2) {
+                        // v2.22.1 - it feeds: a Meduse (often) or a Voilier (sometimes) within 28 blocks
+                        List<BehemoonCreature> food = m.level().getEntitiesOfClass(BehemoonCreature.class, m.getBoundingBox().inflate(28.0, 12.0, 28.0),
+                                e -> e.isAlive() && e.isInWater() && !e.hasCustomName()
+                                        && (e.baseSpecies().id.equals("meduse_lanterne") || e.baseSpecies().id.equals("voilier_des_brisants")));
+                        nextMeal = now + 400 + m.getRandom().nextInt(600);
+                        if (!food.isEmpty()) {
+                            food.sort(java.util.Comparator.comparingDouble(e -> e.distanceToSqr(m) * (e.baseSpecies().id.equals("meduse_lanterne") ? 1.0 : 2.5)));
+                            meal = food.get(0);
+                            m.hunting = meal;
+                            phase = 6;
+                            phaseStart = now;
+                            m.motion = null;
+                            return;
+                        }
+                    }
                     if (now >= cruiseUntil && !m.busy()) {
                         phase = 1;
                         phaseStart = now;
                         m.motion = null;
                         m.play("remontee", false);
+                    }
+                }
+                case 6 -> {
+                    // the chase: wide, slow turns; the mouth opens (evitement: its palettes open) when it is close
+                    if (meal == null || !meal.isAlive() || t > 30.0F) {
+                        meal = null;
+                        m.hunting = null;
+                        phase = 0;
+                        phaseStart = now;
+                        way = null;
+                        return;
+                    }
+                    m.steer(meal.position().add(0.0, -0.5, 0.0), 4.5, 3.0F);
+                    Vec3 mouth = m.position().add(Vec3.directionFromRotation(0.0F, m.getYRot()).scale(4.0)).add(0.0, 1.2, 0.0);
+                    double dm = mouth.distanceTo(meal.position().add(0.0, meal.getBbHeight() * 0.5, 0.0));
+                    if (dm < 6.0 && !m.busy() && m.species().has("evitement") && !opened) {
+                        opened = true;
+                        m.play("evitement", false);
+                    }
+                    if (dm < 2.6) {
+                        devour(m, meal);
+                        meal = null;
+                        m.hunting = null;
+                        opened = false;
+                        phase = 0;
+                        phaseStart = now;
+                        way = null;
                     }
                 }
                 case 1 -> {
@@ -1198,13 +1568,21 @@ public final class RegolithBrain {
             return true;
         }
 
+        /**
+         * v2.22.1 (Alexandre: spawned in front of him, it never moved): a blow, a diver touching it (1.5 blocks), or a
+         * diver moving within 3.5 blocks makes it close; a diver keeping still beside it lets it open again.
+         */
         private boolean disturbed() {
             long now = m.level().getGameTime();
             if (now - m.lastAlarm < 40) {
                 return true;
             }
             for (Player p : m.level().getEntitiesOfClass(Player.class, m.getBoundingBox().inflate(3.5))) {
-                if (!p.isSpectator()) {
+                if (p.isSpectator()) {
+                    continue;
+                }
+                double moved = p.position().distanceTo(new Vec3(p.xo, p.yo, p.zo));
+                if (p.distanceTo(m) < 1.5F + m.getBbWidth() * 0.5F || moved > 0.12) {
                     return true;
                 }
             }

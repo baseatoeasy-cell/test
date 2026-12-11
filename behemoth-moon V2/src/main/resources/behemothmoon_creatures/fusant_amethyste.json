@@ -42,7 +42,12 @@
     "flee": {
       "radius": 6,
       "near": 3,
-      "distance": 9
+      "distance": 9,
+      "predators": [
+        "voilier_des_brisants",
+        "pelerin_du_croissant",
+        "kraken_des_profondeurs"
+      ]
     }
   },
   "sheet": "Fusant d'amethyste v0.1: schools of 8-12 in the open sea between the islands; follows a Pelerin's wake",

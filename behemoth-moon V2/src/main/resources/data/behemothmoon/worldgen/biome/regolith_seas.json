@@ -20,9 +20,9 @@
     "creature": [
       {
         "type": "behemothmoon:sautefaille_du_croissant",
-        "weight": 6,
-        "minCount": 3,
-        "maxCount": 5
+        "weight": 3,
+        "minCount": 2,
+        "maxCount": 4
       },
       {
         "type": "behemothmoon:loup_des_iles",
@@ -99,5 +99,5 @@
     ],
     []
   ],
-  "creature_spawn_probability": 0.35
+  "creature_spawn_probability": 0.1
 }

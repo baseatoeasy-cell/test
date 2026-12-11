@@ -5,6 +5,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -698,6 +699,10 @@ public class BehemoonCreature extends PathfinderMob {
     public long heldUntil;
     /** v2.22.0 - the Pelerin's wake, open to the Fusants until this game time. */
     public long wakeUntil;
+    /** v2.22.1 - the prey a hunter is after (the pack shares it); not saved. */
+    public LivingEntity hunting;
+    /** v2.23.0 - the player who tamed it (Loup des iles), saved. */
+    public java.util.UUID owner;
 
     /**
      * Plays a sequence ("se-couche", "sommeil*", "se-releve": the starred clip loops for hold ticks) with the body
