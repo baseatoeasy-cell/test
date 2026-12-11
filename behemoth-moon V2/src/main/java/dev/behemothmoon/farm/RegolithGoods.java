@@ -428,7 +428,7 @@ public final class RegolithGoods {
             // on its shore, out of the water
             case "retourne_galet" -> m.onGround() && !m.isInWater();
             // near its refuge
-            case "fendecume" -> m.home == null || m.position().distanceTo(Vec3.atCenterOf(m.home)) < 6.0;
+            case "fendecume" -> m.home == null || m.position().distanceTo(Vec3.atCenterOf(m.home)) < 10.0;
             default -> true;
         };
         if (!place) {

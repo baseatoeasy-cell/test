@@ -1939,8 +1939,10 @@ public final class SkyShots {
                 c.finalizeSpawn(moon, moon.getCurrentDifficultyAt(c.blockPosition()), net.minecraft.world.entity.MobSpawnType.COMMAND, null, null);
                 c.home = c.blockPosition();
                 c.setPersistenceRequired();
-                moon.addFreshEntity(c);
+                boolean added = moon.addFreshEntity(c);
                 calm[0] = c;
+                log("census peaceful dragon added: " + added + ", removed " + c.isRemoved() + ", in the level " + (moon.getEntity(c.getUUID()) != null)
+                        + ", #" + c.getId());
                 sp.setGameMode(GameType.SURVIVAL);
                 sp.getAbilities().flying = false;
                 sp.onUpdateAbilities();
@@ -1952,7 +1954,18 @@ public final class SkyShots {
                 watchClips = true;
                 log("census peaceful dragon placed at " + c.blockPosition().toShortString() + ", the player at " + sp.blockPosition().toShortString());
             });
-            return 100;
+            return 20;
+        });
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerPlayer sp = server.getPlayerList().getPlayers().get(0);
+                for (var d : sp.level().getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class, sp.getBoundingBox().inflate(200),
+                        e -> e.species().id.equals("dragon_de_jade"))) {
+                    log("census dragons around after 1 s: #" + d.getId() + " at " + d.blockPosition().toShortString() + String.format(" (%.1f from the player)", d.distanceTo(sp))
+                            + ", clip " + d.clip() + ", airborne " + d.airborne() + ", alive " + d.isAlive());
+                }
+            });
+            return 80;
         });
         STEPS.add(mc2 -> {
             server.executeBlocking(() -> {
@@ -2573,7 +2586,7 @@ public final class SkyShots {
                 }
                 CLIPS_SEEN.clear();
             });
-            return 600;
+            return 1400;
         });
         STEPS.add(mc2 -> {
             server.executeBlocking(() -> {
@@ -2583,7 +2596,7 @@ public final class SkyShots {
                     var st = moon.getBlockState(new BlockPos(bx + i, by, bz + 1));
                     ages.append(st.hasProperty(net.minecraft.world.level.block.CropBlock.AGE) ? String.valueOf(st.getValue(net.minecraft.world.level.block.CropBlock.AGE)) : st.toString()).append(' ');
                 }
-                log("terraces picore on the ripe field, 30 s: ages " + ages + "(7 untouched, 6 pecked; one a plot every 60 s)");
+                log("terraces picore on the ripe field, 70 s: ages " + ages + "(7 untouched, 6 pecked; a meal every 30 to 60 s, one a plot every 60 s)");
                 clipsLog("terraces picore clips (field)", "picore_lune");
                 watchClips = false;
                 command(server, String.format("kill @e[type=!player,x=%d,y=%d,z=%d,distance=..30]", bx, by, bz));
