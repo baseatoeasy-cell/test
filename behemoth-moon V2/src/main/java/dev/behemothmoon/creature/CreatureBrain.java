@@ -1324,11 +1324,28 @@ public final class CreatureBrain {
         private int exitIdx;
         private long exitAt;
         private boolean exiting;
+        /** v2.23.0 - in the open, no way on foot to what it chases (CI: landed at its tunnel's mouth, it idled 15 blocks
+         *  from its attacker): it flies there. */
+        private boolean flyingTo;
+        private long flyAt;
+        private int noWay;
 
         @Override
         public boolean canUse() {
             LivingEntity t = m.getTarget();
-            return t != null && t.isAlive() && (!m.airborne() || exiting) && !(t instanceof Player p && (p.isCreative() || p.isSpectator()));
+            return t != null && t.isAlive() && (!m.airborne() || exiting || flyingTo) && !(t instanceof Player p && (p.isCreative() || p.isSpectator()));
+        }
+
+        private void endFlight() {
+            if (flyingTo) {
+                flyingTo = false;
+                m.setAirborne(false);
+                m.flying = false;
+                m.motion = null;
+                if (m.species().has("atterrit")) {
+                    m.play("atterrit", false);
+                }
+            }
         }
 
         private boolean underground() {
@@ -1412,6 +1429,8 @@ public final class CreatureBrain {
         @Override
         public void stop() {
             endExit();
+            endFlight();
+            noWay = 0;
             exit = null;
             m.setTarget(null);
             attack = "";
@@ -1479,6 +1498,17 @@ public final class CreatureBrain {
                 endExit();
                 exit = null;
             }
+            if (flyingTo) {
+                // over the obstacle, it lands by its prey (or gives up the flight after 10 s)
+                double h = new Vec3(t.getX() - m.getX(), 0.0, t.getZ() - m.getZ()).length();
+                m.motion = m.species().has("vol") ? "vol" : null;
+                m.steer(t.position().add(0.0, h > 6.0 ? 3.0 : 0.5, 0.0), 6.0, 20.0F);
+                if (h < 4.0 || now - flyAt > 200) {
+                    endFlight();
+                    noWay = 0;
+                }
+                return;
+            }
             if (cooldown > 0) {
                 cooldown--;
             }
@@ -1509,7 +1539,20 @@ public final class CreatureBrain {
             }
             if (d > 4.5 || !m.hasLineOfSight(t)) {
                 if (m.getNavigation().isDone() || now % 20 < 2) {
-                    m.getNavigation().moveTo(t, m.walkModifier() * 1.6);
+                    boolean ok = m.getNavigation().moveTo(t, m.walkModifier() * 1.6);
+                    var path = m.getNavigation().getPath();
+                    noWay = ok && path != null && path.canReach() ? 0 : noWay + 1;
+                }
+                // no way on foot for 2 s, under the open sky: it takes off and flies to it
+                if (noWay >= 2 && !underground() && !m.busy()) {
+                    m.getNavigation().stop();
+                    flyingTo = true;
+                    flyAt = now;
+                    m.setAirborne(true);
+                    m.flying = true;
+                    if (m.species().has("decolle")) {
+                        m.play("decolle", false);
+                    }
                 }
             } else {
                 m.getNavigation().stop();

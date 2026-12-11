@@ -668,6 +668,26 @@ for _k, _fr, _en in (
         ("kraken_des_profondeurs_spawn_egg", " Mort, il laisse un Tendon abyssal.", " Dead, it leaves an Abyssal Tendon.")):
     JEI[_k] = (JEI[_k][0] + _fr, JEI[_k][1] + _en)
 
+# v2.23.0 - the Behemoth's beasts in the Mers de Regolithe
+JEI.update({
+    "behemoth_stalker_spawn_egg": (
+        "Traqueur du Béhémoth : une bête de la Lune Béhémoth (60 PV avant le bonus de niveau).|"
+        "Dans les Mers de Régolithe, il vient la nuit sur les îles, en meute de 2 ou 3 : la meute apparaît à 20-40 blocs et traque le joueur pour qui elle est venue. À l'aube, les Traqueurs hors de vue repartent.",
+        "Behemoth Stalker: a beast of the Behemoth Moon (60 HP before the level bonus).|"
+        "In the Mers de Regolithe it comes at night onto the islands, in packs of 2 or 3: the pack appears 20 to 40 blocks away and tracks the player it came for. At dawn, the Stalkers out of sight leave."),
+    "behemoth_ravager_spawn_egg": (
+        "Ravageur du Béhémoth : le boss de la Lune Béhémoth (220 PV).|"
+        "Dans les Mers de Régolithe, il vient rarement la nuit sur les îles (une fois sur six à la place d'une meute de Traqueurs) et traque le joueur. À l'aube, hors de vue, il repart.",
+        "Behemoth Ravager: the Behemoth Moon's boss (220 HP).|"
+        "In the Mers de Regolithe it rarely comes at night onto the islands (one time in six instead of a pack of Stalkers) and tracks the player. At dawn, out of sight, it leaves."),
+    "behemoth_burrower_spawn_egg": (
+        "Fouisseur du Béhémoth : dans les Mers de Régolithe, il vit dans les grottes des îles (jusqu'à 3 autour de vous) ; cassé, il se divise en fragments.",
+        "Behemoth Burrower: in the Mers de Regolithe it lives in the islands' caves (up to 3 around you); broken, it splits into fragments."),
+    "behemoth_deep_burrower_spawn_egg": (
+        "Fouisseur profond du Béhémoth : dans les grottes profondes des Mers de Régolithe (sous y 0), un seul à la fois autour de vous (125 PV).",
+        "Behemoth Deep Burrower: in the deep caves of the Mers de Regolithe (below y 0), one at a time around you (125 HP)."),
+})
+
 
 def lang():
     keys_fr, keys_en = {}, {}

@@ -1216,5 +1216,11 @@
   "jei.behemothmoon.info.gobie_des_greves_cru.2": "Shore (within 8 blocks of a shore, 1 to 4 blocks of water): goby 65, herring 25, sculpin 10. Reef (a regolith or opal coral within 4 blocks): sculpin 45, herring 30, goby 20, sailray 5.",
   "jei.behemothmoon.info.gobie_des_greves_cru.3": "Open sea (5 blocks of water or more, no shore within 6 blocks): herring 50, darter 50. Wake (a Pilgrim swimming, a Sailray hunting or a school of Darters fleeing within 10 blocks): herring 25, darter 75. An isolated pool keeps the ordinary fishing.",
   "jei.behemothmoon.info.gobie_des_greves_cru.4": "Cooked goby: 6 hunger points and 20 seconds of speed.",
-  "jei.behemothmoon.info.voile_de_traversee.2": "A turn, a knock, leaving the water or letting go of the forward key brings it down in 1 second. Crouching, shears: you take it back; the broken boat gives it back."
+  "jei.behemothmoon.info.voile_de_traversee.2": "A turn, a knock, leaving the water or letting go of the forward key brings it down in 1 second. Crouching, shears: you take it back; the broken boat gives it back.",
+  "jei.behemothmoon.info.behemoth_stalker_spawn_egg": "Behemoth Stalker: a beast of the Behemoth Moon (60 HP before the level bonus).",
+  "jei.behemothmoon.info.behemoth_stalker_spawn_egg.2": "In the Mers de Regolithe it comes at night onto the islands, in packs of 2 or 3: the pack appears 20 to 40 blocks away and tracks the player it came for. At dawn, the Stalkers out of sight leave.",
+  "jei.behemothmoon.info.behemoth_ravager_spawn_egg": "Behemoth Ravager: the Behemoth Moon's boss (220 HP).",
+  "jei.behemothmoon.info.behemoth_ravager_spawn_egg.2": "In the Mers de Regolithe it rarely comes at night onto the islands (one time in six instead of a pack of Stalkers) and tracks the player. At dawn, out of sight, it leaves.",
+  "jei.behemothmoon.info.behemoth_burrower_spawn_egg": "Behemoth Burrower: in the Mers de Regolithe it lives in the islands' caves (up to 3 around you); broken, it splits into fragments.",
+  "jei.behemothmoon.info.behemoth_deep_burrower_spawn_egg": "Behemoth Deep Burrower: in the deep caves of the Mers de Regolithe (below y 0), one at a time around you (125 HP)."
 }

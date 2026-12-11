@@ -1216,5 +1216,11 @@
   "jei.behemothmoon.info.gobie_des_greves_cru.2": "Grève (8 blocs ou moins d'une rive, 1 à 4 blocs d'eau) : gobie 65, hareng 25, chabot 10. Récif (un corail de régolithe ou d'opale à 4 blocs) : chabot 45, hareng 30, gobie 20, voilier 5.",
   "jei.behemothmoon.info.gobie_des_greves_cru.3": "Large (5 blocs d'eau ou plus, aucune rive à moins de 6 blocs) : hareng 50, fusant 50. Sillage (un Pèlerin qui nage, un Voilier en chasse ou un banc de Fusants en fuite à 10 blocs) : hareng 25, fusant 75. Une mare isolée garde la pêche ordinaire.",
   "jei.behemothmoon.info.gobie_des_greves_cru.4": "Gobie cuit : 6 points de faim et 20 secondes de vitesse.",
-  "jei.behemothmoon.info.voile_de_traversee.2": "Un virage, un choc, la sortie de l'eau ou le relâchement de la touche avancer la font retomber en 1 seconde. Accroupi, cisailles : on la reprend ; la barque cassée la rend."
+  "jei.behemothmoon.info.voile_de_traversee.2": "Un virage, un choc, la sortie de l'eau ou le relâchement de la touche avancer la font retomber en 1 seconde. Accroupi, cisailles : on la reprend ; la barque cassée la rend.",
+  "jei.behemothmoon.info.behemoth_stalker_spawn_egg": "Traqueur du Béhémoth : une bête de la Lune Béhémoth (60 PV avant le bonus de niveau).",
+  "jei.behemothmoon.info.behemoth_stalker_spawn_egg.2": "Dans les Mers de Régolithe, il vient la nuit sur les îles, en meute de 2 ou 3 : la meute apparaît à 20-40 blocs et traque le joueur pour qui elle est venue. À l'aube, les Traqueurs hors de vue repartent.",
+  "jei.behemothmoon.info.behemoth_ravager_spawn_egg": "Ravageur du Béhémoth : le boss de la Lune Béhémoth (220 PV).",
+  "jei.behemothmoon.info.behemoth_ravager_spawn_egg.2": "Dans les Mers de Régolithe, il vient rarement la nuit sur les îles (une fois sur six à la place d'une meute de Traqueurs) et traque le joueur. À l'aube, hors de vue, il repart.",
+  "jei.behemothmoon.info.behemoth_burrower_spawn_egg": "Fouisseur du Béhémoth : dans les Mers de Régolithe, il vit dans les grottes des îles (jusqu'à 3 autour de vous) ; cassé, il se divise en fragments.",
+  "jei.behemothmoon.info.behemoth_deep_burrower_spawn_egg": "Fouisseur profond du Béhémoth : dans les grottes profondes des Mers de Régolithe (sous y 0), un seul à la fois autour de vous (125 PV)."
 }

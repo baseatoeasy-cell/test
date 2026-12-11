@@ -1923,7 +1923,7 @@ public final class SkyShots {
             });
             return 1;
         });
-        for (int k = 1; k <= 4; k++) {
+        for (int k = 1; k <= 6; k++) {
             int kk = k;
             STEPS.add(mc2 -> {
                 if (den[0] != null) {

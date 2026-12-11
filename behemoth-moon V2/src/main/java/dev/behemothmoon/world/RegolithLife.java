@@ -38,6 +38,7 @@ public final class RegolithLife {
                 || level.getGameTime() % 100 != 61 || !level.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_DOMOBSPAWNING)) {
             return;
         }
+        dawn(level);
         for (ServerPlayer player : level.players()) {
             if (player.isSpectator() || !level.getBiome(player.blockPosition()).is(Behemoon.REGOLITH_SEAS)) {
                 continue;
@@ -133,8 +134,10 @@ public final class RegolithLife {
         if (around(level, p.blockPosition(), id, wolves ? 96 : 64) >= (wolves ? 3 : 1)) {
             return;
         }
-        for (int t = 0; t < 16; t++) {
-            BlockPos c = column(p, r, 24, 48);
+        // v2.23.0 (CI: 0 or 1 Stalker in 90 s by night - spawned 24 to 48 blocks off, most of them on the water or gone
+        // before they found anyone): 20 to 40 blocks off, 32 tries, and the pack tracks the player it came for
+        for (int t = 0; t < 32; t++) {
+            BlockPos c = column(p, r, 20, 40);
             if (!seas(level, c)) {
                 continue;
             }
@@ -501,26 +504,58 @@ public final class RegolithLife {
                         continue;
                     }
                 }
-                mob(level, type, q, r);
+                var mob = mob(level, type, q, r);
+                if (mob != null) {
+                    // the night's beasts track the player they came for, and leave at dawn (dusk())
+                    mob.getPersistentData().putBoolean(NIGHT_TAG, true);
+                    mob.setPersistenceRequired();
+                    if (!p.isCreative() && !p.isSpectator()) {
+                        mob.setTarget(p);
+                    }
+                }
             }
             return;
         }
     }
 
-    private static void mob(ServerLevel level, EntityType<?> type, BlockPos at, RandomSource r) {
+    static final String NIGHT_TAG = "behemothmoon_regolith_night";
+
+    /** v2.23.0 - by day, the night's Stalkers and Ravagers out of everyone's sight are gone (they came for the night). */
+    private static void dawn(ServerLevel level) {
+        if (night(level)) {
+            return;
+        }
+        for (ServerPlayer p : level.players()) {
+            for (var e : level.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(160), e -> e.getPersistentData().getBoolean(NIGHT_TAG))) {
+                boolean seen = false;
+                for (ServerPlayer o : level.players()) {
+                    if (o.distanceToSqr(e) < 32 * 32) {
+                        seen = true;
+                        break;
+                    }
+                }
+                if (!seen) {
+                    e.discard();
+                }
+            }
+        }
+    }
+
+    private static net.minecraft.world.entity.Mob mob(ServerLevel level, EntityType<?> type, BlockPos at, RandomSource r) {
         var e = type.create(level);
         if (!(e instanceof net.minecraft.world.entity.Mob mob)) {
             if (e != null) {
                 e.discard();
             }
-            return;
+            return null;
         }
         mob.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, r.nextFloat() * 360.0F, 0.0F);
         if (!level.noCollision(mob)) {
             mob.discard();
-            return;
+            return null;
         }
         mob.finalizeSpawn(level, level.getCurrentDifficultyAt(at), MobSpawnType.NATURAL, null, null);
         level.addFreshEntity(mob);
+        return mob;
     }
 }
