@@ -1526,6 +1526,9 @@ public final class CreatureBrain {
                 yaw = m.yawTo(t.position());
                 start = now;
                 hitZones.clear();
+                // v2.23.0 (CI: only its first bite of a fight ever hurt - the flag was reset at time < 0.05 s, and the
+                // first tick of an attack is already at 0.05 s): a new bite, a new contact
+                bitten = false;
                 m.getNavigation().stop();
                 m.perform(0, yaw, attack);
                 if (attack.equals("colonnes-cristal")) {
@@ -1627,9 +1630,6 @@ public final class CreatureBrain {
         private boolean bitten;
 
         private void bite(ServerLevel level, float time, LivingEntity target) {
-            if (time < 0.05F) {
-                bitten = false;
-            }
             if (bitten || time < 0.52F) {
                 return;
             }
