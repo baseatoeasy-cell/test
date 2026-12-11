@@ -583,8 +583,8 @@ JEI.update({
         "Crescent Feeder: right-click with spray rye seeds (up to 4); it looks filled from the first one.|"
         "A Moonpecker within 8 blocks comes to perch on it and pecks: one seed each peck, two pecks a visit, a visit every 30 to 60 seconds. Feeding there, it leaves a Lilac Feather every 6 minutes. Broken, it gives its seeds back."),
     "balise_de_plongee": (
-        "Balise de plongée : une lanterne de nacre qui éclaire (7) et se pose sous l'eau. Elle envoie une colonne de bulles jusqu'à la surface et la marque de remous lumineux : on retrouve de loin son point de plongée.",
-        "Diving Beacon: a pearl lantern that gives light (7) and can be placed under water. It sends a column of bubbles up to the surface and marks it with glowing ripples: you find your diving spot again from afar."),
+        "Balise de plongée : une lanterne de nacre qui éclaire (7) et se pose sous l'eau. Elle envoie une colonne de bulles jusqu'à la surface et la marque de remous lumineux et d'un fil de lumière qui s'élève : on retrouve de loin son point de plongée, de jour comme de nuit.",
+        "Diving Beacon: a pearl lantern that gives light (7) and can be placed under water. It sends a column of bubbles up to the surface and marks it with glowing ripples and a rising thread of light: you find your diving spot again from afar, by day and by night."),
     "gobie_des_greves_cru": (
         "La pêche dans les Mers de Régolithe : une canne ordinaire, le lieu du flotteur décide du poisson.|"
         "Grève (8 blocs ou moins d'une rive, 1 à 4 blocs d'eau) : gobie 65, hareng 25, chabot 10. Récif (un corail de régolithe ou d'opale à 4 blocs) : chabot 45, hareng 30, gobie 20, voilier 5.|"

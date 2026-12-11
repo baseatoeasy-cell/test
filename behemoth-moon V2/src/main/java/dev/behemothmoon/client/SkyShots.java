@@ -1913,7 +1913,16 @@ public final class SkyShots {
             return shot(mc2, "census_den_exit");
         });
         // v2.22.1 - the Vale is peaceful: a dragon in the open, a player standing 9 blocks away; then the bite
+        // (CI 2.23.0: the dragon object made by the test was replaced in the world by another one - the live one is
+        // looked up near the player at each step)
         dev.behemothmoon.creature.BehemoonCreature[] calm = {null};
+        java.util.function.Supplier<dev.behemothmoon.creature.BehemoonCreature> liveDragon = () -> {
+            ServerPlayer sp = server.getPlayerList().getPlayers().get(0);
+            var d = sp.level().getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class, sp.getBoundingBox().inflate(40),
+                    e -> e.species().id.equals("dragon_de_jade") && e.isAlive());
+            d.sort(java.util.Comparator.comparingDouble(e -> e.distanceToSqr(sp)));
+            return d.isEmpty() ? null : d.get(0);
+        };
         STEPS.add(mc2 -> {
             server.executeBlocking(() -> {
                 ServerLevel moon = server.getLevel(Behemoon.LEVEL);
@@ -1948,8 +1957,9 @@ public final class SkyShots {
         STEPS.add(mc2 -> {
             server.executeBlocking(() -> {
                 ServerPlayer sp = server.getPlayerList().getPlayers().get(0);
-                var c = calm[0];
-                log("census peaceful dragon, a player 9 blocks away for 5 s: alive " + (c != null && c.isAlive()) + ", target " + (c != null && c.getTarget() == sp)
+                var c = liveDragon.get();
+                calm[0] = c;
+                log("census peaceful dragon, a player 9 blocks away for 5 s: dragon " + (c == null ? "none" : "#" + c.getId()) + ", target " + (c != null && c.getTarget() == sp)
                         + ", clip " + (c == null ? "-" : c.clip()) + ", at " + (c == null ? "-" : c.blockPosition().toShortString()) + String.format(", distance %.1f", c == null ? -1.0F : c.distanceTo(sp)));
             });
             return 200;
@@ -1957,7 +1967,8 @@ public final class SkyShots {
         STEPS.add(mc2 -> {
             server.executeBlocking(() -> {
                 ServerPlayer sp = server.getPlayerList().getPlayers().get(0);
-                var c = calm[0];
+                var c = liveDragon.get();
+                calm[0] = c;
                 log("census peaceful dragon, the player stayed 15 s: target " + (c != null && c.getTarget() == sp) + ", clip " + (c == null ? "-" : c.clip())
                         + String.format(", distance %.1f", c == null ? -1.0F : c.distanceTo(sp)) + ", sounds " + HEARD.keySet().stream().filter(k -> k.contains("dragon")).toList());
                 if (c != null && c.isAlive()) {
@@ -1974,7 +1985,7 @@ public final class SkyShots {
         STEPS.add(mc2 -> {
             server.executeBlocking(() -> {
                 ServerPlayer sp = server.getPlayerList().getPlayers().get(0);
-                var c = calm[0];
+                var c = liveDragon.get();
                 log("census dragon bite: " + HEARD.entrySet().stream().filter(e -> e.getKey().contains("player hurt")).toList() + ", player hp "
                         + Math.round(sp.getHealth()) + "/" + Math.round(sp.getMaxHealth()) + ", clips " + (c == null ? "-" : c.clip())
                         + String.format(", distance %.1f", c == null ? -1.0F : c.distanceTo(sp)));
@@ -2367,9 +2378,10 @@ public final class SkyShots {
     private static void terraces(Minecraft mc) {
         MinecraftServer server = mc.getSingleplayerServer();
         Vec3 site = SITES[1];
-        int bx = (int) Math.floor(site.x), bz = (int) Math.floor(site.z), by = 150;
+        int bx = (int) Math.floor(site.x), bz = (int) Math.floor(site.z), by = 120; // under the clouds (CI: at 150 the camera was in them)
         BlockPos[] deep = {null}, shallow = {null}, reefAt = {null};
         net.minecraft.world.entity.Entity[] boat = {null};
+        dev.behemothmoon.creature.BehemoonCreature[] pair = {null, null};
         double[] run = new double[4];
         server.executeBlocking(() -> {
             ServerLevel moon = server.getLevel(Behemoon.LEVEL);
@@ -2390,7 +2402,7 @@ public final class SkyShots {
                     if (!moon.getFluidState(new BlockPos(cx, top, cz)).is(net.minecraft.tags.FluidTags.WATER)) {
                         continue;
                     }
-                    for (BlockPos q : BlockPos.betweenClosed(new BlockPos(cx - 2, top - 8, cz - 2), new BlockPos(cx + 2, top, cz + 2))) {
+                    for (BlockPos q : BlockPos.betweenClosed(new BlockPos(cx - 2, top - 5, cz - 2), new BlockPos(cx + 2, top, cz + 2))) {
                         if (moon.getBlockState(q).is(dev.behemothmoon.registry.RegolithFarm.REEFS)) {
                             reefAt[0] = new BlockPos(cx, top, cz);
                             break;
@@ -2584,8 +2596,20 @@ public final class SkyShots {
                 var r1 = a.interact(p, net.minecraft.world.InteractionHand.MAIN_HAND);
                 var r2 = b.interact(p, net.minecraft.world.InteractionHand.MAIN_HAND);
                 log("terraces sautefailles fed: " + r1 + " " + r2 + ", fodder left " + p.getMainHandItem().getCount());
+                pair[0] = a;
+                pair[1] = b;
             });
-            return 300;
+            return 100;
+        });
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                var a = pair[0];
+                var b = pair[1];
+                if (a != null && b != null) {
+                    log(String.format("terraces pair after 5 s: partners %s/%s, distance %.1f, clips %s/%s", a.partner != null, b.partner != null, a.distanceTo(b), a.clip(), b.clip()));
+                }
+            });
+            return 200;
         });
         STEPS.add(mc2 -> {
             server.executeBlocking(() -> {
@@ -2784,6 +2808,38 @@ public final class SkyShots {
                 ServerLevel moon = server.getLevel(Behemoon.LEVEL);
                 ServerPlayer p = sp(server);
                 var table = server.getLootData().getLootTable(net.minecraft.world.level.storage.loot.BuiltInLootTables.FISHING);
+                var hook0 = new net.minecraft.world.entity.projectile.FishingHook(p, moon, 0, 0);
+                if (deep[0] != null) {
+                    Vec3 o = Vec3.atCenterOf(deep[0]);
+                    var near = moon.getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class, new net.minecraft.world.phys.AABB(o, o).inflate(10), e -> e.isAlive());
+                    var fus = near.stream().filter(e -> e.species().id.equals("fusant_amethyste")).toList();
+                    var sail = near.stream().filter(e -> e.species().id.equals("voilier_des_brisants")).findFirst().orElse(null);
+                    log("terraces deep spot, quiet: " + dev.behemothmoon.farm.RegolithFishingModifier.spot(moon, o));
+                    if (sail != null && !fus.isEmpty()) {
+                        sail.hunting = fus.get(0);
+                        log("terraces deep spot, a Voilier hunting the Fusants within 10 blocks: " + dev.behemothmoon.farm.RegolithFishingModifier.spot(moon, o));
+                        sail.hunting = null;
+                        sail.discard();
+                    }
+                    int before = fus.size();
+                    int taken = 0;
+                    for (int i = 0; i < 40; i++) {
+                        var params = new net.minecraft.world.level.storage.loot.LootParams.Builder(moon)
+                                .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN, o)
+                                .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.TOOL, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.FISHING_ROD))
+                                .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.THIS_ENTITY, hook0)
+                                .create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.FISHING);
+                        for (var it : table.getRandomItems(params)) {
+                            if (it.is(dev.behemothmoon.registry.RegolithFarm.FUSANT_CRU.get())) {
+                                taken++;
+                            }
+                        }
+                    }
+                    int left = moon.getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class, new net.minecraft.world.phys.AABB(o, o).inflate(12),
+                            e -> e.species().id.equals("fusant_amethyste") && e.isAlive()).size();
+                    log("terraces real fusants: " + before + " swimming within 10 blocks, " + taken + " fusants caught, " + left + " left in the water");
+                }
+                hook0.discard();
                 java.util.List<Object[]> spots = new java.util.ArrayList<>();
                 if (reefAt[0] != null) {
                     spots.add(new Object[]{"reef", Vec3.atCenterOf(reefAt[0])});
@@ -2835,7 +2891,7 @@ public final class SkyShots {
                             .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.THIS_ENTITY, hook)
                             .create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.FISHING);
                     for (var it : table.getRandomItems(params)) {
-                        if (it.is(net.minecraft.tags.ItemTags.FISHES)) {
+                        if (it.is(dev.behemothmoon.registry.RegolithFarm.RAW_FISH)) {
                             fish++;
                         }
                         if (it.is(dev.behemothmoon.registry.RegolithFarm.VOILIER_CRU.get())) {
@@ -2846,36 +2902,6 @@ public final class SkyShots {
                 log("terraces bait at the reef: baits left " + p.getOffhandItem().getCount() + "/64 after " + fish + " fish, voiliers " + voiliers);
                 p.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND, net.minecraft.world.item.ItemStack.EMPTY);
                 p.setGameMode(GameType.CREATIVE);
-                if (deep[0] != null) {
-                    Vec3 o = Vec3.atCenterOf(deep[0]);
-                    var near = moon.getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class, new net.minecraft.world.phys.AABB(o, o).inflate(10), e -> e.isAlive());
-                    var fus = near.stream().filter(e -> e.species().id.equals("fusant_amethyste")).toList();
-                    var sail = near.stream().filter(e -> e.species().id.equals("voilier_des_brisants")).findFirst().orElse(null);
-                    log("terraces deep spot, quiet: " + dev.behemothmoon.farm.RegolithFishingModifier.spot(moon, o));
-                    if (sail != null && !fus.isEmpty()) {
-                        sail.hunting = fus.get(0);
-                        log("terraces deep spot, a Voilier hunting the Fusants within 10 blocks: " + dev.behemothmoon.farm.RegolithFishingModifier.spot(moon, o));
-                        sail.hunting = null;
-                        sail.discard();
-                    }
-                    int before = fus.size();
-                    int taken = 0;
-                    for (int i = 0; i < 40; i++) {
-                        var params = new net.minecraft.world.level.storage.loot.LootParams.Builder(moon)
-                                .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN, o)
-                                .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.TOOL, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.FISHING_ROD))
-                                .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.THIS_ENTITY, hook)
-                                .create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.FISHING);
-                        for (var it : table.getRandomItems(params)) {
-                            if (it.is(dev.behemothmoon.registry.RegolithFarm.FUSANT_CRU.get())) {
-                                taken++;
-                            }
-                        }
-                    }
-                    int left = moon.getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class, new net.minecraft.world.phys.AABB(o, o).inflate(12),
-                            e -> e.species().id.equals("fusant_amethyste") && e.isAlive()).size();
-                    log("terraces real fusants: " + before + " swimming within 10 blocks, " + taken + " fusants caught, " + left + " left in the water");
-                }
                 hook.discard();
             });
             return 20;
@@ -2930,6 +2956,7 @@ public final class SkyShots {
                 if (mc2.player != null && mc2.player.getVehicle() != null) {
                     run[0] = mc2.player.getVehicle().getZ();
                     run[1] = mc2.level.getGameTime();
+                    return 80;
                 } else {
                     log("terraces boat after 6 s: the player is not in the boat (client " + (mc2.player == null ? "-" : mc2.player.position()) + ", server vehicle "
                             + sp(server).getVehicle() + ", boat " + (boat[0] == null ? "-" : boat[0].position() + " alive " + boat[0].isAlive()) + ")");
@@ -2940,7 +2967,8 @@ public final class SkyShots {
                 if (mc2.player != null && mc2.player.getVehicle() instanceof dev.behemothmoon.entity.MoonBoat b) {
                     double v = (b.getZ() - run[0]) / Math.max(1, mc2.level.getGameTime() - run[1]);
                     run[2 + ps] = v;
-                    log(String.format("terraces boat %s: %.4f blocks a tick (wind %.2f, sail %s)", ps == 0 ? "without a sail" : "with the sail", v, b.wind, b.hasSail())
+                    log(String.format("terraces boat %s: %.4f blocks a tick over %d ticks, now %.4f (wind %.2f, sail %s)", ps == 0 ? "without a sail" : "with the sail", v,
+                            mc2.level.getGameTime() - (long) run[1], b.getDeltaMovement().horizontalDistance(), b.wind, b.hasSail())
                             + (ps == 1 ? String.format(", ratio %.3f (expected about 1.12)", v / Math.max(1.0E-4, run[2])) : ""));
                 }
                 if (ps == 1) {

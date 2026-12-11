@@ -65,6 +65,7 @@ public final class RegolithBrain {
         switch (id) {
             case "picore_lune" -> goals.addGoal(1, new PerchFlightGoal(m));
             case "sautefaille_du_croissant" -> {
+                goals.addGoal(2, new LoveGoal(m)); // v2.23.0: two fed adults come together
                 goals.addGoal(3, new CreatureBrain.TemptGoal(m)); // v2.23.0: the Fourrage des iles
                 goals.addGoal(4, new CreatureBrain.HerdGoal(m));
             }
@@ -165,6 +166,63 @@ public final class RegolithBrain {
 
     static Player near(BehemoonCreature m, double r) {
         return CreatureBrain.player(m, r);
+    }
+
+    // ------------------------------------------------------------------ Sautefaille
+
+    /**
+     * v2.23.0 - two Sautefailles in love (Fourrage des iles) walk to each other and stay side by side; the young is born
+     * by RegolithGoods.tickSautefaille after 3 s together (CI 2.23.0: moved only when nothing else drove them, the pair
+     * never met).
+     */
+    static final class LoveGoal extends Goal {
+        private final BehemoonCreature m;
+
+        LoveGoal(BehemoonCreature m) {
+            this.m = m;
+            setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
+        }
+
+        private BehemoonCreature partner() {
+            return m.partner != null && m.level() instanceof net.minecraft.server.level.ServerLevel l
+                    && l.getEntity(m.partner) instanceof BehemoonCreature c && c.isAlive() ? c : null;
+        }
+
+        @Override
+        public boolean canUse() {
+            return !m.baby() && m.partner != null && m.level().getGameTime() <= m.loveUntil && !m.fleeing && m.getTarget() == null && partner() != null;
+        }
+
+        @Override
+        public void start() {
+            m.stopActions();
+        }
+
+        @Override
+        public void stop() {
+            m.getNavigation().stop();
+        }
+
+        @Override
+        public boolean requiresUpdateEveryTick() {
+            return true;
+        }
+
+        @Override
+        public void tick() {
+            BehemoonCreature o = partner();
+            if (o == null) {
+                return;
+            }
+            m.getLookControl().setLookAt(o, 30.0F, 30.0F);
+            if (m.distanceTo(o) > 2.2F) {
+                if (m.getNavigation().isDone() || m.level().getGameTime() % 10 == 0) {
+                    m.getNavigation().moveTo(o, m.walkModifier());
+                }
+            } else {
+                m.getNavigation().stop();
+            }
+        }
     }
 
     // ------------------------------------------------------------------ Picore-lune

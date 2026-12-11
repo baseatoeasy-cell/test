@@ -195,14 +195,9 @@ public final class RegolithGoods {
             return;
         }
         if (m.distanceTo(o) > 3.0) {
-            m.pairSince = 0L;
-            if (!m.busy() && !m.fleeing && (m.getNavigation().isDone() || now % 40 == 0)) {
-                m.getNavigation().moveTo(o, m.walkModifier());
-            }
+            m.pairSince = 0L; // RegolithBrain.LoveGoal brings them together
             return;
         }
-        m.getNavigation().stop();
-        m.getLookControl().setLookAt(o, 30.0F, 30.0F);
         if (m.pairSince == 0L) {
             m.pairSince = now;
         }

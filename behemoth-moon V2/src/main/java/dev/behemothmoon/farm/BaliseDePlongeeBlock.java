@@ -88,7 +88,12 @@ public class BaliseDePlongeeBlock extends Block implements SimpleWaterloggedBloc
             }
             if (random.nextInt(3) == 0) {
                 level.addParticle(ParticleTypes.SPLASH, pos.getX() + 0.5, y + 0.1, pos.getZ() + 0.5, 0.0, 0.1, 0.0);
-                level.addParticle(ParticleTypes.GLOW, pos.getX() + 0.5 + random.nextGaussian() * 0.3, y + 0.2, pos.getZ() + 0.5 + random.nextGaussian() * 0.3, 0.0, 0.02, 0.0);
+            }
+            // glowing ripples and a thin wisp of light rising over the spot: seen from the boat, day and night
+            level.addParticle(ParticleTypes.GLOW, pos.getX() + 0.5 + random.nextGaussian() * 0.35, y + 0.1, pos.getZ() + 0.5 + random.nextGaussian() * 0.35, 0.0, 0.015, 0.0);
+            if (random.nextBoolean()) {
+                level.addParticle(ParticleTypes.END_ROD, pos.getX() + 0.5 + random.nextGaussian() * 0.12, y + 0.15, pos.getZ() + 0.5 + random.nextGaussian() * 0.12,
+                        0.0, 0.045 + random.nextDouble() * 0.02, 0.0);
             }
         }
     }

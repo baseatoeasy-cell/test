@@ -71,7 +71,7 @@ public class MoonBoat extends Boat {
 
     /**
      * The sail, where the boat is driven (the pilot's game): straight ahead on the water for 3 s, the wind fills it and
-     * adds up to 12 % to the top speed (0.36 to 0.40 blocks a tick); a turn, a knock, leaving the water or letting go
+     * adds up to 12 % to the top speed (0.40 to 0.448 blocks a tick); a turn, a knock, leaving the water or letting go
      * of the forward key takes it back to nothing in 1 s.
      */
     @Override
@@ -99,9 +99,10 @@ public class MoonBoat extends Boat {
             wind = Math.max(0.0F, wind - 1.0F / SAIL_FADE);
         }
         if (wind > 0.0F && straight) {
-            // the boat's terminal speed is 9 x its push (0.04): the sail adds 12 % of it
+            // the boat's top speed on water is 0.40 a tick (its 0.04 push under the water's 0.9 friction); a push added
+            // after the move counts 0.9 x 10: 0.40 x 12 % / 9 = 0.00533 a tick makes the 12 %
             float a = getYRot() * ((float) Math.PI / 180.0F);
-            double push = 0.04 * SAIL_BONUS * wind;
+            double push = 0.40 * SAIL_BONUS / 9.0 * wind;
             setDeltaMovement(getDeltaMovement().add(-Mth.sin(a) * push, 0.0, Mth.cos(a) * push));
         }
     }
