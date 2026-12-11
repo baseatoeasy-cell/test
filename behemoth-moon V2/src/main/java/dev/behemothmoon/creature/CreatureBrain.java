@@ -1499,11 +1499,11 @@ public final class CreatureBrain {
                 exit = null;
             }
             if (flyingTo) {
-                // over the obstacle, it lands by its prey (or gives up the flight after 10 s)
+                // over the obstacle, it lands by its prey (its body's reach from it; it gives up the flight after 6 s)
                 double h = new Vec3(t.getX() - m.getX(), 0.0, t.getZ() - m.getZ()).length();
                 m.motion = m.species().has("vol") ? "vol" : null;
                 m.steer(t.position().add(0.0, h > 6.0 ? 3.0 : 0.5, 0.0), 6.0, 20.0F);
-                if (h < 4.0 || now - flyAt > 200) {
+                if (h < 4.0 + m.getBbWidth() * 0.5 || now - flyAt > 120) {
                     endFlight();
                     noWay = 0;
                 }
