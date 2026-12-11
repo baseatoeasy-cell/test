@@ -1,0 +1,200 @@
+[18:22:59] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:caniac' not found (mod not installed or wrong id) - skipped.
+[18:22:59] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:licowitch' not found (mod not installed or wrong id) - skipped.
+[18:22:59] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:forsaken' not found (mod not installed or wrong id) - skipped.
+[18:22:59] [Server thread] [WARN] Behemoth Moon: mob 'deeperdarker:shattered' not found (mod not installed or wrong id) - skipped.
+[18:22:59] [Server thread] [WARN] Behemoth Moon: mob 'deeperdarker:sculk_centipede' not found (mod not installed or wrong id) - skipped.
+[18:22:59] [Server thread] [WARN] Behemoth Moon: mob 'deeperdarker:sludge' not found (mod not installed or wrong id) - skipped.
+[18:22:59] [Server thread] [WARN] Behemoth Moon: mob 'deeperdarker:stalker' not found (mod not installed or wrong id) - skipped.
+[18:22:59] [Server thread] [WARN] Behemoth Moon: mob 'undergarden:rotling' not found (mod not installed or wrong id) - skipped.
+[18:22:59] [Server thread] [WARN] Behemoth Moon: mob 'undergarden:rotwalker' not found (mod not installed or wrong id) - skipped.
+[18:22:59] [Server thread] [WARN] Behemoth Moon: mob 'undergarden:rotbeast' not found (mod not installed or wrong id) - skipped.
+[18:22:59] [Server thread] [WARN] Behemoth Moon: mob 'undergarden:nargoyle' not found (mod not installed or wrong id) - skipped.
+[18:22:59] [Server thread] [WARN] Behemoth Moon: mob 'undergarden:muncher' not found (mod not installed or wrong id) - skipped.
+[18:22:59] [Server thread] [WARN] Behemoth Moon: mob 'undergarden:sploogie' not found (mod not installed or wrong id) - skipped.
+[18:22:59] [Server thread] [WARN] Behemoth Moon: mob 'undergarden:forgotten' not found (mod not installed or wrong id) - skipped.
+[18:22:59] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:troll' not found (mod not installed or wrong id) - skipped.
+[18:22:59] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:minotaur' not found (mod not installed or wrong id) - skipped.
+[18:22:59] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:king_spider' not found (mod not installed or wrong id) - skipped.
+[18:22:59] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:fire_beetle' not found (mod not installed or wrong id) - skipped.
+[18:22:59] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:pinch_beetle' not found (mod not installed or wrong id) - skipped.
+[18:22:59] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:redcap' not found (mod not installed or wrong id) - skipped.
+[18:22:59] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:blockchain_goblin' not found (mod not installed or wrong id) - skipped.
+[18:22:59] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:lower_goblin_knight' not found (mod not installed or wrong id) - skipped.
+[18:22:59] [Server thread] [WARN] Behemoth Moon: mob 'iceandfire:myrmex_soldier' not found (mod not installed or wrong id) - skipped.
+[18:22:59] [Server thread] [WARN] Behemoth Moon: mob 'iceandfire:myrmex_sentinel' not found (mod not installed or wrong id) - skipped.
+[18:22:59] [Server thread] [WARN] Behemoth Moon: mob 'iceandfire:dread_ghoul' not found (mod not installed or wrong id) - skipped.
+[18:22:59] [Server thread] [WARN] Behemoth Moon: mob 'iceandfire:dread_thrall' not found (mod not installed or wrong id) - skipped.
+[18:22:59] [Server thread] [WARN] Behemoth Moon: mob 'iceandfire:dread_knight' not found (mod not installed or wrong id) - skipped.
+[18:22:59] [Server thread] [WARN] Behemoth Moon: mob 'iceandfire:dread_scuttler' not found (mod not installed or wrong id) - skipped.
+[18:22:59] [Server thread] [WARN] Behemoth Moon: mob 'cataclysm:amethyst_crab' not found (mod not installed or wrong id) - skipped.
+[18:22:59] [Server thread] [WARN] Behemoth Moon: mob 'cataclysm:koboleton' not found (mod not installed or wrong id) - skipped.
+[18:22:59] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'aether' (is the mod installed? is its id different?).
+[18:22:59] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'alexscaves' (is the mod installed? is its id different?).
+[18:22:59] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'aquamirae' (is the mod installed? is its id different?).
+[18:22:59] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'born_in_chaos_v1' (is the mod installed? is its id different?).
+[18:22:59] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'cataclysm' (is the mod installed? is its id different?).
+[18:22:59] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'deeperdarker' (is the mod installed? is its id different?).
+[18:22:59] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'iceandfire' (is the mod installed? is its id different?).
+[18:22:59] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'mowziesmobs' (is the mod installed? is its id different?).
+[18:22:59] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'mutantmonsters' (is the mod installed? is its id different?).
+[18:22:59] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'saintsdragons' (is the mod installed? is its id different?).
+[18:22:59] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'twilightforest' (is the mod installed? is its id different?).
+[18:22:59] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'undergarden' (is the mod installed? is its id different?).
+[18:22:59] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'upgrade_aquatic' (is the mod installed? is its id different?).
+[18:22:59] [Server thread] [INFO] Behemoth Moon: namespaces that have mobs: behemothmoon, minecraft
+[18:22:59] [Server thread] [INFO] Behemoth Moon: fix the list in config/behemothmoon-common.toml, then restart the world.
+[18:22:59] [Server thread] [INFO] Changing view distance to 8, from 10
+[18:22:59] [Server thread] [INFO] Changing simulation distance to 6, from 0
+[18:22:59] [Render thread] [WARN] Unable to parse the boolean system property 'java.net.preferIPv6Addresses':system - using the default value: false
+[18:23:02] [Server thread] [WARN] Can't keep up! Is the server overloaded? Running 2326ms or 46 ticks behind
+[18:23:02] [Netty Local Client IO #0] [INFO] Connected to a modded server.
+[18:23:02] [Server thread] [INFO] SkyTester[local:E:a04be493] logged in with entity id 178 at (7.5, 109.0, -0.5)
+[18:23:02] [Server thread] [INFO]  SkyTester joined the game
+[18:23:03] [Server thread] [INFO]  SkyTester has made the advancement [Behemoon]
+[18:23:03] [Render thread] [INFO] Possible lunar events for dimension "minecraft:overworld" are [enhancedcelestials:super_blue_moon, enhancedcelestials:super_harvest_moon, behemothmoon:behemoth_moon, enhancedcelestials:super_moon, enhancedcelestials:super_blood_moon, enhancedcelestials:blue_moon, enhancedcelestials:harvest_moon, enhancedcelestials:blood_moon].
+[18:23:03] [Render thread] [INFO] [System] [CHAT]  SkyTester has made the advancement [Behemoon]
+[18:23:03] [Render thread] [INFO] Loaded 5 advancements
+[18:23:06] [Render thread] [INFO] [SkyShots] closing a stray screen: dev.corgitaco.enhancedcelestials.client.gui.EC2AnnouncementScreen
+[18:23:06] [Render thread] [INFO] [System] [CHAT] Welcome to Behemoon! You start at the Beginner tier. Press P to open the tier menu.
+[18:23:09] [Server thread] [INFO] [SkyShots] land vale: closest at 672, 100, 640, heart at 763, 100, 731 (reach 128)
+[18:23:11] [Server thread] [INFO] [SkyShots] land vale at 763, 78, 731, camera at y=86
+[18:23:14] [Server thread] [INFO] [SkyShots] land regolith: closest at 0, 100, 0, heart at 0, 100, 0 (reach 192)
+[18:23:51] [Server thread] [INFO] [SkyShots] land regolith at 0, 100, 0, camera at y=69
+[18:23:51] [Server thread] [INFO] [SkyShots] land wastes: closest at -832, 100, -768, heart at -923, 100, -859 (reach 128)
+[18:23:53] [Server thread] [INFO] [SkyShots] land wastes at -923, 102, -859, camera at y=114
+[18:23:53] [Server thread] [INFO] [SkyShots] land sea: closest at -896, 100, -672, heart at -1117, 100, -487 (reach 128)
+[18:23:54] [Server thread] [INFO] [SkyShots] land sea at -1117, 63, -487, camera at y=69
+[18:23:54] [Render thread] [INFO] [Behemoon] no shader loader (Iris API) found: the sky is drawn for the plain game
+[18:23:54] [Render thread] [INFO] [SkyShots] shaders in use: false, dome: color
+[18:23:54] [Render thread] [INFO] [SkyShots] census plan: 50 steps
+[18:23:57] [Render thread] [INFO] [SkyShots] teleported to 763 79 731 ok=true
+[18:24:00] [Render thread] [INFO] Loaded 6 advancements
+[18:24:03] [Server thread] [WARN] Can't keep up! Is the server overloaded? Running 46547ms or 930 ticks behind
+[18:24:05] [Render thread] [INFO] [Behemoon] the Paliers menu (mode 2) was not opened over the arrival on Behemoon
+[18:24:07] [Server thread] [INFO] [SkyShots] census day +30 s: {valcorne_femelle=3, valcorne_petit=1}
+[18:24:15] [Render thread] [INFO] Behemoth Moon: creature model valcorne_petit read (24 nodes, 1 meshes, 12 clips)
+[18:24:15] [Render thread] [INFO] Behemoth Moon: creature model valcorne_femelle read (24 nodes, 1 meshes, 15 clips)
+[18:24:28] [Render thread] [INFO] Behemoth Moon: creature model valcorne_male read (24 nodes, 1 meshes, 14 clips)
+[18:24:32] [Render thread] [INFO] Behemoth Moon: creature model oriflamme_du_val read (41 nodes, 3 meshes, 4 clips)
+[18:24:37] [Server thread] [INFO] [SkyShots] census day +60 s: {deux_rames=3, lynx_du_val=2, oriflamme_du_val=6, poisson_de_jade=19, valcorne_femelle=8, valcorne_male=3, valcorne_petit=9}
+[18:24:45] [Worker-Main-1] [INFO] Behemoth Moon: jade dragon den at BlockPos{x=600, y=70, z=806}
+[18:24:47] [Render thread] [INFO] Behemoth Moon: creature model plieur_de_cime read (36 nodes, 2 meshes, 4 clips)
+[18:25:07] [Server thread] [INFO] [SkyShots] census day +90 s: {lynx_du_val=1, oriflamme_du_val=6, plieur_de_cime=3, poisson_de_jade=20, sonde_roche=1, valcorne_femelle=8, valcorne_male=3, valcorne_petit=9}
+[18:25:38] [Server thread] [INFO] [SkyShots] census day +120 s: {deux_rames=1, lynx_du_val=1, oriflamme_du_val=10, plieur_de_cime=6, poisson_de_jade=19, sonde_roche=2, valcorne_femelle=8, valcorne_male=4, valcorne_petit=11}
+[18:26:08] [Server thread] [INFO] [SkyShots] census health: lynx_du_val hp 120/120 base 60 level 41 res 30%
+[18:26:08] [Server thread] [INFO] [SkyShots] census health: poisson_de_jade hp 6/6 base 3 level 42 res 31%
+[18:26:08] [Server thread] [INFO] [SkyShots] census health: plieur_de_cime hp 12/12 base 6 level 42 res 31%
+[18:26:08] [Server thread] [INFO] [SkyShots] census health: oriflamme_du_val hp 9/9 base 4 level 47 res 37%
+[18:26:08] [Server thread] [INFO] [SkyShots] census health: valcorne_petit hp 35/35 base 16 level 49 res 39%
+[18:26:08] [Server thread] [INFO] [SkyShots] census health: sonde_roche hp 18/18 base 8 level 50 res 40%
+[18:26:08] [Server thread] [INFO] [SkyShots] census health: valcorne_femelle hp 73/75 base 36 level 44 res 33%
+[18:26:08] [Server thread] [INFO] [SkyShots] census health: valcorne_male hp 99/99 base 45 level 49 res 39%
+[18:26:08] [Server thread] [INFO] [SkyShots] census health: deux_rames hp 9/9 base 4 level 48 res 38%
+[18:26:08] [Render thread] [INFO] [SkyShots] census client health: valcorne_petit 35/35
+[18:26:08] [Render thread] [INFO] [SkyShots] census client health: valcorne_femelle 73/75
+[18:26:08] [Render thread] [INFO] [SkyShots] census client health: valcorne_male 97/97
+[18:26:08] [Render thread] [INFO] [SkyShots] census client health: oriflamme_du_val 8/8
+[18:26:08] [Render thread] [INFO] [SkyShots] census client health: lynx_du_val 120/120
+[18:26:08] [Render thread] [INFO] [SkyShots] census client health: poisson_de_jade 7/7
+[18:26:08] [Render thread] [INFO] [SkyShots] census client health: plieur_de_cime 12/12
+[18:26:08] [Render thread] [INFO] [SkyShots] census client health: meduse_lanterne 17/17
+[18:26:08] [Render thread] [INFO] [SkyShots] census client health: sonde_roche 18/18
+[18:26:08] [Render thread] [INFO] [SkyShots] census client health: deux_rames 9/9
+[18:26:08] [Render thread] [INFO] [SkyShots] census sounds by day: {  hurt valcorne_femelle by fall=1,   splash by minecraft:axolotl (server) in minecraft:overworld=1,   splash by minecraft:glow_squid (server) in minecraft:overworld=1,   splash by minecraft:item/behemothmoon:feve_treille age 0s (client) in behemothmoon:behemoon=64,   splash by minecraft:item/behemothmoon:feve_treille age 0s (server) in behemothmoon:behemoon=52,   splash by minecraft:item/behemothmoon:feve_treille age 10s (client) in behemothmoon:behemoon=28,   splash by minecraft:item/behemothmoon:feve_treille age 10s (server) in behemothmoon:behemoon=12,   splash by minecraft:item/behemothmoon:graines_melon_lanterne age 0s (client) in behemothmoon:behemoon=8,   splash by minecraft:item/behemothmoon:graines_melon_lanterne age 0s (server) in behemothmoon:behemoon=24,   splash by minecraft:item/behemothmoon:graines_melon_lanterne age 10s (server) in behemothmoon:behemoon=1,   splash by minecraft:item/behemothmoon:graines_orge_ilun age 0s (client) in behemothmoon:behemoon=160,   splash by minecraft:item/behemothmoon:graines_orge_ilun age 0s (server) in behemothmoon:behemoon=168,   splash by minecraft:item/behemothmoon:graines_orge_ilun age 10s (client) in behemothmoon:behemoon=21,   splash by minecraft:item/behemothmoon:graines_orge_ilun age 10s (server) in behemothmoon:behemoon=11,   splash by minecraft:item/behemothmoon:jade_vines age 0s (client) in behemothmoon:behemoon=21,   splash by minecraft:item/behemothmoon:jade_vines age 0s (server) in behemothmoon:behemoon=13,   splash by minecraft:item/behemothmoon:jade_vines age 10s (server) in behemothmoon:behemoon=1,   splash by minecraft:item/behemothmoon:moon_pearls age 0s (client) in behemothmoon:behemoon=2,   splash by minecraft:item/behemothmoon:moon_pearls age 0s (server) in behemothmoon:behemoon=2,   splash by minecraft:item/behemothmoon:moonbloom age 0s (client) in behemothmoon:behemoon=252,   splash by minecraft:item/behemothmoon:moonbloom age 0s (server) in behemothmoon:behemoon=240,   splash by minecraft:item/behemothmoon:moonbloom age 10s (client) in behemothmoon:behemoon=32,   splash by minecraft:item/behemothmoon:moonbloom age 10s (server) in behemothmoon:behemoon=18,   splash by minecraft:item/behemothmoon:moonbloom age 20s (client) in behemothmoon:behemoon=3,   splash by minecraft:item/behemothmoon:navet_nacre age 0s (client) in behemothmoon:behemoon=64,   splash by minecraft:item/behemothmoon:navet_nacre age 0s (server) in behemothmoon:behemoon=43,   splash by minecraft:item/behemothmoon:navet_nacre age 10s (client) in behemothmoon:behemoon=12,   splash by minecraft:item/behemothmoon:navet_nacre age 10s (server) in behemothmoon:behemoon=1,   splash by minecraft:item/behemothmoon:pale_sand age 0s (client) in behemothmoon:behemoon=29,   splash by minecraft:item/behemothmoon:pale_sand age 0s (server) in behemothmoon:behemoon=25,   splash by minecraft:item/behemothmoon:pale_sand age 10s (client) in behemothmoon:behemoon=19,   splash by minecraft:item/behemothmoon:pale_sand age 10s (server) in behemothmoon:behemoon=10,   splash by minecraft:item/behemothmoon:pale_sand age 20s (client) in behemothmoon:behemoon=9,   splash by minecraft:item/behemothmoon:pale_sand age 20s (server) in behemothmoon:behemoon=5,   splash by minecraft:item/behemothmoon:pale_sand age 30s (client) in behemothmoon:behemoon=3,   splash by minecraft:item/behemothmoon:pale_sand age 30s (server) in behemothmoon:behemoon=2,   splash by minecraft:item/behemothmoon:starpetal age 0s (client) in behemothmoon:behemoon=181,   splash by minecraft:item/behemothmoon:starpetal age 0s (server) in behemothmoon:behemoon=143,   splash by minecraft:item/behemothmoon:starpetal age 10s (client) in behemothmoon:behemoon=78,   splash by minecraft:item/behemothmoon:starpetal age 10s (server) in behemothmoon:behemoon=60,   splash by minecraft:item/behemothmoon:starpetal age 20s (client) in behemothmoon:behemoon=27,   splash by minecraft:item/behemothmoon:starpetal age 20s (server) in behemothmoon:behemoon=1,   splash by minecraft:item/minecraft:azalea age 0s (server) in minecraft:overworld=18,   splash by minecraft:item/minecraft:flowering_azalea age 0s (server) in minecraft:overworld=16,   splash by minecraft:item/minecraft:moss_carpet age 0s (server) in minecraft:overworld=30,   splash by minecraft:item/minecraft:wheat_seeds age 0s (server) in minecraft:overworld=10, behemothmoon:creature.deux_rames.swim=5, behemothmoon:creature.lynx_du_val.ambient=11, behemothmoon:creature.lynx_du_val.step=34, behemothmoon:creature.oriflamme_du_val.ambient=64, behemothmoon:creature.oriflamme_du_val.dispersion=4, behemothmoon:creature.plieur_de_cime.ambient=30, behemothmoon:creature.plieur_de_cime.flap=4, behemothmoon:creature.poisson_de_jade.swim=224, behemothmoon:creature.sonde_roche.ambient=8, behemothmoon:creature.sonde_roche.knock=4, behemothmoon:creature.sonde_roche.step=10, behemothmoon:creature.valcorne.ambient=225, behemothmoon:creature.valcorne.call=3, behemothmoon:creature.valcorne.eat=206, behemothmoon:creature.valcorne.hurt=2, behemothmoon:creature.valcorne.step=535, behemothmoon:creature.valcorne.young_ambient=152, behemothmoon:creature.valcorne.young_call=4, behemothmoon:creature.voilier_des_brisants.swim=2, minecraft:block.amethyst_block.chime=1, minecraft:block.big_dripleaf.tilt_down=2, minecraft:block.big_dripleaf.tilt_up=1, minecraft:block.grass.step=19, minecraft:block.gravel.step=8, minecraft:block.sand.step=1, minecraft:block.stone.step=61, minecraft:entity.axolotl.attack=5, minecraft:entity.axolotl.idle_air=1, minecraft:entity.axolotl.idle_water=9, minecraft:entity.axolotl.splash=17, minecraft:entity.axolotl.swim=90, minecraft:entity.bat.ambient=33, minecraft:entity.chicken.ambient=23, minecraft:entity.chicken.step=18, minecraft:entity.cow.ambient=16, minecraft:entity.cow.step=14, minecraft:entity.generic.small_fall=1, minecraft:entity.generic.splash=1921, minecraft:entity.glow_squid.ambient=10, minecraft:entity.glow_squid.death=1, minecraft:entity.glow_squid.hurt=4, minecraft:entity.glow_squid.squirt=5, minecraft:entity.goat.ambient=4, minecraft:entity.goat.step=19, minecraft:entity.pig.ambient=22, minecraft:entity.pig.step=15, minecraft:entity.sheep.ambient=29, minecraft:entity.sheep.step=30, minecraft:entity.skeleton.ambient=8, minecraft:entity.skeleton.step=10, minecraft:entity.spider.ambient=3, minecraft:entity.squid.ambient=9, minecraft:entity.zombie.ambient=5, minecraft:entity.zombie.step=4}
+[18:26:08] [Render thread] [INFO] [SkyShots] shot plain_census_meadow.png  sky=1.429 ms/frame over 1055 frames  fps=7  land=selenian_vale  dome=color
+[18:26:08] [Server thread] [INFO] [SkyShots] census plieur at 728, 83, 730 on Block{behemothmoon:jade_leaves} clip perche
+[18:26:08] [Render thread] [INFO] [SkyShots] teleported to 728 86 725 ok=true
+[18:26:12] [Render thread] [INFO] [SkyShots] shot plain_census_plieur.png  sky=1.441 ms/frame over 20 frames  fps=5  land=selenian_vale  dome=color
+[18:26:13] [Render thread] [INFO] [SkyShots] teleported to 763 79 731 ok=true
+[18:26:26] [Render thread] [INFO] [SkyShots] census fireflies at the ground: 48 (spawned 48)
+[18:26:26] [Render thread] [INFO] [SkyShots] shot plain_census_fireflies_ground.png  sky=1.694 ms/frame over 95 frames  fps=8  land=selenian_vale  dome=color
+[18:26:27] [Render thread] [INFO] [SkyShots] teleported to 763 98 731 ok=true
+[18:26:33] [Render thread] [INFO] [SkyShots] census fireflies 20 blocks up: 64
+[18:26:34] [Render thread] [INFO] [SkyShots] teleported to 763 128 731 ok=true
+[18:26:40] [Render thread] [INFO] [SkyShots] census fireflies 50 blocks up: 40
+[18:26:40] [Render thread] [INFO] [SkyShots] teleported to 763 79 731 ok=true
+[18:26:41] [Render thread] [INFO] [SkyShots] census fireflies 1 s after coming down: 48 (8 new)
+[18:26:46] [Render thread] [INFO] [SkyShots] census fireflies 6 s after coming down: 48; sounds by night: {behemothmoon:creature.deux_rames.swim=2, behemothmoon:creature.lynx_du_val.ambient=3, behemothmoon:creature.lynx_du_val.step=6, behemothmoon:creature.oriflamme_du_val.ambient=26, behemothmoon:creature.plieur_de_cime.ambient=12, behemothmoon:creature.poisson_de_jade.swim=29, behemothmoon:creature.sonde_roche.ambient=4, behemothmoon:creature.sonde_roche.step=7, behemothmoon:creature.valcorne.ambient=28, behemothmoon:creature.valcorne.eat=18, behemothmoon:creature.valcorne.step=47, behemothmoon:creature.valcorne.young_ambient=21, minecraft:block.grass.step=3}
+[18:26:46] [Render thread] [INFO] [SkyShots] shot plain_census_fireflies_back.png  sky=1.076 ms/frame over 149 frames  fps=8  land=selenian_vale  dome=color
+[18:26:58] [Server thread] [INFO] [SkyShots] census dens: [BlockPos{x=599, y=80, z=807}, BlockPos{x=567, y=67, z=1095}, BlockPos{x=1191, y=70, z=455}]
+[18:26:58] [Server thread] [WARN] Can't keep up! Is the server overloaded? Running 10861ms or 217 ticks behind
+[18:26:58] [Render thread] [INFO] [SkyShots] teleported to 599 104 789 ok=true
+[18:26:58] [Render thread] [INFO] [System] [CHAT] A Jade Dragon's den: [599, 80, 807], 181 blocks away (the dragon is there)
+[18:26:58] [Render thread] [INFO] [System] [CHAT] A Jade Dragon's den: [567, 67, 1095], 413 blocks away (not explored yet)
+[18:26:58] [Render thread] [INFO] [System] [CHAT] A Jade Dragon's den: [1191, 70, 455], 509 blocks away (not explored yet)
+[18:27:06] [Render thread] [INFO] Behemoth Moon: creature model dragon_de_jade read (53 nodes, 2 meshes, 19 clips)
+[18:27:18] [Server thread] [INFO] [SkyShots] census den 599, 80, 807: dragon at 607, 71, 803 hp 1024/1024
+[18:27:18] [Server thread] [INFO] [SkyShots] census den tree: root/foot logs 4+ blocks over the void 6, low arches 28
+[18:27:18] [Server thread] [INFO] [SkyShots] census dragon scales: diamond axe PASS, selenite axe CONSUME -> scale items 0 -> 1, axe damage 8, dragon target true
+[18:27:18] [Render thread] [INFO] [SkyShots] shot plain_census_den.png  sky=1.156 ms/frame over 320 frames  fps=12  land=selenian_vale  dome=color
+[18:27:18] [Render thread] [INFO] [SkyShots] teleported to 626 86 795 ok=true
+[18:27:26] [Render thread] [INFO] [SkyShots] shot plain_census_den_mouth_10.png  sky=0.783 ms/frame over 121 frames  fps=11  land=selenian_vale  dome=color
+[18:27:27] [Render thread] [INFO] [SkyShots] teleported to 644 89 787 ok=true
+[18:27:35] [Render thread] [INFO] [SkyShots] shot plain_census_den_mouth_30.png  sky=0.672 ms/frame over 79 frames  fps=10  land=selenian_vale  dome=color
+[18:27:35] [Server thread] [INFO] [SkyShots] census peaceful dragon: a player 4.5 blocks in front of the den's dragon (clip marche, target false)
+[18:27:37] [Server thread] [INFO] [SkyShots] census peaceful dragon after 2 s: target false, clip avertissement, player hp 20
+[18:27:43] [Server thread] [INFO] [SkyShots] census peaceful dragon after 8 s: target true, clip marche, player hp 18
+[18:27:44] [Server thread] [INFO] [SkyShots] census den exit: dragon at 617, 78, 800 (sky true), struck in its den by a player at 619, 78, 804
+[18:27:46] [Server thread] [INFO] [SkyShots] census den exit, 2 s after the blow: target true, player hp 19
+[18:27:46] [Server thread] [INFO] [SkyShots] census den exit +5 s: dragon at 617, 80, 801 sky true, clip souffle-vert, distance to the player 5.9 (1.0 above), target true, player hp 19
+[18:27:51] [Server thread] [INFO] [SkyShots] census den exit +10 s: dragon at 619, 81, 801 sky true, clip marche, distance to the player 6.1 (0.0 above), target true, player hp 20
+[18:27:56] [Server thread] [INFO] [SkyShots] census den exit +15 s: dragon at 621, 81, 800 sky true, clip morsure, distance to the player 4.4 (0.6 above), target true, player hp 20
+[18:28:01] [Server thread] [INFO] [SkyShots] census den exit +20 s: dragon at 623, 82, 798 sky true, clip marche, distance to the player 5.4 (-0.8 above), target true, player hp 20
+[18:28:06] [Server thread] [INFO] [SkyShots] census den exit +25 s: dragon at 623, 82, 798 sky true, clip colonnes-cristal, distance to the player 5.5 (0.0 above), target true, player hp 20
+[18:28:11] [Server thread] [INFO] [SkyShots] census den exit +30 s: dragon at 624, 82, 797 sky true, clip marche, distance to the player 5.6 (-0.7 above), target true, player hp 20
+[18:28:16] [Server thread] [INFO] [SkyShots] census den exit: hurts [  player hurt by dragon_de_jade (17.2)=3,   player hurt by dragon_de_jade (41.3)=1,   player hurt by dragon_de_jade (44.7)=5] (morsure x1.3, colonnes x1.2, souffle x0.5 of its blow)
+[18:28:16] [Server thread] [INFO] [SkyShots] census den dragon clips dragon_de_jade#2265: [marche, avertissement, marche, repos, marche, touche, marche, souffle-vert, marche, repos, morsure, repos, marche, morsure, marche, morsure, marche, morsure, marche, colonnes-cristal, marche, repos, morsure, repos, marche, souffle-vert, marche]
+[18:28:16] [Render thread] [INFO] [SkyShots] shot plain_census_den_exit.png  sky=0.701 ms/frame over 458 frames  fps=11  land=selenian_vale  dome=color
+[18:28:17] [Server thread] [INFO] [SkyShots] census cave: vines 28 around 766, -15, 738
+[18:28:17] [Render thread] [INFO] [SkyShots] teleported to 769 -14 738 ok=true
+[18:28:21] [Render thread] [INFO] Behemoth Moon: creature model papillon_des_voutes read (39 nodes, 7 meshes, 7 clips)
+[18:28:27] [Server thread] [INFO] [SkyShots] census cave +20 s: {deux_rames=4, papillon_des_voutes=2, poisson_de_jade=18}
+[18:28:47] [Server thread] [INFO] [SkyShots] census cave +40 s: {deux_rames=4, mousselet_des_corniches=2, papillon_des_voutes=10, poisson_de_jade=18}
+[18:29:07] [Server thread] [INFO] [SkyShots] census cave +60 s: {deux_rames=2, mousselet_des_corniches=6, papillon_des_voutes=10, poisson_de_jade=12}
+[18:29:14] [Render thread] [INFO] Behemoth Moon: creature model mousselet_des_corniches read (37 nodes, 8 meshes, 8 clips)
+[18:29:27] [Server thread] [INFO] [SkyShots] census cave goods: 7 papillons sip, 8 mousselets rub
+[18:29:30] [Server thread] [INFO] [SkyShots] census cave goods: paillettes on the ground 10, mousses douces 8
+[18:29:30] [Server thread] [INFO] [SkyShots] census papillon_des_voutes at 765, -14, 740 clip papillon.perche pitch -90 in Block{behemothmoon:jade_vines} on Block{behemothmoon:jade_vines}
+[18:29:30] [Server thread] [INFO] [SkyShots] census papillon_des_voutes at 765, -15, 740 clip papillon.perche pitch -90 in Block{behemothmoon:jade_vines} on Block{behemothmoon:jade_vines}
+[18:29:30] [Server thread] [INFO] [SkyShots] census papillon_des_voutes at 765, -16, 742 clip papillon.perche pitch -90 in Block{behemothmoon:jade_vines} on Block{behemothmoon:jade_fern}
+[18:29:30] [Server thread] [INFO] [SkyShots] census papillon_des_voutes at 765, -16, 741 clip papillon.vol pitch 0 in Block{minecraft:air} on Block{behemothmoon:selenian_grass}
+[18:29:30] [Server thread] [INFO] [SkyShots] census papillon_des_voutes at 766, -15, 739 clip papillon.vol pitch 0 in Block{behemothmoon:jade_vines} on Block{behemothmoon:jade_vines}
+[18:29:30] [Server thread] [INFO] [SkyShots] census papillon_des_voutes at 768, -15, 739 clip papillon.perche pitch -90 in Block{behemothmoon:jade_vines} on Block{behemothmoon:jade_vines}
+[18:29:30] [Server thread] [INFO] [SkyShots] census papillon_des_voutes at 782, -16, 743 clip papillon.perche pitch -90 in Block{behemothmoon:jade_vines} on Block{minecraft:air}
+[18:29:30] [Server thread] [INFO] [SkyShots] census papillon_des_voutes at 782, -16, 743 clip papillon.perche pitch -90 in Block{behemothmoon:jade_vines} on Block{minecraft:air}
+[18:29:30] [Server thread] [INFO] [SkyShots] census papillon_des_voutes at 784, -16, 745 clip papillon.perche pitch -90 in Block{behemothmoon:jade_vines} on Block{behemothmoon:jade_vines}
+[18:29:30] [Server thread] [INFO] [SkyShots] census papillon_des_voutes at 784, -15, 745 clip papillon.perche pitch -90 in Block{behemothmoon:jade_vines} on Block{behemothmoon:jade_vines}
+[18:29:30] [Render thread] [INFO] [SkyShots] census: no papillon_des_voutes (0) to show
+[18:29:31] [Render thread] [INFO] [SkyShots] shot plain_census_papillon_des_voutes_0.png  sky=0.703 ms/frame over 1095 frames  fps=13  land=selenian_vale  dome=color
+[18:29:31] [Render thread] [INFO] [SkyShots] teleported to 767 -15 739 ok=true
+[18:29:33] [Render thread] [INFO] [SkyShots] shot plain_census_papillon_des_voutes_1.png  sky=0.758 ms/frame over 32 frames  fps=13  land=selenian_vale  dome=color
+[18:29:33] [Server thread] [INFO] [SkyShots] census mousselet_des_corniches at 765, -16, 740 clip mousselet.marche pitch 0 in Block{behemothmoon:jade_vines} on Block{behemothmoon:lunar_stone}
+[18:29:33] [Server thread] [INFO] [SkyShots] census mousselet_des_corniches at 779, -18, 737 clip mousselet.marche pitch 0 in Block{behemothmoon:selenian_grass} on Block{behemothmoon:jade_moss}
+[18:29:33] [Server thread] [INFO] [SkyShots] census mousselet_des_corniches at 779, -21, 744 clip mousselet.frottement pitch 0 in Block{behemothmoon:jade_fern} on Block{behemothmoon:jade_moss}
+[18:29:33] [Server thread] [INFO] [SkyShots] census mousselet_des_corniches at 779, -18, 738 clip mousselet.veille pitch 0 in Block{minecraft:air} on Block{behemothmoon:jade_moss}
+[18:29:33] [Server thread] [INFO] [SkyShots] census mousselet_des_corniches at 782, -19, 746 clip mousselet.veille pitch 0 in Block{behemothmoon:selenian_grass} on Block{behemothmoon:jade_moss}
+[18:29:33] [Server thread] [INFO] [SkyShots] census mousselet_des_corniches at 778, -22, 749 clip mousselet.veille pitch 0 in Block{minecraft:air} on Block{behemothmoon:deep_lunar_stone}
+[18:29:33] [Server thread] [INFO] [SkyShots] census mousselet_des_corniches at 783, -18, 743 clip mousselet.veille pitch 0 in Block{minecraft:air} on Block{behemothmoon:jade_moss}
+[18:29:33] [Server thread] [INFO] [SkyShots] census mousselet_des_corniches at 784, -18, 743 clip mousselet.veille pitch 0 in Block{minecraft:air} on Block{behemothmoon:jade_moss}
+[18:29:33] [Render thread] [INFO] [SkyShots] teleported to 764 -16 742 ok=true
+[18:29:35] [Render thread] [INFO] [SkyShots] shot plain_census_mousselet_des_corniches_0.png  sky=0.658 ms/frame over 24 frames  fps=9  land=selenian_vale  dome=color
+[18:29:36] [Render thread] [INFO] [SkyShots] teleported to 777 -18 739 ok=true
+[18:29:38] [Render thread] [INFO] [SkyShots] shot plain_census_mousselet_des_corniches_1.png  sky=0.704 ms/frame over 57 frames  fps=26  land=selenian_vale  dome=color
+[18:29:38] [Render thread] [INFO] [SkyShots] census sounds in the cave: {  hurt mousselet_des_corniches by inWall=7,   splash by minecraft:item/behemothmoon:feve_treille age 0s (server) in behemothmoon:behemoon=23,   splash by minecraft:item/behemothmoon:graines_melon_lanterne age 0s (client) in behemothmoon:behemoon=7,   splash by minecraft:item/behemothmoon:graines_melon_lanterne age 0s (server) in behemothmoon:behemoon=33,   splash by minecraft:item/behemothmoon:graines_orge_ilun age 0s (server) in behemothmoon:behemoon=106,   splash by minecraft:item/behemothmoon:graines_orge_ilun age 120s (server) in behemothmoon:behemoon=1,   splash by minecraft:item/behemothmoon:jade_vines age 0s (server) in behemothmoon:behemoon=8,   splash by minecraft:item/behemothmoon:moonbloom age 0s (server) in behemothmoon:behemoon=135,   splash by minecraft:item/behemothmoon:navet_nacre age 0s (server) in behemothmoon:behemoon=11,   splash by minecraft:item/behemothmoon:starpetal age 0s (client) in behemothmoon:behemoon=2,   splash by minecraft:item/behemothmoon:starpetal age 0s (server) in behemothmoon:behemoon=121,   splash by minecraft:item/behemothmoon:starpetal age 120s (server) in behemothmoon:behemoon=1, behemothmoon:creature.deux_rames.swim=33, behemothmoon:creature.loup_des_iles.leap=1, behemothmoon:creature.lynx_du_val.ambient=9, behemothmoon:creature.lynx_du_val.step=9, behemothmoon:creature.mousselet_des_corniches.ambient=47, behemothmoon:creature.mousselet_des_corniches.hurt=21, behemothmoon:creature.mousselet_des_corniches.step=49, behemothmoon:creature.papillon_des_voutes.ambient=87, behemothmoon:creature.poisson_de_jade.swim=233, behemothmoon:creature.valcorne.ambient=199, behemothmoon:creature.valcorne.call=7, behemothmoon:creature.valcorne.eat=80, behemothmoon:creature.valcorne.step=448, behemothmoon:creature.valcorne.young_ambient=123, minecraft:block.deepslate.step=9, minecraft:block.stone.step=10, minecraft:entity.generic.splash=448}
+[18:29:43] [Render thread] [INFO] [SkyShots] done
+[18:29:43] [Render thread] [INFO] Stopping!
+[18:29:43] [Server thread] [INFO] SkyTester lost connection: Disconnected
+[18:29:43] [Server thread] [INFO]  SkyTester left the game
+[18:29:43] [Server thread] [INFO] Stopping singleplayer server as player logged out
+[18:29:43] [Server thread] [INFO] Stopping server
+[18:29:43] [Server thread] [INFO] Saving players
+[18:29:43] [Server thread] [INFO] Saving worlds
+[18:29:45] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:overworld
+[18:29:45] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/behemothmoon:behemoon
+[18:29:46] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_nether
+[18:29:46] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_end
+[18:29:46] [Server thread] [INFO] ThreadedAnvilChunkStorage (skyshots_plain): All chunks are saved
+[18:29:46] [Server thread] [INFO] ThreadedAnvilChunkStorage (behemoon): All chunks are saved
+[18:29:46] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[18:29:46] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[18:29:46] [Server thread] [INFO] ThreadedAnvilChunkStorage: All dimensions are saved
