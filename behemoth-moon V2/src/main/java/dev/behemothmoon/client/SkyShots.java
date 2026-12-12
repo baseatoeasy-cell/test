@@ -866,7 +866,7 @@ public final class SkyShots {
         // 3. each fighter against the tester (Resistance IV: a real player comes over-equipped)
         String[] fighters = {"legionnaire_de_ligne", "briseur_ecarlate", "cavalier_de_bronze", "titan_de_korvath", "molosse_de_garde_de_korvath",
                 "tusker", "graveur_des_sceaux", "aiguilleur_de_sang"};
-        int[] far = {5, 5, 18, 6, 7, 10, 9, 11};
+        int[] far = {5, 5, 15, 6, 7, 10, 9, 11};
         for (int f = 0; f < fighters.length; f++) {
             int ff = f;
             STEPS.add(mc2 -> {
