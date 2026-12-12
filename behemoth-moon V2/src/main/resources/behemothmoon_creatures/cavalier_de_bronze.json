@@ -27,8 +27,8 @@
     "charge": {
       "clip": "Charge",
       "range": [
-        7,
-        22
+        4.5,
+        8.5
       ],
       "cooldown": 100,
       "from": 0.6590909090909091,

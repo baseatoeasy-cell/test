@@ -879,7 +879,7 @@ public final class LegionBrain {
             float r = f(k, "radius", 12.0F);
             BehemoonCreature best = null;
             for (BehemoonCreature o : m.level().getEntitiesOfClass(BehemoonCreature.class, m.getBoundingBox().inflate(r), LegionBrain::legion)) {
-                if (o != m && o.getTarget() != null && !o.hasEffect(MobEffects.DAMAGE_BOOST) && m.getSensing().hasLineOfSight(o)) {
+                if (o != m && o.isAlive() && o.getTarget() != null && o.getTarget().isAlive() && !o.hasEffect(MobEffects.DAMAGE_BOOST) && m.getSensing().hasLineOfSight(o)) {
                     if (best == null || o.getHealth() / o.getMaxHealth() < best.getHealth() / best.getMaxHealth()) {
                         best = o;
                     }
@@ -1021,19 +1021,20 @@ public final class LegionBrain {
             }
             if (b.has("tusk_charge")) {
                 // the siege beast keeps room for its next run: it backs off a foe too close, waits facing it
-                if (d < 6.0) {
-                    Vec3 away = m.position().subtract(t.position()).multiply(1, 0, 1).normalize().scale(6.0).add(m.position());
+                if (d < 3.5) {
+                    Vec3 away = m.position().subtract(t.position()).multiply(1, 0, 1).normalize().scale(5.0).add(m.position());
                     if (now >= repath) {
                         repath = now + 20;
                         m.getNavigation().moveTo(away.x, away.y, away.z, m.walkModifier() * 1.6);
                     }
                     return;
                 }
-                if (d > 11.0 || !sees) {
+                if (d > 7.0 || !sees) {
                     if (now >= repath) {
                         repath = now + 10;
-                        m.getNavigation().moveTo(t, m.walkModifier() * 1.5);
+                        m.getNavigation().moveTo(t, d > 12.0 ? m.runModifier() : m.walkModifier() * 1.5);
                     }
+                    m.fleeing = d > 12.0;
                     return;
                 }
                 m.getNavigation().stop();
@@ -1056,8 +1057,8 @@ public final class LegionBrain {
                 m.motion = null;
                 if (now >= repath) {
                     repath = now + 10;
-                    if (d > 16.0) {
-                        m.getNavigation().moveTo(t, m.runModifier());
+                    if (d > 8.0) {
+                        m.getNavigation().moveTo(t, d > 14.0 ? m.runModifier() : m.walkModifier() * 1.5);
                     } else {
                         // a little aside, for a clear lane
                         Vec3 side = new Vec3(-(t.getZ() - m.getZ()), 0, t.getX() - m.getX()).normalize().scale(m.getRandom().nextBoolean() ? 4 : -4);

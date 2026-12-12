@@ -84,7 +84,7 @@ SPECIES = {
         retime={"Pas": 2.2, "Trot": 2.2, "Galop": 2.2, "Charge": 2.2}, root_motion=["Charge"], in_place=["Pas", "Trot", "Galop", "Charge"],
         tracks={"Charge@lance": ("tip", "Charge", "cavalier.lance", (0, 0, 1))},
         behavior={"legion": True, "detect": 18, "mounted": True, "trot": "Trot", "trot_speed": 1.26 * 2.2,
-                  "charge": {"clip": "Charge", "range": [7, 22], "cooldown": 100, "from": 1.45 / 2.2, "to": 4.14 / 2.2, "dmg": 1.0, "reach": 1.6, "width": 3, "height": 4}},
+                  "charge": {"clip": "Charge", "range": [4.5, 8.5], "cooldown": 100, "from": 1.45 / 2.2, "to": 4.14 / 2.2, "dmg": 1.0, "reach": 1.6, "width": 3, "height": 4}},
         sheet="Cavalier de bronze v0.10: 64 HP, 8 armour, 1.55 x 3.10, 10 a contact; walk 0.64, trot 1.26, gallop 2.61 blocks/s; charge from 1.45 to 4.14 s"),
     "vigie_des_cretes": dict(
         glb="scarlet/terres/Bestiaire/Legion/Mobs/06-Vigie/Vigie-des-cretes-v03.glb",
@@ -133,7 +133,7 @@ SPECIES = {
         idle="tusker.repos", walk="tusker.marche", walk_speed=1.18, run="tusker.course", run_speed=3.8,
         death="tusker.chute", hurt="tusker.degats",
         behavior={"legion": True, "detect": 16, "patrol": True,
-                  "tusk_charge": {"clip": "tusker.charge", "range": [3.0, 12.0], "cooldown": 120, "depart": 0.77, "contact": 1.70, "stop": 2.53,
+                  "tusk_charge": {"clip": "tusker.charge", "range": [3.5, 7.5], "cooldown": 120, "depart": 0.77, "contact": 1.70, "stop": 2.53,
                                   "distance": 5.54, "dmg": 1.0, "reach": 2.2}},
         sheet="Tusker (siege beast of Korvath) V02/V03: 88 HP, 8 armour, 2.45 x 2.70, charge 12 at tick 34, 5.54 blocks, 6 s; walk 1.18, run 3.8 blocks/s"),
     "graveur_des_sceaux": dict(

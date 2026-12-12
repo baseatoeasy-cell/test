@@ -785,7 +785,7 @@ public final class SkyShots {
             listening = true;
             HEARD.clear();
             boolean ok = teleport(mc2, new Vec3(a[0] + 0.5, a[1] + 0.2, a[2] + 0.5));
-            server.executeBlocking(() -> armoured(sp(server)));
+            server.executeBlocking(() -> tank(sp(server)));
             return ok ? 100 : 1;
         });
         for (int k = 1; k <= 4; k++) {
@@ -793,7 +793,7 @@ public final class SkyShots {
             STEPS.add(mc2 -> {
                 server.executeBlocking(() -> {
                     ServerPlayer p = sp(server);
-                    armoured(p);
+                    tank(p);
                     log("legion natural +" + (kk * 30) + " s: " + legionCensus(server.getLevel(Behemoon.LEVEL), p.position(), 96)
                             + ", player at " + p.blockPosition().toShortString() + ", hurt " + HEARD.entrySet().stream().filter(e -> e.getKey().contains("player hurt by")).map(e -> e.getKey().trim() + "=" + e.getValue()).toList());
                 });
@@ -880,10 +880,14 @@ public final class SkyShots {
                 yaw = 180.0F;
                 pitch = 8.0F;
                 boolean ok = teleport(mc2, new Vec3(a[0] + 0.5, a[1], a[2] + 0.5));
-                server.executeBlocking(() -> armoured(sp(server)));
-                return ok ? 120 : 1;
+                server.executeBlocking(() -> tank(sp(server)));
+                return ok ? 100 : 1;
             });
             STEPS.add(mc2 -> shot(mc2, "legion_fight_" + fighters[ff]));
+            STEPS.add(mc2 -> {
+                server.executeBlocking(() -> tank(sp(server)));
+                return 100;
+            });
             if (fighters[f].equals("aiguilleur_de_sang")) {
                 // come close to it: it slips away
                 STEPS.add(mc2 -> {
@@ -930,7 +934,7 @@ public final class SkyShots {
                 c.setYRot(0.0F);
                 c.yBodyRot = 0.0F;
                 ServerPlayer p = sp(server);
-                armoured(p);
+                tank(p);
                 p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
                 p.teleportTo((ServerLevel) p.level(), a[0] + 0.5, a[1], a[2] + 0.5, 180.0F, 0.0F);
                 SHIELD[0] = 0;
@@ -982,10 +986,14 @@ public final class SkyShots {
                 put(moon, "molosse_de_garde_de_korvath", a[0] + 4.5, a[1], a[2] - 4.5, 0.0F);
                 ServerPlayer p = sp(server);
                 p.teleportTo((ServerLevel) p.level(), a[0] + 0.5, a[1], a[2] + 0.5, 180.0F, 0.0F);
-                armoured(p);
+                tank(p);
             });
             HEARD.clear();
-            return 300;
+            return 150;
+        });
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> tank(sp(server)));
+            return 150;
         });
         STEPS.add(mc2 -> {
             server.executeBlocking(() -> {
@@ -1012,7 +1020,7 @@ public final class SkyShots {
                     }
                     ServerPlayer p = sp(server);
                     p.teleportTo((ServerLevel) p.level(), a[0] + 0.5, a[1], a[2] + 0.5, 180.0F, 0.0F);
-                    armoured(p);
+                    tank(p);
                     dev.behemothmoon.creature.LegionBrain.ALARMS.clear();
                 });
                 return vv == 0 ? 80 : 18;
@@ -1031,8 +1039,10 @@ public final class SkyShots {
                     for (var c : p.level().getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class, p.getBoundingBox().inflate(40), e -> e.species().id.equals("legionnaire_de_ligne"))) {
                         targeting += c.getTarget() == p ? 1 : 0;
                     }
+                    String vclip = p.level().getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class, p.getBoundingBox().inflate(40), e -> e.species().id.equals("vigie_des_cretes"))
+                            .stream().map(e -> e.clip() + String.format(" %.1f", e.clipTime())).findFirst().orElse("none");
                     log("legion vigie " + (vv == 0 ? "in sight" : "hidden by a wall") + ": alarms " + dev.behemothmoon.creature.LegionBrain.ALARMS.values()
-                            + ", legionnaires after the player " + targeting);
+                            + ", legionnaires after the player " + targeting + ", vigie clip " + vclip + ", player alive " + p.isAlive() + " " + Math.round(p.getHealth()));
                 });
                 return 1;
             });
@@ -1077,6 +1087,14 @@ public final class SkyShots {
     }
 
     private static final Vec3[] BLINK_FROM = {null};
+
+    /** The tester for the Legion's fights: armoured (Resistance IV) and 200 health - its blows are meant for the over-equipped. */
+    private static void tank(ServerPlayer p) {
+        armoured(p);
+        p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(200.0);
+        p.setHealth(p.getMaxHealth());
+        p.getFoodData().setFoodLevel(20);
+    }
     private static final int[] SHIELD = {0, 0};
 
     private static void regolith(Minecraft mc) {
