@@ -1,0 +1,1319 @@
+package dev.behemothmoon.creature;
+
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.MoverType;
+import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.entity.ai.goal.GoalSelector;
+import net.minecraft.world.entity.ai.goal.target.TargetGoal;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+import org.joml.Vector3f;
+
+import java.util.ArrayList;
+import java.util.EnumSet;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+
+/**
+ * v2.25.0 - the Scarlet Legion's army (Terres-et-Mer-Ecarlates: Legion/Profils-des-six-mobs.md, Apparitions.md, each
+ * unit's sheet). Everything runs on the server; the clip and its start tick are synced and the damage of each contact
+ * is resolved once, on the pose's time (the "hits" of the species file: time in the clip, damage over the attack value,
+ * reach from the body's centre, arc in front). Allies of the Legion are never targets and never hurt by a blow, a sweep,
+ * a breath, a beam or a seal. The values are the sheets' test values raised for the hardest dimension.
+ */
+public final class LegionBrain {
+
+    private LegionBrain() {
+    }
+
+    /** A soldier or a beast of the Legion (Korvath's and Ysmera's included). */
+    public static boolean legion(Entity e) {
+        return e instanceof BehemoonCreature c && c.baseSpecies().behavior.has("legion");
+    }
+
+    private static boolean foe(BehemoonCreature m, Entity e) {
+        if (!(e instanceof LivingEntity l) || e == m || !l.isAlive() || legion(e)) {
+            return false;
+        }
+        if (e instanceof Player p) {
+            return !p.isCreative() && !p.isSpectator();
+        }
+        // the creatures of the moon's lands are not the Legion's business, unless they fight it
+        return m.getTarget() == e || l.getLastHurtByMob() == m;
+    }
+
+    public static void install(BehemoonCreature m, GoalSelector goals, GoalSelector targets) {
+        JsonObject b = m.baseSpecies().behavior;
+        if (b.has("vigil")) {
+            goals.addGoal(1, new VigilGoal(m));
+        } else {
+            goals.addGoal(1, new FightGoal(m));
+        }
+        if (b.has("patrol")) {
+            goals.addGoal(5, new PatrolGoal(m));
+        } else {
+            goals.addGoal(5, new PostGoal(m));
+        }
+        targets.addGoal(1, new StruckGoal(m));
+        if (!b.has("vigil")) {
+            targets.addGoal(2, new SightGoal(m));
+        }
+    }
+
+    static float f(JsonObject o, String k, float d) {
+        return o != null && o.has(k) ? o.get(k).getAsFloat() : d;
+    }
+
+    static Vec3 forward(float yaw) {
+        return new Vec3(-Mth.sin(yaw * Mth.DEG_TO_RAD), 0.0, Mth.cos(yaw * Mth.DEG_TO_RAD));
+    }
+
+    /** Nothing solid between two points (a blow, a breath or a seal does not go through a wall). */
+    static boolean clear(Level level, Vec3 a, Vec3 b, Entity who) {
+        return level.clip(new ClipContext(a, b, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, who)).getType() == HitResult.Type.MISS;
+    }
+
+    static float attack(BehemoonCreature m) {
+        return (float) m.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE);
+    }
+
+    static void hurt(BehemoonCreature m, LivingEntity t, float dmg, double knock) {
+        if (t.hurt(m.damageSources().mobAttack(m), dmg) && knock > 0.0) {
+            t.knockback(knock, m.getX() - t.getX(), m.getZ() - t.getZ());
+        }
+    }
+
+    /** The foes struck by one contact: within reach of the body's centre, in the arc ahead, not behind a wall. */
+    static List<LivingEntity> struck(BehemoonCreature m, float reach, float arc, float yaw) {
+        List<LivingEntity> out = new ArrayList<>();
+        Vec3 c = m.position().add(0.0, m.getBbHeight() * 0.5, 0.0);
+        for (LivingEntity e : m.level().getEntitiesOfClass(LivingEntity.class, m.getBoundingBox().inflate(reach + 1.0), e -> foe(m, e))) {
+            Vec3 to = e.position().subtract(m.position());
+            double flat = Math.sqrt(to.x * to.x + to.z * to.z) - e.getBbWidth() * 0.5;
+            if (flat > reach || to.y > m.getBbHeight() + 0.5 || to.y < -2.0) {
+                continue;
+            }
+            if (arc < 360.0F && flat > 0.4) {
+                float diff = Math.abs(Mth.wrapDegrees(m.yawTo(e.position()) - yaw));
+                if (diff > arc * 0.5F) {
+                    continue;
+                }
+            }
+            if (clear(m.level(), c, e.position().add(0.0, e.getBbHeight() * 0.5, 0.0), m)) {
+                out.add(e);
+            }
+        }
+        return out;
+    }
+
+    static void dust(ServerLevel level, Vec3 p, float r, float g, float b, float size, int n, double spread) {
+        level.sendParticles(new DustParticleOptions(new Vector3f(r, g, b), size), p.x, p.y, p.z, n, spread, spread, spread, 0.0);
+    }
+
+    // ------------------------------------------------------------------ the Legionnaire's shield (BehemoonCreature.hurt)
+
+    /**
+     * Legionnaire: a blow from the front, while the shield is up (the window of "blocage") or by reflex (a chance when it is
+     * not swinging), is stopped; the riposte follows. The flanks and the back stay open (sheet: 100 degrees ahead).
+     */
+    public static boolean blocks(BehemoonCreature m, DamageSource source) {
+        JsonObject b = m.baseSpecies().behavior;
+        if (!b.has("block") || m.level().isClientSide || source.getEntity() == null || source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_ARMOR)) {
+            return false;
+        }
+        JsonObject k = b.getAsJsonObject("block");
+        Entity from = source.getDirectEntity() != null ? source.getDirectEntity() : source.getEntity();
+        float diff = Math.abs(Mth.wrapDegrees(m.yawTo(from.position()) - m.yBodyRot));
+        if (diff > f(k, "arc", 100.0F) * 0.5F) {
+            return false;
+        }
+        String clip = k.get("clip").getAsString();
+        JsonArray w = k.getAsJsonArray("window");
+        boolean up = clip.equals(m.clip()) && m.clipTime() >= w.get(0).getAsFloat() && m.clipTime() <= w.get(1).getAsFloat() + 0.1F;
+        if (!up) {
+            boolean swinging = m.busy() && !clip.equals(m.clip());
+            if (swinging || m.getRandom().nextFloat() >= f(k, "chance", 0.3F)) {
+                return false;
+            }
+            m.perform(0, m.yawTo(from.position()), clip);
+        }
+        ServerLevel level = (ServerLevel) m.level();
+        Vec3 p = m.position().add(forward(m.yBodyRot).scale(0.7)).add(0.0, 1.2, 0.0);
+        level.playSound(null, p.x, p.y, p.z, SoundEvents.SHIELD_BLOCK, SoundSource.HOSTILE, 1.0F, 0.8F + m.getRandom().nextFloat() * 0.2F);
+        dust(level, p, 0.85F, 0.08F, 0.05F, 1.2F, 10, 0.25);
+        level.sendParticles(ParticleTypes.CRIT, p.x, p.y, p.z, 6, 0.2, 0.2, 0.2, 0.2);
+        RIPOSTE.put(m.getUUID(), m.level().getGameTime());
+        return true;
+    }
+
+    /** Who has just stopped a blow and owes a riposte (until when). */
+    static final Map<UUID, Long> RIPOSTE = new HashMap<>();
+
+    // ------------------------------------------------------------------ targets
+
+    /** Struck, it answers, and the Legion within 16 blocks with nothing to fight takes the same foe. */
+    static final class StruckGoal extends TargetGoal {
+        private final BehemoonCreature m;
+        private int stamp;
+
+        StruckGoal(BehemoonCreature m) {
+            super(m, false);
+            this.m = m;
+        }
+
+        @Override
+        public boolean canUse() {
+            LivingEntity by = m.getLastHurtByMob();
+            return m.getLastHurtByMobTimestamp() != stamp && by != null && foe(m, by) && !m.baseSpecies().behavior.has("vigil");
+        }
+
+        @Override
+        public void start() {
+            stamp = m.getLastHurtByMobTimestamp();
+            m.setTarget(m.getLastHurtByMob());
+            rally(m, m.getLastHurtByMob(), 16.0);
+            super.start();
+        }
+    }
+
+    /** The others of the Legion around who have no foe yet take this one. */
+    static void rally(BehemoonCreature m, LivingEntity foe, double radius) {
+        if (foe == null) {
+            return;
+        }
+        for (BehemoonCreature o : m.level().getEntitiesOfClass(BehemoonCreature.class, m.getBoundingBox().inflate(radius), LegionBrain::legion)) {
+            if (o != m && o.getTarget() == null && !o.baseSpecies().behavior.has("vigil")) {
+                o.setTarget(foe);
+            }
+        }
+    }
+
+    /** An intruder in sight within its detection range (16 to 18 blocks). */
+    static final class SightGoal extends TargetGoal {
+        private final BehemoonCreature m;
+
+        SightGoal(BehemoonCreature m) {
+            super(m, true);
+            this.m = m;
+        }
+
+        @Override
+        public boolean canUse() {
+            if (Math.floorMod(m.level().getGameTime() - m.getId(), 10L) >= 2 || m.getTarget() != null) {
+                return false;
+            }
+            Player p = seen(m, f(m.baseSpecies().behavior, "detect", 16.0F));
+            if (p == null) {
+                return false;
+            }
+            m.setTarget(p);
+            return true;
+        }
+
+        @Override
+        protected double getFollowDistance() {
+            return f(m.baseSpecies().behavior, "detect", 16.0F) + 8.0;
+        }
+    }
+
+    static Player seen(BehemoonCreature m, float range) {
+        Player best = null;
+        double bd = range * range;
+        for (Player p : m.level().players()) {
+            if (p.isCreative() || p.isSpectator() || p.isInvisible() || !p.isAlive()) {
+                continue;
+            }
+            double d = p.distanceToSqr(m);
+            if (d < bd && m.getSensing().hasLineOfSight(p)) {
+                bd = d;
+                best = p;
+            }
+        }
+        return best;
+    }
+
+    // ------------------------------------------------------------------ the fight
+
+    /**
+     * Picks the attack that suits the distance (weights of the species file, the cooldown of each), approaches or keeps
+     * its distance (the mages), and plays the attack's timeline: contacts, sweep, charge, breath, ground blow, seal, beam,
+     * needles, reinforcement, and the root's travel the clip carries (charges, leap).
+     */
+    static final class FightGoal extends Goal {
+        private final BehemoonCreature m;
+        private final Map<String, Long> ready = new HashMap<>();
+        private JsonObject cur;
+        private String curClip;
+        private long start;
+        private float yaw;
+        private final Set<Integer> done = new HashSet<>();
+        private final Map<Integer, Long> lastPass = new HashMap<>();
+        private Vec3 seal;
+        private BehemoonCreature buffed;
+        private boolean blocked;
+        private float travelled;
+        private LivingEntity alerted;
+        private long blinkReady;
+        private Vec3 blinkTo;
+        private long repath;
+
+        FightGoal(BehemoonCreature m) {
+            this.m = m;
+            setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK, Flag.JUMP));
+        }
+
+        private JsonObject beh() {
+            return m.species().behavior;
+        }
+
+        @Override
+        public boolean canUse() {
+            LivingEntity t = m.getTarget();
+            return t != null && t.isAlive() && foe(m, t) && !m.sitting;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            LivingEntity t = m.getTarget();
+            boolean on = t != null && t.isAlive() && foe(m, t) && t.distanceToSqr(m) < 40.0 * 40.0;
+            return on || cur != null;
+        }
+
+        @Override
+        public void start() {
+            m.stopActions();
+        }
+
+        @Override
+        public void stop() {
+            if (cur != null) {
+                end();
+            }
+            m.getNavigation().stop();
+            m.fleeing = false;
+            m.motion = null;
+            LivingEntity t = m.getTarget();
+            if (t == null || !t.isAlive() || !foe(m, t)) {
+                m.setTarget(null);
+            }
+        }
+
+        @Override
+        public boolean requiresUpdateEveryTick() {
+            return true;
+        }
+
+        private void end() {
+            if (cur != null) {
+                ready.put(curClip, m.level().getGameTime() + (long) f(cur, "cooldown", 20.0F));
+            }
+            cur = null;
+            curClip = null;
+            done.clear();
+            lastPass.clear();
+            seal = null;
+            buffed = null;
+            m.motion = null;
+        }
+
+        private float t() {
+            return (m.level().getGameTime() - start) / 20.0F;
+        }
+
+        @Override
+        public void tick() {
+            long now = m.level().getGameTime();
+            LivingEntity t = m.getTarget();
+            if (cur != null) {
+                run(now, t);
+                return;
+            }
+            if (t == null || !t.isAlive()) {
+                return;
+            }
+            JsonObject b = beh();
+            m.getLookControl().setLookAt(t, 30.0F, 30.0F);
+            // the riposte owed after a blocked blow (Legionnaire)
+            Long r = RIPOSTE.get(m.getUUID());
+            if (r != null && b.has("block")) {
+                String bc = b.getAsJsonObject("block").get("clip").getAsString();
+                if (!bc.equals(m.clip()) || m.clipTime() > b.getAsJsonObject("block").getAsJsonArray("window").get(1).getAsFloat()) {
+                    RIPOSTE.remove(m.getUUID());
+                    if (now - r < 40) {
+                        JsonObject rip = find(b.getAsJsonObject("block").get("riposte").getAsString());
+                        if (rip != null) {
+                            begin(rip, now, t);
+                            return;
+                        }
+                    }
+                }
+            }
+            if (m.busy()) {
+                return;
+            }
+            // first sight of this foe: the alert clip (Titan, Molosse)
+            if (b.has("alert") && alerted != t) {
+                alerted = t;
+                m.getNavigation().stop();
+                m.perform(0, m.yawTo(t.position()), b.get("alert").getAsString());
+                m.playKind("alert");
+                return;
+            }
+            double d = m.distanceTo(t);
+            boolean sees = m.getSensing().hasLineOfSight(t);
+            // the Aiguilleur slips away from a foe that comes close
+            if (b.has("blink") && d < f(b.getAsJsonObject("blink"), "near", 4.5F) && now >= blinkReady) {
+                Vec3 to = blinkSpot(t, b.getAsJsonObject("blink"));
+                if (to != null) {
+                    blinkTo = to;
+                    JsonObject k = b.getAsJsonObject("blink").deepCopy();
+                    k.addProperty("cooldown", 0);
+                    begin(k, now, t);
+                    return;
+                }
+            }
+            JsonObject pick = choose(d, sees, now, t);
+            if (pick != null) {
+                begin(pick, now, t);
+                return;
+            }
+            move(t, d, sees, now);
+        }
+
+        private JsonObject find(String clip) {
+            JsonObject b = beh();
+            if (b.has("attacks")) {
+                for (JsonElement e : b.getAsJsonArray("attacks")) {
+                    if (e.getAsJsonObject().get("clip").getAsString().equals(clip)) {
+                        return e.getAsJsonObject();
+                    }
+                }
+            }
+            return null;
+        }
+
+        /** An attack whose range fits, ready, weighed (a whirl weighs more among several foes). */
+        private JsonObject choose(double d, boolean sees, long now, LivingEntity t) {
+            JsonObject b = beh();
+            List<JsonObject> all = new ArrayList<>();
+            if (b.has("attacks")) {
+                b.getAsJsonArray("attacks").forEach(e -> all.add(e.getAsJsonObject()));
+            }
+            for (String k : new String[]{"charge", "tusk_charge"}) {
+                if (b.has(k)) {
+                    JsonObject c = b.getAsJsonObject(k).deepCopy();
+                    c.addProperty("weight", 6);
+                    c.addProperty(k, true);
+                    all.add(c);
+                }
+            }
+            int total = 0;
+            List<JsonObject> ok = new ArrayList<>();
+            List<Integer> weights = new ArrayList<>();
+            for (JsonObject a : all) {
+                String clip = a.get("clip").getAsString();
+                if (now < ready.getOrDefault(clip, 0L) || !m.species().has(clip)) {
+                    continue;
+                }
+                JsonArray range = a.getAsJsonArray("range");
+                int w = (int) f(a, "weight", 1.0F);
+                if (a.has("buff")) {
+                    w = buffTarget(a.getAsJsonObject("buff")) != null ? 4 : 0;
+                } else if (d < range.get(0).getAsFloat() || d > range.get(1).getAsFloat()) {
+                    continue;
+                }
+                if (a.has("crowd")) {
+                    int foes = m.level().getEntitiesOfClass(LivingEntity.class, m.getBoundingBox().inflate(3.0), e -> foe(m, e)).size();
+                    w += foes >= 2 ? (int) f(a, "crowd", 3.0F) : 0;
+                }
+                boolean ranged = a.has("breath") || a.has("beam") || a.has("seal") || a.has("needles") || a.has("charge") || a.has("tusk_charge");
+                if (w <= 0 || ranged && !sees) {
+                    continue;
+                }
+                if ((a.has("charge") || a.has("tusk_charge")) && !lane(t, a)) {
+                    continue;
+                }
+                ok.add(a);
+                weights.add(w);
+                total += w;
+            }
+            if (total <= 0) {
+                return null;
+            }
+            int roll = m.getRandom().nextInt(total);
+            for (int i = 0; i < ok.size(); i++) {
+                roll -= weights.get(i);
+                if (roll < 0) {
+                    return ok.get(i);
+                }
+            }
+            return null;
+        }
+
+        /** A charge needs a dry lane as wide and tall as the body all the way to the foe (sheet: 3 x 6 x 4 for the rider). */
+        private boolean lane(LivingEntity t, JsonObject a) {
+            Vec3 from = m.position();
+            Vec3 to = t.position();
+            Vec3 dir = to.subtract(from).multiply(1, 0, 1);
+            double len = dir.length();
+            if (len < 1.0) {
+                return true;
+            }
+            dir = dir.scale(1.0 / len);
+            double half = f(a, "width", (float) Math.ceil(m.getBbWidth())) * 0.5;
+            double h = f(a, "height", m.getBbHeight());
+            Vec3 side = new Vec3(-dir.z, 0, dir.x);
+            for (double k = 1.0; k < len; k += 1.0) {
+                Vec3 c = from.add(dir.scale(k));
+                for (double s = -half + 0.5; s <= half - 0.5 + 1e-6; s += 1.0) {
+                    Vec3 p = c.add(side.scale(s));
+                    BlockPos q = BlockPos.containing(p.x, from.y, p.z);
+                    if (!m.level().getFluidState(q).isEmpty() || !m.level().getFluidState(q.below()).isEmpty()) {
+                        return false;
+                    }
+                    for (int y = 0; y < Math.ceil(h); y++) {
+                        if (!m.level().getBlockState(q.above(y)).getCollisionShape(m.level(), q.above(y)).isEmpty()) {
+                            return false;
+                        }
+                    }
+                    BlockState under = m.level().getBlockState(q.below());
+                    if (under.getCollisionShape(m.level(), q.below()).isEmpty()
+                            && m.level().getBlockState(q.below(2)).getCollisionShape(m.level(), q.below(2)).isEmpty()) {
+                        return false; // a drop of more than a block cuts the lane
+                    }
+                }
+            }
+            return true;
+        }
+
+        private void begin(JsonObject a, long now, LivingEntity t) {
+            cur = a;
+            curClip = a.get("clip").getAsString();
+            start = now;
+            done.clear();
+            lastPass.clear();
+            blocked = false;
+            travelled = 0.0F;
+            yaw = t != null ? m.yawTo(t.position()) : m.getYRot();
+            m.getNavigation().stop();
+            m.fleeing = false;
+            m.motion = null;
+            if (a.has("seal") && t != null) {
+                seal = t.position();
+            }
+            if (a.has("buff")) {
+                buffed = buffTarget(a.getAsJsonObject("buff"));
+                if (buffed != null) {
+                    yaw = m.yawTo(buffed.position());
+                }
+            }
+            m.perform(0, yaw, curClip);
+        }
+
+        private void run(long now, LivingEntity t) {
+            float time = t();
+            CreatureSpecies s = m.species();
+            float dur = s.duration(curClip);
+            boolean lock = cur.has("lock") || cur.has("charge") || cur.has("tusk_charge") || cur.has("breath") && !cur.has("aim");
+            if (!lock && t != null && t.isAlive()) {
+                // it keeps facing its foe until the blow (the locked ones commit at the start: the player can dodge)
+                float next = Mth.approachDegrees(yaw, m.yawTo(t.position()), 12.0F);
+                if (cur.has("hits") && firstHit() > time) {
+                    yaw = next;
+                } else if (!cur.has("hits")) {
+                    yaw = next;
+                }
+                m.setLockedYaw(yaw);
+            }
+            ServerLevel level = (ServerLevel) m.level();
+            if (cur.has("hits")) {
+                JsonArray hits = cur.getAsJsonArray("hits");
+                for (int i = 0; i < hits.size(); i++) {
+                    JsonObject h = hits.get(i).getAsJsonObject();
+                    if (!done.contains(i) && time >= f(h, "t", 0.5F)) {
+                        done.add(i);
+                        for (LivingEntity e : struck(m, f(h, "reach", 2.2F), f(h, "arc", 90.0F), yaw)) {
+                            hurt(m, e, attack(m) * f(h, "dmg", 1.0F), f(h, "knock", 0.4F));
+                        }
+                    }
+                }
+            }
+            if (cur.has("sweep")) {
+                JsonObject w = cur.getAsJsonObject("sweep");
+                if (time >= f(w, "from", 0.5F) && time <= f(w, "to", 1.5F)) {
+                    for (LivingEntity e : struck(m, f(w, "reach", 3.0F), f(w, "arc", 360.0F), yaw)) {
+                        if (done.add(1000 + e.getId())) {
+                            hurt(m, e, attack(m) * f(w, "dmg", 1.0F), 0.8);
+                        }
+                    }
+                    if (now % 3 == 0) {
+                        Vec3 p = m.position().add(forward(m.yBodyRot + (now % 12) * 30.0F).scale(1.6)).add(0, 1.1, 0);
+                        level.sendParticles(ParticleTypes.SWEEP_ATTACK, p.x, p.y, p.z, 1, 0, 0, 0, 0);
+                    }
+                }
+            }
+            if (cur.has("breath")) {
+                breath(level, cur.getAsJsonObject("breath"), time, now, t);
+            }
+            if (cur.has("slam")) {
+                slam(level, cur.getAsJsonObject("slam"), time);
+            }
+            if (cur.has("seal")) {
+                seal(level, cur.getAsJsonObject("seal"), time);
+            }
+            if (cur.has("beam")) {
+                beam(level, cur.getAsJsonObject("beam"), time, now, t);
+            }
+            if (cur.has("needles")) {
+                needles(level, cur.getAsJsonObject("needles"), time, t);
+            }
+            if (cur.has("buff")) {
+                buff(level, cur.getAsJsonObject("buff"), time);
+            }
+            if (cur.has("charge")) {
+                charge(level, time);
+            }
+            if (cur.has("tusk_charge")) {
+                tusk(level, time);
+            }
+            if (s.root(curClip) != null && !cur.has("charge")) {
+                rootTravel(time, false);
+            }
+            if (curClip.equals(beh().has("blink") ? beh().getAsJsonObject("blink").get("clip").getAsString() : "")) {
+                blink(level, time, t);
+            }
+            if (cur.has("guard") && RIPOSTE.containsKey(m.getUUID()) && time > 0.8F) {
+                // a blow stopped on the raised shield: the riposte at once
+                m.stopActions();
+                end();
+                return;
+            }
+            if (time >= dur || blocked && time >= Math.min(dur, f(cur, "stop", dur))) {
+                if (blocked) {
+                    m.stopActions();
+                }
+                end();
+            }
+        }
+
+        private float firstHit() {
+            JsonArray hits = cur.getAsJsonArray("hits");
+            return hits.size() == 0 ? 0.0F : f(hits.get(0).getAsJsonObject(), "t", 0.5F);
+        }
+
+        /** The body carried along by the clip's own root travel (the Molosse's leap), at the locked heading. */
+        private void rootTravel(float time, boolean stopOnWall) {
+            float[] now = m.species().rootAt(curClip, time);
+            float[] before = m.species().rootAt(curClip, Math.max(0.0F, time - 0.05F));
+            if (now == null || before == null) {
+                return;
+            }
+            double ahead = now[2] - before[2];
+            if (Math.abs(ahead) < 1.0E-4) {
+                return;
+            }
+            Vec3 v = forward(yaw).scale(ahead);
+            m.move(MoverType.SELF, v);
+            travelled += (float) ahead;
+            if (stopOnWall && m.horizontalCollision) {
+                blocked = true;
+            }
+        }
+
+        // ---- the Cavalier's charge
+
+        private void charge(ServerLevel level, float time) {
+            JsonObject c = cur;
+            if (blocked) {
+                return;
+            }
+            rootTravel(time, true);
+            if (blocked) {
+                // a wall or an edge: it reins in, no blow (sheet: shorten or cancel)
+                level.playSound(null, m.getX(), m.getY(), m.getZ(), SoundEvents.HORSE_ANGRY, SoundSource.HOSTILE, 1.0F, 0.8F);
+                return;
+            }
+            BlockPos ahead = BlockPos.containing(m.position().add(forward(yaw).scale(m.getBbWidth() * 0.5 + 1.0)));
+            if (!level.getFluidState(ahead).isEmpty() || !level.getFluidState(ahead.below()).isEmpty()
+                    || level.getBlockState(ahead.below()).getCollisionShape(level, ahead.below()).isEmpty()
+                    && level.getBlockState(ahead.below(2)).getCollisionShape(level, ahead.below(2)).isEmpty()) {
+                blocked = true;
+                return;
+            }
+            if (time >= f(c, "from", 0.66F) && time <= f(c, "to", 1.88F)) {
+                // the lance's point (its track along the clip), one blow a foe and a pass
+                float[] local = m.species().fxAt(curClip + "@lance", time);
+                Vec3 tip = local != null ? m.fxWorld(local, yaw)[0] : m.position().add(forward(yaw).scale(2.6)).add(0, 1.9, 0);
+                float reach = f(c, "reach", 1.6F);
+                for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(tip, tip).inflate(reach + 1.0), e -> foe(m, e))) {
+                    if (e.getBoundingBox().inflate(reach).contains(tip) || e.getBoundingBox().inflate(reach * 0.6).intersects(m.getBoundingBox().move(forward(yaw).scale(0.6)))) {
+                        if (done.add(2000 + e.getId())) {
+                            hurt(m, e, attack(m) * f(c, "dmg", 1.0F), 1.6);
+                            e.push(forward(yaw).x * 0.6, 0.35, forward(yaw).z * 0.6);
+                        }
+                    }
+                }
+                if ((m.level().getGameTime() & 1) == 0) {
+                    level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, m.getX(), m.getY() + 0.1, m.getZ(), 2, 0.6, 0.05, 0.6, 0.01);
+                    dust(level, tip, 0.9F, 0.15F, 0.05F, 1.0F, 2, 0.1);
+                }
+            }
+        }
+
+        // ---- the Tusker's charge (its clip carries no travel: 5.54 blocks from the start of the run to the end of the braking)
+
+        private void tusk(ServerLevel level, float time) {
+            JsonObject c = cur;
+            float dep = f(c, "depart", 0.77F), stop = f(c, "stop", 2.53F);
+            if (blocked || time < dep || time > stop) {
+                return;
+            }
+            float total = f(c, "distance", 5.54F);
+            float k0 = Mth.clamp((time - 0.05F - dep) / (stop - dep), 0.0F, 1.0F), k1 = Mth.clamp((time - dep) / (stop - dep), 0.0F, 1.0F);
+            // fast out of the start, slowing down through the braking
+            float d0 = total * (1.0F - (1.0F - k0) * (1.0F - k0)), d1 = total * (1.0F - (1.0F - k1) * (1.0F - k1));
+            m.move(MoverType.SELF, forward(yaw).scale(d1 - d0));
+            if (m.horizontalCollision) {
+                // a hard obstacle stops the push and the recovery begins (sheet)
+                blocked = true;
+                level.playSound(null, m.getX(), m.getY(), m.getZ(), SoundEvents.ZOMBIE_ATTACK_WOODEN_DOOR, SoundSource.HOSTILE, 0.8F, 0.6F);
+                m.perform(0, yaw, m.species().has("tusker.degats") ? "tusker.degats" : m.species().idle);
+                return;
+            }
+            Vec3 tusks = m.position().add(forward(yaw).scale(m.getBbWidth() * 0.5 + 0.6)).add(0, 1.0, 0);
+            float reach = f(c, "reach", 2.2F);
+            for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(tusks, tusks).inflate(reach), e -> foe(m, e))) {
+                if (e.getBoundingBox().inflate(reach * 0.6).contains(tusks) || e.distanceToSqr(tusks) < reach * reach) {
+                    if (done.add(3000 + e.getId())) {
+                        hurt(m, e, attack(m) * f(c, "dmg", 1.0F), 2.0);
+                        e.push(forward(yaw).x * 0.8, 0.45, forward(yaw).z * 0.8);
+                        m.playKind("impact");
+                    }
+                }
+            }
+            if ((m.level().getGameTime() & 1) == 0) {
+                level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, m.getX(), m.getY() + 0.1, m.getZ(), 2, 0.8, 0.05, 0.8, 0.01);
+            }
+        }
+
+        // ---- the Molosse's breaths: 8 blocks from each mouth, stopped by the first solid block
+
+        private void breath(ServerLevel level, JsonObject b, float time, long now, LivingEntity t) {
+            String heads = b.get("heads").getAsString();
+            JsonArray off = b.getAsJsonArray("offsets");
+            float from = f(b, "from", 0.65F), to = f(b, "to", 1.30F);
+            for (int i = 0; i < heads.length(); i++) {
+                float o = off.size() > i ? off.get(i).getAsFloat() : 0.0F;
+                if (time < from + o - 0.1F || time > to + o) {
+                    continue;
+                }
+                String head = String.valueOf(heads.charAt(i));
+                float[] local = m.species().fxAt(curClip + "@" + head, time);
+                Vec3 mouth;
+                Vec3 dir;
+                if (local != null) {
+                    Vec3[] w = m.fxWorld(local, yaw);
+                    mouth = w[0];
+                    dir = w[1];
+                } else {
+                    mouth = m.position().add(forward(yaw).scale(m.getBbWidth() * 0.6)).add(0, m.getBbHeight() * 0.6, 0);
+                    dir = forward(yaw);
+                }
+                // the jet leaves the mouth toward the foe when the foe is in front of that head
+                if (t != null) {
+                    Vec3 toT = t.position().add(0, t.getBbHeight() * 0.5, 0).subtract(mouth).normalize();
+                    Vec3 flat = new Vec3(dir.x, 0, dir.z).normalize();
+                    if (flat.dot(new Vec3(toT.x, 0, toT.z).normalize()) > Math.cos(Math.toRadians(40))) {
+                        dir = toT;
+                    } else {
+                        dir = new Vec3(flat.x, -0.12, flat.z).normalize();
+                    }
+                }
+                float len = f(b, "length", 8.0F);
+                var hit = level.clip(new ClipContext(mouth, mouth.add(dir.scale(len)), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, m));
+                double reach = hit.getType() == HitResult.Type.MISS ? len : hit.getLocation().distanceTo(mouth);
+                if (time < from + o) {
+                    level.sendParticles(ParticleTypes.SMALL_FLAME, mouth.x, mouth.y, mouth.z, 2, 0.08, 0.08, 0.08, 0.01);
+                    continue;
+                }
+                for (double k = 0.4; k < reach; k += 0.7) {
+                    Vec3 p = mouth.add(dir.scale(k));
+                    double spread = 0.08 + k * Math.tan(Math.toRadians(f(b, "half", 10.0F)));
+                    level.sendParticles(ParticleTypes.FLAME, p.x, p.y, p.z, 1, spread * 0.5, spread * 0.5, spread * 0.5, 0.02);
+                }
+                double half = Math.toRadians(f(b, "half", 10.0F));
+                for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(mouth, mouth.add(dir.scale(reach))).inflate(1.5), e -> foe(m, e))) {
+                    Vec3 c = e.position().add(0, e.getBbHeight() * 0.5, 0);
+                    Vec3 rel = c.subtract(mouth);
+                    double along = rel.dot(dir);
+                    if (along < 0.0 || along > reach + e.getBbWidth() * 0.5) {
+                        continue;
+                    }
+                    double off2 = rel.subtract(dir.scale(along)).length();
+                    if (off2 > Math.max(0.7, along * Math.tan(half)) + e.getBbWidth() * 0.5) {
+                        continue;
+                    }
+                    // one pass every 0.3 s for this Molosse whatever the number of jets
+                    Long last = lastPass.get(e.getId());
+                    if (last == null || now - last >= 6) {
+                        lastPass.put(e.getId(), now);
+                        hurt(m, e, attack(m) * f(b, "dmg", 0.43F), 0.0);
+                        e.setSecondsOnFire(3);
+                    }
+                }
+            }
+        }
+
+        // ---- the Titan's ground blow
+
+        private void slam(ServerLevel level, JsonObject k, float time) {
+            if (done.contains(-1) || time < f(k, "t", 1.4F)) {
+                return;
+            }
+            done.add(-1);
+            float[] local = k.has("fx") ? m.species().fxAt(k.get("fx").getAsString(), f(k, "t", 1.4F)) : null;
+            Vec3 fist = local != null ? m.fxWorld(local, yaw)[0] : m.position().add(forward(yaw).scale(2.2));
+            Vec3 ground = new Vec3(fist.x, m.getY() + 0.1, fist.z);
+            float near = f(k, "near", 1.8F), radius = f(k, "radius", 3.0F);
+            for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(ground, ground).inflate(radius + 1.0, 2.5, radius + 1.0), e -> foe(m, e))) {
+                double d = Math.sqrt(e.distanceToSqr(ground.x, e.getY(), ground.z)) - e.getBbWidth() * 0.5;
+                if (d > radius || Math.abs(e.getY() - ground.y) > 2.5 || !clear(level, ground.add(0, 0.6, 0), e.position().add(0, e.getBbHeight() * 0.5, 0), m)) {
+                    continue;
+                }
+                hurt(m, e, attack(m) * (d <= near ? f(k, "dmg", 1.0F) : f(k, "wave", 0.67F)), d <= near ? 1.2 : 0.7);
+            }
+            BlockState under = level.getBlockState(BlockPos.containing(ground).below());
+            level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, under.isAir() ? net.minecraft.world.level.block.Blocks.BASALT.defaultBlockState() : under),
+                    ground.x, ground.y + 0.2, ground.z, 60, radius * 0.4, 0.2, radius * 0.4, 0.15);
+            level.sendParticles(ParticleTypes.LARGE_SMOKE, ground.x, ground.y + 0.4, ground.z, 16, radius * 0.4, 0.3, radius * 0.4, 0.02);
+            m.playKind("slam");
+        }
+
+        // ---- the Graveur: seal on the ground where the foe stood, beam from the right palm, reinforcement of an ally
+
+        private void seal(ServerLevel level, JsonObject k, float time) {
+            if (seal == null) {
+                return;
+            }
+            float at = f(k, "t", 1.5F), r = f(k, "radius", 2.6F);
+            if (!done.contains(-2)) {
+                if (time < at && (m.level().getGameTime() & 1) == 0) {
+                    // the seal draws itself on the ground before it bursts: room to step out
+                    for (int i = 0; i < 12; i++) {
+                        double a = i / 12.0 * Math.PI * 2 + time;
+                        dust(level, seal.add(Math.cos(a) * r, 0.1, Math.sin(a) * r), 0.8F, 0.05F, 0.05F, 1.3F, 1, 0.0);
+                    }
+                    dust(level, seal.add(0, 0.1, 0), 0.95F, 0.3F, 0.1F, 1.0F, 2, r * 0.4);
+                }
+                if (time >= at) {
+                    done.add(-2);
+                    for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(seal, seal).inflate(r, 2.0, r), e -> foe(m, e))) {
+                        if (Math.sqrt(e.distanceToSqr(seal.x, e.getY(), seal.z)) <= r + e.getBbWidth() * 0.5 && Math.abs(e.getY() - seal.y) < 2.0) {
+                            hurt(m, e, attack(m) * f(k, "dmg", 1.4F), 0.3);
+                            e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, (int) f(k, "slow", 60.0F), 1), m);
+                        }
+                    }
+                    level.sendParticles(ParticleTypes.FLAME, seal.x, seal.y + 0.2, seal.z, 40, r * 0.5, 0.2, r * 0.5, 0.05);
+                    dust(level, seal.add(0, 0.5, 0), 0.9F, 0.1F, 0.05F, 2.0F, 30, r * 0.5);
+                    m.playKind("seal");
+                }
+            }
+        }
+
+        private void beam(ServerLevel level, JsonObject k, float time, long now, LivingEntity t) {
+            float from = f(k, "from", 1.21F), to = f(k, "to", 2.33F);
+            if (time < from || time > to || t == null) {
+                return;
+            }
+            float[] local = k.has("fx") ? m.species().fxAt(k.get("fx").getAsString(), time) : null;
+            Vec3 palm = local != null ? m.fxWorld(local, yaw)[0] : m.position().add(forward(yaw).scale(0.6)).add(0, 1.5, 0);
+            Vec3 dir = t.position().add(0, t.getBbHeight() * 0.55, 0).subtract(palm).normalize();
+            float len = f(k, "length", 16.0F);
+            var hit = level.clip(new ClipContext(palm, palm.add(dir.scale(len)), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, m));
+            double reach = hit.getType() == HitResult.Type.MISS ? len : hit.getLocation().distanceTo(palm);
+            for (double d = 0.3; d < reach; d += 0.35) {
+                Vec3 p = palm.add(dir.scale(d));
+                dust(level, p, 0.9F, 0.06F, 0.06F, 0.9F, 1, 0.02);
+            }
+            if (now % (long) f(k, "every", 5.0F) == 0) {
+                for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(palm, palm.add(dir.scale(reach))).inflate(1.0), e -> foe(m, e))) {
+                    Vec3 rel = e.position().add(0, e.getBbHeight() * 0.5, 0).subtract(palm);
+                    double along = rel.dot(dir);
+                    if (along > 0 && along <= reach + 0.5 && rel.subtract(dir.scale(along)).length() < e.getBbWidth() * 0.5 + 0.5) {
+                        hurt(m, e, attack(m) * f(k, "dmg", 0.45F), 0.0);
+                    }
+                }
+            }
+            if (!done.contains(-3)) {
+                done.add(-3);
+                m.playKind("beam");
+            }
+        }
+
+        /** An ally of the Legion within reach who is fighting and not yet reinforced. */
+        private BehemoonCreature buffTarget(JsonObject k) {
+            float r = f(k, "radius", 12.0F);
+            BehemoonCreature best = null;
+            for (BehemoonCreature o : m.level().getEntitiesOfClass(BehemoonCreature.class, m.getBoundingBox().inflate(r), LegionBrain::legion)) {
+                if (o != m && o.getTarget() != null && !o.hasEffect(MobEffects.DAMAGE_BOOST) && m.getSensing().hasLineOfSight(o)) {
+                    if (best == null || o.getHealth() / o.getMaxHealth() < best.getHealth() / best.getMaxHealth()) {
+                        best = o;
+                    }
+                }
+            }
+            return best;
+        }
+
+        private void buff(ServerLevel level, JsonObject k, float time) {
+            if (buffed == null || done.contains(-4) || time < f(k, "t", 1.46F)) {
+                return;
+            }
+            done.add(-4);
+            if (!buffed.isAlive()) {
+                return;
+            }
+            int ticks = (int) (f(k, "seconds", 12.0F) * 20.0F);
+            buffed.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, ticks, 0), m);
+            buffed.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, ticks, 0), m);
+            buffed.heal(buffed.getMaxHealth() * 0.25F);
+            Vec3 p = buffed.position().add(0, buffed.getBbHeight() * 0.6, 0);
+            dust(level, p, 0.95F, 0.2F, 0.1F, 1.4F, 24, buffed.getBbWidth() * 0.6);
+            level.sendParticles(ParticleTypes.ENCHANTED_HIT, p.x, p.y, p.z, 12, 0.4, 0.6, 0.4, 0.1);
+            m.playKind("buff");
+        }
+
+        // ---- the Aiguilleur: three needles from its hand, and its slip away
+
+        private void needles(ServerLevel level, JsonObject k, float time, LivingEntity t) {
+            JsonArray times = k.getAsJsonArray("times");
+            for (int i = 0; i < times.size(); i++) {
+                if (done.contains(i) || time < times.get(i).getAsFloat()) {
+                    continue;
+                }
+                done.add(i);
+                if (t == null || !t.isAlive()) {
+                    continue;
+                }
+                float[] local = k.has("fx") ? m.species().fxAt(k.get("fx").getAsString(), times.get(i).getAsFloat()) : null;
+                Vec3 hand = local != null ? m.fxWorld(local, m.yBodyRot)[0] : m.position().add(forward(m.yBodyRot).scale(0.6)).add(0, 1.4, 0);
+                dev.behemothmoon.entity.BloodNeedle n = new dev.behemothmoon.entity.BloodNeedle(dev.behemothmoon.registry.ModEntities.BLOOD_NEEDLE.get(), level);
+                n.setOwner(m);
+                n.setPos(hand.x, hand.y, hand.z);
+                double speed = f(k, "speed", 1.8F);
+                // aimed a little ahead of a moving foe
+                Vec3 aim = t.position().add(0, t.getBbHeight() * 0.55, 0).add(t.getDeltaMovement().scale(hand.distanceTo(t.position()) / speed));
+                n.setDeltaMovement(aim.subtract(hand).normalize().scale(speed));
+                n.damage = attack(m) * f(k, "dmg", 1.0F);
+                level.addFreshEntity(n);
+                m.playKind("needle");
+            }
+        }
+
+        private Vec3 blinkSpot(LivingEntity t, JsonObject k) {
+            JsonArray dist = k.getAsJsonArray("distance");
+            float lo = dist.get(0).getAsFloat(), hi = dist.get(1).getAsFloat();
+            Vec3 away = m.position().subtract(t.position()).multiply(1, 0, 1);
+            double base = away.lengthSqr() < 1.0E-4 ? m.getRandom().nextDouble() * Math.PI * 2 : Math.atan2(away.z, away.x);
+            for (int i = 0; i < 20; i++) {
+                double a = base + (m.getRandom().nextDouble() - 0.5) * Math.PI * 1.4;
+                double d = lo + m.getRandom().nextDouble() * (hi - lo);
+                int x = Mth.floor(t.getX() + Math.cos(a) * d), z = Mth.floor(t.getZ() + Math.sin(a) * d);
+                for (int dy = 3; dy >= -4; dy--) {
+                    BlockPos q = BlockPos.containing(x, t.getY() + dy, z);
+                    if (!m.level().isLoaded(q)) {
+                        break;
+                    }
+                    BlockState under = m.level().getBlockState(q.below());
+                    if (under.isFaceSturdy(m.level(), q.below(), Direction.UP) && m.level().getFluidState(q).isEmpty() && m.level().getFluidState(q.below()).isEmpty()
+                            && !under.is(dev.behemothmoon.registry.BehemoonBlocks.SCARLET_MAGMA.get())
+                            && m.level().noCollision(m, m.getBoundingBox().move(x + 0.5 - m.getX(), q.getY() - m.getY(), z + 0.5 - m.getZ()))) {
+                        Vec3 p = new Vec3(x + 0.5, q.getY(), z + 0.5);
+                        if (clear(m.level(), p.add(0, 1.5, 0), t.getEyePosition(), m)) {
+                            return p;
+                        }
+                        break;
+                    }
+                }
+            }
+            return null;
+        }
+
+        private void blink(ServerLevel level, float time, LivingEntity t) {
+            JsonObject k = beh().getAsJsonObject("blink");
+            if (done.contains(-5) || time < f(k, "at", 0.85F) || blinkTo == null) {
+                return;
+            }
+            done.add(-5);
+            if (!m.level().noCollision(m, m.getBoundingBox().move(blinkTo.subtract(m.position())))) {
+                blinkTo = null; // the place has closed meanwhile: it stays, its spell not spent
+                return;
+            }
+            Vec3 from = m.position().add(0, 1.0, 0);
+            dust(level, from, 0.75F, 0.05F, 0.1F, 1.6F, 30, 0.5);
+            level.sendParticles(ParticleTypes.REVERSE_PORTAL, from.x, from.y, from.z, 20, 0.3, 0.6, 0.3, 0.05);
+            m.teleportTo(blinkTo.x, blinkTo.y, blinkTo.z);
+            m.getNavigation().stop();
+            Vec3 to = blinkTo.add(0, 1.0, 0);
+            dust(level, to, 0.75F, 0.05F, 0.1F, 1.6F, 30, 0.5);
+            level.sendParticles(ParticleTypes.REVERSE_PORTAL, to.x, to.y, to.z, 20, 0.3, 0.6, 0.3, 0.05);
+            m.playKind("blink");
+            // the recharge starts once it has arrived (sheet)
+            blinkReady = m.level().getGameTime() + (long) f(k, "cooldown", 160.0F);
+            if (t != null) {
+                yaw = m.yawTo(t.position());
+                m.setLockedYaw(yaw);
+            }
+            blinkTo = null;
+        }
+
+        // ---- moving between attacks
+
+        private void move(LivingEntity t, double d, boolean sees, long now) {
+            JsonObject b = beh();
+            if (b.has("keep")) {
+                JsonArray k = b.getAsJsonArray("keep");
+                float lo = k.get(0).getAsFloat(), hi = k.get(1).getAsFloat();
+                if (d < lo && sees) {
+                    // a mage backs away from a foe that comes in
+                    Vec3 away = m.position().subtract(t.position()).multiply(1, 0, 1).normalize().scale(4.0).add(m.position());
+                    if (now >= repath) {
+                        repath = now + 10;
+                        m.getNavigation().moveTo(away.x, away.y, away.z, m.runModifier());
+                    }
+                    m.fleeing = true;
+                    return;
+                }
+                if (d > hi || !sees) {
+                    if (now >= repath) {
+                        repath = now + 10;
+                        m.getNavigation().moveTo(t, m.walkModifier() * 1.3);
+                    }
+                    m.fleeing = false;
+                    return;
+                }
+                m.getNavigation().stop();
+                m.faceYaw(m.yawTo(t.position()), 20.0F);
+                return;
+            }
+            if (b.has("tusk_charge")) {
+                // the siege beast keeps room for its next run: it backs off a foe too close, waits facing it
+                if (d < 6.0) {
+                    Vec3 away = m.position().subtract(t.position()).multiply(1, 0, 1).normalize().scale(6.0).add(m.position());
+                    if (now >= repath) {
+                        repath = now + 20;
+                        m.getNavigation().moveTo(away.x, away.y, away.z, m.walkModifier() * 1.6);
+                    }
+                    return;
+                }
+                if (d > 11.0 || !sees) {
+                    if (now >= repath) {
+                        repath = now + 10;
+                        m.getNavigation().moveTo(t, m.walkModifier() * 1.5);
+                    }
+                    return;
+                }
+                m.getNavigation().stop();
+                m.faceYaw(m.yawTo(t.position()), 15.0F);
+                return;
+            }
+            if (b.has("mounted")) {
+                JsonObject c = b.getAsJsonObject("charge");
+                float lo = c.getAsJsonArray("range").get(0).getAsFloat();
+                if (d < lo) {
+                    // too close for the lance: it trots away to take its run again (sheet)
+                    Vec3 away = m.position().subtract(t.position()).multiply(1, 0, 1).normalize().scale(10.0).add(m.position());
+                    if (now >= repath) {
+                        repath = now + 20;
+                        m.getNavigation().moveTo(away.x, away.y, away.z, m.modifierFor(f(b, "trot_speed", 2.77F)));
+                    }
+                    m.motion = b.has("trot") ? b.get("trot").getAsString() : null;
+                    return;
+                }
+                m.motion = null;
+                if (now >= repath) {
+                    repath = now + 10;
+                    if (d > 16.0) {
+                        m.getNavigation().moveTo(t, m.runModifier());
+                    } else {
+                        // a little aside, for a clear lane
+                        Vec3 side = new Vec3(-(t.getZ() - m.getZ()), 0, t.getX() - m.getX()).normalize().scale(m.getRandom().nextBoolean() ? 4 : -4);
+                        Vec3 p = m.position().add(side);
+                        m.getNavigation().moveTo(p.x, p.y, p.z, m.walkModifier());
+                    }
+                }
+                return;
+            }
+            float reach = 2.0F;
+            if (b.has("attacks")) {
+                for (JsonElement e : b.getAsJsonArray("attacks")) {
+                    JsonArray r = e.getAsJsonObject().getAsJsonArray("range");
+                    if (r.get(0).getAsFloat() == 0.0F) {
+                        reach = Math.max(reach, r.get(1).getAsFloat() - 0.4F);
+                    }
+                }
+            }
+            if (d > reach) {
+                m.fleeing = d > 5.0;
+                if (now >= repath || m.getNavigation().isDone()) {
+                    repath = now + 8;
+                    m.getNavigation().moveTo(t, d > 5.0 ? m.runModifier() : m.walkModifier() * 1.4);
+                }
+            } else {
+                m.getNavigation().stop();
+                m.fleeing = false;
+                m.faceYaw(m.yawTo(t.position()), 25.0F);
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ the Vigie des cretes
+
+    /**
+     * It watches from its post (Veille, a short round), stops when it sees an intruder and raises its lantern; if it has
+     * kept the intruder in sight until the shutter is open (1.98 s of "Signal"), the alarm goes once to the Legion already
+     * within 24 blocks - no reinforcement appears. Out of sight before that, the gesture ends without an alarm. 12 s
+     * between alarms, then back to its post.
+     */
+    static final class VigilGoal extends Goal {
+        private final BehemoonCreature m;
+        private Player seen;
+        private long start;
+        private boolean lost;
+        private boolean sent;
+        private long next;
+
+        VigilGoal(BehemoonCreature m) {
+            this.m = m;
+            setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
+        }
+
+        private JsonObject k() {
+            return m.baseSpecies().behavior.getAsJsonObject("vigil");
+        }
+
+        @Override
+        public boolean canUse() {
+            long now = m.level().getGameTime();
+            if (now < next || Math.floorMod(now - m.getId(), 5L) >= 2) {
+                return false;
+            }
+            seen = seen(m, f(m.baseSpecies().behavior, "detect", 18.0F));
+            return seen != null;
+        }
+
+        @Override
+        public void start() {
+            start = m.level().getGameTime();
+            lost = false;
+            sent = false;
+            m.getNavigation().stop();
+            m.perform(0, m.yawTo(seen.position()), k().get("clip").getAsString());
+            m.playKind("spot");
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return m.level().getGameTime() - start < m.species().duration(k().get("clip").getAsString()) * 20.0F && m.isAlive();
+        }
+
+        @Override
+        public boolean requiresUpdateEveryTick() {
+            return true;
+        }
+
+        @Override
+        public void tick() {
+            float t = (m.level().getGameTime() - start) / 20.0F;
+            if (seen == null || !seen.isAlive() || seen.isSpectator() || !m.getSensing().hasLineOfSight(seen)) {
+                lost = true;
+            } else if (!sent) {
+                m.setLockedYaw(Mth.approachDegrees(m.getYRot(), m.yawTo(seen.position()), 10.0F));
+            }
+            if (!sent && t >= f(k(), "at", 1.98F)) {
+                sent = true;
+                ServerLevel level = (ServerLevel) m.level();
+                Vec3 lantern = m.position().add(forward(m.yBodyRot).scale(0.4)).add(0, 2.4, 0);
+                if (!lost && seen != null) {
+                    int called = 0;
+                    for (BehemoonCreature o : level.getEntitiesOfClass(BehemoonCreature.class, m.getBoundingBox().inflate(f(k(), "radius", 24.0F)), LegionBrain::legion)) {
+                        if (o != m && !o.baseSpecies().behavior.has("vigil") && o.getTarget() == null) {
+                            o.setTarget(seen);
+                            called++;
+                        }
+                    }
+                    ALARMS.put(m.getUUID(), called);
+                    level.playSound(null, lantern.x, lantern.y, lantern.z, SoundEvents.RAID_HORN.value(), SoundSource.HOSTILE, 3.0F, 1.1F);
+                    dust(level, lantern, 1.0F, 0.35F, 0.05F, 1.8F, 30, 0.3);
+                    level.sendParticles(ParticleTypes.FLAME, lantern.x, lantern.y, lantern.z, 12, 0.1, 0.4, 0.1, 0.05);
+                } else {
+                    // the lens still shows behind the shutter, but nothing is passed on
+                    ALARMS.put(m.getUUID(), -1);
+                    dust(level, lantern, 1.0F, 0.6F, 0.2F, 1.0F, 6, 0.1);
+                }
+            }
+        }
+
+        @Override
+        public void stop() {
+            next = m.level().getGameTime() + (sent && !lost ? (long) f(k(), "cooldown", 240.0F) : 60L);
+            seen = null;
+        }
+    }
+
+    /** For the CI: what the last signal of a Vigie did (allies called, -1 = out of sight, no alarm). */
+    public static final Map<UUID, Integer> ALARMS = new HashMap<>();
+
+    // ------------------------------------------------------------------ patrols and posts
+
+    /**
+     * A patrol: its leader walks from point to point on dry ground with halts on guard; the others keep their place
+     * behind it. A member without a living leader becomes its own leader.
+     */
+    static final class PatrolGoal extends Goal {
+        private final BehemoonCreature m;
+        private Vec3 to;
+        private long until;
+
+        PatrolGoal(BehemoonCreature m) {
+            this.m = m;
+            setFlags(EnumSet.of(Flag.MOVE));
+        }
+
+        private BehemoonCreature leader() {
+            var tag = m.getPersistentData();
+            if (!tag.hasUUID("LegionLeader") || tag.getUUID("LegionLeader").equals(m.getUUID())) {
+                return null;
+            }
+            Entity e = ((ServerLevel) m.level()).getEntity(tag.getUUID("LegionLeader"));
+            if (e instanceof BehemoonCreature l && l.isAlive() && l.distanceToSqr(m) < 64 * 64) {
+                return l;
+            }
+            tag.putUUID("LegionLeader", m.getUUID());
+            return null;
+        }
+
+        @Override
+        public boolean canUse() {
+            return m.getTarget() == null && !m.busy() && Math.floorMod(m.level().getGameTime() - m.getId(), 20L) < 2;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return m.getTarget() == null && m.level().getGameTime() < until;
+        }
+
+        @Override
+        public void start() {
+            long now = m.level().getGameTime();
+            BehemoonCreature l = leader();
+            if (l != null) {
+                // its place in the line: behind the leader, a little aside
+                int slot = Math.floorMod(m.getUUID().hashCode(), 4);
+                Vec3 back = forward(l.yBodyRot).scale(-(2.5 + (slot / 2) * 2.0));
+                Vec3 side = forward(l.yBodyRot + 90.0F).scale(slot % 2 == 0 ? 1.6 : -1.6);
+                to = l.position().add(back).add(side);
+                until = now + 40;
+                if (to.distanceToSqr(m.position()) > 2.0) {
+                    double speed = l.getNavigation().isInProgress() ? 1.15 : 1.0;
+                    m.getNavigation().moveTo(to.x, to.y, to.z, m.walkModifier() * speed);
+                }
+                return;
+            }
+            if (m.getRandom().nextInt(3) == 0) {
+                // a halt on guard
+                to = null;
+                until = now + 80 + m.getRandom().nextInt(120);
+                m.getNavigation().stop();
+                return;
+            }
+            to = point();
+            until = now + 400;
+            if (to != null) {
+                m.getNavigation().moveTo(to.x, to.y, to.z, m.walkModifier());
+            }
+        }
+
+        @Override
+        public void tick() {
+            if (to != null && m.getNavigation().isDone() && leader() == null) {
+                until = 0;
+            }
+        }
+
+        /** A dry point of the scarlet ground 10 to 22 blocks away. */
+        private Vec3 point() {
+            for (int i = 0; i < 12; i++) {
+                double a = m.getRandom().nextDouble() * Math.PI * 2;
+                double d = 10 + m.getRandom().nextDouble() * 12;
+                int x = Mth.floor(m.getX() + Math.cos(a) * d), z = Mth.floor(m.getZ() + Math.sin(a) * d);
+                BlockPos q = BlockPos.containing(x, m.level().getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z), z);
+                if (!m.level().isLoaded(q) || Math.abs(q.getY() - m.getY()) > 6) {
+                    continue;
+                }
+                if (dry(m.level(), q)) {
+                    return Vec3.atBottomCenterOf(q);
+                }
+            }
+            return null;
+        }
+    }
+
+    /** Dry footing for the Legion: a solid block, no fluid, not the Scarlet Magma (its own patrols stay off it). */
+    public static boolean dry(Level level, BlockPos feet) {
+        BlockState under = level.getBlockState(feet.below());
+        return under.isFaceSturdy(level, feet.below(), Direction.UP) && level.getFluidState(feet).isEmpty() && level.getFluidState(feet.below()).isEmpty()
+                && !under.is(dev.behemothmoon.registry.BehemoonBlocks.SCARLET_MAGMA.get()) && !under.is(net.minecraft.world.level.block.Blocks.MAGMA_BLOCK);
+    }
+
+    /** Those who guard a place (Titan, Molosse, the Cavalier on its ground) go back to it when there is no one to fight. */
+    static final class PostGoal extends Goal {
+        private final BehemoonCreature m;
+
+        PostGoal(BehemoonCreature m) {
+            this.m = m;
+            setFlags(EnumSet.of(Flag.MOVE));
+        }
+
+        @Override
+        public boolean canUse() {
+            if (m.home == null) {
+                m.home = m.blockPosition();
+            }
+            return m.getTarget() == null && !m.busy() && m.home.distSqr(m.blockPosition()) > 64 && Math.floorMod(m.level().getGameTime() - m.getId(), 20L) < 2;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return m.getTarget() == null && m.home != null && m.home.distSqr(m.blockPosition()) > 9 && !m.getNavigation().isDone();
+        }
+
+        @Override
+        public void start() {
+            m.getNavigation().moveTo(m.home.getX() + 0.5, m.home.getY(), m.home.getZ() + 0.5, m.walkModifier());
+        }
+    }
+}

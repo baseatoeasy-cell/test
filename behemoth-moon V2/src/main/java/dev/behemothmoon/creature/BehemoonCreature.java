@@ -505,6 +505,12 @@ public class BehemoonCreature extends PathfinderMob {
         return super.getTypeName();
     }
 
+    /** v2.25.0 - the Legion's soldiers are monsters: none in Peaceful. */
+    @Override
+    protected boolean shouldDespawnInPeaceful() {
+        return "monster".equals(baseSpecies().category);
+    }
+
     @Override
     public boolean removeWhenFarAway(double distance) {
         return !baseSpecies().behavior.has("persistent") && !hasCustomName() && owner == null;
@@ -534,6 +540,10 @@ public class BehemoonCreature extends PathfinderMob {
 
     @Override
     public boolean hurt(net.minecraft.world.damagesource.DamageSource source, float amount) {
+        // v2.25.0 - a Legionnaire's shield stops a blow from the front; the Legion does not hurt itself
+        if (!level().isClientSide && (LegionBrain.legion(this) && LegionBrain.legion(source.getEntity()) || LegionBrain.blocks(this, source))) {
+            return false;
+        }
         boolean hurt = super.hurt(source, amount);
         if (hurt && !level().isClientSide && isAlive()) {
             CreatureBrain.onHurt(this, source);
@@ -744,6 +754,13 @@ public class BehemoonCreature extends PathfinderMob {
         lockedYaw = Float.isNaN(yaw) ? getYRot() : yaw;
         stepEnd = 0;
         advanceStep();
+    }
+
+    /** v2.25.0 - an action that keeps facing its foe until its blow (the Legion). */
+    public void setLockedYaw(float yaw) {
+        if (!Float.isNaN(lockedYaw)) {
+            lockedYaw = yaw;
+        }
     }
 
     public boolean busy() {

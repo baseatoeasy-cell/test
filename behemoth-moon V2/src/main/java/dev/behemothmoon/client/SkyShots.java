@@ -261,6 +261,11 @@ public final class SkyShots {
             log("regolith plan: " + STEPS.size() + " steps");
             return;
         }
+        if (Boolean.getBoolean("behemothmoon.skyshots.legion") && SITES[2] != null) {
+            legion(mc);
+            log("legion plan: " + STEPS.size() + " steps");
+            return;
+        }
         if (Boolean.getBoolean("behemothmoon.skyshots.terraces") && SITES[1] != null) {
             terraces(mc);
             log("terraces plan: " + STEPS.size() + " steps");
@@ -709,6 +714,346 @@ public final class SkyShots {
      * bubble, the Rosace closing and opening, the Fendecume's warning and attack, the wolves' growl and bite, the
      * Sautefaille's flight, the Retourne-galet's pebble, the Picore-lune's flights, the Voilier's sail at dusk.
      */
+    // ------------------------------------------------------------------ v2.25.0: the Scarlet Legion (plan "legion")
+
+    private static final String[] LEGION = {"legionnaire_de_ligne", "briseur_ecarlate", "cavalier_de_bronze", "vigie_des_cretes", "titan_de_korvath",
+            "molosse_de_garde_de_korvath", "tusker", "graveur_des_sceaux", "aiguilleur_de_sang"};
+
+    private static String legionCensus(ServerLevel moon, Vec3 at, double r) {
+        java.util.Map<String, Integer> n = new java.util.TreeMap<>();
+        int leaders = 0;
+        for (dev.behemothmoon.creature.BehemoonCreature c : moon.getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class,
+                new net.minecraft.world.phys.AABB(at, at).inflate(r), dev.behemothmoon.creature.LegionBrain::legion)) {
+            n.merge(c.species().id, 1, Integer::sum);
+            leaders += c.getPersistentData().getBoolean("LegionPatrol") ? 1 : 0;
+        }
+        return n + ", patrols " + leaders;
+    }
+
+    /**
+     * The Scarlet Legion: who appears on the wastes as generated (2 minutes by day around a player), then each unit on a
+     * flat arena: its picture, its fight against the tester (who hurts him, with what, the clips played), the shield
+     * from the front and from behind, no blow between allies, the Vigie's alarm in sight and out of sight, the lava and
+     * the Scarlet Magma.
+     */
+    private static void legion(Minecraft mc) {
+        MinecraftServer server = mc.getSingleplayerServer();
+        Vec3 site = SITES[2];
+        int[] a = {0, 0, 0};
+        server.executeBlocking(() -> {
+            server.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(true, server);
+            server.setDifficulty(Difficulty.NORMAL, true);
+            ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+            int x = (int) site.x, z = (int) site.z;
+            int y = moon.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+            a[0] = x;
+            a[1] = y;
+            a[2] = z;
+            log("legion site " + x + " " + y + " " + z + " biome " + moon.getBiome(new BlockPos(x, y, z)).unwrapKey().map(k -> k.location().getPath()).orElse("?"));
+        });
+        // 1. as generated: two minutes by day, the tester standing on the wastes
+        STEPS.add(mc2 -> setTime(mc2, BASE_DAY + 2000));
+        STEPS.add(mc2 -> {
+            yaw = 0.0F;
+            pitch = 10.0F;
+            aiming = true;
+            listening = true;
+            HEARD.clear();
+            boolean ok = teleport(mc2, new Vec3(a[0] + 0.5, a[1] + 0.2, a[2] + 0.5));
+            server.executeBlocking(() -> armoured(sp(server)));
+            return ok ? 100 : 1;
+        });
+        for (int k = 1; k <= 4; k++) {
+            int kk = k;
+            STEPS.add(mc2 -> {
+                server.executeBlocking(() -> {
+                    ServerPlayer p = sp(server);
+                    armoured(p);
+                    log("legion natural +" + (kk * 30) + " s: " + legionCensus(server.getLevel(Behemoon.LEVEL), p.position(), 96)
+                            + ", player at " + p.blockPosition().toShortString() + ", hurt " + HEARD.entrySet().stream().filter(e -> e.getKey().contains("player hurt by")).map(e -> e.getKey().trim() + "=" + e.getValue()).toList());
+                });
+                return 600;
+            });
+        }
+        STEPS.add(mc2 -> {
+            // a picture of a unit found by itself
+            Vec3[] at = {null};
+            server.executeBlocking(() -> {
+                var list = server.getLevel(Behemoon.LEVEL).getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class,
+                        sp(server).getBoundingBox().inflate(96), dev.behemothmoon.creature.LegionBrain::legion);
+                if (!list.isEmpty()) {
+                    at[0] = list.get(0).position();
+                    log("legion natural shot: " + list.get(0).species().id + " at " + list.get(0).blockPosition().toShortString() + " clip " + list.get(0).clip());
+                }
+            });
+            if (at[0] == null) {
+                return 1;
+            }
+            yaw = 0.0F;
+            pitch = 20.0F;
+            server.executeBlocking(() -> sp(server).setGameMode(net.minecraft.world.level.GameType.CREATIVE));
+            return teleport(mc2, at[0].add(0, 3.5, -7)) ? 40 : 1;
+        });
+        STEPS.add(mc2 -> shot(mc2, "legion_natural"));
+        // 2. the arena: a flat floor of scorched rock, 48 x 48, clear above
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                server.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(false, server);
+                int x = a[0], y = a[1], z = a[2];
+                command(server, String.format("kill @e[type=!player,x=%d,y=%d,z=%d,distance=..140]", x, y, z));
+                for (int dy = 0; dy <= 14; dy += 2) {
+                    command(server, String.format("fill %d %d %d %d %d %d air", x - 24, y + dy, z - 24, x + 24, y + dy + 1, z + 24));
+                }
+                command(server, String.format("fill %d %d %d %d %d %d behemothmoon:scorched_rock", x - 24, y - 1, z - 24, x + 24, y - 1, z + 24));
+                command(server, String.format("fill %d %d %d %d %d %d behemothmoon:scorched_rock", x - 24, y - 2, z - 24, x + 24, y - 2, z + 24));
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                for (int i = 0; i < LEGION.length; i++) {
+                    var c = put(moon, LEGION[i], x - 20 + i * 5 + 0.5, y, z + 0.5, 0.0F);
+                    if (c != null) {
+                        c.setNoAi(true);
+                    }
+                }
+            });
+            return 60;
+        });
+        for (int i = 0; i < LEGION.length; i++) {
+            int ii = i;
+            STEPS.add(mc2 -> {
+                float[] size = {1.0F};
+                server.executeBlocking(() -> {
+                    var list = server.getLevel(Behemoon.LEVEL).getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class,
+                            new net.minecraft.world.phys.AABB(a[0] - 30, a[1] - 2, a[2] - 4, a[0] + 30, a[1] + 8, a[2] + 4), e -> e.species().id.equals(LEGION[ii]));
+                    if (!list.isEmpty()) {
+                        size[0] = Math.max(list.get(0).getBbWidth(), list.get(0).getBbHeight());
+                        log("legion gallery " + LEGION[ii] + ": hp " + Math.round(list.get(0).getHealth()) + ", fire immune " + list.get(0).fireImmune()
+                                + ", clip " + list.get(0).clip());
+                    } else {
+                        log("legion gallery " + LEGION[ii] + ": missing");
+                    }
+                });
+                yaw = 160.0F;
+                pitch = 12.0F;
+                double d = 2.5 + size[0] * 1.3;
+                return teleport(mc2, new Vec3(a[0] - 20 + ii * 5 + 0.5 - d * 0.34, a[1] + size[0] * 0.55 + 0.4, a[2] + 0.5 + d)) ? 30 : 1;
+            });
+            STEPS.add(mc2 -> shot(mc2, "legion_" + LEGION[ii]));
+        }
+        // 3. each fighter against the tester (Resistance IV: a real player comes over-equipped)
+        String[] fighters = {"legionnaire_de_ligne", "briseur_ecarlate", "cavalier_de_bronze", "titan_de_korvath", "molosse_de_garde_de_korvath",
+                "tusker", "graveur_des_sceaux", "aiguilleur_de_sang"};
+        int[] far = {5, 5, 18, 6, 7, 10, 9, 11};
+        for (int f = 0; f < fighters.length; f++) {
+            int ff = f;
+            STEPS.add(mc2 -> {
+                server.executeBlocking(() -> {
+                    command(server, String.format("kill @e[type=!player,x=%d,y=%d,z=%d,distance=..60]", a[0], a[1], a[2]));
+                    put(server.getLevel(Behemoon.LEVEL), fighters[ff], a[0] + 0.5, a[1], a[2] + 0.5 - far[ff], 0.0F);
+                });
+                HEARD.clear();
+                CLIPS_SEEN.clear();
+                watchClips = true;
+                yaw = 180.0F;
+                pitch = 8.0F;
+                boolean ok = teleport(mc2, new Vec3(a[0] + 0.5, a[1], a[2] + 0.5));
+                server.executeBlocking(() -> armoured(sp(server)));
+                return ok ? 120 : 1;
+            });
+            STEPS.add(mc2 -> shot(mc2, "legion_fight_" + fighters[ff]));
+            if (fighters[f].equals("aiguilleur_de_sang")) {
+                // come close to it: it slips away
+                STEPS.add(mc2 -> {
+                    server.executeBlocking(() -> {
+                        ServerPlayer p = sp(server);
+                        var list = p.level().getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class, p.getBoundingBox().inflate(40), e -> e.species().id.equals("aiguilleur_de_sang"));
+                        if (!list.isEmpty()) {
+                            var c = list.get(0);
+                            p.teleportTo(c.getX() + 2.0, c.getY(), c.getZ(), p.getYRot(), p.getXRot());
+                            BLINK_FROM[0] = c.position();
+                        }
+                    });
+                    return 60;
+                });
+                STEPS.add(mc2 -> {
+                    server.executeBlocking(() -> {
+                        ServerPlayer p = sp(server);
+                        var list = p.level().getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class, p.getBoundingBox().inflate(40), e -> e.species().id.equals("aiguilleur_de_sang"));
+                        if (!list.isEmpty() && BLINK_FROM[0] != null) {
+                            log(String.format("legion aiguilleur blink: moved %.1f blocks, now %.1f from the player", list.get(0).position().distanceTo(BLINK_FROM[0]), list.get(0).distanceTo(p)));
+                        }
+                    });
+                    return 1;
+                });
+            }
+            STEPS.add(mc2 -> {
+                server.executeBlocking(() -> {
+                    ServerPlayer p = sp(server);
+                    var list = p.level().getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class, p.getBoundingBox().inflate(40), e -> e.species().id.equals(fighters[ff]));
+                    String clips = CLIPS_SEEN.entrySet().stream().filter(e -> e.getKey().startsWith(fighters[ff])).map(e -> e.getValue().toString()).findFirst().orElse("[]");
+                    log("legion fight " + fighters[ff] + ": hurt " + HEARD.entrySet().stream().filter(e -> e.getKey().contains("player hurt by")).map(e -> e.getKey().trim() + "=" + e.getValue()).toList()
+                            + ", clips " + clips + (list.isEmpty() ? ", gone" : String.format(", at %.1f from the player", list.get(0).distanceTo(p))));
+                });
+                watchClips = false;
+                return 1;
+            });
+        }
+        // 4. the Legionnaire's shield: 8 blows from the front, 8 from behind (held still)
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                command(server, String.format("kill @e[type=!player,x=%d,y=%d,z=%d,distance=..60]", a[0], a[1], a[2]));
+                var c = put(server.getLevel(Behemoon.LEVEL), "legionnaire_de_ligne", a[0] + 0.5, a[1], a[2] - 1.5, 0.0F);
+                c.setNoAi(true);
+                c.setYRot(0.0F);
+                c.yBodyRot = 0.0F;
+                ServerPlayer p = sp(server);
+                armoured(p);
+                p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+                p.teleportTo(a[0] + 0.5, a[1], a[2] + 0.5, 180.0F, 0.0F);
+                SHIELD[0] = 0;
+                SHIELD[1] = 0;
+            });
+            return 20;
+        });
+        for (int h = 0; h < 16; h++) {
+            int hh = h;
+            STEPS.add(mc2 -> {
+                server.executeBlocking(() -> {
+                    ServerPlayer p = sp(server);
+                    var list = p.level().getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class, p.getBoundingBox().inflate(8), e -> e.species().id.equals("legionnaire_de_ligne"));
+                    if (list.isEmpty()) {
+                        return;
+                    }
+                    var c = list.get(0);
+                    if (hh == 8) {
+                        p.teleportTo(c.getX(), c.getY(), c.getZ() - 2.0, 0.0F, 0.0F); // behind it (it faces +Z)
+                    }
+                    c.setYRot(0.0F);
+                    c.yBodyRot = 0.0F;
+                    c.setHealth(c.getMaxHealth());
+                    c.invulnerableTime = 0;
+                    float before = c.getHealth();
+                    p.resetAttackStrengthTicker();
+                    p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE).setBaseValue(6.0);
+                    c.hurt(p.damageSources().playerAttack(p), 6.0F);
+                    if (c.getHealth() >= before) {
+                        SHIELD[hh < 8 ? 0 : 1]++;
+                    }
+                });
+                return 25;
+            });
+        }
+        STEPS.add(mc2 -> {
+            log("legion shield: blocked " + SHIELD[0] + "/8 from the front, " + SHIELD[1] + "/8 from behind");
+            return 1;
+        });
+        // 5. no blow between allies: a Briseur among 4 Legionnaires against the tester, 15 s
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                command(server, String.format("kill @e[type=!player,x=%d,y=%d,z=%d,distance=..60]", a[0], a[1], a[2]));
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                put(moon, "briseur_ecarlate", a[0] + 0.5, a[1], a[2] - 2.5, 0.0F);
+                for (int i = 0; i < 4; i++) {
+                    put(moon, "legionnaire_de_ligne", a[0] + 0.5 + (i % 2 == 0 ? -1.8 : 1.8), a[1], a[2] - 1.5 - i, 0.0F);
+                }
+                put(moon, "molosse_de_garde_de_korvath", a[0] + 4.5, a[1], a[2] - 4.5, 0.0F);
+                ServerPlayer p = sp(server);
+                p.teleportTo(a[0] + 0.5, a[1], a[2] + 0.5, 180.0F, 0.0F);
+                armoured(p);
+            });
+            HEARD.clear();
+            return 300;
+        });
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerPlayer p = sp(server);
+                StringBuilder b = new StringBuilder();
+                for (var c : p.level().getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class, p.getBoundingBox().inflate(30), dev.behemothmoon.creature.LegionBrain::legion)) {
+                    b.append(c.species().id).append(String.format(" %.0f/%.0f; ", c.getHealth(), c.getMaxHealth()));
+                }
+                log("legion allies after 15 s together: " + b + " player hurt " + HEARD.entrySet().stream().filter(e -> e.getKey().contains("player hurt by")).map(e -> e.getKey().trim() + "=" + e.getValue()).toList());
+            });
+            return 1;
+        });
+        // 6. the Vigie: alarm in sight (3 Legionnaires 22 blocks behind it take the tester), then hidden behind a wall
+        for (int v = 0; v < 2; v++) {
+            int vv = v;
+            STEPS.add(mc2 -> {
+                server.executeBlocking(() -> {
+                    command(server, String.format("kill @e[type=!player,x=%d,y=%d,z=%d,distance=..60]", a[0], a[1], a[2]));
+                    command(server, String.format("fill %d %d %d %d %d %d air", a[0] - 4, a[1], a[2] - 7, a[0] + 4, a[1] + 4, a[2] - 7));
+                    ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                    put(moon, "vigie_des_cretes", a[0] + 0.5, a[1], a[2] - 11.5, 0.0F);
+                    for (int i = 0; i < 3; i++) {
+                        put(moon, "legionnaire_de_ligne", a[0] - 1.5 + i * 2, a[1], a[2] - 23.5, 180.0F);
+                    }
+                    ServerPlayer p = sp(server);
+                    p.teleportTo(a[0] + 0.5, a[1], a[2] + 0.5, 180.0F, 0.0F);
+                    armoured(p);
+                    dev.behemothmoon.creature.LegionBrain.ALARMS.clear();
+                });
+                return vv == 0 ? 80 : 18;
+            });
+            if (v == 1) {
+                STEPS.add(mc2 -> {
+                    // a wall between them before the shutter opens
+                    server.executeBlocking(() -> command(server, String.format("fill %d %d %d %d %d %d behemothmoon:scorched_rock", a[0] - 4, a[1], a[2] - 7, a[0] + 4, a[1] + 4, a[2] - 7)));
+                    return 62;
+                });
+            }
+            STEPS.add(mc2 -> {
+                server.executeBlocking(() -> {
+                    ServerPlayer p = sp(server);
+                    int targeting = 0;
+                    for (var c : p.level().getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class, p.getBoundingBox().inflate(40), e -> e.species().id.equals("legionnaire_de_ligne"))) {
+                        targeting += c.getTarget() == p ? 1 : 0;
+                    }
+                    log("legion vigie " + (vv == 0 ? "in sight" : "hidden by a wall") + ": alarms " + dev.behemothmoon.creature.LegionBrain.ALARMS.values()
+                            + ", legionnaires after the player " + targeting);
+                });
+                return 1;
+            });
+        }
+        // 7. lava and Scarlet Magma: two Legionnaires held still, 5 s
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                command(server, String.format("kill @e[type=!player,x=%d,y=%d,z=%d,distance=..60]", a[0], a[1], a[2]));
+                int x = a[0] + 8, y = a[1], z = a[2] + 8;
+                command(server, String.format("fill %d %d %d %d %d %d behemothmoon:scorched_rock", x - 1, y, z - 1, x + 3, y + 1, z + 3));
+                command(server, String.format("fill %d %d %d %d %d %d lava", x, y, z, x + 2, y + 1, z + 2));
+                command(server, String.format("setblock %d %d %d behemothmoon:scarlet_magma", x - 8, y - 1, z));
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                var c1 = put(moon, "legionnaire_de_ligne", x + 1.5, y, z + 1.5, 0.0F);
+                var c2 = put(moon, "legionnaire_de_ligne", x - 7.5, y, z + 0.5, 0.0F);
+                c1.setNoAi(true);
+                c2.setNoAi(true);
+                sp(server).setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+            });
+            yaw = 135.0F;
+            pitch = 25.0F;
+            return teleport(mc2, new Vec3(a[0] + 12, a[1] + 4, a[2] + 4)) ? 100 : 1;
+        });
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerPlayer p = sp(server);
+                StringBuilder b = new StringBuilder();
+                for (var c : p.level().getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class, p.getBoundingBox().inflate(30), e -> e.species().id.equals("legionnaire_de_ligne"))) {
+                    b.append(String.format("%s on %s in lava %s: %.0f/%.0f; ", c.species().id, p.level().getBlockState(c.blockPosition().below()).getBlock(), c.isInLava(),
+                            c.getHealth(), c.getMaxHealth()));
+                }
+                log("legion lava and magma after 5 s: " + b);
+            });
+            return shot(mc2, "legion_lava");
+        });
+        STEPS.add(mc2 -> {
+            listening = false;
+            watchClips = false;
+            log("legion sounds: " + HEARD);
+            return 1;
+        });
+    }
+
+    private static final Vec3[] BLINK_FROM = {null};
+    private static final int[] SHIELD = {0, 0};
+
     private static void regolith(Minecraft mc) {
         MinecraftServer server = mc.getSingleplayerServer();
         Vec3 site = SITES[1];

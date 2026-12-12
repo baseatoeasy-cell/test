@@ -51,6 +51,16 @@ public final class ModCreatures {
         EGGS.put("fusant_amethyste", new int[]{0x3A2F6B, 0xC7C9E0});
         EGGS.put("pelerin_du_croissant", new int[]{0x2F3366, 0xE0D4FF});
         EGGS.put("rosace_des_tombants", new int[]{0x7E5AA8, 0xF0C8FF});
+        // v2.25.0 - lot 4a: the Scarlet Legion's army (blackened iron, bronze, scarlet)
+        EGGS.put("legionnaire_de_ligne", new int[]{0x2A2426, 0xB0221A});
+        EGGS.put("briseur_ecarlate", new int[]{0x1C1718, 0xFF6A20});
+        EGGS.put("cavalier_de_bronze", new int[]{0x6E4A26, 0xB0221A});
+        EGGS.put("vigie_des_cretes", new int[]{0x5E1E1A, 0xFFB040});
+        EGGS.put("titan_de_korvath", new int[]{0x302A2C, 0xFF6A20});
+        EGGS.put("molosse_de_garde_de_korvath", new int[]{0x2E2426, 0xC48A3A});
+        EGGS.put("tusker", new int[]{0x6E2A2C, 0x34405A});
+        EGGS.put("graveur_des_sceaux", new int[]{0x161213, 0xB0221A});
+        EGGS.put("aiguilleur_de_sang", new int[]{0x552B20, 0xFF4030});
     }
 
     public static final Map<String, RegistryObject<EntityType<BehemoonCreature>>> TYPES = new LinkedHashMap<>();
@@ -68,11 +78,13 @@ public final class ModCreatures {
                 case "ambient" -> MobCategory.AMBIENT;
                 default -> MobCategory.CREATURE;
             };
-            RegistryObject<EntityType<BehemoonCreature>> type = ModEntities.ENTITIES.register(id,
-                    () -> EntityType.Builder.<BehemoonCreature>of(BehemoonCreature::new, category)
-                            .sized(s.width, s.height)
-                            .clientTrackingRange(Math.max(8, (int) Math.ceil(s.width * 4)))
-                            .build(BehemothMoon.MOD_ID + ":" + id));
+            RegistryObject<EntityType<BehemoonCreature>> type = ModEntities.ENTITIES.register(id, () -> {
+                EntityType.Builder<BehemoonCreature> b = EntityType.Builder.<BehemoonCreature>of(BehemoonCreature::new, category)
+                        .sized(s.width, s.height)
+                        .clientTrackingRange(Math.max(8, (int) Math.ceil(s.width * 4)));
+                // v2.25.0 - the Legion is immune to lava, fire and the Scarlet Magma (Alexandre)
+                return (s.fireImmune ? b.fireImmune() : b).build(BehemothMoon.MOD_ID + ":" + id);
+            });
             TYPES.put(id, type);
             int[] c = e.getValue();
             SPAWN_EGGS.put(id, ModItems.ITEMS.register(id + "_spawn_egg", () -> new ForgeSpawnEggItem(type, c[0], c[1], new Item.Properties())));

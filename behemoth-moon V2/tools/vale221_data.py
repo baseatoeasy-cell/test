@@ -706,6 +706,146 @@ JEI.update({
 })
 
 
+# ---------------------------------------------------------------- v2.25.0 - lot 4a: the Scarlet Legion's army
+LEGION_IDS = ["legionnaire_de_ligne", "briseur_ecarlate", "cavalier_de_bronze", "vigie_des_cretes", "titan_de_korvath",
+              "molosse_de_garde_de_korvath", "tusker", "graveur_des_sceaux", "aiguilleur_de_sang"]
+LEGION_NAMES = {
+    "legionnaire_de_ligne": ("Légionnaire de ligne", "Line Legionnaire"),
+    "briseur_ecarlate": ("Briseur écarlate", "Scarlet Breaker"),
+    "cavalier_de_bronze": ("Cavalier de bronze", "Bronze Rider"),
+    "vigie_des_cretes": ("Vigie des crêtes", "Ridge Watcher"),
+    "titan_de_korvath": ("Titan de Korvath", "Titan of Korvath"),
+    "molosse_de_garde_de_korvath": ("Molosse de garde de Korvath", "Korvath's Guard Hound"),
+    "tusker": ("Tusker de Korvath", "Korvath's Tusker"),
+    "graveur_des_sceaux": ("Graveur des sceaux", "Seal Engraver"),
+    "aiguilleur_de_sang": ("Aiguilleur de sang", "Blood Needler"),
+}
+for _id, (_fr, _en) in LEGION_NAMES.items():
+    NAMES["entity.behemothmoon." + _id] = (_fr, _en)
+    NAMES["item.behemothmoon." + _id + "_spawn_egg"] = ("Œuf d'apparition de " + _fr, _en + " Spawn Egg")
+NAMES.update({
+    "entity.behemothmoon.aiguille_de_sang": ("Aiguille de sang", "Blood Needle"),
+    "item.behemothmoon.viande_de_tusker": ("Viande de Tusker crue", "Raw Tusker Meat"),
+    "item.behemothmoon.viande_de_tusker_rotie": ("Viande de Tusker rôtie", "Roasted Tusker Meat"),
+    "behemothmoon.chronicles.legion.p4": (
+        "Sur ses terres, la Légion tient les passages. Ses Légionnaires de ligne patrouillent derrière leur écu ; les Briseurs écarlates, "
+        "ses élites à deux mains, mènent les patrouilles lourdes ; les Cavaliers de bronze chargent sur les plateaux dégagés. Sur les crêtes, "
+        "les Vigies guettent les cols : si elles te gardent en vue jusqu'à ouvrir leur lanterne, l'alarme part vers la Légion déjà proche. "
+        "Korvath mène ses bêtes de siège, les Tuskers, avec ses convois, et ses titans et ses molosses gardent ses garnisons. Les mages d'Ysmera, "
+        "Graveurs des sceaux et Aiguilleurs de sang, marchent avec ses soldats. Aucun d'eux ne craint la lave, le feu ni le magma écarlate.",
+        "On its lands, the Legion holds the passes. Its Line Legionnaires patrol behind their shields; the Scarlet Breakers, its two-handed "
+        "elite, lead the heavy patrols; the Bronze Riders charge across the open plateaus. On the ridges, the Watchers keep the cols: if they "
+        "keep you in sight until their lantern opens, the alarm goes to the Legion already near. Korvath sends his siege beasts, the Tuskers, "
+        "with his convoys, and his titans and hounds guard his garrisons. Ysmera's mages, Seal Engravers and Blood Needlers, march with his "
+        "soldiers. None of them fears lava, fire or the scarlet magma."),
+})
+_LEG_FR = "|Membre de la Légion écarlate : il ne craint ni la lave, ni le feu, ni le magma écarlate, et ne frappe jamais un autre membre de la Légion."
+_LEG_EN = "|A member of the Scarlet Legion: it fears neither lava, fire nor the scarlet magma, and never strikes another member of the Legion."
+_PATROL_FR = "|Il apparaît dans les Terres écarlates, en surface, sur la cendre et la roche sèches (jamais sur le magma ni dans la Mer écarlate) : en patrouilles qui suivent leur chef, deux au plus autour de vous dans 64 blocs."
+_PATROL_EN = "|It appears on the surface of the Scarlet Wastes, on dry ash and rock (never on the magma nor in the Scarlet Sea): in patrols that follow their leader, at most two around you within 64 blocks."
+JEI.update({
+    "legionnaire_de_ligne_spawn_egg": (
+        "Légionnaire de ligne : le fantassin au bouclier de la Légion écarlate (70 PV avant le bonus de niveau, 8 d'armure).|"
+        "Il vous voit à 16 blocs, approche, prend la garde puis frappe : taille de lame, coup d'écu qui repousse. Son écu arrête les coups portés de face (100°) quand il est levé, et par réflexe une fois sur trois : il riposte aussitôt. Ses flancs et son dos restent vulnérables."
+        + _PATROL_FR + " Une patrouille compte 2 à 4 Légionnaires." + _LEG_FR + "|Butin : fer, pépites de sanguinite.",
+        "Line Legionnaire: the Scarlet Legion's shield infantryman (70 HP before the level bonus, 8 armour).|"
+        "It sees you at 16 blocks, closes in, takes guard and strikes: a blade cut, a shield bash that pushes back. Its shield stops blows from the front (100°) while raised, and by reflex one time in three: it ripostes at once. Its flanks and back stay open."
+        + _PATROL_EN + " A patrol is 2 to 4 Legionnaires." + _LEG_EN + "|Loot: iron, sanguinite nuggets."),
+    "briseur_ecarlate_spawn_egg": (
+        "Briseur écarlate : l'élite à deux mains de la Légion (140 PV, 12 d'armure).|"
+        "Taille courte au contact, frappe chargée à mi-portée (il s'engage : esquivez de côté), double frappe, et tourbillon à 360° quand plusieurs ennemis l'entourent (un seul coup par victime)."
+        + _PATROL_FR + " Une patrouille sur huit est une patrouille lourde : un Briseur et 1 ou 2 Légionnaires." + _LEG_FR + "|Butin : fer, sanguinite.",
+        "Scarlet Breaker: the Legion's two-handed elite (140 HP, 12 armour).|"
+        "Short cut up close, charged blow at mid range (it commits: dodge aside), double strike, and a 360° whirl when several foes surround it (one hit per victim)."
+        + _PATROL_EN + " One patrol in eight is a heavy patrol: a Breaker and 1 or 2 Legionnaires." + _LEG_EN + "|Loot: iron, sanguinite."),
+    "cavalier_de_bronze_spawn_egg": (
+        "Cavalier de bronze : l'unité montée de la Légion (160 PV, 10 d'armure).|"
+        "Il patrouille au pas, galope vers vous en terrain ouvert et charge quand il a une voie dégagée, sèche et assez large : sa lance ne touche qu'une fois par passage. Un mur, un bord ou un fluide arrête la charge. Trop près, il s'éloigne au trot pour reprendre son élan."
+        "|Il apparaît seul dans les Terres écarlates, sur une bande sèche d'au moins 3 × 6 blocs avec 4 blocs de hauteur libre ; un au plus dans 64 blocs." + _LEG_FR + "|Butin : fer, sanguinite, cuir.",
+        "Bronze Rider: the Legion's mounted unit (160 HP, 10 armour).|"
+        "It patrols at a walk, gallops toward you on open ground and charges when it has a clear, dry, wide enough lane: its lance strikes once per pass. A wall, an edge or a fluid stops the charge. Too close, it trots away to take its run again."
+        "|It appears alone in the Scarlet Wastes, on a dry strip at least 3 × 6 blocks with 4 blocks of headroom; at most one within 64 blocks." + _LEG_EN + "|Loot: iron, sanguinite, leather."),
+    "vigie_des_cretes_spawn_egg": (
+        "Vigie des crêtes : la sentinelle de la Légion (50 PV). Elle ne se bat pas.|"
+        "Depuis son poste en hauteur, elle vous repère à 18 blocs, s'arrête et lève sa lanterne. Si elle vous garde en vue jusqu'à l'ouverture du volet (2 s), l'alarme sonne : toute la Légion déjà présente dans 24 blocs vous prend pour cible. Aucun renfort n'apparaît. Mettez-vous à couvert avant : elle termine son geste sans donner l'alarme. 12 s entre deux alarmes."
+        "|Elle apparaît sur un rebord des Terres écarlates qui domine un passage d'au moins 3 blocs, en retrait du vide ; une au plus dans 64 blocs." + _LEG_FR + "|Butin : charbon lunaire, sanguinite.",
+        "Ridge Watcher: the Legion's sentry (50 HP). It does not fight.|"
+        "From its high post it spots you at 18 blocks, stops and raises its lantern. If it keeps you in sight until the shutter opens (2 s), the alarm sounds: all of the Legion already within 24 blocks targets you. No reinforcement appears. Get into cover before that: it ends its gesture without the alarm. 12 s between alarms."
+        "|It appears on a ledge of the Scarlet Wastes overlooking a passage at least 3 blocks lower, set back from the drop; at most one within 64 blocks." + _LEG_EN + "|Loot: lunar coal, sanguinite."),
+    "titan_de_korvath_spawn_egg": (
+        "Titan de Korvath : la créature de choc des garnisons de Korvath (320 PV, 16 d'armure, presque insensible au recul).|"
+        "Il pousse un cri en vous voyant, se met à portée, prend appui puis frappe le sol du poing : dégâts forts près du poing, plus faibles dans une onde de 3 blocs, une seule fois par victime et pas à travers un mur. Il lui faut 5 s pour recommencer : c'est votre fenêtre."
+        "|Il garde les garnisons de la Légion : il apparaîtra avec les structures. En attendant, seulement par son œuf ; il garde l'endroit où il est apparu." + _LEG_FR + "|Butin : fer, charbon lunaire, sanguinite brute.",
+        "Titan of Korvath: the shock creature of Korvath's garrisons (320 HP, 16 armour, nearly immune to knockback).|"
+        "It roars when it sees you, steps into reach, braces and slams the ground with its fist: heavy damage near the fist, less in a 3-block wave, once per victim and not through a wall. It needs 5 s to strike again: that is your window."
+        "|It guards the Legion's garrisons: it will appear with the structures. Until then, only from its egg; it guards the place it appeared at." + _LEG_EN + "|Loot: iron, lunar coal, raw sanguinite."),
+    "molosse_de_garde_de_korvath_spawn_egg": (
+        "Molosse de garde de Korvath : la bête de garde à trois têtes (200 PV, 10 d'armure).|"
+        "Trois gueules : morsures simples ou triple morsure de près, bond-morsure à quelques blocs, et souffles de braise jusqu'à 8 blocs depuis chaque gueule (un, ou les trois décalés). Le souffle s'arrête au premier bloc plein : un mur vous protège."
+        "|Il garde le périmètre des camps et des prisons de la Légion : il apparaîtra avec les structures. En attendant, seulement par son œuf. L'alarme d'une Vigie le lance sur vous." + _LEG_FR + "|Butin : os, sanguinite.",
+        "Korvath's Guard Hound: the three-headed guard beast (200 HP, 10 armour).|"
+        "Three maws: single or triple bites up close, a leaping bite from a few blocks, and ember breaths up to 8 blocks from each mouth (one, or all three in turn). The breath stops at the first solid block: a wall protects you."
+        "|It guards the perimeter of the Legion's camps and prisons: it will appear with the structures. Until then, only from its egg. A Watcher's alarm sends it after you." + _LEG_EN + "|Loot: bones, sanguinite."),
+    "tusker_spawn_egg": (
+        "Tusker de Korvath : la bête de siège de la Légion (220 PV, 10 d'armure).|"
+        "Il grogne, verrouille sa direction puis charge sur environ 5,5 blocs : un seul coup de défenses par victime, qui projette loin. Il s'arrête net contre un obstacle dur. Il garde ensuite ses distances pour reprendre son élan (6 s entre deux charges) : esquivez de côté."
+        "|Il accompagne une patrouille sur cinq dans les Terres écarlates (les convois de Korvath)." + _LEG_FR + "|Butin : 1 à 3 viandes de Tusker crues.",
+        "Korvath's Tusker: the Legion's siege beast (220 HP, 10 armour).|"
+        "It growls, locks its heading and charges about 5.5 blocks: one tusk blow per victim, which throws far. It stops dead against a hard obstacle. Then it keeps its distance to take its run again (6 s between charges): dodge aside."
+        "|It goes with one patrol in five in the Scarlet Wastes (Korvath's convoys)." + _LEG_EN + "|Loot: 1 to 3 raw Tusker meat."),
+    "graveur_des_sceaux_spawn_egg": (
+        "Graveur des sceaux : un mage d'Ysmera (120 PV, 8 d'armure), grimoire en main.|"
+        "Il garde ses distances : il grave un sceau au sol sous vos pieds (sortez-en avant qu'il n'éclate : dégâts et lenteur), lance un rayon de sang depuis sa paume droite (un mur l'arrête), frappe deux fois du poing au contact, et renforce un allié qui se bat (force, résistance, soins)."
+        "|Il marche avec une patrouille sur quatre, ou avec l'Aiguilleur de sang." + _LEG_FR + "|Butin : sanguinite, papier.",
+        "Seal Engraver: one of Ysmera's mages (120 HP, 8 armour), grimoire in hand.|"
+        "It keeps its distance: it engraves a seal on the ground under your feet (step out before it bursts: damage and slowness), casts a blood beam from its right palm (a wall stops it), punches twice up close, and reinforces a fighting ally (strength, resistance, healing)."
+        "|It walks with one patrol in four, or with the Blood Needler." + _LEG_EN + "|Loot: sanguinite, paper."),
+    "aiguilleur_de_sang_spawn_egg": (
+        "Aiguilleur de sang : un mage d'Ysmera (90 PV, 6 d'armure).|"
+        "Il se tient à distance et lance des salves de trois aiguilles de sang. Si vous approchez à moins de 4 blocs, il se téléporte vers un endroit sûr à 8-12 blocs d'où il vous voit (8 s de recharge après son arrivée)."
+        "|Il marche avec une patrouille sur quatre, ou avec le Graveur des sceaux." + _LEG_FR + "|Butin : sanguinite, pépites de fer.",
+        "Blood Needler: one of Ysmera's mages (90 HP, 6 armour).|"
+        "It stays at range and casts volleys of three blood needles. If you come within 4 blocks, it teleports to a safe place 8 to 12 blocks away from where it sees you (8 s of recharge after it arrives)."
+        "|It walks with one patrol in four, or with the Seal Engraver." + _LEG_EN + "|Loot: sanguinite, iron nuggets."),
+    "viande_de_tusker": (
+        "Viande de Tusker crue : 1 à 3 par Tusker adulte. Nourrit 4 (porc cru : 3). À cuire au four, au fumoir ou au feu de camp.",
+        "Raw Tusker Meat: 1 to 3 per adult Tusker. Feeds 4 (raw pork: 3). Cook it in a furnace, smoker or on a campfire."),
+    "viande_de_tusker_rotie": (
+        "Viande de Tusker rôtie : nourrit 10 (porc cuit : 8) et donne Résistance I pendant 30 s, la chair d'une bête de siège.",
+        "Roasted Tusker Meat: feeds 10 (cooked pork: 8) and gives Resistance I for 30 s, the flesh of a siege beast."),
+})
+
+LEGION_LOOT = {
+    "legionnaire_de_ligne": [("minecraft:iron_ingot", 0, 2), ("behemothmoon:sanguinite_nugget", 0, 2)],
+    "briseur_ecarlate": [("minecraft:iron_ingot", 1, 3), ("behemothmoon:sanguinite_nugget", 1, 3), ("behemothmoon:raw_sanguinite", 0, 1)],
+    "cavalier_de_bronze": [("minecraft:iron_ingot", 1, 2), ("behemothmoon:sanguinite_nugget", 1, 3), ("minecraft:leather", 0, 2)],
+    "vigie_des_cretes": [("behemothmoon:lunar_coal", 0, 2), ("behemothmoon:sanguinite_nugget", 0, 1)],
+    "titan_de_korvath": [("minecraft:iron_ingot", 1, 3), ("behemothmoon:lunar_coal", 0, 2), ("behemothmoon:raw_sanguinite", 1, 2)],
+    "molosse_de_garde_de_korvath": [("minecraft:bone", 1, 3), ("behemothmoon:sanguinite_nugget", 0, 2)],
+    "tusker": [("behemothmoon:viande_de_tusker", 1, 3)],
+    "graveur_des_sceaux": [("behemothmoon:sanguinite_nugget", 1, 2), ("minecraft:paper", 0, 2)],
+    "aiguilleur_de_sang": [("behemothmoon:sanguinite_nugget", 1, 2), ("minecraft:iron_nugget", 2, 5)],
+}
+
+
+def legion_data():
+    item = os.path.join(ASSETS, "models", "item")
+    for egg in LEGION_IDS:
+        write(os.path.join(item, egg + "_spawn_egg.json"), {"parent": "minecraft:item/template_spawn_egg"})
+    lt = os.path.join(DATA, "loot_tables", "entities")
+    for sid, drops in LEGION_LOOT.items():
+        pools = []
+        for name, lo, hi in drops:
+            fn = [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": lo, "max": hi}},
+                  {"function": "minecraft:looting_enchant", "count": {"type": "minecraft:uniform", "min": 0, "max": 1}}]
+            if name == "behemothmoon:viande_de_tusker":
+                fn.insert(1, {"function": "minecraft:furnace_smelt", "conditions": [{"condition": "minecraft:entity_properties", "entity": "this",
+                                                                                      "predicate": {"flags": {"is_on_fire": True}}}]})
+            pools.append({"rolls": 1, "entries": [{"type": "minecraft:item", "name": name, "functions": fn}],
+                          "conditions": [{"condition": "minecraft:killed_by_player"}] if name.startswith("behemothmoon:sanguinite") or name.endswith("raw_sanguinite") else []})
+        write(os.path.join(lt, sid + ".json"), {"type": "minecraft:entity", "pools": pools})
+
+
 def lang():
     keys_fr, keys_en = {}, {}
     for k, (fr, en) in NAMES.items():
@@ -740,5 +880,6 @@ if __name__ == "__main__":
     loot()
     recipes()
     tags()
+    legion_data()
     lang()
     print("vale 2.21 data:", len(JEI), "JEI pages")

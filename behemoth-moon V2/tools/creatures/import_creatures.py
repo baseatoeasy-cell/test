@@ -46,6 +46,118 @@ SPECIES = {
                               {"seq": ["perche*"], "hold": [4, 10], "weight": 3, "when": ["leaves"]},
                               {"seq": ["saut-perchoir"], "weight": 1, "when": ["leaves"]}]},
         sheet="Picore-lune V02 (Mers de Regolithe): GLB already at the 0.40 scale; short flights tree to tree, pecks seeds, dawn and dusk"),
+    # ---- v2.25.0 - lot 4a: the Scarlet Legion's army (Terres-et-Mer-Ecarlates). Behemoon is the hardest dimension: the
+    # sheets' health about x2.5, damage about x2 (the "dmg" of each hit multiplies "attack"). Immune to lava, fire and
+    # the Scarlet Magma (Alexandre). Gaits retimed so that they keep up with a player, the feet still planted.
+    "legionnaire_de_ligne": dict(
+        glb="scarlet/terres/Bestiaire/Legion/Mobs/01-Legionnaire/modele/Legionnaire-de-ligne-v08-anime.glb",
+        width=0.9, height=2.0, health=70, speed=0.25, attack=12, armor=8, toughness=2, knockback_resistance=0.3, xp=[10, 15],
+        category="monster", fire_immune=True,
+        idle="garde", walk="marche", walk_speed=1.10 / 1.2 * 2.0, run="course", run_speed=1.32 / 0.9 * 2.2,
+        death="chute", hurt="impact", retime={"marche": 2.0, "course": 2.2},
+        behavior={"legion": True, "detect": 16, "patrol": True,
+                  "block": {"clip": "blocage", "window": [0.31, 0.76], "arc": 100, "chance": 0.35, "riposte": "riposte"},
+                  "attacks": [
+                      {"clip": "taille", "range": [0, 2.4], "weight": 3, "cooldown": 24, "hits": [{"t": 0.94, "dmg": 1.15, "reach": 2.4, "arc": 100}]},
+                      {"clip": "coup_ecu", "range": [0, 2.0], "weight": 2, "cooldown": 24, "hits": [{"t": 0.51, "dmg": 0.5, "reach": 2.0, "arc": 90, "knock": 1.1}]},
+                      {"clip": "blocage", "range": [0, 2.8], "weight": 2, "cooldown": 30, "guard": True},
+                      {"clip": "riposte", "range": [0, 2.4], "weight": 0, "cooldown": 10, "hits": [{"t": 0.81, "dmg": 1.0, "reach": 2.4, "arc": 110}]}]},
+        sheet="Legionnaire de ligne v0.8: 28 HP, 6 armour, 0.90 x 2.00, reach 1.55, block 100 deg 0.31-0.76 s; riposte 6 at 0.81 s, cut 7 at 0.94 s, shield 3 at 0.51 s"),
+    "briseur_ecarlate": dict(
+        glb="scarlet/terres/Bestiaire/Legion/Mobs/02-Briseur/Briseur-ecarlate-v11/Briseur-ecarlate-v11.glb",
+        width=1.2, height=2.5, health=140, speed=0.25, attack=16, armor=12, toughness=4, knockback_resistance=0.5, xp=[25, 35],
+        category="monster", fire_immune=True,
+        idle="garde", walk="marche", walk_speed=1.0 / 1.4333 * 2.0, run="course", run_speed=1.5 / 1.0 * 2.0,
+        death="chute", hurt="impact", retime={"marche": 2.0, "course": 2.0}, in_place=["tourbillon_360"],
+        behavior={"legion": True, "detect": 16, "patrol": True,
+                  "attacks": [
+                      {"clip": "taille_courte", "range": [0, 2.6], "weight": 3, "cooldown": 20, "hits": [{"t": 0.73, "dmg": 1.0, "reach": 2.6, "arc": 100}]},
+                      {"clip": "frappe_chargee", "range": [1.8, 3.4], "weight": 3, "cooldown": 40, "lock": True, "hits": [{"t": 1.38, "dmg": 1.6, "reach": 3.4, "arc": 60}]},
+                      {"clip": "double_frappe", "range": [0, 2.8], "weight": 2, "cooldown": 40, "hits": [{"t": 0.90, "dmg": 0.9, "reach": 2.8, "arc": 100}, {"t": 1.96, "dmg": 0.9, "reach": 2.8, "arc": 100}]},
+                      {"clip": "tourbillon_360", "range": [0, 3.0], "weight": 1, "crowd": 3, "cooldown": 80, "sweep": {"from": 0.72, "to": 1.96, "dmg": 1.1, "reach": 3.0, "arc": 360}}]},
+        sheet="Briseur ecarlate v0.11: 54 HP, 10 armour, 1.20 x 2.50; short cut 8 at 0.73 s, charged 13 at 1.38 s, double 7+7 at 0.90/1.96 s, whirl 9 from 0.72 to 1.96 s"),
+    "cavalier_de_bronze": dict(
+        glb="scarlet/terres/Bestiaire/Legion/Mobs/03-Cavalier/Cavalier-de-bronze-v10.glb",
+        width=1.55, height=3.1, health=160, speed=0.25, attack=20, armor=10, toughness=4, knockback_resistance=0.7, xp=[30, 40],
+        category="monster", fire_immune=True,
+        idle="Veille", walk="Pas", walk_speed=0.89 / 1.4 * 2.2, run="Galop", run_speed=2.09 / 0.8 * 2.2,
+        retime={"Pas": 2.2, "Trot": 2.2, "Galop": 2.2, "Charge": 2.2}, root_motion=["Charge"], in_place=["Pas", "Trot", "Galop", "Charge"],
+        tracks={"Charge@lance": ("tip", "Charge", "cavalier.lance", (0, 0, 1))},
+        behavior={"legion": True, "detect": 18, "mounted": True, "trot": "Trot", "trot_speed": 1.26 * 2.2,
+                  "charge": {"clip": "Charge", "range": [7, 22], "cooldown": 100, "from": 1.45 / 2.2, "to": 4.14 / 2.2, "dmg": 1.0, "reach": 1.6, "width": 3, "height": 4}},
+        sheet="Cavalier de bronze v0.10: 64 HP, 8 armour, 1.55 x 3.10, 10 a contact; walk 0.64, trot 1.26, gallop 2.61 blocks/s; charge from 1.45 to 4.14 s"),
+    "vigie_des_cretes": dict(
+        glb="scarlet/terres/Bestiaire/Legion/Mobs/06-Vigie/Vigie-des-cretes-v03.glb",
+        width=0.72, height=2.25, health=50, speed=0.25, attack=0, armor=4, xp=[8, 12], category="monster", fire_immune=True,
+        idle="Veille", walk="Ronde", walk_speed=1.02 / 1.2667 * 1.5, retime={"Ronde": 1.5}, in_place=["Ronde"],
+        behavior={"legion": True, "detect": 18, "vigil": {"clip": "Signal", "at": 1.98, "radius": 24, "cooldown": 240}},
+        sheet="Vigie des cretes v0.3: 20 HP, 3 armour, 0.72 x 2.25, sees 18 blocks, alert radius 24, signal at 1.98 s, 12 s between alarms"),
+    "titan_de_korvath": dict(
+        glb="scarlet/terres/Bestiaire/Legion/Mobs/04-Titan/Modele-valide/Titan-de-Korvath-v03.glb",
+        width=2.1, height=3.7, health=320, speed=0.25, attack=24, armor=16, toughness=8, knockback_resistance=0.8, xp=[60, 80],
+        category="monster", fire_immune=True,
+        idle="garde", walk="marche", walk_speed=0.88 * 1.7, retime={"marche": 1.7},
+        plain={"Fer noirci · corps des lames": (0.012, 0.012, 0.014), "Cuir épais · sous la coque": (0.035, 0.018, 0.010),
+               "Émail écarlate · poinçon": (0.30, 0.012, 0.008), "Fer revenu · facettes": (0.045, 0.045, 0.055),
+               "Arêtes polies · bronze": (0.35, 0.20, 0.07), "Bronze patiné · bordures": (0.18, 0.11, 0.045)},
+        tracks={"frappe_du_sol@poing": ("tip", "frappe_du_sol", "main.D", (0, -1, 0))},
+        behavior={"legion": True, "detect": 16, "alert": "alerte",
+                  "attacks": [{"clip": "frappe_du_sol", "range": [0, 3.6], "weight": 1, "cooldown": 100, "lock": True,
+                               "slam": {"t": 1.40, "fx": "frappe_du_sol@poing", "near": 1.8, "dmg": 1.0, "radius": 3.0, "wave": 0.67}}]},
+        sheet="Titan de Korvath v0.3: 120 HP, 14 armour, 2.10 x 3.70; ground blow at 1.40 s, 12 near the fist, 8 in 3 blocks, 5 s"),
+    "molosse_de_garde_de_korvath": dict(
+        glb="scarlet/terres/Bestiaire/Legion/Mobs/05-Molosse/Behemoon_Cerbere-Combat-v07.glb",
+        width=2.35, height=2.55, health=200, speed=0.25, attack=14, armor=10, toughness=4, knockback_resistance=0.6, xp=[45, 60],
+        category="monster", fire_immune=True,
+        idle="garde", walk="marche", walk_speed=1.6, run="course", run_speed=2.9 * 1.6, retime={"course": 1.6},
+        root_motion=["bond_attaque"], in_place=["bond_attaque"],
+        tracks={c + "@" + h: ("node", c, "Bouche · émission " + h, "tete." + h)
+                for c in ["souffle_central", "souffle_droit", "souffle_gauche", "triple_souffle", "morsure_centrale", "bond_attaque"] for h in "CDG"},
+        behavior={"legion": True, "detect": 16, "alert": "alerte",
+                  "attacks": [
+                      {"clip": "morsure_centrale", "range": [0, 3.0], "weight": 2, "cooldown": 16, "hits": [{"t": 0.64, "dmg": 1.0, "reach": 3.1, "arc": 70}]},
+                      {"clip": "morsure_droite", "range": [0, 3.0], "weight": 1, "cooldown": 16, "hits": [{"t": 0.64, "dmg": 1.0, "reach": 3.1, "arc": 90}]},
+                      {"clip": "morsure_gauche", "range": [0, 3.0], "weight": 1, "cooldown": 16, "hits": [{"t": 0.64, "dmg": 1.0, "reach": 3.1, "arc": 90}]},
+                      {"clip": "triple_morsure", "range": [0, 3.0], "weight": 2, "cooldown": 40,
+                       "hits": [{"t": 0.61, "dmg": 0.8, "reach": 3.1, "arc": 100}, {"t": 1.18, "dmg": 0.8, "reach": 3.1, "arc": 100}, {"t": 1.77, "dmg": 0.8, "reach": 3.1, "arc": 100}]},
+                      {"clip": "bond_attaque", "range": [3.5, 6.5], "weight": 3, "cooldown": 60, "lock": True, "hits": [{"t": 1.02, "dmg": 1.3, "reach": 2.4, "arc": 120}]},
+                      {"clip": "souffle_central", "range": [2.5, 8.0], "weight": 2, "cooldown": 60, "breath": {"from": 0.65, "to": 1.30, "heads": "C", "offsets": [0], "length": 8, "half": 10, "dmg": 0.43}},
+                      {"clip": "souffle_droit", "range": [2.5, 8.0], "weight": 1, "cooldown": 60, "breath": {"from": 0.65, "to": 1.30, "heads": "D", "offsets": [0], "length": 8, "half": 10, "dmg": 0.43}},
+                      {"clip": "souffle_gauche", "range": [2.5, 8.0], "weight": 1, "cooldown": 60, "breath": {"from": 0.65, "to": 1.30, "heads": "G", "offsets": [0], "length": 8, "half": 10, "dmg": 0.43}},
+                      {"clip": "triple_souffle", "range": [2.5, 8.0], "weight": 1, "cooldown": 100, "breath": {"from": 0.65, "to": 1.30, "heads": "DCG", "offsets": [0, 0.26, 0.52], "length": 8, "half": 10, "dmg": 0.43}}]},
+        sheet="Molosse de garde v0.7: 84 HP, 8 armour, 2.35 x 2.55; bites 7 at 0.64 s, leap 10 at 1.02 s (2.72 blocks), breath 3 a pass 0.65-1.30 s, 8 blocks from each mouth"),
+    "tusker": dict(
+        glb="scarlet/terres/Bestiaire/Faune/01-Tusker/01_SOURCE/Tusker-Korvath-v03.glb",
+        width=2.45, height=2.7, health=220, speed=0.25, attack=24, armor=10, toughness=4, knockback_resistance=0.8, xp=[35, 45],
+        category="monster", fire_immune=True, yaw=-90,
+        idle="tusker.repos", walk="tusker.marche", walk_speed=1.18, run="tusker.course", run_speed=3.8,
+        death="tusker.chute", hurt="tusker.degats",
+        behavior={"legion": True, "detect": 16, "patrol": True,
+                  "tusk_charge": {"clip": "tusker.charge", "range": [3.0, 12.0], "cooldown": 120, "depart": 0.77, "contact": 1.70, "stop": 2.53,
+                                  "distance": 5.54, "dmg": 1.0, "reach": 2.2}},
+        sheet="Tusker (siege beast of Korvath) V02/V03: 88 HP, 8 armour, 2.45 x 2.70, charge 12 at tick 34, 5.54 blocks, 6 s; walk 1.18, run 3.8 blocks/s"),
+    "graveur_des_sceaux": dict(
+        glb="scarlet/terres/Bestiaire/Complements/Graveur-des-sceaux/Graveur-des-sceaux.glb",
+        width=0.8, height=2.6, health=120, speed=0.25, attack=10, armor=8, toughness=2, xp=[20, 30], category="monster", fire_immune=True, yaw=-90,
+        idle="graveur.attente", walk="graveur.marche", walk_speed=1.0,
+        tracks={"graveur.rayon@paume": ("tip", "graveur.rayon", "poignet.D", (1, 0, 0))},
+        behavior={"legion": True, "detect": 18, "keep": [5.0, 11.0],
+                  "attacks": [
+                      {"clip": "graveur.melee", "range": [0, 2.4], "weight": 3, "cooldown": 30, "hits": [{"t": 0.67, "dmg": 1.0, "reach": 2.4, "arc": 90}, {"t": 1.54, "dmg": 1.0, "reach": 2.4, "arc": 90}]},
+                      {"clip": "graveur.zone", "range": [3.5, 16], "weight": 2, "cooldown": 140, "seal": {"t": 1.50, "radius": 2.6, "dmg": 1.4, "slow": 60}},
+                      {"clip": "graveur.rayon", "range": [3.0, 14], "weight": 3, "cooldown": 100, "beam": {"from": 1.21, "to": 2.33, "fx": "graveur.rayon@paume", "length": 16, "every": 5, "dmg": 0.45}},
+                      {"clip": "graveur.renfort", "range": [0, 99], "weight": 0, "cooldown": 300, "buff": {"t": 1.46, "radius": 12, "seconds": 12}}]},
+        sheet="Graveur des sceaux V02: mage of Ysmera; seal at 1.50 s, fists at 0.67 and 1.54 s, ally reinforced at 1.46 s, beam from the right palm 1.21-2.33 s"),
+    "aiguilleur_de_sang": dict(
+        glb="scarlet/terres/Bestiaire/Complements/Aiguilleur-de-sang/Aiguilleur-de-sang.glb",
+        width=0.7, height=2.15, health=90, speed=0.25, attack=8, armor=6, toughness=1, xp=[20, 30], category="monster", fire_immune=True, yaw=-90,
+        idle="aiguilleur.attente", walk="aiguilleur.marche", walk_speed=1.0,
+        tracks={"aiguilleur.salve@main": ("tip", "aiguilleur.salve", "poignet.D", (1, 0, 0))},
+        behavior={"legion": True, "detect": 18, "keep": [7.0, 14.0],
+                  "attacks": [
+                      {"clip": "aiguilleur.salve", "range": [3.0, 20], "weight": 3, "cooldown": 50, "needles": {"times": [0.88, 1.21, 1.50], "fx": "aiguilleur.salve@main", "dmg": 1.0, "speed": 1.8}}],
+                  "blink": {"clip": "aiguilleur.teleportation", "near": 4.5, "cooldown": 160, "at": 0.85, "distance": [8, 12]}},
+        sheet="Aiguilleur de sang V01: mage of Ysmera; three needles at 0.88, 1.21 and 1.50 s; teleports to a safe place when a threat comes close, about 4 s of recharge"),
     "lynx_du_val": dict(
         glb="Val-selenien/Lynx-du-Val-v04/Lynx-du-Val-v04.glb",
         width=0.8, height=1.3, health=60, speed=0.28, attack=12, armor=6, toughness=2, xp=[6, 10], category="creature",  # v2.21.1
@@ -532,6 +644,187 @@ def clips(path):
     return out
 
 
+# ---------------------------------------------------------------- v2.25.0 - the Scarlet Legion (Terres-et-Mer-Ecarlates)
+
+def _glb_rw(path):
+    b = bytearray(open(path, "rb").read())
+    n = struct.unpack("<I", b[12:16])[0]
+    j = json.loads(b[20:20 + n])
+    binlen = struct.unpack("<I", b[20 + n:24 + n])[0]
+    return j, bytearray(b[28 + n:28 + n + binlen])
+
+
+def _glb_write(path, j, bin_):
+    while len(bin_) % 4:
+        bin_.append(0)
+    j["buffers"][0]["byteLength"] = len(bin_)
+    js = json.dumps(j, separators=(",", ":")).encode()
+    js += b" " * ((4 - len(js) % 4) % 4)
+    out = bytearray(b"glTF") + struct.pack("<I", 2) + b"\0\0\0\0" + struct.pack("<I", len(js)) + b"JSON" + js \
+        + struct.pack("<I", len(bin_)) + b"BIN\0" + bin_
+    out[8:12] = struct.pack("<I", len(out))
+    open(path, "wb").write(out)
+
+
+def _push(j, bin_, arr, typ, extra=None):
+    import numpy as np
+    while len(bin_) % 4:
+        bin_.append(0)
+    off = len(bin_)
+    data_ = np.ascontiguousarray(arr, dtype=np.float32).tobytes()
+    bin_.extend(data_)
+    j["bufferViews"].append({"buffer": 0, "byteOffset": off, "byteLength": len(data_)})
+    a = {"bufferView": len(j["bufferViews"]) - 1, "componentType": 5126, "count": len(arr), "type": typ}
+    if extra:
+        a.update(extra)
+    j["accessors"].append(a)
+    return len(j["accessors"]) - 1
+
+
+def retime(path, factors):
+    """Plays some clips faster (factor > 1) in the mod's copy of a GLB: their key times divided by the factor. The Legion's
+    gaits were made slow for review; in the hardest dimension they move faster, the feet still planted."""
+    import numpy as np
+    import glb_preview as gp
+    j, bin_ = _glb_rw(path)
+    for a in j["animations"]:
+        k = factors.get(a["name"])
+        if not k or a.get("extras", {}).get("retimed"):
+            continue
+        done = {}
+        for sm in a["samplers"]:
+            if sm["input"] not in done:
+                t = np.array(gp.acc(j, bytes(bin_), sm["input"]), dtype=np.float32).reshape(-1) / k
+                done[sm["input"]] = _push(j, bin_, t, "SCALAR", {"min": [float(t.min())], "max": [float(t.max())]})
+            sm["input"] = done[sm["input"]]
+        a.setdefault("extras", {})["retimed"] = k
+    _glb_write(path, j, bin_)
+
+
+def root_track(path, clip, node="racine", step=0.05):
+    """The root's displacement along a clip in model space (+Z ahead, +Y up): [[t, x, y, z], ...] from its start."""
+    import numpy as np
+    import glb_preview as gp
+    j, bn = gp.load(path)
+    idx = {nd.get("name"): i for i, nd in enumerate(j["nodes"])}
+    dur = max(float(gp.acc(j, bn, sm["input"])[:, 0].max()) for a in j["animations"] if a["name"] == clip for sm in a["samplers"])
+    p0 = gp.pose(j, bn, clip, 0.0)[idx[node]][:3, 3]
+    out = []
+    for t in np.arange(0.0, dur + 1e-6, step):
+        p = gp.pose(j, bn, clip, float(t))[idx[node]][:3, 3] - p0
+        out.append([round(float(t), 3)] + [round(float(x), 3) for x in p])
+    return out
+
+
+def in_place(path, clips_, node="racine"):
+    """Takes the horizontal travel out of some clips (the root keeps its height): the server moves the entity itself,
+    once (sheets: no double translation of the root)."""
+    import numpy as np
+    import glb_preview as gp
+    j, bin_ = _glb_rw(path)
+    ni = [nd.get("name") for nd in j["nodes"]].index(node)
+    for a in j["animations"]:
+        if a["name"] not in clips_:
+            continue
+        for ch in a["channels"]:
+            if ch["target"]["node"] != ni or ch["target"]["path"] != "translation":
+                continue
+            sm = a["samplers"][ch["sampler"]]
+            v = np.array(gp.acc(j, bytes(bin_), sm["output"]), dtype=np.float32).reshape(-1, 3).copy()
+            v[:, 0] = v[0, 0]
+            v[:, 2] = v[0, 2]
+            sm["output"] = _push(j, bin_, v, "VEC3")
+    _glb_write(path, j, bin_)
+
+
+def tip_track(path, clip, joint, axis=(0, 0, 1), step=0.05, back=None):
+    """Where the far end of a bone's flesh is along a clip (the lance's point, a fist, a palm) in model space, with the
+    direction from `back` (a node) to it: [[t, x, y, z, dx, dy, dz], ...]. The farthest vertex mostly carried by the
+    joint along `axis` at rest is followed through the skinning."""
+    import numpy as np
+    import glb_preview as gp
+    j, bn = gp.load(path)
+    names = [nd.get("name") for nd in j["nodes"]]
+    jn = names.index(joint)
+    dur = max(float(gp.acc(j, bn, sm["input"])[:, 0].max()) for a in j["animations"] if a["name"] == clip for sm in a["samplers"])
+    pick = None
+    out = []
+    for t in np.arange(0.0, dur + 1e-6, step):
+        world = gp.pose(j, bn, clip, float(t))
+        best = None
+        for ni, n in enumerate(j["nodes"]):
+            if "mesh" not in n or "skin" not in n:
+                continue
+            sk = j["skins"][n["skin"]]
+            if jn not in sk["joints"]:
+                continue
+            k = sk["joints"].index(jn)
+            ibm = gp.acc(j, bn, sk["inverseBindMatrices"]).reshape(-1, 4, 4).transpose(0, 2, 1)
+            for pi, pr in enumerate(j["meshes"][n["mesh"]]["primitives"]):
+                at = pr["attributes"]
+                J = gp.acc(j, bn, at["JOINTS_0"]).astype(int)
+                W = gp.acc(j, bn, at["WEIGHTS_0"])
+                pos = gp.acc(j, bn, at["POSITION"])
+                mine = np.where((J == k) * (W > 0.5))[0]
+                if len(mine) == 0:
+                    continue
+                if pick is None or pick[0] == (ni, pi):
+                    jm = np.array([world[q] @ ibm[c] for c, q in enumerate(sk["joints"])])
+                    hp = np.c_[pos[mine], np.ones(len(mine))]
+                    v = np.zeros((len(mine), 4))
+                    for c in range(4):
+                        v += W[mine, c:c + 1] * np.einsum("nij,nj->ni", jm[J[mine, c]], hp)
+                    if pick is None:
+                        far = int(np.argmax(v[:, :3] @ np.array(axis, dtype=float)))
+                        pick = ((ni, pi), far)
+                    best = v[pick[1], :3]
+        if best is None:
+            continue
+        d = best - (world[names.index(back)][:3, 3] if back else world[jn][:3, 3])
+        d = d / max(1e-6, float(np.linalg.norm(d)))
+        out.append([round(float(t), 3)] + [round(float(x), 3) for x in best] + [round(float(x), 3) for x in d])
+    return out
+
+
+def node_track(path, clip, node, back, step=0.05):
+    """A node's place along a clip in model space and the direction from `back` to it: [[t, x, y, z, dx, dy, dz], ...]."""
+    import numpy as np
+    import glb_preview as gp
+    j, bn = gp.load(path)
+    idx = {nd.get("name"): i for i, nd in enumerate(j["nodes"])}
+    dur = max(float(gp.acc(j, bn, sm["input"])[:, 0].max()) for a in j["animations"] if a["name"] == clip for sm in a["samplers"])
+    out = []
+    for t in np.arange(0.0, dur + 1e-6, step):
+        w = gp.pose(j, bn, clip, float(t))
+        m = w[idx[node]][:3, 3]
+        d = m - w[idx[back]][:3, 3]
+        d = d / max(1e-6, float(np.linalg.norm(d)))
+        out.append([round(float(t), 3)] + [round(float(x), 3) for x in m] + [round(float(x), 3) for x in d])
+    return out
+
+
+def fix_materials(path, plain):
+    """v2.25.0 - the Titan's GLB simplifies its procedural materials: some have neither texture nor colour. Those whose
+    faces carry UVs of the painted atlas take the atlas (the same layout as the Blender's 2 048 px atlas); the others take
+    the colour their name gives (plain: {material name: linear RGB})."""
+    j, bin_ = _glb_rw(path)
+    tex = next(i for i, m in enumerate(j["materials"]) if "baseColorTexture" in m.get("pbrMetallicRoughness", {}))
+    tex = j["materials"][tex]["pbrMetallicRoughness"]["baseColorTexture"]["index"]
+    uv = {}
+    for me in j["meshes"]:
+        for pr in me["primitives"]:
+            uv[pr.get("material")] = uv.get(pr.get("material"), True) and "TEXCOORD_0" in pr["attributes"]
+    for i, m in enumerate(j["materials"]):
+        pbr = m.setdefault("pbrMetallicRoughness", {})
+        if "baseColorTexture" in pbr or "baseColorFactor" in pbr:
+            continue
+        if m.get("name") in plain:
+            pbr["baseColorFactor"] = list(plain[m["name"]]) + [1.0]
+        elif uv.get(i):
+            pbr["baseColorTexture"] = {"index": tex}
+    _glb_write(path, j, bin_)
+
+
 def main():
     os.makedirs(os.path.join(RES, "assets", "behemothmoon", "creatures"), exist_ok=True)
     os.makedirs(os.path.join(RES, "behemothmoon_creatures"), exist_ok=True)
@@ -562,7 +855,32 @@ def main():
             add_clip(dst, "assis", "repos", 2.0, WOLF_SIT, moves=WOLF_SIT_MOVES)
             print("  wolf sitting clip added")
             print("  dragon: clip morsure added")
-        data = {k: v for k, v in spec.items() if k not in ("glb",)}
+        # v2.25.0 - the Legion: faster gaits, the root's travel read for the server then taken out of the clips, effect points
+        if spec.get("plain"):
+            fix_materials(dst, spec["plain"])
+        if spec.get("retime"):
+            retime(dst, spec["retime"])
+        motions = {c: root_track(dst, c) for c in spec.get("root_motion", [])}
+        if spec.get("in_place"):
+            in_place(dst, spec["in_place"], "root" if sid in ("tusker",) else "racine")
+        tracks = {}
+        for key, (kind, clip, a, b) in spec.get("tracks", {}).items():
+            tracks[key] = tip_track(dst, clip, a, b) if kind == "tip" else node_track(dst, clip, a, b)
+        data = {k: v for k, v in spec.items() if k not in ("glb", "retime", "in_place", "root_motion", "tracks", "plain")}
+        if motions:
+            data["root_motion"] = motions
+        if spec.get("yaw"):
+            # the tracks in the renderer's model space (+Z ahead): turned like the model (Axis.YP by the species' yaw)
+            import math
+            th = math.radians(spec["yaw"])
+            c_, s_ = math.cos(th), math.sin(th)
+            for rows in list(tracks.values()) + list(motions.values()):
+                for r in rows:
+                    for o in ((1, 3), (4, 6)) if len(r) > 4 else ((1, 3),):
+                        x, z = r[o[0]], r[o[1]]
+                        r[o[0]], r[o[1]] = round(x * c_ + z * s_, 3), round(-x * s_ + z * c_, 3)
+        if tracks:
+            data["fx"] = dict(data.get("fx", {}), **tracks)
         if isinstance(data.get("corrections"), str):
             # pose corrections computed with glb_preview.py (e.g. the dragon's wings in flight)
             with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), data["corrections"]), encoding="utf-8") as f:

@@ -43,6 +43,18 @@ def rng(prefix, a, b):
     return [f"{prefix}{i}" for i in range(a, b + 1)]
 
 
+def ev(name, volume=1.0, pitch=1.0):
+    """v2.25.0 - a Minecraft sound event played under this one's name, re-tuned (its own files, whatever they are)."""
+    return [{"name": f"minecraft:{name}", "type": "event", "volume": volume, "pitch": pitch}]
+
+
+def evs(*entries):
+    out = []
+    for e in entries:
+        out += e
+    return out
+
+
 # species -> kind -> (subtitle FR, subtitle EN, files)
 KINDS = {
     "valcorne": {
@@ -164,6 +176,87 @@ KINDS = {
         "hurt": ("Sautefaille blessé", "Rift Leaper hurts", mc(*rng("mob/goat/hurt", 1, 4), volume=0.8, pitch=1.15)),
         "death": ("Sautefaille meurt", "Rift Leaper dies", mc(*rng("mob/goat/death", 1, 5), volume=0.9, pitch=1.1)),
     },
+    # v2.25.0 - lot 4a: the Scarlet Legion's army. Armoured soldiers growl low (a piglin brute pitched down), their steel
+    # rings; Korvath's beasts roar; Ysmera's mages speak like the illagers' casters, lower.
+    "legionnaire_de_ligne": {
+        "ambient": ("Légionnaire grogne", "Legionnaire growls", ev("entity.piglin_brute.ambient", 0.7, 0.7)),
+        "swing": ("Lame de Légionnaire", "Legionnaire's blade", ev("entity.player.attack.sweep", 0.9, 0.85)),
+        "bash": ("Coup d'écu", "Shield bash", ev("entity.player.attack.knockback", 1.0, 0.7)),
+        "step": ("Pas ferrés", "Iron-shod steps", ev("item.armor.equip_iron", 0.25, 0.7)),
+        "hurt": ("Légionnaire blessé", "Legionnaire hurts", ev("entity.piglin_brute.hurt", 1.0, 0.75)),
+        "death": ("Légionnaire tombe", "Legionnaire falls", ev("entity.piglin_brute.death", 1.0, 0.7)),
+        "fall": ("Armure au sol", "Armour hits the ground", ev("block.anvil.land", 0.35, 0.6)),
+    },
+    "briseur_ecarlate": {
+        "ambient": ("Briseur gronde", "Breaker rumbles", ev("entity.piglin_brute.angry", 0.8, 0.55)),
+        "swing": ("Grande lame", "Greatblade swings", ev("entity.player.attack.sweep", 1.0, 0.6)),
+        "heavy": ("Frappe chargée", "Charged blow", ev("entity.player.attack.strong", 1.0, 0.55)),
+        "roar": ("Briseur rugit", "Breaker roars", ev("entity.piglin_brute.angry", 1.2, 0.5)),
+        "step": ("Pas lourds", "Heavy steps", ev("item.armor.equip_netherite", 0.3, 0.6)),
+        "hurt": ("Briseur blessé", "Breaker hurts", ev("entity.piglin_brute.hurt", 1.0, 0.6)),
+        "death": ("Briseur tombe", "Breaker falls", ev("entity.piglin_brute.death", 1.0, 0.55)),
+        "fall": ("Armure au sol", "Armour hits the ground", ev("block.anvil.land", 0.45, 0.5)),
+    },
+    "cavalier_de_bronze": {
+        "ambient": ("Destrier s'ébroue", "Warhorse snorts", ev("entity.horse.breathe", 0.9, 0.7)),
+        "step": ("Sabots", "Hooves", ev("entity.horse.step", 0.6, 0.75)),
+        "gallop": ("Galop", "Gallop", ev("entity.horse.gallop", 0.9, 0.8)),
+        "charge": ("Le Cavalier charge", "The Rider charges", evs(ev("entity.horse.angry", 1.2, 0.7))),
+        "hurt": ("Cavalier blessé", "Rider hurts", ev("entity.horse.hurt", 1.0, 0.7)),
+        "death": ("Cavalier tombe", "Rider falls", ev("entity.horse.death", 1.0, 0.7)),
+    },
+    "vigie_des_cretes": {
+        "ambient": ("Vigie murmure", "Watcher mutters", ev("entity.vindicator.ambient", 0.5, 0.75)),
+        "spot": ("La Vigie lève sa lanterne", "Watcher raises its lantern", ev("block.lantern.place", 1.0, 0.8)),
+        "step": ("Pas", "Steps", ev("block.gravel.step", 0.3, 0.8)),
+        "hurt": ("Vigie blessée", "Watcher hurts", ev("entity.vindicator.hurt", 1.0, 0.75)),
+        "death": ("Vigie meurt", "Watcher dies", ev("entity.vindicator.death", 1.0, 0.75)),
+    },
+    "titan_de_korvath": {
+        "ambient": ("Titan souffle", "Titan breathes", ev("entity.ravager.ambient", 0.8, 0.55)),
+        "alert": ("Titan rugit", "Titan roars", ev("entity.ravager.roar", 1.4, 0.6)),
+        "slam": ("Le sol tremble", "The ground shakes", evs(ev("entity.warden.attack_impact", 1.6, 0.6), ev("entity.generic.explode", 0.6, 0.7))),
+        "step": ("Pas du Titan", "Titan steps", ev("entity.iron_golem.step", 1.0, 0.55)),
+        "hurt": ("Titan blessé", "Titan hurts", ev("entity.iron_golem.hurt", 1.0, 0.55)),
+        "death": ("Titan s'effondre", "Titan collapses", ev("entity.iron_golem.death", 1.2, 0.5)),
+    },
+    "molosse_de_garde_de_korvath": {
+        "ambient": ("Molosse gronde", "Hound growls", ev("entity.wolf.growl", 0.9, 0.5)),
+        "alert": ("Trois gueules grondent", "Three maws growl", evs(ev("entity.hoglin.angry", 1.2, 0.6), ev("entity.wolf.growl", 1.0, 0.45))),
+        "bite": ("Morsure", "Bite", ev("entity.ravager.attack", 0.9, 1.1)),
+        "breath": ("Souffle de braise", "Ember breath", evs(ev("item.firecharge.use", 1.0, 0.7), ev("entity.blaze.shoot", 0.6, 0.6))),
+        "leap": ("Le Molosse bondit", "Hound leaps", ev("entity.horse.jump", 1.0, 0.6)),
+        "step": ("Pas lourds", "Heavy paws", ev("entity.wolf.step", 0.6, 0.55)),
+        "hurt": ("Molosse blessé", "Hound hurts", ev("entity.hoglin.hurt", 1.0, 0.6)),
+        "death": ("Molosse meurt", "Hound dies", ev("entity.hoglin.death", 1.0, 0.55)),
+    },
+    "tusker": {
+        "ambient": ("Tusker grogne", "Tusker grunts", ev("entity.hoglin.ambient", 0.9, 0.55)),
+        "grunt": ("Tusker gronde", "Tusker growls", ev("entity.hoglin.angry", 1.3, 0.5)),
+        "charge": ("Le Tusker charge", "Tusker charges", ev("entity.ravager.roar", 1.2, 0.8)),
+        "impact": ("Coup de défenses", "Tusk impact", ev("entity.ravager.attack", 1.2, 0.7)),
+        "step": ("Pas du Tusker", "Tusker steps", ev("entity.hoglin.step", 0.7, 0.6)),
+        "hurt": ("Tusker blessé", "Tusker hurts", ev("entity.hoglin.hurt", 1.0, 0.55)),
+        "death": ("Tusker s'effondre", "Tusker collapses", ev("entity.hoglin.death", 1.0, 0.5)),
+    },
+    "graveur_des_sceaux": {
+        "ambient": ("Graveur murmure", "Engraver murmurs", ev("entity.evoker.ambient", 0.7, 0.7)),
+        "cast": ("Graveur incante", "Engraver casts", ev("entity.evoker.prepare_attack", 1.0, 0.75)),
+        "seal": ("Le sceau éclate", "The seal bursts", evs(ev("entity.evoker.cast_spell", 1.0, 0.7), ev("item.firecharge.use", 0.8, 0.6))),
+        "beam": ("Rayon de sang", "Blood beam", ev("entity.evoker.cast_spell", 1.0, 0.55)),
+        "buff": ("Renfort de la Légion", "Legion reinforcement", ev("entity.evoker.prepare_wololo", 1.0, 0.7)),
+        "punch": ("Coup de poing", "Punch", ev("entity.player.attack.strong", 0.9, 0.7)),
+        "hurt": ("Graveur blessé", "Engraver hurts", ev("entity.evoker.hurt", 1.0, 0.7)),
+        "death": ("Graveur meurt", "Engraver dies", ev("entity.evoker.death", 1.0, 0.7)),
+    },
+    "aiguilleur_de_sang": {
+        "ambient": ("Aiguilleur chuchote", "Needler whispers", ev("entity.illusioner.ambient", 0.7, 0.8)),
+        "cast": ("Aiguilleur incante", "Needler casts", ev("entity.illusioner.cast_spell", 1.0, 0.8)),
+        "needle": ("Aiguille de sang", "Blood needle", ev("entity.arrow.shoot", 0.8, 1.7)),
+        "blink": ("L'Aiguilleur disparaît", "Needler vanishes", ev("entity.illusioner.mirror_move", 1.0, 0.8)),
+        "hurt": ("Aiguilleur blessé", "Needler hurts", ev("entity.illusioner.hurt", 1.0, 0.8)),
+        "death": ("Aiguilleur meurt", "Needler dies", ev("entity.illusioner.death", 1.0, 0.8)),
+    },
     "loup_des_iles": {
         # v2.24.1 (Alexandre: the howl was too strange) - a real wolf's howl, low and not too loud
         "ambient": ("Loup des îles hurle", "Isle Wolf howls", mc("mob/wolf/howl1", "mob/wolf/howl2", volume=0.4, pitch=0.85, att=32)),
@@ -262,6 +355,22 @@ CLIPS = {
     "picore_lune": {"decollage": [(0.4, "wings")], "freinage": [(0.3, "wings")], "picore": [(0.39, "peck"), (0.88, "peck")], "alerte": [(0.1, "alarm")]},
     "sautefaille_du_croissant": {"alerte": [(0.1, "alert")], "broute": [(0.9, "eat"), (2.1, "eat")], "saut-faille": [(0.0, "leap")],
                                  "reception": [(0.05, "land")]},
+    # v2.25.0 - the Legion (times in the clips as played, after the importer's retiming)
+    "legionnaire_de_ligne": {"taille": [(0.85, "swing")], "coup_ecu": [(0.45, "bash")], "riposte": [(0.72, "swing")], "chute": [(1.42, "fall")]},
+    "briseur_ecarlate": {"taille_courte": [(0.65, "swing")], "frappe_chargee": [(0.4, "roar"), (1.3, "heavy")],
+                         "double_frappe": [(0.82, "swing"), (1.88, "swing")], "tourbillon_360": [(0.72, "swing"), (1.2, "swing"), (1.7, "swing")],
+                         "chute": [(1.51, "fall")]},
+    "cavalier_de_bronze": {"Charge": [(0.1, "charge"), (0.66, "gallop"), (1.0, "gallop"), (1.35, "gallop"), (1.7, "gallop")],
+                           "Galop": [(0.0, "gallop")]},
+    "titan_de_korvath": {"frappe_du_sol": [(0.5, "ambient")], "marche": [(0.0, "step"), (0.5, "step")]},
+    "molosse_de_garde_de_korvath": {"morsure_centrale": [(0.6, "bite")], "morsure_droite": [(0.6, "bite")], "morsure_gauche": [(0.6, "bite")],
+                                    "triple_morsure": [(0.58, "bite"), (1.15, "bite"), (1.74, "bite")], "bond_attaque": [(0.4, "leap"), (1.0, "bite")],
+                                    "souffle_central": [(0.6, "breath")], "souffle_droit": [(0.6, "breath")], "souffle_gauche": [(0.6, "breath")],
+                                    "triple_souffle": [(0.6, "breath"), (0.86, "breath"), (1.12, "breath")]},
+    "tusker": {"tusker.charge": [(0.36, "grunt"), (0.77, "charge")], "tusker.grognement": [(0.3, "grunt")]},
+    "graveur_des_sceaux": {"graveur.zone": [(0.5, "cast")], "graveur.rayon": [(0.6, "cast")], "graveur.melee": [(0.65, "punch"), (1.52, "punch")],
+                           "graveur.renfort": [(0.5, "cast")]},
+    "aiguilleur_de_sang": {"aiguilleur.salve": [(0.4, "cast")], "aiguilleur.teleportation": [(0.2, "cast")]},
     "loup_des_iles": {"riposte": [(0.3, "growl"), (0.76, "bite")], "bond": [(0.49, "leap")]},
     "fendecume": {"fendecume.avertissement": [(0.1, "warn")], "fendecume.morsure": [(0.25, "bite")], "fendecume.queue": [(0.55, "tail")],
                   "fendecume.plongee": [(0.4, "dive")]},
@@ -284,7 +393,10 @@ INTERVAL = {"valcorne": 320, "lynx_du_val": 900, "dragon_de_jade": 600, "plieur_
             "sonde_roche": 900, "echassier_ilun": 600, "picore_lune": 500, "papillon_des_voutes": 500, "mousselet_des_corniches": 500,
             # v2.22.0
             "sautefaille_du_croissant": 420, "loup_des_iles": 1600, "fendecume": 700, "kraken_des_profondeurs": 500, "meduse_lanterne": 900,
-            "voilier_des_brisants": 900, "retourne_galet": 700, "fusant_amethyste": 900, "pelerin_du_croissant": 900, "rosace_des_tombants": 900}
+            "voilier_des_brisants": 900, "retourne_galet": 700, "fusant_amethyste": 900, "pelerin_du_croissant": 900, "rosace_des_tombants": 900,
+            # v2.25.0
+            "legionnaire_de_ligne": 500, "briseur_ecarlate": 600, "cavalier_de_bronze": 500, "vigie_des_cretes": 900, "titan_de_korvath": 500,
+            "molosse_de_garde_de_korvath": 400, "tusker": 450, "graveur_des_sceaux": 700, "aiguilleur_de_sang": 700}
 
 # v2.21.0: no more sounds of the Vale itself (Alexandre: only the animals); the jade bell and the echo beacon
 AMBIENT = {

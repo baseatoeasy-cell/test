@@ -1,0 +1,179 @@
+{
+  "width": 1.2,
+  "height": 2.5,
+  "health": 140,
+  "speed": 0.25,
+  "attack": 16,
+  "armor": 12,
+  "toughness": 4,
+  "knockback_resistance": 0.5,
+  "xp": [
+    25,
+    35
+  ],
+  "category": "monster",
+  "fire_immune": true,
+  "idle": "garde",
+  "walk": "marche",
+  "walk_speed": 1.3953812879369287,
+  "run": "course",
+  "run_speed": 3.0,
+  "death": "chute",
+  "hurt": "impact",
+  "behavior": {
+    "legion": true,
+    "detect": 16,
+    "patrol": true,
+    "attacks": [
+      {
+        "clip": "taille_courte",
+        "range": [
+          0,
+          2.6
+        ],
+        "weight": 3,
+        "cooldown": 20,
+        "hits": [
+          {
+            "t": 0.73,
+            "dmg": 1.0,
+            "reach": 2.6,
+            "arc": 100
+          }
+        ]
+      },
+      {
+        "clip": "frappe_chargee",
+        "range": [
+          1.8,
+          3.4
+        ],
+        "weight": 3,
+        "cooldown": 40,
+        "lock": true,
+        "hits": [
+          {
+            "t": 1.38,
+            "dmg": 1.6,
+            "reach": 3.4,
+            "arc": 60
+          }
+        ]
+      },
+      {
+        "clip": "double_frappe",
+        "range": [
+          0,
+          2.8
+        ],
+        "weight": 2,
+        "cooldown": 40,
+        "hits": [
+          {
+            "t": 0.9,
+            "dmg": 0.9,
+            "reach": 2.8,
+            "arc": 100
+          },
+          {
+            "t": 1.96,
+            "dmg": 0.9,
+            "reach": 2.8,
+            "arc": 100
+          }
+        ]
+      },
+      {
+        "clip": "tourbillon_360",
+        "range": [
+          0,
+          3.0
+        ],
+        "weight": 1,
+        "crowd": 3,
+        "cooldown": 80,
+        "sweep": {
+          "from": 0.72,
+          "to": 1.96,
+          "dmg": 1.1,
+          "reach": 3.0,
+          "arc": 360
+        }
+      }
+    ]
+  },
+  "sheet": "Briseur ecarlate v0.11: 54 HP, 10 armour, 1.20 x 2.50; short cut 8 at 0.73 s, charged 13 at 1.38 s, double 7+7 at 0.90/1.96 s, whirl 9 from 0.72 to 1.96 s",
+  "model": "briseur_ecarlate",
+  "clips": {
+    "garde": 2.8,
+    "marche": 0.7167,
+    "course": 0.5,
+    "taille_courte": 1.5,
+    "frappe_chargee": 2.7333,
+    "tourbillon_360": 3.0167,
+    "double_frappe": 3.1333,
+    "impact": 0.8333,
+    "chute": 2.7333
+  },
+  "sounds": {
+    "events": {
+      "ambient": "behemothmoon:creature.briseur_ecarlate.ambient",
+      "swing": "behemothmoon:creature.briseur_ecarlate.swing",
+      "heavy": "behemothmoon:creature.briseur_ecarlate.heavy",
+      "roar": "behemothmoon:creature.briseur_ecarlate.roar",
+      "step": "behemothmoon:creature.briseur_ecarlate.step",
+      "hurt": "behemothmoon:creature.briseur_ecarlate.hurt",
+      "death": "behemothmoon:creature.briseur_ecarlate.death",
+      "fall": "behemothmoon:creature.briseur_ecarlate.fall"
+    },
+    "clips": {
+      "taille_courte": [
+        [
+          0.65,
+          "swing"
+        ]
+      ],
+      "frappe_chargee": [
+        [
+          0.4,
+          "roar"
+        ],
+        [
+          1.3,
+          "heavy"
+        ]
+      ],
+      "double_frappe": [
+        [
+          0.82,
+          "swing"
+        ],
+        [
+          1.88,
+          "swing"
+        ]
+      ],
+      "tourbillon_360": [
+        [
+          0.72,
+          "swing"
+        ],
+        [
+          1.2,
+          "swing"
+        ],
+        [
+          1.7,
+          "swing"
+        ]
+      ],
+      "chute": [
+        [
+          1.51,
+          "fall"
+        ]
+      ]
+    },
+    "interval": 600
+  }
+}

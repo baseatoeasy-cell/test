@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "ingredient": {
+    "item": "behemothmoon:viande_de_tusker"
+  },
+  "result": "behemothmoon:viande_de_tusker_rotie",
+  "experience": 0.35,
+  "cookingtime": 200
+}

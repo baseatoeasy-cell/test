@@ -1,0 +1,85 @@
+{
+  "width": 2.45,
+  "height": 2.7,
+  "health": 220,
+  "speed": 0.25,
+  "attack": 24,
+  "armor": 10,
+  "toughness": 4,
+  "knockback_resistance": 0.8,
+  "xp": [
+    35,
+    45
+  ],
+  "category": "monster",
+  "fire_immune": true,
+  "yaw": -90,
+  "idle": "tusker.repos",
+  "walk": "tusker.marche",
+  "walk_speed": 1.18,
+  "run": "tusker.course",
+  "run_speed": 3.8,
+  "death": "tusker.chute",
+  "hurt": "tusker.degats",
+  "behavior": {
+    "legion": true,
+    "detect": 16,
+    "patrol": true,
+    "tusk_charge": {
+      "clip": "tusker.charge",
+      "range": [
+        3.0,
+        12.0
+      ],
+      "cooldown": 120,
+      "depart": 0.77,
+      "contact": 1.7,
+      "stop": 2.53,
+      "distance": 5.54,
+      "dmg": 1.0,
+      "reach": 2.2
+    }
+  },
+  "sheet": "Tusker (siege beast of Korvath) V02/V03: 88 HP, 8 armour, 2.45 x 2.70, charge 12 at tick 34, 5.54 blocks, 6 s; walk 1.18, run 3.8 blocks/s",
+  "model": "tusker",
+  "clips": {
+    "tusker.charge": 3.2,
+    "tusker.chute": 2.1167,
+    "tusker.course": 0.6,
+    "tusker.degats": 0.8,
+    "tusker.depart_course": 2.9,
+    "tusker.grognement": 2,
+    "tusker.marche": 1.1,
+    "tusker.repos": 2.4
+  },
+  "sounds": {
+    "events": {
+      "ambient": "behemothmoon:creature.tusker.ambient",
+      "grunt": "behemothmoon:creature.tusker.grunt",
+      "charge": "behemothmoon:creature.tusker.charge",
+      "impact": "behemothmoon:creature.tusker.impact",
+      "step": "behemothmoon:creature.tusker.step",
+      "hurt": "behemothmoon:creature.tusker.hurt",
+      "death": "behemothmoon:creature.tusker.death"
+    },
+    "clips": {
+      "tusker.charge": [
+        [
+          0.36,
+          "grunt"
+        ],
+        [
+          0.77,
+          "charge"
+        ]
+      ],
+      "tusker.grognement": [
+        [
+          0.3,
+          "grunt"
+        ]
+      ]
+    },
+    "interval": 450
+  }
+}

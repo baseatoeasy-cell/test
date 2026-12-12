@@ -173,6 +173,8 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
         st.phase = (float) ((st.phase + dt / 20.0 * st.rate) % duration);
     }
 
+    private static final ResourceLocation PLAIN = new ResourceLocation("behemothmoon", "textures/entity/glb_plain.png");
+
     public static void draw(GlbModels.Loaded model, GlbPose pose, PoseStack poseStack, MultiBufferSource buffers, int light, int overlay) {
         Glb glb = model.glb;
         Matrix4f m = poseStack.last().pose();
@@ -188,12 +190,17 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
                 Glb.Material mat = prim.material >= 0 && prim.material < glb.materials.size() ? glb.materials.get(prim.material) : null;
                 ResourceLocation color = mat != null && mat.colorTexture >= 0 && mat.colorTexture < model.textures.length
                         ? model.textures[mat.colorTexture] : null;
+                float[] tint = mat != null ? mat.colorFactor : new float[]{1, 1, 1, 1};
                 if (color == null) {
-                    continue;
+                    if (mat == null || mat.colorTexture >= 0) {
+                        continue;
+                    }
+                    // v2.25.0 - a plain material (the Titan's metals): its own colour, linear in the GLB, shown as in Blender
+                    color = PLAIN;
+                    tint = new float[]{(float) Math.pow(tint[0], 1 / 2.2), (float) Math.pow(tint[1], 1 / 2.2), (float) Math.pow(tint[2], 1 / 2.2), tint[3]};
                 }
                 float[] pos = pose.positions[node.mesh][p];
                 float[] nor = pose.normals[node.mesh][p];
-                float[] tint = mat.colorFactor;
                 RenderType base = mat.blend ? RenderType.entityTranslucent(color) : RenderType.entityCutoutNoCull(color);
                 triangles(buffers.getBuffer(base), m, n, prim, pos, nor, tint[0], tint[1], tint[2], tint[3], light, overlay);
                 if (mat.emissiveTexture >= 0 && mat.emissiveTexture < model.textures.length && model.textures[mat.emissiveTexture] != null) {

@@ -24,6 +24,7 @@ public final class ModCreativeTabs {
                 BehemoonBlocks.NATURAL.forEach(item -> output.accept(item.get()));
                 ValeFarm.ITEMS.getEntries().forEach(item -> output.accept(item.get())); // v2.20.0
                 RegolithFarm.ITEMS.getEntries().forEach(item -> output.accept(item.get())); // v2.23.0
+                ScarletFarm.ITEMS.getEntries().forEach(item -> output.accept(item.get())); // v2.25.0
                 MoonSets.TAB.forEach(item -> output.accept(item.get())); // v2.12.0: stones, ores, woods, tools, armours
                 for (RegistryObject<Enchantment> enchantment : ModEnchantments.all()) {
                     for (int level = 1; level <= enchantment.get().getMaxLevel(); level++) {

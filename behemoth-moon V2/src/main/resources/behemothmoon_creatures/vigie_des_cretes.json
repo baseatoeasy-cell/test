@@ -1,0 +1,45 @@
+{
+  "width": 0.72,
+  "height": 2.25,
+  "health": 50,
+  "speed": 0.25,
+  "attack": 0,
+  "armor": 4,
+  "xp": [
+    8,
+    12
+  ],
+  "category": "monster",
+  "fire_immune": true,
+  "idle": "Veille",
+  "walk": "Ronde",
+  "walk_speed": 1.2078629509749745,
+  "behavior": {
+    "legion": true,
+    "detect": 18,
+    "vigil": {
+      "clip": "Signal",
+      "at": 1.98,
+      "radius": 24,
+      "cooldown": 240
+    }
+  },
+  "sheet": "Vigie des cretes v0.3: 20 HP, 3 armour, 0.72 x 2.25, sees 18 blocks, alert radius 24, signal at 1.98 s, 12 s between alarms",
+  "model": "vigie_des_cretes",
+  "clips": {
+    "Veille": 4.8,
+    "Ronde": 0.8444,
+    "Signal": 4.3
+  },
+  "sounds": {
+    "events": {
+      "ambient": "behemothmoon:creature.vigie_des_cretes.ambient",
+      "spot": "behemothmoon:creature.vigie_des_cretes.spot",
+      "step": "behemothmoon:creature.vigie_des_cretes.step",
+      "hurt": "behemothmoon:creature.vigie_des_cretes.hurt",
+      "death": "behemothmoon:creature.vigie_des_cretes.death"
+    },
+    "clips": {},
+    "interval": 900
+  }
+}

@@ -161,7 +161,16 @@ def mesh_triangles(j, bn, world):
             idx = acc(j, bn, p["indices"]).astype(int).reshape(-1, 3)
             uv = acc(j, bn, at["TEXCOORD_0"]) if "TEXCOORD_0" in at else np.zeros((len(pos), 2))
             mat = j["materials"][p["material"]]
-            ti = mat["pbrMetallicRoughness"]["baseColorTexture"]["index"]
+            pbr = mat.get("pbrMetallicRoughness", {})
+            if "baseColorTexture" not in pbr:
+                # v2.25.0 - a plain material (the Titan's metals): its colour factor, as the mod draws it
+                f = pbr.get("baseColorFactor", [1, 1, 1, 1])
+                col = np.array([int(255 * min(1.0, c ** (1 / 2.2))) for c in f[:3]])
+                idx = acc(j, bn, p["indices"]).astype(int).reshape(-1, 3)
+                for a, b, c in idx:
+                    out.append((v[[a, b, c]], col))
+                continue
+            ti = pbr["baseColorTexture"]["index"]
             if ti not in texs:
                 im = j["images"][j["textures"][ti]["source"]]
                 bv = j["bufferViews"][im["bufferView"]]

@@ -1,0 +1,153 @@
+{
+  "width": 0.9,
+  "height": 2.0,
+  "health": 70,
+  "speed": 0.25,
+  "attack": 12,
+  "armor": 8,
+  "toughness": 2,
+  "knockback_resistance": 0.3,
+  "xp": [
+    10,
+    15
+  ],
+  "category": "monster",
+  "fire_immune": true,
+  "idle": "garde",
+  "walk": "marche",
+  "walk_speed": 1.8333333333333335,
+  "run": "course",
+  "run_speed": 3.226666666666667,
+  "death": "chute",
+  "hurt": "impact",
+  "behavior": {
+    "legion": true,
+    "detect": 16,
+    "patrol": true,
+    "block": {
+      "clip": "blocage",
+      "window": [
+        0.31,
+        0.76
+      ],
+      "arc": 100,
+      "chance": 0.35,
+      "riposte": "riposte"
+    },
+    "attacks": [
+      {
+        "clip": "taille",
+        "range": [
+          0,
+          2.4
+        ],
+        "weight": 3,
+        "cooldown": 24,
+        "hits": [
+          {
+            "t": 0.94,
+            "dmg": 1.15,
+            "reach": 2.4,
+            "arc": 100
+          }
+        ]
+      },
+      {
+        "clip": "coup_ecu",
+        "range": [
+          0,
+          2.0
+        ],
+        "weight": 2,
+        "cooldown": 24,
+        "hits": [
+          {
+            "t": 0.51,
+            "dmg": 0.5,
+            "reach": 2.0,
+            "arc": 90,
+            "knock": 1.1
+          }
+        ]
+      },
+      {
+        "clip": "blocage",
+        "range": [
+          0,
+          2.8
+        ],
+        "weight": 2,
+        "cooldown": 30,
+        "guard": true
+      },
+      {
+        "clip": "riposte",
+        "range": [
+          0,
+          2.4
+        ],
+        "weight": 0,
+        "cooldown": 10,
+        "hits": [
+          {
+            "t": 0.81,
+            "dmg": 1.0,
+            "reach": 2.4,
+            "arc": 110
+          }
+        ]
+      }
+    ]
+  },
+  "sheet": "Legionnaire de ligne v0.8: 28 HP, 6 armour, 0.90 x 2.00, reach 1.55, block 100 deg 0.31-0.76 s; riposte 6 at 0.81 s, cut 7 at 0.94 s, shield 3 at 0.51 s",
+  "model": "legionnaire_de_ligne",
+  "clips": {
+    "garde": 2.8,
+    "marche": 0.6,
+    "course": 0.4091,
+    "blocage": 1.3,
+    "riposte": 1.6333,
+    "taille": 1.9333,
+    "coup_ecu": 1.0667,
+    "impact": 0.7667,
+    "chute": 2.5333
+  },
+  "sounds": {
+    "events": {
+      "ambient": "behemothmoon:creature.legionnaire_de_ligne.ambient",
+      "swing": "behemothmoon:creature.legionnaire_de_ligne.swing",
+      "bash": "behemothmoon:creature.legionnaire_de_ligne.bash",
+      "step": "behemothmoon:creature.legionnaire_de_ligne.step",
+      "hurt": "behemothmoon:creature.legionnaire_de_ligne.hurt",
+      "death": "behemothmoon:creature.legionnaire_de_ligne.death",
+      "fall": "behemothmoon:creature.legionnaire_de_ligne.fall"
+    },
+    "clips": {
+      "taille": [
+        [
+          0.85,
+          "swing"
+        ]
+      ],
+      "coup_ecu": [
+        [
+          0.45,
+          "bash"
+        ]
+      ],
+      "riposte": [
+        [
+          0.72,
+          "swing"
+        ]
+      ],
+      "chute": [
+        [
+          1.42,
+          "fall"
+        ]
+      ]
+    },
+    "interval": 500
+  }
+}

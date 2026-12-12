@@ -176,6 +176,44 @@ public final class CreatureSpecies {
         }
         fx = f;
         sounds = o.has("sounds") ? o.getAsJsonObject("sounds") : new JsonObject();
+        fireImmune = o.has("fire_immune") && o.get("fire_immune").getAsBoolean();
+        Map<String, float[][]> rm = new java.util.HashMap<>();
+        if (o.has("root_motion")) {
+            for (var e : o.getAsJsonObject("root_motion").entrySet()) {
+                var arr = e.getValue().getAsJsonArray();
+                float[][] rows = new float[arr.size()][];
+                for (int i = 0; i < rows.length; i++) {
+                    var r = arr.get(i).getAsJsonArray();
+                    rows[i] = new float[]{r.get(0).getAsFloat(), r.get(1).getAsFloat(), r.get(2).getAsFloat(), r.get(3).getAsFloat()};
+                }
+                rm.put(e.getKey(), rows);
+            }
+        }
+        rootMotion = rm;
+    }
+
+    /** v2.25.0 - the Legion: immune to lava, fire and the Scarlet Magma (Alexandre). */
+    public final boolean fireImmune;
+    /** v2.25.0 - the root's travel some clips carried (taken out of the clip, applied by the server): [t, x, y, z]. */
+    private final Map<String, float[][]> rootMotion;
+
+    public float[][] root(String clip) {
+        return rootMotion.get(clip);
+    }
+
+    /** The root's travel at time t of a clip, from its start, in model space (+Z ahead): {x, y, z}, or null. */
+    public float[] rootAt(String clip, float t) {
+        float[][] rows = rootMotion.get(clip);
+        if (rows == null || rows.length == 0) {
+            return null;
+        }
+        int k = 0;
+        while (k < rows.length - 2 && rows[k + 1][0] < t) {
+            k++;
+        }
+        float[] a = rows[k], b = rows[Math.min(k + 1, rows.length - 1)];
+        float f = b[0] == a[0] ? 0.0F : Math.max(0.0F, Math.min(1.0F, (t - a[0]) / (b[0] - a[0])));
+        return new float[]{(a[1] + (b[1] - a[1]) * f) * scale, (a[2] + (b[2] - a[2]) * f) * scale, (a[3] + (b[3] - a[3]) * f) * scale};
     }
 
     public float duration(String clip) {

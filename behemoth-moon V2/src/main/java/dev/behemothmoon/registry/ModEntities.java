@@ -125,6 +125,16 @@ public final class ModEntities {
                     .updateInterval(1)
                     .fireImmune()
                     .build(BehemothMoon.MOD_ID + ":crescent_cart"));
+    /** v2.25.0 - the Aiguilleur de sang's needle. */
+    public static final RegistryObject<EntityType<dev.behemothmoon.entity.BloodNeedle>> BLOOD_NEEDLE = ENTITIES.register("aiguille_de_sang",
+            () -> EntityType.Builder.<dev.behemothmoon.entity.BloodNeedle>of(dev.behemothmoon.entity.BloodNeedle::new, MobCategory.MISC)
+                    .sized(0.2F, 0.2F)
+                    .clientTrackingRange(8)
+                    .updateInterval(1)
+                    .setShouldReceiveVelocityUpdates(true)
+                    .fireImmune()
+                    .noSave()
+                    .build(BehemothMoon.MOD_ID + ":aiguille_de_sang"));
     public static final RegistryObject<EntityType<dev.behemothmoon.entity.AstralBolt>> ASTRAL_BOLT = ENTITIES.register("astral_bolt",
             () -> EntityType.Builder.<dev.behemothmoon.entity.AstralBolt>of(dev.behemothmoon.entity.AstralBolt::new, MobCategory.MISC)
                     .sized(0.4F, 0.4F)

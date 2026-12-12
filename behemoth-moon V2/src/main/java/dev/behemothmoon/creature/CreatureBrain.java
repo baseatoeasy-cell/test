@@ -107,6 +107,10 @@ public final class CreatureBrain {
             m.getNavigation().setCanFloat(true);
             goals.addGoal(0, new net.minecraft.world.entity.ai.goal.FloatGoal(m));
         }
+        // v2.25.0 - lot 4a: the Scarlet Legion
+        if (beh.has("legion")) {
+            LegionBrain.install(m, goals, targets);
+        }
         // v2.22.0 - lot 3: the Mers de Regolithe
         if (RegolithBrain.IDS.contains(id)) {
             RegolithBrain.install(m, goals, targets, id);
@@ -115,7 +119,7 @@ public final class CreatureBrain {
             goals.addGoal(5, new SchoolGoal(m));
         }
         goals.addGoal(6, new ActionGoal(m));
-        if (!"hover".equals(move) && !"moth".equals(move) && !"perch".equals(move) && !"fixed".equals(move)) {
+        if (!"hover".equals(move) && !"moth".equals(move) && !"perch".equals(move) && !"fixed".equals(move) && !beh.has("vigil") && !beh.has("patrol")) {
             goals.addGoal(7, new WanderGoal(m));
         }
         if (!"swim".equals(move) && !"hover".equals(move) && !"moth".equals(move) && !"fixed".equals(move)) {
