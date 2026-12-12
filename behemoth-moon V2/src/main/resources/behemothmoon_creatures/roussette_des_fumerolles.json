@@ -15,7 +15,8 @@
   "behavior": {
     "persistent": true,
     "roost": true,
-    "move": "perch"
+    "move": "perch",
+    "no_suffocation": true
   },
   "sheet": "Roussette des fumerolles: colonies of 3 to 5 under the basalt vaults near the lava; cruise 3.5-4.5 blocks/s, next roost within 8 blocks; lets go at tick 3, grips at ticks 13-15",
   "model": "roussette_des_fumerolles",

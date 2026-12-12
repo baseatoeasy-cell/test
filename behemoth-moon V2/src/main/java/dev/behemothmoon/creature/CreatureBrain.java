@@ -141,6 +141,9 @@ public final class CreatureBrain {
         if (ValcorneLife.is(m)) {
             return ValcorneLife.feed(m, player, hand);
         }
+        if (TuskerLife.is(m)) {
+            return TuskerLife.feed(m, player, hand); // v2.26.0: the Ration de siege
+        }
         // v2.23.0 - the Sautefaille's fodder, the Loup des iles' taming
         InteractionResult r = dev.behemothmoon.farm.RegolithGoods.feedSautefaille(m, player, hand);
         return r != null ? r : dev.behemothmoon.farm.RegolithGoods.wolfInteract(m, player, hand);

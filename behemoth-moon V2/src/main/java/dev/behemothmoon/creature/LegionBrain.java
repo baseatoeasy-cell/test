@@ -50,6 +50,15 @@ public final class LegionBrain {
     private LegionBrain() {
     }
 
+    /** v2.26.0 - the CI's trace of the fights (JVM flag -Dbehemothmoon.trace=true; silent otherwise). */
+    public static final boolean TRACE = Boolean.getBoolean("behemothmoon.trace");
+
+    public static void trace(String s) {
+        if (TRACE) {
+            dev.behemothmoon.BehemothMoon.LOGGER.info("[trace] " + s);
+        }
+    }
+
     /** A soldier or a beast of the Legion (Korvath's and Ysmera's included). */
     public static boolean legion(Entity e) {
         return e instanceof BehemoonCreature c && c.baseSpecies().behavior.has("legion");
@@ -60,6 +69,10 @@ public final class LegionBrain {
             return false;
         }
         if (e instanceof Player p) {
+            if (TuskerLife.is(m) && TuskerLife.calmed(m)) {
+                // v2.26.0 - a calmed Tusker answers a blow, never its calmer's
+                return !p.isCreative() && !p.isSpectator() && !p.getUUID().equals(TuskerLife.calmer(m)) && m.getLastHurtByMob() == p;
+            }
             return !p.isCreative() && !p.isSpectator();
         }
         // the creatures of the moon's lands are not the Legion's business, unless they fight it
@@ -75,8 +88,11 @@ public final class LegionBrain {
         }
         if (b.has("patrol")) {
             goals.addGoal(5, new PatrolGoal(m));
-        } else {
-            goals.addGoal(5, new PostGoal(m));
+        }
+        // v2.26.0 - a unit without a column keeps its post; a calmed Tusker keeps where it was led
+        goals.addGoal(6, new PostGoal(m));
+        if (TuskerLife.is(m)) {
+            goals.addGoal(2, new RegolithBrain.LoveGoal(m));
         }
         targets.addGoal(1, new StruckGoal(m));
         if (!b.has("vigil")) {
@@ -92,7 +108,8 @@ public final class LegionBrain {
         JsonObject b = m.baseSpecies().behavior;
         goals.addGoal(1, new FightGoal(m));
         targets.addGoal(1, new StruckGoal(m));
-        if (!b.has("vibration") && !b.has("golem") && !b.has("shore")) {
+        // v2.26.0 - an awake golem hunts who it sees too (asleep, it sees nothing: SightGoal skips the dormant)
+        if (!b.has("vibration") && !b.has("shore")) {
             targets.addGoal(2, new SightGoal(m));
         }
     }
@@ -124,6 +141,14 @@ public final class LegionBrain {
     static List<LivingEntity> struck(BehemoonCreature m, float reach, float arc, float yaw) {
         List<LivingEntity> out = new ArrayList<>();
         Vec3 c = m.position().add(0.0, m.getBbHeight() * 0.5, 0.0);
+        if (TRACE) {
+            for (LivingEntity e : m.level().getEntitiesOfClass(LivingEntity.class, m.getBoundingBox().inflate(reach + 4.0), e -> e != m)) {
+                Vec3 to = e.position().subtract(m.position());
+                trace(m.baseSpecies().id + " blow (reach " + reach + ", arc " + arc + ", yaw " + Math.round(yaw) + ", body " + Math.round(m.getYRot()) + ") on " + e.getType().toShortString()
+                        + ": foe " + foe(m, e) + ", flat " + String.format("%.2f", Math.sqrt(to.x * to.x + to.z * to.z) - e.getBbWidth() * 0.5) + ", dy " + String.format("%.2f", to.y)
+                        + ", angle " + Math.round(Math.abs(Mth.wrapDegrees(m.yawTo(e.position()) - yaw))) + ", clear " + clear(m.level(), c, e.position().add(0.0, e.getBbHeight() * 0.5, 0.0), m));
+            }
+        }
         for (LivingEntity e : m.level().getEntitiesOfClass(LivingEntity.class, m.getBoundingBox().inflate(reach + 1.0), e -> foe(m, e))) {
             Vec3 to = e.position().subtract(m.position());
             double flat = Math.sqrt(to.x * to.x + to.z * to.z) - e.getBbWidth() * 0.5;
@@ -219,7 +244,7 @@ public final class LegionBrain {
             return;
         }
         for (BehemoonCreature o : m.level().getEntitiesOfClass(BehemoonCreature.class, m.getBoundingBox().inflate(radius), LegionBrain::legion)) {
-            if (o != m && o.getTarget() == null && !o.baseSpecies().behavior.has("vigil")) {
+            if (o != m && o.getTarget() == null && !o.baseSpecies().behavior.has("vigil") && foe(o, foe)) {
                 o.setTarget(foe);
             }
         }
@@ -236,7 +261,7 @@ public final class LegionBrain {
 
         @Override
         public boolean canUse() {
-            if (Math.floorMod(m.level().getGameTime() - m.getId(), 10L) >= 2 || m.getTarget() != null) {
+            if (Math.floorMod(m.level().getGameTime() - m.getId(), 10L) >= 2 || m.getTarget() != null || m.baby() || TuskerLife.is(m) && TuskerLife.calmed(m)) {
                 return false;
             }
             Player p = seen(m, f(m.baseSpecies().behavior, "detect", 16.0F));
@@ -307,7 +332,7 @@ public final class LegionBrain {
         @Override
         public boolean canUse() {
             LivingEntity t = m.getTarget();
-            return t != null && t.isAlive() && foe(m, t) && !m.sitting && !ScarletFauna.dormant(m) && (!m.swimmer() || t.isInWater());
+            return t != null && t.isAlive() && foe(m, t) && !m.sitting && !m.baby() && !ScarletFauna.dormant(m) && (!m.swimmer() || t.isInWater());
         }
 
         @Override
@@ -533,6 +558,7 @@ public final class LegionBrain {
             blocked = false;
             travelled = 0.0F;
             yaw = t != null ? m.yawTo(t.position()) : m.getYRot();
+            trace(m.baseSpecies().id + " begins " + curClip + (t != null ? String.format(" at %.2f from %s", m.distanceTo(t), t.getType().toShortString()) : ""));
             m.getNavigation().stop();
             m.fleeing = false;
             m.motion = null;
@@ -1280,7 +1306,7 @@ public final class LegionBrain {
 
         @Override
         public boolean canUse() {
-            return m.getTarget() == null && !m.busy() && Math.floorMod(m.level().getGameTime() - m.getId(), 20L) < 2;
+            return m.getTarget() == null && !m.busy() && Math.floorMod(m.level().getGameTime() - m.getId(), 20L) < 2 && !(TuskerLife.is(m) && TuskerLife.calmed(m));
         }
 
         @Override
@@ -1364,6 +1390,9 @@ public final class LegionBrain {
         public boolean canUse() {
             if (m.home == null) {
                 m.home = m.blockPosition();
+            }
+            if (m.baseSpecies().behavior.has("patrol") && !(TuskerLife.is(m) && TuskerLife.calmed(m)) || m.isLeashed() || m.baby()) {
+                return false;
             }
             return m.getTarget() == null && !m.busy() && m.home.distSqr(m.blockPosition()) > 64 && Math.floorMod(m.level().getGameTime() - m.getId(), 20L) < 2;
         }

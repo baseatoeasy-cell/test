@@ -32,9 +32,72 @@ public final class ScarletFarm {
     public static final RegistryObject<Item> LIANE_ITEM = ITEMS.register("liane_ecarlate",
             () -> new net.minecraft.world.item.BlockItem(LIANE.get(), new Item.Properties()));
 
+    // ---- v2.25.1 - the workshops, the catches of the Scarlet Sea, the rations (Fiches 01-03)
+    public static final DeferredRegister<net.minecraft.world.level.block.entity.BlockEntityType<?>> BLOCK_ENTITIES =
+            DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, BehemothMoon.MOD_ID);
+    public static final DeferredRegister<net.minecraft.world.inventory.MenuType<?>> MENUS = DeferredRegister.create(ForgeRegistries.MENU_TYPES, BehemothMoon.MOD_ID);
+    public static final DeferredRegister<net.minecraft.world.item.crafting.RecipeType<?>> RECIPE_TYPES =
+            DeferredRegister.create(net.minecraft.core.registries.Registries.RECIPE_TYPE, BehemothMoon.MOD_ID);
+    public static final DeferredRegister<net.minecraft.world.item.crafting.RecipeSerializer<?>> SERIALIZERS =
+            DeferredRegister.create(ForgeRegistries.RECIPE_SERIALIZERS, BehemothMoon.MOD_ID);
+
+    public static final RegistryObject<net.minecraft.world.item.crafting.RecipeType<dev.behemothmoon.farm.Fumoir.FumageRecipe>> FUMAGE =
+            RECIPE_TYPES.register("fumage", () -> net.minecraft.world.item.crafting.RecipeType.simple(new net.minecraft.resources.ResourceLocation(BehemothMoon.MOD_ID, "fumage")));
+    public static final RegistryObject<net.minecraft.world.item.crafting.RecipeSerializer<dev.behemothmoon.farm.Fumoir.FumageRecipe>> FUMAGE_SERIALIZER =
+            SERIALIZERS.register("fumage", () -> new net.minecraft.world.item.crafting.SimpleCookingSerializer<>(dev.behemothmoon.farm.Fumoir.FumageRecipe::new, 200));
+
+    private static net.minecraft.world.level.block.state.BlockBehaviour.Properties rock() {
+        return net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().mapColor(net.minecraft.world.level.material.MapColor.COLOR_BLACK)
+                .strength(2.0F, 6.0F).sound(net.minecraft.world.level.block.SoundType.BASALT).noOcclusion();
+    }
+
+    public static final RegistryObject<net.minecraft.world.level.block.Block> BAC = BLOCKS.register("bac_a_scories",
+            () -> new dev.behemothmoon.farm.ScarletWorkshops.Bac(rock().lightLevel(st -> st.getValue(dev.behemothmoon.farm.ScarletWorkshops.CHARGE)
+                    && st.getValue(dev.behemothmoon.farm.ScarletWorkshops.AGE) > 0 ? 7 : 0)));
+    public static final RegistryObject<net.minecraft.world.level.block.Block> SALINE = BLOCKS.register("saline_de_basalte",
+            () -> new dev.behemothmoon.farm.ScarletWorkshops.Saline(rock()));
+    public static final RegistryObject<net.minecraft.world.level.block.Block> FUMOIR = BLOCKS.register("fumoir_de_campagne",
+            () -> new dev.behemothmoon.farm.Fumoir.FumoirBlock(rock().lightLevel(st -> st.getValue(net.minecraft.world.level.block.AbstractFurnaceBlock.LIT) ? 11 : 0)));
+    public static final RegistryObject<Item> BAC_ITEM = ITEMS.register("bac_a_scories", () -> new net.minecraft.world.item.BlockItem(BAC.get(), new Item.Properties()));
+    public static final RegistryObject<Item> SALINE_ITEM = ITEMS.register("saline_de_basalte", () -> new net.minecraft.world.item.BlockItem(SALINE.get(), new Item.Properties()));
+    public static final RegistryObject<Item> FUMOIR_ITEM = ITEMS.register("fumoir_de_campagne", () -> new net.minecraft.world.item.BlockItem(FUMOIR.get(), new Item.Properties()));
+    public static final RegistryObject<net.minecraft.world.level.block.entity.BlockEntityType<dev.behemothmoon.farm.Fumoir.FumoirEntity>> FUMOIR_BE =
+            BLOCK_ENTITIES.register("fumoir_de_campagne", () -> net.minecraft.world.level.block.entity.BlockEntityType.Builder.of(dev.behemothmoon.farm.Fumoir.FumoirEntity::new, FUMOIR.get()).build(null));
+    public static final RegistryObject<net.minecraft.world.inventory.MenuType<dev.behemothmoon.farm.Fumoir.FumoirMenu>> FUMOIR_MENU =
+            MENUS.register("fumoir_de_campagne", () -> new net.minecraft.world.inventory.MenuType<>(dev.behemothmoon.farm.Fumoir.FumoirMenu::new, net.minecraft.world.flag.FeatureFlags.VANILLA_SET));
+
+    public static final RegistryObject<Item> SCORIE = ITEMS.register("scorie_vitrifiee", () -> new dev.behemothmoon.farm.Fumoir.Scorie(new Item.Properties()));
+    public static final RegistryObject<Item> SEL = ITEMS.register("sel_ecarlate", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> RATION = ITEMS.register("ration_de_siege", () -> new Item(new Item.Properties()));
+
+    private static FoodProperties fed(int hunger, float sat, boolean meat, net.minecraft.world.effect.MobEffect effect, int ticks) {
+        FoodProperties.Builder b = new FoodProperties.Builder().nutrition(hunger).saturationMod(sat);
+        if (meat) {
+            b.meat();
+        }
+        return b.effect(() -> new MobEffectInstance(effect, ticks, 0), 1.0F).build();
+    }
+
+    private static RegistryObject<Item> food(String id, FoodProperties f) {
+        return ITEMS.register(id, () -> new Item(new Item.Properties().food(f)));
+    }
+
+    // the catches: more than the Overworld's cod, and the scarlet waters' gift - a short fire resistance (or resistance)
+    public static final RegistryObject<Item> GOBIE_CRU = food("gobie_des_scories_cru", new FoodProperties.Builder().nutrition(3).saturationMod(0.2F).build());
+    public static final RegistryObject<Item> GOBIE_CUIT = food("gobie_des_scories_cuit", fed(6, 0.7F, false, MobEffects.FIRE_RESISTANCE, 300));
+    public static final RegistryObject<Item> HARENG_CRU = food("hareng_de_braise_cru", new FoodProperties.Builder().nutrition(3).saturationMod(0.25F).build());
+    public static final RegistryObject<Item> HARENG_CUIT = food("hareng_de_braise_cuit", fed(7, 0.75F, false, MobEffects.FIRE_RESISTANCE, 600));
+    public static final RegistryObject<Item> RAIE_CRU = food("raie_des_cendres_cru", new FoodProperties.Builder().nutrition(3).saturationMod(0.2F).build());
+    public static final RegistryObject<Item> RAIE_CUIT = food("raie_des_cendres_cuit", fed(7, 0.75F, false, MobEffects.DAMAGE_RESISTANCE, 400));
+    public static final RegistryObject<Item> ANGUILLE_CRU = food("anguille_des_events_cru", new FoodProperties.Builder().nutrition(4).saturationMod(0.25F).build());
+    public static final RegistryObject<Item> ANGUILLE_CUIT = food("anguille_des_events_cuit", fed(9, 0.85F, false, MobEffects.FIRE_RESISTANCE, 1800));
+    public static final RegistryObject<Item> FILET_SALE = food("filet_sale", fed(8, 0.9F, false, MobEffects.ABSORPTION, 600));
+
     public static final RegistryObject<Item> TUSKER_CRU = ITEMS.register("viande_de_tusker",
             () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationMod(0.3F).meat().build())));
     public static final RegistryObject<Item> TUSKER_ROTI = ITEMS.register("viande_de_tusker_rotie",
             () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(10).saturationMod(0.8F).meat()
                     .effect(() -> new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 600, 0), 1.0F).build())));
+    /** v2.25.1 - smoked in the Fumoir de campagne: the best food of the scarlet lands (pork cooked: 8). */
+    public static final RegistryObject<Item> TUSKER_FUME = food("viande_de_tusker_fumee", fed(11, 1.0F, true, MobEffects.DAMAGE_RESISTANCE, 1200));
 }

@@ -201,7 +201,7 @@ SPECIES = {
         category="monster", aquatic=True, yaw=-90, fire_immune=True,
         idle="mosasaure.veille", walk="mosasaure.nage", walk_speed=4.65, run="mosasaure.nage_rapide", run_speed=11.2 * 0.7,
         tracks={"mosasaure.souffle_feu@M": ("node", "mosasaure.souffle_feu", "jaw", "head")},
-        behavior={"move": "swim", "solitary": True, "predator": True, "detect": 24, "persistent": True,
+        behavior={"move": "swim", "solitary": True, "predator": True, "no_suffocation": True, "detect": 24, "persistent": True,
                   "attacks": [
                       {"clip": "mosasaure.montee_morsure", "range": [0, 5.0], "weight": 3, "cooldown": 40, "hits": [{"t": 1.20, "dmg": 1.0, "reach": 5.0, "arc": 80}]},
                       {"clip": "mosasaure.souffle_feu", "range": [3.0, 8.0], "weight": 2, "cooldown": 80,
@@ -245,7 +245,7 @@ SPECIES = {
         glb="scarlet/grottes/Behemoon-Grottes-Ecarlates-Claude/Mobs/Roussette-des-Fumerolles/Roussette-des-Fumerolles.glb",
         width=0.6, height=0.6, health=10, speed=0.25, xp=[1, 3], category="ambient", fire_immune=True,
         idle="roussette.dort", walk="roussette.vol", walk_speed=4.0,
-        behavior={"persistent": True, "roost": True, "move": "perch"},
+        behavior={"persistent": True, "roost": True, "move": "perch", "no_suffocation": True},
         sheet="Roussette des fumerolles: colonies of 3 to 5 under the basalt vaults near the lava; cruise 3.5-4.5 blocks/s, next roost within 8 blocks; lets go at tick 3, grips at ticks 13-15"),
     "gecko_des_lianes": dict(
         glb="scarlet/grottes/Behemoon-Grottes-Ecarlates-Claude/Mobs/Gecko-des-Lianes/Gecko-des-Lianes.glb",

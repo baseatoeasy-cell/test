@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "behemothmoon:poissons_cuits_ecarlate"
+    },
+    {
+      "item": "behemothmoon:sel_ecarlate"
+    }
+  ],
+  "result": {
+    "item": "behemothmoon:filet_sale",
+    "count": 1
+  }
+}

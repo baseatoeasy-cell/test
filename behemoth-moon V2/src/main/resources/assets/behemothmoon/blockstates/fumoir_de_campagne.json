@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "lit=false,facing=north": {
+      "model": "behemothmoon:block/fumoir_de_campagne_eteint",
+      "y": 0
+    },
+    "lit=false,facing=east": {
+      "model": "behemothmoon:block/fumoir_de_campagne_eteint",
+      "y": 90
+    },
+    "lit=false,facing=south": {
+      "model": "behemothmoon:block/fumoir_de_campagne_eteint",
+      "y": 180
+    },
+    "lit=false,facing=west": {
+      "model": "behemothmoon:block/fumoir_de_campagne_eteint",
+      "y": 270
+    },
+    "lit=true,facing=north": {
+      "model": "behemothmoon:block/fumoir_de_campagne_allume",
+      "y": 0
+    },
+    "lit=true,facing=east": {
+      "model": "behemothmoon:block/fumoir_de_campagne_allume",
+      "y": 90
+    },
+    "lit=true,facing=south": {
+      "model": "behemothmoon:block/fumoir_de_campagne_allume",
+      "y": 180
+    },
+    "lit=true,facing=west": {
+      "model": "behemothmoon:block/fumoir_de_campagne_allume",
+      "y": 270
+    }
+  }
+}

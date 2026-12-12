@@ -61,6 +61,10 @@ public final class BehemothMoon {
         dev.behemothmoon.registry.RegolithFarm.ITEMS.register(modBus);
         dev.behemothmoon.registry.ScarletFarm.BLOCKS.register(modBus); // v2.25.0: the Terres et Mer ecarlates
         dev.behemothmoon.registry.ScarletFarm.ITEMS.register(modBus);
+        dev.behemothmoon.registry.ScarletFarm.BLOCK_ENTITIES.register(modBus);
+        dev.behemothmoon.registry.ScarletFarm.MENUS.register(modBus);
+        dev.behemothmoon.registry.ScarletFarm.RECIPE_TYPES.register(modBus);
+        dev.behemothmoon.registry.ScarletFarm.SERIALIZERS.register(modBus);
         dev.behemothmoon.registry.RegolithFarm.POIS.register(modBus); // v2.24.0: the filled feeders
         dev.behemothmoon.registry.MoonSets.register(modBus);
         dev.behemothmoon.registry.ModFeatures.FEATURES.register(modBus);

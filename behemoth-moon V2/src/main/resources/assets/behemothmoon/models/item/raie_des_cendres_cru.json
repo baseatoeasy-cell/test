@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "behemothmoon:item/raie_des_cendres_cru"
+  }
+}

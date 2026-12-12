@@ -631,11 +631,15 @@ public final class SkyShots {
 
     /** The first water column around the site with at least this depth (its top water block), or null. */
     private static BlockPos sea(ServerLevel moon, Vec3 near, int minDepth, int maxDepth) {
+        return sea(moon, near, minDepth, maxDepth, Behemoon.REGOLITH_SEAS);
+    }
+
+    private static BlockPos sea(ServerLevel moon, Vec3 near, int minDepth, int maxDepth, net.minecraft.resources.ResourceKey<net.minecraft.world.level.biome.Biome> biome) {
         for (int r = 0; r < 160; r += 4) {
             for (int a = 0; a < 24; a++) {
                 int x = (int) (near.x + Math.cos(a * Math.PI / 12) * r), z = (int) (near.z + Math.sin(a * Math.PI / 12) * r);
                 moon.getChunk(x >> 4, z >> 4);
-                if (!moon.getBiome(new BlockPos(x, 60, z)).is(Behemoon.REGOLITH_SEAS)) {
+                if (!moon.getBiome(new BlockPos(x, 60, z)).is(biome)) {
                     continue;
                 }
                 int y = moon.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) - 1;
@@ -1188,7 +1192,9 @@ public final class SkyShots {
             if (found != null) {
                 BlockPos f = found.getFirst();
                 moon.getChunk(f.getX() >> 4, f.getZ() >> 4);
-                sea[0] = new BlockPos(f.getX(), moon.getHeight(Heightmap.Types.MOTION_BLOCKING, f.getX(), f.getZ()), f.getZ());
+                // v2.26.0 - deep water (12 blocks or more), not the edge of the sea
+                BlockPos deep = sea(moon, Vec3.atCenterOf(f), 12, 60, Behemoon.SCARLET_SEA);
+                sea[0] = deep != null ? deep.above() : new BlockPos(f.getX(), moon.getHeight(Heightmap.Types.MOTION_BLOCKING, f.getX(), f.getZ()), f.getZ());
             }
             log("scarlet site " + x + " " + a[1] + " " + z + ", cave " + cave[0] + ", sea " + sea[0]);
         });
@@ -1332,7 +1338,7 @@ public final class SkyShots {
                 var g = all(moon, at, 40, "gecko_des_lianes");
                 log("scarlet tarantula and gecko: gecko tail dropped " + (!g.isEmpty() && (g.get(0).state() & 1) != 0) + ", geckos " + g.size()
                         + ", decoys seen " + CLIPS_SEEN.keySet().stream().filter(k -> k.startsWith("queue_de_gecko")).count()
-                        + ", tarantula clips " + CLIPS_SEEN.entrySet().stream().filter(e -> e.getKey().startsWith("tarantule")).map(e -> e.getValue().toString()).findFirst().orElse("[]"));
+                        + ", tarantula clips " + CLIPS_SEEN.entrySet().stream().filter(e -> e.getKey().startsWith("tarantule")).map(e -> e.getValue().toString()).toList());
             });
             return 1;
         });
@@ -1384,7 +1390,7 @@ public final class SkyShots {
                     left += moon.getBlockState(q).isAir() ? 0 : 1;
                 }
                 var gol = all(moon, new Vec3(a[0], a[1], a[2]), 40, "lava_golem");
-                log("scarlet golem breach: blocks of the shelter left " + left + "/66, golem at " + (gol.isEmpty() ? "-" : String.format("%.1f", gol.get(0).distanceTo(p)))
+                log("scarlet golem breach: blocks of the shelter left " + left + "/73, golem at " + (gol.isEmpty() ? "-" : String.format("%.1f", gol.get(0).distanceTo(p)))
                         + ", hurt " + HEARD.entrySet().stream().filter(e -> e.getKey().contains("player hurt by")).map(e -> e.getKey().trim() + "=" + e.getValue()).toList());
             });
             return 1;

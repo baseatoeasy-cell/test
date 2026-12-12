@@ -27,6 +27,9 @@ public final class ModLootModifiers {
     /** v2.23.0: fishing in the Mers de Regolithe. */
     public static final RegistryObject<Codec<dev.behemothmoon.farm.RegolithFishingModifier>> REGOLITH_FISHING =
             SERIALIZERS.register("regolith_fishing", dev.behemothmoon.farm.RegolithFishingModifier.CODEC);
+    // v2.26.0 - the Mer ecarlate
+    public static final RegistryObject<Codec<dev.behemothmoon.farm.ScarletFishingModifier>> SCARLET_FISHING =
+            SERIALIZERS.register("scarlet_fishing", dev.behemothmoon.farm.ScarletFishingModifier.CODEC);
 
     public static final RegistryObject<Codec<LunarBookLootModifier>> LUNAR_BOOKS =
             SERIALIZERS.register("lunar_books", LunarBookLootModifier.CODEC);

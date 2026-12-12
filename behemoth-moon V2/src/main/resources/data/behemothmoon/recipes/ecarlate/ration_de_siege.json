@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "behemothmoon:poissons_crus_ecarlate"
+    },
+    {
+      "item": "behemothmoon:sel_ecarlate"
+    }
+  ],
+  "result": {
+    "item": "behemothmoon:ration_de_siege",
+    "count": 1
+  }
+}

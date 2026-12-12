@@ -144,7 +144,8 @@ public final class ScarletFauna {
     @SubscribeEvent
     public static void onHurt(LivingHurtEvent event) {
         LivingEntity e = event.getEntity();
-        if (e.level() instanceof ServerLevel level && level.dimension().equals(Behemoon.LEVEL)) {
+        // v2.26.0 - the noise of a fight (a blow, a shot), not a burn on the magma nor a fall
+        if (e.level() instanceof ServerLevel level && level.dimension().equals(Behemoon.LEVEL) && event.getSource().getEntity() != null) {
             alarm(level, e.position(), 9.0, e);
         }
     }
@@ -157,6 +158,7 @@ public final class ScarletFauna {
             }
             g.lastSignal = level.getGameTime();
             g.signalAt = at;
+            LegionBrain.trace("golem signalled at " + BlockPos.containing(at).toShortString() + (source != null ? " by " + source.getType().toShortString() : ""));
         }
     }
 
@@ -237,6 +239,9 @@ public final class ScarletFauna {
             }
             m.lastSignal = now;
             m.signalAt = best.position();
+            if (m.getTarget() != best) {
+                LegionBrain.trace("tarantula hears " + best.getType().toShortString() + String.format(" at %.1f", best.distanceTo(m)));
+            }
             m.setTarget(best);
             return false;
         }
@@ -304,6 +309,7 @@ public final class ScarletFauna {
                 Player sprinter = near(m, 7.0, false);
                 boolean heard = now - m.lastSignal < 20 || sprinter != null && sprinter.isSprinting();
                 if (heard) {
+                    LegionBrain.trace("golem wakes: " + (sprinter != null && sprinter.isSprinting() ? "a sprinter at " + String.format("%.1f", sprinter.distanceTo(m)) : "a signal " + (now - m.lastSignal) + " ticks ago"));
                     // it uncurls, turns to the noise: about 46 ticks before it can strike (sheet)
                     m.setState(4, false);
                     m.motion = null;
@@ -346,6 +352,7 @@ public final class ScarletFauna {
                 }
                 m.getNavigation().stop();
                 m.setState(4, true);
+                LegionBrain.trace("golem back to sleep");
                 home = false;
                 return;
             }
@@ -654,6 +661,7 @@ public final class ScarletFauna {
                         m.lastAlarm = now;
                         m.threat = p != null ? p.position() : m.threat;
                         m.perform(0, m.getYRot(), "roussette.eveil", "roussette.envol");
+                        LegionBrain.trace("roussette wakes: player " + (p != null) + ", alarm " + (now - m.lastAlarm < 20) + ", colony " + colonyFlew);
                         mode = 1;
                         modeAt = now;
                         m.playKind("cry");
@@ -1045,6 +1053,11 @@ public final class ScarletFauna {
                     m.perform(0, m.getYRot(), "detritivore.emergence");
                     m.playKind("dig");
                 }
+                return;
+            }
+            if (danger(5.0) && m.onGround() && !m.busy()) {
+                // v2.26.0 - a player comes while it digs through remains: into the ash at once
+                start();
                 return;
             }
             if (food == null || !food.isAlive()) {

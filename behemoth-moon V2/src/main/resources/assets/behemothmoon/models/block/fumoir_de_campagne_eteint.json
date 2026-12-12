@@ -1,0 +1,106 @@
+{
+  "textures": {
+    "cadre": "behemothmoon:block/fumoir_de_campagne_cote",
+    "haut": "behemothmoon:block/fumoir_de_campagne_haut",
+    "face": "behemothmoon:block/fumoir_de_campagne_eteint",
+    "particle": "behemothmoon:block/fumoir_de_campagne_cote"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        13,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#face"
+        },
+        "south": {
+          "texture": "#cadre"
+        },
+        "west": {
+          "texture": "#cadre"
+        },
+        "east": {
+          "texture": "#cadre"
+        },
+        "up": {
+          "texture": "#haut"
+        },
+        "down": {
+          "texture": "#cadre"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        13,
+        3
+      ],
+      "to": [
+        13,
+        15,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cadre"
+        },
+        "south": {
+          "texture": "#cadre"
+        },
+        "west": {
+          "texture": "#cadre"
+        },
+        "east": {
+          "texture": "#cadre"
+        },
+        "up": {
+          "texture": "#haut"
+        },
+        "down": {
+          "texture": "#cadre"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        15,
+        6
+      ],
+      "to": [
+        10,
+        16,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cadre"
+        },
+        "south": {
+          "texture": "#cadre"
+        },
+        "west": {
+          "texture": "#cadre"
+        },
+        "east": {
+          "texture": "#cadre"
+        },
+        "up": {
+          "texture": "#haut"
+        },
+        "down": {
+          "texture": "#cadre"
+        }
+      }
+    }
+  ]
+}

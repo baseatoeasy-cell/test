@@ -1,0 +1,10 @@
+{
+  "type": "behemothmoon:fumage",
+  "category": "food",
+  "ingredient": {
+    "item": "behemothmoon:viande_de_tusker"
+  },
+  "result": "behemothmoon:viande_de_tusker_fumee",
+  "experience": 0.35,
+  "cookingtime": 200
+}

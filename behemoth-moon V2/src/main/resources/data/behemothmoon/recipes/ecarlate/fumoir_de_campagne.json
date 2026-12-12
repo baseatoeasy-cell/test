@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RRR",
+    "RFR",
+    "BBB"
+  ],
+  "key": {
+    "R": {
+      "item": "behemothmoon:scorched_rock"
+    },
+    "F": {
+      "item": "minecraft:furnace"
+    },
+    "B": {
+      "item": "behemothmoon:charred_planks"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:fumoir_de_campagne",
+    "count": 1
+  }
+}

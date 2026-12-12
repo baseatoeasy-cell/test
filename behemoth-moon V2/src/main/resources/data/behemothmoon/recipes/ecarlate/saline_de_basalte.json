@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "B B",
+    "RRR"
+  ],
+  "key": {
+    "B": {
+      "item": "behemothmoon:charred_planks"
+    },
+    "R": {
+      "item": "behemothmoon:scorched_rock"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:saline_de_basalte",
+    "count": 1
+  }
+}

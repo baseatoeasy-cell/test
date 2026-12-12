@@ -438,6 +438,15 @@ public class BehemoonCreature extends PathfinderMob {
         return new net.minecraft.world.phys.Vec3[]{p, d.normalize()};
     }
 
+    /** v2.26.0 - the Legion is not led on a lead; a Tusker calmed with a Ration de siege is. */
+    @Override
+    public boolean canBeLeashed(Player player) {
+        if (LegionBrain.legion(this) && !(TuskerLife.is(this) && TuskerLife.calmed(this))) {
+            return false;
+        }
+        return super.canBeLeashed(player);
+    }
+
     /** v2.19.0 - the Dragon does not choke in the roots of its den (its box is small for its body). */
     @Override
     public boolean isInvulnerableTo(net.minecraft.world.damagesource.DamageSource source) {
@@ -939,6 +948,9 @@ public class BehemoonCreature extends PathfinderMob {
             if (tickCount % 10 == 0 && isAlive() && baseSpecies().id.equals("sautefaille_du_croissant")) {
                 dev.behemothmoon.farm.RegolithGoods.tickSautefaille(this); // v2.23.0
             }
+            if (tickCount % 10 == 3 && isAlive() && TuskerLife.is(this)) {
+                TuskerLife.tick(this); // v2.26.0: the kept Tusker
+            }
             if (tickCount % 20 == 7 && isAlive()) {
                 dev.behemothmoon.farm.RegolithGoods.moult(this); // v2.23.0: the Regolithe's moults
             }
@@ -1034,7 +1046,7 @@ public class BehemoonCreature extends PathfinderMob {
         if (baby()) {
             tag.putBoolean("Baby", true);
         }
-        if (baseSpecies().id.equals("sautefaille_du_croissant")) {
+        if (baseSpecies().id.equals("sautefaille_du_croissant") || TuskerLife.is(this)) {
             tag.putLong("LoveUntil", loveUntil);
             tag.putLong("BreedCooldownUntil", breedCooldownUntil);
             tag.putLong("BornAt2", bornAt);

@@ -24,6 +24,7 @@
     "move": "swim",
     "solitary": true,
     "predator": true,
+    "no_suffocation": true,
     "detect": 24,
     "persistent": true,
     "attacks": [

@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "age=0,charge=false": {
+      "model": "behemothmoon:block/bac_a_scories_vide"
+    },
+    "age=0,charge=true": {
+      "model": "behemothmoon:block/bac_a_scories_0"
+    },
+    "age=1,charge=false": {
+      "model": "behemothmoon:block/bac_a_scories_vide"
+    },
+    "age=1,charge=true": {
+      "model": "behemothmoon:block/bac_a_scories_1"
+    },
+    "age=2,charge=false": {
+      "model": "behemothmoon:block/bac_a_scories_vide"
+    },
+    "age=2,charge=true": {
+      "model": "behemothmoon:block/bac_a_scories_2"
+    },
+    "age=3,charge=false": {
+      "model": "behemothmoon:block/bac_a_scories_vide"
+    },
+    "age=3,charge=true": {
+      "model": "behemothmoon:block/bac_a_scories_3"
+    }
+  }
+}

@@ -111,8 +111,8 @@ jobs:
           if [ "${{ inputs.plan }}" = "jei" ]; then export EXTRA_JVM=-Dbehemothmoon.skyshots.jei=true; fi
           if [ "${{ inputs.plan }}" = "regolith" ]; then export EXTRA_JVM=-Dbehemothmoon.skyshots.regolith=true; fi
           if [ "${{ inputs.plan }}" = "terraces" ]; then export EXTRA_JVM=-Dbehemothmoon.skyshots.terraces=true; fi
-          if [ "${{ inputs.plan }}" = "legion" ]; then export EXTRA_JVM=-Dbehemothmoon.skyshots.legion=true; fi
-          if [ "${{ inputs.plan }}" = "scarlet" ]; then export EXTRA_JVM=-Dbehemothmoon.skyshots.scarlet=true; fi
+          if [ "${{ inputs.plan }}" = "legion" ]; then export EXTRA_JVM="-Dbehemothmoon.skyshots.legion=true -Dbehemothmoon.trace=true"; fi
+          if [ "${{ inputs.plan }}" = "scarlet" ]; then export EXTRA_JVM="-Dbehemothmoon.skyshots.scarlet=true -Dbehemothmoon.trace=true"; fi
           if [ -n "${{ inputs.only }}" ]; then export EXTRA_JVM="$EXTRA_JVM -Dbehemothmoon.skyshots.only=${{ inputs.only }}"; fi
           bash "behemoth-moon V2/tools/ci/run_game.sh" plain 1280x720 60
       - name: Captures with Oculus + Complementary
@@ -146,7 +146,7 @@ jobs:
           python3 "behemoth-moon V2/tools/ci/skyshots_sheets.py" "$G/screenshots" /tmp/out || true
           cp "$G"/screenshots/*.txt /tmp/out/ 2>/dev/null || true
           for f in plain shaders shopt; do
-            [ -f "$f-latest.log" ] && grep -E "SkyShots|Behemoon\]|CHAT|ERROR|Exception|WARN.*(behemoth|oculus|iris)" "$f-latest.log" | head -900 > "/tmp/out/$f-log-excerpt.txt"
+            [ -f "$f-latest.log" ] && grep -E "SkyShots|\[trace\]|Behemoon\]|CHAT|ERROR|Exception|WARN.*(behemoth|oculus|iris)" "$f-latest.log" | head -2500 > "/tmp/out/$f-log-excerpt.txt"
             [ -f "$f.log" ] && tail -200 "$f.log" > "/tmp/out/$f-launcher-tail.txt"
           done
           cd /tmp/out

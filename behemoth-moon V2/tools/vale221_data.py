@@ -921,10 +921,10 @@ JEI.update({
         "|In the caves of the Scarlet Wastes, away from water." + _FIRE_EN + "|Loot: string, spider eyes."),
     "lava_golem_spawn_egg": (
         "Lava Golem : un élémentaire de basalte et de lave (300 PV, 18 d'armure, insensible au recul).|"
-        "Il dort en boule dans un renfoncement près d'un lac de lave. Un bloc miné à 12 blocs, un sprint à 7, un coup ou une chute à 9, ou un coup reçu le réveillent ; approchez à pas normaux ou accroupi pour passer. Réveillé, il vous poursuit, arrache la roche pour vous rejoindre derrière un mur (si les règles du monde le permettent), frappe d'un revers puis écrase des deux poings. Sans signal pendant 8 s, il retourne dormir."
+        "Il dort en boule dans un renfoncement près d'un lac de lave. Un bloc miné à 12 blocs, un sprint à 7, un combat à 9 blocs (un coup porté, une mort) ou un coup reçu le réveillent ; approchez à pas normaux ou accroupi pour passer. Réveillé, il vous poursuit, arrache la roche pour vous rejoindre derrière un mur (si les règles du monde le permettent), frappe d'un revers puis écrase des deux poings. Sans signal pendant 8 s, il retourne dormir."
         "|Dans les grottes des Terres écarlates, près de la lave." + _FIRE_FR + "|Butin : basalte, magma, charbon lunaire.",
         "Lava Golem: an elemental of basalt and lava (300 HP, 18 armour, no knockback).|"
-        "It sleeps curled up in a recess by a lava lake. A block mined within 12 blocks, a sprint within 7, a blow or a fall within 9, or a hit wake it; walk normally or sneak to pass by. Awake, it hunts you, tears through the rock to reach you behind a wall (if the world rules allow it), strikes with a backhand then crushes with both fists. With no signal for 8 s, it goes back to sleep."
+        "It sleeps curled up in a recess by a lava lake. A block mined within 12 blocks, a sprint within 7, a fight within 9 blocks (a blow struck, a death) or a hit wake it; walk normally or sneak to pass by. Awake, it hunts you, tears through the rock to reach you behind a wall (if the world rules allow it), strikes with a backhand then crushes with both fists. With no signal for 8 s, it goes back to sleep."
         "|In the caves of the Scarlet Wastes, by the lava." + _FIRE_EN + "|Loot: basalt, magma, lunar coal."),
     "roussette_des_fumerolles_spawn_egg": (
         "Roussette des fumerolles : une chauve-souris paisible (10 PV).|"
@@ -944,6 +944,89 @@ JEI.update({
         "Liane écarlate : une liane rouge qui pend des voûtes des grottes de la région écarlate, avec un bourgeon de braise au bout. On peut y grimper. Les Geckos des lianes vivent près d'elles.",
         "Scarlet Vine: a red vine hanging from the vaults of the scarlet region's caves, with an ember bud at its tip. It can be climbed. The Vine Geckos live by them."),
 })
+# ---- v2.26.0 - the workshops, the Scarlet Sea's catches, the kept Tusker (Fiches 01-03 of the Terres ecarlates)
+NAMES.update({
+    "item.behemothmoon.gobie_des_scories_cru": ("Gobie des scories cru", "Raw Slag Goby"),
+    "item.behemothmoon.gobie_des_scories_cuit": ("Gobie des scories cuit", "Cooked Slag Goby"),
+    "item.behemothmoon.hareng_de_braise_cru": ("Hareng de braise cru", "Raw Ember Herring"),
+    "item.behemothmoon.hareng_de_braise_cuit": ("Hareng de braise cuit", "Cooked Ember Herring"),
+    "item.behemothmoon.raie_des_cendres_cru": ("Raie des cendres crue", "Raw Ash Ray"),
+    "item.behemothmoon.raie_des_cendres_cuit": ("Raie des cendres cuite", "Cooked Ash Ray"),
+    "item.behemothmoon.anguille_des_events_cru": ("Anguille des évents crue", "Raw Vent Eel"),
+    "item.behemothmoon.anguille_des_events_cuit": ("Anguille des évents cuite", "Cooked Vent Eel"),
+    "item.behemothmoon.viande_de_tusker_fumee": ("Viande de Tusker fumée", "Smoked Tusker Meat"),
+    "item.behemothmoon.scorie_vitrifiee": ("Scorie vitrifiée", "Vitrified Slag"),
+    "item.behemothmoon.sel_ecarlate": ("Sel écarlate", "Scarlet Salt"),
+    "item.behemothmoon.ration_de_siege": ("Ration de siège", "Siege Ration"),
+    "item.behemothmoon.filet_sale": ("Filet salé", "Salted Fillet"),
+    "block.behemothmoon.bac_a_scories": ("Bac à scories", "Slag Tray"),
+    "block.behemothmoon.saline_de_basalte": ("Saline de basalte", "Basalt Salt Pan"),
+    "block.behemothmoon.fumoir_de_campagne": ("Fumoir de campagne", "Field Smoker"),
+    "behemothmoon.saline.no_sea": ("Il faut une source d'eau de la Mer écarlate contre la saline.", "It needs a Scarlet Sea water source beside it."),
+})
+_SPOTS_FR = ("|Où le pêcher (canne ordinaire, dans la Mer écarlate) : la grève (1 à 3 blocs d'eau près d'une rive), le chenal chaud (la pleine eau), "
+             "le fond basaltique (4 blocs d'eau ou plus sur un fond de roche calcinée ou de basalte) et l'évent (4 blocs d'eau ou plus, du magma écarlate sous l'eau à 4 blocs ou moins).")
+_SPOTS_EN = ("|Where to catch it (ordinary rod, in the Scarlet Sea): the shore (1 to 3 blocks of water by a bank), the warm channel (open water), "
+             "the basalt floor (4 blocks of water or more over scorched rock or basalt) and the vent (4 blocks of water or more, scarlet magma under the water within 4 blocks).")
+JEI.update({
+    "bac_a_scories": (
+        "Bac à scories : posez-le sur du magma écarlate. Clic droit avec une cendre écarlate pour le charger ; elle chauffe en 3 étapes de 80 s tant que le magma est dessous (sans magma, elle attend)."
+        "|Clic droit quand la scorie est prête : 2 scories vitrifiées, et le bac est vide. Cassé en cours de chauffe, il rend la cendre.",
+        "Slag Tray: set it on scarlet magma. Right-click with scarlet ash to load it; it heats in 3 stages of 80 s as long as the magma is under it (without magma, it waits)."
+        "|Right-click when the slag is ready: 2 vitrified slag, and the tray is empty. Broken while heating, it gives the ash back."),
+    "saline_de_basalte": (
+        "Saline de basalte : posez-la au bord de la Mer écarlate, une source d'eau de mer contre l'un de ses côtés. Clic droit pour la remplir ; l'eau sèche en 3 étapes de 100 s sous le ciel ouvert (couverte, elle attend)."
+        "|Clic droit quand le sel est sec : 2 sels écarlates.",
+        "Basalt Salt Pan: set it by the Scarlet Sea, a sea water source against one of its sides. Right-click to fill it; the water dries in 3 stages of 100 s under the open sky (covered, it waits)."
+        "|Right-click when the salt is dry: 2 scarlet salt."),
+    "fumoir_de_campagne": (
+        "Fumoir de campagne : un fumoir à trois cases. Viande de Tusker crue en haut, scorie vitrifiée en dessous (son seul combustible : une scorie par pièce). En 10 s, la viande de Tusker fumée.",
+        "Field Smoker: a three-slot smoker. Raw Tusker meat on top, vitrified slag below (its only fuel: one slag a piece). In 10 s, smoked Tusker meat."),
+    "scorie_vitrifiee": (
+        "Scorie vitrifiée : sortie du bac à scories. Le combustible du fumoir de campagne (une pièce par scorie) ; elle ne brûle dans aucun autre four.",
+        "Vitrified Slag: out of the slag tray. The field smoker's fuel (one piece per slag); it burns in no other furnace."),
+    "sel_ecarlate": (
+        "Sel écarlate : séché dans la saline de basalte. Pour la ration de siège (avec une prise crue de la Mer écarlate) et le filet salé (avec une prise cuite).",
+        "Scarlet Salt: dried in the basalt salt pan. For the siege ration (with a raw catch of the Scarlet Sea) and the salted fillet (with a cooked catch)."),
+    "ration_de_siege": (
+        "Ration de siège : une prise crue de la Mer écarlate et un sel écarlate. La nourriture des Tuskers de Korvath."
+        "|Donnée à la main à un Tusker qui ne charge pas, elle le calme envers vous : il quitte sa patrouille, ne vous attaque plus, ne s'en prend plus à personne à vue (il répond seulement à qui le frappe) et se mène en laisse."
+        "|Un Tusker calmé qui mange une ration (à la main, ou posée dans son enclos à 8 blocs) est prêt à se reproduire 30 s ; deux ensemble donnent un petit. Donnée à un petit, elle lui fait gagner 10 % du temps de croissance restant.",
+        "Siege Ration: a raw catch of the Scarlet Sea and a scarlet salt. The food of Korvath's Tuskers."
+        "|Given by hand to a Tusker that is not charging, it calms it toward you: it leaves its patrol, no longer attacks you, no longer goes for anyone on sight (it only answers whoever strikes it) and can be led on a lead."
+        "|A calmed Tusker that eats a ration (by hand, or lying in its pen within 8 blocks) is ready to breed for 30 s; two together give a young. Given to a young, it saves 10 % of the growth time left."),
+    "filet_sale": (
+        "Filet salé : une prise cuite de la Mer écarlate et un sel écarlate. Nourrit 8 et donne Absorption pendant 30 s.",
+        "Salted Fillet: a cooked catch of the Scarlet Sea and a scarlet salt. Feeds 8 and gives Absorption for 30 s."),
+    "viande_de_tusker_fumee": (
+        "Viande de Tusker fumée : seulement au fumoir de campagne. Nourrit 11 (porc cuit : 8) et donne Résistance I pendant 60 s.",
+        "Smoked Tusker Meat: only from the field smoker. Feeds 11 (cooked pork: 8) and gives Resistance I for 60 s."),
+    "gobie_des_scories_cru": (
+        "Gobie des scories : le poisson des grèves (65 % des prises sur la grève, 15 % au chenal, 10 % sur le fond, 5 % à l'évent). Cru, nourrit 3." + _SPOTS_FR,
+        "Slag Goby: the fish of the shores (65 % of the catches on the shore, 15 % in the channel, 10 % on the floor, 5 % at a vent). Raw, feeds 3." + _SPOTS_EN),
+    "hareng_de_braise_cru": (
+        "Hareng de braise : le poisson du chenal chaud (65 % des prises au chenal, 45 % à l'évent, 30 % sur le fond, 25 % sur la grève). Cru, nourrit 3." + _SPOTS_FR,
+        "Ember Herring: the fish of the warm channel (65 % of the catches in the channel, 45 % at a vent, 30 % on the floor, 25 % on the shore). Raw, feeds 3." + _SPOTS_EN),
+    "raie_des_cendres_cru": (
+        "Raie des cendres : le poisson des fonds de basalte (60 % des prises sur le fond, 38 % à l'évent, 20 % au chenal, 10 % sur la grève). Crue, nourrit 3." + _SPOTS_FR,
+        "Ash Ray: the fish of the basalt floors (60 % of the catches on the floor, 38 % at a vent, 20 % in the channel, 10 % on the shore). Raw, feeds 3." + _SPOTS_EN),
+    "anguille_des_events_cru": (
+        "Anguille des évents : rare, seulement près des évents (12 % des prises à l'évent). Crue, nourrit 4." + _SPOTS_FR,
+        "Vent Eel: rare, only by the vents (12 % of the catches at a vent). Raw, feeds 4." + _SPOTS_EN),
+    "gobie_des_scories_cuit": (
+        "Gobie des scories cuit : nourrit 6 (morue cuite : 5) et donne Résistance au feu pendant 15 s.",
+        "Cooked Slag Goby: feeds 6 (cooked cod: 5) and gives Fire Resistance for 15 s."),
+    "hareng_de_braise_cuit": (
+        "Hareng de braise cuit : nourrit 7 et donne Résistance au feu pendant 30 s.",
+        "Cooked Ember Herring: feeds 7 and gives Fire Resistance for 30 s."),
+    "raie_des_cendres_cuit": (
+        "Raie des cendres cuite : nourrit 7 et donne Résistance I pendant 20 s.",
+        "Cooked Ash Ray: feeds 7 and gives Resistance I for 20 s."),
+    "anguille_des_events_cuit": (
+        "Anguille des évents cuite : nourrit 9 et donne Résistance au feu pendant 90 s.",
+        "Cooked Vent Eel: feeds 9 and gives Fire Resistance for 90 s."),
+})
+
 FAUNA_LOOT = {
     "fauchecendre": [("minecraft:leather", 1, 3), ("minecraft:bone", 1, 2), ("behemothmoon:viande_de_tusker", 1, 2)],
     "charognard_ecarlate": [("minecraft:feather", 1, 3), ("minecraft:bone", 0, 1)],

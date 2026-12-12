@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "R R",
+    "RFR"
+  ],
+  "key": {
+    "R": {
+      "item": "behemothmoon:scorched_rock"
+    },
+    "F": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:bac_a_scories",
+    "count": 1
+  }
+}

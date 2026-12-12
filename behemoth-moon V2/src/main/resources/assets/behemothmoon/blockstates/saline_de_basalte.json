@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "age=0,remplie=false": {
+      "model": "behemothmoon:block/saline_de_basalte_vide"
+    },
+    "age=0,remplie=true": {
+      "model": "behemothmoon:block/saline_de_basalte_0"
+    },
+    "age=1,remplie=false": {
+      "model": "behemothmoon:block/saline_de_basalte_vide"
+    },
+    "age=1,remplie=true": {
+      "model": "behemothmoon:block/saline_de_basalte_1"
+    },
+    "age=2,remplie=false": {
+      "model": "behemothmoon:block/saline_de_basalte_vide"
+    },
+    "age=2,remplie=true": {
+      "model": "behemothmoon:block/saline_de_basalte_2"
+    },
+    "age=3,remplie=false": {
+      "model": "behemothmoon:block/saline_de_basalte_vide"
+    },
+    "age=3,remplie=true": {
+      "model": "behemothmoon:block/saline_de_basalte_3"
+    }
+  }
+}

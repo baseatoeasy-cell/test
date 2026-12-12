@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": {
+    "item": "behemothmoon:raie_des_cendres_cru"
+  },
+  "result": "behemothmoon:raie_des_cendres_cuit",
+  "experience": 0.35,
+  "cookingtime": 600
+}
