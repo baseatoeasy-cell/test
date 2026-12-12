@@ -409,8 +409,45 @@ def chirp(f0, d):
     return reverb(lp(np.concatenate(out), 3000), 0.2, 0.2)
 
 
+def horn(f0, d):
+    """v2.26.0 - a war horn of the Legion: a brass note scooping up into pitch, brightening as it swells, a slow vibrato."""
+    t = t_(d)
+    f = f0 * (1 - 0.07 * np.exp(-t * 9)) * (1 + 0.005 * np.sin(2 * np.pi * 5.2 * t) * np.clip(t * 2, 0, 1))
+    ph = osc(f)
+    e = env(len(t), 0.10, 0.40)
+    bright = np.clip(e * 1.3, 0, 1)
+    x = sum((1.0 / k ** (1.7 - 0.9 * bright)) * np.sin(k * ph) for k in range(1, 16))
+    x = lp(x, 2800) * e
+    x = x + bp(rng.standard_normal(len(t)), 250, 1600) * 0.04 * e
+    return x
+
+
+def legion_alarm():
+    """The Vigie's alarm: two blasts of the war horn, a fourth apart, over the open crests."""
+    a = horn(98, 1.35)
+    b = horn(131, 1.25)
+    gap = np.zeros(int(0.12 * SR))
+    return reverb(np.concatenate([a, gap, b]), 0.9, 0.32)
+
+
+def alarm_bell():
+    """The lantern's bell rung hard, three strokes."""
+    one = bell(640, 1.3)
+    out = np.zeros(int(SR * 2.2))
+    for k, start in enumerate((0.0, 0.32, 0.64)):
+        i = int(start * SR)
+        n = min(len(one), len(out) - i)
+        out[i:i + n] += one[:n] * (1.0 - 0.1 * k)
+    return out
+
+
 if __name__ == "__main__":
     import sys
+    if "--v226" in sys.argv:
+        # v2.26.0: the Vigie's alarm (Alexandre: the lantern works, no alarm is heard)
+        save(legion_alarm(), "creature/vigie/horn")
+        save(alarm_bell(), "creature/vigie/bell")
+        sys.exit(0)
     if "--v222" in sys.argv:
         # v2.22.0: the Mers de Regolithe
         for i, (f, d) in enumerate([(300, 0.32), (340, 0.26), (280, 0.38)]):

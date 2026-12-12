@@ -35,11 +35,28 @@
     "events": {
       "ambient": "behemothmoon:creature.vigie_des_cretes.ambient",
       "spot": "behemothmoon:creature.vigie_des_cretes.spot",
+      "bell": "behemothmoon:creature.vigie_des_cretes.bell",
+      "alarm": "behemothmoon:creature.vigie_des_cretes.alarm",
       "step": "behemothmoon:creature.vigie_des_cretes.step",
       "hurt": "behemothmoon:creature.vigie_des_cretes.hurt",
       "death": "behemothmoon:creature.vigie_des_cretes.death"
     },
-    "clips": {},
+    "clips": {
+      "Signal": [
+        [
+          0.3,
+          "spot"
+        ],
+        [
+          1.25,
+          "bell"
+        ],
+        [
+          1.95,
+          "alarm"
+        ]
+      ]
+    },
     "interval": 900
   }
 }

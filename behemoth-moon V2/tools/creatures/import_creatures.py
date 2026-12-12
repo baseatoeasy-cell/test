@@ -54,25 +54,25 @@ SPECIES = {
         width=0.9, height=2.0, health=70, speed=0.25, attack=12, armor=8, toughness=2, knockback_resistance=0.3, xp=[10, 15],
         category="monster", fire_immune=True,
         idle="garde", walk="marche", walk_speed=1.10 / 1.2 * 2.0, run="course", run_speed=1.32 / 0.9 * 2.2,
-        death="chute", hurt="impact", retime={"marche": 2.0, "course": 2.2},
+        death="chute", hurt="impact", retime={"marche": 2.0}, author="legionnaire",
         behavior={"legion": True, "detect": 16, "patrol": True,
                   "block": {"clip": "blocage", "window": [0.31, 0.76], "arc": 100, "chance": 0.35, "riposte": "riposte"},
                   "attacks": [
-                      {"clip": "taille", "range": [0, 2.4], "weight": 3, "cooldown": 24, "hits": [{"t": 0.94, "dmg": 1.15, "reach": 2.4, "arc": 100}]},
+                      {"clip": "taille", "range": [0, 2.4], "weight": 3, "cooldown": 24, "hits": [{"t": 0.62, "dmg": 1.15, "reach": 2.4, "arc": 100}]},
                       {"clip": "coup_ecu", "range": [0, 2.0], "weight": 2, "cooldown": 24, "hits": [{"t": 0.51, "dmg": 0.5, "reach": 2.0, "arc": 90, "knock": 1.1}]},
                       {"clip": "blocage", "range": [0, 2.8], "weight": 2, "cooldown": 30, "guard": True},
-                      {"clip": "riposte", "range": [0, 2.4], "weight": 0, "cooldown": 10, "hits": [{"t": 0.81, "dmg": 1.0, "reach": 2.4, "arc": 110}]}]},
+                      {"clip": "riposte", "range": [0, 2.6], "weight": 0, "cooldown": 10, "hits": [{"t": 0.44, "dmg": 1.0, "reach": 2.6, "arc": 60}]}]},
         sheet="Legionnaire de ligne v0.8: 28 HP, 6 armour, 0.90 x 2.00, reach 1.55, block 100 deg 0.31-0.76 s; riposte 6 at 0.81 s, cut 7 at 0.94 s, shield 3 at 0.51 s"),
     "briseur_ecarlate": dict(
         glb="scarlet/terres/Bestiaire/Legion/Mobs/02-Briseur/Briseur-ecarlate-v11/Briseur-ecarlate-v11.glb",
         width=1.2, height=2.5, health=140, speed=0.25, attack=16, armor=12, toughness=4, knockback_resistance=0.5, xp=[25, 35],
         category="monster", fire_immune=True,
-        idle="garde", walk="marche", walk_speed=1.0 / 1.4333 * 2.0, run="course", run_speed=1.5 / 1.0 * 2.0,
-        death="chute", hurt="impact", retime={"marche": 2.0, "course": 2.0}, in_place=["tourbillon_360"],
+        idle="garde", walk="marche", walk_speed=1.0 / 1.4333 * 2.0, run="course", run_speed=3.1,
+        death="chute", hurt="impact", retime={"marche": 2.0}, in_place=["tourbillon_360"], author="briseur",
         behavior={"legion": True, "detect": 16, "patrol": True,
                   "attacks": [
-                      {"clip": "taille_courte", "range": [0, 2.6], "weight": 3, "cooldown": 20, "hits": [{"t": 0.73, "dmg": 1.0, "reach": 2.6, "arc": 100}]},
-                      {"clip": "frappe_chargee", "range": [1.8, 3.4], "weight": 3, "cooldown": 40, "lock": True, "hits": [{"t": 1.38, "dmg": 1.6, "reach": 3.4, "arc": 60}]},
+                      {"clip": "taille_courte", "range": [0, 3.0], "weight": 3, "cooldown": 20, "hits": [{"t": 0.70, "dmg": 1.0, "reach": 3.0, "arc": 100}]},
+                      {"clip": "frappe_chargee", "range": [1.8, 3.6], "weight": 3, "cooldown": 40, "lock": True, "hits": [{"t": 1.38, "dmg": 1.6, "reach": 3.6, "arc": 60}]},
                       {"clip": "double_frappe", "range": [0, 2.8], "weight": 2, "cooldown": 40, "hits": [{"t": 0.90, "dmg": 0.9, "reach": 2.8, "arc": 100}, {"t": 1.96, "dmg": 0.9, "reach": 2.8, "arc": 100}]},
                       {"clip": "tourbillon_360", "range": [0, 3.0], "weight": 1, "crowd": 3, "cooldown": 80, "sweep": {"from": 0.72, "to": 1.96, "dmg": 1.1, "reach": 3.0, "arc": 360}}]},
         sheet="Briseur ecarlate v0.11: 54 HP, 10 armour, 1.20 x 2.50; short cut 8 at 0.73 s, charged 13 at 1.38 s, double 7+7 at 0.90/1.96 s, whirl 9 from 0.72 to 1.96 s"),
@@ -82,9 +82,14 @@ SPECIES = {
         category="monster", fire_immune=True,
         idle="Veille", walk="Pas", walk_speed=0.89 / 1.4 * 2.2, run="Galop", run_speed=2.09 / 0.8 * 2.2,
         retime={"Pas": 2.2, "Trot": 2.2, "Galop": 2.2, "Charge": 2.2}, root_motion=["Charge"], in_place=["Pas", "Trot", "Galop", "Charge"],
-        tracks={"Charge@lance": ("tip", "Charge", "cavalier.lance", (0, 0, 1))},
+        tracks={"Charge@lance": ("tip", "Charge", "cavalier.lance", (0, 0, 1))}, author="cavalier",
         behavior={"legion": True, "detect": 18, "mounted": True, "trot": "Trot", "trot_speed": 1.26 * 2.2,
-                  "charge": {"clip": "Charge", "range": [4.5, 8.5], "cooldown": 100, "from": 1.45 / 2.2, "to": 4.14 / 2.2, "dmg": 1.0, "reach": 1.6, "width": 3, "height": 4}},
+                  "charge": {"clip": "Charge", "range": [4.5, 8.5], "cooldown": 100, "from": 1.45 / 2.2, "to": 4.14 / 2.2, "dmg": 1.0, "reach": 1.6, "width": 3, "height": 4},
+                  # v2.26.0 - at close quarters, the lance (Alexandre: only the charge, then it backed off)
+                  "melee": 140,
+                  "attacks": [
+                      {"clip": "coup_de_lance", "range": [0, 3.8], "weight": 3, "cooldown": 30, "hits": [{"t": 0.62, "dmg": 1.0, "reach": 3.8, "arc": 50, "knock": 0.8}]},
+                      {"clip": "estocades", "range": [0, 3.6], "weight": 2, "cooldown": 40, "hits": [{"t": 0.42, "dmg": 0.6, "reach": 3.6, "arc": 50}, {"t": 0.86, "dmg": 0.6, "reach": 3.6, "arc": 50}]}]},
         sheet="Cavalier de bronze v0.10: 64 HP, 8 armour, 1.55 x 3.10, 10 a contact; walk 0.64, trot 1.26, gallop 2.61 blocks/s; charge from 1.45 to 4.14 s"),
     "vigie_des_cretes": dict(
         glb="scarlet/terres/Bestiaire/Legion/Mobs/06-Vigie/Vigie-des-cretes-v03.glb",
@@ -100,10 +105,19 @@ SPECIES = {
         plain={"Fer noirci · corps des lames": (0.012, 0.012, 0.014), "Cuir épais · sous la coque": (0.035, 0.018, 0.010),
                "Émail écarlate · poinçon": (0.30, 0.012, 0.008), "Fer revenu · facettes": (0.045, 0.045, 0.055),
                "Arêtes polies · bronze": (0.35, 0.20, 0.07), "Bronze patiné · bordures": (0.18, 0.11, 0.045)},
-        tracks={"frappe_du_sol@poing": ("tip", "frappe_du_sol", "main.D", (0, -1, 0))},
+        tracks={"frappe_du_sol@poing": ("tip", "frappe_du_sol", "main.D", (0, -1, 0)), "souffle_feu@M": ("tip", "souffle_feu", "machoire", (0, 0, 1))},
+        author="titan",
+        # v2.26.0 - five blows, not one every five seconds (Alexandre): the ground punch, both fists, the kick, the headbutt,
+        # the fire breath
         behavior={"legion": True, "detect": 16, "alert": "alerte",
-                  "attacks": [{"clip": "frappe_du_sol", "range": [0, 3.6], "weight": 1, "cooldown": 100, "lock": True,
-                               "slam": {"t": 1.40, "fx": "frappe_du_sol@poing", "near": 1.8, "dmg": 1.0, "radius": 3.0, "wave": 0.67}}]},
+                  "attacks": [{"clip": "frappe_du_sol", "range": [0, 3.6], "weight": 2, "cooldown": 50, "lock": True,
+                               "slam": {"t": 1.40, "fx": "frappe_du_sol@poing", "near": 1.8, "dmg": 1.0, "radius": 3.0, "wave": 0.67}},
+                              {"clip": "double_frappe", "range": [0, 3.8], "weight": 2, "cooldown": 90, "lock": True,
+                               "slam": {"t": 0.95, "near": 2.4, "dmg": 1.3, "radius": 4.0, "wave": 0.7}},
+                              {"clip": "coup_de_pied", "range": [0, 3.3], "weight": 3, "cooldown": 30, "hits": [{"t": 0.62, "dmg": 1.1, "reach": 3.3, "arc": 70, "knock": 1.8}]},
+                              {"clip": "coup_de_tete", "range": [0, 3.0], "weight": 2, "cooldown": 36, "hits": [{"t": 0.58, "dmg": 1.2, "reach": 3.0, "arc": 60, "knock": 1.2}]},
+                              {"clip": "souffle_feu", "range": [3.0, 9.0], "weight": 2, "cooldown": 120,
+                               "breath": {"from": 0.75, "to": 1.95, "heads": "M", "offsets": [0], "length": 9, "half": 12, "dmg": 0.4}}]},
         sheet="Titan de Korvath v0.3: 120 HP, 14 armour, 2.10 x 3.70; ground blow at 1.40 s, 12 near the fist, 8 in 3 blocks, 5 s"),
     "molosse_de_garde_de_korvath": dict(
         glb="scarlet/terres/Bestiaire/Legion/Mobs/05-Molosse/Behemoon_Cerbere-Combat-v07.glb",
@@ -131,10 +145,15 @@ SPECIES = {
         width=2.45, height=2.7, health=220, speed=0.25, attack=24, armor=10, toughness=4, knockback_resistance=0.8, xp=[35, 45],
         category="monster", fire_immune=True, yaw=-90,
         idle="tusker.repos", walk="tusker.marche", walk_speed=1.18, run="tusker.course", run_speed=3.8,
-        death="tusker.chute", hurt="tusker.degats",
+        death="tusker.chute", hurt="tusker.degats", author="tusker",
         behavior={"legion": True, "detect": 16, "patrol": True,
                   "tusk_charge": {"clip": "tusker.charge", "range": [3.5, 7.5], "cooldown": 120, "depart": 0.77, "contact": 1.70, "stop": 2.53,
-                                  "distance": 5.54, "dmg": 1.0, "reach": 2.2}},
+                                  "distance": 5.54, "dmg": 1.0, "reach": 2.2},
+                  # v2.26.0 - up close it bites and gores before backing off for its next run (Alexandre: only the charge)
+                  "melee": 120,
+                  "attacks": [
+                      {"clip": "tusker.morsure", "range": [0, 3.5], "weight": 3, "cooldown": 24, "hits": [{"t": 0.45, "dmg": 0.8, "reach": 3.5, "arc": 60}]},
+                      {"clip": "tusker.coup_de_defenses", "range": [0, 3.4], "weight": 2, "cooldown": 34, "hits": [{"t": 0.50, "dmg": 0.9, "reach": 3.4, "arc": 120, "knock": 1.3}]}]},
         sheet="Tusker (siege beast of Korvath) V02/V03: 88 HP, 8 armour, 2.45 x 2.70, charge 12 at tick 34, 5.54 blocks, 6 s; walk 1.18, run 3.8 blocks/s"),
     "graveur_des_sceaux": dict(
         glb="scarlet/terres/Bestiaire/Complements/Graveur-des-sceaux/Graveur-des-sceaux.glb",
@@ -960,6 +979,11 @@ def main():
         # v2.25.0 - the Legion: faster gaits, the root's travel read for the server then taken out of the clips, effect points
         if spec.get("plain"):
             fix_materials(dst, spec["plain"])
+        if spec.get("author") and os.path.exists(src):
+            # v2.26.0 - the clips authored for the mod (tools/creatures/legion_anims.py), on the fresh copy only
+            import legion_anims
+            getattr(legion_anims, spec["author"])(dst)
+            print("  authored:", spec["author"])
         if spec.get("retime"):
             retime(dst, spec["retime"])
         motions = {c: root_track(dst, c) for c in spec.get("root_motion", [])}
@@ -968,7 +992,7 @@ def main():
         tracks = {}
         for key, (kind, clip, a, b) in spec.get("tracks", {}).items():
             tracks[key] = tip_track(dst, clip, a, b) if kind == "tip" else node_track(dst, clip, a, b)
-        data = {k: v for k, v in spec.items() if k not in ("glb", "retime", "in_place", "root_motion", "tracks", "plain")}
+        data = {k: v for k, v in spec.items() if k not in ("glb", "retime", "in_place", "root_motion", "tracks", "plain", "author")}
         if motions:
             data["root_motion"] = motions
         if spec.get("yaw"):

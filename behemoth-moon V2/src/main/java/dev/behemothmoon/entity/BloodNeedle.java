@@ -44,12 +44,15 @@ public class BloodNeedle extends Projectile {
         super.tick();
         Vec3 motion = getDeltaMovement();
         if (level().isClientSide()) {
-            // the needle: a short bright line along its flight, its thread fading behind
-            for (int i = 0; i < 5; i++) {
-                double f = i / 5.0 * 0.6;
-                level().addParticle(CORE, getX() - motion.x * f, getY() - motion.y * f, getZ() - motion.z * f, 0, 0, 0);
+            // v2.26.0 - the needle drawn as light (client/BloodMagic): a white-hot streak along its flight, a red glow at
+            // its point, a thread of embers behind
+            Vec3 back = motion.lengthSqr() > 1.0E-6 ? motion.normalize().scale(-0.9) : Vec3.ZERO;
+            level().addParticle(dev.behemothmoon.registry.ModParticles.RAYON_SANG.get(), getX() + back.x, getY() + back.y, getZ() + back.z, -back.x, -back.y, -back.z);
+            level().addParticle(dev.behemothmoon.registry.ModParticles.LUEUR_SANG.get(), getX(), getY(), getZ(), 0, 0, 0);
+            if (tickCount % 2 == 0) {
+                level().addParticle(dev.behemothmoon.registry.ModParticles.ECLAT_SANG.get(), getX() - motion.x * 0.5, getY() - motion.y * 0.5, getZ() - motion.z * 0.5,
+                        (random.nextDouble() - 0.5) * 0.02, -0.01, (random.nextDouble() - 0.5) * 0.02);
             }
-            level().addParticle(THREAD, getX() - motion.x, getY() - motion.y, getZ() - motion.z, 0, 0, 0);
         } else {
             if (tickCount > LIFE) {
                 discard();
@@ -89,7 +92,8 @@ public class BloodNeedle extends Projectile {
 
     private void burst() {
         if (level() instanceof ServerLevel server) {
-            server.sendParticles(CORE, getX(), getY(), getZ(), 8, 0.12, 0.12, 0.12, 0.0);
+            server.sendParticles(dev.behemothmoon.registry.ModParticles.ECLAT_SANG.get(), getX(), getY(), getZ(), 10, 0.1, 0.1, 0.1, 0.15);
+            server.sendParticles(dev.behemothmoon.registry.ModParticles.LUEUR_SANG.get(), getX(), getY(), getZ(), 3, 0.05, 0.05, 0.05, 0.02);
             server.playSound(null, getX(), getY(), getZ(), SoundEvents.ARROW_HIT, SoundSource.HOSTILE, 0.6F, 1.6F);
         }
         discard();

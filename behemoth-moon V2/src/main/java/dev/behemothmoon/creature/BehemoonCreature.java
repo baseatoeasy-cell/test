@@ -572,6 +572,10 @@ public class BehemoonCreature extends PathfinderMob {
 
     @Override
     public boolean hurt(net.minecraft.world.damagesource.DamageSource source, float amount) {
+        // v2.26.0 - what it does not feel (a golem in its recess, a bat on its vault) wakes nothing and drops no tail
+        if (!level().isClientSide && isInvulnerableTo(source)) {
+            return false;
+        }
         // v2.25.0 - a Legionnaire's shield stops a blow from the front; the Legion does not hurt itself
         if (!level().isClientSide && (LegionBrain.legion(this) && LegionBrain.legion(source.getEntity()) || LegionBrain.blocks(this, source))) {
             return false;

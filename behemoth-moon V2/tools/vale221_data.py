@@ -746,38 +746,38 @@ _PATROL_EN = "|It appears on the surface of the Scarlet Wastes, on dry ash and r
 JEI.update({
     "legionnaire_de_ligne_spawn_egg": (
         "Légionnaire de ligne : le fantassin au bouclier de la Légion écarlate (70 PV avant le bonus de niveau, 8 d'armure).|"
-        "Il vous voit à 16 blocs, approche, prend la garde puis frappe : taille de lame, coup d'écu qui repousse. Son écu arrête les coups portés de face (100°) quand il est levé, et par réflexe une fois sur trois : il riposte aussitôt. Ses flancs et son dos restent vulnérables."
+        "Il vous voit à 16 blocs, approche au pas de course, prend la garde puis frappe : une taille en diagonale de l'épaule à la hanche, un coup d'écu qui repousse. Il lève son écu devant lui pour bloquer : un coup porté de face (100°) s'y arrête dans une gerbe d'étincelles, par réflexe aussi une fois sur trois, et il riposte aussitôt d'un estoc. Ses flancs et son dos restent vulnérables."
         + _PATROL_FR + " Une patrouille compte 2 à 4 Légionnaires." + _LEG_FR + "|Butin : fer, pépites de sanguinite.",
         "Line Legionnaire: the Scarlet Legion's shield infantryman (70 HP before the level bonus, 8 armour).|"
-        "It sees you at 16 blocks, closes in, takes guard and strikes: a blade cut, a shield bash that pushes back. Its shield stops blows from the front (100°) while raised, and by reflex one time in three: it ripostes at once. Its flanks and back stay open."
+        "It sees you at 16 blocks, runs in, takes guard and strikes: a diagonal cut from shoulder to hip, a shield bash that pushes back. It raises its shield before it to block: a blow from the front (100°) stops on it in a burst of sparks, by reflex too one time in three, and it ripostes at once with a thrust. Its flanks and back stay open."
         + _PATROL_EN + " A patrol is 2 to 4 Legionnaires." + _LEG_EN + "|Loot: iron, sanguinite nuggets."),
     "briseur_ecarlate_spawn_egg": (
         "Briseur écarlate : l'élite à deux mains de la Légion (140 PV, 12 d'armure).|"
-        "Taille courte au contact, frappe chargée à mi-portée (il s'engage : esquivez de côté), double frappe, et tourbillon à 360° quand plusieurs ennemis l'entourent (un seul coup par victime)."
+        "Il porte une grande épée à deux mains, pointe vers vous. Taille courte au contact, frappe chargée à mi-portée (il lève l'épée au-dessus de sa tête puis l'abat : esquivez de côté), double frappe, et tourbillon à 360° quand plusieurs ennemis l'entourent (un seul coup par victime)."
         + _PATROL_FR + " Une patrouille sur huit est une patrouille lourde : un Briseur et 1 ou 2 Légionnaires." + _LEG_FR + "|Butin : fer, sanguinite.",
         "Scarlet Breaker: the Legion's two-handed elite (140 HP, 12 armour).|"
-        "Short cut up close, charged blow at mid range (it commits: dodge aside), double strike, and a 360° whirl when several foes surround it (one hit per victim)."
+        "It wields a great two-handed sword, point toward you. Short cut up close, charged blow at mid range (it raises the sword over its head and brings it down: dodge aside), double strike, and a 360° whirl when several foes surround it (one hit per victim)."
         + _PATROL_EN + " One patrol in eight is a heavy patrol: a Breaker and 1 or 2 Legionnaires." + _LEG_EN + "|Loot: iron, sanguinite."),
     "cavalier_de_bronze_spawn_egg": (
         "Cavalier de bronze : l'unité montée de la Légion (160 PV, 10 d'armure).|"
-        "Il patrouille au pas, galope vers vous en terrain ouvert et charge quand il a une voie dégagée, sèche et assez large : sa lance ne touche qu'une fois par passage. Un mur, un bord ou un fluide arrête la charge. Trop près, il s'éloigne au trot pour reprendre son élan."
+        "Il patrouille au pas, galope vers vous en terrain ouvert et charge quand il a une voie dégagée, sèche et assez large : sa lance ne touche qu'une fois par passage. Un mur, un bord ou un fluide arrête la charge. Au contact, il frappe de la lance : un estoc appuyé, ou deux estocades rapides ; après quelques secondes de mêlée, il s'éloigne au trot pour reprendre son élan."
         "|Il apparaît seul dans les Terres écarlates, sur une bande sèche d'au moins 3 × 6 blocs avec 4 blocs de hauteur libre ; un au plus dans 64 blocs." + _LEG_FR + "|Butin : fer, sanguinite, cuir.",
         "Bronze Rider: the Legion's mounted unit (160 HP, 10 armour).|"
-        "It patrols at a walk, gallops toward you on open ground and charges when it has a clear, dry, wide enough lane: its lance strikes once per pass. A wall, an edge or a fluid stops the charge. Too close, it trots away to take its run again."
+        "It patrols at a walk, gallops toward you on open ground and charges when it has a clear, dry, wide enough lane: its lance strikes once per pass. A wall, an edge or a fluid stops the charge. Up close it strikes with the lance: one driven thrust, or two quick jabs; after a few seconds of melee, it trots away to take its run again."
         "|It appears alone in the Scarlet Wastes, on a dry strip at least 3 × 6 blocks with 4 blocks of headroom; at most one within 64 blocks." + _LEG_EN + "|Loot: iron, sanguinite, leather."),
     "vigie_des_cretes_spawn_egg": (
         "Vigie des crêtes : la sentinelle de la Légion (50 PV). Elle ne se bat pas.|"
-        "Depuis son poste en hauteur, elle vous repère à 18 blocs, s'arrête et lève sa lanterne. Si elle vous garde en vue jusqu'à l'ouverture du volet (2 s), l'alarme sonne : toute la Légion déjà présente dans 24 blocs vous prend pour cible. Aucun renfort n'apparaît. Mettez-vous à couvert avant : elle termine son geste sans donner l'alarme. 12 s entre deux alarmes."
+        "Depuis son poste en hauteur, elle vous repère à 18 blocs, s'arrête et lève sa lanterne. Si elle vous garde en vue jusqu'à l'ouverture du volet (2 s), l'alarme sonne (la cloche de sa lanterne, puis le cor de guerre, qu'on entend de loin) : toute la Légion déjà présente dans 24 blocs vous prend pour cible. Aucun renfort n'apparaît. Mettez-vous à couvert avant : elle termine son geste sans donner l'alarme. 12 s entre deux alarmes."
         "|Elle apparaît sur un rebord des Terres écarlates qui domine un passage d'au moins 3 blocs, en retrait du vide ; une au plus dans 64 blocs." + _LEG_FR + "|Butin : charbon lunaire, sanguinite.",
         "Ridge Watcher: the Legion's sentry (50 HP). It does not fight.|"
-        "From its high post it spots you at 18 blocks, stops and raises its lantern. If it keeps you in sight until the shutter opens (2 s), the alarm sounds: all of the Legion already within 24 blocks targets you. No reinforcement appears. Get into cover before that: it ends its gesture without the alarm. 12 s between alarms."
+        "From its high post it spots you at 18 blocks, stops and raises its lantern. If it keeps you in sight until the shutter opens (2 s), the alarm sounds (its lantern's bell, then the war horn, heard from afar): all of the Legion already within 24 blocks targets you. No reinforcement appears. Get into cover before that: it ends its gesture without the alarm. 12 s between alarms."
         "|It appears on a ledge of the Scarlet Wastes overlooking a passage at least 3 blocks lower, set back from the drop; at most one within 64 blocks." + _LEG_EN + "|Loot: lunar coal, sanguinite."),
     "titan_de_korvath_spawn_egg": (
         "Titan de Korvath : la créature de choc des garnisons de Korvath (320 PV, 16 d'armure, presque insensible au recul).|"
-        "Il pousse un cri en vous voyant, se met à portée, prend appui puis frappe le sol du poing : dégâts forts près du poing, plus faibles dans une onde de 3 blocs, une seule fois par victime et pas à travers un mur. Il lui faut 5 s pour recommencer : c'est votre fenêtre."
+        "Il pousse un cri en vous voyant et enchaîne cinq attaques : le poing au sol (dégâts forts près du poing, plus faibles dans une onde de 3 blocs), les deux poings levés au-dessus de la tête puis abattus ensemble (onde de 4 blocs), un coup de pied qui projette, un coup de tête de ses cornes, et un souffle de feu jusqu'à 9 blocs, la mâchoire grande ouverte, que la tête balaie de gauche à droite (un mur l'arrête). Chaque attaque touche une fois par victime et jamais à travers un mur ; il s'engage dans ses coups au sol : esquivez de côté."
         "|Il garde les garnisons de la Légion : il apparaîtra avec les structures. En attendant, seulement par son œuf ; il garde l'endroit où il est apparu." + _LEG_FR + "|Butin : fer, charbon lunaire, sanguinite brute.",
         "Titan of Korvath: the shock creature of Korvath's garrisons (320 HP, 16 armour, nearly immune to knockback).|"
-        "It roars when it sees you, steps into reach, braces and slams the ground with its fist: heavy damage near the fist, less in a 3-block wave, once per victim and not through a wall. It needs 5 s to strike again: that is your window."
+        "It roars when it sees you and chains five attacks: the fist on the ground (heavy damage near the fist, less in a 3-block wave), both fists raised over its head then brought down together (4-block wave), a kick that throws, a headbutt with its horns, and a fire breath up to 9 blocks, jaw wide open, its head sweeping left to right (a wall stops it). Each attack hits a victim once and never through a wall; it commits to its ground blows: dodge aside."
         "|It guards the Legion's garrisons: it will appear with the structures. Until then, only from its egg; it guards the place it appeared at." + _LEG_EN + "|Loot: iron, lunar coal, raw sanguinite."),
     "molosse_de_garde_de_korvath_spawn_egg": (
         "Molosse de garde de Korvath : la bête de garde à trois têtes (200 PV, 10 d'armure).|"
@@ -788,11 +788,11 @@ JEI.update({
         "|It guards the perimeter of the Legion's camps and prisons: it will appear with the structures. Until then, only from its egg. A Watcher's alarm sends it after you." + _LEG_EN + "|Loot: bones, sanguinite."),
     "tusker_spawn_egg": (
         "Tusker de Korvath : la bête de siège de la Légion (220 PV, 10 d'armure).|"
-        "Il grogne, verrouille sa direction puis charge sur environ 5,5 blocs : un seul coup de défenses par victime, qui projette loin. Il s'arrête net contre un obstacle dur. Il garde ensuite ses distances pour reprendre son élan (6 s entre deux charges) : esquivez de côté."
-        "|Il accompagne une patrouille sur cinq dans les Terres écarlates (les convois de Korvath)." + _LEG_FR + "|Butin : 1 à 3 viandes de Tusker crues.",
+        "Il grogne, verrouille sa direction puis charge sur environ 5,5 blocs : un seul coup de défenses par victime, qui projette loin. Il s'arrête net contre un obstacle dur. Au contact, il mord et donne des coups de défenses de côté pendant quelques secondes, puis recule pour reprendre son élan (6 s entre deux charges) : esquivez de côté."
+        "|Il accompagne une patrouille sur cinq dans les Terres écarlates (les convois de Korvath)." + _LEG_FR + "|Une Ration de siège donnée à la main le calme envers vous : il se mène en laisse et se reproduit (voir la Ration de siège). Le petit naît à la moitié de la taille d'un adulte et grandit en 20 minutes ; il suit les adultes et fuit les coups.|Butin : 1 à 3 viandes de Tusker crues (rien pour un petit).",
         "Korvath's Tusker: the Legion's siege beast (220 HP, 10 armour).|"
-        "It growls, locks its heading and charges about 5.5 blocks: one tusk blow per victim, which throws far. It stops dead against a hard obstacle. Then it keeps its distance to take its run again (6 s between charges): dodge aside."
-        "|It goes with one patrol in five in the Scarlet Wastes (Korvath's convoys)." + _LEG_EN + "|Loot: 1 to 3 raw Tusker meat."),
+        "It growls, locks its heading and charges about 5.5 blocks: one tusk blow per victim, which throws far. It stops dead against a hard obstacle. Up close it bites and rakes with its tusks for a few seconds, then backs off to take its run again (6 s between charges): dodge aside."
+        "|It goes with one patrol in five in the Scarlet Wastes (Korvath's convoys)." + _LEG_EN + "|A Siege Ration given by hand calms it toward you: it can be led on a lead and bred (see the Siege Ration). The young is born at half an adult's size and grows in 20 minutes; it follows the adults and flees blows.|Loot: 1 to 3 raw Tusker meat (nothing from a young)."),
     "graveur_des_sceaux_spawn_egg": (
         "Graveur des sceaux : un mage d'Ysmera (120 PV, 8 d'armure), grimoire en main.|"
         "Il garde ses distances : il grave un sceau au sol sous vos pieds (sortez-en avant qu'il n'éclate : dégâts et lenteur), lance un rayon de sang depuis sa paume droite (un mur l'arrête), frappe deux fois du poing au contact, et renforce un allié qui se bat (force, résistance, soins)."

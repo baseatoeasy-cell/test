@@ -15,6 +15,17 @@ public final class ModParticles {
     public static final RegistryObject<SimpleParticleType> FIREFLY = PARTICLES.register("firefly", () -> new SimpleParticleType(false));
     public static final RegistryObject<SimpleParticleType> JAR_FIREFLY = PARTICLES.register("jar_firefly", () -> new SimpleParticleType(false));
 
+    // v2.26.0 - Ysmera's blood magic (Graveur des sceaux, Aiguilleur de sang) and the Legion's shield: drawn by
+    // client/BloodMagic (additive light). With a count of 0, the three "speeds" carry the particle's own data.
+    public static final RegistryObject<SimpleParticleType> SCEAU_SANG = PARTICLES.register("sceau_sang", () -> new SimpleParticleType(true));
+    public static final RegistryObject<SimpleParticleType> ANNEAU_SANG = PARTICLES.register("anneau_sang", () -> new SimpleParticleType(true));
+    public static final RegistryObject<SimpleParticleType> ANNEAU_OR = PARTICLES.register("anneau_or", () -> new SimpleParticleType(true));
+    public static final RegistryObject<SimpleParticleType> LUEUR_SANG = PARTICLES.register("lueur_sang", () -> new SimpleParticleType(false));
+    public static final RegistryObject<SimpleParticleType> ECLAT_SANG = PARTICLES.register("eclat_sang", () -> new SimpleParticleType(false));
+    public static final RegistryObject<SimpleParticleType> ETINCELLE = PARTICLES.register("etincelle", () -> new SimpleParticleType(false));
+    public static final RegistryObject<SimpleParticleType> RAYON_SANG = PARTICLES.register("rayon_sang", () -> new SimpleParticleType(true));
+    public static final RegistryObject<SimpleParticleType> RUNE_SANG = PARTICLES.register("rune_sang", () -> new SimpleParticleType(false));
+
     private ModParticles() {
     }
 }

@@ -661,6 +661,15 @@ public final class ScarletFauna {
                         m.lastAlarm = now;
                         m.threat = p != null ? p.position() : m.threat;
                         m.perform(0, m.getYRot(), "roussette.eveil", "roussette.envol");
+                        // v2.26.0 - the whole colony goes up with it (sheet: they leave together)
+                        var tag = m.getPersistentData();
+                        java.util.UUID colony = tag.hasUUID("Colony") ? tag.getUUID("Colony") : m.getUUID();
+                        for (BehemoonCreature o : level.getEntitiesOfClass(BehemoonCreature.class, m.getBoundingBox().inflate(16.0), o -> o != m
+                                && o.baseSpecies().behavior.has("roost") && colony.equals(o.getPersistentData().hasUUID("Colony") ? o.getPersistentData().getUUID("Colony") : o.getUUID()))) {
+                            if (o.lastAlarm < now - 40) {
+                                o.lastAlarm = now - 1 - m.getRandom().nextInt(6);
+                            }
+                        }
                         LegionBrain.trace("roussette wakes: player " + (p != null) + ", alarm " + (now - m.lastAlarm < 20) + ", colony " + colonyFlew);
                         mode = 1;
                         modeAt = now;
@@ -756,6 +765,7 @@ public final class ScarletFauna {
             if (!m.busy()) {
                 gripping = false;
                 mode = 0;
+                LegionBrain.trace("roussette hangs again at " + roost.toShortString());
             }
         }
 

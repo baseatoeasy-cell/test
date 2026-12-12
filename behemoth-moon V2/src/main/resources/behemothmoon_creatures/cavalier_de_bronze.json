@@ -37,7 +37,51 @@
       "reach": 1.6,
       "width": 3,
       "height": 4
-    }
+    },
+    "melee": 140,
+    "attacks": [
+      {
+        "clip": "coup_de_lance",
+        "range": [
+          0,
+          3.8
+        ],
+        "weight": 3,
+        "cooldown": 30,
+        "hits": [
+          {
+            "t": 0.62,
+            "dmg": 1.0,
+            "reach": 3.8,
+            "arc": 50,
+            "knock": 0.8
+          }
+        ]
+      },
+      {
+        "clip": "estocades",
+        "range": [
+          0,
+          3.6
+        ],
+        "weight": 2,
+        "cooldown": 40,
+        "hits": [
+          {
+            "t": 0.42,
+            "dmg": 0.6,
+            "reach": 3.6,
+            "arc": 50
+          },
+          {
+            "t": 0.86,
+            "dmg": 0.6,
+            "reach": 3.6,
+            "arc": 50
+          }
+        ]
+      }
+    ]
   },
   "sheet": "Cavalier de bronze v0.10: 64 HP, 8 armour, 1.55 x 3.10, 10 a contact; walk 0.64, trot 1.26, gallop 2.61 blocks/s; charge from 1.45 to 4.14 s",
   "root_motion": {
@@ -846,10 +890,12 @@
   "model": "cavalier_de_bronze",
   "clips": {
     "Veille": 4.5,
+    "Charge": 2.6364,
     "Pas": 1.9091,
     "Trot": 1.8182,
     "Galop": 0.3636,
-    "Charge": 2.6364
+    "coup_de_lance": 1.3,
+    "estocades": 1.45
   },
   "sounds": {
     "events": {
@@ -857,6 +903,7 @@
       "step": "behemothmoon:creature.cavalier_de_bronze.step",
       "gallop": "behemothmoon:creature.cavalier_de_bronze.gallop",
       "charge": "behemothmoon:creature.cavalier_de_bronze.charge",
+      "thrust": "behemothmoon:creature.cavalier_de_bronze.thrust",
       "hurt": "behemothmoon:creature.cavalier_de_bronze.hurt",
       "death": "behemothmoon:creature.cavalier_de_bronze.death"
     },
@@ -887,6 +934,22 @@
         [
           0.0,
           "gallop"
+        ]
+      ],
+      "coup_de_lance": [
+        [
+          0.5,
+          "thrust"
+        ]
+      ],
+      "estocades": [
+        [
+          0.34,
+          "thrust"
+        ],
+        [
+          0.78,
+          "thrust"
         ]
       ]
     },

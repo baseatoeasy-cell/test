@@ -161,7 +161,9 @@ public final class LegionBrain {
                     continue;
                 }
             }
-            if (clear(m.level(), c, e.position().add(0.0, e.getBbHeight() * 0.5, 0.0), m)) {
+            // v2.26.0 - a wall stops the blow, not a step of the ground between them (the body's middle, or its eyes, seen)
+            Vec3 top = m.position().add(0.0, m.getBbHeight() * 0.8, 0.0);
+            if (clear(m.level(), c, e.position().add(0.0, e.getBbHeight() * 0.5, 0.0), m) || clear(m.level(), top, e.getEyePosition(), m)) {
                 out.add(e);
             }
         }
@@ -202,8 +204,9 @@ public final class LegionBrain {
         ServerLevel level = (ServerLevel) m.level();
         Vec3 p = m.position().add(forward(m.yBodyRot).scale(0.7)).add(0.0, 1.2, 0.0);
         level.playSound(null, p.x, p.y, p.z, SoundEvents.SHIELD_BLOCK, SoundSource.HOSTILE, 1.0F, 0.8F + m.getRandom().nextFloat() * 0.2F);
-        dust(level, p, 0.85F, 0.08F, 0.05F, 1.2F, 10, 0.25);
-        level.sendParticles(ParticleTypes.CRIT, p.x, p.y, p.z, 6, 0.2, 0.2, 0.2, 0.2);
+        level.playSound(null, p.x, p.y, p.z, SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 0.35F, 1.6F + m.getRandom().nextFloat() * 0.2F);
+        // v2.26.0 - the stop is seen: golden sparks off the shield, toward the striker, a ring of light at its feet
+        BloodFx.shield(level, p, from.position().add(0, 1.0, 0).subtract(p).normalize());
         RIPOSTE.put(m.getUUID(), m.level().getGameTime());
         return true;
     }
@@ -304,6 +307,7 @@ public final class LegionBrain {
     static final class FightGoal extends Goal {
         private final BehemoonCreature m;
         private final Map<String, Long> ready = new HashMap<>();
+        private long meleeUntil;
         private JsonObject cur;
         private String curClip;
         private long start;
@@ -596,6 +600,9 @@ public final class LegionBrain {
                     JsonObject h = hits.get(i).getAsJsonObject();
                     if (!done.contains(i) && time >= f(h, "t", 0.5F)) {
                         done.add(i);
+                        if (TRACE && t != null) {
+                            trace(m.baseSpecies().id + " strikes " + curClip + String.format(" with its foe at %.2f (dy %.2f)", m.distanceTo(t), t.getY() - m.getY()));
+                        }
                         for (LivingEntity e : struck(m, f(h, "reach", 2.2F), f(h, "arc", 90.0F), yaw)) {
                             hurt(m, e, attack(m) * f(h, "dmg", 1.0F), f(h, "knock", 0.4F));
                         }
@@ -648,6 +655,10 @@ public final class LegionBrain {
                 JsonObject l = cur.getAsJsonObject("lunge");
                 float a0 = f(l, "from", 0.5F), a1 = f(l, "to", 1.0F);
                 if (time >= a0 && time <= a1 + 0.05F) {
+                    if (t != null && t.isAlive()) {
+                        yaw = Mth.approachDegrees(yaw, m.yawTo(t.position()), 6.0F);
+                        m.setLockedYaw(yaw);
+                    }
                     double step = f(l, "distance", 3.0F) / Math.max(1.0F, (a1 - a0) * 20.0F);
                     m.move(MoverType.SELF, forward(yaw).scale(step));
                     if (m.horizontalCollision) {
@@ -878,13 +889,14 @@ public final class LegionBrain {
             }
             float at = f(k, "t", 1.5F), r = f(k, "radius", 2.6F);
             if (!done.contains(-2)) {
+                if (time < at && !done.contains(-6)) {
+                    // v2.26.0 - the runic seal drawn in light on the ground (client/BloodMagic), bursting at 'at'
+                    done.add(-6);
+                    BloodFx.seal(level, seal, r, Math.max(4, (int) ((at - time) * 20.0F)));
+                }
                 if (time < at && (m.level().getGameTime() & 1) == 0) {
                     // the seal draws itself on the ground before it bursts: room to step out
-                    for (int i = 0; i < 12; i++) {
-                        double a = i / 12.0 * Math.PI * 2 + time;
-                        dust(level, seal.add(Math.cos(a) * r, 0.1, Math.sin(a) * r), 0.8F, 0.05F, 0.05F, 1.3F, 1, 0.0);
-                    }
-                    dust(level, seal.add(0, 0.1, 0), 0.95F, 0.3F, 0.1F, 1.0F, 2, r * 0.4);
+                    BloodFx.sealDrawing(level, seal, r, m.getRandom());
                 }
                 if (time >= at) {
                     done.add(-2);
@@ -894,8 +906,7 @@ public final class LegionBrain {
                             e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, (int) f(k, "slow", 60.0F), 1), m);
                         }
                     }
-                    level.sendParticles(ParticleTypes.FLAME, seal.x, seal.y + 0.2, seal.z, 40, r * 0.5, 0.2, r * 0.5, 0.05);
-                    dust(level, seal.add(0, 0.5, 0), 0.9F, 0.1F, 0.05F, 2.0F, 30, r * 0.5);
+                    BloodFx.sealBurst(level, seal, r);
                     m.playKind("seal");
                 }
             }
@@ -912,10 +923,7 @@ public final class LegionBrain {
             float len = f(k, "length", 16.0F);
             var hit = level.clip(new ClipContext(palm, palm.add(dir.scale(len)), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, m));
             double reach = hit.getType() == HitResult.Type.MISS ? len : hit.getLocation().distanceTo(palm);
-            for (double d = 0.3; d < reach; d += 0.35) {
-                Vec3 p = palm.add(dir.scale(d));
-                dust(level, p, 0.9F, 0.06F, 0.06F, 0.9F, 1, 0.02);
-            }
+            BloodFx.beam(level, palm, palm.add(dir.scale(reach)), m.getRandom());
             if (now % (long) f(k, "every", 5.0F) == 0) {
                 for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(palm, palm.add(dir.scale(reach))).inflate(1.0), e -> foe(m, e))) {
                     Vec3 rel = e.position().add(0, e.getBbHeight() * 0.5, 0).subtract(palm);
@@ -957,9 +965,7 @@ public final class LegionBrain {
             buffed.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, ticks, 0), m);
             buffed.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, ticks, 0), m);
             buffed.heal(buffed.getMaxHealth() * 0.25F);
-            Vec3 p = buffed.position().add(0, buffed.getBbHeight() * 0.6, 0);
-            dust(level, p, 0.95F, 0.2F, 0.1F, 1.4F, 24, buffed.getBbWidth() * 0.6);
-            level.sendParticles(ParticleTypes.ENCHANTED_HIT, p.x, p.y, p.z, 12, 0.4, 0.6, 0.4, 0.1);
+            BloodFx.aura(level, buffed);
             m.playKind("buff");
         }
 
@@ -1029,14 +1035,10 @@ public final class LegionBrain {
                 blinkTo = null; // the place has closed meanwhile: it stays, its spell not spent
                 return;
             }
-            Vec3 from = m.position().add(0, 1.0, 0);
-            dust(level, from, 0.75F, 0.05F, 0.1F, 1.6F, 30, 0.5);
-            level.sendParticles(ParticleTypes.REVERSE_PORTAL, from.x, from.y, from.z, 20, 0.3, 0.6, 0.3, 0.05);
+            BloodFx.vanish(level, m.position(), m.getRandom());
             m.teleportTo(blinkTo.x, blinkTo.y, blinkTo.z);
             m.getNavigation().stop();
-            Vec3 to = blinkTo.add(0, 1.0, 0);
-            dust(level, to, 0.75F, 0.05F, 0.1F, 1.6F, 30, 0.5);
-            level.sendParticles(ParticleTypes.REVERSE_PORTAL, to.x, to.y, to.z, 20, 0.3, 0.6, 0.3, 0.05);
+            BloodFx.appear(level, blinkTo, m.getRandom());
             m.playKind("blink");
             // the recharge starts once it has arrived (sheet)
             blinkReady = m.level().getGameTime() + (long) f(k, "cooldown", 160.0F);
@@ -1048,6 +1050,36 @@ public final class LegionBrain {
         }
 
         // ---- moving between attacks
+
+        /** v2.26.0 - a close fight of some seconds (lance, bite), then the run taken again (Cavalier, Tusker). */
+        private boolean closeIn(LivingEntity t, double d, long now, float lo) {
+            JsonObject b = beh();
+            if (!b.has("melee")) {
+                return false;
+            }
+            if (d >= lo) {
+                meleeUntil = 0L;
+                return false;
+            }
+            if (meleeUntil == 0L) {
+                meleeUntil = now + (long) f(b, "melee", 120.0F);
+            }
+            if (now >= meleeUntil) {
+                return false;
+            }
+            m.motion = null;
+            m.fleeing = false;
+            if (d > 2.8) {
+                if (now >= repath) {
+                    repath = now + 10;
+                    m.getNavigation().moveTo(t, m.walkModifier() * 1.3);
+                }
+            } else {
+                m.getNavigation().stop();
+                m.faceYaw(m.yawTo(t.position()), 20.0F);
+            }
+            return true;
+        }
 
         private void move(LivingEntity t, double d, boolean sees, long now) {
             JsonObject b = beh();
@@ -1077,6 +1109,9 @@ public final class LegionBrain {
                 return;
             }
             if (b.has("tusk_charge")) {
+                if (closeIn(t, d, now, 3.5F)) {
+                    return;
+                }
                 // the siege beast keeps room for its next run: it backs off a foe too close, waits facing it
                 if (d < 3.5) {
                     Vec3 away = m.position().subtract(t.position()).multiply(1, 0, 1).normalize().scale(5.0).add(m.position());
@@ -1101,8 +1136,11 @@ public final class LegionBrain {
             if (b.has("mounted")) {
                 JsonObject c = b.getAsJsonObject("charge");
                 float lo = c.getAsJsonArray("range").get(0).getAsFloat();
+                if (closeIn(t, d, now, lo)) {
+                    return;
+                }
                 if (d < lo) {
-                    // too close for the lance: it trots away to take its run again (sheet)
+                    // too close for a charge: it trots away to take its run again (sheet)
                     Vec3 away = m.position().subtract(t.position()).multiply(1, 0, 1).normalize().scale(10.0).add(m.position());
                     if (now >= repath) {
                         repath = now + 20;

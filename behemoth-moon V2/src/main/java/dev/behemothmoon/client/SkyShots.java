@@ -895,7 +895,8 @@ public final class SkyShots {
             STEPS.add(mc2 -> shot(mc2, "legion_fight_" + fighters[ff]));
             STEPS.add(mc2 -> {
                 server.executeBlocking(() -> tank(sp(server)));
-                return 100;
+                // v2.26.0 - the units with several blows fight longer (their whole set shows)
+                return java.util.Set.of("titan_de_korvath", "cavalier_de_bronze", "tusker", "legionnaire_de_ligne", "briseur_ecarlate").contains(fighters[ff]) ? 400 : 100;
             });
             if (fighters[f].equals("aiguilleur_de_sang")) {
                 // come close to it: it slips away
@@ -1091,6 +1092,51 @@ public final class SkyShots {
             listening = false;
             watchClips = false;
             log("legion sounds: " + HEARD);
+            return 1;
+        });
+        // v2.26.0 - the kept Tusker: a ration calms it (no target, a lead), two more rations and a young is born
+        STEPS.add(mc2 -> {
+            listening = true;
+            HEARD.clear();
+            server.executeBlocking(() -> {
+                command(server, String.format("kill @e[type=!player,x=%d,y=%d,z=%d,distance=..60]", a[0], a[1], a[2]));
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                ServerPlayer p = sp(server);
+                tank(p);
+                p.teleportTo(moon, a[0] + 0.5, a[1], a[2] + 6.5, 180.0F, 10.0F);
+                var t1 = put(moon, "tusker", a[0] - 2.5, a[1], a[2] + 0.5, 0.0F);
+                var t2 = put(moon, "tusker", a[0] + 3.5, a[1], a[2] + 0.5, 0.0F);
+                p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(dev.behemothmoon.registry.ScarletFarm.RATION.get(), 8));
+                var r1 = dev.behemothmoon.creature.TuskerLife.feed(t1, p, net.minecraft.world.InteractionHand.MAIN_HAND);
+                var r2 = dev.behemothmoon.creature.TuskerLife.feed(t2, p, net.minecraft.world.InteractionHand.MAIN_HAND);
+                var legionnaire = put(moon, "legionnaire_de_ligne", a[0] + 0.5, a[1], a[2] - 14.5, 0.0F);
+                legionnaire.setNoAi(true);
+                log("legion tusker fed: " + r1 + " " + r2 + ", calmed " + dev.behemothmoon.creature.TuskerLife.calmed(t1) + " " + dev.behemothmoon.creature.TuskerLife.calmed(t2)
+                        + ", leash " + t1.canBeLeashed(p) + ", leash a Legionnaire " + legionnaire.canBeLeashed(p) + ", rations left " + p.getMainHandItem().getCount());
+            });
+            return 120;
+        });
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                ServerPlayer p = sp(server);
+                var ts = all(moon, new Vec3(a[0], a[1], a[2]), 40, "tusker");
+                log("legion tusker after 6 s by the player: targets " + ts.stream().map(t -> String.valueOf(t.getTarget() == p)).toList() + ", hurt "
+                        + HEARD.entrySet().stream().filter(e -> e.getKey().contains("player hurt by")).map(e -> e.getKey().trim() + "=" + e.getValue()).toList());
+                for (var t : ts) {
+                    dev.behemothmoon.creature.TuskerLife.feed(t, p, net.minecraft.world.InteractionHand.MAIN_HAND);
+                }
+                log("legion tusker love: " + ts.stream().map(t -> String.valueOf(t.loveUntil > moon.getGameTime())).toList());
+            });
+            HEARD.clear();
+            return 400;
+        });
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                var ts = all(server.getLevel(Behemoon.LEVEL), new Vec3(a[0], a[1], a[2]), 40, "tusker");
+                log("legion tusker breeding: adults " + ts.stream().filter(t -> !t.baby()).count() + ", young " + ts.stream().filter(t -> t.baby()).count()
+                        + ts.stream().filter(t -> t.baby()).map(t -> String.format(" (size %.2f, calmed %s)", t.getBbWidth(), dev.behemothmoon.creature.TuskerLife.calmed(t))).findFirst().orElse(""));
+            });
             return 1;
         });
     }
