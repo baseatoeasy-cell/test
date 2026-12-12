@@ -152,7 +152,7 @@ public final class ScarletFauna {
     /** A noise for the sleeping golems within r blocks (not their own blows). */
     static void alarm(ServerLevel level, Vec3 at, double r, LivingEntity source) {
         for (BehemoonCreature g : level.getEntitiesOfClass(BehemoonCreature.class, new AABB(at, at).inflate(r), c -> c.baseSpecies().behavior.has("golem"))) {
-            if (g == source || source instanceof LivingEntity l && l.getLastHurtByMob() == g) {
+            if (g == source || source != null && source.getLastHurtByMob() == g) {
                 continue;
             }
             g.lastSignal = level.getGameTime();
