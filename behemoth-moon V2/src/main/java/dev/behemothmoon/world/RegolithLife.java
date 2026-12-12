@@ -639,6 +639,22 @@ public final class RegolithLife {
             n = 1 + r.nextInt(2);
         }
         BlockPos at = spots.get(r.nextInt(spots.size()));
+        if (type == dev.behemothmoon.registry.ModEntities.BEHEMOTH_RAVAGER.get() || type == dev.behemothmoon.registry.ModEntities.BEHEMOTH_DEEP_BURROWER.get()) {
+            // v2.24.1 (CI: the Ravager, 3.5 blocks tall, never fitted and only its minions came) - a floor of the cave
+            // where its whole body fits, else Burrowers in its place
+            at = null;
+            for (int k = 0; k < 240 && at == null; k++) {
+                BlockPos o = spots.get(r.nextInt(spots.size()));
+                if (level.noCollision(type.getAABB(o.getX() + 0.5, o.getY(), o.getZ() + 0.5)) && !level.containsAnyLiquid(type.getAABB(o.getX() + 0.5, o.getY(), o.getZ() + 0.5))) {
+                    at = o;
+                }
+            }
+            if (at == null) {
+                at = spots.get(r.nextInt(spots.size()));
+                type = dev.behemothmoon.registry.ModEntities.BEHEMOTH_BURROWER.get();
+                n = 2;
+            }
+        }
         n = Math.min(n, CAVE_MAX - near.size());
         for (int i = 0; i < n; i++) {
             BlockPos q = at;

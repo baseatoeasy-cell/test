@@ -443,6 +443,11 @@ public final class RegolithBrain {
             long now = m.level().getGameTime();
             float t = (now - phaseStart) / 20.0F;
             CreatureSpecies s = m.species();
+            if (rim >= 0 && (phase == 3 || phase == 4)) {
+                // v2.24.1 (CI: one ended 0.2 block inside the tray) - its feet stay on its place on the rim while it pecks
+                m.setPos(to.x, to.y, to.z);
+                m.setDeltaMovement(Vec3.ZERO);
+            }
             double dist = to.distanceTo(m.position());
             switch (phase) {
                 case -1 -> {
@@ -486,8 +491,12 @@ public final class RegolithBrain {
                         m.setAirborne(false);
                         m.flying = false;
                         m.setDeltaMovement(Vec3.ZERO);
-                        if (dist < 1.2) {
+                        if (dist < (rim >= 0 ? 2.5 : 1.2)) {
                             m.setPos(to.x, to.y, to.z);
+                        } else if (rim >= 0) {
+                            // too far from its place on the rim: no landing in the tray, it tries again later
+                            phase = 5;
+                            return;
                         }
                         m.play(toLeaves ? "atterrit-branche" : "atterrit-sol", false);
                     }

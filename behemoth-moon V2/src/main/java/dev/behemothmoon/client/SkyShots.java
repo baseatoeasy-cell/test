@@ -2761,10 +2761,15 @@ public final class SkyShots {
         });
         // the sitting wolf, seen from 3 blocks (v2.24.1: its "assis" pose)
         STEPS.add(mc2 -> {
-            yaw = 200.0F;
-            pitch = 25.0F;
+            // from its side, 3.5 blocks off, a little above
+            Vec3 w = sitting[0] != null ? sitting[0].position() : new Vec3(x + 7.5, by, z - 3.5);
+            float wy = sitting[0] != null ? sitting[0].getYRot() : 0.0F;
+            Vec3 side = Vec3.directionFromRotation(0.0F, wy + 90.0F).scale(3.5);
+            Vec3 cam = w.add(side).add(0.0, 1.4, 0.0);
+            yaw = (float) Math.toDegrees(Math.atan2(-(w.x - cam.x), w.z - cam.z));
+            pitch = 15.0F;
             aiming = true;
-            return teleport(mc2, new Vec3(x + 7.5, by + 1.8, z - 6.5)) ? 40 : 1;
+            return teleport(mc2, cam) ? 40 : 1;
         });
         STEPS.add(mc2 -> shot(mc2, "terraces_wolf_sitting"));
         STEPS.add(mc2 -> {
