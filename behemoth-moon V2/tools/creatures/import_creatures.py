@@ -299,7 +299,7 @@ def patch_lynx_eyes(path, shift=0.03):
     return moved
 
 
-def add_clip(path, name, base, duration, offsets, axis=(1, 0, 0), fps=30):
+def add_clip(path, name, base, duration, offsets, axis=(1, 0, 0), fps=30, moves=None):
     """v2.19.0 - appends a clip to the mod's copy of a GLB: every channel of the base clip (looping), with local
     rotations added on some bones, {bone: [(time s, degrees), ...]} interpolated linearly. The delivered GLB is not
     touched. Used for the Jade Dragon's bite (Alexandre: an attack with the mouth), built on its rest pose."""
@@ -326,6 +326,8 @@ def add_clip(path, name, base, duration, offsets, axis=(1, 0, 0), fps=30):
             targets[(ch["target"]["node"], ch["target"]["path"])] = True
     for bone in offsets:
         targets[(names.index(bone), "rotation")] = True
+    for bone in (moves or {}):
+        targets[(names.index(bone), "translation")] = True
 
     def offset_at(keys, t):
         for (t0, a0), (t1, a1) in zip(keys, keys[1:]):
@@ -357,6 +359,8 @@ def add_clip(path, name, base, duration, offsets, axis=(1, 0, 0), fps=30):
             v = list(fr[node][k])
             if path_ == "rotation" and names[node] in offsets:
                 v = list(gp.qmul(v, gp.axis_angle(list(axis), offset_at(offsets[names[node]], float(t)))))
+            if path_ == "translation" and names[node] in (moves or {}):
+                v = [v[q] + moves[names[node]][q] for q in range(3)]
             vals.append(v)
         out = push(np.array(vals), 5126, "VEC4" if path_ == "rotation" else "VEC3", len(vals))
         anim["samplers"].append({"input": tin, "output": out, "interpolation": "LINEAR"})
@@ -468,6 +472,24 @@ def add_run_clip(path, name="course", base="marche", period=0.6, amp=1.55, bob=0
     return True
 
 
+# v2.24.1 (Alexandre: told to stay, the wolf needs a proper sitting animation) - "assis", a held sitting pose found with
+# glb_preview on the wolf's own rig: the body pitched -37.8 degrees nose-up and lowered 0.24, the hind legs folded under
+# it (thigh -20.94, shin 15.62, hock -111.91), the front legs straight down (upper 29.69, lower 20.26), neck and head back to level,
+# the tail along the ground. Built on "repos" (t = 0), 2 s, looping.
+_P = -37.8
+WOLF_SIT = {
+    "corps": [(0, _P), (2.0, _P)],
+    "arriere_G_cuisse": [(0, -20.94), (2.0, -20.94)], "arriere_D_cuisse": [(0, -20.94), (2.0, -20.94)],
+    "arriere_G_tibia": [(0, 15.62), (2.0, 15.62)], "arriere_D_tibia": [(0, 15.62), (2.0, 15.62)],
+    "arriere_G_jarret": [(0, -111.91), (2.0, -111.91)], "arriere_D_jarret": [(0, -111.91), (2.0, -111.91)],
+    "avant_G_haut": [(0, 29.69), (2.0, 29.69)], "avant_D_haut": [(0, 29.69), (2.0, 29.69)],
+    "avant_G_bas": [(0, 20.26), (2.0, 20.26)], "avant_D_bas": [(0, 20.26), (2.0, 20.26)],
+    "queue_base": [(0, -_P * 0.6 + 25), (2.0, -_P * 0.6 + 25)],
+    "nuque": [(0, -_P * 0.55), (2.0, -_P * 0.55)], "tete": [(0, -_P * 0.45), (2.0, -_P * 0.45)],
+}
+WOLF_SIT_MOVES = {"corps": [0.0, 0.0, -0.24]}
+
+
 # v2.19.0: the dragon's bite - windup (neck up, jaw open), lunge (neck forward and down, jaw wide), snap at 0.56 s
 DRAGON_BITE = {
     "cou_1": [(0, 0), (0.30, -10), (0.50, 26), (0.62, 26), (0.85, 8), (1.1, 0)],
@@ -537,6 +559,8 @@ def main():
             add_clip(dst, "morsure", "repos", 1.1, DRAGON_BITE)
         if sid == "loup_des_iles":
             print("  wolf run clip added:", add_run_clip(dst))
+            add_clip(dst, "assis", "repos", 2.0, WOLF_SIT, moves=WOLF_SIT_MOVES)
+            print("  wolf sitting clip added")
             print("  dragon: clip morsure added")
         data = {k: v for k, v in spec.items() if k not in ("glb",)}
         if isinstance(data.get("corrections"), str):

@@ -326,10 +326,20 @@ public final class RegolithBrain {
             food = dev.behemothmoon.farm.RegolithGoods.food(m);
             if (food != null) {
                 boolean feeder = m.level().getBlockState(food).getBlock() instanceof dev.behemothmoon.farm.MangeoireBlock;
-                to = feeder ? new Vec3(food.getX() + 0.5, food.getY() + 0.875, food.getZ() + 0.5) : Vec3.atBottomCenterOf(food);
-                toLeaves = feeder;
-                next = now + 600 + m.getRandom().nextInt(600); // the next meal in 30 to 60 s
-                return true;
+                rim = -1;
+                if (feeder) {
+                    // v2.24.1 (Alexandre: they piled up in the middle) - a free place on the tray's rim, its feet on the edge
+                    rim = freeRim(food, now);
+                    if (rim < 0) {
+                        food = null;
+                    }
+                }
+                if (food != null) {
+                    to = feeder ? new Vec3(food.getX() + RIM[rim][0], food.getY() + 0.875, food.getZ() + RIM[rim][1]) : Vec3.atBottomCenterOf(food);
+                    toLeaves = feeder;
+                    next = now + 600 + m.getRandom().nextInt(600); // the next meal in 30 to 60 s
+                    return true;
+                }
             }
             if (onLeaves() && m.getRandom().nextInt(5) < 2) {
                 to = ground();
@@ -378,6 +388,48 @@ public final class RegolithBrain {
             m.setAirborne(false);
             m.motion = null;
             m.flying = false;
+            releaseRim();
+        }
+
+        /** The 8 places on the Mangeoire's tray rim (the 4 edges' middles, the 4 corners), 1.6 px in from the edge. */
+        static final double[][] RIM = {{0.5, 0.1}, {0.5, 0.9}, {0.1, 0.5}, {0.9, 0.5}, {0.15, 0.15}, {0.85, 0.15}, {0.15, 0.85}, {0.85, 0.85}};
+        /** Feeder -> each rim place's holder (entity id) and until when. */
+        private static final java.util.Map<Long, long[]> RIM_TAKEN = new java.util.HashMap<>();
+        private int rim = -1;
+        private long rimAt;
+
+        private int freeRim(BlockPos feeder, long now) {
+            long[] slots = RIM_TAKEN.computeIfAbsent(feeder.asLong(), k -> new long[16]);
+            if (RIM_TAKEN.size() > 256) {
+                RIM_TAKEN.keySet().removeIf(k -> k != feeder.asLong());
+            }
+            java.util.List<Integer> free = new java.util.ArrayList<>();
+            for (int i = 0; i < RIM.length; i++) {
+                Vec3 p = new Vec3(feeder.getX() + RIM[i][0], feeder.getY() + 0.875, feeder.getZ() + RIM[i][1]);
+                boolean taken = slots[i * 2 + 1] > now && slots[i * 2] != m.getId();
+                if (!taken && m.level().getEntitiesOfClass(BehemoonCreature.class, new net.minecraft.world.phys.AABB(p, p).inflate(0.3),
+                        e -> e != m && e.baseSpecies().id.equals("picore_lune")).isEmpty()) {
+                    free.add(i);
+                }
+            }
+            if (free.isEmpty()) {
+                return -1;
+            }
+            int i = free.get(m.getRandom().nextInt(free.size()));
+            slots[i * 2] = m.getId();
+            slots[i * 2 + 1] = now + 600;
+            rimAt = feeder.asLong();
+            return i;
+        }
+
+        private void releaseRim() {
+            if (rim >= 0) {
+                long[] slots = RIM_TAKEN.get(rimAt);
+                if (slots != null && slots[rim * 2] == m.getId()) {
+                    slots[rim * 2 + 1] = 0;
+                }
+            }
+            rim = -1;
         }
 
         @Override
@@ -825,8 +877,9 @@ public final class RegolithBrain {
         @Override
         public void tick() {
             if (m.sitting) {
+                // v2.24.1 (Alexandre: told to stay, it should sit properly) - the "assis" pose built on its rig
                 m.getNavigation().stop();
-                m.motion = "repos";
+                m.motion = m.species().has("assis") ? "assis" : "repos";
                 return;
             }
             m.motion = null;

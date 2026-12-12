@@ -586,52 +586,67 @@ public final class RegolithLife {
      * come for the player. At most 8 around a player (one Ravager, one Deep Burrower); gone when no one is within 64.
      */
     private static void caves(ServerLevel level, ServerPlayer p, RandomSource r) {
-        java.util.List<net.minecraft.world.entity.Mob> near = level.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(48),
+        java.util.List<net.minecraft.world.entity.Mob> near = level.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(56),
                 e -> e.isAlive() && e.getPersistentData().getBoolean(CAVE_TAG));
-        if (near.size() >= 8) {
+        if (near.size() >= CAVE_MAX) {
             return;
         }
+        java.util.List<BlockPos> spots = caveFloors(level, p, 12, 40);
+        if (spots.isEmpty()) {
+            return;
+        }
+        // v2.24.1 (Alexandre: only fragments seen, and above all the Burrower, the Abyssal Burrower and the Ravager are
+        // wanted): two groups a round while there is room
+        for (int g = 0; g < 2 && near.size() < CAVE_MAX; g++) {
+            caveGroup(level, p, r, near, spots);
+            near = level.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(56),
+                    e -> e.isAlive() && e.getPersistentData().getBoolean(CAVE_TAG));
+        }
+    }
+
+    /** At most 12 cave beasts around a player; 2 Ravagers, 2 Abyssal Burrowers. */
+    static final int CAVE_MAX = 12;
+
+    private static void caveGroup(ServerLevel level, ServerPlayer p, RandomSource r, java.util.List<net.minecraft.world.entity.Mob> near, java.util.List<BlockPos> spots) {
         boolean deep = p.getY() < 0;
         int roll = r.nextInt(100);
         EntityType<?> type;
         int n;
-        if (roll < 30) {
-            type = dev.behemothmoon.registry.ModEntities.BEHEMOTH_STALKER.get();
-            n = 2 + r.nextInt(2);
-        } else if (roll < 55) {
+        // Burrowers 28, Abyssal Burrower 18 (28 below y 0), Ravager 16 (+2 minions), Trackers 18, minions 10, fragments rest
+        if (roll < 28) {
             type = dev.behemothmoon.registry.ModEntities.BEHEMOTH_BURROWER.get();
             n = 1 + r.nextInt(2);
-        } else if (roll < 70) {
-            type = dev.behemothmoon.registry.ModEntities.BEHEMOTH_BURROWER_FRAGMENT.get();
-            n = 2 + r.nextInt(3);
-        } else if (roll < 82) {
-            type = dev.behemothmoon.registry.ModEntities.BEHEMOTH_RAVAGER_MINION.get();
-            n = 2 + r.nextInt(2);
-        } else if (roll < (deep ? 97 : 92)) {
+        } else if (roll < (deep ? 56 : 46)) {
             type = dev.behemothmoon.registry.ModEntities.BEHEMOTH_DEEP_BURROWER.get();
             n = 1;
-        } else {
+        } else if (roll < (deep ? 72 : 62)) {
             type = dev.behemothmoon.registry.ModEntities.BEHEMOTH_RAVAGER.get();
             n = 1;
+        } else if (roll < (deep ? 86 : 80)) {
+            type = dev.behemothmoon.registry.ModEntities.BEHEMOTH_STALKER.get();
+            n = 2 + r.nextInt(2);
+        } else if (roll < (deep ? 94 : 90)) {
+            type = dev.behemothmoon.registry.ModEntities.BEHEMOTH_RAVAGER_MINION.get();
+            n = 2 + r.nextInt(2);
+        } else {
+            type = dev.behemothmoon.registry.ModEntities.BEHEMOTH_BURROWER_FRAGMENT.get();
+            n = 2 + r.nextInt(2);
         }
         EntityType<?> chosen = type;
-        boolean single = type == dev.behemothmoon.registry.ModEntities.BEHEMOTH_RAVAGER.get() || type == dev.behemothmoon.registry.ModEntities.BEHEMOTH_DEEP_BURROWER.get();
-        if (single && near.stream().anyMatch(e -> e.getType() == chosen)) {
-            return;
-        }
-        java.util.List<BlockPos> spots = caveFloors(level, p, 12, 30);
-        if (spots.isEmpty()) {
-            return;
+        boolean big = type == dev.behemothmoon.registry.ModEntities.BEHEMOTH_RAVAGER.get() || type == dev.behemothmoon.registry.ModEntities.BEHEMOTH_DEEP_BURROWER.get();
+        if (big && near.stream().filter(e -> e.getType() == chosen).count() >= 2) {
+            type = dev.behemothmoon.registry.ModEntities.BEHEMOTH_BURROWER.get();
+            n = 1 + r.nextInt(2);
         }
         BlockPos at = spots.get(r.nextInt(spots.size()));
-        n = Math.min(n, 8 - near.size());
+        n = Math.min(n, CAVE_MAX - near.size());
         for (int i = 0; i < n; i++) {
-            BlockPos q = i == 0 ? at : spots.get(r.nextInt(spots.size()));
-            if (i > 0 && q.distSqr(at) > 36) {
-                // the pack keeps together: the nearest other floor to the first one
+            BlockPos q = at;
+            if (i > 0) {
+                // the pack keeps together: a floor near the first one
                 BlockPos best = null;
                 double bd = Double.MAX_VALUE;
-                for (int k = 0; k < 12; k++) {
+                for (int k = 0; k < 16; k++) {
                     BlockPos o = spots.get(r.nextInt(spots.size()));
                     double d = o.distSqr(at);
                     if (d < bd && d > 0) {
@@ -685,34 +700,77 @@ public final class RegolithLife {
      * between min and max blocks from the player.
      */
     static java.util.List<BlockPos> caveFloors(ServerLevel level, ServerPlayer p, int min, int max) {
+        // v2.24.1 (CI and Alexandre: nothing in a great cavern) - the search walks the cave's floor, not its air: in a
+        // great cavern the air within 12 blocks alone was more than the search could hold, and no floor far enough was
+        // ever reached. From the floor under the player (up to 40 blocks below, for one flying), floor to floor (a step
+        // of up to 3 blocks up or down), at most 12 000 floors within max blocks.
         java.util.List<BlockPos> out = new java.util.ArrayList<>();
-        BlockPos start = p.blockPosition();
+        BlockPos start = floorUnder(level, p.blockPosition(), 40);
+        if (start == null) {
+            return out;
+        }
         java.util.ArrayDeque<BlockPos> queue = new java.util.ArrayDeque<>();
         java.util.Set<Long> seen = new java.util.HashSet<>();
         queue.add(start);
         seen.add(start.asLong());
-        while (!queue.isEmpty() && seen.size() < 6000) {
+        while (!queue.isEmpty() && seen.size() < 12000) {
             BlockPos c = queue.poll();
             double d2 = c.distSqr(start);
-            if (d2 >= min * min && d2 <= max * max && level.getBlockState(c.below()).isFaceSturdy(level, c.below(), Direction.UP)
-                    && open(level, c.above()) && open(level, c.above(2)) && level.getBrightness(net.minecraft.world.level.LightLayer.SKY, c) == 0) {
+            if (d2 >= min * min && d2 <= max * max && open(level, c.above(2)) && level.getBrightness(net.minecraft.world.level.LightLayer.SKY, c) == 0) {
                 out.add(c);
             }
-            for (Direction dir : Direction.values()) {
-                BlockPos o = c.relative(dir);
-                if (Math.abs(o.getX() - start.getX()) > max + 2 || Math.abs(o.getZ() - start.getZ()) > max + 2 || Math.abs(o.getY() - start.getY()) > 20
-                        || !seen.add(o.asLong()) || !level.isLoaded(o) || !open(level, o)) {
+            for (Direction dir : Direction.Plane.HORIZONTAL) {
+                BlockPos side = c.relative(dir);
+                if (Math.abs(side.getX() - start.getX()) > max || Math.abs(side.getZ() - start.getZ()) > max || !level.isLoaded(side)) {
                     continue;
                 }
-                queue.add(o);
+                // a step up (with room over its head), else level or down a drop of up to 3 blocks
+                BlockPos up = side.above();
+                if (open(level, c.above(2)) && isFloor(level, up)) {
+                    if (seen.add(up.asLong())) {
+                        queue.add(up);
+                    }
+                    continue;
+                }
+                for (int dy = 0; dy >= -3; dy--) {
+                    BlockPos o = side.above(dy);
+                    if (isFloor(level, o)) {
+                        if (seen.add(o.asLong())) {
+                            queue.add(o);
+                        }
+                        break;
+                    }
+                    if (!open(level, o)) {
+                        break;
+                    }
+                }
             }
         }
         return out;
     }
 
+    /** A place to stand: open, with open above it, on a sturdy block, out of the fluids. */
+    private static boolean isFloor(ServerLevel level, BlockPos q) {
+        return open(level, q) && open(level, q.above()) && level.getBlockState(q.below()).isFaceSturdy(level, q.below(), Direction.UP);
+    }
+
+    private static BlockPos floorUnder(ServerLevel level, BlockPos from, int depth) {
+        BlockPos q = from;
+        for (int i = 0; i <= depth; i++) {
+            if (isFloor(level, q)) {
+                return q;
+            }
+            if (!open(level, q)) {
+                return null;
+            }
+            q = q.below();
+        }
+        return null;
+    }
+
     /** For the CI: how many cave floors a player's cave reaches, 12 to 30 blocks off. */
     public static int caveFloorsCount(ServerLevel level, ServerPlayer p) {
-        return caveFloors(level, p, 12, 30).size();
+        return caveFloors(level, p, 12, 40).size();
     }
 
     private static boolean open(ServerLevel level, BlockPos q) {
@@ -725,7 +783,7 @@ public final class RegolithLife {
             for (var e : level.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(160), e -> e.getPersistentData().getBoolean(CAVE_TAG))) {
                 boolean near = false;
                 for (ServerPlayer o : level.players()) {
-                    if (o.distanceToSqr(e) < 64 * 64) {
+                    if (o.distanceToSqr(e) < 72 * 72) {
                         near = true;
                         break;
                     }

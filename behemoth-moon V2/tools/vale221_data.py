@@ -584,9 +584,9 @@ JEI.update({
         "Channel Bait, in the off hand while fishing in the Mers de Regolithe: each catch uses one and makes the spot's fish likelier (goby on the shore, sailray at the reef, darter in the open sea and the wake)."),
     "mangeoire_croissant": (
         "Mangeoire du Croissant : clic droit avec des graines de seigle (jusqu'à 4) ; elle paraît garnie dès la première.|"
-        "Dans les Mers de Régolithe, un Picore-lune à 24 blocs ou moins vient s'y poser et picore (s'il n'y en a aucun, la mangeoire en attire un ou deux des arbres voisins) : une graine à chaque coup de bec, deux coups par visite, une visite toutes les 30 à 60 secondes. En s'y nourrissant, il y laisse une Plume lilas toutes les 6 minutes. Cassée, elle rend ses graines.",
+        "Dans les Mers de Régolithe, un Picore-lune à 24 blocs ou moins vient se poser sur son rebord (8 places) et picore (s'il n'y en a aucun, la mangeoire en attire un ou deux des arbres voisins) : une graine à chaque coup de bec, deux coups par visite, une visite toutes les 30 à 60 secondes. En s'y nourrissant, il y laisse une Plume lilas toutes les 6 minutes. Cassée, elle rend ses graines.",
         "Crescent Feeder: right-click with spray rye seeds (up to 4); it looks filled from the first one.|"
-        "In the Mers de Regolithe, a Moonpecker within 24 blocks comes to perch on it and pecks (if there is none, the feeder draws one or two from the trees around): one seed each peck, two pecks a visit, a visit every 30 to 60 seconds. Feeding there, it leaves a Lilac Feather every 6 minutes. Broken, it gives its seeds back."),
+        "In the Mers de Regolithe, a Moonpecker within 24 blocks comes to perch on its rim (8 places) and pecks (if there is none, the feeder draws one or two from the trees around): one seed each peck, two pecks a visit, a visit every 30 to 60 seconds. Feeding there, it leaves a Lilac Feather every 6 minutes. Broken, it gives its seeds back."),
     "balise_de_plongee": (
         "Balise de plongée : une lanterne de nacre qui éclaire (7) et se pose sous l'eau. Elle envoie une colonne de bulles jusqu'à la surface et la marque de remous lumineux et d'un fil de lumière qui s'élève : on retrouve de loin son point de plongée, de jour comme de nuit.",
         "Diving Beacon: a pearl lantern that gives light (7) and can be placed under water. It sends a column of bubbles up to the surface and marks it with glowing ripples and a rising thread of light: you find your diving spot again from afar, by day and by night."),
@@ -661,8 +661,8 @@ for _k, _fr, _en in (
          "|Le Fourrage des îles les attire et les fait se reproduire : un seul petit par couple, à la moitié de la taille d'un adulte, qui suit un adulte et grandit en un jour de jeu.",
          "|Isle Fodder draws them and makes them breed: a single young per pair, half the size of an adult, that follows an adult and grows up in one game day."),
         ("loup_des_iles_spawn_egg",
-         "|Apprivoiser : donnez-lui un poisson cru (une chance sur trois) ; un loup qui vous attaque le refuse (approchez accroupi pour qu'il ne s'énerve pas). Apprivoisé, il vous suit, s'assoit ou se lève (main vide), vous défend et attaque ce que vous attaquez ; un poisson cru le soigne. Brosse : Duvet de collerette. Ce n'est pas une monture.",
-         "|Taming: give it a raw fish (one chance in three); a wolf that is after you turns it down (come near crouching so it does not get angry). Tamed, it follows you, sits or stands up (empty hand), defends you and attacks what you attack; a raw fish heals it. Brush: Ruff Down. It is not a mount."),
+         "|Apprivoiser : donnez-lui un poisson cru (une chance sur trois) ; un loup qui vous attaque le refuse (approchez accroupi pour qu'il ne s'énerve pas). Apprivoisé, il vous suit, s'assoit (il reste assis là) ou se lève (main vide), vous défend et attaque ce que vous attaquez ; un poisson cru le soigne. Brosse : Duvet de collerette. Ce n'est pas une monture.",
+         "|Taming: give it a raw fish (one chance in three); a wolf that is after you turns it down (come near crouching so it does not get angry). Tamed, it follows you, sits down (and stays sitting there) or stands up (empty hand), defends you and attacks what you attack; a raw fish heals it. Brush: Ruff Down. It is not a mount."),
         ("picore_lune_spawn_egg",
          "|Il va d'abord à une Mangeoire du Croissant garnie à 24 blocs ou moins, sinon à un épi de seigle mûr (qu'il fait revenir au stade 6). À la mangeoire, il laisse parfois une Plume lilas.",
          "|It goes first to a filled Crescent Feeder within 24 blocks, else to a ripe ear of rye (which goes back to stage 6). At the feeder it sometimes leaves a Lilac Feather."),
@@ -676,10 +676,10 @@ for _k, _fr, _en in (
 # v2.23.0 / v2.24.0 - the Behemoth's beasts in the Mers de Regolithe
 _CAVES_FR = ("|Depuis que Thalven est tombé face au Chef des Légions, les grottes des Mers de Régolithe sont devenues dangereuses : "
              "de jour comme de nuit, les bêtes du Béhémoth y viennent (Trackers, Ravageur et sbires, Fouisseurs et fragments, Fouisseur des abysses), "
-             "à 12-30 blocs, dans la grotte même où vous êtes, et vous traquent. Au plus 8 autour de vous ; elles s'en vont quand plus personne n'est à 64 blocs.")
+             "à 12-40 blocs, dans la grotte même où vous êtes (même une très grande caverne), et vous traquent : surtout des Fouisseurs, des Fouisseurs des abysses et des Ravageurs. Au plus 12 autour de vous ; elles s'en vont quand plus personne n'est à 72 blocs.")
 _CAVES_EN = ("|Since Thalven fell before the Chief of the Legions, the caves of the Mers de Regolithe have become dangerous: "
              "by day and by night, the Behemoth's beasts come there (Trackers, Ravager and minions, Burrowers and fragments, Abyssal Burrower), "
-             "12 to 30 blocks off, in the very cave you are in, and track you. At most 8 around you; they leave when no one is within 64 blocks.")
+             "12 to 40 blocks off, in the very cave you are in (even a great cavern), and track you: above all Burrowers, Abyssal Burrowers and Ravagers. At most 12 around you; they leave when no one is within 72 blocks.")
 JEI.update({
     "behemoth_stalker_spawn_egg": (
         "Tracker du Béhémoth : une bête de la Lune Béhémoth (60 PV avant le bonus de niveau).|"

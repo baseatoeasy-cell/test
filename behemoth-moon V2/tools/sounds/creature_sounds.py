@@ -165,7 +165,8 @@ KINDS = {
         "death": ("Sautefaille meurt", "Rift Leaper dies", mc(*rng("mob/goat/death", 1, 5), volume=0.9, pitch=1.1)),
     },
     "loup_des_iles": {
-        "ambient": ("Loup des îles hurle", "Isle Wolf howls", own("creature/loup/howl1", "creature/loup/howl2", volume=0.7, att=48)),
+        # v2.24.1 (Alexandre: the howl was too strange) - a real wolf's howl, low and not too loud
+        "ambient": ("Loup des îles hurle", "Isle Wolf howls", mc("mob/wolf/howl1", "mob/wolf/howl2", volume=0.4, pitch=0.85, att=32)),
         "growl": ("Loup des îles gronde", "Isle Wolf growls", own("creature/loup/growl1", "creature/loup/growl2", volume=0.9, att=16)),
         "bite": ("Morsure", "Bite", mc(*rng("mob/ravager/bite", 1, 3), volume=0.8, pitch=1.4)),
         # v2.24.0 (Alexandre: the leap sounded like a blow struck) - a huff as it springs, not the player's sword sweep

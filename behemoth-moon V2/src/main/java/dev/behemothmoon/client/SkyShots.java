@@ -1480,23 +1480,36 @@ public final class SkyShots {
             server.executeBlocking(() -> {
                 ServerLevel moon = server.getLevel(Behemoon.LEVEL);
                 Vec3 c0 = shoreAt[0] != null ? Vec3.atCenterOf(shoreAt[0]) : site;
-                for (int r = 0; r < 120 && cave[0] == null; r += 4) {
-                    for (int a = 0; a < 16 && cave[0] == null; a++) {
+                // v2.24.1: the greatest of up to 12 caves found under the islands (Alexandre: a great cavern stayed empty)
+                java.util.List<BlockPos> found = new java.util.ArrayList<>();
+                for (int r = 0; r < 160 && found.size() < 12; r += 4) {
+                    for (int a = 0; a < 16 && found.size() < 12; a += 4) {
                         int x = (int) (c0.x + Math.cos(a * Math.PI / 8) * r), z = (int) (c0.z + Math.sin(a * Math.PI / 8) * r);
                         int top = moon.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
                         if (!moon.getBiome(new BlockPos(x, top, z)).is(Behemoon.REGOLITH_SEAS) || !moon.getFluidState(new BlockPos(x, top - 1, z)).isEmpty()) {
                             continue;
                         }
-                        for (int y = top - 10; y > -50 && cave[0] == null; y--) {
+                        for (int y = top - 10; y > -50; y--) {
                             BlockPos q = new BlockPos(x, y, z);
                             if (moon.getBlockState(q).isAir() && moon.getBlockState(q.above()).isAir() && moon.getBlockState(q.below()).isSolidRender(moon, q.below())
                                     && moon.getFluidState(q).isEmpty()) {
-                                cave[0] = q;
+                                found.add(q);
+                                break;
                             }
                         }
                     }
                 }
-                log("regolith cave under an island: " + cave[0]);
+                int best = -1;
+                ServerPlayer p0 = sp(server);
+                for (BlockPos f : found) {
+                    p0.teleportTo(moon, f.getX() + 0.5, f.getY(), f.getZ() + 0.5, 0.0F, 0.0F);
+                    int n = dev.behemothmoon.world.RegolithLife.caveFloorsCount(moon, p0);
+                    if (n > best) {
+                        best = n;
+                        cave[0] = f;
+                    }
+                }
+                log("regolith cave under an island: " + cave[0] + " (the greatest of " + found.size() + ", " + best + " floors 12-40 blocks off)");
             });
             if (cave[0] == null) {
                 return 1;
@@ -1511,7 +1524,7 @@ public final class SkyShots {
                 p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, 3000, 4, false, false));
                 p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.NIGHT_VISION, 3000, 0, false, false));
                 p.teleportTo(server.getLevel(Behemoon.LEVEL), cave[0].getX() + 0.5, cave[0].getY(), cave[0].getZ() + 0.5, 0.0F, 0.0F);
-                log("regolith cave: reachable floors 12-30 blocks off " + dev.behemothmoon.world.RegolithLife.caveFloorsCount(server.getLevel(Behemoon.LEVEL), p));
+                log("regolith cave: reachable floors 12-40 blocks off " + dev.behemothmoon.world.RegolithLife.caveFloorsCount(server.getLevel(Behemoon.LEVEL), p));
             });
             return 900;
         });
@@ -2413,7 +2426,7 @@ public final class SkyShots {
         int bx = (int) Math.floor(site.x), bz = (int) Math.floor(site.z), by = 120; // under the clouds (CI: at 150 the camera was in them)
         BlockPos[] deep = {null}, shallow = {null}, reefAt = {null};
         net.minecraft.world.entity.Entity[] boat = {null};
-        dev.behemothmoon.creature.BehemoonCreature[] pair = {null, null}, moults = {null};
+        dev.behemothmoon.creature.BehemoonCreature[] pair = {null, null}, moults = {null}, sitting = {null};
         double[] run = new double[4];
         server.executeBlocking(() -> {
             ServerLevel moon = server.getLevel(Behemoon.LEVEL);
@@ -2731,7 +2744,8 @@ public final class SkyShots {
                 log("terraces wolf tamed standing with cod: " + (wolf.owner != null) + " after " + tries + " fish (one chance in three)");
                 hold(p, net.minecraft.world.item.ItemStack.EMPTY);
                 wolf.interact(p, net.minecraft.world.InteractionHand.MAIN_HAND);
-                log("terraces wolf sits: " + wolf.sitting);
+                log("terraces wolf sits: " + wolf.sitting + ", clip after a second: see the next line");
+                sitting[0] = wolf;
                 hold(p, new net.minecraft.world.item.ItemStack(dev.behemothmoon.registry.RegolithFarm.HARNAIS.get()));
                 var hr = dev.behemothmoon.registry.RegolithFarm.HARNAIS.get().interactLivingEntity(p.getMainHandItem(), p, wolf, net.minecraft.world.InteractionHand.MAIN_HAND);
                 log(String.format("terraces harness: %s, armour %.1f, max health %.1f", hr, wolf.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR),
@@ -2743,13 +2757,29 @@ public final class SkyShots {
                 // the player walks 16 blocks off, the wolf sitting; then the whistle
                 p.teleportTo(moon, bx - 9.5, by, bz - 9.5, 0.0F, 10.0F);
             });
-            return 100;
+            return 40;
+        });
+        // the sitting wolf, seen from 3 blocks (v2.24.1: its "assis" pose)
+        STEPS.add(mc2 -> {
+            yaw = 200.0F;
+            pitch = 25.0F;
+            aiming = true;
+            return teleport(mc2, new Vec3(x + 7.5, by + 1.8, z - 6.5)) ? 40 : 1;
+        });
+        STEPS.add(mc2 -> shot(mc2, "terraces_wolf_sitting"));
+        STEPS.add(mc2 -> {
+            aiming = false;
+            server.executeBlocking(() -> sp(server).teleportTo(server.getLevel(Behemoon.LEVEL), bx - 9.5, by, bz - 9.5, 0.0F, 10.0F));
+            return 60;
         });
         STEPS.add(mc2 -> {
             server.executeBlocking(() -> {
                 ServerLevel moon = server.getLevel(Behemoon.LEVEL);
                 ServerPlayer p = sp(server);
                 var wolves = moon.getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class, p.getBoundingBox().inflate(30), e -> e.owner != null);
+                if (sitting[0] != null) {
+                    log("terraces sitting wolf clip: " + sitting[0].clip());
+                }
                 log("terraces sitting wolf after 5 s: distance " + (wolves.isEmpty() ? "-" : String.format("%.1f", wolves.get(0).distanceTo(p))) + " clip "
                         + (wolves.isEmpty() ? "-" : wolves.get(0).clip()));
                 hold(p, new net.minecraft.world.item.ItemStack(dev.behemothmoon.registry.RegolithFarm.SIFFLET.get()));
@@ -3174,7 +3204,7 @@ public final class SkyShots {
             return teleport(mc2, new Vec3(x - 5.5, by + 2.5, z - 19.5)) ? 80 : 1;
         });
         STEPS.add(mc2 -> shot(mc2, "terraces_sail_deco"));
-        for (int k = 1; k <= 2; k++) {
+        for (int k = 1; k <= 4; k++) {
             int kk = k;
             STEPS.add(mc2 -> {
                 server.executeBlocking(() -> {
@@ -3182,10 +3212,17 @@ public final class SkyShots {
                     var st = moon.getBlockState(new BlockPos(bx, by, bz + 4));
                     var birds = moon.getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class, new net.minecraft.world.phys.AABB(x, by, z + 4, x, by, z + 4).inflate(26),
                             e -> e.species().id.equals("picore_lune"));
-                    log("terraces feeder alone +" + (kk * 40) + " s: grains " + (st.hasProperty(dev.behemothmoon.farm.MangeoireBlock.GRAINS) ? st.getValue(dev.behemothmoon.farm.MangeoireBlock.GRAINS) : -1)
-                            + ", Moonpeckers within 26: " + birds.size() + (birds.isEmpty() ? "" : " (nearest at " + String.format("%.1f", Math.sqrt(birds.get(0).distanceToSqr(x, by, z + 4))) + ", clip " + birds.get(0).clip() + ")"));
+                    StringBuilder on = new StringBuilder();
+                    for (var b : birds) {
+                        double ox = b.getX() - bx, oz = b.getZ() - (bz + 4), oy = b.getY() - by;
+                        if (ox > -0.2 && ox < 1.2 && oz > -0.2 && oz < 1.2 && oy > 0.6 && oy < 1.2) {
+                            on.append(String.format("(%.2f,%.2f,%.2f %s) ", ox, oy, oz, b.clip()));
+                        }
+                    }
+                    log("terraces feeder alone +" + (kk * 20) + " s: grains " + (st.hasProperty(dev.behemothmoon.farm.MangeoireBlock.GRAINS) ? st.getValue(dev.behemothmoon.farm.MangeoireBlock.GRAINS) : -1)
+                            + ", Moonpeckers within 26: " + birds.size() + ", on the feeder (x, y, z in the block): " + on);
                 });
-                return 800;
+                return 400;
             });
         }
         STEPS.add(mc2 -> {
