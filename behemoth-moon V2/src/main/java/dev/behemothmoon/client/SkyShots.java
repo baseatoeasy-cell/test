@@ -745,6 +745,31 @@ public final class SkyShots {
             server.setDifficulty(Difficulty.NORMAL, true);
             ServerLevel moon = server.getLevel(Behemoon.LEVEL);
             int x = (int) site.x, z = (int) site.z;
+            // dry ground with no lava within 4 blocks (CI 2.25.0: the heart of the wastes was a lava lake - the tester died)
+            search:
+            for (int r = 0; r < 120; r += 4) {
+                for (int k = 0; k < Math.max(1, r * 2); k++) {
+                    double ang = k * Math.PI * 2 / Math.max(1, r * 2);
+                    int cx = (int) (site.x + Math.cos(ang) * r), cz = (int) (site.z + Math.sin(ang) * r);
+                    moon.getChunk(cx >> 4, cz >> 4);
+                    BlockPos g = dev.behemothmoon.world.ScarletLife.ground(moon, cx, cz);
+                    if (g == null) {
+                        continue;
+                    }
+                    boolean hot = false;
+                    for (BlockPos q : BlockPos.betweenClosed(g.offset(-4, -2, -4), g.offset(4, 1, 4))) {
+                        if (moon.getFluidState(q).is(net.minecraft.tags.FluidTags.LAVA) || moon.getBlockState(q).is(dev.behemothmoon.registry.BehemoonBlocks.SCARLET_MAGMA.get())) {
+                            hot = true;
+                            break;
+                        }
+                    }
+                    if (!hot) {
+                        x = cx;
+                        z = cz;
+                        break search;
+                    }
+                }
+            }
             int y = moon.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
             a[0] = x;
             a[1] = y;
