@@ -50,10 +50,11 @@ public final class RegolithItems {
         tooltip.add(Component.translatable(key).withStyle(ChatFormatting.GRAY));
     }
 
-    /** Voile de traversee: used on a boat of crescent wood, it rigs a sail (RegolithGoods.sail). */
-    public static class Sail extends Item {
-        public Sail(Properties p) {
-            super(p);
+    /** Voile de traversee: used on a boat of crescent wood, it rigs a sail (RegolithGoods); on a block, it is set down
+     *  like a banner (v2.24.0). */
+    public static class Sail extends net.minecraft.world.item.StandingAndWallBlockItem {
+        public Sail(net.minecraft.world.level.block.Block standing, net.minecraft.world.level.block.Block wall, Properties p) {
+            super(standing, wall, p, net.minecraft.core.Direction.DOWN);
         }
 
         @Override

@@ -59,6 +59,7 @@ public final class BehemothMoon {
         dev.behemothmoon.registry.ValeFarm.ITEMS.register(modBus);
         dev.behemothmoon.registry.RegolithFarm.BLOCKS.register(modBus); // v2.23.0: the Croissant's terraces
         dev.behemothmoon.registry.RegolithFarm.ITEMS.register(modBus);
+        dev.behemothmoon.registry.RegolithFarm.POIS.register(modBus); // v2.24.0: the filled feeders
         dev.behemothmoon.registry.MoonSets.register(modBus);
         dev.behemothmoon.registry.ModFeatures.FEATURES.register(modBus);
         dev.behemothmoon.registry.ModParticles.PARTICLES.register(modBus);

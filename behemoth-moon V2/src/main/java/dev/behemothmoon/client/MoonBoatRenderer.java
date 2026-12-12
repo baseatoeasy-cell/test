@@ -84,43 +84,84 @@ public class MoonBoatRenderer extends EntityRenderer<Boat> {
     }
 
     private static final ResourceLocation SAIL = BehemothMoon.id("textures/entity/voile_de_traversee.png");
-    private static final ResourceLocation MAST = BehemothMoon.id("textures/block/crescent_planks.png");
+    private static final ResourceLocation MAST = BehemothMoon.id("textures/block/stripped_crescent_log.png");
 
     /**
-     * v2.23.0 - the Voile de traversee: a mast amidships, a yard, and the sail across the boat (1.3 wide, from 1.55 to
-     * 2.85 above the water line), bowed forward by the wind. Drawn in the model's frame (y down, the bow at -Z).
+     * The Voile de traversee (v2.24.0, Alexandre: the mast stood in the pilot's face, the wood looked stretched): the mast
+     * stands at the bow, 0.62 ahead of the centre, with a yard and a boom; the square sail hangs across the boat from 1.55
+     * to 2.80 above the water line, bowed forward by the wind, lit on both faces. The wood is the stripped crescent log,
+     * tiled block by block along its grain. For the pilot in first person the mast below the sail is not drawn: the way
+     * ahead stays clear, the sail is above the horizon. Drawn in the model's frame (y down, the bow at -Z).
      */
     private static void sail(MoonBoat boat, PoseStack pose, MultiBufferSource buffers, int light) {
         org.joml.Matrix4f m = pose.last().pose();
         org.joml.Matrix3f n = pose.last().normal();
-        // the model's frame: 0.375 above the boat's origin, y down; the sail from 1.55 to 2.85 above the boat
-        float top = -(2.85F - 0.375F), bottom = -(1.55F - 0.375F), half = 0.65F, z0 = -0.15F;
+        // the model's frame: 0.375 above the boat's origin, y down
+        float top = -(2.80F - 0.375F), bottom = -(1.55F - 0.375F), half = 0.6F, z0 = -0.62F;
+        net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
+        boolean pilotView = mc.options.getCameraType().isFirstPerson() && mc.player != null && boat.hasPassenger(mc.player);
         com.mojang.blaze3d.vertex.VertexConsumer wood = buffers.getBuffer(RenderType.entityCutout(MAST));
-        box(wood, m, n, light, -0.05F, top - 0.12F, z0 - 0.05F, 0.05F, 0.3F, z0 + 0.05F); // the mast
-        box(wood, m, n, light, -half - 0.08F, top - 0.05F, z0 - 0.04F, half + 0.08F, top + 0.03F, z0 + 0.04F); // the yard
-        box(wood, m, n, light, -half - 0.04F, bottom - 0.02F, z0 - 0.03F, half + 0.04F, bottom + 0.04F, z0 + 0.03F); // the boom
+        float w = 0.045F;
+        // the mast: from the hull (or, for the pilot, from the boom) up past the yard
+        log(wood, m, n, light, -w, pilotView ? bottom : 0.2F, z0 - w, w, top - 0.12F, z0 + w, true);
+        // the yard and the boom, across
+        log(wood, m, n, light, -half - 0.08F, top + 0.035F, z0 - 0.035F, half + 0.08F, top - 0.035F, z0 + 0.035F, false);
+        log(wood, m, n, light, -half - 0.04F, bottom + 0.03F, z0 - 0.03F, half + 0.04F, bottom - 0.03F, z0 + 0.03F, false);
         com.mojang.blaze3d.vertex.VertexConsumer cloth = buffers.getBuffer(RenderType.entityCutoutNoCull(SAIL));
-        float bow = 0.06F + 0.22F * boat.wind;
-        int strips = 6;
+        float bow = 0.05F + 0.24F * boat.wind;
+        int strips = 8;
         for (int i = 0; i < strips; i++) {
             float u0 = i / (float) strips, u1 = (i + 1) / (float) strips;
             float x0 = -half + 2 * half * u0, x1 = -half + 2 * half * u1;
-            float b0 = z0 + 0.06F - bow * Mth.sin((float) Math.PI * u0), b1 = z0 + 0.06F - bow * Mth.sin((float) Math.PI * u1);
-            // the bottom bows more than the head, held by the yard
-            vertex(cloth, m, n, light, x0, top, z0 + 0.06F - (b0 - z0 - 0.06F) * -0.35F, u0, 0.0F);
-            vertex(cloth, m, n, light, x0, bottom, b0, u0, 1.0F);
-            vertex(cloth, m, n, light, x1, bottom, b1, u1, 1.0F);
-            vertex(cloth, m, n, light, x1, top, z0 + 0.06F - (b1 - z0 - 0.06F) * -0.35F, u1, 0.0F);
+            // the belly of the sail bows towards the bow (-Z); its head, held by the yard, bows a third as much
+            float d0 = bow * Mth.sin((float) Math.PI * u0), d1 = bow * Mth.sin((float) Math.PI * u1);
+            float zb0 = z0 - 0.05F - d0, zb1 = z0 - 0.05F - d1, zt0 = z0 - 0.05F - d0 * 0.35F, zt1 = z0 - 0.05F - d1 * 0.35F;
+            // the face towards the stern, then the face towards the bow
+            quad(cloth, m, n, light, x0, top, zt0, x0, bottom, zb0, x1, bottom, zb1, x1, top, zt1, u0, u1, 0.0F, 0.0F, 1.0F);
+            quad(cloth, m, n, light, x1, top, zt1, x1, bottom, zb1, x0, bottom, zb0, x0, top, zt0, u1, u0, 0.0F, 0.0F, -1.0F);
         }
     }
 
-    private static void vertex(com.mojang.blaze3d.vertex.VertexConsumer c, org.joml.Matrix4f m, org.joml.Matrix3f n, int light, float x, float y, float z, float u, float v) {
-        c.vertex(m, x, y, z).color(255, 255, 255, 255).uv(u, v).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(n, 0.0F, 0.0F, -1.0F).endVertex();
+    private static void quad(com.mojang.blaze3d.vertex.VertexConsumer c, org.joml.Matrix4f m, org.joml.Matrix3f n, int light,
+                             float ax, float ay, float az, float bx, float by, float bz, float cx, float cy, float cz, float dx, float dy, float dz,
+                             float ua, float ub, float nx, float ny, float nz) {
+        c.vertex(m, ax, ay, az).color(255, 255, 255, 255).uv(ua, 0.0F).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(n, nx, ny, nz).endVertex();
+        c.vertex(m, bx, by, bz).color(255, 255, 255, 255).uv(ua, 1.0F).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(n, nx, ny, nz).endVertex();
+        c.vertex(m, cx, cy, cz).color(255, 255, 255, 255).uv(ub, 1.0F).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(n, nx, ny, nz).endVertex();
+        c.vertex(m, dx, dy, dz).color(255, 255, 255, 255).uv(ub, 0.0F).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(n, nx, ny, nz).endVertex();
     }
 
-    /** A plank-textured box (the mast, the yard, the boom). */
+    /**
+     * A pole of stripped crescent log from (x0,y0,z0) to (x1,y1,z1): along y when vertical, along x otherwise; the bark's
+     * grain runs along the pole and the texture repeats every block (no stretching), its width taken from the pole's.
+     */
+    private static void log(com.mojang.blaze3d.vertex.VertexConsumer c, org.joml.Matrix4f m, org.joml.Matrix3f n, int light,
+                            float x0, float y0, float z0, float x1, float y1, float z1, boolean vertical) {
+        float len = vertical ? Math.abs(y1 - y0) : Math.abs(x1 - x0);
+        int pieces = Math.max(1, (int) Math.ceil(len));
+        for (int k = 0; k < pieces; k++) {
+            float f0 = k / (float) pieces, f1 = (k + 1) / (float) pieces;
+            float seg = len / pieces;
+            float ax = x0, bx = x1, ay = y0, by = y1;
+            if (vertical) {
+                ay = Mth.lerp(f0, y0, y1);
+                by = Mth.lerp(f1, y0, y1);
+            } else {
+                ax = Mth.lerp(f0, x0, x1);
+                bx = Mth.lerp(f1, x0, x1);
+            }
+            float across = vertical ? Math.abs(x1 - x0) : Math.abs(y1 - y0);
+            box(c, m, n, light, ax, ay, az(z0), bx, by, az(z1), Math.min(1.0F, across), Math.min(1.0F, seg), vertical);
+        }
+    }
+
+    private static float az(float z) {
+        return z;
+    }
+
+    /** A box whose side faces show [0..uw] x [0..vh] of the texture, the v axis along the pole. */
     private static void box(com.mojang.blaze3d.vertex.VertexConsumer c, org.joml.Matrix4f m, org.joml.Matrix3f n, int light,
-                            float x0, float y0, float z0, float x1, float y1, float z1) {
+                            float x0, float y0, float z0, float x1, float y1, float z1, float uw, float vh, boolean vertical) {
         float[][] faces = {
                 {x0, y0, z0, x1, y0, z0, x1, y1, z0, x0, y1, z0, 0, 0, -1},
                 {x1, y0, z1, x0, y0, z1, x0, y1, z1, x1, y1, z1, 0, 0, 1},
@@ -128,8 +169,11 @@ public class MoonBoatRenderer extends EntityRenderer<Boat> {
                 {x1, y0, z0, x1, y0, z1, x1, y1, z1, x1, y1, z0, 1, 0, 0},
                 {x0, y0, z1, x1, y0, z1, x1, y0, z0, x0, y0, z0, 0, -1, 0},
                 {x0, y1, z0, x1, y1, z0, x1, y1, z1, x0, y1, z1, 0, 1, 0}};
-        float[][] uv = {{0, 0}, {0.25F, 0}, {0.25F, 1}, {0, 1}};
+        // vertical pole: v runs along y (corners 0-1 at y0, 2-3 at y1); horizontal: v runs along x
+        float[][] uvV = {{0, 0}, {uw, 0}, {uw, vh}, {0, vh}};
+        float[][] uvH = {{0, 0}, {0, vh}, {uw, vh}, {uw, 0}};
         for (float[] f : faces) {
+            float[][] uv = vertical ? uvV : uvH;
             for (int k = 0; k < 4; k++) {
                 c.vertex(m, f[k * 3], f[k * 3 + 1], f[k * 3 + 2]).color(255, 255, 255, 255).uv(uv[k][0], uv[k][1])
                         .overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(n, f[12], f[13], f[14]).endVertex();

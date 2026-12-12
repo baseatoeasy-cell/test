@@ -465,13 +465,13 @@ JEI = {
         "Pebble Flipper: a small crustacean of the regolith shores, at the water's edge. It walks sideways, stops and lifts a pebble to eat what is under it.|"
         "A blow, someone running at it or a wolf close by: it tucks in under its shell, then moves away. Crouching, you can watch it up close. Prey of the Isle Wolf and the Foamsplitter. Experience: 1 to 2."),
     "fusant_amethyste_spawn_egg": (
-        "Fusant d'améthyste : un poisson du large, en bancs de 8 à 12 entre les îles. Proie du Voilier, du Pèlerin et du Kraken : le banc se disperse quand l'un d'eux charge. Le banc vire ensemble, chasse parfois à la surface (remous visibles de la barque) et suit un moment le sillage d'un Pèlerin qui vient de souffler. Expérience : 1 à 2.",
-        "Amethyst Darter: an open-sea fish, in schools of 8 to 12 between the islands. Prey of the Sailray, the Pilgrim and the Kraken: the school scatters when one of them charges. The school turns together, sometimes hunts at the surface (ripples you can see from a boat) and follows for a while the wake of a Pilgrim that has just blown. Experience: 1 to 2."),
+        "Fusant d'améthyste : un poisson du large, en bancs de 8 à 12 entre les îles. Proie du Voilier, du Pèlerin et du Kraken : le banc se disperse quand l'un d'eux charge. Le banc vire ensemble, chasse parfois à la surface (remous visibles de la barque) et suit un moment le sillage d'un Pèlerin qui vient de souffler. La nuit, il se rassemble sous les essaims lumineux de Méduses-lanternes. Expérience : 1 à 2.",
+        "Amethyst Darter: an open-sea fish, in schools of 8 to 12 between the islands. Prey of the Sailray, the Pilgrim and the Kraken: the school scatters when one of them charges. The school turns together, sometimes hunts at the surface (ripples you can see from a boat) and follows for a while the wake of a Pilgrim that has just blown. At night it gathers under the glowing swarms of Lantern Jellies. Experience: 1 to 2."),
     "pelerin_du_croissant_spawn_egg": (
         "Pèlerin du Croissant : un grand animal marin paisible, rare et solitaire au large. Il croise lentement en profondeur, remonte, montre ses crêtes, souffle (un panache visible de loin), file en surface puis replonge. Il s'écarte d'une barque qui arrive devant lui.|"
-        "Il se nourrit de Méduses-lanternes et, parfois, de Voiliers : il les poursuit en larges virages et les avale. Suivre son souffle mène souvent à un banc de Fusants dans son sillage. Expérience : 10 à 15.",
+        "Il se nourrit de Méduses-lanternes et, parfois, de Voiliers : il les poursuit en larges virages et les avale. Suivre son souffle mène souvent à un banc de Fusants dans son sillage. La nuit, il remonte vers les essaims lumineux de Méduses et s'en nourrit plus souvent. Expérience : 10 à 15.",
         "Crescent Pilgrim: a great, peaceful sea animal, rare and alone in the open sea. It cruises slowly at depth, rises, shows its crests, blows (a plume seen from afar), swims at the surface, then dives again. It turns away from a boat coming at it.|"
-        "It feeds on Lantern Jellies and, sometimes, Sailrays: it chases them in wide turns and swallows them. Following its blow often leads to a school of Darters in its wake. Experience: 10 to 15."),
+        "It feeds on Lantern Jellies and, sometimes, Sailrays: it chases them in wide turns and swallows them. Following its blow often leads to a school of Darters in its wake. At night it rises to the glowing swarms of Jellies and feeds on them more often. Experience: 10 to 15."),
     "rosace_des_tombants_spawn_egg": (
         "Rosace des tombants : fixée aux falaises sous-marines, sous les récifs. Ouverte, elle filtre l'eau et ses pointes lilas s'illuminent par vagues : elle signale le relief avant la descente.|"
         "Un plongeur qui bouge à moins de 4 blocs, qui la touche, ou un coup : elle s'éteint et se referme ; elle se rouvre après 5 secondes de calme. Restez immobile à côté d'elle pour la voir s'ouvrir et s'illuminer. Expérience : 1 à 2.",
@@ -535,6 +535,11 @@ NAMES.update({
     "behemothmoon.wolf.follow": ("Le loup vous suit.", "The wolf follows you."),
     "behemothmoon.sail.already": ("Cette barque a déjà une voile.", "This boat already has a sail."),
     "behemothmoon.sail.crescent": ("La voile ne s'installe que sur une barque en bois du Croissant.", "The sail only fits a boat of crescent wood."),
+    "behemothmoon.wolf.angry": ("Ce loup est sur vous : il ne prendra rien de votre main.", "This wolf is after you: it will take nothing from your hand."),
+    "block.behemothmoon.voile_de_traversee_posee": ("Voile de traversée", "Crossing Sail"),
+    "block.behemothmoon.voile_de_traversee_murale": ("Voile de traversée murale", "Crossing Sail on a Wall"),
+    "behemothmoon.chronicles.crescent.p5": ("Depuis que Thalven est tombé face au Chef des Légions, les grottes sous les îles et les fonds du Croissant sont devenues dangereuses. Les bêtes du Béhémoth s'y terrent de jour comme de nuit : Trackers, Ravageurs et leurs sbires, Fouisseurs et leurs fragments. N'y descends pas sans être prêt.",
+                                            "Since Thalven fell before the Chief of the Legions, the caves under the islands and the sea floors of the Crescent have become dangerous. The Behemoth's beasts lurk there by day and by night: Trackers, Ravagers and their minions, Burrowers and their fragments. Do not go down there unprepared."),
     "behemothmoon.traveller.seeds": ("« Tenez, pour vos terrasses : du seigle des embruns et deux boutures de prunellier. »", "\"Here, for your terraces: spray rye seeds and two blackthorn cuttings.\""),
 })
 
@@ -579,9 +584,9 @@ JEI.update({
         "Channel Bait, in the off hand while fishing in the Mers de Regolithe: each catch uses one and makes the spot's fish likelier (goby on the shore, sailray at the reef, darter in the open sea and the wake)."),
     "mangeoire_croissant": (
         "Mangeoire du Croissant : clic droit avec des graines de seigle (jusqu'à 4) ; elle paraît garnie dès la première.|"
-        "Un Picore-lune à 8 blocs ou moins vient s'y poser et picore : une graine à chaque coup de bec, deux coups par visite, une visite toutes les 30 à 60 secondes. En s'y nourrissant, il y laisse une Plume lilas toutes les 6 minutes. Cassée, elle rend ses graines.",
+        "Dans les Mers de Régolithe, un Picore-lune à 24 blocs ou moins vient s'y poser et picore (s'il n'y en a aucun, la mangeoire en attire un ou deux des arbres voisins) : une graine à chaque coup de bec, deux coups par visite, une visite toutes les 30 à 60 secondes. En s'y nourrissant, il y laisse une Plume lilas toutes les 6 minutes. Cassée, elle rend ses graines.",
         "Crescent Feeder: right-click with spray rye seeds (up to 4); it looks filled from the first one.|"
-        "A Moonpecker within 8 blocks comes to perch on it and pecks: one seed each peck, two pecks a visit, a visit every 30 to 60 seconds. Feeding there, it leaves a Lilac Feather every 6 minutes. Broken, it gives its seeds back."),
+        "In the Mers de Regolithe, a Moonpecker within 24 blocks comes to perch on it and pecks (if there is none, the feeder draws one or two from the trees around): one seed each peck, two pecks a visit, a visit every 30 to 60 seconds. Feeding there, it leaves a Lilac Feather every 6 minutes. Broken, it gives its seeds back."),
     "balise_de_plongee": (
         "Balise de plongée : une lanterne de nacre qui éclaire (7) et se pose sous l'eau. Elle envoie une colonne de bulles jusqu'à la surface et la marque de remous lumineux et d'un fil de lumière qui s'élève : on retrouve de loin son point de plongée, de jour comme de nuit.",
         "Diving Beacon: a pearl lantern that gives light (7) and can be placed under water. It sends a column of bubbles up to the surface and marks it with glowing ripples and a rising thread of light: you find your diving spot again from afar, by day and by night."),
@@ -620,9 +625,9 @@ JEI.update({
         "Sail Membrane: a Breaker Sailray leaves one when it moults near a reef (about every 6 minutes). It makes the Crossing Sail."),
     "voile_de_traversee": (
         "Voile de traversée : clic droit sur une barque en bois du Croissant pour la gréer (mât, vergue, voile). Après 3 secondes en ligne droite sur l'eau, le vent la gonfle : +12 % de vitesse de pointe.|"
-        "Un virage, un choc, la sortie de l'eau ou le relâchement de la touche avancer la font retomber en 1 seconde. Accroupi, cisailles : on la reprend ; la barque cassée la rend.",
+        "Un virage, un choc, la sortie de l'eau ou le relâchement de la touche avancer la font retomber en 1 seconde. Accroupi, cisailles : on la reprend ; la barque cassée la rend.|Posée sur un bloc, elle se dresse sur son mât comme une bannière (2 blocs de haut) ; posée contre un mur, elle s'y accroche par sa vergue.",
         "Crossing Sail: right-click a boat of crescent wood to rig it (mast, yard, sail). After 3 seconds straight ahead on the water, the wind fills it: +12% top speed.|"
-        "A turn, a knock, leaving the water or letting go of the forward key brings it down in 1 second. Crouching, shears: you take it back; the broken boat gives it back."),
+        "A turn, a knock, leaving the water or letting go of the forward key brings it down in 1 second. Crouching, shears: you take it back; the broken boat gives it back.|Set on a block, it stands on its mast like a banner (2 blocks high); set against a wall, it hangs there from its yard."),
     "eclat_de_mue": (
         "Éclat de mue : un Retourne-galet en laisse un en muant sur sa grève (environ toutes les 8 minutes). Il sert au Sifflet de rappel.",
         "Moult Shard: a Pebble Flipper leaves one when it moults on its shore (about every 8 minutes). It makes the Recall Whistle."),
@@ -656,36 +661,48 @@ for _k, _fr, _en in (
          "|Le Fourrage des îles les attire et les fait se reproduire : un seul petit par couple, à la moitié de la taille d'un adulte, qui suit un adulte et grandit en un jour de jeu.",
          "|Isle Fodder draws them and makes them breed: a single young per pair, half the size of an adult, that follows an adult and grows up in one game day."),
         ("loup_des_iles_spawn_egg",
-         "|Apprivoiser : accroupi, donnez-lui un poisson cru (une chance sur trois). Apprivoisé, il vous suit, s'assoit ou se lève (main vide), vous défend et attaque ce que vous attaquez ; un poisson cru le soigne. Brosse : Duvet de collerette. Ce n'est pas une monture.",
-         "|Taming: crouching, give it a raw fish (one chance in three). Tamed, it follows you, sits or stands up (empty hand), defends you and attacks what you attack; a raw fish heals it. Brush: Ruff Down. It is not a mount."),
+         "|Apprivoiser : donnez-lui un poisson cru (une chance sur trois) ; un loup qui vous attaque le refuse (approchez accroupi pour qu'il ne s'énerve pas). Apprivoisé, il vous suit, s'assoit ou se lève (main vide), vous défend et attaque ce que vous attaquez ; un poisson cru le soigne. Brosse : Duvet de collerette. Ce n'est pas une monture.",
+         "|Taming: give it a raw fish (one chance in three); a wolf that is after you turns it down (come near crouching so it does not get angry). Tamed, it follows you, sits or stands up (empty hand), defends you and attacks what you attack; a raw fish heals it. Brush: Ruff Down. It is not a mount."),
         ("picore_lune_spawn_egg",
-         "|Il va d'abord à une Mangeoire du Croissant garnie à 8 blocs ou moins, sinon à un épi de seigle mûr (qu'il fait revenir au stade 6). À la mangeoire, il laisse parfois une Plume lilas.",
-         "|It goes first to a filled Crescent Feeder within 8 blocks, else to a ripe ear of rye (which goes back to stage 6). At the feeder it sometimes leaves a Lilac Feather."),
+         "|Il va d'abord à une Mangeoire du Croissant garnie à 24 blocs ou moins, sinon à un épi de seigle mûr (qu'il fait revenir au stade 6). À la mangeoire, il laisse parfois une Plume lilas.",
+         "|It goes first to a filled Crescent Feeder within 24 blocks, else to a ripe ear of rye (which goes back to stage 6). At the feeder it sometimes leaves a Lilac Feather."),
         ("retourne_galet_spawn_egg", " Il mue sur sa grève : Éclat de mue.", " It moults on its shore: Moult Shard."),
-        ("meduse_lanterne_spawn_egg", " Elle mue : Voile nacré.", " It moults: Pearly Veil."),
+        ("meduse_lanterne_spawn_egg", " Elle mue : Voile nacré.|La nuit lumineuse : la nuit, les Méduses-lanternes remontent en essaims juste sous la surface et s'illuminent ; les Fusants se rassemblent dessous et le Pèlerin vient s'en nourrir.", " It moults: Pearly Veil.|The luminous night: by night, the Lantern Jellies rise in swarms just under the surface and light up; the Darters gather under them and the Pilgrim comes up to feed on them."),
         ("voilier_des_brisants_spawn_egg", " Il mue près d'un récif : Membrane de voile.", " It moults near a reef: Sail Membrane."),
         ("fendecume_spawn_egg", " Il mue près de son refuge : Membrane de Fendécume.", " It moults near its refuge: Foamsplitter Membrane."),
         ("kraken_des_profondeurs_spawn_egg", " Mort, il laisse un Tendon abyssal.", " Dead, it leaves an Abyssal Tendon.")):
     JEI[_k] = (JEI[_k][0] + _fr, JEI[_k][1] + _en)
 
-# v2.23.0 - the Behemoth's beasts in the Mers de Regolithe
+# v2.23.0 / v2.24.0 - the Behemoth's beasts in the Mers de Regolithe
+_CAVES_FR = ("|Depuis que Thalven est tombé face au Chef des Légions, les grottes des Mers de Régolithe sont devenues dangereuses : "
+             "de jour comme de nuit, les bêtes du Béhémoth y viennent (Trackers, Ravageur et sbires, Fouisseurs et fragments, Fouisseur des abysses), "
+             "à 12-30 blocs, dans la grotte même où vous êtes, et vous traquent. Au plus 8 autour de vous ; elles s'en vont quand plus personne n'est à 64 blocs.")
+_CAVES_EN = ("|Since Thalven fell before the Chief of the Legions, the caves of the Mers de Regolithe have become dangerous: "
+             "by day and by night, the Behemoth's beasts come there (Trackers, Ravager and minions, Burrowers and fragments, Abyssal Burrower), "
+             "12 to 30 blocks off, in the very cave you are in, and track you. At most 8 around you; they leave when no one is within 64 blocks.")
 JEI.update({
     "behemoth_stalker_spawn_egg": (
-        "Traqueur du Béhémoth : une bête de la Lune Béhémoth (60 PV avant le bonus de niveau).|"
-        "Dans les Mers de Régolithe, il vient la nuit sur les îles, en meute de 2 ou 3 : la meute apparaît à 20-40 blocs et traque le joueur pour qui elle est venue. À l'aube, les Traqueurs hors de vue repartent.",
-        "Behemoth Stalker: a beast of the Behemoth Moon (60 HP before the level bonus).|"
-        "In the Mers de Regolithe it comes at night onto the islands, in packs of 2 or 3: the pack appears 20 to 40 blocks away and tracks the player it came for. At dawn, the Stalkers out of sight leave."),
+        "Tracker du Béhémoth : une bête de la Lune Béhémoth (60 PV avant le bonus de niveau).|"
+        "Dans les Mers de Régolithe, il vient la nuit sur les îles, en meute de 2 ou 3 : la meute apparaît à 20-40 blocs et traque le joueur pour qui elle est venue. À l'aube, les Trackers hors de vue repartent." + _CAVES_FR,
+        "Behemoth Tracker: a beast of the Behemoth Moon (60 HP before the level bonus).|"
+        "In the Mers de Regolithe it comes at night onto the islands, in packs of 2 or 3: the pack appears 20 to 40 blocks away and tracks the player it came for. At dawn, the Trackers out of sight leave." + _CAVES_EN),
     "behemoth_ravager_spawn_egg": (
         "Ravageur du Béhémoth : le boss de la Lune Béhémoth (220 PV).|"
-        "Dans les Mers de Régolithe, il vient rarement la nuit sur les îles (une fois sur six à la place d'une meute de Traqueurs) et traque le joueur. À l'aube, hors de vue, il repart.",
+        "Dans les Mers de Régolithe, il vient rarement la nuit sur les îles (une fois sur six à la place d'une meute de Trackers) et traque le joueur. À l'aube, hors de vue, il repart." + _CAVES_FR,
         "Behemoth Ravager: the Behemoth Moon's boss (220 HP).|"
-        "In the Mers de Regolithe it rarely comes at night onto the islands (one time in six instead of a pack of Stalkers) and tracks the player. At dawn, out of sight, it leaves."),
+        "In the Mers de Regolithe it rarely comes at night onto the islands (one time in six instead of a pack of Trackers) and tracks the player. At dawn, out of sight, it leaves." + _CAVES_EN),
+    "behemoth_ravager_minion_spawn_egg": (
+        "Sbire du Ravageur : il accompagne le Ravageur du Béhémoth (40 PV)." + _CAVES_FR,
+        "Ravager Minion: it goes with the Behemoth Ravager (40 HP)." + _CAVES_EN),
     "behemoth_burrower_spawn_egg": (
-        "Fouisseur du Béhémoth : dans les Mers de Régolithe, il vit dans les grottes des îles (jusqu'à 3 autour de vous) ; cassé, il se divise en fragments.",
-        "Behemoth Burrower: in the Mers de Regolithe it lives in the islands' caves (up to 3 around you); broken, it splits into fragments."),
+        "Fouisseur : une bête du Béhémoth qui vit sous terre ; cassé, il se divise en fragments." + _CAVES_FR,
+        "Burrower: a beast of the Behemoth that lives underground; broken, it splits into fragments." + _CAVES_EN),
+    "behemoth_burrower_fragment_spawn_egg": (
+        "Fragment de Fouisseur : un morceau de Fouisseur qui vit encore." + _CAVES_FR,
+        "Burrower Fragment: a piece of Burrower that still lives." + _CAVES_EN),
     "behemoth_deep_burrower_spawn_egg": (
-        "Fouisseur profond du Béhémoth : dans les grottes profondes des Mers de Régolithe (sous y 0), un seul à la fois autour de vous (125 PV).",
-        "Behemoth Deep Burrower: in the deep caves of the Mers de Regolithe (below y 0), one at a time around you (125 HP)."),
+        "Fouisseur des abysses : le plus grand des Fouisseurs (125 PV), un seul à la fois autour de vous, plus souvent sous y 0." + _CAVES_FR,
+        "Abyssal Burrower: the greatest of the Burrowers (125 HP), one at a time around you, more often below y 0." + _CAVES_EN),
 })
 
 

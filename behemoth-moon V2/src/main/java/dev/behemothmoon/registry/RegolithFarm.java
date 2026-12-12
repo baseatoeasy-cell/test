@@ -41,6 +41,9 @@ public final class RegolithFarm {
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, BehemothMoon.MOD_ID);
 
     /** Coral blocks marking a reef for the fishing (regolith and opal coral). */
+    /** v2.24.0 - a filled Mangeoire is a point of interest: the Picore-lunes find it from 24 blocks. */
+    public static final DeferredRegister<net.minecraft.world.entity.ai.village.poi.PoiType> POIS =
+            DeferredRegister.create(Registries.POINT_OF_INTEREST_TYPE, BehemothMoon.MOD_ID);
     public static final TagKey<net.minecraft.world.level.block.Block> REEFS = TagKey.create(Registries.BLOCK, new ResourceLocation(BehemothMoon.MOD_ID, "recifs_regolithe"));
     /** The Croissant's raw fish (the Loup des iles takes them to be tamed, as the Overworld's raw fish). */
     public static final TagKey<Item> RAW_FISH = TagKey.create(Registries.ITEM, new ResourceLocation(BehemothMoon.MOD_ID, "poissons_crus_regolithe"));
@@ -104,6 +107,11 @@ public final class RegolithFarm {
     // ---------------------------------------------------------------- the Mangeoire and the Balise de plongee
     public static final RegistryObject<Block> MANGEOIRE = BLOCKS.register("mangeoire_croissant",
             () -> new MangeoireBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.0F).sound(SoundType.WOOD).noOcclusion()));
+    public static final RegistryObject<net.minecraft.world.entity.ai.village.poi.PoiType> MANGEOIRE_POI = POIS.register("mangeoire_garnie",
+            () -> new net.minecraft.world.entity.ai.village.poi.PoiType(com.google.common.collect.ImmutableSet.copyOf(
+                    MANGEOIRE.get().getStateDefinition().getPossibleStates().stream().filter(st -> st.getValue(MangeoireBlock.GARNIE)).toList()), 0, 1));
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.entity.ai.village.poi.PoiType> MANGEOIRE_POI_KEY =
+            net.minecraft.resources.ResourceKey.create(Registries.POINT_OF_INTEREST_TYPE, BehemothMoon.id("mangeoire_garnie"));
     public static final RegistryObject<Item> MANGEOIRE_ITEM = ITEMS.register("mangeoire_croissant", () -> new BlockItem(MANGEOIRE.get(), new Item.Properties()));
     public static final RegistryObject<Block> BALISE = BLOCKS.register("balise_de_plongee",
             () -> new BaliseDePlongeeBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(1.5F).sound(SoundType.COPPER)
@@ -142,7 +150,16 @@ public final class RegolithFarm {
     public static final RegistryObject<Item> DUVET = item("duvet_de_collerette");
     public static final RegistryObject<Item> TENDON = item("tendon_abyssal");
     public static final RegistryObject<Item> MEMBRANE_FENDECUME = item("membrane_de_fendecume");
-    public static final RegistryObject<Item> VOILE = ITEMS.register("voile_de_traversee", () -> new RegolithItems.Sail(new Item.Properties().stacksTo(1)));
+    /** v2.24.0 - the sail set down like a banner: standing on a block, or hung on a wall. */
+    public static final RegistryObject<Block> VOILE_POSEE = BLOCKS.register("voile_de_traversee_posee",
+            () -> new dev.behemothmoon.farm.VoileDecoBlock(BlockBehaviour.Properties.of().mapColor(net.minecraft.world.level.material.MapColor.COLOR_PURPLE)
+                    .noCollission().strength(0.8F).sound(SoundType.WOOL).pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY), false));
+    public static final RegistryObject<Block> VOILE_MURALE = BLOCKS.register("voile_de_traversee_murale",
+            () -> new dev.behemothmoon.farm.VoileDecoBlock(BlockBehaviour.Properties.of().mapColor(net.minecraft.world.level.material.MapColor.COLOR_PURPLE)
+                    .noCollission().strength(0.8F).sound(SoundType.WOOL).pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)
+                    .lootFrom(VOILE_POSEE), true));
+    public static final RegistryObject<Item> VOILE = ITEMS.register("voile_de_traversee",
+            () -> new RegolithItems.Sail(VOILE_POSEE.get(), VOILE_MURALE.get(), new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> SIFFLET = ITEMS.register("sifflet_de_rappel", () -> new RegolithItems.Whistle(new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> HARNAIS = ITEMS.register("harnais_du_croissant", () -> new RegolithItems.Harness(new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> GRAPPIN = ITEMS.register("grappin_de_plongee", () -> new RegolithItems.Grapple(new Item.Properties().durability(128)));

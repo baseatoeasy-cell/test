@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "behemothmoon:block/voile_de_traversee_murale"
+    },
+    "facing=east": {
+      "model": "behemothmoon:block/voile_de_traversee_murale",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "behemothmoon:block/voile_de_traversee_murale",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "behemothmoon:block/voile_de_traversee_murale",
+      "y": 270
+    }
+  }
+}

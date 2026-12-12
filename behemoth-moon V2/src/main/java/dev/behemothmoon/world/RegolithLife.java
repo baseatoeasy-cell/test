@@ -39,6 +39,7 @@ public final class RegolithLife {
             return;
         }
         dawn(level);
+        caveCleanup(level);
         for (ServerPlayer player : level.players()) {
             if (player.isSpectator() || !level.getBiome(player.blockPosition()).is(Behemoon.REGOLITH_SEAS)) {
                 continue;
@@ -48,8 +49,12 @@ public final class RegolithLife {
             // the Behemoth's beasts (sheet 02: the trio at night only on the islands, the burrowers in the caves)
             // v2.22.1: the night's trio and the cave beasts get every other turn (Alexandre: no Stalker seen at night)
             boolean underground = player.getY() < level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, player.getBlockX(), player.getBlockZ()) - 8;
-            if ((night(level) || underground) && r.nextBoolean() && level.getDifficulty() != net.minecraft.world.Difficulty.PEACEFUL) {
+            if ((underground || night(level) && r.nextBoolean()) && level.getDifficulty() != net.minecraft.world.Difficulty.PEACEFUL) {
                 behemoths(level, player, r);
+                continue;
+            }
+            if (night(level) && r.nextInt(3) == 0) {
+                nightJellies(level, player, r); // v2.24.0: the luminous night
                 continue;
             }
             switch (r.nextInt(10)) {
@@ -224,6 +229,7 @@ public final class RegolithLife {
 
     /** Picore-lunes: 1 to 3 on the top of a tree's leaves of the islands, 12-40 blocks away; at most 8 around. */
     private static void picores(ServerLevel level, ServerPlayer p, RandomSource r) {
+        feeders(level, p, r);
         if (around(level, p.blockPosition(), "picore_lune", 48) >= 8) {
             return;
         }
@@ -248,6 +254,48 @@ public final class RegolithLife {
                 }
             }
             return;
+        }
+    }
+
+    /**
+     * v2.24.0 (Alexandre: a filled feeder, and no bird came) - a filled Mangeoire within 48 blocks of a player, with no
+     * Picore-lune within 24 blocks of it, draws one or two from the trees around: they appear out of the players' sight
+     * (more than 16 blocks from everyone), on leaves - or on the ground if there is no tree - within 24 blocks of it, and
+     * fly to it.
+     */
+    private static void feeders(ServerLevel level, ServerPlayer p, RandomSource r) {
+        var found = level.getPoiManager().findAll(h -> h.is(dev.behemothmoon.registry.RegolithFarm.MANGEOIRE_POI_KEY), q -> true,
+                p.blockPosition(), 48, net.minecraft.world.entity.ai.village.poi.PoiManager.Occupancy.ANY).toList();
+        for (BlockPos feeder : found) {
+            if (around(level, feeder, "picore_lune", 24) > 0) {
+                continue;
+            }
+            int n = 1 + r.nextInt(2);
+            for (int t = 0; t < 40 && n > 0; t++) {
+                int x = feeder.getX() + r.nextInt(41) - 20, z = feeder.getZ() + r.nextInt(41) - 20;
+                if (!level.isLoaded(new BlockPos(x, 0, z))) {
+                    continue;
+                }
+                int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z);
+                BlockPos q = new BlockPos(x, y, z);
+                BlockState under = level.getBlockState(q.below());
+                boolean leaves = under.is(BlockTags.LEAVES);
+                if (!level.getBlockState(q).isAir() || !level.getFluidState(q.below()).isEmpty() || !(leaves || t >= 24 && under.isFaceSturdy(level, q.below(), net.minecraft.core.Direction.UP))
+                        || Math.abs(y - feeder.getY()) > 16 || !seas(level, q)) {
+                    continue;
+                }
+                boolean seen = false;
+                for (ServerPlayer o : level.players()) {
+                    if (o.distanceToSqr(x + 0.5, y, z + 0.5) < 16 * 16) {
+                        seen = true;
+                        break;
+                    }
+                }
+                if (!seen && spawn(level, "picore_lune", x + 0.5, y, z + 0.5, r.nextFloat() * 360.0F, true) != null) {
+                    n--;
+                }
+            }
+            return; // one feeder a round
         }
     }
 
@@ -440,6 +488,34 @@ public final class RegolithLife {
         }
     }
 
+    /**
+     * v2.24.0 - the luminous night (Alexandre liked the idea): by night, a swarm of 4 to 7 Meduses-lanternes rises in
+     * open water (6 blocks deep or more) 16 to 40 blocks from a player at sea or on the shore, up to 12 within 48 blocks.
+     */
+    private static void nightJellies(ServerLevel level, ServerPlayer p, RandomSource r) {
+        if (around(level, p.blockPosition(), "meduse_lanterne", 48) >= 12) {
+            return;
+        }
+        for (int t = 0; t < 16; t++) {
+            BlockPos c = column(p, r, 16, 40);
+            if (!level.isLoaded(c) || !seas(level, c)) {
+                continue;
+            }
+            BlockPos top = seaTop(level, c.getX(), c.getZ());
+            if (top == null || depth(level, top) < 6) {
+                continue;
+            }
+            int n = 4 + r.nextInt(4);
+            for (int i = 0; i < n; i++) {
+                BlockPos q = top.offset(r.nextInt(7) - 3, -2 - r.nextInt(3), r.nextInt(7) - 3);
+                if (water(level, q) && water(level, q.above())) {
+                    spawn(level, "meduse_lanterne", q.getX() + 0.5, q.getY(), q.getZ() + 0.5, r.nextFloat() * 360.0F, false);
+                }
+            }
+            return;
+        }
+    }
+
     private static int aroundType(ServerLevel level, BlockPos at, EntityType<?> type, double r) {
         return level.getEntities(type, new net.minecraft.world.phys.AABB(at).inflate(r), e -> true).size();
     }
@@ -453,27 +529,7 @@ public final class RegolithLife {
     private static void behemoths(ServerLevel level, ServerPlayer p, RandomSource r) {
         boolean underground = p.getY() < level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, p.getBlockX(), p.getBlockZ()) - 8;
         if (underground) {
-            boolean deep = p.getY() < 0;
-            EntityType<?> type = deep ? dev.behemothmoon.registry.ModEntities.BEHEMOTH_DEEP_BURROWER.get() : dev.behemothmoon.registry.ModEntities.BEHEMOTH_BURROWER.get();
-            if (aroundType(level, p.blockPosition(), type, 64) >= (deep ? 1 : 3)) {
-                return;
-            }
-            for (int t = 0; t < 96; t++) {
-                BlockPos c = column(p, r, 10, 32).atY(p.getBlockY() + r.nextInt(17) - 8);
-                if (!seas(level, c) || !level.getBlockState(c).isAir()) {
-                    continue;
-                }
-                BlockPos q = c;
-                for (int d = 0; d < 10 && level.getBlockState(q.below()).getCollisionShape(level, q.below()).isEmpty(); d++) {
-                    q = q.below();
-                }
-                if (level.getBrightness(net.minecraft.world.level.LightLayer.SKY, q) > 0 || !level.getBlockState(q.below()).isFaceSturdy(level, q.below(), Direction.UP)
-                        || !level.getFluidState(q).isEmpty()) {
-                    continue;
-                }
-                mob(level, type, q, r);
-                return;
-            }
+            caves(level, p, r);
             return;
         }
         if (!night(level)) {
@@ -515,6 +571,151 @@ public final class RegolithLife {
                 }
             }
             return;
+        }
+    }
+
+    static final String CAVE_TAG = "behemothmoon_regolith_cave";
+
+    /**
+     * v2.24.0 (Alexandre: still nothing in the caves, by day or by night; all the Behemoth's beasts, without exception,
+     * must be there - since Thalven fell before the Chief of the Legions, the caves have become dangerous): by day and by
+     * night, in the caves of the Mers de Regolithe, every Behemoth beast of the mod comes - a pack of 2-3 Trackers, 1-2
+     * Burrowers, 2-4 burrower fragments, 2-3 Ravager minions, a Deep Burrower (more often below y 0), or rarely a
+     * Ravager with two minions. They appear 12 to 30 blocks off, on a cave floor (no sky light) that the player's own
+     * cave reaches (a search through the open air from the player: no more beasts lost in sealed pockets of rock), and
+     * come for the player. At most 8 around a player (one Ravager, one Deep Burrower); gone when no one is within 64.
+     */
+    private static void caves(ServerLevel level, ServerPlayer p, RandomSource r) {
+        java.util.List<net.minecraft.world.entity.Mob> near = level.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(48),
+                e -> e.isAlive() && e.getPersistentData().getBoolean(CAVE_TAG));
+        if (near.size() >= 8) {
+            return;
+        }
+        boolean deep = p.getY() < 0;
+        int roll = r.nextInt(100);
+        EntityType<?> type;
+        int n;
+        if (roll < 30) {
+            type = dev.behemothmoon.registry.ModEntities.BEHEMOTH_STALKER.get();
+            n = 2 + r.nextInt(2);
+        } else if (roll < 55) {
+            type = dev.behemothmoon.registry.ModEntities.BEHEMOTH_BURROWER.get();
+            n = 1 + r.nextInt(2);
+        } else if (roll < 70) {
+            type = dev.behemothmoon.registry.ModEntities.BEHEMOTH_BURROWER_FRAGMENT.get();
+            n = 2 + r.nextInt(3);
+        } else if (roll < 82) {
+            type = dev.behemothmoon.registry.ModEntities.BEHEMOTH_RAVAGER_MINION.get();
+            n = 2 + r.nextInt(2);
+        } else if (roll < (deep ? 97 : 92)) {
+            type = dev.behemothmoon.registry.ModEntities.BEHEMOTH_DEEP_BURROWER.get();
+            n = 1;
+        } else {
+            type = dev.behemothmoon.registry.ModEntities.BEHEMOTH_RAVAGER.get();
+            n = 1;
+        }
+        EntityType<?> chosen = type;
+        boolean single = type == dev.behemothmoon.registry.ModEntities.BEHEMOTH_RAVAGER.get() || type == dev.behemothmoon.registry.ModEntities.BEHEMOTH_DEEP_BURROWER.get();
+        if (single && near.stream().anyMatch(e -> e.getType() == chosen)) {
+            return;
+        }
+        java.util.List<BlockPos> spots = caveFloors(level, p, 12, 30);
+        if (spots.isEmpty()) {
+            return;
+        }
+        BlockPos at = spots.get(r.nextInt(spots.size()));
+        n = Math.min(n, 8 - near.size());
+        for (int i = 0; i < n; i++) {
+            BlockPos q = i == 0 ? at : spots.get(r.nextInt(spots.size()));
+            if (i > 0 && q.distSqr(at) > 36) {
+                // the pack keeps together: the nearest other floor to the first one
+                BlockPos best = null;
+                double bd = Double.MAX_VALUE;
+                for (int k = 0; k < 12; k++) {
+                    BlockPos o = spots.get(r.nextInt(spots.size()));
+                    double d = o.distSqr(at);
+                    if (d < bd && d > 0) {
+                        bd = d;
+                        best = o;
+                    }
+                }
+                q = best != null && bd <= 64 ? best : at;
+            }
+            cave(level, p, type, q, r);
+        }
+        if (type == dev.behemothmoon.registry.ModEntities.BEHEMOTH_RAVAGER.get()) {
+            for (int i = 0; i < 2; i++) {
+                cave(level, p, dev.behemothmoon.registry.ModEntities.BEHEMOTH_RAVAGER_MINION.get(), at, r);
+            }
+        }
+    }
+
+    private static void cave(ServerLevel level, ServerPlayer p, EntityType<?> type, BlockPos q, RandomSource r) {
+        var mob = mob(level, type, q, r);
+        if (mob != null) {
+            mob.getPersistentData().putBoolean(CAVE_TAG, true);
+            mob.setPersistenceRequired();
+            if (!p.isCreative() && !p.isSpectator()) {
+                mob.setTarget(p);
+            }
+        }
+    }
+
+    /**
+     * The cave floors the player's own cave reaches: a search through the open, dry air from the player's feet (at most
+     * 6 000 blocks, 32 around), keeping the dark floors (no sky light, a sturdy block below, 3 blocks of air above)
+     * between min and max blocks from the player.
+     */
+    static java.util.List<BlockPos> caveFloors(ServerLevel level, ServerPlayer p, int min, int max) {
+        java.util.List<BlockPos> out = new java.util.ArrayList<>();
+        BlockPos start = p.blockPosition();
+        java.util.ArrayDeque<BlockPos> queue = new java.util.ArrayDeque<>();
+        java.util.Set<Long> seen = new java.util.HashSet<>();
+        queue.add(start);
+        seen.add(start.asLong());
+        while (!queue.isEmpty() && seen.size() < 6000) {
+            BlockPos c = queue.poll();
+            double d2 = c.distSqr(start);
+            if (d2 >= min * min && d2 <= max * max && level.getBlockState(c.below()).isFaceSturdy(level, c.below(), Direction.UP)
+                    && open(level, c.above()) && open(level, c.above(2)) && level.getBrightness(net.minecraft.world.level.LightLayer.SKY, c) == 0) {
+                out.add(c);
+            }
+            for (Direction dir : Direction.values()) {
+                BlockPos o = c.relative(dir);
+                if (Math.abs(o.getX() - start.getX()) > max + 2 || Math.abs(o.getZ() - start.getZ()) > max + 2 || Math.abs(o.getY() - start.getY()) > 20
+                        || !seen.add(o.asLong()) || !level.isLoaded(o) || !open(level, o)) {
+                    continue;
+                }
+                queue.add(o);
+            }
+        }
+        return out;
+    }
+
+    /** For the CI: how many cave floors a player's cave reaches, 12 to 30 blocks off. */
+    public static int caveFloorsCount(ServerLevel level, ServerPlayer p) {
+        return caveFloors(level, p, 12, 30).size();
+    }
+
+    private static boolean open(ServerLevel level, BlockPos q) {
+        return level.getBlockState(q).getCollisionShape(level, q).isEmpty() && level.getFluidState(q).isEmpty();
+    }
+
+    /** v2.24.0 - the cave beasts no player is within 64 blocks of are gone. */
+    private static void caveCleanup(ServerLevel level) {
+        for (ServerPlayer p : level.players()) {
+            for (var e : level.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(160), e -> e.getPersistentData().getBoolean(CAVE_TAG))) {
+                boolean near = false;
+                for (ServerPlayer o : level.players()) {
+                    if (o.distanceToSqr(e) < 64 * 64) {
+                        near = true;
+                        break;
+                    }
+                }
+                if (!near) {
+                    e.discard();
+                }
+            }
         }
     }
 

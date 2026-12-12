@@ -168,7 +168,8 @@ KINDS = {
         "ambient": ("Loup des îles hurle", "Isle Wolf howls", own("creature/loup/howl1", "creature/loup/howl2", volume=0.7, att=48)),
         "growl": ("Loup des îles gronde", "Isle Wolf growls", own("creature/loup/growl1", "creature/loup/growl2", volume=0.9, att=16)),
         "bite": ("Morsure", "Bite", mc(*rng("mob/ravager/bite", 1, 3), volume=0.8, pitch=1.4)),
-        "leap": ("Loup des îles bondit", "Isle Wolf leaps", mc(*rng("entity/player/attack/sweep", 1, 5), volume=0.4, pitch=0.8)),
+        # v2.24.0 (Alexandre: the leap sounded like a blow struck) - a huff as it springs, not the player's sword sweep
+        "leap": ("Loup des îles bondit", "Isle Wolf leaps", mc(*rng("mob/horse/breathe", 1, 3), volume=0.55, pitch=1.35)),
         "step": ("Pas feutrés", "Padded steps", mc(*rng("mob/wolf/step", 1, 5), volume=0.25, pitch=0.85)),
         "hurt": ("Loup des îles blessé", "Isle Wolf hurts", mc(*rng("mob/wolf/hurt", 1, 3), volume=0.9, pitch=0.75)),
         "death": ("Loup des îles meurt", "Isle Wolf dies", mc("mob/wolf/death", volume=1.0, pitch=0.7)),

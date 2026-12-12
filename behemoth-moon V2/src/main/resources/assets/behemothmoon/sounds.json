@@ -2444,29 +2444,19 @@
     "subtitle": "subtitles.behemothmoon.creature.loup_des_iles.leap",
     "sounds": [
       {
-        "name": "minecraft:entity/player/attack/sweep1",
-        "volume": 0.4,
-        "pitch": 0.8
+        "name": "minecraft:mob/horse/breathe1",
+        "volume": 0.55,
+        "pitch": 1.35
       },
       {
-        "name": "minecraft:entity/player/attack/sweep2",
-        "volume": 0.4,
-        "pitch": 0.8
+        "name": "minecraft:mob/horse/breathe2",
+        "volume": 0.55,
+        "pitch": 1.35
       },
       {
-        "name": "minecraft:entity/player/attack/sweep3",
-        "volume": 0.4,
-        "pitch": 0.8
-      },
-      {
-        "name": "minecraft:entity/player/attack/sweep4",
-        "volume": 0.4,
-        "pitch": 0.8
-      },
-      {
-        "name": "minecraft:entity/player/attack/sweep5",
-        "volume": 0.4,
-        "pitch": 0.8
+        "name": "minecraft:mob/horse/breathe3",
+        "volume": 0.55,
+        "pitch": 1.35
       }
     ]
   },

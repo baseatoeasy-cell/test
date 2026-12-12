@@ -94,13 +94,19 @@ public final class RegolithBrain {
                 targets.addGoal(2, new NearestAttackableTargetGoal<>(m, Player.class, 10, false, false,
                         p -> p.isInWater() && p.distanceTo(m) < 24.0F));
             }
-            case "meduse_lanterne" -> goals.addGoal(3, new JellyGoal(m));
+            case "meduse_lanterne" -> {
+                goals.addGoal(2, new NightSwarmGoal(m)); // v2.24.0: the luminous night
+                goals.addGoal(3, new JellyGoal(m));
+            }
             case "voilier_des_brisants" -> {
                 goals.addGoal(3, new VoilierGoal(m));
                 // v2.22.1 (Alexandre: the sea must live) - by day it hunts the Fusants
                 goals.addGoal(4, new SeaHuntGoal(m, java.util.Set.of("fusant_amethyste"), 16.0, 9.0, 1.6, 600, 1200));
             }
-            case "fusant_amethyste" -> goals.addGoal(4, new WakeGoal(m));
+            case "fusant_amethyste" -> {
+                goals.addGoal(3, new UnderSwarmGoal(m)); // v2.24.0: by night, under the glowing Meduses
+                goals.addGoal(4, new WakeGoal(m));
+            }
             case "pelerin_du_croissant" -> goals.addGoal(1, new PelerinGoal(m));
             case "rosace_des_tombants" -> goals.addGoal(1, new RosaceGoal(m));
             default -> {
@@ -1501,6 +1507,134 @@ public final class RegolithBrain {
         }
     }
 
+    // ------------------------------------------------------------------ the luminous night (v2.24.0)
+
+    /**
+     * By night the Meduses-lanternes rise together just under the surface, drift as one swarm (each keeps near the
+     * swarm's middle, 1.5 to 3 blocks down) and glow: points of light around them. The Fusants gather under them and
+     * the Pelerin comes up to feed on them.
+     */
+    static final class NightSwarmGoal extends Goal {
+        private final BehemoonCreature m;
+        private Vec3 to;
+        private long nextPick;
+
+        NightSwarmGoal(BehemoonCreature m) {
+            this.m = m;
+            setFlags(EnumSet.of(Flag.MOVE));
+        }
+
+        @Override
+        public boolean canUse() {
+            return CreatureBrain.night(m.level()) && m.isInWater() && !m.fleeing && !m.busy() && Math.floorMod(m.level().getGameTime() - m.getId(), 20L) < 2;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return CreatureBrain.night(m.level()) && m.isInWater() && !m.fleeing;
+        }
+
+        @Override
+        public void start() {
+            to = null;
+            nextPick = 0;
+        }
+
+        @Override
+        public boolean requiresUpdateEveryTick() {
+            return true;
+        }
+
+        @Override
+        public void tick() {
+            long now = m.level().getGameTime();
+            if (to == null || now >= nextPick || m.position().distanceTo(to) < 0.8) {
+                double s = surface(m.level(), m.position());
+                if (Double.isNaN(s)) {
+                    return;
+                }
+                Vec3 c = m.position();
+                int n = 1;
+                for (BehemoonCreature o : m.level().getEntitiesOfClass(BehemoonCreature.class, m.getBoundingBox().inflate(12.0),
+                        e -> e != m && e.isAlive() && e.baseSpecies().id.equals("meduse_lanterne"))) {
+                    c = c.add(o.position());
+                    n++;
+                }
+                c = c.scale(1.0 / n);
+                double ox = (m.getRandom().nextDouble() - 0.5) * 6.0, oz = (m.getRandom().nextDouble() - 0.5) * 6.0;
+                double depth = 1.5 + (Math.floorMod(m.getId(), 4)) * 0.5;
+                to = new Vec3(c.x + ox, s - depth, c.z + oz);
+                if (!water(m.level(), BlockPos.containing(to))) {
+                    to = new Vec3(m.getX(), s - depth, m.getZ());
+                }
+                nextPick = now + 60 + m.getRandom().nextInt(80);
+            }
+            m.steer(to, 0.9, 3.0F);
+            if (m.level() instanceof net.minecraft.server.level.ServerLevel level && Math.floorMod(now - m.getId(), 6L) == 0) {
+                level.sendParticles(ParticleTypes.GLOW, m.getX(), m.getY() + m.getBbHeight() * 0.6, m.getZ(), 1, 0.35, 0.3, 0.35, 0.0);
+                if (m.getRandom().nextInt(3) == 0) {
+                    level.sendParticles(new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(0.78F, 0.62F, 1.0F), 0.9F),
+                            m.getX(), m.getY() + m.getBbHeight() * 0.4, m.getZ(), 2, 0.5, 0.4, 0.5, 0.0);
+                }
+            }
+        }
+    }
+
+    /** By night the Fusants gather 2 to 3 blocks under the nearest glowing Meduse within 24 blocks. */
+    static final class UnderSwarmGoal extends Goal {
+        private final BehemoonCreature m;
+        private BehemoonCreature jelly;
+
+        UnderSwarmGoal(BehemoonCreature m) {
+            this.m = m;
+            setFlags(EnumSet.of(Flag.MOVE));
+        }
+
+        @Override
+        public boolean canUse() {
+            if (!CreatureBrain.night(m.level()) || !m.isInWater() || m.fleeing || Math.floorMod(m.level().getGameTime() - m.getId(), 20L) >= 2) {
+                return false;
+            }
+            BehemoonCreature best = null;
+            double bd = Double.MAX_VALUE;
+            for (BehemoonCreature o : m.level().getEntitiesOfClass(BehemoonCreature.class, m.getBoundingBox().inflate(24.0, 16.0, 24.0),
+                    e -> e.isAlive() && e.isInWater() && e.baseSpecies().id.equals("meduse_lanterne"))) {
+                double d = o.distanceToSqr(m);
+                if (d < bd) {
+                    bd = d;
+                    best = o;
+                }
+            }
+            jelly = best;
+            return best != null;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return jelly != null && jelly.isAlive() && CreatureBrain.night(m.level()) && m.isInWater() && !m.fleeing && jelly.distanceToSqr(m) < 32 * 32;
+        }
+
+        @Override
+        public void stop() {
+            jelly = null;
+        }
+
+        @Override
+        public boolean requiresUpdateEveryTick() {
+            return true;
+        }
+
+        @Override
+        public void tick() {
+            if (m.level().getGameTime() % 10 >= 2) {
+                return;
+            }
+            double a = (m.getId() % 7) * 0.9 + m.level().getGameTime() * 0.01;
+            Vec3 p = jelly.position().add(Math.cos(a) * 1.8, -2.0 - (m.getId() % 3) * 0.5, Math.sin(a) * 1.8);
+            m.getNavigation().moveTo(p.x, p.y, p.z, m.walkModifier() * 1.2);
+        }
+    }
+
     // ------------------------------------------------------------------ Pelerin du Croissant
 
     /** croisiere -> remontee -> veille-surface -> souffle -> sillage -> plongeon, again; evitement for a boat ahead. */
@@ -1616,10 +1750,13 @@ public final class RegolithBrain {
                     }
                     if (now >= nextMeal && !m.busy() && now % 20 < 2) {
                         // v2.22.1 - it feeds: a Meduse (often) or a Voilier (sometimes) within 28 blocks
-                        List<BehemoonCreature> food = m.level().getEntitiesOfClass(BehemoonCreature.class, m.getBoundingBox().inflate(28.0, 12.0, 28.0),
+                        // v2.24.0 - by night it comes up to the glowing swarms: Meduses only, from 40 blocks, more often
+                        boolean nightFeed = CreatureBrain.night(m.level());
+                        double reach = nightFeed ? 40.0 : 28.0;
+                        List<BehemoonCreature> food = m.level().getEntitiesOfClass(BehemoonCreature.class, m.getBoundingBox().inflate(reach, nightFeed ? 20.0 : 12.0, reach),
                                 e -> e.isAlive() && e.isInWater() && !e.hasCustomName()
-                                        && (e.baseSpecies().id.equals("meduse_lanterne") || e.baseSpecies().id.equals("voilier_des_brisants")));
-                        nextMeal = now + 400 + m.getRandom().nextInt(600);
+                                        && (e.baseSpecies().id.equals("meduse_lanterne") || !nightFeed && e.baseSpecies().id.equals("voilier_des_brisants")));
+                        nextMeal = now + (nightFeed ? 200 + m.getRandom().nextInt(300) : 400 + m.getRandom().nextInt(600));
                         if (!food.isEmpty()) {
                             food.sort(java.util.Comparator.comparingDouble(e -> e.distanceToSqr(m) * (e.baseSpecies().id.equals("meduse_lanterne") ? 1.0 : 2.5)));
                             meal = food.get(0);

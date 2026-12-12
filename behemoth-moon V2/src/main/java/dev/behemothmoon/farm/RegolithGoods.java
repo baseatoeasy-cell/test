@@ -274,8 +274,16 @@ public final class RegolithGoods {
         ItemStack held = player.getItemInHand(hand);
         boolean client = m.level().isClientSide;
         if (m.owner == null) {
-            if (!rawFish(held) || !player.isShiftKeyDown() || m.getTarget() != null) {
+            // v2.24.0 (Alexandre: fish given, nothing happened) - crouching is no longer needed, only a wolf that is not
+            // after you; an angry one turns the fish down and says so
+            if (!rawFish(held)) {
                 return null;
+            }
+            if (m.getTarget() == player || m.hunting == player) {
+                if (!client) {
+                    player.displayClientMessage(Component.translatable("behemothmoon.wolf.angry").withStyle(s -> s.withColor(0xC9A0FF)), true);
+                }
+                return InteractionResult.sidedSuccess(client);
             }
             if (client) {
                 return InteractionResult.SUCCESS;
@@ -465,10 +473,20 @@ public final class RegolithGoods {
 
     // ================================================================ the Picore-lune's food
 
-    /** The nearest filled Mangeoire within 8 blocks, else a ripe Seigle not pecked lately; null if none. */
+    /**
+     * The nearest filled Mangeoire (v2.24.0: within 24 blocks - Alexandre: a filled feeder drew no bird; it flies there),
+     * else a ripe Seigle within 8 blocks not pecked lately; null if none.
+     */
     public static BlockPos food(BehemoonCreature m) {
         ServerLevel level = (ServerLevel) m.level();
         BlockPos at = m.blockPosition();
+        var feeder = level.getPoiManager().findClosest(h -> h.is(RegolithFarm.MANGEOIRE_POI_KEY), p -> {
+            BlockState st = level.getBlockState(p);
+            return st.getBlock() instanceof MangeoireBlock && st.getValue(MangeoireBlock.GRAINS) > 0 && level.getBlockState(p.above()).isAir();
+        }, at, 24, net.minecraft.world.entity.ai.village.poi.PoiManager.Occupancy.ANY);
+        if (feeder.isPresent()) {
+            return feeder.get();
+        }
         BlockPos best = null, ear = null;
         double bd = Double.MAX_VALUE, be = Double.MAX_VALUE;
         long now = level.getGameTime();

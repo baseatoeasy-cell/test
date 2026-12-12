@@ -296,7 +296,7 @@ public class ChroniclesScreen extends Screen {
             default -> {
                 int paragraphs = switch (c) {
                     case WATCHERS -> 2;
-                    case CRESCENT -> 4;
+                    case CRESCENT -> 5; // v2.24.0: the caves since Thalven fell
                     case BEHEMOON -> 5; // v2.12.0: under the lands (stones, ores, caves, woods, boats)
                     case SELENIENS -> 5; // v2.18.0: the Vale's wildlife; v2.20.0: living in the Vale
                     default -> 3;
