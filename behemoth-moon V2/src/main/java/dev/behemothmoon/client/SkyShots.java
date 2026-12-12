@@ -1531,7 +1531,7 @@ public final class SkyShots {
                         }
                     }
                     log("regolith cave (" + (kk * 45) + " s, day): " + n + ", " + targeting + " after the player, player at y " + (int) p.getY()
-                            + ", hurt " + HEARD.entrySet().stream().filter(e -> e.getKey().contains("player hurt")).map(java.util.Map.Entry::getValue).reduce(0, Integer::sum));
+                            + ", hurt " + HEARD.entrySet().stream().filter(e -> e.getKey().contains("player hurt by behemoth_")).map(e -> e.getKey().trim() + "=" + e.getValue()).toList());
                 });
                 return kk == 1 ? 900 : 1;
             });
@@ -1681,6 +1681,12 @@ public final class SkyShots {
             HEARD.merge("  hurt " + c.species().id + " by " + event.getSource().getMsgId(), 1, Integer::sum);
         }
         // v2.22.0 - who hurts the tester (the Regolithe's fights)
+        if (listening && event.getEntity() instanceof net.minecraft.world.entity.player.Player && !event.getEntity().level().isClientSide
+                && event.getSource().getEntity() instanceof net.minecraft.world.entity.Mob attacker && !(attacker instanceof dev.behemothmoon.creature.BehemoonCreature)
+                && net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKey(attacker.getType()).getPath().startsWith("behemoth_")) {
+            // v2.24.0: the Behemoth's beasts too
+            HEARD.merge("  player hurt by " + net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKey(attacker.getType()).getPath(), 1, Integer::sum);
+        }
         if (listening && event.getEntity() instanceof net.minecraft.world.entity.player.Player && !event.getEntity().level().isClientSide
                 && event.getSource().getEntity() instanceof dev.behemothmoon.creature.BehemoonCreature c) {
             HEARD.merge("  player hurt by " + c.species().id + String.format(" (%.1f)", event.getAmount()), 1, Integer::sum);

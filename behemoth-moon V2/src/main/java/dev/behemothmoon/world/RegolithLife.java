@@ -641,17 +641,35 @@ public final class RegolithLife {
                 }
                 q = best != null && bd <= 64 ? best : at;
             }
-            cave(level, p, type, q, r);
+            cave(level, p, type, q, r, spots);
         }
         if (type == dev.behemothmoon.registry.ModEntities.BEHEMOTH_RAVAGER.get()) {
             for (int i = 0; i < 2; i++) {
-                cave(level, p, dev.behemothmoon.registry.ModEntities.BEHEMOTH_RAVAGER_MINION.get(), at, r);
+                cave(level, p, dev.behemothmoon.registry.ModEntities.BEHEMOTH_RAVAGER_MINION.get(), at, r, spots);
             }
         }
     }
 
-    private static void cave(ServerLevel level, ServerPlayer p, EntityType<?> type, BlockPos q, RandomSource r) {
-        var mob = mob(level, type, q, r);
+    /** One beast on the floor q - or, if its body does not fit there (CI: packs came short), on another floor nearby. */
+    private static void cave(ServerLevel level, ServerPlayer p, EntityType<?> type, BlockPos q, RandomSource r, java.util.List<BlockPos> spots) {
+        net.minecraft.world.entity.Mob mob = null;
+        for (int t = 0; t < 6 && mob == null; t++) {
+            BlockPos at = q;
+            if (t > 0) {
+                BlockPos best = null;
+                double bd = Double.MAX_VALUE;
+                for (int k = 0; k < 10; k++) {
+                    BlockPos o = spots.get(r.nextInt(spots.size()));
+                    double d = o.distSqr(q);
+                    if (d < bd) {
+                        bd = d;
+                        best = o;
+                    }
+                }
+                at = best;
+            }
+            mob = mob(level, type, at, r);
+        }
         if (mob != null) {
             mob.getPersistentData().putBoolean(CAVE_TAG, true);
             mob.setPersistenceRequired();
