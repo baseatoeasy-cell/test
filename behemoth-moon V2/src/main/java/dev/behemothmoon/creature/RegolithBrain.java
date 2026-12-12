@@ -313,6 +313,16 @@ public final class RegolithBrain {
                 food = null;
                 return to != null;
             }
+            if (!m.busy() && m.onGround() && m.level().getBlockState(m.blockPosition()).getBlock() instanceof dev.behemothmoon.farm.MangeoireBlock) {
+                // v2.24.1 (CI: fed, they stayed on the Mangeoire and slid into its tray) - off the feeder once fed
+                food = null;
+                to = perch(12, null);
+                if (to == null) {
+                    to = ground();
+                }
+                toLeaves = to != null && CreatureBrain.leaves(m.level().getBlockState(BlockPos.containing(to).below()));
+                return to != null;
+            }
             if (m.busy() || now < next) {
                 return false;
             }
@@ -528,6 +538,25 @@ public final class RegolithBrain {
                             phaseStart = now;
                             pecked = false;
                             m.play("picore", false);
+                        } else if (rim >= 0) {
+                            // fed: it leaves the rim at once for a perch (v2.24.1)
+                            releaseRim();
+                            food = null;
+                            Vec3 away = perch(12, null);
+                            if (away == null) {
+                                away = ground();
+                            }
+                            if (away == null) {
+                                phase = 5;
+                            } else {
+                                to = away;
+                                toLeaves = CreatureBrain.leaves(m.level().getBlockState(BlockPos.containing(to).below()));
+                                phase = 0;
+                                ticks = 0;
+                                phaseStart = now;
+                                m.play("decollage", false);
+                                m.faceYaw(m.yawTo(to), 180.0F);
+                            }
                         } else {
                             phase = 5;
                         }
