@@ -44,7 +44,7 @@ public final class ScarletFarm {
     public static final RegistryObject<net.minecraft.world.item.crafting.RecipeType<dev.behemothmoon.farm.Fumoir.FumageRecipe>> FUMAGE =
             RECIPE_TYPES.register("fumage", () -> net.minecraft.world.item.crafting.RecipeType.simple(new net.minecraft.resources.ResourceLocation(BehemothMoon.MOD_ID, "fumage")));
     public static final RegistryObject<net.minecraft.world.item.crafting.RecipeSerializer<dev.behemothmoon.farm.Fumoir.FumageRecipe>> FUMAGE_SERIALIZER =
-            SERIALIZERS.register("fumage", () -> new net.minecraft.world.item.crafting.SimpleCookingSerializer<>(dev.behemothmoon.farm.Fumoir.FumageRecipe::new, 200));
+            SERIALIZERS.register("fumage", dev.behemothmoon.farm.Fumoir.FumageSerializer::new);
 
     private static net.minecraft.world.level.block.state.BlockBehaviour.Properties rock() {
         return net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().mapColor(net.minecraft.world.level.material.MapColor.COLOR_BLACK)

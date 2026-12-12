@@ -137,6 +137,54 @@ public final class Fumoir {
         public ItemStack getToastSymbol() {
             return new ItemStack(ScarletFarm.FUMOIR_ITEM.get());
         }
+
+        void write(net.minecraft.network.FriendlyByteBuf buf) {
+            buf.writeUtf(group);
+            buf.writeEnum(category());
+            ingredient.toNetwork(buf);
+            buf.writeItem(result);
+            buf.writeFloat(experience);
+            buf.writeVarInt(cookingTime);
+        }
+    }
+
+    /** The "fumage" recipes' reader (the game's cooking serializer is closed to mods in 1.20.1). */
+    public static class FumageSerializer implements net.minecraft.world.item.crafting.RecipeSerializer<FumageRecipe> {
+        @Override
+        public FumageRecipe fromJson(ResourceLocation id, com.google.gson.JsonObject json) {
+            String group = net.minecraft.util.GsonHelper.getAsString(json, "group", "");
+            CookingBookCategory cat = CookingBookCategory.CODEC.byName(net.minecraft.util.GsonHelper.getAsString(json, "category", null), CookingBookCategory.FOOD);
+            com.google.gson.JsonElement in = net.minecraft.util.GsonHelper.isArrayNode(json, "ingredient")
+                    ? net.minecraft.util.GsonHelper.getAsJsonArray(json, "ingredient") : net.minecraft.util.GsonHelper.getAsJsonObject(json, "ingredient");
+            Ingredient ingredient = Ingredient.fromJson(in);
+            ItemStack out;
+            if (json.get("result").isJsonObject()) {
+                out = net.minecraft.world.item.crafting.ShapedRecipe.itemStackFromJson(net.minecraft.util.GsonHelper.getAsJsonObject(json, "result"));
+            } else {
+                String r = net.minecraft.util.GsonHelper.getAsString(json, "result");
+                out = new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(new ResourceLocation(r))
+                        .orElseThrow(() -> new IllegalStateException("Item: " + r + " does not exist")));
+            }
+            float xp = net.minecraft.util.GsonHelper.getAsFloat(json, "experience", 0.0F);
+            int time = net.minecraft.util.GsonHelper.getAsInt(json, "cookingtime", 200);
+            return new FumageRecipe(id, group, cat, ingredient, out, xp, time);
+        }
+
+        @Override
+        public FumageRecipe fromNetwork(ResourceLocation id, net.minecraft.network.FriendlyByteBuf buf) {
+            String group = buf.readUtf();
+            CookingBookCategory cat = buf.readEnum(CookingBookCategory.class);
+            Ingredient ingredient = Ingredient.fromNetwork(buf);
+            ItemStack out = buf.readItem();
+            float xp = buf.readFloat();
+            int time = buf.readVarInt();
+            return new FumageRecipe(id, group, cat, ingredient, out, xp, time);
+        }
+
+        @Override
+        public void toNetwork(net.minecraft.network.FriendlyByteBuf buf, FumageRecipe recipe) {
+            recipe.write(buf);
+        }
     }
 
     /** The fuel: a vitrified slag burns only in the fumoir (200 ticks), nowhere else. */
