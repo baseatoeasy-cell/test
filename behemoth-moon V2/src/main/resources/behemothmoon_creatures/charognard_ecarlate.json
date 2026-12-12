@@ -1,0 +1,72 @@
+{
+  "width": 0.9,
+  "height": 1.2,
+  "health": 24,
+  "speed": 0.25,
+  "armor": 2,
+  "xp": [
+    2,
+    4
+  ],
+  "category": "ambient",
+  "yaw": -90,
+  "fire_immune": true,
+  "idle": "charognard.repos",
+  "walk": "charognard.repos",
+  "walk_speed": 0.6,
+  "behavior": {
+    "persistent": true,
+    "scavenger": true,
+    "move": "perch"
+  },
+  "sheet": "Charognard ecarlate V01: follows the Legion's patrols and the great predators from afar, circles over a fight, lands by the remains and pecks the bones (0.63, 1.29, 1.92 s)",
+  "model": "charognard_ecarlate",
+  "clips": {
+    "charognard.atterrissage": 2.5833,
+    "charognard.battement": 0.8333,
+    "charognard.decollage": 2.4583,
+    "charognard.picore": 2.6667,
+    "charognard.plane": 2.5833,
+    "charognard.repos": 2.7917,
+    "charognard.virage_d": 2.4583,
+    "charognard.virage_g": 2.4583
+  },
+  "sounds": {
+    "events": {
+      "ambient": "behemothmoon:creature.charognard_ecarlate.ambient",
+      "wings": "behemothmoon:creature.charognard_ecarlate.wings",
+      "peck": "behemothmoon:creature.charognard_ecarlate.peck",
+      "hurt": "behemothmoon:creature.charognard_ecarlate.hurt",
+      "death": "behemothmoon:creature.charognard_ecarlate.death"
+    },
+    "clips": {
+      "charognard.picore": [
+        [
+          0.63,
+          "peck"
+        ],
+        [
+          1.29,
+          "peck"
+        ],
+        [
+          1.92,
+          "peck"
+        ]
+      ],
+      "charognard.decollage": [
+        [
+          0.3,
+          "wings"
+        ]
+      ],
+      "charognard.atterrissage": [
+        [
+          0.4,
+          "wings"
+        ]
+      ]
+    },
+    "interval": 500
+  }
+}

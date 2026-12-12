@@ -1,0 +1,79 @@
+{
+  "width": 0.9,
+  "height": 0.5,
+  "health": 30,
+  "speed": 0.2,
+  "armor": 6,
+  "xp": [
+    2,
+    4
+  ],
+  "category": "creature",
+  "yaw": -90,
+  "fire_immune": true,
+  "idle": "detritivore.repos",
+  "walk": "detritivore.marche_lente",
+  "walk_speed": 0.6,
+  "behavior": {
+    "persistent": true,
+    "detritivore": true,
+    "actions": [
+      {
+        "seq": [
+          "detritivore.fouille"
+        ],
+        "weight": 3
+      },
+      {
+        "seq": [
+          "detritivore.repos*"
+        ],
+        "hold": [
+          3,
+          8
+        ],
+        "weight": 2
+      }
+    ]
+  },
+  "sheet": "Detritivore volcanique V01: under the scorched slabs and around the volcanic sites; digs through the remains; buries itself when in danger, only its eyes showing",
+  "model": "detritivore_volcanique",
+  "clips": {
+    "detritivore.emergence": 2.0833,
+    "detritivore.enfouissement": 2.25,
+    "detritivore.fouille": 2.4167,
+    "detritivore.marche_lente": 1.0417,
+    "detritivore.repos": 2.5,
+    "detritivore.surveillance": 1.9167
+  },
+  "sounds": {
+    "events": {
+      "ambient": "behemothmoon:creature.detritivore_volcanique.ambient",
+      "dig": "behemothmoon:creature.detritivore_volcanique.dig",
+      "step": "behemothmoon:creature.detritivore_volcanique.step",
+      "hurt": "behemothmoon:creature.detritivore_volcanique.hurt",
+      "death": "behemothmoon:creature.detritivore_volcanique.death"
+    },
+    "clips": {
+      "detritivore.fouille": [
+        [
+          0.5,
+          "dig"
+        ]
+      ],
+      "detritivore.enfouissement": [
+        [
+          0.2,
+          "dig"
+        ]
+      ],
+      "detritivore.emergence": [
+        [
+          0.2,
+          "dig"
+        ]
+      ]
+    },
+    "interval": 900
+  }
+}

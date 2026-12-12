@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "tip=false": {
+      "model": "behemothmoon:block/liane_ecarlate"
+    },
+    "tip=true": {
+      "model": "behemothmoon:block/liane_ecarlate_tip"
+    }
+  }
+}

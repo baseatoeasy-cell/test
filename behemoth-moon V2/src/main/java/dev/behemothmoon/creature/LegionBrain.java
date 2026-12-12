@@ -84,6 +84,19 @@ public final class LegionBrain {
         }
     }
 
+    /**
+     * v2.25.1 - the region's wild hunters (Fauchecendre, Tarantule, Mosasaure, Lava Golem) and the Prionosuchus that
+     * bites back: the same fight as the Legion's (their attacks in the species file), not its faction.
+     */
+    public static void installPredator(BehemoonCreature m, GoalSelector goals, GoalSelector targets) {
+        JsonObject b = m.baseSpecies().behavior;
+        goals.addGoal(1, new FightGoal(m));
+        targets.addGoal(1, new StruckGoal(m));
+        if (!b.has("vibration") && !b.has("golem") && !b.has("shore")) {
+            targets.addGoal(2, new SightGoal(m));
+        }
+    }
+
     static float f(JsonObject o, String k, float d) {
         return o != null && o.has(k) ? o.get(k).getAsFloat() : d;
     }
@@ -227,7 +240,7 @@ public final class LegionBrain {
                 return false;
             }
             Player p = seen(m, f(m.baseSpecies().behavior, "detect", 16.0F));
-            if (p == null) {
+            if (p == null || m.swimmer() && !p.isInWater() || ScarletFauna.dormant(m)) {
                 return false;
             }
             m.setTarget(p);
@@ -280,6 +293,7 @@ public final class LegionBrain {
         private long blinkReady;
         private Vec3 blinkTo;
         private long repath;
+        private boolean frozen;
 
         FightGoal(BehemoonCreature m) {
             this.m = m;
@@ -293,13 +307,13 @@ public final class LegionBrain {
         @Override
         public boolean canUse() {
             LivingEntity t = m.getTarget();
-            return t != null && t.isAlive() && foe(m, t) && !m.sitting;
+            return t != null && t.isAlive() && foe(m, t) && !m.sitting && !ScarletFauna.dormant(m) && (!m.swimmer() || t.isInWater());
         }
 
         @Override
         public boolean canContinueToUse() {
             LivingEntity t = m.getTarget();
-            boolean on = t != null && t.isAlive() && foe(m, t) && t.distanceToSqr(m) < 40.0 * 40.0;
+            boolean on = t != null && t.isAlive() && foe(m, t) && t.distanceToSqr(m) < 40.0 * 40.0 && !ScarletFauna.dormant(m) && (!m.swimmer() || t.isInWater());
             return on || cur != null;
         }
 
@@ -603,6 +617,18 @@ public final class LegionBrain {
             if (s.root(curClip) != null && !cur.has("charge")) {
                 rootTravel(time, false);
             }
+            if (cur.has("lunge") && !blocked) {
+                // v2.25.1 - the leap carries the body (the clip stays in place): Fauchecendre, Tarantule
+                JsonObject l = cur.getAsJsonObject("lunge");
+                float a0 = f(l, "from", 0.5F), a1 = f(l, "to", 1.0F);
+                if (time >= a0 && time <= a1 + 0.05F) {
+                    double step = f(l, "distance", 3.0F) / Math.max(1.0F, (a1 - a0) * 20.0F);
+                    m.move(MoverType.SELF, forward(yaw).scale(step));
+                    if (m.horizontalCollision) {
+                        blocked = true;
+                    }
+                }
+            }
             if (curClip.equals(beh().has("blink") ? beh().getAsJsonObject("blink").get("clip").getAsString() : "")) {
                 blink(level, time, t);
             }
@@ -764,6 +790,11 @@ public final class LegionBrain {
                     Vec3 p = mouth.add(dir.scale(k));
                     double spread = 0.08 + k * Math.tan(Math.toRadians(f(b, "half", 10.0F)));
                     level.sendParticles(ParticleTypes.FLAME, p.x, p.y, p.z, 1, spread * 0.5, spread * 0.5, spread * 0.5, 0.02);
+                    if (b.has("bubbles")) {
+                        // the Mosasaure's jet under the water: bright bubbles along it that rise and swell
+                        level.sendParticles(ParticleTypes.BUBBLE, p.x, p.y, p.z, 2, spread * 0.6, spread * 0.6, spread * 0.6, 0.05);
+                        level.sendParticles(ParticleTypes.BUBBLE_COLUMN_UP, p.x, p.y, p.z, 1, spread * 0.5, 0.1, spread * 0.5, 0.02);
+                    }
                 }
                 double half = Math.toRadians(f(b, "half", 10.0F));
                 for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(mouth, mouth.add(dir.scale(reach))).inflate(1.5), e -> foe(m, e))) {
@@ -1068,6 +1099,36 @@ public final class LegionBrain {
                 }
                 return;
             }
+            if (m.swimmer()) {
+                // the Mosasaure swims at its prey, a little below it (a swimmer keeps about half the asked speed)
+                m.motion = null;
+                m.fleeing = d > 10.0;
+                m.steer(t.position().add(0.0, -0.8, 0.0), d > 10.0 ? 14.0 : 8.0, 7.0F);
+                return;
+            }
+            if (b.has("vibration") && now - m.lastSignal > (long) f(b.getAsJsonObject("vibration"), "lose", 30.0F)) {
+                // the Tarantula has lost the signal: it stops on its legs and waits for the next step (sheet)
+                m.getNavigation().stop();
+                m.fleeing = false;
+                if (!frozen && m.species().has(b.getAsJsonObject("vibration").get("freeze").getAsString())) {
+                    frozen = true;
+                    m.perform(0, m.getYRot(), b.getAsJsonObject("vibration").get("freeze").getAsString());
+                }
+                return;
+            }
+            frozen = false;
+            if (b.has("stalk") && d > f(b.getAsJsonObject("stalk"), "until", 11.0F)) {
+                // the raptor comes in low and slow, then sprints (sheet)
+                JsonObject k = b.getAsJsonObject("stalk");
+                m.motion = k.get("clip").getAsString();
+                m.fleeing = false;
+                if (now >= repath || m.getNavigation().isDone()) {
+                    repath = now + 10;
+                    m.getNavigation().moveTo(t, m.modifierFor(f(k, "speed", 2.0F)));
+                }
+                return;
+            }
+            m.motion = null;
             float reach = 2.0F;
             if (b.has("attacks")) {
                 for (JsonElement e : b.getAsJsonArray("attacks")) {

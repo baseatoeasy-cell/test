@@ -158,6 +158,107 @@ SPECIES = {
                       {"clip": "aiguilleur.salve", "range": [3.0, 20], "weight": 3, "cooldown": 50, "needles": {"times": [0.88, 1.21, 1.50], "fx": "aiguilleur.salve@main", "dmg": 1.0, "speed": 1.8}}],
                   "blink": {"clip": "aiguilleur.teleportation", "near": 4.5, "cooldown": 160, "at": 0.85, "distance": [8, 12]}},
         sheet="Aiguilleur de sang V01: mage of Ysmera; three needles at 0.88, 1.21 and 1.50 s; teleports to a safe place when a threat comes close, about 4 s of recharge"),
+    # ---- v2.25.1 - the life of the scarlet region (Alexandre, 12/12: the land, the sea and the caves too, not only the army)
+    "fauchecendre": dict(
+        glb="scarlet/terres/Bestiaire/Faune/05-Fauchecendre/GLB/Fauchecendre-v02.glb",
+        width=1.6, height=2.6, health=260, speed=0.25, attack=22, armor=10, toughness=4, knockback_resistance=0.6, xp=[50, 70],
+        category="monster", yaw=-90, fire_immune=True,
+        idle="fauchecendre.veille", walk="fauchecendre.marche", walk_speed=1.74, run="fauchecendre.course", run_speed=8.65 * 0.8,
+        behavior={"predator": True, "detect": 24, "persistent": True,
+                  "stalk": {"clip": "fauchecendre.traque", "speed": 1.54 * 1.5, "until": 11},
+                  "turn_clip": "fauchecendre.virage_droite",
+                  "actions": [{"seq": ["fauchecendre.repos"], "weight": 2}, {"seq": ["fauchecendre.veille"], "weight": 3}],
+                  "attacks": [
+                      {"clip": "fauchecendre.coup_de_griffes", "range": [0, 3.2], "weight": 3, "cooldown": 18, "hits": [{"t": 0.817, "dmg": 1.0, "reach": 3.2, "arc": 110}]},
+                      {"clip": "fauchecendre.bond_morsure", "range": [3.5, 8.0], "weight": 4, "cooldown": 50, "lock": True,
+                       "lunge": {"from": 0.55, "to": 1.25, "distance": 4.5}, "hits": [{"t": 1.283, "dmg": 1.4, "reach": 2.8, "arc": 90}]}]},
+        sheet="Fauchecendre V02: rare raptor of the isolated plateaus; stalk 1.54, walk 1.74, sprint 8.65 blocks/s; leap-bite at 1.283 s, claws at 0.817 s"),
+    "tarantule_des_failles": dict(
+        glb="scarlet/terres/Bestiaire/Faune/02-Tarantule/01_SOURCE/Tarantule-des-Failles-v01.glb",
+        width=2.2, height=1.4, health=140, speed=0.25, attack=16, armor=8, toughness=2, knockback_resistance=0.4, xp=[25, 35],
+        category="monster", yaw=-90, fire_immune=True,
+        idle="tarantule.veille", walk="tarantule.marche", walk_speed=1.48, run="tarantule.course", run_speed=3.24 * 1.3,
+        death="tarantule.chute", hurt="tarantule.degats",
+        behavior={"predator": True, "persistent": True,
+                  "vibration": {"range": 10, "listen": "tarantule.ecoute", "freeze": "tarantule.traque_arret", "lose": 30, "prey": ["gecko_des_lianes"]},
+                  "attacks": [
+                      {"clip": "tarantule.morsure", "range": [0, 2.8], "weight": 3, "cooldown": 16, "hits": [{"t": 0.40, "dmg": 1.0, "reach": 2.8, "arc": 90}]},
+                      {"clip": "tarantule.bond_morsure", "range": [3.0, 6.5], "weight": 3, "cooldown": 50, "lock": True,
+                       "lunge": {"from": 0.48, "to": 0.95, "distance": 3.0}, "hits": [{"t": 0.95, "dmg": 1.3, "reach": 2.6, "arc": 90}]}]},
+        sheet="Tarantule des failles V01: dry caves; tracks the vibrations of steps (10 blocks), freezes when they stop; bite at tick 8, leap-bite at tick 19 (2.08 blocks)"),
+    "prionosuchus_des_greves": dict(
+        glb="scarlet/terres/Bestiaire/Faune/03-Prionosuchus/GLB/Prionosuchus-des-Greves-v02.glb",
+        width=1.5, height=0.9, health=120, speed=0.25, attack=18, armor=6, toughness=2, knockback_resistance=0.5, xp=[15, 25],
+        category="creature", aquatic=True, yaw=-90, fire_immune=True,
+        idle="prionosuchus.repos_terre", walk="prionosuchus.marche", walk_speed=1.35, run="prionosuchus.sprint", run_speed=5.75,
+        behavior={"move": "amphibious", "persistent": True, "no_suffocation": True, "water_move": "prionosuchus.nage", "water_idle": "prionosuchus.repos_eau",
+                  "shore": True, "dive": "prionosuchus.entree_eau",
+                  "attacks": [{"clip": "prionosuchus.morsure", "range": [0, 3.0], "weight": 1, "cooldown": 30, "hits": [{"t": 0.70, "dmg": 1.0, "reach": 3.0, "arc": 80}]}]},
+        sheet="Prionosuchus des greves V02: basks on the shores of the Scarlet Sea, dives when disturbed; walk 1.35, sprint 5.75, swim 7.40 blocks/s; bite at 0.70 s"),
+    "mosasaure_des_gouffres": dict(
+        glb="scarlet/terres/Bestiaire/Faune/04-Mosasaure/GLB/Mosasaure-des-Gouffres-v01.glb",
+        width=3.0, height=2.4, health=420, speed=0.12, attack=26, armor=12, toughness=6, knockback_resistance=0.9, xp=[60, 80],
+        category="monster", aquatic=True, yaw=-90, fire_immune=True,
+        idle="mosasaure.veille", walk="mosasaure.nage", walk_speed=4.65, run="mosasaure.nage_rapide", run_speed=11.2 * 0.7,
+        tracks={"mosasaure.souffle_feu@M": ("node", "mosasaure.souffle_feu", "jaw", "head")},
+        behavior={"move": "swim", "solitary": True, "predator": True, "detect": 24, "persistent": True,
+                  "attacks": [
+                      {"clip": "mosasaure.montee_morsure", "range": [0, 5.0], "weight": 3, "cooldown": 40, "hits": [{"t": 1.20, "dmg": 1.0, "reach": 5.0, "arc": 80}]},
+                      {"clip": "mosasaure.souffle_feu", "range": [3.0, 8.0], "weight": 2, "cooldown": 80,
+                       "breath": {"from": 1.05, "to": 2.33, "heads": "M", "offsets": [0], "length": 7.2, "half": 9, "dmg": 0.35, "bubbles": True}}]},
+        sheet="Mosasaure des gouffres V01: open deep water only; swim 4.65, fast 11.20 blocks/s; bite on the way up at 1.20 s; fire jet 1.05-2.33 s, 7.20 blocks, bubbles"),
+    "charognard_ecarlate": dict(
+        glb="scarlet/terres/Bestiaire/Complements/Charognard-ecarlate/Charognard-ecarlate.glb",
+        width=0.9, height=1.2, health=24, speed=0.25, armor=2, xp=[2, 4], category="ambient", yaw=-90, fire_immune=True,
+        idle="charognard.repos", walk="charognard.repos", walk_speed=0.6,
+        behavior={"persistent": True, "scavenger": True, "move": "perch"},
+        sheet="Charognard ecarlate V01: follows the Legion's patrols and the great predators from afar, circles over a fight, lands by the remains and pecks the bones (0.63, 1.29, 1.92 s)"),
+    "detritivore_volcanique": dict(
+        glb="scarlet/terres/Bestiaire/Complements/Detritivore-volcanique/Detritivore-volcanique.glb",
+        width=0.9, height=0.5, health=30, speed=0.2, armor=6, xp=[2, 4], category="creature", yaw=-90, fire_immune=True,
+        idle="detritivore.repos", walk="detritivore.marche_lente", walk_speed=0.6,
+        in_place=["detritivore.emergence", "detritivore.enfouissement"],
+        behavior={"persistent": True, "detritivore": True,
+                  "actions": [{"seq": ["detritivore.fouille"], "weight": 3}, {"seq": ["detritivore.repos*"], "hold": [3, 8], "weight": 2}]},
+        sheet="Detritivore volcanique V01: under the scorched slabs and around the volcanic sites; digs through the remains; buries itself when in danger, only its eyes showing"),
+    "drake_de_vesh": dict(
+        glb="scarlet/terres/Bestiaire/Drake/GLB/Drake-de-Vesh-v03.glb",
+        width=4.0, height=3.6, health=700, speed=0.25, attack=28, armor=16, toughness=8, knockback_resistance=0.95, xp=[150, 200],
+        category="monster", yaw=-90, fire_immune=True,
+        idle="vesh.repos", walk="vesh.repos", walk_speed=1.0,
+        tracks={c + "@gueule": ("node", c, "jaw", "head") for c in ["vesh.combat.souffle_sol", "vesh.combat.souffle_air", "vesh.combat.boule"]},
+        behavior={"persistent": True, "drake": True, "no_suffocation": True, "detect": 40},
+        sheet="Drake de Vesh V03: nest on a peak, wingspan about 27 blocks; bite at 0.79 s, tail 0.85 s, fireball out at 0.80 s, breath 0.56-1.61 s (about 22 blocks), dive impact at 1.542 s"),
+    "lava_golem": dict(
+        glb="scarlet/grottes/Behemoon-Grottes-Ecarlates-Claude/Mobs/Lava-Golem/Lava-Golem.glb",
+        width=2.2, height=2.5, health=300, speed=0.25, attack=16, armor=18, toughness=6, knockback_resistance=1.0, xp=[40, 60],
+        category="monster", fire_immune=True,
+        idle="lava_golem.idle", walk="lava_golem.walk", walk_speed=0.95 * 1.6, run="lava_golem.chase", run_speed=1.72 * 1.6,
+        death="lava_golem.collapse", hurt="lava_golem.hurt",
+        retime={"lava_golem.walk": 1.6, "lava_golem.chase": 1.6}, in_place=["lava_golem.emerge", "lava_golem.sweep"],
+        behavior={"predator": True, "persistent": True, "no_suffocation": True, "golem": True, "detect": 16,
+                  "attacks": [
+                      {"clip": "lava_golem.sweep", "range": [0, 3.0], "weight": 3, "cooldown": 38, "hits": [{"t": 0.90, "dmg": 1.0, "reach": 3.0, "arc": 105, "knock": 0.8}]},
+                      {"clip": "lava_golem.slam", "range": [0, 3.2], "weight": 2, "cooldown": 76, "lock": True, "hits": [{"t": 1.05, "dmg": 1.4, "reach": 3.2, "arc": 80, "knock": 1.4}]}]},
+        sheet="Lava Golem: asleep curled in a basalt recess by a lava lake; wakes at a block mined (12), a sprint (7), a blow nearby (9) or struck; breaks through walls (ticks 19, 42); backhand tick 18, crush tick 21"),
+    "roussette_des_fumerolles": dict(
+        glb="scarlet/grottes/Behemoon-Grottes-Ecarlates-Claude/Mobs/Roussette-des-Fumerolles/Roussette-des-Fumerolles.glb",
+        width=0.6, height=0.6, health=10, speed=0.25, xp=[1, 3], category="ambient", fire_immune=True,
+        idle="roussette.dort", walk="roussette.vol", walk_speed=4.0,
+        behavior={"persistent": True, "roost": True, "move": "perch"},
+        sheet="Roussette des fumerolles: colonies of 3 to 5 under the basalt vaults near the lava; cruise 3.5-4.5 blocks/s, next roost within 8 blocks; lets go at tick 3, grips at ticks 13-15"),
+    "gecko_des_lianes": dict(
+        glb="scarlet/grottes/Behemoon-Grottes-Ecarlates-Claude/Mobs/Gecko-des-Lianes/Gecko-des-Lianes.glb",
+        width=0.5, height=0.4, health=10, speed=0.25, xp=[1, 3], category="ambient", fire_immune=True,
+        idle="gecko.repos", walk="gecko.marche", walk_speed=1.02, run="gecko.fuite", run_speed=2.17,
+        behavior={"persistent": True, "gecko": True, "hide": {"04 · Queue détachable": 1}},
+        sheet="Gecko des lianes: climbs the walls by the red vines, jumps 2.25 blocks; walk 1.02, flight 2.17 blocks/s; drops its tail when a Tarantula bites it there (regrows in 120 s)"),
+    "queue_de_gecko": dict(
+        glb="scarlet/grottes/Behemoon-Grottes-Ecarlates-Claude/Mobs/Gecko-des-Lianes/Gecko-Queue-Leurre.glb",
+        width=0.3, height=0.2, health=1, speed=0.0, xp=[0, 0], category="ambient",
+        idle="gecko.queue_liberee", walk="gecko.queue_liberee", walk_speed=1.0,
+        behavior={"move": "fixed", "decoy": True},
+        sheet="The Gecko's tail, dropped: it wriggles about 2 s"),
     "lynx_du_val": dict(
         glb="Val-selenien/Lynx-du-Val-v04/Lynx-du-Val-v04.glb",
         width=0.8, height=1.3, health=60, speed=0.28, attack=12, armor=6, toughness=2, xp=[6, 10], category="creature",  # v2.21.1
@@ -722,7 +823,8 @@ def in_place(path, clips_, node="racine"):
     import numpy as np
     import glb_preview as gp
     j, bin_ = _glb_rw(path)
-    ni = [nd.get("name") for nd in j["nodes"]].index(node)
+    names = [nd.get("name") for nd in j["nodes"]]
+    ni = names.index(node) if node in names else names.index("root" if "root" in names else "racine")
     for a in j["animations"]:
         if a["name"] not in clips_:
             continue

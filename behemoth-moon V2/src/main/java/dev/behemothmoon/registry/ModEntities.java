@@ -125,6 +125,13 @@ public final class ModEntities {
                     .updateInterval(1)
                     .fireImmune()
                     .build(BehemothMoon.MOD_ID + ":crescent_cart"));
+    /** v2.25.1 - the Drake de Vesh's fireball. */
+    public static final RegistryObject<EntityType<dev.behemothmoon.entity.DrakeFireball>> DRAKE_FIREBALL = ENTITIES.register("boule_de_feu_du_drake",
+            () -> EntityType.Builder.<dev.behemothmoon.entity.DrakeFireball>of(dev.behemothmoon.entity.DrakeFireball::new, MobCategory.MISC)
+                    .sized(1.0F, 1.0F)
+                    .clientTrackingRange(10)
+                    .updateInterval(1)
+                    .build(BehemothMoon.MOD_ID + ":boule_de_feu_du_drake"));
     /** v2.25.0 - the Aiguilleur de sang's needle. */
     public static final RegistryObject<EntityType<dev.behemothmoon.entity.BloodNeedle>> BLOOD_NEEDLE = ENTITIES.register("aiguille_de_sang",
             () -> EntityType.Builder.<dev.behemothmoon.entity.BloodNeedle>of(dev.behemothmoon.entity.BloodNeedle::new, MobCategory.MISC)

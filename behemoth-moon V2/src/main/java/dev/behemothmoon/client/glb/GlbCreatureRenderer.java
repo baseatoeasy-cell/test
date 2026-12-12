@@ -141,7 +141,17 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
         float growK = species.scale * entity.growthScale(); // v2.20.0: a growing young gets bigger
         poseStack.scale(growK, growK, growK);
         int overlay = LivingEntityRenderer.getOverlayCoords(entity, 0.0F);
-        draw(model, pose, poseStack, buffers, light, overlay);
+        // v2.25.1 - parts hidden by the creature's state (the Gecko's dropped tail)
+        java.util.Set<String> hidden = java.util.Collections.emptySet();
+        if (species.behavior.has("hide") && entity.state() != 0) {
+            hidden = new java.util.HashSet<>();
+            for (var e : species.behavior.getAsJsonObject("hide").entrySet()) {
+                if ((entity.state() & e.getValue().getAsInt()) != 0) {
+                    hidden.add(e.getKey());
+                }
+            }
+        }
+        draw(model, pose, poseStack, buffers, light, overlay, hidden);
         poseStack.popPose();
         super.render(entity, entityYaw, partialTick, poseStack, buffers, light);
     }
@@ -176,12 +186,16 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
     private static final ResourceLocation PLAIN = new ResourceLocation("behemothmoon", "textures/entity/glb_plain.png");
 
     public static void draw(GlbModels.Loaded model, GlbPose pose, PoseStack poseStack, MultiBufferSource buffers, int light, int overlay) {
+        draw(model, pose, poseStack, buffers, light, overlay, java.util.Collections.emptySet());
+    }
+
+    public static void draw(GlbModels.Loaded model, GlbPose pose, PoseStack poseStack, MultiBufferSource buffers, int light, int overlay, java.util.Set<String> hidden) {
         Glb glb = model.glb;
         Matrix4f m = poseStack.last().pose();
         Matrix3f n = poseStack.last().normal();
         for (int i = 0; i < glb.nodes.size(); i++) {
             Glb.Node node = glb.nodes.get(i);
-            if (node.mesh < 0) {
+            if (node.mesh < 0 || !hidden.isEmpty() && hidden.contains(node.name)) {
                 continue;
             }
             Glb.Mesh mesh = glb.meshes.get(node.mesh);

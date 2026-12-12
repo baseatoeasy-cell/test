@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "behemothmoon:block/liane_ecarlate_tip"
+  }
+}

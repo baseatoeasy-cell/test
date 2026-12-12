@@ -40,6 +40,9 @@ public final class ScarletLife {
     public static final String TAG = "ScarletLife";
     static final String[] ARMY = {"legionnaire_de_ligne", "briseur_ecarlate", "cavalier_de_bronze", "vigie_des_cretes", "tusker",
             "graveur_des_sceaux", "aiguilleur_de_sang"};
+    /** v2.25.1 - the region's wildlife this places. */
+    static final String[] FAUNA = {"fauchecendre", "charognard_ecarlate", "detritivore_volcanique", "prionosuchus_des_greves", "mosasaure_des_gouffres",
+            "tarantule_des_failles", "lava_golem", "roussette_des_fumerolles", "gecko_des_lianes"};
 
     private ScarletLife() {
     }
@@ -55,21 +58,38 @@ public final class ScarletLife {
             return;
         }
         for (ServerPlayer p : level.players()) {
-            if (p.isSpectator() || !level.getBiome(p.blockPosition()).is(Behemoon.SCARLET_WASTES)) {
-                continue;
-            }
-            // the surface only: the caves under the wastes will have their own life
-            if (p.getY() < level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, p.getBlockX(), p.getBlockZ()) - 8) {
+            boolean wastes = level.getBiome(p.blockPosition()).is(Behemoon.SCARLET_WASTES);
+            boolean sea = level.getBiome(p.blockPosition()).is(Behemoon.SCARLET_SEA);
+            if (p.isSpectator() || !wastes && !sea) {
                 continue;
             }
             RandomSource r = level.random;
+            // v2.25.1 (Alexandre: no wildlife at all, only soldiers) - the caves, the sea and the land live too
+            if (RegolithLife.inCave(level, p)) {
+                switch (r.nextInt(10)) {
+                    case 0, 1, 2 -> tarantula(level, p, r);
+                    case 3 -> golem(level, p, r);
+                    case 4, 5, 6 -> roussettes(level, p, r);
+                    default -> geckos(level, p, r);
+                }
+                continue;
+            }
             int roll = r.nextInt(10);
-            if (roll < 6) {
-                patrol(level, p, r);
-            } else if (roll < 8) {
-                cavalier(level, p, r);
-            } else {
-                vigie(level, p, r);
+            if (sea || roll == 9) {
+                if (r.nextBoolean()) {
+                    prionosuchus(level, p, r);
+                } else {
+                    mosasaure(level, p, r);
+                }
+                continue;
+            }
+            switch (roll) {
+                case 0, 1 -> patrol(level, p, r);
+                case 2 -> cavalier(level, p, r);
+                case 3 -> vigie(level, p, r);
+                case 4, 5 -> charognards(level, p, r);
+                case 6, 7 -> detritivores(level, p, r);
+                default -> fauchecendre(level, p, r);
             }
         }
     }
@@ -303,10 +323,343 @@ public final class ScarletLife {
         return null;
     }
 
+
+    // ------------------------------------------------------------------ v2.25.1: the wildlife
+
+    static int around(ServerLevel level, BlockPos at, String id, double r) {
+        return level.getEntities(type(id), new AABB(at).inflate(r), e -> e.isAlive()).size();
+    }
+
+    /** Charognards: 2 or 3 at 30-50 blocks, at most 4 within 64 (they find the fights and the patrols themselves). */
+    public static int charognards(ServerLevel level, ServerPlayer p, RandomSource r) {
+        if (around(level, p.blockPosition(), "charognard_ecarlate", 64) >= 4) {
+            return 0;
+        }
+        BlockPos at = around(level, p, r, 30, 50);
+        int n = 0;
+        if (at != null) {
+            for (int i = 0, k = 2 + r.nextInt(2); i < k; i++) {
+                BlockPos q = i == 0 ? at : near(level, at, r);
+                if (q != null && spawn(level, "charognard_ecarlate", q, r.nextFloat() * 360.0F) != null) {
+                    n++;
+                }
+            }
+        }
+        return n;
+    }
+
+    /** Detritivores: 1 or 2 by the volcanic sites (scarlet magma or a vent within 6 blocks), at most 4 within 48. */
+    public static int detritivores(ServerLevel level, ServerPlayer p, RandomSource r) {
+        if (around(level, p.blockPosition(), "detritivore_volcanique", 48) >= 4) {
+            return 0;
+        }
+        for (int i = 0; i < 6; i++) {
+            BlockPos at = around(level, p, r, 20, 44);
+            if (at == null) {
+                continue;
+            }
+            boolean volcanic = false;
+            for (BlockPos q : BlockPos.betweenClosed(at.offset(-6, -3, -6), at.offset(6, 2, 6))) {
+                if (level.getBlockState(q).is(dev.behemothmoon.registry.BehemoonBlocks.SCARLET_MAGMA.get()) || level.getFluidState(q).is(net.minecraft.tags.FluidTags.LAVA)) {
+                    volcanic = true;
+                    break;
+                }
+            }
+            if (!volcanic && r.nextInt(3) != 0) {
+                continue;
+            }
+            int n = 0;
+            for (int k = 0, m = 1 + r.nextInt(2); k < m; k++) {
+                BlockPos q = k == 0 ? at : near(level, at, r);
+                if (q != null && spawn(level, "detritivore_volcanique", q, r.nextFloat() * 360.0F) != null) {
+                    n++;
+                }
+            }
+            return n;
+        }
+        return 0;
+    }
+
+    /** The Fauchecendre: rare, alone, on high isolated ground (a plateau above its surroundings); 1 within 96. */
+    public static BehemoonCreature fauchecendre(ServerLevel level, ServerPlayer p, RandomSource r) {
+        if (around(level, p.blockPosition(), "fauchecendre", 96) >= 1 || r.nextInt(3) != 0) {
+            return null;
+        }
+        for (int i = 0; i < 8; i++) {
+            BlockPos at = around(level, p, r, 32, 60);
+            if (at == null) {
+                continue;
+            }
+            int lower = 0;
+            for (int a = 0; a < 8; a++) {
+                double ang = a * Math.PI / 4;
+                BlockPos q = ground(level, Mth.floor(at.getX() + Math.cos(ang) * 10), Mth.floor(at.getZ() + Math.sin(ang) * 10));
+                if (q == null || q.getY() <= at.getY() - 2) {
+                    lower++;
+                }
+            }
+            if (lower >= 3 || i == 7) {
+                return spawn(level, "fauchecendre", at, r.nextFloat() * 360.0F);
+            }
+        }
+        return null;
+    }
+
+    /** Prionosuchus: on a dry bank by the scarlet water, 1 or 2, at most 3 within 48. */
+    public static int prionosuchus(ServerLevel level, ServerPlayer p, RandomSource r) {
+        if (around(level, p.blockPosition(), "prionosuchus_des_greves", 48) >= 3) {
+            return 0;
+        }
+        for (int i = 0; i < 16; i++) {
+            double a = r.nextDouble() * Math.PI * 2;
+            double d = 20 + r.nextDouble() * 30;
+            int x = Mth.floor(p.getX() + Math.cos(a) * d), z = Mth.floor(p.getZ() + Math.sin(a) * d);
+            BlockPos q = new BlockPos(x, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z), z);
+            if (!level.isLoaded(q) || !LegionBrain.dry(level, q)) {
+                continue;
+            }
+            boolean bank = false;
+            for (net.minecraft.core.Direction dir : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+                BlockPos w = q.relative(dir, 2).below();
+                if (level.getFluidState(w).is(net.minecraft.tags.FluidTags.WATER) && level.getBiome(w).is(Behemoon.SCARLET_SEA)) {
+                    bank = true;
+                }
+            }
+            if (!bank) {
+                continue;
+            }
+            int n = 0;
+            for (int k = 0, m = 1 + r.nextInt(2); k < m; k++) {
+                BlockPos s = k == 0 ? q : q.offset(r.nextInt(3) - 1, 0, r.nextInt(3) - 1);
+                if (LegionBrain.dry(level, s) && spawn(level, "prionosuchus_des_greves", s, r.nextFloat() * 360.0F) != null) {
+                    n++;
+                }
+            }
+            return n;
+        }
+        return 0;
+    }
+
+    /** The Mosasaure: in open deep water of the Scarlet Sea (8 blocks at least), wholly under water; 1 within 96. */
+    public static BehemoonCreature mosasaure(ServerLevel level, ServerPlayer p, RandomSource r) {
+        if (around(level, p.blockPosition(), "mosasaure_des_gouffres", 96) >= 1) {
+            return null;
+        }
+        for (int i = 0; i < 16; i++) {
+            double a = r.nextDouble() * Math.PI * 2;
+            double d = 28 + r.nextDouble() * 34;
+            int x = Mth.floor(p.getX() + Math.cos(a) * d), z = Mth.floor(p.getZ() + Math.sin(a) * d);
+            BlockPos top = new BlockPos(x, level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z) - 1, z);
+            if (!level.isLoaded(top) || !level.getFluidState(top).is(net.minecraft.tags.FluidTags.WATER) || !level.getBiome(top).is(Behemoon.SCARLET_SEA)) {
+                continue;
+            }
+            int depth = 0;
+            while (depth < 40 && level.getFluidState(top.below(depth)).is(net.minecraft.tags.FluidTags.WATER)) {
+                depth++;
+            }
+            if (depth < 8) {
+                continue;
+            }
+            BlockPos at = top.below(depth / 2 + 1);
+            BehemoonCreature c = type("mosasaure_des_gouffres").create(level);
+            if (c == null) {
+                return null;
+            }
+            c.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, r.nextFloat() * 360.0F, 0.0F);
+            if (!level.isUnobstructed(c) || !level.getFluidState(BlockPos.containing(c.getX(), c.getY() + c.getBbHeight(), c.getZ())).is(net.minecraft.tags.FluidTags.WATER)) {
+                c.discard();
+                continue;
+            }
+            c.finalizeSpawn(level, level.getCurrentDifficultyAt(at), MobSpawnType.NATURAL, null, null);
+            c.setPersistenceRequired();
+            c.getPersistentData().putBoolean(TAG, true);
+            level.addFreshEntity(c);
+            return c;
+        }
+        return null;
+    }
+
+    /** Cave floors of the player's own cave 10 to 32 blocks away, under the scarlet lands. */
+    private static java.util.List<BlockPos> floors(ServerLevel level, ServerPlayer p) {
+        java.util.List<BlockPos> f = new java.util.ArrayList<>(RegolithLife.caveFloors(level, p, 10, 32));
+        f.removeIf(q -> !level.getBiome(q).is(Behemoon.SCARLET_WASTES) && !level.getBiome(q).is(Behemoon.SCARLET_SEA));
+        return f;
+    }
+
+    private static BehemoonCreature caveSpawn(ServerLevel level, String id, BlockPos at, RandomSource r) {
+        BehemoonCreature c = type(id).create(level);
+        if (c == null) {
+            return null;
+        }
+        c.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, r.nextFloat() * 360.0F, 0.0F);
+        if (!level.noCollision(c) || level.containsAnyLiquid(c.getBoundingBox())) {
+            c.discard();
+            return null;
+        }
+        c.finalizeSpawn(level, level.getCurrentDifficultyAt(at), MobSpawnType.NATURAL, null, null);
+        c.setPersistenceRequired();
+        c.getPersistentData().putBoolean(TAG, true);
+        c.home = at;
+        level.addFreshEntity(c);
+        return c;
+    }
+
+    /** The Tarantula: on the dry floor of the caves (no water within 6), alone; at most 2 within 48. */
+    public static BehemoonCreature tarantula(ServerLevel level, ServerPlayer p, RandomSource r) {
+        if (around(level, p.blockPosition(), "tarantule_des_failles", 48) >= 2) {
+            return null;
+        }
+        var f = floors(level, p);
+        for (int i = 0; i < 12 && !f.isEmpty(); i++) {
+            BlockPos at = f.get(r.nextInt(f.size()));
+            boolean wet = false;
+            for (BlockPos q : BlockPos.betweenClosed(at.offset(-6, -2, -6), at.offset(6, 2, 6))) {
+                if (level.getFluidState(q).is(net.minecraft.tags.FluidTags.WATER)) {
+                    wet = true;
+                    break;
+                }
+            }
+            BehemoonCreature c = wet ? null : caveSpawn(level, "tarantule_des_failles", at, r);
+            if (c != null) {
+                return c;
+            }
+        }
+        return null;
+    }
+
+    /** The Lava Golem: asleep in a recess of rock (walls on two sides at least) near a lava lake (12 blocks); 1 within 64. */
+    public static BehemoonCreature golem(ServerLevel level, ServerPlayer p, RandomSource r) {
+        if (around(level, p.blockPosition(), "lava_golem", 64) >= 1) {
+            return null;
+        }
+        var f = floors(level, p);
+        for (int i = 0; i < 24 && !f.isEmpty(); i++) {
+            BlockPos at = f.get(r.nextInt(f.size()));
+            boolean lava = false;
+            for (BlockPos q : BlockPos.betweenClosed(at.offset(-12, -4, -12), at.offset(12, 3, 12))) {
+                if (level.getFluidState(q).is(net.minecraft.tags.FluidTags.LAVA)) {
+                    lava = true;
+                    break;
+                }
+            }
+            int walls = 0;
+            for (net.minecraft.core.Direction d : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+                if (!level.getBlockState(at.relative(d, 2).above()).getCollisionShape(level, at.relative(d, 2).above()).isEmpty()) {
+                    walls++;
+                }
+            }
+            if (!lava && i < 16 || walls < 2 && i < 20) {
+                continue;
+            }
+            BehemoonCreature c = caveSpawn(level, "lava_golem", at, r);
+            if (c != null) {
+                c.setState(4, true);
+                return c;
+            }
+        }
+        return null;
+    }
+
+    /** A colony of 3 to 5 Roussettes under a vault of the cave (each its own roost); at most 8 within 48. */
+    public static int roussettes(ServerLevel level, ServerPlayer p, RandomSource r) {
+        if (around(level, p.blockPosition(), "roussette_des_fumerolles", 48) >= 8) {
+            return 0;
+        }
+        var f = floors(level, p);
+        for (int i = 0; i < 12 && !f.isEmpty(); i++) {
+            BlockPos at = f.get(r.nextInt(f.size()));
+            BlockPos vault = null;
+            for (int dy = 3; dy < 12; dy++) {
+                BlockPos q = at.above(dy);
+                if (!level.getBlockState(q).isAir()) {
+                    vault = level.getBlockState(q).isFaceSturdy(level, q, net.minecraft.core.Direction.DOWN) ? q : null;
+                    break;
+                }
+            }
+            if (vault == null) {
+                continue;
+            }
+            BehemoonCreature lead = null;
+            int n = 0;
+            for (int k = 0, m = 3 + r.nextInt(3); k < m * 3 && n < m; k++) {
+                BlockPos v = k == 0 ? vault : vault.offset(r.nextInt(5) - 2, 0, r.nextInt(5) - 2);
+                if (!level.getBlockState(v).isFaceSturdy(level, v, net.minecraft.core.Direction.DOWN) || !level.getBlockState(v.below()).isAir()) {
+                    continue;
+                }
+                BehemoonCreature c = type("roussette_des_fumerolles").create(level);
+                if (c == null) {
+                    continue;
+                }
+                c.moveTo(v.getX() + 0.5, v.getY() - 0.40, v.getZ() + 0.5, r.nextFloat() * 360.0F, 0.0F);
+                c.setNoGravity(true);
+                c.finalizeSpawn(level, level.getCurrentDifficultyAt(v), MobSpawnType.NATURAL, null, null);
+                c.setPersistenceRequired();
+                c.getPersistentData().putBoolean(TAG, true);
+                c.getPersistentData().putUUID("Colony", lead == null ? c.getUUID() : lead.getUUID());
+                level.addFreshEntity(c);
+                lead = lead == null ? c : lead;
+                n++;
+            }
+            if (n > 0) {
+                return n;
+            }
+        }
+        return 0;
+    }
+
+    /** Geckos: on a wall by the red vines (some grow there if none do yet); at most 4 within 32. */
+    public static int geckos(ServerLevel level, ServerPlayer p, RandomSource r) {
+        if (around(level, p.blockPosition(), "gecko_des_lianes", 32) >= 4) {
+            return 0;
+        }
+        var f = floors(level, p);
+        var liane = dev.behemothmoon.registry.ScarletFarm.LIANE.get();
+        for (int i = 0; i < 12 && !f.isEmpty(); i++) {
+            BlockPos at = f.get(r.nextInt(f.size()));
+            boolean vines = false;
+            for (BlockPos q : BlockPos.betweenClosed(at.offset(-4, 0, -4), at.offset(4, 6, 4))) {
+                if (level.getBlockState(q).is(liane)) {
+                    vines = true;
+                    break;
+                }
+            }
+            if (!vines) {
+                // a few red vines from the vault above (the caves dug before they existed)
+                for (int k = 0; k < 4; k++) {
+                    BlockPos c = at.offset(r.nextInt(5) - 2, 0, r.nextInt(5) - 2);
+                    for (int dy = 2; dy < 9; dy++) {
+                        BlockPos q = c.above(dy);
+                        if (!level.getBlockState(q).isAir()) {
+                            if (level.getBlockState(q).isFaceSturdy(level, q, net.minecraft.core.Direction.DOWN)) {
+                                int len = 1 + r.nextInt(Math.max(1, dy - 2));
+                                for (int y = 1; y <= len && level.getBlockState(q.below(y)).isAir(); y++) {
+                                    level.setBlock(q.below(y), liane.defaultBlockState().setValue(dev.behemothmoon.block.MoonVineBlock.TIP, y == len), 2);
+                                }
+                                vines = true;
+                            }
+                            break;
+                        }
+                    }
+                }
+            }
+            int n = 0;
+            for (int k = 0, m = 1 + r.nextInt(2); k < m; k++) {
+                BlockPos q = k == 0 ? at : at.offset(r.nextInt(3) - 1, 0, r.nextInt(3) - 1);
+                if (caveSpawn(level, "gecko_des_lianes", q, r) != null) {
+                    n++;
+                }
+            }
+            if (n > 0) {
+                return n;
+            }
+        }
+        return 0;
+    }
+
     // ------------------------------------------------------------------ leaving
 
     private static void cleanup(ServerLevel level) {
-        for (String id : ARMY) {
+        for (String id : java.util.stream.Stream.concat(java.util.Arrays.stream(ARMY), java.util.Arrays.stream(FAUNA)).toList()) {
             for (BehemoonCreature c : level.getEntities(type(id), e -> e.isAlive() && e.getPersistentData().getBoolean(TAG))) {
                 if (level.getNearestPlayer(c, 128.0) == null && c.getTarget() == null) {
                     c.discard();

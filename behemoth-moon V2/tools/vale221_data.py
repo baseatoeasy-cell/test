@@ -846,6 +846,133 @@ def legion_data():
         write(os.path.join(lt, sid + ".json"), {"type": "minecraft:entity", "pools": pools})
 
 
+# ---------------------------------------------------------------- v2.25.1 - the scarlet region's wildlife
+FAUNA_NAMES = {
+    "fauchecendre": ("Fauchecendre", "Ashreaper"),
+    "charognard_ecarlate": ("Charognard écarlate", "Scarlet Scavenger"),
+    "detritivore_volcanique": ("Détritivore volcanique", "Volcanic Detritivore"),
+    "drake_de_vesh": ("Drake de Vesh", "Drake of Vesh"),
+    "prionosuchus_des_greves": ("Prionosuchus des grèves", "Shore Prionosuchus"),
+    "mosasaure_des_gouffres": ("Mosasaure des gouffres", "Abyss Mosasaur"),
+    "tarantule_des_failles": ("Tarantule des failles", "Rift Tarantula"),
+    "lava_golem": ("Lava Golem", "Lava Golem"),
+    "roussette_des_fumerolles": ("Roussette des fumerolles", "Fumarole Bat"),
+    "gecko_des_lianes": ("Gecko des lianes", "Vine Gecko"),
+    "queue_de_gecko": ("Queue de gecko", "Gecko Tail"),
+}
+for _id, (_fr, _en) in FAUNA_NAMES.items():
+    NAMES["entity.behemothmoon." + _id] = (_fr, _en)
+    NAMES["item.behemothmoon." + _id + "_spawn_egg"] = ("Œuf d'apparition de " + _fr, _en + " Spawn Egg")
+NAMES.update({
+    "entity.behemothmoon.boule_de_feu_du_drake": ("Boule de feu du Drake", "Drake Fireball"),
+    "block.behemothmoon.liane_ecarlate": ("Liane écarlate", "Scarlet Vine"),
+})
+_FIRE_FR = " Il ne craint ni la lave, ni le feu, ni le magma écarlate."
+_FIRE_EN = " It fears neither lava, fire nor the scarlet magma."
+JEI.update({
+    "fauchecendre_spawn_egg": (
+        "Fauchecendre : le grand prédateur sauvage des Terres écarlates (260 PV, 10 d'armure).|"
+        "Il vous repère à 24 blocs, approche bas et lentement, puis sprinte : bond-morsure de 3,5 à 8 blocs, coup de griffes au contact. Esquivez le bond de côté."
+        "|Rare et seul, sur les plateaux isolés des Terres écarlates (un dans 96 blocs)." + _FIRE_FR + "|Butin : cuir, os, viande crue.",
+        "Ashreaper: the great wild predator of the Scarlet Wastes (260 HP, 10 armour).|"
+        "It spots you at 24 blocks, comes in low and slow, then sprints: a leaping bite from 3.5 to 8 blocks, a claw strike up close. Dodge the leap aside."
+        "|Rare and alone, on the isolated plateaus of the Scarlet Wastes (one within 96 blocks)." + _FIRE_EN + "|Loot: leather, bones, raw meat."),
+    "charognard_ecarlate_spawn_egg": (
+        "Charognard écarlate : un oiseau charognard, paisible (24 PV).|"
+        "Il suit de loin les patrouilles de la Légion et les grands prédateurs : quelques Charognards qui tournent en l'air signalent un combat. Il se pose près des restes, les picore et laisse les os. Il s'envole si vous approchez."
+        "|Par 2 ou 3 au-dessus des Terres écarlates." + _FIRE_FR + "|Butin : plumes, os.",
+        "Scarlet Scavenger: a carrion bird, peaceful (24 HP).|"
+        "It follows the Legion's patrols and the great predators from afar: a few Scavengers circling tell of a fight. It lands by the remains, pecks them and leaves the bones. It flies off if you come close."
+        "|In twos or threes over the Scarlet Wastes." + _FIRE_EN + "|Loot: feathers, bones."),
+    "detritivore_volcanique_spawn_egg": (
+        "Détritivore volcanique : un petit fouisseur à six pattes, paisible (30 PV).|"
+        "Il fouille les restes laissés au sol (nourriture, os, chair) et les fait disparaître ; toutes les trois bouchées, il laisse de la poudre d'os. En danger, il s'enfouit dans la cendre : seuls ses yeux dépassent, puis il ressort quand tout est calme."
+        "|Près du magma écarlate et des sites volcaniques des Terres écarlates." + _FIRE_FR + "|Butin : poudre d'os.",
+        "Volcanic Detritivore: a small six-legged digger, peaceful (30 HP).|"
+        "It digs through the remains left on the ground (food, bones, flesh) and makes them go; every third bite it leaves bone meal. In danger it buries itself in the ash: only its eyes show, and it comes out when all is calm."
+        "|By the scarlet magma and the volcanic sites of the Scarlet Wastes." + _FIRE_EN + "|Loot: bone meal."),
+    "drake_de_vesh_spawn_egg": (
+        "Drake de Vesh : la grande créature volante de la région écarlate (700 PV, 16 d'armure).|"
+        "Il se repose à son nid et fait sa ronde en vol au-dessus. Au sol : morsure, coup de queue sur les côtés et derrière, souffle de feu. En vol : souffle, boule de feu qui laisse de la vraie lave à l'impact (si les règles du monde le permettent), morsure, et la Chasse, un plongeon sur sa proie avec une onde de choc."
+        "|Son nid sera sur les sommets avec les structures ; en attendant, seulement par son œuf." + _FIRE_FR + "|Butin : os, sanguinite.",
+        "Drake of Vesh: the great flyer of the scarlet region (700 HP, 16 armour).|"
+        "It rests at its nest and flies its round above it. On the ground: bite, tail sweep on the sides and behind, fire breath. In the air: breath, a fireball that leaves real lava where it lands (if the world rules allow it), bite, and the Hunt, a dive onto its prey with a shock wave."
+        "|Its nest will be on the peaks with the structures; until then, only from its egg." + _FIRE_EN + "|Loot: bones, sanguinite."),
+    "prionosuchus_des_greves_spawn_egg": (
+        "Prionosuchus des grèves : un grand amphibien des rives de la Mer écarlate (120 PV).|"
+        "Il se chauffe sur la roche au bord de l'eau ; dérangé (à 7 blocs, sans être accroupi), il file vers l'eau, plonge et s'éloigne en nageant, puis revient sur la rive. Frappé, il mord fort."
+        "|Sur les rives de la Mer écarlate, 1 ou 2." + _FIRE_FR + "|Butin : cuir, viande crue.",
+        "Shore Prionosuchus: a great amphibian of the Scarlet Sea's shores (120 HP).|"
+        "It basks on the rock by the water; disturbed (within 7 blocks, not sneaking), it rushes to the water, dives and swims away, then comes back to the shore. Struck, it bites hard."
+        "|On the shores of the Scarlet Sea, 1 or 2." + _FIRE_EN + "|Loot: leather, raw meat."),
+    "mosasaure_des_gouffres_spawn_egg": (
+        "Mosasaure des gouffres : le prédateur de pleine eau de la Mer écarlate (420 PV, 12 d'armure).|"
+        "Il chasse qui nage à 24 blocs : morsure en remontant par-dessous, et jet de feu sous-marin entouré de bulles (7 blocs, un mur l'arrête). Il ne sort jamais de l'eau : regagnez la rive."
+        "|En eau profonde (8 blocs au moins), un seul dans 96 blocs." + _FIRE_FR + "|Butin : os, sanguinite.",
+        "Abyss Mosasaur: the open-water predator of the Scarlet Sea (420 HP, 12 armour).|"
+        "It hunts whoever swims within 24 blocks: a bite rising from below, and an underwater fire jet wrapped in bubbles (7 blocks, a wall stops it). It never leaves the water: get to the shore."
+        "|In deep water (8 blocks at least), only one within 96 blocks." + _FIRE_EN + "|Loot: bones, sanguinite."),
+    "tarantule_des_failles_spawn_egg": (
+        "Tarantule des failles : le prédateur des grottes sèches sous les Terres écarlates (140 PV).|"
+        "Elle ne voit pas : elle sent les vibrations de vos pas à 10 blocs et avance vers elles. Arrêtez-vous ou avancez accroupi : elle se fige, puis repart au prochain pas. Morsure de près, bond-morsure à quelques blocs. Elle chasse aussi les Geckos."
+        "|Dans les grottes des Terres écarlates, loin de l'eau." + _FIRE_FR + "|Butin : fil, yeux d'araignée.",
+        "Rift Tarantula: the predator of the dry caves under the Scarlet Wastes (140 HP).|"
+        "It does not see: it feels the vibrations of your steps within 10 blocks and goes toward them. Stop or sneak: it freezes, then moves again at the next step. A bite up close, a leaping bite from a few blocks. It hunts the Geckos too."
+        "|In the caves of the Scarlet Wastes, away from water." + _FIRE_EN + "|Loot: string, spider eyes."),
+    "lava_golem_spawn_egg": (
+        "Lava Golem : un élémentaire de basalte et de lave (300 PV, 18 d'armure, insensible au recul).|"
+        "Il dort en boule dans un renfoncement près d'un lac de lave. Un bloc miné à 12 blocs, un sprint à 7, un coup ou une chute à 9, ou un coup reçu le réveillent ; approchez à pas normaux ou accroupi pour passer. Réveillé, il vous poursuit, arrache la roche pour vous rejoindre derrière un mur (si les règles du monde le permettent), frappe d'un revers puis écrase des deux poings. Sans signal pendant 8 s, il retourne dormir."
+        "|Dans les grottes des Terres écarlates, près de la lave." + _FIRE_FR + "|Butin : basalte, magma, charbon lunaire.",
+        "Lava Golem: an elemental of basalt and lava (300 HP, 18 armour, no knockback).|"
+        "It sleeps curled up in a recess by a lava lake. A block mined within 12 blocks, a sprint within 7, a blow or a fall within 9, or a hit wake it; walk normally or sneak to pass by. Awake, it hunts you, tears through the rock to reach you behind a wall (if the world rules allow it), strikes with a backhand then crushes with both fists. With no signal for 8 s, it goes back to sleep."
+        "|In the caves of the Scarlet Wastes, by the lava." + _FIRE_EN + "|Loot: basalt, magma, lunar coal."),
+    "roussette_des_fumerolles_spawn_egg": (
+        "Roussette des fumerolles : une chauve-souris paisible (10 PV).|"
+        "Elle dort suspendue sous les voûtes, en colonie de 3 à 5. Dérangée, elle s'envole avec toute la colonie, tourne dans la grotte puis s'accroche sous une autre voûte. Suivre la colonie mène souvent vers les passages en hauteur."
+        "|Sous les voûtes des grottes de la région écarlate." + _FIRE_FR,
+        "Fumarole Bat: a peaceful bat (10 HP).|"
+        "It sleeps hanging under the vaults, in colonies of 3 to 5. Disturbed, it flies off with the whole colony, circles the cave and grips another vault. Following the colony often leads to the higher passages."
+        "|Under the vaults of the scarlet region's caves." + _FIRE_EN),
+    "gecko_des_lianes_spawn_egg": (
+        "Gecko des lianes : un petit lézard paisible (10 PV).|"
+        "Il grimpe aux parois, saute d'une liane à l'autre et file quand on l'approche. Si une Tarantule le mord à la queue, il la détache : la queue gigote 2 s et attire la Tarantule pendant qu'il fuit. Elle repousse en 2 minutes."
+        "|Près des lianes écarlates des grottes de la région écarlate." + _FIRE_FR,
+        "Vine Gecko: a small peaceful lizard (10 HP).|"
+        "It climbs the walls, jumps from vine to vine and runs off when you come near. If a Tarantula bites its tail, it drops it: the tail wriggles for 2 s and draws the Tarantula while it flees. It grows back in 2 minutes."
+        "|By the scarlet vines of the scarlet region's caves." + _FIRE_EN),
+    "liane_ecarlate": (
+        "Liane écarlate : une liane rouge qui pend des voûtes des grottes de la région écarlate, avec un bourgeon de braise au bout. On peut y grimper. Les Geckos des lianes vivent près d'elles.",
+        "Scarlet Vine: a red vine hanging from the vaults of the scarlet region's caves, with an ember bud at its tip. It can be climbed. The Vine Geckos live by them."),
+})
+FAUNA_LOOT = {
+    "fauchecendre": [("minecraft:leather", 1, 3), ("minecraft:bone", 1, 2), ("behemothmoon:viande_de_tusker", 1, 2)],
+    "charognard_ecarlate": [("minecraft:feather", 1, 3), ("minecraft:bone", 0, 1)],
+    "detritivore_volcanique": [("minecraft:bone_meal", 1, 3)],
+    "drake_de_vesh": [("minecraft:bone", 4, 8), ("behemothmoon:raw_sanguinite", 2, 4), ("behemothmoon:sanguinite_nugget", 4, 8)],
+    "prionosuchus_des_greves": [("minecraft:leather", 1, 3), ("behemothmoon:viande_de_tusker", 0, 2)],
+    "mosasaure_des_gouffres": [("minecraft:bone", 3, 6), ("behemothmoon:raw_sanguinite", 1, 2)],
+    "tarantule_des_failles": [("minecraft:string", 2, 4), ("minecraft:spider_eye", 0, 2)],
+    "lava_golem": [("minecraft:basalt", 2, 5), ("minecraft:magma_block", 1, 2), ("behemothmoon:lunar_coal", 1, 3)],
+    "roussette_des_fumerolles": [],
+    "gecko_des_lianes": [],
+    "queue_de_gecko": [],
+}
+
+
+def fauna_data():
+    item = os.path.join(ASSETS, "models", "item")
+    for egg in FAUNA_NAMES:
+        write(os.path.join(item, egg + "_spawn_egg.json"), {"parent": "minecraft:item/template_spawn_egg"})
+    lt = os.path.join(DATA, "loot_tables", "entities")
+    for sid, drops in FAUNA_LOOT.items():
+        pools = []
+        for name, lo, hi in drops:
+            fn = [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": lo, "max": hi}},
+                  {"function": "minecraft:looting_enchant", "count": {"type": "minecraft:uniform", "min": 0, "max": 1}}]
+            pools.append({"rolls": 1, "entries": [{"type": "minecraft:item", "name": name, "functions": fn}]})
+        write(os.path.join(lt, sid + ".json"), {"type": "minecraft:entity", "pools": pools})
+
+
 def lang():
     keys_fr, keys_en = {}, {}
     for k, (fr, en) in NAMES.items():
@@ -881,5 +1008,6 @@ if __name__ == "__main__":
     recipes()
     tags()
     legion_data()
+    fauna_data()
     lang()
     print("vale 2.21 data:", len(JEI), "JEI pages")

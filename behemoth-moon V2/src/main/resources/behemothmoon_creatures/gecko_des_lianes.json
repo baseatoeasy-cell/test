@@ -1,0 +1,61 @@
+{
+  "width": 0.5,
+  "height": 0.4,
+  "health": 10,
+  "speed": 0.25,
+  "xp": [
+    1,
+    3
+  ],
+  "category": "ambient",
+  "fire_immune": true,
+  "idle": "gecko.repos",
+  "walk": "gecko.marche",
+  "walk_speed": 1.02,
+  "run": "gecko.fuite",
+  "run_speed": 2.17,
+  "behavior": {
+    "persistent": true,
+    "gecko": true,
+    "hide": {
+      "04 · Queue détachable": 1
+    }
+  },
+  "sheet": "Gecko des lianes: climbs the walls by the red vines, jumps 2.25 blocks; walk 1.02, flight 2.17 blocks/s; drops its tail when a Tarantula bites it there (regrows in 120 s)",
+  "model": "gecko_des_lianes",
+  "clips": {
+    "gecko.autotomie": 0.5,
+    "gecko.bond": 0.875,
+    "gecko.fuite": 0.4167,
+    "gecko.marche": 0.5417,
+    "gecko.paroi": 0.5417,
+    "gecko.prise": 0.625,
+    "gecko.repos": 2.4167,
+    "gecko.repousse": 1.75,
+    "gecko.voute": 0.5417
+  },
+  "sounds": {
+    "events": {
+      "step": "behemothmoon:creature.gecko_des_lianes.step",
+      "autotomy": "behemothmoon:creature.gecko_des_lianes.autotomy",
+      "grip": "behemothmoon:creature.gecko_des_lianes.grip",
+      "hurt": "behemothmoon:creature.gecko_des_lianes.hurt",
+      "death": "behemothmoon:creature.gecko_des_lianes.death"
+    },
+    "clips": {
+      "gecko.bond": [
+        [
+          0.1,
+          "step"
+        ]
+      ],
+      "gecko.prise": [
+        [
+          0.6,
+          "grip"
+        ]
+      ]
+    },
+    "interval": 900
+  }
+}

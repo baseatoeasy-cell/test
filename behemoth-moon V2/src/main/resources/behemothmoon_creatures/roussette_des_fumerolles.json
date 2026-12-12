@@ -1,0 +1,45 @@
+{
+  "width": 0.6,
+  "height": 0.6,
+  "health": 10,
+  "speed": 0.25,
+  "xp": [
+    1,
+    3
+  ],
+  "category": "ambient",
+  "fire_immune": true,
+  "idle": "roussette.dort",
+  "walk": "roussette.vol",
+  "walk_speed": 4.0,
+  "behavior": {
+    "persistent": true,
+    "roost": true,
+    "move": "perch"
+  },
+  "sheet": "Roussette des fumerolles: colonies of 3 to 5 under the basalt vaults near the lava; cruise 3.5-4.5 blocks/s, next roost within 8 blocks; lets go at tick 3, grips at ticks 13-15",
+  "model": "roussette_des_fumerolles",
+  "clips": {
+    "roussette.approche": 0.7917,
+    "roussette.dort": 2.4167,
+    "roussette.envol": 0.9167,
+    "roussette.eveil": 0.5833,
+    "roussette.fuite": 0.7917,
+    "roussette.plane": 0.9583,
+    "roussette.prise": 0.75,
+    "roussette.repli": 1,
+    "roussette.vol": 0.2917
+  },
+  "sounds": {
+    "events": {
+      "ambient": "behemothmoon:creature.roussette_des_fumerolles.ambient",
+      "cry": "behemothmoon:creature.roussette_des_fumerolles.cry",
+      "wings": "behemothmoon:creature.roussette_des_fumerolles.wings",
+      "grip": "behemothmoon:creature.roussette_des_fumerolles.grip",
+      "hurt": "behemothmoon:creature.roussette_des_fumerolles.hurt",
+      "death": "behemothmoon:creature.roussette_des_fumerolles.death"
+    },
+    "clips": {},
+    "interval": 900
+  }
+}

@@ -36,6 +36,8 @@ public class BehemoonCreature extends PathfinderMob {
     private static final EntityDataAccessor<Boolean> BABY = SynchedEntityData.defineId(BehemoonCreature.class, EntityDataSerializers.BOOLEAN);
     /** v2.21.0 - the whole body's pitch in degrees (-90: nose up), for the Papillon clinging to a hanging vine. */
     private static final EntityDataAccessor<Float> BODY_PITCH = SynchedEntityData.defineId(BehemoonCreature.class, EntityDataSerializers.FLOAT);
+    /** v2.25.1 - state bits drawn by the client: 1 the Gecko without its tail, 2 a Detritivore buried, 4 a Lava Golem asleep. */
+    private static final EntityDataAccessor<Integer> STATE = SynchedEntityData.defineId(BehemoonCreature.class, EntityDataSerializers.INT);
 
     private CreatureSpecies base;
     private CreatureSpecies species;
@@ -105,7 +107,7 @@ public class BehemoonCreature extends PathfinderMob {
     @Override
     public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
         super.onSyncedDataUpdated(key);
-        if (VARIANT.equals(key) || GROWTH.equals(key) || BABY.equals(key)) {
+        if (VARIANT.equals(key) || GROWTH.equals(key) || BABY.equals(key) || STATE.equals(key)) {
             refreshDimensions();
         }
     }
@@ -114,8 +116,24 @@ public class BehemoonCreature extends PathfinderMob {
     public net.minecraft.world.entity.EntityDimensions getDimensions(net.minecraft.world.entity.Pose pose) {
         CreatureSpecies s = species();
         float k = growthScale();
-        return net.minecraft.world.entity.EntityDimensions.scalable(s.width * k, s.height * k);
+        // a buried Detritivore shows only its eyes: its box goes down with it (sheet)
+        float h = (state() & 2) != 0 ? 0.3F : 1.0F;
+        return net.minecraft.world.entity.EntityDimensions.scalable(s.width * k, s.height * k * h);
     }
+
+    public int state() {
+        return entityData.get(STATE);
+    }
+
+    public void setState(int bit, boolean on) {
+        int v = entityData.get(STATE);
+        entityData.set(STATE, on ? v | bit : v & ~bit);
+    }
+
+    /** v2.25.1 - the scarlet region's creatures: their own timers (Gecko's tail, Golem's last alarm...). */
+    public long tailAt = -1L;
+    public long lastSignal = -1000L;
+    public net.minecraft.world.phys.Vec3 signalAt;
 
     @Override
     public net.minecraft.world.entity.SpawnGroupData finalizeSpawn(net.minecraft.world.level.ServerLevelAccessor level,
@@ -208,6 +226,7 @@ public class BehemoonCreature extends PathfinderMob {
         entityData.define(GROWTH, 0.0F);
         entityData.define(BABY, false);
         entityData.define(BODY_PITCH, 0.0F);
+        entityData.define(STATE, 0);
     }
 
     public float bodyPitch() {
@@ -235,6 +254,10 @@ public class BehemoonCreature extends PathfinderMob {
             lookControl = new net.minecraft.world.entity.ai.control.SmoothSwimmingLookControl(this, 10);
             setPathfindingMalus(net.minecraft.world.level.pathfinder.BlockPathTypes.WATER, 0.0F);
             return new net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation(this, level);
+        }
+        if (baseSpecies().behavior.has("gecko")) {
+            // v2.25.1 - the Gecko climbs the walls like a spider
+            return new net.minecraft.world.entity.ai.navigation.WallClimberNavigation(this, level);
         }
         if ("amphibious".equals(move)) {
             // v2.22.0 - the Fendecume: walks on the rocks and swims in the pools (as the axolotl does)
@@ -400,7 +423,7 @@ public class BehemoonCreature extends PathfinderMob {
     /** The Plieur climbs the jade trunks it walks into. */
     @Override
     public boolean onClimbable() {
-        if ("glide".equals(baseSpecies().move()) && horizontalCollision) {
+        if (("glide".equals(baseSpecies().move()) || baseSpecies().behavior.has("gecko")) && horizontalCollision) {
             return true;
         }
         return super.onClimbable();
@@ -542,6 +565,9 @@ public class BehemoonCreature extends PathfinderMob {
     public boolean hurt(net.minecraft.world.damagesource.DamageSource source, float amount) {
         // v2.25.0 - a Legionnaire's shield stops a blow from the front; the Legion does not hurt itself
         if (!level().isClientSide && (LegionBrain.legion(this) && LegionBrain.legion(source.getEntity()) || LegionBrain.blocks(this, source))) {
+            return false;
+        }
+        if (!level().isClientSide && ScarletFauna.intercept(this, source)) {
             return false;
         }
         boolean hurt = super.hurt(source, amount);
@@ -988,6 +1014,10 @@ public class BehemoonCreature extends PathfinderMob {
     @Override
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
+        tag.putInt("ScarletState", entityData.get(STATE));
+        if (tailAt >= 0) {
+            tag.putLong("TailAt", tailAt);
+        }
         CreatureSpecies b = baseSpecies();
         if (!b.variants.isEmpty()) {
             tag.putString("Variant", b.variants.get(Math.floorMod(variant(), b.variants.size())));
@@ -1033,6 +1063,8 @@ public class BehemoonCreature extends PathfinderMob {
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
+        entityData.set(STATE, tag.getInt("ScarletState"));
+        tailAt = tag.contains("TailAt") ? tag.getLong("TailAt") : -1L;
         if (tag.contains("Home")) {
             home = net.minecraft.core.BlockPos.of(tag.getLong("Home"));
         }

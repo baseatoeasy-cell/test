@@ -1,0 +1,133 @@
+{
+  "width": 1.6,
+  "height": 2.6,
+  "health": 260,
+  "speed": 0.25,
+  "attack": 22,
+  "armor": 10,
+  "toughness": 4,
+  "knockback_resistance": 0.6,
+  "xp": [
+    50,
+    70
+  ],
+  "category": "monster",
+  "yaw": -90,
+  "fire_immune": true,
+  "idle": "fauchecendre.veille",
+  "walk": "fauchecendre.marche",
+  "walk_speed": 1.74,
+  "run": "fauchecendre.course",
+  "run_speed": 6.920000000000001,
+  "behavior": {
+    "predator": true,
+    "detect": 24,
+    "persistent": true,
+    "stalk": {
+      "clip": "fauchecendre.traque",
+      "speed": 2.31,
+      "until": 11
+    },
+    "turn_clip": "fauchecendre.virage_droite",
+    "actions": [
+      {
+        "seq": [
+          "fauchecendre.repos"
+        ],
+        "weight": 2
+      },
+      {
+        "seq": [
+          "fauchecendre.veille"
+        ],
+        "weight": 3
+      }
+    ],
+    "attacks": [
+      {
+        "clip": "fauchecendre.coup_de_griffes",
+        "range": [
+          0,
+          3.2
+        ],
+        "weight": 3,
+        "cooldown": 18,
+        "hits": [
+          {
+            "t": 0.817,
+            "dmg": 1.0,
+            "reach": 3.2,
+            "arc": 110
+          }
+        ]
+      },
+      {
+        "clip": "fauchecendre.bond_morsure",
+        "range": [
+          3.5,
+          8.0
+        ],
+        "weight": 4,
+        "cooldown": 50,
+        "lock": true,
+        "lunge": {
+          "from": 0.55,
+          "to": 1.25,
+          "distance": 4.5
+        },
+        "hits": [
+          {
+            "t": 1.283,
+            "dmg": 1.4,
+            "reach": 2.8,
+            "arc": 90
+          }
+        ]
+      }
+    ]
+  },
+  "sheet": "Fauchecendre V02: rare raptor of the isolated plateaus; stalk 1.54, walk 1.74, sprint 8.65 blocks/s; leap-bite at 1.283 s, claws at 0.817 s",
+  "model": "fauchecendre",
+  "clips": {
+    "fauchecendre.acceleration": 2.4,
+    "fauchecendre.bond_morsure": 2.55,
+    "fauchecendre.coup_de_griffes": 1.8167,
+    "fauchecendre.course": 0.4333,
+    "fauchecendre.marche": 0.8167,
+    "fauchecendre.repos": 3.5,
+    "fauchecendre.traque": 1,
+    "fauchecendre.veille": 2.95,
+    "fauchecendre.virage_droite": 2.2,
+    "fauchecendre.virage_gauche": 2.2
+  },
+  "sounds": {
+    "events": {
+      "ambient": "behemothmoon:creature.fauchecendre.ambient",
+      "alert": "behemothmoon:creature.fauchecendre.alert",
+      "bite": "behemothmoon:creature.fauchecendre.bite",
+      "claws": "behemothmoon:creature.fauchecendre.claws",
+      "step": "behemothmoon:creature.fauchecendre.step",
+      "hurt": "behemothmoon:creature.fauchecendre.hurt",
+      "death": "behemothmoon:creature.fauchecendre.death"
+    },
+    "clips": {
+      "fauchecendre.coup_de_griffes": [
+        [
+          0.7,
+          "claws"
+        ]
+      ],
+      "fauchecendre.bond_morsure": [
+        [
+          0.4,
+          "alert"
+        ],
+        [
+          1.2,
+          "bite"
+        ]
+      ]
+    },
+    "interval": 600
+  }
+}

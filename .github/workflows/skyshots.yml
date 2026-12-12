@@ -112,6 +112,7 @@ jobs:
           if [ "${{ inputs.plan }}" = "regolith" ]; then export EXTRA_JVM=-Dbehemothmoon.skyshots.regolith=true; fi
           if [ "${{ inputs.plan }}" = "terraces" ]; then export EXTRA_JVM=-Dbehemothmoon.skyshots.terraces=true; fi
           if [ "${{ inputs.plan }}" = "legion" ]; then export EXTRA_JVM=-Dbehemothmoon.skyshots.legion=true; fi
+          if [ "${{ inputs.plan }}" = "scarlet" ]; then export EXTRA_JVM=-Dbehemothmoon.skyshots.scarlet=true; fi
           if [ -n "${{ inputs.only }}" ]; then export EXTRA_JVM="$EXTRA_JVM -Dbehemothmoon.skyshots.only=${{ inputs.only }}"; fi
           bash "behemoth-moon V2/tools/ci/run_game.sh" plain 1280x720 60
       - name: Captures with Oculus + Complementary

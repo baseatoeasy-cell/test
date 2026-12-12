@@ -1,0 +1,122 @@
+{
+  "width": 2.2,
+  "height": 1.4,
+  "health": 140,
+  "speed": 0.25,
+  "attack": 16,
+  "armor": 8,
+  "toughness": 2,
+  "knockback_resistance": 0.4,
+  "xp": [
+    25,
+    35
+  ],
+  "category": "monster",
+  "yaw": -90,
+  "fire_immune": true,
+  "idle": "tarantule.veille",
+  "walk": "tarantule.marche",
+  "walk_speed": 1.48,
+  "run": "tarantule.course",
+  "run_speed": 4.212000000000001,
+  "death": "tarantule.chute",
+  "hurt": "tarantule.degats",
+  "behavior": {
+    "predator": true,
+    "persistent": true,
+    "vibration": {
+      "range": 10,
+      "listen": "tarantule.ecoute",
+      "freeze": "tarantule.traque_arret",
+      "lose": 30,
+      "prey": [
+        "gecko_des_lianes"
+      ]
+    },
+    "attacks": [
+      {
+        "clip": "tarantule.morsure",
+        "range": [
+          0,
+          2.8
+        ],
+        "weight": 3,
+        "cooldown": 16,
+        "hits": [
+          {
+            "t": 0.4,
+            "dmg": 1.0,
+            "reach": 2.8,
+            "arc": 90
+          }
+        ]
+      },
+      {
+        "clip": "tarantule.bond_morsure",
+        "range": [
+          3.0,
+          6.5
+        ],
+        "weight": 3,
+        "cooldown": 50,
+        "lock": true,
+        "lunge": {
+          "from": 0.48,
+          "to": 0.95,
+          "distance": 3.0
+        },
+        "hits": [
+          {
+            "t": 0.95,
+            "dmg": 1.3,
+            "reach": 2.6,
+            "arc": 90
+          }
+        ]
+      }
+    ]
+  },
+  "sheet": "Tarantule des failles V01: dry caves; tracks the vibrations of steps (10 blocks), freezes when they stop; bite at tick 8, leap-bite at tick 19 (2.08 blocks)",
+  "model": "tarantule_des_failles",
+  "clips": {
+    "tarantule.bond_morsure": 2.1,
+    "tarantule.chute": 1.9,
+    "tarantule.course": 0.55,
+    "tarantule.degats": 0.85,
+    "tarantule.ecoute": 1.65,
+    "tarantule.marche": 0.8,
+    "tarantule.morsure": 1.1167,
+    "tarantule.traque_arret": 2.85,
+    "tarantule.veille": 2.5
+  },
+  "sounds": {
+    "events": {
+      "ambient": "behemothmoon:creature.tarantule_des_failles.ambient",
+      "listen": "behemothmoon:creature.tarantule_des_failles.listen",
+      "bite": "behemothmoon:creature.tarantule_des_failles.bite",
+      "leap": "behemothmoon:creature.tarantule_des_failles.leap",
+      "step": "behemothmoon:creature.tarantule_des_failles.step",
+      "hurt": "behemothmoon:creature.tarantule_des_failles.hurt",
+      "death": "behemothmoon:creature.tarantule_des_failles.death"
+    },
+    "clips": {
+      "tarantule.morsure": [
+        [
+          0.35,
+          "bite"
+        ]
+      ],
+      "tarantule.bond_morsure": [
+        [
+          0.45,
+          "leap"
+        ],
+        [
+          0.9,
+          "bite"
+        ]
+      ]
+    },
+    "interval": 700
+  }
+}

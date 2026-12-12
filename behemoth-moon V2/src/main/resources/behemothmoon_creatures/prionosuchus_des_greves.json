@@ -1,0 +1,95 @@
+{
+  "width": 1.5,
+  "height": 0.9,
+  "health": 120,
+  "speed": 0.25,
+  "attack": 18,
+  "armor": 6,
+  "toughness": 2,
+  "knockback_resistance": 0.5,
+  "xp": [
+    15,
+    25
+  ],
+  "category": "creature",
+  "aquatic": true,
+  "yaw": -90,
+  "fire_immune": true,
+  "idle": "prionosuchus.repos_terre",
+  "walk": "prionosuchus.marche",
+  "walk_speed": 1.35,
+  "run": "prionosuchus.sprint",
+  "run_speed": 5.75,
+  "behavior": {
+    "move": "amphibious",
+    "persistent": true,
+    "no_suffocation": true,
+    "water_move": "prionosuchus.nage",
+    "water_idle": "prionosuchus.repos_eau",
+    "shore": true,
+    "dive": "prionosuchus.entree_eau",
+    "attacks": [
+      {
+        "clip": "prionosuchus.morsure",
+        "range": [
+          0,
+          3.0
+        ],
+        "weight": 1,
+        "cooldown": 30,
+        "hits": [
+          {
+            "t": 0.7,
+            "dmg": 1.0,
+            "reach": 3.0,
+            "arc": 80
+          }
+        ]
+      }
+    ]
+  },
+  "sheet": "Prionosuchus des greves V02: basks on the shores of the Scarlet Sea, dives when disturbed; walk 1.35, sprint 5.75, swim 7.40 blocks/s; bite at 0.70 s",
+  "model": "prionosuchus_des_greves",
+  "clips": {
+    "prionosuchus.acceleration_nage": 2.2,
+    "prionosuchus.entree_eau": 2.1,
+    "prionosuchus.marche": 0.8,
+    "prionosuchus.morsure": 1.5,
+    "prionosuchus.nage": 0.9,
+    "prionosuchus.nage_rapide": 0.6167,
+    "prionosuchus.repos_eau": 2.4,
+    "prionosuchus.repos_terre": 2.5,
+    "prionosuchus.sortie_eau": 2.4,
+    "prionosuchus.sprint": 0.3333
+  },
+  "sounds": {
+    "events": {
+      "ambient": "behemothmoon:creature.prionosuchus_des_greves.ambient",
+      "splash": "behemothmoon:creature.prionosuchus_des_greves.splash",
+      "bite": "behemothmoon:creature.prionosuchus_des_greves.bite",
+      "hurt": "behemothmoon:creature.prionosuchus_des_greves.hurt",
+      "death": "behemothmoon:creature.prionosuchus_des_greves.death"
+    },
+    "clips": {
+      "prionosuchus.morsure": [
+        [
+          0.65,
+          "bite"
+        ]
+      ],
+      "prionosuchus.entree_eau": [
+        [
+          0.3,
+          "splash"
+        ]
+      ],
+      "prionosuchus.sortie_eau": [
+        [
+          0.2,
+          "splash"
+        ]
+      ]
+    },
+    "interval": 700
+  }
+}

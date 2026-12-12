@@ -2848,10 +2848,10 @@
     "subtitle": "subtitles.behemothmoon.creature.tusker.ambient",
     "sounds": [
       {
-        "name": "minecraft:entity.hoglin.ambient",
-        "type": "event",
-        "volume": 0.9,
-        "pitch": 0.55
+        "name": "behemothmoon:mob/tusker/growl",
+        "volume": 0.8,
+        "pitch": 1.0,
+        "attenuation_distance": 24
       }
     ]
   },
@@ -2859,10 +2859,10 @@
     "subtitle": "subtitles.behemothmoon.creature.tusker.grunt",
     "sounds": [
       {
-        "name": "minecraft:entity.hoglin.angry",
-        "type": "event",
-        "volume": 1.3,
-        "pitch": 0.5
+        "name": "behemothmoon:mob/tusker/growl",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2870,10 +2870,10 @@
     "subtitle": "subtitles.behemothmoon.creature.tusker.charge",
     "sounds": [
       {
-        "name": "minecraft:entity.ravager.roar",
-        "type": "event",
-        "volume": 1.2,
-        "pitch": 0.8
+        "name": "behemothmoon:mob/tusker/charge_growl",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 40
       }
     ]
   },
@@ -3078,6 +3078,746 @@
         "type": "event",
         "volume": 1.0,
         "pitch": 0.8
+      }
+    ]
+  },
+  "creature.fauchecendre.ambient": {
+    "subtitle": "subtitles.behemothmoon.creature.fauchecendre.ambient",
+    "sounds": [
+      {
+        "name": "behemothmoon:mob/fauchecendre/signal",
+        "volume": 0.7,
+        "pitch": 1.0,
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "creature.fauchecendre.alert": {
+    "subtitle": "subtitles.behemothmoon.creature.fauchecendre.alert",
+    "sounds": [
+      {
+        "name": "behemothmoon:mob/fauchecendre/signal",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "creature.fauchecendre.bite": {
+    "subtitle": "subtitles.behemothmoon.creature.fauchecendre.bite",
+    "sounds": [
+      {
+        "name": "behemothmoon:mob/fauchecendre/morsure",
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.fauchecendre.claws": {
+    "subtitle": "subtitles.behemothmoon.creature.fauchecendre.claws",
+    "sounds": [
+      {
+        "name": "behemothmoon:mob/fauchecendre/griffes",
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.fauchecendre.step": {
+    "subtitle": "subtitles.behemothmoon.creature.fauchecendre.step",
+    "sounds": [
+      {
+        "name": "minecraft:entity.horse.step",
+        "type": "event",
+        "volume": 0.4,
+        "pitch": 1.3
+      }
+    ]
+  },
+  "creature.fauchecendre.hurt": {
+    "subtitle": "subtitles.behemothmoon.creature.fauchecendre.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.ravager.hurt",
+        "type": "event",
+        "volume": 0.9,
+        "pitch": 1.4
+      }
+    ]
+  },
+  "creature.fauchecendre.death": {
+    "subtitle": "subtitles.behemothmoon.creature.fauchecendre.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.ravager.death",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 1.3
+      }
+    ]
+  },
+  "creature.tarantule_des_failles.ambient": {
+    "subtitle": "subtitles.behemothmoon.creature.tarantule_des_failles.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.spider.ambient",
+        "type": "event",
+        "volume": 0.5,
+        "pitch": 0.5
+      }
+    ]
+  },
+  "creature.tarantule_des_failles.listen": {
+    "subtitle": "subtitles.behemothmoon.creature.tarantule_des_failles.listen",
+    "sounds": [
+      {
+        "name": "behemothmoon:mob/tarantule_des_failles/ecoute",
+        "volume": 0.9,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.tarantule_des_failles.bite": {
+    "subtitle": "subtitles.behemothmoon.creature.tarantule_des_failles.bite",
+    "sounds": [
+      {
+        "name": "behemothmoon:mob/tarantule_des_failles/morsure",
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.tarantule_des_failles.leap": {
+    "subtitle": "subtitles.behemothmoon.creature.tarantule_des_failles.leap",
+    "sounds": [
+      {
+        "name": "behemothmoon:mob/tarantule_des_failles/bond",
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.tarantule_des_failles.step": {
+    "subtitle": "subtitles.behemothmoon.creature.tarantule_des_failles.step",
+    "sounds": [
+      {
+        "name": "minecraft:entity.spider.step",
+        "type": "event",
+        "volume": 0.5,
+        "pitch": 0.6
+      }
+    ]
+  },
+  "creature.tarantule_des_failles.hurt": {
+    "subtitle": "subtitles.behemothmoon.creature.tarantule_des_failles.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.spider.hurt",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.55
+      }
+    ]
+  },
+  "creature.tarantule_des_failles.death": {
+    "subtitle": "subtitles.behemothmoon.creature.tarantule_des_failles.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.spider.death",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.55
+      }
+    ]
+  },
+  "creature.prionosuchus_des_greves.ambient": {
+    "subtitle": "subtitles.behemothmoon.creature.prionosuchus_des_greves.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.hoglin.ambient",
+        "type": "event",
+        "volume": 0.5,
+        "pitch": 1.3
+      }
+    ]
+  },
+  "creature.prionosuchus_des_greves.splash": {
+    "subtitle": "subtitles.behemothmoon.creature.prionosuchus_des_greves.splash",
+    "sounds": [
+      {
+        "name": "behemothmoon:mob/prionosuchus/eclaboussure",
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.prionosuchus_des_greves.bite": {
+    "subtitle": "subtitles.behemothmoon.creature.prionosuchus_des_greves.bite",
+    "sounds": [
+      {
+        "name": "behemothmoon:mob/prionosuchus/morsure",
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.prionosuchus_des_greves.hurt": {
+    "subtitle": "subtitles.behemothmoon.creature.prionosuchus_des_greves.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.hoglin.hurt",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 1.2
+      }
+    ]
+  },
+  "creature.prionosuchus_des_greves.death": {
+    "subtitle": "subtitles.behemothmoon.creature.prionosuchus_des_greves.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.hoglin.death",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 1.2
+      }
+    ]
+  },
+  "creature.mosasaure_des_gouffres.ambient": {
+    "subtitle": "subtitles.behemothmoon.creature.mosasaure_des_gouffres.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.elder_guardian.ambient",
+        "type": "event",
+        "volume": 0.6,
+        "pitch": 0.6
+      }
+    ]
+  },
+  "creature.mosasaure_des_gouffres.bite": {
+    "subtitle": "subtitles.behemothmoon.creature.mosasaure_des_gouffres.bite",
+    "sounds": [
+      {
+        "name": "behemothmoon:mob/mosasaure/morsure",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "creature.mosasaure_des_gouffres.breath": {
+    "subtitle": "subtitles.behemothmoon.creature.mosasaure_des_gouffres.breath",
+    "sounds": [
+      {
+        "name": "behemothmoon:mob/mosasaure/souffle",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "creature.mosasaure_des_gouffres.bubble": {
+    "subtitle": "subtitles.behemothmoon.creature.mosasaure_des_gouffres.bubble",
+    "sounds": [
+      {
+        "name": "behemothmoon:mob/mosasaure/bulle",
+        "volume": 0.8,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.mosasaure_des_gouffres.hurt": {
+    "subtitle": "subtitles.behemothmoon.creature.mosasaure_des_gouffres.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.elder_guardian.hurt",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.6
+      }
+    ]
+  },
+  "creature.mosasaure_des_gouffres.death": {
+    "subtitle": "subtitles.behemothmoon.creature.mosasaure_des_gouffres.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.elder_guardian.death",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.6
+      }
+    ]
+  },
+  "creature.charognard_ecarlate.ambient": {
+    "subtitle": "subtitles.behemothmoon.creature.charognard_ecarlate.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.parrot.ambient",
+        "type": "event",
+        "volume": 0.6,
+        "pitch": 0.5
+      }
+    ]
+  },
+  "creature.charognard_ecarlate.wings": {
+    "subtitle": "subtitles.behemothmoon.creature.charognard_ecarlate.wings",
+    "sounds": [
+      {
+        "name": "minecraft:entity.parrot.fly",
+        "type": "event",
+        "volume": 0.8,
+        "pitch": 0.55
+      }
+    ]
+  },
+  "creature.charognard_ecarlate.peck": {
+    "subtitle": "subtitles.behemothmoon.creature.charognard_ecarlate.peck",
+    "sounds": [
+      {
+        "name": "minecraft:block.bone_block.hit",
+        "type": "event",
+        "volume": 0.7,
+        "pitch": 1.2
+      }
+    ]
+  },
+  "creature.charognard_ecarlate.hurt": {
+    "subtitle": "subtitles.behemothmoon.creature.charognard_ecarlate.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.parrot.hurt",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.6
+      }
+    ]
+  },
+  "creature.charognard_ecarlate.death": {
+    "subtitle": "subtitles.behemothmoon.creature.charognard_ecarlate.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.parrot.death",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.6
+      }
+    ]
+  },
+  "creature.detritivore_volcanique.ambient": {
+    "subtitle": "subtitles.behemothmoon.creature.detritivore_volcanique.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.silverfish.ambient",
+        "type": "event",
+        "volume": 0.35,
+        "pitch": 0.6
+      }
+    ]
+  },
+  "creature.detritivore_volcanique.dig": {
+    "subtitle": "subtitles.behemothmoon.creature.detritivore_volcanique.dig",
+    "sounds": [
+      {
+        "name": "minecraft:block.sand.break",
+        "type": "event",
+        "volume": 0.8,
+        "pitch": 0.7
+      }
+    ]
+  },
+  "creature.detritivore_volcanique.step": {
+    "subtitle": "subtitles.behemothmoon.creature.detritivore_volcanique.step",
+    "sounds": [
+      {
+        "name": "minecraft:entity.silverfish.step",
+        "type": "event",
+        "volume": 0.35,
+        "pitch": 0.7
+      }
+    ]
+  },
+  "creature.detritivore_volcanique.hurt": {
+    "subtitle": "subtitles.behemothmoon.creature.detritivore_volcanique.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.silverfish.hurt",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.7
+      }
+    ]
+  },
+  "creature.detritivore_volcanique.death": {
+    "subtitle": "subtitles.behemothmoon.creature.detritivore_volcanique.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.silverfish.death",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.7
+      }
+    ]
+  },
+  "creature.drake_de_vesh.ambient": {
+    "subtitle": "subtitles.behemothmoon.creature.drake_de_vesh.ambient",
+    "sounds": [
+      {
+        "name": "behemothmoon:mob/drake_de_vesh/grognement",
+        "volume": 0.8,
+        "pitch": 1.0,
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "creature.drake_de_vesh.growl": {
+    "subtitle": "subtitles.behemothmoon.creature.drake_de_vesh.growl",
+    "sounds": [
+      {
+        "name": "behemothmoon:mob/drake_de_vesh/grognement",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "creature.drake_de_vesh.wings": {
+    "subtitle": "subtitles.behemothmoon.creature.drake_de_vesh.wings",
+    "sounds": [
+      {
+        "name": "behemothmoon:mob/drake_de_vesh/battement",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "creature.drake_de_vesh.bite": {
+    "subtitle": "subtitles.behemothmoon.creature.drake_de_vesh.bite",
+    "sounds": [
+      {
+        "name": "behemothmoon:mob/drake_de_vesh/morsure",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "creature.drake_de_vesh.tail": {
+    "subtitle": "subtitles.behemothmoon.creature.drake_de_vesh.tail",
+    "sounds": [
+      {
+        "name": "behemothmoon:mob/drake_de_vesh/queue",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "creature.drake_de_vesh.tail_hit": {
+    "subtitle": "subtitles.behemothmoon.creature.drake_de_vesh.tail_hit",
+    "sounds": [
+      {
+        "name": "behemothmoon:mob/drake_de_vesh/impact_queue",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "creature.drake_de_vesh.fireball": {
+    "subtitle": "subtitles.behemothmoon.creature.drake_de_vesh.fireball",
+    "sounds": [
+      {
+        "name": "behemothmoon:mob/drake_de_vesh/boule_depart",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "creature.drake_de_vesh.dive": {
+    "subtitle": "subtitles.behemothmoon.creature.drake_de_vesh.dive",
+    "sounds": [
+      {
+        "name": "behemothmoon:mob/drake_de_vesh/chasse_plongeon",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "creature.drake_de_vesh.dive_hit": {
+    "subtitle": "subtitles.behemothmoon.creature.drake_de_vesh.dive_hit",
+    "sounds": [
+      {
+        "name": "behemothmoon:mob/drake_de_vesh/chasse_impact",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "creature.drake_de_vesh.breath": {
+    "subtitle": "subtitles.behemothmoon.creature.drake_de_vesh.breath",
+    "sounds": [
+      {
+        "name": "behemothmoon:mob/drake_de_vesh/souffle",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "creature.drake_de_vesh.breath_end": {
+    "subtitle": "subtitles.behemothmoon.creature.drake_de_vesh.breath_end",
+    "sounds": [
+      {
+        "name": "behemothmoon:mob/drake_de_vesh/fin_souffle",
+        "volume": 0.8,
+        "pitch": 1.0,
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "creature.drake_de_vesh.hurt": {
+    "subtitle": "subtitles.behemothmoon.creature.drake_de_vesh.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.ender_dragon.hurt",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.8
+      }
+    ]
+  },
+  "creature.drake_de_vesh.death": {
+    "subtitle": "subtitles.behemothmoon.creature.drake_de_vesh.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.ravager.death",
+        "type": "event",
+        "volume": 1.5,
+        "pitch": 0.5
+      }
+    ]
+  },
+  "creature.lava_golem.ambient": {
+    "subtitle": "subtitles.behemothmoon.creature.lava_golem.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:block.lava.ambient",
+        "type": "event",
+        "volume": 0.5,
+        "pitch": 0.7
+      }
+    ]
+  },
+  "creature.lava_golem.wake": {
+    "subtitle": "subtitles.behemothmoon.creature.lava_golem.wake",
+    "sounds": [
+      {
+        "name": "behemothmoon:mob/lava_golem/reveil",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "creature.lava_golem.step": {
+    "subtitle": "subtitles.behemothmoon.creature.lava_golem.step",
+    "sounds": [
+      {
+        "name": "behemothmoon:mob/lava_golem/pas",
+        "volume": 0.8,
+        "pitch": 1.0,
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "creature.lava_golem.breach": {
+    "subtitle": "subtitles.behemothmoon.creature.lava_golem.breach",
+    "sounds": [
+      {
+        "name": "behemothmoon:mob/lava_golem/percee",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "creature.lava_golem.emerge": {
+    "subtitle": "subtitles.behemothmoon.creature.lava_golem.emerge",
+    "sounds": [
+      {
+        "name": "behemothmoon:mob/lava_golem/sortie",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "creature.lava_golem.sweep": {
+    "subtitle": "subtitles.behemothmoon.creature.lava_golem.sweep",
+    "sounds": [
+      {
+        "name": "behemothmoon:mob/lava_golem/revers",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "creature.lava_golem.slam": {
+    "subtitle": "subtitles.behemothmoon.creature.lava_golem.slam",
+    "sounds": [
+      {
+        "name": "behemothmoon:mob/lava_golem/ecrasement",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "creature.lava_golem.hurt": {
+    "subtitle": "subtitles.behemothmoon.creature.lava_golem.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.iron_golem.hurt",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.5
+      }
+    ]
+  },
+  "creature.lava_golem.death": {
+    "subtitle": "subtitles.behemothmoon.creature.lava_golem.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.iron_golem.death",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.5
+      }
+    ]
+  },
+  "creature.roussette_des_fumerolles.ambient": {
+    "subtitle": "subtitles.behemothmoon.creature.roussette_des_fumerolles.ambient",
+    "sounds": [
+      {
+        "name": "behemothmoon:mob/roussette_des_fumerolles/cri",
+        "volume": 0.4,
+        "pitch": 1.0,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "creature.roussette_des_fumerolles.cry": {
+    "subtitle": "subtitles.behemothmoon.creature.roussette_des_fumerolles.cry",
+    "sounds": [
+      {
+        "name": "behemothmoon:mob/roussette_des_fumerolles/cri",
+        "volume": 0.8,
+        "pitch": 1.0,
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "creature.roussette_des_fumerolles.wings": {
+    "subtitle": "subtitles.behemothmoon.creature.roussette_des_fumerolles.wings",
+    "sounds": [
+      {
+        "name": "behemothmoon:mob/roussette_des_fumerolles/battement",
+        "volume": 0.5,
+        "pitch": 1.0,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "creature.roussette_des_fumerolles.grip": {
+    "subtitle": "subtitles.behemothmoon.creature.roussette_des_fumerolles.grip",
+    "sounds": [
+      {
+        "name": "behemothmoon:mob/roussette_des_fumerolles/accroche",
+        "volume": 0.7,
+        "pitch": 1.0,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "creature.roussette_des_fumerolles.hurt": {
+    "subtitle": "subtitles.behemothmoon.creature.roussette_des_fumerolles.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.bat.hurt",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.7
+      }
+    ]
+  },
+  "creature.roussette_des_fumerolles.death": {
+    "subtitle": "subtitles.behemothmoon.creature.roussette_des_fumerolles.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.bat.death",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.7
+      }
+    ]
+  },
+  "creature.gecko_des_lianes.step": {
+    "subtitle": "subtitles.behemothmoon.creature.gecko_des_lianes.step",
+    "sounds": [
+      {
+        "name": "behemothmoon:mob/gecko_des_lianes/appui",
+        "volume": 0.5,
+        "pitch": 1.0,
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "creature.gecko_des_lianes.autotomy": {
+    "subtitle": "subtitles.behemothmoon.creature.gecko_des_lianes.autotomy",
+    "sounds": [
+      {
+        "name": "behemothmoon:mob/gecko_des_lianes/autotomie",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "creature.gecko_des_lianes.grip": {
+    "subtitle": "subtitles.behemothmoon.creature.gecko_des_lianes.grip",
+    "sounds": [
+      {
+        "name": "behemothmoon:mob/gecko_des_lianes/prise",
+        "volume": 0.7,
+        "pitch": 1.0,
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "creature.gecko_des_lianes.hurt": {
+    "subtitle": "subtitles.behemothmoon.creature.gecko_des_lianes.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.silverfish.hurt",
+        "type": "event",
+        "volume": 0.8,
+        "pitch": 1.5
+      }
+    ]
+  },
+  "creature.gecko_des_lianes.death": {
+    "subtitle": "subtitles.behemothmoon.creature.gecko_des_lianes.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.silverfish.death",
+        "type": "event",
+        "volume": 0.8,
+        "pitch": 1.5
       }
     ]
   },

@@ -61,6 +61,18 @@ public final class ModCreatures {
         EGGS.put("tusker", new int[]{0x6E2A2C, 0x34405A});
         EGGS.put("graveur_des_sceaux", new int[]{0x161213, 0xB0221A});
         EGGS.put("aiguilleur_de_sang", new int[]{0x552B20, 0xFF4030});
+        // v2.25.1 - the scarlet region's wildlife (land, sea, caves)
+        EGGS.put("fauchecendre", new int[]{0x6E6A66, 0xC4502A});
+        EGGS.put("charognard_ecarlate", new int[]{0x2A1E1C, 0xE8DCC8});
+        EGGS.put("detritivore_volcanique", new int[]{0x4E2A5A, 0xFF8A30});
+        EGGS.put("drake_de_vesh", new int[]{0x5A1A16, 0xFF6A20});
+        EGGS.put("prionosuchus_des_greves", new int[]{0x6A6A5A, 0xB04030});
+        EGGS.put("mosasaure_des_gouffres", new int[]{0x3A4A5A, 0xFF8040});
+        EGGS.put("tarantule_des_failles", new int[]{0x2E1A1C, 0xFF5020});
+        EGGS.put("lava_golem", new int[]{0x2A2426, 0xFF7A20});
+        EGGS.put("roussette_des_fumerolles", new int[]{0x3A2E2A, 0xE0A050});
+        EGGS.put("gecko_des_lianes", new int[]{0xB0221A, 0xE8C080});
+        EGGS.put("queue_de_gecko", new int[]{0xB0221A, 0x6E1A14});
     }
 
     public static final Map<String, RegistryObject<EntityType<BehemoonCreature>>> TYPES = new LinkedHashMap<>();

@@ -1,0 +1,1209 @@
+package dev.behemothmoon.creature;
+
+import com.google.gson.JsonObject;
+import dev.behemothmoon.BehemothMoon;
+import dev.behemothmoon.world.Behemoon;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.particles.BlockParticleOption;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.entity.ai.goal.GoalSelector;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.minecraftforge.event.level.BlockEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+
+import java.util.ArrayList;
+import java.util.EnumSet;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.UUID;
+
+/**
+ * v2.25.1 - the life of the scarlet region besides the Legion (Alexandre, 12/12: the land, the sea and the caves): the
+ * sheets of the delivery "Terres et Mer ecarlates" and "Grottes ecarlates".
+ * <ul>
+ *   <li>Lava Golem: asleep curled in a recess; wakes at a block mined within 12, a sprint within 7, a blow or a fall within
+ *   9, or struck; breaks through what stands between it and its prey; back to sleep after 8 s with no signal.</li>
+ *   <li>Gecko des lianes: climbs the walls, flees, jumps to a vine; a Tarantula's bite on its tail takes only the tail
+ *   (one decoy that wriggles 2 s), which grows back in 120 s.</li>
+ *   <li>Roussette des fumerolles: hangs under the vaults in colonies, flies off together when disturbed, takes another
+ *   roost within 8 blocks.</li>
+ *   <li>Charognard ecarlate: circles over a fight or a patrol, lands by the remains, pecks and leaves the bones.</li>
+ *   <li>Detritivore volcanique: digs through the remains on the ground (they go), buries itself when in danger.</li>
+ *   <li>Prionosuchus des greves: basks on the shore, dives when disturbed, comes back; bites back when struck.</li>
+ * </ul>
+ * The Tarantula hears the steps (10 blocks); the Fauchecendre, the Mosasaure and the Golem fight with LegionBrain's fight.
+ */
+@Mod.EventBusSubscriber(modid = BehemothMoon.MOD_ID)
+public final class ScarletFauna {
+
+    private ScarletFauna() {
+    }
+
+    public static void install(BehemoonCreature m, GoalSelector goals, GoalSelector targets) {
+        JsonObject b = m.baseSpecies().behavior;
+        if (b.has("predator") || b.has("shore")) {
+            LegionBrain.installPredator(m, goals, targets);
+        }
+        if (b.has("vibration")) {
+            targets.addGoal(2, new VibrationGoal(m));
+        }
+        if (b.has("golem")) {
+            goals.addGoal(0, new GolemGoal(m));
+        }
+        if (b.has("shore")) {
+            goals.addGoal(2, new ShoreGoal(m));
+        }
+        if (b.has("scavenger")) {
+            goals.addGoal(2, new ScavengerGoal(m));
+        }
+        if (b.has("detritivore")) {
+            goals.addGoal(2, new DetritivoreGoal(m));
+        }
+        if (b.has("roost")) {
+            goals.addGoal(2, new RoostGoal(m));
+        }
+        if (b.has("gecko")) {
+            goals.addGoal(2, new GeckoGoal(m));
+        }
+        if (b.has("decoy")) {
+            goals.addGoal(0, new DecoyGoal(m));
+        }
+        if (b.has("drake")) {
+            DrakeBrain.install(m, goals, targets);
+        }
+    }
+
+    static boolean is(LivingEntity e, String id) {
+        return e instanceof BehemoonCreature c && c.baseSpecies().id.equals(id);
+    }
+
+    /** A Lava Golem asleep does not see, hear nor fight until something wakes it. */
+    public static boolean dormant(BehemoonCreature m) {
+        return (m.state() & 4) != 0;
+    }
+
+    static Player near(BehemoonCreature m, double r, boolean sneakersToo) {
+        Player best = null;
+        double bd = r * r;
+        for (Player p : m.level().players()) {
+            if (p.isSpectator() || p.isCreative() || !p.isAlive() || !sneakersToo && p.isShiftKeyDown()) {
+                continue;
+            }
+            double d = p.distanceToSqr(m);
+            if (d < bd) {
+                bd = d;
+                best = p;
+            }
+        }
+        return best;
+    }
+
+    // ------------------------------------------------------------------ events: deaths for the scavengers, noises for the golems
+
+    /** Recent deaths on the scarlet lands: where and when (the Charognards circle over them). */
+    static final List<long[]> DEATHS = new ArrayList<>();
+
+    @SubscribeEvent
+    public static void onDeath(LivingDeathEvent event) {
+        LivingEntity e = event.getEntity();
+        if (!(e.level() instanceof ServerLevel level) || !level.dimension().equals(Behemoon.LEVEL) || e.getBbWidth() < 0.5F) {
+            return;
+        }
+        synchronized (DEATHS) {
+            DEATHS.add(new long[]{e.blockPosition().asLong(), level.getGameTime(), 0});
+            if (DEATHS.size() > 64) {
+                DEATHS.remove(0);
+            }
+        }
+        alarm(level, e.position(), 9.0, null);
+    }
+
+    @SubscribeEvent
+    public static void onBreak(BlockEvent.BreakEvent event) {
+        if (event.getLevel() instanceof ServerLevel level && level.dimension().equals(Behemoon.LEVEL) && event.getPlayer() != null) {
+            alarm(level, Vec3.atCenterOf(event.getPos()), 12.0, null);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onHurt(LivingHurtEvent event) {
+        LivingEntity e = event.getEntity();
+        if (e.level() instanceof ServerLevel level && level.dimension().equals(Behemoon.LEVEL)) {
+            alarm(level, e.position(), 9.0, e);
+        }
+    }
+
+    /** A noise for the sleeping golems within r blocks (not their own blows). */
+    static void alarm(ServerLevel level, Vec3 at, double r, LivingEntity source) {
+        for (BehemoonCreature g : level.getEntitiesOfClass(BehemoonCreature.class, new AABB(at, at).inflate(r), c -> c.baseSpecies().behavior.has("golem"))) {
+            if (g == source || source instanceof LivingEntity l && l.getLastHurtByMob() == g) {
+                continue;
+            }
+            g.lastSignal = level.getGameTime();
+            g.signalAt = at;
+        }
+    }
+
+    /**
+     * Before the damage: a Tarantula's bite on a Gecko still tailed takes only the tail (the decoy appears where it came
+     * off, the Tarantula turns to it); true when the blow is taken by that.
+     */
+    public static boolean intercept(BehemoonCreature m, DamageSource source) {
+        if (m.baseSpecies().behavior.has("golem") && dormant(m)) {
+            m.lastSignal = m.level().getGameTime();
+            m.signalAt = source.getEntity() != null ? source.getEntity().position() : m.position();
+        }
+        if (!m.baseSpecies().behavior.has("gecko") || (m.state() & 1) != 0 || !(source.getEntity() instanceof BehemoonCreature t)
+                || !t.baseSpecies().id.equals("tarantule_des_failles")) {
+            return false;
+        }
+        ServerLevel level = (ServerLevel) m.level();
+        m.setState(1, true);
+        m.tailAt = level.getGameTime();
+        m.perform(0, m.getYRot(), "gecko.autotomie");
+        m.playKind("autotomy");
+        Vec3 back = LegionBrain.forward(m.getYRot()).scale(-0.45);
+        var decoy = dev.behemothmoon.registry.ModCreatures.TYPES.get("queue_de_gecko").get().create(level);
+        if (decoy != null) {
+            decoy.moveTo(m.getX() + back.x, m.getY(), m.getZ() + back.z, m.getYRot(), 0.0F);
+            level.addFreshEntity(decoy);
+            t.setTarget(decoy);
+        }
+        m.lastAlarm = level.getGameTime();
+        m.threat = t.position();
+        return true;
+    }
+
+    // ------------------------------------------------------------------ the Tarantula hears the steps
+
+    /** Steps within 10 blocks (a player walking or running, not sneaking; a Gecko moving): its prey and its signal. */
+    static final class VibrationGoal extends net.minecraft.world.entity.ai.goal.target.TargetGoal {
+        private final BehemoonCreature m;
+        private final java.util.Map<Integer, Vec3> was = new java.util.HashMap<>();
+
+        VibrationGoal(BehemoonCreature m) {
+            super(m, false);
+            this.m = m;
+        }
+
+        @Override
+        public boolean canUse() {
+            long now = m.level().getGameTime();
+            if (Math.floorMod(now - m.getId(), 5L) >= 2) {
+                return false;
+            }
+            JsonObject v = m.baseSpecies().behavior.getAsJsonObject("vibration");
+            float r = LegionBrain.f(v, "range", 10.0F);
+            LivingEntity best = null;
+            double bd = r * r;
+            for (LivingEntity e : m.level().getEntitiesOfClass(LivingEntity.class, m.getBoundingBox().inflate(r), e -> e != m && e.isAlive())) {
+                boolean prey = e instanceof Player p ? !p.isCreative() && !p.isSpectator() : is(e, "gecko_des_lianes");
+                if (!prey) {
+                    continue;
+                }
+                Vec3 before = was.put(e.getId(), e.position());
+                boolean stepping = before != null && before.distanceToSqr(e.position()) > 0.01 && e.onGround() && !e.isShiftKeyDown();
+                double d = e.distanceToSqr(m);
+                if (stepping && d < bd) {
+                    bd = d;
+                    best = e;
+                }
+            }
+            if (was.size() > 64) {
+                was.clear();
+            }
+            if (best == null) {
+                return false;
+            }
+            if (now - m.lastSignal > 40 && m.getTarget() == null && !m.busy()) {
+                m.perform(0, m.yawTo(best.position()), v.get("listen").getAsString());
+                m.playKind("listen");
+            }
+            m.lastSignal = now;
+            m.signalAt = best.position();
+            m.setTarget(best);
+            return false;
+        }
+    }
+
+    // ------------------------------------------------------------------ Lava Golem
+
+    static final class GolemGoal extends Goal {
+        private final BehemoonCreature m;
+        private long wakeEnd;
+        private long breachStart = -1;
+        private final List<BlockPos> breach = new ArrayList<>();
+        private long nextBreachCheck;
+        private boolean home;
+
+        GolemGoal(BehemoonCreature m) {
+            this.m = m;
+            setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK, Flag.JUMP));
+        }
+
+        @Override
+        public boolean canUse() {
+            if (m.home == null) {
+                m.home = m.blockPosition();
+            }
+            long now = m.level().getGameTime();
+            if (dormant(m)) {
+                return true;
+            }
+            if (now < wakeEnd || breachStart >= 0) {
+                return true;
+            }
+            // nothing heard, nobody to fight for 8 s: back to its recess, to sleep
+            if (m.getTarget() == null && now - m.lastSignal > 160 && now - m.lastAlarm > 160) {
+                home = true;
+                return true;
+            }
+            return m.getTarget() != null && now >= nextBreachCheck && needsBreach();
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            long now = m.level().getGameTime();
+            return dormant(m) || now < wakeEnd || breachStart >= 0 || home && m.getTarget() == null;
+        }
+
+        @Override
+        public boolean requiresUpdateEveryTick() {
+            return true;
+        }
+
+        @Override
+        public void stop() {
+            home = false;
+            m.motion = null;
+        }
+
+        @Override
+        public void tick() {
+            ServerLevel level = (ServerLevel) m.level();
+            long now = level.getGameTime();
+            if (dormant(m)) {
+                m.getNavigation().stop();
+                m.motion = "lava_golem.sleep";
+                Player sprinter = near(m, 7.0, false);
+                boolean heard = now - m.lastSignal < 20 || sprinter != null && sprinter.isSprinting();
+                if (heard) {
+                    // it uncurls, turns to the noise: about 46 ticks before it can strike (sheet)
+                    m.setState(4, false);
+                    m.motion = null;
+                    Vec3 to = sprinter != null && sprinter.isSprinting() ? sprinter.position() : m.signalAt != null ? m.signalAt : m.position();
+                    m.perform(0, m.yawTo(to), "lava_golem.wake");
+                    m.playKind("wake");
+                    wakeEnd = now + 46;
+                    m.lastSignal = now;
+                }
+                return;
+            }
+            if (now < wakeEnd) {
+                if (now == wakeEnd - 1) {
+                    Player p = LegionBrain.seen(m, 16.0F);
+                    if (p != null) {
+                        m.setTarget(p);
+                    } else if (m.signalAt != null) {
+                        m.getNavigation().moveTo(m.signalAt.x, m.signalAt.y, m.signalAt.z, m.walkModifier());
+                    }
+                }
+                return;
+            }
+            if (breachStart >= 0) {
+                tickBreach(level, now);
+                return;
+            }
+            if (home) {
+                if (m.getTarget() != null) {
+                    home = false;
+                    return;
+                }
+                if (m.home.distSqr(m.blockPosition()) > 4) {
+                    if (m.getNavigation().isDone() || now % 40 == 0) {
+                        m.getNavigation().moveTo(m.home.getX() + 0.5, m.home.getY(), m.home.getZ() + 0.5, m.walkModifier());
+                    }
+                    if (now - m.lastSignal > 1200) {
+                        m.home = m.blockPosition(); // no way back: its recess is here now
+                    }
+                    return;
+                }
+                m.getNavigation().stop();
+                m.setState(4, true);
+                home = false;
+                return;
+            }
+            if (needsBreach()) {
+                startBreach(level, now);
+            }
+        }
+
+        /** Its prey within 14 blocks and no way to it but through the rock. */
+        private boolean needsBreach() {
+            LivingEntity t = m.getTarget();
+            long now = m.level().getGameTime();
+            if (t == null || m.busy() || m.distanceTo(t) > 14.0F || m.distanceTo(t) < 3.0F) {
+                return false;
+            }
+            nextBreachCheck = now + 30;
+            var path = m.getNavigation().createPath(t, 1);
+            if (path != null && path.canReach()) {
+                return false;
+            }
+            breach.clear();
+            breach.addAll(wall(t));
+            return !breach.isEmpty() && net.minecraftforge.event.ForgeEventFactory.getMobGriefingEvent(m.level(), m);
+        }
+
+        /** The blocks in front of it toward its prey that close the way for its body (3 wide, 3 high). */
+        private List<BlockPos> wall(LivingEntity t) {
+            List<BlockPos> out = new ArrayList<>();
+            Vec3 dir = t.position().subtract(m.position()).multiply(1, 0, 1).normalize();
+            Vec3 side = new Vec3(-dir.z, 0, dir.x);
+            Vec3 front = m.position().add(dir.scale(m.getBbWidth() * 0.5 + 0.8));
+            int dy0 = t.getY() > m.getY() + 1.5 ? 1 : t.getY() < m.getY() - 1.5 ? -1 : 0;
+            for (int s = -1; s <= 1; s++) {
+                for (int y = 0; y < 3; y++) {
+                    BlockPos q = BlockPos.containing(front.add(side.scale(s)).add(0, y + dy0, 0));
+                    BlockState st = m.level().getBlockState(q);
+                    float hard = st.getDestroySpeed(m.level(), q);
+                    if (!st.isAir() && hard >= 0.0F && hard < 30.0F && st.getFluidState().isEmpty() && !st.getCollisionShape(m.level(), q).isEmpty()) {
+                        out.add(q);
+                    }
+                }
+            }
+            return out;
+        }
+
+        private void startBreach(ServerLevel level, long now) {
+            LivingEntity t = m.getTarget();
+            breachStart = now;
+            m.getNavigation().stop();
+            m.perform(0, t != null ? m.yawTo(t.position()) : m.getYRot(), "lava_golem.breach");
+            m.playKind("breach");
+        }
+
+        private void tickBreach(ServerLevel level, long now) {
+            long k = now - breachStart;
+            if ((k == 19 || k == 42) && net.minecraftforge.event.ForgeEventFactory.getMobGriefingEvent(level, m)) {
+                LivingEntity t = m.getTarget();
+                List<BlockPos> now2 = t != null ? wall(t) : breach;
+                int n = 0;
+                for (BlockPos q : now2) {
+                    // the lower half at the first blow, the rest at the second (ticks 19 and 42 of "breach")
+                    if (k == 19 && q.getY() > m.getBlockY() + 1 && now2.size() > 3) {
+                        continue;
+                    }
+                    if (level.destroyBlock(q, true, m)) {
+                        n++;
+                    }
+                }
+                if (n > 0) {
+                    Vec3 p = m.position().add(LegionBrain.forward(m.getYRot()).scale(1.6)).add(0, 1.2, 0);
+                    level.sendParticles(ParticleTypes.LAVA, p.x, p.y, p.z, 6, 0.6, 0.6, 0.6, 0.1);
+                }
+            }
+            if (k > m.species().duration("lava_golem.breach") * 20.0F) {
+                breachStart = -1;
+                breach.clear();
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ Gecko des lianes and its tail
+
+    static final class GeckoGoal extends Goal {
+        private final BehemoonCreature m;
+        private long next;
+
+        GeckoGoal(BehemoonCreature m) {
+            this.m = m;
+            setFlags(EnumSet.of(Flag.MOVE, Flag.JUMP));
+        }
+
+        private LivingEntity threat() {
+            LivingEntity best = null;
+            double bd = 36.0;
+            for (LivingEntity e : m.level().getEntitiesOfClass(LivingEntity.class, m.getBoundingBox().inflate(8), e -> e != m && e.isAlive())) {
+                boolean bad = e instanceof Player p ? !p.isSpectator() && !p.isCreative() && !p.isShiftKeyDown() : is(e, "tarantule_des_failles");
+                double d = e.distanceToSqr(m);
+                double r = e instanceof Player ? 25.0 : 64.0;
+                if (bad && d < Math.min(bd, r)) {
+                    bd = d;
+                    best = e;
+                }
+            }
+            return best;
+        }
+
+        @Override
+        public boolean canUse() {
+            long now = m.level().getGameTime();
+            if ((m.state() & 1) != 0 && now - m.tailAt > 2400) {
+                // the tail has grown back (120 s): the defence is ready again
+                m.setState(1, false);
+                m.tailAt = -1;
+                if (!m.busy()) {
+                    m.perform(0, m.getYRot(), "gecko.repousse");
+                }
+            }
+            if (m.onClimbable() && !m.onGround()) {
+                m.motion = "gecko.paroi";
+            } else if ("gecko.paroi".equals(m.motion)) {
+                m.motion = null;
+            }
+            if (now < next || Math.floorMod(now - m.getId(), 5L) >= 2) {
+                return false;
+            }
+            return threat() != null || now - m.lastAlarm < 40;
+        }
+
+        @Override
+        public void start() {
+            long now = m.level().getGameTime();
+            LivingEntity t = threat();
+            Vec3 from = t != null ? t.position() : m.threat != null ? m.threat : m.position();
+            Vec3 away = m.position().subtract(from).multiply(1, 0, 1);
+            away = away.lengthSqr() < 1.0E-4 ? LegionBrain.forward(m.getYRot()) : away.normalize();
+            m.fleeing = true;
+            // a vine within its jump (2.25 blocks), the way away: it springs to it
+            BlockPos vine = vine(away);
+            if (vine != null && !m.busy()) {
+                Vec3 to = Vec3.atCenterOf(vine).subtract(m.position());
+                m.perform(0, m.yawTo(Vec3.atCenterOf(vine)), "gecko.bond", "gecko.prise");
+                m.setDeltaMovement(to.x * 0.28, 0.42 + Math.max(0.0, to.y) * 0.12, to.z * 0.28);
+                m.playKind("step");
+            } else {
+                Vec3 p = m.position().add(away.scale(7.0));
+                m.getNavigation().moveTo(p.x, p.y, p.z, m.runModifier());
+            }
+            next = now + 30;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return !m.getNavigation().isDone() && m.level().getGameTime() < next + 40;
+        }
+
+        @Override
+        public void stop() {
+            m.fleeing = false;
+        }
+
+        private BlockPos vine(Vec3 away) {
+            var liane = dev.behemothmoon.registry.ScarletFarm.LIANE.get();
+            BlockPos best = null;
+            double bd = 99;
+            for (BlockPos q : BlockPos.betweenClosed(m.blockPosition().offset(-2, -1, -2), m.blockPosition().offset(2, 2, 2))) {
+                if (m.level().getBlockState(q).is(liane)) {
+                    Vec3 rel = Vec3.atCenterOf(q).subtract(m.position());
+                    double d = rel.length();
+                    if (d > 0.8 && d <= 2.25 && rel.multiply(1, 0, 1).normalize().dot(away) > 0.2 && d < bd) {
+                        bd = d;
+                        best = q.immutable();
+                    }
+                }
+            }
+            return best;
+        }
+    }
+
+    /** The dropped tail: it wriggles about 2 s (45 ticks) and is gone. */
+    static final class DecoyGoal extends Goal {
+        private final BehemoonCreature m;
+
+        DecoyGoal(BehemoonCreature m) {
+            this.m = m;
+            setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
+        }
+
+        @Override
+        public boolean canUse() {
+            if (m.tickCount > 45) {
+                m.discard();
+            }
+            return false;
+        }
+    }
+
+    // ------------------------------------------------------------------ Roussette des fumerolles
+
+    /** Roosts taken (ceiling blocks), one bat each. */
+    static final Set<Long> ROOSTS = new HashSet<>();
+
+    static final class RoostGoal extends Goal {
+        private final BehemoonCreature m;
+        private BlockPos roost;
+        private int mode; // 0 hanging, 1 waking, 2 flying, 3 landing
+        private long modeAt;
+        private long flyUntil;
+        private Vec3 way;
+        private boolean gripping;
+
+        RoostGoal(BehemoonCreature m) {
+            this.m = m;
+            setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK, Flag.JUMP));
+        }
+
+        @Override
+        public boolean canUse() {
+            return true;
+        }
+
+        @Override
+        public boolean requiresUpdateEveryTick() {
+            return true;
+        }
+
+        private BehemoonCreature leader() {
+            var tag = m.getPersistentData();
+            if (!tag.hasUUID("Colony") || tag.getUUID("Colony").equals(m.getUUID())) {
+                return null;
+            }
+            var e = ((ServerLevel) m.level()).getEntity(tag.getUUID("Colony"));
+            return e instanceof BehemoonCreature b && b.isAlive() && b.distanceToSqr(m) < 48 * 48 ? b : null;
+        }
+
+        /** A free vault within 8 blocks: a solid block with 2 blocks of air under it. */
+        private BlockPos findRoost() {
+            // the vault right above first (where it was born or where it flies under)
+            for (int dy = 0; dy < 3; dy++) {
+                BlockPos q = BlockPos.containing(m.getX(), m.getY() + 0.5 + dy, m.getZ());
+                BlockState st = m.level().getBlockState(q);
+                if (!st.isAir()) {
+                    if (st.isFaceSturdy(m.level(), q, Direction.DOWN) && !ROOSTS.contains(q.asLong())) {
+                        return q.immutable();
+                    }
+                    break;
+                }
+            }
+            for (int i = 0; i < 40; i++) {
+                BlockPos c = m.blockPosition().offset(m.getRandom().nextInt(17) - 8, 0, m.getRandom().nextInt(17) - 8);
+                for (int dy = 0; dy < 10; dy++) {
+                    BlockPos q = c.above(dy);
+                    if (!m.level().isLoaded(q)) {
+                        break;
+                    }
+                    BlockState st = m.level().getBlockState(q);
+                    if (!st.isAir()) {
+                        if (st.isFaceSturdy(m.level(), q, Direction.DOWN) && m.level().getBlockState(q.below()).isAir() && m.level().getBlockState(q.below(2)).isAir()
+                                && !m.level().canSeeSky(q.below()) && !ROOSTS.contains(q.asLong())) {
+                            return q.immutable();
+                        }
+                        break;
+                    }
+                }
+            }
+            return null;
+        }
+
+        private void hang() {
+            m.setNoGravity(true);
+            m.setAirborne(false);
+            m.flying = false;
+            m.setDeltaMovement(Vec3.ZERO);
+            m.setPos(roost.getX() + 0.5, roost.getY() - 0.40, roost.getZ() + 0.5);
+        }
+
+        @Override
+        public void tick() {
+            ServerLevel level = (ServerLevel) m.level();
+            long now = level.getGameTime();
+            switch (mode) {
+                case 0 -> {
+                    if (roost == null) {
+                        roost = findRoost();
+                        if (roost == null) {
+                            mode = 2;
+                            flyUntil = now + 200;
+                            return;
+                        }
+                        ROOSTS.add(roost.asLong());
+                    }
+                    if (!m.level().getBlockState(roost).isFaceSturdy(level, roost, Direction.DOWN)) {
+                        // its vault is gone: it flies again
+                        ROOSTS.remove(roost.asLong());
+                        roost = null;
+                        takeOff(now);
+                        return;
+                    }
+                    hang();
+                    BehemoonCreature lead = leader();
+                    boolean colonyFlew = lead != null && lead.lastAlarm > now - 40;
+                    Player p = near(m, 6.0, false);
+                    if (p == null) {
+                        p = near(m, 2.5, true);
+                    }
+                    if (p != null || now - m.lastAlarm < 20 || colonyFlew) {
+                        m.lastAlarm = now;
+                        m.threat = p != null ? p.position() : m.threat;
+                        m.perform(0, m.getYRot(), "roussette.eveil", "roussette.envol");
+                        mode = 1;
+                        modeAt = now;
+                        m.playKind("cry");
+                    }
+                }
+                case 1 -> {
+                    // it lets go at tick 3 of "envol", after the eye opening
+                    hang();
+                    float wake = m.species().duration("roussette.eveil");
+                    if (now - modeAt >= (long) (wake * 20.0F) + 3) {
+                        ROOSTS.remove(roost.asLong());
+                        roost = null;
+                        takeOff(now);
+                    }
+                }
+                case 2 -> fly(level, now);
+                case 3 -> land(level, now);
+                default -> {
+                }
+            }
+        }
+
+        private void takeOff(long now) {
+            m.setNoGravity(true);
+            m.setAirborne(true);
+            m.flying = true;
+            mode = 2;
+            modeAt = now;
+            flyUntil = now + 240 + m.getRandom().nextInt(300);
+            way = null;
+        }
+
+        private void fly(ServerLevel level, long now) {
+            BehemoonCreature lead = leader();
+            Vec3 to;
+            if (lead != null && lead.flying) {
+                // the followers keep a gap aside and below, a little behind (sheet)
+                int slot = Math.floorMod(m.getUUID().hashCode(), 5);
+                Vec3 back = LegionBrain.forward(lead.getYRot()).scale(-1.4 - slot * 0.4);
+                Vec3 side = LegionBrain.forward(lead.getYRot() + 90.0F).scale(slot % 2 == 0 ? 1.3 : -1.3);
+                to = lead.position().add(back).add(side).add(0, -0.4 * (slot % 3), 0);
+            } else {
+                if (way == null || way.distanceToSqr(m.position()) < 2.0 || now % 80 == 0) {
+                    way = air(level);
+                }
+                to = way != null ? way : m.position().add(0, 0.5, 0);
+            }
+            Player p = near(m, 4.0, true);
+            if (p != null) {
+                to = m.position().add(m.position().subtract(p.position()).normalize().scale(4.0));
+                if (!m.busy()) {
+                    m.perform(0, m.getYRot(), "roussette.fuite");
+                }
+            }
+            m.steer(to, 8.0, 14.0F);
+            m.motion = m.getDeltaMovement().y < -0.05 && m.getRandom().nextInt(4) == 0 ? "roussette.plane" : "roussette.vol";
+            if (now % 24 == 0) {
+                m.playKind("wings");
+            }
+            if (now > flyUntil && (lead == null || !lead.flying || lead.distanceToSqr(m) < 100)) {
+                roost = findRoost();
+                if (roost != null) {
+                    ROOSTS.add(roost.asLong());
+                    mode = 3;
+                    modeAt = now;
+                }
+            }
+        }
+
+        private void land(ServerLevel level, long now) {
+            Vec3 at = new Vec3(roost.getX() + 0.5, roost.getY() - 0.45, roost.getZ() + 0.5);
+            double d = at.distanceTo(m.position());
+            if (!level.getBlockState(roost).isFaceSturdy(level, roost, Direction.DOWN) || now - modeAt > 300) {
+                ROOSTS.remove(roost.asLong());
+                roost = null;
+                takeOff(now);
+                return;
+            }
+            if (d > 0.7) {
+                m.steer(at, d > 3 ? 7.0 : 3.0, 18.0F);
+                m.motion = "roussette.vol";
+                return;
+            }
+            if (!gripping) {
+                // brakes under the vault, turns its feet up and grips (ticks 13-15 of "prise"), folds its wings
+                gripping = true;
+                m.motion = null;
+                m.perform(0, m.getYRot(), "roussette.approche", "roussette.prise", "roussette.repli");
+                m.playKind("grip");
+            }
+            hang();
+            if (!m.busy()) {
+                gripping = false;
+                mode = 0;
+            }
+        }
+
+        /** A point of open cave air within 14 blocks, rather up (the warm currents rise). */
+        private Vec3 air(ServerLevel level) {
+            for (int i = 0; i < 16; i++) {
+                BlockPos q = m.blockPosition().offset(m.getRandom().nextInt(29) - 14, m.getRandom().nextInt(9) - 3, m.getRandom().nextInt(29) - 14);
+                if (level.isLoaded(q) && level.getBlockState(q).isAir() && level.getBlockState(q.above()).isAir() && level.getBlockState(q.below()).isAir()
+                        && LegionBrain.clear(level, m.position(), Vec3.atCenterOf(q), m)) {
+                    return Vec3.atCenterOf(q);
+                }
+            }
+            return null;
+        }
+
+        @Override
+        public void stop() {
+            if (roost != null) {
+                ROOSTS.remove(roost.asLong());
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ Charognard ecarlate
+
+    static final class ScavengerGoal extends Goal {
+        private final BehemoonCreature m;
+        private int mode; // 0 on the ground, 1 circling, 2 landing, 3 feeding
+        private Vec3 centre;
+        private long[] carcass;
+        private double angle;
+        private long modeAt;
+        private long next;
+        private int pecks;
+
+        ScavengerGoal(BehemoonCreature m) {
+            this.m = m;
+            setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK, Flag.JUMP));
+        }
+
+        @Override
+        public boolean canUse() {
+            return true;
+        }
+
+        @Override
+        public boolean requiresUpdateEveryTick() {
+            return true;
+        }
+
+        private void air(boolean on) {
+            m.setAirborne(on);
+            m.flying = on;
+            m.setNoGravity(on);
+        }
+
+        @Override
+        public void tick() {
+            ServerLevel level = (ServerLevel) m.level();
+            long now = level.getGameTime();
+            if (m.home == null) {
+                m.home = m.blockPosition();
+            }
+            switch (mode) {
+                case 0 -> {
+                    air(false);
+                    Player p = near(m, 6.0, false);
+                    if (p != null || now - m.lastAlarm < 20) {
+                        circle(level, now, Vec3.atCenterOf(m.home).add(0, 18, 0), null);
+                        return;
+                    }
+                    if (now >= next) {
+                        next = now + 100 + m.getRandom().nextInt(200);
+                        long[] dead = carcass(level, now);
+                        if (dead != null) {
+                            circle(level, now, Vec3.atCenterOf(BlockPos.of(dead[0])).add(0, 14, 0), dead);
+                        } else {
+                            Vec3 over = interest(level);
+                            if (over != null || m.getRandom().nextInt(3) == 0) {
+                                circle(level, now, over != null ? over.add(0, 16, 0) : Vec3.atCenterOf(m.home).add(0, 20, 0), null);
+                            } else if (!m.busy() && m.getRandom().nextBoolean()) {
+                                m.perform(0, m.getYRot(), "charognard.picore");
+                            }
+                        }
+                    }
+                }
+                case 1 -> {
+                    angle += 0.045;
+                    double r = 10.0;
+                    Vec3 to = centre.add(Math.cos(angle) * r, Math.sin(angle * 0.5) * 1.5, Math.sin(angle) * r);
+                    m.steer(to, 9.0, 8.0F);
+                    m.motion = (now / 60) % 3 == 0 ? "charognard.battement" : "charognard.plane";
+                    if (now % 30 == 0 && "charognard.battement".equals(m.motion)) {
+                        m.playKind("wings");
+                    }
+                    long circling = now - modeAt;
+                    if (carcass != null && circling > 400) {
+                        mode = 2;
+                        modeAt = now;
+                    } else if (carcass == null && circling > 600) {
+                        // follows the patrol or the hunter if it is still there, else comes down
+                        Vec3 over = interest(level);
+                        if (over != null && circling < 2400) {
+                            centre = over.add(0, 16, 0);
+                        } else {
+                            BlockPos g = ground(level, BlockPos.containing(centre.x, centre.y, centre.z));
+                            if (g != null) {
+                                carcass = null;
+                                landAt = Vec3.atBottomCenterOf(g);
+                                mode = 2;
+                                modeAt = now;
+                            }
+                        }
+                    }
+                }
+                case 2 -> {
+                    Vec3 at = carcass != null ? Vec3.atBottomCenterOf(ground2(level, BlockPos.of(carcass[0]))) : landAt;
+                    if (at == null) {
+                        mode = 1;
+                        return;
+                    }
+                    double d = at.distanceTo(m.position());
+                    m.steer(at.add(0, 0.2, 0), d > 6 ? 8.0 : 3.0, 12.0F);
+                    m.motion = "charognard.plane";
+                    if (d < 1.4 || now - modeAt > 400) {
+                        air(false);
+                        m.motion = null;
+                        m.perform(0, m.getYRot(), "charognard.atterrissage");
+                        mode = 3;
+                        modeAt = now;
+                        pecks = 0;
+                    }
+                }
+                case 3 -> {
+                    Player p = near(m, 6.0, false);
+                    if (p != null || now - m.lastAlarm < 20) {
+                        m.lastAlarm = now;
+                        m.perform(0, m.getYRot(), "charognard.decollage");
+                        circle(level, now, m.position().add(0, 18, 0), null);
+                        return;
+                    }
+                    if (!m.busy()) {
+                        if (carcass != null && pecks < 2) {
+                            m.perform(0, m.getYRot(), "charognard.picore");
+                            m.playKind("peck");
+                            pecks++;
+                            if (pecks == 2 && carcass[2] == 0) {
+                                // the bones stay after its visit (sheet)
+                                carcass[2] = 1;
+                                level.addFreshEntity(new ItemEntity(level, m.getX(), m.getY() + 0.2, m.getZ(), new ItemStack(Items.BONE, 1 + m.getRandom().nextInt(2))));
+                            }
+                        } else if (now - modeAt > 300 + m.getRandom().nextInt(300)) {
+                            m.perform(0, m.getYRot(), "charognard.decollage");
+                            carcass = null;
+                            circle(level, now, Vec3.atCenterOf(m.home).add(0, 20, 0), null);
+                        } else {
+                            mode = 0;
+                            next = now + 200;
+                        }
+                    }
+                }
+                default -> {
+                }
+            }
+        }
+
+        private Vec3 landAt;
+
+        private void circle(ServerLevel level, long now, Vec3 over, long[] dead) {
+            air(true);
+            centre = over;
+            carcass = dead;
+            mode = 1;
+            modeAt = now;
+            angle = Math.atan2(m.getZ() - over.z, m.getX() - over.x);
+        }
+
+        /** A recent death within 48 blocks no one has visited (2 minutes). */
+        private long[] carcass(ServerLevel level, long now) {
+            synchronized (DEATHS) {
+                for (long[] d : DEATHS) {
+                    if (d[2] == 0 && now - d[1] < 2400 && BlockPos.of(d[0]).distSqr(m.blockPosition()) < 48 * 48) {
+                        return d;
+                    }
+                }
+            }
+            return null;
+        }
+
+        /** A patrol of the Legion or a great hunter within 48 blocks: they follow it from afar. */
+        private Vec3 interest(ServerLevel level) {
+            for (BehemoonCreature c : level.getEntitiesOfClass(BehemoonCreature.class, m.getBoundingBox().inflate(48),
+                    c -> c.getPersistentData().getBoolean("LegionPatrol") || c.baseSpecies().id.equals("fauchecendre") || c.baseSpecies().id.equals("tusker"))) {
+                return c.position();
+            }
+            return null;
+        }
+
+        private BlockPos ground(ServerLevel level, BlockPos at) {
+            int y = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, at.getX(), at.getZ());
+            BlockPos q = new BlockPos(at.getX(), y, at.getZ());
+            return LegionBrain.dry(level, q) ? q : null;
+        }
+
+        private BlockPos ground2(ServerLevel level, BlockPos dead) {
+            BlockPos g = ground(level, dead.offset(1, 0, 1));
+            return g != null ? g : dead;
+        }
+
+        @Override
+        public void stop() {
+            air(false);
+        }
+    }
+
+    // ------------------------------------------------------------------ Detritivore volcanique
+
+    static boolean organic(ItemStack s) {
+        return s.isEdible() || s.is(Items.BONE) || s.is(Items.ROTTEN_FLESH) || s.is(Items.SPIDER_EYE) || s.is(Items.LEATHER) || s.is(Items.FEATHER);
+    }
+
+    static final class DetritivoreGoal extends Goal {
+        private final BehemoonCreature m;
+        private ItemEntity food;
+        private long next;
+        private long quiet;
+        private int eaten;
+
+        DetritivoreGoal(BehemoonCreature m) {
+            this.m = m;
+            setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
+        }
+
+        private boolean buried() {
+            return (m.state() & 2) != 0;
+        }
+
+        @Override
+        public boolean canUse() {
+            long now = m.level().getGameTime();
+            if (buried()) {
+                return true;
+            }
+            if (danger(5.0) && m.onGround()) {
+                return true;
+            }
+            if (now < next || m.busy()) {
+                return false;
+            }
+            next = now + 40;
+            for (ItemEntity e : m.level().getEntitiesOfClass(ItemEntity.class, m.getBoundingBox().inflate(8), e -> organic(e.getItem()))) {
+                food = e;
+                return true;
+            }
+            return false;
+        }
+
+        private boolean danger(double r) {
+            return near(m, r, false) != null || m.level().getGameTime() - m.lastAlarm < 20;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return buried() || food != null && food.isAlive();
+        }
+
+        @Override
+        public void start() {
+            if (!buried() && danger(5.0)) {
+                // into the ash: only its eyes show (sheet)
+                food = null;
+                m.getNavigation().stop();
+                m.perform(0, m.getYRot(), "detritivore.enfouissement");
+                m.setState(2, true);
+                quiet = 0;
+                ServerLevel level = (ServerLevel) m.level();
+                BlockState under = level.getBlockState(m.blockPosition().below());
+                level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, under), m.getX(), m.getY() + 0.1, m.getZ(), 20, 0.3, 0.05, 0.3, 0.05);
+                m.playKind("dig");
+            }
+        }
+
+        @Override
+        public void tick() {
+            ServerLevel level = (ServerLevel) m.level();
+            if (buried()) {
+                m.getNavigation().stop();
+                if (!m.busy()) {
+                    m.motion = "detritivore.surveillance";
+                }
+                quiet = danger(8.0) ? 0 : quiet + 1;
+                if (quiet > 100) {
+                    m.motion = null;
+                    m.setState(2, false);
+                    m.perform(0, m.getYRot(), "detritivore.emergence");
+                    m.playKind("dig");
+                }
+                return;
+            }
+            if (food == null || !food.isAlive()) {
+                return;
+            }
+            if (m.distanceTo(food) > 1.3) {
+                if (m.getNavigation().isDone()) {
+                    m.getNavigation().moveTo(food, m.walkModifier());
+                }
+                return;
+            }
+            if (!m.busy()) {
+                // it digs through the remains: one goes; every third, the ground keeps the rest (bone meal)
+                m.perform(0, m.yawTo(food.position()), "detritivore.fouille");
+                ItemStack s = food.getItem();
+                s.shrink(1);
+                if (s.isEmpty()) {
+                    food.discard();
+                } else {
+                    food.setItem(s);
+                }
+                level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, level.getBlockState(m.blockPosition().below())), m.getX(), m.getY() + 0.1, m.getZ(), 8, 0.3, 0.05, 0.3, 0.05);
+                if (++eaten % 3 == 0) {
+                    level.addFreshEntity(new ItemEntity(level, m.getX(), m.getY() + 0.2, m.getZ(), new ItemStack(Items.BONE_MEAL)));
+                }
+                food = null;
+            }
+        }
+
+        @Override
+        public void stop() {
+            if (!buried()) {
+                m.motion = null;
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ Prionosuchus des greves
+
+    static final class ShoreGoal extends Goal {
+        private final BehemoonCreature m;
+        private int mode; // 0 basking, 1 to the water, 2 in the water, 3 back to the shore
+        private long until;
+        private Vec3 to;
+
+        ShoreGoal(BehemoonCreature m) {
+            this.m = m;
+            setFlags(EnumSet.of(Flag.MOVE));
+        }
+
+        @Override
+        public boolean canUse() {
+            return m.getTarget() == null && Math.floorMod(m.level().getGameTime() - m.getId(), 10L) < 2;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return m.getTarget() == null;
+        }
+
+        @Override
+        public boolean requiresUpdateEveryTick() {
+            return true;
+        }
+
+        @Override
+        public void tick() {
+            ServerLevel level = (ServerLevel) m.level();
+            long now = level.getGameTime();
+            boolean wet = m.isInWater();
+            Player p = near(m, 7.0, false);
+            switch (mode) {
+                case 0 -> {
+                    if (wet) {
+                        mode = 2;
+                        until = now + 400 + m.getRandom().nextInt(800);
+                        return;
+                    }
+                    if (p != null || now - m.lastAlarm < 40) {
+                        to = water(level, p != null ? p.position() : m.position());
+                        if (to != null) {
+                            mode = 1;
+                            m.fleeing = true;
+                            m.getNavigation().moveTo(to.x, to.y, to.z, m.runModifier());
+                        }
+                    }
+                }
+                case 1 -> {
+                    if (wet) {
+                        m.fleeing = false;
+                        mode = 2;
+                        until = now + 400 + m.getRandom().nextInt(800);
+                        Vec3 away = p != null ? m.position().subtract(p.position()).multiply(1, 0, 1).normalize().scale(8.0) : Vec3.ZERO;
+                        Vec3 q = m.position().add(away);
+                        m.getNavigation().moveTo(q.x, q.y - 1, q.z, m.runModifier());
+                    } else if (m.getNavigation().isDone()) {
+                        mode = 0;
+                    }
+                }
+                case 2 -> {
+                    if (!wet && m.onGround()) {
+                        mode = 0;
+                        return;
+                    }
+                    if (now > until && p == null) {
+                        to = shore(level);
+                        if (to != null) {
+                            mode = 3;
+                            m.getNavigation().moveTo(to.x, to.y, to.z, m.walkModifier());
+                        } else {
+                            until = now + 400;
+                        }
+                    }
+                }
+                case 3 -> {
+                    if (!wet && m.onGround()) {
+                        // the front feet then the back ones on the bank (sheet)
+                        m.perform(0, m.getYRot(), "prionosuchus.sortie_eau");
+                        mode = 0;
+                    } else if (m.getNavigation().isDone()) {
+                        mode = 2;
+                        until = now + 200;
+                    }
+                }
+                default -> {
+                }
+            }
+        }
+
+        /** The nearest water within 12 blocks, rather away from the threat. */
+        private Vec3 water(ServerLevel level, Vec3 from) {
+            BlockPos best = null;
+            double bd = Double.MAX_VALUE;
+            for (BlockPos q : BlockPos.betweenClosed(m.blockPosition().offset(-12, -3, -12), m.blockPosition().offset(12, 2, 12))) {
+                if (level.getFluidState(q).is(net.minecraft.tags.FluidTags.WATER) && level.getFluidState(q.below()).is(net.minecraft.tags.FluidTags.WATER)) {
+                    double d = q.distSqr(m.blockPosition()) - q.distSqr(BlockPos.containing(from)) * 0.3;
+                    if (d < bd) {
+                        bd = d;
+                        best = q.immutable();
+                    }
+                }
+            }
+            return best == null ? null : Vec3.atCenterOf(best);
+        }
+
+        /** A dry bank by the water within 14 blocks. */
+        private Vec3 shore(ServerLevel level) {
+            for (int i = 0; i < 30; i++) {
+                int x = m.getBlockX() + m.getRandom().nextInt(29) - 14, z = m.getBlockZ() + m.getRandom().nextInt(29) - 14;
+                BlockPos q = new BlockPos(x, level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z), z);
+                if (LegionBrain.dry(level, q) && Math.abs(q.getY() - m.getY()) < 5) {
+                    for (Direction d : Direction.Plane.HORIZONTAL) {
+                        if (level.getFluidState(q.relative(d).below()).is(net.minecraft.tags.FluidTags.WATER)) {
+                            return Vec3.atBottomCenterOf(q);
+                        }
+                    }
+                }
+            }
+            return null;
+        }
+    }
+}

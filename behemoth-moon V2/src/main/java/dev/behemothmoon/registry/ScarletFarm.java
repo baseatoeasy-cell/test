@@ -23,6 +23,15 @@ public final class ScarletFarm {
     private ScarletFarm() {
     }
 
+    /** v2.25.1 - the red vines hanging in the scarlet caves (the Gecko's ground); drawn by Claude after the jade vines. */
+    public static final RegistryObject<net.minecraft.world.level.block.Block> LIANE = BLOCKS.register("liane_ecarlate",
+            () -> new dev.behemothmoon.block.MoonVineBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()
+                    .mapColor(net.minecraft.world.level.material.MapColor.COLOR_RED).noCollission().instabreak()
+                    .sound(net.minecraft.world.level.block.SoundType.CAVE_VINES).pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)
+                    .lightLevel(st -> st.getValue(dev.behemothmoon.block.MoonVineBlock.TIP) ? 10 : 2)));
+    public static final RegistryObject<Item> LIANE_ITEM = ITEMS.register("liane_ecarlate",
+            () -> new net.minecraft.world.item.BlockItem(LIANE.get(), new Item.Properties()));
+
     public static final RegistryObject<Item> TUSKER_CRU = ITEMS.register("viande_de_tusker",
             () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationMod(0.3F).meat().build())));
     public static final RegistryObject<Item> TUSKER_ROTI = ITEMS.register("viande_de_tusker_rotie",

@@ -48,7 +48,7 @@ public final class RegolithLife {
             thin(level, player);
             // the Behemoth's beasts (sheet 02: the trio at night only on the islands, the burrowers in the caves)
             // v2.22.1: the night's trio and the cave beasts get every other turn (Alexandre: no Stalker seen at night)
-            boolean underground = player.getY() < level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, player.getBlockX(), player.getBlockZ()) - 8;
+            boolean underground = inCave(level, player);
             if ((underground || night(level) && r.nextBoolean()) && level.getDifficulty() != net.minecraft.world.Difficulty.PEACEFUL) {
                 behemoths(level, player, r);
                 continue;
@@ -203,6 +203,20 @@ public final class RegolithLife {
     }
 
     /** v2.22.1 - night by the day clock (as the creatures' brains read it). */
+    /**
+     * v2.25.1 (Alexandre: nothing in the caves by day, only at night) - in a cave: under a roof with little sky light,
+     * not only 8 blocks below the surface. A shallow cave counted as the surface: by day nothing came, and at night
+     * only the surface's Trackers, who went down after the player.
+     */
+    public static boolean inCave(ServerLevel level, net.minecraft.world.entity.player.Player p) {
+        BlockPos eye = BlockPos.containing(p.getX(), p.getEyeY(), p.getZ());
+        if (p.getY() < level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, p.getBlockX(), p.getBlockZ()) - 8) {
+            return true;
+        }
+        return !level.canSeeSky(eye) && level.getBrightness(net.minecraft.world.level.LightLayer.SKY, eye) <= 7
+                && !level.getBlockState(eye.above()).isAir() || !level.canSeeSky(eye) && level.getBrightness(net.minecraft.world.level.LightLayer.SKY, eye) <= 3;
+    }
+
     static boolean night(ServerLevel level) {
         long t = Math.floorMod(level.getDayTime(), 24000L);
         return t > 13000 && t < 23000;
@@ -527,7 +541,7 @@ public final class RegolithLife {
      * Overworld, no change to the Behemoth Moon's own spawns.
      */
     private static void behemoths(ServerLevel level, ServerPlayer p, RandomSource r) {
-        boolean underground = p.getY() < level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, p.getBlockX(), p.getBlockZ()) - 8;
+        boolean underground = inCave(level, p);
         if (underground) {
             caves(level, p, r);
             return;
@@ -720,11 +734,12 @@ public final class RegolithLife {
         // great cavern the air within 12 blocks alone was more than the search could hold, and no floor far enough was
         // ever reached. From the floor under the player (up to 40 blocks below, for one flying), floor to floor (a step
         // of up to 3 blocks up or down), at most 12 000 floors within max blocks.
-        java.util.List<BlockPos> out = new java.util.ArrayList<>();
         BlockPos start = floorUnder(level, p.blockPosition(), 40);
-        if (start == null) {
-            return out;
-        }
+        return start == null ? new java.util.ArrayList<>() : floorsFrom(level, start, min, max);
+    }
+
+    static java.util.List<BlockPos> floorsFrom(ServerLevel level, BlockPos start, int min, int max) {
+        java.util.List<BlockPos> out = new java.util.ArrayList<>();
         java.util.ArrayDeque<BlockPos> queue = new java.util.ArrayDeque<>();
         java.util.Set<Long> seen = new java.util.HashSet<>();
         queue.add(start);
@@ -732,7 +747,7 @@ public final class RegolithLife {
         while (!queue.isEmpty() && seen.size() < 12000) {
             BlockPos c = queue.poll();
             double d2 = c.distSqr(start);
-            if (d2 >= min * min && d2 <= max * max && open(level, c.above(2)) && level.getBrightness(net.minecraft.world.level.LightLayer.SKY, c) == 0) {
+            if (d2 >= min * min && d2 <= max * max && open(level, c.above(2)) && level.getBrightness(net.minecraft.world.level.LightLayer.SKY, c) <= 4 && !level.canSeeSky(c)) {
                 out.add(c);
             }
             for (Direction dir : Direction.Plane.HORIZONTAL) {
@@ -785,6 +800,12 @@ public final class RegolithLife {
     }
 
     /** For the CI: how many cave floors a player's cave reaches, 12 to 30 blocks off. */
+    /** For the CI: how many cave floors 12-40 blocks around a place (as for a player standing there). */
+    public static int caveFloorsCountAt(ServerLevel level, BlockPos at) {
+        BlockPos start = floorUnder(level, at, 4);
+        return start == null ? 0 : floorsFrom(level, start, 12, 40).size();
+    }
+
     public static int caveFloorsCount(ServerLevel level, ServerPlayer p) {
         return caveFloors(level, p, 12, 40).size();
     }

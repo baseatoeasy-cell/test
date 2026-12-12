@@ -1,0 +1,128 @@
+{
+  "width": 2.2,
+  "height": 2.5,
+  "health": 300,
+  "speed": 0.25,
+  "attack": 16,
+  "armor": 18,
+  "toughness": 6,
+  "knockback_resistance": 1.0,
+  "xp": [
+    40,
+    60
+  ],
+  "category": "monster",
+  "fire_immune": true,
+  "idle": "lava_golem.idle",
+  "walk": "lava_golem.walk",
+  "walk_speed": 1.52,
+  "run": "lava_golem.chase",
+  "run_speed": 2.7520000000000002,
+  "death": "lava_golem.collapse",
+  "hurt": "lava_golem.hurt",
+  "behavior": {
+    "predator": true,
+    "persistent": true,
+    "no_suffocation": true,
+    "golem": true,
+    "detect": 16,
+    "attacks": [
+      {
+        "clip": "lava_golem.sweep",
+        "range": [
+          0,
+          3.0
+        ],
+        "weight": 3,
+        "cooldown": 38,
+        "hits": [
+          {
+            "t": 0.9,
+            "dmg": 1.0,
+            "reach": 3.0,
+            "arc": 105,
+            "knock": 0.8
+          }
+        ]
+      },
+      {
+        "clip": "lava_golem.slam",
+        "range": [
+          0,
+          3.2
+        ],
+        "weight": 2,
+        "cooldown": 76,
+        "lock": true,
+        "hits": [
+          {
+            "t": 1.05,
+            "dmg": 1.4,
+            "reach": 3.2,
+            "arc": 80,
+            "knock": 1.4
+          }
+        ]
+      }
+    ]
+  },
+  "sheet": "Lava Golem: asleep curled in a basalt recess by a lava lake; wakes at a block mined (12), a sprint (7), a blow nearby (9) or struck; breaks through walls (ticks 19, 42); backhand tick 18, crush tick 21",
+  "model": "lava_golem",
+  "clips": {
+    "lava_golem.breach": 3.7083,
+    "lava_golem.chase": 0.651,
+    "lava_golem.collapse": 1.625,
+    "lava_golem.emerge": 2.7083,
+    "lava_golem.hurt": 0.5,
+    "lava_golem.idle": 2.5,
+    "lava_golem.slam": 2.0417,
+    "lava_golem.sleep": 2.4167,
+    "lava_golem.sweep": 1.8333,
+    "lava_golem.wake": 2.2917,
+    "lava_golem.walk": 0.9375
+  },
+  "sounds": {
+    "events": {
+      "ambient": "behemothmoon:creature.lava_golem.ambient",
+      "wake": "behemothmoon:creature.lava_golem.wake",
+      "step": "behemothmoon:creature.lava_golem.step",
+      "breach": "behemothmoon:creature.lava_golem.breach",
+      "emerge": "behemothmoon:creature.lava_golem.emerge",
+      "sweep": "behemothmoon:creature.lava_golem.sweep",
+      "slam": "behemothmoon:creature.lava_golem.slam",
+      "hurt": "behemothmoon:creature.lava_golem.hurt",
+      "death": "behemothmoon:creature.lava_golem.death"
+    },
+    "clips": {
+      "lava_golem.sweep": [
+        [
+          0.6,
+          "sweep"
+        ]
+      ],
+      "lava_golem.slam": [
+        [
+          1.0,
+          "slam"
+        ]
+      ],
+      "lava_golem.breach": [
+        [
+          0.9,
+          "breach"
+        ],
+        [
+          2.05,
+          "breach"
+        ]
+      ],
+      "lava_golem.emerge": [
+        [
+          0.6,
+          "emerge"
+        ]
+      ]
+    },
+    "interval": 400
+  }
+}
