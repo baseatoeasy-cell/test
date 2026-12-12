@@ -867,7 +867,7 @@ public final class SkyShots {
                         var list = p.level().getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class, p.getBoundingBox().inflate(40), e -> e.species().id.equals("aiguilleur_de_sang"));
                         if (!list.isEmpty()) {
                             var c = list.get(0);
-                            p.teleportTo(c.getX() + 2.0, c.getY(), c.getZ(), p.getYRot(), p.getXRot());
+                            p.teleportTo((ServerLevel) p.level(), c.getX() + 2.0, c.getY(), c.getZ(), p.getYRot(), p.getXRot());
                             BLINK_FROM[0] = c.position();
                         }
                     });
@@ -907,7 +907,7 @@ public final class SkyShots {
                 ServerPlayer p = sp(server);
                 armoured(p);
                 p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
-                p.teleportTo(a[0] + 0.5, a[1], a[2] + 0.5, 180.0F, 0.0F);
+                p.teleportTo((ServerLevel) p.level(), a[0] + 0.5, a[1], a[2] + 0.5, 180.0F, 0.0F);
                 SHIELD[0] = 0;
                 SHIELD[1] = 0;
             });
@@ -924,7 +924,7 @@ public final class SkyShots {
                     }
                     var c = list.get(0);
                     if (hh == 8) {
-                        p.teleportTo(c.getX(), c.getY(), c.getZ() - 2.0, 0.0F, 0.0F); // behind it (it faces +Z)
+                        p.teleportTo((ServerLevel) p.level(), c.getX(), c.getY(), c.getZ() - 2.0, 0.0F, 0.0F); // behind it (it faces +Z)
                     }
                     c.setYRot(0.0F);
                     c.yBodyRot = 0.0F;
@@ -956,7 +956,7 @@ public final class SkyShots {
                 }
                 put(moon, "molosse_de_garde_de_korvath", a[0] + 4.5, a[1], a[2] - 4.5, 0.0F);
                 ServerPlayer p = sp(server);
-                p.teleportTo(a[0] + 0.5, a[1], a[2] + 0.5, 180.0F, 0.0F);
+                p.teleportTo((ServerLevel) p.level(), a[0] + 0.5, a[1], a[2] + 0.5, 180.0F, 0.0F);
                 armoured(p);
             });
             HEARD.clear();
@@ -986,7 +986,7 @@ public final class SkyShots {
                         put(moon, "legionnaire_de_ligne", a[0] - 1.5 + i * 2, a[1], a[2] - 23.5, 180.0F);
                     }
                     ServerPlayer p = sp(server);
-                    p.teleportTo(a[0] + 0.5, a[1], a[2] + 0.5, 180.0F, 0.0F);
+                    p.teleportTo((ServerLevel) p.level(), a[0] + 0.5, a[1], a[2] + 0.5, 180.0F, 0.0F);
                     armoured(p);
                     dev.behemothmoon.creature.LegionBrain.ALARMS.clear();
                 });
