@@ -98,7 +98,7 @@ public final class ScarletLife {
     }
 
     /** Dry open ground of the wastes at this column: the standing place, or null. */
-    static BlockPos ground(ServerLevel level, int x, int z) {
+    public static BlockPos ground(ServerLevel level, int x, int z) {
         BlockPos q = new BlockPos(x, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z), z);
         if (!level.isLoaded(q) || !level.getBiome(q).is(Behemoon.SCARLET_WASTES) || !LegionBrain.dry(level, q)) {
             return null;
