@@ -268,7 +268,7 @@ public final class LegionBrain {
                 return false;
             }
             Player p = seen(m, f(m.baseSpecies().behavior, "detect", 16.0F));
-            if (TRACE && m.swimmer() && m.level().getGameTime() % 40 < 2) {
+            if (TRACE && m.swimmer() && Math.floorMod(m.level().getGameTime() - m.getId(), 40L) < 2) {
                 trace(m.baseSpecies().id + " looks: " + (p == null ? "nobody in sight" : p.getName().getString() + " in water " + p.isInWater()));
             }
             if (p == null || m.swimmer() && !p.isInWater() || ScarletFauna.dormant(m)) {

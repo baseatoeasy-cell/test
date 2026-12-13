@@ -388,8 +388,16 @@ public final class ScarletFauna {
             List<BlockPos> out = new ArrayList<>();
             Vec3 dir = t.position().subtract(m.position()).multiply(1, 0, 1).normalize();
             Vec3 side = new Vec3(-dir.z, 0, dir.x);
-            Vec3 front = m.position().add(dir.scale(m.getBbWidth() * 0.5 + 0.8));
             int dy0 = t.getY() > m.getY() + 1.5 ? 1 : t.getY() < m.getY() - 1.5 ? -1 : 0;
+            // v2.26.0 - the first wall ahead within its reach, not only the blocks touching its front (a gap of a block
+            // or two between it and the wall kept it standing there)
+            for (double ahead = m.getBbWidth() * 0.5 + 0.4; ahead <= m.getBbWidth() * 0.5 + 2.45 && out.isEmpty(); ahead += 0.5) {
+                wallAt(out, m.position().add(dir.scale(ahead)), side, dy0);
+            }
+            return out;
+        }
+
+        private void wallAt(List<BlockPos> out, Vec3 front, Vec3 side, int dy0) {
             for (int s = -1; s <= 1; s++) {
                 for (int y = 0; y < 3; y++) {
                     BlockPos q = BlockPos.containing(front.add(side.scale(s)).add(0, y + dy0, 0));
@@ -400,7 +408,6 @@ public final class ScarletFauna {
                     }
                 }
             }
-            return out;
         }
 
         private void startBreach(ServerLevel level, long now) {

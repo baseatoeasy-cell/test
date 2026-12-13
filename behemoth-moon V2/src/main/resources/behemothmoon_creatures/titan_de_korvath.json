@@ -25,7 +25,7 @@
         "clip": "frappe_du_sol",
         "range": [
           0,
-          3.6
+          3.4
         ],
         "weight": 2,
         "cooldown": 50,
@@ -43,7 +43,7 @@
         "clip": "double_frappe",
         "range": [
           0,
-          3.8
+          3.4
         ],
         "weight": 2,
         "cooldown": 90,
@@ -60,7 +60,7 @@
         "clip": "coup_de_pied",
         "range": [
           0,
-          3.3
+          3.4
         ],
         "weight": 3,
         "cooldown": 30,
@@ -78,7 +78,7 @@
         "clip": "coup_de_tete",
         "range": [
           0,
-          3.0
+          3.4
         ],
         "weight": 2,
         "cooldown": 36,
@@ -86,7 +86,7 @@
           {
             "t": 0.58,
             "dmg": 1.2,
-            "reach": 3.0,
+            "reach": 3.2,
             "arc": 60,
             "knock": 1.2
           }

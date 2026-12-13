@@ -1554,7 +1554,8 @@ public final class SkyShots {
             server.executeBlocking(() -> {
                 ServerLevel moon = server.getLevel(Behemoon.LEVEL);
                 var b = all(moon, new Vec3(a[0], a[1], a[2]), 40, "roussette_des_fumerolles");
-                log("scarlet roussettes 45 s later: hanging " + b.stream().filter(e -> !e.flying && e.isNoGravity()).count() + "/" + b.size() + ", clips "
+                log("scarlet roussettes 45 s later: hanging " + b.stream().filter(e -> e.clip().equals("roussette.dort")).count() + "/" + b.size()
+                        + b.stream().map(e -> String.format(" [y %.1f %s fly %s nograv %s]", e.getY() - a[1], e.clip(), e.flying, e.isNoGravity())).toList() + ", clips "
                         + CLIPS_SEEN.entrySet().stream().filter(e -> e.getKey().startsWith("roussette")).map(e -> e.getValue().toString()).findFirst().orElse("[]"));
                 command(server, String.format("fill %d %d %d %d %d %d air", a[0] - 10, a[1] + 6, a[2] - 10, a[0] + 10, a[1] + 6, a[2] + 10));
             });
@@ -1634,7 +1635,9 @@ public final class SkyShots {
         STEPS.add(mc2 -> sea[0] == null ? 1 : shot(mc2, "scarlet_mosasaure"));
         STEPS.add(mc2 -> {
             server.executeBlocking(() -> all(server.getLevel(Behemoon.LEVEL), Vec3.atCenterOf(sea[0]), 30, "mosasaure_des_gouffres").forEach(mo -> log(String.format(
-                    "scarlet mosasaure at %.1f from the player, in water %s, target %s", mo.distanceTo(sp(server)), mo.isInWater(), mo.getTarget() == null ? "none" : mo.getTarget().getType().toShortString()))));
+                    "scarlet mosasaure at %.1f from the player (dy %.1f), in water %s, sees the player %s, player in water %s, target %s, clip %s", mo.distanceTo(sp(server)),
+                    mo.getY() - sp(server).getY(), mo.isInWater(), mo.hasLineOfSight(sp(server)), sp(server).isInWater(),
+                    mo.getTarget() == null ? "none" : mo.getTarget().getType().toShortString(), mo.clip()))));
             server.executeBlocking(() -> log("scarlet fight mosasaure: hurt " + HEARD.entrySet().stream().filter(e -> e.getKey().contains("player hurt by")).map(e -> e.getKey().trim() + "=" + e.getValue()).toList()
                     + ", clips " + CLIPS_SEEN.entrySet().stream().filter(e -> e.getKey().startsWith("mosasaure")).map(e -> e.getValue().toString()).findFirst().orElse("[]")));
             listening = false;
