@@ -65,6 +65,7 @@ public final class BehemothMoon {
         dev.behemothmoon.registry.ScarletFarm.MENUS.register(modBus);
         dev.behemothmoon.registry.ScarletFarm.RECIPE_TYPES.register(modBus);
         dev.behemothmoon.registry.ScarletFarm.SERIALIZERS.register(modBus);
+        dev.behemothmoon.registry.ScarletFarm.POIS.register(modBus); // v2.27.0: the remains
         dev.behemothmoon.registry.RegolithFarm.POIS.register(modBus); // v2.24.0: the filled feeders
         dev.behemothmoon.registry.MoonSets.register(modBus);
         dev.behemothmoon.registry.ModFeatures.FEATURES.register(modBus);

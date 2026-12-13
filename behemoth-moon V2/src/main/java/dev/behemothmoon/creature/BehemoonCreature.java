@@ -211,8 +211,10 @@ public class BehemoonCreature extends PathfinderMob {
                 .add(Attributes.ARMOR_TOUGHNESS, s.toughness)
                 .add(Attributes.KNOCKBACK_RESISTANCE, s.knockback)
                 .add(Attributes.ATTACK_DAMAGE, Math.max(1.0, s.attack))
-                // the Jade Dragon follows 64 blocks (up out of its den, over its territory); the others 24
-                .add(Attributes.FOLLOW_RANGE, s.id.equals("dragon_de_jade") ? 64.0 : 24.0);
+                // the Jade Dragon follows 64 blocks (up out of its den, over its territory); the others 24, or (v2.27.0) as
+                // far as their behaviour says (the Fauchecendre's long pursuit, the Lava Golem that never gives up)
+                .add(Attributes.FOLLOW_RANGE, s.id.equals("dragon_de_jade") ? 64.0
+                        : s.behavior != null && s.behavior.has("follow") ? s.behavior.get("follow").getAsDouble() : 24.0);
     }
 
     @Override
@@ -575,6 +577,10 @@ public class BehemoonCreature extends PathfinderMob {
         // v2.26.0 - what it does not feel (a golem in its recess, a bat on its vault) wakes nothing and drops no tail
         if (!level().isClientSide && isInvulnerableTo(source)) {
             return false;
+        }
+        // v2.27.0 - the Graveur's rune of repulsion
+        if (!level().isClientSide) {
+            LegionBrain.repulse(this, source);
         }
         // v2.25.0 - a Legionnaire's shield stops a blow from the front; the Legion does not hurt itself
         if (!level().isClientSide && (LegionBrain.legion(this) && LegionBrain.legion(source.getEntity()) || LegionBrain.blocks(this, source))) {

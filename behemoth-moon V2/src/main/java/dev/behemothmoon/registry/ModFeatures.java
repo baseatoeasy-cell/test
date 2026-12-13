@@ -28,6 +28,13 @@ public final class ModFeatures {
     public static final RegistryObject<Feature<NoneFeatureConfiguration>> LAVA_TO_WATER = FEATURES.register("lava_to_water",
             () -> new dev.behemothmoon.worldgen.LavaToWaterFeature(NoneFeatureConfiguration.CODEC));
 
+    /** v2.27.0: the places of death of the scarlet wastes (the Charognards' feeding grounds). */
+    public static final RegistryObject<Feature<NoneFeatureConfiguration>> REMAINS_SITE = FEATURES.register("remains_site",
+            dev.behemothmoon.worldgen.RemainsSiteFeature::new);
+    /** v2.27.0: one Drake de Vesh's nest per territory of the scarlet wastes, on its summit. */
+    public static final RegistryObject<Feature<NoneFeatureConfiguration>> DRAKE_NEST = FEATURES.register("drake_nest",
+            dev.behemothmoon.worldgen.DrakeNestFeature::new);
+
     private ModFeatures() {
     }
 }

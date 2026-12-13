@@ -257,6 +257,9 @@ public final class ScarletFauna {
         private final List<BlockPos> breach = new ArrayList<>();
         private long nextBreachCheck;
         private boolean home;
+        // v2.27.0 - its roar on waking (ground shaking, fire spat), and the long road after its foe
+        private long roarAt = -1;
+        private boolean trek;
 
         GolemGoal(BehemoonCreature m) {
             this.m = m;
@@ -272,21 +275,52 @@ public final class ScarletFauna {
             if (dormant(m)) {
                 return true;
             }
-            if (now < wakeEnd || breachStart >= 0) {
+            if (now < wakeEnd || breachStart >= 0 || roarAt >= 0) {
                 return true;
             }
+            // v2.27.0 (Alexandre: once a player has woken it, it never stops hunting him; the only way out is to kill
+            // it) - its grudge: whoever it has fought, it goes after again and again, as far as he goes in this world
+            Player grudge = grudge();
+            if (m.getTarget() instanceof Player p && grudge == null) {
+                m.getPersistentData().putUUID(GRUDGE, p.getUUID());
+                grudge = p;
+            }
+            if (grudge != null) {
+                if (m.getTarget() == null) {
+                    m.setTarget(grudge);
+                }
+                if (grudge.distanceTo(m) > 72.0F) {
+                    trek = true;
+                    return true;
+                }
+            }
             // nothing heard, nobody to fight for 8 s: back to its recess, to sleep
-            if (m.getTarget() == null && now - m.lastSignal > 160 && now - m.lastAlarm > 160) {
+            if (grudge == null && m.getTarget() == null && now - m.lastSignal > 160 && now - m.lastAlarm > 160) {
                 home = true;
                 return true;
             }
             return m.getTarget() != null && now >= nextBreachCheck && needsBreach();
         }
 
+        private static final String GRUDGE = "GolemGrudge";
+
+        private Player grudge() {
+            if (!m.getPersistentData().hasUUID(GRUDGE)) {
+                return null;
+            }
+            Player p = m.level().getPlayerByUUID(m.getPersistentData().getUUID(GRUDGE));
+            return p != null && p.isAlive() && !p.isCreative() && !p.isSpectator() ? p : null;
+        }
+
         @Override
         public boolean canContinueToUse() {
             long now = m.level().getGameTime();
-            return dormant(m) || now < wakeEnd || breachStart >= 0 || home && m.getTarget() == null;
+            if (trek) {
+                Player g = grudge();
+                trek = g != null && g.distanceTo(m) > 56.0F;
+                return trek;
+            }
+            return dormant(m) || now < wakeEnd || breachStart >= 0 || roarAt >= 0 || home && m.getTarget() == null;
         }
 
         @Override
@@ -327,13 +361,36 @@ public final class ScarletFauna {
                 if (now == wakeEnd - 1) {
                     // v2.26.0 - the one whose running woke it is its foe (it felt him through the stone), else who it sees
                     Player p = waker != null && waker.isAlive() && !waker.isCreative() && !waker.isSpectator() && waker.distanceTo(m) < 24.0F ? waker : LegionBrain.seen(m, 16.0F);
+                    if (p == null && m.signalAt != null) {
+                        // v2.27.0 - who mined by it, even unseen: the nearest player to the noise
+                        Player q = level.getNearestPlayer(m.signalAt.x, m.signalAt.y, m.signalAt.z, 16.0, e -> e instanceof Player pl && !pl.isCreative() && !pl.isSpectator());
+                        p = q;
+                    }
                     waker = null;
                     LegionBrain.trace("golem awake, foe " + (p != null ? p.getName().getString() : "none"));
                     if (p != null) {
                         m.setTarget(p);
+                        m.getPersistentData().putUUID(GRUDGE, p.getUUID());
                     } else if (m.signalAt != null) {
                         m.getNavigation().moveTo(m.signalAt.x, m.signalAt.y, m.signalAt.z, m.walkModifier());
                     }
+                    // the roar
+                    roarAt = now;
+                    m.perform(0, p != null ? m.yawTo(p.position()) : m.getYRot(), "lava_golem.rugissement");
+                }
+                return;
+            }
+            if (roarAt >= 0) {
+                roar(level, now);
+                return;
+            }
+            if (trek) {
+                // its foe is far: it takes the road toward him, a stretch at a time
+                Player g = grudge();
+                if (g != null && (m.getNavigation().isDone() || now % 60 == 0)) {
+                    Vec3 dir = g.position().subtract(m.position()).normalize();
+                    Vec3 to = m.position().add(dir.scale(32.0));
+                    m.getNavigation().moveTo(to.x, to.y, to.z, m.runModifier());
                 }
                 return;
             }
@@ -366,14 +423,77 @@ public final class ScarletFauna {
             }
         }
 
-        /** Its prey within 14 blocks and no way to it but through the rock. */
+        /**
+         * The roar (lava_golem.rugissement, 2.6 s): at 0.95 s the ground shakes for those within 20 blocks, dust falls from
+         * the vault, and it roars fire from its head until 1.9 s (burns what stands before it).
+         */
+        private void roar(ServerLevel level, long now) {
+            float time = (now - roarAt) / 20.0F;
+            if (now - roarAt == 19) {
+                m.playKind("wake");
+                level.playSound(null, m.getX(), m.getY(), m.getZ(), net.minecraft.sounds.SoundEvents.RAVAGER_ROAR, net.minecraft.sounds.SoundSource.HOSTILE, 3.0F, 0.5F);
+                level.playSound(null, m.getX(), m.getY(), m.getZ(), net.minecraft.sounds.SoundEvents.BLAZE_SHOOT, net.minecraft.sounds.SoundSource.HOSTILE, 2.0F, 0.5F);
+                dev.behemothmoon.network.BMNetwork.shake(level, m.position(), 20.0, 3.5F, 40);
+                // dust and grit from the vault, rock dust from the floor
+                for (int i = 0; i < 24; i++) {
+                    double x = m.getX() + (m.getRandom().nextDouble() - 0.5) * 14, z = m.getZ() + (m.getRandom().nextDouble() - 0.5) * 14;
+                    BlockPos c = BlockPos.containing(x, m.getY() + 2, z);
+                    for (int k = 0; k < 10; k++, c = c.above()) {
+                        BlockState above = level.getBlockState(c.above());
+                        if (!above.isAir()) {
+                            level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.FALLING_DUST, above), x, c.getY() + 0.9, z, 3, 0.4, 0.0, 0.4, 0.0);
+                            break;
+                        }
+                    }
+                }
+                BlockState under = level.getBlockState(m.blockPosition().below());
+                if (!under.isAir()) {
+                    level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, under), m.getX(), m.getY() + 0.2, m.getZ(), 60, 3.0, 0.2, 3.0, 0.15);
+                }
+            }
+            if (time >= 0.95F && time <= 1.9F) {
+                float[] local = m.species().fxAt("lava_golem.rugissement@T", time);
+                Vec3 mouth;
+                Vec3 dir;
+                if (local != null) {
+                    Vec3[] w = m.fxWorld(local, m.getYRot());
+                    mouth = w[0];
+                    dir = w[1];
+                } else {
+                    mouth = m.position().add(LegionBrain.forward(m.getYRot()).scale(1.0)).add(0, 2.0, 0);
+                    dir = LegionBrain.forward(m.getYRot());
+                }
+                dir = new Vec3(dir.x, Math.max(dir.y, 0.05), dir.z).normalize();
+                for (int q = 0; q < 5; q++) {
+                    double sp = 0.6 + m.getRandom().nextDouble() * 0.3;
+                    Vec3 v = dir.scale(sp).add((m.getRandom().nextDouble() - 0.5) * 0.18, (m.getRandom().nextDouble() - 0.5) * 0.18, (m.getRandom().nextDouble() - 0.5) * 0.18);
+                    level.sendParticles(dev.behemothmoon.registry.ModParticles.FLAMME_DRAKE.get(), mouth.x, mouth.y, mouth.z, 0, v.x, v.y, v.z, 1.0);
+                }
+                level.sendParticles(dev.behemothmoon.registry.ModParticles.BRAISE.get(), mouth.x, mouth.y, mouth.z, 3, 0.3, 0.3, 0.3, 0.25);
+                if (now % 5 == 0) {
+                    for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(mouth, mouth.add(dir.scale(7.0))).inflate(1.5), e -> e != m && LegionBrain.foe(m, e))) {
+                        Vec3 rel = e.position().add(0, e.getBbHeight() * 0.5, 0).subtract(mouth);
+                        double along = rel.dot(dir);
+                        if (along > 0 && along < 7.5 && rel.subtract(dir.scale(along)).length() < 1.0 + along * 0.25) {
+                            LegionBrain.hurt(m, e, LegionBrain.attack(m) * 0.3F, 0.0);
+                            e.setSecondsOnFire(4);
+                        }
+                    }
+                }
+            }
+            if (time >= m.species().duration("lava_golem.rugissement")) {
+                roarAt = -1;
+            }
+        }
+
+        /** Its prey within 20 blocks and no way to it but through the rock. */
         private boolean needsBreach() {
             LivingEntity t = m.getTarget();
             long now = m.level().getGameTime();
-            if (t == null || m.busy() || m.distanceTo(t) > 14.0F || m.distanceTo(t) < 3.0F) {
+            if (t == null || m.busy() || m.distanceTo(t) > 20.0F || m.distanceTo(t) < 3.0F) {
                 return false;
             }
-            nextBreachCheck = now + 30;
+            nextBreachCheck = now + 15;
             var path = m.getNavigation().createPath(t, 1);
             if (path != null && path.canReach()) {
                 return false;
@@ -424,11 +544,9 @@ public final class ScarletFauna {
                 LivingEntity t = m.getTarget();
                 List<BlockPos> now2 = t != null ? wall(t) : breach;
                 int n = 0;
+                // v2.27.0 (Alexandre: it breaks blocks faster) - the whole wall at each blow (ticks 19 and 42 of "breach"),
+                // the next layer behind it at the second
                 for (BlockPos q : now2) {
-                    // the lower half at the first blow, the rest at the second (ticks 19 and 42 of "breach")
-                    if (k == 19 && q.getY() > m.getBlockY() + 1 && now2.size() > 3) {
-                        continue;
-                    }
                     if (level.destroyBlock(q, true, m)) {
                         n++;
                     }
@@ -438,7 +556,10 @@ public final class ScarletFauna {
                     level.sendParticles(ParticleTypes.LAVA, p.x, p.y, p.z, 6, 0.6, 0.6, 0.6, 0.1);
                 }
             }
-            if (k > m.species().duration("lava_golem.breach") * 20.0F) {
+            if (k > m.species().duration("lava_golem.breach") * 20.0F || k > 50 && m.getTarget() != null && wall(m.getTarget()).isEmpty()) {
+                if (k <= m.species().duration("lava_golem.breach") * 20.0F) {
+                    m.stopActions();
+                }
                 breachStart = -1;
                 breach.clear();
             }
@@ -847,6 +968,16 @@ public final class ScarletFauna {
             if (m.home == null) {
                 m.home = m.blockPosition();
             }
+            if (!started) {
+                // v2.27.0 - come in the sky over a place of death: it circles over it straight away
+                started = true;
+                int g = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, m.getBlockX(), m.getBlockZ());
+                if (mode == 0 && m.getY() - g > 6) {
+                    long[] dead = carcass(level, now);
+                    circle(level, now, dead != null ? Vec3.atCenterOf(BlockPos.of(dead[0])).add(0, 14, 0) : m.position(), dead);
+                    return;
+                }
+            }
             switch (mode) {
                 case 0 -> {
                     air(false);
@@ -926,8 +1057,11 @@ public final class ScarletFauna {
                         return;
                     }
                     if (!m.busy()) {
-                        if (carcass != null && pecks < 2) {
-                            m.perform(0, m.getYRot(), "charognard.picore");
+                        if (carcass != null && pecks < (carcass[2] == 1 ? 4 : 2)) {
+                            float yaw = m.yawTo(Vec3.atBottomCenterOf(BlockPos.of(carcass[0])));
+                            m.setYRot(yaw);
+                            m.yBodyRot = yaw;
+                            m.perform(0, yaw, "charognard.picore");
                             m.playKind("peck");
                             pecks++;
                             if (pecks == 2 && carcass[2] == 0) {
@@ -938,7 +1072,7 @@ public final class ScarletFauna {
                         } else if (now - modeAt > 300 + m.getRandom().nextInt(300)) {
                             m.perform(0, m.getYRot(), "charognard.decollage");
                             carcass = null;
-                            circle(level, now, Vec3.atCenterOf(m.home).add(0, 20, 0), null);
+                            circle(level, now, Vec3.atCenterOf(m.home).add(0, 16, 0), null);
                         } else {
                             mode = 0;
                             next = now + 200;
@@ -961,7 +1095,12 @@ public final class ScarletFauna {
             angle = Math.atan2(m.getZ() - over.z, m.getX() - over.x);
         }
 
-        /** A recent death within 48 blocks no one has visited (2 minutes). */
+        private boolean started;
+
+        /**
+         * A recent death within 48 blocks no one has visited (2 minutes); else (v2.27.0) remains on the ground by its
+         * place (a skeleton, a carcass, bones within 24 blocks of it): its feeding ground, which it comes back to.
+         */
         private long[] carcass(ServerLevel level, long now) {
             synchronized (DEATHS) {
                 for (long[] d : DEATHS) {
@@ -969,6 +1108,11 @@ public final class ScarletFauna {
                         return d;
                     }
                 }
+            }
+            java.util.List<BlockPos> bodies = dev.behemothmoon.world.ScarletLife.remains(level, m.home, 24, 1);
+            if (!bodies.isEmpty()) {
+                BlockPos b = bodies.get(m.getRandom().nextInt(Math.min(3, bodies.size())));
+                return new long[]{b.asLong(), now, 1};
             }
             return null;
         }
@@ -1171,6 +1315,28 @@ public final class ScarletFauna {
                             m.fleeing = true;
                             m.getNavigation().moveTo(to.x, to.y, to.z, m.runModifier());
                         }
+                        return;
+                    }
+                    // v2.27.0 (Alexandre: it never moved until struck) - its day on its own: it basks a while, shifts its
+                    // place along the bank, goes for a swim and comes back (sheet: warms on a rock by a way into the water)
+                    if (until == 0L) {
+                        until = now + 300 + m.getRandom().nextInt(600);
+                    }
+                    if (now > until && !m.busy() && m.getNavigation().isDone()) {
+                        until = now + 400 + m.getRandom().nextInt(800);
+                        if (m.getRandom().nextInt(5) < 2) {
+                            to = water(level, m.position());
+                            if (to != null) {
+                                mode = 1;
+                                m.fleeing = false;
+                                m.getNavigation().moveTo(to.x, to.y, to.z, m.walkModifier());
+                            }
+                        } else {
+                            Vec3 bank = shore(level);
+                            if (bank != null) {
+                                m.getNavigation().moveTo(bank.x, bank.y, bank.z, m.walkModifier());
+                            }
+                        }
                     }
                 }
                 case 1 -> {
@@ -1188,7 +1354,18 @@ public final class ScarletFauna {
                 case 2 -> {
                     if (!wet && m.onGround()) {
                         mode = 0;
+                        until = now + 400 + m.getRandom().nextInt(600);
                         return;
+                    }
+                    if (now <= until && m.getNavigation().isDone() && m.getRandom().nextInt(60) == 0) {
+                        // it swims about (v2.27.0)
+                        for (int i = 0; i < 8; i++) {
+                            BlockPos q = m.blockPosition().offset(m.getRandom().nextInt(21) - 10, m.getRandom().nextInt(3) - 1, m.getRandom().nextInt(21) - 10);
+                            if (level.getFluidState(q).is(net.minecraft.tags.FluidTags.WATER) && level.getFluidState(q.above()).is(net.minecraft.tags.FluidTags.WATER)) {
+                                m.getNavigation().moveTo(q.getX() + 0.5, q.getY(), q.getZ() + 0.5, m.walkModifier() * 2.0);
+                                break;
+                            }
+                        }
                     }
                     if (now > until && p == null) {
                         to = shore(level);

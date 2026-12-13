@@ -74,9 +74,11 @@ public final class ScarletLife {
                 }
                 continue;
             }
+            // v2.27.0 (Alexandre 13/12: the whole Legion from its eggs only for now, its natural spawns later; the
+            // wildlife at rates that feel normal): the wastes' and the sea's wildlife only
             int roll = r.nextInt(10);
-            if (sea || roll == 9) {
-                if (r.nextBoolean()) {
+            if (sea) {
+                if (roll < 6) {
                     prionosuchus(level, p, r);
                 } else {
                     mosasaure(level, p, r);
@@ -84,12 +86,12 @@ public final class ScarletLife {
                 continue;
             }
             switch (roll) {
-                case 0, 1 -> patrol(level, p, r);
-                case 2 -> cavalier(level, p, r);
-                case 3 -> vigie(level, p, r);
-                case 4, 5 -> charognards(level, p, r);
-                case 6, 7 -> detritivores(level, p, r);
-                default -> fauchecendre(level, p, r);
+                case 0, 1, 2 -> charognards(level, p, r);
+                case 3, 4 -> detritivores(level, p, r);
+                case 5 -> fauchecendre(level, p, r);
+                case 6, 7 -> prionosuchus(level, p, r);
+                default -> {
+                }
             }
         }
     }
@@ -330,22 +332,57 @@ public final class ScarletLife {
         return level.getEntities(type(id), new AABB(at).inflate(r), e -> e.isAlive()).size();
     }
 
-    /** Charognards: 2 or 3 at 30-50 blocks, at most 4 within 64 (they find the fights and the patrols themselves). */
-    public static int charognards(ServerLevel level, ServerPlayer p, RandomSource r) {
-        if (around(level, p.blockPosition(), "charognard_ecarlate", 64) >= 4) {
-            return 0;
-        }
-        BlockPos at = around(level, p, r, 30, 50);
-        int n = 0;
-        if (at != null) {
-            for (int i = 0, k = 2 + r.nextInt(2); i < k; i++) {
-                BlockPos q = i == 0 ? at : near(level, at, r);
-                if (q != null && spawn(level, "charognard_ecarlate", q, r.nextFloat() * 360.0F) != null) {
-                    n++;
+    /**
+     * v2.27.0 - the remains on the ground (skeletons, carcasses, bones of the places of death, RemainsSiteFeature, and
+     * of the Drake's nest) within radius of c, nearest first; one column in step.
+     */
+    public static java.util.List<BlockPos> remains(ServerLevel level, BlockPos c, int radius, int step) {
+        java.util.List<BlockPos> found = new java.util.ArrayList<>();
+        for (int dx = -radius; dx <= radius; dx += step) {
+            for (int dz = -radius; dz <= radius; dz += step) {
+                if (dx * dx + dz * dz > radius * radius) {
+                    continue;
+                }
+                int x = c.getX() + dx, z = c.getZ() + dz;
+                if (!level.hasChunk(x >> 4, z >> 4)) {
+                    continue;
+                }
+                BlockPos q = new BlockPos(x, level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) - 1, z);
+                if (level.getBlockState(q).getBlock() instanceof dev.behemothmoon.block.RemainsBlock) {
+                    found.add(q);
                 }
             }
         }
-        return n;
+        found.sort(java.util.Comparator.comparingDouble(q -> q.distSqr(c)));
+        return found;
+    }
+
+    /**
+     * v2.27.0 (Alexandre 13/12: ten of them in the sky; they must circle over remains and peck at them) - Charognards
+     * only over a place of death: 2 or 3 come circling over remains 24 to 64 blocks away (at most 3 by a site, 4 within
+     * 128 blocks of the player).
+     */
+    public static int charognards(ServerLevel level, ServerPlayer p, RandomSource r) {
+        if (around(level, p.blockPosition(), "charognard_ecarlate", 128) >= 4 || r.nextInt(2) != 0) {
+            return 0;
+        }
+        for (BlockPos site : remains(level, p.blockPosition(), 64, 2)) {
+            if (site.distSqr(p.blockPosition()) < 24 * 24 || around(level, site, "charognard_ecarlate", 24) > 0) {
+                continue;
+            }
+            int n = 0;
+            for (int i = 0, k = 2 + r.nextInt(2); i < k; i++) {
+                double a = r.nextDouble() * Math.PI * 2;
+                BlockPos q = site.offset((int) Math.round(Math.cos(a) * 9), 14 + r.nextInt(5), (int) Math.round(Math.sin(a) * 9));
+                BehemoonCreature c = spawn(level, "charognard_ecarlate", q, r.nextFloat() * 360.0F);
+                if (c != null) {
+                    c.home = site;
+                    n++;
+                }
+            }
+            return n;
+        }
+        return 0;
     }
 
     /** Detritivores: 1 or 2 by the volcanic sites (scarlet magma or a vent within 6 blocks), at most 4 within 48. */
@@ -405,37 +442,48 @@ public final class ScarletLife {
         return null;
     }
 
-    /** Prionosuchus: on a dry bank by the scarlet water, 1 or 2, at most 3 within 48. */
+    /**
+     * Prionosuchus: on a dry bank by the scarlet water, 1 or 2, at most 3 within 64. v2.27.0 (Alexandre: never seen) -
+     * the bank is found by walking rays out from the player until the land meets the Scarlet Sea's water.
+     */
     public static int prionosuchus(ServerLevel level, ServerPlayer p, RandomSource r) {
-        if (around(level, p.blockPosition(), "prionosuchus_des_greves", 48) >= 3) {
+        if (around(level, p.blockPosition(), "prionosuchus_des_greves", 64) >= 3) {
             return 0;
         }
-        for (int i = 0; i < 16; i++) {
-            double a = r.nextDouble() * Math.PI * 2;
-            double d = 20 + r.nextDouble() * 30;
-            int x = Mth.floor(p.getX() + Math.cos(a) * d), z = Mth.floor(p.getZ() + Math.sin(a) * d);
-            BlockPos q = new BlockPos(x, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z), z);
-            if (!level.isLoaded(q) || !LegionBrain.dry(level, q)) {
-                continue;
-            }
-            boolean bank = false;
-            for (net.minecraft.core.Direction dir : net.minecraft.core.Direction.Plane.HORIZONTAL) {
-                BlockPos w = q.relative(dir, 2).below();
-                if (level.getFluidState(w).is(net.minecraft.tags.FluidTags.WATER) && level.getBiome(w).is(Behemoon.SCARLET_SEA)) {
-                    bank = true;
+        double a0 = r.nextDouble() * Math.PI * 2;
+        for (int ray = 0; ray < 8; ray++) {
+            double a = a0 + ray * Math.PI / 4;
+            BlockPos last = null;
+            boolean lastWet = false;
+            for (int d = 12; d <= 72; d += 2) {
+                int x = Mth.floor(p.getX() + Math.cos(a) * d), z = Mth.floor(p.getZ() + Math.sin(a) * d);
+                if (!level.hasChunk(x >> 4, z >> 4)) {
+                    break;
                 }
-            }
-            if (!bank) {
-                continue;
-            }
-            int n = 0;
-            for (int k = 0, m = 1 + r.nextInt(2); k < m; k++) {
-                BlockPos s = k == 0 ? q : q.offset(r.nextInt(3) - 1, 0, r.nextInt(3) - 1);
-                if (LegionBrain.dry(level, s) && spawn(level, "prionosuchus_des_greves", s, r.nextFloat() * 360.0F) != null) {
-                    n++;
+                BlockPos top = new BlockPos(x, level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z) - 1, z);
+                boolean wet = level.getFluidState(top).is(net.minecraft.tags.FluidTags.WATER) && level.getBiome(top).is(Behemoon.SCARLET_SEA);
+                BlockPos dry = wet ? null : top.above();
+                if (last != null && wet != lastWet && d >= 22) {
+                    // the shore: the dry side of the step, a block or two up from the water at most
+                    BlockPos bank = wet ? last : dry;
+                    BlockPos water = wet ? top : null;
+                    int waterY = water != null ? water.getY() : level.getHeight(Heightmap.Types.MOTION_BLOCKING, last.getX(), last.getZ()) - 1;
+                    if (bank != null && LegionBrain.dry(level, bank) && bank.getY() - waterY <= 3 && !level.getBlockState(bank.below()).liquid()) {
+                        int n = 0;
+                        for (int k = 0, m = 1 + r.nextInt(2); k < m; k++) {
+                            BlockPos s = k == 0 ? bank : bank.offset(r.nextInt(3) - 1, 0, r.nextInt(3) - 1);
+                            if (LegionBrain.dry(level, s) && spawn(level, "prionosuchus_des_greves", s, (float) Math.toDegrees(a) + (wet ? -90.0F : 90.0F)) != null) {
+                                n++;
+                            }
+                        }
+                        if (n > 0) {
+                            return n;
+                        }
+                    }
                 }
+                last = wet ? top : dry;
+                lastWet = wet;
             }
-            return n;
         }
         return 0;
     }

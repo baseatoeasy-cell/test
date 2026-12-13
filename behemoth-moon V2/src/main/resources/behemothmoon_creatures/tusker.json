@@ -28,16 +28,17 @@
     "tusk_charge": {
       "clip": "tusker.charge",
       "range": [
-        3.5,
-        7.5
+        4.0,
+        12.0
       ],
-      "cooldown": 120,
+      "cooldown": 100,
       "depart": 0.77,
       "contact": 1.7,
-      "stop": 2.53,
-      "distance": 5.54,
+      "stop": 3.83,
+      "distance": 10.0,
       "dmg": 1.0,
-      "reach": 2.2
+      "reach": 2.2,
+      "steer": 1.2
     },
     "melee": 120,
     "attacks": [
@@ -81,7 +82,6 @@
   "sheet": "Tusker (siege beast of Korvath) V02/V03: 88 HP, 8 armour, 2.45 x 2.70, charge 12 at tick 34, 5.54 blocks, 6 s; walk 1.18, run 3.8 blocks/s",
   "model": "tusker",
   "clips": {
-    "tusker.charge": 3.2,
     "tusker.chute": 2.1167,
     "tusker.course": 0.6,
     "tusker.degats": 0.8,
@@ -90,7 +90,8 @@
     "tusker.marche": 1.1,
     "tusker.repos": 2.4,
     "tusker.morsure": 1.0,
-    "tusker.coup_de_defenses": 1.1
+    "tusker.coup_de_defenses": 1.1,
+    "tusker.charge": 4.5
   },
   "sounds": {
     "events": {

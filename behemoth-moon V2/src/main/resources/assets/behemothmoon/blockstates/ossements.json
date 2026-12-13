@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "behemothmoon:block/ossements",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "behemothmoon:block/ossements",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "behemothmoon:block/ossements",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "behemothmoon:block/ossements",
+      "y": 270
+    }
+  }
+}

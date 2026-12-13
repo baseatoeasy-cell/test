@@ -1027,6 +1027,171 @@ JEI.update({
         "Cooked Vent Eel: feeds 9 and gives Fire Resistance for 90 s."),
 })
 
+# ---- v2.27.0 - Alexandre 13/12: the Legion from its eggs only for now; the wildlife's rates, behaviours and uses; the
+# places of death and their Charognards; the Drake's nest; the Scarlet Sea's glowing life
+_EGG_ONLY_FR = "|Pour l'instant, seulement par son œuf : les apparitions naturelles de la Légion viendront plus tard."
+_EGG_ONLY_EN = "|For now, only from its egg: the Legion's natural appearances will come later."
+NAMES.update({
+    "block.behemothmoon.squelette_humain": ("Squelette humain", "Human Skeleton"),
+    "block.behemothmoon.carcasse_de_bete": ("Carcasse de bête", "Beast Carcass"),
+    "block.behemothmoon.ossements": ("Ossements", "Scattered Bones"),
+    "block.behemothmoon.corail_de_braise": ("Corail de braise", "Ember Coral"),
+    "block.behemothmoon.anemone_de_braise": ("Anémone de braise", "Ember Anemone"),
+    "block.behemothmoon.roche_de_braise": ("Roche de braise", "Ember Rock"),
+    "effect.behemothmoon.toile_collante": ("Toile collante", "Sticky Web"),
+    "entity.behemothmoon.toile_de_tarantule": ("Toile de tarantule", "Tarantula Web"),
+    "behemothmoon.locate.drake.found": ("Nid d'un Drake de Vesh : %s, à %s blocs (%s)", "A Drake of Vesh's nest: %s, %s blocks away (%s)"),
+    "behemothmoon.locate.drake.none": ("Aucun nid à moins de 1 400 blocs.", "No nest within 1,400 blocks."),
+    "behemothmoon.locate.drake.home": ("le Drake est dans les parages", "the Drake is about"),
+    "behemothmoon.locate.drake.away": ("pas de Drake en vue", "no Drake about"),
+    "behemothmoon.locate.drake.unknown": ("zone pas encore chargée", "area not loaded yet"),
+})
+_REMAINS_FR = ("|On les trouve sur les Terres écarlates, là où quelque chose est mort (un corps, parfois deux, et des os autour), et dans le nid du Drake de Vesh. "
+               "Les Charognards écarlates tournent au-dessus puis viennent les picorer : des Charognards qui tournent dans le ciel signalent des restes en dessous."
+               "|Décor qu'on traverse ; se pose comme un bloc.")
+_REMAINS_EN = ("|They lie on the Scarlet Wastes where something died (a body, sometimes two, and bones around), and in the Drake of Vesh's nest. "
+               "The Scarlet Scavengers circle above them, then come down to peck at them: Scavengers circling in the sky tell of remains below."
+               "|Decor one walks through; can be placed like a block.")
+JEI.update({
+    "squelette_humain": ("Squelette humain : les restes d'un homme tombé sur les Terres écarlates. Cassé, il donne 3 à 6 os." + _REMAINS_FR,
+                         "Human Skeleton: the remains of a man fallen on the Scarlet Wastes. Broken, it gives 3 to 6 bones." + _REMAINS_EN),
+    "carcasse_de_bete": ("Carcasse de bête : la carcasse d'une grande bête. Cassée, elle donne 5 à 9 os." + _REMAINS_FR,
+                         "Beast Carcass: the carcass of a great beast. Broken, it gives 5 to 9 bones." + _REMAINS_EN),
+    "ossements": ("Ossements : des os épars autour des corps. Cassés, ils donnent 2 à 4 os." + _REMAINS_FR,
+                  "Scattered Bones: bones strewn around the bodies. Broken, they give 2 to 4 bones." + _REMAINS_EN),
+    "corail_de_braise": (
+        "Corail de braise : un corail rouge qui luit (lumière 10) sur le fond de la Mer écarlate, en massifs avec les anémones de braise. Se récolte aux cisailles ; se replante sous l'eau.",
+        "Ember Coral: a red coral that glows (light 10) on the floor of the Scarlet Sea, in beds with the ember anemones. Collected with shears; replanted under water."),
+    "anemone_de_braise": (
+        "Anémone de braise : une anémone rouge-orangé qui luit (lumière 12) sur le fond de la Mer écarlate. Se récolte aux cisailles ; se replante sous l'eau.",
+        "Ember Anemone: a red-orange anemone that glows (light 12) on the floor of the Scarlet Sea. Collected with shears; replanted under water."),
+    "roche_de_braise": (
+        "Roche de braise : une roche volcanique encore chaude qui luit (lumière 9), en veines dans le fond de la Mer écarlate et en aiguilles qui s'en dressent. Sous l'eau, des bulles et des étincelles en montent. À la pioche ; se pose comme un bloc de construction lumineux.",
+        "Ember Rock: a volcanic rock still hot that glows (light 9), in veins in the floor of the Scarlet Sea and in spires rising from it. Under water, bubbles and sparks rise from it. Mined with a pickaxe; a glowing building block."),
+    # the wildlife
+    "fauchecendre_spawn_egg": (
+        "Fauchecendre : le grand prédateur sauvage des Terres écarlates (260 PV, 10 d'armure).|"
+        "Il vous repère à 28 blocs. S'il ne vous a pas encore attaqué, il s'approche bas un court instant (3 s au plus), puis sprinte à 8,6 blocs/s (plus vite qu'un joueur qui sprinte) : il vous poursuit jusqu'à 80 blocs et vous cherche encore 30 s après vous avoir perdu de vue. "
+        "Bond-morsure de 3,5 à 9,5 blocs (il saute sur vous), morsure et coup de griffes au contact. Esquivez le bond de côté ; un mur ou l'eau le ralentissent."
+        "|Rare et seul, sur les hauteurs isolées des Terres écarlates (un dans 96 blocs)." + _FIRE_FR + "|Butin : cuir, os, viande de Tusker crue (sa proie).",
+        "Ashreaper: the great wild predator of the Scarlet Wastes (260 HP, 10 armour).|"
+        "It spots you at 28 blocks. If it has not attacked you yet it comes in low for a short moment (3 s at most), then sprints at 8.6 blocks/s (faster than a sprinting player): it hunts you up to 80 blocks and keeps looking for you 30 s after losing sight of you. "
+        "A leaping bite from 3.5 to 9.5 blocks (it pounces on you), a bite and a claw strike up close. Dodge the leap aside; a wall or water slows it."
+        "|Rare and alone, on the isolated heights of the Scarlet Wastes (one within 96 blocks)." + _FIRE_EN + "|Loot: leather, bones, raw Tusker meat (its prey)."),
+    "charognard_ecarlate_spawn_egg": (
+        "Charognard écarlate : un oiseau charognard, paisible (24 PV).|"
+        "Il vit des restes des Terres écarlates (squelettes, carcasses, ossements) : il tourne en cercle au-dessus, se pose à côté et les picore, reste un moment puis repart tourner. Il suit aussi de loin les grands prédateurs et va aux morts récentes (il y laisse 1 ou 2 os). Il s'envole si vous approchez à 6 blocs."
+        "|Utilité : des Charognards qui tournent dans le ciel signalent des restes en dessous (des os à ramasser) ; ses plumes servent aux flèches."
+        "|Seulement au-dessus des lieux de mort : 2 ou 3 par site, à 24-64 blocs de vous, 4 au plus dans 128 blocs." + _FIRE_FR + "|Butin : plumes, os.",
+        "Scarlet Scavenger: a carrion bird, peaceful (24 HP).|"
+        "It lives on the remains of the Scarlet Wastes (skeletons, carcasses, bones): it circles above them, lands beside them and pecks at them, stays a while then goes back to circling. It also follows the great predators from afar and goes to fresh deaths (leaving 1 or 2 bones there). It flies off if you come within 6 blocks."
+        "|Use: Scavengers circling in the sky tell of remains below (bones to collect); their feathers make arrows."
+        "|Only over the places of death: 2 or 3 by a site, 24 to 64 blocks from you, at most 4 within 128 blocks." + _FIRE_EN + "|Loot: feathers, bones."),
+    "detritivore_volcanique_spawn_egg": (
+        "Détritivore volcanique : un petit fouisseur à six pattes, paisible (30 PV).|"
+        "Il fouille les restes laissés au sol (nourriture, os, chair) et les fait disparaître ; toutes les trois bouchées, il laisse de la poudre d'os. En danger, il s'enfouit dans la cendre : seuls ses yeux dépassent, puis il ressort quand tout est calme."
+        "|Utilité : il nettoie les objets abandonnés et donne de la poudre d'os (engrais)."
+        "|1 ou 2 près du magma écarlate et des sites volcaniques des Terres écarlates, 4 au plus dans 48 blocs." + _FIRE_FR + "|Butin : poudre d'os.",
+        "Volcanic Detritivore: a small six-legged digger, peaceful (30 HP).|"
+        "It digs through the remains left on the ground (food, bones, flesh) and makes them go; every third bite it leaves bone meal. In danger it buries itself in the ash: only its eyes show, and it comes out when all is calm."
+        "|Use: it cleans up abandoned items and gives bone meal (fertiliser)."
+        "|1 or 2 by the scarlet magma and the volcanic sites of the Scarlet Wastes, at most 4 within 48 blocks." + _FIRE_EN + "|Loot: bone meal."),
+    "drake_de_vesh_spawn_egg": (
+        "Drake de Vesh : la grande créature volante de la région écarlate (700 PV, 16 d'armure). On ne le monte pas.|"
+        "Son nid : au sommet le plus haut des Terres écarlates de son territoire (un territoire de 320 × 320 blocs, aussi rare que le Dragon de jade). Une corniche de roche calcinée, une grande coupe de troncs calcinés entrecroisés, un lit de cendre écarlate jonché de restes, et un coffre de ce qu'il a rapporté (or, sanguinite, os, parfois une pièce d'équipement en sanguinite). /behemothmoon locate drake donne les trois nids les plus proches."
+        "|Il ne dort pas sur son nid : il s'y repose un moment, puis fait ses rondes en vol au-dessus de son territoire (48 à 80 blocs du nid), se pose sur une hauteur pour surveiller, puis rentre. Quiconque approche à 20 blocs de son nid est attaqué ; ailleurs, il vous voit à 48 blocs."
+        "|Au sol : morsure, coup de queue sur les côtés et derrière, souffle de feu. En vol : il tourne autour de vous, souffle un jet de feu de 20 blocs qui enflamme le sol, crache des boules de feu visées là où vous allez (elles laissent de la vraie lave si les règles du monde le permettent), mord, et la Chasse : un plongeon sur vous avec une onde de choc."
+        + _FIRE_FR + "|Butin : os, sanguinite brute, pépites de sanguinite ; le coffre du nid.",
+        "Drake of Vesh: the great flyer of the scarlet region (700 HP, 16 armour). It cannot be ridden.|"
+        "Its nest: on the highest summit of the Scarlet Wastes of its territory (a territory of 320 × 320 blocks, as rare as the Jade Dragon). A ledge of scorched rock, a great bowl of crossed charred trunks, a bed of scarlet ash strewn with remains, and a chest of what it brought back (gold, sanguinite, bones, sometimes a piece of sanguinite gear). /behemothmoon locate drake gives the three nearest nests."
+        "|It does not sleep on its nest: it rests there a while, then flies its rounds over its territory (48 to 80 blocks from the nest), lands on a height to watch, then goes home. Whoever comes within 20 blocks of its nest is attacked; elsewhere it sees you at 48 blocks."
+        "|On the ground: bite, tail sweep on the sides and behind, fire breath. In the air: it wheels around you, breathes a 20-block jet of fire that sets the ground alight, spits fireballs aimed where you are going (they leave real lava if the world rules allow it), bites, and the Hunt: a dive onto you with a shock wave."
+        + _FIRE_EN + "|Loot: bones, raw sanguinite, sanguinite nuggets; the nest's chest."),
+    "prionosuchus_des_greves_spawn_egg": (
+        "Prionosuchus des grèves : un grand amphibien des rives de la Mer écarlate (120 PV).|"
+        "Il se chauffe sur la roche au bord de l'eau, change de place le long de la rive, part nager un moment puis revient sur la berge. Dérangé (à 7 blocs, sans être accroupi), il file vers l'eau, plonge et s'éloigne en nageant. Frappé, il mord fort."
+        "|Sur les rives de la Mer écarlate, 1 ou 2, 3 au plus dans 64 blocs." + _FIRE_FR + "|Butin : cuir, viande de Tusker crue.",
+        "Shore Prionosuchus: a great amphibian of the Scarlet Sea's shores (120 HP).|"
+        "It basks on the rock by the water, shifts its place along the bank, goes for a swim and comes back to the shore. Disturbed (within 7 blocks, not sneaking), it rushes to the water, dives and swims away. Struck, it bites hard."
+        "|On the shores of the Scarlet Sea, 1 or 2, at most 3 within 64 blocks." + _FIRE_EN + "|Loot: leather, raw Tusker meat."),
+    "tarantule_des_failles_spawn_egg": (
+        "Tarantule des failles : le prédateur des grottes sèches sous les Terres écarlates (140 PV).|"
+        "Elle ne voit pas : elle sent les vibrations de vos pas à 10 blocs et avance vers elles. Arrêtez-vous ou avancez accroupi : elle se fige, puis repart au prochain pas. Morsure de près, bond-morsure à quelques blocs. Elle chasse aussi les Geckos."
+        "|De 5 à 14 blocs, elle lève ses deux pattes avant et vous lance deux toiles : touché, vous êtes ralenti de 40 % pendant 4 s (Toile collante), le temps qu'elle vous rejoigne. Esquivez-les de côté ou mettez un obstacle entre vous."
+        "|Dans les grottes des Terres écarlates, loin de l'eau." + _FIRE_FR + "|Butin : fil, yeux d'araignée.",
+        "Rift Tarantula: the predator of the dry caves under the Scarlet Wastes (140 HP).|"
+        "It does not see: it feels the vibrations of your steps within 10 blocks and goes toward them. Stop or sneak: it freezes, then moves again at the next step. A bite up close, a leaping bite from a few blocks. It hunts the Geckos too."
+        "|From 5 to 14 blocks it raises its two front legs and throws two webs at you: hit, you are slowed by 40 % for 4 s (Sticky Web), long enough for it to reach you. Dodge them aside or put an obstacle between you."
+        "|In the caves of the Scarlet Wastes, away from water." + _FIRE_EN + "|Loot: string, spider eyes."),
+    "lava_golem_spawn_egg": (
+        "Lava Golem : un élémentaire de basalte et de lave (300 PV, 18 d'armure, insensible au recul).|"
+        "Il dort en boule dans un renfoncement près d'un lac de lave. Un bloc miné à 12 blocs, un sprint à 7, un combat à 9 blocs ou un coup reçu le réveillent ; approchez à pas normaux ou accroupi pour passer."
+        "|Réveillé, il rugit : le sol tremble (à 20 blocs), la poussière tombe de la voûte et il crache du feu. Puis il vous poursuit (4,3 blocs/s), crache un jet de feu de 3,5 à 10 blocs, frappe d'un revers et écrase des deux poings (le sol tremble), et arrache d'un coup tout un pan de roche pour vous rejoindre derrière un mur (si les règles du monde le permettent)."
+        "|Celui qui l'a réveillé ou combattu, il ne le lâche plus : il le traque partout dans la dimension, même de loin, et ne se rendort pas. Seule issue : le tuer."
+        "|Dans les grottes des Terres écarlates, près de la lave." + _FIRE_FR + "|Butin : basalte, magma, charbon lunaire.",
+        "Lava Golem: an elemental of basalt and lava (300 HP, 18 armour, no knockback).|"
+        "It sleeps curled up in a recess by a lava lake. A block mined within 12 blocks, a sprint within 7, a fight within 9 blocks or a hit wake it; walk normally or sneak to pass by."
+        "|Awake, it roars: the ground shakes (within 20 blocks), dust falls from the vault and it spits fire. Then it hunts you (4.3 blocks/s), spits a jet of fire from 3.5 to 10 blocks, strikes with a backhand and crushes with both fists (the ground shakes), and tears a whole slab of rock at once to reach you behind a wall (if the world rules allow it)."
+        "|Whoever woke it or fought it, it never lets go: it tracks him anywhere in the dimension, even from afar, and does not go back to sleep. The only way out: kill it."
+        "|In the caves of the Scarlet Wastes, by the lava." + _FIRE_EN + "|Loot: basalt, magma, lunar coal."),
+    "roussette_des_fumerolles_spawn_egg": (
+        "Roussette des fumerolles : une chauve-souris paisible (10 PV).|"
+        "Elle dort suspendue sous les voûtes, en colonie de 3 à 5. Dérangée, elle s'envole avec toute la colonie, tourne dans la grotte puis s'accroche sous une autre voûte."
+        "|Utilité : une colonie signale la lave et les fumerolles toutes proches ; la suivre mène souvent vers les passages en hauteur."
+        "|Sous les voûtes des grottes de la région écarlate." + _FIRE_FR + "|Butin : poudre d'os (son guano), parfois une membrane de phantom.",
+        "Fumarole Bat: a peaceful bat (10 HP).|"
+        "It sleeps hanging under the vaults, in colonies of 3 to 5. Disturbed, it flies off with the whole colony, circles the cave and grips another vault."
+        "|Use: a colony tells of lava and fumaroles close by; following it often leads to the higher passages."
+        "|Under the vaults of the scarlet region's caves." + _FIRE_EN + "|Loot: bone meal (its guano), sometimes a phantom membrane."),
+    "gecko_des_lianes_spawn_egg": (
+        "Gecko des lianes : un petit lézard paisible (10 PV).|"
+        "Il grimpe aux parois, saute d'une liane à l'autre et file quand on l'approche. Si une Tarantule le mord à la queue, il la détache : la queue gigote 2 s et attire la Tarantule pendant qu'il fuit. Elle repousse en 2 minutes."
+        "|Utilité : là où il y a des Geckos, il y a des Tarantules (et inversement) ; il donne des lianes écarlates, qu'on pose pour grimper."
+        "|Près des lianes écarlates des grottes de la région écarlate." + _FIRE_FR + "|Butin : 1 ou 2 lianes écarlates.",
+        "Vine Gecko: a small peaceful lizard (10 HP).|"
+        "It climbs the walls, jumps from vine to vine and runs off when you come near. If a Tarantula bites its tail, it drops it: the tail wriggles for 2 s and draws the Tarantula while it flees. It grows back in 2 minutes."
+        "|Use: where there are Geckos there are Tarantulas (and the other way round); it gives scarlet vines, which can be placed to climb."
+        "|By the scarlet vines of the scarlet region's caves." + _FIRE_EN + "|Loot: 1 or 2 scarlet vines."),
+})
+# the Legion: from its eggs only for now
+for _k in ("legionnaire_de_ligne_spawn_egg", "briseur_ecarlate_spawn_egg", "cavalier_de_bronze_spawn_egg", "vigie_des_cretes_spawn_egg",
+           "tusker_spawn_egg", "graveur_des_sceaux_spawn_egg", "aiguilleur_de_sang_spawn_egg"):
+    _fr, _en = JEI[_k]
+    _fr = _fr.replace(_PATROL_FR, _EGG_ONLY_FR).replace(" Une patrouille compte 2 à 4 Légionnaires.", "").replace(
+        " Une patrouille sur huit est une patrouille lourde : un Briseur et 1 ou 2 Légionnaires.", "")
+    _en = _en.replace(_PATROL_EN, _EGG_ONLY_EN).replace(" A patrol is 2 to 4 Legionnaires.", "").replace(
+        " One patrol in eight is a heavy patrol: a Breaker and 1 or 2 Legionnaires.", "")
+    for _old_fr, _old_en in (
+            ("|Il apparaît seul dans les Terres écarlates, sur une bande sèche d'au moins 3 × 6 blocs avec 4 blocs de hauteur libre ; un au plus dans 64 blocs.",
+             "|It appears alone in the Scarlet Wastes, on a dry strip at least 3 × 6 blocks with 4 blocks of headroom; at most one within 64 blocks."),
+            ("|Elle apparaît sur un rebord des Terres écarlates qui domine un passage d'au moins 3 blocs, en retrait du vide ; une au plus dans 64 blocs.",
+             "|It appears on a ledge of the Scarlet Wastes overlooking a passage at least 3 blocks lower, set back from the drop; at most one within 64 blocks."),
+            ("|Il accompagne une patrouille sur cinq dans les Terres écarlates (les convois de Korvath).",
+             "|It goes with one patrol in five in the Scarlet Wastes (Korvath's convoys)."),
+            ("|Il marche avec une patrouille sur quatre, ou avec l'Aiguilleur de sang.", "|It walks with one patrol in four, or with the Blood Needler."),
+            ("|Il marche avec une patrouille sur quatre, ou avec le Graveur des sceaux.", "|It walks with one patrol in four, or with the Seal Engraver.")):
+        if _old_fr in _fr:
+            _fr = _fr.replace(_old_fr, _EGG_ONLY_FR)
+            _en = _en.replace(_old_en, _EGG_ONLY_EN)
+    JEI[_k] = (_fr, _en)
+_fr, _en = JEI["cavalier_de_bronze_spawn_egg"]
+JEI["cavalier_de_bronze_spawn_egg"] = (
+    _fr.replace("et charge quand il a une voie dégagée, sèche et assez large : sa lance ne touche qu'une fois par passage.",
+                "et charge (de 6 à 16 blocs) quand il a une voie dégagée, sèche et assez large : une longue charge d'environ 16 blocs qui tourne pour vous suivre si vous vous écartez ; sa lance ne touche qu'une fois par passage. Après une charge manquée, il fait volte-face et revient sur vous.")
+       .replace("et le tusker", "et le tusker"),
+    _en.replace("and charges when it has a clear, dry, wide enough lane: its lance strikes once per pass.",
+                "and charges (from 6 to 16 blocks) when it has a clear, dry, wide enough lane: a long charge of about 16 blocks that turns to follow you if you step aside; its lance strikes once per pass. After a missed charge it wheels round and comes back at you."))
+_fr, _en = JEI["tusker_spawn_egg"]
+JEI["tusker_spawn_egg"] = (
+    _fr.replace("puis charge sur environ 5,5 blocs", "puis charge (de 4 à 12 blocs) sur environ 10 blocs en infléchissant sa course vers vous").replace("(6 s entre deux charges)", "(5 s entre deux charges)"),
+    _en.replace("and charges about 5.5 blocks", "and charges (from 4 to 12 blocks) about 10 blocks, bending its run toward you").replace("(6 s between charges)", "(5 s between charges)"))
+_fr, _en = JEI["graveur_des_sceaux_spawn_egg"]
+JEI["graveur_des_sceaux_spawn_egg"] = (
+    _fr.replace("et renforce un allié qui se bat (force, résistance, soins).",
+                "et renforce un allié qui se bat (force, résistance, soins). Frappé au corps à corps, une fois sur trois il libère un sceau de sang qui vous projette en arrière comme une explosion (et vous blesse)."),
+    _en.replace("and reinforces a fighting ally (strength, resistance, healing).",
+                "and reinforces a fighting ally (strength, resistance, healing). Struck in melee, one time in three it releases a seal of blood that throws you back like an explosion (and hurts you)."))
+
 FAUNA_LOOT = {
     "fauchecendre": [("minecraft:leather", 1, 3), ("minecraft:bone", 1, 2), ("behemothmoon:viande_de_tusker", 1, 2)],
     "charognard_ecarlate": [("minecraft:feather", 1, 3), ("minecraft:bone", 0, 1)],
@@ -1036,8 +1201,8 @@ FAUNA_LOOT = {
     "mosasaure_des_gouffres": [("minecraft:bone", 3, 6), ("behemothmoon:raw_sanguinite", 1, 2)],
     "tarantule_des_failles": [("minecraft:string", 2, 4), ("minecraft:spider_eye", 0, 2)],
     "lava_golem": [("minecraft:basalt", 2, 5), ("minecraft:magma_block", 1, 2), ("behemothmoon:lunar_coal", 1, 3)],
-    "roussette_des_fumerolles": [],
-    "gecko_des_lianes": [],
+    "roussette_des_fumerolles": [("minecraft:bone_meal", 1, 2), ("minecraft:phantom_membrane", 0, 1)],
+    "gecko_des_lianes": [("behemothmoon:liane_ecarlate", 1, 2)],
     "queue_de_gecko": [],
 }
 

@@ -93,6 +93,45 @@ public final class ScarletFarm {
     public static final RegistryObject<Item> ANGUILLE_CUIT = food("anguille_des_events_cuit", fed(9, 0.85F, false, MobEffects.FIRE_RESISTANCE, 1800));
     public static final RegistryObject<Item> FILET_SALE = food("filet_sale", fed(8, 0.9F, false, MobEffects.ABSORPTION, 600));
 
+    // ---- v2.27.0 - the remains on the wastes (the Charognards' table) and the Scarlet Sea's glowing life
+    private static net.minecraft.world.level.block.state.BlockBehaviour.Properties bones() {
+        return net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().mapColor(net.minecraft.world.level.material.MapColor.SAND)
+                .strength(0.6F).sound(net.minecraft.world.level.block.SoundType.BONE_BLOCK).noOcclusion().noCollission()
+                .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY);
+    }
+
+    public static final RegistryObject<Block> SQUELETTE = BLOCKS.register("squelette_humain", () -> new dev.behemothmoon.block.RemainsBlock(bones(), 4));
+    public static final RegistryObject<Block> CARCASSE = BLOCKS.register("carcasse_de_bete", () -> new dev.behemothmoon.block.RemainsBlock(bones(), 9));
+    public static final RegistryObject<Block> OSSEMENTS = BLOCKS.register("ossements", () -> new dev.behemothmoon.block.RemainsBlock(bones(), 3));
+    public static final RegistryObject<Item> SQUELETTE_ITEM = ITEMS.register("squelette_humain", () -> new net.minecraft.world.item.BlockItem(SQUELETTE.get(), new Item.Properties()));
+    public static final RegistryObject<Item> CARCASSE_ITEM = ITEMS.register("carcasse_de_bete", () -> new net.minecraft.world.item.BlockItem(CARCASSE.get(), new Item.Properties()));
+    public static final RegistryObject<Item> OSSEMENTS_ITEM = ITEMS.register("ossements", () -> new net.minecraft.world.item.BlockItem(OSSEMENTS.get(), new Item.Properties()));
+
+    private static net.minecraft.world.level.block.state.BlockBehaviour.Properties sea(int light) {
+        return net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().mapColor(net.minecraft.world.level.material.MapColor.COLOR_RED)
+                .noCollission().instabreak().sound(net.minecraft.world.level.block.SoundType.WET_GRASS)
+                .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY).lightLevel(st -> light);
+    }
+
+    public static final RegistryObject<Block> CORAIL = BLOCKS.register("corail_de_braise", () -> new dev.behemothmoon.block.UnderwaterPlantBlock(sea(10)));
+    public static final RegistryObject<Block> ANEMONE = BLOCKS.register("anemone_de_braise", () -> new dev.behemothmoon.block.UnderwaterPlantBlock(sea(12)));
+    public static final RegistryObject<Block> ROCHE = BLOCKS.register("roche_de_braise", () -> new dev.behemothmoon.block.EmberRockBlock(
+            net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().mapColor(net.minecraft.world.level.material.MapColor.COLOR_BLACK)
+                    .strength(1.8F, 6.0F).requiresCorrectToolForDrops().sound(net.minecraft.world.level.block.SoundType.BASALT).lightLevel(st -> 9)));
+    public static final RegistryObject<Item> CORAIL_ITEM = ITEMS.register("corail_de_braise", () -> new net.minecraft.world.item.BlockItem(CORAIL.get(), new Item.Properties()));
+    public static final RegistryObject<Item> ANEMONE_ITEM = ITEMS.register("anemone_de_braise", () -> new net.minecraft.world.item.BlockItem(ANEMONE.get(), new Item.Properties()));
+    public static final RegistryObject<Item> ROCHE_ITEM = ITEMS.register("roche_de_braise", () -> new net.minecraft.world.item.BlockItem(ROCHE.get(), new Item.Properties()));
+
+    public static final DeferredRegister<net.minecraft.world.entity.ai.village.poi.PoiType> POIS =
+            DeferredRegister.create(ForgeRegistries.POI_TYPES, BehemothMoon.MOD_ID);
+    /** The remains the Charognards find. */
+    public static final RegistryObject<net.minecraft.world.entity.ai.village.poi.PoiType> RESTES_POI = POIS.register("restes",
+            () -> new net.minecraft.world.entity.ai.village.poi.PoiType(com.google.common.collect.ImmutableSet.<net.minecraft.world.level.block.state.BlockState>builder()
+                    .addAll(SQUELETTE.get().getStateDefinition().getPossibleStates())
+                    .addAll(CARCASSE.get().getStateDefinition().getPossibleStates()).build(), 0, 1));
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.entity.ai.village.poi.PoiType> RESTES_KEY =
+            net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.POINT_OF_INTEREST_TYPE, BehemothMoon.id("restes"));
+
     public static final RegistryObject<Item> TUSKER_CRU = ITEMS.register("viande_de_tusker",
             () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationMod(0.3F).meat().build())));
     public static final RegistryObject<Item> TUSKER_ROTI = ITEMS.register("viande_de_tusker_rotie",

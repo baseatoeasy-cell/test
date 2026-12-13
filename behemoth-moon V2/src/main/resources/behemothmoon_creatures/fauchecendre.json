@@ -18,15 +18,18 @@
   "walk": "fauchecendre.marche",
   "walk_speed": 1.74,
   "run": "fauchecendre.course",
-  "run_speed": 6.920000000000001,
+  "run_speed": 8.65,
   "behavior": {
     "predator": true,
-    "detect": 24,
+    "detect": 28,
     "persistent": true,
+    "follow": 80,
+    "memory": 600,
     "stalk": {
       "clip": "fauchecendre.traque",
       "speed": 2.31,
-      "until": 11
+      "until": 18,
+      "max": 3.0
     },
     "turn_clip": "fauchecendre.virage_droite",
     "actions": [
@@ -62,24 +65,41 @@
         ]
       },
       {
+        "clip": "fauchecendre.morsure",
+        "range": [
+          0,
+          3.4
+        ],
+        "weight": 3,
+        "cooldown": 22,
+        "hits": [
+          {
+            "t": 0.36,
+            "dmg": 1.25,
+            "reach": 3.4,
+            "arc": 80
+          }
+        ]
+      },
+      {
         "clip": "fauchecendre.bond_morsure",
         "range": [
           3.5,
-          8.0
+          9.5
         ],
         "weight": 4,
-        "cooldown": 50,
+        "cooldown": 45,
         "lock": true,
         "lunge": {
           "from": 0.55,
           "to": 1.25,
-          "distance": 4.5
+          "distance": 6.5
         },
         "hits": [
           {
             "t": 1.283,
             "dmg": 1.4,
-            "reach": 2.8,
+            "reach": 3.0,
             "arc": 90
           }
         ]
@@ -98,7 +118,8 @@
     "fauchecendre.traque": 1,
     "fauchecendre.veille": 2.95,
     "fauchecendre.virage_droite": 2.2,
-    "fauchecendre.virage_gauche": 2.2
+    "fauchecendre.virage_gauche": 2.2,
+    "fauchecendre.morsure": 0.78
   },
   "sounds": {
     "events": {

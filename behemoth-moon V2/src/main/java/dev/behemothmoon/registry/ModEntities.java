@@ -132,6 +132,13 @@ public final class ModEntities {
                     .clientTrackingRange(10)
                     .updateInterval(1)
                     .build(BehemothMoon.MOD_ID + ":boule_de_feu_du_drake"));
+    /** v2.27.0 - the Tarantule des failles' web. */
+    public static final RegistryObject<EntityType<dev.behemothmoon.entity.TarantulaWeb>> TARANTULA_WEB = ENTITIES.register("toile_de_tarantule",
+            () -> EntityType.Builder.<dev.behemothmoon.entity.TarantulaWeb>of(dev.behemothmoon.entity.TarantulaWeb::new, MobCategory.MISC)
+                    .sized(0.4F, 0.4F)
+                    .clientTrackingRange(8)
+                    .updateInterval(1)
+                    .build(BehemothMoon.MOD_ID + ":toile_de_tarantule"));
     /** v2.25.0 - the Aiguilleur de sang's needle. */
     public static final RegistryObject<EntityType<dev.behemothmoon.entity.BloodNeedle>> BLOOD_NEEDLE = ENTITIES.register("aiguille_de_sang",
             () -> EntityType.Builder.<dev.behemothmoon.entity.BloodNeedle>of(dev.behemothmoon.entity.BloodNeedle::new, MobCategory.MISC)

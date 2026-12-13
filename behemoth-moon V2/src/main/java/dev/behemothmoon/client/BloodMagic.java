@@ -73,6 +73,48 @@ public final class BloodMagic {
         event.registerSpriteSet(ModParticles.ANNEAU_SANG.get(), s -> (t, l, x, y, z, dx, dy, dz) -> new Ring(l, x, y, z, dx, dy, dz, s, 0.95F, 0.12F, 0.06F));
         event.registerSpriteSet(ModParticles.ANNEAU_OR.get(), s -> (t, l, x, y, z, dx, dy, dz) -> new Ring(l, x, y, z, dx, dy, dz, s, 1.0F, 0.78F, 0.35F));
         event.registerSpriteSet(ModParticles.RAYON_SANG.get(), s -> (t, l, x, y, z, dx, dy, dz) -> new Beam(l, x, y, z, dx, dy, dz, s));
+        event.registerSpriteSet(ModParticles.FLAMME_DRAKE.get(), s -> (t, l, x, y, z, dx, dy, dz) -> new Flame(l, x, y, z, dx, dy, dz, s));
+        event.registerSpriteSet(ModParticles.BRAISE.get(), s -> glow(s, 1.0F, 0.55F, 0.15F, 0.08F, 22));
+    }
+
+    /**
+     * v2.27.0 - a puff of the Drake's fire: white-hot as it leaves the mouth, orange, red, then a dark wisp; it swells
+     * as it goes (Alexandre: "more impressive than plain particles").
+     */
+    static class Flame extends Glow {
+        Flame(ClientLevel l, double x, double y, double z, double dx, double dy, double dz, SpriteSet s) {
+            super(l, x, y, z, dx, dy, dz, s, 1.0F, 0.9F, 0.6F, 0.45F, 14);
+            friction = 0.94F;
+            roll = random.nextFloat() * Mth.TWO_PI;
+            oRoll = roll;
+        }
+
+        @Override
+        public void tick() {
+            super.tick();
+            float f = (float) age / lifetime;
+            oRoll = roll;
+            roll += 0.08F;
+            quadSize = 0.45F * (1.0F + 4.5F * f);
+            if (f < 0.25F) {
+                float k = f / 0.25F;
+                rCol = 1.0F;
+                gCol = 0.92F - 0.37F * k;
+                bCol = 0.65F - 0.5F * k;
+            } else if (f < 0.65F) {
+                float k = (f - 0.25F) / 0.4F;
+                rCol = 1.0F - 0.15F * k;
+                gCol = 0.55F - 0.4F * k;
+                bCol = 0.15F - 0.1F * k;
+            } else {
+                float k = (f - 0.65F) / 0.35F;
+                rCol = 0.85F - 0.6F * k;
+                gCol = 0.15F - 0.1F * k;
+                bCol = 0.05F;
+            }
+            alpha = f < 0.7F ? 0.95F : 0.95F * (1.0F - (f - 0.7F) / 0.3F);
+            yd += 0.006; // the fire rises a little
+        }
     }
 
     private static ParticleProvider<SimpleParticleType> glow(SpriteSet s, float r, float g, float b, float size, int life) {

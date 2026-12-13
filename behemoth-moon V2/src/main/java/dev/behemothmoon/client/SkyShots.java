@@ -1154,6 +1154,10 @@ public final class SkyShots {
 
     // ------------------------------------------------------------------ v2.25.1: the scarlet region's wildlife (plan "scarlet")
 
+    private static final int[] WEBBED = {0};
+    private static final Vec3[] PRIO = {null};
+    private static final java.util.List<String> CAV = new java.util.ArrayList<>();
+
     private static final String[] FAUNA = {"fauchecendre", "charognard_ecarlate", "detritivore_volcanique", "drake_de_vesh", "prionosuchus_des_greves",
             "mosasaure_des_gouffres", "tarantule_des_failles", "lava_golem", "roussette_des_fumerolles", "gecko_des_lianes"};
 
@@ -1397,6 +1401,49 @@ public final class SkyShots {
             });
             return 1;
         });
+        // v2.27.0 - the Tarantula's threat and its webs: its prey 9 blocks off, walking (it feels the steps)
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                command(server, String.format("kill @e[type=!player,x=%d,y=%d,z=%d,distance=..60]", a[0], a[1], a[2]));
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                var t = put(moon, "tarantule_des_failles", a[0] + 0.5, a[1], a[2] - 9.5, 0.0F);
+                ServerPlayer p = sp(server);
+                tank(p);
+                p.teleportTo(moon, a[0] + 0.5, a[1], a[2] + 0.5, 180.0F, 0.0F);
+                t.setTarget(p);
+                t.lastSignal = moon.getGameTime();
+                t.signalAt = p.position();
+            });
+            CLIPS_SEEN.clear();
+            HEARD.clear();
+            return 20;
+        });
+        for (int i = 0; i < 6; i++) {
+            STEPS.add(mc2 -> {
+                server.executeBlocking(() -> {
+                    ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                    ServerPlayer p = sp(server);
+                    for (var t : all(moon, new Vec3(a[0], a[1], a[2]), 40, "tarantule_des_failles")) {
+                        t.lastSignal = moon.getGameTime();
+                        t.signalAt = p.position();
+                        if (t.getTarget() == null) {
+                            t.setTarget(p);
+                        }
+                    }
+                    if (p.hasEffect(dev.behemothmoon.registry.ModEffects.WEBBED.get())) {
+                        WEBBED[0]++;
+                    }
+                });
+                return 20;
+            });
+        }
+        STEPS.add(mc2 -> shot(mc2, "scarlet_tarantula_threat"));
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> log("scarlet tarantula webs: player webbed in " + WEBBED[0] + "/6 checks, clips "
+                    + CLIPS_SEEN.entrySet().stream().filter(e -> e.getKey().startsWith("tarantule")).map(e -> e.getValue().toString()).findFirst().orElse("[]")
+                    + ", hurt " + HEARD.entrySet().stream().filter(e -> e.getKey().contains("player hurt by")).map(e -> e.getKey().trim() + "=" + e.getValue()).toList()));
+            return 1;
+        });
         // the Golem: asleep, a calm walk by it, then a sprint
         STEPS.add(mc2 -> {
             server.executeBlocking(() -> {
@@ -1446,7 +1493,24 @@ public final class SkyShots {
                 }
                 var gol = all(moon, new Vec3(a[0], a[1], a[2]), 40, "lava_golem");
                 log("scarlet golem breach: blocks of the shelter left " + left + "/73, golem at " + (gol.isEmpty() ? "-" : String.format("%.1f", gol.get(0).distanceTo(p)))
-                        + ", hurt " + HEARD.entrySet().stream().filter(e -> e.getKey().contains("player hurt by")).map(e -> e.getKey().trim() + "=" + e.getValue()).toList());
+                        + ", hurt " + HEARD.entrySet().stream().filter(e -> e.getKey().contains("player hurt by")).map(e -> e.getKey().trim() + "=" + e.getValue()).toList()
+                        + ", grudge " + (!gol.isEmpty() && gol.get(0).getPersistentData().hasUUID("GolemGrudge"))
+                        + ", clips " + CLIPS_SEEN.entrySet().stream().filter(e -> e.getKey().startsWith("lava_golem")).map(e -> e.getValue().toString()).findFirst().orElse("[]"));
+                // v2.27.0 - its grudge: the player runs 40 blocks off; the golem must still be after him 15 s later
+                command(server, String.format("fill %d %d %d %d %d %d air", x - 2, y, z - 2, x + 2, y + 3, z + 2));
+                p.teleportTo(moon, a[0] + 0.5, a[1], a[2] + 22.5, 0.0F, 0.0F);
+                p.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+                p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+                tank(p);
+            });
+            return 300;
+        });
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerPlayer p = sp(server);
+                var gol = all(server.getLevel(Behemoon.LEVEL), new Vec3(a[0], a[1], a[2]), 60, "lava_golem");
+                log("scarlet golem 15 s after the player ran off: target the player " + (!gol.isEmpty() && gol.get(0).getTarget() == p)
+                        + ", at " + (gol.isEmpty() ? "-" : String.format("%.1f", gol.get(0).distanceTo(p))) + ", asleep " + (!gol.isEmpty() && (gol.get(0).state() & 4) != 0));
             });
             return 1;
         });
@@ -1456,12 +1520,17 @@ public final class SkyShots {
                 command(server, String.format("kill @e[type=!player,x=%d,y=%d,z=%d,distance=..60]", a[0], a[1], a[2]));
                 command(server, String.format("fill %d %d %d %d %d %d air", a[0] - 6, a[1], a[2] - 14, a[0] + 10, a[1] + 5, a[2] - 2));
                 ServerLevel moon = server.getLevel(Behemoon.LEVEL);
-                for (int i = 0; i < 2; i++) {
-                    put(moon, "charognard_ecarlate", a[0] - 12.5 + i * 2, a[1], a[2] - 12.5, 0.0F);
+                // v2.27.0 - a place of death (a skeleton, a carcass, bones) 24 blocks off: the Scavengers come over it
+                command(server, String.format("setblock %d %d %d behemothmoon:squelette_humain[facing=east]", a[0], a[1], a[2] - 8));
+                command(server, String.format("setblock %d %d %d behemothmoon:carcasse_de_bete[facing=north]", a[0] + 3, a[1], a[2] - 10));
+                command(server, String.format("setblock %d %d %d behemothmoon:ossements", a[0] - 2, a[1], a[2] - 6));
+                ServerPlayer tp = sp(server);
+                tp.teleportTo(moon, a[0] + 0.5, a[1], a[2] + 24.5, 180.0F, 0.0F);
+                int spawned = 0;
+                for (int i = 0; i < 8 && spawned == 0; i++) {
+                    spawned = dev.behemothmoon.world.ScarletLife.charognards(moon, tp, moon.random);
                 }
-                var victim = put(moon, "legionnaire_de_ligne", a[0] + 0.5, a[1], a[2] - 4.5, 0.0F);
-                victim.setNoAi(true);
-                victim.kill();
+                log("scarlet scavengers over the remains: " + spawned + " came, remains found " + dev.behemothmoon.world.ScarletLife.remains(moon, tp.blockPosition(), 64, 2).size());
                 put(moon, "detritivore_volcanique", a[0] + 6.5, a[1], a[2] + 6.5, 0.0F);
                 for (int i = 0; i < 3; i++) {
                     moon.addFreshEntity(new net.minecraft.world.entity.item.ItemEntity(moon, a[0] + 8.5, a[1] + 0.5, a[2] + 7.5, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.ROTTEN_FLESH)));
@@ -1483,7 +1552,9 @@ public final class SkyShots {
                         e -> e.getItem().is(net.minecraft.world.item.Items.ROTTEN_FLESH)).stream().mapToInt(e -> e.getItem().getCount()).sum();
                 int bones = moon.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(at, at).inflate(20),
                         e -> e.getItem().is(net.minecraft.world.item.Items.BONE)).size();
+                var cg = all(moon, at, 60, "charognard_ecarlate");
                 log("scarlet scavengers: clips " + CLIPS_SEEN.entrySet().stream().filter(e -> e.getKey().startsWith("charognard")).map(e -> e.getValue().toString()).toList()
+                        + ", " + cg.size() + " at " + cg.stream().map(c -> String.format("%.0f from the skeleton, y+%.0f", Math.sqrt(c.distanceToSqr(a[0] + 0.5, a[1], a[2] - 7.5)), c.getY() - a[1])).toList()
                         + ", bones left " + bones + "; detritivore: rotten flesh left " + flesh + "/3, clips "
                         + CLIPS_SEEN.entrySet().stream().filter(e -> e.getKey().startsWith("detritivore")).map(e -> e.getValue().toString()).findFirst().orElse("[]"));
                 ServerPlayer p = sp(server);
@@ -1578,6 +1649,22 @@ public final class SkyShots {
             server.executeBlocking(() -> {
                 var c = all(server.getLevel(Behemoon.LEVEL), new Vec3(a[0], a[1], a[2]), 40, "prionosuchus_des_greves");
                 log("scarlet prionosuchus disturbed: in the water " + (!c.isEmpty() && c.get(0).isInWater()) + ", clip " + (c.isEmpty() ? "-" : c.get(0).clip()));
+                // v2.27.0 - left alone (Alexandre: it never moved until struck): a second one on the bank, the player away
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                var q = put(moon, "prionosuchus_des_greves", a[0] - 2.5, a[1], a[2] - 2.5, 0.0F);
+                PRIO[0] = q.position();
+                ServerPlayer p = sp(server);
+                p.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+                p.teleportTo(moon, a[0] + 20.5, a[1] + 6, a[2] + 0.5, 90.0F, 20.0F);
+            });
+            CLIPS_SEEN.clear();
+            return 1200;
+        });
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                var c = all(server.getLevel(Behemoon.LEVEL), new Vec3(a[0], a[1], a[2]), 40, "prionosuchus_des_greves");
+                log("scarlet prionosuchus left alone 60 s: " + c.stream().map(e -> String.format("moved %.1f, in water %s", e.position().distanceTo(PRIO[0]), e.isInWater())).toList()
+                        + ", clips " + CLIPS_SEEN.entrySet().stream().filter(e -> e.getKey().startsWith("prionosuchus")).map(e -> e.getValue().toString()).findFirst().orElse("[]"));
             });
             return 1;
         });
@@ -1609,6 +1696,121 @@ public final class SkyShots {
                 return 1;
             });
         }
+        // v2.27.0 - the Cavalier comes back after a missed charge; the Graveur throws back who strikes it in melee
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                command(server, String.format("kill @e[type=!player,x=%d,y=%d,z=%d,distance=..60]", a[0], a[1], a[2]));
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                put(moon, "cavalier_de_bronze", a[0] + 0.5, a[1], a[2] - 20.5, 0.0F);
+                ServerPlayer p = sp(server);
+                tank(p);
+                p.teleportTo(moon, a[0] + 0.5, a[1], a[2] + 0.5, 180.0F, 0.0F);
+                CAV.clear();
+            });
+            CLIPS_SEEN.clear();
+            HEARD.clear();
+            return 20;
+        });
+        for (int i = 0; i < 15; i++) {
+            STEPS.add(mc2 -> {
+                server.executeBlocking(() -> {
+                    ServerPlayer p = sp(server);
+                    tank(p);
+                    var c = all(server.getLevel(Behemoon.LEVEL), new Vec3(a[0], a[1], a[2]), 60, "cavalier_de_bronze");
+                    CAV.add(c.isEmpty() ? "-" : String.format("%.0f", c.get(0).distanceTo(p)));
+                    // the player sidesteps 4 blocks every 2 s (a charge to dodge)
+                    p.teleportTo(p.serverLevel(), a[0] + 0.5 + (CAV.size() % 2 == 0 ? 4 : -4), a[1], a[2] + 0.5, 180.0F, 0.0F);
+                });
+                return 40;
+            });
+        }
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> log("scarlet cavalier: distances every 2 s " + CAV + ", clips "
+                    + CLIPS_SEEN.entrySet().stream().filter(e -> e.getKey().startsWith("cavalier")).map(e -> e.getValue().toString()).findFirst().orElse("[]")
+                    + ", hurt " + HEARD.entrySet().stream().filter(e -> e.getKey().contains("player hurt by")).map(e -> e.getKey().trim() + "=" + e.getValue()).toList()));
+            return 1;
+        });
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                command(server, String.format("kill @e[type=!player,x=%d,y=%d,z=%d,distance=..60]", a[0], a[1], a[2]));
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                var g = put(moon, "graveur_des_sceaux", a[0] + 0.5, a[1], a[2] - 2.5, 0.0F);
+                g.setNoAi(true);
+                ServerPlayer p = sp(server);
+                tank(p);
+                p.teleportTo(moon, a[0] + 0.5, a[1], a[2] + 0.5, 180.0F, 0.0F);
+                int thrown = 0;
+                for (int i = 0; i < 12; i++) {
+                    p.teleportTo(moon, a[0] + 0.5, a[1], a[2] + 0.5, 180.0F, 0.0F);
+                    p.setDeltaMovement(Vec3.ZERO);
+                    g.invulnerableTime = 0;
+                    g.setHealth(g.getMaxHealth());
+                    g.hurt(moon.damageSources().playerAttack(p), 2.0F);
+                    if (p.getDeltaMovement().horizontalDistance() > 1.0) {
+                        thrown++;
+                    }
+                }
+                log("scarlet graveur struck 12 times in melee: threw the player back " + thrown + " times");
+            });
+            return 1;
+        });
+        // v2.27.0 - the Drake's nest as the world made it: the nearest by the locate search, seen from the air
+        BlockPos[] nest = {null};
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                long t0 = System.nanoTime();
+                var nests = dev.behemothmoon.worldgen.DrakeNests.near(moon.getSeed(), a[0], a[2], 4, 3, moon.getChunkSource().getGenerator(), moon.getChunkSource().randomState(), moon);
+                log(String.format("scarlet drake nests near: %s (search %.0f ms)", nests, (System.nanoTime() - t0) / 1.0e6));
+                if (!nests.isEmpty()) {
+                    nest[0] = nests.get(0);
+                    ServerPlayer p = sp(server);
+                    p.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+                    p.teleportTo(moon, nest[0].getX() + 0.5, nest[0].getY() + 20, nest[0].getZ() + 22.5, 180.0F, 38.0F);
+                }
+            });
+            yaw = 180.0F;
+            pitch = 38.0F;
+            return nest[0] == null ? 1 : 300;
+        });
+        STEPS.add(mc2 -> nest[0] == null ? 1 : shot(mc2, "scarlet_drake_nest"));
+        STEPS.add(mc2 -> {
+            if (nest[0] == null) {
+                return 1;
+            }
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                BlockPos c = nest[0];
+                int logs = 0, chests = 0, remains = 0;
+                for (BlockPos q : BlockPos.betweenClosed(c.offset(-12, -2, -12), c.offset(12, 6, 12))) {
+                    var st = moon.getBlockState(q);
+                    logs += st.is(dev.behemothmoon.registry.BehemoonBlocks.CHARRED_LOG.get()) ? 1 : 0;
+                    chests += st.is(net.minecraft.world.level.block.Blocks.CHEST) ? 1 : 0;
+                    remains += st.getBlock() instanceof dev.behemothmoon.block.RemainsBlock ? 1 : 0;
+                }
+                var d = all(moon, Vec3.atCenterOf(c), 128, "drake_de_vesh");
+                log("scarlet drake nest at " + c.toShortString() + ": charred logs " + logs + ", chests " + chests + ", remains " + remains
+                        + ", drakes " + d.stream().map(e -> String.format("%.0f from the nest, home %s, airborne %s", e.position().distanceTo(Vec3.atCenterOf(c)),
+                        e.home == null ? "-" : e.home.toShortString(), e.airborne())).toList());
+            });
+            CLIPS_SEEN.clear();
+            watchClips = true;
+            return 1200;
+        });
+        STEPS.add(mc2 -> {
+            if (nest[0] == null) {
+                return 1;
+            }
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                var d = all(moon, Vec3.atCenterOf(nest[0]), 160, "drake_de_vesh");
+                log("scarlet drake 60 s later: " + d.stream().map(e -> String.format("%.0f from the nest, airborne %s, y+%.0f", e.position().distanceTo(Vec3.atCenterOf(nest[0])),
+                        e.airborne(), e.getY() - nest[0].getY())).toList() + ", clips "
+                        + CLIPS_SEEN.entrySet().stream().filter(e -> e.getKey().startsWith("drake")).map(e -> e.getValue().toString()).findFirst().orElse("[]"));
+            });
+            return 1;
+        });
+        STEPS.add(mc2 -> nest[0] == null ? 1 : shot(mc2, "scarlet_drake_round"));
         // the Mosasaure in the Scarlet Sea
         STEPS.add(mc2 -> {
             if (sea[0] == null) {

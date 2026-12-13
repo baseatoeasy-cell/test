@@ -51,7 +51,8 @@
       "behemothmoon:behemoon/heliorite_ore",
       "behemothmoon:behemoon/sanguinite_ore",
       "behemothmoon:behemoon/sanguinite_ore_deep",
-      "behemothmoon:behemoon/ember_vein"
+      "behemothmoon:behemoon/ember_vein",
+      "behemothmoon:behemoon/scarlet_ember_rocks"
     ],
     [
       "behemothmoon:behemoon/scarlet_cave_magma",
@@ -65,7 +66,9 @@
       "behemothmoon:behemoon/scarlet_magma_vent",
       "behemothmoon:behemoon/charred_tree",
       "behemothmoon:behemoon/ember_shrub",
-      "behemothmoon:behemoon/ember_bloom"
+      "behemothmoon:behemoon/ember_bloom",
+      "behemothmoon:behemoon/scarlet_reef_plants",
+      "behemothmoon:behemoon/scarlet_ember_spires"
     ],
     []
   ]

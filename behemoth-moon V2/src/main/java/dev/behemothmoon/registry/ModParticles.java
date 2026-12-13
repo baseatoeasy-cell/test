@@ -26,6 +26,10 @@ public final class ModParticles {
     public static final RegistryObject<SimpleParticleType> RAYON_SANG = PARTICLES.register("rayon_sang", () -> new SimpleParticleType(true));
     public static final RegistryObject<SimpleParticleType> RUNE_SANG = PARTICLES.register("rune_sang", () -> new SimpleParticleType(false));
 
+    // v2.27.0 - the Drake de Vesh's fire (its jet, its fireball) and the embers: drawn as light too
+    public static final RegistryObject<SimpleParticleType> FLAMME_DRAKE = PARTICLES.register("flamme_drake", () -> new SimpleParticleType(true));
+    public static final RegistryObject<SimpleParticleType> BRAISE = PARTICLES.register("braise", () -> new SimpleParticleType(false));
+
     private ModParticles() {
     }
 }

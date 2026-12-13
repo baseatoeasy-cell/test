@@ -84,7 +84,9 @@ SPECIES = {
         retime={"Pas": 2.2, "Trot": 2.2, "Galop": 2.2, "Charge": 2.2}, root_motion=["Charge"], in_place=["Pas", "Trot", "Galop", "Charge"],
         tracks={"Charge@lance": ("tip", "Charge", "cavalier.lance", (0, 0, 1))}, author="cavalier",
         behavior={"legion": True, "detect": 18, "mounted": True, "trot": "Trot", "trot_speed": 1.26 * 2.2,
-                  "charge": {"clip": "Charge", "range": [4.5, 8.5], "cooldown": 100, "from": 1.45 / 2.2, "to": 4.14 / 2.2, "dmg": 1.0, "reach": 1.6, "width": 3, "height": 4},
+                  # v2.27.0 - a run of 16 blocks (three more strides), steered toward its foe until it has passed it
+                  "charge": {"clip": "Charge", "range": [6.0, 16.0], "cooldown": 70, "from": 1.45 / 2.2, "to": 6.54 / 2.2, "dmg": 1.0, "reach": 1.9,
+                             "width": 3, "height": 4, "steer": 3.0, "lane": 10.0},
                   # v2.26.0 - at close quarters, the lance (Alexandre: only the charge, then it backed off)
                   "melee": 140,
                   "attacks": [
@@ -147,8 +149,9 @@ SPECIES = {
         idle="tusker.repos", walk="tusker.marche", walk_speed=1.18, run="tusker.course", run_speed=3.8,
         death="tusker.chute", hurt="tusker.degats", author="tusker",
         behavior={"legion": True, "detect": 16, "patrol": True,
-                  "tusk_charge": {"clip": "tusker.charge", "range": [3.5, 7.5], "cooldown": 120, "depart": 0.77, "contact": 1.70, "stop": 2.53,
-                                  "distance": 5.54, "dmg": 1.0, "reach": 2.2},
+                  # v2.27.0 - a longer run: about 10 blocks in 3 s (three more strides), a little steered
+                  "tusk_charge": {"clip": "tusker.charge", "range": [4.0, 12.0], "cooldown": 100, "depart": 0.77, "contact": 1.70, "stop": 3.83,
+                                  "distance": 10.0, "dmg": 1.0, "reach": 2.2, "steer": 1.2},
                   # v2.26.0 - up close it bites and gores before backing off for its next run (Alexandre: only the charge)
                   "melee": 120,
                   "attacks": [
@@ -160,7 +163,7 @@ SPECIES = {
         width=0.8, height=2.6, health=120, speed=0.25, attack=10, armor=8, toughness=2, xp=[20, 30], category="monster", fire_immune=True, yaw=-90,
         idle="graveur.attente", walk="graveur.marche", walk_speed=1.0,
         tracks={"graveur.rayon@paume": ("tip", "graveur.rayon", "poignet.D", (1, 0, 0))},
-        behavior={"legion": True, "detect": 18, "keep": [5.0, 11.0],
+        behavior={"legion": True, "detect": 18, "keep": [5.0, 11.0], "repulse": True,
                   "attacks": [
                       {"clip": "graveur.melee", "range": [0, 2.4], "weight": 3, "cooldown": 30, "hits": [{"t": 0.67, "dmg": 1.0, "reach": 2.4, "arc": 90}, {"t": 1.54, "dmg": 1.0, "reach": 2.4, "arc": 90}]},
                       {"clip": "graveur.zone", "range": [3.5, 16], "weight": 2, "cooldown": 140, "seal": {"t": 1.50, "radius": 2.6, "dmg": 1.4, "slow": 60}},
@@ -182,20 +185,22 @@ SPECIES = {
         glb="scarlet/terres/Bestiaire/Faune/05-Fauchecendre/GLB/Fauchecendre-v02.glb",
         width=1.6, height=2.6, health=260, speed=0.25, attack=22, armor=10, toughness=4, knockback_resistance=0.6, xp=[50, 70],
         category="monster", yaw=-90, fire_immune=True,
-        idle="fauchecendre.veille", walk="fauchecendre.marche", walk_speed=1.74, run="fauchecendre.course", run_speed=8.65 * 0.8,
-        behavior={"predator": True, "detect": 24, "persistent": True,
-                  "stalk": {"clip": "fauchecendre.traque", "speed": 1.54 * 1.5, "until": 11},
+        idle="fauchecendre.veille", walk="fauchecendre.marche", walk_speed=1.74, run="fauchecendre.course", run_speed=8.65,
+        author="fauchecendre",
+        behavior={"predator": True, "detect": 28, "persistent": True, "follow": 80, "memory": 600,
+                  "stalk": {"clip": "fauchecendre.traque", "speed": 1.54 * 1.5, "until": 18, "max": 3.0},
                   "turn_clip": "fauchecendre.virage_droite",
                   "actions": [{"seq": ["fauchecendre.repos"], "weight": 2}, {"seq": ["fauchecendre.veille"], "weight": 3}],
                   "attacks": [
                       {"clip": "fauchecendre.coup_de_griffes", "range": [0, 3.2], "weight": 3, "cooldown": 18, "hits": [{"t": 0.817, "dmg": 1.0, "reach": 3.2, "arc": 110}]},
-                      {"clip": "fauchecendre.bond_morsure", "range": [3.5, 8.0], "weight": 4, "cooldown": 50, "lock": True,
-                       "lunge": {"from": 0.55, "to": 1.25, "distance": 4.5}, "hits": [{"t": 1.283, "dmg": 1.4, "reach": 2.8, "arc": 90}]}]},
+                      {"clip": "fauchecendre.morsure", "range": [0, 3.4], "weight": 3, "cooldown": 22, "hits": [{"t": 0.36, "dmg": 1.25, "reach": 3.4, "arc": 80}]},
+                      {"clip": "fauchecendre.bond_morsure", "range": [3.5, 9.5], "weight": 4, "cooldown": 45, "lock": True,
+                       "lunge": {"from": 0.55, "to": 1.25, "distance": 6.5}, "hits": [{"t": 1.283, "dmg": 1.4, "reach": 3.0, "arc": 90}]}]},
         sheet="Fauchecendre V02: rare raptor of the isolated plateaus; stalk 1.54, walk 1.74, sprint 8.65 blocks/s; leap-bite at 1.283 s, claws at 0.817 s"),
     "tarantule_des_failles": dict(
         glb="scarlet/terres/Bestiaire/Faune/02-Tarantule/01_SOURCE/Tarantule-des-Failles-v01.glb",
         width=2.2, height=1.4, health=140, speed=0.25, attack=16, armor=8, toughness=2, knockback_resistance=0.4, xp=[25, 35],
-        category="monster", yaw=-90, fire_immune=True,
+        author="tarantule", category="monster", yaw=-90, fire_immune=True,
         idle="tarantule.veille", walk="tarantule.marche", walk_speed=1.48, run="tarantule.course", run_speed=3.24 * 1.3,
         death="tarantule.chute", hurt="tarantule.degats",
         behavior={"predator": True, "persistent": True,
@@ -203,7 +208,8 @@ SPECIES = {
                   "attacks": [
                       {"clip": "tarantule.morsure", "range": [0, 2.8], "weight": 3, "cooldown": 16, "hits": [{"t": 0.40, "dmg": 1.0, "reach": 2.8, "arc": 90}]},
                       {"clip": "tarantule.bond_morsure", "range": [3.0, 6.5], "weight": 3, "cooldown": 50, "lock": True,
-                       "lunge": {"from": 0.48, "to": 0.95, "distance": 3.0}, "hits": [{"t": 0.95, "dmg": 1.3, "reach": 2.6, "arc": 90}]}]},
+                       "lunge": {"from": 0.48, "to": 0.95, "distance": 3.0}, "hits": [{"t": 0.95, "dmg": 1.3, "reach": 2.6, "arc": 90}]},
+                      {"clip": "tarantule.menace", "range": [5.0, 14.0], "weight": 4, "cooldown": 140, "web": {"times": [0.8, 1.6], "speed": 1.3}}]},
         sheet="Tarantule des failles V01: dry caves; tracks the vibrations of steps (10 blocks), freezes when they stop; bite at tick 8, leap-bite at tick 19 (2.08 blocks)"),
     "prionosuchus_des_greves": dict(
         glb="scarlet/terres/Bestiaire/Faune/03-Prionosuchus/GLB/Prionosuchus-des-Greves-v02.glb",
@@ -242,23 +248,28 @@ SPECIES = {
         sheet="Detritivore volcanique V01: under the scorched slabs and around the volcanic sites; digs through the remains; buries itself when in danger, only its eyes showing"),
     "drake_de_vesh": dict(
         glb="scarlet/terres/Bestiaire/Drake/GLB/Drake-de-Vesh-v03.glb",
-        width=4.0, height=3.6, health=700, speed=0.25, attack=28, armor=16, toughness=8, knockback_resistance=0.95, xp=[150, 200],
+        width=5.0, height=4.8, health=700, speed=0.25, attack=28, armor=16, toughness=8, knockback_resistance=0.95, xp=[150, 200],
         category="monster", yaw=-90, fire_immune=True,
-        idle="vesh.repos", walk="vesh.repos", walk_speed=1.0,
+        idle="vesh.repos", walk="vesh.repos", walk_speed=1.0, author="drake",
         tracks={c + "@gueule": ("node", c, "jaw", "head") for c in ["vesh.combat.souffle_sol", "vesh.combat.souffle_air", "vesh.combat.boule"]},
-        behavior={"persistent": True, "drake": True, "no_suffocation": True, "detect": 40},
+        behavior={"persistent": True, "drake": True, "no_suffocation": True, "detect": 48, "follow": 64},
         sheet="Drake de Vesh V03: nest on a peak, wingspan about 27 blocks; bite at 0.79 s, tail 0.85 s, fireball out at 0.80 s, breath 0.56-1.61 s (about 22 blocks), dive impact at 1.542 s"),
     "lava_golem": dict(
         glb="scarlet/grottes/Behemoon-Grottes-Ecarlates-Claude/Mobs/Lava-Golem/Lava-Golem.glb",
         width=2.2, height=2.5, health=300, speed=0.25, attack=16, armor=18, toughness=6, knockback_resistance=1.0, xp=[40, 60],
         category="monster", fire_immune=True,
-        idle="lava_golem.idle", walk="lava_golem.walk", walk_speed=0.95 * 1.6, run="lava_golem.chase", run_speed=1.72 * 1.6,
+        idle="lava_golem.idle", walk="lava_golem.walk", walk_speed=0.95 * 1.6, run="lava_golem.chase", run_speed=1.72 * 2.5,
         death="lava_golem.collapse", hurt="lava_golem.hurt",
-        retime={"lava_golem.walk": 1.6, "lava_golem.chase": 1.6}, in_place=["lava_golem.emerge", "lava_golem.sweep"],
-        behavior={"predator": True, "persistent": True, "no_suffocation": True, "golem": True, "detect": 16,
+        retime={"lava_golem.walk": 1.6, "lava_golem.chase": 2.5}, in_place=["lava_golem.emerge", "lava_golem.sweep"],
+        author="golem",
+        tracks={c + "@T": ("node", c, "eyes", "head") for c in ["lava_golem.crachat", "lava_golem.rugissement"]},
+        behavior={"predator": True, "persistent": True, "no_suffocation": True, "golem": True, "detect": 16, "follow": 96, "memory": 1200,
                   "attacks": [
-                      {"clip": "lava_golem.sweep", "range": [0, 3.0], "weight": 3, "cooldown": 38, "hits": [{"t": 0.90, "dmg": 1.0, "reach": 3.0, "arc": 105, "knock": 0.8}]},
-                      {"clip": "lava_golem.slam", "range": [0, 3.2], "weight": 2, "cooldown": 76, "lock": True, "hits": [{"t": 1.05, "dmg": 1.4, "reach": 3.2, "arc": 80, "knock": 1.4}]}]},
+                      {"clip": "lava_golem.crachat", "range": [3.5, 10.0], "weight": 2, "cooldown": 110, "vfx": "flamme",
+                       "breath": {"from": 0.55, "to": 1.30, "heads": "T", "offsets": [0], "length": 10, "half": 12, "dmg": 0.35}},
+                      {"clip": "lava_golem.sweep", "range": [0, 3.0], "weight": 3, "cooldown": 26, "hits": [{"t": 0.90, "dmg": 1.0, "reach": 3.0, "arc": 105, "knock": 0.8}]},
+                      {"clip": "lava_golem.slam", "range": [0, 3.2], "weight": 2, "cooldown": 56, "lock": True, "hits": [{"t": 1.05, "dmg": 1.4, "reach": 3.2, "arc": 80, "knock": 1.4}],
+                       "shake": {"t": 1.05, "radius": 14, "strength": 2.2, "ticks": 14}}]},
         sheet="Lava Golem: asleep curled in a basalt recess by a lava lake; wakes at a block mined (12), a sprint (7), a blow nearby (9) or struck; breaks through walls (ticks 19, 42); backhand tick 18, crush tick 21"),
     "roussette_des_fumerolles": dict(
         glb="scarlet/grottes/Behemoon-Grottes-Ecarlates-Claude/Mobs/Roussette-des-Fumerolles/Roussette-des-Fumerolles.glb",

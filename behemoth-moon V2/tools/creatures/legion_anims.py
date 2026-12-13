@@ -446,6 +446,9 @@ def cavalier(path):
     lance(jab2, (-0.22, 0.04, 0.50), (-0.10, -0.18, 0.98), yaw=12, lean=12)
     A.write_clip(r, "estocades", [(0.0, g, "smooth"), (0.26, back, "in"), (0.42, jab1, "out"), (0.64, mid, "in"),
                                   (0.86, jab2, "out"), (1.00, jab2, "smooth"), (1.45, g, "smooth")], 1.45)
+    # v2.27.0 - a longer run (three more strides) and a longer lance (Alexandre 13/12)
+    loop_insert(r, "Charge", 2.0, 0.8, 3)
+    scale_lance(r)
     A.save(r)
     return r
 
@@ -560,5 +563,276 @@ def tusker(path):
     rake = head(neck=-4, hd=14, jaw=-4, yaw=26)
     A.write_clip(r, "tusker.coup_de_defenses", [(0.0, g, "smooth"), (0.30, low, "in"), (0.50, rake, "out"), (0.66, rake, "smooth"),
                                                 (1.10, g, "smooth")], 1.10)
+    # v2.27.0 - a longer charge: three more strides of its run between the start and the braking
+    splice(r, "tusker.charge", [("tusker.charge", 0.0, 1.20), ("tusker.course", 0.0, 0.6), ("tusker.course", 0.0, 0.6),
+                                ("tusker.course", 0.0, 0.6), ("tusker.charge", 1.70, r.duration("tusker.charge"))])
+    A.save(r)
+    return r
+
+
+# ------------------------------------------------------------------ v2.27.0 - longer runs (Alexandre 13/12: the Cavalier
+# and the Tusker charge further and longer)
+
+def _all_nodes(r, clip):
+    a = [a for a in r.j["animations"] if a["name"] == clip][0]
+    return sorted(set(c["target"]["node"] for c in a["channels"]) | set(r.j["skins"][0]["joints"]))
+
+
+def loop_insert(r, clip, t0, period, n, root="racine"):
+    """The clip with n more cycles of its own loop inserted at t0 (the root goes on at the same pace)."""
+    d = r.duration(clip)
+    ri = r.idx(root)
+    step = r.local(clip, t0 + period)[ri][0] - r.local(clip, t0)[ri][0]
+    extra = n * period
+    ks = []
+    for t in np.arange(0.0, d + extra + 1e-6, 1.0 / 30):
+        t = float(min(t, d + extra))
+        if t < t0:
+            p = r.local(clip, t)
+        elif t < t0 + extra:
+            k = int((t - t0) // period)
+            p = r.local(clip, t0 + (t - t0) - k * period)
+            p[ri][0] = p[ri][0] + step * k
+        else:
+            p = r.local(clip, t - extra)
+            p[ri][0] = p[ri][0] + step * n
+        ks.append((t, p, "lin"))
+    A.write_clip(r, clip, ks, d + extra, bones=_all_nodes(r, clip))
+
+
+def splice(r, name, parts, fade=0.12):
+    """A clip made of pieces of others: [(clip, from, to)], each faded into the next."""
+    frames = []
+    t = 0.0
+    for i, (c, a, b) in enumerate(parts):
+        n = max(2, int(round((b - a) * 30)))
+        for k in range(n):
+            u = a + (b - a) * k / n
+            frames.append((t + (u - a), c, u))
+        t += b - a
+    total = t
+    ks = []
+    starts = []
+    acc = 0.0
+    for c, a, b in parts:
+        starts.append(acc)
+        acc += b - a
+    for time, c, u in frames + [(total, parts[-1][0], parts[-1][2])]:
+        p = r.local(c, u)
+        # fade from the end of the previous piece over the first 'fade' seconds of this one
+        for i in range(1, len(parts)):
+            s0 = starts[i]
+            if s0 <= time < s0 + fade:
+                pc, pa, pb = parts[i - 1]
+                q = r.local(pc, pb)
+                f = (time - s0) / fade
+                f = f * f * (3 - 2 * f)
+                p = [[x[0] + (y[0] - x[0]) * f, A.qnorm(A.gp.slerp(x[1], y[1], f)), x[2] + (y[2] - x[2]) * f] for x, y in zip(q, p)]
+        ks.append((time, p, "lin"))
+    A.write_clip(r, name, ks, total, bones=sorted(set(r.j["skins"][0]["joints"])))
+    return total
+
+
+def cavalier_charge(path):
+    """The Cavalier's charge, three gallop strides longer (6.2 more blocks), and a longer lance (x1.3)."""
+    r = A.Rig(path)
+    loop_insert(r, "Charge", 2.0, 0.8, 3)
+    scale_lance(r)
+    A.save(r)
+
+
+def scale_lance(r):
+    j, bin_ = r.j, r.bin
+    skin = j["skins"][0]
+    ibm = gp_acc(j, bin_, skin["inverseBindMatrices"]).reshape(-1, 4, 4).transpose(0, 2, 1)
+    M = ibm[skin["joints"].index(r.idx("cavalier.lance"))]
+    Mi = np.linalg.inv(M)
+    for nd in j["nodes"]:
+        if "mesh" not in nd:
+            continue
+        for pr in j["meshes"][nd["mesh"]]["primitives"]:
+            J = gp_acc(j, bin_, pr["attributes"]["JOINTS_0"]).astype(int)
+            W = gp_acc(j, bin_, pr["attributes"]["WEIGHTS_0"])
+            li = skin["joints"].index(r.idx("cavalier.lance"))
+            on = [(J[v] == li)[W[v] > 0.5].any() for v in range(len(J))]
+            if not any(on):
+                continue
+            a = j["accessors"][pr["attributes"]["POSITION"]]
+            bv = j["bufferViews"][a["bufferView"]]
+            stride = bv.get("byteStride", 12)
+            off = bv.get("byteOffset", 0) + a.get("byteOffset", 0)
+            pts = np.array([np.frombuffer(bin_, "<f4", 3, off + i * stride) for i in range(a["count"])], float)
+            loc = (M @ np.c_[pts, np.ones(len(pts))].T).T[:, :3]
+            for v in range(len(pts)):
+                if on[v]:
+                    loc[v, 1] *= 1.3
+                    loc[v, 0] *= 1.15
+                    loc[v, 2] *= 1.15
+            new = (Mi @ np.c_[loc, np.ones(len(loc))].T).T[:, :3].astype(np.float32)
+            for i in range(a["count"]):
+                bin_[off + i * stride:off + i * stride + 12] = new[i].tobytes()
+            a["min"] = [float(x) for x in new.min(0)]
+            a["max"] = [float(x) for x in new.max(0)]
+
+
+def tusker_charge(path):
+    """The Tusker's charge: its start, three more strides of its run, then its braking (2.53 s -> 3.83 s)."""
+    r = A.Rig(path)
+    total = splice(r, "tusker.charge", [("tusker.charge", 0.0, 1.20), ("tusker.course", 0.0, 0.6), ("tusker.course", 0.0, 0.6),
+                                        ("tusker.course", 0.0, 0.6), ("tusker.charge", 1.70, r.duration("tusker.charge"))])
+    A.save(r)
+    return total
+
+
+# ------------------------------------------------------------------ v2.27.0 - Drake de Vesh: bigger, a smaller head on a
+# heavier body, thick legs (Alexandre 13/12: "a T-Rex with wings, the head is huge")
+
+def reshape_by_bone(r, rules):
+    """Moves the vertices of each mesh in the space of its main bone: rules[bone] = (ax, ay, az) scales there."""
+    j, bin_ = r.j, r.bin
+    skin = j["skins"][0]
+    joints = skin["joints"]
+    ibm = gp_acc(j, bin_, skin["inverseBindMatrices"]).reshape(-1, 4, 4).transpose(0, 2, 1)
+    done = set()
+    for nd in j["nodes"]:
+        if "mesh" not in nd or nd["mesh"] in done:
+            continue
+        done.add(nd["mesh"])
+        for pr in j["meshes"][nd["mesh"]]["primitives"]:
+            J = gp_acc(j, bin_, pr["attributes"]["JOINTS_0"]).astype(int)
+            W = gp_acc(j, bin_, pr["attributes"]["WEIGHTS_0"])
+            main = J[np.arange(len(J)), W.argmax(1)]
+            a = j["accessors"][pr["attributes"]["POSITION"]]
+            bv = j["bufferViews"][a["bufferView"]]
+            stride = bv.get("byteStride", 12)
+            off = bv.get("byteOffset", 0) + a.get("byteOffset", 0)
+            pts = np.array([np.frombuffer(bin_, "<f4", 3, off + i * stride) for i in range(a["count"])], float)
+            new = pts.copy()
+            changed = False
+            for v in range(len(pts)):
+                name = r.names[joints[main[v]]]
+                if name not in rules:
+                    continue
+                M = ibm[main[v]]
+                loc = M @ np.append(pts[v], 1.0)
+                loc[:3] *= np.asarray(rules[name], float)
+                new[v] = (np.linalg.inv(M) @ loc)[:3]
+                changed = True
+            if not changed:
+                continue
+            new = new.astype(np.float32)
+            for i in range(a["count"]):
+                bin_[off + i * stride:off + i * stride + 12] = new[i].tobytes()
+            a["min"] = [float(x) for x in new.min(0)]
+            a["max"] = [float(x) for x in new.max(0)]
+
+
+def drake(path, scale=1.45):
+    r = A.Rig(path)
+    thick = (1.4, 1.0, 1.4)
+    rules = {"head": (0.78, 0.78, 0.78), "jaw": (0.78, 0.78, 0.78), "body": (1.25, 1.06, 1.25),
+             "neck.01": (1.12, 1.0, 1.12), "neck.02": (1.05, 1.0, 1.05)}
+    for s in ("D", "G"):
+        for b in ("cuisse", "tibia", "tarse"):
+            rules[f"{b}.{s}"] = thick
+        rules[f"pied.{s}"] = (1.35, 1.0, 1.35)
+        rules[f"doigts.{s}"] = (1.3, 1.0, 1.3)
+    reshape_by_bone(r, rules)
+    # the whole drake bigger (its tracks, read from the posed file, follow)
+    A.set_channel_constant(r, "root", "scale", [scale, scale, scale])
+    A.save(r)
+
+
+# ------------------------------------------------------------------ v2.27.0 - the Lava Golem's roar and its spit of fire
+# (Alexandre 13/12: once awake, a roar, the ground shaking, fire spat; more aggressive). +Z ahead; a turn about X by a
+# negative angle tips a bone back (the head up), about Z by a positive one swings the left arm out.
+
+def golem(path):
+    r = A.Rig(path)
+    base = r.local("lava_golem.idle", 0.0)
+
+    def pose(chest=0.0, head=0.0, arms=0.0, fore=0.0):
+        p = A.copy(base)
+        r.turn(p, "chest", rot((1, 0, 0), chest))
+        r.turn(p, "head", rot((1, 0, 0), head))
+        r.turn(p, "upper_arm_L", rot((0, 0, 1), arms))
+        r.turn(p, "upper_arm_R", rot((0, 0, 1), -arms))
+        r.turn(p, "forearm_L", rot((1, 0, 0), -fore))
+        r.turn(p, "forearm_R", rot((1, 0, 0), -fore))
+        return p
+
+    g = A.copy(base)
+    # the roar: it draws itself up, head thrown back, arms opening; then thrusts its chest and head at its foe, arms wide,
+    # claws forward, and roars fire (1.0 to 1.9 s)
+    gather = pose(chest=-16, head=-28, arms=35, fore=40)
+    roar = pose(chest=16, head=8, arms=55, fore=60)
+    roar2 = pose(chest=19, head=13, arms=50, fore=55)
+    A.write_clip(r, "lava_golem.rugissement", [(0.0, g, "smooth"), (0.60, gather, "in"), (0.95, roar, "out"), (1.90, roar2, "smooth"),
+                                               (2.60, g, "smooth")], 2.60)
+    # the spit: the head drawn back, then thrust forward with the chest, fire from 0.55 to 1.30 s
+    draw = pose(chest=-10, head=-18, arms=8, fore=15)
+    spit = pose(chest=12, head=10, arms=12, fore=20)
+    spit2 = pose(chest=14, head=12, arms=12, fore=22)
+    A.write_clip(r, "lava_golem.crachat", [(0.0, g, "smooth"), (0.40, draw, "in"), (0.58, spit, "out"), (1.30, spit2, "smooth"),
+                                           (1.70, g, "smooth")], 1.70)
+    A.save(r)
+    return r
+
+
+# ------------------------------------------------------------------ v2.27.0 - the Fauchecendre's bite (Alexandre 13/12: the
+# jaws as well as the claws). +X ahead: a turn about Z by a negative angle tips a bone nose-down (and opens the jaw).
+
+def fauchecendre(path):
+    r = A.Rig(path)
+    base = r.local("fauchecendre.veille", 0.0)
+
+    def head(body=0.0, neck=0.0, hd=0.0, jaw=0.0):
+        p = A.copy(base)
+        r.turn(p, "body", rot((0, 0, 1), body))
+        r.turn(p, "neck", rot((0, 0, 1), neck))
+        r.turn(p, "head", rot((0, 0, 1), hd))
+        r.turn(p, "jaw", rot((0, 0, 1), jaw))
+        return p
+
+    g = A.copy(base)
+    # the head drawn up and back, the jaws gaping; the neck lashed down and ahead, the jaws slamming shut (hit 0.36 s);
+    # a wrench of the head upward, tearing
+    cock = head(body=4, neck=14, hd=12, jaw=-34)
+    snap = head(body=-6, neck=-20, hd=-12, jaw=-3)
+    rip = head(body=-2, neck=-8, hd=14, jaw=-6)
+    A.write_clip(r, "fauchecendre.morsure", [(0.0, g, "smooth"), (0.20, cock, "in"), (0.36, snap, "out"), (0.52, rip, "smooth"),
+                                             (0.78, g, "smooth")], 0.78)
+    A.save(r)
+    return r
+
+
+# ------------------------------------------------------------------ v2.27.0 - the Tarantula's threat (Alexandre 13/12: it
+# raises its two front legs, and with them raised throws webs). +X ahead.
+
+def tarantule(path):
+    r = A.Rig(path)
+    base = r.local("tarantule.veille", 0.0)
+
+    def raised(lift=0.0, spread=0.0, fang=0.0):
+        p = A.copy(base)
+        for side, z in (("G", -1.0), ("D", 1.0)):
+            tip = np.array([1.20, 1.70 + lift * (1 if side == "G" else -1), z * (0.78 + spread)])
+            r.ik(p, "femur.1." + side, "tibia.1." + side, "tarsus.1." + side, tip, np.array([0.2, 1.0, z * 0.6]))
+            w = r.wrot(p, "tarsus.1." + side)
+            r.turn(p, "tarsus.1." + side, between(w[:, 1], unit([0.45, 0.80, z * 0.30])))
+            # the second pair reaches forward a little, braced
+            t2 = r.pos(base, "tarsus.2." + side) + np.array([0.18, 0.0, -z * 0.05])
+            r.ik(p, "femur.2." + side, "tibia.2." + side, "tarsus.2." + side, t2, np.array([0.0, 1.0, z * 0.4]))
+            r.turn(p, "fang." + side, rot((0, 0, 1), fang))
+        r.turn(p, "abdomen", rot((0, 0, 1), -6))
+        return p
+
+    g = A.copy(base)
+    up = raised(0.0, 0.0, 22)
+    wave1 = raised(0.12, 0.05, 26)
+    wave2 = raised(-0.12, 0.0, 18)
+    # 0-0.45 s the front legs rise; held up, waving, it throws its webs (0.80 and 1.60 s); 2.0-2.4 s they come down
+    A.write_clip(r, "tarantule.menace", [(0.0, g, "smooth"), (0.45, up, "out"), (0.80, wave1, "smooth"), (1.20, wave2, "smooth"),
+                                         (1.60, wave1, "smooth"), (2.00, up, "smooth"), (2.40, g, "in")], 2.40)
     A.save(r)
     return r

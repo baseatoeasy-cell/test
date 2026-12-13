@@ -50,6 +50,28 @@ public final class LegionBrain {
     private LegionBrain() {
     }
 
+    /**
+     * v2.27.0 - the Graveur des sceaux struck at close quarters: one time in three a rune of blood bursts from him and
+     * throws the striker back as a blast would (Alexandre 13/12).
+     */
+    public static void repulse(BehemoonCreature m, net.minecraft.world.damagesource.DamageSource source) {
+        if (!(m.level() instanceof ServerLevel level) || !m.baseSpecies().behavior.has("repulse") || !(source.getEntity() instanceof LivingEntity e)
+                || source.getDirectEntity() != e || e.distanceTo(m) > 5.0F || m.getRandom().nextInt(3) != 0 || legion(e)) {
+            return;
+        }
+        Vec3 c = m.position().add(0, m.getBbHeight() * 0.5, 0);
+        Vec3 away = e.position().subtract(m.position()).multiply(1, 0, 1);
+        away = away.lengthSqr() < 1.0E-4 ? forward(m.getYRot()) : away.normalize();
+        BloodFx.sealBurst(level, m.position(), 2.2F);
+        level.playSound(null, c.x, c.y, c.z, SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 1.4F, 1.15F);
+        level.playSound(null, c.x, c.y, c.z, SoundEvents.EVOKER_CAST_SPELL, SoundSource.HOSTILE, 1.2F, 0.6F);
+        hurt(m, e, attack(m) * 0.6F, 0.0);
+        // as a blast: about 8 blocks back and up
+        e.setDeltaMovement(away.x * 2.2, 0.75, away.z * 2.2);
+        e.hurtMarked = true;
+        trace("graveur throws " + e.getType().toShortString() + " back");
+    }
+
     /** v2.26.0 - the CI's trace of the fights (JVM flag -Dbehemothmoon.trace=true; silent otherwise). */
     public static final boolean TRACE = Boolean.getBoolean("behemothmoon.trace");
 
@@ -64,7 +86,7 @@ public final class LegionBrain {
         return e instanceof BehemoonCreature c && c.baseSpecies().behavior.has("legion");
     }
 
-    private static boolean foe(BehemoonCreature m, Entity e) {
+    static boolean foe(BehemoonCreature m, Entity e) {
         if (!(e instanceof LivingEntity l) || e == m || !l.isAlive() || legion(e)) {
             return false;
         }
@@ -260,6 +282,8 @@ public final class LegionBrain {
         SightGoal(BehemoonCreature m) {
             super(m, true);
             this.m = m;
+            // v2.27.0 - how long it keeps after a prey out of sight (the Fauchecendre 30 s, the Lava Golem a minute)
+            setUnseenMemoryTicks((int) f(m.baseSpecies().behavior, "memory", 60.0F));
         }
 
         @Override
@@ -280,7 +304,7 @@ public final class LegionBrain {
 
         @Override
         protected double getFollowDistance() {
-            return f(m.baseSpecies().behavior, "detect", 16.0F) + 8.0;
+            return Math.max(f(m.baseSpecies().behavior, "detect", 16.0F) + 8.0, f(m.baseSpecies().behavior, "follow", 0.0F));
         }
     }
 
@@ -310,6 +334,8 @@ public final class LegionBrain {
     static final class FightGoal extends Goal {
         private final BehemoonCreature m;
         private final Map<String, Long> ready = new HashMap<>();
+        private LivingEntity stalked;
+        private long stalkAt;
         private long meleeUntil;
         private JsonObject cur;
         private String curClip;
@@ -496,7 +522,7 @@ public final class LegionBrain {
                     int foes = m.level().getEntitiesOfClass(LivingEntity.class, m.getBoundingBox().inflate(3.0), e -> foe(m, e)).size();
                     w += foes >= 2 ? (int) f(a, "crowd", 3.0F) : 0;
                 }
-                boolean ranged = a.has("breath") || a.has("beam") || a.has("seal") || a.has("needles") || a.has("charge") || a.has("tusk_charge");
+                boolean ranged = a.has("breath") || a.has("beam") || a.has("seal") || a.has("needles") || a.has("charge") || a.has("tusk_charge") || a.has("web");
                 if (w <= 0 || ranged && !sees) {
                     continue;
                 }
@@ -530,6 +556,7 @@ public final class LegionBrain {
                 return true;
             }
             dir = dir.scale(1.0 / len);
+            len = Math.min(len, f(a, "lane", (float) len));
             double half = f(a, "width", (float) Math.ceil(m.getBbWidth())) * 0.5;
             double h = f(a, "height", m.getBbHeight());
             Vec3 side = new Vec3(-dir.z, 0, dir.x);
@@ -629,6 +656,19 @@ public final class LegionBrain {
             if (cur.has("breath")) {
                 breath(level, cur.getAsJsonObject("breath"), time, now, t);
             }
+            if (cur.has("web")) {
+                web(level, cur.getAsJsonObject("web"), time, t);
+            }
+            if (cur.has("shake") && time >= f(cur.getAsJsonObject("shake"), "t", 1.0F) && done.add(3000)) {
+                // v2.27.0 - the ground shakes under the blow
+                JsonObject k = cur.getAsJsonObject("shake");
+                dev.behemothmoon.network.BMNetwork.shake(level, m.position(), f(k, "radius", 12.0F), f(k, "strength", 2.0F), (int) f(k, "ticks", 12.0F));
+                var under = level.getBlockState(m.blockPosition().below());
+                if (!under.isAir()) {
+                    Vec3 c = m.position().add(forward(yaw).scale(1.6));
+                    level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, under), c.x, c.y + 0.2, c.z, 40, 1.4, 0.2, 1.4, 0.15);
+                }
+            }
             if (cur.has("slam")) {
                 slam(level, cur.getAsJsonObject("slam"), time);
             }
@@ -710,6 +750,20 @@ public final class LegionBrain {
             }
         }
 
+        /** v2.27.0 - a run steered toward its foe (Alexandre: it should turn, following us) until it has passed it. */
+        private void steer(JsonObject c, float time, float from, float to) {
+            LivingEntity t = m.getTarget();
+            if (!c.has("steer") || t == null || !t.isAlive() || time < from || time > to) {
+                return;
+            }
+            float want = m.yawTo(t.position());
+            if (Math.abs(Mth.wrapDegrees(want - yaw)) > 80.0F) {
+                return; // passed: straight on, it reins in further
+            }
+            yaw = Mth.approachDegrees(yaw, want, f(c, "steer", 2.0F));
+            m.setLockedYaw(yaw);
+        }
+
         // ---- the Cavalier's charge
 
         private void charge(ServerLevel level, float time) {
@@ -717,6 +771,7 @@ public final class LegionBrain {
             if (blocked) {
                 return;
             }
+            steer(c, time, f(c, "from", 0.66F) * 0.6F, f(c, "to", 1.88F));
             rootTravel(time, true);
             if (blocked) {
                 // a wall or an edge: it reins in, no blow (sheet: shorten or cancel)
@@ -758,6 +813,7 @@ public final class LegionBrain {
             if (blocked || time < dep || time > stop) {
                 return;
             }
+            steer(c, time, dep, dep + (stop - dep) * 0.7F);
             float total = f(c, "distance", 5.54F);
             float k0 = Mth.clamp((time - 0.05F - dep) / (stop - dep), 0.0F, 1.0F), k1 = Mth.clamp((time - dep) / (stop - dep), 0.0F, 1.0F);
             // fast out of the start, slowing down through the braking
@@ -787,6 +843,31 @@ public final class LegionBrain {
         }
 
         // ---- the Molosse's breaths: 8 blocks from each mouth, stopped by the first solid block
+
+        /**
+         * v2.27.0 - the Tarantula's webs (Alexandre 13/12: front legs raised, it throws webs that slow its prey by 40 %
+         * so it can come in): one at each time listed, aimed where its prey will be, arcing a little.
+         */
+        private void web(ServerLevel level, JsonObject w, float time, LivingEntity t) {
+            JsonArray times = w.getAsJsonArray("times");
+            for (int i = 0; i < times.size(); i++) {
+                if (time < times.get(i).getAsFloat() || !done.add(2000 + i) || t == null || !t.isAlive()) {
+                    continue;
+                }
+                Vec3 from = m.position().add(forward(yaw).scale(m.getBbWidth() * 0.5 + 0.3)).add(0, m.getBbHeight() * 0.6, 0);
+                float speed = f(w, "speed", 1.3F);
+                Vec3 aim = t.position().add(0, t.getBbHeight() * 0.5, 0);
+                double flight = aim.distanceTo(from) / speed;
+                aim = aim.add(t.getDeltaMovement().multiply(1, 0, 1).scale(flight)).add(0, 0.0125 * flight * flight, 0);
+                Vec3 dir = aim.subtract(from).normalize();
+                var web = new dev.behemothmoon.entity.TarantulaWeb(dev.behemothmoon.registry.ModEntities.TARANTULA_WEB.get(), level);
+                web.setOwner(m);
+                web.setPos(from.x, from.y, from.z);
+                web.setDeltaMovement(dir.scale(speed));
+                level.addFreshEntity(web);
+                level.playSound(null, from.x, from.y, from.z, net.minecraft.sounds.SoundEvents.LLAMA_SPIT, net.minecraft.sounds.SoundSource.HOSTILE, 0.9F, 0.6F);
+            }
+        }
 
         private void breath(ServerLevel level, JsonObject b, float time, long now, LivingEntity t) {
             String heads = b.get("heads").getAsString();
@@ -826,7 +907,16 @@ public final class LegionBrain {
                     level.sendParticles(ParticleTypes.SMALL_FLAME, mouth.x, mouth.y, mouth.z, 2, 0.08, 0.08, 0.08, 0.01);
                     continue;
                 }
-                for (double k = 0.4; k < reach; k += 0.7) {
+                if (cur.has("vfx")) {
+                    // v2.27.0 - the Lava Golem's spit: puffs of fire drawn as light that leave its head along the jet
+                    for (int q = 0; q < 5; q++) {
+                        double sp = 0.7 + m.getRandom().nextDouble() * 0.3;
+                        Vec3 v = dir.scale(sp).add((m.getRandom().nextDouble() - 0.5) * 0.1, (m.getRandom().nextDouble() - 0.5) * 0.1, (m.getRandom().nextDouble() - 0.5) * 0.1);
+                        level.sendParticles(dev.behemothmoon.registry.ModParticles.FLAMME_DRAKE.get(), mouth.x, mouth.y, mouth.z, 0, v.x, v.y, v.z, 1.0);
+                    }
+                    level.sendParticles(dev.behemothmoon.registry.ModParticles.BRAISE.get(), mouth.x, mouth.y, mouth.z, 2, 0.2, 0.2, 0.2, 0.2);
+                }
+                for (double k = 0.4; k < reach && !cur.has("vfx"); k += 0.7) {
                     Vec3 p = mouth.add(dir.scale(k));
                     double spread = 0.08 + k * Math.tan(Math.toRadians(f(b, "half", 10.0F)));
                     level.sendParticles(ParticleTypes.FLAME, p.x, p.y, p.z, 1, spread * 0.5, spread * 0.5, spread * 0.5, 0.02);
@@ -1124,12 +1214,13 @@ public final class LegionBrain {
                     }
                     return;
                 }
-                if (d > 7.0 || !sees) {
+                if (d > 11.0 || !sees || now >= ready.getOrDefault(b.getAsJsonObject("tusk_charge").get("clip").getAsString(), 0L) && d > 4.0) {
+                    // too far, out of sight, or its run is ready but its lane is not clear: it comes on
                     if (now >= repath) {
                         repath = now + 10;
-                        m.getNavigation().moveTo(t, d > 12.0 ? m.runModifier() : m.walkModifier() * 1.5);
+                        m.getNavigation().moveTo(t, d > 14.0 ? m.runModifier() : m.walkModifier() * 1.5);
                     }
-                    m.fleeing = d > 12.0;
+                    m.fleeing = d > 14.0;
                     return;
                 }
                 m.getNavigation().stop();
@@ -1142,27 +1233,39 @@ public final class LegionBrain {
                 if (closeIn(t, d, now, lo)) {
                     return;
                 }
+                String trot = b.has("trot") ? b.get("trot").getAsString() : null;
                 if (d < lo) {
-                    // too close for a charge: it trots away to take its run again (sheet)
-                    Vec3 away = m.position().subtract(t.position()).multiply(1, 0, 1).normalize().scale(10.0).add(m.position());
+                    // too close for a charge: it rides straight off to take its run again (sheet), the way it faces
                     if (now >= repath) {
                         repath = now + 20;
+                        Vec3 away = m.position().subtract(t.position()).multiply(1, 0, 1);
+                        away = (away.lengthSqr() < 1.0E-3 ? forward(m.getYRot()) : away.normalize()).scale(lo + 6.0).add(m.position());
                         m.getNavigation().moveTo(away.x, away.y, away.z, m.modifierFor(f(b, "trot_speed", 2.77F)));
                     }
-                    m.motion = b.has("trot") ? b.get("trot").getAsString() : null;
+                    m.motion = trot;
                     return;
                 }
-                m.motion = null;
+                // v2.27.0 - no more wandering aside (it turned round and round): it wheels to face its foe and comes on
+                boolean chargeReady = now >= ready.getOrDefault(c.get("clip").getAsString(), 0L);
+                float hi = c.getAsJsonArray("range").get(1).getAsFloat();
+                if (d <= hi && sees && !chargeReady) {
+                    m.motion = null;
+                    if (d > lo + 4.0) {
+                        if (now >= repath) {
+                            repath = now + 10;
+                            m.getNavigation().moveTo(t, m.walkModifier());
+                        }
+                    } else {
+                        m.getNavigation().stop();
+                    }
+                    m.faceYaw(m.yawTo(t.position()), 9.0F);
+                    return;
+                }
+                // far, out of sight, or ready with its lane blocked: straight at its foe (the lane changes as it comes)
+                m.motion = d > hi + 6.0 ? null : trot;
                 if (now >= repath) {
                     repath = now + 10;
-                    if (d > 8.0) {
-                        m.getNavigation().moveTo(t, d > 14.0 ? m.runModifier() : m.walkModifier() * 1.5);
-                    } else {
-                        // a little aside, for a clear lane
-                        Vec3 side = new Vec3(-(t.getZ() - m.getZ()), 0, t.getX() - m.getX()).normalize().scale(m.getRandom().nextBoolean() ? 4 : -4);
-                        Vec3 p = m.position().add(side);
-                        m.getNavigation().moveTo(p.x, p.y, p.z, m.walkModifier());
-                    }
+                    m.getNavigation().moveTo(t, d > hi + 6.0 ? m.runModifier() : m.modifierFor(f(b, "trot_speed", 2.77F)));
                 }
                 return;
             }
@@ -1184,8 +1287,14 @@ public final class LegionBrain {
                 return;
             }
             frozen = false;
-            if (b.has("stalk") && d > f(b.getAsJsonObject("stalk"), "until", 11.0F)) {
-                // the raptor comes in low and slow, then sprints (sheet)
+            if (t != stalked) {
+                stalked = t;
+                stalkAt = now;
+            }
+            if (b.has("stalk") && d > f(b.getAsJsonObject("stalk"), "until", 11.0F)
+                    && now - stalkAt < f(b.getAsJsonObject("stalk"), "max", 99.0F) * 20.0F && m.getLastHurtByMob() != t) {
+                // the raptor comes in low and slow a moment, then sprints (sheet); v2.27.0 - a short moment only, never
+                // once it has been struck (Alexandre: a real predator, as fast as a velociraptor, that runs its prey down)
                 JsonObject k = b.getAsJsonObject("stalk");
                 m.motion = k.get("clip").getAsString();
                 m.fleeing = false;

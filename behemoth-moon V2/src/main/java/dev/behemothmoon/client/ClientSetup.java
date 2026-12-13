@@ -48,6 +48,7 @@ public final class ClientSetup {
         event.registerEntityRenderer(ModEntities.CRESCENT_CART.get(), CrescentCartRenderer::new);
         event.registerEntityRenderer(ModEntities.ASTRAL_BOLT.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
         event.registerEntityRenderer(ModEntities.BLOOD_NEEDLE.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
+        event.registerEntityRenderer(ModEntities.TARANTULA_WEB.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
         event.registerEntityRenderer(ModEntities.DRAKE_FIREBALL.get(), ctx -> new net.minecraft.client.renderer.entity.ThrownItemRenderer<>(ctx, 3.0F, true));
         event.registerEntityRenderer(dev.behemothmoon.registry.MoonSets.BOAT.get(), c -> new MoonBoatRenderer(c, false));
         event.registerEntityRenderer(dev.behemothmoon.registry.MoonSets.CHEST_BOAT.get(), c -> new MoonBoatRenderer(c, true));

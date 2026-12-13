@@ -20,7 +20,7 @@ import java.util.function.Supplier;
 public final class BMNetwork {
 
     /** Bumped whenever a packet changes: client and server must run the same version of the mod. */
-    private static final String PROTOCOL = "10";
+    private static final String PROTOCOL = "11";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             BehemothMoon.id("main"), () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
 
@@ -48,6 +48,41 @@ public final class BMNetwork {
                 Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(9, SwordPulseFx.class, SwordPulseFx::encode, SwordPulseFx::decode, SwordPulseFx::handle,
                 Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(10, ShakeFx.class, ShakeFx::encode, ShakeFx::decode, ShakeFx::handle,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+    }
+
+    /**
+     * v2.27.0 - the ground shakes under the players within radius of a point (the Lava Golem's roar, its blows): their
+     * view trembles, the stronger the nearer, for ticks.
+     */
+    public static void shake(net.minecraft.server.level.ServerLevel level, net.minecraft.world.phys.Vec3 at, double radius, float strength, int ticks) {
+        for (ServerPlayer p : level.players()) {
+            double d = p.position().distanceTo(at);
+            if (d < radius) {
+                float k = (float) (1.0 - d / radius);
+                CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), new ShakeFx(strength * (0.35F + 0.65F * k), ticks));
+            }
+        }
+    }
+
+    /** Server -> client: the view trembles (client/ScreenShake). */
+    public record ShakeFx(float strength, int ticks) {
+
+        public static void encode(ShakeFx msg, FriendlyByteBuf buf) {
+            buf.writeFloat(msg.strength);
+            buf.writeVarInt(msg.ticks);
+        }
+
+        public static ShakeFx decode(FriendlyByteBuf buf) {
+            return new ShakeFx(buf.readFloat(), buf.readVarInt());
+        }
+
+        public static void handle(ShakeFx msg, Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
+                    () -> () -> dev.behemothmoon.client.ScreenShake.start(msg.strength, msg.ticks)));
+            ctx.get().setPacketHandled(true);
+        }
     }
 
     /**

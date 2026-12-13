@@ -58,7 +58,8 @@ public final class BMCommand {
                         .then(Commands.argument("radius", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 32))
                                 .executes(ctx -> heliorite(ctx.getSource(), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "radius")))))
                 // v2.21.0 (Alexandre: the dragon is rarer, a command to find one): the nearest Jade Dragons' dens
-                .then(Commands.literal("locate").then(Commands.literal("dragon").executes(ctx -> locateDragon(ctx.getSource()))))
+                .then(Commands.literal("locate").then(Commands.literal("dragon").executes(ctx -> locateDragon(ctx.getSource())))
+                        .then(Commands.literal("drake").executes(ctx -> locateDrake(ctx.getSource()))))
                 // v2.17.0: the bestiary's creatures - list, play or release a clip on the nearest one (16 blocks)
                 .then(Commands.literal("creature")
                         .then(Commands.literal("clips").executes(ctx -> creature(ctx.getSource(), null)))
@@ -455,6 +456,43 @@ public final class BMCommand {
                     Component.translatable("behemothmoon.locate.dragon." + st)), false);
         }
         return dens.size();
+    }
+
+    /** v2.27.0 - the three nearest nests of the Drake de Vesh (one per territory of 320 blocks of the scarlet wastes, on its summit). */
+    private static int locateDrake(CommandSourceStack source) {
+        net.minecraft.server.level.ServerLevel level = source.getLevel();
+        if (!level.dimension().equals(dev.behemothmoon.world.Behemoon.LEVEL)) {
+            source.sendFailure(Component.translatable("behemothmoon.locate.dragon.not_here"));
+            return 0;
+        }
+        net.minecraft.core.BlockPos at = net.minecraft.core.BlockPos.containing(source.getPosition());
+        var gen = level.getChunkSource().getGenerator();
+        var rs = level.getChunkSource().randomState();
+        java.util.List<net.minecraft.core.BlockPos> nests = dev.behemothmoon.worldgen.DrakeNests.near(level.getSeed(), at.getX(), at.getZ(), 4, 3, gen, rs, level);
+        if (nests.isEmpty()) {
+            source.sendFailure(Component.translatable("behemothmoon.locate.drake.none"));
+            return 0;
+        }
+        for (net.minecraft.core.BlockPos nest : nests) {
+            int dist = (int) Math.round(Math.sqrt(nest.distSqr(new net.minecraft.core.BlockPos(at.getX(), nest.getY(), at.getZ()))));
+            Component coords = net.minecraft.network.chat.ComponentUtils.wrapInSquareBrackets(
+                    Component.translatable("chat.coordinates", nest.getX(), nest.getY(), nest.getZ())).withStyle(st -> st
+                    .withColor(net.minecraft.ChatFormatting.GREEN)
+                    .withClickEvent(new net.minecraft.network.chat.ClickEvent(net.minecraft.network.chat.ClickEvent.Action.SUGGEST_COMMAND,
+                            "/tp @s " + nest.getX() + " " + (nest.getY() + 1) + " " + nest.getZ()))
+                    .withHoverEvent(new net.minecraft.network.chat.HoverEvent(net.minecraft.network.chat.HoverEvent.Action.SHOW_TEXT,
+                            Component.translatable("chat.coordinates.tooltip"))));
+            String state = "unknown";
+            if (level.hasChunkAt(nest)) {
+                boolean alive = !level.getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class,
+                        new net.minecraft.world.phys.AABB(nest).inflate(96.0, 48.0, 96.0), e -> e.baseSpecies().id.equals("drake_de_vesh")).isEmpty();
+                state = alive ? "home" : "away";
+            }
+            String st = state;
+            source.sendSuccess(() -> Component.translatable("behemothmoon.locate.drake.found", coords, dist,
+                    Component.translatable("behemothmoon.locate.drake." + st)), false);
+        }
+        return nests.size();
     }
 
     private static int heliorite(CommandSourceStack source, int radius) {

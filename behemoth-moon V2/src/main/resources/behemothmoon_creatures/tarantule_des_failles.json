@@ -73,6 +73,22 @@
             "arc": 90
           }
         ]
+      },
+      {
+        "clip": "tarantule.menace",
+        "range": [
+          5.0,
+          14.0
+        ],
+        "weight": 4,
+        "cooldown": 140,
+        "web": {
+          "times": [
+            0.8,
+            1.6
+          ],
+          "speed": 1.3
+        }
       }
     ]
   },
@@ -87,7 +103,8 @@
     "tarantule.marche": 0.8,
     "tarantule.morsure": 1.1167,
     "tarantule.traque_arret": 2.85,
-    "tarantule.veille": 2.5
+    "tarantule.veille": 2.5,
+    "tarantule.menace": 2.4
   },
   "sounds": {
     "events": {

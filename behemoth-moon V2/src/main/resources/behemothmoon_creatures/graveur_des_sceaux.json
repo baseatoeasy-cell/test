@@ -23,6 +23,7 @@
       5.0,
       11.0
     ],
+    "repulse": true,
     "attacks": [
       {
         "clip": "graveur.melee",

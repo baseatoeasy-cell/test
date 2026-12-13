@@ -51,6 +51,11 @@ public final class DrakeBrain {
         private long nextRound;
         private double angle;
         private Vec3 landAt;
+        // v2.27.0 - its territory: rounds over its valleys, a halt on a height to watch, back to its nest
+        private long roundUntil;
+        private Vec3 waypoint;
+        private boolean perch;
+        private long perchUntil;
 
         DrakeGoal(BehemoonCreature m) {
             this.m = m;
@@ -83,6 +88,16 @@ public final class DrakeBrain {
             long now = level.getGameTime();
             if (m.home == null) {
                 m.home = m.blockPosition();
+            }
+            // v2.27.0 - who comes up to its nest is an intruder, seen or not (sheet: defence of the nest)
+            if (m.getTarget() == null && now % 20 == 0) {
+                for (net.minecraft.world.entity.player.Player p : level.getEntitiesOfClass(net.minecraft.world.entity.player.Player.class,
+                        new AABB(m.home).inflate(20.0, 12.0, 20.0), p -> !p.isCreative() && !p.isSpectator() && p.isAlive())) {
+                    m.setTarget(p);
+                    m.perform(0, m.yawTo(p.position()), "vesh.braises");
+                    m.playKind("growl");
+                    break;
+                }
             }
             LivingEntity foe = m.getTarget();
             if (foe != null && (!foe.isAlive() || foe instanceof net.minecraft.world.entity.player.Player p && (p.isCreative() || p.isSpectator())
@@ -131,20 +146,29 @@ public final class DrakeBrain {
             air(false);
             m.getNavigation().stop();
             if (foe == null) {
-                if (now >= nextRound) {
-                    // its round over the nest, now and then
-                    nextRound = now + 1600 + m.getRandom().nextInt(1600);
-                    if (m.tickCount > 100) {
-                        takeOff(now);
+                // v2.27.0 - not a sleeper on its nest (Alexandre): it rests a while, then flies its territory
+                if (nextRound == 0L) {
+                    nextRound = now + 200 + m.getRandom().nextInt(400);
+                }
+                if (perch && now >= perchUntil || !perch && now >= nextRound) {
+                    perch = false;
+                    if (now >= nextRound) {
+                        roundUntil = now + 1200 + m.getRandom().nextInt(1200);
+                        nextRound = now + 2400 + m.getRandom().nextInt(1800);
                     }
-                } else if (!m.busy() && m.getRandom().nextInt(400) == 0) {
-                    m.perform(0, m.getYRot(), "vesh.braises");
-                    m.playKind("growl");
+                    waypoint = null;
+                    takeOff(now);
+                } else if (!m.busy() && m.getRandom().nextInt(perch ? 120 : 400) == 0) {
+                    // it watches its lands, growls
+                    m.perform(0, m.getYRot() + (m.getRandom().nextFloat() - 0.5F) * 120.0F, m.getRandom().nextBoolean() ? "vesh.braises" : "vesh.repos");
+                    if (m.getRandom().nextInt(3) == 0) {
+                        m.playKind("growl");
+                    }
                 }
                 return;
             }
             double d = m.distanceTo(foe);
-            m.faceYaw(m.yawTo(foe.position()), 6.0F);
+            m.faceYaw(m.yawTo(foe.position()), 12.0F);
             if (d > 12.0 || foe.getY() > m.getY() + 3.0) {
                 takeOff(now);
                 return;
@@ -173,19 +197,44 @@ public final class DrakeBrain {
             Vec3 centre;
             double radius;
             double alt;
+            Vec3 to;
+            double speed = 16.0;
             if (foe != null) {
+                // it wheels about its prey, keeping it on its inner side, close enough to strike
                 centre = foe.position();
-                radius = 13.0;
-                alt = 10.0;
+                radius = 15.0;
+                alt = 9.0;
+                angle += 0.045;
+                to = centre.add(Math.cos(angle) * radius, alt, Math.sin(angle) * radius);
+            } else if (now < roundUntil) {
+                // its round: from height to height over its territory (48 to 80 blocks from its nest)
+                if (waypoint == null || waypoint.distanceTo(m.position()) < 8.0) {
+                    if (waypoint != null && m.getRandom().nextInt(4) == 0) {
+                        // a halt on a height to watch
+                        land(level, now, waypoint.add(0, -20, 0));
+                        perch = true;
+                        perchUntil = now + 300 + m.getRandom().nextInt(300);
+                        waypoint = null;
+                        return;
+                    }
+                    double a = m.getRandom().nextDouble() * Math.PI * 2, r = 48 + m.getRandom().nextDouble() * 32;
+                    int x = Mth.floor(m.home.getX() + Math.cos(a) * r), z = Mth.floor(m.home.getZ() + Math.sin(a) * r);
+                    int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+                    waypoint = new Vec3(x + 0.5, Math.max(y, m.home.getY()) + 20 + m.getRandom().nextInt(10), z + 0.5);
+                }
+                to = waypoint;
+                speed = 14.0;
             } else {
+                // back to its nest
                 centre = Vec3.atBottomCenterOf(m.home);
-                radius = 22.0;
-                alt = 18.0;
+                if (centre.distanceTo(m.position()) < 30.0) {
+                    land(level, now, centre);
+                    return;
+                }
+                to = centre.add(0, 16, 0);
             }
-            angle += 0.03;
-            Vec3 to = centre.add(Math.cos(angle) * radius, alt, Math.sin(angle) * radius);
             float before = m.getYRot();
-            m.steer(to, 16.0, 5.0F);
+            m.steer(to, speed, 5.0F);
             float turn = Mth.wrapDegrees(m.getYRot() - before);
             boolean climbing = m.getDeltaMovement().y > 0.04;
             m.motion = climbing ? "vesh.battement" : Math.abs(turn) > 2.5F ? (turn > 0 ? "vesh.virage_d" : "vesh.virage_g") : "vesh.plane";
@@ -193,23 +242,23 @@ public final class DrakeBrain {
                 m.playKind("wings");
             }
             if (foe == null) {
-                if (t2(now) > 30.0F) {
-                    land(level, now, Vec3.atBottomCenterOf(m.home));
-                }
                 return;
             }
             double d = m.distanceTo(foe);
             boolean sees = m.getSensing().hasLineOfSight(foe);
+            float facing = Math.abs(Mth.wrapDegrees(m.yawTo(foe.position()) - m.getYRot()));
             if (now >= nextAct && sees) {
+                // v2.27.0 - each attack where it serves: the bite up close, the jet when its prey is before it and near,
+                // the dive on a prey standing in the open, the fireball from afar
                 int roll = m.getRandom().nextInt(10);
-                if (d < 7.0) {
-                    start("vesh.combat.morsure_air", now, foe, 30);
-                } else if (roll < 3 && foe.onGround() && d < 26.0) {
-                    start("vesh.combat.chasse", now, foe, 120);
-                } else if (roll < 6 && d < 20.0) {
-                    start("vesh.combat.souffle_air", now, foe, 70);
-                } else if (d < 32.0) {
-                    start("vesh.combat.boule", now, foe, 60);
+                if (d < 6.0 + m.getBbWidth() * 0.5) {
+                    start("vesh.combat.morsure_air", now, foe, 25);
+                } else if (roll < 3 && foe.onGround() && d < 28.0 && d > 9.0) {
+                    start("vesh.combat.chasse", now, foe, 100);
+                } else if (d < 20.0 && facing < 70.0F) {
+                    start("vesh.combat.souffle_air", now, foe, 50);
+                } else if (d < 40.0) {
+                    start("vesh.combat.boule", now, foe, 45);
                 }
                 return;
             }
@@ -254,11 +303,16 @@ public final class DrakeBrain {
             float time = t(now);
             float dur = m.species().duration(act);
             boolean flying = m.airborne();
+            if (!flying && foe != null && !act.equals("vesh.combat.queue") && time < 1.6F) {
+                // v2.27.0 - on the ground too it turns to its prey while it strikes (it aimed badly)
+                actYaw = Mth.approachDegrees(actYaw, m.yawTo(foe.position()), 6.0F);
+                m.setLockedYaw(actYaw);
+            }
             if (flying && !act.equals("vesh.combat.chasse")) {
                 // it holds in the air while it strikes
                 m.setDeltaMovement(m.getDeltaMovement().scale(0.85));
                 if (foe != null) {
-                    actYaw = Mth.approachDegrees(actYaw, m.yawTo(foe.position()), 4.0F);
+                    actYaw = Mth.approachDegrees(actYaw, m.yawTo(foe.position()), 8.0F);
                     m.setLockedYaw(actYaw);
                 }
             }
@@ -290,14 +344,18 @@ public final class DrakeBrain {
                 case "vesh.combat.boule" -> {
                     if (time >= 0.80F && done.add(1) && foe != null) {
                         Vec3 mouth = mouth(time, flying);
-                        Vec3 dir = foe.position().add(0, foe.getBbHeight() * 0.5, 0).subtract(mouth).normalize();
+                        // v2.27.0 - aimed where its prey will be (its speed over the flight)
+                        Vec3 aim = foe.position().add(0, foe.getBbHeight() * 0.5, 0);
+                        double flight = aim.distanceTo(mouth) / 1.6;
+                        aim = aim.add(foe.getDeltaMovement().multiply(1, 0, 1).scale(flight));
+                        Vec3 dir = aim.subtract(mouth).normalize();
                         var ball = new dev.behemothmoon.entity.DrakeFireball(dev.behemothmoon.registry.ModEntities.DRAKE_FIREBALL.get(), level);
                         ball.setOwner(m);
                         ball.setPos(mouth.x, mouth.y, mouth.z);
                         ball.xPower = dir.x * 0.12;
                         ball.yPower = dir.y * 0.12;
                         ball.zPower = dir.z * 0.12;
-                        ball.setDeltaMovement(dir.scale(1.2));
+                        ball.setDeltaMovement(dir.scale(1.6));
                         ball.damage = LegionBrain.attack(m) * 0.9F;
                         level.addFreshEntity(ball);
                         m.playKind("fireball");
@@ -352,18 +410,28 @@ public final class DrakeBrain {
             Vec3 mouth = mouth(time, flying);
             Vec3 dir = foe != null ? foe.position().add(0, foe.getBbHeight() * 0.5, 0).subtract(mouth).normalize() : LegionBrain.forward(actYaw);
             Vec3 ahead = LegionBrain.forward(actYaw);
-            if (new Vec3(dir.x, 0, dir.z).normalize().dot(ahead) < Math.cos(Math.toRadians(45))) {
+            if (new Vec3(dir.x, 0, dir.z).normalize().dot(ahead) < Math.cos(Math.toRadians(70))) {
                 dir = new Vec3(ahead.x, -0.35, ahead.z).normalize();
             }
-            double len = 18.0;
+            double len = 20.0;
             var hit = level.clip(new ClipContext(mouth, mouth.add(dir.scale(len)), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, m));
             double reach = hit.getType() == HitResult.Type.MISS ? len : hit.getLocation().distanceTo(mouth);
-            for (double k = 0.5; k < reach; k += 0.6) {
-                Vec3 p = mouth.add(dir.scale(k));
-                double spread = 0.15 + k * 0.12;
-                level.sendParticles(ParticleTypes.FLAME, p.x, p.y, p.z, 2, spread * 0.5, spread * 0.5, spread * 0.5, 0.03);
-                if (k > 6 && m.getRandom().nextInt(4) == 0) {
-                    level.sendParticles(ParticleTypes.LAVA, p.x, p.y, p.z, 1, spread * 0.3, spread * 0.3, spread * 0.3, 0.0);
+            // v2.27.0 - a roaring jet of fire drawn as light: puffs leave the mouth along the jet, swell and redden as they go
+            for (int i = 0; i < 8; i++) {
+                double sp = 1.4 + m.getRandom().nextDouble() * 0.5;
+                Vec3 v = dir.scale(sp).add((m.getRandom().nextDouble() - 0.5) * 0.12, (m.getRandom().nextDouble() - 0.5) * 0.12, (m.getRandom().nextDouble() - 0.5) * 0.12);
+                Vec3 p = mouth.add(dir.scale(m.getRandom().nextDouble() * 1.2));
+                level.sendParticles(dev.behemothmoon.registry.ModParticles.FLAMME_DRAKE.get(), p.x, p.y, p.z, 0, v.x, v.y, v.z, 1.0);
+            }
+            level.sendParticles(dev.behemothmoon.registry.ModParticles.BRAISE.get(), mouth.x, mouth.y, mouth.z, 3, 0.3, 0.3, 0.3, 0.25);
+            if (hit.getType() != HitResult.Type.MISS) {
+                Vec3 p = hit.getLocation();
+                level.sendParticles(dev.behemothmoon.registry.ModParticles.FLAMME_DRAKE.get(), p.x, p.y + 0.3, p.z, 3, 0.6, 0.2, 0.6, 0.05);
+                if (now % 6 == 0 && net.minecraftforge.event.ForgeEventFactory.getMobGriefingEvent(level, m)) {
+                    BlockPos f = BlockPos.containing(p).relative(((net.minecraft.world.phys.BlockHitResult) hit).getDirection());
+                    if (level.isEmptyBlock(f) && net.minecraft.world.level.block.BaseFireBlock.canBePlacedAt(level, f, net.minecraft.core.Direction.UP)) {
+                        level.setBlockAndUpdate(f, net.minecraft.world.level.block.BaseFireBlock.getState(level, f));
+                    }
                 }
             }
             for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(mouth, mouth.add(dir.scale(reach))).inflate(2.5), e -> e != m && foe(e))) {
