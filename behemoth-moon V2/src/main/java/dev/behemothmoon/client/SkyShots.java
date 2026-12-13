@@ -1160,6 +1160,7 @@ public final class SkyShots {
      */
     private static void scarletQuick(Minecraft mc, MinecraftServer server, int[] a) {
         STEPS.add(mc2 -> setTime(mc2, BASE_DAY + 2000));
+        STEPS.add(mc2 -> teleport(mc2, new Vec3(a[0] + 0.5, a[1] + 1, a[2] + 0.5)) ? 100 : 1);
         STEPS.add(mc2 -> {
             server.executeBlocking(() -> {
                 server.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(false, server);
@@ -1261,14 +1262,12 @@ public final class SkyShots {
                 log(String.format("quick drake nests near: %s (search %.0f ms)", nests, (System.nanoTime() - t0) / 1.0e6));
                 if (!nests.isEmpty()) {
                     nest[0] = nests.get(0);
-                    ServerPlayer p = sp(server);
-                    p.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
-                    p.teleportTo(moon, nest[0].getX() + 0.5, nest[0].getY() + 24, nest[0].getZ() + 28.5, 180.0F, 38.0F);
+                    sp(server).setGameMode(net.minecraft.world.level.GameType.CREATIVE);
                 }
             });
             yaw = 180.0F;
             pitch = 38.0F;
-            return nest[0] == null ? 1 : 300;
+            return nest[0] == null ? 1 : teleport(mc2, new Vec3(nest[0].getX() + 0.5, nest[0].getY() + 24, nest[0].getZ() + 28.5)) ? 300 : 1;
         });
         STEPS.add(mc2 -> nest[0] == null ? 1 : shot(mc2, "scarlet_quick_nest"));
         STEPS.add(mc2 -> {
