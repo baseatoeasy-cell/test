@@ -252,6 +252,7 @@ public final class ScarletFauna {
     static final class GolemGoal extends Goal {
         private final BehemoonCreature m;
         private long wakeEnd;
+        private Player waker;
         private long breachStart = -1;
         private final List<BlockPos> breach = new ArrayList<>();
         private long nextBreachCheck;
@@ -318,12 +319,16 @@ public final class ScarletFauna {
                     m.playKind("wake");
                     wakeEnd = now + 46;
                     m.lastSignal = now;
+                    waker = sprinter != null && sprinter.isSprinting() ? sprinter : null;
                 }
                 return;
             }
             if (now < wakeEnd) {
                 if (now == wakeEnd - 1) {
-                    Player p = LegionBrain.seen(m, 16.0F);
+                    // v2.26.0 - the one whose running woke it is its foe (it felt him through the stone), else who it sees
+                    Player p = waker != null && waker.isAlive() && !waker.isCreative() && !waker.isSpectator() && waker.distanceTo(m) < 24.0F ? waker : LegionBrain.seen(m, 16.0F);
+                    waker = null;
+                    LegionBrain.trace("golem awake, foe " + (p != null ? p.getName().getString() : "none"));
                     if (p != null) {
                         m.setTarget(p);
                     } else if (m.signalAt != null) {
@@ -601,7 +606,8 @@ public final class ScarletFauna {
                 }
             }
             for (int i = 0; i < 40; i++) {
-                BlockPos c = m.blockPosition().offset(m.getRandom().nextInt(17) - 8, 0, m.getRandom().nextInt(17) - 8);
+                BlockPos home = m.home != null && m.home.distSqr(m.blockPosition()) < 48 * 48 && i < 25 ? m.home.below(4) : m.blockPosition();
+                BlockPos c = home.offset(m.getRandom().nextInt(17) - 8, 0, m.getRandom().nextInt(17) - 8);
                 for (int dy = 0; dy < 10; dy++) {
                     BlockPos q = c.above(dy);
                     if (!m.level().isLoaded(q)) {
@@ -626,6 +632,9 @@ public final class ScarletFauna {
             m.flying = false;
             m.setDeltaMovement(Vec3.ZERO);
             m.setPos(roost.getX() + 0.5, roost.getY() - 0.40, roost.getZ() + 0.5);
+            if (m.home == null) {
+                m.home = roost.immutable();
+            }
         }
 
         @Override
@@ -772,7 +781,9 @@ public final class ScarletFauna {
         /** A point of open cave air within 14 blocks, rather up (the warm currents rise). */
         private Vec3 air(ServerLevel level) {
             for (int i = 0; i < 16; i++) {
-                BlockPos q = m.blockPosition().offset(m.getRandom().nextInt(29) - 14, m.getRandom().nextInt(9) - 3, m.getRandom().nextInt(29) - 14);
+                // v2.26.0 - the colony flies about its vault, it does not drift away for good
+                BlockPos c = m.home != null && m.home.distSqr(m.blockPosition()) < 48 * 48 ? m.home.below(3) : m.blockPosition();
+                BlockPos q = c.offset(m.getRandom().nextInt(29) - 14, m.getRandom().nextInt(9) - 3, m.getRandom().nextInt(29) - 14);
                 if (level.isLoaded(q) && level.getBlockState(q).isAir() && level.getBlockState(q.above()).isAir() && level.getBlockState(q.below()).isAir()
                         && LegionBrain.clear(level, m.position(), Vec3.atCenterOf(q), m)) {
                     return Vec3.atCenterOf(q);

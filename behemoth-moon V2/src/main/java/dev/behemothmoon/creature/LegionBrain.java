@@ -268,6 +268,9 @@ public final class LegionBrain {
                 return false;
             }
             Player p = seen(m, f(m.baseSpecies().behavior, "detect", 16.0F));
+            if (TRACE && m.swimmer() && m.level().getGameTime() % 40 < 2) {
+                trace(m.baseSpecies().id + " looks: " + (p == null ? "nobody in sight" : p.getName().getString() + " in water " + p.isInWater()));
+            }
             if (p == null || m.swimmer() && !p.isInWater() || ScarletFauna.dormant(m)) {
                 return false;
             }
@@ -1193,15 +1196,18 @@ public final class LegionBrain {
                 return;
             }
             m.motion = null;
-            float reach = 2.0F;
+            // v2.26.0 - it comes within reach of its shortest close blow (the Titan's kick and headbutt, not only its slams)
+            float reach = Float.MAX_VALUE;
             if (b.has("attacks")) {
                 for (JsonElement e : b.getAsJsonArray("attacks")) {
-                    JsonArray r = e.getAsJsonObject().getAsJsonArray("range");
-                    if (r.get(0).getAsFloat() == 0.0F) {
-                        reach = Math.max(reach, r.get(1).getAsFloat() - 0.4F);
+                    JsonObject o = e.getAsJsonObject();
+                    JsonArray r = o.getAsJsonArray("range");
+                    if (r.get(0).getAsFloat() == 0.0F && f(o, "weight", 1.0F) > 0.0F) {
+                        reach = Math.min(reach, r.get(1).getAsFloat() - 0.4F);
                     }
                 }
             }
+            reach = reach == Float.MAX_VALUE ? 2.0F : Math.max(2.0F, reach);
             if (d > reach) {
                 m.fleeing = d > 5.0;
                 if (now >= repath || m.getNavigation().isDone()) {

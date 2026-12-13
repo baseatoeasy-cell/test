@@ -1385,6 +1385,15 @@ public final class SkyShots {
                 log("scarlet tarantula and gecko: gecko tail dropped " + (!g.isEmpty() && (g.get(0).state() & 1) != 0) + ", geckos " + g.size()
                         + ", decoys seen " + CLIPS_SEEN.keySet().stream().filter(k -> k.startsWith("queue_de_gecko")).count()
                         + ", tarantula clips " + CLIPS_SEEN.entrySet().stream().filter(e -> e.getKey().startsWith("tarantule")).map(e -> e.getValue().toString()).toList());
+                // v2.26.0 - the chase depends on the walls the gecko climbs: the defence itself checked with a bite given
+                var t = all(moon, at, 40, "tarantule_des_failles");
+                if (!g.isEmpty() && !t.isEmpty()) {
+                    var gk = g.stream().filter(x -> (x.state() & 1) == 0).findFirst().orElse(g.get(0));
+                    float hp = gk.getHealth();
+                    gk.hurt(moon.damageSources().mobAttack(t.get(0)), 6.0F);
+                    log("scarlet gecko bitten by the tarantula: tail dropped " + ((gk.state() & 1) != 0) + ", health " + hp + " -> " + gk.getHealth()
+                            + ", decoys " + all(moon, at, 40, "queue_de_gecko").size() + ", tarantula now after " + (t.get(0).getTarget() != null ? t.get(0).getTarget().getType().toShortString() : "none"));
+                }
             });
             return 1;
         });
@@ -1624,6 +1633,8 @@ public final class SkyShots {
         });
         STEPS.add(mc2 -> sea[0] == null ? 1 : shot(mc2, "scarlet_mosasaure"));
         STEPS.add(mc2 -> {
+            server.executeBlocking(() -> all(server.getLevel(Behemoon.LEVEL), Vec3.atCenterOf(sea[0]), 30, "mosasaure_des_gouffres").forEach(mo -> log(String.format(
+                    "scarlet mosasaure at %.1f from the player, in water %s, target %s", mo.distanceTo(sp(server)), mo.isInWater(), mo.getTarget() == null ? "none" : mo.getTarget().getType().toShortString()))));
             server.executeBlocking(() -> log("scarlet fight mosasaure: hurt " + HEARD.entrySet().stream().filter(e -> e.getKey().contains("player hurt by")).map(e -> e.getKey().trim() + "=" + e.getValue()).toList()
                     + ", clips " + CLIPS_SEEN.entrySet().stream().filter(e -> e.getKey().startsWith("mosasaure")).map(e -> e.getValue().toString()).findFirst().orElse("[]")));
             listening = false;
