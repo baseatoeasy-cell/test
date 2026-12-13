@@ -1,0 +1,200 @@
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on player: foe true, flat 3.35, dy 0.00, angle 0, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 3.55, dy 0.00, angle 39, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 1.16, dy 0.00, angle 33, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 2.07, dy 0.00, angle 51, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 0.99, dy 0.00, angle 34, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on molosse_de_garde_de_korvath: foe false, flat 3.46, dy 0.00, angle 169, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on player: foe true, flat 3.35, dy 0.00, angle 0, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 3.62, dy 0.00, angle 38, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 1.22, dy 0.00, angle 28, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 2.07, dy 0.00, angle 51, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 0.99, dy 0.00, angle 34, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on molosse_de_garde_de_korvath: foe false, flat 3.46, dy 0.00, angle 169, clear true
+[19:07:22] [Server thread] [INFO] [trace] legionnaire_de_ligne begins taille at 2.33 from player
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on player: foe true, flat 3.35, dy 0.00, angle 0, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 3.72, dy 0.00, angle 37, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 1.26, dy 0.00, angle 26, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 2.07, dy 0.00, angle 51, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 0.99, dy 0.00, angle 34, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on molosse_de_garde_de_korvath: foe false, flat 3.46, dy 0.00, angle 169, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on player: foe true, flat 3.35, dy 0.00, angle 0, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 3.76, dy 0.00, angle 35, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 1.28, dy 0.00, angle 25, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 2.07, dy 0.00, angle 51, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 0.99, dy 0.00, angle 34, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on molosse_de_garde_de_korvath: foe false, flat 3.46, dy 0.00, angle 169, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on player: foe true, flat 3.35, dy 0.00, angle 0, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 3.76, dy 0.00, angle 34, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 1.30, dy 0.00, angle 24, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 2.07, dy 0.00, angle 51, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 0.99, dy 0.00, angle 34, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on molosse_de_garde_de_korvath: foe false, flat 3.46, dy 0.00, angle 169, clear true
+[19:07:22] [Server thread] [INFO] [trace] legionnaire_de_ligne begins taille at 2.34 from player
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on player: foe true, flat 3.35, dy 0.00, angle 0, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 3.77, dy 0.00, angle 33, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 1.30, dy 0.00, angle 24, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 2.07, dy 0.00, angle 51, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 0.99, dy 0.00, angle 34, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on molosse_de_garde_de_korvath: foe false, flat 3.46, dy 0.00, angle 169, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on player: foe true, flat 3.35, dy 0.00, angle 0, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 3.77, dy 0.00, angle 32, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 1.31, dy 0.00, angle 24, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 2.07, dy 0.00, angle 51, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 0.99, dy 0.00, angle 34, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on molosse_de_garde_de_korvath: foe false, flat 3.46, dy 0.00, angle 169, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on player: foe true, flat 3.35, dy 0.00, angle 0, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 3.77, dy 0.00, angle 32, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 1.31, dy 0.00, angle 23, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 2.07, dy 0.00, angle 51, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 0.99, dy 0.00, angle 34, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on molosse_de_garde_de_korvath: foe false, flat 3.46, dy 0.00, angle 169, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on player: foe true, flat 3.35, dy 0.00, angle 0, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 3.77, dy 0.00, angle 32, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 1.31, dy 0.00, angle 23, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 2.07, dy 0.00, angle 51, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 0.99, dy 0.00, angle 34, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on molosse_de_garde_de_korvath: foe false, flat 3.46, dy 0.00, angle 169, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on player: foe true, flat 3.35, dy 0.00, angle 0, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 3.77, dy 0.00, angle 31, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 1.31, dy 0.00, angle 23, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 2.07, dy 0.00, angle 51, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 0.99, dy 0.00, angle 34, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on molosse_de_garde_de_korvath: foe false, flat 3.43, dy 0.00, angle 168, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on player: foe true, flat 3.35, dy 0.00, angle 0, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 3.77, dy 0.00, angle 31, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 1.31, dy 0.00, angle 23, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 2.07, dy 0.00, angle 51, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 0.99, dy 0.00, angle 34, clear true
+[19:07:22] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on molosse_de_garde_de_korvath: foe false, flat 3.39, dy 0.00, angle 166, clear true
+[19:07:23] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on player: foe true, flat 3.35, dy 0.00, angle 0, clear true
+[19:07:23] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 3.77, dy 0.00, angle 31, clear true
+[19:07:23] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 1.31, dy 0.00, angle 23, clear true
+[19:07:23] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 2.07, dy 0.00, angle 51, clear true
+[19:07:23] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 0.99, dy 0.00, angle 34, clear true
+[19:07:23] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on molosse_de_garde_de_korvath: foe false, flat 3.29, dy 0.00, angle 164, clear true
+[19:07:23] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on player: foe true, flat 3.35, dy 0.00, angle 0, clear true
+[19:07:23] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 3.77, dy 0.00, angle 31, clear true
+[19:07:23] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 1.31, dy 0.00, angle 23, clear true
+[19:07:23] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 2.07, dy 0.00, angle 51, clear true
+[19:07:23] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 0.99, dy 0.00, angle 34, clear true
+[19:07:23] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on molosse_de_garde_de_korvath: foe false, flat 3.14, dy 0.00, angle 163, clear true
+[19:07:23] [Server thread] [INFO] [trace] molosse_de_garde_de_korvath begins souffle_gauche at 7.88 from player
+[19:07:23] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on player: foe true, flat 3.35, dy 0.00, angle 0, clear true
+[19:07:23] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 3.77, dy 0.00, angle 31, clear true
+[19:07:23] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 1.31, dy 0.00, angle 23, clear true
+[19:07:23] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 2.07, dy 0.00, angle 51, clear true
+[19:07:23] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 0.99, dy 0.00, angle 34, clear true
+[19:07:23] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on molosse_de_garde_de_korvath: foe false, flat 3.07, dy 0.00, angle 162, clear true
+[19:07:23] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on player: foe true, flat 3.35, dy 0.00, angle 0, clear true
+[19:07:23] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 3.77, dy 0.00, angle 31, clear true
+[19:07:23] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 1.31, dy 0.00, angle 23, clear true
+[19:07:23] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 2.12, dy 0.00, angle 50, clear true
+[19:07:23] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 1.07, dy 0.00, angle 33, clear true
+[19:07:23] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on molosse_de_garde_de_korvath: foe false, flat 3.02, dy 0.00, angle 161, clear true
+[19:07:23] [Server thread] [INFO] [trace] legionnaire_de_ligne strikes taille with its foe at 2.16 (dy 0.00)
+[19:07:23] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.4, arc 100.0, yaw 40, body 40) on player: foe true, flat 1.86, dy 0.00, angle 0, clear true
+[19:07:23] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.4, arc 100.0, yaw 40, body 40) on briseur_ecarlate: foe false, flat 1.16, dy 0.00, angle 138, clear true
+[19:07:23] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.4, arc 100.0, yaw 40, body 40) on legionnaire_de_ligne: foe false, flat 3.07, dy 0.00, angle 37, clear true
+[19:07:23] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.4, arc 100.0, yaw 40, body 40) on legionnaire_de_ligne: foe false, flat 2.21, dy 0.00, angle 70, clear true
+[19:07:23] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.4, arc 100.0, yaw 40, body 40) on legionnaire_de_ligne: foe false, flat 1.12, dy 0.00, angle 84, clear true
+[19:07:23] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.4, arc 100.0, yaw 40, body 40) on molosse_de_garde_de_korvath: foe false, flat 4.45, dy 0.00, angle 168, clear true
+[19:07:23] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on player: foe true, flat 3.35, dy 0.00, angle 0, clear true
+[19:07:23] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 3.77, dy 0.00, angle 31, clear true
+[19:07:23] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 1.31, dy 0.00, angle 23, clear true
+[19:07:23] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 2.20, dy 0.00, angle 48, clear true
+[19:07:23] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 1.19, dy 0.00, angle 33, clear true
+[19:07:23] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on molosse_de_garde_de_korvath: foe false, flat 3.00, dy 0.00, angle 161, clear true
+[19:07:23] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on player: foe true, flat 3.35, dy 0.00, angle 0, clear true
+[19:07:23] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 3.77, dy 0.00, angle 31, clear true
+[19:07:23] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 1.31, dy 0.00, angle 23, clear true
+[19:07:23] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 2.29, dy 0.00, angle 45, clear true
+[19:07:23] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 1.34, dy 0.00, angle 32, clear true
+[19:07:23] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on molosse_de_garde_de_korvath: foe false, flat 2.99, dy 0.00, angle 161, clear true
+[19:07:23] [Server thread] [INFO] [trace] legionnaire_de_ligne begins taille at 2.34 from player
+[19:07:23] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on player: foe true, flat 3.35, dy 0.00, angle 0, clear true
+[19:07:23] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 3.77, dy 0.00, angle 31, clear true
+[19:07:23] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 1.31, dy 0.00, angle 23, clear true
+[19:07:23] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 2.40, dy 0.00, angle 43, clear true
+[19:07:23] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 1.42, dy 0.00, angle 32, clear true
+[19:07:23] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.0, arc 360.0, yaw 21, body 21) on molosse_de_garde_de_korvath: foe false, flat 2.98, dy 0.00, angle 161, clear true
+[19:07:23] [Server thread] [INFO] [trace] legionnaire_de_ligne strikes taille with its foe at 2.20 (dy 0.00)
+[19:07:23] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.4, arc 100.0, yaw -67, body -67) on player: foe true, flat 1.90, dy 0.00, angle 0, clear true
+[19:07:23] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.4, arc 100.0, yaw -67, body -67) on briseur_ecarlate: foe false, flat 3.62, dy 0.00, angle 60, clear true
+[19:07:23] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.4, arc 100.0, yaw -67, body -67) on legionnaire_de_ligne: foe false, flat 3.07, dy 0.00, angle 36, clear true
+[19:07:23] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.4, arc 100.0, yaw -67, body -67) on legionnaire_de_ligne: foe false, flat 1.09, dy 0.00, angle 81, clear true
+[19:07:23] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.4, arc 100.0, yaw -67, body -67) on legionnaire_de_ligne: foe false, flat 1.90, dy 0.00, angle 60, clear true
+[19:07:23] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.4, arc 100.0, yaw -67, body -67) on molosse_de_garde_de_korvath: foe false, flat 7.16, dy 0.00, angle 66, clear true
+[19:07:23] [Server thread] [INFO] [trace] legionnaire_de_ligne begins taille at 2.36 from player
+[19:07:23] [Server thread] [INFO] [trace] legionnaire_de_ligne strikes taille with its foe at 2.23 (dy 0.00)
+[19:07:23] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.4, arc 100.0, yaw -6, body -6) on player: foe true, flat 1.93, dy 0.00, angle 0, clear true
+[19:07:23] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.4, arc 100.0, yaw -6, body -6) on briseur_ecarlate: foe false, flat 1.36, dy 0.00, angle 121, clear true
+[19:07:23] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.4, arc 100.0, yaw -6, body -6) on legionnaire_de_ligne: foe false, flat 1.82, dy 0.00, angle 59, clear true
+[19:07:23] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.4, arc 100.0, yaw -6, body -6) on legionnaire_de_ligne: foe false, flat 1.27, dy 0.00, angle 65, clear true
+[19:07:23] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.4, arc 100.0, yaw -6, body -6) on legionnaire_de_ligne: foe false, flat 0.56, dy 0.00, angle 75, clear true
+[19:07:23] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.4, arc 100.0, yaw -6, body -6) on molosse_de_garde_de_korvath: foe false, flat 4.90, dy 0.00, angle 130, clear true
+[19:07:23] [Server thread] [INFO] [trace] legionnaire_de_ligne begins blocage at 2.16 from player
+[19:07:24] [Server thread] [INFO] [trace] legionnaire_de_ligne strikes taille with its foe at 2.52 (dy 0.31)
+[19:07:24] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.4, arc 100.0, yaw -32, body -32) on player: foe true, flat 2.20, dy 0.31, angle 3, clear true
+[19:07:24] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.4, arc 100.0, yaw -32, body -32) on briseur_ecarlate: foe false, flat 2.34, dy 0.00, angle 89, clear true
+[19:07:24] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.4, arc 100.0, yaw -32, body -32) on legionnaire_de_ligne: foe false, flat 0.88, dy 0.00, angle 72, clear true
+[19:07:24] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.4, arc 100.0, yaw -32, body -32) on legionnaire_de_ligne: foe false, flat 2.13, dy 0.00, angle 53, clear true
+[19:07:24] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.4, arc 100.0, yaw -32, body -32) on legionnaire_de_ligne: foe false, flat 0.56, dy 0.00, angle 78, clear true
+[19:07:24] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.4, arc 100.0, yaw -32, body -32) on molosse_de_garde_de_korvath: foe false, flat 5.83, dy 0.00, angle 100, clear true
+[19:07:24] [Server thread] [INFO] [trace] legionnaire_de_ligne begins blocage at 2.40 from player
+[19:07:24] [Server thread] [INFO] [trace] briseur_ecarlate begins frappe_chargee at 3.59 from player
+[19:07:24] [Server thread] [INFO] [trace] legionnaire_de_ligne begins blocage at 2.58 from player
+[19:07:24] [Server thread] [INFO] [trace] legionnaire_de_ligne begins blocage at 2.52 from player
+[19:07:25] [Server thread] [INFO] [trace] molosse_de_garde_de_korvath begins souffle_droit at 7.96 from player
+[19:07:25] [Server thread] [INFO] [trace] legionnaire_de_ligne begins taille at 2.38 from player
+[19:07:25] [Server thread] [INFO] [trace] legionnaire_de_ligne begins taille at 2.40 from player
+[19:07:26] [Server thread] [INFO] [trace] briseur_ecarlate strikes frappe_chargee with its foe at 3.46 (dy 0.31)
+[19:07:26] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.6, arc 60.0, yaw 21, body 21) on player: foe true, flat 3.15, dy 0.31, angle 1, clear true
+[19:07:26] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.6, arc 60.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 3.47, dy 0.00, angle 38, clear true
+[19:07:26] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.6, arc 60.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 1.06, dy 0.00, angle 33, clear true
+[19:07:26] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.6, arc 60.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 2.24, dy 0.00, angle 47, clear true
+[19:07:26] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.6, arc 60.0, yaw 21, body 21) on legionnaire_de_ligne: foe false, flat 1.23, dy 0.00, angle 46, clear true
+[19:07:26] [Server thread] [INFO] [trace] briseur_ecarlate blow (reach 3.6, arc 60.0, yaw 21, body 21) on molosse_de_garde_de_korvath: foe false, flat 3.40, dy 0.00, angle 165, clear true
+[19:07:26] [Server thread] [INFO] [trace] legionnaire_de_ligne strikes taille with its foe at 2.37 (dy 0.31)
+[19:07:26] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.4, arc 100.0, yaw 43, body 43) on player: foe true, flat 2.05, dy 0.31, angle 0, clear true
+[19:07:26] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.4, arc 100.0, yaw 43, body 43) on briseur_ecarlate: foe false, flat 0.91, dy 0.00, angle 125, clear true
+[19:07:26] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.4, arc 100.0, yaw 43, body 43) on legionnaire_de_ligne: foe false, flat 3.25, dy 0.00, angle 39, clear true
+[19:07:26] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.4, arc 100.0, yaw 43, body 43) on legionnaire_de_ligne: foe false, flat 2.39, dy 0.00, angle 57, clear true
+[19:07:26] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.4, arc 100.0, yaw 43, body 43) on legionnaire_de_ligne: foe false, flat 1.58, dy 0.00, angle 71, clear true
+[19:07:26] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.4, arc 100.0, yaw 43, body 43) on molosse_de_garde_de_korvath: foe false, flat 4.51, dy 0.00, angle 162, clear true
+[19:07:26] [Server thread] [INFO] [trace] legionnaire_de_ligne strikes taille with its foe at 2.40 (dy 0.31)
+[19:07:26] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.4, arc 100.0, yaw -60, body -60) on player: foe true, flat 2.08, dy 0.31, angle 0, clear true
+[19:07:26] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.4, arc 100.0, yaw -60, body -60) on briseur_ecarlate: foe false, flat 3.32, dy 0.00, angle 61, clear true
+[19:07:26] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.4, arc 100.0, yaw -60, body -60) on legionnaire_de_ligne: foe false, flat 3.25, dy 0.00, angle 38, clear true
+[19:07:26] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.4, arc 100.0, yaw -60, body -60) on legionnaire_de_ligne: foe false, flat 0.88, dy 0.00, angle 79, clear true
+[19:07:26] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.4, arc 100.0, yaw -60, body -60) on legionnaire_de_ligne: foe false, flat 1.77, dy 0.00, angle 65, clear true
+[19:07:26] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.4, arc 100.0, yaw -60, body -60) on molosse_de_garde_de_korvath: foe false, flat 7.16, dy 0.00, angle 73, clear true
+[19:07:26] [Server thread] [INFO] [trace] legionnaire_de_ligne begins taille at 2.38 from player
+[19:07:26] [Server thread] [INFO] [trace] legionnaire_de_ligne begins taille at 2.39 from player
+[19:07:26] [Server thread] [INFO] [SkyShots] legion allies after 15 s together: briseur_ecarlate 291/291; legionnaire_de_ligne 152/152; legionnaire_de_ligne 151/151; legionnaire_de_ligne 145/145; legionnaire_de_ligne 154/154; molosse_de_garde_de_korvath 405/405;  player hurt [player hurt by briseur_ecarlate (19.2)=1, player hurt by briseur_ecarlate (25.3)=1, player hurt by briseur_ecarlate (41.1)=1, player hurt by briseur_ecarlate (42.1)=2, player hurt by legionnaire_de_ligne (0.2)=2, player hurt by legionnaire_de_ligne (1.0)=2, player hurt by legionnaire_de_ligne (13.0)=1, player hurt by legionnaire_de_ligne (13.6)=1, player hurt by legionnaire_de_ligne (22.3)=1, player hurt by legionnaire_de_ligne (22.7)=1, player hurt by legionnaire_de_ligne (23.5)=2, player hurt by legionnaire_de_ligne (23.7)=2, player hurt by molosse_de_garde_de_korvath (9.7)=5]
+[19:07:30] [Server thread] [INFO] [SkyShots] legion vigie in sight: alarms [3], legionnaires after the player 3, vigie clip Signal 3.8, player alive true 200
+[19:07:35] [Server thread] [INFO] [SkyShots] legion vigie hidden by a wall: alarms [-1], legionnaires after the player 0, vigie clip Signal 4.0, player alive true 200
+[19:07:35] [Render thread] [INFO] [SkyShots] teleported to -906 108 -854 ok=true
+[19:07:40] [Server thread] [INFO] [SkyShots] legion lava and magma after 5 s: legionnaire_de_ligne on Block{behemothmoon:scarlet_magma} in lava false: 156/156; legionnaire_de_ligne on Block{behemothmoon:scorched_rock} in lava true: 144/144;
+[19:07:40] [Render thread] [INFO] [SkyShots] shot plain_legion_lava.png  sky=0.599 ms/frame over 1785 frames  fps=37  land=scarlet_wastes  dome=color
+[19:07:40] [Render thread] [INFO] [SkyShots] legion sounds: {  hurt briseur_ecarlate by genericKill=1,   hurt legionnaire_de_ligne by genericKill=10,   hurt molosse_de_garde_de_korvath by genericKill=1,   hurt vigie_des_cretes by genericKill=2,   player hurt by briseur_ecarlate (19.2)=1,   player hurt by briseur_ecarlate (25.3)=1,   player hurt by briseur_ecarlate (41.1)=1,   player hurt by briseur_ecarlate (42.1)=2,   player hurt by legionnaire_de_ligne (0.2)=2,   player hurt by legionnaire_de_ligne (1.0)=2,   player hurt by legionnaire_de_ligne (13.0)=1,   player hurt by legionnaire_de_ligne (13.6)=1,   player hurt by legionnaire_de_ligne (22.3)=1,   player hurt by legionnaire_de_ligne (22.7)=1,   player hurt by legionnaire_de_ligne (23.5)=2,   player hurt by legionnaire_de_ligne (23.7)=2,   player hurt by molosse_de_garde_de_korvath (9.7)=5, behemothmoon:creature.briseur_ecarlate.ambient=3, behemothmoon:creature.briseur_ecarlate.death=3, behemothmoon:creature.briseur_ecarlate.fall=2, behemothmoon:creature.briseur_ecarlate.heavy=6, behemothmoon:creature.briseur_ecarlate.hurt=1, behemothmoon:creature.briseur_ecarlate.roar=6, behemothmoon:creature.briseur_ecarlate.step=8, behemothmoon:creature.briseur_ecarlate.swing=8, behemothmoon:creature.legionnaire_de_ligne.ambient=28, behemothmoon:creature.legionnaire_de_ligne.death=26, behemothmoon:creature.legionnaire_de_ligne.fall=16, behemothmoon:creature.legionnaire_de_ligne.hurt=11, behemothmoon:creature.legionnaire_de_ligne.step=50, behemothmoon:creature.legionnaire_de_ligne.swing=38, behemothmoon:creature.molosse_de_garde_de_korvath.alert=2, behemothmoon:creature.molosse_de_garde_de_korvath.ambient=3, behemothmoon:creature.molosse_de_garde_de_korvath.breath=16, behemothmoon:creature.molosse_de_garde_de_korvath.death=3, behemothmoon:creature.molosse_de_garde_de_korvath.hurt=1, behemothmoon:creature.molosse_de_garde_de_korvath.step=2, behemothmoon:creature.vigie_des_cretes.alarm=4, behemothmoon:creature.vigie_des_cretes.ambient=6, behemothmoon:creature.vigie_des_cretes.bell=4, behemothmoon:creature.vigie_des_cretes.death=6, behemothmoon:creature.vigie_des_cretes.hurt=2, behemothmoon:creature.vigie_des_cretes.spot=8, minecraft:block.basalt.step=26, minecraft:entity.player.hurt=24, minecraft:entity.player.hurt_on_fire=8, minecraft:event.raid.horn=2}
+[19:07:40] [Server thread] [INFO] [SkyShots] legion tusker fed: CONSUME CONSUME, calmed true true, leash true, leash a Legionnaire false, rations left 6
+[19:07:46] [Server thread] [INFO] [SkyShots] legion tusker after 6 s by the player: targets [false, false], hurt []
+[19:07:46] [Server thread] [INFO] [SkyShots] legion tusker love: [true, true]
+[19:08:06] [Server thread] [INFO] [SkyShots] legion tusker breeding: adults 2, young 1 (size 1.27, calmed true)
+[19:08:11] [Render thread] [INFO] [SkyShots] done
+[19:08:11] [Render thread] [INFO] Stopping!
+[19:08:11] [Server thread] [INFO] SkyTester lost connection: Disconnected
+[19:08:12] [Server thread] [INFO]  SkyTester left the game
+[19:08:12] [Server thread] [INFO] Stopping singleplayer server as player logged out
+[19:08:12] [Server thread] [INFO] Stopping server
+[19:08:12] [Server thread] [INFO] Saving players
+[19:08:12] [Server thread] [INFO] Saving worlds
+[19:08:13] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:overworld
+[19:08:13] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_nether
+[19:08:13] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_end
+[19:08:13] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/behemothmoon:behemoon
+[19:08:13] [Server thread] [INFO] ThreadedAnvilChunkStorage (skyshots_plain): All chunks are saved
+[19:08:13] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[19:08:13] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[19:08:13] [Server thread] [INFO] ThreadedAnvilChunkStorage (behemoon): All chunks are saved
+[19:08:13] [Server thread] [INFO] ThreadedAnvilChunkStorage: All dimensions are saved

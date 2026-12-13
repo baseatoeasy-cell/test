@@ -1,0 +1,84 @@
+land vale: closest at 672, 100, 640, heart at 763, 100, 731 (reach 128)
+land vale at 763, 78, 731, camera at y=86
+land regolith: closest at 0, 100, 0, heart at 0, 100, 0 (reach 192)
+land regolith at 0, 100, 0, camera at y=69
+land wastes: closest at -832, 100, -768, heart at -923, 100, -859 (reach 128)
+land wastes at -923, 102, -859, camera at y=114
+land sea: closest at -896, 100, -672, heart at -1117, 100, -487 (reach 128)
+land sea at -1117, 63, -487, camera at y=69
+shaders in use: false, dome: color
+legion site -918 104 -858 biome scarlet_wastes
+legion plan: 93 steps
+teleported to -917 104 -857 ok=true
+legion natural +30 s: {legionnaire_de_ligne=4}, patrols 1, player at -918, 104, -858, hurt []
+legion natural +60 s: {legionnaire_de_ligne=8}, patrols 2, player at -918, 104, -858, hurt [player hurt by legionnaire_de_ligne (23.5)=1]
+legion natural +90 s: {legionnaire_de_ligne=8, vigie_des_cretes=1}, patrols 2, player at -909, 97, -854, hurt [player hurt by legionnaire_de_ligne (0.2)=3, player hurt by legionnaire_de_ligne (0.4)=2, player hurt by legionnaire_de_ligne (0.8)=2, player hurt by legionnaire_de_ligne (10.0)=1, player hurt by legionnaire_de_ligne (10.4)=3, player hurt by legionnaire_de_ligne (12.5)=1, player hurt by legionnaire_de_ligne (22.9)=4, player hurt by legionnaire_de_ligne (23.5)=7, player hurt by legionnaire_de_ligne (23.7)=5, player hurt by legionnaire_de_ligne (23.9)=3]
+legion natural +120 s: {legionnaire_de_ligne=8, vigie_des_cretes=1}, patrols 2, player at -899, 95, -856, hurt [player hurt by legionnaire_de_ligne (0.1)=1, player hurt by legionnaire_de_ligne (0.2)=6, player hurt by legionnaire_de_ligne (0.4)=3, player hurt by legionnaire_de_ligne (0.6)=2, player hurt by legionnaire_de_ligne (0.8)=2, player hurt by legionnaire_de_ligne (10.0)=1, player hurt by legionnaire_de_ligne (10.3)=4, player hurt by legionnaire_de_ligne (10.4)=3, player hurt by legionnaire_de_ligne (12.5)=1, player hurt by legionnaire_de_ligne (13.2)=1, player hurt by legionnaire_de_ligne (22.9)=7, player hurt by legionnaire_de_ligne (23.5)=12, player hurt by legionnaire_de_ligne (23.7)=10, player hurt by legionnaire_de_ligne (23.9)=10]
+legion natural shot: vigie_des_cretes at -928, 105, -909 clip Veille
+teleported to -927 108 -915 ok=true
+shot plain_legion_natural.png  sky=0.735 ms/frame over 2698 frames  fps=13  land=scarlet_wastes  dome=color
+legion gallery legionnaire_de_ligne: hp 140, fire immune true, clip garde
+teleported to -939 105 -852 ok=true
+shot plain_legion_legionnaire_de_ligne.png  sky=0.639 ms/frame over 69 frames  fps=16  land=scarlet_wastes  dome=color
+legion gallery briseur_ecarlate: hp 305, fire immune true, clip garde
+teleported to -934 105 -851 ok=true
+shot plain_legion_briseur_ecarlate.png  sky=0.683 ms/frame over 45 frames  fps=24  land=scarlet_wastes  dome=color
+legion gallery cavalier_de_bronze: hp 320, fire immune true, clip Veille
+teleported to -929 106 -850 ok=true
+shot plain_legion_cavalier_de_bronze.png  sky=0.559 ms/frame over 45 frames  fps=24  land=scarlet_wastes  dome=color
+legion gallery vigie_des_cretes: hp 105, fire immune true, clip Veille
+teleported to -924 105 -852 ok=true
+shot plain_legion_vigie_des_cretes.png  sky=0.630 ms/frame over 37 frames  fps=18  land=scarlet_wastes  dome=color
+legion gallery titan_de_korvath: hp 688, fire immune true, clip garde
+teleported to -919 106 -850 ok=true
+shot plain_legion_titan_de_korvath.png  sky=0.646 ms/frame over 36 frames  fps=20  land=scarlet_wastes  dome=color
+legion gallery molosse_de_garde_de_korvath: hp 415, fire immune true, clip garde
+teleported to -914 105 -851 ok=true
+shot plain_legion_molosse_de_garde_de_korvath.png  sky=0.561 ms/frame over 33 frames  fps=16  land=scarlet_wastes  dome=color
+legion gallery tusker: hp 451, fire immune true, clip tusker.repos
+teleported to -909 105 -851 ok=true
+shot plain_legion_tusker.png  sky=0.573 ms/frame over 31 frames  fps=16  land=scarlet_wastes  dome=color
+legion gallery graveur_des_sceaux: hp 240, fire immune true, clip graveur.attente
+teleported to -904 105 -851 ok=true
+shot plain_legion_graveur_des_sceaux.png  sky=0.617 ms/frame over 32 frames  fps=18  land=scarlet_wastes  dome=color
+legion gallery aiguilleur_de_sang: hp 191, fire immune true, clip aiguilleur.attente
+teleported to -899 105 -852 ok=true
+shot plain_legion_aiguilleur_de_sang.png  sky=0.576 ms/frame over 32 frames  fps=18  land=scarlet_wastes  dome=color
+teleported to -917 104 -857 ok=true
+shot plain_legion_fight_legionnaire_de_ligne.png  sky=0.657 ms/frame over 166 frames  fps=36  land=scarlet_wastes  dome=color
+legion fight legionnaire_de_ligne: hurt [player hurt by legionnaire_de_ligne (23.5)=8], clips [chute], at 2.2 from the player
+teleported to -917 104 -857 ok=true
+shot plain_legion_fight_briseur_ecarlate.png  sky=0.606 ms/frame over 924 frames  fps=37  land=scarlet_wastes  dome=color
+legion fight briseur_ecarlate: hurt [player hurt by briseur_ecarlate (23.7)=1, player hurt by briseur_ecarlate (26.3)=3, player hurt by briseur_ecarlate (29.0)=2, player hurt by briseur_ecarlate (42.1)=4], clips [garde, marche, frappe_chargee, marche, taille_courte, marche, tourbillon_360, marche, frappe_chargee, marche, taille_courte, marche, tourbillon_360, marche, frappe_chargee, marche, taille_courte, marche, double_frappe, marche, frappe_chargee], at 3.3 from the player
+teleported to -917 104 -857 ok=true
+shot plain_legion_fight_cavalier_de_bronze.png  sky=0.584 ms/frame over 923 frames  fps=27  land=scarlet_wastes  dome=color
+legion fight cavalier_de_bronze: hurt [player hurt by cavalier_de_bronze (19.2)=4, player hurt by cavalier_de_bronze (32.0)=9], clips [Veille, Galop, Pas, Charge, Pas, coup_de_lance, Pas, estocades, Pas, coup_de_lance, Pas, estocades, Pas, coup_de_lance, Pas, Trot, estocades, Pas, coup_de_lance, Pas, Trot, Charge, Pas, coup_de_lance, Pas, estocades, Pas, coup_de_lance, Pas, Trot, Pas, Charge], at 3.6 from the player
+teleported to -917 104 -857 ok=true
+shot plain_legion_fight_titan_de_korvath.png  sky=0.586 ms/frame over 879 frames  fps=34  land=scarlet_wastes  dome=color
+legion fight titan_de_korvath: hurt [player hurt by titan_de_korvath (15.9)=3, player hurt by titan_de_korvath (26.7)=1, player hurt by titan_de_korvath (42.8)=1, player hurt by titan_de_korvath (43.8)=1, player hurt by titan_de_korvath (47.8)=1, player hurt by titan_de_korvath (51.8)=2], clips [garde, alerte, souffle_feu, garde, marche, double_frappe, marche, coup_de_tete, marche, coup_de_pied, marche, souffle_feu, marche, coup_de_pied, marche, double_frappe, marche, frappe_du_sol, marche, souffle_feu, marche, double_frappe], at 3.3 from the player
+teleported to -917 104 -857 ok=true
+shot plain_legion_fight_molosse_de_garde_de_korvath.png  sky=0.582 ms/frame over 856 frames  fps=33  land=scarlet_wastes  dome=color
+legion fight molosse_de_garde_de_korvath: hurt [player hurt by molosse_de_garde_de_korvath (9.9)=2], clips [garde, alerte, souffle_gauche, garde, souffle_central, garde, souffle_droit, garde, souffle_gauche], at 7.2 from the player
+teleported to -917 104 -857 ok=true
+shot plain_legion_fight_tusker.png  sky=0.589 ms/frame over 352 frames  fps=34  land=scarlet_wastes  dome=color
+legion fight tusker: hurt [player hurt by tusker (31.3)=3, player hurt by tusker (35.2)=3, player hurt by tusker (39.1)=3], clips [tusker.repos, tusker.marche, tusker.charge, tusker.marche, tusker.repos, tusker.charge, tusker.repos, tusker.morsure, tusker.repos, tusker.coup_de_defenses, tusker.repos, tusker.morsure, tusker.repos, tusker.coup_de_defenses, tusker.repos, tusker.morsure, tusker.repos, tusker.coup_de_defenses, tusker.repos, tusker.charge, tusker.repos, tusker.morsure], at 3.4 from the player
+teleported to -917 104 -857 ok=true
+shot plain_legion_fight_graveur_des_sceaux.png  sky=0.588 ms/frame over 831 frames  fps=41  land=scarlet_wastes  dome=color
+legion fight graveur_des_sceaux: hurt [player hurt by graveur_des_sceaux (23.2)=1, player hurt by graveur_des_sceaux (7.5)=3], clips [graveur.attente, graveur.zone, graveur.attente, graveur.rayon, graveur.attente], at 9.7 from the player
+teleported to -917 104 -857 ok=true
+shot plain_legion_fight_aiguilleur_de_sang.png  sky=0.571 ms/frame over 419 frames  fps=40  land=scarlet_wastes  dome=color
+legion aiguilleur blink: moved 6.7 blocks, now 8.0 from the player
+legion fight aiguilleur_de_sang: hurt [player hurt by aiguilleur_de_sang (12.8)=5], clips [aiguilleur.salve, aiguilleur.attente, aiguilleur.salve, aiguilleur.attente, aiguilleur.teleportation, aiguilleur.attente, aiguilleur.salve], at 8.0 from the player
+legion shield: blocked 2/8 from the front, 0/8 from behind
+legion allies after 15 s together: briseur_ecarlate 291/291; legionnaire_de_ligne 152/152; legionnaire_de_ligne 151/151; legionnaire_de_ligne 145/145; legionnaire_de_ligne 154/154; molosse_de_garde_de_korvath 405/405;  player hurt [player hurt by briseur_ecarlate (19.2)=1, player hurt by briseur_ecarlate (25.3)=1, player hurt by briseur_ecarlate (41.1)=1, player hurt by briseur_ecarlate (42.1)=2, player hurt by legionnaire_de_ligne (0.2)=2, player hurt by legionnaire_de_ligne (1.0)=2, player hurt by legionnaire_de_ligne (13.0)=1, player hurt by legionnaire_de_ligne (13.6)=1, player hurt by legionnaire_de_ligne (22.3)=1, player hurt by legionnaire_de_ligne (22.7)=1, player hurt by legionnaire_de_ligne (23.5)=2, player hurt by legionnaire_de_ligne (23.7)=2, player hurt by molosse_de_garde_de_korvath (9.7)=5]
+legion vigie in sight: alarms [3], legionnaires after the player 3, vigie clip Signal 3.8, player alive true 200
+legion vigie hidden by a wall: alarms [-1], legionnaires after the player 0, vigie clip Signal 4.0, player alive true 200
+teleported to -906 108 -854 ok=true
+legion lava and magma after 5 s: legionnaire_de_ligne on Block{behemothmoon:scarlet_magma} in lava false: 156/156; legionnaire_de_ligne on Block{behemothmoon:scorched_rock} in lava true: 144/144; 
+shot plain_legion_lava.png  sky=0.599 ms/frame over 1785 frames  fps=37  land=scarlet_wastes  dome=color
+legion sounds: {  hurt briseur_ecarlate by genericKill=1,   hurt legionnaire_de_ligne by genericKill=10,   hurt molosse_de_garde_de_korvath by genericKill=1,   hurt vigie_des_cretes by genericKill=2,   player hurt by briseur_ecarlate (19.2)=1,   player hurt by briseur_ecarlate (25.3)=1,   player hurt by briseur_ecarlate (41.1)=1,   player hurt by briseur_ecarlate (42.1)=2,   player hurt by legionnaire_de_ligne (0.2)=2,   player hurt by legionnaire_de_ligne (1.0)=2,   player hurt by legionnaire_de_ligne (13.0)=1,   player hurt by legionnaire_de_ligne (13.6)=1,   player hurt by legionnaire_de_ligne (22.3)=1,   player hurt by legionnaire_de_ligne (22.7)=1,   player hurt by legionnaire_de_ligne (23.5)=2,   player hurt by legionnaire_de_ligne (23.7)=2,   player hurt by molosse_de_garde_de_korvath (9.7)=5, behemothmoon:creature.briseur_ecarlate.ambient=3, behemothmoon:creature.briseur_ecarlate.death=3, behemothmoon:creature.briseur_ecarlate.fall=2, behemothmoon:creature.briseur_ecarlate.heavy=6, behemothmoon:creature.briseur_ecarlate.hurt=1, behemothmoon:creature.briseur_ecarlate.roar=6, behemothmoon:creature.briseur_ecarlate.step=8, behemothmoon:creature.briseur_ecarlate.swing=8, behemothmoon:creature.legionnaire_de_ligne.ambient=28, behemothmoon:creature.legionnaire_de_ligne.death=26, behemothmoon:creature.legionnaire_de_ligne.fall=16, behemothmoon:creature.legionnaire_de_ligne.hurt=11, behemothmoon:creature.legionnaire_de_ligne.step=50, behemothmoon:creature.legionnaire_de_ligne.swing=38, behemothmoon:creature.molosse_de_garde_de_korvath.alert=2, behemothmoon:creature.molosse_de_garde_de_korvath.ambient=3, behemothmoon:creature.molosse_de_garde_de_korvath.breath=16, behemothmoon:creature.molosse_de_garde_de_korvath.death=3, behemothmoon:creature.molosse_de_garde_de_korvath.hurt=1, behemothmoon:creature.molosse_de_garde_de_korvath.step=2, behemothmoon:creature.vigie_des_cretes.alarm=4, behemothmoon:creature.vigie_des_cretes.ambient=6, behemothmoon:creature.vigie_des_cretes.bell=4, behemothmoon:creature.vigie_des_cretes.death=6, behemothmoon:creature.vigie_des_cretes.hurt=2, behemothmoon:creature.vigie_des_cretes.spot=8, minecraft:block.basalt.step=26, minecraft:entity.player.hurt=24, minecraft:entity.player.hurt_on_fire=8, minecraft:event.raid.horn=2}
+legion tusker fed: CONSUME CONSUME, calmed true true, leash true, leash a Legionnaire false, rations left 6
+legion tusker after 6 s by the player: targets [false, false], hurt []
+legion tusker love: [true, true]
+legion tusker breeding: adults 2, young 1 (size 1.27, calmed true)
+done
