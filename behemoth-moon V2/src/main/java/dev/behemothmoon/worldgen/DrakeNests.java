@@ -43,39 +43,55 @@ public final class DrakeNests {
     private static BlockPos find(long seed, int cellX, int cellZ, ChunkGenerator gen, RandomState rs, LevelHeightAccessor h) {
         int t = GiantJadeTreeFeature.TERRITORY;
         int x0 = cellX * t, z0 = cellZ * t;
-        int bestX = 0, bestZ = 0, bestY = Integer.MIN_VALUE, count = 0;
-        // coarse: every 24 blocks, 24 from the edges (the nest must stay inside its territory)
-        for (int x = x0 + 24; x < x0 + t - 24; x += 24) {
-            for (int z = z0 + 24; z < z0 + t - 24; z += 24) {
-                int y = gen.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, h, rs);
-                if (gen.getBaseHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, h, rs) != y || !wastes(gen, rs, x, y, z)) {
-                    continue;
-                }
-                count++;
-                // a tie between summits: the seed chooses
-                if (y > bestY || y == bestY && ((seed ^ x * 341873128712L ^ z * 132897987541L) & 1) == 0) {
-                    bestY = y;
-                    bestX = x;
-                    bestZ = z;
+        // v2.27.0 - cheap first: the biome on a grid of 32 blocks (heights only where the wastes are; a column of the
+        // noise costs about a millisecond)
+        java.util.List<int[]> wastes = new java.util.ArrayList<>();
+        for (int x = x0 + 32; x < x0 + t - 24; x += 32) {
+            for (int z = z0 + 32; z < z0 + t - 24; z += 32) {
+                if (wastes(gen, rs, x, 96, z)) {
+                    wastes.add(new int[]{x, z});
                 }
             }
         }
-        if (count < 20) {
-            return null; // too little of the wastes in this territory
+        if (wastes.size() < 12) {
+            return null; // too little of the wastes in this territory (12 of 81 points)
         }
-        // fine: the top of that height
-        int cx = bestX, cz = bestZ;
-        for (int x = cx - 12; x <= cx + 12; x += 3) {
-            for (int z = cz - 12; z <= cz + 12; z += 3) {
-                int y = gen.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, h, rs);
-                if (y > bestY && gen.getBaseHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, h, rs) == y && wastes(gen, rs, x, y, z)) {
-                    bestY = y;
-                    bestX = x;
-                    bestZ = z;
+        int[][] best = new int[3][];
+        for (int[] q : wastes) {
+            int y = gen.getBaseHeight(q[0], q[1], Heightmap.Types.OCEAN_FLOOR_WG, h, rs);
+            int[] c = {q[0], y, q[1]};
+            for (int k = 0; k < 3; k++) {
+                if (best[k] == null || y > best[k][1]) {
+                    System.arraycopy(best, k, best, k + 1, 2 - k);
+                    best[k] = c;
+                    break;
                 }
             }
         }
-        return new BlockPos(bestX, bestY, bestZ);
+        // the summit: around the highest points, the top of that height (dry, still the wastes)
+        for (int[] c : best) {
+            if (c == null) {
+                continue;
+            }
+            int bx = c[0], by = c[1], bz = c[2];
+            for (int x = c[0] - 8; x <= c[0] + 8; x += 4) {
+                for (int z = c[2] - 8; z <= c[2] + 8; z += 4) {
+                    if (x == c[0] && z == c[2]) {
+                        continue;
+                    }
+                    int y = gen.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, h, rs);
+                    if (y > by) {
+                        by = y;
+                        bx = x;
+                        bz = z;
+                    }
+                }
+            }
+            if (gen.getBaseHeight(bx, bz, Heightmap.Types.WORLD_SURFACE_WG, h, rs) == by && wastes(gen, rs, bx, by, bz)) {
+                return new BlockPos(bx, by, bz);
+            }
+        }
+        return null;
     }
 
     /** The nearest nests around a point, nearest first (at most max), searching radius territories around. */

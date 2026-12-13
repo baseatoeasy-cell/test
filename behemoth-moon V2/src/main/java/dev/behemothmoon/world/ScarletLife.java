@@ -363,7 +363,8 @@ public final class ScarletLife {
      * 128 blocks of the player).
      */
     public static int charognards(ServerLevel level, ServerPlayer p, RandomSource r) {
-        if (around(level, p.blockPosition(), "charognard_ecarlate", 128) >= 4 || r.nextInt(2) != 0) {
+        int already = around(level, p.blockPosition(), "charognard_ecarlate", 128);
+        if (already >= 4 || r.nextInt(2) != 0) {
             return 0;
         }
         for (BlockPos site : remains(level, p.blockPosition(), 64, 2)) {
@@ -371,7 +372,7 @@ public final class ScarletLife {
                 continue;
             }
             int n = 0;
-            for (int i = 0, k = 2 + r.nextInt(2); i < k; i++) {
+            for (int i = 0, k = Math.min(2 + r.nextInt(2), 4 - already); i < k; i++) {
                 double a = r.nextDouble() * Math.PI * 2;
                 BlockPos q = site.offset((int) Math.round(Math.cos(a) * 9), 14 + r.nextInt(5), (int) Math.round(Math.sin(a) * 9));
                 BehemoonCreature c = spawn(level, "charognard_ecarlate", q, r.nextFloat() * 360.0F);

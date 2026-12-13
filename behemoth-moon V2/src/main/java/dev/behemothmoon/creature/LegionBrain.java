@@ -865,6 +865,7 @@ public final class LegionBrain {
                 web.setPos(from.x, from.y, from.z);
                 web.setDeltaMovement(dir.scale(speed));
                 level.addFreshEntity(web);
+                trace(m.baseSpecies().id + String.format(" throws a web at %s %.1f away", t.getType().toShortString(), t.distanceTo(m)));
                 level.playSound(null, from.x, from.y, from.z, net.minecraft.sounds.SoundEvents.LLAMA_SPIT, net.minecraft.sounds.SoundSource.HOSTILE, 0.9F, 0.6F);
             }
         }

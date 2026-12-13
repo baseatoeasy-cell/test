@@ -1041,7 +1041,7 @@ NAMES.update({
     "effect.behemothmoon.toile_collante": ("Toile collante", "Sticky Web"),
     "entity.behemothmoon.toile_de_tarantule": ("Toile de tarantule", "Tarantula Web"),
     "behemothmoon.locate.drake.found": ("Nid d'un Drake de Vesh : %s, à %s blocs (%s)", "A Drake of Vesh's nest: %s, %s blocks away (%s)"),
-    "behemothmoon.locate.drake.none": ("Aucun nid à moins de 1 400 blocs.", "No nest within 1,400 blocks."),
+    "behemothmoon.locate.drake.none": ("Aucun nid à moins de 1 000 blocs.", "No nest within 1,000 blocks."),
     "behemothmoon.locate.drake.home": ("le Drake est dans les parages", "the Drake is about"),
     "behemothmoon.locate.drake.away": ("pas de Drake en vue", "no Drake about"),
     "behemothmoon.locate.drake.unknown": ("zone pas encore chargée", "area not loaded yet"),

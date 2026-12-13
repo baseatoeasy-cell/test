@@ -1423,7 +1423,7 @@
   "effect.behemothmoon.toile_collante": "Sticky Web",
   "entity.behemothmoon.toile_de_tarantule": "Tarantula Web",
   "behemothmoon.locate.drake.found": "A Drake of Vesh's nest: %s, %s blocks away (%s)",
-  "behemothmoon.locate.drake.none": "No nest within 1,400 blocks.",
+  "behemothmoon.locate.drake.none": "No nest within 1,000 blocks.",
   "behemothmoon.locate.drake.home": "the Drake is about",
   "behemothmoon.locate.drake.away": "no Drake about",
   "behemothmoon.locate.drake.unknown": "area not loaded yet",

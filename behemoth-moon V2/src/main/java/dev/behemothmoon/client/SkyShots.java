@@ -1154,6 +1154,145 @@ public final class SkyShots {
 
     // ------------------------------------------------------------------ v2.25.1: the scarlet region's wildlife (plan "scarlet")
 
+    /**
+     * v2.27.0 - a short pass (plan scarlet, only=quick): the Tarantula's webs on a player in the open, the Cavalier
+     * after a missed charge, the Drake's nest found by the locate search (its time) and seen from the air.
+     */
+    private static void scarletQuick(Minecraft mc, MinecraftServer server, int[] a) {
+        STEPS.add(mc2 -> setTime(mc2, BASE_DAY + 2000));
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                server.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(false, server);
+                int x = a[0], y = a[1], z = a[2];
+                command(server, String.format("kill @e[type=!player,x=%d,y=%d,z=%d,distance=..140]", x, y, z));
+                for (int dy = 0; dy <= 14; dy += 2) {
+                    command(server, String.format("fill %d %d %d %d %d %d air", x - 24, y + dy, z - 24, x + 24, y + dy + 1, z + 24));
+                }
+                command(server, String.format("fill %d %d %d %d %d %d behemothmoon:scorched_rock", x - 24, y - 2, z - 24, x + 24, y - 1, z + 24));
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                var t = put(moon, "tarantule_des_failles", x + 0.5, y, z - 9.5, 0.0F);
+                ServerPlayer p = sp(server);
+                tank(p);
+                p.teleportTo(moon, x + 0.5, y, z + 0.5, 180.0F, 0.0F);
+                log("quick tarantula placed " + (t != null) + ", player " + p.gameMode.getGameModeForPlayer());
+                if (t != null) {
+                    t.setTarget(p);
+                    t.lastSignal = moon.getGameTime();
+                    t.signalAt = p.position();
+                }
+            });
+            CLIPS_SEEN.clear();
+            watchClips = true;
+            yaw = 180.0F;
+            pitch = 5.0F;
+            return 10;
+        });
+        for (int i = 0; i < 8; i++) {
+            int ii = i;
+            STEPS.add(mc2 -> {
+                server.executeBlocking(() -> {
+                    ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                    ServerPlayer p = sp(server);
+                    var ts = all(moon, new Vec3(a[0], a[1], a[2]), 40, "tarantule_des_failles");
+                    for (var t : ts) {
+                        log(String.format("quick tarantula +%d s: target %s, d %.1f, clip %s, busy %s, noai %s, signal %d ticks ago, player webbed %s",
+                                ii, t.getTarget() == null ? "none" : t.getTarget().getType().toShortString(), t.distanceTo(p), t.clip(), t.busy(), t.isNoAi(),
+                                moon.getGameTime() - t.lastSignal, p.hasEffect(dev.behemothmoon.registry.ModEffects.WEBBED.get())));
+                        // the player walks on the spot: steps it can feel
+                        t.lastSignal = moon.getGameTime();
+                        t.signalAt = p.position();
+                        if (t.getTarget() == null) {
+                            t.setTarget(p);
+                        }
+                    }
+                    if (ts.isEmpty()) {
+                        log("quick tarantula +" + ii + " s: none");
+                    }
+                });
+                return 20;
+            });
+            if (i == 2) {
+                STEPS.add(mc2 -> shot(mc2, "scarlet_quick_tarantula"));
+            }
+        }
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                log("quick tarantula clips " + CLIPS_SEEN.entrySet().stream().filter(e -> e.getKey().startsWith("tarantule")).map(e -> e.getValue().toString()).toList());
+                command(server, String.format("kill @e[type=!player,x=%d,y=%d,z=%d,distance=..60]", a[0], a[1], a[2]));
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                var c = put(moon, "cavalier_de_bronze", a[0] + 0.5, a[1], a[2] - 20.5, 0.0F);
+                ServerPlayer p = sp(server);
+                tank(p);
+                p.removeEffect(dev.behemothmoon.registry.ModEffects.WEBBED.get());
+                p.teleportTo(moon, a[0] + 0.5, a[1], a[2] + 0.5, 180.0F, 0.0F);
+                if (c != null) {
+                    c.setTarget(p);
+                }
+                CAV.clear();
+            });
+            CLIPS_SEEN.clear();
+            HEARD.clear();
+            return 20;
+        });
+        for (int i = 0; i < 15; i++) {
+            STEPS.add(mc2 -> {
+                server.executeBlocking(() -> {
+                    ServerPlayer p = sp(server);
+                    tank(p);
+                    var c = all(server.getLevel(Behemoon.LEVEL), new Vec3(a[0], a[1], a[2]), 60, "cavalier_de_bronze");
+                    CAV.add(c.isEmpty() ? "-" : String.format("%.0f %s", c.get(0).distanceTo(p), c.get(0).clip()));
+                    p.teleportTo(p.serverLevel(), a[0] + 0.5 + (CAV.size() % 2 == 0 ? 4 : -4), a[1], a[2] + 0.5, 180.0F, 0.0F);
+                });
+                return 40;
+            });
+        }
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> log("quick cavalier: every 2 s " + CAV + ", clips "
+                    + CLIPS_SEEN.entrySet().stream().filter(e -> e.getKey().startsWith("cavalier")).map(e -> e.getValue().toString()).findFirst().orElse("[]")
+                    + ", hurt " + HEARD.entrySet().stream().filter(e -> e.getKey().contains("player hurt by")).map(e -> e.getKey().trim() + "=" + e.getValue()).toList()));
+            return 1;
+        });
+        BlockPos[] nest = {null};
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                long t0 = System.nanoTime();
+                var nests = dev.behemothmoon.worldgen.DrakeNests.near(moon.getSeed(), a[0], a[2], 3, 3, moon.getChunkSource().getGenerator(), moon.getChunkSource().randomState(), moon);
+                log(String.format("quick drake nests near: %s (search %.0f ms)", nests, (System.nanoTime() - t0) / 1.0e6));
+                if (!nests.isEmpty()) {
+                    nest[0] = nests.get(0);
+                    ServerPlayer p = sp(server);
+                    p.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+                    p.teleportTo(moon, nest[0].getX() + 0.5, nest[0].getY() + 24, nest[0].getZ() + 28.5, 180.0F, 38.0F);
+                }
+            });
+            yaw = 180.0F;
+            pitch = 38.0F;
+            return nest[0] == null ? 1 : 300;
+        });
+        STEPS.add(mc2 -> nest[0] == null ? 1 : shot(mc2, "scarlet_quick_nest"));
+        STEPS.add(mc2 -> {
+            if (nest[0] != null) {
+                server.executeBlocking(() -> {
+                    ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                    BlockPos c = nest[0];
+                    int logs = 0, chests = 0, remains = 0;
+                    for (BlockPos q : BlockPos.betweenClosed(c.offset(-16, -2, -16), c.offset(16, 6, 16))) {
+                        var st = moon.getBlockState(q);
+                        logs += st.is(dev.behemothmoon.registry.BehemoonBlocks.CHARRED_LOG.get()) ? 1 : 0;
+                        chests += st.is(net.minecraft.world.level.block.Blocks.CHEST) ? 1 : 0;
+                        remains += st.getBlock() instanceof dev.behemothmoon.block.RemainsBlock ? 1 : 0;
+                    }
+                    log("quick drake nest at " + c.toShortString() + ": charred logs " + logs + ", chests " + chests + ", remains " + remains
+                            + ", drakes " + all(moon, Vec3.atCenterOf(c), 128, "drake_de_vesh").size());
+                });
+            }
+            listening = false;
+            watchClips = false;
+            return 1;
+        });
+    }
+
     private static final int[] WEBBED = {0};
     private static final Vec3[] PRIO = {null};
     private static final java.util.List<String> CAV = new java.util.ArrayList<>();
@@ -1248,6 +1387,10 @@ public final class SkyShots {
             }
             log("scarlet site " + x + " " + a[1] + " " + z + ", cave " + cave[0] + ", sea " + sea[0]);
         });
+        if ("quick".equals(System.getProperty("behemothmoon.skyshots.only", ""))) {
+            scarletQuick(mc, server, a);
+            return;
+        }
         // 1. as generated: the surface (90 s), a cave (90 s), the sea (60 s)
         STEPS.add(mc2 -> setTime(mc2, BASE_DAY + 2000));
         Vec3[] spots = {null, null, null};

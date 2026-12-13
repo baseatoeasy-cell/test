@@ -1423,7 +1423,7 @@
   "effect.behemothmoon.toile_collante": "Toile collante",
   "entity.behemothmoon.toile_de_tarantule": "Toile de tarantule",
   "behemothmoon.locate.drake.found": "Nid d'un Drake de Vesh : %s, à %s blocs (%s)",
-  "behemothmoon.locate.drake.none": "Aucun nid à moins de 1 400 blocs.",
+  "behemothmoon.locate.drake.none": "Aucun nid à moins de 1 000 blocs.",
   "behemothmoon.locate.drake.home": "le Drake est dans les parages",
   "behemothmoon.locate.drake.away": "pas de Drake en vue",
   "behemothmoon.locate.drake.unknown": "zone pas encore chargée",
