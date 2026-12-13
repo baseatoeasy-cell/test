@@ -1621,10 +1621,11 @@ public final class SkyShots {
                 while (depth < 40 && moon.getFluidState(w.below(depth + 1)).is(net.minecraft.tags.FluidTags.WATER)) {
                     depth++;
                 }
-                put(moon, "mosasaure_des_gouffres", w.getX() + 0.5, w.getY() - Math.max(4, depth - 2), w.getZ() - 8.5, 0.0F);
+                // v2.26.0 - in the same column of deep water as the tester, below it (aside, the floor may rise)
+                put(moon, "mosasaure_des_gouffres", w.getX() + 0.5, w.getY() - Math.min(depth - 3, 11), w.getZ() + 0.5, 0.0F);
                 ServerPlayer p = sp(server);
                 tank(p);
-                p.teleportTo(moon, w.getX() + 0.5, w.getY() - 2, w.getZ() + 0.5, 180.0F, 20.0F);
+                p.teleportTo(moon, w.getX() + 0.5, w.getY() - 2, w.getZ() + 0.5, 180.0F, 60.0F);
                 log("scarlet sea depth " + depth);
             });
             HEARD.clear();
