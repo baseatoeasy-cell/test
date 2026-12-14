@@ -128,7 +128,7 @@ for x0 in (3.5, 7, 10.5):
 def model(name, elements, extra_tex):
     t = dict(tex)
     t.update(extra_tex)
-    json.dump({"parent": "minecraft:block/block", "textures": t, "elements": elements}, open(os.path.join(M, name + ".json"), "w"), indent=2)
+    json.dump({"parent": "minecraft:block/block", "render_type": "minecraft:cutout", "textures": t, "elements": elements}, open(os.path.join(M, name + ".json"), "w"), indent=2)
 
 
 model("fumoir_de_campagne_eteint", body + grate, {"grille": "behemothmoon:block/fumoir_grille"})
@@ -147,7 +147,7 @@ model("fumoir_porte", door, {})
 # a hook (hangs from the rail at y 13.2; the meat hangs below it)
 hook = [box([7.7, 11.6, 7.05], [8.3, 13.2, 7.55], F), box([7.4, 11.2, 7.05], [8.6, 11.7, 7.55], F)]
 model("fumoir_crochet", hook, {})
-json.dump({"parent": "minecraft:block/block", "textures": dict(tex, grille="behemothmoon:block/fumoir_grille"), "elements": body + grate + door},
+json.dump({"parent": "minecraft:block/block", "render_type": "minecraft:cutout", "textures": dict(tex, grille="behemothmoon:block/fumoir_grille"), "elements": body + grate + door},
           open(os.path.join(I, "fumoir_de_campagne.json"), "w"), indent=2)
 json.dump({"parent": "minecraft:block/block", "textures": dict(tex, grille="behemothmoon:block/fumoir_grille"), "elements": body + grate + door},
           open(os.path.join(M, "fumoir_ferme_apercu.json"), "w"), indent=2)

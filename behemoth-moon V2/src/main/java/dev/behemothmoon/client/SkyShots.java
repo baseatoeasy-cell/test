@@ -1614,6 +1614,101 @@ public final class SkyShots {
         });
     }
 
+    /** v2.28.0 - the Drake's looks: asleep from above, in the air with its shadow; the fumoir closed and open. */
+    private static void scarlet228b(Minecraft mc, MinecraftServer server, int[] a) {
+        int x = a[0], y = a[1], z = a[2];
+        STEPS.add(mc2 -> setTime(mc2, BASE_DAY + 2000));
+        STEPS.add(mc2 -> teleport(mc2, new Vec3(x + 0.5, y + 1, z + 4.5)) ? 100 : 1);
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                server.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(false, server);
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                command(server, String.format("kill @e[type=!player,x=%d,y=%d,z=%d,distance=..160]", x, y, z));
+                for (int dy = 0; dy <= 30; dy += 2) {
+                    command(server, String.format("fill %d %d %d %d %d %d air", x - 30, y + dy, z - 30, x + 30, y + dy + 1, z + 30));
+                }
+                command(server, String.format("fill %d %d %d %d %d %d behemothmoon:scorched_rock", x - 30, y - 2, z - 30, x + 30, y - 1, z + 30));
+                var d = put(moon, "drake_de_vesh", x + 0.5, y, z + 0.5, 90.0F);
+                d.home = d.blockPosition();
+                moon.setDayTime(BASE_DAY + 14000);
+                ServerPlayer p = sp(server);
+                p.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+                p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.NIGHT_VISION, 20 * 600, 0, false, false));
+                p.teleportTo(moon, x + 0.5, y + 9, z + 17.5, 180.0F, 28.0F);
+            });
+            yaw = 180.0F;
+            pitch = 28.0F;
+            return 260;
+        });
+        STEPS.add(mc2 -> shot(mc2, "scarlet_q228b_drake_sleep"));
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                moon.setDayTime(BASE_DAY + 4000);
+                for (var d : all(moon, new Vec3(x, y, z), 40, "drake_de_vesh")) {
+                    d.setNoAi(true);
+                    d.setAirborne(true);
+                    d.setNoGravity(true);
+                    d.setPos(x + 0.5, y + 9, z + 0.5);
+                }
+                sp(server).teleportTo(moon, x + 30.5, y + 6, z + 0.5, 90.0F, 6.0F);
+            });
+            yaw = 90.0F;
+            pitch = 6.0F;
+            return 60;
+        });
+        STEPS.add(mc2 -> shot(mc2, "scarlet_q228b_drake_air"));
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> sp(server).teleportTo(server.getLevel(Behemoon.LEVEL), x + 0.5, y + 34, z + 16.5, 180.0F, 62.0F));
+            yaw = 180.0F;
+            pitch = 62.0F;
+            return 40;
+        });
+        STEPS.add(mc2 -> shot(mc2, "scarlet_q228b_drake_shadow"));
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                for (var d : all(moon, new Vec3(x, y, z), 60, "drake_de_vesh")) {
+                    d.setNoAi(false);
+                    d.setPos(x + 0.5, y, z + 0.5);
+                    d.setAirborne(false);
+                    d.setNoGravity(false);
+                }
+                sp(server).teleportTo(moon, x + 0.5, y + 4, z + 14.5, 180.0F, 12.0F);
+            });
+            yaw = 180.0F;
+            pitch = 12.0F;
+            return 60;
+        });
+        STEPS.add(mc2 -> shot(mc2, "scarlet_q228b_drake_ground"));
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                command(server, String.format("kill @e[type=!player,x=%d,y=%d,z=%d,distance=..160]", x, y, z));
+                command(server, String.format("setblock %d %d %d behemothmoon:fumoir_de_campagne[facing=south]", x, y, z));
+                command(server, String.format("setblock %d %d %d behemothmoon:fumoir_de_campagne[facing=south]", x + 2, y, z));
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                if (moon.getBlockEntity(new BlockPos(x + 2, y, z)) instanceof dev.behemothmoon.farm.Fumoir.FumoirEntity be) {
+                    net.minecraft.world.item.Item[] raw = {dev.behemothmoon.registry.ScarletFarm.TUSKER_CRU.get(), net.minecraft.world.item.Items.BEEF,
+                            net.minecraft.world.item.Items.PORKCHOP, net.minecraft.world.item.Items.COD, net.minecraft.world.item.Items.SALMON};
+                    for (int i = 0; i < 5; i++) {
+                        be.setItem(i, new net.minecraft.world.item.ItemStack(raw[i], 4));
+                    }
+                    be.setItem(dev.behemothmoon.farm.Fumoir.FUEL, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.COAL, 2));
+                    be.toggleDoor();
+                }
+                sp(server).teleportTo(moon, x + 1.5, y + 1.2, z + 3.2, 180.0F, 22.0F);
+            });
+            yaw = 180.0F;
+            pitch = 22.0F;
+            return 120;
+        });
+        STEPS.add(mc2 -> shot(mc2, "scarlet_q228b_fumoirs"));
+        STEPS.add(mc2 -> {
+            listening = false;
+            return 1;
+        });
+    }
+
     private static Vec3 LegionBrain_forward(float yaw) {
         double r = Math.toRadians(yaw);
         return new Vec3(-Math.sin(r), 0, Math.cos(r));
@@ -1717,6 +1812,10 @@ public final class SkyShots {
         });
         if ("quick".equals(System.getProperty("behemothmoon.skyshots.only", ""))) {
             scarletQuick(mc, server, a);
+            return;
+        }
+        if ("q228b".equals(System.getProperty("behemothmoon.skyshots.only", ""))) {
+            scarlet228b(mc, server, a);
             return;
         }
         if ("q228".equals(System.getProperty("behemothmoon.skyshots.only", ""))) {

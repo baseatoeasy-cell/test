@@ -138,8 +138,10 @@ public final class Fumoir {
             net.minecraft.core.Direction f = state.getValue(FACING);
             // the chimney sits toward the back, (8, 21, 10) in the model facing north
             double bx = -f.getStepX() * 0.125, bz = -f.getStepZ() * 0.125;
-            level.addAlwaysVisibleParticle(net.minecraft.core.particles.ParticleTypes.CAMPFIRE_COSY_SMOKE, true,
-                    pos.getX() + 0.5 + bx, pos.getY() + 1.35, pos.getZ() + 0.5 + bz, 0.0, 0.04, 0.0);
+            if (r.nextInt(3) == 0) {
+                level.addParticle(net.minecraft.core.particles.ParticleTypes.CAMPFIRE_COSY_SMOKE,
+                        pos.getX() + 0.5 + bx, pos.getY() + 1.35, pos.getZ() + 0.5 + bz, 0.0, 0.03, 0.0);
+            }
             double fx = pos.getX() + 0.5 + f.getStepX() * 0.52, fz = pos.getZ() + 0.5 + f.getStepZ() * 0.52;
             if (r.nextInt(3) == 0) {
                 double side = (r.nextDouble() - 0.5) * 0.6;

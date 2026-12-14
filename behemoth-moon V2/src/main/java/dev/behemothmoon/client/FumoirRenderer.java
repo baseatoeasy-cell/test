@@ -65,7 +65,7 @@ public class FumoirRenderer implements BlockEntityRenderer<Fumoir.FumoirEntity> 
                 continue;
             }
             float done = be.done[i];
-            float tint = 1.0F - 0.5F * done; // the meat darkens as it smokes
+            float tint = 1.0F - 0.38F * done; // the meat darkens as it smokes (to a smoked brown, not black)
             ps.pushPose();
             ps.translate(x, 9.4F / 16.0F, 7.3F / 16.0F);
             // it sways a little, each its own way
