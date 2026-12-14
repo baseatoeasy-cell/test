@@ -1273,6 +1273,7 @@ public final class ScarletFauna {
         private final BehemoonCreature m;
         private int mode; // 0 basking, 1 to the water, 2 in the water, 3 back to the shore
         private long until;
+        private long shoreAt;
         private Vec3 to;
 
         ShoreGoal(BehemoonCreature m) {
@@ -1371,6 +1372,7 @@ public final class ScarletFauna {
                         to = shore(level);
                         if (to != null) {
                             mode = 3;
+                            shoreAt = now;
                             m.getNavigation().moveTo(to.x, to.y, to.z, m.walkModifier());
                         } else {
                             until = now + 400;
@@ -1382,9 +1384,12 @@ public final class ScarletFauna {
                         // the front feet then the back ones on the bank (sheet)
                         m.perform(0, m.getYRot(), "prionosuchus.sortie_eau");
                         mode = 0;
-                    } else if (m.getNavigation().isDone()) {
+                        until = now + 400 + m.getRandom().nextInt(600);
+                    } else if (m.getNavigation().isDone() || now - shoreAt > 200) {
+                        // v2.28.0 - no way up there in 10 s: it swims off and tries another bank later
+                        m.getNavigation().stop();
                         mode = 2;
-                        until = now + 200;
+                        until = now + 300 + m.getRandom().nextInt(300);
                     }
                 }
                 default -> {
@@ -1415,7 +1420,9 @@ public final class ScarletFauna {
                 BlockPos q = new BlockPos(x, level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z), z);
                 if (LegionBrain.dry(level, q) && Math.abs(q.getY() - m.getY()) < 5) {
                     for (Direction d : Direction.Plane.HORIZONTAL) {
-                        if (level.getFluidState(q.relative(d).below()).is(net.minecraft.tags.FluidTags.WATER)) {
+                        // v2.28.0 - a low bank: the water's surface right at its foot (no wall to climb)
+                        if (level.getFluidState(q.relative(d).below()).is(net.minecraft.tags.FluidTags.WATER)
+                                && !level.getFluidState(q.relative(d)).is(net.minecraft.tags.FluidTags.WATER)) {
                             return Vec3.atBottomCenterOf(q);
                         }
                     }

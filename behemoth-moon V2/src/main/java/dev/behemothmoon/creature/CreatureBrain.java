@@ -531,7 +531,8 @@ public final class CreatureBrain {
                 return false;
             }
             JsonObject beh = m.species().behavior;
-            int interval = beh.has("wander_interval") ? beh.get("wander_interval").getAsInt() : 120;
+            int interval = beh.has("wander_interval") ? beh.get("wander_interval").getAsInt()
+                    : beh.has("cruise") ? beh.getAsJsonObject("cruise").get("interval").getAsInt() : 120;
             if (night(m.level()) && beh.has("rests_at_night")) {
                 interval *= 4;
             }
@@ -552,6 +553,24 @@ public final class CreatureBrain {
         private Vec3 target() {
             Level l = m.level();
             String id = m.baseSpecies().id;
+            if (m.swimmer() && m.species().behavior.has("cruise")) {
+                // v2.28.0 (Alexandre: the Mosasaure stayed still, half in the sea floor) - a great swimmer cruises far,
+                // in open water: clear of the floor and under the surface
+                JsonObject c = m.species().behavior.getAsJsonObject("cruise");
+                int range = c.get("range").getAsInt(), floor = c.get("floor").getAsInt();
+                for (int i = 0; i < 24; i++) {
+                    double a = m.getRandom().nextDouble() * Math.PI * 2, r = range * (0.5 + 0.5 * m.getRandom().nextDouble());
+                    BlockPos p = BlockPos.containing(m.getX() + Math.cos(a) * r, m.getY() + m.getRandom().nextInt(9) - 4, m.getZ() + Math.sin(a) * r);
+                    boolean open = true;
+                    for (int k = -floor; k <= 2 && open; k++) {
+                        open = l.getFluidState(p.above(k)).is(net.minecraft.tags.FluidTags.WATER);
+                    }
+                    if (open) {
+                        return Vec3.atCenterOf(p);
+                    }
+                }
+                return null;
+            }
             if (m.swimmer()) {
                 boolean bank = id.equals("deux_rames");
                 for (int i = 0; i < 16; i++) {

@@ -39,7 +39,9 @@ public class TarantulaWeb extends Projectile {
         super.tick();
         Vec3 motion = getDeltaMovement();
         if (level().isClientSide()) {
-            level().addParticle(WEB, getX(), getY(), getZ(), motion.x * 0.1, motion.y * 0.1, motion.z * 0.1);
+            if (tickCount % 3 == 0) {
+                level().addParticle(WEB, getX(), getY(), getZ(), motion.x * 0.1, motion.y * 0.1, motion.z * 0.1);
+            }
             if (tickCount % 2 == 0) {
                 level().addParticle(ParticleTypes.WHITE_ASH, getX(), getY(), getZ(), 0, 0, 0);
             }

@@ -48,7 +48,7 @@ public final class ClientSetup {
         event.registerEntityRenderer(ModEntities.CRESCENT_CART.get(), CrescentCartRenderer::new);
         event.registerEntityRenderer(ModEntities.ASTRAL_BOLT.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
         event.registerEntityRenderer(ModEntities.BLOOD_NEEDLE.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
-        event.registerEntityRenderer(ModEntities.TARANTULA_WEB.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
+        event.registerEntityRenderer(ModEntities.TARANTULA_WEB.get(), TarantulaWebRenderer::new);
         event.registerEntityRenderer(ModEntities.DRAKE_FIREBALL.get(), ctx -> new net.minecraft.client.renderer.entity.ThrownItemRenderer<>(ctx, 3.0F, true));
         event.registerEntityRenderer(dev.behemothmoon.registry.MoonSets.BOAT.get(), c -> new MoonBoatRenderer(c, false));
         event.registerEntityRenderer(dev.behemothmoon.registry.MoonSets.CHEST_BOAT.get(), c -> new MoonBoatRenderer(c, true));
@@ -56,6 +56,7 @@ public final class ClientSetup {
         event.registerBlockEntityRenderer(dev.behemothmoon.registry.MoonSets.HANGING_SIGN_ENTITY.get(), net.minecraft.client.renderer.blockentity.HangingSignRenderer::new);
         event.registerBlockEntityRenderer(dev.behemothmoon.registry.MoonSets.CHEST_ENTITY.get(), MoonChestRenderer::new);
         event.registerBlockEntityRenderer(ModBlocks.SELENIAN_ALTAR_ENTITY.get(), SelenianAltarRenderer::new);
+        event.registerBlockEntityRenderer(dev.behemothmoon.registry.ScarletFarm.FUMOIR_BE.get(), FumoirRenderer::new); // v2.28.0
     }
 
     @SubscribeEvent
@@ -176,6 +177,13 @@ public final class ClientSetup {
         } catch (RuntimeException | IllegalAccessException e) {
             return null;
         }
+    }
+
+    /** v2.28.0 - the Fumoir's door and hooks, drawn by its renderer: baked with the others. */
+    @SubscribeEvent
+    public static void onAdditionalModels(net.minecraftforge.client.event.ModelEvent.RegisterAdditional event) {
+        event.register(FumoirRenderer.DOOR);
+        event.register(FumoirRenderer.HOOK);
     }
 
     /** v2.25.1 - the fumoir's recipes in the smoker's recipe book tab (no unknown category in the log). */

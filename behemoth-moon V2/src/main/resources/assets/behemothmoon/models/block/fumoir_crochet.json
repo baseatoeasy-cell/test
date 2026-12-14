@@ -1,0 +1,150 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "planches": "behemothmoon:block/fumoir_planches",
+    "fer": "behemothmoon:block/fumoir_fer",
+    "cuivre": "behemothmoon:block/fumoir_cuivre",
+    "pierre": "behemothmoon:block/fumoir_pierre",
+    "suie": "behemothmoon:block/fumoir_suie",
+    "grill": "behemothmoon:block/fumoir_grill",
+    "particle": "behemothmoon:block/fumoir_planches"
+  },
+  "elements": [
+    {
+      "from": [
+        7.7,
+        11.6,
+        7.05
+      ],
+      "to": [
+        8.3,
+        13.2,
+        7.55
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fer",
+          "uv": [
+            7.7,
+            2.8000000000000007,
+            8.3,
+            4.4
+          ]
+        },
+        "south": {
+          "texture": "#fer",
+          "uv": [
+            7.7,
+            2.8000000000000007,
+            8.3,
+            4.4
+          ]
+        },
+        "east": {
+          "texture": "#fer",
+          "uv": [
+            7.05,
+            2.8000000000000007,
+            7.55,
+            4.4
+          ]
+        },
+        "west": {
+          "texture": "#fer",
+          "uv": [
+            7.05,
+            2.8000000000000007,
+            7.55,
+            4.4
+          ]
+        },
+        "up": {
+          "texture": "#fer",
+          "uv": [
+            7.7,
+            7.05,
+            8.3,
+            7.55
+          ]
+        },
+        "down": {
+          "texture": "#fer",
+          "uv": [
+            7.7,
+            7.05,
+            8.3,
+            7.55
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7.4,
+        11.2,
+        7.05
+      ],
+      "to": [
+        8.6,
+        11.7,
+        7.55
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fer",
+          "uv": [
+            7.4,
+            4.300000000000001,
+            8.6,
+            4.800000000000001
+          ]
+        },
+        "south": {
+          "texture": "#fer",
+          "uv": [
+            7.4,
+            4.300000000000001,
+            8.6,
+            4.800000000000001
+          ]
+        },
+        "east": {
+          "texture": "#fer",
+          "uv": [
+            7.05,
+            4.300000000000001,
+            7.55,
+            4.800000000000001
+          ]
+        },
+        "west": {
+          "texture": "#fer",
+          "uv": [
+            7.05,
+            4.300000000000001,
+            7.55,
+            4.800000000000001
+          ]
+        },
+        "up": {
+          "texture": "#fer",
+          "uv": [
+            7.4,
+            7.05,
+            8.6,
+            7.55
+          ]
+        },
+        "down": {
+          "texture": "#fer",
+          "uv": [
+            7.4,
+            7.05,
+            8.6,
+            7.55
+          ]
+        }
+      }
+    }
+  ]
+}

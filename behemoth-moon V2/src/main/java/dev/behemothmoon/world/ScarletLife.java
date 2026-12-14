@@ -125,6 +125,12 @@ public final class ScarletLife {
         if (!level.isLoaded(q) || !level.getBiome(q).is(Behemoon.SCARLET_WASTES) || !LegionBrain.dry(level, q)) {
             return null;
         }
+        // v2.28.0 (Alexandre: a Fauchecendre on top of a charred trunk) - the ground itself, never a trunk or a plant
+        var under = level.getBlockState(q.below());
+        if (under.is(net.minecraft.tags.BlockTags.LOGS) || under.is(net.minecraft.tags.BlockTags.LEAVES) || under.is(net.minecraft.tags.BlockTags.PLANKS)
+                || !under.isCollisionShapeFullBlock(level, q.below())) {
+            return null;
+        }
         return q;
     }
 

@@ -38,6 +38,8 @@ public class BehemoonCreature extends PathfinderMob {
     private static final EntityDataAccessor<Float> BODY_PITCH = SynchedEntityData.defineId(BehemoonCreature.class, EntityDataSerializers.FLOAT);
     /** v2.25.1 - state bits drawn by the client: 1 the Gecko without its tail, 2 a Detritivore buried, 4 a Lava Golem asleep. */
     private static final EntityDataAccessor<Integer> STATE = SynchedEntityData.defineId(BehemoonCreature.class, EntityDataSerializers.INT);
+    /** v2.28.0 - on a wall (the Tarantula climbs as a spider): the renderer stands its body up against it. */
+    private static final EntityDataAccessor<Boolean> CLIMBING = SynchedEntityData.defineId(BehemoonCreature.class, EntityDataSerializers.BOOLEAN);
 
     private CreatureSpecies base;
     private CreatureSpecies species;
@@ -229,6 +231,16 @@ public class BehemoonCreature extends PathfinderMob {
         entityData.define(BABY, false);
         entityData.define(BODY_PITCH, 0.0F);
         entityData.define(STATE, 0);
+        entityData.define(CLIMBING, false);
+    }
+
+    public boolean climbing() {
+        return entityData.get(CLIMBING);
+    }
+
+    /** v2.28.0 - climbs the walls it runs into, as a spider does (the Gecko, the Tarantula). */
+    public boolean climber() {
+        return baseSpecies().behavior.has("gecko") || baseSpecies().behavior.has("climber");
     }
 
     public float bodyPitch() {
@@ -257,8 +269,8 @@ public class BehemoonCreature extends PathfinderMob {
             setPathfindingMalus(net.minecraft.world.level.pathfinder.BlockPathTypes.WATER, 0.0F);
             return new net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation(this, level);
         }
-        if (baseSpecies().behavior.has("gecko")) {
-            // v2.25.1 - the Gecko climbs the walls like a spider
+        if (baseSpecies().behavior.has("gecko") || baseSpecies().behavior.has("climber")) {
+            // v2.25.1 - the Gecko climbs the walls like a spider (v2.28.0: the Tarantula too)
             return new net.minecraft.world.entity.ai.navigation.WallClimberNavigation(this, level);
         }
         if ("amphibious".equals(move)) {
@@ -354,6 +366,12 @@ public class BehemoonCreature extends PathfinderMob {
             moveRelative(getSpeed(), input);
             move(net.minecraft.world.entity.MoverType.SELF, getDeltaMovement());
             setDeltaMovement(getDeltaMovement().scale(0.9));
+            // v2.28.0 (Alexandre: a Prionosuchus could not get back up a bank) - against a bank, it heaves itself up
+            // and out, as the Overworld's creatures do in water
+            if (horizontalCollision && isFree(getDeltaMovement().x, 1.2, getDeltaMovement().z)
+                    && (!navigation.isDone() || input.lengthSqr() > 1.0E-4)) {
+                setDeltaMovement(getDeltaMovement().x, 0.42, getDeltaMovement().z);
+            }
             return;
         }
         if (isEffectiveAi() && swimmer() && isInWater()) {
@@ -425,8 +443,11 @@ public class BehemoonCreature extends PathfinderMob {
     /** The Plieur climbs the jade trunks it walks into. */
     @Override
     public boolean onClimbable() {
-        if (("glide".equals(baseSpecies().move()) || baseSpecies().behavior.has("gecko")) && horizontalCollision) {
+        if (("glide".equals(baseSpecies().move()) || climber()) && horizontalCollision) {
             return true;
+        }
+        if (climber() && climbing()) {
+            return true; // the client knows it climbs too (no jitter)
         }
         return super.onClimbable();
     }
@@ -503,6 +524,7 @@ public class BehemoonCreature extends PathfinderMob {
     }
 
     private int lastSwim = -1000;
+    private int lastDive = -1000;
 
     @Override
     protected void playSwimSound(float volume) {
@@ -933,8 +955,16 @@ public class BehemoonCreature extends PathfinderMob {
                     play(seq.get(1).getAsString(), false);
                 }
             }
+            if (climber()) {
+                boolean c = horizontalCollision && !isInWater();
+                if (c != climbing()) {
+                    entityData.set(CLIMBING, c);
+                }
+            }
             boolean inWater = isInWater();
-            if (inWater && !wasInWater && sp.behavior.has("dive") && !busy() && tickCount > 20) {
+            if (inWater && !wasInWater && sp.behavior.has("dive") && !busy() && tickCount > 20 && tickCount - lastDive > 200) {
+                // v2.28.0 (Alexandre: a Prionosuchus stuck at a bank splashed without end) - at most every 10 s
+                lastDive = tickCount;
                 play(sp.behavior.get("dive").getAsString(), false); // Fendecume: plongee as it goes in
             }
             wasInWater = inWater;

@@ -836,3 +836,100 @@ def tarantule(path):
                                          (1.60, wave1, "smooth"), (2.00, up, "smooth"), (2.40, g, "in")], 2.40)
     A.save(r)
     return r
+
+
+# ------------------------------------------------------------------ v2.28.0 - GLB edits: a lift of the whole model, glowing eyes
+
+def lift(r, dy, node="root"):
+    """Raises the whole model by dy (blocks): the root's translation, in every clip and at rest."""
+    import struct as _st
+    j = r.j
+    ni = r.names.index(node)
+    nd = j["nodes"][ni]
+    t = nd.get("translation", [0.0, 0.0, 0.0])
+    nd["translation"] = [t[0], t[1] + dy, t[2]]
+    done = set()
+    for an in j.get("animations", []):
+        for ch in an["channels"]:
+            if ch["target"].get("node") == ni and ch["target"]["path"] == "translation":
+                acc = an["samplers"][ch["sampler"]]["output"]
+                if acc in done:
+                    continue
+                done.add(acc)
+                a = j["accessors"][acc]
+                bv = j["bufferViews"][a["bufferView"]]
+                off = bv.get("byteOffset", 0) + a.get("byteOffset", 0)
+                stride = bv.get("byteStride", 12)
+                for k in range(a["count"]):
+                    o = off + k * stride + 4
+                    y = _st.unpack_from("<f", r.bin, o)[0]
+                    _st.pack_into("<f", r.bin, o, y + dy)
+
+
+def glow_eyes(r, meshes, color, base_tint=None, core=None):
+    """
+    Makes the named meshes glow (Alexandre 14/12: the Mosasaure's eyes a bright scarlet): their triangles in the atlas
+    are painted in an emissive texture (black elsewhere: nothing else glows), added to the material, and tinted in the
+    colour texture too.
+    """
+    import io
+    import numpy as np
+    from PIL import Image, ImageDraw
+    import glb_preview as gp
+    j = r.j
+    mat = j["materials"][0]
+    base_tex = mat["pbrMetallicRoughness"]["baseColorTexture"]["index"]
+    img_i = j["textures"][base_tex]["source"]
+    bv = j["bufferViews"][j["images"][img_i]["bufferView"]]
+    data = bytes(r.bin[bv.get("byteOffset", 0):bv.get("byteOffset", 0) + bv["byteLength"]])
+    base = Image.open(io.BytesIO(data)).convert("RGBA")
+    W, H = base.size
+    mask = Image.new("L", (W, H), 0)
+    dr = ImageDraw.Draw(mask)
+    names = [m.get("name") for m in j["meshes"]]
+    for name in meshes:
+        mi = names.index(name)
+        for pr in j["meshes"][mi]["primitives"]:
+            uv = gp.acc(j, bytes(r.bin), pr["attributes"]["TEXCOORD_0"])
+            idx = gp.acc(j, bytes(r.bin), pr["indices"]).reshape(-1) if "indices" in pr else np.arange(len(uv))
+            for t in range(0, len(idx), 3):
+                pts = [(float(uv[int(i)][0]) * W, float(uv[int(i)][1]) * H) for i in idx[t:t + 3]]
+                dr.polygon(pts, fill=255)
+    mask = mask.point(lambda v: 255 if v > 0 else 0)
+    emi = Image.new("RGBA", (W, H), (0, 0, 0, 255))
+    glow = Image.new("RGBA", (W, H), tuple(color) + (255,))
+    emi.paste(glow, (0, 0), mask)
+    if base_tint is not None:
+        base.paste(Image.new("RGBA", (W, H), tuple(base_tint) + (255,)), (0, 0), mask)
+    if core is not None:
+        for name, c in core.items():
+            pass
+    def add_image(im):
+        buf = io.BytesIO()
+        im.save(buf, "PNG")
+        b = buf.getvalue()
+        while len(r.bin) % 4:
+            r.bin.append(0)
+        j["bufferViews"].append({"buffer": 0, "byteOffset": len(r.bin), "byteLength": len(b)})
+        r.bin.extend(b)
+        return len(j["bufferViews"]) - 1
+    j["images"][img_i]["bufferView"] = add_image(base)
+    j["images"].append({"bufferView": add_image(emi), "mimeType": "image/png", "name": "glow"})
+    tex = {"source": len(j["images"]) - 1}
+    if "sampler" in j["textures"][base_tex]:
+        tex["sampler"] = j["textures"][base_tex]["sampler"]
+    j["textures"].append(tex)
+    for m in j["materials"]:
+        m["emissiveTexture"] = {"index": len(j["textures"]) - 1}
+        m["emissiveFactor"] = [1.0, 1.0, 1.0]
+    return int(np.array(mask).astype(bool).sum())
+
+
+def mosasaure(path):
+    """v2.28.0 - its eyes glow a bright scarlet; its body is lifted 1.3 blocks (it sank half into the sea floor)."""
+    r = A.Rig(path)
+    lift(r, 1.3)
+    n = glow_eyes(r, ["Iris cuivre D", "Iris cuivre G", "Reflet D", "Reflet G"], (255, 36, 24), base_tint=(214, 22, 16))
+    print("mosasaure eyes:", n, "texels")
+    A.save(r)
+    return r
