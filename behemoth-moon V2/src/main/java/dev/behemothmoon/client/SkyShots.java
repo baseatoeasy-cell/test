@@ -1999,6 +1999,100 @@ public final class SkyShots {
         STEPS.add(mc2 -> shot(mc2, "scarlet_q229_phare_nuit"));
     }
 
+    private static void scarlet229b(Minecraft mc, MinecraftServer server, int[] a) {
+        int x = a[0], y = a[1], z = a[2];
+        BlockPos tr = new BlockPos(x - 6, y, z + 6), si = new BlockPos(x + 6, y, z + 6);
+        STEPS.add(mc2 -> setTime(mc2, BASE_DAY + 2000));
+        STEPS.add(mc2 -> teleport(mc2, new Vec3(x + 0.5, y + 1, z + 6.5)) ? 100 : 1);
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                server.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(false, server);
+                command(server, String.format("kill @e[type=!player,x=%d,y=%d,z=%d,distance=..160]", x, y, z));
+                for (int dy = 0; dy <= 12; dy += 2) {
+                    command(server, String.format("fill %d %d %d %d %d %d air", x - 16, y + dy, z - 4, x + 16, y + dy + 1, z + 24));
+                }
+                command(server, String.format("fill %d %d %d %d %d %d behemothmoon:scorched_rock", x - 16, y - 3, z - 4, x + 16, y - 1, z + 24));
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                ServerPlayer p = sp(server);
+                p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+                p.setInvulnerable(true);
+                command(server, String.format("setblock %d %d %d behemothmoon:abreuvoir[facing=south]", tr.getX(), y, tr.getZ()));
+                command(server, String.format("setblock %d %d %d behemothmoon:sismographe[facing=south]", si.getX(), y, si.getZ()));
+                p.teleportTo(moon, x + 0.5, y, z + 12.5, 180.0F, 20.0F);
+                useOn(p, tr, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.WATER_BUCKET));
+                var v = put(moon, "valcorne", tr.getX() - 3.5, y, tr.getZ() + 0.5, 90.0F);
+                v.setVariant(0);
+                v.applySpeciesAttributes();
+                v.domestic = true;
+                var g = put(moon, "lava_golem", si.getX() + 10.5, y, si.getZ() + 0.5, 90.0F);
+                g.setNoAi(true);
+                // the fires and the anvils, for a closer look
+                command(server, String.format("setblock %d %d %d behemothmoon:feu_val[facing=south]", x - 2, y, z));
+                command(server, String.format("setblock %d %d %d behemothmoon:feu_croissants[facing=south]", x, y, z));
+                command(server, String.format("setblock %d %d %d behemothmoon:feu_legion[facing=south]", x + 2, y, z));
+                useOn(p, new BlockPos(x - 2, y, z), new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.CHICKEN, 6));
+                for (int i = 0; i < 5; i++) {
+                    useOn(p, new BlockPos(x - 2, y, z), new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.CHICKEN));
+                    useOn(p, new BlockPos(x, y, z), new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.COD));
+                }
+                for (int i = 0; i < 8; i++) {
+                    useOn(p, new BlockPos(x + 2, y, z), new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.BEEF));
+                }
+                String[] kinds = {"enclume_selenite", "enclume_argent_lunaire", "enclume_sanguinite", "enclume_heliorite"};
+                for (int i = 0; i < 4; i++) {
+                    command(server, String.format("setblock %d %d %d behemothmoon:%s[facing=west,usure=%d]", x - 3 + i * 2, y, z + 3, kinds[i], i == 1 ? 2 : 0));
+                }
+                p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, net.minecraft.world.item.ItemStack.EMPTY);
+            });
+            return 100;
+        });
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                long now = moon.getGameTime();
+                for (var v : moon.getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class, new net.minecraft.world.phys.AABB(tr).inflate(20),
+                        e -> e.baseSpecies().id.equals("valcorne"))) {
+                    log("q229b valcorne domestic " + v.domestic + " drinking for " + (v.drinkUntil - now) + " ticks, " + String.format("%.1f", Math.sqrt(v.distanceToSqr(Vec3.atCenterOf(tr))))
+                            + " from the trough, young " + v.isBaby());
+                    v.mueNext = now;
+                }
+                if (moon.getBlockEntity(si) instanceof dev.behemothmoon.camp.Seismograph.SeismographEntity be) {
+                    log("q229b seismograph, golem 10 blocks: " + moon.getBlockState(si) + " signal " + be.signal + " (expected about 12), lamp side "
+                            + moon.getSignal(si.east(), net.minecraft.core.Direction.EAST));
+                }
+            });
+            return 30;
+        });
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                if (moon.getBlockEntity(tr) instanceof dev.behemothmoon.camp.Trough.TroughEntity t) {
+                    log("q229b trough after the moult: quarters " + t.quarters + ", strands " + t.strands + ", strands on the ground "
+                            + moon.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(tr).inflate(16)).size());
+                }
+                sp(server).teleportTo(moon, x + 0.5, y + 2.2, z + 3.2, 180.0F, 42.0F);
+            });
+            yaw = 180.0F;
+            pitch = 42.0F;
+            return 40;
+        });
+        STEPS.add(mc2 -> shot(mc2, "scarlet_q229b_feux"));
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> sp(server).teleportTo(server.getLevel(Behemoon.LEVEL), x + 0.5, y + 1.6, z + 6.5, 180.0F, 24.0F));
+            yaw = 180.0F;
+            pitch = 24.0F;
+            return 30;
+        });
+        STEPS.add(mc2 -> shot(mc2, "scarlet_q229b_enclumes"));
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> sp(server).teleportTo(server.getLevel(Behemoon.LEVEL), tr.getX() + 0.5, y + 1.8, tr.getZ() + 3.0, 180.0F, 35.0F));
+            yaw = 180.0F;
+            pitch = 35.0F;
+            return 30;
+        });
+        STEPS.add(mc2 -> shot(mc2, "scarlet_q229b_abreuvoir"));
+    }
+
     private static void scarlet228b(Minecraft mc, MinecraftServer server, int[] a) {
         int x = a[0], y = a[1], z = a[2];
         STEPS.add(mc2 -> setTime(mc2, BASE_DAY + 2000));
@@ -2209,6 +2303,10 @@ public final class SkyShots {
         }
         if ("q229".equals(System.getProperty("behemothmoon.skyshots.only", ""))) {
             scarlet229(mc, server, a);
+            return;
+        }
+        if ("q229b".equals(System.getProperty("behemothmoon.skyshots.only", ""))) {
+            scarlet229b(mc, server, a);
             return;
         }
         if ("q228".equals(System.getProperty("behemothmoon.skyshots.only", ""))) {
