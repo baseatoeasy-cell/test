@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BBB",
+    " U ",
+    "UUU"
+  ],
+  "key": {
+    "B": {
+      "item": "behemothmoon:selenite_block"
+    },
+    "U": {
+      "item": "behemothmoon:selenite_gem"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:enclume_selenite",
+    "count": 1
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BBB",
+    " U ",
+    "UUU"
+  ],
+  "key": {
+    "B": {
+      "item": "behemothmoon:lunar_silver_block"
+    },
+    "U": {
+      "item": "behemothmoon:lunar_silver_ingot"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:enclume_argent_lunaire",
+    "count": 1
+  }
+}

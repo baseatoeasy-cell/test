@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "HHH",
+    "AhB",
+    "hCh"
+  ],
+  "key": {
+    "H": {
+      "item": "behemothmoon:heliorite_block"
+    },
+    "h": {
+      "item": "behemothmoon:heliorite"
+    },
+    "A": {
+      "item": "behemothmoon:enclume_selenite"
+    },
+    "B": {
+      "item": "behemothmoon:enclume_argent_lunaire"
+    },
+    "C": {
+      "item": "behemothmoon:enclume_sanguinite"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:enclume_heliorite",
+    "count": 1
+  }
+}

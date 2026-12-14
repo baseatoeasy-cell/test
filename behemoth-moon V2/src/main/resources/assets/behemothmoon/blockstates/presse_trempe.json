@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "behemothmoon:block/presse_trempe"
+    },
+    "facing=east": {
+      "model": "behemothmoon:block/presse_trempe",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "behemothmoon:block/presse_trempe",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "behemothmoon:block/presse_trempe",
+      "y": 270
+    }
+  }
+}

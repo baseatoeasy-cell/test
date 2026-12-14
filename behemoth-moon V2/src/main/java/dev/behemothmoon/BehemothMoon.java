@@ -63,6 +63,10 @@ public final class BehemothMoon {
         dev.behemothmoon.registry.ScarletFarm.ITEMS.register(modBus);
         dev.behemothmoon.registry.ScarletFarm.BLOCK_ENTITIES.register(modBus);
         dev.behemothmoon.registry.ScarletFarm.MENUS.register(modBus);
+        dev.behemothmoon.registry.CampFarm.BLOCKS.register(modBus); // v2.29.0: the end-game workshops
+        dev.behemothmoon.registry.CampFarm.ITEMS.register(modBus);
+        dev.behemothmoon.registry.CampFarm.BLOCK_ENTITIES.register(modBus);
+        dev.behemothmoon.registry.CampFarm.MENUS.register(modBus);
         dev.behemothmoon.registry.ScarletFarm.RECIPE_TYPES.register(modBus);
         dev.behemothmoon.registry.ScarletFarm.SERIALIZERS.register(modBus);
         dev.behemothmoon.registry.ScarletFarm.POIS.register(modBus); // v2.27.0: the remains

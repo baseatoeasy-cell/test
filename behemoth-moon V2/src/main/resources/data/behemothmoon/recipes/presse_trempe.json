@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BPB",
+    "CSC",
+    "BSB"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:basalt"
+    },
+    "P": {
+      "item": "minecraft:piston"
+    },
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "S": {
+      "item": "behemothmoon:sanguinite_ingot"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:presse_trempe",
+    "count": 1
+  }
+}

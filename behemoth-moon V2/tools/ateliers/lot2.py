@@ -105,6 +105,12 @@ for y in range(16):
     for x in range(16):
         im.putpixel((x, y), jit((90, 88, 96), 3) if (y + x // 4) % 3 else jit((50, 48, 54), 2))
 save(im, "camp_vis")
+im = bevel(fill((206, 206, 220), 4), (246, 246, 255, 255), (120, 120, 140, 255))
+for x in range(16):
+    for y in range(16):
+        if 3.2 < math.hypot(x - 7.5, y - 7.5) < 5.2 and math.hypot(x - 9.5, y - 6.5) > 4.2:
+            im.putpixel((x, y), (60, 50, 90, 255))
+save(im, "camp_embleme_croissant")
 
 # ---------------------------------------------------------------- models
 CP = "behemothmoon:block/crescent_planks"
@@ -115,21 +121,22 @@ model("abreuvoir", {"pierre": "behemothmoon:block/camp_pierre_val", "eau": "behe
       [box([0, 0, 2], [16, 2, 14], "#pierre"), box([0, 2, 2], [16, 8, 4], "#pierre"), box([0, 2, 12], [16, 8, 14], "#pierre"),
        box([0, 2, 4], [2, 8, 12], "#pierre"), box([14, 2, 4], [16, 8, 12], "#pierre"), box([2, 2, 4], [14, 6.5, 12], "#eau"),
        box([6.5, 3, 1.6], [9.5, 6, 2], "#gemme"), box([0, 7.5, 2], [5, 8.3, 4.5], "#mousse"), box([11, 7.5, 11.5], [16, 8.3, 14], "#mousse"),
-       box([0.5, 8, 6], [2.5, 12, 10], "#corne"), box([-0.5, 12, 6.5], [1.5, 15, 9.5], "#corne"), box([0, 15, 7], [1.5, 17, 9], "#corne"),
-       box([13.5, 8, 6], [15.5, 12, 10], "#corne"), box([14.5, 12, 6.5], [16.5, 15, 9.5], "#corne"), box([14.5, 15, 7], [16, 17, 9], "#corne")])
+       box([0.5, 8, 6.5], [2.5, 10.5, 9.5], "#corne"), box([-0.5, 10, 7], [1.5, 12.5, 9], "#corne"), box([-1.5, 12, 7.2], [0.5, 14.5, 8.8], "#corne"), box([-1.5, 14.5, 7.5], [-0.2, 16.5, 8.5], "#corne"), box([-1, 16.5, 7.7], [0, 18, 8.3], "#corne"), box([13.5, 8, 6.5], [15.5, 10.5, 9.5], "#corne"), box([14.5, 10, 7], [16.5, 12.5, 9], "#corne"), box([15.5, 12, 7.2], [17.5, 14.5, 8.8], "#corne"), box([16.2, 14.5, 7.5], [17.5, 16.5, 8.5], "#corne"), box([16, 16.5, 7.7], [17, 18, 8.3], "#corne")])
 # the mist lighthouse (two blocks high): a frame of crescent wood on a silver-cornered plinth, a violet lantern, a roof,
 # a crescent on top, banners with crescents
 ph = [box([1, 0, 1], [15, 2, 15], "#planches"), box([0.5, 0, 0.5], [3, 2.5, 3], "#argent"), box([13, 0, 0.5], [15.5, 2.5, 3], "#argent"),
       box([0.5, 0, 13], [3, 2.5, 15.5], "#argent"), box([13, 0, 13], [15.5, 2.5, 15.5], "#argent"),
-      box([3, 2, 3], [5, 18, 5], "#bois"), box([11, 2, 3], [13, 18, 5], "#bois"), box([3, 2, 11], [5, 18, 13], "#bois"), box([11, 2, 11], [13, 18, 13], "#bois"),
-      box([3, 9, 3], [13, 10, 13], "#planches"), box([2.5, 17.5, 2.5], [13.5, 19, 13.5], "#argent"),
-      box([4, 19, 4], [12, 25, 12], "#lanterne"), box([2, 25, 2], [14, 26.5, 14], "#planches"), box([4, 26.5, 4], [12, 28, 12], "#planches"),
-      box([6.5, 28, 7.5], [9.5, 29, 8.5], "#argent"), box([6, 29, 7.5], [7.5, 32, 8.5], "#argent"), box([7.5, 31, 7.5], [9.5, 32, 8.5], "#argent"),
-      {"from": [5, 10, 2.9], "to": [11, 17, 2.9], "faces": {"north": {"texture": "#banniere", "uv": [0, 0, 16, 16]}, "south": {"texture": "#banniere", "uv": [0, 0, 16, 16]}}},
-      {"from": [5, 10, 13.1], "to": [11, 17, 13.1], "faces": {"north": {"texture": "#banniere", "uv": [0, 0, 16, 16]}, "south": {"texture": "#banniere", "uv": [0, 0, 16, 16]}}}]
-for f in ph[11:12]:
-    for d in f["faces"].values():
-        d["forge_data"] = {"block_light": 15, "sky_light": 15}
+      box([2.5, 2, 2.5], [4.5, 14, 4.5], "#bois"), box([11.5, 2, 2.5], [13.5, 14, 4.5], "#bois"), box([2.5, 2, 11.5], [4.5, 14, 13.5], "#bois"), box([11.5, 2, 11.5], [13.5, 14, 13.5], "#bois"),
+      box([4.5, 2, 4.5], [11.5, 13.5, 11.5], "#planches"), box([2, 13.5, 2], [14, 15, 14], "#argent"),
+      box([3.5, 15, 3.5], [12.5, 21, 12.5], "#lanterne"),
+      box([3, 15, 3], [4, 21, 4], "#argent"), box([12, 15, 3], [13, 21, 4], "#argent"), box([3, 15, 12], [4, 21, 13], "#argent"), box([12, 15, 12], [13, 21, 13], "#argent"),
+      box([1, 21, 1], [15, 22.5, 15], "#planches"), box([3, 22.5, 3], [13, 24, 13], "#planches"), box([5.5, 24, 5.5], [10.5, 25.5, 10.5], "#planches"),
+      box([0, 22, 0], [2, 23.5, 2], "#argent"), box([14, 22, 0], [16, 23.5, 2], "#argent"), box([0, 22, 14], [2, 23.5, 16], "#argent"), box([14, 22, 14], [16, 23.5, 16], "#argent"),
+      box([7, 25.5, 7.5], [9, 26.5, 8.5], "#argent"), box([6, 26.5, 7.5], [7.5, 30.5, 8.5], "#argent"), box([7.5, 29.5, 7.5], [9.5, 31, 8.5], "#argent"), box([7.5, 26, 7.5], [9, 27.5, 8.5], "#argent"),
+      {"from": [5, 4, 2.4], "to": [11, 12.5, 2.4], "faces": {"north": {"texture": "#banniere", "uv": [0, 0, 16, 16]}, "south": {"texture": "#banniere", "uv": [0, 0, 16, 16]}}},
+      {"from": [5, 4, 13.6], "to": [11, 12.5, 13.6], "faces": {"north": {"texture": "#banniere", "uv": [0, 0, 16, 16]}, "south": {"texture": "#banniere", "uv": [0, 0, 16, 16]}}}]
+for d in ph[11]["faces"].values():
+    d["forge_data"] = {"block_light": 15, "sky_light": 15}
 model("phare", {"planches": CP, "bois": CL, "argent": "behemothmoon:block/camp_argent", "lanterne": "behemothmoon:block/camp_lanterne",
                 "banniere": "behemothmoon:block/camp_banniere"}, ph)
 # the basalt seismograph: a basalt case on copper feet, its brass dial in front, three red crystals in brass sockets
@@ -160,24 +167,27 @@ model("metier_jade", {"bois": "behemothmoon:block/camp_bois_val", "fils": "behem
 # the islands' drying rack: two A-legs of crescent wood, a beam with three cords (the fish are its renderer's), a tray
 se = [box([0.5, 0, 6.5], [3, 16, 9.5], "#bois"), box([13, 0, 6.5], [15.5, 16, 9.5], "#bois"),
       box([-0.5, 0, 3], [3.5, 2, 13], "#planches"), box([12.5, 0, 3], [16.5, 2, 13], "#planches"),
-      box([0.5, 14, 7], [15.5, 16, 9], "#planches"), box([0, 13.5, 6.2], [3.5, 16.5, 9.8], "#argent"), box([12.5, 13.5, 6.2], [16, 16.5, 9.8], "#argent"),
+      box([0.5, 14, 7], [15.5, 16, 9], "#planches"), box([0, 13, 6], [3.5, 16.5, 10], "#embleme"), box([12.5, 13, 6], [16, 16.5, 10], "#embleme"), box([0.5, 4, 6.2], [3, 5, 9.8], "#argent"), box([13, 4, 6.2], [15.5, 5, 9.8], "#argent"),
       box([3, 1, 4], [13, 3, 12], "#planches"), box([3.5, 3, 4.5], [12.5, 3.5, 11.5], "#sel")]
 for x0 in (4.5, 7.5, 10.5):
     se.append(box([x0, 11, 7.7], [x0 + 0.5, 14, 8.3], "#corde"))
-model("sechoir", {"bois": CL, "planches": CP, "argent": "behemothmoon:block/camp_argent", "sel": "behemothmoon:block/camp_sel_blanc",
+model("sechoir", {"bois": CL, "planches": CP, "argent": "behemothmoon:block/camp_argent", "sel": "behemothmoon:block/camp_sel_blanc", "embleme": "behemothmoon:block/camp_embleme_croissant",
                   "corde": "behemothmoon:block/camp_fils"}, se)
 # the tempering press: a basalt frame with brass corners, red banners, the hot plate on its anvil-bed; the screw and its
 # head come down at the end of each cycle (renderer); here at rest
 pr = [box([0, 0, 0], [16, 3, 16], "#basalte"), box([0.5, 3, 0.5], [3.5, 15, 3.5], "#basalte"), box([12.5, 3, 0.5], [15.5, 15, 3.5], "#basalte"),
       box([0.5, 3, 12.5], [3.5, 15, 15.5], "#basalte"), box([12.5, 3, 12.5], [15.5, 15, 15.5], "#basalte"), box([0, 14, 0], [16, 16, 16], "#basalte"),
       box([4, 3, 4], [12, 5, 12], "#laiton"), box([5, 5, 5], [11, 6.5, 11], "#plaque"),
-      box([6.5, 16, 6.5], [9.5, 19, 9.5], "#vis"), box([2, 19, 7], [14, 20.5, 9], "#laiton"), box([6, 19, 6], [10, 21, 10], "#laiton"),
       {"from": [4, 6, 3.4], "to": [12, 13, 3.4], "faces": {"north": {"texture": "#banniere", "uv": [4, 0, 12, 16]}}},
       {"from": [4, 6, 12.6], "to": [12, 13, 12.6], "faces": {"south": {"texture": "#banniere", "uv": [4, 0, 12, 16]}}}]
 for x0, z0 in ((0, 0), (13, 0), (0, 13), (13, 13)):
     pr.append(box([x0, 0, z0], [x0 + 3, 3.5, z0 + 3], "#cuivre"))
 for d in pr[7]["faces"].values():
     d["forge_data"] = {"block_light": 15, "sky_light": 15}
+# the screw, its bar, its cap and the ram under the frame: the renderer turns it and brings it down 4/16 on the plate
+model("presse_trempe_vis", {"laiton": "behemothmoon:block/camp_laiton", "vis": "behemothmoon:block/camp_vis", "cuivre": "behemothmoon:block/camp_cuivre"},
+      [box([6.5, 12, 6.5], [9.5, 21, 9.5], "#vis"), box([1.5, 19, 7], [14.5, 20.5, 9], "#laiton"), box([0, 18.7, 6.6], [2, 20.8, 9.4], "#cuivre"),
+       box([14, 18.7, 6.6], [16, 20.8, 9.4], "#cuivre"), box([6, 19, 6], [10, 21.5, 10], "#laiton"), box([5, 10.5, 5], [11, 12, 11], "#laiton")])
 model("presse_trempe", {"basalte": "behemothmoon:block/camp_basalte", "laiton": "behemothmoon:block/camp_laiton", "plaque": "behemothmoon:block/camp_plaque_rouge",
                         "vis": "behemothmoon:block/camp_vis", "banniere": "behemothmoon:block/camp_banniere_rouge", "cuivre": "behemothmoon:block/camp_cuivre"}, pr)
 print("lot 2 drawn")

@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "behemothmoon:enclume_argent_lunaire",
+          "functions": [
+            {
+              "function": "minecraft:copy_state",
+              "block": "behemothmoon:enclume_argent_lunaire",
+              "properties": [
+                "usure"
+              ],
+              "conditions": [
+                {
+                  "condition": "minecraft:inverted",
+                  "term": {
+                    "condition": "minecraft:block_state_property",
+                    "block": "behemothmoon:enclume_argent_lunaire",
+                    "properties": {
+                      "usure": "0"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    }
+  ]
+}

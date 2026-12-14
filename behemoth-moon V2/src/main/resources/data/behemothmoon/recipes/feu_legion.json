@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "SCS",
+    "LLL"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:stick"
+    },
+    "C": {
+      "item": "behemothmoon:sanguinite_ingot"
+    },
+    "L": {
+      "item": "behemothmoon:charred_log"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:feu_legion",
+    "count": 1
+  }
+}

@@ -1237,15 +1237,142 @@ for _k, _fr, _en in (
     _a, _b = JEI[_k]
     JEI[_k] = (_a + _fr, _b + _en)
 
+# ---- v2.29.0 - the end-game workshops (Alexandre's zip Behemoon-Ateliers-Claude, boards 01-02), lot 1: the three regional
+# fires, the four regional anvils (the Eclipsy anvil became the Heliorite anvil, 14/12), the tempering press, its plates
+NAMES.update({
+    "block.behemothmoon.feu_val": ("Feu du Val", "Vale Fire"),
+    "block.behemothmoon.feu_croissants": ("Feu des Croissants", "Crescents' Fire"),
+    "block.behemothmoon.feu_legion": ("Feu de la Légion", "Legion Fire"),
+    "block.behemothmoon.enclume_selenite": ("Enclume de sélénite", "Selenite Anvil"),
+    "block.behemothmoon.enclume_argent_lunaire": ("Enclume d'argent lunaire", "Lunar Silver Anvil"),
+    "block.behemothmoon.enclume_sanguinite": ("Enclume de sanguinite", "Sanguinite Anvil"),
+    "block.behemothmoon.enclume_heliorite": ("Enclume d'héliorite", "Heliorite Anvil"),
+    "block.behemothmoon.presse_trempe": ("Presse de trempe", "Tempering Press"),
+    "item.behemothmoon.ecaille_de_vesh": ("Écaille de Vesh", "Vesh Scale"),
+    "item.behemothmoon.coeur_de_lava_golem": ("Cœur de Lava Golem", "Lava Golem Heart"),
+    "item.behemothmoon.fragment_de_basalte": ("Fragment de basalte", "Basalt Fragment"),
+    "item.behemothmoon.plaque_trempe_1": ("Plaque de sanguinite comprimée", "Compressed Sanguinite Plate"),
+    "item.behemothmoon.plaque_trempe_2": ("Plaque de sanguinite renforcée", "Reinforced Sanguinite Plate"),
+    "item.behemothmoon.plaque_trempe_3": ("Plaque au cœur volcanique", "Volcanic Heart Plate"),
+    "item.behemothmoon.plaque_trempe_4": ("Plaque d'héliorite", "Heliorite Plate"),
+    "behemothmoon.feu.plein": ("Réserve pleine : %s / %s repas", "Store full: %s / %s meals"),
+    "behemothmoon.feu.charge": ("Feu chargé : %s / %s repas", "Fire charged: %s / %s meals"),
+    "behemothmoon.feu.complet": ("Plus de place sur le feu", "No room left on the fire"),
+    "behemothmoon.feu.etat": ("Charge : %s / %s repas · %s en cuisson", "Charge: %s / %s meals · %s cooking"),
+    "behemothmoon.feu.marque.val": ("Cuit au feu du Val : Régénération II 10 s", "Cooked on a Vale fire: Regeneration II 10 s"),
+    "behemothmoon.feu.marque.croissants": ("Cuit au feu des Croissants : Vision nocturne et Respiration aquatique 3 min", "Cooked on a Crescents' fire: Night Vision and Water Breathing 3 min"),
+    "behemothmoon.feu.marque.legion": ("Cuit au feu de la Légion : Résistance au feu 3 min", "Cooked on a Legion fire: Fire Resistance 3 min"),
+    "behemothmoon.feu.info.val": ("6 places, deux fois plus vite · Régénération I à 8 blocs hors combat · chargé au pollen de jade", "6 places, twice as fast · Regeneration I within 8 blocks out of combat · charged with jade pollen"),
+    "behemothmoon.feu.info.croissants": ("6 places, deux fois plus vite · Vision nocturne à 10 blocs · chargé à l'argent lunaire", "6 places, twice as fast · Night Vision within 10 blocks · charged with lunar silver"),
+    "behemothmoon.feu.info.legion": ("8 places, quatre fois plus vite · Résistance au feu à 8 blocs · chargé à la sanguinite", "8 places, four times as fast · Fire Resistance within 8 blocks · charged with sanguinite"),
+    "behemothmoon.enclume.selenite": ("Moitié des niveaux et des matériaux · renommer seul gratuit · dure 3 fois plus", "Half the levels and materials · renaming alone free · lasts 3 times longer"),
+    "behemothmoon.enclume.argent": ("1 lingot d'argent lunaire remet la pénalité de travaux à zéro · dure 5 fois plus", "1 lunar silver ingot resets the work penalty · lasts 5 times longer"),
+    "behemothmoon.enclume.sanguinite": ("Trempes I à III et spécialisation · dure 3 fois plus", "Tempering I to III and specialization · lasts 3 times longer"),
+    "behemothmoon.enclume.heliorite": ("Tout à la fois : coût ×0,25, sans usure, sans plafond, trempe IV", "All at once: cost ×0.25, no wear, no cap, tempering IV"),
+    "behemothmoon.enclume.usure.1": ("Ébréchée", "Chipped"),
+    "behemothmoon.enclume.usure.2": ("Endommagée", "Damaged"),
+    "behemothmoon.enclume.gratuit": ("Renommer : gratuit", "Renaming: free"),
+    "behemothmoon.enclume.remise": ("Remise à zéro : %s", "Reset: %s"),
+    "behemothmoon.enclume.trempe": ("Trempe : %s", "Tempering: %s"),
+    "behemothmoon.presse.chaude": ("Chaleur : la lave en dessous chauffe la presse", "Heat: the lava below heats the press"),
+    "behemothmoon.presse.froide": ("Pas de chaleur : posez la presse au-dessus d'une source de lave ou de Magma écarlate", "No heat: set the press above a lava source or Scarlet Magma"),
+    "behemothmoon.trempe.plaque": ("Trempe %s · durabilité %s · %s niveaux", "Tempering %s · durability %s · %s levels"),
+    "behemothmoon.trempe.plaque.spec": ("Donne aussi la spécialisation de la pièce", "Also gives the piece's specialization"),
+    "behemothmoon.trempe.plaque.enclume": ("S'applique à l'enclume de sanguinite ou d'héliorite", "Applied at a Sanguinite or Heliorite anvil"),
+    "behemothmoon.trempe.plaque.heliorite": ("S'applique à l'enclume d'héliorite", "Applied at the Heliorite anvil"),
+    "behemothmoon.trempe.facteur.1": ("×1,25", "×1.25"),
+    "behemothmoon.trempe.facteur.2": ("×1,5", "×1.5"),
+    "behemothmoon.trempe.facteur.3": ("×2", "×2"),
+    "behemothmoon.trempe.facteur.4": ("×2,5", "×2.5"),
+    "behemothmoon.trempe.rang": ("Trempe %s · durabilité %s", "Tempering %s · durability %s"),
+    "behemothmoon.trempe.spec.epee": ("Spécialisation : +%s %% de dégâts", "Specialization: +%s%% damage"),
+    "behemothmoon.trempe.spec.hache": ("Spécialisation : +%s %% de dégâts", "Specialization: +%s%% damage"),
+    "behemothmoon.trempe.spec.pioche": ("Spécialisation : +%s %% de vitesse de minage", "Specialization: +%s%% mining speed"),
+    "behemothmoon.trempe.spec.armure": ("Spécialisation : +%s %% de robustesse", "Specialization: +%s%% toughness"),
+    "behemothmoon.trempe.spec.arc": ("Spécialisation : +%s %% de dégâts des flèches", "Specialization: +%s%% arrow damage"),
+    "behemothmoon.trempe.spec.bouclier": ("Spécialisation : désactivé %s %% moins longtemps", "Specialization: disabled %s%% shorter"),
+})
+_FIRE_FR = ("Clic droit avec un aliment qui se cuit au feu de camp : il prend une place libre. Main vide : on reprend une portion cuite (elle reste sur le feu jusque-là). "
+            "Tous les aliments posés se voient.|Charge : %s. Une unité = 8 repas, réserve de 32 au plus. Chaque portion cuite tant qu'il reste de la charge en dépense une et porte la marque du feu : "
+            "mangée, elle donne %s. À zéro, le feu cuit comme un feu normal ; les portions marquées ne s'empilent pas avec les autres.|Éteint à l'eau (seau) ou à la pelle, rallumé au briquet ou à la boule de feu. "
+            "Éteint : pas de cuisson, d'aura, de lumière ni de bruit. Brûle qui marche dessus, comme un feu de camp.")
+_FIRE_EN = ("Right-click with a food that cooks on a campfire: it takes a free place. Bare-handed: take back a cooked portion (it stays on the fire until then). "
+            "Every food on it shows.|Charge: %s. One unit = 8 meals, 32 in store at most. Each portion cooked while charged spends one and bears the fire's mark: "
+            "eaten, it gives %s. At zero the fire cooks as a plain one; marked portions do not stack with others.|Put out with water (bucket) or a shovel, lit again with a flint and steel or a fire charge. "
+            "Put out: no cooking, aura, light nor sound. Burns whoever walks on it, as a campfire.")
+JEI.update({
+    "feu_val": ("Feu du Val : 6 places, cuit deux fois plus vite qu'un feu de camp. Aura (8 blocs) : Régénération I à qui n'a ni donné ni reçu de coup depuis 10 s. "
+                "Recette : 3 bûches de jade, 3 bâtons, 1 pollen de jade.|" + _FIRE_FR % ("pollen de jade", "Régénération II 10 s"),
+                "Vale Fire: 6 places, cooks twice as fast as a campfire. Aura (8 blocks): Regeneration I to whoever has neither dealt nor taken a blow for 10 s. "
+                "Recipe: 3 jade logs, 3 sticks, 1 jade pollen.|" + _FIRE_EN % ("jade pollen", "Regeneration II 10 s")),
+    "feu_croissants": ("Feu des Croissants : 6 places, cuit deux fois plus vite qu'un feu de camp. Aura (10 blocs) : Vision nocturne, renouvelée assez tôt pour ne jamais clignoter. "
+                       "Recette : 3 bûches de bois-croissant, 3 bâtons, 1 lingot d'argent lunaire.|" + _FIRE_FR % ("lingot d'argent lunaire", "Vision nocturne et Respiration aquatique 3 min"),
+                       "Crescents' Fire: 6 places, cooks twice as fast as a campfire. Aura (10 blocks): Night Vision, renewed early enough never to flicker. "
+                       "Recipe: 3 crescent logs, 3 sticks, 1 lunar silver ingot.|" + _FIRE_EN % ("lunar silver ingot", "Night Vision and Water Breathing 3 min")),
+    "feu_legion": ("Feu de la Légion : 8 places, cuit quatre fois plus vite qu'un feu de camp. Aura (8 blocs) : Résistance au feu. "
+                   "Recette : 3 bûches calcinées, 3 bâtons, 1 lingot de sanguinite.|" + _FIRE_FR % ("lingot de sanguinite", "Résistance au feu 3 min"),
+                   "Legion Fire: 8 places, cooks four times as fast as a campfire. Aura (8 blocks): Fire Resistance. "
+                   "Recipe: 3 charred logs, 3 sticks, 1 sanguinite ingot.|" + _FIRE_EN % ("sanguinite ingot", "Fire Resistance 3 min")),
+    "enclume_selenite": ("Enclume de sélénite : l'enclume de toujours (enchantements, affixes, noms… tout est gardé), à moitié prix : moitié des niveaux (arrondie au-dessus) et moitié des matériaux de réparation (au moins 1). "
+                         "Renommer seul est gratuit (un nom ajouté à une combinaison ne la rend jamais gratuite).|Elle s'use trois fois moins qu'une enclume : ébréchée, puis endommagée, puis brisée. "
+                         "Une enclume usée garde son usure une fois ramassée. Recette : 3 blocs de sélénite, 4 gemmes de sélénite (comme l'enclume).",
+                         "Selenite Anvil: the anvil as ever (enchantments, affixes, names… all kept), at half price: half the levels (rounded up) and half the repair material (at least 1). "
+                         "Renaming alone is free (a name added to a combination never makes it free).|It wears three times slower than an anvil: chipped, then damaged, then broken. "
+                         "A worn anvil keeps its wear once picked up. Recipe: 3 selenite blocks, 4 selenite gems (as the anvil)."),
+    "enclume_argent_lunaire": ("Enclume d'argent lunaire : l'enclume de toujours, et une action à elle : une pièce à gauche, 1 lingot d'argent lunaire à droite → la même pièce, sa pénalité de travaux remise à zéro "
+                               "(chaque passage à l'enclume coûte de plus en plus cher : ici on repart du début). On voit le résultat avant de le prendre, pour 1 niveau. "
+                               "Une pièce en argent lunaire abîmée est d'abord réparée par le lingot, comme d'habitude.|Elle s'use cinq fois moins qu'une enclume. "
+                               "Recette : 3 blocs d'argent lunaire, 4 lingots d'argent lunaire.",
+                               "Lunar Silver Anvil: the anvil as ever, and an action of its own: a piece on the left, 1 lunar silver ingot on the right → the same piece, its work penalty back to zero "
+                               "(each pass at an anvil costs more and more: here it starts again). The result shows before it is taken, for 1 level. "
+                               "A damaged lunar silver piece is first repaired by the ingot, as usual.|It wears five times slower than an anvil. "
+                               "Recipe: 3 lunar silver blocks, 4 lunar silver ingots."),
+    "enclume_sanguinite": ("Enclume de sanguinite : l'enclume de toujours, et la trempe : une pièce à gauche, une plaque de la presse de trempe à droite (I, II puis III, dans l'ordre, sans en sauter). "
+                           "Trempe I : durabilité ×1,25 (8 niveaux) ; II : ×1,5 (16) ; III : ×2 (28) et une spécialisation selon la pièce.|"
+                           "Spécialisation : épée +10 % de dégâts, hache +15 %, pioche +25 % de vitesse de minage, pièce d'armure +10 % de robustesse, arc et arbalète +10 % de dégâts des flèches, "
+                           "bouclier désactivé 25 % moins longtemps. Refusé : les autres objets et ceux à énergie.|Elle s'use trois fois moins qu'une enclume. Recette : 3 blocs de sanguinite, 4 lingots de sanguinite.",
+                           "Sanguinite Anvil: the anvil as ever, and tempering: a piece on the left, a plate from the tempering press on the right (I, II then III, in order, none skipped). "
+                           "Tempering I: durability ×1.25 (8 levels); II: ×1.5 (16); III: ×2 (28) and a specialization by the piece.|"
+                           "Specialization: sword +10% damage, axe +15%, pickaxe +25% mining speed, armour piece +10% toughness, bow and crossbow +10% arrow damage, "
+                           "shield disabled 25% shorter. Refused: other items and those holding energy.|It wears three times slower than an anvil. Recipe: 3 sanguinite blocks, 4 sanguinite ingots."),
+    "enclume_heliorite": ("Enclume d'héliorite : les trois enclumes en une. Coût en niveaux ×0,25 (arrondi au-dessus, jamais cumulé avec une autre remise), moitié des matériaux, renommer seul gratuit, "
+                          "remise à zéro à l'argent lunaire, trempes I à IV ; pas d'usure, pas de « Trop cher ! », et la pénalité de travaux ne grandit plus.|"
+                          "Trempe IV : plaque d'héliorite, durabilité ×2,5 (48 niveaux avant remise, donc 12 ici).|"
+                          "Recette : 3 blocs d'héliorite en haut ; enclume de sélénite, héliorite, enclume d'argent lunaire ; héliorite, enclume de sanguinite, héliorite. Les enclumes usées sont acceptées.",
+                          "Heliorite Anvil: the three anvils in one. Level cost ×0.25 (rounded up, never on top of another discount), half the materials, renaming alone free, "
+                          "the lunar silver reset, tempering I to IV; no wear, no \"Too Expensive!\", and the work penalty grows no more.|"
+                          "Tempering IV: the heliorite plate, durability ×2.5 (48 levels before the discount, so 12 here).|"
+                          "Recipe: 3 heliorite blocks on top; selenite anvil, heliorite, lunar silver anvil; heliorite, sanguinite anvil, heliorite. Worn anvils are accepted."),
+    "presse_trempe": ("Presse de trempe : posée au-dessus d'une source de lave (ou du Magma écarlate), elle presse une plaque toutes les 10 s avec ce qu'on met dans ses trois cases : "
+                      "I : 2 lingots de sanguinite ; II : 4 lingots de sanguinite + 1 fragment de basalte ; III : 1 bloc de sanguinite + 1 cœur de Lava Golem + 1 écaille de Vesh ; "
+                      "IV : 2 héliorites + 1 cœur de Lava Golem + 2 écailles de Vesh.|Sans chaleur, le cycle attend sans rien dépenser ; les ingrédients ne partent qu'une fois la plaque sortie. "
+                      "La vis descend sur la plaque à la fin de chaque cycle. Recette : 4 basaltes, 2 lingots de cuivre, 1 piston, 2 lingots de sanguinite.",
+                      "Tempering Press: set above a lava source (or Scarlet Magma), it presses a plate every 10 s from what is put in its three slots: "
+                      "I: 2 sanguinite ingots; II: 4 sanguinite ingots + 1 basalt fragment; III: 1 sanguinite block + 1 Lava Golem heart + 1 Vesh scale; "
+                      "IV: 2 heliorite + 1 Lava Golem heart + 2 Vesh scales.|Without heat the cycle waits, nothing spent; the ingredients go only once the plate is out. "
+                      "The screw comes down on the plate at the end of each cycle. Recipe: 4 basalt, 2 copper ingots, 1 piston, 2 sanguinite ingots."),
+    "plaque_trempe_1": ("Plaque de sanguinite comprimée (trempe I) : presse de trempe, 2 lingots de sanguinite. À l'enclume de sanguinite ou d'héliorite : durabilité ×1,25.",
+                        "Compressed Sanguinite Plate (tempering I): tempering press, 2 sanguinite ingots. At a Sanguinite or Heliorite anvil: durability ×1.25."),
+    "plaque_trempe_2": ("Plaque de sanguinite renforcée (trempe II) : presse de trempe, 4 lingots de sanguinite + 1 fragment de basalte. Sur une pièce trempée I : durabilité ×1,5.",
+                        "Reinforced Sanguinite Plate (tempering II): tempering press, 4 sanguinite ingots + 1 basalt fragment. On a piece tempered I: durability ×1.5."),
+    "plaque_trempe_3": ("Plaque au cœur volcanique (trempe III) : presse de trempe, 1 bloc de sanguinite + 1 cœur de Lava Golem + 1 écaille de Vesh. Sur une pièce trempée II : durabilité ×2 et spécialisation.",
+                        "Volcanic Heart Plate (tempering III): tempering press, 1 sanguinite block + 1 Lava Golem heart + 1 Vesh scale. On a piece tempered II: durability ×2 and specialization."),
+    "plaque_trempe_4": ("Plaque d'héliorite (trempe IV) : presse de trempe, 2 héliorites + 1 cœur de Lava Golem + 2 écailles de Vesh. Seulement à l'enclume d'héliorite, sur une pièce trempée III : durabilité ×2,5, spécialisation gardée.",
+                        "Heliorite Plate (tempering IV): tempering press, 2 heliorite + 1 Lava Golem heart + 2 Vesh scales. Only at the Heliorite anvil, on a piece tempered III: durability ×2.5, specialization kept."),
+    "ecaille_de_vesh": ("Écaille de Vesh : 2 à 4 par Drake de Vesh tué. Sert aux plaques de trempe III et IV.", "Vesh Scale: 2 to 4 from each Drake of Vesh killed. Used in the tempering plates III and IV."),
+    "coeur_de_lava_golem": ("Cœur de Lava Golem : un par Lava Golem tué. Sert aux plaques de trempe III et IV.", "Lava Golem Heart: one from each Lava Golem killed. Used in the tempering plates III and IV."),
+    "fragment_de_basalte": ("Fragment de basalte : 1 à 3 par Lava Golem tué. Sert à la plaque de trempe II.", "Basalt Fragment: 1 to 3 from each Lava Golem killed. Used in the tempering plate II."),
+})
+
 FAUNA_LOOT = {
     "fauchecendre": [("minecraft:leather", 1, 3), ("minecraft:bone", 1, 2), ("behemothmoon:viande_de_tusker", 1, 2)],
     "charognard_ecarlate": [("minecraft:feather", 1, 3), ("minecraft:bone", 0, 1)],
     "detritivore_volcanique": [("minecraft:bone_meal", 1, 3)],
-    "drake_de_vesh": [("minecraft:bone", 4, 8), ("behemothmoon:raw_sanguinite", 2, 4), ("behemothmoon:sanguinite_nugget", 4, 8)],
+    "drake_de_vesh": [("minecraft:bone", 4, 8), ("behemothmoon:raw_sanguinite", 2, 4), ("behemothmoon:sanguinite_nugget", 4, 8), ("behemothmoon:ecaille_de_vesh", 2, 4)],
     "prionosuchus_des_greves": [("minecraft:leather", 1, 3), ("behemothmoon:viande_de_tusker", 0, 2)],
     "mosasaure_des_gouffres": [("minecraft:bone", 3, 6), ("behemothmoon:raw_sanguinite", 1, 2)],
     "tarantule_des_failles": [("minecraft:string", 2, 4), ("minecraft:spider_eye", 0, 2)],
-    "lava_golem": [("minecraft:basalt", 2, 5), ("minecraft:magma_block", 1, 2), ("behemothmoon:lunar_coal", 1, 3)],
+    "lava_golem": [("minecraft:basalt", 2, 5), ("minecraft:magma_block", 1, 2), ("behemothmoon:lunar_coal", 1, 3), ("behemothmoon:coeur_de_lava_golem", 1, 1), ("behemothmoon:fragment_de_basalte", 1, 3)],
     "roussette_des_fumerolles": [("minecraft:bone_meal", 1, 2), ("minecraft:phantom_membrane", 0, 1)],
     "gecko_des_lianes": [("behemothmoon:liane_ecarlate", 1, 2)],
     "queue_de_gecko": [],

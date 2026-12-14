@@ -57,6 +57,8 @@ public final class ClientSetup {
         event.registerBlockEntityRenderer(dev.behemothmoon.registry.MoonSets.CHEST_ENTITY.get(), MoonChestRenderer::new);
         event.registerBlockEntityRenderer(ModBlocks.SELENIAN_ALTAR_ENTITY.get(), SelenianAltarRenderer::new);
         event.registerBlockEntityRenderer(dev.behemothmoon.registry.ScarletFarm.FUMOIR_BE.get(), FumoirRenderer::new); // v2.28.0
+        event.registerBlockEntityRenderer(dev.behemothmoon.registry.CampFarm.FEU_BE.get(), CampRenderers.FireRenderer::new); // v2.29.0
+        event.registerBlockEntityRenderer(dev.behemothmoon.registry.CampFarm.PRESSE_BE.get(), CampRenderers.PressRenderer::new);
     }
 
     @SubscribeEvent
@@ -184,6 +186,7 @@ public final class ClientSetup {
     public static void onAdditionalModels(net.minecraftforge.client.event.ModelEvent.RegisterAdditional event) {
         event.register(FumoirRenderer.DOOR);
         event.register(FumoirRenderer.HOOK);
+        event.register(CampRenderers.PressRenderer.SCREW);
     }
 
     /** v2.25.1 - the fumoir's recipes in the smoker's recipe book tab (no unknown category in the log). */
@@ -196,6 +199,8 @@ public final class ClientSetup {
     public static void onClientSetup(FMLClientSetupEvent event) {
         // v2.25.1 - the Fumoir de campagne's screen (the Overworld smoker's)
         event.enqueueWork(() -> net.minecraft.client.gui.screens.MenuScreens.register(dev.behemothmoon.registry.ScarletFarm.FUMOIR_MENU.get(), FumoirScreen::new));
+        event.enqueueWork(() -> net.minecraft.client.gui.screens.MenuScreens.register(dev.behemothmoon.registry.CampFarm.ENCLUME_MENU.get(), CampRenderers.AnvilScreenR::new));
+        event.enqueueWork(() -> net.minecraft.client.gui.screens.MenuScreens.register(dev.behemothmoon.registry.CampFarm.PRESSE_MENU.get(), CampRenderers.PressScreen::new));
         event.enqueueWork(() -> {
             // v2.12.0: the signs of the three woods (textures/entity/signs/<wood>.png and signs/hanging/<wood>.png)
             for (net.minecraft.world.level.block.state.properties.WoodType wood : dev.behemothmoon.registry.MoonSets.WOOD_TYPES) {

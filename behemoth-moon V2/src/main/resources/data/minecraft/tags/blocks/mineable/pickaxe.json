@@ -50,6 +50,11 @@
     "behemothmoon:heliorite_block",
     "behemothmoon:lunar_coal_block",
     "behemothmoon:balise_echo",
-    "behemothmoon:roche_de_braise"
+    "behemothmoon:roche_de_braise",
+    "behemothmoon:enclume_selenite",
+    "behemothmoon:enclume_argent_lunaire",
+    "behemothmoon:enclume_sanguinite",
+    "behemothmoon:enclume_heliorite",
+    "behemothmoon:presse_trempe"
   ]
 }

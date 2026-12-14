@@ -150,6 +150,14 @@ public final class BMConfig {
     public static final ForgeConfigSpec.ConfigValue<String> FOG_COLOR;
     public static final ForgeConfigSpec.BooleanValue HOURGLASS_ACTIONBAR;
 
+    // ---------------- v2.29.0: the tempering's rank III specialization, capped per kind ----------------
+    public static final ForgeConfigSpec.DoubleValue TREMPE_EPEE;
+    public static final ForgeConfigSpec.DoubleValue TREMPE_HACHE;
+    public static final ForgeConfigSpec.DoubleValue TREMPE_PIOCHE;
+    public static final ForgeConfigSpec.DoubleValue TREMPE_ARMURE;
+    public static final ForgeConfigSpec.DoubleValue TREMPE_ARC;
+    public static final ForgeConfigSpec.DoubleValue TREMPE_BOUCLIER;
+
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
 
@@ -735,6 +743,16 @@ public final class BMConfig {
                 .defineListAllowEmpty("excluded_dimensions", List.of(
                         "minecraft:overworld", "ae2:spatial_storage", "irons_spellbooks:pocket_dimension", "flying_stuff:.*"),
                         o -> o instanceof String);
+        b.pop();
+
+        b.comment("Tempering (Sanguinite and Heliorite anvils): the rank III specialization's share per kind of piece, worked out on",
+                "the piece's own base value (0.10 = +10 %). Kept at rank IV, one per piece.").push("tempering");
+        TREMPE_EPEE = b.comment("Sword: base attack damage.").defineInRange("sword", 0.10, 0.0, 0.5);
+        TREMPE_HACHE = b.comment("Axe: base attack damage.").defineInRange("axe", 0.15, 0.0, 0.5);
+        TREMPE_PIOCHE = b.comment("Pickaxe: mining speed.").defineInRange("pickaxe", 0.25, 0.0, 1.0);
+        TREMPE_ARMURE = b.comment("Armour piece: its armour toughness.").defineInRange("armor", 0.10, 0.0, 0.5);
+        TREMPE_ARC = b.comment("Bow and crossbow: the arrow's damage.").defineInRange("bow", 0.10, 0.0, 0.5);
+        TREMPE_BOUCLIER = b.comment("Shield: shorter disabled time.").defineInRange("shield", 0.25, 0.0, 0.75);
         b.pop();
 
         b.comment("Client-side settings (each player can change these in their own config).").push("client");

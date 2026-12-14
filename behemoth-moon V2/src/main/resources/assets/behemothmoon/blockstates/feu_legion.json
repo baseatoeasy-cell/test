@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,lit=true": {
+      "model": "behemothmoon:block/feu_legion"
+    },
+    "facing=north,lit=false": {
+      "model": "behemothmoon:block/feu_legion_eteint"
+    },
+    "facing=east,lit=true": {
+      "model": "behemothmoon:block/feu_legion",
+      "y": 90
+    },
+    "facing=east,lit=false": {
+      "model": "behemothmoon:block/feu_legion_eteint",
+      "y": 90
+    },
+    "facing=south,lit=true": {
+      "model": "behemothmoon:block/feu_legion",
+      "y": 180
+    },
+    "facing=south,lit=false": {
+      "model": "behemothmoon:block/feu_legion_eteint",
+      "y": 180
+    },
+    "facing=west,lit=true": {
+      "model": "behemothmoon:block/feu_legion",
+      "y": 270
+    },
+    "facing=west,lit=false": {
+      "model": "behemothmoon:block/feu_legion_eteint",
+      "y": 270
+    }
+  }
+}
