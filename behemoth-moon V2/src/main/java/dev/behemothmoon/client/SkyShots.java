@@ -1638,7 +1638,12 @@ public final class SkyShots {
             });
             yaw = 180.0F;
             pitch = 28.0F;
-            return 260;
+            return 400;
+        });
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> log("q228b drake at night: " + all(server.getLevel(Behemoon.LEVEL), new Vec3(x, y, z), 40, "drake_de_vesh").stream()
+                    .map(e -> e.clip() + " asleep " + e.asleep).toList() + ", day time " + server.getLevel(Behemoon.LEVEL).getDayTime() % 24000L));
+            return 1;
         });
         STEPS.add(mc2 -> shot(mc2, "scarlet_q228b_drake_sleep"));
         STEPS.add(mc2 -> {

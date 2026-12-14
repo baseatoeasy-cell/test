@@ -166,11 +166,11 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
         draw(model, pose, poseStack, buffers, light, overlay, hidden);
         // v2.28.0 (Alexandre: the sheet asks for its shadow on the ground, of its own shape) - a great flyer in the air
         // casts the shape of its body and wings on the ground under it, fainter the higher it flies
-        if (entity.airborne() && species.behavior.has("ground_shadow") && entity.level() != null) {
+        if (species.behavior.has("ground_shadow") && entity.level() != null) { // (the client does not know "airborne": by its height)
             int gx = Mth.floor(entity.getX()), gz = Mth.floor(entity.getZ());
             double ground = entity.level().getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, gx, gz);
             double h = Mth.lerp(partialTick, entity.yo, entity.getY()) - ground;
-            if (h > 0.3 && h < 48.0) {
+            if (h > 1.5 && h < 48.0) {
                 float alpha = (float) (0.17 * (1.0 - h / 48.0));
                 shadow(model, pose, poseStack.last().pose(), buffers, originY + (float) -h + 0.04F, alpha, hidden);
             }
