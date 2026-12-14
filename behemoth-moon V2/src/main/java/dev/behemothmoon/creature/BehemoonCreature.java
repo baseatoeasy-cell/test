@@ -669,7 +669,7 @@ public class BehemoonCreature extends PathfinderMob {
 
     @Override
     protected net.minecraft.sounds.SoundEvent getAmbientSound() {
-        if (isInWater() && swimmer() || clip().equals("sommeil")) {
+        if (isInWater() && swimmer() || clip().endsWith("sommeil") || asleep) {
             return null;
         }
         return sound("ambient");
@@ -757,6 +757,8 @@ public class BehemoonCreature extends PathfinderMob {
     private boolean airborne;
     /** A looping clip imposed by a goal while it moves the creature (flight, glide, stalking); null otherwise. */
     public String motion;
+    /** v2.28.0 - asleep (the Drake on its nest): it sees no one. */
+    public boolean asleep;
     /** Fleeing: its run clip as soon as it moves. */
     public boolean fleeing;
     private int movingTicks;

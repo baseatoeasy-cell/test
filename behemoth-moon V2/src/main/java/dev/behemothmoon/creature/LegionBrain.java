@@ -288,6 +288,9 @@ public final class LegionBrain {
 
         @Override
         public boolean canUse() {
+            if (m.asleep) {
+                return false; // v2.28.0 - asleep, it sees no one
+            }
             if (Math.floorMod(m.level().getGameTime() - m.getId(), 10L) >= 2 || m.getTarget() != null || m.baby() || TuskerLife.is(m) && TuskerLife.calmed(m)) {
                 return false;
             }

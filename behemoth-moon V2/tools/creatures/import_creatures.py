@@ -254,7 +254,7 @@ SPECIES = {
         category="monster", yaw=-90, fire_immune=True,
         idle="vesh.repos", walk="vesh.repos", walk_speed=1.0, author="drake",
         tracks={c + "@gueule": ("node", c, "jaw", "head") for c in ["vesh.combat.souffle_sol", "vesh.combat.souffle_air", "vesh.combat.boule"]},
-        behavior={"persistent": True, "drake": True, "no_suffocation": True, "detect": 48, "follow": 64},
+        behavior={"persistent": True, "drake": True, "no_suffocation": True, "detect": 48, "follow": 64, "ground_shadow": True},
         sheet="Drake de Vesh V03: nest on a peak, wingspan about 27 blocks; bite at 0.79 s, tail 0.85 s, fireball out at 0.80 s, breath 0.56-1.61 s (about 22 blocks), dive impact at 1.542 s"),
     "lava_golem": dict(
         glb="scarlet/grottes/Behemoon-Grottes-Ecarlates-Claude/Mobs/Lava-Golem/Lava-Golem.glb",

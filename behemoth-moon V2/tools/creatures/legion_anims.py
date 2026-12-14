@@ -727,20 +727,87 @@ def reshape_by_bone(r, rules):
             a["max"] = [float(x) for x in new.max(0)]
 
 
+def scale_offset(r, bone, k):
+    """Lengthens a bone's offset from its parent by k (at rest; the clips do not move these joints)."""
+    nd = r.j["nodes"][r.idx(bone)]
+    t = nd.get("translation", [0.0, 0.0, 0.0])
+    nd["translation"] = [t[0] * k, t[1] * k, t[2] * k]
+
+
 def drake(path, scale=1.45):
+    """
+    v2.28.0 (Alexandre 14/12: a tiny neck, a small head, an enormous chest, "a big fire chicken"; the legs better made;
+    a potato underneath): the neck almost twice as long, the head and the jaw 1.4 times bigger, the chest and the belly
+    slimmer, the legs more muscular; then (Alexandre: it should lie down and sleep) the clips "vesh.coucher",
+    "vesh.sommeil" (a breathing loop) and "vesh.reveil". +X ahead; a turn about Z by a negative angle tips nose-down.
+    """
     r = A.Rig(path)
-    thick = (1.4, 1.0, 1.4)
-    rules = {"head": (0.78, 0.78, 0.78), "jaw": (0.78, 0.78, 0.78), "body": (1.25, 1.06, 1.25),
-             "neck.01": (1.12, 1.0, 1.12), "neck.02": (1.05, 1.0, 1.05)}
-    for s in ("D", "G"):
-        for b in ("cuisse", "tibia", "tarse"):
-            rules[f"{b}.{s}"] = thick
-        rules[f"pied.{s}"] = (1.35, 1.0, 1.35)
-        rules[f"doigts.{s}"] = (1.3, 1.0, 1.3)
+    neck = 1.9
+    rules = {"head": (1.4, 1.4, 1.4), "jaw": (1.4, 1.4, 1.4), "body": (0.86, 1.0, 0.86),
+             "neck.01": (0.95, neck, 0.95), "neck.02": (0.92, neck, 0.92)}
+    for sd in ("D", "G"):
+        rules[f"cuisse.{sd}"] = (1.4, 1.0, 1.4)
+        rules[f"tibia.{sd}"] = (1.3, 1.0, 1.3)
+        rules[f"tarse.{sd}"] = (1.2, 1.0, 1.2)
+        rules[f"pied.{sd}"] = (1.3, 1.0, 1.3)
+        rules[f"doigts.{sd}"] = (1.25, 1.0, 1.25)
     reshape_by_bone(r, rules)
+    scale_offset(r, "neck.02", neck)
+    scale_offset(r, "head", neck)
+    scale_offset(r, "jaw", 1.4)
+
+    # ---- sleeping: down on its belly, the legs folded, the neck laid round to its side, the tail curled after it
+    base = r.local("vesh.repos", 0.0)
+
+    def lying(breath=0.0):
+        q = A.copy(base)
+        feet = {sd: (r.pos(base, f"tarse.{sd}"), r.pos(base, f"pied.{sd}")) for sd in ("D", "G")}
+        r.move(q, "body", (0.0, -2.25 + breath, 0.0))
+        for sd in ("D", "G"):
+            ankle, foot = feet[sd]
+            # the shank laid flat behind the foot, the knee up and forward
+            r.ik(q, f"cuisse.{sd}", f"tibia.{sd}", f"tarse.{sd}", ankle + np.array([-0.9, -0.2, 0.0]), np.array([1.0, 0.6, 0.0]))
+        # the neck round to its right (+Z), lowered; the head on the ground, turned back toward the body
+        r.turn(q, "neck.01", rot((0, 1, 0), -38))
+        r.turn(q, "neck.01", rot((0, 0, 1), -18))
+        r.turn(q, "neck.02", rot((0, 1, 0), -40))
+        r.turn(q, "neck.02", rot((0, 0, 1), -14))
+        r.turn(q, "head", rot((0, 1, 0), -30))
+        r.turn(q, "head", rot((0, 0, 1), 10))
+        r.turn(q, "jaw", rot((0, 0, 1), 2))
+        for k in range(1, 11):
+            r.turn(q, f"tail.{k:02d}", rot((0, 1, 0), 9 if k > 1 else 4))
+            if k <= 3:
+                r.turn(q, f"tail.{k:02d}", rot((0, 0, 1), -8))
+        return q
+
+    asleep = lying()
+    deep = lying(0.07)
+    A.write_clip(r, "vesh.coucher", [(0.0, A.copy(base), "smooth"), (1.0, lying(-0.3), "in"), (2.0, asleep, "out")], 2.0)
+    A.write_clip(r, "vesh.sommeil", [(0.0, asleep, "smooth"), (2.0, deep, "smooth"), (4.0, asleep, "smooth")], 4.0)
+    A.write_clip(r, "vesh.reveil", [(0.0, asleep, "smooth"), (0.8, lying(0.4), "in"), (1.6, A.copy(base), "out")], 1.6)
+    # its neck carried high on the ground, in an S, the head level (not thrust forward like a beast of the ground's)
+    full = {"vesh.repos": 1.0, "vesh.braises": 1.0, "vesh.combat.queue": 1.0, "vesh.combat.morsure_sol": 0.5, "vesh.combat.souffle_sol": 0.5}
+    for clip, k in full.items():
+        bake_turns(r, clip, [("neck.01", (0, 0, 1), 24 * k), ("neck.02", (0, 0, 1), 10 * k), ("head", (0, 0, 1), -28 * k)])
     # the whole drake bigger (its tracks, read from the posed file, follow)
     A.set_channel_constant(r, "root", "scale", [scale, scale, scale])
     A.save(r)
+    return r
+
+
+def bake_turns(r, clip, turns, fps=30):
+    """Rewrites a clip with model-space turns added to bones at every frame (a posture changed, the motion kept)."""
+    dur = r.duration(clip)
+    n = max(2, int(round(dur * fps)) + 1)
+    keys = []
+    for f in range(n):
+        t = min(dur, f / fps)
+        q = r.local(clip, t)
+        for bone, axis, deg in turns:
+            r.turn(q, bone, rot(axis, deg))
+        keys.append((t, q, "lin"))
+    A.write_clip(r, clip, keys, dur)
 
 
 # ------------------------------------------------------------------ v2.27.0 - the Lava Golem's roar and its spit of fire

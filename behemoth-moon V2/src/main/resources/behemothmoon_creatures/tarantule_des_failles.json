@@ -18,10 +18,11 @@
   "walk": "tarantule.marche",
   "walk_speed": 1.48,
   "run": "tarantule.course",
-  "run_speed": 4.212000000000001,
+  "run_speed": 5.832000000000001,
   "death": "tarantule.chute",
   "hurt": "tarantule.degats",
   "behavior": {
+    "climber": true,
     "predator": true,
     "persistent": true,
     "vibration": {
@@ -97,7 +98,7 @@
   "clips": {
     "tarantule.bond_morsure": 2.1,
     "tarantule.chute": 1.9,
-    "tarantule.course": 0.55,
+    "tarantule.course": 0.3056,
     "tarantule.degats": 0.85,
     "tarantule.ecoute": 1.65,
     "tarantule.marche": 0.8,

@@ -125,6 +125,7 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
         pose.bake();
 
         poseStack.pushPose();
+        float originY = poseStack.last().pose().m31(); // the entity's feet, camera-relative (for the ground shadow)
         float bodyYaw = Mth.rotLerp(partialTick, entity.yBodyRotO, entity.yBodyRot);
         // v2.22.0 - a crab walks sideways: its flank leads while the side-walk clip plays
         float sideTarget = species.behavior.has("sideways") && clip.equals(species.walk) ? -90.0F : 0.0F;
@@ -163,6 +164,17 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
             }
         }
         draw(model, pose, poseStack, buffers, light, overlay, hidden);
+        // v2.28.0 (Alexandre: the sheet asks for its shadow on the ground, of its own shape) - a great flyer in the air
+        // casts the shape of its body and wings on the ground under it, fainter the higher it flies
+        if (entity.airborne() && species.behavior.has("ground_shadow") && entity.level() != null) {
+            int gx = Mth.floor(entity.getX()), gz = Mth.floor(entity.getZ());
+            double ground = entity.level().getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, gx, gz);
+            double h = Mth.lerp(partialTick, entity.yo, entity.getY()) - ground;
+            if (h > 0.3 && h < 48.0) {
+                float alpha = (float) (0.17 * (1.0 - h / 48.0));
+                shadow(model, pose, poseStack.last().pose(), buffers, originY + (float) -h + 0.04F, alpha, hidden);
+            }
+        }
         poseStack.popPose();
         super.render(entity, entityYaw, partialTick, poseStack, buffers, light);
     }
@@ -231,6 +243,33 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
                 if (mat.emissiveTexture >= 0 && mat.emissiveTexture < model.textures.length && model.textures[mat.emissiveTexture] != null) {
                     triangles(buffers.getBuffer(RenderType.eyes(model.textures[mat.emissiveTexture])), m, n, prim, pos, nor,
                             1.0F, 1.0F, 1.0F, 1.0F, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                }
+            }
+        }
+    }
+
+    /** v2.28.0 - the model squashed flat at a height (camera-relative), dark and see-through: its shadow. */
+    private static void shadow(GlbModels.Loaded model, GlbPose pose, Matrix4f m, MultiBufferSource buffers, float y, float alpha, java.util.Set<String> hidden) {
+        Glb glb = model.glb;
+        VertexConsumer out = buffers.getBuffer(RenderType.entityTranslucent(PLAIN));
+        for (int i = 0; i < glb.nodes.size(); i++) {
+            Glb.Node node = glb.nodes.get(i);
+            if (node.mesh < 0 || hidden.contains(node.name)) {
+                continue;
+            }
+            Glb.Mesh mesh = glb.meshes.get(node.mesh);
+            for (int p = 0; p < mesh.primitives.size(); p++) {
+                Glb.Primitive prim = mesh.primitives.get(p);
+                float[] pos = pose.positions[node.mesh][p];
+                int[] idx = prim.indices;
+                for (int t = 0; t + 2 < idx.length; t += 3) {
+                    for (int c = 0; c < 4; c++) {
+                        int v = idx[t + Math.min(c, 2)];
+                        float x = pos[v * 3], yy = pos[v * 3 + 1], z = pos[v * 3 + 2];
+                        float px = m.m00() * x + m.m10() * yy + m.m20() * z + m.m30();
+                        float pz = m.m02() * x + m.m12() * yy + m.m22() * z + m.m32();
+                        out.vertex(px, y, pz, 0.0F, 0.0F, 0.0F, alpha, 0.5F, 0.5F, OverlayTexture.NO_OVERLAY, LightTexture.FULL_BRIGHT, 0.0F, 1.0F, 0.0F);
+                    }
                 }
             }
         }

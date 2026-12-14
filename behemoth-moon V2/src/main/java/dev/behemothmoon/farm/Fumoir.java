@@ -100,7 +100,11 @@ public final class Fumoir {
         public net.minecraft.world.InteractionResult use(BlockState s, Level level, BlockPos pos, Player player, net.minecraft.world.InteractionHand hand,
                                                          net.minecraft.world.phys.BlockHitResult hit) {
             if (!level.isClientSide && level.getBlockEntity(pos) instanceof FumoirEntity be) {
-                player.openMenu(be);
+                if (player.isShiftKeyDown() && player.getItemInHand(hand).isEmpty()) {
+                    be.toggleDoor(); // crouched, bare-handed: the door left open (to show the meats) or shut
+                } else {
+                    player.openMenu(be);
+                }
             }
             return net.minecraft.world.InteractionResult.sidedSuccess(level.isClientSide);
         }
@@ -295,11 +299,23 @@ public final class Fumoir {
 
         public static void clientTick(Level level, BlockPos pos, BlockState state, FumoirEntity be) {
             be.doorO = be.door;
-            float target = be.openers > 0 ? 1.0F : 0.0F;
+            float target = be.openers > 0 || be.propped ? 1.0F : 0.0F;
             be.door += Math.signum(target - be.door) * Math.min(Math.abs(target - be.door), 0.1F); // the door swings over half a second
         }
 
         // -------------------------------------------------------------- the door
+
+        /** Left open by hand (crouched, bare-handed): it stays open until shut the same way. */
+        private boolean propped;
+
+        public void toggleDoor() {
+            propped = !propped;
+            level.playSound(null, worldPosition, propped ? net.minecraft.sounds.SoundEvents.IRON_DOOR_OPEN : net.minecraft.sounds.SoundEvents.IRON_DOOR_CLOSE,
+                    net.minecraft.sounds.SoundSource.BLOCKS, 0.7F, 0.6F);
+            level.blockEvent(worldPosition, getBlockState().getBlock(), 1, openers);
+            setChanged();
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
+        }
 
         @Override
         public boolean triggerEvent(int id, int value) {
@@ -457,6 +473,7 @@ public final class Fumoir {
             litTime = tag.getInt("Lit");
             litDuration = tag.getInt("LitDuration");
             saltUses = tag.getInt("SaltUses");
+            propped = tag.getBoolean("Propped");
             int[] c = tag.getIntArray("Cook");
             for (int i = 0; i < LANES && i < c.length; i++) {
                 cook[i] = c[i];
@@ -477,6 +494,7 @@ public final class Fumoir {
             tag.putInt("Lit", litTime);
             tag.putInt("LitDuration", litDuration);
             tag.putInt("SaltUses", saltUses);
+            tag.putBoolean("Propped", propped);
             tag.putIntArray("Cook", cook.clone());
         }
 
@@ -490,6 +508,7 @@ public final class Fumoir {
                 d[i] = !items.get(i).isEmpty() ? (total[i] > 0 ? cook[i] * 100 / total[i] : 0) : items.get(LANES + i).isEmpty() ? 0 : 100;
             }
             tag.putIntArray("Done", d);
+            tag.putBoolean("Propped", propped);
             return tag;
         }
 

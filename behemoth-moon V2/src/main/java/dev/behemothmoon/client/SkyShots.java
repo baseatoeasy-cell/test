@@ -1292,6 +1292,335 @@ public final class SkyShots {
         });
     }
 
+    /** v2.28.0 - the checks of Alexandre's 14/12 feedback (plan scarlet, only=q228). */
+    private static void scarlet228(Minecraft mc, MinecraftServer server, int[] a, BlockPos[] cave, BlockPos[] sea) {
+        int x = a[0], y = a[1], z = a[2];
+        BlockPos[] fum = {null};
+        STEPS.add(mc2 -> setTime(mc2, BASE_DAY + 2000));
+        STEPS.add(mc2 -> {
+            yaw = 180.0F;
+            pitch = 15.0F;
+            return teleport(mc2, new Vec3(x + 0.5, y + 1, z + 4.5)) ? 100 : 1;
+        });
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                server.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(false, server);
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                command(server, String.format("kill @e[type=!player,x=%d,y=%d,z=%d,distance=..160]", x, y, z));
+                for (int dy = 0; dy <= 16; dy += 2) {
+                    command(server, String.format("fill %d %d %d %d %d %d air", x - 12, y + dy, z - 44, x + 12, y + dy + 1, z + 20));
+                }
+                command(server, String.format("fill %d %d %d %d %d %d behemothmoon:scorched_rock", x - 12, y - 2, z - 44, x + 12, y - 1, z + 20));
+                // the showcase: ember rock by scarlet magma, a skeleton, the trough and the pan full, the fumoir
+                command(server, String.format("setblock %d %d %d behemothmoon:roche_de_braise", x - 5, y, z - 3));
+                command(server, String.format("setblock %d %d %d behemothmoon:scarlet_magma", x - 4, y, z - 3));
+                command(server, String.format("setblock %d %d %d behemothmoon:squelette_humain[facing=south]", x - 2, y, z - 4));
+                command(server, String.format("setblock %d %d %d behemothmoon:bac_a_scories[age=3,charge=true]", x + 1, y, z - 3));
+                command(server, String.format("setblock %d %d %d behemothmoon:saline_de_basalte[age=3,remplie=true]", x + 3, y, z - 3));
+                fum[0] = new BlockPos(x + 5, y, z - 3);
+                command(server, String.format("setblock %d %d %d behemothmoon:fumoir_de_campagne[facing=south]", x + 5, y, z - 3));
+                if (moon.getBlockEntity(fum[0]) instanceof dev.behemothmoon.farm.Fumoir.FumoirEntity be) {
+                    net.minecraft.world.item.Item[] raw = {dev.behemothmoon.registry.ScarletFarm.TUSKER_CRU.get(), net.minecraft.world.item.Items.BEEF,
+                            net.minecraft.world.item.Items.PORKCHOP, net.minecraft.world.item.Items.COD, net.minecraft.world.item.Items.SALMON};
+                    for (int i = 0; i < 5; i++) {
+                        be.setItem(i, new net.minecraft.world.item.ItemStack(raw[i], 4));
+                    }
+                    be.setItem(dev.behemothmoon.farm.Fumoir.FUEL, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.COAL, 2));
+                    be.setItem(dev.behemothmoon.farm.Fumoir.SALT, new net.minecraft.world.item.ItemStack(dev.behemothmoon.registry.ScarletFarm.SEL.get(), 3));
+                    be.toggleDoor();
+                }
+                ServerPlayer p = sp(server);
+                p.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+                p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(dev.behemothmoon.registry.ScarletFarm.BAC_ITEM.get()));
+                p.teleportTo(moon, x + 0.5, y, z + 3.5, 180.0F, 18.0F);
+                int remains = dev.behemothmoon.world.ScarletLife.remains(moon, new BlockPos(x, y, z), 96, 1).size();
+                log("q228 remains blocks within 96 of the site: " + remains);
+            });
+            yaw = 180.0F;
+            pitch = 18.0F;
+            return 60;
+        });
+        STEPS.add(mc2 -> shot(mc2, "scarlet_q228_showcase"));
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerPlayer p = sp(server);
+                p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, net.minecraft.world.item.ItemStack.EMPTY);
+                p.teleportTo(server.getLevel(Behemoon.LEVEL), x + 5.5, y + 0.2, z - 0.6, 180.0F, 22.0F);
+            });
+            yaw = 180.0F;
+            pitch = 22.0F;
+            return 240;
+        });
+        STEPS.add(mc2 -> shot(mc2, "scarlet_q228_fumoir"));
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                if (moon.getBlockEntity(fum[0]) instanceof dev.behemothmoon.farm.Fumoir.FumoirEntity be) {
+                    StringBuilder b = new StringBuilder();
+                    for (int i = 0; i < 12; i++) {
+                        var st = be.getItem(i);
+                        b.append(i).append('=').append(st.isEmpty() ? "-" : st.getCount() + " " + net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(st.getItem()).getPath()
+                                + (dev.behemothmoon.farm.Fumoir.isSalted(st) ? " (salted)" : "")).append("; ");
+                    }
+                    log("q228 fumoir after 12 s: " + b + "lit " + moon.getBlockState(fum[0]).getValue(dev.behemothmoon.farm.Fumoir.FumoirBlock.LIT));
+                    sp(server).openMenu(be);
+                }
+            });
+            return 30;
+        });
+        STEPS.add(mc2 -> shot(mc2, "scarlet_q228_fumoir_gui"));
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerPlayer p = sp(server);
+                p.closeContainer();
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                // the Drake at night on its place: it lies down and sleeps
+                var d = put(moon, "drake_de_vesh", x + 0.5, y, z - 26.5, 0.0F);
+                d.home = d.blockPosition();
+                moon.setDayTime(BASE_DAY + 14000);
+                p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.NIGHT_VISION, 20 * 600, 0, false, false));
+                p.teleportTo(moon, x + 14.5, y + 5, z - 12.5, 135.0F, 14.0F);
+            });
+            CLIPS_SEEN.clear();
+            watchClips = true;
+            yaw = 135.0F;
+            pitch = 14.0F;
+            return 240;
+        });
+        STEPS.add(mc2 -> shot(mc2, "scarlet_q228_drake_sleep"));
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                var d = all(moon, new Vec3(x, y, z - 26), 40, "drake_de_vesh");
+                log("q228 drake at night: " + d.stream().map(e -> e.clip() + " asleep " + e.asleep + " target " + (e.getTarget() != null)).toList());
+                ServerPlayer p = sp(server);
+                p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+                tank(p);
+                p.teleportTo(moon, x + 0.5, y, z - 18.5, 180.0F, 0.0F);
+            });
+            return 50;
+        });
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                var d = all(moon, new Vec3(x, y, z - 26), 40, "drake_de_vesh");
+                log("q228 drake, a player walking up to 8 blocks: " + d.stream().map(e -> e.clip() + " asleep " + e.asleep + " target " + (e.getTarget() != null)).toList()
+                        + ", clips " + CLIPS_SEEN.entrySet().stream().filter(e -> e.getKey().startsWith("drake")).map(e -> e.getValue().toString()).findFirst().orElse("[]"));
+                moon.setDayTime(BASE_DAY + 2000);
+                ServerPlayer p = sp(server);
+                tank(p);
+                p.teleportTo(moon, x + 0.5, y, z + 14.5, 180.0F, 0.0F); // 40 blocks off: it takes off after him
+                DRAKE_Y.clear();
+            });
+            return 1;
+        });
+        for (int i = 0; i < 24; i++) {
+            STEPS.add(mc2 -> {
+                server.executeBlocking(() -> {
+                    var d = all(server.getLevel(Behemoon.LEVEL), new Vec3(x, y, z - 10), 80, "drake_de_vesh");
+                    tank(sp(server));
+                    DRAKE_Y.add(d.isEmpty() ? "-" : String.format("%.1f/%.2f", d.get(0).getY() - y, d.get(0).getDeltaMovement().length() * 20));
+                });
+                return 5;
+            });
+        }
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                log("q228 drake take-off, height/speed (b/s) every 0.25 s: " + DRAKE_Y);
+                var d = all(server.getLevel(Behemoon.LEVEL), new Vec3(x, y, z - 10), 80, "drake_de_vesh");
+                if (!d.isEmpty()) {
+                    BehemoonCreature e = d.get(0);
+                    ServerPlayer p = sp(server);
+                    p.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+                    p.teleportTo(server.getLevel(Behemoon.LEVEL), e.getX() + 22, y + 3, e.getZ(), 90.0F, -8.0F);
+                }
+            });
+            yaw = 90.0F;
+            pitch = -8.0F;
+            return 20;
+        });
+        STEPS.add(mc2 -> shot(mc2, "scarlet_q228_drake_flight"));
+        // the Tarantula over a wall 6 high
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                command(server, String.format("kill @e[type=!player,x=%d,y=%d,z=%d,distance=..120]", x, y, z));
+                command(server, String.format("fill %d %d %d %d %d %d behemothmoon:scorched_rock", x - 4, y, z - 6, x + 4, y + 5, z - 6));
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                put(moon, "tarantule_des_failles", x + 0.5, y, z - 10.5, 0.0F);
+                ServerPlayer p = sp(server);
+                p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+                tank(p);
+                p.teleportTo(moon, x + 0.5, y, z + 0.5, 180.0F, 10.0F);
+                CAV.clear();
+            });
+            yaw = 180.0F;
+            pitch = -5.0F;
+            return 5;
+        });
+        for (int i = 0; i < 10; i++) {
+            int ii = i;
+            STEPS.add(mc2 -> {
+                server.executeBlocking(() -> {
+                    ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                    ServerPlayer p = sp(server);
+                    tank(p);
+                    for (var t : all(moon, new Vec3(x, y, z), 40, "tarantule_des_failles")) {
+                        t.setTarget(p);
+                        t.lastSignal = moon.getGameTime();
+                        t.signalAt = p.position();
+                        CAV.add(String.format("z%.1f y+%.1f %s", t.getZ() - (z - 6), t.getY() - y, t.climbing() ? "climbing" : ""));
+                    }
+                });
+                return 16;
+            });
+            if (i == 3) {
+                STEPS.add(mc2 -> shot(mc2, "scarlet_q228_tarantula_wall"));
+            }
+        }
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                log("q228 tarantula and the wall (z from the wall, height): " + CAV);
+                command(server, String.format("kill @e[type=!player,x=%d,y=%d,z=%d,distance=..120]", x, y, z));
+                command(server, String.format("fill %d %d %d %d %d %d air", x - 4, y, z - 6, x + 4, y + 5, z - 6));
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                put(moon, "fauchecendre", x + 0.5, y, z - 40.5, 0.0F);
+                ServerPlayer p = sp(server);
+                tank(p);
+                p.teleportTo(moon, x + 0.5, y, z + 18.5, 180.0F, 0.0F);
+                DRAKE_Y.clear();
+            });
+            return 20;
+        });
+        Vec3[] last = {null};
+        for (int i = 0; i < 16; i++) {
+            STEPS.add(mc2 -> {
+                server.executeBlocking(() -> {
+                    var f = all(server.getLevel(Behemoon.LEVEL), new Vec3(x, y, z), 80, "fauchecendre");
+                    ServerPlayer p = sp(server);
+                    tank(p);
+                    p.teleportTo(p.serverLevel(), x + 0.5, y, z + 18.5, 180.0F, 0.0F);
+                    if (!f.isEmpty()) {
+                        if (f.get(0).getTarget() == null) {
+                            f.get(0).setTarget(p);
+                        }
+                        Vec3 now = f.get(0).position();
+                        DRAKE_Y.add(last[0] == null ? "-" : String.format("%.1f", now.subtract(last[0]).horizontalDistance() * 4.0) + " " + f.get(0).clip());
+                        last[0] = now;
+                    }
+                });
+                return 5;
+            });
+        }
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> log("q228 fauchecendre speed (b/s) every 0.25 s: " + DRAKE_Y));
+            return 1;
+        });
+        // the caves under the site
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                command(server, String.format("kill @e[type=!player,x=%d,y=%d,z=%d,distance=..120]", x, y, z));
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                int air = 0, all = 0;
+                for (int cx = x - 64; cx <= x + 64; cx += 4) {
+                    for (int cz = z - 64; cz <= z + 64; cz += 4) {
+                        moon.getChunk(cx >> 4, cz >> 4);
+                        int top = moon.getHeight(Heightmap.Types.WORLD_SURFACE, cx, cz) - 12;
+                        for (int cy = -56; cy < Math.min(top, 60); cy += 4) {
+                            all++;
+                            if (moon.getBlockState(new BlockPos(cx, cy, cz)).isAir()) {
+                                air++;
+                            }
+                        }
+                    }
+                }
+                log(String.format("q228 caves: %.1f %% of the underground is open air (%d samples)", 100.0 * air / Math.max(1, all), all));
+                sp(server).setGameMode(net.minecraft.world.level.GameType.SPECTATOR);
+            });
+            yaw = 30.0F;
+            pitch = 10.0F;
+            return cave[0] == null ? 1 : teleport(mc2, Vec3.atCenterOf(cave[0]).add(0, 3, 0)) ? 100 : 1;
+        });
+        STEPS.add(mc2 -> cave[0] == null ? 1 : shot(mc2, "scarlet_q228_cave_a"));
+        STEPS.add(mc2 -> {
+            yaw = 210.0F;
+            pitch = 5.0F;
+            return cave[0] == null ? 1 : teleport(mc2, Vec3.atCenterOf(cave[0]).add(0, 3, 0)) ? 40 : 1;
+        });
+        STEPS.add(mc2 -> cave[0] == null ? 1 : shot(mc2, "scarlet_q228_cave_b"));
+        // the Mosasaure in deep water: it cruises, clear of the floor; its eyes
+        STEPS.add(mc2 -> {
+            if (sea[0] == null) {
+                return 1;
+            }
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                BlockPos s0 = sea[0].below(6);
+                var mo = put(moon, "mosasaure_des_gouffres", s0.getX() + 0.5, s0.getY(), s0.getZ() + 0.5, 0.0F);
+                PRIO[0] = mo.position();
+                DRAKE_Y.clear();
+            });
+            yaw = 0.0F;
+            pitch = 0.0F;
+            return teleport(mc2, Vec3.atCenterOf(sea[0].below(6)).add(0, 0, -12)) ? 20 : 1;
+        });
+        for (int i = 0; i < 12; i++) {
+            STEPS.add(mc2 -> {
+                if (sea[0] == null) {
+                    return 1;
+                }
+                server.executeBlocking(() -> {
+                    ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                    var mo = all(moon, Vec3.atCenterOf(sea[0]), 80, "mosasaure_des_gouffres");
+                    if (!mo.isEmpty()) {
+                        BlockPos b = mo.get(0).blockPosition();
+                        int clear = 0;
+                        while (clear < 12 && moon.getFluidState(b.below(clear + 1)).is(net.minecraft.tags.FluidTags.WATER)) {
+                            clear++;
+                        }
+                        DRAKE_Y.add(String.format("%.0f/%d", mo.get(0).position().distanceTo(PRIO[0]), clear));
+                    }
+                });
+                return 50;
+            });
+        }
+        STEPS.add(mc2 -> {
+            if (sea[0] != null) {
+                server.executeBlocking(() -> log("q228 mosasaure, distance from its start / water under it, every 2.5 s: " + DRAKE_Y));
+            }
+            return 1;
+        });
+        STEPS.add(mc2 -> {
+            if (sea[0] == null) {
+                return 1;
+            }
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                var mo = all(moon, Vec3.atCenterOf(sea[0]), 80, "mosasaure_des_gouffres");
+                if (!mo.isEmpty()) {
+                    var e = mo.get(0);
+                    e.setNoAi(true);
+                    Vec3 eye = e.position().add(LegionBrain_forward(e.getYRot()).scale(9)).add(0, 1.5, 0);
+                    sp(server).teleportTo(moon, eye.x, eye.y, eye.z, e.getYRot() + 180.0F, 5.0F);
+                }
+                moon.setDayTime(BASE_DAY + 18000);
+            });
+            return 40;
+        });
+        STEPS.add(mc2 -> sea[0] == null ? 1 : shot(mc2, "scarlet_q228_mosasaure"));
+        STEPS.add(mc2 -> {
+            listening = false;
+            watchClips = false;
+            return 1;
+        });
+    }
+
+    private static Vec3 LegionBrain_forward(float yaw) {
+        double r = Math.toRadians(yaw);
+        return new Vec3(-Math.sin(r), 0, Math.cos(r));
+    }
+
+    private static final java.util.List<String> DRAKE_Y = new java.util.ArrayList<>();
+
     private static final int[] WEBBED = {0};
     private static final Vec3[] PRIO = {null};
     private static final java.util.List<String> CAV = new java.util.ArrayList<>();
@@ -1388,6 +1717,10 @@ public final class SkyShots {
         });
         if ("quick".equals(System.getProperty("behemothmoon.skyshots.only", ""))) {
             scarletQuick(mc, server, a);
+            return;
+        }
+        if ("q228".equals(System.getProperty("behemothmoon.skyshots.only", ""))) {
+            scarlet228(mc, server, a, cave, sea);
             return;
         }
         // 1. as generated: the surface (90 s), a cave (90 s), the sea (60 s)

@@ -56,6 +56,10 @@ public final class DrakeBrain {
         private Vec3 waypoint;
         private boolean perch;
         private long perchUntil;
+        // v2.28.0 - its flight's start (speed builds up), its sleep, its retreat to heal
+        private long flightAt;
+        private boolean asleep;
+        private long sleepUntil, wakeAt = -1, retreatUntil, nextRetreat, nextNap;
 
         DrakeGoal(BehemoonCreature m) {
             this.m = m;
@@ -89,6 +93,29 @@ public final class DrakeBrain {
             if (m.home == null) {
                 m.home = m.blockPosition();
             }
+            // v2.28.0 - asleep: a player who comes within 10 blocks on foot (16 running), or a blow, wakes it; one who
+            // creeps up crouching can get by it (its chest...)
+            if (asleep) {
+                m.asleep = true;
+                net.minecraft.world.entity.player.Player near = level.getNearestPlayer(m.getX(), m.getY(), m.getZ(), 16.0,
+                        e -> e instanceof net.minecraft.world.entity.player.Player pl && !pl.isCreative() && !pl.isSpectator()
+                                && (pl.isSprinting() || !pl.isShiftKeyDown() && pl.distanceTo(m) < 10.0F));
+                if (near != null || m.getTarget() != null || now >= sleepUntil || m.hurtTime > 0) {
+                    wake(now, near != null ? near : m.getTarget());
+                } else {
+                    m.motion = "vesh.sommeil";
+                    if (now % 20 == 0 && m.getHealth() < m.getMaxHealth()) {
+                        m.heal(2.0F); // it mends while it sleeps
+                    }
+                    return;
+                }
+            }
+            if (wakeAt >= 0) {
+                if (now - wakeAt < 32) {
+                    return; // it rises (vesh.reveil)
+                }
+                wakeAt = -1;
+            }
             // v2.27.0 - who comes up to its nest is an intruder, seen or not (sheet: defence of the nest)
             if (m.getTarget() == null && now % 20 == 0) {
                 for (net.minecraft.world.entity.player.Player p : level.getEntitiesOfClass(net.minecraft.world.entity.player.Player.class,
@@ -99,12 +126,30 @@ public final class DrakeBrain {
                     break;
                 }
             }
+            // v2.28.0 - badly hurt (under 30 %), it breaks off and flies back to its nest to mend, and fights again
+            // only if its foe follows it there
+            if (m.getHealth() < m.getMaxHealth() * 0.3F && now >= nextRetreat && retreatUntil == 0L && m.getTarget() != null) {
+                retreatUntil = now + 900;
+                nextRetreat = now + 3600;
+                roundUntil = 0;
+                m.playKind("growl");
+            }
+            if (retreatUntil != 0L && (now > retreatUntil || m.getHealth() >= m.getMaxHealth() * 0.6F)) {
+                retreatUntil = 0L;
+            }
             LivingEntity foe = m.getTarget();
+            if (retreatUntil != 0L && foe != null && foe.distanceTo(m) > 10.0F) {
+                foe = null; // it ignores it while it mends, unless it comes close
+                if (mode == 0 && m.home != null && m.blockPosition().closerThan(m.home, 6.0) && now % 20 == 0) {
+                    m.heal(3.0F);
+                }
+            }
             if (foe != null && (!foe.isAlive() || foe instanceof net.minecraft.world.entity.player.Player p && (p.isCreative() || p.isSpectator())
                     || foe.distanceToSqr(m) > 64 * 64)) {
                 m.setTarget(null);
                 foe = null;
             }
+            m.asleep = false;
             if (act != null) {
                 runAct(level, now, foe);
                 return;
@@ -112,15 +157,20 @@ public final class DrakeBrain {
             switch (mode) {
                 case 0 -> ground(level, now, foe);
                 case 1 -> {
-                    // the take-off: wings open, the body leaves the ground at about 40 % of "decollage"
+                    // the take-off (v2.28.0, Alexandre: it shot up as in creative): it crouches, springs at about 35 % of
+                    // "decollage", then climbs with heavy beats, slowly at first, gathering speed forward
                     float k = t2(now) / m.species().duration("vesh.decollage");
-                    if (k > 0.4F) {
+                    if (k > 0.35F) {
                         air(true);
-                        m.setDeltaMovement(m.getDeltaMovement().add(0, 0.12, 0));
+                        float e = Math.min(1.0F, (k - 0.35F) / 0.65F);
+                        Vec3 fwd = LegionBrain.forward(m.getYRot());
+                        Vec3 want = new Vec3(fwd.x * 0.1 * e, 0.06 + 0.16 * e, fwd.z * 0.1 * e);
+                        m.setDeltaMovement(m.getDeltaMovement().lerp(want, 0.2));
                     }
                     if (k >= 1.0F) {
                         mode = 2;
                         modeAt = now;
+                        flightAt = now;
                     }
                 }
                 case 2 -> fly(level, now, foe);
@@ -129,8 +179,12 @@ public final class DrakeBrain {
                         air(false);
                         mode = 0;
                         modeAt = now;
+                        m.setDeltaMovement(Vec3.ZERO);
                     } else {
-                        m.setDeltaMovement(m.getDeltaMovement().multiply(0.8, 1, 0.8).add(0, -0.04, 0));
+                        // v2.28.0 - it brakes with its wings and settles, no faster than 3 blocks/s down
+                        Vec3 to = landAt != null ? landAt.subtract(m.position()) : Vec3.ZERO;
+                        Vec3 want = new Vec3(to.x * 0.04, Math.max(-0.15, Math.min(0.0, to.y * 0.08)), to.z * 0.04);
+                        m.setDeltaMovement(m.getDeltaMovement().lerp(want, 0.15));
                     }
                 }
                 default -> {
@@ -146,7 +200,18 @@ public final class DrakeBrain {
             air(false);
             m.getNavigation().stop();
             if (foe == null) {
-                // v2.27.0 - not a sleeper on its nest (Alexandre): it rests a while, then flies its territory
+                // v2.28.0 (Alexandre: an animation where it lies down and sleeps) - at night on its nest it sleeps; by
+                // day now and then a nap there between two rounds
+                boolean onNest = m.home != null && m.blockPosition().closerThan(m.home, 7.0);
+                long day = level.getDayTime() % 24000L;
+                boolean night = day > 13000L && day < 23000L;
+                if (onNest && !perch && !m.busy() && (night || now >= nextNap && m.getRandom().nextInt(600) == 0)) {
+                    asleep = true;
+                    sleepUntil = night ? now + (23000L - day) : now + 1200 + m.getRandom().nextInt(1200);
+                    nextNap = now + 6000 + m.getRandom().nextInt(6000);
+                    m.perform(0, m.getYRot(), "vesh.coucher");
+                    return;
+                }
                 if (nextRound == 0L) {
                     nextRound = now + 200 + m.getRandom().nextInt(400);
                 }
@@ -186,6 +251,18 @@ public final class DrakeBrain {
             }
         }
 
+        private void wake(long now, LivingEntity by) {
+            asleep = false;
+            m.asleep = false;
+            m.motion = null;
+            wakeAt = now;
+            m.perform(0, by != null ? m.yawTo(by.position()) : m.getYRot(), "vesh.reveil");
+            m.playKind("growl");
+            if (by != null && m.getTarget() == null) {
+                m.setTarget(by);
+            }
+        }
+
         private void takeOff(long now) {
             mode = 1;
             modeAt = now;
@@ -206,7 +283,7 @@ public final class DrakeBrain {
                 alt = 9.0;
                 angle += 0.045;
                 to = centre.add(Math.cos(angle) * radius, alt, Math.sin(angle) * radius);
-            } else if (now < roundUntil) {
+            } else if (now < roundUntil && retreatUntil == 0L) {
                 // its round: from height to height over its territory (48 to 80 blocks from its nest)
                 if (waypoint == null || waypoint.distanceTo(m.position()) < 8.0) {
                     if (waypoint != null && m.getRandom().nextInt(4) == 0) {
@@ -233,11 +310,15 @@ public final class DrakeBrain {
                 }
                 to = centre.add(0, 16, 0);
             }
+            // v2.28.0 - its speed builds up after the take-off (4 blocks/s, then 4 more each second)
+            speed = Math.min(speed, 4.0 + (now - flightAt) / 20.0 * 4.0);
             float before = m.getYRot();
             m.steer(to, speed, 5.0F);
             float turn = Mth.wrapDegrees(m.getYRot() - before);
-            boolean climbing = m.getDeltaMovement().y > 0.04;
-            m.motion = climbing ? "vesh.battement" : Math.abs(turn) > 2.5F ? (turn > 0 ? "vesh.virage_d" : "vesh.virage_g") : "vesh.plane";
+            boolean climbing = m.getDeltaMovement().y > 0.04 || now - flightAt < 80;
+            // between glides, a bout of wing beats now and then (it does not glide for ever)
+            boolean beat = (now + m.getId() * 37L) % 240L < 40L;
+            m.motion = climbing || beat ? "vesh.battement" : Math.abs(turn) > 2.5F ? (turn > 0 ? "vesh.virage_d" : "vesh.virage_g") : "vesh.plane";
             if (climbing && now % 36 == 0) {
                 m.playKind("wings");
             }
@@ -271,10 +352,13 @@ public final class DrakeBrain {
         private void land(ServerLevel level, long now, Vec3 at) {
             BlockPos g = BlockPos.containing(at.x, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mth.floor(at.x), Mth.floor(at.z)), at.z);
             landAt = Vec3.atBottomCenterOf(g);
-            if (m.position().distanceTo(landAt) > 3.0) {
-                m.steer(landAt.add(0, 1.0, 0), 12.0, 8.0F);
-                m.motion = "vesh.plane";
-                if (m.position().distanceTo(landAt) > 4.0) {
+            double dist = m.position().distanceTo(landAt);
+            if (dist > 3.0) {
+                // v2.28.0 - it comes down a glide slope, slowing as it nears, its wings beating to brake at the end
+                double flat = Math.sqrt(m.position().subtract(landAt).horizontalDistanceSqr());
+                m.steer(landAt.add(0, 1.0 + flat * 0.35, 0), Math.max(3.0, Math.min(12.0, dist * 0.6)), 8.0F);
+                m.motion = dist < 10.0 ? "vesh.battement" : "vesh.plane";
+                if (dist > 4.0) {
                     return;
                 }
             }

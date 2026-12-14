@@ -18,7 +18,7 @@
   "walk": "fauchecendre.marche",
   "walk_speed": 1.74,
   "run": "fauchecendre.course",
-  "run_speed": 8.65,
+  "run_speed": 11.245000000000001,
   "behavior": {
     "predator": true,
     "detect": 28,
@@ -112,7 +112,7 @@
     "fauchecendre.acceleration": 2.4,
     "fauchecendre.bond_morsure": 2.55,
     "fauchecendre.coup_de_griffes": 1.8167,
-    "fauchecendre.course": 0.4333,
+    "fauchecendre.course": 0.3333,
     "fauchecendre.marche": 0.8167,
     "fauchecendre.repos": 3.5,
     "fauchecendre.traque": 1,

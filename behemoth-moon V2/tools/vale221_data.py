@@ -1192,6 +1192,51 @@ JEI["graveur_des_sceaux_spawn_egg"] = (
     _en.replace("and reinforces a fighting ally (strength, resistance, healing).",
                 "and reinforces a fighting ally (strength, resistance, healing). Struck in melee, one time in three it releases a seal of blood that throws you back like an explosion (and hurts you)."))
 
+# ---- v2.28.0 - Alexandre 14/12: the fumoir redone (five pieces at once, any fuel, salt), the slag and the salt given a
+# use, the ember rock redrawn, the Mosasaure's eyes, the Drake (its sleep, its shadow), the Tarantula on the walls
+NAMES.update({
+    "behemothmoon.fumoir.sel": ("Sel écarlate : sale ce qui sort (un sel pour 4 pièces)", "Scarlet salt: salts what comes out (one salt for 4 pieces)"),
+    "behemothmoon.fumoir.combustible": ("Combustible : charbon, bois, scorie vitrifiée…", "Fuel: coal, wood, vitrified slag…"),
+    "behemothmoon.sale": ("Salé : +2 faim, +2 saturation, effet 1,5 fois plus long", "Salted: +2 hunger, +2 saturation, effect half as long again"),
+})
+JEI.update({
+    "fumoir_de_campagne": (
+        "Fumoir de campagne : il fume cinq pièces à la fois pour le prix d'une. Cinq crochets en haut : tout ce qui est cru et se fume (viandes, poissons, viande de Tusker…), pas de minerai ; leurs cinq sorties en dessous. "
+        "Un seul combustible à gauche (charbon, bois, scorie vitrifiée…) : il brûle comme dans un four, que le fumoir fume une pièce ou cinq. La viande de Tusker y devient de la viande de Tusker fumée, les autres ce qu'en ferait un fumoir."
+        "|À droite, le sel écarlate : tant qu'il y en a, ce qui sort est salé (un sel pour 4 pièces) : +2 faim, +2 saturation, et son effet dure 1,5 fois plus longtemps."
+        "|On voit les pièces pendues dans le fumoir, qui foncent en fumant ; la porte s'ouvre quand on regarde dedans (accroupi, main vide : clic droit pour la laisser ouverte ou la refermer) ; braises et fumée quand il travaille. Les entonnoirs : par le haut les crochets, par les côtés le combustible et le sel, par le bas les sorties.",
+        "Field Smoker: it smokes five pieces at once for the price of one. Five hooks on top: anything raw that smokes (meat, fish, Tusker meat…), no ore; their five outputs below. "
+        "One fuel on the left (coal, wood, vitrified slag…): it burns as in a furnace, whether the smoker smokes one piece or five. Tusker meat becomes smoked Tusker meat in it, the rest what a smoker would make of it."
+        "|On the right, the scarlet salt: as long as there is some, what comes out is salted (one salt for 4 pieces): +2 hunger, +2 saturation, and its effect lasts half as long again."
+        "|The pieces hang inside and darken as they smoke; the door opens while someone looks in (crouched, bare-handed: right-click to leave it open or shut it); embers and smoke while it works. Hoppers: from the top the hooks, from the sides the fuel and the salt, from below the outputs."),
+    "scorie_vitrifiee": (
+        "Scorie vitrifiée : sortie du bac à scories. Un combustible qui dure : 2 400 ticks (12 cuissons, une fois et demie le charbon) dans un four, un fumoir ou le fumoir de campagne. Elle servira aussi aux ateliers de la Légion.",
+        "Vitrified Slag: out of the slag tray. A long-lasting fuel: 2,400 ticks (12 smeltings, one and a half coal) in a furnace, a smoker or the field smoker. It will also serve the Legion's workshops."),
+    "sel_ecarlate": (
+        "Sel écarlate : séché dans la saline de basalte. Pour la ration de siège (avec une prise crue de la Mer écarlate), le filet salé (avec une prise cuite), "
+        "et dans le fumoir de campagne : ce qu'il fume sort salé (+2 faim, +2 saturation, effet 1,5 fois plus long ; un sel pour 4 pièces).",
+        "Scarlet Salt: dried in the basalt salt pan. For the siege ration (with a raw catch of the Scarlet Sea), the salted fillet (with a cooked catch), "
+        "and in the field smoker: what it smokes comes out salted (+2 hunger, +2 saturation, effect half as long again; one salt for 4 pieces)."),
+    "roche_de_braise": (
+        "Roche de braise : une pierre ponce grise, poreuse, où des braises luisent dans les trous et respirent (lumière 9) ; en veines dans le fond de la Mer écarlate et en aiguilles qui s'en dressent. Sous l'eau, des bulles et des étincelles en montent. À la pioche ; un bloc de construction lumineux.",
+        "Ember Rock: a grey, porous pumice whose holes hold glowing, breathing embers (light 9); in veins in the floor of the Scarlet Sea and in spires rising from it. Under water, bubbles and sparks rise from it. Mined with a pickaxe; a glowing building block."),
+})
+for _k, _fr, _en in (
+        ("mosasaure_des_gouffres_spawn_egg", "|Ses yeux brillent d'un rouge écarlate dans le noir. Il croise sans cesse en pleine eau, loin du fond.",
+         "|Its eyes glow a bright scarlet in the dark. It cruises without rest in open water, clear of the floor."),
+        ("tarantule_des_failles_spawn_egg", "|Elle grimpe aux parois comme une araignée, et court à 5,8 blocs/s.",
+         "|It climbs the walls like a spider, and runs at 5.8 blocks/s."),
+        ("fauchecendre_spawn_egg", "|Il court à 11 blocs/s : même en sautant en sprint, on ne le distance pas.",
+         "|It runs at 11 blocks/s: even sprint-jumping, one does not outrun it."),
+        ("drake_de_vesh_spawn_egg", "|La nuit, il dort couché sur son nid (de jour, parfois une sieste) : approchez accroupi pour ne pas le réveiller ; à pied à moins de 10 blocs, ou en courant à moins de 16, il se réveille et attaque. Il se soigne en dormant. "
+         "Gravement blessé (moins de 30 %), il rompt le combat et rentre à son nid se soigner ; il ne se bat de nouveau que si on l'y suit. En vol, son ombre se dessine au sol.",
+         "|At night it sleeps lying on its nest (by day, sometimes a nap): come crouching so as not to wake it; on foot within 10 blocks, or running within 16, it wakes and attacks. It mends while it sleeps. "
+         "Badly hurt (under 30 %), it breaks off and flies home to mend; it fights again only if followed there. In flight, its shadow is drawn on the ground."),
+        ("prionosuchus_des_greves_spawn_egg", "|Il remonte sur les berges basses ; s'il ne peut pas sortir, il repart nager et cherche une autre berge.",
+         "|It climbs out onto low banks; if it cannot get out, it swims off and tries another bank.")):
+    _a, _b = JEI[_k]
+    JEI[_k] = (_a + _fr, _b + _en)
+
 FAUNA_LOOT = {
     "fauchecendre": [("minecraft:leather", 1, 3), ("minecraft:bone", 1, 2), ("behemothmoon:viande_de_tusker", 1, 2)],
     "charognard_ecarlate": [("minecraft:feather", 1, 3), ("minecraft:bone", 0, 1)],
