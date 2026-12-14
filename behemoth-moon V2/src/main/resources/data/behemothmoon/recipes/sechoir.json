@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PAP",
+    "TTT",
+    "P P"
+  ],
+  "key": {
+    "P": {
+      "item": "behemothmoon:crescent_planks"
+    },
+    "A": {
+      "item": "behemothmoon:lunar_silver_ingot"
+    },
+    "T": {
+      "item": "minecraft:string"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:sechoir",
+    "count": 1
+  }
+}

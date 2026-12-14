@@ -256,3 +256,118 @@ for tag, names in (("pickaxe", ["enclume_selenite", "enclume_argent_lunaire", "e
             cur["values"].append("behemothmoon:" + n)
     w(p, cur)
 print("lot 1 data written")
+
+
+# ================================================================ lot 2: the camp's life
+def mask(rows, palette):
+    im = blank()
+    for y, row in enumerate(rows):
+        for x, ch in enumerate(row):
+            if palette.get(ch):
+                im.putpixel((x, y), jit(palette[ch] + (255,), 3))
+    return outline(im)
+
+
+tex_item(mask(["................", "................", "................", "....bbbbbbbb....", "...bBBBBBBBBb...", "...bByyyyyyBb...",
+               "...bBy....yBb...", "...bBy.rr.yBb...", "...bBy..r.yBb...", "...bByyyyyyBb...", "...bBBBBBBBBb...", "...bBBcBBcBBb...",
+               "....bbbbbbbb....", "................", "................", "................"],
+              {"b": (34, 32, 36), "B": (56, 54, 60), "y": (200, 150, 64), ".": None, "r": (230, 40, 40), "c": (240, 90, 60)}), "sismographe_portatif")
+FISH_ROWS = ["................", "................", "..........tt....", ".........ttt....", "....bbbbbbbt....", "..bbBBBBBBbbt...",
+             ".bBBsBBsBBBbbt..", ".beBBBBBBBBBbt..", ".bBBsBBsBBBbbt..", "..bbBBBBBBbbt...", "....bbbbbbbt....", ".........ttt....",
+             "..........tt....", "................", "................", "................"]
+tex_item(mask(FISH_ROWS, {"b": (110, 70, 40), "B": (170, 120, 72), "s": (120, 78, 44), "e": (30, 20, 16), "t": (140, 96, 56)}), "poisson_seche")
+tex_item(mask(["................", "................", "..........tt....", ".........ttt....", "....bbgbbbbt....", "..bbBBgBBBbbt...",
+               ".bBBsBgsBBBbbt..", ".beBBBgBBBBBbt..", ".bBBsBgsBBBbbt..", "..bbBBgBBBbbt...", "....bbgbbbbt....", ".........ttt....",
+               "..........tt....", "................", "................", "................"],
+              {"b": (110, 70, 40), "B": (170, 120, 72), "s": (120, 78, 44), "e": (30, 20, 16), "t": (140, 96, 56), "g": (70, 150, 110)}), "appat_seche")
+tex_item(mask(["................", "................", "................", "....ww....ww....", "...wWWw..wWWw...", "...wWWwwwwWWw...",
+               "....wWmmmmWw....", ".....wmMMmw.....", ".....wmMMmw.....", "....wWmmmmWw....", "...wWWwwwwWWw...", "...wWWw..wWWw...",
+               "....ww....ww....", "................", "................", "................"],
+              {"w": (150, 120, 90), "W": (214, 190, 150), "m": (150, 60, 46), "M": (196, 96, 70)}), "friandise_du_loup")
+tex_item(mask(["................", "................", "................", "......s..s......", ".....pssssp.....", "...pppPssPppp...",
+               "..pPPPPsPPPPPp..", "..pPPPPsPPPPPp..", "..ssssssssssss..", "..pPPPPsPPPPPp..", "..pPPPPsPPPPPp..", "...pppPsPPppp...",
+               "................", "................", "................", "................"],
+              {"p": (70, 40, 110), "P": (118, 76, 170), "s": (226, 214, 190)}), "ration_des_iles")
+tex_item(mask(["................", "................", "................", "...jjjjjjjjjj...", "..jJJpJJJJpJJj..", "..jJpJpJJpJpJj..",
+               "..jJJpJJJJpJJj..", "..jjjjjjjjjjjj..", "..jJJJpJJpJJJj..", "..jJJpJppJpJJj..", "..jJJJpJJpJJJj..", "..jjjjjjjjjjjj..",
+               "...f.f.f.f.f....", "................", "................", "................"],
+              {"j": (20, 110, 96), "J": (40, 170, 150), "p": (200, 236, 210), "f": (40, 170, 150)}), "etoffe_de_jade")
+tex_item(mask(["................", "................", "...ff......ff...", "...fFf....fFf...", "....fFFFFFFf....", "...fFFsFFsFFf...",
+               "..fFsFFFFFFsFf..", "..fFFFFsFFFFFf..", "..fFsFFFFFsFFf..", "...fFFFsFFFFf...", "....fFFFFFFf....", ".....fFFFFf.....",
+               "......fFFf......", ".......ff.......", "................", "................"],
+              {"f": (60, 84, 74), "F": (110, 140, 120), "s": (40, 54, 48)}), "fourrure_de_lynx")
+
+# ---- blockstates
+YR = {"north": 0, "east": 90, "south": 180, "west": 270}
+
+
+def rot(y):
+    return {"y": y} if y else {}
+
+
+parts = []
+for fa, y in YR.items():
+    parts.append({"when": {"facing": fa}, "apply": dict({"model": "behemothmoon:block/abreuvoir"}, **rot(y))})
+    for lvl in range(1, 5):
+        parts.append({"when": {"facing": fa, "niveau": str(lvl)}, "apply": dict({"model": "behemothmoon:block/abreuvoir_eau_%d" % lvl}, **rot(y))})
+w(os.path.join(BS, "abreuvoir.json"), {"multipart": parts})
+w(os.path.join(BS, "phare.json"), {"variants": {"facing=%s,lit=%s" % (fa, lit): dict({"model": "behemothmoon:block/phare" + ("" if lit == "true" else "_eteint")}, **rot(y))
+                                                for fa, y in YR.items() for lit in ("true", "false")}})
+parts = []
+LOOK = {0: "dort", 1: "eveil", 2: "fore"}
+for fa, y in YR.items():
+    parts.append({"when": {"facing": fa}, "apply": dict({"model": "behemothmoon:block/sismographe"}, **rot(y))})
+    for i in (1, 2, 3):
+        parts.append({"when": {"facing": fa, "cristaux": "|".join(str(c) for c in range(0, i))},
+                      "apply": dict({"model": "behemothmoon:block/sismographe_cristal_%d_eteint" % i}, **rot(y))})
+        for st, look in LOOK.items():
+            parts.append({"when": {"facing": fa, "cristaux": "|".join(str(c) for c in range(i, 4)), "etat": str(st)},
+                          "apply": dict({"model": "behemothmoon:block/sismographe_cristal_%d_%s" % (i, look)}, **rot(y))})
+w(os.path.join(BS, "sismographe.json"), {"multipart": parts})
+for f in ("metier_jade", "sechoir"):
+    w(os.path.join(BS, f + ".json"), {"variants": {"facing=%s" % fa: dict({"model": "behemothmoon:block/" + f}, **rot(y)) for fa, y in YR.items()}})
+
+
+def merged(name, extra):
+    m = json.load(open(os.path.join(A, "models", "block", name + ".json")))
+    m = dict(m)
+    m["textures"] = dict(m["textures"])
+    m["elements"] = list(m["elements"])
+    for e in extra:
+        x = json.load(open(os.path.join(A, "models", "block", e + ".json")))
+        m["textures"].update({k: v for k, v in x["textures"].items() if k != "particle"})
+        m["elements"] += x["elements"]
+    w(os.path.join(A, "models", "item", name + ".json"), m)
+
+
+merged("abreuvoir", ["abreuvoir_eau_4"])
+w(os.path.join(A, "models", "item", "phare.json"), {"parent": "behemothmoon:block/phare"})
+merged("sismographe", ["sismographe_cristal_1_eveil", "sismographe_cristal_2_eveil", "sismographe_cristal_3_eteint", "sismographe_aiguille"])
+for f in ("metier_jade", "sechoir"):
+    w(os.path.join(A, "models", "item", f + ".json"), {"parent": "behemothmoon:block/" + f})
+
+# ---- loot, recipes, tags
+for f in ("abreuvoir", "phare", "sismographe", "metier_jade", "sechoir"):
+    drop_self(f)
+
+
+def shapeless(name, items, count=1):
+    w(os.path.join(RC, name + ".json"), {"type": "minecraft:crafting_shapeless", "category": "misc",
+                                         "ingredients": [{"item": i} for i in items], "result": {"item": "behemothmoon:" + name, "count": count}})
+
+
+shapeless("abreuvoir", ["behemothmoon:lunar_stone"] * 4 + ["behemothmoon:ramure_valcorne"] * 2 + ["minecraft:water_bucket"])
+shaped("phare", ["SLS", "GPG", "PPP"], {"S": "behemothmoon:lunar_silver_ingot", "L": "minecraft:lantern", "G": "minecraft:glass", "P": "behemothmoon:crescent_planks"})
+shaped("sismographe", ["BSB", "CMC", "BSB"], {"B": "minecraft:basalt", "S": "behemothmoon:sanguinite_ingot", "C": "minecraft:copper_ingot", "M": "minecraft:comparator"})
+shaped("metier_jade", ["S S", "ELE"], {"S": "behemothmoon:selenite_gem", "E": "behemothmoon:etoffe_vert_mousse", "L": "minecraft:loom"})
+shaped("sechoir", ["PAP", "TTT", "P P"], {"P": "behemothmoon:crescent_planks", "A": "behemothmoon:lunar_silver_ingot", "T": "minecraft:string"})
+shapeless("sismographe_portatif", ["behemothmoon:sismographe", "minecraft:compass"])
+shapeless("etoffe_de_jade", ["behemothmoon:etoffe_vert_mousse", "behemothmoon:pollen_jade"])
+for tag, names in (("pickaxe", ["abreuvoir", "sismographe"]), ("axe", ["phare", "metier_jade", "sechoir"])):
+    p = os.path.join(TG, tag + ".json")
+    cur = json.load(open(p))
+    for n in names:
+        if "behemothmoon:" + n not in cur["values"]:
+            cur["values"].append("behemothmoon:" + n)
+    w(p, cur)
+print("lot 2 data written")

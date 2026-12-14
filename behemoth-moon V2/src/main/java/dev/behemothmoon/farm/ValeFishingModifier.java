@@ -99,13 +99,14 @@ public class ValeFishingModifier extends LootModifier {
     private static Item draw(Spot spot, LootContext ctx) {
         Item[] fish = {ValeFarm.POISSON_JADE_CRU.get(), ValeFarm.DEUX_RAMES_CRU.get(), ValeFarm.GOUJON_CRU.get(),
                 ValeFarm.TRUITE_CRU.get(), ValeFarm.ANGUILLE_CRU.get()};
+        int[] ws = dev.behemothmoon.camp.Sechoir.bait(dev.behemothmoon.camp.Sechoir.angler(ctx), fish, spot.weights); // v2.29.0: a dried bait
         int total = 0;
-        for (int w : spot.weights) {
+        for (int w : ws) {
             total += w;
         }
         int roll = ctx.getRandom().nextInt(total);
         for (int i = 0; i < fish.length; i++) {
-            roll -= spot.weights[i];
+            roll -= ws[i];
             if (roll < 0) {
                 return fish[i];
             }

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "behemothmoon:item/fourrure_de_lynx"
+  }
+}

@@ -44,6 +44,12 @@ for x in range(16):
         e = x in (0, 15) or y in (0, 15) or x == 7 or y == 7
         im.putpixel((x, y), (90, 50, 150, 255) if e else jit((214, 150, 255), 18))
 save(im, "camp_lanterne")
+dark = Image.new("RGBA", (16, 16))
+for x in range(16):
+    for y in range(16):
+        r, g, b, a = im.getpixel((x, y))
+        dark.putpixel((x, y), (int(r * 0.45), int(g * 0.4), int(b * 0.55), a))
+save(dark, "camp_lanterne_eteinte")
 im = fill((60, 30, 110), 4)  # the banner with its crescent
 for x in range(16):
     for y in range(16):
@@ -79,6 +85,11 @@ for a in range(0, 181, 30):
     im.putpixel((x, y), (60, 40, 30, 255))
 save(im, "camp_cadran")
 save(bevel(fill((230, 40, 44), 12), (255, 150, 150, 255), (120, 10, 16, 255)), "camp_cristal_rouge")
+save(bevel(fill((70, 30, 32), 5), (110, 60, 60, 255), (40, 14, 16, 255)), "camp_cristal_eteint")
+save(bevel(fill((240, 150, 40), 10), (255, 220, 140, 255), (150, 80, 10, 255)), "camp_cristal_dort")
+save(bevel(fill((235, 36, 40), 12), (255, 150, 150, 255), (120, 10, 16, 255)), "camp_cristal_eveil")
+save(bevel(fill((255, 235, 225), 8), (255, 255, 255, 255), (255, 120, 90, 255)), "camp_cristal_fore")
+save(fill((200, 30, 26), 6), "camp_aiguille")
 im = fill((40, 150, 130), 8)  # the jade cloth, with its pattern
 for x in range(16):
     for y in range(16):
@@ -119,9 +130,11 @@ CL = "behemothmoon:block/crescent_log"
 model("abreuvoir", {"pierre": "behemothmoon:block/camp_pierre_val", "eau": "behemothmoon:block/camp_eau_turquoise", "mousse": "behemothmoon:block/camp_mousse",
                     "corne": "behemothmoon:block/camp_corne", "gemme": "behemothmoon:block/camp_gemme_jade"},
       [box([0, 0, 2], [16, 2, 14], "#pierre"), box([0, 2, 2], [16, 8, 4], "#pierre"), box([0, 2, 12], [16, 8, 14], "#pierre"),
-       box([0, 2, 4], [2, 8, 12], "#pierre"), box([14, 2, 4], [16, 8, 12], "#pierre"), box([2, 2, 4], [14, 6.5, 12], "#eau"),
+       box([0, 2, 4], [2, 8, 12], "#pierre"), box([14, 2, 4], [16, 8, 12], "#pierre"),
        box([6.5, 3, 1.6], [9.5, 6, 2], "#gemme"), box([0, 7.5, 2], [5, 8.3, 4.5], "#mousse"), box([11, 7.5, 11.5], [16, 8.3, 14], "#mousse"),
        box([0.5, 8, 6.5], [2.5, 10.5, 9.5], "#corne"), box([-0.5, 10, 7], [1.5, 12.5, 9], "#corne"), box([-1.5, 12, 7.2], [0.5, 14.5, 8.8], "#corne"), box([-1.5, 14.5, 7.5], [-0.2, 16.5, 8.5], "#corne"), box([-1, 16.5, 7.7], [0, 18, 8.3], "#corne"), box([13.5, 8, 6.5], [15.5, 10.5, 9.5], "#corne"), box([14.5, 10, 7], [16.5, 12.5, 9], "#corne"), box([15.5, 12, 7.2], [17.5, 14.5, 8.8], "#corne"), box([16.2, 14.5, 7.5], [17.5, 16.5, 8.5], "#corne"), box([16, 16.5, 7.7], [17, 18, 8.3], "#corne")])
+for lvl, h in ((1, 3.0), (2, 4.2), (3, 5.4), (4, 6.6)):
+    model("abreuvoir_eau_%d" % lvl, {"eau": "behemothmoon:block/camp_eau_turquoise"}, [box([2, 2, 4], [14, h, 12], "#eau")])
 # the mist lighthouse (two blocks high): a frame of crescent wood on a silver-cornered plinth, a violet lantern, a roof,
 # a crescent on top, banners with crescents
 ph = [box([1, 0, 1], [15, 2, 15], "#planches"), box([0.5, 0, 0.5], [3, 2.5, 3], "#argent"), box([13, 0, 0.5], [15.5, 2.5, 3], "#argent"),
@@ -137,8 +150,13 @@ ph = [box([1, 0, 1], [15, 2, 15], "#planches"), box([0.5, 0, 0.5], [3, 2.5, 3], 
       {"from": [5, 4, 13.6], "to": [11, 12.5, 13.6], "faces": {"north": {"texture": "#banniere", "uv": [0, 0, 16, 16]}, "south": {"texture": "#banniere", "uv": [0, 0, 16, 16]}}}]
 for d in ph[11]["faces"].values():
     d["forge_data"] = {"block_light": 15, "sky_light": 15}
-model("phare", {"planches": CP, "bois": CL, "argent": "behemothmoon:block/camp_argent", "lanterne": "behemothmoon:block/camp_lanterne",
-                "banniere": "behemothmoon:block/camp_banniere"}, ph)
+PH_TEX = {"planches": CP, "bois": CL, "argent": "behemothmoon:block/camp_argent", "lanterne": "behemothmoon:block/camp_lanterne",
+          "banniere": "behemothmoon:block/camp_banniere"}
+model("phare", PH_TEX, ph)
+dim = json.loads(json.dumps(ph))
+for d in dim[11]["faces"].values():
+    d.pop("forge_data", None)
+model("phare_eteint", dict(PH_TEX, lanterne="behemothmoon:block/camp_lanterne_eteinte"), dim)
 # the basalt seismograph: a basalt case on copper feet, its brass dial in front, three red crystals in brass sockets
 sis = [box([0.5, 0, 0.5], [3, 2, 3], "#cuivre"), box([13, 0, 0.5], [15.5, 2, 3], "#cuivre"), box([0.5, 0, 13], [3, 2, 15.5], "#cuivre"),
        box([13, 0, 13], [15.5, 2, 15.5], "#cuivre"), box([1, 1, 1], [15, 10, 15], "#basalte"), box([2, 10, 2], [14, 11, 14], "#basalte"),
@@ -147,10 +165,13 @@ dial = {"from": [4, 3.5, 0.3], "to": [12, 8.5, 0.3], "faces": {"north": {"textur
 sis.append(dial)
 for i, (x0, h) in enumerate(((3, 3.5), (6.5, 5.0), (10, 7.0))):
     sis.append(box([x0, 11, 6], [x0 + 3, 12, 9], "#laiton"))
-    c = box([x0 + 0.6, 12, 6.6], [x0 + 2.4, 12 + h, 8.4], "#cristal")
-    for d in c["faces"].values():
-        d["forge_data"] = {"block_light": 15, "sky_light": 15}
-    sis.append(c)
+    for look in ("eteint", "dort", "eveil", "fore"):
+        c = box([x0 + 0.6, 12, 6.6], [x0 + 2.4, 12 + h, 8.4], "#cristal")
+        if look != "eteint":
+            for d in c["faces"].values():
+                d["forge_data"] = {"block_light": 15, "sky_light": 15}
+        model("sismographe_cristal_%d_%s" % (i + 1, look), {"cristal": "behemothmoon:block/camp_cristal_" + look}, [c])
+model("sismographe_aiguille", {"aiguille": "behemothmoon:block/camp_aiguille"}, [box([7.75, 4.1, 0.05], [8.25, 7.7, 0.25], "#aiguille")])
 model("sismographe", {"basalte": "behemothmoon:block/camp_basalte", "cuivre": "behemothmoon:block/camp_cuivre", "laiton": "behemothmoon:block/camp_laiton",
                       "cadran": "behemothmoon:block/camp_cadran", "cristal": "behemothmoon:block/camp_cristal_rouge"}, sis)
 # the jade loom: a frame of pale wood with vines, the warp, the cloth falling over its front, a spool, a jade gem

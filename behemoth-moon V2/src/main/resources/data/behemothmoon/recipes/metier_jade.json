@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S S",
+    "ELE"
+  ],
+  "key": {
+    "S": {
+      "item": "behemothmoon:selenite_gem"
+    },
+    "E": {
+      "item": "behemothmoon:etoffe_vert_mousse"
+    },
+    "L": {
+      "item": "minecraft:loom"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:metier_jade",
+    "count": 1
+  }
+}

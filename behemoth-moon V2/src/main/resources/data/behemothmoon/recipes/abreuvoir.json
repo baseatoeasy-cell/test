@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "behemothmoon:lunar_stone"
+    },
+    {
+      "item": "behemothmoon:lunar_stone"
+    },
+    {
+      "item": "behemothmoon:lunar_stone"
+    },
+    {
+      "item": "behemothmoon:lunar_stone"
+    },
+    {
+      "item": "behemothmoon:ramure_valcorne"
+    },
+    {
+      "item": "behemothmoon:ramure_valcorne"
+    },
+    {
+      "item": "minecraft:water_bucket"
+    }
+  ],
+  "result": {
+    "item": "behemothmoon:abreuvoir",
+    "count": 1
+  }
+}

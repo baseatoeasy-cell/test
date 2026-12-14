@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SLS",
+    "GPG",
+    "PPP"
+  ],
+  "key": {
+    "S": {
+      "item": "behemothmoon:lunar_silver_ingot"
+    },
+    "L": {
+      "item": "minecraft:lantern"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "P": {
+      "item": "behemothmoon:crescent_planks"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:phare",
+    "count": 1
+  }
+}

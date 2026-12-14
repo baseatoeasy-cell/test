@@ -759,6 +759,11 @@ public class BehemoonCreature extends PathfinderMob {
     public String motion;
     /** v2.28.0 - asleep (the Drake on its nest): it sees no one. */
     public boolean asleep;
+    /** v2.29.0 - a Valcorne fed by hand or born of breeding (the trough draws only these), the trough's benefit's end,
+     * a Lava Golem breaking through a wall (the seismograph's "drilling"). */
+    public boolean domestic;
+    public long drinkUntil;
+    public long drillUntil;
     /** Fleeing: its run clip as soon as it moves. */
     public boolean fleeing;
     private int movingTicks;
@@ -1111,6 +1116,8 @@ public class BehemoonCreature extends PathfinderMob {
             tag.putInt("Sex", sex);
             tag.putLong("MoultNext", mueNext);
             tag.putFloat("Growth", growth());
+            tag.putBoolean("Domestic", domestic);
+            tag.putLong("DrinkUntil", drinkUntil);
         }
     }
 
@@ -1154,6 +1161,8 @@ public class BehemoonCreature extends PathfinderMob {
             sex = tag.getInt("Sex");
             mueNext = tag.getLong("MoultNext");
             setGrowth(tag.getFloat("Growth"));
+            domestic = tag.getBoolean("Domestic");
+            drinkUntil = tag.getLong("DrinkUntil");
         }
         CreatureSpecies b = baseSpecies();
         if (tag.contains("Variant") && !b.variants.isEmpty()) {

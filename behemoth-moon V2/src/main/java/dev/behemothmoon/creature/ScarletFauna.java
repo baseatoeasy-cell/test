@@ -342,7 +342,9 @@ public final class ScarletFauna {
                 m.getNavigation().stop();
                 m.motion = "lava_golem.sleep";
                 Player sprinter = near(m, 7.0, false);
-                boolean heard = now - m.lastSignal < 20 || sprinter != null && sprinter.isSprinting();
+                // v2.29.0: a Lynx-fur lining muffles the running (never the mining nor the blows: the signals)
+                boolean heard = now - m.lastSignal < 20 || sprinter != null && sprinter.isSprinting()
+                        && sprinter.distanceTo(m) < 7.0 * dev.behemothmoon.camp.Loom.hearing(sprinter);
                 if (heard) {
                     LegionBrain.trace("golem wakes: " + (sprinter != null && sprinter.isSprinting() ? "a sprinter at " + String.format("%.1f", sprinter.distanceTo(m)) : "a signal " + (now - m.lastSignal) + " ticks ago"));
                     // it uncurls, turns to the noise: about 46 ticks before it can strike (sheet)
@@ -533,6 +535,7 @@ public final class ScarletFauna {
         private void startBreach(ServerLevel level, long now) {
             LivingEntity t = m.getTarget();
             breachStart = now;
+            m.drillUntil = now + 100;
             m.getNavigation().stop();
             m.perform(0, t != null ? m.yawTo(t.position()) : m.getYRot(), "lava_golem.breach");
             m.playKind("breach");

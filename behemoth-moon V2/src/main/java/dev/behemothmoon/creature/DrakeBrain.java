@@ -99,7 +99,9 @@ public final class DrakeBrain {
                 m.asleep = true;
                 net.minecraft.world.entity.player.Player near = level.getNearestPlayer(m.getX(), m.getY(), m.getZ(), 16.0,
                         e -> e instanceof net.minecraft.world.entity.player.Player pl && !pl.isCreative() && !pl.isSpectator()
-                                && (pl.isSprinting() || !pl.isShiftKeyDown() && pl.distanceTo(m) < 10.0F));
+                                // v2.29.0: a Lynx-fur lining muffles the steps and the running
+                                && (pl.isSprinting() && pl.distanceTo(m) < 16.0F * dev.behemothmoon.camp.Loom.hearing(pl)
+                                || !pl.isShiftKeyDown() && pl.distanceTo(m) < 10.0F * dev.behemothmoon.camp.Loom.hearing(pl)));
                 if (near != null || m.getTarget() != null || now >= sleepUntil || m.hurtTime > 0) {
                     wake(now, near != null ? near : m.getTarget());
                 } else {

@@ -516,6 +516,9 @@ public final class ScarletLife {
                 continue;
             }
             BlockPos at = top.below(depth / 2 + 1);
+            if (dev.behemothmoon.camp.Lighthouse.suppressed(level, x + 0.5, at.getY(), z + 0.5)) {
+                return null; // v2.29.0: a mist lighthouse keeps four in five away
+            }
             BehemoonCreature c = type("mosasaure_des_gouffres").create(level);
             if (c == null) {
                 return null;

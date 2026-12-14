@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "behemothmoon:etoffe_vert_mousse"
+    },
+    {
+      "item": "behemothmoon:pollen_jade"
+    }
+  ],
+  "result": {
+    "item": "behemothmoon:etoffe_de_jade",
+    "count": 1
+  }
+}

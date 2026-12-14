@@ -59,6 +59,10 @@ public final class ClientSetup {
         event.registerBlockEntityRenderer(dev.behemothmoon.registry.ScarletFarm.FUMOIR_BE.get(), FumoirRenderer::new); // v2.28.0
         event.registerBlockEntityRenderer(dev.behemothmoon.registry.CampFarm.FEU_BE.get(), CampRenderers.FireRenderer::new); // v2.29.0
         event.registerBlockEntityRenderer(dev.behemothmoon.registry.CampFarm.PRESSE_BE.get(), CampRenderers.PressRenderer::new);
+        event.registerBlockEntityRenderer(dev.behemothmoon.registry.CampFarm.PHARE_BE.get(), CampRenderers.LighthouseRenderer::new);
+        event.registerBlockEntityRenderer(dev.behemothmoon.registry.CampFarm.SECHOIR_BE.get(), CampRenderers.RackRenderer::new);
+        event.registerBlockEntityRenderer(dev.behemothmoon.registry.CampFarm.SISMOGRAPHE_BE.get(), CampRenderers.SeismographRenderer::new);
+        event.registerBlockEntityRenderer(dev.behemothmoon.registry.CampFarm.METIER_BE.get(), CampRenderers.LoomRenderer::new);
     }
 
     @SubscribeEvent
@@ -187,6 +191,7 @@ public final class ClientSetup {
         event.register(FumoirRenderer.DOOR);
         event.register(FumoirRenderer.HOOK);
         event.register(CampRenderers.PressRenderer.SCREW);
+        event.register(CampRenderers.SeismographRenderer.NEEDLE);
     }
 
     /** v2.25.1 - the fumoir's recipes in the smoker's recipe book tab (no unknown category in the log). */

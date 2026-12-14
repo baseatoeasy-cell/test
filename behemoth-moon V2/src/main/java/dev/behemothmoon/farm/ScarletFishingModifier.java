@@ -96,13 +96,14 @@ public class ScarletFishingModifier extends LootModifier {
 
     private static Item draw(Spot spot, LootContext ctx) {
         Item[] fish = {ScarletFarm.GOBIE_CRU.get(), ScarletFarm.HARENG_CRU.get(), ScarletFarm.RAIE_CRU.get(), ScarletFarm.ANGUILLE_CRU.get()};
+        int[] ws = dev.behemothmoon.camp.Sechoir.bait(dev.behemothmoon.camp.Sechoir.angler(ctx), fish, spot.weights); // v2.29.0: a dried bait
         int total = 0;
-        for (int x : spot.weights) {
+        for (int x : ws) {
             total += x;
         }
         int roll = ctx.getRandom().nextInt(total);
         for (int i = 0; i < fish.length; i++) {
-            roll -= spot.weights[i];
+            roll -= ws[i];
             if (roll < 0) {
                 return fish[i];
             }

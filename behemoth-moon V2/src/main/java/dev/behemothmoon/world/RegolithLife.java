@@ -435,6 +435,9 @@ public final class RegolithLife {
                 continue;
             }
             BlockPos at = top.below(depth(level, top) - 1);
+            if (dev.behemothmoon.camp.Lighthouse.suppressed(level, at.getX() + 0.5, at.getY(), at.getZ() + 0.5)) {
+                return; // v2.29.0: a mist lighthouse keeps four in five away
+            }
             BehemoonCreature f = spawn(level, "fendecume", at.getX() + 0.5, at.getY(), at.getZ() + 0.5, r.nextFloat() * 360.0F, true);
             if (f != null) {
                 f.home = at;

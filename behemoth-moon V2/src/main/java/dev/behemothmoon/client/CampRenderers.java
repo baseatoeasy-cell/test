@@ -166,4 +166,153 @@ public final class CampRenderers {
             ps.popPose();
         }
     }
+
+    // ---------------------------------------------------------------- lot 2
+
+    /** The mist lighthouse's beam, from its crescent up, in its glass's colour, while it is lit. */
+    public static class LighthouseRenderer implements BlockEntityRenderer<dev.behemothmoon.camp.Lighthouse.LighthouseEntity> {
+        public LighthouseRenderer(BlockEntityRendererProvider.Context ctx) {
+        }
+
+        @Override
+        public void render(dev.behemothmoon.camp.Lighthouse.LighthouseEntity be, float pt, PoseStack ps, MultiBufferSource buffers, int light, int overlay) {
+            if (!be.getBlockState().getValue(dev.behemothmoon.camp.Lighthouse.LighthouseBlock.LIT) || be.getLevel() == null) {
+                return;
+            }
+            net.minecraft.client.renderer.blockentity.BeaconRenderer.renderBeaconBeam(ps, buffers, net.minecraft.client.renderer.blockentity.BeaconRenderer.BEAM_LOCATION,
+                    pt, 1.0F, be.getLevel().getGameTime(), 2, 320, be.beam(), 0.12F, 0.18F);
+        }
+
+        @Override
+        public boolean shouldRenderOffScreen(dev.behemothmoon.camp.Lighthouse.LighthouseEntity be) {
+            return true;
+        }
+
+        @Override
+        public int getViewDistance() {
+            return 256;
+        }
+    }
+
+    /** The drying rack: on each of its three cords, the piece that really hangs there, swaying a little. */
+    public static class RackRenderer implements BlockEntityRenderer<dev.behemothmoon.camp.Sechoir.RackEntity> {
+        public RackRenderer(BlockEntityRendererProvider.Context ctx) {
+        }
+
+        @Override
+        public void render(dev.behemothmoon.camp.Sechoir.RackEntity be, float pt, PoseStack ps, MultiBufferSource buffers, int light, int overlay) {
+            var mc = Minecraft.getInstance();
+            Direction facing = be.getBlockState().getValue(dev.behemothmoon.camp.Sechoir.RackBlock.FACING);
+            float t = (be.getLevel() == null ? 0 : be.getLevel().getGameTime()) + pt;
+            ps.pushPose();
+            ps.translate(0.5, 0.0, 0.5);
+            ps.mulPose(Axis.YP.rotationDegrees(-facing.toYRot() + 180.0F));
+            ps.translate(-0.5, 0.0, -0.5);
+            for (int i = 0; i < dev.behemothmoon.camp.Sechoir.HOOKS; i++) {
+                ItemStack s = be.hooks.get(i);
+                if (s.isEmpty()) {
+                    continue;
+                }
+                ps.pushPose();
+                ps.translate((4.75 + i * 3.0) / 16.0, 11.0 / 16.0, 8.0 / 16.0);
+                ps.mulPose(Axis.ZP.rotationDegrees((float) Math.sin(t * 0.05 + i * 1.7) * 4.0F));
+                ps.translate(0.0, -2.6 / 16.0, 0.0);
+                ps.mulPose(Axis.ZP.rotationDegrees(-90.0F)); // the fish hangs head down
+                ps.scale(0.42F, 0.42F, 0.42F);
+                mc.getItemRenderer().renderStatic(s, ItemDisplayContext.FIXED, light, overlay, ps, buffers, be.getLevel(), (int) be.getBlockPos().asLong() + i);
+                ps.popPose();
+            }
+            ps.popPose();
+        }
+    }
+
+    /** The seismograph's needle on its dial: back at rest, a little up for a golem asleep, swinging for one awake, hard over and trembling for one drilling. */
+    public static class SeismographRenderer implements BlockEntityRenderer<dev.behemothmoon.camp.Seismograph.SeismographEntity> {
+        public static final ResourceLocation NEEDLE = new ResourceLocation("behemothmoon", "block/sismographe_aiguille");
+
+        public SeismographRenderer(BlockEntityRendererProvider.Context ctx) {
+        }
+
+        @Override
+        public void render(dev.behemothmoon.camp.Seismograph.SeismographEntity be, float pt, PoseStack ps, MultiBufferSource buffers, int light, int overlay) {
+            var mc = Minecraft.getInstance();
+            var st = be.getBlockState();
+            Direction facing = st.getValue(dev.behemothmoon.camp.Seismograph.SeismographBlock.FACING);
+            int crystals = st.getValue(dev.behemothmoon.camp.Seismograph.CRISTAUX);
+            int state = st.getValue(dev.behemothmoon.camp.Seismograph.ETAT);
+            float t = (be.getLevel() == null ? 0 : be.getLevel().getGameTime()) + pt;
+            float angle = crystals == 0 ? 70.0F : state == 0 ? 35.0F - crystals * 5.0F : state == 1 ? (float) Math.sin(t * 0.15) * 14.0F - crystals * 6.0F
+                    : -55.0F + (float) Math.sin(t * 1.7) * 5.0F;
+            ps.pushPose();
+            ps.translate(0.5, 0.0, 0.5);
+            ps.mulPose(Axis.YP.rotationDegrees(-facing.toYRot() + 180.0F));
+            ps.translate(-0.5, 0.0, -0.5);
+            ps.translate(8.0 / 16.0, 4.1 / 16.0, 0.0);
+            ps.mulPose(Axis.ZP.rotationDegrees(angle));
+            ps.translate(-8.0 / 16.0, -4.1 / 16.0, 0.0);
+            BakedModel m = mc.getModelManager().getModel(NEEDLE);
+            mc.getBlockRenderer().getModelRenderer().renderModel(ps.last(), buffers.getBuffer(RenderType.cutout()), st, m, 1.0F, 1.0F, 1.0F,
+                    net.minecraft.client.renderer.LightTexture.FULL_BRIGHT, overlay, ModelData.EMPTY, RenderType.cutout());
+            ps.popPose();
+        }
+    }
+
+    /** The loom: the moult cloth folded on its bench, the special material laid by it. */
+    public static class LoomRenderer implements BlockEntityRenderer<dev.behemothmoon.camp.Loom.LoomEntity> {
+        public LoomRenderer(BlockEntityRendererProvider.Context ctx) {
+        }
+
+        @Override
+        public void render(dev.behemothmoon.camp.Loom.LoomEntity be, float pt, PoseStack ps, MultiBufferSource buffers, int light, int overlay) {
+            var mc = Minecraft.getInstance();
+            Direction facing = be.getBlockState().getValue(dev.behemothmoon.camp.Loom.LoomBlock.FACING);
+            ps.pushPose();
+            ps.translate(0.5, 0.0, 0.5);
+            ps.mulPose(Axis.YP.rotationDegrees(-facing.toYRot() + 180.0F));
+            ps.translate(-0.5, 0.0, -0.5);
+            for (int i = 0; i < 2; i++) {
+                ItemStack s = be.box.getItem(i);
+                if (s.isEmpty()) {
+                    continue;
+                }
+                ps.pushPose();
+                ps.translate(i == 0 ? 5.5 / 16.0 : 10.5 / 16.0, 5.8 / 16.0, 8.0 / 16.0);
+                ps.mulPose(Axis.XP.rotationDegrees(90.0F));
+                ps.scale(0.3F, 0.3F, 0.3F);
+                mc.getItemRenderer().renderStatic(s, ItemDisplayContext.FIXED, light, overlay, ps, buffers, be.getLevel(), (int) be.getBlockPos().asLong() + i);
+                ps.popPose();
+            }
+            ps.popPose();
+        }
+    }
+
+    @net.minecraftforge.fml.common.Mod.EventBusSubscriber(modid = dev.behemothmoon.BehemothMoon.MOD_ID, value = net.minecraftforge.api.distmarker.Dist.CLIENT)
+    public static final class Ticks {
+        private Ticks() {
+        }
+
+        @net.minecraftforge.eventbus.api.SubscribeEvent
+        public static void tick(net.minecraftforge.event.TickEvent.ClientTickEvent e) {
+            if (e.phase == net.minecraftforge.event.TickEvent.Phase.END) {
+                boats(Minecraft.getInstance());
+            }
+        }
+    }
+
+    /** The lighthouse's boats: where the boat is driven, a quarter faster straight ahead on the water, once however many cover it. */
+    public static void boats(Minecraft mc) {
+        if (mc.player == null || mc.isPaused() || !(mc.player.getVehicle() instanceof net.minecraft.world.entity.vehicle.Boat b) || !b.isControlledByLocalInstance()
+                || !mc.player.input.up || dev.behemothmoon.camp.Lighthouse.CLIENT.isEmpty()) {
+            return;
+        }
+        boolean water = b.level().getFluidState(b.blockPosition()).is(net.minecraft.tags.FluidTags.WATER)
+                || b.level().getFluidState(b.blockPosition().below()).is(net.minecraft.tags.FluidTags.WATER);
+        if (!water || !dev.behemothmoon.camp.Lighthouse.covers(dev.behemothmoon.camp.Lighthouse.CLIENT, b.getX(), b.getY(), b.getZ())) {
+            return;
+        }
+        // the boat's top speed on water is 0.40 a tick; a push after the move counts 0.9 x 10: 0.40 x 25 % / 9 makes the quarter
+        float a = b.getYRot() * ((float) Math.PI / 180.0F);
+        double push = 0.40 * 0.25 / 9.0;
+        b.setDeltaMovement(b.getDeltaMovement().add(-Mth.sin(a) * push, 0.0, Mth.cos(a) * push));
+    }
 }

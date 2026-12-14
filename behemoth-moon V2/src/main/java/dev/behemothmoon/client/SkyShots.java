@@ -1642,13 +1642,16 @@ public final class SkyShots {
             log("q229 " + label + ": no menu (" + p.containerMenu + ")");
             return;
         }
-        m.getSlot(0).set(left);
-        m.getSlot(1).set(right);
+        m.getSlot(0).set(left.copy());
+        m.getSlot(1).set(right.copy());
         if (name != null) {
             m.setItemName(name);
         }
         int lv = p.experienceLevel;
         int rightBefore = right.getCount();
+        if (left.isEmpty()) {
+            log("q229 " + label + ": (test) empty left piece");
+        }
         log("q229 " + label + ": " + anvilState(p));
         m.clicked(2, 0, net.minecraft.world.inventory.ClickType.QUICK_MOVE, p);
         log("q229 " + label + " taken: levels " + lv + " -> " + p.experienceLevel + ", right left " + m.getSlot(1).getItem().getCount() + "/" + rightBefore
@@ -1675,9 +1678,9 @@ public final class SkyShots {
                 server.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(false, server);
                 command(server, String.format("kill @e[type=!player,x=%d,y=%d,z=%d,distance=..160]", x, y, z));
                 for (int dy = 0; dy <= 12; dy += 2) {
-                    command(server, String.format("fill %d %d %d %d %d %d air", x - 16, y + dy, z - 8, x + 16, y + dy + 1, z + 20));
+                    command(server, String.format("fill %d %d %d %d %d %d air", x - 16, y + dy, z - 12, x + 16, y + dy + 1, z + 24));
                 }
-                command(server, String.format("fill %d %d %d %d %d %d behemothmoon:scorched_rock", x - 16, y - 3, z - 8, x + 16, y - 1, z + 20));
+                command(server, String.format("fill %d %d %d %d %d %d behemothmoon:scorched_rock", x - 16, y - 3, z - 12, x + 16, y - 1, z + 24));
                 command(server, String.format("setblock %d %d %d behemothmoon:feu_val[facing=south]", val.getX(), y, z));
                 command(server, String.format("setblock %d %d %d behemothmoon:feu_croissants[facing=south]", cro.getX(), y, z));
                 command(server, String.format("setblock %d %d %d behemothmoon:feu_legion[facing=south]", leg.getX(), y, z));
@@ -1738,6 +1741,7 @@ public final class SkyShots {
                 }
                 log("q229 aura near the Legion fire (4 blocks): " + p.getActiveEffects().stream().map(e -> e.getEffect().getDescriptionId() + " " + e.getDuration() + (e.isAmbient() ? " ambient" : "")).toList());
                 p.getInventory().clearContent();
+                p.getInventory().selected = 8;
                 for (int i = 0; i < 9; i++) {
                     useOn(p, leg, net.minecraft.world.item.ItemStack.EMPTY);
                 }
@@ -1745,13 +1749,7 @@ public final class SkyShots {
                 log("q229 taken from the Legion fire: " + meat + " " + (meat.hasTag() ? meat.getTag() : "{}") + ", inventory " + p.getInventory().items.stream().filter(s -> !s.isEmpty()).toList());
                 p.getFoodData().setFoodLevel(6);
                 p.removeAllEffects();
-                int slot = p.getInventory().findSlotMatchingItem(meat);
-                if (slot >= 0) {
-                    p.getInventory().selected = slot < 9 ? slot : 0;
-                    if (slot >= 9) {
-                        p.getInventory().setItem(0, p.getInventory().removeItemNoUpdate(slot));
-                    }
-                }
+                p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, meat.copyWithCount(1));
                 p.startUsingItem(net.minecraft.world.InteractionHand.MAIN_HAND);
             });
             return 50;
@@ -1806,10 +1804,10 @@ public final class SkyShots {
                 anvilTry(p, san, dia, bm("plaque_trempe_2", 1), null, "sanguinite plate II on a fresh sword (refused)");
                 p.getInventory().clearContent();
                 anvilTry(p, san, dia, bm("plaque_trempe_1", 1), null, "sanguinite plate I");
-                var t = found(p, net.minecraft.world.item.Items.DIAMOND_SWORD);
+                var t = found(p, net.minecraft.world.item.Items.DIAMOND_SWORD).copy();
                 p.getInventory().clearContent();
                 anvilTry(p, san, t, bm("plaque_trempe_2", 1), null, "sanguinite plate II");
-                t = found(p, net.minecraft.world.item.Items.DIAMOND_SWORD);
+                t = found(p, net.minecraft.world.item.Items.DIAMOND_SWORD).copy();
                 p.getInventory().clearContent();
                 anvilTry(p, san, t, bm("plaque_trempe_3", 1), null, "sanguinite plate III");
                 t = found(p, net.minecraft.world.item.Items.DIAMOND_SWORD).copy();
@@ -1886,6 +1884,119 @@ public final class SkyShots {
             return 40;
         });
         STEPS.add(mc2 -> shot(mc2, "scarlet_q229_ateliers"));
+        // lot 2: trough, lighthouse, seismograph, drying rack, loom
+        BlockPos tr = new BlockPos(x - 8, y, z - 6), ph = new BlockPos(x - 4, y, z - 6), si = new BlockPos(x, y, z - 6), se = new BlockPos(x + 4, y, z - 6), lo = new BlockPos(x + 8, y, z - 6);
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                ServerPlayer p = sp(server);
+                command(server, String.format("setblock %d %d %d behemothmoon:abreuvoir[facing=south]", tr.getX(), y, tr.getZ()));
+                command(server, String.format("setblock %d %d %d behemothmoon:phare[facing=south]", ph.getX(), y, ph.getZ()));
+                command(server, String.format("setblock %d %d %d behemothmoon:sismographe[facing=south]", si.getX(), y, si.getZ()));
+                command(server, String.format("setblock %d %d %d behemothmoon:sechoir[facing=south]", se.getX(), y, se.getZ()));
+                command(server, String.format("setblock %d %d %d behemothmoon:metier_jade[facing=south]", lo.getX(), y, lo.getZ()));
+                p.teleportTo(moon, x + 0.5, y, z - 2.5, 180.0F, 20.0F);
+                log("q229 trough filled: " + useOn(p, tr, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.WATER_BUCKET)) + ", hand " + p.getMainHandItem()
+                        + ", state " + moon.getBlockState(tr));
+                var v = put(moon, "valcorne", tr.getX() - 6.5, y, tr.getZ() + 0.5, 90.0F);
+                v.setVariant(0);
+                v.applySpeciesAttributes();
+                v.domestic = true;
+                var wild = put(moon, "valcorne", tr.getX() - 6.5, y, tr.getZ() + 4.5, 90.0F);
+                wild.setVariant(1);
+                wild.applySpeciesAttributes();
+                log("q229 lighthouse glass: " + useOn(p, ph, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.CYAN_STAINED_GLASS)));
+                var g = put(moon, "lava_golem", si.getX() + 20.5, y, si.getZ() + 0.5, 90.0F);
+                g.setNoAi(true);
+                log("q229 rack: raw fish " + useOn(p, se, bm("hareng_de_braise_cru", 1)) + ", loom: cloth " + useOn(p, lo, bm("etoffe_vert_mousse", 1))
+                        + " fur " + useOn(p, lo, bm("fourrure_de_lynx", 1)));
+                var chest = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_CHESTPLATE);
+                useOn(p, lo, chest);
+                var lined = p.getMainHandItem().copy();
+                log("q229 loom lined: " + lined + " " + (lined.hasTag() ? lined.getTag() : "{}"));
+                p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, lined);
+                log("q229 hearing with one lined piece: " + dev.behemothmoon.camp.Loom.hearing(p) + " (expected 0.85)");
+                int n = 0;
+                for (int i = 0; i < 1000; i++) {
+                    n += dev.behemothmoon.camp.Lighthouse.suppressed(moon, ph.getX() + 10, y, ph.getZ() + 10) ? 1 : 0;
+                }
+                log("q229 lighthouse before its first second: suppressed " + n + "/1000");
+            });
+            return 140;
+        });
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                long now = moon.getGameTime();
+                int n = 0;
+                for (int i = 0; i < 1000; i++) {
+                    n += dev.behemothmoon.camp.Lighthouse.suppressed(moon, ph.getX() + 10, y, ph.getZ() + 10) ? 1 : 0;
+                }
+                int far = 0;
+                for (int i = 0; i < 1000; i++) {
+                    far += dev.behemothmoon.camp.Lighthouse.suppressed(moon, ph.getX() + 80, y, ph.getZ()) ? 1 : 0;
+                }
+                log("q229 lighthouse: " + moon.getBlockState(ph) + ", suppressed within " + n + "/1000, at 80 blocks " + far + "/1000");
+                for (var v : all(moon, Vec3.atCenterOf(tr), 20, "valcorne")) {
+                    log("q229 valcorne domestic " + v.domestic + " drinking for " + (v.drinkUntil - now) + " ticks, at " + String.format("%.1f", Math.sqrt(v.distanceToSqr(Vec3.atCenterOf(tr)))));
+                    if (v.domestic) {
+                        v.mueNext = now;
+                    }
+                }
+                if (moon.getBlockEntity(tr) instanceof dev.behemothmoon.camp.Trough.TroughEntity t) {
+                    log("q229 trough quarters " + t.quarters + " " + moon.getBlockState(tr));
+                }
+                log("q229 seismograph (golem 20 blocks, awake): " + moon.getBlockState(si) + " signal " + moon.getSignal(si.north(), net.minecraft.core.Direction.NORTH));
+                for (var g : all(moon, Vec3.atCenterOf(si), 30, "lava_golem")) {
+                    g.drillUntil = now + 200;
+                }
+                if (moon.getBlockEntity(se) instanceof dev.behemothmoon.camp.Sechoir.RackEntity r) {
+                    r.time[0] = dev.behemothmoon.camp.Sechoir.CYCLE - 1;
+                }
+            });
+            return 30;
+        });
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                ServerPlayer p = sp(server);
+                log("q229 seismograph (golem drilling): " + moon.getBlockState(si));
+                if (moon.getBlockEntity(tr) instanceof dev.behemothmoon.camp.Trough.TroughEntity t) {
+                    log("q229 trough strands after the moult " + t.strands);
+                }
+                if (moon.getBlockEntity(se) instanceof dev.behemothmoon.camp.Sechoir.RackEntity r) {
+                    log("q229 rack hook 0 after 60 s: " + r.hooks.get(0) + " " + (r.hooks.get(0).hasTag() ? r.hooks.get(0).getTag() : "{}"));
+                    useOn(p, se, bm("lamelle_varech_du_croissant", 1));
+                    r.time[0] = dev.behemothmoon.camp.Sechoir.CYCLE - 1;
+                }
+                p.teleportTo(moon, x + 0.5, y + 2.5, z - 0.5, 180.0F, 22.0F);
+            });
+            yaw = 180.0F;
+            pitch = 22.0F;
+            return 20;
+        });
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerPlayer p = sp(server);
+                p.getInventory().clearContent();
+                p.getInventory().selected = 8;
+                useOn(p, se, net.minecraft.world.item.ItemStack.EMPTY);
+                var b = found(p, dev.behemothmoon.registry.CampFarm.APPAT_SECHE.get());
+                log("q229 rack bait: " + b + " " + (b.hasTag() ? b.getTag() : "{}"));
+                useOn(p, se, bm("hareng_de_braise_cru", 1));
+                useOn(p, se, bm("poisson_jade_cru", 1));
+            });
+            return 30;
+        });
+        STEPS.add(mc2 -> shot(mc2, "scarlet_q229_camp"));
+        STEPS.add(mc2 -> setTime(mc2, BASE_DAY + 15000));
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> sp(server).teleportTo(server.getLevel(Behemoon.LEVEL), x - 4.5, y + 6, z + 10.5, 180.0F, -25.0F));
+            yaw = 180.0F;
+            pitch = -25.0F;
+            return 60;
+        });
+        STEPS.add(mc2 -> shot(mc2, "scarlet_q229_phare_nuit"));
     }
 
     private static void scarlet228b(Minecraft mc, MinecraftServer server, int[] a) {

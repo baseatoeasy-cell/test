@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "behemothmoon:block/sechoir"
+    },
+    "facing=east": {
+      "model": "behemothmoon:block/sechoir",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "behemothmoon:block/sechoir",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "behemothmoon:block/sechoir",
+      "y": 270
+    }
+  }
+}

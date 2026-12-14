@@ -1,7 +1,12 @@
 package dev.behemothmoon.registry;
 
 import dev.behemothmoon.BehemothMoon;
+import dev.behemothmoon.camp.Lighthouse;
+import dev.behemothmoon.camp.Loom;
 import dev.behemothmoon.camp.RegionAnvil;
+import dev.behemothmoon.camp.Sechoir;
+import dev.behemothmoon.camp.Seismograph;
+import dev.behemothmoon.camp.Trough;
 import dev.behemothmoon.camp.RegionFire;
 import dev.behemothmoon.camp.TemperPress;
 import dev.behemothmoon.camp.Tempering;
@@ -83,4 +88,40 @@ public final class CampFarm {
             () -> BlockEntityType.Builder.of(TemperPress.PressEntity::new, PRESSE.get()).build(null));
     public static final RegistryObject<MenuType<TemperPress.PressMenu>> PRESSE_MENU = MENUS.register("presse_trempe",
             () -> new MenuType<>(TemperPress.PressMenu::new, FeatureFlags.VANILLA_SET));
+
+    // ---------------------------------------------------------------- lot 2: the camp's life (board 02)
+    private static BlockBehaviour.Properties camp(MapColor c, SoundType st, float h) {
+        return BlockBehaviour.Properties.of().mapColor(c).strength(h).sound(st).noOcclusion();
+    }
+
+    public static final RegistryObject<Block> ABREUVOIR = BLOCKS.register("abreuvoir", () -> new Trough.TroughBlock(camp(MapColor.SAND, SoundType.STONE, 2.0F).requiresCorrectToolForDrops()));
+    public static final RegistryObject<Block> PHARE = BLOCKS.register("phare", () -> new Lighthouse.LighthouseBlock(camp(MapColor.COLOR_PURPLE, SoundType.WOOD, 2.5F)
+            .lightLevel(s -> s.getValue(Lighthouse.LighthouseBlock.LIT) ? 15 : 9)));
+    public static final RegistryObject<Block> SISMOGRAPHE = BLOCKS.register("sismographe", () -> new Seismograph.SeismographBlock(camp(MapColor.COLOR_BLACK, SoundType.BASALT, 3.0F)
+            .requiresCorrectToolForDrops().lightLevel(s -> s.getValue(Seismograph.CRISTAUX) * 3)));
+    public static final RegistryObject<Block> METIER = BLOCKS.register("metier_jade", () -> new Loom.LoomBlock(camp(MapColor.SAND, SoundType.WOOD, 2.0F)));
+    public static final RegistryObject<Block> SECHOIR = BLOCKS.register("sechoir", () -> new Sechoir.RackBlock(camp(MapColor.COLOR_PURPLE, SoundType.WOOD, 2.0F)));
+    public static final RegistryObject<Item> ABREUVOIR_ITEM = ITEMS.register("abreuvoir", () -> new BlockItem(ABREUVOIR.get(), new Item.Properties()));
+    public static final RegistryObject<Item> PHARE_ITEM = ITEMS.register("phare", () -> new BlockItem(PHARE.get(), new Item.Properties()));
+    public static final RegistryObject<Item> SISMOGRAPHE_ITEM = ITEMS.register("sismographe", () -> new BlockItem(SISMOGRAPHE.get(), new Item.Properties()));
+    public static final RegistryObject<Item> METIER_ITEM = ITEMS.register("metier_jade", () -> new BlockItem(METIER.get(), new Item.Properties()));
+    public static final RegistryObject<Item> SECHOIR_ITEM = ITEMS.register("sechoir", () -> new BlockItem(SECHOIR.get(), new Item.Properties()));
+    public static final RegistryObject<BlockEntityType<Trough.TroughEntity>> ABREUVOIR_BE = BLOCK_ENTITIES.register("abreuvoir",
+            () -> BlockEntityType.Builder.of(Trough.TroughEntity::new, ABREUVOIR.get()).build(null));
+    public static final RegistryObject<BlockEntityType<Lighthouse.LighthouseEntity>> PHARE_BE = BLOCK_ENTITIES.register("phare",
+            () -> BlockEntityType.Builder.of(Lighthouse.LighthouseEntity::new, PHARE.get()).build(null));
+    public static final RegistryObject<BlockEntityType<Seismograph.SeismographEntity>> SISMOGRAPHE_BE = BLOCK_ENTITIES.register("sismographe",
+            () -> BlockEntityType.Builder.of(Seismograph.SeismographEntity::new, SISMOGRAPHE.get()).build(null));
+    public static final RegistryObject<BlockEntityType<Loom.LoomEntity>> METIER_BE = BLOCK_ENTITIES.register("metier_jade",
+            () -> BlockEntityType.Builder.of(Loom.LoomEntity::new, METIER.get()).build(null));
+    public static final RegistryObject<BlockEntityType<Sechoir.RackEntity>> SECHOIR_BE = BLOCK_ENTITIES.register("sechoir",
+            () -> BlockEntityType.Builder.of(Sechoir.RackEntity::new, SECHOIR.get()).build(null));
+    public static final RegistryObject<Item> SISMOGRAPHE_PORTATIF = ITEMS.register("sismographe_portatif", () -> new Seismograph.Portable(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> POISSON_SECHE = ITEMS.register("poisson_seche", () -> new Sechoir.DriedFish(new Item.Properties()));
+    public static final RegistryObject<Item> APPAT_SECHE = ITEMS.register("appat_seche", () -> new Sechoir.Bait(new Item.Properties()));
+    public static final RegistryObject<Item> FRIANDISE = ITEMS.register("friandise_du_loup", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> RATION_ILES = ITEMS.register("ration_des_iles", () -> new Item(new Item.Properties()
+            .food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(8).saturationMod(0.75F).build())));
+    public static final RegistryObject<Item> ETOFFE_JADE = ITEMS.register("etoffe_de_jade", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> FOURRURE_LYNX = ITEMS.register("fourrure_de_lynx", () -> new Item(new Item.Properties()));
 }

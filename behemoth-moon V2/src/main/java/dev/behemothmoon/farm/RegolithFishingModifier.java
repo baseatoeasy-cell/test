@@ -108,7 +108,7 @@ public class RegolithFishingModifier extends LootModifier {
                 continue;
             }
             caught = true;
-            Item fish = draw(spot, bait, ctx);
+            Item fish = draw(spot, bait, ctx, angler);
             loot.set(i, new ItemStack(fish));
             if (fish == RegolithFarm.FUSANT_CRU.get()) {
                 takeOne(level, origin);
@@ -118,13 +118,14 @@ public class RegolithFishingModifier extends LootModifier {
         return loot;
     }
 
-    private static Item draw(Spot spot, boolean bait, LootContext ctx) {
+    private static Item draw(Spot spot, boolean bait, LootContext ctx, Player angler) {
         Item[] fish = {RegolithFarm.GOBIE_CRU.get(), RegolithFarm.HARENG_CRU.get(), RegolithFarm.CHABOT_CRU.get(),
                 RegolithFarm.FUSANT_CRU.get(), RegolithFarm.VOILIER_CRU.get()};
         int[] w = spot.weights.clone();
         if (bait) {
             w[spot.baitFish] += spot.baitBonus;
         }
+        w = dev.behemothmoon.camp.Sechoir.bait(angler, fish, w); // v2.29.0: a dried bait
         int total = 0;
         for (int x : w) {
             total += x;

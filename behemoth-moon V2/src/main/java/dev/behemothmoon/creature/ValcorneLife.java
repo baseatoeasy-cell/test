@@ -84,6 +84,7 @@ public final class ValcorneLife {
             stack.shrink(1);
         }
         m.lastFeed = now;
+        m.domestic = true;
         m.habituation = Math.min(5, m.habituation + 1);
         ServerLevel level = (ServerLevel) m.level();
         if (!m.busy() && !m.fleeing) {
@@ -132,8 +133,12 @@ public final class ValcorneLife {
             m.mueNext = now + 6000 + m.getRandom().nextInt(30000);
         }
         if (now >= m.mueNext && m.onGround() && !m.fleeing && m.getTarget() == null && now - m.lastAlarm > 600) {
-            m.mueNext = now + 36000L;
-            m.spawnAtLocation(new ItemStack(ValeFarm.CRINIERE.get(), 1 + m.getRandom().nextInt(2)));
+            boolean watered = now < m.drinkUntil;
+            m.mueNext = now + (watered ? 28800L : 36000L); // v2.29.0: the trough's benefit, moult x1.25
+            ItemStack strands = new ItemStack(ValeFarm.CRINIERE.get(), 1 + m.getRandom().nextInt(2));
+            if (!(watered && dev.behemothmoon.camp.Trough.collect(level, m.blockPosition(), strands))) {
+                m.spawnAtLocation(strands);
+            }
         }
         breed(m, level, now);
     }
@@ -205,6 +210,7 @@ public final class ValcorneLife {
         calf.applySpeciesAttributes();
         calf.sex = m.getRandom().nextBoolean() ? MALE : FEMALE;
         calf.bornAt = now;
+        calf.domestic = true;
         calf.setPersistenceRequired();
         level.addFreshEntity(calf);
         level.sendParticles(ParticleTypes.HEART, spot.getX() + 0.5, spot.getY() + 1.0, spot.getZ() + 0.5, 7, 0.5, 0.4, 0.5, 0.0);
@@ -215,7 +221,7 @@ public final class ValcorneLife {
             p.partner = null;
             p.pairSince = 0L;
             p.loveUntil = 0L;
-            p.breedCooldownUntil = now + 6000L;
+            p.breedCooldownUntil = now + (now < p.drinkUntil ? 4200L : 6000L); // v2.29.0: the trough, x0.7
         }
     }
 
@@ -256,6 +262,9 @@ public final class ValcorneLife {
             // a wild young: somewhere in its growth
             m.bornAt = now - m.getRandom().nextInt((int) (GROW_TICKS / 2));
             m.sex = m.getRandom().nextBoolean() ? MALE : FEMALE;
+        }
+        if (now < m.drinkUntil) {
+            m.bornAt -= 5; // v2.29.0: watered at the trough, it grows half as fast again (5 more ticks every 10)
         }
         float g = (float) Math.min(1.0, (now - m.bornAt) / (double) GROW_TICKS);
         if (Math.abs(g - m.growth()) > 0.02F) {

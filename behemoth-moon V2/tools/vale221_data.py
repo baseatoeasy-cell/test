@@ -1364,6 +1364,95 @@ JEI.update({
     "fragment_de_basalte": ("Fragment de basalte : 1 à 3 par Lava Golem tué. Sert à la plaque de trempe II.", "Basalt Fragment: 1 to 3 from each Lava Golem killed. Used in the tempering plate II."),
 })
 
+# ---- v2.29.0 - lot 2: the camp's life (board 02): trough, lighthouse, seismograph, loom, drying rack
+NAMES.update({
+    "block.behemothmoon.abreuvoir": ("Abreuvoir des Valcornes", "Valcorne Trough"),
+    "block.behemothmoon.phare": ("Phare des brumes", "Mist Lighthouse"),
+    "block.behemothmoon.sismographe": ("Sismographe de basalte", "Basalt Seismograph"),
+    "block.behemothmoon.metier_jade": ("Métier de jade", "Jade Loom"),
+    "block.behemothmoon.sechoir": ("Séchoir des îles", "Islands' Drying Rack"),
+    "item.behemothmoon.sismographe_portatif": ("Sismographe portatif", "Portable Seismograph"),
+    "item.behemothmoon.poisson_seche": ("Poisson séché", "Dried Fish"),
+    "item.behemothmoon.appat_seche": ("Appât séché", "Dried Bait"),
+    "item.behemothmoon.friandise_du_loup": ("Friandise du loup", "Wolf Treat"),
+    "item.behemothmoon.ration_des_iles": ("Ration des îles", "Islands' Ration"),
+    "item.behemothmoon.etoffe_de_jade": ("Étoffe de jade", "Jade Cloth"),
+    "item.behemothmoon.fourrure_de_lynx": ("Fourrure de Lynx", "Lynx Fur"),
+    "behemothmoon.abreuvoir.plein": ("L'abreuvoir est plein (4 seaux)", "The trough is full (4 buckets)"),
+    "behemothmoon.abreuvoir.etat": ("Eau : %s / 4 seaux", "Water: %s / 4 buckets"),
+    "behemothmoon.phare.allume": ("Phare allumé : rayon %s blocs", "Lighthouse lit: %s-block radius"),
+    "behemothmoon.phare.eteint": ("Phare éteint : il faut le ciel au-dessus de sa lanterne", "Lighthouse out: it needs the open sky above its lantern"),
+    "behemothmoon.sismographe.rien": ("Aucun Lava Golem à %s blocs", "No Lava Golem within %s blocks"),
+    "behemothmoon.sismographe.etat.0": ("Lava Golem endormi à %s blocs", "Lava Golem asleep %s blocks away"),
+    "behemothmoon.sismographe.etat.1": ("Lava Golem éveillé à %s blocs", "Lava Golem awake %s blocks away"),
+    "behemothmoon.sismographe.etat.2": ("Lava Golem en train de forer à %s blocs !", "Lava Golem drilling %s blocks away!"),
+    "behemothmoon.sismographe.portatif": ("En main : sent le Lava Golem à 48 blocs", "In hand: feels the Lava Golem within 48 blocks"),
+    "behemothmoon.sechoir.espece": ("Espèce : %s", "Species: %s"),
+    "behemothmoon.sechoir.appat": ("Attire : %s (main secondaire)", "Lures: %s (off hand)"),
+    "behemothmoon.sechoir.etat": ("Crochets occupés : %s / %s", "Hooks in use: %s / %s"),
+    "behemothmoon.sechoir.complet": ("Les trois crochets sont pris", "The three hooks are taken"),
+    "behemothmoon.sechoir.sans_poisson": ("Il faut d'abord un poisson séché pendu", "A dried fish must hang there first"),
+    "behemothmoon.metier.charger": ("Le métier attend une étoffe vert mousse et une matière (crinière, membrane, étoffe de jade, fourrure)", "The loom waits for a moss-green cloth and a material (mane, membrane, jade cloth, fur)"),
+    "behemothmoon.metier.remplacer": ("Doublure %s → %s : clic droit encore pour remplacer", "Lining %s → %s: right-click again to replace"),
+    "behemothmoon.metier.deja": ("Cette pièce a déjà cette doublure", "This piece already has this lining"),
+    "behemothmoon.metier.etat": ("Étoffe : %s · matière : %s", "Cloth: %s · material: %s"),
+    "behemothmoon.doublure.froid": ("Doublure de crinière : moins sensible au gel", "Mane lining: less prone to freezing"),
+    "behemothmoon.doublure.chute": ("Doublure de membrane : chutes amorties", "Membrane lining: falls softened"),
+    "behemothmoon.doublure.poison": ("Doublure de jade : poison écourté", "Jade lining: poison shortened"),
+    "behemothmoon.doublure.discretion": ("Doublure de fourrure : pas étouffés", "Fur lining: muffled steps"),
+})
+JEI.update({
+    "abreuvoir": ("Abreuvoir des Valcornes : il contient 4 seaux d'eau (clic droit avec un seau d'eau), un quart de seau par abreuvement. Toutes les 2 s il appelle un Valcorne domestique à 12 blocs "
+                  "(nourri au fourrage au moins une fois, ou né d'un élevage ; les sauvages l'ignorent) qui n'a pas bu depuis 5 minutes.|Pendant 5 minutes après avoir bu : un petit grandit 1,5 fois plus vite, "
+                  "un adulte se repose 30 % moins longtemps après une naissance et mue 1,25 fois plus souvent (sans cumul). Le fourrage reste nécessaire pour l'élevage.|"
+                  "Les crins qu'il perd à 12 blocs vont dans l'abreuvoir (ils ne tombent pas aussi au sol) : main vide, clic droit pour les prendre. Recette : 4 pierres lunaires, 2 bois de Valcorne, 1 seau d'eau (rendu vide).",
+                  "Valcorne Trough: it holds 4 buckets of water (right-click with a water bucket), a quarter of a bucket a drink. Every 2 s it calls a domestic Valcorne within 12 blocks "
+                  "(fed fodder at least once, or born of breeding; wild ones ignore it) that has not drunk for 5 minutes.|For 5 minutes after drinking: a young grows 1.5 times as fast, "
+                  "an adult rests 30% less after a birth and moults 1.25 times as often (never stacked). Fodder is still needed to breed.|"
+                  "The mane strands it moults within 12 blocks go into the trough (they do not also fall to the ground): bare-handed, right-click to take them. Recipe: 4 lunar stone, 2 Valcorne antlers, 1 water bucket (given back empty)."),
+    "phare": ("Phare des brumes : allumé tant que le ciel est ouvert au-dessus de sa lanterne. Son faisceau monte au ciel ; un verre teinté (clic droit) le colore. "
+              "Rayon 64 blocs, 96 sur un socle de 3×3 blocs d'argent lunaire.|Dans son rayon : 4 créatures hostiles ordinaires sur 5 qui apparaîtraient d'elles-mêmes dans l'eau n'y viennent pas "
+              "(le Kraken, les boss, les événements et les générateurs ne sont pas touchés) ; un bateau qui avance va 25 % plus vite, une seule fois même sous plusieurs phares.|"
+              "Recette : 2 lingots d'argent lunaire, 1 lanterne, 2 verres, 4 planches de bois-croissant.",
+              "Mist Lighthouse: lit as long as the sky is open above its lantern. Its beam rises to the sky; a stained glass (right-click) colours it. "
+              "64-block radius, 96 on a 3×3 bed of lunar silver blocks.|Within it: 4 in 5 of the ordinary hostile creatures that would come up by themselves in the water stay away "
+              "(the Kraken, bosses, events and spawners are untouched); a boat going ahead is 25% faster, only once even under several lighthouses.|"
+              "Recipe: 2 lunar silver ingots, 1 lantern, 2 glass, 4 crescent planks."),
+    "sismographe": ("Sismographe de basalte : il sent le Lava Golem à 48 blocs, une fois par seconde. Ses trois cristaux s'allument à 48, 32 et 16 blocs, de la couleur de l'état du golem : "
+                    "ambre endormi, rouge éveillé, blanc brûlant quand il fore un mur. L'aiguille dit la même chose.|Redstone : rien sans golem, sinon 1 à 15 selon la distance. "
+                    "Un golem qui fore passe avant les autres et fait sonner l'alarme ; au repos, il est silencieux.|Recette : 4 basaltes, 2 lingots de sanguinite, 2 lingots de cuivre, 1 comparateur.",
+                    "Basalt Seismograph: it feels the Lava Golem within 48 blocks, once a second. Its three crystals light at 48, 32 and 16 blocks, in the colour of the golem's state: "
+                    "amber asleep, red awake, white-hot when it drills through a wall. The needle says the same.|Redstone: nothing without a golem, else 1 to 15 by its distance. "
+                    "A drilling golem comes first and rings the alarm; at rest it is silent.|Recipe: 4 basalt, 2 sanguinite ingots, 2 copper ingots, 1 comparator."),
+    "sismographe_portatif": ("Sismographe portatif : en main (ou en main secondaire), il dit chaque seconde au-dessus de la barre si un Lava Golem est à 48 blocs, sa distance et son état "
+                             "(endormi, éveillé, en train de forer). Pas de redstone. Recette : un sismographe de basalte et une boussole.",
+                             "Portable Seismograph: in hand (or off hand), every second above the hotbar it says whether a Lava Golem is within 48 blocks, how far and in what state "
+                             "(asleep, awake, drilling). No redstone. Recipe: a basalt seismograph and a compass."),
+    "metier_jade": ("Métier de jade : il tisse une doublure dans une pièce d'armure. Clic droit pour poser une étoffe vert mousse, puis une matière ; clic droit avec la pièce pour la doubler "
+                    "(sa trempe et ses enchantements restent). Une pièce déjà doublée autrement demande un second clic dans les 5 s pour remplacer. Accroupi, main vide : reprendre ce qui est posé.|"
+                    "Crinière de Valcorne : on gèle moins vite dans la neige poudreuse. Membrane de mue du Plieur : chutes amorties. Étoffe de jade : poison écourté. "
+                    "Fourrure de Lynx : le Drake et le Lava Golem endormis entendent les pas et la course de moins loin (jamais le minage ni les coups).|"
+                    "15 % par pièce doublée portée, 60 % au plus. Recette : 1 métier à tisser, 2 étoffes vert mousse, 2 gemmes de sélénite.",
+                    "Jade Loom: it weaves a lining into an armour piece. Right-click to lay a moss-green cloth, then a material; right-click with the piece to line it "
+                    "(its tempering and enchantments stay). A piece lined otherwise asks a second click within 5 s to replace it. Crouched, bare-handed: take back what is laid.|"
+                    "Valcorne mane: you freeze slower in powder snow. Plieur moult membrane: falls softened. Jade cloth: poison shortened. "
+                    "Lynx fur: the Drake and the Lava Golem asleep hear steps and running from less far (never mining nor blows).|"
+                    "15% a lined piece worn, 60% at most. Recipe: 1 loom, 2 moss-green cloths, 2 selenite gems."),
+    "sechoir": ("Séchoir des îles : trois crochets, chacun à son rythme, sans combustible, un produit par cycle de 60 s. Un poisson cru de Béhémoon pendu → un poisson séché (son espèce gardée).|"
+                "Sur un poisson séché pendu : une lamelle de varech du Croissant → un appât séché pour son espèce ; de la viande de Sautefaille cuite → une friandise du loup ; "
+                "un pain des embruns → une ration des îles.|Main vide, clic droit : on reprend ce qui est prêt. On voit les pièces pendues. Recette : 4 planches de bois-croissant, 3 ficelles, 1 lingot d'argent lunaire.",
+                "Islands' Drying Rack: three hooks, each at its own pace, no fuel, one product a 60 s cycle. A raw Behemoon fish hung → a dried fish (its species kept).|"
+                "On a dried fish hung: a Crescent kelp strip → a dried bait for its species; cooked Sautefaille meat → a wolf treat; "
+                "a spray bread → an islands' ration.|Bare-handed, right-click takes what is ready. The pieces hang in sight. Recipe: 4 crescent planks, 3 string, 1 lunar silver ingot."),
+    "poisson_seche": ("Poisson séché : 6 faim et une forte saturation (12). Séchoir des îles, 60 s. Il garde son espèce pour l'appât.", "Dried Fish: 6 hunger and a high saturation (12). Islands' drying rack, 60 s. It keeps its species for the bait."),
+    "appat_seche": ("Appât séché : en main secondaire en pêchant, la prochaine prise où son espèce peut mordre la rend deux fois plus probable (un appât dépensé alors).",
+                    "Dried Bait: in the off hand while fishing, the next catch where its species can bite makes it twice as likely (one bait spent then)."),
+    "friandise_du_loup": ("Friandise du loup : donnée à la main à un Loup des îles blessé, elle le soigne de 6 PV.", "Wolf Treat: given by hand to a hurt island wolf, it heals 6 HP."),
+    "ration_des_iles": ("Ration des îles : 8 faim, 12 de saturation. Séchoir des îles : poisson séché + pain des embruns.", "Islands' Ration: 8 hunger, 12 saturation. Islands' drying rack: dried fish + spray bread."),
+    "etoffe_de_jade": ("Étoffe de jade : une étoffe vert mousse et un pollen de jade. Au métier de jade, une doublure qui écourte le poison.", "Jade Cloth: a moss-green cloth and a jade pollen. At the jade loom, a lining that shortens poison."),
+    "fourrure_de_lynx": ("Fourrure de Lynx : 0 ou 1 par Lynx du Val adulte tué. Au métier de jade, une doublure qui étouffe les pas.", "Lynx Fur: 0 or 1 from each adult Lynx du Val killed. At the jade loom, a lining that muffles steps."),
+})
+
 FAUNA_LOOT = {
     "fauchecendre": [("minecraft:leather", 1, 3), ("minecraft:bone", 1, 2), ("behemothmoon:viande_de_tusker", 1, 2)],
     "charognard_ecarlate": [("minecraft:feather", 1, 3), ("minecraft:bone", 0, 1)],

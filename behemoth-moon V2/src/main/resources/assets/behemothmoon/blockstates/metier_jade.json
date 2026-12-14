@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "behemothmoon:block/metier_jade"
+    },
+    "facing=east": {
+      "model": "behemothmoon:block/metier_jade",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "behemothmoon:block/metier_jade",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "behemothmoon:block/metier_jade",
+      "y": 270
+    }
+  }
+}
