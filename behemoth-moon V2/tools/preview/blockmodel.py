@@ -109,15 +109,19 @@ def render(model_ref, yaw=225, pitch=-30, size=256, extra=None):
             faces.append((depth, c, fc, d))
     img = np.zeros((size, size, 4), np.uint8)
     zbuf = np.full((size, size), np.inf)
-    k = size / 28.0
+    pts = np.array([q for f in faces for q in f[1]]) if faces else np.zeros((1, 3))
+    lo, hi = pts.min(0), pts.max(0)
+    ext = max(28.0, (hi[0] - lo[0]) * 1.15, (hi[1] - lo[1]) * 1.15)
+    k = size / ext
+    shift = np.array([-(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2]) * k
     ys, xs = np.mgrid[0:size, 0:size]
     for depth, c, fc, d in faces:
         tx = np.array(texture(fc.get("texture", "#missing"), tex))
         uv = fc.get("uv") or [0, 0, 16, 16]
         u0, v0, u1, v1 = [q * 4 for q in uv]
-        P0 = np.array([c[0][0], -c[0][1]]) * k + size / 2
-        Pu = (np.array([c[1][0], -c[1][1]]) * k + size / 2) - P0
-        Pv = (np.array([c[2][0], -c[2][1]]) * k + size / 2) - P0
+        P0 = np.array([c[0][0], -c[0][1]]) * k + size / 2 + shift
+        Pu = (np.array([c[1][0], -c[1][1]]) * k + size / 2 + shift) - P0
+        Pv = (np.array([c[2][0], -c[2][1]]) * k + size / 2 + shift) - P0
         Mx = np.array([[Pu[0], Pv[0]], [Pu[1], Pv[1]]])
         if abs(np.linalg.det(Mx)) < 1e-6:
             continue
