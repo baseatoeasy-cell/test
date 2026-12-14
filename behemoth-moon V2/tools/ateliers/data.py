@@ -163,13 +163,12 @@ im.save(os.path.join(A, "textures", "gui", "presse_trempe.png"))
 # ---------------------------------------------------------------- the anvils' wear: cracks over the shared profile
 for lvl in (1, 2):
     im = blank()
-    for _ in range(2 + lvl * 2):
-        x, y = rnd.randint(2, 13), rnd.randint(0, 6)
-        for _ in range(5 + lvl * 3):
+    # a hairline crack or two: thin, dark grey (cutout draws any visible pixel opaque)
+    for _ in range(lvl):
+        x, y = rnd.randint(3, 12), rnd.randint(1, 5)
+        for _ in range(4 + lvl * 3):
             if 0 <= x < 16 and 0 <= y < 16:
-                im.putpixel((x, y), (20, 16, 18, 230))
-                if lvl == 2 and rnd.random() < 0.3 and x + 1 < 16:
-                    im.putpixel((x + 1, y), (50, 44, 48, 200))
+                im.putpixel((x, y), (54, 48, 52, 255))
             x += rnd.choice((-1, 0, 1))
             y += 1
     im.save(os.path.join(A, "textures", "block", "enclume_fissures_%d.png" % lvl))
