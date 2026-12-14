@@ -250,7 +250,7 @@ public final class Loom {
                 l.box.setItem(1, ItemStack.EMPTY);
                 l.asker = null;
                 l.changed();
-                level.playSound(null, pos, SoundEvents.LOOM_TAKE_RESULT, SoundSource.BLOCKS, 1.0F, 1.0F);
+                level.playSound(null, pos, SoundEvents.UI_LOOM_TAKE_RESULT, SoundSource.BLOCKS, 1.0F, 1.0F);
                 ((ServerLevel) level).sendParticles(ParticleTypes.HAPPY_VILLAGER, pos.getX() + 0.5, pos.getY() + 0.9, pos.getZ() + 0.5, 8, 0.3, 0.2, 0.3, 0.0);
                 return InteractionResult.SUCCESS;
             }
