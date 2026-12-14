@@ -1429,7 +1429,7 @@ public final class SkyShots {
                 log("q228 drake take-off, height/speed (b/s) every 0.25 s: " + DRAKE_Y);
                 var d = all(server.getLevel(Behemoon.LEVEL), new Vec3(x, y, z - 10), 80, "drake_de_vesh");
                 if (!d.isEmpty()) {
-                    BehemoonCreature e = d.get(0);
+                    var e = d.get(0);
                     ServerPlayer p = sp(server);
                     p.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
                     p.teleportTo(server.getLevel(Behemoon.LEVEL), e.getX() + 22, y + 3, e.getZ(), 90.0F, -8.0F);
