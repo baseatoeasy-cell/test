@@ -34,6 +34,14 @@ public final class CampRenderers {
     private CampRenderers() {
     }
 
+    /** The regional anvils' menu is an AnvilMenu: its screen is registered under that type. */
+    @SuppressWarnings("unchecked")
+    public static void registerAnvilScreen() {
+        net.minecraft.client.gui.screens.MenuScreens.<net.minecraft.world.inventory.AnvilMenu, AnvilScreen>register(
+                (net.minecraft.world.inventory.MenuType<net.minecraft.world.inventory.AnvilMenu>) (net.minecraft.world.inventory.MenuType<?>) dev.behemothmoon.registry.CampFarm.ENCLUME_MENU.get(),
+                (m, inv, t) -> new AnvilScreenR((RegionAnvil.Menu) m, inv, t));
+    }
+
     /** Every food on a regional fire, lying on the logs around the flames, as on a campfire. */
     public static class FireRenderer implements BlockEntityRenderer<RegionFire.FireEntity> {
         public FireRenderer(BlockEntityRendererProvider.Context ctx) {

@@ -240,7 +240,7 @@ public final class RegionAnvil {
         }
 
         private void setCost(int c) {
-            cost.set(c);
+            setMaximumCost(c);
         }
 
         private static net.minecraft.world.item.Item silver() {

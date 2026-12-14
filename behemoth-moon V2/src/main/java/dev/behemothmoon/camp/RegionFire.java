@@ -200,7 +200,7 @@ public final class RegionFire {
             }
             ItemStack held = player.getItemInHand(hand);
             boolean lit = state.getValue(LIT);
-            if (lit && (held.is(Items.WATER_BUCKET) || held.canPerformAction(ToolActions.SHOVEL_DOUSE))) {
+            if (lit && (held.is(Items.WATER_BUCKET) || held.getItem() instanceof net.minecraft.world.item.ShovelItem || held.canPerformAction(ToolActions.SHOVEL_FLATTEN))) {
                 if (!level.isClientSide) {
                     douse(level, pos, state);
                     if (held.is(Items.WATER_BUCKET)) {
