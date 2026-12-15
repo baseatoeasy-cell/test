@@ -1626,36 +1626,39 @@ public final class SkyShots {
         return new net.minecraft.world.item.ItemStack(net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("behemothmoon", id)), n);
     }
 
-    private static String anvilState(ServerPlayer p) {
-        if (!(p.containerMenu instanceof dev.behemothmoon.camp.RegionAnvil.Menu m)) {
-            return "no anvil menu: " + p.containerMenu;
-        }
-        var r = m.getSlot(2).getItem();
-        return m.kind + " action " + m.action + " cost " + m.getCost() + " material " + m.repairItemCountCost + " result " + r + " " + (r.hasTag() ? r.getTag() : "{}")
-                + " mayPickup " + m.getSlot(2).mayPickup(p);
-    }
-
+    /** v2.30.0 - one action at a regional anvil's screen, by the server's own path (the mode guessed from the items). */
     private static void anvilTry(ServerPlayer p, BlockPos pos, net.minecraft.world.item.ItemStack left, net.minecraft.world.item.ItemStack right, String name, String label) {
         p.closeContainer();
         useOn(p, pos, net.minecraft.world.item.ItemStack.EMPTY);
-        if (!(p.containerMenu instanceof dev.behemothmoon.camp.RegionAnvil.Menu m)) {
-            log("q229 " + label + ": no menu (" + p.containerMenu + ")");
+        if (!(p.containerMenu instanceof dev.behemothmoon.camp.AtelierMenu m)) {
+            log("q230 " + label + ": no menu (" + p.containerMenu + ")");
             return;
         }
         m.getSlot(0).set(left.copy());
         m.getSlot(1).set(right.copy());
-        if (name != null) {
-            m.setItemName(name);
+        var modes = dev.behemothmoon.camp.AnvilWork.modes(m.kind);
+        dev.behemothmoon.camp.AnvilWork.Mode want = name != null ? dev.behemothmoon.camp.AnvilWork.Mode.RENAME
+                : right.getItem() instanceof dev.behemothmoon.camp.Tempering.Plate ? dev.behemothmoon.camp.AnvilWork.Mode.TEMPER
+                : right.is(bm("lunar_silver_ingot", 1).getItem()) && m.kind.reset && left.getBaseRepairCost() > 0 && !left.isDamaged() ? dev.behemothmoon.camp.AnvilWork.Mode.RESTORE
+                : m.kind == dev.behemothmoon.camp.RegionAnvil.Kind.HELIORITE ? dev.behemothmoon.camp.AnvilWork.Mode.FORGE
+                : m.kind == dev.behemothmoon.camp.RegionAnvil.Kind.SELENITE && left.isDamaged() && left.getItem().isValidRepairItem(left, right) ? dev.behemothmoon.camp.AnvilWork.Mode.REPAIR
+                : dev.behemothmoon.camp.AnvilWork.Mode.FUSION;
+        int tab = java.util.Arrays.asList(modes).indexOf(want);
+        if (tab < 0) {
+            log("q230 " + label + ": " + m.kind + " has no " + want + " tab");
+            tab = 0;
         }
+        m.clickMenuButton(p, tab);
+        var r = dev.behemothmoon.camp.AnvilWork.compute(p, m.kind, want, m.getSlot(0).getItem(), m.getSlot(1).getItem(), name);
         int lv = p.experienceLevel;
         int rightBefore = right.getCount();
-        if (left.isEmpty()) {
-            log("q229 " + label + ": (test) empty left piece");
-        }
-        log("q229 " + label + ": " + anvilState(p));
-        m.clicked(2, 0, net.minecraft.world.inventory.ClickType.QUICK_MOVE, p);
-        log("q229 " + label + " taken: levels " + lv + " -> " + p.experienceLevel + ", right left " + m.getSlot(1).getItem().getCount() + "/" + rightBefore
-                + ", slot0 " + m.getSlot(0).getItem());
+        log("q230 " + label + ": " + m.kind + " " + want + " raw " + r.raw() + " cost " + r.cost() + " units " + r.material() + " ok " + r.ok()
+                + (r.error() != null ? " error '" + r.error().getString() + "'" : "") + " result " + r.out() + " " + (r.out().hasTag() ? r.out().getTag() : "{}"));
+        dev.behemothmoon.camp.AnvilWork.act(p, m.containerId, m.getStateId(), tab, name == null ? "" : name, true);
+        var out = m.getSlot(0).getItem().copy();
+        log("q230 " + label + " done: levels " + lv + " -> " + p.experienceLevel + ", second " + m.getSlot(1).getItem().getCount() + "/" + rightBefore
+                + ", piece now " + out + " " + (out.hasTag() ? out.getTag() : "{}"));
+        m.clicked(0, 0, net.minecraft.world.inventory.ClickType.QUICK_MOVE, p);
         p.closeContainer();
     }
 
