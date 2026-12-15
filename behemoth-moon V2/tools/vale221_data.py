@@ -1523,7 +1523,7 @@ NAMES.update({k: v for k, v in {
     "behemothmoon.atelier.moins50": ("−50 %", "−50%"), "behemothmoon.atelier.moins75": ("−75 % de coût", "−75% cost"),
     "behemothmoon.atelier.niveaux_mot": ("niveaux", "levels"), "behemothmoon.atelier.vers_zero": ("%s → 0", "%s → 0"),
     "behemothmoon.atelier.bonus_intacts": ("Bonus intacts", "Bonuses kept"), "behemothmoon.atelier.durabilite": ("Durabilité", "Durability"),
-    "behemothmoon.atelier.gain": ("+%s %%", "+%s%%"), "behemothmoon.atelier.trempe_rang": ("Trempe %s", "Tempering %s"),
+    "behemothmoon.atelier.gain": ("+%s %%", "+%s%%"), "behemothmoon.atelier.trempe_rang": ("Trempe %s", "Temper %s"),
     "behemothmoon.atelier.matiere": ("Matière", "Material"),
     "behemothmoon.atelier.matiere.rabais": ("Moitié de la matière de réparation (arrondi au-dessus, au moins 1)", "Half the repair material (rounded up, at least 1)"),
     "behemothmoon.atelier.spec.annonce": ("Rang III : spécialisation définitive — %s. Cliquez pour la confirmer.", "Rank III: a lasting specialization — %s. Click to confirm it."),
