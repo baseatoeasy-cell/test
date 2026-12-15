@@ -40,7 +40,9 @@ def texture(ref, tex):
             im = im.crop((0, 0, im.width, im.width))
         except Exception:
             im = Image.new("RGBA", (16, 16), (255, 0, 255, 255))
-        _tex[ref] = im.resize((64, 64), Image.NEAREST)
+        # v2.31.0 - keep high-resolution textures (ChatGPT's 512 atlases) at up to 256 texels a side
+        n = max(64, min(256, im.width))
+        _tex[ref] = im.resize((n, n), Image.NEAREST)
     return _tex[ref]
 
 
@@ -118,7 +120,8 @@ def render(model_ref, yaw=225, pitch=-30, size=256, extra=None):
     for depth, c, fc, d in faces:
         tx = np.array(texture(fc.get("texture", "#missing"), tex))
         uv = fc.get("uv") or [0, 0, 16, 16]
-        u0, v0, u1, v1 = [q * 4 for q in uv]
+        R = tx.shape[0] if hasattr(tx, "shape") else tx.size[0]
+        u0, v0, u1, v1 = [q * R / 16 for q in uv]
         P0 = np.array([c[0][0], -c[0][1]]) * k + size / 2 + shift
         Pu = (np.array([c[1][0], -c[1][1]]) * k + size / 2 + shift) - P0
         Pv = (np.array([c[2][0], -c[2][1]]) * k + size / 2 + shift) - P0
@@ -133,8 +136,8 @@ def render(model_ref, yaw=225, pitch=-30, size=256, extra=None):
         if not inside.any():
             continue
         z = c[0][2] + a * (c[1][2] - c[0][2]) + b * (c[2][2] - c[0][2])
-        u = np.clip((u0 + a * (u1 - u0)).astype(int), 0, 63)
-        v = np.clip((v0 + b * (v1 - v0)).astype(int), 0, 63)
+        u = np.clip((u0 + a * (u1 - u0)).astype(int), 0, R - 1)
+        v = np.clip((v0 + b * (v1 - v0)).astype(int), 0, R - 1)
         texel = tx[v, u]
         ok = inside & (texel[:, :, 3] > 8) & (z < zbuf - 1e-4)
         shade = SHADE[d]

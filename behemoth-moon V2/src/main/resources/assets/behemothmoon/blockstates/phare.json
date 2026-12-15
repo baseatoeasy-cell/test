@@ -1,82 +1,94 @@
 {
- "multipart": [
-  {
-   "when": {
-    "facing": "north",
-    "lit": "true"
-   },
-   "apply": {
-    "model": "behemothmoon:block/atelier3/phare"
-   }
+ "variants": {
+  "facing=north,lit=true,part=0": {
+   "model": "behemothmoon:block/atelier3/phare_bas"
   },
-  {
-   "when": {
-    "facing": "east",
-    "lit": "true"
-   },
-   "apply": {
-    "model": "behemothmoon:block/atelier3/phare",
-    "y": 90
-   }
+  "facing=north,lit=true,part=1": {
+   "model": "behemothmoon:block/atelier3/phare_milieu"
   },
-  {
-   "when": {
-    "facing": "south",
-    "lit": "true"
-   },
-   "apply": {
-    "model": "behemothmoon:block/atelier3/phare",
-    "y": 180
-   }
+  "facing=north,lit=true,part=2": {
+   "model": "behemothmoon:block/atelier3/phare_haut"
   },
-  {
-   "when": {
-    "facing": "west",
-    "lit": "true"
-   },
-   "apply": {
-    "model": "behemothmoon:block/atelier3/phare",
-    "y": 270
-   }
+  "facing=north,lit=false,part=0": {
+   "model": "behemothmoon:block/atelier3/phare_bas"
   },
-  {
-   "when": {
-    "facing": "north",
-    "lit": "false"
-   },
-   "apply": {
-    "model": "behemothmoon:block/atelier3/phare_eteint"
-   }
+  "facing=north,lit=false,part=1": {
+   "model": "behemothmoon:block/atelier3/phare_milieu"
   },
-  {
-   "when": {
-    "facing": "east",
-    "lit": "false"
-   },
-   "apply": {
-    "model": "behemothmoon:block/atelier3/phare_eteint",
-    "y": 90
-   }
+  "facing=north,lit=false,part=2": {
+   "model": "behemothmoon:block/atelier3/phare_haut_eteint"
   },
-  {
-   "when": {
-    "facing": "south",
-    "lit": "false"
-   },
-   "apply": {
-    "model": "behemothmoon:block/atelier3/phare_eteint",
-    "y": 180
-   }
+  "facing=east,lit=true,part=0": {
+   "model": "behemothmoon:block/atelier3/phare_bas",
+   "y": 90
   },
-  {
-   "when": {
-    "facing": "west",
-    "lit": "false"
-   },
-   "apply": {
-    "model": "behemothmoon:block/atelier3/phare_eteint",
-    "y": 270
-   }
+  "facing=east,lit=true,part=1": {
+   "model": "behemothmoon:block/atelier3/phare_milieu",
+   "y": 90
+  },
+  "facing=east,lit=true,part=2": {
+   "model": "behemothmoon:block/atelier3/phare_haut",
+   "y": 90
+  },
+  "facing=east,lit=false,part=0": {
+   "model": "behemothmoon:block/atelier3/phare_bas",
+   "y": 90
+  },
+  "facing=east,lit=false,part=1": {
+   "model": "behemothmoon:block/atelier3/phare_milieu",
+   "y": 90
+  },
+  "facing=east,lit=false,part=2": {
+   "model": "behemothmoon:block/atelier3/phare_haut_eteint",
+   "y": 90
+  },
+  "facing=south,lit=true,part=0": {
+   "model": "behemothmoon:block/atelier3/phare_bas",
+   "y": 180
+  },
+  "facing=south,lit=true,part=1": {
+   "model": "behemothmoon:block/atelier3/phare_milieu",
+   "y": 180
+  },
+  "facing=south,lit=true,part=2": {
+   "model": "behemothmoon:block/atelier3/phare_haut",
+   "y": 180
+  },
+  "facing=south,lit=false,part=0": {
+   "model": "behemothmoon:block/atelier3/phare_bas",
+   "y": 180
+  },
+  "facing=south,lit=false,part=1": {
+   "model": "behemothmoon:block/atelier3/phare_milieu",
+   "y": 180
+  },
+  "facing=south,lit=false,part=2": {
+   "model": "behemothmoon:block/atelier3/phare_haut_eteint",
+   "y": 180
+  },
+  "facing=west,lit=true,part=0": {
+   "model": "behemothmoon:block/atelier3/phare_bas",
+   "y": 270
+  },
+  "facing=west,lit=true,part=1": {
+   "model": "behemothmoon:block/atelier3/phare_milieu",
+   "y": 270
+  },
+  "facing=west,lit=true,part=2": {
+   "model": "behemothmoon:block/atelier3/phare_haut",
+   "y": 270
+  },
+  "facing=west,lit=false,part=0": {
+   "model": "behemothmoon:block/atelier3/phare_bas",
+   "y": 270
+  },
+  "facing=west,lit=false,part=1": {
+   "model": "behemothmoon:block/atelier3/phare_milieu",
+   "y": 270
+  },
+  "facing=west,lit=false,part=2": {
+   "model": "behemothmoon:block/atelier3/phare_haut_eteint",
+   "y": 270
   }
- ]
+ }
 }

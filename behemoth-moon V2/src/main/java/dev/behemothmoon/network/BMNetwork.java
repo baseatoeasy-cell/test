@@ -20,7 +20,7 @@ import java.util.function.Supplier;
 public final class BMNetwork {
 
     /** Bumped whenever a packet changes: client and server must run the same version of the mod. */
-    private static final String PROTOCOL = "12";
+    private static final String PROTOCOL = "13";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             BehemothMoon.id("main"), () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
 
@@ -52,6 +52,25 @@ public final class BMNetwork {
                 Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(11, AnvilAction.class, AnvilAction::encode, AnvilAction::decode, AnvilAction::handle,
                 Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(12, VeshFlap.class, (m, b) -> { }, b -> new VeshFlap(), VeshFlap::handle,
+                Optional.of(NetworkDirection.PLAY_TO_SERVER));
+    }
+
+    /** v2.31.0 - jump pressed while gliding with the Vesh elytra: a wing beat (the server checks everything). */
+    public record VeshFlap() {
+        public static void handle(VeshFlap msg, Supplier<NetworkEvent.Context> ctx) {
+            var p = ctx.get().getSender();
+            ctx.get().enqueueWork(() -> {
+                if (p != null) {
+                    dev.behemothmoon.gear.VeshGear.flap(p);
+                }
+            });
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    public static void veshFlap() {
+        CHANNEL.sendToServer(new VeshFlap());
     }
 
     /**

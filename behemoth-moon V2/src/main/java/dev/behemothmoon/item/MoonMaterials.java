@@ -93,7 +93,10 @@ public final class MoonMaterials {
                 () -> Ingredient.of(MoonSets.SANGUINITE_INGOT.get())),
         /** v2.14.0: 15 / 28 / 22 / 15 = 80, toughness 13 a piece (52), 23 % knockback a piece. */
         HELIORITE("heliorite", 64, new int[]{15, 28, 22, 15}, 13.0F, 0.23F, 15, SoundEvents.ARMOR_EQUIP_NETHERITE,
-                () -> Ingredient.of(MoonSets.HELIORITE.get()));
+                () -> Ingredient.of(MoonSets.HELIORITE.get())),
+        /** v2.31.0 - the Drake de Vesh's: a little above the selenite (11 / 21 / 17 / 11 = 60, toughness 10.5), its strength in its effects. */
+        VESH("vesh", 54, new int[]{11, 21, 17, 11}, 10.5F, 0.18F, 18, SoundEvents.ARMOR_EQUIP_NETHERITE,
+                () -> Ingredient.of(dev.behemothmoon.registry.CampFarm.ECAILLE_VESH.get()));
 
         /** Durability by piece, as in the game: helmet 11, chestplate 16, leggings 15, boots 13, times the multiplier. */
         private static final int[] BASE = {11, 16, 15, 13};

@@ -48,11 +48,11 @@ for k, v in json.load(open(os.path.join(SA, "sounds.json"))).items():
     sounds[k] = v
 json.dump(sounds, open(sj, "w"), indent=2, ensure_ascii=False)
 SD = os.path.join(S, "resources", "data", "behemothmoon")
-# her spoils, under her id, with the Vesh scales the tempering plates need (2-4, as the old drake)
+# her spoils, under her id, with the Vesh scales the tempering plates and (v2.31.0) the Vesh gear need: 3-6
 loot = json.load(open(os.path.join(SD, "loot_tables", "entities", "syrkha.json")))
 loot["pools"].append({"rolls": 1, "conditions": [{"condition": "minecraft:killed_by_player"}],
                       "entries": [{"type": "minecraft:item", "name": "behemothmoon:ecaille_de_vesh",
-                                   "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 2, "max": 4}}]}]})
+                                   "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 3, "max": 6}}]}]})
 json.dump(loot, open(os.path.join(D, "loot_tables", "entities", "drake_de_vesh.json"), "w"), indent=2)
 adv = json.load(open(os.path.join(SD, "advancements", "syrkha.json")))
 adv["criteria"]["defeat"]["conditions"]["entity"]["type"] = "behemothmoon:drake_de_vesh"

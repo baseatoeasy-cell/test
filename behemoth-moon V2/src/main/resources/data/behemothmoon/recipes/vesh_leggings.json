@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "MEM",
+    "MSM",
+    "E E"
+  ],
+  "key": {
+    "E": {
+      "item": "behemothmoon:ecaille_de_vesh"
+    },
+    "M": {
+      "item": "behemothmoon:syrkha_membrane"
+    },
+    "S": {
+      "item": "behemothmoon:selenite_leggings"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:vesh_leggings"
+  }
+}

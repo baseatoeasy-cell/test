@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "MEM",
+    "MCM",
+    " E "
+  ],
+  "key": {
+    "C": {
+      "item": "behemothmoon:syrkha_crystal"
+    },
+    "E": {
+      "item": "behemothmoon:ecaille_de_vesh"
+    },
+    "M": {
+      "item": "behemothmoon:syrkha_membrane"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:vesh_shield"
+  }
+}

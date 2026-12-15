@@ -340,7 +340,9 @@ public final class CampRenderers {
                 return;
             }
             ps.pushPose();
-            ps.translate(0.0, 0.25, 0.0); // from the V3 roof's top (19.8/16)
+            // v2.31.0 - from the roof's top, three storeys up (2 + 19.8/16); an old one-block lighthouse before its tower rises
+            boolean tall = be.getLevel().getBlockState(be.getBlockPos().above(2)).is(be.getBlockState().getBlock());
+            ps.translate(0.0, tall ? 2.25 : 0.25, 0.0);
             net.minecraft.client.renderer.blockentity.BeaconRenderer.renderBeaconBeam(ps, buffers, net.minecraft.client.renderer.blockentity.BeaconRenderer.BEAM_LOCATION,
                     pt, 1.0F, be.getLevel().getGameTime(), 1, 320, be.beam(), 0.12F, 0.18F);
             ps.popPose();

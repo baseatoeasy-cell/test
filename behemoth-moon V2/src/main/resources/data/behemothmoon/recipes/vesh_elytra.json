@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "MCM",
+    "MLM",
+    "M M"
+  ],
+  "key": {
+    "C": {
+      "item": "behemothmoon:syrkha_crystal"
+    },
+    "L": {
+      "item": "minecraft:elytra"
+    },
+    "M": {
+      "item": "behemothmoon:syrkha_membrane"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:vesh_elytra"
+  }
+}

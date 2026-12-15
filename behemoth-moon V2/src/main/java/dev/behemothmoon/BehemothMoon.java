@@ -76,6 +76,7 @@ public final class BehemothMoon {
         dev.behemothmoon.registry.MoonSets.register(modBus);
         dev.behemothmoon.registry.ModFeatures.FEATURES.register(modBus);
         dev.behemothmoon.registry.ModParticles.PARTICLES.register(modBus);
+        dev.behemothmoon.gear.VeshGear.ITEMS.register(modBus); // v2.31.0: the Drake de Vesh's gear
         ModEntities.ENTITIES.register(modBus);
         ModEnchantments.ENCHANTMENTS.register(modBus);
         ModCreativeTabs.TABS.register(modBus);

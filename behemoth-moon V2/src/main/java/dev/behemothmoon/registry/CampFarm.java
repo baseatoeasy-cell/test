@@ -98,7 +98,7 @@ public final class CampFarm {
 
     public static final RegistryObject<Block> ABREUVOIR = BLOCKS.register("abreuvoir", () -> new Trough.TroughBlock(camp(MapColor.SAND, SoundType.STONE, 2.0F).requiresCorrectToolForDrops()));
     public static final RegistryObject<Block> PHARE = BLOCKS.register("phare", () -> new Lighthouse.LighthouseBlock(camp(MapColor.COLOR_PURPLE, SoundType.WOOD, 2.5F)
-            .lightLevel(s -> s.getValue(Lighthouse.LighthouseBlock.LIT) ? 15 : 9)));
+            .lightLevel(s -> s.getValue(Lighthouse.LighthouseBlock.LIT) ? 15 : s.getValue(Lighthouse.LighthouseBlock.PART) == 2 ? 9 : 0)));
     public static final RegistryObject<Block> SISMOGRAPHE = BLOCKS.register("sismographe", () -> new Seismograph.SeismographBlock(camp(MapColor.COLOR_BLACK, SoundType.BASALT, 3.0F)
             .requiresCorrectToolForDrops().lightLevel(s -> s.getValue(Seismograph.CRISTAUX) * 3)));
     public static final RegistryObject<Block> METIER = BLOCKS.register("metier_jade", () -> new Loom.LoomBlock(camp(MapColor.SAND, SoundType.WOOD, 2.0F)));

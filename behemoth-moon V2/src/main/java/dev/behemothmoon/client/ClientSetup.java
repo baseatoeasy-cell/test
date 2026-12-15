@@ -121,6 +121,8 @@ public final class ClientSetup {
         event.registerLayerDefinition(dev.behemothmoon.client.model.MoonArmorModel.layer("sanguinite", true), () -> dev.behemothmoon.client.model.MoonArmorModel.create("sanguinite", true));
         event.registerLayerDefinition(dev.behemothmoon.client.model.MoonArmorModel.layer("heliorite", false), () -> dev.behemothmoon.client.model.MoonArmorModel.create("heliorite", false));
         event.registerLayerDefinition(dev.behemothmoon.client.model.MoonArmorModel.layer("heliorite", true), () -> dev.behemothmoon.client.model.MoonArmorModel.create("heliorite", true));
+        event.registerLayerDefinition(dev.behemothmoon.client.model.MoonArmorModel.layer("vesh", false), () -> dev.behemothmoon.client.model.MoonArmorModel.create("vesh", false));
+        event.registerLayerDefinition(dev.behemothmoon.client.model.MoonArmorModel.layer("vesh", true), () -> dev.behemothmoon.client.model.MoonArmorModel.create("vesh", true));
         event.registerLayerDefinition(MoonBoatRenderer.layer("jade", false), dev.behemothmoon.client.model.MoonBoatMeshes::createJadeBoat);
         event.registerLayerDefinition(MoonBoatRenderer.layer("jade", true), dev.behemothmoon.client.model.MoonBoatMeshes::createJadeChestBoat);
         event.registerLayerDefinition(MoonBoatRenderer.layer("crescent", false), dev.behemothmoon.client.model.MoonBoatMeshes::createCrescentBoat);

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "  D",
+    " C ",
+    "S  "
+  ],
+  "key": {
+    "C": {
+      "item": "behemothmoon:syrkha_crystal"
+    },
+    "D": {
+      "item": "behemothmoon:syrkha_stinger"
+    },
+    "S": {
+      "item": "behemothmoon:selenite_sword"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:vesh_glaive"
+  }
+}

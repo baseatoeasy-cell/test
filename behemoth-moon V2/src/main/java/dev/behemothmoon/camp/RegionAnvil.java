@@ -162,10 +162,44 @@ public final class RegionAnvil {
             if (id == 1) {
                 if (level != null) {
                     strikeAt = level.getGameTime();
+                    if (level.isClientSide && getBlockState().getBlock() instanceof AnvilBlock b) {
+                        sparks(level, worldPosition, b.kind);
+                    }
                 }
                 return true;
             }
             return super.triggerEvent(id, param);
+        }
+    }
+
+    /**
+     * v2.31.0 - the forge sparks of this anvil, thrown from the work on its top (client side; they wait for the top to
+     * land, ForgeSparks.DELAY): selenite shards, lunar silver stars, sanguinite embers, heliorite rays and a flash.
+     */
+    static void sparks(Level level, BlockPos pos, Kind kind) {
+        var r = level.random;
+        double x = pos.getX() + 0.5, y = pos.getY() + 0.93, z = pos.getZ() + 0.5;
+        net.minecraft.core.particles.SimpleParticleType type = switch (kind) {
+            case SELENITE -> dev.behemothmoon.registry.ModParticles.FORGE_SELENITE.get();
+            case ARGENT -> dev.behemothmoon.registry.ModParticles.FORGE_ARGENT.get();
+            case SANGUINITE -> dev.behemothmoon.registry.ModParticles.FORGE_SANGUINITE.get();
+            case HELIORITE -> dev.behemothmoon.registry.ModParticles.FORGE_HELIORITE.get();
+        };
+        int n = switch (kind) {
+            case SELENITE -> 14;
+            case ARGENT -> 16;
+            case SANGUINITE -> 24;
+            case HELIORITE -> 20;
+        };
+        double out = kind == Kind.SANGUINITE ? 0.2 : kind == Kind.HELIORITE ? 0.16 : kind == Kind.SELENITE ? 0.11 : 0.05;
+        double up = kind == Kind.ARGENT ? 0.03 : kind == Kind.SELENITE ? 0.12 : 0.18;
+        for (int i = 0; i < n; i++) {
+            double a = r.nextDouble() * Math.PI * 2, v = out * (0.4 + 0.6 * r.nextDouble());
+            level.addParticle(type, x + (r.nextDouble() - 0.5) * 0.3, y + (kind == Kind.ARGENT ? 0.12 : 0.0), z + (r.nextDouble() - 0.5) * 0.3,
+                    Math.cos(a) * v, up * (0.5 + r.nextDouble()), Math.sin(a) * v);
+        }
+        if (kind == Kind.HELIORITE) {
+            level.addParticle(dev.behemothmoon.registry.ModParticles.FORGE_FLASH.get(), x, y + 0.05, z, 0, 0, 0);
         }
     }
 

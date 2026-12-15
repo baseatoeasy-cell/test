@@ -34,6 +34,7 @@ public class MoonArmorModel extends HumanoidModel<LivingEntity> {
             case "lunar_silver" -> inner ? createLunarSilverInner() : createLunarSilverOuter();
             case "sanguinite" -> inner ? createSanguiniteInner() : createSanguiniteOuter();
             case "heliorite" -> inner ? createHelioriteInner() : createHelioriteOuter();
+            case "vesh" -> inner ? VeshArmorLayers.inner() : VeshArmorLayers.outer(); // v2.31.0
             default -> throw new IllegalArgumentException(material);
         };
     }

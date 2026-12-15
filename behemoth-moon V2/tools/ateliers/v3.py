@@ -132,3 +132,7 @@ for f in glob.glob(os.path.join(SRC, "models", "item", "*.json")):
     # the anvils turned as in the world (horn to the left of whoever holds it)
     w(os.path.join(A, "models", "item", name + ".json"), m)
 print("V3 workshops imported")
+
+# v2.31.0 - the lighthouse three blocks tall: its storeys, item and blockstate replace the one-block ones above
+import subprocess, sys as _sys
+subprocess.run([_sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "phare3.py")], check=True)

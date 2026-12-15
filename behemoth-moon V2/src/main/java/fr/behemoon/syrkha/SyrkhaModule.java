@@ -34,7 +34,7 @@ public final class SyrkhaModule {
     static final RegistryObject<EntityType<Cinder>> CINDER=TYPES.register("syrkha_cinder",()->
         EntityType.Builder.<Cinder>of(Cinder::new,MobCategory.MISC).sized(.62f,.62f).noSave().noSummon()
             .fireImmune().clientTrackingRange(12).updateInterval(1).build(id("syrkha_cinder").toString()));
-    static final Map<String,RegistryObject<SoundEvent>> SOUNDS=new LinkedHashMap<>();
+    public static final Map<String,RegistryObject<SoundEvent>> SOUNDS=new LinkedHashMap<>();
     static {
         for (String name:"cry growl death wake sleep listen wing step bite sting gust swoop land inhale fire launch burst mantle".split(" ")) {
             String path="syrkha."+name;

@@ -38,6 +38,10 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -108,30 +112,88 @@ public final class Lighthouse {
         }
     }
 
+    /**
+     * v2.31.0 - three blocks tall (Alexandre: "fais-le sur 3 blocs de haut, une vraie source de lumière puissante"):
+     * part 0 the base (the block entity, the drop), 1 the tower with its crescent banners, 2 the lantern and roof. Lit,
+     * all three shine at 15 (the lantern 15 and the tower 15: the whole coast around); unlit, the lantern keeps 9.
+     * Placed whole when two blocks above are free; any part broken takes the others (the base drops the item).
+     */
     public static class LighthouseBlock extends BaseEntityBlock {
         public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
         public static final BooleanProperty LIT = BlockStateProperties.LIT;
-        private static final VoxelShape SHAPE = Shapes.or(Block.box(1, 0, 1, 15, 16, 15), Block.box(2, 16, 2, 14, 24, 14));
+        public static final IntegerProperty PART = IntegerProperty.create("part", 0, 2);
+        private static final VoxelShape[] SHAPES = {
+                Shapes.or(Block.box(3, 0, 3, 13, 2, 13), Block.box(3.5, 2, 3.5, 12.5, 16, 12.5)),
+                Block.box(3.5, 0, 3.5, 12.5, 16, 12.5),
+                Shapes.or(Block.box(3.5, 0, 3.5, 12.5, 8, 12.5), Block.box(2.7, 8, 2.7, 13.3, 16, 13.3))};
 
         public LighthouseBlock(Properties p) {
             super(p);
-            registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(LIT, false));
+            registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(LIT, false).setValue(PART, 0));
         }
 
         @Override
         protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
-            b.add(FACING, LIT);
+            b.add(FACING, LIT, PART);
         }
 
         @Override
         public BlockState getStateForPlacement(BlockPlaceContext ctx) {
+            BlockPos p = ctx.getClickedPos();
+            Level l = ctx.getLevel();
+            if (p.getY() > l.getMaxBuildHeight() - 3 || !l.getBlockState(p.above()).canBeReplaced(ctx) || !l.getBlockState(p.above(2)).canBeReplaced(ctx)) {
+                return null; // no room for the tower
+            }
             return defaultBlockState().setValue(FACING, ctx.getHorizontalDirection().getOpposite());
+        }
+
+        @Override
+        public void setPlacedBy(Level level, BlockPos pos, BlockState state, LivingEntity by, ItemStack stack) {
+            raise(level, pos, state);
+        }
+
+        /** The tower and the lantern above the base (when the room is free). */
+        static void raise(Level level, BlockPos pos, BlockState base) {
+            for (int k = 1; k <= 2; k++) {
+                level.setBlock(pos.above(k), base.setValue(PART, k), 3);
+            }
+        }
+
+        @Override
+        @SuppressWarnings("deprecation")
+        public BlockState updateShape(BlockState s, Direction d, BlockState n, LevelAccessor l, BlockPos p, BlockPos np) {
+            int part = s.getValue(PART);
+            boolean below = d == Direction.DOWN && part > 0, above = d == Direction.UP && part < 2;
+            if (below && !(n.is(this) && n.getValue(PART) == part - 1)) {
+                return Blocks.AIR.defaultBlockState();
+            }
+            if (above && part > 0 && !(n.is(this) && n.getValue(PART) == part + 1)) {
+                return Blocks.AIR.defaultBlockState(); // the tower without its lantern (the base stays, and rises again)
+            }
+            return super.updateShape(s, d, n, l, p, np);
+        }
+
+        @Override
+        public void playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
+            int part = state.getValue(PART);
+            if (!level.isClientSide && part > 0) {
+                BlockPos base = pos.below(part);
+                BlockState b = level.getBlockState(base);
+                if (b.is(this) && b.getValue(PART) == 0) {
+                    if (!player.isCreative()) {
+                        Block.dropResources(b, level, base, level.getBlockEntity(base), player, player.getMainHandItem());
+                    }
+                    level.setBlock(base, Blocks.AIR.defaultBlockState(), 35);
+                    level.levelEvent(player, 2001, base, Block.getId(b));
+                }
+            }
+            super.playerWillDestroy(level, pos, state, player);
         }
 
         @Override
         @SuppressWarnings("deprecation")
         public VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
-            return SHAPE;
+            return SHAPES[s.getValue(PART)];
         }
 
         @Override
@@ -141,17 +203,22 @@ public final class Lighthouse {
 
         @Override
         public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-            return new LighthouseEntity(pos, state);
+            return state.getValue(PART) == 0 ? new LighthouseEntity(pos, state) : null;
         }
 
         @Override
         public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-            return level.isClientSide ? null : createTickerHelper(type, CampFarm.PHARE_BE.get(), (l, p, s, be) -> be.serverTick());
+            return level.isClientSide || state.getValue(PART) != 0 ? null : createTickerHelper(type, CampFarm.PHARE_BE.get(), (l, p, s, be) -> be.serverTick());
         }
 
         @Override
         @SuppressWarnings("deprecation")
         public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+            pos = pos.below(state.getValue(PART));
+            state = level.getBlockState(pos);
+            if (!state.is(this)) {
+                return InteractionResult.PASS;
+            }
             ItemStack held = player.getItemInHand(hand);
             DyeColor c = held.getItem() instanceof BlockItem bi ? bi.getBlock() instanceof StainedGlassBlock g ? g.getColor()
                     : bi.getBlock() instanceof StainedGlassPaneBlock pane ? pane.getColor() : null : null;
@@ -192,7 +259,12 @@ public final class Lighthouse {
             if (++tick % 20 != 1) {
                 return;
             }
-            boolean sky = level.canSeeSky(worldPosition.above(2));
+            // v2.31.0 - a lighthouse of an older version (one block): its tower rises when the room is free
+            BlockState up1 = level.getBlockState(worldPosition.above()), up2 = level.getBlockState(worldPosition.above(2));
+            if (!up1.is(getBlockState().getBlock()) && up1.isAir() && up2.isAir()) {
+                LighthouseBlock.raise(level, worldPosition, getBlockState());
+            }
+            boolean sky = level.canSeeSky(worldPosition.above(3));
             int r = bed() ? 96 : 64;
             BlockState s = getBlockState();
             Map<BlockPos, Integer> lit = LIT.computeIfAbsent(level.dimension(), k -> new HashMap<>());
@@ -204,6 +276,12 @@ public final class Lighthouse {
             if (s.getValue(LighthouseBlock.LIT) != sky || r != radius) {
                 radius = r;
                 level.setBlock(worldPosition, s.setValue(LighthouseBlock.LIT, sky), 3);
+                for (int k = 1; k <= 2; k++) {
+                    BlockState u = level.getBlockState(worldPosition.above(k));
+                    if (u.is(s.getBlock()) && u.getValue(LighthouseBlock.PART) == k) {
+                        level.setBlock(worldPosition.above(k), u.setValue(LighthouseBlock.LIT, sky), 3);
+                    }
+                }
                 sync();
             }
         }
@@ -242,7 +320,7 @@ public final class Lighthouse {
 
         @Override
         public AABB getRenderBoundingBox() {
-            return new AABB(worldPosition).expandTowards(0, 320, 0);
+            return new AABB(worldPosition).expandTowards(0, 323, 0);
         }
 
         @Override
