@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "  C",
+    " CV",
+    "K V"
+  ],
+  "key": {
+    "C": {
+      "item": "behemothmoon:crescent_planks"
+    },
+    "V": {
+      "item": "behemothmoon:voile_nacre"
+    },
+    "K": {
+      "item": "behemothmoon:peau_de_sautefaille"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:canne_des_iles"
+  }
+}

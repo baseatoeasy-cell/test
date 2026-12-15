@@ -35,6 +35,7 @@ public final class ModCreativeTabs {
                     output.accept(item.get()); // v2.31.0: Varkhûn, egg only
                 }
                 dev.behemothmoon.gear.VeshGear.ITEMS.getEntries().forEach(item -> output.accept(item.get())); // v2.31.0: the Vesh gear
+                dev.behemothmoon.farm.BiomeRod.ITEMS.getEntries().forEach(item -> output.accept(item.get())); // v2.31.0: the rods
                 MoonSets.TAB.forEach(item -> output.accept(item.get())); // v2.12.0: stones, ores, woods, tools, armours
                 for (RegistryObject<Enchantment> enchantment : ModEnchantments.all()) {
                     for (int level = 1; level <= enchantment.get().getMaxLevel(); level++) {

@@ -35,6 +35,10 @@ public final class ModLootModifiers {
     public static final RegistryObject<Codec<dev.behemothmoon.camp.TemperSmeltModifier>> TEMPER_SMELT =
             SERIALIZERS.register("temper_smelt", dev.behemothmoon.camp.TemperSmeltModifier.CODEC);
 
+    /** v2.31.0 - the Isles' and the scarlet rods' double catches. */
+    public static final RegistryObject<Codec<dev.behemothmoon.farm.BiomeRod.Twice>> ROD_TWICE =
+            SERIALIZERS.register("rod_twice", dev.behemothmoon.farm.BiomeRod.Twice.CODEC);
+
     public static final RegistryObject<Codec<LunarBookLootModifier>> LUNAR_BOOKS =
             SERIALIZERS.register("lunar_books", LunarBookLootModifier.CODEC);
 

@@ -38,8 +38,24 @@ public class BehemoonJei implements IModPlugin {
         return BehemothMoon.id("jei");
     }
 
+    /** v2.31.0 - the workshops' visual guides (compat/BehemoonGuides). */
+    @Override
+    public void registerCategories(mezz.jei.api.registration.IRecipeCategoryRegistration registration) {
+        try {
+            BehemoonGuides.categories(registration);
+        } catch (Throwable t) {
+            BehemothMoon.LOGGER.warn("[Behemoon] JEI guides (categories) failed: {}", t.toString());
+        }
+    }
+
     @Override
     public void registerRecipes(IRecipeRegistration registration) {
+        try {
+            BehemoonGuides.recipes(registration);
+            BehemothMoon.LOGGER.info("[Behemoon] JEI: the workshops' visual guides");
+        } catch (Throwable t) {
+            BehemothMoon.LOGGER.warn("[Behemoon] JEI guides (recipes) failed: {}", t.toString());
+        }
         // v2.21.0 (Alexandre: everything explained with U): every item of the Vale, its creatures (by their eggs) -
         // the list in /behemothmoon_creatures/jei_info.json (tools/vale221_data.py), one or more paragraphs each
         java.util.List<String> vale = new java.util.ArrayList<>();
@@ -93,6 +109,7 @@ public class BehemoonJei implements IModPlugin {
             for (MoonSets.Wood wood : MoonSets.WOODS) {
                 registration.addRecipeCatalyst(new ItemStack(wood.craftingTable.get()), RecipeTypes.CRAFTING);
             }
+            BehemoonGuides.catalysts(registration);
         } catch (Throwable t) {
             BehemothMoon.LOGGER.warn("[Behemoon] JEI crafting stations failed: {}", t.toString());
         }

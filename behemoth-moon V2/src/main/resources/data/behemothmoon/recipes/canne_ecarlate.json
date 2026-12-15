@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "  B",
+    " BM",
+    "G M"
+  ],
+  "key": {
+    "B": {
+      "item": "behemothmoon:charred_planks"
+    },
+    "M": {
+      "item": "behemothmoon:membrane_de_fendecume"
+    },
+    "G": {
+      "item": "behemothmoon:sanguinite_ingot"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:canne_ecarlate"
+  }
+}

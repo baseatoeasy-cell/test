@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "  J",
+    " JS",
+    "P S"
+  ],
+  "key": {
+    "J": {
+      "item": "behemothmoon:jade_planks"
+    },
+    "S": {
+      "item": "minecraft:string"
+    },
+    "P": {
+      "item": "behemothmoon:pollen_jade"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:canne_du_val"
+  }
+}

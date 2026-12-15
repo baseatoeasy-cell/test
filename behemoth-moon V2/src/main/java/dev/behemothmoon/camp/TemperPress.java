@@ -81,7 +81,7 @@ public final class TemperPress {
     }
 
     /** The four recipes, the most demanding first (a richer load is never pressed into a lesser plate). */
-    static Map<Supplier<Item>, Map<Supplier<Item>, Integer>> recipes() {
+    public static Map<Supplier<Item>, Map<Supplier<Item>, Integer>> recipes() {
         Map<Supplier<Item>, Map<Supplier<Item>, Integer>> m = new LinkedHashMap<>();
         Map<Supplier<Item>, Integer> r4 = new LinkedHashMap<>();
         r4.put(() -> item("heliorite"), 2);

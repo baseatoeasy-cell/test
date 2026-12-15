@@ -63,6 +63,19 @@ public final class VeshClient {
     public static void setup(FMLClientSetupEvent e) {
         e.enqueueWork(() -> ItemProperties.register(VeshGear.SHIELD.get(), new ResourceLocation("blocking"),
                 (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0F : 0.0F));
+        // v2.31.0 - the biome rods' cast sprite (the vanilla property, for these rods)
+        e.enqueueWork(() -> {
+            for (var rod : dev.behemothmoon.farm.BiomeRod.ITEMS.getEntries()) {
+                ItemProperties.register(rod.get(), new ResourceLocation("cast"), (stack, level, entity, seed) -> {
+                    if (!(entity instanceof net.minecraft.world.entity.player.Player p) || p.fishing == null) {
+                        return 0.0F;
+                    }
+                    boolean main = entity.getMainHandItem() == stack;
+                    boolean off = entity.getOffhandItem() == stack && !(entity.getMainHandItem().getItem() instanceof net.minecraft.world.item.FishingRodItem);
+                    return main || off ? 1.0F : 0.0F;
+                });
+            }
+        });
         MinecraftForge.EVENT_BUS.addListener(VeshClient::clientTick);
     }
 

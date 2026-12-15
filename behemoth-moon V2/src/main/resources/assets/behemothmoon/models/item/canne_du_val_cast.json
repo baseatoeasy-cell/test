@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/handheld_rod",
+ "textures": {
+  "layer0": "behemothmoon:item/canne_du_val_cast"
+ }
+}
