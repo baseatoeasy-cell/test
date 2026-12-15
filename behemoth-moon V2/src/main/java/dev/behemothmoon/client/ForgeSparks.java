@@ -68,35 +68,35 @@ public final class ForgeSparks {
                     lifetime = 18 + random.nextInt(9);
                     gravity = 0.55F;
                     friction = 0.94F;
-                    size0 = 0.055F + random.nextFloat() * 0.03F;
+                    size0 = 0.09F + random.nextFloat() * 0.05F;
                     setSprite(sprites.get(random.nextInt(3), 2));
                 }
                 case ARGENT -> {
                     lifetime = 28 + random.nextInt(14);
                     gravity = -0.025F;
                     friction = 0.9F;
-                    size0 = 0.05F + random.nextFloat() * 0.035F;
+                    size0 = 0.08F + random.nextFloat() * 0.05F;
                     setSpriteFromAge(sprites);
                 }
                 case SANGUINITE -> {
                     lifetime = 14 + random.nextInt(10);
                     gravity = 0.95F;
                     friction = 0.97F;
-                    size0 = 0.04F + random.nextFloat() * 0.025F;
+                    size0 = 0.065F + random.nextFloat() * 0.04F;
                     setSpriteFromAge(sprites);
                 }
                 case HELIORITE -> {
                     lifetime = 16 + random.nextInt(9);
                     gravity = 0.45F;
                     friction = 0.93F;
-                    size0 = 0.06F + random.nextFloat() * 0.03F;
+                    size0 = 0.1F + random.nextFloat() * 0.05F;
                     setSpriteFromAge(sprites);
                 }
                 default -> {
                     lifetime = 9;
                     gravity = 0;
                     friction = 1;
-                    size0 = 0.28F;
+                    size0 = 0.42F;
                     pickSprite(sprites);
                 }
             }

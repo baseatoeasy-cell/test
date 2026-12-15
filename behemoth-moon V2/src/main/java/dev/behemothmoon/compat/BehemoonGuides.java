@@ -186,10 +186,10 @@ public final class BehemoonGuides {
     /** Inputs | arrow | the block as it stands (twice the size) | arrow | output; one or two lines under. */
     static Painter process(ItemStack station, String note) {
         return g -> {
-            g.blit(ARROW, 40, 7, 176, 14, 18, 17, 256, 256);
-            g.blit(ARROW, 104, 7, 176, 14, 18, 17, 256, 256);
+            g.blit(ARROW, 57, 7, 176, 14, 18, 17, 256, 256);
+            g.blit(ARROW, 113, 7, 176, 14, 18, 17, 256, 256);
             g.pose().pushPose();
-            g.pose().translate(64, 0, 0);
+            g.pose().translate(77, 0, 0);
             g.pose().scale(2.0F, 2.0F, 1.0F);
             g.renderItem(station, 0, 0);
             g.pose().popPose();
@@ -326,7 +326,7 @@ public final class BehemoonGuides {
         List<Slot> s = new ArrayList<>();
         s.add(in(1, 8, a));
         if (!b.isEmpty()) {
-            s.add(in(20, 8, b));
+            s.add(in(19, 8, b));
         }
         s.add(out(136, 8, result));
         return new Guide(s, process(st(station.equals("feu") ? "feu_legion" : station), note));
@@ -365,8 +365,8 @@ public final class BehemoonGuides {
             lined.getOrCreateTag().putString(dev.behemothmoon.camp.Loom.KEY, l[1]);
             List<Slot> s = new ArrayList<>();
             s.add(in(1, 8, st("etoffe_vert_mousse")));
-            s.add(in(20, 8, st(l[0])));
-            s.add(in(1, 26, piece));
+            s.add(in(19, 8, st(l[0])));
+            s.add(in(38, 8, piece));
             s.add(out(136, 8, lined));
             out.add(new Guide(s, process(st("metier_jade"), "metier_" + l[1])));
         }
@@ -386,7 +386,7 @@ public final class BehemoonGuides {
             }
             List<Slot> s = new ArrayList<>();
             s.add(in(1, 8, raw));
-            s.add(in(20, 8, new ItemStack(r.charge())));
+            s.add(in(19, 8, new ItemStack(r.charge())));
             s.add(out(136, 8, cooked));
             String fire = r.id.equals("croissants") ? "feu_croissants" : "feu_" + r.id;
             out.add(new Guide(s, process(st(fire), "feu_" + r.id)));

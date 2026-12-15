@@ -2620,7 +2620,7 @@ public final class SkyShots {
             });
             return 60;
         });
-        final double[] worst = {0, 0, 0};
+        final double[] worst = {0, 0, 0, 0, 0};
         for (int k = 0; k < 60; k++) {
             final int kk = k;
             STEPS.add(mc2 -> {
@@ -2634,17 +2634,22 @@ public final class SkyShots {
                             worst[2]++;
                         }
                         if (String.valueOf(call(e, "action")).equals("FIRE")) {
-                            Object mouth = call(e, "point", 0, 1.0F), end = call(e, "end", 1.0F);
-                            if (mouth instanceof Vec3 m && end instanceof Vec3 en && en.distanceToSqr(m) > 1) {
+                            Object mouth = call(e, "point", 0, 0.0F), end = call(e, "end", 0.0F);
+                            if (mouth instanceof Vec3 m && end instanceof Vec3 en && en.distanceToSqr(m) > 36) {
                                 Vec3 dir = en.subtract(m).normalize(), want = p.getBoundingBox().getCenter().subtract(m).normalize();
                                 double pitchDeg = Math.toDegrees(Math.asin(Math.abs(dir.y)));
-                                double off = Math.toDegrees(Math.acos(Math.max(-1, Math.min(1, dir.dot(want)))));
+                                double off = Math.toDegrees(Math.acos(Math.max(-1, Math.min(1, new Vec3(dir.x, 0, dir.z).normalize().dot(new Vec3(want.x, 0, want.z).normalize())))));
                                 worst[0] = Math.max(worst[0], pitchDeg);
-                                worst[1] = Math.max(worst[1], off);
+                                worst[1] += off;
+                                worst[3]++;
                             }
                         }
                     }
                 });
+                if (worst[3] >= 6 && worst[4] == 0) {
+                    worst[4] = 1;
+                    return shot(mc2, "scarlet_q231_drake_feu");
+                }
                 return 4;
             });
             if (k == 30) {
@@ -2652,8 +2657,8 @@ public final class SkyShots {
             }
         }
         STEPS.add(mc2 -> {
-            log("q231 drake breath on a player moving 7 blocks side to side: steepest " + String.format("%.0f", worst[0]) + " deg, farthest from the player "
-                    + String.format("%.0f", worst[1]) + " deg; ticks with a non-player target: " + (int) worst[2]);
+            log("q231 drake breath (6+ blocks long) on a player moving 7 blocks side to side: " + (int) worst[3] + " samples, steepest " + String.format("%.0f", worst[0])
+                    + " deg, mean side gap " + String.format("%.0f", worst[3] == 0 ? 0 : worst[1] / worst[3]) + " deg; ticks with a non-player target: " + (int) worst[2]);
             server.executeBlocking(() -> {
                 ServerLevel moon = server.getLevel(Behemoon.LEVEL);
                 var ch = moon.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, new net.minecraft.world.phys.AABB(new BlockPos(x, y, z - 10)).inflate(40),
@@ -2669,10 +2674,10 @@ public final class SkyShots {
                 var v = moon.getEntitiesOfClass(fr.behemoon.varkhun.Varkhun.class, new net.minecraft.world.phys.AABB(new BlockPos(x, y, z - 20)).inflate(12));
                 log("q231 Varkhun egg used: " + res + ", Varkhun " + v.size() + (v.isEmpty() ? "" : ", health " + v.get(0).getHealth() + "/" + v.get(0).getMaxHealth()));
                 p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, net.minecraft.world.item.ItemStack.EMPTY);
-                p.teleportTo(moon, x + 0.5, y + 6, z + 14.5, 180.0F, 12.0F);
+                p.teleportTo(moon, x + 0.5, y + 4, z - 1.5, 180.0F, 6.0F);
             });
             yaw = 180.0F;
-            pitch = 12.0F;
+            pitch = 6.0F;
             return 80;
         });
         STEPS.add(mc2 -> shot(mc2, "scarlet_q231_varkhun"));

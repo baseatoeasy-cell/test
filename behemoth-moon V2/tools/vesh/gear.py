@@ -139,6 +139,7 @@ def box(lst, part, xyz, whd, infl, mat, child=None, pose=None):
 # helmet: a scaled shell, a brow ridge, cheek guards, three crest crystals swept back, two horns
 box(OUTER, "head", (-4, -8, -4), (8, 8, 8), 1.0, "scale")
 box(OUTER, "head", (-4.5, -6.9, -5.4), (9, 2, 1), 0.1, "dark")
+box(OUTER, "head", (-3, -5.2, -5.25), (6, 1, 1), 0.0, "crystal")   # the visor's ember slit
 box(OUTER, "head", (-5.4, -4.2, -3), (1, 4, 5), 0.05, "scale")
 box(OUTER, "head", (4.4, -4.2, -3), (1, 4, 5), 0.05, "scale")
 for i, (z, h) in enumerate(((-2.6, 3), (0.2, 4), (3.0, 3))):
@@ -235,13 +236,13 @@ def paint(boxes, uvs, W=128, H=64, seed=3):
                         k = 3 if lit else 2
                         if mat == "dark":
                             k -= 1
-                        if edge:
-                            k = max(0, k - 1)
                         if fname == "top":
                             k = min(5, k + 1)
                         if rng.random() < 0.08:
                             k = max(0, k - 1)
-                        col = R[k]
+                        col = R[min(5, k + 1)] if lit and mat == "scale" else R[k]
+                        if edge and mat == "scale" and fname in ("front", "back", "left", "right"):
+                            col = mi.ACCENT[M][2 if (i + j) % 2 else 3]   # the crimson trim of each plate
                         im[yy, xx] = c8(col) + (255,)
                         # ember cracks: a few short runs, more on the fronts
                         if mat == "scale" and not edge and rng.random() < (0.05 if fname in ("front", "back") else 0.025):

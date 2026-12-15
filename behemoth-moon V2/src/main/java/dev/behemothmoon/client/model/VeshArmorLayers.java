@@ -19,6 +19,7 @@ public final class VeshArmorLayers {
         PartDefinition p_head = root.addOrReplaceChild("head", CubeListBuilder.create()
                 .texOffs(0, 0).addBox(-4F, -8F, -4F, 8F, 8F, 8F, new CubeDeformation(1.0F))
                 .texOffs(24, 32).addBox(-4.5F, -6.9F, -5.4F, 9F, 2F, 1F, new CubeDeformation(0.1F))
+                .texOffs(56, 32).addBox(-3F, -5.2F, -5.25F, 6F, 1F, 1F, new CubeDeformation(0.0F))
                 .texOffs(0, 16).addBox(-5.4F, -4.2F, -3F, 1F, 4F, 5F, new CubeDeformation(0.05F))
                 .texOffs(12, 16).addBox(4.4F, -4.2F, -3F, 1F, 4F, 5F, new CubeDeformation(0.05F)),
                 PartPose.offset(0F, 0F, 0F));
@@ -38,8 +39,8 @@ public final class VeshArmorLayers {
                 .texOffs(32, 0).addBox(-4F, 0F, -2F, 8F, 12F, 4F, new CubeDeformation(1.01F))
                 .texOffs(60, 25).addBox(-2.5F, 1.4F, -3.4F, 5F, 4F, 1F, new CubeDeformation(0.0F))
                 .texOffs(80, 25).addBox(-1.5F, 2F, -4.1F, 3F, 3F, 1F, new CubeDeformation(0.05F))
-                .texOffs(56, 32).addBox(-3.5F, 6.6F, -3.3F, 7F, 1F, 1F, new CubeDeformation(0.0F))
-                .texOffs(72, 32).addBox(-3F, 8.6F, -3.3F, 6F, 1F, 1F, new CubeDeformation(0.0F))
+                .texOffs(70, 32).addBox(-3.5F, 6.6F, -3.3F, 7F, 1F, 1F, new CubeDeformation(0.0F))
+                .texOffs(86, 32).addBox(-3F, 8.6F, -3.3F, 6F, 1F, 1F, new CubeDeformation(0.0F))
                 .texOffs(88, 0).addBox(-0.5F, 0.5F, 2.9F, 1F, 10F, 1F, new CubeDeformation(0.0F)),
                 PartPose.offset(0F, 0F, 0F));
         p_body.addOrReplaceChild("spine_0", CubeListBuilder.create().texOffs(44, 32).addBox(-0.5F, -2F, -0.5F, 1F, 2F, 1F, new CubeDeformation(0.0F)),
@@ -76,13 +77,13 @@ public final class VeshArmorLayers {
                 .texOffs(92, 0).addBox(-2F, 6F, -2F, 4F, 6F, 4F, new CubeDeformation(1.0F))
                 .texOffs(112, 25).addBox(-2F, 10.6F, -4.6F, 4F, 2F, 2F, new CubeDeformation(0.15F))
                 .texOffs(0, 32).addBox(-0.5F, 9.4F, 2.6F, 1F, 2F, 2F, new CubeDeformation(0.0F))
-                .texOffs(86, 32).addBox(-0.5F, 7.2F, -3.4F, 1F, 1F, 1F, new CubeDeformation(0.05F)),
+                .texOffs(100, 32).addBox(-0.5F, 7.2F, -3.4F, 1F, 1F, 1F, new CubeDeformation(0.05F)),
                 PartPose.offset(-1.9F, 12F, 0F));
         PartDefinition p_left_leg = root.addOrReplaceChild("left_leg", CubeListBuilder.create()
                 .texOffs(108, 0).addBox(-2F, 6F, -2F, 4F, 6F, 4F, new CubeDeformation(1.06F))
                 .texOffs(6, 32).addBox(-2F, 10.6F, -4.6F, 4F, 2F, 2F, new CubeDeformation(0.21F))
                 .texOffs(18, 32).addBox(-0.5F, 9.4F, 2.6F, 1F, 2F, 2F, new CubeDeformation(0.06F))
-                .texOffs(90, 32).addBox(-0.5F, 7.2F, -3.4F, 1F, 1F, 1F, new CubeDeformation(0.11F)),
+                .texOffs(104, 32).addBox(-0.5F, 7.2F, -3.4F, 1F, 1F, 1F, new CubeDeformation(0.11F)),
                 PartPose.offset(1.9F, 12F, 0F));
         return LayerDefinition.create(mesh, 128, 64);
     }
