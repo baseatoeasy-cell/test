@@ -2431,16 +2431,26 @@ public final class SkyShots {
                     p.setItemSlot(((net.minecraft.world.item.ArmorItem) st.getItem()).getEquipmentSlot(), st);
                 }
                 p.setHealth(p.getMaxHealth());
+                log("q231 full Vesh set worn: " + dev.behemothmoon.gear.VeshGear.fullSet(p) + " " + p.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD));
                 p.teleportTo(moon, lava.getX() + 0.5, lava.getY(), lava.getZ() + 0.5, 0.0F, 0.0F);
             });
             yaw = 0.0F;
             pitch = 0.0F;
-            return 80;
+            return 40;
         });
         STEPS.add(mc2 -> {
             server.executeBlocking(() -> {
                 ServerPlayer p = sp(server);
-                log("q231 full Vesh set 4 s in lava: health " + p.getHealth() + "/" + p.getMaxHealth() + ", on fire " + p.isOnFire());
+                log("q231 full Vesh set 2 s in lava: health " + p.getHealth() + "/" + p.getMaxHealth() + ", fire resistance " + p.hasEffect(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE));
+                p.teleportTo(server.getLevel(Behemoon.LEVEL), x + 0.5, y, z + 3.5, 180.0F, 20.0F);
+                p.setHealth(p.getMaxHealth());
+                p.clearFire();
+            });
+            return 20;
+        });
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerPlayer p = sp(server);
                 for (var sl : new net.minecraft.world.entity.EquipmentSlot[]{net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.entity.EquipmentSlot.CHEST,
                         net.minecraft.world.entity.EquipmentSlot.LEGS, net.minecraft.world.entity.EquipmentSlot.FEET}) {
                     p.setItemSlot(sl, net.minecraft.world.item.ItemStack.EMPTY);
@@ -2702,7 +2712,7 @@ public final class SkyShots {
                     var item = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(BehemothMoon.id(id));
                     keepScreen = true;
                     mc2.options.hideGui = false;
-                    Object ok = Class.forName("dev.behemothmoon.compat.BehemoonJei").getMethod("showUses", net.minecraft.world.item.ItemStack.class)
+                    Object ok = Class.forName("dev.behemothmoon.compat.BehemoonJei").getMethod(id.equals("friandise_du_loup") ? "showRecipes" : "showUses", net.minecraft.world.item.ItemStack.class)
                             .invoke(null, new net.minecraft.world.item.ItemStack(item));
                     log("q231 jei uses of " + id + ": " + ok + " -> " + (mc2.screen == null ? "no screen" : mc2.screen.getClass().getSimpleName()));
                 } catch (Throwable t) {

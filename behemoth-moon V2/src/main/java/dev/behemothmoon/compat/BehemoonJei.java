@@ -135,11 +135,25 @@ public class BehemoonJei implements IModPlugin {
                 .invoke(ff, input, itemType, stack);
     }
 
-    /** Opens JEI's page of the uses of an item (the U key). */
+    /** Opens JEI's page of the uses of an item, as the U key does (as an ingredient and as a station: v2.31.0). */
     public static boolean showUses(ItemStack stack) {
+        return show(stack, mezz.jei.api.recipe.RecipeIngredientRole.INPUT, mezz.jei.api.recipe.RecipeIngredientRole.CATALYST);
+    }
+
+    /** v2.31.0 - opens JEI's page of the ways to make an item (the R key). */
+    public static boolean showRecipes(ItemStack stack) {
+        return show(stack, mezz.jei.api.recipe.RecipeIngredientRole.OUTPUT);
+    }
+
+    private static boolean show(ItemStack stack, mezz.jei.api.recipe.RecipeIngredientRole... roles) {
         try {
-            Object gui = Class.forName("mezz.jei.api.runtime.IJeiRuntime").getMethod("getRecipesGui").invoke(runtime);
-            Class.forName("mezz.jei.api.runtime.IRecipesGui").getMethod("show", Class.forName("mezz.jei.api.recipe.IFocus")).invoke(gui, focus(stack));
+            var rt = (mezz.jei.api.runtime.IJeiRuntime) runtime;
+            var ff = rt.getJeiHelpers().getFocusFactory();
+            java.util.List<mezz.jei.api.recipe.IFocus<?>> focuses = new java.util.ArrayList<>();
+            for (var role : roles) {
+                focuses.add(ff.createFocus(role, mezz.jei.api.constants.VanillaTypes.ITEM_STACK, stack));
+            }
+            rt.getRecipesGui().show(focuses);
             return true;
         } catch (Throwable t) {
             BehothLog.warn("JEI show failed: " + t);

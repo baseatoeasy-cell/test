@@ -264,6 +264,10 @@ public final class VeshGear {
             return;
         }
         var src = e.getSource();
+        if (src.is(DamageTypeTags.IS_FIRE) && fullSet(v)) {
+            e.setCanceled(true); // (a second guard, after the attack event)
+            return;
+        }
         if (src.getEntity() instanceof LivingEntity attacker && src.getDirectEntity() == attacker && attacker != v && !attacker.fireImmune() && fullSet(v)) {
             attacker.setSecondsOnFire(4);
         }
@@ -278,10 +282,18 @@ public final class VeshGear {
         }
     }
 
+    /** The full set on a player: Fire Resistance kept up (hidden), the fire put out. */
     @SubscribeEvent
     public static void tick(TickEvent.PlayerTickEvent e) {
         Player p = e.player;
-        if (e.phase == TickEvent.Phase.END && !p.level().isClientSide && p.tickCount % 10 == 0 && p.isOnFire() && fullSet(p)) {
+        if (e.phase != TickEvent.Phase.END || p.level().isClientSide || !fullSet(p)) {
+            return;
+        }
+        var fr = p.getEffect(MobEffects.FIRE_RESISTANCE);
+        if (fr == null || fr.getDuration() < 40) {
+            p.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 100, 0, true, false, true));
+        }
+        if (p.tickCount % 10 == 0 && p.isOnFire()) {
             p.clearFire();
         }
     }
