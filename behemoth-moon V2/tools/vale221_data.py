@@ -1556,6 +1556,194 @@ for _a, _fr, _en in (("enclume_selenite", "Onglets : Réparer (moitié des nivea
         JEI[_a] = ("Son écran à onglets : " + _fr + "Le résultat s'affiche avant qu'on le valide avec le bouton ; il prend la place de la pièce.|" + JEI[_a][0],
                    "Its tabbed screen: " + _en + "The result shows before it is confirmed with the button; it takes the piece's place.|" + JEI[_a][1])
 
+# ---- v2.31.0 - Alexandre, 15/12 19:07: the drake fixed, Varkhûn (egg), tempering that changes the game, the Heliorite
+# overcap, forge sparks, the lighthouse on three storeys, the Drake de Vesh's gear, three rods, the workshops' guides
+NAMES.update({
+    "entity.behemothmoon.varkhun": ("Varkhûn, le Fléau des Terres écarlates", "Varkhûn, Scourge of the Scarlet Wastes"),
+    "entity.behemothmoon.varkhun_sun": ("Soleil noir", "Black Sun"),
+    "entity.behemothmoon.varkhun_zone": ("Varkhûn", "Varkhûn"),
+    "item.behemothmoon.varkhun_spawn_egg": ("Œuf d'apparition de Varkhûn", "Varkhûn Spawn Egg"),
+    "item.behemothmoon.varkhun_scale": ("Écaille de Varkhûn", "Varkhûn's Scale"),
+    "item.behemothmoon.varkhun_fang": ("Croc de Varkhûn", "Varkhûn's Fang"),
+    "item.behemothmoon.varkhun_heart": ("Cœur de la Fournaise", "Heart of the Furnace"),
+    "item.behemothmoon.varkhun_sigil": ("Sceau de la caldeira", "Caldera Sigil"),
+    "hint.behemothmoon.varkhun_sigil.fire": ("Éteint les flammes et confère Résistance au feu pendant 30 s.", "Extinguishes flames and grants Fire Resistance for 30 s."),
+    "hint.behemothmoon.varkhun_sigil.cooldown": ("Résistance I pendant 7 s. Recharge en 90 s.", "Resistance I for 7 s. Recharges in 90 s."),
+    "advancements.behemothmoon.varkhun.title": ("Le volcan se tait", "The Volcano Falls Silent"),
+    "advancements.behemothmoon.varkhun.description": ("Vaincre Varkhûn, le Fléau des Terres écarlates.", "Defeat Varkhûn, Scourge of the Scarlet Wastes."),
+    # tempering: each rank's bonus, the rank IV solar effects
+    "behemothmoon.trempe.bonus.degats": ("Trempe : +%s %% de dégâts", "Tempering: +%s%% damage"),
+    "behemothmoon.trempe.bonus.armure": ("Trempe : +%s d'armure", "Tempering: +%s armour"),
+    "behemothmoon.trempe.bonus.minage": ("Trempe : +%s %% de vitesse de minage", "Tempering: +%s%% mining speed"),
+    "behemothmoon.trempe.bonus.fleches": ("Trempe : +%s %% de dégâts des flèches", "Tempering: +%s%% arrow damage"),
+    "behemothmoon.trempe.bonus.bouclier": ("Trempe : désactivé %s %% moins longtemps", "Tempering: disabled %s%% shorter"),
+    "behemothmoon.trempe.spec.outil": ("Spécialisation : +%s %% de vitesse de minage", "Specialization: +%s%% mining speed"),
+    "behemothmoon.trempe.solaire.epee": ("Solaire : enflamme la cible (4 s)", "Solar: sets the target alight (4 s)"),
+    "behemothmoon.trempe.solaire.hache": ("Solaire : enflamme la cible (4 s)", "Solar: sets the target alight (4 s)"),
+    "behemothmoon.trempe.solaire.armure": ("Solaire : qui vous frappe au corps à corps brûle (1 s par pièce)", "Solar: whoever strikes you in melee burns (1 s a piece)"),
+    "behemothmoon.trempe.solaire.pioche": ("Solaire : fait fondre les minerais minés", "Solar: smelts the ores it mines"),
+    "behemothmoon.trempe.solaire.outil": ("Solaire : fait fondre les minerais minés", "Solar: smelts the ores it mines"),
+    "behemothmoon.trempe.solaire.arc": ("Solaire : des flèches enflammées", "Solar: burning arrows"),
+    "behemothmoon.trempe.solaire.bouclier": ("Solaire : brûle qui il bloque (3 s)", "Solar: burns whoever it blocks (3 s)"),
+    "behemothmoon.trempe.plaque.saut": ("À l'enclume d'héliorite : peut sauter des rangs (chaque rang sauté est payé)", "At the Heliorite anvil: may skip ranks (each skipped rank is paid)"),
+    # the Vesh gear
+    "item.behemothmoon.vesh_helmet": ("Casque de Vesh", "Vesh Helmet"),
+    "item.behemothmoon.vesh_chestplate": ("Plastron de Vesh", "Vesh Chestplate"),
+    "item.behemothmoon.vesh_leggings": ("Jambières de Vesh", "Vesh Leggings"),
+    "item.behemothmoon.vesh_boots": ("Bottes de Vesh", "Vesh Boots"),
+    "item.behemothmoon.vesh_glaive": ("Glaive de Vesh", "Vesh Glaive"),
+    "item.behemothmoon.vesh_shield": ("Bouclier de Vesh", "Vesh Shield"),
+    "item.behemothmoon.vesh_elytra": ("Élytres de Vesh", "Vesh Elytra"),
+    "behemothmoon.vesh.set": ("Ensemble complet de Vesh :", "Full Vesh set:"),
+    "behemothmoon.vesh.set.feu": (" insensible au feu, à la lave et au magma", " no harm from fire, lava and magma"),
+    "behemothmoon.vesh.set.riposte": (" qui vous frappe au corps à corps prend feu", " whoever strikes you in melee catches fire"),
+    "behemothmoon.vesh.glaive": ("Portée +1 bloc ; chaque coup : Poison II 5 s et feu 4 s", "Reach +1 block; each blow: Poison II 5 s and fire 4 s"),
+    "behemothmoon.vesh.bouclier": ("Brûle qui il bloque au corps à corps (4 s)", "Burns whoever it blocks in melee (4 s)"),
+    "behemothmoon.vesh.elytres": ("Saut en vol plané : un battement d'ailes (recharge 8 s)", "Jump while gliding: a wing beat (8 s recharge)"),
+    # the rods
+    "item.behemothmoon.canne_du_val": ("Canne du Val", "Vale Rod"),
+    "item.behemothmoon.canne_des_iles": ("Canne des Îles", "Isles Rod"),
+    "item.behemothmoon.canne_ecarlate": ("Canne écarlate", "Scarlet Rod"),
+    "behemothmoon.canne.val": ("Leurre lumineux ; les poissons mordent plus vite (Appât +1)", "A glowing lure; fish bite sooner (Lure +1)"),
+    "behemothmoon.canne.iles": ("Chance de la mer +2 ; 15 % de prises doublées", "Luck of the Sea +2; 15% of catches doubled"),
+    "behemothmoon.canne.ecarlate": ("Appât +2, Chance +3, 25 % doublées ; pêche aussi dans la lave", "Lure +2, Luck +3, 25% doubled; fishes in lava too"),
+    # the guides (JEI)
+    "behemothmoon.guide.enclume": ("Enclumes régionales", "Regional anvils"),
+    "behemothmoon.guide.presse": ("Presse de trempe", "Tempering press"),
+    "behemothmoon.guide.sechoir": ("Séchoir des îles", "Islands' drying rack"),
+    "behemothmoon.guide.metier_jade": ("Métier de jade", "Jade loom"),
+    "behemothmoon.guide.feu": ("Feux de camp régionaux", "Regional camp fires"),
+    "behemothmoon.guide.bac_a_scories": ("Bac à scories", "Slag bac"),
+    "behemothmoon.guide.saline_de_basalte": ("Saline de basalte", "Basalt saline"),
+    "behemothmoon.guide.fumoir_de_campagne": ("Fumoir : le sel", "Fumoir: salt"),
+    "behemothmoon.guide.abreuvoir": ("Abreuvoir", "Trough"),
+    "behemothmoon.guide.phare": ("Phare des brumes", "Mist lighthouse"),
+    "behemothmoon.guide.sismographe": ("Sismographe de basalte", "Basalt seismograph"),
+    "behemothmoon.guide.nom": ("Lame de lune", "Moon Blade"),
+    "behemothmoon.guide.presse.rang": ("Plaque %s · à l'enclume : %s niveaux", "Plate %s · at the anvil: %s levels"),
+    "behemothmoon.guide.prix.moitie": ("Moitié des niveaux", "Half the levels"),
+    "behemothmoon.guide.prix.gratuit": ("Gratuit", "Free"),
+    "behemothmoon.guide.prix.lingot": ("1 lingot, 0 niveau", "1 ingot, 0 levels"),
+    "behemothmoon.guide.prix.plein": ("Coût normal", "Normal cost"),
+    "behemothmoon.guide.prix.quart": ("Un quart des niveaux", "A quarter of the levels"),
+    "behemothmoon.guide.prix.trempe": ("Trempe %s : %s niveaux", "Temper %s: %s levels"),
+    "behemothmoon.guide.note.selenite_reparer": ("Réparer : la pièce abîmée + sa matière. Moitié des niveaux et de la matière.", "Repair: the worn piece + its material. Half the levels and material."),
+    "behemothmoon.guide.note.selenite_fusion": ("Fusion : une pièce + un livre (ou une pièce). Moitié des niveaux.", "Combine: a piece + a book (or a piece). Half the levels."),
+    "behemothmoon.guide.note.selenite_nom": ("Renommer : écrire le nom, rien dans la seconde case. Gratuit.", "Rename: type the name, nothing in the second slot. Free."),
+    "behemothmoon.guide.note.argent_restaurer": ("Restaurer : 1 lingot d'argent lunaire remet la pénalité de travaux à zéro, enchantements gardés.", "Restore: 1 lunar silver ingot resets the work penalty, enchantments kept."),
+    "behemothmoon.guide.note.argent_fusion": ("Fusion : comme une enclume ordinaire, réparation comprise ; elle s'use 5 fois moins.", "Combine: as an ordinary anvil, repair included; it wears 5 times slower."),
+    "behemothmoon.guide.note.sanguinite_trempe1": ("Trempe I : pièce neuve + plaque I (presse de trempe).", "Temper I: a fresh piece + plate I (tempering press)."),
+    "behemothmoon.guide.note.sanguinite_trempe2": ("Trempe II : seulement sur une pièce déjà trempée I.", "Temper II: only on a piece already tempered I."),
+    "behemothmoon.guide.note.sanguinite_trempe3": ("Trempe III : sur une pièce trempée II ; spécialisation (2e clic pour confirmer).", "Temper III: on a piece tempered II; specialization (2nd click to confirm)."),
+    "behemothmoon.guide.note.heliorite_forge": ("Forge : deux niveaux égaux au maximum montent d'un cran au-delà, jusqu'à 10 (Tranchant V + V = VI).", "Forge: two equal levels at the maximum go one higher, up to 10 (Sharpness V + V = VI)."),
+    "behemothmoon.guide.note.heliorite_forge10": ("Efficacité, Protection, Fortune, Puissance, Épines, Solidité… jusqu'au niveau 10, ici seulement.", "Efficiency, Protection, Fortune, Power, Thorns, Unbreaking… up to level 10, here only."),
+    "behemothmoon.guide.note.heliorite_trempe": ("Ici, une plaque IV sur une pièce neuve donne le rang IV d'un coup ; chaque rang sauté est payé.", "Here a plate IV on a fresh piece gives rank IV at once; each skipped rank is paid."),
+    "behemothmoon.guide.note.presse": ("Posée sur lave ou magma écarlate. Une plaque toutes les 10 s.", "Set on lava or scarlet magma. A plate every 10 s."),
+    "behemothmoon.guide.note.sechoir_poisson": ("Un poisson cru pendu à un crochet sèche en 60 s.", "A raw fish hung on a hook dries in 60 s."),
+    "behemothmoon.guide.note.sechoir_appat": ("Poisson séché + lamelle de varech : appât (main gauche : cette espèce 2 fois plus probable).", "Dried fish + kelp strip: a bait (off hand: that species twice as likely)."),
+    "behemothmoon.guide.note.sechoir_friandise": ("Poisson séché + Sautefaille cuit : friandise (soigne un Loup des îles de 6 PV).", "Dried fish + cooked Sautefaille: a treat (heals an island wolf 6 HP)."),
+    "behemothmoon.guide.note.sechoir_ration": ("Poisson séché + pain des embruns : ration des îles (8 faim, 12 saturation).", "Dried fish + spray bread: islands' ration (8 hunger, 12 saturation)."),
+    "behemothmoon.guide.note.metier_froid": ("Étoffe + crinière, puis la pièce : doublure contre le froid.", "Cloth + mane, then the piece: a lining against the cold."),
+    "behemothmoon.guide.note.metier_chute": ("Étoffe + membrane de Plieur, puis la pièce : moins de dégâts de chute.", "Cloth + Plieur membrane, then the piece: less fall damage."),
+    "behemothmoon.guide.note.metier_poison": ("Étoffe + étoffe de jade, puis la pièce : poison plus court.", "Cloth + jade cloth, then the piece: shorter poison."),
+    "behemothmoon.guide.note.metier_discretion": ("Étoffe + fourrure de lynx, puis la pièce : les bêtes vous entendent de moins loin.", "Cloth + lynx fur, then the piece: beasts hear you from nearer."),
+    "behemothmoon.guide.note.feu_val": ("Chargé de pollen : chaque portion donne Régénération II 10 s.", "Charged with pollen: each portion gives Regeneration II 10 s."),
+    "behemothmoon.guide.note.feu_croissants": ("Chargé d'argent lunaire : Vision nocturne et Respiration 180 s.", "Charged with lunar silver: Night Vision and Water Breathing 180 s."),
+    "behemothmoon.guide.note.feu_legion": ("Chargé de sanguinite : Résistance au feu 180 s.", "Charged with sanguinite: Fire Resistance 180 s."),
+    "behemothmoon.guide.note.bac": ("Cendre écarlate dans le bac, posé sur du magma écarlate : scorie vitrifiée.", "Scarlet ash in the bac, set on scarlet magma: vitrified slag."),
+    "behemothmoon.guide.note.saline": ("L'eau de la Mer écarlate sèche à ciel ouvert : sel écarlate.", "The Scarlet Sea's water dries under the open sky: scarlet salt."),
+    "behemothmoon.guide.note.fumoir_sel": ("Sel dans sa case : la viande sort salée (+2 faim, +2 saturation).", "Salt in its slot: the meat comes out salted (+2 hunger, +2 saturation)."),
+    "behemothmoon.guide.note.abreuvoir": ("Eau pour les Valcornes domestiques ; les crins tombés s'y ramassent.", "Water for domestic Valcornes; the moulted strands gather in it."),
+    "behemothmoon.guide.note.phare_couleur": ("Clic droit avec un verre teinté : la couleur du faisceau.", "Right-click with stained glass: the beam's colour."),
+    "behemothmoon.guide.note.phare_argent": ("Sur 3×3 blocs d'argent lunaire : rayon 96 au lieu de 64.", "On 3×3 lunar silver blocks: radius 96 instead of 64."),
+    "behemothmoon.guide.note.sismographe": ("Sent le Golem de lave à 48 blocs ; signal de redstone 1 à 15.", "Feels the Lava Golem within 48 blocks; redstone signal 1 to 15."),
+    "behemothmoon.guide.note.sismographe_portatif": ("Avec une boussole : le sismographe portatif, en main.", "With a compass: the portable seismograph, in hand."),
+})
+for _k, _fr, _en in (("roar", "Varkhûn rugit", "Varkhûn roars"), ("death", "Varkhûn rend son dernier souffle", "Varkhûn breathes its last"),
+                     ("wake", "Varkhûn se réveille", "Varkhûn awakens"), ("sleep", "Le dragon ronfle", "The dragon snores"), ("growl", "Varkhûn gronde", "Varkhûn growls"),
+                     ("wing", "De grandes ailes battent", "Great wings beat"), ("step", "Pas du dragon", "Dragon steps"), ("bite", "Les mâchoires claquent", "Jaws snap"),
+                     ("sweep", "La queue fouette l'air", "The tail lashes the air"), ("quake", "Le sol se fissure", "The ground cracks"), ("charge", "Le dragon inspire", "The dragon draws breath"),
+                     ("flame", "Le feu déferle", "Fire surges"), ("launch", "Le Soleil noir fend l'air", "The Black Sun cleaves the air"), ("burst", "Le Soleil noir éclate", "The Black Sun bursts"),
+                     ("relic", "Le sceau résonne", "The sigil resonates")):
+    NAMES["subtitles.behemothmoon.varkhun." + _k] = (_fr, _en)
+JEI["drake_de_vesh_spawn_egg"] = (
+    "Drake de Vesh : une wyverne de la région écarlate. Un seul par nid, au sommet d'un territoire de 640 blocs (/behemothmoon locate drake) : il y dort. "
+    "Il voit à 13 blocs, à 6,5 si vous êtes accroupi ; un coup le réveille. Il ne s'en prend jamais aux charognards qui le suivent.|"
+    "Ses attaques : morsure (22), crochet de la queue (19 et Poison), bourrasque (14 et recul), souffle de feu qui suit sa proie (8 par souffle), "
+    "salve de trois braises, serres en piqué (29). Plus fort blessé, et avec les Paliers.|"
+    "520 PV à la base, 14 d'armure, insensible au feu. Vaincu : 850 XP, un dard, 2 à 4 cristaux, 4 à 7 membranes, 3 à 6 écailles de Vesh. "
+    "Cinq jours plus tard, un autre drake revient dormir dans le nid vide (personne à moins de 96 blocs).",
+    "Drake of Vesh: a wyvern of the scarlet region. One per nest, on the summit of a 640-block territory (/behemothmoon locate drake): it sleeps there. "
+    "It sees 13 blocks, 6.5 if you crouch; a blow wakes it. It never attacks the scavengers that follow it.|"
+    "Its attacks: bite (22), tail hook (19 and Poison), gust (14 and knockback), a fire breath that follows its prey (8 a breath), "
+    "volley of three cinders, swooping talons (29). Stronger when hurt, and with Paliers.|"
+    "520 HP at base, 14 armour, immune to fire. Defeated: 850 XP, a stinger, 2 to 4 crystals, 4 to 7 membranes, 3 to 6 Vesh scales. "
+    "Five days later another drake comes back to sleep in the empty nest (nobody within 96 blocks).")
+JEI.update({
+    "varkhun_spawn_egg": ("Varkhûn : le grand dragon des Terres écarlates, pour l'instant seulement par cet œuf (aucun nid dans le monde). "
+                          "900 PV à la base, 18 d'armure ; morsure, fouet de la queue, souffle de la Fournaise, Soleil noir, onde de caldeira, piqué.|"
+                          "Vaincu : 2 500 XP, le Cœur de la Fournaise, 2 à 3 crocs, 7 à 12 écailles. Les charognards ne sont pas ses proies.",
+                          "Varkhûn: the great dragon of the Scarlet Wastes, for now only from this egg (no nest in the world). "
+                          "900 HP at base, 18 armour; bite, tail lash, Furnace breath, Black Sun, caldera wave, dive.|"
+                          "Defeated: 2,500 XP, the Heart of the Furnace, 2 to 3 fangs, 7 to 12 scales. Scavengers are not its prey."),
+    "varkhun_sigil": ("Sceau de la caldeira : clic droit, éteint les flammes, Résistance au feu 30 s et Résistance I 7 s (recharge 90 s). "
+                      "Recette apprise en battant Varkhûn : 4 écailles, 2 crocs, le Cœur de la Fournaise au centre.",
+                      "Caldera Sigil: right-click, puts out the flames, Fire Resistance 30 s and Resistance I 7 s (90 s recharge). "
+                      "Recipe learnt by defeating Varkhûn: 4 scales, 2 fangs, the Heart of the Furnace in the middle."),
+    "ecaille_de_vesh": ("Écaille de Vesh : 3 à 6 par Drake de Vesh tué. Sert aux plaques de trempe III et IV et à l'équipement de Vesh.",
+                        "Vesh Scale: 3 to 6 from each Drake of Vesh killed. Used in the tempering plates III and IV and the Vesh gear."),
+    "vesh_helmet": ("Équipement de Vesh : un peu au-dessus de la sélénite (60 d'armure, robustesse 10,5). L'ensemble complet : insensible au feu, à la lave et au magma ; "
+                    "qui vous frappe au corps à corps prend feu (4 s).|Chaque pièce se fabrique à partir de la pièce de sélénite : "
+                    "casque = casque de sélénite + 4 écailles + 1 cristal ; plastron = 3 écailles, 4 membranes, 1 cristal ; jambières = 3 écailles, 4 membranes ; bottes = 2 écailles, 2 membranes.",
+                    "Vesh gear: a little above the selenite (60 armour, toughness 10.5). The full set: no harm from fire, lava and magma; "
+                    "whoever strikes you in melee catches fire (4 s).|Each piece is made from the selenite piece: "
+                    "helmet = selenite helmet + 4 scales + 1 crystal; chestplate = 3 scales, 4 membranes, 1 crystal; leggings = 3 scales, 4 membranes; boots = 2 scales, 2 membranes."),
+    "vesh_glaive": ("Glaive de Vesh : le dard du drake pour lame. 23 de dégâts, un bloc de portée en plus ; chaque coup : Poison II 5 s et feu 4 s. "
+                    "Recette : épée de sélénite, cristal de crête, dard de Vesh (en diagonale).",
+                    "Vesh Glaive: the drake's stinger for a blade. 23 damage, one more block of reach; each blow: Poison II 5 s and fire 4 s. "
+                    "Recipe: selenite sword, crest crystal, Vesh stinger (diagonally)."),
+    "vesh_shield": ("Bouclier de Vesh : 1 200 de durabilité ; qui il bloque au corps à corps prend feu (4 s). Recette : 4 membranes, 2 écailles, 1 cristal.",
+                    "Vesh Shield: 1,200 durability; whoever it blocks in melee catches fire (4 s). Recipe: 4 membranes, 2 scales, 1 crystal."),
+    "vesh_elytra": ("Élytres de Vesh : 640 de durabilité, réparées avec des membranes. En vol plané, sauter donne un battement d'ailes (élan vers l'avant et le haut), "
+                    "toutes les 8 s. Recette : des élytres, 6 membranes, 1 cristal.",
+                    "Vesh Elytra: 640 durability, repaired with membranes. While gliding, jump for a wing beat (a push forward and up), "
+                    "every 8 s. Recipe: elytra, 6 membranes, 1 crystal."),
+    "canne_du_val": ("Canne du Val : son leurre éclaire vraiment l'eau autour de lui, et les poissons mordent plus vite (Appât +1). "
+                     "Recette : 3 planches de jade, 2 ficelles, 1 pollen de jade.",
+                     "Vale Rod: its lure truly lights the water around it, and fish bite sooner (Lure +1). Recipe: 3 jade planks, 2 strings, 1 jade pollen."),
+    "canne_des_iles": ("Canne des Îles : Chance de la mer +2 et 15 % des prises doublées. Recette : 3 planches de bois-croissant, 2 voiles nacrés, 1 peau de Sautefaille.",
+                       "Isles Rod: Luck of the Sea +2 and 15% of catches doubled. Recipe: 3 crescent planks, 2 pearl veils, 1 Sautefaille skin."),
+    "canne_ecarlate": ("Canne écarlate, la meilleure : Appât +2, Chance +3, 25 % des prises doublées, et elle pêche aussi dans la lave "
+                       "(anguilles des évents, scories, corail de braise, sanguinite, parfois une écaille de Vesh). Recette : 3 planches calcinées, 2 membranes de Fendécume, 1 lingot de sanguinite.",
+                       "Scarlet Rod, the best: Lure +2, Luck +3, 25% of catches doubled, and it fishes in lava too "
+                       "(vent eels, slag, ember coral, sanguinite, sometimes a Vesh scale). Recipe: 3 charred planks, 2 Fendecume membranes, 1 sanguinite ingot."),
+})
+for _p, _fr, _en in ((1, "+5 % de dégâts, +0,5 d'armure, +10 % de minage", "+5% damage, +0.5 armour, +10% mining"),
+                     (2, "+10 % de dégâts, +1 d'armure, +20 % de minage", "+10% damage, +1 armour, +20% mining"),
+                     (3, "+15 % de dégâts, +1,5 d'armure, +35 % de minage, et la spécialisation", "+15% damage, +1.5 armour, +35% mining, and the specialization"),
+                     (4, "+25 % de dégâts, +2 d'armure, +50 % de minage, et un effet solaire (arme enflammée, armure brûlante, pioche qui fond le minerai)",
+                      "+25% damage, +2 armour, +50% mining, and a solar effect (burning weapon, scorching armour, a pickaxe that smelts the ore)")):
+    _k = "plaque_trempe_%d" % _p
+    if _k in JEI:
+        JEI[_k] = (JEI[_k][0] + " En plus de la durabilité : " + _fr + ". Voir le guide visuel (U sur la presse ou l'enclume).",
+                   JEI[_k][1] + " Besides durability: " + _en + ". See the visual guide (U on the press or the anvil).")
+if "plaque_trempe_4" in JEI:
+    JEI["plaque_trempe_4"] = (JEI["plaque_trempe_4"][0].replace("sur une pièce trempée III", "sur une pièce de rang plus bas (les rangs sautés sont payés)"),
+                              JEI["plaque_trempe_4"][1].replace("on a piece tempered III", "on a piece of any lower rank (skipped ranks are paid)"))
+if "enclume_heliorite" in JEI:
+    JEI["enclume_heliorite"] = (JEI["enclume_heliorite"][0] + "|Au-delà du maximum : deux enchantements égaux déjà au maximum montent d'un niveau (Tranchant V + V = VI), jusqu'à 10. "
+                                "La trempe peut y sauter des rangs (plaque IV sur une pièce neuve = rang IV, chaque rang sauté payé).",
+                                JEI["enclume_heliorite"][1] + "|Beyond the maximum: two equal enchantments already at their maximum go one level higher (Sharpness V + V = VI), up to 10. "
+                                "Tempering may skip ranks there (plate IV on a fresh piece = rank IV, each skipped rank paid).")
+if "phare" in JEI:
+    JEI["phare"] = ("Phare des brumes, trois blocs de haut (il faut deux blocs libres au-dessus) : allumé tant que le ciel est ouvert au-dessus de sa lanterne, "
+                    "toute la tour éclaire au maximum (lumière 15). " + JEI["phare"][0].split(" : ", 1)[1].split(". ", 1)[1],
+                    "Mist Lighthouse, three blocks tall (it needs two free blocks above): lit while the sky is open above its lantern, "
+                    "the whole tower shines at full light (15). " + JEI["phare"][1].split(": ", 1)[1].split(". ", 1)[1])
+for _a in ("enclume_selenite", "enclume_argent_lunaire", "enclume_sanguinite", "enclume_heliorite", "presse_trempe"):
+    if _a in JEI:
+        JEI[_a] = (JEI[_a][0] + "|Exemples avec son écran : touche U sur le bloc.", JEI[_a][1] + "|Examples on its screen: the U key on the block.")
+
 FAUNA_LOOT = {
     "fauchecendre": [("minecraft:leather", 1, 3), ("minecraft:bone", 1, 2), ("behemothmoon:viande_de_tusker", 1, 2)],
     "charognard_ecarlate": [("minecraft:feather", 1, 3), ("minecraft:bone", 0, 1)],

@@ -88,6 +88,9 @@ public final class Tempering {
                 t.add(Component.translatable("behemothmoon.trempe.plaque.spec").withStyle(ChatFormatting.GRAY));
             }
             t.add(Component.translatable(rank == 4 ? "behemothmoon.trempe.plaque.heliorite" : "behemothmoon.trempe.plaque.enclume").withStyle(ChatFormatting.DARK_GRAY));
+            if (rank >= 2) {
+                t.add(Component.translatable("behemothmoon.trempe.plaque.saut").withStyle(ChatFormatting.DARK_GRAY)); // v2.31.0
+            }
         }
     }
 
