@@ -79,8 +79,8 @@ public final class CampFarm {
     public static final RegistryObject<Item> ENCLUME_HELIORITE_ITEM = ITEMS.register("enclume_heliorite", () -> new RegionAnvil.AnvilItem(ENCLUME_HELIORITE.get(), new Item.Properties().fireResistant()));
     public static final RegistryObject<BlockEntityType<RegionAnvil.AnvilEntity>> ENCLUME_BE = BLOCK_ENTITIES.register("enclume_regionale",
             () -> BlockEntityType.Builder.of(RegionAnvil.AnvilEntity::new, ENCLUME_SELENITE.get(), ENCLUME_ARGENT.get(), ENCLUME_SANGUINITE.get(), ENCLUME_HELIORITE.get()).build(null));
-    public static final RegistryObject<MenuType<RegionAnvil.Menu>> ENCLUME_MENU = MENUS.register("enclume_regionale",
-            () -> IForgeMenuType.create((id, inv, buf) -> new RegionAnvil.Menu(id, inv, net.minecraft.world.inventory.ContainerLevelAccess.NULL, RegionAnvil.Kind.values()[buf.readByte()])));
+    public static final RegistryObject<MenuType<dev.behemothmoon.camp.AtelierMenu>> ENCLUME_MENU = MENUS.register("enclume_regionale",
+            () -> IForgeMenuType.create(dev.behemothmoon.camp.AtelierMenu::new)); // v2.30.0: the anvils' own screens
 
     // ---------------------------------------------------------------- the tempering press
     public static final RegistryObject<Block> PRESSE = BLOCKS.register("presse_trempe", () -> new TemperPress.PressBlock(

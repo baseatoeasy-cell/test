@@ -34,13 +34,6 @@ public final class CampRenderers {
     private CampRenderers() {
     }
 
-    /** The regional anvils' menu is an AnvilMenu: its screen is registered under that type. */
-    @SuppressWarnings("unchecked")
-    public static void registerAnvilScreen() {
-        net.minecraft.client.gui.screens.MenuScreens.<net.minecraft.world.inventory.AnvilMenu, AnvilScreen>register(
-                (net.minecraft.world.inventory.MenuType<net.minecraft.world.inventory.AnvilMenu>) (net.minecraft.world.inventory.MenuType<?>) dev.behemothmoon.registry.CampFarm.ENCLUME_MENU.get(),
-                (m, inv, t) -> new AnvilScreenR((RegionAnvil.Menu) m, inv, t));
-    }
 
     /** Every food on a regional fire, lying on the logs around the flames, as on a campfire. */
     public static class FireRenderer implements BlockEntityRenderer<RegionFire.FireEntity> {
@@ -65,46 +58,6 @@ public final class CampRenderers {
                 ps.scale(0.32F, 0.32F, 0.32F);
                 mc.getItemRenderer().renderStatic(s, ItemDisplayContext.FIXED, light, overlay, ps, buffers, be.getLevel(), (int) be.getBlockPos().asLong() + i);
                 ps.popPose();
-            }
-        }
-    }
-
-    /** The anvil's own screen: the vanilla one, telling the region's actions; the Heliorite anvil has no cap. */
-    public static class AnvilScreenR extends AnvilScreen {
-        private final RegionAnvil.Menu m;
-
-        public AnvilScreenR(RegionAnvil.Menu menu, Inventory inv, Component title) {
-            super(menu, inv, title);
-            this.m = menu;
-        }
-
-        @Override
-        protected void renderLabels(GuiGraphics g, int mx, int my) {
-            g.drawString(font, title, titleLabelX, titleLabelY, 0x404040, false);
-            g.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, 0x404040, false);
-            int cost = m.getCost();
-            boolean has = m.getSlot(2).hasItem();
-            Component c = null;
-            int color = 0x80FF20;
-            if (has && m.action == 1) {
-                c = Component.translatable("behemothmoon.enclume.gratuit");
-            } else if (has && cost > 0) {
-                boolean creative = minecraft.player.getAbilities().instabuild;
-                if (cost >= 40 && m.kind != RegionAnvil.Kind.HELIORITE && !creative) {
-                    c = Component.translatable("container.repair.expensive");
-                    color = 0xFF6060;
-                } else {
-                    String key = m.action == 2 ? "behemothmoon.enclume.remise" : m.action == 3 ? "behemothmoon.enclume.trempe" : "container.repair.cost";
-                    c = Component.translatable(key, cost);
-                    if (!m.getSlot(2).mayPickup(minecraft.player)) {
-                        color = 0xFF6060;
-                    }
-                }
-            }
-            if (c != null) {
-                int x = imageWidth - 8 - font.width(c) - 2;
-                g.fill(x - 2, 67, imageWidth - 8, 79, 0x4F000000);
-                g.drawString(font, c, x, 69, color);
             }
         }
     }

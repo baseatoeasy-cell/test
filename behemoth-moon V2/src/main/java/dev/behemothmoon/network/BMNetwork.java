@@ -20,7 +20,7 @@ import java.util.function.Supplier;
 public final class BMNetwork {
 
     /** Bumped whenever a packet changes: client and server must run the same version of the mod. */
-    private static final String PROTOCOL = "11";
+    private static final String PROTOCOL = "12";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             BehemothMoon.id("main"), () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
 
@@ -50,6 +50,8 @@ public final class BMNetwork {
                 Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(10, ShakeFx.class, ShakeFx::encode, ShakeFx::decode, ShakeFx::handle,
                 Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(11, AnvilAction.class, AnvilAction::encode, AnvilAction::decode, AnvilAction::handle,
+                Optional.of(NetworkDirection.PLAY_TO_SERVER));
     }
 
     /**
@@ -67,6 +69,36 @@ public final class BMNetwork {
     }
 
     /** Server -> client: the view trembles (client/ScreenShake). */
+    /** v2.30.0 - a regional anvil's action: the container, its revision, the tab, the name typed, the confirmation. */
+    public record AnvilAction(int containerId, int stateId, int tab, String name, boolean confirm) {
+
+        public static void encode(AnvilAction msg, FriendlyByteBuf buf) {
+            buf.writeVarInt(msg.containerId);
+            buf.writeVarInt(msg.stateId);
+            buf.writeVarInt(msg.tab);
+            buf.writeUtf(msg.name == null ? "" : msg.name, 50);
+            buf.writeBoolean(msg.confirm);
+        }
+
+        public static AnvilAction decode(FriendlyByteBuf buf) {
+            return new AnvilAction(buf.readVarInt(), buf.readVarInt(), buf.readVarInt(), buf.readUtf(50), buf.readBoolean());
+        }
+
+        public static void handle(AnvilAction msg, Supplier<NetworkEvent.Context> ctx) {
+            var p = ctx.get().getSender();
+            ctx.get().enqueueWork(() -> {
+                if (p != null) {
+                    dev.behemothmoon.camp.AnvilWork.act(p, msg.containerId, msg.stateId, msg.tab, msg.name, msg.confirm);
+                }
+            });
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    public static void anvilAction(int containerId, int stateId, int tab, String name, boolean confirm) {
+        CHANNEL.sendToServer(new AnvilAction(containerId, stateId, tab, name, confirm));
+    }
+
     public record ShakeFx(float strength, int ticks) {
 
         public static void encode(ShakeFx msg, FriendlyByteBuf buf) {

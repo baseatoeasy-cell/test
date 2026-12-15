@@ -12,9 +12,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.AnvilMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
-import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -32,7 +30,6 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraftforge.network.NetworkHooks;
-import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.List;
 
@@ -129,8 +126,9 @@ public final class RegionAnvil {
             if (level.isClientSide) {
                 return InteractionResult.SUCCESS;
             }
+            level.getBlockEntity(pos); // (an anvil placed before v2.30.0 gets its block entity: its moving top)
             NetworkHooks.openScreen((ServerPlayer) player, new SimpleMenuProvider(
-                    (id, inv, p) -> new Menu(id, inv, ContainerLevelAccess.create(level, pos), kind), getName()), buf -> buf.writeByte(kind.ordinal()));
+                    (id, inv, p) -> new AtelierMenu(id, inv, ContainerLevelAccess.create(level, pos), kind), getName()), buf -> buf.writeByte(kind.ordinal()));
             return InteractionResult.CONSUME;
         }
     }
@@ -193,126 +191,4 @@ public final class RegionAnvil {
 
     // ---------------------------------------------------------------- its menu: the vanilla anvil, then the region's gift
 
-    public static class Menu extends AnvilMenu {
-        public final Kind kind;
-        /** 0 plain, 1 free renaming, 2 work penalty reset, 3 tempering. */
-        public int action;
-
-        public Menu(int id, Inventory inv, ContainerLevelAccess access, Kind kind) {
-            super(id, inv, access);
-            this.kind = kind;
-        }
-
-        @Override
-        public MenuType<?> getType() {
-            return CampFarm.ENCLUME_MENU.get();
-        }
-
-        @Override
-        protected boolean isValidBlock(BlockState state) {
-            return state.getBlock() instanceof AnvilBlock;
-        }
-
-        @Override
-        public void createResult() {
-            action = 0;
-            ItemStack left = inputSlots.getItem(0);
-            ItemStack right = inputSlots.getItem(1);
-            // the tempering plates
-            if (!left.isEmpty() && right.getItem() instanceof Tempering.Plate plate) {
-                ItemStack out = plate.rank <= kind.temperMax ? Tempering.temper(left, plate.rank) : ItemStack.EMPTY;
-                resultSlots.setItem(0, out);
-                if (!out.isEmpty()) {
-                    action = 3;
-                    repairItemCountCost = 1;
-                    setCost(kind == Kind.HELIORITE ? (Tempering.LEVELS[plate.rank] + 3) / 4 : Tempering.LEVELS[plate.rank]);
-                } else {
-                    setCost(0);
-                }
-                broadcastChanges();
-                return;
-            }
-            // the lunar silver's reset of the work penalty (a damaged silver piece is repaired by the ingot instead)
-            if (kind.reset && !left.isEmpty() && right.is(silver()) && left.getBaseRepairCost() > 0
-                    && !(left.isDamaged() && left.getItem().isValidRepairItem(left, right))) {
-                ItemStack out = left.copy();
-                out.setRepairCost(0);
-                resultSlots.setItem(0, out);
-                action = 2;
-                repairItemCountCost = 1;
-                setCost(1);
-                broadcastChanges();
-                return;
-            }
-            int penalty = left.getBaseRepairCost();
-            boolean creative = player.getAbilities().instabuild;
-            if (kind == Kind.HELIORITE) {
-                player.getAbilities().instabuild = true; // no numeric cap: the vanilla result is kept past 40
-            }
-            try {
-                super.createResult();
-            } finally {
-                player.getAbilities().instabuild = creative;
-            }
-            ItemStack out = resultSlots.getItem(0);
-            if (out.isEmpty()) {
-                return;
-            }
-            int raw = getCost();
-            if (right.isEmpty() && kind.thrift) {
-                // renaming alone is free (a name added to a combination never makes it free)
-                action = 1;
-                setCost(0);
-            } else if (kind == Kind.HELIORITE) {
-                setCost(Math.max(1, (raw + 3) / 4));
-            } else if (kind == Kind.SELENITE) {
-                setCost(Math.max(1, (raw + 1) / 2));
-            }
-            if (kind.thrift && repairItemCountCost > 0) {
-                repairItemCountCost = Math.max(1, (repairItemCountCost + 1) / 2);
-            }
-            if (kind == Kind.HELIORITE) {
-                out.setRepairCost(penalty);
-            }
-            if (!creative && getCost() >= 40 && kind != Kind.HELIORITE) {
-                resultSlots.setItem(0, ItemStack.EMPTY);
-            }
-            broadcastChanges();
-        }
-
-        private void setCost(int c) {
-            setMaximumCost(c);
-        }
-
-        private static net.minecraft.world.item.Item silver() {
-            return ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("behemothmoon", "lunar_silver_ingot"));
-        }
-
-        @Override
-        protected boolean mayPickup(Player p, boolean has) {
-            int c = getCost();
-            return has && (p.getAbilities().instabuild || p.experienceLevel >= c) && (c > 0 || action == 1);
-        }
-
-        @Override
-        protected void onTake(Player p, ItemStack stack) {
-            super.onTake(p, stack);
-            if (kind.life <= 0 || p.getAbilities().instabuild) {
-                return;
-            }
-            access.execute((level, pos) -> {
-                BlockState s = level.getBlockState(pos);
-                if (s.getBlock() instanceof AnvilBlock && p.getRandom().nextFloat() < 0.12F / kind.life) {
-                    int w = s.getValue(USURE);
-                    if (w >= 2) {
-                        level.removeBlock(pos, false);
-                        level.levelEvent(1029, pos, 0);
-                    } else {
-                        level.setBlock(pos, s.setValue(USURE, w + 1), 2);
-                        level.levelEvent(1030, pos, 0);
-                    }
-                }
-            });
-        }
-    }
 }

@@ -205,7 +205,7 @@ public final class ClientSetup {
     public static void onClientSetup(FMLClientSetupEvent event) {
         // v2.25.1 - the Fumoir de campagne's screen (the Overworld smoker's)
         event.enqueueWork(() -> net.minecraft.client.gui.screens.MenuScreens.register(dev.behemothmoon.registry.ScarletFarm.FUMOIR_MENU.get(), FumoirScreen::new));
-        event.enqueueWork(CampRenderers::registerAnvilScreen);
+        event.enqueueWork(() -> net.minecraft.client.gui.screens.MenuScreens.register(dev.behemothmoon.registry.CampFarm.ENCLUME_MENU.get(), AtelierScreen::new)); // v2.30.0
         event.enqueueWork(() -> net.minecraft.client.gui.screens.MenuScreens.register(dev.behemothmoon.registry.CampFarm.PRESSE_MENU.get(), CampRenderers.PressScreen::new));
         event.enqueueWork(() -> {
             // v2.12.0: the signs of the three woods (textures/entity/signs/<wood>.png and signs/hanging/<wood>.png)
