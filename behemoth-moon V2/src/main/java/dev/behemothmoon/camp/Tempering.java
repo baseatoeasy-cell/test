@@ -11,6 +11,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.AxeItem;
+import net.minecraft.world.item.DiggerItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.PickaxeItem;
@@ -23,6 +24,9 @@ import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.event.ItemAttributeModifierEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.minecraftforge.event.entity.living.ShieldBlockEvent;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -34,7 +38,13 @@ import java.util.UUID;
 
 /**
  * v2.29.0 - the tempering (Alexandre's zip, 01-REGLES "Presse et trempe"). A plate pressed at the tempering press is
- * spent at a Sanguinite anvil (ranks I-III) or the Heliorite anvil (I-IV) on one piece, in order, never skipping a rank.
+ * spent at a Sanguinite anvil (ranks I-III, in order) or the Heliorite anvil (I-IV; v2.31.0: it may skip ranks, paying
+ * the levels of each one skipped).
+ * <p>v2.31.0 (Alexandre: "des effets qui changent la partie") - each rank also gives, on top of the durability: weapon
+ * +5/10/15/25 % damage, armour piece +0.5/1/1.5/2 armour, tool +10/20/35/50 % mining speed, bow +5/10/15/25 % arrow
+ * damage, shield disabled 10/20/30/40 % shorter; and rank IV a solar effect: the weapon sets its target alight, the
+ * armour burns who strikes its wearer, the pickaxe (or shovel, hoe) smelts the raw ores it mines, the bow's arrows
+ * burn, the shield burns who it blocks.
  * <ul>
  * <li>Durability x1.25 / x1.5 / x2 / x2.5: the piece keeps its own maximum (nothing of the item is changed for anyone
  * else); of each damage it takes, its share above 1/x is given back at once (the wear fraction is kept).</li>
@@ -52,6 +62,11 @@ public final class Tempering {
     public static final String KEY = "behemothmoon_trempe";
     public static final float[] FACTOR = {1.0F, 1.25F, 1.5F, 2.0F, 2.5F};
     public static final int[] LEVELS = {0, 8, 16, 28, 48};
+    /** v2.31.0 - the rank's own bonuses (cumulative values, by rank 0-IV). */
+    public static final double[] DAMAGE = {0, 0.05, 0.10, 0.15, 0.25};
+    public static final double[] ARMOR = {0, 0.5, 1.0, 1.5, 2.0};
+    public static final double[] SPEED = {0, 0.10, 0.20, 0.35, 0.50};
+    public static final double[] SHIELD = {0, 0.10, 0.20, 0.30, 0.40};
     private static final UUID DAMAGE_ID = UUID.fromString("3b0e6c1a-41f2-4d2c-9d3e-5a1b7c2e9f01");
     private static final UUID TOUGH_ID = UUID.fromString("7c2e9f01-3b0e-4d2c-9d3e-41f25a1b6c1a");
 
@@ -101,6 +116,9 @@ public final class Tempering {
         if (i instanceof PickaxeItem) {
             return "pioche";
         }
+        if (i instanceof DiggerItem) {
+            return "outil"; // v2.31.0 - shovel, hoe (and any other digging tool)
+        }
         if (i instanceof ArmorItem) {
             return "armure";
         }
@@ -118,10 +136,10 @@ public final class Tempering {
         return t == null || !t.contains(KEY) ? 0 : t.getCompound(KEY).getInt("rang");
     }
 
-    /** The piece tempered to the plate's rank (from the rank just below), or empty. */
+    /** The piece tempered to the plate's rank (from any rank below: the anvil decides whether a rank may be skipped), or empty. */
     public static ItemStack temper(ItemStack piece, int plate) {
         String cat = category(piece);
-        if (cat == null || rank(piece) != plate - 1) {
+        if (cat == null || rank(piece) >= plate) {
             return ItemStack.EMPTY;
         }
         ItemStack out = piece.copy();
@@ -163,14 +181,14 @@ public final class Tempering {
             if (now != last) {
                 k.putInt("dmg", now);
             }
-            if ("bouclier".equals(k.getString("cat")) && r >= 3) {
-                shield(p, s);
+            if ("bouclier".equals(k.getString("cat"))) {
+                shield(p, s, r);
             }
         }
     }
 
-    /** The shield's disabled time, a quarter shorter: the 100 ticks of an axe's blow become 75. */
-    private static void shield(Player p, ItemStack s) {
+    /** The shield's disabled time, shorter by its rank (and its rank III specialization): the 100 ticks of an axe's blow. */
+    private static void shield(Player p, ItemStack s, int r) {
         var cd = p.getCooldowns();
         if (!cd.isOnCooldown(s.getItem())) {
             return;
@@ -183,7 +201,7 @@ public final class Tempering {
         if (cd.getCooldownPercent(s.getItem(), 0.0F) > 0.97F) {
             d.putLong("behemothmoon_bouclier", now);
             cd.removeCooldown(s.getItem());
-            cd.addCooldown(s.getItem(), (int) Math.round(100 * (1.0 - share("bouclier"))));
+            cd.addCooldown(s.getItem(), (int) Math.round(100 * (1.0 - shieldShare(r))));
         }
     }
 
@@ -201,6 +219,23 @@ public final class Tempering {
         };
     }
 
+    /** v2.31.0 - each kind's total of its rank's bonus and (from III) its specialization. */
+    public static double damageShare(String cat, int r) {
+        return DAMAGE[r] + (r >= 3 ? share(cat) : 0);
+    }
+
+    public static double speedShare(String cat, int r) {
+        return SPEED[r] + (r >= 3 && !"hache".equals(cat) ? share("pioche") : 0);
+    }
+
+    public static double shieldShare(int r) {
+        return SHIELD[r] + (r >= 3 ? share("bouclier") : 0);
+    }
+
+    static String cat(ItemStack s) {
+        return rank(s) <= 0 ? null : s.getTag().getCompound(KEY).getString("cat");
+    }
+
     static String spec(ItemStack s) {
         if (rank(s) < 3) {
             return null;
@@ -210,21 +245,29 @@ public final class Tempering {
 
     @SubscribeEvent
     public static void attributes(ItemAttributeModifierEvent e) {
-        String cat = spec(e.getItemStack());
+        ItemStack st = e.getItemStack();
+        int r = rank(st);
+        String cat = cat(st);
         if (cat == null) {
             return;
         }
         if (("epee".equals(cat) || "hache".equals(cat)) && e.getSlotType() == EquipmentSlot.MAINHAND) {
             double base = sum(e.getOriginalModifiers().get(Attributes.ATTACK_DAMAGE));
             if (base > 0) {
-                e.addModifier(Attributes.ATTACK_DAMAGE, new AttributeModifier(DAMAGE_ID, "Behemoth Moon tempering", base * share(cat), AttributeModifier.Operation.ADDITION));
+                e.addModifier(Attributes.ATTACK_DAMAGE, new AttributeModifier(DAMAGE_ID, "Behemoth Moon tempering", base * damageShare(cat, r), AttributeModifier.Operation.ADDITION));
             }
-        } else if ("armure".equals(cat) && e.getItemStack().getItem() instanceof ArmorItem a && e.getSlotType() == a.getEquipmentSlot()) {
+        } else if ("armure".equals(cat) && st.getItem() instanceof ArmorItem a && e.getSlotType() == a.getEquipmentSlot()) {
+            // one id per slot: the four pieces add up (the same id would replace each other)
+            e.addModifier(Attributes.ARMOR, new AttributeModifier(slotId("armor", a.getEquipmentSlot()), "Behemoth Moon tempering", ARMOR[r], AttributeModifier.Operation.ADDITION));
             double base = sum(e.getOriginalModifiers().get(Attributes.ARMOR_TOUGHNESS));
-            if (base > 0) {
-                e.addModifier(Attributes.ARMOR_TOUGHNESS, new AttributeModifier(TOUGH_ID, "Behemoth Moon tempering", base * share(cat), AttributeModifier.Operation.ADDITION));
+            if (r >= 3 && base > 0) {
+                e.addModifier(Attributes.ARMOR_TOUGHNESS, new AttributeModifier(slotId("tough", a.getEquipmentSlot()), "Behemoth Moon tempering", base * share(cat), AttributeModifier.Operation.ADDITION));
             }
         }
+    }
+
+    private static UUID slotId(String what, EquipmentSlot slot) {
+        return UUID.nameUUIDFromBytes(("behemothmoon_trempe_" + what + "_" + slot.getName()).getBytes(java.nio.charset.StandardCharsets.UTF_8));
     }
 
     private static double sum(Collection<AttributeModifier> mods) {
@@ -240,8 +283,9 @@ public final class Tempering {
     @SubscribeEvent
     public static void mining(PlayerEvent.BreakSpeed e) {
         ItemStack s = e.getEntity().getMainHandItem();
-        if ("pioche".equals(spec(s)) && s.isCorrectToolForDrops(e.getState())) {
-            e.setNewSpeed(e.getNewSpeed() * (float) (1.0 + share("pioche")));
+        String cat = cat(s);
+        if (cat != null && ("pioche".equals(cat) || "hache".equals(cat) || "outil".equals(cat)) && s.isCorrectToolForDrops(e.getState())) {
+            e.setNewSpeed(e.getNewSpeed() * (float) (1.0 + speedShare(cat, rank(s))));
         }
     }
 
@@ -251,11 +295,81 @@ public final class Tempering {
             return;
         }
         for (ItemStack s : new ItemStack[]{p.getMainHandItem(), p.getOffhandItem()}) {
-            if ("arc".equals(spec(s))) {
-                a.setBaseDamage(a.getBaseDamage() * (1.0 + share("arc")));
+            if ("arc".equals(cat(s))) {
+                int r = rank(s);
+                a.setBaseDamage(a.getBaseDamage() * (1.0 + damageShare("arc", r)));
+                if (r >= 4) {
+                    a.setSecondsOnFire(100); // the solar arrow
+                }
                 return;
             }
         }
+    }
+
+    // ---------------------------------------------------------------- v2.31.0 - rank IV, the solar effects
+
+    @SubscribeEvent
+    public static void hurt(LivingHurtEvent e) {
+        LivingEntity victim = e.getEntity();
+        if (victim.level().isClientSide) {
+            return;
+        }
+        var src = e.getSource();
+        // the weapon: its target alight (a melee blow only)
+        if (src.getEntity() instanceof Player p && src.getDirectEntity() == p) {
+            ItemStack w = p.getMainHandItem();
+            String c = cat(w);
+            if (rank(w) >= 4 && ("epee".equals(c) || "hache".equals(c)) && !victim.fireImmune()) {
+                victim.setSecondsOnFire(4);
+            }
+        }
+        // the armour: who strikes its wearer in melee burns, one second per piece of rank IV
+        if (src.getEntity() instanceof LivingEntity attacker && src.getDirectEntity() == attacker && attacker != victim && !attacker.fireImmune()) {
+            int pieces = 0;
+            for (ItemStack a : victim.getArmorSlots()) {
+                if (rank(a) >= 4 && "armure".equals(cat(a))) {
+                    pieces++;
+                }
+            }
+            if (pieces > 0) {
+                attacker.setSecondsOnFire(pieces);
+            }
+        }
+    }
+
+    @SubscribeEvent
+    public static void blocked(ShieldBlockEvent e) {
+        LivingEntity holder = e.getEntity();
+        if (holder.level().isClientSide || !(e.getDamageSource().getDirectEntity() instanceof LivingEntity attacker) || attacker.fireImmune()) {
+            return;
+        }
+        ItemStack s = holder.getUseItem();
+        if (rank(s) >= 4 && "bouclier".equals(cat(s))) {
+            attacker.setSecondsOnFire(3);
+        }
+    }
+
+    /** The bonus line of a rank for a kind (the tooltip and the anvil's screen), or null. */
+    public static Component bonus(String cat, int r) {
+        if (cat == null || r <= 0) {
+            return null;
+        }
+        return switch (cat) {
+            case "epee", "hache" -> Component.translatable("behemothmoon.trempe.bonus.degats", pct(DAMAGE[r]));
+            case "armure" -> Component.translatable("behemothmoon.trempe.bonus.armure", num(ARMOR[r]));
+            case "pioche", "outil" -> Component.translatable("behemothmoon.trempe.bonus.minage", pct(SPEED[r]));
+            case "arc" -> Component.translatable("behemothmoon.trempe.bonus.fleches", pct(DAMAGE[r]));
+            case "bouclier" -> Component.translatable("behemothmoon.trempe.bonus.bouclier", pct(SHIELD[r]));
+            default -> null;
+        };
+    }
+
+    private static long pct(double v) {
+        return Math.round(v * 100);
+    }
+
+    private static String num(double v) {
+        return v == Math.rint(v) ? String.valueOf((int) v) : String.valueOf(v);
     }
 
     @SubscribeEvent
@@ -266,8 +380,15 @@ public final class Tempering {
         }
         String cat = e.getItemStack().getTag().getCompound(KEY).getString("cat");
         e.getToolTip().add(Component.translatable("behemothmoon.trempe.rang", roman(r), Component.translatable("behemothmoon.trempe.facteur." + r)).withStyle(ChatFormatting.GOLD));
+        Component b = bonus(cat, r);
+        if (b != null) {
+            e.getToolTip().add(b.copy().withStyle(ChatFormatting.YELLOW));
+        }
         if (r >= 3) {
-            e.getToolTip().add(Component.translatable("behemothmoon.trempe.spec." + cat, Math.round(share(cat) * 100)).withStyle(ChatFormatting.RED));
+            e.getToolTip().add(Component.translatable("behemothmoon.trempe.spec." + cat, Math.round(share("outil".equals(cat) ? "pioche" : cat) * 100)).withStyle(ChatFormatting.RED));
+        }
+        if (r >= 4) {
+            e.getToolTip().add(Component.translatable("behemothmoon.trempe.solaire." + cat).withStyle(ChatFormatting.GOLD));
         }
     }
 }

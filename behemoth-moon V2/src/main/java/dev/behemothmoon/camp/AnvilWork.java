@@ -138,11 +138,18 @@ public final class AnvilWork {
                     return Result.fail("refus");
                 }
                 int has = Tempering.rank(left);
-                if (has != plate.rank - 1) {
-                    return has >= plate.rank ? Result.fail("deja", Tempering.roman(has)) : Result.fail("ordre", Tempering.roman(has + 1));
+                if (has >= plate.rank) {
+                    return Result.fail("deja", Tempering.roman(has));
+                }
+                // v2.31.0 - the Heliorite anvil may skip ranks (each one skipped is paid); the Sanguinite keeps the order
+                if (has != plate.rank - 1 && kind != RegionAnvil.Kind.HELIORITE) {
+                    return Result.fail("ordre", Tempering.roman(has + 1));
                 }
                 ItemStack out = Tempering.temper(left, plate.rank);
-                int raw = Tempering.LEVELS[plate.rank];
+                int raw = 0;
+                for (int r = has + 1; r <= plate.rank; r++) {
+                    raw += Tempering.LEVELS[r];
+                }
                 int cost = kind == RegionAnvil.Kind.HELIORITE ? (raw + 3) / 4 : raw;
                 return new Result(out, raw, cost, 1, null, left.getBaseRepairCost(), plate.rank);
             }
@@ -158,22 +165,68 @@ public final class AnvilWork {
                 if (v.out.isEmpty() || v.raw <= 0) {
                     return Result.fail("incompatible");
                 }
+                ItemStack out = v.out;
+                int raw = v.raw + keep(left, right, out, mode == Mode.FORGE && kind == RegionAnvil.Kind.HELIORITE);
                 int cost = switch (kind) {
-                    case SELENITE -> (v.raw + 1) / 2;
-                    case HELIORITE -> (v.raw + 3) / 4;
-                    default -> v.raw;
+                    case SELENITE -> (raw + 1) / 2;
+                    case HELIORITE -> (raw + 3) / 4;
+                    default -> raw;
                 };
                 int units = v.material > 0 && kind.thrift ? Math.max(1, (v.material + 1) / 2) : v.material;
-                ItemStack out = v.out;
                 if (kind == RegionAnvil.Kind.HELIORITE) {
                     out.setRepairCost(left.getBaseRepairCost()); // the work penalty grows no more
                 }
                 if (cost >= 40 && kind != RegionAnvil.Kind.HELIORITE && !creative) {
-                    return new Result(ItemStack.EMPTY, v.raw, cost, units, Component.translatable("container.repair.expensive"), v.penalty, 0);
+                    return new Result(ItemStack.EMPTY, raw, cost, units, Component.translatable("container.repair.expensive"), v.penalty, 0);
                 }
-                return new Result(out, v.raw, cost, units, null, v.penalty, 0);
+                return new Result(out, raw, cost, units, null, v.penalty, 0);
             }
         }
+    }
+
+    /** v2.31.0 - the highest level an enchantment reaches at the Heliorite anvil (Alexandre: "jusqu'à un niveau max de 10"). */
+    public static final int OVERCAP = 10;
+
+    /**
+     * v2.31.0 - the levels the vanilla reckoning would cap. Everywhere, a level above the enchantment's maximum already
+     * on the piece is kept (the vanilla anvil would bring a Sharpness VI back to V). At the Heliorite anvil's forge, two
+     * equal levels of an enchantment with several levels go one higher than its maximum, up to 10 (Sharpness V + V =
+     * VI), and a book above the maximum gives its level. Returns the extra raw cost: the vanilla price of each level
+     * raised (the enchantment's weight times the new level, halved from a book).
+     */
+    static int keep(ItemStack left, ItemStack right, ItemStack out, boolean overcap) {
+        if (out.isEmpty()) {
+            return 0;
+        }
+        java.util.Map<net.minecraft.world.item.enchantment.Enchantment, Integer> a = net.minecraft.world.item.enchantment.EnchantmentHelper.getEnchantments(left);
+        java.util.Map<net.minecraft.world.item.enchantment.Enchantment, Integer> b = net.minecraft.world.item.enchantment.EnchantmentHelper.getEnchantments(right);
+        java.util.Map<net.minecraft.world.item.enchantment.Enchantment, Integer> o = net.minecraft.world.item.enchantment.EnchantmentHelper.getEnchantments(out);
+        boolean changed = false, book = right.is(net.minecraft.world.item.Items.ENCHANTED_BOOK);
+        int extra = 0;
+        for (var en : o.keySet()) {
+            int l = a.getOrDefault(en, 0), r = b.getOrDefault(en, 0), now = o.get(en);
+            int want = Math.max(now, l);
+            if (overcap && en.getMaxLevel() > 1 && r > 0) {
+                want = Math.max(want, Math.min(OVERCAP, l == r ? l + 1 : Math.max(l, r)));
+            }
+            if (want > now) {
+                o.put(en, want);
+                changed = true;
+                if (want > l) {
+                    int weight = switch (en.getRarity()) {
+                        case COMMON -> 1;
+                        case UNCOMMON -> 2;
+                        case RARE -> 4;
+                        case VERY_RARE -> 8;
+                    };
+                    extra += Math.max(1, (book ? weight / 2 : weight)) * want;
+                }
+            }
+        }
+        if (changed) {
+            net.minecraft.world.item.enchantment.EnchantmentHelper.setEnchantments(o, out);
+        }
+        return extra;
     }
 
     /** What the screen calls the piece (selenite's repair tab: "Tool", "Weapon", "Armour"). */
@@ -219,7 +272,7 @@ public final class AnvilWork {
             p.displayClientMessage(r.error == null ? Component.translatable("behemothmoon.atelier.err.incompatible") : r.error, true);
             return;
         }
-        if (mode == Mode.TEMPER && r.rank == 3 && !confirm) {
+        if (mode == Mode.TEMPER && r.rank >= 3 && Tempering.rank(left) < 3 && !confirm) {
             return; // the specialization is confirmed on the screen before anything is spent
         }
         boolean creative = p.getAbilities().instabuild;

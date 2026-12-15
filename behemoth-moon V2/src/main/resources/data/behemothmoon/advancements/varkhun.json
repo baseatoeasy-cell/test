@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "item": "behemothmoon:varkhun_heart"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.varkhun.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.varkhun.description"
+    },
+    "background": "minecraft:textures/block/blackstone.png",
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "defeat": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "behemothmoon:varkhun"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "behemothmoon:varkhun_sigil"
+    ]
+  }
+}

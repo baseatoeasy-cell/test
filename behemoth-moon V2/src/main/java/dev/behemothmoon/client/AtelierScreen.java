@@ -138,7 +138,7 @@ public class AtelierScreen extends AbstractContainerScreen<AtelierMenu> {
         if (!ready()) {
             return;
         }
-        boolean spec = mode() == Mode.TEMPER && result.rank() == 3;
+        boolean spec = mode() == Mode.TEMPER && result.rank() >= 3 && Tempering.rank(menu.getSlot(0).getItem()) < 3;
         if (spec && !confirm) {
             confirm = true; // the specialization is told and confirmed before anything is spent
             return;
@@ -272,7 +272,7 @@ public class AtelierScreen extends AbstractContainerScreen<AtelierMenu> {
         if (!ready()) {
             return Component.translatable("behemothmoon.atelier.err.niveaux", result.cost());
         }
-        if (mode() == Mode.TEMPER && result.rank() == 3) {
+        if (mode() == Mode.TEMPER && result.rank() >= 3 && Tempering.rank(menu.getSlot(0).getItem()) < 3) {
             String cat = Tempering.category(menu.getSlot(0).getItem());
             return Component.translatable(confirm ? "behemothmoon.atelier.spec.confirmer" : "behemothmoon.atelier.spec.annonce",
                     Component.translatable("behemothmoon.trempe.spec." + cat, Math.round(specShare(cat) * 100)));
@@ -287,7 +287,7 @@ public class AtelierScreen extends AbstractContainerScreen<AtelierMenu> {
         return switch (cat == null ? "" : cat) {
             case "epee" -> dev.behemothmoon.config.BMConfig.TREMPE_EPEE.get();
             case "hache" -> dev.behemothmoon.config.BMConfig.TREMPE_HACHE.get();
-            case "pioche" -> dev.behemothmoon.config.BMConfig.TREMPE_PIOCHE.get();
+            case "pioche", "outil" -> dev.behemothmoon.config.BMConfig.TREMPE_PIOCHE.get();
             case "armure" -> dev.behemothmoon.config.BMConfig.TREMPE_ARMURE.get();
             case "arc" -> dev.behemothmoon.config.BMConfig.TREMPE_ARC.get();
             case "bouclier" -> dev.behemothmoon.config.BMConfig.TREMPE_BOUCLIER.get();
@@ -338,7 +338,15 @@ public class AtelierScreen extends AbstractContainerScreen<AtelierMenu> {
 
     private int targetRank() {
         ItemStack l = menu.getSlot(0).getItem();
-        return l.isEmpty() ? 0 : Math.min(4, Tempering.rank(l) + 1);
+        if (l.isEmpty()) {
+            return 0;
+        }
+        int has = Tempering.rank(l);
+        // v2.31.0 - at the Heliorite anvil the plate decides (ranks may be skipped)
+        if (menu.kind == RegionAnvil.Kind.HELIORITE && menu.getSlot(1).getItem().getItem() instanceof Tempering.Plate plate && plate.rank > has) {
+            return plate.rank;
+        }
+        return Math.min(4, has + 1);
     }
 
     private static void sliced(GuiGraphics g, ResourceLocation tex, int x, int y, int w, int tw) {
@@ -382,6 +390,10 @@ public class AtelierScreen extends AbstractContainerScreen<AtelierMenu> {
                     color = dim(color);
                 }
             }
+            if (t.id().equals("price") && result != null && !result.ok() && result.error() != null && !menu.getSlot(0).getItem().isEmpty()) {
+                fitted(g, result.error(), t, 0xFF6A5A);
+                continue;
+            }
             String full = c.getString();
             String shown = full;
             if (font.width(shown) > t.maxWidth()) {
@@ -394,6 +406,28 @@ public class AtelierScreen extends AbstractContainerScreen<AtelierMenu> {
                 hints.add(new Object[]{new int[]{x, t.y() - 1, w, 10}, c});
             }
         }
+    }
+
+    /** A text squeezed into its anchor: smaller when too wide, on two lines when still too wide; the whole in a tooltip. */
+    private void fitted(GuiGraphics g, Component c, AnvilLayouts.Text t, int color) {
+        String full = c.getString();
+        float scale = Math.min(1.0F, Math.max(0.7F, t.maxWidth() / (float) Math.max(1, font.width(full))));
+        java.util.List<net.minecraft.util.FormattedCharSequence> lines = font.split(c, (int) (t.maxWidth() / scale));
+        if (lines.size() > 2) {
+            lines = lines.subList(0, 2);
+        }
+        int lh = Math.round(9 * scale);
+        float y0 = t.y() + 4 - lines.size() * lh / 2.0F;
+        for (int i = 0; i < lines.size(); i++) {
+            int w = font.width(lines.get(i));
+            float x = t.align() == 'c' ? t.x() - w * scale / 2 : t.align() == 'r' ? t.x() - w * scale : t.x();
+            g.pose().pushPose();
+            g.pose().translate(x, y0 + i * lh, 0);
+            g.pose().scale(scale, scale, 1);
+            g.drawString(font, lines.get(i), 0, 0, color, false);
+            g.pose().popPose();
+        }
+        hints.add(new Object[]{new int[]{t.x() - t.maxWidth() / 2, t.y() - 3, t.maxWidth(), 14}, c});
     }
 
     private static int dim(int c) {
@@ -441,7 +475,12 @@ public class AtelierScreen extends AbstractContainerScreen<AtelierMenu> {
             case "change" -> tr("vers_zero", left.isEmpty() ? 0 : left.getBaseRepairCost());
             case "keep" -> tr("bonus_intacts");
             case "rank0", "rank1", "rank2" -> Component.literal(String.valueOf(id.charAt(4) - '0' + 1));
-            case "bonus" -> tr("durabilite");
+            case "bonus" -> {
+                // v2.31.0 - what the rank gives this piece besides durability (damage, armour, mining, arrows, shield)
+                int target = ok ? r.rank() : targetRank();
+                Component b = target <= 0 ? null : Tempering.bonus(Tempering.category(left), Math.min(4, target));
+                yield b == null ? tr("durabilite") : b;
+            }
             case "gain" -> {
                 int target = ok ? r.rank() : targetRank();
                 yield target <= 0 ? Component.literal("—") : tr("gain", Math.round((Tempering.FACTOR[Math.min(4, target)] - 1.0F) * 100));

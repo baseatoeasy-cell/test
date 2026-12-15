@@ -468,7 +468,7 @@ public final class BMCommand {
         net.minecraft.core.BlockPos at = net.minecraft.core.BlockPos.containing(source.getPosition());
         var gen = level.getChunkSource().getGenerator();
         var rs = level.getChunkSource().randomState();
-        java.util.List<net.minecraft.core.BlockPos> nests = dev.behemothmoon.worldgen.DrakeNests.near(level.getSeed(), at.getX(), at.getZ(), 3, 3, gen, rs, level);
+        java.util.List<net.minecraft.core.BlockPos> nests = dev.behemothmoon.worldgen.DrakeNests.near(level.getSeed(), at.getX(), at.getZ(), 2, 3, gen, rs, level);
         if (nests.isEmpty()) {
             source.sendFailure(Component.translatable("behemothmoon.locate.drake.none"));
             return 0;

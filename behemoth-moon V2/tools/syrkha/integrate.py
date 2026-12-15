@@ -61,7 +61,9 @@ json.dump(adv, open(os.path.join(D, "advancements", "drake_de_vesh.json"), "w"),
 os.makedirs(os.path.join(D, "recipes"), exist_ok=True)
 shutil.copy(os.path.join(SD, "recipes", "syrkha_mantle.json"), os.path.join(D, "recipes"))
 os.makedirs(os.path.join(D, "tags", "entity_types"), exist_ok=True)
-shutil.copy(os.path.join(SD, "tags", "entity_types", "syrkha_exempt.json"), os.path.join(D, "tags", "entity_types"))
+# v2.31.0 - the charognards follow the drake for its leftovers: never its prey
+with open(os.path.join(D, "tags", "entity_types", "syrkha_exempt.json"), "w") as f:
+    f.write('{\n  "replace": false,\n  "values": [\n    "behemothmoon:charognard_ecarlate"\n  ]\n}\n')
 for stale in ("advancements/syrkha.json", "loot_tables/entities/syrkha.json"):
     rm(os.path.join(D, stale))
 

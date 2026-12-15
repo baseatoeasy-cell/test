@@ -31,6 +31,10 @@ public final class ModLootModifiers {
     public static final RegistryObject<Codec<dev.behemothmoon.farm.ScarletFishingModifier>> SCARLET_FISHING =
             SERIALIZERS.register("scarlet_fishing", dev.behemothmoon.farm.ScarletFishingModifier.CODEC);
 
+    /** v2.31.0 - the rank IV tempered pickaxe smelts what it mines. */
+    public static final RegistryObject<Codec<dev.behemothmoon.camp.TemperSmeltModifier>> TEMPER_SMELT =
+            SERIALIZERS.register("temper_smelt", dev.behemothmoon.camp.TemperSmeltModifier.CODEC);
+
     public static final RegistryObject<Codec<LunarBookLootModifier>> LUNAR_BOOKS =
             SERIALIZERS.register("lunar_books", LunarBookLootModifier.CODEC);
 

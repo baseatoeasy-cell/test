@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SFS",
+    "SHS",
+    "SFS"
+  ],
+  "key": {
+    "S": {
+      "item": "behemothmoon:varkhun_scale"
+    },
+    "F": {
+      "item": "behemothmoon:varkhun_fang"
+    },
+    "H": {
+      "item": "behemothmoon:varkhun_heart"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:varkhun_sigil"
+  }
+}

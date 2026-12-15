@@ -64,6 +64,7 @@ public final class BehemothMoon {
         dev.behemothmoon.registry.ScarletFarm.BLOCK_ENTITIES.register(modBus);
         dev.behemothmoon.registry.ScarletFarm.MENUS.register(modBus);
         fr.behemoon.syrkha.SyrkhaModule.register(modBus); // v2.30.0: Syrkha, the Drake de Vesh (GeckoLib)
+        fr.behemoon.varkhun.VarkhunModule.register(modBus); // v2.31.0: Varkhûn (GeckoLib), egg only for now
         dev.behemothmoon.registry.CampFarm.BLOCKS.register(modBus); // v2.29.0: the end-game workshops
         dev.behemothmoon.registry.CampFarm.ITEMS.register(modBus);
         dev.behemothmoon.registry.CampFarm.BLOCK_ENTITIES.register(modBus);

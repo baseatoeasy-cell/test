@@ -30,6 +30,10 @@ public final class ModCreativeTabs {
                         fr.behemoon.syrkha.SyrkhaModule.STINGER, fr.behemoon.syrkha.SyrkhaModule.MANTLE)) {
                     output.accept(item.get()); // v2.30.0: the Drake de Vesh (Syrkha)
                 }
+                for (var item : java.util.List.of(fr.behemoon.varkhun.VarkhunModule.EGG, fr.behemoon.varkhun.VarkhunModule.SCALE,
+                        fr.behemoon.varkhun.VarkhunModule.FANG, fr.behemoon.varkhun.VarkhunModule.HEART, fr.behemoon.varkhun.VarkhunModule.RELIC)) {
+                    output.accept(item.get()); // v2.31.0: Varkhûn, egg only
+                }
                 MoonSets.TAB.forEach(item -> output.accept(item.get())); // v2.12.0: stones, ores, woods, tools, armours
                 for (RegistryObject<Enchantment> enchantment : ModEnchantments.all()) {
                     for (int level = 1; level <= enchantment.get().getMaxLevel(); level++) {

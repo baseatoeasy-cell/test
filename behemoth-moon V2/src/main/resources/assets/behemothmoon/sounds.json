@@ -5036,5 +5036,140 @@
       }
     ],
     "subtitle": "subtitles.behemothmoon.syrkha.mantle"
+  },
+  "varkhun.roar": {
+    "sounds": [
+      {
+        "name": "behemothmoon:varkhun/roar",
+        "attenuation_distance": 36
+      }
+    ],
+    "subtitle": "subtitles.behemothmoon.varkhun.roar"
+  },
+  "varkhun.death": {
+    "sounds": [
+      {
+        "name": "behemothmoon:varkhun/death",
+        "attenuation_distance": 36
+      }
+    ],
+    "subtitle": "subtitles.behemothmoon.varkhun.death"
+  },
+  "varkhun.wake": {
+    "sounds": [
+      {
+        "name": "behemothmoon:varkhun/wake",
+        "attenuation_distance": 23
+      }
+    ],
+    "subtitle": "subtitles.behemothmoon.varkhun.wake"
+  },
+  "varkhun.sleep": {
+    "sounds": [
+      {
+        "name": "behemothmoon:varkhun/sleep",
+        "attenuation_distance": 23
+      }
+    ],
+    "subtitle": "subtitles.behemothmoon.varkhun.sleep"
+  },
+  "varkhun.growl": {
+    "sounds": [
+      {
+        "name": "behemothmoon:varkhun/growl",
+        "attenuation_distance": 23
+      }
+    ],
+    "subtitle": "subtitles.behemothmoon.varkhun.growl"
+  },
+  "varkhun.wing": {
+    "sounds": [
+      {
+        "name": "behemothmoon:varkhun/wing",
+        "attenuation_distance": 23
+      }
+    ],
+    "subtitle": "subtitles.behemothmoon.varkhun.wing"
+  },
+  "varkhun.step": {
+    "sounds": [
+      {
+        "name": "behemothmoon:varkhun/step",
+        "attenuation_distance": 23
+      }
+    ],
+    "subtitle": "subtitles.behemothmoon.varkhun.step"
+  },
+  "varkhun.bite": {
+    "sounds": [
+      {
+        "name": "behemothmoon:varkhun/bite",
+        "attenuation_distance": 23
+      }
+    ],
+    "subtitle": "subtitles.behemothmoon.varkhun.bite"
+  },
+  "varkhun.sweep": {
+    "sounds": [
+      {
+        "name": "behemothmoon:varkhun/sweep",
+        "attenuation_distance": 23
+      }
+    ],
+    "subtitle": "subtitles.behemothmoon.varkhun.sweep"
+  },
+  "varkhun.quake": {
+    "sounds": [
+      {
+        "name": "behemothmoon:varkhun/quake",
+        "attenuation_distance": 36
+      }
+    ],
+    "subtitle": "subtitles.behemothmoon.varkhun.quake"
+  },
+  "varkhun.charge": {
+    "sounds": [
+      {
+        "name": "behemothmoon:varkhun/charge",
+        "attenuation_distance": 23
+      }
+    ],
+    "subtitle": "subtitles.behemothmoon.varkhun.charge"
+  },
+  "varkhun.flame": {
+    "sounds": [
+      {
+        "name": "behemothmoon:varkhun/flame",
+        "attenuation_distance": 23
+      }
+    ],
+    "subtitle": "subtitles.behemothmoon.varkhun.flame"
+  },
+  "varkhun.launch": {
+    "sounds": [
+      {
+        "name": "behemothmoon:varkhun/launch",
+        "attenuation_distance": 23
+      }
+    ],
+    "subtitle": "subtitles.behemothmoon.varkhun.launch"
+  },
+  "varkhun.burst": {
+    "sounds": [
+      {
+        "name": "behemothmoon:varkhun/burst",
+        "attenuation_distance": 36
+      }
+    ],
+    "subtitle": "subtitles.behemothmoon.varkhun.burst"
+  },
+  "varkhun.relic": {
+    "sounds": [
+      {
+        "name": "behemothmoon:varkhun/relic",
+        "attenuation_distance": 23
+      }
+    ],
+    "subtitle": "subtitles.behemothmoon.varkhun.relic"
   }
 }

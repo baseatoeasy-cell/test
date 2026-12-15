@@ -20,7 +20,7 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
 /**
  * v2.27.0 - the Drake de Vesh's nest (its sheet: on the top of a mountain or a volcano, a stable ledge to land on and
  * wide air around; Alexandre: after Ice and Fire and, above all, Saint Dragon, of the dimension's blocks). On the summit
- * DrakeNests chose: a ledge of scorched rock and basalt 25 blocks across, built down onto the slope where it overhangs;
+ * DrakeNests chose: a ledge of scorched rock 25 blocks across, built down onto the slope where it overhangs;
  * on it a great bowl of charred trunks laid in crossed courses, 21 across and 1 to 4 high, branches thrusting out of
  * it; inside, a bed of scarlet ash strewn with the remains of its prey (skeletons, carcasses, bones) and, among them,
  * a chest of what it brought back; embers of scarlet magma glow in the ledge's edge. The Drake is put on its bed, the
@@ -40,7 +40,7 @@ public class DrakeNestFeature extends Feature<NoneFeatureConfiguration> {
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
         WorldGenLevel level = context.level();
         BlockPos o = context.origin();
-        int cell = GiantJadeTreeFeature.TERRITORY;
+        int cell = DrakeNests.TERRITORY;
         BlockPos site = DrakeNests.site(level.getSeed(), Math.floorDiv(o.getX(), cell), Math.floorDiv(o.getZ(), cell),
                 context.chunkGenerator(), level.getLevel().getChunkSource().randomState(), level);
         if (site == null || site.getX() >> 4 != o.getX() >> 4 || site.getZ() >> 4 != o.getZ() >> 4) {
@@ -54,7 +54,6 @@ public class DrakeNestFeature extends Feature<NoneFeatureConfiguration> {
     /** The nest around its centre c (c.y: the bed's level); with its Drake if drake. */
     public static void build(WorldGenLevel level, BlockPos c, RandomSource random, boolean drake) {
         BlockState rock = BehemoonBlocks.SCORCHED_ROCK.get().defaultBlockState();
-        BlockState basalt = Blocks.BASALT.defaultBlockState();
         BlockState ash = ModBlocks.SCARLET_ASH.get().defaultBlockState();
         BlockState magma = BehemoonBlocks.SCARLET_MAGMA.get().defaultBlockState();
         BlockState log = BehemoonBlocks.CHARRED_LOG.get().defaultBlockState();
@@ -74,20 +73,30 @@ public class DrakeNestFeature extends Feature<NoneFeatureConfiguration> {
                         level.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
                     }
                 }
-                for (int k = 1; k <= 10; k++) {
+                // v2.31.0 - down to the ground (no hanging slab): the rim slopes off (its top one or two blocks lower,
+                // rough), and the fill is the wastes' own scorched rock (no grey basalt), ash in the bed
+                double rr = Math.sqrt(dx * dx + dz * dz);
+                int sink = rr > 10.8 ? 1 + random.nextInt(2) : rr > 10.7 && random.nextInt(3) == 0 ? 1 : 0;
+                for (int k = 1; k <= 26; k++) {
                     p.set(c.getX() + dx, c.getY() - k, c.getZ() + dz);
                     BlockState here = level.getBlockState(p);
                     boolean open = here.isAir() || here.canBeReplaced() || !here.getFluidState().isEmpty();
-                    if (k > 2 && !open) {
+                    if (k > 2 + sink && !open) {
                         break;
+                    }
+                    if (k <= sink) {
+                        level.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
+                        continue;
                     }
                     BlockState s;
                     if (k == 1 && r <= 6.6) {
                         s = ash; // the bed
-                    } else if (k == 1 && r > ledge - 1.2 && random.nextInt(6) == 0) {
+                    } else if (k == 1 + sink && r > ledge - 2.2 && random.nextInt(7) == 0) {
                         s = magma; // embers in the edge
+                    } else if (k == 1 + sink && random.nextInt(4) == 0) {
+                        s = ash;
                     } else {
-                        s = random.nextInt(3) == 0 ? basalt : rock;
+                        s = rock;
                     }
                     level.setBlock(p, s, 2);
                 }

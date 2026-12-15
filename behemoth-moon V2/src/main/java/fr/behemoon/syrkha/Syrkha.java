@@ -50,9 +50,9 @@ public final class Syrkha extends PathfinderMob implements GeoEntity {
         setMaxUpStep(1.27f);
     }
     static AttributeSupplier.Builder attributes() {
-        return Mob.createMobAttributes().add(Attributes.MAX_HEALTH,360)
-            .add(Attributes.ARMOR,12).add(Attributes.ARMOR_TOUGHNESS,4)
-            .add(Attributes.ATTACK_DAMAGE,16).add(Attributes.MOVEMENT_SPEED,.31)
+        return Mob.createMobAttributes().add(Attributes.MAX_HEALTH,520)
+            .add(Attributes.ARMOR,14).add(Attributes.ARMOR_TOUGHNESS,4)
+            .add(Attributes.ATTACK_DAMAGE,22).add(Attributes.MOVEMENT_SPEED,.31)
             .add(Attributes.FOLLOW_RANGE,72).add(Attributes.KNOCKBACK_RESISTANCE,.68);
     }
     @Override protected void defineSynchedData() {
@@ -399,7 +399,7 @@ public final class Syrkha extends PathfinderMob implements GeoEntity {
             change(TAKEOFF);return;
         }
         if(los && d>=16 && d<59 && ready(VOLLEY) && (d>26 || !ready(FIRE) || random.nextInt(4)==0))attack(VOLLEY,145);
-        else if(los && d>=8 && d<29 && ready(FIRE))attack(FIRE,175);
+        else if(los && d>=8 && d<29 && Math.abs(victim.getY()-getY())<d*.7 && ready(FIRE))attack(FIRE,175);
         else if(los && d<7.9 && d>1.3 && ready(BITE))attack(BITE,62);
         else if(d<11 && ready(GUST))attack(GUST,149);
         else if(d>7 || !los)approach(victim.position(),true);
@@ -479,7 +479,19 @@ public final class Syrkha extends PathfinderMob implements GeoEntity {
                 if(t==14)sound("fire",2.7f);
                 if(t>=14 && t<=62) {
                     Vec3 o=point(0,1);
-                    Vec3 d=aim.subtract(o).normalize().yRot((float)(.27*Math.sin((t-16)*Math.PI*2/42)));
+                    // v2.31.0 - the breath follows a moving victim (the head turns, 0.55 block a tick at most), and the
+                    // neck cannot point to the sky: the cone stays within 40 degrees of the horizontal
+                    if(victim!=null && edible(victim)) {
+                        Vec3 want=victim.getBoundingBox().getCenter();
+                        Vec3 step=want.subtract(aim);
+                        aim=step.lengthSqr()>.3025?aim.add(step.normalize().scale(.55)):want;
+                        face(victim.position(),2.4f);
+                    }
+                    Vec3 flatAim=aim.subtract(o);
+                    double horiz=Math.max(.5,Math.hypot(flatAim.x,flatAim.z));
+                    double lift=Mth.clamp(flatAim.y,-horiz*.84,horiz*.84);
+                    Vec3 d=new Vec3(flatAim.x,lift,flatAim.z).normalize().yRot((float)(.27*Math.sin((t-16)*Math.PI*2/42)));
+                    if(d.dot(facing())<.5)d=facing().scale(.87).add(0,d.y*.5,0).normalize();
                     double grow=Mth.clamp((t-14)/6.,0,1);
                     Vec3 e=visible(position().add(0,2.7,0),o)?clip(o,o.add(d.scale(23*grow))):o;
                     endpoint(e);
@@ -548,11 +560,13 @@ public final class Syrkha extends PathfinderMob implements GeoEntity {
                 hit(e,from,damage,action()==STING?.91:fire?.17:.78,fire);
         }
     }
+    /** v2.31.0 - every hard-coded blow is tuned for an attack of 16; the attribute (22, raised by Paliers) scales them. */
+    float power(){return (float)(getAttributeValue(Attributes.ATTACK_DAMAGE)/16.0);}
     private void hit(LivingEntity e,Vec3 origin,float amount,double push,boolean fire) {
         if(struck.contains(e.getUUID())||!visible(origin,e.getBoundingBox().getCenter()))return;
         if(!fire && !visible(position().add(0,2,0),e.getBoundingBox().getCenter()))return;
         struck.add(e.getUUID());
-        if(e.hurt(fire?SyrkhaModule.heat(this,this):damageSources().mobAttack(this),amount*(stage==3?1.12f:1f))) {
+        if(e.hurt(fire?SyrkhaModule.heat(this,this):damageSources().mobAttack(this),amount*power()*(stage==3?1.12f:1f))) {
             if(fire)e.setSecondsOnFire(3);
             if(action()==STING)e.addEffect(new MobEffectInstance(MobEffects.POISON,80,0),this);
             Vec3 q=e.position().subtract(origin);

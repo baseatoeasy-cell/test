@@ -1258,7 +1258,7 @@ public final class SkyShots {
             server.executeBlocking(() -> {
                 ServerLevel moon = server.getLevel(Behemoon.LEVEL);
                 long t0 = System.nanoTime();
-                var nests = dev.behemothmoon.worldgen.DrakeNests.near(moon.getSeed(), a[0], a[2], 3, 3, moon.getChunkSource().getGenerator(), moon.getChunkSource().randomState(), moon);
+                var nests = dev.behemothmoon.worldgen.DrakeNests.near(moon.getSeed(), a[0], a[2], 2, 3, moon.getChunkSource().getGenerator(), moon.getChunkSource().randomState(), moon);
                 log(String.format("quick drake nests near: %s (search %.0f ms)", nests, (System.nanoTime() - t0) / 1.0e6));
                 if (!nests.isEmpty()) {
                     nest[0] = nests.get(0);
@@ -2244,7 +2244,7 @@ public final class SkyShots {
             server.executeBlocking(() -> {
                 ServerLevel moon = server.getLevel(Behemoon.LEVEL);
                 command(server, String.format("kill @e[type=behemothmoon:drake_de_vesh,x=%d,y=%d,z=%d,distance=..80]", x, y, z));
-                var nests = dev.behemothmoon.worldgen.DrakeNests.near(moon.getSeed(), a[0], a[2], 4, 3, moon.getChunkSource().getGenerator(), moon.getChunkSource().randomState(), moon);
+                var nests = dev.behemothmoon.worldgen.DrakeNests.near(moon.getSeed(), a[0], a[2], 2, 3, moon.getChunkSource().getGenerator(), moon.getChunkSource().randomState(), moon);
                 log("q230 nests near: " + nests);
                 if (!nests.isEmpty()) {
                     nest[0] = nests.get(0);
@@ -3100,7 +3100,7 @@ public final class SkyShots {
             server.executeBlocking(() -> {
                 ServerLevel moon = server.getLevel(Behemoon.LEVEL);
                 long t0 = System.nanoTime();
-                var nests = dev.behemothmoon.worldgen.DrakeNests.near(moon.getSeed(), a[0], a[2], 4, 3, moon.getChunkSource().getGenerator(), moon.getChunkSource().randomState(), moon);
+                var nests = dev.behemothmoon.worldgen.DrakeNests.near(moon.getSeed(), a[0], a[2], 2, 3, moon.getChunkSource().getGenerator(), moon.getChunkSource().randomState(), moon);
                 log(String.format("scarlet drake nests near: %s (search %.0f ms)", nests, (System.nanoTime() - t0) / 1.0e6));
                 if (!nests.isEmpty()) {
                     nest[0] = nests.get(0);
