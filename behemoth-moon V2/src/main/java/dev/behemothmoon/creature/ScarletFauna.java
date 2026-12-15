@@ -84,9 +84,6 @@ public final class ScarletFauna {
         if (b.has("decoy")) {
             goals.addGoal(0, new DecoyGoal(m));
         }
-        if (b.has("drake")) {
-            DrakeBrain.install(m, goals, targets);
-        }
     }
 
     static boolean is(LivingEntity e, String id) {

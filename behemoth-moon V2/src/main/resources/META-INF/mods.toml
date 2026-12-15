@@ -31,3 +31,11 @@ description='''${mod_description}'''
     versionRange="[0,)"
     ordering="NONE"
     side="BOTH"
+
+# v2.30.0 - Syrkha, the Drake de Vesh, is a GeckoLib model (GeckoLib is in the modpack).
+[[dependencies.${mod_id}]]
+    modId="geckolib"
+    mandatory=true
+    versionRange="[4.8,)"
+    ordering="NONE"
+    side="BOTH"

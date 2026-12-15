@@ -1453,11 +1453,57 @@ JEI.update({
     "fourrure_de_lynx": ("Fourrure de Lynx : 0 ou 1 par Lynx du Val adulte tué. Au métier de jade, une doublure qui étouffe les pas.", "Lynx Fur: 0 or 1 from each adult Lynx du Val killed. At the jade loom, a lining that muffles steps."),
 })
 
+# ---- v2.30.0 - the Drake de Vesh is Syrkha (ChatGPT's wyvern, GeckoLib), under the drake's name and id (Alexandre, 15/12)
+NAMES.update({
+    "entity.behemothmoon.drake_de_vesh": ("Drake de Vesh", "Drake of Vesh"),
+    "entity.behemothmoon.syrkha_cinder": ("Braise du Drake de Vesh", "Drake of Vesh's Cinder"),
+    "entity.behemothmoon.syrkha_zone": ("Drake de Vesh", "Drake of Vesh"),
+    "item.behemothmoon.syrkha_stinger": ("Dard de Vesh", "Vesh Stinger"),
+    "item.behemothmoon.syrkha_crystal": ("Cristal de crête de Vesh", "Vesh Crest Crystal"),
+    "item.behemothmoon.syrkha_membrane": ("Membrane de Vesh", "Vesh Membrane"),
+    "item.behemothmoon.syrkha_mantle": ("Voile de Vesh", "Vesh Mantle"),
+    "hint.behemothmoon.syrkha_mantle.flight": ("Utiliser pour bondir en avant et amortir sa chute pendant 6 s.", "Use to leap forward and fall slowly for 6 s."),
+    "hint.behemothmoon.syrkha_mantle.cooldown": ("Vitesse I pendant 5 s. Recharge en 30 s.", "Speed I for 5 s. Recharges in 30 s."),
+    "advancements.behemothmoon.syrkha.title": ("Le vent est tombé", "The Wind Has Fallen"),
+    "advancements.behemothmoon.syrkha.description": ("Vaincre le Drake de Vesh et apprendre à fabriquer son voile.", "Defeat the Drake of Vesh and learn to craft its mantle."),
+})
+for _k, _fr, _en in (("cry", "pousse son cri territorial", "screeches"), ("growl", "gronde", "growls"), ("death", "rend son dernier souffle", "dies"),
+                     ("wake", "se réveille", "awakens"), ("sleep", "respire lentement", "breathes slowly"), ("listen", "guette une proie", "listens for prey"),
+                     ("wing", "bat des ailes", "flaps its wings"), ("step", "racle le sol de ses serres", "scrapes its talons"), ("bite", "fait claquer ses mâchoires", "snaps its jaws"),
+                     ("sting", "fait siffler son dard", "lashes its stinger"), ("gust", "soulève une bourrasque", "unleashes a gust"), ("swoop", "fond sur sa proie", "dives"),
+                     ("land", "frappe le sol", "strikes the ground"), ("inhale", "aspire de l'air", "draws breath"), ("fire", "crache des flammes", "breathes fire"),
+                     ("launch", "projette une braise", "launches a cinder"), ("burst", "Une braise du Drake de Vesh explose", "A Drake of Vesh's cinder bursts"),
+                     ("mantle", "Le voile de Vesh se déploie", "The Vesh mantle unfurls")):
+    NAMES["subtitles.behemothmoon.syrkha." + _k] = (_fr if _fr[0].isupper() else "Le Drake de Vesh " + _fr, _en if _en[0].isupper() else "The Drake of Vesh " + _en)
+JEI["drake_de_vesh_spawn_egg"] = (
+    "Drake de Vesh : une wyverne de la région écarlate, debout sur deux pattes, ses ailes pour bras. Un seul par nid, au sommet de son territoire "
+    "(/behemothmoon locate drake) : il y dort, ses fissures s'assombrissent. Il voit à 13 blocs, à 6,5 seulement si vous êtes accroupi ; un coup le réveille.|"
+    "Éveillé, il patrouille autour de son nid à pied et en vol, chasse à 62 blocs (jamais plus loin que 84 blocs de son nid) et revient dormir.|"
+    "Ses attaques, chacune annoncée : morsure (16), crochet de la queue (14 et Poison), bourrasque des ailes (10 et recul), sillage de feu jusqu'à 23 blocs (6 par souffle, à éviter derrière un relief), "
+    "salve de trois braises, serres en piqué (21) après un vol stationnaire. Plus fort quand il est blessé.|"
+    "360 PV à la base (plus avec les Paliers), 12 d'armure, insensible au feu et aux chutes. Il ne casse aucun bloc et ne met pas le feu au sol. "
+    "Vaincu : 850 XP, un dard de Vesh, 2 à 4 cristaux de crête, 4 à 7 membranes et 2 à 4 écailles de Vesh.",
+    "Drake of Vesh: a wyvern of the scarlet region, standing on two legs, its wings for arms. One per nest, on the summit of its territory "
+    "(/behemothmoon locate drake): it sleeps there, its cracks dimming. It sees 13 blocks, only 6.5 if you crouch; a blow wakes it.|"
+    "Awake, it patrols around its nest on foot and in the air, hunts within 62 blocks (never farther than 84 blocks from its nest) and comes back to sleep.|"
+    "Its attacks, each announced: bite (16), tail hook (14 and Poison), wing gust (10 and knockback), fire trail up to 23 blocks (6 a breath; hide behind cover), "
+    "volley of three cinders, swooping talons (21) after a hover. Stronger when hurt.|"
+    "360 HP at base (more with Paliers), 12 armour, immune to fire and falls. It breaks no block and sets no fire on the ground. "
+    "Defeated: 850 XP, a Vesh stinger, 2 to 4 crest crystals, 4 to 7 membranes and 2 to 4 Vesh scales.")
+JEI.update({
+    "syrkha_stinger": ("Dard de Vesh : un seul, sur le Drake de Vesh vaincu. Sert au voile de Vesh.", "Vesh Stinger: one, from the defeated Drake of Vesh. Used in the Vesh mantle."),
+    "syrkha_crystal": ("Cristal de crête de Vesh : 2 à 4 sur le Drake de Vesh vaincu. Sert au voile de Vesh.", "Vesh Crest Crystal: 2 to 4 from the defeated Drake of Vesh. Used in the Vesh mantle."),
+    "syrkha_membrane": ("Membrane de Vesh : 4 à 7 sur le Drake de Vesh vaincu. Sert au voile de Vesh.", "Vesh Membrane: 4 to 7 from the defeated Drake of Vesh. Used in the Vesh mantle."),
+    "syrkha_mantle": ("Voile de Vesh : clic droit pour bondir en avant et en hauteur ; Chute lente 6 s et Vitesse I 5 s, recharge 30 s. Pas à dos de monture ni avec des élytres. "
+                      "Recette apprise en battant le Drake de Vesh : membranes aux quatre coins, deux cristaux et le dard au milieu.",
+                      "Vesh Mantle: right-click to leap forward and up; Slow Falling 6 s and Speed I 5 s, 30 s recharge. Not while riding nor with elytra. "
+                      "Recipe learnt by defeating the Drake of Vesh: membranes at the four corners, two crystals and the stinger in the middle."),
+})
+
 FAUNA_LOOT = {
     "fauchecendre": [("minecraft:leather", 1, 3), ("minecraft:bone", 1, 2), ("behemothmoon:viande_de_tusker", 1, 2)],
     "charognard_ecarlate": [("minecraft:feather", 1, 3), ("minecraft:bone", 0, 1)],
     "detritivore_volcanique": [("minecraft:bone_meal", 1, 3)],
-    "drake_de_vesh": [("minecraft:bone", 4, 8), ("behemothmoon:raw_sanguinite", 2, 4), ("behemothmoon:sanguinite_nugget", 4, 8), ("behemothmoon:ecaille_de_vesh", 2, 4)],
     "prionosuchus_des_greves": [("minecraft:leather", 1, 3), ("behemothmoon:viande_de_tusker", 0, 2)],
     "mosasaure_des_gouffres": [("minecraft:bone", 3, 6), ("behemothmoon:raw_sanguinite", 1, 2)],
     "tarantule_des_failles": [("minecraft:string", 2, 4), ("minecraft:spider_eye", 0, 2)],

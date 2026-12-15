@@ -484,8 +484,8 @@ public final class BMCommand {
                             Component.translatable("chat.coordinates.tooltip"))));
             String state = "unknown";
             if (level.hasChunkAt(nest)) {
-                boolean alive = !level.getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class,
-                        new net.minecraft.world.phys.AABB(nest).inflate(96.0, 48.0, 96.0), e -> e.baseSpecies().id.equals("drake_de_vesh")).isEmpty();
+                boolean alive = !level.getEntitiesOfClass(fr.behemoon.syrkha.Syrkha.class,
+                        new net.minecraft.world.phys.AABB(nest).inflate(96.0, 48.0, 96.0), e -> e.isAlive()).isEmpty();
                 state = alive ? "home" : "away";
             }
             String st = state;

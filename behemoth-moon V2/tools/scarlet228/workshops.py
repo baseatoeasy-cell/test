@@ -108,6 +108,25 @@ for _ in range(18):
 salt.save(os.path.join(T, "ecarlate_sel_ecarlate.png"))
 
 
+def wrap(uv):
+    """A part sticking out of the block: its UVs moved back into the texture by whole tiles (never squashed flat)."""
+    uv = list(uv)
+    for i in (0, 1):
+        a, b = uv[i], uv[i + 2]
+        lo, hi = min(a, b), max(a, b)
+        if hi - lo >= 16:
+            uv[i], uv[i + 2] = 0, 16
+            continue
+        while lo < 0:
+            lo, hi, a, b = lo + 16, hi + 16, a + 16, b + 16
+        while hi > 16:
+            lo, hi, a, b = lo - 16, hi - 16, a - 16, b - 16
+        if lo < 0:  # straddles a tile edge: the whole span from 0
+            a, b = (0, hi - lo) if a <= b else (hi - lo, 0)
+        uv[i], uv[i + 2] = a, b
+    return uv
+
+
 def face(tex, f, t, d, cull=None):
     x0, y0, z0 = f
     x1, y1, z1 = t
@@ -117,7 +136,7 @@ def face(tex, f, t, d, cull=None):
         uv = [z0, 16 - y1, z1, 16 - y0]
     else:
         uv = [x0, z0, x1, z1]
-    o = {"texture": tex, "uv": [max(0, min(16, v)) for v in uv]}
+    o = {"texture": tex, "uv": wrap(uv)}
     if cull:
         o["cullface"] = cull
     return o

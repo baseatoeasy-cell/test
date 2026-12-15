@@ -248,14 +248,7 @@ SPECIES = {
         behavior={"persistent": True, "detritivore": True,
                   "actions": [{"seq": ["detritivore.fouille"], "weight": 3}, {"seq": ["detritivore.repos*"], "hold": [3, 8], "weight": 2}]},
         sheet="Detritivore volcanique V01: under the scorched slabs and around the volcanic sites; digs through the remains; buries itself when in danger, only its eyes showing"),
-    "drake_de_vesh": dict(
-        glb="scarlet/terres/Bestiaire/Drake/GLB/Drake-de-Vesh-v03.glb",
-        width=5.0, height=4.8, health=700, speed=0.25, attack=28, armor=16, toughness=8, knockback_resistance=0.95, xp=[150, 200],
-        category="monster", yaw=-90, fire_immune=True,
-        idle="vesh.repos", walk="vesh.repos", walk_speed=1.0, author="drake",
-        tracks={c + "@gueule": ("node", c, "jaw", "head") for c in ["vesh.combat.souffle_sol", "vesh.combat.souffle_air", "vesh.combat.boule"]},
-        behavior={"persistent": True, "drake": True, "no_suffocation": True, "detect": 48, "follow": 64, "ground_shadow": True},
-        sheet="Drake de Vesh V03: nest on a peak, wingspan about 27 blocks; bite at 0.79 s, tail 0.85 s, fireball out at 0.80 s, breath 0.56-1.61 s (about 22 blocks), dive impact at 1.542 s"),
+    # "drake_de_vesh": removed in v2.30.0 (Alexandre, 15/12): the Drake de Vesh is Syrkha now (fr.behemoon.syrkha, GeckoLib)
     "lava_golem": dict(
         glb="scarlet/grottes/Behemoon-Grottes-Ecarlates-Claude/Mobs/Lava-Golem/Lava-Golem.glb",
         width=2.2, height=2.5, health=300, speed=0.25, attack=16, armor=18, toughness=6, knockback_resistance=1.0, xp=[40, 60],

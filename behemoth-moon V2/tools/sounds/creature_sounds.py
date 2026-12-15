@@ -315,21 +315,7 @@ KINDS = {
         "hurt": ("Détritivore blessé", "Detritivore hurts", ev("entity.silverfish.hurt", 1.0, 0.7)),
         "death": ("Détritivore meurt", "Detritivore dies", ev("entity.silverfish.death", 1.0, 0.7)),
     },
-    "drake_de_vesh": {
-        "ambient": ("Drake de Vesh gronde", "Drake of Vesh growls", own("mob/drake_de_vesh/grognement", volume=0.8, att=48)),
-        "growl": ("Drake de Vesh gronde", "Drake of Vesh growls", own("mob/drake_de_vesh/grognement", volume=1.0, att=64)),
-        "wings": ("Battement d'ailes du Drake", "Drake wingbeat", own("mob/drake_de_vesh/battement", volume=1.0, att=64)),
-        "bite": ("Morsure du Drake", "Drake bites", own("mob/drake_de_vesh/morsure", volume=1.0, att=32)),
-        "tail": ("Queue du Drake", "Drake's tail", own("mob/drake_de_vesh/queue", volume=1.0, att=32)),
-        "tail_hit": ("Coup de queue", "Tail strike", own("mob/drake_de_vesh/impact_queue", volume=1.0, att=32)),
-        "fireball": ("Boule de feu", "Fireball", own("mob/drake_de_vesh/boule_depart", volume=1.0, att=48)),
-        "dive": ("Le Drake plonge", "The Drake dives", own("mob/drake_de_vesh/chasse_plongeon", volume=1.0, att=64)),
-        "dive_hit": ("Le sol tremble", "The ground shakes", own("mob/drake_de_vesh/chasse_impact", volume=1.0, att=64)),
-        "breath": ("Souffle de feu", "Fire breath", own("mob/drake_de_vesh/souffle", volume=1.0, att=48)),
-        "breath_end": ("Fumée", "Smoke", own("mob/drake_de_vesh/fin_souffle", volume=0.8, att=32)),
-        "hurt": ("Drake blessé", "Drake hurts", ev("entity.ender_dragon.hurt", 1.0, 0.8)),
-        "death": ("Drake meurt", "Drake dies", ev("entity.ravager.death", 1.5, 0.5)),
-    },
+
     "lava_golem": {
         "ambient": ("Lave qui couve", "Smouldering lava", ev("block.lava.ambient", 0.5, 0.7)),
         "wake": ("Le Lava Golem se réveille", "Lava Golem wakes", own("mob/lava_golem/reveil", volume=1.0, att=32)),

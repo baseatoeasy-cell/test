@@ -114,60 +114,6 @@
           ]
         }
       ]
-    },
-    {
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:empty",
-          "weight": 6
-        },
-        {
-          "type": "minecraft:item",
-          "name": "behemothmoon:sanguinite_sword",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.3,
-                "max": 0.7
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "behemothmoon:sanguinite_helmet",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.3,
-                "max": 0.7
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "behemothmoon:sanguinite_chestplate",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.3,
-                "max": 0.7
-              }
-            }
-          ]
-        }
-      ]
     }
   ]
 }

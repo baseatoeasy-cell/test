@@ -26,6 +26,10 @@ public final class ModCreativeTabs {
                 RegolithFarm.ITEMS.getEntries().forEach(item -> output.accept(item.get())); // v2.23.0
                 ScarletFarm.ITEMS.getEntries().forEach(item -> output.accept(item.get())); // v2.25.0
                 CampFarm.ITEMS.getEntries().forEach(item -> output.accept(item.get())); // v2.29.0
+                for (var item : java.util.List.of(fr.behemoon.syrkha.SyrkhaModule.EGG, fr.behemoon.syrkha.SyrkhaModule.MEMBRANE, fr.behemoon.syrkha.SyrkhaModule.CRYSTAL,
+                        fr.behemoon.syrkha.SyrkhaModule.STINGER, fr.behemoon.syrkha.SyrkhaModule.MANTLE)) {
+                    output.accept(item.get()); // v2.30.0: the Drake de Vesh (Syrkha)
+                }
                 MoonSets.TAB.forEach(item -> output.accept(item.get())); // v2.12.0: stones, ores, woods, tools, armours
                 for (RegistryObject<Enchantment> enchantment : ModEnchantments.all()) {
                     for (int level = 1; level <= enchantment.get().getMaxLevel(); level++) {

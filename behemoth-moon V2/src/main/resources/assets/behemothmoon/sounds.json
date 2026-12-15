@@ -3558,149 +3558,6 @@
       }
     ]
   },
-  "creature.drake_de_vesh.ambient": {
-    "subtitle": "subtitles.behemothmoon.creature.drake_de_vesh.ambient",
-    "sounds": [
-      {
-        "name": "behemothmoon:mob/drake_de_vesh/grognement",
-        "volume": 0.8,
-        "pitch": 1.0,
-        "attenuation_distance": 48
-      }
-    ]
-  },
-  "creature.drake_de_vesh.growl": {
-    "subtitle": "subtitles.behemothmoon.creature.drake_de_vesh.growl",
-    "sounds": [
-      {
-        "name": "behemothmoon:mob/drake_de_vesh/grognement",
-        "volume": 1.0,
-        "pitch": 1.0,
-        "attenuation_distance": 64
-      }
-    ]
-  },
-  "creature.drake_de_vesh.wings": {
-    "subtitle": "subtitles.behemothmoon.creature.drake_de_vesh.wings",
-    "sounds": [
-      {
-        "name": "behemothmoon:mob/drake_de_vesh/battement",
-        "volume": 1.0,
-        "pitch": 1.0,
-        "attenuation_distance": 64
-      }
-    ]
-  },
-  "creature.drake_de_vesh.bite": {
-    "subtitle": "subtitles.behemothmoon.creature.drake_de_vesh.bite",
-    "sounds": [
-      {
-        "name": "behemothmoon:mob/drake_de_vesh/morsure",
-        "volume": 1.0,
-        "pitch": 1.0,
-        "attenuation_distance": 32
-      }
-    ]
-  },
-  "creature.drake_de_vesh.tail": {
-    "subtitle": "subtitles.behemothmoon.creature.drake_de_vesh.tail",
-    "sounds": [
-      {
-        "name": "behemothmoon:mob/drake_de_vesh/queue",
-        "volume": 1.0,
-        "pitch": 1.0,
-        "attenuation_distance": 32
-      }
-    ]
-  },
-  "creature.drake_de_vesh.tail_hit": {
-    "subtitle": "subtitles.behemothmoon.creature.drake_de_vesh.tail_hit",
-    "sounds": [
-      {
-        "name": "behemothmoon:mob/drake_de_vesh/impact_queue",
-        "volume": 1.0,
-        "pitch": 1.0,
-        "attenuation_distance": 32
-      }
-    ]
-  },
-  "creature.drake_de_vesh.fireball": {
-    "subtitle": "subtitles.behemothmoon.creature.drake_de_vesh.fireball",
-    "sounds": [
-      {
-        "name": "behemothmoon:mob/drake_de_vesh/boule_depart",
-        "volume": 1.0,
-        "pitch": 1.0,
-        "attenuation_distance": 48
-      }
-    ]
-  },
-  "creature.drake_de_vesh.dive": {
-    "subtitle": "subtitles.behemothmoon.creature.drake_de_vesh.dive",
-    "sounds": [
-      {
-        "name": "behemothmoon:mob/drake_de_vesh/chasse_plongeon",
-        "volume": 1.0,
-        "pitch": 1.0,
-        "attenuation_distance": 64
-      }
-    ]
-  },
-  "creature.drake_de_vesh.dive_hit": {
-    "subtitle": "subtitles.behemothmoon.creature.drake_de_vesh.dive_hit",
-    "sounds": [
-      {
-        "name": "behemothmoon:mob/drake_de_vesh/chasse_impact",
-        "volume": 1.0,
-        "pitch": 1.0,
-        "attenuation_distance": 64
-      }
-    ]
-  },
-  "creature.drake_de_vesh.breath": {
-    "subtitle": "subtitles.behemothmoon.creature.drake_de_vesh.breath",
-    "sounds": [
-      {
-        "name": "behemothmoon:mob/drake_de_vesh/souffle",
-        "volume": 1.0,
-        "pitch": 1.0,
-        "attenuation_distance": 48
-      }
-    ]
-  },
-  "creature.drake_de_vesh.breath_end": {
-    "subtitle": "subtitles.behemothmoon.creature.drake_de_vesh.breath_end",
-    "sounds": [
-      {
-        "name": "behemothmoon:mob/drake_de_vesh/fin_souffle",
-        "volume": 0.8,
-        "pitch": 1.0,
-        "attenuation_distance": 32
-      }
-    ]
-  },
-  "creature.drake_de_vesh.hurt": {
-    "subtitle": "subtitles.behemothmoon.creature.drake_de_vesh.hurt",
-    "sounds": [
-      {
-        "name": "minecraft:entity.ender_dragon.hurt",
-        "type": "event",
-        "volume": 1.0,
-        "pitch": 0.8
-      }
-    ]
-  },
-  "creature.drake_de_vesh.death": {
-    "subtitle": "subtitles.behemothmoon.creature.drake_de_vesh.death",
-    "sounds": [
-      {
-        "name": "minecraft:entity.ravager.death",
-        "type": "event",
-        "volume": 1.5,
-        "pitch": 0.5
-      }
-    ]
-  },
   "creature.lava_golem.ambient": {
     "subtitle": "subtitles.behemothmoon.creature.lava_golem.ambient",
     "sounds": [
@@ -5017,5 +4874,167 @@
         "attenuation_distance": 64
       }
     ]
+  },
+  "syrkha.cry": {
+    "sounds": [
+      {
+        "name": "behemothmoon:syrkha/cry",
+        "attenuation_distance": 31
+      }
+    ],
+    "subtitle": "subtitles.behemothmoon.syrkha.cry"
+  },
+  "syrkha.growl": {
+    "sounds": [
+      {
+        "name": "behemothmoon:syrkha/growl",
+        "attenuation_distance": 20
+      }
+    ],
+    "subtitle": "subtitles.behemothmoon.syrkha.growl"
+  },
+  "syrkha.death": {
+    "sounds": [
+      {
+        "name": "behemothmoon:syrkha/death",
+        "attenuation_distance": 31
+      }
+    ],
+    "subtitle": "subtitles.behemothmoon.syrkha.death"
+  },
+  "syrkha.wake": {
+    "sounds": [
+      {
+        "name": "behemothmoon:syrkha/wake",
+        "attenuation_distance": 20
+      }
+    ],
+    "subtitle": "subtitles.behemothmoon.syrkha.wake"
+  },
+  "syrkha.sleep": {
+    "sounds": [
+      {
+        "name": "behemothmoon:syrkha/sleep",
+        "attenuation_distance": 20
+      }
+    ],
+    "subtitle": "subtitles.behemothmoon.syrkha.sleep"
+  },
+  "syrkha.listen": {
+    "sounds": [
+      {
+        "name": "behemothmoon:syrkha/listen",
+        "attenuation_distance": 20
+      }
+    ],
+    "subtitle": "subtitles.behemothmoon.syrkha.listen"
+  },
+  "syrkha.wing": {
+    "sounds": [
+      {
+        "name": "behemothmoon:syrkha/wing",
+        "attenuation_distance": 20
+      }
+    ],
+    "subtitle": "subtitles.behemothmoon.syrkha.wing"
+  },
+  "syrkha.step": {
+    "sounds": [
+      {
+        "name": "behemothmoon:syrkha/step",
+        "attenuation_distance": 20
+      }
+    ],
+    "subtitle": "subtitles.behemothmoon.syrkha.step"
+  },
+  "syrkha.bite": {
+    "sounds": [
+      {
+        "name": "behemothmoon:syrkha/bite",
+        "attenuation_distance": 20
+      }
+    ],
+    "subtitle": "subtitles.behemothmoon.syrkha.bite"
+  },
+  "syrkha.sting": {
+    "sounds": [
+      {
+        "name": "behemothmoon:syrkha/sting",
+        "attenuation_distance": 20
+      }
+    ],
+    "subtitle": "subtitles.behemothmoon.syrkha.sting"
+  },
+  "syrkha.gust": {
+    "sounds": [
+      {
+        "name": "behemothmoon:syrkha/gust",
+        "attenuation_distance": 20
+      }
+    ],
+    "subtitle": "subtitles.behemothmoon.syrkha.gust"
+  },
+  "syrkha.swoop": {
+    "sounds": [
+      {
+        "name": "behemothmoon:syrkha/swoop",
+        "attenuation_distance": 31
+      }
+    ],
+    "subtitle": "subtitles.behemothmoon.syrkha.swoop"
+  },
+  "syrkha.land": {
+    "sounds": [
+      {
+        "name": "behemothmoon:syrkha/land",
+        "attenuation_distance": 20
+      }
+    ],
+    "subtitle": "subtitles.behemothmoon.syrkha.land"
+  },
+  "syrkha.inhale": {
+    "sounds": [
+      {
+        "name": "behemothmoon:syrkha/inhale",
+        "attenuation_distance": 20
+      }
+    ],
+    "subtitle": "subtitles.behemothmoon.syrkha.inhale"
+  },
+  "syrkha.fire": {
+    "sounds": [
+      {
+        "name": "behemothmoon:syrkha/fire",
+        "attenuation_distance": 20
+      }
+    ],
+    "subtitle": "subtitles.behemothmoon.syrkha.fire"
+  },
+  "syrkha.launch": {
+    "sounds": [
+      {
+        "name": "behemothmoon:syrkha/launch",
+        "attenuation_distance": 20
+      }
+    ],
+    "subtitle": "subtitles.behemothmoon.syrkha.launch"
+  },
+  "syrkha.burst": {
+    "sounds": [
+      {
+        "name": "behemothmoon:syrkha/burst",
+        "attenuation_distance": 31
+      }
+    ],
+    "subtitle": "subtitles.behemothmoon.syrkha.burst"
+  },
+  "syrkha.mantle": {
+    "sounds": [
+      {
+        "name": "behemothmoon:syrkha/mantle",
+        "attenuation_distance": 20
+      }
+    ],
+    "subtitle": "subtitles.behemothmoon.syrkha.mantle"
   }
 }

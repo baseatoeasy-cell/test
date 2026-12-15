@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "M M",
+    "CDC",
+    "M M"
+  ],
+  "key": {
+    "M": {
+      "item": "behemothmoon:syrkha_membrane"
+    },
+    "C": {
+      "item": "behemothmoon:syrkha_crystal"
+    },
+    "D": {
+      "item": "behemothmoon:syrkha_stinger"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:syrkha_mantle"
+  }
+}

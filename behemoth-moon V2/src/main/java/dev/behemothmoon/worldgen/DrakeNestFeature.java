@@ -158,11 +158,14 @@ public class DrakeNestFeature extends Feature<NoneFeatureConfiguration> {
             return;
         }
         try {
-            var type = dev.behemothmoon.registry.ModCreatures.TYPES.get("drake_de_vesh").get();
-            dev.behemothmoon.creature.BehemoonCreature d = type.create(level.getLevel());
+            // v2.30.0 - the Drake de Vesh is Syrkha now (Alexandre, 15/12): asleep on the bed, the nest as her home
+            var d = fr.behemoon.syrkha.SyrkhaModule.DRAGON.get().create(level.getLevel());
             if (d != null) {
                 d.moveTo(c.getX() + 0.5, c.getY(), c.getZ() + 0.5, random.nextFloat() * 360.0F, 0.0F);
-                d.home = c;
+                net.minecraft.nbt.CompoundTag t = new net.minecraft.nbt.CompoundTag();
+                t.putLong("SyrkhaNest", c.asLong());
+                t.putBoolean("SyrkhaAsleep", true);
+                d.readAdditionalSaveData(t);
                 d.setPersistenceRequired();
                 d.finalizeSpawn(level, level.getCurrentDifficultyAt(c), net.minecraft.world.entity.MobSpawnType.STRUCTURE, null, null);
                 level.addFreshEntityWithPassengers(d);

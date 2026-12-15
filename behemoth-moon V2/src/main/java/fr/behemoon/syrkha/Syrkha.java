@@ -1,0 +1,563 @@
+package fr.behemoon.syrkha;
+
+import java.util.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.syncher.*;
+import net.minecraft.server.level.*;
+import net.minecraft.sounds.*;
+import net.minecraft.util.Mth;
+import net.minecraft.world.*;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.*;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.*;
+import net.minecraft.world.entity.decoration.ArmorStand;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.*;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.*;
+import org.joml.Vector3f;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.core.animation.*;
+import software.bernie.geckolib.util.GeckoLibUtil;
+import static fr.behemoon.syrkha.Act.*;
+
+public final class Syrkha extends PathfinderMob implements GeoEntity {
+    private static final EntityDataAccessor<Integer> MOTION=SynchedEntityData.defineId(Syrkha.class,EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Long> START=SynchedEntityData.defineId(Syrkha.class,EntityDataSerializers.LONG);
+    private static final EntityDataAccessor<Vector3f> GOAL=SynchedEntityData.defineId(Syrkha.class,EntityDataSerializers.VECTOR3);
+    private static final Act[] ACTS=Act.values();
+    private final AnimatableInstanceCache cache=GeckoLibUtil.createInstanceCache(this);
+    private final ServerBossEvent bar=new ServerBossEvent(getDisplayName(),BossEvent.BossBarColor.RED,BossEvent.BossBarOverlay.NOTCHED_10);
+    private final EnumMap<Act,Integer> cooldown=new EnumMap<>(Act.class);
+    private final Set<UUID> struck=new HashSet<>();
+    private final StrikeZone[] zones=new StrikeZone[6];
+    private BlockPos nest;
+    private Vec3 destination, impact=Vec3.ZERO, aim=Vec3.ZERO, planned=Vec3.ZERO, velocity=Vec3.ZERO;
+    private int rest=840, slumber=720, rearm, airborne, lost, wayTime, provoked, stuck, nextFlight=260;
+    private boolean returning, aerial;
+    private int turnSign, orbitTicks;
+    private Vec3 runIn=Vec3.ZERO;
+    private Act previous;
+    private int stage=1;
+
+    public Syrkha(EntityType<? extends Syrkha> type,Level level) {
+        super(type,level);
+        xpReward=850;
+        setPersistenceRequired();
+        setMaxUpStep(1.27f);
+    }
+    static AttributeSupplier.Builder attributes() {
+        return Mob.createMobAttributes().add(Attributes.MAX_HEALTH,360)
+            .add(Attributes.ARMOR,12).add(Attributes.ARMOR_TOUGHNESS,4)
+            .add(Attributes.ATTACK_DAMAGE,16).add(Attributes.MOVEMENT_SPEED,.31)
+            .add(Attributes.FOLLOW_RANGE,72).add(Attributes.KNOCKBACK_RESISTANCE,.68);
+    }
+    @Override protected void defineSynchedData() {
+        super.defineSynchedData();
+        entityData.define(MOTION,0);entityData.define(START,0L);entityData.define(GOAL,new Vector3f());
+    }
+    Act action(){return ACTS[entityData.get(MOTION)];}
+    int time(){return (int)Math.max(0,Math.min(10000000L,level().getGameTime()-entityData.get(START)));}
+    Vec3 point(int slot,float partial) {
+        return getPosition(partial).add(action().point(slot,time()+partial,Mth.rotLerp(partial,yBodyRotO,yBodyRot)));
+    }
+    Vec3 end(float partial) {
+        Vector3f vec=entityData.get(GOAL);
+        return getPosition(partial).add(vec.x,vec.y,vec.z);
+    }
+    private void endpoint(Vec3 target) {entityData.set(GOAL,target.subtract(position()).toVector3f());}
+    private void change(Act next) {
+        if (next==action()) return;
+        int offset=next==WAKE && action()==LIE?Math.min(32,(int)((1-time()/(double)LIE.length)*32)):0;
+        entityData.set(MOTION,next.ordinal());
+        entityData.set(START,level().getGameTime()-Math.max(0,offset));
+        struck.clear();
+        if (getTarget()!=null) aim=getTarget().getBoundingBox().getCenter();
+        if(next==SWOOP){impact=aim;runIn=position();endpoint(aim);}
+        switch(next) {
+            case WAKE -> sound("wake",2);
+            case WATCH -> sound("listen",.93f);
+            case CRY -> sound("cry",2.72f);
+            case TAKEOFF -> {sound("wing",2.4f);airborne=0;orbitTicks=0;turnSign=random.nextBoolean()?1:-1;velocity=Vec3.ZERO;}
+            case FIRE,VOLLEY -> {sound("inhale",2); endpoint(point(0,1));}
+            case GUST -> sound("wing",1.85f);
+            case SWOOP -> sound("swoop",2.83f);
+            case LAND -> sound("wing",2.5f);
+            case SLEEP -> {slumber=560+random.nextInt(521);sound("sleep",1.3f);}
+            default -> {}
+        }
+    }
+    @Override public AnimatableInstanceCache getAnimatableInstanceCache(){return cache;}
+    @Override public void registerControllers(AnimatableManager.ControllerRegistrar reg) {
+        reg.add(new AnimationController<Syrkha>(this,"body",3,state->{
+            Act a=action();
+            state.getController().transitionLength(a.loop?4:2);
+            return state.setAndContinue(a.animation);
+        }) {
+            // Recover the server phase after a late tracking start or a client-side cull.
+            @Override protected double adjustTick(double tick) {
+                double local=super.adjustTick(tick);
+                if(getAnimationState()!=State.RUNNING)return local;
+                Act clip=Syrkha.this.action();
+                double age=Syrkha.this.time()+tick-Math.floor(tick);
+                return clip.loop?age%clip.length:Math.min(clip.length-.001,age);
+            }
+        });
+    }
+    @Override public void startSeenByPlayer(ServerPlayer player){super.startSeenByPlayer(player);bar.addPlayer(player);}
+    @Override public void stopSeenByPlayer(ServerPlayer player){super.stopSeenByPlayer(player);bar.removePlayer(player);}
+    @Override protected SoundEvent getHurtSound(DamageSource s){return SyrkhaModule.SOUNDS.get("growl").get();}
+    @Override protected SoundEvent getDeathSound(){return SyrkhaModule.SOUNDS.get("death").get();}
+    @Override protected float getSoundVolume(){return 1.65f;}
+    @Override public boolean causeFallDamage(float h,float m,DamageSource source){return false;}
+    @Override public EntityDimensions getDimensions(Pose pose) {
+        if(entityData!=null && entityData.get(MOTION)==SLEEP.ordinal())return EntityDimensions.scalable(3.2f,2.1f);
+        return super.getDimensions(pose);
+    }
+    @Override public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
+        super.onSyncedDataUpdated(key);
+        if(MOTION.equals(key))refreshDimensions();
+    }
+    @Override public boolean isPushable(){return false;}
+    @Override public boolean isPushedByFluid(){return false;}
+    @Override public boolean removeWhenFarAway(double d){return false;}
+    @Override public AABB getBoundingBoxForCulling(){return getBoundingBox().inflate(27);}
+    @Override public void addAdditionalSaveData(CompoundTag n) {
+        super.addAdditionalSaveData(n);
+        if(nest!=null)n.putLong("SyrkhaNest",nest.asLong());
+        n.putBoolean("SyrkhaAsleep",action()==SLEEP||action()==LIE);
+        n.putBoolean("SyrkhaAir",aerial);n.putInt("SyrkhaStage",stage);
+        n.putInt("SyrkhaRest",rest);n.putInt("SyrkhaSlumber",slumber);
+        n.putBoolean("SyrkhaReturn",returning);
+    }
+    @Override public void readAdditionalSaveData(CompoundTag n) {
+        super.readAdditionalSaveData(n);
+        nest=n.contains("SyrkhaNest")?BlockPos.of(n.getLong("SyrkhaNest")):null;
+        stage=Mth.clamp(n.getInt("SyrkhaStage"),1,3);
+        if(n.contains("SyrkhaRest"))rest=n.getInt("SyrkhaRest");
+        if(n.contains("SyrkhaSlumber"))slumber=n.getInt("SyrkhaSlumber");
+        returning=n.getBoolean("SyrkhaReturn");aerial=n.getBoolean("SyrkhaAir");turnSign=(getId()&1)==0?1:-1;
+        // Never replay an interrupted hit or a projectile on chunk load.
+        entityData.set(MOTION,(isDeadOrDying()?DEATH:aerial?FLIGHT:n.getBoolean("SyrkhaAsleep")?SLEEP:IDLE).ordinal());
+        entityData.set(START,level().getGameTime());rearm=35;
+    }
+    @Override public boolean hurt(DamageSource hit,float amount) {
+        if (hit.getEntity()==this || hit.getEntity() instanceof Syrkha) return false;
+        boolean ok=super.hurt(hit,amount);
+        if(ok && isAlive() && !level().isClientSide) {
+            if(hit.getEntity() instanceof LivingEntity e && edible(e)){setTarget(e);provoked=140;if(flat(position(),home())<76 && rest>0)returning=false;}
+            if(action()==SLEEP || action()==LIE)change(WAKE);
+        }
+        return ok;
+    }
+    @Override public void die(DamageSource source) {
+        super.die(source);
+        if(!level().isClientSide && isDeadOrDying()){change(DEATH);bar.removeAllPlayers();clearZones();aerial=false;setNoGravity(false);}
+    }
+    @Override protected void tickDeath() {
+        if(deathTime<77)deathTime++;
+        else super.tickDeath();
+    }
+    @Override public void remove(RemovalReason why) {
+        if(!level().isClientSide){bar.removeAllPlayers();clearZones();}
+        super.remove(why);
+    }
+    private void clearZones() {
+        for(StrikeZone z:zones)if(z!=null&&!z.isRemoved())z.discard();
+    }
+    private void placeZones() {
+        Vec3[] p={point(0,1).lerp(point(1,1),.45),point(1,1).lerp(point(5,1),.34),
+            point(1,1).lerp(point(5,1),.67),point(2,1),point(3,1),point(4,1)};
+        for(int i=0;i<p.length;i++){
+            if(!level().hasChunkAt(BlockPos.containing(p[i]))){
+                if(zones[i]!=null)zones[i].discard();
+                zones[i]=null;
+                continue;
+            }
+            StrikeZone z=zones[i];
+            if(z==null||z.isRemoved()) {
+                z=new StrikeZone(SyrkhaModule.PART.get(),level());
+                z.attach(this,i);z.setPos(p[i].add(0,-.8,0));
+                if(level().addFreshEntity(z))zones[i]=z;
+            }else z.setPos(p[i].add(0,-.8,0));
+        }
+    }
+    private void sound(String key,float v) {
+        if(!isSilent())level().playSound(null,getX(),getY()+2.65,getZ(),SyrkhaModule.SOUNDS.get(key).get(),SoundSource.HOSTILE,v,.95f+random.nextFloat()*.1f);
+    }
+    private Vec3 home(){return nest==null?position():Vec3.atBottomCenterOf(nest);}
+    static double flat(Vec3 a,Vec3 b){return Math.hypot(a.x-b.x,a.z-b.z);}
+    boolean edible(LivingEntity e) {
+        if(e==null||!e.isAlive()||e.level()!=level()||e instanceof Syrkha||e instanceof ArmorStand
+            ||e.isInvulnerable()||e.isSpectator()||e.getType().is(SyrkhaModule.EXEMPT)||isAlliedTo(e))return false;
+        if(level().getDifficulty()==Difficulty.PEACEFUL || (e instanceof Player p && p.isCreative()))return false;
+        return true;
+    }
+    private boolean visible(Vec3 from,Vec3 to){return clip(from,to).distanceToSqr(to)<.09;}
+    private Vec3 clip(Vec3 a,Vec3 b) {
+        return level().clip(new ClipContext(a,b,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,this)).getLocation();
+    }
+    private void hunt(boolean sleeping) {
+        if(level().getDifficulty()==Difficulty.PEACEFUL || returning){setTarget(null);return;}
+        LivingEntity victim=getTarget();
+        if(!edible(victim)||flat(victim.position(),home())>91||distanceTo(victim)>98||lost>70) {
+            setTarget(null);lost=0;
+        }
+        if(getTarget()!=null) {
+            if(tickCount%10==0)lost=visible(point(1,1),getTarget().getEyePosition())?0:lost+10;
+            return;
+        }
+        if(tickCount%12!=0||returning||level().getDifficulty()==Difficulty.PEACEFUL)return;
+        double radius=sleeping?13:62,score=Double.MAX_VALUE;
+        List<LivingEntity> candidates=level().getEntitiesOfClass(LivingEntity.class,getBoundingBox().inflate(radius,52,radius),this::edible);
+        for(LivingEntity e:candidates){
+            double d=distanceTo(e);
+            if(d>(sleeping&&e.isShiftKeyDown()?6.5:radius)||flat(e.position(),home())>84)continue;
+            double s=d*(e instanceof Player?.72:1);
+            if(s<score && visible(point(1,1),e.getEyePosition())){score=s;setTarget(e);}
+        }
+    }
+    private float yawTo(Vec3 point){
+        return (float)Math.toDegrees(Math.atan2(getX()-point.x,point.z-getZ()));
+    }
+    private Vec3 facing(){return Vec3.directionFromRotation(0,getYRot());}
+    private void face(Vec3 dest,float speed) {
+        setYRot(Mth.approachDegrees(getYRot(),yawTo(dest),speed));
+        yHeadRot=yBodyRot=getYRot();
+    }
+    private void fullStop(){planned=Vec3.ZERO;velocity=Vec3.ZERO;}
+    @Override public void travel(Vec3 input) {
+        if(!isEffectiveAi() || !isAlive()){super.travel(input);return;}
+        Vec3 step=planned;
+        if(aerial)fallDistance=0;
+        if(!aerial) {
+            double vy=onGround()?-.09:Math.max(-1.22,getDeltaMovement().y-.08);
+            step=new Vec3(step.x,vy,step.z);
+        }
+        if(!level().hasChunkAt(BlockPos.containing(position().add(step.scale(4))))) {
+            step=Vec3.ZERO;
+            returning=true;
+        }
+        setDeltaMovement(step);
+        move(MoverType.SELF,step);
+        if(!aerial)setDeltaMovement(0,onGround()?0:step.y,0);
+        else setDeltaMovement(Vec3.ZERO);
+        calculateEntityAnimation(aerial);
+    }
+    @Override public void tick(){
+        super.tick();
+        if(!level().isClientSide && isAlive()) {
+            yBodyRot=yHeadRot=getYRot();
+            placeZones();
+        }
+    }
+    @Override protected void customServerAiStep(){
+        super.customServerAiStep();
+        if(nest==null){nest=blockPosition();entityData.set(START,level().getGameTime());}
+        if(isNoGravity()!=aerial)setNoGravity(aerial);
+        bar.setProgress(Mth.clamp(getHealth()/getMaxHealth(),0,1));
+        bar.setVisible(getTarget()!=null||provoked>0||action()==CRY);
+        cooldown.replaceAll((a,t)->Math.max(0,t-1));
+        planned=Vec3.ZERO;
+        if(rearm>0)rearm--;
+        if(provoked>0)provoked--;
+        if(nextFlight>0)nextFlight--;
+        Act a=action();
+        int t=time();
+        if(flat(position(),home())>92)returning=true;
+        hunt(a==SLEEP||a==LIE);
+        if(a==SLEEP){
+            if(getTarget()!=null||--slumber<=0)change(WAKE);
+            else if(t%96==0)sound("sleep",1.3f);
+            return;
+        }
+        if(!a.loop){sequence(a,t);return;}
+        if(aerial){fly(t);return;}
+        int phase=getHealth()<getMaxHealth()*.30f?3:getHealth()<getMaxHealth()*.65f?2:1;
+        if(phase>stage){stage=phase;change(CRY);return;}
+        if(getTarget()!=null){combat(getTarget());return;}
+        patrol();
+    }
+
+    private boolean canAscend(){
+        BlockPos top=blockPosition().above(14);
+        return top.getY()<level().getMaxBuildHeight() &&
+            visible(position().add(0,3.8,0),Vec3.atCenterOf(top));
+    }
+    private int surface(Vec3 pos) {
+        BlockPos b=BlockPos.containing(pos);
+        return level().hasChunkAt(b)?level().getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,b.getX(),b.getZ()):nest.getY();
+    }
+    private void patrol() {
+        double range=flat(position(),home());
+        if(--rest<=0||range>43)returning=true;
+        if(returning && range<1.6 && Math.abs(getY()-home().y)<2){
+            returning=false;destination=null;fullStop();
+            if(rest<=0)change(LIE);else change(IDLE);
+            return;
+        }
+        if(!returning && nextFlight==0 && canAscend()){
+            destination=null;change(TAKEOFF);return;
+        }
+        if(returning)destination=home();
+        else if(destination==null || --wayTime<1 || flat(position(),destination)<3) {
+            destination=null;
+            if(action()==WALK){change(WATCH);return;}
+            if(action()==IDLE && time()<32)return;
+            double a=random.nextDouble()*2*Math.PI;
+            double r=14+random.nextInt(16);
+            destination=home().add(Math.cos(a)*r,0,Math.sin(a)*r);wayTime=270;
+        }
+        approach(destination,false);
+    }
+    private void approach(Vec3 target,boolean sprint) {
+        face(target,sprint?7:4.7f);
+        if(Math.abs(Mth.wrapDegrees(yawTo(target)-getYRot()))>43){change(IDLE);return;}
+        Vec3 front=position().add(facing().scale(3));
+        boolean cliff=front.y-surface(front)>3;
+        if(horizontalCollision||isInWater()||isInLava()||cliff||flat(position(),target)<.9)stuck++;else stuck=0;
+        if(stuck>6) {
+            stuck=0;
+            if(canAscend())change(TAKEOFF);
+            else {destination=null;change(WATCH);}
+            return;
+        }
+        if(cliff){change(IDLE);return;}
+        change(sprint?RUN:WALK);planned=facing().scale(sprint?.319:.157);
+        if(time()%(sprint?9:14)==0)sound("step",sprint?1.26f:.89f);
+    }
+
+    private void airStep(Vec3 dest,double speed,double rate){
+        Vec3 delta=dest.subtract(position());
+        Vec3 desired=delta.normalize().scale(Math.min(speed,delta.length()*.34));
+        velocity=velocity.lerp(desired,rate);
+        if(horizontalCollision)velocity=velocity.add(0,.35,0);
+        planned=velocity;
+    }
+    private void fly(int t){
+        ++airborne;
+        LivingEntity victim=getTarget();
+        if(airborne>245 || (victim==null && --rest<=0))returning=true;
+        if(returning){
+            if(action()!=FLIGHT)change(FLIGHT);
+            double distance=flat(position(),home());
+            if(distance<2.8 && getY()<home().y+19) {
+                fullStop();runIn=position();change(LAND);return;
+            }
+            if(distance>=2.8)face(home(),6.2f);
+            airStep(home().add(0,distance>14?16:11,0),1.08,.24);
+            if(time()%26==5)sound("wing",2.32f);
+            return;
+        }
+        if(action()==HOVER){
+            if(victim==null){change(FLIGHT);return;}
+            face(victim.position(),6.5f);
+            double d=flat(position(),victim.position());
+            if(t%24==4)sound("wing",2.27f);
+            if(t>=24) {
+                if(d>6 && d<36 && Math.abs(victim.getY()-getY())<26 &&
+                    visible(position().add(0,2,0),victim.getEyePosition()))attack(SWOOP,195);
+                else change(FLIGHT);
+            }
+            return;
+        }
+        Vec3 goal;
+        if(victim!=null){
+            double d=flat(position(),victim.position());
+            face(victim.position(),5.3f);
+            if(d>=11 && d<29 && ready(SWOOP) && Math.abs(Mth.wrapDegrees(yawTo(victim.position())-getYRot()))<20
+               && getY()>victim.getY()+5 && getY()<victim.getY()+24 && visible(point(1,1),victim.getEyePosition())){
+                fullStop();change(HOVER);return;
+            }
+            if(previous==SWOOP && time()>36){returning=true;return;}
+            goal=d<12?victim.position().subtract(facing().scale(21)):victim.position();
+        }else{
+            double a=turnSign*(++orbitTicks)*.024+getId();
+            goal=home().add(34*Math.sin(a),0,34*Math.cos(a));
+            face(goal,4.6f);
+        }
+        int terrain=Math.max(surface(position().add(facing().scale(8))),surface(goal));
+        airStep(new Vec3(goal.x,Math.min(level().getMaxBuildHeight()-7,Math.max(home().y,terrain)+12+2.2*Math.sin(airborne*.041)),goal.z),.85,.119);
+        if(action()==FLIGHT) {
+            if(t%26==5)sound("wing",2.4f);
+            if(t>=78)change(turnSign<0?BANK_RIGHT:BANK_LEFT);
+        } else if(t>=GLIDE.length)change(FLIGHT);
+    }
+    private boolean ready(Act a) {return cooldown.getOrDefault(a,0)==0 && previous!=a;}
+    private void attack(Act a,int cd) {previous=a;cooldown.put(a,cd);change(a);}
+    private void combat(LivingEntity victim){
+        double d=flat(position(),victim.position());
+        float angle=Math.abs(Mth.wrapDegrees(yawTo(victim.position())-getYRot()));
+        boolean los=visible(point(1,1),victim.getEyePosition());
+        if(rearm==0 && d<=9.4 && angle>94 && ready(STING)){attack(STING,112);return;}
+        face(victim.position(),stage==1?4.7f:6.4f);
+        if(rearm>0||angle>34){change(IDLE);return;}
+        if(nextFlight==0 && (d>39||Math.abs(victim.getY()-getY())>8||stage>=2&&d>21) && canAscend()) {
+            change(TAKEOFF);return;
+        }
+        if(los && d>=16 && d<59 && ready(VOLLEY) && (d>26 || !ready(FIRE) || random.nextInt(4)==0))attack(VOLLEY,145);
+        else if(los && d>=8 && d<29 && ready(FIRE))attack(FIRE,175);
+        else if(los && d<7.9 && d>1.3 && ready(BITE))attack(BITE,62);
+        else if(d<11 && ready(GUST))attack(GUST,149);
+        else if(d>7 || !los)approach(victim.position(),true);
+        else {
+            change(IDLE);
+            if(time()>33)previous=null;
+            if(d<=2.3)planned=facing().scale(-.145);
+        }
+    }
+
+    private void sequence(Act a,int t) {
+        LivingEntity victim=getTarget();
+        if(victim!=null && (a==FIRE && t<14 || a==BITE && t<9 || a==VOLLEY && (t<=11 || t>=18&&t<=25 || t>=32&&t<=39))){
+            face(victim.position(),3.6f);
+            aim=victim.getBoundingBox().getCenter().add(victim.getDeltaMovement().scale(a==VOLLEY?5:1.5));
+        }
+        switch(a) {
+            case LIE -> {if(victim!=null){change(WAKE);return;}}
+            case WATCH -> {if(victim!=null){change(IDLE);return;}}
+            case TAKEOFF -> {
+                if(t==8){aerial=true;setNoGravity(true);runIn=position();sound("wing",2.3f);}
+                if(t>=8)airStep(runIn.add(facing().scale(6)).add(0,13,0),.63,.32);
+            }
+            case BANK_LEFT,BANK_RIGHT -> {
+                airborne++;orbitTicks++;
+                if(t==8||t==32)sound("wing",1.94f);
+                float turn=(a==BANK_LEFT?-1:1)*1.8f;
+                if(victim!=null)face(victim.position(),3.2f);
+                else {setYRot(getYRot()+turn);yBodyRot=yHeadRot=getYRot();}
+                Vec3 lead=position().add(facing().scale(8));
+                airStep(lead.add(0,Math.max(home().y,surface(lead))+12-getY(),0),.81,.22);
+            }
+            case LAND -> {
+                if(aerial) {
+                    Vec3 p=runIn.lerp(home(),Mth.clamp(t/20.,0,1));
+                    planned=p.subtract(position());
+                    if(planned.length()>1.4)planned=planned.normalize().scale(1.4);
+                    if(onGround() || t>20) {
+                        fullStop();aerial=false;setNoGravity(false);sound("land",2.6f);
+                    }
+                }
+            }
+            case SWOOP -> dive(t);
+            case BITE -> {
+                if(t==5)sound("bite",1.75f);
+                if(t>=12 && t<=16) {
+                    Vec3 from=position().add(facing().scale(1.95)).add(0,1.52,0);
+                    line(from,point(0,1).add(0,-.72,0),1.49,16,false);
+                }
+            }
+            case STING -> {
+                if(t==6)sound("sting",2.3f);
+                if(t>=11 && t<=32) {
+                    Vec3 from=position().add(0,1.8,0);
+                    for(int i=2;i<=4;i++) {
+                        Vec3 tip=point(i,1);
+                        line(from,tip,1.42,14,false);
+                        Vec3 prior=position().add(STING.point(i,t-1,getYRot()));
+                        if(prior.distanceToSqr(tip)>1)line(prior,tip,1.42,14,false);
+                        from=tip;
+                    }
+                }
+            }
+            case GUST -> {
+                if(t==8)sound("gust",2.6f);
+                if(t>=16 && t<=34){
+                    Vec3 base=position().add(facing().scale(2.14));
+                    double r=1.5+(t-16)*12./18.;
+                    for(LivingEntity e:around(base,15,4)) {
+                        double dist=flat(base,e.position());
+                        if((Math.abs(dist-r)<1.24||t==16&&dist<1.6)&&e.getY()<base.y+2.35)
+                            hit(e,base.add(0,1.2,0),10,1.45,false);
+                    }
+                }
+            }
+            case FIRE -> {
+                if(t==14)sound("fire",2.7f);
+                if(t>=14 && t<=62) {
+                    Vec3 o=point(0,1);
+                    Vec3 d=aim.subtract(o).normalize().yRot((float)(.27*Math.sin((t-16)*Math.PI*2/42)));
+                    double grow=Mth.clamp((t-14)/6.,0,1);
+                    Vec3 e=visible(position().add(0,2.7,0),o)?clip(o,o.add(d.scale(23*grow))):o;
+                    endpoint(e);
+                    if(t>=18 && t<=58 && (t-18)%10==0 && e.distanceToSqr(o)>.36) {
+                        struck.clear();line(o,e,2.05,6,true);
+                    }
+                }
+            }
+            case VOLLEY -> {
+                if(t==16 || t==30 || t==44) {
+                    Vec3 o=point(0,1);
+                    Vec3 dir=aim.subtract(o).normalize().yRot((float)((t-30)/14.*.084));
+                    if(visible(position().add(0,2.7,0),o) && facing().dot(dir)>.22){
+                        sound("launch",2.35f);
+                        Cinder ball=new Cinder(SyrkhaModule.CINDER.get(),level());
+                        ball.launch(this,o,dir.scale(1.57));
+                        level().addFreshEntity(ball);
+                    }
+                }
+            }
+            default -> {}
+        }
+        if(t<a.length)return;
+        switch(a) {
+            case LIE -> change(SLEEP);
+            case TAKEOFF,SWOOP -> change(FLIGHT);
+            case BANK_LEFT,BANK_RIGHT -> change(GLIDE);
+            case LAND -> {nextFlight=350;returning=false;destination=null;rearm=28;change(IDLE);}
+            case WAKE -> {rest=870+random.nextInt(501);nextFlight=220+random.nextInt(101);rearm=20;change(IDLE);}
+            case WATCH -> change(IDLE);
+            default -> {rearm=stage==1?30:stage==2?25:21;change(IDLE);}
+        }
+    }
+
+    private void dive(int t) {
+        // Commit to one line at the end of the hover. A sprint sideways can avoid it.
+        Vec3 close=aim.add(0,.35,0);
+        Vec3 route=new Vec3(close.x-runIn.x,0,close.z-runIn.z).normalize();
+        if(t<=27) {
+            double u=t/27.;
+            Vec3 path=runIn.lerp(close,u).add(0,1.4*Math.sin(u*Math.PI),0);
+            planned=path.subtract(position());
+            if(planned.length()>1.9)planned=planned.normalize().scale(1.9);
+            velocity=planned;
+        }else airStep(close.add(route.scale(16)).add(0,13,0),1.21,.31);
+        if(t==25) {
+            sound("land",2.1f);
+            impact=new Vec3(getX(),Math.min(getY(),surface(position())+.13),getZ());
+        }
+        if(t>=25 && t<40)endpoint(impact);
+        if(t>=24 && t<=30) {
+            Vec3 talons=position().add(0,.24,0);
+            for(LivingEntity e:around(talons,3.8,3.3))
+                if(e.getBoundingBox().distanceToSqr(talons)<10.24)hit(e,talons,21,1.18,false);
+        }
+    }
+    private List<LivingEntity> around(Vec3 c,double r,double h){
+        return level().getEntitiesOfClass(LivingEntity.class,AABB.ofSize(c,2*r,2*h,2*r),this::edible);
+    }
+    private void line(Vec3 from,Vec3 to,double radius,float damage,boolean fire) {
+        Vec3 d=to.subtract(from);
+        for(LivingEntity e:level().getEntitiesOfClass(LivingEntity.class,new AABB(from,to).inflate(radius),this::edible)) {
+            double u=Mth.clamp(e.getBoundingBox().getCenter().subtract(from).dot(d)/Math.max(.00001,d.lengthSqr()),0,1);
+            double width=fire?.48+(radius-.48)*u:radius;
+            if(e.getBoundingBox().distanceToSqr(from.add(d.scale(u)))<=width*width)
+                hit(e,from,damage,action()==STING?.91:fire?.17:.78,fire);
+        }
+    }
+    private void hit(LivingEntity e,Vec3 origin,float amount,double push,boolean fire) {
+        if(struck.contains(e.getUUID())||!visible(origin,e.getBoundingBox().getCenter()))return;
+        if(!fire && !visible(position().add(0,2,0),e.getBoundingBox().getCenter()))return;
+        struck.add(e.getUUID());
+        if(e.hurt(fire?SyrkhaModule.heat(this,this):damageSources().mobAttack(this),amount*(stage==3?1.12f:1f))) {
+            if(fire)e.setSecondsOnFire(3);
+            if(action()==STING)e.addEffect(new MobEffectInstance(MobEffects.POISON,80,0),this);
+            Vec3 q=e.position().subtract(origin);
+            e.knockback(push,-q.x,-q.z);
+            e.hurtMarked=true;
+        }
+    }
+}

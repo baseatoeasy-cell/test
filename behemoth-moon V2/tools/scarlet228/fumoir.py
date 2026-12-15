@@ -1,3 +1,4 @@
+import sys
 """v2.28.0 - the Fumoir ecarlate after Alexandre's illustration (14/12): a cabinet of wine-red planks in a dark iron
 frame with copper corners, hinges and handle, a copper-capped chimney, a stone firebox whose grate glows; inside, a
 rail with five hooks over a grill. The door, the meats and the glow are drawn by its renderer (FumoirRenderer); the
@@ -125,12 +126,22 @@ for x0 in (3.5, 7, 10.5):
     grate.append(g)
 
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "preview"))
+from modelfix import clean  # noqa: E402
+
+
 def model(name, elements, extra_tex):
     t = dict(tex)
     t.update(extra_tex)
     json.dump({"parent": "minecraft:block/block", "render_type": "minecraft:cutout", "textures": t, "elements": elements}, open(os.path.join(M, name + ".json"), "w"), indent=2)
 
 
+DOOR = [box([2, 4.5, 0.5], [14, 15, 1.5], P),
+        box([2, 4.5, 0.3], [14, 5.5, 1.6], F), box([2, 14, 0.3], [14, 15, 1.6], F),
+        box([2, 5.5, 0.3], [3, 14, 1.6], F), box([13, 5.5, 0.3], [14, 14, 1.6], F),
+        box([12.5, 6, 0], [14.2, 8, 0.5], C), box([12.5, 11.5, 0], [14.2, 13.5, 0.5], C),
+        box([3.5, 8.5, -0.6], [4.5, 11.5, 0.3], C), box([3.5, 8.5, -0.9], [5.5, 9.3, -0.3], C)]
+clean(body + grate + DOOR, keep=range(len(body)))  # v2.30.0: no two faces on one plane any more (Alexandre's screenshot)
 model("fumoir_de_campagne_eteint", body + grate, {"grille": "behemothmoon:block/fumoir_grille"})
 lit = json.loads(json.dumps(grate))
 for g in lit:
@@ -138,11 +149,7 @@ for g in lit:
 model("fumoir_de_campagne_allume", body + lit, {"grille": "behemothmoon:block/fumoir_grille_allumee"})
 
 # the door (hinged at x 14, in front of the cabinet): planks in an iron frame, copper hinges and handle
-door = [box([2, 4.5, 0.5], [14, 15, 1.5], P),
-        box([2, 4.5, 0.3], [14, 5.5, 1.6], F), box([2, 14, 0.3], [14, 15, 1.6], F),
-        box([2, 5.5, 0.3], [3, 14, 1.6], F), box([13, 5.5, 0.3], [14, 14, 1.6], F),
-        box([12.5, 6, 0], [14.2, 8, 0.5], C), box([12.5, 11.5, 0], [14.2, 13.5, 0.5], C),
-        box([3.5, 8.5, -0.6], [4.5, 11.5, 0.3], C), box([3.5, 8.5, -0.9], [5.5, 9.3, -0.3], C)]
+door = DOOR
 model("fumoir_porte", door, {})
 # a hook (hangs from the rail at y 13.2; the meat hangs below it)
 hook = [box([7.7, 11.6, 7.05], [8.3, 13.2, 7.55], F), box([7.4, 11.2, 7.05], [8.6, 11.7, 7.55], F)]

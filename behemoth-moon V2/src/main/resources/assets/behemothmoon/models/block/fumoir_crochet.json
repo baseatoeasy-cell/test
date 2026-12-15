@@ -1,5 +1,6 @@
 {
   "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
   "textures": {
     "planches": "behemothmoon:block/fumoir_planches",
     "fer": "behemothmoon:block/fumoir_fer",
@@ -146,6 +147,5 @@
         }
       }
     }
-  ],
-  "render_type": "minecraft:cutout"
+  ]
 }

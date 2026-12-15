@@ -65,7 +65,6 @@ public final class ModCreatures {
         EGGS.put("fauchecendre", new int[]{0x6E6A66, 0xC4502A});
         EGGS.put("charognard_ecarlate", new int[]{0x2A1E1C, 0xE8DCC8});
         EGGS.put("detritivore_volcanique", new int[]{0x4E2A5A, 0xFF8A30});
-        EGGS.put("drake_de_vesh", new int[]{0x5A1A16, 0xFF6A20});
         EGGS.put("prionosuchus_des_greves", new int[]{0x6A6A5A, 0xB04030});
         EGGS.put("mosasaure_des_gouffres", new int[]{0x3A4A5A, 0xFF8040});
         EGGS.put("tarantule_des_failles", new int[]{0x2E1A1C, 0xFF5020});

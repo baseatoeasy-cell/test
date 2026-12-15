@@ -73,6 +73,7 @@ jobs:
           python3 "$T/modrinth_get.py" enhanced-celestials "$G/mods" 5.0.3.3
           python3 "$T/modrinth_get.py" corgilib "$G/mods" 4.0.3.6
           python3 "$T/modrinth_get.py" data-anchor "$G/mods" 1.0.0.24
+          python3 "$T/modrinth_get.py" geckolib "$G/mods" 4.8.4
           if [ "${{ inputs.epicfight }}" = "true" ]; then python3 "$T/modrinth_get.py" epic-fight "$G/mods" || true; fi
           if [ "${{ inputs.paliers }}" = "true" ]; then cp ci-extra/paliers-*.jar "$G/mods/"; fi
           if [ "${{ inputs.jei }}" = "true" ]; then python3 "$T/modrinth_get.py" jei "$G/mods" 15.2.0. || python3 "$T/modrinth_get.py" jei "$G/mods" || true; fi

@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "item": "behemothmoon:syrkha_stinger"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.syrkha.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.syrkha.description"
+    },
+    "background": "minecraft:textures/block/red_nether_bricks.png",
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "defeat": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "behemothmoon:drake_de_vesh"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "behemothmoon:syrkha_mantle"
+    ]
+  }
+}

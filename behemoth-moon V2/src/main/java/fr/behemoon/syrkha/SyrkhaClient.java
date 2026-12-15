@@ -1,0 +1,120 @@
+package fr.behemoon.syrkha;
+
+import com.mojang.blaze3d.vertex.*;
+import net.minecraft.client.renderer.*;
+import net.minecraft.client.renderer.entity.*;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import software.bernie.geckolib.cache.object.BakedGeoModel;
+import software.bernie.geckolib.model.GeoModel;
+import software.bernie.geckolib.renderer.GeoEntityRenderer;
+import software.bernie.geckolib.renderer.layer.GeoRenderLayer;
+import static fr.behemoon.syrkha.SyrkhaModule.id;
+
+@Mod.EventBusSubscriber(modid=SyrkhaModule.MOD,bus=Mod.EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+public final class SyrkhaClient {
+    @SubscribeEvent public static void register(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(SyrkhaModule.DRAGON.get(),DragonView::new);
+        event.registerEntityRenderer(SyrkhaModule.PART.get(),NoopRenderer::new);
+        event.registerEntityRenderer(SyrkhaModule.CINDER.get(),CinderView::new);
+    }
+    static final ResourceLocation GEO=id("geo/syrkha.geo.json");
+    static final ResourceLocation SKIN=id("textures/entity/syrkha.png");
+    static final ResourceLocation GLOW=id("textures/entity/syrkha_glowmask.png");
+    static final ResourceLocation CLIPS=id("animations/syrkha.animation.json");
+    static final ResourceLocation WHITE=id("textures/effect/syrkha_heat.png");
+    static final class Model extends GeoModel<Syrkha> {
+        @Override public ResourceLocation getModelResource(Syrkha a){return GEO;}
+        @Override public ResourceLocation getTextureResource(Syrkha a){return SKIN;}
+        @Override public ResourceLocation getAnimationResource(Syrkha a){return CLIPS;}
+    }
+    static final class Heat extends GeoRenderLayer<Syrkha> {
+        Heat(DragonView view){super(view);}
+        @Override public void render(PoseStack pose,Syrkha d,BakedGeoModel model,RenderType original,
+             MultiBufferSource source,VertexConsumer ignored,float pt,int light,int overlay) {
+            if(d.isInvisible())return;
+            RenderType rt=RenderType.eyes(GLOW);
+            float strength=switch(d.action()){
+                case SLEEP -> .23f;
+                case VOLLEY,FIRE,CRY,GUST,STING -> 1f;
+                case DEATH -> Mth.clamp(1f-(d.time()+pt)/62,0,1);
+                default -> .70f-.19f*(float)Math.cos((d.time()+pt)*.085)+.1f*(1-d.getHealth()/d.getMaxHealth());
+            };
+            getRenderer().reRender(model,pose,source,d,rt,source.getBuffer(rt),pt,LightTexture.FULL_BRIGHT,
+                OverlayTexture.NO_OVERLAY,strength,strength,strength,1);
+        }
+    }
+    static final class DragonView extends GeoEntityRenderer<Syrkha> {
+        DragonView(EntityRendererProvider.Context ctx){super(ctx,new Model());shadowRadius=1.6f;addRenderLayer(new Heat(this));}
+        @Override protected float getDeathMaxRotation(Syrkha d){return 0;}
+        @Override public void render(Syrkha d,float yaw,float pt,PoseStack pose,MultiBufferSource source,int light) {
+            pose.pushPose();
+            super.render(d,yaw,pt,pose,source,light);
+            pose.popPose();
+            if(d.isInvisible())return;
+            float age=d.time()+pt;
+            Vec3 base=d.getPosition(pt);
+            Vec3 mouth=d.point(0,pt).subtract(base);
+            Vec3 dir=Vec3.directionFromRotation(0,Mth.rotLerp(pt,d.yBodyRotO,d.yBodyRot));
+            HeatMesh fx=new HeatMesh(pose,source,age);
+            if(d.action()==Act.GLIDE || d.action()==Act.BANK_LEFT || d.action()==Act.BANK_RIGHT || d.action()==Act.SWOOP) {
+                for(int i=6;i<8;i++)fx.slipstream(d.point(i,pt).subtract(base),dir);
+            }
+            switch(d.action()){
+                case FIRE -> {
+                    if(age>=14 && age<62){
+                        double gain=Mth.clamp(Math.min((age-14)/6,(62-age)/5),0,1);
+                        Vec3 end=d.end(pt).subtract(base);
+                        if(end.distanceToSqr(mouth)>.36) {
+                            fx.stream(mouth,end,.522*gain);
+                            fx.ring(end,1.66*gain,1.47*gain);
+                        }
+                    }
+                }
+                case VOLLEY -> {
+                    for(int release=16;release<=44;release+=14) {
+                        float k=1+(age-release)/10;
+                        if(k>0 && k<=1)fx.sphere(mouth.add(dir.scale(.55*k)),.848*k);
+                    }
+                }
+                case STING -> {if(age>8&&age<38)fx.trail(age,Mth.rotLerp(pt,d.yBodyRotO,d.yBodyRot));}
+                case GUST,LAND,SWOOP -> {
+                    boolean gust=d.action()==Act.GUST,swoop=d.action()==Act.SWOOP;
+                    if(gust)fx.wind(dir);
+                    float u=(age-(gust?16:swoop?25:20))/(gust?18:14);
+                    if(u>0&&u<1) {
+                        Vec3 center=swoop?d.end(pt).subtract(base):dir.scale(2.14).add(0,.15,0);
+                        fx.ring(center,1.5+u*(gust?12:6),1.57*(1-u));
+                        fx.sparks(center,u*13);
+                    }
+                }
+                default -> {}
+            }
+        }
+    }
+    static final class CinderView extends EntityRenderer<Cinder> {
+        CinderView(EntityRendererProvider.Context ctx){super(ctx);shadowRadius=0;}
+        @Override public ResourceLocation getTextureLocation(Cinder c){return WHITE;}
+        @Override public void render(Cinder c,float yaw,float pt,PoseStack pose,MultiBufferSource source,int light){
+            if(c.isInvisible())return;
+            double age=c.tickCount+pt;
+            HeatMesh fx=new HeatMesh(pose,source,age);
+            if(c.impact()==0) {
+                fx.sphere(Vec3.ZERO,.848);
+                Vec3 back=c.getDeltaMovement().normalize().scale(-Math.min(4.59,age*1.57));
+                if(back.lengthSqr()>.01)fx.stream(Vec3.ZERO,back,.178);
+            } else {
+                double dt=c.impact()-1+pt,k=dt/13.;
+                if(dt<8)fx.sphere(Vec3.ZERO,3.54*Mth.clamp(Math.min((dt+.8)/2,(8-dt)/5),0,1));
+                fx.ring(Vec3.ZERO,k*6.67,2.77*(1-k));
+                fx.sparks(Vec3.ZERO,dt);
+            }
+        }
+    }
+}

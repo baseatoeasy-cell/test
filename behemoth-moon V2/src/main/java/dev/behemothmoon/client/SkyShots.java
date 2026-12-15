@@ -2203,7 +2203,7 @@ public final class SkyShots {
     private static final Vec3[] PRIO = {null};
     private static final java.util.List<String> CAV = new java.util.ArrayList<>();
 
-    private static final String[] FAUNA = {"fauchecendre", "charognard_ecarlate", "detritivore_volcanique", "drake_de_vesh", "prionosuchus_des_greves",
+    private static final String[] FAUNA = {"fauchecendre", "charognard_ecarlate", "detritivore_volcanique", "prionosuchus_des_greves",
             "mosasaure_des_gouffres", "tarantule_des_failles", "lava_golem", "roussette_des_fumerolles", "gecko_des_lianes"};
 
     private static String faunaCensus(ServerLevel moon, Vec3 at, double r) {
@@ -2734,7 +2734,7 @@ public final class SkyShots {
             return 1;
         });
         // the fights: the Fauchecendre, then the Drake
-        for (String f : new String[]{"fauchecendre", "drake_de_vesh"}) {
+        for (String f : new String[]{"fauchecendre"}) {
             STEPS.add(mc2 -> {
                 server.executeBlocking(() -> {
                     command(server, String.format("kill @e[type=!player,x=%d,y=%d,z=%d,distance=..60]", a[0], a[1], a[2]));
