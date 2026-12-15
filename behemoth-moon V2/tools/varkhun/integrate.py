@@ -30,9 +30,9 @@ json.dump(snd, open(snd_p, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
 for rel in ("recipes/varkhun_sigil.json", "loot_tables/entities/varkhun.json", "advancements/varkhun.json"):
     os.makedirs(os.path.dirname(os.path.join(D, rel)), exist_ok=True)
     shutil.copy(os.path.join(SD, rel), os.path.join(D, rel))
-# the charognards follow the great beasts for their leftovers: never their prey
+# v2.32.0 - the creatures of the scarlet region are never their prey (tag scarlet_natives)
 with open(os.path.join(D, "tags/entity_types/varkhun_exempt.json"), "w") as f:
-    f.write('{\n  "replace": false,\n  "values": [\n    "behemothmoon:charognard_ecarlate"\n  ]\n}\n')
+    f.write('{\n  "replace": false,\n  "values": [\n    "#behemothmoon:scarlet_natives", "behemothmoon:drake_de_vesh"\n  ]\n}\n')
 # its spawn egg (the only way to meet it for now)
 p = os.path.join(J, "VarkhunModule.java")
 s = open(p, encoding="utf-8").read()

@@ -150,7 +150,7 @@ public final class AnvilWork {
                 for (int r = has + 1; r <= plate.rank; r++) {
                     raw += Tempering.LEVELS[r];
                 }
-                int cost = kind == RegionAnvil.Kind.HELIORITE ? (raw + 3) / 4 : raw;
+                int cost = raw; // v2.32.0 - fixed, at every anvil
                 return new Result(out, raw, cost, 1, null, left.getBaseRepairCost(), plate.rank);
             }
             default -> {

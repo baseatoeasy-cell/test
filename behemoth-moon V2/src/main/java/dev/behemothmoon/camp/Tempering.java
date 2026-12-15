@@ -61,7 +61,8 @@ public final class Tempering {
 
     public static final String KEY = "behemothmoon_trempe";
     public static final float[] FACTOR = {1.0F, 1.25F, 1.5F, 2.0F, 2.5F};
-    public static final int[] LEVELS = {0, 8, 16, 28, 48};
+    /** v2.32.0 - fixed costs in player levels (Alexandre): 50, 75, 100, 150; skipping ranks pays each one. */
+    public static final int[] LEVELS = {0, 50, 75, 100, 150};
     /** v2.31.0 - the rank's own bonuses (cumulative values, by rank 0-IV). */
     public static final double[] DAMAGE = {0, 0.05, 0.10, 0.15, 0.25};
     public static final double[] ARMOR = {0, 0.5, 1.0, 1.5, 2.0};

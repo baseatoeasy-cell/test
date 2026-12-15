@@ -60,8 +60,8 @@ public final class SyrkhaModule {
         event.put(DRAGON.get(), Syrkha.attributes().build());
     }
     static DamageSource heat(Syrkha owner,Entity direct) {
-        var types=owner.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE);
-        return new DamageSource(types.getHolderOrThrow(direct==owner?DamageTypes.IN_FIRE:DamageTypes.FIREBALL),direct,owner);
+        // v2.32.0 - the dragon's own fire (not stopped by Fire Resistance; armour still counts)
+        return dev.behemothmoon.creature.DragonFire.source(owner.level(),direct,owner);
     }
     public static final class Mantle extends Item {
         Mantle(){super(new Properties().stacksTo(1).fireResistant().rarity(Rarity.EPIC));}

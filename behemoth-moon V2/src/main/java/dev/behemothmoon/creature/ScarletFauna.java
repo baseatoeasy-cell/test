@@ -989,7 +989,10 @@ public final class ScarletFauna {
                     if (now >= next) {
                         next = now + 100 + m.getRandom().nextInt(200);
                         long[] dead = carcass(level, now);
-                        if (dead != null) {
+                        net.minecraft.world.entity.item.ItemEntity item = dead == null ? ScavengerHoard.spot(m, 32) : null;
+                        if (item != null) {
+                            goFor(level, now, item);
+                        } else if (dead != null) {
                             circle(level, now, Vec3.atCenterOf(BlockPos.of(dead[0])).add(0, 14, 0), dead);
                         } else {
                             Vec3 over = interest(level);
@@ -1011,6 +1014,13 @@ public final class ScarletFauna {
                         m.playKind("wings");
                     }
                     long circling = now - modeAt;
+                    if (carcass == null && loot == null && now % 40 == 0) {
+                        net.minecraft.world.entity.item.ItemEntity item = ScavengerHoard.spot(m, 40);
+                        if (item != null) {
+                            goFor(level, now, item);
+                            return;
+                        }
+                    }
                     if (carcass != null && circling > 400) {
                         mode = 2;
                         modeAt = now;
@@ -1031,6 +1041,14 @@ public final class ScarletFauna {
                     }
                 }
                 case 2 -> {
+                    if (loot != null) {
+                        if (loot.isRemoved()) {
+                            loot = null;
+                            mode = 1;
+                            return;
+                        }
+                        landAt = loot.position();
+                    }
                     Vec3 at = carcass != null ? Vec3.atBottomCenterOf(ground2(level, BlockPos.of(carcass[0]))) : landAt;
                     if (at == null) {
                         mode = 1;
@@ -1056,6 +1074,22 @@ public final class ScarletFauna {
                         circle(level, now, m.position().add(0, 18, 0), null);
                         return;
                     }
+                    if (!m.busy() && loot != null) {
+                        if (loot.isRemoved() || loot.distanceToSqr(m) > 6.25) {
+                            loot = null;
+                        } else {
+                            float yaw = m.yawTo(loot.position());
+                            m.setYRot(yaw);
+                            m.yBodyRot = yaw;
+                            m.perform(0, yaw, "charognard.picore");
+                            m.playKind("peck");
+                            if (++pecks >= 2) {
+                                ScavengerHoard.take(m, loot);
+                                loot = null;
+                            }
+                            return;
+                        }
+                    }
                     if (!m.busy()) {
                         if (carcass != null && pecks < (carcass[2] == 1 ? 4 : 2)) {
                             float yaw = m.yawTo(Vec3.atBottomCenterOf(BlockPos.of(carcass[0])));
@@ -1067,7 +1101,9 @@ public final class ScarletFauna {
                             if (pecks == 2 && carcass[2] == 0) {
                                 // the bones stay after its visit (sheet)
                                 carcass[2] = 1;
-                                level.addFreshEntity(new ItemEntity(level, m.getX(), m.getY() + 0.2, m.getZ(), new ItemStack(Items.BONE, 1 + m.getRandom().nextInt(2))));
+                                ItemEntity bones = new ItemEntity(level, m.getX(), m.getY() + 0.2, m.getZ(), new ItemStack(Items.BONE, 1 + m.getRandom().nextInt(2)));
+                                bones.getPersistentData().putBoolean(ScavengerHoard.LEFT, true); // its own leftovers: not picked up again
+                                level.addFreshEntity(bones);
                             }
                         } else if (now - modeAt > 300 + m.getRandom().nextInt(300)) {
                             m.perform(0, m.getYRot(), "charognard.decollage");
@@ -1085,6 +1121,17 @@ public final class ScarletFauna {
         }
 
         private Vec3 landAt;
+        /** v2.32.0 - an item on the ground it goes to peck and take (Alexandre: "qu'ils picorent les items aussi"). */
+        private net.minecraft.world.entity.item.ItemEntity loot;
+
+        private void goFor(ServerLevel level, long now, net.minecraft.world.entity.item.ItemEntity item) {
+            circle(level, now, item.position().add(0, 12, 0), null);
+            loot = item;
+            landAt = item.position();
+            mode = 2;
+            modeAt = now;
+            pecks = 0;
+        }
 
         private void circle(ServerLevel level, long now, Vec3 over, long[] dead) {
             air(true);

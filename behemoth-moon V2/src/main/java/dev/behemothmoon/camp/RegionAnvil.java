@@ -78,21 +78,71 @@ public final class RegionAnvil {
 
     // ---------------------------------------------------------------- the block
 
-    public static class AnvilBlock extends Block implements net.minecraft.world.level.block.EntityBlock {
+    public static class AnvilBlock extends Block implements net.minecraft.world.level.block.EntityBlock, net.minecraft.world.level.block.Fallable {
+        /** v2.32.0 - true while it falls (its top is drawn with the body: the falling block has no renderer of its own). */
+        public static final net.minecraft.world.level.block.state.properties.BooleanProperty CHUTE = net.minecraft.world.level.block.state.properties.BooleanProperty.create("chute");
         public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
         private static final VoxelShape X = Shapes.or(Block.box(1, 0, 2, 15, 4.5, 14), Block.box(5, 4.5, 5, 11, 11, 11), Block.box(-0.5, 11, 3.5, 16, 15, 12.5));
         private static final VoxelShape Z = Shapes.or(Block.box(2, 0, 1, 14, 4.5, 15), Block.box(5, 4.5, 5, 11, 11, 11), Block.box(3.5, 11, -0.5, 12.5, 15, 16));
         public final Kind kind;
 
+        // v2.32.0 - gravity, as the vanilla anvil: it falls when nothing holds it, hurts what it lands on, rings
+        @Override
+        @SuppressWarnings("deprecation")
+        public void onPlace(BlockState s, Level l, BlockPos p, BlockState old, boolean moving) {
+            l.scheduleTick(p, this, 2);
+            super.onPlace(s, l, p, old, moving);
+        }
+
+        @Override
+        @SuppressWarnings("deprecation")
+        public BlockState updateShape(BlockState s, Direction d, BlockState n, net.minecraft.world.level.LevelAccessor l, BlockPos p, BlockPos np) {
+            l.scheduleTick(p, this, 2);
+            return super.updateShape(s, d, n, l, p, np);
+        }
+
+        @Override
+        @SuppressWarnings("deprecation")
+        public void tick(BlockState s, net.minecraft.server.level.ServerLevel l, BlockPos p, net.minecraft.util.RandomSource r) {
+            if (net.minecraft.world.level.block.FallingBlock.isFree(l.getBlockState(p.below())) && p.getY() >= l.getMinBuildHeight()) {
+                var f = net.minecraft.world.entity.item.FallingBlockEntity.fall(l, p, s.setValue(CHUTE, true));
+                f.setHurtsEntities(2.0F, 40);
+            } else if (s.getValue(CHUTE)) {
+                l.setBlock(p, s.setValue(CHUTE, false), 3);
+            }
+        }
+
+        @Override
+        public void onLand(Level l, BlockPos p, BlockState s, BlockState replaced, net.minecraft.world.entity.item.FallingBlockEntity e) {
+            if (s.getValue(CHUTE)) {
+                l.setBlock(p, s.setValue(CHUTE, false), 3);
+            }
+            if (!e.isSilent()) {
+                l.levelEvent(1031, p, 0);
+            }
+        }
+
+        @Override
+        public void onBrokenAfterFall(Level l, BlockPos p, net.minecraft.world.entity.item.FallingBlockEntity e) {
+            if (!e.isSilent()) {
+                l.levelEvent(1029, p, 0);
+            }
+        }
+
+        @Override
+        public net.minecraft.world.damagesource.DamageSource getFallDamageSource(net.minecraft.world.entity.Entity e) {
+            return e.damageSources().anvil(e);
+        }
+
         public AnvilBlock(Kind kind, Properties p) {
             super(p);
             this.kind = kind;
-            registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(USURE, 0));
+            registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(USURE, 0).setValue(CHUTE, false));
         }
 
         @Override
         protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
-            b.add(FACING, USURE);
+            b.add(FACING, USURE, CHUTE);
         }
 
         @Override

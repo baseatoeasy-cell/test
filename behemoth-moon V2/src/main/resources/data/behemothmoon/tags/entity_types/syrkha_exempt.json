@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "behemothmoon:charognard_ecarlate"
+    "#behemothmoon:scarlet_natives",
+    "behemothmoon:varkhun"
   ]
 }

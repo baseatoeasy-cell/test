@@ -275,7 +275,7 @@ public final class BehemoonGuides {
         ItemStack pick = ench(st("heliorite_pickaxe"), Enchantments.BLOCK_EFFICIENCY, 6);
         anvils.add(anvilGuide(Kind.HELIORITE, 0, pick, ench(st("heliorite_pickaxe"), Enchantments.BLOCK_EFFICIENCY, 6), ench(st("heliorite_pickaxe"), Enchantments.BLOCK_EFFICIENCY, 7), pr("quart"), "heliorite_forge10"));
         ItemStack h4 = Tempering.temper(h, 4);
-        anvils.add(anvilGuide(Kind.HELIORITE, 3, h, st("plaque_trempe_4"), h4, pr("trempe", "IV", (8 + 16 + 28 + 48 + 3) / 4), "heliorite_trempe"));
+        anvils.add(anvilGuide(Kind.HELIORITE, 3, h, st("plaque_trempe_4"), h4, pr("trempe", "IV", 50 + 75 + 100 + 150), "heliorite_trempe"));
         anvils.add(anvilGuide(Kind.HELIORITE, 2, heavy, st("lunar_silver_ingot"), fresh, pr("lingot"), "argent_restaurer"));
         anvils.removeIf(g -> g.slots().stream().anyMatch(s -> s.stacks().stream().allMatch(ItemStack::isEmpty)));
         reg.addRecipes(ANVIL, anvils);

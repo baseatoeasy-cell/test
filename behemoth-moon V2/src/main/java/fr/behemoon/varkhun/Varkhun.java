@@ -39,6 +39,9 @@ public final class Varkhun extends PathfinderMob implements GeoEntity {
     private boolean returning, aerial;
     private Act previous;
     private int stage=1;
+    /** v2.32.0 - where it lands to fight on (null: its nest); ranged attacks in a row (after two it comes to blows). */
+    private Vec3 landAt;
+    private int ranged;
 
     public Varkhun(EntityType<? extends Varkhun> type,Level level) {
         super(type,level);
@@ -198,7 +201,7 @@ public final class Varkhun extends PathfinderMob implements GeoEntity {
     private void hunt(boolean sleeping) {
         if(level().getDifficulty()==Difficulty.PEACEFUL){setTarget(null);return;}
         LivingEntity victim=getTarget();
-        if(!edible(victim)||flat(victim.position(),home())>124||distanceTo(victim)>142||lost>100) {
+        if(!edible(victim)||flat(victim.position(),home())>170||distanceTo(victim)>170||lost>240) {
             setTarget(null);lost=0;
         }
         if(getTarget()!=null) {
@@ -258,9 +261,9 @@ public final class Varkhun extends PathfinderMob implements GeoEntity {
         planned=Vec3.ZERO; rearm=Math.max(0,rearm-1);provoked=Math.max(0,provoked-1);
         if(nextFlight>0)nextFlight--;
         int t=time();Act a=action();
-        if(flat(position(),home())>130){returning=true;setTarget(null);}
+        if(flat(position(),home())>180){returning=true;setTarget(null);}
         hunt(a==SLEEP||a==LIE);
-        if(getTarget()!=null && provoked>0 && flat(position(),home())<118 && !aerial)returning=false;
+        if(getTarget()!=null && flat(position(),home())<170)returning=false;
         if(a==SLEEP){
             if(getTarget()!=null||--slumber<=0){rest=1100+random.nextInt(500);change(WAKE);}
             else if(t%108==0)sound("sleep",1.3f);
@@ -324,7 +327,22 @@ public final class Varkhun extends PathfinderMob implements GeoEntity {
     private void fly(int t) {
         airborne++;
         LivingEntity target=getTarget();
-        if(airborne>245||--rest<=0)returning=true;
+        if(target==null && (airborne>245||--rest<=0))returning=true;
+        if(target!=null && landAt==null && (previous==DIVE && time()>30 || airborne>180 && !ready(DIVE))) {
+            Vec3 side=position().subtract(target.position());
+            side=new Vec3(side.x,0,side.z);
+            side=side.lengthSqr()<1?facing().scale(-1):side.normalize();
+            Vec3 spot=target.position().add(side.scale(14));
+            landAt=new Vec3(spot.x,surface(spot),spot.z);
+        }
+        if(landAt!=null && !returning) {
+            double distance=flat(position(),landAt);
+            if(distance<4 && getY()<landAt.y+27){fullStop();wingBlast(14,2.2);change(LAND);return;}
+            face(landAt,5);
+            airStep(landAt.add(0,distance>18?16:9,0),1.34,.22);
+            if(action()==FLIGHT && t%38==7)sound("wing",3.1f);
+            return;
+        }
         if(returning) {
             face(home(),5);
             double distance=flat(position(),home());
@@ -356,17 +374,18 @@ public final class Varkhun extends PathfinderMob implements GeoEntity {
         double d=flat(position(),prey.position());
         float angle=Math.abs(Mth.wrapDegrees(yawTo(prey.position())-getYRot()));
         boolean los=visible(point(1,1),prey.getEyePosition());
-        if(rearm==0 && d<30 && angle>103 && ready(TAIL)){attack(TAIL,145);return;}
+        if(rearm==0 && d<26 && angle>70 && ready(TAIL)){attack(TAIL,110);ranged=0;return;}
         face(prey.position(),stage==3?4.6f:3.3f);
         if(rearm>0||angle>36) {change(IDLE);return;}
-        if(d>22 && nextFlight==0 && stage>1 && level().canSeeSky(blockPosition().above(11))) {
-            change(TAKEOFF);return;
+        if(d>22 && nextFlight==0 && (stage>1||ranged>=2) && level().canSeeSky(blockPosition().above(11))) {
+            wingBlast(16,2.6);change(TAKEOFF);return;
         }
-        if(los && d>=24 && d<76 && ready(ORB) && (d>45||random.nextBoolean()))attack(ORB,136);
-        else if(los && d>=20 && d<54 && ready(FLAME))attack(FLAME,178);
-        else if(d<14 && ready(QUAKE))attack(QUAKE,165);
-        else if(d<22 && d>=7 && ready(BITE))attack(BITE,63);
-        else if(d>19 || !los) {
+        boolean pressing=ranged>=2; // v2.32.0 - two fire attacks in a row: now it comes to the contact
+        if(!pressing && los && d>=24 && d<76 && ready(ORB) && (d>45||random.nextBoolean())){attack(ORB,136);ranged++;}
+        else if(!pressing && los && d>=20 && d<54 && ready(FLAME)){attack(FLAME,178);ranged++;}
+        else if(d<14 && ready(QUAKE)){attack(QUAKE,140);ranged=0;}
+        else if(d<22 && d>=7 && ready(BITE)){attack(BITE,55);ranged=0;}
+        else if(d>14 || !los) {
             if((d>52||Math.abs(prey.getY()-getY())>9) && nextFlight==0 && level().canSeeSky(blockPosition().above(10)))change(TAKEOFF);
             else approach(prey.position());
         }else {
@@ -390,8 +409,9 @@ public final class Varkhun extends PathfinderMob implements GeoEntity {
             }
             case LAND -> {
                 if(aerial) {
-                    double diff=home().y-getY();
-                    planned=new Vec3((home().x-getX())*.17,Math.max(-1.44,Math.min(-.13,diff*.25)),(home().z-getZ())*.17);
+                    Vec3 to=landAt!=null?landAt:home();
+                    double diff=to.y-getY();
+                    planned=new Vec3((to.x-getX())*.17,Math.max(-1.44,Math.min(-.13,diff*.25)),(to.z-getZ())*.17);
                     if(onGround()||Math.abs(diff)<.24||t>=29) {
                         fullStop();aerial=false;setNoGravity(false);sound("quake",2.4f);
                     }
@@ -406,13 +426,13 @@ public final class Varkhun extends PathfinderMob implements GeoEntity {
                     impact=new Vec3(getX(),Math.min(getY(),surface(position())+.27),getZ());
                 }
                 if(t>=28 && t<=45)endpoint(impact);
-                if(t>=25&&t<=32)blast(position(),11,30,1.42,false);
+                if(t>=25&&t<=32)blast(position(),11,40,2.2,false);
             }
             case BITE -> {
                 if(t==6)sound("bite",2.3f);
                 if(t>=15&&t<=18){
                     Vec3 from=position().add(facing().scale(7)).add(0,2,0);
-                    line(from,point(0,1).add(0,-2.5,0),3.7,27,false);
+                    line(from,point(0,1).add(0,-2.5,0),3.7,54,false);
                 }
             }
             case TAIL -> {
@@ -421,7 +441,7 @@ public final class Varkhun extends PathfinderMob implements GeoEntity {
                     Vec3 from=position().add(0,3,0);
                     for(int i=2;i<=4;i++) {
                         Vec3 tip=point(i,1);
-                        line(from,tip,4.35,23,false);from=tip;
+                        line(from,tip,4.35,30,false);from=tip;
                     }
                 }
             }
@@ -432,7 +452,8 @@ public final class Varkhun extends PathfinderMob implements GeoEntity {
                     Vec3 d=aim.subtract(o).normalize().yRot((float)(.29*Math.sin((t-23)*Math.PI*2/50)));
                     Vec3 e=clip(o,o.add(d.scale(39*Mth.clamp((t-20)/7.,0,1))));
                     endpoint(e);
-                    if(t>=24 && t<=74 && (t-24)%10==0) {struck.clear();line(o,e,3.8,9,true);}
+                    if(t>=24 && t<=74 && (t-24)%10==0) {struck.clear();line(o,e,3.8,12,true);}
+                    if(t>=24 && t<=74 && t%3==0)dev.behemothmoon.creature.DragonFire.scorch(level(),e);
                 }
             }
             case ORB -> {
@@ -453,7 +474,7 @@ public final class Varkhun extends PathfinderMob implements GeoEntity {
                     for(LivingEntity e:around(base,32,5)) {
                         double dist=flat(base,e.position());
                         if((Math.abs(dist-r)<1.9||t==35&&dist<4)&&e.getY()<base.y+1.6)
-                            hit(e,base.add(0,1.6,0),24,1.65,false);
+                            {hit(e,base.add(0,1.6,0),36,3.2,false);e.setDeltaMovement(e.getDeltaMovement().add(0,.6,0));}
                     }
                 }
             }
@@ -463,7 +484,7 @@ public final class Varkhun extends PathfinderMob implements GeoEntity {
         switch(a) {
             case LIE -> change(SLEEP);
             case TAKEOFF,DIVE -> change(FLIGHT);
-            case LAND -> {nextFlight=480;returning=false;destination=null;rearm=33;change(IDLE);}
+            case LAND -> {nextFlight=getTarget()!=null?240:480;landAt=null;airborne=0;ranged=0;returning=false;destination=null;rearm=getTarget()!=null?10:33;change(IDLE);}
             case WAKE -> {rest=1240;rearm=20;change(IDLE);}
             default -> {rearm=stage==1?34:stage==2?29:25;change(IDLE);}
         }
@@ -477,16 +498,30 @@ public final class Varkhun extends PathfinderMob implements GeoEntity {
             double u=Mth.clamp(e.getBoundingBox().getCenter().subtract(from).dot(d)/Math.max(.00001,d.lengthSqr()),0,1);
             double width=fire?.9+(radius-.9)*u:radius;
             if(e.getBoundingBox().distanceToSqr(from.add(d.scale(u)))<=width*width)
-                hit(e,from,damage,action()==TAIL?1.8:fire?.17:.78,fire);
+                hit(e,from,damage,action()==TAIL?3.0:fire?.17:.78,fire);
         }
     }
     private void blast(Vec3 p,double r,float damage,double push,boolean fire) {
         for(LivingEntity e:around(p,r,r))if(e.getBoundingBox().distanceToSqr(p)<r*r)hit(e,p,damage,push,fire);
     }
+    /** v2.32.0 - the blows are tuned for an attack of 26; the attribute (raised by Paliers) scales them. */
+    float power(){return (float)(getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE)/26.0);}
+    /** v2.32.0 - the beat of its wings as it rises: everything around is thrown back (its own kind and allies spared). */
+    private void wingBlast(double radius,double push){
+        sound("wing",3.4f);
+        for(LivingEntity e:level().getEntitiesOfClass(LivingEntity.class,getBoundingBox().inflate(radius,4,radius),x->x!=this&&!(x instanceof Varkhun)&&!isAlliedTo(x)&&!x.isSpectator())){
+            Vec3 q=e.position().subtract(position());
+            e.knockback(push*(1-Math.min(1,Math.hypot(q.x,q.z)/radius)*.5),-q.x,-q.z);
+            e.setDeltaMovement(e.getDeltaMovement().add(0,.55,0));
+            e.hurtMarked=true;
+        }
+        if(level() instanceof net.minecraft.server.level.ServerLevel sl)
+            sl.sendParticles(net.minecraft.core.particles.ParticleTypes.CLOUD,getX(),getY()+.4,getZ(),70,radius*.4,.3,radius*.4,.12);
+    }
     private void hit(LivingEntity e,Vec3 origin,float amount,double push,boolean fire) {
         if(struck.contains(e.getUUID())||!visible(origin,e.getBoundingBox().getCenter()))return;
         struck.add(e.getUUID());
-        if(e.hurt(fire?VarkhunModule.heat(this,this):damageSources().mobAttack(this),amount*(stage==3?1.12f:1f))) {
+        if(e.hurt(fire?VarkhunModule.heat(this,this):damageSources().mobAttack(this),amount*power()*(stage==3?1.12f:1f))) {
             if(fire)e.setSecondsOnFire(4);
             Vec3 q=e.position().subtract(origin);
             e.knockback(push,-q.x,-q.z);

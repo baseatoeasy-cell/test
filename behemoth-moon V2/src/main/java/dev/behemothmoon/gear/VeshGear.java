@@ -131,7 +131,7 @@ public final class VeshGear {
         private final Multimap<Attribute, AttributeModifier> mods;
 
         Glaive() {
-            super(VeshTier.INSTANCE, 16, -2.6F, new Item.Properties().fireResistant().rarity(Rarity.RARE));
+            super(VeshTier.INSTANCE, 21, -2.6F, new Item.Properties().fireResistant().rarity(Rarity.RARE)); // v2.32.0 - 28 attack
             ImmutableMultimap.Builder<Attribute, AttributeModifier> b = ImmutableMultimap.builder();
             b.putAll(super.getDefaultAttributeModifiers(EquipmentSlot.MAINHAND));
             b.put(ForgeMod.ENTITY_REACH.get(), new AttributeModifier(REACH, "Vesh glaive reach", 1.0, AttributeModifier.Operation.ADDITION));
@@ -142,6 +142,12 @@ public final class VeshGear {
         @SuppressWarnings("deprecation")
         public Multimap<Attribute, AttributeModifier> getDefaultAttributeModifiers(EquipmentSlot slot) {
             return slot == EquipmentSlot.MAINHAND ? mods : super.getDefaultAttributeModifiers(slot);
+        }
+
+        /** v2.32.0 - its own cleave (up to 3 enemies a swing) replaces the sword's sweep. */
+        @Override
+        public boolean canPerformAction(ItemStack stack, net.minecraftforge.common.ToolAction action) {
+            return action != net.minecraftforge.common.ToolActions.SWORD_SWEEP && super.canPerformAction(stack, action);
         }
 
         @Override
@@ -264,12 +270,53 @@ public final class VeshGear {
             return;
         }
         var src = e.getSource();
+        if (!cleaving && src.getEntity() instanceof Player p && src.getDirectEntity() == p && p.getMainHandItem().is(GLAIVE.get())) {
+            cleave(p, v, e.getAmount());
+        }
         if (src.is(DamageTypeTags.IS_FIRE) && fullSet(v)) {
             e.setCanceled(true); // (a second guard, after the attack event)
             return;
         }
+        if (dev.behemothmoon.creature.DragonFire.is(src) && fullSet(v)) {
+            e.setAmount(e.getAmount() * 0.5F); // v2.32.0 - the drake's own scales: half the dragons' fire
+        }
         if (src.getEntity() instanceof LivingEntity attacker && src.getDirectEntity() == attacker && attacker != v && !attacker.fireImmune() && fullSet(v)) {
             attacker.setSecondsOnFire(4);
+        }
+    }
+
+    private static boolean cleaving;
+
+    /**
+     * v2.32.0 - the glaive's swing (Alexandre: "par swing, il peut toucher jusqu'à 3 ennemis"): besides its target, the
+     * two nearest enemies within 3.5 blocks of it, in front of the wielder and within his reach, take the same blow,
+     * with its poison and fire. Players, tamed animals and villagers are spared.
+     */
+    static void cleave(Player p, LivingEntity first, float amount) {
+        double reach = p.getEntityReach() + 1.0;
+        Vec3 look = p.getLookAngle();
+        var others = p.level().getEntitiesOfClass(LivingEntity.class, first.getBoundingBox().inflate(3.5), x -> x != first && x != p && x.isAlive()
+                && !(x instanceof Player) && !(x instanceof net.minecraft.world.entity.TamableAnimal t && t.isTame()) && !(x instanceof net.minecraft.world.entity.npc.AbstractVillager)
+                && !(x instanceof net.minecraft.world.entity.decoration.ArmorStand) && !x.isAlliedTo(p)
+                && x.distanceTo(p) <= reach && x.position().subtract(p.position()).normalize().dot(look) > 0.2);
+        others.sort(java.util.Comparator.comparingDouble(x -> x.distanceToSqr(first)));
+        cleaving = true;
+        try {
+            for (int i = 0; i < Math.min(2, others.size()); i++) {
+                LivingEntity x = others.get(i);
+                if (x.hurt(p.damageSources().playerAttack(p), amount)) {
+                    x.addEffect(new MobEffectInstance(MobEffects.POISON, 100, 1), p);
+                    if (!x.fireImmune()) {
+                        x.setSecondsOnFire(4);
+                    }
+                    x.knockback(0.4, p.getX() - x.getX(), p.getZ() - x.getZ());
+                }
+            }
+        } finally {
+            cleaving = false;
+        }
+        if (!others.isEmpty() && p.level() instanceof net.minecraft.server.level.ServerLevel sl) {
+            sl.sendParticles(net.minecraft.core.particles.ParticleTypes.SWEEP_ATTACK, first.getX(), first.getY(0.5), first.getZ(), 1, 0, 0, 0, 0);
         }
     }
 
