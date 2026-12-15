@@ -1629,6 +1629,7 @@ public final class SkyShots {
     /** v2.30.0 - one action at a regional anvil's screen, by the server's own path (the mode guessed from the items). */
     private static void anvilTry(ServerPlayer p, BlockPos pos, net.minecraft.world.item.ItemStack left, net.minecraft.world.item.ItemStack right, String name, String label) {
         p.closeContainer();
+        p.teleportTo((ServerLevel) p.level(), pos.getX() + 0.5, pos.getY(), pos.getZ() + 2.5, 180.0F, 20.0F);
         useOn(p, pos, net.minecraft.world.item.ItemStack.EMPTY);
         if (!(p.containerMenu instanceof dev.behemothmoon.camp.AtelierMenu m)) {
             log("q230 " + label + ": no menu (" + p.containerMenu + ")");
@@ -2005,47 +2006,42 @@ public final class SkyShots {
     /** v2.30.0 - the V3 workshops side by side, the fumoir, the four anvil screens, the anvils' rules, the new Drake de Vesh. */
     private static void scarlet230(Minecraft mc, MinecraftServer server, int[] a) {
         int x = a[0], y = a[1], z = a[2];
-        String[] row1 = {"feu_val", "feu_croissants", "feu_legion", "enclume_selenite", "enclume_argent_lunaire", "enclume_sanguinite", "enclume_heliorite"};
-        String[] row2 = {"abreuvoir", "phare", "sismographe", "metier_jade", "sechoir", "presse_trempe", "fumoir_de_campagne"};
+        String[] row = {"feu_val", "feu_croissants", "feu_legion", "enclume_selenite", "enclume_argent_lunaire", "enclume_sanguinite", "enclume_heliorite",
+                "abreuvoir", "phare", "sismographe", "metier_jade", "sechoir", "presse_trempe", "fumoir_de_campagne"};
+        java.util.function.IntFunction<BlockPos> at = i -> new BlockPos(x - 13 + i * 2, y, z);
         STEPS.add(mc2 -> setTime(mc2, BASE_DAY + 2000));
         STEPS.add(mc2 -> teleport(mc2, new Vec3(x + 0.5, y + 1, z + 8.5)) ? 100 : 1);
         STEPS.add(mc2 -> {
             server.executeBlocking(() -> {
                 server.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(false, server);
                 command(server, String.format("kill @e[type=!player,x=%d,y=%d,z=%d,distance=..160]", x, y, z));
-                for (int dy = 0; dy <= 14; dy += 2) {
-                    command(server, String.format("fill %d %d %d %d %d %d air", x - 24, y + dy, z - 16, x + 24, y + dy + 1, z + 26));
+                for (int dy = 0; dy <= 16; dy += 2) {
+                    command(server, String.format("fill %d %d %d %d %d %d air", x - 24, y + dy, z - 30, x + 24, y + dy + 1, z + 26));
                 }
-                command(server, String.format("fill %d %d %d %d %d %d behemothmoon:scorched_rock", x - 24, y - 3, z - 16, x + 24, y - 1, z + 26));
+                command(server, String.format("fill %d %d %d %d %d %d behemothmoon:scorched_rock", x - 24, y - 3, z - 30, x + 24, y - 1, z + 26));
                 ServerLevel moon = server.getLevel(Behemoon.LEVEL);
                 ServerPlayer p = sp(server);
                 p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
                 p.setInvulnerable(true);
                 p.giveExperienceLevels(500);
-                for (int i = 0; i < 7; i++) {
-                    String b = row1[i];
-                    String st = b.startsWith("feu") ? "[facing=south,lit=true]" : b.equals("enclume_argent_lunaire") ? "[facing=west,usure=2]" : b.startsWith("enclume") ? "[facing=west]" : "";
-                    command(server, String.format("setblock %d %d %d behemothmoon:%s%s", x - 9 + i * 3, y, z, b, st));
-                    b = row2[i];
-                    st = b.equals("fumoir_de_campagne") ? "[facing=south,lit=true]" : "[facing=south]";
+                for (int i = 0; i < row.length; i++) {
+                    String b = row[i];
+                    String st = b.startsWith("feu") || b.startsWith("fumoir") ? "[facing=south,lit=true]" : b.equals("enclume_argent_lunaire") ? "[facing=west,usure=2]"
+                            : b.startsWith("enclume") ? "[facing=west]" : "[facing=south]";
                     if (b.equals("presse_trempe")) {
-                        command(server, String.format("setblock %d %d %d minecraft:lava", x - 9 + i * 3, y - 1, z + 5));
+                        command(server, String.format("setblock %d %d %d minecraft:lava", at.apply(i).getX(), y - 1, z));
                     }
-                    command(server, String.format("setblock %d %d %d behemothmoon:%s%s", x - 9 + i * 3, y, z + 5, b, st));
+                    command(server, String.format("setblock %d %d %d behemothmoon:%s%s", at.apply(i).getX(), y, z, b, st));
                 }
                 p.teleportTo(moon, x + 0.5, y, z + 3.5, 180.0F, 20.0F);
-                // the fires with their food
                 for (int i = 0; i < 3; i++) {
-                    BlockPos f = new BlockPos(x - 9 + i * 3, y, z);
                     var food = new net.minecraft.world.item.ItemStack(i == 0 ? net.minecraft.world.item.Items.CHICKEN : i == 1 ? net.minecraft.world.item.Items.COD : net.minecraft.world.item.Items.BEEF, 8);
                     for (int k = 0; k < 8; k++) {
-                        useOn(p, f, food);
+                        useOn(p, at.apply(i), food);
                     }
                 }
-                // the trough full, the lighthouse cyan, the loom loaded, the rack with three fish, the press working
-                BlockPos tr = new BlockPos(x - 9, y, z + 5), ph = new BlockPos(x - 6, y, z + 5), si = new BlockPos(x - 3, y, z + 5),
-                        lo = new BlockPos(x, y, z + 5), se = new BlockPos(x + 3, y, z + 5), pr = new BlockPos(x + 6, y, z + 5), fu = new BlockPos(x + 9, y, z + 5);
-                for (int k = 0; k < 4; k++) {
+                BlockPos tr = at.apply(7), ph = at.apply(8), si = at.apply(9), lo = at.apply(10), se = at.apply(11), pr = at.apply(12), fu = at.apply(13);
+                for (int k = 0; k < 3; k++) {
                     useOn(p, tr, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.WATER_BUCKET));
                 }
                 useOn(p, ph, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.CYAN_STAINED_GLASS));
@@ -2063,51 +2059,41 @@ public final class SkyShots {
                     be.setItem(10, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.COAL, 4));
                     be.toggleDoor();
                 }
-                var g = put(moon, "lava_golem", si.getX() + 0.5, y, si.getZ() + 12.5, 0.0F);
+                var g = put(moon, "lava_golem", si.getX() + 0.5, y, si.getZ() - 12.5, 0.0F);
                 g.setNoAi(true);
+                if (moon.getBlockEntity(tr) instanceof dev.behemothmoon.camp.Trough.TroughEntity t) {
+                    log("q230 trough water " + t.quarters + "/16 quarters");
+                }
                 p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, net.minecraft.world.item.ItemStack.EMPTY);
-                p.teleportTo(moon, x + 0.5, y + 3, z + 15.5, 180.0F, 16.0F);
+                p.teleportTo(moon, x + 0.5, y + 6, z + 22.5, 180.0F, 14.0F);
             });
             yaw = 180.0F;
-            pitch = 16.0F;
+            pitch = 14.0F;
             return 120;
         });
-        STEPS.add(mc2 -> shot(mc2, "scarlet_q230_ateliers_face"));
-        STEPS.add(mc2 -> {
-            server.executeBlocking(() -> sp(server).teleportTo(server.getLevel(Behemoon.LEVEL), x + 0.5, y + 2.6, z + 3.2, 180.0F, 38.0F));
-            yaw = 180.0F;
-            pitch = 38.0F;
-            return 30;
-        });
-        STEPS.add(mc2 -> shot(mc2, "scarlet_q230_feux_enclumes"));
-        STEPS.add(mc2 -> {
-            server.executeBlocking(() -> sp(server).teleportTo(server.getLevel(Behemoon.LEVEL), x + 0.5, y + 2.2, z + 9.0, 180.0F, 30.0F));
-            yaw = 180.0F;
-            pitch = 30.0F;
-            return 30;
-        });
-        STEPS.add(mc2 -> shot(mc2, "scarlet_q230_camp"));
-        STEPS.add(mc2 -> {
-            server.executeBlocking(() -> sp(server).teleportTo(server.getLevel(Behemoon.LEVEL), x + 7.2, y + 1.6, z + 7.4, 135.0F, 20.0F));
-            yaw = 135.0F;
-            pitch = 20.0F;
-            return 30;
-        });
-        STEPS.add(mc2 -> shot(mc2, "scarlet_q230_fumoir_presse"));
-        STEPS.add(mc2 -> {
-            server.executeBlocking(() -> sp(server).teleportTo(server.getLevel(Behemoon.LEVEL), x - 13.5, y + 3, z - 3.5, -135.0F, 25.0F));
-            yaw = -135.0F;
-            pitch = 25.0F;
-            return 30;
-        });
-        STEPS.add(mc2 -> shot(mc2, "scarlet_q230_ateliers_arriere"));
+        STEPS.add(mc2 -> shot(mc2, "scarlet_q230_ateliers_tous"));
+        // the left half and the right half, closer; then the fumoir and the press, the seismograph, three sides each
+        double[][] views = {{-6.5, 2.4, 7.5, 180, 16}, {7.5, 2.4, 7.5, 180, 16}, {13.5, 1.5, 2.6, 180, 22}, {15.4, 1.6, -1.0, 90, 22},
+                {13.5, 1.6, -2.4, 0, 22}, {11.5, 1.2, 2.2, 160, 18}, {5.5, 1.3, 1.9, 180, 16}, {-0.5, 1.6, 2.3, 180, 28}};
+        String[] names = {"gauche", "droite", "fumoir_face", "fumoir_cote", "fumoir_dos", "presse", "sismographe", "enclumes"};
+        for (int i = 0; i < views.length; i++) {
+            double[] v = views[i];
+            String n = names[i];
+            STEPS.add(mc2 -> {
+                server.executeBlocking(() -> sp(server).teleportTo(server.getLevel(Behemoon.LEVEL), x + v[0], y + v[1], z + v[2], (float) v[3], (float) v[4]));
+                yaw = (float) v[3];
+                pitch = (float) v[4];
+                return 25;
+            });
+            STEPS.add(mc2 -> shot(mc2, "scarlet_q230_" + n));
+        }
         // the anvils' rules (04-VALIDATION): raw costs, material, rename, restore
         STEPS.add(mc2 -> {
             server.executeBlocking(() -> {
                 ServerPlayer p = sp(server);
                 ServerLevel moon = server.getLevel(Behemoon.LEVEL);
                 p.teleportTo(moon, x + 0.5, y, z + 2.5, 180.0F, 20.0F);
-                BlockPos sel = new BlockPos(x, y, z), arg = new BlockPos(x + 3, y, z), san = new BlockPos(x + 6, y, z), hel = new BlockPos(x + 9, y, z);
+                BlockPos sel = new BlockPos(x - 7, y, z), arg = new BlockPos(x - 5, y, z), san = new BlockPos(x - 3, y, z), hel = new BlockPos(x - 1, y, z);
                 for (int pen : new int[]{3, 7, 15, 31, 63}) {
                     var sw = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND_SWORD);
                     sw.setRepairCost(pen);
@@ -2154,13 +2140,14 @@ public final class SkyShots {
             return 20;
         });
         // the four screens, each with a real example
-        String[][] screens = {{"selenite", "0"}, {"argent_lunaire", "3"}, {"sanguinite", "6"}, {"heliorite", "9"}};
+        String[][] screens = {{"selenite", "-7"}, {"argent_lunaire", "-5"}, {"sanguinite", "-3"}, {"heliorite", "-1"}};
         for (String[] sc : screens) {
             STEPS.add(mc2 -> {
                 server.executeBlocking(() -> {
                     ServerPlayer p = sp(server);
                     BlockPos an = new BlockPos(x + Integer.parseInt(sc[1]), y, z);
                     p.closeContainer();
+                    p.teleportTo(server.getLevel(Behemoon.LEVEL), an.getX() + 0.5, y, an.getZ() + 2.5, 180.0F, 20.0F);
                     useOn(p, an, net.minecraft.world.item.ItemStack.EMPTY);
                     if (p.containerMenu instanceof dev.behemothmoon.camp.AtelierMenu m) {
                         net.minecraft.world.item.ItemStack left, right;
@@ -2215,12 +2202,14 @@ public final class SkyShots {
             server.executeBlocking(() -> {
                 ServerLevel moon = server.getLevel(Behemoon.LEVEL);
                 ServerPlayer p = sp(server);
-                command(server, String.format("summon behemothmoon:drake_de_vesh %d %d %d {SyrkhaAsleep:1b,PersistenceRequired:1b}", x, y, z - 10));
-                var d = moon.getEntitiesOfClass(fr.behemoon.syrkha.Syrkha.class, new net.minecraft.world.phys.AABB(new BlockPos(x, y, z - 10)).inflate(8));
+                command(server, String.format("summon behemothmoon:drake_de_vesh %d %d %d {SyrkhaAsleep:1b,PersistenceRequired:1b}", x, y, z + 14));
+                var d = moon.getEntitiesOfClass(fr.behemoon.syrkha.Syrkha.class, new net.minecraft.world.phys.AABB(new BlockPos(x, y, z + 14)).inflate(8));
                 log("q230 drake summoned: " + d.size() + (d.isEmpty() ? "" : ", name " + d.get(0).getDisplayName().getString() + ", health " + d.get(0).getHealth()
                         + "/" + d.get(0).getMaxHealth() + ", armour " + d.get(0).getArmorValue()));
                 p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
-                p.teleportTo(moon, x + 0.5, y + 3, z + 6.5, 180.0F, 15.0F);
+                p.setInvulnerable(false);
+                p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, 20 * 120, 4, false, false));
+                p.teleportTo(moon, x + 0.5, y + 3, z + 26.5, 180.0F, 15.0F);
             });
             yaw = 180.0F;
             pitch = 15.0F;
@@ -2228,7 +2217,7 @@ public final class SkyShots {
         });
         STEPS.add(mc2 -> shot(mc2, "scarlet_q230_drake_dort"));
         STEPS.add(mc2 -> {
-            server.executeBlocking(() -> sp(server).teleportTo(server.getLevel(Behemoon.LEVEL), x + 0.5, y, z - 2.5, 180.0F, 5.0F));
+            server.executeBlocking(() -> sp(server).teleportTo(server.getLevel(Behemoon.LEVEL), x + 0.5, y, z + 22.5, 180.0F, 5.0F));
             yaw = 180.0F;
             pitch = 5.0F;
             return 140;
@@ -2236,7 +2225,7 @@ public final class SkyShots {
         STEPS.add(mc2 -> {
             server.executeBlocking(() -> {
                 ServerLevel moon = server.getLevel(Behemoon.LEVEL);
-                var d = moon.getEntitiesOfClass(fr.behemoon.syrkha.Syrkha.class, new net.minecraft.world.phys.AABB(new BlockPos(x, y, z - 10)).inflate(60));
+                var d = moon.getEntitiesOfClass(fr.behemoon.syrkha.Syrkha.class, new net.minecraft.world.phys.AABB(new BlockPos(x, y, z + 14)).inflate(60));
                 log("q230 drake with a player 8 blocks away for 7 s: " + d.stream().map(e -> "target " + (e.getTarget() == null ? "none" : e.getTarget().getName().getString())
                         + ", at " + String.format("%.1f", e.position().distanceTo(sp(server).position())) + " blocks, y+" + String.format("%.1f", e.getY() - y)).toList()
                         + ", player health " + sp(server).getHealth());
@@ -2245,7 +2234,7 @@ public final class SkyShots {
         });
         STEPS.add(mc2 -> shot(mc2, "scarlet_q230_drake_eveil"));
         STEPS.add(mc2 -> {
-            server.executeBlocking(() -> sp(server).teleportTo(server.getLevel(Behemoon.LEVEL), x + 0.5, y + 4, z + 14.5, 180.0F, 5.0F));
+            server.executeBlocking(() -> sp(server).teleportTo(server.getLevel(Behemoon.LEVEL), x + 0.5, y + 4, z + 30.5, 180.0F, 5.0F));
             return 120;
         });
         STEPS.add(mc2 -> shot(mc2, "scarlet_q230_drake_combat"));
@@ -2254,7 +2243,7 @@ public final class SkyShots {
         STEPS.add(mc2 -> {
             server.executeBlocking(() -> {
                 ServerLevel moon = server.getLevel(Behemoon.LEVEL);
-                command(server, "kill @e[type=behemothmoon:drake_de_vesh]");
+                command(server, String.format("kill @e[type=behemothmoon:drake_de_vesh,x=%d,y=%d,z=%d,distance=..80]", x, y, z));
                 var nests = dev.behemothmoon.worldgen.DrakeNests.near(moon.getSeed(), a[0], a[2], 4, 3, moon.getChunkSource().getGenerator(), moon.getChunkSource().randomState(), moon);
                 log("q230 nests near: " + nests);
                 if (!nests.isEmpty()) {
