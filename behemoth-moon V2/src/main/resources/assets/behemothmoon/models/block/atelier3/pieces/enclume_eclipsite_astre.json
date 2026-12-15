@@ -1,0 +1,148 @@
+{
+ "parent": "minecraft:block/block",
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "particle": "behemothmoon:block/atelier3/enclume_eclipsite_bris",
+  "base": "behemothmoon:block/atelier3/enclume_eclipsite"
+ },
+ "elements": [
+  {
+   "name": "astre_space",
+   "from": [
+    3.93,
+    2.99,
+    7.766
+   ],
+   "to": [
+    10.07,
+    9.13,
+    7.774
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      8.40625,
+      1.5625,
+      8.96875,
+      1.625
+     ],
+     "texture": "#base"
+    },
+    "down": {
+     "uv": [
+      8.40625,
+      1.5625,
+      8.96875,
+      1.625
+     ],
+     "texture": "#base"
+    },
+    "north": {
+     "uv": [
+      9.09375,
+      1.5625,
+      10.0625,
+      2.53125
+     ],
+     "texture": "#base"
+    },
+    "south": {
+     "uv": [
+      9.09375,
+      1.5625,
+      10.0625,
+      2.53125
+     ],
+     "texture": "#base"
+    },
+    "east": {
+     "uv": [
+      10.1875,
+      1.5625,
+      10.25,
+      2.125
+     ],
+     "texture": "#base"
+    },
+    "west": {
+     "uv": [
+      10.1875,
+      1.5625,
+      10.25,
+      2.125
+     ],
+     "texture": "#base"
+    }
+   }
+  },
+  {
+   "name": "astre_space",
+   "from": [
+    3.93,
+    2.99,
+    8.226
+   ],
+   "to": [
+    10.07,
+    9.13,
+    8.234
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      8.40625,
+      1.5625,
+      8.96875,
+      1.625
+     ],
+     "texture": "#base"
+    },
+    "down": {
+     "uv": [
+      8.40625,
+      1.5625,
+      8.96875,
+      1.625
+     ],
+     "texture": "#base"
+    },
+    "north": {
+     "uv": [
+      9.09375,
+      1.5625,
+      10.0625,
+      2.53125
+     ],
+     "texture": "#base"
+    },
+    "south": {
+     "uv": [
+      9.09375,
+      1.5625,
+      10.0625,
+      2.53125
+     ],
+     "texture": "#base"
+    },
+    "east": {
+     "uv": [
+      10.1875,
+      1.5625,
+      10.25,
+      2.125
+     ],
+     "texture": "#base"
+    },
+    "west": {
+     "uv": [
+      10.1875,
+      1.5625,
+      10.25,
+      2.125
+     ],
+     "texture": "#base"
+    }
+   }
+  }
+ ]
+}

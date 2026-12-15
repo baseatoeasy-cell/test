@@ -1,117 +1,121 @@
 {
-  "multipart": [
-    {
-      "when": {
-        "facing": "east"
-      },
-      "apply": {
-        "model": "behemothmoon:block/enclume_selenite"
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "usure": "1"
-      },
-      "apply": {
-        "model": "behemothmoon:block/enclume_fissures_1"
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "usure": "2"
-      },
-      "apply": {
-        "model": "behemothmoon:block/enclume_fissures_2"
-      }
-    },
-    {
-      "when": {
-        "facing": "south"
-      },
-      "apply": {
-        "model": "behemothmoon:block/enclume_selenite",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "usure": "1"
-      },
-      "apply": {
-        "model": "behemothmoon:block/enclume_fissures_1",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "usure": "2"
-      },
-      "apply": {
-        "model": "behemothmoon:block/enclume_fissures_2",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "west"
-      },
-      "apply": {
-        "model": "behemothmoon:block/enclume_selenite",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "usure": "1"
-      },
-      "apply": {
-        "model": "behemothmoon:block/enclume_fissures_1",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "usure": "2"
-      },
-      "apply": {
-        "model": "behemothmoon:block/enclume_fissures_2",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "north"
-      },
-      "apply": {
-        "model": "behemothmoon:block/enclume_selenite",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "usure": "1"
-      },
-      "apply": {
-        "model": "behemothmoon:block/enclume_fissures_1",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "usure": "2"
-      },
-      "apply": {
-        "model": "behemothmoon:block/enclume_fissures_2",
-        "y": 270
-      }
-    }
-  ]
+ "multipart": [
+  {
+   "when": {
+    "facing": "east",
+    "usure": "0"
+   },
+   "apply": {
+    "model": "behemothmoon:block/atelier3/pieces/enclume_selenite_body"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "usure": "1"
+   },
+   "apply": {
+    "model": "behemothmoon:block/atelier3/pieces/enclume_selenite_body_usure1"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "usure": "2"
+   },
+   "apply": {
+    "model": "behemothmoon:block/atelier3/pieces/enclume_selenite_body_usure2"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "usure": "0"
+   },
+   "apply": {
+    "model": "behemothmoon:block/atelier3/pieces/enclume_selenite_body",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "usure": "1"
+   },
+   "apply": {
+    "model": "behemothmoon:block/atelier3/pieces/enclume_selenite_body_usure1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "usure": "2"
+   },
+   "apply": {
+    "model": "behemothmoon:block/atelier3/pieces/enclume_selenite_body_usure2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "usure": "0"
+   },
+   "apply": {
+    "model": "behemothmoon:block/atelier3/pieces/enclume_selenite_body",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "usure": "1"
+   },
+   "apply": {
+    "model": "behemothmoon:block/atelier3/pieces/enclume_selenite_body_usure1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "usure": "2"
+   },
+   "apply": {
+    "model": "behemothmoon:block/atelier3/pieces/enclume_selenite_body_usure2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "usure": "0"
+   },
+   "apply": {
+    "model": "behemothmoon:block/atelier3/pieces/enclume_selenite_body",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "usure": "1"
+   },
+   "apply": {
+    "model": "behemothmoon:block/atelier3/pieces/enclume_selenite_body_usure1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "usure": "2"
+   },
+   "apply": {
+    "model": "behemothmoon:block/atelier3/pieces/enclume_selenite_body_usure2",
+    "y": 270
+   }
+  }
+ ]
 }

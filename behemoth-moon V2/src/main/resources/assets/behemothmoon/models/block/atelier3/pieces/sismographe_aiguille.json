@@ -1,0 +1,88 @@
+{
+ "parent": "minecraft:block/block",
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "particle": "behemothmoon:block/atelier3/sismographe_bris",
+  "base": "behemothmoon:block/atelier3/sismographe"
+ },
+ "elements": [
+  {
+   "name": "aiguille_red",
+   "from": [
+    7.085,
+    1.49,
+    1.07
+   ],
+   "to": [
+    7.375,
+    4.93,
+    1.35
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      10.96875,
+      1.09375,
+      11.03125,
+      1.15625
+     ],
+     "texture": "#base"
+    },
+    "down": {
+     "uv": [
+      10.96875,
+      1.09375,
+      11.03125,
+      1.15625
+     ],
+     "texture": "#base"
+    },
+    "north": {
+     "uv": [
+      11.15625,
+      1.09375,
+      11.21875,
+      1.40625
+     ],
+     "texture": "#base"
+    },
+    "south": {
+     "uv": [
+      11.15625,
+      1.09375,
+      11.21875,
+      1.40625
+     ],
+     "texture": "#base"
+    },
+    "east": {
+     "uv": [
+      11.15625,
+      1.09375,
+      11.21875,
+      1.40625
+     ],
+     "texture": "#base"
+    },
+    "west": {
+     "uv": [
+      11.15625,
+      1.09375,
+      11.21875,
+      1.40625
+     ],
+     "texture": "#base"
+    }
+   },
+   "rotation": {
+    "axis": "z",
+    "angle": 22.5,
+    "origin": [
+     7.23,
+     3.21,
+     1.21
+    ]
+   }
+  }
+ ]
+}

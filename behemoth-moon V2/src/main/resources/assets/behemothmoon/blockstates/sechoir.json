@@ -1,19 +1,39 @@
 {
-  "variants": {
-    "facing=north": {
-      "model": "behemothmoon:block/sechoir"
-    },
-    "facing=east": {
-      "model": "behemothmoon:block/sechoir",
-      "y": 90
-    },
-    "facing=south": {
-      "model": "behemothmoon:block/sechoir",
-      "y": 180
-    },
-    "facing=west": {
-      "model": "behemothmoon:block/sechoir",
-      "y": 270
-    }
+ "multipart": [
+  {
+   "when": {
+    "facing": "north"
+   },
+   "apply": {
+    "model": "behemothmoon:block/atelier3/pieces/sechoir_body"
+   }
+  },
+  {
+   "when": {
+    "facing": "east"
+   },
+   "apply": {
+    "model": "behemothmoon:block/atelier3/pieces/sechoir_body",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south"
+   },
+   "apply": {
+    "model": "behemothmoon:block/atelier3/pieces/sechoir_body",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west"
+   },
+   "apply": {
+    "model": "behemothmoon:block/atelier3/pieces/sechoir_body",
+    "y": 270
+   }
   }
+ ]
 }

@@ -1,195 +1,39 @@
 {
-  "multipart": [
-    {
-      "when": {
-        "facing": "north"
-      },
-      "apply": {
-        "model": "behemothmoon:block/abreuvoir"
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "niveau": "1"
-      },
-      "apply": {
-        "model": "behemothmoon:block/abreuvoir_eau_1"
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "niveau": "2"
-      },
-      "apply": {
-        "model": "behemothmoon:block/abreuvoir_eau_2"
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "niveau": "3"
-      },
-      "apply": {
-        "model": "behemothmoon:block/abreuvoir_eau_3"
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "niveau": "4"
-      },
-      "apply": {
-        "model": "behemothmoon:block/abreuvoir_eau_4"
-      }
-    },
-    {
-      "when": {
-        "facing": "east"
-      },
-      "apply": {
-        "model": "behemothmoon:block/abreuvoir",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "niveau": "1"
-      },
-      "apply": {
-        "model": "behemothmoon:block/abreuvoir_eau_1",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "niveau": "2"
-      },
-      "apply": {
-        "model": "behemothmoon:block/abreuvoir_eau_2",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "niveau": "3"
-      },
-      "apply": {
-        "model": "behemothmoon:block/abreuvoir_eau_3",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "niveau": "4"
-      },
-      "apply": {
-        "model": "behemothmoon:block/abreuvoir_eau_4",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "south"
-      },
-      "apply": {
-        "model": "behemothmoon:block/abreuvoir",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "niveau": "1"
-      },
-      "apply": {
-        "model": "behemothmoon:block/abreuvoir_eau_1",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "niveau": "2"
-      },
-      "apply": {
-        "model": "behemothmoon:block/abreuvoir_eau_2",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "niveau": "3"
-      },
-      "apply": {
-        "model": "behemothmoon:block/abreuvoir_eau_3",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "niveau": "4"
-      },
-      "apply": {
-        "model": "behemothmoon:block/abreuvoir_eau_4",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "west"
-      },
-      "apply": {
-        "model": "behemothmoon:block/abreuvoir",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "niveau": "1"
-      },
-      "apply": {
-        "model": "behemothmoon:block/abreuvoir_eau_1",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "niveau": "2"
-      },
-      "apply": {
-        "model": "behemothmoon:block/abreuvoir_eau_2",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "niveau": "3"
-      },
-      "apply": {
-        "model": "behemothmoon:block/abreuvoir_eau_3",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "niveau": "4"
-      },
-      "apply": {
-        "model": "behemothmoon:block/abreuvoir_eau_4",
-        "y": 270
-      }
-    }
-  ]
+ "multipart": [
+  {
+   "when": {
+    "facing": "north"
+   },
+   "apply": {
+    "model": "behemothmoon:block/atelier3/pieces/abreuvoir_body"
+   }
+  },
+  {
+   "when": {
+    "facing": "east"
+   },
+   "apply": {
+    "model": "behemothmoon:block/atelier3/pieces/abreuvoir_body",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south"
+   },
+   "apply": {
+    "model": "behemothmoon:block/atelier3/pieces/abreuvoir_body",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west"
+   },
+   "apply": {
+    "model": "behemothmoon:block/atelier3/pieces/abreuvoir_body",
+    "y": 270
+   }
+  }
+ ]
 }

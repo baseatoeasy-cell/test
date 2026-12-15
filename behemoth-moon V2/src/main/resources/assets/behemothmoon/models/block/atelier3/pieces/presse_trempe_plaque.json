@@ -1,0 +1,172 @@
+{
+ "parent": "minecraft:block/block",
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "particle": "behemothmoon:block/atelier3/presse_trempe_bris",
+  "base": "behemothmoon:block/atelier3/presse_trempe"
+ },
+ "elements": [
+  {
+   "name": "plaque_blood",
+   "from": [
+    5.75,
+    2.55,
+    6.315
+   ],
+   "to": [
+    10.25,
+    3.13,
+    9.685
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      7.1875,
+      1.1875,
+      7.625,
+      1.5
+     ],
+     "texture": "#base"
+    },
+    "down": {
+     "uv": [
+      7.1875,
+      1.1875,
+      7.625,
+      1.5
+     ],
+     "texture": "#base"
+    },
+    "north": {
+     "uv": [
+      7.75,
+      1.1875,
+      8.1875,
+      1.25
+     ],
+     "texture": "#base"
+    },
+    "south": {
+     "uv": [
+      7.75,
+      1.1875,
+      8.1875,
+      1.25
+     ],
+     "texture": "#base"
+    },
+    "east": {
+     "uv": [
+      8.3125,
+      1.1875,
+      8.625,
+      1.25
+     ],
+     "texture": "#base"
+    },
+    "west": {
+     "uv": [
+      8.3125,
+      1.1875,
+      8.625,
+      1.25
+     ],
+     "texture": "#base"
+    }
+   }
+  },
+  {
+   "name": "plaque_core",
+   "from": [
+    5.75,
+    3.13,
+    6.315
+   ],
+   "to": [
+    10.25,
+    3.71,
+    9.685
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      8.75,
+      1.1875,
+      9.1875,
+      1.5
+     ],
+     "texture": "#base",
+     "forge_data": {
+      "block_light": 15,
+      "sky_light": 15
+     }
+    },
+    "down": {
+     "uv": [
+      8.75,
+      1.1875,
+      9.1875,
+      1.5
+     ],
+     "texture": "#base",
+     "forge_data": {
+      "block_light": 15,
+      "sky_light": 15
+     }
+    },
+    "north": {
+     "uv": [
+      9.3125,
+      1.1875,
+      9.75,
+      1.25
+     ],
+     "texture": "#base",
+     "forge_data": {
+      "block_light": 15,
+      "sky_light": 15
+     }
+    },
+    "south": {
+     "uv": [
+      9.3125,
+      1.1875,
+      9.75,
+      1.25
+     ],
+     "texture": "#base",
+     "forge_data": {
+      "block_light": 15,
+      "sky_light": 15
+     }
+    },
+    "east": {
+     "uv": [
+      9.875,
+      1.1875,
+      10.1875,
+      1.25
+     ],
+     "texture": "#base",
+     "forge_data": {
+      "block_light": 15,
+      "sky_light": 15
+     }
+    },
+    "west": {
+     "uv": [
+      9.875,
+      1.1875,
+      10.1875,
+      1.25
+     ],
+     "texture": "#base",
+     "forge_data": {
+      "block_light": 15,
+      "sky_light": 15
+     }
+    }
+   }
+  }
+ ]
+}

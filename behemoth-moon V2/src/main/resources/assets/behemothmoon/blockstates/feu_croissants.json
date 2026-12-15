@@ -1,34 +1,82 @@
 {
-  "variants": {
-    "facing=north,lit=true": {
-      "model": "behemothmoon:block/feu_croissants"
-    },
-    "facing=north,lit=false": {
-      "model": "behemothmoon:block/feu_croissants_eteint"
-    },
-    "facing=east,lit=true": {
-      "model": "behemothmoon:block/feu_croissants",
-      "y": 90
-    },
-    "facing=east,lit=false": {
-      "model": "behemothmoon:block/feu_croissants_eteint",
-      "y": 90
-    },
-    "facing=south,lit=true": {
-      "model": "behemothmoon:block/feu_croissants",
-      "y": 180
-    },
-    "facing=south,lit=false": {
-      "model": "behemothmoon:block/feu_croissants_eteint",
-      "y": 180
-    },
-    "facing=west,lit=true": {
-      "model": "behemothmoon:block/feu_croissants",
-      "y": 270
-    },
-    "facing=west,lit=false": {
-      "model": "behemothmoon:block/feu_croissants_eteint",
-      "y": 270
-    }
+ "multipart": [
+  {
+   "when": {
+    "facing": "north",
+    "lit": "true"
+   },
+   "apply": {
+    "model": "behemothmoon:block/atelier3/feu_croissants"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "lit": "true"
+   },
+   "apply": {
+    "model": "behemothmoon:block/atelier3/feu_croissants",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "lit": "true"
+   },
+   "apply": {
+    "model": "behemothmoon:block/atelier3/feu_croissants",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "lit": "true"
+   },
+   "apply": {
+    "model": "behemothmoon:block/atelier3/feu_croissants",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "lit": "false"
+   },
+   "apply": {
+    "model": "behemothmoon:block/atelier3/feu_croissants_off"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "lit": "false"
+   },
+   "apply": {
+    "model": "behemothmoon:block/atelier3/feu_croissants_off",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "lit": "false"
+   },
+   "apply": {
+    "model": "behemothmoon:block/atelier3/feu_croissants_off",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "lit": "false"
+   },
+   "apply": {
+    "model": "behemothmoon:block/atelier3/feu_croissants_off",
+    "y": 270
+   }
   }
+ ]
 }

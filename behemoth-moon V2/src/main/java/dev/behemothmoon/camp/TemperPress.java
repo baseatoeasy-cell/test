@@ -201,6 +201,11 @@ public final class TemperPress {
         /** Client: the screw's stroke, 0 at rest, 1 down on the plate. */
         public float stroke;
         public float strokeO;
+        /** Synced: a plate on the bed (being pressed, or waiting in the output); the press at work. */
+        public boolean plate;
+        public boolean working;
+        public float crank;
+        public float crankO;
 
         public PressEntity(BlockPos pos, BlockState state) {
             super(CampFarm.PRESSE_BE.get(), pos, state);
@@ -239,8 +244,12 @@ public final class TemperPress {
             Item plate = matching();
             ItemStack out = box.getItem(OUT);
             boolean room = plate != null && (out.isEmpty() || out.is(plate) && out.getCount() < out.getMaxStackSize());
-            if (h != hot) {
+            boolean pl = room || !out.isEmpty();
+            boolean wk = room && h;
+            if (h != hot || pl != this.plate || wk != working) {
                 hot = h;
+                this.plate = pl;
+                working = wk;
                 sync();
             }
             if (!room) {
@@ -294,6 +303,10 @@ public final class TemperPress {
         void clientTick() {
             strokeO = stroke;
             // down over the cycle's last 16 ticks, held, then back up
+            crankO = crank;
+            if (working) {
+                crank += 4.5F; // the crank turns while it works
+            }
             float target = time >= CYCLE - 16 ? 1.0F : 0.0F;
             stroke += (target - stroke) * (target > stroke ? 0.35F : 0.12F);
         }
@@ -363,7 +376,24 @@ public final class TemperPress {
             CompoundTag t = new CompoundTag();
             t.putInt("Time", time);
             t.putBoolean("Hot", hot);
+            t.putBoolean("Plate", plate);
+            t.putBoolean("Working", working);
             return t;
+        }
+
+        @Override
+        public void handleUpdateTag(CompoundTag tag) {
+            time = tag.getInt("Time");
+            hot = tag.getBoolean("Hot");
+            plate = tag.getBoolean("Plate");
+            working = tag.getBoolean("Working");
+        }
+
+        @Override
+        public void onDataPacket(net.minecraft.network.Connection net, ClientboundBlockEntityDataPacket pkt) {
+            if (pkt.getTag() != null) {
+                handleUpdateTag(pkt.getTag());
+            }
         }
 
         @Override

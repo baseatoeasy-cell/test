@@ -6,7 +6,29 @@ from PIL import Image, ImageDraw
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "..", "scarlet228"))
-from lot1 import jit, fill, bevel, model, anvil  # noqa: E402  (re-draws lot 1, harmless)
+rnd0 = random.Random(2908)
+
+
+def jit(c, k=6):
+    v = rnd0.randint(-k, k)
+    return tuple(max(0, min(255, x + v)) for x in c[:3]) + ((c[3],) if len(c) > 3 else (255,))
+
+
+def fill(c, k=6, size=16):
+    im = Image.new("RGBA", (size, size))
+    for x in range(size):
+        for y in range(size):
+            im.putpixel((x, y), jit(c, k))
+    return im
+
+
+def bevel(im, hi, lo):
+    for i in range(16):
+        im.putpixel((i, 0), hi)
+        im.putpixel((0, i), hi)
+        im.putpixel((i, 15), lo)
+        im.putpixel((15, i), lo)
+    return im
 
 R = os.path.join(HERE, "..", "..", "src", "main", "resources")
 A = os.path.join(R, "assets", "behemothmoon")
@@ -160,52 +182,7 @@ flame(176, 0, True)
 os.makedirs(os.path.join(A, "textures", "gui"), exist_ok=True)
 im.save(os.path.join(A, "textures", "gui", "presse_trempe.png"))
 
-# ---------------------------------------------------------------- the anvils' wear: cracks over the shared profile
-for lvl in (1, 2):
-    im = blank()
-    # a hairline crack or two: thin, dark grey (cutout draws any visible pixel opaque)
-    for _ in range(lvl):
-        x, y = rnd.randint(3, 12), rnd.randint(1, 5)
-        for _ in range(4 + lvl * 3):
-            if 0 <= x < 16 and 0 <= y < 16:
-                im.putpixel((x, y), (54, 48, 52, 255))
-            x += rnd.choice((-1, 0, 1))
-            y += 1
-    im.save(os.path.join(A, "textures", "block", "enclume_fissures_%d.png" % lvl))
-    els = anvil("#f", "#f", "#f", "#f")
-    for e in els:
-        e["from"] = [v - 0.02 for v in e["from"]]
-        e["to"] = [v + 0.02 for v in e["to"]]
-    model("enclume_fissures_%d" % lvl, {"f": "behemothmoon:block/enclume_fissures_%d" % lvl}, els)
-
-# ---------------------------------------------------------------- blockstates and item models
-BS = os.path.join(A, "blockstates")
-YROT = {"north": 0, "east": 90, "south": 180, "west": 270}
-for f in ("feu_val", "feu_croissants", "feu_legion"):
-    w(os.path.join(BS, f + ".json"), {"variants": {"facing=%s,lit=%s" % (fa, lit): dict({"model": "behemothmoon:block/" + f + ("" if lit == "true" else "_eteint")},
-                                                                                         **({"y": YROT[fa]} if YROT[fa] else {}))
-                                                   for fa in YROT for lit in ("true", "false")}})
-    w(os.path.join(A, "models", "item", f + ".json"), {"parent": "behemothmoon:block/" + f})
-# the anvil's model has its horn to the east: FACING is where the horn points
-HORN = {"east": 0, "south": 90, "west": 180, "north": 270}
-for f in ("enclume_selenite", "enclume_argent_lunaire", "enclume_sanguinite", "enclume_heliorite"):
-    parts = []
-    for fa, y in HORN.items():
-        parts.append({"when": {"facing": fa}, "apply": dict({"model": "behemothmoon:block/" + f}, **({"y": y} if y else {}))})
-        if f != "enclume_heliorite":
-            for lvl in (1, 2):
-                parts.append({"when": {"facing": fa, "usure": str(lvl)}, "apply": dict({"model": "behemothmoon:block/enclume_fissures_%d" % lvl}, **({"y": y} if y else {}))})
-    w(os.path.join(BS, f + ".json"), {"multipart": parts})
-    w(os.path.join(A, "models", "item", f + ".json"), {"parent": "behemothmoon:block/" + f})
-w(os.path.join(BS, "presse_trempe.json"), {"variants": {"facing=%s" % fa: dict({"model": "behemothmoon:block/presse_trempe"}, **({"y": y} if y else {}))
-                                                        for fa, y in YROT.items()}})
-# the press in the inventory: its frame and its screw together
-pm = json.load(open(os.path.join(A, "models", "block", "presse_trempe.json")))
-vm = json.load(open(os.path.join(A, "models", "block", "presse_trempe_vis.json")))
-item = dict(pm)
-item["textures"] = dict(pm["textures"], **vm["textures"])
-item["elements"] = pm["elements"] + vm["elements"]
-w(os.path.join(A, "models", "item", "presse_trempe.json"), item)
+BS = os.path.join(A, "blockstates")  # (the blocks' models and blockstates: tools/ateliers/v3.py)
 
 # ---------------------------------------------------------------- loot tables
 LT = os.path.join(D, "behemothmoon", "loot_tables", "blocks")
@@ -295,55 +272,6 @@ tex_item(mask(["................", "................", "...ff......ff...", "...f
                "..fFsFFFFFFsFf..", "..fFFFFsFFFFFf..", "..fFsFFFFFsFFf..", "...fFFFsFFFFf...", "....fFFFFFFf....", ".....fFFFFf.....",
                "......fFFf......", ".......ff.......", "................", "................"],
               {"f": (60, 84, 74), "F": (110, 140, 120), "s": (40, 54, 48)}), "fourrure_de_lynx")
-
-# ---- blockstates
-YR = {"north": 0, "east": 90, "south": 180, "west": 270}
-
-
-def rot(y):
-    return {"y": y} if y else {}
-
-
-parts = []
-for fa, y in YR.items():
-    parts.append({"when": {"facing": fa}, "apply": dict({"model": "behemothmoon:block/abreuvoir"}, **rot(y))})
-    for lvl in range(1, 5):
-        parts.append({"when": {"facing": fa, "niveau": str(lvl)}, "apply": dict({"model": "behemothmoon:block/abreuvoir_eau_%d" % lvl}, **rot(y))})
-w(os.path.join(BS, "abreuvoir.json"), {"multipart": parts})
-w(os.path.join(BS, "phare.json"), {"variants": {"facing=%s,lit=%s" % (fa, lit): dict({"model": "behemothmoon:block/phare" + ("" if lit == "true" else "_eteint")}, **rot(y))
-                                                for fa, y in YR.items() for lit in ("true", "false")}})
-parts = []
-LOOK = {0: "dort", 1: "eveil", 2: "fore"}
-for fa, y in YR.items():
-    parts.append({"when": {"facing": fa}, "apply": dict({"model": "behemothmoon:block/sismographe"}, **rot(y))})
-    for i in (1, 2, 3):
-        parts.append({"when": {"facing": fa, "cristaux": "|".join(str(c) for c in range(0, i))},
-                      "apply": dict({"model": "behemothmoon:block/sismographe_cristal_%d_eteint" % i}, **rot(y))})
-        for st, look in LOOK.items():
-            parts.append({"when": {"facing": fa, "cristaux": "|".join(str(c) for c in range(i, 4)), "etat": str(st)},
-                          "apply": dict({"model": "behemothmoon:block/sismographe_cristal_%d_%s" % (i, look)}, **rot(y))})
-w(os.path.join(BS, "sismographe.json"), {"multipart": parts})
-for f in ("metier_jade", "sechoir"):
-    w(os.path.join(BS, f + ".json"), {"variants": {"facing=%s" % fa: dict({"model": "behemothmoon:block/" + f}, **rot(y)) for fa, y in YR.items()}})
-
-
-def merged(name, extra):
-    m = json.load(open(os.path.join(A, "models", "block", name + ".json")))
-    m = dict(m)
-    m["textures"] = dict(m["textures"])
-    m["elements"] = list(m["elements"])
-    for e in extra:
-        x = json.load(open(os.path.join(A, "models", "block", e + ".json")))
-        m["textures"].update({k: v for k, v in x["textures"].items() if k != "particle"})
-        m["elements"] += x["elements"]
-    w(os.path.join(A, "models", "item", name + ".json"), m)
-
-
-merged("abreuvoir", ["abreuvoir_eau_4"])
-w(os.path.join(A, "models", "item", "phare.json"), {"parent": "behemothmoon:block/phare"})
-merged("sismographe", ["sismographe_cristal_1_eveil", "sismographe_cristal_2_eveil", "sismographe_cristal_3_eteint", "sismographe_aiguille"])
-for f in ("metier_jade", "sechoir"):
-    w(os.path.join(A, "models", "item", f + ".json"), {"parent": "behemothmoon:block/" + f})
 
 # ---- loot, recipes, tags
 for f in ("abreuvoir", "phare", "sismographe", "metier_jade", "sechoir"):

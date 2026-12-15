@@ -63,6 +63,8 @@ public final class ClientSetup {
         event.registerBlockEntityRenderer(dev.behemothmoon.registry.CampFarm.SECHOIR_BE.get(), CampRenderers.RackRenderer::new);
         event.registerBlockEntityRenderer(dev.behemothmoon.registry.CampFarm.SISMOGRAPHE_BE.get(), CampRenderers.SeismographRenderer::new);
         event.registerBlockEntityRenderer(dev.behemothmoon.registry.CampFarm.METIER_BE.get(), CampRenderers.LoomRenderer::new);
+        event.registerBlockEntityRenderer(dev.behemothmoon.registry.CampFarm.ENCLUME_BE.get(), CampRenderers.AnvilRenderer::new);
+        event.registerBlockEntityRenderer(dev.behemothmoon.registry.CampFarm.ABREUVOIR_BE.get(), CampRenderers.TroughRenderer::new);
     }
 
     @SubscribeEvent
@@ -190,8 +192,7 @@ public final class ClientSetup {
     public static void onAdditionalModels(net.minecraftforge.client.event.ModelEvent.RegisterAdditional event) {
         event.register(FumoirRenderer.DOOR);
         event.register(FumoirRenderer.HOOK);
-        event.register(CampRenderers.PressRenderer.SCREW);
-        event.register(CampRenderers.SeismographRenderer.NEEDLE);
+        CampRenderers.PIECES.forEach(event::register); // v2.30.0: the V3 workshops' moving pieces
     }
 
     /** v2.25.1 - the fumoir's recipes in the smoker's recipe book tab (no unknown category in the log). */

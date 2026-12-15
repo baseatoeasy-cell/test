@@ -81,7 +81,7 @@ public final class RegionAnvil {
 
     // ---------------------------------------------------------------- the block
 
-    public static class AnvilBlock extends Block {
+    public static class AnvilBlock extends Block implements net.minecraft.world.level.block.EntityBlock {
         public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
         private static final VoxelShape X = Shapes.or(Block.box(1, 0, 2, 15, 4.5, 14), Block.box(5, 4.5, 5, 11, 11, 11), Block.box(-0.5, 11, 3.5, 16, 15, 12.5));
         private static final VoxelShape Z = Shapes.or(Block.box(2, 0, 1, 14, 4.5, 15), Block.box(5, 4.5, 5, 11, 11, 11), Block.box(3.5, 11, -0.5, 12.5, 15, 16));
@@ -96,6 +96,19 @@ public final class RegionAnvil {
         @Override
         protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
             b.add(FACING, USURE);
+        }
+
+        @Override
+        public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+            return new AnvilEntity(pos, state);
+        }
+
+        @Override
+        @SuppressWarnings("deprecation")
+        public boolean triggerEvent(BlockState state, Level level, BlockPos pos, int id, int param) {
+            super.triggerEvent(state, level, pos, id, param);
+            var be = level.getBlockEntity(pos);
+            return be != null && be.triggerEvent(id, param);
         }
 
         @Override
@@ -135,6 +148,34 @@ public final class RegionAnvil {
             if (w > 0) {
                 t.add(Component.translatable("behemothmoon.enclume.usure." + w).withStyle(ChatFormatting.DARK_RED));
             }
+        }
+    }
+
+    /** v2.30.0 - the anvil's block entity: only for its moving top (the client's strike time, by a block event). */
+    public static class AnvilEntity extends net.minecraft.world.level.block.entity.BlockEntity {
+        public long strikeAt = -100;
+
+        public AnvilEntity(BlockPos pos, BlockState state) {
+            super(CampFarm.ENCLUME_BE.get(), pos, state);
+        }
+
+        @Override
+        public boolean triggerEvent(int id, int param) {
+            if (id == 1) {
+                if (level != null) {
+                    strikeAt = level.getGameTime();
+                }
+                return true;
+            }
+            return super.triggerEvent(id, param);
+        }
+    }
+
+    /** The top comes down on the work (all who see the anvil). */
+    public static void strike(Level level, BlockPos pos) {
+        BlockState s = level.getBlockState(pos);
+        if (s.getBlock() instanceof AnvilBlock) {
+            level.blockEvent(pos, s.getBlock(), 1, 0);
         }
     }
 

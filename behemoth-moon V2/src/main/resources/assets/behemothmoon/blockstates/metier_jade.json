@@ -1,19 +1,39 @@
 {
-  "variants": {
-    "facing=north": {
-      "model": "behemothmoon:block/metier_jade"
-    },
-    "facing=east": {
-      "model": "behemothmoon:block/metier_jade",
-      "y": 90
-    },
-    "facing=south": {
-      "model": "behemothmoon:block/metier_jade",
-      "y": 180
-    },
-    "facing=west": {
-      "model": "behemothmoon:block/metier_jade",
-      "y": 270
-    }
+ "multipart": [
+  {
+   "when": {
+    "facing": "north"
+   },
+   "apply": {
+    "model": "behemothmoon:block/atelier3/metier_jade"
+   }
+  },
+  {
+   "when": {
+    "facing": "east"
+   },
+   "apply": {
+    "model": "behemothmoon:block/atelier3/metier_jade",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south"
+   },
+   "apply": {
+    "model": "behemothmoon:block/atelier3/metier_jade",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west"
+   },
+   "apply": {
+    "model": "behemothmoon:block/atelier3/metier_jade",
+    "y": 270
+   }
   }
+ ]
 }

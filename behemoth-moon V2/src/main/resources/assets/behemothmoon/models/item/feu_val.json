@@ -1,3 +1,22 @@
 {
-  "parent": "behemothmoon:block/feu_val"
+ "parent": "behemothmoon:block/atelier3/feu_val",
+ "display": {
+  "gui": {
+   "rotation": [
+    30,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.61,
+    0.61,
+    0.61
+   ]
+  }
+ }
 }

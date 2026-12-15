@@ -1,0 +1,6 @@
+{
+ "parent": "behemothmoon:block/atelier3/pieces/enclume_sanguinite_plateau",
+ "textures": {
+  "base": "behemothmoon:block/atelier3/enclume_sanguinite_usure2"
+ }
+}

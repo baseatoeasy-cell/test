@@ -1,3 +1,22 @@
 {
-  "parent": "behemothmoon:block/enclume_sanguinite"
+ "parent": "behemothmoon:block/atelier3/enclume_sanguinite",
+ "display": {
+  "gui": {
+   "rotation": [
+    30,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.61,
+    0.61,
+    0.61
+   ]
+  }
+ }
 }

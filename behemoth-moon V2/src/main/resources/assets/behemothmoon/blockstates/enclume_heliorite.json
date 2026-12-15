@@ -1,39 +1,39 @@
 {
-  "multipart": [
-    {
-      "when": {
-        "facing": "east"
-      },
-      "apply": {
-        "model": "behemothmoon:block/enclume_heliorite"
-      }
-    },
-    {
-      "when": {
-        "facing": "south"
-      },
-      "apply": {
-        "model": "behemothmoon:block/enclume_heliorite",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "west"
-      },
-      "apply": {
-        "model": "behemothmoon:block/enclume_heliorite",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "north"
-      },
-      "apply": {
-        "model": "behemothmoon:block/enclume_heliorite",
-        "y": 270
-      }
-    }
-  ]
+ "multipart": [
+  {
+   "when": {
+    "facing": "east"
+   },
+   "apply": {
+    "model": "behemothmoon:block/atelier3/pieces/enclume_eclipsite_body"
+   }
+  },
+  {
+   "when": {
+    "facing": "south"
+   },
+   "apply": {
+    "model": "behemothmoon:block/atelier3/pieces/enclume_eclipsite_body",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "west"
+   },
+   "apply": {
+    "model": "behemothmoon:block/atelier3/pieces/enclume_eclipsite_body",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "north"
+   },
+   "apply": {
+    "model": "behemothmoon:block/atelier3/pieces/enclume_eclipsite_body",
+    "y": 270
+   }
+  }
+ ]
 }

@@ -77,6 +77,8 @@ public final class CampFarm {
     public static final RegistryObject<Item> ENCLUME_ARGENT_ITEM = ITEMS.register("enclume_argent_lunaire", () -> new RegionAnvil.AnvilItem(ENCLUME_ARGENT.get(), new Item.Properties()));
     public static final RegistryObject<Item> ENCLUME_SANGUINITE_ITEM = ITEMS.register("enclume_sanguinite", () -> new RegionAnvil.AnvilItem(ENCLUME_SANGUINITE.get(), new Item.Properties()));
     public static final RegistryObject<Item> ENCLUME_HELIORITE_ITEM = ITEMS.register("enclume_heliorite", () -> new RegionAnvil.AnvilItem(ENCLUME_HELIORITE.get(), new Item.Properties().fireResistant()));
+    public static final RegistryObject<BlockEntityType<RegionAnvil.AnvilEntity>> ENCLUME_BE = BLOCK_ENTITIES.register("enclume_regionale",
+            () -> BlockEntityType.Builder.of(RegionAnvil.AnvilEntity::new, ENCLUME_SELENITE.get(), ENCLUME_ARGENT.get(), ENCLUME_SANGUINITE.get(), ENCLUME_HELIORITE.get()).build(null));
     public static final RegistryObject<MenuType<RegionAnvil.Menu>> ENCLUME_MENU = MENUS.register("enclume_regionale",
             () -> IForgeMenuType.create((id, inv, buf) -> new RegionAnvil.Menu(id, inv, net.minecraft.world.inventory.ContainerLevelAccess.NULL, RegionAnvil.Kind.values()[buf.readByte()])));
 

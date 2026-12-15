@@ -59,7 +59,7 @@ public final class CampRenderers {
                 }
                 double a = Math.toRadians(-facing.toYRot() + i * 360.0 / n + 22.5);
                 ps.pushPose();
-                ps.translate(0.5 + Math.sin(a) * 0.33, 0.46, 0.5 + Math.cos(a) * 0.33);
+                ps.translate(0.5 + Math.sin(a) * 0.31, 0.505, 0.5 + Math.cos(a) * 0.31); // on the V3 logs (their tops at 7.8/16)
                 ps.mulPose(Axis.YP.rotation((float) a));
                 ps.mulPose(Axis.XP.rotationDegrees(90.0F));
                 ps.scale(0.32F, 0.32F, 0.32F);
@@ -144,25 +144,232 @@ public final class CampRenderers {
         }
     }
 
-    /** The press's screw, its bar and its head, coming down on the plate at the end of a cycle. */
-    public static class PressRenderer implements BlockEntityRenderer<TemperPress.PressEntity> {
-        public static final ResourceLocation SCREW = new ResourceLocation("behemothmoon", "block/presse_trempe_vis");
 
+    // ---------------------------------------------------------------- v2.30.0: the V3 workshops' moving pieces (ChatGPT's models)
+
+    static ResourceLocation piece(String name) {
+        return new ResourceLocation("behemothmoon", "block/atelier3/pieces/" + name);
+    }
+
+    /** Every piece drawn by these renderers, registered with the models. */
+    public static final java.util.List<ResourceLocation> PIECES = new java.util.ArrayList<>();
+
+    static {
+        for (String a : new String[]{"enclume_selenite", "enclume_argent_lunaire", "enclume_sanguinite", "enclume_eclipsite"}) {
+            PIECES.add(piece(a + "_plateau"));
+            if (!a.equals("enclume_eclipsite")) {
+                PIECES.add(piece(a + "_plateau_usure1"));
+                PIECES.add(piece(a + "_plateau_usure2"));
+            }
+        }
+        for (String n : new String[]{"enclume_eclipsite_astre", "abreuvoir_eau", "sismographe_aiguille", "sismographe_signal0", "sismographe_signal1",
+                "sismographe_signal2", "sechoir_prise0", "sechoir_prise1", "sechoir_prise2", "sechoir_sel", "presse_trempe_plaque", "presse_trempe_vis",
+                "presse_trempe_piston", "presse_trempe_manivelle"}) {
+            PIECES.add(piece(n));
+        }
+    }
+
+    static void draw(PoseStack ps, MultiBufferSource buffers, net.minecraft.world.level.block.state.BlockState st, ResourceLocation model,
+                     float r, float g, float b, int light, int overlay) {
+        var mc = Minecraft.getInstance();
+        BakedModel m = mc.getModelManager().getModel(model);
+        mc.getBlockRenderer().getModelRenderer().renderModel(ps.last(), buffers.getBuffer(RenderType.cutout()), st, m, r, g, b, light, overlay,
+                ModelData.EMPTY, RenderType.cutout());
+    }
+
+    /** The block's turn as its blockstate gives it (y = 0 north, 90 east...), about the block's centre. */
+    static void turn(PoseStack ps, float yDegrees) {
+        ps.translate(0.5, 0.0, 0.5);
+        ps.mulPose(Axis.YP.rotationDegrees(-yDegrees));
+        ps.translate(-0.5, 0.0, -0.5);
+    }
+
+    static float y(Direction facing) {
+        return switch (facing) {
+            case EAST -> 90.0F;
+            case SOUTH -> 180.0F;
+            case WEST -> 270.0F;
+            default -> 0.0F;
+        };
+    }
+
+    /**
+     * The regional anvils' top (and the Heliorite's star): the lunar silver one floats (+-0.12); at each operation the
+     * top comes down 1.3 in 7 ticks and goes back up in 13; the Sanguinite's cracks flare at the blow; the star bobs +-0.1.
+     */
+    public static class AnvilRenderer implements BlockEntityRenderer<RegionAnvil.AnvilEntity> {
+        public AnvilRenderer(BlockEntityRendererProvider.Context ctx) {
+        }
+
+        @Override
+        public void render(RegionAnvil.AnvilEntity be, float pt, PoseStack ps, MultiBufferSource buffers, int light, int overlay) {
+            var st = be.getBlockState();
+            if (!(st.getBlock() instanceof RegionAnvil.AnvilBlock block)) {
+                return;
+            }
+            float t = (be.getLevel() == null ? 0 : be.getLevel().getGameTime()) + pt;
+            float since = t - be.strikeAt;
+            float dip = since < 0 ? 0 : since < 7 ? -1.3F * since / 7.0F : since < 20 ? -1.3F * (1.0F - (since - 7.0F) / 13.0F) : 0.0F;
+            String art = switch (block.kind) {
+                case SELENITE -> "enclume_selenite";
+                case ARGENT -> "enclume_argent_lunaire";
+                case SANGUINITE -> "enclume_sanguinite";
+                case HELIORITE -> "enclume_eclipsite";
+            };
+            int wear = st.getValue(RegionAnvil.USURE);
+            float hover = block.kind == RegionAnvil.Kind.ARGENT ? (float) Math.sin(t * 0.08) * 0.12F : 0.0F;
+            boolean flare = block.kind == RegionAnvil.Kind.SANGUINITE && since >= 0 && since < 12;
+            ps.pushPose();
+            // the horn along FACING: the blockstate turns the model by (east 0, south 90, west 180, north 270)
+            turn(ps, switch (st.getValue(RegionAnvil.AnvilBlock.FACING)) {
+                case SOUTH -> 90.0F;
+                case WEST -> 180.0F;
+                case NORTH -> 270.0F;
+                default -> 0.0F;
+            });
+            ps.pushPose();
+            ps.translate(0.0, (dip + hover) / 16.0, 0.0);
+            draw(ps, buffers, st, piece(art + "_plateau" + (wear > 0 && block.kind != RegionAnvil.Kind.HELIORITE ? "_usure" + wear : "")),
+                    1.0F, 1.0F, 1.0F, flare ? net.minecraft.client.renderer.LightTexture.FULL_BRIGHT : light, overlay);
+            ps.popPose();
+            if (block.kind == RegionAnvil.Kind.HELIORITE) {
+                ps.translate(0.0, Math.sin(t * 0.05) * 0.1 / 16.0, 0.0);
+                draw(ps, buffers, st, piece("enclume_eclipsite_astre"), 1.0F, 1.0F, 1.0F, net.minecraft.client.renderer.LightTexture.FULL_BRIGHT, overlay);
+            }
+            ps.popPose();
+        }
+    }
+
+    /** The trough's water: 0.2125 lower for each quarter of a bucket gone (3.4 from full to empty), not drawn when empty. */
+    public static class TroughRenderer implements BlockEntityRenderer<dev.behemothmoon.camp.Trough.TroughEntity> {
+        public TroughRenderer(BlockEntityRendererProvider.Context ctx) {
+        }
+
+        @Override
+        public void render(dev.behemothmoon.camp.Trough.TroughEntity be, float pt, PoseStack ps, MultiBufferSource buffers, int light, int overlay) {
+            if (be.quarters <= 0) {
+                return;
+            }
+            var st = be.getBlockState();
+            ps.pushPose();
+            turn(ps, y(st.getValue(dev.behemothmoon.camp.Trough.TroughBlock.FACING)));
+            ps.translate(0.0, -(dev.behemothmoon.camp.Trough.QUARTERS - be.quarters) * 0.2125 / 16.0, 0.0);
+            draw(ps, buffers, st, piece("abreuvoir_eau"), 1.0F, 1.0F, 1.0F, light, overlay);
+            ps.popPose();
+        }
+    }
+
+    /**
+     * The seismograph: its three columns lit from the left (seen from the front) at 48, 32 and 16 blocks, amber for a golem
+     * asleep, red awake, white-hot and flickering drilling, dark otherwise; its needle at the left stop at rest, a little up
+     * asleep, swinging awake, hard over to the right and trembling drilling (about the knob at 8, 1.6, 1.2).
+     */
+    public static class SeismographRenderer implements BlockEntityRenderer<dev.behemothmoon.camp.Seismograph.SeismographEntity> {
+        public SeismographRenderer(BlockEntityRendererProvider.Context ctx) {
+        }
+
+        @Override
+        public void render(dev.behemothmoon.camp.Seismograph.SeismographEntity be, float pt, PoseStack ps, MultiBufferSource buffers, int light, int overlay) {
+            var st = be.getBlockState();
+            int crystals = st.getValue(dev.behemothmoon.camp.Seismograph.CRISTAUX);
+            int state = st.getValue(dev.behemothmoon.camp.Seismograph.ETAT);
+            float t = (be.getLevel() == null ? 0 : be.getLevel().getGameTime()) + pt;
+            ps.pushPose();
+            turn(ps, y(st.getValue(dev.behemothmoon.camp.Seismograph.SeismographBlock.FACING)));
+            for (int i = 0; i < 3; i++) {
+                boolean on = i < crystals;
+                float r = 0.32F, g = 0.26F, b = 0.26F;
+                int l = light;
+                if (on) {
+                    l = net.minecraft.client.renderer.LightTexture.FULL_BRIGHT;
+                    if (state == 0) {
+                        r = 1.0F;
+                        g = 0.72F;
+                        b = 0.34F;
+                    } else if (state == 1) {
+                        r = 1.0F;
+                        g = 1.0F;
+                        b = 1.0F;
+                    } else {
+                        float f = 0.85F + 0.15F * (float) Math.sin(t * 1.3 + i);
+                        r = f;
+                        g = f;
+                        b = f;
+                    }
+                }
+                draw(ps, buffers, st, piece("sismographe_signal" + i), r, g, b, l, overlay);
+            }
+            // the needle (the model already leans 22.5 degrees): its total lean, + to the right seen from the front
+            float lean = crystals == 0 ? -60.0F : state == 0 ? -30.0F + crystals * 5.0F : state == 1 ? (float) Math.sin(t * 0.15) * 14.0F + crystals * 6.0F
+                    : 58.0F + (float) Math.sin(t * 1.7) * 4.0F;
+            ps.translate(8.0 / 16.0, 1.6 / 16.0, 1.2 / 16.0);
+            ps.mulPose(Axis.ZP.rotationDegrees(lean - 22.5F));
+            ps.translate(-8.0 / 16.0, -1.6 / 16.0, -1.2 / 16.0);
+            draw(ps, buffers, st, piece("sismographe_aiguille"), 1.0F, 1.0F, 1.0F, light, overlay);
+            ps.popPose();
+        }
+    }
+
+    /** The drying rack: a fish on each hook that holds something (darker as it dries), the salt tray when anything hangs. */
+    public static class RackRenderer implements BlockEntityRenderer<dev.behemothmoon.camp.Sechoir.RackEntity> {
+        public RackRenderer(BlockEntityRendererProvider.Context ctx) {
+        }
+
+        @Override
+        public void render(dev.behemothmoon.camp.Sechoir.RackEntity be, float pt, PoseStack ps, MultiBufferSource buffers, int light, int overlay) {
+            var st = be.getBlockState();
+            float t = (be.getLevel() == null ? 0 : be.getLevel().getGameTime()) + pt;
+            ps.pushPose();
+            turn(ps, y(st.getValue(dev.behemothmoon.camp.Sechoir.RackBlock.FACING)));
+            boolean any = false;
+            for (int i = 0; i < dev.behemothmoon.camp.Sechoir.HOOKS; i++) {
+                if (be.hooks.get(i).isEmpty()) {
+                    continue;
+                }
+                any = true;
+                float x = (i == 0 ? 11.25F : i == 1 ? 8.0F : 4.75F) / 16.0F;
+                float tone = 1.0F - 0.3F * be.dried[i];
+                ps.pushPose();
+                ps.translate(x, 10.0 / 16.0, 0.5);
+                ps.mulPose(Axis.ZP.rotationDegrees((float) Math.sin(t * 0.05 + i * 1.7) * 3.0F));
+                ps.translate(-x, -10.0 / 16.0, -0.5);
+                draw(ps, buffers, st, piece("sechoir_prise" + i), tone, tone * 0.97F, tone * 0.94F, light, overlay);
+                ps.popPose();
+            }
+            if (any) {
+                draw(ps, buffers, st, piece("sechoir_sel"), 1.0F, 1.0F, 1.0F, light, overlay);
+            }
+            ps.popPose();
+        }
+    }
+
+    /**
+     * The tempering press: its plate on the bed while a plate is pressed or waits; the screw and the piston down 2 together
+     * at the end of each cycle, onto the plate, then back up; the crank turning about the block's centre while it works.
+     */
+    public static class PressRenderer implements BlockEntityRenderer<TemperPress.PressEntity> {
         public PressRenderer(BlockEntityRendererProvider.Context ctx) {
         }
 
         @Override
         public void render(TemperPress.PressEntity be, float pt, PoseStack ps, MultiBufferSource buffers, int light, int overlay) {
-            var mc = Minecraft.getInstance();
-            Direction facing = be.getBlockState().getValue(TemperPress.PressBlock.FACING);
+            var st = be.getBlockState();
             float s = Mth.lerp(pt, be.strokeO, be.stroke);
+            float crank = Mth.lerp(pt, be.crankO, be.crank);
             ps.pushPose();
+            turn(ps, y(st.getValue(TemperPress.PressBlock.FACING)));
+            if (be.plate) {
+                draw(ps, buffers, st, piece("presse_trempe_plaque"), 1.0F, 1.0F, 1.0F, be.hot ? net.minecraft.client.renderer.LightTexture.FULL_BRIGHT : light, overlay);
+            }
+            ps.pushPose();
+            ps.translate(0.0, -s * 2.0 / 16.0, 0.0);
+            draw(ps, buffers, st, piece("presse_trempe_vis"), 1.0F, 1.0F, 1.0F, light, overlay);
+            draw(ps, buffers, st, piece("presse_trempe_piston"), 1.0F, 1.0F, 1.0F, light, overlay);
+            ps.popPose();
             ps.translate(0.5, 0.0, 0.5);
-            ps.mulPose(Axis.YP.rotationDegrees(-facing.toYRot() + 180.0F + s * 90.0F));
-            ps.translate(-0.5, -s * 4.0 / 16.0, -0.5);
-            BakedModel screw = mc.getModelManager().getModel(SCREW);
-            VertexConsumer vc = buffers.getBuffer(RenderType.cutout());
-            mc.getBlockRenderer().getModelRenderer().renderModel(ps.last(), vc, be.getBlockState(), screw, 1.0F, 1.0F, 1.0F, light, overlay, ModelData.EMPTY, RenderType.cutout());
+            ps.mulPose(Axis.YP.rotationDegrees(crank));
+            ps.translate(-0.5, 0.0, -0.5);
+            draw(ps, buffers, st, piece("presse_trempe_manivelle"), 1.0F, 1.0F, 1.0F, light, overlay);
             ps.popPose();
         }
     }
@@ -179,8 +386,11 @@ public final class CampRenderers {
             if (!be.getBlockState().getValue(dev.behemothmoon.camp.Lighthouse.LighthouseBlock.LIT) || be.getLevel() == null) {
                 return;
             }
+            ps.pushPose();
+            ps.translate(0.0, 0.25, 0.0); // from the V3 roof's top (19.8/16)
             net.minecraft.client.renderer.blockentity.BeaconRenderer.renderBeaconBeam(ps, buffers, net.minecraft.client.renderer.blockentity.BeaconRenderer.BEAM_LOCATION,
-                    pt, 1.0F, be.getLevel().getGameTime(), 2, 320, be.beam(), 0.12F, 0.18F);
+                    pt, 1.0F, be.getLevel().getGameTime(), 1, 320, be.beam(), 0.12F, 0.18F);
+            ps.popPose();
         }
 
         @Override
@@ -191,69 +401,6 @@ public final class CampRenderers {
         @Override
         public int getViewDistance() {
             return 256;
-        }
-    }
-
-    /** The drying rack: on each of its three cords, the piece that really hangs there, swaying a little. */
-    public static class RackRenderer implements BlockEntityRenderer<dev.behemothmoon.camp.Sechoir.RackEntity> {
-        public RackRenderer(BlockEntityRendererProvider.Context ctx) {
-        }
-
-        @Override
-        public void render(dev.behemothmoon.camp.Sechoir.RackEntity be, float pt, PoseStack ps, MultiBufferSource buffers, int light, int overlay) {
-            var mc = Minecraft.getInstance();
-            Direction facing = be.getBlockState().getValue(dev.behemothmoon.camp.Sechoir.RackBlock.FACING);
-            float t = (be.getLevel() == null ? 0 : be.getLevel().getGameTime()) + pt;
-            ps.pushPose();
-            ps.translate(0.5, 0.0, 0.5);
-            ps.mulPose(Axis.YP.rotationDegrees(-facing.toYRot() + 180.0F));
-            ps.translate(-0.5, 0.0, -0.5);
-            for (int i = 0; i < dev.behemothmoon.camp.Sechoir.HOOKS; i++) {
-                ItemStack s = be.hooks.get(i);
-                if (s.isEmpty()) {
-                    continue;
-                }
-                ps.pushPose();
-                ps.translate((4.75 + i * 3.0) / 16.0, 11.0 / 16.0, 8.0 / 16.0);
-                ps.mulPose(Axis.ZP.rotationDegrees((float) Math.sin(t * 0.05 + i * 1.7) * 4.0F));
-                ps.translate(0.0, -2.6 / 16.0, 0.0);
-                ps.mulPose(Axis.ZP.rotationDegrees(-90.0F)); // the fish hangs head down
-                ps.scale(0.42F, 0.42F, 0.42F);
-                mc.getItemRenderer().renderStatic(s, ItemDisplayContext.FIXED, light, overlay, ps, buffers, be.getLevel(), (int) be.getBlockPos().asLong() + i);
-                ps.popPose();
-            }
-            ps.popPose();
-        }
-    }
-
-    /** The seismograph's needle on its dial: back at rest, a little up for a golem asleep, swinging for one awake, hard over and trembling for one drilling. */
-    public static class SeismographRenderer implements BlockEntityRenderer<dev.behemothmoon.camp.Seismograph.SeismographEntity> {
-        public static final ResourceLocation NEEDLE = new ResourceLocation("behemothmoon", "block/sismographe_aiguille");
-
-        public SeismographRenderer(BlockEntityRendererProvider.Context ctx) {
-        }
-
-        @Override
-        public void render(dev.behemothmoon.camp.Seismograph.SeismographEntity be, float pt, PoseStack ps, MultiBufferSource buffers, int light, int overlay) {
-            var mc = Minecraft.getInstance();
-            var st = be.getBlockState();
-            Direction facing = st.getValue(dev.behemothmoon.camp.Seismograph.SeismographBlock.FACING);
-            int crystals = st.getValue(dev.behemothmoon.camp.Seismograph.CRISTAUX);
-            int state = st.getValue(dev.behemothmoon.camp.Seismograph.ETAT);
-            float t = (be.getLevel() == null ? 0 : be.getLevel().getGameTime()) + pt;
-            float angle = crystals == 0 ? 70.0F : state == 0 ? 35.0F - crystals * 5.0F : state == 1 ? (float) Math.sin(t * 0.15) * 14.0F - crystals * 6.0F
-                    : -55.0F + (float) Math.sin(t * 1.7) * 5.0F;
-            ps.pushPose();
-            ps.translate(0.5, 0.0, 0.5);
-            ps.mulPose(Axis.YP.rotationDegrees(-facing.toYRot() + 180.0F));
-            ps.translate(-0.5, 0.0, -0.5);
-            ps.translate(8.0 / 16.0, 4.1 / 16.0, 0.0);
-            ps.mulPose(Axis.ZP.rotationDegrees(angle));
-            ps.translate(-8.0 / 16.0, -4.1 / 16.0, 0.0);
-            BakedModel m = mc.getModelManager().getModel(NEEDLE);
-            mc.getBlockRenderer().getModelRenderer().renderModel(ps.last(), buffers.getBuffer(RenderType.cutout()), st, m, 1.0F, 1.0F, 1.0F,
-                    net.minecraft.client.renderer.LightTexture.FULL_BRIGHT, overlay, ModelData.EMPTY, RenderType.cutout());
-            ps.popPose();
         }
     }
 
@@ -276,7 +423,7 @@ public final class CampRenderers {
                     continue;
                 }
                 ps.pushPose();
-                ps.translate(i == 0 ? 5.5 / 16.0 : 10.5 / 16.0, 5.8 / 16.0, 8.0 / 16.0);
+                ps.translate(i == 0 ? 5.0 / 16.0 : 11.0 / 16.0, 8.4 / 16.0, 9.0 / 16.0); // on the V3 loom's front beam
                 ps.mulPose(Axis.XP.rotationDegrees(90.0F));
                 ps.scale(0.3F, 0.3F, 0.3F);
                 mc.getItemRenderer().renderStatic(s, ItemDisplayContext.FIXED, light, overlay, ps, buffers, be.getLevel(), (int) be.getBlockPos().asLong() + i);

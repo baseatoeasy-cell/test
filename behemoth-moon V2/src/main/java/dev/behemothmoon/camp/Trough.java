@@ -217,6 +217,7 @@ public final class Trough {
 
         void changed() {
             setChanged();
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3); // v2.30.0: the water's level drawn
             int lvl = (quarters + 3) / 4;
             BlockState s = getBlockState();
             if (s.getValue(NIVEAU) != lvl) {
@@ -236,6 +237,18 @@ public final class Trough {
             super.load(tag);
             quarters = tag.getInt("Quarters");
             strands = tag.getInt("Strands");
+        }
+
+        @Override
+        public CompoundTag getUpdateTag() {
+            CompoundTag t = new CompoundTag();
+            saveAdditional(t);
+            return t;
+        }
+
+        @Override
+        public net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> getUpdatePacket() {
+            return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);
         }
     }
 }
