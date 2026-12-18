@@ -1,0 +1,52 @@
+{
+ "variants": {
+  "facing=north,etat=0": {
+   "model": "behemothmoon:block/val_metiers/borne_tanieres",
+   "y": 0
+  },
+  "facing=east,etat=0": {
+   "model": "behemothmoon:block/val_metiers/borne_tanieres",
+   "y": 90
+  },
+  "facing=south,etat=0": {
+   "model": "behemothmoon:block/val_metiers/borne_tanieres",
+   "y": 180
+  },
+  "facing=west,etat=0": {
+   "model": "behemothmoon:block/val_metiers/borne_tanieres",
+   "y": 270
+  },
+  "facing=north,etat=1": {
+   "model": "behemothmoon:block/val_metiers/borne_tanieres_gauche",
+   "y": 0
+  },
+  "facing=east,etat=1": {
+   "model": "behemothmoon:block/val_metiers/borne_tanieres_gauche",
+   "y": 90
+  },
+  "facing=south,etat=1": {
+   "model": "behemothmoon:block/val_metiers/borne_tanieres_gauche",
+   "y": 180
+  },
+  "facing=west,etat=1": {
+   "model": "behemothmoon:block/val_metiers/borne_tanieres_gauche",
+   "y": 270
+  },
+  "facing=north,etat=2": {
+   "model": "behemothmoon:block/val_metiers/borne_tanieres_ferme",
+   "y": 0
+  },
+  "facing=east,etat=2": {
+   "model": "behemothmoon:block/val_metiers/borne_tanieres_ferme",
+   "y": 90
+  },
+  "facing=south,etat=2": {
+   "model": "behemothmoon:block/val_metiers/borne_tanieres_ferme",
+   "y": 180
+  },
+  "facing=west,etat=2": {
+   "model": "behemothmoon:block/val_metiers/borne_tanieres_ferme",
+   "y": 270
+  }
+ }
+}

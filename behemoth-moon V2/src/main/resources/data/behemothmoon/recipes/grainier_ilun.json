@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "PCP",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "behemothmoon:jade_planks"
+    },
+    "G": {
+      "item": "behemothmoon:graines_orge_ilun"
+    },
+    "C": {
+      "item": "minecraft:barrel"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:grainier_ilun",
+    "count": 1
+  }
+}

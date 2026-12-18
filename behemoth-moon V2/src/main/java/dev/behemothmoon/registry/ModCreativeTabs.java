@@ -36,6 +36,9 @@ public final class ModCreativeTabs {
                 }
                 dev.behemothmoon.gear.VeshGear.ITEMS.getEntries().forEach(item -> output.accept(item.get())); // v2.31.0: the Vesh gear
                 dev.behemothmoon.farm.BiomeRod.ITEMS.getEntries().forEach(item -> output.accept(item.get())); // v2.31.0: the rods
+                output.accept(dev.behemothmoon.val.ValCitizens.EGG.get()); // v2.32.0: the Val's people, their posts, the masters' treasures
+                dev.behemothmoon.val.ValPostBlocks.ITEMS.getEntries().forEach(item -> output.accept(item.get()));
+                dev.behemothmoon.val.ValTreasures.ALL.forEach(item -> output.accept(item.get()));
                 MoonSets.TAB.forEach(item -> output.accept(item.get())); // v2.12.0: stones, ores, woods, tools, armours
                 for (RegistryObject<Enchantment> enchantment : ModEnchantments.all()) {
                     for (int level = 1; level <= enchantment.get().getMaxLevel(); level++) {

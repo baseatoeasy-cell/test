@@ -97,6 +97,26 @@ ADV = [
 ]
 
 
+VAL_POSTS = ("grainier_ilun", "jardiniere_cimes", "borne_gue", "vivier_racines", "carillon_echo", "borne_tanieres", "vasque_frondes", "pupitre_departs", "cadran_ilun")
+VAL_LOOKS = [s + o for s in ("turquoise", "ivoire", "jade") for o in ("", "_echarpe", "_apparat")]
+TREASURES = ("faucille_ilun", "grelot_prairies", "bobine_brume", "rosee_cimes", "amphore_gue", "nacre_racines", "diapason_voutes", "etau_nomade",
+             "lanterne_ronde", "encensoir_frondes", "sceau_courrier", "oculaire_ilun")
+
+
+def trade(look):
+    return {"trigger": "minecraft:villager_trade", "conditions": {"villager": {"nbt": '{VillagerData:{type:"behemothmoon:selenien_%s"}}' % look}}}
+
+
+ADV += [
+    ("val_poste", "behemoon", "grainier_ilun", "task", {"a": placed(*VAL_POSTS)}, False,
+     "Un métier pour le Val", "Poser un poste de métier du Val.", "A Trade for the Vale", "Place a trade post of the Vale."),
+    ("val_comptoir", "val_poste", "selenien_spawn_egg", "task", {l: trade(l) for l in VAL_LOOKS}, False,
+     "Au comptoir du Val", "Commercer avec un Sélénien.", "At the Vale's Counter", "Trade with a Selenian."),
+    ("val_tresor", "val_comptoir", "oculaire_ilun", "challenge", {"a": has(*TREASURES)}, False,
+     "Trésor de maître", "Obtenir l'objet d'un maître sélénien.", "A Master's Treasure", "Get a Selenian master's item."),
+]
+
+
 def main():
     for (aid, parent, icon, frame, crit, every, frt, frd, ent, end) in ADV:
         d = {"parent": B + parent, "display": {"icon": {"item": (B + icon) if ":" not in icon and icon != "enchanted_book" else "minecraft:enchanted_book"},

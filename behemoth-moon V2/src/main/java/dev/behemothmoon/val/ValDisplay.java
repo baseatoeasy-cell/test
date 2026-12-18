@@ -1,0 +1,203 @@
+package dev.behemothmoon.val;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
+import dev.behemothmoon.client.glb.Glb;
+import dev.behemothmoon.client.glb.GlbCreatureRenderer;
+import dev.behemothmoon.client.glb.GlbModels;
+import dev.behemothmoon.client.glb.GlbPose;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.entity.LivingEntityRenderer;
+import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Pose;
+import net.minecraft.world.entity.npc.Villager;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.RenderLivingEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import org.joml.Matrix4f;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.WeakHashMap;
+
+/**
+ * v2.32.0 - the Séléniens drawn with their GLB (ChatGPT's 120 models: 108 at work, 9 without a trade, 3 children):
+ * walking in step with their stride, idle, the trade's gesture sent by the server, lying in bed, the head turning to
+ * what they look at, the red flash when hurt, and the name tag. Only the Séléniens' types: every other villager keeps
+ * the game's renderer, and so does any Sélénien whose model is missing.
+ */
+@Mod.EventBusSubscriber(modid = "behemothmoon", value = Dist.CLIENT)
+public final class ValDisplay {
+
+    private record Clip(int kind, long start, int ticks, float yaw) {
+    }
+
+    private static final class State {
+        GlbPose pose;
+        int head = -2;
+        String clip = "";
+        float time;
+        String fromClip;
+        float fromTime;
+        double fadeStart = -1;
+    }
+
+    private static final Map<Integer, Clip> GESTURES = new HashMap<>();
+    private static final Map<Villager, State> STATES = new WeakHashMap<>();
+    private static final float FADE_TICKS = 5.0F;
+
+    /** From the server: a gesture starts (kind 1 "travail"), or stops (ticks 0). */
+    public static void gesture(int entity, int kind, long start, int ticks, float yaw) {
+        if (ticks <= 0) {
+            GESTURES.remove(entity);
+        } else {
+            GESTURES.put(entity, new Clip(kind, start, ticks, yaw));
+        }
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void pre(RenderLivingEvent.Pre<?, ?> event) {
+        if (!(event.getEntity() instanceof Villager v)) {
+            return;
+        }
+        ValLife.Look look = ValCitizens.look(v);
+        if (look == null) {
+            return;
+        }
+        GlbModels.Loaded m = GlbModels.INSTANCE.get(look.model(ValCitizens.job(v), v.isBaby()));
+        if (m == null) {
+            return;
+        }
+        event.setCanceled(true);
+        if (v.isInvisible()) {
+            return;
+        }
+        float pt = event.getPartialTick();
+        State st = STATES.computeIfAbsent(v, k -> new State());
+        if (st.pose == null || st.pose.glb() != m.glb) {
+            st.pose = new GlbPose(m.glb);
+            st.head = -2;
+        }
+        if (st.head == -2) {
+            st.head = -1;
+            for (int i = 0; i < m.glb.nodes.size(); i++) {
+                if ("tete".equals(m.glb.nodes.get(i).name)) {
+                    st.head = i;
+                }
+            }
+        }
+        long now = v.level().getGameTime();
+        double t = now + pt;
+        Clip action = GESTURES.get(v.getId());
+        if (action != null && (now - action.start >= action.ticks || now < action.start - 3)) {
+            GESTURES.remove(v.getId());
+            action = null;
+        }
+        float bodyYaw = Mth.rotLerp(pt, v.yBodyRotO, v.yBodyRot);
+        String key;
+        float time;
+        boolean sleeping = v.hasPose(Pose.SLEEPING) && v.getBedOrientation() != null;
+        if (action != null && !sleeping) {
+            key = action.kind == 2 ? "peche" : "travail";
+            time = (float) Math.max(0, (t - action.start) / 20.0);
+            if (Float.isFinite(action.yaw)) {
+                bodyYaw = action.yaw;
+            }
+        } else if (!sleeping && v.walkAnimation.isMoving()) {
+            key = "marche";
+            Glb.Clip walk = m.glb.clips.get(key);
+            // one stride of the game's humanoid legs is 2π / 0.6662 of walk position
+            time = walk == null ? 0 : v.walkAnimation.position(pt) / 9.43F * walk.duration;
+        } else {
+            key = "repos";
+            time = (float) ((t + (v.getId() & 63)) / 20.0);
+        }
+        Glb.Clip clip = m.glb.clips.get(key);
+        if (clip == null) {
+            key = "repos";
+            clip = m.glb.clips.get(key);
+        }
+        if (!key.equals(st.clip)) {
+            st.fromClip = st.clip;
+            st.fromTime = st.time;
+            st.fadeStart = t;
+            st.clip = key;
+        }
+        st.time = time;
+        GlbPose pose = st.pose;
+        pose.rest();
+        Glb.Clip from = st.fromClip == null ? null : m.glb.clips.get(st.fromClip);
+        float k = st.fadeStart < 0 ? 1.0F : (float) Mth.clamp((t - st.fadeStart) / FADE_TICKS, 0.0, 1.0);
+        k = k * k * (3.0F - 2.0F * k);
+        if (from != null && k < 1.0F) {
+            pose.apply(from, wrap(from, st.fromTime, st.fromClip), 1.0F);
+        }
+        if (clip != null) {
+            pose.apply(clip, wrap(clip, time, key), from != null && k < 1.0F ? k : 1.0F);
+        }
+        if (action == null && !sleeping && st.head >= 0) {
+            float yaw = Mth.clamp(Mth.wrapDegrees(Mth.rotLerp(pt, v.yHeadRotO, v.yHeadRot) - bodyYaw), -70.0F, 70.0F);
+            float pitch = Mth.clamp(Mth.lerp(pt, v.xRotO, v.getXRot()), -40.0F, 40.0F);
+            pose.rotateLocal(st.head, 0, 1, 0, -yaw * Mth.DEG_TO_RAD);
+            pose.rotateLocal(st.head, 1, 0, 0, pitch * Mth.DEG_TO_RAD);
+        }
+        pose.bake();
+        PoseStack ps = event.getPoseStack();
+        MultiBufferSource buffers = event.getMultiBufferSource();
+        int light = event.getPackedLight();
+        ps.pushPose();
+        if (sleeping) {
+            // as the game lays a villager: feet toward the bed's foot, the head on the pillow, face up
+            Direction dir = v.getBedOrientation();
+            float back = v.getEyeHeight(Pose.STANDING) - 0.1F;
+            ps.translate(-dir.getStepX() * back, 0.1F, -dir.getStepZ() * back);
+            ps.mulPose(Axis.YP.rotationDegrees(180.0F - dir.toYRot()));
+            ps.mulPose(Axis.XP.rotationDegrees(-90.0F));
+        } else {
+            ps.mulPose(Axis.YP.rotationDegrees(-bodyYaw));
+        }
+        GlbCreatureRenderer.draw(m, pose, ps, buffers, light, LivingEntityRenderer.getOverlayCoords(v, 0.0F));
+        ps.popPose();
+        name(v, ps, buffers, light);
+    }
+
+    private static float wrap(Glb.Clip clip, float time, String key) {
+        if (clip.duration <= 0) {
+            return 0;
+        }
+        return "travail".equals(key) || "peche".equals(key) ? Math.min(time, clip.duration) : time % clip.duration;
+    }
+
+    /** The name tag the game would have drawn (a named Sélénien, looked at or always shown). */
+    private static void name(Villager v, PoseStack ps, MultiBufferSource buffers, int light) {
+        Minecraft mc = Minecraft.getInstance();
+        if (!v.hasCustomName() || !Minecraft.renderNames() || !(v.isCustomNameVisible() || v == mc.crosshairPickEntity)
+                || mc.getEntityRenderDispatcher().distanceToSqr(v) > 4096.0) {
+            return;
+        }
+        Component text = v.getDisplayName();
+        ps.pushPose();
+        ps.translate(0.0F, v.getNameTagOffsetY(), 0.0F);
+        ps.mulPose(mc.getEntityRenderDispatcher().cameraOrientation());
+        ps.scale(-0.025F, -0.025F, 0.025F);
+        Matrix4f m = ps.last().pose();
+        Font font = mc.font;
+        float x = -font.width(text) / 2.0F;
+        int bg = (int) (mc.options.getBackgroundOpacity(0.25F) * 255.0F) << 24;
+        boolean seeThrough = !v.isDiscrete();
+        font.drawInBatch(text, x, 0, 0x20FFFFFF, false, m, buffers, seeThrough ? Font.DisplayMode.SEE_THROUGH : Font.DisplayMode.NORMAL, bg, light);
+        if (seeThrough) {
+            font.drawInBatch(text, x, 0, -1, false, m, buffers, Font.DisplayMode.NORMAL, 0, light);
+        }
+        ps.popPose();
+    }
+
+    private ValDisplay() {
+    }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "GLG",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "behemothmoon:polished_selenite"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "L": {
+      "item": "behemothmoon:lumen_crystal"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:cadran_ilun",
+    "count": 1
+  }
+}

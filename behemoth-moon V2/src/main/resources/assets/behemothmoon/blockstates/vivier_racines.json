@@ -1,0 +1,52 @@
+{
+ "variants": {
+  "facing=north,etat=2": {
+   "model": "behemothmoon:block/val_metiers/vivier_racines",
+   "y": 0
+  },
+  "facing=east,etat=2": {
+   "model": "behemothmoon:block/val_metiers/vivier_racines",
+   "y": 90
+  },
+  "facing=south,etat=2": {
+   "model": "behemothmoon:block/val_metiers/vivier_racines",
+   "y": 180
+  },
+  "facing=west,etat=2": {
+   "model": "behemothmoon:block/val_metiers/vivier_racines",
+   "y": 270
+  },
+  "facing=north,etat=0": {
+   "model": "behemothmoon:block/val_metiers/vivier_racines_vide",
+   "y": 0
+  },
+  "facing=east,etat=0": {
+   "model": "behemothmoon:block/val_metiers/vivier_racines_vide",
+   "y": 90
+  },
+  "facing=south,etat=0": {
+   "model": "behemothmoon:block/val_metiers/vivier_racines_vide",
+   "y": 180
+  },
+  "facing=west,etat=0": {
+   "model": "behemothmoon:block/val_metiers/vivier_racines_vide",
+   "y": 270
+  },
+  "facing=north,etat=1": {
+   "model": "behemothmoon:block/val_metiers/vivier_racines_un",
+   "y": 0
+  },
+  "facing=east,etat=1": {
+   "model": "behemothmoon:block/val_metiers/vivier_racines_un",
+   "y": 90
+  },
+  "facing=south,etat=1": {
+   "model": "behemothmoon:block/val_metiers/vivier_racines_un",
+   "y": 180
+  },
+  "facing=west,etat=1": {
+   "model": "behemothmoon:block/val_metiers/vivier_racines_un",
+   "y": 270
+  }
+ }
+}

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IQR",
+    "PCP",
+    "P P"
+  ],
+  "key": {
+    "P": {
+      "item": "behemothmoon:jade_planks"
+    },
+    "I": {
+      "item": "minecraft:ink_sac"
+    },
+    "Q": {
+      "item": "minecraft:paper"
+    },
+    "R": {
+      "item": "minecraft:honeycomb"
+    },
+    "C": {
+      "item": "minecraft:barrel"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:pupitre_departs",
+    "count": 1
+  }
+}

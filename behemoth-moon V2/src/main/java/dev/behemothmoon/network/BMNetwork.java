@@ -20,7 +20,7 @@ import java.util.function.Supplier;
 public final class BMNetwork {
 
     /** Bumped whenever a packet changes: client and server must run the same version of the mod. */
-    private static final String PROTOCOL = "14";
+    private static final String PROTOCOL = "15";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             BehemothMoon.id("main"), () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
 
@@ -56,6 +56,8 @@ public final class BMNetwork {
                 Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(13, VeshFlapFx.class, (m, b) -> b.writeVarInt(m.entityId()), b -> new VeshFlapFx(b.readVarInt()), VeshFlapFx::handle,
                 Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(14, ValGestureFx.class, ValGestureFx::encode, ValGestureFx::decode, ValGestureFx::handle,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT));
     }
 
     /** v2.31.0 - jump pressed while gliding with the Vesh elytra: a wing beat (the server checks everything). */
@@ -78,6 +80,31 @@ public final class BMNetwork {
                     () -> () -> dev.behemothmoon.client.VeshClient.flapped(msg.entityId())));
             ctx.get().setPacketHandled(true);
         }
+    }
+
+    /** v2.32.0 - a Sélénien's gesture at his post (kind 1 "travail"; ticks 0 stops it), for all who see him. */
+    public record ValGestureFx(int entityId, int kind, long start, int ticks, float yaw) {
+        void encode(net.minecraft.network.FriendlyByteBuf b) {
+            b.writeVarInt(entityId);
+            b.writeByte(kind);
+            b.writeLong(start);
+            b.writeVarInt(ticks);
+            b.writeFloat(yaw);
+        }
+
+        static ValGestureFx decode(net.minecraft.network.FriendlyByteBuf b) {
+            return new ValGestureFx(b.readVarInt(), b.readByte(), b.readLong(), b.readVarInt(), b.readFloat());
+        }
+
+        public static void handle(ValGestureFx msg, Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT,
+                    () -> () -> dev.behemothmoon.val.ValDisplay.gesture(msg.entityId(), msg.kind(), msg.start(), msg.ticks(), msg.yaw())));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    public static void valGesture(net.minecraft.world.entity.npc.Villager v, int kind, long start, int ticks, float yaw) {
+        CHANNEL.send(PacketDistributor.TRACKING_ENTITY.with(() -> v), new ValGestureFx(v.getId(), kind, start, ticks, yaw));
     }
 
     public static void veshFlapFx(net.minecraft.server.level.ServerPlayer p) {

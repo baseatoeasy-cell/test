@@ -78,6 +78,9 @@ public final class BehemothMoon {
         dev.behemothmoon.registry.ModParticles.PARTICLES.register(modBus);
         dev.behemothmoon.gear.VeshGear.ITEMS.register(modBus); // v2.31.0: the Drake de Vesh's gear
         dev.behemothmoon.farm.BiomeRod.ITEMS.register(modBus); // v2.31.0: the three biome rods
+        dev.behemothmoon.val.ValPostBlocks.register(modBus); // v2.32.0: the Val's people (ChatGPT's V4/V5)
+        dev.behemothmoon.val.ValSounds.register(modBus);
+        dev.behemothmoon.val.ValCitizens.register(modBus);
         ModEntities.ENTITIES.register(modBus);
         ModEnchantments.ENCHANTMENTS.register(modBus);
         ModCreativeTabs.TABS.register(modBus);

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "  L",
+    "CTC",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "behemothmoon:jade_planks"
+    },
+    "L": {
+      "item": "minecraft:lantern"
+    },
+    "C": {
+      "item": "minecraft:lead"
+    },
+    "T": {
+      "item": "behemothmoon:jade_log"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:borne_gue",
+    "count": 1
+  }
+}

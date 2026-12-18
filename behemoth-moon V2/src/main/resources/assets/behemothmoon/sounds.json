@@ -5171,5 +5171,160 @@
       }
     ],
     "subtitle": "subtitles.behemothmoon.varkhun.relic"
+  },
+  "val.grain": {
+    "subtitle": "subtitles.behemothmoon.val.grain",
+    "sounds": [
+      {
+        "name": "behemothmoon:val/grain1",
+        "volume": 1.0,
+        "attenuation_distance": 12
+      },
+      {
+        "name": "behemothmoon:val/grain2",
+        "volume": 1.0,
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "val.cor": {
+    "subtitle": "subtitles.behemothmoon.val.cor",
+    "sounds": [
+      {
+        "name": "behemothmoon:val/cor1",
+        "volume": 1.0,
+        "attenuation_distance": 20
+      },
+      {
+        "name": "behemothmoon:val/cor2",
+        "volume": 1.0,
+        "attenuation_distance": 20
+      }
+    ]
+  },
+  "val.navette": {
+    "subtitle": "subtitles.behemothmoon.val.navette",
+    "sounds": [
+      {
+        "name": "behemothmoon:val/navette1",
+        "volume": 1.0,
+        "attenuation_distance": 12
+      },
+      {
+        "name": "behemothmoon:val/navette2",
+        "volume": 1.0,
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "val.pollen": {
+    "subtitle": "subtitles.behemothmoon.val.pollen",
+    "sounds": [
+      {
+        "name": "behemothmoon:val/pollen1",
+        "volume": 1.0,
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "val.pagaie": {
+    "subtitle": "subtitles.behemothmoon.val.pagaie",
+    "sounds": [
+      {
+        "name": "behemothmoon:val/pagaie1",
+        "volume": 1.0,
+        "attenuation_distance": 12
+      },
+      {
+        "name": "behemothmoon:val/pagaie2",
+        "volume": 1.0,
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "val.vivier": {
+    "subtitle": "subtitles.behemothmoon.val.vivier",
+    "sounds": [
+      {
+        "name": "behemothmoon:val/vivier1",
+        "volume": 1.0,
+        "attenuation_distance": 12
+      },
+      {
+        "name": "behemothmoon:val/vivier2",
+        "volume": 1.0,
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "val.clochette": {
+    "subtitle": "subtitles.behemothmoon.val.clochette",
+    "sounds": [
+      {
+        "name": "behemothmoon:val/clochette1",
+        "volume": 1.0,
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "val.forge": {
+    "subtitle": "subtitles.behemothmoon.val.forge",
+    "sounds": [
+      {
+        "name": "behemothmoon:val/forge1",
+        "volume": 1.0,
+        "attenuation_distance": 12
+      },
+      {
+        "name": "behemothmoon:val/forge2",
+        "volume": 1.0,
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "val.fanion": {
+    "subtitle": "subtitles.behemothmoon.val.fanion",
+    "sounds": [
+      {
+        "name": "behemothmoon:val/fanion1",
+        "volume": 1.0,
+        "attenuation_distance": 12
+      },
+      {
+        "name": "behemothmoon:val/fanion2",
+        "volume": 1.0,
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "val.frondes": {
+    "subtitle": "subtitles.behemothmoon.val.frondes",
+    "sounds": [
+      {
+        "name": "behemothmoon:val/frondes1",
+        "volume": 1.0,
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "val.cachet": {
+    "subtitle": "subtitles.behemothmoon.val.cachet",
+    "sounds": [
+      {
+        "name": "behemothmoon:val/cachet1",
+        "volume": 1.0,
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "val.lunette": {
+    "subtitle": "subtitles.behemothmoon.val.lunette",
+    "sounds": [
+      {
+        "name": "behemothmoon:val/lunette1",
+        "volume": 1.0,
+        "attenuation_distance": 12
+      }
+    ]
   }
 }

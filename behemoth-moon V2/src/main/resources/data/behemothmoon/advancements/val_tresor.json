@@ -1,0 +1,48 @@
+{
+  "parent": "behemothmoon:val_comptoir",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:oculaire_ilun"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.val_tresor.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.val_tresor.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:faucille_ilun",
+              "behemothmoon:grelot_prairies",
+              "behemothmoon:bobine_brume",
+              "behemothmoon:rosee_cimes",
+              "behemothmoon:amphore_gue",
+              "behemothmoon:nacre_racines",
+              "behemothmoon:diapason_voutes",
+              "behemothmoon:etau_nomade",
+              "behemothmoon:lanterne_ronde",
+              "behemothmoon:encensoir_frondes",
+              "behemothmoon:sceau_courrier",
+              "behemothmoon:oculaire_ilun"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ]
+}

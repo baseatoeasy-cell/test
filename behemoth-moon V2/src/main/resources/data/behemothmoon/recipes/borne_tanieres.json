@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " L ",
+    "FBF",
+    " S "
+  ],
+  "key": {
+    "S": {
+      "item": "behemothmoon:polished_selenite"
+    },
+    "L": {
+      "item": "minecraft:lantern"
+    },
+    "F": {
+      "item": "behemothmoon:etoffe_de_jade"
+    },
+    "B": {
+      "item": "behemothmoon:jade_log"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:borne_tanieres",
+    "count": 1
+  }
+}

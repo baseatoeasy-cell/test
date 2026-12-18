@@ -1834,6 +1834,127 @@ for _a in ("enclume_selenite", "enclume_argent_lunaire", "enclume_sanguinite", "
     JEI[_a] = (JEI[_a][0] + "|Elle tombe comme une enclume : sans rien dessous, elle chute et blesse qui se trouve en bas.",
                JEI[_a][1] + "|It falls like an anvil: with nothing beneath, it drops and hurts whoever is below.")
 
+# ---- v2.32.0 - the Val's people (ChatGPT's Val V4 and commerce V5): Séléniens, their twelve posts, the trades, the
+# masters' treasures
+_JOBS = (("cultivateur", "Cultivateur d’Ilun", "Ilun Grower", "grainier_ilun", "Grainier d’Ilun", "Ilun Seed Bin", "dose le semis : le grain coule du grainier", "measures the sowing: grain spills from the bin"),
+         ("patre", "Pâtre des Valcornes", "Valcorne Herder", "abreuvoir", None, None, "sonne le cor au-dessus de l'abreuvoir", "sounds the horn over the trough"),
+         ("tisserand", "Tisserand de jade", "Jade Weaver", "metier_jade", None, None, "passe la navette", "throws the shuttle"),
+         ("fleuriste", "Fleuriste des cimes", "Canopy Florist", "jardiniere_cimes", "Jardinière des cimes", "Canopy Planter", "dépose le pollen", "lays the pollen"),
+         ("passeur", "Passeur des gués", "Ford Ferryman", "borne_gue", "Borne du gué", "Ford Mooring", "sonde le gué de sa pagaie", "sounds the ford with his paddle"),
+         ("pecheur", "Pêcheur des racines", "Root Fisher", "vivier_racines", "Vivier des racines", "Root Fish Tank", "range la prise à l'épuisette", "stows the catch with his net"),
+         ("accordeur", "Accordeur de pierre", "Stone Tuner", "carillon_echo", "Carillon d’écho", "Echo Chimes", "teste les échos : le carillon chante", "tests the echoes: the chimes sing"),
+         ("forgeron", "Forgeron de sélénite", "Selenite Smith", "enclume_selenite", None, None, "frappe le métal : l'enclume jette ses éclats", "strikes the metal: the anvil throws its sparks"),
+         ("veilleur", "Veilleur des tanières", "Den Watcher", "borne_tanieres", "Borne des tanières", "Den Waymarker", "relève les sentiers et tourne la borne", "reads the paths and turns the marker"),
+         ("soigneur", "Soigneur des frondes", "Frond Healer", "vasque_frondes", "Vasque des frondes", "Frond Basin", "trempe les frondes, qui luisent", "dips the fronds, which glow"),
+         ("intendant", "Intendant des départs", "Dispatch Steward", "pupitre_departs", "Pupitre des départs", "Dispatch Desk", "marque un envoi à la cire", "seals a dispatch in wax"),
+         ("astronome", "Astronome d’Ilun", "Ilun Astronomer", "cadran_ilun", "Télescope d’Ilun", "Ilun Telescope", "relève un astre, de nuit", "reads a star, at night"))
+for _id, _fr, _en, _post, _pfr, _pen, _gfr, _gen in _JOBS:
+    NAMES["entity.minecraft.villager.behemothmoon.val_" + _id] = (_fr, _en)
+    NAMES["entity.minecraft.villager.val_" + _id] = (_fr, _en)
+    if _pfr:
+        NAMES["block.behemothmoon." + _post] = (_pfr, _pen)
+_SUBS = {"grain": ("Des grains roulent", "Grain rolls"), "cor": ("Le pâtre sonne le rappel", "The herder sounds the call"),
+         "navette": ("Une navette glisse", "A shuttle slides"), "pollen": ("Une fleur libère son pollen", "A flower releases its pollen"),
+         "pagaie": ("Une pagaie fend l’eau", "A paddle cuts the water"), "vivier": ("Un poisson frétille", "A fish wriggles"),
+         "clochette": ("Un carillon résonne", "Chimes ring"), "forge": ("Le forgeron frappe l’enclume", "The smith strikes the anvil"),
+         "fanion": ("Un fanion claque", "A pennant snaps"), "frondes": ("Des frondes sont trempées", "Fronds are dipped"),
+         "cachet": ("Un cachet frappe le papier", "A seal strikes the paper"), "lunette": ("Une lunette se déploie", "A telescope extends")}
+for _k, (_fr, _en) in _SUBS.items():
+    NAMES["subtitles.behemothmoon.val." + _k] = (_fr, _en)
+_TRESORS = {
+    "faucille_ilun": ("Faucille d’Ilun", "Ilun Sickle", "Récolte et replante les cultures mûres dans un carré de 3 × 3. Réserve une graine par plant. Recharge de 12 s.",
+                      "Harvests and replants ripe crops in a 3 × 3 square. Keeps one seed per plant. 12 s recharge."),
+    "grelot_prairies": ("Grelot des prairies", "Meadow Bell", "Révèle les Valcornes dans un rayon de 44 blocs pendant 15 s, même derrière les arbres. Recharge de 25 s.",
+                        "Reveals the Valcornes within 44 blocks for 15 s, even behind trees. 25 s recharge."),
+    "bobine_brume": ("Bobine de brume", "Mist Spool", "Accorde 25 s de chute lente aux joueurs alliés et au porteur dans un rayon de 8 blocs. Recharge de 65 s.",
+                     "Gives 25 s of slow falling to the bearer and allied players within 8 blocks. 65 s recharge."),
+    "rosee_cimes": ("Rosée des cimes", "Canopy Dew", "Fait pousser jusqu’à huit plantes compatibles avec la poudre d’os dans un carré de 5 × 5. Recharge de 60 s.",
+                    "Grows up to eight bone-meal-able plants in a 5 × 5 square. 60 s recharge."),
+    "amphore_gue": ("Amphore du gué", "Ford Amphora", "Accorde la Grâce du dauphin pendant 35 s au porteur et aux alliés à 8 blocs. Recharge de 70 s.",
+                    "Gives Dolphin's Grace for 35 s to the bearer and allies within 8 blocks. 70 s recharge."),
+    "nacre_racines": ("Nacre des racines", "Root Pearl", "Révèle les poissons proches et permet de respirer sous l’eau pendant 90 s. Recharge de 110 s.",
+                      "Reveals nearby fish and lets you breathe underwater for 90 s. 110 s recharge."),
+    "diapason_voutes": ("Diapason des voûtes", "Vault Tuning Fork", "Fait scintiller jusqu’à six minerais de sélénite dans un rayon de 8 blocs pendant une impulsion. Recharge de 45 s.",
+                        "Makes up to six selenite ores within 8 blocks sparkle for one pulse. 45 s recharge."),
+    "etau_nomade": ("Étau nomade", "Travel Vise", "Consomme une gemme de sélénite pour rendre 15 % de durabilité à l’objet tenu en seconde main. Recharge de 90 s.",
+                    "Uses a selenite gem to give back 15% durability to the item in your off hand. 90 s recharge."),
+    "lanterne_ronde": ("Lanterne de ronde", "Watch Lantern", "Révèle les créatures hostiles dans un rayon de 24 blocs pendant 12 s. Recharge de 40 s.",
+                       "Reveals hostile creatures within 24 blocks for 12 s. 40 s recharge."),
+    "encensoir_frondes": ("Encensoir des frondes", "Frond Censer", "Dissipe le poison et régénère les alliés, le porteur et les villageois proches pendant 10 s. Recharge de 90 s.",
+                          "Clears poison and regenerates the bearer, allies and nearby villagers for 10 s. 90 s recharge."),
+    "sceau_courrier": ("Sceau du courrier", "Courier Seal", "Rappelle les objets que tu viens de jeter à 16 blocs ou moins. Respecte les droits de ramassage. Recharge de 18 s.",
+                       "Calls back the items you just dropped within 16 blocks. Respects pickup rights. 18 s recharge."),
+    "oculaire_ilun": ("Oculaire d’Ilun", "Ilun Eyepiece", "Donne 3 min de vision nocturne et indique le temps avant la prochaine aube ou le crépuscule. Recharge de 200 s.",
+                      "Gives 3 min of night vision and tells the time until the next dawn or dusk. 200 s recharge."),
+}
+for _k, (_fr, _en, _tfr, _ten) in _TRESORS.items():
+    NAMES["item.behemothmoon." + _k] = (_fr, _en)
+    NAMES["item.behemothmoon." + _k + ".tip"] = (_tfr, _ten)
+NAMES.update({
+    "item.behemothmoon.selenien_spawn_egg": ("Œuf d'apparition de Sélénien", "Selenian Spawn Egg"),
+    "behemothmoon.val.poste.libre": ("%s : poste libre", "%s: post free"),
+    "behemothmoon.val.poste.tenu": ("%s : poste tenu", "%s: post held"),
+    "behemothmoon.val.borne.aucun": ("Aucun relevé : sentier fermé tant qu'un veilleur n'est pas passé", "No reading: path closed until a watcher comes by"),
+    "behemothmoon.val.borne.ancien": ("Relevé d'il y a %s min, trop ancien : sentier fermé par prudence", "Reading from %s min ago, too old: path closed for safety"),
+    "behemothmoon.val.borne.ferme": ("Sentier fermé : un Dragon de jade rôde à %s blocs (relevé d'il y a %s min)", "Path closed: a Jade Dragon roams %s blocks away (reading from %s min ago)"),
+    "behemothmoon.val.borne.sur": ("Chemin sûr (relevé d'il y a %s min)", "Path safe (reading from %s min ago)"),
+    "behemothmoon.val.oculaire.crepuscule": ("Crépuscule dans %s s", "Dusk in %s s"),
+    "behemothmoon.val.oculaire.aube": ("Aube dans %s s", "Dawn in %s s"),
+    "behemothmoon.val.etau.usage": ("L'étau en main principale, la pièce usée en seconde main, une gemme de sélénite sur vous.",
+                                    "The vise in your main hand, the worn piece in your off hand, a selenite gem on you."),
+    "behemothmoon.val.tresor.rien": ("Aucune cible à portée.", "Nothing in reach."),
+    "behemothmoon.val.comptoir.max": ("Rang maximal", "Top rank"),
+    "behemothmoon.val.comptoir.echanges": ("Échanges", "Trades"),
+    "behemothmoon.val.comptoir.lingots": ("Lingots de Béhémoth", "Behemoth ingots"),
+    "behemothmoon.val.comptoir.hostilite": ("Hostilité", "Hostility"),
+    "behemothmoon.val.comptoir.mefiance": ("Méfiance", "Distrust"),
+    "behemothmoon.val.comptoir.entente": ("Bonne entente", "Good terms"),
+    "behemothmoon.val.comptoir.hausse": ("Prix majoré de %s %%", "Prices up %s%%"),
+    "behemothmoon.val.comptoir.habituel": ("Tarif habituel", "Usual prices"),
+    "behemothmoon.val.comptoir.epuise": ("Épuisé", "Sold out"),
+    "behemothmoon.val.comptoir.stock": ("Stock  %s / %s", "Stock  %s / %s"),
+    "behemothmoon.val.comptoir.maitrise": ("Maîtrise acquise", "Mastery reached"),
+    "behemothmoon.val.comptoir.xp": ("+%s XP métier", "+%s trade XP"),
+})
+JEI["selenien_spawn_egg"] = (
+    "Sélénien : un habitant du Val, un vrai villageois, avec trois peaux (turquoise, ivoire, jade) et trois tenues (simple, écharpe, apparat). "
+    "Pour l'instant seulement par cet œuf ; les villages viendront plus tard.|"
+    "Il prend un métier comme les villageois de l'Overworld : près d'un poste du Val libre (48 blocs au plus), il y va et en devient le résident. "
+    "Les douze postes du Val sont réservés aux Séléniens ; un Sélénien ne prend jamais un poste de l'Overworld.|"
+    "Aux heures de travail, il se place à son poste et y fait le geste de son métier, avec son bruit et l'effet du poste ; l'astronome travaille la nuit et dort le jour. "
+    "Il dort dans un lit, se réapprovisionne à son poste et a ses propres échanges (sans émeraude : troc et lingots de Béhémoth).|"
+    "Reproduction comme dans l'Overworld : deux Séléniens nourris (pain, carottes, pommes de terre, betteraves ou pain d'Ilun) et un lit libre. "
+    "L'enfant prend la peau d'un parent et une tenue au hasard. Un Sélénien tué par un zombie ne se relève pas en zombie.|"
+    "Le frapper fait monter vos prix chez tous les Séléniens : +25 % pendant un jour, +50 % pendant trois jours si vous en tuez un.",
+    "Selenian: an inhabitant of the Vale, a true villager, with three skins (turquoise, ivory, jade) and three outfits (plain, scarf, formal). "
+    "For now only from this egg; villages will come later.|"
+    "He takes a trade like the Overworld's villagers: near a free Vale post (48 blocks at most), he goes to it and becomes its resident. "
+    "The twelve Vale posts are kept for the Selenians; a Selenian never takes an Overworld post.|"
+    "During work hours he stands at his post and makes his trade's gesture there, with its sound and the post's effect; the astronomer works at night and sleeps by day. "
+    "He sleeps in a bed, restocks at his post and has his own trades (no emeralds: barter and Behemoth ingots).|"
+    "Breeding as in the Overworld: two fed Selenians (bread, carrots, potatoes, beetroots or Ilun bread) and a free bed. "
+    "The child takes a parent's skin and a random outfit. A Selenian killed by a zombie does not rise as a zombie.|"
+    "Hitting one raises your prices with every Selenian: +25% for a day, +50% for three days if you kill one.")
+for _id, _fr, _en, _post, _pfr, _pen, _gfr, _gen in _JOBS:
+    _line_fr = "Poste du %s : un Sélénien sans métier qui le trouve libre y devient %s. Au travail, il %s." % (_fr, _fr, _gfr)
+    _line_en = "Post of the %s: a Selenian without a trade who finds it free becomes its %s. At work, he %s." % (_en, _en, _gen)
+    if _pfr:
+        _click_fr = " Clic : le poste est-il libre ou tenu ?"
+        _click_en = " Click: is the post free or held?"
+        if _post == "borne_tanieres":
+            _click_fr = (" Clic : le dernier relevé du veilleur. Flèche : chemin sûr ; croix : un Dragon de jade chasse à 48 blocs (ou rôde à 24), "
+                         "aucun relevé, ou relevé de plus d'un jour.")
+            _click_en = (" Click: the watcher's last reading. Arrow: path safe; cross: a Jade Dragon hunts within 48 blocks (or roams within 24), "
+                         "no reading, or a reading over a day old.")
+        if _post == "vivier_racines":
+            _click_fr += " Le pêcheur le remplira de ses prises avec ses tournées à la rivière, plus tard."
+            _click_en += " The fisher will fill it with his catches on his river rounds, later."
+        JEI[_post] = (_line_fr + _click_fr, _line_en + _click_en)
+    elif _post in JEI:
+        JEI[_post] = (JEI[_post][0] + "|" + _line_fr, JEI[_post][1] + "|" + _line_en)
+for _k, (_fr, _en, _tfr, _ten) in _TRESORS.items():
+    JEI[_k] = ("%s : objet de maître, vendu par un Sélénien au rang Maître. %s" % (_fr, _tfr), "%s: a master's item, sold by a Selenian at Master rank. %s" % (_en, _ten))
+
 FAUNA_LOOT = {
     "fauchecendre": [("minecraft:leather", 1, 3), ("minecraft:bone", 1, 2), ("behemothmoon:viande_de_tusker", 1, 2)],
     "charognard_ecarlate": [("minecraft:feather", 1, 3), ("minecraft:bone", 0, 1)],

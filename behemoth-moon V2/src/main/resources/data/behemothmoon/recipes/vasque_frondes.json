@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MFM",
+    "SCS",
+    " S "
+  ],
+  "key": {
+    "S": {
+      "item": "behemothmoon:polished_selenite"
+    },
+    "C": {
+      "item": "minecraft:bowl"
+    },
+    "F": {
+      "item": "behemothmoon:lumen_frond"
+    },
+    "M": {
+      "item": "behemothmoon:mousse_douce"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:vasque_frondes",
+    "count": 1
+  }
+}

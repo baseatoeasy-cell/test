@@ -1,0 +1,50 @@
+{
+  "parent": "behemothmoon:behemoon",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:grainier_ilun"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.val_poste.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.val_poste.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": [
+                  "behemothmoon:grainier_ilun",
+                  "behemothmoon:jardiniere_cimes",
+                  "behemothmoon:borne_gue",
+                  "behemothmoon:vivier_racines",
+                  "behemothmoon:carillon_echo",
+                  "behemothmoon:borne_tanieres",
+                  "behemothmoon:vasque_frondes",
+                  "behemothmoon:pupitre_departs",
+                  "behemothmoon:cadran_ilun"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ]
+}

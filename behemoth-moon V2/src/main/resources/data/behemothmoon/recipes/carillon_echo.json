@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GGG",
+    "RCR",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "behemothmoon:polished_selenite"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "C": {
+      "item": "behemothmoon:clochette_jade"
+    },
+    "R": {
+      "item": "behemothmoon:plaquette_resonance"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:carillon_echo",
+    "count": 1
+  }
+}

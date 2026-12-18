@@ -1,0 +1,105 @@
+{
+  "parent": "behemothmoon:val_poste",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:selenien_spawn_egg"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.val_comptoir.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.val_comptoir.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "turquoise": {
+      "trigger": "minecraft:villager_trade",
+      "conditions": {
+        "villager": {
+          "nbt": "{VillagerData:{type:\"behemothmoon:selenien_turquoise\"}}"
+        }
+      }
+    },
+    "turquoise_echarpe": {
+      "trigger": "minecraft:villager_trade",
+      "conditions": {
+        "villager": {
+          "nbt": "{VillagerData:{type:\"behemothmoon:selenien_turquoise_echarpe\"}}"
+        }
+      }
+    },
+    "turquoise_apparat": {
+      "trigger": "minecraft:villager_trade",
+      "conditions": {
+        "villager": {
+          "nbt": "{VillagerData:{type:\"behemothmoon:selenien_turquoise_apparat\"}}"
+        }
+      }
+    },
+    "ivoire": {
+      "trigger": "minecraft:villager_trade",
+      "conditions": {
+        "villager": {
+          "nbt": "{VillagerData:{type:\"behemothmoon:selenien_ivoire\"}}"
+        }
+      }
+    },
+    "ivoire_echarpe": {
+      "trigger": "minecraft:villager_trade",
+      "conditions": {
+        "villager": {
+          "nbt": "{VillagerData:{type:\"behemothmoon:selenien_ivoire_echarpe\"}}"
+        }
+      }
+    },
+    "ivoire_apparat": {
+      "trigger": "minecraft:villager_trade",
+      "conditions": {
+        "villager": {
+          "nbt": "{VillagerData:{type:\"behemothmoon:selenien_ivoire_apparat\"}}"
+        }
+      }
+    },
+    "jade": {
+      "trigger": "minecraft:villager_trade",
+      "conditions": {
+        "villager": {
+          "nbt": "{VillagerData:{type:\"behemothmoon:selenien_jade\"}}"
+        }
+      }
+    },
+    "jade_echarpe": {
+      "trigger": "minecraft:villager_trade",
+      "conditions": {
+        "villager": {
+          "nbt": "{VillagerData:{type:\"behemothmoon:selenien_jade_echarpe\"}}"
+        }
+      }
+    },
+    "jade_apparat": {
+      "trigger": "minecraft:villager_trade",
+      "conditions": {
+        "villager": {
+          "nbt": "{VillagerData:{type:\"behemothmoon:selenien_jade_apparat\"}}"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "turquoise",
+      "turquoise_echarpe",
+      "turquoise_apparat",
+      "ivoire",
+      "ivoire_echarpe",
+      "ivoire_apparat",
+      "jade",
+      "jade_echarpe",
+      "jade_apparat"
+    ]
+  ]
+}
