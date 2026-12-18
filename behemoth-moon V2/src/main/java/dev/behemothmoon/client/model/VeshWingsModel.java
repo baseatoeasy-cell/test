@@ -9,7 +9,7 @@ import net.minecraft.world.entity.LivingEntity;
 
 /**
  * v2.32.0 - the Vesh elytra's wings on the back (Alexandre: "des vraies ailes qui se déploient, et un vrai mouvement
- * d'ailes au battement"). Folded along the back at rest (arm down, forearm folded up, membranes gathered), they spread
+ * d'ailes au battement"). Folded along the back at rest (the wrist above the shoulder, forearm and fingers down, membranes gathered), they spread
  * when the wearer glides (in 8 ticks), and beat once, down then up, at each wing beat (12 ticks), with a slight breathing
  * sway. Built by VeshWingsLayers (tools/vesh/wings.py).
  */
@@ -37,29 +37,26 @@ public class VeshWingsModel<T extends LivingEntity> extends EntityModel<T> {
     @Override
     public void setupAnim(T e, float limbSwing, float limbSwingAmount, float age, float yaw, float pitch) {
         float k = Mth.clamp(spread, 0, 1);
-        float beat = flap >= 0 ? Mth.sin(flap * Mth.TWO_PI) : 0;           // down (+) then up (-)
-        float breathe = Mth.sin(age * 0.08F) * 0.04F * (1 - k);
-        boolean crouch = e.isCrouching();
+        float beat = flap >= 0 ? Mth.sin(flap * Mth.TWO_PI) : 0;           // down stroke (+, toward the chest) then up (-)
+        float breathe = Mth.sin(age * 0.08F) * 0.03F * (1 - k);
         for (Side w : new Side[]{left, right}) {
             float s = w.s();
-            // root: folded = arm pointing down along the back; spread = arm outward, membrane trailing behind
-            w.wing().y = crouch ? 4.0F : 1.0F;
-            w.wing().xRot = Mth.lerp(k, 0.22F + (crouch ? 0.5F : 0), 1.38F) + beat * 0.25F;
-            w.wing().yRot = s * Mth.lerp(k, 0.35F, 0.12F);
-            w.wing().zRot = s * (Mth.lerp(k, 1.2F, -0.12F) + breathe + beat * 0.75F);
-            // the forearm folds back up along the arm at rest, opens when gliding
-            w.forearm().zRot = -s * Mth.lerp(k, 2.55F, 0.08F) + s * beat * 0.25F;
-            w.arm().zRot = s * beat * 0.12F;
-            // the fingers close together at rest, fan when open
-            w.a().zRot = s * Mth.lerp(k, 0.12F, 0.35F);
-            w.b().zRot = s * Mth.lerp(k, 0.2F, 0.85F);
-            w.c().zRot = s * Mth.lerp(k, 0.28F, 1.35F);
-            // the membranes gather when folded
-            float g = Mth.lerp(k, 0.35F, 1.0F);
-            w.armSkin().yScale = g;
-            w.foreSkin().yScale = g;
-            w.tipSkin().yScale = g;
-            w.tipSkin().visible = k > 0.2F;
+            // folded: the wrist above the shoulder, forearm and fingers down along the back, membranes gathered;
+            // spread: the whole wing in the plane of the back, outward (flat in the air when the wearer glides)
+            w.wing().y = 1.0F;
+            w.wing().xRot = Mth.lerp(k, 0.12F, 0.3F);
+            w.wing().yRot = s * beat * 0.7F;
+            w.wing().zRot = s * (Mth.lerp(k, -1.2F, -0.12F) + breathe);
+            w.forearm().zRot = s * (Mth.lerp(k, 2.72F, 0.3F) + beat * 0.15F);
+            w.forearm().yRot = s * Mth.lerp(k, -0.14F, 0.0F);
+            w.arm().zRot = 0;
+            w.a().zRot = s * Mth.lerp(k, -0.06F, 0.35F);
+            w.b().zRot = s * Mth.lerp(k, 0.0F, 0.85F);
+            w.c().zRot = s * Mth.lerp(k, 0.06F, 1.35F);
+            w.armSkin().yScale = Mth.lerp(k, 0.3F, 1.0F);
+            w.foreSkin().yScale = Mth.lerp(k, 0.55F, 1.0F);
+            w.tipSkin().yScale = Mth.lerp(k, 0.35F, 1.0F);
+            w.tipSkin().visible = true;
         }
     }
 

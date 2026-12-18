@@ -56,7 +56,7 @@ import java.util.function.Predicate;
  * outfits), their profession the trade, and the game's own brain does the rest: claiming a post, working, restocking,
  * trading, sleeping in a bed, gossiping, making children. Kept apart from the Overworld's villagers: the twelve Val
  * posts are not "acquirable" job sites (an ordinary villager never looks for them), a Sélénien claims a free Val post
- * himself and lets go of any other. Children take a parent's skin and any outfit. A Sélénien killed by a zombie does
+ * himself (within 48 blocks, reachable: the trade is his at once, he walks to it at work time) and lets go of any other. Children take a parent's skin and any outfit. A Sélénien killed by a zombie does
  * not rise as a zombie villager. One generic egg for now; the villages come later.
  */
 public final class ValCitizens {
@@ -235,9 +235,26 @@ public final class ValCitizens {
             return;
         }
         BlockPos at = found.get();
-        if (poi.take(VAL_POST, (h, p) -> p.equals(at), at, 1).isPresent()) {
-            b.setMemory(MemoryModuleType.POTENTIAL_JOB_SITE, GlobalPos.of(level.dimension(), at));
+        ValBrain.Job job = poi.getType(at).map(h -> jobOf(h.value())).orElse(null);
+        if (job == null || poi.take(VAL_POST, (h, p) -> p.equals(at), at, 1).isEmpty()) {
+            return;
         }
+        // The game's own path (a "potential" site, then the trade on arrival) is unusable here: an unemployed villager's
+        // check of that site only accepts the Overworld's job sites, and drops it (keeping its ticket) the moment he
+        // comes within 16 blocks. So the post is his at once: his trade, then he walks to it at work time.
+        b.setMemory(MemoryModuleType.JOB_SITE, GlobalPos.of(level.dimension(), at));
+        v.setVillagerData(v.getVillagerData().setProfession(JOBS.get(job).get()));
+        v.refreshBrain(level);
+        level.broadcastEntityEvent(v, (byte) 14);
+    }
+
+    private static ValBrain.Job jobOf(PoiType type) {
+        for (var e : POSTS.entrySet()) {
+            if (e.getValue().get() == type) {
+                return e.getKey();
+            }
+        }
+        return null;
     }
 
     private static boolean isValPost(ServerLevel level, GlobalPos gp) {

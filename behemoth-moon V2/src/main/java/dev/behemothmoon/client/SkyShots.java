@@ -2329,8 +2329,8 @@ public final class SkyShots {
         p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(dev.behemothmoon.val.ValCitizens.EGG.get()));
         dev.behemothmoon.val.ValCitizens.EGG.get().useOn(new net.minecraft.world.item.context.UseOnContext(p, net.minecraft.world.InteractionHand.MAIN_HAND,
                 new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(floor).add(0, 0.5, 0), net.minecraft.core.Direction.UP, floor, false)));
-        var v = moon.getEntitiesOfClass(net.minecraft.world.entity.npc.Villager.class, new net.minecraft.world.phys.AABB(floor.above()).inflate(0.6));
-        return v.isEmpty() ? null : v.get(0);
+        var v = moon.getEntitiesOfClass(net.minecraft.world.entity.npc.Villager.class, new net.minecraft.world.phys.AABB(floor.above()).inflate(1.5));
+        return v.stream().max(java.util.Comparator.comparingInt(net.minecraft.world.entity.Entity::getId)).orElse(null);
     }
 
     private static java.util.List<net.minecraft.world.entity.npc.Villager> q232People(ServerLevel moon, int x, int y, int z) {
@@ -2343,6 +2343,9 @@ public final class SkyShots {
         return v.getVillagerData().getType() + "/" + (j == null ? v.getVillagerData().getProfession() : j.id())
                 + v.getBrain().getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.JOB_SITE).map(g -> "@" + g.pos().toShortString()).orElse("");
     }
+
+    private static final BlockPos[] q232Spawn = new BlockPos[1];
+    private static final fr.behemoon.syrkha.Syrkha[] q232Drake = new fr.behemoon.syrkha.Syrkha[1];
 
     private static void scarlet232(Minecraft mc, MinecraftServer server, int[] a) {
         int x = a[0], y = a[1], z = a[2];
@@ -2365,7 +2368,7 @@ public final class SkyShots {
             server.executeBlocking(() -> {
                 server.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(false, server);
                 command(server, String.format("kill @e[type=!player,x=%d,y=%d,z=%d,distance=..200]", x, y, z));
-                for (int[] pad : new int[][]{{x - 22, z - 10, x + 22, z + 18}, {x - 6, z + 30, x + 30, z + 58}, {x + 64, z - 6, x + 78, z + 6}, {x - 78, z - 6, x - 64, z + 6}}) {
+                for (int[] pad : new int[][]{{x - 22, z - 10, x + 22, z + 18}, {x - 6, z + 22, x + 36, z + 58}}) {
                     for (int dy = 0; dy <= 12; dy += 3) {
                         command(server, String.format("fill %d %d %d %d %d %d air", pad[0], y + dy, pad[1], pad[2], y + dy + 2, pad[3]));
                     }
@@ -2387,12 +2390,26 @@ public final class SkyShots {
                     born.append(" ").append(v == null ? "none" : q232Who(v));
                 }
                 log("q232 Séléniens from the egg:" + born);
-                // apart: an Overworld villager by a free Val post and a composter; a Sélénien with only a composter
-                command(server, String.format("setblock %d %d %d behemothmoon:grainier_ilun[facing=south]", x + 70, y, z - 2));
-                command(server, String.format("setblock %d %d %d minecraft:composter", x + 74, y, z - 2));
-                command(server, String.format("summon minecraft:villager %d %d %d {VillagerData:{type:\"minecraft:plains\",profession:\"minecraft:none\",level:1},PersistenceRequired:1b}", x + 70, y, z + 2));
-                command(server, String.format("setblock %d %d %d minecraft:composter", x - 70, y, z - 2));
-                q232Egg(moon, p, new BlockPos(x - 70, y - 1, z + 2));
+                // in the Overworld, by the spawn: a plains villager between a free Val post and a composter; a Sélénien with only a composter
+                ServerLevel ow = server.overworld();
+                BlockPos sp0 = ow.getSharedSpawnPos();
+                int oy = ow.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, sp0.getX(), sp0.getZ()) + 6;
+                q232Spawn[0] = new BlockPos(sp0.getX(), oy, sp0.getZ());
+                for (BlockPos b2 : BlockPos.betweenClosed(sp0.getX() - 8, oy - 1, sp0.getZ() - 8, sp0.getX() + 8, oy - 1, sp0.getZ() + 8)) {
+                    ow.setBlock(b2, net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), 3);
+                }
+                ow.setBlock(new BlockPos(sp0.getX() - 2, oy, sp0.getZ() - 5), dev.behemothmoon.val.ValPostBlocks.NEW.get(dev.behemothmoon.val.ValBrain.Job.CULTIVATEUR).get().defaultBlockState(), 3);
+                ow.setBlock(new BlockPos(sp0.getX() + 4, oy, sp0.getZ() - 5), net.minecraft.world.level.block.Blocks.COMPOSTER.defaultBlockState(), 3);
+                ow.setBlock(new BlockPos(sp0.getX() - 6, oy, sp0.getZ() + 6), net.minecraft.world.level.block.Blocks.COMPOSTER.defaultBlockState(), 3);
+                var plains = net.minecraft.world.entity.EntityType.VILLAGER.spawn(ow, new BlockPos(sp0.getX() - 2, oy, sp0.getZ() - 2), net.minecraft.world.entity.MobSpawnType.COMMAND);
+                var selOw = net.minecraft.world.entity.EntityType.VILLAGER.spawn(ow, new BlockPos(sp0.getX() - 6, oy, sp0.getZ() + 3), net.minecraft.world.entity.MobSpawnType.COMMAND);
+                if (plains != null && selOw != null) {
+                    plains.setVillagerData(new net.minecraft.world.entity.npc.VillagerData(net.minecraft.world.entity.npc.VillagerType.PLAINS, net.minecraft.world.entity.npc.VillagerProfession.NONE, 1));
+                    selOw.setVillagerData(new net.minecraft.world.entity.npc.VillagerData(dev.behemothmoon.val.ValCitizens.LOOKS.get(new dev.behemothmoon.val.ValLife.Look(2, 1)).get(),
+                            net.minecraft.world.entity.npc.VillagerProfession.NONE, 1));
+                    plains.setPersistenceRequired();
+                    selOw.setPersistenceRequired();
+                }
                 // a bed, a child, the food of the Val
                 command(server, String.format("setblock %d %d %d minecraft:red_bed[facing=north,part=foot]", bed.getX(), y, bed.getZ() + 1));
                 command(server, String.format("setblock %d %d %d minecraft:red_bed[facing=north,part=head]", bed.getX(), y, bed.getZ()));
@@ -2445,11 +2462,12 @@ public final class SkyShots {
                 log("q232 craters: cinder (2.4) " + c1 + " blocks gone, Black Sun (4.6) " + c2 + " blocks gone");
                 // a drake beside a detritivore, nobody else in sight
                 var drake = (fr.behemoon.syrkha.Syrkha) net.minecraft.world.entity.EntityType.byString("behemothmoon:drake_de_vesh").get().create(moon);
-                drake.moveTo(x + 24.5, y, z + 50.5, 0, 0);
+                drake.moveTo(x + 30.5, y, z + 50.5, 0, 0);
+                q232Drake[0] = drake;
                 drake.setPersistenceRequired();
                 moon.addFreshEntity(drake);
-                put(moon, "detritivore_volcanique", x + 27.5, y, z + 52.5, 0);
-                put(moon, "charognard_ecarlate", x + 21.5, y, z + 50.5, 0);
+                put(moon, "detritivore_volcanique", x + 33.5, y, z + 54.5, 0);
+                put(moon, "charognard_ecarlate", x + 18.5, y, z + 26.5, 0);
                 // the Béhémoon-only chest loot: an Overworld chest roll and a Béhémoon one
                 for (ServerLevel lv : new ServerLevel[]{server.overworld(), moon}) {
                     var params = new net.minecraft.world.level.storage.loot.LootParams.Builder(lv).withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN, Vec3.ZERO)
@@ -2518,11 +2536,15 @@ public final class SkyShots {
                 p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, net.minecraft.world.item.ItemStack.EMPTY);
                 // the scavenger's find: bones and iron left on the ground
                 for (int k = 0; k < 2; k++) {
-                    var it = new net.minecraft.world.entity.item.ItemEntity(moon, x + 18.5 + k, y + 0.2, z + 50.5, k == 0 ? new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.BONE, 3)
+                    var it = new net.minecraft.world.entity.item.ItemEntity(moon, x + 20.5 + k, y + 0.2, z + 26.5, k == 0 ? new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.BONE, 3)
                             : new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_INGOT, 2));
                     moon.addFreshEntity(it);
                 }
                 p.teleportTo(moon, x + 6.5, y + 2.2, z + 10.5, 135.0F, 18.0F);
+                if (q232Drake[0] != null) {
+                    log("q232 drake 3 s beside a detritivore and a scavenger, nobody else in sight: target " + q232Drake[0].getTarget());
+                    q232Drake[0].discard();
+                }
             });
             yaw = 135.0F;
             pitch = 18.0F;
@@ -2546,23 +2568,26 @@ public final class SkyShots {
                     free.append(" ").append(posts[i]).append("=").append(moon.getPoiManager().getFreeTickets(new BlockPos(x - 11 + 2 * i, y, z - 6)));
                 }
                 log("q232 free tickets:" + free);
-                for (var v : moon.getEntitiesOfClass(net.minecraft.world.entity.npc.Villager.class, new net.minecraft.world.phys.AABB(x + 60, y - 2, z - 10, x + 80, y + 4, z + 10))) {
-                    log("q232 Overworld villager by a Val post and a composter: " + v.getVillagerData().getType() + "/" + v.getVillagerData().getProfession());
+                if (q232Spawn[0] != null) {
+                    for (var v : server.overworld().getEntitiesOfClass(net.minecraft.world.entity.npc.Villager.class, new net.minecraft.world.phys.AABB(q232Spawn[0]).inflate(12))) {
+                        log("q232 Overworld, by the spawn: " + q232Who(v) + (dev.behemothmoon.val.ValCitizens.look(v) == null ? " (plains villager, Val post and composter near)" : " (Sélénien, a composter only)"));
+                    }
                 }
-                for (var v : moon.getEntitiesOfClass(net.minecraft.world.entity.npc.Villager.class, new net.minecraft.world.phys.AABB(x - 80, y - 2, z - 10, x - 60, y + 4, z + 10))) {
-                    log("q232 Sélénien by a composter only: " + q232Who(v));
+                StringBuilder adv2 = new StringBuilder();
+                for (String id : new String[]{"minerai_selenite", "vesh_piece", "val_poste"}) {
+                    var ad = server.getAdvancements().getAdvancement(new net.minecraft.resources.ResourceLocation("behemothmoon", id));
+                    adv2.append(" ").append(id).append("=").append(ad == null ? "missing" : sp(server).getAdvancements().getOrStartProgress(ad).isDone());
                 }
+                log("q232 advancements later:" + adv2);
                 for (var v : people) {
                     if (dev.behemothmoon.val.ValCitizens.job(v) == dev.behemothmoon.val.ValBrain.Job.ASTRONOME) {
                         log("q232 astronome's schedule is the night one: " + (v.getBrain().getSchedule() == dev.behemothmoon.val.ValCitizens.NIGHT.get()));
                     }
                 }
-                var drakes = moon.getEntitiesOfClass(fr.behemoon.syrkha.Syrkha.class, new net.minecraft.world.phys.AABB(x, y - 4, z + 30, x + 40, y + 30, z + 70));
-                drakes.forEach(d -> log("q232 drake beside its natives: target " + d.getTarget()));
-                for (var s : moon.getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class, new net.minecraft.world.phys.AABB(x - 10, y - 4, z + 30, x + 40, y + 30, z + 70),
+                for (var s : moon.getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class, new net.minecraft.world.phys.AABB(x - 10, y - 4, z + 14, x + 60, y + 40, z + 70),
                         c -> c.species() != null && "charognard_ecarlate".equals(c.species().id))) {
                     log("q232 scavenger hoard: " + s.getPersistentData().get("behemothmoon_hoard") + ", items left on the ground "
-                            + moon.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(x + 16, y - 2, z + 48, x + 22, y + 3, z + 53)).size());
+                            + moon.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(x + 18, y - 2, z + 24, x + 24, y + 3, z + 29)).size());
                     s.kill();
                 }
                 log("q232 the anvil set in the air: " + moon.getBlockState(fall).getBlock() + " up there, on the ground " + moon.getBlockState(new BlockPos(fall.getX(), y, fall.getZ())));
@@ -2694,19 +2719,22 @@ public final class SkyShots {
         STEPS.add(mc2 -> setTime(mc2, BASE_DAY + 18000));
         STEPS.add(mc2 -> {
             server.executeBlocking(() -> {
-                if (sleeper[0] != null) {
-                    sleeper[0].getBrain().setMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.HOME,
-                            net.minecraft.core.GlobalPos.of(Behemoon.LEVEL, bed));
-                    sleeper[0].startSleeping(bed);
-                }
                 sp(server).teleportTo(server.getLevel(Behemoon.LEVEL), x - 3.5, y + 2.2, z + 19.5, 160.0F, 30.0F);
             });
             yaw = 160.0F;
             pitch = 30.0F;
-            return 40;
+            return 500;
         });
         STEPS.add(mc2 -> {
-            server.executeBlocking(() -> log("q232 asleep: " + (sleeper[0] != null && sleeper[0].isSleeping())));
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                for (var v : q232People(moon, x, y, z)) {
+                    if (v.isSleeping()) {
+                        log("q232 asleep: " + q232Who(v) + " in " + v.getSleepingPos().map(BlockPos::toShortString).orElse("?"));
+                    }
+                }
+                log("q232 bed " + moon.getBlockState(bed));
+            });
             return shot(mc2, "scarlet_q232_lit");
         });
         STEPS.add(mc2 -> {
