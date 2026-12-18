@@ -241,6 +241,8 @@ public final class VeshGear {
         p.hurtMarked = true;
         p.getCooldowns().addCooldown(chest.getItem(), FLAP_COOLDOWN);
         chest.hurtAndBreak(3, p, e -> e.broadcastBreakEvent(EquipmentSlot.CHEST));
+        dev.behemothmoon.network.BMNetwork.veshFlapFx(p); // v2.32.0 - the wings beat on every screen
+        dev.behemothmoon.advancement.ModTriggers.award(p, "battement");
         var wing = fr.behemoon.syrkha.SyrkhaModule.SOUNDS.get("wing");
         if (wing != null) {
             p.level().playSound(null, p.getX(), p.getY(), p.getZ(), wing.get(), SoundSource.PLAYERS, 0.9F, 1.35F);

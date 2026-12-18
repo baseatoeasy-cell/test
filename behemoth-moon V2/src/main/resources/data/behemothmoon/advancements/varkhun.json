@@ -29,5 +29,6 @@
     "recipes": [
       "behemothmoon:varkhun_sigil"
     ]
-  }
+  },
+  "parent": "behemothmoon:behemoon"
 }

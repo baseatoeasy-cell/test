@@ -303,6 +303,9 @@ public class BiomeRod extends FishingRodItem {
                     p.awardStat(Stats.FISH_CAUGHT, 1);
                 }
                 level.addFreshEntity(new ExperienceOrb(level, p.getX(), p.getY() + 0.5, p.getZ() + 0.5, random.nextInt(6) + 2));
+                if (p instanceof net.minecraft.server.level.ServerPlayer sp) {
+                    dev.behemothmoon.advancement.ModTriggers.award(sp, "peche_lave"); // v2.32.0 - haut fait
+                }
                 dmg = 1;
             }
             discard();

@@ -1,0 +1,67 @@
+{
+  "parent": "behemothmoon:canne",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:canne_des_iles"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.trois_cannes.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.trois_cannes.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:canne_du_val"
+            ]
+          }
+        ]
+      }
+    },
+    "b": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:canne_des_iles"
+            ]
+          }
+        ]
+      }
+    },
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:canne_ecarlate"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ],
+    [
+      "b"
+    ],
+    [
+      "c"
+    ]
+  ]
+}

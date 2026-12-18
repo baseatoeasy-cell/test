@@ -1,0 +1,35 @@
+{
+  "parent": "behemothmoon:trempe",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:heliorite_sword"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.trempe_4.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.trempe_4.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "nbt": "{behemothmoon_trempe:{rang:4}}"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "parent": "behemothmoon:enclume_heliorite",
+  "display": {
+    "icon": {
+      "item": "minecraft:enchanted_book"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.surenchant.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.surenchant.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "enchantments": [
+              {
+                "enchantment": "minecraft:sharpness",
+                "levels": {
+                  "min": 6
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "b": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "enchantments": [
+              {
+                "enchantment": "minecraft:efficiency",
+                "levels": {
+                  "min": 6
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "enchantments": [
+              {
+                "enchantment": "minecraft:protection",
+                "levels": {
+                  "min": 5
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "d": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "enchantments": [
+              {
+                "enchantment": "minecraft:power",
+                "levels": {
+                  "min": 6
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "e": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "enchantments": [
+              {
+                "enchantment": "minecraft:fortune",
+                "levels": {
+                  "min": 4
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "f": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "enchantments": [
+              {
+                "enchantment": "minecraft:unbreaking",
+                "levels": {
+                  "min": 4
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f"
+    ]
+  ]
+}

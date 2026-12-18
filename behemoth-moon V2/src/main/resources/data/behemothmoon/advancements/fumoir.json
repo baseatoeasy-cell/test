@@ -1,0 +1,42 @@
+{
+  "parent": "behemothmoon:feu_regional",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:fumoir_de_campagne"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.fumoir.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.fumoir.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": [
+                  "behemothmoon:fumoir_de_campagne"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ]
+}

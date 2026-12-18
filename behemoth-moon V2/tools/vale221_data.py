@@ -1744,6 +1744,96 @@ for _a in ("enclume_selenite", "enclume_argent_lunaire", "enclume_sanguinite", "
     if _a in JEI:
         JEI[_a] = (JEI[_a][0] + "|Exemples avec son écran : touche U sur le bloc.", JEI[_a][1] + "|Examples on its screen: the U key on the block.")
 
+# ---- v2.32.0 - Alexandre, 16/12 00:40: dragons that really burn and hunt, scavengers that hoard, fixed tempering
+# costs, falling anvils, the glaive that cleaves, wyvern wings, a seismograph that reads, hauts faits
+import advancements232 as _adv
+NAMES.update({
+    "death.attack.behemothmoon.dragon_fire": ("%1$s a été réduit en cendres par %2$s", "%1$s was burnt to ashes by %2$s"),
+    "death.attack.behemothmoon.dragon_fire.item": ("%1$s a été réduit en cendres par %2$s avec %3$s", "%1$s was burnt to ashes by %2$s using %3$s"),
+    "behemothmoon.sismographe.lecture": ("%s, vers le %s · signal %s", "%s, to the %s · signal %s"),
+    "behemothmoon.sismographe.dir.n": ("nord", "north"), "behemothmoon.sismographe.dir.ne": ("nord-est", "north-east"),
+    "behemothmoon.sismographe.dir.e": ("est", "east"), "behemothmoon.sismographe.dir.se": ("sud-est", "south-east"),
+    "behemothmoon.sismographe.dir.s": ("sud", "south"), "behemothmoon.sismographe.dir.so": ("sud-ouest", "south-west"),
+    "behemothmoon.sismographe.dir.o": ("ouest", "west"), "behemothmoon.sismographe.dir.no": ("nord-ouest", "north-west"),
+    "behemothmoon.guide.note.sismographe": ("Sent le Golem de lave à 48 blocs ; signal de redstone 1 à 15. Clic droit : son état, sa distance, sa direction.",
+                                            "Feels the Lava Golem within 48 blocks; redstone signal 1 to 15. Right-click: its state, distance and direction."),
+    "behemothmoon.vesh.glaive": ("Portée +1 bloc ; chaque coup touche jusqu'à 3 ennemis : Poison II 5 s et feu 4 s",
+                                 "Reach +1 block; each blow hits up to 3 enemies: Poison II 5 s and fire 4 s"),
+    "behemothmoon.trempe.plaque.saut": ("À l'enclume d'héliorite : peut sauter des rangs (on paie la somme des rangs)",
+                                        "At the Heliorite anvil: may skip ranks (the ranks' sum is paid)"),
+})
+NAMES.update(_adv.lang())
+JEI["drake_de_vesh_spawn_egg"] = (
+    "Drake de Vesh : une wyverne de la région écarlate. Un seul par nid, au sommet d'un territoire de 640 blocs (/behemothmoon locate drake) : il y dort. "
+    "Il voit à 13 blocs, à 6,5 si vous êtes accroupi ; un coup le réveille. Il épargne les créatures de sa région (charognards, détritivores…) et Varkhûn ; "
+    "celles venues d'ailleurs sont des proies.|"
+    "Ses attaques : morsure (44), crochet de la queue (19 et Poison), bourrasque d'ailes (16 et recul), souffle de feu qui suit sa proie (12 par souffle, enflamme le sol), "
+    "salve de trois braises qui creusent la roche (25 au centre), serres en piqué (29). Plus fort blessé, et avec les Paliers.|"
+    "Feu de dragon : la Résistance au feu (potion, pomme dorée enchantée) ne l'arrête pas ; l'ensemble de Vesh en retient la moitié. "
+    "Les braises ne creusent que si mobGriefing est actif (obsidienne et blocs à inventaire épargnés).|"
+    "Il vous traque jusqu'à 140 blocs de son nid et ne lâche qu'après 10 s sans vous voir. Restez sous son torse et il s'envole d'un battement qui repousse tout autour ; "
+    "après un piqué, il se pose à 10 blocs et revient à la charge.|"
+    "520 PV à la base, 14 d'armure, insensible au feu. Vaincu : 850 XP, un dard, 2 à 4 cristaux, 4 à 7 membranes, 3 à 6 écailles de Vesh. "
+    "Cinq jours plus tard, un autre drake revient dormir dans le nid vide (personne à moins de 96 blocs).",
+    "Drake of Vesh: a wyvern of the scarlet region. One per nest, on the summit of a 640-block territory (/behemothmoon locate drake): it sleeps there. "
+    "It sees 13 blocks, 6.5 if you crouch; a blow wakes it. It spares the creatures of its region (scavengers, detritivores…) and Varkhûn; "
+    "those from elsewhere are prey.|"
+    "Its attacks: bite (44), tail hook (19 and Poison), wing gust (16 and knockback), a fire breath that follows its prey (12 a breath, sets the ground alight), "
+    "volley of three cinders that dig into the rock (25 at the centre), swooping talons (29). Stronger when hurt, and with Paliers.|"
+    "Dragon fire: Fire Resistance (potion, enchanted golden apple) does not stop it; the Vesh set holds back half. "
+    "The cinders only dig if mobGriefing is on (obsidian and blocks with an inventory are spared).|"
+    "It tracks you up to 140 blocks from its nest and only lets go after 10 s without seeing you. Stay under its chest and it takes off with a wing beat that throws everything back; "
+    "after a swoop it lands 10 blocks away and charges again.|"
+    "520 HP at base, 14 armour, immune to fire. Defeated: 850 XP, a stinger, 2 to 4 crystals, 4 to 7 membranes, 3 to 6 Vesh scales. "
+    "Five days later another drake comes back to sleep in the empty nest (nobody within 96 blocks).")
+JEI["varkhun_spawn_egg"] = (
+    "Varkhûn : le grand dragon des Terres écarlates, pour l'instant seulement par cet œuf (aucun nid dans le monde). 900 PV à la base, 18 d'armure.|"
+    "Ses attaques : morsure (54), fouet de la queue quand on le prend de côté ou de dos (30, projette loin), onde de caldeira (36, projette en l'air), "
+    "souffle de la Fournaise (12 par souffle, enflamme le sol), Soleil noir (62 au centre, 13 blocs de rayon, creuse un cratère), piqué (40).|"
+    "Après deux attaques à distance, il vient au contact. Il décolle et atterrit d'un battement d'ailes qui repousse tout autour, vous compris. "
+    "Feu de dragon : la Résistance au feu ne l'arrête pas. Il épargne les créatures de sa région et le Drake de Vesh.|"
+    "Vaincu : 2 500 XP, le Cœur de la Fournaise, 2 à 3 crocs, 7 à 12 écailles.",
+    "Varkhûn: the great dragon of the Scarlet Wastes, for now only from this egg (no nest in the world). 900 HP at base, 18 armour.|"
+    "Its attacks: bite (54), tail lash when taken from the side or behind (30, throws far), caldera wave (36, throws up), "
+    "Furnace breath (12 a breath, sets the ground alight), Black Sun (62 at the centre, 13-block radius, digs a crater), dive (40).|"
+    "After two ranged attacks it comes to close quarters. It takes off and lands with a wing beat that throws everything around back, you included. "
+    "Dragon fire: Fire Resistance does not stop it. It spares the creatures of its region and the Drake of Vesh.|"
+    "Defeated: 2,500 XP, the Heart of the Furnace, 2 to 3 fangs, 7 to 12 scales.")
+
+
+def _sub(k, pairs):
+    fr, en = JEI[k]
+    for a, b in pairs:
+        assert a in fr or a in en, (k, a)
+        fr, en = fr.replace(a, b), en.replace(a, b)
+    JEI[k] = (fr, en)
+
+
+_sub("enclume_sanguinite", (("×1,25 (8 niveaux) ; II : ×1,5 (16) ; III : ×2 (28)", "×1,25 (50 niveaux) ; II : ×1,5 (75) ; III : ×2 (100)"),
+                            ("×1.25 (8 levels); II: ×1.5 (16); III: ×2 (28)", "×1.25 (50 levels); II: ×1.5 (75); III: ×2 (100)")))
+_sub("enclume_heliorite", (("jamais cumulé avec une autre remise)", "jamais cumulé avec une autre remise ; la trempe garde son prix fixe)"),
+                           ("never on top of another discount)", "never on top of another discount; tempering keeps its fixed price)"),
+                           ("(48 niveaux avant remise, donc 12 ici)", "(150 niveaux)"), ("(48 levels before the discount, so 12 here)", "(150 levels)"),
+                           ("chaque rang sauté payé)", "on paie la somme des rangs : de neuve à IV, 50 + 75 + 100 + 150 = 375 niveaux)"),
+                           ("each skipped rank paid)", "the ranks' sum is paid: from fresh to IV, 50 + 75 + 100 + 150 = 375 levels)")))
+for _p, _lv in ((1, 50), (2, 75), (3, 100), (4, 150)):
+    _k = "plaque_trempe_%d" % _p
+    JEI[_k] = (JEI[_k][0] + " Prix fixe : %d niveaux." % _lv, JEI[_k][1] + " Fixed price: %d levels." % _lv)
+JEI["sismographe"] = (JEI["sismographe"][0] + "|Clic droit : il dit l'état du golem, sa distance, sa direction (nord, sud-est…) et le signal.",
+                      JEI["sismographe"][1] + "|Right-click: it tells the golem's state, distance, direction (north, south-east…) and the signal.")
+_sub("charognard_ecarlate_spawn_egg", (("Il s'envole si vous approchez à 6 blocs.", "Il ramasse aussi les objets laissés au sol (8 piles au plus) et les lâche à sa mort. Il s'envole si vous approchez à 6 blocs."),
+                                       ("It flies off if you come within 6 blocks.", "It also picks up items left on the ground (8 stacks at most) and drops them when it dies. It flies off if you come within 6 blocks."),
+                                       ("Butin : plumes, os.", "Butin : plumes, os, et ce qu'il a ramassé."), ("Loot: feathers, bones.", "Loot: feathers, bones, and whatever it picked up.")))
+_sub("vesh_glaive", (("23 de dégâts, un bloc de portée en plus ; chaque coup : Poison II 5 s et feu 4 s.",
+                      "28 de dégâts, un bloc de portée en plus ; chaque coup touche jusqu'à 3 ennemis (la cible et 2 autres à 3,5 blocs devant vous) : Poison II 5 s et feu 4 s. Pas de balayage."),
+                     ("23 damage, one more block of reach; each blow: Poison II 5 s and fire 4 s.",
+                      "28 damage, one more block of reach; each blow hits up to 3 enemies (the target and 2 more within 3.5 blocks in front of you): Poison II 5 s and fire 4 s. No sweep.")))
+JEI["vesh_elytra"] = (JEI["vesh_elytra"][0] + "|Sur le dos : de vraies ailes de wyverne, repliées au sol, déployées en vol ; le battement d'ailes se voit, pour vous comme pour les autres joueurs.",
+                      JEI["vesh_elytra"][1] + "|On the back: true wyvern wings, folded on the ground, spread in flight; the wing beat shows, for you and for the other players.")
+for _a in ("enclume_selenite", "enclume_argent_lunaire", "enclume_sanguinite", "enclume_heliorite"):
+    JEI[_a] = (JEI[_a][0] + "|Elle tombe comme une enclume : sans rien dessous, elle chute et blesse qui se trouve en bas.",
+               JEI[_a][1] + "|It falls like an anvil: with nothing beneath, it drops and hurts whoever is below.")
+
 FAUNA_LOOT = {
     "fauchecendre": [("minecraft:leather", 1, 3), ("minecraft:bone", 1, 2), ("behemothmoon:viande_de_tusker", 1, 2)],
     "charognard_ecarlate": [("minecraft:feather", 1, 3), ("minecraft:bone", 0, 1)],

@@ -53,7 +53,7 @@ public final class Seismograph {
     }
 
     /** What is felt: the state (0 asleep, 1 awake, 2 drilling) and the distance, or null. */
-    public record Felt(int state, double distance) {
+    public record Felt(int state, double distance, Vec3 pos) {
     }
 
     public static Felt feel(Level level, Vec3 at) {
@@ -65,7 +65,7 @@ public final class Seismograph {
             int st = now < g.drillUntil ? 2 : ScarletFauna.dormant(g) ? 0 : 1;
             double d = g.position().distanceTo(at);
             if (best == null || st == 2 && best.state != 2 || (st == 2) == (best.state == 2) && d < best.distance) {
-                best = new Felt(st, d);
+                best = new Felt(st, d, g.position());
             }
         }
         return best;
@@ -83,6 +83,34 @@ public final class Seismograph {
         @Override
         protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
             b.add(FACING, CRISTAUX, ETAT);
+        }
+
+        /**
+         * v2.32.0 - a reading by hand (Alexandre: "on peut pas interagir, il sert à rien"): right-click and the
+         * seismograph says what it feels, how far and which way, with the signal it gives the redstone.
+         */
+        @Override
+        @SuppressWarnings("deprecation")
+        public net.minecraft.world.InteractionResult use(BlockState state, Level level, BlockPos pos, net.minecraft.world.entity.player.Player player,
+                                                         net.minecraft.world.InteractionHand hand, net.minecraft.world.phys.BlockHitResult hit) {
+            if (!level.isClientSide) {
+                Felt f = feel(level, Vec3.atCenterOf(pos));
+                Component c;
+                if (f == null) {
+                    c = Component.translatable("behemothmoon.sismographe.rien", RANGE).withStyle(ChatFormatting.GRAY);
+                } else {
+                    double a = Math.toDegrees(Math.atan2(f.pos().x - (pos.getX() + 0.5), -(f.pos().z - (pos.getZ() + 0.5))));
+                    String[] dirs = {"n", "ne", "e", "se", "s", "so", "o", "no"};
+                    String dir = dirs[(int) Math.floorMod(Math.round(a / 45.0), 8)];
+                    int sig = Math.max(1, (int) Math.round(15 * (1.0 - f.distance() / RANGE)));
+                    c = Component.translatable("behemothmoon.sismographe.lecture", Component.translatable("behemothmoon.sismographe.etat." + f.state(), (int) Math.round(f.distance())),
+                            Component.translatable("behemothmoon.sismographe.dir." + dir), sig)
+                            .withStyle(f.state() == 2 ? ChatFormatting.RED : f.state() == 1 ? ChatFormatting.GOLD : ChatFormatting.YELLOW);
+                }
+                player.displayClientMessage(c, true);
+                level.playSound(null, pos, net.minecraft.sounds.SoundEvents.NOTE_BLOCK_BASEDRUM.value(), net.minecraft.sounds.SoundSource.BLOCKS, 0.6F, f == null ? 0.6F : 0.9F + f.state() * 0.2F);
+            }
+            return net.minecraft.world.InteractionResult.sidedSuccess(level.isClientSide);
         }
 
         @Override

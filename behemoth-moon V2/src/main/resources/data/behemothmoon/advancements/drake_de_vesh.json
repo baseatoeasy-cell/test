@@ -29,5 +29,6 @@
     "recipes": [
       "behemothmoon:syrkha_mantle"
     ]
-  }
+  },
+  "parent": "behemothmoon:behemoon"
 }

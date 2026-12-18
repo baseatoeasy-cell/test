@@ -1,0 +1,37 @@
+{
+  "parent": "behemothmoon:drake_de_vesh",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:vesh_shield"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.vesh_bouclier.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.vesh_bouclier.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:vesh_shield"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ]
+}

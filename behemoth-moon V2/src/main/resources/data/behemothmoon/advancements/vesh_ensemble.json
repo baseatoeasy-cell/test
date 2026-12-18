@@ -1,0 +1,82 @@
+{
+  "parent": "behemothmoon:vesh_piece",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:vesh_chestplate"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.vesh_ensemble.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.vesh_ensemble.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:vesh_helmet"
+            ]
+          }
+        ]
+      }
+    },
+    "b": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:vesh_chestplate"
+            ]
+          }
+        ]
+      }
+    },
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:vesh_leggings"
+            ]
+          }
+        ]
+      }
+    },
+    "d": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:vesh_boots"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ],
+    [
+      "b"
+    ],
+    [
+      "c"
+    ],
+    [
+      "d"
+    ]
+  ]
+}

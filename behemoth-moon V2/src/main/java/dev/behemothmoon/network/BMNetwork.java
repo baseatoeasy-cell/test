@@ -20,7 +20,7 @@ import java.util.function.Supplier;
 public final class BMNetwork {
 
     /** Bumped whenever a packet changes: client and server must run the same version of the mod. */
-    private static final String PROTOCOL = "13";
+    private static final String PROTOCOL = "14";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             BehemothMoon.id("main"), () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
 
@@ -54,6 +54,8 @@ public final class BMNetwork {
                 Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(12, VeshFlap.class, (m, b) -> { }, b -> new VeshFlap(), VeshFlap::handle,
                 Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(13, VeshFlapFx.class, (m, b) -> b.writeVarInt(m.entityId()), b -> new VeshFlapFx(b.readVarInt()), VeshFlapFx::handle,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT));
     }
 
     /** v2.31.0 - jump pressed while gliding with the Vesh elytra: a wing beat (the server checks everything). */
@@ -67,6 +69,19 @@ public final class BMNetwork {
             });
             ctx.get().setPacketHandled(true);
         }
+    }
+
+    /** v2.32.0 - a wing beat, shown on every client around (the wings' animation). */
+    public record VeshFlapFx(int entityId) {
+        public static void handle(VeshFlapFx msg, Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT,
+                    () -> () -> dev.behemothmoon.client.VeshClient.flapped(msg.entityId())));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    public static void veshFlapFx(net.minecraft.server.level.ServerPlayer p) {
+        CHANNEL.send(PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> p), new VeshFlapFx(p.getId()));
     }
 
     public static void veshFlap() {

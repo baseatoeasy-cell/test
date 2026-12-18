@@ -39,6 +39,10 @@ public final class ModLootModifiers {
     public static final RegistryObject<Codec<dev.behemothmoon.farm.BiomeRod.Twice>> ROD_TWICE =
             SERIALIZERS.register("rod_twice", dev.behemothmoon.farm.BiomeRod.Twice.CODEC);
 
+    /** v2.32.0 - Béhémoon's items stay out of chests opened outside Béhémoon. */
+    public static final RegistryObject<Codec<dev.behemothmoon.world.BehemoonOnlyLoot>> BEHEMOON_ONLY =
+            SERIALIZERS.register("behemoon_only", dev.behemothmoon.world.BehemoonOnlyLoot.CODEC);
+
     public static final RegistryObject<Codec<LunarBookLootModifier>> LUNAR_BOOKS =
             SERIALIZERS.register("lunar_books", LunarBookLootModifier.CODEC);
 

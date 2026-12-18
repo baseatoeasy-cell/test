@@ -1,0 +1,42 @@
+{
+  "parent": "behemothmoon:enclume_regionale",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:enclume_heliorite"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.enclume_heliorite.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.enclume_heliorite.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": [
+                  "behemothmoon:enclume_heliorite"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ]
+}

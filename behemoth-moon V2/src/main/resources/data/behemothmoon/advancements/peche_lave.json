@@ -1,0 +1,31 @@
+{
+  "parent": "behemothmoon:canne",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:canne_ecarlate"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.peche_lave.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.peche_lave.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "a": {
+      "trigger": "behemothmoon:event",
+      "conditions": {
+        "event": "peche_lave"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ]
+}

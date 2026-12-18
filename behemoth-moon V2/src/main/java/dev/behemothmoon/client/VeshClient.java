@@ -5,7 +5,6 @@ import dev.behemothmoon.BehemothMoon;
 import dev.behemothmoon.gear.VeshGear;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.EntityModel;
-import net.minecraft.client.model.ElytraModel;
 import net.minecraft.client.model.ShieldModel;
 import net.minecraft.client.model.geom.EntityModelSet;
 import net.minecraft.client.model.geom.ModelLayers;
@@ -43,8 +42,11 @@ public final class VeshClient {
 
     static final ResourceLocation SHIELD = BehemothMoon.id("textures/entity/vesh_shield.png");
     static final ResourceLocation SHIELD_GLOW = BehemothMoon.id("textures/entity/vesh_shield_glow.png");
-    static final ResourceLocation WINGS = BehemothMoon.id("textures/entity/vesh_elytra.png");
-    static final ResourceLocation WINGS_GLOW = BehemothMoon.id("textures/entity/vesh_elytra_glow.png");
+    static final ResourceLocation WINGS = BehemothMoon.id("textures/entity/vesh_wings.png");
+    static final ResourceLocation WINGS_GLOW = BehemothMoon.id("textures/entity/vesh_wings_glow.png");
+    /** v2.32.0 - the wings' own model layer, and when each entity last beat its wings (client game time). */
+    public static final net.minecraft.client.model.geom.ModelLayerLocation WINGS_LAYER = new net.minecraft.client.model.geom.ModelLayerLocation(BehemothMoon.id("vesh_wings"), "main");
+    static final java.util.Map<Integer, Long> FLAPS = new java.util.HashMap<>();
     private static ShieldRenderer shield;
     private static boolean jumpWasDown;
 
@@ -77,6 +79,24 @@ public final class VeshClient {
             }
         });
         MinecraftForge.EVENT_BUS.addListener(VeshClient::clientTick);
+    }
+
+    @SubscribeEvent
+    public static void layerDefs(EntityRenderersEvent.RegisterLayerDefinitions e) {
+        e.registerLayerDefinition(WINGS_LAYER, dev.behemothmoon.client.model.VeshWingsLayers::create);
+    }
+
+    /** A wing beat seen (the server tells every player around). */
+    public static void flapped(int entityId) {
+        var mc = Minecraft.getInstance();
+        if (mc.level != null) {
+            FLAPS.put(entityId, mc.level.getGameTime());
+            var en = mc.level.getEntity(entityId);
+            var wing = fr.behemoon.syrkha.SyrkhaModule.SOUNDS.get("wing");
+            if (en != null && wing != null && en != mc.player) {
+                mc.level.playLocalSound(en.getX(), en.getY(), en.getZ(), wing.get(), net.minecraft.sounds.SoundSource.PLAYERS, 0.7F, 1.35F, false);
+            }
+        }
     }
 
     @SubscribeEvent
@@ -131,11 +151,11 @@ public final class VeshClient {
     }
 
     static final class Wings<T extends LivingEntity, M extends EntityModel<T>> extends RenderLayer<T, M> {
-        private final ElytraModel<T> model;
+        private final dev.behemothmoon.client.model.VeshWingsModel<T> model;
 
         Wings(RenderLayerParent<T, M> parent, EntityModelSet models) {
             super(parent);
-            model = new ElytraModel<>(models.bakeLayer(ModelLayers.ELYTRA));
+            model = new dev.behemothmoon.client.model.VeshWingsModel<>(models.bakeLayer(WINGS_LAYER));
         }
 
         @Override
@@ -145,9 +165,26 @@ public final class VeshClient {
             if (!s.is(VeshGear.ELYTRA.get()) || entity.isInvisible()) {
                 return;
             }
+            // spread while gliding (8 ticks to open), one beat over 12 ticks after a wing beat
+            model.spread = entity.isFallFlying() ? Math.min(1.0F, (entity.getFallFlyingTicks() + pt) / 8.0F) : 0.0F;
+            Long at = FLAPS.get(entity.getId());
+            float since = at == null ? 99 : (entity.level().getGameTime() - at) + pt;
+            // an armour stand named "deploy" or "beat" shows the wings open, or beating (for screenshots and display)
+            if (entity instanceof net.minecraft.world.entity.decoration.ArmorStand && entity.hasCustomName()) {
+                String n = entity.getCustomName().getString();
+                if (n.equals("deploy") || n.equals("beat")) {
+                    model.spread = 1.0F;
+                }
+                if (n.equals("beat")) {
+                    since = (age % 24);
+                }
+            }
+            model.flap = since < 12 ? since / 12.0F : -1;
             ps.pushPose();
-            ps.translate(0.0F, 0.0F, 0.125F);
-            getParentModel().copyPropertiesTo(model);
+            if (getParentModel() instanceof net.minecraft.client.model.HumanoidModel<?> h) {
+                h.body.translateAndRotate(ps); // follows the body (crouching, swimming)
+            }
+            ps.translate(0.0F, 0.0F, 0.0F);
             model.setupAnim(entity, limbSwing, limbSwingAmount, age, yaw, pitch);
             var vc = ItemRenderer.getArmorFoilBuffer(buffers, RenderType.armorCutoutNoCull(WINGS), false, s.hasFoil());
             model.renderToBuffer(ps, vc, light, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
