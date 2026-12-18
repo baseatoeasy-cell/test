@@ -36,7 +36,7 @@ public class BehemoonOnlyLoot extends LootModifier {
     private static final Set<String> TERRAIN = Set.of("lunar_stone", "regolith", "scarlet_ash");
     private static Set<Item> overworld;
 
-    protected BehemoonOnlyLoot(LootItemCondition[] conditions) {
+    public BehemoonOnlyLoot(LootItemCondition[] conditions) {
         super(conditions);
     }
 
