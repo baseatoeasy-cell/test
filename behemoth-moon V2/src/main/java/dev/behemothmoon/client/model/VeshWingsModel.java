@@ -9,7 +9,7 @@ import net.minecraft.world.entity.LivingEntity;
 
 /**
  * v2.32.0 - the Vesh elytra's wings on the back (Alexandre: "des vraies ailes qui se déploient, et un vrai mouvement
- * d'ailes au battement"). Folded along the back at rest (the wrist above the shoulder, forearm and fingers down, membranes gathered), they spread
+ * d'ailes au battement"). Folded along the back at rest (the wrist at the shoulder, forearm and fingers down, membranes gathered), they spread
  * when the wearer glides (in 8 ticks), and beat once, down then up, at each wing beat (12 ticks), with a slight breathing
  * sway. Built by VeshWingsLayers (tools/vesh/wings.py).
  */
@@ -41,20 +41,20 @@ public class VeshWingsModel<T extends LivingEntity> extends EntityModel<T> {
         float breathe = Mth.sin(age * 0.08F) * 0.03F * (1 - k);
         for (Side w : new Side[]{left, right}) {
             float s = w.s();
-            // folded: the wrist above the shoulder, forearm and fingers down along the back, membranes gathered;
+            // folded: the wrist at the shoulder, forearm and fingers down along the back, membranes gathered;
             // spread: the whole wing in the plane of the back, outward (flat in the air when the wearer glides)
             w.wing().y = 1.0F;
             w.wing().xRot = Mth.lerp(k, 0.12F, 0.3F);
             w.wing().yRot = s * beat * 0.7F;
-            w.wing().zRot = s * (Mth.lerp(k, -1.2F, -0.12F) + breathe);
-            w.forearm().zRot = s * (Mth.lerp(k, 2.72F, 0.3F) + beat * 0.15F);
+            w.wing().zRot = s * (Mth.lerp(k, -0.6F, -0.12F) + breathe);
+            w.forearm().zRot = s * (Mth.lerp(k, 2.25F, 0.3F) + beat * 0.15F);
             w.forearm().yRot = s * Mth.lerp(k, -0.14F, 0.0F);
             w.arm().zRot = 0;
             w.a().zRot = s * Mth.lerp(k, -0.06F, 0.35F);
             w.b().zRot = s * Mth.lerp(k, 0.0F, 0.85F);
             w.c().zRot = s * Mth.lerp(k, 0.06F, 1.35F);
-            w.armSkin().yScale = Mth.lerp(k, 0.3F, 1.0F);
-            w.foreSkin().yScale = Mth.lerp(k, 0.55F, 1.0F);
+            w.armSkin().yScale = Mth.lerp(k, 0.2F, 1.0F);
+            w.foreSkin().yScale = Mth.lerp(k, 0.35F, 1.0F);
             w.tipSkin().yScale = Mth.lerp(k, 0.35F, 1.0F);
             w.tipSkin().visible = true;
         }

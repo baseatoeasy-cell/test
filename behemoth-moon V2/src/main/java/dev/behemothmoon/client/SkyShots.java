@@ -2467,6 +2467,7 @@ public final class SkyShots {
                 drake.setPersistenceRequired();
                 moon.addFreshEntity(drake);
                 put(moon, "detritivore_volcanique", x + 33.5, y, z + 54.5, 0);
+                command(server, String.format("setblock %d %d %d behemothmoon:squelette_humain", x + 16, y, z + 30));
                 put(moon, "charognard_ecarlate", x + 18.5, y, z + 26.5, 0);
                 // the Béhémoon-only chest loot: an Overworld chest roll and a Béhémoon one
                 for (ServerLevel lv : new ServerLevel[]{server.overworld(), moon}) {
@@ -2648,13 +2649,24 @@ public final class SkyShots {
                             + v.getOffers().stream().map(o -> o.getCostA().getCount() + "x" + net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(o.getCostA().getItem()).getPath()
                             + (o.getCostB().isEmpty() ? "" : "+" + o.getCostB().getCount() + "x" + net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(o.getCostB().getItem()).getPath())
                             + "->" + net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(o.getResult().getItem()).getPath()).toList());
-                    v.mobInteract(p, net.minecraft.world.InteractionHand.MAIN_HAND);
                 } else {
                     log("q232 no smith");
                 }
             });
             yaw = 180.0F;
             pitch = 10.0F;
+            return 20;
+        });
+        STEPS.add(mc2 -> {
+            // as a player does: a right click on him, from the client
+            keepScreen = true;
+            mc2.options.hideGui = false;
+            if (smith[0] != null && mc2.level != null && mc2.gameMode != null && mc2.player != null) {
+                var cv = mc2.level.getEntity(smith[0].getId());
+                if (cv != null) {
+                    mc2.gameMode.interact(mc2.player, cv, net.minecraft.world.InteractionHand.MAIN_HAND);
+                }
+            }
             return 30;
         });
         STEPS.add(mc2 -> {
@@ -2677,13 +2689,22 @@ public final class SkyShots {
             return 30;
         });
         STEPS.add(mc2 -> {
+            if (smith[0] != null && mc2.level != null && mc2.gameMode != null && mc2.player != null) {
+                var cv = mc2.level.getEntity(smith[0].getId());
+                if (cv != null) {
+                    mc2.gameMode.interact(mc2.player, cv, net.minecraft.world.InteractionHand.MAIN_HAND);
+                }
+            }
+            return 30;
+        });
+        STEPS.add(mc2 -> {
             server.executeBlocking(() -> {
                 if (smith[0] != null) {
-                    smith[0].mobInteract(sp(server), net.minecraft.world.InteractionHand.MAIN_HAND);
                     log("q232 after a blow, the smith asks: " + smith[0].getOffers().stream().map(o -> o.getCostA().getCount() + "/" + o.getBaseCostA().getCount()).toList());
                 }
             });
-            return 30;
+            log("q232 screen after the blow: " + (mc2.screen == null ? "none" : mc2.screen.getClass().getSimpleName()));
+            return 2;
         });
         STEPS.add(mc2 -> shot(mc2, "scarlet_q232_comptoir_mefiance"));
         STEPS.add(mc2 -> {
@@ -2692,7 +2713,24 @@ public final class SkyShots {
                     mc2.player.closeContainer();
                 }
             });
+            keepScreen = false;
+            mc2.options.hideGui = true;
             return 10;
+        });
+        // the drake's head, asleep, from the side (the beak without its "witch's nose")
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                command(server, String.format("summon behemothmoon:drake_de_vesh %d %d %d {SyrkhaAsleep:1b,PersistenceRequired:1b,Rotation:[90f,0f]}", x + 30, y, z + 40));
+                sp(server).teleportTo(server.getLevel(Behemoon.LEVEL), x + 24.5, y + 2.5, z + 46.5, 180.0F, 12.0F);
+            });
+            yaw = 180.0F;
+            pitch = 12.0F;
+            return 60;
+        });
+        STEPS.add(mc2 -> shot(mc2, "scarlet_q232_drake_tete"));
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> command(server, String.format("kill @e[type=behemothmoon:drake_de_vesh,x=%d,y=%d,z=%d,distance=..30]", x + 30, y, z + 40)));
+            return 5;
         });
         // the wings on armour stands, seen from behind
         STEPS.add(mc2 -> {
@@ -2719,10 +2757,10 @@ public final class SkyShots {
         STEPS.add(mc2 -> setTime(mc2, BASE_DAY + 18000));
         STEPS.add(mc2 -> {
             server.executeBlocking(() -> {
-                sp(server).teleportTo(server.getLevel(Behemoon.LEVEL), x - 3.5, y + 2.2, z + 19.5, 160.0F, 30.0F);
+                sp(server).teleportTo(server.getLevel(Behemoon.LEVEL), x - 4.0, y + 2.6, z + 17.5, 180.0F, 38.0F);
             });
-            yaw = 160.0F;
-            pitch = 30.0F;
+            yaw = 180.0F;
+            pitch = 38.0F;
             return 500;
         });
         STEPS.add(mc2 -> {
