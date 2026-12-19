@@ -15,6 +15,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RenderLivingEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
@@ -41,6 +42,7 @@ public final class ValDisplay {
     private static final class State {
         GlbPose pose;
         int head = -2;
+        int tool = -1;
         String clip = "";
         float time;
         String fromClip;
@@ -49,8 +51,11 @@ public final class ValDisplay {
     }
 
     private static final Map<Integer, Clip> GESTURES = new HashMap<>();
+    private static final java.util.Set<String> TOOL = java.util.Set.of("outil");
     private static final Map<Villager, State> STATES = new WeakHashMap<>();
     private static final float FADE_TICKS = 5.0F;
+    /** v2.33.0 - the Séléniens stand as tall as a Crescent explorer (2 blocks; the GLBs were 1.79). */
+    public static final float SCALE = 1.15F;
 
     /** From the server: a gesture starts (kind 1 "travail"), or stops (ticks 0). */
     public static void gesture(int entity, int kind, long start, int ticks, float yaw) {
@@ -68,7 +73,10 @@ public final class ValDisplay {
         }
         ValLife.Look look = ValCitizens.look(v);
         if (look == null) {
-            return;
+            if (ValCitizens.job(v) == null) {
+                return;
+            }
+            look = new ValLife.Look(0, 0); // v2.33.0 - a villager of another type with a Val trade (JEI addons' displays)
         }
         GlbModels.Loaded m = GlbModels.INSTANCE.get(look.model(ValCitizens.job(v), v.isBaby()));
         if (m == null) {
@@ -86,9 +94,12 @@ public final class ValDisplay {
         }
         if (st.head == -2) {
             st.head = -1;
+            st.tool = -1;
             for (int i = 0; i < m.glb.nodes.size(); i++) {
                 if ("tete".equals(m.glb.nodes.get(i).name)) {
                     st.head = i;
+                } else if ("outil".equals(m.glb.nodes.get(i).name)) {
+                    st.tool = i;
                 }
             }
         }
@@ -155,14 +166,28 @@ public final class ValDisplay {
         if (sleeping) {
             // as the game lays a villager: feet toward the bed's foot, the head on the pillow, face up
             Direction dir = v.getBedOrientation();
-            float back = v.getEyeHeight(Pose.STANDING) - 0.1F;
+            float back = (v.getEyeHeight(Pose.STANDING) - 0.1F) * 1.12F;
             ps.translate(-dir.getStepX() * back, 0.1F, -dir.getStepZ() * back);
             ps.mulPose(Axis.YP.rotationDegrees(180.0F - dir.toYRot()));
             ps.mulPose(Axis.XP.rotationDegrees(-90.0F));
         } else {
             ps.mulPose(Axis.YP.rotationDegrees(-bodyYaw));
         }
-        GlbCreatureRenderer.draw(m, pose, ps, buffers, light, LivingEntityRenderer.getOverlayCoords(v, 0.0F));
+        ps.scale(SCALE, SCALE, SCALE);
+        ItemStack held = v.getMainHandItem();
+        boolean showing = !held.isEmpty() && !sleeping && st.tool >= 0;
+        GlbCreatureRenderer.draw(m, pose, ps, buffers, light, LivingEntityRenderer.getOverlayCoords(v, 0.0F), showing ? TOOL : java.util.Collections.emptySet());
+        if (showing) {
+            // what he offers for what the player holds (the game's "show trades"), in his hand in place of his tool
+            Matrix4f hand = pose.world(st.tool);
+            ps.pushPose();
+            ps.mulPoseMatrix(hand);
+            ps.translate(0.0F, -0.02F, 0.06F);
+            ps.scale(0.42F, 0.42F, 0.42F);
+            Minecraft.getInstance().getItemRenderer().renderStatic(v, held, net.minecraft.world.item.ItemDisplayContext.FIXED, false, ps, buffers, v.level(), light,
+                    net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, v.getId());
+            ps.popPose();
+        }
         ps.popPose();
         name(v, ps, buffers, light);
     }
@@ -177,7 +202,7 @@ public final class ValDisplay {
     /** The name tag the game would have drawn (a named Sélénien, looked at or always shown). */
     private static void name(Villager v, PoseStack ps, MultiBufferSource buffers, int light) {
         Minecraft mc = Minecraft.getInstance();
-        if (!v.hasCustomName() || !Minecraft.renderNames() || !(v.isCustomNameVisible() || v == mc.crosshairPickEntity)
+        if (!v.hasCustomName() || ValFamily.autoName(v.getCustomName()) || !Minecraft.renderNames() || !(v.isCustomNameVisible() || v == mc.crosshairPickEntity)
                 || mc.getEntityRenderDispatcher().distanceToSqr(v) > 4096.0) {
             return;
         }

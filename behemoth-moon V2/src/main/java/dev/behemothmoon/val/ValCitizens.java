@@ -175,6 +175,7 @@ public final class ValCitizens {
             return;
         }
         ValBrain.Job job = job(v);
+        ValFamily.tick(v, (ServerLevel) v.level(), (v.tickCount + v.getId()) % 80);
         int phase = (v.tickCount + v.getId()) % 20;
         if (job != null) {
             ValWork.tick(v, job);
@@ -270,10 +271,14 @@ public final class ValCitizens {
     }
 
     /** The bread of Ilun feeds villagers as bread does (4 points): they pick it up, eat it and breed with it. */
+    /**
+     * Food of Béhémoon feeds villagers (bread of Ilun as bread, 4 points; the rest by its nourishment): they pick it up
+     * and eat it. Only it counts for the Séléniens' children (ValFamily).
+     */
     private static void setup(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
-            Item bread = ForgeRegistries.ITEMS.getValue(BehemothMoon.id("pain_ilun"));
-            if (bread == null || bread == Items.AIR) {
+            Map<Item, Integer> extra = ValFamily.food();
+            if (extra.isEmpty()) {
                 return;
             }
             try {
@@ -283,16 +288,18 @@ public final class ValCitizens {
                     }
                     f.setAccessible(true);
                     Object value = f.get(null);
-                    if (value instanceof Map<?, ?> m && m.containsKey(Items.BREAD) && !m.containsKey(bread)) {
+                    if (value instanceof Map<?, ?> m && m.containsKey(Items.BREAD)) {
                         @SuppressWarnings("unchecked") Map<Item, Integer> food = (Map<Item, Integer>) m;
-                        patch(f, ImmutableMap.<Item, Integer>builder().putAll(food).put(bread, 4).build());
-                    } else if (value instanceof Set<?> s && s.contains(Items.BREAD) && !s.contains(bread)) {
+                        Map<Item, Integer> all = new java.util.LinkedHashMap<>(food);
+                        extra.forEach(all::putIfAbsent);
+                        patch(f, ImmutableMap.copyOf(all));
+                    } else if (value instanceof Set<?> s && s.contains(Items.BREAD)) {
                         @SuppressWarnings("unchecked") Set<Item> wanted = (Set<Item>) s;
-                        patch(f, ImmutableSet.<Item>builder().addAll(wanted).add(bread).build());
+                        patch(f, ImmutableSet.<Item>builder().addAll(wanted).addAll(extra.keySet()).build());
                     }
                 }
             } catch (ReflectiveOperationException | RuntimeException e) {
-                BehemothMoon.LOGGER.warn("Behemoth Moon: the bread of Ilun could not be made villager food", e);
+                BehemothMoon.LOGGER.warn("Behemoth Moon: the food of Béhémoon could not be made villager food", e);
             }
         });
     }

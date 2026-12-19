@@ -28,6 +28,8 @@ public final class Syrkha extends PathfinderMob implements GeoEntity {
     private static final EntityDataAccessor<Integer> MOTION=SynchedEntityData.defineId(Syrkha.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Long> START=SynchedEntityData.defineId(Syrkha.class,EntityDataSerializers.LONG);
     private static final EntityDataAccessor<Vector3f> GOAL=SynchedEntityData.defineId(Syrkha.class,EntityDataSerializers.VECTOR3);
+    /** v2.33.0 - breathing fire while it hovers (the client draws the stream). */
+    private static final EntityDataAccessor<Boolean> BREATH=SynchedEntityData.defineId(Syrkha.class,EntityDataSerializers.BOOLEAN);
     private static final Act[] ACTS=Act.values();
     private final AnimatableInstanceCache cache=GeckoLibUtil.createInstanceCache(this);
     private final ServerBossEvent bar=new ServerBossEvent(getDisplayName(),BossEvent.BossBarColor.RED,BossEvent.BossBarOverlay.NOTCHED_10);
@@ -43,6 +45,8 @@ public final class Syrkha extends PathfinderMob implements GeoEntity {
     /** v2.32.0 - where it lands to go on fighting (null: its nest); ticks a victim has stood under its chest. */
     private Vec3 landAt;
     private int under, fireRun;
+    /** v2.33.0 - swoops this flight, ticks stuck in the air. */
+    private int swoops, airStuck;
     private Act previous;
     private int stage=1;
 
@@ -60,9 +64,10 @@ public final class Syrkha extends PathfinderMob implements GeoEntity {
     }
     @Override protected void defineSynchedData() {
         super.defineSynchedData();
-        entityData.define(MOTION,0);entityData.define(START,0L);entityData.define(GOAL,new Vector3f());
+        entityData.define(MOTION,0);entityData.define(START,0L);entityData.define(GOAL,new Vector3f());entityData.define(BREATH,false);
     }
     Act action(){return ACTS[entityData.get(MOTION)];}
+    boolean breathing(){return entityData.get(BREATH);}
     int time(){return (int)Math.max(0,Math.min(10000000L,level().getGameTime()-entityData.get(START)));}
     Vec3 point(int slot,float partial) {
         return getPosition(partial).add(action().point(slot,time()+partial,Mth.rotLerp(partial,yBodyRotO,yBodyRot)));
@@ -206,7 +211,7 @@ public final class Syrkha extends PathfinderMob implements GeoEntity {
     private void hunt(boolean sleeping) {
         if(level().getDifficulty()==Difficulty.PEACEFUL || returning){setTarget(null);return;}
         LivingEntity victim=getTarget();
-        if(!edible(victim)||flat(victim.position(),home())>140||distanceTo(victim)>128||lost>200) {
+        if(!edible(victim)||flat(victim.position(),home())>180||distanceTo(victim)>160||lost>900) {
             setTarget(null);lost=0;
         }
         if(getTarget()!=null) {
@@ -244,8 +249,16 @@ public final class Syrkha extends PathfinderMob implements GeoEntity {
             step=Vec3.ZERO;
             returning=true;
         }
+        // v2.33.0 - trees, walls, rock: it goes through (Alexandre: "il devrait pouvoir casser les arbres")
+        if((getTarget()!=null||stuck>3||airStuck>10) && step.horizontalDistanceSqr()+step.y*step.y>1e-4) {
+            AABB next=getBoundingBox().move(step).inflate(.25);
+            if(!aerial)next=new AABB(next.minX,next.minY+.55,next.minZ,next.maxX,next.maxY,next.maxZ);
+            dev.behemothmoon.creature.DragonFire.plough(level(),next,this,60);
+        }
         setDeltaMovement(step);
         move(MoverType.SELF,step);
+        if(aerial)airStuck=horizontalCollision||verticalCollision&&step.y>0?airStuck+1:Math.max(0,airStuck-1);
+        if(action()!=HOVER && breathing())entityData.set(BREATH,false);
         if(!aerial)setDeltaMovement(0,onGround()?0:step.y,0);
         else setDeltaMovement(Vec3.ZERO);
         calculateEntityAnimation(aerial);
@@ -344,22 +357,22 @@ public final class Syrkha extends PathfinderMob implements GeoEntity {
         ++airborne;
         LivingEntity victim=getTarget();
         if(victim==null && (airborne>245 || --rest<=0))returning=true;
-        // v2.32.0 - a victim still there: it never flies home nor circles idly above it; after a swoop, or when the
-        // swoop is not ready for a while, it lands near the victim to fight on (Alexandre: "il fait du vol statique
-        // au-dessus de moi sans m'attaquer, puis il s'en va")
-        if(victim!=null && landAt==null && action()!=HOVER && (previous==SWOOP && time()>30 || airborne>150 && !ready(SWOOP))) {
-            Vec3 side=position().subtract(victim.position());
-            side=new Vec3(side.x,0,side.z);
-            side=side.lengthSqr()<1?facing().scale(-1):side.normalize();
-            Vec3 spot=victim.position().add(side.scale(10));
-            landAt=new Vec3(spot.x,surface(spot),spot.z);
+        if(victim!=null && landAt==null && action()!=HOVER && action()!=SWOOP) {
+            boolean grounded=victim.onGround() || victim.getY()-surface(victim.position())<3;
+            if(grounded && (swoops>=2 || airborne>360) || airStuck>40) {
+                Vec3 side=position().subtract(victim.position());
+                side=new Vec3(side.x,0,side.z);
+                side=side.lengthSqr()<1?facing().scale(-1):side.normalize();
+                Vec3 spot=victim.position().add(side.scale(8));
+                landAt=new Vec3(spot.x,surface(spot),spot.z);
+            }
         }
         if(landAt!=null && !returning){
             if(action()!=FLIGHT)change(FLIGHT);
             double distance=flat(position(),landAt);
-            if(distance<3.2 && getY()<landAt.y+19){fullStop();runIn=position();change(LAND);return;}
-            face(distance>=3.2?landAt:victim!=null?victim.position():landAt,6.2f);
-            airStep(landAt.add(0,distance>12?11:7,0),1.12,.26);
+            if(distance<3.2 && getY()<landAt.y+19 || airStuck>60){fullStop();runIn=position();change(LAND);return;}
+            face(distance>=3.2?landAt:victim!=null?victim.position():landAt,7f);
+            airStep(landAt.add(0,distance>12?11:7,0),1.2,.28);
             if(time()%26==5)sound("wing",2.32f);
             return;
         }
@@ -375,33 +388,58 @@ public final class Syrkha extends PathfinderMob implements GeoEntity {
             return;
         }
         if(action()==HOVER){
-            if(victim==null){change(FLIGHT);return;}
-            face(victim.position(),6.5f);
-            double d=flat(position(),victim.position());
+            // v2.33.0 - it hovers to burn its prey from above (2 s of breath), then swoops on it, through any cover
+            if(victim==null){entityData.set(BREATH,false);change(FLIGHT);return;}
+            face(victim.position(),8f);
             if(t%24==4)sound("wing",2.27f);
-            if(t>=24) {
-                if(d>6 && d<36 && Math.abs(victim.getY()-getY())<26 &&
-                    visible(position().add(0,2,0),victim.getEyePosition()))attack(SWOOP,150);
-                else {previous=SWOOP;change(FLIGHT);}
+            if(t==6)sound("fire",2.7f);
+            if(t>=6 && t<46) {
+                entityData.set(BREATH,true);
+                Vec3 o=point(0,1);
+                Vec3 want=victim.getBoundingBox().getCenter();
+                Vec3 step=want.subtract(aim);
+                aim=step.lengthSqr()>.36?aim.add(step.normalize().scale(.6)):want;
+                Vec3 e=clip(o,o.add(aim.subtract(o).normalize().scale(36)));
+                endpoint(e);
+                if((t-6)%8==0){struck.clear();line(o,e,2.2,16,true);}
+                if(t%3==0){
+                    if(e.distanceToSqr(want)>4)dev.behemothmoon.creature.DragonFire.burn(level(),e,1.4,this);
+                    dev.behemothmoon.creature.DragonFire.scorch(level(),e,this);
+                }
+            }
+            if(t>=46) {
+                entityData.set(BREATH,false);
+                aim=victim.getBoundingBox().getCenter();
+                runIn=position();swoops++;
+                attack(SWOOP,70);
             }
             return;
         }
         Vec3 goal;
         if(victim!=null){
             double d=flat(position(),victim.position());
-            face(victim.position(),5.3f);
-            if(d>=11 && d<29 && ready(SWOOP) && Math.abs(Mth.wrapDegrees(yawTo(victim.position())-getYRot()))<20
-               && getY()>victim.getY()+5 && getY()<victim.getY()+24 && visible(point(1,1),victim.getEyePosition())){
-                fullStop();change(HOVER);return;
+            face(victim.position(),6.5f);
+            boolean exposed=level().canSeeSky(victim.blockPosition().above());
+            if(!exposed) {
+                // under a roof or underground: straight at it, through everything
+                airStep(victim.getBoundingBox().getCenter(),1.05,.3);
+                if(d<5 && Math.abs(victim.getY()-getY())<5){fullStop();runIn=position();landAt=position();change(LAND);}
+                return;
             }
-            goal=d<12?victim.position().subtract(facing().scale(21)):victim.position();
+            if(cooldown.getOrDefault(SWOOP,0)==0 && d>=7 && d<40 && Math.abs(Mth.wrapDegrees(yawTo(victim.position())-getYRot()))<35){
+                fullStop();aim=victim.getBoundingBox().getCenter();change(HOVER);return;
+            }
+            // a pass over its prey at speed, then back
+            goal=d<10?victim.position().subtract(facing().scale(24)):victim.position();
+            int terrain=Math.max(surface(position().add(facing().scale(8))),surface(goal));
+            airStep(new Vec3(goal.x,Math.min(level().getMaxBuildHeight()-7,Math.max(victim.getY()+7,terrain+9)),goal.z),1.15,.16);
         }else{
             double a=turnSign*(++orbitTicks)*.024+getId();
             goal=home().add(34*Math.sin(a),0,34*Math.cos(a));
             face(goal,4.6f);
+            int terrain=Math.max(surface(position().add(facing().scale(8))),surface(goal));
+            airStep(new Vec3(goal.x,Math.min(level().getMaxBuildHeight()-7,Math.max(home().y,terrain)+12+2.2*Math.sin(airborne*.041)),goal.z),.85,.119);
         }
-        int terrain=Math.max(surface(position().add(facing().scale(8))),surface(goal));
-        airStep(new Vec3(goal.x,Math.min(level().getMaxBuildHeight()-7,Math.max(home().y,terrain)+12+2.2*Math.sin(airborne*.041)),goal.z),.85,.119);
         if(action()==FLIGHT) {
             if(t%26==5)sound("wing",2.4f);
             if(t>=78)change(turnSign<0?BANK_RIGHT:BANK_LEFT);
@@ -416,15 +454,16 @@ public final class Syrkha extends PathfinderMob implements GeoEntity {
         // v2.32.0 - under its chest (Alexandre: "juste en restant en dessous de lui il spam ailes et morsure"): after
         // 2.5 s it blasts everyone away with its wings as it takes off, then dives on its prey
         under=d<4.2 && victim.getY()<getY()+3.2 ? under+1 : Math.max(0,under-2);
-        if(under>50 && canAscend()){under=0;blast(9,1.9);nextFlight=0;change(TAKEOFF);return;}
+        if(under>50){under=0;blast(9,1.9);nextFlight=0;swoops=0;change(TAKEOFF);return;}
         if(rearm==0 && d<=9.4 && angle>94 && ready(STING)){attack(STING,112);return;}
-        face(victim.position(),stage==1?4.7f:6.4f);
+        face(victim.position(),stage==1?6.5f:8f);
         if(rearm>0||angle>34){change(IDLE);return;}
-        if(nextFlight==0 && (d>39||Math.abs(victim.getY()-getY())>8||stage>=2&&d>21||d>14&&!ready(FIRE)&&!ready(VOLLEY)) && canAscend()) {
-            blast(7,1.3);change(TAKEOFF);return;
+        boolean flying=!victim.onGround() && victim.getY()-surface(victim.position())>3;
+        if(nextFlight==0 && (flying||d>30||Math.abs(victim.getY()-getY())>7||stage>=2&&d>21||d>14&&!ready(FIRE)&&!ready(VOLLEY))) {
+            blast(7,1.3);swoops=0;change(TAKEOFF);return;
         }
         if(los && d>=16 && d<59 && ready(VOLLEY) && (d>26 || !ready(FIRE) || random.nextInt(4)==0))attack(VOLLEY,145);
-        else if(los && d>=8 && d<29 && Math.abs(victim.getY()-getY())<d*.7 && ready(FIRE))attack(FIRE,175);
+        else if(d>=6 && d<32 && Math.abs(victim.getY()-getY())<d*.7 && ready(FIRE))attack(FIRE,140);
         else if(los && d<7.9 && d>1.3 && ready(BITE))attack(BITE,62);
         else if(d<11 && ready(GUST))attack(GUST,149);
         else if(d>7 || !los)approach(victim.position(),true);
@@ -502,7 +541,7 @@ public final class Syrkha extends PathfinderMob implements GeoEntity {
             }
             case FIRE -> {
                 if(t==14)sound("fire",2.7f);
-                if(t>=14 && t<=62) {
+                if(t>=14 && t<=70) {
                     Vec3 o=point(0,1);
                     // v2.31.0 - the breath follows a moving victim (the head turns, 0.55 block a tick at most), and the
                     // neck cannot point to the sky: the cone stays within 40 degrees of the horizontal
@@ -518,11 +557,15 @@ public final class Syrkha extends PathfinderMob implements GeoEntity {
                     Vec3 d=new Vec3(flatAim.x,lift,flatAim.z).normalize().yRot((float)(.27*Math.sin((t-16)*Math.PI*2/42)));
                     if(d.dot(facing())<.5)d=facing().scale(.87).add(0,d.y*.5,0).normalize();
                     double grow=Mth.clamp((t-14)/6.,0,1);
-                    Vec3 e=visible(position().add(0,2.7,0),o)?clip(o,o.add(d.scale(23*grow))):o;
+                    double full=32*grow;
+                    Vec3 e=clip(o,o.add(d.scale(full)));
                     endpoint(e);
-                    if(t>=18 && t<=58 && (t-18)%10==0 && e.distanceToSqr(o)>.36) {
-                        struck.clear();line(o,e,2.05,9,true);
-                        dev.behemothmoon.creature.DragonFire.scorch(level(),e);
+                    if(t>=18 && t<=66 && (t-18)%8==0 && e.distanceToSqr(o)>.36) {
+                        struck.clear();line(o,e,2.2,16,true);
+                    }
+                    if(t>=18 && t%3==0) {
+                        if(e.distanceTo(o)<full-1)dev.behemothmoon.creature.DragonFire.burn(level(),e,1.4,this);
+                        dev.behemothmoon.creature.DragonFire.scorch(level(),e,this);
                     }
                 }
             }
@@ -545,7 +588,7 @@ public final class Syrkha extends PathfinderMob implements GeoEntity {
             case LIE -> change(SLEEP);
             case TAKEOFF,SWOOP -> change(FLIGHT);
             case BANK_LEFT,BANK_RIGHT -> change(GLIDE);
-            case LAND -> {nextFlight=getTarget()!=null?160:350;landAt=null;airborne=0;returning=false;destination=null;rearm=getTarget()!=null?8:28;change(IDLE);}
+            case LAND -> {nextFlight=getTarget()!=null?60:350;landAt=null;airborne=0;swoops=0;returning=false;destination=null;rearm=getTarget()!=null?6:28;change(IDLE);}
             case WAKE -> {rest=870+random.nextInt(501);nextFlight=220+random.nextInt(101);rearm=20;change(IDLE);}
             case WATCH -> change(IDLE);
             default -> {rearm=stage==1?30:stage==2?25:21;change(IDLE);}
@@ -554,7 +597,7 @@ public final class Syrkha extends PathfinderMob implements GeoEntity {
 
     private void dive(int t) {
         // Commit to one line at the end of the hover. A sprint sideways can avoid it.
-        Vec3 close=aim.add(0,.35,0);
+        Vec3 close=aim.add(0,getTarget()!=null&&!getTarget().onGround()?0:.35,0);
         Vec3 route=new Vec3(close.x-runIn.x,0,close.z-runIn.z).normalize();
         if(t<=27) {
             double u=t/27.;

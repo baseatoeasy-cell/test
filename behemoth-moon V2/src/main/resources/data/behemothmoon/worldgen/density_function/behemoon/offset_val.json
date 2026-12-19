@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:flat_cache",
+  "argument": {
+    "type": "minecraft:add",
+    "argument1": "behemothmoon:behemoon/offset",
+    "argument2": {
+      "type": "minecraft:mul",
+      "argument1": {
+        "type": "minecraft:mul",
+        "argument1": -0.75,
+        "argument2": "behemothmoon:behemoon/val_weight"
+      },
+      "argument2": {
+        "type": "minecraft:max",
+        "argument1": {
+          "type": "minecraft:add",
+          "argument1": -0.03,
+          "argument2": "behemothmoon:behemoon/offset"
+        },
+        "argument2": 0.0
+      }
+    }
+  }
+}

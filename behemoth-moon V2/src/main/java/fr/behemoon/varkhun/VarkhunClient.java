@@ -63,6 +63,11 @@ public final class VarkhunClient {
             Vec3 mouth=d.point(0,pt).subtract(base);
             Vec3 dir=Vec3.directionFromRotation(0,Mth.rotLerp(pt,d.yBodyRotO,d.yBodyRot));
             HeatMesh fx=new HeatMesh(pose,source,age);
+            if(d.breathing()) {
+                // v2.33.0 - fire breathed from the air
+                Vec3 end=d.end(pt).subtract(base);
+                if(end.distanceToSqr(mouth)>.1){fx.stream(mouth,end,1);fx.ring(end,3.4,1.5);}
+            }
             switch(d.action()) {
                 case ORB -> {
                     if(age>=8&&age<28){
@@ -71,8 +76,8 @@ public final class VarkhunClient {
                     }
                 }
                 case FLAME -> {
-                    if(age>=20&&age<78) {
-                        double s=Mth.clamp(Math.min((age-20)/6,(78-age)/6),0,1);
+                    if(age>=20&&age<88) {
+                        double s=Mth.clamp(Math.min((age-20)/6,(88-age)/6),0,1);
                         Vec3 end=d.end(pt).subtract(base);
                         if(end.distanceToSqr(mouth)>.1){
                             fx.stream(mouth,end,s);fx.ring(end,3.8*s,1.66*s);

@@ -65,7 +65,7 @@ public final class ValCounter extends AbstractContainerScreen<MerchantMenu>{
     private void drawStack(GuiGraphics g,ItemStack a,int x,int y,int mx,int my,boolean surcharge){
         if(a.isEmpty())return;
         g.renderItem(a,X()+x,Y()+y);
-        if(a.getCount()>1)txt(g,""+a.getCount(),x+17,y+14,17,8,surcharge?RED:IVORY,2);
+        if(a.getCount()>1){g.pose().pushPose();g.pose().translate(0,0,200);txt(g,""+a.getCount(),x+17,y+14,17,8,surcharge?RED:IVORY,2);g.pose().popPose();} // v2.33.0 - above the item
         if(mx>=x&&mx<x+17&&my>=y&&my<y+17)info=a;
     }
     private int maxFirst(){return Math.max(0,menu.getOffers().size()-6);}

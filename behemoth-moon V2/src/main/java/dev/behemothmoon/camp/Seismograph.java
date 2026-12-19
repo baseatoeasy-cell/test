@@ -47,7 +47,7 @@ public final class Seismograph {
     public static final IntegerProperty CRISTAUX = IntegerProperty.create("cristaux", 0, 3);
     /** 0 asleep, 1 awake, 2 drilling. */
     public static final IntegerProperty ETAT = IntegerProperty.create("etat", 0, 2);
-    public static final int RANGE = 48;
+    public static final int RANGE = 256; // v2.33.0 (Alexandre: 48 is not enough)
 
     private Seismograph() {
     }
@@ -165,7 +165,7 @@ public final class Seismograph {
                 return;
             }
             Felt f = feel(level, Vec3.atCenterOf(worldPosition));
-            int crystals = f == null ? 0 : f.distance <= 16 ? 3 : f.distance <= 32 ? 2 : 1;
+            int crystals = f == null ? 0 : f.distance <= 64 ? 3 : f.distance <= 128 ? 2 : 1; // v2.33.0: 256, 128, 64
             int state = f == null ? 0 : f.state;
             int sig = f == null ? 0 : Math.max(1, (int) Math.round(15 * (1.0 - f.distance / RANGE)));
             BlockState s = getBlockState();

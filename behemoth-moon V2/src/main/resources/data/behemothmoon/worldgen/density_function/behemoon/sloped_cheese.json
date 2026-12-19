@@ -12,7 +12,7 @@
           "argument1": "behemothmoon:behemoon/depth",
           "argument2": {
             "type": "minecraft:mul",
-            "argument1": "behemothmoon:behemoon/jaggedness",
+            "argument1": "behemothmoon:behemoon/jaggedness_val",
             "argument2": {
               "type": "minecraft:half_negative",
               "argument": {
@@ -24,9 +24,9 @@
             }
           }
         },
-        "argument2": "behemothmoon:behemoon/factor"
+        "argument2": "behemothmoon:behemoon/factor_val"
       }
     }
   },
-  "argument2": "minecraft:overworld/base_3d_noise"
+  "argument2": "behemothmoon:behemoon/base_3d_noise"
 }

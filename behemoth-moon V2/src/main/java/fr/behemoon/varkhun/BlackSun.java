@@ -45,12 +45,12 @@ public final class BlackSun extends Entity {
         setPos(p);setDeltaMovement(Vec3.ZERO);hurtMarked=true;
         entityData.set(IMPACT,1);
         level().playSound(null,blockPosition(),VarkhunModule.SOUNDS.get("burst").get(),SoundSource.HOSTILE,3.6f,1);
-        dev.behemothmoon.creature.DragonFire.crater(level(),p,4.6,caster); // v2.32.0 - a crater
-        for(LivingEntity e:level().getEntitiesOfClass(LivingEntity.class,getBoundingBox().inflate(13),caster::edible)){
+        dev.behemothmoon.creature.DragonFire.crater(level(),p,6.0,caster); // v2.33.0 - a bigger crater
+        for(LivingEntity e:level().getEntitiesOfClass(LivingEntity.class,getBoundingBox().inflate(16),caster::edible)){
             Vec3 center=e.getBoundingBox().getCenter();
             double d=Math.sqrt(e.getBoundingBox().distanceToSqr(p));
-            if(d>13||level().clip(new ClipContext(p,center,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,this)).getType()!=HitResult.Type.MISS)continue;
-            if(e.hurt(VarkhunModule.heat(caster,this),(float)((62-4.2*d)*caster.power()))) {
+            if(d>16||level().clip(new ClipContext(p,center,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,this)).getType()!=HitResult.Type.MISS)continue;
+            if(e.hurt(VarkhunModule.heat(caster,this),(float)((90-5.0*d)*caster.power()))) {
                 e.setSecondsOnFire(6);e.knockback(1.47,p.x-e.getX(),p.z-e.getZ());e.hurtMarked=true;
             }
         }

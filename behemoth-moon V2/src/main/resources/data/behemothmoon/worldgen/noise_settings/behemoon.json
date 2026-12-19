@@ -211,7 +211,7 @@
                           "argument1": "behemothmoon:behemoon/depth",
                           "argument2": {
                             "type": "minecraft:cache_2d",
-                            "argument": "behemothmoon:behemoon/factor"
+                            "argument": "behemothmoon:behemoon/factor_val"
                           }
                         }
                       }
@@ -232,7 +232,7 @@
       "xz_scale": 1.0,
       "y_scale": 1.0
     },
-    "ridges": "minecraft:overworld/ridges",
+    "ridges": "behemothmoon:behemoon/ridges",
     "temperature": "behemothmoon:behemoon/temperature",
     "vegetation": {
       "type": "minecraft:shifted_noise",

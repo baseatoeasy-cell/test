@@ -66,10 +66,15 @@ public final class SyrkhaClient {
             if(d.action()==Act.GLIDE || d.action()==Act.BANK_LEFT || d.action()==Act.BANK_RIGHT || d.action()==Act.SWOOP) {
                 for(int i=6;i<8;i++)fx.slipstream(d.point(i,pt).subtract(base),dir);
             }
+            if(d.breathing()) {
+                // v2.33.0 - fire breathed while it hovers
+                Vec3 end=d.end(pt).subtract(base);
+                if(end.distanceToSqr(mouth)>.36){fx.stream(mouth,end,.6);fx.ring(end,1.8,1.5);}
+            }
             switch(d.action()){
                 case FIRE -> {
-                    if(age>=14 && age<62){
-                        double gain=Mth.clamp(Math.min((age-14)/6,(62-age)/5),0,1);
+                    if(age>=14 && age<70){
+                        double gain=Mth.clamp(Math.min((age-14)/6,(70-age)/5),0,1);
                         Vec3 end=d.end(pt).subtract(base);
                         if(end.distanceToSqr(mouth)>.36) {
                             fx.stream(mouth,end,.522*gain);

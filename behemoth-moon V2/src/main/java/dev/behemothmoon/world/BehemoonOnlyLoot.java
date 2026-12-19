@@ -40,7 +40,8 @@ public class BehemoonOnlyLoot extends LootModifier {
         super(conditions);
     }
 
-    private static boolean behemoon(Item item) {
+    /** v2.33.0 - also the Séléniens' food (any food of the dimension). */
+    public static boolean behemoon(Item item) {
         ResourceLocation id = ForgeRegistries.ITEMS.getKey(item);
         if (id == null || !BehemothMoon.MOD_ID.equals(id.getNamespace())) {
             return false;
