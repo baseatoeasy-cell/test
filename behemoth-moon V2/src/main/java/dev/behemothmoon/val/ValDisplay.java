@@ -147,6 +147,14 @@ public final class ValDisplay {
                     st.tool = i;
                 }
             }
+            // v2.33.0 - the innkeeper offers from his right hand (his models have no tool)
+            if (st.tool < 0 && ValCitizens.job(v) == ValBrain.Job.AUBERGISTE) {
+                for (int i = 0; i < m.glb.nodes.size(); i++) {
+                    if ("main_D".equals(m.glb.nodes.get(i).name)) {
+                        st.tool = i;
+                    }
+                }
+            }
         }
         long now = v.level().getGameTime();
         double t = now + pt;

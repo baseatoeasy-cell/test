@@ -2726,41 +2726,51 @@ public final class SkyShots {
                     return;
                 }
                 BlockPos c = found.getFirst();
+                // the ground under the trees (the Vale's giant jades are 40-60 blocks tall)
+                java.util.function.BiFunction<Integer, Integer, Integer> ground = (gx, gz) -> {
+                    moon.getChunk(gx >> 4, gz >> 4);
+                    int h = moon.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR, gx, gz);
+                    BlockPos.MutableBlockPos q = new BlockPos.MutableBlockPos(gx, h - 1, gz);
+                    while (q.getY() > 0) {
+                        var st = moon.getBlockState(q);
+                        if (!st.is(net.minecraft.tags.BlockTags.LOGS) && !st.is(net.minecraft.tags.BlockTags.LEAVES) && st.isSolid()) {
+                            break;
+                        }
+                        q.move(0, -1, 0);
+                    }
+                    return q.getY() + 1;
+                };
                 int lo = 999, hi = -999, n = 0;
                 double sum = 0;
-                for (int dx = -96; dx <= 96; dx += 16) {
-                    for (int dz = -96; dz <= 96; dz += 16) {
-                        moon.getChunk((c.getX() + dx) >> 4, (c.getZ() + dz) >> 4);
-                        int h = moon.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR, c.getX() + dx, c.getZ() + dz);
+                int[] hist = new int[8];
+                BlockPos land = c;
+                for (int dx = -128; dx <= 128; dx += 16) {
+                    for (int dz = -128; dz <= 128; dz += 16) {
+                        int h = ground.apply(c.getX() + dx, c.getZ() + dz);
                         if (moon.getBiome(new BlockPos(c.getX() + dx, h, c.getZ() + dz)).is(key)) {
                             lo = Math.min(lo, h);
                             hi = Math.max(hi, h);
                             sum += h;
                             n++;
-                        }
-                    }
-                }
-                log(String.format("q233 relief of the Vale around %s: %d samples, ground %d to %d (mean %.0f)", c.toShortString(), n, lo, hi, n == 0 ? 0 : sum / n));
-                int[] hist = new int[8];
-                for (int dx = -96; dx <= 96; dx += 8) {
-                    for (int dz = -96; dz <= 96; dz += 8) {
-                        int h = moon.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR, c.getX() + dx, c.getZ() + dz);
-                        if (moon.getBiome(new BlockPos(c.getX() + dx, h, c.getZ() + dz)).is(key)) {
                             hist[Math.max(0, Math.min(7, (h - 40) / 10))]++;
+                            if (h >= 64 && h < 90) {
+                                land = new BlockPos(c.getX() + dx, h, c.getZ() + dz);
+                            }
                         }
                     }
                 }
+                log(String.format("q233 relief of the Vale (ground under the trees) around %s: %d samples, %d to %d (mean %.0f)", c.toShortString(), n, lo, hi, n == 0 ? 0 : sum / n));
                 log("q233 relief histogram (<50, 50-59, 60-69, 70-79, 80-89, 90-99, 100-109, 110+): " + java.util.Arrays.toString(hist));
                 var router = moon.getChunkSource().randomState().router();
                 StringBuilder tw = new StringBuilder();
-                for (int dx = -96; dx <= 96; dx += 48) {
+                for (int dx = -128; dx <= 128; dx += 64) {
                     var ctx = new net.minecraft.world.level.levelgen.DensityFunction.SinglePointContext(c.getX() + dx, 64, c.getZ());
-                    tw.append(String.format(" [%+d: T %.2f depth64 %.2f h %d]", dx, router.temperature().compute(ctx), router.depth().compute(ctx),
-                            moon.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR, c.getX() + dx, c.getZ())));
+                    tw.append(String.format(" [%+d: T %.2f ground %d]", dx, router.temperature().compute(ctx), ground.apply(c.getX() + dx, c.getZ())));
                 }
                 log("q233 relief noise:" + tw);
+                c = land;
                 q233[5] = c;
-                sp(server).teleportTo(moon, c.getX() + 0.5, Math.max(100, moon.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, c.getX(), c.getZ()) + 40), c.getZ() + 0.5, 0.0F, 30.0F);
+                sp(server).teleportTo(moon, c.getX() + 0.5, c.getY() + 45, c.getZ() + 0.5, 0.0F, 25.0F);
             });
             yaw = 0.0F;
             pitch = 20.0F;

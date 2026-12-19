@@ -22,6 +22,9 @@ import net.minecraftforge.fml.common.Mod;
 public final class ValCounter extends AbstractContainerScreen<MerchantMenu>{
     private final ValBrain.Job role;
     private final ResourceLocation back,face;
+    /** v2.33.0 - the trader himself, drawn in the portrait's frame when his trade has no painted portrait (innkeeper, musician). */
+    private Villager trader;
+    private boolean painted=true;
     private static final int IVORY=0xfff9efd6, MINT=0xff7bf4cc, GOLD=0xffffd686, RED=0xffff9d89;
     private int selected,first;
     private ItemStack info=ItemStack.EMPTY;
@@ -41,7 +44,12 @@ public final class ValCounter extends AbstractContainerScreen<MerchantMenu>{
         if(v==null||v.isBaby())return;
         var style=ValCitizens.look(v);var role=ValCitizens.job(v);
         if(style!=null&&role!=null)
-            e.setNewScreen(new ValCounter(vanilla.getMenu(),mc.player.getInventory(),vanilla.getTitle(),role,style));
+            {
+                ValCounter c=new ValCounter(vanilla.getMenu(),mc.player.getInventory(),vanilla.getTitle(),role,style);
+                c.trader=v;
+                c.painted=mc.getResourceManager().getResource(c.face).isPresent();
+                e.setNewScreen(c);
+            }
     }
     public ValCounter(MerchantMenu menu,Inventory inv,Component title,ValBrain.Job role,ValLife.Look style){
         super(menu,inv,title);this.role=role;back=gui(role.id()+"_fond");face=gui(style.model(role,false));
@@ -77,7 +85,12 @@ public final class ValCounter extends AbstractContainerScreen<MerchantMenu>{
         int mx=mouseX-X(),my=mouseY-Y(); info=ItemStack.EMPTY;
         var offers=menu.getOffers();
         texture(g,back,0,0,304,200,304,200);
-        texture(g,face,11,10,28,27,96,96);
+        if(painted||trader==null)texture(g,face,11,10,28,27,96,96);
+        else{
+            g.enableScissor(X()+11,Y()+10,X()+39,Y()+37);
+            net.minecraft.client.gui.screens.inventory.InventoryScreen.renderEntityInInventoryFollowsMouse(g,X()+25,Y()+70,27,X()+25-mouseX,Y()+18-mouseY,trader);
+            g.disableScissor();
+        }
         txt(g,Component.translatable("entity.minecraft.villager.behemothmoon."+role.id()).getString(),47,14,133,10,IVORY,0);
         int lv=Math.max(1,Math.min(5,menu.getTraderLevel())),xp=menu.getTraderXp();
         txt(g,Component.translatable("merchant.level."+lv).getString(),47,24,57,8,GOLD,0);
