@@ -47,6 +47,8 @@ public final class Syrkha extends PathfinderMob implements GeoEntity {
     private int under, fireRun;
     /** v2.33.0 - swoops this flight, ticks stuck in the air. */
     private int swoops, airStuck;
+    /** v2.33.0 - ranged attacks since its last blow at close quarters: after one, it charges. */
+    private int ranged;
     private Act previous;
     private int stage=1;
 
@@ -462,10 +464,13 @@ public final class Syrkha extends PathfinderMob implements GeoEntity {
         if(nextFlight==0 && (flying||d>30||Math.abs(victim.getY()-getY())>7||stage>=2&&d>21||d>14&&!ready(FIRE)&&!ready(VOLLEY))) {
             blast(7,1.3);swoops=0;change(TAKEOFF);return;
         }
-        if(los && d>=16 && d<59 && ready(VOLLEY) && (d>26 || !ready(FIRE) || random.nextInt(4)==0))attack(VOLLEY,145);
-        else if(d>=6 && d<32 && Math.abs(victim.getY()-getY())<d*.7 && ready(FIRE))attack(FIRE,140);
-        else if(los && d<7.9 && d>1.3 && ready(BITE))attack(BITE,62);
-        else if(d<11 && ready(GUST))attack(GUST,149);
+        // v2.33.0 (Alexandre: "il doit vraiment chasser, charger") - one shot from afar, then it charges to close quarters
+        if(nextFlight>80)nextFlight=80;
+        boolean pressing=ranged>=1;
+        if(!pressing && los && d>=16 && d<59 && ready(VOLLEY) && (d>26 || !ready(FIRE) || random.nextInt(4)==0)){attack(VOLLEY,145);ranged++;}
+        else if(!pressing && d>=6 && d<32 && Math.abs(victim.getY()-getY())<d*.7 && ready(FIRE)){attack(FIRE,140);ranged++;}
+        else if(d<7.9 && d>1.3 && ready(BITE)){attack(BITE,62);ranged=0;}
+        else if(d<11 && ready(GUST)){attack(GUST,149);ranged=0;}
         else if(d>7 || !los)approach(victim.position(),true);
         else {
             change(IDLE);

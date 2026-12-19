@@ -2337,6 +2337,15 @@ public final class SkyShots {
 
     private static void scarlet233(Minecraft mc, MinecraftServer server, int[] a) {
         int x = a[0], y = a[1], z = a[2];
+        // the blows the player takes (before armour and Resistance), by kind
+        final java.util.Map<String, float[]> blows = new java.util.TreeMap<>();
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.entity.living.LivingAttackEvent e) -> {
+            if (e.getEntity() instanceof ServerPlayer && e.getSource().getEntity() != null) {
+                float[] f = blows.computeIfAbsent(e.getSource().getEntity().getType().toShortString() + "/" + e.getSource().getMsgId(), k -> new float[2]);
+                f[0]++;
+                f[1] = Math.max(f[1], e.getAmount());
+            }
+        });
         final net.minecraft.world.entity.npc.Villager[] keeper = new net.minecraft.world.entity.npc.Villager[1];
         final java.util.List<net.minecraft.world.entity.npc.Villager> band = new java.util.ArrayList<>();
         final java.util.List<net.minecraft.world.entity.npc.Villager> couple = new java.util.ArrayList<>();
@@ -2647,6 +2656,7 @@ public final class SkyShots {
                     ServerPlayer p = sp(server);
                     log(String.format("q233 varkhun %d s: at %.1f blocks (dy %.1f), airborne %s, target %s; bunker stone %d/%s, logs %d/49, player hp %.0f",
                             kk * 4, v.distanceTo(p), v.getY() - p.getY(), !v.onGround(), v.getTarget() == null ? "-" : "player", stone, q233[3], logs, p.getHealth()));
+                    log("q233 blows taken so far (count, max): " + blows.entrySet().stream().map(en -> en.getKey() + " " + (int) en.getValue()[0] + "x max " + Math.round(en.getValue()[1])).toList());
                     p.setHealth(p.getMaxHealth());
                 });
                 return 80;
@@ -2686,6 +2696,7 @@ public final class SkyShots {
                     ServerPlayer p = sp(server);
                     log(String.format("q233 drake %d s: at %.1f blocks, dy %.1f, airborne %s, target %s, player hp %.0f", kk * 2, d.distanceTo(p), d.getY() - p.getY(),
                             !d.onGround(), d.getTarget() == null ? "-" : "player", p.getHealth()));
+                    log("q233 blows taken so far (count, max): " + blows.entrySet().stream().map(en -> en.getKey() + " " + (int) en.getValue()[0] + "x max " + Math.round(en.getValue()[1])).toList());
                     p.setHealth(p.getMaxHealth());
                 });
                 return 40;
@@ -2731,6 +2742,14 @@ public final class SkyShots {
                     }
                 }
                 log("q233 relief histogram (<50, 50-59, 60-69, 70-79, 80-89, 90-99, 100-109, 110+): " + java.util.Arrays.toString(hist));
+                var router = moon.getChunkSource().randomState().router();
+                StringBuilder tw = new StringBuilder();
+                for (int dx = -96; dx <= 96; dx += 48) {
+                    var ctx = new net.minecraft.world.level.levelgen.DensityFunction.SinglePointContext(c.getX() + dx, 64, c.getZ());
+                    tw.append(String.format(" [%+d: T %.2f depth64 %.2f h %d]", dx, router.temperature().compute(ctx), router.depth().compute(ctx),
+                            moon.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR, c.getX() + dx, c.getZ())));
+                }
+                log("q233 relief noise:" + tw);
                 q233[5] = c;
                 sp(server).teleportTo(moon, c.getX() + 0.5, Math.max(100, moon.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, c.getX(), c.getZ()) + 40), c.getZ() + 0.5, 0.0F, 30.0F);
             });
