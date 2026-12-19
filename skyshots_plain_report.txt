@@ -1,0 +1,89 @@
+land vale: closest at 672, 100, 640, heart at 763, 100, 731 (reach 128)
+land vale at 763, 74, 731, camera at y=85
+land regolith: closest at 0, 100, 0, heart at 0, 100, 0 (reach 192)
+land regolith at 0, 100, 0, camera at y=69
+land wastes: closest at -832, 100, -768, heart at -923, 100, -859 (reach 128)
+land wastes at -923, 102, -859, camera at y=114
+land sea: closest at -896, 100, -672, heart at -1117, 100, -487 (reach 128)
+land sea at -1117, 63, -487, camera at y=69
+shaders in use: false, dome: color
+scarlet site -922 102 -858, cave BlockPos{x=-922, y=-6, z=-858}, sea BlockPos{x=-945, y=63, z=-623}
+scarlet plan: 67 steps
+teleported to -921 103 -837 ok=true
+q233 egg villager: selenien_ivoire/none named -
+q233 keeper selenien_ivoire/val_aubergiste@-928, 102, -866 named Vale Innkeeper
+q233 musicians [selenien_turquoise/val_musicien@-926, 102, -850 named Vale Musician, selenien_jade_echarpe/val_musicien@-922, 102, -850 named Vale Musician, selenien_ivoire_apparat/none named Selenian Villager]
+q233 couple [selenien_turquoise/none, selenien_jade_echarpe/none], food points 4
+q233 explorer bbox 2.0
+shot plain_scarlet_q233_taille.png  sky=2.668 ms/frame over 155 frames  fps=5  land=scarlet_wastes  dome=color
+q233 inn at 0 s: comptoir_auberge[repos/repos stock 0] billot_auberge[repos/repos stock 0] fourneau_auberge[repos/repos stock 0] tireuse_auberge[repos/repos stock 0] table_auberge[repos/repos stock 0] tabouret_val[repos/repos stock 0] tabouret_val[repos/repos stock 0] tabouret_val[repos/repos stock 0]; keeper selenien_ivoire/val_aubergiste@-928, 102, -866 at -924, 103, -866
+q233 couple at 0 s: children 0, bread left [3, 3]
+shot plain_scarlet_q233_village_0.png  sky=1.467 ms/frame over 100 frames  fps=10  land=scarlet_wastes  dome=color
+q233 inn at 20 s: comptoir_auberge[repos/repos stock 0] billot_auberge[repos/repos stock 0] fourneau_auberge[repos/repos stock 0] tireuse_auberge[repos/repos stock 0] table_auberge[repos/repos stock 0] tabouret_val[repos/repos stock 0] tabouret_val[repos/repos stock 0] tabouret_val[repos/repos stock 0]; keeper selenien_ivoire/val_aubergiste@-928, 102, -866 at -927, 102, -866
+q233 couple at 20 s: children 0, bread left [0, 0]
+shot plain_scarlet_q233_village_1.png  sky=1.001 ms/frame over 115 frames  fps=15  land=scarlet_wastes  dome=color
+q233 inn at 40 s: comptoir_auberge[repos/repos stock 0] billot_auberge[repos/repos stock 0] fourneau_auberge[repos/repos stock 0] tireuse_auberge[repos/repos stock 0] table_auberge[repos/repos stock 0] tabouret_val[repos/repos stock 0] tabouret_val[repos/repos stock 0] tabouret_val[repos/repos stock 0]; keeper selenien_ivoire/val_aubergiste@-928, 102, -866 at -927, 102, -866
+q233 couple at 40 s: children 0, bread left [0, 0]
+shot plain_scarlet_q233_village_2.png  sky=0.884 ms/frame over 220 frames  fps=22  land=scarlet_wastes  dome=color
+q233 inn at 60 s: comptoir_auberge[repos/repos stock 0] billot_auberge[repos/repos stock 0] fourneau_auberge[repos/repos stock 0] tireuse_auberge[repos/repos stock 0] table_auberge[repos/repos stock 0] tabouret_val[repos/repos stock 0] tabouret_val[repos/repos stock 0] tabouret_val[repos/repos stock 0]; keeper selenien_ivoire/val_aubergiste@-928, 102, -866 at -923, 102, -866
+q233 couple at 60 s: children 0, bread left [0, 0]
+shot plain_scarlet_q233_village_3.png  sky=0.878 ms/frame over 182 frames  fps=17  land=scarlet_wastes  dome=color
+q233 inn at the end: comptoir_auberge[repos/repos stock 0] billot_auberge[couper/decoupe stock 0] fourneau_auberge[repos/repos stock 0] tireuse_auberge[repos/repos stock 0] table_auberge[repos/repos stock 0] tabouret_val[repos/repos stock 0] tabouret_val[repos/repos stock 0] tabouret_val[repos/repos stock 0]
+q233 musicians at the end [selenien_turquoise/val_musicien@-926, 102, -850 at -918, 102, -850, selenien_jade_echarpe/val_musicien@-922, 102, -850 at -919, 102, -850, selenien_ivoire_apparat/val_musicien@-918, 102, -850 at -917, 102, -850], player regen true
+q233 trader for the offer test: selenien_ivoire/val_aubergiste@-928, 102, -866
+q233 keeper offers [boisson_orge_mousseuse, navet_nacre_roti]
+q233 keeper holds 3 boisson_orge_mousseuse
+shot plain_scarlet_q233_offre.png  sky=0.887 ms/frame over 69 frames  fps=23  land=scarlet_wastes  dome=color
+shot plain_scarlet_q233_comptoir.png  sky=0.850 ms/frame over 27 frames  fps=12  land=scarlet_wastes  dome=color
+q233 phonograph screen: PhonoEcran
+shot plain_scarlet_q233_phonographe.png  sky=0.916 ms/frame over 52 frames  fps=20  land=scarlet_wastes  dome=color
+q233 jei: uses of selenien_spawn_egg -> RecipesGui
+shot plain_scarlet_q233_jei_selenien_spawn_egg.png  sky=0.908 ms/frame over 56 frames  fps=18  land=scarlet_wastes  dome=color
+q233 jei: uses of gardien_gantelets_spawn_egg -> RecipesGui
+shot plain_scarlet_q233_jei_gardien_gantelets_spawn_egg.png  sky=0.887 ms/frame over 64 frames  fps=22  land=scarlet_wastes  dome=color
+q233 jei: uses of tabouret_val -> RecipesGui
+shot plain_scarlet_q233_jei_tabouret_val.png  sky=0.923 ms/frame over 54 frames  fps=20  land=scarlet_wastes  dome=color
+shot plain_scarlet_q233_ailes_dos.png  sky=0.937 ms/frame over 40 frames  fps=13  land=scarlet_wastes  dome=color
+shot plain_scarlet_q233_ailes_cote.png  sky=1.053 ms/frame over 32 frames  fps=15  land=scarlet_wastes  dome=color
+shot plain_scarlet_q233_gardiens_0.png  sky=0.948 ms/frame over 37 frames  fps=11  land=scarlet_wastes  dome=color
+q233 guards at 0: gardien_espadon clip triple_taille target legionnaire_de_ligne hp 180 gardien_gantelets clip expulsion target legionnaire_de_ligne hp 180 legionnaire hp 41/70; zombies left 3, legion left 1
+shot plain_scarlet_q233_gardiens_1.png  sky=0.931 ms/frame over 47 frames  fps=14  land=scarlet_wastes  dome=color
+q233 guards at 1: gardien_espadon clip triple_taille target legionnaire_de_ligne hp 180 gardien_gantelets clip marche target legionnaire_de_ligne hp 171 legionnaire hp 20/70; zombies left 2, legion left 1
+shot plain_scarlet_q233_gardiens_2.png  sky=0.810 ms/frame over 49 frames  fps=18  land=scarlet_wastes  dome=color
+q233 guards at 2: gardien_espadon clip fendant target zombie hp 180 gardien_gantelets clip expulsion target zombie hp 171 legionnaire hp 0/70; zombies left 2, legion left 1
+q233 bunker 170 stone blocks; Varkhun at 26 blocks, target set
+q233 varkhun 0 s: at 26.0 blocks (dy 0.0), airborne false, target player; bunker stone 170/170, logs 35/49, player hp 20
+q233 blows taken so far (count, max): []
+q233 varkhun 4 s: at 29.5 blocks (dy 1.0), airborne false, target player; bunker stone 85/170, logs 31/49, player hp 20
+q233 blows taken so far (count, max): [varkhun/behemothmoon.dragon_fire 5x max 22]
+q233 varkhun 8 s: at 33.1 blocks (dy 0.8), airborne false, target player; bunker stone 1/170, logs 31/49, player hp 20
+q233 blows taken so far (count, max): [varkhun/behemothmoon.dragon_fire 6x max 83]
+q233 varkhun 12 s: at 25.8 blocks (dy 2.0), airborne false, target player; bunker stone 1/170, logs 31/49, player hp 20
+q233 blows taken so far (count, max): [varkhun/behemothmoon.dragon_fire 6x max 83]
+q233 varkhun 16 s: at 13.0 blocks (dy 2.0), airborne false, target player; bunker stone 1/170, logs 10/49, player hp 20
+q233 blows taken so far (count, max): [varkhun/behemothmoon.dragon_fire 6x max 83, varkhun/mob 1x max 60]
+q233 varkhun 20 s: at 13.0 blocks (dy 2.0), airborne false, target player; bunker stone 1/170, logs 10/49, player hp 20
+q233 blows taken so far (count, max): [varkhun/behemothmoon.dragon_fire 6x max 83, varkhun/mob 1x max 60]
+shot plain_scarlet_q233_varkhun.png  sky=0.891 ms/frame over 368 frames  fps=12  land=scarlet_wastes  dome=color
+q233 drake 0 s: at 31.0 blocks, dy 0.0, airborne false, target player, player hp 20
+q233 blows taken so far (count, max): [varkhun/behemothmoon.dragon_fire 8x max 83, varkhun/mob 1x max 60]
+q233 drake 2 s: at 31.2 blocks, dy -0.7, airborne false, target player, player hp 20
+q233 blows taken so far (count, max): [drake_de_vesh/behemothmoon.dragon_fire 2x max 34, varkhun/behemothmoon.dragon_fire 8x max 83, varkhun/mob 1x max 60]
+q233 drake 4 s: at 31.8 blocks, dy 0.0, airborne false, target player, player hp 20
+q233 blows taken so far (count, max): [drake_de_vesh/behemothmoon.dragon_fire 3x max 34, varkhun/behemothmoon.dragon_fire 8x max 83, varkhun/mob 1x max 60]
+q233 drake 6 s: at 28.9 blocks, dy 13.4, airborne true, target player, player hp 20
+q233 blows taken so far (count, max): [drake_de_vesh/behemothmoon.dragon_fire 3x max 34, varkhun/behemothmoon.dragon_fire 8x max 83, varkhun/mob 1x max 60]
+q233 drake 8 s: at 31.1 blocks, dy 14.0, airborne true, target player, player hp 20
+q233 blows taken so far (count, max): [drake_de_vesh/behemothmoon.dragon_fire 8x max 34, varkhun/behemothmoon.dragon_fire 8x max 83, varkhun/mob 1x max 60]
+shot plain_scarlet_q233_drake.png  sky=0.873 ms/frame over 119 frames  fps=13  land=scarlet_wastes  dome=color
+q233 drake 10 s: at 16.6 blocks, dy 13.2, airborne true, target player, player hp 20
+q233 blows taken so far (count, max): [drake_de_vesh/behemothmoon.dragon_fire 8x max 34, drake_de_vesh/mob 1x max 29, varkhun/behemothmoon.dragon_fire 8x max 83, varkhun/mob 1x max 60]
+q233 drake 12 s: at 18.2 blocks, dy 16.4, airborne true, target player, player hp 20
+q233 blows taken so far (count, max): [drake_de_vesh/behemothmoon.dragon_fire 9x max 34, drake_de_vesh/mob 1x max 29, varkhun/behemothmoon.dragon_fire 8x max 83, varkhun/mob 1x max 60]
+q233 drake 14 s: at 16.8 blocks, dy 15.2, airborne true, target player, player hp 20
+q233 blows taken so far (count, max): [drake_de_vesh/behemothmoon.dragon_fire 13x max 34, drake_de_vesh/mob 1x max 29, varkhun/behemothmoon.dragon_fire 8x max 83, varkhun/mob 1x max 60]
+q233 relief of the Vale (ground under the trees) around 670, 80, 638: 144 samples, 36 to 81 (mean 67)
+q233 relief histogram (<50, 50-59, 60-69, 70-79, 80-89, 90-99, 100-109, 110+): [18, 8, 34, 79, 5, 0, 0, 0]
+q233 relief noise: [-128: T -0.14 ground 51] [-64: T -0.15 ground 47] [+0: T -0.17 ground 47] [+64: T -0.18 ground 67] [+128: T -0.18 ground 68]
+shot plain_scarlet_q233_val.png  sky=1.104 ms/frame over 233 frames  fps=11  land=selenian_vale  dome=color
+done
