@@ -47,10 +47,10 @@ public final class PhonoRendu implements BlockEntityRenderer<PhonoEntite> {
         var buffer=buffers.getBuffer(RenderType.entityCutoutNoCull(m.textures[0]));
         float[] pos=pose.positions[0][0],norm=pose.normals[0][0],uv=primitive.uvs;
         for(int i=0;i<primitive.indices.length;i+=3)for(int j=0;j<4;j++){
-            int n=primitive.indices[i+Math.min(2,j)],a=3*n,b=2*n;
+            int n=primitive.indices[i+Math.min(2,j)],ia=3*n,ib=2*n;
             int lumiere=primitive.joints[n*4]>=3&&e.lecture()?LightTexture.FULL_BRIGHT:light;
-            buffer.vertex(mat.pose(),pos[a],pos[a+1],pos[a+2]).color(255,255,255,255)
-                .uv(uv[b],uv[b+1]).overlayCoords(overlay).uv2(lumiere).normal(mat.normal(),norm[a],norm[a+1],norm[a+2]).endVertex();
+            buffer.vertex(mat.pose(),pos[ia],pos[ia+1],pos[ia+2]).color(255,255,255,255)
+                .uv(uv[ib],uv[ib+1]).overlayCoords(overlay).uv2(lumiere).normal(mat.normal(),norm[ia],norm[ia+1],norm[ia+2]).endVertex();
         }
         ps.popPose();
     }
