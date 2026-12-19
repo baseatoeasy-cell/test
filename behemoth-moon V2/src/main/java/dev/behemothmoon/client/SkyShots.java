@@ -2364,7 +2364,8 @@ public final class SkyShots {
                     command(server, String.format("setblock %d %d %d behemothmoon:tabouret_val[facing=north]", x - 4 + 4 * i, y, z + 8));
                 }
                 command(server, String.format("setblock %d %d %d behemothmoon:phonographe_ilun[facing=south]", x + 12, y, z - 8));
-                keeper[0] = q232Egg(moon, p, new BlockPos(x - 6, y - 1, z - 5));
+                command(server, String.format("summon minecraft:villager %d %d %d {VillagerData:{type:\"behemothmoon:selenien_ivoire\",profession:\"minecraft:none\",level:1},PersistenceRequired:1b}", x - 6, y, z - 5));
+                keeper[0] = moon.getEntitiesOfClass(net.minecraft.world.entity.npc.Villager.class, new net.minecraft.world.phys.AABB(new BlockPos(x - 6, y, z - 5)).inflate(1.5)).stream().findFirst().orElse(null);
                 log("q233 egg villager: " + (keeper[0] == null ? "none" : q232Who(keeper[0]) + " named " + (keeper[0].hasCustomName() ? keeper[0].getCustomName().getString() : "-")));
             });
             return 80;
@@ -2427,14 +2428,18 @@ public final class SkyShots {
             STEPS.add(mc2 -> {
                 server.executeBlocking(() -> {
                     ServerLevel moon = server.getLevel(Behemoon.LEVEL);
-                    sp(server).teleportTo(moon, x + 0.5, y + 4, z + 22.5, 180.0F, 18.0F);
+                    if (kk % 2 == 0) {
+                        sp(server).teleportTo(moon, x + 0.5, y + 1.0, z - 2.5, 180.0F, 15.0F);
+                    } else {
+                        sp(server).teleportTo(moon, x - 3.5, y + 1.0, z + 2.5, 0.0F, 8.0F);
+                    }
                     log("q233 inn at " + (kk * 20) + " s:" + q233Pieces(moon, x, y, z) + "; keeper " + (keeper[0] == null ? "-" : q232Who(keeper[0]) + " at " + keeper[0].blockPosition().toShortString()));
                     log("q233 couple at " + (kk * 20) + " s: children " + moon.getEntitiesOfClass(net.minecraft.world.entity.npc.Villager.class,
                             new net.minecraft.world.phys.AABB(x + 14, y - 1, z - 1, x + 22, y + 3, z + 7), net.minecraft.world.entity.npc.Villager::isBaby).size()
                             + ", bread left " + couple.stream().map(v -> v.getInventory().countItem(bm("pain_ilun", 1).getItem())).toList());
                 });
-                yaw = 180.0F;
-                pitch = 18.0F;
+                yaw = kk % 2 == 0 ? 180.0F : 0.0F;
+                pitch = kk % 2 == 0 ? 15.0F : 8.0F;
                 return 200;
             });
             STEPS.add(mc2 -> shot(mc2, "scarlet_q233_village_" + kk));
@@ -2574,6 +2579,7 @@ public final class SkyShots {
         for (int k = 0; k < 3; k++) {
             final int kk = k;
             STEPS.add(mc2 -> shot(mc2, "scarlet_q233_gardiens_" + kk));
+            STEPS.add(mc2 -> 30);
             STEPS.add(mc2 -> {
                 server.executeBlocking(() -> {
                     ServerLevel moon = server.getLevel(Behemoon.LEVEL);
@@ -2584,6 +2590,8 @@ public final class SkyShots {
                                     .append(g.getTarget() == null ? "-" : g.getTarget().getType().toShortString()).append(String.format(" hp %.0f", g.getHealth()));
                         }
                     }
+                    moon.getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class, new net.minecraft.world.phys.AABB(new BlockPos(x, y, z)).inflate(30),
+                            c -> c.baseSpecies().behavior.has("legion")).forEach(c -> b.append(String.format(" legionnaire hp %.0f/%.0f", c.getHealth(), c.getMaxHealth())));
                     log("q233 guards at " + kk + ":" + b + "; zombies left " + moon.getEntitiesOfClass(net.minecraft.world.entity.monster.Zombie.class,
                             new net.minecraft.world.phys.AABB(new BlockPos(x, y, z)).inflate(30)).size()
                             + ", legion left " + moon.getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class, new net.minecraft.world.phys.AABB(new BlockPos(x, y, z)).inflate(30),
@@ -2604,6 +2612,10 @@ public final class SkyShots {
                 }
                 ServerPlayer p = sp(server);
                 p.teleportTo(moon, x + 0.5, y, z + 0.5, 0.0F, 0.0F);
+                p.setInvulnerable(false);
+                p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, 20 * 120, 4));
+                p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.REGENERATION, 20 * 120, 4));
+                p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE, 20 * 120, 0));
                 var v = fr.behemoon.varkhun.VarkhunModule.DRAGON.get().create(moon);
                 v.moveTo(x + 0.5, y, z + 26.5, 180, 0);
                 v.setPersistenceRequired();
@@ -2633,9 +2645,9 @@ public final class SkyShots {
                         logs += moon.getBlockState(b).is(net.minecraft.world.level.block.Blocks.OAK_LOG) ? 1 : 0;
                     }
                     ServerPlayer p = sp(server);
-                    log(String.format("q233 varkhun %d s: at %.1f blocks (dy %.1f), %s, target %s; bunker stone %d/%s, logs %d/49, player hp %.0f",
-                            kk * 4, v.distanceTo(p), v.getY() - p.getY(), v.getPose(), v.getTarget() == null ? "-" : "player", stone, q233[3], logs, p.getHealth()));
-                    sp(server).teleportTo(moon, x + 0.5, y, z + 0.5, 0.0F, 0.0F);
+                    log(String.format("q233 varkhun %d s: at %.1f blocks (dy %.1f), airborne %s, target %s; bunker stone %d/%s, logs %d/49, player hp %.0f",
+                            kk * 4, v.distanceTo(p), v.getY() - p.getY(), !v.onGround(), v.getTarget() == null ? "-" : "player", stone, q233[3], logs, p.getHealth()));
+                    p.setHealth(p.getMaxHealth());
                 });
                 return 80;
             });
@@ -2653,7 +2665,10 @@ public final class SkyShots {
                 ServerLevel moon = server.getLevel(Behemoon.LEVEL);
                 command(server, String.format("kill @e[type=!player,x=%d,y=%d,z=%d,distance=..80]", x, y, z));
                 ServerPlayer p = sp(server);
-                p.teleportTo(moon, x + 0.5, y + 6, z - 10.5, 0.0F, 0.0F);
+                p.teleportTo(moon, x + 0.5, y, z - 10.5, 0.0F, 0.0F);
+                p.setInvulnerable(false);
+                p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, 20 * 60, 4));
+                p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE, 20 * 60, 0));
                 var d = (fr.behemoon.syrkha.Syrkha) net.minecraft.world.entity.EntityType.byString("behemothmoon:drake_de_vesh").get().create(moon);
                 d.moveTo(x + 0.5, y, z + 20.5, 180, 0);
                 d.setPersistenceRequired();
@@ -2671,6 +2686,7 @@ public final class SkyShots {
                     ServerPlayer p = sp(server);
                     log(String.format("q233 drake %d s: at %.1f blocks, dy %.1f, airborne %s, target %s, player hp %.0f", kk * 2, d.distanceTo(p), d.getY() - p.getY(),
                             !d.onGround(), d.getTarget() == null ? "-" : "player", p.getHealth()));
+                    p.setHealth(p.getMaxHealth());
                 });
                 return 40;
             });
@@ -2705,8 +2721,18 @@ public final class SkyShots {
                     }
                 }
                 log(String.format("q233 relief of the Vale around %s: %d samples, ground %d to %d (mean %.0f)", c.toShortString(), n, lo, hi, n == 0 ? 0 : sum / n));
+                int[] hist = new int[8];
+                for (int dx = -96; dx <= 96; dx += 8) {
+                    for (int dz = -96; dz <= 96; dz += 8) {
+                        int h = moon.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR, c.getX() + dx, c.getZ() + dz);
+                        if (moon.getBiome(new BlockPos(c.getX() + dx, h, c.getZ() + dz)).is(key)) {
+                            hist[Math.max(0, Math.min(7, (h - 40) / 10))]++;
+                        }
+                    }
+                }
+                log("q233 relief histogram (<50, 50-59, 60-69, 70-79, 80-89, 90-99, 100-109, 110+): " + java.util.Arrays.toString(hist));
                 q233[5] = c;
-                sp(server).teleportTo(moon, c.getX() + 0.5, moon.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, c.getX(), c.getZ()) + 30, c.getZ() + 0.5, 0.0F, 20.0F);
+                sp(server).teleportTo(moon, c.getX() + 0.5, Math.max(100, moon.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, c.getX(), c.getZ()) + 40), c.getZ() + 0.5, 0.0F, 30.0F);
             });
             yaw = 0.0F;
             pitch = 20.0F;
