@@ -1955,6 +1955,239 @@ for _id, _fr, _en, _post, _pfr, _pen, _gfr, _gen in _JOBS:
 for _k, (_fr, _en, _tfr, _ten) in _TRESORS.items():
     JEI[_k] = ("%s : objet de maître, vendu par un Sélénien au rang Maître. %s" % (_fr, _tfr), "%s: a master's item, sold by a Selenian at Master rank. %s" % (_en, _ten))
 
+# ---- v2.33.0 - Alexandre, 19/12 17:14: the Séléniens' size, names, egg and family; the masters' treasures; the
+# seismograph's 256 blocks; dragons that break everything; the royal guards, the inn, the musicians, the phonograph
+NAMES.update({
+    "entity.behemothmoon.selenien": ("Villageois sélénien", "Selenian Villager"),
+    "item.behemothmoon.selenien_spawn_egg": ("Œuf de villageois sélénien", "Selenian Villager Spawn Egg"),
+    "entity.minecraft.villager.behemothmoon.val_aubergiste": ("Aubergiste du Val", "Vale Innkeeper"),
+    "entity.minecraft.villager.val_aubergiste": ("Aubergiste du Val", "Vale Innkeeper"),
+    "entity.minecraft.villager.behemothmoon.val_musicien": ("Musicien du Val", "Vale Musician"),
+    "entity.minecraft.villager.val_musicien": ("Musicien du Val", "Vale Musician"),
+    "behemothmoon.val.tresor.recharge": ("Recharge : %s s", "Recharge: %s s"),
+    "behemothmoon.guide.note.sismographe": ("Sent le Golem de lave à 256 blocs ; signal de redstone 1 à 15. Clic droit : son état, sa distance, sa direction.",
+                                            "Feels the Lava Golem within 256 blocks; redstone signal 1 to 15. Right-click: its state, distance and direction."),
+    # the royal guards
+    "entity.behemothmoon.gardien_espadon": ("Gardien royal à l'espadon", "Royal Greatsword Guardian"),
+    "entity.behemothmoon.gardien_gantelets": ("Gardien royal aux gantelets", "Royal Gauntlet Guardian"),
+    "item.behemothmoon.gardien_espadon_spawn_egg": ("Œuf de Gardien royal à l'espadon", "Royal Greatsword Guardian Spawn Egg"),
+    "item.behemothmoon.gardien_gantelets_spawn_egg": ("Œuf de Gardien royal aux gantelets", "Royal Gauntlet Guardian Spawn Egg"),
+    # the inn
+    "block.behemothmoon.billot_auberge": ("Billot du Val", "Vale Chopping Block"),
+    "block.behemothmoon.fourneau_auberge": ("Fourneau à marmite", "Pot Stove"),
+    "block.behemothmoon.tireuse_auberge": ("Tireuse à orge", "Barley Tap"),
+    "block.behemothmoon.table_auberge": ("Table de l’auberge", "Inn Table"),
+    "block.behemothmoon.comptoir_auberge": ("Comptoir de l’auberge", "Inn Counter"),
+    "block.behemothmoon.tabouret_val": ("Tabouret du Val", "Vale Stool"),
+    "item.behemothmoon.boisson_orge_mousseuse": ("Boisson d’orge mousseuse", "Frothy Barley Drink"),
+    "behemothmoon.val.auberge.billot": ("Racines préparées : %s / %s", "Prepared roots: %s / %s"),
+    "behemothmoon.val.auberge.fourneau": ("Portions dans la marmite : %s / %s", "Portions in the pot: %s / %s"),
+    "behemothmoon.val.auberge.tireuse": ("Chopes tirées : %s / %s", "Mugs drawn: %s / %s"),
+    "behemothmoon.val.auberge.table": ("Table dressée : %s / %s", "Table laid: %s / %s"),
+    "subtitles.behemothmoon.val.auberge.bouillon": ("La marmite bouillonne", "The pot bubbles"),
+    "subtitles.behemothmoon.val.auberge.cle": ("Une clé tinte", "A key jingles"),
+    "subtitles.behemothmoon.val.auberge.cloche": ("La cloche du comptoir sonne", "The counter bell rings"),
+    "subtitles.behemothmoon.val.auberge.coupe_1": ("Le couperet tranche", "The cleaver chops"),
+    "subtitles.behemothmoon.val.auberge.coupe_2": ("Le couperet tranche", "The cleaver chops"),
+    "subtitles.behemothmoon.val.auberge.coupe_3": ("Le couperet tranche", "The cleaver chops"),
+    "subtitles.behemothmoon.val.auberge.coupe_4": ("Le couperet tranche", "The cleaver chops"),
+    "subtitles.behemothmoon.val.auberge.croute": ("Une croûte craque", "A crust crunches"),
+    "subtitles.behemothmoon.val.auberge.gorge_1": ("L'aubergiste boit", "The innkeeper drinks"),
+    "subtitles.behemothmoon.val.auberge.gorge_2": ("L'aubergiste boit", "The innkeeper drinks"),
+    "subtitles.behemothmoon.val.auberge.levier_ferme": ("Le robinet se ferme", "The tap closes"),
+    "subtitles.behemothmoon.val.auberge.levier_ouvert": ("Le robinet s'ouvre", "The tap opens"),
+    "subtitles.behemothmoon.val.auberge.louche_1": ("La louche tourne", "The ladle stirs"),
+    "subtitles.behemothmoon.val.auberge.louche_2": ("La louche tourne", "The ladle stirs"),
+    "subtitles.behemothmoon.val.auberge.mie": ("L'aubergiste mange", "The innkeeper eats"),
+    "subtitles.behemothmoon.val.auberge.orge": ("L'orge coule", "Barley drink pours"),
+    "subtitles.behemothmoon.val.auberge.pas_1": ("Pas", "Footsteps"),
+    "subtitles.behemothmoon.val.auberge.pas_2": ("Pas", "Footsteps"),
+    "subtitles.behemothmoon.val.auberge.plateau": ("Un plateau est posé", "A tray is set down"),
+    "subtitles.behemothmoon.val.auberge.tissu": ("Un tablier froisse", "An apron rustles"),
+    "subtitles.behemothmoon.val.auberge.trousseau": ("Un trousseau tinte", "A key ring jingles"),
+    "subtitles.behemothmoon.val.musique.accord": ("Un musicien s'accorde", "A musician tunes up"),
+    "subtitles.behemothmoon.val.musique.lyre": ("Une lyre joue", "A lyre plays"),
+    "subtitles.behemothmoon.val.musique.flute": ("Une flûte de Pan joue", "A pan flute plays"),
+    "subtitles.behemothmoon.val.musique.tambour": ("Un tambour bat", "A drum beats"),
+    # the phonograph
+    "block.behemothmoon.phonographe_ilun": ("Phonographe d’Ilun", "Ilun Phonograph"),
+    "screen.behemothmoon.phonographe_ilun": ("Phonographe d’Ilun", "Ilun Phonograph"),
+    "screen.behemothmoon.phonographe_ilun.fermer": ("Fermer", "Close"),
+    "screen.behemothmoon.phonographe_ilun.mode": ("Changer le mode de lecture", "Change the play mode"),
+    "screen.behemothmoon.phonographe_ilun.avant": ("Précédent", "Previous"),
+    "screen.behemothmoon.phonographe_ilun.suite": ("Suivant", "Next"),
+    "screen.behemothmoon.phonographe_ilun.pause": ("Pause", "Pause"),
+    "screen.behemothmoon.phonographe_ilun.lecture": ("Lecture", "Play"),
+    "screen.behemothmoon.phonographe_ilun.stop": ("Arrêter", "Stop"),
+    "screen.behemothmoon.phonographe_ilun.volume": ("Volume %s %%", "Volume %s%%"),
+    "screen.behemothmoon.phonographe_ilun.retour": ("Page précédente", "Previous page"),
+    "screen.behemothmoon.phonographe_ilun.page": ("Page suivante", "Next page"),
+    "subtitles.behemothmoon.val.phonographe": ("Le phonographe joue", "The phonograph plays"),
+    # the Chronicles: the people of the Vale (the lots' own words)
+    "behemothmoon.chronicles.seleniens.p6": (
+        "Le peuple du Val : les villageois séléniens prennent un métier à un poste du Val (le grainier, l'abreuvoir, le métier à tisser, la forge de sélénite, le comptoir "
+        "de l'auberge, le tabouret des musiciens…) et troquent sans émeraude. L'aubergiste accueille les voyageurs, cuisine et sert la boisson d'orge mousseuse ; "
+        "les musiciens jouent « Les rives d'Ilun » à la lyre, à la flûte de Pan et au tambour : « Les voyageurs du Croissant chantaient l'autre moitié. Ici, on leur a "
+        "gardé leur place. » Les gardiens royaux protègent le Val contre la Légion écarlate.",
+        "The people of the Vale: the Selenian villagers take a trade at a Vale post (the seed bin, the trough, the loom, the selenite forge, the inn's counter, "
+        "the musicians' stool…) and barter without emeralds. The innkeeper welcomes travellers, cooks and serves the frothy barley drink; "
+        "the musicians play “The Shores of Ilun” on the lyre, the pan flute and the drum: “The Crescent's travellers sang the other half. Here, their place has "
+        "been kept.” The royal guards protect the Vale against the Scarlet Legion."),
+})
+# the twelve masters' treasures, end-game now
+_TRESORS233 = {
+    "faucille_ilun": ("Récolte les cultures mûres dans un carré de 7 × 7 et les replante avec leurs propres graines ; une chance sur deux d'une récolte en plus par plant.",
+                      "Harvests ripe crops in a 7 × 7 square and replants them from their own seeds; one chance in two of an extra harvest per plant."),
+    "grelot_prairies": ("Fait luire les animaux à 96 blocs pendant 30 s ; ceux à 48 blocs viennent à vous.",
+                        "Makes animals within 96 blocks glow for 30 s; those within 48 blocks come to you."),
+    "bobine_brume": ("Chute lente et Saut II pendant 60 s, pour vous et les joueurs alliés à 16 blocs. Tenue en main : aucun dégât de chute.",
+                     "Slow Falling and Jump Boost II for 60 s, for you and allied players within 16 blocks. Held: no fall damage."),
+    "rosee_cimes": ("Fait mûrir d'un coup jusqu'à 24 plantes dans un carré de 9 × 9.", "Ripens up to 24 plants at once in a 9 × 9 square."),
+    "amphore_gue": ("Force du Conduit et Grâce du dauphin pendant 3 min, pour vous et les alliés à 16 blocs.",
+                    "Conduit Power and Dolphin's Grace for 3 min, for you and allies within 16 blocks."),
+    "nacre_racines": ("Respiration aquatique et vision nocturne pendant 8 min ; les créatures aquatiques à 64 blocs luisent 30 s.",
+                      "Water Breathing and Night Vision for 8 min; aquatic creatures within 64 blocks glow for 30 s."),
+    "diapason_voutes": ("Fait luire à travers la roche jusqu'à 64 minerais à 16 blocs pendant 20 s.",
+                        "Makes up to 64 ores within 16 blocks glow through the rock for 20 s."),
+    "etau_nomade": ("Contre une gemme de sélénite : rend 40 % de durabilité à l'objet en seconde main, ou 20 % à chaque pièce d'armure portée si la seconde main est vide.",
+                    "For a selenite gem: gives back 40% durability to the item in your off hand, or 20% to each armour piece worn if the off hand is empty."),
+    "lanterne_ronde": ("Fait luire les créatures hostiles à 96 blocs pendant 40 s.", "Makes hostile creatures within 96 blocks glow for 40 s."),
+    "encensoir_frondes": ("Retire les effets néfastes et le feu, puis Régénération II 15 s et Absorption II 60 s : vous, vos alliés, les villageois et vos animaux à 12 blocs.",
+                          "Removes harmful effects and fire, then Regeneration II 15 s and Absorption II 60 s: you, your allies, villagers and your pets within 12 blocks."),
+    "sceau_courrier": ("Rappelle à vous tous les objets et l'expérience au sol à 32 blocs.", "Calls back to you every item and experience orb on the ground within 32 blocks."),
+    "oculaire_ilun": ("Vision nocturne 10 min, tout ce qui vit à 64 blocs luit 20 s, et le temps avant l'aube ou le crépuscule.",
+                      "Night Vision for 10 min, every living thing within 64 blocks glows for 20 s, and the time until dawn or dusk."),
+}
+_RECH = dict(zip(("faucille_ilun", "grelot_prairies", "bobine_brume", "rosee_cimes", "amphore_gue", "nacre_racines", "diapason_voutes", "etau_nomade",
+                  "lanterne_ronde", "encensoir_frondes", "sceau_courrier", "oculaire_ilun"), (3, 15, 30, 20, 45, 60, 15, 20, 20, 45, 5, 60)))
+for _k, (_tfr, _ten) in _TRESORS233.items():
+    _fr, _en = NAMES["item.behemothmoon." + _k]
+    NAMES["item.behemothmoon." + _k + ".tip"] = (_tfr, _ten)
+    JEI[_k] = ("%s : objet de maître (épique, insensible au feu), vendu par un villageois sélénien au rang Maître. %s Recharge : %d s." % (_fr, _tfr, _RECH[_k]),
+               "%s: a master's item (epic, fireproof), sold by a Selenian villager at Master rank. %s Recharge: %d s." % (_en, _ten, _RECH[_k]))
+# the Sélénien's egg: his name, his size, his family
+JEI["selenien_spawn_egg"] = (
+    "Villageois sélénien : un habitant du Val, grand comme un explorateur du Croissant, avec trois peaux (turquoise, ivoire, jade) et trois tenues (simple, écharpe, apparat). "
+    "Il porte le nom de son métier (« Villageois sélénien » sans métier). Pour l'instant seulement par cet œuf (en créatif, le clic molette sur un villageois sélénien donne cet œuf).|"
+    "Il prend un métier comme les villageois de l'Overworld : près d'un poste du Val libre (48 blocs au plus), il y va et en devient le résident. "
+    "Les quatorze postes du Val (dont le comptoir de l'aubergiste et le tabouret du musicien) sont réservés aux villageois séléniens ; ils ne prennent jamais un poste de l'Overworld.|"
+    "Aux heures de travail, il se place à son poste et y fait le geste de son métier, avec son bruit et l'effet du poste ; l'astronome travaille la nuit et dort le jour. "
+    "Il dort dans un lit et a ses propres échanges (sans émeraude : troc et lingots de Béhémoth). Quand vous tenez un objet qui l'intéresse, il vous regarde et vous tend ce qu'il propose en échange.|"
+    "Famille : deux villageois séléniens adultes (avec ou sans métier), un lit à 8 blocs au plus, et de la nourriture de Béhémoon (pain d'Ilun, navets, viandes et poissons du Val…) : "
+    "jetez-leur de quoi faire 12 points chacun. Ils se font la cour (cœurs) puis, 7 fois sur 10, un enfant naît ; sinon un nuage de colère : nourrissez-les de nouveau. "
+    "L'enfant prend la peau d'un parent et une tenue au hasard.|"
+    "Un villageois sélénien tué par un zombie ne se relève pas en zombie, et Villager Recruits n'en fait jamais un noble. "
+    "Le frapper fait monter vos prix chez tous les villageois séléniens : +25 % pendant un jour, +50 % pendant trois jours si vous en tuez un ; les gardiens royaux vous prennent alors en chasse 30 s.",
+    "Selenian villager: an inhabitant of the Vale, as tall as a Crescent explorer, with three skins (turquoise, ivory, jade) and three outfits (plain, scarf, formal). "
+    "He bears his trade's name (“Selenian Villager” without one). For now only from this egg (in creative, middle-click on a Selenian villager gives this egg).|"
+    "He takes a trade like the Overworld's villagers: near a free Vale post (48 blocks at most), he goes to it and becomes its resident. "
+    "The fourteen Vale posts (with the innkeeper's counter and the musician's stool) are kept for Selenian villagers; they never take an Overworld post.|"
+    "During work hours he stands at his post and makes his trade's gesture there, with its sound and the post's effect; the astronomer works at night and sleeps by day. "
+    "He sleeps in a bed and has his own trades (no emeralds: barter and Behemoth ingots). When you hold an item he wants, he looks at you and holds out what he offers for it.|"
+    "Family: two adult Selenian villagers (with or without a trade), a bed within 8 blocks, and Behemoon food (Ilun bread, turnips, the Vale's meats and fish…): "
+    "throw them enough for 12 points each. They court (hearts), then 7 times in 10 a child is born; otherwise a cloud of anger: feed them again. "
+    "The child takes a parent's skin and a random outfit.|"
+    "A Selenian villager killed by a zombie does not rise as a zombie, and Villager Recruits never makes one a noble. "
+    "Hitting one raises your prices with every Selenian villager: +25% for a day, +50% for three days if you kill one; the royal guards then hunt you for 30 s.")
+# the seismograph's 256 blocks
+_sub("sismographe", (("il sent le Lava Golem à 48 blocs, une fois par seconde. Ses trois cristaux s'allument à 48, 32 et 16 blocs",
+                      "il sent le Lava Golem à 256 blocs, une fois par seconde. Ses trois cristaux s'allument à 256, 128 et 64 blocs"),))
+_fr, _en = JEI["sismographe"]
+if "48" in _en:
+    _en = _en.replace("within 48 blocks", "within 256 blocks").replace("at 48, 32 and 16 blocks", "at 256, 128 and 64 blocks")
+JEI["sismographe"] = (_fr, _en)
+# dragons that break everything
+_sub("drake_de_vesh_spawn_egg", (
+    ("souffle de feu qui suit sa proie (12 par souffle, enflamme le sol), salve de trois braises qui creusent la roche (25 au centre)",
+     "souffle de feu qui suit sa proie jusqu'à 32 blocs, au sol ou en vol stationnaire (22 par souffle, brûle et perce les blocs qui vous cachent), salve de trois braises qui creusent la roche (41 au centre)"),
+    ("a fire breath that follows its prey (12 a breath, sets the ground alight), volley of three cinders that dig into the rock (25 at the centre)",
+     "a fire breath that follows its prey up to 32 blocks, on the ground or hovering (22 a breath, burns through the blocks that hide you), volley of three cinders that dig into the rock (41 at the centre)"),
+    ("Les braises ne creusent que si mobGriefing est actif (obsidienne et blocs à inventaire épargnés).",
+     "Il casse tout, quelle que soit la règle mobGriefing, sauf les blocs à inventaire (coffres, fours…) et les blocs incassables : arbres et murs ne l'arrêtent pas, il creuse jusqu'à vous sous terre."),
+    ("The cinders only dig if mobGriefing is on (obsidian and blocks with an inventory are spared).",
+     "It breaks everything, whatever the mobGriefing rule, except blocks with an inventory (chests, furnaces…) and unbreakable blocks: trees and walls do not stop it, it digs down to you underground."),
+    ("Il vous traque jusqu'à 140 blocs de son nid et ne lâche qu'après 10 s sans vous voir.", "Il vous traque jusqu'à 180 blocs de son nid, même hors de vue ; si vous volez ou fuyez, il s'envole à votre poursuite."),
+    ("It tracks you up to 140 blocks from its nest and only lets go after 10 s without seeing you.", "It tracks you up to 180 blocks from its nest, even out of sight; if you fly or run, it takes off after you."),
+))
+_sub("varkhun_spawn_egg", (
+    ("fouet de la queue quand on le prend de côté ou de dos (30, projette loin), onde de caldeira (36, projette en l'air), ",
+     "fouet de la queue qui balaie ses flancs et son dos à 13 blocs (34, projette loin), onde de caldeira (42, projette en l'air, fend le sol), rugissement de feu et d'ailes (24 et recul à 15 blocs), "),
+    ("tail lash when taken from the side or behind (30, throws far), caldera wave (36, throws up), ",
+     "tail lash sweeping its flanks and back within 13 blocks (34, throws far), caldera wave (42, throws up, splits the ground), roar of fire and wings (24 and knockback within 15 blocks), "),
+    ("souffle de la Fournaise (12 par souffle, enflamme le sol), Soleil noir (62 au centre, 13 blocs de rayon, creuse un cratère), piqué (40).",
+     "souffle de la Fournaise jusqu'à 52 blocs, au sol comme en vol (22 par souffle, brûle et perce ce qui vous cache), Soleil noir (90 au centre, 16 blocs de rayon, creuse un grand cratère), piqué (40)."),
+    ("Furnace breath (12 a breath, sets the ground alight), Black Sun (62 at the centre, 13-block radius, digs a crater), dive (40).",
+     "Furnace breath up to 52 blocks, on the ground and in flight (22 a breath, burns through what hides you), Black Sun (90 at the centre, 16-block radius, digs a large crater), dive (40)."),
+    ("Après deux attaques à distance, il vient au contact.",
+     "Après deux attaques à distance, il charge au contact à travers arbres, murs et roche. Il casse tout (sauf les blocs à inventaire et les incassables), quelle que soit la règle mobGriefing, "
+     "et creuse jusqu'à vous même 200 blocs sous terre. Si vous volez, fuyez ou montez, il s'envole, vous crache du feu et pique sur vous, puis se pose près de vous."),
+    ("After two ranged attacks it comes to close quarters.",
+     "After two ranged attacks it charges to close quarters through trees, walls and rock. It breaks everything (but blocks with an inventory and unbreakable ones), whatever the mobGriefing rule, "
+     "and digs down to you even 200 blocks underground. If you fly, run or climb, it takes off, breathes fire at you and dives on you, then lands near you."),
+))
+# the royal guards
+JEI["gardien_espadon_spawn_egg"] = (
+    "Gardien royal à l'espadon : un des deux gardiens royaux du Val. Pour l'instant seulement par cet œuf. Il garde la place où on l'a posé et y revient après l'alerte.|"
+    "Il protège les villageois séléniens et les joueurs : il attaque la Légion écarlate, les monstres, les créatures qui chassent un joueur ou un villageois, "
+    "et quiconque frappe un villageois sélénien ou un gardien (un joueur en survie, pendant 30 s). Jamais un villageois, l'animal d'un joueur, un autre gardien ou un creeper.|"
+    "Il couvre le terrain dégagé : il court au contact, enchaîne la triple taille (trois coups, le dernier en pivot, qui balaie large) ou le fendant à deux mains (un coup lourd). "
+    "Ses coups laissent des traînées de jade.|"
+    "Valeurs d'essai : 180 PV, 14 d'armure, 14 d'attaque (triple taille 13, 13 puis 18 ; fendant 31).",
+    "Royal Greatsword Guardian: one of the Vale's two royal guards. For now only from this egg. He keeps the place where he was set down and comes back to it after an alarm.|"
+    "He protects the Selenian villagers and the players: he attacks the Scarlet Legion, monsters, creatures hunting a player or a villager, "
+    "and whoever strikes a Selenian villager or a guard (a player in survival, for 30 s). Never a villager, a player's pet, another guard or a creeper.|"
+    "He covers the open ground: he runs in, then the triple cut (three blows, the last one pivoting, sweeping wide) or the two-handed overhead cut (one heavy blow). "
+    "His blows leave jade trails.|"
+    "Test values: 180 HP, 14 armour, 14 attack (triple cut 13, 13 then 18; overhead cut 31).")
+JEI["gardien_gantelets_spawn_egg"] = (
+    "Gardien royal aux gantelets : un des deux gardiens royaux du Val. Pour l'instant seulement par cet œuf. Il garde la place où on l'a posé et y revient après l'alerte.|"
+    "Mêmes amis et mêmes ennemis que le gardien à l'espadon. Lui dégage le passage quand l'ennemi presse : direct, crochet ou uppercut, une à trois frappes "
+    "(après une touche, 72 % de chances d'enchaîner, puis 45 %), sans répéter le même coup ; la série s'arrête si l'ennemi recule.|"
+    "Le grand coup de pied expulse l'ennemi touché (toutes les 6 s) ; le fracas est un saut qui frappe le sol autour de lui (toutes les 8 s, s'il a la place de sauter).|"
+    "Valeurs d'essai : 180 PV, 14 d'armure, 14 d'attaque (direct 11, crochet 13, uppercut 15, coup de pied 17, fracas 22).",
+    "Royal Gauntlet Guardian: one of the Vale's two royal guards. For now only from this egg. He keeps the place where he was set down and comes back to it after an alarm.|"
+    "Same friends and same foes as the greatsword guardian. He clears the way when the foe presses in: jab, hook or uppercut, one to three blows "
+    "(after a hit, a 72% chance to go on, then 45%), never the same blow twice in a row; the series stops if the foe steps back.|"
+    "The great kick throws the struck foe back (every 6 s); the crash is a leap that strikes the ground around him (every 8 s, if he has room to jump).|"
+    "Test values: 180 HP, 14 armour, 14 attack (jab 11, hook 13, uppercut 15, kick 17, crash 22).")
+# the inn, the stool, the phonograph
+_POST_FR = "Un villageois sélénien sans métier qui le trouve libre devient "
+_POST_EN = "A Selenian villager without a trade who finds it free becomes "
+JEI["comptoir_auberge"] = (
+    "Comptoir de l'auberge : le poste de l'Aubergiste du Val. " + _POST_FR + "Aubergiste.|"
+    "Autour de son comptoir (12 blocs), l'aubergiste fait tourner l'auberge avec les autres meubles : il coupe les racines au billot, fait mijoter la marmite du fourneau, "
+    "tire les chopes à la tireuse et sert les repas sur les tables ; chaque meuble ne sert qu'à un aubergiste à la fois. Sans rien à faire, il mange une bouchée ou boit une gorgée, "
+    "et il salue les joueurs qui viennent au comptoir.|Il vend la boisson d'orge mousseuse, des plats, des meubles d'auberge et, au rang Maître, le phonographe d'Ilun.",
+    "Inn Counter: the Vale Innkeeper's post. " + _POST_EN + "an Innkeeper.|"
+    "Around his counter (12 blocks), the innkeeper runs the inn with the other furniture: he cuts roots at the chopping block, simmers the stove's pot, "
+    "draws mugs at the barley tap and serves meals on the tables; each piece serves one innkeeper at a time. With nothing to do, he eats a bite or takes a sip, "
+    "and greets the players who come to the counter.|He sells the frothy barley drink, dishes, inn furniture and, at Master rank, the Ilun phonograph.")
+JEI["billot_auberge"] = ("Billot du Val : l'aubergiste y coupe quatre rondelles de racines ; au quatrième coup, une portion est prête (4 au plus). Clic : les portions prêtes.",
+                         "Vale Chopping Block: the innkeeper cuts four slices of roots on it; at the fourth blow, a portion is ready (4 at most). Click: the portions ready.")
+JEI["fourneau_auberge"] = ("Fourneau à marmite : l'aubergiste y fait mijoter une portion préparée au billot, qui devient une portion de ragoût (4 au plus). Il éclaire un peu. Clic : les portions.",
+                           "Pot Stove: the innkeeper simmers a portion prepared at the chopping block in it, which becomes a portion of stew (4 at most). It gives a little light. Click: the portions.")
+JEI["tireuse_auberge"] = ("Tireuse à orge : l'aubergiste y tire une chope de boisson d'orge mousseuse (4 au plus). Clic droit : prenez une chope tirée.",
+                          "Barley Tap: the innkeeper draws a mug of frothy barley drink at it (4 at most). Right-click: take a drawn mug.")
+JEI["table_auberge"] = ("Table de l'auberge : l'aubergiste y apporte un repas de la marmite et la dresse. Clic droit sur une table dressée : le repas est à vous (pain d'Ilun, navet nacré rôti, viande de Valcorne cuite).",
+                        "Inn Table: the innkeeper brings a meal from the pot and lays it. Right-click a laid table: the meal is yours (Ilun bread, roasted pearl turnip, cooked Valcorne meat).")
+JEI["boisson_orge_mousseuse"] = ("Boisson d'orge mousseuse : tirée par l'aubergiste à la tireuse, ou achetée. 4 de nourriture et Régénération 10 s.",
+                                 "Frothy Barley Drink: drawn by the innkeeper at the barley tap, or bought. 4 food and Regeneration for 10 s.")
+JEI["tabouret_val"] = (
+    "Tabouret du Val : le poste du Musicien du Val. " + _POST_FR + "Musicien. Son instrument dépend de sa tenue : simple la lyre, écharpe la flûte de Pan, apparat le tambour.|"
+    "Aux heures de travail, un musicien donne un concert à son tabouret avec les musiciens libres à 16 blocs (un par instrument) : la lyre s'assoit sur le tabouret, "
+    "les autres se tiennent de part et d'autre, tournés comme le tabouret. Ils s'accordent, jouent « Les rives d'Ilun » (deux fois en trio) et saluent ensemble.|"
+    "Les joueurs qui écoutent à 16 blocs reçoivent Régénération I. Pas de concert à 16 blocs d'un phonographe qui joue ; une alerte l'arrête.",
+    "Vale Stool: the Vale Musician's post. " + _POST_EN + "a Musician. His instrument depends on his outfit: plain the lyre, scarf the pan flute, formal the drum.|"
+    "During work hours, a musician gives a concert at his stool with the free musicians within 16 blocks (one per instrument): the lyre sits on the stool, "
+    "the others stand on either side, facing the way the stool faces. They tune, play “The Shores of Ilun” (twice as a trio) and bow together.|"
+    "Players listening within 16 blocks get Regeneration I. No concert within 16 blocks of a playing phonograph; an alarm stops it.")
+JEI["phonographe_ilun"] = (
+    "Phonographe d'Ilun : clic droit pour choisir un air ; on peut fermer l'écran et continuer à l'écouter (16 blocs autour). Le choix est commun à tous les joueurs autour de ce phonographe.|"
+    "Lecture, pause, arrêt, précédent, suivant, volume, et trois modes : liste, en boucle, un seul titre. Quatre airs du Val pour l'instant ; d'autres viendront.",
+    "Ilun Phonograph: right-click to choose a tune; you can close the screen and keep listening (16 blocks around). The choice is shared by every player around this phonograph.|"
+    "Play, pause, stop, previous, next, volume, and three modes: list, loop, single track. Four tunes of the Vale for now; more will come.")
+
+
 FAUNA_LOOT = {
     "fauchecendre": [("minecraft:leather", 1, 3), ("minecraft:bone", 1, 2), ("behemothmoon:viande_de_tusker", 1, 2)],
     "charognard_ecarlate": [("minecraft:feather", 1, 3), ("minecraft:bone", 0, 1)],

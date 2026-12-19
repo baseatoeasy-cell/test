@@ -36,8 +36,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import java.util.List;
 
 /**
- * v2.29.0 - the basalt seismograph (Alexandre's board 02, catalogue row sismographe): it feels the Lava Golem within 48
- * blocks, once a second. Its three crystals light at 48, 32 and 16 blocks, in the golem's state's colour (amber asleep,
+ * v2.29.0 - the basalt seismograph (Alexandre's board 02, catalogue row sismographe): it feels the Lava Golem within 256 (v2.33.0; 48 before)
+ * blocks, once a second. Its three crystals light at 256, 128 and 64 blocks, in the golem's state's colour (amber asleep,
  * red awake, white-hot drilling through a wall); its needle says the same. Redstone: nothing without a golem, else 1 to
  * 15 with its nearness. A drilling golem comes first and rings the alarm; at rest it is silent. The portable
  * seismograph (a seismograph and a compass) tells it in hand every second, without redstone.
