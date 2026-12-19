@@ -24,6 +24,13 @@ public final class ValLife {
             if (baby) {
                 return "val_enfant_" + SKINS.get(skin);
             }
+            // v2.33.0 - the innkeepers have one model a skin; the musicians one an instrument (the outfit) and a look (the skin)
+            if (job == ValBrain.Job.AUBERGISTE) {
+                return "val_aubergiste_" + SKINS.get(skin);
+            }
+            if (job == ValBrain.Job.MUSICIEN) {
+                return "val_musicien_" + List.of("lyre", "flute", "tambour").get(outfit) + "_" + List.of("ilun", "rives", "veillee").get(skin);
+            }
             return (job == null ? "val_habitant" : job.id()) + "_" + suffix();
         }
 

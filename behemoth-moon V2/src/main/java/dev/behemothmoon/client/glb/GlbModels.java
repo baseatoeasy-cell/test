@@ -41,6 +41,7 @@ public final class GlbModels implements ResourceManagerReloadListener {
 
     @Override
     public void onResourceManagerReload(ResourceManager manager) {
+        JadeFx.clear();
         for (Optional<Loaded> loaded : cache.values()) {
             loaded.ifPresent(l -> {
                 for (ResourceLocation tex : l.textures) {

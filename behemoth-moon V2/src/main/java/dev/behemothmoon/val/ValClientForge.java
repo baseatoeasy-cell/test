@@ -45,6 +45,15 @@ public final class ValClientForge {
         }
     }
 
+    /** v2.33.0 - the musicians' parts start on their first note (each round). */
+    @SubscribeEvent
+    public static void music(net.minecraftforge.event.TickEvent.ClientTickEvent event) {
+        Minecraft mc = Minecraft.getInstance();
+        if (event.phase == net.minecraftforge.event.TickEvent.Phase.END && mc.level != null && !mc.isPaused()) {
+            ValDisplay.music(mc.level);
+        }
+    }
+
     private ValClientForge() {
     }
 }

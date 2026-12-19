@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " GG",
+    " SJ",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "J": {
+      "item": "minecraft:jukebox"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "S": {
+      "item": "behemothmoon:selenite_gem"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:phonographe_ilun",
+    "count": 1
+  }
+}

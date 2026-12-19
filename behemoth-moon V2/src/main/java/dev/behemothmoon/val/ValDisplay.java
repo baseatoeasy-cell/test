@@ -66,6 +66,51 @@ public final class ValDisplay {
         }
     }
 
+    /** v2.33.0 - the clip of a gesture kind: the trades' work (1, 2), the innkeeper's (10+), the musicians' (20+). */
+    static String clipOf(int kind) {
+        if (kind >= 10 && kind < 10 + ValInn.ALL.size()) {
+            return ValInn.ALL.get(kind - 10).clip();
+        }
+        return switch (kind) {
+            case 2 -> "peche";
+            case ValMusic.ACCORD -> "accord";
+            case ValMusic.PREPARER -> "preparer";
+            case ValMusic.JOUER -> "jouer";
+            case ValMusic.SALUER -> "saluer";
+            default -> "travail";
+        };
+    }
+
+    /** The clips that loop while the gesture lasts (tuning, playing). */
+    private static boolean loops(String key) {
+        return "jouer".equals(key) || "accord".equals(key);
+    }
+
+    /** v2.33.0 - the innkeepers' and musicians' models are already their full height (2 blocks). */
+    static float scale(ValBrain.Job job) {
+        return job == ValBrain.Job.AUBERGISTE || job == ValBrain.Job.MUSICIEN ? 1.0F : SCALE;
+    }
+
+    /** The music of the gesture being played (client): each musician's part, from the first note, each round. */
+    public static void music(net.minecraft.client.multiplayer.ClientLevel level) {
+        long now = level.getGameTime();
+        for (var e : GESTURES.entrySet()) {
+            Clip c = e.getValue();
+            if (c.kind != ValMusic.JOUER || now < c.start || now >= c.start + c.ticks) {
+                continue;
+            }
+            long into = (now - c.start) % ValMusic.PLAY;
+            if (into != 0 || !(level.getEntity(e.getKey()) instanceof Villager v) || ValCitizens.look(v) == null) {
+                continue;
+            }
+            String part = ValMusic.part(ValCitizens.look(v)).id();
+            Minecraft.getInstance().getSoundManager().play(new net.minecraft.client.resources.sounds.SimpleSoundInstance(
+                    dev.behemothmoon.BehemothMoon.id("val.musique." + part), net.minecraft.sounds.SoundSource.RECORDS, 1.0F, 1.0F,
+                    net.minecraft.util.RandomSource.create(), false, 0, net.minecraft.client.resources.sounds.SoundInstance.Attenuation.LINEAR,
+                    v.getX(), v.getY() + 1.0, v.getZ(), false));
+        }
+    }
+
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void pre(RenderLivingEvent.Pre<?, ?> event) {
         if (!(event.getEntity() instanceof Villager v)) {
@@ -115,7 +160,7 @@ public final class ValDisplay {
         float time;
         boolean sleeping = v.hasPose(Pose.SLEEPING) && v.getBedOrientation() != null;
         if (action != null && !sleeping) {
-            key = action.kind == 2 ? "peche" : "travail";
+            key = clipOf(action.kind);
             time = (float) Math.max(0, (t - action.start) / 20.0);
             if (Float.isFinite(action.yaw)) {
                 bodyYaw = action.yaw;
@@ -166,14 +211,15 @@ public final class ValDisplay {
         if (sleeping) {
             // as the game lays a villager: feet toward the bed's foot, the head on the pillow, face up
             Direction dir = v.getBedOrientation();
-            float back = (v.getEyeHeight(Pose.STANDING) - 0.1F) * 1.12F;
+            float back = (v.getEyeHeight(Pose.STANDING) - 0.1F) * 1.12F * scale(ValCitizens.job(v)) / SCALE;
             ps.translate(-dir.getStepX() * back, 0.1F, -dir.getStepZ() * back);
             ps.mulPose(Axis.YP.rotationDegrees(180.0F - dir.toYRot()));
             ps.mulPose(Axis.XP.rotationDegrees(-90.0F));
         } else {
             ps.mulPose(Axis.YP.rotationDegrees(-bodyYaw));
         }
-        ps.scale(SCALE, SCALE, SCALE);
+        float scale = scale(ValCitizens.job(v));
+        ps.scale(scale, scale, scale);
         ItemStack held = v.getMainHandItem();
         boolean showing = !held.isEmpty() && !sleeping && st.tool >= 0;
         GlbCreatureRenderer.draw(m, pose, ps, buffers, light, LivingEntityRenderer.getOverlayCoords(v, 0.0F), showing ? TOOL : java.util.Collections.emptySet());
@@ -196,7 +242,7 @@ public final class ValDisplay {
         if (clip.duration <= 0) {
             return 0;
         }
-        return "travail".equals(key) || "peche".equals(key) ? Math.min(time, clip.duration) : time % clip.duration;
+        return loops(key) || "marche".equals(key) || "repos".equals(key) ? time % clip.duration : Math.min(time, clip.duration);
     }
 
     /** The name tag the game would have drawn (a named Sélénien, looked at or always shown). */

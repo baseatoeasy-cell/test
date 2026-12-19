@@ -87,8 +87,15 @@ public final class LegionBrain {
     }
 
     static boolean foe(BehemoonCreature m, Entity e) {
+        // v2.33.0 - the Val's royal guards have their own friends and foes
+        if (RoyalGuard.is(m)) {
+            return RoyalGuard.foe(m, e);
+        }
         if (!(e instanceof LivingEntity l) || e == m || !l.isAlive() || legion(e)) {
             return false;
+        }
+        if (legion(m) && RoyalGuard.is(e)) {
+            return true; // the Legion fights the Val's guards on sight
         }
         if (e instanceof Player p) {
             if (TuskerLife.is(m) && TuskerLife.calmed(m)) {
@@ -153,10 +160,12 @@ public final class LegionBrain {
         return (float) m.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE);
     }
 
-    static void hurt(BehemoonCreature m, LivingEntity t, float dmg, double knock) {
-        if (t.hurt(m.damageSources().mobAttack(m), dmg) && knock > 0.0) {
+    static boolean hurt(BehemoonCreature m, LivingEntity t, float dmg, double knock) {
+        boolean hit = t.hurt(m.damageSources().mobAttack(m), dmg);
+        if (hit && knock > 0.0) {
             t.knockback(knock, m.getX() - t.getX(), m.getZ() - t.getZ());
         }
+        return hit;
     }
 
     /** The foes struck by one contact: within reach of the body's centre, in the arc ahead, not behind a wall. */
@@ -355,6 +364,9 @@ public final class LegionBrain {
         private Vec3 blinkTo;
         private long repath;
         private boolean frozen;
+        /** v2.33.0 - a blow of this attack landed; the rank in a series of blows (the royal guard's fists). */
+        private boolean landed;
+        private int rank;
 
         FightGoal(BehemoonCreature m) {
             this.m = m;
@@ -529,6 +541,17 @@ public final class LegionBrain {
                 if (w <= 0 || ranged && !sees) {
                     continue;
                 }
+                // v2.33.0 - room to leap (the royal guard's crash)
+                if (a.has("headroom")) {
+                    boolean room = true;
+                    for (int y = 1; y <= (int) f(a, "headroom", 3.0F) && room; y++) {
+                        BlockPos q = m.blockPosition().above((int) Math.ceil(m.getBbHeight()) - 1 + y);
+                        room = m.level().getBlockState(q).getCollisionShape(m.level(), q).isEmpty();
+                    }
+                    if (!room) {
+                        continue;
+                    }
+                }
                 if ((a.has("charge") || a.has("tusk_charge")) && !lane(t, a)) {
                     continue;
                 }
@@ -588,6 +611,8 @@ public final class LegionBrain {
 
         private void begin(JsonObject a, long now, LivingEntity t) {
             cur = a;
+            landed = false;
+            rank = 0;
             curClip = a.get("clip").getAsString();
             start = now;
             done.clear();
@@ -636,8 +661,14 @@ public final class LegionBrain {
                         if (TRACE && t != null) {
                             trace(m.baseSpecies().id + " strikes " + curClip + String.format(" with its foe at %.2f (dy %.2f)", m.distanceTo(t), t.getY() - m.getY()));
                         }
+                        boolean hitNow = false;
                         for (LivingEntity e : struck(m, f(h, "reach", 2.2F), f(h, "arc", 90.0F), yaw)) {
-                            hurt(m, e, attack(m) * f(h, "dmg", 1.0F), f(h, "knock", 0.4F));
+                            hitNow |= hurt(m, e, attack(m) * f(h, "dmg", 1.0F), f(h, "knock", 0.4F));
+                        }
+                        landed |= hitNow;
+                        // v2.33.0 - the sound of a blow that lands (the air's sound alone when it misses)
+                        if (hitNow && h.has("sound")) {
+                            m.playKind(h.get("sound").getAsString());
                         }
                     }
                 }
@@ -725,7 +756,30 @@ public final class LegionBrain {
                 if (blocked) {
                     m.stopActions();
                 }
+                JsonObject chain = cur.has("combo") && landed ? cur.getAsJsonObject("combo") : null;
+                String was = curClip;
                 end();
+                // v2.33.0 - a series of blows: after a blow that landed, maybe the next, on the same foe still close
+                if (chain != null && t != null && t.isAlive() && foe(m, t) && rank + 1 < (int) f(chain, "max", 3.0F)
+                        && m.distanceTo(t) <= f(chain, "within", 2.0F) && m.getSensing().hasLineOfSight(t)) {
+                    JsonArray odds = chain.getAsJsonArray("chance");
+                    float chance = odds.get(Math.min(rank, odds.size() - 1)).getAsFloat();
+                    if (m.getRandom().nextFloat() < chance) {
+                        List<JsonObject> next = new ArrayList<>();
+                        for (JsonElement e : chain.getAsJsonArray("next")) {
+                            JsonObject a = find(e.getAsString());
+                            if (a != null && !e.getAsString().equals(was) && m.distanceTo(t) <= a.getAsJsonArray("range").get(1).getAsFloat()) {
+                                next.add(a);
+                            }
+                        }
+                        if (!next.isEmpty()) {
+                            int r = rank + 1;
+                            begin(next.get(m.getRandom().nextInt(next.size())), now, t);
+                            rank = r;
+                            return;
+                        }
+                    }
+                }
             }
         }
 

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "behemothmoon:block/fourneau_auberge"
+    },
+    "facing=south": {
+      "model": "behemothmoon:block/fourneau_auberge"
+    },
+    "facing=east": {
+      "model": "behemothmoon:block/fourneau_auberge"
+    },
+    "facing=west": {
+      "model": "behemothmoon:block/fourneau_auberge"
+    }
+  }
+}

@@ -20,7 +20,7 @@ import java.util.function.Supplier;
 public final class BMNetwork {
 
     /** Bumped whenever a packet changes: client and server must run the same version of the mod. */
-    private static final String PROTOCOL = "15";
+    private static final String PROTOCOL = "16";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             BehemothMoon.id("main"), () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
 
@@ -56,6 +56,7 @@ public final class BMNetwork {
                 Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(13, VeshFlapFx.class, (m, b) -> b.writeVarInt(m.entityId()), b -> new VeshFlapFx(b.readVarInt()), VeshFlapFx::handle,
                 Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        dev.behemothmoon.val.PhonoOrdre.enregistrer(CHANNEL, 15); // v2.33.0 - the phonograph's buttons
         CHANNEL.registerMessage(14, ValGestureFx.class, ValGestureFx::encode, ValGestureFx::decode, ValGestureFx::handle,
                 Optional.of(NetworkDirection.PLAY_TO_CLIENT));
     }

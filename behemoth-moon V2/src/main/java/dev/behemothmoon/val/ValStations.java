@@ -56,7 +56,10 @@ public final class ValStations {
             new Desk(ValBrain.Job.VEILLEUR, "borne_tanieres", false, 0.15, 0.85, new Box(3, 0, 4, 13, 15, 12)),
             new Desk(ValBrain.Job.SOIGNEUR, "vasque_frondes", false, -0.35, 0.8, new Box(2, 0, 2, 14, 11, 14)),
             new Desk(ValBrain.Job.INTENDANT, "pupitre_departs", false, -0.225, 0.75, new Box(1, 0, 1, 15, 13, 15)),
-            new Desk(ValBrain.Job.ASTRONOME, "cadran_ilun", false, 0.15, 0.9, new Box(2, 0, 3, 14, 14, 13)));
+            new Desk(ValBrain.Job.ASTRONOME, "cadran_ilun", false, 0.15, 0.9, new Box(2, 0, 3, 14, 14, 13)),
+            // v2.33.0 - the inn's counter and the musicians' stool (ValInnBlocks)
+            new Desk(ValBrain.Job.AUBERGISTE, "comptoir_auberge", true, 0.0, 0.970625, new Box(0, 0, 0, 16, 16, 16)),
+            new Desk(ValBrain.Job.MUSICIEN, "tabouret_val", true, 0.0, 0.0, new Box(2.5, 0, 2.5, 13.5, 9, 13.5)));
 
     public static Desk get(ValBrain.Job job) {
         return ALL.get(job.ordinal());

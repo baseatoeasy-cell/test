@@ -72,6 +72,9 @@ public final class ModCreatures {
         EGGS.put("roussette_des_fumerolles", new int[]{0x3A2E2A, 0xE0A050});
         EGGS.put("gecko_des_lianes", new int[]{0xB0221A, 0xE8C080});
         EGGS.put("queue_de_gecko", new int[]{0xB0221A, 0x6E1A14});
+        // v2.33.0 - the Val's royal guards (jade and turquoise)
+        EGGS.put("gardien_espadon", new int[]{0xE8E2D0, 0x2FB89A});
+        EGGS.put("gardien_gantelets", new int[]{0xE8E2D0, 0x3FD8E0});
     }
 
     public static final Map<String, RegistryObject<EntityType<BehemoonCreature>>> TYPES = new LinkedHashMap<>();

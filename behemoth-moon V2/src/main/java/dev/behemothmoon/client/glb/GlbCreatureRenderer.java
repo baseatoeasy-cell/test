@@ -164,6 +164,10 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
             }
         }
         draw(model, pose, poseStack, buffers, light, overlay, hidden);
+        // v2.33.0 - the royal guards' jade trails, in the model's own frame
+        if (species.behavior.has("jfx") && entity.deathTime == 0) {
+            JadeFx.draw(species.behavior.getAsJsonObject("jfx"), clip, st.phase, poseStack, buffers);
+        }
         // v2.28.0 (Alexandre: the sheet asks for its shadow on the ground, of its own shape) - a great flyer in the air
         // casts the shape of its body and wings on the ground under it, fainter the higher it flies
         if (species.behavior.has("ground_shadow") && entity.level() != null) { // (the client does not know "airborne": by its height)

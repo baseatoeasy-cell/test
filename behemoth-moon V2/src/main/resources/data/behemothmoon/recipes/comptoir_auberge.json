@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " B ",
+    "PPP",
+    "PGP"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:bell"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "G": {
+      "item": "behemothmoon:selenite_gem"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:comptoir_auberge",
+    "count": 1
+  }
+}

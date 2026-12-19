@@ -61,6 +61,21 @@ public final class ValWork {
         ServerLevel level = (ServerLevel) v.level();
         long now = level.getGameTime();
         Brain<Villager> b = v.getBrain();
+        // v2.33.0 - the innkeeper and the musicians have their own rounds
+        if (job == ValBrain.Job.AUBERGISTE || job == ValBrain.Job.MUSICIEN) {
+            boolean round = false;
+            Optional<Long> last = b.getMemory(MemoryModuleType.LAST_WORKED_AT_POI);
+            if (last.isPresent()) {
+                Long seen = SEEN.put(v, last.get());
+                round = !last.get().equals(seen) && now - last.get() <= 2;
+            }
+            if (job == ValBrain.Job.AUBERGISTE) {
+                ValInn.tick(v, level, now, round);
+            } else {
+                ValMusic.tick(v, level, now, round);
+            }
+            return;
+        }
         Gesture g = RUN.get(v);
         if (g == null) {
             Optional<Long> last = b.getMemory(MemoryModuleType.LAST_WORKED_AT_POI);

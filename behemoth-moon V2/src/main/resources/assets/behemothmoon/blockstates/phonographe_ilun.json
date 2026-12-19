@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "behemothmoon:block/phonographe_ilun"
+    },
+    "facing=south": {
+      "model": "behemothmoon:block/phonographe_ilun"
+    },
+    "facing=east": {
+      "model": "behemothmoon:block/phonographe_ilun"
+    },
+    "facing=west": {
+      "model": "behemothmoon:block/phonographe_ilun"
+    }
+  }
+}

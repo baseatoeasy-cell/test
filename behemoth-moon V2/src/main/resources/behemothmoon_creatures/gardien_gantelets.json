@@ -1,0 +1,259 @@
+{
+  "width": 0.9,
+  "height": 2.5,
+  "health": 180,
+  "speed": 0.3,
+  "attack": 14,
+  "armor": 14,
+  "toughness": 4,
+  "knockback_resistance": 0.6,
+  "xp": [
+    5,
+    5
+  ],
+  "category": "creature",
+  "idle": "repos",
+  "walk": "marche",
+  "walk_speed": 1.625,
+  "run": "course",
+  "run_speed": 4.3636,
+  "behavior": {
+    "guard": true,
+    "detect": 20,
+    "attacks": [
+      {
+        "clip": "direct",
+        "range": [
+          0,
+          1.97
+        ],
+        "weight": 5,
+        "cooldown": 0,
+        "combo": {
+          "next": [
+            "direct",
+            "crochet",
+            "uppercut"
+          ],
+          "chance": [
+            0.72,
+            0.45
+          ],
+          "max": 3,
+          "within": 1.97
+        },
+        "hits": [
+          {
+            "t": 0.374,
+            "dmg": 0.8,
+            "reach": 1.62,
+            "arc": 70,
+            "knock": 0.15,
+            "sound": "direct"
+          }
+        ]
+      },
+      {
+        "clip": "crochet",
+        "range": [
+          0,
+          1.79
+        ],
+        "weight": 4,
+        "cooldown": 0,
+        "combo": {
+          "next": [
+            "direct",
+            "crochet",
+            "uppercut"
+          ],
+          "chance": [
+            0.72,
+            0.45
+          ],
+          "max": 3,
+          "within": 1.97
+        },
+        "hits": [
+          {
+            "t": 0.486,
+            "dmg": 0.9,
+            "reach": 1.44,
+            "arc": 110,
+            "knock": 0.2,
+            "sound": "crochet"
+          }
+        ]
+      },
+      {
+        "clip": "uppercut",
+        "range": [
+          0,
+          1.61
+        ],
+        "weight": 4,
+        "cooldown": 0,
+        "combo": {
+          "next": [
+            "direct",
+            "crochet",
+            "uppercut"
+          ],
+          "chance": [
+            0.72,
+            0.45
+          ],
+          "max": 3,
+          "within": 1.97
+        },
+        "hits": [
+          {
+            "t": 0.582,
+            "dmg": 1.1,
+            "reach": 1.26,
+            "arc": 70,
+            "knock": 0.35,
+            "sound": "uppercut"
+          }
+        ]
+      },
+      {
+        "clip": "expulsion",
+        "range": [
+          0,
+          2.11
+        ],
+        "weight": 2,
+        "cooldown": 71,
+        "hits": [
+          {
+            "t": 0.9,
+            "dmg": 1.2,
+            "reach": 1.76,
+            "arc": 70,
+            "knock": 0.79,
+            "sound": "expulsion"
+          }
+        ]
+      },
+      {
+        "clip": "fracas",
+        "range": [
+          0,
+          1.9
+        ],
+        "weight": 2,
+        "cooldown": 108,
+        "headroom": 3,
+        "shake": {
+          "t": 1.322,
+          "radius": 10,
+          "strength": 1.2,
+          "ticks": 8
+        },
+        "hits": [
+          {
+            "t": 1.322,
+            "dmg": 1.6,
+            "reach": 2.8,
+            "arc": 360,
+            "knock": 0.5
+          }
+        ]
+      }
+    ],
+    "jfx": {
+      "direct": "behemothmoon:fx/garde_royale/direct.jfx",
+      "crochet": "behemothmoon:fx/garde_royale/crochet.jfx",
+      "uppercut": "behemothmoon:fx/garde_royale/uppercut.jfx",
+      "expulsion": "behemothmoon:fx/garde_royale/expulsion.jfx",
+      "fracas": "behemothmoon:fx/garde_royale/fracas.jfx"
+    }
+  },
+  "sheet": "Gardien royal aux gantelets (lot V5): test values - 180 HP, armour 14, attack 14; 1-3 blows (72 % then 45 %), kick 0.79/0.42 every 120 ticks, crash every 160",
+  "model": "gardien_gantelets",
+  "clips": {
+    "repos": 5.0,
+    "marche": 1.2,
+    "course": 0.733333,
+    "direct": 0.85,
+    "crochet": 1.05,
+    "uppercut": 1.5,
+    "expulsion": 2.45,
+    "fracas": 2.6
+  },
+  "sounds": {
+    "events": {
+      "step": "behemothmoon:creature.gardien_gantelets.step",
+      "run_step": "behemothmoon:creature.gardien_gantelets.run_step",
+      "ambient": "behemothmoon:creature.gardien_gantelets.ambient",
+      "air_gauche": "behemothmoon:creature.gardien_gantelets.air_gauche",
+      "air_droit": "behemothmoon:creature.gardien_gantelets.air_droit",
+      "direct": "behemothmoon:creature.gardien_gantelets.direct",
+      "crochet": "behemothmoon:creature.gardien_gantelets.crochet",
+      "uppercut": "behemothmoon:creature.gardien_gantelets.uppercut",
+      "montee": "behemothmoon:creature.gardien_gantelets.montee",
+      "reception": "behemothmoon:creature.gardien_gantelets.reception",
+      "charge_pied": "behemothmoon:creature.gardien_gantelets.charge_pied",
+      "poussee": "behemothmoon:creature.gardien_gantelets.poussee",
+      "expulsion": "behemothmoon:creature.gardien_gantelets.expulsion",
+      "chute": "behemothmoon:creature.gardien_gantelets.chute",
+      "fracas": "behemothmoon:creature.gardien_gantelets.fracas",
+      "hurt": "behemothmoon:creature.gardien_gantelets.hurt",
+      "death": "behemothmoon:creature.gardien_gantelets.death"
+    },
+    "clips": {
+      "direct": [
+        [
+          0.238,
+          "air_gauche"
+        ]
+      ],
+      "crochet": [
+        [
+          0.323,
+          "air_droit"
+        ]
+      ],
+      "uppercut": [
+        [
+          0.388,
+          "montee"
+        ],
+        [
+          0.917,
+          "reception"
+        ]
+      ],
+      "expulsion": [
+        [
+          0.357,
+          "charge_pied"
+        ],
+        [
+          0.685,
+          "poussee"
+        ],
+        [
+          1.566,
+          "reception"
+        ]
+      ],
+      "fracas": [
+        [
+          0.286,
+          "montee"
+        ],
+        [
+          0.998,
+          "chute"
+        ],
+        [
+          1.322,
+          "fracas"
+        ]
+      ]
+    },
+    "interval": 400
+  }
+}

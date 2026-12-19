@@ -19,6 +19,7 @@ import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -44,8 +45,7 @@ public final class VeshClient {
     static final ResourceLocation SHIELD_GLOW = BehemothMoon.id("textures/entity/vesh_shield_glow.png");
     static final ResourceLocation WINGS = BehemothMoon.id("textures/entity/vesh_wings.png");
     static final ResourceLocation WINGS_GLOW = BehemothMoon.id("textures/entity/vesh_wings_glow.png");
-    /** v2.32.0 - the wings' own model layer, and when each entity last beat its wings (client game time). */
-    public static final net.minecraft.client.model.geom.ModelLayerLocation WINGS_LAYER = new net.minecraft.client.model.geom.ModelLayerLocation(BehemothMoon.id("vesh_wings"), "main");
+    /** When each entity last beat its wings (client game time). */
     static final java.util.Map<Integer, Long> FLAPS = new java.util.HashMap<>();
     private static ShieldRenderer shield;
     private static boolean jumpWasDown;
@@ -79,11 +79,6 @@ public final class VeshClient {
             }
         });
         MinecraftForge.EVENT_BUS.addListener(VeshClient::clientTick);
-    }
-
-    @SubscribeEvent
-    public static void layerDefs(EntityRenderersEvent.RegisterLayerDefinitions e) {
-        e.registerLayerDefinition(WINGS_LAYER, dev.behemothmoon.client.model.VeshWingsLayers::create);
     }
 
     /** A wing beat seen (the server tells every player around). */
@@ -151,11 +146,8 @@ public final class VeshClient {
     }
 
     static final class Wings<T extends LivingEntity, M extends EntityModel<T>> extends RenderLayer<T, M> {
-        private final dev.behemothmoon.client.model.VeshWingsModel<T> model;
-
         Wings(RenderLayerParent<T, M> parent, EntityModelSet models) {
             super(parent);
-            model = new dev.behemothmoon.client.model.VeshWingsModel<>(models.bakeLayer(WINGS_LAYER));
         }
 
         @Override
@@ -166,29 +158,28 @@ public final class VeshClient {
                 return;
             }
             // spread while gliding (8 ticks to open), one beat over 12 ticks after a wing beat
-            model.spread = entity.isFallFlying() ? Math.min(1.0F, (entity.getFallFlyingTicks() + pt) / 8.0F) : 0.0F;
+            float spread = entity.isFallFlying() ? Math.min(1.0F, (entity.getFallFlyingTicks() + pt) / 8.0F) : 0.0F;
             Long at = FLAPS.get(entity.getId());
             float since = at == null ? 99 : (entity.level().getGameTime() - at) + pt;
             // an armour stand named "deploy" or "beat" shows the wings open, or beating (for screenshots and display)
             if (entity instanceof net.minecraft.world.entity.decoration.ArmorStand && entity.hasCustomName()) {
                 String n = entity.getCustomName().getString();
                 if (n.equals("deploy") || n.equals("beat")) {
-                    model.spread = 1.0F;
+                    spread = 1.0F;
                 }
                 if (n.equals("beat")) {
                     since = (age % 24);
                 }
             }
-            model.flap = since < 12 ? since / 12.0F : -1;
+            // v2.33.0 - a beat: a full down stroke, then the up stroke (14 ticks)
+            float beat = since < 14 ? Mth.sin(since / 14.0F * Mth.TWO_PI) : 0;
             ps.pushPose();
             if (getParentModel() instanceof net.minecraft.client.model.HumanoidModel<?> h) {
                 h.body.translateAndRotate(ps); // follows the body (crouching, swimming)
             }
-            ps.translate(0.0F, 0.0F, 0.0F);
-            model.setupAnim(entity, limbSwing, limbSwingAmount, age, yaw, pitch);
-            var vc = ItemRenderer.getArmorFoilBuffer(buffers, RenderType.armorCutoutNoCull(WINGS), false, s.hasFoil());
-            model.renderToBuffer(ps, vc, light, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
-            model.renderToBuffer(ps, buffers.getBuffer(RenderType.eyes(WINGS_GLOW)), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
+            var vc = ItemRenderer.getArmorFoilBuffer(buffers, RenderType.entityCutoutNoCull(WINGS), false, s.hasFoil());
+            dev.behemothmoon.client.model.VeshWingsMesh.render(ps, vc, light, OverlayTexture.NO_OVERLAY, spread, beat, age);
+            dev.behemothmoon.client.model.VeshWingsMesh.render(ps, buffers.getBuffer(RenderType.eyes(WINGS_GLOW)), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, spread, beat, age);
             ps.popPose();
         }
     }

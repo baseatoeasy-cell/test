@@ -178,6 +178,40 @@ KINDS = {
     },
     # v2.25.0 - lot 4a: the Scarlet Legion's army. Armoured soldiers growl low (a piglin brute pitched down), their steel
     # rings; Korvath's beasts roar; Ysmera's mages speak like the illagers' casters, lower.
+    # v2.33.0 - the Val's royal guards (ChatGPT's lot V5: their own files, the gains of combat.json)
+    "gardien_espadon": {
+        "step": ("Pas du gardien", "Guardian's steps", own(*[f"creature/garde_royale/espadon_marche_{i}" for i in range(1, 5)], volume=0.6)),
+        "run_step": ("Course du gardien", "Guardian runs", own(*[f"creature/garde_royale/espadon_course_{i}" for i in range(1, 5)], volume=0.7)),
+        "ambient": ("Armure du gardien", "Guardian's armour", ev("item.armor.equip_chain", 0.35, 0.8)),
+        "sceau": ("Le gardien prend sa garde", "Guardian takes his guard", own("creature/garde_royale/sceau", volume=0.46)),
+        "taille_1": ("Taille d'espadon", "Greatsword cut", own("creature/garde_royale/taille_1", volume=0.84)),
+        "taille_2": ("Revers d'espadon", "Greatsword backhand", own("creature/garde_royale/taille_2", volume=0.74)),
+        "taille_3": ("Coupe d'espadon", "Greatsword sweep", own("creature/garde_royale/taille_3", volume=0.93)),
+        "reprise": ("Retour en garde", "Back on guard", own("creature/garde_royale/reprise", volume=0.45)),
+        "levee": ("L'espadon se lève", "Greatsword raised", own("creature/garde_royale/levee", volume=0.47)),
+        "eclat": ("Éclat de jade", "Jade burst", own("creature/garde_royale/eclat", volume=0.95)),
+        "hurt": ("Gardien blessé", "Guardian hurts", ev("entity.player.hurt", 0.9, 0.8)),
+        "death": ("Gardien tombe", "Guardian falls", ev("entity.player.death", 1.0, 0.8)),
+    },
+    "gardien_gantelets": {
+        "step": ("Pas du gardien", "Guardian's steps", own(*[f"creature/garde_royale/gantelets_marche_{i}" for i in range(1, 5)], volume=0.6)),
+        "run_step": ("Course du gardien", "Guardian runs", own(*[f"creature/garde_royale/gantelets_course_{i}" for i in range(1, 5)], volume=0.7)),
+        "ambient": ("Armure du gardien", "Guardian's armour", ev("item.armor.equip_chain", 0.35, 0.85)),
+        "air_gauche": ("Poing fend l'air", "Fist cuts the air", own("creature/garde_royale/air_gauche", volume=0.56)),
+        "air_droit": ("Poing fend l'air", "Fist cuts the air", own("creature/garde_royale/air_droit", volume=0.63)),
+        "direct": ("Direct du gardien", "Guardian's jab", own("creature/garde_royale/direct", volume=0.61)),
+        "crochet": ("Crochet du gardien", "Guardian's hook", own("creature/garde_royale/crochet", volume=0.71)),
+        "uppercut": ("Uppercut du gardien", "Guardian's uppercut", own("creature/garde_royale/uppercut", volume=0.87)),
+        "montee": ("Le gardien s'élance", "Guardian springs up", own("creature/garde_royale/montee", volume=0.64)),
+        "reception": ("Le gardien retombe", "Guardian lands", own("creature/garde_royale/reception", volume=0.5)),
+        "charge_pied": ("Le gardien arme son pied", "Guardian winds up a kick", own("creature/garde_royale/charge_pied", volume=0.33)),
+        "poussee": ("Poussée du gardien", "Guardian's push", own("creature/garde_royale/poussee", volume=0.69)),
+        "expulsion": ("Coup de pied expulsé", "Kick throws back", own("creature/garde_royale/expulsion", volume=1.0)),
+        "chute": ("Le gardien plonge", "Guardian dives", own("creature/garde_royale/chute", volume=0.77)),
+        "fracas": ("Fracas de jade", "Jade crash", own("creature/garde_royale/fracas", volume=0.99)),
+        "hurt": ("Gardien blessé", "Guardian hurts", ev("entity.player.hurt", 0.9, 0.85)),
+        "death": ("Gardien tombe", "Guardian falls", ev("entity.player.death", 1.0, 0.85)),
+    },
     "legionnaire_de_ligne": {
         "ambient": ("Légionnaire grogne", "Legionnaire growls", ev("entity.piglin_brute.ambient", 0.7, 0.7)),
         "swing": ("Lame de Légionnaire", "Legionnaire's blade", ev("entity.player.attack.sweep", 0.9, 0.85)),
@@ -441,6 +475,12 @@ CLIPS = {
     "sautefaille_du_croissant": {"alerte": [(0.1, "alert")], "broute": [(0.9, "eat"), (2.1, "eat")], "saut-faille": [(0.0, "leap")],
                                  "reception": [(0.05, "land")]},
     # v2.25.0 - the Legion (times in the clips as played, after the importer's retiming)
+    # v2.33.0 - the royal guards (the blows' own sounds play when they land: the "sound" of their hits)
+    "gardien_espadon": {"triple_taille": [(0.224, "sceau"), (1.755, "taille_1"), (2.239, "taille_2"), (3.32, "taille_3"), (4.33, "reprise")],
+                        "fendant": [(0.283, "levee"), (0.955, "taille_3"), (1.223, "eclat")]},
+    "gardien_gantelets": {"direct": [(0.238, "air_gauche")], "crochet": [(0.323, "air_droit")], "uppercut": [(0.388, "montee"), (0.917, "reception")],
+                          "expulsion": [(0.357, "charge_pied"), (0.685, "poussee"), (1.566, "reception")],
+                          "fracas": [(0.286, "montee"), (0.998, "chute"), (1.322, "fracas")]},
     "legionnaire_de_ligne": {"taille": [(0.52, "swing")], "coup_ecu": [(0.45, "bash")], "riposte": [(0.36, "swing")], "chute": [(1.42, "fall")]},
     "briseur_ecarlate": {"taille_courte": [(0.6, "swing")], "frappe_chargee": [(0.4, "roar"), (1.32, "heavy")],
                          "double_frappe": [(0.82, "swing"), (1.88, "swing")], "tourbillon_360": [(0.72, "swing"), (1.2, "swing"), (1.7, "swing")],
@@ -502,6 +542,7 @@ INTERVAL = {"valcorne": 320, "lynx_du_val": 900, "dragon_de_jade": 600, "plieur_
             "fauchecendre": 600, "tarantule_des_failles": 700, "prionosuchus_des_greves": 700, "mosasaure_des_gouffres": 500, "charognard_ecarlate": 500,
             "detritivore_volcanique": 900, "drake_de_vesh": 500, "lava_golem": 400, "roussette_des_fumerolles": 900, "gecko_des_lianes": 900}
 
+INTERVAL_GUARDS = {"gardien_espadon": 400, "gardien_gantelets": 400}
 # v2.21.0: no more sounds of the Vale itself (Alexandre: only the animals); the jade bell and the echo beacon
 AMBIENT = {
     "echo.clochette": ("La clochette de jade tinte", "Jade bell rings", own("item/clochette_jade", volume=1.0, att=32)),
@@ -521,7 +562,7 @@ def sounds_for(sid):
         return None
     return {"events": {k: f"{MOD}:{event(sid, k)}" for k in KINDS[sid]},
             "clips": {c: [[t, k] for t, k in ev] for c, ev in CLIPS.get(sid, {}).items()},
-            "interval": INTERVAL.get(sid, 240)}
+            "interval": INTERVAL_GUARDS.get(sid, INTERVAL.get(sid, 240))}
 
 
 def main():

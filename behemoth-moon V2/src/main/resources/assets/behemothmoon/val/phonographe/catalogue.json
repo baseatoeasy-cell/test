@@ -1,0 +1,30 @@
+[
+  {
+    "id": "rives_ilun",
+    "titre": "Les rives d’Ilun",
+    "artiste": "Trio du Val",
+    "duree_ms": 14400,
+    "pochette": "jade"
+  },
+  {
+    "id": "ronde_lanternes",
+    "titre": "Ronde des lanternes",
+    "artiste": "Danse de l’auberge",
+    "duree_ms": 24000,
+    "pochette": "ambre"
+  },
+  {
+    "id": "sous_les_saules",
+    "titre": "Sous les saules",
+    "artiste": "Lyre et flûte",
+    "duree_ms": 28800,
+    "pochette": "feuille"
+  },
+  {
+    "id": "veille_kaelun",
+    "titre": "Veille de Kaelun",
+    "artiste": "Cordes et carillon",
+    "duree_ms": 32000,
+    "pochette": "amethyste"
+  }
+]

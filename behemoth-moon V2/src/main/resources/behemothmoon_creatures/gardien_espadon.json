@@ -1,0 +1,144 @@
+{
+  "width": 0.9,
+  "height": 2.6,
+  "health": 180,
+  "speed": 0.3,
+  "attack": 14,
+  "armor": 14,
+  "toughness": 4,
+  "knockback_resistance": 0.6,
+  "xp": [
+    5,
+    5
+  ],
+  "category": "creature",
+  "idle": "repos",
+  "walk": "marche",
+  "walk_speed": 1.625,
+  "run": "course",
+  "run_speed": 4.3636,
+  "behavior": {
+    "guard": true,
+    "detect": 20,
+    "attacks": [
+      {
+        "clip": "triple_taille",
+        "range": [
+          0,
+          3.2
+        ],
+        "weight": 3,
+        "cooldown": 40,
+        "crowd": 3,
+        "hits": [
+          {
+            "t": 1.919,
+            "dmg": 0.9,
+            "reach": 3.0,
+            "arc": 150
+          },
+          {
+            "t": 2.41,
+            "dmg": 0.9,
+            "reach": 3.0,
+            "arc": 150
+          },
+          {
+            "t": 3.529,
+            "dmg": 1.3,
+            "reach": 3.2,
+            "arc": 240,
+            "knock": 0.6
+          }
+        ]
+      },
+      {
+        "clip": "fendant",
+        "range": [
+          0,
+          3.4
+        ],
+        "weight": 2,
+        "cooldown": 30,
+        "hits": [
+          {
+            "t": 1.223,
+            "dmg": 2.2,
+            "reach": 3.4,
+            "arc": 60,
+            "knock": 0.5
+          }
+        ]
+      }
+    ],
+    "jfx": {
+      "course": "behemothmoon:fx/garde_royale/course.jfx",
+      "triple_taille": "behemothmoon:fx/garde_royale/triple_taille.jfx",
+      "fendant": "behemothmoon:fx/garde_royale/fendant.jfx"
+    }
+  },
+  "sheet": "Gardien royal a l'espadon (lot V5): test values - 180 HP, armour 14, attack 14; triple cut 3 contacts 1.919/2.41/3.529 s, overhead cut 1.223 s",
+  "model": "gardien_espadon",
+  "clips": {
+    "repos": 5.0,
+    "marche": 1.2,
+    "course": 0.733333,
+    "triple_taille": 5.566667,
+    "fendant": 2.4
+  },
+  "sounds": {
+    "events": {
+      "step": "behemothmoon:creature.gardien_espadon.step",
+      "run_step": "behemothmoon:creature.gardien_espadon.run_step",
+      "ambient": "behemothmoon:creature.gardien_espadon.ambient",
+      "sceau": "behemothmoon:creature.gardien_espadon.sceau",
+      "taille_1": "behemothmoon:creature.gardien_espadon.taille_1",
+      "taille_2": "behemothmoon:creature.gardien_espadon.taille_2",
+      "taille_3": "behemothmoon:creature.gardien_espadon.taille_3",
+      "reprise": "behemothmoon:creature.gardien_espadon.reprise",
+      "levee": "behemothmoon:creature.gardien_espadon.levee",
+      "eclat": "behemothmoon:creature.gardien_espadon.eclat",
+      "hurt": "behemothmoon:creature.gardien_espadon.hurt",
+      "death": "behemothmoon:creature.gardien_espadon.death"
+    },
+    "clips": {
+      "triple_taille": [
+        [
+          0.224,
+          "sceau"
+        ],
+        [
+          1.755,
+          "taille_1"
+        ],
+        [
+          2.239,
+          "taille_2"
+        ],
+        [
+          3.32,
+          "taille_3"
+        ],
+        [
+          4.33,
+          "reprise"
+        ]
+      ],
+      "fendant": [
+        [
+          0.283,
+          "levee"
+        ],
+        [
+          0.955,
+          "taille_3"
+        ],
+        [
+          1.223,
+          "eclat"
+        ]
+      ]
+    },
+    "interval": 400
+  }
+}

@@ -111,6 +111,10 @@ public final class CreatureBrain {
         if (beh.has("legion")) {
             LegionBrain.install(m, goals, targets);
         }
+        // v2.33.0 - the Val's royal guards
+        if (beh.has("guard")) {
+            RoyalGuard.install(m, goals, targets);
+        }
         // v2.25.1 - the scarlet region's wildlife
         if (beh.has("predator") || beh.has("shore") || beh.has("scavenger") || beh.has("detritivore") || beh.has("roost") || beh.has("gecko")
                 || beh.has("decoy") || beh.has("drake")) {
@@ -125,7 +129,7 @@ public final class CreatureBrain {
         }
         goals.addGoal(6, new ActionGoal(m));
         if (!"hover".equals(move) && !"moth".equals(move) && !"perch".equals(move) && !"fixed".equals(move) && !beh.has("vigil") && !beh.has("patrol")
-                && !beh.has("drake") && !beh.has("golem")) {
+                && !beh.has("drake") && !beh.has("golem") && !beh.has("guard")) {
             goals.addGoal(7, new WanderGoal(m));
         }
         if (!"swim".equals(move) && !"hover".equals(move) && !"moth".equals(move) && !"fixed".equals(move)) {

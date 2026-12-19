@@ -142,6 +142,29 @@ public final class ValPrices {
                 new Deal("val_astronome_08",4,new Stack("behemothmoon:behemoth_ingot",1),new Stack("behemothmoon:blank_lunar_seal",1),new Stack("behemothmoon:seal_harvest_moon",1),null,3,20),
                 new Deal("val_astronome_09",5,new Stack("behemothmoon:behemoth_ingot",2),new Stack("behemothmoon:blank_lunar_seal",1),new Stack("behemothmoon:seal_blue_moon",1),null,2,0),
                 new Deal("val_astronome_10",5,new Stack("behemothmoon:behemoth_ingot",4),new Stack("behemothmoon:lumen_crystal",8),new Stack("behemothmoon:oculaire_ilun",1),null,1,0));
+            // v2.33.0 - the inn and the music (Alexandre: "tu les fais")
+            case AUBERGISTE -> List.of(
+                new Deal("val_aubergiste_01",1,new Stack("behemothmoon:orge_ilun",12),null,new Stack("behemothmoon:boisson_orge_mousseuse",3),null,12,2),
+                new Deal("val_aubergiste_02",1,new Stack("behemothmoon:navet_nacre",10),null,new Stack("behemothmoon:navet_nacre_roti",6),null,12,2),
+                new Deal("val_aubergiste_03",2,new Stack("behemothmoon:viande_valcorne_crue",8),null,new Stack("behemothmoon:viande_valcorne_cuite",8),null,8,6),
+                new Deal("val_aubergiste_04",2,new Stack("behemothmoon:jade_planks",12),null,new Stack("behemothmoon:table_auberge",1),null,8,8),
+                new Deal("val_aubergiste_05",3,new Stack("behemothmoon:feve_treille",10),new Stack("behemothmoon:pain_ilun",2),new Stack("behemothmoon:ragout_treille",3),null,8,10),
+                new Deal("val_aubergiste_06",3,new Stack("behemothmoon:jade_log",6),new Stack("behemothmoon:selenite_gem",2),new Stack("behemothmoon:tireuse_auberge",1),null,4,12),
+                new Deal("val_aubergiste_07",4,new Stack("behemothmoon:orge_ilun",32),new Stack("minecraft:netherite_ingot",1),new Stack("behemothmoon:behemoth_ingot",1),null,1,20),
+                new Deal("val_aubergiste_08",4,new Stack("behemothmoon:behemoth_ingot",1),new Stack("behemothmoon:pain_ilun",8),new Stack("behemothmoon:ration_des_iles",8),null,3,20),
+                new Deal("val_aubergiste_09",5,new Stack("behemothmoon:behemoth_ingot",2),new Stack("behemothmoon:boisson_orge_mousseuse",4),new Stack("farmersdelight:cooking_pot",1),new Stack("behemothmoon:fourneau_auberge",1),2,0),
+                new Deal("val_aubergiste_10",5,new Stack("behemothmoon:behemoth_ingot",2),new Stack("behemothmoon:selenite_gem",6),new Stack("behemothmoon:phonographe_ilun",1),null,1,0));
+            case MUSICIEN -> List.of(
+                new Deal("val_musicien_01",1,new Stack("minecraft:string",12),null,new Stack("minecraft:note_block",1),null,12,2),
+                new Deal("val_musicien_02",1,new Stack("behemothmoon:jade_planks",12),null,new Stack("behemothmoon:tabouret_val",1),null,12,2),
+                new Deal("val_musicien_03",2,new Stack("behemothmoon:selenite_gem",4),null,new Stack("minecraft:music_disc_cat",1),null,4,6),
+                new Deal("val_musicien_04",2,new Stack("behemothmoon:selenite_gem",4),null,new Stack("minecraft:music_disc_blocks",1),null,4,8),
+                new Deal("val_musicien_05",3,new Stack("behemothmoon:selenite_gem",6),new Stack("minecraft:string",8),new Stack("minecraft:music_disc_mall",1),null,4,10),
+                new Deal("val_musicien_06",3,new Stack("behemothmoon:selenite_gem",6),null,new Stack("minecraft:music_disc_mellohi",1),null,4,12),
+                new Deal("val_musicien_07",4,new Stack("minecraft:string",32),new Stack("minecraft:netherite_ingot",1),new Stack("behemothmoon:behemoth_ingot",1),null,1,20),
+                new Deal("val_musicien_08",4,new Stack("behemothmoon:behemoth_ingot",1),new Stack("behemothmoon:selenite_gem",4),new Stack("minecraft:music_disc_pigstep",1),null,2,20),
+                new Deal("val_musicien_09",5,new Stack("behemothmoon:behemoth_ingot",2),new Stack("behemothmoon:selenite_gem",8),new Stack("minecraft:music_disc_otherside",1),null,2,0),
+                new Deal("val_musicien_10",5,new Stack("behemothmoon:behemoth_ingot",3),null,new Stack("minecraft:music_disc_relic",1),null,1,0));
         };
     }
 }

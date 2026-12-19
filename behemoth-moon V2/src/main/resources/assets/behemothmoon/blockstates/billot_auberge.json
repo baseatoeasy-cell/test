@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "behemothmoon:block/billot_auberge"
+    },
+    "facing=south": {
+      "model": "behemothmoon:block/billot_auberge"
+    },
+    "facing=east": {
+      "model": "behemothmoon:block/billot_auberge"
+    },
+    "facing=west": {
+      "model": "behemothmoon:block/billot_auberge"
+    }
+  }
+}

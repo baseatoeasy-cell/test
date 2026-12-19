@@ -696,6 +696,10 @@ public class BehemoonCreature extends PathfinderMob {
     @Override
     protected void playStepSound(net.minecraft.core.BlockPos pos, net.minecraft.world.level.block.state.BlockState state) {
         net.minecraft.sounds.SoundEvent e = isInWater() && sound("wade") != null ? sound("wade") : sound("step");
+        // v2.33.0 - its running steps, when it has its own (the royal guards)
+        if (!isInWater() && clip().equals(species().run) && sound("run_step") != null) {
+            e = sound("run_step");
+        }
         if (e != null) {
             playSound(e, 1.0F, getVoicePitch());
         } else if (!airborne()) {
