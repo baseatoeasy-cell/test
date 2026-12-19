@@ -2374,7 +2374,7 @@ public final class SkyShots {
                 }
                 command(server, String.format("setblock %d %d %d behemothmoon:phonographe_ilun[facing=south]", x + 12, y, z - 8));
                 command(server, String.format("summon minecraft:villager %d %d %d {VillagerData:{type:\"behemothmoon:selenien_ivoire\",profession:\"minecraft:none\",level:1},PersistenceRequired:1b}", x - 6, y, z - 5));
-                keeper[0] = moon.getEntitiesOfClass(net.minecraft.world.entity.npc.Villager.class, new net.minecraft.world.phys.AABB(new BlockPos(x - 6, y, z - 5)).inflate(1.5)).stream().findFirst().orElse(null);
+                keeper[0] = moon.getEntitiesOfClass(net.minecraft.world.entity.npc.Villager.class, new net.minecraft.world.phys.AABB(x - 10, y - 2, z - 9, x - 2, y + 3, z - 1)).stream().findFirst().orElse(null);
                 log("q233 egg villager: " + (keeper[0] == null ? "none" : q232Who(keeper[0]) + " named " + (keeper[0].hasCustomName() ? keeper[0].getCustomName().getString() : "-")));
             });
             return 80;
@@ -2459,11 +2459,20 @@ public final class SkyShots {
                 log("q233 inn at the end:" + q233Pieces(moon, x, y, z));
                 log("q233 musicians at the end " + band.stream().map(v -> q232Who(v) + " at " + v.blockPosition().toShortString()).toList()
                         + ", player regen " + sp(server).hasEffect(net.minecraft.world.effect.MobEffects.REGENERATION));
-                // the innkeeper's trades, the player with barley in hand before him
+                // the innkeeper's trades, the player with barley in hand before him (or a musician, with string)
                 ServerPlayer p = sp(server);
+                if (keeper[0] == null) {
+                    keeper[0] = moon.getEntitiesOfClass(net.minecraft.world.entity.npc.Villager.class, new net.minecraft.world.phys.AABB(new BlockPos(x, y, z)).inflate(24),
+                            v -> dev.behemothmoon.val.ValCitizens.job(v) == dev.behemothmoon.val.ValBrain.Job.AUBERGISTE).stream().findFirst().orElse(null);
+                }
+                boolean inn = keeper[0] != null;
+                if (keeper[0] == null && !band.isEmpty()) {
+                    keeper[0] = band.get(0);
+                }
+                log("q233 trader for the offer test: " + (keeper[0] == null ? "-" : q232Who(keeper[0])));
                 if (keeper[0] != null) {
                     p.teleportTo(moon, keeper[0].getX(), y, keeper[0].getZ() + 2.5, 180.0F, 10.0F);
-                    p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, bm("orge_ilun", 32));
+                    p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, inn ? bm("orge_ilun", 32) : new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.STRING, 32));
                     log("q233 keeper offers " + keeper[0].getOffers().stream().map(o -> net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(o.getResult().getItem()).getPath()).toList());
                 }
             });
