@@ -51,6 +51,8 @@ public final class Varkhun extends PathfinderMob implements GeoEntity {
     private float pivot=Float.NaN;
     private int passes, hurtTimer;
     private boolean inPass;
+    /** v2.34.0 - ticks of the current run in / fly-past. */
+    private int runT;
     private float hurtRecent;
     /** Client: the body's bank and pitch in flight (eased). */
     float bank, bankO, tilt, tiltO;
@@ -96,7 +98,7 @@ public final class Varkhun extends PathfinderMob implements GeoEntity {
         switch(next) {
             case WAKE -> sound("wake",3);
             case ROAR -> sound("roar",4);
-            case TAKEOFF -> {sound("wing",3);airborne=0;velocity=Vec3.ZERO;}
+            case TAKEOFF -> {sound("wing",3);airborne=0;velocity=Vec3.ZERO;inPass=false;runT=0;}
             case FLAME,ORB -> {sound("charge",3); endpoint(point(0,1));}
             case QUAKE -> sound("growl",2);
             case LAND -> sound("wing",2.5f);
@@ -387,6 +389,21 @@ public final class Varkhun extends PathfinderMob implements GeoEntity {
         BlockPos b=BlockPos.containing(pos);
         return level().hasChunkAt(b)?level().getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,b.getX(),b.getZ()):nest.getY();
     }
+    /** v2.34.0 - flight at a steady speed that turns at most {@code turn} degrees a tick (wide, banked turns). */
+    private void airTurn(Vec3 dest,double speed,float turn){
+        Vec3 flatV=new Vec3(velocity.x,0,velocity.z);
+        double cur=flatV.length();
+        float curYaw=cur<.05?getYRot():(float)Math.toDegrees(Math.atan2(-flatV.x,flatV.z));
+        Vec3 to=dest.subtract(position());
+        float want=(float)Math.toDegrees(Math.atan2(-to.x,to.z));
+        float yaw=Mth.approachDegrees(curYaw,want,turn);
+        double sp=Mth.lerp(.08,cur,speed);
+        Vec3 dir=Vec3.directionFromRotation(0,yaw);
+        double vy=Mth.clamp((dest.y-getY())*.08,-.6,.6);
+        velocity=new Vec3(dir.x*sp,Mth.lerp(.15,velocity.y,vy),dir.z*sp);
+        if(horizontalCollision)velocity=velocity.add(0,.37,0);
+        planned=velocity;
+    }
     private void airStep(Vec3 dest,double speed,double rate){
         Vec3 delta=dest.subtract(position());
         Vec3 desired=delta.normalize().scale(Math.min(speed,delta.length()*.28));
@@ -443,9 +460,14 @@ public final class Varkhun extends PathfinderMob implements GeoEntity {
             if(d<8 && Math.abs(target.getY()-getY())<6){fullStop();landAt=position();change(LAND);}
             return;
         }
-        // a run counts once it has come close (14 blocks) and flown on past (22)
-        if(d<14)inPass=true;
-        else if(inPass && d>22){inPass=false;passes++;if(TRACE!=null)TRACE.accept("pass "+passes);}
+        // v2.34.0 - strafing runs (CI showed the old turn, aimed off its own heading, circling the prey for ever): in at
+        // the prey, breathing fire; past it (overhead, or when the prey slips inside its turn) straight on to 28 blocks;
+        // then round again in a wide banked turn (5 degrees a tick at full speed). After three runs it lands by its prey.
+        float rel=Mth.wrapDegrees(yawTo(target.position())-getYRot());
+        runT++;
+        if(inPass) {
+            if(d>28 || runT>70){inPass=false;runT=0;passes++;if(TRACE!=null)TRACE.accept("pass "+passes);}
+        } else if(d<9 || d<16 && Math.abs(rel)>60 || runT>140) {inPass=true;runT=0;}
         if(grounded && d<48 && (passes>=3 || dives>=2 || airborne>600)) {
             Vec3 side=position().subtract(target.position());
             side=new Vec3(side.x,0,side.z);
@@ -455,27 +477,20 @@ public final class Varkhun extends PathfinderMob implements GeoEntity {
             passes=0;
             return;
         }
-        float rel=Mth.wrapDegrees(yawTo(target.position())-getYRot());
-        if(breath==0 && cd(DIVE) && d>14 && d<56 && Math.abs(rel)<22 && random.nextInt(4)==0) {attack(DIVE,130);dives++;return;}
+        if(!inPass && breath==0 && cd(DIVE) && d>14 && d<56 && Math.abs(rel)<20 && random.nextInt(40)==0) {attack(DIVE,130);dives++;return;}
         double alt=Math.max(target.getY(),surface(target.position()))+12;
-        Vec3 waypoint;
-        if(d>36 || Math.abs(rel)<70) {
-            // the run: at the prey, and on past it
-            Vec3 toward=target.position().subtract(position());
-            toward=new Vec3(toward.x,0,toward.z);
-            toward=toward.lengthSqr()<1?facing():toward.normalize();
-            waypoint=target.position().add(toward.scale(28));
-        } else {
-            // past it: the wide banked turn back toward its side
-            waypoint=position().add(Vec3.directionFromRotation(0,getYRot()+Math.signum(rel)*75).scale(24));
-        }
-        airStep(new Vec3(waypoint.x,alt,waypoint.z),1.5,.1);
-        // fire whenever the prey is before its head, from 6 to 44 blocks
-        if(breath>0 || Math.abs(rel)<50 && d<44 && d>6)breathe(target,t);
-        if(TRACE!=null && airborne%10==0)TRACE.accept(String.format("fly d%.0f rel%.0f yaw%.0f vel%.0f |v|%.2f alt%.0f breath%d cd%d",d,rel,getYRot(),
-                Math.toDegrees(Math.atan2(-velocity.x,velocity.z)),velocity.horizontalDistance(),getY()-target.getY(),breath,breathCd));
+        Vec3 dest;
+        if(inPass) {
+            Vec3 on=new Vec3(velocity.x,0,velocity.z);
+            on=on.lengthSqr()<.01?facing():on.normalize();
+            dest=position().add(on.scale(30));
+        } else dest=target.position();
+        airTurn(new Vec3(dest.x,alt,dest.z),1.35,inPass?1.5f:5f);
+        // fire on the run in, the prey before its head, from 6 to 44 blocks
+        if(breath>0 || !inPass && Math.abs(rel)<45 && d<44 && d>6)breathe(target,t);
+        if(TRACE!=null && airborne%10==0)TRACE.accept(String.format("fly d%.0f rel%.0f %s breath%d",d,rel,inPass?"past":"in",breath));
         // the heading follows the flight (it does not slide sideways)
-        if(velocity.horizontalDistanceSqr()>.01)setYRot(Mth.approachDegrees(getYRot(),(float)Math.toDegrees(Math.atan2(-velocity.x,velocity.z)),4.5f));
+        if(velocity.horizontalDistanceSqr()>.01)setYRot(Mth.approachDegrees(getYRot(),(float)Math.toDegrees(Math.atan2(-velocity.x,velocity.z)),10f));
         yHeadRot=yBodyRot=getYRot();
         wings(t);
     }
@@ -488,7 +503,7 @@ public final class Varkhun extends PathfinderMob implements GeoEntity {
     /** v2.33.0 - fire from the air: 3 s of breath on the prey, every 8 s, that burns through cover. */
     private void breathe(LivingEntity target,int t) {
         if(breath==0 && breathCd==0 && distanceTo(target)<48) {
-            breath=64;breathCd=150;sound("flame",3.4f);
+            breath=64;breathCd=120;sound("flame",3.4f);
             if (TRACE!=null) {
                 Vec3 w0=target.getBoundingBox().getCenter().subtract(mouth()).normalize();
                 TRACE.accept(String.format("breath: head-to-prey %.0f deg, mouth %.1f above feet", Math.toDegrees(Math.acos(Mth.clamp(headAxis(1).dot(w0),-1,1))), mouth().y-getY()));

@@ -2774,6 +2774,23 @@ public final class SkyShots {
                 ServerPlayer p = sp(server);
                 p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
                 p.teleportTo(moon, x + 0.5, y, z + 15.5, 0.0F, 60.0F);
+                // how a glowing block display is made (the fork found no ore in q234)
+                try {
+                    net.minecraft.nbt.CompoundTag tag = new net.minecraft.nbt.CompoundTag();
+                    tag.putString("id", "minecraft:block_display");
+                    tag.put("block_state", net.minecraft.nbt.NbtUtils.writeBlockState(moon.getBlockState(new BlockPos(x + 2, y - 2, z + 15))));
+                    tag.putBoolean("Glowing", true);
+                    var opt = net.minecraft.world.entity.EntityType.create(tag, moon);
+                    log("q234b display: create " + opt.map(e -> e.getType().toShortString()).orElse("EMPTY") + ", by " + net.minecraft.world.entity.EntityType.by(tag).map(t -> t.toShortString()).orElse("EMPTY")
+                            + ", in forge:ores " + moon.getBlockState(new BlockPos(x + 2, y - 2, z + 15)).is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BLOCK, new net.minecraft.resources.ResourceLocation("forge", "ores"))));
+                    var e = net.minecraft.world.entity.EntityType.loadEntityRecursive(tag, moon, en -> {
+                        en.moveTo(x + 2, y - 2, z + 15, 0, 0);
+                        return en;
+                    });
+                    log("q234b display: recursive " + (e == null ? "null" : e.getType().toShortString()) + ", added " + (e != null && moon.addFreshEntity(e)));
+                } catch (Throwable t) {
+                    log("q234b display failed: " + t);
+                }
                 var stack = bm("diapason_voutes", 1);
                 p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, stack);
                 heard.clear();
