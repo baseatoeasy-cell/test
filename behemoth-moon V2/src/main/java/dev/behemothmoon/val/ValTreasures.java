@@ -339,8 +339,13 @@ public final class ValTreasures extends Item {
                 e.moveTo(b.getX(), b.getY(), b.getZ(), 0, 0);
                 return e;
             });
-            if (marker != null && w.addFreshEntity(marker)) {
+            // v2.34.0 - known before it joins (the join check below turned every new marker away: the fork never showed an ore)
+            if (marker != null) {
                 MARKERS.put(marker.getUUID(), until);
+            }
+            if (marker != null && !w.addFreshEntity(marker)) {
+                MARKERS.remove(marker.getUUID());
+            } else if (marker != null) {
                 if (++n == 64) {
                     break;
                 }

@@ -503,7 +503,7 @@ public final class Varkhun extends PathfinderMob implements GeoEntity {
     /** v2.33.0 - fire from the air: 3 s of breath on the prey, every 8 s, that burns through cover. */
     private void breathe(LivingEntity target,int t) {
         if(breath==0 && breathCd==0 && distanceTo(target)<48) {
-            breath=64;breathCd=120;sound("flame",3.4f);
+            breath=64;breathCd=aerial?80:120;sound("flame",3.4f); // v2.34.0 - in the air, fire on every run
             if (TRACE!=null) {
                 Vec3 w0=target.getBoundingBox().getCenter().subtract(mouth()).normalize();
                 TRACE.accept(String.format("breath: head-to-prey %.0f deg, mouth %.1f above feet", Math.toDegrees(Math.acos(Mth.clamp(headAxis(1).dot(w0),-1,1))), mouth().y-getY()));
