@@ -1,0 +1,31 @@
+{
+  "parent": "behemothmoon:tabouret",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:tabouret_val"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.concert.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.concert.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "a": {
+      "trigger": "behemothmoon:event",
+      "conditions": {
+        "event": "concert"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ]
+}

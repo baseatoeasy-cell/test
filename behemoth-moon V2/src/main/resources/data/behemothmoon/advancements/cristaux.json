@@ -1,0 +1,67 @@
+{
+  "parent": "behemothmoon:equipement",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:crescent_crystal"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.cristaux.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.cristaux.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "crescent_crystal": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:crescent_crystal"
+            ]
+          }
+        ]
+      }
+    },
+    "lumen_crystal": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:lumen_crystal"
+            ]
+          }
+        ]
+      }
+    },
+    "scarlet_crystal": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:scarlet_crystal"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "crescent_crystal"
+    ],
+    [
+      "lumen_crystal"
+    ],
+    [
+      "scarlet_crystal"
+    ]
+  ]
+}

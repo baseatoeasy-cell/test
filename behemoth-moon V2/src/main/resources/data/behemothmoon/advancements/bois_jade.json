@@ -1,0 +1,37 @@
+{
+  "parent": "behemothmoon:nature",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:jade_log"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.bois_jade.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.bois_jade.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:jade_log"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ]
+}

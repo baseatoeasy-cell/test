@@ -1,0 +1,127 @@
+{
+  "parent": "behemothmoon:recolte_orge_ilun",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:fourrage_val"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.grenier_lunaire.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.grenier_lunaire.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "orge_ilun": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:orge_ilun"
+            ]
+          }
+        ]
+      }
+    },
+    "feve_treille": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:feve_treille"
+            ]
+          }
+        ]
+      }
+    },
+    "navet_nacre": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:navet_nacre"
+            ]
+          }
+        ]
+      }
+    },
+    "melon_lanterne": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:melon_lanterne"
+            ]
+          }
+        ]
+      }
+    },
+    "seigle_embruns": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:seigle_embruns"
+            ]
+          }
+        ]
+      }
+    },
+    "prunelle_du_croissant": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:prunelle_du_croissant"
+            ]
+          }
+        ]
+      }
+    },
+    "lamelle_varech_du_croissant": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:lamelle_varech_du_croissant"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "orge_ilun"
+    ],
+    [
+      "feve_treille"
+    ],
+    [
+      "navet_nacre"
+    ],
+    [
+      "melon_lanterne"
+    ],
+    [
+      "seigle_embruns"
+    ],
+    [
+      "prunelle_du_croissant"
+    ],
+    [
+      "lamelle_varech_du_croissant"
+    ]
+  ]
+}

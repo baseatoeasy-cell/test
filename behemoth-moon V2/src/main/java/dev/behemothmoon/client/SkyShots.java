@@ -2322,6 +2322,430 @@ public final class SkyShots {
         return t;
     }
 
+    /** v2.34.0 - Alexandre's 19/12 evening batch (plan scarlet, only=q234): treasures, wings, advancements, seats, inn jobs, guards, Varkhûn. */
+    private static final Object[] q234 = new Object[8];
+
+    private static float q234Face(ServerPlayer p, net.minecraft.world.entity.Entity e) {
+        return (float) (Math.atan2(e.getZ() - p.getZ(), e.getX() - p.getX()) * 180.0 / Math.PI) - 90.0F;
+    }
+
+    private static void scarlet234(Minecraft mc, MinecraftServer server, int[] a) {
+        int x = a[0], y = a[1], z = a[2];
+        final java.util.List<String> heard = new java.util.ArrayList<>();
+        final boolean[] on = new boolean[2];
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.PlayLevelSoundEvent.AtPosition e) -> {
+            if (on[0] && e.getSound() != null) {
+                heard.add(e.getSound().value().getLocation().getPath() + "@" + e.getSource().getName());
+            }
+        });
+        // the guards' clips as they change, and the gauntlet guard's kick: the foe's distance before and 1.2 s after
+        final java.util.Map<Integer, String> lastClip = new java.util.HashMap<>();
+        final long[] kick = new long[2];
+        final double[] kickFrom = new double[1];
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.TickEvent.ServerTickEvent e) -> {
+            if (!on[1] || e.phase != net.minecraftforge.event.TickEvent.Phase.END) {
+                return;
+            }
+            ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+            long now = moon.getGameTime();
+            for (int i = 0; i < 2; i++) {
+                if (!(q234[i] instanceof dev.behemothmoon.creature.BehemoonCreature g) || !g.isAlive()) {
+                    continue;
+                }
+                String c = g.clip();
+                if (!c.equals(lastClip.get(i))) {
+                    lastClip.put(i, c);
+                    log(String.format("q234 %s %d: %s, target %s", g.baseSpecies().id, now % 100000, c, g.getTarget() == null ? "-" : String.format("%.1f", g.distanceTo(g.getTarget()))));
+                    if (i == 1 && c.equals("expulsion") && g.getTarget() != null) {
+                        kick[0] = now + 24;
+                        kickFrom[0] = g.distanceTo(g.getTarget());
+                        q234[7] = g.getTarget();
+                    }
+                }
+            }
+            if (kick[0] != 0 && now >= kick[0] && q234[7] instanceof net.minecraft.world.entity.LivingEntity t && q234[1] instanceof dev.behemothmoon.creature.BehemoonCreature g) {
+                log(String.format("q234 kick: foe %s at %.1f blocks before, %.1f after", t.getType().toShortString(), kickFrom[0], g.distanceTo(t)));
+                kick[0] = 0;
+            }
+        });
+        STEPS.add(mc2 -> setTime(mc2, BASE_DAY + 300));
+        STEPS.add(mc2 -> teleport(mc2, new Vec3(x + 0.5, y + 1, z + 12.5)) ? 100 : 1);
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                server.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(false, server);
+                command(server, String.format("kill @e[type=!player,x=%d,y=%d,z=%d,distance=..200]", x, y, z));
+                for (int dy = 0; dy <= 15; dy += 3) {
+                    command(server, String.format("fill %d %d %d %d %d %d air", x - 30, y + dy, z - 30, x + 30, y + dy + 2, z + 50));
+                }
+                for (int dz = -30; dz <= 50; dz += 20) {
+                    command(server, String.format("fill %d %d %d %d %d %d minecraft:stone", x - 30, y - 3, z + dz, x + 30, y - 1, z + Math.min(50, dz + 19)));
+                }
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                ServerPlayer p = sp(server);
+                p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+                p.setInvulnerable(true);
+                p.teleportTo(moon, x + 0.5, y, z + 12.5, 180.0F, 15.0F);
+                log("q234 advancements loaded: " + server.getAdvancements().getAllAdvancements().stream().filter(v -> v.getId().getNamespace().equals("behemothmoon")).count()
+                        + "; tabs " + java.util.Arrays.stream(new String[]{"equipement", "nature", "faune", "peuple_du_val"})
+                        .map(k -> k + (server.getAdvancements().getAdvancement(BehemothMoon.id(k)) != null ? " ok" : " MISSING")).toList());
+                // A. the inn's jobs: three counters in a row, a fourth shut in stone (unreachable), six Séléniens without a trade
+                for (int i = 0; i < 3; i++) {
+                    command(server, String.format("setblock %d %d %d behemothmoon:comptoir_auberge[facing=south]", x - 6 + 3 * i, y, z - 20));
+                }
+                command(server, String.format("fill %d %d %d %d %d %d minecraft:stone hollow", x + 5, y - 1, z - 22, x + 9, y + 3, z - 18));
+                command(server, String.format("setblock %d %d %d behemothmoon:comptoir_auberge[facing=south]", x + 7, y, z - 20));
+                String[] looks = {"ivoire", "jade", "ivoire", "jade", "ivoire", "jade"};
+                for (int i = 0; i < 6; i++) {
+                    command(server, String.format("summon minecraft:villager %d %d %d {VillagerData:{type:\"behemothmoon:selenien_%s\",profession:\"minecraft:none\",level:1},PersistenceRequired:1b}",
+                            x - 5 + 2 * i, y, z - 10, looks[i]));
+                }
+                mc2.options.hideGui = true;
+            });
+            return 200;
+        });
+        STEPS.add(mc2 -> 200);
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                var all = moon.getEntitiesOfClass(net.minecraft.world.entity.npc.Villager.class, new net.minecraft.world.phys.AABB(new BlockPos(x, y, z)).inflate(40));
+                q234[6] = all;
+                log("q234 inn jobs after 20 s: " + all.stream().map(SkyShots::q232Who).toList() + " -> innkeepers "
+                        + all.stream().filter(v -> dev.behemothmoon.val.ValCitizens.job(v) == dev.behemothmoon.val.ValBrain.Job.AUBERGISTE).count() + "/3 (4th counter walled in)");
+                // B. seats: two tables, a stool on each side of each, two more stools apart
+                for (int t = 0; t < 2; t++) {
+                    int tz = z - 12 + 4 * t;
+                    command(server, String.format("setblock %d %d %d behemothmoon:table_auberge[facing=south]", x + 12, y, tz));
+                    command(server, String.format("setblock %d %d %d behemothmoon:tabouret_val[facing=east]", x + 11, y, tz));
+                    command(server, String.format("setblock %d %d %d behemothmoon:tabouret_val[facing=west]", x + 13, y, tz));
+                }
+                command(server, String.format("setblock %d %d %d behemothmoon:tabouret_val[facing=south]", x - 12, y, z - 6));
+                command(server, String.format("setblock %d %d %d behemothmoon:tabouret_val[facing=south]", x - 14, y, z - 6));
+            });
+            return 200;
+        });
+        for (int k = 0; k < 2; k++) {
+            final int kk = k;
+            STEPS.add(mc2 -> 200);
+            STEPS.add(mc2 -> {
+                server.executeBlocking(() -> {
+                    @SuppressWarnings("unchecked") var all = (java.util.List<net.minecraft.world.entity.npc.Villager>) q234[6];
+                    log("q234 seats at " + (20 + 10 * kk) + " s: " + all.stream().map(v -> q232Who(v) + (v.getVehicle() instanceof dev.behemothmoon.val.ValSeat s
+                            ? String.format(" SEATED yaw %.0f at %s", s.getYRot(), s.blockPosition().toShortString()) : " standing at " + v.blockPosition().toShortString())).toList());
+                    sp(server).teleportTo(server.getLevel(Behemoon.LEVEL), x + 16.5, y + 2.5, z - 1.5, 150.0F, 22.0F);
+                });
+                yaw = 150.0F;
+                pitch = 22.0F;
+                return 20;
+            });
+            STEPS.add(mc2 -> shot(mc2, "scarlet_q234_assis_" + kk));
+        }
+        // the player sits on a free stool (right-click), seen from the front
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                ServerPlayer p = sp(server);
+                BlockPos stool = null;
+                for (BlockPos q : new BlockPos[]{new BlockPos(x - 12, y, z - 6), new BlockPos(x - 14, y, z - 6), new BlockPos(x + 11, y, z - 12), new BlockPos(x + 13, y, z - 12),
+                        new BlockPos(x + 11, y, z - 8), new BlockPos(x + 13, y, z - 8)}) {
+                    if (moon.getEntitiesOfClass(dev.behemothmoon.val.ValSeat.class, new net.minecraft.world.phys.AABB(q)).isEmpty()) {
+                        stool = q;
+                        break;
+                    }
+                }
+                if (stool == null) {
+                    log("q234 player seat: no free stool");
+                    return;
+                }
+                p.teleportTo(moon, stool.getX() + 0.5, y, stool.getZ() + 2.0, 180.0F, 30.0F);
+                var st = moon.getBlockState(stool);
+                var r = st.use(moon, p, net.minecraft.world.InteractionHand.MAIN_HAND,
+                        new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(stool), net.minecraft.core.Direction.UP, stool, false));
+                var adv = server.getAdvancements().getAdvancement(BehemothMoon.id("tabouret"));
+                log(String.format("q234 player seat: %s, vehicle %s, feet %.2f above the stool's block, advancement %s", r, p.getVehicle() == null ? "-" : p.getVehicle().getType().toShortString(),
+                        p.getY() - stool.getY(), adv == null ? "missing" : p.getAdvancements().getOrStartProgress(adv).isDone() ? "done" : "not done"));
+            });
+            mc2.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
+            return 30;
+        });
+        STEPS.add(mc2 -> shot(mc2, "scarlet_q234_joueur_assis"));
+        STEPS.add(mc2 -> {
+            mc2.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+            server.executeBlocking(() -> {
+                ServerPlayer p = sp(server);
+                p.stopRiding();
+                log(String.format("q234 player got up at %s", p.blockPosition().toShortString()));
+                // C. the heliorite armour, all four pieces
+                for (String piece : new String[]{"heliorite_helmet", "heliorite_chestplate", "heliorite_leggings", "heliorite_boots"}) {
+                    p.getInventory().add(bm(piece, 1));
+                }
+            });
+            return 10;
+        });
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerPlayer p = sp(server);
+                for (String k : new String[]{"heliorite_armure", "heliorite_armure_complete"}) {
+                    var adv = server.getAdvancements().getAdvancement(BehemothMoon.id(k));
+                    log("q234 advancement " + k + ": " + (adv == null ? "missing" : p.getAdvancements().getOrStartProgress(adv).isDone() ? "done" : "not done"));
+                }
+                // D. the masters' treasures: ripe wheat 7 x 7, animals of Béhémoon and the Overworld, ores under the floor, items on the ground
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                command(server, String.format("kill @e[type=minecraft:villager,x=%d,y=%d,z=%d,distance=..80]", x, y, z));
+                command(server, String.format("fill %d %d %d %d %d %d minecraft:farmland[moisture=7]", x - 3, y - 1, z + 12, x + 3, y - 1, z + 18));
+                command(server, String.format("fill %d %d %d %d %d %d minecraft:wheat[age=7]", x - 3, y, z + 12, x + 3, y, z + 18));
+                command(server, String.format("setblock %d %d %d minecraft:diamond_ore", x + 2, y - 2, z + 15));
+                command(server, String.format("setblock %d %d %d minecraft:iron_ore", x - 2, y - 2, z + 16));
+                java.util.List<net.minecraft.world.entity.Entity> herd = new java.util.ArrayList<>();
+                herd.add(put(moon, "valcorne", x + 22.5, y, z + 15.5, 0));
+                herd.add(put(moon, "sautefaille_du_croissant", x - 20.5, y, z + 15.5, 0));
+                herd.add(put(moon, "plieur_de_cime", x + 0.5, y, z + 38.5, 0));
+                var cow = net.minecraft.world.entity.EntityType.COW.create(moon);
+                cow.moveTo(x + 25.5, y, z + 28.5, 0, 0);
+                cow.setPersistenceRequired();
+                moon.addFreshEntity(cow);
+                herd.add(cow);
+                var horse = net.minecraft.world.entity.EntityType.HORSE.create(moon);
+                horse.moveTo(x - 24.5, y, z + 30.5, 0, 0);
+                horse.setPersistenceRequired();
+                moon.addFreshEntity(horse);
+                herd.add(horse);
+                q234[5] = herd;
+                command(server, String.format("summon minecraft:zombie %d %d %d {NoAI:1b,PersistenceRequired:1b}", x + 28, y, z + 45));
+                for (int i = 0; i < 4; i++) {
+                    command(server, String.format("summon minecraft:item %d %d %d {Item:{id:\"minecraft:apple\",Count:3b}}", x - 8 + 5 * i, y, z + 24));
+                }
+                p.teleportTo(moon, x + 0.5, y, z + 15.5, 0.0F, 60.0F);
+                p.getInventory().add(bm("selenite_gem", 4));
+                var sword = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_SWORD);
+                sword.setDamageValue(200);
+                p.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND, sword);
+            });
+            yaw = 0.0F;
+            pitch = 60.0F;
+            return 20;
+        });
+        String[] order = {"grelot_prairies", "faucille_ilun", "rosee_cimes", "bobine_brume", "amphore_gue", "nacre_racines", "diapason_voutes", "etau_nomade",
+                "lanterne_ronde", "encensoir_frondes", "sceau_courrier", "oculaire_ilun"};
+        for (String id : order) {
+            STEPS.add(mc2 -> {
+                server.executeBlocking(() -> {
+                    ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                    ServerPlayer p = sp(server);
+                    var stack = bm(id, 1);
+                    p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, stack);
+                    int ripe = 0;
+                    for (BlockPos q : BlockPos.betweenClosed(x - 3, y, z + 12, x + 3, y, z + 18)) {
+                        ripe += moon.getBlockState(q).getBlock() instanceof net.minecraft.world.level.block.CropBlock c && c.isMaxAge(moon.getBlockState(q)) ? 1 : 0;
+                    }
+                    heard.clear();
+                    on[0] = true;
+                    var r = stack.getItem().use(moon, p, net.minecraft.world.InteractionHand.MAIN_HAND);
+                    on[0] = false;
+                    int ripe2 = 0;
+                    for (BlockPos q : BlockPos.betweenClosed(x - 3, y, z + 12, x + 3, y, z + 18)) {
+                        ripe2 += moon.getBlockState(q).getBlock() instanceof net.minecraft.world.level.block.CropBlock c && c.isMaxAge(moon.getBlockState(q)) ? 1 : 0;
+                    }
+                    long glowing = moon.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, p.getBoundingBox().inflate(96), net.minecraft.world.entity.LivingEntity::hasGlowingTag).size();
+                    log(String.format("q234 treasure %s: %s, sounds %s, ripe wheat %d -> %d, glowing %d, offhand damage %d, effects %s", id, r.getResult(), heard, ripe, ripe2, glowing,
+                            p.getOffhandItem().getDamageValue(), p.getActiveEffects().stream().map(i -> i.getEffect().getDescriptionId().replace("effect.minecraft.", "")).toList()));
+                });
+                return 10;
+            });
+            if (id.equals("grelot_prairies")) {
+                for (int k = 0; k < 2; k++) {
+                    final int kk = k;
+                    STEPS.add(mc2 -> {
+                        server.executeBlocking(() -> {
+                            ServerPlayer p = sp(server);
+                            @SuppressWarnings("unchecked") var herd = (java.util.List<net.minecraft.world.entity.Entity>) q234[5];
+                            log("q234 bell after " + (5 + 5 * kk) + " s: " + herd.stream().map(e -> e == null ? "-" : String.format("%s %.1f blocks%s", e.getType().toShortString(), e.distanceTo(p),
+                                    e.hasGlowingTag() ? " glowing" : "")).toList());
+                        });
+                        return 100;
+                    });
+                }
+                STEPS.add(mc2 -> {
+                    server.executeBlocking(() -> sp(server).teleportTo(server.getLevel(Behemoon.LEVEL), x + 0.5, y + 4, z + 6.5, 0.0F, 25.0F));
+                    yaw = 0.0F;
+                    pitch = 25.0F;
+                    return 10;
+                });
+                STEPS.add(mc2 -> shot(mc2, "scarlet_q234_grelot"));
+                STEPS.add(mc2 -> {
+                    server.executeBlocking(() -> sp(server).teleportTo(server.getLevel(Behemoon.LEVEL), x + 0.5, y, z + 15.5, 0.0F, 60.0F));
+                    return 5;
+                });
+            }
+        }
+        // E. the Vesh wings: folded, spread, beating
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                command(server, String.format("kill @e[type=!player,x=%d,y=%d,z=%d,distance=..80]", x, y, z));
+                String[] names = {"", "deploy", "beat"};
+                for (int i = 0; i < 3; i++) {
+                    var st = net.minecraft.world.entity.EntityType.ARMOR_STAND.create(moon);
+                    st.moveTo(x - 16.5 + 4 * i, y, z + 16.5, 0, 0);
+                    st.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, new net.minecraft.world.item.ItemStack(dev.behemothmoon.gear.VeshGear.ELYTRA.get()));
+                    if (!names[i].isEmpty()) {
+                        st.setCustomName(net.minecraft.network.chat.Component.literal(names[i]));
+                    }
+                    moon.addFreshEntity(st);
+                }
+                sp(server).teleportTo(moon, x - 12.5, y + 1.2, z + 11.5, 0.0F, 8.0F);
+            });
+            yaw = 0.0F;
+            pitch = 8.0F;
+            return 40;
+        });
+        STEPS.add(mc2 -> shot(mc2, "scarlet_q234_ailes_dos"));
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> sp(server).teleportTo(server.getLevel(Behemoon.LEVEL), x - 6.0, y + 1.5, z + 17.0, 90.0F, 10.0F));
+            yaw = 90.0F;
+            pitch = 10.0F;
+            return 20;
+        });
+        STEPS.add(mc2 -> shot(mc2, "scarlet_q234_ailes_cote"));
+        // F. the royal guards: the greatsword at rest, then both against a legionnaire 9 blocks off and two zombies
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                command(server, String.format("kill @e[type=!player,x=%d,y=%d,z=%d,distance=..80]", x, y, z));
+                q234[0] = put(moon, "gardien_espadon", x + 0.5, y, z + 5.5, 0);
+                sp(server).teleportTo(moon, x + 4.0, y + 0.6, z + 6.0, 90.0F, 8.0F);
+            });
+            yaw = 90.0F;
+            pitch = 8.0F;
+            return 60;
+        });
+        STEPS.add(mc2 -> shot(mc2, "scarlet_q234_espadon_repos"));
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                q234[1] = put(moon, "gardien_gantelets", x + 4.5, y, z + 5.5, 0);
+                put(moon, "legionnaire_de_ligne", x + 0.5, y, z + 14.5, 180);
+                for (int i = 0; i < 2; i++) {
+                    command(server, String.format("summon minecraft:zombie %d %d %d {PersistenceRequired:1b}", x + 5 + 2 * i, y, z + 11));
+                }
+                sp(server).teleportTo(moon, x + 13.5, y + 2, z + 9.5, 90.0F, 12.0F);
+                lastClip.clear();
+                on[1] = true;
+            });
+            yaw = 90.0F;
+            pitch = 12.0F;
+            return 16;
+        });
+        for (int k = 0; k < 4; k++) {
+            final int kk = k;
+            STEPS.add(mc2 -> shot(mc2, "scarlet_q234_gardiens_" + kk));
+            STEPS.add(mc2 -> 18);
+        }
+        STEPS.add(mc2 -> 120);
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                on[1] = false;
+                StringBuilder b = new StringBuilder();
+                for (Object o : new Object[]{q234[0], q234[1]}) {
+                    if (o instanceof dev.behemothmoon.creature.BehemoonCreature g) {
+                        b.append(String.format(" %s hp %.0f/%.0f", g.baseSpecies().id, g.getHealth(), g.getMaxHealth()));
+                    }
+                }
+                log("q234 guards after 9 s:" + b + "; zombies left " + moon.getEntitiesOfClass(net.minecraft.world.entity.monster.Zombie.class,
+                        new net.minecraft.world.phys.AABB(new BlockPos(x, y, z)).inflate(30)).size() + ", legion left " + moon.getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class,
+                        new net.minecraft.world.phys.AABB(new BlockPos(x, y, z)).inflate(30), c -> c.baseSpecies().behavior.has("legion")).size());
+            });
+            return 5;
+        });
+        // G. Varkhûn: in the open at 30 blocks, then on a 12-block pillar (out of reach: it should take off, pass and breathe)
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                command(server, String.format("kill @e[type=!player,x=%d,y=%d,z=%d,distance=..80]", x, y, z));
+                fr.behemoon.varkhun.Varkhun.TRACE = s -> log("q234 varkhun " + (moon.getGameTime() % 100000) + ": " + s);
+                ServerPlayer p = sp(server);
+                p.teleportTo(moon, x + 0.5, y, z + 0.5, 0.0F, 0.0F);
+                p.setInvulnerable(false);
+                p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, 20 * 120, 4));
+                p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.REGENERATION, 20 * 120, 4));
+                p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE, 20 * 120, 0));
+                var v = fr.behemoon.varkhun.VarkhunModule.DRAGON.get().create(moon);
+                v.moveTo(x + 0.5, y, z + 30.5, 180, 0);
+                v.setPersistenceRequired();
+                moon.addFreshEntity(v);
+                v.setTarget(p);
+                q234[2] = v;
+            });
+            return 20;
+        });
+        for (int k = 0; k < 16; k++) {
+            final int kk = k;
+            if (k == 8) {
+                STEPS.add(mc2 -> {
+                    server.executeBlocking(() -> {
+                        ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                        command(server, String.format("fill %d %d %d %d %d %d minecraft:obsidian", x - 1, y, z - 13, x + 1, y + 11, z - 11));
+                        sp(server).teleportTo(moon, x + 0.5, y + 12, z - 11.5, 0.0F, 0.0F);
+                        log("q234 varkhun: the player climbs a 12-block obsidian pillar");
+                    });
+                    return 5;
+                });
+            }
+            STEPS.add(mc2 -> {
+                server.executeBlocking(() -> {
+                    var v = (fr.behemoon.varkhun.Varkhun) q234[2];
+                    ServerPlayer p = sp(server);
+                    float f = q234Face(p, v);
+                    p.setYRot(f);
+                    p.setYHeadRot(f);
+                    yaw = f;
+                    pitch = (float) Math.max(-30.0, Math.min(30.0, -Math.toDegrees(Math.atan2(v.getY() + 6.0 - p.getEyeY(), Math.hypot(v.getX() - p.getX(), v.getZ() - p.getZ())))));
+                    log(String.format("q234 varkhun %d s: at %.1f blocks, dy %.1f, airborne %s, player hp %.0f", kk * 2, v.distanceTo(p), v.getY() - p.getY(), !v.onGround(), p.getHealth()));
+                    p.setHealth(p.getMaxHealth());
+                });
+                return 5;
+            });
+            if (k % 2 == 1) {
+                STEPS.add(mc2 -> shot(mc2, "scarlet_q234_varkhun_" + kk));
+            }
+            STEPS.add(mc2 -> 30);
+        }
+        STEPS.add(mc2 -> {
+            fr.behemoon.varkhun.Varkhun.TRACE = null;
+            server.executeBlocking(() -> command(server, String.format("kill @e[type=!player,x=%d,y=%d,z=%d,distance=..120]", x, y, z)));
+            mc2.setScreen(null);
+            keepScreen = false;
+            return 5;
+        });
+        // H. JEI: the greatsword guard, the stool, the bell
+        for (String id : new String[]{"gardien_espadon_spawn_egg", "tabouret_val", "grelot_prairies"}) {
+            STEPS.add(mc2 -> {
+                try {
+                    var item = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(BehemothMoon.id(id));
+                    keepScreen = true;
+                    mc2.options.hideGui = false;
+                    Class.forName("dev.behemothmoon.compat.BehemoonJei").getMethod("showUses", net.minecraft.world.item.ItemStack.class)
+                            .invoke(null, new net.minecraft.world.item.ItemStack(item));
+                    log("q234 jei: uses of " + id + " -> " + (mc2.screen == null ? "no screen" : mc2.screen.getClass().getSimpleName()));
+                } catch (Throwable t) {
+                    log("q234 jei: show " + id + " failed: " + t);
+                }
+                return 40;
+            });
+            STEPS.add(mc2 -> shot(mc2, "scarlet_q234_jei_" + id));
+            STEPS.add(mc2 -> {
+                mc2.setScreen(null);
+                keepScreen = false;
+                mc2.options.hideGui = true;
+                return 5;
+            });
+        }
+        STEPS.add(mc2 -> {
+            log("q234 done");
+            return 1;
+        });
+    }
+
     /** v2.33.0 - Alexandre's 19/12 batch (plan scarlet, only=q233): Séléniens, inn, music, phonograph, guards, wings, dragons, the Val's relief. */
     private static final Object[] q233 = new Object[8];
 
@@ -3985,6 +4409,10 @@ public final class SkyShots {
         }
         if ("q232".equals(System.getProperty("behemothmoon.skyshots.only", ""))) {
             scarlet232(mc, server, a);
+            return;
+        }
+        if ("q234".equals(System.getProperty("behemothmoon.skyshots.only", ""))) {
+            scarlet234(mc, server, a);
             return;
         }
         if ("q233".equals(System.getProperty("behemothmoon.skyshots.only", ""))) {

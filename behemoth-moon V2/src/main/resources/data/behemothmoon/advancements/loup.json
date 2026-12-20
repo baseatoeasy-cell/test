@@ -1,0 +1,31 @@
+{
+  "parent": "behemothmoon:faune",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:friandise_du_loup"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.loup.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.loup.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "a": {
+      "trigger": "behemothmoon:event",
+      "conditions": {
+        "event": "apprivoise_loup"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ]
+}

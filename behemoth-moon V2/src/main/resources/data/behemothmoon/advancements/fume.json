@@ -1,0 +1,35 @@
+{
+  "parent": "behemothmoon:pain_ilun",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:viande_de_tusker_fumee"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.fume.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.fume.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": [
+            "behemothmoon:viande_de_tusker_fumee"
+          ]
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ]
+}

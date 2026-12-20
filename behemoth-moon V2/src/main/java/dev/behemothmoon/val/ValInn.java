@@ -228,6 +228,13 @@ public final class ValInn {
                 Work w = new Work(pause, null, v.position(), v.getYRot(), now);
                 RUN.put(v, w);
                 begin(v, w, level, now);
+            } else if (level.random.nextBoolean()) {
+                // v2.34.0 - or a stroll through his inn, at an easy pace (Alexandre, 19/12: "qu'ils se baladent un peu
+                // plus naturellement")
+                Vec3 to = net.minecraft.world.entity.ai.util.LandRandomPos.getPosTowards(v, 6, 2, Vec3.atBottomCenterOf(counter));
+                if (to != null && to.distanceToSqr(Vec3.atBottomCenterOf(counter)) < 64) {
+                    v.getNavigation().moveTo(to.x, to.y, to.z, 0.42);
+                }
             }
             return;
         }

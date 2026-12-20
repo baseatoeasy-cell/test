@@ -1,0 +1,48 @@
+{
+  "parent": "behemothmoon:nature",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:moon_lily"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.fleur.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.fleur.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:moon_lily",
+              "behemothmoon:dawn_tulip",
+              "behemothmoon:night_orchid",
+              "behemothmoon:moon_violet",
+              "behemothmoon:moonbloom",
+              "behemothmoon:starpetal",
+              "behemothmoon:selenite_rose",
+              "behemothmoon:starlace",
+              "behemothmoon:star_anemone",
+              "behemothmoon:violet_tuft",
+              "behemothmoon:ember_bloom",
+              "behemothmoon:lunar_lily"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "parent": "behemothmoon:naissance_valcorne",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:fourrage_val"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.eleveur.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.eleveur.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "valcorne": {
+      "trigger": "behemothmoon:event",
+      "conditions": {
+        "event": "naissance_valcorne"
+      }
+    },
+    "sautefaille_du_croissant": {
+      "trigger": "behemothmoon:event",
+      "conditions": {
+        "event": "naissance_sautefaille_du_croissant"
+      }
+    },
+    "tusker": {
+      "trigger": "behemothmoon:event",
+      "conditions": {
+        "event": "naissance_tusker"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "valcorne"
+    ],
+    [
+      "sautefaille_du_croissant"
+    ],
+    [
+      "tusker"
+    ]
+  ]
+}

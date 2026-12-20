@@ -1,0 +1,39 @@
+{
+  "parent": "behemothmoon:predateur",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:fourrure_de_lynx"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.vaincu_fauchecendre.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.vaincu_fauchecendre.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "behemothmoon:fauchecendre"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ]
+}

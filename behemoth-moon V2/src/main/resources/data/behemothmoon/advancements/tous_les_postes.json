@@ -1,0 +1,242 @@
+{
+  "parent": "behemothmoon:peuple_du_val",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:cadran_ilun"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.tous_les_postes.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.tous_les_postes.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "grainier_ilun": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": [
+                  "behemothmoon:grainier_ilun"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "jardiniere_cimes": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": [
+                  "behemothmoon:jardiniere_cimes"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "borne_gue": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": [
+                  "behemothmoon:borne_gue"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "vivier_racines": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": [
+                  "behemothmoon:vivier_racines"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "carillon_echo": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": [
+                  "behemothmoon:carillon_echo"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "borne_tanieres": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": [
+                  "behemothmoon:borne_tanieres"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "vasque_frondes": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": [
+                  "behemothmoon:vasque_frondes"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "pupitre_departs": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": [
+                  "behemothmoon:pupitre_departs"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "cadran_ilun": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": [
+                  "behemothmoon:cadran_ilun"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "comptoir_auberge": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": [
+                  "behemothmoon:comptoir_auberge"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "tabouret_val": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": [
+                  "behemothmoon:tabouret_val"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "grainier_ilun"
+    ],
+    [
+      "jardiniere_cimes"
+    ],
+    [
+      "borne_gue"
+    ],
+    [
+      "vivier_racines"
+    ],
+    [
+      "carillon_echo"
+    ],
+    [
+      "borne_tanieres"
+    ],
+    [
+      "vasque_frondes"
+    ],
+    [
+      "pupitre_departs"
+    ],
+    [
+      "cadran_ilun"
+    ],
+    [
+      "comptoir_auberge"
+    ],
+    [
+      "tabouret_val"
+    ]
+  ]
+}

@@ -88,6 +88,11 @@ def paint(out, glow_out):
     c.close_path(); c.set_source_rgba(*rgb('#18161a')); c.fill_preserve(); c.set_source_rgba(*rgb('#b76b49')); c.set_line_width(1); c.stroke()
     c.arc(*px((0.0, 0.0)), 7, 0, 6.3); c.set_source_rgba(*rgb('#18161a')); c.fill()
     c.arc(*px((0.0, 0.0)), 5, 0, 6.3); c.set_source_rgba(*rgb('#ff9566')); c.fill()
+    # v2.34.0 - the bone strip for the 3D finger bones (u 160..250, v 244..254): dark edges, grey, light ridge
+    g2 = cairo.LinearGradient(0, 244, 0, 254)
+    for t, col in ((0, '#18161a'), (0.18, '#5d5a63'), (0.45, '#8f8a91'), (0.6, '#a9a4ad'), (0.82, '#68636c'), (1, '#18161a')):
+        g2.add_color_stop_rgba(t, *rgb(col))
+    c.rectangle(160, 244, 90, 10); c.set_source(g2); c.fill()
     s.write_to_png(out)
     # glow: the ember streaks and a faint warmth along the trailing edge
     gsurf = cairo.ImageSurface(cairo.FORMAT_ARGB32, N, N); c = cairo.Context(gsurf)

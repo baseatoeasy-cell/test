@@ -1,0 +1,48 @@
+{
+  "parent": "behemothmoon:nature",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:truite_ilun_cru"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.premiere_prise.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.premiere_prise.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "item": {
+          "items": [
+            "behemothmoon:truite_ilun_cru",
+            "behemothmoon:poisson_jade_cru",
+            "behemothmoon:goujon_fronde_cru",
+            "behemothmoon:anguille_racines_cru",
+            "behemothmoon:deux_rames_cru",
+            "behemothmoon:hareng_de_brume_cru",
+            "behemothmoon:gobie_des_greves_cru",
+            "behemothmoon:chabot_du_corail_cru",
+            "behemothmoon:fusant_amethyste_cru",
+            "behemothmoon:voilier_des_brisants_cru",
+            "behemothmoon:anguille_des_events_cru",
+            "behemothmoon:gobie_des_scories_cru",
+            "behemothmoon:hareng_de_braise_cru",
+            "behemothmoon:raie_des_cendres_cru"
+          ]
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ]
+}

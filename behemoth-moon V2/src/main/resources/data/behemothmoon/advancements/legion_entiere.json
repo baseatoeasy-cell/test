@@ -1,0 +1,175 @@
+{
+  "parent": "behemothmoon:legion",
+  "display": {
+    "icon": {
+      "item": "minecraft:netherite_sword"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.legion_entiere.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.legion_entiere.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "legionnaire_de_ligne": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "behemothmoon:legionnaire_de_ligne"
+            }
+          }
+        ]
+      }
+    },
+    "briseur_ecarlate": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "behemothmoon:briseur_ecarlate"
+            }
+          }
+        ]
+      }
+    },
+    "cavalier_de_bronze": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "behemothmoon:cavalier_de_bronze"
+            }
+          }
+        ]
+      }
+    },
+    "vigie_des_cretes": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "behemothmoon:vigie_des_cretes"
+            }
+          }
+        ]
+      }
+    },
+    "titan_de_korvath": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "behemothmoon:titan_de_korvath"
+            }
+          }
+        ]
+      }
+    },
+    "molosse_de_garde_de_korvath": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "behemothmoon:molosse_de_garde_de_korvath"
+            }
+          }
+        ]
+      }
+    },
+    "tusker": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "behemothmoon:tusker"
+            }
+          }
+        ]
+      }
+    },
+    "graveur_des_sceaux": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "behemothmoon:graveur_des_sceaux"
+            }
+          }
+        ]
+      }
+    },
+    "aiguilleur_de_sang": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "behemothmoon:aiguilleur_de_sang"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "legionnaire_de_ligne"
+    ],
+    [
+      "briseur_ecarlate"
+    ],
+    [
+      "cavalier_de_bronze"
+    ],
+    [
+      "vigie_des_cretes"
+    ],
+    [
+      "titan_de_korvath"
+    ],
+    [
+      "molosse_de_garde_de_korvath"
+    ],
+    [
+      "tusker"
+    ],
+    [
+      "graveur_des_sceaux"
+    ],
+    [
+      "aiguilleur_de_sang"
+    ]
+  ]
+}

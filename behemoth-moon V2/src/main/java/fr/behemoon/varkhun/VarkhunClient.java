@@ -55,12 +55,22 @@ public final class VarkhunClient {
         @Override protected float getDeathMaxRotation(Varkhun d){return 0;}
         @Override public void render(Varkhun d,float yaw,float pt,PoseStack pose,MultiBufferSource source,int light) {
             pose.pushPose();
+            // v2.34.0 - bank and pitch in flight, about the body's centre
+            float bank=Mth.lerp(pt,d.bankO,d.bank),tilt=Mth.lerp(pt,d.tiltO,d.tilt);
+            if(Math.abs(bank)>.1f||Math.abs(tilt)>.1f) {
+                float by=(float)Math.toRadians(Mth.rotLerp(pt,d.yBodyRotO,d.yBodyRot));
+                float fx=-Mth.sin(by),fz=Mth.cos(by);
+                pose.translate(0,7,0);
+                pose.mulPose(new org.joml.Quaternionf().rotateAxis((float)Math.toRadians(bank),fx,0,fz));
+                pose.mulPose(new org.joml.Quaternionf().rotateAxis((float)Math.toRadians(tilt),fz,0,-fx));
+                pose.translate(0,-7,0);
+            }
             super.render(d,yaw,pt,pose,source,light);
             pose.popPose();
             if(d.isInvisible())return;
             float age=d.time()+pt;
             Vec3 base=d.getPosition(pt);
-            Vec3 mouth=d.point(0,pt).subtract(base);
+            Vec3 mouth=d.point(0,pt).add(d.headAxis(pt).scale(.8)).subtract(base);
             Vec3 dir=Vec3.directionFromRotation(0,Mth.rotLerp(pt,d.yBodyRotO,d.yBodyRot));
             HeatMesh fx=new HeatMesh(pose,source,age);
             if(d.breathing()) {

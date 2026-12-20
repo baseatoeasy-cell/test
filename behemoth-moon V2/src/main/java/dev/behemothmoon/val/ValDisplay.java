@@ -43,6 +43,9 @@ public final class ValDisplay {
         GlbPose pose;
         int head = -2;
         int tool = -1;
+        /** v2.34.0 - thighs and boots (or whole legs) for the seated pose. */
+        int[] thighs = new int[0];
+        int[] boots = new int[0];
         String clip = "";
         float time;
         String fromClip;
@@ -140,6 +143,24 @@ public final class ValDisplay {
         if (st.head == -2) {
             st.head = -1;
             st.tool = -1;
+            java.util.List<Integer> th = new java.util.ArrayList<>(), bo = new java.util.ArrayList<>();
+            for (String side : new String[]{"D", "G"}) {
+                int c = -1, b = -1;
+                for (int i = 0; i < m.glb.nodes.size(); i++) {
+                    String n = m.glb.nodes.get(i).name;
+                    if (("cuisse_" + side).equals(n) || ("jambe_" + side.toLowerCase(java.util.Locale.ROOT)).equals(n)) {
+                        c = i;
+                    } else if (("botte_" + side).equals(n)) {
+                        b = i;
+                    }
+                }
+                if (c >= 0) {
+                    th.add(c);
+                    bo.add(b);
+                }
+            }
+            st.thighs = th.stream().mapToInt(Integer::intValue).toArray();
+            st.boots = bo.stream().mapToInt(Integer::intValue).toArray();
             for (int i = 0; i < m.glb.nodes.size(); i++) {
                 if ("tete".equals(m.glb.nodes.get(i).name)) {
                     st.head = i;
@@ -166,18 +187,27 @@ public final class ValDisplay {
         float bodyYaw = Mth.rotLerp(pt, v.yBodyRotO, v.yBodyRot);
         String key;
         float time;
+        float walkW = 1.0F;
         boolean sleeping = v.hasPose(Pose.SLEEPING) && v.getBedOrientation() != null;
+        boolean seated = v.getVehicle() instanceof ValSeat && !sleeping;
         if (action != null && !sleeping) {
             key = clipOf(action.kind);
             time = (float) Math.max(0, (t - action.start) / 20.0);
             if (Float.isFinite(action.yaw)) {
                 bodyYaw = action.yaw;
             }
-        } else if (!sleeping && v.walkAnimation.isMoving()) {
+        } else if (!sleeping && !seated && v.walkAnimation.isMoving()) {
             key = "marche";
             Glb.Clip walk = m.glb.clips.get(key);
             // one stride of the game's humanoid legs is 2π / 0.6662 of walk position
-            time = walk == null ? 0 : v.walkAnimation.position(pt) / 9.43F * walk.duration;
+            float cycle = 9.43F;
+            if (ValCitizens.job(v) == ValBrain.Job.AUBERGISTE) {
+                // v2.34.0 - the innkeeper's own stride (1.78 blocks a cycle: walk position grows 4 per block), his swing
+                // as wide as his pace (Alexandre, 19/12: "les mouvements de bras sont bizarres")
+                cycle = 7.12F;
+                walkW = Mth.clamp(v.walkAnimation.speed(pt) / 0.35F, 0.0F, 1.0F);
+            }
+            time = walk == null ? 0 : v.walkAnimation.position(pt) / cycle * walk.duration;
         } else {
             key = "repos";
             time = (float) ((t + (v.getId() & 63)) / 20.0);
@@ -199,17 +229,24 @@ public final class ValDisplay {
         Glb.Clip from = st.fromClip == null ? null : m.glb.clips.get(st.fromClip);
         float k = st.fadeStart < 0 ? 1.0F : (float) Mth.clamp((t - st.fadeStart) / FADE_TICKS, 0.0, 1.0);
         k = k * k * (3.0F - 2.0F * k);
+        Glb.Clip idle = walkW < 1.0F ? m.glb.clips.get("repos") : null;
         if (from != null && k < 1.0F) {
             pose.apply(from, wrap(from, st.fromTime, st.fromClip), 1.0F);
+        } else if (idle != null) {
+            pose.apply(idle, wrap(idle, (float) ((t + (v.getId() & 63)) / 20.0), "repos"), 1.0F);
         }
         if (clip != null) {
-            pose.apply(clip, wrap(clip, time, key), from != null && k < 1.0F ? k : 1.0F);
+            pose.apply(clip, wrap(clip, time, key), (from != null && k < 1.0F ? k : 1.0F) * walkW);
         }
         if (action == null && !sleeping && st.head >= 0) {
             float yaw = Mth.clamp(Mth.wrapDegrees(Mth.rotLerp(pt, v.yHeadRotO, v.yHeadRot) - bodyYaw), -70.0F, 70.0F);
             float pitch = Mth.clamp(Mth.lerp(pt, v.xRotO, v.getXRot()), -40.0F, 40.0F);
             pose.rotateLocal(st.head, 0, 1, 0, -yaw * Mth.DEG_TO_RAD);
             pose.rotateLocal(st.head, 1, 0, 0, pitch * Mth.DEG_TO_RAD);
+        }
+        float drop = 0.0F;
+        if (seated && action == null) {
+            drop = sit(m.glb, pose, st);
         }
         pose.bake();
         PoseStack ps = event.getPoseStack();
@@ -227,6 +264,10 @@ public final class ValDisplay {
             ps.mulPose(Axis.YP.rotationDegrees(-bodyYaw));
         }
         float scale = scale(ValCitizens.job(v));
+        if (seated) {
+            // the thighs on the stool's seat (the villager stands on the stool's block)
+            ps.translate(0.0F, (float) ValSeat.TOP + 0.07F - drop * scale, 0.0F);
+        }
         ps.scale(scale, scale, scale);
         ItemStack held = v.getMainHandItem();
         boolean showing = !held.isEmpty() && !sleeping && st.tool >= 0;
@@ -244,6 +285,27 @@ public final class ValDisplay {
         }
         ps.popPose();
         name(v, ps, buffers, light);
+    }
+
+    /**
+     * v2.34.0 - seated: the thighs forward, the boots hung under the knees (models with thighs and boots), or the whole
+     * legs forward (the Séléniens' one-piece legs). Returns the hip's height in the model.
+     */
+    private static float sit(Glb glb, GlbPose pose, State st) {
+        float hip = 0.0F;
+        for (int k = 0; k < st.thighs.length; k++) {
+            int c = st.thighs[k], b = st.boots[k];
+            float[] ct = glb.nodes.get(c).t;
+            hip = Math.max(hip, ct[1]);
+            if (b >= 0) {
+                float len = ct[1] - glb.nodes.get(b).t[1];
+                pose.rotateLocal(c, 1, 0, 0, -90.0F * Mth.DEG_TO_RAD);
+                pose.offset(b, 0.0F, len, len);
+            } else {
+                pose.rotateLocal(c, 1, 0, 0, -86.0F * Mth.DEG_TO_RAD);
+            }
+        }
+        return hip > 0 ? hip : 0.6F;
     }
 
     private static float wrap(Glb.Clip clip, float time, String key) {

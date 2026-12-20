@@ -1,0 +1,97 @@
+{
+  "parent": "behemothmoon:premiere_prise",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:hareng_de_brume_cru"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.eaux_des_mers.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.eaux_des_mers.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hareng_de_brume_cru": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:hareng_de_brume_cru"
+            ]
+          }
+        ]
+      }
+    },
+    "gobie_des_greves_cru": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:gobie_des_greves_cru"
+            ]
+          }
+        ]
+      }
+    },
+    "chabot_du_corail_cru": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:chabot_du_corail_cru"
+            ]
+          }
+        ]
+      }
+    },
+    "fusant_amethyste_cru": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:fusant_amethyste_cru"
+            ]
+          }
+        ]
+      }
+    },
+    "voilier_des_brisants_cru": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:voilier_des_brisants_cru"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "hareng_de_brume_cru"
+    ],
+    [
+      "gobie_des_greves_cru"
+    ],
+    [
+      "chabot_du_corail_cru"
+    ],
+    [
+      "fusant_amethyste_cru"
+    ],
+    [
+      "voilier_des_brisants_cru"
+    ]
+  ]
+}

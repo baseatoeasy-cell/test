@@ -1,0 +1,42 @@
+{
+  "parent": "behemothmoon:etabli_jade",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:jade_door"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.porte_jade.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.porte_jade.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": [
+                  "behemothmoon:jade_door"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ]
+}

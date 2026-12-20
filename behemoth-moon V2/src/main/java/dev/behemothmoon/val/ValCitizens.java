@@ -44,6 +44,7 @@ import net.minecraftforge.registries.RegistryObject;
 import java.util.EnumMap;
 import java.util.IdentityHashMap;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -177,6 +178,9 @@ public final class ValCitizens {
         ValBrain.Job job = job(v);
         ValFamily.tick(v, (ServerLevel) v.level(), (v.tickCount + v.getId()) % 80);
         int phase = (v.tickCount + v.getId()) % 20;
+        if (phase == 7) {
+            ValSeat.consider(v, (ServerLevel) v.level()); // v2.34.0 - a stool to sit on
+        }
         if (job != null) {
             ValWork.tick(v, job);
             if (phase == 0) {
@@ -226,18 +230,29 @@ public final class ValCitizens {
         }
         NEXT_SEARCH.put(v, now + 40 + v.getRandom().nextInt(20));
         PoiManager poi = level.getPoiManager();
-        Optional<BlockPos> found = poi.findClosest(VAL_POST, v.blockPosition(), 48, PoiManager.Occupancy.HAS_SPACE);
-        if (found.isEmpty()) {
+        // v2.34.0 - the five nearest free posts in turn, not the nearest alone (Alexandre, 19/12: many Séléniens around
+        // several counters, only some took the trade - an unreachable nearest post held the others back for good)
+        BlockPos me = v.blockPosition();
+        List<BlockPos> free = poi.findAll(VAL_POST, p -> true, me, 48, PoiManager.Occupancy.HAS_SPACE)
+                .map(BlockPos::immutable).sorted(java.util.Comparator.comparingDouble(p -> p.distSqr(me))).limit(5).toList();
+        if (free.isEmpty()) {
             return;
         }
-        Path path = v.getNavigation().createPath(found.get(), 1);
-        if (path == null || !path.canReach()) {
+        BlockPos at = null;
+        for (BlockPos p : free) {
+            Path path = v.getNavigation().createPath(p, 2);
+            if (path != null && path.canReach()) {
+                at = p;
+                break;
+            }
+        }
+        if (at == null) {
             NEXT_SEARCH.put(v, now + 200 + v.getRandom().nextInt(100));
             return;
         }
-        BlockPos at = found.get();
         ValBrain.Job job = poi.getType(at).map(h -> jobOf(h.value())).orElse(null);
-        if (job == null || poi.take(VAL_POST, (h, p) -> p.equals(at), at, 1).isEmpty()) {
+        BlockPos post = at;
+        if (job == null || poi.take(VAL_POST, (h, p) -> p.equals(post), post, 1).isEmpty()) {
             return;
         }
         // The game's own path (a "potential" site, then the trade on arrival) is unusable here: an unemployed villager's

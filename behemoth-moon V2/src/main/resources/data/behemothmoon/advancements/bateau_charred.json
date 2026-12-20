@@ -1,0 +1,38 @@
+{
+  "parent": "behemothmoon:etabli_charred",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:charred_boat"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.bateau_charred.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.bateau_charred.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:charred_boat",
+              "behemothmoon:charred_chest_boat"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ]
+}

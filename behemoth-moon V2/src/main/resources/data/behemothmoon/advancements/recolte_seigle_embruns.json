@@ -1,0 +1,37 @@
+{
+  "parent": "behemothmoon:terre_du_val",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:seigle_embruns"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.recolte_seigle_embruns.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.recolte_seigle_embruns.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:seigle_embruns"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ]
+}

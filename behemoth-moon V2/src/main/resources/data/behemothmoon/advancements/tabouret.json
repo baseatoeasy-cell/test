@@ -1,0 +1,31 @@
+{
+  "parent": "behemothmoon:peuple_du_val",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:tabouret_val"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.tabouret.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.tabouret.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "a": {
+      "trigger": "behemothmoon:event",
+      "conditions": {
+        "event": "assis"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ]
+}

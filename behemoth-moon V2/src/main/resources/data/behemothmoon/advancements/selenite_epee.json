@@ -1,0 +1,37 @@
+{
+  "parent": "behemothmoon:selenite_matiere",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:selenite_sword"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.selenite_epee.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.selenite_epee.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:selenite_sword"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ]
+}

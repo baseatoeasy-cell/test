@@ -1,0 +1,322 @@
+{
+  "parent": "behemothmoon:heliorite_outils",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:heliorite_pickaxe"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.tous_outils.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.tous_outils.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "selenite_sword": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:selenite_sword"
+            ]
+          }
+        ]
+      }
+    },
+    "selenite_pickaxe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:selenite_pickaxe"
+            ]
+          }
+        ]
+      }
+    },
+    "selenite_axe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:selenite_axe"
+            ]
+          }
+        ]
+      }
+    },
+    "selenite_shovel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:selenite_shovel"
+            ]
+          }
+        ]
+      }
+    },
+    "selenite_hoe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:selenite_hoe"
+            ]
+          }
+        ]
+      }
+    },
+    "lunar_silver_sword": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:lunar_silver_sword"
+            ]
+          }
+        ]
+      }
+    },
+    "lunar_silver_pickaxe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:lunar_silver_pickaxe"
+            ]
+          }
+        ]
+      }
+    },
+    "lunar_silver_axe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:lunar_silver_axe"
+            ]
+          }
+        ]
+      }
+    },
+    "lunar_silver_shovel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:lunar_silver_shovel"
+            ]
+          }
+        ]
+      }
+    },
+    "lunar_silver_hoe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:lunar_silver_hoe"
+            ]
+          }
+        ]
+      }
+    },
+    "sanguinite_sword": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:sanguinite_sword"
+            ]
+          }
+        ]
+      }
+    },
+    "sanguinite_pickaxe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:sanguinite_pickaxe"
+            ]
+          }
+        ]
+      }
+    },
+    "sanguinite_axe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:sanguinite_axe"
+            ]
+          }
+        ]
+      }
+    },
+    "sanguinite_shovel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:sanguinite_shovel"
+            ]
+          }
+        ]
+      }
+    },
+    "sanguinite_hoe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:sanguinite_hoe"
+            ]
+          }
+        ]
+      }
+    },
+    "heliorite_sword": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:heliorite_sword"
+            ]
+          }
+        ]
+      }
+    },
+    "heliorite_pickaxe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:heliorite_pickaxe"
+            ]
+          }
+        ]
+      }
+    },
+    "heliorite_axe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:heliorite_axe"
+            ]
+          }
+        ]
+      }
+    },
+    "heliorite_shovel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:heliorite_shovel"
+            ]
+          }
+        ]
+      }
+    },
+    "heliorite_hoe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:heliorite_hoe"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "selenite_sword"
+    ],
+    [
+      "selenite_pickaxe"
+    ],
+    [
+      "selenite_axe"
+    ],
+    [
+      "selenite_shovel"
+    ],
+    [
+      "selenite_hoe"
+    ],
+    [
+      "lunar_silver_sword"
+    ],
+    [
+      "lunar_silver_pickaxe"
+    ],
+    [
+      "lunar_silver_axe"
+    ],
+    [
+      "lunar_silver_shovel"
+    ],
+    [
+      "lunar_silver_hoe"
+    ],
+    [
+      "sanguinite_sword"
+    ],
+    [
+      "sanguinite_pickaxe"
+    ],
+    [
+      "sanguinite_axe"
+    ],
+    [
+      "sanguinite_shovel"
+    ],
+    [
+      "sanguinite_hoe"
+    ],
+    [
+      "heliorite_sword"
+    ],
+    [
+      "heliorite_pickaxe"
+    ],
+    [
+      "heliorite_axe"
+    ],
+    [
+      "heliorite_shovel"
+    ],
+    [
+      "heliorite_hoe"
+    ]
+  ]
+}

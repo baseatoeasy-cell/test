@@ -1,0 +1,37 @@
+{
+  "parent": "behemothmoon:bois_jade",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:jade_crafting_table"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.etabli_jade.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.etabli_jade.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:jade_crafting_table"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ]
+}

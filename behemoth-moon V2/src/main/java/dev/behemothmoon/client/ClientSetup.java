@@ -29,6 +29,7 @@ public final class ClientSetup {
     public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
         // The falling star: glowing star + halo. The Meteor Beacon: its violet beam.
         event.registerEntityRenderer(ModEntities.METEOR.get(), FallingStarRenderer::new);
+        event.registerEntityRenderer(ModEntities.SIEGE_VAL.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
         dev.behemothmoon.registry.ModCreatures.TYPES.values().forEach(t ->
                 event.registerEntityRenderer(t.get(), dev.behemothmoon.client.glb.GlbCreatureRenderer::new));
         event.registerBlockEntityRenderer(ModBlocks.METEOR_BEACON_ENTITY.get(), MeteorBeaconRenderer::new);

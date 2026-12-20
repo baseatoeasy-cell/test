@@ -1067,7 +1067,8 @@ public class BehemoonCreature extends PathfinderMob {
                     && !(current.equals(s.walk) && v < (s.walkSpeed + s.runSpeed) * 0.6F * s.speedFactor);
             wanted = run ? s.run : s.has(s.walk) ? s.walk : s.idle;
         } else {
-            wanted = s.idle;
+            // v2.34.0 - a rest of its own while it fights (the royal guard: sword planted at rest, on guard in a fight)
+            wanted = getTarget() != null && s.behavior.has("combat_idle") ? s.behavior.get("combat_idle").getAsString() : s.idle;
         }
         if (!wanted.isEmpty() && (!wanted.equals(current) || !clipLoops())) {
             play(wanted, true);

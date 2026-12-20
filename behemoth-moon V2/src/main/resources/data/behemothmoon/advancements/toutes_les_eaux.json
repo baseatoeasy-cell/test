@@ -1,0 +1,232 @@
+{
+  "parent": "behemothmoon:eaux_ecarlates",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:raie_des_cendres_cru"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.toutes_les_eaux.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.toutes_les_eaux.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "truite_ilun_cru": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:truite_ilun_cru"
+            ]
+          }
+        ]
+      }
+    },
+    "poisson_jade_cru": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:poisson_jade_cru"
+            ]
+          }
+        ]
+      }
+    },
+    "goujon_fronde_cru": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:goujon_fronde_cru"
+            ]
+          }
+        ]
+      }
+    },
+    "anguille_racines_cru": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:anguille_racines_cru"
+            ]
+          }
+        ]
+      }
+    },
+    "deux_rames_cru": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:deux_rames_cru"
+            ]
+          }
+        ]
+      }
+    },
+    "hareng_de_brume_cru": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:hareng_de_brume_cru"
+            ]
+          }
+        ]
+      }
+    },
+    "gobie_des_greves_cru": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:gobie_des_greves_cru"
+            ]
+          }
+        ]
+      }
+    },
+    "chabot_du_corail_cru": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:chabot_du_corail_cru"
+            ]
+          }
+        ]
+      }
+    },
+    "fusant_amethyste_cru": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:fusant_amethyste_cru"
+            ]
+          }
+        ]
+      }
+    },
+    "voilier_des_brisants_cru": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:voilier_des_brisants_cru"
+            ]
+          }
+        ]
+      }
+    },
+    "anguille_des_events_cru": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:anguille_des_events_cru"
+            ]
+          }
+        ]
+      }
+    },
+    "gobie_des_scories_cru": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:gobie_des_scories_cru"
+            ]
+          }
+        ]
+      }
+    },
+    "hareng_de_braise_cru": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:hareng_de_braise_cru"
+            ]
+          }
+        ]
+      }
+    },
+    "raie_des_cendres_cru": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:raie_des_cendres_cru"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "truite_ilun_cru"
+    ],
+    [
+      "poisson_jade_cru"
+    ],
+    [
+      "goujon_fronde_cru"
+    ],
+    [
+      "anguille_racines_cru"
+    ],
+    [
+      "deux_rames_cru"
+    ],
+    [
+      "hareng_de_brume_cru"
+    ],
+    [
+      "gobie_des_greves_cru"
+    ],
+    [
+      "chabot_du_corail_cru"
+    ],
+    [
+      "fusant_amethyste_cru"
+    ],
+    [
+      "voilier_des_brisants_cru"
+    ],
+    [
+      "anguille_des_events_cru"
+    ],
+    [
+      "gobie_des_scories_cru"
+    ],
+    [
+      "hareng_de_braise_cru"
+    ],
+    [
+      "raie_des_cendres_cru"
+    ]
+  ]
+}

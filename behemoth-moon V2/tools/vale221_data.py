@@ -1763,6 +1763,8 @@ NAMES.update({
                                         "At the Heliorite anvil: may skip ranks (the ranks' sum is paid)"),
 })
 NAMES.update(_adv.lang())
+import advancements234 as _adv234
+NAMES.update(_adv234.lang())
 JEI["drake_de_vesh_spawn_egg"] = (
     "Drake de Vesh : une wyverne de la région écarlate. Un seul par nid, au sommet d'un territoire de 640 blocs (/behemothmoon locate drake) : il y dort. "
     "Il voit à 13 blocs, à 6,5 si vous êtes accroupi ; un coup le réveille. Il épargne les créatures de sa région (charognards, détritivores…) et Varkhûn ; "
@@ -1969,6 +1971,7 @@ NAMES.update({
                                             "Feels the Lava Golem within 256 blocks; redstone signal 1 to 15. Right-click: its state, distance and direction."),
     # the royal guards
     "entity.behemothmoon.gardien_espadon": ("Gardien royal à l'espadon", "Royal Greatsword Guardian"),
+    "entity.behemothmoon.siege_val": ("Siège du Val", "Vale Seat"),
     "entity.behemothmoon.gardien_gantelets": ("Gardien royal aux gantelets", "Royal Gauntlet Guardian"),
     "item.behemothmoon.gardien_espadon_spawn_egg": ("Œuf de Gardien royal à l'espadon", "Royal Greatsword Guardian Spawn Egg"),
     "item.behemothmoon.gardien_gantelets_spawn_egg": ("Œuf de Gardien royal aux gantelets", "Royal Gauntlet Guardian Spawn Egg"),
@@ -2038,8 +2041,10 @@ NAMES.update({
 _TRESORS233 = {
     "faucille_ilun": ("Récolte les cultures mûres dans un carré de 7 × 7 et les replante avec leurs propres graines ; une chance sur deux d'une récolte en plus par plant.",
                       "Harvests ripe crops in a 7 × 7 square and replants them from their own seeds; one chance in two of an extra harvest per plant."),
-    "grelot_prairies": ("Fait luire les animaux à 96 blocs pendant 30 s ; ceux à 48 blocs viennent à vous.",
-                        "Makes animals within 96 blocks glow for 30 s; those within 48 blocks come to you."),
+    "grelot_prairies": ("Fait luire tous les animaux paisibles à 96 blocs pendant 30 s, ceux de Béhémoon compris (Valcornes, Sautefailles du Croissant, Plieurs de cime…) ; "
+                        "ceux à 48 blocs viennent à vous et restent près de vous 15 s. Un tintement de cloche à l'activation.",
+                        "Makes every peaceful animal within 96 blocks glow for 30 s, Béhémoon's included (Valcornes, Crescent Rift Leapers, Treetop Folders…); "
+                        "those within 48 blocks come to you and stay near you for 15 s. A bell's chime when used."),
     "bobine_brume": ("Chute lente et Saut II pendant 60 s, pour vous et les joueurs alliés à 16 blocs. Tenue en main : aucun dégât de chute.",
                      "Slow Falling and Jump Boost II for 60 s, for you and allied players within 16 blocks. Held: no fall damage."),
     "rosee_cimes": ("Fait mûrir d'un coup jusqu'à 24 plantes dans un carré de 9 × 9.", "Ripens up to 24 plants at once in a 9 × 9 square."),
@@ -2130,26 +2135,32 @@ JEI["gardien_espadon_spawn_egg"] = (
     "Gardien royal à l'espadon : un des deux gardiens royaux du Val. Pour l'instant seulement par cet œuf. Il garde la place où on l'a posé et y revient après l'alerte.|"
     "Il protège les villageois séléniens et les joueurs : il attaque la Légion écarlate, les monstres, les créatures qui chassent un joueur ou un villageois, "
     "et quiconque frappe un villageois sélénien ou un gardien (un joueur en survie, pendant 30 s). Jamais un villageois, l'animal d'un joueur, un autre gardien ou un creeper.|"
-    "Il couvre le terrain dégagé : il court au contact, enchaîne la triple taille (trois coups, le dernier en pivot, qui balaie large) ou le fendant à deux mains (un coup lourd). "
-    "Ses coups laissent des traînées de jade.|"
-    "Valeurs d'essai : 180 PV, 14 d'armure, 14 d'attaque (triple taille 13, 13 puis 18 ; fendant 31).",
+    "Au repos, il se tient l'épée plantée devant lui, les deux mains sur la poignée ; face à un ennemi, il se met en garde.|"
+    "Il couvre le terrain dégagé : de 4,5 à 11 blocs, il fond sur l'ennemi d'un dash et frappe dans la foulée ; au contact, il taille d'un coup, se rapproche et retaille, "
+    "ou abat le fendant à deux mains (un coup lourd). La triple taille (trois coups, le dernier en pivot, qui balaie large) seulement quand il est sûr de toucher : "
+    "l'ennemi tout près, devant lui, presque immobile. Ses coups laissent des traînées de jade.|"
+    "Valeurs d'essai : 320 PV, 18 d'armure, 20 d'attaque (taille 22 ; fendant 44 ; triple taille 18, 18 puis 26).",
     "Royal Greatsword Guardian: one of the Vale's two royal guards. For now only from this egg. He keeps the place where he was set down and comes back to it after an alarm.|"
     "He protects the Selenian villagers and the players: he attacks the Scarlet Legion, monsters, creatures hunting a player or a villager, "
     "and whoever strikes a Selenian villager or a guard (a player in survival, for 30 s). Never a villager, a player's pet, another guard or a creeper.|"
-    "He covers the open ground: he runs in, then the triple cut (three blows, the last one pivoting, sweeping wide) or the two-handed overhead cut (one heavy blow). "
-    "His blows leave jade trails.|"
-    "Test values: 180 HP, 14 armour, 14 attack (triple cut 13, 13 then 18; overhead cut 31).")
+    "At rest he stands with his sword planted before him, both hands on the grip; facing a foe, he comes on guard.|"
+    "He covers the open ground: from 4.5 to 11 blocks he rushes the foe with a dash and strikes straight after; at close quarters he cuts once, closes in and cuts again, "
+    "or brings down the two-handed overhead cut (one heavy blow). The triple cut (three blows, the last one pivoting, sweeping wide) only when he is sure to hit: "
+    "the foe very close, before him, hardly moving. His blows leave jade trails.|"
+    "Test values: 320 HP, 18 armour, 20 attack (cut 22; overhead cut 44; triple cut 18, 18 then 26).")
 JEI["gardien_gantelets_spawn_egg"] = (
     "Gardien royal aux gantelets : un des deux gardiens royaux du Val. Pour l'instant seulement par cet œuf. Il garde la place où on l'a posé et y revient après l'alerte.|"
     "Mêmes amis et mêmes ennemis que le gardien à l'espadon. Lui dégage le passage quand l'ennemi presse : direct, crochet ou uppercut, une à trois frappes "
     "(après une touche, 72 % de chances d'enchaîner, puis 45 %), sans répéter le même coup ; la série s'arrête si l'ennemi recule.|"
-    "Le grand coup de pied expulse l'ennemi touché (toutes les 6 s) ; le fracas est un saut qui frappe le sol autour de lui (toutes les 8 s, s'il a la place de sauter).|"
-    "Valeurs d'essai : 180 PV, 14 d'armure, 14 d'attaque (direct 11, crochet 13, uppercut 15, coup de pied 17, fracas 22).",
+    "Le grand coup de pied projette l'ennemi touché quelques blocs en arrière (toutes les 5 s, moins loin s'il résiste au recul) ; le fracas est un saut qui frappe le sol autour de lui "
+    "(toutes les 6 s, s'il a la place de sauter).|"
+    "Valeurs d'essai : 320 PV, 18 d'armure, 20 d'attaque (direct 16, crochet 18, uppercut 22, coup de pied 26, fracas 32).",
     "Royal Gauntlet Guardian: one of the Vale's two royal guards. For now only from this egg. He keeps the place where he was set down and comes back to it after an alarm.|"
     "Same friends and same foes as the greatsword guardian. He clears the way when the foe presses in: jab, hook or uppercut, one to three blows "
     "(after a hit, a 72% chance to go on, then 45%), never the same blow twice in a row; the series stops if the foe steps back.|"
-    "The great kick throws the struck foe back (every 6 s); the crash is a leap that strikes the ground around him (every 8 s, if he has room to jump).|"
-    "Test values: 180 HP, 14 armour, 14 attack (jab 11, hook 13, uppercut 15, kick 17, crash 22).")
+    "The great kick throws the struck foe a few blocks back (every 5 s, less far if it resists knockback); the crash is a leap that strikes the ground around him "
+    "(every 6 s, if he has room to jump).|"
+    "Test values: 320 HP, 18 armour, 20 attack (jab 16, hook 18, uppercut 22, kick 26, crash 32).")
 # the inn, the stool, the phonograph
 _POST_FR = "Un villageois sélénien sans métier qui le trouve libre devient "
 _POST_EN = "A Selenian villager without a trade who finds it free becomes "
@@ -2157,11 +2168,11 @@ JEI["comptoir_auberge"] = (
     "Comptoir de l'auberge : le poste de l'Aubergiste du Val. " + _POST_FR + "Aubergiste.|"
     "Autour de son comptoir (12 blocs), l'aubergiste fait tourner l'auberge avec les autres meubles : il coupe les racines au billot, fait mijoter la marmite du fourneau, "
     "tire les chopes à la tireuse et sert les repas sur les tables ; chaque meuble ne sert qu'à un aubergiste à la fois. Sans rien à faire, il mange une bouchée ou boit une gorgée, "
-    "et il salue les joueurs qui viennent au comptoir.|Il vend la boisson d'orge mousseuse, des plats, des meubles d'auberge et, au rang Maître, le phonographe d'Ilun.",
+    "et il salue les joueurs qui viennent au comptoir, ou fait un tour dans son auberge.|Il vend la boisson d'orge mousseuse, des plats, des meubles d'auberge et, au rang Maître, le phonographe d'Ilun.",
     "Inn Counter: the Vale Innkeeper's post. " + _POST_EN + "an Innkeeper.|"
     "Around his counter (12 blocks), the innkeeper runs the inn with the other furniture: he cuts roots at the chopping block, simmers the stove's pot, "
     "draws mugs at the barley tap and serves meals on the tables; each piece serves one innkeeper at a time. With nothing to do, he eats a bite or takes a sip, "
-    "and greets the players who come to the counter.|He sells the frothy barley drink, dishes, inn furniture and, at Master rank, the Ilun phonograph.")
+    "and greets the players who come to the counter, or takes a stroll through his inn.|He sells the frothy barley drink, dishes, inn furniture and, at Master rank, the Ilun phonograph.")
 JEI["billot_auberge"] = ("Billot du Val : l'aubergiste y coupe quatre rondelles de racines ; au quatrième coup, une portion est prête (4 au plus). Clic : les portions prêtes.",
                          "Vale Chopping Block: the innkeeper cuts four slices of roots on it; at the fourth blow, a portion is ready (4 at most). Click: the portions ready.")
 JEI["fourneau_auberge"] = ("Fourneau à marmite : l'aubergiste y fait mijoter une portion préparée au billot, qui devient une portion de ragoût (4 au plus). Il éclaire un peu. Clic : les portions.",
@@ -2176,11 +2187,15 @@ JEI["tabouret_val"] = (
     "Tabouret du Val : le poste du Musicien du Val. " + _POST_FR + "Musicien. Son instrument dépend de sa tenue : simple la lyre, écharpe la flûte de Pan, apparat le tambour.|"
     "Aux heures de travail, un musicien donne un concert à son tabouret avec les musiciens libres à 16 blocs (un par instrument) : la lyre s'assoit sur le tabouret, "
     "les autres se tiennent de part et d'autre, tournés comme le tabouret. Ils s'accordent, jouent « Les rives d'Ilun » (deux fois en trio) et saluent ensemble.|"
-    "Les joueurs qui écoutent à 16 blocs reçoivent Régénération I. Pas de concert à 16 blocs d'un phonographe qui joue ; une alerte l'arrête.",
+    "Les joueurs qui écoutent à 16 blocs reçoivent Régénération I. Pas de concert à 16 blocs d'un phonographe qui joue ; une alerte l'arrête.|"
+    "On s'y assoit : clic droit pour s'asseoir, accroupi pour se lever. Les villageois séléniens et les aubergistes sans rien à faire vont s'asseoir sur un tabouret libre "
+    "à 10 blocs, de 30 à 90 s, tournés vers la table ou le comptoir voisin ; ils se lèvent pour le travail, la nuit, le danger ou un concert à ce tabouret.",
     "Vale Stool: the Vale Musician's post. " + _POST_EN + "a Musician. His instrument depends on his outfit: plain the lyre, scarf the pan flute, formal the drum.|"
     "During work hours, a musician gives a concert at his stool with the free musicians within 16 blocks (one per instrument): the lyre sits on the stool, "
     "the others stand on either side, facing the way the stool faces. They tune, play “The Shores of Ilun” (twice as a trio) and bow together.|"
-    "Players listening within 16 blocks get Regeneration I. No concert within 16 blocks of a playing phonograph; an alarm stops it.")
+    "Players listening within 16 blocks get Regeneration I. No concert within 16 blocks of a playing phonograph; an alarm stops it.|"
+    "You can sit on it: right-click to sit, sneak to get up. Selenian villagers and innkeepers with nothing to do go and sit on a free stool "
+    "within 10 blocks for 30 to 90 s, facing the table or counter beside it; they get up for work, the night, danger or a concert at that stool.")
 JEI["phonographe_ilun"] = (
     "Phonographe d'Ilun : clic droit pour choisir un air ; on peut fermer l'écran et continuer à l'écouter (16 blocs autour). Le choix est commun à tous les joueurs autour de ce phonographe.|"
     "Lecture, pause, arrêt, précédent, suivant, volume, et trois modes : liste, en boucle, un seul titre. Quatre airs du Val pour l'instant ; d'autres viendront.",

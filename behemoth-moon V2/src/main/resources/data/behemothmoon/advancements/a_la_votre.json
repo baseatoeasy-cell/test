@@ -1,0 +1,35 @@
+{
+  "parent": "behemothmoon:pain_ilun",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:boisson_orge_mousseuse"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.a_la_votre.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.a_la_votre.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": [
+            "behemothmoon:boisson_orge_mousseuse"
+          ]
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ]
+}

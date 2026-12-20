@@ -1,0 +1,40 @@
+{
+  "parent": "behemothmoon:sanguinite_matiere",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:sanguinite_chestplate"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.sanguinite_armure.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.sanguinite_armure.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:sanguinite_helmet",
+              "behemothmoon:sanguinite_chestplate",
+              "behemothmoon:sanguinite_leggings",
+              "behemothmoon:sanguinite_boots"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ]
+}

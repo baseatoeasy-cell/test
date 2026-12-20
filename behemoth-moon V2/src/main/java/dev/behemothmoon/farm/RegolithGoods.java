@@ -294,6 +294,9 @@ public final class RegolithGoods {
             ServerLevel level = (ServerLevel) m.level();
             if (m.getRandom().nextInt(3) == 0) {
                 m.owner = player.getUUID();
+                if (player instanceof net.minecraft.server.level.ServerPlayer sp) {
+                    dev.behemothmoon.advancement.ModTriggers.award(sp, "apprivoise_loup"); // v2.34.0
+                }
                 m.sitting = false;
                 m.setTarget(null);
                 m.hunting = null;

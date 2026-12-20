@@ -125,6 +125,15 @@ public final class ModEntities {
                     .updateInterval(1)
                     .fireImmune()
                     .build(BehemothMoon.MOD_ID + ":crescent_cart"));
+    /** v2.34.0 - the seat of a Val stool (players and Séléniens sit on it). */
+    public static final RegistryObject<EntityType<dev.behemothmoon.val.ValSeat>> SIEGE_VAL = ENTITIES.register("siege_val",
+            () -> EntityType.Builder.<dev.behemothmoon.val.ValSeat>of(dev.behemothmoon.val.ValSeat::new, MobCategory.MISC)
+                    .sized(0.3F, 0.3F)
+                    .clientTrackingRange(8)
+                    .updateInterval(20)
+                    .fireImmune()
+                    .noSummon()
+                    .build(BehemothMoon.MOD_ID + ":siege_val"));
     /** v2.25.1 - the Drake de Vesh's fireball. */
     public static final RegistryObject<EntityType<dev.behemothmoon.entity.DrakeFireball>> DRAKE_FIREBALL = ENTITIES.register("boule_de_feu_du_drake",
             () -> EntityType.Builder.<dev.behemothmoon.entity.DrakeFireball>of(dev.behemothmoon.entity.DrakeFireball::new, MobCategory.MISC)

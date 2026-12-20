@@ -367,6 +367,8 @@ public final class LegionBrain {
         /** v2.33.0 - a blow of this attack landed; the rank in a series of blows (the royal guard's fists). */
         private boolean landed;
         private int rank;
+        /** v2.34.0 - this lunge's length (a dash stops short of its foe). */
+        private double lungeDist = -1;
 
         FightGoal(BehemoonCreature m) {
             this.m = m;
@@ -541,6 +543,15 @@ public final class LegionBrain {
                 if (w <= 0 || ranged && !sees) {
                     continue;
                 }
+                // v2.34.0 - a series only when it cannot miss: the foe close, before it, hardly moving
+                if (a.has("sure")) {
+                    // (moved since the last tick: a player's motion is only known that way on the server)
+                    double speed = Math.hypot(t.getX() - t.xo, t.getZ() - t.zo);
+                    float off = Math.abs(Mth.wrapDegrees(m.yawTo(t.position()) - m.getYRot()));
+                    if (speed > 0.08 || off > 35.0F || !sees || d > f(a, "sure", 2.6F)) {
+                        continue;
+                    }
+                }
                 // v2.33.0 - room to leap (the royal guard's crash)
                 if (a.has("headroom")) {
                     boolean room = true;
@@ -613,6 +624,10 @@ public final class LegionBrain {
             cur = a;
             landed = false;
             rank = 0;
+            lungeDist = -1;
+            if (a.has("lunge") && a.getAsJsonObject("lunge").has("to_target") && t != null) {
+                lungeDist = Math.max(0.0, Math.min(f(a.getAsJsonObject("lunge"), "distance", 3.0F), m.distanceTo(t) - f(a.getAsJsonObject("lunge"), "stop", 2.2F)));
+            }
             curClip = a.get("clip").getAsString();
             start = now;
             done.clear();
@@ -663,7 +678,16 @@ public final class LegionBrain {
                         }
                         boolean hitNow = false;
                         for (LivingEntity e : struck(m, f(h, "reach", 2.2F), f(h, "arc", 90.0F), yaw)) {
-                            hitNow |= hurt(m, e, attack(m) * f(h, "dmg", 1.0F), f(h, "knock", 0.4F));
+                            boolean hit = hurt(m, e, attack(m) * f(h, "dmg", 1.0F), f(h, "knock", 0.4F));
+                            hitNow |= hit;
+                            if (hit && h.has("launch")) {
+                                // v2.34.0 - thrown back a few blocks (the royal guard's kick), less for the sturdy
+                                JsonArray l = h.getAsJsonArray("launch");
+                                double res = 1.0 - 0.6 * e.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE);
+                                Vec3 dir = forward(yaw).scale(l.get(0).getAsDouble() * res);
+                                e.setDeltaMovement(dir.x, l.get(1).getAsDouble() * Math.max(0.4, res), dir.z);
+                                e.hurtMarked = true;
+                            }
                         }
                         landed |= hitNow;
                         // v2.33.0 - the sound of a blow that lands (the air's sound alone when it misses)
@@ -736,7 +760,7 @@ public final class LegionBrain {
                         yaw = Mth.approachDegrees(yaw, m.yawTo(t.position()), 6.0F);
                         m.setLockedYaw(yaw);
                     }
-                    double step = f(l, "distance", 3.0F) / Math.max(1.0F, (a1 - a0) * 20.0F);
+                    double step = (lungeDist >= 0 ? lungeDist : f(l, "distance", 3.0F)) / Math.max(1.0F, (a1 - a0) * 20.0F);
                     m.move(MoverType.SELF, forward(yaw).scale(step));
                     if (m.horizontalCollision) {
                         blocked = true;
@@ -757,8 +781,24 @@ public final class LegionBrain {
                     m.stopActions();
                 }
                 JsonObject chain = cur.has("combo") && landed ? cur.getAsJsonObject("combo") : null;
+                JsonArray then = cur.has("then") ? cur.getAsJsonArray("then") : null;
                 String was = curClip;
                 end();
+                // v2.34.0 - straight on with a blow after a dash, when the foe is in reach
+                if (then != null && t != null && t.isAlive() && foe(m, t)) {
+                    double dd = m.distanceTo(t);
+                    List<JsonObject> next = new ArrayList<>();
+                    for (JsonElement e : then) {
+                        JsonObject a = find(e.getAsString());
+                        if (a != null && dd <= a.getAsJsonArray("range").get(1).getAsFloat()) {
+                            next.add(a);
+                        }
+                    }
+                    if (!next.isEmpty()) {
+                        begin(next.get(m.getRandom().nextInt(next.size())), now, t);
+                        return;
+                    }
+                }
                 // v2.33.0 - a series of blows: after a blow that landed, maybe the next, on the same foe still close
                 if (chain != null && t != null && t.isAlive() && foe(m, t) && rank + 1 < (int) f(chain, "max", 3.0F)
                         && m.distanceTo(t) <= f(chain, "within", 2.0F) && m.getSensing().hasLineOfSight(t)) {

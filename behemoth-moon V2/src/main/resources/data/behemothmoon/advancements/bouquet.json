@@ -1,0 +1,202 @@
+{
+  "parent": "behemothmoon:fleur",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:starpetal"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.bouquet.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.bouquet.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "moon_lily": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:moon_lily"
+            ]
+          }
+        ]
+      }
+    },
+    "dawn_tulip": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:dawn_tulip"
+            ]
+          }
+        ]
+      }
+    },
+    "night_orchid": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:night_orchid"
+            ]
+          }
+        ]
+      }
+    },
+    "moon_violet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:moon_violet"
+            ]
+          }
+        ]
+      }
+    },
+    "moonbloom": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:moonbloom"
+            ]
+          }
+        ]
+      }
+    },
+    "starpetal": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:starpetal"
+            ]
+          }
+        ]
+      }
+    },
+    "selenite_rose": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:selenite_rose"
+            ]
+          }
+        ]
+      }
+    },
+    "starlace": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:starlace"
+            ]
+          }
+        ]
+      }
+    },
+    "star_anemone": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:star_anemone"
+            ]
+          }
+        ]
+      }
+    },
+    "violet_tuft": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:violet_tuft"
+            ]
+          }
+        ]
+      }
+    },
+    "ember_bloom": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:ember_bloom"
+            ]
+          }
+        ]
+      }
+    },
+    "lunar_lily": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:lunar_lily"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "moon_lily"
+    ],
+    [
+      "dawn_tulip"
+    ],
+    [
+      "night_orchid"
+    ],
+    [
+      "moon_violet"
+    ],
+    [
+      "moonbloom"
+    ],
+    [
+      "starpetal"
+    ],
+    [
+      "selenite_rose"
+    ],
+    [
+      "starlace"
+    ],
+    [
+      "star_anemone"
+    ],
+    [
+      "violet_tuft"
+    ],
+    [
+      "ember_bloom"
+    ],
+    [
+      "lunar_lily"
+    ]
+  ]
+}

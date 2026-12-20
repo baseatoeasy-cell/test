@@ -273,6 +273,16 @@ public final class GlbPose {
         o[6] = qa.w;
     }
 
+    /** v2.34.0 - moves a node in its parent's space, after the clips (the seated Séléniens' boots). */
+    public void offset(int node, float x, float y, float z) {
+        if (node < 0 || node >= trs.length) {
+            return;
+        }
+        trs[node][0] += x;
+        trs[node][1] += y;
+        trs[node][2] += z;
+    }
+
     /** World matrix of a node (after bake): anchors for effects (mouth, breath...). */
     public Matrix4f world(int node) {
         return world[node];

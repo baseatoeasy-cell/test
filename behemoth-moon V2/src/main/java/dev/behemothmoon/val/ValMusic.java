@@ -76,6 +76,16 @@ public final class ValMusic {
         return IN.containsKey(v);
     }
 
+    /** v2.34.0 - a concert is held at this stool (whoever sits on it gets up). */
+    static boolean uses(BlockPos stool) {
+        for (Concert c : IN.values()) {
+            if (c.stool.equals(stool)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     static void tick(Villager v, ServerLevel level, long now, boolean round) {
         Concert c = IN.get(v);
         if (c == null) {
@@ -137,6 +147,7 @@ public final class ValMusic {
         if (stage == JOUER && now % 40 == 0 && c.players.keySet().iterator().next() == v) {
             for (ServerPlayer p : level.getPlayers(p -> p.distanceToSqr(c.stool.getX() + 0.5, c.stool.getY(), c.stool.getZ() + 0.5) < 256 && !p.isSpectator())) {
                 p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 60, 0, true, true));
+                dev.behemothmoon.advancement.ModTriggers.award(p, "concert");
             }
         }
     }

@@ -1,0 +1,37 @@
+{
+  "parent": "behemothmoon:terre_du_val",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:lamelle_varech_du_croissant"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.recolte_lamelle_varech_du_croissant.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.recolte_lamelle_varech_du_croissant.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:lamelle_varech_du_croissant"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ]
+}

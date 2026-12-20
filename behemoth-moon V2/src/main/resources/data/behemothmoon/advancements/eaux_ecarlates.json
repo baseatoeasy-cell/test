@@ -1,0 +1,82 @@
+{
+  "parent": "behemothmoon:premiere_prise",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:hareng_de_braise_cru"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.eaux_ecarlates.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.eaux_ecarlates.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "anguille_des_events_cru": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:anguille_des_events_cru"
+            ]
+          }
+        ]
+      }
+    },
+    "gobie_des_scories_cru": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:gobie_des_scories_cru"
+            ]
+          }
+        ]
+      }
+    },
+    "hareng_de_braise_cru": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:hareng_de_braise_cru"
+            ]
+          }
+        ]
+      }
+    },
+    "raie_des_cendres_cru": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:raie_des_cendres_cru"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "anguille_des_events_cru"
+    ],
+    [
+      "gobie_des_scories_cru"
+    ],
+    [
+      "hareng_de_braise_cru"
+    ],
+    [
+      "raie_des_cendres_cru"
+    ]
+  ]
+}

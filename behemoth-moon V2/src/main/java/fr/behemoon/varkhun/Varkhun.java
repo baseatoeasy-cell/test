@@ -46,6 +46,14 @@ public final class Varkhun extends PathfinderMob implements GeoEntity {
     private int ranged;
     /** v2.33.0 - dives made in this flight, the air breath (ticks left, recharge), stuck ticks in the air. */
     private int dives, breath, breathCd, airStuck;
+    /** v2.34.0 - smoothed ground speed; the tail lash's pivot heading; strafing passes made; damage taken lately. */
+    private Vec3 groundVel=Vec3.ZERO;
+    private float pivot=Float.NaN;
+    private int passes, hurtTimer;
+    private boolean inPass;
+    private float hurtRecent;
+    /** Client: the body's bank and pitch in flight (eased). */
+    float bank, bankO, tilt, tiltO;
 
     public Varkhun(EntityType<? extends Varkhun> type,Level level) {
         super(type,level);
@@ -74,8 +82,11 @@ public final class Varkhun extends PathfinderMob implements GeoEntity {
         return getPosition(partial).add(vec.x,vec.y,vec.z);
     }
     private void endpoint(Vec3 target) {entityData.set(GOAL,target.subtract(position()).toVector3f());}
+    /** v2.34.0 - the test harness's ear (null in play). */
+    public static java.util.function.Consumer<String> TRACE;
     private void change(Act next) {
         if (next==action()) return;
+        if (TRACE!=null) TRACE.accept(next+(getTarget()!=null?String.format(" d%.0f dy%.0f",distanceTo(getTarget()),getY()-getTarget().getY()):""));
         int offset=next==WAKE && action()==LIE?Math.min(50,(int)((1-time()/(double)LIE.length)*50)):0;
         entityData.set(MOTION,next.ordinal());
         entityData.set(START,level().getGameTime()-Math.max(0,offset));
@@ -97,7 +108,7 @@ public final class Varkhun extends PathfinderMob implements GeoEntity {
     @Override public void registerControllers(AnimatableManager.ControllerRegistrar reg) {
         reg.add(new AnimationController<Varkhun>(this,"body",3,state->{
             Act a=action();
-            state.getController().transitionLength(a.loop?4:2);
+            state.getController().transitionLength(a.loop?9:5); // v2.34.0 - smoother changes
             return state.setAndContinue(a.animation);
         }) {
             // Recover the server phase after a late tracking start or a client-side cull.
@@ -151,6 +162,7 @@ public final class Varkhun extends PathfinderMob implements GeoEntity {
         if (hit.getEntity()==this || hit.getEntity() instanceof Varkhun) return false;
         boolean ok=super.hurt(hit,amount);
         if(ok && isAlive() && !level().isClientSide) {
+            hurtRecent+=amount;hurtTimer=100;
             if(hit.getEntity() instanceof LivingEntity e && edible(e)){setTarget(e);provoked=180;}
             if(action()==SLEEP || action()==LIE)change(WAKE);
         }
@@ -231,14 +243,45 @@ public final class Varkhun extends PathfinderMob implements GeoEntity {
         setYRot(Mth.approachDegrees(getYRot(),yawTo(dest),speed));
         yHeadRot=yBodyRot=getYRot();
     }
-    private void fullStop(){planned=Vec3.ZERO;velocity=Vec3.ZERO;}
+    private void fullStop(){planned=Vec3.ZERO;velocity=Vec3.ZERO;groundVel=Vec3.ZERO;}
+    /** v2.34.0 - the head's own axis (from the neck point to the mouth) at this moment of its clip. */
+    Vec3 headAxis(float partial) {
+        Vec3 h=point(0,partial).subtract(point(1,partial));
+        return h.lengthSqr()<1e-4?facing():h.normalize();
+    }
+    /**
+     * v2.34.0 (Alexandre: "le feu sort pas bien de sa bouche, des fois il crache sous ses pieds alors que sa tête n'y
+     * pointe pas") - the breath leaves along the head, turned toward the prey by 28 degrees at most.
+     */
+    private Vec3 breathDir(Vec3 want) {
+        Vec3 h=headAxis(1);
+        Vec3 w=want.subtract(mouth()).normalize();
+        double max=Math.cos(Math.toRadians(28));
+        if(h.dot(w)>=max)return w;
+        Vec3 axis=h.cross(w);
+        if(axis.lengthSqr()<1e-8)return h;
+        axis=axis.normalize();
+        double a=Math.toRadians(28),c=Math.cos(a),sn=Math.sin(a);
+        // Rodrigues: h turned by 28 degrees toward w
+        return h.scale(c).add(axis.cross(h).scale(sn)).add(axis.scale(axis.dot(h)*(1-c))).normalize();
+    }
+    /** The breath's origin: just past the jaws, on the head's axis. */
+    Vec3 mouth(){return point(0,1).add(headAxis(1).scale(.8));}
+    /** v2.34.0 - stop where it stands: it slows down (no clip change of its own). */
+    private void stand(){planned=Vec3.ZERO;}
     @Override public void travel(Vec3 input) {
         if(!isEffectiveAi() || !isAlive()){super.travel(input);return;}
         Vec3 step=planned;
         if(!aerial) {
+            // v2.34.0 - it gathers speed and slows down instead of starting and stopping dead
+            groundVel=groundVel.lerp(new Vec3(planned.x,0,planned.z),.18);
             double vy=onGround()?-.09:Math.max(-1.22,getDeltaMovement().y-.08);
-            step=new Vec3(step.x,vy,step.z);
-        }
+            step=new Vec3(groundVel.x,vy,groundVel.z);
+            Act now=action();
+            double sp=groundVel.horizontalDistance();
+            if(now==IDLE && sp>.07)change(WALK);
+            else if(now==WALK && sp<.025)change(IDLE);
+        } else groundVel=Vec3.ZERO;
         if(!level().hasChunkAt(BlockPos.containing(position().add(step.scale(4))))) {
             step=Vec3.ZERO;
             returning=true;
@@ -258,6 +301,17 @@ public final class Varkhun extends PathfinderMob implements GeoEntity {
     }
     @Override public void tick(){
         super.tick();
+        if(level().isClientSide) {
+            // v2.34.0 - in flight it banks into its turns and pitches with its climb or dive
+            bankO=bank;tiltO=tilt;
+            Act a=action();
+            boolean air=a==FLIGHT||a==GLIDE||a==DIVE||a==TAKEOFF&&time()>14||a==LAND&&time()<25;
+            float turn=Mth.wrapDegrees(yBodyRot-yBodyRotO);
+            float wantBank=air?Mth.clamp(-turn*6f,-32,32):0;
+            float wantTilt=air?Mth.clamp((float)(getY()-yo)*-28f,-30,30):0;
+            bank+=(wantBank-bank)*.12f;
+            tilt+=(wantTilt-tilt)*.12f;
+        }
         if(!level().isClientSide && isAlive()) {
             yBodyRot=yHeadRot=getYRot();
             placeZones();
@@ -272,6 +326,7 @@ public final class Varkhun extends PathfinderMob implements GeoEntity {
         cooldown.replaceAll((a,t)->Math.max(0,t-1));
         planned=Vec3.ZERO; rearm=Math.max(0,rearm-1);provoked=Math.max(0,provoked-1);
         if(breathCd>0)breathCd--;
+        if(hurtTimer>0 && --hurtTimer==0)hurtRecent=0;
         if(breath>0 && (!aerial||getTarget()==null)){breath=0;entityData.set(BREATH,false);}
         if(nextFlight>0)nextFlight--;
         int t=time();Act a=action();
@@ -312,8 +367,9 @@ public final class Varkhun extends PathfinderMob implements GeoEntity {
         approach(destination);
     }
     private void approach(Vec3 target) {
-        face(target,3);
-        if(Math.abs(Mth.wrapDegrees(yawTo(target)-getYRot()))>48){change(IDLE);return;}
+        face(target,4.5f);
+        float off=Math.abs(Mth.wrapDegrees(yawTo(target)-getYRot()));
+        if(off>110){stand();return;}
         Vec3 front=position().add(facing().scale(5.5));
         boolean cliff=front.y-surface(front)>4;
         if(horizontalCollision||isInWater()||isInLava()||cliff||flat(position(),target)<1)stuck++;else stuck=0;
@@ -324,8 +380,8 @@ public final class Varkhun extends PathfinderMob implements GeoEntity {
             else {destination=null;change(IDLE);}
             return;
         }
-        change(WALK);planned=facing().scale(.192);
-        if(time()%9==0)sound("step",1.26f);
+        planned=facing().scale(.192*Math.max(.3,Math.cos(Math.toRadians(off))));
+        if(action()==WALK && time()%9==0)sound("step",1.26f);
     }
     private int surface(Vec3 pos) {
         BlockPos b=BlockPos.containing(pos);
@@ -366,36 +422,53 @@ public final class Varkhun extends PathfinderMob implements GeoEntity {
             wings(t);
             return;
         }
-        // v2.33.0 - aerial combat: it never idles above its prey
+        // v2.34.0 - aerial combat as a dragon flies (Alexandre: "ses déplacements dans les airs pas fluides"): strafing
+        // runs - it comes in at the prey breathing fire, flies on past it, banks round in a wide turn, and comes again;
+        // dives now and then; after three runs it lands by its prey. Its heading follows its flight.
         double d=flat(position(),target.position());
         Vec3 prey=target.getBoundingBox().getCenter();
         boolean exposed=level().canSeeSky(target.blockPosition().above());
         boolean grounded=target.onGround() || target.getY()-surface(target.position())<3;
-        face(target.position(),6);
-        float angle=Math.abs(Mth.wrapDegrees(yawTo(target.position())-getYRot()));
         if(!exposed) {
             // the prey hides underground or under a roof: straight at it, through the rock
+            face(target.position(),6);
             airStep(prey,1.25,.3);
             breathe(target,t);
             wings(t);
             if(d<8 && Math.abs(target.getY()-getY())<6){fullStop();landAt=position();change(LAND);}
             return;
         }
-        if(grounded && d<44 && (dives>=2 || airborne>420)) {
+        if(grounded && d<48 && (passes>=3 || dives>=2 || airborne>600)) {
             Vec3 side=position().subtract(target.position());
             side=new Vec3(side.x,0,side.z);
             side=side.lengthSqr()<1?facing().scale(-1):side.normalize();
-            Vec3 spot=target.position().add(side.scale(9));
+            Vec3 spot=target.position().add(side.scale(10));
             landAt=new Vec3(spot.x,surface(spot),spot.z);
+            passes=0;
             return;
         }
-        if(breath==0 && cd(DIVE) && d>9 && d<64 && angle<28) {attack(DIVE,110);dives++;return;}
-        breathe(target,t);
-        // circle the prey 16-24 blocks off, a dozen blocks above it
-        double a=airborne*.035+getId();
-        Vec3 ring=target.position().add(20*Math.sin(a),0,20*Math.cos(a));
-        double alt=Math.max(target.getY(),surface(ring))+11;
-        airStep(new Vec3(ring.x,alt,ring.z),1.35,.16);
+        float rel=Mth.wrapDegrees(yawTo(target.position())-getYRot());
+        if(breath==0 && cd(DIVE) && d>14 && d<56 && Math.abs(rel)<22 && random.nextInt(4)==0) {attack(DIVE,130);dives++;return;}
+        double alt=Math.max(target.getY(),surface(target.position()))+12;
+        Vec3 waypoint;
+        if(d>36 || Math.abs(rel)<60) {
+            // the run: at the prey, and on past it
+            Vec3 toward=target.position().subtract(position());
+            toward=new Vec3(toward.x,0,toward.z);
+            toward=toward.lengthSqr()<1?facing():toward.normalize();
+            waypoint=target.position().add(toward.scale(28));
+            if(!inPass && d<30){inPass=true;}
+        } else {
+            // past it: the wide banked turn back toward its side
+            if(inPass){inPass=false;passes++;}
+            waypoint=position().add(Vec3.directionFromRotation(0,getYRot()+Math.signum(rel)*75).scale(24));
+        }
+        airStep(new Vec3(waypoint.x,alt,waypoint.z),1.5,.1);
+        if(breath==0 && Math.abs(rel)<35 && d<42 && d>7)breathe(target,t);
+        else if(breath>0)breathe(target,t);
+        // the heading follows the flight (it does not slide sideways)
+        if(velocity.horizontalDistanceSqr()>.01)setYRot(Mth.approachDegrees(getYRot(),(float)Math.toDegrees(Math.atan2(-velocity.x,velocity.z)),4.5f));
+        yHeadRot=yBodyRot=getYRot();
         wings(t);
     }
     private void wings(int t) {
@@ -406,13 +479,19 @@ public final class Varkhun extends PathfinderMob implements GeoEntity {
     }
     /** v2.33.0 - fire from the air: 3 s of breath on the prey, every 8 s, that burns through cover. */
     private void breathe(LivingEntity target,int t) {
-        if(breath==0 && breathCd==0 && distanceTo(target)<48) {breath=64;breathCd=150;sound("flame",3.4f);}
+        if(breath==0 && breathCd==0 && distanceTo(target)<48) {
+            breath=64;breathCd=150;sound("flame",3.4f);
+            if (TRACE!=null) {
+                Vec3 w0=target.getBoundingBox().getCenter().subtract(mouth()).normalize();
+                TRACE.accept(String.format("breath: head-to-prey %.0f deg, mouth %.1f above feet", Math.toDegrees(Math.acos(Mth.clamp(headAxis(1).dot(w0),-1,1))), mouth().y-getY()));
+            }
+        }
         if(breath<=0)return;
         breath--;
         entityData.set(BREATH,breath>0);
-        Vec3 o=point(0,1);
-        Vec3 want=target.getBoundingBox().getCenter();
-        Vec3 dir=want.subtract(o).normalize();
+        Vec3 o=mouth();
+        Vec3 want=target.getBoundingBox().getCenter().add(target.getDeltaMovement().scale(4));
+        Vec3 dir=breathDir(want);
         Vec3 e=clip(o,o.add(dir.scale(48)));
         endpoint(e);
         if(breath%8==0){struck.clear();line(o,e,3.2,22,true);}
@@ -432,40 +511,55 @@ public final class Varkhun extends PathfinderMob implements GeoEntity {
      */
     private void combat(LivingEntity prey) {
         double d=flat(position(),prey.position());
-        float angle=Math.abs(Mth.wrapDegrees(yawTo(prey.position())-getYRot()));
+        float rel=Mth.wrapDegrees(yawTo(prey.position())-getYRot());
+        float angle=Math.abs(rel);
         boolean los=visible(point(1,1),prey.getEyePosition());
         double up=prey.getY()-getY();
         boolean flying=!prey.onGround() && prey.getY()-surface(prey.position())>4;
-        if(rearm==0 && nextFlight==0 && (flying || d>36 || up>9)) {wingBlast(16,2.6);dives=0;change(TAKEOFF);return;}
-        if(rearm==0 && d<17 && angle>62 && cd(TAIL)){attack(TAIL,70);ranged=0;return;}
-        face(prey.position(),stage==3?8f:6.5f);
-        if(rearm>0||angle>32) {change(IDLE);return;}
-        if(d<13) {
+        // v2.34.0 - hurt hard (a tenth of its life in 5 s), or a prey that flies, runs or climbs: to the air
+        boolean wounded=hurtRecent>getMaxHealth()*.1f;
+        if(rearm==0 && nextFlight==0 && (flying || d>36 || up>9 || wounded)) {wingBlast(16,2.6);dives=0;passes=0;hurtRecent=0;change(TAKEOFF);return;}
+        // a prey at its flank or back, close: it spins and lashes with its tail
+        if(rearm==0 && d<16 && angle>70 && cd(TAIL)){pivot=yawTo(prey.position())+Math.signum(rel)*110;attack(TAIL,60);ranged=0;return;}
+        face(prey.position(),stage==3?9f:7.5f);
+        if(rearm>0) {stand();return;}
+        if(d<14) {
+            if(angle>40){stand();return;}
+            // v2.34.0 - weighed choice, never the same blow twice: bite in reach, stomp, roar, short breath, the tail
+            // (it turns its flank to the prey for it)
             List<Act> options=new ArrayList<>();
-            if(d>=3.5 && cd(BITE))options.add(BITE);
-            if(cd(QUAKE))options.add(QUAKE);
-            if(cd(ROAR) && stage>1)options.add(ROAR);
-            if(cd(FLAME) && d>=5)options.add(FLAME);
-            options.remove(previous);
-            if(!options.isEmpty()) {
-                Act pick=options.get(random.nextInt(options.size()));
-                attack(pick,switch(pick){case BITE->45;case QUAKE->120;case ROAR->260;default->150;});
+            List<Integer> weights=new ArrayList<>();
+            if(d>=3.5 && d<10 && cd(BITE)){options.add(BITE);weights.add(4);}
+            if(cd(QUAKE)){options.add(QUAKE);weights.add(d<8?3:2);}
+            if(cd(TAIL)){options.add(TAIL);weights.add(3);}
+            if(cd(ROAR) && stage>1){options.add(ROAR);weights.add(1);}
+            if(cd(FLAME) && d>=5){options.add(FLAME);weights.add(2);}
+            int k=options.indexOf(previous);
+            if(k>=0){options.remove(k);weights.remove(k);}
+            int total=weights.stream().mapToInt(Integer::intValue).sum();
+            if(total>0) {
+                int roll=random.nextInt(total);
+                Act pick=options.get(options.size()-1);
+                for(int n=0;n<options.size();n++){roll-=weights.get(n);if(roll<0){pick=options.get(n);break;}}
+                if(pick==TAIL)pivot=yawTo(prey.position())+(random.nextBoolean()?110:-110);
+                attack(pick,switch(pick){case BITE->40;case QUAKE->110;case ROAR->240;case TAIL->60;default->140;});
                 ranged=0;return;
             }
-            if(d<4.5){planned=facing().scale(-.16);change(WALK);return;}
-            change(IDLE);return;
+            if(d<4.5){planned=facing().scale(-.14);return;}
+            stand();return;
         }
         boolean pressing=ranged>=2;
-        if(!pressing && d<50 && cd(FLAME) && (los || d<30)){attack(FLAME,150);ranged++;return;}
-        if(!pressing && d<70 && cd(ORB) && previous!=ORB){attack(ORB,120);ranged++;return;}
-        charge(prey.position());
+        if(!pressing && angle<30 && d<50 && cd(FLAME) && (los || d<30)){attack(FLAME,150);ranged++;return;}
+        if(!pressing && angle<30 && d<70 && cd(ORB) && previous!=ORB){attack(ORB,120);ranged++;return;}
+        charge(prey.position().add(prey.getDeltaMovement().scale(10)));
     }
-    /** Straight at the prey, faster, through whatever stands in the way. */
+    /** Straight at the prey (where it will be), turning as it runs, through whatever stands in the way. */
     private void charge(Vec3 target) {
         face(target,7);
-        if(Math.abs(Mth.wrapDegrees(yawTo(target)-getYRot()))>45){change(IDLE);return;}
-        change(WALK);planned=facing().scale(.3);
-        if(time()%7==0)sound("step",1.5f);
+        float off=Math.abs(Mth.wrapDegrees(yawTo(target)-getYRot()));
+        if(off>120){stand();return;}
+        planned=facing().scale(.3*Math.max(.35,Math.cos(Math.toRadians(off))));
+        if(action()==WALK && time()%7==0)sound("step",1.5f);
     }
 
 
@@ -510,6 +604,12 @@ public final class Varkhun extends PathfinderMob implements GeoEntity {
                 }
             }
             case TAIL -> {
+                // v2.34.0 - it spins on itself to bring its tail round on the prey, then lashes
+                if(t<16 && !Float.isNaN(pivot)) {
+                    setYRot(Mth.approachDegrees(getYRot(),pivot,11));
+                    yHeadRot=yBodyRot=getYRot();
+                }
+                if(t==16)pivot=Float.NaN;
                 if(t==11)sound("sweep",2.7f);
                 if(t>=15&&t<=38){
                     Vec3 from=position().add(0,3,0);
@@ -533,10 +633,10 @@ public final class Varkhun extends PathfinderMob implements GeoEntity {
                         Vec3 want=victim.getBoundingBox().getCenter();
                         Vec3 step=want.subtract(aim);
                         aim=step.lengthSqr()>.49?aim.add(step.normalize().scale(.7)):want;
-                        face(victim.position(),2.2f);
+                        face(victim.position(),3.5f);
                     }
-                    Vec3 o=point(0,1);
-                    Vec3 d=aim.subtract(o).normalize().yRot((float)(.22*Math.sin((t-23)*Math.PI*2/50)));
+                    Vec3 o=mouth();
+                    Vec3 d=breathDir(aim);
                     double full=52*Mth.clamp((t-20)/7.,0,1);
                     Vec3 e=clip(o,o.add(d.scale(full)));
                     endpoint(e);
@@ -549,8 +649,8 @@ public final class Varkhun extends PathfinderMob implements GeoEntity {
             }
             case ORB -> {
                 if(t==28) {
-                    Vec3 o=point(0,1);
-                    Vec3 dir=aim.subtract(o).normalize();
+                    Vec3 o=mouth();
+                    Vec3 dir=breathDir(aim);
                     sound("launch",3.1f);
                     BlackSun sun=new BlackSun(VarkhunModule.SUN.get(),level());
                     sun.launch(this,o,dir.scale(1.86));

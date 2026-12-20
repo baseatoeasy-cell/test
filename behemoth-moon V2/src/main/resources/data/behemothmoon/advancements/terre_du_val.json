@@ -1,0 +1,39 @@
+{
+  "parent": "behemothmoon:nature",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:selenian_farmland"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.terre_du_val.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.terre_du_val.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:selenian_soil",
+              "behemothmoon:selenian_farmland",
+              "behemothmoon:selenian_grass_block"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ]
+}

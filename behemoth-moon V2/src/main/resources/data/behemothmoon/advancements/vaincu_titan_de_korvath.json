@@ -1,0 +1,39 @@
+{
+  "parent": "behemothmoon:legion",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:coeur_de_lava_golem"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.vaincu_titan_de_korvath.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.vaincu_titan_de_korvath.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "behemothmoon:titan_de_korvath"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ]
+}

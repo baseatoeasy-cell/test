@@ -81,7 +81,29 @@ public final class JadeFx {
         if (tracks == null || clip == null || !tracks.has(clip)) {
             return;
         }
-        JadeFx fx = get(new ResourceLocation(tracks.get(clip).getAsString()));
+        // v2.34.0 - a track can be read on another time scale: {"track": ..., "map": [[clip s, track s], ...]}
+        var entry = tracks.get(clip);
+        String track;
+        if (entry.isJsonObject()) {
+            track = entry.getAsJsonObject().get("track").getAsString();
+            var map = entry.getAsJsonObject().getAsJsonArray("map");
+            float mapped = -1;
+            for (int i = 0; i + 1 < map.size(); i++) {
+                float a0 = map.get(i).getAsJsonArray().get(0).getAsFloat(), b0 = map.get(i).getAsJsonArray().get(1).getAsFloat();
+                float a1 = map.get(i + 1).getAsJsonArray().get(0).getAsFloat(), b1 = map.get(i + 1).getAsJsonArray().get(1).getAsFloat();
+                if (seconds >= a0 && seconds <= a1) {
+                    mapped = a1 == a0 ? b0 : b0 + (b1 - b0) * (seconds - a0) / (a1 - a0);
+                    break;
+                }
+            }
+            if (mapped < 0) {
+                return;
+            }
+            seconds = mapped;
+        } else {
+            track = entry.getAsString();
+        }
+        JadeFx fx = get(new ResourceLocation(track));
         if (fx == null || !(seconds >= 0.0F) || seconds > (fx.frames - 0.5) / fx.rate) {
             return;
         }

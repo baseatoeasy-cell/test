@@ -1,0 +1,282 @@
+{
+  "parent": "behemothmoon:ragout",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:compote_de_prunelles"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.regime.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.regime.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "pain_ilun": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": [
+            "behemothmoon:pain_ilun"
+          ]
+        }
+      }
+    },
+    "pain_des_embruns": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": [
+            "behemothmoon:pain_des_embruns"
+          ]
+        }
+      }
+    },
+    "ragout_treille": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": [
+            "behemothmoon:ragout_treille"
+          ]
+        }
+      }
+    },
+    "compote_de_prunelles": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": [
+            "behemothmoon:compote_de_prunelles"
+          ]
+        }
+      }
+    },
+    "navet_nacre_roti": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": [
+            "behemothmoon:navet_nacre_roti"
+          ]
+        }
+      }
+    },
+    "tranche_melon_lanterne": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": [
+            "behemothmoon:tranche_melon_lanterne"
+          ]
+        }
+      }
+    },
+    "viande_valcorne_cuite": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": [
+            "behemothmoon:viande_valcorne_cuite"
+          ]
+        }
+      }
+    },
+    "viande_de_tusker_rotie": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": [
+            "behemothmoon:viande_de_tusker_rotie"
+          ]
+        }
+      }
+    },
+    "viande_de_tusker_fumee": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": [
+            "behemothmoon:viande_de_tusker_fumee"
+          ]
+        }
+      }
+    },
+    "sautefaille_cuit": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": [
+            "behemothmoon:sautefaille_cuit"
+          ]
+        }
+      }
+    },
+    "ration_des_iles": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": [
+            "behemothmoon:ration_des_iles"
+          ]
+        }
+      }
+    },
+    "filet_sale": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": [
+            "behemothmoon:filet_sale"
+          ]
+        }
+      }
+    },
+    "poisson_seche": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": [
+            "behemothmoon:poisson_seche"
+          ]
+        }
+      }
+    },
+    "boisson_orge_mousseuse": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": [
+            "behemothmoon:boisson_orge_mousseuse"
+          ]
+        }
+      }
+    },
+    "truite_ilun_cuit": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": [
+            "behemothmoon:truite_ilun_cuit"
+          ]
+        }
+      }
+    },
+    "poisson_jade_cuit": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": [
+            "behemothmoon:poisson_jade_cuit"
+          ]
+        }
+      }
+    },
+    "hareng_de_brume_cuit": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": [
+            "behemothmoon:hareng_de_brume_cuit"
+          ]
+        }
+      }
+    },
+    "gobie_des_greves_cuit": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": [
+            "behemothmoon:gobie_des_greves_cuit"
+          ]
+        }
+      }
+    },
+    "voilier_des_brisants_cuit": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": [
+            "behemothmoon:voilier_des_brisants_cuit"
+          ]
+        }
+      }
+    },
+    "hareng_de_braise_cuit": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": [
+            "behemothmoon:hareng_de_braise_cuit"
+          ]
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "pain_ilun"
+    ],
+    [
+      "pain_des_embruns"
+    ],
+    [
+      "ragout_treille"
+    ],
+    [
+      "compote_de_prunelles"
+    ],
+    [
+      "navet_nacre_roti"
+    ],
+    [
+      "tranche_melon_lanterne"
+    ],
+    [
+      "viande_valcorne_cuite"
+    ],
+    [
+      "viande_de_tusker_rotie"
+    ],
+    [
+      "viande_de_tusker_fumee"
+    ],
+    [
+      "sautefaille_cuit"
+    ],
+    [
+      "ration_des_iles"
+    ],
+    [
+      "filet_sale"
+    ],
+    [
+      "poisson_seche"
+    ],
+    [
+      "boisson_orge_mousseuse"
+    ],
+    [
+      "truite_ilun_cuit"
+    ],
+    [
+      "poisson_jade_cuit"
+    ],
+    [
+      "hareng_de_brume_cuit"
+    ],
+    [
+      "gobie_des_greves_cuit"
+    ],
+    [
+      "voilier_des_brisants_cuit"
+    ],
+    [
+      "hareng_de_braise_cuit"
+    ]
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "parent": "behemothmoon:nature",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:lunar_stone_bricks"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.macon.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.macon.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:lunar_stone_bricks",
+              "behemothmoon:polished_lunar_stone",
+              "behemothmoon:chiseled_lunar_stone",
+              "behemothmoon:cracked_lunar_stone_bricks",
+              "behemothmoon:deep_lunar_stone_bricks",
+              "behemothmoon:polished_deep_lunar_stone",
+              "behemothmoon:polished_selenite",
+              "behemothmoon:selenite_pillar"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ]
+}

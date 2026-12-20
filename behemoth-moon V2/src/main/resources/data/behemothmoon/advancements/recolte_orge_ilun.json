@@ -1,0 +1,37 @@
+{
+  "parent": "behemothmoon:terre_du_val",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:orge_ilun"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.recolte_orge_ilun.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.recolte_orge_ilun.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:orge_ilun"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ]
+}

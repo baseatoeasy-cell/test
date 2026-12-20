@@ -1,0 +1,42 @@
+{
+  "parent": "behemothmoon:peuple_du_val",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:comptoir_auberge"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.auberge.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.auberge.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": [
+                  "behemothmoon:comptoir_auberge"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ]
+}

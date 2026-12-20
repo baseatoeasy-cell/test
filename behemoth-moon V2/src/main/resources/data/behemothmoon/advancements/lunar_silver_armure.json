@@ -1,0 +1,40 @@
+{
+  "parent": "behemothmoon:lunar_silver_matiere",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:lunar_silver_chestplate"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.lunar_silver_armure.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.lunar_silver_armure.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:lunar_silver_helmet",
+              "behemothmoon:lunar_silver_chestplate",
+              "behemothmoon:lunar_silver_leggings",
+              "behemothmoon:lunar_silver_boots"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "parent": "behemothmoon:faune",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:fourrage_val"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.naissance_valcorne.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.naissance_valcorne.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "a": {
+      "trigger": "behemothmoon:event",
+      "conditions": {
+        "event": "naissance_valcorne"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ]
+}

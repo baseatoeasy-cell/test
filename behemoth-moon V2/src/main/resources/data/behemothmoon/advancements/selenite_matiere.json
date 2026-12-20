@@ -1,0 +1,37 @@
+{
+  "parent": "behemothmoon:equipement",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:selenite_gem"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.selenite_matiere.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.selenite_matiere.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:selenite_gem"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ]
+}

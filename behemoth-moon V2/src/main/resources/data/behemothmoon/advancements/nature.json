@@ -1,0 +1,31 @@
+{
+  "display": {
+    "icon": {
+      "item": "behemothmoon:jade_sapling"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.nature.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.nature.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "behemothmoon:textures/block/jade_planks.png"
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "behemothmoon:behemoon"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ]
+}

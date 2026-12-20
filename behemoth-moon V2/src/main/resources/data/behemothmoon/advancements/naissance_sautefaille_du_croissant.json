@@ -1,0 +1,31 @@
+{
+  "parent": "behemothmoon:faune",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:fourrage_des_iles"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.naissance_sautefaille_du_croissant.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.naissance_sautefaille_du_croissant.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "a": {
+      "trigger": "behemothmoon:event",
+      "conditions": {
+        "event": "naissance_sautefaille_du_croissant"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ]
+}

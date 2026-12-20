@@ -476,8 +476,9 @@ CLIPS = {
                                  "reception": [(0.05, "land")]},
     # v2.25.0 - the Legion (times in the clips as played, after the importer's retiming)
     # v2.33.0 - the royal guards (the blows' own sounds play when they land: the "sound" of their hits)
-    "gardien_espadon": {"triple_taille": [(0.224, "sceau"), (1.755, "taille_1"), (2.239, "taille_2"), (3.32, "taille_3"), (4.33, "reprise")],
-                        "fendant": [(0.283, "levee"), (0.955, "taille_3"), (1.223, "eclat")]},
+    "gardien_espadon": {"triple_taille": [(0.179, "sceau"), (1.404, "taille_1"), (1.791, "taille_2"), (2.656, "taille_3"), (3.464, "reprise")],
+                        "fendant": [(0.226, "levee"), (0.764, "taille_3"), (0.978, "eclat")],
+                        "taille": [(0.27, "taille_1"), (0.75, "reprise")], "dash": [(0.04, "sceau"), (0.2, "run_step"), (0.34, "run_step")]},
     "gardien_gantelets": {"direct": [(0.238, "air_gauche")], "crochet": [(0.323, "air_droit")], "uppercut": [(0.388, "montee"), (0.917, "reception")],
                           "expulsion": [(0.357, "charge_pied"), (0.685, "poussee"), (1.566, "reception")],
                           "fracas": [(0.286, "montee"), (0.998, "chute"), (1.322, "fracas")]},

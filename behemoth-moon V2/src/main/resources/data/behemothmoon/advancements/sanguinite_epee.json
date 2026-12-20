@@ -1,0 +1,37 @@
+{
+  "parent": "behemothmoon:sanguinite_matiere",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:sanguinite_sword"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.sanguinite_epee.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.sanguinite_epee.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:sanguinite_sword"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ]
+}

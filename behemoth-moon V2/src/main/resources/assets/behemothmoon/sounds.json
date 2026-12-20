@@ -540,6 +540,253 @@
       }
     ]
   },
+  "val.phonographe.rives_ilun": {
+    "sounds": [
+      {
+        "name": "behemothmoon:val/phonographe/rives_ilun",
+        "stream": true
+      }
+    ]
+  },
+  "val.phonographe.ronde_lanternes": {
+    "sounds": [
+      {
+        "name": "behemothmoon:val/phonographe/ronde_lanternes",
+        "stream": true
+      }
+    ]
+  },
+  "val.phonographe.sous_les_saules": {
+    "sounds": [
+      {
+        "name": "behemothmoon:val/phonographe/sous_les_saules",
+        "stream": true
+      }
+    ]
+  },
+  "val.phonographe.veille_kaelun": {
+    "sounds": [
+      {
+        "name": "behemothmoon:val/phonographe/veille_kaelun",
+        "stream": true
+      }
+    ]
+  },
+  "val.auberge.bouillon": {
+    "subtitle": "subtitles.behemothmoon.val.auberge.bouillon",
+    "sounds": [
+      {
+        "name": "behemothmoon:val/auberge/bouillon"
+      }
+    ]
+  },
+  "val.auberge.cle": {
+    "subtitle": "subtitles.behemothmoon.val.auberge.cle",
+    "sounds": [
+      {
+        "name": "behemothmoon:val/auberge/cle"
+      }
+    ]
+  },
+  "val.auberge.cloche": {
+    "subtitle": "subtitles.behemothmoon.val.auberge.cloche",
+    "sounds": [
+      {
+        "name": "behemothmoon:val/auberge/cloche"
+      }
+    ]
+  },
+  "val.auberge.coupe_1": {
+    "subtitle": "subtitles.behemothmoon.val.auberge.coupe_1",
+    "sounds": [
+      {
+        "name": "behemothmoon:val/auberge/coupe_1"
+      }
+    ]
+  },
+  "val.auberge.coupe_2": {
+    "subtitle": "subtitles.behemothmoon.val.auberge.coupe_2",
+    "sounds": [
+      {
+        "name": "behemothmoon:val/auberge/coupe_2"
+      }
+    ]
+  },
+  "val.auberge.coupe_3": {
+    "subtitle": "subtitles.behemothmoon.val.auberge.coupe_3",
+    "sounds": [
+      {
+        "name": "behemothmoon:val/auberge/coupe_3"
+      }
+    ]
+  },
+  "val.auberge.coupe_4": {
+    "subtitle": "subtitles.behemothmoon.val.auberge.coupe_4",
+    "sounds": [
+      {
+        "name": "behemothmoon:val/auberge/coupe_4"
+      }
+    ]
+  },
+  "val.auberge.croute": {
+    "subtitle": "subtitles.behemothmoon.val.auberge.croute",
+    "sounds": [
+      {
+        "name": "behemothmoon:val/auberge/croute"
+      }
+    ]
+  },
+  "val.auberge.gorge_1": {
+    "subtitle": "subtitles.behemothmoon.val.auberge.gorge_1",
+    "sounds": [
+      {
+        "name": "behemothmoon:val/auberge/gorge_1"
+      }
+    ]
+  },
+  "val.auberge.gorge_2": {
+    "subtitle": "subtitles.behemothmoon.val.auberge.gorge_2",
+    "sounds": [
+      {
+        "name": "behemothmoon:val/auberge/gorge_2"
+      }
+    ]
+  },
+  "val.auberge.levier_ferme": {
+    "subtitle": "subtitles.behemothmoon.val.auberge.levier_ferme",
+    "sounds": [
+      {
+        "name": "behemothmoon:val/auberge/levier_ferme"
+      }
+    ]
+  },
+  "val.auberge.levier_ouvert": {
+    "subtitle": "subtitles.behemothmoon.val.auberge.levier_ouvert",
+    "sounds": [
+      {
+        "name": "behemothmoon:val/auberge/levier_ouvert"
+      }
+    ]
+  },
+  "val.auberge.louche_1": {
+    "subtitle": "subtitles.behemothmoon.val.auberge.louche_1",
+    "sounds": [
+      {
+        "name": "behemothmoon:val/auberge/louche_1"
+      }
+    ]
+  },
+  "val.auberge.louche_2": {
+    "subtitle": "subtitles.behemothmoon.val.auberge.louche_2",
+    "sounds": [
+      {
+        "name": "behemothmoon:val/auberge/louche_2"
+      }
+    ]
+  },
+  "val.auberge.mie": {
+    "subtitle": "subtitles.behemothmoon.val.auberge.mie",
+    "sounds": [
+      {
+        "name": "behemothmoon:val/auberge/mie"
+      }
+    ]
+  },
+  "val.auberge.orge": {
+    "subtitle": "subtitles.behemothmoon.val.auberge.orge",
+    "sounds": [
+      {
+        "name": "behemothmoon:val/auberge/orge"
+      }
+    ]
+  },
+  "val.auberge.pas_1": {
+    "subtitle": "subtitles.behemothmoon.val.auberge.pas_1",
+    "sounds": [
+      {
+        "name": "behemothmoon:val/auberge/pas_1"
+      }
+    ]
+  },
+  "val.auberge.pas_2": {
+    "subtitle": "subtitles.behemothmoon.val.auberge.pas_2",
+    "sounds": [
+      {
+        "name": "behemothmoon:val/auberge/pas_2"
+      }
+    ]
+  },
+  "val.auberge.plateau": {
+    "subtitle": "subtitles.behemothmoon.val.auberge.plateau",
+    "sounds": [
+      {
+        "name": "behemothmoon:val/auberge/plateau"
+      }
+    ]
+  },
+  "val.auberge.tissu": {
+    "subtitle": "subtitles.behemothmoon.val.auberge.tissu",
+    "sounds": [
+      {
+        "name": "behemothmoon:val/auberge/tissu"
+      }
+    ]
+  },
+  "val.auberge.trousseau": {
+    "subtitle": "subtitles.behemothmoon.val.auberge.trousseau",
+    "sounds": [
+      {
+        "name": "behemothmoon:val/auberge/trousseau"
+      }
+    ]
+  },
+  "val.comptoir": {
+    "subtitle": "subtitles.behemothmoon.val.auberge.cloche",
+    "sounds": [
+      {
+        "name": "behemothmoon:val/auberge/cloche"
+      }
+    ]
+  },
+  "val.accord": {
+    "subtitle": "subtitles.behemothmoon.val.musique.accord",
+    "sounds": [
+      {
+        "name": "behemothmoon:val/auberge/tissu",
+        "volume": 0.6
+      }
+    ]
+  },
+  "val.musique.lyre": {
+    "subtitle": "subtitles.behemothmoon.val.musique.lyre",
+    "sounds": [
+      {
+        "name": "behemothmoon:val/musique/lyre",
+        "stream": true,
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "val.musique.flute": {
+    "subtitle": "subtitles.behemothmoon.val.musique.flute",
+    "sounds": [
+      {
+        "name": "behemothmoon:val/musique/flute",
+        "stream": true,
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "val.musique.tambour": {
+    "subtitle": "subtitles.behemothmoon.val.musique.tambour",
+    "sounds": [
+      {
+        "name": "behemothmoon:val/musique/tambour",
+        "stream": true,
+        "attenuation_distance": 24
+      }
+    ]
+  },
   "creature.valcorne.ambient": {
     "subtitle": "subtitles.behemothmoon.creature.valcorne.ambient",
     "sounds": [
@@ -5680,253 +5927,6 @@
         "volume": 1.0,
         "pitch": 0.8,
         "attenuation_distance": 64
-      }
-    ]
-  },
-  "val.phonographe.rives_ilun": {
-    "sounds": [
-      {
-        "name": "behemothmoon:val/phonographe/rives_ilun",
-        "stream": true
-      }
-    ]
-  },
-  "val.phonographe.ronde_lanternes": {
-    "sounds": [
-      {
-        "name": "behemothmoon:val/phonographe/ronde_lanternes",
-        "stream": true
-      }
-    ]
-  },
-  "val.phonographe.sous_les_saules": {
-    "sounds": [
-      {
-        "name": "behemothmoon:val/phonographe/sous_les_saules",
-        "stream": true
-      }
-    ]
-  },
-  "val.phonographe.veille_kaelun": {
-    "sounds": [
-      {
-        "name": "behemothmoon:val/phonographe/veille_kaelun",
-        "stream": true
-      }
-    ]
-  },
-  "val.auberge.bouillon": {
-    "subtitle": "subtitles.behemothmoon.val.auberge.bouillon",
-    "sounds": [
-      {
-        "name": "behemothmoon:val/auberge/bouillon"
-      }
-    ]
-  },
-  "val.auberge.cle": {
-    "subtitle": "subtitles.behemothmoon.val.auberge.cle",
-    "sounds": [
-      {
-        "name": "behemothmoon:val/auberge/cle"
-      }
-    ]
-  },
-  "val.auberge.cloche": {
-    "subtitle": "subtitles.behemothmoon.val.auberge.cloche",
-    "sounds": [
-      {
-        "name": "behemothmoon:val/auberge/cloche"
-      }
-    ]
-  },
-  "val.auberge.coupe_1": {
-    "subtitle": "subtitles.behemothmoon.val.auberge.coupe_1",
-    "sounds": [
-      {
-        "name": "behemothmoon:val/auberge/coupe_1"
-      }
-    ]
-  },
-  "val.auberge.coupe_2": {
-    "subtitle": "subtitles.behemothmoon.val.auberge.coupe_2",
-    "sounds": [
-      {
-        "name": "behemothmoon:val/auberge/coupe_2"
-      }
-    ]
-  },
-  "val.auberge.coupe_3": {
-    "subtitle": "subtitles.behemothmoon.val.auberge.coupe_3",
-    "sounds": [
-      {
-        "name": "behemothmoon:val/auberge/coupe_3"
-      }
-    ]
-  },
-  "val.auberge.coupe_4": {
-    "subtitle": "subtitles.behemothmoon.val.auberge.coupe_4",
-    "sounds": [
-      {
-        "name": "behemothmoon:val/auberge/coupe_4"
-      }
-    ]
-  },
-  "val.auberge.croute": {
-    "subtitle": "subtitles.behemothmoon.val.auberge.croute",
-    "sounds": [
-      {
-        "name": "behemothmoon:val/auberge/croute"
-      }
-    ]
-  },
-  "val.auberge.gorge_1": {
-    "subtitle": "subtitles.behemothmoon.val.auberge.gorge_1",
-    "sounds": [
-      {
-        "name": "behemothmoon:val/auberge/gorge_1"
-      }
-    ]
-  },
-  "val.auberge.gorge_2": {
-    "subtitle": "subtitles.behemothmoon.val.auberge.gorge_2",
-    "sounds": [
-      {
-        "name": "behemothmoon:val/auberge/gorge_2"
-      }
-    ]
-  },
-  "val.auberge.levier_ferme": {
-    "subtitle": "subtitles.behemothmoon.val.auberge.levier_ferme",
-    "sounds": [
-      {
-        "name": "behemothmoon:val/auberge/levier_ferme"
-      }
-    ]
-  },
-  "val.auberge.levier_ouvert": {
-    "subtitle": "subtitles.behemothmoon.val.auberge.levier_ouvert",
-    "sounds": [
-      {
-        "name": "behemothmoon:val/auberge/levier_ouvert"
-      }
-    ]
-  },
-  "val.auberge.louche_1": {
-    "subtitle": "subtitles.behemothmoon.val.auberge.louche_1",
-    "sounds": [
-      {
-        "name": "behemothmoon:val/auberge/louche_1"
-      }
-    ]
-  },
-  "val.auberge.louche_2": {
-    "subtitle": "subtitles.behemothmoon.val.auberge.louche_2",
-    "sounds": [
-      {
-        "name": "behemothmoon:val/auberge/louche_2"
-      }
-    ]
-  },
-  "val.auberge.mie": {
-    "subtitle": "subtitles.behemothmoon.val.auberge.mie",
-    "sounds": [
-      {
-        "name": "behemothmoon:val/auberge/mie"
-      }
-    ]
-  },
-  "val.auberge.orge": {
-    "subtitle": "subtitles.behemothmoon.val.auberge.orge",
-    "sounds": [
-      {
-        "name": "behemothmoon:val/auberge/orge"
-      }
-    ]
-  },
-  "val.auberge.pas_1": {
-    "subtitle": "subtitles.behemothmoon.val.auberge.pas_1",
-    "sounds": [
-      {
-        "name": "behemothmoon:val/auberge/pas_1"
-      }
-    ]
-  },
-  "val.auberge.pas_2": {
-    "subtitle": "subtitles.behemothmoon.val.auberge.pas_2",
-    "sounds": [
-      {
-        "name": "behemothmoon:val/auberge/pas_2"
-      }
-    ]
-  },
-  "val.auberge.plateau": {
-    "subtitle": "subtitles.behemothmoon.val.auberge.plateau",
-    "sounds": [
-      {
-        "name": "behemothmoon:val/auberge/plateau"
-      }
-    ]
-  },
-  "val.auberge.tissu": {
-    "subtitle": "subtitles.behemothmoon.val.auberge.tissu",
-    "sounds": [
-      {
-        "name": "behemothmoon:val/auberge/tissu"
-      }
-    ]
-  },
-  "val.auberge.trousseau": {
-    "subtitle": "subtitles.behemothmoon.val.auberge.trousseau",
-    "sounds": [
-      {
-        "name": "behemothmoon:val/auberge/trousseau"
-      }
-    ]
-  },
-  "val.comptoir": {
-    "subtitle": "subtitles.behemothmoon.val.auberge.cloche",
-    "sounds": [
-      {
-        "name": "behemothmoon:val/auberge/cloche"
-      }
-    ]
-  },
-  "val.accord": {
-    "subtitle": "subtitles.behemothmoon.val.musique.accord",
-    "sounds": [
-      {
-        "name": "behemothmoon:val/auberge/tissu",
-        "volume": 0.6
-      }
-    ]
-  },
-  "val.musique.lyre": {
-    "subtitle": "subtitles.behemothmoon.val.musique.lyre",
-    "sounds": [
-      {
-        "name": "behemothmoon:val/musique/lyre",
-        "stream": true,
-        "attenuation_distance": 24
-      }
-    ]
-  },
-  "val.musique.flute": {
-    "subtitle": "subtitles.behemothmoon.val.musique.flute",
-    "sounds": [
-      {
-        "name": "behemothmoon:val/musique/flute",
-        "stream": true,
-        "attenuation_distance": 24
-      }
-    ]
-  },
-  "val.musique.tambour": {
-    "subtitle": "subtitles.behemothmoon.val.musique.tambour",
-    "sounds": [
-      {
-        "name": "behemothmoon:val/musique/tambour",
-        "stream": true,
-        "attenuation_distance": 24
       }
     ]
   }

@@ -1,0 +1,97 @@
+{
+  "parent": "behemothmoon:premiere_prise",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:poisson_jade_cru"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.eaux_du_val.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.eaux_du_val.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "truite_ilun_cru": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:truite_ilun_cru"
+            ]
+          }
+        ]
+      }
+    },
+    "poisson_jade_cru": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:poisson_jade_cru"
+            ]
+          }
+        ]
+      }
+    },
+    "goujon_fronde_cru": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:goujon_fronde_cru"
+            ]
+          }
+        ]
+      }
+    },
+    "anguille_racines_cru": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:anguille_racines_cru"
+            ]
+          }
+        ]
+      }
+    },
+    "deux_rames_cru": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:deux_rames_cru"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "truite_ilun_cru"
+    ],
+    [
+      "poisson_jade_cru"
+    ],
+    [
+      "goujon_fronde_cru"
+    ],
+    [
+      "anguille_racines_cru"
+    ],
+    [
+      "deux_rames_cru"
+    ]
+  ]
+}

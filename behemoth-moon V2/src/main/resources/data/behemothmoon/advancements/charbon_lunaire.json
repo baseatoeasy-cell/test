@@ -1,0 +1,37 @@
+{
+  "parent": "behemothmoon:equipement",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:lunar_coal"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.charbon_lunaire.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.charbon_lunaire.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:lunar_coal"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ]
+}

@@ -157,6 +157,16 @@ public final class ValInnBlocks {
             if (!(level.getBlockEntity(pos) instanceof Piece p) || hand != InteractionHand.MAIN_HAND) {
                 return InteractionResult.PASS;
             }
+            // v2.34.0 - one sits on a stool (sneak to get up)
+            if (kind == Kind.TABOURET) {
+                if (player.isSecondaryUseActive()) {
+                    return InteractionResult.PASS;
+                }
+                if (level.isClientSide) {
+                    return InteractionResult.SUCCESS;
+                }
+                return ValSeat.sit(player, level, pos) ? InteractionResult.CONSUME : InteractionResult.PASS;
+            }
             if (kind != Kind.TIREUSE && kind != Kind.TABLE && kind != Kind.FOURNEAU && kind != Kind.BILLOT) {
                 return InteractionResult.PASS;
             }
@@ -172,6 +182,9 @@ public final class ValInnBlocks {
                 p.show("repos", level.getGameTime());
                 for (ItemStack meal : ValInn.meal()) {
                     give(player, meal);
+                }
+                if (player instanceof net.minecraft.server.level.ServerPlayer sp) {
+                    dev.behemothmoon.advancement.ModTriggers.award(sp, "repas_auberge");
                 }
                 level.playSound(null, pos, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 0.6F, 1.2F);
             } else {

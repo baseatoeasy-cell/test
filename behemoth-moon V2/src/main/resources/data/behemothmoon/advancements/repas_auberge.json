@@ -1,0 +1,31 @@
+{
+  "parent": "behemothmoon:auberge",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:table_auberge"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.repas_auberge.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.repas_auberge.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "a": {
+      "trigger": "behemothmoon:event",
+      "conditions": {
+        "event": "repas_auberge"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ]
+}

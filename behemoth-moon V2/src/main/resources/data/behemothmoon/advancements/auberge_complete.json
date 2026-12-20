@@ -1,0 +1,122 @@
+{
+  "parent": "behemothmoon:auberge",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:fourneau_auberge"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.auberge_complete.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.auberge_complete.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "comptoir_auberge": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": [
+                  "behemothmoon:comptoir_auberge"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "billot_auberge": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": [
+                  "behemothmoon:billot_auberge"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "fourneau_auberge": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": [
+                  "behemothmoon:fourneau_auberge"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "tireuse_auberge": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": [
+                  "behemothmoon:tireuse_auberge"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "table_auberge": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": [
+                  "behemothmoon:table_auberge"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "comptoir_auberge"
+    ],
+    [
+      "billot_auberge"
+    ],
+    [
+      "fourneau_auberge"
+    ],
+    [
+      "tireuse_auberge"
+    ],
+    [
+      "table_auberge"
+    ]
+  ]
+}

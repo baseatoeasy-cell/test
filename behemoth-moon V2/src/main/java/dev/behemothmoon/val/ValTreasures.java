@@ -159,6 +159,7 @@ public final class ValTreasures extends Item {
             return InteractionResultHolder.fail(held);
         }
         p.getCooldowns().addCooldown(this, 20 * SECONDS[role]);
+        sound(w, p, role);
         w.sendParticles(ParticleTypes.HAPPY_VILLAGER, p.getX(), p.getY() + 1, p.getZ(), 10, .4, .5, .4, .02);
         w.sendParticles(ParticleTypes.END_ROD, p.getX(), p.getY() + 1, p.getZ(), 8, .3, .5, .3, .03);
         return InteractionResultHolder.consume(held);
@@ -198,11 +199,64 @@ public final class ValTreasures extends Item {
 
     /** The meadow bell: the herd animals within 48 blocks come to you, and all the animals within 96 shine for 30 s. */
     private static boolean herd(ServerLevel w, ServerPlayer p) {
-        int n = glow(w, p, 96, 600, e -> e instanceof Animal);
-        for (Animal a : w.getEntitiesOfClass(Animal.class, p.getBoundingBox().inflate(48), a -> a.isAlive() && !(a instanceof TamableAnimal t && t.isTame()))) {
+        int n = glow(w, p, 96, 600, ValTreasures::passive);
+        long until = w.getGameTime() + 300;
+        for (net.minecraft.world.entity.Mob a : w.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(48),
+                a -> a.isAlive() && passive(a) && !(a instanceof TamableAnimal t && t.isOrderedToSit()))) {
+            if (a instanceof dev.behemothmoon.creature.BehemoonCreature c) {
+                c.calledBy = p.getUUID();
+                c.calledUntil = until;
+            }
+            CALLED.put(a.getUUID(), new Call(p.getUUID(), until, w.dimension()));
             a.getNavigation().moveTo(p, 1.25);
         }
         return n > 0;
+    }
+
+    /**
+     * v2.34.0 - every animal, the Overworld's and Béhémoon's (Alexandre: "ça devrait attirer tous les animaux, le
+     * Sautefaille, le Plieur de cime…"): not the monsters, the Legion, the guards, nor the creatures that hunt or bite
+     * (Jade Dragon, Lynx, Fendécume, Prionosuchus, Kraken).
+     */
+    static boolean passive(LivingEntity e) {
+        if (e instanceof Enemy || e instanceof Player) {
+            return false;
+        }
+        if (e instanceof dev.behemothmoon.creature.BehemoonCreature c) {
+            var s = c.baseSpecies();
+            return !"monster".equals(s.category) && !s.behavior.has("legion") && !s.behavior.has("guard") && !s.behavior.has("drake")
+                    && !java.util.Set.of("dragon_de_jade", "lynx_du_val", "fendecume", "prionosuchus_des_greves", "kraken_des_profondeurs").contains(s.id);
+        }
+        return e instanceof Animal || e instanceof WaterAnimal || e instanceof net.minecraft.world.entity.ambient.AmbientCreature;
+    }
+
+    /** The animals called by the bell: they keep coming to their caller for 15 s (their own goals would lead them off). */
+    private record Call(UUID player, long until, net.minecraft.resources.ResourceKey<Level> dim) {
+    }
+
+    private static final Map<UUID, Call> CALLED = new HashMap<>();
+
+    /** v2.34.0 - each treasure has its own sound (Alexandre: "avec un son"). */
+    private static void sound(ServerLevel w, ServerPlayer p, int role) {
+        record S(net.minecraft.sounds.SoundEvent e, float v, float pitch) {
+        }
+        S[] all = switch (role) {
+            case 0 -> new S[]{new S(net.minecraft.sounds.SoundEvents.PLAYER_ATTACK_SWEEP, 0.8F, 1.3F), new S(net.minecraft.sounds.SoundEvents.CROP_BREAK, 1.0F, 1.0F)};
+            case 1 -> new S[]{new S(net.minecraft.sounds.SoundEvents.BELL_BLOCK, 1.0F, 1.6F), new S(net.minecraft.sounds.SoundEvents.NOTE_BLOCK_BELL.value(), 1.0F, 1.2F)};
+            case 2 -> new S[]{new S(net.minecraft.sounds.SoundEvents.WOOL_PLACE, 1.0F, 0.8F), new S(net.minecraft.sounds.SoundEvents.PHANTOM_FLAP, 0.7F, 1.4F)};
+            case 3 -> new S[]{new S(net.minecraft.sounds.SoundEvents.BONE_MEAL_USE, 1.0F, 1.0F), new S(net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_CHIME, 1.0F, 1.2F)};
+            case 4 -> new S[]{new S(net.minecraft.sounds.SoundEvents.CONDUIT_ACTIVATE, 0.8F, 1.2F), new S(net.minecraft.sounds.SoundEvents.GENERIC_SPLASH, 0.6F, 1.0F)};
+            case 5 -> new S[]{new S(net.minecraft.sounds.SoundEvents.BUBBLE_COLUMN_UPWARDS_AMBIENT, 1.0F, 1.0F), new S(net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_CHIME, 0.8F, 0.7F)};
+            case 6 -> new S[]{new S(net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_RESONATE, 1.0F, 1.0F), new S(net.minecraft.sounds.SoundEvents.NOTE_BLOCK_CHIME.value(), 1.0F, 1.5F)};
+            case 7 -> new S[]{new S(net.minecraft.sounds.SoundEvents.ANVIL_USE, 0.7F, 1.4F), new S(net.minecraft.sounds.SoundEvents.SMITHING_TABLE_USE, 0.8F, 1.0F)};
+            case 8 -> new S[]{new S(net.minecraft.sounds.SoundEvents.LANTERN_PLACE, 1.0F, 0.8F), new S(net.minecraft.sounds.SoundEvents.BEACON_POWER_SELECT, 0.6F, 1.5F)};
+            case 9 -> new S[]{new S(net.minecraft.sounds.SoundEvents.BREWING_STAND_BREW, 1.0F, 1.0F), new S(net.minecraft.sounds.SoundEvents.BEACON_ACTIVATE, 0.5F, 1.6F)};
+            case 10 -> new S[]{new S(net.minecraft.sounds.SoundEvents.ENDERMAN_TELEPORT, 0.6F, 1.4F), new S(net.minecraft.sounds.SoundEvents.ITEM_PICKUP, 1.0F, 0.8F)};
+            default -> new S[]{new S(net.minecraft.sounds.SoundEvents.SPYGLASS_USE, 1.0F, 1.0F), new S(net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_CHIME, 0.8F, 1.6F)};
+        };
+        for (S x : all) {
+            w.playSound(null, p.getX(), p.getY() + 1.0, p.getZ(), x.e(), net.minecraft.sounds.SoundSource.PLAYERS, x.v(), x.pitch());
+        }
     }
 
     private static boolean repair(ServerPlayer p, InteractionHand hand) {
@@ -294,11 +348,13 @@ public final class ValTreasures extends Item {
 
     /** The canopy dew: up to 24 plants in a 9 × 9 square grow to maturity. */
     private static boolean grow(ServerLevel w, ServerPlayer p) {
-        if (!p.mayBuild() || !(p.pick(6, 0, false) instanceof BlockHitResult hit) || hit.getType() != HitResult.Type.BLOCK) {
+        if (!p.mayBuild()) {
             return false;
         }
+        // v2.34.0 - around the block aimed at, or around the bearer's feet
+        BlockPos aimed = p.pick(6, 0, false) instanceof BlockHitResult hit && hit.getType() == HitResult.Type.BLOCK ? hit.getBlockPos() : p.blockPosition();
         int n = 0;
-        for (BlockPos cur : BlockPos.betweenClosed(hit.getBlockPos().offset(-4, -1, -4), hit.getBlockPos().offset(4, 1, 4))) {
+        for (BlockPos cur : BlockPos.betweenClosed(aimed.offset(-4, -1, -4), aimed.offset(4, 1, 4))) {
             BlockPos pos = cur.immutable();
             if (!w.mayInteract(p, pos)) {
                 continue;
@@ -325,11 +381,13 @@ public final class ValTreasures extends Item {
 
     /** The Ilun sickle: ripe crops in a 7 × 7 square harvested and replanted from their own harvest; half the time one more. */
     private static boolean reap(ServerLevel w, ServerPlayer p) {
-        if (!p.mayBuild() || !(p.pick(6, 0, false) instanceof BlockHitResult hit) || hit.getType() != HitResult.Type.BLOCK) {
+        if (!p.mayBuild()) {
             return false;
         }
+        // v2.34.0 - around the block aimed at, or around the bearer's feet
+        BlockPos aimed = p.pick(6, 0, false) instanceof BlockHitResult hit && hit.getType() == HitResult.Type.BLOCK ? hit.getBlockPos() : p.blockPosition();
         int n = 0;
-        for (BlockPos cur : BlockPos.betweenClosed(hit.getBlockPos().offset(-3, -1, -3), hit.getBlockPos().offset(3, 1, 3))) {
+        for (BlockPos cur : BlockPos.betweenClosed(aimed.offset(-3, -1, -3), aimed.offset(3, 1, 3))) {
             BlockPos pos = cur.immutable();
             BlockState s = w.getBlockState(pos);
             if (!(s.getBlock() instanceof CropBlock crop) || !crop.isMaxAge(s) || !w.mayInteract(p, pos)) {
@@ -376,7 +434,30 @@ public final class ValTreasures extends Item {
     }
 
     private static void serverTick(TickEvent.ServerTickEvent e) {
-        if (e.phase != TickEvent.Phase.END || MARKERS.isEmpty() || e.getServer().getTickCount() % 10 != 0) {
+        if (e.phase != TickEvent.Phase.END || e.getServer().getTickCount() % 10 != 0) {
+            return;
+        }
+        // the called animals keep coming
+        if (!CALLED.isEmpty()) {
+            Iterator<Map.Entry<UUID, Call>> calls = CALLED.entrySet().iterator();
+            while (calls.hasNext()) {
+                var c = calls.next();
+                ServerLevel l = e.getServer().getLevel(c.getValue().dim());
+                Entity a = l == null ? null : l.getEntity(c.getKey());
+                Player who = l == null ? null : l.getPlayerByUUID(c.getValue().player());
+                if (!(a instanceof net.minecraft.world.entity.Mob mob) || who == null || !mob.isAlive() || l.getGameTime() > c.getValue().until()) {
+                    calls.remove();
+                    continue;
+                }
+                if (mob.distanceToSqr(who) > 9.0) {
+                    mob.getNavigation().moveTo(who, 1.25);
+                } else {
+                    mob.getNavigation().stop();
+                    mob.getLookControl().setLookAt(who);
+                }
+            }
+        }
+        if (MARKERS.isEmpty()) {
             return;
         }
         long now = e.getServer().overworld().getGameTime();

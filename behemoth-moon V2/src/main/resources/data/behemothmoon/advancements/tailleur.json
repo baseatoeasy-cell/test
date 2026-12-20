@@ -1,0 +1,142 @@
+{
+  "parent": "behemothmoon:macon",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:chiseled_lunar_stone"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.tailleur.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.tailleur.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "lunar_stone_bricks": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:lunar_stone_bricks"
+            ]
+          }
+        ]
+      }
+    },
+    "polished_lunar_stone": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:polished_lunar_stone"
+            ]
+          }
+        ]
+      }
+    },
+    "chiseled_lunar_stone": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:chiseled_lunar_stone"
+            ]
+          }
+        ]
+      }
+    },
+    "cracked_lunar_stone_bricks": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:cracked_lunar_stone_bricks"
+            ]
+          }
+        ]
+      }
+    },
+    "deep_lunar_stone_bricks": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:deep_lunar_stone_bricks"
+            ]
+          }
+        ]
+      }
+    },
+    "polished_deep_lunar_stone": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:polished_deep_lunar_stone"
+            ]
+          }
+        ]
+      }
+    },
+    "polished_selenite": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:polished_selenite"
+            ]
+          }
+        ]
+      }
+    },
+    "selenite_pillar": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:selenite_pillar"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "lunar_stone_bricks"
+    ],
+    [
+      "polished_lunar_stone"
+    ],
+    [
+      "chiseled_lunar_stone"
+    ],
+    [
+      "cracked_lunar_stone_bricks"
+    ],
+    [
+      "deep_lunar_stone_bricks"
+    ],
+    [
+      "polished_deep_lunar_stone"
+    ],
+    [
+      "polished_selenite"
+    ],
+    [
+      "selenite_pillar"
+    ]
+  ]
+}

@@ -1,18 +1,18 @@
 {
   "width": 0.9,
   "height": 2.6,
-  "health": 180,
-  "speed": 0.3,
-  "attack": 14,
-  "armor": 14,
-  "toughness": 4,
+  "health": 320,
+  "speed": 0.34,
+  "attack": 20,
+  "armor": 18,
+  "toughness": 6,
   "knockback_resistance": 0.6,
   "xp": [
     5,
     5
   ],
   "category": "creature",
-  "idle": "repos",
+  "idle": "repos_plante",
   "walk": "marche",
   "walk_speed": 1.625,
   "run": "course",
@@ -22,33 +22,19 @@
     "detect": 20,
     "attacks": [
       {
-        "clip": "triple_taille",
+        "clip": "taille",
         "range": [
           0,
           3.2
         ],
-        "weight": 3,
-        "cooldown": 40,
-        "crowd": 3,
+        "weight": 5,
+        "cooldown": 4,
         "hits": [
           {
-            "t": 1.919,
-            "dmg": 0.9,
+            "t": 0.42,
+            "dmg": 1.1,
             "reach": 3.0,
-            "arc": 150
-          },
-          {
-            "t": 2.41,
-            "dmg": 0.9,
-            "reach": 3.0,
-            "arc": 150
-          },
-          {
-            "t": 3.529,
-            "dmg": 1.3,
-            "reach": 3.2,
-            "arc": 240,
-            "knock": 0.6
+            "arc": 130
           }
         ]
       },
@@ -59,32 +45,146 @@
           3.4
         ],
         "weight": 2,
-        "cooldown": 30,
+        "cooldown": 24,
         "hits": [
           {
-            "t": 1.223,
+            "t": 0.978,
             "dmg": 2.2,
             "reach": 3.4,
-            "arc": 60,
-            "knock": 0.5
+            "arc": 70,
+            "knock": 0.6
           }
+        ]
+      },
+      {
+        "clip": "triple_taille",
+        "range": [
+          0,
+          2.9
+        ],
+        "weight": 4,
+        "cooldown": 50,
+        "sure": 2.6,
+        "crowd": 3,
+        "hits": [
+          {
+            "t": 1.535,
+            "dmg": 0.9,
+            "reach": 3.0,
+            "arc": 150
+          },
+          {
+            "t": 1.928,
+            "dmg": 0.9,
+            "reach": 3.0,
+            "arc": 150
+          },
+          {
+            "t": 2.823,
+            "dmg": 1.3,
+            "reach": 3.2,
+            "arc": 240,
+            "knock": 0.7
+          }
+        ]
+      },
+      {
+        "clip": "dash",
+        "range": [
+          4.5,
+          11
+        ],
+        "weight": 8,
+        "cooldown": 40,
+        "lunge": {
+          "from": 0.12,
+          "to": 0.46,
+          "distance": 8,
+          "to_target": true,
+          "stop": 2.2
+        },
+        "then": [
+          "taille",
+          "fendant"
         ]
       }
     ],
     "jfx": {
       "course": "behemothmoon:fx/garde_royale/course.jfx",
-      "triple_taille": "behemothmoon:fx/garde_royale/triple_taille.jfx",
-      "fendant": "behemothmoon:fx/garde_royale/fendant.jfx"
-    }
+      "dash": {
+        "track": "behemothmoon:fx/garde_royale/course.jfx",
+        "map": [
+          [
+            0.1,
+            0.0
+          ],
+          [
+            0.5,
+            0.7
+          ]
+        ]
+      },
+      "taille": {
+        "track": "behemothmoon:fx/garde_royale/triple_taille.jfx",
+        "map": [
+          [
+            0,
+            1.3
+          ],
+          [
+            0.3,
+            1.75
+          ],
+          [
+            0.42,
+            1.919
+          ],
+          [
+            0.62,
+            2.12
+          ]
+        ]
+      },
+      "triple_taille": {
+        "track": "behemothmoon:fx/garde_royale/triple_taille.jfx",
+        "map": [
+          [
+            0,
+            0
+          ],
+          [
+            4.453,
+            5.567
+          ]
+        ]
+      },
+      "fendant": {
+        "track": "behemothmoon:fx/garde_royale/fendant.jfx",
+        "map": [
+          [
+            0,
+            0
+          ],
+          [
+            1.92,
+            2.4
+          ]
+        ]
+      }
+    },
+    "combat_idle": "repos"
   },
-  "sheet": "Gardien royal a l'espadon (lot V5): test values - 180 HP, armour 14, attack 14; triple cut 3 contacts 1.919/2.41/3.529 s, overhead cut 1.223 s",
+  "sheet": "Gardien royal a l'espadon (lot V5, v2.34.0): 320 HP, armour 18, attack 20; sword planted at rest; one cut, overhead cut, triple cut only when sure, dash then a cut; cuts 1.25x quicker",
   "model": "gardien_espadon",
   "clips": {
     "repos": 5.0,
     "marche": 1.2,
     "course": 0.733333,
-    "triple_taille": 5.566667,
-    "fendant": 2.4
+    "triple_taille": 4.453,
+    "fendant": 1.92,
+    "repos_plante": 5.0,
+    "taille": 1.0,
+    "dash": 0.62
   },
   "sounds": {
     "events": {
@@ -104,38 +204,62 @@
     "clips": {
       "triple_taille": [
         [
-          0.224,
+          0.179,
           "sceau"
         ],
         [
-          1.755,
+          1.404,
           "taille_1"
         ],
         [
-          2.239,
+          1.791,
           "taille_2"
         ],
         [
-          3.32,
+          2.656,
           "taille_3"
         ],
         [
-          4.33,
+          3.464,
           "reprise"
         ]
       ],
       "fendant": [
         [
-          0.283,
+          0.226,
           "levee"
         ],
         [
-          0.955,
+          0.764,
           "taille_3"
         ],
         [
-          1.223,
+          0.978,
           "eclat"
+        ]
+      ],
+      "taille": [
+        [
+          0.27,
+          "taille_1"
+        ],
+        [
+          0.75,
+          "reprise"
+        ]
+      ],
+      "dash": [
+        [
+          0.04,
+          "sceau"
+        ],
+        [
+          0.2,
+          "run_step"
+        ],
+        [
+          0.34,
+          "run_step"
         ]
       ]
     },
