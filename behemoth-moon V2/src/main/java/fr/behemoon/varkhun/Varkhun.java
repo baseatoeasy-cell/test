@@ -472,6 +472,8 @@ public final class Varkhun extends PathfinderMob implements GeoEntity {
         airStep(new Vec3(waypoint.x,alt,waypoint.z),1.5,.1);
         // fire whenever the prey is before its head, from 6 to 44 blocks
         if(breath>0 || Math.abs(rel)<50 && d<44 && d>6)breathe(target,t);
+        if(TRACE!=null && airborne%10==0)TRACE.accept(String.format("fly d%.0f rel%.0f yaw%.0f vel%.0f |v|%.2f alt%.0f breath%d cd%d",d,rel,getYRot(),
+                Math.toDegrees(Math.atan2(-velocity.x,velocity.z)),velocity.horizontalDistance(),getY()-target.getY(),breath,breathCd));
         // the heading follows the flight (it does not slide sideways)
         if(velocity.horizontalDistanceSqr()>.01)setYRot(Mth.approachDegrees(getYRot(),(float)Math.toDegrees(Math.atan2(-velocity.x,velocity.z)),4.5f));
         yHeadRot=yBodyRot=getYRot();
