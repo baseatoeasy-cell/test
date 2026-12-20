@@ -2746,6 +2746,100 @@ public final class SkyShots {
         });
     }
 
+    /** v2.34.0 - second look (only=q234b): the ore tuning fork, Varkhûn in the air against a player on a pillar. */
+    private static void scarlet234b(Minecraft mc, MinecraftServer server, int[] a) {
+        int x = a[0], y = a[1], z = a[2];
+        final java.util.List<String> heard = new java.util.ArrayList<>();
+        final boolean[] on = new boolean[1];
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.PlayLevelSoundEvent.AtPosition e) -> {
+            if (on[0] && e.getSound() != null) {
+                heard.add(e.getSound().value().getLocation().getPath());
+            }
+        });
+        STEPS.add(mc2 -> setTime(mc2, BASE_DAY + 300));
+        STEPS.add(mc2 -> teleport(mc2, new Vec3(x + 0.5, y + 1, z + 12.5)) ? 100 : 1);
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                server.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(false, server);
+                command(server, String.format("kill @e[type=!player,x=%d,y=%d,z=%d,distance=..200]", x, y, z));
+                for (int dy = 0; dy <= 30; dy += 3) {
+                    command(server, String.format("fill %d %d %d %d %d %d air", x - 30, y + dy, z - 30, x + 30, y + dy + 2, z + 50));
+                }
+                for (int dz = -30; dz <= 50; dz += 20) {
+                    command(server, String.format("fill %d %d %d %d %d %d minecraft:stone", x - 30, y - 3, z + dz, x + 30, y - 1, z + Math.min(50, dz + 19)));
+                }
+                command(server, String.format("setblock %d %d %d minecraft:diamond_ore", x + 2, y - 2, z + 15));
+                command(server, String.format("setblock %d %d %d minecraft:iron_ore", x - 2, y - 2, z + 16));
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                ServerPlayer p = sp(server);
+                p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+                p.teleportTo(moon, x + 0.5, y, z + 15.5, 0.0F, 60.0F);
+                var stack = bm("diapason_voutes", 1);
+                p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, stack);
+                heard.clear();
+                on[0] = true;
+                var r = stack.getItem().use(moon, p, net.minecraft.world.InteractionHand.MAIN_HAND);
+                on[0] = false;
+                log("q234b diapason: " + r.getResult() + ", sounds " + heard + ", diamond ore "
+                        + moon.getBlockState(new BlockPos(x + 2, y - 2, z + 15)) + ", markers " + moon.getEntitiesOfClass(net.minecraft.world.entity.Display.BlockDisplay.class,
+                        new net.minecraft.world.phys.AABB(new BlockPos(x, y, z + 15)).inflate(20)).size());
+                mc2.options.hideGui = true;
+            });
+            return 20;
+        });
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                command(server, String.format("kill @e[type=!player,x=%d,y=%d,z=%d,distance=..80]", x, y, z));
+                command(server, String.format("fill %d %d %d %d %d %d minecraft:obsidian", x - 1, y, z - 1, x + 1, y + 11, z + 1));
+                fr.behemoon.varkhun.Varkhun.TRACE = s -> log("q234b varkhun " + (moon.getGameTime() % 100000) + ": " + s);
+                ServerPlayer p = sp(server);
+                p.teleportTo(moon, x + 0.5, y + 12, z + 0.5, 0.0F, 0.0F);
+                p.setInvulnerable(false);
+                p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, 20 * 120, 4));
+                p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.REGENERATION, 20 * 120, 4));
+                p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE, 20 * 120, 0));
+                var v = fr.behemoon.varkhun.VarkhunModule.DRAGON.get().create(moon);
+                v.moveTo(x + 0.5, y, z + 30.5, 180, 0);
+                v.setPersistenceRequired();
+                moon.addFreshEntity(v);
+                v.setTarget(p);
+                q234[2] = v;
+            });
+            return 20;
+        });
+        for (int k = 0; k < 18; k++) {
+            final int kk = k;
+            STEPS.add(mc2 -> {
+                server.executeBlocking(() -> {
+                    var v = (fr.behemoon.varkhun.Varkhun) q234[2];
+                    ServerPlayer p = sp(server);
+                    float f = q234Face(p, v);
+                    p.setYRot(f);
+                    p.setYHeadRot(f);
+                    yaw = f;
+                    pitch = (float) Math.max(-40.0, Math.min(40.0, -Math.toDegrees(Math.atan2(v.getY() + 5.0 - p.getEyeY(), Math.hypot(v.getX() - p.getX(), v.getZ() - p.getZ())))));
+                    log(String.format("q234b varkhun %d s: at %.1f blocks, dy %.1f, airborne %s, target %s, player on the pillar %s, hp %.0f", kk * 2, v.distanceTo(p), v.getY() - p.getY(), !v.onGround(),
+                            v.getTarget() == null ? "-" : "player", p.getY() > y + 11, p.getHealth()));
+                    p.setHealth(p.getMaxHealth());
+                    if (p.getY() < y + 11) {
+                        p.teleportTo(server.getLevel(Behemoon.LEVEL), x + 0.5, y + 12, z + 0.5, f, 0.0F);
+                    }
+                });
+                return 5;
+            });
+            if (k % 3 == 1) {
+                STEPS.add(mc2 -> shot(mc2, "scarlet_q234b_varkhun_" + kk));
+            }
+            STEPS.add(mc2 -> 30);
+        }
+        STEPS.add(mc2 -> {
+            fr.behemoon.varkhun.Varkhun.TRACE = null;
+            log("q234b done");
+            return 1;
+        });
+    }
+
     /** v2.33.0 - Alexandre's 19/12 batch (plan scarlet, only=q233): Séléniens, inn, music, phonograph, guards, wings, dragons, the Val's relief. */
     private static final Object[] q233 = new Object[8];
 
@@ -4409,6 +4503,10 @@ public final class SkyShots {
         }
         if ("q232".equals(System.getProperty("behemothmoon.skyshots.only", ""))) {
             scarlet232(mc, server, a);
+            return;
+        }
+        if ("q234b".equals(System.getProperty("behemothmoon.skyshots.only", ""))) {
+            scarlet234b(mc, server, a);
             return;
         }
         if ("q234".equals(System.getProperty("behemothmoon.skyshots.only", ""))) {

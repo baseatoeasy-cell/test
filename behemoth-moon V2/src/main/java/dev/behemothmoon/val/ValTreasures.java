@@ -155,6 +155,8 @@ public final class ValTreasures extends Item {
             default -> false;
         };
         if (!used) {
+            // v2.34.0 - a dull note: nothing to do here (Alexandre: "avec un son")
+            w.playSound(null, p.getX(), p.getY() + 1.0, p.getZ(), net.minecraft.sounds.SoundEvents.NOTE_BLOCK_BASS.value(), net.minecraft.sounds.SoundSource.PLAYERS, 0.7F, 0.6F);
             p.displayClientMessage(Component.translatable(role == 7 ? "behemothmoon.val.etau.usage" : "behemothmoon.val.tresor.rien"), true);
             return InteractionResultHolder.fail(held);
         }
@@ -321,7 +323,8 @@ public final class ValTreasures extends Item {
                 continue;
             }
             BlockState s = w.getBlockState(b);
-            if (!s.is(ORES)) {
+            // v2.34.0 - the ores tag, or any block named as an ore (a pack without the tag found nothing)
+            if (!s.is(ORES) && !ForgeRegistries.BLOCKS.getKey(s.getBlock()).getPath().endsWith("_ore")) {
                 continue;
             }
             CompoundTag tag = new CompoundTag();

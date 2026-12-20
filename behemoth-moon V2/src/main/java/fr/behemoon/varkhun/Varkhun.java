@@ -403,6 +403,11 @@ public final class Varkhun extends PathfinderMob implements GeoEntity {
             if(distance<4 && getY()<landAt.y+27 || airStuck>40){fullStop();wingBlast(14,2.2);change(LAND);return;}
             face(landAt,6);
             airStep(landAt.add(0,distance>18?16:9,0),1.4,.24);
+            if(target!=null) {
+                float r=Mth.wrapDegrees(yawTo(target.position())-getYRot());
+                double dd=flat(position(),target.position());
+                if(breath>0 || Math.abs(r)<45 && dd>6 && dd<44)breathe(target,t);
+            }
             if(action()==FLIGHT && t%38==7)sound("wing",3.1f);
             return;
         }
@@ -438,6 +443,9 @@ public final class Varkhun extends PathfinderMob implements GeoEntity {
             if(d<8 && Math.abs(target.getY()-getY())<6){fullStop();landAt=position();change(LAND);}
             return;
         }
+        // a run counts once it has come close (14 blocks) and flown on past (22)
+        if(d<14)inPass=true;
+        else if(inPass && d>22){inPass=false;passes++;if(TRACE!=null)TRACE.accept("pass "+passes);}
         if(grounded && d<48 && (passes>=3 || dives>=2 || airborne>600)) {
             Vec3 side=position().subtract(target.position());
             side=new Vec3(side.x,0,side.z);
@@ -451,21 +459,19 @@ public final class Varkhun extends PathfinderMob implements GeoEntity {
         if(breath==0 && cd(DIVE) && d>14 && d<56 && Math.abs(rel)<22 && random.nextInt(4)==0) {attack(DIVE,130);dives++;return;}
         double alt=Math.max(target.getY(),surface(target.position()))+12;
         Vec3 waypoint;
-        if(d>36 || Math.abs(rel)<60) {
+        if(d>36 || Math.abs(rel)<70) {
             // the run: at the prey, and on past it
             Vec3 toward=target.position().subtract(position());
             toward=new Vec3(toward.x,0,toward.z);
             toward=toward.lengthSqr()<1?facing():toward.normalize();
             waypoint=target.position().add(toward.scale(28));
-            if(!inPass && d<30){inPass=true;}
         } else {
             // past it: the wide banked turn back toward its side
-            if(inPass){inPass=false;passes++;}
             waypoint=position().add(Vec3.directionFromRotation(0,getYRot()+Math.signum(rel)*75).scale(24));
         }
         airStep(new Vec3(waypoint.x,alt,waypoint.z),1.5,.1);
-        if(breath==0 && Math.abs(rel)<35 && d<42 && d>7)breathe(target,t);
-        else if(breath>0)breathe(target,t);
+        // fire whenever the prey is before its head, from 6 to 44 blocks
+        if(breath>0 || Math.abs(rel)<50 && d<44 && d>6)breathe(target,t);
         // the heading follows the flight (it does not slide sideways)
         if(velocity.horizontalDistanceSqr()>.01)setYRot(Mth.approachDegrees(getYRot(),(float)Math.toDegrees(Math.atan2(-velocity.x,velocity.z)),4.5f));
         yHeadRot=yBodyRot=getYRot();
