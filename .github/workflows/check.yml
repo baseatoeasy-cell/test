@@ -8,13 +8,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ref: [c8ce441c1b730314bade2e0a815feb5bac329e88]
-        n: [1, 2, 3]
+        mode: [without_new_test, new_test_in_its_own_batch]
+        n: [1, 2]
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ matrix.ref }}
-          fetch-depth: 0
+          ref: addons
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -23,4 +22,15 @@ jobs:
       - working-directory: thieves-of-the-tides
         run: |
           chmod +x ./gradlew
-          for i in 1 2 3; do ./gradlew runGameTestServer --no-daemon 2>&1 | grep -aE "failed!|required tests" | sed "s/^/RESULT ${{ matrix.ref }} run $i: /" || true; done
+          python3 - "${{ matrix.mode }}" <<'P'
+          import sys, re
+          p = 'src/main/java/dev/thievestides/test/TidesGameTests.java'
+          s = open(p).read()
+          i = s.index('    /** 3.2.0: the advancements Behemoon')
+          if sys.argv[1] == 'without_new_test':
+              s = s[:i] + '}\n'
+          else:
+              s = s[:i] + s[i:].replace('timeoutTicks = 20)', 'timeoutTicks = 20, batch = "zz_paliers")', 1)
+          open(p, 'w').write(s)
+          P
+          ./gradlew runGameTestServer --no-daemon 2>&1 | grep -aE "failed!|required tests|error:" | sed "s/^/RESULT ${{ matrix.mode }}: /" || true
