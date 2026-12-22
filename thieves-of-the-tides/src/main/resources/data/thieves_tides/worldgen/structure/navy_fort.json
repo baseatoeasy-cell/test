@@ -1,7 +1,0 @@
-{
-  "type": "thieves_tides:navy_fort",
-  "biomes": "#thieves_tides:has_navy_fort",
-  "step": "surface_structures",
-  "spawn_overrides": {},
-  "terrain_adaptation": "none"
-}

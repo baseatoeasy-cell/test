@@ -1,0 +1,26 @@
+name: Compare game tests
+on:
+  push:
+    branches: [check-admiral]
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        ref: [c8ce441, addons]
+        n: [1, 2]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.ref }}
+          fetch-depth: 0
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - working-directory: thieves-of-the-tides
+        run: |
+          chmod +x ./gradlew
+          for i in 1 2 3; do ./gradlew runGameTestServer --no-daemon 2>&1 | grep -aE "failed!|required tests" | sed "s/^/RESULT ${{ matrix.ref }} run $i: /" || true; done

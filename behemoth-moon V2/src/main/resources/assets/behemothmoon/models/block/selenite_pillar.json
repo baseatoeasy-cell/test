@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/cube_column",
-  "textures": {
-    "end": "behemothmoon:block/selenite_pillar_top",
-    "side": "behemothmoon:block/selenite_pillar"
-  }
-}

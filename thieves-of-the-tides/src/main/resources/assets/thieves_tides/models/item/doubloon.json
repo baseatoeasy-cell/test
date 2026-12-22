@@ -1,1 +1,0 @@
-{"parent":"minecraft:item/generated","textures":{"layer0":"thieves_tides:item/doubloon"},"overrides":[{"predicate":{"thieves_tides:count":0.12},"model":"thieves_tides:item/doubloon_few"},{"predicate":{"thieves_tides:count":0.5},"model":"thieves_tides:item/doubloon_pile"}]}

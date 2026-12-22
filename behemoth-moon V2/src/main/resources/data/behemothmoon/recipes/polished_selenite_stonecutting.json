@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": {
-    "item": "behemothmoon:selenite"
-  },
-  "result": "behemothmoon:polished_selenite",
-  "count": 1
-}
