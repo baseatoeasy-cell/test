@@ -42,22 +42,39 @@ def lean(rig, trs, deg):
         rig.set_world_rot(trs, b, R @ Rw)
 
 
+def fist(rig, trs, side, E, height, pole):
+    """v2.35.0 - one fist closed round the upright grip, thumb up (Alexandre, 21/12: "ses mains sont à l'envers": the
+    fighting grip kept its thumbs toward the blade, so they pointed at the ground). In the hand's own space the grip
+    runs along Y (thumb at -Y), 1.515 px out from the palm, the fingers' middle 0.9 px under the origin; the forearm
+    comes in from behind the palm."""
+    hand, up, low = "main_" + side, "bras_" + side, "avant_bras_" + side
+    s = 1 if side == "D" else -1
+    axis, ydir = E[:3, 3], E[:3, :3] @ np.array([0, 1.0, 0])
+    grip = axis + ydir * height / 16
+    x = np.array([s * 0.9, 0, 0.35])                     # from the forearm toward the grip (right hand), mirrored left
+    for _ in range(4):
+        x = x - ydir * (x @ ydir)
+        x /= np.linalg.norm(x)
+        Y = -ydir
+        X = x * s
+        R = np.stack([X, Y, np.cross(X, Y)], 1)
+        origin = grip - x * 1.515 / 16 + ydir * -0.9 / 16
+        rig.ik(trs, up, low, hand, origin, pole)
+        elbow = rig.pos(trs, low)
+        x = 0.35 * x + 0.65 * (grip - elbow) / np.linalg.norm(grip - elbow)
+    rig.set_world_rot(trs, hand, R)
+
+
 def planted(rig, trs):
-    """The sword planted before him, point on the ground, both hands on the grip (the left as it holds it at rest)."""
-    W = rig.world(trs)
-    ie, ir, il = rig.idx("espadon"), rig.idx("main_D"), rig.idx("main_G")
-    left_rel = np.linalg.inv(W[ie]) @ W[il]
-    esp_local = np.linalg.inv(W[ir]) @ W[ie]
-    R = aa.rot((1, 0, 0), -6) @ aa.rot((0, 1, 0), 90)     # upright, edges fore and aft, the pommel a little toward him
-    tip = np.array([-0.06, 0.04, 0.50])
+    """The sword planted before him, point on the ground, both fists on the grip, thumbs up."""
+    R = aa.rot((1, 0, 0), -5) @ aa.rot((0, 1, 0), 90)     # upright, edges fore and aft, the pommel a little toward him
+    tip = np.array([0.0, 0.04, 0.52])
     E = m4(R, tip + R @ np.array([0, BLADE, 0]))
-    hand_r = E @ np.linalg.inv(esp_local)
-    rig.ik(trs, "bras_D", "avant_bras_D", "main_D", hand_r[:3, 3], np.array([-1.0, -0.2, -0.4]))
-    rig.set_world_rot(trs, "main_D", hand_r[:3, :3])
-    W = rig.world(trs)
-    hand_l = W[ie] @ left_rel
-    rig.ik(trs, "bras_G", "avant_bras_G", "main_G", hand_l[:3, 3], np.array([1.0, -0.2, -0.4]))
-    rig.set_world_rot(trs, "main_G", hand_l[:3, :3])
+    fist(rig, trs, "D", E, 2.3, np.array([-1.0, -0.55, -0.25]))
+    fist(rig, trs, "G", E, 5.3, np.array([1.0, -0.45, -0.25]))
+    p = rig.pos(trs, "espadon")
+    rig.move(trs, "espadon", E[:3, 3] - p)
+    rig.set_world_rot(trs, "espadon", E[:3, :3])
 
 
 def main():

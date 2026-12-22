@@ -103,11 +103,13 @@ final class HeatMesh {
             }
         }
     }
-    void trail(float age,float yaw){
-        for(int j=0;j<7;j++){
-            float s=age-7+j;
-            for(int i=2;i<4;i++)quad(Act.TAIL.point(i,s,yaw),Act.TAIL.point(i+1,s,yaw),
-                Act.TAIL.point(i+1,s+1,yaw),Act.TAIL.point(i,s+1,yaw),j==6?0xffbf32:0xff3605,j*.1,(j+1)*.1);
+    /** v2.35.0 - the ribbon behind the lashing tail: where three points of it were in the last ticks. */
+    void trail(java.util.List<Vec3[]> was,Vec3 from){
+        int n=was.size();
+        for(int j=0;j+1<n;j++) {
+            Vec3[] a=was.get(j),b=was.get(j+1);
+            for(int i=0;i<2;i++)quad(a[i].subtract(from),a[i+1].subtract(from),b[i+1].subtract(from),b[i].subtract(from),
+                j==n-2?0xffbf32:0xff3605,.7*j/n,.7*(j+1)/n);
         }
     }
     void sparks(Vec3 o,double elapsed){

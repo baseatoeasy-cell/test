@@ -33,6 +33,19 @@ public final class VarkhunClient {
         @Override public ResourceLocation getModelResource(Varkhun a){return GEO;}
         @Override public ResourceLocation getTextureResource(Varkhun a){return SKIN;}
         @Override public ResourceLocation getAnimationResource(Varkhun a){return CLIPS;}
+        private final float[] pose=new float[Moves.SIZE];
+        /** v2.35.0 - the whole pose comes from Body (the server's own), no GeckoLib clip. */
+        @Override public void setCustomAnimations(Varkhun d,long id,software.bernie.geckolib.core.animation.AnimationState<Varkhun> state) {
+            super.setCustomAnimations(d,id,state);
+            d.body.pose(state.getPartialTick(),pose,true);
+            for(int i=0;i<Moves.BONES;i++) {
+                var bone=getAnimationProcessor().getBone(Moves.NAMES[i]);
+                if(bone==null)continue;
+                bone.setRotX(-pose[i*3]*Mth.DEG_TO_RAD);bone.setRotY(-pose[i*3+1]*Mth.DEG_TO_RAD);bone.setRotZ(pose[i*3+2]*Mth.DEG_TO_RAD);
+                if(i==BODY){int k=Moves.BONES*3;bone.setPosX(pose[k]);bone.setPosY(pose[k+1]);bone.setPosZ(pose[k+2]);}
+            }
+        }
+        private static final int BODY=Moves.bone("body");
     }
     static final class Heat extends GeoRenderLayer<Varkhun> {
         Heat(DragonView view){super(view);}
@@ -54,23 +67,11 @@ public final class VarkhunClient {
         DragonView(EntityRendererProvider.Context ctx){super(ctx,new Model());shadowRadius=4;addRenderLayer(new Heat(this));}
         @Override protected float getDeathMaxRotation(Varkhun d){return 0;}
         @Override public void render(Varkhun d,float yaw,float pt,PoseStack pose,MultiBufferSource source,int light) {
-            pose.pushPose();
-            // v2.34.0 - bank and pitch in flight, about the body's centre
-            float bank=Mth.lerp(pt,d.bankO,d.bank),tilt=Mth.lerp(pt,d.tiltO,d.tilt);
-            if(Math.abs(bank)>.1f||Math.abs(tilt)>.1f) {
-                float by=(float)Math.toRadians(Mth.rotLerp(pt,d.yBodyRotO,d.yBodyRot));
-                float fx=-Mth.sin(by),fz=Mth.cos(by);
-                pose.translate(0,7,0);
-                pose.mulPose(new org.joml.Quaternionf().rotateAxis((float)Math.toRadians(bank),fx,0,fz));
-                pose.mulPose(new org.joml.Quaternionf().rotateAxis((float)Math.toRadians(tilt),fz,0,-fx));
-                pose.translate(0,-7,0);
-            }
             super.render(d,yaw,pt,pose,source,light);
-            pose.popPose();
             if(d.isInvisible())return;
             float age=d.time()+pt;
             Vec3 base=d.getPosition(pt);
-            Vec3 mouth=d.point(0,pt).add(d.headAxis(pt).scale(.8)).subtract(base);
+            Vec3 mouth=d.mouth(pt).subtract(base);
             Vec3 dir=Vec3.directionFromRotation(0,Mth.rotLerp(pt,d.yBodyRotO,d.yBodyRot));
             HeatMesh fx=new HeatMesh(pose,source,age);
             if(d.breathing()) {
@@ -96,16 +97,17 @@ public final class VarkhunClient {
                 }
                 case QUAKE -> {
                     Vec3 anchor=dir.scale(5).add(0,.27,0);
-                    if(age>10 && age<35)fx.ring(anchor,4,.32);
-                    if(age>=35&&age<62) {
-                        double f=(age-35)/27.;
+                    if(age>8 && age<26)fx.ring(anchor,4,.32);
+                    if(age>=26&&age<53) {
+                        double f=(age-26)/27.;
                         fx.ring(anchor,4+26*f,3.6*(1-f));
                         fx.ring(anchor,3+24*f,1.2*(1-f));
                     }
                 }
                 case TAIL -> {
-                    if(age>=15&&age<42)fx.trail(age,Mth.rotLerp(pt,d.yBodyRotO,d.yBodyRot));
+                    if(d.lash.size()>1)fx.trail(d.lash,base);
                 }
+                case POUNCE -> {if(age>=22&&age<40)fx.ring(dir.scale(4).add(0,.28,0),3+(age-22)*.7,1.7*(40-age)/18);}
                 case LAND -> {if(age>=23&&age<42)fx.ring(new Vec3(0,.28,0),4+(age-23)*.86,1.5*(42-age)/19);}
                 case DIVE -> {if(age>=28&&age<45)fx.ring(d.end(pt).subtract(base),4+(age-28)*.92,1.9*(45-age)/17);}
                 default -> {}

@@ -369,6 +369,8 @@ public final class LegionBrain {
         private int rank;
         /** v2.34.0 - this lunge's length (a dash stops short of its foe). */
         private double lungeDist = -1;
+        /** v2.35.0 - a leap on the foe: where it took off, where it comes down. */
+        private Vec3 leapFrom, leapTo;
 
         FightGoal(BehemoonCreature m) {
             this.m = m;
@@ -552,6 +554,10 @@ public final class LegionBrain {
                         continue;
                     }
                 }
+                // v2.35.0 - a leap needs its foe in sight, not far above or below; it is the first choice on one that runs off
+                if (a.has("leap") && (!sees || Math.abs(t.getY() - m.getY()) > f(a.getAsJsonObject("leap"), "height", 6.0F))) {
+                    continue;
+                }
                 // v2.33.0 - room to leap (the royal guard's crash)
                 if (a.has("headroom")) {
                     boolean room = true;
@@ -625,6 +631,8 @@ public final class LegionBrain {
             landed = false;
             rank = 0;
             lungeDist = -1;
+            leapFrom = null;
+            leapTo = null;
             if (a.has("lunge") && a.getAsJsonObject("lunge").has("to_target") && t != null) {
                 lungeDist = Math.max(0.0, Math.min(f(a.getAsJsonObject("lunge"), "distance", 3.0F), m.distanceTo(t) - f(a.getAsJsonObject("lunge"), "stop", 2.2F)));
             }
@@ -649,6 +657,42 @@ public final class LegionBrain {
                 }
             }
             m.perform(0, yaw, curClip);
+        }
+
+        /**
+         * v2.35.0 - the royal gauntlet guard's leap (Alexandre, 21/12): a real arc carried by the server, from where it
+         * stands to where its foe will be, steering a little toward a foe that runs, over walls and up ledges.
+         */
+        private void leap(JsonObject l, float time, LivingEntity t) {
+            float a0 = f(l, "from", 0.3F), a1 = f(l, "to", 0.95F);
+            if (time < a0 || time > a1 + 0.001F) {
+                return;
+            }
+            if (leapFrom == null) {
+                leapFrom = m.position();
+                m.playSound(net.minecraft.sounds.SoundEvents.PLAYER_ATTACK_SWEEP, 1.2F, 0.6F);
+            }
+            float u = Mth.clamp((time - a0) / (a1 - a0), 0.0F, 1.0F);
+            if (t != null && t.isAlive() && (leapTo == null || u < 0.75F)) {
+                Vec3 run = new Vec3(t.getX() - t.xo, 0, t.getZ() - t.zo).scale((1.0F - u) * (a1 - a0) * 20.0F);
+                Vec3 aim = t.position().add(run);
+                Vec3 flat = new Vec3(aim.x - leapFrom.x, 0, aim.z - leapFrom.z);
+                double len = flat.length();
+                double go = Math.max(0.0, Math.min(f(l, "distance", 14.0F), len - f(l, "stop", 1.0F)));
+                Vec3 to = len < 0.01 ? leapFrom : leapFrom.add(flat.scale(go / len));
+                to = new Vec3(to.x, aim.y, to.z);
+                leapTo = leapTo == null ? to : leapTo.lerp(to, 0.35);
+                yaw = Mth.approachDegrees(yaw, m.yawTo(t.position()), 14.0F);
+                m.setLockedYaw(yaw);
+            }
+            if (leapTo == null) {
+                leapTo = leapFrom.add(forward(yaw).scale(4));
+            }
+            double rise = Math.max(1.6, leapFrom.distanceTo(leapTo) * 0.24) + Math.max(0.0, leapTo.y - leapFrom.y) * 0.5;
+            Vec3 want = leapFrom.lerp(leapTo, u).add(0, 4 * rise * u * (1 - u), 0);
+            m.move(MoverType.SELF, want.subtract(m.position()));
+            m.setDeltaMovement(Vec3.ZERO);
+            m.fallDistance = 0;
         }
 
         private void run(long now, LivingEntity t) {
@@ -766,6 +810,9 @@ public final class LegionBrain {
                         blocked = true;
                     }
                 }
+            }
+            if (cur.has("leap")) {
+                leap(cur.getAsJsonObject("leap"), time, t);
             }
             if (curClip.equals(beh().has("blink") ? beh().getAsJsonObject("blink").get("clip").getAsString() : "")) {
                 blink(level, time, t);
