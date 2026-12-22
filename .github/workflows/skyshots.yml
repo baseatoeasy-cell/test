@@ -158,4 +158,4 @@ jobs:
           git add -A
           git commit -q -m "Sky captures of ${GITHUB_SHA}"
           git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" skyshots
-          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" skyshots:skyshots-${{ inputs.plan }}
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" skyshots:skyshots-${{ inputs.plan }}${{ inputs.only && format('-{0}', inputs.only) || '' }}
