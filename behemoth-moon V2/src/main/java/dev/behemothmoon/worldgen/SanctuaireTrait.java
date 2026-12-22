@@ -136,7 +136,7 @@ public final class SanctuaireTrait extends Feature<NoneFeatureConfiguration> {
             }
         }
         // the moonlight the stones kept: one can see whom one fights
-        BlockState lueur = Blocks.LIGHT.defaultBlockState().setValue(net.minecraft.world.level.block.LightBlock.LEVEL, 11);
+        BlockState lueur = Blocks.LIGHT.defaultBlockState().setValue(net.minecraft.world.level.block.LightBlock.LEVEL, 13);
         for (int x = -12; x <= 12; x += 6) {
             for (int z = -12; z <= 12; z += 6) {
                 if (x * x + z * z < 13.5 * 13.5 && l.getBlockState(q.set(f.getX() + x, f.getY() + 4, f.getZ() + z)).isAir()) {

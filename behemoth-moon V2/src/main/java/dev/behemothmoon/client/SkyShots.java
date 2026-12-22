@@ -3912,6 +3912,16 @@ public final class SkyShots {
             });
             return 80;
         });
+        STEPS.add(mc2 -> {
+            // (his land went away with the camera: he is another object now)
+            server.executeBlocking(() -> {
+                for (var g : server.getLevel(Behemoon.LEVEL).getEntitiesOfClass(dev.behemothmoon.val.GrandGardien.class, new net.minecraft.world.phys.AABB(sp(server).blockPosition()).inflate(24))) {
+                    q235[0] = g;
+                }
+                look(server, q235c(0).position().add(-1.2, 0, -3.4), q235c(0).position().add(0, 1.3, 0));
+            });
+            return 30;
+        });
         String[] talk = {"", "verite", "eclat", "guerre", "serment", "appel"};
         for (String t : talk) {
             screen235("gardien_" + (t.isEmpty() ? "retour" : t), mc2 -> {

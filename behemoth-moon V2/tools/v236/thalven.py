@@ -45,7 +45,7 @@ def main():
          'sounds': {'events': {k: f'{M}:creature.thalven.{k}' for k in kinds}, 'clips': loops, 'interval': 0}}
     w(B + 'thalven.json', d, separators=(',', ':'))
     v = probe.M(C + 'thalven_voyageur.glb')
-    w(B + 'thalven_voyageur.json', {'width': 0.7, 'height': 2.0, 'health': 40, 'speed': 0.2, 'attack': 0, 'armor': 0, 'toughness': 0, 'knockback_resistance': 1.0, 'xp': [0, 0], 'category': 'creature', 'idle': 'voyageur.repos', 'walk': 'voyageur.repos', 'walk_speed': 1, 'hurt': '', 'behavior': {'attacks': []},
+    w(B + 'thalven_voyageur.json', {'width': 0.7, 'height': 2.0, 'health': 40, 'speed': 0.2, 'attack': 0, 'armor': 0, 'toughness': 0, 'knockback_resistance': 1.0, 'xp': [0, 0], 'category': 'creature', 'yaw': -33, 'idle': 'voyageur.repos', 'walk': 'voyageur.repos', 'walk_speed': 1, 'hurt': '', 'behavior': {'attacks': []},
       'sheet': 'Thalven rendu a lui-meme (ChatGPT), v2.36.0', 'model': 'thalven_voyageur', 'clips': {c: round(v.dur(c), 4) for c in v.clips}, 'sounds': {'events': {'releve': f'{M}:creature.thalven_voyageur.releve'}, 'clips': {'voyageur.releve': [[0.05, 'releve']]}, 'interval': 0}}, separators=(',', ':'))
     os.makedirs(f'{A}/sounds/thalven', exist_ok=True)
     for s in ('eveil', 'frappe', 'cristal', 'rappel', 'eclipse', 'retour', 'voyageur'): shutil.copy(f'{SRC}sounds/{s}.ogg', f'{A}/sounds/thalven/{s}.ogg')

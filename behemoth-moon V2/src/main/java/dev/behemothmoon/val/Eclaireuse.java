@@ -192,6 +192,13 @@ public final class Eclaireuse {
                 }
             }
         }
+        // (the land may have made its own bridge there, now that it stands)
+        for (PontDuVal.Site o : PontDuVal.Ponts.of(l).all) {
+            if (o.middle().distSqr(m) < 72 * 72) {
+                go(p, o);
+                return;
+            }
+        }
         left.poll();
         // (the true ground there, plants and trees aside)
         PontDuVal.Ground live = PontDuVal.live(l);

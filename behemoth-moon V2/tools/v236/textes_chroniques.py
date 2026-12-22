@@ -6,9 +6,9 @@ NAMES.update({
         "The bridges of the Vale: across its rivers, bridges of wood and stone join the banks. The scouts walk them, a lantern in hand. One of them has not come home. "
         "Ask the Great Guardian the way to the bridges: an arrow will show you the road, and whatever you find there, bring it back to him. The Legion had never come so close to our rivers."),
     "behemothmoon.chronicles.legion.p5": (
-        "Korvath et Ysmera veillent chez eux. Lui dort debout sur sa pierre, sa hache plantée devant lui ; elle repose dans un cocon de sang. Ne franchis leur cercle que si tu es prêt : ils s'éveillent et ne te lâchent plus. "
+        "Korvath et Ysmera veillent chez eux. Lui attend sur sa pierre, un genou à terre, appuyé sur son marteau ; elle dort dans un cocon de sang. Ne franchis leur cercle que si tu es prêt : ils s'éveillent et ne te lâchent plus. "
         "Tant que ses deux bras tiennent, leur Chef ne se montre pas : sa pierre reste vide. Leurs soldats, eux, n'attendent pas : tout ce qui n'est pas de leur armée est leur ennemi, et qui les blesse le plus passe en premier.",
-        "Korvath and Ysmera keep vigil at home. He sleeps standing on his stone, his axe planted before him; she rests in a cocoon of blood. Do not cross their circle unless you are ready: they wake, and never let you go. "
+        "Korvath and Ysmera keep vigil at home. He waits on his stone, one knee on the ground, leaning on his hammer; she sleeps in a cocoon of blood. Do not cross their circle unless you are ready: they wake, and never let you go. "
         "As long as both his arms hold, their Chief does not show himself: his stone stays empty. Their soldiers do not wait: whatever is not of their army is their enemy, and whoever hurts them most comes first."),
     "behemothmoon.chronicles.crescent.p6": (
         "Quand le Croissant s'arrête, il s'installe : cartographe à sa table des cartes, intendante à sa marmite, voilier à sa table de toile. Ils troquent sans émeraude, tracent un cap, réparent ta barque. "

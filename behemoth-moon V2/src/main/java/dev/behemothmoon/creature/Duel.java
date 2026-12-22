@@ -905,6 +905,7 @@ public abstract class Duel extends BehemoonCreature implements Veilleur {
             }
         }
         if (cur != null) {
+            idle = 0;
             run(level, t, now);
             return;
         }
@@ -924,6 +925,13 @@ public abstract class Duel extends BehemoonCreature implements Veilleur {
                 begin(m.id);
                 return;
             }
+        }
+        // two seconds and a half without a blow (a pit, a ledge, a foe perched out of reach): he leaps at him
+        if (now >= restUntil && ++idle > 50 && flat(t) < 24 && distanceToSqr(t) > 2.2 * 2.2 && move(bounding()) != null) {
+            idle = 0;
+            series = chain(phase()) - 1;
+            begin(bounding());
+            return;
         }
         stalk(level, t, now);
     }
@@ -989,6 +997,13 @@ public abstract class Duel extends BehemoonCreature implements Veilleur {
     }
 
     /** Between two blows: after its foe, at a run from afar, at a walk when close; never planted there. */
+    /** The leap that takes him out of a hole or up to a foe, whatever its rest. */
+    protected String bounding() {
+        return "plongeon";
+    }
+
+    private int idle;
+
     private void stalk(ServerLevel level, LivingEntity t, long now) {
         double d = flat(t);
         boolean sees = hasLineOfSight(t);

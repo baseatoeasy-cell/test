@@ -258,6 +258,11 @@ public final class Thalven extends Duel {
     }
 
     @Override
+    protected String bounding() {
+        return "bond";
+    }
+
+    @Override
     protected void obstructed(ServerLevel level, LivingEntity t) {
         if (available("breche") && flat(t) < 9) {
             begin("breche");
