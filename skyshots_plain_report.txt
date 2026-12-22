@@ -1,0 +1,367 @@
+land vale: closest at 672, 100, 640, heart at 763, 100, 731 (reach 128)
+land vale at 763, 74, 731, camera at y=85
+land regolith: closest at 0, 100, 0, heart at 0, 100, 0 (reach 192)
+land regolith at 0, 100, 0, camera at y=69
+land wastes: closest at -832, 100, -768, heart at -923, 100, -859 (reach 128)
+land wastes at -923, 102, -859, camera at y=114
+land sea: closest at -896, 100, -672, heart at -1117, 100, -487 (reach 128)
+land sea at -1117, 63, -487, camera at y=69
+shaders in use: false, dome: color
+scarlet site -922 102 -858, cave BlockPos{x=-922, y=-6, z=-858}, sea BlockPos{x=-945, y=63, z=-623}
+scarlet plan: 110 steps
+teleported to -921 103 -845 ok=true
+q235 advancements loaded: 177, recipes 492
+q235 291 gardien_espadon: repos_plante, hp 320, target -
+shot plain_scarlet_q235_espadon_mains_0.png  sky=3.005 ms/frame over 124 frames  fps=10  land=scarlet_wastes  dome=color
+shot plain_scarlet_q235_espadon_mains_1.png  sky=1.025 ms/frame over 14 frames  fps=10  land=scarlet_wastes  dome=color
+q235 467 wound: gardien_espadon -340282346638528860000000000000000000000.0 by genericKill
+q235 478 gardien_gantelets: repos, hp 320, target -
+q235 479 gardien_gantelets: bond, hp 320, target husk 11.0
+q235 gantelets_bond: magic 0, spells 0
+shot plain_scarlet_q235_gantelets_bond.png  sky=0.944 ms/frame over 17 frames  fps=11  land=scarlet_wastes  dome=color
+q235 499 wound: husk -47.2 by gardien_gantelets
+q235 gantelets_chute: magic 0, spells 0
+shot plain_scarlet_q235_gantelets_chute.png  sky=1.006 ms/frame over 5 frames  fps=11  land=scarlet_wastes  dome=color
+q235 507 wound: husk -340282346638528860000000000000000000000.0 by genericKill
+q235 507 wound: gardien_gantelets -340282346638528860000000000000000000000.0 by genericKill
+q235 golem: pumpkin CONSUME
+q235 golem built: 2, blocks left Block{minecraft:air}, owner b45332cb-2adc-35cf-ba6b-411724799e6e
+q235 527 golem_de_selenite: eveil, hp 320, target -
+q235 golem_construction: magic 0, spells 0
+shot plain_scarlet_q235_golem_construction.png  sky=1.159 ms/frame over 17 frames  fps=10  land=scarlet_wastes  dome=color
+q235 golem_eveil: magic 0, spells 0
+shot plain_scarlet_q235_golem_eveil.png  sky=1.012 ms/frame over 18 frames  fps=12  land=scarlet_wastes  dome=color
+q235 582 golem_de_selenite: repos, hp 320, target husk 3.5
+q235 583 golem_de_selenite: fracas, hp 320, target husk 3.4
+q235 609 wound: husk -35.5 by golem_de_selenite
+q235 609 wound: husk -35.5 by golem_de_selenite
+q235 golem_fracas: magic 0, spells 0
+shot plain_scarlet_q235_golem_fracas.png  sky=0.906 ms/frame over 37 frames  fps=15  land=scarlet_wastes  dome=color
+q235 618 wound: husk -340282346638528860000000000000000000000.0 by genericKill
+q235 618 wound: husk -340282346638528860000000000000000000000.0 by genericKill
+q235 golem mended: CONSUME, hp 230.0
+q235 633 golem_de_selenite: repos, hp 230, target -
+q235 637 golem_de_selenite: fleur, hp 230, target -
+q235 golem_fleur: magic 0, spells 0
+shot plain_scarlet_q235_golem_fleur.png  sky=0.846 ms/frame over 76 frames  fps=29  land=scarlet_wastes  dome=color
+q235 697 wound: golem_de_selenite -340282346638528860000000000000000000000.0 by genericKill
+q235 697 wound: villager -340282346638528860000000000000000000000.0 by genericKill
+shot plain_scarlet_q235_soldats.png  sky=0.744 ms/frame over 65 frames  fps=17  land=scarlet_wastes  dome=color
+shot plain_scarlet_q235_soldats_0.png  sky=0.699 ms/frame over 21 frames  fps=16  land=scarlet_wastes  dome=color
+shot plain_scarlet_q235_soldats_1.png  sky=0.670 ms/frame over 23 frames  fps=16  land=scarlet_wastes  dome=color
+q235 832 wound: garde_lancier -340282346638528860000000000000000000000.0 by genericKill
+q235 832 wound: garde_lancier -340282346638528860000000000000000000000.0 by genericKill
+q235 832 wound: garde_lancier -340282346638528860000000000000000000000.0 by genericKill
+q235 832 wound: garde_rempart -340282346638528860000000000000000000000.0 by genericKill
+q235 832 wound: garde_rempart -340282346638528860000000000000000000000.0 by genericKill
+q235 832 wound: garde_rempart -340282346638528860000000000000000000000.0 by genericKill
+q235 832 wound: garde_archer -340282346638528860000000000000000000000.0 by genericKill
+q235 832 wound: garde_archer -340282346638528860000000000000000000000.0 by genericKill
+q235 832 wound: garde_archer -340282346638528860000000000000000000000.0 by genericKill
+q235 832 wound: garde_soigneuse -340282346638528860000000000000000000000.0 by genericKill
+q235 832 wound: garde_soigneuse -340282346638528860000000000000000000000.0 by genericKill
+q235 832 wound: garde_soigneuse -340282346638528860000000000000000000000.0 by genericKill
+q235 832 wound: garde_prismiste -340282346638528860000000000000000000000.0 by genericKill
+q235 832 wound: garde_prismiste -340282346638528860000000000000000000000.0 by genericKill
+q235 832 wound: garde_prismiste -340282346638528860000000000000000000000.0 by genericKill
+q235 832 wound: garde_cavalier -340282346638528860000000000000000000000.0 by genericKill
+q235 832 wound: garde_cavalier -340282346638528860000000000000000000000.0 by genericKill
+q235 832 wound: garde_cavalier -340282346638528860000000000000000000000.0 by genericKill
+q235 832 wound: garde_eclaireuse -340282346638528860000000000000000000000.0 by genericKill
+q235 832 wound: garde_eclaireuse -340282346638528860000000000000000000000.0 by genericKill
+q235 832 wound: garde_eclaireuse -340282346638528860000000000000000000000.0 by genericKill
+q235 843 garde_lancier_azur: repos, hp 180, target -
+q235 848 garde_lancier_azur: hast, hp 180, target husk 2.4
+q235 867 wound: husk -15.7 by garde_lancier
+q235 lancier_hast_0: magic 0, spells 0
+shot plain_scarlet_q235_lancier_hast_0.png  sky=0.674 ms/frame over 45 frames  fps=23  land=scarlet_wastes  dome=color
+q235 lancier_hast_1: magic 0, spells 0
+shot plain_scarlet_q235_lancier_hast_1.png  sky=0.726 ms/frame over 35 frames  fps=32  land=scarlet_wastes  dome=color
+q235 890 wound: husk -18.1 by garde_lancier
+q235 896 wound: garde_lancier -340282346638528860000000000000000000000.0 by genericKill
+q235 896 wound: husk -340282346638528860000000000000000000000.0 by genericKill
+q235 908 garde_rempart_azur: repos, hp 260, target -
+q235 914 garde_rempart_azur: riposte, hp 260, target husk 2.0
+q235 rempart_riposte_0: magic 0, spells 0
+shot plain_scarlet_q235_rempart_riposte_0.png  sky=0.703 ms/frame over 64 frames  fps=32  land=scarlet_wastes  dome=color
+q235 947 wound: husk -13.8 by garde_rempart
+q235 rempart_riposte_1: magic 0, spells 0
+shot plain_scarlet_q235_rempart_riposte_1.png  sky=0.664 ms/frame over 29 frames  fps=33  land=scarlet_wastes  dome=color
+q235 954 wound: garde_rempart -340282346638528860000000000000000000000.0 by genericKill
+q235 954 wound: husk -340282346638528860000000000000000000000.0 by genericKill
+q235 967 garde_archer_ivoire: repos, hp 130, target -
+q235 970 garde_archer_ivoire: archerie, hp 130, target husk 11.0
+q235 archer_archerie_0: magic 0, spells 0
+shot plain_scarlet_q235_archer_archerie_0.png  sky=0.683 ms/frame over 116 frames  fps=35  land=scarlet_wastes  dome=color
+q235 archer_archerie_1: magic 0, spells 0
+shot plain_scarlet_q235_archer_archerie_1.png  sky=0.654 ms/frame over 15 frames  fps=35  land=scarlet_wastes  dome=color
+q235 1027 wound: husk -23.0 by garde_archer
+q235 1032 wound: garde_archer -340282346638528860000000000000000000000.0 by genericKill
+q235 1032 wound: husk -340282346638528860000000000000000000000.0 by genericKill
+q235 1044 garde_prismiste_jade: repos, hp 130, target -
+q235 1046 garde_prismiste_jade: eclats, hp 130, target husk 10.0
+q235 prismiste_eclats_0: magic 0, spells 1
+shot plain_scarlet_q235_prismiste_eclats_0.png  sky=0.717 ms/frame over 73 frames  fps=34  land=scarlet_wastes  dome=color
+q235 1076 wound: husk -10.8 by garde_prismiste
+q235 prismiste_eclats_1: magic 0, spells 1
+shot plain_scarlet_q235_prismiste_eclats_1.png  sky=0.728 ms/frame over 14 frames  fps=34  land=scarlet_wastes  dome=color
+q235 1081 wound: husk -10.8 by garde_prismiste
+q235 1083 wound: garde_prismiste -340282346638528860000000000000000000000.0 by genericKill
+q235 1083 wound: husk -340282346638528860000000000000000000000.0 by genericKill
+q235 1095 garde_prismiste_ivoire: repos, hp 130, target -
+q235 1096 garde_prismiste_ivoire: prisme, hp 130, target husk 10.0
+q235 1125 wound: husk -6.3 by garde_prismiste
+q235 1135 wound: husk -6.3 by garde_prismiste
+q235 1145 wound: husk -6.3 by garde_prismiste
+q235 1168 garde_prismiste_ivoire: repos, hp 130, target husk 10.0
+q235 1169 garde_prismiste_ivoire: eclats, hp 130, target husk 10.0
+q235 1199 wound: husk -10.8 by garde_prismiste
+q235 1204 wound: husk -10.8 by garde_prismiste
+q235 1209 wound: husk -10.8 by garde_prismiste
+q235 1233 garde_prismiste_ivoire: repos, hp 130, target husk 10.0
+q235 1234 garde_prismiste_ivoire: prisme, hp 130, target husk 10.0
+q235 1265 wound: husk -6.3 by garde_prismiste
+q235 1275 wound: husk -6.3 by garde_prismiste
+q235 1306 garde_prismiste_ivoire: repos, hp 130, target husk 10.0
+q235 1307 garde_prismiste_ivoire: geode, hp 130, target husk 10.0
+q235 1338 wound: husk -17.7 by garde_prismiste
+q235 1338 wound: husk -17.7 by garde_prismiste
+q235 1338 wound: husk -17.7 by garde_prismiste
+q235 prismiste_geode_0: magic 0, spells 1
+shot plain_scarlet_q235_prismiste_geode_0.png  sky=0.699 ms/frame over 432 frames  fps=33  land=scarlet_wastes  dome=color
+q235 1348 wound: garde_prismiste -340282346638528860000000000000000000000.0 by genericKill
+q235 1348 wound: husk -340282346638528860000000000000000000000.0 by genericKill
+q235 1348 wound: husk -340282346638528860000000000000000000000.0 by genericKill
+q235 1348 wound: husk -340282346638528860000000000000000000000.0 by genericKill
+q235 1360 garde_prismiste_jade: repos, hp 130, target -
+q235 1364 garde_prismiste_jade: eclats, hp 130, target husk 13.0
+q235 1396 wound: husk -10.8 by garde_prismiste
+q235 1401 wound: husk -10.8 by garde_prismiste
+q235 1406 wound: husk -10.8 by garde_prismiste
+q235 1428 garde_prismiste_jade: repos, hp 130, target husk 13.0
+q235 1429 garde_prismiste_jade: prisme, hp 130, target husk 13.0
+q235 prismiste_prisme_0: magic 0, spells 1
+shot plain_scarlet_q235_prismiste_prisme_0.png  sky=0.711 ms/frame over 192 frames  fps=35  land=scarlet_wastes  dome=color
+q235 1460 wound: husk -6.3 by garde_prismiste
+q235 prismiste_prisme_1: magic 0, spells 1
+shot plain_scarlet_q235_prismiste_prisme_1.png  sky=0.700 ms/frame over 26 frames  fps=35  land=scarlet_wastes  dome=color
+q235 1470 wound: husk -6.3 by garde_prismiste
+q235 1475 wound: garde_prismiste -340282346638528860000000000000000000000.0 by genericKill
+q235 1475 wound: husk -340282346638528860000000000000000000000.0 by genericKill
+q235 1488 garde_cavalier_azur: repos, hp 260, target -
+q235 1496 garde_cavalier_azur: salve, hp 260, target husk 11.0
+q235 cavalier_salve_0: magic 0, spells 0
+shot plain_scarlet_q235_cavalier_salve_0.png  sky=0.700 ms/frame over 96 frames  fps=33  land=scarlet_wastes  dome=color
+q235 cavalier_salve_1: magic 0, spells 0
+shot plain_scarlet_q235_cavalier_salve_1.png  sky=0.755 ms/frame over 37 frames  fps=34  land=scarlet_wastes  dome=color
+q235 1551 wound: husk -29.5 by garde_cavalier
+q235 1555 wound: garde_cavalier -340282346638528860000000000000000000000.0 by genericKill
+q235 1555 wound: husk -340282346638528860000000000000000000000.0 by genericKill
+q235 1568 garde_eclaireuse_jade: repos, hp 140, target -
+q235 1574 garde_eclaireuse_jade: duo, hp 140, target husk 2.0
+q235 1586 wound: husk -10.3 by garde_eclaireuse
+q235 eclaireuse_duo_0: magic 0, spells 0
+shot plain_scarlet_q235_eclaireuse_duo_0.png  sky=0.667 ms/frame over 63 frames  fps=31  land=scarlet_wastes  dome=color
+q235 1597 wound: husk -10.3 by garde_eclaireuse
+q235 eclaireuse_duo_1: magic 0, spells 0
+shot plain_scarlet_q235_eclaireuse_duo_1.png  sky=0.672 ms/frame over 18 frames  fps=31  land=scarlet_wastes  dome=color
+q235 1606 wound: garde_eclaireuse -340282346638528860000000000000000000000.0 by genericKill
+q235 1606 wound: husk -340282346638528860000000000000000000000.0 by genericKill
+q235 1617 garde_eclaireuse_azur: repos, hp 140, target -
+q235 1620 garde_eclaireuse_azur: assaut, hp 140, target husk 3.6
+q235 eclaireuse_assaut_0: magic 0, spells 0
+shot plain_scarlet_q235_eclaireuse_assaut_0.png  sky=0.673 ms/frame over 60 frames  fps=32  land=scarlet_wastes  dome=color
+q235 1646 wound: husk -26.6 by garde_eclaireuse
+q235 eclaireuse_assaut_1: magic 0, spells 0
+shot plain_scarlet_q235_eclaireuse_assaut_1.png  sky=0.697 ms/frame over 17 frames  fps=31  land=scarlet_wastes  dome=color
+q235 1654 wound: garde_eclaireuse -340282346638528860000000000000000000000.0 by genericKill
+q235 1654 wound: husk -340282346638528860000000000000000000000.0 by genericKill
+q235 1666 garde_soigneuse_ivoire: soin, hp 130, target -
+q235 1666 garde_lancier_jade: repos, hp 40, target -
+q235 soigneuse_soin: magic 0, spells 1
+shot plain_scarlet_q235_soigneuse_soin.png  sky=0.683 ms/frame over 86 frames  fps=32  land=scarlet_wastes  dome=color
+q235 soigneuse_soin_recu: magic 0, spells 1
+shot plain_scarlet_q235_soigneuse_soin_recu.png  sky=0.706 ms/frame over 14 frames  fps=32  land=scarlet_wastes  dome=color
+q235 healer: patient at 65.2 (from 40)
+q235 1730 garde_soigneuse_ivoire: repos, hp 130, target -
+q235 1738 wound: garde_soigneuse -340282346638528860000000000000000000000.0 by genericKill
+q235 1738 wound: garde_lancier -340282346638528860000000000000000000000.0 by genericKill
+q235 1750 garde_soigneuse_ivoire: aura, hp 130, target -
+q235 1750 garde_lancier_ivoire: repos, hp 40, target -
+q235 1750 garde_lancier_jade: repos, hp 40, target -
+q235 1750 garde_lancier_jade: repos, hp 40, target -
+q235 soigneuse_cercle: magic 0, spells 1
+shot plain_scarlet_q235_soigneuse_cercle.png  sky=0.686 ms/frame over 111 frames  fps=31  land=scarlet_wastes  dome=color
+q235 soigneuse_cercle_recu: magic 0, spells 1
+shot plain_scarlet_q235_soigneuse_cercle_recu.png  sky=0.761 ms/frame over 16 frames  fps=31  land=scarlet_wastes  dome=color
+q235 healer: patient at 54.4 (from 40)
+q235 1808 garde_lancier_jade: marche, hp 54, target -
+q235 1822 garde_soigneuse_ivoire: repos, hp 130, target -
+q235 1822 wound: garde_soigneuse -340282346638528860000000000000000000000.0 by genericKill
+q235 1822 wound: garde_lancier -340282346638528860000000000000000000000.0 by genericKill
+q235 1822 wound: garde_lancier -340282346638528860000000000000000000000.0 by genericKill
+q235 1822 wound: garde_lancier -340282346638528860000000000000000000000.0 by genericKill
+q235 1834 garde_prismiste_azur: repos, hp 130, target -
+q235 1836 garde_prismiste_azur: marche, hp 130, target -
+q235 1838 garde_prismiste_azur: transfert, hp 130, target husk 3.3
+q235 prismiste_brume: magic 0, spells 1
+shot plain_scarlet_q235_prismiste_brume.png  sky=0.687 ms/frame over 95 frames  fps=28  land=scarlet_wastes  dome=color
+q235 1866 wound: garde_prismiste -340282346638528860000000000000000000000.0 by genericKill
+q235 1866 wound: husk -340282346638528860000000000000000000000.0 by genericKill
+q235 1877 garde_eclaireuse_ivoire: repos, hp 140, target -
+q235 1877 legionnaire_de_ligne: garde, hp 70, target garde_eclaireuse 3.0
+q235 1877 garde_rempart_jade: parade, hp 260, target legionnaire_de_ligne 3.0
+q235 1877 legionnaire_de_ligne: garde, hp 70, target -
+q235 1877 legionnaire_de_ligne: garde, hp 70, target garde_eclaireuse 3.6
+q235 1881 legionnaire_de_ligne: blocage, hp 70, target garde_eclaireuse 2.7
+q235 1881 legionnaire_de_ligne: course, hp 70, target garde_eclaireuse 3.3
+q235 1884 garde_eclaireuse_ivoire: roulade, hp 140, target legionnaire_de_ligne 2.4
+q235 1886 legionnaire_de_ligne: blocage, hp 70, target garde_eclaireuse 2.7
+q235 eclaireuse_roulade: magic 0, spells 0
+shot plain_scarlet_q235_eclaireuse_roulade.png  sky=0.673 ms/frame over 50 frames  fps=30  land=scarlet_wastes  dome=color
+q235 1895 garde_rempart_jade: repos, hp 260, target legionnaire_de_ligne 3.0
+q235 1899 garde_rempart_jade: marche, hp 260, target legionnaire_de_ligne 2.8
+q235 1903 garde_rempart_jade: riposte, hp 260, target legionnaire_de_ligne 2.4
+q235 1907 legionnaire_de_ligne: garde, hp 70, target garde_eclaireuse 4.1
+q235 1910 legionnaire_de_ligne: course, hp 70, target garde_eclaireuse 3.7
+q235 1912 garde_eclaireuse_ivoire: repos, hp 140, target legionnaire_de_ligne 3.4
+q235 1912 legionnaire_de_ligne: marche, hp 70, target garde_eclaireuse 4.9
+q235 1913 garde_eclaireuse_ivoire: assaut, hp 140, target legionnaire_de_ligne 3.2
+q235 1916 legionnaire_de_ligne: course, hp 70, target garde_eclaireuse 4.4
+q235 1919 legionnaire_de_ligne: taille, hp 70, target garde_eclaireuse 2.3
+q235 1926 legionnaire_de_ligne: taille, hp 70, target garde_eclaireuse 2.2
+q235 1932 wound: garde_eclaireuse -11.3 by legionnaire_de_ligne
+q235 1932 wound: garde_rempart -4.7 by legionnaire_de_ligne
+q235 1936 wound: legionnaire_de_ligne -12.7 by garde_rempart
+q235 1936 legionnaire_de_ligne: impact, hp 57, target -
+q235 1947 legionnaire_de_ligne: marche, hp 70, target garde_eclaireuse 4.9
+q235 1949 garde_eclaireuse_ivoire: repos, hp 129, target legionnaire_de_ligne 4.7
+q235 1950 wound: legionnaire_de_ligne -15.7 by garde_rempart
+q235 1950 garde_eclaireuse_ivoire: bond, hp 129, target legionnaire_de_ligne 4.6
+q235 1950 legionnaire_de_ligne: impact, hp 54, target garde_eclaireuse 4.6
+q235 1952 legionnaire_de_ligne: garde, hp 57, target garde_rempart 3.8
+q235 1954 legionnaire_de_ligne: course, hp 57, target garde_rempart 3.5
+q235 1954 legionnaire_de_ligne: course, hp 70, target garde_eclaireuse 5.7
+q235 1958 legionnaire_de_ligne: marche, hp 70, target garde_eclaireuse 4.9
+q235 1959 legionnaire_de_ligne: blocage, hp 57, target garde_rempart 2.7
+q235 1962 legionnaire_de_ligne: course, hp 70, target garde_eclaireuse 3.5
+q235 1965 legionnaire_de_ligne: blocage, hp 70, target garde_eclaireuse 2.5
+q235 1966 legionnaire_de_ligne: course, hp 54, target garde_rempart 3.0
+q235 1971 legionnaire_de_ligne: blocage, hp 54, target garde_rempart 2.7
+q235 1972 garde_eclaireuse_ivoire: assaut, hp 129, target legionnaire_de_ligne 1.9
+q235 1985 legionnaire_de_ligne: marche, hp 57, target garde_rempart 2.6
+q235 1987 garde_rempart_jade: marche, hp 255, target legionnaire_de_ligne 2.6
+q235 1988 garde_rempart_jade: parade, hp 255, target legionnaire_de_ligne 2.6
+q235 1988 legionnaire_de_ligne: taille, hp 57, target garde_rempart 2.3
+q235 1991 legionnaire_de_ligne: marche, hp 70, target garde_eclaireuse 2.4
+q235 1992 legionnaire_de_ligne: taille, hp 70, target garde_eclaireuse 2.4
+q235 1997 legionnaire_de_ligne: marche, hp 54, target garde_rempart 2.6
+q235 1998 wound: legionnaire_de_ligne -25.3 by garde_eclaireuse
+q235 1998 wound: legionnaire_de_ligne -25.3 by garde_eclaireuse
+q235 1998 legionnaire_de_ligne: impact, hp 29, target garde_rempart 2.8
+q235 2001 wound: garde_rempart -4.7 by legionnaire_de_ligne
+q235 2006 garde_rempart_jade: marche, hp 251, target legionnaire_de_ligne 4.2
+q235 2008 garde_eclaireuse_ivoire: repos, hp 129, target legionnaire_de_ligne 4.2
+q235 2011 garde_eclaireuse_ivoire: marche, hp 129, target legionnaire_de_ligne 4.1
+q235 2014 legionnaire_de_ligne: course, hp 29, target garde_rempart 3.4
+q235 2016 legionnaire_de_ligne: marche, hp 57, target garde_rempart 2.7
+q235 2017 legionnaire_de_ligne: blocage, hp 57, target garde_rempart 2.6
+q235 2018 garde_rempart_jade: riposte, hp 251, target legionnaire_de_ligne 2.3
+q235 2019 legionnaire_de_ligne: taille, hp 29, target garde_rempart 2.1
+q235 2020 garde_eclaireuse_ivoire: duo, hp 129, target legionnaire_de_ligne 2.2
+q235 2020 legionnaire_de_ligne: marche, hp 45, target garde_eclaireuse 4.6
+q235 2026 legionnaire_de_ligne: course, hp 45, target garde_eclaireuse 4.1
+q235 2032 wound: legionnaire_de_ligne -8.9 by garde_eclaireuse
+q235 2032 wound: garde_eclaireuse -11.3 by legionnaire_de_ligne
+q235 2043 wound: legionnaire_de_ligne -8.9 by garde_eclaireuse
+q235 2043 legionnaire_de_ligne: marche, hp 57, target garde_rempart 2.6
+q235 2043 legionnaire_de_ligne: impact, hp 36, target garde_eclaireuse 3.2
+q235 2046 legionnaire_de_ligne: taille, hp 57, target garde_rempart 2.3
+q235 2047 legionnaire_de_ligne: marche, hp 20, target garde_rempart 3.0
+q235 2051 wound: legionnaire_de_ligne -12.7 by garde_rempart
+q235 2051 legionnaire_de_ligne: course, hp 20, target garde_rempart 3.0
+q235 2051 legionnaire_de_ligne: blocage, hp 36, target garde_eclaireuse 3.8
+q235 2053 legionnaire_de_ligne: marche, hp 20, target garde_rempart 2.9
+q235 2055 legionnaire_de_ligne: blocage, hp 20, target garde_rempart 2.7
+q235 2064 garde_eclaireuse_ivoire: marche, hp 117, target legionnaire_de_ligne 5.1
+q235 2065 garde_eclaireuse_ivoire: bond, hp 117, target legionnaire_de_ligne 5.1
+q235 2067 legionnaire_de_ligne: riposte, hp 36, target garde_eclaireuse 3.7
+q235 2073 legionnaire_de_ligne: riposte, hp 20, target garde_rempart 2.6
+q235 2074 legionnaire_de_ligne: marche, hp 45, target garde_rempart 4.4
+q235 2076 wound: garde_eclaireuse -9.5 by legionnaire_de_ligne
+q235 2078 legionnaire_de_ligne: course, hp 45, target garde_rempart 3.9
+q235 2086 legionnaire_de_ligne: blocage, hp 45, target garde_rempart 2.6
+q235 2087 garde_eclaireuse_ivoire: course, hp 108, target legionnaire_de_ligne 4.9
+q235 2088 garde_eclaireuse_ivoire: marche, hp 108, target legionnaire_de_ligne 5.0
+q235 2089 garde_eclaireuse_ivoire: course, hp 108, target legionnaire_de_ligne 5.0
+q235 2089 legionnaire_de_ligne: marche, hp 36, target garde_eclaireuse 4.3
+q235 2091 garde_eclaireuse_ivoire: marche, hp 108, target legionnaire_de_ligne 4.9
+q235 2094 legionnaire_de_ligne: course, hp 36, target garde_eclaireuse 3.3
+q235 2095 garde_eclaireuse_ivoire: assaut, hp 108, target legionnaire_de_ligne 4.5
+q235 2095 legionnaire_de_ligne: marche, hp 20, target garde_rempart 2.6
+q235 2098 legionnaire_de_ligne: taille, hp 20, target garde_rempart 2.3
+q235 2098 legionnaire_de_ligne: blocage, hp 36, target garde_eclaireuse 2.6
+q235 2102 garde_rempart_jade: marche, hp 251, target legionnaire_de_ligne 2.2
+q235 2103 garde_rempart_jade: parade, hp 251, target legionnaire_de_ligne 2.2
+q235 skirmish after 10 s more: scout 107.84192, legionnaires 20.099201 / 44.688004, rampart 250.6712
+shot plain_scarlet_q235_melee.png  sky=0.676 ms/frame over 250 frames  fps=24  land=scarlet_wastes  dome=color
+q235 2110 wound: garde_eclaireuse -340282346638528860000000000000000000000.0 by genericKill
+q235 2110 wound: legionnaire_de_ligne -340282346638528860000000000000000000000.0 by genericKill
+q235 2110 wound: garde_rempart -340282346638528860000000000000000000000.0 by genericKill
+q235 2110 wound: legionnaire_de_ligne -340282346638528860000000000000000000000.0 by genericKill
+q235 2110 wound: legionnaire_de_ligne -340282346638528860000000000000000000000.0 by genericKill
+q235 2122 garde_lancier_azur: repos, hp 180, target -
+q235 2122 garde_rempart_jade: repos, hp 260, target -
+q235 2122 garde_archer_ivoire: repos, hp 130, target -
+q235 patrol [-7.5 0.5 repos] [-9.5 1.5 repos] [-10.5 -0.5 repos] | rempart: target null, busy false, nav true -, speed 0.0 0.0, ground true, goals []
+q235 patrol [-7.5 0.5 repos] [-9.5 1.5 repos] [-10.5 -0.5 repos] | rempart: target null, busy false, nav true -, speed 0.0 0.0, ground true, goals []
+q235 2216 garde_rempart_jade: marche, hp 260, target -
+q235 2220 garde_lancier_azur: marche, hp 180, target -
+q235 patrol [-6.7 0.5 marche] [-8.7 0.7 marche] [-10.5 -0.5 repos] | rempart: target null, busy false, nav false 3/1, speed 0.19460624 0.19071412, ground true, goals [RoundGoal]
+q235 2240 garde_archer_ivoire: marche, hp 130, target -
+q235 patrol [-2.5 0.5 marche] [-4.7 0.5 marche] [-7.6 -0.5 marche] | rempart: target null, busy false, nav false 6/4, speed 0.19460624 0.19071412, ground true, goals [RoundGoal]
+q235 patrol [1.6 0.5 marche] [-0.5 0.5 marche] [-3.5 -0.5 marche] | rempart: target null, busy false, nav false 6/0, speed 0.19460624 0.19071412, ground true, goals [RoundGoal]
+q235 patrol [5.8 0.5 marche] [3.7 0.5 marche] [0.7 -0.5 marche] | rempart: target null, busy false, nav false 6/1, speed 0.19460624 0.19071412, ground true, goals [RoundGoal]
+q235 patrol [7.7 2.8 marche] [7.6 0.8 marche] [5.0 -0.5 marche] | rempart: target null, busy false, nav false 5/1, speed 0.19460624 0.19071412, ground true, goals [RoundGoal]
+q235 patrol [8.5 6.5 marche] [8.5 4.4 marche] [7.9 1.9 marche] | rempart: target null, busy false, nav false 6/1, speed 0.19460624 0.19071412, ground true, goals [RoundGoal]
+q235 patrol [5.6 8.4 marche] [7.5 7.6 marche] [7.6 5.7 marche] | rempart: target null, busy false, nav false 5/2, speed 0.19460624 0.19071412, ground true, goals [RoundGoal]
+q235 2545 garde_archer_ivoire: repos, hp 130, target -
+q235 2564 garde_archer_ivoire: marche, hp 130, target -
+q235 patrol [7.7 7.4 marche] [6.9 8.5 marche] [7.0 6.6 marche] | rempart: target null, busy false, nav false 4/2, speed 0.19460624 0.19071412, ground true, goals [RoundGoal]
+q235 2597 garde_archer_ivoire: repos, hp 130, target -
+q235 2612 garde_archer_ivoire: marche, hp 130, target -
+q235 2621 garde_archer_ivoire: repos, hp 130, target -
+q235 patrol [8.5 3.6 marche] [8.5 5.4 marche] [6.7 6.3 repos] | rempart: target null, busy false, nav false 6/1, speed 0.19460624 0.19071412, ground true, goals [RoundGoal]
+q235 2652 garde_archer_ivoire: marche, hp 130, target -
+q235 patrol [6.4 1.1 marche] [8.1 1.5 marche] [8.3 4.0 marche] | rempart: target null, busy false, nav false 5/2, speed 0.19460624 0.19071412, ground true, goals [RoundGoal]
+shot plain_scarlet_q235_ronde.png  sky=0.634 ms/frame over 874 frames  fps=32  land=scarlet_wastes  dome=color
+q235 patrol [5.9 0.9 marche] [7.6 1.5 marche] [8.5 3.6 marche] | rempart: target null, busy false, nav false 5/2, speed 0.19460624 0.19071412, ground true, goals [RoundGoal]
+q235 patrol [1.7 0.5 marche] [3.6 0.6 marche] [6.5 1.2 marche] | rempart: target null, busy false, nav false 6/3, speed 0.19460624 0.19071412, ground true, goals [RoundGoal]
+q235 patrol [-2.4 0.5 marche] [-0.6 0.5 marche] [2.7 1.5 marche] | rempart: target null, busy false, nav false 6/3, speed 0.19460624 0.19071412, ground true, goals [RoundGoal]
+q235 patrol [-6.4 0.4 marche] [-4.8 0.5 marche] [-1.2 1.6 marche] | rempart: target null, busy false, nav false 6/4, speed 0.19460624 0.19071412, ground true, goals [RoundGoal]
+q235 2885 garde_archer_ivoire: repos, hp 130, target -
+q235 patrol [-5.9 0.2 marche] [-5.4 1.1 marche] [-3.5 1.5 repos] | rempart: target null, busy false, nav false 6/4, speed 0.19460624 0.19071412, ground true, goals [RoundGoal]
+q235 2912 garde_archer_ivoire: marche, hp 130, target -
+q235 2931 garde_archer_ivoire: repos, hp 130, target -
+q235 2938 garde_archer_ivoire: marche, hp 130, target -
+q235 patrol [-2.3 0.5 marche] [-4.8 0.6 marche] [-4.1 1.7 marche] | rempart: target null, busy false, nav false 4/2, speed 0.19460624 0.19071412, ground true, goals [RoundGoal]
+q235 2955 garde_archer_ivoire: repos, hp 130, target -
+q235 2990 garde_archer_ivoire: marche, hp 130, target -
+q235 patrol [2.0 0.5 marche] [-0.6 0.5 marche] [-3.2 1.3 marche] | rempart: target null, busy false, nav false 6/0, speed 0.19460624 0.19071412, ground true, goals [RoundGoal]
+q235 patrol [6.2 0.5 marche] [3.6 0.5 marche] [0.6 1.5 marche] | rempart: target null, busy false, nav false 6/1, speed 0.19460624 0.19071412, ground true, goals [RoundGoal]
+q235 patrol [7.8 2.9 marche] [7.6 0.5 marche] [4.7 1.5 marche] | rempart: target null, busy false, nav false 5/1, speed 0.19460624 0.19071412, ground true, goals [RoundGoal]
+q235 3123 garde_archer_ivoire: repos, hp 130, target -
+q235 3136 garde_archer_ivoire: marche, hp 130, target -
+q235 patrol [8.5 6.7 marche] [8.6 4.1 marche] [6.7 1.9 marche] | rempart: target null, busy false, nav false 6/1, speed 0.19460624 0.19071412, ground true, goals [RoundGoal]
+q235 patrol [5.8 8.5 marche] [7.9 7.6 marche] [7.5 5.4 marche] | rempart: target null, busy false, nav false 5/2, speed 0.19460624 0.19071412, ground true, goals [RoundGoal]
+q235 3219 garde_archer_ivoire: repos, hp 130, target -
+q235 3232 garde_archer_ivoire: marche, hp 130, target -
+q235 patrol [8.1 6.9 marche] [7.1 8.5 marche] [6.8 6.6 marche] | rempart: target null, busy false, nav false 4/2, speed 0.19460624 0.19071412, ground true, goals [RoundGoal]
+q235 3263 garde_archer_ivoire: repos, hp 130, target -
+q235 3278 garde_archer_ivoire: marche, hp 130, target -
+q235 3286 garde_archer_ivoire: repos, hp 130, target -
+q235 3306 wound: garde_archer -340282346638528860000000000000000000000.0 by genericKill
+q235 3306 wound: garde_lancier -340282346638528860000000000000000000000.0 by genericKill
+q235 3306 wound: garde_rempart -340282346638528860000000000000000000000.0 by genericKill
+q235 done
+done
