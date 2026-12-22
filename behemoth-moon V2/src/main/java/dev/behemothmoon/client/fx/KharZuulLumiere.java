@@ -80,7 +80,7 @@ final class KharZuulLumiere {
     }
 
     private static int feu(float u) {
-        return u < 0.18F ? BLANC : u < 0.42F ? OR : u < 0.7F ? BRAISE : u < 0.88F ? ROUGE : SANG;
+        return u < 0.30F ? OR : u < 0.66F ? BRAISE : u < 0.88F ? ROUGE : SANG;
     }
 
     // ------------------------------------------------------------------ the aura
@@ -90,7 +90,11 @@ final class KharZuulLumiere {
             return;
         }
         float e = grand ? 1.0F : 0.52F;
-        int n = (int) (Math.min(a, 1.5F) * (grand ? 130 : 80));
+        // the glow he stands in
+        for (int i = 0; i < 3; i++) {
+            g.light(new Vec3(0, (3.4 + 3.6 * i) * e, 0), i == 1 ? BRAISE : ROUGE, (100 + 12 * Mth.sin(3.1F * t + 2 * i)) * e, 0.34F * Math.min(a, 1.4F));
+        }
+        int n = (int) (Math.min(a, 1.5F) * (grand ? 150 : 90));
         for (int i = 0; i < n; i++) {
             float periode = 0.8F + 1.1F * alea(i, 1), x = t / periode + alea(i, 2), u = x % 1.0F;
             int tour = i + 131 * (int) x;
@@ -107,17 +111,17 @@ final class KharZuulLumiere {
             }
         }
         // tongues that lick the sky, behind the shoulders and round the legs
-        int m = (int) (Math.min(a, 1.5F) * 26);
+        int m = (int) (Math.min(a, 1.5F) * 44);
         for (int i = 0; i < m; i++) {
             float x = t * (1.1F + 0.6F * alea(i, 8)) + alea(i, 9), u = x % 1.0F;
             int tour = i + 97 * (int) x;
-            float an = Mth.TWO_PI * alea(tour, 10), r = (2.0F + 1.7F * alea(tour, 11)) * e, y = 11.0F * alea(tour, 12) * e, h = (2.4F + 3.6F * alea(tour, 13)) * e * Mth.sin(Mth.PI * Math.min(1, u * 1.15F));
+            float an = Mth.TWO_PI * alea(tour, 10), r = (2.0F + 1.7F * alea(tour, 11)) * e, y = 11.0F * alea(tour, 12) * e, h = (3.2F + 5.2F * alea(tour, 13)) * e * Mth.sin(Mth.PI * Math.min(1, u * 1.15F));
             Vec3 p = new Vec3(Mth.cos(an) * r, y + 1.6F * u * e, Mth.sin(an) * r);
             if (h < 0.1F || p.distanceTo(g.eye) < 4) {
                 continue;
             }
             Vec3 q = p.add(0.3 * Mth.sin(7 * t + i), h * 0.55, 0.3 * Mth.cos(6 * t + i)), z = p.add(0.5 * Mth.sin(5 * t + i), h, 0.5 * Mth.cos(6 * t + i));
-            float w = (grand ? 6.0F : 3.2F) * (1 - 0.6F * u);
+            float w = (grand ? 13.0F : 6.5F) * (1 - 0.7F * u);
             g.line(ROUGE, p, q, w);
             g.line(BRAISE, p, p.lerp(q, 0.8), w * 0.5F);
             g.line(ROUGE, q, z, w * 0.5F);
@@ -173,7 +177,8 @@ final class KharZuulLumiere {
         for (int j = 0; j < 26 && d < 0.95F; j++) {
             float an = Mth.TWO_PI * alea(j, 23), v = (4 + 12 * alea(j, 24)) * force, u = d / 0.95F;
             Vec3 p = o.add(Mth.cos(an) * v * d, (9 + 11 * alea(j, 25)) * force * d - 13 * d * d, Mth.sin(an) * v * d);
-            g.box(feu(u), p, 7 * force * (1 - u), 7 * force * (1 - u), 7 * force * (1 - u), new Matrix3f().rotateXYZ(5 * d + j, 7 * d, 3 * d));
+            float s = 7 * force * (1 - u) * (float) Mth.clamp((p.distanceTo(g.eye) - 3) / 5, 0, 1);
+            g.box(feu(u), p, s, s, s, new Matrix3f().rotateXYZ(5 * d + j, 7 * d, 3 * d));
         }
     }
 
@@ -294,7 +299,9 @@ final class KharZuulLumiere {
         }
         for (int j = 0; j < 22; j++) {
             float u = (2.2F * t + alea(j, 50)) % 1.0F, a = Mth.TWO_PI * alea(j, 51) + 2.4F * (int) (2.2F * t);
-            g.box(feu(u), sol.add(Mth.cos(a) * 7 * u, 6 * u * (1 - u) * (2 + 2 * alea(j, 52)), Mth.sin(a) * 7 * u), 8 * (1 - u), 8 * (1 - u), 8 * (1 - u), new Matrix3f().rotateXYZ(9 * u, 7 * u, j));
+            Vec3 p = sol.add(Mth.cos(a) * 7 * u, 6 * u * (1 - u) * (2 + 2 * alea(j, 52)), Mth.sin(a) * 7 * u);
+            float s = 8 * (1 - u) * (float) Mth.clamp((p.distanceTo(g.eye) - 4) / 6, 0, 1);
+            g.box(feu(u), p, s, s, s, new Matrix3f().rotateXYZ(9 * u, 7 * u, j));
         }
     }
 

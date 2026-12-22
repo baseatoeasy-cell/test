@@ -33,6 +33,7 @@ public final class ModParticles {
     // Khar'Zuul's fight (client/BloodMagic): gold, embers and red, drawn as light
     public static final RegistryObject<SimpleParticleType> KHAR_OR = PARTICLES.register("khar_or", () -> new SimpleParticleType(true));
     public static final RegistryObject<SimpleParticleType> KHAR_BRAISE = PARTICLES.register("khar_braise", () -> new SimpleParticleType(true));
+    public static final RegistryObject<SimpleParticleType> KHAR_CENDRE = PARTICLES.register("khar_cendre", () -> new SimpleParticleType(true));
     public static final RegistryObject<SimpleParticleType> KHAR_ROUGE = PARTICLES.register("khar_rouge", () -> new SimpleParticleType(true));
 
     // v2.31.0 - the regional anvils' forge sparks, one family per anvil (client/ForgeSparks)

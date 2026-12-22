@@ -141,9 +141,8 @@ public final class Syrkha extends PathfinderMob implements GeoEntity {
             Vec3 tip=point(random.nextBoolean()?6:7,1),mid=point(5,1),p=mid.lerp(tip,random.nextFloat());
             if(random.nextInt(4)==0)p=mid.lerp(point(random.nextBoolean()?1:3,1),random.nextFloat());
             p=p.add(random.nextGaussian()*.4,random.nextGaussian()*.25,random.nextGaussian()*.4);
-            float g=.70f+.30f*random.nextFloat();
-            net.minecraft.core.particles.ParticleOptions kind=random.nextInt(9)==0?net.minecraft.core.particles.ParticleTypes.FLAME:random.nextInt(3)==0?net.minecraft.core.particles.ParticleTypes.WHITE_ASH
-                :new net.minecraft.core.particles.DustParticleOptions(new Vector3f(g,g*.96f,g),1.5f);
+            net.minecraft.core.particles.ParticleOptions kind=random.nextInt(9)==0?net.minecraft.core.particles.ParticleTypes.FLAME
+                :random.nextInt(8)==0?dev.behemothmoon.registry.ModParticles.KHAR_BRAISE.get():dev.behemothmoon.registry.ModParticles.KHAR_CENDRE.get();
             level().addParticle(kind,true,p.x,p.y,p.z,random.nextGaussian()*.02,-.05,random.nextGaussian()*.02);
         }
     }
@@ -763,7 +762,7 @@ public final class Syrkha extends PathfinderMob implements GeoEntity {
         if(!fire && !visible(position().add(0,2,0),e.getBoundingBox().getCenter()))return;
         struck.add(e.getUUID());
         if(e.hurt(fire?SyrkhaModule.heat(this,this):damageSources().mobAttack(this),amount*power()*(stage==3?1.12f:1f))) {
-            if(fire)e.setSecondsOnFire(ash()?2:3);
+            if(fire)e.setSecondsOnFire(ash()?1:3);
             if(action()==STING)e.addEffect(new MobEffectInstance(MobEffects.POISON,80,0),this);
             Vec3 q=e.position().subtract(origin);
             e.knockback(push,-q.x,-q.z);

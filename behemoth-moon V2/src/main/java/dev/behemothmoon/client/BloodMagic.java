@@ -77,6 +77,7 @@ public final class BloodMagic {
         event.registerSpriteSet(ModParticles.BRAISE.get(), s -> glow(s, 1.0F, 0.55F, 0.15F, 0.08F, 22));
         event.registerSpriteSet(ModParticles.KHAR_OR.get(), s -> glow(s, 1.0F, 0.80F, 0.36F, 0.34F, 14));
         event.registerSpriteSet(ModParticles.KHAR_BRAISE.get(), s -> glow(s, 1.0F, 0.46F, 0.12F, 0.32F, 18));
+        event.registerSpriteSet(ModParticles.KHAR_CENDRE.get(), s -> glow(s, 0.40F, 0.37F, 0.40F, 0.24F, 22));
         event.registerSpriteSet(ModParticles.KHAR_ROUGE.get(), s -> glow(s, 1.0F, 0.17F, 0.06F, 0.42F, 18));
     }
 

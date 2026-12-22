@@ -27,7 +27,7 @@ final class Effets {
     static final ParticleOptions ROUGE = ModParticles.KHAR_ROUGE.get();
     static final ParticleOptions BRAISE = ModParticles.KHAR_BRAISE.get();
     static final ParticleOptions OR = ModParticles.KHAR_OR.get();
-    static final DustParticleOptions CENDRE = new DustParticleOptions(new Vector3f(0.95F, 0.92F, 0.96F), 2.3F);
+    static final ParticleOptions CENDRE = ModParticles.KHAR_CENDRE.get();
     static final DustParticleOptions NOIR = new DustParticleOptions(new Vector3f(0.05F, 0.01F, 0.03F), 2.6F);
 
     private Effets() {
