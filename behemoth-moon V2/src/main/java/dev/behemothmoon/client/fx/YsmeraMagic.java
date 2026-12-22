@@ -343,6 +343,19 @@ public final class YsmeraMagic {
             fall(g, y, (y.deathTime + partial) / 20.0, partial, cam, feet);
             return;
         }
+        if (y.cocoon()) {
+            // v2.36.0 - asleep: a slow-breathing cocoon of blood, held to the ground by its threads
+            double s = now / 20.0, r = 2.05 + 0.05 * Math.sin(s * 1.3);
+            Vec3 c = lift(feet, 1.95);
+            g.draw(0, s, c, r, 0.92);
+            g.many(9, s, c, r, 0.5, 120);
+            g.draw(1, s, lift(feet, 0.03), 2.9, 0.42);
+            for (int i = 0; i < 7; i++) {
+                double a = i * Math.PI * 2 / 7 + 0.35, far = 3.4 + 0.5 * Math.sin(i * 2.3);
+                g.draw(5, s * 0.35, c.add(Math.sin(a) * r * 0.9, i % 2 == 0 ? 0.7 : -0.4, Math.cos(a) * r * 0.9), 0.05, 0.6, feet.add(Math.sin(a) * far, 0.04, Math.cos(a) * far), 2, i);
+            }
+            return;
+        }
         switch (clip) {
             case "ysmera.rayon" -> ray(g, mc, y, u, phase, partial, cam, feet, yaw);
             case "ysmera.feu_celeste" -> celestial(g, y, u, phase, partial, cam, feet);

@@ -94,9 +94,6 @@ public final class LegionBrain {
         if (!(e instanceof LivingEntity l) || e == m || !l.isAlive() || legion(e)) {
             return false;
         }
-        if (legion(m) && RoyalGuard.is(e)) {
-            return true; // the Legion fights the Val's guards on sight
-        }
         if (e instanceof Player p) {
             if (TuskerLife.is(m) && TuskerLife.calmed(m)) {
                 // v2.26.0 - a calmed Tusker answers a blow, never its calmer's
@@ -104,8 +101,30 @@ public final class LegionBrain {
             }
             return !p.isCreative() && !p.isSpectator();
         }
+        if (legion(m) && prey(m, l)) {
+            return true;
+        }
         // the creatures of the moon's lands are not the Legion's business, unless they fight it
-        return m.getTarget() == e || l.getLastHurtByMob() == m;
+        return m.getTarget() == e || l.getLastHurtByMob() == m || legion(m) && m.getLastHurtByMob() == e;
+    }
+
+    /**
+     * v2.36.0 - the Legion attacks everyone but its own (Alexandre, 22/12): the Val's villagers, guards and golems, the
+     * Crescent's people, any villager or golem, the monsters, who hunts one of its soldiers, a tamed beast. Left alone:
+     * what cannot be hurt, the two elders, and the wild beasts that threaten nobody (the Fauchecendres of its own lands included).
+     */
+    public static boolean prey(LivingEntity m, LivingEntity l) {
+        if (l instanceof net.minecraft.world.entity.decoration.ArmorStand || l.isInvulnerable() || legion(l) || l instanceof dev.behemothmoon.val.BehemoonElder) {
+            return false;
+        }
+        if (l instanceof Player p) {
+            return !p.isCreative() && !p.isSpectator();
+        }
+        if (RoyalGuard.friend(l) || l instanceof net.minecraft.world.entity.npc.AbstractVillager || l instanceof net.minecraft.world.entity.animal.AbstractGolem
+                || l instanceof dev.behemothmoon.entity.TravellerMob || l instanceof net.minecraft.world.entity.monster.Enemy) {
+            return true;
+        }
+        return l instanceof net.minecraft.world.entity.Mob mob && legion(mob.getTarget());
     }
 
     public static void install(BehemoonCreature m, GoalSelector goals, GoalSelector targets) {
@@ -126,6 +145,28 @@ public final class LegionBrain {
         targets.addGoal(1, new StruckGoal(m));
         if (!b.has("vigil")) {
             targets.addGoal(2, new SightGoal(m));
+            targets.addGoal(0, new WorstGoal(m));
+        }
+    }
+
+    /** v2.36.0 - every second, it turns on whoever hurts it the most (a clear lead only: it does not dither). */
+    static final class WorstGoal extends Goal {
+        private final BehemoonCreature m;
+
+        WorstGoal(BehemoonCreature m) {
+            this.m = m;
+        }
+
+        @Override
+        public boolean canUse() {
+            if (Math.floorMod(m.level().getGameTime() - m.getId(), 20L) < 2 && !m.asleep && !m.baby()) {
+                LivingEntity t = m.getTarget();
+                LivingEntity w = Menace.worst(m, 28.0, e -> foe(m, e));
+                if (w != null && w != t && Menace.of(m, w) > Menace.of(m, t) * 1.25 + 4.0) {
+                    m.setTarget(w);
+                }
+            }
+            return false;
         }
     }
 
@@ -277,8 +318,11 @@ public final class LegionBrain {
         @Override
         public void start() {
             stamp = m.getLastHurtByMobTimestamp();
-            m.setTarget(m.getLastHurtByMob());
-            rally(m, m.getLastHurtByMob(), 16.0);
+            LivingEntity by = m.getLastHurtByMob(), t = m.getTarget();
+            if (!legion(m) || t == null || !t.isAlive() || Menace.of(m, by) >= Menace.of(m, t)) {
+                m.setTarget(by);
+            }
+            rally(m, by, 24.0);
             super.start();
         }
     }
@@ -314,7 +358,8 @@ public final class LegionBrain {
             if (Math.floorMod(m.level().getGameTime() - m.getId(), 10L) >= 2 || m.getTarget() != null || m.baby() || TuskerLife.is(m) && TuskerLife.calmed(m)) {
                 return false;
             }
-            Player p = seen(m, f(m.baseSpecies().behavior, "detect", 16.0F));
+            float range = f(m.baseSpecies().behavior, "detect", 16.0F);
+            LivingEntity p = legion(m) ? Menace.nearest(m, range, e -> foe(m, e)) : seen(m, range);
             if (TRACE && m.swimmer() && Math.floorMod(m.level().getGameTime() - m.getId(), 40L) < 2) {
                 trace(m.baseSpecies().id + " looks: " + (p == null ? "nobody in sight" : p.getName().getString() + " in water " + p.isInWater()));
             }
@@ -385,7 +430,8 @@ public final class LegionBrain {
 
         FightGoal(BehemoonCreature m) {
             this.m = m;
-            setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK, Flag.JUMP));
+            // v2.36.0 - without the JUMP flag: in water the swimming goal holds it, and nobody could fight or cast there
+            setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
         }
 
         private JsonObject beh() {

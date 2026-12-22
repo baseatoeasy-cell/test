@@ -2246,6 +2246,10 @@ import noms as _v235          # v2.35.0 - the ten deliveries of 21/12
 NAMES.update(_v235.NAMES)
 JEI.update(_v235.JEI)
 _v235._t.apply(JEI)
+import importlib.util as _iu   # v2.36.0 - Alexandre's message of 22/12
+_sp = _iu.spec_from_file_location("textes236", os.path.join(os.path.dirname(os.path.abspath(__file__)), "v236", "textes.py")); _v236 = _iu.module_from_spec(_sp); _sp.loader.exec_module(_v236)
+NAMES.update(_v236.NAMES)
+JEI.update(_v236.JEI)
 
 
 def lang():

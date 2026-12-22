@@ -1,0 +1,49 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "behemothmoon:block/legion/noir",
+    "cote": "behemothmoon:block/legion/frise",
+    "signe": "behemothmoon:block/legion/veille_de_korvath"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cote",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#cote",
+          "cullface": "south"
+        },
+        "east": {
+          "texture": "#cote",
+          "cullface": "east"
+        },
+        "west": {
+          "texture": "#cote",
+          "cullface": "west"
+        },
+        "down": {
+          "texture": "#cote",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#signe",
+          "cullface": "up",
+          "rotation": 180
+        }
+      }
+    }
+  ]
+}

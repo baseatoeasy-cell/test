@@ -32,7 +32,7 @@ import java.util.List;
 /**
  * v2.35.0 - the Val's selenite golem (ChatGPT's lot): built like an iron golem, four selenite blocks in a T and a carved
  * pumpkin set last, by a player. It guards the place where it was built (RoyalGuard: monsters, the Legion, who hunts a
- * Sélénien or a player), never a player; a selenite gem mends 30 HP; by day it holds a flower out to a child.
+ * Sélénien or a player), never a player; a selenite gem mends 80 HP; by day it holds a flower out to a child.
  */
 @Mod.EventBusSubscriber(modid = BehemothMoon.MOD_ID)
 public final class GolemDuVal {
@@ -138,7 +138,7 @@ public final class GolemDuVal {
             return null;
         }
         if (!m.level().isClientSide) {
-            m.heal(30.0F);
+            m.heal(80.0F); // (v2.36.0: 1000 HP to mend)
             m.playKind("reparer");
             if (!player.getAbilities().instabuild) {
                 held.shrink(1);

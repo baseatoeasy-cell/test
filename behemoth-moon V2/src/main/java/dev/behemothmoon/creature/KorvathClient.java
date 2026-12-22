@@ -31,10 +31,10 @@ public final class KorvathClient {
         for(var boss:mc.level.getEntitiesOfClass(Korvath.class,new AABB(pos,pos).inflate(10))){
             if(!boss.isAlive() || !boss.onGround())continue;
             String name=boss.clip();
-            if(!("korvath.marche".equals(name)||"korvath.assaut".equals(name)))continue;
+            if(!("korvath.marche".equals(name)||"korvath.assaut".equals(name)||"korvath.course".equals(name)||"korvath.epaule".equals(name)))continue;
             double near=Math.max(0,1-pos.distanceTo(boss.position())/10.);
             double speed=Math.min(1,boss.groundSpeed()/.76);
-            double beat=Math.pow(.5+.5*Math.cos((time-boss.clipStart())*Math.PI*2/(name.endsWith("assaut")?12:18)),6);
+            double beat=Math.pow(.5+.5*Math.cos((time-boss.clipStart())*Math.PI*2/(name.endsWith("marche")?18:name.endsWith("course")?7.2:name.endsWith("epaule")?5.2:12)),6);
             wanted=Math.max(wanted,near*speed*(.44+.56*beat));
         }
         strength+=(wanted-strength)*(1-Math.exp(-.96*Math.max(0,time-last)));

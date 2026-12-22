@@ -427,5 +427,19 @@
  "creature.korvath.verdict",
  "creature.korvath.musique_1",
  "creature.korvath.musique_2",
- "creature.korvath.musique_3"
+ "creature.korvath.musique_3",
+ "creature.korvath.taille",
+ "creature.korvath.remontee",
+ "creature.korvath.double",
+ "creature.korvath.fracas",
+ "creature.korvath.tourbillon",
+ "creature.korvath.plongeon",
+ "creature.korvath.coup_de_pied",
+ "creature.korvath.contre",
+ "creature.korvath.lancer",
+ "creature.korvath.sentence",
+ "creature.korvath.jugement_dernier",
+ "creature.korvath.defi",
+ "creature.korvath.fureur",
+ "creature.korvath.folie"
 ]

@@ -1,11 +1,11 @@
 {
   "width": 1.65,
   "height": 3.41,
-  "health": 320,
+  "health": 1000,
   "speed": 0.28,
-  "attack": 22,
-  "armor": 22,
-  "toughness": 8,
+  "attack": 34,
+  "armor": 30,
+  "toughness": 16,
   "knockback_resistance": 1.0,
   "xp": [
     0,
@@ -22,8 +22,10 @@
   "behavior": {
     "guard": true,
     "golem": true,
-    "detect": 16,
-    "leash": 24,
+    "hide": 0.35,
+    "mend": 0.01,
+    "detect": 20,
+    "leash": 32,
     "round": 12,
     "combat_idle": "repos",
     "attacks": [
@@ -140,7 +142,7 @@
       }
     ]
   },
-  "sheet": "Golem de selenite (ChatGPT), v2.35.0: 320 HP, armour 22; back-hand, lift, ground crash; built of 4 selenite blocks and a carved pumpkin",
+  "sheet": "Golem de selenite (ChatGPT), v2.36.0: 1000 HP, armour 30, a third of every blow turned aside, mends itself out of a fight; back-hand, lift, ground crash; built of 4 selenite blocks and a carved pumpkin",
   "model": "golem_de_selenite",
   "sounds": {
     "events": {

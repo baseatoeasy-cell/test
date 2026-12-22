@@ -3,6 +3,7 @@ package dev.behemothmoon.ysmera;
 import dev.behemothmoon.creature.BehemoonCreature;
 import dev.behemothmoon.creature.CreatureSpecies;
 import dev.behemothmoon.network.BMNetwork;
+import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -35,12 +36,18 @@ import java.util.UUID;
  * spells). She waits; a click or a first blow is the challenge. This class gives her a body: her clips, her bar, what the
  * clients must know to draw the magic (client/fx/YsmeraMagic), her retreat when no one is left to fight.
  */
-public final class Ysmera extends BehemoonCreature {
+public final class Ysmera extends BehemoonCreature implements dev.behemothmoon.creature.Veilleur {
 
     /** Kinds of the ValSpell message that are hers (10 and up). */
     public static final int FX_BOLT = 10, FX_CHAIN = 11, FX_FREE = 12, FX_ARRIVAL = 13, FX_SHIELD = 14, FX_CHAIN_HIT = 15;
-    private static final double RAY = 13.0, STORM = 22.0, FIELD = 46.0;
+    private static final double RAY = 40.0, STORM = 66.0, FIELD = 46.0;
     private static final EntityDataAccessor<Integer> AIMED = SynchedEntityData.defineId(Ysmera.class, EntityDataSerializers.INT);
+    /** v2.36.0 - asleep on her vigil stone, in her cocoon of blood. */
+    private static final EntityDataAccessor<Boolean> COCOON = SynchedEntityData.defineId(Ysmera.class, EntityDataSerializers.BOOLEAN);
+    private final dev.behemothmoon.creature.Voix voice = new dev.behemothmoon.creature.Voix(this, "ysmera", 0xE2203A, 0xF0A8B4, 0xFFE4DE);
+    private BlockPos vigil;
+    private int fightFor;
+    private List<LivingEntity> foes = List.of();
 
     private final ServerBossEvent bar = new ServerBossEvent(Component.translatable("entity.behemothmoon.ysmera"), BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_10);
     private YsmeraPilot pilot;
@@ -69,6 +76,22 @@ public final class Ysmera extends BehemoonCreature {
     protected void defineSynchedData() {
         super.defineSynchedData();
         entityData.define(AIMED, -1);
+        entityData.define(COCOON, false);
+    }
+
+    public boolean cocoon() {
+        return entityData.get(COCOON);
+    }
+
+    @Override
+    public BlockPos vigil() {
+        return vigil;
+    }
+
+    @Override
+    public void sleepAt(BlockPos stone) {
+        vigil = stone;
+        entityData.set(COCOON, true);
     }
 
     /** Whom the ray follows (client: where it ends). */
@@ -90,20 +113,26 @@ public final class Ysmera extends BehemoonCreature {
         return p.isAlive() && !p.isSpectator() && !p.isCreative();
     }
 
-    private List<ServerPlayer> fighters() {
-        List<ServerPlayer> l = new ArrayList<>();
-        if (level() instanceof ServerLevel w) {
-            for (ServerPlayer p : w.players()) {
-                if (fighter(p) && p.distanceToSqr(this) < FIELD * FIELD) {
-                    l.add(p);
-                }
-            }
-        }
-        return l;
+    private boolean enemy(LivingEntity e) {
+        return e != this && e.isAlive() && (dev.behemothmoon.creature.LegionBrain.prey(this, e) || e == getLastHurtByMob() && !dev.behemothmoon.creature.LegionBrain.legion(e) && !(e instanceof Player p && !fighter(p)));
     }
 
-    private void challenge(Player p) {
-        if (pilot != null || level().isClientSide || !isAlive() || !fighter(p)) {
+    /** v2.36.0 - whoever fights the Legion, not the players alone; looked for twice a second. */
+    private List<LivingEntity> fighters() {
+        if (tickCount % 10 == 0 || foes.isEmpty()) {
+            foes = new ArrayList<>(level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(FIELD, 24, FIELD), this::enemy));
+            foes.sort((a, b) -> Double.compare(a.distanceToSqr(this), b.distanceToSqr(this)));
+            if (foes.size() > 24) {
+                foes = new ArrayList<>(foes.subList(0, 24));
+            }
+        } else {
+            foes.removeIf(e -> !enemy(e) || e.level() != level() || e.distanceToSqr(this) > FIELD * FIELD);
+        }
+        return foes;
+    }
+
+    private void challenge(LivingEntity p) {
+        if (pilot != null || level().isClientSide || !isAlive() || !enemy(p)) {
             return;
         }
         setTarget(p);
@@ -112,8 +141,21 @@ public final class Ysmera extends BehemoonCreature {
         alone = 0;
         cast = "";
         bar.setVisible(true);
+        fightFor = 0;
         playAt("garde", position());
-        for (ServerPlayer s : fighters()) {
+        if (cocoon()) {
+            // the cocoon bursts
+            entityData.set(COCOON, false);
+            playAt("rupture", position());
+            if (level() instanceof ServerLevel w) {
+                w.sendParticles(new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(0.75F, 0.03F, 0.08F), 2.2F), getX(), getY() + 2, getZ(), 220, 1.3, 1.6, 1.3, 0.2);
+                BMNetwork.shake(w, position(), 16, 1.6F, 12);
+            }
+            voice.once("reveil");
+        } else {
+            voice.once("defi");
+        }
+        for (ServerPlayer s : ((ServerLevel) level()).getPlayers(q -> q.distanceToSqr(this) < FIELD * FIELD)) {
             s.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket(8, 51, 14));
             s.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket(Component.literal("YSMERA").withStyle(net.minecraft.ChatFormatting.GOLD, net.minecraft.ChatFormatting.BOLD)));
         }
@@ -141,7 +183,8 @@ public final class Ysmera extends BehemoonCreature {
                 }
                 return false;
             }
-            if (source.getEntity() instanceof Player p) {
+            if (source.getEntity() instanceof LivingEntity p && !dev.behemothmoon.creature.LegionBrain.legion(p)) {
+                setLastHurtByMob(p);
                 challenge(p);
             }
         }
@@ -194,23 +237,54 @@ public final class Ysmera extends BehemoonCreature {
         bar.setProgress(Mth.clamp(getHealth() / getMaxHealth(), 0, 1));
         if (pilot == null) {
             loop("ysmera.veille");
+            if (cocoon() && tickCount % 5 == 0) {
+                for (Player p : world.players()) {
+                    if (fighter(p) && p.distanceToSqr(this) < 81 && hasLineOfSight(p)) {
+                        challenge(p);
+                        break;
+                    }
+                }
+            }
             return;
         }
-        List<ServerPlayer> all = fighters();
+        fightFor++;
+        List<LivingEntity> all = fighters();
         if (all.isEmpty()) {
             if (++alone > 200) {
                 // no one left for ten seconds: she takes her first attire and her strength back
                 retire();
                 setVariant(0);
                 setHealth(getMaxHealth());
+                voice.reset();
+                dev.behemothmoon.creature.Menace.forget(this);
+                if (vigil != null) {
+                    moveTo(vigil.getX() + 0.5, vigil.getY() + 1.0, vigil.getZ() + 0.5, getYRot(), 0);
+                    entityData.set(COCOON, true);
+                }
                 return;
             }
         } else {
             alone = 0;
             LivingEntity t = getTarget();
-            if (!(t instanceof ServerPlayer sp) || !all.contains(sp)) {
-                all.sort((a, b) -> Double.compare(a.distanceToSqr(this), b.distanceToSqr(this)));
-                setTarget(all.get(0));
+            boolean good = t != null && all.contains(t);
+            if (!good || tickCount % 20 == 0) {
+                // (whoever hurts her most; else the nearest, a player first)
+                LivingEntity worst = dev.behemothmoon.creature.Menace.worst(this, FIELD, all::contains);
+                if (worst != null && (!good || dev.behemothmoon.creature.Menace.of(this, worst) > dev.behemothmoon.creature.Menace.of(this, t) * 1.25 + 6)) {
+                    setTarget(worst);
+                } else if (!good) {
+                    setTarget(all.stream().filter(e -> e instanceof Player).findFirst().orElse(all.get(0)));
+                }
+            }
+        }
+        if (fightFor == 70) {
+            voice.once("mages");
+        }
+        if (fightFor % 20 == 0) {
+            LivingEntity t = getTarget();
+            voice.watch(t, t == null ? 0 : distanceTo(t));
+            if (getHealth() < getMaxHealth() * 0.12F) {
+                voice.once("fin");
             }
         }
         YsmeraCombat.Frame f = pilot.step(all);
@@ -223,6 +297,14 @@ public final class Ysmera extends BehemoonCreature {
             if (!clip.isEmpty()) {
                 getNavigation().stop();
                 play(clip, false);
+                switch (f.spell()) {
+                    case BIND -> voice.again("chaines");
+                    case RAY -> voice.again("rayon");
+                    case STORM -> voice.again("feu");
+                    case SPECTRES -> voice.again("spectres");
+                    case ASCENSION -> voice.once("ascension");
+                    case ECLIPSE -> voice.once("eclipse");
+                }
                 if (f.spell() == YsmeraCombat.Spell.SPECTRES) {
                     playAt("spectres_" + YsmeraCombat.quantity(f.phase()), position());
                 }
@@ -331,6 +413,27 @@ public final class Ysmera extends BehemoonCreature {
     }
 
     @Override
+    public void die(DamageSource source) {
+        super.die(source);
+        if (!level().isClientSide) {
+            if (vigil != null) {
+                dev.behemothmoon.block.VeilleBlock.fallen(level(), vigil);
+            }
+            dev.behemothmoon.block.VeilleBlock.victory(this, "ysmera");
+        }
+    }
+
+    @Override
+    protected void tickDeath() {
+        if (!level().isClientSide && deathTime == 6) {
+            voice.once("mort1");
+        } else if (!level().isClientSide && deathTime == 46) {
+            voice.once("mort2");
+        }
+        super.tickDeath();
+    }
+
+    @Override
     public boolean isPushable() {
         return false;
     }
@@ -347,11 +450,16 @@ public final class Ysmera extends BehemoonCreature {
         setInvulnerable(tag.getBoolean("YsmeraKept"));
         setVariant(0);
         pilot = null;
+        vigil = tag.contains("Vigil") ? BlockPos.of(tag.getLong("Vigil")) : null;
+        entityData.set(COCOON, vigil != null);
     }
 
     @Override
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         tag.putBoolean("YsmeraKept", pilot == null && isInvulnerable());
+        if (vigil != null) {
+            tag.putLong("Vigil", vigil.asLong());
+        }
     }
 }

@@ -106,16 +106,16 @@ def soldiers():
 
 def golem():
     write("golem_de_selenite", {
-        "width": 1.65, "height": 3.41, "health": 320, "speed": 0.28, "attack": 22, "armor": 22, "toughness": 8, "knockback_resistance": 1.0, "xp": [0, 0], "category": "creature",
+        "width": 1.65, "height": 3.41, "health": 1000, "speed": 0.28, "attack": 34, "armor": 30, "toughness": 16, "knockback_resistance": 1.0, "xp": [0, 0], "category": "creature",
         "idle": "repos", "walk": "marche", "walk_speed": 1.375, "run": "charge", "run_speed": 3.35, "death": "briser", "hurt": "choc",
-        "behavior": {"guard": True, "golem": True, "detect": 16, "leash": 24, "round": 12, "combat_idle": "repos",
+        "behavior": {"guard": True, "golem": True, "hide": 0.35, "mend": 0.01, "detect": 20, "leash": 32, "round": 12, "combat_idle": "repos",
                      "attacks": [{"clip": "revers", "range": [0, 3.2], "weight": 4, "cooldown": 11, "hits": [{"t": 0.75, "dmg": 1.0, "reach": 2.65, "arc": 100, "launch": [0.74, 0.3]}]},
                                  {"clip": "soulever", "range": [0, 2.7], "weight": 3, "cooldown": 34, "hits": [{"t": 0.75, "dmg": 1.27, "reach": 2.1, "arc": 75, "launch": [0.42, 0.89]}]},
                                  {"clip": "fracas", "range": [0, 3.6], "weight": 2, "crowd": 5, "cooldown": 95, "lock": True, "shake": {"t": 1.3, "radius": 10, "strength": 1.6, "ticks": 10},
                                   "hits": [{"t": 1.3, "dmg": 1.64, "reach": 3.5, "arc": 180, "launch": [0.91, 0.42]}]}],
                      "overlay": [{"model": "onde_de_selenite", "clips": {"eveil": [0, 9], "veille": [0, 9], "revers": [0, 9], "soulever": [0, 9], "fracas": [0, 9], "briser": [0, 9]}},
                                  {"model": "construction_du_golem", "clips": {"eveil": [0, 0.725]}}]},
-        "sheet": "Golem de selenite (ChatGPT), v2.35.0: 320 HP, armour 22; back-hand, lift, ground crash; built of 4 selenite blocks and a carved pumpkin", "model": "golem_de_selenite"})
+        "sheet": "Golem de selenite (ChatGPT), v2.36.0: 1000 HP, armour 30, a third of every blow turned aside, mends itself out of a fight; back-hand, lift, ground crash; built of 4 selenite blocks and a carved pumpkin", "model": "golem_de_selenite"})
 
 
 def elders():

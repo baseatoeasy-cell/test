@@ -5,6 +5,7 @@ import java.util.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.*;
 import net.minecraft.world.phys.Vec3;
@@ -68,8 +69,8 @@ public final class YsmeraForge {
     }
     /** Dans hurt, sur le serveur, renvoyer false avant super.hurt si cette méthode vaut true. */
     public boolean invulnerable(){return !stopped && boss.isAlive() && combat.invulnerable(level.getGameTime());}
-    private boolean eligible(ServerPlayer p){
-        return p.level()==level && p.isAlive() && !p.isRemoved() && !p.isSpectator() && !p.isCreative();
+    private boolean eligible(LivingEntity e){
+        return e.level()==level && e.isAlive() && !e.isRemoved() && !(e instanceof net.minecraft.world.entity.player.Player p && (p.isSpectator() || p.isCreative()));
     }
     private Pos floor(double x,double z,double y){
         BlockPos at=BlockPos.containing(x,y,z);
@@ -83,7 +84,7 @@ public final class YsmeraForge {
         }
         return null;
     }
-    public boolean start(Spell spell,ServerPlayer target){
+    public boolean start(Spell spell,LivingEntity target){
         if(stopped||!boss.isAlive() || (spell==Spell.RAY && (target==null||!eligible(target))))return false;
         prepare();
         return combat.cast(spell,level.getGameTime(),target==null?null:target.getUUID());
@@ -104,14 +105,14 @@ public final class YsmeraForge {
     public void leave(UUID id){combat.leave(id);removeTarget(id);}
     private static Pos pos(Vec3 v){return new Pos(v.x,v.y,v.z);}
     /** Transmettre tous les participants actifs dans l'arène, pas seulement la cible. */
-    public Frame step(Collection<ServerPlayer> participants) {
+    public Frame step(Collection<? extends LivingEntity> participants) {
         if(stopped||!boss.isAlive()||boss.level()!=level)throw new IllegalStateException("Call stop() on boss removal");
         prepare();
-        Map<UUID,ServerPlayer> map=new LinkedHashMap<>();
-        for(ServerPlayer p:participants)if(eligible(p))map.put(p.getUUID(),p);
+        Map<UUID,LivingEntity> map=new LinkedHashMap<>();
+        for(LivingEntity p:participants)if(eligible(p))map.put(p.getUUID(),p);
         for(Chain c:combat.links()){
             if(c.expires()<=level.getGameTime())continue;
-            ServerPlayer p=map.get(c.owner());if(p==null)continue;
+            if(!(map.get(c.owner()) instanceof ServerPlayer p))continue;
             Pos a=c.anchor();
             if(!loaded(BlockPos.containing(a.x(),a.y(),a.z())) ||
                 !level.noCollision(p,p.getBoundingBox().move(a.x()-p.getX(),a.y()-p.getY(),a.z()-p.getZ()))){
@@ -123,7 +124,7 @@ public final class YsmeraForge {
                 p.connection.teleport(a.x(),a.y(),a.z(),p.getYRot(),p.getXRot());
         }
         var players=map.values().stream().map(p->new Player(p.getUUID(),pos(p.position()),
-                 pos(p.position().add(0,p.getBbHeight()*.63,0)))).toList();
+                 pos(p.position().add(0,p.getBbHeight()*.63,0)),p instanceof ServerPlayer)).toList();
         Frame f=combat.tick(level.getGameTime(),pos(boss.position()),players,this::floor);
         protect(f.invulnerable());
         if(f.phase()!=applied)update(f.phase(),(double)boss.getHealth()/boss.getMaxHealth());
@@ -136,7 +137,8 @@ public final class YsmeraForge {
         for(Chain c:f.held()){
             var old=targets.get(c.owner());
             if(old==null||old.isRemoved()){
-                var fresh=new ChainTarget(map.get(c.owner()),this);
+                if(!(map.get(c.owner()) instanceof ServerPlayer captive)){combat.leave(c.owner());continue;}
+                var fresh=new ChainTarget(captive,this);
                 if(level.addFreshEntity(fresh))targets.put(c.owner(),fresh);
                 else combat.leave(c.owner());
             }else old.follow();
@@ -146,15 +148,16 @@ public final class YsmeraForge {
             Pos point=r.destination();
             boss.getLookControl().setLookAt(point.x(),point.y(),point.z(),180f,90f);
             // v2.35.0 - a wall between them stops the ray (the client draws it stopped there too)
-            ServerPlayer aimed=map.get(r.target());
+            LivingEntity aimed=map.get(r.target());
             Vec3 heart=boss.position().add(0,2.1,0);
             boolean open=level.clip(new net.minecraft.world.level.ClipContext(heart,aimed.position().add(0,aimed.getBbHeight()*.63,0),
                 net.minecraft.world.level.ClipContext.Block.COLLIDER,net.minecraft.world.level.ClipContext.Fluid.NONE,boss)).getType()==net.minecraft.world.phys.HitResult.Type.MISS;
-            if(r.hit()&&open)map.get(r.target()).hurt(Ysmera.source(boss),(float)r.damage());
+            if(r.hit()&&open){aimed.invulnerableTime=0;aimed.hurt(Ysmera.source(boss),(float)r.damage());}
         }
         for(Player p:players)for(Bolt b:f.impacts()){
             if(b.ground().squaredXZ(p.feet())<=HIT_RADIUS*HIT_RADIUS &&
                Math.abs(p.feet().y()-b.ground().y())<=3.0){
+                map.get(p.id()).invulnerableTime=0;
                 map.get(p.id()).hurt(Ysmera.source(boss),
                                      (float)(stormPower*f.phase().factor));
                 break;

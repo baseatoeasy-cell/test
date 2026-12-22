@@ -97,6 +97,42 @@ public final class GlbPose {
     }
 
     /** Writes the clip's values at this time (seconds) over the current pose; k &lt; 1 blends toward them. */
+    /** v2.36.0 - the pose shown, kept to fade from (whatever was under way, a fade included). */
+    public float[][] keep(float[][] into) {
+        if (into == null || into.length != trs.length) {
+            into = new float[trs.length][];
+        }
+        for (int i = 0; i < trs.length; i++) {
+            into[i] = into[i] == null ? trs[i].clone() : into[i];
+            System.arraycopy(trs[i], 0, into[i], 0, trs[i].length);
+        }
+        return into;
+    }
+
+    /** Back toward a kept pose: k = 1 is the kept pose, 0 leaves this one. */
+    public void toward(float[][] kept, float k) {
+        for (int i = 0; i < trs.length && i < kept.length; i++) {
+            float[] o = trs[i], a = kept[i];
+            for (int c = 0; c < 3; c++) {
+                o[c] += (a[c] - o[c]) * k;
+            }
+            float dot = o[3] * a[3] + o[4] * a[4] + o[5] * a[5] + o[6] * a[6];
+            float s = dot < 0 ? -1.0F : 1.0F;
+            float n = 0;
+            for (int c = 3; c < 7; c++) {
+                o[c] += (a[c] * s - o[c]) * k;
+                n += o[c] * o[c];
+            }
+            n = n < 1.0E-8F ? 1.0F : (float) (1.0 / Math.sqrt(n));
+            for (int c = 3; c < 7; c++) {
+                o[c] *= n;
+            }
+            for (int c = 7; c < 10 && c < o.length; c++) {
+                o[c] += (a[c] - o[c]) * k;
+            }
+        }
+    }
+
     public void apply(Glb.Clip clip, float time, float k) {
         for (Glb.Channel ch : clip.channels) {
             float[] t = ch.times;

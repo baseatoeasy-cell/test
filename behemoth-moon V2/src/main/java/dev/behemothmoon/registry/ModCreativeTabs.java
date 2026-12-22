@@ -59,6 +59,9 @@ public final class ModCreativeTabs {
                 dev.behemothmoon.legion.ArchitectureLegion.objets().forEach(item -> output.accept(item.get()));
                 dev.behemothmoon.croissant.ArchitectureCroissant.objets().forEach(item -> output.accept(item.get()));
                 output.accept(dev.behemothmoon.aelthir.MiroirAelthir.OBJET.get());
+                for (var v : java.util.List.of(ModBlocks.VEILLE_KORVATH, ModBlocks.VEILLE_YSMERA, ModBlocks.VEILLE_CHEF)) {
+                    output.accept(v.get());
+                }
                 dev.behemothmoon.val.Meubles.objets().forEach(output::accept);
             })
             .build());

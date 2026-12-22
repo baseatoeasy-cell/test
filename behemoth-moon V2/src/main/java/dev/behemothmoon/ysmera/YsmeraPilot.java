@@ -2,6 +2,7 @@ package dev.behemothmoon.ysmera;
 
 import static dev.behemothmoon.ysmera.YsmeraCombat.*;
 import java.util.*;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -19,19 +20,18 @@ public final class YsmeraPilot {
         this.boss=boss;this.logic=new YsmeraForge(boss,ray,storm);
     }
     public YsmeraForge logic(){return logic;}
-    public Frame step(Collection<ServerPlayer> participants){
+    public Frame step(Collection<? extends LivingEntity> participants){
         long now=boss.level().getGameTime();
         boolean busy=logic.busy();
         if(!busy && wasBusy)ready=now+(last==Spell.BIND?0:MIN_GAP);
         if(!busy&&now>=ready){
-            ServerPlayer target=participants.stream()
-                .filter(p->p.isAlive()&&!p.isRemoved()&&p.level()==boss.level()&&!p.isCreative()&&!p.isSpectator())
-                .min(Comparator.comparingDouble(p->boss.getTarget()==p?-1.:p.distanceToSqr(boss))).orElse(null);
+            LivingEntity target=boss.getTarget()!=null&&participants.contains(boss.getTarget())?boss.getTarget():participants.stream()
+                .min(Comparator.comparingDouble(p->p.distanceToSqr(boss))).orElse(null);
             if(target!=null){
                 for(int i=0;i<SEQUENCE.length;i++){
                     Spell pick=SEQUENCE[index];index=(index+1)%SEQUENCE.length;
                     if(pick==Spell.SPECTRES && now<spirits)continue;
-                    if(pick==Spell.BIND && target.distanceToSqr(boss)>RANGE*RANGE)continue;
+                    if(pick==Spell.BIND && participants.stream().noneMatch(p->p instanceof ServerPlayer&&p.distanceToSqr(boss)<=RANGE*RANGE))continue;
                     if(logic.start(pick,target)){
                         if(pick==Spell.SPECTRES)spirits=now+SPIRIT_COOLDOWN;
                         break;

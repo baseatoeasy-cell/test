@@ -34,8 +34,8 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
         final GlbPose pose;
         String clip = "";
         int start;
-        String fromClip = "";
-        float fromTime;
+        /** v2.36.0 - the pose on screen when the clip changed: every fade starts from what is seen, never from a clip's own time. */
+        float[][] kept;
         double fadeStart = -1.0;
         /** v2.18.0 - the looping clips advance by an accumulated phase at a smoothed rate (no jumps when the speed changes). */
         float phase;
@@ -99,10 +99,11 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
         double now = entity.level().getGameTime() + partialTick;
         String clip = entity.clip();
         if (!clip.equals(st.clip) || entity.clipStart() != st.start) {
-            // fade from where the old clip was
-            st.fromClip = st.clip;
-            st.fromTime = st.phase;
-            st.fadeStart = now;
+            // fade from what was on screen
+            if (!st.clip.isEmpty()) {
+                st.kept = st.pose.keep(st.kept);
+                st.fadeStart = now;
+            }
             st.clip = clip;
             st.start = entity.clipStart();
             st.phase = 0.0F;
@@ -110,30 +111,20 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
         advance(entity, species, st, now);
         GlbPose pose = st.pose;
         pose.rest();
-        Glb.Clip from = model.glb.clips.get(st.fromClip);
-        Glb.Clip current = model.glb.clips.get(clip);
-        float k = st.fadeStart < 0 ? 1.0F : (float) Mth.clamp((now - st.fadeStart) / 20.0 / FADE, 0.0, 1.0);
-        k = k * k * (3.0F - 2.0F * k);
-        if (from != null && k < 1.0F) {
-            pose.apply(from, st.fromTime, 1.0F);
-        }
-        float kc = from != null ? k : 1.0F;
+        Glb.Clip current = model.glb.clips.get(species.source(clip));
         if (current != null) {
-            pose.apply(current, st.phase, kc);
+            pose.apply(current, species.sourceTime(clip, st.phase), 1.0F);
         }
         // v2.18.0 - the species' pose corrections, weighted like the clips they belong to
         for (CreatureSpecies.Correction c : species.corrections) {
-            float w = 0.0F;
-            if (current != null && c.clips.contains(clip)) {
-                w += kc * c.weight(clip, st.phase, species.duration(clip));
-            }
-            if (from != null && k < 1.0F && c.clips.contains(st.fromClip)) {
-                w += (1.0F - k) * c.weight(st.fromClip, st.fromTime, species.duration(st.fromClip));
-            }
             Integer bone = st.bones.get(c.bone);
-            if (w > 0.0F && bone != null) {
-                pose.rotateLocal(bone, c.ax, c.ay, c.az, c.angle * w);
+            if (current != null && bone != null && c.clips.contains(clip)) {
+                pose.rotateLocal(bone, c.ax, c.ay, c.az, c.angle * c.weight(clip, st.phase, species.duration(clip)));
             }
+        }
+        float k = st.fadeStart < 0 ? 1.0F : (float) Mth.clamp((now - st.fadeStart) / 20.0 / FADE, 0.0, 1.0);
+        if (k < 1.0F && st.kept != null) {
+            pose.toward(st.kept, 1.0F - k * k * (3.0F - 2.0F * k));
         }
         // v2.35.0 - what the hand no longer holds at that time of the clip (the archer's arrow once it has left)
         if (species.behavior.has("vanish") && species.behavior.getAsJsonObject("vanish").has(clip)) {
