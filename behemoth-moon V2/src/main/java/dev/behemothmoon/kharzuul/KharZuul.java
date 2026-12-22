@@ -166,7 +166,7 @@ public final class KharZuul extends BehemoonCreature {
         if (level().isClientSide) {
             float[] tete = species().fxAt(clip() + "@tete", clipLoops() ? 0 : (level().getGameTime() - clipStart()) / 20.0F * clipRate());
             trouHautO = trouHaut;
-            trouHaut += ((tete == null ? getBbHeight() : tete[1]) + 3.2F + trouVue - trouHaut) * 0.16F;
+            trouHaut += ((tete == null ? getBbHeight() : tete[1]) + 5.2F + trouVue - trouHaut) * 0.16F;
             // eased by the client: the aura is born and dies, it is not switched
             auraVue += (entityData.get(AURA) / 100.0F - auraVue) * 0.07F;
             trouVue += (entityData.get(TROU) / 10.0F - trouVue) * 0.05F;

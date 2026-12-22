@@ -6866,6 +6866,8 @@ public final class SkyShots {
         }
         // for good: the tester stands in the ring, in survival, too tough to die
         STEPS.add(mc2 -> {
+            server.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(false, server);
+            command(server, "kill @e[type=!player,type=!behemothmoon:khar_zuul]");
             command(server, "gamemode survival @a");
             command(server, "effect give @a minecraft:resistance infinite 4 true");
             command(server, "effect give @a minecraft:regeneration infinite 4 true");
@@ -6902,6 +6904,8 @@ public final class SkyShots {
                 STEPS.add(mc2 -> shot(mc2, "kz_vrai_" + a[2] + "_" + t));
             }
             STEPS.add(mc2 -> {
+                server.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(false, server);
+                command(server, "kill @e[type=!player,type=!behemothmoon:khar_zuul]");
                 command(server, "kill @e[type=behemothmoon:legionnaire_de_ligne]");
                 command(server, "kill @e[type=behemothmoon:briseur_ecarlate]");
                 command(server, "kill @e[type=behemothmoon:ombre_khar_zuul]");
