@@ -36,7 +36,7 @@ import java.util.WeakHashMap;
 @Mod.EventBusSubscriber(modid = "behemothmoon", value = Dist.CLIENT)
 public final class ValDisplay {
 
-    private record Clip(int kind, long start, int ticks, float yaw) {
+    public record Clip(int kind, long start, int ticks, float yaw) {
     }
 
     private static final class State {
@@ -67,6 +67,16 @@ public final class ValDisplay {
         } else {
             GESTURES.put(entity, new Clip(kind, start, ticks, yaw));
         }
+    }
+
+    /** v2.36.0 - the gesture under way for a villager, or null (the Crescent's people share the list). */
+    public static Clip geste(int entity, long now) {
+        Clip c = GESTURES.get(entity);
+        if (c != null && (now - c.start >= c.ticks || now < c.start - 3)) {
+            GESTURES.remove(entity);
+            return null;
+        }
+        return c;
     }
 
     /** v2.33.0 - the clip of a gesture kind: the trades' work (1, 2), the innkeeper's (10+), the musicians' (20+). */
@@ -316,7 +326,7 @@ public final class ValDisplay {
     }
 
     /** The name tag the game would have drawn (a named Sélénien, looked at or always shown). */
-    private static void name(Villager v, PoseStack ps, MultiBufferSource buffers, int light) {
+    public static void name(Villager v, PoseStack ps, MultiBufferSource buffers, int light) {
         Minecraft mc = Minecraft.getInstance();
         if (!v.hasCustomName() || ValFamily.autoName(v.getCustomName()) || !Minecraft.renderNames() || !(v.isCustomNameVisible() || v == mc.crosshairPickEntity)
                 || mc.getEntityRenderDispatcher().distanceToSqr(v) > 4096.0) {

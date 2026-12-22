@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "F",
+    "F",
+    "F"
+  ],
+  "key": {
+    "F": {
+      "item": "minecraft:string"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:cordage_du_croissant",
+    "count": 1
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FL",
+    "PS",
+    " S"
+  ],
+  "key": {
+    "F": {
+      "item": "minecraft:string"
+    },
+    "L": {
+      "item": "behemothmoon:lunar_silver_ingot"
+    },
+    "P": {
+      "item": "behemothmoon:crescent_planks"
+    },
+    "S": {
+      "item": "behemothmoon:crescent_log"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:treuil_du_croissant",
+    "count": 1
+  }
+}

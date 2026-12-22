@@ -51,7 +51,7 @@ public final class ArchitectureCroissant {
     }
 
     // Distinguer une découpe à la main des faces couvrant la cellule entière.
-    private static BlockBehaviour.Properties materiau(String type, int lumiere, boolean plein, boolean module) {
+    static BlockBehaviour.Properties materiau(String type, int lumiere, boolean plein, boolean module) {
         boolean bois = type.equals("wood") || type.equals("gate");
         boolean drap = type.equals("cloth");
         SoundType son = bois ? SoundType.WOOD : drap ? SoundType.WOOL
@@ -138,7 +138,7 @@ public final class ArchitectureCroissant {
         definir("tuile_escalier", () -> new Marche("tuile",materiau("roof",0,false,false)));
     }
 
-    private static VoxelShape boite(Direction sens, double x, double y, double z, double X, double Y, double Z) {
+    static VoxelShape boite(Direction sens, double x, double y, double z, double X, double Y, double Z) {
         return switch (sens) {
             case NORTH -> Block.box(16-X, y, 16-Z, 16-x, Y, 16-z);
             case WEST  -> Block.box(16-Z, y, x, 16-z, Y, X);
@@ -184,7 +184,7 @@ public final class ArchitectureCroissant {
         }
     }
 
-    private static class Oriente extends HorizontalDirectionalBlock {
+    static class Oriente extends HorizontalDirectionalBlock {
         final EnumMap<Direction,VoxelShape> formes = new EnumMap<>(Direction.class);
         Oriente(String nom, BlockBehaviour.Properties p) {
             super(p);
@@ -263,12 +263,12 @@ public final class ArchitectureCroissant {
         return v;
     }
 
-    private static final IntegerProperty P2 = IntegerProperty.create("part",0,1);
+    static final IntegerProperty P2 = IntegerProperty.create("part",0,1);
     private static final IntegerProperty P6 = IntegerProperty.create("part",0,5);
     private static final IntegerProperty P9 = IntegerProperty.create("part",0,8);
 
     // Les propriétés sont demandées par Block avant l'initialisation des champs de l'instance.
-    private static abstract class Ensemble extends Oriente {
+    static abstract class Ensemble extends Oriente {
         final int largeur, total;
         abstract IntegerProperty partie();
         private static final ThreadLocal<Boolean> DEMONTAGE = ThreadLocal.withInitial(() -> false);

@@ -81,13 +81,13 @@ public final class Eclaireuse {
         }
         var gen = l.getChunkSource().getGenerator();
         var state = l.getChunkSource().randomState();
-        var depth = state.router().depth();
         SEEKING.put(who, CompletableFuture.supplyAsync(() -> {
-            PontDuVal.Ground curve = (a, b) -> (int) Math.round(64 + 128 * depth.compute(new net.minecraft.world.level.levelgen.DensityFunction.SinglePointContext(a, 64, b)));
+            PontDuVal.Ground curve = PontDuVal.curve(state);
             PontDuVal.Ground real = (a, b) -> gen.getBaseHeight(a, b, Heightmap.Types.OCEAN_FLOOR_WG, l, state);
             List<PontDuVal.Site> out = new java.util.ArrayList<>();
             int tried = 0;
-            for (PontDuVal.Site s : PontDuVal.seek(curve, o.getX(), o.getZ(), 40, 420, 24)) {
+            long t0 = System.currentTimeMillis();
+            for (PontDuVal.Site s : PontDuVal.seek(curve, o.getX(), o.getZ(), 40, 600, 24)) {
                 BlockPos m = s.middle();
                 PontDuVal.Site r = null;
                 for (int[] d : new int[][]{{0, 0}, {6, 0}, {-6, 0}, {0, 6}, {0, -6}}) {
@@ -100,13 +100,14 @@ public final class Eclaireuse {
                     break;
                 }
             }
+            BehemothMoon.LOGGER.info("[Behemoon] the Vale's rivers around {}: {} crossings looked at, {} good, {} ms", o, tried, out.size(), System.currentTimeMillis() - t0);
             return out;
         }, Util.backgroundExecutor()));
     }
 
     private static PontDuVal.Site known(ServerLevel l, BlockPos from) {
         PontDuVal.Site best = null;
-        double bd = 420 * 420;
+        double bd = 620 * 620;
         for (PontDuVal.Site s : PontDuVal.Ponts.of(l).all) {
             double d = s.middle().distSqr(from);
             if (d < bd && d > 24 * 24) {
@@ -194,7 +195,10 @@ public final class Eclaireuse {
         left.poll();
         // (the true ground there, plants and trees aside)
         PontDuVal.Ground live = PontDuVal.live(l);
-        PontDuVal.Site real = PontDuVal.cross(live, m.getX(), m.getZ());
+        PontDuVal.Site real = null;
+        for (int[] d : new int[][]{{0, 0}, {5, 0}, {-5, 0}, {0, 5}, {0, -5}}) {
+            real = real == null ? PontDuVal.cross(live, m.getX() + d[0], m.getZ() + d[1]) : real;
+        }
         if (real != null && PontDuVal.free(l, real)) {
             PontDuVal.build(l, real, live);
             PontDuVal.Ponts.of(l).add(real);
@@ -261,10 +265,30 @@ public final class Eclaireuse {
         c.registerMessage(id, Cap.class, Cap::encode, Cap::decode, Cap::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
     }
 
+    /** v2.36.0 - a heading taken with a cartographer of the Crescent (3 the Vale, 4 the Scarlet lands, 5 the seas, 6 a bridge, 7 the sanctuary, 8 the stopover). */
+    private static Cap route(CompoundTag f) {
+        CompoundTag r = f.getCompound("route");
+        return r.isEmpty() ? new Cap(0, BlockPos.ZERO, "") : new Cap(r.getInt("Genre"), BlockPos.of(r.getLong("Vers")), r.getString("Monde"));
+    }
+
+    public static void route(ServerPlayer p, int kind, BlockPos to) {
+        CompoundTag f = Causerie.faits(p);
+        if (to == null) {
+            f.remove("route");
+        } else {
+            CompoundTag r = new CompoundTag();
+            r.putInt("Genre", kind);
+            r.putLong("Vers", to.asLong());
+            r.putString("Monde", p.level().dimension().location().toString());
+            f.put("route", r);
+        }
+        tell(p);
+    }
+
     static void tell(ServerPlayer p) {
         CompoundTag f = Causerie.faits(p);
         int s = f.contains("pont") ? f.getInt("eclaireuse") : 0;
-        Cap c = s == ALLER ? new Cap(1, BlockPos.of(f.getLong("pont")), f.getString("monde")) : s == RETOUR ? new Cap(2, BlockPos.of(f.getLong("gardien")), f.getString("monde")) : new Cap(0, BlockPos.ZERO, "");
+        Cap c = s == ALLER ? new Cap(1, BlockPos.of(f.getLong("pont")), f.getString("monde")) : s == RETOUR ? new Cap(2, BlockPos.of(f.getLong("gardien")), f.getString("monde")) : route(f);
         if (!c.equals(TOLD.put(p.getUUID(), c))) {
             BMNetwork.CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), c);
         }
@@ -289,6 +313,15 @@ public final class Eclaireuse {
         }
         tell(p);
         CompoundTag f = Causerie.faits(p);
+        CompoundTag way = f.getCompound("route");
+        if (!way.isEmpty() && p.level().dimension().location().toString().equals(way.getString("Monde"))) {
+            BlockPos to = BlockPos.of(way.getLong("Vers"));
+            double dx = to.getX() + 0.5 - p.getX(), dz = to.getZ() + 0.5 - p.getZ();
+            if (dx * dx + dz * dz < 144) {
+                p.displayClientMessage(Component.translatable("behemothmoon.cap.arrive").withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE), true);
+                route(p, 0, null);
+            }
+        }
         int s = f.getInt("eclaireuse");
         if (s != ALLER && s != RETOUR || !p.level().dimension().location().toString().equals(f.getString("monde"))) {
             return;

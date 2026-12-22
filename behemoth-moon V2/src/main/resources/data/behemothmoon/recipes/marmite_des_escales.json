@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "P P",
+    "LCL",
+    "SFS"
+  ],
+  "key": {
+    "P": {
+      "item": "behemothmoon:prunelle_du_croissant"
+    },
+    "L": {
+      "item": "behemothmoon:lunar_silver_ingot"
+    },
+    "C": {
+      "item": "minecraft:cauldron"
+    },
+    "S": {
+      "item": "behemothmoon:crescent_log"
+    },
+    "F": {
+      "item": "behemothmoon:feu_croissants"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:marmite_des_escales",
+    "count": 1
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "parent": "behemothmoon:selenite_bloc",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:table_des_ballots"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.grand_maitre.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.grand_maitre.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "grand": {
+      "trigger": "behemothmoon:event",
+      "conditions": {
+        "event": "grand_maitre"
+      }
+    }
+  }
+}

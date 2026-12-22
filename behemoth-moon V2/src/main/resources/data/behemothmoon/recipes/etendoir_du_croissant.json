@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LLL",
+    "FGF",
+    "S S"
+  ],
+  "key": {
+    "L": {
+      "item": "behemothmoon:crescent_planks"
+    },
+    "F": {
+      "item": "minecraft:string"
+    },
+    "G": {
+      "item": "behemothmoon:gobie_des_greves_cru"
+    },
+    "S": {
+      "item": "behemothmoon:crescent_log"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:etendoir_du_croissant",
+    "count": 1
+  }
+}

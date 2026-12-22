@@ -30,15 +30,28 @@ import java.util.concurrent.ConcurrentLinkedQueue;
 /**
  * v2.36.0 - the Vale's stone bridges (Alexandre, 22/12): from bank to bank over its rivers, on arches, built from the Vale's
  * own architecture blocks. One appears here and there as new lands are made; the Great Guardian's quest has one built where
- * there is none. A bridge is found by its banks: water 5 to 20 blocks wide, firm ground of a like height on both sides.
+ * there is none. A bridge is found by its banks: water 5 to 44 blocks wide (most of the Vale's rivers are over 22: an arch every
+ * ten blocks or so), firm ground of a like height on both sides.
  */
 public final class PontDuVal {
     /** The water's surface block. */
     public static final int WATER = 62;
+    /** The widest river it crosses. */
+    private static final int WIDE = 44;
 
     /** Height of the first free block over the ground of a column (rivers: of their bed). */
     public interface Ground {
         int at(int x, int z);
+    }
+
+    /** The relief's own curve (first free block), a hundred times cheaper than a column of the generator; thread-safe. */
+    public static Ground curve(net.minecraft.world.level.levelgen.RandomState state) {
+        var depth = state.router().depth();
+        return (a, b) -> (int) Math.round(64 + 128 * depth.compute(new net.minecraft.world.level.levelgen.DensityFunction.SinglePointContext(a, 64, b)));
+    }
+
+    public static Ground curve(ServerLevel l) {
+        return curve(l.getChunkSource().randomState());
     }
 
     /** From (x, z) along the axis: length blocks, the banks at both ends; its height at each end. */
@@ -73,14 +86,14 @@ public final class PontDuVal {
                 return null;
             }
             int a = 0, b = 0;
-            while (a < 22 && at(g, cx, cz, ax, -a, 0) <= WATER) {
+            while (a <= WIDE && at(g, cx, cz, ax, -a, 0) <= WATER) {
                 a++;
             }
-            while (b < 22 && at(g, cx, cz, ax, b, 0) <= WATER) {
+            while (b <= WIDE && at(g, cx, cz, ax, b, 0) <= WATER) {
                 b++;
             }
             int w = a + b - 1;
-            if (a >= 22 || b >= 22 || w < 5 || w > 20) {
+            if (w < 5 || w > WIDE) {
                 continue;
             }
             // its ends, four blocks on firm ground on each side (two at the widest)
@@ -91,7 +104,7 @@ public final class PontDuVal {
             for (int d = -3; ok && d <= 3; d += 3) {
                 // (the banks run on to both sides, and the approach is no cliff)
                 int p = at(g, cx, cz, ax, s, d), q = at(g, cx, cz, ax, e, d), p2 = at(g, cx, cz, ax, s - 3, d), q2 = at(g, cx, cz, ax, e + 3, d);
-                ok = p > WATER && q > WATER && Math.abs(p - y0) <= 2 && Math.abs(q - y1) <= 2 && Math.abs(p2 - y0) <= 3 && Math.abs(q2 - y1) <= 3 && p2 > WATER && q2 > WATER;
+                ok = p > WATER && q > WATER && Math.abs(p - y0) <= 3 && Math.abs(q - y1) <= 3 && Math.abs(p2 - y0) <= 4 && Math.abs(q2 - y1) <= 4 && p2 > WATER && q2 > WATER;
             }
             if (!ok) {
                 continue;
@@ -183,7 +196,7 @@ public final class PontDuVal {
         while (b > a && ground(g, s, b, 0) > WATER) {
             b--;
         }
-        int w = b - a + 1, bays = w >= 13 ? 2 : 1;
+        int w = b - a + 1, bays = w < 13 ? 1 : Math.max(2, Math.round((w + 2) / 10.0F));
         double span = (w - (bays - 1) * 2) / (double) bays;
         for (int i = 0; i < n; i++) {
             double h = height(s, i);
@@ -214,7 +227,7 @@ public final class PontDuVal {
                 // the way
                 if (edge) {
                     l.setBlock(c.atY(full - 1), band, 2);
-                    boolean end = i == 0 || i == n - 1 || i == n / 2 && n >= 16;
+                    boolean end = post(i, n);
                     l.setBlock(c.atY(full), end ? post : rail, 2);
                     if (end) {
                         l.setBlock(c.atY(full + 1), lamp, 2);
@@ -226,7 +239,7 @@ public final class PontDuVal {
                     }
                 }
                 // free above
-                for (int y = (edge ? full + (i == 0 || i == n - 1 || i == n / 2 && n >= 16 ? 2 : 1) : h > top ? top + 1 : top); y <= top + 5; y++) {
+                for (int y = (edge ? full + (post(i, n) ? 2 : 1) : h > top ? top + 1 : top); y <= top + 5; y++) {
                     if (!l.getBlockState(c.atY(y)).isAir()) {
                         l.setBlock(c.atY(y), Blocks.AIR.defaultBlockState(), 2);
                     }
@@ -252,6 +265,11 @@ public final class PontDuVal {
                 }
             }
         }
+    }
+
+    /** Where the rail has a post and its lamp. */
+    private static boolean post(int i, int n) {
+        return i == 0 || i == n - 1 || i == n / 2 && n >= 16 || n >= 30 && (i == n / 4 || i == n - 1 - n / 4);
     }
 
     private static int ground(Ground g, Site s, int i, int d) {
@@ -330,7 +348,7 @@ public final class PontDuVal {
             for (int dx = -4; dx <= 4; dx += 4) {
                 for (int dz = -4; dz <= 4; dz += 4) {
                     Site s = cross(g, cx + dx, cz + dz);
-                    if (s != null && s.length <= 30 && inside(s, cx, cz) && (best == null || s.length < best.length)) {
+                    if (s != null && s.length <= 40 && inside(s, cx, cz) && (best == null || s.length < best.length)) {
                         best = s;
                     }
                 }

@@ -3041,6 +3041,8 @@ public final class SkyShots {
     }
 
     /** One move asked of a boss, the tester set at a distance, seen from the side at a moment of the clip. */
+    private static Vec3 home236;
+
     private static void move236(MinecraftServer server, String id, double dist, double turn, double t, String shot) {
         STEPS.add(mc2 -> {
             server.executeBlocking(() -> {
@@ -3049,6 +3051,9 @@ public final class SkyShots {
                     return;
                 }
                 sp(server).setHealth(20);
+                if (home236 != null) {
+                    d.teleportTo(home236.x, home236.y, home236.z);
+                }
                 view(server, d, dist, turn, 0.1, 2);
                 d.setTarget(sp(server));
                 d.begin(id);
@@ -3070,6 +3075,7 @@ public final class SkyShots {
         STEPS.add(mc2 -> {
             server.executeBlocking(() -> {
                 fighter(server);
+                home236 = new Vec3(x + 0.5, y, z + 0.5);
                 command(server, String.format("setblock %d %d %d behemothmoon:veille_du_chef[facing=south]", x, y - 1, z));
                 look(server, new Vec3(x + 4.5, y, z + 14.5), new Vec3(x + 0.5, y + 2, z + 0.5));
             });
@@ -3159,7 +3165,7 @@ public final class SkyShots {
         STEPS.add(mc2 -> {
             server.executeBlocking(() -> {
                 var l = server.getLevel(Behemoon.LEVEL);
-                var box = new net.minecraft.world.phys.AABB(new BlockPos(x, y, z)).inflate(45, 20, 45);
+                var box = q235c(0).getBoundingBox().inflate(12, 12, 12);
                 var ad = server.getAdvancements().getAdvancement(BehemothMoon.id("chef_des_legions"));
                 log("q236 lord's loot: " + l.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, box).stream().map(i -> i.getItem().toString()).toList() + ", advancement "
                         + (ad == null ? "missing" : sp(server).getAdvancements().getOrStartProgress(ad).isDone()) + ", rank " + dev.behemothmoon.val.Causerie.faits(sp(server)).getInt("rang") + ", stone " + l.getBlockState(new BlockPos(x, y - 1, z)));

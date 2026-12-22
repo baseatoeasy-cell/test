@@ -18,6 +18,9 @@ public class MoonBoat extends Boat {
     private static final EntityDataAccessor<Integer> WOOD = SynchedEntityData.defineId(MoonBoat.class, EntityDataSerializers.INT);
     /** v2.23.0 - the Voile de traversee rigged on a boat of crescent wood. */
     private static final EntityDataAccessor<Boolean> SAIL = SynchedEntityData.defineId(MoonBoat.class, EntityDataSerializers.BOOLEAN);
+    /** v2.36.0 - the Crescent's mooring (it stays where its pilot leaves it) and hull kit (three times as sturdy). */
+    private static final EntityDataAccessor<Boolean> MOORED = SynchedEntityData.defineId(MoonBoat.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> SOUND = SynchedEntityData.defineId(MoonBoat.class, EntityDataSerializers.BOOLEAN);
     /** The sail's thrust: +12 % top speed after 3 s straight ahead on the water; gone in 1 s. */
     public static final double SAIL_BONUS = 0.12;
     public static final int SAIL_STEADY = 60;
@@ -51,6 +54,55 @@ public class MoonBoat extends Boat {
         super.defineSynchedData();
         entityData.define(WOOD, 0);
         entityData.define(SAIL, false);
+        entityData.define(MOORED, false);
+        entityData.define(SOUND, false);
+    }
+
+    public boolean amarree() {
+        return entityData.get(MOORED);
+    }
+
+    public void amarrer(boolean on) {
+        entityData.set(MOORED, on);
+    }
+
+    public boolean radoubee() {
+        return entityData.get(SOUND);
+    }
+
+    public void radouber() {
+        entityData.set(SOUND, true);
+        setDamage(0);
+    }
+
+    @Override
+    public boolean hurt(net.minecraft.world.damagesource.DamageSource source, float amount) {
+        return super.hurt(source, radoubee() ? amount / 3 : amount);
+    }
+
+    @Override
+    public boolean causeFallDamage(float height, float k, net.minecraft.world.damagesource.DamageSource source) {
+        return !radoubee() && super.causeFallDamage(height, k, source);
+    }
+
+    @Override
+    protected void checkFallDamage(double y, boolean ground, net.minecraft.world.level.block.state.BlockState state, net.minecraft.core.BlockPos pos) {
+        if (radoubee()) {
+            resetFallDistance();
+        }
+        super.checkFallDamage(y, ground, state, pos);
+    }
+
+    @Override
+    public void push(net.minecraft.world.entity.Entity other) {
+        if (!amarree() || isVehicle()) {
+            super.push(other);
+        }
+    }
+
+    @Override
+    public boolean isPushable() {
+        return (!amarree() || isVehicle()) && super.isPushable();
     }
 
     public boolean hasSail() {
@@ -76,7 +128,18 @@ public class MoonBoat extends Boat {
      */
     @Override
     public void tick() {
-        super.tick();
+        if (amarree() && !isVehicle() && !level().isClientSide) {
+            // moored: it only rides the water up and down
+            double x = getX(), z = getZ();
+            float yaw = getYRot();
+            setDeltaMovement(0, getDeltaMovement().y, 0);
+            super.tick();
+            setPos(x, getY(), z);
+            setYRot(yaw);
+            setDeltaMovement(0, getDeltaMovement().y, 0);
+        } else {
+            super.tick();
+        }
         if (!hasSail()) {
             wind = 0.0F;
             return;
@@ -128,6 +191,8 @@ public class MoonBoat extends Boat {
         super.addAdditionalSaveData(tag);
         tag.putInt("MoonWood", wood());
         tag.putBoolean("Sail", hasSail());
+        tag.putBoolean("Amarre", amarree());
+        tag.putBoolean("Radoub", radoubee());
     }
 
     @Override
@@ -135,6 +200,8 @@ public class MoonBoat extends Boat {
         super.readAdditionalSaveData(tag);
         setWood(tag.getInt("MoonWood"));
         setSail(tag.getBoolean("Sail"));
+        amarrer(tag.getBoolean("Amarre"));
+        entityData.set(SOUND, tag.getBoolean("Radoub"));
     }
 
     @Override

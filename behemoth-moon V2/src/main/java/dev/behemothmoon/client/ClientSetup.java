@@ -34,6 +34,7 @@ public final class ClientSetup {
                 event.registerEntityRenderer(t.get(), dev.behemothmoon.client.glb.GlbCreatureRenderer::new));
         event.registerBlockEntityRenderer(ModBlocks.METEOR_BEACON_ENTITY.get(), MeteorBeaconRenderer::new);
         event.registerBlockEntityRenderer(dev.behemothmoon.block.Vantaux.TYPE.get(), VantauxRenderer::new); // v2.36.0
+        event.registerBlockEntityRenderer(dev.behemothmoon.croissant.EscalePostes.ETAT.get(), dev.behemothmoon.croissant.EscaleVue.Postes::new); // v2.36.0
         event.registerBlockEntityRenderer(dev.behemothmoon.val.Meubles.MEUBLE.get(), dev.behemothmoon.client.glb.MeubleRenderer::new); // v2.35.0
         event.registerEntityRenderer(ModEntities.BEHEMOTH_RAVAGER.get(), BehemothRavagerRenderer::new);
         event.registerEntityRenderer(ModEntities.BEHEMOTH_STALKER.get(), BehemothStalkerRenderer::new);

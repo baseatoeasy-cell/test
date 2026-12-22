@@ -7663,5 +7663,77 @@
         "name": "behemothmoon:korvath/folie"
       }
     ]
+  },
+  "croissant.bois": {
+    "subtitle": "subtitles.behemothmoon.croissant.bois",
+    "sounds": [
+      {
+        "name": "behemothmoon:croissant/bois",
+        "attenuation_distance": 14
+      }
+    ]
+  },
+  "croissant.carte": {
+    "subtitle": "subtitles.behemothmoon.croissant.carte",
+    "sounds": [
+      {
+        "name": "behemothmoon:croissant/carte",
+        "attenuation_distance": 14
+      }
+    ]
+  },
+  "croissant.cordage": {
+    "subtitle": "subtitles.behemothmoon.croissant.cordage",
+    "sounds": [
+      {
+        "name": "behemothmoon:croissant/cordage",
+        "attenuation_distance": 14
+      }
+    ]
+  },
+  "croissant.echange": {
+    "subtitle": "subtitles.behemothmoon.croissant.echange",
+    "sounds": [
+      {
+        "name": "behemothmoon:croissant/echange",
+        "attenuation_distance": 14
+      }
+    ]
+  },
+  "croissant.feu": {
+    "subtitle": "subtitles.behemothmoon.croissant.feu",
+    "sounds": [
+      {
+        "name": "behemothmoon:croissant/feu",
+        "attenuation_distance": 14
+      }
+    ]
+  },
+  "croissant.marmite": {
+    "subtitle": "subtitles.behemothmoon.croissant.marmite",
+    "sounds": [
+      {
+        "name": "behemothmoon:croissant/marmite",
+        "attenuation_distance": 14
+      }
+    ]
+  },
+  "croissant.plume": {
+    "subtitle": "subtitles.behemothmoon.croissant.plume",
+    "sounds": [
+      {
+        "name": "behemothmoon:croissant/plume",
+        "attenuation_distance": 14
+      }
+    ]
+  },
+  "croissant.refus": {
+    "subtitle": "subtitles.behemothmoon.croissant.refus",
+    "sounds": [
+      {
+        "name": "behemothmoon:croissant/refus",
+        "attenuation_distance": 14
+      }
+    ]
   }
 }
