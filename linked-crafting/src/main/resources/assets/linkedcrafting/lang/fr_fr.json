@@ -17,5 +17,19 @@
   "gui.linkedcrafting.no_storage": "Aucun coffre relié. Pose des coffres ou des tonneaux contre la table.",
   "gui.linkedcrafting.storage_empty": "Les coffres reliés sont vides.",
   "gui.linkedcrafting.no_match": "Rien ne correspond à ta recherche.",
-  "jei.linkedcrafting.missing": "Manquant dans les coffres et ton inventaire"
+  "jei.linkedcrafting.missing": "Manquant dans les coffres et ton inventaire",
+  "advancements.linkedcrafting.root.title": "Établi relié",
+  "advancements.linkedcrafting.root.description": "Fabrique l'établi qui se sert dans tes coffres",
+  "advancements.linkedcrafting.linked.title": "Bien entouré",
+  "advancements.linkedcrafting.linked.description": "Ouvre un établi relié collé à un coffre ou à un tonneau",
+  "advancements.linkedcrafting.one_click.title": "Un clic suffit",
+  "advancements.linkedcrafting.one_click.description": "Remplis la grille depuis tes coffres avec le bouton + de JEI",
+  "advancements.linkedcrafting.endless_craft.title": "À la chaîne",
+  "advancements.linkedcrafting.endless_craft.description": "Fabrique pendant que les coffres remplissent la grille tout seuls",
+  "advancements.linkedcrafting.tidy_up.title": "Vide tes poches",
+  "advancements.linkedcrafting.tidy_up.description": "Range tout ton inventaire dans les coffres avec un seul bouton",
+  "advancements.linkedcrafting.web.title": "Toile d'araignée",
+  "advancements.linkedcrafting.web.description": "Relie 10 coffres, tonneaux ou stockages à un seul établi",
+  "advancements.linkedcrafting.library.title": "Tout sous la main",
+  "advancements.linkedcrafting.library.description": "Aie 250 objets différents à portée d'un seul établi"
 }

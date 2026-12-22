@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "item": "minecraft:cobweb"
+    },
+    "title": {
+      "translate": "advancements.linkedcrafting.web.title"
+    },
+    "description": {
+      "translate": "advancements.linkedcrafting.web.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "linkedcrafting:linked",
+  "rewards": {
+    "experience": 80
+  }
+}

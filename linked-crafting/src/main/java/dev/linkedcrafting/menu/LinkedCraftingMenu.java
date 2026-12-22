@@ -1,6 +1,7 @@
 package dev.linkedcrafting.menu;
 
 import dev.linkedcrafting.LinkedConfig;
+import dev.linkedcrafting.ModAdvancements;
 import dev.linkedcrafting.ModRegistry;
 import dev.linkedcrafting.network.ModNetwork;
 import dev.linkedcrafting.network.SyncStoragePacket;
@@ -250,6 +251,7 @@ public class LinkedCraftingMenu extends AbstractContainerMenu {
         network.refresh(20);
         Map<ItemKey, Long> totals = network.aggregate();
         int blocks = network.storageBlockCount();
+        ModAdvancements.storage(sp, blocks, totals);
         if (totals.equals(lastSent) && blocks == lastSentStorageBlocks) {
             return;
         }
@@ -412,13 +414,20 @@ public class LinkedCraftingMenu extends AbstractContainerMenu {
             return;
         }
         Inventory inv = player.getInventory();
+        boolean stored = false;
         for (int i = 9; i < 36; i++) {
             ItemStack stack = inv.getItem(i);
             if (!stack.isEmpty()) {
-                inv.setItem(i, network.insert(stack, false));
+                int before = stack.getCount();
+                ItemStack rest = network.insert(stack, false);
+                stored |= rest.getCount() < before;
+                inv.setItem(i, rest);
             }
         }
         inv.setChanged();
+        if (stored) {
+            ModAdvancements.award(player, "tidy_up");
+        }
     }
 
     private static void giveToPlayer(Player player, ItemStack stack) {
@@ -456,6 +465,7 @@ public class LinkedCraftingMenu extends AbstractContainerMenu {
             suppressGridUpdates = false;
         }
         if (changed) {
+            ModAdvancements.award(player, "endless_craft");
             markStorageDirty();
             slotsChanged(craftSlots);
         }
@@ -508,6 +518,9 @@ public class LinkedCraftingMenu extends AbstractContainerMenu {
         }
         markStorageDirty();
         slotsChanged(craftSlots);
+        if (!craftSlots.isEmpty()) {
+            ModAdvancements.award(player, "one_click");
+        }
         this.broadcastChanges();
     }
 

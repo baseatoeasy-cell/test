@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "item": "minecraft:chest"
+    },
+    "title": {
+      "translate": "advancements.linkedcrafting.linked.title"
+    },
+    "description": {
+      "translate": "advancements.linkedcrafting.linked.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "linkedcrafting:root",
+  "rewards": {
+    "experience": 20
+  }
+}

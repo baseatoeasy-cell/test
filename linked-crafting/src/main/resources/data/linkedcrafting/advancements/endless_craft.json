@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "item": "minecraft:crafting_table"
+    },
+    "title": {
+      "translate": "advancements.linkedcrafting.endless_craft.title"
+    },
+    "description": {
+      "translate": "advancements.linkedcrafting.endless_craft.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "linkedcrafting:one_click",
+  "rewards": {
+    "experience": 40
+  }
+}

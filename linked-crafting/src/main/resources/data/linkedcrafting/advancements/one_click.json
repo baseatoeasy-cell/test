@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "item": "minecraft:knowledge_book"
+    },
+    "title": {
+      "translate": "advancements.linkedcrafting.one_click.title"
+    },
+    "description": {
+      "translate": "advancements.linkedcrafting.one_click.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "linkedcrafting:linked",
+  "rewards": {
+    "experience": 20
+  }
+}

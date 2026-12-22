@@ -17,5 +17,19 @@
   "gui.linkedcrafting.no_storage": "No storage linked. Place chests or barrels against the table.",
   "gui.linkedcrafting.storage_empty": "The linked storage is empty.",
   "gui.linkedcrafting.no_match": "Nothing matches your search.",
-  "jei.linkedcrafting.missing": "Missing from the storage and your inventory"
+  "jei.linkedcrafting.missing": "Missing from the storage and your inventory",
+  "advancements.linkedcrafting.root.title": "Linked Crafting",
+  "advancements.linkedcrafting.root.description": "Craft the table that reaches into your chests",
+  "advancements.linkedcrafting.linked.title": "Well Connected",
+  "advancements.linkedcrafting.linked.description": "Open a Linked Crafting Table touching a chest or a barrel",
+  "advancements.linkedcrafting.one_click.title": "One Click Is Enough",
+  "advancements.linkedcrafting.one_click.description": "Fill the grid from your chests with the + button of JEI",
+  "advancements.linkedcrafting.endless_craft.title": "Assembly Line",
+  "advancements.linkedcrafting.endless_craft.description": "Craft while the chests refill the grid by themselves",
+  "advancements.linkedcrafting.tidy_up.title": "Empty Your Pockets",
+  "advancements.linkedcrafting.tidy_up.description": "Put your whole inventory away in the chests with one button",
+  "advancements.linkedcrafting.web.title": "Spider's Web",
+  "advancements.linkedcrafting.web.description": "Link 10 chests, barrels or storage blocks to one table",
+  "advancements.linkedcrafting.library.title": "Everything at Hand",
+  "advancements.linkedcrafting.library.description": "Have 250 different items within reach of one table"
 }

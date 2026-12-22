@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "item": "minecraft:ender_chest"
+    },
+    "title": {
+      "translate": "advancements.linkedcrafting.library.title"
+    },
+    "description": {
+      "translate": "advancements.linkedcrafting.library.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "linkedcrafting:web",
+  "rewards": {
+    "experience": 200
+  }
+}

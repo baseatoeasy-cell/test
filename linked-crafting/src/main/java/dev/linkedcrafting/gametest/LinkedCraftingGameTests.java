@@ -211,4 +211,13 @@ public final class LinkedCraftingGameTests {
         menu.removed(player);
         helper.succeed();
     }
+
+    @GameTest(template = "platform")
+    public static void advancementsAreLoaded(GameTestHelper helper) {
+        for (String name : List.of("root", "linked", "one_click", "endless_craft", "tidy_up", "web", "library")) {
+            helper.assertTrue(helper.getLevel().getServer().getAdvancements()
+                    .getAdvancement(new net.minecraft.resources.ResourceLocation("linkedcrafting", name)) != null, "missing advancement " + name);
+        }
+        helper.succeed();
+    }
 }

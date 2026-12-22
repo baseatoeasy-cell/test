@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "item": "minecraft:barrel"
+    },
+    "title": {
+      "translate": "advancements.linkedcrafting.tidy_up.title"
+    },
+    "description": {
+      "translate": "advancements.linkedcrafting.tidy_up.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "linkedcrafting:linked",
+  "rewards": {
+    "experience": 20
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "display": {
+    "icon": {
+      "item": "linkedcrafting:linked_crafting_table"
+    },
+    "title": {
+      "translate": "advancements.linkedcrafting.root.title"
+    },
+    "description": {
+      "translate": "advancements.linkedcrafting.root.description"
+    },
+    "frame": "task",
+    "background": "minecraft:textures/block/spruce_planks.png",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "table": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "linkedcrafting:linked_crafting_table"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
