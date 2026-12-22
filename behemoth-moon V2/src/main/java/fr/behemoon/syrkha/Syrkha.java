@@ -491,7 +491,7 @@ public final class Syrkha extends PathfinderMob implements GeoEntity {
                 Vec3 e=clip(o,o.add(aim.subtract(o).normalize().scale(36)));
                 endpoint(e);
                 if((t-6)%8==0){struck.clear();line(o,e,2.2,16,true);}
-                if(t%3==0){
+                if(t%(ash()?9:3)==0){
                     if(!ash() && e.distanceToSqr(want)>4)dev.behemothmoon.creature.DragonFire.burn(level(),e,1.4,this);
                     dev.behemothmoon.creature.DragonFire.scorch(level(),e,this);
                 }

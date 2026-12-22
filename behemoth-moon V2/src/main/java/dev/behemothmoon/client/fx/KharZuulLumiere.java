@@ -92,13 +92,13 @@ final class KharZuulLumiere {
         float e = grand ? 1.0F : 0.52F;
         // the glow he stands in
         for (int i = 0; i < 3; i++) {
-            g.light(new Vec3(0, (3.4 + 3.6 * i) * e, 0), i == 1 ? BRAISE : ROUGE, (100 + 12 * Mth.sin(3.1F * t + 2 * i)) * e, 0.34F * Math.min(a, 1.4F));
+            g.light(new Vec3(0, (3.4 + 3.6 * i) * e, 0), i == 1 ? BRAISE : ROUGE, (185 + 14 * Mth.sin(3.1F * t + 2 * i)) * e, 0.42F * Math.min(a, 1.4F));
         }
         int n = (int) (Math.min(a, 1.5F) * (grand ? 150 : 90));
         for (int i = 0; i < n; i++) {
             float periode = 0.8F + 1.1F * alea(i, 1), x = t / periode + alea(i, 2), u = x % 1.0F;
             int tour = i + 131 * (int) x;
-            float an = Mth.TWO_PI * alea(tour, 3) + 0.9F * u, bas = alea(tour, 4), rayon = (1.7F + 2.3F * alea(tour, 5) + 0.8F * u) * e * (bas > 0.72F ? 0.7F : 1.0F);
+            float an = Mth.TWO_PI * alea(tour, 3) + 0.9F * u, bas = alea(tour, 4), rayon = (3.0F + 2.6F * alea(tour, 5) + 0.8F * u) * e;
             Vec3 p = new Vec3(Mth.cos(an) * rayon, (0.4F + 13.0F * bas + (2.2F + 4.0F * alea(tour, 6)) * u) * e, Mth.sin(an) * rayon);
             double d = p.distanceTo(g.eye);
             if (d < 2.5) {
@@ -111,13 +111,14 @@ final class KharZuulLumiere {
             }
         }
         // tongues that lick the sky, behind the shoulders and round the legs
-        int m = (int) (Math.min(a, 1.5F) * 44);
+        int m = (int) (Math.min(a, 1.5F) * 80);
         for (int i = 0; i < m; i++) {
             float x = t * (1.1F + 0.6F * alea(i, 8)) + alea(i, 9), u = x % 1.0F;
             int tour = i + 97 * (int) x;
-            float an = Mth.TWO_PI * alea(tour, 10), r = (2.0F + 1.7F * alea(tour, 11)) * e, y = 11.0F * alea(tour, 12) * e, h = (3.2F + 5.2F * alea(tour, 13)) * e * Mth.sin(Mth.PI * Math.min(1, u * 1.15F));
+            float an = Mth.TWO_PI * alea(tour, 10), y0 = 12.5F * alea(tour, 12), r = ((y0 > 6 ? 4.4F : 3.1F) + 1.1F * alea(tour, 11)) * e, y = y0 * e, h = (3.2F + 5.2F * alea(tour, 13)) * e * Mth.sin(Mth.PI * Math.min(1, u * 1.15F));
             Vec3 p = new Vec3(Mth.cos(an) * r, y + 1.6F * u * e, Mth.sin(an) * r);
-            if (h < 0.1F || p.distanceTo(g.eye) < 4) {
+            // round him and behind him: the fire never hides his gestures
+            if (h < 0.1F || p.distanceTo(g.eye) < 4 || p.x * g.eye.x + p.z * g.eye.z > 0.30 * r * Math.hypot(g.eye.x, g.eye.z)) {
                 continue;
             }
             Vec3 q = p.add(0.3 * Mth.sin(7 * t + i), h * 0.55, 0.3 * Mth.cos(6 * t + i)), z = p.add(0.5 * Mth.sin(5 * t + i), h, 0.5 * Mth.cos(6 * t + i));
