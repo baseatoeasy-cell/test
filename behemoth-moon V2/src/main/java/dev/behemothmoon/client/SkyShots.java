@@ -3606,7 +3606,7 @@ public final class SkyShots {
             mc2.options.hideGui = true;
             server.executeBlocking(() -> {
                 command(server, String.format("fill %d %d %d %d %d %d minecraft:water", x - 6, y - 1, z + 14, x + 6, y - 1, z + 24));
-                command(server, String.format("summon behemothmoon:moon_boat %d %d %d", x, y, z + 18));
+                command(server, String.format("summon behemothmoon:boat %d %d %d", x, y, z + 18));
                 log("q236 boat summoned: " + server.getLevel(Behemoon.LEVEL).getEntitiesOfClass(net.minecraft.world.entity.vehicle.Boat.class, new net.minecraft.world.phys.AABB(new BlockPos(x, y, z + 18)).inflate(8)).size());
             });
             return 40;
