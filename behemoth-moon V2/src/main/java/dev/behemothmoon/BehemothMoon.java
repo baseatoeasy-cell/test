@@ -89,8 +89,7 @@ public final class BehemothMoon {
         dev.behemothmoon.legion.ArchitectureLegion.register(modBus);
         dev.behemothmoon.croissant.ArchitectureCroissant.register(modBus);
         dev.behemothmoon.val.Meubles.register(modBus); // the elders' furniture, the two trophies
-        // (his meeting does not exist in the world yet: the fact is read with the player's, set by an operator only)
-        dev.behemothmoon.aelthir.MiroirAelthir.register(modBus, p -> dev.behemothmoon.val.Causerie.faits(p).getBoolean("aelthir"));
+        dev.behemothmoon.aelthir.MiroirAelthir.register(modBus);
         ModEntities.ENTITIES.register(modBus);
         ModEnchantments.ENCHANTMENTS.register(modBus);
         ModCreativeTabs.TABS.register(modBus);

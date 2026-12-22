@@ -72,7 +72,9 @@
       "behemothmoon:behemoon/vale_lava_to_water"
     ],
     [],
-    [],
+    [
+      "behemothmoon:behemoon/vale_bridge"
+    ],
     [],
     [
       "behemothmoon:behemoon/lunar_coal_ore",

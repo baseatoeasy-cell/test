@@ -77,6 +77,7 @@ public final class ModCreatures {
         EGGS.put("gardien_espadon", new int[]{0xE8E2D0, 0x2FB89A});
         EGGS.put("gardien_gantelets", new int[]{0xE8E2D0, 0x3FD8E0});
         // v2.35.0 - Ysmera; the Val's seven soldiers, its golem (built, the egg is for trials) and its two elders
+        EGGS.put("eclaireuse_tombee", new int[]{0, 0});
         EGGS.put("ysmera", new int[]{0xEFE6D8, 0xD02418});
         EGGS.put("garde_lancier", new int[]{0xDCE8E4, 0x3F8FB0});
         EGGS.put("garde_rempart", new int[]{0xB8C8C8, 0x2E7F96});
@@ -114,6 +115,9 @@ public final class ModCreatures {
             });
             TYPES.put(id, type);
             int[] c = e.getValue();
+            if (id.equals("eclaireuse_tombee")) {
+                continue; // (v2.36.0 - brought by her quest alone)
+            }
             SPAWN_EGGS.put(id, ModItems.ITEMS.register(id + "_spawn_egg", () -> new ForgeSpawnEggItem(type, c[0], c[1], new Item.Properties())));
         }
     }
@@ -124,6 +128,7 @@ public final class ModCreatures {
     /** v2.35.0 - those who have a class of their own. */
     private static EntityType.EntityFactory<BehemoonCreature> factory(String id) {
         return switch (id) {
+            case "eclaireuse_tombee" -> dev.behemothmoon.val.Eclaireuse.Tombee::new;
             case "ysmera" -> dev.behemothmoon.ysmera.Ysmera::new;
             case "gardien_des_memoires" -> dev.behemothmoon.val.GardienMemoires::new;
             case "grand_gardien" -> dev.behemothmoon.val.GrandGardien::new;

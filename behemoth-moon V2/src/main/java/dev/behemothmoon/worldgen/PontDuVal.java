@@ -1,0 +1,352 @@
+package dev.behemothmoon.worldgen;
+
+import dev.behemothmoon.BehemothMoon;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.util.Mth;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
+import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+import net.minecraft.world.level.saveddata.SavedData;
+import net.minecraftforge.registries.ForgeRegistries;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentLinkedQueue;
+
+/**
+ * v2.36.0 - the Vale's stone bridges (Alexandre, 22/12): from bank to bank over its rivers, on arches, built from the Vale's
+ * own architecture blocks. One appears here and there as new lands are made; the Great Guardian's quest has one built where
+ * there is none. A bridge is found by its banks: water 5 to 20 blocks wide, firm ground of a like height on both sides.
+ */
+public final class PontDuVal {
+    /** The water's surface block. */
+    public static final int WATER = 62;
+
+    /** Height of the first free block over the ground of a column (rivers: of their bed). */
+    public interface Ground {
+        int at(int x, int z);
+    }
+
+    /** From (x, z) along the axis: length blocks, the banks at both ends; its height at each end. */
+    public record Site(int x, int z, boolean alongX, int length, int y0, int y1) {
+        public BlockPos middle() {
+            double h = height(this, length / 2);
+            return new BlockPos(alongX ? x + length / 2 : x, (int) Math.ceil(h), alongX ? z : z + length / 2);
+        }
+
+        CompoundTag save() {
+            CompoundTag t = new CompoundTag();
+            t.putIntArray("S", new int[]{x, z, alongX ? 1 : 0, length, y0, y1});
+            return t;
+        }
+
+        static Site load(CompoundTag t) {
+            int[] a = t.getIntArray("S");
+            return a.length < 6 ? null : new Site(a[0], a[1], a[2] == 1, a[3], a[4], a[5]);
+        }
+    }
+
+    private PontDuVal() {
+    }
+
+    // ------------------------------------------------------------------ where
+
+    /** A crossing through this column of water, or null. */
+    public static Site cross(Ground g, int cx, int cz) {
+        Site best = null;
+        for (boolean ax : new boolean[]{true, false}) {
+            if (g.at(cx, cz) > WATER) {
+                return null;
+            }
+            int a = 0, b = 0;
+            while (a < 22 && at(g, cx, cz, ax, -a, 0) <= WATER) {
+                a++;
+            }
+            while (b < 22 && at(g, cx, cz, ax, b, 0) <= WATER) {
+                b++;
+            }
+            int w = a + b - 1;
+            if (a >= 22 || b >= 22 || w < 5 || w > 20) {
+                continue;
+            }
+            // its ends, four blocks on firm ground on each side (two at the widest)
+            int in = w > 16 ? 3 : 4;
+            int s = -a - in + 1, e = b + in - 1;
+            int y0 = at(g, cx, cz, ax, s, 0), y1 = at(g, cx, cz, ax, e, 0);
+            boolean ok = y0 > WATER && y1 > WATER && Math.max(y0, y1) <= 71 && Math.abs(y0 - y1) <= 4;
+            for (int d = -3; ok && d <= 3; d += 3) {
+                // (the banks run on to both sides, and the approach is no cliff)
+                int p = at(g, cx, cz, ax, s, d), q = at(g, cx, cz, ax, e, d), p2 = at(g, cx, cz, ax, s - 3, d), q2 = at(g, cx, cz, ax, e + 3, d);
+                ok = p > WATER && q > WATER && Math.abs(p - y0) <= 2 && Math.abs(q - y1) <= 2 && Math.abs(p2 - y0) <= 3 && Math.abs(q2 - y1) <= 3 && p2 > WATER && q2 > WATER;
+            }
+            if (!ok) {
+                continue;
+            }
+            Site t = new Site(ax ? cx + s : cx, ax ? cz : cz + s, ax, e - s + 1, y0, y1);
+            if (best == null || t.length + 2 * Math.abs(y0 - y1) < best.length + 2 * Math.abs(best.y0 - best.y1)) {
+                best = t;
+            }
+        }
+        return best;
+    }
+
+    private static int at(Ground g, int cx, int cz, boolean ax, int k, int side) {
+        return g.at(ax ? cx + k : cx + side, ax ? cz + side : cz + k);
+    }
+
+    /** The crossings around a place, the nearest first (thread-safe with the generator's own heights). */
+    public static List<Site> seek(Ground raw, int x0, int z0, int from, int to, int max) {
+        Map<Long, Integer> seen = new HashMap<>();
+        Ground g = (x, z) -> seen.computeIfAbsent(((long) x << 32) ^ (z & 0xFFFFFFFFL), k -> raw.at(x, z));
+        List<Site> out = new ArrayList<>();
+        for (int r = from; r <= to && out.size() < max; r += 12) {
+            int n = Math.max(8, (int) (2 * Math.PI * r / 12));
+            for (int i = 0; i < n && out.size() < max; i++) {
+                double a = i * 2 * Math.PI / n;
+                int x = x0 + (int) Math.round(Math.cos(a) * r), z = z0 + (int) Math.round(Math.sin(a) * r);
+                Site s = g.at(x, z) <= WATER ? cross(g, x, z) : null;
+                if (s != null && out.stream().noneMatch(o -> o.middle().distSqr(s.middle()) < 40 * 40)) {
+                    out.add(s);
+                }
+            }
+        }
+        return out;
+    }
+
+    // ------------------------------------------------------------------ its shape
+
+    /** Height of the way over the ground's zero at step i, by halves: never more than half a block a step. */
+    static double height(Site s, int i) {
+        double t = i / (double) (s.length - 1), slope = Math.abs(s.y1 - s.y0) / (double) (s.length - 1);
+        double rise = Mth.clamp((0.5 - slope) * (s.length - 1) / 4.0, 0, 3.0);
+        // (as high as a boat needs over the water)
+        double h = Mth.lerp(t, s.y0, s.y1) + rise * 4 * t * (1 - t);
+        return Math.round(h * 2) / 2.0;
+    }
+
+    private static BlockState val(String id) {
+        Block b = ForgeRegistries.BLOCKS.getValue(BehemothMoon.id("val_" + id));
+        return b == null ? Blocks.STONE.defaultBlockState() : b.defaultBlockState();
+    }
+
+    private static BlockState facing(BlockState s, Direction d) {
+        return s.hasProperty(BlockStateProperties.HORIZONTAL_FACING) ? s.setValue(BlockStateProperties.HORIZONTAL_FACING, d) : s;
+    }
+
+    /** What a bridge may take the place of: water, air, plants, trees, the ground itself. */
+    private static boolean wild(BlockState s) {
+        return s.isAir() || !s.getFluidState().isEmpty() || s.canBeReplaced() || s.is(BlockTags.LEAVES) || s.is(BlockTags.LOGS) || s.is(BlockTags.FLOWERS) || s.getCollisionShape(net.minecraft.world.level.EmptyBlockGetter.INSTANCE, BlockPos.ZERO).isEmpty();
+    }
+
+    /** Nobody has built there (a live world). */
+    public static boolean free(LevelAccessor l, Site s) {
+        for (int i = 0; i < s.length; i++) {
+            int h = (int) Math.floor(height(s, i));
+            for (int d = -3; d <= 3; d++) {
+                BlockPos c = new BlockPos(s.alongX ? s.x + i : s.x + d, h, s.alongX ? s.z + d : s.z + i);
+                for (int y = 1; y <= 5; y++) {
+                    BlockState b = l.getBlockState(c.above(y));
+                    if (!wild(b) || l.getBlockEntity(c.above(y)) != null) {
+                        return false;
+                    }
+                }
+            }
+        }
+        return true;
+    }
+
+    /** Builds it. Side 0 is the middle of the way. */
+    public static void build(LevelAccessor l, Site s, Ground g) {
+        BlockState brick = val("brique"), deck = val("pave"), slab = val("pierre_dalle"), band = val("liseret_jade"), ring = val("appareil"), post = val("socle"), lamp = val("lampe_sel"), rose = val("rosace");
+        Direction ax = s.alongX ? Direction.EAST : Direction.SOUTH;
+        BlockState line = facing(val("lisere"), ax), rail = facing(val("balustre"), s.alongX ? Direction.SOUTH : Direction.EAST);
+        int n = s.length, hw = n >= 20 ? 3 : 2;
+        // the water between its banks
+        int a = 0, b = n - 1;
+        while (a < n && ground(g, s, a, 0) > WATER) {
+            a++;
+        }
+        while (b > a && ground(g, s, b, 0) > WATER) {
+            b--;
+        }
+        int w = b - a + 1, bays = w >= 13 ? 2 : 1;
+        double span = (w - (bays - 1) * 2) / (double) bays;
+        for (int i = 0; i < n; i++) {
+            double h = height(s, i);
+            int top = (int) Math.floor(h), full = (int) Math.ceil(h);
+            // the arch over this step: its lowest stone
+            double under = -1000;
+            boolean pier = true;
+            for (int k = 0; k < bays; k++) {
+                double c = a + span / 2 - 0.5 + k * (span + 2), r = span / 2 + 0.01;
+                if (Math.abs(i - c) <= r) {
+                    double crown = height(s, (int) Math.round(c)) - 1.5, q = (i - c) / r;
+                    under = WATER + Math.max(0.4, crown - WATER) * Math.sqrt(Math.max(0, 1 - q * q));
+                    pier = false;
+                }
+            }
+            for (int d = -hw; d <= hw; d++) {
+                int bed = ground(g, s, i, d);
+                boolean edge = Math.abs(d) == hw;
+                BlockPos c = new BlockPos(s.alongX ? s.x + i : s.x + d, 0, s.alongX ? s.z + d : s.z + i);
+                int low = pier ? Math.min(bed - (bed <= WATER ? 1 : 0), top - 1) : Math.max((int) Math.ceil(under), Math.min(bed, top - 1));
+                if (pier && bed > top) {
+                    low = top - 1;
+                }
+                for (int y = low; y < top; y++) {
+                    boolean arch = !pier && edge && y == low;
+                    l.setBlock(c.atY(y), arch ? ring : edge && y == full - 1 ? band : brick, 2);
+                }
+                // the way
+                if (edge) {
+                    l.setBlock(c.atY(full - 1), band, 2);
+                    boolean end = i == 0 || i == n - 1 || i == n / 2 && n >= 16;
+                    l.setBlock(c.atY(full), end ? post : rail, 2);
+                    if (end) {
+                        l.setBlock(c.atY(full + 1), lamp, 2);
+                    }
+                } else {
+                    l.setBlock(c.atY(top - 1), d == 0 ? i == n / 2 ? rose : line : deck, 2);
+                    if (h > top) {
+                        l.setBlock(c.atY(top), slab, 2);
+                    }
+                }
+                // free above
+                for (int y = (edge ? full + (i == 0 || i == n - 1 || i == n / 2 && n >= 16 ? 2 : 1) : h > top ? top + 1 : top); y <= top + 5; y++) {
+                    if (!l.getBlockState(c.atY(y)).isAir()) {
+                        l.setBlock(c.atY(y), Blocks.AIR.defaultBlockState(), 2);
+                    }
+                }
+            }
+        }
+        // the first steps on each bank
+        for (int k = 1; k <= 3; k++) {
+            for (int e = 0; e < 2; e++) {
+                int i = e == 0 ? -k : n - 1 + k;
+                for (int d = -hw + 1; d < hw; d++) {
+                    if (k == 3 && (d + e & 1) == 0) {
+                        continue;
+                    }
+                    int y = ground(g, s, i, d), y0 = e == 0 ? s.y0 : s.y1;
+                    BlockPos c = new BlockPos(s.alongX ? s.x + i : s.x + d, y - 1, s.alongX ? s.z + d : s.z + i);
+                    if (y > WATER && Math.abs(y - y0) <= 1 && l.getBlockState(c).isSolidRender(l, c)) {
+                        l.setBlock(c, deck, 2);
+                        if (!l.getBlockState(c.above()).isAir() && wild(l.getBlockState(c.above()))) {
+                            l.setBlock(c.above(), Blocks.AIR.defaultBlockState(), 2);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private static int ground(Ground g, Site s, int i, int d) {
+        return g.at(s.alongX ? s.x + i : s.x + d, s.alongX ? s.z + d : s.z + i);
+    }
+
+    /** The ground of a live world, under its plants and trees. */
+    public static Ground live(LevelAccessor l) {
+        return (x, z) -> {
+            BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos(x, l.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z) - 1, z);
+            while (p.getY() > l.getMinBuildHeight() && wild(l.getBlockState(p))) {
+                p.move(Direction.DOWN);
+            }
+            return p.getY() + 1;
+        };
+    }
+
+    // ------------------------------------------------------------------ known bridges
+
+    private static final ConcurrentLinkedQueue<Site> NEW = new ConcurrentLinkedQueue<>();
+
+    /** The bridges of Behemoon, by the hand of the world or of the quest. */
+    public static final class Ponts extends SavedData {
+        public final List<Site> all = new ArrayList<>();
+
+        public static Ponts of(ServerLevel l) {
+            Ponts p = l.getDataStorage().computeIfAbsent(Ponts::load, Ponts::new, "behemothmoon_ponts");
+            for (Site s; (s = NEW.poll()) != null; ) {
+                p.add(s);
+            }
+            return p;
+        }
+
+        public void add(Site s) {
+            if (!all.contains(s)) {
+                all.add(s);
+                setDirty();
+            }
+        }
+
+        static Ponts load(CompoundTag t) {
+            Ponts p = new Ponts();
+            ListTag l = t.getList("Ponts", 10);
+            for (int i = 0; i < l.size(); i++) {
+                Site s = Site.load(l.getCompound(i));
+                if (s != null) {
+                    p.all.add(s);
+                }
+            }
+            return p;
+        }
+
+        @Override
+        public CompoundTag save(CompoundTag t) {
+            ListTag l = new ListTag();
+            all.forEach(s -> l.add(s.save()));
+            t.put("Ponts", l);
+            return t;
+        }
+    }
+
+    /** Here and there on the rivers of new lands. */
+    public static final class Trait extends Feature<NoneFeatureConfiguration> {
+        public Trait() {
+            super(NoneFeatureConfiguration.CODEC);
+        }
+
+        @Override
+        public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> c) {
+            WorldGenLevel l = c.level();
+            int cx = (c.origin().getX() & ~15) + 8, cz = (c.origin().getZ() & ~15) + 8;
+            Map<Long, Integer> seen = new HashMap<>();
+            Ground g = (x, z) -> Math.abs(x - cx) > 23 || Math.abs(z - cz) > 23 ? 200
+                    : seen.computeIfAbsent(((long) x << 32) ^ (z & 0xFFFFFFFFL), k -> l.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, x, z));
+            Site best = null;
+            for (int dx = -4; dx <= 4; dx += 4) {
+                for (int dz = -4; dz <= 4; dz += 4) {
+                    Site s = cross(g, cx + dx, cz + dz);
+                    if (s != null && s.length <= 30 && inside(s, cx, cz) && (best == null || s.length < best.length)) {
+                        best = s;
+                    }
+                }
+            }
+            if (best == null) {
+                return false;
+            }
+            build(l, best, g);
+            NEW.add(best);
+            return true;
+        }
+
+        private static boolean inside(Site s, int cx, int cz) {
+            int e = s.length - 1 + 3;
+            int x0 = s.alongX ? s.x - 3 : s.x - 3, x1 = s.alongX ? s.x + e : s.x + 3, z0 = s.alongX ? s.z - 3 : s.z - 3, z1 = s.alongX ? s.z + 3 : s.z + e;
+            return x0 >= cx - 23 && z0 >= cz - 23 && x1 <= cx + 22 && z1 <= cz + 22;
+        }
+    }
+}

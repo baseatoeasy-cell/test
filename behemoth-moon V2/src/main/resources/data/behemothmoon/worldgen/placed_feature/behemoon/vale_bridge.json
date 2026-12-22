@@ -1,0 +1,9 @@
+{
+  "feature": "behemothmoon:behemoon/vale_bridge",
+  "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 10
+    }
+  ]
+}

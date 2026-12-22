@@ -72,6 +72,12 @@
   "si": "public"
  },
  {
+  "id": "eclaireuse",
+  "chapitre": "Mon histoire",
+  "renvoi": "legion",
+  "si": "eclaireuse"
+ },
+ {
   "id": "familles",
   "chapitre": "Mon histoire",
   "renvoi": "graines",

@@ -1,8 +1,6 @@
 package dev.behemothmoon.aelthir;
 
-import java.util.Objects;
 import java.util.Optional;
-import java.util.function.Predicate;
 import java.util.function.Supplier;
 
 import net.minecraft.core.BlockPos;
@@ -53,7 +51,6 @@ public final class MiroirAelthir extends HorizontalDirectionalBlock {
     private static final VoxelShape BAS_X = Shapes.or(box(2,0,0,14,4,16),box(4,4,0,12,16,16));
     private static final VoxelShape HAUT = Shapes.or(box(0,0,4,16,12,12),box(4,12,5,12,16,11));
     private static final VoxelShape HAUT_X = Shapes.or(box(4,0,0,12,12,16),box(5,12,4,11,16,12));
-    private static Predicate<ServerPlayer> rencontre = p -> false;
     private static SimpleChannel canal;
 
     private static RegistryObject<SoundEvent> son(String nom) {
@@ -61,32 +58,62 @@ public final class MiroirAelthir extends HorizontalDirectionalBlock {
         return SONS.register(k, () -> SoundEvent.createVariableRangeEvent(new ResourceLocation(MOD, k)));
     }
 
-    /** Le prédicat lit uniquement l'événement de rencontre physique déjà validé côté serveur. */
-    public static void register(IEventBus bus, Predicate<ServerPlayer> aRencontreAelthir) {
+    /**
+     * v2.36.0 - whoever has a mirror may speak to Aelthir at once (Alexandre, 22/12: no command, a menu). What this player has
+     * lived opens more questions: bit 0 already spoken, 1 the scout, 2 and 3 the two arms, 4 the Chief, 5 Thalven.
+     */
+    private static int vecu(ServerPlayer p) {
+        var f = dev.behemothmoon.val.Causerie.faits(p);
+        int m = f.getBoolean("aelthir") ? 1 : 0;
+        if (f.getInt("eclaireuse") >= 3) m |= 2;
+        String[] hauts = {"korvath", "ysmera", "chef_des_legions"};
+        for (int i=0;i<3;i++) {
+            var a = p.server.getAdvancements().getAdvancement(new ResourceLocation(MOD, hauts[i]));
+            if (a != null && p.getAdvancements().getOrStartProgress(a).isDone()) m |= 4<<i;
+        }
+        if (f.getBoolean("thalven")) m |= 32;
+        return m;
+    }
+
+    public static void register(IEventBus bus) {
         if (canal != null) throw new IllegalStateException("Miroir déjà inscrit");
-        rencontre = Objects.requireNonNull(aRencontreAelthir);
         BLOCS.register(bus);
         OBJETS.register(bus);
         SONS.register(bus);
         bus.addListener(MiroirAelthir::onglet);
         canal = NetworkRegistry.newSimpleChannel(new ResourceLocation(MOD, ID),
-                () -> "1", "1"::equals, "1"::equals);
+                () -> "2", "2"::equals, "2"::equals);
         canal.registerMessage(0, Ouverture.class, Ouverture::ecrire, Ouverture::lire, Ouverture::recevoir,
                 Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        canal.registerMessage(1, Parler.class, (m,b) -> b.writeBlockPos(m.pos), b -> new Parler(b.readBlockPos()), Parler::recevoir,
+                Optional.of(NetworkDirection.PLAY_TO_SERVER));
     }
+    /** The player calls Aelthir: from then on they have met (the Keeper's page, the first words). */
+    private record Parler(BlockPos pos) {
+        static void recevoir(Parler m, Supplier<NetworkEvent.Context> context) {
+            NetworkEvent.Context c = context.get();
+            c.enqueueWork(() -> {
+                ServerPlayer p = c.getSender();
+                if (p != null && p.distanceToSqr(m.pos.getCenter()) < 100 && p.level().isLoaded(m.pos) && p.level().getBlockState(m.pos).is(BLOC.get()))
+                    dev.behemothmoon.val.Causerie.faits(p).putBoolean("aelthir", true);
+            });
+            c.setPacketHandled(true);
+        }
+    }
+    static void parler(BlockPos pos) { canal.sendToServer(new Parler(pos)); }
     private static void onglet(BuildCreativeModeTabContentsEvent e) {
         if (e.getTabKey().equals(CreativeModeTabs.FUNCTIONAL_BLOCKS)) e.accept(OBJET.get());
     }
-    private record Ouverture(BlockPos pos, boolean connu) {
+    private record Ouverture(BlockPos pos, int vecu) {
         static void ecrire(Ouverture msg, FriendlyByteBuf b) {
             b.writeBlockPos(msg.pos);
-            b.writeBoolean(msg.connu);
+            b.writeByte(msg.vecu);
         }
-        static Ouverture lire(FriendlyByteBuf b) { return new Ouverture(b.readBlockPos(), b.readBoolean()); }
+        static Ouverture lire(FriendlyByteBuf b) { return new Ouverture(b.readBlockPos(), b.readByte()); }
         static void recevoir(Ouverture m, Supplier<NetworkEvent.Context> context) {
             NetworkEvent.Context c = context.get();
             c.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
-                    () -> () -> MiroirEcran.ouvrir(m.pos, m.connu)));
+                    () -> () -> MiroirEcran.ouvrir(m.pos, m.vecu)));
             c.setPacketHandled(true);
         }
     }
@@ -152,7 +179,7 @@ public final class MiroirAelthir extends HorizontalDirectionalBlock {
                 monde.setBlock(bas, b.setValue(LIT,true), Block.UPDATE_ALL);
                 monde.scheduleTick(bas,this,120);
             }
-            canal.send(PacketDistributor.PLAYER.with(() -> sp), new Ouverture(bas, rencontre.test(sp)));
+            canal.send(PacketDistributor.PLAYER.with(() -> sp), new Ouverture(bas, vecu(sp)));
         }
         return InteractionResult.sidedSuccess(l.isClientSide);
     }

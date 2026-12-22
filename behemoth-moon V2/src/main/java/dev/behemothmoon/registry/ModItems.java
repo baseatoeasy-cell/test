@@ -78,6 +78,13 @@ public final class ModItems {
 
     public static final RegistryObject<Item> BEHEMOTH_BLOCK = ITEMS.register("behemoth_block",
             () -> new BlockItem(ModBlocks.BEHEMOTH_BLOCK.get(), new Item.Properties().rarity(Rarity.RARE).fireResistant()));
+    /** v2.36.0 - the scout's lantern, put out, a shard of a scarlet blade in its glass (val/Eclaireuse). */
+    public static final RegistryObject<Item> LANTERNE_ETEINTE = ITEMS.register("lanterne_eteinte", () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON).fireResistant()) {
+        @Override
+        public void appendHoverText(net.minecraft.world.item.ItemStack s, net.minecraft.world.level.Level l, java.util.List<net.minecraft.network.chat.Component> t, net.minecraft.world.item.TooltipFlag f) {
+            t.add(net.minecraft.network.chat.Component.translatable("item.behemothmoon.lanterne_eteinte.tooltip").withStyle(net.minecraft.ChatFormatting.GRAY, net.minecraft.ChatFormatting.ITALIC));
+        }
+    });
     /** v2.36.0 - the vigil stones (block/VeilleBlock). */
     static {
         for (var v : new Object[][]{{"veille_de_korvath", 0}, {"veille_d_ysmera", 1}, {"veille_du_chef", 2}}) {
