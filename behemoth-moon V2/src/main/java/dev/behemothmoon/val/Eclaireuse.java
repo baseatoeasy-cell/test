@@ -62,6 +62,14 @@ public final class Eclaireuse {
         return Causerie.faits(p).getInt("eclaireuse");
     }
 
+    /** The bridges already standing are known before any new land is made. */
+    @SubscribeEvent
+    public static void onLoad(net.minecraftforge.event.level.LevelEvent.Load e) {
+        if (e.getLevel() instanceof ServerLevel l && l.dimension().equals(dev.behemothmoon.world.Behemoon.LEVEL)) {
+            PontDuVal.Ponts.of(l);
+        }
+    }
+
     // ------------------------------------------------------------------ the bridge
 
     /** The river is looked at as soon as he speaks of the bridge, away from the game's own thread. */
@@ -96,7 +104,7 @@ public final class Eclaireuse {
                 if (r != null) {
                     out.add(r);
                 }
-                if (out.size() >= 3 || ++tried > 16) {
+                if (out.size() >= 2 || ++tried > 16) {
                     break;
                 }
             }

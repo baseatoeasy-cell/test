@@ -290,6 +290,26 @@ public final class PontDuVal {
     // ------------------------------------------------------------------ known bridges
 
     private static final ConcurrentLinkedQueue<Site> NEW = new ConcurrentLinkedQueue<>();
+    /** Their middles, for the threads that make the land: two bridges of the world are never side by side. */
+    private static final Map<ServerLevel, java.util.Set<BlockPos>> MIDDLES = java.util.Collections.synchronizedMap(new java.util.WeakHashMap<>());
+    private static final int APART = 128;
+
+    private static java.util.Set<BlockPos> middles(ServerLevel l) {
+        return MIDDLES.computeIfAbsent(l, k -> java.util.concurrent.ConcurrentHashMap.newKeySet());
+    }
+
+    /** Takes the place, unless a bridge stands close by. */
+    private static boolean claim(ServerLevel l, BlockPos m) {
+        java.util.Set<BlockPos> all = middles(l);
+        synchronized (all) {
+            for (BlockPos o : all) {
+                if (o.distSqr(m) < APART * APART) {
+                    return false;
+                }
+            }
+            return all.add(m);
+        }
+    }
 
     /** The bridges of Behemoon, by the hand of the world or of the quest. */
     public static final class Ponts extends SavedData {
@@ -299,6 +319,10 @@ public final class PontDuVal {
             Ponts p = l.getDataStorage().computeIfAbsent(Ponts::load, Ponts::new, "behemothmoon_ponts");
             for (Site s; (s = NEW.poll()) != null; ) {
                 p.add(s);
+            }
+            java.util.Set<BlockPos> known = middles(l);
+            if (known.size() < p.all.size()) {
+                p.all.forEach(s -> known.add(s.middle()));
             }
             return p;
         }
@@ -353,7 +377,7 @@ public final class PontDuVal {
                     }
                 }
             }
-            if (best == null) {
+            if (best == null || !claim(l.getLevel(), best.middle())) {
                 return false;
             }
             build(l, best, g);

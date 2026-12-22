@@ -3862,7 +3862,7 @@ public final class SkyShots {
             long t = System.currentTimeMillis();
             dev.behemothmoon.network.BMNetwork.CHANNEL.sendToServer(new dev.behemothmoon.val.Causerie.Answer(q235c(0).getId(), "chemin"));
             log("q236 way asked");
-            return 80;
+            return 320;
         });
         STEPS.add(mc2 -> {
             log("q236 cap: " + CapHud.cap() + ", screen " + (mc2.screen instanceof CauserieScreen s ? s.page().title().getString() + " / " + s.page().words() : "none"));
