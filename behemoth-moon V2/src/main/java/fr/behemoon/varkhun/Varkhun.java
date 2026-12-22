@@ -83,6 +83,7 @@ public final class Varkhun extends PathfinderMob implements GeoEntity {
         entityData.define(MOTION,0);entityData.define(START,0L);entityData.define(GOAL,new Vector3f());entityData.define(BREATH,false);entityData.define(PREY,-1);
     }
     Act action(){return ACTS[entityData.get(MOTION)];}
+    public String doing(){return action().name();}
     boolean breathing(){return entityData.get(BREATH);}
     int time(){return (int)Math.max(0,Math.min(10000000L,level().getGameTime()-entityData.get(START)));}
     long started(){return entityData.get(START);}
