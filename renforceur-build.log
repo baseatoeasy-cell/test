@@ -1,0 +1,75 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.8/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :
+MixinGradle did not locate the diffplug APT plugin, skipping eclipse task configuration
+
+> Task :downloadMcpConfig
+> Task :extractSrg
+> Task :createMcpToSrg
+
+> Task :compileJava
+Note: SpongePowered MIXIN Annotation Processor Version=0.8.5 (MixinGradle Version=0.7.38)
+Note: Supported obfuscation types: ObfuscationServiceMCP supports [notch] ObfuscationServiceFG3 supports [searge]
+Note: Loading searge mappings from /home/runner/work/test/test/renforceur/build/createMcpToSrg/output.tsrg
+Note: Writing refmap to /home/runner/work/test/test/renforceur/build/tmp/compileJava/compileJava-refmap.json
+Note: Writing refmap to /home/runner/work/test/test/renforceur/build/tmp/compileJava/compileJava-refmap.json
+Note: Writing searge composite mappings to /home/runner/work/test/test/renforceur/build/tmp/compileJava/compileJava-mappings.tsrg
+Note: Writing refmap to /home/runner/work/test/test/renforceur/build/tmp/compileJava/compileJava-refmap.json
+Note: Writing refmap to /home/runner/work/test/test/renforceur/build/tmp/compileJava/compileJava-refmap.json
+Note: Writing searge composite mappings to /home/runner/work/test/test/renforceur/build/tmp/compileJava/compileJava-mappings.tsrg
+/home/runner/work/test/test/renforceur/src/main/java/dev/behemoon/renforceur/Reinforcement.java:28: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    public static final TagKey<Item> REINFORCEABLE = ItemTags.create(new ResourceLocation(Renforceur.MODID, "reinforceable"));
+                                                                     ^
+/home/runner/work/test/test/renforceur/src/main/java/dev/behemoon/renforceur/Reinforcement.java:30: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    public static final TagKey<Item> UNREINFORCEABLE = ItemTags.create(new ResourceLocation(Renforceur.MODID, "unreinforceable"));
+                                                                       ^
+/home/runner/work/test/test/renforceur/src/main/java/dev/behemoon/renforceur/ReinforceTrigger.java:18: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    static final ResourceLocation ID = new ResourceLocation(Renforceur.MODID, "reinforce");
+                                       ^
+/home/runner/work/test/test/renforceur/src/main/java/dev/behemoon/renforceur/Renforceur.java:69: warning: [removal] get() in FMLJavaModLoadingContext has been deprecated and marked for removal
+        IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
+                                                   ^
+/home/runner/work/test/test/renforceur/src/main/java/dev/behemoon/renforceur/Renforceur.java:77: warning: [removal] get() in ModLoadingContext has been deprecated and marked for removal
+        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, RenforceurConfig.SPEC);
+                         ^
+/home/runner/work/test/test/renforceur/src/main/java/dev/behemoon/renforceur/Renforceur.java:82: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(new ResourceLocation(MODID, name)));
+                                                                               ^
+/home/runner/work/test/test/renforceur/src/main/java/dev/behemoon/renforceur/client/ReinforcerScreen.java:17: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    private static final ResourceLocation BG = new ResourceLocation(Renforceur.MODID, "textures/gui/reinforcer.png");
+                                               ^
+/home/runner/work/test/test/renforceur/src/main/java/dev/behemoon/renforceur/client/ReinforcerRenderer.java:21: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    public static final ResourceLocation CORE_MODEL = new ResourceLocation(Renforceur.MODID, "block/reinforcer_core");
+                                                      ^
+Note: /home/runner/work/test/test/renforceur/src/main/java/dev/behemoon/renforceur/ReinforcerMenu.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+8 warnings
+
+> Task :addMixinsToJar
+> Task :processResources
+> Task :classes
+> Task :jar
+> Task :configureReobfTaskForReobfJar
+> Task :reobfJar
+> Task :configureReobfTaskForReobfJarJar
+> Task :addMixinsToJarJar
+> Task :jarJar SKIPPED
+> Task :reobfJarJar SKIPPED
+> Task :assemble
+> Task :compileTestJava NO-SOURCE
+> Task :processTestResources NO-SOURCE
+> Task :testClasses UP-TO-DATE
+> Task :test NO-SOURCE
+> Task :check UP-TO-DATE
+> Task :build
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797938513828.json
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.8/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 17s
+11 actionable tasks: 11 executed
