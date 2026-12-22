@@ -2452,6 +2452,10 @@ public final class SkyShots {
             works236(server, x, y, z, clear);
         } else if (part.equals("q236c")) {
             lord236(server, x, y, z, clear);
+        } else if (part.equals("q236d")) {
+            fallen236(server, x, y, z, clear);
+        } else if (part.equals("q236e")) {
+            stopover236(server, x, y, z, clear);
         } else {
             varkhun235(server, x, y, z, clear);
         }
@@ -3172,6 +3176,478 @@ public final class SkyShots {
             });
             return 5;
         });
+        clear.run();
+    }
+
+    // ---- Thalven
+
+    private static final BlockPos[] SANCT = new BlockPos[1];
+
+    /** D. his sanctuary as the world makes it, his sleep, the three phases there, each technique, his release and his gift. */
+    private static void fallen236(MinecraftServer server, int x, int y, int z, Runnable clear) {
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                var l = server.getLevel(Behemoon.LEVEL);
+                long t0 = System.nanoTime();
+                BlockPos from = new BlockPos(x, y, z), at = dev.behemothmoon.thalven.Sanctuaires.pres(l, from, 8000);
+                log("q236 sanctuary: " + at + (at == null ? "" : String.format(", %.0f blocks away", Math.sqrt(at.distSqr(from)))) + String.format(", found in %.0f ms", (System.nanoTime() - t0) / 1.0E6));
+                SANCT[0] = at;
+                if (at != null) {
+                    sp(server).setInvulnerable(true);
+                    look(server, new Vec3(at.getX() + 14.5, at.getY() + 9, at.getZ() + 44.5), new Vec3(at.getX() + 0.5, at.getY() + 1, at.getZ() + 19.5));
+                }
+            });
+            return 700;
+        });
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                var l = server.getLevel(Behemoon.LEVEL);
+                BlockPos at = SANCT[0], stone = null;
+                int chests = 0, looted = 0;
+                for (BlockPos q : BlockPos.betweenClosed(at.offset(-18, -64, -18), at.offset(18, 4, 24))) {
+                    var st = l.getBlockState(q);
+                    if (st.is(dev.behemothmoon.registry.ModBlocks.VEILLE_THALVEN.get())) {
+                        stone = q.immutable();
+                    }
+                    if (l.getBlockEntity(q) instanceof net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity e) {
+                        chests++;
+                        looted += e.saveWithoutMetadata().contains("LootTable") ? 1 : 0;
+                    }
+                }
+                log("q236 natural sanctuary at " + at + ": stone " + stone + ", chests " + chests + " (loot " + looted + ")");
+                if (stone == null) {
+                    BlockPos f = new BlockPos(at.getX(), Mth.clamp(at.getY() - 30, 0, 36), at.getZ());
+                    dev.behemothmoon.worldgen.SanctuaireTrait.batir(l, f, net.minecraft.util.RandomSource.create(5));
+                    log("q236 built by hand");
+                    stone = f;
+                }
+                SANCT[0] = stone;
+                int top = l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, stone.getX(), stone.getZ() + 19);
+                look(server, new Vec3(stone.getX() + 9.5, top + 5, stone.getZ() + 31.5), new Vec3(stone.getX() + 0.5, top + 1, stone.getZ() + 19.5));
+            });
+            return 80;
+        });
+        STEPS.add(mc2 -> shot(mc2, "scarlet_q236_sanctuaire_surface"));
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> look(server, new Vec3(SANCT[0].getX() + 2.5, SANCT[0].getY() + 1.2, SANCT[0].getZ() + 13.5), new Vec3(SANCT[0].getX() + 0.5, SANCT[0].getY() + 3, SANCT[0].getZ() + 0.5)));
+            return 140;
+        });
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                var l = server.getLevel(Behemoon.LEVEL);
+                home236 = Vec3.atBottomCenterOf(SANCT[0].above());
+                for (var d : l.getEntitiesOfClass(dev.behemothmoon.creature.Thalven.class, new net.minecraft.world.phys.AABB(SANCT[0]).inflate(14))) {
+                    q235[0] = d;
+                    log("q236 asleep: thalven " + d.clip() + " at " + d.position() + ", mode " + d.mode() + ", hp " + d.getHealth() + ", light " + l.getMaxLocalRawBrightness(d.blockPosition().above()));
+                }
+            });
+            return 5;
+        });
+        STEPS.add(mc2 -> shot(mc2, "scarlet_q236_thalven_sommeil"));
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> look(server, home236.add(-7, 1.5, 9), home236.add(0, 2, 0)));
+            return 20;
+        });
+        STEPS.add(mc2 -> shot(mc2, "scarlet_q236_thalven_sommeil_2"));
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                fighter(server);
+                look(server, home236.add(2, 0.1, 7.6), home236.add(0, 2, 0));
+            });
+            return 1;
+        });
+        when("thalven_eveil", () -> at(0, "thalven.eveil", 1.0), 160);
+        STEPS.add(mc2 -> 50);
+        for (int ph = 0; ph < 3; ph++) {
+            final int pp = ph;
+            if (ph > 0) {
+                STEPS.add(mc2 -> {
+                    server.executeBlocking(() -> {
+                        q235c(0).setHealth(q235c(0).getMaxHealth() * (pp == 1 ? 0.55F : 0.27F));
+                        view(server, q235c(0), 9, 25, 0.1, 2);
+                    });
+                    return 1;
+                });
+                when("thalven_phase_" + (ph + 1), () -> at(0, pp == 1 ? "thalven.resonance" : "thalven.eclipse", 0.95), 200);
+                STEPS.add(mc2 -> 30);
+            }
+            for (int k = 0; k < 8; k++) {
+                final int kk = k;
+                STEPS.add(mc2 -> {
+                    sp(server).setHealth(20);
+                    server.executeBlocking(() -> {
+                        double r = kk % 3 == 0 ? 10.5 : kk % 3 == 1 ? 5 : 8, a = Math.toRadians(47 * kk + 30 * pp);
+                        look(server, home236.add(Math.sin(a) * r, 0.1, Math.cos(a) * r), q235c(0).position().add(0, 2, 0));
+                    });
+                    return 26;
+                });
+                if (k % 3 == 1) {
+                    STEPS.add(mc2 -> shot(mc2, "scarlet_q236_thalven_p" + (pp + 1) + "_" + kk));
+                }
+                STEPS.add(mc2 -> {
+                    server.executeBlocking(() -> log("q236 " + moves236(server.getLevel(Behemoon.LEVEL)) + String.format("tester at %.1f, drawn %d", q235c(0).distanceTo(sp(server)), dev.behemothmoon.client.fx.EclipseDeThalven.drawn())));
+                    return 18;
+                });
+            }
+        }
+        Object[][] m = {{"balayage", 7.0, 40, .50}, {"remontee", 7.0, 50, .62}, {"faille", 9.0, 50, .84}, {"bond", 10.0, 35, 1.10}, {"geodes", 9.0, 30, 1.20}, {"rappel", 10.0, 20, 1.05}, {"egide", 7.0, 25, .55},
+                {"croissant", 9.0, 40, .90}, {"croissant", 9.0, 40, 1.55}, {"constellation", 9.0, 35, 1.20}, {"charge", 10.0, 40, .72}, {"onde", 10.5, 15, 1.75}, {"onde", 10.5, 15, 3.10}};
+        for (int i = 0; i < m.length; i++) {
+            move236(server, (String) m[i][0], (double) m[i][1], (int) m[i][2], (double) m[i][3], "thalven_" + m[i][0] + (i > 0 && m[i][0].equals(m[i - 1][0]) ? "_2" : ""));
+        }
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                var d = (dev.behemothmoon.creature.Duel) q235[0];
+                d.teleportTo(home236.x, home236.y, home236.z);
+                view(server, d, 7, 25, 0.1, 2);
+                d.hurt(server.getLevel(Behemoon.LEVEL).damageSources().playerAttack(sp(server)), 100000);
+            });
+            return 1;
+        });
+        for (int i = 0; i < 5; i++) {
+            final double t = new double[]{0.9, 2.1, 3.3, 4.6, 6.0}[i];
+            when("thalven_liberation_" + i, () -> q235c(0) == null || q235c(0).isRemoved() || at(0, "thalven.liberation", t), 160);
+        }
+        STEPS.add(mc2 -> 120);
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                var l = server.getLevel(Behemoon.LEVEL);
+                var box = new net.minecraft.world.phys.AABB(BlockPos.containing(home236)).inflate(14);
+                for (var v : l.getEntitiesOfClass(dev.behemothmoon.creature.VoyageurLibere.class, box)) {
+                    q235[1] = v;
+                }
+                log("q236 freed: traveller " + (q235[1] == null ? "missing" : q235c(1).clip() + " at " + q235c(1).position()) + ", loot " + l.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, box).stream().map(i -> i.getItem().toString()).toList()
+                        + ", xp orbs " + l.getEntitiesOfClass(net.minecraft.world.entity.ExperienceOrb.class, box).stream().mapToInt(o -> o.getValue()).sum());
+                var ad = server.getAdvancements().getAdvancement(BehemothMoon.id("thalven"));
+                log("q236 advancement " + (ad == null ? "missing" : sp(server).getAdvancements().getOrStartProgress(ad).isDone()) + ", stone " + l.getBlockState(SANCT[0]));
+                if (q235[1] != null) {
+                    view(server, q235c(1), 3.2, 25, 0.1, 1.2);
+                }
+            });
+            return 30;
+        });
+        STEPS.add(mc2 -> shot(mc2, "scarlet_q236_voyageur"));
+        for (int i = 0; i < 4; i++) {
+            STEPS.add(mc2 -> {
+                server.executeBlocking(() -> {
+                    if (q235[1] != null) {
+                        log("q236 talk: " + q235c(1).mobInteract(sp(server), net.minecraft.world.InteractionHand.MAIN_HAND) + ", astrolabes " + sp(server).getInventory().countItem(dev.behemothmoon.thalven.Astrolabe.OBJET.get()));
+                    }
+                });
+                return 50;
+            });
+        }
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerPlayer p = sp(server);
+                p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(dev.behemothmoon.thalven.Astrolabe.OBJET.get()));
+                p.setShiftKeyDown(true);
+                p.gameMode.useItem(p, p.level(), p.getMainHandItem(), net.minecraft.world.InteractionHand.MAIN_HAND);
+                p.setShiftKeyDown(false);
+                BlockPos top = SANCT[0].offset(30, 0, 40);
+                look(server, new Vec3(top.getX() + 0.5, p.level().getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, top.getX(), top.getZ()) + 1, top.getZ() + 0.5), Vec3.atCenterOf(SANCT[0]).add(0, 40, 0));
+            });
+            mc2.options.hideGui = false;
+            return 60;
+        });
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerPlayer p = sp(server);
+                p.getCooldowns().removeCooldown(p.getMainHandItem().getItem());
+                p.gameMode.useItem(p, p.level(), p.getMainHandItem(), net.minecraft.world.InteractionHand.MAIN_HAND);
+                log("q236 astrolabe: " + p.getMainHandItem().getTag() + ", effects " + p.getActiveEffects().stream().map(e -> e.getEffect().getDescriptionId() + " " + e.getDuration()).toList());
+            });
+            return 30;
+        });
+        STEPS.add(mc2 -> {
+            log("q236 cap: " + CapHud.cap());
+            return shot(mc2, "scarlet_q236_astrolabe");
+        });
+        STEPS.add(mc2 -> {
+            mc2.options.hideGui = true;
+            server.executeBlocking(() -> look(server, new Vec3(x + 0.5, y + 1, z + 12.5), new Vec3(x + 0.5, y + 1, z + 0.5)));
+            return 100;
+        });
+        clear.run();
+    }
+
+    // ---- the People of the Crescent
+
+    private static net.minecraft.world.entity.npc.Villager v236(int i) {
+        return q235[i] instanceof net.minecraft.world.entity.npc.Villager v ? v : null;
+    }
+
+    private static void counter236(MinecraftServer server, int i, String name, int[] tabs, String press) {
+        STEPS.add(mc2 -> {
+            keepScreen = true;
+            server.executeBlocking(() -> {
+                var v = v236(i);
+                if (v != null) {
+                    v.setNoAi(true);
+                    view(server, v, 2.4, 0, 0.1, 1.2);
+                }
+            });
+            return 25;
+        });
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                if (v236(i) != null) {
+                    log("q236 counter " + name + ": " + v236(i).mobInteract(sp(server), net.minecraft.world.InteractionHand.MAIN_HAND) + ", offers " + v236(i).getOffers().size() + ", level " + v236(i).getVillagerData().getLevel());
+                }
+            });
+            return 25;
+        });
+        for (int t : tabs) {
+            STEPS.add(mc2 -> {
+                if (mc2.screen instanceof dev.behemothmoon.croissant.ComptoirEscale c) {
+                    c.onglet(t);
+                }
+                return 12;
+            });
+            STEPS.add(mc2 -> {
+                var e = dev.behemothmoon.croissant.ComptoirEscale.etat();
+                log("q236 screen " + name + " tab " + t + ": " + (mc2.screen == null ? "none" : mc2.screen.getClass().getSimpleName()) + (e == null ? ", no state" : ", note \"" + e.note().getString() + "\", grand " + e.grand() + ", "
+                        + e.lignes().stream().filter(l -> l.onglet() == t).map(l -> l.id() + (l.possible() ? "+" : "-")).toList()));
+                return shot(mc2, "scarlet_q236_comptoir_" + name + "_" + t);
+            });
+        }
+        if (press != null) {
+            STEPS.add(mc2 -> {
+                if (mc2.screen instanceof dev.behemothmoon.croissant.ComptoirEscale c) {
+                    c.presser(press);
+                }
+                return 40;
+            });
+            STEPS.add(mc2 -> {
+                var e = dev.behemothmoon.croissant.ComptoirEscale.etat();
+                log("q236 pressed " + press + ": " + (e == null ? "no state" : e.note().getString()) + ", cap " + CapHud.cap());
+                return shot(mc2, "scarlet_q236_comptoir_" + name + "_fait");
+            });
+        }
+        STEPS.add(mc2 -> {
+            keepScreen = false;
+            mc2.setScreen(null);
+            server.executeBlocking(() -> {
+                sp(server).closeContainer();
+                if (v236(i) != null) {
+                    v236(i).setNoAi(false);
+                }
+            });
+            return 10;
+        });
+    }
+
+    private static void posts236(MinecraftServer server, String id, int px, int py, int pz) {
+        var l = server.getLevel(Behemoon.LEVEL);
+        var st = dev.behemothmoon.croissant.EscalePostes.bloc(id).defaultBlockState();
+        for (var pr : st.getProperties()) {
+            if (pr instanceof net.minecraft.world.level.block.state.properties.DirectionProperty d) {
+                st = st.setValue(d, net.minecraft.core.Direction.SOUTH);
+            }
+        }
+        BlockPos at = new BlockPos(px, py, pz);
+        l.setBlock(at, st, 3);
+        st.getBlock().setPlacedBy(l, at, st, sp(server), net.minecraft.world.item.ItemStack.EMPTY);
+    }
+
+    /** E. the People of the Crescent: the egg, the posts taken, the trades and the counters, gestures, sleep, a birth, the Grand Masters. */
+    private static void stopover236(MinecraftServer server, int x, int y, int z, Runnable clear) {
+        STEPS.add(mc2 -> setTime(mc2, BASE_DAY + 2000));
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                var l = server.getLevel(Behemoon.LEVEL);
+                ServerPlayer p = sp(server);
+                look(server, new Vec3(x + 0.5, y, z + 9.5), new Vec3(x + 0.5, y + 1, z + 0.5));
+                String[] ids = {"table_des_cartes", "marmite_des_escales", "table_du_voilier", "etendoir_du_croissant", "treuil_du_croissant", "table_des_ballots"};
+                for (int i = 0; i < 6; i++) {
+                    posts236(server, ids[i], x - 12 + 4 * i, y, z - 3);
+                }
+                p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(dev.behemothmoon.croissant.Escales.OEUF.get(), 16));
+                for (int i = 0; i < 4; i++) {
+                    BlockPos f = new BlockPos(x - 11 + 4 * i, y - 1, z);
+                    dev.behemothmoon.croissant.Escales.OEUF.get().useOn(new net.minecraft.world.item.context.UseOnContext(p, net.minecraft.world.InteractionHand.MAIN_HAND,
+                            new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(f).add(0, 0.5, 0), net.minecraft.core.Direction.UP, f, false)));
+                }
+                int i = 0;
+                for (var v : l.getEntitiesOfClass(net.minecraft.world.entity.npc.Villager.class, new net.minecraft.world.phys.AABB(new BlockPos(x, y, z)).inflate(20))) {
+                    if (i < 4) {
+                        q235[i++] = v;
+                    }
+                }
+                log("q236 crescent born: " + i);
+            });
+            return 30;
+        });
+        STEPS.add(mc2 -> shot(mc2, "scarlet_q236_croissant_postes"));
+        STEPS.add(mc2 -> 500);
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                java.util.Map<Object, Object> by = new java.util.HashMap<>();
+                for (int i = 0; i < 4; i++) {
+                    var v = v236(i);
+                    if (v != null) {
+                        var m = dev.behemothmoon.croissant.Escales.metier(v);
+                        by.put(m == null ? "none" + i : m, v);
+                        log(String.format("q236 crescent %d: outfit %d, trade %s, name \"%s\", height %.2f, at %s, gesture %s, activity %s", i, dev.behemothmoon.croissant.Escales.variante(v), m, v.getDisplayName().getString(), v.getBbHeight(),
+                                v.blockPosition().toShortString(), dev.behemothmoon.croissant.EscaleGestes.etat(v), v.getBrain().getActiveNonCoreActivity().orElse(null)));
+                    }
+                }
+                // (in order: cartographer, steward, sailmaker, the one without a trade)
+                int i = 0;
+                for (var m : dev.behemothmoon.croissant.Escales.Metier.values()) {
+                    q235[i++] = by.remove(m);
+                }
+                q235[3] = by.isEmpty() ? null : by.values().iterator().next();
+            });
+            return 5;
+        });
+        for (int i = 0; i < 4; i++) {
+            final int ii = i;
+            STEPS.add(mc2 -> {
+                if (v236(ii) != null) {
+                    view(server, v236(ii), 3.4, 28, 0.1, 1.1);
+                }
+                return 16;
+            });
+            STEPS.add(mc2 -> {
+                server.executeBlocking(() -> log("q236 villager " + ii + ": " + (v236(ii) == null ? "missing" : dev.behemothmoon.croissant.EscaleGestes.etat(v236(ii)))));
+                return shot(mc2, "scarlet_q236_croissant_" + ii);
+            });
+        }
+        // every gesture, asked of the first of them
+        String[] g = {"saluer", "donner", "charger", "sangler", "tracer", "observer", "viser", "suspendre", "mijoter", "servir", "coudre", "hisser", "guider"};
+        for (int k = 0; k < g.length; k++) {
+            final int kk = k;
+            STEPS.add(mc2 -> {
+                server.executeBlocking(() -> {
+                    var v = v236(kk % 3);
+                    if (v != null) {
+                        v.setNoAi(false);
+                        dev.behemothmoon.croissant.EscaleGestes.jouer(v, g[kk]);
+                        view(server, v, 2.9, 24, 0.1, 1.1);
+                    }
+                });
+                return 26;
+            });
+            STEPS.add(mc2 -> shot(mc2, "scarlet_q236_geste_" + g[kk]));
+        }
+        counter236(server, 0, "cartographe", new int[]{0, 1, 2}, "ecarlate");
+        counter236(server, 1, "intendante", new int[]{0, 1, 2}, "pain_des_embruns");
+        counter236(server, 2, "voilier", new int[]{0, 1, 2}, null);
+        // masters all three; the bundle; the last page open
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                var l = server.getLevel(Behemoon.LEVEL);
+                for (int i = 0; i < 3; i++) {
+                    if (v236(i) != null) {
+                        v236(i).setVillagerData(v236(i).getVillagerData().setLevel(5));
+                        v236(i).setVillagerXp(250);
+                        v236(i).setOffers(null);
+                    }
+                }
+                BlockPos t = new BlockPos(x + 8, y, z - 3);
+                look(server, new Vec3(x + 8.5, y, z + 1.5), Vec3.atCenterOf(t));
+                sp(server).setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, net.minecraft.world.item.ItemStack.EMPTY);
+                l.getBlockState(t).use(l, sp(server), net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(t), net.minecraft.core.Direction.UP, t, false));
+                StringBuilder b = new StringBuilder("q236 grand masters:");
+                for (int i = 0; i < 3; i++) {
+                    b.append(" ").append(v236(i) != null && dev.behemothmoon.croissant.Escales.grand(v236(i)));
+                }
+                log(b.toString());
+            });
+            return 30;
+        });
+        STEPS.add(mc2 -> shot(mc2, "scarlet_q236_ballot"));
+        counter236(server, 0, "maitre_cartographe", new int[]{0, 2}, "atlas");
+        counter236(server, 1, "maitre_intendante", new int[]{0, 2}, "reserver");
+        counter236(server, 2, "maitre_voilier", new int[]{0, 2}, null);
+        // the charts, in hand
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                log("q236 inventory: " + sp(server).getInventory().items.stream().filter(i -> !i.isEmpty()).map(Object::toString).toList());
+                ServerPlayer p = sp(server);
+                for (int i = 0; i < p.getInventory().items.size(); i++) {
+                    if (p.getInventory().items.get(i).is(net.minecraft.world.item.Items.FILLED_MAP)) {
+                        p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, p.getInventory().items.get(i).copy());
+                    }
+                }
+                look(server, new Vec3(x + 0.5, y, z + 12.5), new Vec3(x + 0.5, y + 0.2, z + 9.5));
+            });
+            mc2.options.hideGui = false;
+            return 80;
+        });
+        STEPS.add(mc2 -> shot(mc2, "scarlet_q236_carte_en_main"));
+        // each chart unrolled
+        for (var so : dev.behemothmoon.croissant.EscaleObjets.Sorte.values()) {
+            STEPS.add(mc2 -> {
+                server.executeBlocking(() -> {
+                    ServerPlayer p = sp(server);
+                    p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(dev.behemothmoon.croissant.EscaleObjets.CARTES.get(so).get()));
+                    p.gameMode.useItem(p, p.level(), p.getMainHandItem(), net.minecraft.world.InteractionHand.MAIN_HAND);
+                });
+                return 140;
+            });
+            STEPS.add(mc2 -> {
+                server.executeBlocking(() -> {
+                    ServerPlayer p = sp(server);
+                    log("q236 chart " + so + ": hand " + p.getMainHandItem() + " " + p.getMainHandItem().getTag());
+                    for (int i = 0; i < p.getInventory().items.size() && !p.getMainHandItem().is(net.minecraft.world.item.Items.FILLED_MAP); i++) {
+                        if (p.getInventory().items.get(i).is(net.minecraft.world.item.Items.FILLED_MAP)) {
+                            p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, p.getInventory().items.get(i).copy());
+                        }
+                    }
+                });
+                return 20;
+            });
+            STEPS.add(mc2 -> shot(mc2, "scarlet_q236_carte_" + so.name().toLowerCase(java.util.Locale.ROOT)));
+        }
+        // a boat on a pool, mended and moored
+        STEPS.add(mc2 -> {
+            mc2.options.hideGui = true;
+            server.executeBlocking(() -> {
+                command(server, String.format("fill %d %d %d %d %d %d minecraft:water", x - 6, y - 1, z + 14, x + 6, y - 1, z + 24));
+                command(server, String.format("summon behemothmoon:moon_boat %d %d %d", x, y, z + 18));
+                log("q236 boat summoned: " + server.getLevel(Behemoon.LEVEL).getEntitiesOfClass(net.minecraft.world.entity.vehicle.Boat.class, new net.minecraft.world.phys.AABB(new BlockPos(x, y, z + 18)).inflate(8)).size());
+            });
+            return 40;
+        });
+        counter236(server, 2, "voilier_barque", new int[]{1}, "radoub");
+        counter236(server, 2, "voilier_amarre", new int[]{1}, "amarre");
+        // a child, and the night
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                var l = server.getLevel(Behemoon.LEVEL);
+                for (int i = 0; i < 5; i++) {
+                    command(server, String.format("setblock %d %d %d minecraft:red_bed[facing=south,part=foot]", x - 8 + 3 * i, y, z + 4));
+                    command(server, String.format("setblock %d %d %d minecraft:red_bed[facing=south,part=head]", x - 8 + 3 * i, y, z + 5));
+                }
+                var child = net.minecraft.world.entity.EntityType.VILLAGER.create(l);
+                dev.behemothmoon.croissant.Escales.heriter(v236(0), v236(1), child);
+                child.setAge(-20000);
+                child.moveTo(x + 0.5, y, z + 1.5, 0, 0);
+                l.addFreshEntity(child);
+                q235[4] = child;
+                log("q236 child: outfit " + dev.behemothmoon.croissant.Escales.variante(child) + ", height " + child.getBbHeight());
+                view(server, child, 2.4, 20, 0.1, 0.6);
+            });
+            return 20;
+        });
+        STEPS.add(mc2 -> shot(mc2, "scarlet_q236_croissant_enfant"));
+        STEPS.add(mc2 -> setTime(mc2, BASE_DAY + 13500));
+        STEPS.add(mc2 -> 700);
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                for (int i = 0; i < 5; i++) {
+                    if (v236(i) != null) {
+                        log("q236 night " + i + ": sleeping " + v236(i).isSleeping() + ", at " + v236(i).blockPosition().toShortString());
+                    }
+                }
+                look(server, new Vec3(x + 0.5, y + 3.5, z + 10.5), new Vec3(x - 1.5, y, z + 4.5));
+            });
+            return 30;
+        });
+        STEPS.add(mc2 -> shot(mc2, "scarlet_q236_croissant_nuit"));
+        STEPS.add(mc2 -> setTime(mc2, BASE_DAY + 300));
         clear.run();
     }
 

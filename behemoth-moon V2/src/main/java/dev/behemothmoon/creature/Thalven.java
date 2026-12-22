@@ -584,6 +584,10 @@ public final class Thalven extends Duel {
             w.addFreshEntity(v);
         }
         if (fin != null) {
+            // (his release lasts longer than the game remembers a player's blow: his experience must still come)
+            if (getKillCredit() instanceof Player || fin.getEntity() instanceof Player) {
+                lastHurtByPlayerTime = Math.max(lastHurtByPlayerTime, 100);
+            }
             super.dropAllDeathLoot(fin);
         }
         w.sendParticles(ParticleTypes.END_ROD, getX(), getY() + 1.2, getZ(), 60, 0.5, 0.9, 0.5, 0.12);
