@@ -2889,7 +2889,21 @@ public final class SkyShots {
             hold.run();
             return 1;
         });
-        when("korvath_jugement", () -> at(0, "korvath.jugement", 5.0), 500);
+        // (his Judgment asks for a foe 7 to 17 blocks away and a free lane: the tester keeps 12 blocks away, without his Titans)
+        long[] far = {0};
+        when("korvath_jugement", () -> {
+            long now = server.overworld().getGameTime();
+            if (now > far[0] && !at(0, "korvath.jugement", 0.0) && !q235c(0).busy()) {
+                far[0] = now + 12;
+                server.executeBlocking(() -> {
+                    for (var t : server.getLevel(Behemoon.LEVEL).getEntitiesOfClass(dev.behemothmoon.creature.KorvathTitan.class, q235c(0).getBoundingBox().inflate(60))) {
+                        t.discard();
+                    }
+                    view(server, q235c(0), 12, 0, 0.2, 2);
+                });
+            }
+            return at(0, "korvath.jugement", 5.0);
+        }, 500);
         STEPS.add(mc2 -> {
             server.executeBlocking(() -> q235c(0).setHealth(q235c(0).getMaxHealth() * 0.35F));
             hold.run();
