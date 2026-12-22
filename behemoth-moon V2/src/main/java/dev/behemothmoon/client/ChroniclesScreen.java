@@ -299,7 +299,7 @@ public class ChroniclesScreen extends Screen {
                     case CRESCENT -> 5; // v2.24.0: the caves since Thalven fell
                     case LEGION -> 4; // v2.25.0: its army on its lands
                     case BEHEMOON -> 5; // v2.12.0: under the lands (stones, ores, caves, woods, boats)
-                    case SELENIENS -> 6; // v2.18.0: the Vale's wildlife; v2.20.0: living in the Vale; v2.33.0: its people
+                    case SELENIENS -> 7; // v2.35.0: its guard; v2.18.0: the Vale's wildlife; v2.20.0: living in the Vale; v2.33.0: its people
                     default -> 3;
                 };
                 for (int i = 1; i <= paragraphs; i++) {

@@ -29,6 +29,7 @@ public final class CauserieScreen extends Screen {
     private int h;
     private List<FormattedCharSequence> lines = List.of();
     private boolean answered;
+    private int turning;
 
     private CauserieScreen(Causerie.Page page) {
         super(page.title());
@@ -39,6 +40,10 @@ public final class CauserieScreen extends Screen {
         Minecraft mc = Minecraft.getInstance();
         if (mc.screen instanceof CauserieScreen s) {
             s.answered = true; // the next page of the same conversation
+            CauserieScreen next = new CauserieScreen(page);
+            next.turning = s.turning;
+            mc.setScreen(next);
+            return;
         } else if (mc.screen != null) {
             return;
         }
@@ -115,6 +120,14 @@ public final class CauserieScreen extends Screen {
         var p = Minecraft.getInstance().player;
         if (e == null || p == null || e.distanceToSqr(p) > 64) {
             onClose();
+        } else if (turning < 14) {
+            // the look settles a little to his right as the talk begins: he stands clear of the panel
+            turning++;
+            double dx = e.getX() - p.getX(), dz = e.getZ() - p.getZ(), dy = e.getY() + e.getBbHeight() * 0.62 - p.getEyeY();
+            float yaw = (float) (Math.atan2(dz, dx) * 180 / Math.PI) - 90 + 19;
+            float pitch = (float) -(Math.atan2(dy, Math.sqrt(dx * dx + dz * dz)) * 180 / Math.PI);
+            p.setYRot(p.getYRot() + net.minecraft.util.Mth.wrapDegrees(yaw - p.getYRot()) * 0.3F);
+            p.setXRot(net.minecraft.util.Mth.clamp(p.getXRot() + (pitch - p.getXRot()) * 0.3F, -60, 60));
         }
     }
 

@@ -457,7 +457,10 @@ public final class LegionBrain {
             long now = m.level().getGameTime();
             LivingEntity t = m.getTarget();
             if (cur != null) {
-                run(now, t);
+                // v2.35.0 - struck while she winds up: the Éclaireuse gives up her blow and rolls aside
+                if (!(beh().has("dodge") && m.hurtTime > 0 && t != null && cur.has("hits") && t() < firstHit() - 0.1F && dodge(now, t, m.distanceTo(t)))) {
+                    run(now, t);
+                }
                 return;
             }
             if (t == null || !t.isAlive()) {
@@ -493,21 +496,8 @@ public final class LegionBrain {
             }
             double d = m.distanceTo(t);
             boolean sees = m.getSensing().hasLineOfSight(t);
-            // v2.35.0 - struck with a foe close by: the Éclaireuse rolls aside, where the ground is free
-            // (or, half the time, as the foe's blow begins: a roll once the blow is over would serve no purpose)
-            if (b.has("dodge") && (m.getLastHurtByMob() != null && m.tickCount - m.getLastHurtByMobTimestamp() < 30
-                    || t instanceof BehemoonCreature c && c.getTarget() == m && c.busy() && c.clipTime() < 0.45F && m.getRandom().nextInt(10) == 0
-                    || t.swinging && t.swingTime < 3 && m.getRandom().nextInt(3) == 0) && d < f(b.getAsJsonObject("dodge"), "near", 4.0F)) {
-                JsonObject k = b.getAsJsonObject("dodge");
-                if (now >= ready.getOrDefault(k.get("clip").getAsString(), 0L)) {
-                    float side = dodgeYaw(t, f(k.getAsJsonObject("lunge"), "distance", 2.75F));
-                    if (!Float.isNaN(side)) {
-                        begin(k, now, t);
-                        yaw = side;
-                        m.setLockedYaw(yaw);
-                        return;
-                    }
-                }
+            if (dodge(now, t, d)) {
+                return;
             }
             // the Aiguilleur slips away from a foe that comes close
             if (b.has("blink") && d < f(b.getAsJsonObject("blink"), "near", 4.5F) && now >= blinkReady) {
@@ -679,6 +669,36 @@ public final class LegionBrain {
                     }
                 }
             }
+            return true;
+        }
+
+        /**
+         * v2.35.0 - the Éclaireuse rolls aside, where the ground is free: just struck by a foe close by, or half the time as
+         * its blow begins (once the blow is over, a roll would serve no purpose).
+         */
+        private boolean dodge(long now, LivingEntity t, double d) {
+            JsonObject b = beh();
+            if (!b.has("dodge") || d >= f(b.getAsJsonObject("dodge"), "near", 4.0F)) {
+                return false;
+            }
+            JsonObject k = b.getAsJsonObject("dodge");
+            boolean struck = m.getLastHurtByMob() != null && m.tickCount - m.getLastHurtByMobTimestamp() < 30;
+            boolean coming = t instanceof BehemoonCreature c && c.getTarget() == m && c.busy() && c.clipTime() < 0.6F && m.getRandom().nextInt(8) == 0
+                    || t.swinging && t.swingTime < 3 && m.getRandom().nextInt(3) == 0;
+            if (!struck && !coming || now < ready.getOrDefault(k.get("clip").getAsString(), 0L)) {
+                return false;
+            }
+            float side = dodgeYaw(t, f(k.getAsJsonObject("lunge"), "distance", 2.75F));
+            if (Float.isNaN(side)) {
+                return false;
+            }
+            if (cur != null) {
+                end();
+                m.stopActions();
+            }
+            begin(k, now, t);
+            yaw = side;
+            m.setLockedYaw(yaw);
             return true;
         }
 

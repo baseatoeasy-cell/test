@@ -2791,7 +2791,9 @@ public final class SkyShots {
                 q235[1] = put(moon, "legionnaire_de_ligne", x + 0.5, y, z + 9.5, 180);
                 q235[2] = put(moon, "garde_rempart", x - 3.5, y, z + 6.5, 0);
                 q235[3] = put(moon, "legionnaire_de_ligne", x - 3.5, y, z + 9.5, 180);
-                q235[4] = put(moon, "garde_archer", x + 3.5, y, z - 4.5, 0);
+                q235[4] = put(moon, "legionnaire_de_ligne", x + 2.5, y, z + 9.5, 180);
+                q235c(1).setTarget(q235c(0));
+                q235c(4).setTarget(q235c(0));
             });
             view(server, q235c(0), 8, 100, 2.0, 1.0);
             return 1;

@@ -132,8 +132,10 @@ public final class GrandGardien extends BehemoonElder {
             Direction ahead = f.getOpposite(), right = ahead.getClockWise();
             Vec3 spot = Vec3.atBottomCenterOf(garden).subtract(ahead.getStepX() * 0.96 + right.getStepX() * 0.5625, 0, ahead.getStepZ() * 0.96 + right.getStepZ() * 0.5625);
             Vec3 left = new Vec3(spot.x - getX(), 0, spot.z - getZ());
-            if (left.length() > 1.3 && now < gestureAt + 900) {
-                go(spot, 0.5);
+            if (left.length() > 2.0 && now < gestureAt + 900) {
+                if (tickCount % 10 == 0) { // (to the very block: the game's own way stops one block short)
+                    getNavigation().moveTo(getNavigation().createPath(BlockPos.containing(spot), 0), walkModifier());
+                }
                 walk(false);
             } else if (left.length() > 0.06 && now < gestureAt + 900) {
                 // the last steps, to the very place his gesture is made for

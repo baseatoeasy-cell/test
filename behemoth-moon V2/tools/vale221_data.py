@@ -2036,6 +2036,16 @@ NAMES.update({
         "the musicians' stool…) and barter without emeralds. The innkeeper welcomes travellers, cooks and serves the frothy barley drink; "
         "the musicians play “The Shores of Ilun” on the lyre, the pan flute and the drum: “The Crescent's travellers sang the other half. Here, their place has "
         "been kept.” The royal guards protect the Vale against the Scarlet Legion."),
+    # v2.35.0 - the soldiers, the golem and the two elders (the lots' own words)
+    "behemothmoon.chronicles.seleniens.p7": (
+        "La garde du Val : lanciers d'Ilun, remparts, archers des cimes, soigneuses du jardin, mages des prismes, cavaliers et éclaireuses veillent sur le Val. "
+        "Au repos, ils suivent en file les pavés de ronde qu'on a posés pour eux. Quatre blocs de sélénite en T et une citrouille sculptée éveillent un golem de sélénite, "
+        "qui défend ceux qui l'entourent et tend parfois une fleur aux enfants. Le Gardien des mémoires tient les archives du Val et répond à qui sait l'écouter ; "
+        "le Grand Gardien reçoit dans son jardin.",
+        "The guard of the Vale: Ilun lancers, ramparts, treetop archers, garden healers, prism mages, riders and scouts watch over the Vale. "
+        "At rest they walk in file along the patrol paving laid for them. Four selenite blocks in a T and a carved pumpkin awaken a selenite golem, "
+        "which defends those around it and sometimes holds a flower out to the children. The Keeper of Memories tends the Vale's archives and answers those who know how to listen; "
+        "the Great Guardian receives visitors in his garden."),
 })
 # the twelve masters' treasures, end-game now
 _TRESORS233 = {

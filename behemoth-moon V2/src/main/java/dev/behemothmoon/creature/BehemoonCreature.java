@@ -452,6 +452,24 @@ public class BehemoonCreature extends PathfinderMob {
         return super.onClimbable();
     }
 
+    /**
+     * v2.35.0 - a body between 0.75 and 1 block wide standing at the exact centre of a block (an egg sets it there) never
+     * counted the first point of its way as reached, by a rounding of the game's own check, and stood like a statue
+     * (seen in the CI with the Rempart): the point it stands on is passed.
+     */
+    @Override
+    protected void customServerAiStep() {
+        super.customServerAiStep();
+        float w = getBbWidth();
+        var path = w > 0.75F && w < 1.0F ? getNavigation().getPath() : null;
+        if (path != null && !path.isDone()) {
+            net.minecraft.core.BlockPos n = path.getNextNodePos();
+            if (Math.abs(getX() - n.getX() - 0.5) < 0.08 && Math.abs(getZ() - n.getZ() - 0.5) < 0.08 && Math.abs(getY() - n.getY()) < 1.0) {
+                path.advance();
+            }
+        }
+    }
+
     /** The world position and direction of a model-space effect point ({x,y,z,dx,dy,dz}), for the body's heading. */
     public net.minecraft.world.phys.Vec3[] fxWorld(float[] local, float yaw) {
         float r = yaw * net.minecraft.util.Mth.DEG_TO_RAD;
