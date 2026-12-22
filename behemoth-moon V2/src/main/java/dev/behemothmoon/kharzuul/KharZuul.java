@@ -1843,7 +1843,9 @@ public final class KharZuul extends BehemoonCreature {
         for (int k = 0; k < 40; k++) {
             double an = 6.283 * k / 40;
             Vec3 u = g.normalize().scale(Math.cos(an)).add(0, Math.sin(an), 0);
-            Effets.part(w, k % 2 == 0 ? Effets.OR : ParticleTypes.FLAME, h.add(out.scale(r * 0.8)).add(u.scale(r * 1.1)), 0, u.x, u.y, u.z, 0.35);
+            Vec3 q = h.add(out.scale(r * 0.8)).add(u.scale(r * 1.1));
+            net.minecraft.core.particles.ParticleOptions sorte = k % 2 == 0 ? Effets.OR : ParticleTypes.FLAME;
+            Effets.part(w, sorte, q.x, q.y, q.z, 0, u.x, u.y, u.z, 0.35);
         }
     }
 
