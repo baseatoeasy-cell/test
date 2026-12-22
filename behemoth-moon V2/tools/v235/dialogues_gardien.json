@@ -1,0 +1,464 @@
+{
+  "id": "grand_gardien",
+  "etapes": [
+    "rencontre",
+    "pont",
+    "passeur",
+    "soigneur",
+    "maison",
+    "retour",
+    "souvenir"
+  ],
+  "libelles": [
+    "Au Temple",
+    "Le pont",
+    "Le Passeur",
+    "Le Soigneur",
+    "La maison",
+    "Le rapport",
+    "Relève au complet"
+  ],
+  "faits": {
+    "accepter": "accepter_la_mission",
+    "inspecter": "eclat_sous_arche",
+    "traverser": "accostage_confirme",
+    "soigner": "soin_confirme",
+    "escorter": "arrivee_au_domicile",
+    "signaler": "rapport_au_gardien"
+  },
+  "rangs": {
+    "Voyageur": "Tes pas ont enfin trouvé le Val.",
+    "Allié": "Les gens du Val me parlent souvent de toi.",
+    "Protecteur": "Les portes du parvis intérieur te sont ouvertes.",
+    "Champion": "La nouvelle de la chute du Chef des Légions nous est parvenue.",
+    "Héros": "Sous Ilun, on chante encore ton retour."
+  },
+  "scenes": {
+    "rencontre": {
+      "plan": "accueil",
+      "titre": "Le jardin du Val",
+      "texte": "Bienvenue au jardin. La relève est rentrée cette nuit, mais l’une de nos lanternes reste éteinte.",
+      "choix": [
+        {
+          "texte": "Qui manque à l’appel ?",
+          "action": "depart"
+        },
+        {
+          "texte": "Qui vous a confié ce temple ?",
+          "action": "maitre"
+        },
+        {
+          "texte": "Je reviendrai.",
+          "action": "pause"
+        }
+      ],
+      "clip": "salut"
+    },
+    "maitre": {
+      "plan": "parole",
+      "titre": "Le disciple d’Aelthir",
+      "texte": "Aelthir m’a confié ce jardin et ceux qui y trouvent refuge. Un jour, il te racontera lui-même son histoire.",
+      "choix": [
+        {
+          "texte": "Parlez-moi de la relève.",
+          "action": "depart"
+        },
+        {
+          "texte": "Et le miroir ?",
+          "action": "miroir"
+        },
+        {
+          "texte": "Je reviendrai.",
+          "action": "pause"
+        }
+      ],
+      "clip": "dialogue"
+    },
+    "miroir": {
+      "plan": "ecoute",
+      "titre": "Le miroir",
+      "texte": "Si son visage apparaît dans le miroir, écoute-le. Aelthir a choisi ce reflet pour te parler.",
+      "choix": [
+        {
+          "texte": "Qui manque à l’appel ?",
+          "action": "depart"
+        },
+        {
+          "texte": "Je reviendrai.",
+          "action": "pause"
+        }
+      ],
+      "clip": "ecoute"
+    },
+    "depart": {
+      "plan": "table",
+      "titre": "L’éclaireuse du gué",
+      "texte": "Il manque une éclaireuse. Tu vois ce pont ? La dernière fois que sa patrouille l’a vue, elle passait sous la première arche.",
+      "choix": [
+        {
+          "texte": "Montrez-moi le chemin.",
+          "action": "accepter"
+        },
+        {
+          "texte": "Comment la reconnaître ?",
+          "action": "indice"
+        },
+        {
+          "texte": "Je reviendrai.",
+          "action": "pause"
+        }
+      ],
+      "clip": "projection"
+    },
+    "reprise": {
+      "plan": "parole",
+      "titre": "L’éclaireuse du gué",
+      "texte": "Tu es de retour. La rivière monte encore. Si tu veux aider notre éclaireuse, je peux éclairer le chemin.",
+      "choix": [
+        {
+          "texte": "Montrez-moi le chemin.",
+          "action": "accepter"
+        },
+        {
+          "texte": "Revoyons le pont.",
+          "action": "depart"
+        },
+        {
+          "texte": "Je reviendrai.",
+          "action": "pause"
+        }
+      ],
+      "clip": "dialogue"
+    },
+    "indice": {
+      "plan": "ecoute",
+      "titre": "L’éclaireuse du gué",
+      "texte": "Elle porte un éclat de jade à la ceinture. Sous les arches, cherche son reflet à la surface de l’eau.",
+      "choix": [
+        {
+          "texte": "Montrez-moi le chemin.",
+          "action": "accepter"
+        },
+        {
+          "texte": "Revenir au sujet de la relève",
+          "action": "depart"
+        },
+        {
+          "texte": "Je reviendrai.",
+          "action": "pause"
+        }
+      ],
+      "clip": "ecoute"
+    },
+    "pont": {
+      "plan": "rappel",
+      "titre": "L’éclaireuse du gué",
+      "texte": "Suis les dalles éclairées. Sous la première arche, guette le reflet d’un éclat de jade.",
+      "choix": [
+        {
+          "texte": "Examiner la première arche",
+          "action": "inspecter"
+        },
+        {
+          "texte": "Revoir le pont sur la maquette",
+          "action": "plan"
+        },
+        {
+          "texte": "Je reviendrai.",
+          "action": "pause"
+        }
+      ],
+      "clip": "chemin"
+    },
+    "plan": {
+      "plan": "table",
+      "titre": "La table du Val",
+      "texte": "Le losange marque la première arche du pont. Le ponton du Passeur se trouve un peu plus bas, sur la rive.",
+      "choix": [
+        {
+          "texte": "Reprendre ma route",
+          "action": "reprendre"
+        },
+        {
+          "texte": "Je reviendrai.",
+          "action": "pause"
+        }
+      ],
+      "clip": "projection"
+    },
+    "passeur": {
+      "plan": "table",
+      "titre": "La rive opposée",
+      "texte": "Un éclat de jade brille sous l’arche. L’éclaireuse est blessée sur l’autre rive. Le Passeur peut t’y conduire.",
+      "choix": [
+        {
+          "texte": "Appeler le Passeur",
+          "action": "traverser"
+        },
+        {
+          "texte": "La crue bloque le passage.",
+          "action": "attente"
+        },
+        {
+          "texte": "Je reviendrai.",
+          "action": "pause"
+        }
+      ],
+      "clip": "projection"
+    },
+    "attente": {
+      "plan": "abri",
+      "titre": "À l’abri du porche",
+      "texte": "Reste ici, sous mon voile. Quand la crue se retirera, le Passeur te fera signe depuis le ponton.",
+      "choix": [
+        {
+          "texte": "Retourner au ponton",
+          "action": "reprendre"
+        },
+        {
+          "texte": "Je reviendrai.",
+          "action": "pause"
+        }
+      ],
+      "clip": "voile"
+    },
+    "soigneur": {
+      "plan": "jardin",
+      "titre": "Sur le ponton",
+      "texte": "La barque accoste. L’éclaireuse ne tient plus debout. Soutiens-la pendant que le Soigneur bande sa cheville.",
+      "choix": [
+        {
+          "texte": "Aider le Soigneur",
+          "action": "soigner"
+        },
+        {
+          "texte": "Je reviendrai.",
+          "action": "pause"
+        }
+      ],
+      "clip": "floraison"
+    },
+    "maison": {
+      "plan": "parole",
+      "titre": "Le chemin du retour",
+      "texte": "Elle peut marcher en s’appuyant sur ton épaule. Sa maison donne sur le bassin, juste derrière les jasmins.",
+      "choix": [
+        {
+          "texte": "Raccompagner l’éclaireuse",
+          "action": "escorter"
+        },
+        {
+          "texte": "Je reviendrai.",
+          "action": "pause"
+        }
+      ],
+      "clip": "dialogue"
+    },
+    "retour": {
+      "plan": "ecoute",
+      "titre": "Auprès du Gardien",
+      "texte": "Tu reviens du bassin. Dis-moi, l’éclaireuse a-t-elle retrouvé les siens ?",
+      "choix": [
+        {
+          "texte": "Elle est rentrée chez elle.",
+          "action": "signaler"
+        },
+        {
+          "texte": "Je reviendrai.",
+          "action": "pause"
+        }
+      ],
+      "clip": "ecoute"
+    },
+    "merci": {
+      "plan": "lanterne",
+      "titre": "La relève au complet",
+      "texte": "Regarde. Sa lanterne brille de nouveau. Ce soir, je peux enfin m’asseoir.",
+      "choix": [
+        {
+          "texte": "Rester un moment avec lui",
+          "action": "repos"
+        },
+        {
+          "texte": "Revoir le pont sur la maquette",
+          "action": "plan"
+        },
+        {
+          "texte": "Saluer le Gardien",
+          "action": "pause"
+        }
+      ],
+      "clip": "rallumer"
+    },
+    "repos": {
+      "plan": "assise",
+      "titre": "Le balcon",
+      "texte": "Assieds-toi un instant. Quand le Val s’endort, on entend la rivière jusque sur ces marches.",
+      "choix": [
+        {
+          "texte": "Contempler le Val",
+          "action": "nuit"
+        },
+        {
+          "texte": "Me lever",
+          "action": "lever"
+        }
+      ],
+      "clip": "asseoir"
+    },
+    "nuit": {
+      "plan": "soir",
+      "titre": "Sous Ilun",
+      "texte": "Une lanterne par patrouille. Quand elles sont toutes allumées, je sais que chacun a retrouvé les siens.",
+      "choix": [
+        {
+          "texte": "Revenir au jardin",
+          "action": "lever"
+        },
+        {
+          "texte": "Je reviendrai.",
+          "action": "pause"
+        }
+      ],
+      "clip": "meditation"
+    },
+    "lever": {
+      "plan": "debout",
+      "titre": "Sous Ilun",
+      "texte": "Viens. Le jour se lève sur le jardin.",
+      "choix": [
+        {
+          "texte": "Retourner au Temple",
+          "action": "reprendre"
+        },
+        {
+          "texte": "Je reviendrai.",
+          "action": "pause"
+        }
+      ],
+      "clip": "lever"
+    },
+    "souvenir": {
+      "plan": "soir",
+      "titre": "Après la relève",
+      "texte": "Elle a repris sa ronde. Hier, sur le pont, elle a levé sa lanterne vers le Temple.",
+      "choix": [
+        {
+          "texte": "Voir le jardin",
+          "action": "promenade"
+        },
+        {
+          "texte": "Revoir le pont sur la maquette",
+          "action": "plan"
+        },
+        {
+          "texte": "Je reviendrai.",
+          "action": "pause"
+        }
+      ],
+      "clip": "meditation"
+    },
+    "promenade": {
+      "plan": "jardin",
+      "titre": "Devant le bassin",
+      "texte": "Tu vois cette fleur ? L’éclaireuse en a rapporté les graines dans le pli de son manteau.",
+      "choix": [
+        {
+          "texte": "Retourner au balcon",
+          "action": "repos"
+        },
+        {
+          "texte": "Je reviendrai.",
+          "action": "pause"
+        }
+      ],
+      "clip": "floraison"
+    }
+  },
+  "clips": {
+    "repos": {
+      "nom": "Repos",
+      "secondes": 5.0,
+      "boucle": true
+    },
+    "marche": {
+      "nom": "Promenade",
+      "secondes": 1.8,
+      "boucle": true
+    },
+    "salut": {
+      "nom": "Accueil du voyageur",
+      "secondes": 4.2,
+      "boucle": false
+    },
+    "dialogue": {
+      "nom": "Dialogue",
+      "secondes": 4.6,
+      "boucle": true
+    },
+    "ecoute": {
+      "nom": "Écouter la relève",
+      "secondes": 3.6,
+      "boucle": true
+    },
+    "projection": {
+      "nom": "Table du Val",
+      "secondes": 5.6,
+      "boucle": false
+    },
+    "floraison": {
+      "nom": "Renaissance de jade",
+      "secondes": 5.2,
+      "boucle": false
+    },
+    "ronde": {
+      "nom": "Ronde de nuit",
+      "secondes": 2.0,
+      "boucle": true
+    },
+    "chemin": {
+      "nom": "Chemin d’Ilun",
+      "secondes": 5.6,
+      "boucle": false
+    },
+    "voile": {
+      "nom": "Voile protecteur",
+      "secondes": 5.4,
+      "boucle": false
+    },
+    "rallumer": {
+      "nom": "Lanterne de la relève",
+      "secondes": 4.6,
+      "boucle": false
+    },
+    "asseoir": {
+      "nom": "S’asseoir",
+      "secondes": 2.6,
+      "boucle": false
+    },
+    "meditation": {
+      "nom": "Méditation",
+      "secondes": 6.0,
+      "boucle": true
+    },
+    "lever": {
+      "nom": "Se relever",
+      "secondes": 2.6,
+      "boucle": false
+    }
+  },
+  "apres_validation": {
+    "accepter": "pont",
+    "inspecter": "passeur",
+    "traverser": "soigneur",
+    "soigner": "maison",
+    "escorter": "retour",
+    "signaler": "souvenir"
+  },
+  "apres_premier_rapport": "merci",
+  "interruption": {
+    "pause": "fermer et garder la progression",
+    "reprendre": "rouvrir le point de sauvegarde",
+    "apres_depart_sans_acceptation": "reprise"
+  }
+}

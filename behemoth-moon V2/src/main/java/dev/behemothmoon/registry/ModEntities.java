@@ -149,6 +149,17 @@ public final class ModEntities {
                     .updateInterval(1)
                     .build(BehemothMoon.MOD_ID + ":toile_de_tarantule"));
     /** v2.25.0 - the Aiguilleur de sang's needle. */
+    /** v2.35.0 - the Val soldiers' arrow, saddle bolt and selenite shard. */
+    public static final RegistryObject<EntityType<dev.behemothmoon.entity.ValBolt>> VAL_BOLT = ENTITIES.register("trait_du_val",
+            () -> EntityType.Builder.<dev.behemothmoon.entity.ValBolt>of(dev.behemothmoon.entity.ValBolt::new, MobCategory.MISC)
+                    .sized(0.25F, 0.25F)
+                    .clientTrackingRange(8)
+                    .updateInterval(1)
+                    .setShouldReceiveVelocityUpdates(true)
+                    .fireImmune()
+                    .noSave()
+                    .build(BehemothMoon.MOD_ID + ":trait_du_val"));
+
     public static final RegistryObject<EntityType<dev.behemothmoon.entity.BloodNeedle>> BLOOD_NEEDLE = ENTITIES.register("aiguille_de_sang",
             () -> EntityType.Builder.<dev.behemothmoon.entity.BloodNeedle>of(dev.behemothmoon.entity.BloodNeedle::new, MobCategory.MISC)
                     .sized(0.2F, 0.2F)

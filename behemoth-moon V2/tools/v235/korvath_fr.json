@@ -1,0 +1,21 @@
+{
+  "entity.behemothmoon.korvath": "Korvath, le Bourreau Écarlate",
+  "item.behemothmoon.korvath_spawn_egg": "Œuf d’apparition de Korvath",
+  "jei.behemothmoon.info.korvath_spawn_egg.1": "Le Bourreau Écarlate commande les titans et les molosses de la Légion.",
+  "jei.behemothmoon.info.korvath_spawn_egg.2": "Surveillez le marteau. Éloignez-vous du point de chute ou reculez pour éviter le balayage. Attention au revers. Deux Titans arrivent au défi, puis deux à 60 % et deux à 40 % de vie.",
+  "jei.behemothmoon.info.korvath_spawn_egg.3": "Pour les essais, utilisez son œuf d’apparition.",
+  "jei.behemothmoon.info.korvath_spawn_egg.4": "Korvath appartient à la Légion Écarlate et résiste au feu.",
+  "jei.behemothmoon.info.korvath_spawn_egg.5": "Il laisse tomber de la sanguinite brute et du charbon lunaire.",
+  "dialogue.behemothmoon.korvath.defi": "Tu oses défier le Bourreau des Légions ?",
+  "dialogue.behemothmoon.korvath.titans": "Titans ! À mon commandement !",
+  "dialogue.behemothmoon.korvath.charge": "Chargez !",
+  "dialogue.behemothmoon.korvath.force": "Tu veux voir ma force ?",
+  "dialogue.behemothmoon.korvath.accord": "Très bien.",
+  "dialogue.behemothmoon.korvath.cercle": "Encerclez-les !",
+  "dialogue.behemothmoon.korvath.rempart": "Protégez votre commandant !",
+  "dialogue.behemothmoon.korvath.assez": "Assez !",
+  "dialogue.behemothmoon.korvath.sentence": "Que les Légions soient témoins de ton exécution !",
+  "dialogue.behemothmoon.korvath.verdict": "À genoux !",
+  "dialogue.behemothmoon.korvath.pardon": "Pardonnez-moi…",
+  "dialogue.behemothmoon.korvath.seigneur": "Mon seigneur…"
+}

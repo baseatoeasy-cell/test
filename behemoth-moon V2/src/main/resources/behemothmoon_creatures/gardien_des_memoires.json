@@ -1,0 +1,101 @@
+{
+  "width": 0.7,
+  "height": 2.15,
+  "health": 200,
+  "speed": 0.24,
+  "attack": 0,
+  "armor": 0,
+  "xp": [
+    0,
+    0
+  ],
+  "category": "creature",
+  "idle": "repos",
+  "walk": "marche",
+  "walk_speed": 0.495,
+  "speed_factor": 1.7,
+  "behavior": {
+    "elder": "memoires",
+    "overlay": [
+      {
+        "model": "trois_lunes",
+        "at": [
+          0,
+          0,
+          0.8125
+        ],
+        "clips": {
+          "invoquer": [
+            0,
+            9
+          ],
+          "expliquer": [
+            0,
+            9
+          ],
+          "dissiper": [
+            0,
+            9
+          ]
+        }
+      }
+    ]
+  },
+  "sheet": "Gardien des memoires (ChatGPT), v2.35.0: reads, welcomes, tells; cannot be hurt nor traded with",
+  "model": "gardien_des_memoires",
+  "sounds": {
+    "events": {
+      "accueillir": "behemothmoon:creature.gardien_des_memoires.accueillir",
+      "tourner": "behemothmoon:creature.gardien_des_memoires.tourner",
+      "invoquer": "behemothmoon:creature.gardien_des_memoires.invoquer",
+      "dissiper": "behemothmoon:creature.gardien_des_memoires.dissiper",
+      "revenir": "behemothmoon:creature.gardien_des_memoires.revenir",
+      "step": "behemothmoon:creature.gardien_des_memoires.step"
+    },
+    "clips": {
+      "accueillir": [
+        [
+          0.0,
+          "accueillir"
+        ]
+      ],
+      "tourner": [
+        [
+          0.0,
+          "tourner"
+        ]
+      ],
+      "invoquer": [
+        [
+          0.0,
+          "invoquer"
+        ]
+      ],
+      "dissiper": [
+        [
+          0.0,
+          "dissiper"
+        ]
+      ],
+      "revenir": [
+        [
+          0.0,
+          "revenir"
+        ]
+      ]
+    },
+    "interval": 500
+  },
+  "clips": {
+    "repos": 4.0,
+    "marche": 1.6,
+    "lire": 4.0,
+    "accueillir": 3.0,
+    "tourner": 2.8,
+    "invoquer": 2.0,
+    "expliquer": 6.0,
+    "dissiper": 2.0,
+    "revenir": 2.8,
+    "relire": 4.0
+  }
+}

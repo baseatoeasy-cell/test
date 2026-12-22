@@ -586,6 +586,12 @@ public class BehemoonCreature extends PathfinderMob {
             }
             return net.minecraft.world.InteractionResult.sidedSuccess(level().isClientSide);
         }
+        if (dev.behemothmoon.val.GolemDuVal.is(this)) {
+            net.minecraft.world.InteractionResult mended = dev.behemothmoon.val.GolemDuVal.mend(this, player, hand); // v2.35.0
+            if (mended != null) {
+                return mended;
+            }
+        }
         net.minecraft.world.InteractionResult scaled = dev.behemothmoon.farm.FaunaGoods.scale(this, player, hand);
         if (scaled != null) {
             return scaled;
@@ -758,6 +764,8 @@ public class BehemoonCreature extends PathfinderMob {
     private final java.util.ArrayDeque<Step> steps = new java.util.ArrayDeque<>();
     private long stepEnd;
     private float lockedYaw = Float.NaN;
+    /** v2.35.0 - the points of the prism mage's crystal fault under way (ValArts). */
+    java.util.List<net.minecraft.world.phys.Vec3> arts;
     private boolean airborne;
     /** A looping clip imposed by a goal while it moves the creature (flight, glide, stalking); null otherwise. */
     public String motion;

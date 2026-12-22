@@ -163,6 +163,11 @@ public final class GlbPose {
         }
     }
 
+    /** v2.35.0 - a node made too small to be seen (what the hand no longer holds). */
+    public void shrink(int node) {
+        trs[node][7] = trs[node][8] = trs[node][9] = 1.0E-4F;
+    }
+
     /** World matrices of every node, then the vertices of every mesh (skinned, morphed, or carried by their node). */
     public void bake() {
         for (int root : glb.roots) {

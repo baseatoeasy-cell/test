@@ -2235,6 +2235,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "v23
 import noms as _v235          # v2.35.0 - the ten deliveries of 21/12
 NAMES.update(_v235.NAMES)
 JEI.update(_v235.JEI)
+_v235._t.apply(JEI)
 
 
 def lang():

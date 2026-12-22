@@ -33,6 +33,7 @@ public final class ClientSetup {
         dev.behemothmoon.registry.ModCreatures.TYPES.values().forEach(t ->
                 event.registerEntityRenderer(t.get(), dev.behemothmoon.client.glb.GlbCreatureRenderer::new));
         event.registerBlockEntityRenderer(ModBlocks.METEOR_BEACON_ENTITY.get(), MeteorBeaconRenderer::new);
+        event.registerBlockEntityRenderer(dev.behemothmoon.val.Meubles.MEUBLE.get(), dev.behemothmoon.client.glb.MeubleRenderer::new); // v2.35.0
         event.registerEntityRenderer(ModEntities.BEHEMOTH_RAVAGER.get(), BehemothRavagerRenderer::new);
         event.registerEntityRenderer(ModEntities.BEHEMOTH_STALKER.get(), BehemothStalkerRenderer::new);
         event.registerEntityRenderer(ModEntities.BEHEMOTH_RAVAGER_MINION.get(), BehemothRavagerMinionRenderer::new);
@@ -48,6 +49,7 @@ public final class ClientSetup {
         event.registerEntityRenderer(ModEntities.CRESCENT_MAGE.get(), CrescentMageRenderer::new);
         event.registerEntityRenderer(ModEntities.CRESCENT_CART.get(), CrescentCartRenderer::new);
         event.registerEntityRenderer(ModEntities.ASTRAL_BOLT.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
+        event.registerEntityRenderer(ModEntities.VAL_BOLT.get(), dev.behemothmoon.client.fx.ValBoltRenderer::new);
         event.registerEntityRenderer(ModEntities.BLOOD_NEEDLE.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
         event.registerEntityRenderer(ModEntities.TARANTULA_WEB.get(), TarantulaWebRenderer::new);
         event.registerEntityRenderer(ModEntities.DRAKE_FIREBALL.get(), ctx -> new net.minecraft.client.renderer.entity.ThrownItemRenderer<>(ctx, 3.0F, true));

@@ -1,0 +1,171 @@
+{
+  "width": 0.8,
+  "height": 2.45,
+  "health": 400,
+  "speed": 0.24,
+  "attack": 0,
+  "armor": 0,
+  "xp": [
+    0,
+    0
+  ],
+  "category": "creature",
+  "idle": "repos",
+  "walk": "marche",
+  "walk_speed": 0.4867,
+  "run": "ronde",
+  "run_speed": 0.376,
+  "speed_factor": 1.8,
+  "behavior": {
+    "elder": "ilun",
+    "overlay": [
+      {
+        "model": "table_du_val",
+        "at": [
+          0,
+          0,
+          1.131
+        ],
+        "clips": {
+          "projection": [
+            0,
+            9
+          ]
+        }
+      },
+      {
+        "model": "voile_protecteur",
+        "clips": {
+          "voile": [
+            0,
+            9
+          ]
+        }
+      },
+      {
+        "model": "chemin_ilun",
+        "clips": {
+          "chemin": [
+            0,
+            9
+          ]
+        }
+      }
+    ]
+  },
+  "sheet": "Grand Gardien (ChatGPT V2), v2.35.0: dialogues and daily round only",
+  "model": "grand_gardien",
+  "sounds": {
+    "events": {
+      "step": "behemothmoon:creature.grand_gardien.step",
+      "tissu": "behemothmoon:creature.grand_gardien.tissu",
+      "etoile": "behemothmoon:creature.grand_gardien.etoile",
+      "route": "behemothmoon:creature.grand_gardien.route",
+      "lotus": "behemothmoon:creature.grand_gardien.lotus",
+      "pluie": "behemothmoon:creature.grand_gardien.pluie",
+      "abri": "behemothmoon:creature.grand_gardien.abri",
+      "releve": "behemothmoon:creature.grand_gardien.releve"
+    },
+    "clips": {
+      "salut": [
+        [
+          0.32,
+          "tissu"
+        ],
+        [
+          1.815,
+          "etoile"
+        ]
+      ],
+      "dialogue": [
+        [
+          0.235,
+          "tissu"
+        ]
+      ],
+      "marche": [
+        [
+          0.064,
+          "step"
+        ],
+        [
+          0.958,
+          "step"
+        ]
+      ],
+      "projection": [
+        [
+          0.605,
+          "route"
+        ]
+      ],
+      "floraison": [
+        [
+          1.31,
+          "lotus"
+        ]
+      ],
+      "voile": [
+        [
+          0.0,
+          "pluie"
+        ],
+        [
+          0.81,
+          "abri"
+        ]
+      ],
+      "ronde": [
+        [
+          0.024,
+          "step"
+        ],
+        [
+          1.035,
+          "step"
+        ]
+      ],
+      "chemin": [
+        [
+          1.006,
+          "route"
+        ]
+      ],
+      "rallumer": [
+        [
+          1.589,
+          "releve"
+        ]
+      ],
+      "asseoir": [
+        [
+          0.747,
+          "tissu"
+        ]
+      ],
+      "lever": [
+        [
+          0.317,
+          "tissu"
+        ]
+      ]
+    },
+    "interval": 500
+  },
+  "clips": {
+    "repos": 5.0,
+    "marche": 1.8,
+    "salut": 4.2,
+    "dialogue": 4.6,
+    "ecoute": 3.6,
+    "projection": 5.6,
+    "floraison": 5.2,
+    "ronde": 2.0,
+    "chemin": 5.6,
+    "voile": 5.4,
+    "rallumer": 4.6,
+    "asseoir": 2.6,
+    "meditation": 6.0,
+    "lever": 2.6
+  }
+}

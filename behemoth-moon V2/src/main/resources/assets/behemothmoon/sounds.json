@@ -5891,6 +5891,1268 @@
       }
     ]
   },
+  "creature.garde_lancier.hurt": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_lancier.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.hurt",
+        "type": "event",
+        "volume": 0.8,
+        "pitch": 0.9
+      }
+    ]
+  },
+  "creature.garde_lancier.death": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_lancier.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.death",
+        "type": "event",
+        "volume": 0.9,
+        "pitch": 0.9
+      }
+    ]
+  },
+  "creature.garde_lancier.ambient": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_lancier.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:item.armor.equip_chain",
+        "type": "event",
+        "volume": 0.3,
+        "pitch": 0.95
+      }
+    ]
+  },
+  "creature.garde_lancier.step": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_lancier.step",
+    "sounds": [
+      {
+        "name": "behemothmoon:ilun/sol_0",
+        "volume": 0.34,
+        "pitch": 1.0
+      },
+      {
+        "name": "behemothmoon:ilun/sol_1",
+        "volume": 0.34,
+        "pitch": 1.0
+      },
+      {
+        "name": "behemothmoon:ilun/sol_2",
+        "volume": 0.34,
+        "pitch": 1.0
+      },
+      {
+        "name": "behemothmoon:ilun/sol_3",
+        "volume": 0.34,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.garde_lancier.mouvement": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_lancier.mouvement",
+    "sounds": [
+      {
+        "name": "behemothmoon:ilun/mouvement",
+        "volume": 0.93,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.garde_lancier.cran": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_lancier.cran",
+    "sounds": [
+      {
+        "name": "behemothmoon:ilun/cran",
+        "volume": 0.46,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.garde_lancier.touche": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_lancier.touche",
+    "sounds": [
+      {
+        "name": "behemothmoon:ilun/impact",
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.garde_rempart.hurt": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_rempart.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.hurt",
+        "type": "event",
+        "volume": 0.8,
+        "pitch": 0.8
+      }
+    ]
+  },
+  "creature.garde_rempart.death": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_rempart.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.death",
+        "type": "event",
+        "volume": 0.9,
+        "pitch": 0.8
+      }
+    ]
+  },
+  "creature.garde_rempart.ambient": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_rempart.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:item.armor.equip_chain",
+        "type": "event",
+        "volume": 0.3,
+        "pitch": 0.95
+      }
+    ]
+  },
+  "creature.garde_rempart.step": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_rempart.step",
+    "sounds": [
+      {
+        "name": "behemothmoon:ilun/sol_0",
+        "volume": 0.34,
+        "pitch": 1.0
+      },
+      {
+        "name": "behemothmoon:ilun/sol_1",
+        "volume": 0.34,
+        "pitch": 1.0
+      },
+      {
+        "name": "behemothmoon:ilun/sol_2",
+        "volume": 0.34,
+        "pitch": 1.0
+      },
+      {
+        "name": "behemothmoon:ilun/sol_3",
+        "volume": 0.34,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.garde_rempart.battement": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_rempart.battement",
+    "sounds": [
+      {
+        "name": "behemothmoon:ilun/battement",
+        "volume": 0.54,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.garde_rempart.garde": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_rempart.garde",
+    "sounds": [
+      {
+        "name": "behemothmoon:ilun/garde",
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.garde_rempart.epee": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_rempart.epee",
+    "sounds": [
+      {
+        "name": "behemothmoon:ilun/epee",
+        "volume": 0.87,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.garde_rempart.touche": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_rempart.touche",
+    "sounds": [
+      {
+        "name": "behemothmoon:ilun/impact",
+        "volume": 0.93,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.garde_archer.hurt": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_archer.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.hurt",
+        "type": "event",
+        "volume": 0.8,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.garde_archer.death": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_archer.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.death",
+        "type": "event",
+        "volume": 0.9,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.garde_archer.ambient": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_archer.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:item.armor.equip_chain",
+        "type": "event",
+        "volume": 0.3,
+        "pitch": 0.95
+      }
+    ]
+  },
+  "creature.garde_archer.step": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_archer.step",
+    "sounds": [
+      {
+        "name": "behemothmoon:ilun/sol_0",
+        "volume": 0.34,
+        "pitch": 1.0
+      },
+      {
+        "name": "behemothmoon:ilun/sol_1",
+        "volume": 0.34,
+        "pitch": 1.0
+      },
+      {
+        "name": "behemothmoon:ilun/sol_2",
+        "volume": 0.34,
+        "pitch": 1.0
+      },
+      {
+        "name": "behemothmoon:ilun/sol_3",
+        "volume": 0.34,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.garde_archer.etui": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_archer.etui",
+    "sounds": [
+      {
+        "name": "behemothmoon:ilun/etui",
+        "volume": 0.54,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.garde_archer.cran": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_archer.cran",
+    "sounds": [
+      {
+        "name": "behemothmoon:ilun/cran",
+        "volume": 0.39,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.garde_archer.tension": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_archer.tension",
+    "sounds": [
+      {
+        "name": "behemothmoon:ilun/tension",
+        "volume": 0.46,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.garde_archer.tir": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_archer.tir",
+    "sounds": [
+      {
+        "name": "behemothmoon:ilun/tir",
+        "volume": 0.93,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.garde_archer.touche": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_archer.touche",
+    "sounds": [
+      {
+        "name": "behemothmoon:ilun/impact",
+        "volume": 0.62,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.garde_soigneuse.hurt": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_soigneuse.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.hurt",
+        "type": "event",
+        "volume": 0.8,
+        "pitch": 1.15
+      }
+    ]
+  },
+  "creature.garde_soigneuse.death": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_soigneuse.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.death",
+        "type": "event",
+        "volume": 0.9,
+        "pitch": 1.15
+      }
+    ]
+  },
+  "creature.garde_soigneuse.ambient": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_soigneuse.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:item.armor.equip_chain",
+        "type": "event",
+        "volume": 0.3,
+        "pitch": 0.95
+      }
+    ]
+  },
+  "creature.garde_soigneuse.step": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_soigneuse.step",
+    "sounds": [
+      {
+        "name": "behemothmoon:ilun/sol_0",
+        "volume": 0.34,
+        "pitch": 1.0
+      },
+      {
+        "name": "behemothmoon:ilun/sol_1",
+        "volume": 0.34,
+        "pitch": 1.0
+      },
+      {
+        "name": "behemothmoon:ilun/sol_2",
+        "volume": 0.34,
+        "pitch": 1.0
+      },
+      {
+        "name": "behemothmoon:ilun/sol_3",
+        "volume": 0.34,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.garde_soigneuse.appel": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_soigneuse.appel",
+    "sounds": [
+      {
+        "name": "behemothmoon:ilun/appel",
+        "volume": 0.46,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.garde_soigneuse.soin": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_soigneuse.soin",
+    "sounds": [
+      {
+        "name": "behemothmoon:ilun/soin",
+        "volume": 0.7,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.garde_soigneuse.aura": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_soigneuse.aura",
+    "sounds": [
+      {
+        "name": "behemothmoon:ilun/aura",
+        "volume": 0.78,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.garde_soigneuse.tome": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_soigneuse.tome",
+    "sounds": [
+      {
+        "name": "behemothmoon:ilun/tome",
+        "volume": 0.43,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.garde_prismiste.hurt": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_prismiste.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.hurt",
+        "type": "event",
+        "volume": 0.8,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.garde_prismiste.death": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_prismiste.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.death",
+        "type": "event",
+        "volume": 0.9,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.garde_prismiste.ambient": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_prismiste.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:item.armor.equip_chain",
+        "type": "event",
+        "volume": 0.3,
+        "pitch": 0.95
+      }
+    ]
+  },
+  "creature.garde_prismiste.step": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_prismiste.step",
+    "sounds": [
+      {
+        "name": "behemothmoon:ilun/sol_0",
+        "volume": 0.34,
+        "pitch": 1.0
+      },
+      {
+        "name": "behemothmoon:ilun/sol_1",
+        "volume": 0.34,
+        "pitch": 1.0
+      },
+      {
+        "name": "behemothmoon:ilun/sol_2",
+        "volume": 0.34,
+        "pitch": 1.0
+      },
+      {
+        "name": "behemothmoon:ilun/sol_3",
+        "volume": 0.34,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.garde_prismiste.pages": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_prismiste.pages",
+    "sounds": [
+      {
+        "name": "behemothmoon:ilun/pages",
+        "volume": 0.46,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.garde_prismiste.tome": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_prismiste.tome",
+    "sounds": [
+      {
+        "name": "behemothmoon:ilun/tome",
+        "volume": 0.5,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.garde_prismiste.tir": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_prismiste.tir",
+    "sounds": [
+      {
+        "name": "behemothmoon:ilun/eclat",
+        "volume": 0.78,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.garde_prismiste.touche": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_prismiste.touche",
+    "sounds": [
+      {
+        "name": "behemothmoon:ilun/verre",
+        "volume": 0.7,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.garde_prismiste.verre": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_prismiste.verre",
+    "sounds": [
+      {
+        "name": "behemothmoon:ilun/verre",
+        "volume": 0.39,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.garde_prismiste.elan": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_prismiste.elan",
+    "sounds": [
+      {
+        "name": "behemothmoon:ilun/elan",
+        "volume": 0.46,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.garde_prismiste.geode": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_prismiste.geode",
+    "sounds": [
+      {
+        "name": "behemothmoon:ilun/geode",
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.garde_prismiste.beam": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_prismiste.beam",
+    "sounds": [
+      {
+        "name": "behemothmoon:ilun/rayon",
+        "volume": 0.99,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.garde_prismiste.brume": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_prismiste.brume",
+    "sounds": [
+      {
+        "name": "behemothmoon:ilun/brume",
+        "volume": 0.99,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.garde_cavalier.hurt": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_cavalier.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.hurt",
+        "type": "event",
+        "volume": 0.8,
+        "pitch": 0.9
+      }
+    ]
+  },
+  "creature.garde_cavalier.death": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_cavalier.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.death",
+        "type": "event",
+        "volume": 0.9,
+        "pitch": 0.9
+      }
+    ]
+  },
+  "creature.garde_cavalier.ambient": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_cavalier.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:item.armor.equip_chain",
+        "type": "event",
+        "volume": 0.3,
+        "pitch": 0.95
+      }
+    ]
+  },
+  "creature.garde_cavalier.pas": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_cavalier.pas",
+    "sounds": [
+      {
+        "name": "behemothmoon:ilun/sol_0",
+        "volume": 0.45,
+        "pitch": 1.0
+      },
+      {
+        "name": "behemothmoon:ilun/sol_1",
+        "volume": 0.45,
+        "pitch": 1.0
+      },
+      {
+        "name": "behemothmoon:ilun/sol_2",
+        "volume": 0.45,
+        "pitch": 1.0
+      },
+      {
+        "name": "behemothmoon:ilun/sol_3",
+        "volume": 0.45,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.garde_cavalier.etui": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_cavalier.etui",
+    "sounds": [
+      {
+        "name": "behemothmoon:ilun/etui",
+        "volume": 0.67,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.garde_cavalier.cran": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_cavalier.cran",
+    "sounds": [
+      {
+        "name": "behemothmoon:ilun/cran",
+        "volume": 0.68,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.garde_cavalier.tension": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_cavalier.tension",
+    "sounds": [
+      {
+        "name": "behemothmoon:ilun/tension",
+        "volume": 0.46,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.garde_cavalier.tir": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_cavalier.tir",
+    "sounds": [
+      {
+        "name": "behemothmoon:ilun/trait",
+        "volume": 0.99,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.garde_cavalier.touche": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_cavalier.touche",
+    "sounds": [
+      {
+        "name": "behemothmoon:ilun/impact",
+        "volume": 0.7,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.garde_eclaireuse.hurt": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_eclaireuse.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.hurt",
+        "type": "event",
+        "volume": 0.8,
+        "pitch": 1.2
+      }
+    ]
+  },
+  "creature.garde_eclaireuse.death": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_eclaireuse.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.death",
+        "type": "event",
+        "volume": 0.9,
+        "pitch": 1.2
+      }
+    ]
+  },
+  "creature.garde_eclaireuse.ambient": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_eclaireuse.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:item.armor.equip_chain",
+        "type": "event",
+        "volume": 0.3,
+        "pitch": 0.95
+      }
+    ]
+  },
+  "creature.garde_eclaireuse.step": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_eclaireuse.step",
+    "sounds": [
+      {
+        "name": "behemothmoon:ilun/sol_0",
+        "volume": 0.34,
+        "pitch": 1.0
+      },
+      {
+        "name": "behemothmoon:ilun/sol_1",
+        "volume": 0.34,
+        "pitch": 1.0
+      },
+      {
+        "name": "behemothmoon:ilun/sol_2",
+        "volume": 0.34,
+        "pitch": 1.0
+      },
+      {
+        "name": "behemothmoon:ilun/sol_3",
+        "volume": 0.34,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.garde_eclaireuse.tissu": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_eclaireuse.tissu",
+    "sounds": [
+      {
+        "name": "behemothmoon:ilun/tissu",
+        "volume": 0.39,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.garde_eclaireuse.epee": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_eclaireuse.epee",
+    "sounds": [
+      {
+        "name": "behemothmoon:ilun/epee",
+        "volume": 0.85,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.garde_eclaireuse.dague": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_eclaireuse.dague",
+    "sounds": [
+      {
+        "name": "behemothmoon:ilun/dague",
+        "volume": 0.84,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.garde_eclaireuse.elan": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_eclaireuse.elan",
+    "sounds": [
+      {
+        "name": "behemothmoon:ilun/elan",
+        "volume": 0.71,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.garde_eclaireuse.mouvement": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_eclaireuse.mouvement",
+    "sounds": [
+      {
+        "name": "behemothmoon:ilun/mouvement",
+        "volume": 0.51,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.garde_eclaireuse.atterri": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_eclaireuse.atterri",
+    "sounds": [
+      {
+        "name": "behemothmoon:ilun/atterri",
+        "volume": 0.78,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.garde_eclaireuse.roule": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_eclaireuse.roule",
+    "sounds": [
+      {
+        "name": "behemothmoon:ilun/roule",
+        "volume": 0.59,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.garde_eclaireuse.touche": {
+    "subtitle": "subtitles.behemothmoon.creature.garde_eclaireuse.touche",
+    "sounds": [
+      {
+        "name": "behemothmoon:ilun/impact",
+        "volume": 0.78,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.golem_de_selenite.step": {
+    "subtitle": "subtitles.behemothmoon.creature.golem_de_selenite.step",
+    "sounds": [
+      {
+        "name": "behemothmoon:golem_de_selenite/pas_1",
+        "volume": 0.9,
+        "pitch": 1.0
+      },
+      {
+        "name": "behemothmoon:golem_de_selenite/pas_2",
+        "volume": 0.9,
+        "pitch": 1.0
+      },
+      {
+        "name": "behemothmoon:golem_de_selenite/pas_3",
+        "volume": 0.9,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.golem_de_selenite.eveil": {
+    "subtitle": "subtitles.behemothmoon.creature.golem_de_selenite.eveil",
+    "sounds": [
+      {
+        "name": "behemothmoon:golem_de_selenite/eveil",
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.golem_de_selenite.veille": {
+    "subtitle": "subtitles.behemothmoon.creature.golem_de_selenite.veille",
+    "sounds": [
+      {
+        "name": "behemothmoon:golem_de_selenite/veille",
+        "volume": 0.8,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.golem_de_selenite.fleur": {
+    "subtitle": "subtitles.behemothmoon.creature.golem_de_selenite.fleur",
+    "sounds": [
+      {
+        "name": "behemothmoon:golem_de_selenite/fleur",
+        "volume": 0.8,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.golem_de_selenite.revers": {
+    "subtitle": "subtitles.behemothmoon.creature.golem_de_selenite.revers",
+    "sounds": [
+      {
+        "name": "behemothmoon:golem_de_selenite/revers",
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.golem_de_selenite.soulever": {
+    "subtitle": "subtitles.behemothmoon.creature.golem_de_selenite.soulever",
+    "sounds": [
+      {
+        "name": "behemothmoon:golem_de_selenite/soulever",
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.golem_de_selenite.fracas": {
+    "subtitle": "subtitles.behemothmoon.creature.golem_de_selenite.fracas",
+    "sounds": [
+      {
+        "name": "behemothmoon:golem_de_selenite/fracas",
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.golem_de_selenite.hurt": {
+    "subtitle": "subtitles.behemothmoon.creature.golem_de_selenite.hurt",
+    "sounds": [
+      {
+        "name": "behemothmoon:golem_de_selenite/choc",
+        "volume": 0.9,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.golem_de_selenite.death": {
+    "subtitle": "subtitles.behemothmoon.creature.golem_de_selenite.death",
+    "sounds": [
+      {
+        "name": "behemothmoon:golem_de_selenite/briser",
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.golem_de_selenite.reparer": {
+    "subtitle": "subtitles.behemothmoon.creature.golem_de_selenite.reparer",
+    "sounds": [
+      {
+        "name": "behemothmoon:golem_de_selenite/reparer",
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.gardien_des_memoires.accueillir": {
+    "subtitle": "subtitles.behemothmoon.creature.gardien_des_memoires.accueillir",
+    "sounds": [
+      {
+        "name": "behemothmoon:anciens/accueillir",
+        "volume": 0.8,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.gardien_des_memoires.tourner": {
+    "subtitle": "subtitles.behemothmoon.creature.gardien_des_memoires.tourner",
+    "sounds": [
+      {
+        "name": "behemothmoon:anciens/tourner",
+        "volume": 0.8,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.gardien_des_memoires.invoquer": {
+    "subtitle": "subtitles.behemothmoon.creature.gardien_des_memoires.invoquer",
+    "sounds": [
+      {
+        "name": "behemothmoon:anciens/invoquer",
+        "volume": 0.8,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.gardien_des_memoires.dissiper": {
+    "subtitle": "subtitles.behemothmoon.creature.gardien_des_memoires.dissiper",
+    "sounds": [
+      {
+        "name": "behemothmoon:anciens/dissiper",
+        "volume": 0.8,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.gardien_des_memoires.revenir": {
+    "subtitle": "subtitles.behemothmoon.creature.gardien_des_memoires.revenir",
+    "sounds": [
+      {
+        "name": "behemothmoon:anciens/revenir",
+        "volume": 0.8,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.gardien_des_memoires.step": {
+    "subtitle": "subtitles.behemothmoon.creature.gardien_des_memoires.step",
+    "sounds": [
+      {
+        "name": "behemothmoon:ilun/sol_0",
+        "volume": 0.25,
+        "pitch": 1.0
+      },
+      {
+        "name": "behemothmoon:ilun/sol_2",
+        "volume": 0.25,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.grand_gardien.step": {
+    "subtitle": "subtitles.behemothmoon.creature.grand_gardien.step",
+    "sounds": [
+      {
+        "name": "behemothmoon:anciens/pas",
+        "volume": 0.5,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.grand_gardien.tissu": {
+    "subtitle": "subtitles.behemothmoon.creature.grand_gardien.tissu",
+    "sounds": [
+      {
+        "name": "behemothmoon:anciens/tissu",
+        "volume": 0.5,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.grand_gardien.etoile": {
+    "subtitle": "subtitles.behemothmoon.creature.grand_gardien.etoile",
+    "sounds": [
+      {
+        "name": "behemothmoon:anciens/etoile",
+        "volume": 0.45,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.grand_gardien.route": {
+    "subtitle": "subtitles.behemothmoon.creature.grand_gardien.route",
+    "sounds": [
+      {
+        "name": "behemothmoon:anciens/route",
+        "volume": 0.9,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.grand_gardien.lotus": {
+    "subtitle": "subtitles.behemothmoon.creature.grand_gardien.lotus",
+    "sounds": [
+      {
+        "name": "behemothmoon:anciens/lotus",
+        "volume": 0.85,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.grand_gardien.pluie": {
+    "subtitle": "subtitles.behemothmoon.creature.grand_gardien.pluie",
+    "sounds": [
+      {
+        "name": "behemothmoon:anciens/pluie",
+        "volume": 0.4,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.grand_gardien.abri": {
+    "subtitle": "subtitles.behemothmoon.creature.grand_gardien.abri",
+    "sounds": [
+      {
+        "name": "behemothmoon:anciens/abri",
+        "volume": 0.8,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.grand_gardien.releve": {
+    "subtitle": "subtitles.behemothmoon.creature.grand_gardien.releve",
+    "sounds": [
+      {
+        "name": "behemothmoon:anciens/releve",
+        "volume": 0.85,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "creature.ysmera.rayon": {
+    "subtitle": "subtitles.behemothmoon.creature.ysmera.rayon",
+    "sounds": [
+      {
+        "name": "behemothmoon:ysmera/rayon",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "creature.ysmera.appel": {
+    "subtitle": "subtitles.behemothmoon.creature.ysmera.appel",
+    "sounds": [
+      {
+        "name": "behemothmoon:ysmera/appel",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "creature.ysmera.chaines": {
+    "subtitle": "subtitles.behemothmoon.creature.ysmera.chaines",
+    "sounds": [
+      {
+        "name": "behemothmoon:ysmera/chaines",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "creature.ysmera.ascension": {
+    "subtitle": "subtitles.behemothmoon.creature.ysmera.ascension",
+    "sounds": [
+      {
+        "name": "behemothmoon:ysmera/ascension",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "creature.ysmera.eclipse": {
+    "subtitle": "subtitles.behemothmoon.creature.ysmera.eclipse",
+    "sounds": [
+      {
+        "name": "behemothmoon:ysmera/eclipse",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "creature.ysmera.spectres_3": {
+    "subtitle": "subtitles.behemothmoon.creature.ysmera.spectres_3",
+    "sounds": [
+      {
+        "name": "behemothmoon:ysmera/spectres_3",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "creature.ysmera.spectres_4": {
+    "subtitle": "subtitles.behemothmoon.creature.ysmera.spectres_4",
+    "sounds": [
+      {
+        "name": "behemothmoon:ysmera/spectres_4",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "creature.ysmera.spectres_5": {
+    "subtitle": "subtitles.behemothmoon.creature.ysmera.spectres_5",
+    "sounds": [
+      {
+        "name": "behemothmoon:ysmera/spectres_5",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "creature.ysmera.garde": {
+    "subtitle": "subtitles.behemothmoon.creature.ysmera.garde",
+    "sounds": [
+      {
+        "name": "behemothmoon:ysmera/garde",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "creature.ysmera.bouclier": {
+    "subtitle": "subtitles.behemothmoon.creature.ysmera.bouclier",
+    "sounds": [
+      {
+        "name": "behemothmoon:ysmera/bouclier",
+        "volume": 0.8,
+        "pitch": 1.0,
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "creature.ysmera.chute_9": {
+    "subtitle": "subtitles.behemothmoon.creature.ysmera.chute_9",
+    "sounds": [
+      {
+        "name": "behemothmoon:ysmera/chute_9",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "creature.ysmera.expiration": {
+    "subtitle": "subtitles.behemothmoon.creature.ysmera.expiration",
+    "sounds": [
+      {
+        "name": "behemothmoon:ysmera/expiration",
+        "volume": 0.9,
+        "pitch": 1.0,
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "creature.ysmera.rupture": {
+    "subtitle": "subtitles.behemothmoon.creature.ysmera.rupture",
+    "sounds": [
+      {
+        "name": "behemothmoon:ysmera/rupture",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "creature.ysmera.tintement": {
+    "subtitle": "subtitles.behemothmoon.creature.ysmera.tintement",
+    "sounds": [
+      {
+        "name": "behemothmoon:ysmera/tintement",
+        "volume": 0.8,
+        "pitch": 1.0,
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "creature.ysmera.lame": {
+    "subtitle": "subtitles.behemothmoon.creature.ysmera.lame",
+    "sounds": [
+      {
+        "name": "behemothmoon:ysmera/lame",
+        "volume": 0.8,
+        "pitch": 1.0,
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "creature.ysmera.souffle": {
+    "subtitle": "subtitles.behemothmoon.creature.ysmera.souffle",
+    "sounds": [
+      {
+        "name": "behemothmoon:ysmera/souffle",
+        "volume": 0.6,
+        "pitch": 1.0,
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "creature.ysmera.chute": {
+    "subtitle": "subtitles.behemothmoon.creature.ysmera.chute",
+    "sounds": [
+      {
+        "name": "behemothmoon:ysmera/chute_1",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 48
+      },
+      {
+        "name": "behemothmoon:ysmera/chute_2",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 48
+      },
+      {
+        "name": "behemothmoon:ysmera/chute_3",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "creature.ysmera.hurt": {
+    "subtitle": "subtitles.behemothmoon.creature.ysmera.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.hurt",
+        "type": "event",
+        "volume": 0.8,
+        "pitch": 1.25
+      }
+    ]
+  },
+  "creature.ysmera.death": {
+    "subtitle": "subtitles.behemothmoon.creature.ysmera.death",
+    "sounds": [
+      {
+        "name": "behemothmoon:ysmera/expiration",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 48
+      }
+    ]
+  },
   "echo.clochette": {
     "subtitle": "subtitles.behemothmoon.echo.clochette",
     "sounds": [
@@ -5928,6 +7190,195 @@
         "pitch": 0.8,
         "attenuation_distance": 64
       }
+    ]
+  },
+  "creature.korvath.repos": {
+    "sounds": [
+      {
+        "name": "behemothmoon:korvath/repos"
+      }
+    ]
+  },
+  "creature.korvath.veille": {
+    "sounds": [
+      {
+        "name": "behemothmoon:korvath/veille"
+      }
+    ]
+  },
+  "creature.korvath.marche": {
+    "sounds": [
+      {
+        "name": "behemothmoon:korvath/marche"
+      }
+    ]
+  },
+  "creature.korvath.assaut": {
+    "sounds": [
+      {
+        "name": "behemothmoon:korvath/assaut"
+      }
+    ]
+  },
+  "creature.korvath.entree": {
+    "sounds": [
+      {
+        "name": "behemothmoon:korvath/entree"
+      }
+    ]
+  },
+  "creature.korvath.ascension": {
+    "sounds": [
+      {
+        "name": "behemothmoon:korvath/ascension"
+      }
+    ]
+  },
+  "creature.korvath.apogee": {
+    "sounds": [
+      {
+        "name": "behemothmoon:korvath/apogee"
+      }
+    ]
+  },
+  "creature.korvath.revers": {
+    "sounds": [
+      {
+        "name": "behemothmoon:korvath/revers"
+      }
+    ]
+  },
+  "creature.korvath.seisme": {
+    "sounds": [
+      {
+        "name": "behemothmoon:korvath/seisme"
+      }
+    ]
+  },
+  "creature.korvath.rotation": {
+    "sounds": [
+      {
+        "name": "behemothmoon:korvath/rotation"
+      }
+    ]
+  },
+  "creature.korvath.bond": {
+    "sounds": [
+      {
+        "name": "behemothmoon:korvath/bond"
+      }
+    ]
+  },
+  "creature.korvath.riposte": {
+    "sounds": [
+      {
+        "name": "behemothmoon:korvath/riposte"
+      }
+    ]
+  },
+  "creature.korvath.talon": {
+    "sounds": [
+      {
+        "name": "behemothmoon:korvath/talon"
+      }
+    ]
+  },
+  "creature.korvath.choc": {
+    "sounds": [
+      {
+        "name": "behemothmoon:korvath/choc"
+      }
+    ]
+  },
+  "creature.korvath.chute": {
+    "sounds": [
+      {
+        "name": "behemothmoon:korvath/chute"
+      }
+    ]
+  },
+  "creature.korvath.rappel": {
+    "sounds": [
+      {
+        "name": "behemothmoon:korvath/rappel"
+      }
+    ]
+  },
+  "creature.korvath.jugement": {
+    "sounds": [
+      {
+        "name": "behemothmoon:korvath/jugement"
+      }
+    ]
+  },
+  "creature.korvath.charge": {
+    "sounds": [
+      {
+        "name": "behemothmoon:korvath/charge"
+      }
+    ]
+  },
+  "creature.korvath.cercle": {
+    "sounds": [
+      {
+        "name": "behemothmoon:korvath/cercle"
+      }
+    ]
+  },
+  "creature.korvath.rempart": {
+    "sounds": [
+      {
+        "name": "behemothmoon:korvath/rempart"
+      }
+    ]
+  },
+  "creature.korvath.verdict": {
+    "sounds": [
+      {
+        "name": "behemothmoon:korvath/verdict"
+      }
+    ]
+  },
+  "creature.korvath.musique_1": {
+    "sounds": [
+      {
+        "name": "behemothmoon:korvath/musique_1",
+        "stream": true
+      }
+    ]
+  },
+  "creature.korvath.musique_2": {
+    "sounds": [
+      {
+        "name": "behemothmoon:korvath/musique_2",
+        "stream": true
+      }
+    ]
+  },
+  "creature.korvath.musique_3": {
+    "sounds": [
+      {
+        "name": "behemothmoon:korvath/musique_3",
+        "stream": true
+      }
+    ]
+  },
+  "miroir_aelthir.eveil": {
+    "subtitle": "miroir.behemothmoon.aelthir.eveil",
+    "sounds": [
+      "behemothmoon:miroir_aelthir/eveil"
+    ]
+  },
+  "miroir_aelthir.reponse": {
+    "subtitle": "miroir.behemothmoon.aelthir.reponse",
+    "sounds": [
+      "behemothmoon:miroir_aelthir/reponse"
+    ]
+  },
+  "miroir_aelthir.silence": {
+    "subtitle": "miroir.behemothmoon.aelthir.silence",
+    "sounds": [
+      "behemothmoon:miroir_aelthir/silence"
     ]
   }
 }

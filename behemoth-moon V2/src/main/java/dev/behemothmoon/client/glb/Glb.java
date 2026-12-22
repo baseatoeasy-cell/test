@@ -32,6 +32,9 @@ public final class Glb {
     public final List<byte[]> textures = new ArrayList<>();
     public final Map<String, Clip> clips = new HashMap<>();
     public final List<Integer> roots = new ArrayList<>();
+    /** v2.35.0 - another model of the mod this one wears (its own textures only), or whose clips it plays (same skeleton). */
+    public String base = "";
+    public String clipsOf = "";
 
     public static final class Node {
         public String name = "";
@@ -141,6 +144,11 @@ public final class Glb {
         }
 
         Glb read() {
+            if (json.has("asset") && json.getAsJsonObject("asset").has("extras")) {
+                JsonObject x = json.getAsJsonObject("asset").getAsJsonObject("extras");
+                glb.base = str(x, "base");
+                glb.clipsOf = str(x, "clips");
+            }
             for (JsonElement e : arr("nodes")) {
                 JsonObject o = e.getAsJsonObject();
                 Node n = new Node();

@@ -104,3 +104,7 @@ NAMES.update({
 })
 if __name__ == "__main__":
     print(len(NAMES), "names", len(JEI), "pages")
+
+import textes as _t  # noqa: E402  - creatures, bosses, elders, mirror, trophies
+NAMES.update(_t.NAMES)
+JEI.update(_t.JEI)

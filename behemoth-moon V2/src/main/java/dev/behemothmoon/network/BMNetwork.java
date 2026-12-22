@@ -20,7 +20,7 @@ import java.util.function.Supplier;
 public final class BMNetwork {
 
     /** Bumped whenever a packet changes: client and server must run the same version of the mod. */
-    private static final String PROTOCOL = "16";
+    private static final String PROTOCOL = "17";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             BehemothMoon.id("main"), () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
 
@@ -57,6 +57,8 @@ public final class BMNetwork {
         CHANNEL.registerMessage(13, VeshFlapFx.class, (m, b) -> b.writeVarInt(m.entityId()), b -> new VeshFlapFx(b.readVarInt()), VeshFlapFx::handle,
                 Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         dev.behemothmoon.val.PhonoOrdre.enregistrer(CHANNEL, 15); // v2.33.0 - the phonograph's buttons
+        dev.behemothmoon.val.Causerie.register(CHANNEL, 17); // v2.35.0 - the elders' words (17, 18)
+        CHANNEL.registerMessage(16, ValSpell.class, ValSpell::encode, ValSpell::decode, ValSpell::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(14, ValGestureFx.class, ValGestureFx::encode, ValGestureFx::decode, ValGestureFx::handle,
                 Optional.of(NetworkDirection.PLAY_TO_CLIENT));
     }
@@ -81,6 +83,43 @@ public final class BMNetwork {
                     () -> () -> dev.behemothmoon.client.VeshClient.flapped(msg.entityId())));
             ctx.get().setPacketHandled(true);
         }
+    }
+
+    /** v2.35.0 - a spell of the Val's soldiers begins (creature/ValArts): its caster, who it is for, where. */
+    public record ValSpell(int caster, int kind, long start, java.util.List<Integer> whom, java.util.List<net.minecraft.world.phys.Vec3> where) {
+        void encode(net.minecraft.network.FriendlyByteBuf b) {
+            b.writeVarInt(caster);
+            b.writeByte(kind);
+            b.writeLong(start);
+            b.writeVarInt(whom.size());
+            whom.forEach(b::writeVarInt);
+            b.writeVarInt(where.size());
+            where.forEach(v -> b.writeDouble(v.x).writeDouble(v.y).writeDouble(v.z));
+        }
+
+        static ValSpell decode(net.minecraft.network.FriendlyByteBuf b) {
+            int caster = b.readVarInt(), kind = b.readByte();
+            long start = b.readLong();
+            java.util.List<Integer> whom = new java.util.ArrayList<>();
+            for (int n = Math.min(64, b.readVarInt()); n > 0; n--) {
+                whom.add(b.readVarInt());
+            }
+            java.util.List<net.minecraft.world.phys.Vec3> where = new java.util.ArrayList<>();
+            for (int n = Math.min(64, b.readVarInt()); n > 0; n--) {
+                where.add(new net.minecraft.world.phys.Vec3(b.readDouble(), b.readDouble(), b.readDouble()));
+            }
+            return new ValSpell(caster, kind, start, whom, where);
+        }
+
+        public static void handle(ValSpell msg, Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT,
+                    () -> () -> dev.behemothmoon.client.fx.ValSpells.begin(msg)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    public static void valSpell(net.minecraft.world.entity.Entity caster, int kind, java.util.List<Integer> whom, java.util.List<net.minecraft.world.phys.Vec3> where) {
+        CHANNEL.send(PacketDistributor.TRACKING_ENTITY.with(() -> caster), new ValSpell(caster.getId(), kind, caster.level().getGameTime(), whom, where));
     }
 
     /** v2.32.0 - a Sélénien's gesture at his post (kind 1 "travail"; ticks 0 stops it), for all who see him. */

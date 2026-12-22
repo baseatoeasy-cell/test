@@ -1,0 +1,168 @@
+{
+  "width": 1.4,
+  "height": 3.6,
+  "health": 260,
+  "speed": 0.3,
+  "attack": 20,
+  "armor": 14,
+  "toughness": 4,
+  "knockback_resistance": 0.7,
+  "xp": [
+    5,
+    5
+  ],
+  "category": "creature",
+  "idle": "repos",
+  "walk": "marche",
+  "walk_speed": 0.844,
+  "speed_factor": 1.9,
+  "run": "trot",
+  "run_speed": 1.625,
+  "behavior": {
+    "guard": true,
+    "detect": 22,
+    "round": 10,
+    "keep": [
+      6.5,
+      16.0
+    ],
+    "attacks": [
+      {
+        "clip": "salve",
+        "range": [
+          5.0,
+          21.0
+        ],
+        "weight": 1,
+        "cooldown": 30,
+        "turn": -90,
+        "bolts": {
+          "times": [
+            2.52
+          ],
+          "fx": "salve@carreau",
+          "kind": 1,
+          "speed": 3.0,
+          "gravity": 0.02,
+          "dmg": 1.5,
+          "reach": 34
+        }
+      }
+    ],
+    "vanish": {
+      "salve": [
+        [
+          "carreau",
+          2.52,
+          3.46
+        ]
+      ]
+    }
+  },
+  "sheet": "Garde d'Ilun (ChatGPT V3), v2.35.0: bolt at 2.52 s, shot to his right from the saddle",
+  "model": "cavalier",
+  "fx": {
+    "salve@carreau": [
+      [
+        2.4,
+        -0.372,
+        3.485,
+        0.161,
+        -1,
+        0,
+        0
+      ],
+      [
+        2.45,
+        -0.372,
+        3.484,
+        0.161,
+        -1,
+        0,
+        0
+      ],
+      [
+        2.5,
+        -0.372,
+        3.484,
+        0.161,
+        -1,
+        0,
+        0
+      ],
+      [
+        2.52,
+        -0.372,
+        3.484,
+        0.161,
+        -1,
+        0,
+        0
+      ]
+    ]
+  },
+  "sounds": {
+    "events": {
+      "hurt": "behemothmoon:creature.garde_cavalier.hurt",
+      "death": "behemothmoon:creature.garde_cavalier.death",
+      "ambient": "behemothmoon:creature.garde_cavalier.ambient",
+      "pas": "behemothmoon:creature.garde_cavalier.pas",
+      "etui": "behemothmoon:creature.garde_cavalier.etui",
+      "cran": "behemothmoon:creature.garde_cavalier.cran",
+      "tension": "behemothmoon:creature.garde_cavalier.tension",
+      "tir": "behemothmoon:creature.garde_cavalier.tir",
+      "touche": "behemothmoon:creature.garde_cavalier.touche"
+    },
+    "clips": {
+      "salve": [
+        [
+          0.14,
+          "tension"
+        ],
+        [
+          0.62,
+          "etui"
+        ],
+        [
+          1.37,
+          "cran"
+        ]
+      ],
+      "marche": [
+        [
+          0.0,
+          "pas"
+        ],
+        [
+          0.36,
+          "pas"
+        ],
+        [
+          0.72,
+          "pas"
+        ],
+        [
+          1.08,
+          "pas"
+        ]
+      ],
+      "trot": [
+        [
+          0.0,
+          "pas"
+        ],
+        [
+          0.48,
+          "pas"
+        ]
+      ]
+    },
+    "interval": 500
+  },
+  "clips": {
+    "salve": 3.6,
+    "repos": 3.2,
+    "marche": 1.44,
+    "trot": 0.96
+  }
+}

@@ -225,6 +225,15 @@ public final class LegionBrain {
         String clip = k.get("clip").getAsString();
         JsonArray w = k.getAsJsonArray("window");
         boolean up = clip.equals(m.clip()) && m.clipTime() >= w.get(0).getAsFloat() && m.clipTime() <= w.get(1).getAsFloat() + 0.1F;
+        boolean within = false;
+        if (!up && k.has("also") && k.getAsJsonObject("also").has(m.clip())) {
+            // v2.35.0 - the Rempart: its pavise is up at the start and at the end of its riposte too
+            for (JsonElement e : k.getAsJsonObject("also").getAsJsonArray(m.clip())) {
+                JsonArray r = e.getAsJsonArray();
+                within |= m.clipTime() >= r.get(0).getAsFloat() && m.clipTime() <= r.get(1).getAsFloat();
+            }
+            up = within;
+        }
         if (!up) {
             boolean swinging = m.busy() && !clip.equals(m.clip());
             if (swinging || m.getRandom().nextFloat() >= f(k, "chance", 0.3F)) {
@@ -238,7 +247,9 @@ public final class LegionBrain {
         level.playSound(null, p.x, p.y, p.z, SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 0.35F, 1.6F + m.getRandom().nextFloat() * 0.2F);
         // v2.26.0 - the stop is seen: golden sparks off the shield, toward the striker, a ring of light at its feet
         BloodFx.shield(level, p, from.position().add(0, 1.0, 0).subtract(p).normalize());
-        RIPOSTE.put(m.getUUID(), m.level().getGameTime());
+        if (!within) {
+            RIPOSTE.put(m.getUUID(), m.level().getGameTime());
+        }
         return true;
     }
 
@@ -384,13 +395,19 @@ public final class LegionBrain {
         @Override
         public boolean canUse() {
             LivingEntity t = m.getTarget();
-            return t != null && t.isAlive() && foe(m, t) && !m.sitting && !m.baby() && !ScarletFauna.dormant(m) && (!m.swimmer() || t.isInWater());
+            return t != null && t.isAlive() && foe(m, t) && !m.sitting && !m.baby() && !ScarletFauna.dormant(m) && (!m.swimmer() || t.isInWater()) && !strayed(t, 0.0F);
+        }
+
+        /** v2.35.0 - a guard of a place does not leave it for good (Golem de sélénite: 24 blocks). */
+        private boolean strayed(LivingEntity t, float more) {
+            float leash = f(beh(), "leash", 0.0F);
+            return leash > 0.0F && m.home != null && t.distanceToSqr(Vec3.atBottomCenterOf(m.home)) > (leash + more) * (leash + more);
         }
 
         @Override
         public boolean canContinueToUse() {
             LivingEntity t = m.getTarget();
-            boolean on = t != null && t.isAlive() && foe(m, t) && t.distanceToSqr(m) < 40.0 * 40.0 && !ScarletFauna.dormant(m) && (!m.swimmer() || t.isInWater());
+            boolean on = t != null && t.isAlive() && foe(m, t) && t.distanceToSqr(m) < 40.0 * 40.0 && !ScarletFauna.dormant(m) && (!m.swimmer() || t.isInWater()) && !strayed(t, 4.0F);
             return on || cur != null;
         }
 
@@ -476,6 +493,19 @@ public final class LegionBrain {
             }
             double d = m.distanceTo(t);
             boolean sees = m.getSensing().hasLineOfSight(t);
+            // v2.35.0 - struck with a foe close by: the Éclaireuse rolls aside, where the ground is free
+            if (b.has("dodge") && m.hurtTime > 0 && d < f(b.getAsJsonObject("dodge"), "near", 4.0F)) {
+                JsonObject k = b.getAsJsonObject("dodge");
+                if (now >= ready.getOrDefault(k.get("clip").getAsString(), 0L)) {
+                    float side = dodgeYaw(t, f(k.getAsJsonObject("lunge"), "distance", 2.75F));
+                    if (!Float.isNaN(side)) {
+                        begin(k, now, t);
+                        yaw = side;
+                        m.setLockedYaw(yaw);
+                        return;
+                    }
+                }
+            }
             // the Aiguilleur slips away from a foe that comes close
             if (b.has("blink") && d < f(b.getAsJsonObject("blink"), "near", 4.5F) && now >= blinkReady) {
                 Vec3 to = blinkSpot(t, b.getAsJsonObject("blink"));
@@ -541,7 +571,11 @@ public final class LegionBrain {
                     int foes = m.level().getEntitiesOfClass(LivingEntity.class, m.getBoundingBox().inflate(3.0), e -> foe(m, e)).size();
                     w += foes >= 2 ? (int) f(a, "crowd", 3.0F) : 0;
                 }
-                boolean ranged = a.has("breath") || a.has("beam") || a.has("seal") || a.has("needles") || a.has("charge") || a.has("tusk_charge") || a.has("web");
+                if (a.has("geode") && t != null) {
+                    // v2.35.0 - the prism mage's fault, first choice on foes together
+                    w += m.level().getEntitiesOfClass(LivingEntity.class, t.getBoundingBox().inflate(3.5), e -> foe(m, e)).size() >= 2 ? 6 : 0;
+                }
+                boolean ranged = a.has("geode") || a.has("bolts") || a.has("breath") || a.has("beam") || a.has("seal") || a.has("needles") || a.has("charge") || a.has("tusk_charge") || a.has("web");
                 if (w <= 0 || ranged && !sees) {
                     continue;
                 }
@@ -587,6 +621,25 @@ public final class LegionBrain {
                 }
             }
             return null;
+        }
+
+        /** v2.35.0 - a way out: to a side first, then back, on firm ground all along; NaN when there is none. */
+        private float dodgeYaw(LivingEntity t, float len) {
+            float to = m.yawTo(t.position());
+            float s = m.getRandom().nextBoolean() ? 1.0F : -1.0F;
+            for (float turn : new float[]{100 * s, -100 * s, 140 * s, -140 * s, 180}) {
+                Vec3 dir = forward(to + turn);
+                boolean free = true;
+                for (double k = 0.5; k <= len + 0.3 && free; k += 0.5) {
+                    var box = m.getBoundingBox().move(dir.scale(k)).deflate(0.05, 0, 0.05);
+                    BlockPos under = BlockPos.containing(m.position().add(dir.scale(k)).add(0, -0.3, 0));
+                    free = m.level().noCollision(m, box) && !m.level().getBlockState(under).getCollisionShape(m.level(), under).isEmpty();
+                }
+                if (free) {
+                    return Mth.wrapDegrees(to + turn);
+                }
+            }
+            return Float.NaN;
         }
 
         /** A charge needs a dry lane as wide and tall as the body all the way to the foe (sheet: 3 x 6 x 4 for the rider). */
@@ -642,7 +695,7 @@ public final class LegionBrain {
             lastPass.clear();
             blocked = false;
             travelled = 0.0F;
-            yaw = t != null ? m.yawTo(t.position()) : m.getYRot();
+            yaw = t != null ? m.yawTo(t.position()) + f(a, "turn", 0.0F) : m.getYRot();
             trace(m.baseSpecies().id + " begins " + curClip + (t != null ? String.format(" at %.2f from %s", m.distanceTo(t), t.getType().toShortString()) : ""));
             m.getNavigation().stop();
             m.fleeing = false;
@@ -657,6 +710,7 @@ public final class LegionBrain {
                 }
             }
             m.perform(0, yaw, curClip);
+            ValArts.cast(m, a, t); // v2.35.0 - the Val's spells are drawn by the clients from their first gesture
         }
 
         /**
@@ -702,7 +756,7 @@ public final class LegionBrain {
             boolean lock = cur.has("lock") || cur.has("charge") || cur.has("tusk_charge") || cur.has("breath") && !cur.has("aim");
             if (!lock && t != null && t.isAlive()) {
                 // it keeps facing its foe until the blow (the locked ones commit at the start: the player can dodge)
-                float next = Mth.approachDegrees(yaw, m.yawTo(t.position()), 12.0F);
+                float next = Mth.approachDegrees(yaw, m.yawTo(t.position()) + f(cur, "turn", 0.0F), 12.0F);
                 if (cur.has("hits") && firstHit() > time) {
                     yaw = next;
                 } else if (!cur.has("hits")) {
@@ -783,6 +837,12 @@ public final class LegionBrain {
             if (cur.has("needles")) {
                 needles(level, cur.getAsJsonObject("needles"), time, t);
             }
+            if (cur.has("bolts")) {
+                ValArts.bolts(m, cur.getAsJsonObject("bolts"), time, t, done);
+            }
+            if (cur.has("geode")) {
+                ValArts.geode(m, cur.getAsJsonObject("geode"), time, t, yaw, done);
+            }
             if (cur.has("buff")) {
                 buff(level, cur.getAsJsonObject("buff"), time);
             }
@@ -800,7 +860,7 @@ public final class LegionBrain {
                 JsonObject l = cur.getAsJsonObject("lunge");
                 float a0 = f(l, "from", 0.5F), a1 = f(l, "to", 1.0F);
                 if (time >= a0 && time <= a1 + 0.05F) {
-                    if (t != null && t.isAlive()) {
+                    if (t != null && t.isAlive() && !l.has("aside")) {
                         yaw = Mth.approachDegrees(yaw, m.yawTo(t.position()), 6.0F);
                         m.setLockedYaw(yaw);
                     }
@@ -1161,7 +1221,9 @@ public final class LegionBrain {
             float len = f(k, "length", 16.0F);
             var hit = level.clip(new ClipContext(palm, palm.add(dir.scale(len)), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, m));
             double reach = hit.getType() == HitResult.Type.MISS ? len : hit.getLocation().distanceTo(palm);
-            BloodFx.beam(level, palm, palm.add(dir.scale(reach)), m.getRandom());
+            if (!k.has("look")) {
+                BloodFx.beam(level, palm, palm.add(dir.scale(reach)), m.getRandom());
+            }
             if (now % (long) f(k, "every", 5.0F) == 0) {
                 for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(palm, palm.add(dir.scale(reach))).inflate(1.0), e -> foe(m, e))) {
                     Vec3 rel = e.position().add(0, e.getBbHeight() * 0.5, 0).subtract(palm);
@@ -1273,10 +1335,17 @@ public final class LegionBrain {
                 blinkTo = null; // the place has closed meanwhile: it stays, its spell not spent
                 return;
             }
-            BloodFx.vanish(level, m.position(), m.getRandom());
+            boolean mist = k.has("look");
+            if (!mist) {
+                BloodFx.vanish(level, m.position(), m.getRandom());
+            }
             m.teleportTo(blinkTo.x, blinkTo.y, blinkTo.z);
             m.getNavigation().stop();
-            BloodFx.appear(level, blinkTo, m.getRandom());
+            if (mist) {
+                ValArts.mist(m, blinkTo);
+            } else {
+                BloodFx.appear(level, blinkTo, m.getRandom());
+            }
             m.playKind("blink");
             // the recharge starts once it has arrived (sheet)
             blinkReady = m.level().getGameTime() + (long) f(k, "cooldown", 160.0F);
@@ -1692,7 +1761,9 @@ public final class LegionBrain {
             if (m.baseSpecies().behavior.has("patrol") && !(TuskerLife.is(m) && TuskerLife.calmed(m)) || m.isLeashed() || m.baby()) {
                 return false;
             }
-            return m.getTarget() == null && !m.busy() && m.home.distSqr(m.blockPosition()) > 64 && Math.floorMod(m.level().getGameTime() - m.getId(), 20L) < 2;
+            // v2.35.0 - those who make rounds (soldiers, golem) come back from beyond them
+            float round = f(m.baseSpecies().behavior, "round", 0.0F);
+            return m.getTarget() == null && !m.busy() && m.home.distSqr(m.blockPosition()) > Math.max(64.0F, (round + 2.0F) * (round + 2.0F)) && Math.floorMod(m.level().getGameTime() - m.getId(), 20L) < 2;
         }
 
         @Override

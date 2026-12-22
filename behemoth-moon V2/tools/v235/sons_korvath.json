@@ -1,0 +1,173 @@
+{
+  "creature.korvath.repos": {
+    "sounds": [
+      {
+        "name": "behemothmoon:korvath/repos"
+      }
+    ]
+  },
+  "creature.korvath.veille": {
+    "sounds": [
+      {
+        "name": "behemothmoon:korvath/veille"
+      }
+    ]
+  },
+  "creature.korvath.marche": {
+    "sounds": [
+      {
+        "name": "behemothmoon:korvath/marche"
+      }
+    ]
+  },
+  "creature.korvath.assaut": {
+    "sounds": [
+      {
+        "name": "behemothmoon:korvath/assaut"
+      }
+    ]
+  },
+  "creature.korvath.entree": {
+    "sounds": [
+      {
+        "name": "behemothmoon:korvath/entree"
+      }
+    ]
+  },
+  "creature.korvath.ascension": {
+    "sounds": [
+      {
+        "name": "behemothmoon:korvath/ascension"
+      }
+    ]
+  },
+  "creature.korvath.apogee": {
+    "sounds": [
+      {
+        "name": "behemothmoon:korvath/apogee"
+      }
+    ]
+  },
+  "creature.korvath.revers": {
+    "sounds": [
+      {
+        "name": "behemothmoon:korvath/revers"
+      }
+    ]
+  },
+  "creature.korvath.seisme": {
+    "sounds": [
+      {
+        "name": "behemothmoon:korvath/seisme"
+      }
+    ]
+  },
+  "creature.korvath.rotation": {
+    "sounds": [
+      {
+        "name": "behemothmoon:korvath/rotation"
+      }
+    ]
+  },
+  "creature.korvath.bond": {
+    "sounds": [
+      {
+        "name": "behemothmoon:korvath/bond"
+      }
+    ]
+  },
+  "creature.korvath.riposte": {
+    "sounds": [
+      {
+        "name": "behemothmoon:korvath/riposte"
+      }
+    ]
+  },
+  "creature.korvath.talon": {
+    "sounds": [
+      {
+        "name": "behemothmoon:korvath/talon"
+      }
+    ]
+  },
+  "creature.korvath.choc": {
+    "sounds": [
+      {
+        "name": "behemothmoon:korvath/choc"
+      }
+    ]
+  },
+  "creature.korvath.chute": {
+    "sounds": [
+      {
+        "name": "behemothmoon:korvath/chute"
+      }
+    ]
+  },
+  "creature.korvath.rappel": {
+    "sounds": [
+      {
+        "name": "behemothmoon:korvath/rappel"
+      }
+    ]
+  },
+  "creature.korvath.jugement": {
+    "sounds": [
+      {
+        "name": "behemothmoon:korvath/jugement"
+      }
+    ]
+  },
+  "creature.korvath.charge": {
+    "sounds": [
+      {
+        "name": "behemothmoon:korvath/charge"
+      }
+    ]
+  },
+  "creature.korvath.cercle": {
+    "sounds": [
+      {
+        "name": "behemothmoon:korvath/cercle"
+      }
+    ]
+  },
+  "creature.korvath.rempart": {
+    "sounds": [
+      {
+        "name": "behemothmoon:korvath/rempart"
+      }
+    ]
+  },
+  "creature.korvath.verdict": {
+    "sounds": [
+      {
+        "name": "behemothmoon:korvath/verdict"
+      }
+    ]
+  },
+  "creature.korvath.musique_1": {
+    "sounds": [
+      {
+        "name": "behemothmoon:korvath/musique_1",
+        "stream": true
+      }
+    ]
+  },
+  "creature.korvath.musique_2": {
+    "sounds": [
+      {
+        "name": "behemothmoon:korvath/musique_2",
+        "stream": true
+      }
+    ]
+  },
+  "creature.korvath.musique_3": {
+    "sounds": [
+      {
+        "name": "behemothmoon:korvath/musique_3",
+        "stream": true
+      }
+    ]
+  }
+}

@@ -47,6 +47,7 @@ public final class BehemothMoon {
         dev.behemothmoon.recipe.StarOfPassageRecipe.register(modBus);
 
         ModSounds.SOUNDS.register(modBus);
+        dev.behemothmoon.ysmera.SpectreRegistry.install(modBus); // v2.35.0: her wraiths
         ModEffects.EFFECTS.register(modBus);
         ModLootModifiers.SERIALIZERS.register(modBus);
         ModBlocks.BLOCKS.register(modBus);
@@ -86,6 +87,9 @@ public final class BehemothMoon {
         dev.behemothmoon.val.ArchitectureVal.register(modBus); // v2.35.0: 184 building blocks (ChatGPT), creative tab of their own
         dev.behemothmoon.legion.ArchitectureLegion.register(modBus);
         dev.behemothmoon.croissant.ArchitectureCroissant.register(modBus);
+        dev.behemothmoon.val.Meubles.register(modBus); // the elders' furniture, the two trophies
+        // (his meeting does not exist in the world yet: the fact is read with the player's, set by an operator only)
+        dev.behemothmoon.aelthir.MiroirAelthir.register(modBus, p -> dev.behemothmoon.val.Causerie.faits(p).getBoolean("aelthir"));
         ModEntities.ENTITIES.register(modBus);
         ModEnchantments.ENCHANTMENTS.register(modBus);
         ModCreativeTabs.TABS.register(modBus);

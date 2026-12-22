@@ -55,7 +55,12 @@ public final class GlbModels implements ResourceManagerReloadListener {
     }
 
     public Loaded get(String name) {
-        return cache.computeIfAbsent(name, this::load).orElse(null);
+        Optional<Loaded> l = cache.get(name);
+        if (l == null) {
+            l = load(name); // (it may load the model it borrows from)
+            cache.put(name, l);
+        }
+        return l.orElse(null);
     }
 
     private Optional<Loaded> load(String name) {
@@ -71,6 +76,12 @@ public final class GlbModels implements ResourceManagerReloadListener {
                 bytes = in.readAllBytes();
             }
             Glb glb = Glb.read(bytes);
+            // v2.35.0 - Korvath's and Ysmera's phases: the same body in other textures, or the same movements
+            Loaded wears = glb.base.isEmpty() ? null : get(glb.base);
+            Loaded moves = glb.clipsOf.isEmpty() ? null : get(glb.clipsOf);
+            if (moves != null) {
+                glb.clips.putAll(moves.glb.clips);
+            }
             ResourceLocation[] textures = new ResourceLocation[glb.textures.size()];
             for (int i = 0; i < textures.length; i++) {
                 byte[] png = glb.textures.get(i);
@@ -85,7 +96,7 @@ public final class GlbModels implements ResourceManagerReloadListener {
             }
             BehemothMoon.LOGGER.info("Behemoth Moon: creature model {} read ({} nodes, {} meshes, {} clips)", name, glb.nodes.size(),
                     glb.meshes.size(), glb.clips.size());
-            return Optional.of(new Loaded(glb, textures));
+            return Optional.of(new Loaded(wears != null ? wears.glb : glb, textures));
         } catch (Exception e) {
             BehemothMoon.LOGGER.error("Behemoth Moon: could not read the creature model {}", file, e);
             return Optional.empty();

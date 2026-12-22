@@ -58,6 +58,8 @@ public final class ModCreativeTabs {
                 dev.behemothmoon.val.ArchitectureVal.objets().forEach(item -> output.accept(item.get()));
                 dev.behemothmoon.legion.ArchitectureLegion.objets().forEach(item -> output.accept(item.get()));
                 dev.behemothmoon.croissant.ArchitectureCroissant.objets().forEach(item -> output.accept(item.get()));
+                output.accept(dev.behemothmoon.aelthir.MiroirAelthir.OBJET.get());
+                dev.behemothmoon.val.Meubles.objets().forEach(output::accept);
             })
             .build());
 

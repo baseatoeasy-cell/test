@@ -1,5 +1,6 @@
 package dev.behemothmoon.creature;
 
+import com.google.gson.JsonObject;
 import dev.behemothmoon.BehemothMoon;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -40,15 +41,18 @@ public final class RoyalGuard {
         return e instanceof BehemoonCreature c && c.baseSpecies().behavior.has("guard");
     }
 
-    static boolean friend(Entity e) {
+    public static boolean friend(Entity e) {
         return is(e) || e instanceof Villager || e instanceof TamableAnimal t && t.isTame();
     }
 
-    static boolean foe(BehemoonCreature m, Entity e) {
+    public static boolean foe(BehemoonCreature m, Entity e) {
         if (!(e instanceof LivingEntity l) || e == m || !l.isAlive() || friend(e) || e instanceof Creeper) {
             return false;
         }
         if (e instanceof Player p) {
+            if (m.baseSpecies().behavior.has("golem")) {
+                return false; // v2.35.0 - a player's golem never turns on a player
+            }
             Long until = ANGER.get(p.getUUID());
             return !p.isCreative() && !p.isSpectator() && until != null && until > m.level().getGameTime();
         }
@@ -66,8 +70,19 @@ public final class RoyalGuard {
 
     static void install(BehemoonCreature m, GoalSelector goals, GoalSelector targets) {
         m.setPersistenceRequired();
-        goals.addGoal(1, new LegionBrain.FightGoal(m));
+        JsonObject b = m.baseSpecies().behavior;
         goals.addGoal(6, new LegionBrain.PostGoal(m));
+        if (b.has("round")) {
+            goals.addGoal(7, new ValArts.RoundGoal(m)); // v2.35.0 - the soldiers and the golem walk about their post
+        }
+        if (b.has("care")) {
+            goals.addGoal(1, new ValArts.CareGoal(m)); // the healer has no foe
+            return;
+        }
+        if (b.has("golem")) {
+            goals.addGoal(5, new dev.behemothmoon.val.GolemDuVal.FlowerGoal(m));
+        }
+        goals.addGoal(1, new LegionBrain.FightGoal(m));
         targets.addGoal(1, new LegionBrain.StruckGoal(m));
         targets.addGoal(2, new WatchGoal(m));
     }
@@ -101,6 +116,15 @@ public final class RoyalGuard {
                 return false;
             }
             m.setTarget(best);
+            float call = LegionBrain.f(m.baseSpecies().behavior, "alarm", 0.0F);
+            if (call > 0.0F) {
+                // v2.35.0 - the Éclaireuse warns those of her patrol around her
+                for (BehemoonCreature g : m.level().getEntitiesOfClass(BehemoonCreature.class, m.getBoundingBox().inflate(call), RoyalGuard::is)) {
+                    if (g != m && g.getTarget() == null && !g.baseSpecies().behavior.has("care") && foe(g, best)) {
+                        g.setTarget(best);
+                    }
+                }
+            }
             return true;
         }
 
@@ -128,7 +152,7 @@ public final class RoyalGuard {
             ANGER.put(p.getUUID(), victim.level().getGameTime() + 600);
         }
         for (BehemoonCreature g : victim.level().getEntitiesOfClass(BehemoonCreature.class, victim.getBoundingBox().inflate(24.0), RoyalGuard::is)) {
-            if (g != victim && g.getTarget() == null && foe(g, by)) {
+            if (g != victim && g.getTarget() == null && !g.baseSpecies().behavior.has("care") && foe(g, by)) {
                 g.setTarget(by);
             }
         }

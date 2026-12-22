@@ -1,0 +1,200 @@
+[
+  {
+    "id": "lunes",
+    "chapitre": "Le ciel",
+    "nom": "Les trois lunes",
+    "titre": "Laquelle est Ilun ?",
+    "bref": "Approche. La turquoise, juste au-dessus de la reliure, c’est Ilun. La grise aux reflets violets s’appelle Kaelun. Et cette petite braise rouge, là-bas, c’est Vesh.",
+    "relance": "Et la grande lumière qui ne bouge pas ?",
+    "detail": "Regarde par la fenêtre cette nuit. Tandis que nos trois lunes traversent le ciel, ton monde reste à la même place. Le premier soir, les voyageurs d’en bas ont souvent du mal à le quitter des yeux.",
+    "renvoi": "soleils",
+    "si": "public"
+  },
+  {
+    "id": "soleils",
+    "chapitre": "Le ciel",
+    "nom": "Deux soleils",
+    "titre": "Pourquoi le ciel change-t-il de couleur ?",
+    "bref": "Chez nous, l’un des soleils est blanc comme de l’or au creuset. L’autre est turquoise. Apporte ce dessin à un marin du Croissant et il te dira que j’ai mal choisi mes encres.",
+    "relance": "Que voit le marin depuis son île ?",
+    "detail": "De l’ambre et du violet sur les Mers de Régolithe. Du côté de la Légion, tu verras un soleil rouge et l’autre pareil à une braise. Le soir, cherche la Lanterne ou la Faux parmi les étoiles. L’Astronome te les montrera.",
+    "renvoi": "croissant",
+    "si": "public"
+  },
+  {
+    "id": "accueil",
+    "chapitre": "Le ciel",
+    "nom": "Ton arrivée",
+    "titre": "Comment connais-tu déjà mon nom ?",
+    "bref": "L’Émissaire nous a parlé de toi. Lorsque les géants sont tombés sur ton monde, tu es resté debout. Tu vois ce nom, en marge ? Je l’ai écrit avant que tu passes notre porte.",
+    "relance": "Qui m’a vu combattre ?",
+    "detail": "Le Grand Gardien t’a remarqué pendant les Lunes Béhémoth. C’est lui qui a demandé ton aide. Si tu cherches à le rencontrer, son Temple se trouve au Jardin de Jade.",
+    "renvoi": "temple",
+    "si": "public"
+  },
+  {
+    "id": "gue",
+    "chapitre": "La vie du Val",
+    "nom": "Au bord du gué",
+    "titre": "Où observer les bêtes de la rivière ?",
+    "bref": "Assieds-toi près des frondes lumineuses quand le jour se lève. L’Échassier d’Ilun vient arpenter le gué. Tu verras son bec descendre avant de distinguer un seul poisson.",
+    "relance": "Et quand la nuit tombe ?",
+    "detail": "Regarde sous les racines. Les poissons des bassins ne sont pas tous ceux de l’eau vive. Puis retourne dans la prairie avec un bocal en verre. Tu pourras y recueillir quelques lucioles.",
+    "renvoi": "dragon",
+    "si": "public"
+  },
+  {
+    "id": "dragon",
+    "chapitre": "La vie du Val",
+    "nom": "Le jade géant",
+    "titre": "Que faire si le grand jade gronde ?",
+    "bref": "Arrête-toi. Sous les racines d’un jade géant, le Dragon peut avoir creusé sa tanière. S’il t’avertit, laisse-lui de la place.",
+    "relance": "Que sait faire le forgeron de ses écailles ?",
+    "detail": "Avec quatre écailles et un plastron de sélénite, il peut façonner le Plastron d’Envol de jade. C’est une pièce dont les apprentis parlent beaucoup. Peu en ont tenu une dans leurs mains.",
+    "renvoi": "minerais",
+    "si": "public"
+  },
+  {
+    "id": "graines",
+    "chapitre": "La vie du Val",
+    "nom": "Du grain au troupeau",
+    "titre": "Que puis-je semer près de la maison ?",
+    "bref": "Fouille les hautes herbes du Val. Tu y trouveras surtout de l’orge d’Ilun. La houe prépare la terre sélénienne, et une barrière suffit pour aider la fève de treille à grimper.",
+    "relance": "Pourquoi le pâtre garde-t-il de l’orge ?",
+    "detail": "Il en tire du fourrage. Tiens-en dans la main et un Valcorne te suivra. Nourris un mâle et une femelle, et bientôt tu auras un petit à surveiller. Gare aux adultes si tu lui fais peur.",
+    "renvoi": "gue",
+    "si": "public"
+  },
+  {
+    "id": "minerais",
+    "chapitre": "La vie du Val",
+    "nom": "Les trois métaux et gemmes",
+    "titre": "Où chercher la sélénite ?",
+    "bref": "Commence sous le Val, dans la pierre lunaire. Si tu vois le lichen turquoise, prends le temps de regarder les parois. Emporte une pioche en netherite ou meilleure.",
+    "relance": "Que trouve-t-on au-delà du Val ?",
+    "detail": "Sous les îles et les fonds du Croissant, de l’argent lunaire. Tout en bas des terres de la Légion, près de la lave, de la sanguinite. Pour l’armure, j’aime notre sélénite. Pour le tranchant, les forgerons te parleront du rouge.",
+    "renvoi": "legion",
+    "si": "public"
+  },
+  {
+    "id": "temple",
+    "chapitre": "Les trois peuples",
+    "nom": "Le Jardin de Jade",
+    "titre": "Que protège le Temple ?",
+    "bref": "Je peux te raconter ce que les familles ont vu. Ce que le Grand Gardien a juré de garder, je l’ignore.",
+    "relance": "Et toi, que gardes-tu ?",
+    "detail": "Ce que l’on veut bien me confier. Une route dessinée par un passeur. Une mesure de musique qu’il faut laisser vide. Même le nom d’un inconnu qui a tenu tête à des géants. Je ne mets pas de réponse là où un témoin a laissé un blanc.",
+    "renvoi": "chanson",
+    "si": "public"
+  },
+  {
+    "id": "croissant",
+    "chapitre": "Les trois peuples",
+    "nom": "Ceux qui voyageaient",
+    "titre": "Les gens du Croissant habitaient-ils ici ?",
+    "bref": "Bien avant la guerre, nous échangions des vivres et des histoires. Ils savaient voyager de monde en monde. Ils avaient choisi de rester sur Béhémoon.",
+    "relance": "Pourquoi ces petits campements ?",
+    "detail": "Ils reprenaient souvent la route à la recherche de ressources. La Légion a détruit leurs cités et les a chassés de leurs terres. Il leur a fallu chercher un refuge. Un explorateur et sa brouette, un mage à ses côtés… Tu les as peut-être déjà croisés ailleurs.",
+    "renvoi": "chanson",
+    "si": "public"
+  },
+  {
+    "id": "chanson",
+    "chapitre": "Les trois peuples",
+    "nom": "Le refrain inachevé",
+    "titre": "Pourquoi la lyre se tait-elle ?",
+    "bref": "Les voyageurs du Croissant chantaient l’autre moitié. Ici, on leur a gardé leur place.",
+    "relance": "Tu peux me montrer la mesure ?",
+    "detail": "Pose un doigt sur la dernière ligne. Écoute les cordes, puis la flûte. Quand le tambour te laisse seul avec le bruit de la salle, attends encore un instant. C’est là qu’une voix venait nous répondre.",
+    "renvoi": "croissant",
+    "si": "public"
+  },
+  {
+    "id": "legion",
+    "chapitre": "Les trois peuples",
+    "nom": "Les terres brûlées",
+    "titre": "Ces plaines ont-elles toujours brûlé ?",
+    "bref": "Non. Sur les cartes les plus anciennes, on y dessinait de l’herbe. La Légion est venue d’un autre monde. Elle a épuisé ces terres. Aujourd’hui, on les reconnaît à la lave et aux arbres morts.",
+    "relance": "Qui commande leurs armées ?",
+    "detail": "Le Chef des Légions. À sa droite, Korvath, le Bourreau Écarlate, mène les titans et les molosses. À sa gauche, Ysmera, la Tisseuse de Sang, dirige les mages. Regarde bien les deux noms avant de partir.",
+    "renvoi": "temple",
+    "si": "public"
+  },
+  {
+    "id": "place",
+    "chapitre": "Mon histoire",
+    "nom": "Ma place dans le Val",
+    "titre": "Que dit ton registre à mon sujet ?",
+    "bref": "J’ai noté tes services sur ce feuillet. Pour les marchés, regarde le petit billet au coin de la page. Les marchands y signalent les incidents encore récents.",
+    "relance": "Puis-je acheter la confiance du Val ?",
+    "detail": "Tu peux aider un marchand à devenir maître en faisant affaire avec lui. Ici, j’inscris les services dont se souviennent les habitants. Si tu les blesses, même un grand nom ne te fera pas retrouver aussitôt ton prix habituel.",
+    "renvoi": "accueil",
+    "si": "public"
+  },
+  {
+    "id": "familles",
+    "chapitre": "Mon histoire",
+    "nom": "Le cahier des familles",
+    "titre": "Pourquoi cette empreinte de farine ?",
+    "bref": "Ce jour-là, on a demandé à la boulangère de signer. Elle avait les mains pleines. J’ai voulu nettoyer la page. Elle m’a regardé comme si j’allais effacer son nom.",
+    "relance": "Qu’a-t-elle écrit ensuite ?",
+    "detail": "Rien. La marque de sa main lui suffisait. Depuis, lorsqu’un enfant me demande comment reconnaître son pain, je lui montre le petit doigt qui ne touche pas tout à fait le papier.",
+    "renvoi": "graines",
+    "si": "allie"
+  },
+  {
+    "id": "garde",
+    "chapitre": "Mon histoire",
+    "nom": "La garde du parvis",
+    "titre": "Pourquoi les gardiens vont-ils par deux ?",
+    "bref": "Regarde celui qui porte l’espadon et celui dont les poings sont couverts de jade. L’un a besoin d’espace. L’autre peut faire reculer ceux qui s’en approchent trop.",
+    "relance": "Comment traverser leurs rangs ?",
+    "detail": "Attends le salut du parvis. Quand les deux gardiens s’écartent, passe au milieu. Leurs armes restent à l’extérieur du chemin. Même les enfants qui courent devant leurs parents le savent.",
+    "renvoi": "temple",
+    "si": "protecteur"
+  },
+  {
+    "id": "thalven",
+    "chapitre": "Mon histoire",
+    "nom": "Une voix dans la grotte",
+    "titre": "J’ai parlé à Thalven. Tu le savais ?",
+    "bref": "On m’avait rapporté qu’une créature rôdait sous les îles. Tu lui as parlé. C’est une tout autre histoire. Permets que je corrige une ligne.",
+    "relance": "Que vas-tu écrire ?",
+    "detail": "« Thalven, ancien chef du Croissant, a répondu. » Cela suffit. Il a le droit de garder le reste pour lui. Si tu retournes le voir, sache aussi t’arrêter de poser des questions.",
+    "renvoi": "croissant",
+    "si": "thalven"
+  },
+  {
+    "id": "aelthir",
+    "chapitre": "Mon histoire",
+    "nom": "La marge du Temple",
+    "titre": "J’ai rencontré Aelthir. Relisons cette page.",
+    "bref": "Tu as rencontré celui dont parlent ces pages ? Alors reprenons ensemble le passage que je ne comprenais pas.",
+    "relance": "Pourquoi l’encre s’arrête-t-elle là ?",
+    "detail": "À t’entendre, Aelthir a été le premier des nôtres à user de la puissance enfouie. Il s’est arrêté dès qu’il a compris le danger. Je comprends enfin ce qu’il a confié à son disciple, le Grand Gardien. Cette marge, gardons-la entre nous.",
+    "renvoi": "temple",
+    "si": "aelthir"
+  },
+  {
+    "id": "apres",
+    "chapitre": "Mon histoire",
+    "nom": "Au lendemain de la guerre",
+    "titre": "Pourquoi la lune rouge revient-elle ?",
+    "bref": "Tu as vu Khar’Zuul fuir seul. Avant de partir, il a lancé un dernier sort. Les Lunes Béhémoth continuent sur ton monde. Prépare-toi à les trouver plus féroces.",
+    "relance": "Et les terres brûlées ?",
+    "detail": "Les patrouilles se sont tues. Certains Écarlates se rendent, d’autres demeurent dans leurs murs. Les nôtres ont repris le chemin des terres dévastées. La guérison prendra du temps.",
+    "renvoi": "legion",
+    "si": "victoire"
+  },
+  {
+    "id": "refrain",
+    "chapitre": "Mon histoire",
+    "nom": "La réponse du Croissant",
+    "titre": "Cette fois, quelqu’un a chanté.",
+    "bref": "Je sais. J’avais la plume sur la page au moment où la voix s’est élevée. Regarde cette tache. Pour une fois, je suis bien content d’avoir tremblé.",
+    "relance": "Les voyageurs vont-ils rester ?",
+    "detail": "Ils reviennent peu à peu. Ils dresseront des tentes, les replieront, repartiront. Quand tu trouveras une place vide, souviens-toi qu’ils savent le chemin du retour.",
+    "renvoi": "chanson",
+    "si": "refrain"
+  }
+]

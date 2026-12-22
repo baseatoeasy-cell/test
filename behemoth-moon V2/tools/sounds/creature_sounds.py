@@ -12,6 +12,7 @@ import_creatures.py adds each species' "sounds" block (sounds_for).
 import collections
 import json
 import os
+import sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "src", "main", "resources")
 MOD = "behemothmoon"
@@ -545,6 +546,12 @@ INTERVAL = {"valcorne": 320, "lynx_du_val": 900, "dragon_de_jade": 600, "plieur_
             "detritivore_volcanique": 900, "drake_de_vesh": 500, "lava_golem": 400, "roussette_des_fumerolles": 900, "gecko_des_lianes": 900}
 
 INTERVAL_GUARDS = {"gardien_espadon": 400, "gardien_gantelets": 400}
+# v2.35.0 - the ten deliveries' creatures
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "v235"))
+import sons as _v235  # noqa: E402
+KINDS.update(_v235.KINDS)
+CLIPS.update(_v235.CLIPS)
+INTERVAL_GUARDS.update(_v235.INTERVAL)
 # v2.21.0: no more sounds of the Vale itself (Alexandre: only the animals); the jade bell and the echo beacon
 AMBIENT = {
     "echo.clochette": ("La clochette de jade tinte", "Jade bell rings", own("item/clochette_jade", volume=1.0, att=32)),
@@ -585,6 +592,9 @@ def main():
         sounds[name] = {"subtitle": f"subtitles.{MOD}.{name}", "sounds": files}
         events.append(name)
         subs[name] = (fr, en)
+    for name, entry in _v235.PLAIN.items():  # (Korvath: no subtitles)
+        sounds[name] = entry
+        events.append(name)
     with open(path, "w", encoding="utf-8") as f:
         json.dump(sounds, f, ensure_ascii=False, indent=2)
         f.write("\n")

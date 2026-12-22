@@ -48,6 +48,7 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
         float side;
         float climb;
         final Map<String, Integer> bones = new java.util.HashMap<>();
+        final Map<String, GlbPose> with = new java.util.HashMap<>();
 
         State(Glb glb) {
             pose = new GlbPose(glb);
@@ -81,6 +82,18 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
         State st = states.get(entity);
         if (st == null || st.pose == null) {
             st = new State(model.glb);
+            states.put(entity, st);
+        } else if (st.pose.glb() != model.glb) {
+            // v2.35.0 - it changed its body in the middle of a clip (Korvath's armours): the movement goes on
+            State old = st;
+            st = new State(model.glb);
+            st.clip = old.clip;
+            st.start = old.start;
+            st.phase = old.phase;
+            st.rate = old.rate;
+            st.last = old.last;
+            st.speed = old.speed;
+            st.fadeStart = -1;
             states.put(entity, st);
         }
         double now = entity.level().getGameTime() + partialTick;
@@ -122,7 +135,18 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
                 pose.rotateLocal(bone, c.ax, c.ay, c.az, c.angle * w);
             }
         }
+        // v2.35.0 - what the hand no longer holds at that time of the clip (the archer's arrow once it has left)
+        if (species.behavior.has("vanish") && species.behavior.getAsJsonObject("vanish").has(clip)) {
+            for (var v : species.behavior.getAsJsonObject("vanish").getAsJsonArray(clip)) {
+                var a = v.getAsJsonArray();
+                Integer bone = st.bones.get(a.get(0).getAsString());
+                if (bone != null && st.phase >= a.get(1).getAsFloat() && st.phase <= a.get(2).getAsFloat()) {
+                    pose.shrink(bone);
+                }
+            }
+        }
         pose.bake();
+        dev.behemothmoon.creature.Arena.home(entity, pose, partialTick); // (Korvath's hammer follows the one it was thrown at)
 
         poseStack.pushPose();
         float originY = poseStack.last().pose().m31(); // the entity's feet, camera-relative (for the ground shadow)
@@ -151,6 +175,12 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
             poseStack.mulPose(Axis.ZP.rotationDegrees((float) Math.sqrt(f) * 90.0F));
         }
         float growK = species.scale * entity.growthScale(); // v2.20.0: a growing young gets bigger
+        if (entity.deathTime > 0 && species.behavior.has("dissolve")) {
+            // v2.35.0 - Ysmera goes out in her own light: nothing is left of her body when it breaks
+            float left = species.duration(species.death) - (entity.deathTime + partialTick) / 20.0F;
+            float cut = species.behavior.get("dissolve").getAsFloat();
+            growK *= Mth.clamp((left - cut + 0.3F) / 0.3F, 0.001F, 1.0F);
+        }
         poseStack.scale(growK, growK, growK);
         int overlay = LivingEntityRenderer.getOverlayCoords(entity, 0.0F);
         // v2.25.1 - parts hidden by the creature's state (the Gecko's dropped tail)
@@ -164,6 +194,15 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
             }
         }
         draw(model, pose, poseStack, buffers, light, overlay, hidden);
+        // v2.35.0 - models that play along with it (the golem's selenite light, the blocks it is built of)
+        if (species.behavior.has("overlay")) {
+            for (var e : species.behavior.getAsJsonArray("overlay")) {
+                overlay(st, e.getAsJsonObject(), clip, poseStack, buffers, light, overlay);
+            }
+        }
+        if (species.behavior.has("trails") && entity.deathTime == 0) {
+            dev.behemothmoon.client.fx.LightPart.trails(species.behavior.getAsJsonObject("trails"), species, clip, st.phase, poseStack, buffers);
+        }
         // v2.33.0 - the royal guards' jade trails, in the model's own frame
         if (species.behavior.has("jfx") && entity.deathTime == 0) {
             JadeFx.draw(species.behavior.getAsJsonObject("jfx"), clip, st.phase, poseStack, buffers);
@@ -181,6 +220,40 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
         }
         poseStack.popPose();
         super.render(entity, entityYaw, partialTick, poseStack, buffers, light);
+    }
+
+    /** A model of the mod drawn with the creature, on the same clip and the same clock, over a span of the clip. */
+    private static void overlay(State st, com.google.gson.JsonObject o, String clip, PoseStack ps, MultiBufferSource buffers, int light, int overlay) {
+        if (o.has("clips") && !o.getAsJsonObject("clips").has(clip)) {
+            return;
+        }
+        if (o.has("clips")) {
+            var span = o.getAsJsonObject("clips").getAsJsonArray(clip);
+            if (st.phase < span.get(0).getAsFloat() || st.phase > span.get(1).getAsFloat()) {
+                return;
+            }
+        }
+        String name = o.get("model").getAsString();
+        GlbModels.Loaded model = GlbModels.INSTANCE.get(name);
+        Glb.Clip c = model == null ? null : model.glb.clips.get(clip);
+        if (c == null) {
+            return;
+        }
+        GlbPose p = st.with.get(name);
+        if (p == null || p.glb() != model.glb) {
+            p = new GlbPose(model.glb);
+            st.with.put(name, p);
+        }
+        p.rest();
+        p.apply(c, st.phase, 1.0F);
+        p.bake();
+        ps.pushPose();
+        if (o.has("at")) {
+            var at = o.getAsJsonArray("at");
+            ps.translate(at.get(0).getAsDouble(), at.get(1).getAsDouble(), at.get(2).getAsDouble());
+        }
+        draw(model, p, ps, buffers, light, overlay);
+        ps.popPose();
     }
 
     /**

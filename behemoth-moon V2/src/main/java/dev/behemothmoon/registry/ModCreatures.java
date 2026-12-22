@@ -56,6 +56,7 @@ public final class ModCreatures {
         EGGS.put("briseur_ecarlate", new int[]{0x1C1718, 0xFF6A20});
         EGGS.put("cavalier_de_bronze", new int[]{0x6E4A26, 0xB0221A});
         EGGS.put("vigie_des_cretes", new int[]{0x5E1E1A, 0xFFB040});
+        EGGS.put("korvath", new int[]{0x302935, 0xB1282E});
         EGGS.put("titan_de_korvath", new int[]{0x302A2C, 0xFF6A20});
         EGGS.put("molosse_de_garde_de_korvath", new int[]{0x2E2426, 0xC48A3A});
         EGGS.put("tusker", new int[]{0x6E2A2C, 0x34405A});
@@ -75,6 +76,18 @@ public final class ModCreatures {
         // v2.33.0 - the Val's royal guards (jade and turquoise)
         EGGS.put("gardien_espadon", new int[]{0xE8E2D0, 0x2FB89A});
         EGGS.put("gardien_gantelets", new int[]{0xE8E2D0, 0x3FD8E0});
+        // v2.35.0 - Ysmera; the Val's seven soldiers, its golem (built, the egg is for trials) and its two elders
+        EGGS.put("ysmera", new int[]{0xEFE6D8, 0xD02418});
+        EGGS.put("garde_lancier", new int[]{0xDCE8E4, 0x3F8FB0});
+        EGGS.put("garde_rempart", new int[]{0xB8C8C8, 0x2E7F96});
+        EGGS.put("garde_archer", new int[]{0xDCE8E4, 0x4C9A6A});
+        EGGS.put("garde_soigneuse", new int[]{0xF2F0E4, 0x59FF9D});
+        EGGS.put("garde_prismiste", new int[]{0xE4E8F4, 0x54CBFF});
+        EGGS.put("garde_cavalier", new int[]{0xC8D4C8, 0x6E8C6A});
+        EGGS.put("garde_eclaireuse", new int[]{0xD8E4D4, 0x2F6E5C});
+        EGGS.put("golem_de_selenite", new int[]{0x5FCFC0, 0xE0C060});
+        EGGS.put("gardien_des_memoires", new int[]{0x4E6E9A, 0xF2F2F2});
+        EGGS.put("grand_gardien", new int[]{0xF2EEDC, 0x3FC8B0});
     }
 
     public static final Map<String, RegistryObject<EntityType<BehemoonCreature>>> TYPES = new LinkedHashMap<>();
@@ -93,7 +106,7 @@ public final class ModCreatures {
                 default -> MobCategory.CREATURE;
             };
             RegistryObject<EntityType<BehemoonCreature>> type = ModEntities.ENTITIES.register(id, () -> {
-                EntityType.Builder<BehemoonCreature> b = EntityType.Builder.<BehemoonCreature>of(BehemoonCreature::new, category)
+                EntityType.Builder<BehemoonCreature> b = EntityType.Builder.<BehemoonCreature>of(factory(id), category)
                         .sized(s.width, s.height)
                         .clientTrackingRange(Math.max(8, (int) Math.ceil(s.width * 4)));
                 // v2.25.0 - the Legion is immune to lava, fire and the Scarlet Magma (Alexandre)
@@ -106,6 +119,16 @@ public final class ModCreatures {
     }
 
     private ModCreatures() {
+    }
+
+    /** v2.35.0 - those who have a class of their own. */
+    private static EntityType.EntityFactory<BehemoonCreature> factory(String id) {
+        return switch (id) {
+            case "ysmera" -> dev.behemothmoon.ysmera.Ysmera::new;
+            case "gardien_des_memoires" -> dev.behemothmoon.val.GardienMemoires::new;
+            case "grand_gardien" -> dev.behemothmoon.val.GrandGardien::new;
+            default -> dev.behemothmoon.creature.Korvath.factory(id);
+        };
     }
 
     /** Called from ModEntities.onAttributes. */

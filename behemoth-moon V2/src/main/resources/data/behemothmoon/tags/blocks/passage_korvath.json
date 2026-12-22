@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:base_stone_overworld",
+    "#minecraft:base_stone_nether",
+    "#minecraft:dirt",
+    "#minecraft:sand",
+    "minecraft:gravel",
+    "minecraft:glass",
+    "minecraft:stone_bricks",
+    "minecraft:cobblestone",
+    "minecraft:cobbled_deepslate",
+    "minecraft:tuff",
+    "minecraft:basalt",
+    "minecraft:bricks"
+  ]
+}
