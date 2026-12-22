@@ -270,6 +270,9 @@ final class KharZuulLumiere {
         }
         Vec3 n = d.scale(1 / l);
         float e = Mth.clamp((c - 3.2F) / 0.12F, 0, 1) * Mth.clamp((6.25F - c) / 0.2F, 0, 1) * (1 + 0.10F * Mth.sin(47 * t));
+        // whoever stands in it still sees him: the light thins out round the eyes
+        Vec3 pres = o.add(d.scale(Mth.clamp(g.eye.subtract(o).dot(d) / (l * l), 0, 1)));
+        g.fade = (float) Mth.clamp(g.eye.distanceTo(pres) / 9, 0.22, 1);
         g.line(ROUGE, o, fin, 46 * e);
         g.line(BRAISE, o, fin, 33 * e);
         g.line(OR, o, fin, 21 * e);
