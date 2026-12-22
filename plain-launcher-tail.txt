@@ -1,0 +1,200 @@
+[21:34:45] [Server thread] [INFO] [SkyShots] q235 1448 chef_des_legions: chef.fendoir, hp 369, target player 8.4
+[21:34:46] [Server thread] [INFO] [trace] chef_des_legions begins bondissante at 10.0 from player phase 3
+[21:34:46] [Server thread] [INFO] [SkyShots] q235 1467 chef_des_legions: chef.bondissante, hp 369, target player 10.0
+[21:34:46] [Server thread] [INFO] [trace] chef_des_legions strikes player x1.15 = 167.4
+[21:34:46] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q236_chef_p3_1.png  sky=1.052 ms/frame over 91 frames  fps=16  land=scarlet_wastes  dome=color
+[21:34:46] [Server thread] [INFO] [SkyShots] q236 chef_des_legions mode 2 phase 3 hp 369/1024 clip chef.bondissante speed 0.00; tester at 7.4
+[21:34:47] [Server thread] [INFO] [SkyShots] q235 1490 chef_des_legions: chef.marche, hp 369, target player 9.9
+[21:34:47] [Server thread] [INFO] [SkyShots] q235 1491 chef_des_legions: chef.course, hp 369, target player 9.9
+[21:34:47] [Server thread] [INFO] [trace] chef_des_legions begins salve at 9.4 from player phase 3
+[21:34:47] [Server thread] [INFO] [SkyShots] q235 1494 chef_des_legions: chef.salve_infernale, hp 369, target player 9.4
+[21:34:48] [Server thread] [INFO] [trace] chef_des_legions strikes player x0.95 = 138.3
+[21:34:48] [Server thread] [INFO] [trace] chef_des_legions strikes player x0.95 = 138.3
+[21:34:49] [Server thread] [INFO] [SkyShots] q236 chef_des_legions mode 2 phase 3 hp 369/1024 clip chef.salve_infernale speed 0.00; tester at 13.6
+[21:34:49] [Server thread] [INFO] [trace] chef_des_legions strikes player x0.95 = 138.3
+[21:34:49] [Server thread] [INFO] [trace] chef_des_legions begins foudre at 19.8 from player phase 3
+[21:34:49] [Server thread] [INFO] [SkyShots] q235 1543 chef_des_legions: chef.foudre, hp 369, target player 19.8
+[21:34:50] [Server thread] [INFO] [trace] chef_des_legions strikes player x1.70 = 247.5
+[21:34:50] [Server thread] [INFO] [trace] chef_des_legions begins eclipse at 5.6 from player phase 3
+[21:34:50] [Server thread] [INFO] [SkyShots] q235 1565 chef_des_legions: chef.eclipse, hp 369, target player 5.6
+[21:34:51] [Render thread] [INFO] [System] [CHAT]  The Lord of the Legions  Let both suns go out!
+[21:34:51] [Server thread] [INFO] [SkyShots] q236 chef_des_legions mode 2 phase 3 hp 369/1024 clip chef.eclipse speed 0.00; tester at 7.7
+[21:34:53] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q236_chef_p3_4.png  sky=0.996 ms/frame over 109 frames  fps=18  land=scarlet_wastes  dome=color
+[21:34:53] [Server thread] [INFO] [SkyShots] q236 chef_des_legions mode 2 phase 3 hp 369/1024 clip chef.eclipse speed 0.00; tester at 8.5
+[21:34:54] [Server thread] [INFO] [trace] chef_des_legions strikes player x0.95 = 138.3
+[21:34:54] [Server thread] [INFO] [trace] chef_des_legions begins plongeon at 13.2 from player phase 3
+[21:34:54] [Server thread] [INFO] [SkyShots] q235 1641 chef_des_legions: chef.plongeon, hp 369, target player 13.2
+[21:34:55] [Server thread] [INFO] [trace] chef_des_legions strikes player x1.50 = 218.4
+[21:34:55] [Server thread] [INFO] [SkyShots] q236 chef_des_legions mode 2 phase 3 hp 369/1024 clip chef.plongeon speed 0.00; tester at 6.3
+[21:34:56] [Server thread] [INFO] [SkyShots] q235 1671 chef_des_legions: chef.marche, hp 369, target player 9.3
+[21:34:56] [Server thread] [INFO] [SkyShots] q235 1672 chef_des_legions: chef.course, hp 369, target player 9.5
+[21:34:56] [Server thread] [INFO] [trace] chef_des_legions begins fendoir at 9.3 from player phase 3
+[21:34:56] [Server thread] [INFO] [SkyShots] q235 1676 chef_des_legions: chef.fendoir, hp 369, target player 9.3
+[21:34:57] [Server thread] [INFO] [trace] chef_des_legions begins taille at 6.0 from player phase 3
+[21:34:57] [Server thread] [INFO] [SkyShots] q235 1695 chef_des_legions: chef.taille, hp 369, target player 6.0
+[21:34:57] [Server thread] [INFO] [trace] chef_des_legions strikes player x0.95 = 138.3
+[21:34:58] [Server thread] [INFO] [trace] chef_des_legions begins revers at 4.9 from player phase 3
+[21:34:58] [Server thread] [INFO] [SkyShots] q235 1707 chef_des_legions: chef.revers, hp 369, target player 4.9
+[21:34:58] [Server thread] [INFO] [SkyShots] q236 chef_des_legions mode 2 phase 3 hp 369/1024 clip chef.revers speed 5.06; tester at 5.3
+[21:34:58] [Server thread] [INFO] [trace] chef_des_legions strikes player x1.00 = 145.6
+[21:34:58] [Server thread] [INFO] [trace] chef_des_legions begins bondissante at 7.3 from player phase 3
+[21:34:58] [Server thread] [INFO] [SkyShots] q235 1717 chef_des_legions: chef.bondissante, hp 369, target player 7.3
+[21:34:58] [Server thread] [INFO] [trace] chef_des_legions strikes player x1.15 = 167.4
+[21:34:59] [Server thread] [INFO] [trace] chef_des_legions begins fendoir at 8.0 from player phase 3
+[21:34:59] [Server thread] [INFO] [SkyShots] q235 1728 chef_des_legions: chef.fendoir, hp 369, target player 8.0
+[21:34:59] [Server thread] [INFO] [trace] chef_des_legions strikes player x1.09 = 158.3
+[21:34:59] [Render thread] [INFO] [SkyShots] q236 chef_fendoir: chef.fendoir 0.75 s, fire 72
+[21:34:59] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q236_chef_fendoir.png  sky=0.956 ms/frame over 123 frames  fps=19  land=scarlet_wastes  dome=color
+[21:35:00] [Server thread] [INFO] [trace] chef_des_legions begins plongeon at 7.3 from player phase 3
+[21:35:00] [Server thread] [INFO] [SkyShots] q235 1746 chef_des_legions: chef.plongeon, hp 369, target player 7.3
+[21:35:01] [Server thread] [INFO] [SkyShots] q235 1776 chef_des_legions: chef.marche, hp 369, target player 4.5
+[21:35:01] [Server thread] [INFO] [trace] chef_des_legions begins execution at 4.3 from player phase 3
+[21:35:01] [Server thread] [INFO] [SkyShots] q235 1782 chef_des_legions: chef.execution, hp 369, target player 4.3
+[21:35:01] [Render thread] [INFO] [System] [CHAT]  The Lord of the Legions  Stay down.
+[21:35:02] [Server thread] [INFO] [trace] chef_des_legions begins salve at 15.0 from player phase 3
+[21:35:02] [Server thread] [INFO] [SkyShots] q235 1801 chef_des_legions: chef.salve_infernale, hp 369, target player 15.0
+[21:35:03] [Server thread] [INFO] [trace] chef_des_legions strikes player x0.95 = 138.3
+[21:35:03] [Render thread] [INFO] [SkyShots] q236 chef_salve: chef.salve_infernale 1.25 s, fire 330
+[21:35:03] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q236_chef_salve.png  sky=0.998 ms/frame over 80 frames  fps=21  land=scarlet_wastes  dome=color
+[21:35:04] [Server thread] [INFO] [trace] chef_des_legions strikes player x0.95 = 138.3
+[21:35:05] [Server thread] [INFO] [trace] chef_des_legions begins foudre at 25.7 from player phase 3
+[21:35:05] [Server thread] [INFO] [SkyShots] q235 1849 chef_des_legions: chef.foudre, hp 369, target player 25.7
+[21:35:05] [Render thread] [INFO] [System] [CHAT]  The Lord of the Legions  You never see it coming.
+[21:35:05] [Server thread] [INFO] [trace] chef_des_legions strikes player x1.70 = 247.5
+[21:35:06] [Server thread] [INFO] [trace] chef_des_legions begins souffle at 6.0 from player phase 3
+[21:35:06] [Server thread] [INFO] [SkyShots] q235 1871 chef_des_legions: chef.souffle, hp 369, target player 6.0
+[21:35:06] [Render thread] [INFO] [System] [CHAT]  The Lord of the Legions  Burn with your oaths.
+[21:35:06] [Server thread] [INFO] [trace] chef_des_legions begins souffle at 10.0 from player phase 3
+[21:35:07] [Server thread] [INFO] [trace] chef_des_legions strikes player x0.42 = 61.2
+[21:35:08] [Server thread] [INFO] [trace] chef_des_legions strikes player x0.42 = 61.2
+[21:35:08] [Render thread] [INFO] [SkyShots] q236 chef_souffle: chef.souffle 1.40 s, fire 724
+[21:35:08] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q236_chef_souffle.png  sky=0.983 ms/frame over 77 frames  fps=18  land=scarlet_wastes  dome=color
+[21:35:08] [Server thread] [INFO] [trace] chef_des_legions strikes player x0.42 = 61.2
+[21:35:08] [Server thread] [INFO] [trace] chef_des_legions strikes player x0.42 = 61.2
+[21:35:08] [Server thread] [INFO] [trace] chef_des_legions strikes player x0.42 = 61.2
+[21:35:09] [Server thread] [INFO] [trace] chef_des_legions begins plongeon at 15.4 from player phase 3
+[21:35:09] [Server thread] [INFO] [SkyShots] q235 1932 chef_des_legions: chef.plongeon, hp 369, target player 15.4
+[21:35:10] [Server thread] [INFO] [trace] chef_des_legions strikes player x1.50 = 218.4
+[21:35:10] [Server thread] [INFO] [trace] chef_des_legions begins crochet at 6.0 from player phase 3
+[21:35:10] [Server thread] [INFO] [SkyShots] q235 1956 chef_des_legions: chef.crochet, hp 369, target player 6.0
+[21:35:11] [Server thread] [INFO] [trace] chef_des_legions begins cendres at 7.0 from player phase 3
+[21:35:11] [Server thread] [INFO] [SkyShots] q235 1970 chef_des_legions: chef.cendres, hp 369, target player 7.0
+[21:35:12] [Render thread] [INFO] [SkyShots] q236 chef_cendres: chef.cendres 1.50 s, fire 158
+[21:35:12] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q236_chef_cendres.png  sky=0.938 ms/frame over 71 frames  fps=15  land=scarlet_wastes  dome=color
+[21:35:12] [Server thread] [INFO] [trace] chef_des_legions strikes player x1.02 = 148.5
+[21:35:13] [Server thread] [INFO] [SkyShots] q235 2009 chef_des_legions: chef.marche, hp 369, target player 16.1
+[21:35:13] [Server thread] [INFO] [SkyShots] q235 2010 chef_des_legions: chef.course, hp 369, target player 16.6
+[21:35:13] [Server thread] [INFO] [trace] chef_des_legions begins foudre at 17.5 from player phase 3
+[21:35:13] [Server thread] [INFO] [SkyShots] q235 2017 chef_des_legions: chef.foudre, hp 369, target player 17.5
+[21:35:14] [Server thread] [INFO] [trace] chef_des_legions strikes player x1.70 = 247.5
+[21:35:14] [Server thread] [INFO] [trace] chef_des_legions begins contre at 5.2 from player phase 3
+[21:35:14] [Server thread] [INFO] [SkyShots] q235 2039 chef_des_legions: chef.contre, hp 369, target player 5.2
+[21:35:15] [Server thread] [INFO] [trace] chef_des_legions begins dragon at 13.0 from player phase 3
+[21:35:15] [Server thread] [INFO] [SkyShots] q235 2058 chef_des_legions: chef.dragon, hp 369, target player 13.0
+[21:35:15] [Render thread] [INFO] [System] [CHAT]  The Lord of the Legions  Go. Devour.
+[21:35:17] [Render thread] [INFO] [SkyShots] q236 chef_dragon: chef.dragon 1.55 s, fire 154
+[21:35:17] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q236_chef_dragon.png  sky=1.132 ms/frame over 66 frames  fps=17  land=scarlet_wastes  dome=color
+[21:35:17] [Server thread] [INFO] [trace] chef_des_legions strikes player x1.50 = 218.4
+[21:35:18] [Server thread] [INFO] [trace] chef_des_legions begins salve at 18.8 from player phase 3
+[21:35:18] [Server thread] [INFO] [SkyShots] q235 2107 chef_des_legions: chef.salve_infernale, hp 369, target player 18.8
+[21:35:19] [Server thread] [INFO] [trace] chef_des_legions strikes player x0.95 = 138.3
+[21:35:20] [Server thread] [INFO] [trace] chef_des_legions begins foudre at 16.0 from player phase 3
+[21:35:20] [Server thread] [INFO] [SkyShots] q235 2147 chef_des_legions: chef.foudre, hp 369, target player 16.0
+[21:35:20] [Render thread] [INFO] [SkyShots] q236 chef_foudre: chef.foudre 0.55 s, fire 192
+[21:35:20] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q236_chef_foudre.png  sky=0.984 ms/frame over 53 frames  fps=16  land=scarlet_wastes  dome=color
+[21:35:20] [Server thread] [INFO] [trace] chef_des_legions strikes player x1.70 = 247.5
+[21:35:21] [Server thread] [INFO] [trace] chef_des_legions begins crochet at 5.5 from player phase 3
+[21:35:21] [Server thread] [INFO] [SkyShots] q235 2168 chef_des_legions: chef.crochet, hp 369, target player 5.5
+[21:35:21] [Server thread] [INFO] [SkyShots] q235 2182 chef_des_legions: chef.marche, hp 369, target player 7.1
+[21:35:22] [Server thread] [INFO] [SkyShots] q235 2188 chef_des_legions: chef.course, hp 369, target player 7.7
+[21:35:22] [Server thread] [INFO] [trace] chef_des_legions begins bondissante at 8.0 from player phase 3
+[21:35:22] [Server thread] [INFO] [SkyShots] q235 2190 chef_des_legions: chef.bondissante, hp 369, target player 8.0
+[21:35:22] [Server thread] [INFO] [trace] chef_des_legions strikes player x1.15 = 167.4
+[21:35:23] [Server thread] [INFO] [trace] chef_des_legions begins eclipse at 7.7 from player phase 3
+[21:35:23] [Server thread] [INFO] [SkyShots] q235 2207 chef_des_legions: chef.eclipse, hp 369, target player 7.7
+[21:35:23] [Render thread] [INFO] [System] [CHAT]  The Lord of the Legions  Let both suns go out!
+[21:35:23] [Server thread] [INFO] [trace] chef_des_legions begins execution at 6.0 from player phase 3
+[21:35:23] [Server thread] [INFO] [SkyShots] q235 2216 chef_des_legions: chef.execution, hp 369, target player 6.0
+[21:35:24] [Render thread] [INFO] [SkyShots] q236 chef_execution: chef.execution 0.95 s, fire 81
+[21:35:24] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q236_chef_execution.png  sky=0.988 ms/frame over 59 frames  fps=16  land=scarlet_wastes  dome=color
+[21:35:24] [Server thread] [INFO] [trace] chef_des_legions strikes player x1.80 = 262.1
+[21:35:24] [Server thread] [INFO] [trace] chef_des_legions begins taille at 6.4 from player phase 3
+[21:35:24] [Server thread] [INFO] [SkyShots] q235 2243 chef_des_legions: chef.taille, hp 369, target player 6.4
+[21:35:25] [Server thread] [INFO] [trace] chef_des_legions strikes player x0.95 = 138.3
+[21:35:25] [Server thread] [INFO] [trace] chef_des_legions begins fendoir at 6.9 from player phase 3
+[21:35:25] [Server thread] [INFO] [SkyShots] q235 2255 chef_des_legions: chef.fendoir, hp 369, target player 6.9
+[21:35:26] [Server thread] [INFO] [trace] chef_des_legions strikes player x1.09 = 158.3
+[21:35:26] [Server thread] [INFO] [trace] chef_des_legions begins foudre at 9.2 from player phase 3
+[21:35:26] [Server thread] [INFO] [SkyShots] q235 2274 chef_des_legions: chef.foudre, hp 369, target player 9.2
+[21:35:27] [Server thread] [INFO] [trace] chef_des_legions begins eclipse at 13.0 from player phase 3
+[21:35:27] [Server thread] [INFO] [SkyShots] q235 2293 chef_des_legions: chef.eclipse, hp 369, target player 13.0
+[21:35:29] [Render thread] [INFO] [SkyShots] q236 chef_eclipse: chef.eclipse 2.20 s, fire 342
+[21:35:29] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q236_chef_eclipse.png  sky=0.960 ms/frame over 83 frames  fps=17  land=scarlet_wastes  dome=color
+[21:35:30] [Server thread] [INFO] [trace] chef_des_legions strikes player x0.95 = 138.3
+[21:35:31] [Server thread] [INFO] [trace] chef_des_legions begins plongeon at 16.8 from player phase 3
+[21:35:31] [Server thread] [INFO] [SkyShots] q235 2368 chef_des_legions: chef.plongeon, hp 369, target player 16.8
+[21:35:32] [Server thread] [INFO] [trace] chef_des_legions strikes player x1.50 = 218.4
+[21:35:32] [Server thread] [INFO] [trace] chef_des_legions begins eclipse at 13.0 from player phase 3
+[21:35:32] [Server thread] [INFO] [SkyShots] q235 2396 chef_des_legions: chef.eclipse, hp 369, target player 13.0
+[21:35:35] [Render thread] [INFO] [SkyShots] q236 chef_eclipse_ondes: chef.eclipse 3.15 s, fire 688
+[21:35:35] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q236_chef_eclipse_ondes.png  sky=0.892 ms/frame over 111 frames  fps=20  land=scarlet_wastes  dome=color
+[21:35:35] [Server thread] [INFO] [trace] chef_des_legions strikes player x0.95 = 138.3
+[21:35:36] [Server thread] [INFO] [SkyShots] q235 2477 chef_des_legions: chef.marche, hp 369, target player 18.0
+[21:35:36] [Server thread] [INFO] [SkyShots] q235 2478 chef_des_legions: chef.course, hp 369, target player 18.0
+[21:35:36] [Server thread] [INFO] [trace] chef_des_legions begins foudre at 17.3 from player phase 3
+[21:35:36] [Server thread] [INFO] [SkyShots] q235 2481 chef_des_legions: chef.foudre, hp 369, target player 17.3
+[21:35:36] [Render thread] [INFO] [System] [CHAT]  The Lord of the Legions  You never see it coming.
+[21:35:37] [Server thread] [INFO] [trace] chef_des_legions strikes player x1.70 = 247.5
+[21:35:37] [Server thread] [INFO] [trace] chef_des_legions begins croisee at 4.8 from player phase 3
+[21:35:37] [Server thread] [INFO] [SkyShots] q235 2503 chef_des_legions: chef.croisee, hp 369, target player 4.8
+[21:35:38] [Server thread] [INFO] [trace] chef_des_legions strikes player x1.00 = 145.6
+[21:35:38] [Server thread] [INFO] [trace] chef_des_legions begins poigne at 2.6 from player phase 3
+[21:35:38] [Server thread] [INFO] [SkyShots] q235 2517 chef_des_legions: chef.poigne, hp 369, target player 2.6
+[21:35:38] [Server thread] [INFO] [trace] chef_des_legions strikes player x0.35 = 51.0
+[21:35:38] [Render thread] [INFO] [System] [CHAT]  The Lord of the Legions  Come here.
+[21:35:39] [Render thread] [INFO] [SkyShots] q236 chef_poigne: chef.poigne 0.95 s, fire 80
+[21:35:39] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q236_chef_poigne.png  sky=0.900 ms/frame over 61 frames  fps=17  land=scarlet_wastes  dome=color
+[21:35:40] [Server thread] [INFO] [trace] chef_des_legions strikes player x1.10 = 160.2
+[21:35:40] [Server thread] [INFO] [trace] chef_des_legions begins fendoir at 1.8 from player phase 3
+[21:35:40] [Server thread] [INFO] [SkyShots] q235 2552 chef_des_legions: chef.fendoir, hp 369, target player 1.8
+[21:35:40] [Server thread] [INFO] [trace] chef_des_legions strikes player x1.45 = 211.1
+[21:35:41] [Server thread] [INFO] [trace] chef_des_legions begins tournante at 4.8 from player phase 3
+[21:35:41] [Server thread] [INFO] [SkyShots] q235 2571 chef_des_legions: chef.tournante, hp 369, target player 4.8
+[21:35:41] [Server thread] [INFO] [trace] chef_des_legions strikes player x1.10 = 160.2
+[21:35:41] [Server thread] [INFO] [trace] chef_des_legions begins plongeon at 11.1 from player phase 3
+[21:35:41] [Server thread] [INFO] [SkyShots] q235 2585 chef_des_legions: chef.plongeon, hp 369, target player 11.1
+[21:35:42] [Server thread] [INFO] [SkyShots] q236 after the grip: riding null
+[21:35:42] [Server thread] [INFO] [SkyShots] q235 2592 wound: chef_des_legions -44080.0 by player
+[21:35:42] [Server thread] [INFO] SkyTester has completed the challenge [The Empty Throne]
+[21:35:42] [Server thread] [INFO] [SkyShots] q235 2593 chef_des_legions: chef.mort, hp 0, target player 9.0
+[21:35:42] [Render thread] [INFO] [System] [CHAT] SkyTester has completed the challenge [The Empty Throne]
+[21:35:42] [Render thread] [INFO] Loaded 111 advancements
+[21:35:43] [Render thread] [INFO] [System] [CHAT]  The Lord of the Legions  It was never… my war.
+[21:35:45] [Render thread] [INFO] [SkyShots] q235 chef_mort: magic 0, spells 0
+[21:35:45] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q235_chef_mort.png  sky=0.948 ms/frame over 92 frames  fps=18  land=scarlet_wastes  dome=color
+[21:35:45] [Render thread] [INFO] [System] [CHAT]  The Lord of the Legions  He has seen you now. And he… he never sleeps.
+[21:35:49] [Server thread] [INFO] [SkyShots] q236 lord's loot: [1 ember_bloom, 1 ember_bloom, 1 ember_bloom, 1 ember_bloom, 1 trophee_chef, 14 sanguinite_block, 15 heliorite, 16 raw_sanguinite, 25 lunar_coal, 1 ember_bloom], advancement true, rank 3, stone Block{behemothmoon:veille_du_chef}[facing=south,lit=false]
+[21:35:50] [Render thread] [INFO] [SkyShots] q235 done
+[21:35:55] [Render thread] [INFO] [SkyShots] done
+[21:35:55] [Render thread] [INFO] Stopping!
+[21:35:55] [Render thread] [INFO] JEI StartEventObserver received class net.minecraftforge.client.event.ClientPlayerNetworkEvent$LoggingOut
+[21:35:55] [Render thread] [INFO] JEI StartEventObserver transitioning state from JEI_STARTED to DISABLED
+[21:35:55] [Render thread] [INFO] Stopping JEI
+[21:35:55] [Render thread] [INFO] Sending Runtime Unavailable...
+[21:35:55] [Render thread] [INFO] Stopping JEI GUI
+[21:35:55] [Render thread] [INFO] Sending Runtime Unavailable took 3.505 ms
+[21:35:55] [Server thread] [INFO] SkyTester lost connection: Disconnected
+[21:35:55] [Server thread] [INFO] SkyTester left the game
+[21:35:55] [Server thread] [INFO] Stopping singleplayer server as player logged out
+[21:35:55] [Server thread] [INFO] Stopping server
+[21:35:55] [Server thread] [INFO] Saving players
+[21:35:55] [Server thread] [INFO] Saving worlds
+[21:35:56] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:overworld
+[21:35:56] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_end
+[21:35:56] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_nether
+[21:35:56] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/behemothmoon:behemoon
+[21:35:57] [Server thread] [INFO] ThreadedAnvilChunkStorage (skyshots_plain): All chunks are saved
+[21:35:57] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[21:35:57] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[21:35:57] [Server thread] [INFO] ThreadedAnvilChunkStorage (behemoon): All chunks are saved
+[21:35:57] [Server thread] [INFO] ThreadedAnvilChunkStorage: All dimensions are saved
