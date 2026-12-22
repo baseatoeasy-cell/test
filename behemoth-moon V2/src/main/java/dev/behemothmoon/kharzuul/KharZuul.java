@@ -177,9 +177,9 @@ public final class KharZuul extends BehemoonCreature {
         Vec3 d = o == null ? Vec3.directionFromRotation(0, yBodyRot) : o.subtract(position()).multiply(1, 0, 1);
         d = d.lengthSqr() < 1.0E-4 ? Vec3.directionFromRotation(0, yBodyRot) : d.normalize();
         Vec3 f = Vec3.directionFromRotation(0, yBodyRot);
-        float grand = species().id.equals("khar_zuul_ii") ? 0.62F : 1.0F, force = grand * (clip().endsWith("flechit") || clip().endsWith("lien_rompu") || clip().endsWith("onde_interrompue") ? 2.6F : 1.7F);
-        choc[4] = Mth.clamp(choc[4] - force * (float) (d.x * f.x + d.z * f.z), -3.0F, 3.0F);
-        choc[5] = Mth.clamp(choc[5] + force * (float) (d.x * f.z - d.z * f.x), -3.0F, 3.0F);
+        float grand = species().id.equals("khar_zuul_ii") ? 0.75F : 1.0F, force = grand * (clip().endsWith("flechit") || clip().endsWith("lien_rompu") || clip().endsWith("onde_interrompue") ? 4.4F : 3.3F);
+        choc[4] = Mth.clamp(choc[4] - force * (float) (d.x * f.x + d.z * f.z), -5.0F, 5.0F);
+        choc[5] = Mth.clamp(choc[5] + force * (float) (d.x * f.z - d.z * f.x), -5.0F, 5.0F);
     }
 
     private void amortir() {
@@ -1353,7 +1353,7 @@ public final class KharZuul extends BehemoonCreature {
         note(String.format(java.util.Locale.ROOT, "touche MARTEAU %.0f%%", 100 * part));
         note(String.format(java.util.Locale.ROOT, "marteau : %s %.1f -> %.1f sur %.1f", p.getGameProfile().getName(), avant, p.getHealth() + p.getAbsorptionAmount(), p.getMaxHealth()));
         if (System.getProperty("behemothmoon.skyshots.kharzuul") != null) {
-            dev.behemothmoon.BehemothMoon.LOGGER.info("[Khar'Zuul] marteau : {} -> {} sur {}, armure {}", avant, p.getHealth() + p.getAbsorptionAmount(), p.getMaxHealth(), p.getArmorValue());
+            dev.behemothmoon.BehemothMoon.LOGGER.info("[SkyShots] marteau : {} -> {} sur {}, armure {}", avant, p.getHealth() + p.getAbsorptionAmount(), p.getMaxHealth(), p.getArmorValue());
         }
         Vec3 d = p.position().subtract(centre).multiply(1, 0, 1);
         d = d.lengthSqr() < 1e-4 ? Vec3.directionFromRotation(0, cap) : d.normalize();
