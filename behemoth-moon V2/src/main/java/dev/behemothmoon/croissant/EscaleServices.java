@@ -389,8 +389,9 @@ public final class EscaleServices {
             case "sanctuaire" -> Sanctuaires.pres(level, from, 6000);
             default -> home;
         }, Util.backgroundExecutor()).whenCompleteAsync((to, err) -> {
-            if (to == null) {
-                p.displayClientMessage(t("cap.rien").copy().withStyle(ChatFormatting.GOLD), false);
+            boolean here = to != null && Math.hypot(to.getX() - from.getX(), to.getZ() - from.getZ()) < 14;
+            if (to == null || here) {
+                p.displayClientMessage(t(here ? "cap.deja" : "cap.rien").copy().withStyle(ChatFormatting.GOLD), false);
                 if (!p.getAbilities().instabuild) {
                     p.getInventory().add(new ItemStack(Items.PAPER));
                 }

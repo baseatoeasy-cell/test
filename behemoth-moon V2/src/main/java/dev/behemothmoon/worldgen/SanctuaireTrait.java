@@ -4,6 +4,7 @@ import dev.behemothmoon.BehemothMoon;
 import dev.behemothmoon.block.VeilleBlock;
 import dev.behemothmoon.registry.ModBlocks;
 import dev.behemothmoon.thalven.Sanctuaires;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
@@ -55,6 +56,12 @@ public final class SanctuaireTrait extends Feature<NoneFeatureConfiguration> {
         return true;
     }
 
+    /** What the shell around him is made of. */
+    public static boolean gangue(BlockState s) {
+        ResourceLocation k = ForgeRegistries.BLOCKS.getKey(s.getBlock());
+        return k != null && k.getNamespace().equals(BehemothMoon.MOD_ID) && (k.getPath().equals("crescent_crystal") || k.getPath().equals("crescent_geode") || k.getPath().equals("crescent_spike"));
+    }
+
     /** The hall, its floor's blocks at f.y, and its stair to the open air. */
     public static void batir(net.minecraft.world.level.LevelAccessor l, BlockPos f, RandomSource r) {
         BlockState air = Blocks.CAVE_AIR.defaultBlockState(), gres = b("croissant_gres"), ruine = b("croissant_ruines"), fissure = b("croissant_fissure"), frise = b("croissant_frise"), roche = b("deep_lunar_stone"),
@@ -94,7 +101,11 @@ public final class SanctuaireTrait extends Feature<NoneFeatureConfiguration> {
                 if (y > 1 && !l.getBlockState(q).isAir()) {
                     break;
                 }
-                l.setBlock(q, y == 1 ? base : y == h && h < 9 ? face(bris, Direction.Plane.HORIZONTAL.getRandomDirection(r)) : y == 4 && i % 2 == 0 ? lune : fut, 2);
+                l.setBlock(q, y == 1 ? base : y == h && h < 9 ? face(bris, Direction.Plane.HORIZONTAL.getRandomDirection(r)) : y == 4 && h == 9 ? lune : fut, 2);
+            }
+            if (h < 9) {     // (a broken one keeps its lantern on what is left of it)
+                q.set(f.getX() + x, f.getY() + h + 1, f.getZ() + z);
+                l.setBlock(q, lune, 2);
             }
         }
         // the amethyst that closed over him: a broken shell behind his place, and what grew along the walls
@@ -122,6 +133,15 @@ public final class SanctuaireTrait extends Feature<NoneFeatureConfiguration> {
             }
             if (l.getBlockState(q).isAir() && pique.canSurvive(l, q)) {
                 l.setBlock(q, pique, 2);
+            }
+        }
+        // the moonlight the stones kept: one can see whom one fights
+        BlockState lueur = Blocks.LIGHT.defaultBlockState().setValue(net.minecraft.world.level.block.LightBlock.LEVEL, 11);
+        for (int x = -12; x <= 12; x += 6) {
+            for (int z = -12; z <= 12; z += 6) {
+                if (x * x + z * z < 13.5 * 13.5 && l.getBlockState(q.set(f.getX() + x, f.getY() + 4, f.getZ() + z)).isAir()) {
+                    l.setBlock(q, lueur, 2);
+                }
             }
         }
         // his stone: he faces whoever comes down

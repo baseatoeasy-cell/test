@@ -14,6 +14,3 @@ page("legion_baliste", [
      "Right-click to take your place behind it, left-click to shoot, sneak to leave. It follows your eyes 80° to each side, 50° up and 22° down.",
      "Each shot takes one arrow from your inventory (tipped arrows keep their effect) and leaves as a heavy bolt: about 42 damage, it goes through up to two targets and throws them far back. The winch takes 2 s to draw it again.",
      "A Line Legionnaire who sees a foe more than 9 blocks away runs to a free ballista within 14 blocks and uses it; yours too, if it faces you. Come within 6 blocks or strike him to make him leave it."])
-# the doors now move for real
-for _i in ("legion_herse", "legion_cachot", "val_huis", "val_grande_porte", "croissant_rideau"):
-    pass

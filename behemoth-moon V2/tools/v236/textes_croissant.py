@@ -63,7 +63,7 @@ NAMES.update({
     _C + "cap.ici": ("Cette escale", "This stopover"), _C + "cap.ici.detail": ("Pour retrouver cette table en rentrant.", "To find this table on your way back."),
     _C + "cap.bouton": ("Tracer le cap", "Set the heading"), _C + "cap.trace": ("Suis la flèche, au-dessus de ta vie.", "Follow the arrow, above your health."),
     _C + "cap.replier": ("Replier la carte", "Fold the chart"), _C + "cap.replier.detail": ("Efface la flèche en cours.", "Removes the arrow you follow."), _C + "cap.replie": ("Le cap est effacé.", "The heading is gone."),
-    _C + "cap.rien": ("Le cartographe n'a rien trouvé de ce côté.", "The cartographer found nothing that way."),
+    _C + "cap.rien": ("Le cartographe n'a rien trouvé de ce côté.", "The cartographer found nothing that way."), _C + "cap.deja": ("Tu y es déjà.", "You are there already."),
     _C + "atlas": ("Carte des escales", "Chart of the Stopovers"), _C + "atlas.detail": ("2048 blocs autour d'ici, avec les ponts connus et l'île sans nom. Une par escale.", "2048 blocks around here, with the known bridges and the nameless isle. One a stopover."),
     _C + "atlas.bouton": ("Dresser la carte", "Draw the chart"), _C + "atlas.fait": ("Elle est à jour. Garde-la au sec.", "It is up to date. Keep it dry."),
     _C + "plat.pain_des_embruns": ("Respiration aquatique, 1 min 30. Deux fois plus qu'à froid.", "Water breathing, 1 min 30. Twice as long as cold."),

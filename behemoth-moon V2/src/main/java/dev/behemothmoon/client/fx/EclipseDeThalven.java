@@ -173,11 +173,17 @@ public final class EclipseDeThalven {
             for (int i = 0; i < 4; i++) {
                 double q = Math.PI * 0.5 * i;
                 Vec3 d = x.scale(Math.cos(q)).add(y.scale(Math.sin(q))), s = x.scale(-Math.sin(q)).add(y.scale(Math.cos(q)));
-                quad(c.subtract(s.scale(r * 0.13)), c.add(s.scale(r * 0.13)), c.add(d.scale(r)), c.add(d.scale(r)), col, col, a, 0);
+                Vec3 m0 = c.add(d.scale(r * 0.38));
+                quad(c.subtract(s.scale(r * 0.05)), c.add(s.scale(r * 0.05)), m0.add(s.scale(r * 0.022)), m0.subtract(s.scale(r * 0.022)), PERLE, col, a * 0.9, a * 0.32);
+                quad(m0.subtract(s.scale(r * 0.022)), m0.add(s.scale(r * 0.022)), c.add(d.scale(r)), c.add(d.scale(r)), col, col, a * 0.32, 0);
             }
-            for (int i = 0; i < 8; i++) {
-                double p = Math.PI * i / 4, q = p + Math.PI / 4;
-                quad(c, c, c.add(x.scale(Math.cos(q) * r * 0.42)).add(y.scale(Math.sin(q) * r * 0.42)), c.add(x.scale(Math.cos(p) * r * 0.42)).add(y.scale(Math.sin(p) * r * 0.42)), PERLE, col, a * 0.8, 0);
+            double[] ring = {0, 0.07, 0.17, 0.34}, dim = {0.95, 0.5, 0.16, 0};
+            for (int k = 0; k < 3; k++) {
+                for (int i = 0; i < 12; i++) {
+                    double p = Math.PI * i / 6, q = p + Math.PI / 6;
+                    Vec3 u = x.scale(Math.cos(p)).add(y.scale(Math.sin(p))), w = x.scale(Math.cos(q)).add(y.scale(Math.sin(q)));
+                    quad(c.add(u.scale(r * ring[k])), c.add(w.scale(r * ring[k])), c.add(w.scale(r * ring[k + 1])), c.add(u.scale(r * ring[k + 1])), k == 0 ? PERLE : col, col, a * dim[k], a * dim[k + 1]);
+                }
             }
         }
 
@@ -195,7 +201,7 @@ public final class EclipseDeThalven {
                 gemme(p, p.add(Math.sin(q) * 0.25 * size * 0.3, size * (0.16 + 0.05 * (i % 4)) * k, Math.cos(q) * 0.25 * size * 0.3), size * 0.05 * (0.4 + k), i, Math.min(1, k * 1.6));
             }
             if (age < 0.25) {
-                eclat(c.add(0, 0.5, 0), size * 0.8 * (1 - age * 2), PERLE, 1 - age * 4);
+                eclat(c.add(0, 0.7, 0), Math.min(3.0, size * 0.5) * (1 - age * 2), col, 1 - age * 4);
             }
         }
     }

@@ -152,6 +152,9 @@ public final class Thalven extends Duel {
             if (phase() < phase) {
                 setPhase(phase);
             }
+            if (phase == 1) {
+                eclore();
+            }
             for (LivingEntity e : around(5.5 + 1.5 * phase)) {
                 strike(e, 0.3, 1.4 + 0.3 * phase, 0.4, false);
             }
@@ -159,6 +162,28 @@ public final class Thalven extends Duel {
                 BMNetwork.shake(w, position(), 26, 2.0F + 0.4F * phase, 18);
             }
         });
+    }
+
+    /** The amethyst that had closed over him, around his stone, flies to pieces: the hall is clear for the fight. */
+    private void eclore() {
+        if (vigil == null || !(level() instanceof ServerLevel w)) {
+            return;
+        }
+        int seen = 0;
+        for (BlockPos q : BlockPos.betweenClosed(vigil.offset(-6, 1, -6), vigil.offset(6, 8, 6))) {
+            var st = w.getBlockState(q);
+            double d = Math.hypot(q.getX() - vigil.getX(), q.getZ() - vigil.getZ());
+            if (d < 6 && dev.behemothmoon.worldgen.SanctuaireTrait.gangue(st)) {
+                w.setBlock(q, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
+                if (seen++ % 2 == 0) {
+                    w.sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, st), q.getX() + 0.5, q.getY() + 0.5, q.getZ() + 0.5, 9, 0.3, 0.3, 0.3, 0.2);
+                }
+            }
+        }
+        if (seen > 0) {
+            sound("cristal", position(), 2.0F, 0.7F);
+            sound("cristal", position(), 1.6F, 1.0F);
+        }
     }
 
     @Override

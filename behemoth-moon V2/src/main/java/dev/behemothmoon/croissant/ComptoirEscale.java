@@ -11,6 +11,7 @@ import net.minecraft.client.gui.screens.inventory.MerchantScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ServerboundSelectTradePacket;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.MerchantMenu;
@@ -230,7 +231,7 @@ public final class ComptoirEscale extends AbstractContainerScreen<MerchantMenu> 
 
     private void head(GuiGraphics g, int mouseX, int mouseY) {
         g.enableScissor(X() + 12, Y() + 10, X() + 44, Y() + 42);
-        InventoryScreen.renderEntityInInventoryFollowsMouse(g, X() + 28, Y() + 76, 29, X() + 28 - mouseX, Y() + 26 - mouseY, trader);
+        InventoryScreen.renderEntityInInventoryFollowsMouse(g, X() + 28, Y() + 76, 29, Mth.clamp(X() + 28 - mouseX, -45, 45), Mth.clamp(Y() + 26 - mouseY, -12, 12), trader);
         g.disableScissor();
         g.pose().pushPose();
         g.pose().translate(0, 0, 260);

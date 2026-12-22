@@ -3222,8 +3222,8 @@ public final class SkyShots {
                     stone = f;
                 }
                 SANCT[0] = stone;
-                int top = l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, stone.getX(), stone.getZ() + 19);
-                look(server, new Vec3(stone.getX() + 9.5, top + 5, stone.getZ() + 31.5), new Vec3(stone.getX() + 0.5, top + 1, stone.getZ() + 19.5));
+                int top = l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, stone.getX() + 3, stone.getZ() + 22), cam = l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, stone.getX() + 9, stone.getZ() + 30);
+                look(server, new Vec3(stone.getX() + 9.5, Math.max(top, cam) + 4, stone.getZ() + 30.5), new Vec3(stone.getX() + 0.5, top + 0.5, stone.getZ() + 19.5));
             });
             return 80;
         });
@@ -3326,7 +3326,12 @@ public final class SkyShots {
             });
             return 30;
         });
-        STEPS.add(mc2 -> shot(mc2, "scarlet_q236_voyageur"));
+        STEPS.add(mc2 -> {
+            if (q235[1] != null && mc2.level.getEntity(q235c(1).getId()) instanceof net.minecraft.world.entity.LivingEntity c) {
+                log(String.format("q236 traveller's heading: server %.0f / %.0f / %.0f, client %.0f / %.0f / %.0f, tester at %.0f", q235c(1).getYRot(), q235c(1).yBodyRot, q235c(1).yHeadRot, c.getYRot(), c.yBodyRot, c.yHeadRot, q235c(1).yawTo(mc2.player.position())));
+            }
+            return shot(mc2, "scarlet_q236_voyageur");
+        });
         for (int i = 0; i < 4; i++) {
             STEPS.add(mc2 -> {
                 server.executeBlocking(() -> {
@@ -3531,7 +3536,7 @@ public final class SkyShots {
             });
             STEPS.add(mc2 -> shot(mc2, "scarlet_q236_geste_" + g[kk]));
         }
-        counter236(server, 0, "cartographe", new int[]{0, 1, 2}, "ecarlate");
+        counter236(server, 0, "cartographe", new int[]{0, 1, 2}, "val");
         counter236(server, 1, "intendante", new int[]{0, 1, 2}, "pain_des_embruns");
         counter236(server, 2, "voilier", new int[]{0, 1, 2}, null);
         // masters all three; the bundle; the last page open
@@ -3542,7 +3547,13 @@ public final class SkyShots {
                     if (v236(i) != null) {
                         v236(i).setVillagerData(v236(i).getVillagerData().setLevel(5));
                         v236(i).setVillagerXp(250);
-                        v236(i).setOffers(null);
+                        var all = new net.minecraft.world.item.trading.MerchantOffers();
+                        for (int lv = 1; lv <= 5; lv++) {
+                            v236(i).setVillagerData(v236(i).getVillagerData().setLevel(lv));
+                            v236(i).setOffers(null);
+                            all.addAll(v236(i).getOffers());
+                        }
+                        v236(i).setOffers(all);
                     }
                 }
                 BlockPos t = new BlockPos(x + 8, y, z - 3);
@@ -3591,7 +3602,7 @@ public final class SkyShots {
                 server.executeBlocking(() -> {
                     ServerPlayer p = sp(server);
                     log("q236 chart " + so + ": hand " + p.getMainHandItem() + " " + p.getMainHandItem().getTag());
-                    for (int i = 0; i < p.getInventory().items.size() && !p.getMainHandItem().is(net.minecraft.world.item.Items.FILLED_MAP); i++) {
+                    for (int i = p.getInventory().items.size() - 1; i > 0 && !p.getMainHandItem().is(net.minecraft.world.item.Items.FILLED_MAP); i--) {
                         if (p.getInventory().items.get(i).is(net.minecraft.world.item.Items.FILLED_MAP)) {
                             p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, p.getInventory().items.get(i).copy());
                         }
@@ -3639,7 +3650,8 @@ public final class SkyShots {
             server.executeBlocking(() -> {
                 for (int i = 0; i < 5; i++) {
                     if (v236(i) != null) {
-                        log("q236 night " + i + ": sleeping " + v236(i).isSleeping() + ", at " + v236(i).blockPosition().toShortString());
+                        log("q236 night " + i + ": sleeping " + v236(i).isSleeping() + ", at " + v236(i).blockPosition().toShortString() + ", bed " + v236(i).getBrain().getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.HOME).map(h -> h.pos().toShortString()).orElse("none")
+                                + ", gesture " + dev.behemothmoon.croissant.EscaleGestes.etat(v236(i)) + ", activity " + v236(i).getBrain().getActiveNonCoreActivity().orElse(null) + ", going " + v236(i).getBrain().getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET).map(w -> w.getTarget().currentBlockPosition().toShortString()).orElse("nowhere"));
                     }
                 }
                 look(server, new Vec3(x + 0.5, y + 3.5, z + 10.5), new Vec3(x - 1.5, y, z + 4.5));
