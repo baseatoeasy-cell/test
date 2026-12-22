@@ -1,0 +1,89 @@
+land vale: closest at 672, 100, 640, heart at 763, 100, 731 (reach 128)
+land vale at 763, 74, 731, camera at y=85
+land regolith: closest at 0, 100, 0, heart at 0, 100, 0 (reach 192)
+land regolith at 0, 100, 0, camera at y=69
+land wastes: closest at -832, 100, -768, heart at -923, 100, -859 (reach 128)
+land wastes at -923, 102, -859, camera at y=114
+land sea: closest at -896, 100, -672, heart at -1117, 100, -487 (reach 128)
+land sea at -1117, 63, -487, camera at y=69
+shaders in use: false, dome: color
+scarlet site -922 102 -858, cave BlockPos{x=-922, y=-6, z=-858}, sea BlockPos{x=-945, y=63, z=-623}
+scarlet plan: 68 steps
+teleported to -921 103 -845 ok=true
+q235 advancements loaded: 177, recipes 492
+q235 val/atelier: size 41, 6, 28, placed 1254 blocks
+shot plain_scarlet_q235_val_atelier.png  sky=2.433 ms/frame over 158 frames  fps=15  land=scarlet_wastes  dome=color
+q235 val/parvis: size 30, 15, 24, placed 2148 blocks
+shot plain_scarlet_q235_val_parvis.png  sky=1.179 ms/frame over 36 frames  fps=11  land=scarlet_wastes  dome=color
+q235 legion/atelier: size 40, 4, 32, placed 1375 blocks
+shot plain_scarlet_q235_legion_atelier.png  sky=0.876 ms/frame over 49 frames  fps=16  land=scarlet_wastes  dome=color
+q235 legion/bastion: size 19, 15, 15, placed 1202 blocks
+shot plain_scarlet_q235_legion_bastion.png  sky=0.890 ms/frame over 48 frames  fps=16  land=scarlet_wastes  dome=color
+q235 croissant/atelier: size 40, 4, 32, placed 1375 blocks
+shot plain_scarlet_q235_croissant_atelier.png  sky=1.038 ms/frame over 46 frames  fps=12  land=scarlet_wastes  dome=color
+q235 croissant/bivouac: size 10, 8, 10, placed 308 blocks
+shot plain_scarlet_q235_croissant_bivouac.png  sky=1.033 ms/frame over 39 frames  fps=14  land=scarlet_wastes  dome=color
+q235 val/salle: size 18, 8, 12, placed 666 blocks
+shot plain_scarlet_q235_val_salle.png  sky=0.718 ms/frame over 85 frames  fps=27  land=scarlet_wastes  dome=color
+q235 legion/sanctuaire: size 15, 14, 12, placed 858 blocks
+shot plain_scarlet_q235_legion_sanctuaire.png  sky=0.703 ms/frame over 91 frames  fps=27  land=scarlet_wastes  dome=color
+q235 legion/nef: size 9, 16, 25, placed 770 blocks
+shot plain_scarlet_q235_legion_nef.png  sky=0.692 ms/frame over 94 frames  fps=29  land=scarlet_wastes  dome=color
+q235 croissant/escale: size 19, 9, 22, placed 743 blocks
+shot plain_scarlet_q235_croissant_escale.png  sky=0.686 ms/frame over 91 frames  fps=28  land=scarlet_wastes  dome=color
+shot plain_scarlet_q235_mobilier.png  sky=0.765 ms/frame over 45 frames  fps=22  land=scarlet_wastes  dome=color
+shot plain_scarlet_q235_trophees.png  sky=0.641 ms/frame over 32 frames  fps=23  land=scarlet_wastes  dome=color
+q235 screen miroir: MiroirEcran
+shot plain_scarlet_q235_miroir.png  sky=0.688 ms/frame over 59 frames  fps=22  land=scarlet_wastes  dome=color
+q235 screen miroir_connu: MiroirEcran
+shot plain_scarlet_q235_miroir_connu.png  sky=0.725 ms/frame over 72 frames  fps=21  land=scarlet_wastes  dome=color
+q235 keeper: GardienMemoires['Keeper of Memories'/827, l='ServerLevel[skyshots_plain]', x=-921.50, y=102.00, z=-845.50], chair Block{behemothmoon:fauteuil_des_memoires}[facing=north], before him Block{behemothmoon:pupitre_des_memoires}[facing=north]
+q235 1116 gardien_des_memoires: lire, hp 200, target -
+shot plain_scarlet_q235_sage_lit.png  sky=0.691 ms/frame over 121 frames  fps=28  land=scarlet_wastes  dome=color
+q235 1205 gardien_des_memoires: accueillir, hp 200, target -
+q235 screen sage_page: CauserieScreen "Which one is Ilun?" [d:lunes, p:soleils, noter, sommaire, adieu]
+shot plain_scarlet_q235_sage_page.png  sky=0.659 ms/frame over 46 frames  fps=25  land=scarlet_wastes  dome=color
+q235 1264 gardien_des_memoires: lire, hp 200, target -
+q235 screen sage_sommaire: CauserieScreen "Contents" [p:lunes, p:soleils, p:accueil, p:gue, p:dragon, p:graines, p:minerais, p:temple, p:croissant, p:chanson, p:legion, p:place, adieu]
+shot plain_scarlet_q235_sage_sommaire.png  sky=0.796 ms/frame over 56 frames  fps=23  land=scarlet_wastes  dome=color
+q235 1292 gardien_des_memoires: tourner, hp 200, target -
+q235 screen sage_lunes: CauserieScreen "Why does the sky change colour?" [d:soleils, p:croissant, noter, sommaire, adieu]
+shot plain_scarlet_q235_sage_lunes.png  sky=0.684 ms/frame over 44 frames  fps=23  land=scarlet_wastes  dome=color
+q235 1347 gardien_des_memoires: invoquer, hp 200, target -
+q235 1387 gardien_des_memoires: expliquer, hp 200, target -
+q235 sage_projection: magic 0, spells 0
+shot plain_scarlet_q235_sage_projection.png  sky=0.695 ms/frame over 105 frames  fps=22  land=scarlet_wastes  dome=color
+q235 a private page asked for: still on Why does the sky change colour?
+q235 1448 wound: gardien_des_memoires -340282346638528860000000000000000000000.0 by genericKill
+q235 1460 grand_gardien: repos, hp 400, target -
+q235 1462 grand_gardien: marche, hp 400, target -
+q235 1501 grand_gardien: salut, hp 400, target -
+q235 screen gardien_accueil: CauserieScreen "The garden of the Vale" [depart, maitre, adieu]
+shot plain_scarlet_q235_gardien_accueil.png  sky=0.690 ms/frame over 145 frames  fps=22  land=scarlet_wastes  dome=color
+q235 1554 grand_gardien: projection, hp 400, target -
+q235 screen gardien_pont: CauserieScreen "The scout of the ford" [indice, attente, adieu]
+shot plain_scarlet_q235_gardien_pont.png  sky=0.710 ms/frame over 66 frames  fps=19  land=scarlet_wastes  dome=color
+q235 1622 grand_gardien: voile, hp 400, target -
+q235 screen gardien_voile: CauserieScreen "Under the porch" [depart, maitre, adieu]
+shot plain_scarlet_q235_gardien_voile.png  sky=0.706 ms/frame over 60 frames  fps=20  land=scarlet_wastes  dome=color
+q235 1729 grand_gardien: repos, hp 400, target -
+q235 1730 grand_gardien: marche, hp 400, target -
+q235 1751 grand_gardien: repos, hp 400, target -
+q235 gardien_matin: the moment never came (900 ticks)
+q235 gardien_matin: magic 0, spells 0
+shot plain_scarlet_q235_gardien_matin.png  sky=0.644 ms/frame over 1221 frames  fps=27  land=scarlet_wastes  dome=color
+q235 2619 grand_gardien: ronde, hp 400, target -
+q235 2702 grand_gardien: asseoir, hp 400, target -
+q235 2754 grand_gardien: meditation, hp 400, target -
+q235 gardien_nuit: magic 0, spells 0
+shot plain_scarlet_q235_gardien_nuit.png  sky=1.235 ms/frame over 214 frames  fps=27  land=scarlet_wastes  dome=color
+q235 2783 grand_gardien: lever, hp 400, target -
+q235 2812 wound: grand_gardien -340282346638528860000000000000000000000.0 by genericKill
+q235 screen jei_ysmera_spawn_egg: RecipesGui
+shot plain_scarlet_q235_jei_ysmera_spawn_egg.png  sky=0.821 ms/frame over 104 frames  fps=22  land=scarlet_wastes  dome=color
+q235 screen jei_legion_autel: RecipesGui
+shot plain_scarlet_q235_jei_legion_autel.png  sky=0.677 ms/frame over 58 frames  fps=21  land=scarlet_wastes  dome=color
+q235 screen jei_miroir_aelthir: RecipesGui
+shot plain_scarlet_q235_jei_miroir_aelthir.png  sky=0.704 ms/frame over 63 frames  fps=23  land=scarlet_wastes  dome=color
+q235 done
+done

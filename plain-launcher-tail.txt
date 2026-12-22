@@ -1,0 +1,200 @@
+[01:05:56] [Worker-Main-1] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@34207cdd and Constant[value=6.5]
+[01:05:56] [Worker-Main-1] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@34207cdd and Constant[value=6.5]
+[01:05:56] [Worker-Main-1] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@22900c90 and Constant[value=6.5]
+[01:05:56] [Worker-Main-2] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@40c7de6 and Constant[value=6.5]
+[01:05:56] [Worker-Main-1] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@22900c90 and Constant[value=6.5]
+[01:05:56] [Worker-Main-3] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@4d3f6ca8 and Constant[value=6.5]
+[01:05:56] [Worker-Main-2] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@40c7de6 and Constant[value=6.5]
+[01:05:56] [Worker-Main-2] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@40c7de6 and Constant[value=6.5]
+[01:05:56] [Worker-Main-1] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@22900c90 and Constant[value=6.5]
+[01:05:56] [Worker-Main-3] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@4d3f6ca8 and Constant[value=6.5]
+[01:05:56] [Worker-Main-2] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@40c7de6 and Constant[value=6.5]
+[01:05:56] [Worker-Main-3] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@4d3f6ca8 and Constant[value=6.5]
+[01:05:56] [Worker-Main-3] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@4d3f6ca8 and Constant[value=6.5]
+[01:05:56] [Worker-Main-1] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@22900c90 and Constant[value=6.5]
+[01:05:56] [Worker-Main-1] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@22900c90 and Constant[value=6.5]
+[01:05:56] [Worker-Main-1] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@22900c90 and Constant[value=6.5]
+[01:05:56] [Worker-Main-1] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@22900c90 and Constant[value=6.5]
+[01:05:56] [Worker-Main-2] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@772df070 and Constant[value=6.5]
+[01:05:56] [Worker-Main-3] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@78bc28d5 and Constant[value=6.5]
+[01:05:56] [Worker-Main-2] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@772df070 and Constant[value=6.5]
+[01:05:56] [Worker-Main-3] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@78bc28d5 and Constant[value=6.5]
+[01:05:56] [Worker-Main-1] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@8bc1d3b and Constant[value=6.5]
+[01:05:56] [Worker-Main-2] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@772df070 and Constant[value=6.5]
+[01:05:56] [Worker-Main-1] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@8bc1d3b and Constant[value=6.5]
+[01:05:56] [Worker-Main-2] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@772df070 and Constant[value=6.5]
+[01:05:56] [Worker-Main-2] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@772df070 and Constant[value=6.5]
+[01:05:56] [Worker-Main-1] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@8bc1d3b and Constant[value=6.5]
+[01:05:56] [Worker-Main-2] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@772df070 and Constant[value=6.5]
+[01:05:56] [Worker-Main-1] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@8bc1d3b and Constant[value=6.5]
+[01:05:56] [Worker-Main-2] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@772df070 and Constant[value=6.5]
+[01:05:56] [Worker-Main-3] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@78bc28d5 and Constant[value=6.5]
+[01:05:56] [Worker-Main-3] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@78bc28d5 and Constant[value=6.5]
+[01:05:56] [Worker-Main-1] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@8bc1d3b and Constant[value=6.5]
+[01:05:56] [Worker-Main-1] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@8bc1d3b and Constant[value=6.5]
+[01:05:56] [Worker-Main-1] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@8bc1d3b and Constant[value=6.5]
+[01:05:56] [Worker-Main-2] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@23065444 and Constant[value=6.5]
+[01:05:56] [Worker-Main-3] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@78bc28d5 and Constant[value=6.5]
+[01:05:56] [Worker-Main-3] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@78bc28d5 and Constant[value=6.5]
+[01:05:56] [Worker-Main-3] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@78bc28d5 and Constant[value=6.5]
+[01:05:56] [Worker-Main-2] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@23065444 and Constant[value=6.5]
+[01:05:56] [Worker-Main-2] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@23065444 and Constant[value=6.5]
+[01:05:56] [Worker-Main-2] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@23065444 and Constant[value=6.5]
+[01:05:56] [Worker-Main-2] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@23065444 and Constant[value=6.5]
+[01:05:56] [Worker-Main-2] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@23065444 and Constant[value=6.5]
+[01:05:56] [Worker-Main-2] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@23065444 and Constant[value=6.5]
+[01:05:56] [Worker-Main-3] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@79a8acbb and Constant[value=6.5]
+[01:05:56] [Worker-Main-3] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@79a8acbb and Constant[value=6.5]
+[01:05:56] [Worker-Main-2] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@4bd7189f and Constant[value=6.5]
+[01:05:56] [Worker-Main-2] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@4bd7189f and Constant[value=6.5]
+[01:05:56] [Worker-Main-3] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@79a8acbb and Constant[value=6.5]
+[01:05:56] [Worker-Main-2] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@4bd7189f and Constant[value=6.5]
+[01:05:56] [Worker-Main-2] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@4bd7189f and Constant[value=6.5]
+[01:05:56] [Worker-Main-2] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@4bd7189f and Constant[value=6.5]
+[01:05:56] [Worker-Main-2] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@4bd7189f and Constant[value=6.5]
+[01:05:56] [Worker-Main-2] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@4bd7189f and Constant[value=6.5]
+[01:05:56] [Worker-Main-3] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@79a8acbb and Constant[value=6.5]
+[01:05:56] [Worker-Main-3] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@79a8acbb and Constant[value=6.5]
+[01:05:56] [Worker-Main-1] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@60ae15f0 and Constant[value=6.5]
+[01:05:56] [Worker-Main-3] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@79a8acbb and Constant[value=6.5]
+[01:05:56] [Worker-Main-3] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@79a8acbb and Constant[value=6.5]
+[01:05:56] [Worker-Main-1] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@60ae15f0 and Constant[value=6.5]
+[01:05:56] [Worker-Main-1] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@60ae15f0 and Constant[value=6.5]
+[01:05:56] [Worker-Main-1] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@60ae15f0 and Constant[value=6.5]
+[01:05:56] [Worker-Main-1] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@60ae15f0 and Constant[value=6.5]
+[01:05:56] [Worker-Main-1] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@60ae15f0 and Constant[value=6.5]
+[01:05:56] [Worker-Main-1] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@60ae15f0 and Constant[value=6.5]
+[01:05:57] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q235_croissant_bivouac.png  sky=1.033 ms/frame over 39 frames  fps=14  land=scarlet_wastes  dome=color
+[01:05:57] [Server thread] [INFO] [SkyShots] q235 val/salle: size 18, 8, 12, placed 666 blocks
+[01:05:57] [Worker-Main-1] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@1b2324fc and Constant[value=6.5]
+[01:05:57] [Worker-Main-1] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@1b2324fc and Constant[value=6.5]
+[01:05:57] [Worker-Main-1] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@1b2324fc and Constant[value=6.5]
+[01:05:57] [Worker-Main-1] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@1b2324fc and Constant[value=6.5]
+[01:05:57] [Worker-Main-1] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@1b2324fc and Constant[value=6.5]
+[01:05:57] [Worker-Main-1] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@1b2324fc and Constant[value=6.5]
+[01:05:57] [Worker-Main-1] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@1b2324fc and Constant[value=6.5]
+[01:05:57] [Worker-Main-1] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@6aa38f67 and Constant[value=6.5]
+[01:05:57] [Worker-Main-1] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@6aa38f67 and Constant[value=6.5]
+[01:05:57] [Worker-Main-1] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@6aa38f67 and Constant[value=6.5]
+[01:05:57] [Worker-Main-1] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@6aa38f67 and Constant[value=6.5]
+[01:05:57] [Worker-Main-1] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@6aa38f67 and Constant[value=6.5]
+[01:05:57] [Worker-Main-1] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@6aa38f67 and Constant[value=6.5]
+[01:05:57] [Worker-Main-1] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@6aa38f67 and Constant[value=6.5]
+[01:05:58] [Worker-Main-3] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@6acf4f50 and Constant[value=6.5]
+[01:05:58] [Worker-Main-3] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@6acf4f50 and Constant[value=6.5]
+[01:05:58] [Worker-Main-3] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@6acf4f50 and Constant[value=6.5]
+[01:05:58] [Worker-Main-3] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@6acf4f50 and Constant[value=6.5]
+[01:05:58] [Worker-Main-3] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@6acf4f50 and Constant[value=6.5]
+[01:05:58] [Worker-Main-3] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@6acf4f50 and Constant[value=6.5]
+[01:05:58] [Worker-Main-3] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@6acf4f50 and Constant[value=6.5]
+[01:05:58] [Worker-Main-2] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@472fbf3e and Constant[value=6.5]
+[01:05:58] [Worker-Main-2] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@472fbf3e and Constant[value=6.5]
+[01:05:58] [Worker-Main-2] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@472fbf3e and Constant[value=6.5]
+[01:05:58] [Worker-Main-2] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@472fbf3e and Constant[value=6.5]
+[01:05:58] [Worker-Main-2] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@472fbf3e and Constant[value=6.5]
+[01:05:58] [Worker-Main-2] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@472fbf3e and Constant[value=6.5]
+[01:05:58] [Worker-Main-2] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@472fbf3e and Constant[value=6.5]
+[01:06:00] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q235_val_salle.png  sky=0.718 ms/frame over 85 frames  fps=27  land=scarlet_wastes  dome=color
+[01:06:01] [Server thread] [INFO] [SkyShots] q235 legion/sanctuaire: size 15, 14, 12, placed 858 blocks
+[01:06:01] [Worker-Main-3] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@156b5d4f and Constant[value=6.5]
+[01:06:01] [Worker-Main-3] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@156b5d4f and Constant[value=6.5]
+[01:06:01] [Worker-Main-3] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@156b5d4f and Constant[value=6.5]
+[01:06:01] [Worker-Main-3] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@156b5d4f and Constant[value=6.5]
+[01:06:01] [Worker-Main-3] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@156b5d4f and Constant[value=6.5]
+[01:06:01] [Worker-Main-3] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@156b5d4f and Constant[value=6.5]
+[01:06:01] [Worker-Main-3] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@156b5d4f and Constant[value=6.5]
+[01:06:04] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q235_legion_sanctuaire.png  sky=0.703 ms/frame over 91 frames  fps=27  land=scarlet_wastes  dome=color
+[01:06:04] [Server thread] [INFO] [SkyShots] q235 legion/nef: size 9, 16, 25, placed 770 blocks
+[01:06:07] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q235_legion_nef.png  sky=0.692 ms/frame over 94 frames  fps=29  land=scarlet_wastes  dome=color
+[01:06:08] [Server thread] [INFO] [SkyShots] q235 croissant/escale: size 19, 9, 22, placed 743 blocks
+[01:06:11] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q235_croissant_escale.png  sky=0.686 ms/frame over 91 frames  fps=28  land=scarlet_wastes  dome=color
+[01:06:11] [Render thread] [INFO] Behemoth Moon: creature model banc_du_temple read (3 nodes, 1 meshes, 1 clips)
+[01:06:11] [Render thread] [INFO] Behemoth Moon: creature model table_du_val read (15 nodes, 1 meshes, 1 clips)
+[01:06:11] [Render thread] [INFO] Behemoth Moon: creature model jardiniere_de_jade read (10 nodes, 1 meshes, 1 clips)
+[01:06:11] [Render thread] [INFO] Behemoth Moon: creature model lanterne_de_releve read (4 nodes, 1 meshes, 1 clips)
+[01:06:11] [Render thread] [INFO] Behemoth Moon: creature model trophee_korvath read (1 nodes, 1 meshes, 0 clips)
+[01:06:11] [Render thread] [INFO] Behemoth Moon: creature model trophee_ysmera read (1 nodes, 1 meshes, 0 clips)
+[01:06:13] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q235_mobilier.png  sky=0.765 ms/frame over 45 frames  fps=22  land=scarlet_wastes  dome=color
+[01:06:14] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q235_trophees.png  sky=0.641 ms/frame over 32 frames  fps=23  land=scarlet_wastes  dome=color
+[01:06:17] [Render thread] [INFO] [SkyShots] q235 screen miroir: MiroirEcran
+[01:06:17] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q235_miroir.png  sky=0.688 ms/frame over 59 frames  fps=22  land=scarlet_wastes  dome=color
+[01:06:21] [Render thread] [INFO] [SkyShots] q235 screen miroir_connu: MiroirEcran
+[01:06:21] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q235_miroir_connu.png  sky=0.725 ms/frame over 72 frames  fps=21  land=scarlet_wastes  dome=color
+[01:06:22] [Server thread] [INFO] [SkyShots] q235 keeper: GardienMemoires['Keeper of Memories'/827, l='ServerLevel[skyshots_plain]', x=-921.50, y=102.00, z=-845.50], chair Block{behemothmoon:fauteuil_des_memoires}[facing=north], before him Block{behemothmoon:pupitre_des_memoires}[facing=north]
+[01:06:22] [Server thread] [INFO] [SkyShots] q235 1116 gardien_des_memoires: lire, hp 200, target -
+[01:06:22] [Render thread] [INFO] Behemoth Moon: creature model gardien_des_memoires read (21 nodes, 1 meshes, 10 clips)
+[01:06:22] [Render thread] [INFO] Behemoth Moon: creature model pupitre_des_memoires read (16 nodes, 1 meshes, 4 clips)
+[01:06:22] [Render thread] [INFO] Behemoth Moon: creature model fauteuil_des_memoires read (3 nodes, 1 meshes, 1 clips)
+[01:06:26] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q235_sage_lit.png  sky=0.691 ms/frame over 121 frames  fps=28  land=scarlet_wastes  dome=color
+[01:06:26] [Server thread] [INFO] [SkyShots] q235 1205 gardien_des_memoires: accueillir, hp 200, target -
+[01:06:28] [Render thread] [INFO] [SkyShots] q235 screen sage_page: CauserieScreen "Which one is Ilun?" [d:lunes, p:soleils, noter, sommaire, adieu]
+[01:06:28] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q235_sage_page.png  sky=0.659 ms/frame over 46 frames  fps=25  land=scarlet_wastes  dome=color
+[01:06:29] [Server thread] [INFO] [SkyShots] q235 1264 gardien_des_memoires: lire, hp 200, target -
+[01:06:30] [Render thread] [INFO] [SkyShots] q235 screen sage_sommaire: CauserieScreen "Contents" [p:lunes, p:soleils, p:accueil, p:gue, p:dragon, p:graines, p:minerais, p:temple, p:croissant, p:chanson, p:legion, p:place, adieu]
+[01:06:30] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q235_sage_sommaire.png  sky=0.796 ms/frame over 56 frames  fps=23  land=scarlet_wastes  dome=color
+[01:06:30] [Server thread] [INFO] [SkyShots] q235 1292 gardien_des_memoires: tourner, hp 200, target -
+[01:06:32] [Render thread] [INFO] [SkyShots] q235 screen sage_lunes: CauserieScreen "Why does the sky change colour?" [d:soleils, p:croissant, noter, sommaire, adieu]
+[01:06:32] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q235_sage_lunes.png  sky=0.684 ms/frame over 44 frames  fps=23  land=scarlet_wastes  dome=color
+[01:06:33] [Server thread] [INFO] [SkyShots] q235 1347 gardien_des_memoires: invoquer, hp 200, target -
+[01:06:33] [Render thread] [INFO] Behemoth Moon: creature model trois_lunes read (19 nodes, 1 meshes, 3 clips)
+[01:06:35] [Server thread] [INFO] [SkyShots] q235 1387 gardien_des_memoires: expliquer, hp 200, target -
+[01:06:37] [Render thread] [INFO] [SkyShots] q235 sage_projection: magic 0, spells 0
+[01:06:37] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q235_sage_projection.png  sky=0.695 ms/frame over 105 frames  fps=22  land=scarlet_wastes  dome=color
+[01:06:38] [Render thread] [INFO] [SkyShots] q235 a private page asked for: still on Why does the sky change colour?
+[01:06:38] [Server thread] [INFO] [SkyShots] q235 1448 wound: gardien_des_memoires -340282346638528860000000000000000000000.0 by genericKill
+[01:06:39] [Server thread] [INFO] [SkyShots] q235 1460 grand_gardien: repos, hp 400, target -
+[01:06:39] [Render thread] [INFO] Behemoth Moon: creature model grand_gardien read (54 nodes, 1 meshes, 14 clips)
+[01:06:39] [Server thread] [INFO] [SkyShots] q235 1462 grand_gardien: marche, hp 400, target -
+[01:06:41] [Server thread] [INFO] [SkyShots] q235 1501 grand_gardien: salut, hp 400, target -
+[01:06:43] [Render thread] [INFO] [SkyShots] q235 screen gardien_accueil: CauserieScreen "The garden of the Vale" [depart, maitre, adieu]
+[01:06:43] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q235_gardien_accueil.png  sky=0.690 ms/frame over 145 frames  fps=22  land=scarlet_wastes  dome=color
+[01:06:43] [Server thread] [INFO] [SkyShots] q235 1554 grand_gardien: projection, hp 400, target -
+[01:06:46] [Render thread] [INFO] [SkyShots] q235 screen gardien_pont: CauserieScreen "The scout of the ford" [indice, attente, adieu]
+[01:06:46] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q235_gardien_pont.png  sky=0.710 ms/frame over 66 frames  fps=19  land=scarlet_wastes  dome=color
+[01:06:47] [Server thread] [INFO] [SkyShots] q235 1622 grand_gardien: voile, hp 400, target -
+[01:06:47] [Render thread] [INFO] Behemoth Moon: creature model voile_protecteur read (3 nodes, 1 meshes, 1 clips)
+[01:06:49] [Render thread] [INFO] [SkyShots] q235 screen gardien_voile: CauserieScreen "Under the porch" [depart, maitre, adieu]
+[01:06:49] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q235_gardien_voile.png  sky=0.706 ms/frame over 60 frames  fps=20  land=scarlet_wastes  dome=color
+[01:06:52] [Server thread] [INFO] [SkyShots] q235 1729 grand_gardien: repos, hp 400, target -
+[01:06:52] [Server thread] [INFO] [SkyShots] q235 1730 grand_gardien: marche, hp 400, target -
+[01:06:53] [Server thread] [INFO] [SkyShots] q235 1751 grand_gardien: repos, hp 400, target -
+[01:07:36] [Render thread] [INFO] [SkyShots] q235 gardien_matin: the moment never came (900 ticks)
+[01:07:36] [Render thread] [INFO] [SkyShots] q235 gardien_matin: magic 0, spells 0
+[01:07:36] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q235_gardien_matin.png  sky=0.644 ms/frame over 1221 frames  fps=27  land=scarlet_wastes  dome=color
+[01:07:37] [Server thread] [INFO] [SkyShots] q235 2619 grand_gardien: ronde, hp 400, target -
+[01:07:41] [Server thread] [INFO] [SkyShots] q235 2702 grand_gardien: asseoir, hp 400, target -
+[01:07:43] [Server thread] [INFO] [SkyShots] q235 2754 grand_gardien: meditation, hp 400, target -
+[01:07:45] [Render thread] [INFO] [SkyShots] q235 gardien_nuit: magic 0, spells 0
+[01:07:45] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q235_gardien_nuit.png  sky=1.235 ms/frame over 214 frames  fps=27  land=scarlet_wastes  dome=color
+[01:07:45] [Server thread] [INFO] [SkyShots] q235 2783 grand_gardien: lever, hp 400, target -
+[01:07:46] [Server thread] [INFO] [SkyShots] q235 2812 wound: grand_gardien -340282346638528860000000000000000000000.0 by genericKill
+[01:07:49] [Render thread] [INFO] [SkyShots] q235 screen jei_ysmera_spawn_egg: RecipesGui
+[01:07:49] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q235_jei_ysmera_spawn_egg.png  sky=0.821 ms/frame over 104 frames  fps=22  land=scarlet_wastes  dome=color
+[01:07:52] [Render thread] [INFO] [SkyShots] q235 screen jei_legion_autel: RecipesGui
+[01:07:52] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q235_jei_legion_autel.png  sky=0.677 ms/frame over 58 frames  fps=21  land=scarlet_wastes  dome=color
+[01:07:54] [Render thread] [INFO] [SkyShots] q235 screen jei_miroir_aelthir: RecipesGui
+[01:07:54] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q235_jei_miroir_aelthir.png  sky=0.704 ms/frame over 63 frames  fps=23  land=scarlet_wastes  dome=color
+[01:07:55] [Render thread] [INFO] [SkyShots] q235 done
+[01:08:00] [Render thread] [INFO] [SkyShots] done
+[01:08:00] [Render thread] [INFO] Stopping!
+[01:08:00] [Render thread] [INFO] JEI StartEventObserver received class net.minecraftforge.client.event.ClientPlayerNetworkEvent$LoggingOut
+[01:08:00] [Render thread] [INFO] JEI StartEventObserver transitioning state from JEI_STARTED to DISABLED
+[01:08:00] [Render thread] [INFO] Stopping JEI
+[01:08:00] [Render thread] [INFO] Sending Runtime Unavailable...
+[01:08:00] [Render thread] [INFO] Stopping JEI GUI
+[01:08:00] [Render thread] [INFO] Sending Runtime Unavailable took 3.538 ms
+[01:08:00] [Server thread] [INFO] SkyTester lost connection: Disconnected
+[01:08:00] [Server thread] [INFO] SkyTester left the game
+[01:08:00] [Server thread] [INFO] Stopping singleplayer server as player logged out
+[01:08:00] [Server thread] [INFO] Stopping server
+[01:08:00] [Server thread] [INFO] Saving players
+[01:08:00] [Server thread] [INFO] Saving worlds
+[01:08:01] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:overworld
+[01:08:01] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/behemothmoon:behemoon
+[01:08:02] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_nether
+[01:08:02] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_end
+[01:08:02] [Server thread] [INFO] ThreadedAnvilChunkStorage (skyshots_plain): All chunks are saved
+[01:08:02] [Server thread] [INFO] ThreadedAnvilChunkStorage (behemoon): All chunks are saved
+[01:08:02] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[01:08:02] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[01:08:02] [Server thread] [INFO] ThreadedAnvilChunkStorage: All dimensions are saved
