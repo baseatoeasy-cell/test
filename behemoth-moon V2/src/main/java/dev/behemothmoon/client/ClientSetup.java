@@ -50,6 +50,9 @@ public final class ClientSetup {
         event.registerEntityRenderer(ModEntities.CRESCENT_MAGE.get(), CrescentMageRenderer::new);
         event.registerEntityRenderer(ModEntities.CRESCENT_CART.get(), CrescentCartRenderer::new);
         event.registerEntityRenderer(ModEntities.ASTRAL_BOLT.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
+        event.registerEntityRenderer(ModEntities.CARREAU.get(), BalisteRenderer.Flight::new); // v2.36.0
+        event.registerEntityRenderer(ModEntities.POSTE_BALISTE.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
+        event.registerBlockEntityRenderer(ModBlocks.BALISTE.get(), BalisteRenderer::new);
         event.registerEntityRenderer(ModEntities.VAL_BOLT.get(), dev.behemothmoon.client.fx.ValBoltRenderer::new);
         event.registerEntityRenderer(ModEntities.BLOOD_NEEDLE.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
         event.registerEntityRenderer(ModEntities.TARANTULA_WEB.get(), TarantulaWebRenderer::new);

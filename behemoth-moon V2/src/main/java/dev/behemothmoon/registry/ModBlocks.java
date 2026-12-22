@@ -82,6 +82,10 @@ public final class ModBlocks {
     public static final RegistryObject<BlockEntityType<dev.behemothmoon.block.VeilleBlock.Entite>> VEILLE = BLOCK_ENTITIES.register("veille",
             () -> BlockEntityType.Builder.of(dev.behemothmoon.block.VeilleBlock.Entite::new, VEILLE_KORVATH.get(), VEILLE_YSMERA.get(), VEILLE_CHEF.get()).build(null));
 
+    /** v2.36.0 - the ballista (legion/Baliste); its block is registered with the Legion's architecture. */
+    public static final RegistryObject<BlockEntityType<dev.behemothmoon.legion.Baliste.Affut>> BALISTE = BLOCK_ENTITIES.register("baliste",
+            () -> BlockEntityType.Builder.of(dev.behemothmoon.legion.Baliste.Affut::new, ForgeRegistries.BLOCKS.getValue(BehemothMoon.id("legion_baliste"))).build(null));
+
     private ModBlocks() {
     }
 }

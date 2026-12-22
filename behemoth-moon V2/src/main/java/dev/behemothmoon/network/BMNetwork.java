@@ -57,6 +57,7 @@ public final class BMNetwork {
         CHANNEL.registerMessage(13, VeshFlapFx.class, (m, b) -> b.writeVarInt(m.entityId()), b -> new VeshFlapFx(b.readVarInt()), VeshFlapFx::handle,
                 Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         dev.behemothmoon.val.PhonoOrdre.enregistrer(CHANNEL, 15); // v2.33.0 - the phonograph's buttons
+        dev.behemothmoon.legion.Baliste.register(CHANNEL, 19); // v2.36.0 - the ballista's gunner
         dev.behemothmoon.val.Causerie.register(CHANNEL, 17); // v2.35.0 - the elders' words (17, 18)
         CHANNEL.registerMessage(16, ValSpell.class, ValSpell::encode, ValSpell::decode, ValSpell::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(14, ValGestureFx.class, ValGestureFx::encode, ValGestureFx::decode, ValGestureFx::handle,

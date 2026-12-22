@@ -134,6 +134,10 @@ public final class LegionBrain {
         } else {
             goals.addGoal(1, new FightGoal(m));
         }
+        // v2.36.0 - the line soldier serves a ballista (before the hand-to-hand; the bigger ones do not fit behind it)
+        if (m.baseSpecies().id.equals("legionnaire_de_ligne")) {
+            goals.addGoal(0, new dev.behemothmoon.legion.Baliste.Tir(m));
+        }
         if (b.has("patrol")) {
             goals.addGoal(5, new PatrolGoal(m));
         }
