@@ -116,7 +116,7 @@ jobs:
       - name: Pictures of the boss in the real game
         run: |
           export EXTRA_JVM=-Dbehemothmoon.skyshots.kharzuul=true
-          bash "behemoth-moon V2/tools/ci/run_game.sh" plain 1280x720 60
+          bash "behemoth-moon V2/tools/ci/run_game.sh" plain 1280x720 25
       - name: Publish on "builds-khar-zuul-vues"
         if: always()
         run: |

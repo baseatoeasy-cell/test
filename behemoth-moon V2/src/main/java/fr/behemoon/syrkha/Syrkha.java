@@ -107,6 +107,11 @@ public final class Syrkha extends PathfinderMob implements GeoEntity {
         cooldown.put(SWOOP,20+random.nextInt(30));
         sound("cry",3f);
     }
+    /** The other one of its pair. */
+    private Syrkha twin() {
+        for(Syrkha s:level().getEntitiesOfClass(Syrkha.class,getBoundingBox().inflate(40),x->x!=this && x.ash() && x.isAlive() && king!=null && king.equals(x.king)))return s;
+        return null;
+    }
     /** Every tick of its second life. True: it is still coming out, nothing else to decide. */
     private boolean ashes() {
         if(tickCount<8)setHealth(getMaxHealth());
@@ -163,7 +168,7 @@ public final class Syrkha extends PathfinderMob implements GeoEntity {
             case WAKE -> sound("wake",2);
             case WATCH -> sound("listen",.93f);
             case CRY -> sound("cry",2.72f);
-            case TAKEOFF -> {sound("wing",2.4f);airborne=0;orbitTicks=0;turnSign=random.nextBoolean()?1:-1;velocity=Vec3.ZERO;}
+            case TAKEOFF -> {sound("wing",2.4f);airborne=0;orbitTicks=0;if(!ash())turnSign=random.nextBoolean()?1:-1;velocity=Vec3.ZERO;}
             case FIRE,VOLLEY -> {sound("inhale",2); endpoint(point(0,1));}
             case GUST -> sound("wing",1.85f);
             case SWOOP -> sound("swoop",2.83f);
@@ -497,7 +502,8 @@ public final class Syrkha extends PathfinderMob implements GeoEntity {
                 aim=victim.getBoundingBox().getCenter();
                 runIn=position();swoops++;
                 // one of ash burns twice before it dives, and never settles on the ground
-                if(ash() && swoops%3!=0){cooldown.put(SWOOP,34);change(FLIGHT);}
+                Syrkha twin=ash()?twin():null;
+                if(ash() && (swoops%3!=0 || twin!=null && twin.action()==SWOOP)){cooldown.put(SWOOP,34);change(FLIGHT);}
                 else attack(SWOOP,70);
             }
             return;
@@ -513,8 +519,25 @@ public final class Syrkha extends PathfinderMob implements GeoEntity {
                 if(d<5 && Math.abs(victim.getY()-getY())<5){fullStop();runIn=position();landAt=position();change(LAND);}
                 return;
             }
-            if(cooldown.getOrDefault(SWOOP,0)==0 && d>=7 && d<40 && Math.abs(Mth.wrapDegrees(yawTo(victim.position())-getYRot()))<35){
+            Syrkha twin=ash()?twin():null;
+            boolean clear=twin==null || twin.position().distanceToSqr(position())>17*17 || twin.action()!=HOVER && twin.action()!=SWOOP && twin.position().distanceToSqr(position())>13*13;
+            if(clear && cooldown.getOrDefault(SWOOP,0)==0 && d>=7 && d<40 && Math.abs(Mth.wrapDegrees(yawTo(victim.position())-getYRot()))<35){
                 fullStop();aim=victim.getBoundingBox().getCenter();change(HOVER);return;
+            }
+            if(ash()) {
+                // each on its own side of the prey, their master between them: never one through the other
+                Vec3 k=nest==null?facing().scale(-1):Vec3.atBottomCenterOf(nest).subtract(victim.position());
+                k=new Vec3(k.x,0,k.z);k=k.lengthSqr()<1?facing().scale(-1):k.normalize();
+                Vec3 side=k.yRot((float)(turnSign*(1.2+.5*Math.sin(airborne*.031)))).scale(16);
+                goal=victim.position().add(side).add(0,9+2*Math.sin(airborne*.05+turnSign),0);
+                if(twin!=null) {
+                    Vec3 off=position().subtract(twin.position());
+                    if(off.lengthSqr()<15*15)goal=goal.add(off.lengthSqr()<.01?side:off.normalize().scale(9));
+                }
+                airStep(goal,1.05,.16);
+                if(action()==FLIGHT){if(t%26==5)sound("wing",2.4f);if(t>=78)change(FLIGHT);}
+                else change(FLIGHT);
+                return;
             }
             // a pass over its prey at speed, then back
             goal=d<10?victim.position().subtract(facing().scale(24)):victim.position();
