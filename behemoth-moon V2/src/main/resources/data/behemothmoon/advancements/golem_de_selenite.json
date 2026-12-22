@@ -1,0 +1,28 @@
+{
+  "parent": "behemothmoon:selenite_bloc",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:golem_de_selenite_spawn_egg"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.golem_de_selenite.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.golem_de_selenite.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "build": {
+      "trigger": "minecraft:summoned_entity",
+      "conditions": {
+        "entity": {
+          "type": "behemothmoon:golem_de_selenite"
+        }
+      }
+    }
+  }
+}

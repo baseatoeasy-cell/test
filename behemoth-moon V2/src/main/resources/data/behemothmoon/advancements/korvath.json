@@ -1,0 +1,28 @@
+{
+  "parent": "behemothmoon:behemoon",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:trophee_korvath"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.korvath.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.korvath.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "kill": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "behemothmoon:korvath"
+        }
+      }
+    }
+  }
+}

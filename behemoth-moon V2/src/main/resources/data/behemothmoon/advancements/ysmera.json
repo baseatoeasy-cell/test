@@ -1,0 +1,28 @@
+{
+  "parent": "behemothmoon:behemoon",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:trophee_ysmera"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.ysmera.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.ysmera.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "kill": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "behemothmoon:ysmera"
+        }
+      }
+    }
+  }
+}

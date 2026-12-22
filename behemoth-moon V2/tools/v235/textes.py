@@ -189,6 +189,12 @@ page("miroir_aelthir", ["Pose le miroir sur un sol stable et laisse deux blocs l
      ["Place the mirror on solid ground with two free blocks above the ground. Right-click the glass to see your reflection; three questions can be asked. Return after meeting Aelthir to speak to him. Each player sees their own reflection.",
       "The meeting with Aelthir does not exist in the world yet: until then, the mirror shows Ilun and you."])
 
+NAMES.update({
+    "advancements.behemothmoon.korvath.title": ("Le Bourreau à genoux", "The Executioner Kneels"), "advancements.behemothmoon.korvath.description": ("Vaincre Korvath, le Bourreau Écarlate", "Defeat Korvath, the Scarlet Executioner"),
+    "advancements.behemothmoon.ysmera.title": ("Le fil est rompu", "The Thread Is Cut"), "advancements.behemothmoon.ysmera.description": ("Vaincre Ysmera, la Tisseuse de Sang", "Defeat Ysmera, the Bloodweaver"),
+    "advancements.behemothmoon.golem_de_selenite.title": ("Cœur de sélénite", "Heart of Selenite"), "advancements.behemothmoon.golem_de_selenite.description": ("Construire un golem de sélénite pour protéger le Val", "Build a selenite golem to protect the Vale"),
+})
+
 # ------------------------------------------------------------------ pages of older creatures that change with this version
 CHANGES = [
     ("varkhun_spawn_egg",

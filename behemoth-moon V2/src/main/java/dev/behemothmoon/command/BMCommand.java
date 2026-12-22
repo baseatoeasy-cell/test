@@ -1,6 +1,7 @@
 package dev.behemothmoon.command;
 
 import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import dev.behemothmoon.BehemothMoon;
 import dev.behemothmoon.config.BMConfig;
@@ -71,6 +72,26 @@ public final class BMCommand {
                                             : c.species().clips.keySet().stream().map(k -> "\"" + k + "\"").toList(), b);
                                 })
                                 .executes(ctx -> creature(ctx.getSource(), StringArgumentType.getString(ctx, "clip"))))))
+                // v2.35.0: what a player has lived in the Val - their scenes do not exist yet; to try the elders' pages and the mirror
+                .then(Commands.literal("val")
+                        .then(Commands.literal("fait").then(Commands.argument("fait", StringArgumentType.word())
+                                .suggests((ctx, b) -> SharedSuggestionProvider.suggest(dev.behemothmoon.val.Causerie.FAITS, b))
+                                .then(Commands.argument("oui", com.mojang.brigadier.arguments.BoolArgumentType.bool()).executes(ctx -> {
+                                    String f = StringArgumentType.getString(ctx, "fait");
+                                    if (!dev.behemothmoon.val.Causerie.FAITS.contains(f)) {
+                                        return 0;
+                                    }
+                                    boolean on = com.mojang.brigadier.arguments.BoolArgumentType.getBool(ctx, "oui");
+                                    dev.behemothmoon.val.Causerie.faits(ctx.getSource().getPlayerOrException()).putBoolean(f, on);
+                                    ctx.getSource().sendSuccess(() -> Component.literal("val: " + f + " = " + on), false);
+                                    return 1;
+                                }))))
+                        .then(Commands.literal("rang").then(Commands.argument("rang", IntegerArgumentType.integer(0, 4)).executes(ctx -> {
+                            int r = IntegerArgumentType.getInteger(ctx, "rang");
+                            dev.behemothmoon.val.Causerie.faits(ctx.getSource().getPlayerOrException()).putInt("rang", r);
+                            ctx.getSource().sendSuccess(() -> Component.literal("val: rang = " + r), false);
+                            return 1;
+                        }))))
                 .then(Commands.literal("check").executes(ctx -> check(ctx.getSource())))
                 .then(Commands.literal("sweep").executes(ctx -> sweep(ctx.getSource())))
                 .then(Commands.literal("presence")

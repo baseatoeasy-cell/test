@@ -54,7 +54,8 @@ public final class GardienMemoires extends BehemoonElder {
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData data, CompoundTag tag) {
         SpawnGroupData d = super.finalizeSpawn(level, difficulty, reason, data, tag);
         BlockPos at = blockPosition();
-        if ((reason == MobSpawnType.SPAWN_EGG || reason == MobSpawnType.COMMAND) && level.getLevel() instanceof ServerLevel w && Meubles.find(w, at, Meubles.FAUTEUIL, 8) == null) {
+        ServerLevel w = level.getLevel();
+        if ((reason == MobSpawnType.SPAWN_EGG || reason == MobSpawnType.COMMAND) && Meubles.find(w, at, Meubles.FAUTEUIL, 8) == null) {
             var p = w.getNearestPlayer(this, 12);
             Direction f = p == null ? Direction.SOUTH : Direction.getNearest(p.getX() - getX(), 0, p.getZ() - getZ());
             for (Direction k : new Direction[]{f, f.getClockWise(), f.getCounterClockWise(), f.getOpposite()}) {
