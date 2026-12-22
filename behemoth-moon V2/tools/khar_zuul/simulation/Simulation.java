@@ -3,7 +3,7 @@ import java.util.*;
 
 /** Thousands of fights between his mind and players of every kind, on a flat ring, without the game. */
 public class Simulation {
-    static final double[] DUREE = {2.79, 3.67, 3.54, 3.29, 2.75, 4.0, 3.17, 3.71, 3.88, 6.2, 6.5, 3.25, 3.0, 2.29, 2.62, 5.79, 3.33, 3.33, 5.54, 4.5, 7.21, 8.58};
+    static final double[] DUREE = {2.79, 3.67, 3.54, 3.29, 2.75, 4.0, 3.17, 3.71, 3.88, 6.2, 6.5, 3.25, 3.0, 2.29, 2.62, 5.79, 3.33, 3.33, 5.54, 6.7, 4.5, 7.21, 8.58};
     enum Joueur { MELEE, ARCHER, TOURNEUR, BUVEUR, BOUCLIER, CACHE, FUYARD, ESQUIVE_GAUCHE, TRIO }
 
     public static void main(String[] x) {
@@ -32,7 +32,7 @@ public class Simulation {
     static void combat(int vie, Joueur j, Random r, int[] compte, double[] pire, double[] tenu, double[] total, double[] hors, int[] doubles, int[] coups, int[] touches, int[] fige) {
         Cerveau c = new Cerveau();
         double bx = 0, bz = 0, cap = 0, px = 0, pz = 14, vx = 0, vz = 0, sante = 1;
-        int phase = 1, fin = -1, debut = 0, dernierCoup = 0, morts = 0, finMorts = 0, ombres = 0, finOmbres = 0, dernierFige = -999;
+        int phase = 1, fin = -1, debut = 0, dernierCoup = 0, morts = 0, finMorts = 0, ombres = 0, finOmbres = 0, ailes = 0, finAiles = 0, dernierFige = -999;
         double immobile = 0, derriere = 0, cache = 0, loin = 0;
         Attaque a = null, prec = null;
         boolean juge = false;
@@ -46,6 +46,7 @@ public class Simulation {
             }
             morts = t < finMorts ? 4 : 0;
             ombres = t < finOmbres ? 2 : 0;
+            ailes = t < finAiles ? 2 : 0;
             // the player
             double dx = px - bx, dz = pz - bz, d = Math.hypot(dx, dz), wx = 0, wz = 0;
             boolean soigne = j == Joueur.BUVEUR && t % 160 < 32, bouclier = j == Joueur.BOUCLIER && t % 60 < 45, tire = j == Joueur.ARCHER, visible = j != Joueur.CACHE || t % 400 < 120;
@@ -64,7 +65,7 @@ public class Simulation {
             dx = px - bx; dz = pz - bz; d = Math.max(.3, Math.hypot(dx, dz));
             double vers = Math.toDegrees(Math.atan2(dx, dz)), ang = Math.IEEEremainder(vers - cap, 360), v = Math.hypot(vx, vz), recul = (vx * dx + vz * dz) / d;
             immobile = v < .6 ? immobile + .05 : 0; derriere = Math.abs(ang) > 100 ? derriere + .05 : 0; cache = visible ? 0 : cache + .05; loin = d > 20 ? loin + .05 : 0;
-            Vue w = new Vue(t, vie, phase, sante, d, ang, 0, v, recul, visible, true, bouclier, soigne, tire, nb, nb == 3 ? (d < 10 ? 2 : 1) : d < 10 ? 1 : 0, nb == 3 ? 10 : 0, morts, ombres, d < 6 && t % 90 < 50 ? 2 : 0, tire && d > 10 ? 2 : 0, immobile, derriere, cache, loin, true);
+            Vue w = new Vue(t, vie, phase, sante, d, ang, 0, v, recul, visible, true, bouclier, soigne, tire, nb, nb == 3 ? (d < 10 ? 2 : 1) : d < 10 ? 1 : 0, nb == 3 ? 10 : 0, morts, ombres, ailes, d < 6 && t % 90 < 50 ? 2 : 0, tire && d > 10 ? 2 : 0, immobile, derriere, cache, loin, true);
             if (a != null) {
                 double e = (t - debut) / 20.0;
                 if (!juge && e >= a.impact) {
@@ -86,6 +87,7 @@ public class Simulation {
                 c.lance(n, t, phase); a = n; prec = n.mecanique() ? prec : n; debut = t; juge = false; fin = t + (int) (DUREE[n.ordinal()] * 20 / (1 + Deroule.BONUS[phase - 1])); compte[n.ordinal()]++; coups[0]++;
                 if (n == Attaque.RELEVE) finMorts = fin + 500;
                 if (n == Attaque.OMBRES) finOmbres = fin + 600;
+                if (n == Attaque.AILES) finAiles = fin + 900;
                 if (n == Attaque.SAUT || n == Attaque.PIQUE || n == Attaque.ESTOC || n == Attaque.NUIT) { double k = Math.max(0, d - 3) / d; bx += dx * k; bz += dz * k; }
                 continue;
             }

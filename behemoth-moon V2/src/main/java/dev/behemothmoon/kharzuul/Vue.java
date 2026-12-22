@@ -8,7 +8,7 @@ public record Vue(
         /* its speed (blocks per second), and the part of it that takes it away from him */ double vitesse, double recul,
         boolean visible, boolean auSol, boolean bouclier, boolean soigne, boolean arme,
         /* players in the fight, players within ten blocks of him, blocks between the two that are furthest apart */ int joueurs, int proches, double ecart,
-        /* the dead that still stand, the shadows that still stand */ int morts, int ombres,
+        /* the dead that still stand, the shadows, the wyverns of ash */ int morts, int ombres, int ailes,
         /* blows and arrows taken in the last two seconds */ int coups, int fleches,
         /* seconds the target has stayed still, stayed behind him, stayed hidden, stayed beyond twenty blocks */ double immobile, double derriere, double cache, double loin,
         /* the way is clear up to the target */ boolean voie) {

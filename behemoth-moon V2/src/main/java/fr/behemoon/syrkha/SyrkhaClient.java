@@ -28,10 +28,14 @@ public final class SyrkhaClient {
     static final ResourceLocation SKIN=id("textures/entity/syrkha.png");
     static final ResourceLocation GLOW=id("textures/entity/syrkha_glowmask.png");
     static final ResourceLocation CLIPS=id("animations/syrkha.animation.json");
+    // Khar'Zuul's: torn wings, a pale crust of ash, the last embers (the sources package: anim11/wyverne.py)
+    static final ResourceLocation ASH_GEO=id("geo/syrkha_cendre.geo.json");
+    static final ResourceLocation ASH_SKIN=id("textures/entity/syrkha_cendre.png");
+    static final ResourceLocation ASH_GLOW=id("textures/entity/syrkha_cendre_lueur.png");
     static final ResourceLocation WHITE=id("textures/effect/syrkha_heat.png");
     static final class Model extends GeoModel<Syrkha> {
-        @Override public ResourceLocation getModelResource(Syrkha a){return GEO;}
-        @Override public ResourceLocation getTextureResource(Syrkha a){return SKIN;}
+        @Override public ResourceLocation getModelResource(Syrkha a){return a.ash()?ASH_GEO:GEO;}
+        @Override public ResourceLocation getTextureResource(Syrkha a){return a.ash()?ASH_SKIN:SKIN;}
         @Override public ResourceLocation getAnimationResource(Syrkha a){return CLIPS;}
     }
     static final class Heat extends GeoRenderLayer<Syrkha> {
@@ -39,7 +43,7 @@ public final class SyrkhaClient {
         @Override public void render(PoseStack pose,Syrkha d,BakedGeoModel model,RenderType original,
              MultiBufferSource source,VertexConsumer ignored,float pt,int light,int overlay) {
             if(d.isInvisible())return;
-            RenderType rt=RenderType.eyes(GLOW);
+            RenderType rt=RenderType.eyes(d.ash()?ASH_GLOW:GLOW);
             float strength=switch(d.action()){
                 case SLEEP -> .23f;
                 case VOLLEY,FIRE,CRY,GUST,STING -> 1f;
@@ -53,8 +57,14 @@ public final class SyrkhaClient {
     static final class DragonView extends GeoEntityRenderer<Syrkha> {
         DragonView(EntityRendererProvider.Context ctx){super(ctx,new Model());shadowRadius=1.6f;addRenderLayer(new Heat(this));}
         @Override protected float getDeathMaxRotation(Syrkha d){return 0;}
+        @Override protected int getBlockLightLevel(Syrkha d,net.minecraft.core.BlockPos at){return d.ash()?Math.max(9,super.getBlockLightLevel(d,at)):super.getBlockLightLevel(d,at);}
         @Override public void render(Syrkha d,float yaw,float pt,PoseStack pose,MultiBufferSource source,int light) {
             pose.pushPose();
+            if(d.ash()) {
+                // it grows out of the hole
+                float u=Mth.clamp((d.tickCount+pt)/13f,0,1),s=.28f+.72f*u*u*(3-2*u);
+                pose.translate(0,2.8f*(1-s),0);pose.scale(s,s,s);
+            }
             super.render(d,yaw,pt,pose,source,light);
             pose.popPose();
             if(d.isInvisible())return;

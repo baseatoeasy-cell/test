@@ -121,7 +121,7 @@ public final class Essai {
             if (n.equals(derniereAttaque)) {
                 doublons++;
             }
-            if (!n.matches("RELEVE|OMBRES|ONDE|ANEANTISSEMENT")) {
+            if (!n.matches("RELEVE|OMBRES|ONDE|AILES|ANEANTISSEMENT")) {
                 derniereAttaque = n;
             }
             s += String.format("   a %.1f blocs, %s", Math.hypot(a.getX() - roi.getX(), a.getZ() - roi.getZ()), PROFILS[t / 500 % PROFILS.length]);
@@ -195,9 +195,17 @@ public final class Essai {
             roi.hurt(w.damageSources().playerAttack(a), fort ? 60 : 9.0F);
         }
         if (t % 45 == 0) {
-            for (LivingEntity x : w.getEntitiesOfClass(LivingEntity.class, new AABB(-R, Y - 5, -R, R, Y + 20, R), x -> x.isAlive() && x.getPersistentData().hasUUID(KharZuul.LIEN) && !(x instanceof Ombre))) {
+            for (LivingEntity x : w.getEntitiesOfClass(LivingEntity.class, new AABB(-R, Y - 5, -R, R, Y + 20, R), x -> x.isAlive() && x.getPersistentData().hasUUID(KharZuul.LIEN) && !(x instanceof Ombre) && !(x instanceof fr.behemoon.syrkha.Syrkha && x.tickCount < 620))) {
                 x.kill();
                 break;
+            }
+        }
+        if (t % 40 == 0) {
+            for (var x : w.getEntitiesOfClass(fr.behemoon.syrkha.Syrkha.class, new AABB(-R - 40, Y - 5, -R - 40, R + 40, Y + 60, R + 40), x -> x.isAlive() && x.ash())) {
+                if (x.tickCount < 400) {
+                    ecrire(String.format("          aile en (%.1f %.1f %.1f) a %.1f blocs de sa proie, %.0f/%.0f pv, %s, age %d", x.getX(), x.getY() - Y, x.getZ(), x.getTarget() == null ? -1 : x.distanceTo(x.getTarget()), x.getHealth(), x.getMaxHealth(), x.doing(), x.tickCount));
+                }
+                COMPTE.merge("aile " + x.doing(), 1, Integer::sum);
             }
         }
         if (t % 260 == 0 && COMPTE.getOrDefault("attaque OMBRES", 0) % 2 == 1) {

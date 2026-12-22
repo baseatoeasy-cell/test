@@ -124,6 +124,9 @@ public final class Cerveau {
             }
         } else if (v.phase() == 3 && v.sante() <= 0.20 && pret(Attaque.ANEANTISSEMENT, v.tick())) {
             return Attaque.ANEANTISSEMENT;
+        } else if (v.phase() >= 2 && v.ailes() == 0 && v.sante() > 0.20 && pret(Attaque.AILES, v.tick())) {
+            // one pair at a time, and never the same minute twice
+            return Attaque.AILES;
         }
         return null;
     }

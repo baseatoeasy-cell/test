@@ -26,6 +26,7 @@ public enum Attaque {
     FOUDRE(2, 2, "foudre", 1.10, 0.0, 64.0, 13, false),
     PORTAILS(2, 2, "portails", 1.30, 13.0, 64.0, 12, false),
     LAME(2, 2, "lame", 3.12, 6.0, 48.0, 26, false),
+    AILES(2, 2, "appel", 2.50, 0.0, 64.0, 75, false),
     DEDOUBLEMENT(2, 3, "dedoublement", 1.70, 0.0, 40.0, 30, false),
     RAYON(2, 3, "rayon", 3.20, 10.0, 64.0, 32, false),
     ANEANTISSEMENT(2, 3, "aneantissement", 3.00, 0.0, 64.0, 75, false);
@@ -54,7 +55,7 @@ public enum Attaque {
 
     /** Called by the fight itself (entry of a phase, clock), not drawn among the others. */
     public boolean mecanique() {
-        return this == RELEVE || this == OMBRES || this == ONDE || this == ANEANTISSEMENT;
+        return this == RELEVE || this == OMBRES || this == ONDE || this == AILES || this == ANEANTISSEMENT;
     }
 
     /** No warning is ever shorter than half a second, whatever his speed. */

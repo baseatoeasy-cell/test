@@ -100,7 +100,7 @@ public final class KharZuul extends BehemoonCreature {
     private boolean aTouche;
     private final Set<UUID> pris;
     private UUID saisi;
-    private final List<UUID> morts, ombres;
+    private final List<UUID> morts, ombres, ailes;
     private int releves, ombresFin, ombresNombre;
     private double subiOnde, seuilOnde;
     private int absentJusqua, seul;
@@ -129,6 +129,7 @@ public final class KharZuul extends BehemoonCreature {
         pris = new HashSet<>();
         morts = new ArrayList<>();
         ombres = new ArrayList<>();
+        ailes = new ArrayList<>();
         setPersistenceRequired();
         setMaxUpStep(2.1F);
         barre.setVisible(false);
@@ -198,6 +199,15 @@ public final class KharZuul extends BehemoonCreature {
     /** The players of the fight, as of this tick. */
     public List<ServerPlayer> combattants() {
         return presents;
+    }
+
+    /** For what he calls: who may be hunted, and whom to hunt first. */
+    public boolean fights(LivingEntity e) {
+        return e instanceof ServerPlayer p && p.isAlive() && presents.contains(p);
+    }
+
+    public LivingEntity prey(net.minecraft.util.RandomSource r) {
+        return presents.isEmpty() ? null : presents.get(r.nextInt(presents.size()));
     }
 
     private void recenser(ServerLevel w) {
@@ -561,6 +571,7 @@ public final class KharZuul extends BehemoonCreature {
         aura(w);
         lien(w);
         suivreOmbres(w);
+        suivreAiles(w);
         if (scene.isEmpty() && !enLAir()) {
             if (deroule.franchit(getHealth() / getMaxHealth()) && deroule.plancher() > 0 || deroule.vie() == 1 && deroule.phase() == 3 && getHealth() <= 1.01F) {
                 passage(w);
@@ -623,7 +634,7 @@ public final class KharZuul extends BehemoonCreature {
         boolean arc = p.isUsingItem() && (p.getUseItem().getItem() instanceof BowItem || p.getUseItem().getItem() instanceof CrossbowItem);
         return new Vue(tickCount, deroule.vie(), deroule.phase(), getHealth() / getMaxHealth(), l, Mth.wrapDegrees(yawTo(p.position()) - getYRot()), p.getY() - getY(),
                 s.vit.horizontalDistance(), s.vit.dot(d.scale(1 / l)), s.cache < 0.25, p.onGround(), p.isBlocking(), tickCount - s.soigne < 6, arc,
-                presents.size(), proches, ecart, debout(morts), debout(ombres), s.coups.size(), s.fleches.size(), s.immobile, s.derriere, s.cache, s.loin, voie(p));
+                presents.size(), proches, ecart, debout(morts), debout(ombres), debout(ailes), s.coups.size(), s.fleches.size(), s.immobile, s.derriere, s.cache, s.loin, voie(p));
     }
 
     /** A body his size can go straight to the target: solid ground, no wall. */
@@ -749,13 +760,14 @@ public final class KharZuul extends BehemoonCreature {
         }
         note("attaque " + a);
         son(switch (a) {
-            case TRAITS, FOUDRE, METEORITES, RAYON, ONDE, ANEANTISSEMENT, LAME -> "charge";
+            case TRAITS, FOUDRE, METEORITES, RAYON, ONDE, ANEANTISSEMENT, LAME, AILES -> "charge";
             case NUIT -> "coeur";
             default -> "elan";
         }, position().add(0, 4, 0), 1.0F);
         switch (a) {
             case RELEVE -> dire("releve");
             case OMBRES -> dire("ombres");
+            case AILES -> dire("ailes");
             case NUIT -> dire("nuit");
             case DEDOUBLEMENT -> dire("dieux");
             case ANEANTISSEMENT -> dire("aneantissement");
@@ -1134,6 +1146,33 @@ public final class KharZuul extends BehemoonCreature {
                 }
                 if (passe(av, ap, 1.70)) {
                     juger(a);
+                }
+            }
+            case AILES -> {
+                if (ap > 0.6 && ap < 3.2 && tickCount % 2 == 0) {
+                    // stones and embers leave his open palms and go up into the hole
+                    Vec3 h = trou(ap);
+                    for (String m : new String[]{"main_g", "main_d"}) {
+                        Vec3 o = point(m, ap).add(0, 1, 0);
+                        for (int i = 0; i < 7; i++) {
+                            double s = (tickCount * 0.043 + i / 7.0) % 1, an = 6.283 * i / 7 + tickCount * 0.12, r = 1.9 * Math.sin(Math.PI * s);
+                            Vec3 q = o.lerp(h, Math.pow(s, 1.2)).add(Math.cos(an) * r, 2.4 * Math.sin(Math.PI * s), Math.sin(an) * r);
+                            Effets.part(w, i % 3 == 0 ? Effets.OR : i % 3 == 1 ? Effets.CENDRE : ParticleTypes.LARGE_SMOKE, q, 1, 0.06, 0);
+                        }
+                    }
+                    Effets.cercle(w, Effets.ROUGE, position(), 7 + 2 * Math.sin(tickCount * 0.2), 22, -tickCount * 0.06);
+                }
+                if (passe(av, ap, 1.3)) {
+                    son("rugit", trou(ap), 0.62F);
+                }
+                if (passe(av, ap, 2.50)) {
+                    aile(w, f, 1);
+                }
+                if (passe(av, ap, 3.10)) {
+                    aile(w, f, -1);
+                }
+                if (passe(av, ap, 4.85)) {
+                    lacher(w);
                 }
             }
             case RAYON -> rayon(w, av, ap, p);
@@ -1773,6 +1812,69 @@ public final class KharZuul extends BehemoonCreature {
         }
     }
 
+    // ------------------------------------------------------------------ the wyverns of ash
+
+    /** The middle of the hole above his head, as the players see it. */
+    private Vec3 trou(double t) {
+        return point("tete", t).add(0, 5.2 + entityData.get(TROU) / 10.0, 0);
+    }
+
+    /** One comes out of the hole, to his left (1) or to his right (-1): a Drake de Vesh that had died long ago. */
+    private void aile(ServerLevel w, Vec3 f, int cote) {
+        Vec3 h = trou(temps), g = new Vec3(f.z, 0, -f.x).scale(cote);
+        Vec3 out = f.scale(0.75).add(g.scale(0.70)).add(0, 0.42, 0).normalize();
+        fr.behemoon.syrkha.Syrkha s = fr.behemoon.syrkha.Syrkha.raise(w, getUUID(), position(), h, out, presents.isEmpty() ? null : presents.get(ailes.size() % presents.size()));
+        if (s == null) {
+            return;
+        }
+        s.getPersistentData().putUUID(LIEN, getUUID());
+        if (w.addFreshEntity(s)) {
+            ailes.add(s.getUUID());
+            note("aile " + ailes.size() + " " + Math.round(s.getHealth()) + "/" + Math.round(s.getMaxHealth()) + " pv");
+        }
+        son("portail", h, 0.62F);
+        son("releve", h, 0.7F);
+        var cri = fr.behemoon.syrkha.SyrkhaModule.SOUNDS.get("cry");
+        w.playSound(null, h.x, h.y, h.z, cri.get(), SoundSource.HOSTILE, 5.0F, cote > 0 ? 0.72F : 0.64F);
+        double r = entityData.get(TROU) / 10.0;
+        Effets.part(w, ParticleTypes.FLASH, h, 1, 0, 0);
+        Effets.part(w, ParticleTypes.LARGE_SMOKE, h.add(out.scale(r)), 40, 2.2, 0.12);
+        Effets.part(w, Effets.CENDRE, h.add(out.scale(r)), 70, 2.6, 0.1);
+        for (int k = 0; k < 40; k++) {
+            double an = 6.283 * k / 40;
+            Vec3 u = g.normalize().scale(Math.cos(an)).add(0, Math.sin(an), 0);
+            Effets.part(w, k % 2 == 0 ? Effets.OR : ParticleTypes.FLAME, h.add(out.scale(r * 0.8)).add(u.scale(r * 1.1)), 0, u.x, u.y, u.z, 0.35);
+        }
+    }
+
+    /** He points at someone: they go. */
+    private void lacher(ServerLevel w) {
+        int i = 0;
+        for (UUID u : ailes) {
+            if (w.getEntity(u) instanceof fr.behemoon.syrkha.Syrkha s && s.isAlive()) {
+                s.loose(presents.isEmpty() ? null : presents.size() == 1 || cible() == null ? presents.get(i++ % presents.size()) : i++ == 0 ? cible() : presents.get(random.nextInt(presents.size())));
+            }
+        }
+        dire("brulez");
+        note("ailes lachees " + i);
+    }
+
+    /** Both down: their ash falls back on him, and his heart stays bare for four seconds. */
+    private void suivreAiles(ServerLevel w) {
+        if (ailes.isEmpty() || action == Attaque.AILES || debout(ailes) > 0) {
+            return;
+        }
+        ailes.clear();
+        deroule.ouvre(3, 4.0, tickCount);
+        Vec3 c = position().add(0, getBbHeight() * 0.68, 0);
+        Effets.ligne(w, Effets.CENDRE, trou(0), c, 0.4);
+        Effets.part(w, ParticleTypes.FLASH, c, 1, 0, 0);
+        Effets.part(w, Effets.OR, c, 40, 1.4, 0);
+        son("bride", c, 0.9F);
+        dire("ailes_tombees");
+        note("ailes abattues, coeur ouvert 4 s");
+    }
+
     private void rappeler(ServerLevel w, List<UUID> l) {
         for (UUID u : l) {
             Entity e = w.getEntity(u);
@@ -1788,6 +1890,7 @@ public final class KharZuul extends BehemoonCreature {
         if (level() instanceof ServerLevel w) {
             rappeler(w, morts);
             rappeler(w, ombres);
+            rappeler(w, ailes);
         }
         releves = 0;
     }
@@ -1798,7 +1901,7 @@ public final class KharZuul extends BehemoonCreature {
     private void aura(ServerLevel w) {
         boolean change = scene.equals("chute") || scene.equals("renaissance");
         // the hole opens when he dies the first time, and never leaves the second life
-        double trou = scene.equals("chute") ? temps < 6 ? 0 : 1.6 + 0.35 * (temps - 6) : scene.equals("renaissance") ? 3.6 : deroule.vie() == 1 ? 0 : 4.2 + 0.7 * deroule.phase() + (action == Attaque.ANEANTISSEMENT ? 3 : 0);
+        double trou = scene.equals("chute") ? temps < 6 ? 0 : 1.6 + 0.35 * (temps - 6) : scene.equals("renaissance") ? 3.6 : deroule.vie() == 1 ? 0 : 4.2 + 0.7 * deroule.phase() + (action == Attaque.ANEANTISSEMENT ? 3 : action == Attaque.AILES && temps < 3.6 ? 1.3 : 0);
         entityData.set(TROU, (int) Math.round(trou * 10));
         if (isInvisible() || change) {
             entityData.set(AURA, 0);
@@ -1916,6 +2019,7 @@ public final class KharZuul extends BehemoonCreature {
         t.putBoolean("KzChange", scene.equals("chute") || scene.startsWith("renaissance"));
         t.put("KzMorts", ecrire(morts));
         t.put("KzOmbres", ecrire(ombres));
+        t.put("KzAiles", ecrire(ailes));
         t.putInt("KzReleves", releves);
         paroles.ecrire(t);
     }
@@ -1941,6 +2045,9 @@ public final class KharZuul extends BehemoonCreature {
         }
         for (Tag u : t.getList("KzOmbres", Tag.TAG_INT_ARRAY)) {
             ombres.add(NbtUtils.loadUUID(u));
+        }
+        for (Tag u : t.getList("KzAiles", Tag.TAG_INT_ARRAY)) {
+            ailes.add(NbtUtils.loadUUID(u));
         }
         releves = t.getInt("KzReleves");
         ombresFin = tickCount + 600;

@@ -49,7 +49,7 @@ public final class Cinder extends Entity {
         setPos(p);setDeltaMovement(Vec3.ZERO);hurtMarked=true;
         entityData.set(IMPACT,1);
         level().playSound(null,blockPosition(),SyrkhaModule.SOUNDS.get("burst").get(),SoundSource.HOSTILE,2.1f,1.16f);
-        dev.behemothmoon.creature.DragonFire.crater(level(),p,3.2,caster); // v2.33.0 - bigger
+        if(!caster.ash())dev.behemothmoon.creature.DragonFire.crater(level(),p,3.2,caster); // v2.33.0 - bigger
         for(LivingEntity e:level().getEntitiesOfClass(LivingEntity.class,getBoundingBox().inflate(5.5),caster::edible)){
             Vec3 center=e.getBoundingBox().getCenter();
             double d=Math.sqrt(e.getBoundingBox().distanceToSqr(p));

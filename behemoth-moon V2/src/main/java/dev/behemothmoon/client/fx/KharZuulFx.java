@@ -16,6 +16,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
+import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 
@@ -97,6 +98,8 @@ public final class KharZuulFx {
             return;
         }
         float t = (e.tickCount + partial) / 20.0F;
+        appel(k, ps, buffers, partial, t, r);
+        filantes(k, ps, buffers, partial, t, r);
         ps.pushPose();
         ps.translate(0.0, k.trouHaut(partial) + 0.25 * Mth.sin(t * 0.9F), 0.0);
         // the black ball
@@ -125,6 +128,110 @@ public final class KharZuulFx {
             anneau(ps, d, r * (1.12F + 0.25F * c), r * (2.9F + 0.7F * c), 0.05F * c, 1.0F, 0.95F, 0.9F, true);
         }
         ps.popPose();
+    }
+
+    // ------------------------------------------------------------------ the call of the wyverns, the falling stars
+
+    /** Where whoever looks stands, in the entity's frame. */
+    private static Vec3 oeil(KharZuul k, float partial) {
+        return Minecraft.getInstance().gameRenderer.getMainCamera().getPosition().subtract(k.getPosition(partial));
+    }
+
+    /** From each open palm a double thread of light climbs into the hole; each birth throws rings around it. */
+    private static void appel(KharZuul k, PoseStack ps, MultiBufferSource buffers, float partial, float t, float r) {
+        if (!k.clip().equals(KharZuul.PRE + "appel")) {
+            return;
+        }
+        float c = (k.level().getGameTime() - k.clipStart() + partial) / 20.0F * k.clipRate();
+        float f = Mth.clamp((c - 0.6F) / 0.9F, 0, 1) * Mth.clamp((3.7F - c) / 0.5F, 0, 1);
+        Vec3 vue = oeil(k, partial), trou = new Vec3(0, k.trouHaut(partial), 0);
+        VertexConsumer out = buffers.getBuffer(RenderType.energySwirl(PLAIN, 0, 0));
+        if (f > 0.01F) {
+            for (String main : new String[]{"@main_g", "@main_d"}) {
+                float[] m = k.species().fxAt(k.clip() + main, c);
+                if (m == null) {
+                    continue;
+                }
+                Vec3 o = k.fxWorld(m, Mth.rotLerp(partial, k.yBodyRotO, k.yBodyRot))[0].subtract(k.position()).add(0, 0.9, 0);
+                for (int b = 0; b < 3; b++) {
+                    Vec3 avant = null;
+                    for (int i = 0; i <= 30; i++) {
+                        float s = i / 30.0F, an = 7.0F * s + 2.6F * t + 2.094F * b, large = 1.0F * Mth.sin(Mth.PI * s);
+                        Vec3 q = o.lerp(trou, Math.pow(s, 1.2)).add(Mth.cos(an) * large, 3.0 * Mth.sin(Mth.PI * s), Mth.sin(an) * large);
+                        if (avant != null) {
+                            float e = f * (0.55F + 0.45F * Mth.sin(9 * t - 14 * s + b));
+                            trait(ps, out, avant, q, vue, 0.11F * (1.2F - s), 1.0F * e, 0.40F * e, 0.14F * e);
+                        }
+                        avant = q;
+                    }
+                }
+            }
+        }
+        for (float naissance : new float[]{2.50F, 3.10F}) {
+            float d = c - naissance;
+            if (d < 0 || d > 0.9F) {
+                continue;
+            }
+            ps.pushPose();
+            ps.translate(trou.x, trou.y, trou.z);
+            ps.mulPose(Minecraft.getInstance().getEntityRenderDispatcher().cameraOrientation());
+            for (int i = 0; i < 3; i++) {
+                float x = d - 0.07F * i, e = 1 - d / 0.9F;
+                if (x > 0) {
+                    anneau(ps, out, r * (1.1F + 5.5F * x), r * (1.1F + 5.5F * x) + 0.55F * e + 0.05F, 0, 1.0F * e, (0.62F - 0.2F * i) * e, (0.30F - 0.1F * i) * e, false);
+                }
+            }
+            ps.popPose();
+        }
+    }
+
+    /** The sky of the Primordial falls: some stars come out of the hole, the others rain on one same slant. More with each phase. */
+    private static void filantes(KharZuul k, PoseStack ps, MultiBufferSource buffers, float partial, float t, float r) {
+        Vec3 vue = oeil(k, partial);
+        VertexConsumer out = buffers.getBuffer(RenderType.energySwirl(PLAIN, 0, 0));
+        int n = (int) Mth.clamp((r - 4.0F) * 26.0F, 0, 84);
+        for (int i = 0; i < n; i++) {
+            float periode = 2.6F + 2.2F * alea(i, 1), u = (t / periode + alea(i, 2)) % 1.0F;
+            int tour = (int) (t / periode + alea(i, 2));
+            float vie = u * periode, duree = 0.55F + 0.6F * alea(i, 3);
+            if (vie > duree) {
+                continue;
+            }
+            float a = 6.2832F * alea(i + 97 * tour, 4), grand = alea(i, 5) < 0.18F ? 1.9F : 1.0F;
+            Vec3 p, v;
+            if (i % 5 < 2) {
+                v = new Vec3(Mth.cos(a), -0.30F + 0.36F * alea(i + tour, 6), Mth.sin(a)).normalize().scale(74 + 60 * alea(i, 7));
+                p = new Vec3(0, k.trouHaut(partial) + 6, 0).add(v.normalize().scale(r * 2.2));
+            } else {
+                v = new Vec3(0.62, -0.46 - 0.3 * alea(i, 8), -0.35).normalize().scale(82 + 60 * alea(i, 7));
+                p = new Vec3(-70 + 120 * alea(i + 31 * tour, 9), 58 + 34 * alea(i + 7 * tour, 10), -70 + 140 * alea(i + 13 * tour, 11));
+            }
+            float e = Math.min(1, vie / 0.08F) * Mth.clamp((duree - vie) / 0.2F, 0, 1), queue = (0.09F + 0.05F * alea(i, 12)) * grand;
+            Vec3 tete = p.add(v.scale(vie)), milieu = tete.subtract(v.scale(queue * 0.35)), bout = tete.subtract(v.scale(queue));
+            trait(ps, out, milieu, tete, vue, 0.17F * grand, e, 0.86F * e, 0.62F * e);
+            trait(ps, out, bout, milieu, vue, 0.10F * grand, 0.9F * e, 0.26F * e, 0.09F * e);
+        }
+    }
+
+    private static float alea(int i, int graine) {
+        int h = i * 374761393 + graine * 668265263;
+        h = (h ^ h >>> 13) * 1274126177;
+        return ((h ^ h >>> 16) & 0xFFFF) / 65536.0F;
+    }
+
+    /** A flat streak that always shows its width to whoever looks. */
+    private static void trait(PoseStack ps, VertexConsumer out, Vec3 a, Vec3 b, Vec3 vue, float large, float red, float green, float blue) {
+        Vec3 l = b.subtract(a).cross(vue.subtract(a));
+        if (l.lengthSqr() < 1.0E-6) {
+            return;
+        }
+        l = l.normalize().scale(large);
+        Matrix4f m = ps.last().pose();
+        Matrix3f n = ps.last().normal();
+        Vec3[] q = {a.subtract(l), a.add(l), b.add(l), b.subtract(l)};
+        for (Vec3 p : q) {
+            sommet(out, m, n, (float) p.x, (float) p.y, (float) p.z, red, green, blue, 0.5F, 0.5F);
+        }
     }
 
     private static void anneau(PoseStack ps, VertexConsumer out, float a, float b, float h, float red, float green, float blue, boolean couche) {

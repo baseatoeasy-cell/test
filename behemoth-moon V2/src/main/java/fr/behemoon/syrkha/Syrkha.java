@@ -3,6 +3,7 @@ package fr.behemoon.syrkha;
 import java.util.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.*;
 import net.minecraft.server.level.*;
 import net.minecraft.sounds.*;
@@ -30,6 +31,15 @@ public final class Syrkha extends PathfinderMob implements GeoEntity {
     private static final EntityDataAccessor<Vector3f> GOAL=SynchedEntityData.defineId(Syrkha.class,EntityDataSerializers.VECTOR3);
     /** v2.33.0 - breathing fire while it hovers (the client draws the stream). */
     private static final EntityDataAccessor<Boolean> BREATH=SynchedEntityData.defineId(Syrkha.class,EntityDataSerializers.BOOLEAN);
+    /** Khar'Zuul's: called back from the hole above him, in ash. */
+    private static final EntityDataAccessor<Boolean> ASH=SynchedEntityData.defineId(Syrkha.class,EntityDataSerializers.BOOLEAN);
+    /** What is left of it: health and strength, over a living one's. */
+    public static final double ASH_HEALTH=.35, ASH_STRENGTH=.60;
+    private static final UUID ASH_ID=UUID.fromString("6b1d2c9e-5f0a-4f7e-9f5e-2c0b8a1d3e77");
+    private UUID king;
+    /** Ticks before it hunts by itself: it comes out of the hole and circles above its master. */
+    private int emerging;
+    private Vec3 outward=Vec3.ZERO, birth=Vec3.ZERO;
     private static final Act[] ACTS=Act.values();
     private final AnimatableInstanceCache cache=GeckoLibUtil.createInstanceCache(this);
     private final ServerBossEvent bar=new ServerBossEvent(getDisplayName(),BossEvent.BossBarColor.RED,BossEvent.BossBarOverlay.NOTCHED_10);
@@ -66,10 +76,72 @@ public final class Syrkha extends PathfinderMob implements GeoEntity {
     }
     @Override protected void defineSynchedData() {
         super.defineSynchedData();
-        entityData.define(MOTION,0);entityData.define(START,0L);entityData.define(GOAL,new Vector3f());entityData.define(BREATH,false);
+        entityData.define(MOTION,0);entityData.define(START,0L);entityData.define(GOAL,new Vector3f());entityData.define(BREATH,false);entityData.define(ASH,false);
     }
     Act action(){return ACTS[entityData.get(MOTION)];}
     boolean breathing(){return entityData.get(BREATH);}
+    public boolean ash(){return entityData.get(ASH);}
+    /** For the reports. */
+    public String doing(){return action()+(breathing()?" + souffle":"")+(emerging>0?" (sortie)":"");}
+
+    /** Out of the hole, dead and burning: 35 % of its health, nothing to loot, no eyes but for its master's enemies. */
+    public static Syrkha raise(ServerLevel world,UUID master,Vec3 feet,Vec3 from,Vec3 out,LivingEntity prey) {
+        Syrkha s=SyrkhaModule.DRAGON.get().create(world);
+        if(s==null)return null;
+        s.entityData.set(ASH,true);
+        s.king=master;s.xpReward=0;s.nest=BlockPos.containing(feet);
+        s.getAttribute(Attributes.MAX_HEALTH).addPermanentModifier(new AttributeModifier(ASH_ID,"Raised from ash",ASH_HEALTH-1,AttributeModifier.Operation.MULTIPLY_TOTAL));
+        s.getAttribute(Attributes.ATTACK_DAMAGE).addPermanentModifier(new AttributeModifier(ASH_ID,"Raised from ash",ASH_STRENGTH-1,AttributeModifier.Operation.MULTIPLY_TOTAL));
+        s.setHealth(s.getMaxHealth());
+        s.outward=out.normalize();s.birth=from;s.emerging=90;s.aerial=true;s.setNoGravity(true);s.velocity=s.outward.scale(.8);
+        float yaw=(float)Math.toDegrees(Math.atan2(-out.x,out.z));
+        s.moveTo(from.x,from.y-2.8,from.z,yaw,0);s.yBodyRot=s.yHeadRot=yaw;s.yBodyRotO=s.yHeadRotO=yaw;
+        s.entityData.set(MOTION,FLIGHT.ordinal());s.entityData.set(START,world.getGameTime());
+        s.turnSign=out.x*feet.z-out.z*feet.x>0?1:-1;
+        s.setTarget(prey);
+        return s;
+    }
+    /** Its master has pointed at someone. */
+    public void loose(LivingEntity prey) {
+        emerging=0;if(prey!=null)setTarget(prey);
+        cooldown.put(SWOOP,20+random.nextInt(30));
+        sound("cry",3f);
+    }
+    /** Every tick of its second life. True: it is still coming out, nothing else to decide. */
+    private boolean ashes() {
+        if(tickCount<8)setHealth(getMaxHealth());
+        returning=false;rest=840;slumber=0;
+        if(tickCount%10==0) {
+            Entity k=level() instanceof ServerLevel w && king!=null?w.getEntity(king):null;
+            if(!(k instanceof dev.behemothmoon.kharzuul.KharZuul z) || !z.isAlive()){hurt(damageSources().genericKill(),Float.MAX_VALUE);return true;}
+            nest=z.blockPosition();
+            if(!edible(getTarget()))setTarget(z.prey(random));
+        }
+        if(emerging<=0)return false;
+        emerging--;airborne=0;swoops=0;
+        int age=tickCount;
+        double turn=(age-14)*.045*turnSign;
+        Vec3 way=new Vec3(outward.x,0,outward.z).normalize().yRot((float)Math.max(0,Math.abs(turn))*(turnSign>0?1:-1));
+        Vec3 goal=age<14?birth.add(outward.scale(22)):Vec3.atBottomCenterOf(nest).add(way.scale(19)).add(0,17+3*Math.sin(age*.09),0);
+        face(goal.add(way.yRot(turnSign*.9f).scale(age<14?0:12)),age<14?4f:7f);
+        airStep(goal,age<14?1.25:.95,age<14?.35:.16);
+        if(action()!=FLIGHT)change(FLIGHT);
+        if(age%26==5)sound("wing",2.5f);
+        return true;
+    }
+    @Override public Component getName(){return ash()&&!hasCustomName()?Component.translatable("entity.behemothmoon.drake_de_vesh.cendre"):super.getName();}
+    /** It falls apart as it flies. */
+    private void shed() {
+        for(int i=0;i<(deathTime>0?9:3);i++) {
+            Vec3 tip=point(random.nextBoolean()?6:7,1),mid=point(5,1),p=mid.lerp(tip,random.nextFloat());
+            if(random.nextInt(4)==0)p=mid.lerp(point(random.nextBoolean()?1:3,1),random.nextFloat());
+            p=p.add(random.nextGaussian()*.4,random.nextGaussian()*.25,random.nextGaussian()*.4);
+            float g=.30f+.34f*random.nextFloat();
+            net.minecraft.core.particles.ParticleOptions kind=random.nextInt(9)==0?net.minecraft.core.particles.ParticleTypes.FLAME:random.nextInt(3)==0?net.minecraft.core.particles.ParticleTypes.WHITE_ASH
+                :new net.minecraft.core.particles.DustParticleOptions(new Vector3f(g,g*.96f,g),1.5f);
+            level().addParticle(kind,true,p.x,p.y,p.z,random.nextGaussian()*.02,-.05,random.nextGaussian()*.02);
+        }
+    }
     int time(){return (int)Math.max(0,Math.min(10000000L,level().getGameTime()-entityData.get(START)));}
     Vec3 point(int slot,float partial) {
         return getPosition(partial).add(action().point(slot,time()+partial,Mth.rotLerp(partial,yBodyRotO,yBodyRot)));
@@ -142,9 +214,11 @@ public final class Syrkha extends PathfinderMob implements GeoEntity {
         n.putBoolean("SyrkhaAir",aerial);n.putInt("SyrkhaStage",stage);
         n.putInt("SyrkhaRest",rest);n.putInt("SyrkhaSlumber",slumber);
         n.putBoolean("SyrkhaReturn",returning);
+        if(ash()){n.putBoolean("SyrkhaAsh",true);if(king!=null)n.putUUID("SyrkhaKing",king);}
     }
     @Override public void readAdditionalSaveData(CompoundTag n) {
         super.readAdditionalSaveData(n);
+        if(n.getBoolean("SyrkhaAsh")){entityData.set(ASH,true);xpReward=0;king=n.hasUUID("SyrkhaKing")?n.getUUID("SyrkhaKing"):null;}
         nest=n.contains("SyrkhaNest")?BlockPos.of(n.getLong("SyrkhaNest")):null;
         stage=Mth.clamp(n.getInt("SyrkhaStage"),1,3);
         if(n.contains("SyrkhaRest"))rest=n.getInt("SyrkhaRest");
@@ -168,7 +242,12 @@ public final class Syrkha extends PathfinderMob implements GeoEntity {
         if(!level().isClientSide && isDeadOrDying()){change(DEATH);bar.removeAllPlayers();clearZones();aerial=false;setNoGravity(false);}
     }
     @Override protected void tickDeath() {
-        if(deathTime<77)deathTime++;
+        if(ash() && level() instanceof ServerLevel w) {
+            Vec3 c=getBoundingBox().getCenter();
+            w.sendParticles(net.minecraft.core.particles.ParticleTypes.LARGE_SMOKE,c.x,c.y,c.z,6,2.4,.8,2.4,.02);
+            w.sendParticles(new net.minecraft.core.particles.DustParticleOptions(new Vector3f(.52f,.50f,.53f),2.6f),c.x,c.y,c.z,22,3.2,.9,3.2,.05);
+        }
+        if(deathTime<(ash()?38:77))deathTime++;
         else super.tickDeath();
     }
     @Override public void remove(RemovalReason why) {
@@ -204,6 +283,7 @@ public final class Syrkha extends PathfinderMob implements GeoEntity {
         if(e==null||!e.isAlive()||e.level()!=level()||e instanceof Syrkha||e instanceof ArmorStand
             ||e.isInvulnerable()||e.isSpectator()||e.getType().is(SyrkhaModule.EXEMPT)||isAlliedTo(e))return false;
         if(level().getDifficulty()==Difficulty.PEACEFUL || (e instanceof Player p && p.isCreative()))return false;
+        if(ash())return level() instanceof ServerLevel w && king!=null && w.getEntity(king) instanceof dev.behemothmoon.kharzuul.KharZuul z && z.fights(e);
         return true;
     }
     private boolean visible(Vec3 from,Vec3 to){return clip(from,to).distanceToSqr(to)<.09;}
@@ -212,6 +292,7 @@ public final class Syrkha extends PathfinderMob implements GeoEntity {
     }
     private void hunt(boolean sleeping) {
         if(level().getDifficulty()==Difficulty.PEACEFUL || returning){setTarget(null);return;}
+        if(ash()){lost=0;if(!edible(getTarget()))setTarget(null);return;}
         LivingEntity victim=getTarget();
         if(!edible(victim)||flat(victim.position(),home())>180||distanceTo(victim)>160||lost>900) {
             setTarget(null);lost=0;
@@ -252,7 +333,7 @@ public final class Syrkha extends PathfinderMob implements GeoEntity {
             returning=true;
         }
         // v2.33.0 - trees, walls, rock: it goes through (Alexandre: "il devrait pouvoir casser les arbres")
-        if((getTarget()!=null||stuck>3||airStuck>10) && step.horizontalDistanceSqr()+step.y*step.y>1e-4) {
+        if(!ash() && (getTarget()!=null||stuck>3||airStuck>10) && step.horizontalDistanceSqr()+step.y*step.y>1e-4) {
             AABB next=getBoundingBox().move(step).inflate(.25);
             if(!aerial)next=new AABB(next.minX,next.minY+.55,next.minZ,next.maxX,next.maxY,next.maxZ);
             dev.behemothmoon.creature.DragonFire.plough(level(),next,this,60);
@@ -271,18 +352,20 @@ public final class Syrkha extends PathfinderMob implements GeoEntity {
             yBodyRot=yHeadRot=getYRot();
             placeZones();
         }
+        if(level().isClientSide && ash())shed();
     }
     @Override protected void customServerAiStep(){
         super.customServerAiStep();
         if(nest==null){nest=blockPosition();entityData.set(START,level().getGameTime());}
         if(isNoGravity()!=aerial)setNoGravity(aerial);
         bar.setProgress(Mth.clamp(getHealth()/getMaxHealth(),0,1));
-        bar.setVisible(getTarget()!=null||provoked>0||action()==CRY);
+        bar.setVisible(!ash() && (getTarget()!=null||provoked>0||action()==CRY));
         cooldown.replaceAll((a,t)->Math.max(0,t-1));
         planned=Vec3.ZERO;
         if(rearm>0)rearm--;
         if(provoked>0)provoked--;
         if(nextFlight>0)nextFlight--;
+        if(ash() && ashes())return;
         Act a=action();
         int t=time();
         if(flat(position(),home())>150 || getTarget()==null && flat(position(),home())>92)returning=true;
@@ -295,7 +378,7 @@ public final class Syrkha extends PathfinderMob implements GeoEntity {
         if(!a.loop){sequence(a,t);return;}
         if(aerial){fly(t);return;}
         int phase=getHealth()<getMaxHealth()*.30f?3:getHealth()<getMaxHealth()*.65f?2:1;
-        if(phase>stage){stage=phase;change(CRY);return;}
+        if(phase>stage && !ash()){stage=phase;change(CRY);return;}
         if(getTarget()!=null){combat(getTarget());return;}
         patrol();
     }
@@ -405,7 +488,7 @@ public final class Syrkha extends PathfinderMob implements GeoEntity {
                 endpoint(e);
                 if((t-6)%8==0){struck.clear();line(o,e,2.2,16,true);}
                 if(t%3==0){
-                    if(e.distanceToSqr(want)>4)dev.behemothmoon.creature.DragonFire.burn(level(),e,1.4,this);
+                    if(!ash() && e.distanceToSqr(want)>4)dev.behemothmoon.creature.DragonFire.burn(level(),e,1.4,this);
                     dev.behemothmoon.creature.DragonFire.scorch(level(),e,this);
                 }
             }
@@ -569,7 +652,7 @@ public final class Syrkha extends PathfinderMob implements GeoEntity {
                         struck.clear();line(o,e,2.2,16,true);
                     }
                     if(t>=18 && t%3==0) {
-                        if(e.distanceTo(o)<full-1)dev.behemothmoon.creature.DragonFire.burn(level(),e,1.4,this);
+                        if(!ash() && e.distanceTo(o)<full-1)dev.behemothmoon.creature.DragonFire.burn(level(),e,1.4,this);
                         dev.behemothmoon.creature.DragonFire.scorch(level(),e,this);
                     }
                 }

@@ -25,6 +25,7 @@ final class Effets {
     static final DustParticleOptions ROUGE = new DustParticleOptions(new Vector3f(1.0F, 0.16F, 0.06F), 2.4F);
     static final DustParticleOptions BRAISE = new DustParticleOptions(new Vector3f(1.0F, 0.42F, 0.10F), 1.7F);
     static final DustParticleOptions OR = new DustParticleOptions(new Vector3f(1.0F, 0.78F, 0.32F), 2.2F);
+    static final DustParticleOptions CENDRE = new DustParticleOptions(new Vector3f(0.56F, 0.53F, 0.57F), 2.3F);
     static final DustParticleOptions NOIR = new DustParticleOptions(new Vector3f(0.05F, 0.01F, 0.03F), 2.6F);
 
     private Effets() {
