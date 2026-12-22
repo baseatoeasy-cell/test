@@ -1,0 +1,340 @@
+{
+ "kinds": {
+  "thalven": {
+   "step": [
+    "Des pas de pierre approchent",
+    "Stone steps draw near",
+    [
+     {
+      "name": "behemothmoon:chef/pas0",
+      "attenuation_distance": 40,
+      "pitch": 0.86
+     },
+     {
+      "name": "behemothmoon:chef/pas1",
+      "attenuation_distance": 40,
+      "pitch": 0.86
+     },
+     {
+      "name": "behemothmoon:chef/pas2",
+      "attenuation_distance": 40,
+      "pitch": 0.86
+     },
+     {
+      "name": "behemothmoon:chef/pas3",
+      "attenuation_distance": 40,
+      "pitch": 0.86
+     }
+    ]
+   ],
+   "souffle": [
+    "Thalven gronde",
+    "Thalven growls",
+    [
+     {
+      "name": "behemothmoon:thalven/eveil",
+      "attenuation_distance": 40,
+      "pitch": 1.35,
+      "volume": 0.45
+     }
+    ]
+   ],
+   "griffe": [
+    "La griffe de Thalven fend l'air",
+    "Thalven's claw cuts the air",
+    [
+     {
+      "name": "behemothmoon:chef/taille0",
+      "attenuation_distance": 40,
+      "pitch": 0.82
+     },
+     {
+      "name": "behemothmoon:chef/taille1",
+      "attenuation_distance": 40,
+      "pitch": 0.82
+     },
+     {
+      "name": "behemothmoon:chef/taille2",
+      "attenuation_distance": 40,
+      "pitch": 0.82
+     },
+     {
+      "name": "behemothmoon:chef/taille3",
+      "attenuation_distance": 40,
+      "pitch": 0.82
+     }
+    ]
+   ],
+   "eveil": [
+    "Thalven s'éveille",
+    "Thalven wakes",
+    [
+     {
+      "name": "behemothmoon:thalven/eveil",
+      "attenuation_distance": 40
+     }
+    ]
+   ],
+   "frappe": [
+    "Le sol tremble",
+    "The ground shakes",
+    [
+     {
+      "name": "behemothmoon:thalven/frappe",
+      "attenuation_distance": 40
+     }
+    ]
+   ],
+   "cristal": [
+    "L'améthyste éclate",
+    "Amethyst shatters",
+    [
+     {
+      "name": "behemothmoon:thalven/cristal",
+      "attenuation_distance": 40
+     }
+    ]
+   ],
+   "rappel": [
+    "Des fils de lumière se tendent",
+    "Threads of light tighten",
+    [
+     {
+      "name": "behemothmoon:thalven/rappel",
+      "attenuation_distance": 40
+     }
+    ]
+   ],
+   "eclipse": [
+    "Une éclipse s'ouvre",
+    "An eclipse opens",
+    [
+     {
+      "name": "behemothmoon:thalven/eclipse",
+      "attenuation_distance": 40
+     }
+    ]
+   ],
+   "retour": [
+    "La pierre lâche Thalven",
+    "The stone lets go of Thalven",
+    [
+     {
+      "name": "behemothmoon:thalven/retour",
+      "attenuation_distance": 40
+     }
+    ]
+   ]
+  },
+  "thalven_voyageur": {
+   "releve": [
+    "Un voyageur se relève",
+    "A traveller rises",
+    [
+     {
+      "name": "behemothmoon:thalven/voyageur",
+      "attenuation_distance": 40
+     }
+    ]
+   ]
+  }
+ },
+ "clips": {
+  "thalven": {
+   "thalven.eveil": [
+    [
+     0.05,
+     "eveil"
+    ]
+   ],
+   "thalven.resonance": [
+    [
+     0.05,
+     "eclipse"
+    ]
+   ],
+   "thalven.eclipse": [
+    [
+     0.05,
+     "eclipse"
+    ],
+    [
+     1.0,
+     "frappe"
+    ]
+   ],
+   "thalven.balayage": [
+    [
+     0.1,
+     "step"
+    ],
+    [
+     0.4,
+     "griffe"
+    ],
+    [
+     0.52,
+     "griffe"
+    ]
+   ],
+   "thalven.remontee": [
+    [
+     0.06,
+     "souffle"
+    ],
+    [
+     0.54,
+     "griffe"
+    ],
+    [
+     0.62,
+     "frappe"
+    ]
+   ],
+   "thalven.faille": [
+    [
+     0.05,
+     "souffle"
+    ],
+    [
+     0.46,
+     "frappe"
+    ],
+    [
+     0.56,
+     "cristal"
+    ]
+   ],
+   "thalven.bond": [
+    [
+     0.05,
+     "souffle"
+    ],
+    [
+     0.3,
+     "step"
+    ],
+    [
+     1.05,
+     "frappe"
+    ]
+   ],
+   "thalven.breche": [
+    [
+     0.3,
+     "griffe"
+    ],
+    [
+     0.56,
+     "frappe"
+    ]
+   ],
+   "thalven.geodes": [
+    [
+     0.1,
+     "rappel"
+    ]
+   ],
+   "thalven.rappel": [
+    [
+     0.1,
+     "rappel"
+    ],
+    [
+     0.75,
+     "cristal"
+    ]
+   ],
+   "thalven.egide": [
+    [
+     0.05,
+     "cristal"
+    ]
+   ],
+   "thalven.croissant": [
+    [
+     0.02,
+     "souffle"
+    ],
+    [
+     0.2,
+     "griffe"
+    ],
+    [
+     1.1,
+     "griffe"
+    ]
+   ],
+   "thalven.constellation": [
+    [
+     0.05,
+     "eclipse"
+    ]
+   ],
+   "thalven.charge": [
+    [
+     0.1,
+     "step"
+    ],
+    [
+     0.26,
+     "step"
+    ],
+    [
+     0.42,
+     "step"
+    ],
+    [
+     0.58,
+     "step"
+    ],
+    [
+     0.72,
+     "griffe"
+    ],
+    [
+     0.8,
+     "frappe"
+    ]
+   ],
+   "thalven.onde": [
+    [
+     0.05,
+     "eclipse"
+    ]
+   ],
+   "thalven.marche": [
+    [
+     0.42,
+     "step"
+    ],
+    [
+     1.27,
+     "step"
+    ]
+   ],
+   "thalven.course": [
+    [
+     0.2,
+     "step"
+    ],
+    [
+     0.68,
+     "step"
+    ]
+   ]
+  },
+  "thalven_voyageur": {
+   "voyageur.releve": [
+    [
+     0.05,
+     "releve"
+    ]
+   ]
+  }
+ },
+ "interval": {
+  "thalven": 0,
+  "thalven_voyageur": 0
+ }
+}

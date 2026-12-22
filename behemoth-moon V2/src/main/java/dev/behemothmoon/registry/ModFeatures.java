@@ -39,6 +39,10 @@ public final class ModFeatures {
     public static final RegistryObject<Feature<NoneFeatureConfiguration>> PONT_DU_VAL = FEATURES.register("pont_du_val",
             dev.behemothmoon.worldgen.PontDuVal.Trait::new);
 
+    /** v2.36.0: Thalven's sanctuary, under an isle of the Crescent. */
+    public static final RegistryObject<Feature<NoneFeatureConfiguration>> SANCTUAIRE = FEATURES.register("sanctuaire_de_thalven",
+            dev.behemothmoon.worldgen.SanctuaireTrait::new);
+
     private ModFeatures() {
     }
 }

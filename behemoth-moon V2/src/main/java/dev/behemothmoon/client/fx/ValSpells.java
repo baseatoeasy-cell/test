@@ -56,7 +56,9 @@ public final class ValSpells {
     }
 
     public static void begin(BMNetwork.ValSpell m) {
-        if (m.kind() >= 30) {
+        if (m.kind() >= 40) {
+            EclipseDeThalven.begin(m); // v2.36.0 - Thalven's
+        } else if (m.kind() >= 30) {
             FeuDuChef.begin(m); // v2.36.0 - the Lord of the Legions'
         } else if (m.kind() >= 10) {
             YsmeraMagic.begin(m); // hers

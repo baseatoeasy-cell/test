@@ -78,6 +78,8 @@ public final class ModCreatures {
         EGGS.put("gardien_gantelets", new int[]{0xE8E2D0, 0x3FD8E0});
         // v2.35.0 - Ysmera; the Val's seven soldiers, its golem (built, the egg is for trials) and its two elders
         EGGS.put("eclaireuse_tombee", new int[]{0, 0});
+        EGGS.put("thalven", new int[]{0x43245E, 0xC27CFF});
+        EGGS.put("thalven_voyageur", new int[]{0, 0});
         EGGS.put("chef_des_legions", new int[]{0x17131C, 0xE0252A});
         EGGS.put("ombre_de_korvath", new int[]{0, 0});
         EGGS.put("ombre_d_ysmera", new int[]{0, 0});
@@ -118,7 +120,7 @@ public final class ModCreatures {
             });
             TYPES.put(id, type);
             int[] c = e.getValue();
-            if (id.equals("eclaireuse_tombee") || id.startsWith("ombre_d")) {
+            if (id.equals("eclaireuse_tombee") || id.equals("thalven_voyageur") || id.startsWith("ombre_d")) {
                 continue; // (v2.36.0 - brought by her quest alone)
             }
             SPAWN_EGGS.put(id, ModItems.ITEMS.register(id + "_spawn_egg", () -> new ForgeSpawnEggItem(type, c[0], c[1], new Item.Properties())));
@@ -132,6 +134,8 @@ public final class ModCreatures {
     private static EntityType.EntityFactory<BehemoonCreature> factory(String id) {
         return switch (id) {
             case "eclaireuse_tombee" -> dev.behemothmoon.val.Eclaireuse.Tombee::new;
+            case "thalven" -> dev.behemothmoon.creature.Thalven::new;
+            case "thalven_voyageur" -> dev.behemothmoon.creature.VoyageurLibere::new;
             case "chef_des_legions" -> dev.behemothmoon.creature.ChefDesLegions::new;
             case "ombre_de_korvath", "ombre_d_ysmera" -> dev.behemothmoon.creature.OmbreDuBras::new;
             case "ysmera" -> dev.behemothmoon.ysmera.Ysmera::new;

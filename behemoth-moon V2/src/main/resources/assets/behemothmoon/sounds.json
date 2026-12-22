@@ -805,6 +805,78 @@
       "behemothmoon:miroir_aelthir/silence"
     ]
   },
+  "croissant.bois": {
+    "subtitle": "subtitles.behemothmoon.croissant.bois",
+    "sounds": [
+      {
+        "name": "behemothmoon:croissant/bois",
+        "attenuation_distance": 14
+      }
+    ]
+  },
+  "croissant.carte": {
+    "subtitle": "subtitles.behemothmoon.croissant.carte",
+    "sounds": [
+      {
+        "name": "behemothmoon:croissant/carte",
+        "attenuation_distance": 14
+      }
+    ]
+  },
+  "croissant.cordage": {
+    "subtitle": "subtitles.behemothmoon.croissant.cordage",
+    "sounds": [
+      {
+        "name": "behemothmoon:croissant/cordage",
+        "attenuation_distance": 14
+      }
+    ]
+  },
+  "croissant.echange": {
+    "subtitle": "subtitles.behemothmoon.croissant.echange",
+    "sounds": [
+      {
+        "name": "behemothmoon:croissant/echange",
+        "attenuation_distance": 14
+      }
+    ]
+  },
+  "croissant.feu": {
+    "subtitle": "subtitles.behemothmoon.croissant.feu",
+    "sounds": [
+      {
+        "name": "behemothmoon:croissant/feu",
+        "attenuation_distance": 14
+      }
+    ]
+  },
+  "croissant.marmite": {
+    "subtitle": "subtitles.behemothmoon.croissant.marmite",
+    "sounds": [
+      {
+        "name": "behemothmoon:croissant/marmite",
+        "attenuation_distance": 14
+      }
+    ]
+  },
+  "croissant.plume": {
+    "subtitle": "subtitles.behemothmoon.croissant.plume",
+    "sounds": [
+      {
+        "name": "behemothmoon:croissant/plume",
+        "attenuation_distance": 14
+      }
+    ]
+  },
+  "croissant.refus": {
+    "subtitle": "subtitles.behemothmoon.croissant.refus",
+    "sounds": [
+      {
+        "name": "behemothmoon:croissant/refus",
+        "attenuation_distance": 14
+      }
+    ]
+  },
   "creature.valcorne.ambient": {
     "subtitle": "subtitles.behemothmoon.creature.valcorne.ambient",
     "sounds": [
@@ -7356,6 +7428,130 @@
       }
     ]
   },
+  "creature.thalven.step": {
+    "subtitle": "subtitles.behemothmoon.creature.thalven.step",
+    "sounds": [
+      {
+        "name": "behemothmoon:chef/pas0",
+        "attenuation_distance": 40,
+        "pitch": 0.86
+      },
+      {
+        "name": "behemothmoon:chef/pas1",
+        "attenuation_distance": 40,
+        "pitch": 0.86
+      },
+      {
+        "name": "behemothmoon:chef/pas2",
+        "attenuation_distance": 40,
+        "pitch": 0.86
+      },
+      {
+        "name": "behemothmoon:chef/pas3",
+        "attenuation_distance": 40,
+        "pitch": 0.86
+      }
+    ]
+  },
+  "creature.thalven.souffle": {
+    "subtitle": "subtitles.behemothmoon.creature.thalven.souffle",
+    "sounds": [
+      {
+        "name": "behemothmoon:thalven/eveil",
+        "attenuation_distance": 40,
+        "pitch": 1.35,
+        "volume": 0.45
+      }
+    ]
+  },
+  "creature.thalven.griffe": {
+    "subtitle": "subtitles.behemothmoon.creature.thalven.griffe",
+    "sounds": [
+      {
+        "name": "behemothmoon:chef/taille0",
+        "attenuation_distance": 40,
+        "pitch": 0.82
+      },
+      {
+        "name": "behemothmoon:chef/taille1",
+        "attenuation_distance": 40,
+        "pitch": 0.82
+      },
+      {
+        "name": "behemothmoon:chef/taille2",
+        "attenuation_distance": 40,
+        "pitch": 0.82
+      },
+      {
+        "name": "behemothmoon:chef/taille3",
+        "attenuation_distance": 40,
+        "pitch": 0.82
+      }
+    ]
+  },
+  "creature.thalven.eveil": {
+    "subtitle": "subtitles.behemothmoon.creature.thalven.eveil",
+    "sounds": [
+      {
+        "name": "behemothmoon:thalven/eveil",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "creature.thalven.frappe": {
+    "subtitle": "subtitles.behemothmoon.creature.thalven.frappe",
+    "sounds": [
+      {
+        "name": "behemothmoon:thalven/frappe",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "creature.thalven.cristal": {
+    "subtitle": "subtitles.behemothmoon.creature.thalven.cristal",
+    "sounds": [
+      {
+        "name": "behemothmoon:thalven/cristal",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "creature.thalven.rappel": {
+    "subtitle": "subtitles.behemothmoon.creature.thalven.rappel",
+    "sounds": [
+      {
+        "name": "behemothmoon:thalven/rappel",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "creature.thalven.eclipse": {
+    "subtitle": "subtitles.behemothmoon.creature.thalven.eclipse",
+    "sounds": [
+      {
+        "name": "behemothmoon:thalven/eclipse",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "creature.thalven.retour": {
+    "subtitle": "subtitles.behemothmoon.creature.thalven.retour",
+    "sounds": [
+      {
+        "name": "behemothmoon:thalven/retour",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "creature.thalven_voyageur.releve": {
+    "subtitle": "subtitles.behemothmoon.creature.thalven_voyageur.releve",
+    "sounds": [
+      {
+        "name": "behemothmoon:thalven/voyageur",
+        "attenuation_distance": 40
+      }
+    ]
+  },
   "echo.clochette": {
     "subtitle": "subtitles.behemothmoon.echo.clochette",
     "sounds": [
@@ -7661,78 +7857,6 @@
     "sounds": [
       {
         "name": "behemothmoon:korvath/folie"
-      }
-    ]
-  },
-  "croissant.bois": {
-    "subtitle": "subtitles.behemothmoon.croissant.bois",
-    "sounds": [
-      {
-        "name": "behemothmoon:croissant/bois",
-        "attenuation_distance": 14
-      }
-    ]
-  },
-  "croissant.carte": {
-    "subtitle": "subtitles.behemothmoon.croissant.carte",
-    "sounds": [
-      {
-        "name": "behemothmoon:croissant/carte",
-        "attenuation_distance": 14
-      }
-    ]
-  },
-  "croissant.cordage": {
-    "subtitle": "subtitles.behemothmoon.croissant.cordage",
-    "sounds": [
-      {
-        "name": "behemothmoon:croissant/cordage",
-        "attenuation_distance": 14
-      }
-    ]
-  },
-  "croissant.echange": {
-    "subtitle": "subtitles.behemothmoon.croissant.echange",
-    "sounds": [
-      {
-        "name": "behemothmoon:croissant/echange",
-        "attenuation_distance": 14
-      }
-    ]
-  },
-  "croissant.feu": {
-    "subtitle": "subtitles.behemothmoon.croissant.feu",
-    "sounds": [
-      {
-        "name": "behemothmoon:croissant/feu",
-        "attenuation_distance": 14
-      }
-    ]
-  },
-  "croissant.marmite": {
-    "subtitle": "subtitles.behemothmoon.croissant.marmite",
-    "sounds": [
-      {
-        "name": "behemothmoon:croissant/marmite",
-        "attenuation_distance": 14
-      }
-    ]
-  },
-  "croissant.plume": {
-    "subtitle": "subtitles.behemothmoon.croissant.plume",
-    "sounds": [
-      {
-        "name": "behemothmoon:croissant/plume",
-        "attenuation_distance": 14
-      }
-    ]
-  },
-  "croissant.refus": {
-    "subtitle": "subtitles.behemothmoon.croissant.refus",
-    "sounds": [
-      {
-        "name": "behemothmoon:croissant/refus",
-        "attenuation_distance": 14
       }
     ]
   }

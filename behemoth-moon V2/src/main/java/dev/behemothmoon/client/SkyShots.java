@@ -3390,13 +3390,13 @@ public final class SkyShots {
             server.executeBlocking(() -> {
                 sp(server).setGameMode(net.minecraft.world.level.GameType.CREATIVE);
                 at[1] = CapHud.cap() == null ? at[0] : CapHud.cap().to();
-                look(server, new Vec3(at[1].getX() + 17.5, at[1].getY() + 7, at[1].getZ() + 17.5), Vec3.atCenterOf(at[1]));
+                look(server, new Vec3(at[1].getX() + 11.5, at[1].getY() + 19, at[1].getZ() + 14.5), Vec3.atCenterOf(at[1]));
             });
             return 200;
         });
         STEPS.add(mc2 -> shot(mc2, "scarlet_q236_pont_1"));
         STEPS.add(mc2 -> {
-            server.executeBlocking(() -> look(server, new Vec3(at[1].getX() - 16.5, at[1].getY() + 1, at[1].getZ() + 13.5), Vec3.atCenterOf(at[1])));
+            server.executeBlocking(() -> look(server, new Vec3(at[1].getX() - 5.5, at[1].getY() + 9, at[1].getZ() - 9.5), Vec3.atCenterOf(at[1])));
             return 60;
         });
         STEPS.add(mc2 -> shot(mc2, "scarlet_q236_pont_2"));
@@ -3407,7 +3407,7 @@ public final class SkyShots {
                 q235[1] = all.isEmpty() ? null : all.get(0);
                 log("q236 scout: " + all + ", block under " + l.getBlockState(at[1].below()) + ", at " + l.getBlockState(at[1]));
                 if (q235[1] != null) {
-                    look(server, q235c(1).position().add(1.8, 0.3, 2.4), q235c(1).position().add(0, 0.2, 0));
+                    look(server, q235c(1).position().add(1.2, 1.4, 1.2), q235c(1).position().add(0, 0.2, 0));
                 }
             });
             return 40;

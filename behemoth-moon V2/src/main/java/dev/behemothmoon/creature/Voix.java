@@ -61,6 +61,11 @@ public final class Voix {
         }
     }
 
+    /** v2.36.0 - said whatever was said before (an answer to a player). */
+    public void dire(String id) {
+        send(id);
+    }
+
     private void send(String id) {
         if (!(who.level() instanceof ServerLevel level)) {
             return;

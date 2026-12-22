@@ -142,6 +142,17 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
                 pose.carry(st.bones.get("dragon"), by);
             }
         }
+        if (entity instanceof dev.behemothmoon.creature.Thalven t) {
+            // v2.36.0 - the crystals of the curse: on his arms and chest from the second phase, the crown at the third
+            for (var b : st.bones.entrySet()) {
+                boolean arm = b.getKey().startsWith("gangue"), crown = b.getKey().startsWith("couronne");
+                if (arm || crown) {
+                    float full = t.deathTime > 0 ? 0 : arm ? t.phase() >= 2 ? 1 : clip.equals("thalven.resonance") ? Mth.clamp((st.phase - 0.55F) / 0.45F, 0, 1) : 0
+                            : t.phase() >= 3 ? 1 : clip.equals("thalven.eclipse") ? Mth.clamp((st.phase - 0.55F) / 0.45F, 0, 1) : 0;
+                    pose.grow(b.getValue(), full);
+                }
+            }
+        }
         pose.bake();
         dev.behemothmoon.creature.Arena.home(entity, pose, partialTick); // (Korvath's hammer follows the one it was thrown at)
 

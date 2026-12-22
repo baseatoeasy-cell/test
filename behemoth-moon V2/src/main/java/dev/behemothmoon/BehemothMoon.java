@@ -88,6 +88,7 @@ public final class BehemothMoon {
         dev.behemothmoon.val.ArchitectureVal.register(modBus); // v2.35.0: 184 building blocks (ChatGPT), creative tab of their own
         dev.behemothmoon.legion.ArchitectureLegion.register(modBus);
         dev.behemothmoon.croissant.ArchitectureCroissant.register(modBus);
+        dev.behemothmoon.thalven.Astrolabe.register(modBus);
         dev.behemothmoon.croissant.Escales.register(modBus); // v2.36.0 - its people, their posts and goods
         dev.behemothmoon.val.Meubles.register(modBus); // the elders' furniture, the two trophies
         dev.behemothmoon.aelthir.MiroirAelthir.register(modBus);

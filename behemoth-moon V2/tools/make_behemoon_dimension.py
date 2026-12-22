@@ -544,6 +544,7 @@ def configured():
         # v2.18.1: one great jade per territory keeps a Jade Dragon's den (the feature finds its own spot)
         "jade_den": {"type": f"{MOD}:jade_dragon_den", "config": {}},
         "vale_bridge": {"type": f"{MOD}:pont_du_val", "config": {}},  # v2.36.0
+        "sanctuary": {"type": f"{MOD}:sanctuaire_de_thalven", "config": {}},  # v2.36.0
         "crescent_tree": crescent_tree,
         "charred_tree": charred_tree,
         "vale_grass": patch(32, 7, 3, simple("selenian_grass")),
@@ -618,6 +619,7 @@ def placed():
         "jade_giant": ("jade_giant", [rarity(7), SQUARE, DRY, heightmap("OCEAN_FLOOR"), BIOME, SURVIVES_JADE]),
         "jade_den": ("jade_den", []),
         "vale_bridge": ("vale_bridge", [{"type": "minecraft:rarity_filter", "chance": 10}]),
+        "sanctuary": ("sanctuary", []),
         "jade_tree": ("jade_tree", [count(10, 4, 1), SQUARE, DRY, heightmap("OCEAN_FLOOR"), BIOME, SURVIVES_JADE]),
         "vale_grass": ("vale_grass", [{"type": "minecraft:count", "count": 7}, SQUARE, heightmap("WORLD_SURFACE_WG"), BIOME]),
         "vale_flowers": ("vale_flowers", [{"type": "minecraft:count", "count": 3}, SQUARE, heightmap("MOTION_BLOCKING"), BIOME]),
@@ -803,7 +805,7 @@ def biomes():
     biome("regolith_seas", False, 0.9, 0.0, 0xB19EBF, 0xE3B18E, 0x9B6BFF, 0x3A2070, 0x8A78A8, 0x8E5CD6,
           features(s2=["vale_lava_to_water", "crescent_geode"], s6=["lunar_coal_ore", "ancient_debris", "behemoth_ore", "heliorite_ore", "lunar_silver_ore"],
                    s7=["crescent_cave_floor", "crescent_cave_ceiling", "crescent_cave_spikes"], s9=["crescent_sand_bank", "crescent_reef", "crescent_reef_glow", "lunar_vent", "crescent_tree", "violet_tuft",
-                       "moon_violet", "crescent_sea_plants", "moon_lily"]))
+                       "moon_violet", "crescent_sea_plants", "moon_lily"], s10=["sanctuary"]))
     ash = {"options": {"type": "minecraft:ash"}, "probability": 0.012}
     biome("scarlet_wastes", False, 2.0, 0.0, 0xB95348, 0xF6A16E, 0xB0221A, 0x3A0A08, 0x6B4A3A, 0x8A1A1A,
           features(s1=["lava_lake_underground", "lava_lake_surface", "lava_lake_cave"], s2=["scarlet_geode"],

@@ -106,7 +106,7 @@ public final class VeilleBlock extends BaseEntityBlock {
     public void animateTick(BlockState s, Level l, BlockPos p, RandomSource r) {
         if (s.getValue(LIT) && r.nextInt(3) == 0) {
             double a = r.nextDouble() * Math.PI * 2, d = 0.3 + r.nextDouble() * 1.6;
-            l.addParticle(new DustParticleOptions(new Vector3f(0.95F, 0.22F, 0.12F), 0.8F), p.getX() + 0.5 + Math.cos(a) * d, p.getY() + 1.05, p.getZ() + 0.5 + Math.sin(a) * d, 0, 0.03, 0);
+            l.addParticle(new DustParticleOptions(boss.equals("thalven") ? new Vector3f(0.70F, 0.36F, 1.0F) : new Vector3f(0.95F, 0.22F, 0.12F), 0.8F), p.getX() + 0.5 + Math.cos(a) * d, p.getY() + 1.05, p.getZ() + 0.5 + Math.sin(a) * d, 0, 0.03, 0);
         }
     }
 
@@ -119,6 +119,10 @@ public final class VeilleBlock extends BaseEntityBlock {
         }
         if (l.isClientSide) {
             return InteractionResult.SUCCESS;
+        }
+        if (boss.equals("thalven")) {
+            player.displayClientMessage(Component.translatable("behemothmoon.veille.libre"), true); // (he is free: nothing sleeps here any more)
+            return InteractionResult.CONSUME;
         }
         if (!fuel) {
             player.displayClientMessage(Component.translatable("behemothmoon.veille.eteinte"), true);
@@ -207,7 +211,7 @@ public final class VeilleBlock extends BaseEntityBlock {
             }
             VeilleBlock b = (VeilleBlock) s.getBlock();
             if (!s.getValue(LIT)) {
-                if (w.getGameTime() - e.out > REST) {
+                if (w.getGameTime() - e.out > REST && !b.boss.equals("thalven")) {
                     light(w, p, s);
                 }
                 return;
