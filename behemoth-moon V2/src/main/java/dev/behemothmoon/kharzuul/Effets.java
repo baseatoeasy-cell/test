@@ -165,6 +165,43 @@ final class Effets {
         }
     }
 
+    /** The wave of the hammer: it crosses the whole arena in a second and spares nobody, high or low, near or far. */
+    static final class Raz implements Effet {
+        private static final double VITESSE = 84, MAX = 96;
+        private final Vec3 c;
+        private final double part;
+        private final int debut;
+        private final Set<UUID> pris = new HashSet<>();
+
+        Raz(Vec3 c, double part, int now) {
+            this.c = c;
+            this.part = part;
+            debut = now;
+        }
+
+        @Override
+        public boolean tick(ServerLevel w, KharZuul roi, int now) {
+            double r = 2 + (now - debut + 1) * VITESSE / 20;
+            int n = (int) Math.min(120, 10 + 3.2 * r);
+            for (int i = 0; i < n; i++) {
+                double t = 2 * Math.PI * (i + 0.5 * w.random.nextDouble()) / n, x = c.x + Math.cos(t) * r, z = c.z + Math.sin(t) * r;
+                part(w, i % 4 == 0 ? CENDRE : i % 4 == 1 ? OR : i % 4 == 2 ? BRAISE : ParticleTypes.LARGE_SMOKE, x, c.y + 0.4 + 2.2 * w.random.nextDouble(), z, 0, Math.cos(t) * 0.5, 0.45, Math.sin(t) * 0.5, 0.6);
+            }
+            for (int i = 0; i < 5 && r < 60; i++) {
+                double t = 2 * Math.PI * w.random.nextDouble();
+                Vec3 q = auSol(w, c.add(Math.cos(t) * r, 0, Math.sin(t) * r));
+                eclats(w, q, 0.7);
+            }
+            boolean fini = r >= MAX;
+            for (ServerPlayer p : roi.combattants()) {
+                if ((fini || Math.hypot(p.getX() - c.x, p.getZ() - c.z) <= r) && pris.add(p.getUUID())) {
+                    roi.marteler(p, part, c);
+                }
+            }
+            return !fini;
+        }
+    }
+
     /** Black fire that runs straight through the stone. */
     static final class Veine implements Effet {
         private final Vec3 o, d;

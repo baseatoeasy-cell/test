@@ -76,6 +76,10 @@ public final class KharZuul extends BehemoonCreature {
     /** Where his ray strikes: the light is drawn from it. */
     private static final EntityDataAccessor<org.joml.Vector3f> VISEE = SynchedEntityData.defineId(KharZuul.class, EntityDataSerializers.VECTOR3);
     private float auraVue, trouVue, trouHaut = 14, trouHautO = 14;
+    /** What the hammer takes: through armour, shield, enchantments and potions. */
+    private static final net.minecraft.resources.ResourceKey<net.minecraft.world.damagesource.DamageType> COUP_DE_MARTEAU = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DAMAGE_TYPE, dev.behemothmoon.BehemothMoon.id("marteau_de_khar_zuul"));
+    /** Share of the player's own life it takes in phases 4, 5 and 6: whoever is whole survives, whoever is not dies. */
+    private static final double[] MARTEAU = {0.60, 0.70, 0.80};
 
     /** For the automatic trial only: players that are not in the world's list, and who wants to read what happens. */
     static final List<ServerPlayer> ESSAI = new ArrayList<>();
@@ -177,7 +181,7 @@ public final class KharZuul extends BehemoonCreature {
             trouHaut += ((tete == null ? getBbHeight() : tete[1]) + 5.2F + trouVue - trouHaut) * 0.16F;
             // eased by the client: the aura is born and dies, it is not switched
             auraVue += (entityData.get(AURA) / 100.0F - auraVue) * 0.07F;
-            trouVue += (entityData.get(TROU) / 10.0F - trouVue) * 0.05F;
+            trouVue += (entityData.get(TROU) / 10.0F - trouVue) * (clip().equals(PRE + "marteau") ? 0.22F : 0.05F);
         }
     }
 
@@ -581,6 +585,13 @@ public final class KharZuul extends BehemoonCreature {
         suivreAiles(w);
         if (scene.isEmpty() && !enLAir()) {
             if (deroule.franchit(getHealth() / getMaxHealth()) && deroule.plancher() > 0 || deroule.vie() == 1 && deroule.phase() == 3 && getHealth() <= 1.01F) {
+                if (deroule.vie() == 2 && !cerveau.marteauDonne(deroule.phase()) && cible() != null) {
+                    // struck down to the end of the phase before he could use it: the hammer falls first
+                    setNoGravity(false);
+                    setInvisible(false);
+                    lancer(w, Attaque.MARTEAU, cible());
+                    return;
+                }
                 passage(w);
                 return;
             }
@@ -604,6 +615,7 @@ public final class KharZuul extends BehemoonCreature {
             case RAYON -> temps > 0.5 && temps < 6.6;
             case ANEANTISSEMENT -> temps > 0.5 && temps < 7.4;
             case DEDOUBLEMENT -> temps > 0.3 && temps < 3.7;
+            case MARTEAU -> temps < 6.9;
             default -> false;
         };
     }
@@ -767,7 +779,7 @@ public final class KharZuul extends BehemoonCreature {
         }
         note("attaque " + a);
         son(switch (a) {
-            case TRAITS, FOUDRE, METEORITES, RAYON, ONDE, ANEANTISSEMENT, LAME, AILES -> "charge";
+            case TRAITS, FOUDRE, METEORITES, RAYON, ONDE, ANEANTISSEMENT, LAME, AILES, MARTEAU -> "charge";
             case NUIT -> "coeur";
             default -> "elan";
         }, position().add(0, 4, 0), 1.0F);
@@ -791,6 +803,7 @@ public final class KharZuul extends BehemoonCreature {
             case ESTOC -> 0.68;
             case LAME -> 2.72;
             case CLAQUE -> 0.86;
+            case MARTEAU -> 0.80;
             case RAYON -> 99;
             case FOUDRE, METEORITES, PORTAILS, RELEVE, OMBRES, ONDE, NUIT, ANEANTISSEMENT, REMPART, DEDOUBLEMENT -> 99;
             default -> a.impact - 0.22;
@@ -1172,16 +1185,17 @@ public final class KharZuul extends BehemoonCreature {
                 if (passe(av, ap, 1.3)) {
                     son("rugit", trou(ap), 0.62F);
                 }
-                if (passe(av, ap, 2.50)) {
-                    aile(w, f, 1);
-                }
-                if (passe(av, ap, 3.10)) {
-                    aile(w, f, -1);
+                // two in the fifth phase, four in the sixth, one side after the other
+                for (int i = 0; i < 4; i++) {
+                    if (passe(av, ap, 2.50 + 0.60 * i) && debout(ailes) < Cerveau.ailes(deroule.phase())) {
+                        aile(w, f, i % 2 == 0 ? 1 : -1, i / 2);
+                    }
                 }
                 if (passe(av, ap, 4.85)) {
                     lacher(w);
                 }
             }
+            case MARTEAU -> marteau(w, av, ap);
             case RAYON -> rayon(w, av, ap, p);
             case ANEANTISSEMENT -> {
                 if (passe(av, ap, 0.1)) {
@@ -1205,6 +1219,97 @@ public final class KharZuul extends BehemoonCreature {
             default -> {
             }
         }
+    }
+
+    /**
+     * The hammer that broke his world. The hole gives it to him, he plunges it back into the hole, the hole goes into it: that is the
+     * warning. Then he brings it down, and no one in the arena is spared, wherever they stand.
+     */
+    private void marteau(ServerLevel w, double av, double ap) {
+        if (passe(av, ap, 0.42)) {
+            son("marteau_naissance", trou(ap), 1.0F);
+        }
+        if (ap > 0.3 && ap < 1.2) {
+            Vec3 h = trou(ap), m = point("main_d", ap);
+            for (int i = 0; i < 9; i++) {
+                double s = (tickCount * 0.09 + i / 9.0) % 1, an = 9 * s + 2.1 * i;
+                Effets.part(w, i % 2 == 0 ? Effets.OR : Effets.CENDRE, h.lerp(m, s).add(Math.cos(an) * 1.3 * Math.sin(Math.PI * s), 0, Math.sin(an) * 1.3 * Math.sin(Math.PI * s)), 1, 0.05, 0);
+            }
+        }
+        if (passe(av, ap, 1.20)) {
+            Vec3 m = point("main_d", ap);
+            Effets.part(w, ParticleTypes.FLASH, m, 1, 0, 0);
+            Effets.part(w, Effets.OR, m, 40, 1.2, 0.1);
+        }
+        if (passe(av, ap, 1.75)) {
+            dire("marteau");
+        }
+        if (passe(av, ap, 2.24)) {
+            son("marteau_monte", position().add(0, 6, 0), 1.0F);
+        }
+        if (ap > 2.2 && ap < 4.4 && tickCount % 2 == 0) {
+            // everything on the ground runs to him, faster and faster
+            double u = (ap - 2.2) / 2.2;
+            for (int k = 0; k < 3; k++) {
+                double r = 4 + 38 * (1 - (u * u * 5 + k / 3.0) % 1);
+                Effets.cercle(w, k == 0 ? Effets.OR : Effets.ROUGE, position(), r, (int) (16 + 1.6 * r), tickCount * 0.03);
+            }
+            Vec3 h = point("marteau", ap);
+            for (int i = 0; i < 14; i++) {
+                double an = random.nextDouble() * 6.283, r = 5 + 26 * random.nextDouble();
+                Vec3 q = Effets.auSol(w, position().add(Math.cos(an) * r, 0, Math.sin(an) * r)), d = h.subtract(q).normalize();
+                Effets.part(w, i % 3 == 0 ? Effets.CENDRE : Effets.BRAISE, q.x, q.y + 0.3, q.z, 0, d.x, d.y, d.z, 0.5 + 0.4 * u);
+            }
+        }
+        if (passe(av, ap, 4.52)) {
+            Vec3 c = Effets.auSol(w, point("marteau", 4.52));
+            son("marteau", c, 1.0F);
+            Effets.part(w, ParticleTypes.EXPLOSION_EMITTER, c.add(0, 1, 0), 3, 2.0, 0);
+            Effets.part(w, ParticleTypes.FLASH, c.add(0, 2, 0), 2, 0.5, 0);
+            Effets.eclats(w, c, 4);
+            dev.behemothmoon.network.BMNetwork.shake(w, c, ARENE + 24, 2.6F, 34);
+            effets.add(new Effets.Raz(c, MARTEAU[deroule.phase() - 1], tickCount));
+            // the head stays in the stone: it is the moment to give it back to him
+            deroule.ouvre(1, (6.85 - 4.52) / rythme, tickCount);
+        }
+        for (double x : new double[]{5.78, 6.34}) {
+            if (passe(av, ap, x)) {
+                Vec3 c = Effets.auSol(w, point("marteau", 4.52));
+                Effets.eclats(w, c, 1.1);
+                son("bouclier", c, 0.55F);
+            }
+        }
+        if (passe(av, ap, 6.95)) {
+            son("portail", position().add(0, 12, 0), 0.7F);
+        }
+    }
+
+    /** The wave has reached this player: a share of their whole life, whatever they wear and whatever they hold. */
+    void marteler(ServerPlayer p, double part, Vec3 centre) {
+        if (!presents.contains(p)) {
+            return;
+        }
+        aTouche = true;
+        cerveau.touche(Attaque.MARTEAU);
+        p.stopUsingItem();
+        p.invulnerableTime = 0;
+        var type = level().registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.DAMAGE_TYPE).getHolderOrThrow(COUP_DE_MARTEAU);
+        float avant = p.getHealth() + p.getAbsorptionAmount();
+        p.hurt(new DamageSource(type, this), (float) (p.getMaxHealth() * part));
+        note(String.format(java.util.Locale.ROOT, "touche MARTEAU %.0f%%", 100 * part));
+        note(String.format(java.util.Locale.ROOT, "marteau : %s %.1f -> %.1f sur %.1f", p.getGameProfile().getName(), avant, p.getHealth() + p.getAbsorptionAmount(), p.getMaxHealth()));
+        Vec3 d = p.position().subtract(centre).multiply(1, 0, 1);
+        d = d.lengthSqr() < 1e-4 ? Vec3.directionFromRotation(0, cap) : d.normalize();
+        // it takes life, it does not throw anyone off the edge of the arena
+        double recul = 1.7;
+        for (double s = 3; s <= 15; s += 3) {
+            Vec3 q = p.position().add(d.scale(s));
+            if (level().getBlockState(BlockPos.containing(q.x, Effets.sol((ServerLevel) level(), q.x, q.z, p.getY()) - 0.5, q.z)).isAir()) {
+                recul = Math.min(recul, 0.10 * (s - 3));
+            }
+        }
+        p.setDeltaMovement(d.x * recul, 0.75, d.z * recul);
+        p.hurtMarked = true;
     }
 
     private void impact(ServerLevel w, Vec3 c, double force) {
@@ -1828,10 +1933,10 @@ public final class KharZuul extends BehemoonCreature {
     }
 
     /** One comes out of the hole, to his left (1) or to his right (-1): a Drake de Vesh that had died long ago. */
-    private void aile(ServerLevel w, Vec3 f, int cote) {
+    private void aile(ServerLevel w, Vec3 f, int cote, int rang) {
         Vec3 h = trou(temps), g = new Vec3(f.z, 0, -f.x).scale(cote);
-        Vec3 out = f.scale(0.75).add(g.scale(0.70)).add(0, 0.42, 0).normalize();
-        fr.behemoon.syrkha.Syrkha s = fr.behemoon.syrkha.Syrkha.raise(w, getUUID(), position(), h, out, presents.isEmpty() ? null : presents.get(ailes.size() % presents.size()));
+        Vec3 out = f.scale(rang == 0 ? 0.75 : 0.15).add(g.scale(0.70)).add(0, rang == 0 ? 0.42 : 0.70, 0).normalize();
+        fr.behemoon.syrkha.Syrkha s = fr.behemoon.syrkha.Syrkha.raise(w, getUUID(), position(), h, out, cote, rang, presents.isEmpty() ? null : presents.get(ailes.size() % presents.size()));
         if (s == null) {
             return;
         }
@@ -1869,7 +1974,7 @@ public final class KharZuul extends BehemoonCreature {
         note("ailes lachees " + i);
     }
 
-    /** Both down: their ash falls back on him, and his heart stays bare for four seconds. */
+    /** All of them down: their ash falls back on him, and his heart stays bare for four seconds. */
     private void suivreAiles(ServerLevel w) {
         if (ailes.isEmpty() || action == Attaque.AILES || debout(ailes) > 0) {
             return;
@@ -1912,6 +2017,10 @@ public final class KharZuul extends BehemoonCreature {
         boolean change = scene.equals("chute") || scene.equals("renaissance");
         // the hole opens when he dies the first time, and never leaves the second life
         double trou = scene.equals("chute") ? temps < 6 ? 0 : 1.6 + 0.35 * (temps - 6) : scene.equals("renaissance") ? 3.6 : deroule.vie() == 1 ? 0 : 4.2 + 0.7 * deroule.phase() + (action == Attaque.ANEANTISSEMENT ? 3 : action == Attaque.AILES && temps < 3.6 ? 1.3 : 0);
+        if (action == Attaque.MARTEAU && scene.isEmpty()) {
+            // the whole hole goes into the hammer, and only comes back above his head when the stones do
+            trou *= temps < 2.7 ? 1.08 : temps < 7.0 ? Math.max(0, 1 - (temps - 2.7) / 0.9) : Math.min(1, (temps - 7.0) / 0.9);
+        }
         entityData.set(TROU, (int) Math.round(trou * 10));
         if (isInvisible() || change) {
             entityData.set(AURA, 0);
@@ -2030,6 +2139,7 @@ public final class KharZuul extends BehemoonCreature {
         t.put("KzMorts", ecrire(morts));
         t.put("KzOmbres", ecrire(ombres));
         t.put("KzAiles", ecrire(ailes));
+        t.putInt("KzFaits", cerveau.faits());
         t.putInt("KzReleves", releves);
         paroles.ecrire(t);
     }
@@ -2056,6 +2166,7 @@ public final class KharZuul extends BehemoonCreature {
         for (Tag u : t.getList("KzOmbres", Tag.TAG_INT_ARRAY)) {
             ombres.add(NbtUtils.loadUUID(u));
         }
+        cerveau.faits(t.getInt("KzFaits"));
         for (Tag u : t.getList("KzAiles", Tag.TAG_INT_ARRAY)) {
             ailes.add(NbtUtils.loadUUID(u));
         }

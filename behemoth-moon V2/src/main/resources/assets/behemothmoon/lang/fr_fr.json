@@ -3530,5 +3530,11 @@
   "subtitles.behemothmoon.creature.khar_zuul.fin": "Le monde cède",
   "subtitles.behemothmoon.creature.khar_zuul.rugit": "Khar'Zuul rugit",
   "subtitles.behemothmoon.creature.khar_zuul.bride": "Une bride du cœur casse",
-  "subtitles.behemothmoon.creature.khar_zuul.souffle": "Quelque chose d'immense s'élance"
+  "subtitles.behemothmoon.creature.khar_zuul.souffle": "Quelque chose d'immense s'élance",
+  "dialogue.behemothmoon.khar_zuul.marteau": "C'est avec lui que j'ai brisé mon monde.",
+  "subtitles.behemothmoon.creature.khar_zuul.marteau_monte": "Le trou noir passe dans le marteau",
+  "subtitles.behemothmoon.creature.khar_zuul.marteau": "Le sol de l'arène cède",
+  "subtitles.behemothmoon.creature.khar_zuul.marteau_naissance": "Des pierres s'assemblent en marteau",
+  "death.attack.behemothmoon.marteau_de_khar_zuul": "%1$s n'a pas tenu sous le marteau de %2$s",
+  "death.attack.behemothmoon.marteau_de_khar_zuul.player": "%1$s n'a pas tenu sous le marteau de %2$s"
 }

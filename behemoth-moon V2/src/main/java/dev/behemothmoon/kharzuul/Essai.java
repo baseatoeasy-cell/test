@@ -121,7 +121,7 @@ public final class Essai {
             if (n.equals(derniereAttaque)) {
                 doublons++;
             }
-            if (!n.matches("RELEVE|OMBRES|ONDE|AILES|ANEANTISSEMENT")) {
+            if (!n.matches("RELEVE|OMBRES|ONDE|AILES|MARTEAU|ANEANTISSEMENT")) {
                 derniereAttaque = n;
             }
             s += String.format("   a %.1f blocs, %s", Math.hypot(a.getX() - roi.getX(), a.getZ() - roi.getZ()), PROFILS[t / 500 % PROFILS.length]);

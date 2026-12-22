@@ -35,7 +35,7 @@ final class KharZuulLumiere {
         String clip = k.clip().startsWith(KharZuul.PRE) ? k.clip().substring(KharZuul.PRE.length()) : "";
         float c = (k.level().getGameTime() - k.clipStart() + partial) / 20.0F * k.clipRate();
         Attaque a = attaque(clip, grand ? 2 : 1);
-        if (a == null || c > 9) {
+        if (a == null || c > 10) {
             return;
         }
         float i = (float) a.impact;
@@ -50,6 +50,7 @@ final class KharZuulLumiere {
                 claque(g, main(k, "@main_d", i, yaw).add(main(k, "@main_g", i, yaw)).scale(0.5), yaw, c - i);
             }
             case LAME -> lame(g, yaw, c - i);
+            case MARTEAU -> marteau(g, k, c, i, yaw, partial, t);
             case FOUDRE, METEORITES, PORTAILS -> mains(g, k, c, i, yaw, t);
             case RAYON -> rayon(g, k, c, yaw, t);
             case ANEANTISSEMENT -> fin(g, k, c, i, partial, t);
@@ -306,6 +307,118 @@ final class KharZuulLumiere {
             Vec3 p = sol.add(Mth.cos(a) * 7 * u, 6 * u * (1 - u) * (2 + 2 * alea(j, 52)), Mth.sin(a) * 7 * u);
             float s = 8 * (1 - u) * (float) Mth.clamp((p.distanceTo(g.eye) - 4) / 6, 0, 1);
             g.box(feu(u), p, s, s, s, new Matrix3f().rotateXYZ(9 * u, 7 * u, j));
+        }
+    }
+
+    /**
+     * The hammer: threads from the hole to his hand; then the hole goes into the head, rings close in on him and lightning runs along the
+     * handle; then the pillar, the wave that crosses the whole arena, and the ground that stays open.
+     */
+    private static void marteau(LightPart g, KharZuul k, float c, float i, float yaw, float partial, float t) {
+        Vec3 trou = new Vec3(0, k.trouHaut(partial), 0), tete = main(k, "@marteau", Math.min(c, 6.9F), yaw), sol = main(k, "@marteau", i, yaw).multiply(1, 0, 1).add(0, 0.15, 0);
+        float d = c - i;
+        if (c > 0.2F && c < 1.3F) {
+            float e = Mth.sin(Mth.PI * (c - 0.2F) / 1.1F);
+            Vec3 m = main(k, "@main_d", c, yaw);
+            for (int j = 0; j < 3; j++) {
+                Vec3 avant = null;
+                for (int q = 0; q <= 14; q++) {
+                    float s = q / 14.0F, a = 7 * s + 3 * t + 2.09F * j, r = 1.1F * Mth.sin(Mth.PI * s);
+                    Vec3 p = m.lerp(trou, s).add(Mth.cos(a) * r, 0, Mth.sin(a) * r);
+                    if (avant != null) {
+                        g.line(j == 0 ? OR : BRAISE, avant, p, 3.2F * e);
+                    }
+                    avant = p;
+                }
+            }
+        }
+        if (c > 1.15F && c < 1.55F) {
+            g.light(main(k, "@main_d", c, yaw), BLANC, 110 * (0.5F + 2 * (c - 1.15F)), 1.6F * (1 - (c - 1.15F) / 0.4F));
+        }
+        float monte = Mth.clamp((c - 2.15F) / 1.5F, 0, 1) * Mth.clamp((i - c) / 0.06F, 0, 1);
+        if (monte > 0.02F) {
+            charge(g, tete, monte, 15, t);
+            g.light(tete, OR, 150 * monte * (1 + 0.1F * Mth.sin(37 * t)), 1.1F * monte);
+            float u = Mth.clamp((c - 2.15F) / (i - 2.15F), 0, 1), f = 6.5F * (float) Math.pow(u, 1.8);
+            for (int j = 0; j < 6; j++) {
+                float s = (f + j / 6.0F) % 1.0F;
+                g.ring(new Vec3(0, 0.15, 0), (4 + 60 * (float) Math.pow(1 - s, 1.35)) * 16, s > 0.7F ? BLANC : s > 0.35F ? OR : ROUGE, (4 + 7 * s) * monte * (0.4F + 0.6F * u), 64, 0, null);
+            }
+            g.ring(sol, 6.4F * 16 * Math.min(1, monte * 2), c > i - 0.5F ? BLANC : ROUGE, 6 * monte, 40, 40 * t, null);
+            for (int j = 0; j < 2 + (int) (5 * u); j++) {
+                eclair(g, tete, (int) (t * 15) * 7 + j, 7 + 9 * u, 3.4F * monte);
+            }
+        }
+        if (d > -0.22F && d < 0.2F) {
+            sillage(g, k, "@marteau", c, i - 0.24F, i + 0.02F, yaw, true);
+        }
+        if (d < 0 || d > 5) {
+            return;
+        }
+        if (d < 0.9F) {
+            float e = (float) Math.pow(1 - d / 0.9F, 1.4);
+            Vec3 haut = sol.add(0, 120, 0);
+            for (int j = 0; j < 4; j++) {
+                g.line(new int[]{ROUGE, BRAISE, OR, BLANC}[j], sol, haut, new float[]{150, 108, 68, 34}[j] * e * (1 + 0.07F * Mth.sin(47 * t + j)));
+            }
+            g.light(sol.add(0, 2, 0), OR, 420 * (0.4F + d), 1.7F * e);
+            for (int j = 0; j < 3; j++) {
+                g.ring(sol.add(0, 10 + 13 * j + 15 * d, 0), (4 + (56 - 11 * j) * d) * 16, new int[]{OR, BRAISE, ROUGE}[j], (15 - 3 * j) * e, 48, 0, null);
+            }
+        }
+        float r = 2 + 84 * d;
+        if (r < 100) {
+            // the wave: walls of fire one behind the other, and torn stone that burns at the crest
+            float e = Mth.clamp(1.25F - r / 90, 0, 1);
+            for (int j = 0; j < 5; j++) {
+                float q = r - 2.2F * j;
+                if (q > 1) {
+                    g.ring(sol.add(0, 0.2 + 0.8 * (4 - j) * e, 0), q * 16, new int[]{BLANC, OR, BRAISE, ROUGE, SANG}[j], (30 - 4 * j) * e, 88, 0, null);
+                }
+            }
+            for (int j = 0; j < 120; j++) {
+                float a = Mth.TWO_PI * (j + 0.7F * alea(j, 70)) / 120, q = r - 2.5F * alea(j, 71), h = (1.0F + 3.4F * alea(j, 72)) * e;
+                Vec3 p = sol.add(Mth.cos(a) * q, h * 0.7, Mth.sin(a) * q);
+                double loin = p.distanceTo(g.eye);
+                if (loin > 3) {
+                    float s = (9 + 15 * alea(j, 73)) * e * (float) Math.min(1, (loin - 3) / 5);
+                    g.box(feu(alea(j, 74)), p, s, s * 1.5F, s, new Matrix3f().rotateXYZ(6 * d + j, a, 4 * d));
+                }
+            }
+        }
+        // cracks across the arena, that cool slowly
+        float fini = Mth.clamp((5 - d) / 2.2F, 0, 1);
+        for (int j = 0; j < 13; j++) {
+            float an = Mth.TWO_PI * (j + 0.55F * alea(j, 80)) / 13;
+            Vec3 p = sol.add(Mth.cos(an) * 2, 0, Mth.sin(an) * 2);
+            float fait = 2;
+            for (int q = 0; q < 16 && fait < r; q++) {
+                float pas = 2.2F + 1.6F * alea(j * 31 + q, 81), b = an + 0.85F * (alea(j * 31 + q, 82) - 0.5F), l = Math.min(pas, r - fait), w = (15 * (1 - q / 17.0F) + 2) * fini;
+                Vec3 z = p.add(Mth.cos(b) * l, 0, Mth.sin(b) * l);
+                g.line(d < 0.35F ? BLANC : d < 1.5F ? OR : BRAISE, p, z, w * (d < 0.35F ? 0.9F : 0.55F));
+                g.line(ROUGE, p, z, w);
+                if (alea(j * 31 + q, 83) < 0.45F) {
+                    float x = b + (alea(j * 31 + q, 84) < 0.5F ? -0.9F : 0.9F), m = 1.6F + 3 * alea(j * 31 + q, 85);
+                    g.line(d < 1.0F ? BRAISE : ROUGE, z, z.add(Mth.cos(x) * m, 0, Mth.sin(x) * m), w * 0.5F);
+                }
+                p = z;
+                fait += pas;
+            }
+        }
+        for (float x : new float[]{5.78F, 6.34F}) {
+            choc(g, k, sol, c - x, 0.55F, t);
+        }
+    }
+
+    /** A bolt that jumps out of a point. */
+    private static void eclair(LightPart g, Vec3 o, int graine, float l, float w) {
+        float a = Mth.TWO_PI * alea(graine, 90), b = 2.2F * (alea(graine, 91) - 0.62F);
+        Vec3 v = new Vec3(Mth.cos(a) * Mth.cos(b), Mth.sin(b), Mth.sin(a) * Mth.cos(b)), p = o.add(v.scale(3));
+        for (int q = 1; q <= 5; q++) {
+            Vec3 z = o.add(v.scale(3 + l * q / 5)).add((alea(graine * 7 + q, 92) - 0.5F) * 3.2, (alea(graine * 7 + q, 93) - 0.5F) * 3.2, (alea(graine * 7 + q, 94) - 0.5F) * 3.2);
+            g.line(ROUGE, p, z, w * 2 * (1.2F - q / 5.0F));
+            g.line(BLANC, p, z, w * (1.2F - q / 5.0F));
+            p = z;
         }
     }
 

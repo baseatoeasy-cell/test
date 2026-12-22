@@ -36,6 +36,10 @@ public final class Cerveau {
     private int cote, suite;
     /** Share of the warning the target lets pass before moving (1: at the last moment). */
     private double patience = 0.6;
+    /** Phases of the second life in which the hammer has fallen, and in which the wyverns were called: once each, never more. */
+    private int marteaux, appels;
+    /** What is left of him when he asks for the hammer: phases 4, 5 and 6. */
+    private static final double[] MARTEAU = {0.86, 0.54, 0.29};
 
     public Cerveau() {
         oublier();
@@ -50,6 +54,26 @@ public final class Cerveau {
         pause = 0;
         enchaine = 0;
         dernierFige = -1000;
+        marteaux = appels = 0;
+    }
+
+    public boolean marteauDonne(int phase) {
+        return (marteaux >> phase & 1) != 0;
+    }
+
+    /** For the save: six bits. */
+    public int faits() {
+        return marteaux >> 1 | appels >> 1 << 3;
+    }
+
+    public void faits(int b) {
+        marteaux = (b & 7) << 1;
+        appels = (b >> 3 & 7) << 1;
+    }
+
+    /** Wyverns of the phase: two, then four, counting those that still fly. */
+    public static int ailes(int phase) {
+        return phase == 2 ? 2 : phase >= 3 ? 4 : 0;
     }
 
     public Attaque derniere() {
@@ -124,9 +148,12 @@ public final class Cerveau {
             }
         } else if (v.phase() == 3 && v.sante() <= 0.20 && pret(Attaque.ANEANTISSEMENT, v.tick())) {
             return Attaque.ANEANTISSEMENT;
-        } else if (v.phase() >= 2 && v.ailes() == 0 && v.sante() > 0.20 && pret(Attaque.AILES, v.tick())) {
-            // one pair at a time, and never the same minute twice
+        } else if (v.phase() >= 2 && (appels >> v.phase() & 1) == 0 && v.sante() > 0.20) {
+            // two in the fifth phase, four in the sixth: one call each
             return Attaque.AILES;
+        } else if (!marteauDonne(v.phase()) && v.sante() <= MARTEAU[v.phase() - 1] - (v.ailes() > 0 ? 0.06 : 0)) {
+            // it falls once in each phase; he would rather wait for his wyverns to be dead, but not for long
+            return Attaque.MARTEAU;
         }
         return null;
     }
@@ -206,6 +233,11 @@ public final class Cerveau {
         }
         if (a.fige) {
             dernierFige = tick;
+        }
+        if (a == Attaque.MARTEAU) {
+            marteaux |= 1 << phase;
+        } else if (a == Attaque.AILES) {
+            appels |= 1 << phase;
         }
         if (a == Attaque.OMBRES) {
             // the wave never comes on top of the shadows

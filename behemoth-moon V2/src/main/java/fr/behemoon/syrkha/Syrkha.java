@@ -51,6 +51,8 @@ public final class Syrkha extends PathfinderMob implements GeoEntity {
     private int rest=840, slumber=720, rearm, airborne, lost, wayTime, provoked, stuck, nextFlight=260;
     private boolean returning, aerial;
     private int turnSign, orbitTicks;
+    /** Of ash: 0 for the first pair, 1 for the one that circles wider and higher when four are called. */
+    private int rank;
     private Vec3 runIn=Vec3.ZERO;
     /** v2.32.0 - where it lands to go on fighting (null: its nest); ticks a victim has stood under its chest. */
     private Vec3 landAt;
@@ -85,7 +87,7 @@ public final class Syrkha extends PathfinderMob implements GeoEntity {
     public String doing(){return action()+(breathing()?" + souffle":"")+(emerging>0?" (sortie)":"");}
 
     /** Out of the hole, dead and burning: 35 % of its health, nothing to loot, no eyes but for its master's enemies. */
-    public static Syrkha raise(ServerLevel world,UUID master,Vec3 feet,Vec3 from,Vec3 out,LivingEntity prey) {
+    public static Syrkha raise(ServerLevel world,UUID master,Vec3 feet,Vec3 from,Vec3 out,int side,int rank,LivingEntity prey) {
         Syrkha s=SyrkhaModule.DRAGON.get().create(world);
         if(s==null)return null;
         s.entityData.set(ASH,true);
@@ -97,7 +99,7 @@ public final class Syrkha extends PathfinderMob implements GeoEntity {
         float yaw=(float)Math.toDegrees(Math.atan2(-out.x,out.z));
         s.moveTo(from.x,from.y-2.8,from.z,yaw,0);s.yBodyRot=s.yHeadRot=yaw;s.yBodyRotO=s.yHeadRotO=yaw;
         s.entityData.set(MOTION,FLIGHT.ordinal());s.entityData.set(START,world.getGameTime());
-        s.turnSign=out.x*feet.z-out.z*feet.x>0?1:-1;
+        s.turnSign=side>=0?1:-1;s.rank=rank;
         s.setTarget(prey);
         return s;
     }
@@ -107,10 +109,20 @@ public final class Syrkha extends PathfinderMob implements GeoEntity {
         cooldown.put(SWOOP,20+random.nextInt(30));
         sound("cry",3f);
     }
-    /** The other one of its pair. */
-    private Syrkha twin() {
-        for(Syrkha s:level().getEntitiesOfClass(Syrkha.class,getBoundingBox().inflate(40),x->x!=this && x.ash() && x.isAlive() && king!=null && king.equals(x.king)))return s;
-        return null;
+    /** The others its master called. */
+    private java.util.List<Syrkha> kin() {
+        return level().getEntitiesOfClass(Syrkha.class,getBoundingBox().inflate(56),x->x!=this && x.ash() && x.isAlive() && king!=null && king.equals(x.king));
+    }
+    private boolean striking(){return action()==HOVER||action()==SWOOP;}
+    /** Two at most burn or dive at the same time, and never side by side: the rest circle and wait. */
+    private static boolean turn(Syrkha me,java.util.List<Syrkha> kin) {
+        int n=0;
+        for(Syrkha s:kin) {
+            double d=s.position().distanceToSqr(me.position());
+            if(s.striking())n++;
+            if(d<13*13 || s.striking() && d<17*17)return false;
+        }
+        return n<2;
     }
     /** Every tick of its second life. True: it is still coming out, nothing else to decide. */
     private boolean ashes() {
@@ -127,7 +139,7 @@ public final class Syrkha extends PathfinderMob implements GeoEntity {
         int age=tickCount;
         double turn=(age-14)*.045*turnSign;
         Vec3 way=new Vec3(outward.x,0,outward.z).normalize().yRot((float)Math.max(0,Math.abs(turn))*(turnSign>0?1:-1));
-        Vec3 goal=age<14?birth.add(outward.scale(22)):Vec3.atBottomCenterOf(nest).add(way.scale(19)).add(0,17+3*Math.sin(age*.09),0);
+        Vec3 goal=age<14?birth.add(outward.scale(22)):Vec3.atBottomCenterOf(nest).add(way.scale(19+8*rank)).add(0,17+8*rank+3*Math.sin(age*.09),0);
         face(goal.add(way.yRot(turnSign*.9f).scale(age<14?0:12)),age<14?4f:7f);
         airStep(goal,age<14?1.25:.95,age<14?.35:.16);
         if(action()!=FLIGHT)change(FLIGHT);
@@ -501,8 +513,8 @@ public final class Syrkha extends PathfinderMob implements GeoEntity {
                 aim=victim.getBoundingBox().getCenter();
                 runIn=position();swoops++;
                 // one of ash burns twice before it dives, and never settles on the ground
-                Syrkha twin=ash()?twin():null;
-                if(ash() && (swoops%3!=0 || twin!=null && twin.action()==SWOOP)){cooldown.put(SWOOP,34);change(FLIGHT);}
+                java.util.List<Syrkha> kin=ash()?kin():java.util.List.of();
+                if(ash() && (swoops%3!=0 || kin.stream().anyMatch(x->x.action()==SWOOP))){cooldown.put(SWOOP,34+26*Math.max(0,kin.size()-1));change(FLIGHT);}
                 else attack(SWOOP,70);
             }
             return;
@@ -518,8 +530,8 @@ public final class Syrkha extends PathfinderMob implements GeoEntity {
                 if(d<5 && Math.abs(victim.getY()-getY())<5){fullStop();runIn=position();landAt=position();change(LAND);}
                 return;
             }
-            Syrkha twin=ash()?twin():null;
-            boolean clear=twin==null || twin.position().distanceToSqr(position())>17*17 || twin.action()!=HOVER && twin.action()!=SWOOP && twin.position().distanceToSqr(position())>13*13;
+            java.util.List<Syrkha> kin=ash()?kin():java.util.List.of();
+            boolean clear=turn(this,kin);
             if(clear && cooldown.getOrDefault(SWOOP,0)==0 && d>=7 && d<40 && Math.abs(Mth.wrapDegrees(yawTo(victim.position())-getYRot()))<35){
                 fullStop();aim=victim.getBoundingBox().getCenter();change(HOVER);return;
             }
@@ -527,10 +539,10 @@ public final class Syrkha extends PathfinderMob implements GeoEntity {
                 // each on its own side of the prey, their master between them: never one through the other
                 Vec3 k=nest==null?facing().scale(-1):Vec3.atBottomCenterOf(nest).subtract(victim.position());
                 k=new Vec3(k.x,0,k.z);k=k.lengthSqr()<1?facing().scale(-1):k.normalize();
-                Vec3 side=k.yRot((float)(turnSign*(1.2+.5*Math.sin(airborne*.031)))).scale(16);
-                goal=victim.position().add(side).add(0,9+2*Math.sin(airborne*.05+turnSign),0);
-                if(twin!=null) {
-                    Vec3 off=position().subtract(twin.position());
+                Vec3 side=k.yRot((float)(turnSign*(rank==0?1.2+.5*Math.sin(airborne*.031):2.35+.4*Math.sin(airborne*.027)))).scale(16+8*rank);
+                goal=victim.position().add(side).add(0,9+7*rank+2*Math.sin(airborne*.05+turnSign),0);
+                for(Syrkha other:kin) {
+                    Vec3 off=position().subtract(other.position());
                     if(off.lengthSqr()<15*15)goal=goal.add(off.lengthSqr()<.01?side:off.normalize().scale(9));
                 }
                 airStep(goal,1.05,.16);

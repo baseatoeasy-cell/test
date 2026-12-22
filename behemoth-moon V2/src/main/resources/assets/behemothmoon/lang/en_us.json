@@ -3530,5 +3530,11 @@
   "subtitles.behemothmoon.creature.khar_zuul.fin": "The world gives way",
   "subtitles.behemothmoon.creature.khar_zuul.rugit": "Khar'Zuul roars",
   "subtitles.behemothmoon.creature.khar_zuul.bride": "A brace of the heart breaks",
-  "subtitles.behemothmoon.creature.khar_zuul.souffle": "Something immense takes off"
+  "subtitles.behemothmoon.creature.khar_zuul.souffle": "Something immense takes off",
+  "dialogue.behemothmoon.khar_zuul.marteau": "With this, I broke my world.",
+  "subtitles.behemothmoon.creature.khar_zuul.marteau_monte": "The hole pours into the hammer",
+  "subtitles.behemothmoon.creature.khar_zuul.marteau": "The ground of the arena gives way",
+  "subtitles.behemothmoon.creature.khar_zuul.marteau_naissance": "Stones lock into a hammer",
+  "death.attack.behemothmoon.marteau_de_khar_zuul": "%1$s did not survive %2$s's hammer",
+  "death.attack.behemothmoon.marteau_de_khar_zuul.player": "%1$s did not survive %2$s's hammer"
 }

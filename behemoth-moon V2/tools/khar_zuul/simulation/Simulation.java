@@ -3,7 +3,8 @@ import java.util.*;
 
 /** Thousands of fights between his mind and players of every kind, on a flat ring, without the game. */
 public class Simulation {
-    static final double[] DUREE = {2.79, 3.67, 3.54, 3.29, 2.75, 4.0, 3.17, 3.71, 3.88, 6.2, 6.5, 3.25, 3.0, 2.29, 2.62, 5.79, 3.33, 3.33, 5.54, 6.7, 4.5, 7.21, 8.58};
+    static final double[] DUREE = {2.79, 3.67, 3.54, 3.29, 2.75, 4.0, 3.17, 3.71, 3.88, 6.2, 6.5, 3.25, 3.0, 2.29, 2.62, 5.79, 8.25, 3.33, 3.33, 5.54, 6.7, 4.5, 7.21, 8.58};
+    static final int[] MARTEAUX = new int[4], APPELS = new int[4];
     enum Joueur { MELEE, ARCHER, TOURNEUR, BUVEUR, BOUCLIER, CACHE, FUYARD, ESQUIVE_GAUCHE, TRIO }
 
     public static void main(String[] x) {
@@ -27,6 +28,7 @@ public class Simulation {
                         coups[0] / total[0] * 60, 100.0 * touches[0] / coups[0], doubles[0], 100 * hors[0] / coups[0], pire[0], fige[0]);
             }
         }
+        System.out.println("par combat, marteau en phases 4 5 6 : " + Arrays.toString(Arrays.stream(MARTEAUX).skip(1).mapToDouble(v -> v / (double) (n * Joueur.values().length)).toArray()) + "  appels des wyvernes : " + Arrays.toString(Arrays.stream(APPELS).skip(1).mapToDouble(v -> v / (double) (n * Joueur.values().length)).toArray()));
     }
 
     static void combat(int vie, Joueur j, Random r, int[] compte, double[] pire, double[] tenu, double[] total, double[] hors, int[] doubles, int[] coups, int[] touches, int[] fige) {
@@ -46,7 +48,7 @@ public class Simulation {
             }
             morts = t < finMorts ? 4 : 0;
             ombres = t < finOmbres ? 2 : 0;
-            ailes = t < finAiles ? 2 : 0;
+            ailes = t < finAiles ? Cerveau.ailes(phase) : 0;
             // the player
             double dx = px - bx, dz = pz - bz, d = Math.hypot(dx, dz), wx = 0, wz = 0;
             boolean soigne = j == Joueur.BUVEUR && t % 160 < 32, bouclier = j == Joueur.BOUCLIER && t % 60 < 45, tire = j == Joueur.ARCHER, visible = j != Joueur.CACHE || t % 400 < 120;
@@ -84,7 +86,7 @@ public class Simulation {
                 if (n.fige) dernierFige = t;
                 if (d < n.min - 3.01 || d > n.max + 1.51) hors[0]++;
                 pire[0] = Math.max(pire[0], (t - dernierCoup) / 20.0);
-                c.lance(n, t, phase); a = n; prec = n.mecanique() ? prec : n; debut = t; juge = false; fin = t + (int) (DUREE[n.ordinal()] * 20 / (1 + Deroule.BONUS[phase - 1])); compte[n.ordinal()]++; coups[0]++;
+                c.lance(n, t, phase); a = n; prec = n.mecanique() ? prec : n; debut = t; juge = false; fin = t + (int) (DUREE[n.ordinal()] * 20 / n.rythme(1 + Deroule.BONUS[phase - 1])); if (n == Attaque.MARTEAU) MARTEAUX[phase]++; if (n == Attaque.AILES) APPELS[phase]++; compte[n.ordinal()]++; coups[0]++;
                 if (n == Attaque.RELEVE) finMorts = fin + 500;
                 if (n == Attaque.OMBRES) finOmbres = fin + 600;
                 if (n == Attaque.AILES) finAiles = fin + 900;

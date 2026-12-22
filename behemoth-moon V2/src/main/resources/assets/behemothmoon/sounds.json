@@ -7583,5 +7583,35 @@
   },
   "creature.khar_zuul.muet": {
     "sounds": []
+  },
+  "creature.khar_zuul.marteau": {
+    "subtitle": "subtitles.behemothmoon.creature.khar_zuul.marteau",
+    "sounds": [
+      {
+        "name": "behemothmoon:khar_zuul/marteau",
+        "volume": 1.0,
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "creature.khar_zuul.marteau_monte": {
+    "subtitle": "subtitles.behemothmoon.creature.khar_zuul.marteau_monte",
+    "sounds": [
+      {
+        "name": "behemothmoon:khar_zuul/marteau_monte",
+        "volume": 1.0,
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "creature.khar_zuul.marteau_naissance": {
+    "subtitle": "subtitles.behemothmoon.creature.khar_zuul.marteau_naissance",
+    "sounds": [
+      {
+        "name": "behemothmoon:khar_zuul/marteau_naissance",
+        "volume": 1.0,
+        "attenuation_distance": 64
+      }
+    ]
   }
 }

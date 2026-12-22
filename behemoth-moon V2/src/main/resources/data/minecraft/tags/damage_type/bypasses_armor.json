@@ -1,4 +1,7 @@
 {
   "replace": false,
-  "values": ["behemothmoon:astral_bolt"]
+  "values": [
+    "behemothmoon:astral_bolt",
+    "behemothmoon:marteau_de_khar_zuul"
+  ]
 }

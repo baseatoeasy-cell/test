@@ -23,6 +23,7 @@ public enum Attaque {
     CLAQUE(2, 1, "claque", 1.05, 0.0, 20.0, 8, false),
     METEORITES(2, 1, "meteorites", 1.25, 0.0, 64.0, 17, false),
     PIQUE(2, 1, "pique", 2.69, 7.0, 50.0, 24, false),
+    MARTEAU(2, 1, "marteau", 4.52, 0.0, 64.0, 600, false),
     FOUDRE(2, 2, "foudre", 1.10, 0.0, 64.0, 13, false),
     PORTAILS(2, 2, "portails", 1.30, 13.0, 64.0, 12, false),
     LAME(2, 2, "lame", 3.12, 6.0, 48.0, 26, false),
@@ -55,11 +56,15 @@ public enum Attaque {
 
     /** Called by the fight itself (entry of a phase, clock), not drawn among the others. */
     public boolean mecanique() {
-        return this == RELEVE || this == OMBRES || this == ONDE || this == AILES || this == ANEANTISSEMENT;
+        return this == RELEVE || this == OMBRES || this == ONDE || this == AILES || this == MARTEAU || this == ANEANTISSEMENT;
     }
 
     /** No warning is ever shorter than half a second, whatever his speed. */
     public double rythme(double voulu) {
+        if (this == MARTEAU) {
+            // nobody escapes it: the time to get one's life back never gets shorter
+            return 1;
+        }
         return Math.min(voulu, impact / 0.5);
     }
 }
