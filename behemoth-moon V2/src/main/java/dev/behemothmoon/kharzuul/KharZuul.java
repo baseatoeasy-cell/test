@@ -238,7 +238,39 @@ public final class KharZuul extends BehemoonCreature {
         }
     }
 
-    void provoquer(Player p) {
+    /** For the pictures taken by the build machine: he holds this clip and thinks of nothing. */
+    private boolean mannequin;
+
+    public void poser(int variante, String clip) {
+        mannequin = true;
+        if (variant() != variante) {
+            setVariant(variante);
+        }
+        entityData.set(RYTHME, 1.0F);
+        play(PRE + clip, false);
+    }
+
+    /** For the pictures too: straight to a phase, or to one attack. */
+    public void sauter(int vie, int phase) {
+        mannequin = false;
+        deroule.restaure(vie, phase, 0);
+        setVariant(vie == 1 ? 0 : 2);
+        applySpeciesAttributes();
+        boolean e = eveille;
+        eveille = false;
+        setHealth((float) (getMaxHealth() * (phase == 1 ? 1 : Deroule.SEUILS[phase - 2])));
+        eveille = e;
+    }
+
+    public void ordonner(String attaque) {
+        if (level() instanceof ServerLevel w && cible() != null) {
+            scene = "";
+            effets.clear();
+            lancer(w, Attaque.valueOf(attaque), cible());
+        }
+    }
+
+    public void provoquer(Player p) {
         eveille = false;
         if (level() instanceof ServerLevel w) {
             recenser(w);
@@ -466,7 +498,7 @@ public final class KharZuul extends BehemoonCreature {
 
     @Override
     protected void updateClip() {
-        if (!(level() instanceof ServerLevel w) || !isAlive()) {
+        if (!(level() instanceof ServerLevel w) || !isAlive() || mannequin) {
             return;
         }
         if (!eveille) {
@@ -493,7 +525,7 @@ public final class KharZuul extends BehemoonCreature {
         aura(w);
         lien(w);
         suivreOmbres(w);
-        if (action == null && scene.isEmpty() || action != null && !hors()) {
+        if (scene.isEmpty() && !enLAir()) {
             if (deroule.franchit(getHealth() / getMaxHealth()) && deroule.plancher() > 0 || deroule.vie() == 1 && deroule.phase() == 3 && getHealth() <= 1.01F) {
                 passage(w);
                 return;
@@ -506,6 +538,20 @@ public final class KharZuul extends BehemoonCreature {
         } else {
             decider(w);
         }
+    }
+
+    /** In the middle of a leap, or hanging above the arena: the change of phase waits until he is down. */
+    private boolean enLAir() {
+        if (action == null) {
+            return false;
+        }
+        return switch (action) {
+            case SAUT, PIQUE -> temps > 0.7 && temps < action.impact + 0.25;
+            case RAYON -> temps > 0.5 && temps < 6.6;
+            case ANEANTISSEMENT -> temps > 0.5 && temps < 7.4;
+            case DEDOUBLEMENT -> temps > 0.3 && temps < 3.7;
+            default -> false;
+        };
     }
 
     private void viserQui() {

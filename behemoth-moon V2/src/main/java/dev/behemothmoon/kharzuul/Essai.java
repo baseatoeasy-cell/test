@@ -184,6 +184,11 @@ public final class Essai {
             bouger(b, PROFILS[(t / 500 + 3) % PROFILS.length], 77);
         }
         String etat = roi.etat();
+        // one fist out of two finds nobody: it must stay in the ground, and open his heart
+        if (etat.contains("POING") && COMPTE.getOrDefault("attaque POING", 0) % 2 == 0) {
+            Vec3 f = Vec3.directionFromRotation(0, roi.getYRot());
+            a.setPos(roi.getX() + f.z * 8, Y + 1, roi.getZ() - f.x * 8);
+        }
         if (t % 10 == 0) {
             // about eight points of health a second; a burst on one charge out of two
             boolean fort = etat.endsWith("ONDE") && COMPTE.getOrDefault("attaque ONDE", 0) % 2 == 1;
