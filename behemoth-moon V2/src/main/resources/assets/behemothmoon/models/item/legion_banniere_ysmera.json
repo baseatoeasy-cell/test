@@ -1,0 +1,282 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "behemothmoon:block/legion/ysmera1",
+    "bois": "behemothmoon:block/legion/bois",
+    "or": "behemothmoon:block/legion/or",
+    "ysmera0": "behemothmoon:block/legion/ysmera0",
+    "ysmera1": "behemothmoon:block/legion/ysmera1"
+  },
+  "elements": [
+    {
+      "from": [
+        4.5,
+        0.0,
+        4.5
+      ],
+      "to": [
+        11.5,
+        8.0,
+        4.73
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ysmera1",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#ysmera1",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4.5,
+        8.0,
+        4.5
+      ],
+      "to": [
+        11.5,
+        15.0,
+        4.73
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ysmera0",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#ysmera0",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4.0,
+        14.85,
+        4.05
+      ],
+      "to": [
+        12.0,
+        15.7,
+        5.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bois",
+          "uv": [
+            0.0,
+            0.6,
+            16.0,
+            2.3
+          ]
+        },
+        "south": {
+          "texture": "#bois",
+          "uv": [
+            0.0,
+            0.6,
+            16.0,
+            2.3
+          ]
+        },
+        "up": {
+          "texture": "#bois",
+          "uv": [
+            0.0,
+            0.1,
+            16.0,
+            2.0
+          ]
+        },
+        "down": {
+          "texture": "#bois",
+          "uv": [
+            0.0,
+            14.0,
+            16.0,
+            15.9
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4.0,
+        14.69,
+        4.0
+      ],
+      "to": [
+        5.0,
+        15.89,
+        5.22
+      ],
+      "faces": {
+        "north": {
+          "texture": "#or",
+          "uv": [
+            14.0,
+            0.22,
+            16.0,
+            2.62
+          ]
+        },
+        "south": {
+          "texture": "#or",
+          "uv": [
+            0.0,
+            0.22,
+            2.0,
+            2.62
+          ]
+        },
+        "east": {
+          "texture": "#or",
+          "uv": [
+            13.56,
+            0.22,
+            16.0,
+            2.62
+          ]
+        },
+        "west": {
+          "texture": "#or",
+          "uv": [
+            0.0,
+            0.22,
+            2.44,
+            2.62
+          ]
+        },
+        "up": {
+          "texture": "#or",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            2.44
+          ]
+        },
+        "down": {
+          "texture": "#or",
+          "uv": [
+            0.0,
+            13.56,
+            2.0,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        11.0,
+        14.69,
+        4.0
+      ],
+      "to": [
+        12.0,
+        15.89,
+        5.22
+      ],
+      "faces": {
+        "north": {
+          "texture": "#or",
+          "uv": [
+            0.0,
+            0.22,
+            2.0,
+            2.62
+          ]
+        },
+        "south": {
+          "texture": "#or",
+          "uv": [
+            14.0,
+            0.22,
+            16.0,
+            2.62
+          ]
+        },
+        "east": {
+          "texture": "#or",
+          "uv": [
+            13.56,
+            0.22,
+            16.0,
+            2.62
+          ]
+        },
+        "west": {
+          "texture": "#or",
+          "uv": [
+            0.0,
+            0.22,
+            2.44,
+            2.62
+          ]
+        },
+        "up": {
+          "texture": "#or",
+          "uv": [
+            14.0,
+            0.0,
+            16.0,
+            2.44
+          ]
+        },
+        "down": {
+          "texture": "#or",
+          "uv": [
+            14.0,
+            13.56,
+            16.0,
+            16.0
+          ]
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        16,
+        200,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.85,
+        0.85,
+        0.85
+      ]
+    }
+  }
+}

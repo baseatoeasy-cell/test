@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "GCG",
+    "GRG",
+    "BBB"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "C": {
+      "item": "behemothmoon:scarlet_crystal"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "B": {
+      "item": "behemothmoon:legion_rempart"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:legion_fanal",
+    "count": 1
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "JJJ",
+    "A A",
+    "P P"
+  ],
+  "key": {
+    "J": {
+      "item": "behemothmoon:jade_planks"
+    },
+    "A": {
+      "item": "minecraft:gold_nugget"
+    },
+    "P": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:val_table",
+    "count": 2
+  }
+}

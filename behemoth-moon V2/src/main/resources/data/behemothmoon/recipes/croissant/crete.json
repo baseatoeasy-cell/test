@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " A ",
+    "A C",
+    " BA"
+  ],
+  "key": {
+    "A": {
+      "item": "behemothmoon:lunar_silver_nugget"
+    },
+    "B": {
+      "item": "behemothmoon:crescent_planks"
+    },
+    "C": {
+      "item": "behemothmoon:crescent_crystal"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:croissant_crete",
+    "count": 1
+  }
+}

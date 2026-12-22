@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "behemothmoon:block/legion/gamelle"
+    },
+    "facing=west": {
+      "model": "behemothmoon:block/legion/gamelle",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "behemothmoon:block/legion/gamelle",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "behemothmoon:block/legion/gamelle",
+      "y": 270
+    }
+  }
+}

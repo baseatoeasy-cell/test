@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "S",
+    "B",
+    "B"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:string"
+    },
+    "B": {
+      "item": "behemothmoon:crescent_log"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:croissant_piquet",
+    "count": 4
+  }
+}

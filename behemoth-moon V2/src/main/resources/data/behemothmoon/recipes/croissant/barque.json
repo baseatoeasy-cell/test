@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " E ",
+    " D ",
+    "BBB"
+  ],
+  "key": {
+    "E": {
+      "item": "minecraft:white_wool"
+    },
+    "D": {
+      "item": "minecraft:stick"
+    },
+    "B": {
+      "item": "behemothmoon:croissant_quai_dalle"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:croissant_barque",
+    "count": 1
+  }
+}

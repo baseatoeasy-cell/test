@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=south,raccord=0": {
+      "model": "behemothmoon:block/croissant/toile_nuit"
+    },
+    "facing=west,raccord=0": {
+      "model": "behemothmoon:block/croissant/toile_nuit",
+      "y": 90
+    },
+    "facing=north,raccord=0": {
+      "model": "behemothmoon:block/croissant/toile_nuit",
+      "y": 180
+    },
+    "facing=east,raccord=0": {
+      "model": "behemothmoon:block/croissant/toile_nuit",
+      "y": 270
+    },
+    "facing=south,raccord=1": {
+      "model": "behemothmoon:block/croissant/toile_nuit_1"
+    },
+    "facing=west,raccord=1": {
+      "model": "behemothmoon:block/croissant/toile_nuit_1",
+      "y": 90
+    },
+    "facing=north,raccord=1": {
+      "model": "behemothmoon:block/croissant/toile_nuit_1",
+      "y": 180
+    },
+    "facing=east,raccord=1": {
+      "model": "behemothmoon:block/croissant/toile_nuit_1",
+      "y": 270
+    },
+    "facing=south,raccord=2": {
+      "model": "behemothmoon:block/croissant/toile_nuit_2"
+    },
+    "facing=west,raccord=2": {
+      "model": "behemothmoon:block/croissant/toile_nuit_2",
+      "y": 90
+    },
+    "facing=north,raccord=2": {
+      "model": "behemothmoon:block/croissant/toile_nuit_2",
+      "y": 180
+    },
+    "facing=east,raccord=2": {
+      "model": "behemothmoon:block/croissant/toile_nuit_2",
+      "y": 270
+    },
+    "facing=south,raccord=3": {
+      "model": "behemothmoon:block/croissant/toile_nuit_3"
+    },
+    "facing=west,raccord=3": {
+      "model": "behemothmoon:block/croissant/toile_nuit_3",
+      "y": 90
+    },
+    "facing=north,raccord=3": {
+      "model": "behemothmoon:block/croissant/toile_nuit_3",
+      "y": 180
+    },
+    "facing=east,raccord=3": {
+      "model": "behemothmoon:block/croissant/toile_nuit_3",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "GGG"
+  ],
+  "key": {
+    "G": {
+      "item": "behemothmoon:croissant_gres"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:croissant_gres_dalle",
+    "count": 6
+  }
+}

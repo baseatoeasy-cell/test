@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "J ",
+    "JW",
+    "P "
+  ],
+  "key": {
+    "J": {
+      "item": "behemothmoon:jade_planks"
+    },
+    "W": {
+      "item": "minecraft:cyan_wool"
+    },
+    "P": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:val_chaise",
+    "count": 1
+  }
+}

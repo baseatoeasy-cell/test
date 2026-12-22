@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " A ",
+    "BLB",
+    " B "
+  ],
+  "key": {
+    "A": {
+      "item": "behemothmoon:lunar_silver_nugget"
+    },
+    "B": {
+      "item": "behemothmoon:crescent_planks"
+    },
+    "L": {
+      "item": "minecraft:lantern"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:croissant_lanterne",
+    "count": 2
+  }
+}

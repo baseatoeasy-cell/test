@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "FFF",
+    "MDM",
+    "P P"
+  ],
+  "key": {
+    "F": {
+      "item": "minecraft:paper"
+    },
+    "M": {
+      "item": "behemothmoon:legion_bordage"
+    },
+    "D": {
+      "item": "minecraft:compass"
+    },
+    "P": {
+      "item": "behemothmoon:charred_planks"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:legion_carte",
+    "count": 1
+  }
+}

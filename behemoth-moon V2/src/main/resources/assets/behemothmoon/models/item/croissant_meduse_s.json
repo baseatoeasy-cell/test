@@ -1,0 +1,22 @@
+{
+  "parent": "behemothmoon:block/croissant/meduse_s",
+  "display": {
+    "gui": {
+      "rotation": [
+        23,
+        211,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.69,
+        0.69,
+        0.69
+      ]
+    }
+  }
+}

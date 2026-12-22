@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "TSM"
+  ],
+  "key": {
+    "T": {
+      "item": "behemothmoon:croissant_toile_nuit"
+    },
+    "S": {
+      "item": "minecraft:string"
+    },
+    "M": {
+      "item": "behemothmoon:croissant_toile_marche"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:croissant_voiles",
+    "count": 1
+  }
+}

@@ -1,0 +1,217 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:solid",
+  "textures": {
+    "particle": "behemothmoon:block/legion/bois",
+    "bois": "behemothmoon:block/legion/bois",
+    "bronze": "behemothmoon:block/legion/bronze"
+  },
+  "elements": [
+    {
+      "from": [
+        4.0,
+        0.0,
+        4.0
+      ],
+      "to": [
+        12.0,
+        16.0,
+        12.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bois",
+          "uv": [
+            4.0,
+            0.0,
+            12.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#bois",
+          "uv": [
+            4.0,
+            0.0,
+            12.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#bois",
+          "uv": [
+            4.0,
+            0.0,
+            12.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#bois",
+          "uv": [
+            4.0,
+            0.0,
+            12.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#bois",
+          "uv": [
+            4.0,
+            4.0,
+            12.0,
+            12.0
+          ],
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#bois",
+          "uv": [
+            4.0,
+            4.0,
+            12.0,
+            12.0
+          ],
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [
+        3.5,
+        2.0,
+        3.5
+      ],
+      "to": [
+        12.5,
+        3.32,
+        12.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bronze",
+          "uv": [
+            3.5,
+            12.68,
+            12.5,
+            14.0
+          ]
+        },
+        "south": {
+          "texture": "#bronze",
+          "uv": [
+            3.5,
+            12.68,
+            12.5,
+            14.0
+          ]
+        },
+        "east": {
+          "texture": "#bronze",
+          "uv": [
+            3.5,
+            12.68,
+            12.5,
+            14.0
+          ]
+        },
+        "west": {
+          "texture": "#bronze",
+          "uv": [
+            3.5,
+            12.68,
+            12.5,
+            14.0
+          ]
+        },
+        "up": {
+          "texture": "#bronze",
+          "uv": [
+            3.5,
+            3.5,
+            12.5,
+            12.5
+          ]
+        },
+        "down": {
+          "texture": "#bronze",
+          "uv": [
+            3.5,
+            3.5,
+            12.5,
+            12.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        3.5,
+        12.0,
+        3.5
+      ],
+      "to": [
+        12.5,
+        13.32,
+        12.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bronze",
+          "uv": [
+            3.5,
+            2.68,
+            12.5,
+            4.0
+          ]
+        },
+        "south": {
+          "texture": "#bronze",
+          "uv": [
+            3.5,
+            2.68,
+            12.5,
+            4.0
+          ]
+        },
+        "east": {
+          "texture": "#bronze",
+          "uv": [
+            3.5,
+            2.68,
+            12.5,
+            4.0
+          ]
+        },
+        "west": {
+          "texture": "#bronze",
+          "uv": [
+            3.5,
+            2.68,
+            12.5,
+            4.0
+          ]
+        },
+        "up": {
+          "texture": "#bronze",
+          "uv": [
+            3.5,
+            3.5,
+            12.5,
+            12.5
+          ]
+        },
+        "down": {
+          "texture": "#bronze",
+          "uv": [
+            3.5,
+            3.5,
+            12.5,
+            12.5
+          ]
+        }
+      }
+    }
+  ]
+}

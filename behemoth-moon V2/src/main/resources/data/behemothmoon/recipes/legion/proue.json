@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " I ",
+    "MAM",
+    " M "
+  ],
+  "key": {
+    "I": {
+      "item": "behemothmoon:sanguinite_ingot"
+    },
+    "M": {
+      "item": "behemothmoon:legion_bordage"
+    },
+    "A": {
+      "item": "behemothmoon:sanguinite_nugget"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:legion_proue",
+    "count": 1
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SSS",
+    "BTB",
+    "SSS"
+  ],
+  "key": {
+    "B": {
+      "item": "behemothmoon:crescent_planks"
+    },
+    "S": {
+      "item": "minecraft:string"
+    },
+    "T": {
+      "item": "behemothmoon:croissant_toile_marche"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:croissant_fardeaux",
+    "count": 2
+  }
+}

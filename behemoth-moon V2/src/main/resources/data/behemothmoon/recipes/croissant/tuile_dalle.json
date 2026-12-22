@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "GGG"
+  ],
+  "key": {
+    "G": {
+      "item": "behemothmoon:croissant_tuile"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:croissant_tuile_dalle",
+    "count": 6
+  }
+}

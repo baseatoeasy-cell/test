@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "behemothmoon:val_bassin"
+  },
+  "result": "behemothmoon:val_rive",
+  "count": 1
+}

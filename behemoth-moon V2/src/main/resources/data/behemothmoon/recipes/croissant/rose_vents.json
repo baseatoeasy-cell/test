@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " A ",
+    "AGA",
+    " A "
+  ],
+  "key": {
+    "A": {
+      "item": "behemothmoon:lunar_silver_nugget"
+    },
+    "G": {
+      "item": "behemothmoon:croissant_gres"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:croissant_rose_vents",
+    "count": 2
+  }
+}

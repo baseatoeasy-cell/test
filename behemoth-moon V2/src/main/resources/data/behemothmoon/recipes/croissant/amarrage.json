@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SHS",
+    " B "
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:string"
+    },
+    "H": {
+      "item": "behemothmoon:croissant_hauban"
+    },
+    "B": {
+      "item": "behemothmoon:crescent_planks"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:croissant_amarrage",
+    "count": 1
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "L",
+    "A",
+    "L"
+  ],
+  "key": {
+    "L": {
+      "item": "behemothmoon:charred_log"
+    },
+    "A": {
+      "item": "behemothmoon:sanguinite_nugget"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:legion_mat",
+    "count": 3
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=south,lit=false": {
+      "model": "behemothmoon:block/legion/registre"
+    },
+    "facing=west,lit=false": {
+      "model": "behemothmoon:block/legion/registre",
+      "y": 90
+    },
+    "facing=north,lit=false": {
+      "model": "behemothmoon:block/legion/registre",
+      "y": 180
+    },
+    "facing=east,lit=false": {
+      "model": "behemothmoon:block/legion/registre",
+      "y": 270
+    },
+    "facing=south,lit=true": {
+      "model": "behemothmoon:block/legion/registre_ouvert"
+    },
+    "facing=west,lit=true": {
+      "model": "behemothmoon:block/legion/registre_ouvert",
+      "y": 90
+    },
+    "facing=north,lit=true": {
+      "model": "behemothmoon:block/legion/registre_ouvert",
+      "y": 180
+    },
+    "facing=east,lit=true": {
+      "model": "behemothmoon:block/legion/registre_ouvert",
+      "y": 270
+    }
+  }
+}

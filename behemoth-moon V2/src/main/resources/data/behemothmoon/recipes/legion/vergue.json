@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "DLD"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:stick"
+    },
+    "L": {
+      "item": "behemothmoon:charred_log"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:legion_vergue",
+    "count": 4
+  }
+}

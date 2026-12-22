@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "behemothmoon:croissant_gres"
+  },
+  "result": "behemothmoon:croissant_arc",
+  "count": 1
+}

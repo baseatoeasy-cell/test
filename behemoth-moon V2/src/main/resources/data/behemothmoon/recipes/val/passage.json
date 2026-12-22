@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "TT"
+  ],
+  "key": {
+    "T": {
+      "item": "behemothmoon:val_tapis_ilun"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:val_passage",
+    "count": 2
+  }
+}

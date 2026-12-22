@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "DDD",
+    "TAT",
+    "T T"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:stick"
+    },
+    "T": {
+      "item": "behemothmoon:croissant_toile_nuit"
+    },
+    "A": {
+      "item": "behemothmoon:lunar_silver_nugget"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:croissant_rideau",
+    "count": 1
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "behemothmoon:val_brique"
+  },
+  "result": "behemothmoon:val_brique_escalier",
+  "count": 1
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "DD",
+    "BB"
+  ],
+  "key": {
+    "D": {
+      "item": "behemothmoon:scarlet_ash"
+    },
+    "B": {
+      "item": "behemothmoon:legion_rempart"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:legion_tuile",
+    "count": 4
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "OO",
+    "BB"
+  ],
+  "key": {
+    "O": {
+      "item": "behemothmoon:gobie_des_greves_cru"
+    },
+    "B": {
+      "item": "behemothmoon:croissant_quai_dalle"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:croissant_poissons",
+    "count": 2
+  }
+}

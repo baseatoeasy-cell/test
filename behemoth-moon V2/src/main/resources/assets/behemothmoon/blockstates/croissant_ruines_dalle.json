@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "behemothmoon:block/croissant/ruines_dalle"
+    },
+    "type=top": {
+      "model": "behemothmoon:block/croissant/ruines_dalle_haut"
+    },
+    "type=double": {
+      "model": "behemothmoon:block/croissant/ruines"
+    }
+  }
+}

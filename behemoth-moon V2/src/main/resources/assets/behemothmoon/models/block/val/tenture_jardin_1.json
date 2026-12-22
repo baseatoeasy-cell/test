@@ -1,0 +1,254 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "behemothmoon:block/val/fanion_jardin_bas",
+    "brun": "behemothmoon:block/val/brun",
+    "champagne": "behemothmoon:block/val/champagne",
+    "fanion_jardin_haut": "behemothmoon:block/val/fanion_jardin_haut"
+  },
+  "elements": [
+    {
+      "from": [
+        1.0,
+        0.0,
+        1.0
+      ],
+      "to": [
+        15.0,
+        14.0,
+        1.44
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fanion_jardin_haut",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#fanion_jardin_haut",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0.1,
+        14.0,
+        0.12
+      ],
+      "to": [
+        15.9,
+        15.38,
+        2.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#brun",
+          "uv": [
+            0.1,
+            0.62,
+            15.9,
+            2.0
+          ]
+        },
+        "south": {
+          "texture": "#brun",
+          "uv": [
+            0.1,
+            0.62,
+            15.9,
+            2.0
+          ]
+        },
+        "east": {
+          "texture": "#brun",
+          "uv": [
+            14.0,
+            0.62,
+            15.88,
+            2.0
+          ]
+        },
+        "west": {
+          "texture": "#brun",
+          "uv": [
+            0.12,
+            0.62,
+            2.0,
+            2.0
+          ]
+        },
+        "up": {
+          "texture": "#brun",
+          "uv": [
+            0.1,
+            0.12,
+            15.9,
+            2.0
+          ]
+        },
+        "down": {
+          "texture": "#brun",
+          "uv": [
+            0.1,
+            14.0,
+            15.9,
+            15.88
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0.0,
+        13.52,
+        0.0
+      ],
+      "to": [
+        2.0,
+        16.0,
+        2.52
+      ],
+      "faces": {
+        "north": {
+          "texture": "#champagne",
+          "uv": [
+            14.0,
+            0.0,
+            16.0,
+            2.48
+          ],
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#champagne",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            2.48
+          ]
+        },
+        "east": {
+          "texture": "#champagne",
+          "uv": [
+            13.48,
+            0.0,
+            16.0,
+            2.48
+          ]
+        },
+        "west": {
+          "texture": "#champagne",
+          "uv": [
+            0.0,
+            0.0,
+            2.52,
+            2.48
+          ],
+          "cullface": "west"
+        },
+        "up": {
+          "texture": "#champagne",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            2.52
+          ],
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#champagne",
+          "uv": [
+            0.0,
+            13.48,
+            2.0,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        14.0,
+        13.52,
+        0.0
+      ],
+      "to": [
+        16.0,
+        16.0,
+        2.52
+      ],
+      "faces": {
+        "north": {
+          "texture": "#champagne",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            2.48
+          ],
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#champagne",
+          "uv": [
+            14.0,
+            0.0,
+            16.0,
+            2.48
+          ]
+        },
+        "east": {
+          "texture": "#champagne",
+          "uv": [
+            13.48,
+            0.0,
+            16.0,
+            2.48
+          ],
+          "cullface": "east"
+        },
+        "west": {
+          "texture": "#champagne",
+          "uv": [
+            0.0,
+            0.0,
+            2.52,
+            2.48
+          ]
+        },
+        "up": {
+          "texture": "#champagne",
+          "uv": [
+            14.0,
+            0.0,
+            16.0,
+            2.52
+          ],
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#champagne",
+          "uv": [
+            14.0,
+            13.48,
+            16.0,
+            16.0
+          ]
+        }
+      }
+    }
+  ]
+}

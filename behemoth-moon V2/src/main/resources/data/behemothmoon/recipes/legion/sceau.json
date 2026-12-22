@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ACA",
+    "BRB"
+  ],
+  "key": {
+    "A": {
+      "item": "behemothmoon:sanguinite_nugget"
+    },
+    "C": {
+      "item": "behemothmoon:scarlet_crystal"
+    },
+    "B": {
+      "item": "behemothmoon:legion_rempart"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:legion_sceau",
+    "count": 1
+  }
+}

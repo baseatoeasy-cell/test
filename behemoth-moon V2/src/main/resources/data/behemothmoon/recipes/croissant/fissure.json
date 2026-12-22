@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "behemothmoon:croissant_ruines"
+  },
+  "result": "behemothmoon:croissant_fissure",
+  "count": 1
+}

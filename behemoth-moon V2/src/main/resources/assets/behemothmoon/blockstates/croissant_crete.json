@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "behemothmoon:block/croissant/crete"
+    },
+    "facing=west": {
+      "model": "behemothmoon:block/croissant/crete",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "behemothmoon:block/croissant/crete",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "behemothmoon:block/croissant/crete",
+      "y": 270
+    }
+  }
+}

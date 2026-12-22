@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SSS",
+    "LCL"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:string"
+    },
+    "L": {
+      "item": "behemothmoon:croissant_lanterne"
+    },
+    "C": {
+      "item": "behemothmoon:crescent_crystal"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:croissant_guirlande",
+    "count": 6
+  }
+}

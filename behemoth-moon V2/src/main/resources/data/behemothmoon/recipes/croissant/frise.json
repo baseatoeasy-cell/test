@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " C ",
+    "GGG"
+  ],
+  "key": {
+    "C": {
+      "item": "behemothmoon:crescent_crystal"
+    },
+    "G": {
+      "item": "behemothmoon:croissant_ruines"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:croissant_frise",
+    "count": 3
+  }
+}

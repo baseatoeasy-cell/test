@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "DDD",
+    "VEV",
+    "VAV"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:stick"
+    },
+    "V": {
+      "item": "minecraft:red_wool"
+    },
+    "E": {
+      "item": "behemothmoon:sanguinite_ingot"
+    },
+    "A": {
+      "item": "behemothmoon:sanguinite_nugget"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:legion_banniere_chef",
+    "count": 1
+  }
+}

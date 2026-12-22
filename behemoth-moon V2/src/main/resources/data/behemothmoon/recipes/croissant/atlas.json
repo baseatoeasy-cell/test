@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "F F",
+    "FSF",
+    "BBB"
+  ],
+  "key": {
+    "F": {
+      "item": "minecraft:paper"
+    },
+    "S": {
+      "item": "minecraft:string"
+    },
+    "B": {
+      "item": "behemothmoon:crescent_planks"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:croissant_atlas",
+    "count": 2
+  }
+}

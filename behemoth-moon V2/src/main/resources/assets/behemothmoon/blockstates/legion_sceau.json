@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=south,signe=0": {
+      "model": "behemothmoon:block/legion/sceau"
+    },
+    "facing=west,signe=0": {
+      "model": "behemothmoon:block/legion/sceau",
+      "y": 90
+    },
+    "facing=north,signe=0": {
+      "model": "behemothmoon:block/legion/sceau",
+      "y": 180
+    },
+    "facing=east,signe=0": {
+      "model": "behemothmoon:block/legion/sceau",
+      "y": 270
+    },
+    "facing=south,signe=1": {
+      "model": "behemothmoon:block/legion/sceau_1"
+    },
+    "facing=west,signe=1": {
+      "model": "behemothmoon:block/legion/sceau_1",
+      "y": 90
+    },
+    "facing=north,signe=1": {
+      "model": "behemothmoon:block/legion/sceau_1",
+      "y": 180
+    },
+    "facing=east,signe=1": {
+      "model": "behemothmoon:block/legion/sceau_1",
+      "y": 270
+    },
+    "facing=south,signe=2": {
+      "model": "behemothmoon:block/legion/sceau_2"
+    },
+    "facing=west,signe=2": {
+      "model": "behemothmoon:block/legion/sceau_2",
+      "y": 90
+    },
+    "facing=north,signe=2": {
+      "model": "behemothmoon:block/legion/sceau_2",
+      "y": 180
+    },
+    "facing=east,signe=2": {
+      "model": "behemothmoon:block/legion/sceau_2",
+      "y": 270
+    },
+    "facing=south,signe=3": {
+      "model": "behemothmoon:block/legion/sceau_3"
+    },
+    "facing=west,signe=3": {
+      "model": "behemothmoon:block/legion/sceau_3",
+      "y": 90
+    },
+    "facing=north,signe=3": {
+      "model": "behemothmoon:block/legion/sceau_3",
+      "y": 180
+    },
+    "facing=east,signe=3": {
+      "model": "behemothmoon:block/legion/sceau_3",
+      "y": 270
+    }
+  }
+}

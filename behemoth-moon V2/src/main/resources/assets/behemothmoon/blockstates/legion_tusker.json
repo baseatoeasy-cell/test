@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "behemothmoon:block/legion/tusker"
+    },
+    "facing=west": {
+      "model": "behemothmoon:block/legion/tusker",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "behemothmoon:block/legion/tusker",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "behemothmoon:block/legion/tusker",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "top": "behemothmoon:block/legion/tuile",
+    "side": "behemothmoon:block/legion/tuile",
+    "bottom": "behemothmoon:block/legion/tuile"
+  }
+}

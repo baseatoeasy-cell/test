@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "S",
+    "L"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:string"
+    },
+    "L": {
+      "item": "behemothmoon:croissant_lanterne"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:croissant_lanterne_s",
+    "count": 1
+  }
+}

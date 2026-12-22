@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "behemothmoon:val_tuile"
+  },
+  "result": "behemothmoon:val_faitage",
+  "count": 2
+}

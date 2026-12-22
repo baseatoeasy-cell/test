@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "BB",
+    "SS"
+  ],
+  "key": {
+    "B": {
+      "item": "behemothmoon:crescent_planks"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:croissant_quai",
+    "count": 4
+  }
+}

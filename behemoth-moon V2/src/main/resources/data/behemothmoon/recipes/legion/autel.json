@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ISI",
+    "BRB",
+    "BBB"
+  ],
+  "key": {
+    "I": {
+      "item": "behemothmoon:sanguinite_ingot"
+    },
+    "S": {
+      "item": "behemothmoon:legion_sceau"
+    },
+    "B": {
+      "item": "behemothmoon:legion_rempart"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:legion_autel",
+    "count": 1
+  }
+}

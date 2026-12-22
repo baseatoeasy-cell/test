@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " T",
+    "TD"
+  ],
+  "key": {
+    "T": {
+      "item": "behemothmoon:croissant_toile_marche"
+    },
+    "D": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:croissant_pente_marche",
+    "count": 3
+  }
+}

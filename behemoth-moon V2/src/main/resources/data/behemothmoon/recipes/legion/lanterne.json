@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " A ",
+    "ILI",
+    " B "
+  ],
+  "key": {
+    "A": {
+      "item": "behemothmoon:sanguinite_nugget"
+    },
+    "I": {
+      "item": "minecraft:iron_nugget"
+    },
+    "L": {
+      "item": "minecraft:lantern"
+    },
+    "B": {
+      "item": "behemothmoon:legion_rempart"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:legion_lanterne",
+    "count": 2
+  }
+}

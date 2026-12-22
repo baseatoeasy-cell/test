@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "behemothmoon:val_ecaille"
+  },
+  "result": "behemothmoon:val_ecaille_dalle",
+  "count": 2
+}

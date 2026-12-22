@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "top": "behemothmoon:block/legion/rempart",
+    "side": "behemothmoon:block/legion/rempart",
+    "bottom": "behemothmoon:block/legion/rempart"
+  }
+}

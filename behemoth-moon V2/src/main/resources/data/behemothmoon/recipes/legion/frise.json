@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ABA",
+    "BBB"
+  ],
+  "key": {
+    "A": {
+      "item": "behemothmoon:sanguinite_nugget"
+    },
+    "B": {
+      "item": "behemothmoon:legion_rempart"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:legion_frise",
+    "count": 4
+  }
+}

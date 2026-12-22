@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "behemothmoon:block/legion/tapis"
+    },
+    "facing=west": {
+      "model": "behemothmoon:block/legion/tapis",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "behemothmoon:block/legion/tapis",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "behemothmoon:block/legion/tapis",
+      "y": 270
+    }
+  }
+}

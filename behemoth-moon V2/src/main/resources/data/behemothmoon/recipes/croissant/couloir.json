@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "VVV",
+    "NNN"
+  ],
+  "key": {
+    "V": {
+      "item": "minecraft:purple_dye"
+    },
+    "N": {
+      "item": "behemothmoon:croissant_natte"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:croissant_couloir",
+    "count": 4
+  }
+}

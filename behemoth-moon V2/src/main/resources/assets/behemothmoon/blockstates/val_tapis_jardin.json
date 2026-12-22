@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "behemothmoon:block/val/tapis_jardin"
+    },
+    "facing=west": {
+      "model": "behemothmoon:block/val/tapis_jardin",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "behemothmoon:block/val/tapis_jardin",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "behemothmoon:block/val/tapis_jardin",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " A ",
+    "TIT",
+    " B "
+  ],
+  "key": {
+    "A": {
+      "item": "behemothmoon:sanguinite_nugget"
+    },
+    "T": {
+      "item": "minecraft:iron_ingot"
+    },
+    "I": {
+      "item": "behemothmoon:sanguinite_ingot"
+    },
+    "B": {
+      "item": "behemothmoon:legion_rempart"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:legion_sentinelle",
+    "count": 1
+  }
+}

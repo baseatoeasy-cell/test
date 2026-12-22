@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "top": "behemothmoon:block/legion/bordage",
+    "side": "behemothmoon:block/legion/bordage",
+    "bottom": "behemothmoon:block/legion/bordage"
+  }
+}

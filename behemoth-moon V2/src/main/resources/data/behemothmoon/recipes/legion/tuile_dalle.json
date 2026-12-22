@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "behemothmoon:legion_tuile"
+  },
+  "result": "behemothmoon:legion_tuile_dalle",
+  "count": 2
+}

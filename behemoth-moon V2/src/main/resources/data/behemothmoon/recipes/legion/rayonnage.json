@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP",
+    "QQQ",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "behemothmoon:charred_planks"
+    },
+    "Q": {
+      "item": "minecraft:book"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:legion_rayonnage",
+    "count": 1
+  }
+}

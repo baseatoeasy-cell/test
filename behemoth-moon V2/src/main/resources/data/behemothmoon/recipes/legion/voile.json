@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "XXX",
+    "XEX",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "behemothmoon:legion_laize"
+    },
+    "E": {
+      "item": "behemothmoon:legion_banniere_chef"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:legion_voile",
+    "count": 1
+  }
+}

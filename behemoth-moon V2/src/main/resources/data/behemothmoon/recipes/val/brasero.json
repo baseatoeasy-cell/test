@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " T ",
+    "ASA",
+    " P "
+  ],
+  "key": {
+    "T": {
+      "item": "minecraft:soul_torch"
+    },
+    "A": {
+      "item": "minecraft:copper_ingot"
+    },
+    "S": {
+      "item": "behemothmoon:polished_selenite"
+    },
+    "P": {
+      "item": "behemothmoon:val_pierre"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:val_brasero",
+    "count": 1
+  }
+}

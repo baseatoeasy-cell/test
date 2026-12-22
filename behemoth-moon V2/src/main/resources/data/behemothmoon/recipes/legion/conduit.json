@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "BRB",
+    "BAB",
+    "BRB"
+  ],
+  "key": {
+    "B": {
+      "item": "behemothmoon:legion_rempart"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "A": {
+      "item": "behemothmoon:sanguinite_nugget"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:legion_conduit",
+    "count": 4
+  }
+}

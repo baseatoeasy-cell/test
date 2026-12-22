@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "TMT",
+    "M M",
+    "TMT"
+  ],
+  "key": {
+    "T": {
+      "item": "minecraft:iron_nugget"
+    },
+    "M": {
+      "item": "behemothmoon:legion_bordage"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:legion_baril",
+    "count": 2
+  }
+}

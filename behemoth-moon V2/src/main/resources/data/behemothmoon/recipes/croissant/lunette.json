@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "  L",
+    " A ",
+    "D D"
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:spyglass"
+    },
+    "A": {
+      "item": "behemothmoon:lunar_silver_nugget"
+    },
+    "D": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:croissant_lunette",
+    "count": 1
+  }
+}

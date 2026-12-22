@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "HHH",
+    "HAH",
+    "HHH"
+  ],
+  "key": {
+    "H": {
+      "item": "behemothmoon:croissant_hublot"
+    },
+    "A": {
+      "item": "behemothmoon:lunar_silver_ingot"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:croissant_traversee",
+    "count": 1
+  }
+}

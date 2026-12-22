@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "top": "behemothmoon:block/legion/pave",
+    "side": "behemothmoon:block/legion/pave",
+    "bottom": "behemothmoon:block/legion/pave"
+  }
+}

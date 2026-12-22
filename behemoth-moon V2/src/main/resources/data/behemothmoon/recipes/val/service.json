@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "CFC",
+    " J "
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:bowl"
+    },
+    "F": {
+      "item": "minecraft:bread"
+    },
+    "J": {
+      "item": "behemothmoon:jade_planks"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:val_service",
+    "count": 1
+  }
+}

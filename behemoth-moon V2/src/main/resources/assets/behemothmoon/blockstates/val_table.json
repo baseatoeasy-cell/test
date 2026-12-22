@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "behemothmoon:block/val/table"
+    },
+    "facing=west": {
+      "model": "behemothmoon:block/val/table",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "behemothmoon:block/val/table",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "behemothmoon:block/val/table",
+      "y": 270
+    }
+  }
+}

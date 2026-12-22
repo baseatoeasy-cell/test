@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "QQQ",
+    "D D"
+  ],
+  "key": {
+    "Q": {
+      "item": "behemothmoon:croissant_quai_dalle"
+    },
+    "D": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:croissant_banc",
+    "count": 3
+  }
+}

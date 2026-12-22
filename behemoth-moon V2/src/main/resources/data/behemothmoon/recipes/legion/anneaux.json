@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "HIH",
+    " I "
+  ],
+  "key": {
+    "H": {
+      "item": "minecraft:chain"
+    },
+    "I": {
+      "item": "minecraft:iron_nugget"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:legion_anneaux",
+    "count": 2
+  }
+}

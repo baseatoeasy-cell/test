@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "VVV",
+    "VAV",
+    "VVV"
+  ],
+  "key": {
+    "V": {
+      "item": "behemothmoon:val_ogive"
+    },
+    "A": {
+      "item": "minecraft:gold_ingot"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:val_oculus",
+    "count": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "behemothmoon:block/legion/anneaux"
+    },
+    "facing=west": {
+      "model": "behemothmoon:block/legion/anneaux",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "behemothmoon:block/legion/anneaux",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "behemothmoon:block/legion/anneaux",
+      "y": 270
+    }
+  }
+}

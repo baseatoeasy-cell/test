@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "JJJ",
+    "WDW",
+    "WWW"
+  ],
+  "key": {
+    "W": {
+      "item": "minecraft:green_wool"
+    },
+    "D": {
+      "item": "minecraft:gold_nugget"
+    },
+    "J": {
+      "item": "behemothmoon:jade_planks"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:val_tenture_jardin",
+    "count": 2
+  }
+}

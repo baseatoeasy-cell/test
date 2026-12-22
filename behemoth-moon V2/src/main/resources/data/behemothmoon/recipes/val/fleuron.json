@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " G ",
+    " A ",
+    " T "
+  ],
+  "key": {
+    "G": {
+      "item": "behemothmoon:polished_selenite"
+    },
+    "A": {
+      "item": "minecraft:gold_nugget"
+    },
+    "T": {
+      "item": "behemothmoon:val_ecaille"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:val_fleuron",
+    "count": 2
+  }
+}

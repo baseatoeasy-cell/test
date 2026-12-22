@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "behemothmoon:block/val/tuile_dalle"
+    },
+    "type=top": {
+      "model": "behemothmoon:block/val/tuile_dalle_haut"
+    },
+    "type=double": {
+      "model": "behemothmoon:block/val/tuile"
+    }
+  }
+}

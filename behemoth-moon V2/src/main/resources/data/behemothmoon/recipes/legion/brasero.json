@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " F ",
+    "TRT",
+    " B "
+  ],
+  "key": {
+    "F": {
+      "item": "behemothmoon:lunar_coal"
+    },
+    "T": {
+      "item": "minecraft:iron_ingot"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "B": {
+      "item": "behemothmoon:legion_rempart"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:legion_brasero",
+    "count": 1
+  }
+}

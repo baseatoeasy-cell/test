@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "V",
+    "T"
+  ],
+  "key": {
+    "V": {
+      "item": "behemothmoon:croissant_toile_nuit"
+    },
+    "T": {
+      "item": "behemothmoon:croissant_table"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:croissant_etal",
+    "count": 1
+  }
+}

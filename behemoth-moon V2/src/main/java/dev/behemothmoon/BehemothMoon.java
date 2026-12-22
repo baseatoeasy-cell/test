@@ -83,6 +83,9 @@ public final class BehemothMoon {
         dev.behemothmoon.val.ValInn.register(modBus);
         dev.behemothmoon.val.ValSounds.register(modBus);
         dev.behemothmoon.val.ValCitizens.register(modBus);
+        dev.behemothmoon.val.ArchitectureVal.register(modBus); // v2.35.0: 184 building blocks (ChatGPT), creative tab of their own
+        dev.behemothmoon.legion.ArchitectureLegion.register(modBus);
+        dev.behemothmoon.croissant.ArchitectureCroissant.register(modBus);
         ModEntities.ENTITIES.register(modBus);
         ModEnchantments.ENCHANTMENTS.register(modBus);
         ModCreativeTabs.TABS.register(modBus);

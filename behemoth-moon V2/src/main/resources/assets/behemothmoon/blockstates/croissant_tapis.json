@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "behemothmoon:block/croissant/tapis"
+    },
+    "facing=west": {
+      "model": "behemothmoon:block/croissant/tapis",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "behemothmoon:block/croissant/tapis",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "behemothmoon:block/croissant/tapis",
+      "y": 270
+    }
+  }
+}

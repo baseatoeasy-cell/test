@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "AGA",
+    "GCG",
+    "AGA"
+  ],
+  "key": {
+    "A": {
+      "item": "behemothmoon:lunar_silver_nugget"
+    },
+    "C": {
+      "item": "behemothmoon:crescent_crystal"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:croissant_hublot",
+    "count": 4
+  }
+}

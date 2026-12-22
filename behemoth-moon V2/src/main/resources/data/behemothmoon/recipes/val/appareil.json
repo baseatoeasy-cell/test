@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "behemothmoon:polished_selenite"
+  },
+  "result": "behemothmoon:val_appareil",
+  "count": 1
+}

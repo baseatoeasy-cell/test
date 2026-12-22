@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ITI",
+    "PPP",
+    "PLP"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_nugget"
+    },
+    "T": {
+      "item": "minecraft:iron_ingot"
+    },
+    "P": {
+      "item": "behemothmoon:charred_planks"
+    },
+    "L": {
+      "item": "behemothmoon:charred_log"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:legion_arsenal",
+    "count": 1
+  }
+}

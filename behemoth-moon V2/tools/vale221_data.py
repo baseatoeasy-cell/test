@@ -2231,6 +2231,12 @@ def fauna_data():
         write(os.path.join(lt, sid + ".json"), {"type": "minecraft:entity", "pools": pools})
 
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "v235"))
+import noms as _v235          # v2.35.0 - the ten deliveries of 21/12
+NAMES.update(_v235.NAMES)
+JEI.update(_v235.JEI)
+
+
 def lang():
     keys_fr, keys_en = {}, {}
     for k, (fr, en) in NAMES.items():

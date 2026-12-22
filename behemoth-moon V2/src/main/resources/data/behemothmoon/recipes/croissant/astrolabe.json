@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " A ",
+    "ACA",
+    " B "
+  ],
+  "key": {
+    "A": {
+      "item": "behemothmoon:lunar_silver_nugget"
+    },
+    "C": {
+      "item": "minecraft:compass"
+    },
+    "B": {
+      "item": "behemothmoon:croissant_crochet"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:croissant_astrolabe",
+    "count": 1
+  }
+}

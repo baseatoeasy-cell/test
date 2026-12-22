@@ -266,7 +266,7 @@ public final class ValDisplay {
         float scale = scale(ValCitizens.job(v));
         if (seated) {
             // the thighs on the stool's seat (the villager stands on the stool's block)
-            ps.translate(0.0F, (float) ValSeat.TOP + 0.07F - drop * scale, 0.0F);
+            ps.translate(0.0F, (float) ((ValSeat) v.getVehicle()).top() + 0.07F - drop * scale, 0.0F);
         }
         ps.scale(scale, scale, scale);
         ItemStack held = v.getMainHandItem();

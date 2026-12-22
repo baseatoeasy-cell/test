@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "behemothmoon:block/croissant/lunette"
+    },
+    "facing=west": {
+      "model": "behemothmoon:block/croissant/lunette",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "behemothmoon:block/croissant/lunette",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "behemothmoon:block/croissant/lunette",
+      "y": 270
+    }
+  }
+}

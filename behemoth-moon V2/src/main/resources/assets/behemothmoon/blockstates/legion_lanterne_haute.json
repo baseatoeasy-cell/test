@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "behemothmoon:block/legion/lanterne_haute"
+    },
+    "facing=west": {
+      "model": "behemothmoon:block/legion/lanterne_haute",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "behemothmoon:block/legion/lanterne_haute",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "behemothmoon:block/legion/lanterne_haute",
+      "y": 270
+    }
+  }
+}

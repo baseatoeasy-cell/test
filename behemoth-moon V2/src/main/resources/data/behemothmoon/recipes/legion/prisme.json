@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " C ",
+    "GAG",
+    " B "
+  ],
+  "key": {
+    "C": {
+      "item": "behemothmoon:scarlet_crystal"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "A": {
+      "item": "behemothmoon:sanguinite_nugget"
+    },
+    "B": {
+      "item": "behemothmoon:legion_rempart"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:legion_prisme",
+    "count": 1
+  }
+}

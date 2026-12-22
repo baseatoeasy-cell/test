@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "behemothmoon:val_appareil"
+  },
+  "result": "behemothmoon:val_liseret_jade",
+  "count": 1
+}

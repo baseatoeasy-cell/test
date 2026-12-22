@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "F",
+    "S",
+    "P"
+  ],
+  "key": {
+    "F": {
+      "item": "minecraft:oxeye_daisy"
+    },
+    "S": {
+      "item": "behemothmoon:polished_selenite"
+    },
+    "P": {
+      "item": "minecraft:flower_pot"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:val_vase",
+    "count": 1
+  }
+}

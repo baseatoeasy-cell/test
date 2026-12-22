@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "top": "behemothmoon:block/val/tuile",
+    "side": "behemothmoon:block/val/tuile",
+    "bottom": "behemothmoon:block/val/tuile"
+  }
+}

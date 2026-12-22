@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=south,lit=false": {
+      "model": "behemothmoon:block/legion/codex"
+    },
+    "facing=west,lit=false": {
+      "model": "behemothmoon:block/legion/codex",
+      "y": 90
+    },
+    "facing=north,lit=false": {
+      "model": "behemothmoon:block/legion/codex",
+      "y": 180
+    },
+    "facing=east,lit=false": {
+      "model": "behemothmoon:block/legion/codex",
+      "y": 270
+    },
+    "facing=south,lit=true": {
+      "model": "behemothmoon:block/legion/codex_ouvert"
+    },
+    "facing=west,lit=true": {
+      "model": "behemothmoon:block/legion/codex_ouvert",
+      "y": 90
+    },
+    "facing=north,lit=true": {
+      "model": "behemothmoon:block/legion/codex_ouvert",
+      "y": 180
+    },
+    "facing=east,lit=true": {
+      "model": "behemothmoon:block/legion/codex_ouvert",
+      "y": 270
+    }
+  }
+}

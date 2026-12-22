@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "behemothmoon:block/legion/pave_dalle"
+    },
+    "type=top": {
+      "model": "behemothmoon:block/legion/pave_dalle_haut"
+    },
+    "type=double": {
+      "model": "behemothmoon:block/legion/pave"
+    }
+  }
+}

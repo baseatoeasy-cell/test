@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "AQ ",
+    " C ",
+    " M "
+  ],
+  "key": {
+    "A": {
+      "item": "behemothmoon:sanguinite_nugget"
+    },
+    "Q": {
+      "item": "minecraft:book"
+    },
+    "C": {
+      "item": "behemothmoon:scarlet_crystal"
+    },
+    "M": {
+      "item": "behemothmoon:legion_bordage"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:legion_codex",
+    "count": 1
+  }
+}

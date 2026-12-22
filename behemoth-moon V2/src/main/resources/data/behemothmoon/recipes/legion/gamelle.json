@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "I I",
+    " P "
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_nugget"
+    },
+    "P": {
+      "item": "behemothmoon:charred_planks"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:legion_gamelle",
+    "count": 2
+  }
+}

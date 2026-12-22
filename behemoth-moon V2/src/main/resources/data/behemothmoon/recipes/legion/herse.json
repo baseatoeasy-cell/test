@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "AHA",
+    "THT",
+    "TTT"
+  ],
+  "key": {
+    "A": {
+      "item": "behemothmoon:sanguinite_ingot"
+    },
+    "H": {
+      "item": "minecraft:chain"
+    },
+    "T": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:legion_herse",
+    "count": 1
+  }
+}

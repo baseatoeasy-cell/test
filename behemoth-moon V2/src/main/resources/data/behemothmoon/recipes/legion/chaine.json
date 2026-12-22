@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "H",
+    "A",
+    "H"
+  ],
+  "key": {
+    "H": {
+      "item": "minecraft:chain"
+    },
+    "A": {
+      "item": "behemothmoon:sanguinite_nugget"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:legion_chaine",
+    "count": 3
+  }
+}

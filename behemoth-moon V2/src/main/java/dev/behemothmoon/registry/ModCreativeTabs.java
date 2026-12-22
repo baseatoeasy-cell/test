@@ -49,6 +49,18 @@ public final class ModCreativeTabs {
             })
             .build());
 
+    /** v2.35.0 - the 184 building blocks of the Val, the Legion and the Crescent people, apart. */
+    public static final RegistryObject<CreativeModeTab> ARCHITECTURE = TABS.register("architecture", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.behemothmoon.architecture"))
+            .icon(() -> new ItemStack(net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(BehemothMoon.id("val_claveau"))))
+            .withTabsBefore(MAIN.getKey())
+            .displayItems((parameters, output) -> {
+                dev.behemothmoon.val.ArchitectureVal.objets().forEach(item -> output.accept(item.get()));
+                dev.behemothmoon.legion.ArchitectureLegion.objets().forEach(item -> output.accept(item.get()));
+                dev.behemothmoon.croissant.ArchitectureCroissant.objets().forEach(item -> output.accept(item.get()));
+            })
+            .build());
+
     private ModCreativeTabs() {
     }
 }

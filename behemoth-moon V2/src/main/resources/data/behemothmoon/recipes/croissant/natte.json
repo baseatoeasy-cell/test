@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SSS",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "behemothmoon:lamelle_varech_du_croissant"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:croissant_natte",
+    "count": 5
+  }
+}

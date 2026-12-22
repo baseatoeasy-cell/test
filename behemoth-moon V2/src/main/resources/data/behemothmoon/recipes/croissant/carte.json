@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "FFF",
+    "FCF",
+    "BBB"
+  ],
+  "key": {
+    "F": {
+      "item": "minecraft:paper"
+    },
+    "C": {
+      "item": "behemothmoon:crescent_crystal"
+    },
+    "B": {
+      "item": "behemothmoon:croissant_quai_dalle"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:croissant_carte",
+    "count": 1
+  }
+}

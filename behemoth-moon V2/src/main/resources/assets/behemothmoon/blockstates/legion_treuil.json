@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=south,lit=false": {
+      "model": "behemothmoon:block/legion/treuil"
+    },
+    "facing=west,lit=false": {
+      "model": "behemothmoon:block/legion/treuil",
+      "y": 90
+    },
+    "facing=north,lit=false": {
+      "model": "behemothmoon:block/legion/treuil",
+      "y": 180
+    },
+    "facing=east,lit=false": {
+      "model": "behemothmoon:block/legion/treuil",
+      "y": 270
+    },
+    "facing=south,lit=true": {
+      "model": "behemothmoon:block/legion/treuil_ouvert"
+    },
+    "facing=west,lit=true": {
+      "model": "behemothmoon:block/legion/treuil_ouvert",
+      "y": 90
+    },
+    "facing=north,lit=true": {
+      "model": "behemothmoon:block/legion/treuil_ouvert",
+      "y": 180
+    },
+    "facing=east,lit=true": {
+      "model": "behemothmoon:block/legion/treuil_ouvert",
+      "y": 270
+    }
+  }
+}

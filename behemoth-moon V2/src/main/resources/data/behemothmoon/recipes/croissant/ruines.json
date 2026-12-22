@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "GG",
+    "GG"
+  ],
+  "key": {
+    "G": {
+      "item": "behemothmoon:croissant_gres"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:croissant_ruines",
+    "count": 4
+  }
+}

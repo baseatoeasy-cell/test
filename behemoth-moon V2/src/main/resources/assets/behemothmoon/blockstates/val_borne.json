@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "behemothmoon:block/val/borne"
+    },
+    "facing=west": {
+      "model": "behemothmoon:block/val/borne",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "behemothmoon:block/val/borne",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "behemothmoon:block/val/borne",
+      "y": 270
+    }
+  }
+}

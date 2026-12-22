@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "behemothmoon:block/croissant/duvet"
+    },
+    "facing=west": {
+      "model": "behemothmoon:block/croissant/duvet",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "behemothmoon:block/croissant/duvet",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "behemothmoon:block/croissant/duvet",
+      "y": 270
+    }
+  }
+}

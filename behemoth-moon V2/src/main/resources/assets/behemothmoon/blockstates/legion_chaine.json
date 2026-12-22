@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "behemothmoon:block/legion/chaine"
+    },
+    "facing=west": {
+      "model": "behemothmoon:block/legion/chaine",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "behemothmoon:block/legion/chaine",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "behemothmoon:block/legion/chaine",
+      "y": 270
+    }
+  }
+}

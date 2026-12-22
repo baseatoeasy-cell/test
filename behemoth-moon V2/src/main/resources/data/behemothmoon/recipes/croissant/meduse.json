@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " G ",
+    "GCG",
+    " S "
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "C": {
+      "item": "behemothmoon:crescent_crystal"
+    },
+    "S": {
+      "item": "behemothmoon:voile_nacre"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:croissant_meduse",
+    "count": 2
+  }
+}

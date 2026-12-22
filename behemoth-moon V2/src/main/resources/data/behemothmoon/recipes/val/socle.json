@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "behemothmoon:val_pierre"
+  },
+  "result": "behemothmoon:val_socle",
+  "count": 1
+}

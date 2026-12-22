@@ -3,7 +3,8 @@ package fr.behemoon.varkhun;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.Vec3;
-import org.joml.*;
+import org.joml.Matrix4f;
+import org.joml.Vector3f;
 
 /**
  * v2.35.0 - Varkhûn's body at any moment (Alexandre, 21/12: "une nouvelle approche"), computed alike on the server (where

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " T ",
+    "WDW"
+  ],
+  "key": {
+    "T": {
+      "item": "behemothmoon:croissant_tapis"
+    },
+    "W": {
+      "item": "minecraft:purple_wool"
+    },
+    "D": {
+      "item": "behemothmoon:duvet_de_collerette"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:croissant_pouf",
+    "count": 1
+  }
+}

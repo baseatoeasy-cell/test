@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " L ",
+    "BSB",
+    " P "
+  ],
+  "key": {
+    "L": {
+      "item": "behemothmoon:val_lampe_sel"
+    },
+    "B": {
+      "item": "behemothmoon:val_bassin"
+    },
+    "S": {
+      "item": "behemothmoon:selenite_pillar"
+    },
+    "P": {
+      "item": "behemothmoon:val_pierre"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:val_source",
+    "count": 1
+  }
+}

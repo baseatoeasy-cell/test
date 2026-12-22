@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " F ",
+    "BBD",
+    "I  "
+  ],
+  "key": {
+    "F": {
+      "item": "behemothmoon:croissant_fardeaux"
+    },
+    "B": {
+      "item": "behemothmoon:croissant_quai_dalle"
+    },
+    "D": {
+      "item": "minecraft:stick"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:croissant_brouette",
+    "count": 1
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:solid",
+  "textures": {
+    "particle": "behemothmoon:block/legion/verre8",
+    "bronze": "behemothmoon:block/legion/bronze",
+    "verre7": "behemothmoon:block/legion/verre7"
+  },
+  "elements": [
+    {
+      "from": [
+        0.0,
+        0.0,
+        7.0
+      ],
+      "to": [
+        16.0,
+        16.0,
+        9.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#verre7",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#verre7",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#bronze",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "cullface": "up"
+        }
+      }
+    },
+    {
+      "from": [
+        0.0,
+        0.0,
+        6.0
+      ],
+      "to": [
+        16.0,
+        1.0,
+        10.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bronze",
+          "uv": [
+            0.0,
+            15.0,
+            16.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#bronze",
+          "uv": [
+            0.0,
+            15.0,
+            16.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#bronze",
+          "uv": [
+            6.0,
+            15.0,
+            10.0,
+            16.0
+          ],
+          "cullface": "east"
+        },
+        "west": {
+          "texture": "#bronze",
+          "uv": [
+            6.0,
+            15.0,
+            10.0,
+            16.0
+          ],
+          "cullface": "west"
+        },
+        "up": {
+          "texture": "#bronze",
+          "uv": [
+            0.0,
+            6.0,
+            16.0,
+            10.0
+          ]
+        },
+        "down": {
+          "texture": "#bronze",
+          "uv": [
+            0.0,
+            6.0,
+            16.0,
+            10.0
+          ],
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [
+        0.0,
+        1.0,
+        7.0
+      ],
+      "to": [
+        16.0,
+        16.0,
+        9.0
+      ],
+      "faces": {
+        "east": {
+          "texture": "#bronze",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            15.0
+          ],
+          "cullface": "east"
+        }
+      }
+    },
+    {
+      "from": [
+        0.0,
+        1.0,
+        7.0
+      ],
+      "to": [
+        16.0,
+        16.0,
+        9.0
+      ],
+      "faces": {
+        "west": {
+          "texture": "#bronze",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            15.0
+          ],
+          "cullface": "west"
+        }
+      }
+    }
+  ]
+}

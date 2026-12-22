@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "X  ",
+    "XX ",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "behemothmoon:legion_bordage"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:legion_bordage_escalier",
+    "count": 4
+  }
+}

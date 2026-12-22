@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "behemothmoon:legion_rempart"
+  },
+  "result": "behemothmoon:legion_socle",
+  "count": 1
+}

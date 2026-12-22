@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "DDD",
+    "MAM"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:stick"
+    },
+    "M": {
+      "item": "behemothmoon:legion_bordage"
+    },
+    "A": {
+      "item": "behemothmoon:sanguinite_nugget"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:legion_bastingage",
+    "count": 6
+  }
+}

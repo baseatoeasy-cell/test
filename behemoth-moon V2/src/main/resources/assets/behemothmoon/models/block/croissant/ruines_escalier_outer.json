@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "top": "behemothmoon:block/croissant/ruines",
+    "side": "behemothmoon:block/croissant/ruines",
+    "bottom": "behemothmoon:block/croissant/ruines"
+  }
+}

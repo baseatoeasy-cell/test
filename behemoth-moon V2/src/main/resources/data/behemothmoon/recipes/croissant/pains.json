@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "OO",
+    "BB"
+  ],
+  "key": {
+    "O": {
+      "item": "behemothmoon:pain_des_embruns"
+    },
+    "B": {
+      "item": "behemothmoon:croissant_quai_dalle"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:croissant_pains",
+    "count": 2
+  }
+}

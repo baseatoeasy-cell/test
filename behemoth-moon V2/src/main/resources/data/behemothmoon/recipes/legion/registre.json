@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "QF",
+    "MM"
+  ],
+  "key": {
+    "Q": {
+      "item": "minecraft:book"
+    },
+    "F": {
+      "item": "minecraft:paper"
+    },
+    "M": {
+      "item": "behemothmoon:legion_bordage"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:legion_registre",
+    "count": 1
+  }
+}

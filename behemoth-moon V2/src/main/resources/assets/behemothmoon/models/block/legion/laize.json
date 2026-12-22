@@ -1,0 +1,233 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:solid",
+  "textures": {
+    "particle": "behemothmoon:block/legion/rouge",
+    "rouge": "behemothmoon:block/legion/rouge",
+    "sang": "behemothmoon:block/legion/sang"
+  },
+  "elements": [
+    {
+      "from": [
+        0.0,
+        0.0,
+        7.0
+      ],
+      "to": [
+        16.0,
+        16.0,
+        9.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rouge",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#rouge",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0.0,
+        0.0,
+        6.83
+      ],
+      "to": [
+        1.0,
+        16.0,
+        9.17
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sang",
+          "uv": [
+            15.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#sang",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#sang",
+          "uv": [
+            6.83,
+            0.0,
+            9.17,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#sang",
+          "uv": [
+            6.83,
+            0.0,
+            9.17,
+            16.0
+          ],
+          "cullface": "west"
+        },
+        "up": {
+          "texture": "#sang",
+          "uv": [
+            0.0,
+            6.83,
+            1.0,
+            9.17
+          ],
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#sang",
+          "uv": [
+            0.0,
+            6.83,
+            1.0,
+            9.17
+          ],
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [
+        15.0,
+        0.0,
+        6.83
+      ],
+      "to": [
+        16.0,
+        16.0,
+        9.17
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sang",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#sang",
+          "uv": [
+            15.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#sang",
+          "uv": [
+            6.83,
+            0.0,
+            9.17,
+            16.0
+          ],
+          "cullface": "east"
+        },
+        "west": {
+          "texture": "#sang",
+          "uv": [
+            6.83,
+            0.0,
+            9.17,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#sang",
+          "uv": [
+            15.0,
+            6.83,
+            16.0,
+            9.17
+          ],
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#sang",
+          "uv": [
+            15.0,
+            6.83,
+            16.0,
+            9.17
+          ],
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [
+        1.0,
+        0.0,
+        7.0
+      ],
+      "to": [
+        15.0,
+        16.0,
+        9.0
+      ],
+      "faces": {
+        "up": {
+          "texture": "#rouge",
+          "uv": [
+            1.0,
+            7.0,
+            15.0,
+            9.0
+          ],
+          "cullface": "up"
+        }
+      }
+    },
+    {
+      "from": [
+        1.0,
+        0.0,
+        7.0
+      ],
+      "to": [
+        15.0,
+        16.0,
+        9.0
+      ],
+      "faces": {
+        "down": {
+          "texture": "#rouge",
+          "uv": [
+            1.0,
+            7.0,
+            15.0,
+            9.0
+          ],
+          "cullface": "down"
+        }
+      }
+    }
+  ]
+}

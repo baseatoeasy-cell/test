@@ -114,7 +114,7 @@ public class ValSeat extends Entity {
         if (!hasPassenger(p)) {
             return;
         }
-        double y = p instanceof Player ? getY() + TOP - PLAYER_HIP : getY();
+        double y = p instanceof Player ? getY() + top() - PLAYER_HIP : getY();
         move.accept(p, getX(), y, getZ());
         clamp(p);
     }
@@ -155,7 +155,32 @@ public class ValSeat extends Entity {
     // ---------------------------------------------------------------------------------------------------------------
 
     static boolean stool(BlockState s) {
-        return s.getBlock() instanceof ValInnBlocks.Furniture f && f.kind == ValInnBlocks.Kind.TABOURET;
+        return top(s) > 0;
+    }
+
+    /** v2.35.0 - the seat's height: the Val's stool, and every {@link Assise} (chairs, benches, cushions, thrones); -1 for none. */
+    static double top(BlockState s) {
+        if (s.getBlock() instanceof ValInnBlocks.Furniture f && f.kind == ValInnBlocks.Kind.TABOURET) {
+            return TOP;
+        }
+        return s.getBlock() instanceof Assise a ? a.siege(s) : -1;
+    }
+
+    /** The seat's height under this rider. */
+    double top() {
+        double h = top(level().getBlockState(blockPosition()));
+        return h > 0 ? h : TOP;
+    }
+
+    /** v2.35.0 - a right-click on an {@link Assise}. */
+    public static net.minecraft.world.InteractionResult use(Player player, Level level, BlockPos pos) {
+        if (player.isSecondaryUseActive()) {
+            return net.minecraft.world.InteractionResult.PASS;
+        }
+        if (level.isClientSide) {
+            return net.minecraft.world.InteractionResult.SUCCESS;
+        }
+        return sit(player, level, pos) ? net.minecraft.world.InteractionResult.CONSUME : net.minecraft.world.InteractionResult.PASS;
     }
 
     static boolean occupied(Level level, BlockPos pos) {
@@ -164,6 +189,9 @@ public class ValSeat extends Entity {
 
     /** The way a sitter faces: the table or the counter beside the stool, else the stool's own facing. */
     static float yawFor(Level level, BlockPos pos) {
+        if (level.getBlockState(pos).getBlock() instanceof Assise && level.getBlockState(pos).hasProperty(HorizontalDirectionalBlock.FACING)) {
+            return level.getBlockState(pos).getValue(HorizontalDirectionalBlock.FACING).toYRot(); // its back is behind the sitter
+        }
         for (Direction d : Direction.Plane.HORIZONTAL) {
             if (level.getBlockState(pos.relative(d)).getBlock() instanceof ValInnBlocks.Furniture f
                     && (f.kind == ValInnBlocks.Kind.TABLE || f.kind == ValInnBlocks.Kind.COMPTOIR)) {

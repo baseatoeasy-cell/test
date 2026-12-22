@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "C",
+    "L"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:chain"
+    },
+    "L": {
+      "item": "behemothmoon:val_lampe_miel"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:val_lampe_miel_haute",
+    "count": 1
+  }
+}

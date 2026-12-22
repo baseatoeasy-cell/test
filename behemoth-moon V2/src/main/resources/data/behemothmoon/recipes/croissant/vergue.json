@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SBS"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:string"
+    },
+    "B": {
+      "item": "behemothmoon:croissant_piquet"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:croissant_vergue",
+    "count": 3
+  }
+}

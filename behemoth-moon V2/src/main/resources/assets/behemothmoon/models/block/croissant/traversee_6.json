@@ -1,0 +1,266 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "particle": "behemothmoon:block/croissant/traversee8",
+    "silver": "behemothmoon:block/croissant/silver",
+    "traversee0": "behemothmoon:block/croissant/traversee0",
+    "traversee2": "behemothmoon:block/croissant/traversee2"
+  },
+  "elements": [
+    {
+      "from": [
+        0.0,
+        0.0,
+        7.0
+      ],
+      "to": [
+        16.0,
+        16.0,
+        9.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#traversee2",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#traversee0",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0.0,
+        15.0,
+        6.0
+      ],
+      "to": [
+        16.0,
+        16.0,
+        10.0
+      ],
+      "faces": {
+        "east": {
+          "texture": "#silver",
+          "uv": [
+            6.0,
+            0.0,
+            10.0,
+            1.0
+          ],
+          "cullface": "east"
+        },
+        "down": {
+          "texture": "#silver",
+          "uv": [
+            0.0,
+            6.0,
+            16.0,
+            10.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0.0,
+        0.0,
+        6.0
+      ],
+      "to": [
+        1.0,
+        16.0,
+        10.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#silver",
+          "uv": [
+            15.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#silver",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#silver",
+          "uv": [
+            6.0,
+            0.0,
+            10.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#silver",
+          "uv": [
+            6.0,
+            0.0,
+            10.0,
+            16.0
+          ],
+          "cullface": "west"
+        },
+        "up": {
+          "texture": "#silver",
+          "uv": [
+            0.0,
+            6.0,
+            1.0,
+            10.0
+          ],
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#silver",
+          "uv": [
+            0.0,
+            6.0,
+            1.0,
+            10.0
+          ],
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [
+        1.0,
+        15.0,
+        6.0
+      ],
+      "to": [
+        16.0,
+        16.0,
+        10.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#silver",
+          "uv": [
+            0.0,
+            0.0,
+            15.0,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1.0,
+        15.0,
+        6.0
+      ],
+      "to": [
+        16.0,
+        16.0,
+        10.0
+      ],
+      "faces": {
+        "south": {
+          "texture": "#silver",
+          "uv": [
+            1.0,
+            0.0,
+            16.0,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1.0,
+        15.0,
+        6.0
+      ],
+      "to": [
+        16.0,
+        16.0,
+        10.0
+      ],
+      "faces": {
+        "up": {
+          "texture": "#silver",
+          "uv": [
+            1.0,
+            6.0,
+            16.0,
+            10.0
+          ],
+          "cullface": "up"
+        }
+      }
+    },
+    {
+      "from": [
+        0.0,
+        0.0,
+        7.0
+      ],
+      "to": [
+        16.0,
+        15.0,
+        9.0
+      ],
+      "faces": {
+        "east": {
+          "texture": "#silver",
+          "uv": [
+            0.0,
+            1.0,
+            16.0,
+            16.0
+          ],
+          "cullface": "east"
+        }
+      }
+    },
+    {
+      "from": [
+        1.0,
+        0.0,
+        7.0
+      ],
+      "to": [
+        16.0,
+        16.0,
+        9.0
+      ],
+      "faces": {
+        "down": {
+          "texture": "#silver",
+          "uv": [
+            1.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "cullface": "down"
+        }
+      }
+    }
+  ]
+}

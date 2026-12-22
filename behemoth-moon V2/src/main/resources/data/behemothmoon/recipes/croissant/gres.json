@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "RS",
+    "SR"
+  ],
+  "key": {
+    "R": {
+      "item": "behemothmoon:regolith"
+    },
+    "S": {
+      "item": "behemothmoon:pale_sand"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:croissant_gres",
+    "count": 4
+  }
+}

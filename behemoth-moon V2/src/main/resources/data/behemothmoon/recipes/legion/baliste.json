@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "DTD",
+    "SXS",
+    " M "
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:stick"
+    },
+    "T": {
+      "item": "minecraft:iron_ingot"
+    },
+    "S": {
+      "item": "minecraft:string"
+    },
+    "X": {
+      "item": "minecraft:crossbow"
+    },
+    "M": {
+      "item": "behemothmoon:legion_bordage"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:legion_baliste",
+    "count": 1
+  }
+}

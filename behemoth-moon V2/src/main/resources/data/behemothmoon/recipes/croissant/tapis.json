@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " C ",
+    "NVN"
+  ],
+  "key": {
+    "C": {
+      "item": "behemothmoon:lunar_silver_nugget"
+    },
+    "N": {
+      "item": "behemothmoon:croissant_natte"
+    },
+    "V": {
+      "item": "minecraft:purple_wool"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:croissant_tapis",
+    "count": 3
+  }
+}

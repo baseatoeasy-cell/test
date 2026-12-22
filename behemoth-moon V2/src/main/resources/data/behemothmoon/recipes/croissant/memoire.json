@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "A",
+    "B",
+    "F"
+  ],
+  "key": {
+    "A": {
+      "item": "behemothmoon:croissant_crete"
+    },
+    "B": {
+      "item": "behemothmoon:croissant_bris"
+    },
+    "F": {
+      "item": "behemothmoon:croissant_base"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:croissant_memoire",
+    "count": 1
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "A A",
+    "BCB",
+    " B "
+  ],
+  "key": {
+    "A": {
+      "item": "behemothmoon:sanguinite_nugget"
+    },
+    "B": {
+      "item": "behemothmoon:legion_rempart"
+    },
+    "C": {
+      "item": "behemothmoon:scarlet_crystal"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:legion_bassin",
+    "count": 1
+  }
+}

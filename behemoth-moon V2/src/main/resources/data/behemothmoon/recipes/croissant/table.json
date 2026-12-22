@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "BBB",
+    "D D",
+    "I I"
+  ],
+  "key": {
+    "B": {
+      "item": "behemothmoon:croissant_quai_dalle"
+    },
+    "D": {
+      "item": "minecraft:stick"
+    },
+    "I": {
+      "item": "minecraft:iron_nugget"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:croissant_table",
+    "count": 2
+  }
+}

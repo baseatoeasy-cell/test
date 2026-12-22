@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "DD",
+    "TT"
+  ],
+  "key": {
+    "D": {
+      "item": "behemothmoon:duvet_de_collerette"
+    },
+    "T": {
+      "item": "behemothmoon:croissant_tapis"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:croissant_duvet",
+    "count": 2
+  }
+}

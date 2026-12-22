@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "A A",
+    "MVM",
+    "MJM"
+  ],
+  "key": {
+    "A": {
+      "item": "behemothmoon:sanguinite_nugget"
+    },
+    "M": {
+      "item": "behemothmoon:legion_bordage"
+    },
+    "V": {
+      "item": "minecraft:red_wool"
+    },
+    "J": {
+      "item": "minecraft:leather"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:legion_siege",
+    "count": 1
+  }
+}
