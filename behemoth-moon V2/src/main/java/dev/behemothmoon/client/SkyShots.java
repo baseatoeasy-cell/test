@@ -6835,18 +6835,22 @@ public final class SkyShots {
                 server.setDifficulty(Difficulty.HARD, true);
                 zuul = (dev.behemothmoon.kharzuul.KharZuul) dev.behemothmoon.registry.ModCreatures.TYPES.get("khar_zuul").get().create(moon);
                 zuul.moveTo(c.x, c.y, c.z, 180, 0);
+                zuul.setYRot(180);
+                zuul.yBodyRot = 180;
+                zuul.yHeadRot = 180;
                 moon.addFreshEntity(zuul);
+                zuul.poser(0, "garde");
             });
-            return 100;
+            return 140;
         });
-        Object[][] poses = {{0, "garde", 0.5, 14.0}, {0, "poing_de_faille", 0.55, 14.0}, {0, "poing_de_faille", 0.95, 14.0}, {0, "taille_souveraine", 1.05, 15.0}, {0, "rempart_du_roi", 1.2, 14.0}, {0, "trois_traits", 1.45, 14.0}, {0, "estoc_du_conquerant", 0.95, 16.0},
-                {0, "chute", 4.5, 14.0}, {0, "chute", 11.1, 15.0}, {1, "renaissance", 2.5, 18.0}, {1, "renaissance", 5.0, 22.0}, {2, "renaissance_fin", 1.6, 28.0}, {2, "garde", 0.5, 24.0}, {2, "poing_de_faille", 0.95, 24.0}, {2, "claque", 1.05, 24.0}, {2, "portails", 1.3, 24.0}, {2, "lame", 2.6, 34.0}, {2, "lame", 3.4, 34.0}, {2, "aneantissement", 2.8, 30.0}};
+        Object[][] poses = {{0, "garde", 1.5, 14.0}, {0, "garde", 3.0, 9.0}, {0, "poing_de_faille", 0.55, 14.0}, {0, "poing_de_faille", 0.95, 14.0}, {0, "taille_souveraine", 1.05, 15.0}, {0, "rempart_du_roi", 1.2, 14.0}, {0, "trois_traits", 1.45, 14.0}, {0, "estoc_du_conquerant", 0.95, 16.0},
+                {0, "chute", 4.5, 14.0}, {0, "chute", 11.1, 15.0}, {1, "renaissance", 2.5, 18.0}, {1, "renaissance", 5.0, 22.0}, {2, "renaissance_fin", 1.6, 28.0}, {2, "garde", 2.5, 24.0}, {2, "garde", 4.0, 38.0}, {2, "poing_de_faille", 0.95, 24.0}, {2, "claque", 1.05, 24.0}, {2, "portails", 1.3, 24.0}, {2, "lame", 2.6, 34.0}, {2, "lame", 3.4, 34.0}, {2, "aneantissement", 2.8, 30.0}};
         for (Object[] p : poses) {
             int v = (Integer) p[0];
             double t = (Double) p[2], d = (Double) p[3];
             STEPS.add(mc2 -> {
                 yaw = -28.0F;
-                pitch = (float) -Math.toDegrees(Math.atan2((v == 0 ? 4.2 : 8.5) - 2.6, d));
+                pitch = (float) -Math.toDegrees(Math.atan2((v == 0 ? 4.6 : 13.5) - 2.6, d));
                 aiming = true;
                 return teleport(mc2, c.add(-d * 0.47, 1.0, -d * 0.883)) ? 12 : 1;
             });
@@ -6873,7 +6877,7 @@ public final class SkyShots {
             double d = (Double) a[3];
             STEPS.add(mc2 -> {
                 yaw = 0.0F;
-                pitch = (Integer) a[0] == 1 ? -8.0F : -16.0F;
+                pitch = (Integer) a[0] == 1 ? -9.0F : -23.0F;
                 aiming = true;
                 return teleport(mc2, c.add(0, 0.1, -d)) ? 14 : 1;
             });

@@ -70,6 +70,11 @@ public final class KharZuul extends BehemoonCreature {
 
     private static final EntityDataAccessor<Float> RYTHME = SynchedEntityData.defineId(KharZuul.class, EntityDataSerializers.FLOAT);
 
+    /** Strength of the aura (hundredths) and size of the hole above him (tenths of a block), for the client. */
+    private static final EntityDataAccessor<Integer> AURA = SynchedEntityData.defineId(KharZuul.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> TROU = SynchedEntityData.defineId(KharZuul.class, EntityDataSerializers.INT);
+    private float auraVue, trouVue;
+
     /** For the automatic trial only: players that are not in the world's list, and who wants to read what happens. */
     static final List<ServerPlayer> ESSAI = new ArrayList<>();
     static Consumer<String> journal;
@@ -128,7 +133,6 @@ public final class KharZuul extends BehemoonCreature {
         setMaxUpStep(2.1F);
         barre.setVisible(false);
         barre.setDarkenScreen(true);
-        barre.setCreateWorldFog(true);
     }
 
     @Override
@@ -139,6 +143,26 @@ public final class KharZuul extends BehemoonCreature {
     protected void defineSynchedData() {
         super.defineSynchedData();
         entityData.define(RYTHME, 1.0F);
+        entityData.define(AURA, 0);
+        entityData.define(TROU, 0);
+    }
+
+    public float auraVue() {
+        return auraVue;
+    }
+
+    public float trouVue() {
+        return trouVue;
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (level().isClientSide) {
+            // eased by the client: the aura is born and dies, it is not switched
+            auraVue += (entityData.get(AURA) / 100.0F - auraVue) * 0.07F;
+            trouVue += (entityData.get(TROU) / 10.0F - trouVue) * 0.05F;
+        }
     }
 
     /** Speed his clip plays at: his phases make the warning, the blow and the recovery shorter. */
@@ -243,6 +267,8 @@ public final class KharZuul extends BehemoonCreature {
 
     public void poser(int variante, String clip) {
         mannequin = true;
+        entityData.set(AURA, variante == 2 ? 95 : variante == 1 ? 0 : 60);
+        entityData.set(TROU, variante == 2 ? 52 : variante == 1 ? 36 : 0);
         if (variant() != variante) {
             setVariant(variante);
         }
@@ -283,6 +309,8 @@ public final class KharZuul extends BehemoonCreature {
     /** No one left for ten seconds: he goes back to what he was, whole. */
     private void abandonner() {
         note("abandon");
+        entityData.set(AURA, 0);
+        entityData.set(TROU, 0);
         congedier();
         eveille = false;
         action = null;
@@ -1306,7 +1334,6 @@ public final class KharZuul extends BehemoonCreature {
                 if (e.subtract(d.scale(s)).length() < 2.3) {
                     q.invulnerableTime = 0;
                     frappe(q, Attaque.RAYON, 0.26, 0.25, 0.05, c, false);
-                    q.setSecondsOnFire(3);
                 }
             }
         }
@@ -1760,17 +1787,30 @@ public final class KharZuul extends BehemoonCreature {
 
     /** None at first, a little, a lot; it goes out with his first life and comes back, slowly, in the second. */
     private void aura(ServerLevel w) {
-        if (isInvisible() || scene.equals("chute") || scene.equals("renaissance") || tickCount % 2 != 0) {
+        boolean change = scene.equals("chute") || scene.equals("renaissance");
+        // the hole opens when he dies the first time, and never leaves the second life
+        double trou = scene.equals("chute") ? temps < 6 ? 0 : 1.6 + 0.35 * (temps - 6) : scene.equals("renaissance") ? 3.6 : deroule.vie() == 1 ? 0 : 4.2 + 0.7 * deroule.phase() + (action == Attaque.ANEANTISSEMENT ? 3 : 0);
+        entityData.set(TROU, (int) Math.round(trou * 10));
+        if (isInvisible() || change) {
+            entityData.set(AURA, 0);
             return;
         }
         double k = deroule.vie() == 1 ? new double[]{0, 0.35, 1.0}[deroule.phase() - 1] : new double[]{0.45, 0.85, 1.4}[deroule.phase() - 1];
         if (deroule.vie() == 1 && deroule.ouvert(tickCount)) {
             k *= 0.3;
         }
-        int n = (int) Math.round(k * (deroule.vie() == 1 ? 7 : 12));
-        double l = getBbWidth() * 0.62, h = getBbHeight();
+        if (k > 0 && action != null && !action.mecanique() && !fixe) {
+            k += 0.35 * Math.min(1, temps / action.impact);
+        }
+        entityData.set(AURA, (int) Math.round(k * 100));
+        if (tickCount % 2 != 0) {
+            return;
+        }
+        int n = (int) Math.round(k * (deroule.vie() == 1 ? 8 : 16));
+        // (the clip may have taken his body far above the ground)
+        double l = getBbWidth() * 0.70, h = getBbHeight(), haut = Math.max(0, point("coeur", temps).y - getY() - h * 0.55);
         for (int i = 0; i < n; i++) {
-            double an = random.nextDouble() * 6.283, y = getY() + h * random.nextDouble();
+            double an = random.nextDouble() * 6.283, y = getY() + (clipLoops() ? 0 : haut) + h * random.nextDouble();
             double x = getX() + Math.cos(an) * l, z = getZ() + Math.sin(an) * l;
             Effets.part(w, i % 3 == 0 ? ParticleTypes.FLAME : i % 3 == 1 ? Effets.ROUGE : Effets.NOIR, x, y, z, 1, 0.25, 0.5, 0.25, 0.02);
         }

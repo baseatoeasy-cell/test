@@ -75,6 +75,7 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
         if (entity instanceof dev.behemothmoon.kharzuul.KharZuul && entity.isInvisible()) {
             return; // the night has him
         }
+        light = dev.behemothmoon.client.fx.KharZuulFx.lumiere(entity, light);
         CreatureSpecies species = entity.species();
         GlbModels.Loaded model = GlbModels.INSTANCE.get(species.model);
         if (model == null) {
@@ -199,6 +200,7 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
         cendre = (entity.state() & dev.behemothmoon.kharzuul.KharZuul.CENDRE) != 0;
         draw(model, pose, poseStack, buffers, light, overlay, hidden);
         cendre = false;
+        dev.behemothmoon.client.fx.KharZuulFx.corps(entity, model, pose, poseStack, buffers, partialTick);
         // v2.35.0 - models that play along with it (the golem's selenite light, the blocks it is built of)
         if (species.behavior.has("overlay")) {
             for (var e : species.behavior.getAsJsonArray("overlay")) {
@@ -224,6 +226,7 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
             }
         }
         poseStack.popPose();
+        dev.behemothmoon.client.fx.KharZuulFx.ciel(entity, poseStack, buffers, partialTick);
         super.render(entity, entityYaw, partialTick, poseStack, buffers, light);
     }
 
@@ -322,7 +325,7 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
                     tint = new float[]{(float) Math.pow(tint[0], 1 / 2.2), (float) Math.pow(tint[1], 1 / 2.2), (float) Math.pow(tint[2], 1 / 2.2), tint[3]};
                 }
                 if (cendre) {
-                    tint = new float[]{tint[0] * 0.34F, tint[1] * 0.24F, tint[2] * 0.27F, tint[3]};
+                    tint = new float[]{tint[0] * 0.50F, tint[1] * 0.35F, tint[2] * 0.38F, tint[3]};
                 }
                 float[] pos = pose.positions[node.mesh][p];
                 float[] nor = pose.normals[node.mesh][p];

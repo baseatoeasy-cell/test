@@ -25,7 +25,7 @@ final class Effets {
     static final DustParticleOptions ROUGE = new DustParticleOptions(new Vector3f(1.0F, 0.16F, 0.06F), 2.4F);
     static final DustParticleOptions BRAISE = new DustParticleOptions(new Vector3f(1.0F, 0.42F, 0.10F), 1.7F);
     static final DustParticleOptions OR = new DustParticleOptions(new Vector3f(1.0F, 0.78F, 0.32F), 2.2F);
-    static final DustParticleOptions NOIR = new DustParticleOptions(new Vector3f(0.05F, 0.01F, 0.03F), 3.6F);
+    static final DustParticleOptions NOIR = new DustParticleOptions(new Vector3f(0.05F, 0.01F, 0.03F), 2.6F);
 
     private Effets() {
     }
@@ -38,8 +38,15 @@ final class Effets {
     /** Particles everyone in the fight sees, even far away. */
     static void part(ServerLevel w, ParticleOptions p, double x, double y, double z, int n, double dx, double dy, double dz, double v) {
         for (ServerPlayer s : w.players()) {
-            if (s.distanceToSqr(x, y, z) < 110 * 110) {
-                w.sendParticles(s, p, true, x, y, z, n, dx, dy, dz, v);
+            double d = s.getEyePosition().distanceToSqr(x, y, z);
+            if (d < 110 * 110) {
+                // never a wall of smoke on the eyes: the great clouds stay away from them, the others let them through
+                boolean gros = p == ParticleTypes.EXPLOSION_EMITTER || p == ParticleTypes.EXPLOSION || p == NOIR || p == ParticleTypes.LARGE_SMOKE || p == ParticleTypes.CAMPFIRE_COSY_SMOKE;
+                if (p == ParticleTypes.EXPLOSION_EMITTER && d < 11 * 11) {
+                    w.sendParticles(s, ParticleTypes.LAVA, true, x, y, z, 10, 0.8, 0.2, 0.8, 0);
+                } else if (d > (gros ? 3.4 * 3.4 : 1.3 * 1.3)) {
+                    w.sendParticles(s, p, true, x, y, z, n, dx, dy, dz, v);
+                }
             }
         }
     }
@@ -205,7 +212,7 @@ final class Effets {
                 double s = v.x * d.x + v.z * d.z, e = Math.abs(v.x * d.z - v.z * d.x);
                 if (s > 0 && s < l && e < demi + 0.3 && p.getY() - sol(w, p.getX(), p.getZ(), p.getY()) < 0.9 && pris.add(p.getUUID())) {
                     roi.frappe(p, a, mult, 0.25, 0.15, o.add(d.scale(s - 1)), false);
-                    p.setSecondsOnFire(4);
+                    p.setSecondsOnFire(2);
                 }
             }
             return now < depart + reste;
@@ -330,7 +337,6 @@ final class Effets {
                 for (ServerPlayer p : roi.combattants()) {
                     if (Math.hypot(p.getX() - c.x, p.getZ() - c.z) > r + 0.5) {
                         roi.frappe(p, Attaque.ANEANTISSEMENT, 0.38, -0.5, 0.1, c, false);
-                        p.setSecondsOnFire(3);
                     }
                 }
             }
