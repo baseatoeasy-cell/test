@@ -1,0 +1,6 @@
+{
+  "parent": "sophisticatedbackpacks:block/backpack",
+  "textures": {
+    "clips": "behemoon_backpacks:block/selenite_clips"
+  }
+}

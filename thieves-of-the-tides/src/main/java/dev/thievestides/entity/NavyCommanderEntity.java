@@ -57,7 +57,7 @@ public class NavyCommanderEntity extends NavyEntity {
 
     @Override
     public void fireGun(LivingEntity target) {
-        Guns.shoot(this, target, 12.0F, 4.2F, 1.0F, true);
+        Guns.shoot(this, target, 12.0F * dev.thievestides.PaliersLink.gunScale(this), 4.2F, 1.0F, true);
     }
 
     @Override

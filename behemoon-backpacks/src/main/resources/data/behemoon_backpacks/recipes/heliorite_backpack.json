@@ -1,0 +1,21 @@
+{
+  "type": "sophisticatedbackpacks:smithing_backpack_upgrade",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "behemothmoon"
+    }
+  ],
+  "template": {
+    "item": "behemothmoon:heliorite_upgrade_smithing_template"
+  },
+  "base": {
+    "item": "behemoon_backpacks:selenite_backpack"
+  },
+  "addition": {
+    "item": "behemothmoon:heliorite"
+  },
+  "result": {
+    "item": "behemoon_backpacks:heliorite_backpack"
+  }
+}

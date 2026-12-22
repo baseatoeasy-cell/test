@@ -245,6 +245,7 @@ L = {
     "gui.thieves_tides.logbook.grudge": ("Grudge: %s/100 — %s (level %s/5)", "Rancune : %s/100 — %s (niveau %s/5)"),
     "gui.thieves_tides.logbook.raid.none": ("They don't hunt you: no raid will come.", "Ils ne te traquent pas : aucun raid ne viendra."),
     "gui.thieves_tides.logbook.raid.active": ("A raid is under way against you!", "Un raid est en cours contre toi !"),
+    "gui.thieves_tides.logbook.raid.tier": ("They hold a grudge, but their raids only start at the Expert tier.", "Ils t'en veulent, mais leurs raids ne commencent qu'au palier Expert."),
     "gui.thieves_tides.logbook.raid.any": ("A raid may come at any moment.", "Un raid peut tomber à tout moment."),
     "gui.thieves_tides.logbook.raid.minutes": ("No raid for at least %s min.", "Pas de raid avant au moins %s min."),
     "gui.thieves_tides.logbook.navy": ("⚓ The Navy", "⚓ La Marine"),
@@ -537,6 +538,13 @@ L = {
     "advancements.thieves_tides.pieces_of_eight.description": ("Get your hands on a doubloon", "Mets la main sur un doublon"),
     "advancements.thieves_tides.weathered_raid.title": ("Weathered the Storm", "Tempête essuyée"),
     "advancements.thieves_tides.weathered_raid.description": ("Survive a pirate raid sent after you", "Survis à un raid pirate lancé contre toi"),
+    "advancements.thieves_tides.strongest_raid.title": ("The Greatest Storm", "La plus grande des tempêtes"),
+    "advancements.thieves_tides.strongest_raid.description": ("Survive the strongest pirate raid: the one sent at the highest grudge (level 5), led by a Grand Corsair",
+                                                              "Survis au raid pirate le plus fort : celui lancé quand leur rancune est au maximum (niveau 5), mené par un Grand Corsaire"),
+    "advancements.thieves_tides.aboard.title": ("Permission to Come Aboard", "Permission de monter à bord"),
+    "advancements.thieves_tides.aboard.description": ("Set foot on a ship of the Navy, of the pirates or of a merchant", "Monte sur un navire de la Marine, des pirates ou d'un marchand"),
+    "advancements.thieves_tides.pirate_helm.title": ("Under the Black Flag", "Sous le pavillon noir"),
+    "advancements.thieves_tides.pirate_helm.description": ("Take command of a captured pirate ship and sail her", "Prends le commandement d'un navire pirate capturé et lève l'ancre"),
     "advancements.thieves_tides.at_the_helm.title": ("Captain on Deck", "Capitaine sur le pont"),
     "advancements.thieves_tides.at_the_helm.description": ("Take the helm of your own ship and set sail", "Prends la barre de ton propre navire et lève l'ancre"),
     "advancements.thieves_tides.gun_crew.title": ("Gun Crew", "Servants de pièce"),
@@ -1218,7 +1226,10 @@ adv("broadside", M + "cannonball", "task", M + "first_shot", 20)
 adv("pieces_of_eight", M + "doubloon", "task", M + "root", 10,
     {"doubloon": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": [M + "doubloon"]}]}}})
 adv("weathered_raid", "minecraft:shield", "goal", M + "marked", 80)
+adv("strongest_raid", "minecraft:totem_of_undying", "challenge", M + "weathered_raid", 500)
+adv("aboard", "minecraft:spyglass", "task", M + "root", 20)
 adv("at_the_helm", M + "ship_wheel", "goal", M + "capture_ship", 50)
+adv("pirate_helm", "minecraft:black_banner", "goal", M + "at_the_helm", 100)
 adv("gun_crew", M + "pirate_cannon", "task", M + "at_the_helm", 30)
 adv("floating_fortress", "minecraft:dispenser", "challenge", M + "at_the_helm", 200)
 adv("privateer", M + "navy_contract", "goal", M + "contract", 100)

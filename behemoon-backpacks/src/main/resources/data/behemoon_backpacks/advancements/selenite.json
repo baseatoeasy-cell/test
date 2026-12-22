@@ -1,0 +1,38 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "behemothmoon"
+    }
+  ],
+  "parent": "behemoon_backpacks:sanguinite",
+  "display": {
+    "icon": {
+      "item": "behemoon_backpacks:selenite_backpack"
+    },
+    "title": {
+      "translate": "advancements.behemoon_backpacks.selenite.title"
+    },
+    "description": {
+      "translate": "advancements.behemoon_backpacks.selenite.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "has_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemoon_backpacks:selenite_backpack"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 300
+  }
+}

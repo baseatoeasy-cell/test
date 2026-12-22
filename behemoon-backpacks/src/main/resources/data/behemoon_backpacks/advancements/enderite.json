@@ -1,0 +1,32 @@
+{
+  "parent": "behemoon_backpacks:root",
+  "display": {
+    "icon": {
+      "item": "behemoon_backpacks:enderite_backpack"
+    },
+    "title": {
+      "translate": "advancements.behemoon_backpacks.enderite.title"
+    },
+    "description": {
+      "translate": "advancements.behemoon_backpacks.enderite.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "has_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemoon_backpacks:enderite_backpack"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

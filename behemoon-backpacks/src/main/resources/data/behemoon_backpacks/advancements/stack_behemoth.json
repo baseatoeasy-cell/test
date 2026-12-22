@@ -1,0 +1,38 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "behemothmoon"
+    }
+  ],
+  "parent": "behemoon_backpacks:stack_enderite",
+  "display": {
+    "icon": {
+      "item": "behemoon_backpacks:stack_upgrade_behemoth_tier"
+    },
+    "title": {
+      "translate": "advancements.behemoon_backpacks.stack_behemoth.title"
+    },
+    "description": {
+      "translate": "advancements.behemoon_backpacks.stack_behemoth.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "has_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemoon_backpacks:stack_upgrade_behemoth_tier"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 200
+  }
+}

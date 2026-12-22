@@ -1,10 +1,13 @@
 package dev.behemoon.backpacks.client;
 
 import dev.behemoon.backpacks.BehemoonBackpacks;
+import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.block.Block;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RegisterColorHandlersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.registries.RegistryObject;
 import net.p3pp3rf1y.sophisticatedbackpacks.backpack.BackpackBlockEntity;
 import net.p3pp3rf1y.sophisticatedbackpacks.backpack.BackpackItem;
 import net.p3pp3rf1y.sophisticatedcore.util.WorldHelper;
@@ -22,7 +25,7 @@ public final class ClientEvents {
         event.register((stack, tint) -> {
             if (tint > 1 || !(stack.getItem() instanceof BackpackItem)) return -1;
             return tint == 0 ? BackpackItem.getMainColor(stack) : BackpackItem.getAccentColor(stack);
-        }, BehemoonBackpacks.ENDERITE_BACKPACK.get(), BehemoonBackpacks.BEHEMOTH_BACKPACK.get());
+        }, BehemoonBackpacks.BACKPACKS.stream().map(RegistryObject::get).toArray(ItemLike[]::new));
     }
 
     @SubscribeEvent
@@ -32,6 +35,6 @@ public final class ClientEvents {
             return WorldHelper.getBlockEntity(level, pos, BackpackBlockEntity.class)
                     .map(be -> tint == 0 ? be.getMainColor() : be.getAccentColor())
                     .orElse(tint == 0 ? DEFAULT_MAIN : DEFAULT_ACCENT);
-        }, BehemoonBackpacks.ENDERITE_BACKPACK_BLOCK.get(), BehemoonBackpacks.BEHEMOTH_BACKPACK_BLOCK.get());
+        }, BehemoonBackpacks.BACKPACK_BLOCKS.stream().map(RegistryObject::get).toArray(Block[]::new));
     }
 }

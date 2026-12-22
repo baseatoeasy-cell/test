@@ -1,0 +1,38 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "behemothmoon"
+    }
+  ],
+  "parent": "behemoon_backpacks:lunar_silver",
+  "display": {
+    "icon": {
+      "item": "behemoon_backpacks:sanguinite_backpack"
+    },
+    "title": {
+      "translate": "advancements.behemoon_backpacks.sanguinite.title"
+    },
+    "description": {
+      "translate": "advancements.behemoon_backpacks.sanguinite.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "has_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemoon_backpacks:sanguinite_backpack"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 250
+  }
+}

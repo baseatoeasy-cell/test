@@ -813,4 +813,21 @@ public class TidesGameTests {
             e.discard();
         }
     }
+
+    /** 3.2.0: the advancements Behemoon : Paliers asks for, and what counts as the strongest raid. */
+    @GameTest(template = "test_basin", timeoutTicks = 20)
+    public static void paliersLink(GameTestHelper helper) {
+        for (String name : new String[]{"aboard", "pirate_helm", "strongest_raid", "fort_bonus_3"}) {
+            helper.assertTrue(helper.getLevel().getServer().getAdvancements().getAdvancement(ThievesTides.id(name)) != null, "missing advancement " + name);
+        }
+        helper.assertTrue(dev.thievestides.PirateRaids.strongest(80) && !dev.thievestides.PirateRaids.strongest(79), "strongest raid threshold");
+        helper.assertTrue(dev.thievestides.PirateRaids.partyFor(80).corsairs() == 1, "a Grand Corsair leads the strongest raid");
+        var marine = ThievesTides.MARINE.get().create(helper.getLevel());
+        helper.assertTrue(dev.thievestides.PaliersLink.gunScale(marine) == 1.0F, "no level, no bonus");
+        marine.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE).addPermanentModifier(
+                new net.minecraft.world.entity.ai.attributes.AttributeModifier(java.util.UUID.fromString("5b0f8a4e-2d0b-4f3e-9b6a-6a1f0c7d3e02"),
+                        "Paliers", 0.30, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.MULTIPLY_BASE));
+        helper.assertTrue(Math.abs(dev.thievestides.PaliersLink.gunScale(marine) - 1.30F) < 0.001F, "a levelled rifleman shoots harder");
+        helper.succeed();
+    }
 }

@@ -762,6 +762,7 @@ public class ShipEntity extends Entity {
             tickArrival();
             return;
         }
+        if (tickCount % 20 == 7) welcomeAboard();
         if (anchorCooldown > 0) anchorCooldown--;
         if (phase == Phase.ANCHORED) {
             tickAnchored();
@@ -785,6 +786,15 @@ public class ShipEntity extends Entity {
         fireVolley();
         modeTicks++;
         age++;
+    }
+
+    /** Whoever stands on (or rides) a ship of the Navy, of the pirates or of a merchant has been aboard. */
+    private void welcomeAboard() {
+        for (Player p : level().players()) {
+            if (p instanceof ServerPlayer sp && !p.isSpectator() && p.isAlive() && (p.getRootVehicle() == this || contains(p.position()))) {
+                Grudge.award(sp, "aboard");
+            }
+        }
     }
 
     private void clientTick() {
@@ -1948,6 +1958,7 @@ public class ShipEntity extends Entity {
         level.playSound(null, blockPosition(), SoundEvents.CHAIN_BREAK, SoundSource.NEUTRAL, 3.0F, 0.5F);
         player.displayClientMessage(Component.translatable("message.thieves_tides.helm_help").withStyle(ChatFormatting.YELLOW), false);
         Grudge.award(player, "at_the_helm");
+        if (cls.isPirate()) Grudge.award(player, "pirate_helm");
         if (!deckGuns.isEmpty()) Grudge.award(player, "floating_fortress");
         syncDeck();
         return InteractionResult.SUCCESS;

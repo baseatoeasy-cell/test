@@ -1,0 +1,32 @@
+{
+  "parent": "behemoon_backpacks:enderite",
+  "display": {
+    "icon": {
+      "item": "behemoon_backpacks:stack_upgrade_enderite_tier"
+    },
+    "title": {
+      "translate": "advancements.behemoon_backpacks.stack_enderite.title"
+    },
+    "description": {
+      "translate": "advancements.behemoon_backpacks.stack_enderite.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "has_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemoon_backpacks:stack_upgrade_enderite_tier"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

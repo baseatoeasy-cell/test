@@ -45,6 +45,6 @@ public class MarineEntity extends NavyEntity {
     @Override
     public void fireGun(LivingEntity target) {
         // ~90 % of the shots hit a standing man at 40 blocks
-        Guns.shoot(this, target, 9.0F, 4.2F, 0.55F, true);
+        Guns.shoot(this, target, 9.0F * dev.thievestides.PaliersLink.gunScale(this), 4.2F, 0.55F, true);
     }
 }

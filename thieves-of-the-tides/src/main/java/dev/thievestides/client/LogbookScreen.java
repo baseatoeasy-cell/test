@@ -76,6 +76,7 @@ public class LogbookScreen extends Screen {
         int m = data.raidMinutes();
         Component raid = m == -1 ? Component.translatable("gui.thieves_tides.logbook.raid.none")
                 : m == -2 ? Component.translatable("gui.thieves_tides.logbook.raid.active")
+                : m == -3 ? Component.translatable("gui.thieves_tides.logbook.raid.tier")
                 : m == 0 ? Component.translatable("gui.thieves_tides.logbook.raid.any")
                 : Component.translatable("gui.thieves_tides.logbook.raid.minutes", m);
         y = text(g, raid, x, y, w, m == -2 || m == 0 ? RED : FADED);

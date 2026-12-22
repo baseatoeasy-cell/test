@@ -1,0 +1,38 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "behemothmoon"
+    }
+  ],
+  "parent": "behemoon_backpacks:behemoth",
+  "display": {
+    "icon": {
+      "item": "behemoon_backpacks:lunar_silver_backpack"
+    },
+    "title": {
+      "translate": "advancements.behemoon_backpacks.lunar_silver.title"
+    },
+    "description": {
+      "translate": "advancements.behemoon_backpacks.lunar_silver.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "has_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemoon_backpacks:lunar_silver_backpack"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 200
+  }
+}

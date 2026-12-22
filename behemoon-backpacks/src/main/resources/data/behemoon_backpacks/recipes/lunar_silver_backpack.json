@@ -1,0 +1,28 @@
+{
+  "type": "sophisticatedbackpacks:backpack_upgrade",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "behemothmoon"
+    }
+  ],
+  "pattern": [
+    "III",
+    "IBI",
+    "IKI"
+  ],
+  "key": {
+    "I": {
+      "item": "behemothmoon:lunar_silver_ingot"
+    },
+    "K": {
+      "item": "behemothmoon:lunar_silver_block"
+    },
+    "B": {
+      "item": "behemoon_backpacks:behemoth_backpack"
+    }
+  },
+  "result": {
+    "item": "behemoon_backpacks:lunar_silver_backpack"
+  }
+}

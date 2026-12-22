@@ -92,7 +92,7 @@ public final class PirateRaids {
             if (player.isCreative() || player.isSpectator() || !player.isAlive()) continue;
             weathered(level, player);
             int grudge = Grudge.level(player);
-            if (grudge <= 0) continue;
+            if (grudge <= 0 || !PaliersLink.raidsAllowed(player)) continue;
             CompoundTag data = persisted(player);
             long cooldown = (long) (COOLDOWN_MINUTES[grudge - 1] * PiratesConfig.RAID_COOLDOWN_SCALE.get() * 1200L);
             if (level.getGameTime() - data.getLong(LAST_RAID) < cooldown) continue;
@@ -127,6 +127,13 @@ public final class PirateRaids {
         return Mth.clamp(total, 1, GROUP_MAX);
     }
 
+    /** How strong the raid under way is (its points): surviving the strongest kind has its own advancement. */
+    private static void remember(ServerPlayer p, int points) {
+        CompoundTag data = persisted(p);
+        data.putInt(RAID_POINTS, points);
+        p.getPersistentData().put(Player.PERSISTED_NBT_TAG, data);
+    }
+
     private static void mark(ServerPlayer p, long time, boolean active) {
         CompoundTag data = persisted(p);
         data.putLong(LAST_RAID, time);
@@ -140,6 +147,7 @@ public final class PirateRaids {
         if (!launch(level, leader, points)) return false;
         for (ServerPlayer p : group) {
             mark(p, level.getGameTime(), true);
+            remember(p, points);
             if (p != leader) {
                 p.sendSystemMessage(Component.translatable("message.thieves_tides.raid_group", leader.getDisplayName(), points).withStyle(ChatFormatting.DARK_RED));
                 p.playNotifySound(ThievesTides.RAID_HORN.get(), SoundSource.HOSTILE, 0.9F, 1.0F);
@@ -341,14 +349,21 @@ public final class PirateRaids {
     }
 
     private static final String RAID_ACTIVE = "TidesRaidActive";
+    private static final String RAID_POINTS = "TidesRaidPoints";
+
+    /** The strongest raid there is: sent at the highest grudge (level 5), led by a Grand Corsair. */
+    public static boolean strongest(int points) {
+        return points >= Grudge.THRESHOLDS[Grudge.THRESHOLDS.length - 1];
+    }
 
     /**
      * For the logbook: -1 = the pirates don't hunt this player, -2 = a raid is under way, 0 = one may come at any
-     * moment, n = at least n minutes of peace left.
+     * moment, n = at least n minutes of peace left, -3 = they wait for his tier (Behemoon : Paliers).
      */
     public static int minutesToRaid(ServerPlayer player) {
         int grudge = Grudge.level(player);
         if (grudge <= 0 || !PiratesConfig.RAIDS_ENABLED.get()) return -1;
+        if (!PaliersLink.raidsAllowed(player)) return -3;
         CompoundTag data = persisted(player);
         if (data.getBoolean(RAID_ACTIVE)) return -2;
         long cooldown = (long) (COOLDOWN_MINUTES[grudge - 1] * PiratesConfig.RAID_COOLDOWN_SCALE.get() * 1200L);
@@ -367,6 +382,7 @@ public final class PirateRaids {
         data.putBoolean(RAID_ACTIVE, false);
         player.getPersistentData().put(Player.PERSISTED_NBT_TAG, data);
         Grudge.award(player, "weathered_raid");
+        if (strongest(data.getInt(RAID_POINTS))) Grudge.award(player, "strongest_raid");
         reward(level, player);
     }
 

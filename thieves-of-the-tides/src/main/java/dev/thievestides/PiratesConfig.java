@@ -20,6 +20,7 @@ public final class PiratesConfig {
     public static final ForgeConfigSpec.IntValue FORT_RAID_MINUTES;
     public static final ForgeConfigSpec.IntValue RAID_MIN_STAY;
     public static final ForgeConfigSpec.IntValue FORT_RAID_MAX_ASHORE;
+    public static final ForgeConfigSpec.IntValue RAIDS_FROM_PALIER;
 
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -45,6 +46,9 @@ public final class PiratesConfig {
         FORT_RAID_MAX_ASHORE = b.comment("Most pirates of a fort raid's land party ashore at once; the others come in waves as they fall.",
                 "Lower it if the endgame raids (up to 50 pirates ashore, plus the ships' crews) slow the game down.")
                 .defineInRange("fortRaidMaxAshore", 60, 5, 200);
+        RAIDS_FROM_PALIER = b.comment("With the Behemoon : Paliers mod: no pirate raid (on a player or on his fort) before he reaches this tier.",
+                "0 Beginner, 1 Adventurer, 2 Expert, 3 Master, 4 Legend. Without Paliers, raids come whatever happens.")
+                .defineInRange("raidsFromPalier", 2, 0, 6);
         b.pop();
         b.comment("Ships sailing the oceans: merchants, the Navy and pirates").push("ships");
         SHIPS_ENABLED = b.define("enabled", true);

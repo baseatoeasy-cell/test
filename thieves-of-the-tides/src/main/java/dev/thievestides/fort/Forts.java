@@ -393,6 +393,15 @@ public final class Forts {
             replaceOfficer(level, data, f);
             ServerPlayer warden = level.getServer().getPlayerList().getPlayer(f.warden);
             boolean home = warden != null && warden.level() == level && warden.isAlive() && warden.distanceToSqr(f.center().getCenter()) < 160 * 160;
+            if (warden != null && !dev.thievestides.PaliersLink.raidsAllowed(warden)) {
+                // Behemoon : Paliers: the pirates leave his fort alone until he is an Expert
+                if (now >= f.nextRaid - 1200) {
+                    f.nextRaid = now + 1200L * Math.max(2, PiratesConfig.FORT_RAID_MINUTES.get() / 2);
+                    f.warned = false;
+                    data.setDirty();
+                }
+                continue;
+            }
             if (!f.warned && now >= f.nextRaid - 1200 && home) {
                 f.warned = true;
                 data.setDirty();

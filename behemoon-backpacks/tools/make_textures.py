@@ -10,6 +10,11 @@ OUT = "src/main/resources/assets/behemoon_backpacks/textures/"
 PALETTES = {
     "enderite": [(6, 26, 24), (16, 62, 55), (27, 100, 88), (60, 170, 150), (150, 245, 220)],
     "behemoth": [(24, 8, 30), (66, 28, 82), (112, 56, 140), (190, 92, 200), (255, 170, 225)],
+    # 1.1.0: sampled from Behemoth Moon's ingots and blocks
+    "lunar_silver": [(23, 18, 39), (80, 75, 106), (141, 136, 168), (194, 185, 209), (250, 246, 255)],
+    "sanguinite": [(25, 4, 6), (76, 14, 20), (128, 28, 34), (190, 66, 60), (255, 170, 120)],
+    "selenite": [(24, 60, 58), (76, 142, 132), (130, 200, 182), (185, 235, 220), (240, 255, 250)],
+    "heliorite": [(30, 27, 34), (92, 66, 34), (170, 130, 74), (228, 200, 146), (255, 252, 232)],
 }
 
 def ramp(pal, t):
@@ -36,5 +41,6 @@ def recolor(name, pal, lo=None, hi=None):
 
 for tier, pal in PALETTES.items():
     recolor("block/netherite_clips.png", pal, lo=0, hi=170).save(OUT + f"block/{tier}_clips.png")
-    recolor("item/stack_upgrade_tier_4.png", pal).save(OUT + f"item/stack_upgrade_{tier}_tier.png")
+    if tier in ("enderite", "behemoth"):
+        recolor("item/stack_upgrade_tier_4.png", pal).save(OUT + f"item/stack_upgrade_{tier}_tier.png")
 print("ok")

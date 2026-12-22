@@ -43,7 +43,8 @@ jobs:
           set -o pipefail
           ./gradlew runGameTestServer --no-daemon 2>&1 | tee build/libs/${{ matrix.project }}-gametest.log || echo "GAME TESTS FAILED" | tee -a build/libs/${{ matrix.project }}-gametest.log
       - name: In-game pictures
-        if: always() && matrix.project == 'thieves-of-the-tides'
+        # "[no pictures]" in the commit message skips them (they take up to an hour)
+        if: always() && matrix.project == 'thieves-of-the-tides' && !contains(github.event.head_commit.message, '[no pictures]')
         timeout-minutes: 55
         working-directory: ${{ matrix.project }}
         run: |

@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "item": "minecraft:totem_of_undying"
+    },
+    "title": {
+      "translate": "advancements.thieves_tides.strongest_raid.title"
+    },
+    "description": {
+      "translate": "advancements.thieves_tides.strongest_raid.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "thieves_tides:weathered_raid",
+  "rewards": {
+    "experience": 500
+  }
+}

@@ -26,6 +26,7 @@ import org.slf4j.Logger;
 
 import java.lang.reflect.Field;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 @Mod(BehemoonBackpacks.MODID)
@@ -41,10 +42,31 @@ public class BehemoonBackpacks {
     public static final RegistryObject<BackpackBlock> ENDERITE_BACKPACK_BLOCK = BLOCKS.register("enderite_backpack", () -> new BackpackBlock(1200.0F));
     public static final RegistryObject<BackpackBlock> BEHEMOTH_BACKPACK_BLOCK = BLOCKS.register("behemoth_backpack", () -> new BackpackBlock(1200.0F));
 
+    // 1.1.0: the materials of the Behemoth Moon, from the Lunar Silver to the Heliorite.
+    public static final RegistryObject<BackpackBlock> LUNAR_SILVER_BACKPACK_BLOCK = BLOCKS.register("lunar_silver_backpack", () -> new BackpackBlock(1200.0F));
+    public static final RegistryObject<BackpackBlock> SANGUINITE_BACKPACK_BLOCK = BLOCKS.register("sanguinite_backpack", () -> new BackpackBlock(1200.0F));
+    public static final RegistryObject<BackpackBlock> SELENITE_BACKPACK_BLOCK = BLOCKS.register("selenite_backpack", () -> new BackpackBlock(1200.0F));
+    public static final RegistryObject<BackpackBlock> HELIORITE_BACKPACK_BLOCK = BLOCKS.register("heliorite_backpack", () -> new BackpackBlock(1200.0F));
+
     public static final RegistryObject<BackpackItem> ENDERITE_BACKPACK = ITEMS.register("enderite_backpack",
             () -> new BackpackItem(BBConfig.ENDERITE_SLOTS::get, BBConfig.ENDERITE_UPGRADES::get, ENDERITE_BACKPACK_BLOCK, Item.Properties::fireResistant));
     public static final RegistryObject<BackpackItem> BEHEMOTH_BACKPACK = ITEMS.register("behemoth_backpack",
             () -> new BackpackItem(BBConfig.BEHEMOTH_SLOTS::get, BBConfig.BEHEMOTH_UPGRADES::get, BEHEMOTH_BACKPACK_BLOCK, Item.Properties::fireResistant));
+
+    public static final RegistryObject<BackpackItem> LUNAR_SILVER_BACKPACK = ITEMS.register("lunar_silver_backpack",
+            () -> new BackpackItem(BBConfig.LUNAR_SILVER_SLOTS::get, BBConfig.LUNAR_SILVER_UPGRADES::get, LUNAR_SILVER_BACKPACK_BLOCK, Item.Properties::fireResistant));
+    public static final RegistryObject<BackpackItem> SANGUINITE_BACKPACK = ITEMS.register("sanguinite_backpack",
+            () -> new BackpackItem(BBConfig.SANGUINITE_SLOTS::get, BBConfig.SANGUINITE_UPGRADES::get, SANGUINITE_BACKPACK_BLOCK, Item.Properties::fireResistant));
+    public static final RegistryObject<BackpackItem> SELENITE_BACKPACK = ITEMS.register("selenite_backpack",
+            () -> new BackpackItem(BBConfig.SELENITE_SLOTS::get, BBConfig.SELENITE_UPGRADES::get, SELENITE_BACKPACK_BLOCK, Item.Properties::fireResistant));
+    public static final RegistryObject<BackpackItem> HELIORITE_BACKPACK = ITEMS.register("heliorite_backpack",
+            () -> new BackpackItem(BBConfig.HELIORITE_SLOTS::get, BBConfig.HELIORITE_UPGRADES::get, HELIORITE_BACKPACK_BLOCK, Item.Properties::fireResistant));
+
+    /** Every backpack of the mod, from the smallest to the greatest. */
+    public static final List<RegistryObject<BackpackItem>> BACKPACKS = List.of(ENDERITE_BACKPACK, BEHEMOTH_BACKPACK,
+            LUNAR_SILVER_BACKPACK, SANGUINITE_BACKPACK, SELENITE_BACKPACK, HELIORITE_BACKPACK);
+    public static final List<RegistryObject<BackpackBlock>> BACKPACK_BLOCKS = List.of(ENDERITE_BACKPACK_BLOCK, BEHEMOTH_BACKPACK_BLOCK,
+            LUNAR_SILVER_BACKPACK_BLOCK, SANGUINITE_BACKPACK_BLOCK, SELENITE_BACKPACK_BLOCK, HELIORITE_BACKPACK_BLOCK);
 
     // Tier 4 is x16 in Sophisticated Backpacks: Enderite x32, Behemoth x64 (Omega stays above).
     public static final RegistryObject<StackUpgradeItem> STACK_UPGRADE_ENDERITE = ITEMS.register("stack_upgrade_enderite_tier",
@@ -54,10 +76,9 @@ public class BehemoonBackpacks {
 
     public static final RegistryObject<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.behemoon_backpacks"))
-            .icon(() -> new ItemStack(BEHEMOTH_BACKPACK.get()))
+            .icon(() -> new ItemStack(HELIORITE_BACKPACK.get()))
             .displayItems((params, out) -> {
-                out.accept(ENDERITE_BACKPACK.get());
-                out.accept(BEHEMOTH_BACKPACK.get());
+                BACKPACKS.forEach(b -> out.accept(b.get()));
                 out.accept(STACK_UPGRADE_ENDERITE.get());
                 out.accept(STACK_UPGRADE_BEHEMOTH.get());
             })
@@ -76,7 +97,7 @@ public class BehemoonBackpacks {
         event.enqueueWork(BehemoonBackpacks::addBlocksToBackpackBlockEntity);
     }
 
-    /** The placed backpack uses Sophisticated Backpacks' block entity: our two blocks must be declared valid for it. */
+    /** The placed backpack uses Sophisticated Backpacks' block entity: our blocks must be declared valid for it. */
     @SuppressWarnings("unchecked")
     private static void addBlocksToBackpackBlockEntity() {
         BlockEntityType<?> type = ModBlocks.BACKPACK_TILE_TYPE.get();
@@ -85,8 +106,7 @@ public class BehemoonBackpacks {
                 if (!Set.class.isAssignableFrom(field.getType())) continue;
                 field.setAccessible(true);
                 Set<Block> valid = new HashSet<>((Set<Block>) field.get(type));
-                valid.add(ENDERITE_BACKPACK_BLOCK.get());
-                valid.add(BEHEMOTH_BACKPACK_BLOCK.get());
+                BACKPACK_BLOCKS.forEach(b -> valid.add(b.get()));
                 field.set(type, valid);
                 return;
             }

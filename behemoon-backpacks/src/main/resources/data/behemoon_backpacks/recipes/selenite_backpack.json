@@ -1,0 +1,28 @@
+{
+  "type": "sophisticatedbackpacks:backpack_upgrade",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "behemothmoon"
+    }
+  ],
+  "pattern": [
+    "III",
+    "IBI",
+    "IKI"
+  ],
+  "key": {
+    "I": {
+      "item": "behemothmoon:selenite_gem"
+    },
+    "K": {
+      "item": "behemothmoon:selenite_block"
+    },
+    "B": {
+      "item": "behemoon_backpacks:sanguinite_backpack"
+    }
+  },
+  "result": {
+    "item": "behemoon_backpacks:selenite_backpack"
+  }
+}

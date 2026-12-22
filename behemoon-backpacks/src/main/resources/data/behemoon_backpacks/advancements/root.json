@@ -1,0 +1,42 @@
+{
+  "display": {
+    "icon": {
+      "item": "behemoon_backpacks:enderite_backpack"
+    },
+    "title": {
+      "translate": "advancements.behemoon_backpacks.root.title"
+    },
+    "description": {
+      "translate": "advancements.behemoon_backpacks.root.description"
+    },
+    "frame": "task",
+    "background": "minecraft:textures/block/purple_wool.png",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "has_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "sophisticatedbackpacks:backpack",
+              "sophisticatedbackpacks:copper_backpack",
+              "sophisticatedbackpacks:iron_backpack",
+              "sophisticatedbackpacks:gold_backpack",
+              "sophisticatedbackpacks:diamond_backpack",
+              "sophisticatedbackpacks:netherite_backpack",
+              "behemoon_backpacks:enderite_backpack",
+              "behemoon_backpacks:behemoth_backpack",
+              "behemoon_backpacks:lunar_silver_backpack",
+              "behemoon_backpacks:sanguinite_backpack",
+              "behemoon_backpacks:selenite_backpack",
+              "behemoon_backpacks:heliorite_backpack"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
