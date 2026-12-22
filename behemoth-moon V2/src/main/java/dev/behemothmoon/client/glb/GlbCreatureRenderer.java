@@ -72,6 +72,9 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
 
     @Override
     public void render(T entity, float entityYaw, float partialTick, PoseStack poseStack, MultiBufferSource buffers, int light) {
+        if (entity instanceof dev.behemothmoon.kharzuul.KharZuul && entity.isInvisible()) {
+            return; // the night has him
+        }
         CreatureSpecies species = entity.species();
         GlbModels.Loaded model = GlbModels.INSTANCE.get(species.model);
         if (model == null) {
@@ -193,7 +196,9 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
                 }
             }
         }
+        cendre = (entity.state() & dev.behemothmoon.kharzuul.KharZuul.CENDRE) != 0;
         draw(model, pose, poseStack, buffers, light, overlay, hidden);
+        cendre = false;
         // v2.35.0 - models that play along with it (the golem's selenite light, the blocks it is built of)
         if (species.behavior.has("overlay")) {
             for (var e : species.behavior.getAsJsonArray("overlay")) {
@@ -269,7 +274,7 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
             return;
         }
         if (!entity.clipLoops()) {
-            st.phase = (float) Mth.clamp((now - st.start) / 20.0, 0.0, duration);
+            st.phase = (float) Mth.clamp((now - st.start) / 20.0 * entity.clipRate(), 0.0, duration);
             return;
         }
         st.speed += (entity.groundSpeed() - st.speed) * (float) Math.min(1.0, dt * 0.25);
@@ -282,6 +287,9 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
         st.rate += (target - st.rate) * (float) Math.min(1.0, dt * 0.15);
         st.phase = (float) ((st.phase + dt / 20.0 * st.rate) % duration);
     }
+
+    /** Khar'Zuul - what he raises is drawn as burnt stone (render thread only). */
+    private static boolean cendre;
 
     private static final ResourceLocation PLAIN = new ResourceLocation("behemothmoon", "textures/entity/glb_plain.png");
 
@@ -312,6 +320,9 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
                     // v2.25.0 - a plain material (the Titan's metals): its own colour, linear in the GLB, shown as in Blender
                     color = PLAIN;
                     tint = new float[]{(float) Math.pow(tint[0], 1 / 2.2), (float) Math.pow(tint[1], 1 / 2.2), (float) Math.pow(tint[2], 1 / 2.2), tint[3]};
+                }
+                if (cendre) {
+                    tint = new float[]{tint[0] * 0.34F, tint[1] * 0.24F, tint[2] * 0.27F, tint[3]};
                 }
                 float[] pos = pose.positions[node.mesh][p];
                 float[] nor = pose.normals[node.mesh][p];

@@ -1,0 +1,1 @@
+{"id":"ombre_khar_zuul","model":"korvath_iii","width":1.6,"height":4.0,"health":266,"speed":0.3,"armor":8,"attack":14,"knockback_resistance":0.8,"category":"monster","fire_immune":true,"xp":[0,0],"clips":{},"behavior":{"persistent":true}}

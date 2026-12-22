@@ -7380,5 +7380,208 @@
     "sounds": [
       "behemothmoon:miroir_aelthir/silence"
     ]
+  },
+  "creature.khar_zuul.bouclier": {
+    "subtitle": "subtitles.behemothmoon.creature.khar_zuul.bouclier",
+    "sounds": [
+      {
+        "name": "behemothmoon:khar_zuul/bouclier",
+        "volume": 1.0,
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "creature.khar_zuul.bride": {
+    "subtitle": "subtitles.behemothmoon.creature.khar_zuul.bride",
+    "sounds": [
+      {
+        "name": "behemothmoon:khar_zuul/bride",
+        "volume": 1.0,
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "creature.khar_zuul.charge": {
+    "subtitle": "subtitles.behemothmoon.creature.khar_zuul.charge",
+    "sounds": [
+      {
+        "name": "behemothmoon:khar_zuul/charge",
+        "volume": 1.0,
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "creature.khar_zuul.claque": {
+    "subtitle": "subtitles.behemothmoon.creature.khar_zuul.claque",
+    "sounds": [
+      {
+        "name": "behemothmoon:khar_zuul/claque",
+        "volume": 1.0,
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "creature.khar_zuul.coeur": {
+    "subtitle": "subtitles.behemothmoon.creature.khar_zuul.coeur",
+    "sounds": [
+      {
+        "name": "behemothmoon:khar_zuul/coeur",
+        "volume": 1.0,
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "creature.khar_zuul.elan": {
+    "subtitle": "subtitles.behemothmoon.creature.khar_zuul.elan",
+    "sounds": [
+      {
+        "name": "behemothmoon:khar_zuul/elan",
+        "volume": 1.0,
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "creature.khar_zuul.epee": {
+    "subtitle": "subtitles.behemothmoon.creature.khar_zuul.epee",
+    "sounds": [
+      {
+        "name": "behemothmoon:khar_zuul/epee",
+        "volume": 1.0,
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "creature.khar_zuul.fin": {
+    "subtitle": "subtitles.behemothmoon.creature.khar_zuul.fin",
+    "sounds": [
+      {
+        "name": "behemothmoon:khar_zuul/fin",
+        "volume": 1.0,
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "creature.khar_zuul.lame": {
+    "subtitle": "subtitles.behemothmoon.creature.khar_zuul.lame",
+    "sounds": [
+      {
+        "name": "behemothmoon:khar_zuul/lame",
+        "volume": 1.0,
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "creature.khar_zuul.meteore": {
+    "subtitle": "subtitles.behemothmoon.creature.khar_zuul.meteore",
+    "sounds": [
+      {
+        "name": "behemothmoon:khar_zuul/meteore",
+        "volume": 1.0,
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "creature.khar_zuul.nuit": {
+    "subtitle": "subtitles.behemothmoon.creature.khar_zuul.nuit",
+    "sounds": [
+      {
+        "name": "behemothmoon:khar_zuul/nuit",
+        "volume": 1.0,
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "creature.khar_zuul.onde": {
+    "subtitle": "subtitles.behemothmoon.creature.khar_zuul.onde",
+    "sounds": [
+      {
+        "name": "behemothmoon:khar_zuul/onde",
+        "volume": 1.0,
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "creature.khar_zuul.phase": {
+    "subtitle": "subtitles.behemothmoon.creature.khar_zuul.phase",
+    "sounds": [
+      {
+        "name": "behemothmoon:khar_zuul/phase",
+        "volume": 1.0,
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "creature.khar_zuul.poing": {
+    "subtitle": "subtitles.behemothmoon.creature.khar_zuul.poing",
+    "sounds": [
+      {
+        "name": "behemothmoon:khar_zuul/poing",
+        "volume": 1.0,
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "creature.khar_zuul.portail": {
+    "subtitle": "subtitles.behemothmoon.creature.khar_zuul.portail",
+    "sounds": [
+      {
+        "name": "behemothmoon:khar_zuul/portail",
+        "volume": 1.0,
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "creature.khar_zuul.rayon": {
+    "subtitle": "subtitles.behemothmoon.creature.khar_zuul.rayon",
+    "sounds": [
+      {
+        "name": "behemothmoon:khar_zuul/rayon",
+        "volume": 1.0,
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "creature.khar_zuul.releve": {
+    "subtitle": "subtitles.behemothmoon.creature.khar_zuul.releve",
+    "sounds": [
+      {
+        "name": "behemothmoon:khar_zuul/releve",
+        "volume": 1.0,
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "creature.khar_zuul.rugit": {
+    "subtitle": "subtitles.behemothmoon.creature.khar_zuul.rugit",
+    "sounds": [
+      {
+        "name": "behemothmoon:khar_zuul/rugit",
+        "volume": 1.0,
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "creature.khar_zuul.souffle": {
+    "subtitle": "subtitles.behemothmoon.creature.khar_zuul.souffle",
+    "sounds": [
+      {
+        "name": "behemothmoon:khar_zuul/souffle",
+        "volume": 1.0,
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "creature.khar_zuul.trait": {
+    "subtitle": "subtitles.behemothmoon.creature.khar_zuul.trait",
+    "sounds": [
+      {
+        "name": "behemothmoon:khar_zuul/trait",
+        "volume": 1.0,
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "creature.khar_zuul.muet": {
+    "sounds": []
   }
 }

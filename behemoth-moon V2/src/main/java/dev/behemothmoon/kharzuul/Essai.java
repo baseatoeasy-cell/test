@@ -1,0 +1,235 @@
+package dev.behemothmoon.kharzuul;
+
+import com.mojang.authlib.GameProfile;
+import dev.behemothmoon.BehemothMoon;
+import dev.behemothmoon.registry.ModCreatures;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.common.util.FakePlayerFactory;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+import java.util.UUID;
+
+/**
+ * Never runs in a normal game: only when the environment says KHARZUUL_ESSAI (the automatic trial on GitHub). A ring in
+ * the sky, the boss, two stand-ins for players who run, circle, shoot, heal, hide, and strike him until both lives are
+ * over; everything that happens is written to kharzuul-essai.txt.
+ */
+@Mod.EventBusSubscriber(modid = "behemothmoon", bus = Mod.EventBusSubscriber.Bus.FORGE)
+public final class Essai {
+
+    private static final boolean OUI = System.getenv("KHARZUUL_ESSAI") != null;
+    private static final int Y = 200, R = 62;
+    private static final String[] PROFILS = {"melee", "tourneur", "archer", "buveur", "bouclier", "fuyard", "cache", "immobile"};
+    private static final List<String> LIGNES = new ArrayList<>();
+    private static final Map<String, Integer> COMPTE = new TreeMap<>();
+    private static KharZuul roi;
+    private static ServerPlayer a, b;
+    private static int t = -200, fini = -1, dernier = 0, pire = 0;
+    private static double rapide;
+    private static String derniereAttaque = "";
+    private static int doublons;
+
+    private Essai() {
+    }
+
+    private static void ecrire(String s) {
+        LIGNES.add(String.format("%7.2f  %s", t / 20.0, s));
+    }
+
+    @SubscribeEvent
+    public static void tick(TickEvent.ServerTickEvent e) {
+        if (!OUI || e.phase != TickEvent.Phase.END) {
+            return;
+        }
+        ServerLevel w = e.getServer().overworld();
+        try {
+            t++;
+            if (t == -150) {
+                for (int x = -5; x <= 5; x++) {
+                    for (int z = -5; z <= 5; z++) {
+                        w.setChunkForced(x, z, true);
+                    }
+                }
+            } else if (t == -60) {
+                for (BlockPos p : BlockPos.betweenClosed(-R, Y, -R, R, Y, R)) {
+                    if (p.getX() * p.getX() + p.getZ() * p.getZ() <= R * R) {
+                        w.setBlock(p, Blocks.DEEPSLATE_TILES.defaultBlockState(), 2);
+                    }
+                }
+                w.setDayTime(18000);
+                // a wall to hide behind
+                for (BlockPos p : BlockPos.betweenClosed(14, Y + 1, 18, 19, Y + 4, 19)) {
+                    w.setBlock(p, Blocks.STONE_BRICKS.defaultBlockState(), 2);
+                }
+            } else if (t == 0) {
+                Entity k = ModCreatures.TYPES.get("khar_zuul").get().spawn(w, new BlockPos(0, Y + 1, 0), MobSpawnType.COMMAND);
+                roi = (KharZuul) k;
+                a = FakePlayerFactory.get(w, new GameProfile(UUID.fromString("11111111-1111-4111-8111-111111111111"), "EssaiA"));
+                b = FakePlayerFactory.get(w, new GameProfile(UUID.fromString("22222222-2222-4222-8222-222222222222"), "EssaiB"));
+                a.setPos(0, Y + 1, 16);
+                b.setPos(6, Y + 1, 18);
+                KharZuul.ESSAI.add(a);
+                KharZuul.journal = Essai::note;
+                ecrire("apparu : " + roi.etat() + ", boite " + roi.getBbWidth() + " x " + roi.getBbHeight());
+                roi.provoquer(a);
+            } else if (t > 0 && fini < 0) {
+                combat(w);
+            } else if (fini >= 0 && t > fini + 200) {
+                rapport();
+                e.getServer().halt(false);
+                fini = Integer.MAX_VALUE - 1000;
+            }
+        } catch (Throwable x) {
+            ecrire("ERREUR " + x);
+            for (StackTraceElement s : x.getStackTrace()) {
+                if (s.getClassName().contains("behemothmoon")) {
+                    ecrire("   " + s);
+                }
+            }
+            BehemothMoon.LOGGER.error("Khar'Zuul trial", x);
+            rapport();
+            e.getServer().halt(false);
+            fini = Integer.MAX_VALUE - 1000;
+        }
+    }
+
+    private static void note(String s) {
+        COMPTE.merge(s.replaceAll(" [0-9.]+ s$", ""), 1, Integer::sum);
+        if (s.startsWith("attaque ")) {
+            String n = s.substring(8);
+            pire = Math.max(pire, t - dernier);
+            dernier = t;
+            if (n.equals(derniereAttaque)) {
+                doublons++;
+            }
+            if (!n.matches("RELEVE|OMBRES|ONDE|ANEANTISSEMENT")) {
+                derniereAttaque = n;
+            }
+            s += String.format("   a %.1f blocs, %s", Math.hypot(a.getX() - roi.getX(), a.getZ() - roi.getZ()), PROFILS[t / 500 % PROFILS.length]);
+        }
+        if (!s.startsWith("touche")) {
+            ecrire(s + "   [" + roi.etat() + "]");
+        }
+    }
+
+    private static void bouger(ServerPlayer p, String profil, int decale) {
+        Vec3 d = p.position().subtract(roi.position()).multiply(1, 0, 1);
+        double l = Math.max(0.5, d.length());
+        d = d.scale(1 / l);
+        Vec3 c = new Vec3(d.z, 0, -d.x);
+        double veut = switch (profil) {
+            case "melee", "bouclier" -> 4.5;
+            case "tourneur" -> 6;
+            case "buveur" -> 11;
+            case "archer" -> 25;
+            case "fuyard" -> 48;
+            case "immobile" -> l;
+            default -> 16;
+        };
+        Vec3 m = profil.equals("cache") ? new Vec3(16.5, Y + 1, 21).subtract(p.position()).multiply(1, 0, 1) : l > veut + 1 ? d.scale(-1) : l < veut - 1 ? d : Vec3.ZERO;
+        if (profil.equals("tourneur") || (t + decale) % 90 < 30 && !profil.equals("immobile")) {
+            m = m.add(c.scale((t + decale) / 170 % 2 == 0 ? 1 : -1));
+        }
+        boolean boit = profil.equals("buveur") && t % 120 < 34;
+        if (m.lengthSqr() > 0.05) {
+            m = m.normalize().scale((boit ? 1.4 : 5.2) / 20);
+        }
+        Vec3 q = p.position().add(m);
+        double r = Math.hypot(q.x, q.z);
+        if (r > R - 3) {
+            q = new Vec3(q.x * (R - 3) / r, q.y, q.z * (R - 3) / r);
+        }
+        p.setPos(q.x, Y + 1, q.z);
+        p.setOnGround(true);
+        p.setYRot((float) Math.toDegrees(Math.atan2(-(roi.getX() - q.x), roi.getZ() - q.z)));
+        if (boit && !p.isUsingItem()) {
+            p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.GOLDEN_APPLE));
+            p.startUsingItem(InteractionHand.MAIN_HAND);
+        } else if (profil.equals("bouclier") && t % 70 < 50 && !p.isUsingItem()) {
+            p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.SHIELD));
+            p.startUsingItem(InteractionHand.MAIN_HAND);
+        } else if (!boit && !(profil.equals("bouclier") && t % 70 < 50) && p.isUsingItem()) {
+            p.stopUsingItem();
+        }
+    }
+
+    private static void combat(ServerLevel w) {
+        String profil = PROFILS[t / 500 % PROFILS.length];
+        Vec3 avant = roi.position();
+        if (roi.variant() == 2 && !KharZuul.ESSAI.contains(b)) {
+            KharZuul.ESSAI.add(b);
+            ecrire("un deuxieme joueur entre");
+        }
+        bouger(a, profil, 0);
+        if (KharZuul.ESSAI.contains(b)) {
+            bouger(b, PROFILS[(t / 500 + 3) % PROFILS.length], 77);
+        }
+        String etat = roi.etat();
+        if (t % 10 == 0) {
+            // about eight points of health a second; a burst on one charge out of two
+            boolean fort = etat.endsWith("ONDE") && COMPTE.getOrDefault("attaque ONDE", 0) % 2 == 1;
+            roi.hurt(w.damageSources().playerAttack(a), fort ? 60 : 9.0F);
+        }
+        if (t % 45 == 0) {
+            for (LivingEntity x : w.getEntitiesOfClass(LivingEntity.class, new AABB(-R, Y - 5, -R, R, Y + 20, R), x -> x.isAlive() && x.getPersistentData().hasUUID(KharZuul.LIEN) && !(x instanceof Ombre))) {
+                x.kill();
+                break;
+            }
+        }
+        if (t % 260 == 0 && COMPTE.getOrDefault("attaque OMBRES", 0) % 2 == 1) {
+            for (Ombre x : w.getEntitiesOfClass(Ombre.class, new AABB(-R, Y - 5, -R, R, Y + 20, R), x -> x.isAlive() && x.variant() != Ombre.REFLET)) {
+                x.kill();
+                break;
+            }
+        }
+        rapide = Math.max(rapide, roi.position().distanceTo(avant));
+        if (t % 200 == 0) {
+            ecrire("          etat " + etat + String.format("  en (%.1f %.1f %.1f)  ", roi.getX(), roi.getY(), roi.getZ()) + "clip " + roi.clip() + "  mspt " + String.format("%.1f", w.getServer().getAverageTickTime()));
+        }
+        if (roi.getY() < Y - 6) {
+            ecrire("ERREUR il est tombe de l'arene");
+            fini = t;
+        }
+        if (!roi.isAlive()) {
+            ecrire("il est vaincu");
+            fini = t;
+        }
+        if (t > 20 * 60 * 14) {
+            ecrire("temps ecoule");
+            fini = t;
+        }
+    }
+
+    private static void rapport() {
+        try {
+            List<String> l = new ArrayList<>();
+            l.add("KHAR'ZUUL, essai automatique sur un vrai serveur Minecraft 1.20.1 / Forge");
+            l.add("duree " + t / 20 + " s, meme attaque deux fois de suite : " + doublons + ", plus longue attente entre deux attaques (scenes comprises) : " + String.format("%.1f s", pire / 20.0));
+            COMPTE.forEach((k, v) -> l.add(String.format("%5d  %s", v, k)));
+            l.add("----");
+            l.addAll(LIGNES);
+            Files.write(Path.of("kharzuul-essai.txt"), l);
+        } catch (Exception x) {
+            BehemothMoon.LOGGER.error("Khar'Zuul trial report", x);
+        }
+    }
+}

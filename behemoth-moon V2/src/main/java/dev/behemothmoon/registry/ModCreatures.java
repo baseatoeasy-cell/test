@@ -88,6 +88,9 @@ public final class ModCreatures {
         EGGS.put("golem_de_selenite", new int[]{0x5FCFC0, 0xE0C060});
         EGGS.put("gardien_des_memoires", new int[]{0x4E6E9A, 0xF2F2F2});
         EGGS.put("grand_gardien", new int[]{0xF2EEDC, 0x3FC8B0});
+        // test branch - Khar'Zuul, and what he calls out of the dark
+        EGGS.put("khar_zuul", new int[]{0xD8D2C8, 0x8E1420});
+        EGGS.put("ombre_khar_zuul", new int[]{0x140A0E, 0xFF4A1A});
     }
 
     public static final Map<String, RegistryObject<EntityType<BehemoonCreature>>> TYPES = new LinkedHashMap<>();
@@ -127,6 +130,8 @@ public final class ModCreatures {
             case "ysmera" -> dev.behemothmoon.ysmera.Ysmera::new;
             case "gardien_des_memoires" -> dev.behemothmoon.val.GardienMemoires::new;
             case "grand_gardien" -> dev.behemothmoon.val.GrandGardien::new;
+            case "khar_zuul" -> dev.behemothmoon.kharzuul.KharZuul::new;
+            case "ombre_khar_zuul" -> dev.behemothmoon.kharzuul.Ombre::new;
             default -> dev.behemothmoon.creature.Korvath.factory(id);
         };
     }

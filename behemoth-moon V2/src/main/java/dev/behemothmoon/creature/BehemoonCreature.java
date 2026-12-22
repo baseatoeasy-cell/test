@@ -926,6 +926,11 @@ public class BehemoonCreature extends PathfinderMob {
         return entityData.get(CLIP_LOOP);
     }
 
+    /** Khar'Zuul - speed an action clip plays at (1: as made). */
+    public float clipRate() {
+        return 1.0F;
+    }
+
     /** Server: plays a clip from its start (loop: a cycle; otherwise an action, then back to moving). */
     public void play(String clip, boolean loop) {
         if (level().isClientSide || !species().clips.containsKey(clip)) {

@@ -1,0 +1,293 @@
+package dev.behemothmoon.kharzuul;
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.EnumMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.function.DoubleSupplier;
+
+/**
+ * Khar'Zuul's mind. He gives every attack he knows a mark for the situation in front of him, draws among the three best,
+ * remembers what missed, how the target dodges, and changes his mind accordingly. No Minecraft class: the same code is
+ * run against thousands of simulated fights before it meets a player.
+ */
+public final class Cerveau {
+
+    /** How he moves between two attacks. */
+    public enum Allure { TENIR, MARCHER, CONTOURNER }
+
+    /** One player as he judges them when he picks his target. */
+    public record Rival(UUID id, double distance, double degats, boolean soigne, boolean visible, double sante) {
+    }
+
+    private static final class Souvenir {
+        int pret;
+        boolean vu;
+        double lances = 1.0, touches = 0.5;
+    }
+
+    private final Map<Attaque, Souvenir> memoire = new EnumMap<>(Attaque.class);
+    private Attaque derniere, avant, encoreAvant;
+    private int pause, dernierFige = -1000, prochaineCible;
+    private int enchaine;
+    /** The side of the last dodges: +1 his left, -1 his right. */
+    private int cote, suite;
+    /** Share of the warning the target lets pass before moving (1: at the last moment). */
+    private double patience = 0.6;
+
+    public Cerveau() {
+        oublier();
+    }
+
+    /** A new fight, or a new life: what he learned of your habits stays, his clocks start again. */
+    public void oublier() {
+        for (Attaque a : Attaque.values()) {
+            memoire.computeIfAbsent(a, k -> new Souvenir()).pret = 0;
+        }
+        derniere = avant = encoreAvant = null;
+        pause = 0;
+        enchaine = 0;
+        dernierFige = -1000;
+    }
+
+    public Attaque derniere() {
+        return derniere;
+    }
+
+    public boolean attend(int tick) {
+        return tick < pause;
+    }
+
+    // ------------------------------------------------------------------ choice
+
+    /** The attack to launch now, or null when he should rather move or wait. */
+    public Attaque choisir(Vue v, DoubleSupplier hasard) {
+        Attaque m = mecanique(v);
+        if (m != null) {
+            return m;
+        }
+        boolean urgence = v.soigne() && v.tick() >= pause - 14;
+        if (v.tick() < pause && !urgence) {
+            return null;
+        }
+        List<Attaque> connues = new ArrayList<>();
+        List<Double> notes = new ArrayList<>();
+        for (Attaque a : Attaque.values()) {
+            double n = note(a, v);
+            if (n > 0.02) {
+                int k = 0;
+                while (k < notes.size() && notes.get(k) >= n) {
+                    k++;
+                }
+                notes.add(k, n);
+                connues.add(k, a);
+            }
+        }
+        if (connues.isEmpty()) {
+            return null;
+        }
+        // among the three best only, the better the likelier; a weak third choice is left out
+        int n = Math.min(3, connues.size());
+        while (n > 1 && notes.get(n - 1) < notes.get(0) * 0.28) {
+            n--;
+        }
+        double total = 0;
+        for (int i = 0; i < n; i++) {
+            total += notes.get(i) * notes.get(i);
+        }
+        double tirage = hasard.getAsDouble() * total;
+        for (int i = 0; i < n; i++) {
+            tirage -= notes.get(i) * notes.get(i);
+            if (tirage <= 0) {
+                return connues.get(i);
+            }
+        }
+        return connues.get(0);
+    }
+
+    /** The turning points of the fight come by themselves, in their order. */
+    private Attaque mecanique(Vue v) {
+        if (v.tick() < pause && v.sante() > 0.20) {
+            return null;
+        }
+        if (v.vie() == 1) {
+            if (v.phase() == 2 && v.morts() == 0 && pret(Attaque.RELEVE, v.tick())) {
+                return Attaque.RELEVE;
+            }
+            if (v.phase() == 3 && v.ombres() == 0 && pret(Attaque.OMBRES, v.tick())) {
+                return Attaque.OMBRES;
+            }
+            if (v.phase() == 3 && v.ombres() == 0 && pret(Attaque.ONDE, v.tick()) && derniere != Attaque.OMBRES) {
+                return Attaque.ONDE;
+            }
+        } else if (v.phase() == 3 && v.sante() <= 0.20 && pret(Attaque.ANEANTISSEMENT, v.tick())) {
+            return Attaque.ANEANTISSEMENT;
+        }
+        return null;
+    }
+
+    private boolean pret(Attaque a, int tick) {
+        return tick >= memoire.get(a).pret;
+    }
+
+    /** 1 inside its range, fading over three blocks outside of it. */
+    private static double portee(Attaque a, double d) {
+        double hors = d < a.min ? a.min - d : d > a.max ? d - a.max : 0;
+        return Math.max(0, 1 - hors / (d > a.max ? 1.5 : 3.0));
+    }
+
+    /** The mark of one attack for this situation; 0: out of the question. */
+    double note(Attaque a, Vue v) {
+        if (a.vie != v.vie() || a.phase > v.phase() || a.mecanique() || a == derniere || !pret(a, v.tick())) {
+            return 0;
+        }
+        if (a.fige && v.tick() - dernierFige < 40) {
+            return 0;
+        }
+        double n = portee(a, v.distance());
+        if (n <= 0) {
+            return 0;
+        }
+        boolean dos = Math.abs(v.angle()) > 80, face = Math.abs(v.angle()) < 40, perche = v.hauteur() > 3.0 || !v.auSol() && v.hauteur() > 2.0;
+        switch (a) {
+            case POING, FAILLE -> n *= face ? 1.35 : dos ? 0.15 : 0.6;
+            case TAILLE -> n *= (dos ? 2.0 : 0.75) * (v.proches() > 1 ? 1.7 : 1) * (v.derriere() > 1.5 ? 1.8 : 1);
+            case REMPART -> n *= v.fleches() >= 2 ? 1.6 : v.coups() >= 2 && face && v.distance() < 7 ? 1.5 : v.distance() < 7 && face ? 0.30 : 0.04;
+            case TRAITS -> n *= (v.distance() > 18 ? 1.8 : 0.8) * (perche ? 2.2 : 1) * (v.visible() ? 1 : 0.05) * (v.soigne() ? 1.6 : 1);
+            case ESTOC -> n *= (v.recul() > 2.0 ? 2.0 : 1.1) * (v.voie() ? 1 : 0.1) * (v.soigne() ? 2.2 : 1) * (perche ? 0.1 : 1);
+            case SAISIE -> n *= (v.bouclier() ? 2.6 : 0.35) * (v.joueurs() == 1 || v.proches() == 1 ? 1 : 0.3) * (face ? 1 : 0.1);
+            case VEINES -> n *= (v.joueurs() > 1 && v.ecart() > 8 ? 2.0 : 0.8) * (v.immobile() > 1.2 ? 2.0 : 1) * (perche ? 0.15 : 1);
+            case NUIT -> n *= v.ombres() > 0 ? 0 : v.loin() > 4 || v.soigne() ? 2.4 : 0.45;
+            case SAUT -> n *= (v.recul() > 2.0 ? 1.7 : 1.1) * (v.voie() ? 1 : 0.5) * (v.soigne() ? 2.0 : 1);
+            case CLAQUE -> n *= (face ? 1.3 : 0.25) * (v.distance() < 10 ? 1.4 : 0.9) * (v.fleches() >= 2 ? 1.7 : 1) * (v.proches() > 1 ? 1.5 : 1);
+            case METEORITES -> n *= (v.immobile() > 1.2 ? 1.8 : 0.9) * (v.joueurs() > 1 ? 1.5 : 1) * (v.cache() > 2 ? 1.6 : 1);
+            case PIQUE -> n *= (v.distance() > 18 ? 1.6 : 1.0) * (v.cache() > 2 || !v.voie() ? 1.7 : 1) * (v.immobile() > 1.0 ? 1.4 : 1);
+            case FOUDRE -> n *= (v.vitesse() < 2.0 ? 1.7 : 1.0) * (v.loin() > 3 ? 1.5 : 1) * (perche ? 1.8 : 1) * (v.soigne() ? 1.8 : 1);
+            case PORTAILS -> n *= (v.distance() > 20 ? 1.9 : 1.1) * (v.loin() > 3 ? 1.6 : 1) * (v.cache() > 2 ? 1.8 : 1);
+            case LAME -> n *= (v.recul() > 2.0 ? 1.7 : 1.0) * (v.joueurs() > 1 && v.ecart() < 8 ? 1.6 : 1) * (perche ? 0.3 : 1);
+            case DEDOUBLEMENT -> n *= v.joueurs() > 1 ? 1.7 : 1.2;
+            case RAYON -> n *= (v.distance() > 16 ? 1.7 : 1.0) * (v.immobile() > 1.0 ? 1.4 : 1);
+            default -> {
+            }
+        }
+        // hidden: he does not strike at a wall, except with what goes over it or through it
+        if (!v.visible() && a != Attaque.NUIT && a != Attaque.METEORITES && a != Attaque.PIQUE && a != Attaque.PORTAILS && a != Attaque.VEINES && a != Attaque.FOUDRE) {
+            n *= 0.35;
+        }
+        // what keeps missing is used less, what works a little more; what nobody has seen yet comes out sooner
+        Souvenir s = memoire.get(a);
+        n *= (0.55 + 0.9 * s.touches / s.lances) * (s.vu ? 1 : 1.7);
+        if (a == avant) {
+            n *= 0.25;
+        } else if (a == encoreAvant) {
+            n *= 0.6;
+        }
+        return n;
+    }
+
+    // ------------------------------------------------------------------ what happened
+
+    /** He starts it: its clock runs, and how long he will wait after it is decided now. */
+    public void lance(Attaque a, int tick, int phase) {
+        Souvenir s = memoire.get(a);
+        s.pret = tick + a.repos * 20;
+        s.vu = true;
+        s.lances = s.lances * 0.85 + 1;
+        s.touches *= 0.85;
+        if (!a.mecanique()) {
+            encoreAvant = avant;
+            avant = derniere;
+            derniere = a;
+        }
+        if (a.fige) {
+            dernierFige = tick;
+        }
+        if (a == Attaque.OMBRES) {
+            // the wave never comes on top of the shadows
+            memoire.get(Attaque.ONDE).pret = Math.max(memoire.get(Attaque.ONDE).pret, tick + 160);
+        }
+    }
+
+    public void touche(Attaque a) {
+        Souvenir s = memoire.get(a);
+        s.touches = Math.min(s.lances, s.touches + 1);
+    }
+
+    /** It is over. The later the phase, the shorter the rest; and sometimes no rest at all: two blows in a row, never three. */
+    public void fini(int tick, int phase, boolean ouvert, DoubleSupplier hasard) {
+        double[] repos = {1.15, 0.80, 0.50};
+        int p = Math.max(1, Math.min(3, phase));
+        boolean suivi = !ouvert && enchaine < 1 && hasard.getAsDouble() < 0.10 + 0.15 * p;
+        enchaine = suivi ? enchaine + 1 : 0;
+        pause = tick + (suivi ? 3 : (int) Math.round((repos[p - 1] + 0.5 * hasard.getAsDouble()) * 20));
+    }
+
+    /** Something else held him (a phase, his heart): he gets his breath back. */
+    public void souffle(int tick, double secondes) {
+        pause = Math.max(pause, tick + (int) (secondes * 20));
+    }
+
+    /** The target left the line of a blow: to which side, and how late in the warning (0 to 1). */
+    public void esquive(int cote, double moment) {
+        suite = cote == this.cote ? suite + 1 : 1;
+        this.cote = cote;
+        patience = patience * 0.7 + 0.3 * Math.max(0, Math.min(1, moment));
+    }
+
+    // ------------------------------------------------------------------ aim
+
+    /**
+     * Where he aims, in blocks to his left (+) or right (-) of the target, before his blow is locked: he leads a target that
+     * runs across, and once it has dodged twice to the same side he strikes that side.
+     */
+    public double visee(int phase, double lateral, double delai) {
+        double a = lateral * delai * (0.25 + 0.15 * Math.max(1, Math.min(3, phase)));
+        if (suite >= 2) {
+            a += cote * Math.min(3.2, 1.4 + 0.6 * suite);
+        }
+        return Math.max(-4.5, Math.min(4.5, a));
+    }
+
+    /** Against someone who dodges as soon as he raises his arm, he sometimes holds the blow back a little (speed of the clip). */
+    public double feinte(Attaque a, int phase, DoubleSupplier hasard) {
+        if (phase < 2 || a.mecanique() || patience > 0.45) {
+            return 1.0;
+        }
+        return hasard.getAsDouble() < 0.18 * phase ? 0.78 : 1.0;
+    }
+
+    // ------------------------------------------------------------------ move, target
+
+    public Allure allure(Vue v) {
+        double tient = v.vie() == 1 ? 3.6 : 6.0;
+        if (v.distance() > tient) {
+            return Allure.MARCHER;
+        }
+        return Math.abs(v.angle()) > 60 ? Allure.CONTOURNER : Allure.TENIR;
+    }
+
+    /** Every 12 to 20 seconds, or when the target is gone: whoever heals first, then whoever hurts him most, then the closest. */
+    public UUID cible(Collection<Rival> rivaux, UUID actuelle, int tick, DoubleSupplier hasard) {
+        boolean la = false;
+        Rival mieux = null;
+        double note = -1;
+        for (Rival r : rivaux) {
+            la |= r.id().equals(actuelle);
+            double n = 1.0 / (1 + r.distance() / 12) + r.degats() / 60 + (r.soigne() ? 1.2 : 0) + (r.visible() ? 0.4 : 0) + (r.sante() < 0.35 ? 0.35 : 0) - (r.id().equals(actuelle) ? 0.5 : 0) + 0.2 * hasard.getAsDouble();
+            if (n > note) {
+                note = n;
+                mieux = r;
+            }
+        }
+        if (mieux == null) {
+            return null;
+        }
+        if (la && (tick < prochaineCible || rivaux.size() == 1)) {
+            return actuelle;
+        }
+        prochaineCible = tick + 240 + (int) (160 * hasard.getAsDouble());
+        return mieux.id();
+    }
+}

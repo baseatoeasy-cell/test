@@ -1,0 +1,58 @@
+name: Khar'Zuul (test branch)
+
+# Khar'Zuul lives on the "khar-zuul" branch only. The jar and the report of the automatic trial are published on
+# "builds-khar-zuul". main, its version and the "builds" branch are not touched.
+on:
+  push:
+    branches: [khar-zuul]
+
+permissions:
+  contents: write
+
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build
+        id: build
+        working-directory: "behemoth-moon V2"
+        run: |
+          chmod +x ./gradlew
+          mkdir -p /tmp/out
+          set -o pipefail
+          ./gradlew build --no-daemon 2>&1 | tee /tmp/out/compilation.txt
+          cp build/libs/*.jar /tmp/out/
+          rm -f /tmp/out/*-sources.jar /tmp/out/*-slim.jar
+      - name: Trial on a real server (both lives, automatic players)
+        if: success()
+        working-directory: "behemoth-moon V2"
+        env:
+          KHARZUUL_ESSAI: "1"
+        run: |
+          cp src/main/resources/META-INF/mods.toml /tmp/mods.toml
+          sed -i '/modId="enhancedcelestials"/,/mandatory/ s/mandatory=true/mandatory=false/' src/main/resources/META-INF/mods.toml
+          mkdir -p run
+          echo "eula=true" > run/eula.txt
+          printf "online-mode=false\nspawn-protection=0\nlevel-type=minecraft\\\\:flat\ndifficulty=hard\nmax-tick-time=-1\n" > run/server.properties
+          timeout 1500 ./gradlew runServer --no-daemon > /tmp/out/serveur.txt 2>&1 || true
+          cp run/kharzuul-essai.txt /tmp/out/essai.txt || true
+          grep -nE "ERROR|Exception|Caused by|at dev.behemothmoon.kharzuul" run/logs/latest.log | head -80 > /tmp/out/erreurs.txt || true
+          tail -c 60000 /tmp/out/serveur.txt > /tmp/out/s && mv /tmp/out/s /tmp/out/serveur.txt
+          cp /tmp/mods.toml src/main/resources/META-INF/mods.toml
+      - name: Publish on "builds-khar-zuul"
+        if: always()
+        run: |
+          mkdir -p /tmp/out && cd /tmp/out
+          git init -q -b builds-khar-zuul
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Khar'Zuul test build of ${GITHUB_SHA}"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" builds-khar-zuul

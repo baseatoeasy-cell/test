@@ -1,0 +1,1865 @@
+package dev.behemothmoon.kharzuul;
+
+import dev.behemothmoon.creature.BehemoonCreature;
+import dev.behemothmoon.creature.CreatureSpecies;
+import dev.behemothmoon.registry.ModCreatures;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.NbtUtils;
+import net.minecraft.nbt.Tag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerBossEvent;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.util.Mth;
+import net.minecraft.world.BossEvent;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.MoverType;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.item.BowItem;
+import net.minecraft.world.item.CrossbowItem;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.PotionItem;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.event.ForgeEventFactory;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import java.util.function.Consumer;
+
+/**
+ * Khar'Zuul, the last boss: the King (eight blocks), then the Primordial (sixteen). Cerveau decides, Deroule keeps the
+ * phases and the heart, this class gives them a body: his clips, his blows at the very instant the clip strikes, the dead
+ * and the shadows he raises. TEST VERSION (branch khar-zuul): the figures are bases to be tuned.
+ */
+public final class KharZuul extends BehemoonCreature {
+
+    public static final String PRE = "khar_zuul.";
+    /** How far from him a player is in the fight. */
+    static final double ARENE = 64.0;
+    /** State bit of the creatures he raises: drawn as black stone and embers. */
+    public static final int CENDRE = 1 << 10;
+    static final String LIEN = "KzRoi";
+
+    private static final EntityDataAccessor<Float> RYTHME = SynchedEntityData.defineId(KharZuul.class, EntityDataSerializers.FLOAT);
+
+    /** For the automatic trial only: players that are not in the world's list, and who wants to read what happens. */
+    static final List<ServerPlayer> ESSAI = new ArrayList<>();
+    static Consumer<String> journal;
+
+    private final ServerBossEvent barre = new ServerBossEvent(Component.translatable("entity.behemothmoon.khar_zuul"), BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_20);
+    private final Deroule deroule;
+    private final Cerveau cerveau;
+    private final Paroles paroles;
+    private final List<Effets.Effet> effets;
+    private final Map<UUID, Suivi> suivis;
+    private List<ServerPlayer> presents = new ArrayList<>();
+
+    private boolean eveille;
+    /** The attack under way, or the scene that is not an attack (its clip's name); both empty: he is free. */
+    private Attaque action;
+    private String scene = "";
+    private double temps, duree, rythme = 1;
+    private float cap;
+    private boolean fixe;
+    /** Travel of a leap or a lunge: blocks to cover, over what the clip covers. */
+    private double course = -1, denivele;
+    private Vec3 visee = Vec3.ZERO, verrou = Vec3.ZERO, depart = Vec3.ZERO;
+    private boolean aTouche;
+    private final Set<UUID> pris;
+    private UUID saisi;
+    private final List<UUID> morts, ombres;
+    private int releves, ombresFin, ombresNombre;
+    private double subiOnde, seuilOnde;
+    private int absentJusqua, seul;
+    private double rayonX, rayonZ;
+    private boolean tue;
+    private int bloque;
+
+    /** What he knows of one player. */
+    private static final class Suivi {
+        Vec3 pos, vit = Vec3.ZERO;
+        double degats, immobile, derriere, cache, loin;
+        int soigne = -1000;
+        final List<Integer> coups = new ArrayList<>(), fleches = new ArrayList<>();
+        /** Where it stood when the warning began, when it left that line (seconds of the warning), to which side. */
+        Vec3 debut;
+        double parti = -1;
+    }
+
+    public KharZuul(EntityType<? extends BehemoonCreature> type, Level level) {
+        super(type, level);
+        deroule = new Deroule();
+        cerveau = new Cerveau();
+        paroles = new Paroles();
+        effets = new ArrayList<>();
+        suivis = new HashMap<>();
+        pris = new HashSet<>();
+        morts = new ArrayList<>();
+        ombres = new ArrayList<>();
+        setPersistenceRequired();
+        setMaxUpStep(2.1F);
+        barre.setVisible(false);
+        barre.setDarkenScreen(true);
+        barre.setCreateWorldFog(true);
+    }
+
+    @Override
+    protected void registerGoals() {
+    }
+
+    @Override
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        entityData.define(RYTHME, 1.0F);
+    }
+
+    /** Speed his clip plays at: his phases make the warning, the blow and the recovery shorter. */
+    @Override
+    public float clipRate() {
+        return entityData.get(RYTHME);
+    }
+
+    /** 0 the King, 1 the stones changing place, 2 the Primordial. */
+    @Override
+    public CreatureSpecies species() {
+        return switch (variant()) {
+            case 1 -> CreatureSpecies.get("khar_zuul_renaissance");
+            case 2 -> CreatureSpecies.get("khar_zuul_ii");
+            default -> CreatureSpecies.get("khar_zuul");
+        };
+    }
+
+    // ------------------------------------------------------------------ who fights
+
+    static boolean combattant(Player p) {
+        return p.isAlive() && !p.isSpectator() && !p.isCreative();
+    }
+
+    /** The players of the fight, as of this tick. */
+    public List<ServerPlayer> combattants() {
+        return presents;
+    }
+
+    private void recenser(ServerLevel w) {
+        presents = new ArrayList<>();
+        for (ServerPlayer p : w.players()) {
+            if (combattant(p) && p.distanceToSqr(this) < ARENE * ARENE) {
+                presents.add(p);
+            }
+        }
+        for (ServerPlayer p : ESSAI) {
+            if (p.level() == w && p.distanceToSqr(this) < ARENE * ARENE) {
+                presents.add(p);
+            }
+        }
+        Set<UUID> la = new HashSet<>();
+        for (ServerPlayer p : presents) {
+            la.add(p.getUUID());
+            Suivi s = suivis.computeIfAbsent(p.getUUID(), k -> new Suivi());
+            Vec3 q = p.position();
+            if (s.pos != null) {
+                Vec3 v = q.subtract(s.pos).scale(20);
+                s.vit = v.lengthSqr() > 900 ? Vec3.ZERO : s.vit.lerp(v, 0.35);
+            }
+            s.pos = q;
+            s.degats *= 0.995;
+            ItemStack main = p.getUseItem();
+            if (p.isUsingItem() && (main.isEdible() || main.getItem() instanceof PotionItem)) {
+                s.soigne = tickCount;
+            }
+            boolean vu = hasLineOfSight(p);
+            double angle = Math.abs(Mth.wrapDegrees(yawTo(q) - getYRot()));
+            s.immobile = s.vit.horizontalDistance() < 0.6 ? s.immobile + 0.05 : 0;
+            s.derriere = angle > 100 ? s.derriere + 0.05 : 0;
+            s.cache = vu ? 0 : s.cache + 0.05;
+            s.loin = plat(q) > 20 ? s.loin + 0.05 : 0;
+            s.coups.removeIf(t -> t < tickCount - 40);
+            s.fleches.removeIf(t -> t < tickCount - 40);
+        }
+        suivis.keySet().removeIf(k -> !la.contains(k) && w.getPlayerByUUID(k) == null);
+    }
+
+    private double plat(Vec3 p) {
+        return Math.hypot(p.x - getX(), p.z - getZ());
+    }
+
+    private ServerPlayer cible() {
+        return getTarget() instanceof ServerPlayer p && presents.contains(p) ? p : null;
+    }
+
+    private void commencer(Player p) {
+        if (eveille || level().isClientSide || !isAlive() || !combattant(p)) {
+            return;
+        }
+        eveille = true;
+        seul = 0;
+        setTarget(p);
+        cerveau.oublier();
+        cerveau.souffle(tickCount, 2.6);
+        barre.setVisible(true);
+        dire("rencontre");
+        note("combat");
+        if (level() instanceof ServerLevel w) {
+            son("rugit", position(), 1.0F);
+            for (ServerPlayer s : w.players()) {
+                if (s.distanceToSqr(this) < ARENE * ARENE) {
+                    s.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket(10, 60, 16));
+                    s.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket(Component.literal("KHAR'ZUUL").withStyle(net.minecraft.ChatFormatting.DARK_RED, net.minecraft.ChatFormatting.BOLD)));
+                }
+            }
+        }
+    }
+
+    void provoquer(Player p) {
+        eveille = false;
+        if (level() instanceof ServerLevel w) {
+            recenser(w);
+        }
+        commencer(p);
+        eveille = true;
+        setTarget(p);
+    }
+
+    /** No one left for ten seconds: he goes back to what he was, whole. */
+    private void abandonner() {
+        note("abandon");
+        congedier();
+        eveille = false;
+        action = null;
+        scene = "";
+        effets.clear();
+        paroles.oublier();
+        cerveau.oublier();
+        deroule.restaure(1, 1, 0);
+        montrerBrides();
+        setVariant(0);
+        applySpeciesAttributes();
+        setHealth(getMaxHealth());
+        setInvisible(false);
+        setNoGravity(false);
+        barre.setVisible(false);
+    }
+
+    @Override
+    public InteractionResult mobInteract(Player p, InteractionHand hand) {
+        if (p.isSpectator()) {
+            return InteractionResult.PASS;
+        }
+        commencer(p);
+        return InteractionResult.sidedSuccess(level().isClientSide);
+    }
+
+    // ------------------------------------------------------------------ blows he takes
+
+    /** Nothing reaches him while he changes, while he is one with the night, or high above the ground. */
+    private boolean hors() {
+        return scene.startsWith("passage") || scene.equals("chute") || scene.startsWith("renaissance") || scene.equals("absent") || isInvisible();
+    }
+
+    @Override
+    public boolean hurt(DamageSource source, float amount) {
+        if (level().isClientSide) {
+            return super.hurt(source, amount);
+        }
+        if (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            tue = true;
+            return super.hurt(source, amount);
+        }
+        Entity qui = source.getEntity();
+        if (!eveille) {
+            if (qui instanceof Player p) {
+                commencer(p);
+            }
+            return false;
+        }
+        if (hors() || !(qui instanceof Player) && !(source.getDirectEntity() instanceof Projectile)) {
+            return false;
+        }
+        Suivi s = qui == null ? null : suivis.get(qui.getUUID());
+        boolean fleche = source.getDirectEntity() instanceof Projectile;
+        if (s != null) {
+            (fleche ? s.fleches : s.coups).add(tickCount);
+        }
+        Vec3 dou = source.getSourcePosition();
+        if (action == Attaque.REMPART && temps > 0.50 && temps < 1.95 && dou != null && devant(dou, 150)) {
+            son("bouclier", position(), 1.0F);
+            if (level() instanceof ServerLevel w) {
+                Vec3 c = position().add(Vec3.directionFromRotation(0, cap).scale(3)).add(0, 4.4, 0);
+                Effets.part(w, ParticleTypes.CRIT, c, 24, 0.9, 0.4);
+                Effets.part(w, Effets.OR, c, 12, 0.9, 0);
+            }
+            return false;
+        }
+        float avant = getHealth();
+        boolean ok = super.hurt(source, (float) deroule.subit(amount, tickCount));
+        float perdu = Math.max(0, avant - getHealth());
+        if (ok) {
+            if (s != null) {
+                s.degats += perdu;
+            }
+            if (scene.equals("") && action == Attaque.ONDE) {
+                subiOnde += perdu;
+            }
+        }
+        return ok;
+    }
+
+    /** His health stops at the end of a phase, however great the blow. */
+    @Override
+    public void setHealth(float v) {
+        if (deroule != null && eveille && !tue && !level().isClientSide && v < getHealth()) {
+            float bas = (float) (deroule.plancher() * getMaxHealth());
+            if (deroule.vie() == 1) {
+                bas = Math.max(bas, 1.0F);
+            }
+            v = Math.max(v, Math.min(bas, getHealth()));
+        }
+        super.setHealth(v);
+    }
+
+    @Override
+    public boolean causeFallDamage(float distance, float multiplier, DamageSource source) {
+        return false;
+    }
+
+    @Override
+    public boolean isPushable() {
+        return false;
+    }
+
+    // ------------------------------------------------------------------ blows he gives
+
+    /** One player struck by one attack. mult: over his attack damage; bouclier: a raised shield stops it, and pays for it. */
+    void frappe(ServerPlayer p, Attaque a, double mult, double recul, double haut, Vec3 centre, boolean bouclier) {
+        if (!presents.contains(p)) {
+            return;
+        }
+        aTouche = true;
+        cerveau.touche(a);
+        note("touche " + a);
+        boolean pare = bouclier && p.isBlocking();
+        if (pare) {
+            ItemStack b = p.getUseItem();
+            InteractionHand main = p.getUsedItemHand();
+            b.hurtAndBreak(24, p, x -> x.broadcastBreakEvent(main));
+            p.getCooldowns().addCooldown(b.getItem(), 80);
+            p.stopUsingItem();
+            level().broadcastEntityEvent(p, (byte) 30);
+            mult *= 0.35;
+            recul *= 0.6;
+        }
+        p.hurt(damageSources().mobAttack(this), (float) (getAttributeValue(Attributes.ATTACK_DAMAGE) * mult * (1 + deroule.bonus())));
+        Vec3 d = p.position().subtract(centre).multiply(1, 0, 1);
+        d = d.lengthSqr() < 1e-4 ? Vec3.directionFromRotation(0, cap) : d.normalize();
+        p.setDeltaMovement(p.getDeltaMovement().scale(0.4).add(d.x * recul, haut, d.z * recul));
+        p.hurtMarked = true;
+    }
+
+    private boolean devant(Vec3 p, double largeur) {
+        return Math.abs(Mth.wrapDegrees(yawTo(p) - cap)) <= largeur / 2;
+    }
+
+    /** Everyone within a radius of a point (and not far above or below it), once by blow. */
+    private boolean rond(Vec3 c, double r, double haut, Attaque a, double mult, double recul, double leve) {
+        boolean ok = false;
+        for (ServerPlayer p : presents) {
+            if (Math.hypot(p.getX() - c.x, p.getZ() - c.z) <= r + 0.3 && p.getY() - c.y < haut && p.getY() - c.y > -3 && pris.add(p.getUUID())) {
+                frappe(p, a, mult, recul, leve, c, true);
+                ok = true;
+            }
+        }
+        return ok;
+    }
+
+    private void arc(double portee, double largeur, Attaque a, double mult, double recul, double leve) {
+        pris.clear();
+        for (ServerPlayer p : presents) {
+            if (plat(p.position()) <= portee + 0.3 && Math.abs(p.getY() - getY()) < 5 && devant(p.position(), largeur) && pris.add(p.getUUID())) {
+                frappe(p, a, mult, recul, leve, position(), true);
+            }
+        }
+    }
+
+    /** A point of the body along the clip under way (fists, heart, head), in the world. */
+    private Vec3 point(String quoi, double t) {
+        float[] f = species().fxAt(clip() + "@" + quoi, (float) t);
+        return f == null ? position().add(0, getBbHeight() * 0.6, 0) : fxWorld(f, cap)[0];
+    }
+
+    void son(String quoi, Vec3 ou, float hauteur) {
+        var s = sound(quoi);
+        if (s != null) {
+            level().playSound(null, ou.x, ou.y, ou.z, s, SoundSource.HOSTILE, 4.0F, hauteur * (0.97F + random.nextFloat() * 0.06F));
+        }
+    }
+
+    private void dire(String cle) {
+        Component l = paroles.dire(cle, tickCount);
+        if (l == null || !(level() instanceof ServerLevel w)) {
+            return;
+        }
+        note("dit " + cle);
+        for (ServerPlayer p : w.players()) {
+            if (p.distanceToSqr(this) < ARENE * ARENE) {
+                p.sendSystemMessage(l, false);
+            }
+        }
+    }
+
+    static void note(String quoi) {
+        if (journal != null) {
+            journal.accept(quoi);
+        }
+    }
+
+    // ------------------------------------------------------------------ the fight, tick by tick
+
+    private void boucle(String nom) {
+        if (!clip().equals(PRE + nom) || !clipLoops()) {
+            entityData.set(RYTHME, 1.0F);
+            play(PRE + nom, true);
+        }
+    }
+
+    private void jouer(String nom, double r) {
+        getNavigation().stop();
+        setDeltaMovement(getDeltaMovement().multiply(0, 1, 0));
+        rythme = r;
+        entityData.set(RYTHME, (float) r);
+        play(PRE + nom, false);
+        temps = 0;
+        duree = species().duration(PRE + nom);
+        cap = getYRot();
+        fixe = false;
+        course = -1;
+        denivele = 0;
+        pris.clear();
+    }
+
+    @Override
+    protected void updateClip() {
+        if (!(level() instanceof ServerLevel w) || !isAlive()) {
+            return;
+        }
+        if (!eveille) {
+            boucle("garde");
+            return;
+        }
+        recenser(w);
+        barre.setProgress(Mth.clamp(getHealth() / getMaxHealth(), 0, 1));
+        barre.setColor(deroule.ouvert(tickCount) ? BossEvent.BossBarColor.YELLOW : BossEvent.BossBarColor.RED);
+        if (presents.isEmpty()) {
+            if (++seul > 200) {
+                abandonner();
+                return;
+            }
+        } else {
+            seul = 0;
+            viserQui();
+        }
+        for (int i = effets.size() - 1; i >= 0; i--) {
+            if (!effets.get(i).tick(w, this, tickCount)) {
+                effets.remove(i);
+            }
+        }
+        aura(w);
+        lien(w);
+        suivreOmbres(w);
+        if (action == null && scene.isEmpty() || action != null && !hors()) {
+            if (deroule.franchit(getHealth() / getMaxHealth()) && deroule.plancher() > 0 || deroule.vie() == 1 && deroule.phase() == 3 && getHealth() <= 1.01F) {
+                passage(w);
+                return;
+            }
+        }
+        if (!scene.isEmpty()) {
+            jouerScene(w);
+        } else if (action != null) {
+            jouerAttaque(w);
+        } else {
+            decider(w);
+        }
+    }
+
+    private void viserQui() {
+        List<Cerveau.Rival> l = new ArrayList<>();
+        for (ServerPlayer p : presents) {
+            Suivi s = suivis.get(p.getUUID());
+            l.add(new Cerveau.Rival(p.getUUID(), plat(p.position()), s.degats, tickCount - s.soigne < 10, s.cache < 0.2, p.getHealth() / p.getMaxHealth()));
+        }
+        ServerPlayer actuelle = cible();
+        if (actuelle != null && action != null) {
+            return;
+        }
+        UUID id = cerveau.cible(l, actuelle == null ? null : actuelle.getUUID(), tickCount, random::nextDouble);
+        for (ServerPlayer p : presents) {
+            if (p.getUUID().equals(id) && p != actuelle) {
+                setTarget(p);
+            }
+        }
+    }
+
+    private Vue regarder(ServerPlayer p) {
+        Suivi s = suivis.get(p.getUUID());
+        Vec3 d = p.position().subtract(position()).multiply(1, 0, 1);
+        double l = Math.max(0.01, d.length());
+        int proches = 0;
+        double ecart = 0;
+        for (ServerPlayer a : presents) {
+            proches += plat(a.position()) < 10 ? 1 : 0;
+            for (ServerPlayer b : presents) {
+                ecart = Math.max(ecart, a.distanceTo(b));
+            }
+        }
+        boolean arc = p.isUsingItem() && (p.getUseItem().getItem() instanceof BowItem || p.getUseItem().getItem() instanceof CrossbowItem);
+        return new Vue(tickCount, deroule.vie(), deroule.phase(), getHealth() / getMaxHealth(), l, Mth.wrapDegrees(yawTo(p.position()) - getYRot()), p.getY() - getY(),
+                s.vit.horizontalDistance(), s.vit.dot(d.scale(1 / l)), s.cache < 0.25, p.onGround(), p.isBlocking(), tickCount - s.soigne < 6, arc,
+                presents.size(), proches, ecart, debout(morts), debout(ombres), s.coups.size(), s.fleches.size(), s.immobile, s.derriere, s.cache, s.loin, voie(p));
+    }
+
+    /** A body his size can go straight to the target: solid ground, no wall. */
+    private boolean voie(ServerPlayer p) {
+        Vec3 o = position(), d = p.position().subtract(o);
+        double l = d.horizontalDistance();
+        for (double s = 2; s < l; s += 2.5) {
+            Vec3 q = o.add(d.x / l * s, 0, d.z / l * s);
+            double y = Effets.sol((ServerLevel) level(), q.x, q.z, o.y + d.y * s / l);
+            if (level().getBlockState(BlockPos.containing(q.x, y - 0.5, q.z)).isAir()) {
+                return false;
+            }
+        }
+        HitResult h = level().clip(new ClipContext(o.add(0, 2.6, 0), p.position().add(0, 1.6, 0), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
+        return h.getType() == HitResult.Type.MISS;
+    }
+
+    private void decider(ServerLevel w) {
+        ServerPlayer p = cible();
+        if (p == null) {
+            boucle("garde");
+            return;
+        }
+        faceYaw(yawTo(p.position()), deroule.vie() == 1 ? 8 : 6);
+        Vue v = regarder(p);
+        situation(v, p);
+        Attaque a = cerveau.choisir(v, random::nextDouble);
+        if (a != null && (Math.abs(v.angle()) < 50 || a == Attaque.TAILLE || a.mecanique())) {
+            lancer(w, a, p);
+            return;
+        }
+        if (cerveau.allure(v) == Cerveau.Allure.MARCHER) {
+            marcher(w, p, v);
+        } else {
+            bloque = 0;
+            if (v.cache() > 1.5) {
+                casser(w, p.position().add(0, 1, 0));
+            }
+            boucle("garde");
+        }
+    }
+
+    /** What the target does gives him something to say. */
+    private void situation(Vue v, ServerPlayer p) {
+        if (v.soigne()) {
+            dire("soin");
+        } else if (v.loin() > 7 && v.recul() > 1.5) {
+            dire("fuite");
+        } else if (v.cache() > 5) {
+            dire("cachette");
+        } else if (v.sante() < 0.10 && deroule.vie() == 1) {
+            dire("dix");
+        }
+    }
+
+    private void marcher(ServerLevel w, ServerPlayer p, Vue v) {
+        double vitesse = species().walkSpeed * (1 + deroule.bonus()) / 20;
+        Vec3 d = p.position().subtract(position()).multiply(1, 0, 1);
+        Vec3 pas = d.normalize().scale(Math.min(vitesse, d.length()));
+        Vec3 av = position();
+        // never off the edge of the world he stands on
+        Vec3 pied = position().add(d.normalize().scale(getBbWidth() * 0.5 + 0.6));
+        double y = Effets.sol(w, pied.x, pied.z, getY());
+        if (w.getBlockState(BlockPos.containing(pied.x, y - 0.5, pied.z)).isAir()) {
+            boucle("garde");
+            return;
+        }
+        if (Math.abs(v.angle()) < 70) {
+            move(MoverType.SELF, pas);
+        }
+        boolean avance = position().subtract(av).horizontalDistance() > vitesse * 0.3;
+        bloque = avance ? 0 : bloque + 1;
+        if (bloque > 12 && bloque % 6 == 0) {
+            casser(w, position().add(d.normalize().scale(getBbWidth() * 0.5 + 1)).add(0, 1.5, 0));
+        }
+        boucle(avance || bloque < 6 ? "marche" : "garde");
+    }
+
+    /** The stone that hides you: he breaks it (never what holds an inventory), if the world lets mobs do so. */
+    private void casser(ServerLevel w, Vec3 vers) {
+        if (tickCount % 8 != 0 || !ForgeEventFactory.getMobGriefingEvent(w, this)) {
+            return;
+        }
+        Vec3 o = position().add(0, 2.2, 0), d = vers.subtract(o);
+        double l = Math.min(d.length(), 24);
+        d = d.normalize();
+        int n = 0;
+        for (double s = getBbWidth() * 0.4; s <= l && n < 18; s += 0.8) {
+            Vec3 c = o.add(d.scale(s));
+            for (BlockPos q : BlockPos.betweenClosed(BlockPos.containing(c.add(-1.2, -1, -1.2)), BlockPos.containing(c.add(1.2, 2, 1.2)))) {
+                BlockState b = w.getBlockState(q);
+                float dur = b.getDestroySpeed(w, q);
+                if (!b.isAir() && !b.hasBlockEntity() && dur >= 0 && dur <= 50 && q.getY() >= Mth.floor(getY()) && ForgeEventFactory.onEntityDestroyBlock(this, q, b)) {
+                    w.destroyBlock(q.immutable(), false, this);
+                    if (++n >= 18) {
+                        break;
+                    }
+                }
+            }
+        }
+        if (n > 0) {
+            dire("cachette");
+        }
+    }
+
+    // ------------------------------------------------------------------ attacks
+
+    private void lancer(ServerLevel w, Attaque a, ServerPlayer p) {
+        double r = a.rythme((1 + deroule.bonus()) * cerveau.feinte(a, deroule.phase(), random::nextDouble));
+        cerveau.lance(a, tickCount, deroule.phase());
+        action = a;
+        scene = "";
+        aTouche = false;
+        saisi = null;
+        jouer(a.clip, a == Attaque.ONDE ? 0.73 : r);
+        cap = getYRot();
+        depart = position();
+        subiOnde = 0;
+        seuilOnde = getMaxHealth() * (0.035 + 0.015 * (presents.size() - 1));
+        for (Suivi s : suivis.values()) {
+            s.debut = s.pos;
+            s.parti = -1;
+        }
+        note("attaque " + a);
+        son(switch (a) {
+            case TRAITS, FOUDRE, METEORITES, RAYON, ONDE, ANEANTISSEMENT, LAME -> "charge";
+            case NUIT -> "coeur";
+            default -> "elan";
+        }, position().add(0, 4, 0), 1.0F);
+        switch (a) {
+            case RELEVE -> dire("releve");
+            case OMBRES -> dire("ombres");
+            case NUIT -> dire("nuit");
+            case DEDOUBLEMENT -> dire("dieux");
+            case ANEANTISSEMENT -> dire("aneantissement");
+            default -> {
+            }
+        }
+    }
+
+    /** Seconds before the blow at which its direction is set for good. */
+    private static double verrouA(Attaque a) {
+        return switch (a) {
+            case SAUT -> 0.80;
+            case PIQUE -> 2.10;
+            case ESTOC -> 0.68;
+            case LAME -> 2.72;
+            case CLAQUE -> 0.86;
+            case RAYON -> 99;
+            case FOUDRE, METEORITES, PORTAILS, RELEVE, OMBRES, ONDE, NUIT, ANEANTISSEMENT, REMPART, DEDOUBLEMENT -> 99;
+            default -> a.impact - 0.22;
+        };
+    }
+
+    private int dans(double t) {
+        return tickCount + Math.max(1, (int) Math.round((t - temps) / rythme * 20));
+    }
+
+    private void jouerAttaque(ServerLevel w) {
+        Attaque a = action;
+        double av = temps;
+        temps += 0.05 * rythme;
+        ServerPlayer p = cible();
+        // aim, until the blow is locked
+        double v = verrouA(a);
+        if (p != null && !fixe && temps < v) {
+            Vec3 left = gauche(p.position());
+            Suivi s = suivis.get(p.getUUID());
+            double lead = v > 90 ? 0 : cerveau.visee(deroule.phase(), s.vit.dot(left), Math.max(0, (a.impact - temps) / rythme));
+            visee = p.position().add(left.scale(lead));
+            float tour = v > 90 ? a == Attaque.RAYON && temps > 3.1 ? 1.6F : 5 : temps < 0.35 ? 9 : 6;
+            faceYaw(yawTo(visee), tour);
+            cap = getYRot();
+        }
+        if (!fixe && passe(av, temps, v)) {
+            verrouiller(w, a);
+        }
+        setYRot(cap);
+        yBodyRot = cap;
+        yHeadRot = cap;
+        for (ServerPlayer q : presents) {
+            Suivi s = suivis.get(q.getUUID());
+            if (s.debut != null && s.parti < 0 && temps < a.impact && Math.abs(q.position().subtract(s.debut).dot(gauche(s.debut))) > 1.6) {
+                s.parti = temps / a.impact;
+            }
+        }
+        racine(av, temps);
+        coups(w, a, av, temps, p);
+        if (action != a || !scene.isEmpty()) {
+            return;
+        }
+        if (temps >= duree) {
+            finAttaque(w, a);
+        }
+    }
+
+    private static boolean passe(double a, double b, double t) {
+        return a < t && t <= b;
+    }
+
+    /** His left, looking at a point. */
+    private Vec3 gauche(Vec3 p) {
+        Vec3 f = p.subtract(position()).multiply(1, 0, 1).normalize();
+        return new Vec3(f.z, 0, -f.x);
+    }
+
+    private void verrouiller(ServerLevel w, Attaque a) {
+        fixe = true;
+        verrou = visee;
+        double d = plat(visee);
+        Vec3 f = Vec3.directionFromRotation(0, cap);
+        switch (a) {
+            case SAUT, PIQUE -> {
+                course = Mth.clamp(d - 2.9, 0, 44);
+                // he lands on something: a leap that would end in the void stops short
+                while (course > 0) {
+                    Vec3 q = position().add(f.scale(course));
+                    double y = Effets.sol(w, q.x, q.z, visee.y);
+                    if (!w.getBlockState(BlockPos.containing(q.x, y - 0.5, q.z)).isAir()) {
+                        denivele = y - getY();
+                        break;
+                    }
+                    course -= 1.5;
+                }
+                course = Math.max(0, course);
+                Vec3 c = Effets.auSol(w, position().add(f.scale(course + 2.9)).add(0, denivele, 0));
+                effets.add(new Effets.Marque(c, a == Attaque.PIQUE ? 5.5 : 4.5, tickCount, dans(a.impact)));
+            }
+            case ESTOC -> course = Mth.clamp(d - 6.0, 0, 8);
+            case TAILLE -> course = Mth.clamp(d - 5.0, 0, 4.5);
+            case SAISIE -> course = Mth.clamp(d - 3.6, 0, 4);
+            case POING -> effets.add(new Effets.Marque(Effets.auSol(w, point("main_d", a.impact)), 2.6, tickCount, dans(a.impact)));
+            case FAILLE -> effets.add(new Effets.Marque(Effets.auSol(w, point("main_d", a.impact)), 4.2, tickCount, dans(a.impact)));
+            case LAME -> Effets.ligne(w, Effets.OR, position().add(f.scale(3)).add(0, 0.2, 0), position().add(f.scale(52)).add(0, 0.2, 0), 0.8);
+            default -> {
+            }
+        }
+    }
+
+    /** The travel of the clip, given to the entity: nothing slides, and a leap ends where he aimed. */
+    private void racine(double a, double b) {
+        float[] p = species().rootAt(clip(), (float) a), q = species().rootAt(clip(), (float) Math.min(b, duree));
+        if (p == null || q == null) {
+            return;
+        }
+        float[][] rows = species().root(clip());
+        double fin = rows[rows.length - 1][3], k = course >= 0 && Math.abs(fin) > 0.2 ? course / fin : 1;
+        double dx = q[0] - p[0], dz = (q[2] - p[2]) * k;
+        double part = Math.abs(fin) > 0.2 ? (q[2] - p[2]) / fin : 0;
+        boolean vol = action == Attaque.SAUT || action == Attaque.PIQUE;
+        if (Math.abs(dx) + Math.abs(dz) < 1e-6 && (!vol || Math.abs(part) < 1e-6)) {
+            if (isNoGravity() && variant() != 1) {
+                setNoGravity(false);
+            }
+            return;
+        }
+        float r = cap * Mth.DEG_TO_RAD, c = Mth.cos(r), s = Mth.sin(r);
+        setNoGravity(vol);
+        move(MoverType.SELF, new Vec3(dx * c - dz * s, vol ? denivele * part + (denivele > 0 ? 0.02 : 0) : 0, dx * s + dz * c));
+    }
+
+    private void coups(ServerLevel w, Attaque a, double av, double ap, ServerPlayer p) {
+        Vec3 f = Vec3.directionFromRotation(0, cap);
+        switch (a) {
+            case POING -> {
+                if (passe(av, ap, 0.90)) {
+                    Vec3 c = Effets.auSol(w, point("main_d", 0.90));
+                    Effets.eclats(w, c, 1);
+                    son("poing", c, 1.05F);
+                    boolean ok = rond(c, 2.6, 3, a, 1.0, 1.1, 0.45);
+                    effets.add(new Effets.Onde(c, 26, 5.8, 0.45, 0.6, a, tickCount).sans(pris));
+                    juger(a);
+                    if (!ok) {
+                        // the fist opened the stone and nothing else: it stays in it
+                        coince(w);
+                    }
+                }
+            }
+            case TAILLE -> {
+                if (passe(av, ap, 1.05)) {
+                    arc(8.5, 200, a, 0.85, 0.7, 0.25);
+                    balaye(w, 8.5, 200, 1.6);
+                    juger(a);
+                }
+                if (p != null && ap > 1.15 && ap < 1.60) {
+                    faceYaw(yawTo(p.position()), 7);
+                    cap = getYRot();
+                }
+                if (passe(av, ap, 1.85)) {
+                    arc(9.0, 180, a, 1.0, 1.2, 0.35);
+                    balaye(w, 9.0, 180, 2.4);
+                }
+            }
+            case REMPART -> {
+                if (passe(av, ap, 0.55)) {
+                    son("bouclier", position(), 0.8F);
+                }
+                if (passe(av, ap, 1.66)) {
+                    arc(6.5, 130, a, 0.5, 2.4, 0.5);
+                    Effets.part(w, ParticleTypes.SWEEP_ATTACK, position().add(f.scale(4)).add(0, 3, 0), 8, 1.4, 0);
+                    juger(a);
+                }
+            }
+            case TRAITS -> {
+                if (passe(av, ap, 1.55)) {
+                    Vec3 o = point("main_g", 1.55).add(f.scale(1.2));
+                    Vec3 but = p == null ? o.add(f.scale(20)) : p.position().add(suivis.get(p.getUUID()).vit.scale(o.distanceTo(p.position()) / 46 * 0.6)).add(0, p.getBbHeight() * 0.5, 0);
+                    for (int k = -1; k <= 1; k++) {
+                        Vec3 d = but.subtract(o).normalize();
+                        Vec3 g = new Vec3(d.z, 0, -d.x).normalize();
+                        effets.add(new Effets.Trait(o, d.add(g.scale(k * 0.075)).normalize().scale(2.3), 0.7));
+                    }
+                    son("trait", o, 1.0F);
+                    juger(a);
+                }
+            }
+            case ESTOC -> {
+                if (passe(av, ap, 0.95)) {
+                    Vec3 o = position().add(f.scale(1));
+                    for (ServerPlayer q : presents) {
+                        Vec3 v = q.position().subtract(o);
+                        double s = v.x * f.x + v.z * f.z, e = Math.abs(v.x * f.z - v.z * f.x);
+                        if (s > -1 && s < 10.5 && e < 1.7 && Math.abs(v.y) < 4 && pris.add(q.getUUID())) {
+                            frappe(q, a, 1.2, 1.5, 0.3, o, true);
+                        }
+                    }
+                    Effets.ligne(w, Effets.OR, o.add(0, 3.2, 0), o.add(f.scale(11)).add(0, 1.4, 0), 0.4);
+                    son("epee", position().add(f.scale(5)), 1.2F);
+                    juger(a);
+                }
+            }
+            case SAISIE -> saisie(w, av, ap, f);
+            case VEINES -> {
+                if (passe(av, ap, 0.45)) {
+                    double base = cap;
+                    int n = 0;
+                    List<Double> caps = new ArrayList<>();
+                    for (ServerPlayer q : presents) {
+                        caps.add((double) yawTo(q.position().add(suivis.get(q.getUUID()).vit.scale(0.35))));
+                    }
+                    for (int k = -2; k <= 2; k++) {
+                        caps.add(base + 36 * k + 18);
+                    }
+                    for (double c : caps) {
+                        if (n++ < 9) {
+                            Vec3 d = Vec3.directionFromRotation(0, (float) c);
+                            effets.add(new Effets.Veine(position().add(d.scale(1.5)), d, 24, 28, 0.9, 0.7, dans(1.25), 70, a));
+                        }
+                    }
+                }
+                if (passe(av, ap, 1.25)) {
+                    son("poing", position(), 0.8F);
+                    juger(a);
+                }
+            }
+            case RELEVE -> {
+                if (passe(av, ap, 1.45)) {
+                    relever(w);
+                }
+            }
+            case OMBRES -> {
+                if (passe(av, ap, 1.35)) {
+                    appelerOmbres(w);
+                }
+            }
+            case NUIT -> {
+                if (passe(av, ap, 1.20)) {
+                    for (ServerPlayer q : presents) {
+                        q.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 110, 0, false, false));
+                        q.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 62, 0, false, false));
+                    }
+                    son("nuit", position(), 1.0F);
+                }
+                if (ap >= duree) {
+                    action = null;
+                    scene = "absent";
+                    absentJusqua = tickCount + 23;
+                    setInvisible(true);
+                }
+            }
+            case ONDE -> {
+                if (tickCount % 4 == 0) {
+                    Effets.part(w, Effets.OR, point("coeur", ap), 6, 0.5 + 1.2 * ap / duree, 0);
+                    Effets.cercle(w, Effets.ROUGE, position(), 3 + 9 * (1 - ap / duree), 30, tickCount * 0.1);
+                }
+                if (tickCount % 10 == 0) {
+                    son("coeur", position().add(0, 5, 0), 1.0F + (float) (0.5 * ap / duree));
+                }
+                if (subiOnde >= seuilOnde) {
+                    ouvrir(w, "onde_interrompue", 3, 4.0, "onde_rompue");
+                } else if (ap >= duree) {
+                    action = null;
+                    scene("onde_du_coeur", 1 + deroule.bonus());
+                }
+            }
+            // ---------------------------------------------------------------- the Primordial
+            case FAILLE -> {
+                if (passe(av, ap, 0.90)) {
+                    Vec3 c = Effets.auSol(w, point("main_d", 0.90));
+                    impact(w, c, 1.7);
+                    rond(c, 4.2, 5, a, 1.0, 1.2, 0.5);
+                    effets.add(new Effets.Onde(c, 26, 9.5, 0.45, 0.7, a, tickCount).sans(pris));
+                    juger(a);
+                }
+            }
+            case SAUT -> {
+                if (passe(av, ap, 0.85)) {
+                    Effets.eclats(w, position(), 1.3);
+                    son("souffle", position(), 0.8F);
+                }
+                if (passe(av, ap, 1.55)) {
+                    Vec3 c = Effets.auSol(w, position().add(f.scale(2.9)));
+                    impact(w, c, 2.2);
+                    rond(c, 4.5, 5, a, 1.2, 1.3, 0.6);
+                    effets.add(new Effets.Onde(c, 24, 13, 0.55, 0.9, a, tickCount).sans(pris));
+                    juger(a);
+                }
+            }
+            case CLAQUE -> {
+                if (passe(av, ap, 1.05)) {
+                    claque(w, position(), cap, a);
+                    juger(a);
+                }
+            }
+            case METEORITES -> {
+                if (passe(av, ap, 1.25)) {
+                    int n = 5 + 2 * deroule.phase() + 2 * (presents.size() - 1);
+                    for (int k = 0; k < n && !presents.isEmpty(); k++) {
+                        ServerPlayer q = presents.get(k % presents.size());
+                        int t = dans(1.75 + 0.22 * k);
+                        double loin = k < presents.size() * 2 ? 0 : 3 + 9 * random.nextDouble(), an = random.nextDouble() * 6.283;
+                        Vec3 c = Effets.auSol(w, q.position().add(suivis.get(q.getUUID()).vit.scale(k < presents.size() ? 0.6 : 0)).add(Math.cos(an) * loin, 0, Math.sin(an) * loin));
+                        effets.add(new Effets.Marque(c, 3, tickCount, t));
+                        effets.add(new Effets.Chute(c, 3, 0.75, t, false, a));
+                    }
+                    son("rugit", position(), 1.1F);
+                    juger(a);
+                }
+            }
+            case PIQUE -> {
+                if (passe(av, ap, 0.75)) {
+                    Effets.eclats(w, position(), 1.5);
+                    son("souffle", position(), 0.7F);
+                }
+                if (passe(av, ap, 2.35)) {
+                    son("elan", position().add(f.scale(course)), 0.6F);
+                }
+                if (passe(av, ap, 2.69)) {
+                    Vec3 c = Effets.auSol(w, position().add(f.scale(2.9)));
+                    impact(w, c, 3.0);
+                    rond(c, 5.5, 6, a, 1.6, 1.6, 0.75);
+                    effets.add(new Effets.Onde(c, 26, 17, 0.6, 1.0, a, tickCount).sans(pris));
+                    juger(a);
+                    // his arm is in the ground up to the elbow
+                    deroule.ouvre(1, (4.95 - 2.69) / rythme, tickCount);
+                }
+            }
+            case FOUDRE -> {
+                for (int k = 0; k < 8; k++) {
+                    if (passe(av, ap, 0.82 + 0.235 * k) && !presents.isEmpty()) {
+                        ServerPlayer q = presents.get(k % presents.size());
+                        Vec3 c = Effets.auSol(w, q.position().add(suivis.get(q.getUUID()).vit.scale(0.12)));
+                        int t = dans(1.12 + 0.235 * k);
+                        effets.add(new Effets.Marque(c, 1.8, tickCount, t));
+                        effets.add(new Effets.Chute(c, 1.9, 0.55, t, true, a));
+                    }
+                }
+                if (passe(av, ap, 1.10)) {
+                    juger(a);
+                }
+            }
+            case PORTAILS -> portails(w, av, ap, f);
+            case LAME -> {
+                if (ap > 1.3 && ap < 3.0 && tickCount % 3 == 0) {
+                    for (double s = 3; s < 53; s += 1.7) {
+                        Vec3 q = position().add(f.scale(s));
+                        double y = Effets.sol(w, q.x, q.z, getY());
+                        Effets.part(w, ap > 2.72 ? Effets.OR : Effets.ROUGE, q.x + f.z * 2.4, y + 0.15, q.z - f.x * 2.4, 1, 0.1, 0, 0.1, 0);
+                        Effets.part(w, ap > 2.72 ? Effets.OR : Effets.ROUGE, q.x - f.z * 2.4, y + 0.15, q.z + f.x * 2.4, 1, 0.1, 0, 0.1, 0);
+                    }
+                }
+                if (passe(av, ap, 3.12)) {
+                    son("lame", position().add(f.scale(16)), 1.0F);
+                    for (double s = 3; s < 53; s += 3) {
+                        Vec3 q = Effets.auSol(w, position().add(f.scale(s)));
+                        Effets.eclats(w, q, 0.9);
+                    }
+                    for (ServerPlayer q : presents) {
+                        Vec3 v = q.position().subtract(position());
+                        double s = v.x * f.x + v.z * f.z, e = Math.abs(v.x * f.z - v.z * f.x);
+                        if (s > -1 && s < 53 && e < 2.7 && v.y < 12 && v.y > -4 && pris.add(q.getUUID())) {
+                            frappe(q, a, 2.1, 1.6, 0.6, position().add(f.scale(s)).add(f.z * 0.1, 0, -f.x * 0.1), true);
+                        }
+                    }
+                    effets.add(new Effets.Veine(position().add(f.scale(3)), f, 400, 50, 1.4, 0.4, tickCount + 6, 70, a));
+                    juger(a);
+                    deroule.ouvre(2, (4.95 - 3.12) / rythme, tickCount);
+                }
+            }
+            case DEDOUBLEMENT -> {
+                if (passe(av, ap, 0.45) && p != null) {
+                    dedouble(w, p, "claque", 1.05 / 1.0, 1.70, 1, 14);
+                    dedouble(w, p, "saut", 1.55, 1.70, -1, 17);
+                }
+                if (passe(av, ap, 2.00) && p != null) {
+                    dedouble(w, p, "saut", 1.55, 3.55, 1, 16);
+                    dedouble(w, p, "claque", 1.05, 3.40, -1, 13);
+                }
+                if (passe(av, ap, 1.70)) {
+                    juger(a);
+                }
+            }
+            case RAYON -> rayon(w, av, ap, p);
+            case ANEANTISSEMENT -> {
+                if (passe(av, ap, 0.1)) {
+                    son("rugit", position(), 0.7F);
+                }
+                if (ap < 3.0 && tickCount % 2 == 0) {
+                    Effets.cercle(w, Effets.OR, position(), 20, 70, tickCount * 0.02);
+                    for (int i = 0; i < 16; i++) {
+                        double an = random.nextDouble() * 6.283, r = 8 + 30 * random.nextDouble();
+                        Effets.part(w, ParticleTypes.FLAME, getX() + Math.cos(an) * r, getY() + 0.5, getZ() + Math.sin(an) * r, 0, 0, 1, 0, 0.45);
+                    }
+                }
+                if (passe(av, ap, 3.0)) {
+                    son("fin", position(), 1.0F);
+                    Effets.eclats(w, position(), 3);
+                    effets.add(new Effets.Effondrement(position(), tickCount, tickCount + 20 * 16));
+                    effets.add(new Effets.Onde(position(), 30, 60, 0.8, 0.8, a, tickCount));
+                    juger(a);
+                }
+            }
+            default -> {
+            }
+        }
+    }
+
+    private void impact(ServerLevel w, Vec3 c, double force) {
+        Effets.eclats(w, c, force);
+        son("poing", c, 0.75F);
+        for (int k = 0; k < 6; k++) {
+            double an = random.nextDouble() * 6.283;
+            Vec3 d = new Vec3(Math.cos(an), 0, Math.sin(an));
+            Effets.ligne(w, Effets.BRAISE, c.add(0, 0.2, 0), c.add(d.scale(3 + 3.5 * force)).add(0, 0.2, 0), 0.6);
+        }
+    }
+
+    private void balaye(ServerLevel w, double r, double largeur, double h) {
+        for (int i = 0; i <= 26; i++) {
+            Vec3 d = Vec3.directionFromRotation(0, (float) (cap - largeur / 2 + largeur * i / 26));
+            Effets.part(w, i % 3 == 0 ? ParticleTypes.SWEEP_ATTACK : Effets.OR, position().add(d.scale(r * 0.8)).add(0, h, 0), 1, 0.1, 0);
+        }
+        son("epee", position().add(0, 4, 0), 1.0F);
+    }
+
+    /** The two hands meet, and the air itself strikes: a cone. Also the doubles' blow. */
+    void claque(ServerLevel w, Vec3 o, float yaw, Attaque a) {
+        Vec3 f = Vec3.directionFromRotation(0, yaw);
+        son("claque", o.add(f.scale(4)).add(0, 6, 0), 1.0F);
+        Effets.part(w, ParticleTypes.EXPLOSION_EMITTER, o.add(f.scale(4)).add(0, 6, 0), 1, 0, 0);
+        for (int k = 1; k < 9; k++) {
+            double r = 2.6 * k;
+            for (int i = -5; i <= 5; i++) {
+                Vec3 d = Vec3.directionFromRotation(0, yaw + 7 * i);
+                Effets.part(w, k % 2 == 0 ? ParticleTypes.POOF : ParticleTypes.CLOUD, o.add(d.scale(r)).add(0, 0.8 + 2.2 / k, 0), 1, 0.3, 0.1);
+            }
+        }
+        for (ServerPlayer p : presents) {
+            Vec3 v = p.position().subtract(o).multiply(1, 0, 1);
+            double d = v.length();
+            if (d < 21 && Math.abs(p.getY() - o.y) < 9 && (d < 2.5 || v.normalize().dot(f) > 0.80)) {
+                frappe(p, a, 0.95 - 0.025 * d, 2.6 - 0.05 * d, 0.65, o, true);
+            }
+        }
+    }
+
+    private void saisie(ServerLevel w, double av, double ap, Vec3 f) {
+        if (passe(av, ap, 1.15)) {
+            ServerPlayer q = null;
+            for (ServerPlayer x : presents) {
+                if (plat(x.position()) < 6.4 && devant(x.position(), 70) && Math.abs(x.getY() - getY()) < 4 && (q == null || plat(x.position()) < plat(q.position()))) {
+                    q = x;
+                }
+            }
+            if (q != null) {
+                saisi = q.getUUID();
+                q.stopRiding();
+                q.stopUsingItem();
+                frappe(q, Attaque.SAISIE, 0.35, 0, 0, position(), false);
+                son("poing", q.position(), 1.5F);
+            }
+            juger(Attaque.SAISIE);
+        }
+        if (saisi == null) {
+            return;
+        }
+        ServerPlayer q = null;
+        for (ServerPlayer x : presents) {
+            q = x.getUUID().equals(saisi) ? x : q;
+        }
+        if (q == null) {
+            saisi = null;
+            return;
+        }
+        if (ap < 2.29) {
+            Vec3 m = point("main_g", ap).add(0, -q.getBbHeight() * 0.6, 0);
+            q.teleportTo(m.x, m.y, m.z);
+            q.setDeltaMovement(Vec3.ZERO);
+            q.fallDistance = 0;
+        } else {
+            // thrown ahead, or to the side where there is ground to land on: never off the island
+            float lance = cap;
+            for (float c : new float[]{0, 40, -40, 80, -80, 130, -130}) {
+                Vec3 d = Vec3.directionFromRotation(0, cap + c);
+                Vec3 l = position().add(d.scale(13));
+                double y = Effets.sol(w, l.x, l.z, getY());
+                if (!w.getBlockState(BlockPos.containing(l.x, y - 0.5, l.z)).isAir()) {
+                    lance = cap + c;
+                    break;
+                }
+            }
+            Vec3 d = Vec3.directionFromRotation(0, lance);
+            q.hurt(damageSources().mobAttack(this), (float) (getAttributeValue(Attributes.ATTACK_DAMAGE) * 0.6 * (1 + deroule.bonus())));
+            q.setDeltaMovement(d.x * 1.9, 0.75, d.z * 1.9);
+            q.hurtMarked = true;
+            saisi = null;
+        }
+    }
+
+    private void portails(ServerLevel w, double av, double ap, Vec3 f) {
+        double[] coup = {1.30, 2.20};
+        for (int k = 0; k < 2; k++) {
+            if (passe(av, ap, coup[k] - 0.62) && cible() != null) {
+                ServerPlayer q = presents.size() > 1 ? presents.get(random.nextInt(presents.size())) : cible();
+                Vec3 c = Effets.auSol(w, q.position().add(suivis.get(q.getUUID()).vit.scale(0.35 / rythme)));
+                visee = c;
+                if (k == 0) {
+                    depart = c;
+                } else {
+                    verrou = c;
+                }
+                effets.add(new Effets.Marque(c, 3.4, tickCount, dans(coup[k])));
+                son("portail", c, k == 0 ? 1.0F : 0.85F);
+            }
+            Vec3 c = k == 0 ? depart : verrou;
+            if (ap > coup[k] - 0.60 && ap < coup[k] + 0.35) {
+                Vec3 a = position().add(f.scale(5)).add(gauche(position().add(f)).scale(k == 0 ? -2 : 2)).add(0, 9, 0);
+                anneau(w, a, f, 2.8);
+                anneau(w, c.add(0, 9, 0), new Vec3(0, -1, 0), 3.6);
+            }
+            if (passe(av, ap, coup[k])) {
+                pris.clear();
+                Effets.ligne(w, Effets.NOIR, c.add(0, 9, 0), c, 0.35);
+                impact(w, c, 1.4);
+                rond(c, 3.6, 6, Attaque.PORTAILS, 1.0, 1.1, 0.5);
+                if (k == 0) {
+                    juger(Attaque.PORTAILS);
+                }
+            }
+        }
+    }
+
+    private void anneau(ServerLevel w, Vec3 c, Vec3 n, double r) {
+        Vec3 u = Math.abs(n.y) > 0.9 ? new Vec3(1, 0, 0) : new Vec3(0, 1, 0).cross(n).normalize(), v = n.cross(u);
+        for (int i = 0; i < 26; i++) {
+            double t = 6.283 * i / 26 + tickCount * 0.2;
+            Vec3 q = c.add(u.scale(Math.cos(t) * r)).add(v.scale(Math.sin(t) * r));
+            Effets.part(w, i % 2 == 0 ? Effets.OR : ParticleTypes.FLAME, q, 1, 0, 0);
+        }
+        Effets.part(w, Effets.NOIR, c, 14, r * 0.35, 0);
+    }
+
+    /** Hands joined, then the ray: it follows the target, always a little late. */
+    private void rayon(ServerLevel w, double av, double ap, ServerPlayer p) {
+        Vec3 o = point("main_d", ap).add(point("main_g", ap)).scale(0.5);
+        if (ap < 3.2) {
+            if (tickCount % 2 == 0) {
+                double s = Math.max(0, (ap - 1.3) / 1.9);
+                Effets.part(w, Effets.OR, o, (int) (4 + 16 * s), 0.3 + 1.3 * s, 0);
+                Effets.part(w, Effets.NOIR, o, (int) (2 + 6 * s), 0.3 + 0.8 * s, 0);
+            }
+            if (p != null) {
+                rayonX = p.getX();
+                rayonZ = p.getZ();
+            }
+            return;
+        }
+        if (passe(av, ap, 3.2)) {
+            son("rayon", o, 1.0F);
+            juger(Attaque.RAYON);
+        }
+        if (ap > 6.2) {
+            return;
+        }
+        if (p != null) {
+            double dx = p.getX() - rayonX, dz = p.getZ() - rayonZ, d = Math.hypot(dx, dz), v = Math.min(d, (3.9 + 0.7 * deroule.phase()) / 20);
+            if (d > 1e-3) {
+                rayonX += dx / d * v;
+                rayonZ += dz / d * v;
+            }
+        }
+        Vec3 c = Effets.auSol(w, new Vec3(rayonX, getY(), rayonZ));
+        Vec3 d = c.subtract(o);
+        double l = d.length();
+        for (double s = 0; s < l; s += 1.1) {
+            Vec3 q = o.add(d.scale(s / l));
+            Effets.part(w, Effets.OR, q, 3, 0.35, 0);
+            Effets.part(w, ParticleTypes.FLAME, q, 2, 0.5, 0.01);
+        }
+        Effets.part(w, ParticleTypes.LAVA, c.add(0, 0.4, 0), 6, 0.7, 0);
+        Effets.part(w, ParticleTypes.EXPLOSION, c.add(0, 0.6, 0), 1, 0.6, 0);
+        if (tickCount % 4 == 0) {
+            for (ServerPlayer q : presents) {
+                Vec3 e = q.position().add(0, 1, 0).subtract(o);
+                double s = Mth.clamp(e.dot(d) / (l * l), 0, 1);
+                if (e.subtract(d.scale(s)).length() < 2.3) {
+                    q.invulnerableTime = 0;
+                    frappe(q, Attaque.RAYON, 0.26, 0.25, 0.05, c, false);
+                    q.setSecondsOnFire(3);
+                }
+            }
+        }
+    }
+
+    /** A double of himself in black stone: it strikes once, at the same instant as in the clip, and goes back to the dark. */
+    private void dedouble(ServerLevel w, ServerPlayer p, String clip, double frappe, double quand, int cote, double loin) {
+        Ombre o = Ombre.naitre(w, this, Ombre.REFLET);
+        if (o == null) {
+            return;
+        }
+        Vec3 d = gauche(p.position()).scale(cote);
+        Vec3 q = Effets.auSol(w, p.position().add(d.scale(loin * 0.8)).add(p.position().subtract(position()).multiply(1, 0, 1).normalize().scale(-loin * 0.5)));
+        o.moveTo(q.x, q.y, q.z, 0, 0);
+        double attente = (quand - temps) / rythme;
+        o.reflet(p, clip, frappe / Math.max(0.35, attente), frappe);
+        w.addFreshEntity(o);
+        Effets.eclats(w, q, 1);
+    }
+
+    /** The instant of the blow has passed: who got out of its way, and how. */
+    private void juger(Attaque a) {
+        if (aTouche) {
+            return;
+        }
+        ServerPlayer p = cible();
+        Suivi s = p == null ? null : suivis.get(p.getUUID());
+        if (s != null && s.debut != null && verrouA(a) < 90) {
+            double l = p.position().subtract(s.debut).dot(gauche(s.debut));
+            if (Math.abs(l) > 1.2) {
+                cerveau.esquive(l > 0 ? 1 : -1, s.parti < 0 ? 1 : s.parti);
+            }
+        }
+    }
+
+    private void finAttaque(ServerLevel w, Attaque a) {
+        action = null;
+        setNoGravity(false);
+        cerveau.fini(tickCount, deroule.phase(), deroule.ouvert(tickCount), random::nextDouble);
+        boucle("garde");
+    }
+
+    // ------------------------------------------------------------------ scenes
+
+    private void scene(String nom, double r) {
+        scene = nom;
+        jouer(nom, r);
+        note("scene " + nom);
+    }
+
+    private void jouerScene(ServerLevel w) {
+        if (scene.equals("absent")) {
+            absence(w);
+            return;
+        }
+        double av = temps;
+        temps += 0.05 * rythme;
+        setYRot(cap);
+        yBodyRot = cap;
+        yHeadRot = cap;
+        racine(av, temps);
+        Vec3 f = Vec3.directionFromRotation(0, cap);
+        switch (scene) {
+            case "poing_coince", "lien_rompu", "onde_interrompue" -> {
+                if (deroule.ouvert(tickCount) && tickCount % 3 == 0) {
+                    Effets.part(w, Effets.OR, point("coeur", temps), 5, 0.4, 0);
+                    Effets.part(w, ParticleTypes.END_ROD, point("coeur", temps), 1, 0.3, 0.06);
+                }
+            }
+            case "onde_du_coeur" -> {
+                if (passe(av, temps, 0.25)) {
+                    son("onde", position(), 1.0F);
+                    Effets.eclats(w, position(), 2);
+                    effets.add(new Effets.Onde(position(), 26, 46, 1.4, 1.3, Attaque.ONDE, tickCount));
+                }
+            }
+            case "coup_dans_le_noir" -> {
+                if (passe(av, temps, 0.85)) {
+                    setInvisible(false);
+                }
+                if (passe(av, temps, 1.19)) {
+                    Vec3 c = Effets.auSol(w, point("main_d", 1.19));
+                    Effets.eclats(w, c, 1.3);
+                    son("poing", c, 0.9F);
+                    if (rond(c, 3.2, 4, Attaque.NUIT, 1.3, 1.5, 0.5)) {
+                        note("nuit reussie");
+                    }
+                    for (ServerPlayer p : presents) {
+                        p.removeEffect(MobEffects.DARKNESS);
+                        p.removeEffect(MobEffects.BLINDNESS);
+                    }
+                }
+            }
+            case "passage_2", "passage_3", "passage_5", "passage_6" -> {
+                double t = scene.equals("passage_2") || scene.equals("passage_3") || scene.equals("passage_5") ? 0.55 : 0.60;
+                if (passe(av, temps, t)) {
+                    son("phase", position(), 1.0F);
+                    son("rugit", position(), deroule.vie() == 1 ? 0.95F : 0.75F);
+                    Effets.eclats(w, position(), 2);
+                    effets.add(new Effets.Onde(position(), 22, 14, 0.3, 1.8, Attaque.ONDE, tickCount));
+                }
+            }
+            case "chute" -> chute(w, av);
+            case "renaissance" -> {
+                if (tickCount % 3 == 0) {
+                    double r = 3 + 6 * temps / duree;
+                    for (int i = 0; i < 10; i++) {
+                        double an = random.nextDouble() * 6.283;
+                        Effets.part(w, i % 2 == 0 ? ParticleTypes.FLAME : Effets.NOIR, getX() + Math.cos(an) * r, getY() + 14 * random.nextDouble(), getZ() + Math.sin(an) * r, 1, 0.2, 0.4, 0.2, 0.02);
+                    }
+                }
+                if (tickCount % 22 == 0) {
+                    son("coeur", position().add(0, 6, 0), 0.8F);
+                    eclairs(w, 2);
+                }
+            }
+            case "renaissance_fin" -> {
+                setHealth(Math.max(getHealth(), (float) (getMaxHealth() * Math.min(1, temps / (duree * 0.75)))));
+                if (passe(av, temps, 1.45)) {
+                    son("fin", position(), 1.1F);
+                    son("rugit", position(), 0.6F);
+                    Effets.part(w, ParticleTypes.EXPLOSION_EMITTER, position().add(0, 9, 0), 10, 3, 0);
+                    eclairs(w, 9);
+                }
+                if (passe(av, temps, 2.2)) {
+                    dire("dieu");
+                }
+                if (passe(av, temps, 5.3)) {
+                    Effets.eclats(w, position(), 2);
+                    effets.add(new Effets.Onde(position(), 22, 18, 0.4, 1.4, Attaque.SAUT, tickCount));
+                    son("poing", position(), 0.7F);
+                }
+            }
+            default -> {
+            }
+        }
+        if (temps >= duree) {
+            finScene(w);
+        }
+    }
+
+    private void eclairs(ServerLevel w, int n) {
+        for (int k = 0; k < n; k++) {
+            double an = random.nextDouble() * 6.283, r = 6 + 18 * random.nextDouble();
+            Vec3 c = Effets.auSol(w, position().add(Math.cos(an) * r, 0, Math.sin(an) * r));
+            effets.add(new Effets.Chute(c, 0.1, 0, tickCount + 1 + 2 * k, true, Attaque.FOUDRE));
+        }
+    }
+
+    private void finScene(ServerLevel w) {
+        String s = scene;
+        scene = "";
+        setNoGravity(false);
+        switch (s) {
+            case "chute" -> {
+                setVariant(1);
+                scene("renaissance", 1);
+                setNoGravity(true);
+            }
+            case "renaissance" -> {
+                setVariant(2);
+                float moitie = getHealth();
+                applySpeciesAttributes();
+                setHealth(moitie);
+                deroule.renait();
+                montrerBrides();
+                scene("renaissance_fin", 1);
+            }
+            case "renaissance_fin" -> {
+                setHealth(getMaxHealth());
+                cerveau.oublier();
+                cerveau.souffle(tickCount, 1.2);
+                boucle("garde");
+                dire("fils");
+            }
+            default -> {
+                deroule.referme();
+                setInvisible(false);
+                cerveau.fini(tickCount, deroule.phase(), false, random::nextDouble);
+                boucle("garde");
+            }
+        }
+    }
+
+    /** The end of a phase: what he was doing stops, and the next one begins with a roar. */
+    private void passage(ServerLevel w) {
+        action = null;
+        saisi = null;
+        setNoGravity(false);
+        setInvisible(false);
+        deroule.referme();
+        if (!deroule.avance()) {
+            if (deroule.vie() == 1) {
+                congedier();
+                effets.clear();
+                scene("chute", 1);
+                note("fin de la premiere vie");
+            }
+            return;
+        }
+        int p = deroule.phase();
+        note("vie " + deroule.vie() + " phase " + p);
+        cerveau.souffle(tickCount, 0.4);
+        if (deroule.vie() == 1) {
+            if (p == 3) {
+                rappeler(w, morts);
+                releves = 0;
+            }
+            dire(p == 2 ? "phase_2" : "phase_3");
+            scene(p == 2 ? "passage_2" : "passage_3", 1);
+        } else {
+            dire(p == 2 ? "phase_5" : "phase_6");
+            scene(p == 2 ? "passage_5" : "passage_6", 1);
+        }
+    }
+
+    private void chute(ServerLevel w, double av) {
+        if (passe(av, temps, 1.75) || passe(av, temps, 2.65)) {
+            son("poing", position(), 0.9F);
+            Effets.eclats(w, position().add(Vec3.directionFromRotation(0, cap).scale(1.5)), 0.8);
+        }
+        if (temps > 3.4 && temps < 8 && tickCount % 24 == 0) {
+            son("coeur", position().add(0, 3, 0), 0.7F);
+        }
+        if (passe(av, temps, 8.4) || passe(av, temps, 9.3) || passe(av, temps, 11.2)) {
+            son("phase", position(), 1.1F);
+            eclairs(w, 3);
+        }
+        if (passe(av, temps, 9.4)) {
+            dire("frere");
+        }
+    }
+
+    /** The night: he is nowhere. Then his heart beats behind you. */
+    private void absence(ServerLevel w) {
+        ServerPlayer p = cible();
+        int reste = absentJusqua - tickCount;
+        if (p != null && reste == 12) {
+            Vec3 regard = Vec3.directionFromRotation(0, p.getYRot());
+            Vec3 q = p.position().subtract(regard.scale(5.4));
+            double y = Effets.sol(w, q.x, q.z, p.getY());
+            if (w.getBlockState(BlockPos.containing(q.x, y - 0.5, q.z)).isAir()) {
+                q = position();
+                y = getY();
+            }
+            teleportTo(q.x, y, q.z);
+            faceYaw(yawTo(p.position()), 360);
+            son("coeur", q.add(0, 3, 0), 1.2F);
+        } else if (reste == 4) {
+            son("coeur", position().add(0, 3, 0), 1.35F);
+        }
+        if (reste <= 0) {
+            if (p != null) {
+                faceYaw(yawTo(p.position()), 360);
+            }
+            scene("coup_dans_le_noir", 1 + 0.5 * deroule.bonus());
+            course = p == null ? 1.0 : Mth.clamp(plat(p.position()) - 3.6, 0, 4);
+            effets.add(new Effets.Marque(Effets.auSol(w, position().add(Vec3.directionFromRotation(0, cap).scale(course + 3.6))), 3.2, tickCount, dans(1.19)));
+        }
+    }
+
+    // ------------------------------------------------------------------ his heart
+
+    private boolean garde() {
+        return debout(ombres) > 0;
+    }
+
+    /** The fist that struck only stone. The heart opens, unless the shadows still stand before it. */
+    private void coince(ServerLevel w) {
+        if (garde()) {
+            return;
+        }
+        ouvrir(w, "poing_coince", 1, 2.7, "blessure");
+    }
+
+    private void ouvrir(ServerLevel w, String clip, int bride, double secondes, String parole) {
+        action = null;
+        double d = deroule.ouvre(bride, secondes, tickCount);
+        montrerBrides();
+        scene(clip, 1);
+        // a heart opened for less closes sooner: he gets up faster too
+        rythme = secondes / d;
+        entityData.set(RYTHME, (float) rythme);
+        son("bride", point("coeur", 0), 1.0F);
+        Effets.part(w, ParticleTypes.FLASH, point("coeur", 0), 1, 0, 0);
+        dire(parole);
+        note("coeur ouvert " + bride + " " + d + " s");
+    }
+
+    private void montrerBrides() {
+        for (int k = 0; k < 3; k++) {
+            setState(1 << k, (deroule.brides() & (1 << k)) != 0);
+        }
+    }
+
+    // ------------------------------------------------------------------ the dead, the shadows
+
+    private int debout(List<UUID> l) {
+        if (!(level() instanceof ServerLevel w)) {
+            return 0;
+        }
+        int n = 0;
+        for (UUID u : l) {
+            n += w.getEntity(u) instanceof LivingEntity e && e.isAlive() ? 1 : 0;
+        }
+        return n;
+    }
+
+    private void relever(ServerLevel w) {
+        morts.clear();
+        int n = Deroule.morts(presents.size());
+        ServerPlayer p = cible();
+        Vec3 c = p == null ? position() : position().lerp(p.position(), 0.5);
+        for (int i = 0; i < n; i++) {
+            String id = i % 8 == 1 || i % 8 == 4 || i % 8 == 6 ? "briseur_ecarlate" : "legionnaire_de_ligne";
+            var type = ModCreatures.TYPES.get(id);
+            BehemoonCreature m = type == null || !type.isPresent() ? null : type.get().create(w);
+            if (m == null) {
+                continue;
+            }
+            for (int k = 0; k < 24; k++) {
+                double an = 6.283 * (i + 0.37 * k) / n, r = 6.5 + (i % 2) * 2 + k * 0.4;
+                double x = c.x + Math.cos(an) * r, z = c.z + Math.sin(an) * r, y = Effets.sol(w, x, z, getY());
+                m.moveTo(x, y, z, 0, 0);
+                if (w.getBlockState(BlockPos.containing(x, y - 0.5, z)).isAir() || !w.noCollision(m)) {
+                    continue;
+                }
+                m.finalizeSpawn(w, w.getCurrentDifficultyAt(m.blockPosition()), MobSpawnType.MOB_SUMMONED, null, null);
+                var vie = m.getAttribute(Attributes.MAX_HEALTH);
+                if (vie != null) {
+                    vie.setBaseValue(vie.getBaseValue() * 0.6);
+                }
+                m.setHealth(m.getMaxHealth());
+                m.setPersistenceRequired();
+                m.setState(CENDRE, true);
+                m.getPersistentData().putUUID(LIEN, getUUID());
+                m.home = m.blockPosition();
+                if (w.addFreshEntity(m)) {
+                    if (p != null) {
+                        m.setTarget(presents.get(i % presents.size()));
+                    }
+                    morts.add(m.getUUID());
+                    Effets.eclats(w, m.position(), 0.5);
+                }
+                break;
+            }
+        }
+        releves = morts.size();
+        son("releve", c, 1.0F);
+        note("morts releves " + releves);
+    }
+
+    /** Each of the dead that stands gives a little back to his heart; when the last one falls, the link tears it open. */
+    private void lien(ServerLevel w) {
+        if (releves == 0) {
+            return;
+        }
+        int n = debout(morts);
+        if (n > 0) {
+            if (tickCount % 20 == 0) {
+                double plafond = getMaxHealth() * (deroule.phase() >= 2 ? Deroule.SEUILS[deroule.phase() - 2] : 1);
+                if (getHealth() < plafond) {
+                    setHealth((float) Math.min(plafond, getHealth() + getMaxHealth() * Deroule.lien(n, releves)));
+                }
+            }
+            if (tickCount % 8 == 0) {
+                Vec3 c = position().add(0, getBbHeight() * 0.68, 0);
+                for (UUID u : morts) {
+                    if (w.getEntity(u) instanceof LivingEntity e && e.isAlive()) {
+                        Effets.ligne(w, Effets.ROUGE, e.position().add(0, e.getBbHeight() * 0.7, 0), c, 1.5);
+                    }
+                }
+            }
+        } else if (scene.isEmpty() && (action == null || !fixe)) {
+            releves = 0;
+            morts.clear();
+            if (deroule.vie() == 1) {
+                ouvrir(w, "lien_rompu", 2, 3.6, "lien_rompu");
+            }
+        }
+    }
+
+    private void appelerOmbres(ServerLevel w) {
+        ombres.clear();
+        ServerPlayer p = cible();
+        for (int role : new int[]{Ombre.KORVATH, Ombre.YSMERA}) {
+            Ombre o = Ombre.naitre(w, this, role);
+            if (o == null) {
+                continue;
+            }
+            Vec3 g = gauche(p == null ? position().add(1, 0, 0) : p.position());
+            Vec3 q = Effets.auSol(w, position().add(g.scale(role == Ombre.KORVATH ? 6 : -6)));
+            o.moveTo(q.x, q.y, q.z, cap, 0);
+            o.setTarget(p);
+            if (w.addFreshEntity(o)) {
+                ombres.add(o.getUUID());
+                Effets.eclats(w, q, 1.2);
+            }
+        }
+        ombresNombre = ombres.size();
+        ombresFin = tickCount + 1200;
+        son("releve", position(), 0.8F);
+        note("ombres " + ombresNombre);
+    }
+
+    /** Both must fall before his heart can be reached. After a minute they crumble by themselves, and he takes a little back. */
+    private void suivreOmbres(ServerLevel w) {
+        if (ombres.isEmpty()) {
+            return;
+        }
+        int n = debout(ombres);
+        if (n > 0 && tickCount >= ombresFin) {
+            rappeler(w, ombres);
+            double plafond = getMaxHealth() * (deroule.vie() == 1 ? Deroule.SEUILS[1] : 1);
+            setHealth((float) Math.min(plafond, getHealth() + getMaxHealth() * 0.03 * n));
+            note("ombres effritees " + n);
+            n = 0;
+        } else if (n == 0) {
+            note("ombres vaincues");
+        }
+        if (n == 0) {
+            ombres.clear();
+            return;
+        }
+        if (tickCount % 10 == 0) {
+            Vec3 c = position().add(0, getBbHeight() * 0.68, 0);
+            Effets.part(w, Effets.NOIR, c, 5, 0.7, 0);
+        }
+    }
+
+    private void rappeler(ServerLevel w, List<UUID> l) {
+        for (UUID u : l) {
+            Entity e = w.getEntity(u);
+            if (e != null) {
+                Effets.part(w, ParticleTypes.LARGE_SMOKE, e.position().add(0, 1.4, 0), 30, 0.6, 0.02);
+                e.discard();
+            }
+        }
+        l.clear();
+    }
+
+    private void congedier() {
+        if (level() instanceof ServerLevel w) {
+            rappeler(w, morts);
+            rappeler(w, ombres);
+        }
+        releves = 0;
+    }
+
+    // ------------------------------------------------------------------ aura
+
+    /** None at first, a little, a lot; it goes out with his first life and comes back, slowly, in the second. */
+    private void aura(ServerLevel w) {
+        if (isInvisible() || scene.equals("chute") || scene.equals("renaissance") || tickCount % 2 != 0) {
+            return;
+        }
+        double k = deroule.vie() == 1 ? new double[]{0, 0.35, 1.0}[deroule.phase() - 1] : new double[]{0.45, 0.85, 1.4}[deroule.phase() - 1];
+        if (deroule.vie() == 1 && deroule.ouvert(tickCount)) {
+            k *= 0.3;
+        }
+        int n = (int) Math.round(k * (deroule.vie() == 1 ? 7 : 12));
+        double l = getBbWidth() * 0.62, h = getBbHeight();
+        for (int i = 0; i < n; i++) {
+            double an = random.nextDouble() * 6.283, y = getY() + h * random.nextDouble();
+            double x = getX() + Math.cos(an) * l, z = getZ() + Math.sin(an) * l;
+            Effets.part(w, i % 3 == 0 ? ParticleTypes.FLAME : i % 3 == 1 ? Effets.ROUGE : Effets.NOIR, x, y, z, 1, 0.25, 0.5, 0.25, 0.02);
+        }
+    }
+
+    // ------------------------------------------------------------------ the rest
+
+    @Override
+    public AABB getBoundingBoxForCulling() {
+        AABB b = super.getBoundingBoxForCulling();
+        return clipLoops() ? b.inflate(4) : b.inflate(variant() == 0 ? 14 : 54);
+    }
+
+    @Override
+    public void startSeenByPlayer(ServerPlayer p) {
+        super.startSeenByPlayer(p);
+        barre.addPlayer(p);
+    }
+
+    @Override
+    public void stopSeenByPlayer(ServerPlayer p) {
+        super.stopSeenByPlayer(p);
+        barre.removePlayer(p);
+    }
+
+    @Override
+    public void die(DamageSource source) {
+        super.die(source);
+        if (!level().isClientSide) {
+            entityData.set(RYTHME, 1.0F);
+            congedier();
+            effets.clear();
+            barre.setVisible(false);
+            setInvisible(false);
+            son("rugit", position(), 0.55F);
+            dire("fin");
+            note("mort");
+        }
+    }
+
+    @Override
+    public void remove(RemovalReason reason) {
+        if (barre != null) {
+            barre.removeAllPlayers();
+        }
+        if (!level().isClientSide && morts != null && reason.shouldDestroy()) {
+            congedier();
+        }
+        super.remove(reason);
+    }
+
+    @Override
+    public boolean canBeLeashed(Player player) {
+        return false;
+    }
+
+    // what the shadows and the doubles leave in the world is his too
+    void marque(Vec3 c, double r, int ticks) {
+        effets.add(new Effets.Marque(Effets.auSol((ServerLevel) level(), c), r, tickCount, tickCount + ticks));
+    }
+
+    void onde(Vec3 c, double vitesse, double max, double mult) {
+        effets.add(new Effets.Onde(c, vitesse, max, mult, 0.8, Attaque.OMBRES, tickCount));
+    }
+
+    void trait(Vec3 o, Vec3 v, double mult) {
+        effets.add(new Effets.Trait(o, v, mult));
+    }
+
+    void chute(Vec3 c, double r, double mult, int ticks) {
+        Vec3 s = Effets.auSol((ServerLevel) level(), c);
+        effets.add(new Effets.Marque(s, r, tickCount, tickCount + ticks));
+        effets.add(new Effets.Chute(s, r, mult, tickCount + ticks, false, Attaque.OMBRES));
+    }
+
+    /** Called when a player dies in the fight. */
+    void deuil() {
+        dire("deuil");
+    }
+
+    private static ListTag ecrire(List<UUID> l) {
+        ListTag t = new ListTag();
+        l.forEach(u -> t.add(NbtUtils.createUUID(u)));
+        return t;
+    }
+
+    @Override
+    public void addAdditionalSaveData(CompoundTag t) {
+        super.addAdditionalSaveData(t);
+        t.putBoolean("KzEveille", eveille);
+        t.putInt("KzVie", deroule.vie());
+        t.putInt("KzPhase", deroule.phase());
+        t.putInt("KzBrides", deroule.brides());
+        t.putBoolean("KzChange", scene.equals("chute") || scene.startsWith("renaissance"));
+        t.put("KzMorts", ecrire(morts));
+        t.put("KzOmbres", ecrire(ombres));
+        t.putInt("KzReleves", releves);
+        paroles.ecrire(t);
+    }
+
+    @Override
+    public void readAdditionalSaveData(CompoundTag t) {
+        super.readAdditionalSaveData(t);
+        eveille = t.getBoolean("KzEveille");
+        deroule.restaure(t.getInt("KzVie"), t.getInt("KzPhase"), t.getInt("KzBrides"));
+        if (t.getBoolean("KzChange")) {
+            // saved in the middle of his rebirth: he wakes up as what he was becoming
+            deroule.restaure(2, 1, 0);
+        }
+        setVariant(deroule.vie() == 1 ? 0 : 2);
+        float h = getHealth();
+        applySpeciesAttributes();
+        boolean e = eveille;
+        eveille = false;
+        setHealth(t.getBoolean("KzChange") ? getMaxHealth() : Math.max(1, h));
+        eveille = e;
+        for (Tag u : t.getList("KzMorts", Tag.TAG_INT_ARRAY)) {
+            morts.add(NbtUtils.loadUUID(u));
+        }
+        for (Tag u : t.getList("KzOmbres", Tag.TAG_INT_ARRAY)) {
+            ombres.add(NbtUtils.loadUUID(u));
+        }
+        releves = t.getInt("KzReleves");
+        ombresFin = tickCount + 600;
+        montrerBrides();
+        paroles.lire(t);
+        setInvisible(false);
+        setNoGravity(false);
+        action = null;
+        scene = "";
+        barre.setVisible(eveille);
+    }
+
+    /** For the trial's report. */
+    String etat() {
+        return "vie " + deroule.vie() + " phase " + deroule.phase() + " pv " + Math.round(getHealth()) + "/" + Math.round(getMaxHealth()) + " " + (action != null ? action.name() : scene.isEmpty() ? "libre" : scene);
+    }
+}
