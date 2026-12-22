@@ -52,6 +52,33 @@ public final class KharZuulFx {
         }
     }
 
+    private static final String[] TORSE = {"colonne_basse", "colonne_haute", "thorax", "cou", "tete", "clavicule_g", "clavicule_d"};
+
+    /** What a blow does to him, whatever he is doing: the chest gives way under it, the head follows late, the shoulders last. */
+    public static void sursaut(BehemoonCreature e, GlbPose pose, java.util.Map<String, Integer> os, float partial) {
+        if (!(e instanceof KharZuul k)) {
+            return;
+        }
+        float[] s = k.sursaut(partial);
+        if (Math.abs(s[0]) + Math.abs(s[1]) + Math.abs(s[2]) + Math.abs(s[3]) < 1.0E-3F) {
+            return;
+        }
+        float[] part = {0.22F, 0.34F, 0.44F, 0.0F, 0.0F, 0.12F, 0.12F};
+        for (int i = 0; i < TORSE.length; i++) {
+            Integer b = os.get(TORSE[i]);
+            if (b == null) {
+                continue;
+            }
+            // the head lags: it is thrown the other way first, then catches up
+            float x = i == 3 ? 0.35F * s[0] - 0.75F * (s[0] - s[2]) : i == 4 ? 0.25F * s[0] - 1.10F * (s[0] - s[2]) : part[i] * s[0], z = i == 3 ? 0.30F * s[1] - 0.75F * (s[1] - s[3]) : i == 4 ? 0.20F * s[1] - 1.10F * (s[1] - s[3]) : part[i] * s[1];
+            pose.rotateLocal(b, 1, 0, 0, x);
+            pose.rotateLocal(b, 0, 0, 1, z);
+            if (i == 2) {
+                pose.rotateLocal(b, 0, 1, 0, -0.45F * z);
+            }
+        }
+    }
+
     private static void coque(Glb glb, GlbPose pose, PoseStack ps, MultiBufferSource buffers, float t, float gonfle, float force, float monte) {
         Matrix4f m = ps.last().pose();
         Matrix3f n = ps.last().normal();

@@ -373,7 +373,7 @@ final class KharZuulLumiere {
             for (int j = 0; j < 5; j++) {
                 float q = r - 2.2F * j;
                 if (q > 1) {
-                    g.ring(sol.add(0, 0.2 + 0.8 * (4 - j) * e, 0), q * 16, new int[]{BLANC, OR, BRAISE, ROUGE, SANG}[j], (30 - 4 * j) * e, 88, 0, null);
+                    g.ring(sol.add(0, 0.2 + 0.8 * (4 - j) * e, 0), q * 16, new int[]{OR, BRAISE, BRAISE, ROUGE, SANG}[j], (20 - 2.5F * j) * e * (float) Mth.clamp(0.35 + Math.abs(q - Math.hypot(g.eye.x - sol.x, g.eye.z - sol.z)) / 14, 0.35, 1), 88, 0, null);
                 }
             }
             for (int j = 0; j < 120; j++) {
@@ -393,7 +393,7 @@ final class KharZuulLumiere {
             Vec3 p = sol.add(Mth.cos(an) * 2, 0, Mth.sin(an) * 2);
             float fait = 2;
             for (int q = 0; q < 16 && fait < r; q++) {
-                float pas = 2.2F + 1.6F * alea(j * 31 + q, 81), b = an + 0.85F * (alea(j * 31 + q, 82) - 0.5F), l = Math.min(pas, r - fait), w = (15 * (1 - q / 17.0F) + 2) * fini;
+                float pas = 2.2F + 1.6F * alea(j * 31 + q, 81), b = an + 0.85F * (alea(j * 31 + q, 82) - 0.5F), l = Math.min(pas, r - fait), w = (10 * (1 - q / 17.0F) + 1.6F) * fini;
                 Vec3 z = p.add(Mth.cos(b) * l, 0, Mth.sin(b) * l);
                 g.line(d < 0.35F ? BLANC : d < 1.5F ? OR : BRAISE, p, z, w * (d < 0.35F ? 0.9F : 0.55F));
                 g.line(ROUGE, p, z, w);

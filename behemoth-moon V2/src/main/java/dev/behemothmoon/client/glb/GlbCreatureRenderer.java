@@ -149,6 +149,7 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
                 }
             }
         }
+        dev.behemothmoon.client.fx.KharZuulFx.sursaut(entity, pose, st.bones, partialTick);
         pose.bake();
         dev.behemothmoon.creature.Arena.home(entity, pose, partialTick); // (Korvath's hammer follows the one it was thrown at)
 
@@ -286,6 +287,8 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
             target = Mth.clamp(st.speed / species.walkSpeed, 0.6F, 2.5F);
         } else if (st.clip.equals(species.run) && species.runSpeed > 0.0F) {
             target = Mth.clamp(st.speed / species.runSpeed, 0.6F, 2.5F);
+        } else if (entity.loopSpeed(st.clip) > 0.0F) {
+            target = Mth.clamp(st.speed / entity.loopSpeed(st.clip), 0.6F, 2.5F);
         }
         st.rate += (target - st.rate) * (float) Math.min(1.0, dt * 0.15);
         st.phase = (float) ((st.phase + dt / 20.0 * st.rate) % duration);

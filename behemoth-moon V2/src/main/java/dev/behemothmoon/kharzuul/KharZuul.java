@@ -167,6 +167,48 @@ public final class KharZuul extends BehemoonCreature {
         return trouVue;
     }
 
+    /** Client: how far a blow has pushed his chest (forward and sideways, radians), its speed, and the same thing a little later. */
+    private final float[] choc = new float[8], chocO = new float[4];
+
+    @Override
+    public void handleDamageEvent(DamageSource source) {
+        super.handleDamageEvent(source);
+        Vec3 o = source.getSourcePosition();
+        Vec3 d = o == null ? Vec3.directionFromRotation(0, yBodyRot) : o.subtract(position()).multiply(1, 0, 1);
+        d = d.lengthSqr() < 1.0E-4 ? Vec3.directionFromRotation(0, yBodyRot) : d.normalize();
+        Vec3 f = Vec3.directionFromRotation(0, yBodyRot);
+        float grand = species().id.equals("khar_zuul_ii") ? 0.62F : 1.0F, force = grand * (clip().endsWith("flechit") || clip().endsWith("lien_rompu") || clip().endsWith("onde_interrompue") ? 2.6F : 1.7F);
+        choc[4] = Mth.clamp(choc[4] - force * (float) (d.x * f.x + d.z * f.z), -3.0F, 3.0F);
+        choc[5] = Mth.clamp(choc[5] + force * (float) (d.x * f.z - d.z * f.x), -3.0F, 3.0F);
+    }
+
+    private void amortir() {
+        System.arraycopy(choc, 0, chocO, 0, 4);
+        float raideur = species().id.equals("khar_zuul_ii") ? 120.0F : 190.0F, frein = species().id.equals("khar_zuul_ii") ? 13.0F : 17.0F;
+        for (int k = 0; k < 4; k++) {
+            float dt = 0.0125F;
+            for (int i = 0; i < 2; i++) {
+                choc[4 + i] += dt * (-raideur * choc[i] - frein * choc[4 + i]);
+                choc[i] += dt * choc[4 + i];
+                choc[2 + i] += (choc[i] - choc[2 + i]) * 0.13F;
+            }
+        }
+    }
+
+    public float[] sursaut(float partial) {
+        return new float[]{Mth.lerp(partial, chocO[0], choc[0]), Mth.lerp(partial, chocO[1], choc[1]), Mth.lerp(partial, chocO[2], choc[2]), Mth.lerp(partial, chocO[3], choc[3])};
+    }
+
+    /** Little is left of him: he holds his heart, and drags a leg. */
+    private boolean blesse() {
+        return deroule.phase() == 3 && getHealth() < getMaxHealth() * 0.15F;
+    }
+
+    @Override
+    public float loopSpeed(String clip) {
+        return clip.equals(PRE + "marche_blesse") ? (species().id.equals("khar_zuul_ii") ? 42 : 37) / 16.0F : 0.0F;
+    }
+
     /** The hole stays above his head, whatever he does: it goes up with him. */
     public float trouHaut(float partial) {
         return Mth.lerp(partial, trouHautO, trouHaut);
@@ -181,6 +223,7 @@ public final class KharZuul extends BehemoonCreature {
             trouHaut += ((tete == null ? getBbHeight() : tete[1]) + 5.2F + trouVue - trouHaut) * 0.16F;
             // eased by the client: the aura is born and dies, it is not switched
             auraVue += (entityData.get(AURA) / 100.0F - auraVue) * 0.07F;
+            amortir();
             trouVue += (entityData.get(TROU) / 10.0F - trouVue) * (clip().equals(PRE + "marteau") ? 0.22F : 0.05F);
         }
     }
@@ -532,6 +575,9 @@ public final class KharZuul extends BehemoonCreature {
     // ------------------------------------------------------------------ the fight, tick by tick
 
     private void boucle(String nom) {
+        if (blesse() && (nom.equals("garde") || nom.equals("marche"))) {
+            nom += "_blesse";
+        }
         if (!clip().equals(PRE + nom) || !clipLoops()) {
             entityData.set(RYTHME, 1.0F);
             play(PRE + nom, true);
@@ -677,7 +723,8 @@ public final class KharZuul extends BehemoonCreature {
             boucle("garde");
             return;
         }
-        faceYaw(yawTo(p.position()), deroule.vie() == 1 ? 8 : 6);
+        float ecart = Mth.wrapDegrees(yawTo(p.position()) - getYRot());
+        boolean tourne = clip().startsWith(PRE + "tourne_");
         Vue v = regarder(p);
         situation(v, p);
         Attaque a = cerveau.choisir(v, random::nextDouble);
@@ -685,9 +732,16 @@ public final class KharZuul extends BehemoonCreature {
             lancer(w, a, p);
             return;
         }
-        if (cerveau.allure(v) == Cerveau.Allure.MARCHER) {
+        boolean marche = cerveau.allure(v) == Cerveau.Allure.MARCHER;
+        if (Math.abs(ecart) > (tourne ? 7 : marche ? 55 : 24)) {
+            // he turns on his feet, step by step, at the pace his steps were made for
+            faceYaw(yawTo(p.position()), deroule.vie() == 1 ? 6.0F : 4.5F);
+            boucle(ecart > 0 ? "tourne_d" : "tourne_g");
+        } else if (marche) {
+            faceYaw(yawTo(p.position()), deroule.vie() == 1 ? 6 : 4.5F);
             marcher(w, p, v);
         } else {
+            faceYaw(yawTo(p.position()), 1.5F);
             bloque = 0;
             if (v.cache() > 1.5) {
                 casser(w, p.position().add(0, 1, 0));
@@ -710,7 +764,7 @@ public final class KharZuul extends BehemoonCreature {
     }
 
     private void marcher(ServerLevel w, ServerPlayer p, Vue v) {
-        double vitesse = species().walkSpeed * (1 + deroule.bonus()) / 20;
+        double vitesse = species().walkSpeed * (1 + deroule.bonus()) / 20 * (blesse() ? 0.62 : 1);
         Vec3 d = p.position().subtract(position()).multiply(1, 0, 1);
         Vec3 pas = d.normalize().scale(Math.min(vitesse, d.length()));
         Vec3 av = position();
@@ -1557,6 +1611,23 @@ public final class KharZuul extends BehemoonCreature {
         racine(av, temps);
         Vec3 f = Vec3.directionFromRotation(0, cap);
         switch (scene) {
+            case "flechit" -> {
+                if (passe(av, temps, 0.02)) {
+                    son("rugit", position().add(0, 8, 0), 1.25F);
+                }
+                if (passe(av, temps, 0.95)) {
+                    Vec3 g = position().add(f.z * -2.4, 0, f.x * 2.4);
+                    son("poing", g, 0.85F);
+                    Effets.eclats(w, Effets.auSol(w, g), 1.2);
+                }
+                if (temps > 1 && temps < 3.4 && tickCount % 18 == 0) {
+                    son("coeur", position().add(0, 6, 0), 0.75F);
+                }
+                if (deroule.ouvert(tickCount) && tickCount % 2 == 0) {
+                    Effets.part(w, Effets.OR, point("coeur", temps), 6, 0.6, 0);
+                    Effets.part(w, ParticleTypes.END_ROD, point("coeur", temps), 1, 0.4, 0.08);
+                }
+            }
             case "poing_coince", "lien_rompu", "onde_interrompue" -> {
                 if (deroule.ouvert(tickCount) && tickCount % 3 == 0) {
                     Effets.part(w, Effets.OR, point("coeur", temps), 5, 0.4, 0);
@@ -1979,7 +2050,14 @@ public final class KharZuul extends BehemoonCreature {
         if (ailes.isEmpty() || action == Attaque.AILES || debout(ailes) > 0) {
             return;
         }
+        if (enLAir() || !scene.isEmpty() || deroule.vie() != 2) {
+            return;
+        }
         ailes.clear();
+        // what he was doing stops: he goes down on one knee, his hand on his heart
+        action = null;
+        setNoGravity(false);
+        scene("flechit", 1);
         deroule.ouvre(3, 4.0, tickCount);
         Vec3 c = position().add(0, getBbHeight() * 0.68, 0);
         Effets.ligne(w, Effets.CENDRE, trou(0), c, 0.4);

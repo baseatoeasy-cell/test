@@ -931,6 +931,11 @@ public class BehemoonCreature extends PathfinderMob {
         return 1.0F;
     }
 
+    /** Khar'Zuul - blocks per second a loop was made for, besides the species' own walk and run (0: it keeps its own pace). */
+    public float loopSpeed(String clip) {
+        return 0.0F;
+    }
+
     /** Server: plays a clip from its start (loop: a cycle; otherwise an action, then back to moving). */
     public void play(String clip, boolean loop) {
         if (level().isClientSide || !species().clips.containsKey(clip)) {
