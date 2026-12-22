@@ -412,7 +412,7 @@ public final class ValArts {
         public void start() {
             repath = m.level().getGameTime();
             if (stone != null) {
-                m.getNavigation().moveTo(stone.getX() + 0.5, stone.getY() + 1, stone.getZ() + 0.5, m.walkModifier() * 1.15);
+                m.getNavigation().moveTo(m.getNavigation().createPath(stone.above(), 0), m.walkModifier() * 1.15);
             }
         }
 
@@ -434,9 +434,9 @@ public final class ValArts {
                 return;
             }
             double dx = stone.getX() + 0.5 - m.getX(), dz = stone.getZ() + 0.5 - m.getZ();
-            if (dx * dx + dz * dz < 0.9) {
+            if (dx * dx + dz * dz < 1.5) {
                 walked.addFirst(stone);
-                while (walked.size() > 6) {
+                while (walked.size() > 24) {
                     walked.removeLast();
                 }
                 m.home = stone.above();
@@ -462,7 +462,7 @@ public final class ValArts {
                 if (late) {
                     m.getNavigation().stop();
                 } else if (m.getNavigation().isDone()) {
-                    m.getNavigation().moveTo(stone.getX() + 0.5, stone.getY() + 1, stone.getZ() + 0.5, m.walkModifier() * 1.15);
+                    m.getNavigation().moveTo(m.getNavigation().createPath(stone.above(), 0), m.walkModifier() * 1.15);
                 }
             }
         }
