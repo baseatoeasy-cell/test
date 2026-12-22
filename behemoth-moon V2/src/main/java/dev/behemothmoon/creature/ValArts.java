@@ -312,6 +312,7 @@ public final class ValArts {
         private BlockPos stone;
         private BehemoonCreature chief;
         private long repath;
+        private long look;
 
         RoundGoal(BehemoonCreature m) {
             this.m = m;
@@ -448,7 +449,8 @@ public final class ValArts {
                 stone = to;
                 repath = now;
                 start();
-            } else if (now % 20 == 0) {
+            } else if (now >= look) {
+                look = now + 20;
                 // the last of his file more than six blocks behind: he waits
                 boolean late = false;
                 for (BehemoonCreature o : m.level().getEntitiesOfClass(BehemoonCreature.class, m.getBoundingBox().inflate(12, 3, 12), RoyalGuard::is)) {
