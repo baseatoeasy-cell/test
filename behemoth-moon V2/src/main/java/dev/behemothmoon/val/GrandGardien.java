@@ -123,18 +123,30 @@ public final class GrandGardien extends BehemoonElder {
             return; // a gesture under way
         }
         BlockPos garden = place("jardiniere", Meubles.JARDINIERE);
+        if (gestureAt == 0) {
+            gestureAt = now;
+        }
         if (h < 3200 && garden != null && now >= gestureAt) {
             Direction f = level().getBlockState(garden).getValue(Meubles.Bloc.FACING);
             // (his gesture is made for a planter 0.96 block ahead of him and 0.56 to his right)
             Direction ahead = f.getOpposite(), right = ahead.getClockWise();
             Vec3 spot = Vec3.atBottomCenterOf(garden).subtract(ahead.getStepX() * 0.96 + right.getStepX() * 0.5625, 0, ahead.getStepZ() * 0.96 + right.getStepZ() * 0.5625);
-            if (go(spot, 0.45)) {
-                setPos(spot.x, getY(), spot.z);
-                hold(ahead.toYRot());
-                play("floraison", false);
-                gestureAt = now + 1200;
-            } else {
+            Vec3 left = new Vec3(spot.x - getX(), 0, spot.z - getZ());
+            if (left.length() > 1.3 && now < gestureAt + 900) {
+                go(spot, 0.5);
                 walk(false);
+            } else if (left.length() > 0.06 && now < gestureAt + 900) {
+                // the last steps, to the very place his gesture is made for
+                getNavigation().stop();
+                hold(ahead.toYRot());
+                move(net.minecraft.world.entity.MoverType.SELF, left.normalize().scale(Math.min(0.045, left.length())));
+                loop("marche");
+            } else {
+                hold(ahead.toYRot());
+                if (now < gestureAt + 900) {
+                    play("floraison", false);
+                }
+                gestureAt = now + 1200;
             }
             return;
         }

@@ -54,6 +54,7 @@ USE = {
  "val_chaise": [SIT], "val_banc": [SIT], "legion_tabouret": [SIT], "legion_siege": [SIT], "croissant_pouf": [SIT], "croissant_banc": [SIT],
  "val_grande_porte": [("Un clic l'ouvre ou la ferme ; un signal de redstone la tient ouverte. Elle ne se referme pas sur quelqu'un.", "A click opens or closes it; a redstone signal keeps it open. It never closes on anyone."), big("3 × 4", "3 × 4")],
  "val_huis": [("Un clic l'ouvre ou la ferme ; un signal de redstone la tient ouverte.", "A click opens or closes it; a redstone signal keeps it open."), big("2 × 3", "2 × 3")],
+ "val_borne": [("Pose-en un tous les 2 à 12 blocs : les soldats du Val au repos les suivent l'un après l'autre, en file, et font demi-tour au bout du chemin.", "Set one every 2 to 12 blocks: the Vale's soldiers at rest walk from one to the next, in file, and turn back at the end of the way.")],
  "val_oculus": [big("3 × 3", "3 × 3")],
  "val_source": [("Au centre d'un bassin : 4 angles et 4 margelles pour 3 × 3 ; 4 angles, 12 margelles et 8 eaux de bassin pour 5 × 5. Son eau est un décor.", "In the middle of a basin: 4 corners and 4 copings for 3 x 3; 4 corners, 12 copings and 8 basin waters for 5 x 5. Its water is decorative.")],
  "legion_herse": [("Un treuil voisin ou un signal de redstone sur une seule de ses cases l'ouvre tout entière. Elle attend que le passage soit libre pour retomber.", "A winch beside it, or a redstone signal on any one of its cells, opens it all. It waits for the way to be clear before falling."), big("3 × 3", "3 × 3")],

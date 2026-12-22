@@ -2704,7 +2704,7 @@ public final class SkyShots {
                         c.setNoAi(true);
                     }
                 }
-                look(server, new Vec3(x + 0.5, y + 2.4, z + 3.2), new Vec3(x + 0.5, y + 1.2, z + 12));
+                look(server, new Vec3(x + 0.5, y + 2.6, z + 22.5), new Vec3(x + 0.5, y + 1.0, z + 13));
             });
             return 60;
         });
@@ -2712,7 +2712,7 @@ public final class SkyShots {
         for (int i = 0; i < 2; i++) {
             int ii = i;
             STEPS.add(mc2 -> {
-                server.executeBlocking(() -> look(server, new Vec3(x - 3.5 + ii * 7, y + 0.3, z + 6.6), new Vec3(x - 3.5 + ii * 7, y + 1.3, z + 10.5)));
+                server.executeBlocking(() -> look(server, new Vec3(x - 3.0 + ii * 7, y + 0.3, z + 20.0), new Vec3(x - 3.0 + ii * 7, y + 1.3, z + 15.5)));
                 return 20;
             });
             STEPS.add(mc2 -> shot(mc2, "scarlet_q235_soldats_" + ii));
@@ -2787,6 +2787,7 @@ public final class SkyShots {
             server.executeBlocking(() -> {
                 ServerLevel moon = server.getLevel(Behemoon.LEVEL);
                 q235[0] = put(moon, "garde_eclaireuse", x + 0.5, y, z + 6.5, 0);
+                q235c(0).setHealth(q235c(0).getMaxHealth());
                 q235[1] = put(moon, "legionnaire_de_ligne", x + 0.5, y, z + 9.5, 180);
                 q235[2] = put(moon, "garde_rempart", x - 3.5, y, z + 6.5, 0);
                 q235[3] = put(moon, "legionnaire_de_ligne", x - 3.5, y, z + 9.5, 180);
@@ -2801,6 +2802,34 @@ public final class SkyShots {
             log("q235 skirmish after 10 s more: scout " + q235c(0).getHealth() + ", legionnaires " + q235c(1).getHealth() + " / " + q235c(3).getHealth() + ", rampart " + q235c(2).getHealth());
             return shot(mc2, "scarlet_q235_melee");
         });
+        clear.run();
+        // the patrol paving: a line of five stones and a turn of three; three soldiers left at its start
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                int[][] stones = {{-8, 0}, {-4, 0}, {0, 0}, {4, 0}, {8, 0}, {8, 4}, {8, 8}, {4, 8}};
+                for (int[] k : stones) {
+                    command(server, String.format("setblock %d %d %d behemothmoon:val_borne", x + k[0], y - 1, z + k[1]));
+                }
+                q235[0] = put(moon, "garde_lancier", x - 7.5, y, z + 0.5, -90);
+                q235[1] = put(moon, "garde_rempart", x - 9.5, y, z + 1.5, -90);
+                q235[2] = put(moon, "garde_archer", x - 10.5, y, z - 0.5, -90);
+                sp(server).setGameMode(net.minecraft.world.level.GameType.SPECTATOR);
+                look(server, new Vec3(x + 0.5, y + 9, z - 9), new Vec3(x + 0.5, y, z + 3));
+            });
+            return 1;
+        });
+        for (int i = 0; i < 24; i++) {
+            int ii = i;
+            STEPS.add(mc2 -> {
+                StringBuilder t = new StringBuilder("q235 patrol");
+                for (int k = 0; k < 3; k++) {
+                    t.append(String.format(" [%.1f %.1f %s]", q235c(k).getX() - x, q235c(k).getZ() - z, q235c(k).clip()));
+                }
+                log(t.toString());
+                return ii == 11 ? shot(mc2, "scarlet_q235_ronde") : 50;
+            });
+        }
         clear.run();
     }
 
@@ -3021,29 +3050,56 @@ public final class SkyShots {
                 var v = (fr.behemoon.varkhun.Varkhun) q234[2];
                 fr.behemoon.varkhun.Varkhun.TRACE = t -> log("q235 varkhun " + (moon.getGameTime() % 100000) + ": " + t);
                 fighter(server);
+                sp(server).setInvulnerable(false); // (what cannot be hurt is no prey to him)
+                sp(server).addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.REGENERATION, 24000, 4, false, false));
                 look(server, new Vec3(x + 0.5, y, z - 8), new Vec3(x + 0.5, y + 4, z + 18));
                 v.setNoAi(false);
                 v.setTarget(sp(server));
             });
             return 40;
         });
-        for (int i = 0; i < 14; i++) {
+        // each blow taken at its moment: the tester waits where the blow asks for him (near, middle, far), then looks
+        double[] far = {9, 24, 12, 30, 9, 20, 34, 10, 26, 12, 40, 9};
+        for (int i = 0; i < far.length; i++) {
             int ii = i;
+            String[] what = {""};
             STEPS.add(mc2 -> {
                 server.executeBlocking(() -> {
                     var v = (fr.behemoon.varkhun.Varkhun) q234[2];
-                    ServerPlayer p = sp(server);
-                    if (ii % 4 == 3 || p.distanceTo(v) > 34 || p.distanceTo(v) < 5) {
-                        look(server, v.position().add(Vec3.directionFromRotation(0, v.yBodyRot + 25).scale(17)).add(0, 0.5, 0), v.position().add(0, 4, 0));
-                    } else {
-                        look(server, p.position(), v.position().add(0, 4, 0));
-                    }
-                    log(String.format("q235 varkhun at %.1f, act %s", p.distanceTo(v), v.doing()));
+                    Vec3 to = v.position().add(Vec3.directionFromRotation(0, v.getYRot() + (ii % 3 - 1) * 22).scale(far[ii]));
+                    double px = net.minecraft.util.Mth.clamp(to.x, x - 26, x + 26), pz = net.minecraft.util.Mth.clamp(to.z, z - 26, z + 46);
+                    look(server, new Vec3(px, y + 0.1, pz), v.position().add(0, 4.5, 0));
+                    log(String.format("q235 varkhun put at %.1f, act %s", sp(server).distanceTo(v), v.doing()));
                 });
-                return 14;
+                return 6;
             });
-            STEPS.add(mc2 -> shot(mc2, "scarlet_q235_varkhun_" + ii));
-            STEPS.add(mc2 -> 40);
+            long[] since = {0};
+            STEPS.add(mc2 -> {
+                var v = (fr.behemoon.varkhun.Varkhun) q234[2];
+                String now = String.valueOf(v.doing());
+                long t = mc2.level.getGameTime();
+                if (since[0] == 0) {
+                    since[0] = t;
+                }
+                if (java.util.Set.of("IDLE", "WALK", "RUN", "SLEEP", "FLIGHT", "WAKE", "LIE").contains(now) && t - since[0] < 160) {
+                    index--;
+                    polling = true;
+                    return 0;
+                }
+                what[0] = now.toLowerCase(java.util.Locale.ROOT);
+                return 9;
+            });
+            STEPS.add(mc2 -> {
+                server.executeBlocking(() -> {
+                    var v = (fr.behemoon.varkhun.Varkhun) q234[2];
+                    // (seen from the side, from farther than he strikes)
+                    Vec3 at = v.position().add(Vec3.directionFromRotation(0, v.getYRot() + (ii % 2 == 0 ? 55 : -40)).scale(27)).add(0, 3.5, 0);
+                    look(server, new Vec3(at.x, Math.max(y + 2.0, at.y), at.z), v.position().add(0, 4, 0));
+                });
+                return 3;
+            });
+            STEPS.add(mc2 -> shot(mc2, "scarlet_q235_varkhun_" + ii + "_" + what[0]));
+            STEPS.add(mc2 -> 25);
         }
         STEPS.add(mc2 -> {
             fr.behemoon.varkhun.Varkhun.TRACE = null;

@@ -300,29 +300,87 @@ public final class ValArts {
         }
     }
 
-    /** At peace: short rounds about its post, with stops (the soldiers, the golem). */
+    /**
+     * At peace: short rounds about its post, with stops (the soldiers, the golem). Where the Val's patrol paving is laid
+     * (pavés de ronde), a soldier walks from one to the next, all the way round, turns back at the end of a line; those
+     * near him fall in behind (after RondeDuVal, ChatGPT's architecture lot: two blocks apart, he waits for the last one).
+     */
     static final class RoundGoal extends Goal {
         private final BehemoonCreature m;
         private long next;
+        private final java.util.ArrayDeque<BlockPos> walked = new java.util.ArrayDeque<>();
+        private BlockPos stone;
+        private BehemoonCreature chief;
+        private long repath;
 
         RoundGoal(BehemoonCreature m) {
             this.m = m;
             setFlags(EnumSet.of(Flag.MOVE));
         }
 
+        private boolean marker(BlockPos p) {
+            return m.level().isLoaded(p) && m.level().getBlockState(p).is(PATROL);
+        }
+
+        /** The next paving stone: near, ahead rather than behind, not one of the last walked. */
+        private BlockPos following() {
+            BlockPos here = stone != null ? stone : m.blockPosition().below();
+            BlockPos last = walked.size() > 1 ? walked.stream().skip(1).findFirst().orElse(null) : null;
+            double hx = last == null ? 0 : here.getX() - last.getX(), hz = last == null ? 0 : here.getZ() - last.getZ(), hl = Math.max(0.1, Math.sqrt(hx * hx + hz * hz));
+            BlockPos best = null;
+            double score = Double.MAX_VALUE;
+            for (BlockPos q : BlockPos.betweenClosed(here.offset(-12, -3, -12), here.offset(12, 3, 12))) {
+                double dx = q.getX() - here.getX(), dz = q.getZ() - here.getZ(), d = Math.sqrt(dx * dx + dz * dz);
+                if (d < 1.5 || d > 12.5 || !marker(q) || walked.contains(q)) {
+                    continue;
+                }
+                double turn = last == null ? 0 : 1 - (dx * hx + dz * hz) / (d * hl);
+                if (d + turn * 2.5 < score && LegionBrain.dry(m.level(), q.above())) {
+                    score = d + turn * 2.5;
+                    best = q.immutable();
+                }
+            }
+            return best;
+        }
+
+        private BehemoonCreature leader() {
+            for (BehemoonCreature o : m.level().getEntitiesOfClass(BehemoonCreature.class, m.getBoundingBox().inflate(9, 3, 9), RoyalGuard::is)) {
+                if (o.patrol && o != m && o.getId() < m.getId() && o.getTarget() == null) {
+                    return o;
+                }
+            }
+            return null;
+        }
+
         @Override
         public boolean canUse() {
             long now = m.level().getGameTime();
             if (next == 0) {
-                next = now + 60 + m.getRandom().nextInt(120);
+                next = now + 40 + m.getRandom().nextInt(80);
             }
             if (now < next || m.getTarget() != null || m.busy() || m.isLeashed() || m.sitting) {
                 return false;
             }
-            next = now + 120 + m.getRandom().nextInt(200);
             if (m.home == null) {
                 m.home = m.blockPosition();
             }
+            chief = null;
+            if (!m.baseSpecies().behavior.has("golem")) {
+                chief = leader();
+                BlockPos to = chief == null ? following() : null;
+                if (chief == null && to == null && stone != null) {
+                    walked.clear(); // the end of the line: back the other way
+                    walked.addFirst(stone);
+                    to = following();
+                }
+                if (chief != null || to != null) {
+                    m.patrol = true;
+                    stone = to;
+                    return true;
+                }
+            }
+            m.patrol = false;
+            next = now + 120 + m.getRandom().nextInt(200);
             float r = LegionBrain.f(m.baseSpecies().behavior, "round", 10.0F);
             Vec3 home = Vec3.atBottomCenterOf(m.home);
             for (int i = 0; i < 8; i++) {
@@ -337,7 +395,84 @@ public final class ValArts {
 
         @Override
         public boolean canContinueToUse() {
-            return m.getTarget() == null && !m.getNavigation().isDone();
+            if (m.getTarget() != null) {
+                return false;
+            }
+            if (chief != null) {
+                return chief.isAlive() && chief.patrol && chief.distanceToSqr(m) < 200;
+            }
+            return stone != null ? marker(stone) && m.level().getGameTime() - repath < 400 : !m.getNavigation().isDone();
+        }
+
+        @Override
+        public void start() {
+            repath = m.level().getGameTime();
+            if (stone != null) {
+                m.getNavigation().moveTo(stone.getX() + 0.5, stone.getY() + 1, stone.getZ() + 0.5, m.walkModifier() * 1.15);
+            }
+        }
+
+        @Override
+        public void tick() {
+            long now = m.level().getGameTime();
+            if (chief != null) {
+                m.home = chief.home;
+                double d = m.distanceTo(chief);
+                if (d > 2.6 && now >= repath) {
+                    repath = now + 8;
+                    m.getNavigation().moveTo(chief, m.walkModifier() * (d > 5 ? 1.5 : 1.15));
+                } else if (d < 2.0) {
+                    m.getNavigation().stop();
+                }
+                return;
+            }
+            if (stone == null) {
+                return;
+            }
+            double dx = stone.getX() + 0.5 - m.getX(), dz = stone.getZ() + 0.5 - m.getZ();
+            if (dx * dx + dz * dz < 0.9) {
+                walked.addFirst(stone);
+                while (walked.size() > 6) {
+                    walked.removeLast();
+                }
+                m.home = stone.above();
+                BlockPos to = following();
+                if (to == null) {
+                    next = now + 60; // a stop, then the way back
+                    m.getNavigation().stop();
+                    BlockPos end = stone;
+                    walked.clear();
+                    walked.addFirst(end);
+                    to = following();
+                }
+                stone = to;
+                repath = now;
+                start();
+            } else if (now % 20 == 0) {
+                // the last of his file more than six blocks behind: he waits
+                boolean late = false;
+                for (BehemoonCreature o : m.level().getEntitiesOfClass(BehemoonCreature.class, m.getBoundingBox().inflate(12, 3, 12), RoyalGuard::is)) {
+                    late |= o.patrol && o != m && o.getId() > m.getId() && o.distanceTo(m) > 6 && o.getTarget() == null;
+                }
+                if (late) {
+                    m.getNavigation().stop();
+                } else if (m.getNavigation().isDone()) {
+                    m.getNavigation().moveTo(stone.getX() + 0.5, stone.getY() + 1, stone.getZ() + 0.5, m.walkModifier() * 1.15);
+                }
+            }
+        }
+
+        @Override
+        public void stop() {
+            m.getNavigation().stop();
+            if (chief == null && stone == null) {
+                m.patrol = false;
+            }
+            chief = null;
         }
     }
+
+    /** The paving that marks a patrol's way (the Val's "Pavé de ronde"). */
+    static final net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block> PATROL = net.minecraft.tags.TagKey.create(
+            net.minecraft.core.registries.Registries.BLOCK, dev.behemothmoon.BehemothMoon.id("pave_de_ronde"));
 }

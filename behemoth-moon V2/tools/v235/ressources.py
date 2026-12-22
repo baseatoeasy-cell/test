@@ -12,8 +12,8 @@ def w(p, o):
 
 
 # trophies: the helm and the mask, cut out of the bosses' own models as they stand at rest
-part.cut(C + "korvath.glb", C + "trophee_korvath.glb", ["casque", "cimier"], pose=("korvath.repos", 0), scale=0.62, base=5 / 16)
-part.cut(C + "ysmera.glb", C + "trophee_ysmera.glb", ["masque", "boucleD", "pointeD", "boucleG", "pointeG", "glandHaut"], pose=("ysmera.veille", 0), scale=0.92, base=5 / 16)
+part.cut(C + "korvath.glb", C + "trophee_korvath.glb", ["casque", "cimier"], pose=("korvath.repos", 0), scale=0.74, base=5 / 16)
+part.cut(C + "ysmera.glb", C + "trophee_ysmera.glb", ["masque", "boucleD", "pointeD", "boucleG", "pointeG", "glandHaut"], pose=("ysmera.veille", 0), scale=1.12, base=5 / 16)
 STILL = {"fauteuil_des_memoires": ("repos", 0, "minecraft:block/dark_oak_planks"), "pupitre_des_memoires": ("lire", 0, "minecraft:block/dark_oak_planks"), "banc_du_temple": ("repos", 0, "minecraft:block/calcite"),
          "table_du_val": ("projection", 5.5, "minecraft:block/calcite"), "jardiniere_de_jade": ("floraison", 5.1, "minecraft:block/calcite"), "lanterne_de_releve": ("rallumer", 4.5, "minecraft:block/calcite"),
          "trophee_korvath": (None, 0, "minecraft:block/polished_blackstone"), "trophee_ysmera": (None, 0, "minecraft:block/polished_blackstone")}

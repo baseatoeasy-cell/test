@@ -382,7 +382,7 @@ public final class Varkhun extends PathfinderMob implements GeoEntity {
         }
         if(returning)destination=home();
         else if(destination==null || --wayTime<1 || flat(position(),destination)<4) {
-            if(action()==WALK){change(IDLE);wayTime=0;destination=null;return;}
+            if(action()!=IDLE){wayTime=0;destination=null;return;}
             if(action()==IDLE && time()<55)return;
             double a=random.nextDouble()*2*Math.PI;
             destination=home().add(Math.cos(a)*44,0,Math.sin(a)*44);wayTime=285;
@@ -397,11 +397,11 @@ public final class Varkhun extends PathfinderMob implements GeoEntity {
         Vec3 front=position().add(facing().scale(5.5));
         boolean cliff=front.y-surface(front)>4;
         if(horizontalCollision||isInWater()||isInLava()||cliff||flat(position(),target)<1)stuck++;else stuck=0;
-        if(cliff && stuck<=7){change(IDLE);return;}
+        if(cliff && stuck<=7)return;
         if(stuck>7) {
             stuck=0;
             if(level().canSeeSky(blockPosition().above(10)))change(TAKEOFF);
-            else {destination=null;change(IDLE);}
+            else destination=null;
             return;
         }
         planned=facing().scale(.192*Math.max(.3,Math.cos(Math.toRadians(off))));

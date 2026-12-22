@@ -766,6 +766,8 @@ public class BehemoonCreature extends PathfinderMob {
     private float lockedYaw = Float.NaN;
     /** v2.35.0 - the points of the prism mage's crystal fault under way (ValArts). */
     java.util.List<net.minecraft.world.phys.Vec3> arts;
+    /** v2.35.0 - on its round along the patrol paving, leading or following (ValArts.RoundGoal). */
+    boolean patrol;
     private boolean airborne;
     /** A looping clip imposed by a goal while it moves the creature (flight, glide, stalking); null otherwise. */
     public String motion;

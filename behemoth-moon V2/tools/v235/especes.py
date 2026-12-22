@@ -111,8 +111,8 @@ def golem():
         "behavior": {"guard": True, "golem": True, "detect": 16, "leash": 24, "round": 12, "combat_idle": "repos",
                      "attacks": [{"clip": "revers", "range": [0, 3.2], "weight": 4, "cooldown": 11, "hits": [{"t": 0.75, "dmg": 1.0, "reach": 2.65, "arc": 100, "launch": [0.74, 0.3]}]},
                                  {"clip": "soulever", "range": [0, 2.7], "weight": 3, "cooldown": 34, "hits": [{"t": 0.75, "dmg": 1.27, "reach": 2.1, "arc": 75, "launch": [0.42, 0.89]}]},
-                                 {"clip": "fracas", "range": [0, 4.2], "weight": 2, "crowd": 5, "cooldown": 95, "lock": True, "shake": {"t": 1.3, "radius": 10, "strength": 1.6, "ticks": 10},
-                                  "hits": [{"t": 1.3, "dmg": 1.64, "reach": 3.2, "arc": 180, "launch": [0.91, 0.42]}]}],
+                                 {"clip": "fracas", "range": [0, 3.6], "weight": 2, "crowd": 5, "cooldown": 95, "lock": True, "shake": {"t": 1.3, "radius": 10, "strength": 1.6, "ticks": 10},
+                                  "hits": [{"t": 1.3, "dmg": 1.64, "reach": 3.5, "arc": 180, "launch": [0.91, 0.42]}]}],
                      "overlay": [{"model": "onde_de_selenite", "clips": {"eveil": [0, 9], "veille": [0, 9], "revers": [0, 9], "soulever": [0, 9], "fracas": [0, 9], "briser": [0, 9]}},
                                  {"model": "construction_du_golem", "clips": {"eveil": [0, 0.725]}}]},
         "sheet": "Golem de selenite (ChatGPT), v2.35.0: 320 HP, armour 22; back-hand, lift, ground crash; built of 4 selenite blocks and a carved pumpkin", "model": "golem_de_selenite"})

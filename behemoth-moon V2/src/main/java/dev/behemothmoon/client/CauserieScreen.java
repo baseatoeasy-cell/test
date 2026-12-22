@@ -65,7 +65,7 @@ public final class CauserieScreen extends Screen {
     @Override
     protected void init() {
         boolean list = page.style() == Causerie.SOMMAIRE;
-        w = Math.min(list ? 300 : 252, width - 16);
+        w = Math.min(list ? 276 : 240, width - 16);
         int inner = w - 24 - (page.style() == Causerie.MEMOIRES ? 62 : 0);
         List<FormattedCharSequence> all = new ArrayList<>();
         for (Component c : page.words()) {
@@ -78,7 +78,7 @@ public final class CauserieScreen extends Screen {
         int rows = list ? (page.choices().size() + 1) / 2 : page.choices().size();
         int text = Math.max(lines.size() * 10, page.style() == Causerie.MEMOIRES ? 84 : 0);
         h = 34 + text + (list ? 0 : 8) + rows * 22 + 8;
-        left = Math.max(8, Math.min(width - w - 8, width * 58 / 100 - 20));
+        left = Math.max(8, width - w - 10); // (against the edge: the one who speaks stays in sight, in the middle)
         top = Math.max(6, (height - h) / 2);
         int y = top + 34 + text + (list ? 0 : 8);
         for (int i = 0; i < page.choices().size(); i++) {

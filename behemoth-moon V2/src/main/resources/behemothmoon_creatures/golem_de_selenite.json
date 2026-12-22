@@ -73,7 +73,7 @@
         "clip": "fracas",
         "range": [
           0,
-          4.2
+          3.6
         ],
         "weight": 2,
         "crowd": 5,
@@ -89,7 +89,7 @@
           {
             "t": 1.3,
             "dmg": 1.64,
-            "reach": 3.2,
+            "reach": 3.5,
             "arc": 180,
             "launch": [
               0.91,
