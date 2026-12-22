@@ -1,0 +1,463 @@
+[21:32:20] [Render thread/ERROR]: Failed to verify authentication
+com.mojang.authlib.exceptions.InvalidCredentialsException: Status: 401
+	at com.mojang.authlib.exceptions.MinecraftClientHttpException.toAuthenticationException(MinecraftClientHttpException.java:56) ~[authlib-4.0.43.jar%2399!/:?]
+Caused by: com.mojang.authlib.exceptions.MinecraftClientHttpException: Status: 401
+[21:32:22] [Render thread/ERROR]: Error while loading the narrator
+com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
+	Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/mc/libraries/cpw/mods/securejarhandler/2.1.10/securejarhandler-2.1.10.jar:/home/runner/mc/libraries/org/ow2/asm/asm/9.7.1/asm-9.7.1.jar:/home/runner/mc/libraries/org/ow2/asm/asm-commons/9.7.1/asm-commons-9.7.1.jar:/home/runner/mc/libraries/org/ow2/asm/asm-tree/9.7.1/asm-tree-9.7.1.jar:/home/runner/mc/libraries/org/ow2/asm/asm-util/9.7.1/asm-util-9.7.1.jar:/home/runner/mc/libraries/org/ow2/asm/asm-analysis/9.7.1/asm-analysis-9.7.1.jar:/home/runner/mc/libraries/net/minecraftforge/accesstransformers/8.0.4/accesstransformers-8.0.4.jar:/home/runner/mc/libraries/org/antlr/antlr4-runtime/4.9.1/antlr4-runtime-4.9.1.jar:/home/runner/mc/libraries/net/minecraftforge/eventbus/6.0.5/eventbus-6.0.5.jar:/home/runner/mc/libraries/net/minecraftforge/forgespi/7.0.1/forgespi-7.0.1.jar:/home/runner/mc/libraries/net/minecraftforge/coremods/5.2.4/coremods-5.2.4.jar:/home/runner/mc/libraries/cpw/mods/modlauncher/10.0.9/modlauncher-10.0.9.jar:/home/runner/mc/libraries/net/minecraftforge/unsafe/0.2.0/unsafe-0.2.0.jar:/home/runner/mc/libraries/net/minecraftforge/mergetool/1.1.5/mergetool-1.1.5-api.jar:/home/runner/mc/libraries/com/electronwill/night-config/core/3.6.4/core-3.6.4.jar:/home/runner/mc/libraries/com/electronwill/night-config/toml/3.6.4/toml-3.6.4.jar:/home/runner/mc/libraries/org/apache/maven/maven-artifact/3.8.5/maven-artifact-3.8.5.jar:/home/runner/mc/libraries/net/jodah/typetools/0.6.3/typetools-0.6.3.jar:/home/runner/mc/libraries/net/minecrell/terminalconsoleappender/1.2.0/terminalconsoleappender-1.2.0.jar:/home/runner/mc/libraries/org/jline/jline-reader/3.12.1/jline-reader-3.12.1.jar:/home/runner/mc/libraries/org/jline/jline-terminal/3.12.1/jline-terminal-3.12.1.jar:/home/runner/mc/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar:/home/runner/mc/libraries/org/openjdk/nashorn/nashorn-core/15.4/nashorn-core-15.4.jar:/home/runner/mc/libraries/net/minecraftforge/JarJarSelector/0.3.19/JarJarSelector-0.3.19.jar:/home/runner/mc/libraries/net/minecraftforge/JarJarMetadata/0.3.19/JarJarMetadata-0.3.19.jar:/home/runner/mc/libraries/cpw/mods/bootstraplauncher/1.1.2/bootstraplauncher-1.1.2.jar:/home/runner/mc/libraries/net/minecraftforge/JarJarFileSystems/0.3.19/JarJarFileSystems-0.3.19.jar:/home/runner/mc/libraries/net/minecraftforge/fmlloader/1.20.1-47.4.0/fmlloader-1.20.1-47.4.0.jar:/home/runner/mc/libraries/net/minecraftforge/fmlearlydisplay/1.20.1-47.4.0/fmlearlydisplay-1.20.1-47.4.0.jar:/home/runner/mc/libraries/com/github/oshi/oshi-core/6.2.2/oshi-core-6.2.2.jar:/home/runner/mc/libraries/com/google/code/gson/gson/2.10/gson-2.10.jar:/home/runner/mc/libraries/com/google/guava/failureaccess/1.0.1/failureaccess-1.0.1.jar:/home/runner/mc/libraries/com/google/guava/guava/31.1-jre/guava-31.1-jre.jar:/home/runner/mc/libraries/com/ibm/icu/icu4j/71.1/icu4j-71.1.jar:/home/runner/mc/libraries/com/mojang/authlib/4.0.43/authlib-4.0.43.jar:/home/runner/mc/libraries/com/mojang/blocklist/1.0.10/blocklist-1.0.10.jar:/home/runner/mc/libraries/com/mojang/brigadier/1.1.8/brigadier-1.1.8.jar:/home/runner/mc/libraries/com/mojang/datafixerupper/6.0.8/datafixerupper-6.0.8.jar:/home/runner/mc/libraries/com/mojang/logging/1.1.1/logging-1.1.1.jar:/home/runner/mc/libraries/com/mojang/patchy/2.2.10/patchy-2.2.10.jar:/home/runner/mc/libraries/com/mojang/text2speech/1.17.9/text2speech-1.17.9.jar:/home/runner/mc/libraries/commons-codec/commons-codec/1.15/commons-codec-1.15.jar:/home/runner/mc/libraries/commons-io/commons-io/2.11.0/commons-io-2.11.0.jar:/home/runner/mc/libraries/commons-logging/commons-logging/1.2/commons-logging-1.2.jar:/home/runner/mc/libraries/io/netty/netty-buffer/4.1.82.Final/netty-buffer-4.1.82.Final.jar:/home/runner/mc/libraries/io/netty/netty-codec/4.1.82.Final/netty-codec-4.1.82.Final.jar:/home/runner/mc/libraries/io/netty/netty-common/4.1.82.Final/netty-common-4.1.82.Final.jar:/home/runner/mc/libraries/io/netty/netty-handler/4.1.82.Final/netty-handler-4.1.82.Final.jar:/home/runner/mc/libraries/io/netty/netty-resolver/4.1.82.Final/netty-resolver-4.1.82.Final.jar:/home/runner/mc/libraries/io/netty/netty-transport-classes-epoll/4.1.82.Final/netty-transport-classes-epoll-4.1.82.Final.jar:/home/runner/mc/libraries/io/netty/netty-transport-native-epoll/4.1.82.Final/netty-transport-native-epoll-4.1.82.Final-linux-aarch_64.jar:/home/runner/mc/libraries/io/netty/netty-transport-native-epoll/4.1.82.Final/netty-transport-native-epoll-4.1.82.Final-linux-x86_64.jar:/home/runner/mc/libraries/io/netty/netty-transport-native-unix-common/4.1.82.Final/netty-transport-native-unix-common-4.1.82.Final.jar:/home/runner/mc/libraries/io/netty/netty-transport/4.1.82.Final/netty-transport-4.1.82.Final.jar:/home/runner/mc/libraries/it/unimi/dsi/fastutil/8.5.9/fastutil-8.5.9.jar:/home/runner/mc/libraries/net/java/dev/jna/jna-platform/5.12.1/jna-platform-5.12.1.jar:/home/runner/mc/libraries/net/java/dev/jna/jna/5.12.1/jna-5.12.1.jar:/home/runner/mc/libraries/net/sf/jopt-simple/jopt-simple/5.0.4/jopt-simple-5.0.4.jar:/home/runner/mc/libraries/org/apache/commons/commons-compress/1.21/commons-compress-1.21.jar:/home/runner/mc/libraries/org/apache/commons/commons-lang3/3.12.0/commons-lang3-3.12.0.jar:/home/runner/mc/libraries/org/apache/httpcomponents/httpclient/4.5.13/httpclient-4.5.13.jar:/home/runner/mc/libraries/org/apache/httpcomponents/httpcore/4.4.15/httpcore-4.4.15.jar:/home/runner/mc/libraries/org/apache/logging/log4j/log4j-api/2.19.0/log4j-api-2.19.0.jar:/home/runner/mc/libraries/org/apache/logging/log4j/log4j-core/2.19.0/log4j-core-2.19.0.jar:/home/runner/mc/libraries/org/apache/logging/log4j/log4j-slf4j2-impl/2.19.0/log4j-slf4j2-impl-2.19.0.jar:/home/runner/mc/libraries/org/joml/joml/1.10.5/joml-1.10.5.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-glfw/3.3.1/lwjgl-glfw-3.3.1.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-glfw/3.3.1/lwjgl-glfw-3.3.1-natives-linux.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-jemalloc/3.3.1/lwjgl-jemalloc-3.3.1.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-jemalloc/3.3.1/lwjgl-jemalloc-3.3.1-natives-linux.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-openal/3.3.1/lwjgl-openal-3.3.1.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-openal/3.3.1/lwjgl-openal-3.3.1-natives-linux.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-opengl/3.3.1/lwjgl-opengl-3.3.1.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-opengl/3.3.1/lwjgl-opengl-3.3.1-natives-linux.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-stb/3.3.1/lwjgl-stb-3.3.1.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-stb/3.3.1/lwjgl-stb-3.3.1-natives-linux.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-tinyfd/3.3.1/lwjgl-tinyfd-3.3.1.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-tinyfd/3.3.1/lwjgl-tinyfd-3.3.1-natives-linux.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl/3.3.1/lwjgl-3.3.1.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl/3.3.1/lwjgl-3.3.1-natives-linux.jar:/home/runner/mc/libraries/org/slf4j/slf4j-api/2.0.1/slf4j-api-2.0.1.jar:/home/runner/mc/versions/forge-1.20.1-47.4.0/forge-1.20.1-47.4.0.jar)
+[21:32:23] [modloading-worker-0/WARN]: Configuration file /home/runner/game/config/behemothmoon-common.toml is not correct. Correcting
+[21:32:23] [modloading-worker-0/WARN]: Incorrect key behemoth_moon was corrected from null to its default, SimpleCommentedConfig:{}. 
+[21:32:23] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.frequency was corrected from null to its default, SimpleCommentedConfig:{}. 
+[21:32:23] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.frequency.chance was corrected from null to its default, 0.06. 
+[21:32:23] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.frequency.min_nights_between was corrected from null to its default, 12. 
+[21:32:23] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.frequency.valid_moon_phases was corrected from null to its default, [0, 1, 2, 3, 4, 5, 6, 7]. 
+[21:32:23] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.frequency.block_sleeping was corrected from null to its default, true. 
+[21:32:23] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns was corrected from null to its default, SimpleCommentedConfig:{}. 
+[21:32:23] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.ground_mobs was corrected from null to its default, [mutantmonsters:mutant_zombie, 12, 1, 1, mutantmonsters:mutant_skeleton, 12, 1, 1, mutantmonsters:mutant_creeper, 9, 1, 1, mutantmonsters:mutant_enderman, 7, 1, 1, born_in_chaos_v1:nightmare_stalker, 9, 1, 1, born_in_chaos_v1:lifestealer, 9, 1, 1, born_in_chaos_v1:scarlet_persecutor, 9, 1, 1, born_in_chaos_v1:skeleton_thrasher, 10, 1, 2, born_in_chaos_v1:zombie_bruiser, 10, 1, 2, mowziesmobs:umvuthana_raptor, 5, 1, 1, mowziesmobs:frostmaw, 2, 1, 1]. 
+[21:32:23] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.flying_mobs was corrected from null to its default, [iceandfire:stymphalian_bird, 6, 1, 2, saintsdragons:latcher, 8, 1, 2, saintsdragons:whettled, 8, 1, 2, mowziesmobs:naga, 6, 1, 1, alexscaves:vesper, 6, 1, 2, aether:zephyr, 5, 1, 1, twilightforest:wraith, 5, 1, 2, twilightforest:carminite_ghastguard, 3, 1, 1, minecraft:phantom, 6, 2, 3, minecraft:blaze, 4, 1, 2]. 
+[21:32:23] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.sea_mobs was corrected from null to its default, [cataclysm:deepling_brute, 10, 1, 2, cataclysm:deepling_angler, 8, 1, 2, cataclysm:deepling_warlock, 5, 1, 1, cataclysm:deepling_priest, 5, 1, 1, cataclysm:lionfish, 6, 1, 3, cataclysm:coralssus, 2, 1, 1, upgrade_aquatic:great_thrasher, 5, 1, 1, upgrade_aquatic:thrasher, 9, 1, 2, alexscaves:deep_one_knight, 7, 1, 2, alexscaves:deep_one_mage, 4, 1, 1, alexscaves:deep_one, 6, 1, 2, aquamirae:maw, 7, 1, 2, aquamirae:anglerfish, 7, 1, 2, aquamirae:eel, 4, 1, 1, undergarden:gwib, 5, 1, 2, deeperdarker:angler_fish, 4, 1, 2, minecraft:drowned, 5, 2, 3, minecraft:guardian, 4, 1, 2, iceandfire:siren, 3, 1, 1, iceandfire:sea_serpent, 2, 1, 1]. 
+[21:32:23] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.cave_mobs was corrected from null to its default, [alexscaves:vallumraptor, 5, 2, 3, alexscaves:tremorsaurus, 3, 1, 1, alexscaves:underzealot, 5, 1, 2, alexscaves:watcher, 3, 1, 1, alexscaves:corrodent, 5, 1, 2, alexscaves:magnetron, 3, 1, 1, alexscaves:teletor, 3, 1, 1, alexscaves:boundroid, 2, 1, 1, alexscaves:brainiac, 3, 1, 1, alexscaves:caniac, 3, 1, 2, alexscaves:licowitch, 2, 1, 1, alexscaves:forsaken, 1, 1, 1, deeperdarker:shattered, 5, 1, 2, deeperdarker:sculk_centipede, 4, 1, 2, deeperdarker:sludge, 3, 1, 1, deeperdarker:stalker, 2, 1, 1, undergarden:rotling, 4, 2, 3, undergarden:rotwalker, 5, 1, 2, undergarden:rotbeast, 2, 1, 1, undergarden:nargoyle, 3, 1, 1, undergarden:muncher, 3, 1, 2, undergarden:sploogie, 3, 1, 2, undergarden:forgotten, 4, 1, 2, twilightforest:troll, 4, 1, 2, twilightforest:minotaur, 4, 1, 2, twilightforest:king_spider, 3, 1, 1, twilightforest:fire_beetle, 3, 1, 2, twilightforest:pinch_beetle, 3, 1, 2, twilightforest:redcap, 3, 2, 3, twilightforest:blockchain_goblin, 3, 1, 1, twilightforest:lower_goblin_knight, 2, 1, 1, iceandfire:myrmex_soldier, 3, 1, 2, iceandfire:myrmex_sentinel, 2, 1, 1, iceandfire:dread_ghoul, 4, 1, 2, iceandfire:dread_thrall, 4, 2, 3, iceandfire:dread_knight, 2, 1, 1, iceandfire:dread_scuttler, 2, 1, 1, cataclysm:amethyst_crab, 2, 1, 1, cataclysm:koboleton, 4, 1, 2]. 
+[21:32:23] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.burrower_weight was corrected from null to its default, 10. 
+[21:32:23] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.deep_burrower_weight was corrected from null to its default, 4. 
+[21:32:23] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.deep_burrower_digs was corrected from null to its default, true. 
+[21:32:23] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.endgels_enabled was corrected from null to its default, true. 
+[21:32:23] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.endgels_min was corrected from null to its default, 1. 
+[21:32:23] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.endgels_max was corrected from null to its default, 2. 
+[21:32:23] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.deep_burrower_natural_spawns was corrected from null to its default, true. 
+[21:32:23] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.deep_burrower_max_y was corrected from null to its default, 0. 
+[21:32:23] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.deep_burrower_natural_chance was corrected from null to its default, 1.0. 
+[21:32:23] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.deep_burrower_biome_blacklist was corrected from null to its default, [alexscaves:*, minecraft:deep_dark, biomesoplenty:glowing_grotto, biomesoplenty:spider_nest, regions_unexplored:ancient_delta, regions_unexplored:bioshroom_caves, regions_unexplored:prismachasm, regions_unexplored:redstone_caves, deeperdarker:*, undergarden:*]. 
+[21:32:23] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.wave_ravagers was corrected from null to its default, 1. 
+[21:32:23] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.wave_stalkers was corrected from null to its default, 4. 
+[21:32:23] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.max_mobs_per_player was corrected from null to its default, 10. 
+[21:32:23] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.flying_share was corrected from null to its default, 0.25. 
+[21:32:23] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.spawn_interval_seconds was corrected from null to its default, 4. 
+[21:32:23] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.spawn_distance_min was corrected from null to its default, 24. 
+[21:32:23] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.spawn_distance_max was corrected from null to its default, 48. 
+[21:32:23] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.xp_multiplier was corrected from null to its default, 2.0. 
+[21:32:23] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.despawn_when_moon_ends was corrected from null to its default, true. 
+[21:32:23] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.waves_enabled was corrected from null to its default, true. 
+[21:32:23] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.wave_count was corrected from null to its default, 5. 
+[21:32:23] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.wave_seconds was corrected from null to its default, 120. 
+[21:32:23] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.wave_stat_bonus was corrected from null to its default, 0.15. 
+[21:32:23] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.wave_spawn_boost was corrected from null to its default, 0.5. 
+[21:32:23] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.wave_interval_cut was corrected from null to its default, 0.15. 
+[21:32:23] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.hunt_range was corrected from null to its default, 64.0. 
+[21:32:23] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.clear_skies was corrected from null to its default, true. 
+[21:32:23] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.messages was corrected from null to its default, SimpleCommentedConfig:{}. 
+[21:32:23] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.messages.name was corrected from null to its default, Behemoth Moon. 
+[21:32:23] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.messages.rise_message was corrected from null to its default, The Heavy Hitters Are Out.... 
+[21:32:23] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.messages.set_message was corrected from null to its default, The Behemoth Moon fades. The heavy hitters retreat into the dark.. 
+[21:32:23] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.messages.color was corrected from null to its default, c2185b. 
+[21:32:23] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.visuals_and_sounds was corrected from null to its default, SimpleCommentedConfig:{}. 
+[21:32:23] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.visuals_and_sounds.moon_color was corrected from null to its default, d81b72. 
+[21:32:23] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.visuals_and_sounds.sky_light_color was corrected from null to its default, 7a1060. 
+[21:32:23] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.visuals_and_sounds.moon_size was corrected from null to its default, 34.0. 
+[21:32:23] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.visuals_and_sounds.custom_moon_texture was corrected from null to its default, true. 
+[21:32:23] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.visuals_and_sounds.rise_sound was corrected from null to its default, true. 
+[21:32:23] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.visuals_and_sounds.rise_sound_volume was corrected from null to its default, 1.0. 
+[21:32:23] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.visuals_and_sounds.ambient_music was corrected from null to its default, true. 
+[21:32:23] [modloading-worker-0/WARN]: Incorrect key moon_cycle.moon_weights was corrected from null to its default, [behemothmoon:behemoth_moon, 21, enhancedcelestials:super_blood_moon, 15, enhancedcelestials:super_blue_moon, 15, enhancedcelestials:super_harvest_moon, 15, enhancedcelestials:super_moon, 15, enhancedcelestials:blood_moon, 40, enhancedcelestials:blue_moon, 40, enhancedcelestials:harvest_moon, 40, behemothmoon:ordinary_night, 99]. 
+[21:32:23] [modloading-worker-0/WARN]: Incorrect key happy_day.moon_merchant.offers was corrected from null to its default, [behemothmoon:behemoth_shard, 3, minecraft:emerald, 8, 10, behemothmoon:behemoth_ingot, 1, minecraft:emerald_block, 3, 3, behemothmoon:behemoth_block, 8, minecraft:emerald, 10, 4, behemothmoon:blank_lunar_seal, 2, behemothmoon:behemoth_shard, 4, 4, behemothmoon:seal_super_moon, 1, behemothmoon:behemoth_shard, 8, 2, behemothmoon:seal_harvest_moon, 1, behemothmoon:behemoth_shard, 8, 2, behemothmoon:seal_blue_moon, 1, behemothmoon:behemoth_shard, 8, 2, behemothmoon:seal_blood_moon, 1, behemothmoon:behemoth_shard, 8, 2, behemothmoon:seal_super_harvest_moon, 1, behemothmoon:behemoth_shard, 14, 1, behemothmoon:seal_super_blue_moon, 1, behemothmoon:behemoth_shard, 14, 1, behemothmoon:seal_super_blood_moon, 1, behemothmoon:behemoth_shard, 14, 1, behemothmoon:seal_behemoth_moon, 1, behemothmoon:behemoth_shard, 24, 1]. 
+[21:32:24] [Worker-Main-2/WARN]: Texture behemothmoon:item/encensoir_frondes with size 24x24 limits mip level from 4 to 3
+[21:32:27] [Render thread/ERROR]: Error starting SoundSystem. Turning off sounds & music
+java.lang.IllegalStateException: Failed to open OpenAL device
+[21:32:28] [Render thread/INFO]: [SkyShots] creating the test world
+[21:32:28] [Worker-Main-1/ERROR]: GET request failed. Response Code: 301
+[21:32:28] [Realms Notification Availability checker #1/INFO]: Could not authorize you against Realms server: javax.ws.rs.BadRequestException: Invalid session
+[21:32:28] [Render thread/WARN]: Creating a MAX function between two non-overlapping inputs: HolderHolder[function=Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/factor]=Marker[type=FlatCache, wrapped=HolderHolder[function=Direct{Marker[type=Cache2D, wrapped=HolderHolder[function=Direct{Ap2[type=ADD, argument1=HolderHolder[function=Direct{Constant[value=10.0]}], argument2=HolderHolder[function=Direct{Ap2[type=MUL, argument1=HolderHolder[function=Direct{INSTANCE}], argument2=HolderHolder[function=Direct{Ap2[type=ADD, argument1=HolderHolder[function=Direct{Constant[value=-10.0]}], argument2=HolderHolder[function=Direct{Spline[spline=Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/continents]=Marker[type=FlatCache, wrapped=HolderHolder[function=Direct{Spline[spline=Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/temperature]=null}], locations=[F@21d30ba5, values=[Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_continents]=null}], locations=[F@1b68e626, values=[Constant[value=-0.32], Constant[value=0.78]], derivatives=[F@7671922b, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_continents]=null}], locations=[F@6829b897, values=[Constant[value=-0.62], Constant[value=-0.35], Constant[value=-0.12], Constant[value=0.12], Constant[value=0.45]], derivatives=[F@519e0814, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_continents]=null}], locations=[F@d1b9dd7, values=[Constant[value=-0.62], Constant[value=-0.35], Constant[value=-0.12], Constant[value=0.12], Constant[value=0.45]], derivatives=[F@7701b695, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_continents]=null}], locations=[F@524945e2, values=[Constant[value=-0.71], Constant[value=1.05]], derivatives=[F@73b63917, minValue=-Infinity, maxValue=Infinity]], derivatives=[F@2292e793, minValue=-Infinity, maxValue=Infinity]]}]]}], locations=[F@58dd584a, values=[Constant[value=3.95], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/erosion]=Marker[type=FlatCache, wrapped=HolderHolder[function=Direct{Spline[spline=Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/temperature]=null}], locations=[F@40a360e6, values=[Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@21f9764, values=[Constant[value=-0.07], Constant[value=0.43]], derivatives=[F@378456cb, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@5295779, values=[Constant[value=-0.88], Constant[value=-0.12]], derivatives=[F@5ed6a36a, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@200cbb63, values=[Constant[value=-0.88], Constant[value=-0.12]], derivatives=[F@35ab83a7, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@7a7698f4, values=[Constant[value=-1.05], Constant[value=-0.05]], derivatives=[F@1150b923, minValue=-Infinity, maxValue=Infinity]], derivatives=[F@54c2cfc9, minValue=-Infinity, maxValue=Infinity]]}]]}], locations=[F@3d9dc84d, values=[Multipoint[coordinate=weirdness, locations=[F@73625632, values=[Constant[value=6.3], Constant[value=6.25]], derivatives=[F@676f70dc, minValue=6.25, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@2591477f, values=[Constant[value=6.3], Constant[value=2.67]], derivatives=[F@761d3c20, minValue=2.67, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@172f2717, values=[Constant[value=6.3], Constant[value=6.25]], derivatives=[F@bda4cbe, minValue=6.25, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@24df4805, values=[Constant[value=6.3], Constant[value=6.25]], derivatives=[F@3bbc8c82, minValue=6.25, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@5545137d, values=[Constant[value=2.67], Constant[value=6.3]], derivatives=[F@ca31ad7, minValue=2.67, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@52e2e426, values=[Constant[value=6.3], Constant[value=6.25]], derivatives=[F@d65ba64, minValue=6.25, maxValue=6.3], Constant[value=6.25], Multipoint[coordinate=ridges, locations=[F@70c68e4e, values=[Constant[value=6.25], Multipoint[coordinate=weirdness, locations=[F@64a74723, values=[Constant[value=6.25], Constant[value=0.625]], derivatives=[F@21a14c45, minValue=0.625, maxValue=6.25]], derivatives=[F@1b7648f, minValue=0.625, maxValue=6.25], Multipoint[coordinate=ridges, locations=[F@45c73e09, values=[Constant[value=6.25], Multipoint[coordinate=weirdness, locations=[F@1b87f7cd, values=[Constant[value=6.25], Constant[value=0.625]], derivatives=[F@306f439c, minValue=0.625, maxValue=6.25]], derivatives=[F@ac6da02, minValue=0.625, maxValue=6.25], Constant[value=6.25]], derivatives=[F@768d8a25, minValue=0.625, maxValue=6.3], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/erosion]=Marker[type=FlatCache, wrapped=HolderHolder[function=Direct{Spline[spline=Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/temperature]=null}], locations=[F@40a360e6, values=[Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@21f9764, values=[Constant[value=-0.07], Constant[value=0.43]], derivatives=[F@378456cb, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@5295779, values=[Constant[value=-0.88], Constant[value=-0.12]], derivatives=[F@5ed6a36a, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@200cbb63, values=[Constant[value=-0.88], Constant[value=-0.12]], derivatives=[F@35ab83a7, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@7a7698f4, values=[Constant[value=-1.05], Constant[value=-0.05]], derivatives=[F@1150b923, minValue=-Infinity, maxValue=Infinity]], derivatives=[F@54c2cfc9, minValue=-Infinity, maxValue=Infinity]]}]]}], locations=[F@521032a6, values=[Multipoint[coordinate=weirdness, locations=[F@18a9e8db, values=[Constant[value=6.3], Constant[value=5.47]], derivatives=[F@24032706, minValue=5.47, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@3e455d01, values=[Constant[value=6.3], Constant[value=2.67]], derivatives=[F@6d13cd6d, minValue=2.67, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@3a2b1f24, values=[Constant[value=6.3], Constant[value=5.47]], derivatives=[F@72d2470, minValue=5.47, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@1314ccc1, values=[Constant[value=6.3], Constant[value=5.47]], derivatives=[F@609f136b, minValue=5.47, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@2afe263, values=[Constant[value=2.67], Constant[value=6.3]], derivatives=[F@6c4f48e2, minValue=2.67, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@5988e36e, values=[Constant[value=6.3], Constant[value=5.47]], derivatives=[F@4194a77f, minValue=5.47, maxValue=6.3], Constant[value=5.47], Multipoint[coordinate=ridges, locations=[F@3c55e9d4, values=[Constant[value=5.47], Multipoint[coordinate=weirdness, locations=[F@2acbbee4, values=[Constant[value=5.47], Constant[value=0.625]], derivatives=[F@3446ab40, minValue=0.625, maxValue=5.47]], derivatives=[F@500d4de8, minValue=0.625, maxValue=5.47], Multipoint[coordinate=ridges, locations=[F@43851574, values=[Constant[value=5.47], Multipoint[coordinate=weirdness, locations=[F@344eaf7e, values=[Constant[value=5.47], Constant[value=0.625]], derivatives=[F@35d31e1c, minValue=0.625, maxValue=5.47]], derivatives=[F@f8b6743, minValue=0.625, maxValue=5.47], Constant[value=5.47]], derivatives=[F@644eed73, minValue=0.625, maxValue=6.3], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/erosion]=Marker[type=FlatCache, wrapped=HolderHolder[function=Direct{Spline[spline=Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/temperature]=null}], locations=[F@40a360e6, values=[Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@21f9764, values=[Constant[value=-0.07], Constant[value=0.43]], derivatives=[F@378456cb, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@5295779, values=[Constant[value=-0.88], Constant[value=-0.12]], derivatives=[F@5ed6a36a, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@200cbb63, values=[Constant[value=-0.88], Constant[value=-0.12]], derivatives=[F@35ab83a7, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@7a7698f4, values=[Constant[value=-1.05], Constant[value=-0.05]], derivatives=[F@1150b923, minValue=-Infinity, maxValue=Infinity]], derivatives=[F@54c2cfc9, minValue=-Infinity, maxValue=Infinity]]}]]}], locations=[F@253a8bdb, values=[Multipoint[coordinate=weirdness, locations=[F@834529e, values=[Constant[value=6.3], Constant[value=5.08]], derivatives=[F@5c519da4, minValue=5.08, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@4f67d628, values=[Constant[value=6.3], Constant[value=2.67]], derivatives=[F@3ef2f84c, minValue=2.67, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@14f8fdae, values=[Constant[value=6.3], Constant[value=5.08]], derivatives=[F@4414ee28, minValue=5.08, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@3533b614, values=[Constant[value=6.3], Constant[value=5.08]], derivatives=[F@1caa1866, minValue=5.08, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@4fec93d0, values=[Constant[value=2.67], Constant[value=6.3]], derivatives=[F@2cea41ab, minValue=2.67, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@4c1c134, values=[Constant[value=6.3], Constant[value=5.08]], derivatives=[F@486480e2, minValue=5.08, maxValue=6.3], Constant[value=5.08], Multipoint[coordinate=ridges, locations=[F@63bdf82d, values=[Constant[value=5.08], Multipoint[coordinate=weirdness, locations=[F@1da40ae8, values=[Constant[value=5.08], Constant[value=0.625]], derivatives=[F@1766b009, minValue=0.625, maxValue=5.08]], derivatives=[F@7be95197, minValue=0.625, maxValue=5.08], Multipoint[coordinate=ridges, locations=[F@7719b257, values=[Constant[value=5.08], Multipoint[coordinate=weirdness, locations=[F@4a571516, values=[Constant[value=5.08], Constant[value=0.625]], derivatives=[F@681302ad, minValue=0.625, maxValue=5.08]], derivatives=[F@594793d1, minValue=0.625, maxValue=5.08], Constant[value=5.08]], derivatives=[F@63f609a4, minValue=0.625, maxValue=6.3], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/erosion]=Marker[type=FlatCache, wrapped=HolderHolder[function=Direct{Spline[spline=Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/temperature]=null}], locations=[F@40a360e6, values=[Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@21f9764, values=[Constant[value=-0.07], Constant[value=0.43]], derivatives=[F@378456cb, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@5295779, values=[Constant[value=-0.88], Constant[value=-0.12]], derivatives=[F@5ed6a36a, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@200cbb63, values=[Constant[value=-0.88], Constant[value=-0.12]], derivatives=[F@35ab83a7, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@7a7698f4, values=[Constant[value=-1.05], Constant[value=-0.05]], derivatives=[F@1150b923, minValue=-Infinity, maxValue=Infinity]], derivatives=[F@54c2cfc9, minValue=-Infinity, maxValue=Infinity]]}]]}], locations=[F@11fb4f69, values=[Multipoint[coordinate=weirdness, locations=[F@618d2191, values=[Constant[value=6.3], Constant[value=4.69]], derivatives=[F@4b1ef6a, minValue=4.69, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@57596d71, values=[Constant[value=6.3], Constant[value=2.67]], derivatives=[F@1c12f0f4, minValue=2.67, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@149bdb4e, values=[Constant[value=6.3], Constant[value=4.69]], derivatives=[F@1f5aac08, minValue=4.69, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@3747877, values=[Constant[value=6.3], Constant[value=4.69]], derivatives=[F@86abdbd, minValue=4.69, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@42e14655, values=[Constant[value=2.67], Constant[value=6.3]], derivatives=[F@81198ed, minValue=2.67, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@2806fe58, values=[Constant[value=6.3], Constant[value=4.69]], derivatives=[F@755c29b0, minValue=4.69, maxValue=6.3], Multipoint[coordinate=ridges, locations=[F@3dc70aa0, values=[Multipoint[coordinate=weirdness, locations=[F@39153b05, values=[Constant[value=6.3], Constant[value=4.69]], derivatives=[F@26fee641, minValue=4.69, maxValue=6.3], Constant[value=1.56]], derivatives=[F@32fb4a87, minValue=1.56, maxValue=6.3], Multipoint[coordinate=ridges, locations=[F@37ecc472, values=[Multipoint[coordinate=weirdness, locations=[F@27311c99, values=[Constant[value=6.3], Constant[value=4.69]], derivatives=[F@76ac3ad0, minValue=4.69, maxValue=6.3], Constant[value=1.56]], derivatives=[F@1e6be9f0, minValue=1.56, maxValue=6.3], Multipoint[coordinate=ridges, locations=[F@4ff5711b, values=[Multipoint[coordinate=weirdness, locations=[F@608f79a8, values=[Constant[value=6.3], Constant[value=4.69]], derivatives=[F@77e2a5d3, minValue=4.69, maxValue=6.3], Constant[value=1.37]], derivatives=[F@3687f6b6, minValue=1.37, maxValue=6.3], Multipoint[coordinate=ridges, locations=[F@521e34d4, values=[Multipoint[coordinate=weirdness, locations=[F@49c74506, values=[Constant[value=6.3], Constant[value=4.69]], derivatives=[F@2be9add0, minValue=4.69, maxValue=6.3], Constant[value=1.37]], derivatives=[F@2252dc5d, minValue=1.37, maxValue=6.3], Constant[value=4.69]], derivatives=[F@149e457, minValue=1.37, maxValue=6.3]], derivatives=[F@72557e0d, minValue=0.625, maxValue=6.3]]}], minValue=-9.375, maxValue=-3.6999998092651367]}], minValue=-9.375, maxValue=-3.6999998092651367]}], minValue=0.625, maxValue=6.300000190734863]}]]}]]}] and HolderHolder[function=Direct{Constant[value=6.5]}]
+[21:32:58] [Render thread/INFO]: [Behemoon] JEI: the workshops' visual guides
+[21:32:58] [Render thread/INFO]: [Behemoon] JEI: 454 pages of the Vale
+[21:33:04] [Server thread/INFO]: [SkyShots] land vale: closest at 672, 100, 640, heart at 763, 100, 731 (reach 128)
+[21:33:05] [Server thread/INFO]: [SkyShots] land vale at 763, 78, 731, camera at y=86
+[21:33:06] [Server thread/INFO]: [SkyShots] land regolith: closest at 0, 100, 0, heart at 0, 100, 0 (reach 192)
+[21:33:36] [Server thread/INFO]: [SkyShots] land regolith at 0, 100, 0, camera at y=69
+[21:33:36] [Server thread/INFO]: [SkyShots] land wastes: closest at -832, 100, -768, heart at -923, 100, -859 (reach 128)
+[21:33:37] [Server thread/INFO]: [SkyShots] land wastes at -923, 102, -859, camera at y=114
+[21:33:37] [Server thread/INFO]: [SkyShots] land sea: closest at -896, 100, -672, heart at -1117, 100, -487 (reach 128)
+[21:33:38] [Server thread/INFO]: [SkyShots] land sea at -1117, 63, -487, camera at y=69
+[21:33:38] [Render thread/INFO]: [Behemoon] no shader loader (Iris API) found: the sky is drawn for the plain game
+[21:33:38] [Render thread/INFO]: [SkyShots] shaders in use: false, dome: color
+[21:33:40] [Server thread/INFO]: [SkyShots] scarlet site -922 102 -858, cave BlockPos{x=-915, y=17, z=-854}, sea BlockPos{x=-921, y=63, z=-609}
+[21:33:40] [Render thread/INFO]: [SkyShots] scarlet plan: 135 steps
+[21:33:43] [Render thread/INFO]: [SkyShots] teleported to -921 103 -845 ok=true
+[21:33:48] [Server thread/INFO]: [SkyShots] q235 advancements loaded: 181, recipes 501
+[21:33:49] [Server thread/INFO]: [SkyShots] q236 sanctuary: BlockPos{x=-600, y=89, z=-1016}, 359 blocks away, found in 4 ms
+[21:34:24] [Server thread/INFO]: [SkyShots] q236 natural sanctuary at BlockPos{x=-600, y=89, z=-1016}: stone BlockPos{x=-600, y=36, z=-1016}, chests 2 (loot 2)
+[21:34:29] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q236_sanctuaire_surface.png  sky=0.930 ms/frame over 1811 frames  fps=21  land=regolith_seas  dome=color
+[21:34:36] [Server thread/INFO]: [SkyShots] q236 asleep: thalven thalven.sommeil at (-599.5, 37.0, -1015.5), mode 1, hp 1000.0, light 11
+[21:34:36] [Server thread/INFO]: [SkyShots] q235 1265 thalven: thalven.sommeil, hp 1000, target -
+[21:34:36] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q236_thalven_sommeil.png  sky=0.836 ms/frame over 202 frames  fps=30  land=regolith_seas  dome=color
+[21:34:38] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q236_thalven_sommeil_2.png  sky=0.748 ms/frame over 32 frames  fps=25  land=regolith_seas  dome=color
+[21:34:38] [Render thread/INFO]: [System] [CHAT]  Thalven  Who is there? Go back up. Go back up while you can.
+[21:34:38] [Server thread/INFO]: [trace] thalven begins eveil at 7.9 from player phase 0
+[21:34:38] [Server thread/INFO]: [SkyShots] q235 1307 thalven: thalven.eveil, hp 1000, target player 7.9
+[21:34:38] [Render thread/INFO]: [System] [CHAT]  Thalven  Step back. I can still make out your face. It won't last.
+[21:34:39] [Render thread/INFO]: [SkyShots] q235 thalven_eveil: magic 0, spells 0
+[21:34:39] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q235_thalven_eveil.png  sky=0.793 ms/frame over 36 frames  fps=25  land=regolith_seas  dome=color
+[21:34:39] [Server thread/INFO]: [trace] thalven strikes player x0.30 = 27.6
+[21:34:40] [Server thread/INFO]: [SkyShots] q235 1344 thalven: thalven.marche, hp 1000, target player 14.6
+[21:34:40] [Server thread/INFO]: [SkyShots] q235 1346 thalven: thalven.course, hp 1000, target player 14.3
+[21:34:41] [Server thread/INFO]: [trace] thalven begins rappel at 11.2 from player phase 1
+[21:34:41] [Server thread/INFO]: [SkyShots] q235 1359 thalven: thalven.rappel, hp 1000, target player 11.2
+[21:34:41] [Server thread/INFO]: [trace] thalven strikes player x0.30 = 27.6
+[21:34:42] [Server thread/INFO]: [trace] thalven begins geodes at 6.8 from player phase 1
+[21:34:42] [Server thread/INFO]: [SkyShots] q235 1391 thalven: thalven.geodes, hp 1000, target player 6.8
+[21:34:43] [Server thread/INFO]: [SkyShots] q236 thalven mode 2 phase 1 hp 1000/1000 clip thalven.geodes speed 0.00; tester at 6.8, drawn 1129
+[21:34:43] [Server thread/INFO]: [trace] thalven strikes player x1.15 = 105.8
+[21:34:44] [Server thread/INFO]: [trace] thalven strikes player x1.15 = 105.8
+[21:34:44] [Server thread/INFO]: [SkyShots] q235 1433 thalven: thalven.garde, hp 1000, target player 3.2
+[21:34:45] [Server thread/INFO]: [trace] thalven begins balayage at 3.2 from player phase 1
+[21:34:45] [Server thread/INFO]: [SkyShots] q235 1446 thalven: thalven.balayage, hp 1000, target player 3.2
+[21:34:45] [Server thread/INFO]: [trace] thalven strikes player x1.00 = 92.0
+[21:34:46] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q236_thalven_p1_1.png  sky=0.728 ms/frame over 160 frames  fps=21  land=regolith_seas  dome=color
+[21:34:46] [Server thread/INFO]: [trace] thalven begins faille at 6.2 from player phase 1
+[21:34:46] [Server thread/INFO]: [SkyShots] q235 1460 thalven: thalven.faille, hp 1000, target player 6.2
+[21:34:46] [Server thread/INFO]: [SkyShots] q236 thalven mode 2 phase 1 hp 1000/1000 clip thalven.faille speed 0.00; tester at 8.3, drawn 24
+[21:34:46] [Server thread/INFO]: [trace] thalven strikes player x1.20 = 110.4
+[21:34:47] [Server thread/INFO]: [SkyShots] q235 1486 thalven: thalven.marche, hp 1000, target player 8.6
+[21:34:47] [Server thread/INFO]: [SkyShots] q235 1488 thalven: thalven.course, hp 1000, target player 8.5
+[21:34:48] [Server thread/INFO]: [SkyShots] q235 1498 thalven: thalven.marche, hp 1000, target player 6.8
+[21:34:48] [Server thread/INFO]: [trace] thalven begins balayage at 6.6 from player phase 1
+[21:34:48] [Server thread/INFO]: [SkyShots] q235 1500 thalven: thalven.balayage, hp 1000, target player 6.6
+[21:34:48] [Server thread/INFO]: [trace] thalven strikes player x1.00 = 92.0
+[21:34:48] [Server thread/INFO]: [SkyShots] q236 thalven mode 2 phase 1 hp 1000/1000 clip thalven.balayage speed 0.11; tester at 5.1, drawn 108
+[21:34:48] [Server thread/INFO]: [trace] thalven begins bond at 6.1 from player phase 1
+[21:34:48] [Server thread/INFO]: [SkyShots] q235 1514 thalven: thalven.bond, hp 1000, target player 6.1
+[21:34:50] [Server thread/INFO]: [SkyShots] q235 1545 thalven: thalven.marche, hp 1000, target player 7.3
+[21:34:50] [Server thread/INFO]: [SkyShots] q235 1547 thalven: thalven.course, hp 1000, target player 7.1
+[21:34:50] [Server thread/INFO]: [SkyShots] q235 1549 thalven: thalven.marche, hp 1000, target player 6.7
+[21:34:51] [Server thread/INFO]: [SkyShots] q236 thalven mode 2 phase 1 hp 1000/1000 clip thalven.marche speed 0.87; tester at 6.2, drawn 0
+[21:34:51] [Server thread/INFO]: [trace] thalven begins remontee at 6.0 from player phase 1
+[21:34:51] [Server thread/INFO]: [SkyShots] q235 1562 thalven: thalven.remontee, hp 1000, target player 6.0
+[21:34:51] [Server thread/INFO]: [trace] thalven strikes player x1.15 = 105.8
+[21:34:52] [Server thread/INFO]: [trace] thalven begins egide at 8.9 from player phase 1
+[21:34:52] [Server thread/INFO]: [SkyShots] q235 1583 thalven: thalven.egide, hp 1000, target player 8.9
+[21:34:53] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q236_thalven_p1_4.png  sky=0.783 ms/frame over 169 frames  fps=19  land=regolith_seas  dome=color
+[21:34:53] [Server thread/INFO]: [SkyShots] q235 1609 thalven: thalven.marche, hp 1000, target player 8.9
+[21:34:53] [Server thread/INFO]: [SkyShots] q235 1611 thalven: thalven.course, hp 1000, target player 8.9
+[21:34:53] [Server thread/INFO]: [SkyShots] q236 thalven mode 2 phase 1 hp 1000/1000 clip thalven.course speed 3.49; tester at 8.9, drawn 0
+[21:34:54] [Server thread/INFO]: [SkyShots] q235 1622 thalven: thalven.marche, hp 1000, target player 6.8
+[21:34:54] [Server thread/INFO]: [trace] thalven begins balayage at 6.7 from player phase 1
+[21:34:54] [Server thread/INFO]: [SkyShots] q235 1623 thalven: thalven.balayage, hp 1000, target player 6.7
+[21:34:55] [Server thread/INFO]: [SkyShots] q235 1643 thalven: thalven.marche, hp 1000, target player 8.9
+[21:34:55] [Server thread/INFO]: [SkyShots] q235 1645 thalven: thalven.course, hp 1000, target player 8.6
+[21:34:55] [Server thread/INFO]: [SkyShots] q235 1654 thalven: thalven.marche, hp 1000, target player 6.6
+[21:34:55] [Server thread/INFO]: [SkyShots] q236 thalven mode 2 phase 1 hp 1000/1000 clip thalven.marche speed 1.54; tester at 6.4, drawn 0
+[21:34:56] [Server thread/INFO]: [trace] thalven begins bond at 6.2 from player phase 1
+[21:34:56] [Server thread/INFO]: [SkyShots] q235 1659 thalven: thalven.bond, hp 1000, target player 6.2
+[21:34:57] [Server thread/INFO]: [trace] thalven begins faille at 9.1 from player phase 1
+[21:34:57] [Server thread/INFO]: [SkyShots] q235 1684 thalven: thalven.faille, hp 1000, target player 9.1
+[21:34:58] [Server thread/INFO]: [trace] thalven strikes player x1.20 = 110.4
+[21:34:58] [Server thread/INFO]: [SkyShots] q236 thalven mode 2 phase 1 hp 1000/1000 clip thalven.faille speed 0.00; tester at 10.3, drawn 690
+[21:34:58] [Server thread/INFO]: [SkyShots] q235 1710 thalven: thalven.marche, hp 1000, target player 11.1
+[21:34:58] [Server thread/INFO]: [SkyShots] q235 1712 thalven: thalven.course, hp 1000, target player 10.9
+[21:34:59] [Server thread/INFO]: [trace] thalven begins geodes at 7.1 from player phase 1
+[21:34:59] [Server thread/INFO]: [SkyShots] q235 1725 thalven: thalven.geodes, hp 1000, target player 7.1
+[21:35:00] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q236_thalven_p1_7.png  sky=0.768 ms/frame over 192 frames  fps=31  land=regolith_seas  dome=color
+[21:35:00] [Server thread/INFO]: [trace] thalven strikes player x1.15 = 105.8
+[21:35:00] [Server thread/INFO]: [trace] thalven strikes player x1.15 = 105.8
+[21:35:00] [Server thread/INFO]: [SkyShots] q236 thalven mode 2 phase 1 hp 1000/1000 clip thalven.geodes speed 0.00; tester at 10.5, drawn 1269
+[21:35:01] [Server thread/INFO]: [SkyShots] q235 1767 thalven: thalven.marche, hp 1000, target player 15.1
+[21:35:01] [Server thread/INFO]: [SkyShots] q235 1769 thalven: thalven.course, hp 1000, target player 15.6
+[21:35:01] [Server thread/INFO]: [trace] thalven begins resonance at 8.8 from player phase 1
+[21:35:01] [Server thread/INFO]: [SkyShots] q235 1775 thalven: thalven.resonance, hp 550, target player 8.8
+[21:35:02] [Render thread/INFO]: [System] [CHAT]  Thalven  This claw… I can't hold it back!
+[21:35:02] [Server thread/INFO]: [trace] thalven strikes player x0.30 = 32.0
+[21:35:02] [Render thread/INFO]: [SkyShots] q235 thalven_phase_2: magic 0, spells 0
+[21:35:02] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q235_thalven_phase_2.png  sky=0.767 ms/frame over 71 frames  fps=33  land=regolith_seas  dome=color
+[21:35:03] [Server thread/INFO]: [SkyShots] q235 1810 thalven: thalven.marche, hp 550, target player 17.7
+[21:35:03] [Server thread/INFO]: [SkyShots] q235 1812 thalven: thalven.course, hp 550, target player 17.4
+[21:35:04] [Server thread/INFO]: [trace] thalven begins croissant at 15.2 from player phase 2
+[21:35:04] [Server thread/INFO]: [SkyShots] q235 1820 thalven: thalven.croissant, hp 550, target player 15.2
+[21:35:04] [Server thread/INFO]: [trace] thalven strikes player x0.95 = 101.4
+[21:35:06] [Server thread/INFO]: [trace] thalven begins bond at 10.8 from player phase 2
+[21:35:06] [Server thread/INFO]: [SkyShots] q235 1860 thalven: thalven.bond, hp 550, target player 10.8
+[21:35:06] [Server thread/INFO]: [SkyShots] q236 thalven mode 2 phase 2 hp 550/1000 clip thalven.bond speed 0.00; tester at 10.8, drawn 0
+[21:35:07] [Server thread/INFO]: [trace] thalven begins faille at 6.4 from player phase 2
+[21:35:07] [Server thread/INFO]: [SkyShots] q235 1885 thalven: thalven.faille, hp 550, target player 6.4
+[21:35:08] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q236_thalven_p2_1.png  sky=0.727 ms/frame over 176 frames  fps=31  land=regolith_seas  dome=color
+[21:35:08] [Server thread/INFO]: [SkyShots] q235 1911 thalven: thalven.marche, hp 550, target player 6.4
+[21:35:08] [Server thread/INFO]: [SkyShots] q236 thalven mode 2 phase 2 hp 550/1000 clip thalven.marche speed 1.16; tester at 6.4, drawn 0
+[21:35:09] [Server thread/INFO]: [trace] thalven begins balayage at 6.1 from player phase 2
+[21:35:09] [Server thread/INFO]: [SkyShots] q235 1924 thalven: thalven.balayage, hp 550, target player 6.1
+[21:35:09] [Server thread/INFO]: [trace] thalven strikes player x1.00 = 106.7
+[21:35:10] [Server thread/INFO]: [trace] thalven begins geodes at 11.4 from player phase 2
+[21:35:10] [Server thread/INFO]: [SkyShots] q235 1938 thalven: thalven.geodes, hp 550, target player 11.4
+[21:35:11] [Server thread/INFO]: [SkyShots] q236 thalven mode 2 phase 2 hp 550/1000 clip thalven.geodes speed 0.00; tester at 16.0, drawn 1132
+[21:35:11] [Server thread/INFO]: [trace] thalven strikes player x1.15 = 122.7
+[21:35:11] [Server thread/INFO]: [trace] thalven strikes player x1.15 = 122.7
+[21:35:11] [Server thread/INFO]: [trace] thalven strikes player x1.15 = 122.7
+[21:35:11] [Server thread/INFO]: [trace] thalven begins bond at 17.9 from player phase 2
+[21:35:11] [Server thread/INFO]: [SkyShots] q235 1976 thalven: thalven.bond, hp 550, target player 17.9
+[21:35:13] [Server thread/INFO]: [trace] thalven strikes player x1.40 = 149.4
+[21:35:13] [Server thread/INFO]: [SkyShots] q236 thalven mode 2 phase 2 hp 550/1000 clip thalven.bond speed 0.00; tester at 3.0, drawn 287
+[21:35:13] [Server thread/INFO]: [SkyShots] q235 2007 thalven: thalven.garde, hp 550, target player 3.0
+[21:35:14] [Server thread/INFO]: [trace] thalven begins faille at 3.5 from player phase 2
+[21:35:14] [Server thread/INFO]: [SkyShots] q235 2017 thalven: thalven.faille, hp 550, target player 3.5
+[21:35:15] [Server thread/INFO]: [trace] thalven begins balayage at 6.6 from player phase 2
+[21:35:15] [Server thread/INFO]: [SkyShots] q235 2037 thalven: thalven.balayage, hp 550, target player 6.6
+[21:35:15] [Server thread/INFO]: [trace] thalven strikes player x1.00 = 106.7
+[21:35:15] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q236_thalven_p2_4.png  sky=0.767 ms/frame over 190 frames  fps=25  land=regolith_seas  dome=color
+[21:35:16] [Server thread/INFO]: [SkyShots] q235 2057 thalven: thalven.marche, hp 550, target player 8.7
+[21:35:16] [Server thread/INFO]: [SkyShots] q235 2059 thalven: thalven.course, hp 550, target player 8.7
+[21:35:16] [Server thread/INFO]: [SkyShots] q236 thalven mode 2 phase 2 hp 550/1000 clip thalven.course speed 3.88; tester at 9.0, drawn 0
+[21:35:16] [Server thread/INFO]: [trace] thalven begins rappel at 7.9 from player phase 2
+[21:35:16] [Server thread/INFO]: [SkyShots] q235 2067 thalven: thalven.rappel, hp 550, target player 7.9
+[21:35:17] [Server thread/INFO]: [trace] thalven strikes player x0.30 = 32.0
+[21:35:18] [Server thread/INFO]: [trace] thalven begins remontee at 1.1 from player phase 2
+[21:35:18] [Server thread/INFO]: [SkyShots] q235 2099 thalven: thalven.remontee, hp 550, target player 1.1
+[21:35:18] [Server thread/INFO]: [SkyShots] q236 thalven mode 2 phase 2 hp 550/1000 clip thalven.remontee speed 0.00; tester at 2.9, drawn 0
+[21:35:18] [Server thread/INFO]: [trace] thalven strikes player x1.15 = 122.7
+[21:35:19] [Server thread/INFO]: [SkyShots] q235 2126 thalven: thalven.marche, hp 550, target player 12.1
+[21:35:19] [Server thread/INFO]: [SkyShots] q235 2128 thalven: thalven.course, hp 550, target player 11.8
+[21:35:20] [Server thread/INFO]: [trace] thalven begins geodes at 9.1 from player phase 2
+[21:35:20] [Server thread/INFO]: [SkyShots] q235 2138 thalven: thalven.geodes, hp 550, target player 9.1
+[21:35:20] [Server thread/INFO]: [SkyShots] q236 thalven mode 2 phase 2 hp 550/1000 clip thalven.geodes speed 0.00; tester at 8.7, drawn 401
+[21:35:21] [Server thread/INFO]: [trace] thalven strikes player x1.15 = 122.7
+[21:35:21] [Server thread/INFO]: [trace] thalven strikes player x1.15 = 122.7
+[21:35:21] [Server thread/INFO]: [trace] thalven begins croissant at 7.1 from player phase 2
+[21:35:21] [Server thread/INFO]: [SkyShots] q235 2176 thalven: thalven.croissant, hp 550, target player 7.1
+[21:35:22] [Server thread/INFO]: [trace] thalven strikes player x0.95 = 101.4
+[21:35:22] [Server thread/INFO]: [trace] thalven strikes player x0.95 = 101.4
+[21:35:23] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q236_thalven_p2_7.png  sky=0.728 ms/frame over 189 frames  fps=28  land=regolith_seas  dome=color
+[21:35:23] [Server thread/INFO]: [SkyShots] q236 thalven mode 2 phase 2 hp 550/1000 clip thalven.croissant speed 0.00; tester at 10.7, drawn 236
+[21:35:24] [Server thread/INFO]: [SkyShots] q235 2222 thalven: thalven.marche, hp 550, target player 11.7
+[21:35:24] [Server thread/INFO]: [trace] thalven begins eclipse at 8.9 from player phase 2
+[21:35:24] [Server thread/INFO]: [SkyShots] q235 2223 thalven: thalven.eclipse, hp 270, target player 8.9
+[21:35:24] [Render thread/INFO]: [System] [CHAT]  Thalven  I still know a way out. Watch my hand.
+[21:35:25] [Render thread/INFO]: [SkyShots] q235 thalven_phase_3: magic 0, spells 0
+[21:35:25] [Server thread/INFO]: [trace] thalven strikes player x0.30 = 36.4
+[21:35:25] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q235_thalven_phase_3.png  sky=0.702 ms/frame over 71 frames  fps=31  land=regolith_seas  dome=color
+[21:35:26] [Server thread/INFO]: [SkyShots] q235 2258 thalven: thalven.marche, hp 270, target player 15.3
+[21:35:26] [Server thread/INFO]: [SkyShots] q235 2259 thalven: thalven.course, hp 270, target player 15.2
+[21:35:26] [Server thread/INFO]: [trace] thalven begins bond at 14.1 from player phase 3
+[21:35:26] [Server thread/INFO]: [SkyShots] q235 2263 thalven: thalven.bond, hp 270, target player 14.1
+[21:35:27] [Server thread/INFO]: [trace] thalven begins faille at 11.4 from player phase 3
+[21:35:27] [Server thread/INFO]: [SkyShots] q235 2288 thalven: thalven.faille, hp 270, target player 11.4
+[21:35:28] [Server thread/INFO]: [trace] thalven strikes player x1.20 = 145.7
+[21:35:28] [Server thread/INFO]: [SkyShots] q236 thalven mode 2 phase 3 hp 270/1000 clip thalven.faille speed 0.00; tester at 12.6, drawn 946
+[21:35:28] [Server thread/INFO]: [trace] thalven begins rappel at 12.6 from player phase 3
+[21:35:28] [Server thread/INFO]: [SkyShots] q235 2308 thalven: thalven.rappel, hp 270, target player 12.6
+[21:35:29] [Server thread/INFO]: [trace] thalven strikes player x0.30 = 36.4
+[21:35:30] [Server thread/INFO]: [SkyShots] q235 2346 thalven: thalven.garde, hp 270, target player 1.8
+[21:35:30] [Server thread/INFO]: [trace] thalven begins balayage at 3.5 from player phase 3
+[21:35:30] [Server thread/INFO]: [SkyShots] q235 2352 thalven: thalven.balayage, hp 270, target player 3.5
+[21:35:30] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q236_thalven_p3_1.png  sky=0.734 ms/frame over 168 frames  fps=28  land=regolith_seas  dome=color
+[21:35:31] [Server thread/INFO]: [trace] thalven strikes player x1.00 = 121.4
+[21:35:31] [Server thread/INFO]: [SkyShots] q236 thalven mode 2 phase 3 hp 270/1000 clip thalven.balayage speed 1.27; tester at 4.2, drawn 324
+[21:35:31] [Server thread/INFO]: [trace] thalven begins constellation at 6.0 from player phase 3
+[21:35:31] [Server thread/INFO]: [SkyShots] q235 2366 thalven: thalven.constellation, hp 270, target player 6.0
+[21:35:33] [Server thread/INFO]: [trace] thalven begins charge at 19.9 from player phase 3
+[21:35:33] [Server thread/INFO]: [SkyShots] q235 2406 thalven: thalven.charge, hp 270, target player 19.9
+[21:35:33] [Server thread/INFO]: [SkyShots] q236 thalven mode 2 phase 3 hp 270/1000 clip thalven.charge speed 0.00; tester at 19.9, drawn 1421
+[21:35:33] [Render thread/INFO]: [System] [CHAT]  Thalven  That's it. Run. Don't look back.
+[21:35:34] [Server thread/INFO]: [SkyShots] q235 2433 thalven: thalven.marche, hp 270, target player 23.8
+[21:35:35] [Server thread/INFO]: [SkyShots] q236 thalven mode 2 phase 3 hp 270/1000 clip thalven.marche speed 0.00; tester at 24.0, drawn 264
+[21:35:37] [Server thread/INFO]: [trace] thalven begins bond at 16.7 from player phase 3
+[21:35:37] [Server thread/INFO]: [SkyShots] q235 2488 thalven: thalven.bond, hp 270, target player 16.7
+[21:35:38] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q236_thalven_p3_4.png  sky=0.718 ms/frame over 217 frames  fps=22  land=regolith_seas  dome=color
+[21:35:38] [Server thread/INFO]: [SkyShots] q236 thalven mode 2 phase 3 hp 270/1000 clip thalven.bond speed 19.36; tester at 5.7, drawn 398
+[21:35:38] [Server thread/INFO]: [trace] thalven strikes player x1.40 = 170.0
+[21:35:38] [Server thread/INFO]: [trace] thalven begins remontee at 3.5 from player phase 3
+[21:35:38] [Server thread/INFO]: [SkyShots] q235 2513 thalven: thalven.remontee, hp 270, target player 3.5
+[21:35:39] [Server thread/INFO]: [trace] thalven begins onde at 6.0 from player phase 3
+[21:35:39] [Server thread/INFO]: [SkyShots] q235 2534 thalven: thalven.onde, hp 270, target player 6.0
+[21:35:39] [Render thread/INFO]: [System] [CHAT]  Thalven  Between the two golden lines! Hurry!
+[21:35:40] [Server thread/INFO]: [SkyShots] q236 thalven mode 2 phase 3 hp 270/1000 clip thalven.onde speed 0.00; tester at 6.0, drawn 912
+[21:35:41] [Server thread/INFO]: [trace] thalven strikes player x1.35 = 163.9
+[21:35:43] [Server thread/INFO]: [SkyShots] q236 thalven mode 2 phase 3 hp 270/1000 clip thalven.onde speed 0.00; tester at 12.1, drawn 1358
+[21:35:43] [Server thread/INFO]: [trace] thalven strikes player x1.35 = 163.9
+[21:35:43] [Server thread/INFO]: [SkyShots] q235 2612 thalven: thalven.marche, hp 270, target player 12.1
+[21:35:43] [Server thread/INFO]: [SkyShots] q235 2613 thalven: thalven.course, hp 270, target player 12.0
+[21:35:44] [Server thread/INFO]: [trace] thalven begins bond at 8.8 from player phase 3
+[21:35:44] [Server thread/INFO]: [SkyShots] q235 2617 thalven: thalven.bond, hp 270, target player 8.8
+[21:35:45] [Server thread/INFO]: [trace] thalven strikes player x1.40 = 170.0
+[21:35:45] [Server thread/INFO]: [trace] thalven begins remontee at 3.5 from player phase 3
+[21:35:45] [Server thread/INFO]: [SkyShots] q235 2642 thalven: thalven.remontee, hp 270, target player 3.5
+[21:35:45] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q236_thalven_p3_7.png  sky=0.773 ms/frame over 188 frames  fps=30  land=regolith_seas  dome=color
+[21:35:45] [Server thread/INFO]: [SkyShots] q236 thalven mode 2 phase 3 hp 270/1000 clip thalven.remontee speed 8.67; tester at 9.0, drawn 264
+[21:35:46] [Server thread/INFO]: [trace] thalven begins croissant at 9.6 from player phase 3
+[21:35:46] [Server thread/INFO]: [SkyShots] q235 2663 thalven: thalven.croissant, hp 270, target player 9.6
+[21:35:46] [Server thread/INFO]: [trace] thalven begins balayage at 7.0 from player phase 3
+[21:35:46] [Server thread/INFO]: [SkyShots] q235 2670 thalven: thalven.balayage, hp 270, target player 6.9
+[21:35:47] [Server thread/INFO]: [trace] thalven strikes player x1.00 = 121.4
+[21:35:47] [Render thread/INFO]: [SkyShots] q236 thalven_balayage: thalven.balayage 0.50 s, fire 0
+[21:35:47] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q236_thalven_balayage.png  sky=0.798 ms/frame over 52 frames  fps=30  land=regolith_seas  dome=color
+[21:35:47] [Server thread/INFO]: [trace] thalven begins charge at 6.3 from player phase 3
+[21:35:47] [Server thread/INFO]: [SkyShots] q235 2683 thalven: thalven.charge, hp 270, target player 6.3
+[21:35:48] [Server thread/INFO]: [trace] thalven strikes player x1.55 = 188.2
+[21:35:48] [Server thread/INFO]: [SkyShots] q235 2710 thalven: thalven.marche, hp 270, target player 7.1
+[21:35:49] [Server thread/INFO]: [trace] thalven begins faille at 6.5 from player phase 3
+[21:35:49] [Server thread/INFO]: [SkyShots] q235 2719 thalven: thalven.faille, hp 270, target player 6.5
+[21:35:49] [Server thread/INFO]: [trace] thalven strikes player x1.20 = 145.7
+[21:35:50] [Server thread/INFO]: [trace] thalven begins remontee at 7.0 from player phase 3
+[21:35:50] [Server thread/INFO]: [SkyShots] q235 2737 thalven: thalven.remontee, hp 270, target player 7.0
+[21:35:50] [Server thread/INFO]: [trace] thalven strikes player x1.15 = 139.7
+[21:35:50] [Render thread/INFO]: [SkyShots] q236 thalven_remontee: thalven.remontee 0.60 s, fire 0
+[21:35:50] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q236_thalven_remontee.png  sky=0.743 ms/frame over 91 frames  fps=26  land=regolith_seas  dome=color
+[21:35:51] [Server thread/INFO]: [trace] thalven begins constellation at 7.6 from player phase 3
+[21:35:51] [Server thread/INFO]: [SkyShots] q235 2757 thalven: thalven.constellation, hp 270, target player 7.6
+[21:35:52] [Server thread/INFO]: [trace] thalven strikes player x1.05 = 127.5
+[21:35:53] [Server thread/INFO]: [trace] thalven begins bond at 11.1 from player phase 3
+[21:35:53] [Server thread/INFO]: [SkyShots] q235 2797 thalven: thalven.bond, hp 270, target player 11.1
+[21:35:53] [Server thread/INFO]: [trace] thalven begins faille at 9.0 from player phase 3
+[21:35:53] [Server thread/INFO]: [SkyShots] q235 2806 thalven: thalven.faille, hp 270, target player 9.0
+[21:35:54] [Server thread/INFO]: [trace] thalven strikes player x1.20 = 145.7
+[21:35:54] [Render thread/INFO]: [SkyShots] q236 thalven_faille: thalven.faille 0.80 s, fire 0
+[21:35:54] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q236_thalven_faille.png  sky=0.753 ms/frame over 87 frames  fps=27  land=regolith_seas  dome=color
+[21:35:54] [Server thread/INFO]: [trace] thalven begins croissant at 10.6 from player phase 3
+[21:35:54] [Server thread/INFO]: [SkyShots] q235 2825 thalven: thalven.croissant, hp 270, target player 10.6
+[21:35:54] [Server thread/INFO]: [trace] thalven strikes player x0.95 = 115.4
+[21:35:56] [Server thread/INFO]: [SkyShots] q235 2871 thalven: thalven.marche, hp 270, target player 15.5
+[21:35:56] [Server thread/INFO]: [SkyShots] q235 2872 thalven: thalven.course, hp 270, target player 15.3
+[21:35:56] [Server thread/INFO]: [trace] thalven begins charge at 14.2 from player phase 3
+[21:35:56] [Server thread/INFO]: [SkyShots] q235 2876 thalven: thalven.charge, hp 270, target player 14.2
+[21:35:57] [Server thread/INFO]: [trace] thalven begins bond at 10.0 from player phase 3
+[21:35:57] [Server thread/INFO]: [SkyShots] q235 2880 thalven: thalven.bond, hp 270, target player 10.0
+[21:35:58] [Render thread/INFO]: [SkyShots] q236 thalven_bond: thalven.bond 1.05 s, fire 0
+[21:35:58] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q236_thalven_bond.png  sky=0.727 ms/frame over 110 frames  fps=27  land=regolith_seas  dome=color
+[21:35:58] [Server thread/INFO]: [trace] thalven strikes player x1.40 = 170.0
+[21:35:58] [Server thread/INFO]: [trace] thalven begins balayage at 3.5 from player phase 3
+[21:35:58] [Server thread/INFO]: [SkyShots] q235 2904 thalven: thalven.balayage, hp 270, target player 3.5
+[21:35:58] [Server thread/INFO]: [trace] thalven strikes player x1.00 = 121.4
+[21:35:59] [Server thread/INFO]: [trace] thalven begins faille at 5.8 from player phase 3
+[21:35:59] [Server thread/INFO]: [SkyShots] q235 2918 thalven: thalven.faille, hp 270, target player 5.8
+[21:35:59] [Server thread/INFO]: [trace] thalven strikes player x1.20 = 145.7
+[21:36:00] [Server thread/INFO]: [SkyShots] q235 2944 thalven: thalven.marche, hp 270, target player 6.2
+[21:36:00] [Server thread/INFO]: [trace] thalven begins balayage at 5.8 from player phase 3
+[21:36:00] [Server thread/INFO]: [SkyShots] q235 2951 thalven: thalven.balayage, hp 270, target player 5.8
+[21:36:01] [Server thread/INFO]: [trace] thalven begins geodes at 9.0 from player phase 3
+[21:36:01] [Server thread/INFO]: [SkyShots] q235 2959 thalven: thalven.geodes, hp 270, target player 9.0
+[21:36:02] [Server thread/INFO]: [trace] thalven strikes player x1.15 = 139.7
+[21:36:02] [Render thread/INFO]: [SkyShots] q236 thalven_geodes: thalven.geodes 1.20 s, fire 0
+[21:36:02] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q236_thalven_geodes.png  sky=0.738 ms/frame over 116 frames  fps=29  land=regolith_seas  dome=color
+[21:36:02] [Server thread/INFO]: [trace] thalven begins bond at 14.0 from player phase 3
+[21:36:02] [Server thread/INFO]: [SkyShots] q235 2996 thalven: thalven.bond, hp 270, target player 14.0
+[21:36:04] [Server thread/INFO]: [trace] thalven strikes player x0.91 = 110.5
+[21:36:04] [Server thread/INFO]: [trace] thalven begins faille at 2.9 from player phase 3
+[21:36:04] [Server thread/INFO]: [SkyShots] q235 3021 thalven: thalven.faille, hp 270, target player 2.9
+[21:36:04] [Server thread/INFO]: [trace] thalven strikes player x1.20 = 145.7
+[21:36:05] [Server thread/INFO]: [trace] thalven begins rappel at 10.0 from player phase 3
+[21:36:05] [Server thread/INFO]: [SkyShots] q235 3041 thalven: thalven.rappel, hp 270, target player 10.0
+[21:36:05] [Server thread/INFO]: [trace] thalven strikes player x0.30 = 36.4
+[21:36:06] [Render thread/INFO]: [SkyShots] q236 thalven_rappel: thalven.rappel 1.00 s, fire 0
+[21:36:06] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q236_thalven_rappel.png  sky=0.763 ms/frame over 101 frames  fps=28  land=regolith_seas  dome=color
+[21:36:06] [Server thread/INFO]: [trace] thalven begins balayage at 1.3 from player phase 3
+[21:36:06] [Server thread/INFO]: [SkyShots] q235 3072 thalven: thalven.balayage, hp 270, target player 1.3
+[21:36:07] [Server thread/INFO]: [trace] thalven strikes player x1.00 = 121.4
+[21:36:07] [Server thread/INFO]: [SkyShots] q235 3092 thalven: thalven.marche, hp 270, target player 9.4
+[21:36:07] [Server thread/INFO]: [SkyShots] q235 3093 thalven: thalven.course, hp 270, target player 9.6
+[21:36:08] [Server thread/INFO]: [trace] thalven begins croissant at 9.2 from player phase 3
+[21:36:08] [Server thread/INFO]: [SkyShots] q235 3098 thalven: thalven.croissant, hp 270, target player 9.2
+[21:36:08] [Server thread/INFO]: [trace] thalven strikes player x0.95 = 115.4
+[21:36:09] [Server thread/INFO]: [trace] thalven begins egide at 7.0 from player phase 3
+[21:36:09] [Server thread/INFO]: [SkyShots] q235 3118 thalven: thalven.egide, hp 270, target player 7.0
+[21:36:09] [Render thread/INFO]: [SkyShots] q236 thalven_egide: thalven.egide 0.50 s, fire 0
+[21:36:09] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q236_thalven_egide.png  sky=0.713 ms/frame over 92 frames  fps=27  land=regolith_seas  dome=color
+[21:36:10] [Server thread/INFO]: [trace] thalven begins onde at 7.0 from player phase 3
+[21:36:10] [Server thread/INFO]: [SkyShots] q235 3137 thalven: thalven.onde, hp 270, target player 7.0
+[21:36:10] [Render thread/INFO]: [System] [CHAT]  Thalven  Between the two golden lines! Hurry!
+[21:36:11] [Server thread/INFO]: [trace] thalven strikes player x1.35 = 163.9
+[21:36:12] [Server thread/INFO]: [trace] thalven begins croissant at 9.0 from player phase 3
+[21:36:12] [Server thread/INFO]: [SkyShots] q235 3186 thalven: thalven.croissant, hp 270, target player 9.0
+[21:36:12] [Server thread/INFO]: [trace] thalven strikes player x0.95 = 115.4
+[21:36:13] [Render thread/INFO]: [SkyShots] q236 thalven_croissant: thalven.croissant 0.85 s, fire 0
+[21:36:13] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q236_thalven_croissant.png  sky=0.705 ms/frame over 97 frames  fps=26  land=regolith_seas  dome=color
+[21:36:13] [Server thread/INFO]: [trace] thalven strikes player x0.95 = 115.4
+[21:36:14] [Server thread/INFO]: [trace] thalven begins faille at 14.3 from player phase 3
+[21:36:14] [Server thread/INFO]: [SkyShots] q235 3225 thalven: thalven.faille, hp 270, target player 14.3
+[21:36:15] [Server thread/INFO]: [trace] thalven strikes player x1.20 = 145.7
+[21:36:15] [Server thread/INFO]: [trace] thalven begins bond at 14.5 from player phase 3
+[21:36:15] [Server thread/INFO]: [SkyShots] q235 3245 thalven: thalven.bond, hp 270, target player 14.5
+[21:36:16] [Server thread/INFO]: [trace] thalven begins croissant at 9.0 from player phase 3
+[21:36:16] [Server thread/INFO]: [SkyShots] q235 3261 thalven: thalven.croissant, hp 270, target player 9.0
+[21:36:16] [Server thread/INFO]: [trace] thalven strikes player x0.95 = 115.4
+[21:36:17] [Server thread/INFO]: [trace] thalven strikes player x0.95 = 115.4
+[21:36:17] [Render thread/INFO]: [SkyShots] q236 thalven_croissant_2: thalven.croissant 1.50 s, fire 0
+[21:36:17] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q236_thalven_croissant_2.png  sky=0.743 ms/frame over 135 frames  fps=25  land=regolith_seas  dome=color
+[21:36:18] [Server thread/INFO]: [SkyShots] q235 3306 thalven: thalven.marche, hp 270, target player 12.9
+[21:36:18] [Server thread/INFO]: [SkyShots] q235 3307 thalven: thalven.course, hp 270, target player 12.8
+[21:36:18] [Server thread/INFO]: [trace] thalven begins charge at 11.2 from player phase 3
+[21:36:18] [Server thread/INFO]: [SkyShots] q235 3313 thalven: thalven.charge, hp 270, target player 11.2
+[21:36:19] [Server thread/INFO]: [trace] thalven strikes player x1.55 = 188.2
+[21:36:19] [Server thread/INFO]: [trace] thalven begins egide at 3.3 from player phase 3
+[21:36:19] [Server thread/INFO]: [SkyShots] q235 3334 thalven: thalven.egide, hp 270, target player 3.3
+[21:36:20] [Server thread/INFO]: [trace] thalven begins constellation at 9.0 from player phase 3
+[21:36:20] [Server thread/INFO]: [SkyShots] q235 3349 thalven: thalven.constellation, hp 270, target player 9.0
+[21:36:21] [Render thread/INFO]: [SkyShots] q236 thalven_constellation: thalven.constellation 1.20 s, fire 0
+[21:36:21] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q236_thalven_constellation.png  sky=0.739 ms/frame over 105 frames  fps=25  land=regolith_seas  dome=color
+[21:36:22] [Server thread/INFO]: [trace] thalven strikes player x1.05 = 127.5
+[21:36:22] [Server thread/INFO]: [trace] thalven begins geodes at 10.6 from player phase 3
+[21:36:22] [Server thread/INFO]: [SkyShots] q235 3388 thalven: thalven.geodes, hp 270, target player 10.6
+[21:36:23] [Server thread/INFO]: [trace] thalven strikes player x1.15 = 139.7
+[21:36:24] [Server thread/INFO]: [trace] thalven strikes player x1.15 = 139.7
+[21:36:24] [Server thread/INFO]: [trace] thalven strikes player x1.15 = 139.7
+[21:36:24] [Server thread/INFO]: [trace] thalven begins croissant at 14.7 from player phase 3
+[21:36:24] [Server thread/INFO]: [SkyShots] q235 3426 thalven: thalven.croissant, hp 270, target player 14.7
+[21:36:24] [Server thread/INFO]: [trace] thalven begins charge at 10.0 from player phase 3
+[21:36:24] [Server thread/INFO]: [SkyShots] q235 3430 thalven: thalven.charge, hp 270, target player 10.0
+[21:36:25] [Render thread/INFO]: [SkyShots] q236 thalven_charge: thalven.charge 0.65 s, fire 0
+[21:36:25] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q236_thalven_charge.png  sky=0.732 ms/frame over 97 frames  fps=25  land=regolith_seas  dome=color
+[21:36:25] [Server thread/INFO]: [trace] thalven strikes player x1.55 = 188.2
+[21:36:25] [Server thread/INFO]: [SkyShots] q235 3456 thalven: thalven.marche, hp 270, target player 8.0
+[21:36:26] [Server thread/INFO]: [SkyShots] q235 3457 thalven: thalven.course, hp 270, target player 8.1
+[21:36:26] [Server thread/INFO]: [trace] thalven begins rappel at 7.8 from player phase 3
+[21:36:26] [Server thread/INFO]: [SkyShots] q235 3461 thalven: thalven.rappel, hp 270, target player 7.8
+[21:36:26] [Server thread/INFO]: [trace] thalven strikes player x0.30 = 36.4
+[21:36:27] [Server thread/INFO]: [trace] thalven begins remontee at 1.5 from player phase 3
+[21:36:27] [Server thread/INFO]: [SkyShots] q235 3493 thalven: thalven.remontee, hp 270, target player 1.5
+[21:36:28] [Server thread/INFO]: [trace] thalven begins onde at 10.5 from player phase 3
+[21:36:28] [Server thread/INFO]: [SkyShots] q235 3501 thalven: thalven.onde, hp 270, target player 10.5
+[21:36:29] [Render thread/INFO]: [SkyShots] q236 thalven_onde: thalven.onde 1.70 s, fire 0
+[21:36:29] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q236_thalven_onde.png  sky=0.706 ms/frame over 129 frames  fps=25  land=regolith_seas  dome=color
+[21:36:30] [Server thread/INFO]: [trace] thalven strikes player x1.35 = 163.9
+[21:36:31] [Server thread/INFO]: [trace] thalven begins charge at 15.9 from player phase 3
+[21:36:31] [Server thread/INFO]: [SkyShots] q235 3572 thalven: thalven.charge, hp 270, target player 15.9
+[21:36:32] [Server thread/INFO]: [trace] thalven strikes player x1.55 = 188.2
+[21:36:32] [Server thread/INFO]: [trace] thalven begins onde at 10.5 from player phase 3
+[21:36:32] [Server thread/INFO]: [SkyShots] q235 3593 thalven: thalven.onde, hp 270, target player 10.5
+[21:36:34] [Server thread/INFO]: [trace] thalven strikes player x1.35 = 163.9
+[21:36:35] [Render thread/INFO]: [SkyShots] q236 thalven_onde_2: thalven.onde 3.10 s, fire 0
+[21:36:35] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q236_thalven_onde_2.png  sky=0.738 ms/frame over 149 frames  fps=22  land=regolith_seas  dome=color
+[21:36:36] [Server thread/INFO]: [SkyShots] q235 3670 thalven: thalven.marche, hp 270, target player 14.2
+[21:36:36] [Server thread/INFO]: [SkyShots] q235 3671 thalven: thalven.course, hp 270, target player 14.1
+[21:36:36] [Server thread/INFO]: [trace] thalven begins bond at 12.7 from player phase 3
+[21:36:36] [Server thread/INFO]: [SkyShots] q235 3676 thalven: thalven.bond, hp 270, target player 12.7
+[21:36:38] [Server thread/INFO]: [trace] thalven strikes player x0.91 = 110.5
+[21:36:38] [Server thread/INFO]: [trace] thalven begins balayage at 2.8 from player phase 3
+[21:36:38] [Server thread/INFO]: [SkyShots] q235 3701 thalven: thalven.balayage, hp 270, target player 2.8
+[21:36:38] [Server thread/INFO]: [trace] thalven strikes player x1.00 = 121.4
+[21:36:38] [Server thread/INFO]: [SkyShots] q235 3711 wound: thalven -50920.0 by player
+[21:36:38] [Server thread/INFO]: [SkyShots] q235 3712 thalven: thalven.liberation, hp 0, target player 7.0
+[21:36:38] [Render thread/INFO]: [System] [CHAT] SkyTester has completed the challenge [Given Back to the Stars]
+[21:36:39] [Render thread/INFO]: [SkyShots] q235 thalven_liberation_0: magic 0, spells 0
+[21:36:39] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q235_thalven_liberation_0.png  sky=0.707 ms/frame over 98 frames  fps=24  land=regolith_seas  dome=color
+[21:36:40] [Render thread/INFO]: [System] [CHAT]  Thalven  My hand…
+[21:36:40] [Render thread/INFO]: [SkyShots] q235 thalven_liberation_1: magic 0, spells 0
+[21:36:40] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q235_thalven_liberation_1.png  sky=0.742 ms/frame over 26 frames  fps=22  land=regolith_seas  dome=color
+[21:36:42] [Render thread/INFO]: [SkyShots] q235 thalven_liberation_2: magic 0, spells 0
+[21:36:42] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q235_thalven_liberation_2.png  sky=0.776 ms/frame over 27 frames  fps=22  land=regolith_seas  dome=color
+[21:36:43] [Render thread/INFO]: [SkyShots] q235 thalven_liberation_3: magic 0, spells 0
+[21:36:43] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q235_thalven_liberation_3.png  sky=0.756 ms/frame over 22 frames  fps=23  land=regolith_seas  dome=color
+[21:36:43] [Render thread/INFO]: [SkyShots] q235 thalven_liberation_4: magic 0, spells 0
+[21:36:43] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q235_thalven_liberation_4.png  sky=0.763 ms/frame over 4 frames  fps=23  land=regolith_seas  dome=color
+[21:36:46] [Render thread/INFO]: [System] [CHAT]  Thalven  I can feel it again.
+[21:36:49] [Server thread/INFO]: [SkyShots] q236 freed: traveller voyageur.repos at (-599.5, 37.0, -1015.5), loot [1 crescent_spike, 1 crescent_spike, 1 crescent_spike, 1 crescent_spike, 1 crescent_spike, 25 crescent_crystal, 8 heliorite, 10 behemoth_ingot, 18 lunar_silver_ingot, 10 selenite_gem], xp orbs 932
+[21:36:49] [Server thread/INFO]: [SkyShots] q236 advancement true, stone Block{behemothmoon:veille_de_thalven}[facing=south,lit=false]
+[21:36:49] [Server thread/INFO]: [SkyShots] q235 3934 thalven_voyageur: voyageur.repos, hp 40, target -
+[21:36:51] [Render thread/INFO]: [SkyShots] q236 traveller's heading: server 181 / 181 / 181, client 180 / 165 / 180, tester at -179
+[21:36:51] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q236_voyageur.png  sky=0.789 ms/frame over 175 frames  fps=22  land=regolith_seas  dome=color
+[21:36:51] [Server thread/INFO]: [SkyShots] q236 talk: CONSUME, astrolabes 1
+[21:36:51] [Render thread/INFO]: [System] [CHAT]  Thalven  Here. This astrolabe always led me home.
+[21:36:54] [Server thread/INFO]: [SkyShots] q236 talk: CONSUME, astrolabes 1
+[21:36:54] [Render thread/INFO]: [System] [CHAT]  Thalven  We painted stars on our sails. Even down here, I could see them with my eyes closed.
+[21:36:56] [Server thread/INFO]: [SkyShots] q236 talk: CONSUME, astrolabes 1
+[21:36:56] [Render thread/INFO]: [System] [CHAT]  Thalven  The Lord of the Legions defeated me. I was so afraid of hurting my people that I let the stone close over me.
+[21:36:59] [Server thread/INFO]: [SkyShots] q236 talk: CONSUME, astrolabes 1
+[21:36:59] [Render thread/INFO]: [System] [CHAT]  Thalven  If you meet a Crescent scout, tell them I can still read the stars. They'll understand.
+[21:37:04] [Server thread/INFO]: [SkyShots] q236 astrolabe: {Foyer:-164651870433243L,Monde:"behemothmoon:behemoon"}, effects [effect.minecraft.resistance 21069, effect.minecraft.night_vision 1200, effect.minecraft.slow_falling 300]
+[21:37:06] [Render thread/INFO]: [SkyShots] q236 cap: Cap[kind=9, to=BlockPos{x=-600, y=37, z=-1019}, world=behemothmoon:behemoon]
+[21:37:06] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q236_astrolabe.png  sky=0.804 ms/frame over 330 frames  fps=22  land=regolith_seas  dome=color
+[21:37:12] [Render thread/INFO]: [SkyShots] q235 done
+[21:37:17] [Render thread/INFO]: [SkyShots] done

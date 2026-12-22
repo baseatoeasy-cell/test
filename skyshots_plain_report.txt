@@ -1,0 +1,234 @@
+land vale: closest at 672, 100, 640, heart at 763, 100, 731 (reach 128)
+land vale at 763, 78, 731, camera at y=86
+land regolith: closest at 0, 100, 0, heart at 0, 100, 0 (reach 192)
+land regolith at 0, 100, 0, camera at y=69
+land wastes: closest at -832, 100, -768, heart at -923, 100, -859 (reach 128)
+land wastes at -923, 102, -859, camera at y=114
+land sea: closest at -896, 100, -672, heart at -1117, 100, -487 (reach 128)
+land sea at -1117, 63, -487, camera at y=69
+shaders in use: false, dome: color
+scarlet site -922 102 -858, cave BlockPos{x=-915, y=17, z=-854}, sea BlockPos{x=-921, y=63, z=-609}
+scarlet plan: 135 steps
+teleported to -921 103 -845 ok=true
+q235 advancements loaded: 181, recipes 501
+q236 sanctuary: BlockPos{x=-600, y=89, z=-1016}, 359 blocks away, found in 4 ms
+q236 natural sanctuary at BlockPos{x=-600, y=89, z=-1016}: stone BlockPos{x=-600, y=36, z=-1016}, chests 2 (loot 2)
+shot plain_scarlet_q236_sanctuaire_surface.png  sky=0.930 ms/frame over 1811 frames  fps=21  land=regolith_seas  dome=color
+q236 asleep: thalven thalven.sommeil at (-599.5, 37.0, -1015.5), mode 1, hp 1000.0, light 11
+q235 1265 thalven: thalven.sommeil, hp 1000, target -
+shot plain_scarlet_q236_thalven_sommeil.png  sky=0.836 ms/frame over 202 frames  fps=30  land=regolith_seas  dome=color
+shot plain_scarlet_q236_thalven_sommeil_2.png  sky=0.748 ms/frame over 32 frames  fps=25  land=regolith_seas  dome=color
+q235 1307 thalven: thalven.eveil, hp 1000, target player 7.9
+q235 thalven_eveil: magic 0, spells 0
+shot plain_scarlet_q235_thalven_eveil.png  sky=0.793 ms/frame over 36 frames  fps=25  land=regolith_seas  dome=color
+q235 1344 thalven: thalven.marche, hp 1000, target player 14.6
+q235 1346 thalven: thalven.course, hp 1000, target player 14.3
+q235 1359 thalven: thalven.rappel, hp 1000, target player 11.2
+q235 1391 thalven: thalven.geodes, hp 1000, target player 6.8
+q236 thalven mode 2 phase 1 hp 1000/1000 clip thalven.geodes speed 0.00; tester at 6.8, drawn 1129
+q235 1433 thalven: thalven.garde, hp 1000, target player 3.2
+q235 1446 thalven: thalven.balayage, hp 1000, target player 3.2
+shot plain_scarlet_q236_thalven_p1_1.png  sky=0.728 ms/frame over 160 frames  fps=21  land=regolith_seas  dome=color
+q235 1460 thalven: thalven.faille, hp 1000, target player 6.2
+q236 thalven mode 2 phase 1 hp 1000/1000 clip thalven.faille speed 0.00; tester at 8.3, drawn 24
+q235 1486 thalven: thalven.marche, hp 1000, target player 8.6
+q235 1488 thalven: thalven.course, hp 1000, target player 8.5
+q235 1498 thalven: thalven.marche, hp 1000, target player 6.8
+q235 1500 thalven: thalven.balayage, hp 1000, target player 6.6
+q236 thalven mode 2 phase 1 hp 1000/1000 clip thalven.balayage speed 0.11; tester at 5.1, drawn 108
+q235 1514 thalven: thalven.bond, hp 1000, target player 6.1
+q235 1545 thalven: thalven.marche, hp 1000, target player 7.3
+q235 1547 thalven: thalven.course, hp 1000, target player 7.1
+q235 1549 thalven: thalven.marche, hp 1000, target player 6.7
+q236 thalven mode 2 phase 1 hp 1000/1000 clip thalven.marche speed 0.87; tester at 6.2, drawn 0
+q235 1562 thalven: thalven.remontee, hp 1000, target player 6.0
+q235 1583 thalven: thalven.egide, hp 1000, target player 8.9
+shot plain_scarlet_q236_thalven_p1_4.png  sky=0.783 ms/frame over 169 frames  fps=19  land=regolith_seas  dome=color
+q235 1609 thalven: thalven.marche, hp 1000, target player 8.9
+q235 1611 thalven: thalven.course, hp 1000, target player 8.9
+q236 thalven mode 2 phase 1 hp 1000/1000 clip thalven.course speed 3.49; tester at 8.9, drawn 0
+q235 1622 thalven: thalven.marche, hp 1000, target player 6.8
+q235 1623 thalven: thalven.balayage, hp 1000, target player 6.7
+q235 1643 thalven: thalven.marche, hp 1000, target player 8.9
+q235 1645 thalven: thalven.course, hp 1000, target player 8.6
+q235 1654 thalven: thalven.marche, hp 1000, target player 6.6
+q236 thalven mode 2 phase 1 hp 1000/1000 clip thalven.marche speed 1.54; tester at 6.4, drawn 0
+q235 1659 thalven: thalven.bond, hp 1000, target player 6.2
+q235 1684 thalven: thalven.faille, hp 1000, target player 9.1
+q236 thalven mode 2 phase 1 hp 1000/1000 clip thalven.faille speed 0.00; tester at 10.3, drawn 690
+q235 1710 thalven: thalven.marche, hp 1000, target player 11.1
+q235 1712 thalven: thalven.course, hp 1000, target player 10.9
+q235 1725 thalven: thalven.geodes, hp 1000, target player 7.1
+shot plain_scarlet_q236_thalven_p1_7.png  sky=0.768 ms/frame over 192 frames  fps=31  land=regolith_seas  dome=color
+q236 thalven mode 2 phase 1 hp 1000/1000 clip thalven.geodes speed 0.00; tester at 10.5, drawn 1269
+q235 1767 thalven: thalven.marche, hp 1000, target player 15.1
+q235 1769 thalven: thalven.course, hp 1000, target player 15.6
+q235 1775 thalven: thalven.resonance, hp 550, target player 8.8
+q235 thalven_phase_2: magic 0, spells 0
+shot plain_scarlet_q235_thalven_phase_2.png  sky=0.767 ms/frame over 71 frames  fps=33  land=regolith_seas  dome=color
+q235 1810 thalven: thalven.marche, hp 550, target player 17.7
+q235 1812 thalven: thalven.course, hp 550, target player 17.4
+q235 1820 thalven: thalven.croissant, hp 550, target player 15.2
+q235 1860 thalven: thalven.bond, hp 550, target player 10.8
+q236 thalven mode 2 phase 2 hp 550/1000 clip thalven.bond speed 0.00; tester at 10.8, drawn 0
+q235 1885 thalven: thalven.faille, hp 550, target player 6.4
+shot plain_scarlet_q236_thalven_p2_1.png  sky=0.727 ms/frame over 176 frames  fps=31  land=regolith_seas  dome=color
+q235 1911 thalven: thalven.marche, hp 550, target player 6.4
+q236 thalven mode 2 phase 2 hp 550/1000 clip thalven.marche speed 1.16; tester at 6.4, drawn 0
+q235 1924 thalven: thalven.balayage, hp 550, target player 6.1
+q235 1938 thalven: thalven.geodes, hp 550, target player 11.4
+q236 thalven mode 2 phase 2 hp 550/1000 clip thalven.geodes speed 0.00; tester at 16.0, drawn 1132
+q235 1976 thalven: thalven.bond, hp 550, target player 17.9
+q236 thalven mode 2 phase 2 hp 550/1000 clip thalven.bond speed 0.00; tester at 3.0, drawn 287
+q235 2007 thalven: thalven.garde, hp 550, target player 3.0
+q235 2017 thalven: thalven.faille, hp 550, target player 3.5
+q235 2037 thalven: thalven.balayage, hp 550, target player 6.6
+shot plain_scarlet_q236_thalven_p2_4.png  sky=0.767 ms/frame over 190 frames  fps=25  land=regolith_seas  dome=color
+q235 2057 thalven: thalven.marche, hp 550, target player 8.7
+q235 2059 thalven: thalven.course, hp 550, target player 8.7
+q236 thalven mode 2 phase 2 hp 550/1000 clip thalven.course speed 3.88; tester at 9.0, drawn 0
+q235 2067 thalven: thalven.rappel, hp 550, target player 7.9
+q235 2099 thalven: thalven.remontee, hp 550, target player 1.1
+q236 thalven mode 2 phase 2 hp 550/1000 clip thalven.remontee speed 0.00; tester at 2.9, drawn 0
+q235 2126 thalven: thalven.marche, hp 550, target player 12.1
+q235 2128 thalven: thalven.course, hp 550, target player 11.8
+q235 2138 thalven: thalven.geodes, hp 550, target player 9.1
+q236 thalven mode 2 phase 2 hp 550/1000 clip thalven.geodes speed 0.00; tester at 8.7, drawn 401
+q235 2176 thalven: thalven.croissant, hp 550, target player 7.1
+shot plain_scarlet_q236_thalven_p2_7.png  sky=0.728 ms/frame over 189 frames  fps=28  land=regolith_seas  dome=color
+q236 thalven mode 2 phase 2 hp 550/1000 clip thalven.croissant speed 0.00; tester at 10.7, drawn 236
+q235 2222 thalven: thalven.marche, hp 550, target player 11.7
+q235 2223 thalven: thalven.eclipse, hp 270, target player 8.9
+q235 thalven_phase_3: magic 0, spells 0
+shot plain_scarlet_q235_thalven_phase_3.png  sky=0.702 ms/frame over 71 frames  fps=31  land=regolith_seas  dome=color
+q235 2258 thalven: thalven.marche, hp 270, target player 15.3
+q235 2259 thalven: thalven.course, hp 270, target player 15.2
+q235 2263 thalven: thalven.bond, hp 270, target player 14.1
+q235 2288 thalven: thalven.faille, hp 270, target player 11.4
+q236 thalven mode 2 phase 3 hp 270/1000 clip thalven.faille speed 0.00; tester at 12.6, drawn 946
+q235 2308 thalven: thalven.rappel, hp 270, target player 12.6
+q235 2346 thalven: thalven.garde, hp 270, target player 1.8
+q235 2352 thalven: thalven.balayage, hp 270, target player 3.5
+shot plain_scarlet_q236_thalven_p3_1.png  sky=0.734 ms/frame over 168 frames  fps=28  land=regolith_seas  dome=color
+q236 thalven mode 2 phase 3 hp 270/1000 clip thalven.balayage speed 1.27; tester at 4.2, drawn 324
+q235 2366 thalven: thalven.constellation, hp 270, target player 6.0
+q235 2406 thalven: thalven.charge, hp 270, target player 19.9
+q236 thalven mode 2 phase 3 hp 270/1000 clip thalven.charge speed 0.00; tester at 19.9, drawn 1421
+q235 2433 thalven: thalven.marche, hp 270, target player 23.8
+q236 thalven mode 2 phase 3 hp 270/1000 clip thalven.marche speed 0.00; tester at 24.0, drawn 264
+q235 2488 thalven: thalven.bond, hp 270, target player 16.7
+shot plain_scarlet_q236_thalven_p3_4.png  sky=0.718 ms/frame over 217 frames  fps=22  land=regolith_seas  dome=color
+q236 thalven mode 2 phase 3 hp 270/1000 clip thalven.bond speed 19.36; tester at 5.7, drawn 398
+q235 2513 thalven: thalven.remontee, hp 270, target player 3.5
+q235 2534 thalven: thalven.onde, hp 270, target player 6.0
+q236 thalven mode 2 phase 3 hp 270/1000 clip thalven.onde speed 0.00; tester at 6.0, drawn 912
+q236 thalven mode 2 phase 3 hp 270/1000 clip thalven.onde speed 0.00; tester at 12.1, drawn 1358
+q235 2612 thalven: thalven.marche, hp 270, target player 12.1
+q235 2613 thalven: thalven.course, hp 270, target player 12.0
+q235 2617 thalven: thalven.bond, hp 270, target player 8.8
+q235 2642 thalven: thalven.remontee, hp 270, target player 3.5
+shot plain_scarlet_q236_thalven_p3_7.png  sky=0.773 ms/frame over 188 frames  fps=30  land=regolith_seas  dome=color
+q236 thalven mode 2 phase 3 hp 270/1000 clip thalven.remontee speed 8.67; tester at 9.0, drawn 264
+q235 2663 thalven: thalven.croissant, hp 270, target player 9.6
+q235 2670 thalven: thalven.balayage, hp 270, target player 6.9
+q236 thalven_balayage: thalven.balayage 0.50 s, fire 0
+shot plain_scarlet_q236_thalven_balayage.png  sky=0.798 ms/frame over 52 frames  fps=30  land=regolith_seas  dome=color
+q235 2683 thalven: thalven.charge, hp 270, target player 6.3
+q235 2710 thalven: thalven.marche, hp 270, target player 7.1
+q235 2719 thalven: thalven.faille, hp 270, target player 6.5
+q235 2737 thalven: thalven.remontee, hp 270, target player 7.0
+q236 thalven_remontee: thalven.remontee 0.60 s, fire 0
+shot plain_scarlet_q236_thalven_remontee.png  sky=0.743 ms/frame over 91 frames  fps=26  land=regolith_seas  dome=color
+q235 2757 thalven: thalven.constellation, hp 270, target player 7.6
+q235 2797 thalven: thalven.bond, hp 270, target player 11.1
+q235 2806 thalven: thalven.faille, hp 270, target player 9.0
+q236 thalven_faille: thalven.faille 0.80 s, fire 0
+shot plain_scarlet_q236_thalven_faille.png  sky=0.753 ms/frame over 87 frames  fps=27  land=regolith_seas  dome=color
+q235 2825 thalven: thalven.croissant, hp 270, target player 10.6
+q235 2871 thalven: thalven.marche, hp 270, target player 15.5
+q235 2872 thalven: thalven.course, hp 270, target player 15.3
+q235 2876 thalven: thalven.charge, hp 270, target player 14.2
+q235 2880 thalven: thalven.bond, hp 270, target player 10.0
+q236 thalven_bond: thalven.bond 1.05 s, fire 0
+shot plain_scarlet_q236_thalven_bond.png  sky=0.727 ms/frame over 110 frames  fps=27  land=regolith_seas  dome=color
+q235 2904 thalven: thalven.balayage, hp 270, target player 3.5
+q235 2918 thalven: thalven.faille, hp 270, target player 5.8
+q235 2944 thalven: thalven.marche, hp 270, target player 6.2
+q235 2951 thalven: thalven.balayage, hp 270, target player 5.8
+q235 2959 thalven: thalven.geodes, hp 270, target player 9.0
+q236 thalven_geodes: thalven.geodes 1.20 s, fire 0
+shot plain_scarlet_q236_thalven_geodes.png  sky=0.738 ms/frame over 116 frames  fps=29  land=regolith_seas  dome=color
+q235 2996 thalven: thalven.bond, hp 270, target player 14.0
+q235 3021 thalven: thalven.faille, hp 270, target player 2.9
+q235 3041 thalven: thalven.rappel, hp 270, target player 10.0
+q236 thalven_rappel: thalven.rappel 1.00 s, fire 0
+shot plain_scarlet_q236_thalven_rappel.png  sky=0.763 ms/frame over 101 frames  fps=28  land=regolith_seas  dome=color
+q235 3072 thalven: thalven.balayage, hp 270, target player 1.3
+q235 3092 thalven: thalven.marche, hp 270, target player 9.4
+q235 3093 thalven: thalven.course, hp 270, target player 9.6
+q235 3098 thalven: thalven.croissant, hp 270, target player 9.2
+q235 3118 thalven: thalven.egide, hp 270, target player 7.0
+q236 thalven_egide: thalven.egide 0.50 s, fire 0
+shot plain_scarlet_q236_thalven_egide.png  sky=0.713 ms/frame over 92 frames  fps=27  land=regolith_seas  dome=color
+q235 3137 thalven: thalven.onde, hp 270, target player 7.0
+q235 3186 thalven: thalven.croissant, hp 270, target player 9.0
+q236 thalven_croissant: thalven.croissant 0.85 s, fire 0
+shot plain_scarlet_q236_thalven_croissant.png  sky=0.705 ms/frame over 97 frames  fps=26  land=regolith_seas  dome=color
+q235 3225 thalven: thalven.faille, hp 270, target player 14.3
+q235 3245 thalven: thalven.bond, hp 270, target player 14.5
+q235 3261 thalven: thalven.croissant, hp 270, target player 9.0
+q236 thalven_croissant_2: thalven.croissant 1.50 s, fire 0
+shot plain_scarlet_q236_thalven_croissant_2.png  sky=0.743 ms/frame over 135 frames  fps=25  land=regolith_seas  dome=color
+q235 3306 thalven: thalven.marche, hp 270, target player 12.9
+q235 3307 thalven: thalven.course, hp 270, target player 12.8
+q235 3313 thalven: thalven.charge, hp 270, target player 11.2
+q235 3334 thalven: thalven.egide, hp 270, target player 3.3
+q235 3349 thalven: thalven.constellation, hp 270, target player 9.0
+q236 thalven_constellation: thalven.constellation 1.20 s, fire 0
+shot plain_scarlet_q236_thalven_constellation.png  sky=0.739 ms/frame over 105 frames  fps=25  land=regolith_seas  dome=color
+q235 3388 thalven: thalven.geodes, hp 270, target player 10.6
+q235 3426 thalven: thalven.croissant, hp 270, target player 14.7
+q235 3430 thalven: thalven.charge, hp 270, target player 10.0
+q236 thalven_charge: thalven.charge 0.65 s, fire 0
+shot plain_scarlet_q236_thalven_charge.png  sky=0.732 ms/frame over 97 frames  fps=25  land=regolith_seas  dome=color
+q235 3456 thalven: thalven.marche, hp 270, target player 8.0
+q235 3457 thalven: thalven.course, hp 270, target player 8.1
+q235 3461 thalven: thalven.rappel, hp 270, target player 7.8
+q235 3493 thalven: thalven.remontee, hp 270, target player 1.5
+q235 3501 thalven: thalven.onde, hp 270, target player 10.5
+q236 thalven_onde: thalven.onde 1.70 s, fire 0
+shot plain_scarlet_q236_thalven_onde.png  sky=0.706 ms/frame over 129 frames  fps=25  land=regolith_seas  dome=color
+q235 3572 thalven: thalven.charge, hp 270, target player 15.9
+q235 3593 thalven: thalven.onde, hp 270, target player 10.5
+q236 thalven_onde_2: thalven.onde 3.10 s, fire 0
+shot plain_scarlet_q236_thalven_onde_2.png  sky=0.738 ms/frame over 149 frames  fps=22  land=regolith_seas  dome=color
+q235 3670 thalven: thalven.marche, hp 270, target player 14.2
+q235 3671 thalven: thalven.course, hp 270, target player 14.1
+q235 3676 thalven: thalven.bond, hp 270, target player 12.7
+q235 3701 thalven: thalven.balayage, hp 270, target player 2.8
+q235 3711 wound: thalven -50920.0 by player
+q235 3712 thalven: thalven.liberation, hp 0, target player 7.0
+q235 thalven_liberation_0: magic 0, spells 0
+shot plain_scarlet_q235_thalven_liberation_0.png  sky=0.707 ms/frame over 98 frames  fps=24  land=regolith_seas  dome=color
+q235 thalven_liberation_1: magic 0, spells 0
+shot plain_scarlet_q235_thalven_liberation_1.png  sky=0.742 ms/frame over 26 frames  fps=22  land=regolith_seas  dome=color
+q235 thalven_liberation_2: magic 0, spells 0
+shot plain_scarlet_q235_thalven_liberation_2.png  sky=0.776 ms/frame over 27 frames  fps=22  land=regolith_seas  dome=color
+q235 thalven_liberation_3: magic 0, spells 0
+shot plain_scarlet_q235_thalven_liberation_3.png  sky=0.756 ms/frame over 22 frames  fps=23  land=regolith_seas  dome=color
+q235 thalven_liberation_4: magic 0, spells 0
+shot plain_scarlet_q235_thalven_liberation_4.png  sky=0.763 ms/frame over 4 frames  fps=23  land=regolith_seas  dome=color
+q236 freed: traveller voyageur.repos at (-599.5, 37.0, -1015.5), loot [1 crescent_spike, 1 crescent_spike, 1 crescent_spike, 1 crescent_spike, 1 crescent_spike, 25 crescent_crystal, 8 heliorite, 10 behemoth_ingot, 18 lunar_silver_ingot, 10 selenite_gem], xp orbs 932
+q236 advancement true, stone Block{behemothmoon:veille_de_thalven}[facing=south,lit=false]
+q235 3934 thalven_voyageur: voyageur.repos, hp 40, target -
+q236 traveller's heading: server 181 / 181 / 181, client 180 / 165 / 180, tester at -179
+shot plain_scarlet_q236_voyageur.png  sky=0.789 ms/frame over 175 frames  fps=22  land=regolith_seas  dome=color
+q236 talk: CONSUME, astrolabes 1
+q236 talk: CONSUME, astrolabes 1
+q236 talk: CONSUME, astrolabes 1
+q236 talk: CONSUME, astrolabes 1
+q236 astrolabe: {Foyer:-164651870433243L,Monde:"behemothmoon:behemoon"}, effects [effect.minecraft.resistance 21069, effect.minecraft.night_vision 1200, effect.minecraft.slow_falling 300]
+q236 cap: Cap[kind=9, to=BlockPos{x=-600, y=37, z=-1019}, world=behemothmoon:behemoon]
+shot plain_scarlet_q236_astrolabe.png  sky=0.804 ms/frame over 330 frames  fps=22  land=regolith_seas  dome=color
+q235 done
+done

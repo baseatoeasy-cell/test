@@ -1,0 +1,200 @@
+[21:35:48] [Server thread] [INFO] [trace] thalven strikes player x1.55 = 188.2
+[21:35:48] [Server thread] [INFO] [SkyShots] q235 2710 thalven: thalven.marche, hp 270, target player 7.1
+[21:35:49] [Server thread] [INFO] [trace] thalven begins faille at 6.5 from player phase 3
+[21:35:49] [Server thread] [INFO] [SkyShots] q235 2719 thalven: thalven.faille, hp 270, target player 6.5
+[21:35:49] [Server thread] [INFO] [trace] thalven strikes player x1.20 = 145.7
+[21:35:50] [Server thread] [INFO] [trace] thalven begins remontee at 7.0 from player phase 3
+[21:35:50] [Server thread] [INFO] [SkyShots] q235 2737 thalven: thalven.remontee, hp 270, target player 7.0
+[21:35:50] [Server thread] [INFO] [trace] thalven strikes player x1.15 = 139.7
+[21:35:50] [Render thread] [INFO] [SkyShots] q236 thalven_remontee: thalven.remontee 0.60 s, fire 0
+[21:35:50] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q236_thalven_remontee.png  sky=0.743 ms/frame over 91 frames  fps=26  land=regolith_seas  dome=color
+[21:35:51] [Server thread] [INFO] [trace] thalven begins constellation at 7.6 from player phase 3
+[21:35:51] [Server thread] [INFO] [SkyShots] q235 2757 thalven: thalven.constellation, hp 270, target player 7.6
+[21:35:52] [Server thread] [INFO] [trace] thalven strikes player x1.05 = 127.5
+[21:35:53] [Server thread] [INFO] [trace] thalven begins bond at 11.1 from player phase 3
+[21:35:53] [Server thread] [INFO] [SkyShots] q235 2797 thalven: thalven.bond, hp 270, target player 11.1
+[21:35:53] [Server thread] [INFO] [trace] thalven begins faille at 9.0 from player phase 3
+[21:35:53] [Server thread] [INFO] [SkyShots] q235 2806 thalven: thalven.faille, hp 270, target player 9.0
+[21:35:54] [Server thread] [INFO] [trace] thalven strikes player x1.20 = 145.7
+[21:35:54] [Render thread] [INFO] [SkyShots] q236 thalven_faille: thalven.faille 0.80 s, fire 0
+[21:35:54] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q236_thalven_faille.png  sky=0.753 ms/frame over 87 frames  fps=27  land=regolith_seas  dome=color
+[21:35:54] [Server thread] [INFO] [trace] thalven begins croissant at 10.6 from player phase 3
+[21:35:54] [Server thread] [INFO] [SkyShots] q235 2825 thalven: thalven.croissant, hp 270, target player 10.6
+[21:35:54] [Server thread] [INFO] [trace] thalven strikes player x0.95 = 115.4
+[21:35:56] [Server thread] [INFO] [SkyShots] q235 2871 thalven: thalven.marche, hp 270, target player 15.5
+[21:35:56] [Server thread] [INFO] [SkyShots] q235 2872 thalven: thalven.course, hp 270, target player 15.3
+[21:35:56] [Server thread] [INFO] [trace] thalven begins charge at 14.2 from player phase 3
+[21:35:56] [Server thread] [INFO] [SkyShots] q235 2876 thalven: thalven.charge, hp 270, target player 14.2
+[21:35:57] [Server thread] [INFO] [trace] thalven begins bond at 10.0 from player phase 3
+[21:35:57] [Server thread] [INFO] [SkyShots] q235 2880 thalven: thalven.bond, hp 270, target player 10.0
+[21:35:58] [Render thread] [INFO] [SkyShots] q236 thalven_bond: thalven.bond 1.05 s, fire 0
+[21:35:58] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q236_thalven_bond.png  sky=0.727 ms/frame over 110 frames  fps=27  land=regolith_seas  dome=color
+[21:35:58] [Server thread] [INFO] [trace] thalven strikes player x1.40 = 170.0
+[21:35:58] [Server thread] [INFO] [trace] thalven begins balayage at 3.5 from player phase 3
+[21:35:58] [Server thread] [INFO] [SkyShots] q235 2904 thalven: thalven.balayage, hp 270, target player 3.5
+[21:35:58] [Server thread] [INFO] [trace] thalven strikes player x1.00 = 121.4
+[21:35:59] [Server thread] [INFO] [trace] thalven begins faille at 5.8 from player phase 3
+[21:35:59] [Server thread] [INFO] [SkyShots] q235 2918 thalven: thalven.faille, hp 270, target player 5.8
+[21:35:59] [Server thread] [INFO] [trace] thalven strikes player x1.20 = 145.7
+[21:36:00] [Server thread] [INFO] [SkyShots] q235 2944 thalven: thalven.marche, hp 270, target player 6.2
+[21:36:00] [Server thread] [INFO] [trace] thalven begins balayage at 5.8 from player phase 3
+[21:36:00] [Server thread] [INFO] [SkyShots] q235 2951 thalven: thalven.balayage, hp 270, target player 5.8
+[21:36:01] [Server thread] [INFO] [trace] thalven begins geodes at 9.0 from player phase 3
+[21:36:01] [Server thread] [INFO] [SkyShots] q235 2959 thalven: thalven.geodes, hp 270, target player 9.0
+[21:36:02] [Server thread] [INFO] [trace] thalven strikes player x1.15 = 139.7
+[21:36:02] [Render thread] [INFO] [SkyShots] q236 thalven_geodes: thalven.geodes 1.20 s, fire 0
+[21:36:02] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q236_thalven_geodes.png  sky=0.738 ms/frame over 116 frames  fps=29  land=regolith_seas  dome=color
+[21:36:02] [Server thread] [INFO] [trace] thalven begins bond at 14.0 from player phase 3
+[21:36:02] [Server thread] [INFO] [SkyShots] q235 2996 thalven: thalven.bond, hp 270, target player 14.0
+[21:36:04] [Server thread] [INFO] [trace] thalven strikes player x0.91 = 110.5
+[21:36:04] [Server thread] [INFO] [trace] thalven begins faille at 2.9 from player phase 3
+[21:36:04] [Server thread] [INFO] [SkyShots] q235 3021 thalven: thalven.faille, hp 270, target player 2.9
+[21:36:04] [Server thread] [INFO] [trace] thalven strikes player x1.20 = 145.7
+[21:36:05] [Server thread] [INFO] [trace] thalven begins rappel at 10.0 from player phase 3
+[21:36:05] [Server thread] [INFO] [SkyShots] q235 3041 thalven: thalven.rappel, hp 270, target player 10.0
+[21:36:05] [Server thread] [INFO] [trace] thalven strikes player x0.30 = 36.4
+[21:36:06] [Render thread] [INFO] [SkyShots] q236 thalven_rappel: thalven.rappel 1.00 s, fire 0
+[21:36:06] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q236_thalven_rappel.png  sky=0.763 ms/frame over 101 frames  fps=28  land=regolith_seas  dome=color
+[21:36:06] [Server thread] [INFO] [trace] thalven begins balayage at 1.3 from player phase 3
+[21:36:06] [Server thread] [INFO] [SkyShots] q235 3072 thalven: thalven.balayage, hp 270, target player 1.3
+[21:36:07] [Server thread] [INFO] [trace] thalven strikes player x1.00 = 121.4
+[21:36:07] [Server thread] [INFO] [SkyShots] q235 3092 thalven: thalven.marche, hp 270, target player 9.4
+[21:36:07] [Server thread] [INFO] [SkyShots] q235 3093 thalven: thalven.course, hp 270, target player 9.6
+[21:36:08] [Server thread] [INFO] [trace] thalven begins croissant at 9.2 from player phase 3
+[21:36:08] [Server thread] [INFO] [SkyShots] q235 3098 thalven: thalven.croissant, hp 270, target player 9.2
+[21:36:08] [Server thread] [INFO] [trace] thalven strikes player x0.95 = 115.4
+[21:36:09] [Server thread] [INFO] [trace] thalven begins egide at 7.0 from player phase 3
+[21:36:09] [Server thread] [INFO] [SkyShots] q235 3118 thalven: thalven.egide, hp 270, target player 7.0
+[21:36:09] [Render thread] [INFO] [SkyShots] q236 thalven_egide: thalven.egide 0.50 s, fire 0
+[21:36:09] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q236_thalven_egide.png  sky=0.713 ms/frame over 92 frames  fps=27  land=regolith_seas  dome=color
+[21:36:10] [Server thread] [INFO] [trace] thalven begins onde at 7.0 from player phase 3
+[21:36:10] [Server thread] [INFO] [SkyShots] q235 3137 thalven: thalven.onde, hp 270, target player 7.0
+[21:36:10] [Render thread] [INFO] [System] [CHAT]  Thalven  Between the two golden lines! Hurry!
+[21:36:11] [Server thread] [INFO] [trace] thalven strikes player x1.35 = 163.9
+[21:36:12] [Server thread] [INFO] [trace] thalven begins croissant at 9.0 from player phase 3
+[21:36:12] [Server thread] [INFO] [SkyShots] q235 3186 thalven: thalven.croissant, hp 270, target player 9.0
+[21:36:12] [Server thread] [INFO] [trace] thalven strikes player x0.95 = 115.4
+[21:36:13] [Render thread] [INFO] [SkyShots] q236 thalven_croissant: thalven.croissant 0.85 s, fire 0
+[21:36:13] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q236_thalven_croissant.png  sky=0.705 ms/frame over 97 frames  fps=26  land=regolith_seas  dome=color
+[21:36:13] [Server thread] [INFO] [trace] thalven strikes player x0.95 = 115.4
+[21:36:14] [Server thread] [INFO] [trace] thalven begins faille at 14.3 from player phase 3
+[21:36:14] [Server thread] [INFO] [SkyShots] q235 3225 thalven: thalven.faille, hp 270, target player 14.3
+[21:36:15] [Server thread] [INFO] [trace] thalven strikes player x1.20 = 145.7
+[21:36:15] [Server thread] [INFO] [trace] thalven begins bond at 14.5 from player phase 3
+[21:36:15] [Server thread] [INFO] [SkyShots] q235 3245 thalven: thalven.bond, hp 270, target player 14.5
+[21:36:16] [Server thread] [INFO] [trace] thalven begins croissant at 9.0 from player phase 3
+[21:36:16] [Server thread] [INFO] [SkyShots] q235 3261 thalven: thalven.croissant, hp 270, target player 9.0
+[21:36:16] [Server thread] [INFO] [trace] thalven strikes player x0.95 = 115.4
+[21:36:17] [Server thread] [INFO] [trace] thalven strikes player x0.95 = 115.4
+[21:36:17] [Render thread] [INFO] [SkyShots] q236 thalven_croissant_2: thalven.croissant 1.50 s, fire 0
+[21:36:17] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q236_thalven_croissant_2.png  sky=0.743 ms/frame over 135 frames  fps=25  land=regolith_seas  dome=color
+[21:36:18] [Server thread] [INFO] [SkyShots] q235 3306 thalven: thalven.marche, hp 270, target player 12.9
+[21:36:18] [Server thread] [INFO] [SkyShots] q235 3307 thalven: thalven.course, hp 270, target player 12.8
+[21:36:18] [Server thread] [INFO] [trace] thalven begins charge at 11.2 from player phase 3
+[21:36:18] [Server thread] [INFO] [SkyShots] q235 3313 thalven: thalven.charge, hp 270, target player 11.2
+[21:36:19] [Server thread] [INFO] [trace] thalven strikes player x1.55 = 188.2
+[21:36:19] [Server thread] [INFO] [trace] thalven begins egide at 3.3 from player phase 3
+[21:36:19] [Server thread] [INFO] [SkyShots] q235 3334 thalven: thalven.egide, hp 270, target player 3.3
+[21:36:20] [Server thread] [INFO] [trace] thalven begins constellation at 9.0 from player phase 3
+[21:36:20] [Server thread] [INFO] [SkyShots] q235 3349 thalven: thalven.constellation, hp 270, target player 9.0
+[21:36:21] [Render thread] [INFO] [SkyShots] q236 thalven_constellation: thalven.constellation 1.20 s, fire 0
+[21:36:21] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q236_thalven_constellation.png  sky=0.739 ms/frame over 105 frames  fps=25  land=regolith_seas  dome=color
+[21:36:22] [Server thread] [INFO] [trace] thalven strikes player x1.05 = 127.5
+[21:36:22] [Server thread] [INFO] [trace] thalven begins geodes at 10.6 from player phase 3
+[21:36:22] [Server thread] [INFO] [SkyShots] q235 3388 thalven: thalven.geodes, hp 270, target player 10.6
+[21:36:23] [Server thread] [INFO] [trace] thalven strikes player x1.15 = 139.7
+[21:36:24] [Server thread] [INFO] [trace] thalven strikes player x1.15 = 139.7
+[21:36:24] [Server thread] [INFO] [trace] thalven strikes player x1.15 = 139.7
+[21:36:24] [Server thread] [INFO] [trace] thalven begins croissant at 14.7 from player phase 3
+[21:36:24] [Server thread] [INFO] [SkyShots] q235 3426 thalven: thalven.croissant, hp 270, target player 14.7
+[21:36:24] [Server thread] [INFO] [trace] thalven begins charge at 10.0 from player phase 3
+[21:36:24] [Server thread] [INFO] [SkyShots] q235 3430 thalven: thalven.charge, hp 270, target player 10.0
+[21:36:25] [Render thread] [INFO] [SkyShots] q236 thalven_charge: thalven.charge 0.65 s, fire 0
+[21:36:25] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q236_thalven_charge.png  sky=0.732 ms/frame over 97 frames  fps=25  land=regolith_seas  dome=color
+[21:36:25] [Server thread] [INFO] [trace] thalven strikes player x1.55 = 188.2
+[21:36:25] [Server thread] [INFO] [SkyShots] q235 3456 thalven: thalven.marche, hp 270, target player 8.0
+[21:36:26] [Server thread] [INFO] [SkyShots] q235 3457 thalven: thalven.course, hp 270, target player 8.1
+[21:36:26] [Server thread] [INFO] [trace] thalven begins rappel at 7.8 from player phase 3
+[21:36:26] [Server thread] [INFO] [SkyShots] q235 3461 thalven: thalven.rappel, hp 270, target player 7.8
+[21:36:26] [Server thread] [INFO] [trace] thalven strikes player x0.30 = 36.4
+[21:36:27] [Server thread] [INFO] [trace] thalven begins remontee at 1.5 from player phase 3
+[21:36:27] [Server thread] [INFO] [SkyShots] q235 3493 thalven: thalven.remontee, hp 270, target player 1.5
+[21:36:28] [Server thread] [INFO] [trace] thalven begins onde at 10.5 from player phase 3
+[21:36:28] [Server thread] [INFO] [SkyShots] q235 3501 thalven: thalven.onde, hp 270, target player 10.5
+[21:36:29] [Render thread] [INFO] [SkyShots] q236 thalven_onde: thalven.onde 1.70 s, fire 0
+[21:36:29] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q236_thalven_onde.png  sky=0.706 ms/frame over 129 frames  fps=25  land=regolith_seas  dome=color
+[21:36:30] [Server thread] [INFO] [trace] thalven strikes player x1.35 = 163.9
+[21:36:31] [Server thread] [INFO] [trace] thalven begins charge at 15.9 from player phase 3
+[21:36:31] [Server thread] [INFO] [SkyShots] q235 3572 thalven: thalven.charge, hp 270, target player 15.9
+[21:36:32] [Server thread] [INFO] [trace] thalven strikes player x1.55 = 188.2
+[21:36:32] [Server thread] [INFO] [trace] thalven begins onde at 10.5 from player phase 3
+[21:36:32] [Server thread] [INFO] [SkyShots] q235 3593 thalven: thalven.onde, hp 270, target player 10.5
+[21:36:34] [Server thread] [INFO] [trace] thalven strikes player x1.35 = 163.9
+[21:36:35] [Render thread] [INFO] [SkyShots] q236 thalven_onde_2: thalven.onde 3.10 s, fire 0
+[21:36:35] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q236_thalven_onde_2.png  sky=0.738 ms/frame over 149 frames  fps=22  land=regolith_seas  dome=color
+[21:36:36] [Server thread] [INFO] [SkyShots] q235 3670 thalven: thalven.marche, hp 270, target player 14.2
+[21:36:36] [Server thread] [INFO] [SkyShots] q235 3671 thalven: thalven.course, hp 270, target player 14.1
+[21:36:36] [Server thread] [INFO] [trace] thalven begins bond at 12.7 from player phase 3
+[21:36:36] [Server thread] [INFO] [SkyShots] q235 3676 thalven: thalven.bond, hp 270, target player 12.7
+[21:36:38] [Server thread] [INFO] [trace] thalven strikes player x0.91 = 110.5
+[21:36:38] [Server thread] [INFO] [trace] thalven begins balayage at 2.8 from player phase 3
+[21:36:38] [Server thread] [INFO] [SkyShots] q235 3701 thalven: thalven.balayage, hp 270, target player 2.8
+[21:36:38] [Server thread] [INFO] [trace] thalven strikes player x1.00 = 121.4
+[21:36:38] [Server thread] [INFO] [SkyShots] q235 3711 wound: thalven -50920.0 by player
+[21:36:38] [Server thread] [INFO] SkyTester has completed the challenge [Given Back to the Stars]
+[21:36:38] [Server thread] [INFO] [SkyShots] q235 3712 thalven: thalven.liberation, hp 0, target player 7.0
+[21:36:38] [Render thread] [INFO] [System] [CHAT] SkyTester has completed the challenge [Given Back to the Stars]
+[21:36:38] [Render thread] [INFO] Loaded 109 advancements
+[21:36:39] [Render thread] [INFO] [SkyShots] q235 thalven_liberation_0: magic 0, spells 0
+[21:36:39] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q235_thalven_liberation_0.png  sky=0.707 ms/frame over 98 frames  fps=24  land=regolith_seas  dome=color
+[21:36:40] [Render thread] [INFO] [System] [CHAT]  Thalven  My hand…
+[21:36:40] [Render thread] [INFO] [SkyShots] q235 thalven_liberation_1: magic 0, spells 0
+[21:36:40] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q235_thalven_liberation_1.png  sky=0.742 ms/frame over 26 frames  fps=22  land=regolith_seas  dome=color
+[21:36:42] [Render thread] [INFO] [SkyShots] q235 thalven_liberation_2: magic 0, spells 0
+[21:36:42] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q235_thalven_liberation_2.png  sky=0.776 ms/frame over 27 frames  fps=22  land=regolith_seas  dome=color
+[21:36:43] [Render thread] [INFO] [SkyShots] q235 thalven_liberation_3: magic 0, spells 0
+[21:36:43] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q235_thalven_liberation_3.png  sky=0.756 ms/frame over 22 frames  fps=23  land=regolith_seas  dome=color
+[21:36:43] [Render thread] [INFO] Behemoth Moon: creature model thalven_voyageur read (153 nodes, 1 meshes, 2 clips)
+[21:36:43] [Render thread] [INFO] [SkyShots] q235 thalven_liberation_4: magic 0, spells 0
+[21:36:43] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q235_thalven_liberation_4.png  sky=0.763 ms/frame over 4 frames  fps=23  land=regolith_seas  dome=color
+[21:36:46] [Render thread] [INFO] [System] [CHAT]  Thalven  I can feel it again.
+[21:36:49] [Server thread] [INFO] [SkyShots] q236 freed: traveller voyageur.repos at (-599.5, 37.0, -1015.5), loot [1 crescent_spike, 1 crescent_spike, 1 crescent_spike, 1 crescent_spike, 1 crescent_spike, 25 crescent_crystal, 8 heliorite, 10 behemoth_ingot, 18 lunar_silver_ingot, 10 selenite_gem], xp orbs 932
+[21:36:49] [Server thread] [INFO] [SkyShots] q236 advancement true, stone Block{behemothmoon:veille_de_thalven}[facing=south,lit=false]
+[21:36:49] [Server thread] [INFO] [SkyShots] q235 3934 thalven_voyageur: voyageur.repos, hp 40, target -
+[21:36:51] [Render thread] [INFO] [SkyShots] q236 traveller's heading: server 181 / 181 / 181, client 180 / 165 / 180, tester at -179
+[21:36:51] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q236_voyageur.png  sky=0.789 ms/frame over 175 frames  fps=22  land=regolith_seas  dome=color
+[21:36:51] [Server thread] [INFO] [SkyShots] q236 talk: CONSUME, astrolabes 1
+[21:36:51] [Render thread] [INFO] [System] [CHAT]  Thalven  Here. This astrolabe always led me home.
+[21:36:54] [Server thread] [INFO] [SkyShots] q236 talk: CONSUME, astrolabes 1
+[21:36:54] [Render thread] [INFO] [System] [CHAT]  Thalven  We painted stars on our sails. Even down here, I could see them with my eyes closed.
+[21:36:56] [Server thread] [INFO] [SkyShots] q236 talk: CONSUME, astrolabes 1
+[21:36:56] [Render thread] [INFO] [System] [CHAT]  Thalven  The Lord of the Legions defeated me. I was so afraid of hurting my people that I let the stone close over me.
+[21:36:59] [Server thread] [INFO] [SkyShots] q236 talk: CONSUME, astrolabes 1
+[21:36:59] [Render thread] [INFO] [System] [CHAT]  Thalven  If you meet a Crescent scout, tell them I can still read the stars. They'll understand.
+[21:37:04] [Server thread] [INFO] [SkyShots] q236 astrolabe: {Foyer:-164651870433243L,Monde:"behemothmoon:behemoon"}, effects [effect.minecraft.resistance 21069, effect.minecraft.night_vision 1200, effect.minecraft.slow_falling 300]
+[21:37:06] [Render thread] [INFO] [SkyShots] q236 cap: Cap[kind=9, to=BlockPos{x=-600, y=37, z=-1019}, world=behemothmoon:behemoon]
+[21:37:06] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q236_astrolabe.png  sky=0.804 ms/frame over 330 frames  fps=22  land=regolith_seas  dome=color
+[21:37:12] [Render thread] [INFO] [SkyShots] q235 done
+[21:37:17] [Render thread] [INFO] [SkyShots] done
+[21:37:17] [Render thread] [INFO] Stopping!
+[21:37:17] [Render thread] [INFO] JEI StartEventObserver received class net.minecraftforge.client.event.ClientPlayerNetworkEvent$LoggingOut
+[21:37:17] [Render thread] [INFO] JEI StartEventObserver transitioning state from JEI_STARTED to DISABLED
+[21:37:17] [Render thread] [INFO] Stopping JEI
+[21:37:17] [Render thread] [INFO] Sending Runtime Unavailable...
+[21:37:17] [Render thread] [INFO] Stopping JEI GUI
+[21:37:17] [Render thread] [INFO] Sending Runtime Unavailable took 2.747 ms
+[21:37:17] [Server thread] [INFO] SkyTester lost connection: Disconnected
+[21:37:17] [Server thread] [INFO] SkyTester left the game
+[21:37:17] [Server thread] [INFO] Stopping singleplayer server as player logged out
+[21:37:17] [Server thread] [INFO] Stopping server
+[21:37:17] [Server thread] [INFO] Saving players
+[21:37:17] [Server thread] [INFO] Saving worlds
+[21:37:18] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:overworld
+[21:37:18] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/behemothmoon:behemoon
+[21:37:19] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_end
+[21:37:19] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_nether
+[21:37:19] [Server thread] [INFO] ThreadedAnvilChunkStorage (skyshots_plain): All chunks are saved
+[21:37:19] [Server thread] [INFO] ThreadedAnvilChunkStorage (behemoon): All chunks are saved
+[21:37:19] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[21:37:19] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[21:37:19] [Server thread] [INFO] ThreadedAnvilChunkStorage: All dimensions are saved
