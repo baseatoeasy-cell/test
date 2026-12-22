@@ -2450,6 +2450,8 @@ public final class SkyShots {
             arms236(server, x, y, z, clear);
         } else if (part.equals("q236b")) {
             works236(server, x, y, z, clear);
+        } else if (part.equals("q236c")) {
+            lord236(server, x, y, z, clear);
         } else {
             varkhun235(server, x, y, z, clear);
         }
@@ -3034,6 +3036,135 @@ public final class SkyShots {
         STEPS.add(mc2 -> {
             server.executeBlocking(() -> command(server, String.format("fill %d %d %d %d %d %d minecraft:stone", x - 4, y - 2, z - 4, x + 4, y - 1, z + 4)));
             return 1;
+        });
+        clear.run();
+    }
+
+    /** One move asked of a boss, the tester set at a distance, seen from the side at a moment of the clip. */
+    private static void move236(MinecraftServer server, String id, double dist, double turn, double t, String shot) {
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                var d = (dev.behemothmoon.creature.Duel) q235[0];
+                if (d == null || d.isRemoved()) {
+                    return;
+                }
+                sp(server).setHealth(20);
+                view(server, d, dist, turn, 0.1, 2);
+                d.setTarget(sp(server));
+                d.begin(id);
+                if (!d.doing(id)) {
+                    log("q236 " + id + " was not begun");
+                }
+            });
+            return Math.max(1, (int) Math.round(t * 20) - 2);
+        });
+        STEPS.add(mc2 -> {
+            log("q236 " + shot + ": " + (q235c(0) == null ? "gone" : q235c(0).clip() + String.format(" %.2f s", q235c(0).clipTime())) + ", fire " + dev.behemothmoon.client.fx.FeuDuChef.drawn());
+            return shot(mc2, "scarlet_q236_" + shot);
+        });
+        STEPS.add(mc2 -> 50);
+    }
+
+    /** C. the Lord of the Legions: his stone empty, then not; his three forms; every great technique; his fall. */
+    private static void lord236(MinecraftServer server, int x, int y, int z, Runnable clear) {
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                fighter(server);
+                command(server, String.format("setblock %d %d %d behemothmoon:veille_du_chef[facing=south]", x, y - 1, z));
+                look(server, new Vec3(x + 4.5, y, z + 14.5), new Vec3(x + 0.5, y + 2, z + 0.5));
+            });
+            return 120;
+        });
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                var l = server.getLevel(Behemoon.LEVEL);
+                var box = new net.minecraft.world.phys.AABB(new BlockPos(x, y, z)).inflate(12);
+                log("q236 before the arms: " + l.getEntitiesOfClass(dev.behemothmoon.creature.ChefDesLegions.class, box).size() + " Lord on the stone");
+                for (String k : new String[]{"korvath", "ysmera"}) {
+                    command(server, "advancement grant " + sp(server).getScoreboardName() + " only behemothmoon:" + k);
+                }
+                log("q236 worthy now: " + dev.behemothmoon.block.VeilleBlock.worthy(sp(server)));
+            });
+            return 100;
+        });
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                var l = server.getLevel(Behemoon.LEVEL);
+                var all = l.getEntitiesOfClass(dev.behemothmoon.creature.ChefDesLegions.class, new net.minecraft.world.phys.AABB(new BlockPos(x, y, z)).inflate(12));
+                q235[0] = all.isEmpty() ? null : all.get(0);
+                log("q236 after the arms: " + all.size() + " Lord on the stone, " + (all.isEmpty() ? "" : all.get(0).clip() + ", mode " + all.get(0).mode()));
+                look(server, new Vec3(x + 3.5, y, z + 10.8), new Vec3(x + 0.5, y + 2.2, z + 0.5));
+            });
+            return 30;
+        });
+        STEPS.add(mc2 -> shot(mc2, "scarlet_q236_chef_veille"));
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> look(server, new Vec3(x + 2.5, y, z + 8.0), new Vec3(x + 0.5, y + 2.2, z + 0.5)));
+            return 1;
+        });
+        when("chef_defi", () -> at(0, "chef.defi", 1.2), 120);
+        STEPS.add(mc2 -> 60);
+        for (int ph = 0; ph < 3; ph++) {
+            final int pp = ph;
+            STEPS.add(mc2 -> {
+                server.executeBlocking(() -> {
+                    if (pp > 0) {
+                        q235c(0).setHealth(q235c(0).getMaxHealth() * (pp == 1 ? 0.55F : 0.36F));
+                    }
+                    view(server, q235c(0), 11, 20, 0.1, 2);
+                });
+                return 1;
+            });
+            if (ph > 0) {
+                when("chef_forme_" + (ph + 1), () -> at(0, pp == 1 ? "chef.fureur" : "chef.feu_noir", 1.2), 200);
+                STEPS.add(mc2 -> 40);
+            }
+            // left to himself for a while
+            for (int k = 0; k < 7; k++) {
+                final int kk = k;
+                STEPS.add(mc2 -> {
+                    view(server, q235c(0), kk % 3 == 0 ? 12 : kk % 3 == 1 ? 3.4 : 7, 25 * (kk % 5) - 50, 0.1, 2);
+                    return 24;
+                });
+                if (k % 3 == 1) {
+                    STEPS.add(mc2 -> shot(mc2, "scarlet_q236_chef_p" + (pp + 1) + "_" + kk));
+                }
+                STEPS.add(mc2 -> {
+                    server.executeBlocking(() -> log("q236 " + moves236(server.getLevel(Behemoon.LEVEL)) + String.format("tester at %.1f%s", q235c(0).distanceTo(sp(server)), sp(server).isPassenger() ? " (held)" : "")));
+                    return 18;
+                });
+            }
+        }
+        move236(server, "fendoir", 8, 30, 0.80, "chef_fendoir");
+        move236(server, "salve", 15, 35, 1.30, "chef_salve");
+        move236(server, "souffle", 10, 40, 1.50, "chef_souffle");
+        move236(server, "cendres", 7, 60, 1.48, "chef_cendres");
+        move236(server, "dragon", 13, 25, 1.60, "chef_dragon");
+        move236(server, "foudre", 16, 10, 0.60, "chef_foudre");
+        move236(server, "execution", 6, 50, 1.02, "chef_execution");
+        move236(server, "eclipse", 13, 15, 2.30, "chef_eclipse");
+        move236(server, "eclipse", 13, 15, 3.20, "chef_eclipse_ondes");
+        move236(server, "poigne", 2.6, 0, 1.0, "chef_poigne");
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerPlayer p = sp(server);
+                log("q236 after the grip: riding " + p.getVehicle());
+                view(server, q235c(0), 9, 30, 0.1, 2);
+                q235c(0).hurt(server.getLevel(Behemoon.LEVEL).damageSources().playerAttack(p), 100000);
+            });
+            return 1;
+        });
+        when("chef_mort", () -> q235c(0).deathTime > 62, 160);
+        STEPS.add(mc2 -> 70);
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                var l = server.getLevel(Behemoon.LEVEL);
+                var box = new net.minecraft.world.phys.AABB(new BlockPos(x, y, z)).inflate(45, 20, 45);
+                var ad = server.getAdvancements().getAdvancement(BehemothMoon.id("chef_des_legions"));
+                log("q236 lord's loot: " + l.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, box).stream().map(i -> i.getItem().toString()).toList() + ", advancement "
+                        + (ad == null ? "missing" : sp(server).getAdvancements().getOrStartProgress(ad).isDone()) + ", rank " + dev.behemothmoon.val.Causerie.faits(sp(server)).getInt("rang") + ", stone " + l.getBlockState(new BlockPos(x, y - 1, z)));
+            });
+            return 5;
         });
         clear.run();
     }
