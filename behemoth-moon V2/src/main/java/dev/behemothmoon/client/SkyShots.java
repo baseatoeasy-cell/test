@@ -2826,6 +2826,9 @@ public final class SkyShots {
                 for (int k = 0; k < 3; k++) {
                     t.append(String.format(" [%.1f %.1f %s]", q235c(k).getX() - x, q235c(k).getZ() - z, q235c(k).clip()));
                 }
+                var r = q235c(1);
+                t.append(" | rempart: target ").append(r.getTarget()).append(", busy ").append(r.busy()).append(", nav ").append(r.getNavigation().isDone()).append(' ').append(r.getNavigation().getPath() == null ? "-" : r.getNavigation().getPath().getNodeCount() + "/" + r.getNavigation().getPath().getNextNodeIndex())
+                        .append(", speed ").append(r.getSpeed()).append(' ').append(r.zza).append(", ground ").append(r.onGround()).append(", goals ").append(r.goalSelector.getRunningGoals().map(g -> g.getGoal().getClass().getSimpleName()).toList());
                 log(t.toString());
                 return ii == 11 ? shot(mc2, "scarlet_q235_ronde") : 50;
             });

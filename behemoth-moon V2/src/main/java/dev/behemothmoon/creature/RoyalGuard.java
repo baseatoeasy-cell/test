@@ -99,7 +99,8 @@ public final class RoyalGuard {
 
         @Override
         public boolean canUse() {
-            if (m.getTarget() != null || Math.floorMod(m.level().getGameTime() - m.getId(), 10L) != 0) {
+            if (m.getTarget() != null || Math.floorMod(m.level().getGameTime() - m.getId(), 10L) > 1) // (two ticks: goals are asked every other tick, 2.21's trap
+                     {
                 return false;
             }
             float range = LegionBrain.f(m.baseSpecies().behavior, "detect", 20.0F);

@@ -368,6 +368,9 @@ public final class ValArts {
             chief = null;
             if (!m.baseSpecies().behavior.has("golem")) {
                 chief = leader();
+                if (chief == null && walked.isEmpty()) {
+                    walked.addFirst(m.blockPosition().below()); // (it goes on from where it stands, and does not come back on it at once)
+                }
                 BlockPos to = chief == null ? following() : null;
                 if (chief == null && to == null && stone != null) {
                     walked.clear(); // the end of the line: back the other way

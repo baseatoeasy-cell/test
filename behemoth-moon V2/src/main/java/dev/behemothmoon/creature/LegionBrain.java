@@ -494,8 +494,10 @@ public final class LegionBrain {
             double d = m.distanceTo(t);
             boolean sees = m.getSensing().hasLineOfSight(t);
             // v2.35.0 - struck with a foe close by: the Éclaireuse rolls aside, where the ground is free
-            if (b.has("dodge") && m.getLastHurtByMob() != null
-                    && m.tickCount - m.getLastHurtByMobTimestamp() < 30 && d < f(b.getAsJsonObject("dodge"), "near", 4.0F)) {
+            // (or, half the time, as the foe's blow begins: a roll once the blow is over would serve no purpose)
+            if (b.has("dodge") && (m.getLastHurtByMob() != null && m.tickCount - m.getLastHurtByMobTimestamp() < 30
+                    || t instanceof BehemoonCreature c && c.getTarget() == m && c.busy() && c.clipTime() < 0.45F && m.getRandom().nextInt(10) == 0
+                    || t.swinging && t.swingTime < 3 && m.getRandom().nextInt(3) == 0) && d < f(b.getAsJsonObject("dodge"), "near", 4.0F)) {
                 JsonObject k = b.getAsJsonObject("dodge");
                 if (now >= ready.getOrDefault(k.get("clip").getAsString(), 0L)) {
                     float side = dodgeYaw(t, f(k.getAsJsonObject("lunge"), "distance", 2.75F));
