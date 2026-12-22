@@ -57,6 +57,9 @@ public final class Meubles {
     public static final RegistryObject<Block> HEAUME = add("trophee_korvath", net.minecraft.world.phys.shapes.Shapes.or(Block.box(2, 0, 2, 14, 5, 14), Block.box(3, 5, 3, 13, 16, 13)), 5, -1);
     public static final RegistryObject<Block> MASQUE = add("trophee_ysmera", net.minecraft.world.phys.shapes.Shapes.or(Block.box(2, 0, 2, 14, 5, 14), Block.box(4, 5, 4, 12, 16, 12)), 5, -1);
 
+    /** v2.36.0 - the dragon of the Lord's pauldron. */
+    public static final RegistryObject<Block> DRAGON = add("trophee_chef", net.minecraft.world.phys.shapes.Shapes.or(Block.box(2, 0, 2, 14, 5, 14), Block.box(2, 5, 1, 14, 16, 15)), 5, -1);
+
     public static final RegistryObject<BlockEntityType<Meuble>> MEUBLE = ENTITIES.register("meuble_des_anciens",
             () -> BlockEntityType.Builder.of(Meuble::new, ALL.values().stream().map(RegistryObject::get).toArray(Block[]::new)).build(null));
 

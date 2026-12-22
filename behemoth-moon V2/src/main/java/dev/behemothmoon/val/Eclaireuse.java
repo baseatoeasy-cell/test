@@ -66,13 +66,42 @@ public final class Eclaireuse {
 
     /** The river is looked at as soon as he speaks of the bridge, away from the game's own thread. */
     static void seek(GrandGardien g, ServerPlayer p) {
-        if (!(g.level() instanceof ServerLevel l) || SEEKING.containsKey(p.getUUID()) || stage(p) != RIEN || known(l, g.blockPosition()) != null) {
+        if (g.level() instanceof ServerLevel l && stage(p) == RIEN && known(l, g.blockPosition()) == null) {
+            seek(l, g.blockPosition(), p.getUUID());
+        }
+    }
+
+    /**
+     * First by the relief's own curve (depth, a hundred times cheaper than a column of the generator), then the few crossings
+     * it promises are measured for real.
+     */
+    private static void seek(ServerLevel l, BlockPos o, UUID who) {
+        if (SEEKING.containsKey(who)) {
             return;
         }
         var gen = l.getChunkSource().getGenerator();
         var state = l.getChunkSource().randomState();
-        int x = g.blockPosition().getX(), z = g.blockPosition().getZ();
-        SEEKING.put(p.getUUID(), CompletableFuture.supplyAsync(() -> PontDuVal.seek((a, b) -> gen.getBaseHeight(a, b, Heightmap.Types.OCEAN_FLOOR_WG, l, state), x, z, 48, 420, 5), Util.backgroundExecutor()));
+        var depth = state.router().depth();
+        SEEKING.put(who, CompletableFuture.supplyAsync(() -> {
+            PontDuVal.Ground curve = (a, b) -> (int) Math.round(64 + 128 * depth.compute(new net.minecraft.world.level.levelgen.DensityFunction.SinglePointContext(a, 64, b)));
+            PontDuVal.Ground real = (a, b) -> gen.getBaseHeight(a, b, Heightmap.Types.OCEAN_FLOOR_WG, l, state);
+            List<PontDuVal.Site> out = new java.util.ArrayList<>();
+            int tried = 0;
+            for (PontDuVal.Site s : PontDuVal.seek(curve, o.getX(), o.getZ(), 40, 420, 24)) {
+                BlockPos m = s.middle();
+                PontDuVal.Site r = null;
+                for (int[] d : new int[][]{{0, 0}, {6, 0}, {-6, 0}, {0, 6}, {0, -6}}) {
+                    r = r == null ? PontDuVal.cross(real, m.getX() + d[0], m.getZ() + d[1]) : r;
+                }
+                if (r != null) {
+                    out.add(r);
+                }
+                if (out.size() >= 3 || ++tried > 16) {
+                    break;
+                }
+            }
+            return out;
+        }, Util.backgroundExecutor()));
     }
 
     private static PontDuVal.Site known(ServerLevel l, BlockPos from) {
@@ -88,50 +117,89 @@ public final class Eclaireuse {
         return best;
     }
 
-    /** "Show me the way": the bridge chosen (built if there is none yet); false when no river of the Vale is near. */
+    /** "Show me the way": at once when a bridge is known, else as soon as the river has been found (tick, below). */
     static boolean accept(GrandGardien g, ServerPlayer p) {
-        if (!(g.level() instanceof ServerLevel l)) {
-            return false;
-        }
-        PontDuVal.Site site = known(l, g.blockPosition());
-        if (site == null) {
-            seek(g, p);
-            var f = SEEKING.remove(p.getUUID());
-            List<PontDuVal.Site> all = List.of();
-            try {
-                all = f == null ? all : f.get(12, java.util.concurrent.TimeUnit.SECONDS);
-            } catch (Exception e) {
-                BehemothMoon.LOGGER.warn("[Behemoon] no bridge found for the scout's quest: {}", e.toString());
-            }
-            PontDuVal.Ground live = PontDuVal.live(l);
-            for (PontDuVal.Site s : all) {
-                BlockPos m = s.middle();
-                for (int cx = m.getX() - 20 >> 4; cx <= m.getX() + 20 >> 4; cx++) {
-                    for (int cz = m.getZ() - 20 >> 4; cz <= m.getZ() + 20 >> 4; cz++) {
-                        l.getChunk(cx, cz);
-                    }
-                }
-                // (the true ground there, plants and trees aside)
-                PontDuVal.Site real = PontDuVal.cross(live, m.getX(), m.getZ());
-                if (real != null && PontDuVal.free(l, real)) {
-                    PontDuVal.build(l, real, live);
-                    PontDuVal.Ponts.of(l).add(real);
-                    site = real;
-                    break;
-                }
-            }
-        }
-        if (site == null) {
+        if (!(g.level() instanceof ServerLevel l) || !l.dimension().equals(dev.behemothmoon.world.Behemoon.LEVEL)) {
             return false;
         }
         CompoundTag f = Causerie.faits(p);
         f.putInt("eclaireuse", ALLER);
-        f.putLong("pont", site.middle().asLong());
         f.putLong("gardien", g.blockPosition().asLong());
         f.putString("monde", l.dimension().location().toString());
+        f.remove("pont");
+        PontDuVal.Site site = known(l, g.blockPosition());
+        if (site != null) {
+            go(p, site);
+        } else {
+            seek(l, g.blockPosition(), p.getUUID());
+        }
+        return true;
+    }
+
+    private static void go(ServerPlayer p, PontDuVal.Site site) {
+        Causerie.faits(p).putLong("pont", site.middle().asLong());
+        SEEKING.remove(p.getUUID());
+        CHOSEN.remove(p.getUUID());
         tell(p);
         BehemothMoon.LOGGER.info("[Behemoon] the scout's bridge for {}: {}", p.getScoreboardName(), site.middle());
-        return true;
+    }
+
+    /** The crossings still to be looked at in the world itself, for each player who waits for his way. */
+    private static final Map<UUID, java.util.ArrayDeque<PontDuVal.Site>> CHOSEN = new ConcurrentHashMap<>();
+
+    /** Waits for the river, then for its land, then builds: nothing of it stops the game. */
+    private static void find(ServerPlayer p, ServerLevel l) {
+        UUID id = p.getUUID();
+        BlockPos from = BlockPos.of(Causerie.faits(p).getLong("gardien"));
+        PontDuVal.Site site = known(l, from);
+        if (site != null) {
+            go(p, site);
+            return;
+        }
+        var left = CHOSEN.get(id);
+        if (left == null) {
+            seek(l, from, id);
+            var f = SEEKING.get(id);
+            if (!f.isDone()) {
+                return;
+            }
+            List<PontDuVal.Site> all = List.of();
+            try {
+                all = f.get();
+            } catch (Exception e) {
+                BehemothMoon.LOGGER.warn("[Behemoon] the scout's river: {}", e.toString());
+            }
+            CHOSEN.put(id, left = new java.util.ArrayDeque<>(all));
+        }
+        PontDuVal.Site s = left.peek();
+        if (s == null) {
+            // no river of the Vale around his garden
+            SEEKING.remove(id);
+            CHOSEN.remove(id);
+            Causerie.faits(p).putInt("eclaireuse", RIEN);
+            p.sendSystemMessage(Component.translatable("behemothmoon.gardien.loin.texte").withStyle(net.minecraft.ChatFormatting.ITALIC, net.minecraft.ChatFormatting.AQUA));
+            tell(p);
+            return;
+        }
+        BlockPos m = s.middle();
+        var at = new net.minecraft.world.level.ChunkPos(m);
+        l.getChunkSource().addRegionTicket(net.minecraft.server.level.TicketType.PORTAL, at, 3, m);
+        for (int cx = -2; cx <= 2; cx++) {
+            for (int cz = -2; cz <= 2; cz++) {
+                if (!l.hasChunk(at.x + cx, at.z + cz)) {
+                    return;
+                }
+            }
+        }
+        left.poll();
+        // (the true ground there, plants and trees aside)
+        PontDuVal.Ground live = PontDuVal.live(l);
+        PontDuVal.Site real = PontDuVal.cross(live, m.getX(), m.getZ());
+        if (real != null && PontDuVal.free(l, real)) {
+            PontDuVal.build(l, real, live);
+            PontDuVal.Ponts.of(l).add(real);
+            go(p, real);
+        }
     }
 
     // ------------------------------------------------------------------ what she leaves, and the end of it
@@ -195,7 +263,7 @@ public final class Eclaireuse {
 
     static void tell(ServerPlayer p) {
         CompoundTag f = Causerie.faits(p);
-        int s = f.getInt("eclaireuse");
+        int s = f.contains("pont") ? f.getInt("eclaireuse") : 0;
         Cap c = s == ALLER ? new Cap(1, BlockPos.of(f.getLong("pont")), f.getString("monde")) : s == RETOUR ? new Cap(2, BlockPos.of(f.getLong("gardien")), f.getString("monde")) : new Cap(0, BlockPos.ZERO, "");
         if (!c.equals(TOLD.put(p.getUUID(), c))) {
             BMNetwork.CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), c);
@@ -211,6 +279,7 @@ public final class Eclaireuse {
     public static void out(PlayerEvent.PlayerLoggedOutEvent e) {
         TOLD.remove(e.getEntity().getUUID());
         SEEKING.remove(e.getEntity().getUUID());
+        CHOSEN.remove(e.getEntity().getUUID());
     }
 
     @SubscribeEvent
@@ -225,6 +294,10 @@ public final class Eclaireuse {
             return;
         }
         ServerLevel l = p.serverLevel();
+        if (!f.contains("pont")) {
+            find(p, l);
+            return;
+        }
         BlockPos b = BlockPos.of(f.getLong("pont"));
         if (b.distSqr(p.blockPosition()) < 72 * 72 && l.areEntitiesLoaded(net.minecraft.world.level.ChunkPos.asLong(b)) && p.tickCount > 100
                 && l.getEntitiesOfClass(Tombee.class, new AABB(b).inflate(6)).isEmpty()) {

@@ -7171,6 +7171,191 @@
       }
     ]
   },
+  "creature.chef_des_legions.step": {
+    "subtitle": "subtitles.behemothmoon.creature.chef_des_legions.step",
+    "sounds": [
+      {
+        "name": "behemothmoon:chef/pas0",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "behemothmoon:chef/pas1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "behemothmoon:chef/pas2",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "behemothmoon:chef/pas3",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "creature.chef_des_legions.plaques": {
+    "subtitle": "subtitles.behemothmoon.creature.chef_des_legions.plaques",
+    "sounds": [
+      {
+        "name": "behemothmoon:chef/plaques0",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "behemothmoon:chef/plaques1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "behemothmoon:chef/plaques2",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "creature.chef_des_legions.pointe": {
+    "subtitle": "subtitles.behemothmoon.creature.chef_des_legions.pointe",
+    "sounds": [
+      {
+        "name": "behemothmoon:chef/pointe0",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "creature.chef_des_legions.lame": {
+    "subtitle": "subtitles.behemothmoon.creature.chef_des_legions.lame",
+    "sounds": [
+      {
+        "name": "behemothmoon:chef/lame0",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "creature.chef_des_legions.pierre": {
+    "subtitle": "subtitles.behemothmoon.creature.chef_des_legions.pierre",
+    "sounds": [
+      {
+        "name": "behemothmoon:chef/pierre0",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "creature.chef_des_legions.taille": {
+    "subtitle": "subtitles.behemothmoon.creature.chef_des_legions.taille",
+    "sounds": [
+      {
+        "name": "behemothmoon:chef/taille0",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "behemothmoon:chef/taille1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "behemothmoon:chef/taille2",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "behemothmoon:chef/taille3",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "creature.chef_des_legions.faille": {
+    "subtitle": "subtitles.behemothmoon.creature.chef_des_legions.faille",
+    "sounds": [
+      {
+        "name": "behemothmoon:chef/faille0",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "creature.chef_des_legions.salve": {
+    "subtitle": "subtitles.behemothmoon.creature.chef_des_legions.salve",
+    "sounds": [
+      {
+        "name": "behemothmoon:chef/salve",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "creature.chef_des_legions.foudre": {
+    "subtitle": "subtitles.behemothmoon.creature.chef_des_legions.foudre",
+    "sounds": [
+      {
+        "name": "behemothmoon:chef/foudre",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "creature.chef_des_legions.souffle": {
+    "subtitle": "subtitles.behemothmoon.creature.chef_des_legions.souffle",
+    "sounds": [
+      {
+        "name": "behemothmoon:chef/souffle",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "creature.chef_des_legions.dragon": {
+    "subtitle": "subtitles.behemothmoon.creature.chef_des_legions.dragon",
+    "sounds": [
+      {
+        "name": "behemothmoon:chef/dragon",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "creature.chef_des_legions.eruption": {
+    "subtitle": "subtitles.behemothmoon.creature.chef_des_legions.eruption",
+    "sounds": [
+      {
+        "name": "behemothmoon:chef/eruption0",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "creature.chef_des_legions.armement": {
+    "subtitle": "subtitles.behemothmoon.creature.chef_des_legions.armement",
+    "sounds": [
+      {
+        "name": "behemothmoon:chef/armement",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "creature.chef_des_legions.reception": {
+    "subtitle": "subtitles.behemothmoon.creature.chef_des_legions.reception",
+    "sounds": [
+      {
+        "name": "behemothmoon:chef/reception",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "creature.chef_des_legions.phase1": {
+    "subtitle": "subtitles.behemothmoon.creature.chef_des_legions.phase1",
+    "sounds": [
+      {
+        "name": "behemothmoon:chef/phase1",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "creature.chef_des_legions.phase2": {
+    "subtitle": "subtitles.behemothmoon.creature.chef_des_legions.phase2",
+    "sounds": [
+      {
+        "name": "behemothmoon:chef/phase2",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "creature.chef_des_legions.phase3": {
+    "subtitle": "subtitles.behemothmoon.creature.chef_des_legions.phase3",
+    "sounds": [
+      {
+        "name": "behemothmoon:chef/phase3",
+        "attenuation_distance": 40
+      }
+    ]
+  },
   "echo.clochette": {
     "subtitle": "subtitles.behemothmoon.echo.clochette",
     "sounds": [

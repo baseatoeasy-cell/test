@@ -108,7 +108,7 @@ def golem():
     write("golem_de_selenite", {
         "width": 1.65, "height": 3.41, "health": 1000, "speed": 0.28, "attack": 34, "armor": 30, "toughness": 16, "knockback_resistance": 1.0, "xp": [0, 0], "category": "creature",
         "idle": "repos", "walk": "marche", "walk_speed": 1.375, "run": "charge", "run_speed": 3.35, "death": "briser", "hurt": "choc",
-        "behavior": {"guard": True, "golem": True, "hide": 0.35, "mend": 0.01, "detect": 20, "leash": 32, "round": 12, "combat_idle": "repos",
+        "behavior": {"guard": True, "golem": True, "absorb": 0.35, "mend": 0.01, "detect": 20, "leash": 32, "round": 12, "combat_idle": "repos",
                      "attacks": [{"clip": "revers", "range": [0, 3.2], "weight": 4, "cooldown": 11, "hits": [{"t": 0.75, "dmg": 1.0, "reach": 2.65, "arc": 100, "launch": [0.74, 0.3]}]},
                                  {"clip": "soulever", "range": [0, 2.7], "weight": 3, "cooldown": 34, "hits": [{"t": 0.75, "dmg": 1.27, "reach": 2.1, "arc": 75, "launch": [0.42, 0.89]}]},
                                  {"clip": "fracas", "range": [0, 3.6], "weight": 2, "crowd": 5, "cooldown": 95, "lock": True, "shake": {"t": 1.3, "radius": 10, "strength": 1.6, "ticks": 10},

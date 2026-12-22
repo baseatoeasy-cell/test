@@ -324,6 +324,22 @@ public final class GlbPose {
         trs[node][2] += z;
     }
 
+    /** v2.36.0 - moves a node in the model's space, wherever its parents have turned (the Chief's freed dragon). */
+    public void carry(int node, org.joml.Vector3f by) {
+        for (int root : glb.roots) {
+            walk(root, null);
+        }
+        for (int i = 0; i < glb.nodes.size(); i++) {
+            for (int c : glb.nodes.get(i).children) {
+                if (c == node) {
+                    org.joml.Vector3f d = new Matrix4f(world[i]).invert().transformDirection(new org.joml.Vector3f(by));
+                    offset(node, d.x, d.y, d.z);
+                    return;
+                }
+            }
+        }
+    }
+
     /** World matrix of a node (after bake): anchors for effects (mouth, breath...). */
     public Matrix4f world(int node) {
         return world[node];

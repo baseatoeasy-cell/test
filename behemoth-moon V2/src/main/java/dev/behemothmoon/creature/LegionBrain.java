@@ -114,11 +114,11 @@ public final class LegionBrain {
      * what cannot be hurt, the two elders, and the wild beasts that threaten nobody (the Fauchecendres of its own lands included).
      */
     public static boolean prey(LivingEntity m, LivingEntity l) {
-        if (l instanceof net.minecraft.world.entity.decoration.ArmorStand || l.isInvulnerable() || legion(l) || l instanceof dev.behemothmoon.val.BehemoonElder) {
-            return false;
-        }
         if (l instanceof Player p) {
             return !p.isCreative() && !p.isSpectator();
+        }
+        if (l instanceof net.minecraft.world.entity.decoration.ArmorStand || l.isInvulnerable() || legion(l) || l instanceof dev.behemothmoon.val.BehemoonElder) {
+            return false;
         }
         if (RoyalGuard.friend(l) || l instanceof net.minecraft.world.entity.npc.AbstractVillager || l instanceof net.minecraft.world.entity.animal.AbstractGolem
                 || l instanceof dev.behemothmoon.entity.TravellerMob || l instanceof net.minecraft.world.entity.monster.Enemy) {

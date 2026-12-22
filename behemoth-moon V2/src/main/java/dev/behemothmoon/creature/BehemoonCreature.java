@@ -639,8 +639,8 @@ public class BehemoonCreature extends PathfinderMob {
         if (!level().isClientSide && ScarletFauna.intercept(this, source)) {
             return false;
         }
-        if (baseSpecies().behavior.has("hide") && !source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) {
-            amount *= 1.0F - LegionBrain.f(baseSpecies().behavior, "hide", 0.0F); // v2.36.0 - the golem: its stone turns part of every blow
+        if (baseSpecies().behavior.has("absorb") && !source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            amount *= 1.0F - LegionBrain.f(baseSpecies().behavior, "absorb", 0.0F); // v2.36.0 - the golem: its stone turns part of every blow
         }
         boolean hurt = super.hurt(source, amount);
         if (hurt && !level().isClientSide && isAlive()) {

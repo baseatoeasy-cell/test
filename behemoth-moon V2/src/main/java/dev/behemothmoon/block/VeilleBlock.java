@@ -180,6 +180,12 @@ public final class VeilleBlock extends BaseEntityBlock {
                     for (String c : g.getRemainingCriteria()) {
                         p.getAdvancements().award(a, c);
                     }
+                    // (the Vale hears of it: Protector for one arm of the Legion, Champion for its Lord)
+                    var f = dev.behemothmoon.val.Causerie.faits(p);
+                    int rank = advancement.equals("chef_des_legions") ? 3 : advancement.equals("korvath") || advancement.equals("ysmera") ? 2 : 0;
+                    if (f.getInt("rang") < rank) {
+                        f.putInt("rang", rank);
+                    }
                 }
             }
         }

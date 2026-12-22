@@ -1,0 +1,479 @@
+{
+ "kinds": {
+  "chef_des_legions": {
+   "step": [
+    "Des pas lourds approchent",
+    "Heavy steps draw near",
+    [
+     {
+      "name": "behemothmoon:chef/pas0",
+      "attenuation_distance": 40
+     },
+     {
+      "name": "behemothmoon:chef/pas1",
+      "attenuation_distance": 40
+     },
+     {
+      "name": "behemothmoon:chef/pas2",
+      "attenuation_distance": 40
+     },
+     {
+      "name": "behemothmoon:chef/pas3",
+      "attenuation_distance": 40
+     }
+    ]
+   ],
+   "plaques": [
+    "Une armure s'entrechoque",
+    "Armour clatters",
+    [
+     {
+      "name": "behemothmoon:chef/plaques0",
+      "attenuation_distance": 40
+     },
+     {
+      "name": "behemothmoon:chef/plaques1",
+      "attenuation_distance": 40
+     },
+     {
+      "name": "behemothmoon:chef/plaques2",
+      "attenuation_distance": 40
+     }
+    ]
+   ],
+   "pointe": [
+    "L'espadon du Chef frappe le sol",
+    "The Lord's greatsword strikes the ground",
+    [
+     {
+      "name": "behemothmoon:chef/pointe0",
+      "attenuation_distance": 40
+     }
+    ]
+   ],
+   "lame": [
+    "L'espadon du Chef se lève",
+    "The Lord's greatsword rises",
+    [
+     {
+      "name": "behemothmoon:chef/lame0",
+      "attenuation_distance": 40
+     }
+    ]
+   ],
+   "pierre": [
+    "L'espadon du Chef quitte la pierre",
+    "The Lord's greatsword leaves the stone",
+    [
+     {
+      "name": "behemothmoon:chef/pierre0",
+      "attenuation_distance": 40
+     }
+    ]
+   ],
+   "taille": [
+    "L'espadon du Chef fend l'air",
+    "The Lord's greatsword cuts the air",
+    [
+     {
+      "name": "behemothmoon:chef/taille0",
+      "attenuation_distance": 40
+     },
+     {
+      "name": "behemothmoon:chef/taille1",
+      "attenuation_distance": 40
+     },
+     {
+      "name": "behemothmoon:chef/taille2",
+      "attenuation_distance": 40
+     },
+     {
+      "name": "behemothmoon:chef/taille3",
+      "attenuation_distance": 40
+     }
+    ]
+   ],
+   "faille": [
+    "Le sol se fend",
+    "The ground splits",
+    [
+     {
+      "name": "behemothmoon:chef/faille0",
+      "attenuation_distance": 40
+     }
+    ]
+   ],
+   "salve": [
+    "Un croissant de feu part",
+    "A crescent of fire flies",
+    [
+     {
+      "name": "behemothmoon:chef/salve",
+      "attenuation_distance": 40
+     }
+    ]
+   ],
+   "foudre": [
+    "Le Chef des Légions fond du ciel",
+    "The Lord of the Legions falls from the sky",
+    [
+     {
+      "name": "behemothmoon:chef/foudre",
+      "attenuation_distance": 40
+     }
+    ]
+   ],
+   "souffle": [
+    "Un souffle de dragon",
+    "A dragon's breath",
+    [
+     {
+      "name": "behemothmoon:chef/souffle",
+      "attenuation_distance": 40
+     }
+    ]
+   ],
+   "dragon": [
+    "Le dragon de l'épaulière gronde",
+    "The dragon of the pauldron growls",
+    [
+     {
+      "name": "behemothmoon:chef/dragon",
+      "attenuation_distance": 40
+     }
+    ]
+   ],
+   "eruption": [
+    "Le feu jaillit du sol",
+    "Fire bursts from the ground",
+    [
+     {
+      "name": "behemothmoon:chef/eruption0",
+      "attenuation_distance": 40
+     }
+    ]
+   ],
+   "armement": [
+    "Le Chef des Légions s'arme",
+    "The Lord of the Legions gathers himself",
+    [
+     {
+      "name": "behemothmoon:chef/armement",
+      "attenuation_distance": 40
+     }
+    ]
+   ],
+   "reception": [
+    "Le Chef des Légions retombe",
+    "The Lord of the Legions lands",
+    [
+     {
+      "name": "behemothmoon:chef/reception",
+      "attenuation_distance": 40
+     }
+    ]
+   ],
+   "phase1": [
+    "Le Chef des Légions relève le défi",
+    "The Lord of the Legions takes the challenge",
+    [
+     {
+      "name": "behemothmoon:chef/phase1",
+      "attenuation_distance": 40
+     }
+    ]
+   ],
+   "phase2": [
+    "Le feu écarlate monte",
+    "The scarlet fire rises",
+    [
+     {
+      "name": "behemothmoon:chef/phase2",
+      "attenuation_distance": 40
+     }
+    ]
+   ],
+   "phase3": [
+    "Le feu noir monte",
+    "The black fire rises",
+    [
+     {
+      "name": "behemothmoon:chef/phase3",
+      "attenuation_distance": 40
+     }
+    ]
+   ]
+  }
+ },
+ "clips": {
+  "chef_des_legions": {
+   "chef.taille": [
+    [
+     0.06,
+     "lame"
+    ],
+    [
+     0.32,
+     "taille"
+    ]
+   ],
+   "chef.revers": [
+    [
+     0.16,
+     "taille"
+    ]
+   ],
+   "chef.tournante": [
+    [
+     0.16,
+     "taille"
+    ],
+    [
+     0.34,
+     "taille"
+    ]
+   ],
+   "chef.fendoir": [
+    [
+     0.12,
+     "lame"
+    ],
+    [
+     0.48,
+     "taille"
+    ],
+    [
+     0.62,
+     "faille"
+    ]
+   ],
+   "chef.crochet": [
+    [
+     0.24,
+     "taille"
+    ]
+   ],
+   "chef.plongeon": [
+    [
+     0.12,
+     "armement"
+    ],
+    [
+     0.72,
+     "taille"
+    ],
+    [
+     0.92,
+     "faille"
+    ]
+   ],
+   "chef.croisee": [
+    [
+     0.22,
+     "taille"
+    ],
+    [
+     0.5,
+     "taille"
+    ]
+   ],
+   "chef.bondissante": [
+    [
+     0.3,
+     "taille"
+    ],
+    [
+     0.66,
+     "reception"
+    ]
+   ],
+   "chef.salve_infernale": [
+    [
+     0.05,
+     "armement"
+    ],
+    [
+     0.46,
+     "salve"
+    ],
+    [
+     0.98,
+     "salve"
+    ],
+    [
+     1.46,
+     "salve"
+    ],
+    [
+     2.08,
+     "faille"
+    ]
+   ],
+   "chef.foudre": [
+    [
+     0.05,
+     "armement"
+    ],
+    [
+     0.42,
+     "foudre"
+    ],
+    [
+     0.68,
+     "faille"
+    ]
+   ],
+   "chef.souffle": [
+    [
+     0.1,
+     "dragon"
+    ],
+    [
+     0.55,
+     "souffle"
+    ]
+   ],
+   "chef.contre": [
+    [
+     0.08,
+     "lame"
+    ],
+    [
+     0.8,
+     "taille"
+    ]
+   ],
+   "chef.poigne": [
+    [
+     0.1,
+     "plaques"
+    ],
+    [
+     1.62,
+     "taille"
+    ]
+   ],
+   "chef.appel": [
+    [
+     0.1,
+     "lame"
+    ],
+    [
+     1.15,
+     "phase1"
+    ]
+   ],
+   "chef.cendres": [
+    [
+     0.18,
+     "taille"
+    ],
+    [
+     0.64,
+     "taille"
+    ],
+    [
+     1.32,
+     "eruption"
+    ]
+   ],
+   "chef.dragon": [
+    [
+     0.2,
+     "dragon"
+    ],
+    [
+     1.92,
+     "eruption"
+    ]
+   ],
+   "chef.execution": [
+    [
+     0.1,
+     "lame"
+    ],
+    [
+     1.0,
+     "taille"
+    ],
+    [
+     1.16,
+     "faille"
+    ]
+   ],
+   "chef.eclipse": [
+    [
+     0.3,
+     "phase2"
+    ],
+    [
+     2.72,
+     "eruption"
+    ],
+    [
+     3.06,
+     "eruption"
+    ],
+    [
+     3.34,
+     "eruption"
+    ]
+   ],
+   "chef.defi": [
+    [
+     0.1,
+     "phase1"
+    ]
+   ],
+   "chef.fureur": [
+    [
+     0.1,
+     "phase2"
+    ]
+   ],
+   "chef.feu_noir": [
+    [
+     0.1,
+     "phase3"
+    ]
+   ],
+   "chef.marche": [
+    [
+     0.05,
+     "step"
+    ],
+    [
+     1.05,
+     "step"
+    ]
+   ],
+   "chef.course": [
+    [
+     0.08,
+     "step"
+    ],
+    [
+     0.46,
+     "step"
+    ]
+   ],
+   "chef.mort": [
+    [
+     0.05,
+     "lame"
+    ],
+    [
+     1.0,
+     "pointe"
+    ],
+    [
+     1.95,
+     "reception"
+    ]
+   ]
+  }
+ },
+ "interval": {
+  "chef_des_legions": 0
+ }
+}

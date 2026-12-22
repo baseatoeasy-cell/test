@@ -136,6 +136,12 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
                 }
             }
         }
+        if (entity instanceof dev.behemothmoon.creature.ChefDesLegions c && st.bones.get("dragon") != null) {
+            var by = dev.behemothmoon.client.fx.FeuDuChef.dragon(c, partialTick);
+            if (by != null) {
+                pose.carry(st.bones.get("dragon"), by);
+            }
+        }
         pose.bake();
         dev.behemothmoon.creature.Arena.home(entity, pose, partialTick); // (Korvath's hammer follows the one it was thrown at)
 
@@ -172,8 +178,14 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
             float cut = species.behavior.get("dissolve").getAsFloat();
             growK *= Mth.clamp((left - cut + 0.3F) / 0.3F, 0.001F, 1.0F);
         }
+        if (entity instanceof dev.behemothmoon.creature.OmbreDuBras o) {
+            // v2.36.0 - a shade: it rises out of the fire, dark and red, and falls back into it
+            float age = o.tickCount + partialTick, life = o.weaver() ? dev.behemothmoon.creature.OmbreDuBras.LIFE_Y : dev.behemothmoon.creature.OmbreDuBras.LIFE_K;
+            growK *= Mth.clamp(Math.min(age / 8.0F, (life - age) / 8.0F), 0.001F, 1.0F);
+            light = 0;
+        }
         poseStack.scale(growK, growK, growK);
-        int overlay = LivingEntityRenderer.getOverlayCoords(entity, 0.0F);
+        int overlay = entity instanceof dev.behemothmoon.creature.OmbreDuBras ? net.minecraft.client.renderer.texture.OverlayTexture.pack(0.0F, true) : LivingEntityRenderer.getOverlayCoords(entity, 0.0F);
         // v2.25.1 - parts hidden by the creature's state (the Gecko's dropped tail)
         java.util.Set<String> hidden = java.util.Collections.emptySet();
         if (species.behavior.has("hide") && entity.state() != 0) {
@@ -185,6 +197,9 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
             }
         }
         draw(model, pose, poseStack, buffers, light, overlay, hidden);
+        if (entity instanceof dev.behemothmoon.ysmera.Ysmera y && y.cocoon()) {
+            dev.behemothmoon.client.fx.SangCocon.draw(poseStack, buffers, now, light);
+        }
         // v2.35.0 - models that play along with it (the golem's selenite light, the blocks it is built of)
         if (species.behavior.has("overlay")) {
             for (var e : species.behavior.getAsJsonArray("overlay")) {

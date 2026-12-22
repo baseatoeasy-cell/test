@@ -22,7 +22,7 @@
   "behavior": {
     "guard": true,
     "golem": true,
-    "hide": 0.35,
+    "absorb": 0.35,
     "mend": 0.01,
     "detect": 20,
     "leash": 32,
