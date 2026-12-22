@@ -244,7 +244,8 @@ public final class EclipseDeThalven {
             switch (s.kind) {
                 case Thalven.SIGNE_GEODE -> geode(g, s.where.get(0), q, now);
                 case Thalven.SIGNE_FIL -> {
-                    if (mc.level.getEntity(s.who) instanceof Thalven t && !s.whom.isEmpty() && mc.level.getEntity(s.whom.get(0)) instanceof Entity on) {
+                    Entity on = s.whom.isEmpty() ? null : mc.level.getEntity(s.whom.get(0));
+                    if (on != null && mc.level.getEntity(s.who) instanceof Thalven t) {
                         fils(g, t, on, partial, q, now);
                     }
                 }
