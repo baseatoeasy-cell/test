@@ -27,7 +27,7 @@ while kill -0 "$PID" 2>/dev/null; do
       grep -hE -A45 "Encountered an unexpected exception|Reported exception|This crash report has been saved" "$L" | head -90
       pkill -f "portablemc" ; pkill -f "java.*-Dbehemothmoon.skyshots" ; break
     fi
-    if [ $((SECONDS - ${LAST:=$SECONDS})) -gt 150 ] && [ "$N" -eq "${LASTN:-0}" ]; then
+    if [ $((SECONDS - ${LAST:=$SECONDS})) -gt 150 ] && [ "$N" -gt 0 ] && [ "$N" -eq "${LASTN:-0}" ]; then
       echo "!!! nothing new for 150 s: the threads"
       P=$(pgrep -f "java.*-Dbehemothmoon.skyshots" | tail -1); jstack "$P" 2>/dev/null | grep -A28 "Render thread\|Server thread" | head -80; tail -25 "$L"
       pkill -f "portablemc" ; pkill -f "java.*-Dbehemothmoon.skyshots" ; break
