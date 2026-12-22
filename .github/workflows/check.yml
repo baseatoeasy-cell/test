@@ -8,8 +8,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ref: [c8ce441, addons]
-        n: [1, 2]
+        ref: [c8ce441c1b730314bade2e0a815feb5bac329e88]
+        n: [1, 2, 3]
     steps:
       - uses: actions/checkout@v4
         with:
