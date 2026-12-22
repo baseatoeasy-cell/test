@@ -1,0 +1,328 @@
+land vale: closest at 672, 100, 640, heart at 763, 100, 731 (reach 128)
+land vale at 763, 74, 731, camera at y=85
+land regolith: closest at 0, 100, 0, heart at 0, 100, 0 (reach 192)
+land regolith at 0, 100, 0, camera at y=69
+land wastes: closest at -832, 100, -768, heart at -923, 100, -859 (reach 128)
+land wastes at -923, 102, -859, camera at y=114
+land sea: closest at -896, 100, -672, heart at -1117, 100, -487 (reach 128)
+land sea at -1117, 63, -487, camera at y=69
+shaders in use: false, dome: color
+scarlet site -922 102 -858, cave BlockPos{x=-922, y=-6, z=-858}, sea BlockPos{x=-945, y=63, z=-623}
+scarlet plan: 100 steps
+teleported to -921 103 -845 ok=true
+q235 advancements loaded: 179, recipes 493
+q236 asleep: chef_des_legions chef.garde at BlockPos{x=-936, y=102, z=-858}
+q236 asleep: korvath korvath.agenouille at BlockPos{x=-922, y=102, z=-858}
+q236 asleep: ysmera ysmera.veille at BlockPos{x=-908, y=102, z=-858}, cocoon true
+q235 456 korvath: korvath.agenouille, hp 1000, target -
+q235 456 ysmera: ysmera.veille, hp 900, target -
+shot plain_scarlet_q236_korvath_veille.png  sky=2.956 ms/frame over 143 frames  fps=9  land=scarlet_wastes  dome=color
+shot plain_scarlet_q236_ysmera_cocon.png  sky=0.876 ms/frame over 23 frames  fps=9  land=scarlet_wastes  dome=color
+q235 556 korvath: korvath.releve, hp 1000, target player 7.8
+q235 korvath_releve: magic 0, spells 0
+shot plain_scarlet_q235_korvath_releve.png  sky=0.912 ms/frame over 18 frames  fps=10  land=scarlet_wastes  dome=color
+q235 602 korvath: korvath.defi, hp 1000, target player 7.8
+q235 korvath_defi: magic 0, spells 0
+shot plain_scarlet_q235_korvath_defi.png  sky=0.847 ms/frame over 53 frames  fps=23  land=scarlet_wastes  dome=color
+q236 korvath mode 2 phase 0 hp 980/1000 clip korvath.defi speed 0.00; 
+q235 673 korvath_i: korvath.marche, hp 980, target player 11.0
+q235 675 korvath_i: korvath.course, hp 980, target player 10.6
+q235 688 korvath_i: korvath.epaule, hp 980, target player 6.5
+q236 korvath mode 2 phase 1 hp 980/1000 clip korvath.epaule speed 2.35; tester at 6.4
+q235 700 korvath_i: korvath.remontee, hp 980, target player 1.9
+q235 713 korvath_i: korvath.fracas, hp 980, target player 3.2
+shot plain_scarlet_q236_korvath_p0_1.png  sky=0.776 ms/frame over 80 frames  fps=10  land=scarlet_wastes  dome=color
+q236 korvath mode 2 phase 1 hp 980/1000 clip korvath.fracas speed 0.00; tester at 11.7
+q235 743 korvath_i: korvath.marche, hp 980, target player 11.7
+q235 745 korvath_i: korvath.course, hp 980, target player 11.8
+q235 759 korvath_i: korvath.lancer, hp 980, target player 9.1
+q235 786 korvath_i: korvath.plongeon, hp 980, target player 5.9
+q236 korvath mode 2 phase 1 hp 980/1000 clip korvath.plongeon speed 0.00; tester at 5.9
+q235 810 korvath_i: korvath.epaule, hp 980, target player 11.0
+q235 830 korvath_i: korvath.remontee, hp 980, target player 2.3
+shot plain_scarlet_q236_korvath_p0_3.png  sky=0.722 ms/frame over 83 frames  fps=14  land=scarlet_wastes  dome=color
+q236 korvath mode 2 phase 1 hp 980/1000 clip korvath.remontee speed 0.00; tester at 18.6
+q235 849 korvath_i: korvath.marche, hp 980, target player 21.9
+q235 851 korvath_i: korvath.course, hp 980, target player 22.3
+q235 861 korvath_i: korvath.garde, hp 980, target player 3.0
+q235 862 korvath_i: korvath.taille, hp 980, target player 2.9
+q235 876 korvath_i: korvath.fracas, hp 980, target player 4.3
+q236 korvath mode 2 phase 1 hp 980/1000 clip korvath.fracas speed 0.00; tester at 5.0
+q235 900 korvath_i: korvath.plongeon, hp 980, target player 10.7
+q235 932 korvath_i: korvath.garde, hp 980, target player 6.5
+shot plain_scarlet_q236_korvath_p0_5.png  sky=0.732 ms/frame over 87 frames  fps=19  land=scarlet_wastes  dome=color
+q235 941 wound: korvath -8.3 by fall
+q236 korvath mode 2 phase 1 hp 972/1000 clip korvath.garde speed 0.00; tester at 15.4
+q235 945 korvath_i: korvath.coup_de_pied, hp 972, target player 15.4
+q235 956 korvath_i: korvath.taille, hp 972, target player 15.4
+q235 976 korvath_i: korvath.marche, hp 972, target player 11.0
+q235 978 korvath_i: korvath.course, hp 972, target player 10.6
+q235 987 korvath_i: korvath.marche, hp 972, target player 8.4
+q236 korvath mode 2 phase 1 hp 972/1000 clip korvath.marche speed 3.07; tester at 8.4
+q235 989 korvath_i: korvath.course, hp 972, target player 8.0
+q235 992 korvath_i: korvath.epaule, hp 972, target player 7.1
+q235 1004 korvath_i: korvath.remontee, hp 972, target player 2.5
+q235 1017 korvath_i: korvath.fracas, hp 972, target player 4.9
+shot plain_scarlet_q236_korvath_p0_7.png  sky=0.692 ms/frame over 102 frames  fps=19  land=scarlet_wastes  dome=color
+q236 korvath mode 2 phase 1 hp 972/1000 clip korvath.fracas speed 0.00; tester at 3.3
+q235 1041 korvath_i: korvath.contre, hp 972, target player 3.3
+q235 1048 wound: titan_de_korvath -11.0 by fall
+q235 1052 wound: titan_de_korvath -12.0 by fall
+q235 1063 korvath_i: korvath.marche, hp 972, target player 6.0
+q235 1077 korvath_i: korvath.plongeon, hp 972, target player 5.3
+q236 korvath mode 2 phase 1 hp 972/1000 clip korvath.plongeon speed 3.73; tester at 4.9
+q235 1101 korvath_i: korvath.double, hp 972, target player 0.4
+q236 korvath mode 2 phase 1 hp 550/1000 clip korvath.double speed 0.00; 
+q235 1125 korvath_i: korvath.fureur, hp 550, target player 6.7
+q236 korvath mode 2 phase 2 hp 550/1000 clip korvath.fureur speed 0.00; tester at 11.0
+q235 1176 korvath_ii: korvath.marche, hp 550, target player 3.3
+q235 1184 korvath_ii: korvath.taille, hp 550, target player 3.5
+q235 1198 korvath_ii: korvath.fracas, hp 550, target player 4.6
+shot plain_scarlet_q236_korvath_p1_1.png  sky=0.666 ms/frame over 180 frames  fps=22  land=scarlet_wastes  dome=color
+q236 korvath mode 2 phase 2 hp 550/1000 clip korvath.fracas speed 5.75; tester at 5.4
+q235 1222 korvath_ii: korvath.tourbillon, hp 550, target player 6.7
+q236 korvath mode 2 phase 2 hp 550/1000 clip korvath.tourbillon speed 6.24; tester at 6.0
+q235 1261 korvath_ii: korvath.marche, hp 550, target player 6.6
+q235 1271 korvath_ii: korvath.plongeon, hp 550, target player 10.9
+shot plain_scarlet_q236_korvath_p1_3.png  sky=0.786 ms/frame over 97 frames  fps=17  land=scarlet_wastes  dome=color
+q235 1303 korvath_ii: korvath.marche, hp 550, target player 4.7
+q236 korvath mode 2 phase 2 hp 550/1000 clip korvath.marche speed 0.87; tester at 4.6
+q235 1324 korvath_ii: korvath.taille, hp 550, target player 3.1
+q235 1338 korvath_ii: korvath.remontee, hp 550, target player 4.3
+q236 korvath mode 2 phase 2 hp 550/1000 clip korvath.remontee speed 0.00; tester at 9.9
+q235 1351 korvath_ii: korvath.epaule, hp 550, target player 9.9
+q235 1381 korvath_ii: korvath.garde, hp 550, target player 4.3
+q235 1384 korvath_ii: korvath.taille, hp 550, target player 4.4
+shot plain_scarlet_q236_korvath_p1_5.png  sky=0.655 ms/frame over 101 frames  fps=13  land=scarlet_wastes  dome=color
+q235 1398 korvath_ii: korvath.fracas, hp 550, target player 5.3
+q236 korvath mode 2 phase 2 hp 550/1000 clip korvath.fracas speed 2.21; tester at 5.2
+q235 1422 korvath_ii: korvath.contre, hp 550, target player 4.8
+q235 1444 korvath_ii: korvath.marche, hp 550, target player 11.0
+q235 1445 korvath_ii: korvath.course, hp 550, target player 11.0
+q235 1447 korvath_ii: korvath.marche, hp 550, target player 10.7
+q236 korvath mode 2 phase 2 hp 550/1000 clip korvath.marche speed 1.54; tester at 10.8
+q235 1454 korvath_ii: korvath.plongeon, hp 550, target player 10.6
+q235 1478 korvath_ii: korvath.taille, hp 550, target player 2.0
+q235 1492 korvath_ii: korvath.fracas, hp 550, target player 3.5
+shot plain_scarlet_q236_korvath_p1_7.png  sky=0.643 ms/frame over 104 frames  fps=21  land=scarlet_wastes  dome=color
+q236 korvath mode 2 phase 2 hp 550/1000 clip korvath.fracas speed 0.75; tester at 5.4
+q235 1522 korvath_ii: korvath.marche, hp 550, target player 6.5
+q235 1534 korvath_ii: korvath.epaule, hp 550, target player 6.0
+q235 1546 korvath_ii: korvath.garde, hp 550, target player 2.8
+q235 1548 korvath_ii: korvath.contre, hp 550, target player 3.0
+q236 korvath mode 2 phase 2 hp 550/1000 clip korvath.contre speed 0.00; tester at 3.0
+q235 1564 korvath_ii: korvath.remontee, hp 550, target player 3.7
+q236 korvath mode 2 phase 2 hp 350/1000 clip korvath.remontee speed 2.16; 
+q235 1577 korvath_ii: korvath.folie, hp 350, target player 9.3
+q236 korvath mode 2 phase 3 hp 350/1000 clip korvath.folie speed 0.00; tester at 11.0
+q235 1634 korvath_iii: korvath.marche, hp 350, target player 11.0
+q235 1641 korvath_iii: korvath.garde, hp 350, target player 3.1
+q235 1643 korvath_iii: korvath.tourbillon, hp 350, target player 2.9
+shot plain_scarlet_q236_korvath_p2_1.png  sky=0.672 ms/frame over 149 frames  fps=16  land=scarlet_wastes  dome=color
+q236 korvath mode 2 phase 3 hp 350/1000 clip korvath.tourbillon speed 6.72; tester at 3.2
+q235 1676 korvath_iii: korvath.fracas, hp 350, target player 4.6
+q235 1700 korvath_iii: korvath.jugement_dernier, hp 350, target player 6.2
+q236 korvath mode 2 phase 3 hp 350/1000 clip korvath.jugement_dernier speed 0.00; tester at 6.2
+shot plain_scarlet_q236_korvath_p2_3.png  sky=0.743 ms/frame over 93 frames  fps=19  land=scarlet_wastes  dome=color
+q236 korvath mode 2 phase 3 hp 350/1000 clip korvath.jugement_dernier speed 0.00; tester at 11.0
+q235 1800 korvath_iii: korvath.garde, hp 350, target player 2.5
+q235 1801 korvath_iii: korvath.fracas, hp 350, target player 2.5
+q236 korvath mode 2 phase 3 hp 350/1000 clip korvath.fracas speed 0.00; tester at 2.5
+q235 1825 korvath_iii: korvath.tourbillon, hp 350, target player 1.5
+q235 1858 korvath_iii: korvath.epaule, hp 350, target player 5.7
+shot plain_scarlet_q236_korvath_p2_5.png  sky=0.774 ms/frame over 84 frames  fps=17  land=scarlet_wastes  dome=color
+q235 1864 korvath_iii: korvath.garde, hp 350, target player 5.7
+q235 1865 korvath_iii: korvath.plongeon, hp 350, target player 5.7
+q236 korvath mode 2 phase 3 hp 350/1000 clip korvath.plongeon speed 0.00; tester at 5.7
+q235 1889 korvath_iii: korvath.lancer, hp 350, target player 11.0
+q236 korvath mode 2 phase 3 hp 350/1000 clip korvath.lancer speed 0.00; tester at 11.0
+q235 1916 korvath_iii: korvath.sentence, hp 350, target player 11.0
+shot plain_scarlet_q236_korvath_p2_7.png  sky=0.693 ms/frame over 105 frames  fps=22  land=scarlet_wastes  dome=color
+q236 korvath mode 2 phase 3 hp 350/1000 clip korvath.sentence speed 0.00; tester at 6.8
+q235 1977 korvath_iii: korvath.marche, hp 350, target player 12.2
+q235 1978 korvath_iii: korvath.course, hp 350, target player 12.5
+q235 1979 korvath_iii: korvath.plongeon, hp 350, target player 12.6
+q235 2003 korvath_iii: korvath.coup_de_pied, hp 350, target player 5.2
+q236 korvath mode 2 phase 3 hp 350/1000 clip korvath.coup_de_pied speed 0.00; tester at 7.4
+q235 2014 korvath_iii: korvath.lancer, hp 350, target player 9.5
+q235 2031 wound: korvath -57000.0 by player
+q235 2032 korvath_iii: korvath.chute, hp 0, target player 18.4
+q236 after Korvath: stone Block{behemothmoon:veille_de_korvath}[facing=south,lit=false], worthy false
+q235 2135 wound: chef_des_legions -340282346638528860000000000000000000000.0 by genericKill
+q235 2135 wound: titan_de_korvath -340282346638528860000000000000000000000.0 by genericKill
+q235 2135 wound: titan_de_korvath -340282346638528860000000000000000000000.0 by genericKill
+q235 2135 wound: titan_de_korvath -340282346638528860000000000000000000000.0 by genericKill
+q235 2258 ysmera: ysmera.veille, hp 900, target -
+q235 2262 ysmera: ysmera.spectres, hp 1024, target player 7.8
+shot plain_scarlet_q236_ysmera_eveil.png  sky=0.663 ms/frame over 351 frames  fps=23  land=scarlet_wastes  dome=color
+q235 2278 golem_de_selenite: repos, hp 1000, target -
+q235 2287 golem_de_selenite: charge, hp 1000, target aiguilleur_de_sang 8.2
+q235 2319 golem_de_selenite: fracas, hp 1000, target aiguilleur_de_sang 3.5
+q235 2345 wound: aiguilleur_de_sang -53.1 by golem_de_selenite
+q235 2345 wound: spectre_infernal -54.4 by golem_de_selenite
+q235 2346 ysmera: ysmera.veille, hp 1024, target player 7.8
+q235 2365 ysmera: ysmera.chaines, hp 1024, target player 7.8
+q235 2369 golem_de_selenite: marche, hp 1000, target aiguilleur_de_sang 10.2
+q235 2370 golem_de_selenite: charge, hp 1000, target aiguilleur_de_sang 10.1
+q235 2394 wound: golem_de_selenite -1.0 by aiguilleur_de_sang
+q235 2394 golem_de_selenite: choc, hp 999, target aiguilleur_de_sang 7.2
+q235 2400 wound: spectre_infernal -7.8 by aiguilleur_de_sang
+q235 2405 wound: golem_de_selenite -1.0 by aiguilleur_de_sang
+q235 2418 golem_de_selenite: charge, hp 998, target aiguilleur_de_sang 3.7
+q235 2423 golem_de_selenite: revers, hp 998, target aiguilleur_de_sang 3.1
+q235 2437 ysmera: ysmera.rayon, hp 1024, target player 7.8
+q235 2456 golem_de_selenite: marche, hp 998, target aiguilleur_de_sang 5.8
+q235 2457 golem_de_selenite: charge, hp 998, target aiguilleur_de_sang 5.9
+q235 2493 golem_de_selenite: fracas, hp 998, target aiguilleur_de_sang 3.5
+q235 2497 wound: golem_de_selenite -1.4 by aiguilleur_de_sang
+q235 2509 wound: golem_de_selenite -1.4 by aiguilleur_de_sang
+q235 2519 wound: aiguilleur_de_sang -42.5 by golem_de_selenite
+q235 2543 golem_de_selenite: marche, hp 995, target aiguilleur_de_sang 8.3
+q235 2544 golem_de_selenite: charge, hp 995, target aiguilleur_de_sang 8.3
+q235 2549 ysmera: ysmera.veille, hp 1024, target player 7.8
+q235 2568 ysmera: ysmera.feu_celeste, hp 1024, target player 7.8
+q236 ysmera: cocoon false, hp 1024.0, target ServerPlayer['SkyTester'/156, l='ServerLevel[skyshots_plain]', x=-920.50, y=102.00, z=-849.80]; golem hp 995.06006
+q235 2579 ysmera: ysmera.ascension, hp 563, target player 7.8
+q235 2602 wound: golem_de_selenite -1.4 by aiguilleur_de_sang
+q235 2602 golem_de_selenite: choc, hp 994, target aiguilleur_de_sang 3.4
+q235 2605 golem_de_selenite: revers, hp 994, target aiguilleur_de_sang 3.0
+q235 2614 wound: golem_de_selenite -1.4 by aiguilleur_de_sang
+q235 2620 wound: aiguilleur_de_sang -25.9 by golem_de_selenite
+q235 2638 golem_de_selenite: marche, hp 992, target graveur_des_sceaux 15.4
+q235 2639 golem_de_selenite: charge, hp 992, target graveur_des_sceaux 15.5
+q235 2676 wound: golem_de_selenite -1.0 by aiguilleur_de_sang
+q235 2676 golem_de_selenite: choc, hp 991, target graveur_des_sceaux 10.1
+q235 2687 wound: golem_de_selenite -1.0 by aiguilleur_de_sang
+q235 2700 golem_de_selenite: charge, hp 990, target aiguilleur_de_sang 4.7
+q235 2710 golem_de_selenite: fracas, hp 990, target aiguilleur_de_sang 3.4
+q235 2723 ysmera_ii: ysmera.veille, hp 819, target player 7.8
+q235 2742 ysmera_ii: ysmera.rayon, hp 819, target player 7.8
+q235 2760 golem_de_selenite: marche, hp 990, target aiguilleur_de_sang 9.7
+q235 2761 golem_de_selenite: charge, hp 990, target aiguilleur_de_sang 9.6
+shot plain_scarlet_q236_ysmera_combat.png  sky=0.638 ms/frame over 420 frames  fps=17  land=scarlet_wastes  dome=color
+q235 2780 wound: golem_de_selenite -1.0 by aiguilleur_de_sang
+q235 2780 golem_de_selenite: choc, hp 989, target aiguilleur_de_sang 6.8
+q236 golem hp 989.08014
+q235 2787 wound: ysmera -100000.0 by genericKill
+q235 2788 ysmera_ii: ysmera.envol, hp 0, target player 7.8
+q235 2793 golem_de_selenite: marche, hp 989, target -
+q235 2803 golem_de_selenite: repos, hp 989, target -
+q235 2877 wound: golem_de_selenite -340282346638528860000000000000000000000.0 by genericKill
+q235 2889 legionnaire_de_ligne: garde, hp 70, target -
+q235 2889 legionnaire_de_ligne: garde, hp 70, target -
+q235 2889 legionnaire_de_ligne: garde, hp 70, target -
+q235 2889 legionnaire_de_ligne: garde, hp 70, target garde_lancier 10.1
+q235 2889 golem_de_selenite: repos, hp 1000, target legionnaire_de_ligne 10.0
+q235 2889 garde_lancier_ivoire: repos, hp 180, target -
+q235 2889 garde_prismiste_ivoire: repos, hp 130, target -
+q235 2891 garde_prismiste_ivoire: prisme, hp 130, target legionnaire_de_ligne 11.1
+q235 2893 legionnaire_de_ligne: course, hp 70, target garde_lancier 9.8
+q235 2893 golem_de_selenite: charge, hp 1000, target legionnaire_de_ligne 9.7
+q235 2893 garde_lancier_ivoire: marche, hp 180, target legionnaire_de_ligne 9.8
+q235 2897 legionnaire_de_ligne: course, hp 70, target golem_de_selenite 9.8
+q235 2898 legionnaire_de_ligne: course, hp 70, target golem_de_selenite 9.1
+q235 2899 legionnaire_de_ligne: course, hp 70, target golem_de_selenite 8.8
+q235 2917 legionnaire_de_ligne: marche, hp 70, target golem_de_selenite 4.7
+q235 2918 golem_de_selenite: fracas, hp 1000, target legionnaire_de_ligne 3.4
+q235 2920 wound: legionnaire_de_ligne -5.0 by garde_prismiste
+q235 2920 legionnaire_de_ligne: impact, hp 65, target golem_de_selenite 4.3
+q235 2920 legionnaire_de_ligne: blocage, hp 70, target garde_lancier 2.6
+q235 2920 garde_lancier_ivoire: hast, hp 180, target legionnaire_de_ligne 2.6
+q235 2921 legionnaire_de_ligne: marche, hp 70, target golem_de_selenite 2.9
+q235 2923 legionnaire_de_ligne: blocage, hp 70, target golem_de_selenite 2.6
+q235 2924 legionnaire_de_ligne: blocage, hp 70, target golem_de_selenite 2.7
+q235 2925 wound: legionnaire_de_ligne -5.0 by garde_prismiste
+q235 2925 legionnaire_de_ligne: blocage, hp 65, target garde_prismiste 10.6
+q235 2930 wound: legionnaire_de_ligne -5.0 by garde_prismiste
+q235 2939 wound: legionnaire_de_ligne -15.0 by garde_lancier
+q235 2941 legionnaire_de_ligne: riposte, hp 60, target garde_prismiste 12.1
+q235 2942 legionnaire_de_ligne: riposte, hp 65, target garde_prismiste 9.7
+q235 2944 wound: legionnaire_de_ligne -37.2 by golem_de_selenite
+q235 2944 wound: legionnaire_de_ligne -52.2 by golem_de_selenite
+q235 2946 legionnaire_de_ligne: course, hp 18, target garde_lancier 5.5
+q235 2948 legionnaire_de_ligne: taille, hp 70, target golem_de_selenite 2.2
+q235 2961 wound: golem_de_selenite -1.8 by legionnaire_de_ligne
+q235 2963 legionnaire_de_ligne: marche, hp 60, target garde_prismiste 13.3
+q235 2963 garde_prismiste_ivoire: repos, hp 130, target legionnaire_de_ligne 13.3
+q235 2964 legionnaire_de_ligne: course, hp 60, target garde_prismiste 13.2
+q235 2964 legionnaire_de_ligne: marche, hp 13, target golem_de_selenite 5.3
+q235 2964 garde_prismiste_ivoire: geode, hp 130, target legionnaire_de_ligne 13.2
+q235 2965 legionnaire_de_ligne: course, hp 13, target golem_de_selenite 5.2
+q235 2968 golem_de_selenite: marche, hp 998, target legionnaire_de_ligne 2.2
+q235 2969 golem_de_selenite: revers, hp 998, target legionnaire_de_ligne 2.2
+q235 2976 legionnaire_de_ligne: marche, hp 70, target golem_de_selenite 2.2
+q235 2977 legionnaire_de_ligne: riposte, hp 70, target golem_de_selenite 2.2
+q235 2982 legionnaire_de_ligne: blocage, hp 13, target golem_de_selenite 2.7
+q235 2984 wound: legionnaire_de_ligne -31.8 by golem_de_selenite
+q235 2984 wound: legionnaire_de_ligne -31.8 by golem_de_selenite
+q235 2985 legionnaire_de_ligne: chute, hp 0, target golem_de_selenite 3.1
+q235 2986 wound: golem_de_selenite -1.6 by legionnaire_de_ligne
+q235 2992 legionnaire_de_ligne: marche, hp 18, target golem_de_selenite 4.9
+q235 2992 garde_lancier_ivoire: marche, hp 180, target legionnaire_de_ligne 5.9
+q235 2994 wound: legionnaire_de_ligne -16.8 by garde_prismiste
+q235 2994 legionnaire_de_ligne: impact, hp 43, target garde_prismiste 8.9
+q235 2996 legionnaire_de_ligne: course, hp 18, target golem_de_selenite 4.8
+q235 2997 wound: legionnaire_de_ligne -16.8 by garde_prismiste
+q235 2997 wound: legionnaire_de_ligne -16.8 by garde_prismiste
+q235 2997 legionnaire_de_ligne: impact, hp 1, target golem_de_selenite 4.8
+q235 2999 legionnaire_de_ligne: marche, hp 21, target golem_de_selenite 4.3
+q235 3002 golem_de_selenite: marche, hp 997, target legionnaire_de_ligne 4.3
+q235 3008 legionnaire_de_ligne: course, hp 21, target golem_de_selenite 3.2
+q235 3010 legionnaire_de_ligne: course, hp 43, target garde_prismiste 8.0
+q235 3010 garde_lancier_ivoire: hast, hp 180, target legionnaire_de_ligne 2.8
+q235 3011 legionnaire_de_ligne: blocage, hp 21, target golem_de_selenite 2.5
+q235 3011 golem_de_selenite: soulever, hp 997, target legionnaire_de_ligne 2.5
+q235 3012 legionnaire_de_ligne: blocage, hp 1, target golem_de_selenite 2.5
+q235 3028 garde_prismiste_ivoire: repos, hp 130, target legionnaire_de_ligne 5.2
+q235 3029 wound: legionnaire_de_ligne -15.0 by garde_lancier
+q235 3029 legionnaire_de_ligne: riposte, hp 6, target golem_de_selenite 2.3
+q235 3029 garde_prismiste_ivoire: eclats, hp 130, target legionnaire_de_ligne 5.1
+q235 3030 legionnaire_de_ligne: riposte, hp 1, target golem_de_selenite 2.3
+q235 3039 wound: golem_de_selenite -1.6 by legionnaire_de_ligne
+q235 3044 legionnaire_de_ligne: blocage, hp 43, target garde_prismiste 2.7
+q235 3047 golem_de_selenite: marche, hp 995, target legionnaire_de_ligne 5.0
+q235 3051 legionnaire_de_ligne: marche, hp 6, target golem_de_selenite 4.6
+q235 3052 wound: legionnaire_de_ligne -17.2 by garde_lancier
+q235 3052 legionnaire_de_ligne: marche, hp 0, target golem_de_selenite 1.8
+q235 3053 legionnaire_de_ligne: chute, hp 0, target golem_de_selenite 2.4
+q235 3055 legionnaire_de_ligne: course, hp 6, target golem_de_selenite 3.6
+q235 3057 golem_de_selenite: revers, hp 995, target legionnaire_de_ligne 3.0
+q235 3060 legionnaire_de_ligne: blocage, hp 6, target golem_de_selenite 2.5
+q235 3062 legionnaire_de_ligne: riposte, hp 43, target garde_prismiste 2.6
+q235 3064 wound: legionnaire_de_ligne -9.4 by garde_prismiste
+q235 3078 legionnaire_de_ligne: riposte, hp 6, target golem_de_selenite 2.4
+q235 3082 garde_lancier_ivoire: marche, hp 180, target legionnaire_de_ligne 3.1
+q235 3084 legionnaire_de_ligne: marche, hp 34, target garde_prismiste 3.8
+q235 3087 wound: golem_de_selenite -1.6 by legionnaire_de_ligne
+q235 3088 legionnaire_de_ligne: course, hp 34, target garde_prismiste 3.3
+shot plain_scarlet_q236_legion_golem.png  sky=0.622 ms/frame over 399 frames  fps=30  land=scarlet_wastes  dome=color
+q235 3090 golem_de_selenite: marche, hp 994, target legionnaire_de_ligne 2.4
+q235 3090 garde_lancier_ivoire: hast, hp 180, target legionnaire_de_ligne 2.7
+q235 3091 golem_de_selenite: fracas, hp 994, target legionnaire_de_ligne 2.4
+q235 3092 legionnaire_de_ligne: blocage, hp 34, target garde_prismiste 2.7
+q235 3093 garde_prismiste_ivoire: repos, hp 130, target legionnaire_de_ligne 2.6
+q235 3094 garde_prismiste_ivoire: transfert, hp 130, target legionnaire_de_ligne 2.6
+q236 legion's targets: legionnaire_de_ligne 34 -> garde_prismiste; legionnaire_de_ligne 0 -> golem_de_selenite; legionnaire_de_ligne 6 -> golem_de_selenite; legionnaire_de_ligne 0 -> golem_de_selenite; golem_de_selenite 994 -> legionnaire_de_ligne; garde_lancier 180 -> legionnaire_de_ligne; garde_prismiste 130 -> legionnaire_de_ligne;
+q236 names: Ilun Lancer / Prism Mage / garde_prismiste_ivoire
+q235 3099 wound: golem_de_selenite -340282346638528860000000000000000000000.0 by genericKill
+q235 3099 wound: garde_lancier -340282346638528860000000000000000000000.0 by genericKill
+q235 3099 wound: garde_prismiste -340282346638528860000000000000000000000.0 by genericKill
+q235 3099 wound: legionnaire_de_ligne -340282346638528860000000000000000000000.0 by genericKill
+q235 3099 wound: legionnaire_de_ligne -340282346638528860000000000000000000000.0 by genericKill
+q235 3111 garde_prismiste_jade: repos, hp 130, target -
+q235 3117 garde_prismiste_jade: eclats, hp 130, target husk 11.1
+q235 3148 wound: husk -10.8 by garde_prismiste
+q235 3153 wound: husk -10.8 by garde_prismiste
+q235 3158 wound: husk -10.8 by garde_prismiste
+q235 3181 garde_prismiste_jade: repos, hp 130, target husk 11.0
+q235 3182 garde_prismiste_jade: prisme, hp 130, target husk 11.0
+q235 3215 wound: husk -6.3 by garde_prismiste
+q235 3225 wound: husk -6.3 by garde_prismiste
+q235 3254 garde_prismiste_jade: repos, hp 130, target husk 11.0
+q235 3255 garde_prismiste_jade: eclats, hp 130, target husk 11.0
+q236 mage in water: true, foe at 354.93277 of 400
+shot plain_scarlet_q236_mage_eau.png  sky=0.617 ms/frame over 313 frames  fps=37  land=scarlet_wastes  dome=color
+q235 3280 wound: garde_prismiste -340282346638528860000000000000000000000.0 by genericKill
+q235 3280 wound: husk -340282346638528860000000000000000000000.0 by genericKill
+q235 done
+done

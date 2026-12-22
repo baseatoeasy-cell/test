@@ -1,0 +1,200 @@
+[16:24:43] [Server thread] [INFO] [SkyShots] q235 2964 garde_prismiste_ivoire: geode, hp 130, target legionnaire_de_ligne 13.2
+[16:24:43] [Server thread] [INFO] [SkyShots] q235 2965 legionnaire_de_ligne: course, hp 13, target golem_de_selenite 5.2
+[16:24:43] [Server thread] [INFO] [SkyShots] q235 2968 golem_de_selenite: marche, hp 998, target legionnaire_de_ligne 2.2
+[16:24:43] [Server thread] [INFO] [trace] golem_de_selenite begins revers at 2.15 from legionnaire_de_ligne
+[16:24:43] [Server thread] [INFO] [SkyShots] q235 2969 golem_de_selenite: revers, hp 998, target legionnaire_de_ligne 2.2
+[16:24:44] [Server thread] [INFO] [SkyShots] q235 2976 legionnaire_de_ligne: marche, hp 70, target golem_de_selenite 2.2
+[16:24:44] [Server thread] [INFO] [trace] legionnaire_de_ligne begins riposte at 2.15 from golem_de_selenite
+[16:24:44] [Server thread] [INFO] [SkyShots] q235 2977 legionnaire_de_ligne: riposte, hp 70, target golem_de_selenite 2.2
+[16:24:44] [Server thread] [INFO] [trace] legionnaire_de_ligne begins blocage at 2.80 from golem_de_selenite
+[16:24:44] [Server thread] [INFO] [SkyShots] q235 2982 legionnaire_de_ligne: blocage, hp 13, target golem_de_selenite 2.7
+[16:24:44] [Server thread] [INFO] [trace] golem_de_selenite strikes revers with its foe at 2.15 (dy 0.00)
+[16:24:44] [Server thread] [INFO] [trace] golem_de_selenite blow (reach 2.65, arc 100.0, yaw -12, body -12) on garde_lancier: foe false, flat 3.12, dy 0.00, angle 85, clear true
+[16:24:44] [Server thread] [INFO] [trace] golem_de_selenite blow (reach 2.65, arc 100.0, yaw -12, body -12) on garde_prismiste: foe false, flat 7.22, dy 0.00, angle 145, clear true
+[16:24:44] [Server thread] [INFO] [trace] golem_de_selenite blow (reach 2.65, arc 100.0, yaw -12, body -12) on legionnaire_de_ligne: foe true, flat 1.70, dy 0.00, angle 0, clear true
+[16:24:44] [Server thread] [INFO] [trace] golem_de_selenite blow (reach 2.65, arc 100.0, yaw -12, body -12) on legionnaire_de_ligne: foe true, flat 2.18, dy 0.00, angle 44, clear true
+[16:24:44] [Server thread] [INFO] [trace] golem_de_selenite blow (reach 2.65, arc 100.0, yaw -12, body -12) on legionnaire_de_ligne: foe true, flat 4.34, dy 0.00, angle 34, clear true
+[16:24:44] [Server thread] [INFO] [trace] golem_de_selenite blow (reach 2.65, arc 100.0, yaw -12, body -12) on legionnaire_de_ligne: foe true, flat 5.56, dy 0.00, angle 0, clear true
+[16:24:44] [Server thread] [INFO] [trace] golem signalled at -921, 102, -850 by legionnaire_de_ligne
+[16:24:44] [Server thread] [INFO] [SkyShots] q235 2984 wound: legionnaire_de_ligne -31.8 by golem_de_selenite
+[16:24:44] [Server thread] [INFO] [SkyShots] q235 2984 wound: legionnaire_de_ligne -31.8 by golem_de_selenite
+[16:24:44] [Server thread] [INFO] [trace] golem signalled at -923, 102, -850
+[16:24:44] [Server thread] [INFO] [SkyShots] q235 2985 legionnaire_de_ligne: chute, hp 0, target golem_de_selenite 3.1
+[16:24:44] [Server thread] [INFO] [trace] legionnaire_de_ligne strikes riposte with its foe at 2.77 (dy -0.25)
+[16:24:44] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.6, arc 60.0, yaw -192, body -192) on golem_de_selenite: foe true, flat 1.93, dy -0.25, angle 0, clear true
+[16:24:44] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.6, arc 60.0, yaw -192, body -192) on garde_lancier: foe true, flat 3.86, dy -0.25, angle 55, clear true
+[16:24:44] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.6, arc 60.0, yaw -192, body -192) on legionnaire_de_ligne: foe false, flat 1.37, dy 0.16, angle 93, clear true
+[16:24:44] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.6, arc 60.0, yaw -192, body -192) on legionnaire_de_ligne: foe false, flat 2.57, dy -0.25, angle 108, clear true
+[16:24:44] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.6, arc 60.0, yaw -192, body -192) on legionnaire_de_ligne: foe false, flat 2.66, dy -0.25, angle 180, clear true
+[16:24:44] [Server thread] [INFO] [SkyShots] q235 2986 wound: golem_de_selenite -1.6 by legionnaire_de_ligne
+[16:24:44] [Server thread] [INFO] [SkyShots] q235 2992 legionnaire_de_ligne: marche, hp 18, target golem_de_selenite 4.9
+[16:24:44] [Server thread] [INFO] [SkyShots] q235 2992 garde_lancier_ivoire: marche, hp 180, target legionnaire_de_ligne 5.9
+[16:24:44] [Server thread] [INFO] [trace] golem signalled at -924, 102, -849 by legionnaire_de_ligne
+[16:24:44] [Server thread] [INFO] [SkyShots] q235 2994 wound: legionnaire_de_ligne -16.8 by garde_prismiste
+[16:24:44] [Server thread] [INFO] [SkyShots] q235 2994 legionnaire_de_ligne: impact, hp 43, target garde_prismiste 8.9
+[16:24:45] [Server thread] [INFO] [SkyShots] q235 2996 legionnaire_de_ligne: course, hp 18, target golem_de_selenite 4.8
+[16:24:45] [Server thread] [INFO] [SkyShots] q235 2997 wound: legionnaire_de_ligne -16.8 by garde_prismiste
+[16:24:45] [Server thread] [INFO] [SkyShots] q235 2997 wound: legionnaire_de_ligne -16.8 by garde_prismiste
+[16:24:45] [Server thread] [INFO] [SkyShots] q235 2997 legionnaire_de_ligne: impact, hp 1, target golem_de_selenite 4.8
+[16:24:45] [Server thread] [INFO] [SkyShots] q235 2999 legionnaire_de_ligne: marche, hp 21, target golem_de_selenite 4.3
+[16:24:45] [Server thread] [INFO] [SkyShots] q235 3002 golem_de_selenite: marche, hp 997, target legionnaire_de_ligne 4.3
+[16:24:45] [Server thread] [INFO] [SkyShots] q235 3008 legionnaire_de_ligne: course, hp 21, target golem_de_selenite 3.2
+[16:24:45] [Server thread] [INFO] [trace] garde_lancier begins hast at 2.87 from legionnaire_de_ligne
+[16:24:45] [Server thread] [INFO] [SkyShots] q235 3010 legionnaire_de_ligne: course, hp 43, target garde_prismiste 8.0
+[16:24:45] [Server thread] [INFO] [SkyShots] q235 3010 garde_lancier_ivoire: hast, hp 180, target legionnaire_de_ligne 2.8
+[16:24:45] [Server thread] [INFO] [trace] legionnaire_de_ligne begins blocage at 2.67 from golem_de_selenite
+[16:24:45] [Server thread] [INFO] [trace] golem_de_selenite begins soulever at 2.58 from legionnaire_de_ligne
+[16:24:45] [Server thread] [INFO] [SkyShots] q235 3011 legionnaire_de_ligne: blocage, hp 21, target golem_de_selenite 2.5
+[16:24:45] [Server thread] [INFO] [SkyShots] q235 3011 golem_de_selenite: soulever, hp 997, target legionnaire_de_ligne 2.5
+[16:24:45] [Server thread] [INFO] [trace] legionnaire_de_ligne begins blocage at 2.60 from golem_de_selenite
+[16:24:45] [Server thread] [INFO] [SkyShots] q235 3012 legionnaire_de_ligne: blocage, hp 1, target golem_de_selenite 2.5
+[16:24:46] [Server thread] [INFO] [trace] golem_de_selenite strikes soulever with its foe at 2.34 (dy 0.00)
+[16:24:46] [Server thread] [INFO] [trace] golem_de_selenite blow (reach 2.1, arc 75.0, yaw -22, body -22) on garde_lancier: foe false, flat 1.01, dy 0.00, angle 51, clear true
+[16:24:46] [Server thread] [INFO] [trace] golem_de_selenite blow (reach 2.1, arc 75.0, yaw -22, body -22) on garde_prismiste: foe false, flat 8.26, dy 0.00, angle 156, clear true
+[16:24:46] [Server thread] [INFO] [trace] golem_de_selenite blow (reach 2.1, arc 75.0, yaw -22, body -22) on legionnaire_de_ligne: foe true, flat 4.36, dy 0.00, angle 120, clear true
+[16:24:46] [Server thread] [INFO] [trace] golem_de_selenite blow (reach 2.1, arc 75.0, yaw -22, body -22) on legionnaire_de_ligne: foe true, flat 1.89, dy 0.00, angle 0, clear true
+[16:24:46] [Server thread] [INFO] [trace] golem_de_selenite blow (reach 2.1, arc 75.0, yaw -22, body -22) on legionnaire_de_ligne: foe true, flat 1.89, dy 0.00, angle 24, clear true
+[16:24:46] [Server thread] [INFO] [trace] golem_de_selenite blow (reach 2.1, arc 75.0, yaw -22, body -22) on legionnaire_de_ligne: foe false, flat 3.93, dy 0.00, angle 42, clear true
+[16:24:46] [Server thread] [INFO] [SkyShots] q235 3028 garde_prismiste_ivoire: repos, hp 130, target legionnaire_de_ligne 5.2
+[16:24:46] [Server thread] [INFO] [trace] legionnaire_de_ligne begins riposte at 2.34 from golem_de_selenite
+[16:24:46] [Server thread] [INFO] [trace] garde_lancier strikes hast with its foe at 2.41 (dy 0.00)
+[16:24:46] [Server thread] [INFO] [trace] garde_lancier blow (reach 3.0, arc 60.0, yaw 37, body 37) on golem_de_selenite: foe false, flat 0.59, dy 0.00, angle 70, clear true
+[16:24:46] [Server thread] [INFO] [trace] garde_lancier blow (reach 3.0, arc 60.0, yaw 37, body 37) on garde_prismiste: foe false, flat 9.54, dy 0.00, angle 93, clear true
+[16:24:46] [Server thread] [INFO] [trace] garde_lancier blow (reach 3.0, arc 60.0, yaw 37, body 37) on legionnaire_de_ligne: foe true, flat 5.99, dy 0.00, angle 67, clear true
+[16:24:46] [Server thread] [INFO] [trace] garde_lancier blow (reach 3.0, arc 60.0, yaw 37, body 37) on legionnaire_de_ligne: foe true, flat 1.37, dy 0.00, angle 22, clear true
+[16:24:46] [Server thread] [INFO] [trace] garde_lancier blow (reach 3.0, arc 60.0, yaw 37, body 37) on legionnaire_de_ligne: foe true, flat 1.96, dy 0.00, angle 0, clear true
+[16:24:46] [Server thread] [INFO] [trace] garde_lancier blow (reach 3.0, arc 60.0, yaw 37, body 37) on legionnaire_de_ligne: foe false, flat 4.21, dy 0.00, angle 0, clear true
+[16:24:46] [Server thread] [INFO] [trace] golem signalled at -920, 102, -849 by legionnaire_de_ligne
+[16:24:46] [Server thread] [INFO] [SkyShots] q235 3029 wound: legionnaire_de_ligne -15.0 by garde_lancier
+[16:24:46] [Server thread] [INFO] [trace] garde_prismiste begins eclats at 5.09 from legionnaire_de_ligne
+[16:24:46] [Server thread] [INFO] [SkyShots] q235 3029 legionnaire_de_ligne: riposte, hp 6, target golem_de_selenite 2.3
+[16:24:46] [Server thread] [INFO] [SkyShots] q235 3029 garde_prismiste_ivoire: eclats, hp 130, target legionnaire_de_ligne 5.1
+[16:24:46] [Server thread] [INFO] [trace] legionnaire_de_ligne begins riposte at 2.34 from golem_de_selenite
+[16:24:46] [Server thread] [INFO] [SkyShots] q235 3030 legionnaire_de_ligne: riposte, hp 1, target golem_de_selenite 2.3
+[16:24:47] [Server thread] [INFO] [trace] legionnaire_de_ligne strikes riposte with its foe at 4.39 (dy -0.88)
+[16:24:47] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.6, arc 60.0, yaw -192, body -192) on golem_de_selenite: foe true, flat 3.48, dy -0.88, angle 0, clear true
+[16:24:47] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.6, arc 60.0, yaw -192, body -192) on garde_lancier: foe true, flat 3.43, dy -0.88, angle 19, clear true
+[16:24:47] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.6, arc 60.0, yaw -192, body -192) on legionnaire_de_ligne: foe false, flat 8.58, dy -0.88, angle 30, clear true
+[16:24:47] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.6, arc 60.0, yaw -192, body -192) on legionnaire_de_ligne: foe false, flat 1.82, dy -0.88, angle 19, clear true
+[16:24:47] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.6, arc 60.0, yaw -192, body -192) on legionnaire_de_ligne: foe false, flat 1.90, dy -0.88, angle 76, clear true
+[16:24:47] [Server thread] [INFO] [trace] legionnaire_de_ligne strikes riposte with its foe at 2.29 (dy 0.00)
+[16:24:47] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.6, arc 60.0, yaw -172, body -172) on golem_de_selenite: foe true, flat 1.46, dy 0.00, angle 0, clear true
+[16:24:47] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.6, arc 60.0, yaw -172, body -172) on garde_lancier: foe true, flat 2.09, dy 0.00, angle 34, clear true
+[16:24:47] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.6, arc 60.0, yaw -172, body -172) on legionnaire_de_ligne: foe false, flat 6.48, dy 0.00, angle 52, clear true
+[16:24:47] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.6, arc 60.0, yaw -172, body -172) on legionnaire_de_ligne: foe false, flat 1.74, dy 0.00, angle 155, clear true
+[16:24:47] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.6, arc 60.0, yaw -172, body -172) on legionnaire_de_ligne: foe false, flat 2.09, dy 0.31, angle 144, clear true
+[16:24:47] [Server thread] [INFO] [SkyShots] q235 3039 wound: golem_de_selenite -1.6 by legionnaire_de_ligne
+[16:24:47] [Server thread] [INFO] [trace] legionnaire_de_ligne begins blocage at 2.80 from garde_prismiste
+[16:24:47] [Server thread] [INFO] [SkyShots] q235 3044 legionnaire_de_ligne: blocage, hp 43, target garde_prismiste 2.7
+[16:24:47] [Server thread] [INFO] [SkyShots] q235 3047 golem_de_selenite: marche, hp 995, target legionnaire_de_ligne 5.0
+[16:24:47] [Server thread] [INFO] [SkyShots] q235 3051 legionnaire_de_ligne: marche, hp 6, target golem_de_selenite 4.6
+[16:24:47] [Server thread] [INFO] [trace] garde_lancier strikes hast with its foe at 2.49 (dy 0.00)
+[16:24:47] [Server thread] [INFO] [trace] garde_lancier blow (reach 3.0, arc 60.0, yaw 37, body 37) on golem_de_selenite: foe false, flat 0.40, dy 0.00, angle 49, clear true
+[16:24:47] [Server thread] [INFO] [trace] garde_lancier blow (reach 3.0, arc 60.0, yaw 37, body 37) on garde_prismiste: foe false, flat 9.54, dy 0.00, angle 93, clear true
+[16:24:47] [Server thread] [INFO] [trace] garde_lancier blow (reach 3.0, arc 60.0, yaw 37, body 37) on legionnaire_de_ligne: foe true, flat 7.27, dy 0.00, angle 84, clear true
+[16:24:47] [Server thread] [INFO] [trace] garde_lancier blow (reach 3.0, arc 60.0, yaw 37, body 37) on legionnaire_de_ligne: foe true, flat 2.04, dy 0.00, angle 5, clear true
+[16:24:47] [Server thread] [INFO] [trace] garde_lancier blow (reach 3.0, arc 60.0, yaw 37, body 37) on legionnaire_de_ligne: foe true, flat 3.95, dy 0.00, angle 31, clear true
+[16:24:47] [Server thread] [INFO] [trace] golem signalled at -921, 102, -849 by legionnaire_de_ligne
+[16:24:47] [Server thread] [INFO] [SkyShots] q235 3052 wound: legionnaire_de_ligne -17.2 by garde_lancier
+[16:24:47] [Server thread] [INFO] [trace] golem signalled at -921, 102, -849
+[16:24:47] [Server thread] [INFO] [SkyShots] q235 3052 legionnaire_de_ligne: marche, hp 0, target golem_de_selenite 1.8
+[16:24:47] [Server thread] [INFO] [SkyShots] q235 3053 legionnaire_de_ligne: chute, hp 0, target golem_de_selenite 2.4
+[16:24:47] [Server thread] [INFO] [SkyShots] q235 3055 legionnaire_de_ligne: course, hp 6, target golem_de_selenite 3.6
+[16:24:48] [Server thread] [INFO] [trace] golem_de_selenite begins revers at 3.10 from legionnaire_de_ligne
+[16:24:48] [Server thread] [INFO] [SkyShots] q235 3057 golem_de_selenite: revers, hp 995, target legionnaire_de_ligne 3.0
+[16:24:48] [Server thread] [INFO] [trace] legionnaire_de_ligne begins blocage at 2.63 from golem_de_selenite
+[16:24:48] [Server thread] [INFO] [SkyShots] q235 3060 legionnaire_de_ligne: blocage, hp 6, target golem_de_selenite 2.5
+[16:24:48] [Server thread] [INFO] [trace] legionnaire_de_ligne begins riposte at 2.60 from garde_prismiste
+[16:24:48] [Server thread] [INFO] [SkyShots] q235 3062 legionnaire_de_ligne: riposte, hp 43, target garde_prismiste 2.6
+[16:24:48] [Server thread] [INFO] [trace] golem signalled at -926, 102, -855 by legionnaire_de_ligne
+[16:24:48] [Server thread] [INFO] [SkyShots] q235 3064 wound: legionnaire_de_ligne -9.4 by garde_prismiste
+[16:24:48] [Server thread] [INFO] [trace] legionnaire_de_ligne strikes riposte with its foe at 3.53 (dy -0.23)
+[16:24:48] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.6, arc 60.0, yaw -201, body -201) on golem_de_selenite: foe true, flat 5.60, dy -0.23, angle 149, clear true
+[16:24:48] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.6, arc 60.0, yaw -201, body -201) on garde_lancier: foe true, flat 6.69, dy -0.23, angle 138, clear true
+[16:24:48] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.6, arc 60.0, yaw -201, body -201) on garde_prismiste: foe true, flat 3.14, dy -0.23, angle 0, clear true
+[16:24:48] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.6, arc 60.0, yaw -201, body -201) on legionnaire_de_ligne: foe false, flat 8.05, dy -0.23, angle 158, clear true
+[16:24:48] [Server thread] [INFO] [trace] golem_de_selenite strikes revers with its foe at 2.41 (dy 0.00)
+[16:24:48] [Server thread] [INFO] [trace] golem_de_selenite blow (reach 2.65, arc 100.0, yaw -16, body -16) on garde_lancier: foe false, flat 1.07, dy 0.00, angle 104, clear true
+[16:24:48] [Server thread] [INFO] [trace] golem_de_selenite blow (reach 2.65, arc 100.0, yaw -16, body -16) on garde_prismiste: foe false, flat 9.24, dy 0.00, angle 155, clear true
+[16:24:48] [Server thread] [INFO] [trace] golem_de_selenite blow (reach 2.65, arc 100.0, yaw -16, body -16) on legionnaire_de_ligne: foe true, flat 5.82, dy 0.00, angle 143, clear true
+[16:24:48] [Server thread] [INFO] [trace] golem_de_selenite blow (reach 2.65, arc 100.0, yaw -16, body -16) on legionnaire_de_ligne: foe true, flat 1.96, dy 0.00, angle 0, clear true
+[16:24:48] [Server thread] [INFO] [trace] golem_de_selenite blow (reach 2.65, arc 100.0, yaw -16, body -16) on legionnaire_de_ligne: foe false, flat 4.33, dy 0.00, angle 54, clear true
+[16:24:49] [Server thread] [INFO] [trace] legionnaire_de_ligne begins riposte at 2.41 from golem_de_selenite
+[16:24:49] [Server thread] [INFO] [SkyShots] q235 3078 legionnaire_de_ligne: riposte, hp 6, target golem_de_selenite 2.4
+[16:24:49] [Server thread] [INFO] [SkyShots] q235 3082 garde_lancier_ivoire: marche, hp 180, target legionnaire_de_ligne 3.1
+[16:24:49] [Server thread] [INFO] [SkyShots] q235 3084 legionnaire_de_ligne: marche, hp 34, target garde_prismiste 3.8
+[16:24:49] [Server thread] [INFO] [trace] legionnaire_de_ligne strikes riposte with its foe at 2.41 (dy 0.00)
+[16:24:49] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.6, arc 60.0, yaw -196, body -196) on golem_de_selenite: foe true, flat 1.58, dy 0.00, angle 0, clear true
+[16:24:49] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.6, arc 60.0, yaw -196, body -196) on garde_lancier: foe true, flat 2.50, dy 0.00, angle 32, clear true
+[16:24:49] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.6, arc 60.0, yaw -196, body -196) on legionnaire_de_ligne: foe false, flat 8.11, dy 0.00, angle 26, clear true
+[16:24:49] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.6, arc 60.0, yaw -196, body -196) on legionnaire_de_ligne: foe false, flat 3.45, dy 0.00, angle 96, clear true
+[16:24:49] [Server thread] [INFO] [SkyShots] q235 3087 wound: golem_de_selenite -1.6 by legionnaire_de_ligne
+[16:24:49] [Server thread] [INFO] [SkyShots] q235 3088 legionnaire_de_ligne: course, hp 34, target garde_prismiste 3.3
+[16:24:49] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q236_legion_golem.png  sky=0.622 ms/frame over 399 frames  fps=30  land=scarlet_wastes  dome=color
+[16:24:49] [Server thread] [INFO] [trace] garde_lancier begins hast at 2.70 from legionnaire_de_ligne
+[16:24:49] [Server thread] [INFO] [SkyShots] q235 3090 golem_de_selenite: marche, hp 994, target legionnaire_de_ligne 2.4
+[16:24:49] [Server thread] [INFO] [SkyShots] q235 3090 garde_lancier_ivoire: hast, hp 180, target legionnaire_de_ligne 2.7
+[16:24:49] [Server thread] [INFO] [trace] golem_de_selenite begins fracas at 2.41 from legionnaire_de_ligne
+[16:24:49] [Server thread] [INFO] [SkyShots] q235 3091 golem_de_selenite: fracas, hp 994, target legionnaire_de_ligne 2.4
+[16:24:49] [Server thread] [INFO] [trace] legionnaire_de_ligne begins blocage at 2.79 from garde_prismiste
+[16:24:49] [Server thread] [INFO] [SkyShots] q235 3092 legionnaire_de_ligne: blocage, hp 34, target garde_prismiste 2.7
+[16:24:49] [Server thread] [INFO] [SkyShots] q235 3093 garde_prismiste_ivoire: repos, hp 130, target legionnaire_de_ligne 2.6
+[16:24:49] [Server thread] [INFO] [trace] garde_prismiste begins transfert at 2.62 from legionnaire_de_ligne
+[16:24:49] [Server thread] [INFO] [SkyShots] q235 3094 garde_prismiste_ivoire: transfert, hp 130, target legionnaire_de_ligne 2.6
+[16:24:50] [Server thread] [INFO] [SkyShots] q236 legion's targets: legionnaire_de_ligne 34 -> garde_prismiste; legionnaire_de_ligne 0 -> golem_de_selenite; legionnaire_de_ligne 6 -> golem_de_selenite; legionnaire_de_ligne 0 -> golem_de_selenite; golem_de_selenite 994 -> legionnaire_de_ligne; garde_lancier 180 -> legionnaire_de_ligne; garde_prismiste 130 -> legionnaire_de_ligne;
+[16:24:50] [Server thread] [INFO] [SkyShots] q236 names: Ilun Lancer / Prism Mage / garde_prismiste_ivoire
+[16:24:50] [Server thread] [INFO] [SkyShots] q235 3099 wound: golem_de_selenite -340282346638528860000000000000000000000.0 by genericKill
+[16:24:50] [Server thread] [INFO] [trace] golem signalled at -921, 102, -850
+[16:24:50] [Server thread] [INFO] [SkyShots] q235 3099 wound: garde_lancier -340282346638528860000000000000000000000.0 by genericKill
+[16:24:50] [Server thread] [INFO] [trace] golem signalled at -919, 102, -850
+[16:24:50] [Server thread] [INFO] [SkyShots] q235 3099 wound: garde_prismiste -340282346638528860000000000000000000000.0 by genericKill
+[16:24:50] [Server thread] [INFO] [trace] golem signalled at -927, 102, -857
+[16:24:50] [Server thread] [INFO] [SkyShots] q235 3099 wound: legionnaire_de_ligne -340282346638528860000000000000000000000.0 by genericKill
+[16:24:50] [Server thread] [INFO] [trace] golem signalled at -926, 102, -855
+[16:24:50] [Server thread] [INFO] [SkyShots] q235 3099 wound: legionnaire_de_ligne -340282346638528860000000000000000000000.0 by genericKill
+[16:24:50] [Server thread] [INFO] [trace] golem signalled at -920, 102, -847
+[16:24:50] [Server thread] [INFO] [SkyShots] q235 3111 garde_prismiste_jade: repos, hp 130, target -
+[16:24:50] [Render thread] [INFO] Behemoth Moon: creature model prismiste_jade read (23 nodes, 1 meshes, 6 clips)
+[16:24:51] [Server thread] [INFO] [trace] garde_prismiste begins eclats at 11.12 from husk
+[16:24:51] [Server thread] [INFO] [SkyShots] q235 3117 garde_prismiste_jade: eclats, hp 130, target husk 11.1
+[16:24:52] [Server thread] [INFO] [trace] golem signalled at -922, 102, -847 by husk
+[16:24:52] [Server thread] [INFO] [SkyShots] q235 3148 wound: husk -10.8 by garde_prismiste
+[16:24:52] [Server thread] [INFO] [trace] golem signalled at -922, 102, -847 by husk
+[16:24:52] [Server thread] [INFO] [SkyShots] q235 3153 wound: husk -10.8 by garde_prismiste
+[16:24:53] [Server thread] [INFO] [SkyShots] q235 3158 wound: husk -10.8 by garde_prismiste
+[16:24:54] [Server thread] [INFO] [SkyShots] q235 3181 garde_prismiste_jade: repos, hp 130, target husk 11.0
+[16:24:54] [Server thread] [INFO] [trace] garde_prismiste begins prisme at 11.01 from husk
+[16:24:54] [Server thread] [INFO] [SkyShots] q235 3182 garde_prismiste_jade: prisme, hp 130, target husk 11.0
+[16:24:55] [Server thread] [INFO] [SkyShots] q235 3215 wound: husk -6.3 by garde_prismiste
+[16:24:56] [Server thread] [INFO] [SkyShots] q235 3225 wound: husk -6.3 by garde_prismiste
+[16:24:57] [Server thread] [INFO] [SkyShots] q235 3254 garde_prismiste_jade: repos, hp 130, target husk 11.0
+[16:24:57] [Server thread] [INFO] [trace] garde_prismiste begins eclats at 11.00 from husk
+[16:24:57] [Server thread] [INFO] [SkyShots] q235 3255 garde_prismiste_jade: eclats, hp 130, target husk 11.0
+[16:24:58] [Server thread] [INFO] [SkyShots] q236 mage in water: true, foe at 354.93277 of 400
+[16:24:58] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q236_mage_eau.png  sky=0.617 ms/frame over 313 frames  fps=37  land=scarlet_wastes  dome=color
+[16:24:59] [Server thread] [INFO] [SkyShots] q235 3280 wound: garde_prismiste -340282346638528860000000000000000000000.0 by genericKill
+[16:24:59] [Server thread] [INFO] [SkyShots] q235 3280 wound: husk -340282346638528860000000000000000000000.0 by genericKill
+[16:24:59] [Render thread] [INFO] [SkyShots] q235 done
+[16:25:04] [Render thread] [INFO] [SkyShots] done
+[16:25:04] [Render thread] [INFO] Stopping!
+[16:25:04] [Render thread] [INFO] JEI StartEventObserver received class net.minecraftforge.client.event.ClientPlayerNetworkEvent$LoggingOut
+[16:25:04] [Render thread] [INFO] JEI StartEventObserver transitioning state from JEI_STARTED to DISABLED
+[16:25:04] [Render thread] [INFO] Stopping JEI
+[16:25:04] [Render thread] [INFO] Sending Runtime Unavailable...
+[16:25:04] [Render thread] [INFO] Stopping JEI GUI
+[16:25:04] [Render thread] [INFO] Sending Runtime Unavailable took 3.402 ms
+[16:25:04] [Server thread] [INFO] SkyTester lost connection: Disconnected
+[16:25:04] [Server thread] [INFO] SkyTester left the game
+[16:25:04] [Server thread] [INFO] Stopping singleplayer server as player logged out
+[16:25:04] [Server thread] [INFO] Stopping server
+[16:25:04] [Server thread] [INFO] Saving players
+[16:25:04] [Server thread] [INFO] Saving worlds
+[16:25:05] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:overworld
+[16:25:06] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/behemothmoon:behemoon
+[16:25:06] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_nether
+[16:25:06] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_end
+[16:25:06] [Server thread] [INFO] ThreadedAnvilChunkStorage (skyshots_plain): All chunks are saved
+[16:25:06] [Server thread] [INFO] ThreadedAnvilChunkStorage (behemoon): All chunks are saved
+[16:25:06] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[16:25:06] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[16:25:06] [Server thread] [INFO] ThreadedAnvilChunkStorage: All dimensions are saved
