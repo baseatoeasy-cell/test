@@ -57,7 +57,7 @@ public final class SyrkhaClient {
     static final class DragonView extends GeoEntityRenderer<Syrkha> {
         DragonView(EntityRendererProvider.Context ctx){super(ctx,new Model());shadowRadius=1.6f;addRenderLayer(new Heat(this));}
         @Override protected float getDeathMaxRotation(Syrkha d){return 0;}
-        @Override protected int getBlockLightLevel(Syrkha d,net.minecraft.core.BlockPos at){return d.ash()?Math.max(9,super.getBlockLightLevel(d,at)):super.getBlockLightLevel(d,at);}
+        @Override protected int getBlockLightLevel(Syrkha d,net.minecraft.core.BlockPos at){return d.ash()?Math.max(15,super.getBlockLightLevel(d,at)):super.getBlockLightLevel(d,at);}
         @Override public void render(Syrkha d,float yaw,float pt,PoseStack pose,MultiBufferSource source,int light) {
             pose.pushPose();
             if(d.ash()) {
@@ -72,7 +72,7 @@ public final class SyrkhaClient {
             Vec3 base=d.getPosition(pt);
             Vec3 mouth=d.point(0,pt).subtract(base);
             Vec3 dir=Vec3.directionFromRotation(0,Mth.rotLerp(pt,d.yBodyRotO,d.yBodyRot));
-            HeatMesh fx=new HeatMesh(pose,source,age);
+            HeatMesh fx=new HeatMesh(pose,source,age);fx.soft=d.ash();
             if(d.action()==Act.GLIDE || d.action()==Act.BANK_LEFT || d.action()==Act.BANK_RIGHT || d.action()==Act.SWOOP) {
                 for(int i=6;i<8;i++)fx.slipstream(d.point(i,pt).subtract(base),dir);
             }

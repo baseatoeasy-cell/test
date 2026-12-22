@@ -136,7 +136,7 @@ public final class Syrkha extends PathfinderMob implements GeoEntity {
             Vec3 tip=point(random.nextBoolean()?6:7,1),mid=point(5,1),p=mid.lerp(tip,random.nextFloat());
             if(random.nextInt(4)==0)p=mid.lerp(point(random.nextBoolean()?1:3,1),random.nextFloat());
             p=p.add(random.nextGaussian()*.4,random.nextGaussian()*.25,random.nextGaussian()*.4);
-            float g=.30f+.34f*random.nextFloat();
+            float g=.70f+.30f*random.nextFloat();
             net.minecraft.core.particles.ParticleOptions kind=random.nextInt(9)==0?net.minecraft.core.particles.ParticleTypes.FLAME:random.nextInt(3)==0?net.minecraft.core.particles.ParticleTypes.WHITE_ASH
                 :new net.minecraft.core.particles.DustParticleOptions(new Vector3f(g,g*.96f,g),1.5f);
             level().addParticle(kind,true,p.x,p.y,p.z,random.nextGaussian()*.02,-.05,random.nextGaussian()*.02);
@@ -444,7 +444,7 @@ public final class Syrkha extends PathfinderMob implements GeoEntity {
         if(victim==null && (airborne>245 || --rest<=0))returning=true;
         if(victim!=null && landAt==null && action()!=HOVER && action()!=SWOOP) {
             boolean grounded=victim.onGround() || victim.getY()-surface(victim.position())<3;
-            if(grounded && (swoops>=2 || airborne>360) || airStuck>40) {
+            if(grounded && !ash() && (swoops>=2 || airborne>360) || airStuck>40) {
                 Vec3 side=position().subtract(victim.position());
                 side=new Vec3(side.x,0,side.z);
                 side=side.lengthSqr()<1?facing().scale(-1):side.normalize();
@@ -496,7 +496,9 @@ public final class Syrkha extends PathfinderMob implements GeoEntity {
                 entityData.set(BREATH,false);
                 aim=victim.getBoundingBox().getCenter();
                 runIn=position();swoops++;
-                attack(SWOOP,70);
+                // one of ash burns twice before it dives, and never settles on the ground
+                if(ash() && swoops%3!=0){cooldown.put(SWOOP,34);change(FLIGHT);}
+                else attack(SWOOP,70);
             }
             return;
         }
@@ -533,6 +535,7 @@ public final class Syrkha extends PathfinderMob implements GeoEntity {
     private boolean ready(Act a) {return cooldown.getOrDefault(a,0)==0 && previous!=a;}
     private void attack(Act a,int cd) {previous=a;cooldown.put(a,cd);change(a);}
     private void combat(LivingEntity victim){
+        if(ash() && canAscend()){blast(6,.9);change(TAKEOFF);return;}
         double d=flat(position(),victim.position());
         float angle=Math.abs(Mth.wrapDegrees(yawTo(victim.position())-getYRot()));
         boolean los=visible(point(1,1),victim.getEyePosition());
@@ -737,7 +740,7 @@ public final class Syrkha extends PathfinderMob implements GeoEntity {
         if(!fire && !visible(position().add(0,2,0),e.getBoundingBox().getCenter()))return;
         struck.add(e.getUUID());
         if(e.hurt(fire?SyrkhaModule.heat(this,this):damageSources().mobAttack(this),amount*power()*(stage==3?1.12f:1f))) {
-            if(fire)e.setSecondsOnFire(3);
+            if(fire)e.setSecondsOnFire(ash()?2:3);
             if(action()==STING)e.addEffect(new MobEffectInstance(MobEffects.POISON,80,0),this);
             Vec3 q=e.position().subtract(origin);
             e.knockback(push,-q.x,-q.z);

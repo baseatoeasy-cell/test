@@ -2,6 +2,7 @@ package dev.behemothmoon.kharzuul;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
+import dev.behemothmoon.registry.ModParticles;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -22,10 +23,11 @@ import java.util.UUID;
 /** What his blows leave in the world for a moment: marks on the ground, waves, fissures, arrows, meteors, bolts, the ray. */
 final class Effets {
 
-    static final DustParticleOptions ROUGE = new DustParticleOptions(new Vector3f(1.0F, 0.16F, 0.06F), 2.4F);
-    static final DustParticleOptions BRAISE = new DustParticleOptions(new Vector3f(1.0F, 0.42F, 0.10F), 1.7F);
-    static final DustParticleOptions OR = new DustParticleOptions(new Vector3f(1.0F, 0.78F, 0.32F), 2.2F);
-    static final DustParticleOptions CENDRE = new DustParticleOptions(new Vector3f(0.56F, 0.53F, 0.57F), 2.3F);
+    // light, not dust: his fight is seen in the dark
+    static final ParticleOptions ROUGE = ModParticles.KHAR_ROUGE.get();
+    static final ParticleOptions BRAISE = ModParticles.KHAR_BRAISE.get();
+    static final ParticleOptions OR = ModParticles.KHAR_OR.get();
+    static final DustParticleOptions CENDRE = new DustParticleOptions(new Vector3f(0.95F, 0.92F, 0.96F), 2.3F);
     static final DustParticleOptions NOIR = new DustParticleOptions(new Vector3f(0.05F, 0.01F, 0.03F), 2.6F);
 
     private Effets() {

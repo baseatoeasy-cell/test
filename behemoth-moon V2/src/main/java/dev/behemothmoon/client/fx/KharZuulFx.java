@@ -93,6 +93,7 @@ public final class KharZuulFx {
         if (!(e instanceof KharZuul k) || e.deathTime > 0) {
             return;
         }
+        KharZuulLumiere.dessiner(k, ps, buffers, partial);
         float r = k.trouVue();
         if (r < 0.05F) {
             return;

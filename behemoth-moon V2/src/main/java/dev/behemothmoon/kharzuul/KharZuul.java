@@ -73,6 +73,8 @@ public final class KharZuul extends BehemoonCreature {
     /** Strength of the aura (hundredths) and size of the hole above him (tenths of a block), for the client. */
     private static final EntityDataAccessor<Integer> AURA = SynchedEntityData.defineId(KharZuul.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> TROU = SynchedEntityData.defineId(KharZuul.class, EntityDataSerializers.INT);
+    /** Where his ray strikes: the light is drawn from it. */
+    private static final EntityDataAccessor<org.joml.Vector3f> VISEE = SynchedEntityData.defineId(KharZuul.class, EntityDataSerializers.VECTOR3);
     private float auraVue, trouVue, trouHaut = 14, trouHautO = 14;
 
     /** For the automatic trial only: players that are not in the world's list, and who wants to read what happens. */
@@ -146,10 +148,15 @@ public final class KharZuul extends BehemoonCreature {
         entityData.define(RYTHME, 1.0F);
         entityData.define(AURA, 0);
         entityData.define(TROU, 0);
+        entityData.define(VISEE, new org.joml.Vector3f());
     }
 
     public float auraVue() {
         return auraVue;
+    }
+
+    public Vec3 visee() {
+        return new Vec3(entityData.get(VISEE));
     }
 
     public float trouVue() {
@@ -1365,6 +1372,7 @@ public final class KharZuul extends BehemoonCreature {
             }
         }
         Vec3 c = Effets.auSol(w, new Vec3(rayonX, getY(), rayonZ));
+        entityData.set(VISEE, c.toVector3f());
         Vec3 d = c.subtract(o);
         double l = d.length();
         for (double s = 0; s < l; s += 1.1) {
