@@ -3120,6 +3120,9 @@ public final class SkyShots {
                 server.executeBlocking(() -> {
                     if (pp > 0) {
                         q235c(0).setHealth(q235c(0).getMaxHealth() * (pp == 1 ? 0.55F : 0.36F));
+                        if (home236 != null) {
+                            q235c(0).teleportTo(home236.x, home236.y, home236.z);
+                        }
                     }
                     view(server, q235c(0), 11, 20, 0.1, 2);
                 });
@@ -3133,7 +3136,10 @@ public final class SkyShots {
             for (int k = 0; k < 7; k++) {
                 final int kk = k;
                 STEPS.add(mc2 -> {
-                    view(server, q235c(0), kk % 3 == 0 ? 12 : kk % 3 == 1 ? 3.4 : 7, 25 * (kk % 5) - 50, 0.1, 2);
+                    server.executeBlocking(() -> {
+                        double r = kk % 3 == 0 ? 11 : kk % 3 == 1 ? 4 : 7, a = Math.toRadians(47 * kk + 30 * pp);
+                        look(server, home236.add(Math.sin(a) * r, 0.1, Math.cos(a) * r), q235c(0).position().add(0, 2, 0));
+                    });
                     return 24;
                 });
                 if (k % 3 == 1) {
