@@ -1352,6 +1352,9 @@ public final class KharZuul extends BehemoonCreature {
         p.hurt(new DamageSource(type, this), (float) (p.getMaxHealth() * part));
         note(String.format(java.util.Locale.ROOT, "touche MARTEAU %.0f%%", 100 * part));
         note(String.format(java.util.Locale.ROOT, "marteau : %s %.1f -> %.1f sur %.1f", p.getGameProfile().getName(), avant, p.getHealth() + p.getAbsorptionAmount(), p.getMaxHealth()));
+        if (System.getProperty("behemothmoon.skyshots.kharzuul") != null) {
+            dev.behemothmoon.BehemothMoon.LOGGER.info("[Khar'Zuul] marteau : {} -> {} sur {}, armure {}", avant, p.getHealth() + p.getAbsorptionAmount(), p.getMaxHealth(), p.getArmorValue());
+        }
         Vec3 d = p.position().subtract(centre).multiply(1, 0, 1);
         d = d.lengthSqr() < 1e-4 ? Vec3.directionFromRotation(0, cap) : d.normalize();
         // it takes life, it does not throw anyone off the edge of the arena

@@ -6871,6 +6871,8 @@ public final class SkyShots {
             command(server, "gamemode survival @a");
             command(server, "effect give @a minecraft:resistance infinite 4 true");
             command(server, "effect give @a minecraft:regeneration infinite 4 true");
+            command(server, "item replace entity @p armor.chest with minecraft:netherite_chestplate{Enchantments:[{id:\"minecraft:protection\",lvl:4s}]}");
+            command(server, "item replace entity @p armor.legs with minecraft:netherite_leggings");
             return 10;
         });
         Object[][] attaques = {{1, 2, "RELEVE", 14.0, new int[]{36, 60}}, {1, 3, "OMBRES", 14.0, new int[]{34, 60}}, {1, 3, "VEINES", 12.0, new int[]{16, 30}}, {1, 3, "ONDE", 14.0, new int[]{40, 74}}, {2, 1, "METEORITES", 22.0, new int[]{22, 32, 42}}, {2, 1, "SAUT", 24.0, new int[]{22, 28}},
