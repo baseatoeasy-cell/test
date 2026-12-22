@@ -1,0 +1,200 @@
+[01:56:39] [Worker-Main-2] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@77eb243e and Constant[value=6.5]
+[01:56:39] [Worker-Main-1] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@44fb933b and Constant[value=6.5]
+[01:56:39] [Worker-Main-2] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@77eb243e and Constant[value=6.5]
+[01:56:39] [Worker-Main-3] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@6e8c42f9 and Constant[value=6.5]
+[01:56:39] [Worker-Main-1] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@44fb933b and Constant[value=6.5]
+[01:56:39] [Worker-Main-1] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@44fb933b and Constant[value=6.5]
+[01:56:39] [Worker-Main-1] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@44fb933b and Constant[value=6.5]
+[01:56:39] [Worker-Main-2] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@77eb243e and Constant[value=6.5]
+[01:56:39] [Worker-Main-3] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@6e8c42f9 and Constant[value=6.5]
+[01:56:39] [Worker-Main-1] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@44fb933b and Constant[value=6.5]
+[01:56:39] [Worker-Main-3] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@6e8c42f9 and Constant[value=6.5]
+[01:56:39] [Worker-Main-3] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@6e8c42f9 and Constant[value=6.5]
+[01:56:39] [Worker-Main-2] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@77eb243e and Constant[value=6.5]
+[01:56:39] [Worker-Main-2] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@77eb243e and Constant[value=6.5]
+[01:56:39] [Worker-Main-2] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@77eb243e and Constant[value=6.5]
+[01:56:39] [Worker-Main-3] [WARN] Creating a MAX function between two non-overlapping inputs: net.minecraft.world.level.levelgen.NoiseChunk$FlatCache@6e8c42f9 and Constant[value=6.5]
+[01:56:41] [Server thread] [INFO] [SkyShots] q235 1009 korvath_ii: korvath.veille, hp 418, target player 12.0
+[01:56:41] [Server thread] [INFO] [SkyShots] q235 1027 korvath_ii: korvath.jugement, hp 418, target player 12.0
+[01:56:46] [Render thread] [INFO] [SkyShots] q235 korvath_jugement: magic 0, spells 0
+[01:56:46] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q235_korvath_jugement.png  sky=0.564 ms/frame over 397 frames  fps=38  land=scarlet_wastes  dome=color
+[01:56:49] [Server thread] [INFO] [SkyShots] q235 1180 korvath_ii: korvath.apogee, hp 266, target player 2.9
+[01:56:49] [Render thread] [INFO] [System] [CHAT]  Korvath  Enough!
+[01:56:50] [Render thread] [INFO] [System] [CHAT]  Korvath  Let the Legions witness your execution!
+[01:56:52] [Render thread] [INFO] Behemoth Moon: creature model korvath_iii read (106 nodes, 1 meshes, 21 clips)
+[01:56:52] [Render thread] [INFO] [SkyShots] q235 korvath_apogee: magic 0, spells 0
+[01:56:52] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q235_korvath_apogee.png  sky=0.571 ms/frame over 160 frames  fps=27  land=scarlet_wastes  dome=color
+[01:56:54] [Server thread] [INFO] [SkyShots] q235 1274 korvath_iii: korvath.veille, hp 266, target player 9.0
+[01:56:54] [Server thread] [INFO] [SkyShots] q235 1286 korvath_iii: korvath.rempart, hp 266, target player 9.0
+[01:56:55] [Render thread] [INFO] [System] [CHAT]  Korvath  Protect your commander!
+[01:56:58] [Server thread] [INFO] [SkyShots] q235 1361 korvath_iii: korvath.veille, hp 266, target player 5.3
+[01:56:59] [Server thread] [INFO] [SkyShots] q235 1376 korvath_iii: korvath.verdict, hp 266, target player 2.9
+[01:56:59] [Render thread] [INFO] [System] [CHAT]  Korvath  On your knees!
+[01:57:03] [Render thread] [INFO] [SkyShots] q235 korvath_verdict: magic 0, spells 0
+[01:57:03] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q235_korvath_verdict.png  sky=0.602 ms/frame over 289 frames  fps=26  land=scarlet_wastes  dome=color
+[01:57:07] [Render thread] [INFO] [SkyShots] q235 korvath_verdict_onde: magic 0, spells 0
+[01:57:07] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q235_korvath_verdict_onde.png  sky=0.609 ms/frame over 92 frames  fps=26  land=scarlet_wastes  dome=color
+[01:57:07] [Render thread] [INFO] [SkyShots] q235 camera after the Verdict: THIRD_PERSON_BACK
+[01:57:07] [Server thread] [INFO] [SkyShots] q235 korvath: phase look korvath_iii, hp 266 / 760, speed 0.325, attack 40.6, armour 28.0, titans 2
+[01:57:07] [Server thread] [INFO] [SkyShots] q235 1541 wound: korvath -77600.0 by player
+[01:57:07] [Server thread] [INFO] SkyTester has completed the challenge [The Executioner Kneels]
+[01:57:07] [Server thread] [INFO] [SkyShots] q235 1542 korvath_iii: korvath.chute, hp 0, target player 9.0
+[01:57:07] [Render thread] [INFO] [System] [CHAT] SkyTester has completed the challenge [The Executioner Kneels]
+[01:57:07] [Render thread] [INFO] Loaded 109 advancements
+[01:57:07] [Render thread] [INFO] [System] [CHAT]  Korvath  Forgive me…
+[01:57:09] [Server thread] [INFO] [trace] titan_de_korvath begins souffle_feu at 8.95 from player
+[01:57:09] [Server thread] [INFO] [trace] titan_de_korvath begins souffle_feu at 8.99 from player
+[01:57:09] [Render thread] [INFO] [System] [CHAT]  Korvath  My lord…
+[01:57:10] [Render thread] [INFO] [SkyShots] q235 korvath_mort: magic 0, spells 0
+[01:57:10] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q235_korvath_mort.png  sky=0.603 ms/frame over 70 frames  fps=26  land=scarlet_wastes  dome=color
+[01:57:13] [Server thread] [INFO] [trace] titan_de_korvath begins frappe_du_sol at 3.29 from player
+[01:57:13] [Server thread] [INFO] [trace] titan_de_korvath begins coup_de_pied at 3.39 from player
+[01:57:14] [Server thread] [INFO] [trace] titan_de_korvath strikes coup_de_pied with its foe at 3.31 (dy 0.20)
+[01:57:14] [Server thread] [INFO] [trace] titan_de_korvath blow (reach 3.3, arc 70.0, yaw 43, body 43) on player: foe true, flat 3.00, dy 0.20, angle 0, clear true
+[01:57:14] [Server thread] [INFO] [trace] titan_de_korvath blow (reach 3.3, arc 70.0, yaw 43, body 43) on titan_de_korvath: foe false, flat 1.36, dy 0.00, angle 64, clear true
+[01:57:14] [Server thread] [INFO] [SkyShots] q235 loot: [1 ember_bloom, 1 ember_bloom, 1 ember_bloom, 1 ember_bloom, 1 ember_bloom, 1 ember_bloom, 1 bone, 1 ember_bloom, 1 ember_bloom, 1 ember_bloom, 1 ember_bloom, 2 ember_bloom, 1 ember_bloom, 2 feather, 1 ember_bloom, 3 feather, 1 ember_bloom, 1 trophee_korvath, 4 sanguinite_block, 4 heliorite, 7 raw_sanguinite, 12 lunar_coal, 1 ember_bloom, 1 ember_bloom, 1 ember_bloom, 1 ember_bloom, 1 ember_bloom, 1 ember_bloom, 2 feather, 2 ember_bloom, 1 ember_bloom, 1 ember_bloom, 1 ember_bloom, 1 ember_bloom, 2 ember_bloom], orbs 1164, player total xp 0
+[01:57:14] [Server thread] [INFO] [SkyShots] q235 1686 wound: titan_de_korvath -340282346638528860000000000000000000000.0 by genericKill
+[01:57:14] [Server thread] [INFO] [SkyShots] q235 1686 wound: titan_de_korvath -340282346638528860000000000000000000000.0 by genericKill
+[01:57:15] [Server thread] [INFO] [SkyShots] q235 1698 ysmera: ysmera.veille, hp 900, target -
+[01:57:15] [Render thread] [INFO] Behemoth Moon: creature model ysmera read (188 nodes, 1 meshes, 13 clips)
+[01:57:18] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q235_ysmera_repos.png  sky=0.598 ms/frame over 215 frames  fps=27  land=scarlet_wastes  dome=color
+[01:57:18] [Server thread] [INFO] [SkyShots] q235 ysmera challenged: CONSUME
+[01:57:18] [Server thread] [INFO] [SkyShots] q235 1766 ysmera: ysmera.spectres, hp 1024, target player 7.8
+[01:57:18] [Server thread] [INFO] [trace] graveur_des_sceaux begins graveur.rayon at 8.88 from player
+[01:57:18] [Server thread] [INFO] [trace] aiguilleur_de_sang begins aiguilleur.salve at 7.93 from player
+[01:57:18] [Render thread] [INFO] Behemoth Moon: creature model graveur_des_sceaux read (288 nodes, 241 meshes, 6 clips)
+[01:57:18] [Render thread] [INFO] Behemoth Moon: creature model aiguilleur_de_sang read (133 nodes, 100 meshes, 4 clips)
+[01:57:20] [Render thread] [INFO] Behemoth Moon: creature model spectre_infernal read (48 nodes, 1 meshes, 5 clips)
+[01:57:21] [Render thread] [INFO] [SkyShots] q235 ysmera_spectres: magic 18, spells 0
+[01:57:21] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q235_ysmera_spectres.png  sky=0.674 ms/frame over 42 frames  fps=14  land=scarlet_wastes  dome=color
+[01:57:22] [Server thread] [INFO] [trace] graveur_des_sceaux begins graveur.zone at 8.88 from player
+[01:57:22] [Render thread] [INFO] [SkyShots] q235 ysmera_spectres_vol: magic 3, spells 0
+[01:57:22] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q235_ysmera_spectres_vol.png  sky=0.623 ms/frame over 24 frames  fps=13  land=scarlet_wastes  dome=color
+[01:57:23] [Server thread] [INFO] [SkyShots] q235 1850 ysmera: ysmera.veille, hp 1024, target player 7.8
+[01:57:24] [Server thread] [INFO] [SkyShots] q235 1869 ysmera: ysmera.chaines, hp 1024, target player 7.8
+[01:57:24] [Server thread] [INFO] [trace] aiguilleur_de_sang begins aiguilleur.salve at 7.93 from player
+[01:57:25] [Server thread] [INFO] [trace] graveur_des_sceaux begins graveur.renfort at 8.88 from player
+[01:57:25] [Render thread] [INFO] [SkyShots] q235 ysmera_chaines: magic 55, spells 0
+[01:57:25] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q235_ysmera_chaines.png  sky=0.571 ms/frame over 39 frames  fps=14  land=scarlet_wastes  dome=color
+[01:57:26] [Render thread] [INFO] [SkyShots] q235 ysmera_chaines_prises: magic 12, spells 0
+[01:57:26] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q235_ysmera_chaines_prises.png  sky=0.600 ms/frame over 18 frames  fps=15  land=scarlet_wastes  dome=color
+[01:57:27] [Server thread] [INFO] [SkyShots] q235 1941 ysmera: ysmera.rayon, hp 1024, target player 7.8
+[01:57:28] [Server thread] [INFO] [trace] graveur_des_sceaux begins graveur.rayon at 8.88 from player
+[01:57:29] [Server thread] [INFO] [trace] aiguilleur_de_sang begins aiguilleur.salve at 7.93 from player
+[01:57:29] [Render thread] [INFO] [SkyShots] q235 ysmera_rayon: magic 26, spells 0
+[01:57:29] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q235_ysmera_rayon.png  sky=0.660 ms/frame over 56 frames  fps=15  land=scarlet_wastes  dome=color
+[01:57:30] [Server thread] [INFO] [SkyShots] q235 ysmera: blow through the dome false, links 1, chain blows true true
+[01:57:30] [Render thread] [INFO] [SkyShots] q235 ysmera_rupture: magic 44, spells 0
+[01:57:30] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q235_ysmera_rupture.png  sky=0.663 ms/frame over 9 frames  fps=16  land=scarlet_wastes  dome=color
+[01:57:32] [Server thread] [INFO] [trace] graveur_des_sceaux begins graveur.zone at 8.88 from player
+[01:57:33] [Server thread] [INFO] [SkyShots] q235 2053 ysmera: ysmera.veille, hp 1024, target player 7.8
+[01:57:34] [Server thread] [INFO] [SkyShots] q235 2072 ysmera: ysmera.feu_celeste, hp 1024, target player 7.8
+[01:57:34] [Server thread] [INFO] [trace] aiguilleur_de_sang begins aiguilleur.salve at 7.93 from player
+[01:57:36] [Server thread] [INFO] [SkyShots] q235 2111 wound: spectre_infernal -7.8 by aiguilleur_de_sang
+[01:57:37] [Server thread] [INFO] [trace] graveur_des_sceaux begins graveur.rayon at 8.88 from player
+[01:57:37] [Render thread] [INFO] [SkyShots] q235 ysmera_feu: magic 30, spells 0
+[01:57:37] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q235_ysmera_feu.png  sky=0.613 ms/frame over 121 frames  fps=16  land=scarlet_wastes  dome=color
+[01:57:39] [Render thread] [INFO] [SkyShots] q235 ysmera_feu_2: magic 37, spells 0
+[01:57:39] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q235_ysmera_feu_2.png  sky=0.604 ms/frame over 32 frames  fps=18  land=scarlet_wastes  dome=color
+[01:57:39] [Server thread] [INFO] [SkyShots] q235 2183 ysmera: ysmera.ascension, hp 563, target player 9.0
+[01:57:39] [Server thread] [INFO] [trace] aiguilleur_de_sang begins aiguilleur.salve at 9.13 from player
+[01:57:42] [Server thread] [INFO] [trace] graveur_des_sceaux begins graveur.zone at 10.10 from player
+[01:57:42] [Render thread] [INFO] [SkyShots] q235 ysmera_ascension: magic 21, spells 0
+[01:57:42] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q235_ysmera_ascension.png  sky=0.629 ms/frame over 59 frames  fps=16  land=scarlet_wastes  dome=color
+[01:57:43] [Render thread] [INFO] Behemoth Moon: creature model ysmera_ii read (0 nodes, 0 meshes, 0 clips)
+[01:57:43] [Server thread] [INFO] [trace] graveur_des_sceaux begins graveur.renfort at 10.79 from player
+[01:57:43] [Server thread] [INFO] [trace] aiguilleur_de_sang begins aiguilleur.salve at 10.79 from player
+[01:57:43] [Render thread] [INFO] [SkyShots] q235 ysmera_ascension_eclat: magic 31, spells 0
+[01:57:43] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q235_ysmera_ascension_eclat.png  sky=0.583 ms/frame over 8 frames  fps=16  land=scarlet_wastes  dome=color
+[01:57:45] [Server thread] [INFO] [trace] aiguilleur_de_sang begins aiguilleur.salve at 9.13 from player
+[01:57:45] [Server thread] [INFO] [trace] graveur_des_sceaux begins graveur.rayon at 10.10 from player
+[01:57:46] [Server thread] [INFO] [trace] graveur_des_sceaux begins graveur.zone at 10.79 from player
+[01:57:46] [Server thread] [INFO] [SkyShots] q235 2327 ysmera_ii: ysmera.veille, hp 819, target player 9.0
+[01:57:47] [Server thread] [INFO] [SkyShots] q235 2346 ysmera_ii: ysmera.rayon, hp 819, target player 9.0
+[01:57:48] [Server thread] [INFO] [trace] aiguilleur_de_sang begins aiguilleur.salve at 10.79 from player
+[01:57:48] [Server thread] [INFO] [trace] graveur_des_sceaux begins graveur.renfort at 10.10 from player
+[01:57:49] [Server thread] [INFO] [SkyShots] q235 2387 ysmera_ii: ysmera.eclipse, hp 358, target player 9.0
+[01:57:50] [Server thread] [INFO] [trace] graveur_des_sceaux begins graveur.rayon at 10.79 from player
+[01:57:50] [Server thread] [INFO] [trace] aiguilleur_de_sang begins aiguilleur.salve at 9.13 from player
+[01:57:52] [Server thread] [INFO] [trace] graveur_des_sceaux begins graveur.zone at 10.10 from player
+[01:57:53] [Render thread] [INFO] [SkyShots] q235 ysmera_eclipse: magic 22, spells 0
+[01:57:53] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q235_ysmera_eclipse.png  sky=0.611 ms/frame over 184 frames  fps=18  land=scarlet_wastes  dome=color
+[01:57:53] [Server thread] [INFO] [trace] aiguilleur_de_sang begins aiguilleur.salve at 10.79 from player
+[01:57:54] [Render thread] [INFO] Behemoth Moon: creature model ysmera_iii read (0 nodes, 0 meshes, 0 clips)
+[01:57:54] [Server thread] [INFO] [trace] graveur_des_sceaux begins graveur.rayon at 12.12 from player
+[01:57:54] [Server thread] [INFO] [trace] aiguilleur_de_sang begins aiguilleur.salve at 12.12 from player
+[01:57:55] [Server thread] [INFO] [trace] aiguilleur_de_sang begins aiguilleur.salve at 9.13 from player
+[01:57:55] [Server thread] [INFO] [trace] graveur_des_sceaux begins graveur.rayon at 10.10 from player
+[01:57:57] [Server thread] [INFO] [trace] graveur_des_sceaux begins graveur.zone at 10.79 from player
+[01:57:57] [Server thread] [INFO] [trace] graveur_des_sceaux begins graveur.zone at 12.12 from player
+[01:57:58] [Server thread] [INFO] [SkyShots] q235 2551 ysmera_iii: ysmera.veille, hp 358, target player 9.0
+[01:57:59] [Server thread] [INFO] [SkyShots] q235 2570 ysmera_iii: ysmera.spectres, hp 358, target player 9.0
+[01:57:59] [Server thread] [INFO] [trace] aiguilleur_de_sang begins aiguilleur.salve at 10.79 from player
+[01:57:59] [Server thread] [INFO] [trace] aiguilleur_de_sang begins aiguilleur.salve at 12.12 from player
+[01:58:00] [Server thread] [INFO] [trace] graveur_des_sceaux begins graveur.rayon at 10.79 from player
+[01:58:00] [Server thread] [INFO] [trace] aiguilleur_de_sang begins aiguilleur.salve at 9.13 from player
+[01:58:00] [Server thread] [INFO] [trace] graveur_des_sceaux begins graveur.renfort at 12.12 from player
+[01:58:02] [Server thread] [INFO] [trace] graveur_des_sceaux begins graveur.zone at 10.10 from player
+[01:58:03] [Server thread] [INFO] [SkyShots] q235 2654 ysmera_iii: ysmera.veille, hp 614, target player 9.0
+[01:58:03] [Server thread] [INFO] [trace] graveur_des_sceaux begins graveur.renfort at 10.79 from player
+[01:58:04] [Server thread] [INFO] [SkyShots] q235 2673 ysmera_iii: ysmera.chaines, hp 614, target player 9.0
+[01:58:04] [Server thread] [INFO] [trace] graveur_des_sceaux begins graveur.rayon at 12.12 from player
+[01:58:04] [Server thread] [INFO] [trace] aiguilleur_de_sang begins aiguilleur.salve at 10.79 from player
+[01:58:04] [Server thread] [INFO] [trace] aiguilleur_de_sang begins aiguilleur.salve at 12.12 from player
+[01:58:05] [Server thread] [INFO] [SkyShots] q235 2700 wound: spectre_infernal -7.8 by aiguilleur_de_sang
+[01:58:05] [Server thread] [INFO] [trace] graveur_des_sceaux begins graveur.rayon at 10.10 from player
+[01:58:06] [Server thread] [INFO] [trace] aiguilleur_de_sang begins aiguilleur.salve at 9.13 from player
+[01:58:07] [Server thread] [INFO] [trace] graveur_des_sceaux begins graveur.zone at 10.79 from player
+[01:58:07] [Server thread] [INFO] [SkyShots] q235 2745 ysmera_iii: ysmera.rayon, hp 614, target player 9.0
+[01:58:07] [Server thread] [INFO] [trace] graveur_des_sceaux begins graveur.zone at 12.06 from player
+[01:58:09] [Server thread] [INFO] [trace] graveur_des_sceaux begins graveur.renfort at 10.10 from player
+[01:58:09] [Server thread] [INFO] [trace] aiguilleur_de_sang begins aiguilleur.salve at 10.79 from player
+[01:58:10] [Server thread] [INFO] [trace] aiguilleur_de_sang begins aiguilleur.salve at 12.12 from player
+[01:58:10] [Render thread] [INFO] [SkyShots] q235 ysmera_iii: magic 19, spells 0
+[01:58:10] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q235_ysmera_iii.png  sky=0.590 ms/frame over 222 frames  fps=10  land=scarlet_wastes  dome=color
+[01:58:10] [Server thread] [INFO] [trace] graveur_des_sceaux begins graveur.rayon at 10.79 from player
+[01:58:10] [Server thread] [INFO] [SkyShots] q235 ysmera: look ysmera_iii, hp 614 / 1024, attack 40.6, armour 22.4, mages 6, wraiths 5
+[01:58:10] [Server thread] [INFO] [SkyShots] q235 2805 wound: spectre_infernal -7.8 by aiguilleur_de_sang
+[01:58:11] [Server thread] [INFO] [trace] aiguilleur_de_sang begins aiguilleur.salve at 9.13 from player
+[01:58:11] [Server thread] [INFO] [SkyShots] q235 2823 wound: spectre_infernal -7.8 by aiguilleur_de_sang
+[01:58:12] [Server thread] [INFO] [trace] graveur_des_sceaux begins graveur.rayon at 10.88 from player
+[01:58:12] [Server thread] [INFO] [trace] graveur_des_sceaux begins graveur.zone at 10.10 from player
+[01:58:13] [Server thread] [INFO] [SkyShots] q235 2857 ysmera_iii: ysmera.veille, hp 614, target player 9.0
+[01:58:13] [Render thread] [INFO] [SkyShots] q235 ysmera_avant_mort: magic 14, spells 0
+[01:58:13] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q235_ysmera_avant_mort.png  sky=0.595 ms/frame over 38 frames  fps=12  land=scarlet_wastes  dome=color
+[01:58:13] [Server thread] [INFO] [SkyShots] q235 2864 wound: ysmera -65920.0 by player
+[01:58:13] [Server thread] [INFO] SkyTester has completed the challenge [The Thread Is Cut]
+[01:58:13] [Server thread] [INFO] [SkyShots] q235 ysmera last blow: true, alive false
+[01:58:13] [Server thread] [INFO] [SkyShots] q235 2865 ysmera_iii: ysmera.envol, hp 0, target player 8.0
+[01:58:13] [Render thread] [INFO] [System] [CHAT] SkyTester has completed the challenge [The Thread Is Cut]
+[01:58:13] [Render thread] [INFO] Loaded 110 advancements
+[01:58:15] [Render thread] [INFO] [SkyShots] q235 ysmera_mort: magic 5, spells 0
+[01:58:15] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q235_ysmera_mort.png  sky=0.604 ms/frame over 51 frames  fps=24  land=scarlet_wastes  dome=color
+[01:58:17] [Render thread] [INFO] [SkyShots] q235 ysmera_mort_fin: magic 8, spells 0
+[01:58:17] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q235_ysmera_mort_fin.png  sky=0.592 ms/frame over 32 frames  fps=24  land=scarlet_wastes  dome=color
+[01:58:21] [Server thread] [INFO] [SkyShots] q235 after her: mages 0, wraiths 0, links 0
+[01:58:21] [Server thread] [INFO] [SkyShots] q235 loot: [1 trophee_ysmera, 5 sanguinite_block, 7 heliorite, 13 lunar_coal, 1 iron_ingot, 3 iron_ingot], orbs 1605, player total xp 4
+[01:58:22] [Render thread] [INFO] [SkyShots] q235 done
+[01:58:27] [Render thread] [INFO] [SkyShots] done
+[01:58:27] [Render thread] [INFO] Stopping!
+[01:58:27] [Render thread] [INFO] JEI StartEventObserver received class net.minecraftforge.client.event.ClientPlayerNetworkEvent$LoggingOut
+[01:58:27] [Render thread] [INFO] JEI StartEventObserver transitioning state from JEI_STARTED to DISABLED
+[01:58:27] [Render thread] [INFO] Stopping JEI
+[01:58:27] [Render thread] [INFO] Sending Runtime Unavailable...
+[01:58:27] [Render thread] [INFO] Stopping JEI GUI
+[01:58:27] [Render thread] [INFO] Sending Runtime Unavailable took 3.144 ms
+[01:58:27] [Server thread] [INFO] SkyTester lost connection: Disconnected
+[01:58:27] [Server thread] [INFO] SkyTester left the game
+[01:58:27] [Server thread] [INFO] Stopping singleplayer server as player logged out
+[01:58:27] [Server thread] [INFO] Stopping server
+[01:58:27] [Server thread] [INFO] Saving players
+[01:58:27] [Server thread] [INFO] Saving worlds
+[01:58:28] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:overworld
+[01:58:28] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_nether
+[01:58:28] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_end
+[01:58:28] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/behemothmoon:behemoon
+[01:58:28] [Server thread] [INFO] ThreadedAnvilChunkStorage (skyshots_plain): All chunks are saved
+[01:58:28] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[01:58:28] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[01:58:28] [Server thread] [INFO] ThreadedAnvilChunkStorage (behemoon): All chunks are saved
+[01:58:28] [Server thread] [INFO] ThreadedAnvilChunkStorage: All dimensions are saved

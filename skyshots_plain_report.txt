@@ -1,0 +1,119 @@
+land vale: closest at 672, 100, 640, heart at 763, 100, 731 (reach 128)
+land vale at 763, 74, 731, camera at y=85
+land regolith: closest at 0, 100, 0, heart at 0, 100, 0 (reach 192)
+land regolith at 0, 100, 0, camera at y=69
+land wastes: closest at -832, 100, -768, heart at -923, 100, -859 (reach 128)
+land wastes at -923, 102, -859, camera at y=114
+land sea: closest at -896, 100, -672, heart at -1117, 100, -487 (reach 128)
+land sea at -1117, 63, -487, camera at y=69
+shaders in use: false, dome: color
+scarlet site -922 102 -858, cave BlockPos{x=-922, y=-6, z=-858}, sea BlockPos{x=-945, y=63, z=-623}
+scarlet plan: 58 steps
+teleported to -921 103 -845 ok=true
+q235 advancements loaded: 177, recipes 492
+q235 201 korvath: korvath.repos, hp 760, target -
+shot plain_scarlet_q235_korvath_repos.png  sky=2.481 ms/frame over 158 frames  fps=12  land=scarlet_wastes  dome=color
+q235 korvath challenged: CONSUME
+q235 381 korvath: korvath.entree, hp 760, target player 7.8
+q235 korvath_entree: magic 0, spells 0
+shot plain_scarlet_q235_korvath_entree.png  sky=0.864 ms/frame over 99 frames  fps=17  land=scarlet_wastes  dome=color
+q235 527 korvath_i: korvath.veille, hp 760, target player 7.8
+q235 539 korvath_i: korvath.rappel, hp 760, target player 7.8
+q235 korvath_marteau: magic 0, spells 0
+shot plain_scarlet_q235_korvath_marteau.png  sky=0.736 ms/frame over 60 frames  fps=17  land=scarlet_wastes  dome=color
+q235 633 korvath_i: korvath.veille, hp 760, target player 9.0
+q235 654 korvath_i: korvath.charge, hp 760, target player 9.0
+q235 722 korvath_i: korvath.veille, hp 760, target player 10.8
+q235 743 korvath_i: korvath.rappel, hp 760, target player 10.8
+q235 korvath titans: 2
+q235 837 korvath_i: korvath.ascension, hp 418, target player 9.0
+q235 korvath_ascension: magic 0, spells 0
+shot plain_scarlet_q235_korvath_ascension.png  sky=0.599 ms/frame over 397 frames  fps=28  land=scarlet_wastes  dome=color
+q235 919 korvath_ii: korvath.veille, hp 418, target player 9.0
+q235 931 korvath_ii: korvath.cercle, hp 418, target player 9.0
+q235 1009 korvath_ii: korvath.veille, hp 418, target player 12.0
+q235 1027 korvath_ii: korvath.jugement, hp 418, target player 12.0
+q235 korvath_jugement: magic 0, spells 0
+shot plain_scarlet_q235_korvath_jugement.png  sky=0.564 ms/frame over 397 frames  fps=38  land=scarlet_wastes  dome=color
+q235 1180 korvath_ii: korvath.apogee, hp 266, target player 2.9
+q235 korvath_apogee: magic 0, spells 0
+shot plain_scarlet_q235_korvath_apogee.png  sky=0.571 ms/frame over 160 frames  fps=27  land=scarlet_wastes  dome=color
+q235 1274 korvath_iii: korvath.veille, hp 266, target player 9.0
+q235 1286 korvath_iii: korvath.rempart, hp 266, target player 9.0
+q235 1361 korvath_iii: korvath.veille, hp 266, target player 5.3
+q235 1376 korvath_iii: korvath.verdict, hp 266, target player 2.9
+q235 korvath_verdict: magic 0, spells 0
+shot plain_scarlet_q235_korvath_verdict.png  sky=0.602 ms/frame over 289 frames  fps=26  land=scarlet_wastes  dome=color
+q235 korvath_verdict_onde: magic 0, spells 0
+shot plain_scarlet_q235_korvath_verdict_onde.png  sky=0.609 ms/frame over 92 frames  fps=26  land=scarlet_wastes  dome=color
+q235 camera after the Verdict: THIRD_PERSON_BACK
+q235 korvath: phase look korvath_iii, hp 266 / 760, speed 0.325, attack 40.6, armour 28.0, titans 2
+q235 1541 wound: korvath -77600.0 by player
+q235 1542 korvath_iii: korvath.chute, hp 0, target player 9.0
+q235 korvath_mort: magic 0, spells 0
+shot plain_scarlet_q235_korvath_mort.png  sky=0.603 ms/frame over 70 frames  fps=26  land=scarlet_wastes  dome=color
+q235 loot: [1 ember_bloom, 1 ember_bloom, 1 ember_bloom, 1 ember_bloom, 1 ember_bloom, 1 ember_bloom, 1 bone, 1 ember_bloom, 1 ember_bloom, 1 ember_bloom, 1 ember_bloom, 2 ember_bloom, 1 ember_bloom, 2 feather, 1 ember_bloom, 3 feather, 1 ember_bloom, 1 trophee_korvath, 4 sanguinite_block, 4 heliorite, 7 raw_sanguinite, 12 lunar_coal, 1 ember_bloom, 1 ember_bloom, 1 ember_bloom, 1 ember_bloom, 1 ember_bloom, 1 ember_bloom, 2 feather, 2 ember_bloom, 1 ember_bloom, 1 ember_bloom, 1 ember_bloom, 1 ember_bloom, 2 ember_bloom], orbs 1164, player total xp 0
+q235 1686 wound: titan_de_korvath -340282346638528860000000000000000000000.0 by genericKill
+q235 1686 wound: titan_de_korvath -340282346638528860000000000000000000000.0 by genericKill
+q235 1698 ysmera: ysmera.veille, hp 900, target -
+shot plain_scarlet_q235_ysmera_repos.png  sky=0.598 ms/frame over 215 frames  fps=27  land=scarlet_wastes  dome=color
+q235 ysmera challenged: CONSUME
+q235 1766 ysmera: ysmera.spectres, hp 1024, target player 7.8
+q235 ysmera_spectres: magic 18, spells 0
+shot plain_scarlet_q235_ysmera_spectres.png  sky=0.674 ms/frame over 42 frames  fps=14  land=scarlet_wastes  dome=color
+q235 ysmera_spectres_vol: magic 3, spells 0
+shot plain_scarlet_q235_ysmera_spectres_vol.png  sky=0.623 ms/frame over 24 frames  fps=13  land=scarlet_wastes  dome=color
+q235 1850 ysmera: ysmera.veille, hp 1024, target player 7.8
+q235 1869 ysmera: ysmera.chaines, hp 1024, target player 7.8
+q235 ysmera_chaines: magic 55, spells 0
+shot plain_scarlet_q235_ysmera_chaines.png  sky=0.571 ms/frame over 39 frames  fps=14  land=scarlet_wastes  dome=color
+q235 ysmera_chaines_prises: magic 12, spells 0
+shot plain_scarlet_q235_ysmera_chaines_prises.png  sky=0.600 ms/frame over 18 frames  fps=15  land=scarlet_wastes  dome=color
+q235 1941 ysmera: ysmera.rayon, hp 1024, target player 7.8
+q235 ysmera_rayon: magic 26, spells 0
+shot plain_scarlet_q235_ysmera_rayon.png  sky=0.660 ms/frame over 56 frames  fps=15  land=scarlet_wastes  dome=color
+q235 ysmera: blow through the dome false, links 1, chain blows true true
+q235 ysmera_rupture: magic 44, spells 0
+shot plain_scarlet_q235_ysmera_rupture.png  sky=0.663 ms/frame over 9 frames  fps=16  land=scarlet_wastes  dome=color
+q235 2053 ysmera: ysmera.veille, hp 1024, target player 7.8
+q235 2072 ysmera: ysmera.feu_celeste, hp 1024, target player 7.8
+q235 2111 wound: spectre_infernal -7.8 by aiguilleur_de_sang
+q235 ysmera_feu: magic 30, spells 0
+shot plain_scarlet_q235_ysmera_feu.png  sky=0.613 ms/frame over 121 frames  fps=16  land=scarlet_wastes  dome=color
+q235 ysmera_feu_2: magic 37, spells 0
+shot plain_scarlet_q235_ysmera_feu_2.png  sky=0.604 ms/frame over 32 frames  fps=18  land=scarlet_wastes  dome=color
+q235 2183 ysmera: ysmera.ascension, hp 563, target player 9.0
+q235 ysmera_ascension: magic 21, spells 0
+shot plain_scarlet_q235_ysmera_ascension.png  sky=0.629 ms/frame over 59 frames  fps=16  land=scarlet_wastes  dome=color
+q235 ysmera_ascension_eclat: magic 31, spells 0
+shot plain_scarlet_q235_ysmera_ascension_eclat.png  sky=0.583 ms/frame over 8 frames  fps=16  land=scarlet_wastes  dome=color
+q235 2327 ysmera_ii: ysmera.veille, hp 819, target player 9.0
+q235 2346 ysmera_ii: ysmera.rayon, hp 819, target player 9.0
+q235 2387 ysmera_ii: ysmera.eclipse, hp 358, target player 9.0
+q235 ysmera_eclipse: magic 22, spells 0
+shot plain_scarlet_q235_ysmera_eclipse.png  sky=0.611 ms/frame over 184 frames  fps=18  land=scarlet_wastes  dome=color
+q235 2551 ysmera_iii: ysmera.veille, hp 358, target player 9.0
+q235 2570 ysmera_iii: ysmera.spectres, hp 358, target player 9.0
+q235 2654 ysmera_iii: ysmera.veille, hp 614, target player 9.0
+q235 2673 ysmera_iii: ysmera.chaines, hp 614, target player 9.0
+q235 2700 wound: spectre_infernal -7.8 by aiguilleur_de_sang
+q235 2745 ysmera_iii: ysmera.rayon, hp 614, target player 9.0
+q235 ysmera_iii: magic 19, spells 0
+shot plain_scarlet_q235_ysmera_iii.png  sky=0.590 ms/frame over 222 frames  fps=10  land=scarlet_wastes  dome=color
+q235 ysmera: look ysmera_iii, hp 614 / 1024, attack 40.6, armour 22.4, mages 6, wraiths 5
+q235 2805 wound: spectre_infernal -7.8 by aiguilleur_de_sang
+q235 2823 wound: spectre_infernal -7.8 by aiguilleur_de_sang
+q235 2857 ysmera_iii: ysmera.veille, hp 614, target player 9.0
+q235 ysmera_avant_mort: magic 14, spells 0
+shot plain_scarlet_q235_ysmera_avant_mort.png  sky=0.595 ms/frame over 38 frames  fps=12  land=scarlet_wastes  dome=color
+q235 2864 wound: ysmera -65920.0 by player
+q235 ysmera last blow: true, alive false
+q235 2865 ysmera_iii: ysmera.envol, hp 0, target player 8.0
+q235 ysmera_mort: magic 5, spells 0
+shot plain_scarlet_q235_ysmera_mort.png  sky=0.604 ms/frame over 51 frames  fps=24  land=scarlet_wastes  dome=color
+q235 ysmera_mort_fin: magic 8, spells 0
+shot plain_scarlet_q235_ysmera_mort_fin.png  sky=0.592 ms/frame over 32 frames  fps=24  land=scarlet_wastes  dome=color
+q235 after her: mages 0, wraiths 0, links 0
+q235 loot: [1 trophee_ysmera, 5 sanguinite_block, 7 heliorite, 13 lunar_coal, 1 iron_ingot, 3 iron_ingot], orbs 1605, player total xp 4
+q235 done
+done
