@@ -815,7 +815,8 @@ public class TidesGameTests {
     }
 
     /** 3.2.0: the advancements Behemoon : Paliers asks for, and what counts as the strongest raid. */
-    @GameTest(template = "test_basin", timeoutTicks = 20)
+    // its own batch, last: one more test in the first one moves the others, and the Admiral's round no longer fits
+    @GameTest(template = "test_basin", timeoutTicks = 20, batch = "zz_paliers")
     public static void paliersLink(GameTestHelper helper) {
         for (String name : new String[]{"aboard", "pirate_helm", "strongest_raid", "fort_bonus_3"}) {
             helper.assertTrue(helper.getLevel().getServer().getAdvancements().getAdvancement(ThievesTides.id(name)) != null, "missing advancement " + name);
