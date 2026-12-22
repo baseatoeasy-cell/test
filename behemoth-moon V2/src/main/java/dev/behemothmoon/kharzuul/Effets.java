@@ -44,7 +44,7 @@ final class Effets {
                 boolean gros = p == ParticleTypes.EXPLOSION_EMITTER || p == ParticleTypes.EXPLOSION || p == NOIR || p == ParticleTypes.LARGE_SMOKE || p == ParticleTypes.CAMPFIRE_COSY_SMOKE;
                 if (p == ParticleTypes.EXPLOSION_EMITTER && d < 11 * 11) {
                     w.sendParticles(s, ParticleTypes.LAVA, true, x, y, z, 10, 0.8, 0.2, 0.8, 0);
-                } else if (d > (gros ? 3.4 * 3.4 : 1.3 * 1.3)) {
+                } else if (d > (gros ? 6 * 6 : p == ParticleTypes.LAVA || p == ParticleTypes.FLAME ? 2.6 * 2.6 : 1.5 * 1.5)) {
                     w.sendParticles(s, p, true, x, y, z, n, dx, dy, dz, v);
                 }
             }

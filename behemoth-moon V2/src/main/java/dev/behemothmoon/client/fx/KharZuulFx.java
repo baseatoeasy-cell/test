@@ -38,16 +38,16 @@ public final class KharZuulFx {
 
     /** In the model's own frame, after the body. */
     public static void corps(BehemoonCreature e, GlbModels.Loaded model, GlbPose pose, PoseStack ps, MultiBufferSource buffers, float partial) {
-        float a = e instanceof KharZuul k ? k.auraVue() : e instanceof Ombre ? 0.75F : 0.0F;
+        float a = e instanceof KharZuul k ? k.auraVue() : e instanceof Ombre ? 0.75F : (e.state() & KharZuul.CENDRE) != 0 ? 0.55F : 0.0F;
         if (a < 0.02F || e.deathTime > 0) {
             return;
         }
         float t = (e.tickCount + partial) / 20.0F;
         boolean grand = model.glb.nodes.size() < 300;
         float k = grand ? 1.8F : 1.0F;
-        coque(model.glb, pose, ps, buffers, t, 0.07F * k * (0.7F + 0.5F * a), Math.min(1.0F, 0.55F * a), 0.0F);
+        coque(model.glb, pose, ps, buffers, t, 0.10F * k * (0.7F + 0.5F * a), Math.min(1.0F, 0.95F * a), 0.0F);
         if (a > 0.4F) {
-            coque(model.glb, pose, ps, buffers, t * 1.3F + 5, 0.17F * k * (0.6F + 0.5F * a), Math.min(1.0F, 0.42F * (a - 0.2F)), 0.10F * k * a);
+            coque(model.glb, pose, ps, buffers, t * 1.3F + 5, 0.24F * k * (0.6F + 0.5F * a), Math.min(1.0F, 0.85F * (a - 0.2F)), 0.16F * k * a);
         }
     }
 
@@ -65,6 +65,13 @@ public final class KharZuulFx {
                 int[] idx = mesh.primitives.get(p).indices;
                 float[] pos = pose.positions[node.mesh][p], nor = pose.normals[node.mesh][p];
                 for (int q = 0; q + 2 < idx.length; q += 3) {
+                    // the faces turned away make the halo around him; those in front barely glow, or his body would be lost in fire
+                    int o = idx[q] * 3;
+                    float ax = m.m00() * pos[o] + m.m10() * pos[o + 1] + m.m20() * pos[o + 2] + m.m30(), ay = m.m01() * pos[o] + m.m11() * pos[o + 1] + m.m21() * pos[o + 2] + m.m31(),
+                            az = m.m02() * pos[o] + m.m12() * pos[o + 1] + m.m22() * pos[o + 2] + m.m32();
+                    float bx = n.m00() * nor[o] + n.m10() * nor[o + 1] + n.m20() * nor[o + 2], by = n.m01() * nor[o] + n.m11() * nor[o + 1] + n.m21() * nor[o + 2],
+                            bz = n.m02() * nor[o] + n.m12() * nor[o + 1] + n.m22() * nor[o + 2];
+                    float f = ax * bx + ay * by + az * bz > 0 ? force : force * 0.10F;
                     for (int c = 0; c < 4; c++) {
                         int v = idx[q + Math.min(c, 2)] * 3;
                         float nx = nor[v], ny = nor[v + 1], nz = nor[v + 2];
@@ -72,7 +79,7 @@ public final class KharZuulFx {
                         // the flames run over him as over a wall: laid flat on each face
                         float u = Math.abs(nx) > 0.7F ? z : x, w = Math.abs(ny) > 0.7F ? z : y;
                         out.vertex(m.m00() * x + m.m10() * y + m.m20() * z + m.m30(), m.m01() * x + m.m11() * y + m.m21() * z + m.m31(), m.m02() * x + m.m12() * y + m.m22() * z + m.m32(),
-                                force, force * 0.86F, force * 0.8F, 1.0F, u * 0.21F, w * 0.21F, OverlayTexture.NO_OVERLAY, LightTexture.FULL_BRIGHT,
+                                f, f * 0.86F, f * 0.8F, 1.0F, u * 0.21F, w * 0.21F, OverlayTexture.NO_OVERLAY, LightTexture.FULL_BRIGHT,
                                 n.m00() * nx + n.m10() * ny + n.m20() * nz, n.m01() * nx + n.m11() * ny + n.m21() * nz, n.m02() * nx + n.m12() * ny + n.m22() * nz);
                     }
                 }
@@ -91,7 +98,7 @@ public final class KharZuulFx {
         }
         float t = (e.tickCount + partial) / 20.0F;
         ps.pushPose();
-        ps.translate(0.0, 24.5 + 0.25 * Mth.sin(t * 0.9F), 0.0);
+        ps.translate(0.0, k.trouHaut(partial) + 0.25 * Mth.sin(t * 0.9F), 0.0);
         // the black ball
         Matrix4f m = ps.last().pose();
         Matrix3f n = ps.last().normal();

@@ -73,7 +73,7 @@ public final class KharZuul extends BehemoonCreature {
     /** Strength of the aura (hundredths) and size of the hole above him (tenths of a block), for the client. */
     private static final EntityDataAccessor<Integer> AURA = SynchedEntityData.defineId(KharZuul.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> TROU = SynchedEntityData.defineId(KharZuul.class, EntityDataSerializers.INT);
-    private float auraVue, trouVue;
+    private float auraVue, trouVue, trouHaut = 14, trouHautO = 14;
 
     /** For the automatic trial only: players that are not in the world's list, and who wants to read what happens. */
     static final List<ServerPlayer> ESSAI = new ArrayList<>();
@@ -155,10 +155,18 @@ public final class KharZuul extends BehemoonCreature {
         return trouVue;
     }
 
+    /** The hole stays above his head, whatever he does: it goes up with him. */
+    public float trouHaut(float partial) {
+        return Mth.lerp(partial, trouHautO, trouHaut);
+    }
+
     @Override
     public void tick() {
         super.tick();
         if (level().isClientSide) {
+            float[] tete = species().fxAt(clip() + "@tete", clipLoops() ? 0 : (level().getGameTime() - clipStart()) / 20.0F * clipRate());
+            trouHautO = trouHaut;
+            trouHaut += ((tete == null ? getBbHeight() : tete[1]) + 3.2F + trouVue - trouHaut) * 0.16F;
             // eased by the client: the aura is born and dies, it is not switched
             auraVue += (entityData.get(AURA) / 100.0F - auraVue) * 0.07F;
             trouVue += (entityData.get(TROU) / 10.0F - trouVue) * 0.05F;
@@ -1658,7 +1666,8 @@ public final class KharZuul extends BehemoonCreature {
                 double an = 6.283 * (i + 0.37 * k) / n, r = 6.5 + (i % 2) * 2 + k * 0.4;
                 double x = c.x + Math.cos(an) * r, z = c.z + Math.sin(an) * r, y = Effets.sol(w, x, z, getY());
                 m.moveTo(x, y, z, 0, 0);
-                if (w.getBlockState(BlockPos.containing(x, y - 0.5, z)).isAir() || !w.noCollision(m)) {
+                boolean collee = presents.stream().anyMatch(q -> q.distanceToSqr(x, y, z) < 16);
+                if (collee || w.getBlockState(BlockPos.containing(x, y - 0.5, z)).isAir() || !w.noCollision(m)) {
                     continue;
                 }
                 m.finalizeSpawn(w, w.getCurrentDifficultyAt(m.blockPosition()), MobSpawnType.MOB_SUMMONED, null, null);
