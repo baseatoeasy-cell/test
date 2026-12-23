@@ -52,7 +52,7 @@ public final class SanctuaireTrait extends Feature<NoneFeatureConfiguration> {
         if (p == null) {
             return false;
         }
-        batir(l, new BlockPos(p.getX(), Mth.clamp(p.getY() - 30, 0, 36), p.getZ()), c.random());
+        batir(l, Sanctuaires.pied(p), c.random());
         return true;
     }
 

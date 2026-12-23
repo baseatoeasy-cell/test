@@ -27,7 +27,7 @@ public final class SpectreInfernal extends FlyingMob {
     }
     public static AttributeSupplier.Builder attributes(){
         return Mob.createMobAttributes().add(Attributes.MAX_HEALTH,24).add(Attributes.ARMOR,3)
-                .add(Attributes.FLYING_SPEED,.38).add(Attributes.FOLLOW_RANGE,36).add(Attributes.ATTACK_DAMAGE,18);
+                .add(Attributes.FLYING_SPEED,.38).add(Attributes.FOLLOW_RANGE,36).add(Attributes.ATTACK_DAMAGE,15);
     }
     @Override protected void defineSynchedData(){
         super.defineSynchedData();

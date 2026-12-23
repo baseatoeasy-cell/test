@@ -95,7 +95,11 @@ public final class Eclaireuse {
             List<PontDuVal.Site> out = new java.util.ArrayList<>();
             int tried = 0;
             long t0 = System.currentTimeMillis();
-            for (PontDuVal.Site s : PontDuVal.seek(curve, o.getX(), o.getZ(), 40, 600, 24)) {
+            // (those that cut the way come first; any other only if there is none)
+            List<PontDuVal.Site> some = PontDuVal.seek(curve, o.getX(), o.getZ(), 40, 600, 24), all = new java.util.ArrayList<>();
+            some.stream().filter(s -> PontDuVal.utile(curve, s)).forEach(all::add);
+            some.stream().filter(s -> !all.contains(s)).forEach(all::add);
+            for (PontDuVal.Site s : all) {
                 BlockPos m = s.middle();
                 PontDuVal.Site r = null;
                 for (int[] d : new int[][]{{0, 0}, {6, 0}, {-6, 0}, {0, 6}, {0, -6}}) {
@@ -214,7 +218,7 @@ public final class Eclaireuse {
         for (int[] d : new int[][]{{0, 0}, {5, 0}, {-5, 0}, {0, 5}, {0, -5}}) {
             real = real == null ? PontDuVal.cross(live, m.getX() + d[0], m.getZ() + d[1]) : real;
         }
-        if (real != null && PontDuVal.free(l, real)) {
+        if (real != null && PontDuVal.eau(l, live, real) && PontDuVal.free(l, real)) {
             PontDuVal.build(l, real, live);
             PontDuVal.Ponts.of(l).add(real);
             go(p, real);
@@ -236,8 +240,8 @@ public final class Eclaireuse {
         p.getInventory().clearOrCountMatchingItems(s -> s.is(ModItems.LANTERNE_ETEINTE.get()), 1, p.inventoryMenu.getCraftSlots());
         f.putInt("eclaireuse", FAIT);
         f.putInt("rang", Math.max(1, f.getInt("rang")));
-        p.giveExperiencePoints(600);
-        for (ItemStack s : List.of(new ItemStack(item("lanterne_de_releve")), new ItemStack(item("selenite_gem"), 12), new ItemStack(item("heliorite"), 2))) {
+        p.giveExperiencePoints(60);
+        for (ItemStack s : List.of(new ItemStack(item("pain_ilun"), 4), new ItemStack(item("boisson_orge_mousseuse"), 2), new ItemStack(item("lanterne_de_releve")))) {
             if (!p.getInventory().add(s)) {
                 p.drop(s, false);
             }

@@ -37,10 +37,10 @@ public final class EscaleGestes {
     }
 
     public static final List<Geste> TOUS = List.of(
-            new Geste("saluer", 60, 12, null), new Geste("donner", 60, 24, "echange"), new Geste("charger", 80, 20, null),
-            new Geste("sangler", 64, 30, "cordage"), new Geste("tracer", 100, 24, "plume"), new Geste("observer", 84, 20, "carte"),
-            new Geste("viser", 80, 16, null), new Geste("suspendre", 80, 46, "cordage"), new Geste("mijoter", 80, 20, "marmite"),
-            new Geste("servir", 80, 20, null), new Geste("coudre", 80, 30, "cordage"), new Geste("hisser", 80, 20, "bois"), new Geste("guider", 80, 20, null));
+            new Geste("saluer", 36, 8, null), new Geste("donner", 32, 10, "echange"), new Geste("charger", 52, 12, null),
+            new Geste("sangler", 48, 16, "cordage"), new Geste("tracer", 60, 12, "plume"), new Geste("observer", 60, 10, "carte"),
+            new Geste("viser", 60, 12, null), new Geste("suspendre", 52, 26, "cordage"), new Geste("mijoter", 60, 12, "marmite"),
+            new Geste("servir", 52, 12, null), new Geste("coudre", 60, 16, "cordage"), new Geste("hisser", 60, 12, "bois"), new Geste("guider", 60, 14, null));
 
     private static final class Cours {
         Geste geste;
@@ -160,7 +160,7 @@ public final class EscaleGestes {
         if ((v.tickCount + v.getId()) % 10 != 3) {
             return;
         }
-        if (now - SALUT.getOrDefault(v, -9999L) > 1600) {
+        if (now - SALUT.getOrDefault(v, -99999L) > 6000) {
             Player p = level.getNearestPlayer(v, 5.5);
             if (p != null && !p.isInvisible() && v.hasLineOfSight(p)) {
                 SALUT.put(v, now);
@@ -169,10 +169,10 @@ public final class EscaleGestes {
             }
         }
         // free time: a look through the spyglass, a dish offered around, a bundle to strap, the star of the travellers at dusk
-        if (now < LIBRE.computeIfAbsent(v, k -> now + 200 + v.getRandom().nextInt(400))) {
+        if (now < LIBRE.computeIfAbsent(v, k -> now + 1200 + v.getRandom().nextInt(2400))) {
             return;
         }
-        LIBRE.put(v, now + 500 + v.getRandom().nextInt(900));
+        LIBRE.put(v, now + 2400 + v.getRandom().nextInt(3600));
         if (b.isActive(Activity.REST) || b.isActive(Activity.WORK) && m != null) {
             return;
         }

@@ -181,8 +181,11 @@ public final class EscaleObjets {
         }
         level.playSound(null, p.blockPosition(), Escales.son("carte"), SoundSource.PLAYERS, 0.8F, 1);
         if (ruin != null) {
-            MapItemSavedData.addTargetDecoration(map, ruin, "+", MapDecoration.Type.RED_X);
+            // (the cross on the stair, and the arrow to it: v2.36.1)
+            BlockPos way = Sanctuaires.entree(ruin);
+            MapItemSavedData.addTargetDecoration(map, way, "+", MapDecoration.Type.RED_X);
             dev.behemothmoon.val.Causerie.faits(p).putBoolean("ruines", true);
+            dev.behemothmoon.val.Eclaireuse.route(p, 7, way);
         }
         if (sorte == Sorte.ESCALES) {
             marques(level, map, p.blockPosition());

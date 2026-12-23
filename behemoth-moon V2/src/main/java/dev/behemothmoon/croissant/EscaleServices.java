@@ -386,7 +386,10 @@ public final class EscaleServices {
             case "ecarlate" -> biome(level, from, "scarlet_wastes");
             case "regolithe" -> biome(level, from, "regolith_seas");
             case "pont" -> bridge;
-            case "sanctuaire" -> Sanctuaires.pres(level, from, 6000);
+            case "sanctuaire" -> {
+                BlockPos at = Sanctuaires.pres(level, from, 6000);
+                yield at == null ? null : Sanctuaires.entree(at);
+            }
             default -> home;
         }, Util.backgroundExecutor()).whenCompleteAsync((to, err) -> {
             boolean here = to != null && Math.hypot(to.getX() - from.getX(), to.getZ() - from.getZ()) < 14;

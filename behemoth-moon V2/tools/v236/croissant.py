@@ -58,9 +58,7 @@ def poisson(lo, hi):
 
 
 def modeles():
-    for n in ("cartographe", "intendante", "voilier"):
-        for i in (1, 2, 3): slim.slim(f"{SRC}Modeles/{n}_{i}.glb", f"{C}croissant_{n}_{i}.glb", rot=0.05, pos=0.0015)
-    for i in (1, 2): slim.slim(f"{SRC}Modeles/voyageur_{i}.glb", f"{C}croissant_voyageur_{i}.glb", rot=0.05, pos=0.0015)
+    # (v2.36.1: the people themselves are drawn by croissant_corps.py, on the Séléniens' body)
     for k, s in POSTES.items():
         f = f"{SRC}Blocs/{s}.glb"
         if s == "suspendre":

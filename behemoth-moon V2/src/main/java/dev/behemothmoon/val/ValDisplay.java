@@ -54,7 +54,6 @@ public final class ValDisplay {
     }
 
     private static final Map<Integer, Clip> GESTURES = new HashMap<>();
-    private static final java.util.Set<String> TOOL = java.util.Set.of("outil");
     private static final Map<Villager, State> STATES = new WeakHashMap<>();
     private static final float FADE_TICKS = 5.0F;
     /** v2.33.0 - the Séléniens stand as tall as a Crescent explorer (2 blocks; the GLBs were 1.79). */
@@ -81,6 +80,10 @@ public final class ValDisplay {
 
     /** v2.33.0 - the clip of a gesture kind: the trades' work (1, 2), the innkeeper's (10+), the musicians' (20+). */
     static String clipOf(int kind) {
+        var g = dev.behemothmoon.croissant.EscaleGestes.geste(kind);
+        if (g != null) {
+            return g.clip();
+        }
         if (kind >= 10 && kind < 10 + ValInn.ALL.size()) {
             return ValInn.ALL.get(kind - 10).clip();
         }
@@ -130,13 +133,14 @@ public final class ValDisplay {
             return;
         }
         ValLife.Look look = ValCitizens.look(v);
-        if (look == null) {
+        String model = look == null ? dev.behemothmoon.croissant.EscaleVue.modele(v) : null; // v2.36.1 - the Crescent's people, on the same body
+        if (look == null && model == null) {
             if (ValCitizens.job(v) == null) {
                 return;
             }
             look = new ValLife.Look(0, 0); // v2.33.0 - a villager of another type with a Val trade (JEI addons' displays)
         }
-        GlbModels.Loaded m = GlbModels.INSTANCE.get(look.model(ValCitizens.job(v), v.isBaby()));
+        GlbModels.Loaded m = GlbModels.INSTANCE.get(model != null ? model : look.model(ValCitizens.job(v), v.isBaby()));
         if (m == null) {
             return;
         }
@@ -281,7 +285,7 @@ public final class ValDisplay {
         ps.scale(scale, scale, scale);
         ItemStack held = v.getMainHandItem();
         boolean showing = !held.isEmpty() && !sleeping && st.tool >= 0;
-        GlbCreatureRenderer.draw(m, pose, ps, buffers, light, LivingEntityRenderer.getOverlayCoords(v, 0.0F), showing ? TOOL : java.util.Collections.emptySet());
+        GlbCreatureRenderer.draw(m, pose, ps, buffers, light, LivingEntityRenderer.getOverlayCoords(v, 0.0F), showing ? dev.behemothmoon.croissant.EscaleVue.OUTILS : java.util.Collections.emptySet());
         if (showing) {
             // what he offers for what the player holds (the game's "show trades"), in his hand in place of his tool
             Matrix4f hand = pose.world(st.tool);
