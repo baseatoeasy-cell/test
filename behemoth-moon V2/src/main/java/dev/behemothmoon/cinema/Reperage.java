@@ -274,7 +274,7 @@ public final class Reperage {
                                 int h = g.at(x + dx * d - dz * w, z + dz * d + dx * w);
                                 if (h > sea) {
                                     int up = h - sea; // hills and beaches rather than one great wall
-                                    score += (up <= 26 ? up + 3 : Math.max(-8, 29 - (up - 26) * 0.9)) * (1.0 - Math.abs(s) * 0.12) * 0.12;
+                                    score += (up <= 26 ? up + 3 : Math.max(-26, 29 - (up - 26) * 1.3)) * (1.0 - Math.abs(s) * 0.12) * 0.12;
                                 }
                             }
                         }
@@ -319,13 +319,14 @@ public final class Reperage {
                     int x = g.x0 + i * STEP, z = g.z0 + k * STEP;
                     for (int a = 0; a < 16; a++) {
                         double dx = Math.cos(a * Math.PI / 8), dz = Math.sin(a * Math.PI / 8);
-                        double score = -(here - sea) * 0.4;
+                        double score = -(here - sea) * 0.4 - Math.max(0, g.at(x + dx * 16, z + dz * 16) - sea - 7) * 0.35; // a strand, not a cliff
                         boolean ok = true;
                         for (int d = 24; d <= 72 && ok; d += 16) { // the open sea
                             for (int s = -32; s <= 32 && ok; s += 16) {
                                 int h = g.at(x - dx * d - dz * s, z - dz * d + dx * s);
                                 ok = h != Integer.MIN_VALUE && h < sea - 1;
-                                score += Math.min(10, sea - h) * 0.12;
+                                int deep = sea - h; // deep enough for the great beasts, not an abyss whose bed cannot be seen
+                                score += Math.min(10, deep) * 0.12 - Math.max(0, deep - 24) * 0.1;
                             }
                         }
                         double min = 1.0E9, max = -1.0E9;

@@ -240,7 +240,7 @@ final class Tournage {
         Vec3 from = c.add(d.scale(-78)), to = c.add(d.scale(-22));
         int n = 8;
         double[] y = flight(from, to, n, 6.5, sea + 10);
-        Plan p = new Plan(2, 7.0F, altar).hour(900, 45);
+        Plan p = new Plan(2, 7.0F, altar).hour(1900, 40);
         for (int i = 0; i <= n; i++) {
             double f = i / (double) n;
             Vec3 at = from.add(to.subtract(from).scale(f));
@@ -477,7 +477,7 @@ final class Tournage {
         }
         RandomSource rnd = RandomSource.create(77);
         for (int i = 0; i < 16; i++) { // the lantern jellyfish, all around the way
-            double f = 7 + rnd.nextDouble() * 24, side = (i % 2 == 0 ? 1 : -1) * (3.8 + rnd.nextDouble() * (2.5 + f * 0.35));
+            double f = 10 + rnd.nextDouble() * 21, side = (i % 2 == 0 ? 1 : -1) * (3.8 + rnd.nextDouble() * (2.5 + f * 0.35));
             Vec3 at = w.add(d.scale(f)).add(s.scale(side));
             int b = highestBed(at.x, at.z, 1);
             double yy = Mth.clamp(deep - 3.5 + rnd.nextDouble() * 9, (b == NONE ? 0 : b) + 1.5, sea - 2.6);
@@ -505,6 +505,14 @@ final class Tournage {
                 under.step(a, k * 1.8, new Vec3(at.x, clampWater(at, deep + 3.4 - i), at.z));
             }
             a.clips.add("0|nage|1");
+        }
+        for (int f = 9; f <= 33; f += 6) { // a glimmer in the depths, so that their colours are seen
+            for (int o = -8; o <= 8; o += 8) {
+                BlockPos q = BlockPos.containing(w.add(d.scale(f)).add(s.scale(o)).add(0, deep + 1.5, 0));
+                if (state(q).is(Blocks.WATER) && state(q).getFluidState().isSource()) {
+                    under.props.add(new Plan.Prop(q, "minecraft:light[level=11,waterlogged=true]"));
+                }
+            }
         }
         // the Pilgrim of the Crescent passes, immense and slow; behind it, the Kraken rises out of the dark
         Plan.Actor pilgrim = under.actor("pelerin_du_croissant");
@@ -611,7 +619,11 @@ final class Tournage {
                 Vec3 q = c.add(along.scale(2 + i * 9)).add(in.scale(k));
                 int g = ground(q.x, q.z), b = bed(q.x, q.z);
                 if (g != NONE && b >= g && g > sea) {
-                    at = q.add(in.scale(1.5));
+                    at = q.add(in.scale(0.6));
+                    // room around it: not half in the bank
+                    for (double back = 0; back <= 2.4 && !roomy(at); back += 0.4) {
+                        at = at.add(out.scale(0.4));
+                    }
                     break;
                 }
             }
@@ -637,6 +649,18 @@ final class Tournage {
         beast.sounds.add("2.3|breath");
         beast.sounds.add("3.4|ambient");
         return List.of(wastes, shore);
+    }
+
+    private boolean roomy(Vec3 at) {
+        int g = ground(at.x, at.z);
+        for (int i = -1; i <= 1; i++) {
+            for (int k = -1; k <= 1; k++) {
+                if (g == NONE || ground(at.x + i * 1.2, at.z + k * 1.2) > g + 1) {
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 
     private double depth(Vec3 at) {
