@@ -285,7 +285,7 @@ public final class Reperage {
                     }
                 }
             }
-            if (bestScore > 26) {
+            if (bestScore > 80) {
                 break;
             }
         }
@@ -349,7 +349,7 @@ public final class Reperage {
                     }
                 }
             }
-            if (bestScore > 14) {
+            if (bestScore > 45) {
                 break;
             }
         }

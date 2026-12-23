@@ -627,6 +627,10 @@ final class Tournage {
                     break;
                 }
             }
+            if (i > 0 && !roomy(at)) {
+                shore.actors.remove(a);
+                continue;
+            }
             if (i == 0) {
                 walk(shore, a, at, along.add(out.scale(0.35)).normalize(), 1.35, 0, 6.25);
                 a.clips.add("0|prionosuchus.marche|1");

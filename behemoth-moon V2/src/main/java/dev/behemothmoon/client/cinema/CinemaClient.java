@@ -36,6 +36,7 @@ import net.minecraftforge.client.event.RenderPlayerEvent;
 import net.minecraftforge.client.event.ScreenEvent;
 import net.minecraftforge.client.event.ToastAddEvent;
 import net.minecraftforge.client.event.ViewportEvent;
+import net.minecraftforge.client.event.sound.PlaySoundEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -75,8 +76,9 @@ public final class CinemaClient {
     private static String place = "val";
     private static double clock, last, shotStart, waitStart;
     private static boolean landThere;
-    private static int steady, viewed;
+    private static int steady, viewed, counted;
     private static double waitReal;
+    private static boolean dressed;
     private static double hour;
     private static boolean realHour;
     private static long realDay, realAt, lastSet;
@@ -166,7 +168,6 @@ public final class CinemaClient {
                 if (active() && where.equals(place)) {
                     if (data.getBoolean("there")) {
                         landThere = true;
-                        dress();
                     } else {
                         skipPlace();
                     }
@@ -318,6 +319,7 @@ public final class CinemaClient {
         landThere = false;
         steady = 0;
         viewed = 0;
+        dressed = false;
         place = where;
         clearCast();
         CinemaNet.ask(where);
@@ -406,6 +408,10 @@ public final class CinemaClient {
                     next();
                     return;
                 }
+                if (!dressed && level.isLightUpdateQueueEmpty()) { // (the light that comes with the land would put these out)
+                    dressed = true;
+                    dress();
+                }
                 // the camera goes over the whole place in the black first: every view of it is drawn before the first image
                 List<float[]> views = new ArrayList<>();
                 for (int i = shot; i <= 10 && PLACE[i].equals(place); i++) {
@@ -427,8 +433,11 @@ public final class CinemaClient {
                 Plan seen = plans[(int) v[0]];
                 aim(seen, v[1]);
                 carryTo(seen.cameraAt(v[1]));
-                steady = level.isLightUpdateQueueEmpty() && mc.levelRenderer.hasRenderedAllChunks() ? steady + 1 : 0;
-                if (steady > 5 && viewed < views.size()) {
+                // (Embeddium hands out its sections a few at a time: "all done" says little, the number on screen must stop growing)
+                int count = mc.levelRenderer.countRenderedChunks();
+                steady = dressed && level.isLightUpdateQueueEmpty() && mc.levelRenderer.hasRenderedAllChunks() && count == counted ? steady + 1 : 0;
+                counted = count;
+                if (steady > 4 && viewed < views.size()) {
                     viewed++;
                     steady = 0;
                 }
@@ -993,7 +1002,18 @@ public final class CinemaClient {
         }
     }
 
-    static ResourceLocation id(String s) {
-        return BehemothMoon.id(s);
+    /** In the black between two lands the camera goes ahead over the next one: none of it is heard. Nor the altar's hum, but at the first shot. */
+    @SubscribeEvent
+    public static void onSound(PlaySoundEvent event) {
+        if (!active() || event.getSound() == null) {
+            return;
+        }
+        ResourceLocation s = event.getSound().getLocation();
+        if (s.getPath().startsWith("cinema.")) {
+            return;
+        }
+        if (state == State.WAIT || s.getPath().startsWith("block.beacon.") && shot != 1) {
+            event.setSound(null);
+        }
     }
 }
