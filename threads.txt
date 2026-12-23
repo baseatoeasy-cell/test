@@ -1,0 +1,32 @@
+"Render thread" #1 prio=5 os_prio=0 cpu=95048.66ms elapsed=239.84s tid=0x00007fa65c02db60 nid=0x125d runnable  [0x00007fa660313000]
+   java.lang.Thread.State: RUNNABLE
+	at org.lwjgl.opengl.GL11C.nglDrawElements(org.lwjgl.opengl@3.3.1+7/Native Method)
+	at org.lwjgl.opengl.GL11C.glDrawElements(org.lwjgl.opengl@3.3.1+7/GL11C.java:543)
+	at com.mojang.blaze3d.platform.GlStateManager.redirect$zff000$iris$modify(minecraft@1.20.1/GlStateManager.java:2335)
+	at com.mojang.blaze3d.platform.GlStateManager._drawElements(minecraft@1.20.1/GlStateManager.java:718)
+	at com.mojang.blaze3d.systems.RenderSystem.drawElements(minecraft@1.20.1/RenderSystem.java:783)
+	at com.mojang.blaze3d.vertex.VertexBuffer.m_166882_(minecraft@1.20.1/VertexBuffer.java:109)
+	at net.irisshaders.iris.pathways.FullScreenQuadRenderer.renderQuad(oculus@1.8.0/FullScreenQuadRenderer.java:52)
+	at net.irisshaders.iris.pipeline.CompositeRenderer.renderAll(oculus@1.8.0/CompositeRenderer.java:280)
+	at net.irisshaders.iris.pipeline.IrisRenderingPipeline.finalizeLevelRendering(oculus@1.8.0/IrisRenderingPipeline.java:1075)
+	at net.minecraft.client.renderer.LevelRenderer.handler$zfj000$iris$endLevelRender(minecraft@1.20.1/LevelRenderer.java:6182)
+	at net.minecraft.client.renderer.LevelRenderer.m_109599_(minecraft@1.20.1/LevelRenderer.java:1427)
+	at net.minecraft.client.renderer.GameRenderer.m_109089_(minecraft@1.20.1/GameRenderer.java:1126)
+	at net.minecraft.client.renderer.GameRenderer.m_109093_(minecraft@1.20.1/GameRenderer.java:909)
+--
+"Server thread" #49 prio=5 os_prio=0 cpu=43632.67ms elapsed=208.45s tid=0x00007fa4f669d3f0 nid=0x12c4 runnable  [0x00007fa5484fe000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@17.0.21.1/Native Method)
+	- parking to wait for  <0x00000006901fff70> (a java.lang.String)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@17.0.21.1/LockSupport.java:252)
+	at net.minecraft.util.thread.BlockableEventLoop.m_5667_(minecraft@1.20.1/BlockableEventLoop.java:151)
+	at net.minecraft.util.thread.BlockableEventLoop.m_18701_(minecraft@1.20.1/BlockableEventLoop.java:141)
+	at net.minecraft.server.MinecraftServer.m_130012_(minecraft@1.20.1/MinecraftServer.java:733)
+	at net.minecraft.server.MinecraftServer.m_130011_(minecraft@1.20.1/MinecraftServer.java:665)
+	at net.minecraft.server.MinecraftServer.m_206580_(minecraft@1.20.1/MinecraftServer.java:251)
+	at net.minecraft.server.MinecraftServer$$Lambda$10483/0x00007fa5dd372c38.run(minecraft@1.20.1/Unknown Source)
+	at java.lang.Thread.run(java.base@17.0.21.1/Thread.java:840)
+
+"FileSystemWatchService" #50 daemon prio=5 os_prio=0 cpu=0.48ms elapsed=208.39s tid=0x00007fa5780ecf30 nid=0x12c5 runnable  [0x00007fa5481fe000]
+   java.lang.Thread.State: RUNNABLE
+ 21:09:12 up 8 min,  0 user,  load average: 7.62, 4.44, 1.91

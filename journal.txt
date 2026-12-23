@@ -1,0 +1,33 @@
+[21:05:17] [main/WARN]: Error loading class: mekanism/client/render/entity/RenderFlame (java.lang.ClassNotFoundException: mekanism.client.render.entity.RenderFlame)
+[21:05:17] [main/WARN]: Error loading class: mekanism/client/render/armor/MekaSuitArmor (java.lang.ClassNotFoundException: mekanism.client.render.armor.MekaSuitArmor)
+[21:05:23] [Render thread/ERROR]: Failed to verify authentication
+com.mojang.authlib.exceptions.InvalidCredentialsException: Status: 401
+	at com.mojang.authlib.exceptions.MinecraftClientHttpException.toAuthenticationException(MinecraftClientHttpException.java:56) ~[authlib-4.0.43.jar%2399!/:?]
+Caused by: com.mojang.authlib.exceptions.MinecraftClientHttpException: Status: 401
+[21:05:23] [Render thread/ERROR]: Mod mixin into Embeddium internals detected. This instance is now tainted. The Embeddium team does not provide any guarantee of support for issues encountered while such mods are installed.
+[21:05:34] [Realms Notification Availability checker #1/INFO]: Could not authorize you against Realms server: javax.ws.rs.BadRequestException: Invalid session
+[21:05:34] [Worker-Main-1/ERROR]: GET request failed. Response Code: 301
+java.lang.RuntimeException: Unknown variable: BIOME_PALE_GARDEN
+java.lang.RuntimeException: Unknown variable: BIOME_SULFUR_CAVES
+java.lang.RuntimeException: Unknown variable: endFlashIntensity
+[21:05:41] [Render thread/INFO]: [SkyShots] creating the test world
+java.lang.RuntimeException: Unknown variable: BIOME_PALE_GARDEN
+java.lang.RuntimeException: Unknown variable: BIOME_SULFUR_CAVES
+java.lang.RuntimeException: Unknown variable: endFlashIntensity
+[21:06:22] [Render thread/WARN]: Error loading class: net/fabricmc/fabric/api/blockview/v2/FabricBlockView (java.lang.ClassNotFoundException: net.fabricmc.fabric.api.blockview.v2.FabricBlockView)
+[21:06:22] [Render thread/WARN]: Error loading class: net/fabricmc/fabric/api/rendering/data/v1/RenderAttachedBlockView (java.lang.ClassNotFoundException: net.fabricmc.fabric.api.rendering.data.v1.RenderAttachedBlockView)
+[21:06:52] [Render thread/INFO]: [SkyShots] cinema: looking for the places
+[21:07:17] [Worker-Main-2/INFO]: [Cinema] the sea: score 59.4
+[21:07:17] [Server thread/INFO]: [Cinema] mer found at -80 -532 (way -0.00 -1.00) in 25544 ms
+[21:07:42] [Render thread/INFO]: [SkyShots] cinema: places: mer: ..., grotte: ..., ecarlate: ...
+[21:07:50] [Server thread/INFO]: [Cinema] mer is ready: 2 shots (57794 ms)
+[21:08:22] [Worker-Main-2/INFO]: [Cinema] the scarlet coast: score 31.1
+[21:08:22] [Server thread/INFO]: [Cinema] ecarlate found at -896 -1232 (way 0.00 1.00) in 32253 ms
+[21:08:43] [Render thread/INFO]: [SkyShots] cinema: places: mer: -72 -520, grotte: ..., ecarlate: ...
+[21:08:54] [Server thread/INFO]: [Cinema] ecarlate is ready: 2 shots (64019 ms)
+[21:08:54] [Render thread/INFO]: [SkyShots] cinema: places ready after 122 s: mer: -72 -520, grotte: -, ecarlate: -888 -1192
+java.lang.RuntimeException: Unknown variable: BIOME_PALE_GARDEN
+java.lang.RuntimeException: Unknown variable: BIOME_SULFUR_CAVES
+java.lang.RuntimeException: Unknown variable: endFlashIntensity
+[21:09:11] [Server thread/INFO]: [Cinema] the cave: score 69.0 at 848, -10, 745 (260 places looked at)
+[21:09:11] [Server thread/INFO]: [Cinema] grotte is ready: 1 shots (6281 ms)
