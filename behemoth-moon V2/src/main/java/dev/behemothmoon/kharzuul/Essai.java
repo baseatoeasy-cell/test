@@ -240,6 +240,15 @@ public final class Essai {
             if (!n.isEmpty() && u % 60 == 0) {
                 roi.audience().repondre(a, n, n.startsWith("mort") ? 1 : n.equals("ordre") ? 1 : 0); // he asks why, then goes home
             }
+            if (u == 1010) {
+                // the Lord of the Legions falls: what he leaves
+                LivingEntity chef = (LivingEntity) ModCreatures.TYPES.get("chef_des_legions").get().spawn(w, new BlockPos(30, Y + 1, 0), MobSpawnType.COMMAND);
+                chef.hurt(w.damageSources().genericKill(), Float.MAX_VALUE);
+                ecrire("le Chef des Legions tombe : vivant " + chef.isAlive());
+            }
+            if (u == 1130) {
+                ecrire("boussoles au sol : " + w.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new AABB(-R, Y - 5, -R, R, Y + 20, R), x -> x.getItem().is(dev.behemothmoon.boussole.Boussole.OBJET.get())).size());
+            }
             if (u == 1300) {
                 roi.audience().ouvrir(a, false);
             }

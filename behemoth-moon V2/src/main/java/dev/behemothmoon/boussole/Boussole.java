@@ -175,7 +175,8 @@ public final class Boussole extends Item {
             return InteractionResultHolder.consume(s);
         }
         Eclaireuse.route(p, CAP, c);
-        dire(p, "suit");
+        // (in the chat: the arrow has just taken the place of the short messages)
+        p.sendSystemMessage(Component.translatable("behemothmoon.boussole.suit").withStyle(ChatFormatting.RED), false);
         l.playSound(null, p.blockPosition(), SoundEvents.LODESTONE_COMPASS_LOCK, SoundSource.PLAYERS, 1.0F, 0.7F);
         return InteractionResultHolder.consume(s);
     }
