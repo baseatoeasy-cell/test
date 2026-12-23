@@ -25,6 +25,10 @@ on:
         description: "Also install JEI (plan jei: the information pages)"
         required: false
         default: "false"
+      extra:
+        description: "Other mods to install from Modrinth (slug or slug=version hint, separated by spaces)"
+        required: false
+        default: ""
       only:
         description: "plan creatures: only these ids (separated by +)"
         required: false
@@ -76,6 +80,7 @@ jobs:
           python3 "$T/modrinth_get.py" geckolib "$G/mods" 4.8.4
           if [ "${{ inputs.epicfight }}" = "true" ]; then python3 "$T/modrinth_get.py" epic-fight "$G/mods" || true; fi
           if [ "${{ inputs.paliers }}" = "true" ]; then cp ci-extra/paliers-*.jar "$G/mods/"; fi
+          for m in ${{ inputs.extra }}; do python3 "$T/modrinth_get.py" "${m%%=*}" "$G/mods" "$(echo "$m" | grep -o '=.*' | cut -c2-)" || true; done
           if [ "${{ inputs.jei }}" = "true" ]; then python3 "$T/modrinth_get.py" jei "$G/mods" 15.2.0. || python3 "$T/modrinth_get.py" jei "$G/mods" || true; fi
           cat > "$G/options.txt" <<'OPT'
           version:3465

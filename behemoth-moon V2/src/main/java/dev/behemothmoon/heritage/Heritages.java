@@ -535,6 +535,12 @@ public final class Heritages {
         return out;
     }
 
+    /** What Ars Nouveau says of this one's mana (for the tests). */
+    public static String arsEtat(LivingEntity e) {
+        Attribute max = Ars.attribut("max_mana"), regen = Ars.attribut("mana_regen");
+        return String.format("%.1f, maximum attribute %s, regeneration %s", Ars.mana(e), max == null || e.getAttribute(max) == null ? "none" : String.valueOf(e.getAttributeValue(max)), regen == null || e.getAttribute(regen) == null ? "none" : String.valueOf(e.getAttributeValue(regen)));
+    }
+
     /** Ars Nouveau, if it is there: its two attributes and its reserve, by their names. */
     static final class Ars {
         private static final Map<String, java.util.Optional<Attribute>> CONNUS = new java.util.concurrent.ConcurrentHashMap<>();

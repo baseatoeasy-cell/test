@@ -162,6 +162,11 @@ public final class Pouvoirs {
         return t != null && t >= p.level().getGameTime();
     }
 
+    /** (For the tests: may the leap of the Verdict follow now?) */
+    public static boolean auBond(Player p) {
+        return pretAuBond(p);
+    }
+
     /** The client learns it from the server's messages. */
     public static void surClient(UUID who, int kind, int entity, long until) {
         if (kind == Geste.LANCER.ordinal()) {
