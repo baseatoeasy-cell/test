@@ -183,6 +183,29 @@ public final class HeritageClient {
         final Vec3 cam;
         /** The tongues of fire that go with the light (drawn after it, with their own texture). */
         final List<Flammes.Langue> feux = new ArrayList<>();
+        /** Under a shader pack, what is dark is drawn apart, as a solid thing: light alone cannot be black. */
+        private final List<Object[]> noirs = new ArrayList<>();
+        private final boolean ombrages = BehemoonSky.shaders();
+
+        private static boolean sombre(int c) {
+            return (c >> 16 & 255) < 0x30 && (c >> 8 & 255) < 0x30 && (c & 255) < 0x30;
+        }
+
+        /** After the light: the dark, then the fire. */
+        void finir(MultiBufferSource buffers, Matrix4f m, Vec3 eye, double now) {
+            if (!noirs.isEmpty()) {
+                VertexConsumer b = buffers.getBuffer(RenderType.entityTranslucent(BLANC, false));
+                for (Object[] q : noirs) {
+                    for (int i = 0; i < 4; i++) {
+                        Vec3 p = (Vec3) q[i];
+                        int c = (int) q[i < 2 ? 4 : 6];
+                        b.vertex(m, (float) (p.x - eye.x), (float) (p.y - eye.y), (float) (p.z - eye.z)).color(c >> 16 & 255, c >> 8 & 255, c & 255, (int) (255 * Mth.clamp((double) q[i < 2 ? 5 : 7], 0, 1)))
+                                .uv(0.5F, 0.5F).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(LightTexture.FULL_BRIGHT).normal(0, 1, 0).endVertex();
+                    }
+                }
+            }
+            Flammes.dessiner(feux, buffers, m, eye, now);
+        }
 
         void langue(Vec3 pied, Vec3 haut, double w, double h, int feu, double pas, double k) {
             if (k > 0.02 && h > 0.02) {
@@ -204,6 +227,10 @@ public final class HeritageClient {
         /** A sheet: a and b with the first colour, c and d with the second. */
         void nappe(Vec3 a, Vec3 b, Vec3 c, Vec3 d, int c1, double a1, int c2, double a2) {
             traits++;
+            if (ombrages && (sombre(c1) || sombre(c2))) {
+                noirs.add(new Object[]{a, b, c, d, c1, a1, c2, a2});
+                return;
+            }
             point(a, c1, a1);
             point(b, c1, a1);
             point(c, c2, a2);
@@ -311,7 +338,7 @@ public final class HeritageClient {
             eclat(g, x, now - x.since, mc.level.getEntity(x.who), partial);
         }
         buffers.endBatch(type);
-        Flammes.dessiner(g.feux, buffers, e.getPoseStack().last().pose(), e.getCamera().getPosition(), now);
+        g.finir(buffers, e.getPoseStack().last().pose(), e.getCamera().getPosition(), now);
         buffers.endBatch();
     }
 
@@ -854,7 +881,7 @@ public final class HeritageClient {
             // (the world's axes, the arrow at the middle: the eye is where the camera is from it)
             Vec3 eye = Minecraft.getInstance().getEntityRenderDispatcher().camera.getPosition().subtract(x.getPosition(partial)).subtract(0, 0.3, 0);
             org.joml.Matrix4f m4 = new org.joml.Matrix4f(ps.last().pose()).translate((float) eye.x, (float) eye.y, (float) eye.z);
-            Flammes.dessiner(g.feux, buffers, m4, eye, t + x.getId() * 3);
+            g.finir(buffers, m4, eye, t + x.getId() * 3);
             ps.popPose();
         }
     }

@@ -140,7 +140,7 @@ public final class HeritageAura {
                 }
                 case KORVATH -> {
                     semer(mc, r, p, b, n * 1.6, own, ModParticles.BRAISE.get(), 0.7, 0.05);
-                    semer(mc, r, p, b, n * 0.30, own, ParticleTypes.LARGE_SMOKE, 0.4, 0.02);
+                    semer(mc, r, p, b, n * 0.14, own, ParticleTypes.LARGE_SMOKE, 0.4, 0.02);
                     semer(mc, r, p, b, n * 0.35, own, ModParticles.FORGE_SANGUINITE.get(), 0.5, 0.10);
                 }
                 case YSMERA -> {
@@ -150,7 +150,7 @@ public final class HeritageAura {
                 case LEGION -> {
                     semer(mc, r, p, b, n * 1.8, own, ParticleTypes.FLAME, 0.55, 0.03);
                     semer(mc, r, p, b, n * 1.4, own, ModParticles.BRAISE.get(), 0.7, 0.07);
-                    semer(mc, r, p, b, n * 0.35, own, ParticleTypes.LARGE_SMOKE, 0.4, 0.03);
+                    semer(mc, r, p, b, n * 0.15, own, ParticleTypes.LARGE_SMOKE, 0.4, 0.03);
                 }
                 case KHAR_ZUUL -> {
                     for (int i = 0; i < n * 2.4 || r.nextDouble() < n * 2.4 - i && i == (int) (n * 2.4); i++) { // (light itself falls into him)
@@ -205,7 +205,7 @@ public final class HeritageAura {
             }
         }
         buffers.endBatch(type);
-        Flammes.dessiner(g.feux, buffers, ps.last().pose(), cam, now);
+        g.finir(buffers, ps.last().pose(), cam, now);
         buffers.endBatch();
     }
 

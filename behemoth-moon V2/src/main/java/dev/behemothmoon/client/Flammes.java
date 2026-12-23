@@ -37,7 +37,20 @@ public final class Flammes {
         if (l.isEmpty()) {
             return;
         }
-        VertexConsumer v = buffers.getBuffer(RenderType.entityTranslucentEmissive(FEUILLE, false));
+        // (a shader pack adds the emissive kinds to what is behind them: over a clear sky a flame would fade, a black one would vanish.
+        //  There the flame is first laid down as a solid thing, full lit, and its light comes over it)
+        if (BehemoonSky.shaders()) {
+            poser(l, buffers.getBuffer(RenderType.entityCutoutNoCull(FEUILLE)), m, eye, now, false);
+            List<Langue> clear = l.stream().filter(f -> f.feu != NOIR).toList();
+            if (!clear.isEmpty()) {
+                poser(clear, buffers.getBuffer(RenderType.entityTranslucentEmissive(FEUILLE, false)), m, eye, now, true);
+            }
+            return;
+        }
+        poser(l, buffers.getBuffer(RenderType.entityTranslucentEmissive(FEUILLE, false)), m, eye, now, false);
+    }
+
+    private static void poser(List<Langue> l, VertexConsumer v, Matrix4f m, Vec3 eye, double now, boolean over) {
         for (Langue f : l) {
             Vec3 up = f.haut.normalize(), at = f.pied.subtract(eye), side = up.cross(at);
             side = side.lengthSqr() < 1.0E-6 ? new Vec3(1, 0, 0) : side.normalize();
@@ -45,7 +58,12 @@ public final class Flammes {
             boolean turned = ((int) (f.pas * 7) & 1) == 0;
             float u0 = f.feu / 4.0F, u1 = u0 + 0.25F, v0 = n / 8.0F, v1 = v0 + 0.125F;
             Vec3 w = side.scale(f.large * (turned ? -0.5 : 0.5)), top = at.add(up.scale(f.long_));
-            int a = (int) (255 * Mth.clamp(f.alpha, 0, 1));
+            if (over) {
+                Vec3 near = at.normalize().scale(-0.004); // (a hair before the solid one)
+                at = at.add(near);
+                top = top.add(near);
+            }
+            int a = (int) (255 * Mth.clamp(f.alpha, 0, 1) * (over ? 0.55 : 1));
             coin(v, m, at.subtract(w), u0, v1, a);
             coin(v, m, at.add(w), u1, v1, a);
             coin(v, m, top.add(w), u1, v0, a);
