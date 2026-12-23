@@ -254,6 +254,11 @@ public final class Essai {
             }
             if (u == 1480) {
                 roi.discard();
+                try {
+                    outils(w);
+                } catch (Exception x) {
+                    ecrire("ERREUR " + x);
+                }
             }
         }
     }
@@ -338,8 +343,47 @@ public final class Essai {
         if (roi.isRemoved() || u > 900) {
             ecrire((roi.isRemoved() ? "il a franchi sa porte" : "ERREUR il est encore la") + " apres " + u / 20.0 + " s, creatures a lui encore la : "
                     + w.getEntitiesOfClass(LivingEntity.class, new AABB(-R, Y - 5, -R, R, Y + 60, R), x -> x.isAlive() && x.getPersistentData().hasUUID(KharZuul.LIEN)).size());
+            var objet = dev.behemothmoon.registry.ModItems.STATUE_KHAR_ZUUL.get();
+            ecrire("statues laissees au sol : " + w.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new AABB(-R, Y - 5, -R, R, Y + 20, R), x -> x.getItem().is(objet)).size());
             fini = t;
         }
+    }
+
+    private static int statue(ServerLevel w, boolean casser) {
+        int n = 0;
+        for (BlockPos q : BlockPos.betweenClosed(-50, Y, -8, -30, Y + 12, 8)) {
+            if (w.getBlockState(q).is(dev.behemothmoon.registry.ModBlocks.STATUE_KHAR_ZUUL.get())) {
+                n++;
+                if (casser) {
+                    w.destroyBlock(q.immutable(), true);
+                    return statue(w, false);
+                }
+            }
+        }
+        return n;
+    }
+
+    /** The statue set down and broken in the four directions, and the command that prepares his arena. */
+    private static void outils(ServerLevel w) throws Exception {
+        for (int k = 0; k < 4; k++) {
+            a.setPos(-40, Y + 1, 0);
+            a.setYRot(90 * k);
+            a.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(dev.behemothmoon.registry.ModItems.STATUE_KHAR_ZUUL.get()));
+            net.minecraft.core.Direction f = a.getDirection();
+            BlockPos sol = new BlockPos(-40, Y, 0).relative(f, 3);
+            var r = a.getMainHandItem().useOn(new net.minecraft.world.item.context.UseOnContext(a, InteractionHand.MAIN_HAND, new net.minecraft.world.phys.BlockHitResult(Vec3.atBottomCenterOf(sol.above()), net.minecraft.core.Direction.UP, sol, false)));
+            int n = statue(w, false);
+            ecrire("statue vers " + f + " : " + r + ", " + n + " blocs, reste en main " + a.getMainHandItem().getCount() + ", cassee il reste " + statue(w, true));
+        }
+        ecrire("commande arene : " + Commandes.arene(a.createCommandSourceStack().withPermission(4)));
+        int n = 0, y = -999;
+        for (BlockPos q : BlockPos.betweenClosed(-60, w.getMinBuildHeight(), -60, 60, w.getMaxBuildHeight() - 1, 60)) {
+            if (w.getBlockState(q).is(dev.behemothmoon.registry.ModBlocks.VEILLE_KHAR_ZUUL.get())) {
+                n++;
+                y = q.getY();
+            }
+        }
+        ecrire("pierres du trone : " + n + " a la hauteur " + y);
     }
 
     private static void rapport() {

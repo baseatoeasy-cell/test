@@ -82,6 +82,10 @@ public final class ModBlocks {
     public static final RegistryObject<Block> VEILLE_THALVEN = vigil("veille_de_thalven", "thalven");
     /** Khar'Zuul's: set in the ground of his island, it keeps his throne. */
     public static final RegistryObject<Block> VEILLE_KHAR_ZUUL = vigil("veille_de_khar_zuul", "khar_zuul");
+    /** Khar'Zuul in stone, 4 x 4 x 8: what he leaves behind him (block/StatueBlock). */
+    public static final RegistryObject<Block> STATUE_KHAR_ZUUL = BLOCKS.register("statue_de_khar_zuul", () -> new dev.behemothmoon.block.StatueBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE)
+            .strength(4.0F, 1200.0F).requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE).noOcclusion().isSuffocating((s, l, p) -> false).isViewBlocking((s, l, p) -> false)
+            .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)));
     @SuppressWarnings("DataFlowIssue")
     public static final RegistryObject<BlockEntityType<dev.behemothmoon.block.VeilleBlock.Entite>> VEILLE = BLOCK_ENTITIES.register("veille",
             () -> BlockEntityType.Builder.of(dev.behemothmoon.block.VeilleBlock.Entite::new, VEILLE_KORVATH.get(), VEILLE_YSMERA.get(), VEILLE_CHEF.get(), VEILLE_THALVEN.get(), VEILLE_KHAR_ZUUL.get()).build(null));

@@ -77,6 +77,7 @@ public final class AdieuFx {
         if (t < OUVRE) {
             return;
         }
+        sort(k, ps, buffers, partial, t - (float) KharZuul.SORT);
         float a = Mth.lerp(ouvre, boule * (1 - 0.35F * va), L) * Math.max(0.012F, fermeL), b = Mth.lerp(ouvre, boule * (1 - 0.35F * va), H) * Math.max(0.012F, fermeH), ep = Mth.lerp(doux((t - OUVRE - 0.5F) / 0.9F), boule, 0.05F);
         if (ouvre > 0.9F && fermeL > 0.5F) {
             Vec3 f = Vec3.directionFromRotation(0, k.yBodyRot), x = new Vec3(f.z, 0, -f.x);
@@ -131,6 +132,60 @@ public final class AdieuFx {
                 }
             }
         }
+    }
+
+    /** His last spell: from his heart to his open hand, from his hand to the moons. */
+    private static void sort(KharZuul k, PoseStack ps, MultiBufferSource buffers, float partial, float d) {
+        if (d < -0.9F || d > 1.8F) {
+            return;
+        }
+        float ta = (float) KharZuul.SORT + d;
+        Vec3 m = repere(k, "@main_d", ta), h = repere(k, "@coeur", ta), vue = KharZuulFx.oeil(k, partial);
+        float monte = Mth.clamp(d / 0.9F + 1, 0, 1), e = Mth.clamp((1.8F - d) / 0.9F, 0, 1);
+        if (d < 0.5F) {
+            for (int i = 0; i < 3; i++) {
+                foudre(k, ps, buffers, partial, h, h.lerp(m, monte * Math.sqrt(monte)), (int) (ta * 18) * 5 + i, 0.10F * monte + 0.02F);
+            }
+        }
+        if (d < 0) {
+            return;
+        }
+        VertexConsumer vif = buffers.getBuffer(RenderType.energySwirl(PLAIN, 0, 0));
+        float haut = Math.min(d / 0.16F, 1) * 130, g = (1 + 0.8F * (float) Math.exp(-d * 9)) * (0.3F + 0.7F * e);
+        int n = 26;
+        for (int i = 0; i < n; i++) {
+            Vec3 a = m.add(0, haut * i / n, 0), b = m.add(0, haut * (i + 1) / n, 0);
+            float l = e * (1 - 0.5F * i / n);
+            KharZuulFx.trait(ps, vif, a, b, vue, 0.75F * g, 0.55F * l, 0.05F * l, 0.04F * l);
+            KharZuulFx.trait(ps, vif, a, b, vue, 0.36F * g, 1.0F * l, 0.24F * l, 0.12F * l);
+            KharZuulFx.trait(ps, vif, a, b, vue, 0.14F * g, 1.0F * l, 0.88F * l, 0.76F * l);
+            for (int s = -1; s < 2; s += 2) {
+                double p = 0.55 * haut * i / n + ta * 9, q = 0.55 * haut * (i + 1) / n + ta * 9;
+                KharZuulFx.trait(ps, vif, a.add(s * Math.sin(p) * 0.95, 0, s * Math.cos(p) * 0.95), b.add(s * Math.sin(q) * 0.95, 0, s * Math.cos(q) * 0.95), vue, 0.11F, 1.0F * l, 0.30F * l, 0.16F * l);
+            }
+        }
+        ps.pushPose();
+        ps.translate(m.x, m.y, m.z);
+        for (int i = 0; i < 3; i++) {
+            float dd = d - 0.10F * i, f = Math.max(1 - d / 1.1F, 0);
+            if (dd > 0 && f > 0) {
+                float r = 1 + 20 * dd;
+                for (int s = 0; s < 36; s++) {
+                    double p = Math.PI * 2 * s / 36, q = Math.PI * 2 * (s + 1) / 36;
+                    KharZuulFx.trait(ps, vif, new Vec3(Math.cos(p) * r, 0.4 * i, Math.sin(p) * r), new Vec3(Math.cos(q) * r, 0.4 * i, Math.sin(q) * r), vue.subtract(m), 0.20F * f, 1.0F * f, 0.33F * f, 0.16F * f);
+                }
+            }
+        }
+        ps.popPose();
+    }
+
+    /** A point of the clip, in the entity's frame (no rotation), in blocks from his feet. */
+    private static Vec3 repere(KharZuul k, String nom, float t) {
+        float[] q = k.species().fxAt(KharZuul.ADIEU + nom, t);
+        if (q == null) {
+            return new Vec3(0, 12, 0);
+        }
+        return k.fxWorld(q, k.yBodyRot)[0].subtract(k.position());
     }
 
     private static Vec3 au(int g, int graine) {

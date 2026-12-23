@@ -93,6 +93,7 @@ public final class BMCommand {
                             ctx.getSource().sendSuccess(() -> Component.literal("val: rang = " + r), false);
                             return 1;
                         }))))
+                .then(dev.behemothmoon.kharzuul.Commandes.noeud())
                 .then(Commands.literal("check").executes(ctx -> check(ctx.getSource())))
                 .then(Commands.literal("sweep").executes(ctx -> sweep(ctx.getSource())))
                 .then(Commands.literal("presence")

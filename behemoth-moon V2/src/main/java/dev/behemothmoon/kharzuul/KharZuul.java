@@ -82,6 +82,8 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
     private static final EntityDataAccessor<Integer> TRONE_T = SynchedEntityData.defineId(KharZuul.class, EntityDataSerializers.INT);
     /** How much of him is still stone (hundredths). */
     private static final EntityDataAccessor<Integer> PIERRE = SynchedEntityData.defineId(KharZuul.class, EntityDataSerializers.INT);
+    /** What is played around him: 0 nothing, 1 to 6 his phases, 7 his farewell, 8 between his two lives. */
+    private static final EntityDataAccessor<Integer> MUSIQUE = SynchedEntityData.defineId(KharZuul.class, EntityDataSerializers.INT);
     public static final double TRONE_BRISE = 3.1;
     private PartieDeTrone[] pieces;
     private Audience audience;
@@ -180,6 +182,7 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         entityData.define(TRONE, 0);
         entityData.define(TRONE_T, 0);
         entityData.define(PIERRE, 0);
+        entityData.define(MUSIQUE, 0);
     }
 
     // ------------------------------------------------------------------ the throne
@@ -468,6 +471,10 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         return new float[]{Mth.lerp(partial, chocO[0], choc[0]), Mth.lerp(partial, chocO[1], choc[1]), Mth.lerp(partial, chocO[2], choc[2]), Mth.lerp(partial, chocO[3], choc[3])};
     }
 
+    public int musique() {
+        return entityData.get(MUSIQUE);
+    }
+
     /** Little is left of him: he holds his heart, and drags a leg. */
     private boolean blesse() {
         return deroule.phase() == 3 && getHealth() < getMaxHealth() * 0.15F;
@@ -487,6 +494,13 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
     public void tick() {
         super.tick();
         placerPieces();
+        if (!level().isClientSide) {
+            int m = !isAlive() ? adieu() ? 7 : 0 : !eveille || mannequin || barre == null ? 0 : (scene.startsWith("chute") || scene.startsWith("renaissance")) && deroule.vie() == 1 ? 8 : (deroule.vie() - 1) * 3 + deroule.phase();
+            if (m != entityData.get(MUSIQUE)) {
+                entityData.set(MUSIQUE, m);
+                note("musique " + m);
+            }
+        }
         if (level().isClientSide) {
             pierreVue += (entityData.get(PIERRE) / 100.0F - pierreVue) * (tickCount < 3 ? 1.0F : 0.14F);
             float u = ((int) level().getGameTime() - clipStart()) / 20.0F;
@@ -678,6 +692,11 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         commencer(p);
         eveille = true;
         setTarget(p);
+    }
+
+    /** (the test command) */
+    void rentrer() {
+        abandonner();
     }
 
     /** No one left for ten seconds: he goes back to what he was, whole. */
@@ -2518,9 +2537,9 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
 
     public static final String ADIEU = PRE + "adieu";
     /** The door behind him: how far, when it opens, when it closes (seconds of the clip); his words: when, how long. */
-    public static final double PORTE = 12.0, OUVRE = 6.3, FERME = 31.0;
-    public static final double[][] MOTS = {{2.3, 3.2}, {8.3, 3.0}, {11.7, 3.7}, {23.1, 3.2}};
-    private static final double[] PAS = {6.65, 7.45, 16.22, 16.84, 17.62, 18.36, 19.32, 20.20, 21.18, 21.81, 22.45, 23.09, 27.00, 27.71, 28.66, 29.54, 30.48};
+    public static final double PORTE = 12.0, OUVRE = 6.3, SORT = 28.0, FERME = 35.8;
+    public static final double[][] MOTS = {{2.3, 3.2}, {8.3, 3.0}, {11.7, 3.7}, {23.1, 3.0}, {27.0, 3.4}};
+    private static final double[] PAS = {6.65, 7.45, 16.22, 16.84, 17.62, 18.36, 19.32, 20.20, 21.18, 21.81, 22.45, 23.09, 31.80, 32.51, 33.46, 34.34, 35.28};
 
     public boolean adieu() {
         return variant() == 2 && clip().equals(ADIEU);
@@ -2617,7 +2636,7 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
             son("poing", g, 0.75F);
             Effets.eclats(w, Effets.auSol(w, g), 1.6);
         }
-        for (double b = 1.6; b < 27; b += 1.35) {
+        for (double b = 1.6; b < 31.5; b += 1.35) {
             if (passe(av, t, b)) {
                 son("coeur", q.add(0, 9, 0), 0.7F);
             }
@@ -2641,6 +2660,19 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
             double a = random.nextDouble() * Math.PI * 2, d = 5 + random.nextDouble() * 8;
             Effets.part(w, Effets.BRAISE, porte.add(f.z * Math.cos(a) * d, 0.6 + random.nextDouble() * 14, -f.x * Math.cos(a) * d).add(f.scale(random.nextDouble() * 5)), 2, 0.4, 0.05);
         }
+        if (passe(av, t, SORT - 0.9)) {
+            son("charge", q.add(0, 14, 0), 0.9F);
+        }
+        if (passe(av, t, SORT)) {
+            // the last spell: his wrath goes up to the moons
+            Vec3 m = point("main_d", t);
+            son("sort", m, 1.0F);
+            Effets.part(w, ParticleTypes.FLASH, m, 1, 0, 0);
+            Effets.part(w, Effets.ROUGE, m, 90, 0.7, 0.4);
+            for (int i = 0; i < 14; i++) {
+                Effets.part(w, Effets.BRAISE, m.add(0, 2 + i * 3.5, 0), 5, 0.3, 0.06);
+            }
+        }
         if (passe(av, t, FERME)) {
             son("porte_ferme", porte.add(0, 8, 0), 1.0F);
         }
@@ -2652,6 +2684,8 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         }
         if (t >= species().duration(ADIEU) && !isRemoved()) {
             note("il est parti");
+            Vec3 sol = porte.add(f.scale(3));
+            note("statues laissees : " + dev.behemothmoon.block.StatueBlock.tomber(w, sol, new net.minecraft.world.item.ItemStack(dev.behemothmoon.registry.ModItems.STATUE_KHAR_ZUUL.get())));
             remove(RemovalReason.KILLED);
         }
     }
@@ -2780,7 +2814,7 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
     }
 
     /** For the trial's report. */
-    String etat() {
+    public String etat() {
         return "vie " + deroule.vie() + " phase " + deroule.phase() + " pv " + Math.round(getHealth()) + "/" + Math.round(getMaxHealth()) + " " + (action != null ? action.name() : scene.isEmpty() ? "libre" : scene);
     }
 }

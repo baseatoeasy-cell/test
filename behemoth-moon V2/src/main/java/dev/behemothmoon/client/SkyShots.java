@@ -8422,7 +8422,8 @@ public final class SkyShots {
         });
         // seconds, x, y, z of the eye, yaw, pitch, with his words on screen
         double[][] vues = {{3.6, 0, 0.1, -20, 0, -18, 1}, {7.0, 0, 0.1, -20, 0, -24, 0}, {8.05, 0, 0.1, -20, 0, -20, 0}, {9.9, 0, 0.1, -20, 0, -20, 1}, {14.6, 0, 0.1, -20, 0, -20, 1}, {17.0, -13, 0.1, -15, -34, -18, 0}, {20.0, -13, 0.1, -15, -34, -18, 0}, {22.2, 0, 0.1, -13, 0, -22, 0}, {25.6, 0, 0.1, -13, 0, -22, 1},
-                {28.8, -15, 0.1, -3, -48, -18, 0}, {29.6, -15, 0.1, -3, -48, -18, 0}, {30.4, -15, 0.1, -3, -48, -18, 0}, {31.4, 0, 0.1, -12, 0, -14, 0}, {31.95, 0, 0.1, -12, 0, -14, 0}};
+                {27.6, -10, 0.1, -19, -28, -28, 1}, {28.12, -10, 0.1, -19, -28, -34, 0}, {28.8, -10, 0.1, -19, -28, -34, 0}, {30.2, -10, 0.1, -19, -28, -34, 0},
+                {33.6, -15, 0.1, -3, -48, -18, 0}, {34.4, -15, 0.1, -3, -48, -18, 0}, {35.2, -15, 0.1, -3, -48, -18, 0}, {36.2, 0, 0.1, -12, 0, -14, 0}, {36.75, 0, 0.1, -12, 0, -14, 0}};
         for (double[] q : vues) {
             STEPS.add(mc2 -> {
                 yaw = (float) q[4];
@@ -8438,7 +8439,7 @@ public final class SkyShots {
                     mc2.options.hideGui = q[6] < 0.5;
                     return 1;
                 }
-                log("adieu: " + (k == null ? "ABSENT" : k.clip() + " a " + k.adieuDepuis(0) + " en " + k.position() + " porte " + k.porte() + " cap " + k.yBodyRot));
+                log("adieu: musique " + KharZuulMusique.courante() + " " + (k == null ? "ABSENT" : k.clip() + " a " + k.adieuDepuis(0) + " en " + k.position() + " porte " + k.porte() + " cap " + k.yBodyRot));
                 return shot(mc2, "kz_adieu_" + Math.round(q[0] * 100));
             });
         }
@@ -8447,8 +8448,98 @@ public final class SkyShots {
             return 60;
         });
         STEPS.add(mc2 -> {
-            log("adieu: apres la porte, " + (zuulClient(mc2) == null ? "plus personne" : "ENCORE LA"));
+            log("adieu: apres la porte, " + (zuulClient(mc2) == null ? "plus personne" : "ENCORE LA") + ", musique [" + KharZuulMusique.courante() + "]");
             return 1;
+        });
+        kharzuulStatue(mc, server, c);
+        kharzuulJoueur(mc, server);
+    }
+
+    /** What he leaves: on the ground, then set down like a player sets it. */
+    private static void kharzuulStatue(Minecraft mc, MinecraftServer server, Vec3 c) {
+        double[][] vues = {{0, 0.1, -9.5, 0, -14, 18000}, {-7.5, 0.1, -6.5, -48, -14, 18000}, {-7.5, 0.1, -6.5, -48, -14, 6000}, {0, 0.1, -5.0, 0, -34, 6000}, {9, 2.5, 5.5, 128, -4, 6000}, {-15, 0.1, -13, -49, -8, 6000}};
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                var objet = dev.behemothmoon.registry.ModItems.STATUE_KHAR_ZUUL.get();
+                log("statues au sol: " + moon.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(BlockPos.containing(c)).inflate(40), x -> x.getItem().is(objet)).size());
+                ServerPlayer p = sp(server);
+                p.connection.teleport(c.x, c.y + 0.1, c.z - 9.5, 0, 20);
+                p.setYRot(0);
+                net.minecraft.world.item.ItemStack avant = p.getMainHandItem().copy();
+                p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(objet));
+                BlockPos sol = BlockPos.containing(c).below();
+                var r = p.getMainHandItem().useOn(new net.minecraft.world.item.context.UseOnContext(p, net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.phys.BlockHitResult(Vec3.atBottomCenterOf(sol.above()), net.minecraft.core.Direction.UP, sol, false)));
+                p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, avant);
+                int n = 0;
+                for (BlockPos q : BlockPos.betweenClosed(sol.offset(-5, 0, -5), sol.offset(5, 10, 7))) {
+                    n += moon.getBlockState(q).is(dev.behemothmoon.registry.ModBlocks.STATUE_KHAR_ZUUL.get()) ? 1 : 0;
+                }
+                log("statue posee: " + r + ", " + n + " blocs");
+            });
+            return 30;
+        });
+        for (int i = 0; i < vues.length; i++) {
+            double[] q = vues[i];
+            int no = i;
+            STEPS.add(mc2 -> {
+                yaw = (float) q[3];
+                pitch = (float) q[4];
+                setTime(mc2, BASE_DAY + (long) q[5]);
+                server.executeBlocking(() -> sp(server).connection.teleport(c.x + q[0], c.y + q[1], c.z + q[2], (float) q[3], (float) q[4]));
+                return 24;
+            });
+            STEPS.add(mc2 -> shot(mc2, "kz_statue_" + no));
+        }
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                BlockPos sol = BlockPos.containing(c).below();
+                for (BlockPos q : BlockPos.betweenClosed(sol.offset(-5, 3, -5), sol.offset(5, 10, 7))) {
+                    if (moon.getBlockState(q).is(dev.behemothmoon.registry.ModBlocks.STATUE_KHAR_ZUUL.get())) {
+                        moon.destroyBlock(q.immutable(), true);
+                        break;
+                    }
+                }
+                int n = 0;
+                for (BlockPos q : BlockPos.betweenClosed(sol.offset(-5, 0, -5), sol.offset(5, 10, 7))) {
+                    n += moon.getBlockState(q).is(dev.behemothmoon.registry.ModBlocks.STATUE_KHAR_ZUUL.get()) ? 1 : 0;
+                }
+                log("statue cassee: il reste " + n + " blocs");
+            });
+            return setTime(mc2, BASE_DAY + 13500);
+        });
+    }
+
+    /** The whole test as a player makes it: /behemothmoon kharzuul arene, then phase 4, then trone. */
+    private static void kharzuulJoueur(Minecraft mc, MinecraftServer server) {
+        String[][] ordres = {{"arene", "test_arene"}, {"phase 1", "test_phase_1"}, {"phase 3", "test_phase_3"}, {"phase 4", "test_phase_4"}, {"phase 6", "test_phase_6"}, {"trone", "test_trone"}};
+        for (String[] o : ordres) {
+            STEPS.add(mc2 -> {
+                mc2.options.hideGui = false;
+                server.executeBlocking(() -> server.getCommands().performPrefixedCommand(sp(server).createCommandSourceStack().withPermission(4), "behemothmoon kharzuul " + o[0]));
+                return o[0].startsWith("phase") ? 70 : 220;
+            });
+            STEPS.add(mc2 -> {
+                var k = zuulClient(mc2);
+                if (k != null && mc2.player != null) {
+                    Vec3 d = k.position().add(0, o[0].startsWith("phase") ? 9 : 4, 0).subtract(mc2.player.getEyePosition());
+                    yaw = (float) Math.toDegrees(Math.atan2(-d.x, d.z));
+                    pitch = (float) -Math.toDegrees(Math.atan2(d.y, Math.hypot(d.x, d.z)));
+                    server.executeBlocking(() -> sp(server).connection.teleport(sp(server).getX(), sp(server).getY(), sp(server).getZ(), yaw, pitch));
+                }
+                log("essai " + o[0] + ": " + (k == null ? "ABSENT" : k.etat() + " clip " + k.clip() + " assis " + k.assis() + " a " + String.format("%.1f", k.distanceTo(mc2.player)) + " blocs") + ", musique [" + KharZuulMusique.courante() + "]");
+                return 6;
+            });
+            STEPS.add(mc2 -> shot(mc2, "kz_" + o[1]));
+        }
+        STEPS.add(mc2 -> {
+            mc2.options.hideGui = true;
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                moon.getEntitiesOfClass(dev.behemothmoon.kharzuul.KharZuul.class, new net.minecraft.world.phys.AABB(sp(server).blockPosition()).inflate(200)).forEach(net.minecraft.world.entity.Entity::discard);
+            });
+            return 20;
         });
     }
 

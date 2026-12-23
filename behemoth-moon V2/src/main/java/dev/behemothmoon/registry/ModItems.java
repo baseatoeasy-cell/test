@@ -97,6 +97,9 @@ public final class ModItems {
             }, new Item.Properties().rarity(Rarity.EPIC).fireResistant()));
         }
     }
+    /** Khar'Zuul in stone: he leaves it when his door closes. */
+    public static final RegistryObject<Item> STATUE_KHAR_ZUUL = ITEMS.register("statue_de_khar_zuul",
+            () -> new dev.behemothmoon.block.StatueBlock.Objet(ModBlocks.STATUE_KHAR_ZUUL.get(), new Item.Properties().stacksTo(16).rarity(Rarity.EPIC).fireResistant()));
     public static final RegistryObject<Item> METEOR_BEACON = ITEMS.register("meteor_beacon",
             () -> new BlockItem(ModBlocks.METEOR_BEACON.get(), new Item.Properties().rarity(Rarity.EPIC).fireResistant()));
 

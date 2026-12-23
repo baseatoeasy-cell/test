@@ -13,7 +13,7 @@ import java.util.Set;
 public final class Paroles {
 
     public static final String PREFIXE = "dialogue.behemothmoon.khar_zuul.";
-    private static final Set<String> TOURNANTS = Set.of("rencontre", "phase_2", "phase_3", "frere", "dieu", "fils", "phase_5", "phase_6", "ailes", "brulez", "ailes_tombees", "marteau", "aneantissement", "fin");
+    private static final Set<String> TOURNANTS = Set.of("rencontre", "phase_2", "phase_3", "frere", "dieu", "fils", "phase_5", "phase_6", "ailes", "brulez", "ailes_tombees", "marteau", "aneantissement");
     private static final int ECART = 600;
 
     private final Set<String> dites = new HashSet<>();

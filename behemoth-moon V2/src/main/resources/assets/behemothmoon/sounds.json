@@ -8172,5 +8172,60 @@
         "attenuation_distance": 64
       }
     ]
+  },
+  "creature.khar_zuul.sort": {
+    "subtitle": "subtitles.behemothmoon.creature.khar_zuul.sort",
+    "sounds": [
+      {
+        "name": "behemothmoon:khar_zuul/sort",
+        "volume": 1.0,
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "musique.khar_zuul.roi": {
+    "sounds": [
+      {
+        "name": "behemothmoon:khar_zuul/musique/roi",
+        "volume": 1.0,
+        "stream": true
+      }
+    ]
+  },
+  "musique.khar_zuul.colere": {
+    "sounds": [
+      {
+        "name": "behemothmoon:khar_zuul/musique/colere",
+        "volume": 1.0,
+        "stream": true
+      }
+    ]
+  },
+  "musique.khar_zuul.primordial": {
+    "sounds": [
+      {
+        "name": "behemothmoon:khar_zuul/musique/primordial",
+        "volume": 1.0,
+        "stream": true
+      }
+    ]
+  },
+  "musique.khar_zuul.fin_des_mondes": {
+    "sounds": [
+      {
+        "name": "behemothmoon:khar_zuul/musique/fin_des_mondes",
+        "volume": 1.0,
+        "stream": true
+      }
+    ]
+  },
+  "musique.khar_zuul.adieu": {
+    "sounds": [
+      {
+        "name": "behemothmoon:khar_zuul/musique/adieu",
+        "volume": 1.0,
+        "stream": true
+      }
+    ]
   }
 }

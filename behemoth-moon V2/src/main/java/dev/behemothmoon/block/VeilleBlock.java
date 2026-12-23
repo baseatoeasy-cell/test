@@ -184,9 +184,12 @@ public final class VeilleBlock extends BaseEntityBlock {
                     for (String c : g.getRemainingCriteria()) {
                         p.getAdvancements().award(a, c);
                     }
-                    // (the Vale hears of it: Protector for one arm of the Legion, Champion for its Lord)
+                    // (the Vale hears of it: Protector for one arm of the Legion, Champion for its Lord, Hero for his father)
                     var f = dev.behemothmoon.val.Causerie.faits(p);
-                    int rank = advancement.equals("chef_des_legions") ? 3 : advancement.equals("korvath") || advancement.equals("ysmera") ? 2 : 0;
+                    int rank = advancement.equals("kharzuul_first_victory") ? 4 : advancement.equals("chef_des_legions") ? 3 : advancement.equals("korvath") || advancement.equals("ysmera") ? 2 : 0;
+                    if (rank == 4) {
+                        f.putBoolean("victoire", true); // (the Keeper of memories speaks of his flight, and of the moons)
+                    }
                     if (f.getInt("rang") < rank) {
                         f.putInt("rang", rank);
                     }

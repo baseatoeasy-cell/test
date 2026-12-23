@@ -1,0 +1,13 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "loader": "forge:obj",
+  "model": "behemothmoon:models/block/statue_de_khar_zuul_1.obj",
+  "flip_v": true,
+  "shade_quads": true,
+  "automatic_culling": false,
+  "textures": {
+    "pierre": "behemothmoon:block/statue_de_khar_zuul",
+    "particle": "minecraft:block/deepslate_bricks"
+  }
+}
