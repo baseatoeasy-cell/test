@@ -4227,5 +4227,11 @@
   "behemothmoon.kharzuul.trone": "He is back on his throne.",
   "behemothmoon.kharzuul.vaincu": "He is beaten.",
   "dialogue.behemothmoon.khar_zuul.adieu_5": "Until then, every moon will carry my wrath.",
-  "subtitles.behemothmoon.creature.khar_zuul.sort": "A curse climbs to the moon"
+  "subtitles.behemothmoon.creature.khar_zuul.sort": "A curse climbs to the moon",
+  "behemothmoon.barre.primordial": "Khar'Zuul, the Primordial",
+  "behemothmoon.barre.roi.titre": "King of Behemoon",
+  "behemothmoon.barre.primordial.titre": "The Primordial",
+  "behemothmoon.trone.tourelle": "No turret can be placed in Khar'Zuul's arena.",
+  "dialogue.behemothmoon.khar_zuul.vol": "Look up. Even the sky obeys me.",
+  "dialogue.behemothmoon.khar_zuul.vol_fini": "Coming down to you. What an honour I do you."
 }

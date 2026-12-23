@@ -140,6 +140,7 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
                 }
             }
         }
+        dev.behemothmoon.client.fx.KharZuulFx.regard(entity, pose, st.bones, partialTick);
         dev.behemothmoon.client.fx.KharZuulFx.sursaut(entity, pose, st.bones, partialTick);
         if (entity instanceof dev.behemothmoon.creature.ChefDesLegions c && st.bones.get("dragon") != null) {
             var by = dev.behemothmoon.client.fx.FeuDuChef.dragon(c, partialTick);
@@ -220,7 +221,6 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
         lueur = 1.0F;
         coupe = -1.0E9F;
         dev.behemothmoon.client.fx.TroneFx.pierre(entity, model, pose, poseStack, buffers, light);
-        dev.behemothmoon.client.fx.KharZuulFx.corps(entity, model, pose, poseStack, buffers, partialTick);
         if (entity instanceof dev.behemothmoon.ysmera.Ysmera y && y.cocoon()) {
             dev.behemothmoon.client.fx.SangCocon.draw(poseStack, buffers, now, light);
         }

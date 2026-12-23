@@ -37,7 +37,7 @@ public final class ScreenShake {
         }
     }
 
-    @SubscribeEvent
+    @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.LOWEST) // (after what places the camera)
     public static void onCamera(ViewportEvent.ComputeCameraAngles event) {
         if (left <= 0) {
             return;

@@ -4227,5 +4227,11 @@
   "behemothmoon.kharzuul.trone": "Il est de retour sur son trône.",
   "behemothmoon.kharzuul.vaincu": "Il est vaincu.",
   "dialogue.behemothmoon.khar_zuul.adieu_5": "D'ici là, chaque lune portera ma colère.",
-  "subtitles.behemothmoon.creature.khar_zuul.sort": "Une malédiction monte vers la lune"
+  "subtitles.behemothmoon.creature.khar_zuul.sort": "Une malédiction monte vers la lune",
+  "behemothmoon.barre.primordial": "Khar'Zuul, le Primordial",
+  "behemothmoon.barre.roi.titre": "Roi de Béhémoon",
+  "behemothmoon.barre.primordial.titre": "Le Primordial",
+  "behemothmoon.trone.tourelle": "Aucune tourelle ne peut être posée dans l'arène de Khar'Zuul.",
+  "dialogue.behemothmoon.khar_zuul.vol": "Lève les yeux. Même le ciel m'obéit.",
+  "dialogue.behemothmoon.khar_zuul.vol_fini": "Descendre jusqu'à toi. Quel honneur je te fais."
 }

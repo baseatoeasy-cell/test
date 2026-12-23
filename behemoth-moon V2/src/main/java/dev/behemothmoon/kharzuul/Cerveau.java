@@ -37,9 +37,9 @@ public final class Cerveau {
     /** Share of the warning the target lets pass before moving (1: at the last moment). */
     private double patience = 0.6;
     /** Phases of the second life in which the hammer has fallen, and in which the wyverns were called: once each, never more. */
-    private int marteaux, appels;
-    /** What is left of him when he asks for the hammer: phases 4, 5 and 6. */
-    private static final double[] MARTEAU = {0.86, 0.54, 0.29};
+    private int marteaux, appels, vols;
+    /** What is left of him when he asks for the hammer, and when he leaves the ground: phases 4, 5 and 6. */
+    private static final double[] MARTEAU = {0.88, 0.56, 0.30}, VOL = {0.80, 0.46, 0.22};
 
     public Cerveau() {
         oublier();
@@ -54,21 +54,38 @@ public final class Cerveau {
         pause = 0;
         enchaine = 0;
         dernierFige = -1000;
-        marteaux = appels = 0;
+        marteaux = appels = vols = 0;
     }
 
     public boolean marteauDonne(int phase) {
         return (marteaux >> phase & 1) != 0;
     }
 
-    /** For the save: six bits. */
+    public boolean volFait(int phase) {
+        return (vols >> phase & 1) != 0;
+    }
+
+    /** For the save: nine bits. */
     public int faits() {
-        return marteaux >> 1 | appels >> 1 << 3;
+        return marteaux >> 1 | appels >> 1 << 3 | vols >> 1 << 6;
     }
 
     public void faits(int b) {
         marteaux = (b & 7) << 1;
         appels = (b >> 3 & 7) << 1;
+        vols = (b >> 6 & 7) << 1;
+    }
+
+    /** He has just stopped an arrow, or thrown someone back: he does not wait to answer. */
+    public void riposte(int tick) {
+        pause = Math.min(pause, tick + 2);
+        memoire.get(Attaque.RUEE).pret = Math.min(memoire.get(Attaque.RUEE).pret, tick);
+        memoire.get(Attaque.TRAITS).pret = Math.min(memoire.get(Attaque.TRAITS).pret, tick);
+    }
+
+    /** The dead or the shadows fight for him: he keeps away from the player, and strikes from there. */
+    public static boolean retrait(Vue v) {
+        return v.vie() == 1 && (v.morts() > 0 || v.ombres() > 0);
     }
 
     /** Wyverns of the phase: two, then four, counting those that still fly. */
@@ -146,14 +163,16 @@ public final class Cerveau {
             if (v.phase() == 3 && v.ombres() == 0 && pret(Attaque.ONDE, v.tick()) && derniere != Attaque.OMBRES) {
                 return Attaque.ONDE;
             }
-        } else if (v.phase() == 3 && v.sante() <= 0.20 && pret(Attaque.ANEANTISSEMENT, v.tick())) {
+        } else if (v.phase() == 3 && v.sante() <= 0.15 && pret(Attaque.ANEANTISSEMENT, v.tick())) {
             return Attaque.ANEANTISSEMENT;
-        } else if (v.phase() >= 2 && (appels >> v.phase() & 1) == 0 && v.sante() > 0.20) {
+        } else if (v.phase() >= 2 && (appels >> v.phase() & 1) == 0 && v.sante() > 0.15) {
             // two in the fifth phase, four in the sixth: one call each
             return Attaque.AILES;
         } else if (!marteauDonne(v.phase()) && v.sante() <= MARTEAU[v.phase() - 1] - (v.ailes() > 0 ? 0.06 : 0)) {
             // it falls once in each phase; he would rather wait for his wyverns to be dead, but not for long
             return Attaque.MARTEAU;
+        } else if (!volFait(v.phase()) && v.sante() <= VOL[v.phase() - 1]) {
+            return Attaque.ENVOL;
         }
         return null;
     }
@@ -170,7 +189,7 @@ public final class Cerveau {
 
     /** The mark of one attack for this situation; 0: out of the question. */
     double note(Attaque a, Vue v) {
-        if (a.vie != v.vie() || a.phase > v.phase() || a.mecanique() || a == derniere || !pret(a, v.tick())) {
+        if (a.vie != v.vie() || a.phase > v.phase() || a.mecanique() || a.reflexe() || a == derniere || !pret(a, v.tick())) {
             return 0;
         }
         if (a.fige && v.tick() - dernierFige < 40) {
@@ -184,8 +203,13 @@ public final class Cerveau {
         switch (a) {
             case POING, FAILLE -> n *= face ? 1.35 : dos ? 0.15 : 0.6;
             case TAILLE -> n *= (dos ? 2.0 : 0.75) * (v.proches() > 1 ? 1.7 : 1) * (v.derriere() > 1.5 ? 1.8 : 1);
-            case REMPART -> n *= v.fleches() >= 2 ? 1.6 : v.coups() >= 2 && face && v.distance() < 7 ? 1.5 : v.distance() < 7 && face ? 0.30 : 0.04;
-            case TRAITS -> n *= (v.distance() > 18 ? 1.8 : 0.8) * (perche ? 2.2 : 1) * (v.visible() ? 1 : 0.05) * (v.soigne() ? 1.6 : 1);
+            // whoever keeps away and shoots sees him cross the arena at once
+            case RUEE -> n *= (v.fleches() > 0 ? 2.1 : 1.35) * (v.recul() > 2.0 || v.loin() > 3 ? 1.5 : 1) * (v.voie() ? 1 : 0.1) * (v.soigne() ? 2.0 : 1) * (perche ? 0.1 : 1);
+            case TRAITS -> n *= (v.distance() > 12 ? 1.5 : 0.8) * (perche ? 1.8 : 1) * (v.visible() || v.abri() ? 1 : 0.05) * (v.soigne() ? 1.5 : 1);
+            case RAFALE -> n *= (v.distance() > 14 ? 1.7 : 1.0) * (v.vitesse() > 3 ? 1.4 : 1) * (perche ? 1.8 : 1) * (v.visible() || v.abri() ? 1 : 0.05) * (v.fleches() > 0 ? 1.4 : 1);
+            case BOULES -> n *= (v.distance() > 10 ? 1.4 : 0.9) * (v.immobile() > 0.8 ? 1.6 : 1) * (perche ? 1.7 : 1) * (v.abri() ? 2.0 : 1);
+            case ECLAIRS -> n *= (v.loin() > 2 || v.distance() > 12 ? 1.5 : 0.7) * (perche ? 1.8 : 1) * (v.joueurs() > 1 ? 1.4 : 1) * (v.cache() > 1.5 ? 1.6 : 1);
+            case BOND -> n *= !v.recule() ? 0 : retrait(v) ? 4.0 : v.coups() >= 2 ? 0.7 : 0.12;
             case ESTOC -> n *= (v.recul() > 2.0 ? 2.0 : 1.1) * (v.voie() ? 1 : 0.1) * (v.soigne() ? 2.2 : 1) * (perche ? 0.1 : 1);
             case SAISIE -> n *= (v.bouclier() ? 2.6 : 0.35) * (v.joueurs() == 1 || v.proches() == 1 ? 1 : 0.3) * (face ? 1 : 0.1);
             case VEINES -> n *= (v.joueurs() > 1 && v.ecart() > 8 ? 2.0 : 0.8) * (v.immobile() > 1.2 ? 2.0 : 1) * (perche ? 0.15 : 1);
@@ -202,8 +226,15 @@ public final class Cerveau {
             default -> {
             }
         }
-        // hidden: he does not strike at a wall, except with what goes over it or through it
-        if (!v.visible() && a != Attaque.NUIT && a != Attaque.METEORITES && a != Attaque.PIQUE && a != Attaque.PORTAILS && a != Attaque.VEINES && a != Attaque.FOUDRE) {
+        if (retrait(v)) {
+            // he does not mix with those who fight for him, unless he is caught with his back to the void
+            n *= a.distance() ? 1.6 : a == Attaque.BOND ? 1 : v.recule() || v.distance() > 6.5 ? 0.03 : 0.8;
+        }
+        if (v.abri() && (a == Attaque.POING || a == Attaque.TAILLE || a == Attaque.RUEE)) {
+            n *= 1.8;
+        }
+        // hidden: he does not strike at a wall, except with what goes over it or through it; and he goes through what you have built
+        if (!v.visible() && !v.abri() && a != Attaque.ECLAIRS && a != Attaque.NUIT && a != Attaque.METEORITES && a != Attaque.PIQUE && a != Attaque.PORTAILS && a != Attaque.VEINES && a != Attaque.FOUDRE) {
             n *= 0.35;
         }
         // what keeps missing is used less, what works a little more; what nobody has seen yet comes out sooner
@@ -226,7 +257,7 @@ public final class Cerveau {
         s.vu = true;
         s.lances = s.lances * 0.85 + 1;
         s.touches *= 0.85;
-        if (!a.mecanique()) {
+        if (!a.mecanique() && !a.reflexe()) {
             encoreAvant = avant;
             avant = derniere;
             derniere = a;
@@ -238,6 +269,8 @@ public final class Cerveau {
             marteaux |= 1 << phase;
         } else if (a == Attaque.AILES) {
             appels |= 1 << phase;
+        } else if (a == Attaque.ENVOL) {
+            vols |= 1 << phase;
         }
         if (a == Attaque.OMBRES) {
             // the wave never comes on top of the shadows
@@ -252,11 +285,11 @@ public final class Cerveau {
 
     /** It is over. The later the phase, the shorter the rest; and sometimes no rest at all: two blows in a row, never three. */
     public void fini(int tick, int phase, boolean ouvert, DoubleSupplier hasard) {
-        double[] repos = {1.15, 0.80, 0.50};
+        double[] repos = {0.75, 0.55, 0.40};
         int p = Math.max(1, Math.min(3, phase));
         boolean suivi = !ouvert && enchaine < 1 && hasard.getAsDouble() < 0.10 + 0.15 * p;
         enchaine = suivi ? enchaine + 1 : 0;
-        pause = tick + (suivi ? 3 : (int) Math.round((repos[p - 1] + 0.5 * hasard.getAsDouble()) * 20));
+        pause = tick + (suivi ? 3 : (int) Math.round((repos[p - 1] + 0.4 * hasard.getAsDouble()) * 20));
     }
 
     /** Something else held him (a phase, his heart): he gets his breath back. */
@@ -275,14 +308,17 @@ public final class Cerveau {
 
     /**
      * Where he aims, in blocks to his left (+) or right (-) of the target, before his blow is locked: he leads a target that
-     * runs across, and once it has dodged twice to the same side he strikes that side.
+     * runs across, a little more when it has dodged twice to that same side. Whoever stands still is struck where he stands.
      */
     public double visee(int phase, double lateral, double delai) {
-        double a = lateral * delai * (0.25 + 0.15 * Math.max(1, Math.min(3, phase)));
-        if (suite >= 2) {
-            a += cote * Math.min(3.2, 1.4 + 0.6 * suite);
+        if (Math.abs(lateral) < 0.9) {
+            return 0;
         }
-        return Math.max(-4.5, Math.min(4.5, a));
+        double a = lateral * delai * (0.45 + 0.15 * Math.max(1, Math.min(3, phase)));
+        if (suite >= 2 && lateral * cote > 0) {
+            a += cote * Math.min(1.6, 0.4 * suite);
+        }
+        return Math.max(-5.0, Math.min(5.0, a));
     }
 
     /** Against someone who dodges as soon as he raises his arm, he sometimes holds the blow back a little (speed of the clip). */
@@ -296,7 +332,7 @@ public final class Cerveau {
     // ------------------------------------------------------------------ move, target
 
     public Allure allure(Vue v) {
-        double tient = v.vie() == 1 ? 3.6 : 6.0;
+        double tient = retrait(v) ? 30 : v.vie() == 1 ? 3.6 : 6.0;
         if (v.distance() > tient) {
             return Allure.MARCHER;
         }

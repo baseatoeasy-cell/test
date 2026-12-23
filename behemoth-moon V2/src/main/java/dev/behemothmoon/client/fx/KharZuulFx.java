@@ -3,12 +3,9 @@ package dev.behemothmoon.client.fx;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import dev.behemothmoon.client.glb.Glb;
-import dev.behemothmoon.client.glb.GlbModels;
 import dev.behemothmoon.client.glb.GlbPose;
 import dev.behemothmoon.creature.BehemoonCreature;
 import dev.behemothmoon.kharzuul.KharZuul;
-import dev.behemothmoon.kharzuul.Ombre;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -20,10 +17,9 @@ import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 
-/** Khar'Zuul's aura (his own stones, swollen, in flames that climb) and the black hole that hangs exactly above the Primordial. */
+/** What a blow does to his body, where he looks, and the pieces of light that his throne and his farewell are drawn with (his aura, the hole and his blows: KharZuulScene). */
 public final class KharZuulFx {
 
-    private static final ResourceLocation AURA = new ResourceLocation("behemothmoon", "textures/entity/khar_zuul_aura.png");
     private static final ResourceLocation DISQUE = new ResourceLocation("behemothmoon", "textures/entity/khar_zuul_disque.png");
     private static final ResourceLocation PLAIN = new ResourceLocation("behemothmoon", "textures/entity/glb_plain.png");
     private static final int SEGMENTS = 48;
@@ -37,19 +33,27 @@ public final class KharZuulFx {
         return min == 0 ? light : LightTexture.pack(Math.max(min, LightTexture.block(light)), LightTexture.sky(light));
     }
 
-    /** In the model's own frame, after the body. */
-    public static void corps(BehemoonCreature e, GlbModels.Loaded model, GlbPose pose, PoseStack ps, MultiBufferSource buffers, float partial) {
-        float a = e instanceof KharZuul k ? k.auraVue() : e instanceof Ombre ? 0.75F : (e.state() & KharZuul.CENDRE) != 0 ? 0.55F : 0.0F;
-        if (a < 0.02F || e.deathTime > 0) {
+    /** His eyes follow whoever he looks at: the neck first, then the head, never further than a neck goes. */
+    public static void regard(BehemoonCreature e, GlbPose pose, java.util.Map<String, Integer> os, float partial) {
+        if (!(e instanceof KharZuul k)) {
             return;
         }
-        float t = (e.tickCount + partial) / 20.0F;
-        boolean grand = model.glb.nodes.size() < 300;
-        float k = grand ? 1.8F : 1.0F;
-        coque(model.glb, pose, ps, buffers, t, 0.10F * k * (0.7F + 0.5F * a), Math.min(1.0F, 0.95F * a), 0.0F);
-        if (a > 0.4F) {
-            coque(model.glb, pose, ps, buffers, t * 1.3F + 5, 0.24F * k * (0.6F + 0.5F * a), Math.min(1.0F, 0.85F * (a - 0.2F)), 0.16F * k * a);
+        float[] v = k.regard(partial);
+        Integer cou = os.get("cou"), tete = os.get("tete");
+        if (v[2] < 0.01F || cou == null || tete == null) {
+            return;
         }
+        // (a heading grows to his right; the model's angles grow to his left)
+        float y = -v[0] * Mth.DEG_TO_RAD, x = -v[1] * Mth.DEG_TO_RAD, d = v[2] * v[2] * (3 - 2 * v[2]);
+        Integer thorax = os.get("thorax");
+        if (thorax != null) {
+            // his shoulders come a little with it
+            org.joml.Quaternionf t = pose.turned(thorax, new org.joml.Quaternionf());
+            pose.face(thorax, new org.joml.Quaternionf().rotateY(0.16F * y).mul(t), d);
+        }
+        org.joml.Quaternionf c = pose.turned(cou, new org.joml.Quaternionf());
+        pose.face(cou, c.slerp(new org.joml.Quaternionf().rotateY(0.52F * y).rotateX(0.42F * x), 0.75F), d);
+        pose.face(tete, new org.joml.Quaternionf().rotateY(0.96F * y).rotateX(x), d);
     }
 
     private static final String[] TORSE = {"colonne_basse", "colonne_haute", "thorax", "cou", "tete", "clavicule_g", "clavicule_d"};
@@ -79,63 +83,12 @@ public final class KharZuulFx {
         }
     }
 
-    private static void coque(Glb glb, GlbPose pose, PoseStack ps, MultiBufferSource buffers, float t, float gonfle, float force, float monte) {
-        Matrix4f m = ps.last().pose();
-        Matrix3f n = ps.last().normal();
-        VertexConsumer out = buffers.getBuffer(RenderType.energySwirl(AURA, 0.03F * Mth.sin(t * 0.7F), (t * 0.55F) % 1.0F));
-        for (int i = 0; i < glb.nodes.size(); i++) {
-            Glb.Node node = glb.nodes.get(i);
-            if (node.mesh < 0) {
-                continue;
-            }
-            Glb.Mesh mesh = glb.meshes.get(node.mesh);
-            for (int p = 0; p < mesh.primitives.size(); p++) {
-                int[] idx = mesh.primitives.get(p).indices;
-                float[] pos = pose.positions[node.mesh][p], nor = pose.normals[node.mesh][p];
-                for (int q = 0; q + 2 < idx.length; q += 3) {
-                    // the faces turned away make the halo around him; those in front barely glow, or his body would be lost in fire
-                    int o = idx[q] * 3;
-                    float ax = m.m00() * pos[o] + m.m10() * pos[o + 1] + m.m20() * pos[o + 2] + m.m30(), ay = m.m01() * pos[o] + m.m11() * pos[o + 1] + m.m21() * pos[o + 2] + m.m31(),
-                            az = m.m02() * pos[o] + m.m12() * pos[o + 1] + m.m22() * pos[o + 2] + m.m32();
-                    float bx = n.m00() * nor[o] + n.m10() * nor[o + 1] + n.m20() * nor[o + 2], by = n.m01() * nor[o] + n.m11() * nor[o + 1] + n.m21() * nor[o + 2],
-                            bz = n.m02() * nor[o] + n.m12() * nor[o + 1] + n.m22() * nor[o + 2];
-                    float f = ax * bx + ay * by + az * bz > 0 ? force : force * 0.10F;
-                    for (int c = 0; c < 4; c++) {
-                        int v = idx[q + Math.min(c, 2)] * 3;
-                        float nx = nor[v], ny = nor[v + 1], nz = nor[v + 2];
-                        float x = pos[v] + nx * gonfle, y = pos[v + 1] + ny * gonfle + monte, z = pos[v + 2] + nz * gonfle;
-                        // the flames run over him as over a wall: laid flat on each face
-                        float u = Math.abs(nx) > 0.7F ? z : x, w = Math.abs(ny) > 0.7F ? z : y;
-                        out.vertex(m.m00() * x + m.m10() * y + m.m20() * z + m.m30(), m.m01() * x + m.m11() * y + m.m21() * z + m.m31(), m.m02() * x + m.m12() * y + m.m22() * z + m.m32(),
-                                f, f * 0.86F, f * 0.8F, 1.0F, u * 0.21F, w * 0.21F, OverlayTexture.NO_OVERLAY, LightTexture.FULL_BRIGHT,
-                                n.m00() * nx + n.m10() * ny + n.m20() * nz, n.m01() * nx + n.m11() * ny + n.m21() * nz, n.m02() * nx + n.m12() * ny + n.m22() * nz);
-                    }
-                }
-            }
-        }
-    }
-
     /** In the entity's frame (no rotation): the hole, on the very vertical of his feet. */
     public static void ciel(BehemoonCreature e, PoseStack ps, MultiBufferSource buffers, float partial) {
         if (e instanceof KharZuul z && z.adieu()) {
             AdieuFx.dessiner(z, ps, buffers, partial);
             return;
         }
-        if (!(e instanceof KharZuul k) || e.deathTime > 0) {
-            return;
-        }
-        KharZuulLumiere.dessiner(k, ps, buffers, partial);
-        float r = k.trouVue();
-        if (r < 0.05F) {
-            return;
-        }
-        float t = (e.tickCount + partial) / 20.0F;
-        appel(k, ps, buffers, partial, t, r);
-        filantes(k, ps, buffers, partial, t, r);
-        ps.pushPose();
-        ps.translate(0.0, k.trouHaut(partial) + 0.25 * Mth.sin(t * 0.9F), 0.0);
-        trou(ps, buffers, t, r, 1.0F, true);
-        ps.popPose();
     }
 
     /** The hole itself, around the origin: its ball, its ring of light, what falls into it. l: how bright. */
@@ -167,59 +120,9 @@ public final class KharZuulFx {
         }
     }
 
-    // ------------------------------------------------------------------ the call of the wyverns, the falling stars
-
     /** Where whoever looks stands, in the entity's frame. */
     static Vec3 oeil(KharZuul k, float partial) {
         return Minecraft.getInstance().gameRenderer.getMainCamera().getPosition().subtract(k.getPosition(partial));
-    }
-
-    /** From each open palm a double thread of light climbs into the hole; each birth throws rings around it. */
-    private static void appel(KharZuul k, PoseStack ps, MultiBufferSource buffers, float partial, float t, float r) {
-        if (!k.clip().equals(KharZuul.PRE + "appel")) {
-            return;
-        }
-        float c = (k.level().getGameTime() - k.clipStart() + partial) / 20.0F * k.clipRate();
-        float f = Mth.clamp((c - 0.6F) / 0.9F, 0, 1) * Mth.clamp((3.7F - c) / 0.5F, 0, 1);
-        Vec3 vue = oeil(k, partial), trou = new Vec3(0, k.trouHaut(partial), 0);
-        VertexConsumer out = buffers.getBuffer(RenderType.energySwirl(PLAIN, 0, 0));
-        if (f > 0.01F) {
-            for (String main : new String[]{"@main_g", "@main_d"}) {
-                float[] m = k.species().fxAt(k.clip() + main, c);
-                if (m == null) {
-                    continue;
-                }
-                Vec3 o = k.fxWorld(m, Mth.rotLerp(partial, k.yBodyRotO, k.yBodyRot))[0].subtract(k.position()).add(0, 0.9, 0);
-                for (int b = 0; b < 3; b++) {
-                    Vec3 avant = null;
-                    for (int i = 0; i <= 30; i++) {
-                        float s = i / 30.0F, an = 7.0F * s + 2.6F * t + 2.094F * b, large = 1.0F * Mth.sin(Mth.PI * s);
-                        Vec3 q = o.lerp(trou, Math.pow(s, 1.2)).add(Mth.cos(an) * large, 3.0 * Mth.sin(Mth.PI * s), Mth.sin(an) * large);
-                        if (avant != null) {
-                            float e = f * (0.55F + 0.45F * Mth.sin(9 * t - 14 * s + b));
-                            trait(ps, out, avant, q, vue, 0.11F * (1.2F - s), 1.0F * e, 0.40F * e, 0.14F * e);
-                        }
-                        avant = q;
-                    }
-                }
-            }
-        }
-        for (float naissance : new float[]{2.50F, 3.10F}) {
-            float d = c - naissance;
-            if (d < 0 || d > 0.9F) {
-                continue;
-            }
-            ps.pushPose();
-            ps.translate(trou.x, trou.y, trou.z);
-            ps.mulPose(Minecraft.getInstance().getEntityRenderDispatcher().cameraOrientation());
-            for (int i = 0; i < 3; i++) {
-                float x = d - 0.07F * i, e = 1 - d / 0.9F;
-                if (x > 0) {
-                    anneau(ps, out, r * (1.1F + 5.5F * x), r * (1.1F + 5.5F * x) + 0.55F * e + 0.05F, 0, 1.0F * e, (0.62F - 0.2F * i) * e, (0.30F - 0.1F * i) * e, false);
-                }
-            }
-            ps.popPose();
-        }
     }
 
     /** The sky of the Primordial falls: some stars come out of the hole, the others rain on one same slant. More with each phase. */

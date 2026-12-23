@@ -41,6 +41,12 @@ public final class AudienceEcran extends Screen {
     private boolean fini;
     private int vise = -1;
     private long avant;
+    /** He rises: there is nothing to answer any more, only to look. */
+    private boolean leve;
+    private float depuis;
+    private int lignes;
+    private KharZuulCamera.Plan plan;
+    private float vie = -1;
 
     private AudienceEcran(int roi) {
         super(Component.translatable("entity.behemothmoon.khar_zuul"));
@@ -65,6 +71,13 @@ public final class AudienceEcran extends Screen {
             e = new AudienceEcran(m.roi());
             mc.setScreen(e);
         }
+        if (m.genre() == 3) {
+            e.leve = true;
+            e.vie = mcVie();
+            e.noeud = "";
+            e.choix = List.of();
+            return;
+        }
         if (m.genre() == 1 && !m.noeud().equals(e.noeud)) {
             e.noeud = m.noeud();
             e.texte = Component.translatable(Paroles.PREFIXE + "trone." + m.noeud()).getString();
@@ -72,7 +85,14 @@ public final class AudienceEcran extends Screen {
             e.dit = 0;
             e.attente = 0;
             e.vise = -1;
+            e.depuis = 0;
+            e.lignes++;
         }
+    }
+
+    private static float mcVie() {
+        var p = Minecraft.getInstance().player;
+        return p == null ? 0 : p.getHealth();
     }
 
     private boolean ecrit() {
@@ -95,6 +115,8 @@ public final class AudienceEcran extends Screen {
             attente += ecrit() ? dt : 0;
         }
         regarder(dt);
+        depuis += dt;
+        filmer();
         int h = (int) (height * 0.105F * bandes);
         g.fill(0, 0, width, h, 0xFF000000);
         int bas = (int) (height * 0.42F * bandes);
@@ -160,6 +182,60 @@ public final class AudienceEcran extends Screen {
         RenderSystem.disableBlend();
     }
 
+    private KharZuul roi() {
+        var l = Minecraft.getInstance().level;
+        return l != null && l.getEntity(roi) instanceof KharZuul k ? k : null;
+    }
+
+    private static final KharZuulCamera.Plan[] PLANS = {KharZuulCamera.Plan.DRONE, KharZuulCamera.Plan.EPAULE_JOUEUR, KharZuulCamera.Plan.VISAGE, KharZuulCamera.Plan.EPAULE_ROI};
+
+    /** Which way the scene is seen now: a cut at each thing he says, his face when it matters, your eyes when he leans over you. */
+    private void filmer() {
+        KharZuul k = roi();
+        if (k == null || fini) {
+            return;
+        }
+        String c = k.clip().startsWith(KharZuul.PRE) ? k.clip().substring(KharZuul.PRE.length()) : "";
+        float t = ((int) k.level().getGameTime() - k.clipStart()) / 20.0F;
+        KharZuulCamera.Plan p;
+        if (c.startsWith("trone_leve")) {
+            boolean vite = c.endsWith("vite");
+            float fin = k.species().duration(k.clip());
+            p = vite ? t < 1.7F ? KharZuulCamera.Plan.REVEIL : t < 4.7F ? KharZuulCamera.Plan.DEBOUT : t < 6.9F ? KharZuulCamera.Plan.DESCEND : t < fin - 1.1F ? KharZuulCamera.Plan.FACE : KharZuulCamera.Plan.YEUX
+                    : t < 2.9F ? KharZuulCamera.Plan.ETOILE : t < 5.3F ? KharZuulCamera.Plan.REVEIL : t < 8.7F ? KharZuulCamera.Plan.DEBOUT : t < 11.0F ? KharZuulCamera.Plan.DESCEND : t < fin - 1.1F ? KharZuulCamera.Plan.FACE : KharZuulCamera.Plan.YEUX;
+            var j = Minecraft.getInstance().player;
+            if (t >= fin - 0.05F || j != null && vie >= 0 && j.getHealth() < vie - 0.1F) {
+                fini = true;
+                Minecraft.getInstance().setScreen(null);
+                return;
+            }
+        } else if (leve) {
+            var j = Minecraft.getInstance().player;
+            // (his answer is on its way; or it is over already)
+            if (j == null || !c.startsWith("trone_")) {
+                fini = true;
+                Minecraft.getInstance().setScreen(null);
+            }
+            return;
+        } else if (c.startsWith("trone_menace")) {
+            p = KharZuulCamera.Plan.YEUX;
+        } else if (c.equals("trone_geste")) {
+            p = KharZuulCamera.Plan.AERIEN;
+        } else if (noeud.isEmpty() || c.equals("trone_eveil")) {
+            p = KharZuulCamera.Plan.DRONE;
+        } else if (c.equals("trone_recule")) {
+            p = KharZuulCamera.Plan.EPAULE_JOUEUR;
+        } else {
+            // a long line is cut in two; what must be answered is seen from the air, where nothing hurries
+            int n = lignes - 1 + (depuis > 6.5F ? 1 : 0);
+            p = !choix.isEmpty() && depuis > 6.5F ? KharZuulCamera.Plan.DRONE : PLANS[Math.floorMod(n, PLANS.length)];
+        }
+        if (p != plan) {
+            plan = p;
+            KharZuulCamera.filmer(roi, p);
+        }
+    }
+
     private int ligne() {
         return 15;
     }
@@ -210,8 +286,20 @@ public final class AudienceEcran extends Screen {
         }
     }
 
+    /** Watching him rise is not an obligation. */
+    private boolean passer() {
+        if (leve && !fini) {
+            fini = true;
+            Minecraft.getInstance().setScreen(null);
+        }
+        return leve;
+    }
+
     @Override
     public boolean mouseClicked(double x, double y, int b) {
+        if (leve) {
+            return true;
+        }
         if (b == 0) {
             if (!ecrit() || choix.isEmpty()) {
                 suite();
@@ -228,6 +316,9 @@ public final class AudienceEcran extends Screen {
 
     @Override
     public boolean keyPressed(int key, int scan, int mod) {
+        if (leve) {
+            return key != GLFW.GLFW_KEY_SPACE && key != GLFW.GLFW_KEY_ENTER && key != GLFW.GLFW_KEY_ESCAPE || passer();
+        }
         if (key >= GLFW.GLFW_KEY_1 && key <= GLFW.GLFW_KEY_4 && !choix.isEmpty()) {
             if (ecrit()) {
                 prendre(key - GLFW.GLFW_KEY_1);
@@ -254,6 +345,7 @@ public final class AudienceEcran extends Screen {
     /** Whatever closes it but him: the player turns his back. */
     @Override
     public void removed() {
+        KharZuulCamera.rendre();
         if (!fini) {
             fini = true;
             Audience.envoyer(roi, noeud, -1);
@@ -278,7 +370,9 @@ public final class AudienceEcran extends Screen {
         @SubscribeEvent
         public static void champ(ViewportEvent.ComputeFov e) {
             if (Minecraft.getInstance().screen instanceof AudienceEcran a) {
-                e.setFOV(e.getFOV() * (1 - 0.30 * a.bandes));
+                if (!KharZuulCamera.active()) {
+                    e.setFOV(e.getFOV() * (1 - 0.30 * a.bandes));
+                }
             }
         }
 

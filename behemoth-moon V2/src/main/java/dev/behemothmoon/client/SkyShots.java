@@ -9025,8 +9025,10 @@ public final class SkyShots {
             });
             return 140;
         });
-        Object[][] poses = {{0, "garde", 1.5, 14.0}, {0, "garde", 3.0, 9.0}, {0, "poing_de_faille", 0.55, 14.0}, {0, "poing_de_faille", 0.95, 14.0}, {0, "taille_souveraine", 1.05, 15.0}, {0, "rempart_du_roi", 1.2, 14.0}, {0, "trois_traits", 1.45, 14.0}, {0, "estoc_du_conquerant", 0.95, 16.0},
-                {0, "chute", 4.5, 14.0}, {0, "chute", 11.1, 15.0}, {1, "renaissance", 2.5, 18.0}, {1, "renaissance", 5.0, 22.0}, {2, "renaissance_fin", 1.6, 28.0}, {2, "garde", 2.5, 24.0}, {2, "garde", 4.0, 38.0}, {2, "poing_de_faille", 0.95, 24.0}, {2, "claque", 1.05, 24.0}, {2, "portails", 1.3, 24.0}, {2, "lame", 2.6, 34.0}, {2, "lame", 3.4, 34.0}, {2, "aneantissement", 2.8, 30.0}, {2, "saut", 1.55, 26.0}, {2, "appel", 2.0, 30.0}, {2, "appel", 4.9, 30.0}, {2, "marteau", 0.9, 34.0}, {2, "marteau", 2.0, 34.0}, {2, "marteau", 3.6, 34.0}, {2, "marteau", 4.45, 34.0}, {2, "marteau", 5.2, 34.0}, {0, "tourne_g", 0.5, 14.0}, {0, "garde_blesse", 1.5, 14.0}, {0, "marche_blesse", 1.0, 14.0}, {2, "tourne_d", 0.6, 26.0}, {2, "garde_blesse", 1.5, 26.0}, {2, "marche_blesse", 1.2, 26.0}, {2, "flechit", 0.7, 26.0}, {2, "flechit", 2.4, 26.0}};
+        STEPS.add(mc2 -> setTime(mc2, BASE_DAY + 3500)); // (in the middle of the day: that is where fire is hard to see)
+        Object[][] poses = {{0, "garde", 1.5, 14.0}, {0, "poing_de_faille", 0.95, 14.0}, {0, "ruee", 0.8, 15.0}, {0, "ruee", 1.3, 14.0}, {0, "rafale", 1.4, 14.0}, {0, "parade", 0.5, 13.0}, {0, "repousse", 0.55, 13.0}, {0, "boules", 0.5, 14.0}, {0, "eclairs", 0.85, 15.0}, {0, "bond", 0.6, 17.0},
+                {0, "eveil_1", 2.0, 15.0}, {0, "eveil_1", 3.4, 16.0}, {0, "eveil_2", 4.3, 18.0}, {0, "estoc_du_conquerant", 0.95, 16.0}, {0, "chute", 4.5, 14.0}, {0, "chute", 7.5, 20.0}, {0, "chute", 9.8, 22.0}, {1, "renaissance", 1.5, 26.0}, {1, "renaissance", 3.2, 30.0}, {1, "renaissance", 5.0, 34.0}, {1, "renaissance", 6.4, 36.0}, {2, "renaissance_fin", 1.6, 34.0},
+                {2, "garde", 2.5, 24.0}, {2, "garde", 4.0, 44.0}, {2, "eveil_1", 2.9, 38.0}, {2, "eveil_1", 3.5, 38.0}, {2, "eveil_2", 4.6, 38.0}, {2, "vol", 1.0, 34.0}, {2, "vol_leve", 1.0, 30.0}, {2, "vol_jette", 0.5, 28.0}, {2, "vol_balaie", 1.8, 34.0}, {2, "atterrit", 0.55, 28.0}, {2, "claque", 1.05, 24.0}, {2, "lame", 3.4, 34.0}, {2, "appel", 2.0, 36.0}, {2, "marteau", 0.9, 38.0}, {2, "marteau", 3.6, 38.0}, {2, "marteau", 4.45, 34.0}, {2, "garde_blesse", 1.5, 26.0}, {2, "flechit", 2.4, 26.0}};
         for (Object[] p : poses) {
             int v = (Integer) p[0];
             double t = (Double) p[2], d = (Double) p[3];
@@ -9057,8 +9059,9 @@ public final class SkyShots {
             command(server, "item replace entity @p armor.legs with minecraft:netherite_leggings");
             return 10;
         });
-        Object[][] attaques = {{1, 2, "RELEVE", 14.0, new int[]{36, 60}}, {1, 3, "OMBRES", 14.0, new int[]{34, 60}}, {1, 3, "VEINES", 12.0, new int[]{16, 30}}, {1, 3, "ONDE", 14.0, new int[]{40, 74}}, {2, 1, "METEORITES", 22.0, new int[]{22, 32, 42}}, {2, 1, "SAUT", 24.0, new int[]{22, 28}},
-                {2, 2, "FOUDRE", 22.0, new int[]{26, 36}}, {2, 2, "PORTAILS", 24.0, new int[]{20, 25}}, {2, 2, "LAME", 28.0, new int[]{38, 58}}, {2, 2, "AILES", 34.0, new int[]{30, 46, 60, 74, 110, 150, 200, 240, 280}}, {2, 1, "MARTEAU", 30.0, new int[]{14, 26, 48, 74, 88, 94, 102, 120, 145}}, {2, 3, "AILES", 36.0, new int[]{54, 80, 100, 130, 170, 210, 260, 320}}, {2, 3, "DEDOUBLEMENT", 26.0, new int[]{16, 26}}, {2, 3, "RAYON", 26.0, new int[]{40, 60}}, {2, 3, "ANEANTISSEMENT", 24.0, new int[]{30, 62, 90}}};
+        Object[][] attaques = {{1, 1, "RUEE", 18.0, new int[]{14, 18, 28}}, {1, 1, "RAFALE", 18.0, new int[]{20, 44}}, {1, 1, "BOULES", 18.0, new int[]{16, 26, 36}}, {1, 2, "ECLAIRS", 16.0, new int[]{22, 34}}, {1, 1, "TRAITS", 18.0, new int[]{34}}, {1, 2, "RELEVE", 14.0, new int[]{36, 60}}, {1, 3, "OMBRES", 14.0, new int[]{34, 60}}, {1, 3, "VEINES", 12.0, new int[]{16, 30}}, {1, 3, "ONDE", 14.0, new int[]{40, 74}},
+                {2, 1, "METEORITES", 22.0, new int[]{32, 46, 64}}, {2, 1, "SAUT", 24.0, new int[]{22, 32}}, {2, 2, "FOUDRE", 22.0, new int[]{26, 36, 50}}, {2, 2, "PORTAILS", 24.0, new int[]{20, 28}}, {2, 2, "LAME", 28.0, new int[]{38, 64}}, {2, 2, "ENVOL", 26.0, new int[]{24, 60, 80, 100, 130, 160, 200, 240, 280, 330, 380}}, {2, 3, "ENVOL", 26.0, new int[]{70, 95, 120, 150, 190, 230}},
+                {2, 1, "MARTEAU", 30.0, new int[]{14, 48, 74, 88, 94, 102, 120}}, {2, 3, "AILES", 36.0, new int[]{54, 80, 100, 130, 170, 210}}, {2, 3, "DEDOUBLEMENT", 26.0, new int[]{16, 26}}, {2, 3, "RAYON", 26.0, new int[]{40, 72, 100}}, {2, 3, "ANEANTISSEMENT", 24.0, new int[]{30, 66, 100}}};
         for (Object[] a : attaques) {
             double d = (Double) a[3];
             STEPS.add(mc2 -> {
@@ -9094,6 +9097,8 @@ public final class SkyShots {
                 command(server, "kill @e[type=behemothmoon:briseur_ecarlate]");
                 command(server, "kill @e[type=behemothmoon:ombre_khar_zuul]");
                 command(server, "kill @e[type=behemothmoon:drake_de_vesh]");
+                command(server, "kill @e[type=behemothmoon:molosse_de_garde_de_korvath]");
+                log("scene: " + dev.behemothmoon.client.fx.KharZuulScene.etat());
                 return 10;
             });
         }

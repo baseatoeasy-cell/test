@@ -11,5 +11,7 @@ public record Vue(
         /* the dead that still stand, the shadows, the wyverns of ash */ int morts, int ombres, int ailes,
         /* blows and arrows taken in the last two seconds */ int coups, int fleches,
         /* seconds the target has stayed still, stayed behind him, stayed hidden, stayed beyond twenty blocks */ double immobile, double derriere, double cache, double loin,
-        /* the way is clear up to the target */ boolean voie) {
+        /* the way is clear up to the target */ boolean voie,
+        /* the target hides behind what it has built itself: stone he breaks */ boolean abri,
+        /* there is ground behind him to leap back to */ boolean recule) {
 }

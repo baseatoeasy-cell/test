@@ -321,6 +321,43 @@ public final class GlbPose {
         o[6] = qa.w;
     }
 
+    private int[] parents;
+
+    /** Which way a node is turned in the model's space, as the pose stands (before bake). */
+    public Quaternionf turned(int node, Quaternionf out) {
+        if (parents == null) {
+            parents = new int[glb.nodes.size()];
+            java.util.Arrays.fill(parents, -1);
+            for (int i = 0; i < parents.length; i++) {
+                for (int c : glb.nodes.get(i).children) {
+                    parents[c] = i;
+                }
+            }
+        }
+        out.identity();
+        for (int i = node; i >= 0; i = parents[i]) {
+            float[] o = trs[i];
+            out.premul(qa.set(o[3], o[4], o[5], o[6]).normalize());
+        }
+        return out;
+    }
+
+    /** Turns a node toward a direction given in the model's space, whatever its parents do; k: how much of the way. */
+    public void face(int node, Quaternionf to, float k) {
+        if (k <= 0.0F) {
+            return;
+        }
+        turned(node, new Quaternionf());
+        Quaternionf up = parents[node] < 0 ? new Quaternionf() : turned(parents[node], new Quaternionf());
+        Quaternionf local = up.conjugate().mul(to);
+        float[] o = trs[node];
+        qb.set(o[3], o[4], o[5], o[6]).normalize().slerp(local, Math.min(1.0F, k)).normalize();
+        o[3] = qb.x;
+        o[4] = qb.y;
+        o[5] = qb.z;
+        o[6] = qb.w;
+    }
+
     /** v2.34.0 - moves a node in its parent's space, after the clips (the seated Séléniens' boots). */
     public void offset(int node, float x, float y, float z) {
         if (node < 0 || node >= trs.length) {

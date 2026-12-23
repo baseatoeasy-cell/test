@@ -142,10 +142,6 @@ public final class Ombre extends BehemoonCreature {
                 p = q;
             }
         }
-        if (tickCount % 3 == 0) {
-            Effets.part(w, ParticleTypes.SMOKE, getX(), getY() + 1.8, getZ(), 2, 0.5, 0.9, 0.5, 0.01);
-            Effets.part(w, Effets.ROUGE, getX(), getY() + 1.6, getZ(), 1, 0.5, 0.9, 0.5, 0);
-        }
         if (!coup.isEmpty()) {
             temps++;
             setYRot(cap);
@@ -262,15 +258,12 @@ public final class Ombre extends BehemoonCreature {
                 k.frappe(p, Attaque.OMBRES, mult, 0.8, 0.2, position(), true);
             }
         }
-        for (int i = 0; i < 9; i++) {
-            Vec3 d = Vec3.directionFromRotation(0, (float) (cap - largeur / 2 + largeur * i / 8));
-            Effets.part(w, ParticleTypes.SWEEP_ATTACK, position().add(d.scale(r * 0.75)).add(0, 1.4, 0), 1, 0, 0);
-        }
+        Sorts.envoyer(w, position(), Sorts.COUPE, r, largeur, cap, 1.4, 1);
     }
 
     private void onde(ServerLevel w, KharZuul k, Vec3 c, double r, double mult) {
         Vec3 s = Effets.auSol(w, c);
-        Effets.eclats(w, s, 0.8);
+        Effets.eclats(w, s, 0.6);
         k.onde(s, 20, r, mult);
         k.son("poing", s, 1.3F);
     }
@@ -294,6 +287,11 @@ public final class Ombre extends BehemoonCreature {
         }
     }
 
+    /** A double of himself (the client draws his fire at his size). */
+    public boolean reflet() {
+        return variant() == REFLET;
+    }
+
     private void refleter(ServerLevel w, KharZuul k) {
         double av = sec;
         sec += 0.05 * rythme;
@@ -307,10 +305,6 @@ public final class Ombre extends BehemoonCreature {
                 move(MoverType.SELF, Vec3.directionFromRotation(0, cap).scale((b[2] - a[2]) * course / rows[rows.length - 1][3]));
             }
         }
-        if (tickCount % 2 == 0) {
-            Effets.part(w, Effets.NOIR, getX(), getY() + 7, getZ(), 5, 1.8, 4, 1.8, 0);
-            Effets.part(w, ParticleTypes.FLAME, getX(), getY() + 8, getZ(), 2, 2, 4, 2, 0.02);
-        }
         if (av < instant && sec >= instant) {
             if (coup.equals("claque")) {
                 k.claque(w, position(), cap, Attaque.DEDOUBLEMENT);
@@ -322,8 +316,8 @@ public final class Ombre extends BehemoonCreature {
             }
         }
         if (sec > instant + 0.55 * rythme || tickCount > 160) {
-            Effets.part(w, ParticleTypes.LARGE_SMOKE, getX(), getY() + 7, getZ(), 90, 2, 4.5, 2, 0.03);
-            Effets.part(w, Effets.ROUGE, getX(), getY() + 7, getZ(), 60, 2, 4.5, 2, 0);
+            Sorts.envoyer(w, position().add(0, 9.9, 0), Sorts.ECLAT, 0.9);
+            Effets.part(w, Effets.CENDRE, getX(), getY() + 7, getZ(), 40, 2, 4.5, 2, 0);
             discard();
         }
     }

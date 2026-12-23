@@ -105,6 +105,11 @@ public final class Audience {
         de(id).morts++;
     }
 
+    /** Whom he speaks to, or whoever comes near while he is awake. */
+    net.minecraft.world.entity.Entity celui(ServerLevel w) {
+        return qui == null || etat == Etat.DORT ? null : interlocuteur(w);
+    }
+
     void dormir() {
         etat = Etat.DORT;
         qui = null;
@@ -244,7 +249,8 @@ public final class Audience {
 
     private void lever(ServerPlayer p) {
         de(p.getUUID()).connu = true;
-        fermer(p);
+        // (the screen stays, without words: it is time to look at him)
+        envoyer(p, new Parole(roi.getId(), "", List.of(), (byte) 3));
         noeud = "";
         KharZuul.note("il se leve");
         passer(Etat.LEVE, encore ? "trone_leve_vite" : "trone_leve");
@@ -384,7 +390,7 @@ public final class Audience {
         c.registerMessage(id + 1, Reponse.class, Reponse::encode, Reponse::decode, Reponse::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
     }
 
-    /** genre: 0 he is waking, 1 a line and its answers, 2 it is over. */
+    /** genre: 0 he is waking, 1 a line and its answers, 2 it is over, 3 he rises. */
     public record Parole(int roi, String noeud, List<String> choix, byte genre) {
         void encode(FriendlyByteBuf b) {
             b.writeVarInt(roi);

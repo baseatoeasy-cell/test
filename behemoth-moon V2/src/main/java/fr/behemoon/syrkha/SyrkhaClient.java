@@ -57,7 +57,7 @@ public final class SyrkhaClient {
     static final class DragonView extends GeoEntityRenderer<Syrkha> {
         DragonView(EntityRendererProvider.Context ctx){super(ctx,new Model());shadowRadius=1.6f;addRenderLayer(new Heat(this));}
         @Override protected float getDeathMaxRotation(Syrkha d){return 0;}
-        @Override protected int getBlockLightLevel(Syrkha d,net.minecraft.core.BlockPos at){return d.ash()?Math.max(15,super.getBlockLightLevel(d,at)):super.getBlockLightLevel(d,at);}
+        @Override protected int getBlockLightLevel(Syrkha d,net.minecraft.core.BlockPos at){return d.ash()?Math.max(11,super.getBlockLightLevel(d,at)):super.getBlockLightLevel(d,at);}
         @Override public void render(Syrkha d,float yaw,float pt,PoseStack pose,MultiBufferSource source,int light) {
             pose.pushPose();
             if(d.ash()) {

@@ -61,6 +61,7 @@ public final class BMNetwork {
         dev.behemothmoon.val.Eclaireuse.register(CHANNEL, 20); // v2.36.0 - the way to the scout's bridge
         dev.behemothmoon.croissant.EscaleServices.register(CHANNEL, 21); // v2.36.0 - the Crescent's counters (21, 22)
         dev.behemothmoon.kharzuul.Audience.register(CHANNEL, 40); // Khar'Zuul on his throne (40, 41)
+        dev.behemothmoon.kharzuul.Sorts.register(CHANNEL, 42); // what his blows look like
         dev.behemothmoon.heritage.Pouvoirs.register(CHANNEL, 23); // v2.37.0 - the heritages' gestures
         dev.behemothmoon.val.Causerie.register(CHANNEL, 17); // v2.35.0 - the elders' words (17, 18)
         CHANNEL.registerMessage(16, ValSpell.class, ValSpell::encode, ValSpell::decode, ValSpell::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));

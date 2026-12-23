@@ -91,7 +91,22 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
     private BlockPos veille;
     private long dernierTick = -1;
     private float pierreVue;
-    private float auraVue, trouVue, trouHaut = 14, trouHautO = 14;
+    private float auraVue, trouVue;
+    /** Who he looks at (an entity's number, -1: nobody). */
+    private static final EntityDataAccessor<Integer> REGARD = SynchedEntityData.defineId(KharZuul.class, EntityDataSerializers.INT);
+    /** Client: where the hole hangs, where his ray strikes, which way his head is turned (degrees to his left are negative, up is positive, how much of it). */
+    private Vec3 trouOu, trouOuO, trouVit, viseeOu, viseeOuO;
+    private final float[] regard = new float[3], regardO = new float[3];
+    /** What the players have built since the fight began: nothing of it stops him. */
+    private Set<BlockPos> bati;
+    private int niveau;
+    /** Arrows he has already looked at, and whoever has struck him once too often. */
+    private Set<Integer> jugees;
+    private UUID repousse;
+    /** Where the point that strikes is, off the line he looks along (degrees). */
+    private float decalage;
+    private int bolts;
+    private Vol vol;
     /** What the hammer takes: through armour, shield, enchantments and potions. */
     private static final net.minecraft.resources.ResourceKey<net.minecraft.world.damagesource.DamageType> COUP_DE_MARTEAU = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DAMAGE_TYPE, dev.behemothmoon.BehemothMoon.id("marteau_de_khar_zuul"));
     /** Share of the player's own life it takes in phases 4, 5 and 6: whoever is whole survives, whoever is not dies. */
@@ -101,7 +116,7 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
     static final List<ServerPlayer> ESSAI = new ArrayList<>();
     static Consumer<String> journal;
 
-    private final ServerBossEvent barre = new ServerBossEvent(Component.translatable("entity.behemothmoon.khar_zuul"), BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_20);
+    private final ServerBossEvent barre = new ServerBossEvent(Component.translatable("entity.behemothmoon.khar_zuul"), BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.PROGRESS);
     private final Deroule deroule;
     private final Cerveau cerveau;
     private final Paroles paroles;
@@ -152,6 +167,8 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         morts = new ArrayList<>();
         ombres = new ArrayList<>();
         ailes = new ArrayList<>();
+        bati = new HashSet<>();
+        jugees = new HashSet<>();
         audience = new Audience(this);
         pieces = new PartieDeTrone[PartieDeTrone.PIECES.length];
         for (int i = 0; i < pieces.length; i++) {
@@ -163,7 +180,6 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         setPersistenceRequired();
         setMaxUpStep(2.1F);
         barre.setVisible(false);
-        barre.setDarkenScreen(true);
     }
 
     @Override
@@ -183,6 +199,7 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         entityData.define(TRONE_T, 0);
         entityData.define(PIERRE, 0);
         entityData.define(MUSIQUE, 0);
+        entityData.define(REGARD, -1);
     }
 
     // ------------------------------------------------------------------ the throne
@@ -485,9 +502,107 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         return clip.equals(PRE + "marche_blesse") ? (species().id.equals("khar_zuul_ii") ? 42 : 37) / 16.0F : 0.0F;
     }
 
-    /** The hole stays above his head, whatever he does: it goes up with him. */
+    /** The middle of the hole: above his head, whatever he does; it follows him as a heavy thing would, never stiffly. */
+    public Vec3 trouLieu(float partial) {
+        return trouOu == null ? trouVoulu() : trouOuO.lerp(trouOu, partial);
+    }
+
     public float trouHaut(float partial) {
-        return Mth.lerp(partial, trouHautO, trouHaut);
+        return (float) (trouLieu(partial).y - getPosition(partial).y);
+    }
+
+    public Vec3 viseeVue(float partial) {
+        return viseeOu == null ? visee() : viseeOuO.lerp(viseeOu, partial);
+    }
+
+    /** {degrees from straight ahead, as a heading goes; degrees up; how much of it, 0 to 1}. */
+    public float[] regard(float partial) {
+        return new float[]{Mth.lerp(partial, regardO[0], regard[0]), Mth.lerp(partial, regardO[1], regard[1]), Mth.lerp(partial, regardO[2], regard[2])};
+    }
+
+    /** (both sides) seconds of the clip under way. */
+    private float seconde() {
+        return clipLoops() ? 0 : (level().getGameTime() - clipStart()) / 20.0F * clipRate();
+    }
+
+    private static double doux(double x) {
+        x = Mth.clamp(x, 0, 1);
+        return x * x * (3 - 2 * x);
+    }
+
+    /** Eight blocks and a half of air between his head and it. */
+    private static final double AU_DESSUS = 8.5, POUR_LE_MARTEAU = 24.9;
+
+    private Vec3 trouVoulu() {
+        Vec3 o = position();
+        if (clip().equals(PRE + "marteau")) {
+            return o.add(0, POUR_LE_MARTEAU, 0); // (his gestures were made for that height)
+        }
+        float c = seconde();
+        float[] f = species().fxAt(clip() + "@tete", c);
+        Vec3 t = f == null ? o.add(0, getBbHeight(), 0) : fxWorld(f, yBodyRot)[0];
+        double h = t.y + AU_DESSUS + trouVue;
+        if (variant() == 2 && clip().equals(PRE + "eveil_1")) {
+            // he pulls it down on himself, and it bursts
+            h = Mth.lerp(doux((c - 2.4) / 0.7) * (1 - doux((c - 3.5) / 1.3)), h, o.y + 17.5 + 0.9 * trouVue);
+        }
+        return new Vec3(Mth.lerp(0.35, o.x, t.x), h, Mth.lerp(0.35, o.z, t.z));
+    }
+
+    private void suivreTrou() {
+        Vec3 v = trouVoulu();
+        if (trouOu == null || trouOu.distanceToSqr(v) > 45 * 45) {
+            trouOu = v;
+            trouVit = Vec3.ZERO;
+        }
+        trouOuO = trouOu;
+        double k = clip().equals(PRE + "marteau") ? 0.12 : 0.045;
+        trouVit = trouVit.scale(1 - 2 * Math.sqrt(k)).add(v.subtract(trouOu).scale(k));
+        trouOu = trouOu.add(trouVit);
+        Vec3 w = visee();
+        viseeOuO = viseeOu = viseeOu == null || viseeOu.distanceToSqr(w) > 30 * 30 ? w : viseeOu;
+        viseeOu = viseeOu.lerp(w, 0.45);
+    }
+
+    /** How free his head is in this clip: his gestures have their own looks. */
+    private float libre() {
+        if (!clip().startsWith(PRE)) {
+            return 0;
+        }
+        String c = clip().substring(PRE.length());
+        float t = seconde();
+        return switch (c) {
+            case "garde", "marche", "garde_blesse", "marche_blesse", "tourne_g", "tourne_d", "vol", "trone_ecoute", "trone_parle" -> 1;
+            case "trone_eveil" -> t > 2.0F ? 1 : 0;
+            case "trone_geste" -> 0.25F;
+            case "trone_menace", "trone_menace_tient", "trone_recule" -> 0.7F;
+            case "trone_leve" -> t > 3.0F ? 1 : 0;
+            case "trone_leve_vite" -> t > 0.6F ? 1 : 0;
+            case "boules", "parade" -> 0.5F;
+            default -> 0;
+        };
+    }
+
+    private void regarderVers() {
+        System.arraycopy(regard, 0, regardO, 0, 3);
+        float l = libre(), k = 0;
+        Entity e = l > 0 ? level().getEntity(entityData.get(REGARD)) : null;
+        if (e != null) {
+            float[] f = species().fxAt(clip() + "@tete", seconde());
+            Vec3 d = e.getEyePosition().subtract(f == null ? position().add(0, getBbHeight() * 0.85, 0) : fxWorld(f, yBodyRot)[0]);
+            float y = Mth.wrapDegrees((float) Math.toDegrees(Math.atan2(-d.x, d.z)) - yBodyRot), x = (float) Math.toDegrees(Math.atan2(d.y, d.horizontalDistance()));
+            // someone behind him: he does not turn his head like an owl, he looks ahead again (and turns his body)
+            k = l * Mth.clamp((140 - Math.abs(y)) / 30, 0, 1);
+            if (k > 0) {
+                regard[0] += Mth.clamp((Mth.clamp(y, -70, 70) - regard[0]) * 0.20F, -9, 9);
+                regard[1] += Mth.clamp((Mth.clamp(x, -54, 42) - regard[1]) * 0.20F, -7, 7);
+            }
+        }
+        regard[2] += (k - regard[2]) * 0.11F;
+        if (regard[2] < 0.01F) {
+            regard[0] *= 0.9F;
+            regard[1] *= 0.9F;
+        }
     }
 
     @Override
@@ -513,9 +628,6 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
                 zo = zOld = a.z;
                 lerpSteps = 0;
             }
-            float[] tete = species().fxAt(clip() + "@tete", clipLoops() ? 0 : (level().getGameTime() - clipStart()) / 20.0F * clipRate());
-            trouHautO = trouHaut;
-            trouHaut += ((tete == null ? getBbHeight() : tete[1]) + 5.2F + trouVue - trouHaut) * 0.16F;
             if (adieu()) {
                 Vec3 a = auDepart(adieuDepuis(0)), b = auDepart(adieuDepuis(1));
                 setPos(b.x, b.y, b.z);
@@ -528,6 +640,8 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
             auraVue += (entityData.get(AURA) / 100.0F - auraVue) * 0.07F;
             amortir();
             trouVue += (entityData.get(TROU) / 10.0F - trouVue) * (clip().equals(PRE + "marteau") ? 0.22F : 0.05F);
+            suivreTrou();
+            regarderVers();
         }
     }
 
@@ -620,6 +734,8 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         }
         eveille = true;
         seul = 0;
+        bati.clear();
+        niveau = Mth.floor(getY() + 0.01);
         setTarget(p);
         cerveau.oublier();
         cerveau.souffle(tickCount, 2.6);
@@ -705,6 +821,7 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         congedier();
         action = null;
         scene = "";
+        vol = null;
         effets.clear();
         setInvisible(false);
         setNoGravity(false);
@@ -719,6 +836,10 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
     /** No one left for ten seconds: he goes back to what he was, whole. */
     private void abandonner() {
         note("abandon");
+        vol = null;
+        bati.clear();
+        jugees.clear();
+        barre.setName(Component.translatable("entity.behemothmoon.khar_zuul"));
         entityData.set(AURA, 0);
         entityData.set(TROU, 0);
         congedier();
@@ -764,7 +885,7 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
 
     /** Nothing reaches him while he changes, while he is one with the night, or high above the ground. */
     private boolean hors() {
-        return scene.startsWith("passage") || scene.equals("chute") || scene.startsWith("renaissance") || scene.equals("absent") || isInvisible();
+        return scene.startsWith("eveil_") || scene.equals("chute") || scene.startsWith("renaissance") || scene.equals("absent") || isInvisible() || enVol();
     }
 
     @Override
@@ -787,7 +908,7 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
             }
             return false;
         }
-        if (hors() || !(qui instanceof Player) && !(source.getDirectEntity() instanceof Projectile)) {
+        if (hors() || !(qui instanceof Player) && !(source.getDirectEntity() instanceof Projectile) || tourelle(source.getDirectEntity()) || tourelle(qui)) {
             return false;
         }
         Suivi s = qui == null ? null : suivis.get(qui.getUUID());
@@ -796,14 +917,23 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
             (fleche ? s.fleches : s.coups).add(tickCount);
         }
         Vec3 dou = source.getSourcePosition();
-        if (action == Attaque.REMPART && temps > 0.50 && temps < 1.95 && dou != null && devant(dou, 150)) {
-            son("bouclier", position(), 1.0F);
-            if (level() instanceof ServerLevel w) {
-                Vec3 c = position().add(Vec3.directionFromRotation(0, cap).scale(3)).add(0, 4.4, 0);
-                Effets.part(w, ParticleTypes.CRIT, c, 24, 0.9, 0.4);
-                Effets.part(w, Effets.OR, c, 12, 0.9, 0);
+        if (deroule.vie() == 1 && scene.isEmpty() && dou != null && face(dou, 150)) {
+            boolean leve = action == Attaque.PARADE && temps > 0.04 && temps < 1.02 || action == Attaque.REPOUSSE && temps < 0.80;
+            // struck again and again: he has had enough, his shield comes up and throws them back
+            boolean assez = !leve && !fleche && s != null && s.coups.size() >= 3 && interrompre() && cerveau.pret(Attaque.REPOUSSE, tickCount) && plat(dou) < 7;
+            if (assez || leve && !fleche && action == Attaque.PARADE) {
+                repousse = qui.getUUID();
             }
-            return false;
+            if (assez || leve) {
+                son("bouclier", position(), fleche ? 1.15F : 1.0F);
+                if (level() instanceof ServerLevel w) {
+                    Vec3 c = position().add(Vec3.directionFromRotation(0, getYRot()).scale(2.6)).add(0, Mth.clamp(dou.y - getY(), 2.2, 5.0), 0);
+                    Effets.part(w, ParticleTypes.CRIT, c, 16, 0.6, 0.5);
+                    Effets.part(w, Effets.OR, c, 8, 0.4, 0.2);
+                }
+                note(fleche ? "fleche arretee" : "coup arrete");
+                return false;
+            }
         }
         float avant = getHealth();
         boolean ok = super.hurt(source, (float) deroule.subit(amount, tickCount));
@@ -870,6 +1000,119 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         p.hurtMarked = true;
     }
 
+    /** What he is doing is not so far gone that he could not raise his shield. */
+    private boolean interrompre() {
+        return scene.isEmpty() && (action == null || !fixe && !action.mecanique() && !action.reflexe() && temps < Math.min(0.45, action.impact - 0.3));
+    }
+
+    private boolean face(Vec3 p, double largeur) {
+        return Math.abs(Mth.wrapDegrees(yawTo(p) - getYRot())) <= largeur / 2;
+    }
+
+    /** One arrow out of three: he sees it come, and takes it on his shield. */
+    private void intercepter(ServerLevel w) {
+        if (deroule.vie() != 1 || !scene.isEmpty() || presents.isEmpty()) {
+            return;
+        }
+        if (tickCount % 60 == 0) {
+            jugees.removeIf(i -> w.getEntity(i) == null);
+        }
+        Vec3 c = position().add(0, getBbHeight() * 0.55, 0);
+        for (Projectile f : w.getEntitiesOfClass(Projectile.class, getBoundingBox().inflate(18), x -> x.getOwner() instanceof Player && !jugees.contains(x.getId()))) {
+            Vec3 v = f.getDeltaMovement(), d = c.subtract(f.position());
+            double l = d.length(), n = v.length();
+            if (n < 0.4 || l < 1.5 || v.dot(d) / (n * l) < 0.90 || l / n > 9) {
+                continue; // (not for him, or not yet)
+            }
+            jugees.add(f.getId());
+            if (interrompre() && face(f.position(), 130) && random.nextInt(3) == 0) {
+                ServerPlayer p = f.getOwner() instanceof ServerPlayer q && presents.contains(q) ? q : cible();
+                if (p != null) {
+                    faceYaw(yawTo(f.position()), 40);
+                    lancer(w, Attaque.PARADE, p);
+                }
+                return;
+            }
+        }
+    }
+
+    /** Only players fight him: no machine does it for them. */
+    static boolean tourelle(Entity e) {
+        var k = e == null || e instanceof Player ? null : net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKey(e.getType());
+        return k != null && TOURELLES.contains(k.getNamespace());
+    }
+
+    static final Set<String> TOURELLES = Set.of("sentinelles", "mekanism_turrets", "mekanismturrets", "openmodularturrets", "k_turrets");
+
+    // ------------------------------------------------------------------ what you build against him
+
+    /** A block set down in the middle of the fight. */
+    void batir(BlockPos p) {
+        if (eveille && bati.size() < 6000) {
+            bati.add(p.immutable());
+        }
+    }
+
+    /** What the players have built there falls (and drops what it was): never the ground itself. */
+    int abattre(ServerLevel w, java.util.function.Predicate<Vec3> la) {
+        if (bati.isEmpty()) {
+            return 0;
+        }
+        List<BlockPos> l = new ArrayList<>();
+        for (BlockPos q : bati) {
+            if (q.getY() >= niveau && la.test(Vec3.atCenterOf(q))) {
+                l.add(q);
+            }
+        }
+        int n = 0;
+        for (BlockPos q : l) {
+            bati.remove(q);
+            BlockState b = w.getBlockState(q);
+            if (b.isAir() || b.getDestroySpeed(w, q) < 0) {
+                continue;
+            }
+            if (n++ < 9) {
+                w.destroyBlock(q, true, this);
+            } else {
+                net.minecraft.world.level.block.Block.dropResources(b, w, q, b.hasBlockEntity() ? w.getBlockEntity(q) : null);
+                w.removeBlock(q, false);
+            }
+        }
+        if (n > 2) {
+            son("pierre", Vec3.atCenterOf(l.get(0)), 0.8F);
+            note("abri brise " + n);
+            dire("cachette");
+        }
+        return n;
+    }
+
+    /** What hides this player from him is what it has built. */
+    private boolean abri(ServerPlayer p) {
+        if (bati.isEmpty()) {
+            return false;
+        }
+        int n = 0;
+        for (BlockPos q : bati) {
+            n += q.getY() >= niveau && q.distToCenterSqr(p.getX(), p.getY() + 1, p.getZ()) < 3.2 * 3.2 ? 1 : 0;
+        }
+        return n >= 4 || level().clip(new ClipContext(getEyePosition(), p.getEyePosition(), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this)) instanceof net.minecraft.world.phys.BlockHitResult h
+                && h.getType() == HitResult.Type.BLOCK && bati.contains(h.getBlockPos());
+    }
+
+    /** Blocks of ground behind him, up to ten. */
+    private double derriere() {
+        Vec3 f = Vec3.directionFromRotation(0, getYRot());
+        ServerLevel w = (ServerLevel) level();
+        for (int i = 1; i <= 10; i++) {
+            Vec3 q = position().subtract(f.scale(i + (i == 10 ? 1.5 : 0)));
+            double y = Effets.sol(w, q.x, q.z, getY());
+            if (Math.abs(y - getY()) > 3 || w.getBlockState(BlockPos.containing(q.x, y - 0.5, q.z)).isAir()) {
+                return i - 1.5;
+            }
+        }
+        return 10;
+    }
+
     private boolean devant(Vec3 p, double largeur) {
         return Math.abs(Mth.wrapDegrees(yawTo(p) - cap)) <= largeur / 2;
     }
@@ -899,6 +1142,21 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
     private Vec3 point(String quoi, double t) {
         float[] f = species().fxAt(clip() + "@" + quoi, (float) t);
         return f == null ? position().add(0, getBbHeight() * 0.6, 0) : fxWorld(f, cap)[0];
+    }
+
+    private int tonnerre;
+
+    /** The voice of a bolt: the crack each time, the roll of the thunder now and then. */
+    void tonne(Vec3 c) {
+        if (tickCount - tonnerre < 3) {
+            return;
+        }
+        boolean roule = tickCount - tonnerre > 14;
+        tonnerre = tickCount;
+        level().playSound(null, c.x, c.y, c.z, net.minecraft.sounds.SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.HOSTILE, 2.2F, 0.75F + random.nextFloat() * 0.3F);
+        if (roule) {
+            level().playSound(null, c.x, c.y + 20, c.z, net.minecraft.sounds.SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.HOSTILE, 5.0F, 0.6F + random.nextFloat() * 0.25F);
+        }
     }
 
     void son(String quoi, Vec3 ou, float hauteur) {
@@ -973,6 +1231,8 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
                 dev.behemothmoon.boussole.Boussole.Trones.noter(w, BlockPos.containing(siege()), true); // (the son's compass knows it)
             }
             audience.tick(w);
+            Entity e = eveille ? null : audience.celui(w);
+            entityData.set(REGARD, e == null ? -1 : e.getId());
             return;
         }
         if (longtemps) {
@@ -985,7 +1245,10 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         }
         recenser(w);
         barre.setProgress(Mth.clamp(getHealth() / getMaxHealth(), 0, 1));
-        barre.setColor(deroule.ouvert(tickCount) ? BossEvent.BossBarColor.YELLOW : BossEvent.BossBarColor.RED);
+        // (the colour is what the drawn bar reads: yellow, his heart is open; blue, nothing reaches him)
+        barre.setColor(deroule.ouvert(tickCount) ? BossEvent.BossBarColor.YELLOW : hors() && !scene.equals("absent") ? BossEvent.BossBarColor.BLUE : BossEvent.BossBarColor.RED);
+        barre.setName(Component.translatable(deroule.vie() == 1 ? "entity.behemothmoon.khar_zuul" : "behemothmoon.barre.primordial"));
+        entityData.set(REGARD, cible() == null ? -1 : cible().getId());
         if (presents.isEmpty()) {
             if (++seul > 200) {
                 abandonner();
@@ -1004,8 +1267,26 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         lien(w);
         suivreOmbres(w);
         suivreAiles(w);
+        intercepter(w);
+        if (repousse != null) {
+            for (ServerPlayer x : presents) {
+                if (x.getUUID().equals(repousse) && plat(x.position()) < 8 && scene.isEmpty() && (interrompre() || action == Attaque.PARADE)) {
+                    faceYaw(yawTo(x.position()), 60);
+                    lancer(w, Attaque.REPOUSSE, x);
+                    break;
+                }
+            }
+            repousse = null;
+        }
         if (scene.isEmpty() && !enLAir()) {
             if (deroule.franchit(getHealth() / getMaxHealth()) && deroule.plancher() > 0 || deroule.vie() == 1 && deroule.phase() == 3 && getHealth() <= 1.01F) {
+                if (deroule.vie() == 2 && !cerveau.volFait(deroule.phase()) && cible() != null) {
+                    // (nor does he leave a phase without having left the ground)
+                    setNoGravity(false);
+                    setInvisible(false);
+                    lancer(w, Attaque.ENVOL, cible());
+                    return;
+                }
                 if (deroule.vie() == 2 && !cerveau.marteauDonne(deroule.phase()) && cible() != null) {
                     // struck down to the end of the phase before he could use it: the hammer falls first
                     setNoGravity(false);
@@ -1037,6 +1318,8 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
             case ANEANTISSEMENT -> temps > 0.5 && temps < 7.4;
             case DEDOUBLEMENT -> temps > 0.3 && temps < 3.7;
             case MARTEAU -> temps < 6.9;
+            case BOND -> temps > 0.3 && temps < 1.05;
+            case RUEE -> temps > 0.5 && temps < 1.2;
             default -> false;
         };
     }
@@ -1074,7 +1357,7 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         boolean arc = p.isUsingItem() && (p.getUseItem().getItem() instanceof BowItem || p.getUseItem().getItem() instanceof CrossbowItem);
         return new Vue(tickCount, deroule.vie(), deroule.phase(), getHealth() / getMaxHealth(), l, Mth.wrapDegrees(yawTo(p.position()) - getYRot()), p.getY() - getY(),
                 s.vit.horizontalDistance(), s.vit.dot(d.scale(1 / l)), s.cache < 0.25, p.onGround(), p.isBlocking(), tickCount - s.soigne < 6, arc,
-                presents.size(), proches, ecart, debout(morts), debout(ombres), debout(ailes), s.coups.size(), s.fleches.size(), s.immobile, s.derriere, s.cache, s.loin, voie(p));
+                presents.size(), proches, ecart, debout(morts), debout(ombres), debout(ailes), s.coups.size(), s.fleches.size(), s.immobile, s.derriere, s.cache, s.loin, voie(p), abri(p), derriere() >= 6);
     }
 
     /** A body his size can go straight to the target: solid ground, no wall. */
@@ -1089,7 +1372,7 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
             }
         }
         HitResult h = level().clip(new ClipContext(o.add(0, 2.6, 0), p.position().add(0, 1.6, 0), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
-        return h.getType() == HitResult.Type.MISS;
+        return h.getType() == HitResult.Type.MISS || h instanceof net.minecraft.world.phys.BlockHitResult b && bati.contains(b.getBlockPos());
     }
 
     private void decider(ServerLevel w) {
@@ -1118,7 +1401,7 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         } else {
             faceYaw(yawTo(p.position()), 1.5F);
             bloque = 0;
-            if (v.cache() > 1.5) {
+            if (v.cache() > 3.0 && !v.abri()) {
                 casser(w, p.position().add(0, 1, 0));
             }
             boucle("garde");
@@ -1155,17 +1438,22 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         }
         boolean avance = position().subtract(av).horizontalDistance() > vitesse * 0.3;
         bloque = avance ? 0 : bloque + 1;
-        if (bloque > 12 && bloque % 6 == 0) {
+        // he walks through what you have built
+        abattre(w, q -> Math.hypot(q.x - getX(), q.z - getZ()) < getBbWidth() * 0.5 + 1.5 && q.y < getY() + getBbHeight());
+        if (bloque > 14) {
             casser(w, position().add(d.normalize().scale(getBbWidth() * 0.5 + 1)).add(0, 1.5, 0));
         }
         boucle(avance || bloque < 6 ? "marche" : "garde");
     }
 
+    private int prochaineCasse;
+
     /** The stone that hides you: he breaks it (never what holds an inventory), if the world lets mobs do so. */
     private void casser(ServerLevel w, Vec3 vers) {
-        if (tickCount % 8 != 0 || !ForgeEventFactory.getMobGriefingEvent(w, this)) {
+        if (tickCount < prochaineCasse || !ForgeEventFactory.getMobGriefingEvent(w, this)) {
             return;
         }
+        prochaineCasse = tickCount + 8;
         Vec3 o = position().add(0, 2.2, 0), d = vers.subtract(o);
         double l = Math.min(d.length(), 24);
         d = d.normalize();
@@ -1193,12 +1481,23 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
     private void lancer(ServerLevel w, Attaque a, ServerPlayer p) {
         double r = a.rythme((1 + deroule.bonus()) * cerveau.feinte(a, deroule.phase(), random::nextDouble));
         cerveau.lance(a, tickCount, deroule.phase());
+        if (a == Attaque.ENVOL) {
+            decoller(w);
+            return;
+        }
+        bolts = 0;
         action = a;
         scene = "";
         aTouche = false;
         saisi = null;
         jouer(a.clip, a == Attaque.ONDE ? 0.73 : r);
         cap = getYRot();
+        decalage = 0;
+        if (a == Attaque.POING || a == Attaque.FAILLE) {
+            // his fist does not fall straight ahead of him: he turns so that it falls on you
+            float[] m = species().fxAt(clip() + "@main_d", (float) a.impact);
+            decalage = m == null ? 0 : (float) Math.toDegrees(Math.atan2(m[0], m[2]));
+        }
         depart = position();
         subiOnde = 0;
         seuilOnde = getMaxHealth() * (0.035 + 0.015 * (presents.size() - 1));
@@ -1208,7 +1507,8 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         }
         note("attaque " + a);
         son(switch (a) {
-            case TRAITS, FOUDRE, METEORITES, RAYON, ONDE, ANEANTISSEMENT, LAME, AILES, MARTEAU -> "charge";
+            case TRAITS, RAFALE, BOULES, ECLAIRS, FOUDRE, METEORITES, RAYON, ONDE, ANEANTISSEMENT, LAME, AILES, MARTEAU -> "charge";
+            case PARADE, REPOUSSE -> "bouclier";
             case NUIT -> "coeur";
             default -> "elan";
         }, position().add(0, 4, 0), 1.0F);
@@ -1234,7 +1534,9 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
             case CLAQUE -> 0.86;
             case MARTEAU -> 0.80;
             case RAYON -> 99;
-            case FOUDRE, METEORITES, PORTAILS, RELEVE, OMBRES, ONDE, NUIT, ANEANTISSEMENT, REMPART, DEDOUBLEMENT -> 99;
+            case RUEE -> 0.48;
+            case BOND -> 0.24;
+            case FOUDRE, METEORITES, PORTAILS, RELEVE, OMBRES, ONDE, NUIT, ANEANTISSEMENT, RAFALE, BOULES, ECLAIRS, PARADE, DEDOUBLEMENT -> 99;
             default -> a.impact - 0.22;
         };
     }
@@ -1255,8 +1557,8 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
             Suivi s = suivis.get(p.getUUID());
             double lead = v > 90 ? 0 : cerveau.visee(deroule.phase(), s.vit.dot(left), Math.max(0, (a.impact - temps) / rythme));
             visee = p.position().add(left.scale(lead));
-            float tour = v > 90 ? a == Attaque.RAYON && temps > 3.1 ? 1.6F : 5 : temps < 0.35 ? 9 : 6;
-            faceYaw(yawTo(visee), tour);
+            float tour = v > 90 ? a == Attaque.RAYON && temps > 3.1 ? 1.6F : a.distance() ? 9 : 5 : temps < 0.35 ? 12 : 8;
+            faceYaw(yawTo(visee) + decalage, tour);
             cap = getYRot();
         }
         if (!fixe && passe(av, temps, v)) {
@@ -1313,12 +1615,27 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
                 Vec3 c = Effets.auSol(w, position().add(f.scale(course + 2.9)).add(0, denivele, 0));
                 effets.add(new Effets.Marque(c, a == Attaque.PIQUE ? 5.5 : 4.5, tickCount, dans(a.impact)));
             }
+            case RUEE -> {
+                // straight to you, as far as there is ground
+                course = Mth.clamp(d - 4.6, 0, 26);
+                while (course > 0) {
+                    Vec3 q = position().add(f.scale(course + 2));
+                    double y = Effets.sol(w, q.x, q.z, getY());
+                    if (Math.abs(y - getY()) < 6 && !w.getBlockState(BlockPos.containing(q.x, y - 0.5, q.z)).isAir()) {
+                        break;
+                    }
+                    course -= 1.5;
+                }
+                course = Math.max(0, course);
+                Sorts.envoyer(w, Effets.auSol(w, position()), Sorts.VEINE, cap, Math.max(12, course / 0.45), course + 3, 1.5, dans(0.60) - tickCount, 34);
+            }
+            case BOND -> course = derriere();
             case ESTOC -> course = Mth.clamp(d - 6.0, 0, 8);
             case TAILLE -> course = Mth.clamp(d - 5.0, 0, 4.5);
             case SAISIE -> course = Mth.clamp(d - 3.6, 0, 4);
             case POING -> effets.add(new Effets.Marque(Effets.auSol(w, point("main_d", a.impact)), 2.6, tickCount, dans(a.impact)));
             case FAILLE -> effets.add(new Effets.Marque(Effets.auSol(w, point("main_d", a.impact)), 4.2, tickCount, dans(a.impact)));
-            case LAME -> Effets.ligne(w, Effets.OR, position().add(f.scale(3)).add(0, 0.2, 0), position().add(f.scale(52)).add(0, 0.2, 0), 0.8);
+            case LAME -> Sorts.envoyer(w, Effets.auSol(w, position()), Sorts.LAME, cap, 50, 2.7, dans(3.12) - tickCount, 60);
             default -> {
             }
         }
@@ -1331,10 +1648,15 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
             return;
         }
         float[][] rows = species().root(clip());
-        double fin = rows[rows.length - 1][3], k = course >= 0 && Math.abs(fin) > 0.2 ? course / fin : 1;
+        boolean ruee = action == Attaque.RUEE && scene.isEmpty(), bond = action == Attaque.BOND && scene.isEmpty();
+        double fin = rows[rows.length - 1][3], k = course >= 0 && !ruee && Math.abs(fin) > 0.2 ? course / Math.abs(fin) : 1;
         double dx = q[0] - p[0], dz = (q[2] - p[2]) * k;
         double part = Math.abs(fin) > 0.2 ? (q[2] - p[2]) / fin : 0;
-        boolean vol = action == Attaque.SAUT || action == Attaque.PIQUE;
+        if (ruee && course > 0) {
+            // the dash itself: all of the way in half a second
+            dz += course * (doux((b - 0.55) / 0.58) - doux((a - 0.55) / 0.58));
+        }
+        boolean vol = action == Attaque.SAUT || action == Attaque.PIQUE || bond;
         if (Math.abs(dx) + Math.abs(dz) < 1e-6 && (!vol || Math.abs(part) < 1e-6)) {
             if (isNoGravity() && variant() != 1) {
                 setNoGravity(false);
@@ -1343,7 +1665,7 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         }
         float r = cap * Mth.DEG_TO_RAD, c = Mth.cos(r), s = Mth.sin(r);
         setNoGravity(vol);
-        move(MoverType.SELF, new Vec3(dx * c - dz * s, vol ? denivele * part + (denivele > 0 ? 0.02 : 0) : 0, dx * s + dz * c));
+        move(MoverType.SELF, new Vec3(dx * c - dz * s, vol && !bond ? denivele * part + (denivele > 0 ? 0.02 : 0) : 0, dx * s + dz * c));
     }
 
     private void coups(ServerLevel w, Attaque a, double av, double ap, ServerPlayer p) {
@@ -1354,6 +1676,7 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
                     Vec3 c = Effets.auSol(w, point("main_d", 0.90));
                     Effets.eclats(w, c, 1);
                     son("poing", c, 1.05F);
+                    abattre(w, q -> q.distanceTo(c) < 4);
                     boolean ok = rond(c, 2.6, 3, a, 1.0, 1.1, 0.45);
                     effets.add(new Effets.Onde(c, 26, 5.8, 0.45, 0.6, a, tickCount).sans(pris));
                     juger(a);
@@ -1378,27 +1701,111 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
                     balaye(w, 9.0, 180, 2.4);
                 }
             }
-            case REMPART -> {
-                if (passe(av, ap, 0.55)) {
-                    son("bouclier", position(), 0.8F);
+            case RUEE -> {
+                if (passe(av, ap, 0.56)) {
+                    son("souffle", position().add(0, 3, 0), 1.15F);
                 }
-                if (passe(av, ap, 1.66)) {
-                    arc(6.5, 130, a, 0.5, 2.4, 0.5);
-                    Effets.part(w, ParticleTypes.SWEEP_ATTACK, position().add(f.scale(4)).add(0, 3, 0), 8, 1.4, 0);
-                    juger(a);
+                if (ap > 0.55 && ap < 1.2) {
+                    abattre(w, q -> Math.hypot(q.x - getX(), q.z - getZ()) < 3.6);
+                    for (ServerPlayer q : presents) {
+                        if (plat(q.position()) < 2.6 && Math.abs(q.getY() - getY()) < 5 && pris.add(q.getUUID())) {
+                            frappe(q, a, 0.45, 0.6, 0.35, position().subtract(f), true);
+                        }
+                    }
+                }
+                // four cuts, and he turns with you between them
+                if (p != null && ap > 1.30 && ap < 2.92) {
+                    faceYaw(yawTo(p.position()), 9);
+                    cap = getYRot();
+                }
+                double[] coup = {1.26, 1.76, 2.37, 3.00};
+                for (int i = 0; i < 4; i++) {
+                    if (passe(av, ap, coup[i])) {
+                        arc(i == 3 ? 8.4 : 7.6, i == 3 ? 200 : 180, a, i == 3 ? 0.95 : 0.55, i == 3 ? 1.7 : 0.35, i == 3 ? 0.45 : 0.12);
+                        balaye(w, 7.6, i == 3 ? 200 : 180, i == 3 ? 1.8 : 2.4, i % 2 == 0 ? 1 : -1);
+                        abattre(w, q -> plat(q) < 7.5 && devant(q, 200) && q.y < getY() + 6);
+                        if (i == 0) {
+                            juger(a);
+                        }
+                    }
+                }
+            }
+            case PARADE -> {
+                if (ap >= 1.0 && av < 1.0) {
+                    cerveau.riposte(tickCount);
+                }
+            }
+            case REPOUSSE -> {
+                if (passe(av, ap, 0.52)) {
+                    son("bouclier", position().add(f.scale(3)), 0.7F);
+                    arc(6.6, 150, a, 0.40, 2.7, 0.55);
+                    Sorts.envoyer(w, position().add(f.scale(2.4)).add(0, 3.0, 0), Sorts.CLAQUE, cap, 0.42);
+                    abattre(w, q -> plat(q) < 6.5 && devant(q, 150) && q.y < getY() + 6);
+                    cerveau.riposte(tickCount + 12);
                 }
             }
             case TRAITS -> {
                 if (passe(av, ap, 1.55)) {
-                    Vec3 o = point("main_g", 1.55).add(f.scale(1.2));
-                    Vec3 but = p == null ? o.add(f.scale(20)) : p.position().add(suivis.get(p.getUUID()).vit.scale(o.distanceTo(p.position()) / 46 * 0.6)).add(0, p.getBbHeight() * 0.5, 0);
+                    Vec3 o = point("main_g", 1.55).add(f.scale(1.2)), but = p == null ? o.add(f.scale(20)) : predire(p, o, 2.7, 0.9);
                     for (int k = -1; k <= 1; k++) {
-                        Vec3 d = but.subtract(o).normalize();
-                        Vec3 g = new Vec3(d.z, 0, -d.x).normalize();
-                        effets.add(new Effets.Trait(o, d.add(g.scale(k * 0.075)).normalize().scale(2.3), 0.7));
+                        Vec3 d = but.subtract(o).normalize(), g = new Vec3(d.z, 0, -d.x).normalize();
+                        effets.add(new Effets.Trait(o, d.add(g.scale(k * 0.070)).normalize().scale(2.7), 0.65));
                     }
                     son("trait", o, 1.0F);
                     juger(a);
+                }
+            }
+            case RAFALE -> {
+                for (int i = 0; i < 5; i++) {
+                    if (passe(av, ap, 0.86 + 0.62 * i)) {
+                        // one where you will be, one where you are: running straight is not enough, neither is stopping
+                        Vec3 o = point("main_g", ap).add(f.scale(1.2)), but = p == null ? o.add(f.scale(20)) : predire(p, o, 2.9, i % 2 == 0 ? 1.0 : 0.35);
+                        int large = i == 4 ? 1 : 0;
+                        for (int k = -large; k <= large; k++) {
+                            Vec3 d = but.subtract(o).normalize(), g = new Vec3(d.z, 0, -d.x).normalize();
+                            effets.add(new Effets.Trait(o, d.add(g.scale(k * 0.075)).normalize().scale(2.9), 0.45, a, false, 1.6, 45));
+                        }
+                        son("trait", o, 1.0F + 0.05F * i);
+                    }
+                }
+            }
+            case BOULES -> {
+                double[] quand = {0.60, 1.10, 1.61};
+                for (int i = 0; i < 3; i++) {
+                    if (passe(av, ap, quand[i])) {
+                        Vec3 o = point(i == 1 ? "main_g" : "main_d", ap).add(0, -0.2, 0);
+                        ServerPlayer q = presents.isEmpty() ? null : i == 0 && p != null ? p : presents.get(random.nextInt(presents.size()));
+                        jeter(w, o, q == null ? o.add(f.scale(24)) : predire(q, o, 1.55, i == 1 ? 0.9 : 0.55).add(0, -0.9, 0), 1.55, 0.75, 3.0, a);
+                        son("souffle", o, 1.3F);
+                    }
+                }
+            }
+            case ECLAIRS -> {
+                if (passe(av, ap, 0.30)) {
+                    volee(w, a, 1, 0, dans(1.04) - tickCount, 5, 0.62);
+                }
+                if (passe(av, ap, 1.04)) {
+                    Vec3 c = Effets.auSol(w, point("main_d", 1.1));
+                    Effets.eclats(w, c, 0.8);
+                    son("poing", c, 1.1F);
+                    // three more waves of them, each where you are now
+                    for (int i = 1; i <= 3; i++) {
+                        int k = i;
+                        effets.add(Effets.alors(tickCount + 9 * i - 2, () -> volee(w, a, 1, 0.45, 13, 4 + k, 0.55)));
+                    }
+                }
+            }
+            case BOND -> {
+                if (passe(av, ap, 0.32)) {
+                    Effets.eclats(w, position(), 0.7);
+                    son("souffle", position(), 1.0F);
+                }
+                if (passe(av, ap, 1.0)) {
+                    Vec3 c = Effets.auSol(w, position());
+                    Effets.eclats(w, c, 0.8);
+                    son("pas", c, 0.6F);
+                    effets.add(new Effets.Onde(c, 20, 5, 0.25, 0.8, a, tickCount));
+                    cerveau.riposte(tickCount + 6);
                 }
             }
             case ESTOC -> {
@@ -1411,7 +1818,11 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
                             frappe(q, a, 1.2, 1.5, 0.3, o, true);
                         }
                     }
-                    Effets.ligne(w, Effets.OR, o.add(0, 3.2, 0), o.add(f.scale(11)).add(0, 1.4, 0), 0.4);
+                    Sorts.envoyer(w, o.add(f.scale(3)).add(0, 2.4, 0), Sorts.CLAQUE, cap, 0.30);
+                    abattre(w, q -> {
+                        double x = q.x - getX(), z = q.z - getZ(), l = x * f.x + z * f.z;
+                        return l > 0 && l < 11.5 && Math.abs(x * f.z - z * f.x) < 1.8 && q.y < getY() + 5;
+                    });
                     son("epee", position().add(f.scale(5)), 1.2F);
                     juger(a);
                 }
@@ -1466,10 +1877,6 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
                 }
             }
             case ONDE -> {
-                if (tickCount % 4 == 0) {
-                    Effets.part(w, Effets.OR, point("coeur", ap), 6, 0.5 + 1.2 * ap / duree, 0);
-                    Effets.cercle(w, Effets.ROUGE, position(), 3 + 9 * (1 - ap / duree), 30, tickCount * 0.1);
-                }
                 if (tickCount % 10 == 0) {
                     son("coeur", position().add(0, 5, 0), 1.0F + (float) (0.5 * ap / duree));
                 }
@@ -1511,14 +1918,14 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
             }
             case METEORITES -> {
                 if (passe(av, ap, 1.25)) {
-                    int n = 5 + 2 * deroule.phase() + 2 * (presents.size() - 1);
+                    int n = 16 + 7 * deroule.phase() + 4 * (presents.size() - 1);
                     for (int k = 0; k < n && !presents.isEmpty(); k++) {
                         ServerPlayer q = presents.get(k % presents.size());
-                        int t = dans(1.75 + 0.22 * k);
-                        double loin = k < presents.size() * 2 ? 0 : 3 + 9 * random.nextDouble(), an = random.nextDouble() * 6.283;
-                        Vec3 c = Effets.auSol(w, q.position().add(suivis.get(q.getUUID()).vit.scale(k < presents.size() ? 0.6 : 0)).add(Math.cos(an) * loin, 0, Math.sin(an) * loin));
-                        effets.add(new Effets.Marque(c, 3, tickCount, t));
-                        effets.add(new Effets.Chute(c, 3, 0.75, t, false, a));
+                        int t = dans(1.80 + 0.105 * k);
+                        // one out of four for you, the others all around: the sky is full of them
+                        double loin = k % 4 == 0 ? 0 : 4 + 17 * Math.sqrt(random.nextDouble()), an = random.nextDouble() * 6.283;
+                        Vec3 c = Effets.auSol(w, q.position().add(suivis.get(q.getUUID()).vit.scale(k % 8 == 0 ? 0.6 : 0)).add(Math.cos(an) * loin, 0, Math.sin(an) * loin));
+                        effets.add(new Effets.Chute(c, 2.8, 0.70, t, false, a));
                     }
                     son("rugit", position(), 1.1F);
                     juger(a);
@@ -1543,14 +1950,15 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
                 }
             }
             case FOUDRE -> {
-                for (int k = 0; k < 8; k++) {
-                    if (passe(av, ap, 0.82 + 0.235 * k) && !presents.isEmpty()) {
-                        ServerPlayer q = presents.get(k % presents.size());
-                        Vec3 c = Effets.auSol(w, q.position().add(suivis.get(q.getUUID()).vit.scale(0.12)));
-                        int t = dans(1.12 + 0.235 * k);
-                        effets.add(new Effets.Marque(c, 1.8, tickCount, t));
-                        effets.add(new Effets.Chute(c, 1.9, 0.55, t, true, a));
-                    }
+                if (ap > 0.80 && ap < 2.70 && !presents.isEmpty()) {
+                    // one at each instant: one out of three where you stand
+                    int k = bolts++;
+                    ServerPlayer q = presents.get(k % presents.size());
+                    double loin = k % 3 == 0 ? 0 : 3.4 + 12 * Math.sqrt(random.nextDouble()), an = random.nextDouble() * 6.283;
+                    Vec3 c = Effets.auSol(w, q.position().add(suivis.get(q.getUUID()).vit.scale(k % 6 == 0 ? 0.35 : 0)).add(Math.cos(an) * loin, 0, Math.sin(an) * loin));
+                    int t = tickCount + 13;
+                    effets.add(new Effets.Marque(c, 1.8, tickCount, t));
+                    effets.add(new Effets.Chute(c, 1.9, 0.5, t, true, a));
                 }
                 if (passe(av, ap, 1.10)) {
                     juger(a);
@@ -1558,20 +1966,12 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
             }
             case PORTAILS -> portails(w, av, ap, f);
             case LAME -> {
-                if (ap > 1.3 && ap < 3.0 && tickCount % 3 == 0) {
-                    for (double s = 3; s < 53; s += 1.7) {
-                        Vec3 q = position().add(f.scale(s));
-                        double y = Effets.sol(w, q.x, q.z, getY());
-                        Effets.part(w, ap > 2.72 ? Effets.OR : Effets.ROUGE, q.x + f.z * 2.4, y + 0.15, q.z - f.x * 2.4, 1, 0.1, 0, 0.1, 0);
-                        Effets.part(w, ap > 2.72 ? Effets.OR : Effets.ROUGE, q.x - f.z * 2.4, y + 0.15, q.z + f.x * 2.4, 1, 0.1, 0, 0.1, 0);
-                    }
-                }
                 if (passe(av, ap, 3.12)) {
                     son("lame", position().add(f.scale(16)), 1.0F);
-                    for (double s = 3; s < 53; s += 3) {
-                        Vec3 q = Effets.auSol(w, position().add(f.scale(s)));
-                        Effets.eclats(w, q, 0.9);
-                    }
+                    abattre(w, q -> {
+                        double x = q.x - getX(), z = q.z - getZ(), l = x * f.x + z * f.z;
+                        return l > 0 && l < 53 && Math.abs(x * f.z - z * f.x) < 3.2;
+                    });
                     for (ServerPlayer q : presents) {
                         Vec3 v = q.position().subtract(position());
                         double s = v.x * f.x + v.z * f.z, e = Math.abs(v.x * f.z - v.z * f.x);
@@ -1579,7 +1979,7 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
                             frappe(q, a, 2.1, 1.6, 0.6, position().add(f.scale(s)).add(f.z * 0.1, 0, -f.x * 0.1), true);
                         }
                     }
-                    effets.add(new Effets.Veine(position().add(f.scale(3)), f, 400, 50, 1.4, 0.4, tickCount + 6, 70, a));
+                    effets.add(new Effets.Veine(position().add(f.scale(3)), f, 400, 50, 1.4, 0.4, tickCount + 6, 56, a).muette());
                     juger(a);
                     deroule.ouvre(2, (4.95 - 3.12) / rythme, tickCount);
                 }
@@ -1598,19 +1998,6 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
                 }
             }
             case AILES -> {
-                if (ap > 0.6 && ap < 3.2 && tickCount % 2 == 0) {
-                    // stones and embers leave his open palms and go up into the hole
-                    Vec3 h = trou(ap);
-                    for (String m : new String[]{"main_g", "main_d"}) {
-                        Vec3 o = point(m, ap).add(0, 1, 0);
-                        for (int i = 0; i < 7; i++) {
-                            double s = (tickCount * 0.043 + i / 7.0) % 1, an = 6.283 * i / 7 + tickCount * 0.12, r = 1.9 * Math.sin(Math.PI * s);
-                            Vec3 q = o.lerp(h, Math.pow(s, 1.2)).add(Math.cos(an) * r, 2.4 * Math.sin(Math.PI * s), Math.sin(an) * r);
-                            Effets.part(w, i % 3 == 0 ? Effets.OR : i % 3 == 1 ? Effets.CENDRE : ParticleTypes.LARGE_SMOKE, q, 1, 0.06, 0);
-                        }
-                    }
-                    Effets.cercle(w, Effets.ROUGE, position(), 7 + 2 * Math.sin(tickCount * 0.2), 22, -tickCount * 0.06);
-                }
                 if (passe(av, ap, 1.3)) {
                     son("rugit", trou(ap), 0.62F);
                 }
@@ -1630,12 +2017,8 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
                 if (passe(av, ap, 0.1)) {
                     son("rugit", position(), 0.7F);
                 }
-                if (ap < 3.0 && tickCount % 2 == 0) {
-                    Effets.cercle(w, Effets.OR, position(), 20, 70, tickCount * 0.02);
-                    for (int i = 0; i < 16; i++) {
-                        double an = random.nextDouble() * 6.283, r = 8 + 30 * random.nextDouble();
-                        Effets.part(w, ParticleTypes.FLAME, getX() + Math.cos(an) * r, getY() + 0.5, getZ() + Math.sin(an) * r, 0, 0, 1, 0, 0.45);
-                    }
+                if (ap > 0.4 && ap < 3.0 && tickCount % 5 == 0) {
+                    eclairs(w, 1);
                 }
                 if (passe(av, ap, 3.0)) {
                     son("fin", position(), 1.0F);
@@ -1658,17 +2041,8 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         if (passe(av, ap, 0.42)) {
             son("marteau_naissance", trou(ap), 1.0F);
         }
-        if (ap > 0.3 && ap < 1.2) {
-            Vec3 h = trou(ap), m = point("main_d", ap);
-            for (int i = 0; i < 9; i++) {
-                double s = (tickCount * 0.09 + i / 9.0) % 1, an = 9 * s + 2.1 * i;
-                Effets.part(w, i % 2 == 0 ? Effets.OR : Effets.CENDRE, h.lerp(m, s).add(Math.cos(an) * 1.3 * Math.sin(Math.PI * s), 0, Math.sin(an) * 1.3 * Math.sin(Math.PI * s)), 1, 0.05, 0);
-            }
-        }
         if (passe(av, ap, 1.20)) {
-            Vec3 m = point("main_d", ap);
-            Effets.part(w, ParticleTypes.FLASH, m, 1, 0, 0);
-            Effets.part(w, Effets.OR, m, 40, 1.2, 0.1);
+            Effets.part(w, Effets.OR, point("main_d", ap), 24, 1.2, 0.1);
         }
         if (passe(av, ap, 1.75)) {
             dire("marteau");
@@ -1676,26 +2050,13 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         if (passe(av, ap, 2.24)) {
             son("marteau_monte", position().add(0, 6, 0), 1.0F);
         }
-        if (ap > 2.2 && ap < 4.4 && tickCount % 2 == 0) {
-            // everything on the ground runs to him, faster and faster
-            double u = (ap - 2.2) / 2.2;
-            for (int k = 0; k < 3; k++) {
-                double r = 4 + 38 * (1 - (u * u * 5 + k / 3.0) % 1);
-                Effets.cercle(w, k == 0 ? Effets.OR : Effets.ROUGE, position(), r, (int) (16 + 1.6 * r), tickCount * 0.03);
-            }
-            Vec3 h = point("marteau", ap);
-            for (int i = 0; i < 14; i++) {
-                double an = random.nextDouble() * 6.283, r = 5 + 26 * random.nextDouble();
-                Vec3 q = Effets.auSol(w, position().add(Math.cos(an) * r, 0, Math.sin(an) * r)), d = h.subtract(q).normalize();
-                Effets.part(w, i % 3 == 0 ? Effets.CENDRE : Effets.BRAISE, q.x, q.y + 0.3, q.z, 0, d.x, d.y, d.z, 0.5 + 0.4 * u);
-            }
+        if (ap > 2.4 && ap < 4.4 && tickCount % 6 == 0) {
+            eclairs(w, 1);
         }
         if (passe(av, ap, 4.52)) {
             Vec3 c = Effets.auSol(w, point("marteau", 4.52));
             son("marteau", c, 1.0F);
-            Effets.part(w, ParticleTypes.EXPLOSION_EMITTER, c.add(0, 1, 0), 3, 2.0, 0);
-            Effets.part(w, ParticleTypes.FLASH, c.add(0, 2, 0), 2, 0.5, 0);
-            Effets.eclats(w, c, 4);
+            Effets.eclats(w, c, 3.2);
             dev.behemothmoon.network.BMNetwork.shake(w, c, ARENE + 24, 2.6F, 34);
             effets.add(new Effets.Raz(c, MARTEAU[deroule.phase() - 1], tickCount));
             // the head stays in the stone: it is the moment to give it back to him
@@ -1747,33 +2108,60 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
     private void impact(ServerLevel w, Vec3 c, double force) {
         Effets.eclats(w, c, force);
         son("poing", c, 0.75F);
-        for (int k = 0; k < 6; k++) {
-            double an = random.nextDouble() * 6.283;
-            Vec3 d = new Vec3(Math.cos(an), 0, Math.sin(an));
-            Effets.ligne(w, Effets.BRAISE, c.add(0, 0.2, 0), c.add(d.scale(3 + 3.5 * force)).add(0, 0.2, 0), 0.6);
-        }
     }
 
     private void balaye(ServerLevel w, double r, double largeur, double h) {
-        for (int i = 0; i <= 26; i++) {
-            Vec3 d = Vec3.directionFromRotation(0, (float) (cap - largeur / 2 + largeur * i / 26));
-            Effets.part(w, i % 3 == 0 ? ParticleTypes.SWEEP_ATTACK : Effets.OR, position().add(d.scale(r * 0.8)).add(0, h, 0), 1, 0.1, 0);
-        }
+        balaye(w, r, largeur, h, h > 2 ? -1 : 1);
+    }
+
+    /** The wake of his blade. */
+    private void balaye(ServerLevel w, double r, double largeur, double h, int sens) {
+        Sorts.envoyer(w, position().add(0, 0, 0), Sorts.COUPE, r, largeur, cap, h, sens);
         son("epee", position().add(0, 4, 0), 1.0F);
+        Vec3 o = position();
+        abattre(w, q -> Math.hypot(q.x - o.x, q.z - o.z) < r - 0.5 && Math.abs(Mth.wrapDegrees(yawTo(q) - cap)) <= largeur / 2 && q.y < o.y + 6);
+    }
+
+    /** Where a player will be when what leaves this point reaches it; part: how much of its run he counts on. */
+    private Vec3 predire(ServerPlayer p, Vec3 o, double vitesse, double part) {
+        Vec3 c = p.position().add(0, p.getBbHeight() * 0.5, 0), v = suivis.get(p.getUUID()).vit.multiply(1, 0, 1);
+        double t = 0;
+        for (int i = 0; i < 3; i++) {
+            t = c.add(v.scale(t)).distanceTo(o) / vitesse / 20;
+        }
+        return c.add(v.scale(t * part));
+    }
+
+    /** A ball of fire from a point to another: it bursts there, or on what it meets. */
+    private void jeter(ServerLevel w, Vec3 o, Vec3 but, double vitesse, double mult, double r, Attaque a) {
+        Vec3 c = Effets.auSol(w, but), d = c.add(0, 0.4, 0).subtract(o);
+        int t = Math.max(2, (int) Math.round(d.length() / vitesse));
+        effets.add(new Effets.Marque(c, r, tickCount, tickCount + t));
+        effets.add(new Effets.Trait(o, d.scale(1.0 / t), mult, a, true, r, t));
+    }
+
+    /** Bolts called at once: n on each player (counting on a part of its run), and others around them. */
+    private void volee(ServerLevel w, Attaque a, int n, double devance, int ticks, int autour, double mult) {
+        for (ServerPlayer q : presents) {
+            Vec3 v = suivis.get(q.getUUID()).vit;
+            for (int i = 0; i < n + autour; i++) {
+                double an = 6.283 * (i + random.nextDouble() * 0.7) / Math.max(1, autour), loin = i < n ? 0 : 3.6 + 5.5 * random.nextDouble();
+                Vec3 c = Effets.auSol(w, q.position().add(v.scale(i < n ? devance : 0)).add(Math.cos(an) * loin, 0, Math.sin(an) * loin));
+                effets.add(new Effets.Marque(c, 1.9, tickCount, tickCount + ticks));
+                effets.add(new Effets.Chute(c, 2.0, mult, tickCount + ticks + (i < n ? 0 : i % 3), true, a));
+            }
+        }
     }
 
     /** The two hands meet, and the air itself strikes: a cone. Also the doubles' blow. */
     void claque(ServerLevel w, Vec3 o, float yaw, Attaque a) {
         Vec3 f = Vec3.directionFromRotation(0, yaw);
         son("claque", o.add(f.scale(4)).add(0, 6, 0), 1.0F);
-        Effets.part(w, ParticleTypes.EXPLOSION_EMITTER, o.add(f.scale(4)).add(0, 6, 0), 1, 0, 0);
-        for (int k = 1; k < 9; k++) {
-            double r = 2.6 * k;
-            for (int i = -5; i <= 5; i++) {
-                Vec3 d = Vec3.directionFromRotation(0, yaw + 7 * i);
-                Effets.part(w, k % 2 == 0 ? ParticleTypes.POOF : ParticleTypes.CLOUD, o.add(d.scale(r)).add(0, 0.8 + 2.2 / k, 0), 1, 0.3, 0.1);
-            }
-        }
+        Sorts.envoyer(w, o.add(f.scale(4)).add(0, 6, 0), Sorts.CLAQUE, yaw, 1);
+        abattre(w, q -> {
+            Vec3 v = q.subtract(o).multiply(1, 0, 1);
+            return v.length() < 21 && (v.length() < 2.5 || v.normalize().dot(f) > 0.80) && q.y < o.y + 9;
+        });
         for (ServerPlayer p : presents) {
             Vec3 v = p.position().subtract(o).multiply(1, 0, 1);
             double d = v.length();
@@ -1852,14 +2240,15 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
                 son("portail", c, k == 0 ? 1.0F : 0.85F);
             }
             Vec3 c = k == 0 ? depart : verrou;
-            if (ap > coup[k] - 0.60 && ap < coup[k] + 0.35) {
+            if (passe(av, ap, coup[k] - 0.58)) {
                 Vec3 a = position().add(f.scale(5)).add(gauche(position().add(f)).scale(k == 0 ? -2 : 2)).add(0, 9, 0);
-                anneau(w, a, f, 2.8);
-                anneau(w, c.add(0, 9, 0), new Vec3(0, -1, 0), 3.6);
+                int t = (int) Math.round(0.95 / rythme * 20);
+                Sorts.envoyer(w, a, Sorts.PORTE, f.x, f.y, f.z, 2.8, t);
+                Sorts.envoyer(w, c.add(0, 9, 0), Sorts.PORTE, 0, -1, 0, 3.6, t);
             }
             if (passe(av, ap, coup[k])) {
                 pris.clear();
-                Effets.ligne(w, Effets.NOIR, c.add(0, 9, 0), c, 0.35);
+                abattre(w, q -> q.distanceTo(c) < 4.2);
                 impact(w, c, 1.4);
                 rond(c, 3.6, 6, Attaque.PORTAILS, 1.0, 1.1, 0.5);
                 if (k == 0) {
@@ -1869,28 +2258,14 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         }
     }
 
-    private void anneau(ServerLevel w, Vec3 c, Vec3 n, double r) {
-        Vec3 u = Math.abs(n.y) > 0.9 ? new Vec3(1, 0, 0) : new Vec3(0, 1, 0).cross(n).normalize(), v = n.cross(u);
-        for (int i = 0; i < 26; i++) {
-            double t = 6.283 * i / 26 + tickCount * 0.2;
-            Vec3 q = c.add(u.scale(Math.cos(t) * r)).add(v.scale(Math.sin(t) * r));
-            Effets.part(w, i % 2 == 0 ? Effets.OR : ParticleTypes.FLAME, q, 1, 0, 0);
-        }
-        Effets.part(w, Effets.NOIR, c, 14, r * 0.35, 0);
-    }
-
     /** Hands joined, then the ray: it follows the target, always a little late. */
     private void rayon(ServerLevel w, double av, double ap, ServerPlayer p) {
         Vec3 o = point("main_d", ap).add(point("main_g", ap)).scale(0.5);
         if (ap < 3.2) {
-            if (tickCount % 2 == 0) {
-                double s = Math.max(0, (ap - 1.3) / 1.9);
-                Effets.part(w, Effets.OR, o, (int) (4 + 16 * s), 0.3 + 1.3 * s, 0);
-                Effets.part(w, Effets.NOIR, o, (int) (2 + 6 * s), 0.3 + 0.8 * s, 0);
-            }
             if (p != null) {
                 rayonX = p.getX();
                 rayonZ = p.getZ();
+                entityData.set(VISEE, p.position().toVector3f());
             }
             return;
         }
@@ -1912,13 +2287,7 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         entityData.set(VISEE, c.toVector3f());
         Vec3 d = c.subtract(o);
         double l = d.length();
-        for (double s = 0; s < l; s += 1.1) {
-            Vec3 q = o.add(d.scale(s / l));
-            Effets.part(w, Effets.OR, q, 3, 0.35, 0);
-            Effets.part(w, ParticleTypes.FLAME, q, 2, 0.5, 0.01);
-        }
-        Effets.part(w, ParticleTypes.LAVA, c.add(0, 0.4, 0), 6, 0.7, 0);
-        Effets.part(w, ParticleTypes.EXPLOSION, c.add(0, 0.6, 0), 1, 0.6, 0);
+        abattre(w, q -> q.distanceTo(c) < 3 || q.subtract(o).subtract(d.scale(Mth.clamp(q.subtract(o).dot(d) / (l * l), 0, 1))).length() < 1.8);
         if (tickCount % 4 == 0) {
             for (ServerPlayer q : presents) {
                 Vec3 e = q.position().add(0, 1, 0).subtract(o);
@@ -1981,6 +2350,10 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
             absence(w);
             return;
         }
+        if (scene.equals("vol")) {
+            voler(w);
+            return;
+        }
         double av = temps;
         temps += 0.05 * rythme;
         setYRot(cap);
@@ -2002,8 +2375,7 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
                     son("coeur", position().add(0, 6, 0), 0.75F);
                 }
                 if (deroule.ouvert(tickCount) && tickCount % 2 == 0) {
-                    Effets.part(w, Effets.OR, point("coeur", temps), 6, 0.6, 0);
-                    Effets.part(w, ParticleTypes.END_ROD, point("coeur", temps), 1, 0.4, 0.08);
+                    Effets.part(w, Effets.OR, point("coeur", temps), 4, 0.6, 0);
                 }
             }
             case "poing_coince", "lien_rompu", "onde_interrompue" -> {
@@ -2020,14 +2392,23 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
                 }
             }
             case "coup_dans_le_noir" -> {
+                ServerPlayer c0 = cible();
+                if (c0 != null && temps < 0.80) {
+                    collerA(w, c0, 1.19 - temps, 3.7);
+                }
+                if (passe(av, temps, 0.80)) {
+                    // from here on his fist has its place: where your run takes you
+                    effets.add(new Effets.Marque(Effets.auSol(w, position().add(Vec3.directionFromRotation(0, cap).scale(3.7))), 3.4, tickCount, dans(1.19)));
+                }
                 if (passe(av, temps, 0.85)) {
                     setInvisible(false);
                 }
                 if (passe(av, temps, 1.19)) {
-                    Vec3 c = Effets.auSol(w, point("main_d", 1.19));
+                    Vec3 c = Effets.auSol(w, position().add(Vec3.directionFromRotation(0, cap).scale(3.7)));
                     Effets.eclats(w, c, 1.3);
                     son("poing", c, 0.9F);
-                    if (rond(c, 3.2, 4, Attaque.NUIT, 1.3, 1.5, 0.5)) {
+                    abattre(w, q -> q.distanceTo(c) < 4.5);
+                    if (rond(c, 3.6, 4, Attaque.NUIT, 1.3, 1.5, 0.5)) {
                         note("nuit reussie");
                     }
                     for (ServerPlayer p : presents) {
@@ -2036,27 +2417,28 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
                     }
                 }
             }
-            case "passage_2", "passage_3", "passage_5", "passage_6" -> {
-                double t = scene.equals("passage_2") || scene.equals("passage_3") || scene.equals("passage_5") ? 0.55 : 0.60;
-                if (passe(av, temps, t)) {
-                    son("phase", position(), 1.0F);
-                    son("rugit", position(), deroule.vie() == 1 ? 0.95F : 0.75F);
-                    Effets.eclats(w, position(), 2);
-                    effets.add(new Effets.Onde(position(), 22, 14, 0.3, 1.8, Attaque.ONDE, tickCount));
-                }
-            }
+            case "eveil_1", "eveil_2" -> eveil(w, av);
+            case "atterrit" -> atterrir(w, av);
             case "chute" -> chute(w, av);
             case "renaissance" -> {
-                if (tickCount % 3 == 0) {
-                    double r = 3 + 6 * temps / duree;
-                    for (int i = 0; i < 10; i++) {
-                        double an = random.nextDouble() * 6.283;
-                        Effets.part(w, i % 2 == 0 ? ParticleTypes.FLAME : Effets.NOIR, getX() + Math.cos(an) * r, getY() + 14 * random.nextDouble(), getZ() + Math.sin(an) * r, 1, 0.2, 0.4, 0.2, 0.02);
-                    }
+                // the sky falls on him, stone after stone: that is what he is made of now
+                if (temps < 6.3 && tickCount % (temps < 3 ? 5 : 3) == 0) {
+                    son("meteore", position().add(0, 4 + temps * 1.6, 0), 0.75F + random.nextFloat() * 0.6F);
+                }
+                if (tickCount % (temps < 3 ? 6 : 3) == 0) {
+                    eclairs(w, 1);
                 }
                 if (tickCount % 22 == 0) {
                     son("coeur", position().add(0, 6, 0), 0.8F);
-                    eclairs(w, 2);
+                }
+                if (passe(av, temps, 0.6) || passe(av, temps, 3.0)) {
+                    repousser(w, 13, 1.1);
+                }
+                for (int i = 0; i < 3; i++) {
+                    if (passe(av, temps, 1.6 + 1.9 * i)) {
+                        colonnes(w, 10 + 2 * i, 13 + 6.0 * i, 9 + 2 * i, 0);
+                        son("souffle", position(), 0.7F);
+                    }
                 }
             }
             case "renaissance_fin" -> {
@@ -2064,8 +2446,11 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
                 if (passe(av, temps, 1.45)) {
                     son("fin", position(), 1.1F);
                     son("rugit", position(), 0.6F);
-                    Effets.part(w, ParticleTypes.EXPLOSION_EMITTER, position().add(0, 9, 0), 10, 3, 0);
-                    eclairs(w, 9);
+                    Sorts.envoyer(w, position().add(0, 10, 0), Sorts.ECLAT, 2.2);
+                    dev.behemothmoon.network.BMNetwork.shake(w, position(), ARENE + 24, 2.2F, 40);
+                    repousser(w, 20, 1.6);
+                    colonnes(w, 16, 17, 13, 0);
+                    eclairs(w, 14);
                 }
                 if (passe(av, temps, 2.2)) {
                     dire("dieu");
@@ -2084,19 +2469,389 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         }
     }
 
+    /** Bolts that only show his wrath: never on anyone. */
     private void eclairs(ServerLevel w, int n) {
         for (int k = 0; k < n; k++) {
-            double an = random.nextDouble() * 6.283, r = 6 + 18 * random.nextDouble();
-            Vec3 c = Effets.auSol(w, position().add(Math.cos(an) * r, 0, Math.sin(an) * r));
-            effets.add(new Effets.Chute(c, 0.1, 0, tickCount + 1 + 2 * k, true, Attaque.FOUDRE));
+            for (int essai = 0; essai < 5; essai++) {
+                double an = random.nextDouble() * 6.283, r = 6 + 26 * Math.sqrt(random.nextDouble());
+                Vec3 c = position().add(Math.cos(an) * r, 0, Math.sin(an) * r);
+                if (presents.stream().noneMatch(p -> Math.hypot(p.getX() - c.x, p.getZ() - c.z) < 4)) {
+                    effets.add(new Effets.Chute(Effets.auSol(w, c), 0.1, 0, tickCount + 1 + 2 * k, true, Attaque.FOUDRE));
+                    break;
+                }
+            }
         }
+    }
+
+    /** A ring of columns of fire around him. mult 0: to be seen, not felt. */
+    private void colonnes(ServerLevel w, int n, double r, double haut, double mult) {
+        double a0 = random.nextDouble() * 6.283;
+        for (int i = 0; i < n; i++) {
+            Vec3 c = position().add(Math.cos(a0 + 6.283 * i / n) * r, 0, Math.sin(a0 + 6.283 * i / n) * r);
+            if (mult <= 0 && presents.stream().anyMatch(p -> Math.hypot(p.getX() - c.x, p.getZ() - c.z) < 3.2)) {
+                continue;
+            }
+            effets.add(new Effets.Colonne(Effets.auSol(w, c), 1.7, haut, mult, mult > 0 ? 16 : 5 + i % 4, 34, Attaque.ONDE));
+        }
+    }
+
+    /** His breath pushes everyone away; it hurts nobody, and drops nobody off the arena. */
+    private void repousser(ServerLevel w, double r, double force) {
+        abattre(w, q -> Math.hypot(q.x - getX(), q.z - getZ()) < r);
+        for (ServerPlayer p : presents) {
+            Vec3 d = p.position().subtract(position()).multiply(1, 0, 1);
+            double l = d.length();
+            if (l > r || Math.abs(p.getY() - getY()) > 12) {
+                continue;
+            }
+            d = l < 0.1 ? Vec3.directionFromRotation(0, getYRot()) : d.scale(1 / l);
+            double f = force * (0.5 + 0.7 * (1 - l / r));
+            for (double q = 2; q <= 8; q += 2) {
+                Vec3 z = p.position().add(d.scale(q));
+                if (w.getBlockState(BlockPos.containing(z.x, Effets.sol(w, z.x, z.z, p.getY()) - 0.5, z.z)).isAir()) {
+                    f = Math.min(f, 0.08 * (q - 2));
+                }
+            }
+            p.setDeltaMovement(d.x * f, 0.30, d.z * f);
+            p.hurtMarked = true;
+        }
+    }
+
+    /** The change of phase: he gathers all the fire there is around him, and it bursts out of him. Nothing reaches him then. */
+    private void eveil(ServerLevel w, double av) {
+        boolean roi = deroule.vie() == 1, un = scene.equals("eveil_1");
+        double g = roi ? 1 : 1.9, eclat = un ? roi ? 3.10 : 3.30 : roi ? 3.05 : 3.25, second = un ? roi ? 4.20 : 4.35 : 4.15, choc = un ? 99 : roi ? 5.24 : 5.56;
+        Vec3 coeur = position().add(0, 5.2 * g, 0);
+        if (passe(av, temps, 0.12)) {
+            son("charge", coeur, 0.75F);
+            repousser(w, 7 * g, 0.9);
+        }
+        if (temps < eclat && tickCount % Math.max(5, 17 - (int) (temps * 4)) == 0) {
+            son("coeur", coeur, 0.8F + (float) (0.2 * temps));
+        }
+        if (temps > 0.7 && temps < duree - 1.2 && tickCount % (temps < eclat ? 7 : 4) == 0) {
+            eclairs(w, roi && un ? 1 : 2);
+        }
+        if (passe(av, temps, eclat - 0.35)) {
+            son("rugit", coeur, roi ? 0.90F : 0.70F);
+        }
+        if (passe(av, temps, eclat) || passe(av, temps, second)) {
+            boolean grand = temps < second - 0.2;
+            son(grand ? "phase" : "souffle", coeur, 1.0F);
+            Sorts.envoyer(w, coeur, Sorts.ECLAT, g * (grand ? 1.0 : 1.25));
+            Sorts.envoyer(w, Effets.auSol(w, position()), Sorts.ONDE, 26, 30 + 8 * g, 1.6);
+            dev.behemothmoon.network.BMNetwork.shake(w, position(), ARENE + 24, roi ? 1.5F : 2.0F, 26);
+            repousser(w, 11 * g, 1.3);
+            colonnes(w, grand ? 9 : 14, (grand ? 8 : 15) * (roi ? 1 : 1.35), (grand ? 7 : 10) * (roi ? 1 : 1.3), 0);
+            eclairs(w, 5);
+        }
+        if (!un && passe(av, temps, choc - 1.1)) {
+            effets.add(new Effets.Marque(Effets.auSol(w, position().add(Vec3.directionFromRotation(0, cap).scale(2.6 * g))), 5.5 * g, tickCount, dans(choc)));
+        }
+        if (passe(av, temps, choc)) {
+            Vec3 c = Effets.auSol(w, point("main_d", choc));
+            impact(w, c, 2.2 * g);
+            son("fin", c, 1.05F);
+            dev.behemothmoon.network.BMNetwork.shake(w, position(), ARENE + 24, 2.4F, 30);
+            pris.clear();
+            rond(c, 5.5 * g, 6, Attaque.ONDE, 0.7, 1.5, 0.6);
+            effets.add(new Effets.Onde(c, 22, 30, 0.45, 1.0, Attaque.ONDE, tickCount).sans(pris));
+            colonnes(w, 12, 13 * g, 9 * (roi ? 1 : 1.3), 0);
+            eclairs(w, 6);
+        }
+    }
+
+    // ------------------------------------------------------------------ in the air: out of reach, and the sky is his weapon
+
+    /** One flight. */
+    private static final class Vol {
+        double t, repos = 1.4, sol, angle;
+        Vec3 centre = Vec3.ZERO, but;
+        int suivant, jets, petits, tapis;
+        String geste = "", suite = "";
+        double seconde;
+        int pose = -1;
+    }
+
+    /** How high his feet are above the arena; how long he stays at least, and at most (seconds). */
+    private static final double HAUT = 15, VOL_MIN = 13, VOL_MAX = 36;
+    private static final String[][] VOLS = {
+            {"lances", "pluie", "colonnes", "foudre", "lances", "balaie"},
+            {"pluie", "balaie", "anneaux", "lances", "foudre", "colonnes"},
+            {"balaie", "pluie", "foudre", "anneaux", "lances", "colonnes", "balaie", "pluie"}};
+
+    private boolean enVol() {
+        return vol != null && (scene.equals("envol") || scene.equals("vol") || scene.equals("atterrit") && temps < 0.44);
+    }
+
+    private void decoller(ServerLevel w) {
+        action = null;
+        saisi = null;
+        vol = new Vol();
+        vol.sol = Effets.sol(w, getX(), getZ(), getY());
+        vol.centre = new Vec3(getX(), vol.sol, getZ());
+        ServerPlayer p = cible();
+        if (p != null) {
+            // over the middle of the fight, not over the void
+            Vec3 m = position().lerp(p.position(), 0.5);
+            vol.centre = new Vec3(m.x, vol.sol, m.z);
+        }
+        vol.suivant = 0;
+        scene("envol", 1);
+        dire("vol");
+        note("il s'envole");
+    }
+
+    /** From the take-off to the moment he comes down. */
+    private void voler(ServerLevel w) {
+        Vol v = vol;
+        v.t += 0.05;
+        ServerPlayer p = cible();
+        double u = Mth.clamp((v.t + 0.9) / 2.6, 0, 1);
+        if (v.pose < 0) {
+            v.angle += 0.008;
+            double r = 8;
+            Vec3 q = new Vec3(v.centre.x + Math.cos(v.angle) * r, 0, v.centre.z + Math.sin(v.angle) * r);
+            monter(v.sol + HAUT + 0.9 * Math.sin(v.t * 1.3), q.x, q.z, 0.035);
+        }
+        boolean fige = v.geste.equals("vol_balaie") && v.seconde > 0.9;
+        if (p != null && !fige) {
+            faceYaw(yawTo(p.position()), 5);
+            cap = getYRot();
+        }
+        setYRot(cap);
+        yBodyRot = cap;
+        yHeadRot = cap;
+        if (passe(v.t - 0.05, v.t, 0.5) && debout(ailes) < 2) {
+            morts.clear();
+            releves = 0;
+            v.petits = lever(w, new String[]{"molosse_de_garde_de_korvath", "legionnaire_de_ligne", "molosse_de_garde_de_korvath"}, 3 + deroule.phase() + 2 * (presents.size() - 1), 0.30, 9, morts);
+            son("releve", position().add(0, -10, 0), 1.0F);
+            note("petits monstres " + v.petits);
+        }
+        if (!v.geste.isEmpty()) {
+            double av = v.seconde;
+            v.seconde += 0.05 * rythme;
+            geste(w, v, av, v.seconde, p);
+            if (v.seconde >= species().duration(PRE + v.geste)) {
+                if (v.geste.equals("vol_jette") && ++v.jets < 2 + deroule.phase()) {
+                    v.seconde = 0;
+                    play(PRE + "vol_jette", false);
+                    return;
+                }
+                v.geste = "";
+                v.repos = v.t + (deroule.phase() == 3 ? 0.25 : 0.55);
+                entityData.set(RYTHME, 1.0F);
+                boucle("vol");
+            }
+            return;
+        }
+        if (v.pose >= 0) {
+            // he hangs over the place he has chosen, then falls on it
+            monter(v.sol + HAUT, v.but.x, v.but.z, 0.20);
+            if (tickCount >= v.pose) {
+                scene("atterrit", 1);
+                depart = position();
+                son("elan", position(), 0.6F);
+            }
+            return;
+        }
+        boolean fini = v.t > VOL_MAX || v.t > VOL_MIN && debout(morts) == 0;
+        if (fini) {
+            Vec3 c = p == null ? v.centre : p.position().add(suivis.get(p.getUUID()).vit.scale(0.3));
+            c = Effets.auSol(w, new Vec3(c.x, v.sol, c.z));
+            float[] m = species().fxAt(PRE + "atterrit@main_d", 0.46F);
+            float y = p == null ? getYRot() : yawTo(p.position());
+            cap = y;
+            setYRot(y);
+            // (his fist falls on you, not his feet)
+            double rr = Math.toRadians(y), co = Math.cos(rr), si = Math.sin(rr);
+            v.but = m == null ? c : new Vec3(c.x - (m[0] * co - m[2] * si), c.y, c.z - (m[0] * si + m[2] * co));
+            if (w.getBlockState(BlockPos.containing(v.but.x, Effets.sol(w, v.but.x, v.but.z, v.sol) - 0.5, v.but.z)).isAir()) {
+                v.but = v.centre;
+            }
+            v.pose = tickCount + 15;
+            effets.add(new Effets.Marque(c, 6, tickCount, tickCount + 15 + 9));
+            son("charge", position(), 0.8F);
+            rappeler(w, morts);
+            return;
+        }
+        if (v.t > v.repos && v.t > 1.6 && p != null) {
+            String[] l = VOLS[deroule.phase() - 1];
+            v.suite = l[v.suivant++ % l.length];
+            v.geste = v.suite.equals("lances") ? "vol_jette" : v.suite.equals("balaie") ? "vol_balaie" : "vol_leve";
+            v.seconde = 0;
+            v.jets = 0;
+            rythme = 1 + 0.12 * (deroule.phase() - 1);
+            entityData.set(RYTHME, (float) rythme);
+            play(PRE + v.geste, false);
+            son("charge", position().add(0, 8, 0), 1.1F);
+            note("vol " + v.suite);
+        }
+    }
+
+    private void monter(double y, double x, double z, double k) {
+        setNoGravity(true);
+        setDeltaMovement(Vec3.ZERO);
+        double dy = Mth.clamp((y - getY()) * 0.09, -1.2, 1.2);
+        setPos(getX() + (x - getX()) * k, getY() + dy, getZ() + (z - getZ()) * k);
+    }
+
+    /** What falls from him while he hangs there; everything is told on the ground before it strikes. */
+    private void geste(ServerLevel w, Vol v, double av, double ap, ServerPlayer p) {
+        Vec3 ici = p == null ? v.centre : p.position();
+        switch (v.suite) {
+            case "lances" -> {
+                if (passe(av, ap, 0.54) && p != null) {
+                    Vec3 o = point("main_d", v.seconde), f = ici.subtract(position()).multiply(1, 0, 1).normalize(), g = new Vec3(f.z, 0, -f.x);
+                    int cote = deroule.phase() >= 3 ? 2 : 1;
+                    for (int k = -cote; k <= cote; k++) {
+                        ServerPlayer q = presents.get((v.jets + presents.size()) % presents.size());
+                        jeter(w, o, predire(q, o, 1.35, v.jets % 2 == 0 ? 0.9 : 0.4).add(g.scale(k * 5.4)), 1.35, 0.6, 2.8, Attaque.ENVOL);
+                    }
+                    son("souffle", o, 0.8F);
+                }
+            }
+            case "pluie" -> {
+                if (passe(av, ap, 1.17)) {
+                    // rows of stones that march across the arena; one gap in each, never far from the last
+                    double an = random.nextDouble() * 6.283, x = Math.cos(an), z = Math.sin(an);
+                    int trou = random.nextInt(5) - 2;
+                    for (int i = 0; i < 8; i++) {
+                        trou = Mth.clamp(trou + random.nextInt(3) - 1, -3, 3);
+                        for (int j = -5; j <= 5; j++) {
+                            if (j == trou) {
+                                continue;
+                            }
+                            double a = (i - 3.0) * 4.8, b = j * 4.8;
+                            Vec3 c = Effets.auSol(w, new Vec3(ici.x + x * a - z * b, v.sol, ici.z + z * a + x * b));
+                            if (Math.abs(c.y - v.sol) < 8 && Math.hypot(c.x - v.centre.x, c.z - v.centre.z) < 46) {
+                                effets.add(new Effets.Chute(c, 2.5, 0.65, tickCount + 24 + 9 * i, false, Attaque.ENVOL));
+                            }
+                        }
+                    }
+                    son("rugit", position(), 0.9F);
+                }
+            }
+            case "colonnes" -> {
+                if (passe(av, ap, 1.17)) {
+                    // fire that runs after you
+                    int n = 13 + 3 * deroule.phase();
+                    for (int i = 0; i < n; i++) {
+                        int k = i;
+                        effets.add(Effets.alors(tickCount + 5 * i, () -> {
+                            for (ServerPlayer q : presents) {
+                                Vec3 c = q.position().add(suivis.get(q.getUUID()).vit.scale(k % 3 == 0 ? 0.45 : 0));
+                                effets.add(new Effets.Colonne(Effets.auSol(w, c), 1.9, 8, 0.55, 15, 26, Attaque.ENVOL));
+                            }
+                        }));
+                    }
+                }
+            }
+            case "foudre" -> {
+                if (passe(av, ap, 1.17)) {
+                    for (int i = 0; i < 6; i++) {
+                        int k = i;
+                        effets.add(Effets.alors(tickCount + 8 * i, () -> volee(w, Attaque.ENVOL, 1, k % 2 == 0 ? 0.5 : 0, 15, 5, 0.5)));
+                    }
+                }
+            }
+            case "anneaux" -> {
+                if (passe(av, ap, 1.17)) {
+                    Vec3 c = Effets.auSol(w, new Vec3(getX(), v.sol, getZ()));
+                    impact(w, c, 1.4);
+                    for (int i = 0; i < 2 + deroule.phase(); i++) {
+                        effets.add(Effets.alors(tickCount + 17 * i, () -> {
+                            effets.add(new Effets.Onde(c, 17, 40, 0.55, 0.9, Attaque.ENVOL, tickCount));
+                            son("onde", c, 1.1F);
+                        }));
+                    }
+                }
+            }
+            case "balaie" -> {
+                Vec3 g = gauche(ici);
+                if (passe(av, ap, 0.10)) {
+                    // from his left to his right, through the place where you stand
+                    v.but = Effets.auSol(w, new Vec3(ici.x, v.sol, ici.z)).add(g.scale(17));
+                    verrou = g.scale(-1);
+                    effets.add(new Effets.Veine(v.but, verrou, 34 / 1.28 * rythme, 34, 1.7, 0.9, tickCount + Math.max(1, (int) Math.round((1.12 - ap) / rythme * 20)), 46, Attaque.ENVOL));
+                }
+                if (ap > 0.10 && v.but != null) {
+                    entityData.set(VISEE, v.but.add(verrou.scale(34 * Mth.clamp((ap - 1.12) / 1.28, 0, 1))).toVector3f());
+                }
+                if (passe(av, ap, 1.12)) {
+                    son("rayon", position().add(0, 8, 0), 1.2F);
+                }
+            }
+            default -> {
+            }
+        }
+    }
+
+    /** He falls on you, and his heart stays bare: it is your turn. */
+    private void atterrir(ServerLevel w, double av) {
+        Vol v = vol;
+        if (v == null) {
+            return;
+        }
+        if (temps < 0.46) {
+            double u = Math.min(1, temps / 0.44);
+            double y = Effets.sol(w, v.but.x, v.but.z, v.sol);
+            setNoGravity(true);
+            setPos(Mth.lerp(u, depart.x, v.but.x), Mth.lerp(u * u, depart.y, y), Mth.lerp(u, depart.z, v.but.z));
+        }
+        if (passe(av, temps, 0.44)) {
+            setPos(v.but.x, Effets.sol(w, v.but.x, v.but.z, v.sol), v.but.z);
+            setNoGravity(false);
+            Vec3 c = Effets.auSol(w, point("main_d", 0.46));
+            impact(w, c, 3.2);
+            son("fin", c, 1.15F);
+            dev.behemothmoon.network.BMNetwork.shake(w, c, ARENE + 24, 2.3F, 30);
+            pris.clear();
+            rond(c, 6, 6, Attaque.ENVOL, 1.3, 1.6, 0.7);
+            effets.add(new Effets.Onde(c, 24, 22, 0.55, 1.0, Attaque.ENVOL, tickCount).sans(pris));
+            colonnes(w, 10, 11, 9, 0);
+            deroule.ouvre(1, 5.0, tickCount);
+            montrerBrides();
+            son("bride", c, 0.9F);
+            dire("vol_fini");
+            note("il se pose, coeur ouvert 5 s");
+            vol = null;
+        }
+    }
+
+    /** Stuck to this player's back while the night lasts, wherever it runs; loin: blocks between them, t: seconds before the blow. */
+    private void collerA(ServerLevel w, ServerPlayer p, double t, double loin) {
+        Vec3 v = suivis.get(p.getUUID()).vit.multiply(1, 0, 1), d = v.length() > 1.5 ? v.normalize() : Vec3.directionFromRotation(0, p.getYRot());
+        Vec3 but = p.position().add(v.scale(t));
+        for (int i = 0; i < 8; i++) {
+            Vec3 q = but.subtract(d.yRot((float) (i * 0.785 * (i % 2 == 0 ? 1 : -1))).scale(loin));
+            double y = Effets.sol(w, q.x, q.z, p.getY());
+            if (Math.abs(y - p.getY()) < 5 && !w.getBlockState(BlockPos.containing(q.x, y - 0.5, q.z)).isAir()) {
+                teleportTo(q.x, y, q.z);
+                break;
+            }
+        }
+        faceYaw(yawTo(but), 360);
+        cap = getYRot();
     }
 
     private void finScene(ServerLevel w) {
         String s = scene;
         scene = "";
+        if (s.equals("envol")) {
+            scene = "vol";
+            entityData.set(RYTHME, 1.0F);
+            boucle("vol");
+            return;
+        }
         setNoGravity(false);
         switch (s) {
+            case "atterrit" -> {
+                vol = null;
+                cerveau.fini(tickCount, deroule.phase(), true, random::nextDouble);
+                boucle("garde");
+            }
             case "chute" -> {
                 setVariant(1);
                 scene("renaissance", 1);
@@ -2152,10 +2907,10 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
                 releves = 0;
             }
             dire(p == 2 ? "phase_2" : "phase_3");
-            scene(p == 2 ? "passage_2" : "passage_3", 1);
+            scene(p == 2 ? "eveil_1" : "eveil_2", 1);
         } else {
             dire(p == 2 ? "phase_5" : "phase_6");
-            scene(p == 2 ? "passage_5" : "passage_6", 1);
+            scene(p == 2 ? "eveil_1" : "eveil_2", 1);
         }
     }
 
@@ -2167,9 +2922,24 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         if (temps > 3.4 && temps < 8 && tickCount % 24 == 0) {
             son("coeur", position().add(0, 3, 0), 0.7F);
         }
-        if (passe(av, temps, 8.4) || passe(av, temps, 9.3) || passe(av, temps, 11.2)) {
+        if (passe(av, temps, 6.0)) {
+            // it opens above him, and the sky turns
+            son("nuit", position().add(0, 12, 0), 0.8F);
+            repousser(w, 12, 1.0);
+        }
+        if (temps > 6.3 && tickCount % (temps < 9 ? 9 : 5) == 0) {
+            eclairs(w, 1);
+        }
+        if (passe(av, temps, 8.4) || passe(av, temps, 11.0)) {
             son("phase", position(), 1.1F);
-            eclairs(w, 3);
+            Sorts.envoyer(w, position().add(0, 4, 0), Sorts.ECLAT, 0.8);
+            dev.behemothmoon.network.BMNetwork.shake(w, position(), ARENE + 24, 1.6F, 26);
+            repousser(w, 12, 1.1);
+            colonnes(w, 9, 9, 7, 0);
+            eclairs(w, 5);
+        }
+        if (temps > 8.4 && tickCount % 6 == 0) {
+            son("meteore", position().add(0, 3, 0), 0.9F + random.nextFloat() * 0.6F);
         }
         if (passe(av, temps, 9.4)) {
             dire("frere");
@@ -2180,27 +2950,18 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
     private void absence(ServerLevel w) {
         ServerPlayer p = cible();
         int reste = absentJusqua - tickCount;
+        if (p != null && reste <= 12) {
+            // he is behind you, and he stays there, whether you run or not
+            collerA(w, p, 0.15, 4.6);
+        }
         if (p != null && reste == 12) {
-            Vec3 regard = Vec3.directionFromRotation(0, p.getYRot());
-            Vec3 q = p.position().subtract(regard.scale(5.4));
-            double y = Effets.sol(w, q.x, q.z, p.getY());
-            if (w.getBlockState(BlockPos.containing(q.x, y - 0.5, q.z)).isAir()) {
-                q = position();
-                y = getY();
-            }
-            teleportTo(q.x, y, q.z);
-            faceYaw(yawTo(p.position()), 360);
-            son("coeur", q.add(0, 3, 0), 1.2F);
+            son("coeur", position().add(0, 3, 0), 1.2F);
         } else if (reste == 4) {
             son("coeur", position().add(0, 3, 0), 1.35F);
         }
         if (reste <= 0) {
-            if (p != null) {
-                faceYaw(yawTo(p.position()), 360);
-            }
             scene("coup_dans_le_noir", 1 + 0.5 * deroule.bonus());
-            course = p == null ? 1.0 : Mth.clamp(plat(p.position()) - 3.6, 0, 4);
-            effets.add(new Effets.Marque(Effets.auSol(w, position().add(Vec3.directionFromRotation(0, cap).scale(course + 3.6))), 3.2, tickCount, dans(1.19)));
+            course = 0.01;
         }
     }
 
@@ -2253,19 +3014,27 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
 
     private void relever(ServerLevel w) {
         morts.clear();
-        int n = Deroule.morts(presents.size());
         ServerPlayer p = cible();
         Vec3 c = p == null ? position() : position().lerp(p.position(), 0.5);
+        releves = lever(w, new String[]{"legionnaire_de_ligne", "briseur_ecarlate", "legionnaire_de_ligne", "legionnaire_de_ligne", "briseur_ecarlate"}, Deroule.morts(presents.size()), 0.6, 6.5, morts);
+        son("releve", c, 1.0F);
+        note("morts releves " + releves);
+    }
+
+    /** What stands up out of the ground, round the middle of the fight. */
+    private int lever(ServerLevel w, String[] ids, int n, double part, double rayon, List<UUID> dans) {
+        ServerPlayer p = cible();
+        Vec3 c = p == null ? position() : position().lerp(p.position(), 0.5);
+        double bas = vol != null ? vol.sol : getY();
         for (int i = 0; i < n; i++) {
-            String id = i % 8 == 1 || i % 8 == 4 || i % 8 == 6 ? "briseur_ecarlate" : "legionnaire_de_ligne";
-            var type = ModCreatures.TYPES.get(id);
+            var type = ModCreatures.TYPES.get(ids[i % ids.length]);
             BehemoonCreature m = type == null || !type.isPresent() ? null : type.get().create(w);
             if (m == null) {
                 continue;
             }
             for (int k = 0; k < 24; k++) {
-                double an = 6.283 * (i + 0.37 * k) / n, r = 6.5 + (i % 2) * 2 + k * 0.4;
-                double x = c.x + Math.cos(an) * r, z = c.z + Math.sin(an) * r, y = Effets.sol(w, x, z, getY());
+                double an = 6.283 * (i + 0.37 * k) / n, r = rayon + (i % 2) * 2 + k * 0.4;
+                double x = c.x + Math.cos(an) * r, z = c.z + Math.sin(an) * r, y = Effets.sol(w, x, z, bas);
                 m.moveTo(x, y, z, 0, 0);
                 boolean collee = presents.stream().anyMatch(q -> q.distanceToSqr(x, y, z) < 16);
                 if (collee || w.getBlockState(BlockPos.containing(x, y - 0.5, z)).isAir() || !w.noCollision(m)) {
@@ -2274,7 +3043,7 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
                 m.finalizeSpawn(w, w.getCurrentDifficultyAt(m.blockPosition()), MobSpawnType.MOB_SUMMONED, null, null);
                 var vie = m.getAttribute(Attributes.MAX_HEALTH);
                 if (vie != null) {
-                    vie.setBaseValue(vie.getBaseValue() * 0.6);
+                    vie.setBaseValue(vie.getBaseValue() * part);
                 }
                 m.setHealth(m.getMaxHealth());
                 m.setPersistenceRequired();
@@ -2282,18 +3051,16 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
                 m.getPersistentData().putUUID(LIEN, getUUID());
                 m.home = m.blockPosition();
                 if (w.addFreshEntity(m)) {
-                    if (p != null) {
+                    if (!presents.isEmpty()) {
                         m.setTarget(presents.get(i % presents.size()));
                     }
-                    morts.add(m.getUUID());
-                    Effets.eclats(w, m.position(), 0.5);
+                    dans.add(m.getUUID());
+                    Sorts.envoyer(w, m.position(), Sorts.COLONNE, 1.1, 4.5, 0, 16);
                 }
                 break;
             }
         }
-        releves = morts.size();
-        son("releve", c, 1.0F);
-        note("morts releves " + releves);
+        return dans.size();
     }
 
     /** Each of the dead that stands gives a little back to his heart; when the last one falls, the link tears it open. */
@@ -2309,13 +3076,14 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
                     setHealth((float) Math.min(plafond, getHealth() + getMaxHealth() * Deroule.lien(n, releves)));
                 }
             }
-            if (tickCount % 8 == 0) {
-                Vec3 c = position().add(0, getBbHeight() * 0.68, 0);
+            if (tickCount % 10 == 0) {
+                List<Double> l = new ArrayList<>(List.of((double) getId()));
                 for (UUID u : morts) {
                     if (w.getEntity(u) instanceof LivingEntity e && e.isAlive()) {
-                        Effets.ligne(w, Effets.ROUGE, e.position().add(0, e.getBbHeight() * 0.7, 0), c, 1.5);
+                        l.add((double) e.getId());
                     }
                 }
+                Sorts.envoyer(w, position(), Sorts.LIENS, l.stream().mapToDouble(x -> x).toArray());
             }
         } else if (scene.isEmpty() && (action == null || !fixe)) {
             releves = 0;
@@ -2368,17 +3136,14 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
             ombres.clear();
             return;
         }
-        if (tickCount % 10 == 0) {
-            Vec3 c = position().add(0, getBbHeight() * 0.68, 0);
-            Effets.part(w, Effets.NOIR, c, 5, 0.7, 0);
-        }
     }
 
     // ------------------------------------------------------------------ the wyverns of ash
 
     /** The middle of the hole above his head, as the players see it. */
     private Vec3 trou(double t) {
-        return point("tete", t).add(0, 5.2 + entityData.get(TROU) / 10.0, 0);
+        double r = entityData.get(TROU) / 10.0;
+        return clip().equals(PRE + "marteau") ? position().add(0, POUR_LE_MARTEAU, 0) : point("tete", t).add(0, AU_DESSUS + r, 0);
     }
 
     /** One comes out of the hole, to his left (1) or to his right (-1): a Drake de Vesh that had died long ago. */
@@ -2398,17 +3163,8 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         son("releve", h, 0.7F);
         var cri = fr.behemoon.syrkha.SyrkhaModule.SOUNDS.get("cry");
         w.playSound(null, h.x, h.y, h.z, cri.get(), SoundSource.HOSTILE, 5.0F, cote > 0 ? 0.72F : 0.64F);
-        double r = entityData.get(TROU) / 10.0;
-        Effets.part(w, ParticleTypes.FLASH, h, 1, 0, 0);
-        Effets.part(w, ParticleTypes.LARGE_SMOKE, h.add(out.scale(r)), 40, 2.2, 0.12);
-        Effets.part(w, Effets.CENDRE, h.add(out.scale(r)), 70, 2.6, 0.1);
-        for (int k = 0; k < 40; k++) {
-            double an = 6.283 * k / 40;
-            Vec3 u = g.normalize().scale(Math.cos(an)).add(0, Math.sin(an), 0);
-            Vec3 q = h.add(out.scale(r * 0.8)).add(u.scale(r * 1.1));
-            net.minecraft.core.particles.ParticleOptions sorte = k % 2 == 0 ? Effets.OR : ParticleTypes.FLAME;
-            Effets.part(w, sorte, q.x, q.y, q.z, 0, u.x, u.y, u.z, 0.35);
-        }
+        Sorts.envoyer(w, h.add(out.scale(entityData.get(TROU) / 10.0)), Sorts.ECLAT, 0.7);
+        Effets.part(w, Effets.CENDRE, h.add(out.scale(entityData.get(TROU) / 10.0)), 40, 2.6, 0.1);
     }
 
     /** He points at someone: they go. */
@@ -2438,9 +3194,8 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         scene("flechit", 1);
         deroule.ouvre(3, 4.0, tickCount);
         Vec3 c = position().add(0, getBbHeight() * 0.68, 0);
-        Effets.ligne(w, Effets.CENDRE, trou(0), c, 0.4);
-        Effets.part(w, ParticleTypes.FLASH, c, 1, 0, 0);
-        Effets.part(w, Effets.OR, c, 40, 1.4, 0);
+        Sorts.envoyer(w, c, Sorts.ECLAT, 0.8);
+        Effets.part(w, Effets.OR, c, 24, 1.4, 0);
         son("bride", c, 0.9F);
         dire("ailes_tombees");
         note("ailes abattues, coeur ouvert 4 s");
@@ -2464,6 +3219,7 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
             rappeler(w, ailes);
         }
         releves = 0;
+        vol = null;
     }
 
     // ------------------------------------------------------------------ aura
@@ -2472,7 +3228,7 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
     private void aura(ServerLevel w) {
         boolean change = scene.equals("chute") || scene.equals("renaissance");
         // the hole opens when he dies the first time, and never leaves the second life
-        double trou = scene.equals("chute") ? temps < 6 ? 0 : 1.6 + 0.35 * (temps - 6) : scene.equals("renaissance") ? 3.6 : deroule.vie() == 1 ? 0 : 4.2 + 0.7 * deroule.phase() + (action == Attaque.ANEANTISSEMENT ? 3 : action == Attaque.AILES && temps < 3.6 ? 1.3 : 0);
+        double trou = scene.equals("chute") ? temps < 6 ? 0 : 1.4 + 0.45 * (temps - 6) : scene.equals("renaissance") ? 3.8 + 0.16 * temps : deroule.vie() == 1 ? 0 : 4.2 + 0.7 * deroule.phase() + (action == Attaque.ANEANTISSEMENT ? 3 : action == Attaque.AILES && temps < 3.6 ? 1.3 : 0);
         if (action == Attaque.MARTEAU && scene.isEmpty()) {
             // the whole hole goes into the hammer, and only comes back above his head when the stones do
             trou *= temps < 2.7 ? 1.08 : temps < 7.0 ? Math.max(0, 1 - (temps - 2.7) / 0.9) : Math.min(1, (temps - 7.0) / 0.9);
@@ -2482,7 +3238,13 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
             entityData.set(AURA, 0);
             return;
         }
-        double k = deroule.vie() == 1 ? new double[]{0, 0.35, 1.0}[deroule.phase() - 1] : new double[]{0.45, 0.85, 1.4}[deroule.phase() - 1];
+        double k = deroule.vie() == 1 ? new double[]{0, 0.42, 1.0}[deroule.phase() - 1] : new double[]{0.75, 1.0, 1.35}[deroule.phase() - 1];
+        if (scene.startsWith("eveil_") && temps < 3.0) {
+            // it is taken back into him before it bursts
+            k = Math.max(0.15, (deroule.vie() == 1 && deroule.phase() == 2 ? 0 : k * 0.6) * (1 - temps / 3.0));
+        } else if (scene.equals("vol") || scene.equals("envol")) {
+            k = Math.max(k, 1.15);
+        }
         if (deroule.vie() == 1 && deroule.ouvert(tickCount)) {
             k *= 0.3;
         }
@@ -2490,17 +3252,6 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
             k += 0.35 * Math.min(1, temps / action.impact);
         }
         entityData.set(AURA, (int) Math.round(k * 100));
-        if (tickCount % 2 != 0) {
-            return;
-        }
-        int n = (int) Math.round(k * (deroule.vie() == 1 ? 8 : 16));
-        // (the clip may have taken his body far above the ground)
-        double l = getBbWidth() * 0.70, h = getBbHeight(), haut = Math.max(0, point("coeur", temps).y - getY() - h * 0.55);
-        for (int i = 0; i < n; i++) {
-            double an = random.nextDouble() * 6.283, y = getY() + (clipLoops() ? 0 : haut) + h * random.nextDouble();
-            double x = getX() + Math.cos(an) * l, z = getZ() + Math.sin(an) * l;
-            Effets.part(w, i % 3 == 0 ? ParticleTypes.FLAME : i % 3 == 1 ? Effets.ROUGE : Effets.NOIR, x, y, z, 1, 0.25, 0.5, 0.25, 0.02);
-        }
     }
 
     // ------------------------------------------------------------------ the rest
