@@ -1,0 +1,5 @@
+0.950 behemothmoon:creature.prionosuchus_des_greves.ambient NEUTRAL
+2.350 behemothmoon:creature.mosasaure_des_gouffres.breath NEUTRAL
+3.450 behemothmoon:creature.mosasaure_des_gouffres.ambient NEUTRAL
+6.000 minecraft:entity.player.levelup PLAYERS
+6.000 behemothmoon:epic_unlock MASTER
