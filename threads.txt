@@ -1,0 +1,32 @@
+"Render thread" #1 prio=5 os_prio=0 cpu=425017.11ms elapsed=1450.08s tid=0x00007f302002db60 nid=0x13f7 runnable  [0x00007f3025914000]
+   java.lang.Thread.State: RUNNABLE
+	at org.lwjgl.opengl.GL43C.glCopyImageSubData(org.lwjgl.opengl@3.3.1+7/Native Method)
+	at net.irisshaders.iris.gl.texture.DepthCopyStrategy$Gl43CopyImage.copy(oculus@1.8.0/DepthCopyStrategy.java:114)
+	at net.irisshaders.iris.targets.RenderTargets.copyPreHandDepth(oculus@1.8.0/RenderTargets.java:228)
+	at net.irisshaders.iris.pipeline.IrisRenderingPipeline.beginHand(oculus@1.8.0/IrisRenderingPipeline.java:1040)
+	at net.minecraft.client.renderer.LevelRenderer.handler$zfj000$iris$beginTranslucents(minecraft@1.20.1/LevelRenderer.java:6333)
+	at net.minecraft.client.renderer.LevelRenderer.m_109599_(minecraft@1.20.1/LevelRenderer.java:1370)
+	at net.minecraft.client.renderer.GameRenderer.m_109089_(minecraft@1.20.1/GameRenderer.java:1126)
+	at net.minecraft.client.renderer.GameRenderer.m_109093_(minecraft@1.20.1/GameRenderer.java:909)
+	at net.minecraft.client.Minecraft.m_91383_(minecraft@1.20.1/Minecraft.java:1146)
+	at net.minecraft.client.Minecraft.m_91374_(minecraft@1.20.1/Minecraft.java:718)
+	at net.minecraft.client.main.Main.main(minecraft@1.20.1/Main.java:218)
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(java.base@17.0.21.1/Native Method)
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(java.base@17.0.21.1/NativeMethodAccessorImpl.java:77)
+--
+"Server thread" #47 prio=5 os_prio=0 cpu=38979.20ms elapsed=1426.65s tid=0x00007f2eb13a47f0 nid=0x1453 waiting on condition  [0x00007f2f441fe000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@17.0.21.1/Native Method)
+	- parking to wait for  <0x0000000683809b40> (a java.lang.String)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@17.0.21.1/LockSupport.java:252)
+	at net.minecraft.util.thread.BlockableEventLoop.m_5667_(minecraft@1.20.1/BlockableEventLoop.java:151)
+	at net.minecraft.util.thread.BlockableEventLoop.m_18701_(minecraft@1.20.1/BlockableEventLoop.java:141)
+	at dev.behemothmoon.client.CinemaFilm.onServerTick(behemothmoon@2.39.0/CinemaFilm.java:281)
+	at dev.behemothmoon.client.__CinemaFilm_onServerTick_ServerTickEvent.invoke(behemothmoon@2.39.0/.dynamic)
+	at net.minecraftforge.eventbus.ASMEventHandler.invoke(net.minecraftforge.eventbus/ASMEventHandler.java:73)
+	at net.minecraftforge.eventbus.EventBus$$Lambda$4950/0x00007f2fa4c4f638.invoke(net.minecraftforge.eventbus/Unknown Source)
+	at net.minecraftforge.eventbus.EventBus.post(net.minecraftforge.eventbus/EventBus.java:315)
+	at net.minecraftforge.eventbus.EventBus.post(net.minecraftforge.eventbus/EventBus.java:296)
+	at net.minecraftforge.event.ForgeEventFactory.onPreServerTick(forge@47.4.0/ForgeEventFactory.java:970)
+	at net.minecraft.server.MinecraftServer.m_5705_(minecraft@1.20.1/MinecraftServer.java:812)
+ 22:19:06 up 26 min,  0 user,  load average: 6.07, 6.26, 5.15
