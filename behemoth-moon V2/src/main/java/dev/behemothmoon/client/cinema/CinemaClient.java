@@ -442,7 +442,7 @@ public final class CinemaClient {
                     steady = 0;
                 }
                 boolean drawn = viewed >= views.size();
-                if (drawn && clock - waitStart > BLACK * 0.8F + 0.1F || clock - waitStart > 7.0 || System.nanoTime() / 1.0E9 - waitReal > 90) {
+                if (drawn && clock - waitStart > BLACK * 0.8F + 0.1F || clock - waitStart > 4.0 || System.nanoTime() / 1.0E9 - waitReal > 90) {
                     BehemothMoon.LOGGER.info("[Cinema] {} on screen after {} s in the black{}", place, String.format(java.util.Locale.ROOT, "%.2f", System.nanoTime() / 1.0E9 - waitReal), drawn ? "" : " (not all drawn)");
                     play(shot);
                 }

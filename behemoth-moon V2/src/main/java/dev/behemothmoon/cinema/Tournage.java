@@ -216,10 +216,11 @@ final class Tournage {
                 for (int s = -4; s <= 4; s++) {
                     double w = s * 0.16 * (k + 80);
                     int t = top(c.x + d.x * k + r.x * w, c.z + d.z * k + r.z * w);
+                    seen++;
                     if (t == NONE) {
+                        score -= 0.6; // land not there yet: nothing to see
                         continue;
                     }
-                    seen++;
                     boolean water = t <= sea + 1 && bed(c.x + d.x * k + r.x * w, c.z + d.z * k + r.z * w) < t;
                     score += water ? 1.6 : t > sea + 28 ? 1.0 : 0;
                     if (last != NONE) {
@@ -228,7 +229,18 @@ final class Tournage {
                     last = t;
                 }
             }
-            if (ok && seen > 40 && score / seen > best) {
+            if (!ok) {
+                continue;
+            }
+            // low over the trees rather than high in an empty sky
+            double[] y = flight(c.add(d.scale(-78)), c.add(d.scale(-22)), 8, 6.5, sea + 10);
+            double above = 0;
+            for (int i = 0; i <= 8; i++) {
+                int g = ground(c.x + d.x * (-78 + 7 * i), c.z + d.z * (-78 + 7 * i));
+                above += Math.max(0, y[i] - Math.max(g, sea) - 14) / 9;
+            }
+            score -= seen * above * 0.045;
+            if (score / seen > best) {
                 best = score / seen;
                 bestYaw = a * 15.0;
             }
