@@ -47,7 +47,7 @@ public final class Cinema {
     /** How long a place may still be loading before the film goes on without it (ticks). */
     private static final int PATIENCE = 160;
     /** The film cannot last longer than this, whatever happens (ticks). */
-    private static final int GIVE_UP = 20 * 200;
+    private static final int GIVE_UP = Plan.STUDIO ? Integer.MAX_VALUE : 20 * 200;
 
     /** Client: how bright the altar's beam is on this screen (CinemaClient). */
     public static float beamOnScreen = 1.0F;

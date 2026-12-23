@@ -492,7 +492,7 @@ public final class CinemaClient {
             }
         } else if (state == State.CLOSE) {
             boolean there = mc.player != null && level.getChunkSource().hasChunk(mc.player.getBlockX() >> 4, mc.player.getBlockZ() >> 4);
-            if (there && clock - waitStart > 0.8 || clock - waitStart > 6.0) {
+            if (there && clock - waitStart > 0.8 || clock - waitStart > 6.0 || Plan.STUDIO) {
                 leave();
             }
         }
