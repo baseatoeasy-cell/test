@@ -97,14 +97,16 @@ public final class AudienceEcran extends Screen {
         regarder(dt);
         int h = (int) (height * 0.105F * bandes);
         g.fill(0, 0, width, h, 0xFF000000);
-        int bas = (int) (height * 0.36F * bandes);
+        int bas = (int) (height * 0.42F * bandes);
         g.fillGradient(0, height - bas - 24, width, height - h, 0x00000000, 0xC8000000);
         g.fill(0, height - h, width, height, 0xFF000000);
         if (noeud.isEmpty()) {
             return;
         }
         RenderSystem.enableBlend();
-        int large = Math.min(width - 60, 380), y = (int) (height * 0.645F);
+        int large = Math.min(width - 60, 380), n = font.split(Component.literal(texte), large).size();
+        // the words above the answers, never under them
+        int y = Math.min((int) (height * 0.645F), hautDesChoix() - 23 - n * 11);
         String nom = "KHAR'ZUUL";
         int cx = width / 2, ln = font.width(nom) / 2;
         g.drawString(font, nom, cx - ln, y, 0xFFE7A24A, true);
@@ -160,7 +162,7 @@ public final class AudienceEcran extends Screen {
     }
 
     private int hautDesChoix() {
-        return height - (int) (height * 0.105F) - 8 - choix.size() * ligne() + (choix.size() > 3 ? 4 : 0);
+        return height - (int) (height * 0.105F) - 6 - Math.max(choix.size(), 1) * ligne();
     }
 
     private Vec3 visage() {

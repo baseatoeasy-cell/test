@@ -2465,7 +2465,7 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
     @Override
     public AABB getBoundingBoxForCulling() {
         AABB b = super.getBoundingBoxForCulling();
-        AABB b = clipLoops() ? b.inflate(4) : b.inflate(variant() == 0 ? 14 : 54);
+        b = clipLoops() ? b.inflate(4) : b.inflate(variant() == 0 ? 14 : 54);
         Vec3 s = trone() == 0 ? null : siege();
         return s == null ? b : b.minmax(new AABB(s.x - 7, s.y, s.z - 7, s.x + 7, s.y + 11, s.z + 7));
     }
