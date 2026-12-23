@@ -1,0 +1,680 @@
+package dev.behemothmoon.client;
+
+import com.mojang.blaze3d.pipeline.RenderTarget;
+import com.mojang.blaze3d.platform.GlStateManager;
+import dev.behemothmoon.BehemothMoon;
+import dev.behemothmoon.client.fx.KharZuulScene;
+import dev.behemothmoon.kharzuul.Audience;
+import dev.behemothmoon.kharzuul.KharZuul;
+import net.minecraft.Util;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.Timer;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.resources.sounds.SoundInstance;
+import net.minecraft.client.server.IntegratedServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Mth;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.sound.PlaySoundSourceEvent;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import org.lwjgl.opengl.GL11;
+import org.lwjgl.system.MemoryUtil;
+
+import java.io.OutputStream;
+import java.io.PrintWriter;
+import java.lang.reflect.Field;
+import java.nio.ByteBuffer;
+import java.nio.channels.Channels;
+import java.nio.channels.WritableByteChannel;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.concurrent.Semaphore;
+import java.util.function.IntConsumer;
+
+/**
+ * Never runs in a normal game: only for the build machine (behemothmoon.skyshots.film). The fight as a player sees it, filmed in the real
+ * game, in the Overworld, in the middle of the day: every image is one twenty-fourth of a second of game time, however long the machine
+ * takes to draw it, and the server walks in step. The sounds the game plays are written down, to be laid on the film afterwards.
+ */
+@Mod.EventBusSubscriber(modid = BehemothMoon.MOD_ID, value = Dist.CLIENT)
+public final class KharZuulFilm {
+
+    static final boolean OUI = Boolean.getBoolean("behemothmoon.skyshots.film");
+
+    /** One moment of the film. */
+    private record Moment(String nom, int ticks, boolean filme, Runnable debut, IntConsumer chaque) {
+    }
+
+    private enum Jeu { RIEN, TOURNE, COURT, MELEE, RECULE, AVANCE }
+
+    private static final List<Moment> MOMENTS = new ArrayList<>();
+    private static final Semaphore PAS = new Semaphore(0);
+    private static volatile boolean marche, fini;
+    private static boolean filme;
+    private static int moment = -1, tick, images;
+    private static volatile double t;
+    private static Process ffmpeg;
+    private static WritableByteChannel sortie;
+    private static ByteBuffer image;
+    private static PrintWriter sons;
+    private static Timer timer;
+    private static Field dernier, duree;
+    private static long mur;
+    private static Jeu jeu = Jeu.RIEN;
+    private static boolean arc;
+    private static double regardHaut = 0.62;
+    private static float[] fixe;
+    private static int sens = 1, reponse;
+
+    private KharZuulFilm() {
+    }
+
+    private static void log(String s) {
+        BehemothMoon.LOGGER.info("[SkyShots] film: {}", s);
+    }
+
+    /** Called until it says it is over. */
+    static boolean tourner(Minecraft mc) {
+        if (!marche && !fini) {
+            try {
+                preparer(mc);
+            } catch (Exception x) {
+                BehemothMoon.LOGGER.error("[SkyShots] film", x);
+                fini = true;
+            }
+        }
+        return !fini;
+    }
+
+    private static void preparer(Minecraft mc) throws Exception {
+        for (Field f : Minecraft.class.getDeclaredFields()) {
+            if (f.getType() == Timer.class) {
+                f.setAccessible(true);
+                timer = (Timer) f.get(mc);
+            }
+        }
+        for (Field f : Timer.class.getDeclaredFields()) {
+            f.setAccessible(true);
+            if (f.getType() == long.class) {
+                dernier = f;
+            } else if (f.getType() == float.class && Math.abs(f.getFloat(timer) - 50.0F) < 0.01F) {
+                duree = f;
+            }
+        }
+        RenderTarget r = mc.getMainRenderTarget();
+        Path d = mc.gameDirectory.toPath().resolve("screenshots");
+        Files.createDirectories(d);
+        sons = new PrintWriter(Files.newBufferedWriter(d.resolve("film-sons.txt")), true);
+        ffmpeg = new ProcessBuilder("ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", r.width + "x" + r.height, "-r", "24", "-i", "-", "-vf", "vflip",
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", d.resolve("film-muet.mp4").toString()).redirectErrorStream(true).redirectOutput(d.resolve("film-ffmpeg.txt").toFile()).start();
+        OutputStream o = ffmpeg.getOutputStream();
+        sortie = Channels.newChannel(o);
+        image = MemoryUtil.memAlloc(r.width * r.height * 4);
+        scenario(mc);
+        mur = System.currentTimeMillis();
+        marche = true;
+        log("on tourne en " + r.width + "x" + r.height + ", " + MOMENTS.size() + " moments, horloge " + (dernier != null && duree != null));
+    }
+
+    // ------------------------------------------------------------------ time
+
+    /** The server waits for the client's tick (and goes on with its errands meanwhile). */
+    @SubscribeEvent
+    public static void serveur(TickEvent.ServerTickEvent e) {
+        if (OUI && marche && !fini && e.phase == TickEvent.Phase.START && e.getServer() instanceof IntegratedServer) {
+            long fin = System.currentTimeMillis() + 60_000;
+            e.getServer().managedBlock(() -> PAS.tryAcquire() || fini || System.currentTimeMillis() > fin);
+        }
+    }
+
+    @SubscribeEvent
+    public static void client(TickEvent.ClientTickEvent e) {
+        if (!OUI || !marche || fini || e.phase != TickEvent.Phase.START) {
+            return;
+        }
+        PAS.release();
+        // (never more than one tick ahead of the server)
+        for (int i = 0; i < 4000 && PAS.availablePermits() > 1; i++) {
+            try {
+                Thread.sleep(1);
+            } catch (InterruptedException x) {
+                return;
+            }
+        }
+        avancer(Minecraft.getInstance());
+    }
+
+    @SubscribeEvent
+    public static void rendu(TickEvent.RenderTickEvent e) {
+        if (!OUI || !marche || fini) {
+            return;
+        }
+        Minecraft mc = Minecraft.getInstance();
+        if (e.phase == TickEvent.Phase.START) {
+            regarder(mc);
+            return;
+        }
+        try {
+            if (filme && mc.level != null) {
+                RenderTarget r = mc.getMainRenderTarget();
+                r.bindRead();
+                image.clear();
+                GlStateManager._pixelStore(GL11.GL_PACK_ALIGNMENT, 1);
+                GL11.glBindTexture(GL11.GL_TEXTURE_2D, r.getColorTextureId());
+                GL11.glGetTexImage(GL11.GL_TEXTURE_2D, 0, GL11.GL_RGBA, GL11.GL_UNSIGNED_BYTE, image);
+                while (image.hasRemaining()) {
+                    sortie.write(image);
+                }
+                var c = mc.gameRenderer.getMainCamera();
+                sons.println(String.format(Locale.ROOT, "L %.4f %.2f %.2f %.2f %.1f", images / 24.0, c.getPosition().x, c.getPosition().y, c.getPosition().z, c.getYRot()));
+                images++;
+                t = images / 24.0;
+                if (images % 120 == 0) {
+                    log(String.format(Locale.ROOT, "%d images (%.0f s), %.1f par seconde, moment %s, %s", images, t, 1000.0 * images / Math.max(1, System.currentTimeMillis() - mur), MOMENTS.get(moment).nom, KharZuulScene.etat()));
+                }
+            }
+            // the next image is a twenty-fourth of a second later, whatever the clock on the wall says
+            dernier.setLong(timer, Util.getMillis() - 1_000_000_000L);
+            duree.setFloat(timer, 1.0E9F / (20.0F / 24.0F));
+        } catch (Exception x) {
+            BehemothMoon.LOGGER.error("[SkyShots] film", x);
+            finir(mc);
+        }
+    }
+
+    private static void finir(Minecraft mc) {
+        if (fini) {
+            return;
+        }
+        fini = true;
+        PAS.release(1000);
+        lacher(mc);
+        try {
+            dernier.setLong(timer, Util.getMillis());
+            duree.setFloat(timer, 50.0F);
+            sortie.close();
+            ffmpeg.waitFor();
+        } catch (Exception x) {
+            BehemothMoon.LOGGER.error("[SkyShots] film", x);
+        }
+        sons.close();
+        log("fini: " + images + " images");
+    }
+
+    // ------------------------------------------------------------------ sounds
+
+    private static synchronized void entendre(SoundInstance s, boolean flux) {
+        if (!marche || fini || !filme || s.getSound() == null) {
+            return;
+        }
+        var f = s.getSound();
+        sons.println(String.format(Locale.ROOT, "S %.4f %s %.2f %.2f %.2f %.3f %.3f %d %d %d", t, f.getPath(), s.getX(), s.getY(), s.getZ(), s.getVolume(), s.getPitch(), s.isRelative() ? 1 : 0, s.getAttenuation() == SoundInstance.Attenuation.NONE ? 0 : f.getAttenuationDistance(), flux ? 1 : 0));
+    }
+
+    @SubscribeEvent
+    public static void son(PlaySoundSourceEvent e) {
+        if (OUI) {
+            entendre(e.getSound(), false);
+        }
+    }
+
+    // ------------------------------------------------------------------ the scenario
+
+    private static void moment(String nom, double secondes, boolean f, Runnable debut, IntConsumer chaque) {
+        MOMENTS.add(new Moment(nom, (int) Math.round(secondes * 20), f, debut == null ? () -> {
+        } : debut, chaque == null ? i -> {
+        } : chaque));
+    }
+
+    private static IntegratedServer srv() {
+        return Minecraft.getInstance().getSingleplayerServer();
+    }
+
+    private static void serveur(java.util.function.BiConsumer<ServerPlayer, KharZuul> quoi) {
+        IntegratedServer s = srv();
+        s.execute(() -> {
+            ServerPlayer p = s.getPlayerList().getPlayers().get(0);
+            ServerLevel w = p.serverLevel();
+            KharZuul k = w.getEntitiesOfClass(KharZuul.class, new AABB(p.blockPosition()).inflate(120)).stream().filter(LivingEntity::isAlive).findFirst().orElse(null);
+            try {
+                quoi.accept(p, k);
+            } catch (Exception x) {
+                BehemothMoon.LOGGER.error("[SkyShots] film", x);
+            }
+        });
+    }
+
+    private static void ordre(String s) {
+        serveur((p, k) -> srv().getCommands().performPrefixedCommand(srv().createCommandSourceStack().withPermission(4).withEntity(p).withPosition(p.position()).withLevel(p.serverLevel()), s));
+    }
+
+    /** The player set down somewhere from the middle of the arena, looking at him. */
+    private static void placer(double x, double z) {
+        serveur((p, k) -> {
+            if (k == null) {
+                return;
+            }
+            Vec3 c = k.siege() == null ? k.position() : k.siege();
+            float y = (float) Math.toDegrees(Math.atan2(-(k.getX() - c.x - x), k.getZ() - c.z - z));
+            p.connection.teleport(c.x + x, c.y + 0.05, c.z + z, y, -8);
+        });
+    }
+
+    private static void equiper(ServerPlayer p) {
+        p.setGameMode(GameType.SURVIVAL);
+        p.getInventory().clearContent();
+        p.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.NETHERITE_HELMET));
+        p.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.NETHERITE_CHESTPLATE));
+        p.setItemSlot(EquipmentSlot.LEGS, new ItemStack(Items.NETHERITE_LEGGINGS));
+        p.setItemSlot(EquipmentSlot.FEET, new ItemStack(Items.NETHERITE_BOOTS));
+        ItemStack arc = new ItemStack(Items.BOW), epee = new ItemStack(Items.NETHERITE_SWORD);
+        arc.enchant(Enchantments.INFINITY_ARROWS, 1);
+        p.getInventory().setItem(0, epee);
+        p.getInventory().setItem(1, arc);
+        p.getInventory().setItem(2, new ItemStack(Items.COBBLESTONE, 64));
+        p.getInventory().setItem(9, new ItemStack(Items.ARROW, 64));
+        soigner(p);
+    }
+
+    private static void soigner(ServerPlayer p) {
+        p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, -1, 3, false, false, false));
+        p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, -1, 3, false, false, false));
+        p.setHealth(p.getMaxHealth());
+        p.getFoodData().setFoodLevel(20);
+    }
+
+    private static void vie(double part) {
+        serveur((p, k) -> {
+            if (k != null) {
+                k.setHealth((float) (k.getMaxHealth() * part));
+            }
+        });
+    }
+
+    private static void attaque(String a) {
+        serveur((p, k) -> {
+            if (k != null) {
+                k.ordonner(a);
+            }
+        });
+    }
+
+    private static void phase(int vie, int phase) {
+        serveur((p, k) -> {
+            if (k != null) {
+                k.sauter(vie, phase);
+                soigner(p);
+            }
+        });
+    }
+
+    private static void joue(Jeu j, boolean a) {
+        jeu = j;
+        arc = a;
+        fixe = null;
+        int voulu = a ? 1 : 0;
+        LocalPlayer p = Minecraft.getInstance().player;
+        if (p != null) {
+            p.getInventory().selected = voulu;
+        }
+    }
+
+    private static KharZuul roi() {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level != null) {
+            for (var e : mc.level.entitiesForRendering()) {
+                if (e instanceof KharZuul k) {
+                    return k;
+                }
+            }
+        }
+        return null;
+    }
+
+    private static void repondre(String noeud, int choix) {
+        KharZuul k = roi();
+        if (k != null) {
+            Audience.envoyer(k.getId(), noeud, choix);
+        }
+    }
+
+    private static void scenario(Minecraft mc) {
+        // the place: the grass and the sky of the first world, at ten in the morning
+        moment("voyage", 14, false, () -> {
+            mc.options.hideGui = false;
+            mc.options.bobView().set(true);
+            mc.options.renderDistance().set(8);
+            ordre("gamemode creative @s");
+            ordre("execute in minecraft:overworld run tp @s 0 160 0");
+            ordre("time set 4000");
+            ordre("gamerule doDaylightCycle false");
+            ordre("gamerule doMobSpawning false");
+            ordre("gamerule keepInventory true");
+            ordre("gamerule sendCommandFeedback false");
+            ordre("difficulty hard");
+        }, null);
+        moment("arene", 9, false, () -> ordre("behemothmoon kharzuul arene"), null);
+        moment("equipement", 3, false, () -> {
+            serveur((p, k) -> equiper(p));
+            placer(0.5, -24);
+            regardHaut = 0.8;
+        }, null);
+
+        // the meeting
+        moment("approche", 3.6, true, () -> joue(Jeu.AVANCE, false), null);
+        moment("il s'eveille", 4.4, true, () -> {
+            joue(Jeu.RIEN, false);
+            KharZuul k = roi();
+            if (k != null) {
+                Audience.demander(k);
+            }
+        }, null);
+        String[][] dits = {{"ouvre", "2", "4.6"}, {"r_silence", "0", "3.6"}, {"monde_1", "0", "6.0"}, {"monde_2", "1", "7.2"}, {"r_coeur", "0", "5.2"}, {"offre_1", "0", "5.0"}, {"offre_2", "0", "4.6"}, {"menace_1", "0", "4.6"}, {"menace_2", "0", "6.4"}, {"debout", "0", "3.4"}};
+        for (String[] d : dits) {
+            moment("dit " + d[0], Double.parseDouble(d[2]), true, null, i -> {
+                if (i == (int) Math.round(Double.parseDouble(d[2]) * 20) - 1) {
+                    repondre(d[0], Integer.parseInt(d[1]));
+                }
+            });
+        }
+        moment("il se leve", 13.4, true, null, null);
+
+        // first phase: someone who keeps away and shoots, then someone who strikes
+        moment("phase 1, a l'arc", 21, true, () -> {
+            regardHaut = 0.62;
+            joue(Jeu.TOURNE, true);
+        }, null);
+        moment("phase 1, a l'epee", 8, true, () -> joue(Jeu.MELEE, false), null);
+        moment("abri", 2.5, false, () -> {
+            joue(Jeu.RIEN, false);
+            serveur((p, k) -> {
+                if (k != null) {
+                    k.moveTo(k.siege().x, k.siege().y, k.siege().z, 180, 0);
+                    p.connection.teleport(k.getX(), k.siege().y + 0.05, k.getZ() - 14, 0, -5);
+                    soigner(p);
+                }
+            });
+        }, i -> {
+            if (i == 20) {
+                // a wall of cobblestone, set down by hand as anyone would
+                serveur((p, k) -> {
+                    var o = p.blockPosition();
+                    for (int x = -1; x <= 1; x++) {
+                        for (int y = 0; y < 3; y++) {
+                            for (int z = -1; z <= 1; z++) {
+                                if ((x != 0 || z != 0) && !(y == 1 && z == 1 && x == 0)) {
+                                    var q = o.offset(x, y, z);
+                                    p.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND, new ItemStack(Items.COBBLESTONE, 64));
+                                    p.serverLevel().setBlockAndUpdate(q, net.minecraft.world.level.block.Blocks.COBBLESTONE.defaultBlockState());
+                                    net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.level.BlockEvent.EntityPlaceEvent(net.minecraftforge.common.util.BlockSnapshot.create(p.level().dimension(), p.level(), q), p.serverLevel().getBlockState(q.below()), p));
+                                }
+                            }
+                        }
+                    }
+                    p.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND, ItemStack.EMPTY);
+                });
+            }
+        });
+        moment("il brise l'abri", 7, true, null, null);
+
+        // second phase
+        moment("eveil 1", 6.4, true, () -> {
+            joue(Jeu.RECULE, false);
+            vie(0.70);
+        }, i -> {
+            if (i == 40) {
+                joue(Jeu.RIEN, false);
+            }
+        });
+        moment("les morts", 17, true, () -> joue(Jeu.TOURNE, true), i -> {
+            if (i == 150) {
+                attaque("BOULES");
+            } else if (i == 230) {
+                attaque("ECLAIRS");
+            }
+        });
+
+        // third
+        moment("eveil 2", 7.6, true, () -> {
+            joue(Jeu.RECULE, false);
+            serveur((p, k) -> soigner(p));
+            vie(0.35);
+        }, i -> {
+            if (i == 50) {
+                joue(Jeu.RIEN, false);
+            }
+        });
+        moment("les ombres", 12, true, () -> joue(Jeu.TOURNE, true), null);
+        moment("la nuit", 8, true, () -> {
+            joue(Jeu.COURT, false);
+            serveur((p, k) -> {
+                soigner(p);
+                if (k != null) {
+                    p.serverLevel().getEntitiesOfClass(dev.behemothmoon.kharzuul.Ombre.class, new AABB(k.blockPosition()).inflate(80)).forEach(net.minecraft.world.entity.Entity::kill);
+                    k.ordonner("NUIT");
+                }
+            });
+        }, null);
+
+        // he falls, and becomes something else
+        moment("chute, avant", 2.4, false, () -> {
+            joue(Jeu.RIEN, false);
+            serveur((p, k) -> {
+                soigner(p);
+                if (k != null) {
+                    k.moveTo(k.siege().x, k.siege().y, k.siege().z, 180, 0);
+                    p.connection.teleport(k.getX() + 3, k.siege().y + 0.05, k.getZ() - 27, 0, -12);
+                    k.sauter(1, 3);
+                }
+            });
+            regardHaut = 1.05;
+        }, i -> {
+            if (i == 10) {
+                vie(0.0003);
+            }
+        });
+        moment("chute", 9.6, true, () -> regardHaut = 0.9, i -> regardHaut = i > 90 ? Math.min(1.45, regardHaut + 0.02) : regardHaut);
+        moment("renaissance", 13.6, true, null, i -> regardHaut = i < 140 ? 1.05 : 0.85);
+
+        // the Primordial
+        moment("meteorites", 7, true, () -> {
+            regardHaut = 0.80;
+            joue(Jeu.COURT, false);
+            serveur((p, k) -> soigner(p));
+            attaque("METEORITES");
+        }, null);
+        moment("vol", 27, true, () -> {
+            joue(Jeu.TOURNE, false);
+            regardHaut = 0.66;
+            attaque("ENVOL");
+        }, i -> {
+            if (i > 150 && i % 45 == 0) {
+                // (the tester has killed one more)
+                serveur((p, k) -> {
+                    soigner(p);
+                    p.serverLevel().getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class, new AABB(p.blockPosition()).inflate(70), x -> !(x instanceof KharZuul) && x.isAlive()).stream().findFirst().ifPresent(LivingEntity::kill);
+                });
+            }
+        });
+        moment("eveil 5", 6.6, true, () -> {
+            joue(Jeu.RECULE, false);
+            serveur((p, k) -> {
+                soigner(p);
+                if (k != null) {
+                    k.sauter(2, 1);
+                    k.setHealth(k.getMaxHealth() * 0.70F);
+                }
+            });
+        }, i -> {
+            if (i == 60) {
+                joue(Jeu.RIEN, false);
+            }
+        });
+        moment("foudre", 5, true, () -> {
+            phase(2, 2);
+            joue(Jeu.COURT, false);
+            attaque("FOUDRE");
+        }, null);
+        moment("wyvernes", 13, true, () -> {
+            joue(Jeu.TOURNE, false);
+            regardHaut = 1.1;
+            attaque("AILES");
+        }, null);
+        moment("eveil 6", 8, true, () -> {
+            regardHaut = 0.85;
+            joue(Jeu.RECULE, false);
+            serveur((p, k) -> {
+                soigner(p);
+                p.serverLevel().getEntitiesOfClass(fr.behemoon.syrkha.Syrkha.class, new AABB(p.blockPosition()).inflate(120)).forEach(net.minecraft.world.entity.Entity::discard);
+                if (k != null) {
+                    k.sauter(2, 2);
+                    k.setHealth(k.getMaxHealth() * 0.35F);
+                }
+            });
+        }, i -> {
+            if (i == 60) {
+                joue(Jeu.RIEN, false);
+            }
+        });
+        moment("rayon", 7.2, true, () -> {
+            phase(2, 3);
+            joue(Jeu.COURT, false);
+            attaque("RAYON");
+        }, null);
+        moment("aneantissement", 7.5, true, () -> {
+            joue(Jeu.TOURNE, false);
+            attaque("ANEANTISSEMENT");
+        }, null);
+        moment("marteau", 7.4, true, () -> {
+            joue(Jeu.RIEN, false);
+            serveur((p, k) -> soigner(p));
+            attaque("MARTEAU");
+        }, null);
+        moment("fin", 1, false, null, null);
+    }
+
+    private static void avancer(Minecraft mc) {
+        if (moment < 0 || tick >= MOMENTS.get(moment).ticks) {
+            moment++;
+            tick = 0;
+            if (moment >= MOMENTS.size()) {
+                finir(mc);
+                return;
+            }
+            Moment m = MOMENTS.get(moment);
+            KharZuul k = roi();
+            log("moment " + m.nom + " a " + String.format(Locale.ROOT, "%.1f", t) + " s, " + (k == null ? "sans lui" : k.clip() + " " + Math.round(100 * k.getHealth() / k.getMaxHealth()) + " %") + ", ecran " + (mc.screen == null ? "aucun" : mc.screen.getClass().getSimpleName()) + ", camera " + KharZuulCamera.etat());
+            sons.println(String.format(Locale.ROOT, "P %.4f %s", t, m.nom));
+            m.debut.run();
+        }
+        Moment m = MOMENTS.get(moment);
+        filme = m.filme;
+        m.chaque.accept(tick);
+        tick++;
+        if (filme) {
+            for (var q : KharZuulMusique.volumes().entrySet()) {
+                sons.println(String.format(Locale.ROOT, "M %.4f %s %.3f", t, q.getKey(), q.getValue()));
+            }
+        }
+        bouger(mc);
+    }
+
+    // ------------------------------------------------------------------ the hands and the eyes of the player
+
+    private static void touche(KeyMapping k, boolean b) {
+        k.setDown(b);
+    }
+
+    private static void lacher(Minecraft mc) {
+        for (KeyMapping k : new KeyMapping[]{mc.options.keyUp, mc.options.keyDown, mc.options.keyLeft, mc.options.keyRight, mc.options.keyUse, mc.options.keySprint, mc.options.keyJump}) {
+            touche(k, false);
+        }
+    }
+
+    private static void bouger(Minecraft mc) {
+        LocalPlayer p = mc.player;
+        KharZuul k = roi();
+        lacher(mc);
+        if (p == null || k == null || mc.screen != null || jeu == Jeu.RIEN) {
+            return;
+        }
+        Vec3 c = k.siege() == null ? k.position() : k.siege(), d = p.position().subtract(k.position()).multiply(1, 0, 1), centre = p.position().subtract(c).multiply(1, 0, 1);
+        double l = Math.max(0.1, d.length());
+        d = d.scale(1 / l);
+        Vec3 cote = new Vec3(d.z, 0, -d.x).scale(sens), v = Vec3.ZERO;
+        if (tick % 110 == 109) {
+            sens = -sens;
+        }
+        double veut = k.variant() == 2 ? 24 : 17;
+        switch (jeu) {
+            case TOURNE -> v = cote.add(d.scale(l < veut - 2 ? 0.7 : l > veut + 5 ? -0.7 : 0));
+            case COURT -> v = cote.scale(1.0).add(d.scale(l < veut ? 0.5 : -0.4));
+            case MELEE -> {
+                v = l > 4.2 ? d.scale(-1) : cote.scale(0.4);
+                if (l < 5.6 && tick % 9 == 0 && mc.gameMode != null) {
+                    mc.gameMode.attack(p, k);
+                    p.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+                }
+            }
+            case RECULE -> v = l < 27 ? d : Vec3.ZERO;
+            case AVANCE -> v = d.scale(-1);
+            default -> {
+            }
+        }
+        if (centre.length() > 37) {
+            v = v.add(centre.normalize().scale(-1.6));
+        }
+        if (v.lengthSqr() > 0.01) {
+            v = v.normalize();
+            float y = p.getYRot() * Mth.DEG_TO_RAD;
+            double av = -v.x * Mth.sin(y) + v.z * Mth.cos(y), ga = v.x * Mth.cos(y) + v.z * Mth.sin(y);
+            touche(mc.options.keyUp, av > 0.38);
+            touche(mc.options.keyDown, av < -0.38);
+            touche(mc.options.keyLeft, ga > 0.38);
+            touche(mc.options.keyRight, ga < -0.38);
+            touche(mc.options.keySprint, jeu == Jeu.COURT || jeu == Jeu.MELEE);
+        }
+        if (arc) {
+            touche(mc.options.keyUse, tick % 30 < 23);
+        }
+        touche(mc.options.keyJump, jeu == Jeu.COURT && tick % 37 == 5);
+    }
+
+    /** His eyes go to him, image after image, as a hand moves a mouse: not at once. */
+    private static void regarder(Minecraft mc) {
+        LocalPlayer p = mc.player;
+        KharZuul k = roi();
+        if (p == null || k == null || mc.screen != null) {
+            return;
+        }
+        float partial = mc.getFrameTime();
+        Vec3 but = k.getPosition(partial).add(0, k.getBbHeight() * regardHaut, 0), d = but.subtract(p.getEyePosition(partial));
+        float y = (float) Math.toDegrees(Math.atan2(-d.x, d.z)), x = (float) -Math.toDegrees(Math.atan2(d.y, d.horizontalDistance()));
+        if (jeu == Jeu.COURT) {
+            // someone who runs does not look straight at him
+            y += 16 * sens;
+        }
+        float dy = Mth.wrapDegrees(y - p.getYRot());
+        p.setYRot(p.getYRot() + Mth.clamp(dy * 0.13F, -14, 14));
+        p.setXRot(Mth.clamp(p.getXRot() + Mth.clamp((x - p.getXRot()) * 0.11F, -8, 8), -88, 88));
+        p.yRotO = p.getYRot();
+        p.xRotO = p.getXRot();
+    }
+}

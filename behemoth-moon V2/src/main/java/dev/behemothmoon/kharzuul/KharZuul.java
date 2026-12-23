@@ -1095,8 +1095,8 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         for (BlockPos q : bati) {
             n += q.getY() >= niveau && q.distToCenterSqr(p.getX(), p.getY() + 1, p.getZ()) < 3.2 * 3.2 ? 1 : 0;
         }
-        return n >= 4 || level().clip(new ClipContext(getEyePosition(), p.getEyePosition(), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this)) instanceof net.minecraft.world.phys.BlockHitResult h
-                && h.getType() == HitResult.Type.BLOCK && bati.contains(h.getBlockPos());
+        var h = level().clip(new ClipContext(getEyePosition(), p.getEyePosition(), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
+        return n >= 4 || h.getType() == HitResult.Type.BLOCK && bati.contains(h.getBlockPos());
     }
 
     /** Blocks of ground behind him, up to ten. */

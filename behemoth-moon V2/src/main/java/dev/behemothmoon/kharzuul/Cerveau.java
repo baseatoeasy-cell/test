@@ -177,7 +177,7 @@ public final class Cerveau {
         return null;
     }
 
-    private boolean pret(Attaque a, int tick) {
+    public boolean pret(Attaque a, int tick) {
         return tick >= memoire.get(a).pret;
     }
 

@@ -201,6 +201,19 @@ public final class SkyShots {
 
     private static void plan(Minecraft mc) {
         MinecraftServer server = mc.getSingleplayerServer();
+        if (KharZuulFilm.OUI) {
+            keepScreen = true;
+            aiming = false;
+            STEPS.add(mc2 -> {
+                if (KharZuulFilm.tourner(mc2)) {
+                    index--;
+                    polling = true;
+                    return 1;
+                }
+                return 20;
+            });
+            return;
+        }
         // find the four lands, and a place above the trees in each; and some water in the vale
         server.executeBlocking(() -> {
             ServerLevel moon = server.getLevel(Behemoon.LEVEL);

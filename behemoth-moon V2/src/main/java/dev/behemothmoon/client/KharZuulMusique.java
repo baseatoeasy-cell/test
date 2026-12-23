@@ -55,6 +55,13 @@ public final class KharZuulMusique {
         return b.toString().trim();
     }
 
+    /** (for the film) each piece, and how loud it is. */
+    static java.util.Map<String, Float> volumes() {
+        java.util.Map<String, Float> m = new java.util.TreeMap<>();
+        PISTES.forEach(p -> m.merge(p.getLocation().getPath(), p.fort(), Math::max));
+        return m;
+    }
+
     @SubscribeEvent
     public static void tick(TickEvent.ClientTickEvent e) {
         if (e.phase != TickEvent.Phase.END) {
