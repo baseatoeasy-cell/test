@@ -2456,6 +2456,8 @@ public final class SkyShots {
             fallen236(server, x, y, z, clear);
         } else if (part.equals("q236e")) {
             stopover236(server, x, y, z, clear);
+        } else if (part.startsWith("q239")) {
+            lord239(server, x, y, z, clear, part);
         } else if (part.startsWith("q238")) {
             heirs238(server, x, y, z, clear, part);
         } else if (part.startsWith("q237")) {
@@ -3822,6 +3824,48 @@ public final class SkyShots {
             });
             return 2;
         });
+    }
+
+    // ------------------------------------------------------------------ v2.38.0
+
+    private static void lord239(MinecraftServer server, int x, int y, int z, Runnable clear, String part) {
+        if (part.startsWith("q239a")) { // what hangs on the body
+            String[][] bars = {{"legion_sword"}, {"korvath_hammer"}, {"khar_zuul_bow"}, {"thalven_claw"}, {"minecraft:iron_sword", "minecraft:bow", "minecraft:iron_axe"}, {"thalven_claw", "ysmera_grimoire", "ysmera_bracelet", "korvath_hammer", "khar_zuul_bow", "legion_sword"}};
+            STEPS.add(mc2 -> {
+                SurLeCorps.sonde = true;
+                mc2.options.hideGui = true;
+                server.executeBlocking(() -> {
+                    ServerPlayer p = sp(server);
+                    p.getAbilities().flying = false;
+                    p.onUpdateAbilities();
+                    dress238(p, "");
+                    look(server, new Vec3(x + 0.5, y, z + 0.5), new Vec3(x + 0.5, y + 1.4, z + 10.5));
+                });
+                return 10;
+            });
+            for (int i = 0; i < bars.length; i++) {
+                String[] bar = bars[i];
+                final int n = i;
+                camera238(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
+                STEPS.add(mc2 -> {
+                    server.executeBlocking(() -> {
+                        ServerPlayer p = sp(server);
+                        p.getInventory().clearContent();
+                        for (int k = 0; k < bar.length; k++) {
+                            p.getInventory().setItem(3 + k, bar[k].contains(":") ? new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(new net.minecraft.resources.ResourceLocation(bar[k]))) : it238(bar[k]));
+                        }
+                    });
+                    mc2.player.getInventory().selected = 0;
+                    return 24;
+                });
+                STEPS.add(mc2 -> shot(mc2, "scarlet_q239_porte_" + n + "_dos"));
+                if (n == 0 || n == bars.length - 1) {
+                    camera238(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
+                    STEPS.add(mc2 -> shot(mc2, "scarlet_q239_porte_" + n + "_face"));
+                }
+            }
+            camera238(net.minecraft.client.CameraType.FIRST_PERSON);
+        }
     }
 
     private static void heirs238(MinecraftServer server, int x, int y, int z, Runnable clear, String part) {

@@ -89,7 +89,11 @@ public final class HeritageRenderer extends BlockEntityWithoutLevelRenderer {
             return;
         }
         String id = r.modele().substring(6);
-        boolean hand = ctx.firstPerson() || ctx == ItemDisplayContext.THIRD_PERSON_LEFT_HAND || ctx == ItemDisplayContext.THIRD_PERSON_RIGHT_HAND;
+        boolean porte = SurLeCorps.porte(stack, ctx);
+        if (porte) {
+            SurLeCorps.noter(id, ctx, ps);
+        }
+        boolean hand = !porte && (ctx.firstPerson() || ctx == ItemDisplayContext.THIRD_PERSON_LEFT_HAND || ctx == ItemDisplayContext.THIRD_PERSON_RIGHT_HAND);
         LivingEntity who = hand ? HeritageClient.porteur(stack) : null;
         if (who != null && id.equals("korvath_hammer") && HeritageClient.marteauDehors(who)) {
             return; // (it is flying)
