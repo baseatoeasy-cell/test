@@ -48,6 +48,7 @@ public final class CinemaFilm {
     private static volatile boolean rolling;
     private static boolean seen;
     private static int idle;
+    private static long said;
     private static int images, after, ticks;
     private static double base;
     private static Timer timer;
@@ -309,7 +310,9 @@ public final class CinemaFilm {
                 log("reel " + reel);
             }
             if (studio && !(CinemaClient.active() && CinemaClient.playing())) {
-                if (++idle % 40 == 0) {
+                idle++;
+                if (System.currentTimeMillis() - said > 30_000L) {
+                    said = System.currentTimeMillis();
                     log("drawing the place, " + idle + " images, " + CinemaClient.describe());
                 }
             } else if (mc.level != null && !CinemaClient.waiting()) {
@@ -322,7 +325,8 @@ public final class CinemaFilm {
                     out.write(image);
                 }
                 images++;
-                if (images % (FPS * 2) == 0) {
+                if (images % (FPS * 2) == 0 || System.currentTimeMillis() - said > 30_000L) {
+                    said = System.currentTimeMillis();
                     log("image " + images + ", " + CinemaClient.describe() + ", " + mc.fpsString);
                 }
             }

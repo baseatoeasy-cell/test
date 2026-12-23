@@ -86,6 +86,18 @@ jobs:
         run: |
           export ALSOFT_DRIVERS=null
           export EXTRA_JVM="-Dbehemothmoon.skyshots.cinema=true -Dbehemothmoon.skyshots.cinemafps=${{ matrix.t.fps || fromJSON(needs.plan.outputs.c).fps }} -Dbehemothmoon.studio=true -Dbehemothmoon.studio.shots=${{ matrix.t.shots }} -Dbehemothmoon.studio.seed=${{ matrix.t.seed }} -Dbehemothmoon.studio.wait=${{ fromJSON(needs.plan.outputs.c).wait }}"
+          cat > /tmp/news.sh <<'NEWS'
+          D=/tmp/news; mkdir -p $D; cd $D; git init -q -b "studio-$1-direct"
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          while sleep 240; do
+            grep -E "SkyShots|Cinema|ERROR|Exception|Caused|at dev.behemothmoon" "$HOME/game/logs/latest.log" | cut -c1-300 | tail -400 > journal.txt
+            P=$(pgrep -f "java.*-Dbehemothmoon.skyshots" | tail -1); { jstack "$P" | grep -A14 '"Render thread\|"Server thread'; uptime; } > threads.txt 2>&1
+            cp "$HOME/game/screenshots"/cinema-*.mp4 . 2>/dev/null
+            git add -A; git commit -q --amend -m news 2>/dev/null || git commit -q -m news
+            git push -q -f "https://x-access-token:$2@github.com/${GITHUB_REPOSITORY}.git" "studio-$1-direct"
+          done
+          NEWS
+          bash /tmp/news.sh "${{ matrix.t.name }}" "${{ secrets.GITHUB_TOKEN }}" > /dev/null 2>&1 &
           bash "behemoth-moon V2/tools/ci/run_game.sh" studio "${{ fromJSON(needs.plan.outputs.c).res }}" 320
       - name: Publish
         if: always()
