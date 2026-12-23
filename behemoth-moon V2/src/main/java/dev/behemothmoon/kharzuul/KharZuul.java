@@ -502,6 +502,14 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
             float[] tete = species().fxAt(clip() + "@tete", clipLoops() ? 0 : (level().getGameTime() - clipStart()) / 20.0F * clipRate());
             trouHautO = trouHaut;
             trouHaut += ((tete == null ? getBbHeight() : tete[1]) + 5.2F + trouVue - trouHaut) * 0.16F;
+            if (adieu()) {
+                Vec3 a = auDepart(adieuDepuis(0)), b = auDepart(adieuDepuis(1));
+                setPos(b.x, b.y, b.z);
+                xo = xOld = a.x;
+                yo = yOld = a.y;
+                zo = zOld = a.z;
+                lerpSteps = 0;
+            }
             // eased by the client: the aura is born and dies, it is not switched
             auraVue += (entityData.get(AURA) / 100.0F - auraVue) * 0.07F;
             amortir();
@@ -780,8 +788,8 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
     public void setHealth(float v) {
         if (deroule != null && eveille && !tue && !level().isClientSide && v < getHealth()) {
             float bas = (float) (deroule.plancher() * getMaxHealth());
-            if (deroule.vie() == 1) {
-                bas = Math.max(bas, 1.0F);
+            if (deroule.vie() == 1 || enLAir()) {
+                bas = Math.max(bas, 1.0F); // (and he does not fall while he is in the air: he comes down first)
             }
             v = Math.max(v, Math.min(bas, getHealth()));
         }
@@ -2464,6 +2472,9 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
     @Override
     public AABB getBoundingBoxForCulling() {
         AABB b = super.getBoundingBoxForCulling();
+        if (adieu()) {
+            return b.inflate(30);
+        }
         b = clipLoops() ? b.inflate(4) : b.inflate(variant() == 0 ? 14 : 54);
         Vec3 s = trone() == 0 ? null : siege();
         return s == null ? b : b.minmax(new AABB(s.x - 7, s.y, s.z - 7, s.x + 7, s.y + 11, s.z + 7));
@@ -2491,7 +2502,6 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
             barre.setVisible(false);
             setInvisible(false);
             son("rugit", position(), 0.55F);
-            dire("fin");
             note("mort");
             trone(0);
             if (siege() != null) {
@@ -2501,6 +2511,147 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
                 dev.behemothmoon.block.VeilleBlock.fallen(level(), veille);
             }
             dev.behemothmoon.block.VeilleBlock.victory(this, "kharzuul_first_victory");
+        }
+    }
+
+    // ------------------------------------------------------------------ he is beaten: he does not die, he leaves
+
+    public static final String ADIEU = PRE + "adieu";
+    /** The door behind him: how far, when it opens, when it closes (seconds of the clip); his words: when, how long. */
+    public static final double PORTE = 12.0, OUVRE = 6.3, FERME = 29.0;
+    public static final double[][] MOTS = {{2.3, 3.2}, {8.3, 3.0}, {11.7, 3.7}, {22.3, 3.2}};
+    private static final double[] PAS = {6.65, 7.45, 16.22, 16.84, 17.62, 18.36, 19.32, 20.20, 21.18, 26.36, 27.36, 28.24};
+
+    public boolean adieu() {
+        return variant() == 2 && clip().equals(ADIEU);
+    }
+
+    /** Client and server: seconds since his last fall. */
+    public double adieuDepuis(float partial) {
+        return ((int) level().getGameTime() - clipStart() + partial) / 20.0;
+    }
+
+    /** Where he stood when he was beaten. */
+    public Vec3 adieuOu() {
+        return new Vec3(entityData.get(VISEE));
+    }
+
+    /** The middle of the door's threshold. */
+    public Vec3 porte() {
+        return adieuOu().subtract(Vec3.directionFromRotation(0, yBodyRot).scale(PORTE));
+    }
+
+    private Vec3 auDepart(double t) {
+        float[] q = species().rootAt(ADIEU, (float) Mth.clamp(t, 0, species().duration(ADIEU)));
+        double r = Math.toRadians(yBodyRot), c = Math.cos(r), n = Math.sin(r);
+        return q == null ? adieuOu() : adieuOu().add(q[0] * c - q[2] * n, 0, q[0] * n + q[2] * c);
+    }
+
+    /** He faces the one who has beaten him, with solid ground behind him for the door: he turns as little as he can to find it. */
+    private void seRendre(ServerLevel w) {
+        LivingEntity k = getKillCredit() != null ? getKillCredit() : getTarget();
+        float vers = k == null ? getYRot() : yawTo(k.position()), y = vers;
+        double sol = Effets.sol(w, getX(), getZ(), getY());
+        Vec3 ici = new Vec3(getX(), Math.abs(sol - getY()) < 40 ? sol : getY(), getZ());
+        int mieux = -1;
+        for (int e : new int[]{0, 25, -25, 50, -50, 75, -75, 100, -100, 130, -130, 160, -160}) {
+            int bon = 0;
+            for (double d : new double[]{3, 6, 9, 12, 15, 18}) {
+                for (int c = -1; c <= 1; c++) {
+                    Vec3 f = Vec3.directionFromRotation(0, vers + e), q = ici.subtract(f.scale(d)).add(f.z * 3 * c, 0, -f.x * 3 * c);
+                    double h = Effets.sol(w, q.x, q.z, ici.y);
+                    bon += Math.abs(h - ici.y) < 1.2 && !w.getBlockState(BlockPos.containing(q.x, h - 0.5, q.z)).isAir() ? 1 : 0;
+                }
+            }
+            if (bon > mieux) {
+                mieux = bon;
+                y = vers + e;
+            }
+            if (bon == 18) {
+                break;
+            }
+        }
+        cap = Mth.wrapDegrees(y);
+        action = null;
+        scene = "";
+        entityData.set(AURA, 0);
+        entityData.set(RYTHME, 1.0F);
+        entityData.set(VISEE, ici.toVector3f());
+        setPos(ici.x, ici.y, ici.z);
+        setYRot(cap);
+        yBodyRot = cap;
+        yHeadRot = cap;
+        play(ADIEU, false);
+        note("adieu, sol derriere lui " + mieux + "/18");
+    }
+
+    @Override
+    protected void tickDeath() {
+        if (variant() != 2) {
+            super.tickDeath();
+            return;
+        }
+        deathTime++;
+        setNoGravity(true);
+        setDeltaMovement(Vec3.ZERO);
+        hurtTime = 0;
+        if (!(level() instanceof ServerLevel w)) {
+            return;
+        }
+        if (!clip().equals(ADIEU)) {
+            seRendre(w);
+        }
+        double t = adieuDepuis(0), av = t - 0.05;
+        Vec3 q = auDepart(t);
+        setPos(q.x, q.y, q.z);
+        setYRot(cap = yBodyRot);
+        yHeadRot = cap;
+        Vec3 f = Vec3.directionFromRotation(0, cap), porte = porte();
+        if (passe(av, t, 0.10)) {
+            son("bride", q.add(0, 11, 0), 0.6F);
+            Effets.part(w, Effets.ROUGE, point("coeur", t), 70, 0.9, 0.3);
+        }
+        if (passe(av, t, 0.95)) {
+            Vec3 g = q.add(f.z * -2.4, 0, f.x * 2.4);
+            son("poing", g, 0.75F);
+            Effets.eclats(w, Effets.auSol(w, g), 1.6);
+        }
+        for (double b = 1.6; b < 25; b += 1.35) {
+            if (passe(av, t, b)) {
+                son("coeur", q.add(0, 9, 0), 0.7F);
+            }
+        }
+        for (double[] m : MOTS) {
+            if (passe(av, t, m[0])) {
+                son("voix", q.add(0, 14, 0), 0.68F);
+            }
+        }
+        for (double p : PAS) {
+            if (passe(av, t, p)) {
+                son("pas", q, 0.72F);
+                Effets.part(w, ParticleTypes.CAMPFIRE_COSY_SMOKE, q.add(0, 0.3, 0), 5, 1.2, 0.01);
+            }
+        }
+        if (passe(av, t, OUVRE)) {
+            son("porte", porte.add(0, 8, 0), 1.0F);
+        }
+        if (t > OUVRE + 0.6 && t < FERME && tickCount % 3 == 0) {
+            // what lies around goes to it
+            double a = random.nextDouble() * Math.PI * 2, d = 5 + random.nextDouble() * 8;
+            Effets.part(w, Effets.BRAISE, porte.add(f.z * Math.cos(a) * d, 0.6 + random.nextDouble() * 14, -f.x * Math.cos(a) * d).add(f.scale(random.nextDouble() * 5)), 2, 0.4, 0.05);
+        }
+        if (passe(av, t, FERME)) {
+            son("porte_ferme", porte.add(0, 8, 0), 1.0F);
+        }
+        if (passe(av, t, FERME + 0.85)) {
+            Vec3 c = porte.add(0, 8.4, 0);
+            Effets.part(w, ParticleTypes.FLASH, c, 1, 0, 0);
+            Effets.part(w, Effets.ROUGE, c, 120, 1.2, 0.5);
+            Effets.part(w, Effets.CENDRE, c, 60, 2.4, 0.05);
+        }
+        if (t >= species().duration(ADIEU) && !isRemoved()) {
+            note("il est parti");
+            remove(RemovalReason.KILLED);
         }
     }
 

@@ -43,7 +43,7 @@ public final class Essai {
     private static final Map<String, Integer> COMPTE = new TreeMap<>();
     private static KharZuul roi;
     private static ServerPlayer a, b;
-    private static int t = -200, fini = -1, dernier = 0, pire = 0;
+    private static int t = -200, fini = -1, dernier = 0, pire = 0, chute = -1;
     private static double rapide;
     private static String derniereAttaque = "";
     private static int doublons;
@@ -259,6 +259,10 @@ public final class Essai {
     }
 
     private static void combat(ServerLevel w) {
+        if (chute >= 0) {
+            partir(w);
+            return;
+        }
         String profil = PROFILS[t / 500 % PROFILS.length];
         Vec3 avant = roi.position();
         if (roi.variant() == 2 && !KharZuul.ESSAI.contains(b)) {
@@ -309,11 +313,31 @@ public final class Essai {
             fini = t;
         }
         if (!roi.isAlive()) {
-            ecrire("il est vaincu");
-            fini = t;
+            ecrire("il est vaincu en " + String.format("%.1f %.1f %.1f", roi.getX(), roi.getY(), roi.getZ()));
+            chute = t;
         }
         if (t > 20 * 60 * 14) {
             ecrire("temps ecoule");
+            fini = t;
+        }
+    }
+
+    /** He is beaten: his last words, the door, and nobody left. */
+    private static void partir(ServerLevel w) {
+        int u = t - chute;
+        if (u % 60 == 2 && !roi.isRemoved()) {
+            Vec3 p = roi.porte();
+            ecrire(String.format("adieu %.1f s : clip %s, en (%.1f %.1f %.1f), porte (%.1f %.1f %.1f), a %.1f blocs d'elle, tourne vers le joueur a %.0f degres", roi.adieuDepuis(0), roi.clip(), roi.getX(), roi.getY(), roi.getZ(), p.x, p.y, p.z, roi.position().distanceTo(p),
+                    Math.abs(net.minecraft.util.Mth.wrapDegrees(roi.yBodyRot - Math.toDegrees(Math.atan2(-(a.getX() - roi.adieuOu().x), a.getZ() - roi.adieuOu().z))))));
+        }
+        if (u == 200) {
+            float v = roi.getHealth();
+            boolean touche = roi.hurt(w.damageSources().playerAttack(a), 50);
+            ecrire("on le frappe pendant qu'il parle : touche " + touche + ", vie " + v + " -> " + roi.getHealth());
+        }
+        if (roi.isRemoved() || u > 900) {
+            ecrire((roi.isRemoved() ? "il a franchi sa porte" : "ERREUR il est encore la") + " apres " + u / 20.0 + " s, creatures a lui encore la : "
+                    + w.getEntitiesOfClass(LivingEntity.class, new AABB(-R, Y - 5, -R, R, Y + 60, R), x -> x.isAlive() && x.getPersistentData().hasUUID(KharZuul.LIEN)).size());
             fini = t;
         }
     }

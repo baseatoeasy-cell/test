@@ -8180,6 +8180,57 @@ public final class SkyShots {
                 return 10;
             });
         }
+        kharzuulAdieu(mc, server, c);
+    }
+
+    /** He is beaten: the knee, his words, the hole that becomes a door, his last look, and the door that closes. */
+    private static void kharzuulAdieu(Minecraft mc, MinecraftServer server, Vec3 c) {
+        STEPS.add(mc2 -> {
+            yaw = 0.0F;
+            pitch = -20.0F;
+            aiming = true;
+            return teleport(mc2, c.add(0, 0.1, -20)) ? 14 : 1;
+        });
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                zuul.moveTo(c.x, c.y, c.z, 180, 0);
+                zuul.yBodyRot = 180;
+                zuul.sauter(2, 3);
+                zuul.provoquer(sp(server));
+                zuul.hurt(zuul.damageSources().genericKill(), Float.MAX_VALUE);
+            });
+            return 4;
+        });
+        // seconds, x, y, z of the eye, yaw, pitch, with his words on screen
+        double[][] vues = {{3.6, 0, 0.1, -20, 0, -18, 1}, {7.0, 0, 0.1, -20, 0, -24, 0}, {8.05, 0, 0.1, -20, 0, -20, 0}, {9.9, 0, 0.1, -20, 0, -20, 1}, {14.6, 0, 0.1, -20, 0, -20, 1}, {17.0, -13, 0.1, -15, -34, -18, 0}, {20.0, -13, 0.1, -15, -34, -18, 0}, {24.0, 0, 0.1, -12, 0, -18, 1},
+                {26.9, -15, 0.1, -3, -48, -18, 0}, {27.7, -15, 0.1, -3, -48, -18, 0}, {28.6, -15, 0.1, -3, -48, -18, 0}, {29.4, 0, 0.1, -12, 0, -14, 0}, {30.0, 0, 0.1, -12, 0, -14, 0}};
+        for (double[] q : vues) {
+            STEPS.add(mc2 -> {
+                yaw = (float) q[4];
+                pitch = (float) q[5];
+                server.executeBlocking(() -> sp(server).connection.teleport(c.x + q[1], c.y + q[2], c.z + q[3], (float) q[4], (float) q[5]));
+                return 1;
+            });
+            STEPS.add(mc2 -> {
+                var k = zuulClient(mc2);
+                if (k != null && k.adieuDepuis(0) < q[0]) {
+                    index--; // (not yet: the same step again)
+                    polling = true;
+                    mc2.options.hideGui = q[6] < 0.5;
+                    return 1;
+                }
+                log("adieu: " + (k == null ? "ABSENT" : k.clip() + " a " + k.adieuDepuis(0) + " en " + k.position() + " porte " + k.porte() + " cap " + k.yBodyRot));
+                return shot(mc2, "kz_adieu_" + Math.round(q[0] * 100));
+            });
+        }
+        STEPS.add(mc2 -> {
+            mc2.options.hideGui = true;
+            return 60;
+        });
+        STEPS.add(mc2 -> {
+            log("adieu: apres la porte, " + (zuulClient(mc2) == null ? "plus personne" : "ENCORE LA"));
+            return 1;
+        });
     }
 
     // ------------------------------------------------------------------ v2.17.0: the bestiary's creatures (GLB pipeline)

@@ -1,0 +1,152 @@
+package dev.behemothmoon.client.fx;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.math.Axis;
+import dev.behemothmoon.creature.BehemoonCreature;
+import dev.behemothmoon.kharzuul.KharZuul;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
+import net.minecraft.world.phys.Vec3;
+import org.joml.Matrix3f;
+import org.joml.Matrix4f;
+
+/** The black hole of the beaten god: it trembles, it comes down behind him, it opens into a red door; he goes in, it closes. */
+public final class AdieuFx {
+
+    private static final ResourceLocation PLAIN = new ResourceLocation("behemothmoon", "textures/entity/glb_plain.png");
+    private static final ResourceLocation DISQUE = new ResourceLocation("behemothmoon", "textures/entity/khar_zuul_disque.png");
+    /** Half width, half height, height of the middle of the door (blocks). */
+    private static final float L = 6.8F, H = 9.2F, Y = 8.5F;
+    private static final float OUVRE = (float) KharZuul.OUVRE, FERME = (float) KharZuul.FERME;
+
+    private AdieuFx() {
+    }
+
+    private static float doux(float x) {
+        x = Mth.clamp(x, 0, 1);
+        return x * x * x * (x * (x * 6 - 15) + 10);
+    }
+
+    /** Where the door cuts him, in the model's own depth. */
+    public static float coupe(BehemoonCreature e, float partial) {
+        if (!(e instanceof KharZuul k) || !k.adieu() || k.adieuDepuis(partial) < OUVRE + 1.3F) {
+            return -1.0E9F;
+        }
+        Vec3 d = k.porte().subtract(k.getPosition(partial));
+        Vec3 f = Vec3.directionFromRotation(0, k.yBodyRot);
+        return (float) (d.x * f.x + d.z * f.z);
+    }
+
+    public static void dessiner(KharZuul k, PoseStack ps, MultiBufferSource buffers, float partial) {
+        float t = (float) k.adieuDepuis(partial);
+        // from the ball above him to the door behind him
+        float va = doux((t - OUVRE) / 1.05F), ouvre = doux((t - OUVRE - 0.75F) / 1.0F), fermeL = 1 - doux((t - FERME) / 0.62F), fermeH = 1 - doux((t - FERME - 0.38F) / 0.5F);
+        if (t > FERME + 0.95F) {
+            eclat(k, ps, buffers, partial, t - FERME - 0.85F);
+            return;
+        }
+        float tremble = t < OUVRE ? 1 + 0.05F * Mth.sin(t * 23) * Math.min(1, t) - 0.30F * doux(t / 5.5F) : 0.70F, boule = 5.2F * tremble;
+        Vec3 haut = new Vec3(0, k.trouHaut(partial), 0), porte = k.porte().subtract(k.getPosition(partial)).add(0, Y, 0);
+        Vec3 c = haut.lerp(porte, va).add(0, 5.0 * Mth.sin(Mth.PI * va), 0);
+        float a = Mth.lerp(ouvre, boule * (1 - 0.35F * va), L) * Math.max(0.012F, fermeL), b = Mth.lerp(ouvre, boule * (1 - 0.35F * va), H) * Math.max(0.012F, fermeH), ep = Mth.lerp(doux((t - OUVRE - 0.5F) / 0.9F), boule, 0.05F);
+        ps.pushPose();
+        ps.translate(c.x, c.y, c.z);
+        ps.mulPose(Axis.YP.rotationDegrees(-k.yBodyRot));
+        noir(ps, buffers, a, b, Math.min(ep, Math.max(a, 0.05F)));
+        VertexConsumer vif = buffers.getBuffer(RenderType.energySwirl(PLAIN, 0, 0));
+        float bat = 0.85F + 0.15F * Mth.sin(t * 5.2F) + 0.35F * Mth.clamp(1 - Math.abs(t - OUVRE - 1.7F) / 0.35F, 0, 1);
+        // the rim, on both sides
+        for (float z : new float[]{0.10F + ep, -0.10F - ep}) {
+            if (ouvre < 0.02F) {
+                break;
+            }
+            ps.pushPose();
+            ps.translate(0, 0, ouvre > 0.98F ? Math.copySign(0.12F, z) : z);
+            ps.scale(a, b, 1);
+            KharZuulFx.anneau(ps, vif, 0.975F, 1.035F, 0, 1.0F * bat, 0.62F * bat, 0.36F * bat, false);
+            KharZuulFx.anneau(ps, vif, 1.035F, 1.13F, 0, 0.85F * bat * ouvre, 0.13F * bat * ouvre, 0.07F * bat * ouvre, false);
+            // what turns inside, dark red, slower towards the middle
+            for (int i = 0; i < 3; i++) {
+                float r0 = 0.10F + 0.28F * i, l = (0.24F + 0.16F * i) * ouvre;
+                VertexConsumer d = buffers.getBuffer(RenderType.energySwirl(DISQUE, 0, (t * (0.05F + 0.05F * i) * (z > 0 ? 1 : -1)) % 1.0F));
+                spirale(ps, d, r0, r0 + 0.36F, 1.0F * l, 0.10F * l, 0.09F * l, 0.35F * i + t * 0.12F);
+            }
+            VertexConsumer d = buffers.getBuffer(RenderType.energySwirl(DISQUE, 0, (-t * 0.11F) % 1.0F));
+            spirale(ps, d, 1.02F, 1.46F, 0.95F * ouvre, 0.30F * ouvre, 0.20F * ouvre, t * 0.07F);
+            ps.popPose();
+        }
+        if (ouvre < 0.98F) {
+            // while it is still a ball, its ring of light faces whoever looks
+            ps.pushPose();
+            ps.mulPose(Axis.YP.rotationDegrees(k.yBodyRot));
+            ps.mulPose(Minecraft.getInstance().getEntityRenderDispatcher().cameraOrientation());
+            float r = Math.max(a, b), l = 1 - ouvre;
+            KharZuulFx.anneau(ps, vif, r, r * 1.07F, 0, l, 0.70F * l, 0.42F * l, false);
+            KharZuulFx.anneau(ps, vif, r * 1.07F, r * 1.30F, 0, 0.60F * l, 0.14F * l, 0.06F * l, false);
+            ps.popPose();
+        }
+        ps.popPose();
+        // the light it draws from everything around
+        if (ouvre > 0.3F && fermeL > 0.05F) {
+            Vec3 f = Vec3.directionFromRotation(0, k.yBodyRot), x = new Vec3(f.z, 0, -f.x), vue = KharZuulFx.oeil(k, partial);
+            for (int i = 0; i < 40; i++) {
+                float per = 1.1F + 1.3F * KharZuulFx.alea(i, 41), v = t / per + KharZuulFx.alea(i, 42);
+                int tour = (int) v;
+                float u = v - tour, an = 6.2832F * KharZuulFx.alea(i + 53 * tour, 43), loin = 1.15F + 1.5F * KharZuulFx.alea(i + 17 * tour, 44);
+                float r = Mth.lerp(u * u, loin, 0.96F), e = Mth.sin(Mth.PI * u) * ouvre * fermeL, dz = 5.5F * (1 - u) * (KharZuulFx.alea(i + 29 * tour, 45) - 0.25F);
+                Vec3 p = c.add(x.scale(Math.cos(an) * L * r)).add(0, Math.sin(an) * H * r, 0).add(f.scale(dz)), q = c.add(x.scale(Math.cos(an - 0.10F) * L * (r + 0.13F))).add(0, Math.sin(an - 0.10F) * H * (r + 0.13F), 0).add(f.scale(dz * 1.15F));
+                if (p.y > 0.1) {
+                    KharZuulFx.trait(ps, vif, q, p, vue, 0.06F, 1.0F * e, 0.30F * e, 0.14F * e);
+                }
+            }
+        }
+    }
+
+    private static void noir(PoseStack ps, MultiBufferSource buffers, float a, float b, float c) {
+        VertexConsumer out = buffers.getBuffer(RenderType.entityCutoutNoCull(PLAIN));
+        Matrix4f m = ps.last().pose();
+        Matrix3f n = ps.last().normal();
+        for (int i = 0; i < 14; i++) {
+            for (int j = 0; j < 32; j++) {
+                for (int q = 0; q < 4; q++) {
+                    double u = Math.PI * (i + (q == 1 || q == 2 ? 1 : 0)) / 14 - Math.PI / 2, v = 2 * Math.PI * (j + (q >= 2 ? 1 : 0)) / 32;
+                    KharZuulFx.sommet(out, m, n, (float) (Math.cos(u) * Math.cos(v) * a), (float) (Math.cos(u) * Math.sin(v) * b), (float) (Math.sin(u) * c), 0.02F, 0, 0.004F, 0.5F, 0.5F);
+                }
+            }
+        }
+    }
+
+    private static void spirale(PoseStack ps, VertexConsumer out, float a, float b, float r, float g, float bl, float tourne) {
+        Matrix4f m = ps.last().pose();
+        Matrix3f n = ps.last().normal();
+        for (int i = 0; i < 40; i++) {
+            for (int c = 0; c < 4; c++) {
+                boolean loin = c == 1 || c == 2;
+                int j = i + (c >= 2 ? 1 : 0);
+                double an = 2 * Math.PI * j / 40 + tourne + (loin ? 0 : 0.5);
+                float q = loin ? b : a;
+                KharZuulFx.sommet(out, m, n, (float) Math.cos(an) * q, (float) Math.sin(an) * q, 0, r, g, bl, loin ? 0.98F : 0.02F, 2.0F * j / 40);
+            }
+        }
+    }
+
+    /** It closes: a blade of light, then a ring, then nothing. */
+    private static void eclat(KharZuul k, PoseStack ps, MultiBufferSource buffers, float partial, float d) {
+        if (d < 0 || d > 0.7F) {
+            return;
+        }
+        float l = (1 - d / 0.7F) * (1 - d / 0.7F);
+        Vec3 c = k.porte().subtract(k.getPosition(partial)).add(0, Y, 0);
+        VertexConsumer vif = buffers.getBuffer(RenderType.energySwirl(PLAIN, 0, 0));
+        ps.pushPose();
+        ps.translate(c.x, c.y, c.z);
+        ps.mulPose(Minecraft.getInstance().getEntityRenderDispatcher().cameraOrientation());
+        KharZuulFx.anneau(ps, vif, 0, 1.6F * (1 - d / 0.7F), 0, l, 0.72F * l, 0.50F * l, false);
+        KharZuulFx.anneau(ps, vif, 16 * d, 16 * d + 0.8F * l + 0.05F, 0, l, 0.24F * l, 0.12F * l, false);
+        ps.popPose();
+    }
+}

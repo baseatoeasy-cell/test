@@ -201,7 +201,7 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
             light = 0;
         }
         poseStack.scale(growK, growK, growK);
-        int overlay = entity instanceof dev.behemothmoon.creature.OmbreDuBras ? net.minecraft.client.renderer.texture.OverlayTexture.pack(0.0F, true) : entity instanceof dev.behemothmoon.creature.Thalven && entity.deathTime > 0 ? net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY : LivingEntityRenderer.getOverlayCoords(entity, 0.0F);
+        int overlay = entity instanceof dev.behemothmoon.creature.OmbreDuBras ? net.minecraft.client.renderer.texture.OverlayTexture.pack(0.0F, true) : (entity instanceof dev.behemothmoon.creature.Thalven || entity instanceof dev.behemothmoon.kharzuul.KharZuul) && entity.deathTime > 0 ? net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY : LivingEntityRenderer.getOverlayCoords(entity, 0.0F);
         // v2.25.1 - parts hidden by the creature's state (the Gecko's dropped tail)
         java.util.Set<String> hidden = java.util.Collections.emptySet();
         if (species.behavior.has("hide") && entity.state() != 0) {
@@ -214,9 +214,11 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
         }
         cendre = (entity.state() & dev.behemothmoon.kharzuul.KharZuul.CENDRE) != 0;
         lueur = dev.behemothmoon.client.fx.TroneFx.lueur(entity);
+        coupe = dev.behemothmoon.client.fx.AdieuFx.coupe(entity, partialTick);
         draw(model, pose, poseStack, buffers, light, overlay, hidden);
         cendre = false;
         lueur = 1.0F;
+        coupe = -1.0E9F;
         dev.behemothmoon.client.fx.TroneFx.pierre(entity, model, pose, poseStack, buffers, light);
         dev.behemothmoon.client.fx.KharZuulFx.corps(entity, model, pose, poseStack, buffers, partialTick);
         if (entity instanceof dev.behemothmoon.ysmera.Ysmera y && y.cocoon()) {
@@ -319,6 +321,8 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
     private static boolean cendre;
     /** How bright what glows in him is (he is stone on his throne). */
     private static float lueur = 1.0F;
+    /** What is further back than this (the model's own depth) has gone through the door: it is laid flat on it, unseen. */
+    private static float coupe = -1.0E9F;
 
     private static final ResourceLocation PLAIN = new ResourceLocation("behemothmoon", "textures/entity/glb_plain.png");
 
@@ -398,11 +402,14 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
         int[] idx = prim.indices;
         float[] uv = prim.uvs;
         for (int t = 0; t + 2 < idx.length; t += 3) {
+            if (coupe > -1.0E8F && pos[idx[t] * 3 + 2] < coupe && pos[idx[t + 1] * 3 + 2] < coupe && pos[idx[t + 2] * 3 + 2] < coupe) {
+                continue;
+            }
             for (int c = 0; c < 4; c++) {
                 int v = idx[t + Math.min(c, 2)];
                 float x = pos[v * 3];
                 float y = pos[v * 3 + 1];
-                float z = pos[v * 3 + 2];
+                float z = Math.max(coupe, pos[v * 3 + 2]);
                 float px = m.m00() * x + m.m10() * y + m.m20() * z + m.m30();
                 float py = m.m01() * x + m.m11() * y + m.m21() * z + m.m31();
                 float pz = m.m02() * x + m.m12() * y + m.m22() * z + m.m32();

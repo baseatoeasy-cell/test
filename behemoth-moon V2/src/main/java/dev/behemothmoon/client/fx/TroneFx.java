@@ -232,7 +232,7 @@ public final class TroneFx {
         float veut = 0;
         Vec3 c = e.getCamera().getPosition();
         for (var x : l.entitiesForRendering()) {
-            if (x instanceof KharZuul k && x.position().distanceToSqr(c) < 80 * 80 && k.clip().startsWith(KharZuul.PRE + "trone_leve")) {
+            if (x instanceof KharZuul k && x.position().distanceToSqr(c) < 80 * 80 && (k.clip().startsWith(KharZuul.PRE + "trone_leve") || k.adieu() && k.adieuDepuis(0) > KharZuul.OUVRE && k.adieuDepuis(0) < KharZuul.FERME + 0.6)) {
                 veut = 1;
             }
         }

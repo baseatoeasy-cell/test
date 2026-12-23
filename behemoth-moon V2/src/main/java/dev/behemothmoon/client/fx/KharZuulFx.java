@@ -117,6 +117,10 @@ public final class KharZuulFx {
 
     /** In the entity's frame (no rotation): the hole, on the very vertical of his feet. */
     public static void ciel(BehemoonCreature e, PoseStack ps, MultiBufferSource buffers, float partial) {
+        if (e instanceof KharZuul z && z.adieu()) {
+            AdieuFx.dessiner(z, ps, buffers, partial);
+            return;
+        }
         if (!(e instanceof KharZuul k) || e.deathTime > 0) {
             return;
         }
@@ -276,7 +280,7 @@ public final class KharZuulFx {
         }
     }
 
-    private static void sommet(VertexConsumer out, Matrix4f m, Matrix3f n, float x, float y, float z, float r, float g, float b, float u, float v) {
+    static void sommet(VertexConsumer out, Matrix4f m, Matrix3f n, float x, float y, float z, float r, float g, float b, float u, float v) {
         out.vertex(m, x, y, z).color(r, g, b, 1.0F).uv(u, v).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(LightTexture.FULL_BRIGHT).normal(n, 0, 1, 0).endVertex();
     }
 }
