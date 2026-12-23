@@ -1,0 +1,8 @@
+5.517 minecraft:block.note_block.chime MASTER
+5.517 minecraft:block.amethyst_block.chime MASTER
+5.967 minecraft:block.note_block.chime MASTER
+6.417 minecraft:block.note_block.chime MASTER
+7.017 minecraft:block.note_block.chime MASTER
+7.817 minecraft:block.note_block.chime MASTER
+10.000 minecraft:entity.player.levelup PLAYERS
+10.000 behemothmoon:epic_unlock MASTER
