@@ -119,6 +119,7 @@ public final class Commandes {
     /** The stone lit again, and no fight going on: he is on his throne as on the first day. */
     private static void trone(ServerLevel w, ServerPlayer p, BlockPos la, BlockState b) {
         for (KharZuul k : w.getEntitiesOfClass(KharZuul.class, new AABB(la).inflate(120))) {
+            k.congedier();
             k.discard();
         }
         w.removeBlock(la, false);
@@ -147,8 +148,7 @@ public final class Commandes {
         if (k == null) {
             return dire(s, "absent", false);
         }
-        k.sauter(n > 3 ? 2 : 1, n > 3 ? n - 3 : n);
-        k.provoquer(p);
+        k.aller(p, n);
         return dire(s, "phase", true, n);
     }
 
@@ -158,8 +158,7 @@ public final class Commandes {
         if (k == null) {
             return dire(s, "absent", false);
         }
-        k.sauter(2, 3);
-        k.provoquer(p);
+        k.aller(p, 6);
         k.hurt(k.damageSources().genericKill(), Float.MAX_VALUE);
         return dire(s, "vaincu", true);
     }

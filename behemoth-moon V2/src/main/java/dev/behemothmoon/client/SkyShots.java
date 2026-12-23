@@ -8439,7 +8439,7 @@ public final class SkyShots {
                     mc2.options.hideGui = q[6] < 0.5;
                     return 1;
                 }
-                log("adieu: musique " + KharZuulMusique.courante() + " " + (k == null ? "ABSENT" : k.clip() + " a " + k.adieuDepuis(0) + " en " + k.position() + " porte " + k.porte() + " cap " + k.yBodyRot));
+                log("adieu: musique [" + KharZuulMusique.joue() + "] " + (k == null ? "ABSENT" : k.clip() + " a " + k.adieuDepuis(0) + " en " + k.position() + " porte " + k.porte() + " cap " + k.yBodyRot));
                 return shot(mc2, "kz_adieu_" + Math.round(q[0] * 100));
             });
         }
@@ -8448,7 +8448,7 @@ public final class SkyShots {
             return 60;
         });
         STEPS.add(mc2 -> {
-            log("adieu: apres la porte, " + (zuulClient(mc2) == null ? "plus personne" : "ENCORE LA") + ", musique [" + KharZuulMusique.courante() + "]");
+            log("adieu: apres la porte, " + (zuulClient(mc2) == null ? "plus personne" : "ENCORE LA") + ", musique [" + KharZuulMusique.joue() + "]");
             return 1;
         });
         kharzuulStatue(mc, server, c);
@@ -8539,7 +8539,7 @@ public final class SkyShots {
                     pitch = (float) -Math.toDegrees(Math.atan2(d.y, Math.hypot(d.x, d.z)));
                     server.executeBlocking(() -> sp(server).connection.teleport(sp(server).getX(), sp(server).getY(), sp(server).getZ(), yaw, pitch));
                 }
-                log("essai " + o[0] + ": " + (k == null ? "ABSENT" : k.etat() + " clip " + k.clip() + " assis " + k.assis() + " a " + String.format("%.1f", k.distanceTo(mc2.player)) + " blocs") + ", musique [" + KharZuulMusique.courante() + "]");
+                log("essai " + o[0] + ": " + (k == null ? "ABSENT" : k.etat() + " clip " + k.clip() + " assis " + k.assis() + " a " + String.format("%.1f", k.distanceTo(mc2.player)) + " blocs") + ", musique [" + KharZuulMusique.joue() + "]");
                 return 6;
             });
             STEPS.add(mc2 -> shot(mc2, "kz_" + o[1]));

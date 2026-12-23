@@ -46,6 +46,15 @@ public final class KharZuulMusique {
         return voulue;
     }
 
+    /** (for the automatic pictures) what the sound engine is really playing. */
+    static String joue() {
+        StringBuilder b = new StringBuilder();
+        for (Piste p : PISTES) {
+            b.append(p.getLocation().getPath()).append(Minecraft.getInstance().getSoundManager().isActive(p) ? " joue " : " NE JOUE PAS ").append(String.format("%.2f ", p.fort()));
+        }
+        return b.toString().trim();
+    }
+
     @SubscribeEvent
     public static void tick(TickEvent.ClientTickEvent e) {
         if (e.phase != TickEvent.Phase.END) {

@@ -119,6 +119,7 @@ jobs:
       - name: Pictures of the boss in the real game
         run: |
           export EXTRA_JVM=-Dbehemothmoon.skyshots.kharzuul=true
+          export ALSOFT_DRIVERS=null # (a silent sound card: the sound engine runs for real)
           bash "behemoth-moon V2/tools/ci/run_game.sh" plain 1280x720 25
       - name: Publish on "builds-khar-zuul-vues"
         if: always()
@@ -132,7 +133,7 @@ jobs:
               Image.open(f).convert("RGB").save("/tmp/out/" + os.path.basename(f)[:-4] + ".jpg", quality=88)
           PY
           cp "$G"/screenshots/*.txt /tmp/out/ 2>/dev/null || true
-          [ -f plain-latest.log ] && grep -E "SkyShots|CHAT|ERROR|Exception|Caused|at dev.behemothmoon" plain-latest.log | head -600 > /tmp/out/journal.txt
+          [ -f plain-latest.log ] && grep -E "SkyShots|CHAT|khar_zuul|Sound|ERROR|Exception|Caused|at dev.behemothmoon" plain-latest.log | head -600 > /tmp/out/journal.txt
           cd /tmp/out
           git init -q -b builds-khar-zuul-vues
           git config user.name "github-actions"

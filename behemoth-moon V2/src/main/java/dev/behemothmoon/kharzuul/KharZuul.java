@@ -699,6 +699,23 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         abandonner();
     }
 
+    /** (the test command) straight to one of his six phases, with nothing left of the one before. */
+    void aller(Player p, int n) {
+        boolean attend = trone() != 0 || !eveille;
+        congedier();
+        action = null;
+        scene = "";
+        effets.clear();
+        setInvisible(false);
+        setNoGravity(false);
+        sauter(n > 3 ? 2 : 1, n > 3 ? n - 3 : n);
+        if (attend) {
+            provoquer(p);
+        } else {
+            setTarget(p);
+        }
+    }
+
     /** No one left for ten seconds: he goes back to what he was, whole. */
     private void abandonner() {
         note("abandon");
@@ -2440,7 +2457,7 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         l.clear();
     }
 
-    private void congedier() {
+    void congedier() {
         if (level() instanceof ServerLevel w) {
             rappeler(w, morts);
             rappeler(w, ombres);
