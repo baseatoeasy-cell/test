@@ -118,7 +118,7 @@ public final class SkyShots {
                 mc.createWorldOpenFlows().createFreshLevel("skyshots_" + TAG,
                         new LevelSettings("skyshots_" + TAG, GameType.CREATIVE, false, Difficulty.PEACEFUL, true, new GameRules(),
                                 WorldDataConfiguration.DEFAULT),
-                        new WorldOptions(424242L, false, false), WorldPresets::createNormalWorldDimensions);
+                        new WorldOptions(Long.getLong("behemothmoon.studio.seed", 424242L), false, false), WorldPresets::createNormalWorldDimensions);
             }
             case 2 -> {
                 if (mc.level != null && mc.player != null) {

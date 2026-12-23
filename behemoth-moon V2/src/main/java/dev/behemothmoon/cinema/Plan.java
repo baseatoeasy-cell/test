@@ -31,6 +31,11 @@ public final class Plan {
     public float hourSpeed = 20.0F;
     /** The camera turns to the most beautiful part of the night sky (found by the client, which knows the moons). */
     public boolean sky;
+    /** The hour is that of a dusk when Vesh, the red moon, hangs low in the frame (found by the client). */
+    public boolean redMoon;
+
+    /** Set only on the machine that shoots the film: which shots ("4+5"), of the world of which seed. */
+    public static final boolean STUDIO = Boolean.getBoolean("behemothmoon.studio");
     public BlockPos origin = BlockPos.ZERO;
     public final List<float[]> camera = new ArrayList<>();
     public final List<Actor> actors = new ArrayList<>();
@@ -168,6 +173,7 @@ public final class Plan {
         t.putInt("h", hour);
         t.putFloat("hs", hourSpeed);
         t.putBoolean("sky", sky);
+        t.putBoolean("moon", redMoon);
         t.putLong("o", origin.asLong());
         t.putIntArray("c", pack(camera, CAMERA));
         ListTag as = new ListTag();
@@ -198,6 +204,7 @@ public final class Plan {
         p.hour = t.getInt("h");
         p.hourSpeed = t.getFloat("hs");
         p.sky = t.getBoolean("sky");
+        p.redMoon = t.getBoolean("moon");
         unpack(t.getIntArray("c"), CAMERA, p.camera);
         for (Tag x : t.getList("a", Tag.TAG_COMPOUND)) {
             CompoundTag c = (CompoundTag) x;

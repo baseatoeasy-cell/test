@@ -223,7 +223,12 @@ public final class CinemaClient {
         mc.setScreen(new CinemaScreen());
         mc.getMusicManager().stopPlaying();
         music = CinemaMusic.play(ModSounds.CINEMA_VOYAGE.get(), SoundSource.MUSIC, 0.0F, 1.0F);
-        play(1);
+        if (Plan.STUDIO && !wanted(1)) {
+            shot = 0;
+            next();
+        } else {
+            play(1);
+        }
         mc.setCameraEntity(eye);
         BehemothMoon.LOGGER.info("[Cinema] the film begins{}", again ? " (again)" : "");
     }
@@ -232,6 +237,19 @@ public final class CinemaClient {
     private static long dawnReal = -1, dawnAt;
 
     // ------------------------------------------------------------------ the cutting
+
+    private static final java.util.Set<String> WANTED = java.util.Set.of(System.getProperty("behemothmoon.studio.shots", "1+2+3+4+5+6+7+8+9+10").split("\\+"));
+    /** How long the machine that shoots may take to draw a place (seconds). */
+    private static final int STUDIO_WAIT = Integer.getInteger("behemothmoon.studio.wait", 1800);
+
+    private static boolean wanted(int number) {
+        return !Plan.STUDIO || WANTED.contains(Integer.toString(number));
+    }
+
+    /** The machine that shoots records only the shots themselves. */
+    public static boolean playing() {
+        return state == State.PLAY;
+    }
 
     private static Plan nextOf(String where) {
         for (int i = shot + (state == State.WAIT ? 0 : 1); i <= 10; i++) {
@@ -251,6 +269,9 @@ public final class CinemaClient {
         Plan p = plans[number];
         shotStart = clock;
         state = State.PLAY;
+        if (Plan.STUDIO) {
+            ends[number] = (float) clock + LENGTH[number];
+        }
         float least = LENGTH[number] * 0.74F;
         if (ends[number] - clock < least) { // the land came late: the shot keeps enough time to be seen, the rest follows
             float shift = (float) (least - (ends[number] - clock));
@@ -261,6 +282,9 @@ public final class CinemaClient {
         realHour = p.hour == -2;
         if (p.hour >= 0) {
             hour = p.hour;
+        }
+        if (p.redMoon) {
+            redMoon(p);
         }
         if (p.sky) {
             if (!skyFound) {
@@ -275,7 +299,7 @@ public final class CinemaClient {
                 cast.add(l);
             }
         }
-        if (place.equals("val") && number != 1 && number != 10) {
+        if (!Plan.STUDIO && place.equals("val") && number != 1 && number != 10) {
             standIn();
         }
         carry(p);
@@ -327,6 +351,22 @@ public final class CinemaClient {
 
     /** The next shot of the script after this one; its place first if it is another. */
     private static void next() {
+        if (Plan.STUDIO) {
+            for (int i = shot + 1; i <= 10; i++) {
+                if (wanted(i)) {
+                    boolean here = shot > 0 && PLACE[i].equals(place) && plans[i] != null;
+                    shot = here ? shot : i;
+                    if (here) {
+                        play(i);
+                    } else {
+                        change(PLACE[i]);
+                    }
+                    return;
+                }
+            }
+            close(true);
+            return;
+        }
         for (int i = shot + 1; i <= 10; i++) {
             if (!PLACE[i].equals(place)) {
                 shot = i;
@@ -389,7 +429,7 @@ public final class CinemaClient {
         if (state == State.PLAY) {
             Plan p = plans[shot];
             hour += dt * p.hourSpeed;
-            boolean leaving = shot < 10 && nextPlace() != null;
+            boolean leaving = !Plan.STUDIO && shot < 10 && nextPlace() != null;
             if (shot == 10 && !title && clock - shotStart > 0.5) {
                 title = true;
                 BehemoonTitle.show();
@@ -415,7 +455,7 @@ public final class CinemaClient {
                 // the camera goes over the whole place in the black first: every view of it is drawn before the first image
                 List<float[]> views = new ArrayList<>();
                 for (int i = shot; i <= 10 && PLACE[i].equals(place); i++) {
-                    if (plans[i] != null) {
+                    if (plans[i] != null && wanted(i)) {
                         if (plans[i].sky && !skyFound) {
                             night();
                         }
@@ -442,7 +482,7 @@ public final class CinemaClient {
                     steady = 0;
                 }
                 boolean drawn = viewed >= views.size();
-                if (drawn && clock - waitStart > BLACK * 0.8F + 0.1F || clock - waitStart > 4.0 || System.nanoTime() / 1.0E9 - waitReal > 90) {
+                if (drawn && (Plan.STUDIO || clock - waitStart > BLACK * 0.8F + 0.1F) || clock - waitStart > 4.0 || System.nanoTime() / 1.0E9 - waitReal > (Plan.STUDIO ? STUDIO_WAIT : 90)) {
                     BehemothMoon.LOGGER.info("[Cinema] {} on screen after {} s in the black{}", place, String.format(java.util.Locale.ROOT, "%.2f", System.nanoTime() / 1.0E9 - waitReal), drawn ? "" : " (not all drawn)");
                     play(shot);
                 }
@@ -617,7 +657,7 @@ public final class CinemaClient {
 
     /** For the test films: the machine that makes them is slow; what it waits for in the black is left out. */
     public static boolean waiting() {
-        return state == State.WAIT && clock - waitStart > 0.6;
+        return state == State.WAIT && (Plan.STUDIO || clock - waitStart > 0.6);
     }
 
     private static void place(LocalPlayer me, Vec3 at) {
@@ -646,6 +686,33 @@ public final class CinemaClient {
         level.setDayTime(lastSet);
         level.setRainLevel(0);
         level.setThunderLevel(0);
+    }
+
+    /** A dusk when Vesh, nearly full, hangs low over the horizon in the middle of what the camera sees. */
+    private static void redMoon(Plan p) {
+        float towards = Plan.at(p.camera, p.seconds * 0.55F, 4, true);
+        double best = -1.0E9;
+        double az = 0, high = 0;
+        for (int day = 0; day < 700; day++) {
+            for (int t = 12500; t <= 14100; t += 100) {
+                long when = day * 24000L + t;
+                float tod = level.dimensionType().timeOfDay(when);
+                org.joml.Vector3f m = BehemoonSky.moonDirection(2, tod, when / 24000.0);
+                double e = Math.toDegrees(Math.asin(Mth.clamp(m.y, -1, 1)));
+                double a = Math.abs(Mth.wrapDegrees(Math.toDegrees(Math.atan2(-m.x, m.z)) - towards));
+                double score = Math.cos(Math.toRadians(BehemoonSky.elongation(2, when / 24000.0))) * 1.2 - Math.abs(e - 11) * 0.12 - Math.max(0, a - 8) * 0.09 - Math.abs(t - 13100) * 0.0008;
+                if (score > best) {
+                    best = score;
+                    hour = when;
+                    az = a;
+                    high = e;
+                }
+            }
+        }
+        BehemothMoon.LOGGER.info("[Cinema] the red moon: day time {}, {} degrees from the middle, {} up", (long) hour, (int) az, (int) high);
+        if (az > 40) {
+            hour = p.hour;
+        }
     }
 
     /** The most beautiful night of the coming moons: Ilun, Kaelun and Vesh up together around the Overworld. */
@@ -885,6 +952,9 @@ public final class CinemaClient {
 
     /** 0 to 1: how black the screen is. */
     static float black() {
+        if (Plan.STUDIO) {
+            return 0; // the fades and the bars are laid on afterwards
+        }
         if (state == State.WAIT || state == State.CLOSE) {
             return state == State.CLOSE ? (float) Mth.clamp((clock - waitStart) * 6, 0, 1) : 1;
         }
@@ -913,6 +983,9 @@ public final class CinemaClient {
 
     /** 0 to 1: how far the bars are in. */
     static float bars() {
+        if (Plan.STUDIO) {
+            return 0;
+        }
         float b = 1;
         if (again && shot == 1) {
             b = (float) Mth.clamp((clock - shotStart) / 0.8, 0, 1);

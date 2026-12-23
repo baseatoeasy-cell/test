@@ -47,6 +47,7 @@ public final class CinemaFilm {
     private static long since = System.currentTimeMillis();
     private static volatile boolean rolling;
     private static boolean seen;
+    private static int idle;
     private static int images, after, ticks;
     private static double base;
     private static Timer timer;
@@ -103,7 +104,8 @@ public final class CinemaFilm {
                 }
             }
             case 2 -> {
-                if (BehemoonArrival.filmStage() == 1 || now - since > 180_000L) {
+                boolean fromTheSky = !dev.behemothmoon.cinema.Plan.STUDIO || java.util.List.of(System.getProperty("behemothmoon.studio.shots", "1").split("\\+")).contains("1");
+                if (fromTheSky && BehemoonArrival.filmStage() == 1 || !fromTheSky && CinemaClient.active() || now - since > 180_000L) {
                     log("coming down (film stage " + BehemoonArrival.filmStage() + ")");
                     try {
                         roll(mc);
@@ -122,6 +124,10 @@ public final class CinemaFilm {
                     log("image " + images + ": " + st);
                 }
                 seen |= CinemaClient.active();
+                if (dev.behemothmoon.cinema.Plan.STUDIO && seen && !CinemaClient.active()) {
+                    cut();
+                    return false;
+                }
                 if (seen && !CinemaClient.active() && ++after > 90 || images > FPS * 200) {
                     cut();
                     check(mc, s, "after the film");
@@ -206,19 +212,46 @@ public final class CinemaFilm {
                 msPerTick = f;
             }
         }
+        d0 = mc;
+        if (dev.behemothmoon.cinema.Plan.STUDIO) {
+            base = System.currentTimeMillis() / 1000.0;
+            CinemaClient.testClock = () -> base + images / (double) FPS;
+            sounds = new PrintWriter(java.io.OutputStream.nullOutputStream());
+            rolling = true;
+            return;
+        }
+        open(mc, "");
+    }
+
+    private static Minecraft d0;
+    private static int reel;
+
+    /** One file for each shot (the studio), or for the whole film. */
+    private static void open(Minecraft mc, String suffix) throws Exception {
         RenderTarget r = mc.getMainRenderTarget();
         Path d = mc.gameDirectory.toPath().resolve("screenshots");
         Files.createDirectories(d);
         String tag = System.getProperty("behemothmoon.skyshots.tag", "plain");
-        sounds = new PrintWriter(Files.newBufferedWriter(d.resolve("cinema-" + tag + "-sons.txt")), true);
+        sounds = new PrintWriter(Files.newBufferedWriter(d.resolve("cinema-" + tag + suffix + "-sons.txt")), true);
         ffmpeg = new ProcessBuilder("ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", r.width + "x" + r.height, "-r", "" + FPS, "-i", "-",
-                "-vf", "vflip", "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-maxrate", "8M", "-bufsize", "16M", "-pix_fmt", "yuv420p",
-                d.resolve("cinema-" + tag + ".mp4").toString()).redirectErrorStream(true).redirectOutput(d.resolve("cinema-" + tag + "-ffmpeg.txt").toFile()).start();
+                "-vf", "vflip", "-c:v", "libx264", "-preset", "veryfast", "-crf", suffix.isEmpty() ? "21" : "13", "-maxrate", suffix.isEmpty() ? "8M" : "60M", "-bufsize", suffix.isEmpty() ? "16M" : "120M", "-pix_fmt", "yuv420p",
+                d.resolve("cinema-" + tag + suffix + ".mp4").toString()).redirectErrorStream(true).redirectOutput(d.resolve("cinema-" + tag + "-ffmpeg.txt").toFile()).start();
         out = Channels.newChannel(ffmpeg.getOutputStream());
         image = MemoryUtil.memAlloc(r.width * r.height * 4);
-        base = System.currentTimeMillis() / 1000.0;
-        CinemaClient.testClock = () -> base + images / (double) FPS;
-        rolling = true;
+        if (!rolling) {
+            base = System.currentTimeMillis() / 1000.0;
+            CinemaClient.testClock = () -> base + images / (double) FPS;
+            rolling = true;
+        }
+    }
+
+    private static void close() throws Exception {
+        if (out != null) {
+            out.close();
+            ffmpeg.waitFor();
+            out = null;
+        }
+        sounds.close();
     }
 
     private static void cut() {
@@ -231,12 +264,10 @@ public final class CinemaFilm {
         try {
             lastMs.setLong(timer, Util.getMillis());
             msPerTick.setFloat(timer, 50.0F);
-            out.close();
-            ffmpeg.waitFor();
+            close();
         } catch (Exception e) {
             BehemothMoon.LOGGER.error("[SkyShots] cinema", e);
         }
-        sounds.close();
         log("recorded " + images + " images");
     }
 
@@ -270,7 +301,18 @@ public final class CinemaFilm {
         }
         Minecraft mc = Minecraft.getInstance();
         try {
-            if (mc.level != null && !CinemaClient.waiting()) {
+            boolean studio = dev.behemothmoon.cinema.Plan.STUDIO;
+            if (studio && CinemaClient.active() && CinemaClient.playing() && reel != CinemaClient.shot()) {
+                close();
+                reel = CinemaClient.shot();
+                open(mc, "-plan" + reel);
+                log("reel " + reel);
+            }
+            if (studio && !(CinemaClient.active() && CinemaClient.playing())) {
+                if (++idle % 40 == 0) {
+                    log("drawing the place, " + idle + " images, " + CinemaClient.describe());
+                }
+            } else if (mc.level != null && !CinemaClient.waiting()) {
                 RenderTarget r = mc.getMainRenderTarget();
                 image.clear();
                 GlStateManager._pixelStore(GL11.GL_PACK_ALIGNMENT, 1);

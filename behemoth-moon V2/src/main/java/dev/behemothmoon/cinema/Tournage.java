@@ -202,9 +202,9 @@ final class Tournage {
         int sea = moon.getSeaLevel();
         double best = -1.0E9;
         double bestYaw = Double.NaN;
-        Vec3 c = Vec3.atCenterOf(altar);
+        Vec3 heart = Vec3.atCenterOf(altar);
         for (int a = 0; a < 24; a++) {
-            Vec3 d = way(a * 15.0), r = right(d);
+            Vec3 d = way(a * 15.0), r = right(d), c = heart.add(d.scale(92)); // away from the altar: no one is on it in the film
             double score = 0;
             boolean ok = true;
             for (int k = -78; k <= -20 && ok; k += 8) {
@@ -248,7 +248,8 @@ final class Tournage {
         if (Double.isNaN(bestYaw)) {
             return null;
         }
-        Vec3 d = way(bestYaw);
+        Vec3 d = way(bestYaw), c = heart.add(d.scale(92));
+        BehemothMoon.LOGGER.info("[Cinema] over the Vale: score {}", String.format("%.2f", best));
         Vec3 from = c.add(d.scale(-78)), to = c.add(d.scale(-22));
         int n = 8;
         double[] y = flight(from, to, n, 6.5, sea + 10);
@@ -268,7 +269,7 @@ final class Tournage {
         record Clearing(Vec3 herd, Vec3 view, double cost) {
         }
         List<Clearing> found = new ArrayList<>();
-        for (int r = 16; r <= 68; r += 5) {
+        for (int r = 34; r <= 84; r += 5) {
             int around = r / 3;
             for (int a = 0; a < around; a++) {
                 Vec3 h = c.add(way(a * 360.0 / around).scale(r));
@@ -288,6 +289,9 @@ final class Tournage {
                 }
                 for (int v = 0; v < 12; v++) {
                     Vec3 d = way(v * 30.0), s = right(d);
+                    if (d.dot(h.subtract(c).normalize()) < 0.35) {
+                        continue; // the altar behind the camera
+                    }
                     double cost = rough;
                     for (int k = -5; k <= 5; k += 5) {
                         Vec3 q = h.subtract(d.scale(10)).add(s.scale(k));
@@ -601,13 +605,15 @@ final class Tournage {
         }
         // along the shore, low over the water
         Plan shore = new Plan(8, 6.0F, origin).hour(12350, 60);
+        shore.redMoon = true;
         double side = 1;
         double depthA = 0, depthB = 0;
         for (int k = 6; k <= 40; k += 6) {
             depthA += depth(c.add(out.scale(26)).add(s.scale(k)));
             depthB += depth(c.add(out.scale(26)).add(s.scale(-k)));
         }
-        if (depthB > depthA) {
+        // the moons rise in the east at dusk: the camera goes that way if the sea is deep enough there
+        if (depthB > depthA + (s.x > 0 ? 30 : -30)) {
             side = -1;
         }
         Vec3 along = s.scale(side);

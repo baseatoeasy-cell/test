@@ -1,0 +1,102 @@
+name: Studio (films of Behemoon)
+
+# Shoots the fixed shots of a film in the real game, with Complementary. What to shoot is in tools/ci/studio.json.
+# Runs for a commit whose message holds [studio]; each take goes to the branch "studio-<name>".
+on:
+  push:
+    branches: [cinematiques]
+
+concurrency:
+  group: studio
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    if: ${{ contains(github.event.head_commit.message, '[studio]') }}
+    runs-on: ubuntu-latest
+    outputs:
+      c: ${{ steps.r.outputs.c }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: r
+        run: echo "c=$(python3 -c "import json;print(json.dumps(json.load(open('behemoth-moon V2/tools/ci/studio.json'))))")" >> "$GITHUB_OUTPUT"
+  take:
+    needs: plan
+    strategy:
+      fail-fast: false
+      matrix:
+        t: ${{ fromJSON(needs.plan.outputs.c).takes }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build, tools, game
+        run: |
+          (cd "behemoth-moon V2" && chmod +x ./gradlew && ./gradlew build --no-daemon -q)
+          sudo apt-get update -q
+          sudo apt-get install -y -q xvfb mesa-utils libgl1-mesa-dri libglx-mesa0 ffmpeg > /dev/null
+          pip install -q portablemc pillow
+          mkdir -p "$HOME/game/mods" "$HOME/game/config" "$HOME/game/shaderpacks" "$HOME/mc" /tmp/out
+          portablemc --main-dir "$HOME/mc" start forge::1.20.1-47.4.0 --mc-dir "$HOME/game" --dry 2>&1 | grep -vE "Downloading --" | tail -20
+          G="$HOME/game"
+          cp "behemoth-moon V2"/build/libs/behemothmoon-*.jar "$G/mods/"
+          rm -f "$G/mods/"*-sources.jar
+          T="behemoth-moon V2/tools/ci"
+          python3 "$T/modrinth_get.py" enhanced-celestials "$G/mods" 5.0.3.3
+          python3 "$T/modrinth_get.py" corgilib "$G/mods" 4.0.3.6
+          python3 "$T/modrinth_get.py" data-anchor "$G/mods" 1.0.0.24
+          python3 "$T/modrinth_get.py" geckolib "$G/mods" 4.8.4
+          python3 "$T/modrinth_get.py" embeddium "$G/mods" 0.3.31
+          python3 "$T/modrinth_get.py" oculus "$G/mods" 1.8.0
+          PACK=$(python3 "$T/modrinth_get.py" complementary-reimagined "$G/shaderpacks" 5.9.3 iris | tail -1)
+          printf 'enableShaders=true\nshaderPack=%s\n' "$PACK" > "$G/config/oculus.properties"
+          python3 "$T/shader_menu.py" "$G/shaderpacks/$PACK" > /tmp/out/reglages-shader.txt || true
+          printf '%b' "${{ matrix.t.shader || '' }}" > "$G/shaderpacks/$PACK.txt"
+          cat "$G/shaderpacks/$PACK.txt"
+          echo '{"performance":{"chunk_builder_threads":4,"use_fog_occlusion":false}}' > "$G/config/embeddium-options.json"
+          cat > "$G/options.txt" <<'OPT'
+          version:3465
+          onboardAccessibility:false
+          skipMultiplayerWarning:true
+          tutorialStep:none
+          joinedFirstServer:true
+          pauseOnLostFocus:false
+          renderDistance:${{ fromJSON(needs.plan.outputs.c).distance }}
+          simulationDistance:5
+          maxFps:260
+          enableVsync:false
+          graphicsMode:1
+          renderClouds:"${{ matrix.t.clouds || 'true' }}"
+          guiScale:2
+          narrator:0
+          soundCategory_master:0.0
+          lang:fr_fr
+          OPT
+          sed -i 's/^ *//' "$G/options.txt"
+          printf 'earlyWindowControl = false\n' > "$G/config/fml.toml"
+      - name: Shoot
+        run: |
+          export ALSOFT_DRIVERS=null
+          export EXTRA_JVM="-Dbehemothmoon.skyshots.cinema=true -Dbehemothmoon.skyshots.cinemafps=${{ matrix.t.fps || fromJSON(needs.plan.outputs.c).fps }} -Dbehemothmoon.studio=true -Dbehemothmoon.studio.shots=${{ matrix.t.shots }} -Dbehemothmoon.studio.seed=${{ matrix.t.seed }} -Dbehemothmoon.studio.wait=${{ fromJSON(needs.plan.outputs.c).wait }}"
+          bash "behemoth-moon V2/tools/ci/run_game.sh" studio "${{ fromJSON(needs.plan.outputs.c).res }}" 320
+      - name: Publish
+        if: always()
+        run: |
+          mkdir -p /tmp/out; cp "$HOME/game/screenshots"/cinema-* /tmp/out/ 2>/dev/null || true
+          find /tmp/out -name "*.mp4" -size +95M -exec sh -c 'split -b 90M "$1" "$1.partie-" && rm "$1"' _ {} \;
+          [ -f studio-latest.log ] && grep -E "SkyShots|Cinema|ERROR|Exception|Caused|at dev.behemothmoon" studio-latest.log | head -1500 > /tmp/out/journal.txt
+          cd /tmp/out; echo "${GITHUB_SHA}" > commit.txt
+          B="studio-${{ matrix.t.name }}"
+          git init -q -b "$B"
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A; git commit -q -m "$B, ${GITHUB_SHA}"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" "$B"

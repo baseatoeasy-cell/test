@@ -32,7 +32,7 @@ public final class Reperage {
     static final String MER = "mer", ECARLATE = "ecarlate", GROTTE = "grotte";
     static final TicketType<ChunkPos> TICKET = TicketType.create("behemothmoon_cinema", Comparator.comparingLong(ChunkPos::toLong));
     /** Chunks asked for at the same time while the places are prepared: the game must stay smooth. */
-    private static final int AT_ONCE = 20;
+    private static final int AT_ONCE = Plan.STUDIO ? 60 : 20;
     private static final int STEP = 16, HALF = 16;
 
     /** A place found from the noise: a point, and the way the camera goes (or, for the coast, the way inland). */
@@ -80,7 +80,7 @@ public final class Reperage {
     }
 
     static int radius(MinecraftServer server) {
-        return Math.max(5, Math.min(9, server.getPlayerList().getViewDistance()));
+        return Math.max(5, Math.min(Plan.STUDIO ? 13 : 9, server.getPlayerList().getViewDistance()));
     }
 
     static List<ChunkPos> around(ChunkPos c, int r) {
