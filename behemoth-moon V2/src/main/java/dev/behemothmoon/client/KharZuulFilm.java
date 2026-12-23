@@ -507,6 +507,12 @@ public final class KharZuulFilm {
             joue(Jeu.TOURNE, false);
             serveur((p, k) -> soigner(p));
         }, i -> {
+            if (i == 130) {
+                serveur((p, k) -> {
+                    p.setSecondsOnFire(4);
+                    log("le joueur brule");
+                });
+            }
             if (i == 100) {
                 // (what one sets down there, one may take back; the rest does not break)
                 serveur((p, k) -> {
