@@ -266,7 +266,10 @@ void main() {
     // never a wall of fire on the eyes
     // (what lies on the ground must be seen under one's own feet; what stands up must not be a wall before one's eyes)
     bool couche = genre == 2 || genre == 5 || genre == 9 || genre == 15 || genre == 16;
-    c *= couche ? smoothstep(0.25, 1.1, loin) : smoothstep(1.1, 4.8, loin);
+    float pres = couche ? smoothstep(0.25, 1.1, loin) : smoothstep(1.1, 4.8, loin);
+    // (what thins out before the eyes goes to embers: thinned yellow turns to a grey veil)
+    c.rgb *= couche || genre == 7 || genre == 12 ? vec3(1.0) : mix(vec3(0.85, 0.16, 0.05), vec3(1.0), pres * pres);
+    c *= pres;
     if (c.a + c.r + c.g < 0.004) {
         discard;
     }

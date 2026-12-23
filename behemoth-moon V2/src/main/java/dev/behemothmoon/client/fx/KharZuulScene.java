@@ -481,6 +481,10 @@ public final class KharZuulScene {
                 return;
             }
             Vec3 v = pied.subtract(oeil), x = new Vec3(-v.z, 0, v.x);
+            // (at one's own feet the fire stays low: it burns there, it does not blind)
+            double pres = Mth.clamp((x.length() - 1.2) / 4.0, 0.14, 1);
+            h *= pres;
+            w *= 0.5 + 0.5 * pres;
             x = x.lengthSqr() < 1.0E-6 ? droite : x.normalize();
             Vec3 y = new Vec3(0, 1, 0).scale(0.8).add(haut.scale(0.2)).normalize().scale(h);
             x = x.scale(w);
