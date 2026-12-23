@@ -3720,8 +3720,10 @@ public final class SkyShots {
                 FOES238.clear();
                 ServerPlayer p = sp(server);
                 look(server, new Vec3(x + 0.5, y, z + 0.5), new Vec3(x + 0.5, y + 1.35, z + 10.5));
-                p.getAbilities().flying = false;
                 p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+                p.getAbilities().flying = false;
+                p.getAbilities().mayfly = false;
+                p.onUpdateAbilities();
                 p.setInvulnerable(true);
                 p.removeAllEffects();
                 for (var g : dev.behemothmoon.heritage.Pouvoirs.Geste.values()) {
@@ -4003,7 +4005,7 @@ public final class SkyShots {
         });
         STEPS.add(mc2 -> shot(mc2, "scarlet_q238_bond_1"));
         STEPS.add(mc2 -> {
-            if (!mc2.player.onGround()) {
+            if (!mc2.player.onGround() && mc2.level.getGameTime() - t0[0] < 200) {
                 index--;
                 polling = true;
                 return 0;
@@ -4316,6 +4318,7 @@ public final class SkyShots {
                     var v = net.minecraft.world.entity.EntityType.VILLAGER.create(l);
                     var tag = new net.minecraft.nbt.CompoundTag();
                     v.save(tag);
+                    tag.remove("Offers");
                     var data = new net.minecraft.nbt.CompoundTag();
                     data.putString("type", posts[i][0]);
                     data.putString("profession", posts[i][1]);
@@ -4326,6 +4329,8 @@ public final class SkyShots {
                     ServerPlayer sp = sp(server);
                     sp.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
                     sp.setInvulnerable(true);
+                    sp.closeContainer();
+                    sp.setPos(p.getX() + 0.5, y, p.getZ() + 2.5);
                     try {
                         var stack = new net.minecraft.world.item.ItemStack(item);
                         item.getClass().getMethod("setVillager", net.minecraft.world.item.ItemStack.class, net.minecraft.world.entity.npc.Villager.class).invoke(item, stack, v);
@@ -4333,11 +4338,11 @@ public final class SkyShots {
                         click236(server, p);
                         sp.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, it238(posts[i][2]));
                         click236(server, p);
-                    } catch (ReflectiveOperationException e) {
-                        log("q238 easy villagers: " + e);
+                        var be = l.getBlockEntity(p);
+                        log("q238 trader " + i + ": " + (be == null ? "none" : "holds " + String.valueOf(be.getClass().getMethod("hasVillager").invoke(be)) + ", works at " + be.getClass().getMethod("getWorkstation").invoke(be)));
+                    } catch (Throwable e) {
+                        log("q238 easy villagers " + i + ": " + e + " " + e.getCause());
                     }
-                    var be = l.getBlockEntity(p);
-                    log("q238 trader " + i + ": " + (be == null ? "none" : be.saveWithoutMetadata().toString().replaceAll("Offers.*", "…")));
                 }
                 look(server, new Vec3(x + 0.5, y + 0.6, z + 3.4), new Vec3(x + 0.5, y + 1.4, z + 0.5));
             });

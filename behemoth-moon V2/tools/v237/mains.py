@@ -38,6 +38,7 @@ T = {}
 def item(n, keep="x", **views):
     T[n] = {}
     for k, M in views.items():
+        if k == "fixed": M = M @ np.diag([1.45, 1.45, 1.45, 1])
         T[n][k] = M
         if k.startswith(("tp", "fp")): T[n][k + "_g"] = left(M, keep)
 
@@ -45,24 +46,24 @@ def item(n, keep="x", **views):
 # ------------------------------------------------------------------ the fifteen
 # a long arm: the blade goes forward from the fist, its edges up and down (as the game's own swords)
 item("legion_sword", tp=pose("z", "y", (0, 0.6, 1.6), 0.92, ("x", -10)), fp=pose("-z", "y", (2.0, 1.4, 0.5), 0.62, ("x", -14), ("z", 6)), ground=pose("x", "y", (0, 1, 0), 0.5), fixed=pose("x", "y", (0, 0, 0), 0.42, ("z", -45), grip=(0, 11, 0)))
-item("korvath_hammer", tp=pose("z", "y", (0, 0.4, 1.6), 0.88, ("x", -8)), fp=pose("-z", "y", (2.4, 0.2, 0.2), 0.56, ("x", -12), ("z", 5)), ground=pose("x", "y", (0, 0, 0), 0.5), fixed=pose("x", "y", (0, 0, 0), 0.5, ("z", -45), grip=(0, 8, 0)))
+item("korvath_hammer", tp=pose("z", "y", (0, 0.4, 1.6), 0.88, ("x", -8)), fp=pose("-z", "y", (1.6, 0.6, -3.0), 0.44, ("x", -16), ("y", 24), ("z", 8)), ground=pose("x", "y", (0, 0, 0), 0.5), fixed=pose("x", "y", (0, 0, 0), 0.5, ("z", -45), grip=(0, 8, 0)))
 # worn on the forearm: the claw's cuff round the wrist, the geode outside; the dragon's muzzle along the arm
-item("thalven_claw", tp=pose("y", "z", (0, -2, 3.4), 0.86), fp=pose("x", "-z", (0.6, 1.6, 0), 0.62, ("x", 16), ("z", 8)), ground=pose("x", "y", (0, 4, 0), 0.6), fixed=pose("x", "y", (0, 0, 0), 0.8, grip=(0, -3, 0)))
+item("thalven_claw", tp=pose("y", "z", (0, -2, 3.4), 0.86), fp=pose("-x", "z", (1.0, 3.0, -1.0), 0.62, ("x", 14), ("y", 10)), ground=pose("x", "y", (0, 4, 0), 0.6), fixed=pose("x", "y", (0, 0, 0), 0.8, grip=(0, -3, 0)))
 item("legion_dragon", tp=pose("-x", "y", (0, -2, 3.6), 0.84), fp=pose("-x", "y", (0.4, 2.0, -2.5), 0.62, ("x", 6), ("y", 8)), ground=pose("x", "y", (0, 3, 0), 0.6), fixed=pose("z", "y", (0, 0, 0), 0.7, grip=(0, 1, 3)))
 # round the wrist, its ruby forward
-item("ysmera_bracelet", tp=pose("-x", "z", (0, -2, 5.0), 0.80), fp=pose("x", "y", (0, 3, 0), 0.62, ("x", 18)), ground=pose("x", "y", (0, 3, 0), 0.6), fixed=pose("x", "y", (0, 0, 0), 0.9, grip=(0, -1.6, 0)))
+item("ysmera_bracelet", tp=pose("-x", "z", (0, -2, 5.0), 0.80), fp=pose("x", "y", (-0.4, 4.4, -1.0), 0.56, ("x", 22), ("y", -12)), ground=pose("x", "y", (0, 3, 0), 0.6), fixed=pose("x", "y", (0, 0, 0), 0.9, grip=(0, -1.6, 0)))
 # the open book over the palm, its pages to the reader
-item("ysmera_grimoire", tp=pose("x", "z", (0, 3.2, 3.6), 0.62, ("x", -28)), fp=pose("x", "y", (-1.2, 2.6, -1), 0.52, ("x", -22), ("y", -10)), ground=pose("x", "y", (0, 4, 0), 0.5), fixed=pose("x", "y", (0, 0, 0), 0.62, grip=(0, 3, 0)))
+item("ysmera_grimoire", tp=pose("x", "z", (0, 3.2, 3.6), 0.62, ("x", -28)), fp=pose("x", "y", (-0.8, 2.6, -2.5), 0.50, ("x", -24), ("y", -12)), ground=pose("x", "y", (0, 4, 0), 0.5), fixed=pose("x", "y", (0, 0, 0), 0.62, grip=(0, 3, 0)))
 # held by the mouthpiece's side, the bell forward
-item("korvath_horn", keep="z", tp=pose("y", "z", (0, 0.5, 0.8), 0.72, ("x", 8)), fp=pose("-z", "y", (0, 1.6, 0), 0.56, ("y", -14)), tp_use=pose("y", "z", (0, 0, 1.0), 0.72, ("x", -84), grip=(-3, 1, 0)), fp_use=pose("-z", "y", (-5.6, 1.8, 2.0), 0.56, ("y", 10)), ground=pose("x", "y", (0, 4, 0), 0.5), fixed=pose("x", "y", (0, 0, 0), 0.75))
+item("korvath_horn", keep="z", tp=pose("y", "z", (0, 0.5, 0.8), 0.72, ("x", 8)), fp=pose("-z", "y", (0.4, 3.6, -2.0), 0.52, ("y", -24), ("x", 8)), tp_use=pose("y", "z", (0, 0, 1.0), 0.72, ("x", -84), grip=(-3, 1, 0)), fp_use=pose("-z", "y", (-5.6, 1.8, 2.0), 0.56, ("y", 10)), ground=pose("x", "y", (0, 4, 0), 0.5), fixed=pose("x", "y", (0, 0, 0), 0.75))
 # the astrolabe hangs from its ring
-item("thalven_astrolabe", tp=pose("-x", "z", (0, 1.2, 0.8), 0.62, grip=(0, 6.6, 0)), fp=pose("x", "y", (0, 1.6, 0), 0.56), ground=pose("x", "y", (0, 4, 0), 0.5), fixed=pose("x", "y", (0, 0, 0), 0.9))
+item("thalven_astrolabe", tp=pose("-x", "z", (0, 1.2, 0.8), 0.62, grip=(0, 6.6, 0)), fp=pose("x", "y", (-0.4, 3.8, -1.5), 0.50, ("y", -10)), ground=pose("x", "y", (0, 4, 0), 0.5), fixed=pose("x", "y", (0, 0, 0), 0.9))
 # the bow: its arrows leave along the arm once it is raised
-item("khar_zuul_bow", keep="z", tp=pose("z", "y", (0, 0.4, 1.0), 0.74), fp=pose("z", "y", (0.6, 2.6, -1), 0.50, ("z", -12), ("x", 8)), fp_use=pose("z", "y", (-3.2, 3.4, -2.0), 0.54, ("y", 4), ("z", -18)), ground=pose("x", "y", (0, 2, 0), 0.4), fixed=pose("x", "y", (0, 0, 0), 0.4))
+item("khar_zuul_bow", keep="z", tp=pose("z", "y", (0, 0.4, 1.0), 0.74), fp=pose("z", "y", (0.6, 3.0, -4.0), 0.44, ("z", -12), ("y", -16), ("x", 8)), fp_use=pose("z", "y", (-4.6, 4.6, -5.5), 0.52, ("y", 3), ("z", -20)), ground=pose("x", "y", (0, 2, 0), 0.4), fixed=pose("x", "y", (0, 0, 0), 0.4))
 # the heart floats before the hand
-item("khar_zuul_heart", tp=pose("-x", "z", (0, 4.2, 2.6), 0.55), fp=pose("x", "y", (-0.6, 3.0, -1), 0.50), ground=pose("x", "y", (0, 4, 0), 0.5), fixed=pose("x", "y", (0, 0, 0), 0.85))
+item("khar_zuul_heart", tp=pose("-x", "z", (0, 4.2, 2.6), 0.55), fp=pose("x", "y", (-0.8, 4.2, -2.0), 0.44, ("y", -10)), ground=pose("x", "y", (0, 4, 0), 0.5), fixed=pose("x", "y", (0, 0, 0), 0.85))
 for n, k in (("thalven_geode", 0.46), ("korvath_ingot", 0.50), ("ysmera_sun", 0.40), ("legion_scale", 0.50), ("khar_zuul_meteor", 0.46)):
-    item(n, tp=pose("-x", "z", (0, 2.6, 1.6), k, ("x", 10)), fp=pose("x", "y", (0, 2.4, 0), k * 1.05, ("y", 20)), ground=pose("x", "y", (0, 4, 0), k), fixed=pose("x", "y", (0, 0, 0), k * 1.7))
+    item(n, tp=pose("-x", "z", (0, 2.6, 1.6), k, ("x", 10)), fp=pose("x", "y", (-0.6, 4.4, -1.6), k, ("y", 16)), ground=pose("x", "y", (0, 4, 0), k), fixed=pose("x", "y", (0, 0, 0), k * 1.7))
 
 
 def write():
@@ -110,8 +111,27 @@ def scene(right=None, leftn=None, use=False, suit=None, slots=("helmet", "chestp
     return out
 
 
+def first(n, use=False, l=None, t=0.0, clip=None):
+    """The view of the one who holds it (70 degrees), as points already in perspective."""
+    import icon
+    out = []
+    for m, side in ((n, 1), (l, -1)):
+        if not m: continue
+        k = "fp_use" if use and "fp_use" in T[m] else "fp"; k += "" if side > 0 else "_g"
+        M = H(t=(side * 0.56, -0.52, -0.72)) @ T[m][k]; a = icon.still(C + m + ".glb", clip, t); v = (np.c_[a[0], np.ones(len(a[0]))] @ M.T)[:, :3]; d = np.maximum(0.05, -v[:, 2:3]); f = 1 / math.tan(math.radians(35))
+        out.append((np.c_[v[:, 0:1] / d * f, v[:, 1:2] / d * f, 0.3 / d],) + a[1:])
+    return out
+
+
 if __name__ == "__main__":
     write()
+    if len(sys.argv) > 2 and sys.argv[1] == "premiere":
+        import icon
+        from PIL import Image
+        L = sys.argv[3].split(","); W, S = 5, 384; o = Image.new("RGB", (S * W, (S * 9 // 16) * ((len(L) + W - 1) // W)), (92, 98, 104))
+        for i, n in enumerate(L):
+            r, _, l = n.partition("+"); u = r.endswith("!"); r = r.rstrip("!"); im = icon.render(first(r or None, u, l or None, 1.0 if u else 0, "tension" if u and "bow" in r else None), S, 0, 0, span=2 * 16 / 9, center=(0, 0, 0), ss=1); im = im.crop((0, (S - S * 9 // 16) // 2, S, (S + S * 9 // 16) // 2)); o.paste(im, ((i % W) * S, (i // W) * (S * 9 // 16)), im)
+        o.save(sys.argv[2], quality=88)
     if len(sys.argv) > 2 and sys.argv[1] == "apercu":
         import icon
         from PIL import Image

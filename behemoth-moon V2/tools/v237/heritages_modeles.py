@@ -68,6 +68,24 @@ def suit(s):
         for i in (1, 0, 2, 3): q += [round(float(x), 3) for x in v[i]] + [round(float(U[k * 4 + i][0]), 5), round(float(U[k * 4 + i][1]), 5)]
         e = out.setdefault(SLOT[root], {}).setdefault(part if not own else bone, {"part": part, "pivot": [round(float(x), 3) for x in (o - np.array([px, py, pz]))], "quads": []})
         e["quads"].append(q + [round(float(x), 3) for x in n])
+    # under the plates, a close cloth (the lot left the top of the arms, the hands and the inside of the legs bare): the darkest plain face of each limb, drawn round it
+    im = np.asarray(Image.open(f"{SRC}/textures/armor/{s}.png").convert("RGB"), float)
+    def cloth(quads):
+        best = None
+        for q in quads:
+            u, v = [q[i * 5 + 3] * 512 for i in range(4)], [q[i * 5 + 4] * 512 for i in range(4)]; a, b, c, d = min(u), max(u), min(v), max(v)
+            if b - a < 14 or d - c < 14: continue
+            z = im[int(c) + 1:int(d) - 1, int(a) + 1:int(b) - 1].reshape(-1, 3); k = z.mean() + 1.5 * z.std()
+            if best is None or k < best[0]: best = (k, a / 512, b / 512, c / 512, d / 512)
+        return best[1:]
+    for slot, part, y0, y1, g in (("chestplate", "right_arm", -2, 10, .27), ("chestplate", "left_arm", -2, 10, .27), ("leggings", "right_leg", 0, 12, .07), ("leggings", "left_leg", 0, 12, .07), ("boots", "right_leg", 7, 12, .11), ("boots", "left_leg", 7, 12, .11)):
+        e = out[slot][part]; a, b, c, d = cloth(out["chestplate"]["right_arm"]["quads"] + out["chestplate"]["left_arm"]["quads"]); x0, x1 = (-3, 1) if part == "right_arm" else (-1, 3) if part == "left_arm" else (-2, 2)
+        X0, X1, Y0, Y1, Z0, Z1 = x0 - g, x1 + g, y0 - g, y1 + (g if part.endswith("arm") else .06), -2 - g, 2 + g
+        for n, v in (((0, 0, -1), ((X1, Y0, Z0), (X0, Y0, Z0), (X0, Y1, Z0), (X1, Y1, Z0))), ((0, 0, 1), ((X0, Y0, Z1), (X1, Y0, Z1), (X1, Y1, Z1), (X0, Y1, Z1))), ((-1, 0, 0), ((X0, Y0, Z0), (X0, Y0, Z1), (X0, Y1, Z1), (X0, Y1, Z0))),
+                     ((1, 0, 0), ((X1, Y0, Z1), (X1, Y0, Z0), (X1, Y1, Z0), (X1, Y1, Z1))), ((0, -1, 0), ((X1, Y0, Z1), (X0, Y0, Z1), (X0, Y0, Z0), (X1, Y0, Z0))), ((0, 1, 0), ((X1, Y1, Z0), (X0, Y1, Z0), (X0, Y1, Z1), (X1, Y1, Z1)))):
+            q = []
+            for (px, py, pz), (uu, vv) in zip(v, ((b, c), (a, c), (a, d), (b, d))): q += [round(px, 3), round(py, 3), round(pz, 3), round(uu, 5), round(vv, 5)]
+            e["quads"].append(q + list(n))
     os.makedirs(f"{A}/heritages", exist_ok=True); json.dump(out, open(f"{A}/heritages/{s}.json", "w"), separators=(",", ":"))
     for g in ("", "_glowmask"):
         open(f"{A}/textures/models/armor/heritage_{s}{'_glow' if g else ''}.png", "wb").write(small(open(f"{SRC}/textures/armor/{s}{g}.png", "rb").read()))
@@ -103,4 +121,4 @@ def items():
 
 if __name__ == "__main__":
     for s in SUITS: print(s, suit(s))
-    print({n: thing(n) for n in THREE}); items()
+    if "tenues" not in sys.argv: print({n: thing(n) for n in THREE}); items()

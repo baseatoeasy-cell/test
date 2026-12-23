@@ -221,6 +221,24 @@ public final class HeritageClient {
             }
         }
 
+        /** The same arc as a ribbon laid across its plane: what one sees of a cut from behind the blade. */
+        void ruban(Vec3 o, Vec3 x, Vec3 y, double r, double a0, double a1, double w, int c0, double k0, int c1, double k1) {
+            Vec3 side = x.cross(y).normalize();
+            int n = Math.max(8, (int) (Math.abs(a1 - a0) * 9));
+            Vec3 p = null, q = null, m = null;
+            for (int i = 0; i <= n; i++) {
+                double f = (double) i / n, a = a0 + (a1 - a0) * f, e = Math.sin(Math.PI * Math.pow(f, 1.6)) * w;
+                Vec3 c = o.add(x.scale(Math.cos(a) * r)).add(y.scale(Math.sin(a) * r)), b = c.subtract(side.scale(e)), d = c.add(side.scale(e));
+                if (p != null) {
+                    nappe(m, c, b, p, c1, k1 * f, c0, k0 * f);
+                    nappe(m, c, d, q, c1, k1 * f, c0, k0 * f);
+                }
+                p = b;
+                q = d;
+                m = c;
+            }
+        }
+
         void anneau(Vec3 o, Vec3 x, Vec3 y, double r, double w, int c, double k) {
             arc(o, x, y, r + w * 0.5, 0, Math.PI * 2, w, c, k, c, k, false);
         }
@@ -282,6 +300,12 @@ public final class HeritageClient {
     private record Repere(Vec3 eye, Vec3 f, Vec3 s, Vec3 u, Vec3 main) {
     }
 
+    /** Is this the player seeing his own gesture through his own eyes? */
+    private static boolean premiere(LivingEntity e) {
+        Minecraft mc = Minecraft.getInstance();
+        return e == mc.player && mc.options.getCameraType().isFirstPerson();
+    }
+
     private static Repere repere(LivingEntity e, boolean off, float partial) {
         Vec3 eye = e.getEyePosition(partial), f = e.getViewVector(partial);
         Vec3 s = new Vec3(-f.z, 0, f.x);
@@ -303,6 +327,7 @@ public final class HeritageClient {
                         Vec3 o = r.eye.add(r.u.scale(-0.35)).add(r.s.scale(j * 0.34 + 0.12)).add(r.f.scale(0.25));
                         g.arc(o, r.f, r.u, 2.5 - 0.12 * Math.abs(j), head - 1.5, head, 0.26, VIOLET, 0, LILAS, 0.95 * k, true);
                         g.arc(o, r.f, r.u, 2.56 - 0.12 * Math.abs(j), head - 1.1, head, 0.05, LILAS, k, 0xFFFFFF, k, true);
+                        g.ruban(o, r.f, r.u, 2.5 - 0.12 * Math.abs(j), head - 1.5, head, 0.13, VIOLET, 0.15 * k, 0xF6E9FF, k);
                     }
                 }
             }
@@ -312,6 +337,8 @@ public final class HeritageClient {
                     Vec3 o = r.eye.add(r.u.scale(-0.3));
                     g.arc(o, r.f, r.u, 2.9, head, head + 1.7, 0.75, SANG, 0, FEU, 0.85 * k, true);
                     g.arc(o, r.f, r.u, 3.0, head, head + 1.3, 0.12, BRAISE, k, 0xFFF3D0, k, true);
+                    g.ruban(o, r.f, r.u, 2.9, head + 1.7, head, 0.24, SANG, 0.1 * k, FEU, 0.85 * k);
+                    g.ruban(o, r.f, r.u, 2.95, head + 1.3, head, 0.07, BRAISE, 0.6 * k, 0xFFF3D0, k);
                 }
             }
             case APPEL -> {
@@ -331,7 +358,7 @@ public final class HeritageClient {
             }
             case RAYON -> rayon(g, e, v, r, body, t, now, partial);
             case ECLAIRS -> {
-                sceau(g, r.main.add(r.f.scale(0.25)), r.s, r.u, 0.5 * doux(0, 8, t), now, fenetre(t, 0, 6, 18, 24));
+                sceau(g, r.main.add(r.f.scale(premiere(e) ? 0.9 : 0.25)), r.s, r.u, (premiere(e) ? 0.24 : 0.5) * doux(0, 8, t), now, fenetre(t, 0, 6, 18, 24));
             }
             case ENTRAVE -> {
                 double k = fenetre(t, 0, 5, 12, 20);
@@ -366,12 +393,13 @@ public final class HeritageClient {
     }
 
     private static void rayon(Encre g, LivingEntity e, Vu v, Repere r, Vec3 body, double t, double now, float partial) {
-        Vec3 from = r.main.add(r.f.scale(0.25)).add(0, 0.12, 0);
+        boolean own = premiere(e); // (seen by the reader himself, the seal is small and a little further)
+        Vec3 from = r.main.add(r.f.scale(own ? 0.9 : 0.25)).add(0, 0.12, 0);
         double open = fenetre(t, 0, 9, 31, 36);
-        sceau(g, from, r.s, r.u, 0.42 * open, now, open);
+        sceau(g, from, r.s, r.u, (own ? 0.20 : 0.42) * open, now, open);
         // the sphere round the reader
         double dome = 0.32 * fenetre(t, 2, 9, 29, 35);
-        for (int i = 0; i < 6; i++) {
+        for (int i = 0; i < 6 && !own; i++) {
             double a = i * Math.PI / 6 + now * 0.02;
             g.anneau(body, new Vec3(Math.cos(a), 0, Math.sin(a)), Y, 1.25, 0.03, i % 2 == 0 ? OR : RUBIS, dome);
         }
@@ -465,6 +493,7 @@ public final class HeritageClient {
         }
         double yaw = Math.toRadians(e.getViewYRot(partial)), pulse = 0.5 + 0.5 * Math.pow(Math.sin(now * Math.PI / 20), 8);
         Vec3 o = e.getPosition(partial);
+        double own = premiere(e) ? 0.45 : 1; // (one must see through one's own shield)
         int nx = 10, ny = 5;
         for (int i = 0; i < nx; i++) {
             for (int j = 0; j < ny; j++) {
@@ -476,14 +505,16 @@ public final class HeritageClient {
                 double r = 1.45 + 0.10 * Math.sin(Math.PI * (j + 0.5) / ny), in = 0.02;
                 Vec3 p = new Vec3(-Math.sin(a0 + in) * r, y0 + in, Math.cos(a0 + in) * r), q = new Vec3(-Math.sin(a1 - in) * r, y0 + in, Math.cos(a1 - in) * r);
                 Vec3 h = new Vec3(0, (y1 - y0 - 2 * in) * born, 0), pp = o.add(p), qq = o.add(q);
-                g.nappe(pp, qq, qq.add(h), pp.add(h), NOIR, 0.42 * k, 0x2A0610, 0.34 * k);
+                g.nappe(pp, qq, qq.add(h), pp.add(h), NOIR, 0.55 * k * own, 0x2A0610, 0.45 * k * own);
                 // its red edge, and a crack across one plate in three
                 g.nappe(pp, qq, qq.add(0, 0.03, 0), pp.add(0, 0.03, 0), SANG, (0.55 + 0.4 * pulse) * k, SANG, (0.55 + 0.4 * pulse) * k);
-                g.nappe(pp, pp.add(h), pp.add(h).lerp(qq.add(h), 0.10), pp.lerp(qq, 0.10), SANG, (0.4 + 0.4 * pulse) * k, SANG, 0);
+                g.nappe(pp, pp.add(h), pp.add(h).lerp(qq.add(h), 0.10), pp.lerp(qq, 0.10), SANG, (0.4 + 0.4 * pulse) * k * own, SANG, 0);
                 if ((i * 7 + j * 3) % 3 == 0) {
-                    Vec3 m = pp.lerp(qq.add(h), 0.5);
-                    g.bande(pp.lerp(qq, 0.2), m, 0.012, 0.03, RUBIS, (0.6 + 0.4 * pulse) * k);
-                    g.bande(m, qq.add(h).lerp(pp.add(h), 0.35), 0.03, 0.008, RUBIS, (0.6 + 0.4 * pulse) * k);
+                    // (a crack drawn on the plate itself)
+                    Vec3 across = qq.subtract(pp).normalize(), a = pp.lerp(qq, 0.25), m = pp.lerp(qq.add(h), 0.5).add(across.scale(0.04)), b = qq.add(h).lerp(pp.add(h), 0.35);
+                    double c = (0.6 + 0.4 * pulse) * k * (own < 1 ? 0.7 : 1);
+                    g.nappe(a.subtract(across.scale(0.006)), a.add(across.scale(0.006)), m.add(across.scale(0.018)), m.subtract(across.scale(0.018)), RUBIS, c, RUBIS, c);
+                    g.nappe(m.subtract(across.scale(0.018)), m.add(across.scale(0.018)), b.add(across.scale(0.004)), b.subtract(across.scale(0.004)), RUBIS, c, RUBIS, c);
                 }
             }
         }
@@ -623,6 +654,7 @@ public final class HeritageClient {
                     for (int j = -1; j <= 1; j++) {
                         Vec3 o = r.eye.add(r.u.scale(-0.45 + j * 0.24));
                         g.arc(o, r.f, r.s.scale(-1), 2.7, head - 1.2, head, 0.16, VIOLET, 0, LILAS, 0.8 * k, true);
+                        g.ruban(o, r.f, r.s.scale(-1), 2.7, head - 1.2, head, 0.05, VIOLET, 0.2 * k, 0xF6E9FF, 0.9 * k);
                     }
                 }
             }
@@ -724,6 +756,10 @@ public final class HeritageClient {
                     g.arc(o, v, Y, 1.25, -1.35, 1.35, 0.60, SANG, 0.15 * k, FEU, 0.9 * k, true);
                     g.arc(o, v, Y, 1.31, -1.25, 1.25, 0.12, BRAISE, k, 0xFFF3D0, k, true);
                     g.arc(o.add(s.scale(0.05)), v, Y, 1.20, -1.2, 1.2, 0.34, NOIR, 0.5 * k, SANG, 0.6 * k, true);
+                    for (int z = -1; z <= 1; z += 2) { // (from behind it must be seen too: two flanks, thin at both ends)
+                        g.arc(o, v.add(s.scale(0.34 * z)).normalize(), Y, 1.28, -1.3, 1.3, 0.34, SANG, 0.1 * k, FEU, 0.8 * k, true);
+                        g.arc(o, v.add(s.scale(0.16 * z)).normalize(), Y, 1.30, -1.2, 1.2, 0.10, BRAISE, 0.8 * k, 0xFFF3D0, k, true);
+                    }
                     for (int i = 0; i < 9; i++) {
                         double a = -1.1 + 2.2 * i / 8;
                         Vec3 p = o.add(v.scale(Math.cos(a) * 1.0)).add(Y.scale(Math.sin(a) * 1.0));
