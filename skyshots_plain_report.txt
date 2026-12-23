@@ -1,0 +1,32 @@
+land vale: closest at 672, 100, 640, heart at 763, 100, 731 (reach 128)
+land vale at 763, 78, 731, camera at y=86
+land regolith: closest at 0, 100, 0, heart at 0, 100, 0 (reach 192)
+land regolith at 0, 100, 0, camera at y=69
+land wastes: closest at -832, 100, -768, heart at -923, 100, -859 (reach 128)
+land wastes at -923, 102, -859, camera at y=114
+land sea: closest at -896, 100, -672, heart at -1117, 100, -487 (reach 128)
+land sea at -1117, 63, -487, camera at y=69
+shaders in use: false, dome: color
+scarlet site -922 102 -858, cave BlockPos{x=-915, y=17, z=-854}, sea BlockPos{x=-921, y=63, z=-609}
+scarlet plan: 55 steps
+teleported to -921 103 -845 ok=true
+q235 advancements loaded: 186, recipes 521
+shot plain_scarlet_q239_porte_0_dos.png  sky=3.737 ms/frame over 103 frames  fps=7  land=scarlet_wastes  dome=color
+shot plain_scarlet_q239_porte_1_dos.png  sky=1.413 ms/frame over 19 frames  fps=10  land=scarlet_wastes  dome=color
+shot plain_scarlet_q239_porte_2_dos.png  sky=1.393 ms/frame over 20 frames  fps=10  land=scarlet_wastes  dome=color
+shot plain_scarlet_q239_porte_3_dos.png  sky=1.521 ms/frame over 19 frames  fps=10  land=scarlet_wastes  dome=color
+shot plain_scarlet_q239_porte_face.png  sky=1.401 ms/frame over 8 frames  fps=9  land=scarlet_wastes  dome=color
+shot plain_scarlet_q239_arc_vanilla_0_repos.png  sky=1.457 ms/frame over 22 frames  fps=9  land=scarlet_wastes  dome=color
+shot plain_scarlet_q239_arc_vanilla_0_bande.png  sky=1.377 ms/frame over 16 frames  fps=9  land=scarlet_wastes  dome=color
+shot plain_scarlet_q239_arc_vanilla_2_repos.png  sky=1.596 ms/frame over 12 frames  fps=7  land=scarlet_wastes  dome=color
+shot plain_scarlet_q239_arc_vanilla_2_bande.png  sky=1.851 ms/frame over 19 frames  fps=11  land=scarlet_wastes  dome=color
+shot plain_scarlet_q239_arc_vanilla_1_repos.png  sky=1.893 ms/frame over 15 frames  fps=11  land=scarlet_wastes  dome=color
+shot plain_scarlet_q239_arc_vanilla_1_bande.png  sky=1.453 ms/frame over 15 frames  fps=9  land=scarlet_wastes  dome=color
+shot plain_scarlet_q239_arc_astres_0_repos.png  sky=1.275 ms/frame over 19 frames  fps=9  land=scarlet_wastes  dome=color
+shot plain_scarlet_q239_arc_astres_0_bande.png  sky=1.026 ms/frame over 24 frames  fps=14  land=scarlet_wastes  dome=color
+shot plain_scarlet_q239_arc_astres_2_repos.png  sky=0.986 ms/frame over 19 frames  fps=14  land=scarlet_wastes  dome=color
+shot plain_scarlet_q239_arc_astres_2_bande.png  sky=1.062 ms/frame over 38 frames  fps=20  land=scarlet_wastes  dome=color
+shot plain_scarlet_q239_arc_astres_1_repos.png  sky=1.003 ms/frame over 27 frames  fps=23  land=scarlet_wastes  dome=color
+shot plain_scarlet_q239_arc_astres_1_bande.png  sky=1.037 ms/frame over 29 frames  fps=16  land=scarlet_wastes  dome=color
+q235 done
+done
