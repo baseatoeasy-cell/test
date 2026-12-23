@@ -1,0 +1,32 @@
+"Render thread" #1 prio=5 os_prio=0 cpu=183406.53ms elapsed=481.43s tid=0x00007fd72002db60 nid=0x1321 runnable  [0x00007fd7245fc000]
+   java.lang.Thread.State: RUNNABLE
+	at net.minecraft.world.level.BlockCollisions.computeNext(minecraft@1.20.1/BlockCollisions.java:105)
+	at com.google.common.collect.AbstractIterator.tryToComputeNext(com.google.common@31.1-jre/AbstractIterator.java:146)
+	at com.google.common.collect.AbstractIterator.hasNext(com.google.common@31.1-jre/AbstractIterator.java:141)
+	at com.google.common.collect.ImmutableCollection$Builder.addAll(com.google.common@31.1-jre/ImmutableCollection.java:464)
+	at com.google.common.collect.ImmutableList$Builder.addAll(com.google.common@31.1-jre/ImmutableList.java:868)
+	at net.minecraft.world.entity.Entity.m_198894_(minecraft@1.20.1/Entity.java:927)
+	at net.minecraft.world.entity.Entity.m_20272_(minecraft@1.20.1/Entity.java:891)
+	at net.minecraft.world.entity.Entity.m_6478_(minecraft@1.20.1/Entity.java:632)
+	at net.minecraft.world.entity.item.ItemEntity.m_8119_(minecraft@1.20.1/ItemEntity.java:138)
+	at net.minecraft.client.multiplayer.ClientLevel.m_104639_(minecraft@1.20.1/ClientLevel.java:274)
+	at net.minecraft.client.multiplayer.ClientLevel$$Lambda$11885/0x00007fd6a55ce688.accept(minecraft@1.20.1/Unknown Source)
+	at net.minecraft.world.level.Level.m_46653_(minecraft@1.20.1/Level.java:479)
+	at net.minecraft.client.multiplayer.ClientLevel.m_194182_(minecraft@1.20.1/ClientLevel.java:256)
+--
+"Server thread" #49 prio=5 os_prio=0 cpu=76254.01ms elapsed=443.23s tid=0x00007fd5ba810ba0 nid=0x138a runnable  [0x00007fd624bfb000]
+   java.lang.Thread.State: RUNNABLE
+	at com.google.common.collect.Iterators$1.next(com.google.common@31.1-jre/Iterators.java:146)
+	at net.minecraft.server.level.ServerChunkCache.m_8490_(minecraft@1.20.1/ServerChunkCache.java:341)
+	at net.minecraft.server.level.ServerChunkCache.m_201698_(minecraft@1.20.1/ServerChunkCache.java:312)
+	at net.minecraft.server.level.ServerLevel.m_8793_(minecraft@1.20.1/ServerLevel.java:305)
+	at net.minecraft.server.MinecraftServer.m_5703_(minecraft@1.20.1/MinecraftServer.java:893)
+	at net.minecraft.server.MinecraftServer.m_5705_(minecraft@1.20.1/MinecraftServer.java:814)
+	at net.minecraft.client.server.IntegratedServer.m_5705_(minecraft@1.20.1/IntegratedServer.java:89)
+	at net.minecraft.server.MinecraftServer.m_130011_(minecraft@1.20.1/MinecraftServer.java:661)
+	at net.minecraft.server.MinecraftServer.m_206580_(minecraft@1.20.1/MinecraftServer.java:251)
+	at net.minecraft.server.MinecraftServer$$Lambda$10480/0x00007fd6a5375c98.run(minecraft@1.20.1/Unknown Source)
+	at java.lang.Thread.run(java.base@17.0.21.1/Thread.java:840)
+
+"FileSystemWatchService" #50 daemon prio=5 os_prio=0 cpu=0.40ms elapsed=443.11s tid=0x00007fd64c0084a0 nid=0x138b runnable  [0x00007fd606efe000]
+ 21:12:57 up 18 min,  0 user,  load average: 6.77, 6.06, 3.21
