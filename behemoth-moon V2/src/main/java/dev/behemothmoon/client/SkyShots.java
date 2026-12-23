@@ -2456,6 +2456,8 @@ public final class SkyShots {
             fallen236(server, x, y, z, clear);
         } else if (part.equals("q236e")) {
             stopover236(server, x, y, z, clear);
+        } else if (part.equals("q237")) {
+            answers237(server, x, y, z, clear);
         } else {
             varkhun235(server, x, y, z, clear);
         }
@@ -3666,6 +3668,215 @@ public final class SkyShots {
         });
         STEPS.add(mc2 -> shot(mc2, "scarlet_q236_croissant_nuit"));
         STEPS.add(mc2 -> setTime(mc2, BASE_DAY + 300));
+        clear.run();
+    }
+
+    // ------------------------------------------------------------------ v2.36.1
+
+    /** A press or a release of a mouse button, as the game hands it to the mods; true when one of them kept it. */
+    private static boolean mouse237(int button, int action) {
+        return net.minecraftforge.client.ForgeHooksClient.onMouseButtonPre(button, action, 0);
+    }
+
+    /** The ballista fired with the mouse; the two peoples side by side; how many bridges are left; a sanctuary in an old land. */
+    private static void answers237(MinecraftServer server, int x, int y, int z, Runnable clear) {
+        dev.behemothmoon.worldgen.SanctuaireTrait.ancien = true;
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                var l = server.getLevel(Behemoon.LEVEL);
+                command(server, String.format("setblock %d %d %d behemothmoon:legion_baliste[facing=south]", x, y, z));
+                ServerPlayer p = sp(server);
+                p.getAbilities().flying = false;
+                p.onUpdateAbilities();
+                p.getInventory().clearContent();
+                p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+                p.setInvulnerable(true);
+                p.getInventory().add(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.ARROW, 5));
+                q235[1] = foe(l, net.minecraft.world.entity.EntityType.HUSK, x + 0.5, y, z + 22.5, 400, false);
+                look(server, new Vec3(x + 0.5, y, z - 1.6), new Vec3(x + 0.5, y + 1.5, z + 22.5));
+            });
+            mc2.options.hideGui = false;
+            return 20;
+        });
+        STEPS.add(mc2 -> {
+            click236(server, new BlockPos(x, y, z));
+            return 30;
+        });
+        STEPS.add(mc2 -> {
+            mc2.player.setXRot(1.5F);
+            mc2.player.setYRot(0);
+            log("q237 riding " + mc2.player.getVehicle());
+            return 6;
+        });
+        STEPS.add(mc2 -> shot(mc2, "scarlet_q237_baliste_ecran"));
+        for (int b = 0; b < 2; b++) {
+            final int bb = b;
+            STEPS.add(mc2 -> {
+                boolean kept = mouse237(bb, 1);
+                mouse237(bb, 0);
+                log("q237 button " + bb + " pressed: kept by the ballista " + kept);
+                return 4;
+            });
+            STEPS.add(mc2 -> shot(mc2, "scarlet_q237_baliste_tir_" + bb));
+            STEPS.add(mc2 -> 46);
+            STEPS.add(mc2 -> {
+                server.executeBlocking(() -> log("q237 after it: arrows left " + sp(server).getInventory().countItem(net.minecraft.world.item.Items.ARROW) + ", foe at " + ((net.minecraft.world.entity.LivingEntity) q235[1]).getHealth() + " of 400"));
+                return 1;
+            });
+        }
+        STEPS.add(mc2 -> {
+            mouse237(0, 1);
+            return 130;
+        });
+        STEPS.add(mc2 -> {
+            mouse237(0, 0);
+            server.executeBlocking(() -> log("q237 button held 130 ticks: arrows left " + sp(server).getInventory().countItem(net.minecraft.world.item.Items.ARROW)));
+            return 45;
+        });
+        STEPS.add(mc2 -> shot(mc2, "scarlet_q237_baliste_vide"));
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                sp(server).stopRiding();
+                sp(server).setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+                command(server, String.format("setblock %d %d %d air", x, y, z));
+            });
+            mc2.options.hideGui = true;
+            return 5;
+        });
+        clear.run();
+        // the two peoples in a row, grown and children, standing, sitting on nothing, walking
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                String[][] who = {{"behemothmoon:selenien_turquoise", "minecraft:none"}, {"behemothmoon:croissant_1", "minecraft:none"}, {"behemothmoon:croissant_2", "behemothmoon:croissant_cartographe"}, {"behemothmoon:selenien_ivoire_apparat", "minecraft:none"},
+                        {"behemothmoon:croissant_3", "behemothmoon:croissant_intendante"}, {"behemothmoon:croissant_1", "behemothmoon:croissant_voilier"}, {"behemothmoon:selenien_jade", "behemothmoon:val_cultivateur"}};
+                for (int i = 0; i < who.length; i++) {
+                    command(server, String.format(java.util.Locale.ROOT, "summon minecraft:villager %.1f %d %.1f {NoAI:1b,Rotation:[0f,0f],VillagerData:{type:\"%s\",profession:\"%s\",level:1},PersistenceRequired:1b}", x - 3.1 + 1.2 * i, y, z + 0.5, who[i][0], who[i][1]));
+                }
+                command(server, String.format(java.util.Locale.ROOT, "summon minecraft:villager %.1f %d %.1f {NoAI:1b,Age:-24000,Rotation:[0f,0f],VillagerData:{type:\"behemothmoon:selenien_turquoise\",profession:\"minecraft:none\",level:1}}", x - 1.0, y, z + 2.0));
+                command(server, String.format(java.util.Locale.ROOT, "summon minecraft:villager %.1f %d %.1f {NoAI:1b,Age:-24000,Rotation:[0f,0f],VillagerData:{type:\"behemothmoon:croissant_1\",profession:\"minecraft:none\",level:1}}", x + 0.4, y, z + 2.0));
+                look(server, new Vec3(x + 0.9, y + 0.1, z + 6.4), new Vec3(x + 0.6, y + 1.0, z + 0.5));
+            });
+            return 60;
+        });
+        STEPS.add(mc2 -> shot(mc2, "scarlet_q237_deux_peuples"));
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> look(server, new Vec3(x + 0.9, y + 0.1, z - 5.0), new Vec3(x + 0.6, y + 1.0, z + 0.5)));
+            return 20;
+        });
+        STEPS.add(mc2 -> shot(mc2, "scarlet_q237_deux_peuples_dos"));
+        clear.run();
+        // the bridges, on paper: chunks of the Vale with a crossing, and those where a bridge would still be built
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                var l = server.getLevel(Behemoon.LEVEL);
+                var g = dev.behemothmoon.worldgen.PontDuVal.curve(l);
+                var sampler = l.getChunkSource().randomState().sampler();
+                var found = l.getChunkSource().getGenerator().getBiomeSource().findClosestBiome3d(new BlockPos(x, 64, z), 6400, 48, 64, b -> b.is(BehemothMoon.id("selenian_vale")), sampler, l);
+                BlockPos o = found == null ? new BlockPos(x, 64, z) : found.getFirst();
+                int vale = 0, crossing = 0, useful = 0;
+                java.util.List<BlockPos> kept = new java.util.ArrayList<>(), before = new java.util.ArrayList<>();
+                long t0 = System.nanoTime(), asked = 0;
+                var r = net.minecraft.util.RandomSource.create(7);
+                for (int i = -64; i < 64; i++) {
+                    for (int k = -64; k < 64; k++) {
+                        int cx = o.getX() + i * 16, cz = o.getZ() + k * 16;
+                        if (!l.getChunkSource().getGenerator().getBiomeSource().getNoiseBiome(cx >> 2, 16, cz >> 2, sampler).is(BehemothMoon.id("selenian_vale"))) {
+                            continue;
+                        }
+                        vale++;
+                        var s = dev.behemothmoon.worldgen.PontDuVal.cross(g, cx, cz);
+                        if (s == null) {
+                            continue;
+                        }
+                        crossing++;
+                        boolean drawn = r.nextInt(10) == 0;
+                        if (drawn && before.stream().noneMatch(b -> b.distSqr(s.middle()) < 128 * 128)) {
+                            before.add(s.middle());
+                        }
+                        if (!drawn) {
+                            continue;
+                        }
+                        long t1 = System.nanoTime();
+                        boolean u = dev.behemothmoon.worldgen.PontDuVal.utile(g, s);
+                        asked = Math.max(asked, System.nanoTime() - t1);
+                        if (u) {
+                            useful++;
+                            if (kept.stream().noneMatch(b -> b.distSqr(s.middle()) < 384 * 384)) {
+                                kept.add(s.middle());
+                            }
+                        }
+                    }
+                }
+                log(String.format("q237 bridges over 2048 x 2048 around %s: %d chunks of Vale, %d with a crossing, bridges before %d, now %d (%d useful crossings drawn) %s; %.0f ms in all, %.1f ms the longest question", o.toShortString(), vale, crossing, before.size(), kept.size(), useful, kept,
+                        (System.nanoTime() - t0) / 1.0E6, asked / 1.0E6));
+            });
+            return 5;
+        });
+        // a land made before the sanctuaries: the chart, the arrow, and the stair that is dug on the way
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                var l = server.getLevel(Behemoon.LEVEL);
+                ServerPlayer p = sp(server);
+                SANCT[0] = dev.behemothmoon.thalven.Sanctuaires.pres(l, new BlockPos(x, y, z), 8000);
+                p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(dev.behemothmoon.croissant.EscaleObjets.CARTES.get(dev.behemothmoon.croissant.EscaleObjets.Sorte.RUINES).get()));
+                p.gameMode.useItem(p, p.level(), p.getMainHandItem(), net.minecraft.world.InteractionHand.MAIN_HAND);
+                command(server, "behemothmoon locate thalven");
+            });
+            return 60;
+        });
+        STEPS.add(mc2 -> {
+            mc2.options.hideGui = false;
+            log("q237 chart: cap " + CapHud.cap() + ", sanctuary " + SANCT[0]);
+            server.executeBlocking(() -> {
+                sp(server).setGameMode(net.minecraft.world.level.GameType.SPECTATOR);
+                var at = SANCT[0].offset(0, 0, 240);
+                look(server, new Vec3(at.getX() + 0.5, 130, at.getZ() + 0.5), Vec3.atCenterOf(SANCT[0]));
+            });
+            return 300;
+        });
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> look(server, new Vec3(SANCT[0].getX() + 0.5, 110, SANCT[0].getZ() + 162.5), Vec3.atCenterOf(SANCT[0]).add(0, 0, 19)));
+            return 400;
+        });
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                var l = server.getLevel(Behemoon.LEVEL);
+                log("q237 160 blocks away: land there " + l.hasChunkAt(SANCT[0]) + ", under it " + (l.hasChunkAt(SANCT[0]) ? l.getBlockState(dev.behemothmoon.thalven.Sanctuaires.pied(SANCT[0])) : "?"));
+                look(server, new Vec3(SANCT[0].getX() + 0.5, 110, SANCT[0].getZ() + 100.5), Vec3.atCenterOf(SANCT[0]).add(0, 0, 19));
+            });
+            return 240;
+        });
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                var l = server.getLevel(Behemoon.LEVEL);
+                log("q237 100 blocks away: under it " + l.getBlockState(dev.behemothmoon.thalven.Sanctuaires.pied(SANCT[0])));
+                BlockPos e = dev.behemothmoon.thalven.Sanctuaires.entree(SANCT[0]);
+                int top = l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, e.getX() + 3, e.getZ() + 3);
+                look(server, new Vec3(e.getX() + 14.5, top + 9, e.getZ() + 16.5), new Vec3(e.getX() + 0.5, top + 0.5, e.getZ() + 0.5));
+            });
+            return 80;
+        });
+        STEPS.add(mc2 -> shot(mc2, "scarlet_q237_sanctuaire_escalier"));
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                BlockPos f = dev.behemothmoon.thalven.Sanctuaires.pied(SANCT[0]);
+                look(server, new Vec3(f.getX() + 2.5, f.getY() + 1.2, f.getZ() + 13.5), new Vec3(f.getX() + 0.5, f.getY() + 3, f.getZ() + 0.5));
+            });
+            return 80;
+        });
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> log("q237 in the hall: " + server.getLevel(Behemoon.LEVEL).getEntitiesOfClass(dev.behemothmoon.creature.Thalven.class, new net.minecraft.world.phys.AABB(dev.behemothmoon.thalven.Sanctuaires.pied(SANCT[0])).inflate(14)).size() + " Thalven"));
+            return shot(mc2, "scarlet_q237_sanctuaire_salle");
+        });
+        STEPS.add(mc2 -> {
+            dev.behemothmoon.worldgen.SanctuaireTrait.ancien = false;
+            mc2.options.hideGui = true;
+            server.executeBlocking(() -> {
+                sp(server).setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+                look(server, new Vec3(x + 0.5, y + 1, z + 12.5), new Vec3(x + 0.5, y + 1, z + 0.5));
+            });
+            return 60;
+        });
         clear.run();
     }
 

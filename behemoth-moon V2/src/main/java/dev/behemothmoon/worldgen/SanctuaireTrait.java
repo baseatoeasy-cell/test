@@ -30,6 +30,8 @@ import net.minecraftforge.registries.ForgeRegistries;
  */
 public final class SanctuaireTrait extends Feature<NoneFeatureConfiguration> {
     private static final int R = 15;
+    /** (The CI plays a land made before the sanctuaries.) */
+    public static boolean ancien;
 
     public SanctuaireTrait() {
         super(NoneFeatureConfiguration.CODEC);
@@ -48,6 +50,9 @@ public final class SanctuaireTrait extends Feature<NoneFeatureConfiguration> {
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> c) {
         WorldGenLevel l = c.level();
         int cx = c.origin().getX() >> 4, cz = c.origin().getZ() >> 4;
+        if (ancien) {
+            return false;
+        }
         BlockPos p = Sanctuaires.ici(c.chunkGenerator(), l.getLevel().getChunkSource().randomState(), l.getSeed(), cx, cz);
         if (p == null) {
             return false;
