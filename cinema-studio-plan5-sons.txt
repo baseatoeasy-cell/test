@@ -1,0 +1,8 @@
+14.500 minecraft:entity.player.splash PLAYERS
+15.500 minecraft:ambient.underwater.enter AMBIENT
+15.500 minecraft:ambient.underwater.loop AMBIENT
+16.000 minecraft:ambient.underwater.loop.additions AMBIENT
+18.000 behemothmoon:creature.pelerin_du_croissant.ambient NEUTRAL
+23.000 behemothmoon:creature.kraken_des_profondeurs.ambient NEUTRAL
+28.000 minecraft:entity.player.levelup PLAYERS
+28.000 behemothmoon:epic_unlock MASTER
