@@ -1,0 +1,27 @@
+{
+  "type": "behemothmoon:graft",
+  "category": "equipment",
+  "pattern": [
+    "T T",
+    " P ",
+    "XMX"
+  ],
+  "key": {
+    "X": {
+      "item": "behemothmoon:legion_scale"
+    },
+    "P": {
+      "item": "behemothmoon:heliorite_boots"
+    },
+    "T": {
+      "item": "behemothmoon:ecaille_de_vesh"
+    },
+    "M": {
+      "item": "behemothmoon:sanguinite_ingot"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:legion_boots",
+    "count": 1
+  }
+}

@@ -53,8 +53,8 @@ def main():
         p = RES + f'behemothmoon_creatures/korvath{v}.json'; j = json.load(open(p))
         j['warps'] = {'korvath.' + n: ['korvath.' + s, k] for n, (s, k) in K.items()}
         j['clips'].update({'korvath.course': 0.72, 'korvath.epaule': 0.52, 'korvath.agenouille': 4.0, 'korvath.releve': 2.25})
-        j.update({'idle': 'korvath.garde', 'run': 'korvath.course', 'run_speed': 6.17, 'attack': 88, 'speed': 0.3, 'health': 1000, 'armor': 24})
-        j['behavior'].update({'legion': True, 'absorb': 0.25})
+        j.update({'idle': 'korvath.garde', 'run': 'korvath.course', 'run_speed': 6.17, 'attack': 70, 'speed': 0.3, 'health': 3000, 'armor': 24})
+        j['behavior'].update({'legion': True})
         ev, cl = j['sounds']['events'], j['sounds']['clips']
         for n in K:
             if n != 'garde':

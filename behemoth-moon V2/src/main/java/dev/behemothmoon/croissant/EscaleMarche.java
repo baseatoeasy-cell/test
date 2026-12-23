@@ -37,10 +37,11 @@ public final class EscaleMarche {
                     new Offre(2, M + "lunar_silver_ingot", 3, V + "redstone", 2, V + "compass", 1, 8),
                     new Offre(3, M + "carte_cotiere", 1, M + "lunar_silver_ingot", 4, M + "carte_des_courants", 1, 8),
                     new Offre(3, M + "crescent_crystal", 4, M + "selenite_gem", 4, V + "spyglass", 1, 8),
-                    new Offre(4, V + "map", 1, V + "paper", 4, M + "carte_des_ruines", 1, 3),
                     new Offre(4, M + "behemoth_ingot", 1, M + "moon_pearls", 6, M + "balise_de_plongee", 3, 6),
+                    new Offre(4, M + "behemoth_ingot", 3, M + "crescent_crystal", 12, M + "grappin_de_plongee", 1, 2),
                     new Offre(5, V + "compass", 1, M + "behemoth_ingot", 2, "aiguille", 1, 4),
-                    new Offre(5, M + "behemoth_ingot", 3, M + "crescent_crystal", 12, M + "grappin_de_plongee", 1, 2)),
+                    // (v2.37.0, Alexandre: the way to Thalven is his very last trade, at Master)
+                    new Offre(5, V + "map", 1, V + "paper", 4, M + "carte_des_ruines", 1, 3)),
             Escales.Metier.INTENDANTE, List.of(
                     new Offre(1, M + "gobie_des_greves_cru", 1, null, 0, M + "poisson_seche", 1, 16),
                     new Offre(1, M + "lamelle_varech_du_croissant", 8, null, 0, M + "prunelle_du_croissant", 5, 12),

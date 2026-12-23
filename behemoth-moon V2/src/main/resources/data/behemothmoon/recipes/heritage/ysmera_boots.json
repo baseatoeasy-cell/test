@@ -1,0 +1,27 @@
+{
+  "type": "behemothmoon:graft",
+  "category": "equipment",
+  "pattern": [
+    "T T",
+    " P ",
+    "XMX"
+  ],
+  "key": {
+    "X": {
+      "item": "behemothmoon:ysmera_sun"
+    },
+    "P": {
+      "item": "behemothmoon:selenite_boots"
+    },
+    "T": {
+      "item": "behemothmoon:etoffe_de_jade"
+    },
+    "M": {
+      "item": "behemothmoon:pollen_jade"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:ysmera_boots",
+    "count": 1
+  }
+}

@@ -93,7 +93,31 @@ public final class EscalePostes {
         FICHES.put(f.id, f);
         RegistryObject<Block> b = BLOCS.register(f.id, () -> f.large > 1 ? new Large(f) : new Simple(f));
         TOUS.put(f.id, b);
-        OBJETS.register(f.id, () -> new BlockItem(b.get(), new Item.Properties()));
+        OBJETS.register(f.id, () -> new Objet(b.get(), f));
+    }
+
+    /**
+     * v2.37.0 (Alexandre: Easy Villagers' trader block did not show their stations) - a mod that draws one of these blocks away from the
+     * world (a villager's trader block, a cart) asks its item to draw it: it is drawn from the same model, both cells of a pair
+     * centred on the place of one.
+     */
+    static final class Objet extends BlockItem {
+        final Fiche fiche;
+
+        Objet(Block b, Fiche f) {
+            super(b, new Item.Properties());
+            fiche = f;
+        }
+
+        @Override
+        public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> c) {
+            c.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
+                @Override
+                public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                    return EscaleVue.seul();
+                }
+            });
+        }
     }
 
     static void register(IEventBus bus) {

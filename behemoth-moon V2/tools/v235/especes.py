@@ -129,8 +129,8 @@ def elders():
 
 
 def ysmera():
-    b = {"width": 0.9, "height": 3.7, "health": 900, "speed": 0.25, "attack": 26, "armor": 16, "toughness": 8, "knockback_resistance": 1.0, "xp": [1500, 1800], "category": "monster", "fire_immune": True,
-         "idle": "ysmera.veille", "walk": "ysmera.marche", "walk_speed": 1.36, "death": "ysmera.envol", "behavior": {"legion": True, "detect": 40, "attacks": [], "dissolve": 0.5}, "sheet": "Ysmera (ChatGPT V6), v2.35.0: 900 HP; ray, celestial fire, chains, wraiths; phases at 60 and 40 %"}
+    b = {"width": 0.9, "height": 3.7, "health": 2000, "speed": 0.25, "attack": 26, "armor": 16, "toughness": 8, "knockback_resistance": 1.0, "xp": [1500, 1800], "category": "monster", "fire_immune": True,
+         "idle": "ysmera.veille", "walk": "ysmera.marche", "walk_speed": 1.36, "death": "ysmera.envol", "behavior": {"legion": True, "detect": 40, "attacks": [], "dissolve": 0.5}, "sheet": "Ysmera (ChatGPT V6), v2.37.0: 2000 HP; ray, celestial fire, chains, wraiths; phases at 60 and 40 %"}
     c = clips("ysmera")
     c.pop("ysmera.enchainement", None)
     T = [i / 20 for i in range(0, 113)]

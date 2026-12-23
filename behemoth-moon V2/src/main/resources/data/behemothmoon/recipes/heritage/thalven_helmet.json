@@ -1,0 +1,27 @@
+{
+  "type": "behemothmoon:graft",
+  "category": "equipment",
+  "pattern": [
+    "XTX",
+    "MPM",
+    " T "
+  ],
+  "key": {
+    "X": {
+      "item": "behemothmoon:thalven_geode"
+    },
+    "P": {
+      "item": "behemothmoon:lunar_silver_helmet"
+    },
+    "T": {
+      "item": "behemothmoon:etoffe_de_jade"
+    },
+    "M": {
+      "item": "behemothmoon:selenite_gem"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:thalven_helmet",
+    "count": 1
+  }
+}

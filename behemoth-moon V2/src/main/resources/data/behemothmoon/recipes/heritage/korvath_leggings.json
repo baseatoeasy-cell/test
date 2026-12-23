@@ -1,0 +1,27 @@
+{
+  "type": "behemothmoon:graft",
+  "category": "equipment",
+  "pattern": [
+    "MXM",
+    "XPX",
+    " T "
+  ],
+  "key": {
+    "X": {
+      "item": "behemothmoon:korvath_ingot"
+    },
+    "P": {
+      "item": "behemothmoon:sanguinite_leggings"
+    },
+    "T": {
+      "item": "behemothmoon:ecaille_de_vesh"
+    },
+    "M": {
+      "item": "behemothmoon:sanguinite_ingot"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:korvath_leggings",
+    "count": 1
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "particle": "behemothmoon:item/ysmera_grimoire"
+  },
+  "loader": "forge:separate_transforms",
+  "gui_light": "front",
+  "base": {
+    "parent": "minecraft:builtin/entity"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "behemothmoon:item/ysmera_grimoire"
+      }
+    },
+    "fixed": {
+      "parent": "minecraft:builtin/entity"
+    }
+  }
+}

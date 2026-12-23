@@ -189,8 +189,8 @@ def tracks():
 def species():
     rig, fx = tracks(); src = {c: round(rig.duration(c), 4) for c in rig.clip_names()}
     kinds = ['step', 'plaques', 'pointe', 'lame', 'pierre', 'taille', 'faille', 'salve', 'foudre', 'souffle', 'dragon', 'eruption', 'armement', 'reception', 'phase1', 'phase2', 'phase3']
-    d = {'width': 1.5, 'height': 4.15, 'health': 1024, 'speed': 0.31, 'attack': 104, 'armor': 28, 'toughness': 14, 'knockback_resistance': 1.0, 'xp': [2600, 3000], 'category': 'monster', 'fire_immune': True,
-         'idle': 'chef.en_garde', 'walk': 'chef.marche', 'walk_speed': 1.25, 'run': 'chef.course', 'run_speed': 7.1, 'death': 'chef.mort', 'hurt': '', 'behavior': {'legion': True, 'detect': 44, 'attacks': [], 'absorb': 0.42},
+    d = {'width': 1.5, 'height': 4.15, 'health': 5048, 'speed': 0.31, 'attack': 104, 'armor': 28, 'toughness': 14, 'knockback_resistance': 1.0, 'xp': [2600, 3000], 'category': 'monster', 'fire_immune': True,
+         'idle': 'chef.en_garde', 'walk': 'chef.marche', 'walk_speed': 1.25, 'run': 'chef.course', 'run_speed': 7.1, 'death': 'chef.mort', 'hurt': '', 'behavior': {'legion': True, 'detect': 44, 'attacks': []},
          'sheet': "Chef des Legions (ChatGPT V6), v2.36.0", 'model': 'chef_des_legions', 'clips': src, 'warps': {'chef.' + n: ['chef.' + s, k] for n, (s, k) in W.items()}, 'fx': fx}
     d['sounds'] = {'events': {k: f'behemothmoon:creature.chef_des_legions.{k}' for k in kinds}, 'clips': {'chef.' + c: [[t, k] for t, k in v] for c, v in S.items()}, 'interval': 0}
     json.dump(d, open(RES + 'behemothmoon_creatures/chef_des_legions.json', 'w'), separators=(',', ':')); print('species', os.path.getsize(RES + 'behemothmoon_creatures/chef_des_legions.json') // 1000, 'KB')

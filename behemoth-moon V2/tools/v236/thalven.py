@@ -61,7 +61,9 @@ def main():
     # what his people left in the sanctuary
     e = lambda i, a, b, k: {'type': 'minecraft:item', 'name': i if ':' in i else f'{M}:{i}', 'weight': k, 'functions': [{'function': 'minecraft:set_count', 'count': {'type': 'minecraft:uniform', 'min': a, 'max': b}}]}
     w(f'{D}/loot_tables/chests/sanctuaire.json', {'type': 'minecraft:chest', 'pools': [{'rolls': {'type': 'minecraft:uniform', 'min': 5, 'max': 8}, 'entries': [e('ration_des_iles', 2, 5, 8), e('toile_du_croissant', 2, 4, 7), e('cordage_du_croissant', 2, 5, 8), e('lunar_silver_ingot', 3, 8, 7), e('crescent_crystal', 3, 8, 7), e('moon_pearls', 2, 6, 5), e('minecraft:map', 1, 3, 5), e('carte_cotiere', 1, 1, 4), e('minecraft:golden_apple', 1, 2, 3), e('behemoth_ingot', 1, 3, 3), e('compote_de_prunelles', 1, 3, 5)]},
-      {'rolls': 1, 'entries': [e('behemoth_ingot', 2, 4, 3), e('heliorite', 1, 3, 2), e('minecraft:enchanted_golden_apple', 1, 1, 1)]}]})
+      {'rolls': 1, 'entries': [e('behemoth_ingot', 2, 4, 3), e('minecraft:enchanted_golden_apple', 1, 1, 1)]},
+      # v2.37.0 (Alexandre : pas d'héliorite dans ces coffres, ou vraiment 10 %)
+      {'rolls': 1, 'conditions': [{'condition': 'minecraft:random_chance', 'chance': 0.1}], 'entries': [e('heliorite', 1, 1, 1)]}]})
     print('Thalven written', os.path.getsize(B + 'thalven.json') // 1000, 'KB')
 
 
