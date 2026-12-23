@@ -1,0 +1,356 @@
+[19:28:02] [Render thread/ERROR]: Failed to verify authentication
+com.mojang.authlib.exceptions.InvalidCredentialsException: Status: 401
+	at com.mojang.authlib.exceptions.MinecraftClientHttpException.toAuthenticationException(MinecraftClientHttpException.java:56) ~[authlib-4.0.43.jar%2399!/:?]
+Caused by: com.mojang.authlib.exceptions.MinecraftClientHttpException: Status: 401
+[19:28:04] [Render thread/ERROR]: Error while loading the narrator
+com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
+	Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/mc/libraries/cpw/mods/securejarhandler/2.1.10/securejarhandler-2.1.10.jar:/home/runner/mc/libraries/org/ow2/asm/asm/9.7.1/asm-9.7.1.jar:/home/runner/mc/libraries/org/ow2/asm/asm-commons/9.7.1/asm-commons-9.7.1.jar:/home/runner/mc/libraries/org/ow2/asm/asm-tree/9.7.1/asm-tree-9.7.1.jar:/home/runner/mc/libraries/org/ow2/asm/asm-util/9.7.1/asm-util-9.7.1.jar:/home/runner/mc/libraries/org/ow2/asm/asm-analysis/9.7.1/asm-analysis-9.7.1.jar:/home/runner/mc/libraries/net/minecraftforge/accesstransformers/8.0.4/accesstransformers-8.0.4.jar:/home/runner/mc/libraries/org/antlr/antlr4-runtime/4.9.1/antlr4-runtime-4.9.1.jar:/home/runner/mc/libraries/net/minecraftforge/eventbus/6.0.5/eventbus-6.0.5.jar:/home/runner/mc/libraries/net/minecraftforge/forgespi/7.0.1/forgespi-7.0.1.jar:/home/runner/mc/libraries/net/minecraftforge/coremods/5.2.4/coremods-5.2.4.jar:/home/runner/mc/libraries/cpw/mods/modlauncher/10.0.9/modlauncher-10.0.9.jar:/home/runner/mc/libraries/net/minecraftforge/unsafe/0.2.0/unsafe-0.2.0.jar:/home/runner/mc/libraries/net/minecraftforge/mergetool/1.1.5/mergetool-1.1.5-api.jar:/home/runner/mc/libraries/com/electronwill/night-config/core/3.6.4/core-3.6.4.jar:/home/runner/mc/libraries/com/electronwill/night-config/toml/3.6.4/toml-3.6.4.jar:/home/runner/mc/libraries/org/apache/maven/maven-artifact/3.8.5/maven-artifact-3.8.5.jar:/home/runner/mc/libraries/net/jodah/typetools/0.6.3/typetools-0.6.3.jar:/home/runner/mc/libraries/net/minecrell/terminalconsoleappender/1.2.0/terminalconsoleappender-1.2.0.jar:/home/runner/mc/libraries/org/jline/jline-reader/3.12.1/jline-reader-3.12.1.jar:/home/runner/mc/libraries/org/jline/jline-terminal/3.12.1/jline-terminal-3.12.1.jar:/home/runner/mc/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar:/home/runner/mc/libraries/org/openjdk/nashorn/nashorn-core/15.4/nashorn-core-15.4.jar:/home/runner/mc/libraries/net/minecraftforge/JarJarSelector/0.3.19/JarJarSelector-0.3.19.jar:/home/runner/mc/libraries/net/minecraftforge/JarJarMetadata/0.3.19/JarJarMetadata-0.3.19.jar:/home/runner/mc/libraries/cpw/mods/bootstraplauncher/1.1.2/bootstraplauncher-1.1.2.jar:/home/runner/mc/libraries/net/minecraftforge/JarJarFileSystems/0.3.19/JarJarFileSystems-0.3.19.jar:/home/runner/mc/libraries/net/minecraftforge/fmlloader/1.20.1-47.4.0/fmlloader-1.20.1-47.4.0.jar:/home/runner/mc/libraries/net/minecraftforge/fmlearlydisplay/1.20.1-47.4.0/fmlearlydisplay-1.20.1-47.4.0.jar:/home/runner/mc/libraries/com/github/oshi/oshi-core/6.2.2/oshi-core-6.2.2.jar:/home/runner/mc/libraries/com/google/code/gson/gson/2.10/gson-2.10.jar:/home/runner/mc/libraries/com/google/guava/failureaccess/1.0.1/failureaccess-1.0.1.jar:/home/runner/mc/libraries/com/google/guava/guava/31.1-jre/guava-31.1-jre.jar:/home/runner/mc/libraries/com/ibm/icu/icu4j/71.1/icu4j-71.1.jar:/home/runner/mc/libraries/com/mojang/authlib/4.0.43/authlib-4.0.43.jar:/home/runner/mc/libraries/com/mojang/blocklist/1.0.10/blocklist-1.0.10.jar:/home/runner/mc/libraries/com/mojang/brigadier/1.1.8/brigadier-1.1.8.jar:/home/runner/mc/libraries/com/mojang/datafixerupper/6.0.8/datafixerupper-6.0.8.jar:/home/runner/mc/libraries/com/mojang/logging/1.1.1/logging-1.1.1.jar:/home/runner/mc/libraries/com/mojang/patchy/2.2.10/patchy-2.2.10.jar:/home/runner/mc/libraries/com/mojang/text2speech/1.17.9/text2speech-1.17.9.jar:/home/runner/mc/libraries/commons-codec/commons-codec/1.15/commons-codec-1.15.jar:/home/runner/mc/libraries/commons-io/commons-io/2.11.0/commons-io-2.11.0.jar:/home/runner/mc/libraries/commons-logging/commons-logging/1.2/commons-logging-1.2.jar:/home/runner/mc/libraries/io/netty/netty-buffer/4.1.82.Final/netty-buffer-4.1.82.Final.jar:/home/runner/mc/libraries/io/netty/netty-codec/4.1.82.Final/netty-codec-4.1.82.Final.jar:/home/runner/mc/libraries/io/netty/netty-common/4.1.82.Final/netty-common-4.1.82.Final.jar:/home/runner/mc/libraries/io/netty/netty-handler/4.1.82.Final/netty-handler-4.1.82.Final.jar:/home/runner/mc/libraries/io/netty/netty-resolver/4.1.82.Final/netty-resolver-4.1.82.Final.jar:/home/runner/mc/libraries/io/netty/netty-transport-classes-epoll/4.1.82.Final/netty-transport-classes-epoll-4.1.82.Final.jar:/home/runner/mc/libraries/io/netty/netty-transport-native-epoll/4.1.82.Final/netty-transport-native-epoll-4.1.82.Final-linux-aarch_64.jar:/home/runner/mc/libraries/io/netty/netty-transport-native-epoll/4.1.82.Final/netty-transport-native-epoll-4.1.82.Final-linux-x86_64.jar:/home/runner/mc/libraries/io/netty/netty-transport-native-unix-common/4.1.82.Final/netty-transport-native-unix-common-4.1.82.Final.jar:/home/runner/mc/libraries/io/netty/netty-transport/4.1.82.Final/netty-transport-4.1.82.Final.jar:/home/runner/mc/libraries/it/unimi/dsi/fastutil/8.5.9/fastutil-8.5.9.jar:/home/runner/mc/libraries/net/java/dev/jna/jna-platform/5.12.1/jna-platform-5.12.1.jar:/home/runner/mc/libraries/net/java/dev/jna/jna/5.12.1/jna-5.12.1.jar:/home/runner/mc/libraries/net/sf/jopt-simple/jopt-simple/5.0.4/jopt-simple-5.0.4.jar:/home/runner/mc/libraries/org/apache/commons/commons-compress/1.21/commons-compress-1.21.jar:/home/runner/mc/libraries/org/apache/commons/commons-lang3/3.12.0/commons-lang3-3.12.0.jar:/home/runner/mc/libraries/org/apache/httpcomponents/httpclient/4.5.13/httpclient-4.5.13.jar:/home/runner/mc/libraries/org/apache/httpcomponents/httpcore/4.4.15/httpcore-4.4.15.jar:/home/runner/mc/libraries/org/apache/logging/log4j/log4j-api/2.19.0/log4j-api-2.19.0.jar:/home/runner/mc/libraries/org/apache/logging/log4j/log4j-core/2.19.0/log4j-core-2.19.0.jar:/home/runner/mc/libraries/org/apache/logging/log4j/log4j-slf4j2-impl/2.19.0/log4j-slf4j2-impl-2.19.0.jar:/home/runner/mc/libraries/org/joml/joml/1.10.5/joml-1.10.5.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-glfw/3.3.1/lwjgl-glfw-3.3.1.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-glfw/3.3.1/lwjgl-glfw-3.3.1-natives-linux.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-jemalloc/3.3.1/lwjgl-jemalloc-3.3.1.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-jemalloc/3.3.1/lwjgl-jemalloc-3.3.1-natives-linux.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-openal/3.3.1/lwjgl-openal-3.3.1.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-openal/3.3.1/lwjgl-openal-3.3.1-natives-linux.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-opengl/3.3.1/lwjgl-opengl-3.3.1.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-opengl/3.3.1/lwjgl-opengl-3.3.1-natives-linux.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-stb/3.3.1/lwjgl-stb-3.3.1.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-stb/3.3.1/lwjgl-stb-3.3.1-natives-linux.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-tinyfd/3.3.1/lwjgl-tinyfd-3.3.1.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-tinyfd/3.3.1/lwjgl-tinyfd-3.3.1-natives-linux.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl/3.3.1/lwjgl-3.3.1.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl/3.3.1/lwjgl-3.3.1-natives-linux.jar:/home/runner/mc/libraries/org/slf4j/slf4j-api/2.0.1/slf4j-api-2.0.1.jar:/home/runner/mc/versions/forge-1.20.1-47.4.0/forge-1.20.1-47.4.0.jar)
+[19:28:04] [modloading-worker-0/WARN]: Configuration file /home/runner/game/config/behemothmoon-common.toml is not correct. Correcting
+[19:28:04] [modloading-worker-0/WARN]: Incorrect key behemoth_moon was corrected from null to its default, SimpleCommentedConfig:{}. 
+[19:28:04] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.frequency was corrected from null to its default, SimpleCommentedConfig:{}. 
+[19:28:04] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.frequency.chance was corrected from null to its default, 0.06. 
+[19:28:04] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.frequency.min_nights_between was corrected from null to its default, 12. 
+[19:28:04] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.frequency.valid_moon_phases was corrected from null to its default, [0, 1, 2, 3, 4, 5, 6, 7]. 
+[19:28:04] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.frequency.block_sleeping was corrected from null to its default, true. 
+[19:28:04] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns was corrected from null to its default, SimpleCommentedConfig:{}. 
+[19:28:04] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.ground_mobs was corrected from null to its default, [mutantmonsters:mutant_zombie, 12, 1, 1, mutantmonsters:mutant_skeleton, 12, 1, 1, mutantmonsters:mutant_creeper, 9, 1, 1, mutantmonsters:mutant_enderman, 7, 1, 1, born_in_chaos_v1:nightmare_stalker, 9, 1, 1, born_in_chaos_v1:lifestealer, 9, 1, 1, born_in_chaos_v1:scarlet_persecutor, 9, 1, 1, born_in_chaos_v1:skeleton_thrasher, 10, 1, 2, born_in_chaos_v1:zombie_bruiser, 10, 1, 2, mowziesmobs:umvuthana_raptor, 5, 1, 1, mowziesmobs:frostmaw, 2, 1, 1]. 
+[19:28:04] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.flying_mobs was corrected from null to its default, [iceandfire:stymphalian_bird, 6, 1, 2, saintsdragons:latcher, 8, 1, 2, saintsdragons:whettled, 8, 1, 2, mowziesmobs:naga, 6, 1, 1, alexscaves:vesper, 6, 1, 2, aether:zephyr, 5, 1, 1, twilightforest:wraith, 5, 1, 2, twilightforest:carminite_ghastguard, 3, 1, 1, minecraft:phantom, 6, 2, 3, minecraft:blaze, 4, 1, 2]. 
+[19:28:04] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.sea_mobs was corrected from null to its default, [cataclysm:deepling_brute, 10, 1, 2, cataclysm:deepling_angler, 8, 1, 2, cataclysm:deepling_warlock, 5, 1, 1, cataclysm:deepling_priest, 5, 1, 1, cataclysm:lionfish, 6, 1, 3, cataclysm:coralssus, 2, 1, 1, upgrade_aquatic:great_thrasher, 5, 1, 1, upgrade_aquatic:thrasher, 9, 1, 2, alexscaves:deep_one_knight, 7, 1, 2, alexscaves:deep_one_mage, 4, 1, 1, alexscaves:deep_one, 6, 1, 2, aquamirae:maw, 7, 1, 2, aquamirae:anglerfish, 7, 1, 2, aquamirae:eel, 4, 1, 1, undergarden:gwib, 5, 1, 2, deeperdarker:angler_fish, 4, 1, 2, minecraft:drowned, 5, 2, 3, minecraft:guardian, 4, 1, 2, iceandfire:siren, 3, 1, 1, iceandfire:sea_serpent, 2, 1, 1]. 
+[19:28:04] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.cave_mobs was corrected from null to its default, [alexscaves:vallumraptor, 5, 2, 3, alexscaves:tremorsaurus, 3, 1, 1, alexscaves:underzealot, 5, 1, 2, alexscaves:watcher, 3, 1, 1, alexscaves:corrodent, 5, 1, 2, alexscaves:magnetron, 3, 1, 1, alexscaves:teletor, 3, 1, 1, alexscaves:boundroid, 2, 1, 1, alexscaves:brainiac, 3, 1, 1, alexscaves:caniac, 3, 1, 2, alexscaves:licowitch, 2, 1, 1, alexscaves:forsaken, 1, 1, 1, deeperdarker:shattered, 5, 1, 2, deeperdarker:sculk_centipede, 4, 1, 2, deeperdarker:sludge, 3, 1, 1, deeperdarker:stalker, 2, 1, 1, undergarden:rotling, 4, 2, 3, undergarden:rotwalker, 5, 1, 2, undergarden:rotbeast, 2, 1, 1, undergarden:nargoyle, 3, 1, 1, undergarden:muncher, 3, 1, 2, undergarden:sploogie, 3, 1, 2, undergarden:forgotten, 4, 1, 2, twilightforest:troll, 4, 1, 2, twilightforest:minotaur, 4, 1, 2, twilightforest:king_spider, 3, 1, 1, twilightforest:fire_beetle, 3, 1, 2, twilightforest:pinch_beetle, 3, 1, 2, twilightforest:redcap, 3, 2, 3, twilightforest:blockchain_goblin, 3, 1, 1, twilightforest:lower_goblin_knight, 2, 1, 1, iceandfire:myrmex_soldier, 3, 1, 2, iceandfire:myrmex_sentinel, 2, 1, 1, iceandfire:dread_ghoul, 4, 1, 2, iceandfire:dread_thrall, 4, 2, 3, iceandfire:dread_knight, 2, 1, 1, iceandfire:dread_scuttler, 2, 1, 1, cataclysm:amethyst_crab, 2, 1, 1, cataclysm:koboleton, 4, 1, 2]. 
+[19:28:04] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.burrower_weight was corrected from null to its default, 10. 
+[19:28:04] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.deep_burrower_weight was corrected from null to its default, 4. 
+[19:28:04] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.deep_burrower_digs was corrected from null to its default, true. 
+[19:28:04] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.endgels_enabled was corrected from null to its default, true. 
+[19:28:04] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.endgels_min was corrected from null to its default, 1. 
+[19:28:04] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.endgels_max was corrected from null to its default, 2. 
+[19:28:04] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.deep_burrower_natural_spawns was corrected from null to its default, true. 
+[19:28:04] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.deep_burrower_max_y was corrected from null to its default, 0. 
+[19:28:04] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.deep_burrower_natural_chance was corrected from null to its default, 1.0. 
+[19:28:04] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.deep_burrower_biome_blacklist was corrected from null to its default, [alexscaves:*, minecraft:deep_dark, biomesoplenty:glowing_grotto, biomesoplenty:spider_nest, regions_unexplored:ancient_delta, regions_unexplored:bioshroom_caves, regions_unexplored:prismachasm, regions_unexplored:redstone_caves, deeperdarker:*, undergarden:*]. 
+[19:28:04] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.wave_ravagers was corrected from null to its default, 1. 
+[19:28:04] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.wave_stalkers was corrected from null to its default, 4. 
+[19:28:04] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.max_mobs_per_player was corrected from null to its default, 10. 
+[19:28:04] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.flying_share was corrected from null to its default, 0.25. 
+[19:28:04] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.spawn_interval_seconds was corrected from null to its default, 4. 
+[19:28:04] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.spawn_distance_min was corrected from null to its default, 24. 
+[19:28:04] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.spawn_distance_max was corrected from null to its default, 48. 
+[19:28:04] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.xp_multiplier was corrected from null to its default, 2.0. 
+[19:28:04] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.despawn_when_moon_ends was corrected from null to its default, true. 
+[19:28:04] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.waves_enabled was corrected from null to its default, true. 
+[19:28:04] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.wave_count was corrected from null to its default, 5. 
+[19:28:04] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.wave_seconds was corrected from null to its default, 120. 
+[19:28:04] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.wave_stat_bonus was corrected from null to its default, 0.15. 
+[19:28:04] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.wave_spawn_boost was corrected from null to its default, 0.5. 
+[19:28:04] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.wave_interval_cut was corrected from null to its default, 0.15. 
+[19:28:04] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.hunt_range was corrected from null to its default, 64.0. 
+[19:28:04] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.clear_skies was corrected from null to its default, true. 
+[19:28:04] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.messages was corrected from null to its default, SimpleCommentedConfig:{}. 
+[19:28:04] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.messages.name was corrected from null to its default, Behemoth Moon. 
+[19:28:04] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.messages.rise_message was corrected from null to its default, The Heavy Hitters Are Out.... 
+[19:28:04] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.messages.set_message was corrected from null to its default, The Behemoth Moon fades. The heavy hitters retreat into the dark.. 
+[19:28:04] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.messages.color was corrected from null to its default, c2185b. 
+[19:28:04] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.visuals_and_sounds was corrected from null to its default, SimpleCommentedConfig:{}. 
+[19:28:04] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.visuals_and_sounds.heritage_auras was corrected from null to its default, true. 
+[19:28:04] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.visuals_and_sounds.moon_color was corrected from null to its default, d81b72. 
+[19:28:04] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.visuals_and_sounds.sky_light_color was corrected from null to its default, 7a1060. 
+[19:28:04] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.visuals_and_sounds.moon_size was corrected from null to its default, 34.0. 
+[19:28:04] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.visuals_and_sounds.custom_moon_texture was corrected from null to its default, true. 
+[19:28:04] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.visuals_and_sounds.rise_sound was corrected from null to its default, true. 
+[19:28:04] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.visuals_and_sounds.rise_sound_volume was corrected from null to its default, 1.0. 
+[19:28:04] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.visuals_and_sounds.ambient_music was corrected from null to its default, true. 
+[19:28:04] [modloading-worker-0/WARN]: Incorrect key moon_cycle.moon_weights was corrected from null to its default, [behemothmoon:behemoth_moon, 21, enhancedcelestials:super_blood_moon, 15, enhancedcelestials:super_blue_moon, 15, enhancedcelestials:super_harvest_moon, 15, enhancedcelestials:super_moon, 15, enhancedcelestials:blood_moon, 40, enhancedcelestials:blue_moon, 40, enhancedcelestials:harvest_moon, 40, behemothmoon:ordinary_night, 99]. 
+[19:28:04] [modloading-worker-0/WARN]: Incorrect key happy_day.moon_merchant.offers was corrected from null to its default, [behemothmoon:behemoth_shard, 3, minecraft:emerald, 8, 10, behemothmoon:behemoth_ingot, 1, minecraft:emerald_block, 3, 3, behemothmoon:behemoth_block, 8, minecraft:emerald, 10, 4, behemothmoon:blank_lunar_seal, 2, behemothmoon:behemoth_shard, 4, 4, behemothmoon:seal_super_moon, 1, behemothmoon:behemoth_shard, 8, 2, behemothmoon:seal_harvest_moon, 1, behemothmoon:behemoth_shard, 8, 2, behemothmoon:seal_blue_moon, 1, behemothmoon:behemoth_shard, 8, 2, behemothmoon:seal_blood_moon, 1, behemothmoon:behemoth_shard, 8, 2, behemothmoon:seal_super_harvest_moon, 1, behemothmoon:behemoth_shard, 14, 1, behemothmoon:seal_super_blue_moon, 1, behemothmoon:behemoth_shard, 14, 1, behemothmoon:seal_super_blood_moon, 1, behemothmoon:behemoth_shard, 14, 1, behemothmoon:seal_behemoth_moon, 1, behemothmoon:behemoth_shard, 24, 1]. 
+[19:28:05] [Worker-Main-2/WARN]: Texture behemothmoon:item/encensoir_frondes with size 24x24 limits mip level from 4 to 3
+[19:28:06] [Render thread/INFO]: [Behemoon] health limit raised to 1000000.0
+[19:28:06] [Render thread/INFO]: [Behemoon] armour limit raised to 1000.0
+[19:28:06] [Render thread/INFO]: [Behemoon] toughness limit raised to 1000.0
+[19:28:08] [Render thread/ERROR]: Error starting SoundSystem. Turning off sounds & music
+java.lang.IllegalStateException: Failed to open OpenAL device
+[19:28:09] [Render thread/INFO]: [SkyShots] creating the test world
+[19:28:09] [Worker-Main-1/ERROR]: GET request failed. Response Code: 301
+[19:28:09] [Realms Notification Availability checker #1/INFO]: Could not authorize you against Realms server: javax.ws.rs.BadRequestException: Invalid session
+[19:28:09] [Render thread/WARN]: Creating a MAX function between two non-overlapping inputs: HolderHolder[function=Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/factor]=Marker[type=FlatCache, wrapped=HolderHolder[function=Direct{Marker[type=Cache2D, wrapped=HolderHolder[function=Direct{Ap2[type=ADD, argument1=HolderHolder[function=Direct{Constant[value=10.0]}], argument2=HolderHolder[function=Direct{Ap2[type=MUL, argument1=HolderHolder[function=Direct{INSTANCE}], argument2=HolderHolder[function=Direct{Ap2[type=ADD, argument1=HolderHolder[function=Direct{Constant[value=-10.0]}], argument2=HolderHolder[function=Direct{Spline[spline=Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/continents]=Marker[type=FlatCache, wrapped=HolderHolder[function=Direct{Spline[spline=Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/temperature]=null}], locations=[F@39153b05, values=[Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_continents]=null}], locations=[F@26fee641, values=[Constant[value=-0.32], Constant[value=0.78]], derivatives=[F@32fb4a87, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_continents]=null}], locations=[F@37ecc472, values=[Constant[value=-0.62], Constant[value=-0.35], Constant[value=-0.12], Constant[value=0.12], Constant[value=0.45]], derivatives=[F@27311c99, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_continents]=null}], locations=[F@76ac3ad0, values=[Constant[value=-0.62], Constant[value=-0.35], Constant[value=-0.12], Constant[value=0.12], Constant[value=0.45]], derivatives=[F@1e6be9f0, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_continents]=null}], locations=[F@4ff5711b, values=[Constant[value=-0.71], Constant[value=1.05]], derivatives=[F@608f79a8, minValue=-Infinity, maxValue=Infinity]], derivatives=[F@77e2a5d3, minValue=-Infinity, maxValue=Infinity]]}]]}], locations=[F@3687f6b6, values=[Constant[value=3.95], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/erosion]=Marker[type=FlatCache, wrapped=HolderHolder[function=Direct{Spline[spline=Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/temperature]=null}], locations=[F@521e34d4, values=[Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@49c74506, values=[Constant[value=-0.07], Constant[value=0.43]], derivatives=[F@2be9add0, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@2252dc5d, values=[Constant[value=-0.88], Constant[value=-0.12]], derivatives=[F@149e457, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@72557e0d, values=[Constant[value=-0.88], Constant[value=-0.12]], derivatives=[F@14b4caba, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@20305c45, values=[Constant[value=-1.05], Constant[value=-0.05]], derivatives=[F@6e157f48, minValue=-Infinity, maxValue=Infinity]], derivatives=[F@37e9d191, minValue=-Infinity, maxValue=Infinity]]}]]}], locations=[F@53a3ccc, values=[Multipoint[coordinate=weirdness, locations=[F@27ca8a5a, values=[Constant[value=6.3], Constant[value=6.25]], derivatives=[F@62604ed4, minValue=6.25, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@1bfc6e50, values=[Constant[value=6.3], Constant[value=2.67]], derivatives=[F@4f74edbf, minValue=2.67, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@3c1f2651, values=[Constant[value=6.3], Constant[value=6.25]], derivatives=[F@5ce9c9e8, minValue=6.25, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@249fa2cb, values=[Constant[value=6.3], Constant[value=6.25]], derivatives=[F@4c6ebaf2, minValue=6.25, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@9063080, values=[Constant[value=2.67], Constant[value=6.3]], derivatives=[F@1bb21ec1, minValue=2.67, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@42626e86, values=[Constant[value=6.3], Constant[value=6.25]], derivatives=[F@7be2f512, minValue=6.25, maxValue=6.3], Constant[value=6.25], Multipoint[coordinate=ridges, locations=[F@435848de, values=[Constant[value=6.25], Multipoint[coordinate=weirdness, locations=[F@48971262, values=[Constant[value=6.25], Constant[value=0.625]], derivatives=[F@19d043a8, minValue=0.625, maxValue=6.25]], derivatives=[F@75f67fe5, minValue=0.625, maxValue=6.25], Multipoint[coordinate=ridges, locations=[F@7469c73d, values=[Constant[value=6.25], Multipoint[coordinate=weirdness, locations=[F@41dcfd0, values=[Constant[value=6.25], Constant[value=0.625]], derivatives=[F@1fcb01f8, minValue=0.625, maxValue=6.25]], derivatives=[F@59845cb3, minValue=0.625, maxValue=6.25], Constant[value=6.25]], derivatives=[F@63ee2891, minValue=0.625, maxValue=6.3], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/erosion]=Marker[type=FlatCache, wrapped=HolderHolder[function=Direct{Spline[spline=Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/temperature]=null}], locations=[F@521e34d4, values=[Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@49c74506, values=[Constant[value=-0.07], Constant[value=0.43]], derivatives=[F@2be9add0, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@2252dc5d, values=[Constant[value=-0.88], Constant[value=-0.12]], derivatives=[F@149e457, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@72557e0d, values=[Constant[value=-0.88], Constant[value=-0.12]], derivatives=[F@14b4caba, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@20305c45, values=[Constant[value=-1.05], Constant[value=-0.05]], derivatives=[F@6e157f48, minValue=-Infinity, maxValue=Infinity]], derivatives=[F@37e9d191, minValue=-Infinity, maxValue=Infinity]]}]]}], locations=[F@9670873, values=[Multipoint[coordinate=weirdness, locations=[F@4ee41c66, values=[Constant[value=6.3], Constant[value=5.47]], derivatives=[F@35fea0cd, minValue=5.47, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@2746bc43, values=[Constant[value=6.3], Constant[value=2.67]], derivatives=[F@16d31c48, minValue=2.67, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@783a35d8, values=[Constant[value=6.3], Constant[value=5.47]], derivatives=[F@38821ada, minValue=5.47, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@2ab40d2d, values=[Constant[value=6.3], Constant[value=5.47]], derivatives=[F@240b656f, minValue=5.47, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@db610c3, values=[Constant[value=2.67], Constant[value=6.3]], derivatives=[F@254a9f65, minValue=2.67, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@2f1d2384, values=[Constant[value=6.3], Constant[value=5.47]], derivatives=[F@50c20b15, minValue=5.47, maxValue=6.3], Constant[value=5.47], Multipoint[coordinate=ridges, locations=[F@6dcf39c6, values=[Constant[value=5.47], Multipoint[coordinate=weirdness, locations=[F@1c0f32ad, values=[Constant[value=5.47], Constant[value=0.625]], derivatives=[F@5a4833ab, minValue=0.625, maxValue=5.47]], derivatives=[F@1a920154, minValue=0.625, maxValue=5.47], Multipoint[coordinate=ridges, locations=[F@e870ac9, values=[Constant[value=5.47], Multipoint[coordinate=weirdness, locations=[F@6b78cbee, values=[Constant[value=5.47], Constant[value=0.625]], derivatives=[F@70b67841, minValue=0.625, maxValue=5.47]], derivatives=[F@7aa44fa2, minValue=0.625, maxValue=5.47], Constant[value=5.47]], derivatives=[F@4c43c37d, minValue=0.625, maxValue=6.3], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/erosion]=Marker[type=FlatCache, wrapped=HolderHolder[function=Direct{Spline[spline=Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/temperature]=null}], locations=[F@521e34d4, values=[Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@49c74506, values=[Constant[value=-0.07], Constant[value=0.43]], derivatives=[F@2be9add0, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@2252dc5d, values=[Constant[value=-0.88], Constant[value=-0.12]], derivatives=[F@149e457, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@72557e0d, values=[Constant[value=-0.88], Constant[value=-0.12]], derivatives=[F@14b4caba, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@20305c45, values=[Constant[value=-1.05], Constant[value=-0.05]], derivatives=[F@6e157f48, minValue=-Infinity, maxValue=Infinity]], derivatives=[F@37e9d191, minValue=-Infinity, maxValue=Infinity]]}]]}], locations=[F@61c946a0, values=[Multipoint[coordinate=weirdness, locations=[F@227e4ea8, values=[Constant[value=6.3], Constant[value=5.08]], derivatives=[F@7a7fdc1a, minValue=5.08, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@28f5a003, values=[Constant[value=6.3], Constant[value=2.67]], derivatives=[F@3220ffb, minValue=2.67, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@53791a39, values=[Constant[value=6.3], Constant[value=5.08]], derivatives=[F@57629340, minValue=5.08, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@5292d417, values=[Constant[value=6.3], Constant[value=5.08]], derivatives=[F@415c5469, minValue=5.08, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@5aef36a9, values=[Constant[value=2.67], Constant[value=6.3]], derivatives=[F@19544627, minValue=2.67, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@5da20b76, values=[Constant[value=6.3], Constant[value=5.08]], derivatives=[F@7e7ee3b7, minValue=5.08, maxValue=6.3], Constant[value=5.08], Multipoint[coordinate=ridges, locations=[F@5d87c8af, values=[Constant[value=5.08], Multipoint[coordinate=weirdness, locations=[F@66d9c846, values=[Constant[value=5.08], Constant[value=0.625]], derivatives=[F@2b6d9650, minValue=0.625, maxValue=5.08]], derivatives=[F@2287bbd1, minValue=0.625, maxValue=5.08], Multipoint[coordinate=ridges, locations=[F@41a6cd9e, values=[Constant[value=5.08], Multipoint[coordinate=weirdness, locations=[F@6915b614, values=[Constant[value=5.08], Constant[value=0.625]], derivatives=[F@2e0d6270, minValue=0.625, maxValue=5.08]], derivatives=[F@314b0d53, minValue=0.625, maxValue=5.08], Constant[value=5.08]], derivatives=[F@4676fcd9, minValue=0.625, maxValue=6.3], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/erosion]=Marker[type=FlatCache, wrapped=HolderHolder[function=Direct{Spline[spline=Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/temperature]=null}], locations=[F@521e34d4, values=[Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@49c74506, values=[Constant[value=-0.07], Constant[value=0.43]], derivatives=[F@2be9add0, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@2252dc5d, values=[Constant[value=-0.88], Constant[value=-0.12]], derivatives=[F@149e457, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@72557e0d, values=[Constant[value=-0.88], Constant[value=-0.12]], derivatives=[F@14b4caba, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@20305c45, values=[Constant[value=-1.05], Constant[value=-0.05]], derivatives=[F@6e157f48, minValue=-Infinity, maxValue=Infinity]], derivatives=[F@37e9d191, minValue=-Infinity, maxValue=Infinity]]}]]}], locations=[F@2975715, values=[Multipoint[coordinate=weirdness, locations=[F@47ccbbd5, values=[Constant[value=6.3], Constant[value=4.69]], derivatives=[F@2e8417ea, minValue=4.69, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@5f65a6d7, values=[Constant[value=6.3], Constant[value=2.67]], derivatives=[F@67726dd1, minValue=2.67, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@45c270f9, values=[Constant[value=6.3], Constant[value=4.69]], derivatives=[F@4b7704ec, minValue=4.69, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@39d6504b, values=[Constant[value=6.3], Constant[value=4.69]], derivatives=[F@4dbeae45, minValue=4.69, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@1bad5ab3, values=[Constant[value=2.67], Constant[value=6.3]], derivatives=[F@688e6d4e, minValue=2.67, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@63513c1c, values=[Constant[value=6.3], Constant[value=4.69]], derivatives=[F@5b256ab5, minValue=4.69, maxValue=6.3], Multipoint[coordinate=ridges, locations=[F@2a2cdba0, values=[Multipoint[coordinate=weirdness, locations=[F@31d327b6, values=[Constant[value=6.3], Constant[value=4.69]], derivatives=[F@5b084c4c, minValue=4.69, maxValue=6.3], Constant[value=1.56]], derivatives=[F@2b08f55a, minValue=1.56, maxValue=6.3], Multipoint[coordinate=ridges, locations=[F@67b5da40, values=[Multipoint[coordinate=weirdness, locations=[F@4ff3af97, values=[Constant[value=6.3], Constant[value=4.69]], derivatives=[F@5680f009, minValue=4.69, maxValue=6.3], Constant[value=1.56]], derivatives=[F@3a4e6da6, minValue=1.56, maxValue=6.3], Multipoint[coordinate=ridges, locations=[F@73e0c775, values=[Multipoint[coordinate=weirdness, locations=[F@213d5189, values=[Constant[value=6.3], Constant[value=4.69]], derivatives=[F@70eced1f, minValue=4.69, maxValue=6.3], Constant[value=1.37]], derivatives=[F@39068df9, minValue=1.37, maxValue=6.3], Multipoint[coordinate=ridges, locations=[F@4ca83ec3, values=[Multipoint[coordinate=weirdness, locations=[F@7d29fc6, values=[Constant[value=6.3], Constant[value=4.69]], derivatives=[F@10c11e36, minValue=4.69, maxValue=6.3], Constant[value=1.37]], derivatives=[F@1da53092, minValue=1.37, maxValue=6.3], Constant[value=4.69]], derivatives=[F@10f64bc3, minValue=1.37, maxValue=6.3]], derivatives=[F@3c9cab4, minValue=0.625, maxValue=6.3]]}], minValue=-9.375, maxValue=-3.6999998092651367]}], minValue=-9.375, maxValue=-3.6999998092651367]}], minValue=0.625, maxValue=6.300000190734863]}]]}]]}] and HolderHolder[function=Direct{Constant[value=6.5]}]
+[19:28:42] [Render thread/INFO]: [System] [CHAT] ☀ You feel an ancient, wise gaze settle upon you...
+[19:28:45] [Server thread/INFO]: [SkyShots] land vale: closest at 672, 100, 640, heart at 763, 100, 731 (reach 128)
+[19:28:46] [Server thread/INFO]: [SkyShots] land vale at 763, 78, 731, camera at y=86
+[19:28:48] [Server thread/INFO]: [SkyShots] land regolith: closest at 0, 100, 0, heart at 0, 100, 0 (reach 192)
+[19:29:19] [Server thread/INFO]: [SkyShots] land regolith at 0, 100, 0, camera at y=69
+[19:29:19] [Server thread/INFO]: [SkyShots] land wastes: closest at -832, 100, -768, heart at -923, 100, -859 (reach 128)
+[19:29:20] [Server thread/INFO]: [SkyShots] land wastes at -923, 102, -859, camera at y=114
+[19:29:20] [Server thread/INFO]: [SkyShots] land sea: closest at -896, 100, -672, heart at -1117, 100, -487 (reach 128)
+[19:29:21] [Server thread/INFO]: [SkyShots] land sea at -1117, 63, -487, camera at y=69
+[19:29:21] [Render thread/INFO]: [Behemoon] no shader loader (Iris API) found: the sky is drawn for the plain game
+[19:29:21] [Render thread/INFO]: [SkyShots] shaders in use: false, dome: color
+[19:29:24] [Server thread/INFO]: [SkyShots] scarlet site -922 102 -858, cave BlockPos{x=-915, y=17, z=-854}, sea BlockPos{x=-921, y=63, z=-609}
+[19:29:24] [Render thread/INFO]: [SkyShots] scarlet plan: 132 steps
+[19:29:26] [Render thread/INFO]: [SkyShots] teleported to -921 103 -845 ok=true
+[19:29:31] [Server thread/INFO]: [SkyShots] q235 advancements loaded: 186, recipes 521
+[19:29:32] [Render thread/INFO]: [System] [CHAT] SkyTester has reached the goal [What They Leave]
+[19:29:34] [Server thread/INFO]: [SkyShots] q235 368 wound: husk -334.6 by player
+[19:29:34] [Server thread/INFO]: [SkyShots] q235 368 wound: husk -334.6 by player
+[19:29:34] [Server thread/INFO]: [SkyShots] q235 368 wound: husk -334.6 by player
+[19:29:34] [Render thread/INFO]: [SkyShots] q238 9_griffe at 9 ticks: light 132, using false
+[19:29:34] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q238_9_griffe.png  sky=3.420 ms/frame over 102 frames  fps=13  land=scarlet_wastes  dome=color
+[19:29:37] [Server thread/INFO]: [SkyShots] q238 9_griffe: lost 335 335 335; recharge of main 0.34, off 0.00; wear 1, absorption 0
+[19:29:40] [Server thread/INFO]: [SkyShots] q235 486 wound: husk -334.6 by player
+[19:29:40] [Server thread/INFO]: [SkyShots] q235 486 wound: husk -137.8 by player
+[19:29:40] [Server thread/INFO]: [SkyShots] q235 486 wound: husk -137.8 by player
+[19:29:42] [Server thread/INFO]: [SkyShots] q238 9_marteau: lost 335 138 138; recharge of main 0.00, off 0.00; wear 1, absorption 0
+[19:29:45] [Server thread/INFO]: [SkyShots] q235 578 wound: husk -120.0 by player
+[19:29:45] [Server thread/INFO]: [SkyShots] q235 578 wound: husk -120.0 by player
+[19:29:45] [Server thread/INFO]: [SkyShots] q235 578 wound: husk -120.0 by player
+[19:29:47] [Server thread/INFO]: [SkyShots] q238 9_cor: lost 120 120 120; recharge of main 0.85, off 0.00; wear 1, absorption 20
+[19:29:50] [Server thread/INFO]: [SkyShots] q235 673 wound: husk -58.0 by player
+[19:29:50] [Server thread/INFO]: [SkyShots] q235 677 wound: husk -58.0 by player
+[19:29:50] [Server thread/INFO]: [SkyShots] q235 681 wound: husk -58.0 by player
+[19:29:50] [Render thread/INFO]: [SkyShots] q238 9_grimoire at 20 ticks: light 610, using false
+[19:29:50] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q238_9_grimoire.png  sky=1.017 ms/frame over 234 frames  fps=24  land=scarlet_wastes  dome=color
+[19:29:50] [Server thread/INFO]: [SkyShots] q235 685 wound: husk -58.0 by player
+[19:29:50] [Server thread/INFO]: [SkyShots] q235 689 wound: husk -58.0 by player
+[19:29:51] [Server thread/INFO]: [SkyShots] q235 693 wound: husk -58.0 by player
+[19:29:52] [Server thread/INFO]: [SkyShots] q238 9_grimoire: lost 348 0 0; recharge of main 0.66, off 0.00; wear 1, absorption 0
+[19:29:55] [Server thread/INFO]: [SkyShots] q235 777 wound: husk -260.0 by player
+[19:29:55] [Server thread/INFO]: [SkyShots] q235 777 wound: husk -260.0 by player
+[19:29:55] [Server thread/INFO]: [SkyShots] q235 777 wound: husk -260.0 by player
+[19:29:55] [Render thread/INFO]: [SkyShots] q238 9_eclairs at 21 ticks: light 890, using false
+[19:29:55] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q238_9_eclairs.png  sky=0.692 ms/frame over 113 frames  fps=24  land=scarlet_wastes  dome=color
+[19:29:57] [Server thread/INFO]: [SkyShots] q238 9_eclairs: lost 260 260 260; recharge of main 0.64, off 0.00; wear 1, absorption 0
+[19:30:00] [Server thread/INFO]: [SkyShots] q235 883 wound: husk -50.0 by player
+[19:30:00] [Server thread/INFO]: [SkyShots] q235 883 wound: husk -50.0 by player
+[19:30:01] [Server thread/INFO]: [SkyShots] q235 903 wound: husk -50.0 by player
+[19:30:01] [Server thread/INFO]: [SkyShots] q235 903 wound: husk -50.0 by player
+[19:30:01] [Render thread/INFO]: [SkyShots] q238 9_bracelet at 50 ticks: light 252, using false
+[19:30:01] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q238_9_bracelet_1.png  sky=0.660 ms/frame over 130 frames  fps=23  land=scarlet_wastes  dome=color
+[19:30:02] [Server thread/INFO]: [SkyShots] q235 923 wound: husk -50.0 by player
+[19:30:02] [Server thread/INFO]: [SkyShots] q235 923 wound: husk -50.0 by player
+[19:30:03] [Server thread/INFO]: [SkyShots] q235 943 wound: husk -50.0 by player
+[19:30:03] [Server thread/INFO]: [SkyShots] q235 943 wound: husk -50.0 by player
+[19:30:04] [Render thread/INFO]: [SkyShots] q238 9_bracelet at 110 ticks: light 0, using false
+[19:30:04] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q238_9_bracelet_2.png  sky=0.665 ms/frame over 68 frames  fps=22  land=scarlet_wastes  dome=color
+[19:30:05] [Server thread/INFO]: [SkyShots] q238 9_bracelet: lost 200 200; recharge of main 0.41, off 0.00; wear 1, absorption 0
+[19:30:07] [Server thread/INFO]: [SkyShots] q235 1018 wound: husk -334.6 by player
+[19:30:07] [Render thread/INFO]: [SkyShots] q238 9_espadon at 13 ticks: light 72, using false
+[19:30:07] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q238_9_espadon_1.png  sky=0.690 ms/frame over 65 frames  fps=23  land=scarlet_wastes  dome=color
+[19:30:07] [Render thread/INFO]: [SkyShots] q238 9_espadon at 20 ticks: light 0, using false
+[19:30:07] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q238_9_espadon_2.png  sky=0.807 ms/frame over 7 frames  fps=23  land=scarlet_wastes  dome=color
+[19:30:07] [Server thread/INFO]: [SkyShots] q235 1028 wound: husk -236.2 by player
+[19:30:08] [Server thread/INFO]: [SkyShots] q235 1039 wound: husk -1.0 by onFire
+[19:30:08] [Server thread/INFO]: [SkyShots] q235 1049 wound: husk -1.0 by onFire
+[19:30:09] [Server thread/INFO]: [SkyShots] q235 1059 wound: husk -1.0 by onFire
+[19:30:09] [Server thread/INFO]: [SkyShots] q235 1069 wound: husk -1.0 by onFire
+[19:30:09] [Server thread/INFO]: [SkyShots] q238 9_espadon: lost 337 238 0; recharge of main 0.38, off 0.00; wear 1, absorption 0
+[19:30:11] [Render thread/INFO]: [SkyShots] q238 9_dragon at 4 ticks: light 0, using true
+[19:30:11] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q238_9_dragon_1.png  sky=0.655 ms/frame over 94 frames  fps=24  land=scarlet_wastes  dome=color
+[19:30:11] [Render thread/INFO]: [SkyShots] q238 9_dragon at 11 ticks: light 4, using true
+[19:30:11] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q238_9_dragon_2.png  sky=0.788 ms/frame over 8 frames  fps=24  land=scarlet_wastes  dome=color
+[19:30:12] [Server thread/INFO]: [SkyShots] q235 1114 wound: husk -16.7 by player
+[19:30:12] [Server thread/INFO]: [SkyShots] q235 1114 wound: husk -16.7 by player
+[19:30:12] [Server thread/INFO]: [SkyShots] q235 1118 wound: husk -16.7 by player
+[19:30:12] [Server thread/INFO]: [SkyShots] q235 1118 wound: husk -16.7 by player
+[19:30:12] [Server thread/INFO]: [SkyShots] q235 1118 wound: husk -16.7 by player
+[19:30:12] [Server thread/INFO]: [SkyShots] q235 1122 wound: husk -16.7 by player
+[19:30:12] [Server thread/INFO]: [SkyShots] q235 1122 wound: husk -16.7 by player
+[19:30:12] [Server thread/INFO]: [SkyShots] q235 1122 wound: husk -16.7 by player
+[19:30:12] [Render thread/INFO]: [SkyShots] q238 9_dragon at 24 ticks: light 4, using true
+[19:30:12] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q238_9_dragon_3.png  sky=0.713 ms/frame over 14 frames  fps=23  land=scarlet_wastes  dome=color
+[19:30:12] [Server thread/INFO]: [SkyShots] q235 1126 wound: husk -16.7 by player
+[19:30:12] [Server thread/INFO]: [SkyShots] q235 1126 wound: husk -16.7 by player
+[19:30:12] [Server thread/INFO]: [SkyShots] q235 1126 wound: husk -16.7 by player
+[19:30:12] [Server thread/INFO]: [SkyShots] q235 1130 wound: husk -16.7 by player
+[19:30:12] [Server thread/INFO]: [SkyShots] q235 1130 wound: husk -16.7 by player
+[19:30:12] [Server thread/INFO]: [SkyShots] q235 1130 wound: husk -16.7 by player
+[19:30:13] [Server thread/INFO]: [SkyShots] q235 1134 wound: husk -16.7 by player
+[19:30:13] [Server thread/INFO]: [SkyShots] q235 1134 wound: husk -16.7 by player
+[19:30:13] [Server thread/INFO]: [SkyShots] q235 1134 wound: husk -16.7 by player
+[19:30:13] [Server thread/INFO]: [SkyShots] q235 1138 wound: husk -16.7 by player
+[19:30:13] [Server thread/INFO]: [SkyShots] q235 1138 wound: husk -16.7 by player
+[19:30:13] [Server thread/INFO]: [SkyShots] q235 1138 wound: husk -16.7 by player
+[19:30:13] [Server thread/INFO]: [SkyShots] q235 1142 wound: husk -16.7 by player
+[19:30:13] [Server thread/INFO]: [SkyShots] q235 1142 wound: husk -16.7 by player
+[19:30:13] [Server thread/INFO]: [SkyShots] q235 1142 wound: husk -16.7 by player
+[19:30:13] [Server thread/INFO]: [SkyShots] q235 1146 wound: husk -16.7 by player
+[19:30:13] [Server thread/INFO]: [SkyShots] q235 1146 wound: husk -16.7 by player
+[19:30:13] [Server thread/INFO]: [SkyShots] q235 1146 wound: husk -16.7 by player
+[19:30:13] [Server thread/INFO]: [SkyShots] q235 1150 wound: husk -16.7 by player
+[19:30:13] [Server thread/INFO]: [SkyShots] q235 1150 wound: husk -16.7 by player
+[19:30:13] [Server thread/INFO]: [SkyShots] q235 1150 wound: husk -16.7 by player
+[19:30:14] [Server thread/INFO]: [SkyShots] q235 1154 wound: husk -16.7 by player
+[19:30:14] [Server thread/INFO]: [SkyShots] q235 1154 wound: husk -16.7 by player
+[19:30:14] [Server thread/INFO]: [SkyShots] q235 1154 wound: husk -16.7 by player
+[19:30:14] [Server thread/INFO]: [SkyShots] q235 1158 wound: husk -16.7 by player
+[19:30:14] [Server thread/INFO]: [SkyShots] q235 1158 wound: husk -16.7 by player
+[19:30:14] [Server thread/INFO]: [SkyShots] q235 1158 wound: husk -16.7 by player
+[19:30:14] [Render thread/INFO]: [SkyShots] q238 9_dragon at 60 ticks: light 4, using true
+[19:30:14] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q238_9_dragon_4.png  sky=0.716 ms/frame over 40 frames  fps=22  land=scarlet_wastes  dome=color
+[19:30:14] [Server thread/INFO]: [SkyShots] q235 1162 wound: husk -16.7 by player
+[19:30:14] [Server thread/INFO]: [SkyShots] q235 1162 wound: husk -16.7 by player
+[19:30:14] [Server thread/INFO]: [SkyShots] q235 1162 wound: husk -16.7 by player
+[19:30:14] [Server thread/INFO]: [SkyShots] q235 1166 wound: husk -16.7 by player
+[19:30:14] [Server thread/INFO]: [SkyShots] q235 1166 wound: husk -16.7 by player
+[19:30:14] [Server thread/INFO]: [SkyShots] q235 1166 wound: husk -16.7 by player
+[19:30:14] [Server thread/INFO]: [SkyShots] q235 1170 wound: husk -16.7 by player
+[19:30:14] [Server thread/INFO]: [SkyShots] q235 1170 wound: husk -16.7 by player
+[19:30:14] [Server thread/INFO]: [SkyShots] q235 1170 wound: husk -16.7 by player
+[19:30:15] [Server thread/INFO]: [SkyShots] q235 1174 wound: husk -16.7 by player
+[19:30:15] [Server thread/INFO]: [SkyShots] q235 1174 wound: husk -16.7 by player
+[19:30:15] [Server thread/INFO]: [SkyShots] q235 1174 wound: husk -16.7 by player
+[19:30:15] [Server thread/INFO]: [SkyShots] q235 1178 wound: husk -16.7 by player
+[19:30:15] [Server thread/INFO]: [SkyShots] q235 1178 wound: husk -16.7 by player
+[19:30:15] [Server thread/INFO]: [SkyShots] q235 1178 wound: husk -16.7 by player
+[19:30:15] [Server thread/INFO]: [SkyShots] q235 1182 wound: husk -16.7 by player
+[19:30:15] [Server thread/INFO]: [SkyShots] q235 1182 wound: husk -16.7 by player
+[19:30:15] [Server thread/INFO]: [SkyShots] q235 1182 wound: husk -16.7 by player
+[19:30:15] [Server thread/INFO]: [SkyShots] q235 1186 wound: husk -16.7 by player
+[19:30:15] [Server thread/INFO]: [SkyShots] q235 1186 wound: husk -16.7 by player
+[19:30:15] [Server thread/INFO]: [SkyShots] q235 1186 wound: husk -16.7 by player
+[19:30:15] [Server thread/INFO]: [SkyShots] q235 1190 wound: husk -16.7 by player
+[19:30:15] [Server thread/INFO]: [SkyShots] q235 1190 wound: husk -16.7 by player
+[19:30:15] [Server thread/INFO]: [SkyShots] q235 1190 wound: husk -16.7 by player
+[19:30:16] [Server thread/INFO]: [SkyShots] q235 1194 wound: husk -16.7 by player
+[19:30:16] [Server thread/INFO]: [SkyShots] q235 1194 wound: husk -16.7 by player
+[19:30:16] [Server thread/INFO]: [SkyShots] q235 1194 wound: husk -16.7 by player
+[19:30:16] [Server thread/INFO]: [SkyShots] q235 1198 wound: husk -16.7 by player
+[19:30:16] [Server thread/INFO]: [SkyShots] q235 1198 wound: husk -16.7 by player
+[19:30:16] [Server thread/INFO]: [SkyShots] q235 1198 wound: husk -16.7 by player
+[19:30:16] [Server thread/INFO]: [SkyShots] q238 9_dragon: lost 351 368 368; recharge of main 0.00, off 0.47; wear 1, absorption 0
+[19:30:19] [Render thread/INFO]: [SkyShots] q238 9_coeur at 20 ticks: light 300, using true
+[19:30:19] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q238_9_coeur_1.png  sky=0.733 ms/frame over 114 frames  fps=24  land=scarlet_wastes  dome=color
+[19:30:21] [Server thread/INFO]: [SkyShots] q235 1304 wound: husk -150.0 by player
+[19:30:21] [Server thread/INFO]: [SkyShots] q235 1304 wound: husk -150.0 by player
+[19:30:21] [Server thread/INFO]: [SkyShots] q235 1304 wound: husk -150.0 by player
+[19:30:21] [Render thread/INFO]: [SkyShots] q238 9_coeur at 64 ticks: light 422, using false
+[19:30:21] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q238_9_coeur_2.png  sky=0.705 ms/frame over 53 frames  fps=23  land=scarlet_wastes  dome=color
+[19:30:22] [Server thread/INFO]: [SkyShots] q238 9_coeur: lost 150 150 150; recharge of main 0.69, off 0.00; wear 1, absorption 0
+[19:30:24] [Render thread/INFO]: [SkyShots] q238 9_pp_dragon at 5 ticks: light 0, using true
+[19:30:24] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q238_9_pp_dragon_1.png  sky=0.732 ms/frame over 59 frames  fps=20  land=scarlet_wastes  dome=color
+[19:30:24] [Render thread/INFO]: [SkyShots] q238 9_pp_dragon at 12 ticks: light 4, using true
+[19:30:24] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q238_9_pp_dragon_2.png  sky=0.641 ms/frame over 7 frames  fps=20  land=scarlet_wastes  dome=color
+[19:30:24] [Server thread/INFO]: [SkyShots] q235 1372 wound: husk -16.7 by player
+[19:30:24] [Server thread/INFO]: [SkyShots] q235 1372 wound: husk -16.7 by player
+[19:30:24] [Server thread/INFO]: [SkyShots] q235 1372 wound: husk -16.7 by player
+[19:30:25] [Server thread/INFO]: [SkyShots] q235 1376 wound: husk -16.7 by player
+[19:30:25] [Server thread/INFO]: [SkyShots] q235 1376 wound: husk -16.7 by player
+[19:30:25] [Server thread/INFO]: [SkyShots] q235 1376 wound: husk -16.7 by player
+[19:30:25] [Server thread/INFO]: [SkyShots] q235 1380 wound: husk -16.7 by player
+[19:30:25] [Server thread/INFO]: [SkyShots] q235 1380 wound: husk -16.7 by player
+[19:30:25] [Server thread/INFO]: [SkyShots] q235 1380 wound: husk -16.7 by player
+[19:30:25] [Server thread/INFO]: [SkyShots] q235 1384 wound: husk -16.7 by player
+[19:30:25] [Server thread/INFO]: [SkyShots] q235 1384 wound: husk -16.7 by player
+[19:30:25] [Server thread/INFO]: [SkyShots] q235 1384 wound: husk -16.7 by player
+[19:30:25] [Server thread/INFO]: [SkyShots] q235 1388 wound: husk -16.7 by player
+[19:30:25] [Server thread/INFO]: [SkyShots] q235 1388 wound: husk -16.7 by player
+[19:30:25] [Server thread/INFO]: [SkyShots] q235 1388 wound: husk -16.7 by player
+[19:30:25] [Server thread/INFO]: [SkyShots] q235 1392 wound: husk -16.7 by player
+[19:30:25] [Server thread/INFO]: [SkyShots] q235 1392 wound: husk -16.7 by player
+[19:30:25] [Server thread/INFO]: [SkyShots] q235 1392 wound: husk -16.7 by player
+[19:30:26] [Server thread/INFO]: [SkyShots] q235 1396 wound: husk -16.7 by player
+[19:30:26] [Server thread/INFO]: [SkyShots] q235 1396 wound: husk -16.7 by player
+[19:30:26] [Server thread/INFO]: [SkyShots] q235 1396 wound: husk -16.7 by player
+[19:30:26] [Render thread/INFO]: [SkyShots] q238 9_pp_dragon at 40 ticks: light 4, using true
+[19:30:26] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q238_9_pp_dragon_3.png  sky=0.728 ms/frame over 25 frames  fps=18  land=scarlet_wastes  dome=color
+[19:30:26] [Server thread/INFO]: [SkyShots] q235 1400 wound: husk -16.7 by player
+[19:30:26] [Server thread/INFO]: [SkyShots] q235 1400 wound: husk -16.7 by player
+[19:30:26] [Server thread/INFO]: [SkyShots] q235 1400 wound: husk -16.7 by player
+[19:30:26] [Server thread/INFO]: [SkyShots] q235 1404 wound: husk -16.7 by player
+[19:30:26] [Server thread/INFO]: [SkyShots] q235 1404 wound: husk -16.7 by player
+[19:30:26] [Server thread/INFO]: [SkyShots] q235 1404 wound: husk -16.7 by player
+[19:30:26] [Server thread/INFO]: [SkyShots] q235 1408 wound: husk -16.7 by player
+[19:30:26] [Server thread/INFO]: [SkyShots] q235 1408 wound: husk -16.7 by player
+[19:30:26] [Server thread/INFO]: [SkyShots] q235 1408 wound: husk -16.7 by player
+[19:30:26] [Server thread/INFO]: [SkyShots] q235 1412 wound: husk -16.7 by player
+[19:30:26] [Server thread/INFO]: [SkyShots] q235 1412 wound: husk -16.7 by player
+[19:30:26] [Server thread/INFO]: [SkyShots] q235 1412 wound: husk -16.7 by player
+[19:30:27] [Server thread/INFO]: [SkyShots] q235 1416 wound: husk -16.7 by player
+[19:30:27] [Server thread/INFO]: [SkyShots] q235 1416 wound: husk -16.7 by player
+[19:30:27] [Server thread/INFO]: [SkyShots] q235 1416 wound: husk -16.7 by player
+[19:30:27] [Server thread/INFO]: [SkyShots] q238 9_pp_dragon: lost 201 201 201; recharge of main 0.00, off 0.69; wear 1, absorption 0
+[19:30:30] [Render thread/INFO]: [SkyShots] q238 9_pp_coeur at 20 ticks: light 300, using true
+[19:30:30] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q238_9_pp_coeur.png  sky=0.735 ms/frame over 77 frames  fps=22  land=scarlet_wastes  dome=color
+[19:30:31] [Server thread/INFO]: [SkyShots] q235 1496 wound: husk -150.0 by player
+[19:30:31] [Server thread/INFO]: [SkyShots] q235 1496 wound: husk -150.0 by player
+[19:30:31] [Server thread/INFO]: [SkyShots] q235 1496 wound: husk -150.0 by player
+[19:30:32] [Server thread/INFO]: [SkyShots] q238 9_pp_coeur: lost 150 150 150; recharge of main 0.74, off 0.00; wear 1, absorption 0
+[19:30:35] [Server thread/INFO]: [SkyShots] q235 1574 wound: husk -16.7 by player
+[19:30:35] [Render thread/INFO]: [SkyShots] q238 9_cote_dragon at 16 ticks: light 4, using true
+[19:30:35] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q238_9_cote_dragon_1.png  sky=0.685 ms/frame over 113 frames  fps=20  land=scarlet_wastes  dome=color
+[19:30:35] [Server thread/INFO]: [SkyShots] q235 1578 wound: husk -16.7 by player
+[19:30:35] [Server thread/INFO]: [SkyShots] q235 1578 wound: husk -16.7 by player
+[19:30:35] [Server thread/INFO]: [SkyShots] q235 1582 wound: husk -16.7 by player
+[19:30:35] [Server thread/INFO]: [SkyShots] q235 1582 wound: husk -16.7 by player
+[19:30:35] [Server thread/INFO]: [SkyShots] q235 1586 wound: husk -16.7 by player
+[19:30:35] [Server thread/INFO]: [SkyShots] q235 1586 wound: husk -16.7 by player
+[19:30:35] [Server thread/INFO]: [SkyShots] q235 1590 wound: husk -16.7 by player
+[19:30:35] [Server thread/INFO]: [SkyShots] q235 1590 wound: husk -16.7 by player
+[19:30:36] [Server thread/INFO]: [SkyShots] q235 1594 wound: husk -16.7 by player
+[19:30:36] [Server thread/INFO]: [SkyShots] q235 1594 wound: husk -16.7 by player
+[19:30:36] [Server thread/INFO]: [SkyShots] q235 1598 wound: husk -16.7 by player
+[19:30:36] [Server thread/INFO]: [SkyShots] q235 1598 wound: husk -16.7 by player
+[19:30:36] [Render thread/INFO]: [SkyShots] q238 9_cote_dragon at 40 ticks: light 4, using true
+[19:30:36] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q238_9_cote_dragon_2.png  sky=0.698 ms/frame over 25 frames  fps=22  land=scarlet_wastes  dome=color
+[19:30:36] [Server thread/INFO]: [SkyShots] q235 1602 wound: husk -16.7 by player
+[19:30:36] [Server thread/INFO]: [SkyShots] q235 1602 wound: husk -16.7 by player
+[19:30:36] [Server thread/INFO]: [SkyShots] q235 1606 wound: husk -16.7 by player
+[19:30:36] [Server thread/INFO]: [SkyShots] q235 1606 wound: husk -16.7 by player
+[19:30:36] [Server thread/INFO]: [SkyShots] q235 1610 wound: husk -16.7 by player
+[19:30:36] [Server thread/INFO]: [SkyShots] q235 1610 wound: husk -16.7 by player
+[19:30:37] [Server thread/INFO]: [SkyShots] q235 1614 wound: husk -16.7 by player
+[19:30:37] [Server thread/INFO]: [SkyShots] q235 1614 wound: husk -16.7 by player
+[19:30:37] [Server thread/INFO]: [SkyShots] q235 1618 wound: husk -16.7 by player
+[19:30:37] [Server thread/INFO]: [SkyShots] q235 1618 wound: husk -16.7 by player
+[19:30:37] [Server thread/INFO]: [SkyShots] q235 1622 wound: husk -16.7 by player
+[19:30:37] [Server thread/INFO]: [SkyShots] q235 1622 wound: husk -16.7 by player
+[19:30:37] [Server thread/INFO]: [SkyShots] q235 1626 wound: husk -16.7 by player
+[19:30:37] [Server thread/INFO]: [SkyShots] q235 1626 wound: husk -16.7 by player
+[19:30:37] [Server thread/INFO]: [SkyShots] q235 1630 wound: husk -16.7 by player
+[19:30:37] [Server thread/INFO]: [SkyShots] q235 1630 wound: husk -16.7 by player
+[19:30:38] [Server thread/INFO]: [SkyShots] q235 1634 wound: husk -16.7 by player
+[19:30:38] [Server thread/INFO]: [SkyShots] q235 1634 wound: husk -16.7 by player
+[19:30:38] [Server thread/INFO]: [SkyShots] q235 1638 wound: husk -16.7 by player
+[19:30:38] [Server thread/INFO]: [SkyShots] q235 1638 wound: husk -16.7 by player
+[19:30:38] [Server thread/INFO]: [SkyShots] q235 1642 wound: husk -16.7 by player
+[19:30:38] [Server thread/INFO]: [SkyShots] q235 1642 wound: husk -16.7 by player
+[19:30:38] [Server thread/INFO]: [SkyShots] q235 1646 wound: husk -16.7 by player
+[19:30:38] [Server thread/INFO]: [SkyShots] q235 1646 wound: husk -16.7 by player
+[19:30:38] [Server thread/INFO]: [SkyShots] q235 1650 wound: husk -16.7 by player
+[19:30:38] [Server thread/INFO]: [SkyShots] q235 1650 wound: husk -16.7 by player
+[19:30:39] [Server thread/INFO]: [SkyShots] q235 1654 wound: husk -16.7 by player
+[19:30:39] [Server thread/INFO]: [SkyShots] q235 1654 wound: husk -16.7 by player
+[19:30:39] [Server thread/INFO]: [SkyShots] q235 1658 wound: husk -16.7 by player
+[19:30:39] [Server thread/INFO]: [SkyShots] q235 1658 wound: husk -16.7 by player
+[19:30:39] [Server thread/INFO]: [SkyShots] q238 9_cote_dragon: lost 351 368; recharge of main 0.00, off 0.47; wear 1, absorption 0
+[19:30:45] [Server thread/INFO]: [SkyShots] q238 9_prepare: lost 0; recharge of main 0.00, off 0.00; wear 0, absorption 0
+[19:30:47] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q239_tir_simple.png  sky=0.714 ms/frame over 273 frames  fps=29  land=scarlet_wastes  dome=color
+[19:30:47] [Server thread/INFO]: [SkyShots] q235 1823 wound: husk -59.0 by player
+[19:30:47] [Server thread/INFO]: [SkyShots] q235 1823 wound: husk -59.0 by player
+[19:30:47] [Server thread/INFO]: [SkyShots] q235 1823 wound: husk -59.0 by player
+[19:30:48] [Server thread/INFO]: [SkyShots] q239 bow simple: lost [177], effects [[], []], arrows left 4, recharge 0.0
+[19:30:51] [Server thread/INFO]: [SkyShots] q235 1909 wound: husk -6.3 by player
+[19:30:51] [Server thread/INFO]: [SkyShots] q235 1909 wound: husk -6.3 by player
+[19:30:51] [Server thread/INFO]: [SkyShots] q235 1909 wound: husk -6.3 by player
+[19:30:54] [Server thread/INFO]: [SkyShots] q238 9_prepare: lost 19; recharge of main 0.00, off 0.00; wear 1, absorption 0
+[19:30:56] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q239_tir_poison.png  sky=0.696 ms/frame over 258 frames  fps=28  land=scarlet_wastes  dome=color
+[19:30:56] [Server thread/INFO]: [SkyShots] q235 2002 wound: husk -59.0 by player
+[19:30:56] [Server thread/INFO]: [SkyShots] q235 2002 wound: husk -59.0 by player
+[19:30:56] [Server thread/INFO]: [SkyShots] q235 2002 wound: husk -59.0 by player
+[19:30:57] [Server thread/INFO]: [SkyShots] q239 bow poison: lost [177], effects [[effect.minecraft.slowness x 4, Duration: 21], []], arrows left 4, recharge 0.0
+[19:31:00] [Server thread/INFO]: [SkyShots] q235 2080 wound: husk -19.0 by player
+[19:31:03] [Server thread/INFO]: [SkyShots] q238 9_prepare: lost 19; recharge of main 0.00, off 0.00; wear 1, absorption 0
+[19:31:05] [Server thread/INFO]: [SkyShots] q235 2174 wound: husk -177.1 by player
+[19:31:05] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q239_tir_proche.png  sky=0.700 ms/frame over 256 frames  fps=28  land=scarlet_wastes  dome=color
+[19:31:06] [Server thread/INFO]: [SkyShots] q239 bow proche: lost [177], effects [[], []], arrows left 4, recharge 0.0
+[19:31:07] [Server thread/INFO]: [SkyShots] q239 may be struck: [cow true, villager true, iron_golem true, wolf false]
+[19:31:07] [Render thread/INFO]: [System] [CHAT] SkyTester has made the advancement [Best Friends Forever]
+[19:31:08] [Server thread/INFO]: [SkyShots] q235 2234 wound: cow -58.0 by player
+[19:31:08] [Server thread/INFO]: [SkyShots] q235 2238 wound: cow -58.0 by player
+[19:31:08] [Server thread/INFO]: [SkyShots] q235 2242 wound: cow -58.0 by player
+[19:31:08] [Server thread/INFO]: [SkyShots] q235 2246 wound: cow -58.0 by player
+[19:31:08] [Server thread/INFO]: [SkyShots] q235 2250 wound: cow -58.0 by player
+[19:31:09] [Server thread/INFO]: [SkyShots] q235 2254 wound: cow -58.0 by player
+[19:31:09] [Server thread/INFO]: [SkyShots] q239 the grimoire on peaceful ones: [cow 348, villager 0, iron_golem 0, wolf 1980]
+[19:31:09] [Server thread/INFO]: [SkyShots] q235 2270 wound: cow -340282346638528860000000000000000000000.0 by genericKill
+[19:31:09] [Server thread/INFO]: [SkyShots] q235 2270 wound: villager -340282346638528860000000000000000000000.0 by genericKill
+[19:31:09] [Server thread/INFO]: [SkyShots] q235 2270 wound: iron_golem -340282346638528860000000000000000000000.0 by genericKill
+[19:31:09] [Server thread/INFO]: [SkyShots] q235 2270 wound: wolf -340282346638528860000000000000000000000.0 by genericKill
+[19:31:09] [Render thread/INFO]: [System] [CHAT] Wolf was killed
+[19:31:10] [Render thread/INFO]: [SkyShots] q235 done
+[19:31:15] [Render thread/INFO]: [SkyShots] done

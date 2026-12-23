@@ -1,0 +1,200 @@
+[19:30:14] [Server thread] [INFO] [SkyShots] q235 1158 wound: husk -16.7 by player
+[19:30:14] [Server thread] [INFO] [SkyShots] q235 1158 wound: husk -16.7 by player
+[19:30:14] [Server thread] [INFO] [SkyShots] q235 1158 wound: husk -16.7 by player
+[19:30:14] [Render thread] [INFO] [SkyShots] q238 9_dragon at 60 ticks: light 4, using true
+[19:30:14] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q238_9_dragon_4.png  sky=0.716 ms/frame over 40 frames  fps=22  land=scarlet_wastes  dome=color
+[19:30:14] [Server thread] [INFO] [SkyShots] q235 1162 wound: husk -16.7 by player
+[19:30:14] [Server thread] [INFO] [SkyShots] q235 1162 wound: husk -16.7 by player
+[19:30:14] [Server thread] [INFO] [SkyShots] q235 1162 wound: husk -16.7 by player
+[19:30:14] [Server thread] [INFO] [SkyShots] q235 1166 wound: husk -16.7 by player
+[19:30:14] [Server thread] [INFO] [SkyShots] q235 1166 wound: husk -16.7 by player
+[19:30:14] [Server thread] [INFO] [SkyShots] q235 1166 wound: husk -16.7 by player
+[19:30:14] [Server thread] [INFO] [SkyShots] q235 1170 wound: husk -16.7 by player
+[19:30:14] [Server thread] [INFO] [SkyShots] q235 1170 wound: husk -16.7 by player
+[19:30:14] [Server thread] [INFO] [SkyShots] q235 1170 wound: husk -16.7 by player
+[19:30:15] [Server thread] [INFO] [SkyShots] q235 1174 wound: husk -16.7 by player
+[19:30:15] [Server thread] [INFO] [SkyShots] q235 1174 wound: husk -16.7 by player
+[19:30:15] [Server thread] [INFO] [SkyShots] q235 1174 wound: husk -16.7 by player
+[19:30:15] [Server thread] [INFO] [SkyShots] q235 1178 wound: husk -16.7 by player
+[19:30:15] [Server thread] [INFO] [SkyShots] q235 1178 wound: husk -16.7 by player
+[19:30:15] [Server thread] [INFO] [SkyShots] q235 1178 wound: husk -16.7 by player
+[19:30:15] [Server thread] [INFO] [SkyShots] q235 1182 wound: husk -16.7 by player
+[19:30:15] [Server thread] [INFO] [SkyShots] q235 1182 wound: husk -16.7 by player
+[19:30:15] [Server thread] [INFO] [SkyShots] q235 1182 wound: husk -16.7 by player
+[19:30:15] [Server thread] [INFO] [SkyShots] q235 1186 wound: husk -16.7 by player
+[19:30:15] [Server thread] [INFO] [SkyShots] q235 1186 wound: husk -16.7 by player
+[19:30:15] [Server thread] [INFO] [SkyShots] q235 1186 wound: husk -16.7 by player
+[19:30:15] [Server thread] [INFO] [SkyShots] q235 1190 wound: husk -16.7 by player
+[19:30:15] [Server thread] [INFO] [SkyShots] q235 1190 wound: husk -16.7 by player
+[19:30:15] [Server thread] [INFO] [SkyShots] q235 1190 wound: husk -16.7 by player
+[19:30:16] [Server thread] [INFO] [SkyShots] q235 1194 wound: husk -16.7 by player
+[19:30:16] [Server thread] [INFO] [SkyShots] q235 1194 wound: husk -16.7 by player
+[19:30:16] [Server thread] [INFO] [SkyShots] q235 1194 wound: husk -16.7 by player
+[19:30:16] [Server thread] [INFO] [SkyShots] q235 1198 wound: husk -16.7 by player
+[19:30:16] [Server thread] [INFO] [SkyShots] q235 1198 wound: husk -16.7 by player
+[19:30:16] [Server thread] [INFO] [SkyShots] q235 1198 wound: husk -16.7 by player
+[19:30:16] [Server thread] [INFO] [SkyShots] q238 9_dragon: lost 351 368 368; recharge of main 0.00, off 0.47; wear 1, absorption 0
+[19:30:17] [Render thread] [INFO] Behemoth Moon: creature model butin_khar_zuul_heart read (5 nodes, 1 meshes, 1 clips)
+[19:30:19] [Render thread] [INFO] [SkyShots] q238 9_coeur at 20 ticks: light 300, using true
+[19:30:19] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q238_9_coeur_1.png  sky=0.733 ms/frame over 114 frames  fps=24  land=scarlet_wastes  dome=color
+[19:30:21] [Server thread] [INFO] [SkyShots] q235 1304 wound: husk -150.0 by player
+[19:30:21] [Server thread] [INFO] [SkyShots] q235 1304 wound: husk -150.0 by player
+[19:30:21] [Server thread] [INFO] [SkyShots] q235 1304 wound: husk -150.0 by player
+[19:30:21] [Render thread] [INFO] [SkyShots] q238 9_coeur at 64 ticks: light 422, using false
+[19:30:21] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q238_9_coeur_2.png  sky=0.705 ms/frame over 53 frames  fps=23  land=scarlet_wastes  dome=color
+[19:30:22] [Server thread] [INFO] [SkyShots] q238 9_coeur: lost 150 150 150; recharge of main 0.69, off 0.00; wear 1, absorption 0
+[19:30:24] [Render thread] [INFO] [SkyShots] q238 9_pp_dragon at 5 ticks: light 0, using true
+[19:30:24] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q238_9_pp_dragon_1.png  sky=0.732 ms/frame over 59 frames  fps=20  land=scarlet_wastes  dome=color
+[19:30:24] [Render thread] [INFO] [SkyShots] q238 9_pp_dragon at 12 ticks: light 4, using true
+[19:30:24] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q238_9_pp_dragon_2.png  sky=0.641 ms/frame over 7 frames  fps=20  land=scarlet_wastes  dome=color
+[19:30:24] [Server thread] [INFO] [SkyShots] q235 1372 wound: husk -16.7 by player
+[19:30:24] [Server thread] [INFO] [SkyShots] q235 1372 wound: husk -16.7 by player
+[19:30:24] [Server thread] [INFO] [SkyShots] q235 1372 wound: husk -16.7 by player
+[19:30:25] [Server thread] [INFO] [SkyShots] q235 1376 wound: husk -16.7 by player
+[19:30:25] [Server thread] [INFO] [SkyShots] q235 1376 wound: husk -16.7 by player
+[19:30:25] [Server thread] [INFO] [SkyShots] q235 1376 wound: husk -16.7 by player
+[19:30:25] [Server thread] [INFO] [SkyShots] q235 1380 wound: husk -16.7 by player
+[19:30:25] [Server thread] [INFO] [SkyShots] q235 1380 wound: husk -16.7 by player
+[19:30:25] [Server thread] [INFO] [SkyShots] q235 1380 wound: husk -16.7 by player
+[19:30:25] [Server thread] [INFO] [SkyShots] q235 1384 wound: husk -16.7 by player
+[19:30:25] [Server thread] [INFO] [SkyShots] q235 1384 wound: husk -16.7 by player
+[19:30:25] [Server thread] [INFO] [SkyShots] q235 1384 wound: husk -16.7 by player
+[19:30:25] [Server thread] [INFO] [SkyShots] q235 1388 wound: husk -16.7 by player
+[19:30:25] [Server thread] [INFO] [SkyShots] q235 1388 wound: husk -16.7 by player
+[19:30:25] [Server thread] [INFO] [SkyShots] q235 1388 wound: husk -16.7 by player
+[19:30:25] [Server thread] [INFO] [SkyShots] q235 1392 wound: husk -16.7 by player
+[19:30:25] [Server thread] [INFO] [SkyShots] q235 1392 wound: husk -16.7 by player
+[19:30:25] [Server thread] [INFO] [SkyShots] q235 1392 wound: husk -16.7 by player
+[19:30:26] [Server thread] [INFO] [SkyShots] q235 1396 wound: husk -16.7 by player
+[19:30:26] [Server thread] [INFO] [SkyShots] q235 1396 wound: husk -16.7 by player
+[19:30:26] [Server thread] [INFO] [SkyShots] q235 1396 wound: husk -16.7 by player
+[19:30:26] [Render thread] [INFO] [SkyShots] q238 9_pp_dragon at 40 ticks: light 4, using true
+[19:30:26] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q238_9_pp_dragon_3.png  sky=0.728 ms/frame over 25 frames  fps=18  land=scarlet_wastes  dome=color
+[19:30:26] [Server thread] [INFO] [SkyShots] q235 1400 wound: husk -16.7 by player
+[19:30:26] [Server thread] [INFO] [SkyShots] q235 1400 wound: husk -16.7 by player
+[19:30:26] [Server thread] [INFO] [SkyShots] q235 1400 wound: husk -16.7 by player
+[19:30:26] [Server thread] [INFO] [SkyShots] q235 1404 wound: husk -16.7 by player
+[19:30:26] [Server thread] [INFO] [SkyShots] q235 1404 wound: husk -16.7 by player
+[19:30:26] [Server thread] [INFO] [SkyShots] q235 1404 wound: husk -16.7 by player
+[19:30:26] [Server thread] [INFO] [SkyShots] q235 1408 wound: husk -16.7 by player
+[19:30:26] [Server thread] [INFO] [SkyShots] q235 1408 wound: husk -16.7 by player
+[19:30:26] [Server thread] [INFO] [SkyShots] q235 1408 wound: husk -16.7 by player
+[19:30:26] [Server thread] [INFO] [SkyShots] q235 1412 wound: husk -16.7 by player
+[19:30:26] [Server thread] [INFO] [SkyShots] q235 1412 wound: husk -16.7 by player
+[19:30:26] [Server thread] [INFO] [SkyShots] q235 1412 wound: husk -16.7 by player
+[19:30:27] [Server thread] [INFO] [SkyShots] q235 1416 wound: husk -16.7 by player
+[19:30:27] [Server thread] [INFO] [SkyShots] q235 1416 wound: husk -16.7 by player
+[19:30:27] [Server thread] [INFO] [SkyShots] q235 1416 wound: husk -16.7 by player
+[19:30:27] [Server thread] [INFO] [SkyShots] q238 9_pp_dragon: lost 201 201 201; recharge of main 0.00, off 0.69; wear 1, absorption 0
+[19:30:30] [Render thread] [INFO] [SkyShots] q238 9_pp_coeur at 20 ticks: light 300, using true
+[19:30:30] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q238_9_pp_coeur.png  sky=0.735 ms/frame over 77 frames  fps=22  land=scarlet_wastes  dome=color
+[19:30:31] [Server thread] [INFO] [SkyShots] q235 1496 wound: husk -150.0 by player
+[19:30:31] [Server thread] [INFO] [SkyShots] q235 1496 wound: husk -150.0 by player
+[19:30:31] [Server thread] [INFO] [SkyShots] q235 1496 wound: husk -150.0 by player
+[19:30:32] [Server thread] [INFO] [SkyShots] q238 9_pp_coeur: lost 150 150 150; recharge of main 0.74, off 0.00; wear 1, absorption 0
+[19:30:35] [Server thread] [INFO] [SkyShots] q235 1574 wound: husk -16.7 by player
+[19:30:35] [Render thread] [INFO] [SkyShots] q238 9_cote_dragon at 16 ticks: light 4, using true
+[19:30:35] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q238_9_cote_dragon_1.png  sky=0.685 ms/frame over 113 frames  fps=20  land=scarlet_wastes  dome=color
+[19:30:35] [Server thread] [INFO] [SkyShots] q235 1578 wound: husk -16.7 by player
+[19:30:35] [Server thread] [INFO] [SkyShots] q235 1578 wound: husk -16.7 by player
+[19:30:35] [Server thread] [INFO] [SkyShots] q235 1582 wound: husk -16.7 by player
+[19:30:35] [Server thread] [INFO] [SkyShots] q235 1582 wound: husk -16.7 by player
+[19:30:35] [Server thread] [INFO] [SkyShots] q235 1586 wound: husk -16.7 by player
+[19:30:35] [Server thread] [INFO] [SkyShots] q235 1586 wound: husk -16.7 by player
+[19:30:35] [Server thread] [INFO] [SkyShots] q235 1590 wound: husk -16.7 by player
+[19:30:35] [Server thread] [INFO] [SkyShots] q235 1590 wound: husk -16.7 by player
+[19:30:36] [Server thread] [INFO] [SkyShots] q235 1594 wound: husk -16.7 by player
+[19:30:36] [Server thread] [INFO] [SkyShots] q235 1594 wound: husk -16.7 by player
+[19:30:36] [Server thread] [INFO] [SkyShots] q235 1598 wound: husk -16.7 by player
+[19:30:36] [Server thread] [INFO] [SkyShots] q235 1598 wound: husk -16.7 by player
+[19:30:36] [Render thread] [INFO] [SkyShots] q238 9_cote_dragon at 40 ticks: light 4, using true
+[19:30:36] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q238_9_cote_dragon_2.png  sky=0.698 ms/frame over 25 frames  fps=22  land=scarlet_wastes  dome=color
+[19:30:36] [Server thread] [INFO] [SkyShots] q235 1602 wound: husk -16.7 by player
+[19:30:36] [Server thread] [INFO] [SkyShots] q235 1602 wound: husk -16.7 by player
+[19:30:36] [Server thread] [INFO] [SkyShots] q235 1606 wound: husk -16.7 by player
+[19:30:36] [Server thread] [INFO] [SkyShots] q235 1606 wound: husk -16.7 by player
+[19:30:36] [Server thread] [INFO] [SkyShots] q235 1610 wound: husk -16.7 by player
+[19:30:36] [Server thread] [INFO] [SkyShots] q235 1610 wound: husk -16.7 by player
+[19:30:37] [Server thread] [INFO] [SkyShots] q235 1614 wound: husk -16.7 by player
+[19:30:37] [Server thread] [INFO] [SkyShots] q235 1614 wound: husk -16.7 by player
+[19:30:37] [Server thread] [INFO] [SkyShots] q235 1618 wound: husk -16.7 by player
+[19:30:37] [Server thread] [INFO] [SkyShots] q235 1618 wound: husk -16.7 by player
+[19:30:37] [Server thread] [INFO] [SkyShots] q235 1622 wound: husk -16.7 by player
+[19:30:37] [Server thread] [INFO] [SkyShots] q235 1622 wound: husk -16.7 by player
+[19:30:37] [Server thread] [INFO] [SkyShots] q235 1626 wound: husk -16.7 by player
+[19:30:37] [Server thread] [INFO] [SkyShots] q235 1626 wound: husk -16.7 by player
+[19:30:37] [Server thread] [INFO] [SkyShots] q235 1630 wound: husk -16.7 by player
+[19:30:37] [Server thread] [INFO] [SkyShots] q235 1630 wound: husk -16.7 by player
+[19:30:38] [Server thread] [INFO] [SkyShots] q235 1634 wound: husk -16.7 by player
+[19:30:38] [Server thread] [INFO] [SkyShots] q235 1634 wound: husk -16.7 by player
+[19:30:38] [Server thread] [INFO] [SkyShots] q235 1638 wound: husk -16.7 by player
+[19:30:38] [Server thread] [INFO] [SkyShots] q235 1638 wound: husk -16.7 by player
+[19:30:38] [Server thread] [INFO] [SkyShots] q235 1642 wound: husk -16.7 by player
+[19:30:38] [Server thread] [INFO] [SkyShots] q235 1642 wound: husk -16.7 by player
+[19:30:38] [Server thread] [INFO] [SkyShots] q235 1646 wound: husk -16.7 by player
+[19:30:38] [Server thread] [INFO] [SkyShots] q235 1646 wound: husk -16.7 by player
+[19:30:38] [Server thread] [INFO] [SkyShots] q235 1650 wound: husk -16.7 by player
+[19:30:38] [Server thread] [INFO] [SkyShots] q235 1650 wound: husk -16.7 by player
+[19:30:39] [Server thread] [INFO] [SkyShots] q235 1654 wound: husk -16.7 by player
+[19:30:39] [Server thread] [INFO] [SkyShots] q235 1654 wound: husk -16.7 by player
+[19:30:39] [Server thread] [INFO] [SkyShots] q235 1658 wound: husk -16.7 by player
+[19:30:39] [Server thread] [INFO] [SkyShots] q235 1658 wound: husk -16.7 by player
+[19:30:39] [Server thread] [INFO] [SkyShots] q238 9_cote_dragon: lost 351 368; recharge of main 0.00, off 0.47; wear 1, absorption 0
+[19:30:40] [Render thread] [INFO] Behemoth Moon: creature model butin_khar_zuul_bow read (10 nodes, 1 meshes, 3 clips)
+[19:30:45] [Server thread] [INFO] [SkyShots] q238 9_prepare: lost 0; recharge of main 0.00, off 0.00; wear 0, absorption 0
+[19:30:47] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q239_tir_simple.png  sky=0.714 ms/frame over 273 frames  fps=29  land=scarlet_wastes  dome=color
+[19:30:47] [Server thread] [INFO] [SkyShots] q235 1823 wound: husk -59.0 by player
+[19:30:47] [Server thread] [INFO] [SkyShots] q235 1823 wound: husk -59.0 by player
+[19:30:47] [Server thread] [INFO] [SkyShots] q235 1823 wound: husk -59.0 by player
+[19:30:48] [Server thread] [INFO] [SkyShots] q239 bow simple: lost [177], effects [[], []], arrows left 4, recharge 0.0
+[19:30:51] [Server thread] [INFO] [SkyShots] q235 1909 wound: husk -6.3 by player
+[19:30:51] [Server thread] [INFO] [SkyShots] q235 1909 wound: husk -6.3 by player
+[19:30:51] [Server thread] [INFO] [SkyShots] q235 1909 wound: husk -6.3 by player
+[19:30:54] [Server thread] [INFO] [SkyShots] q238 9_prepare: lost 19; recharge of main 0.00, off 0.00; wear 1, absorption 0
+[19:30:56] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q239_tir_poison.png  sky=0.696 ms/frame over 258 frames  fps=28  land=scarlet_wastes  dome=color
+[19:30:56] [Server thread] [INFO] [SkyShots] q235 2002 wound: husk -59.0 by player
+[19:30:56] [Server thread] [INFO] [SkyShots] q235 2002 wound: husk -59.0 by player
+[19:30:56] [Server thread] [INFO] [SkyShots] q235 2002 wound: husk -59.0 by player
+[19:30:57] [Server thread] [INFO] [SkyShots] q239 bow poison: lost [177], effects [[effect.minecraft.slowness x 4, Duration: 21], []], arrows left 4, recharge 0.0
+[19:31:00] [Server thread] [INFO] [SkyShots] q235 2080 wound: husk -19.0 by player
+[19:31:03] [Server thread] [INFO] [SkyShots] q238 9_prepare: lost 19; recharge of main 0.00, off 0.00; wear 1, absorption 0
+[19:31:05] [Server thread] [INFO] [SkyShots] q235 2174 wound: husk -177.1 by player
+[19:31:05] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q239_tir_proche.png  sky=0.700 ms/frame over 256 frames  fps=28  land=scarlet_wastes  dome=color
+[19:31:06] [Server thread] [INFO] [SkyShots] q239 bow proche: lost [177], effects [[], []], arrows left 4, recharge 0.0
+[19:31:07] [Server thread] [INFO] SkyTester has made the advancement [Best Friends Forever]
+[19:31:07] [Server thread] [INFO] [SkyShots] q239 may be struck: [cow true, villager true, iron_golem true, wolf false]
+[19:31:07] [Render thread] [INFO] [System] [CHAT] SkyTester has made the advancement [Best Friends Forever]
+[19:31:07] [Render thread] [INFO] Loaded 84 advancements
+[19:31:08] [Server thread] [INFO] [SkyShots] q235 2234 wound: cow -58.0 by player
+[19:31:08] [Server thread] [INFO] [SkyShots] q235 2238 wound: cow -58.0 by player
+[19:31:08] [Server thread] [INFO] [SkyShots] q235 2242 wound: cow -58.0 by player
+[19:31:08] [Server thread] [INFO] [SkyShots] q235 2246 wound: cow -58.0 by player
+[19:31:08] [Server thread] [INFO] [SkyShots] q235 2250 wound: cow -58.0 by player
+[19:31:09] [Server thread] [INFO] [SkyShots] q235 2254 wound: cow -58.0 by player
+[19:31:09] [Server thread] [INFO] [SkyShots] q239 the grimoire on peaceful ones: [cow 348, villager 0, iron_golem 0, wolf 1980]
+[19:31:09] [Server thread] [INFO] [SkyShots] q235 2270 wound: cow -340282346638528860000000000000000000000.0 by genericKill
+[19:31:09] [Server thread] [INFO] [SkyShots] q235 2270 wound: villager -340282346638528860000000000000000000000.0 by genericKill
+[19:31:09] [Server thread] [INFO] Villager Villager['Villager'/674, l='ServerLevel[skyshots_plain]', x=-919.50, y=102.00, z=-853.00] died, message: 'Villager was killed'
+[19:31:09] [Server thread] [INFO] [SkyShots] q235 2270 wound: iron_golem -340282346638528860000000000000000000000.0 by genericKill
+[19:31:09] [Server thread] [INFO] [SkyShots] q235 2270 wound: wolf -340282346638528860000000000000000000000.0 by genericKill
+[19:31:09] [Render thread] [INFO] Villager Villager['Villager'/674, l='ClientLevel', x=-919.50, y=102.00, z=-853.00] died, message: 'Villager died'
+[19:31:09] [Render thread] [INFO] [System] [CHAT] Wolf was killed
+[19:31:09] [Render thread] [INFO] Loaded 112 advancements
+[19:31:10] [Render thread] [INFO] [SkyShots] q235 done
+[19:31:15] [Render thread] [INFO] [SkyShots] done
+[19:31:15] [Render thread] [INFO] Stopping!
+[19:31:15] [Server thread] [INFO] SkyTester lost connection: Disconnected
+[19:31:15] [Server thread] [INFO] SkyTester left the game
+[19:31:15] [Server thread] [INFO] Stopping singleplayer server as player logged out
+[19:31:15] [Server thread] [INFO] Stopping server
+[19:31:15] [Server thread] [INFO] Saving players
+[19:31:15] [Server thread] [INFO] Saving worlds
+[19:31:16] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:overworld
+[19:31:16] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/behemothmoon:behemoon
+[19:31:16] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_nether
+[19:31:16] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_end
+[19:31:16] [Server thread] [INFO] ThreadedAnvilChunkStorage (skyshots_plain): All chunks are saved
+[19:31:16] [Server thread] [INFO] ThreadedAnvilChunkStorage (behemoon): All chunks are saved
+[19:31:16] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[19:31:16] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[19:31:16] [Server thread] [INFO] ThreadedAnvilChunkStorage: All dimensions are saved
