@@ -1,0 +1,200 @@
+[18:49:14] [Render thread] [INFO] Forgot about advancement behemothmoon:tous_les_postes
+[18:49:14] [Render thread] [INFO] Forgot about advancement behemothmoon:auberge_complete
+[18:49:14] [Render thread] [INFO] Forgot about advancement behemothmoon:repas_auberge
+[18:49:14] [Render thread] [INFO] Forgot about advancement behemothmoon:auberge
+[18:49:14] [Render thread] [INFO] Forgot about advancement behemothmoon:peuple_du_val
+[18:49:14] [Render thread] [INFO] Forgot about advancement behemothmoon:bouquet
+[18:49:14] [Render thread] [INFO] Forgot about advancement behemothmoon:fleur
+[18:49:14] [Render thread] [WARN] Told to remove advancement behemothmoon:vaincu_cavalier_de_bronze but I don't know what that is
+[18:49:14] [Render thread] [INFO] Forgot about advancement behemothmoon:etabli_charred
+[18:49:14] [Render thread] [INFO] Forgot about advancement behemothmoon:bois_charred
+[18:49:14] [Render thread] [WARN] Told to remove advancement behemothmoon:vaincu_titan_de_korvath but I don't know what that is
+[18:49:14] [Render thread] [INFO] Forgot about advancement behemothmoon:a_la_votre
+[18:49:14] [Render thread] [INFO] Forgot about advancement behemothmoon:fume
+[18:49:14] [Render thread] [INFO] Forgot about advancement behemothmoon:ragout
+[18:49:14] [Render thread] [INFO] Forgot about advancement behemothmoon:pain_ilun
+[18:49:14] [Render thread] [WARN] Told to remove advancement behemothmoon:eleveur but I don't know what that is
+[18:49:14] [Render thread] [WARN] Told to remove advancement behemothmoon:loup but I don't know what that is
+[18:49:14] [Render thread] [WARN] Told to remove advancement behemothmoon:a_la_votre but I don't know what that is
+[18:49:14] [Render thread] [WARN] Told to remove advancement behemothmoon:vaincu_legionnaire_de_ligne but I don't know what that is
+[18:49:14] [Render thread] [WARN] Told to remove advancement behemothmoon:recolte_melon_lanterne but I don't know what that is
+[18:49:14] [Render thread] [INFO] Forgot about advancement behemothmoon:eaux_du_val
+[18:49:14] [Render thread] [WARN] Told to remove advancement behemothmoon:auberge_complete but I don't know what that is
+[18:49:14] [Render thread] [WARN] Told to remove advancement behemothmoon:cristaux but I don't know what that is
+[18:49:14] [Render thread] [WARN] Told to remove advancement behemothmoon:selenite_bloc but I don't know what that is
+[18:49:14] [Render thread] [INFO] Forgot about advancement behemothmoon:eaux_ecarlates
+[18:49:14] [Render thread] [INFO] Forgot about advancement behemothmoon:eaux_des_mers
+[18:49:14] [Render thread] [INFO] Forgot about advancement behemothmoon:eaux_du_val
+[18:49:14] [Render thread] [INFO] Forgot about advancement behemothmoon:eaux_ecarlates
+[18:49:14] [Render thread] [INFO] Forgot about advancement behemothmoon:premiere_prise
+[18:49:14] [Render thread] [WARN] Told to remove advancement behemothmoon:recolte_orge_ilun but I don't know what that is
+[18:49:14] [Render thread] [INFO] Forgot about advancement behemothmoon:etabli_crescent
+[18:49:14] [Render thread] [WARN] Told to remove advancement behemothmoon:predateur but I don't know what that is
+[18:49:14] [Render thread] [WARN] Told to remove advancement behemothmoon:vaincu_graveur_des_sceaux but I don't know what that is
+[18:49:14] [Render thread] [WARN] Told to remove advancement behemothmoon:recolte_seigle_embruns but I don't know what that is
+[18:49:14] [Render thread] [INFO] Forgot about advancement behemothmoon:etabli_crescent
+[18:49:14] [Render thread] [INFO] Forgot about advancement behemothmoon:bois_crescent
+[18:49:14] [Render thread] [INFO] Forgot about advancement behemothmoon:trois_bois
+[18:49:14] [Render thread] [INFO] Forgot about advancement behemothmoon:voyage
+[18:49:14] [Render thread] [INFO] Forgot about advancement behemothmoon:lanterne
+[18:49:14] [Render thread] [INFO] Forgot about advancement behemothmoon:recolte_prunelle_du_croissant
+[18:49:14] [Render thread] [INFO] Forgot about advancement behemothmoon:recolte_melon_lanterne
+[18:49:14] [Render thread] [INFO] Forgot about advancement behemothmoon:recolte_orge_ilun
+[18:49:14] [Render thread] [INFO] Forgot about advancement behemothmoon:recolte_seigle_embruns
+[18:49:14] [Render thread] [INFO] Forgot about advancement behemothmoon:recolte_lamelle_varech_du_croissant
+[18:49:14] [Render thread] [INFO] Forgot about advancement behemothmoon:recolte_feve_treille
+[18:49:14] [Render thread] [INFO] Forgot about advancement behemothmoon:recolte_navet_nacre
+[18:49:14] [Render thread] [INFO] Forgot about advancement behemothmoon:terre_du_val
+[18:49:14] [Render thread] [INFO] Forgot about advancement behemothmoon:etabli_jade
+[18:49:14] [Render thread] [INFO] Forgot about advancement behemothmoon:bois_jade
+[18:49:14] [Render thread] [INFO] Forgot about advancement behemothmoon:tailleur
+[18:49:14] [Render thread] [INFO] Forgot about advancement behemothmoon:macon
+[18:49:14] [Render thread] [INFO] Forgot about advancement behemothmoon:bouquet
+[18:49:14] [Render thread] [INFO] Forgot about advancement behemothmoon:fleur
+[18:49:14] [Render thread] [INFO] Forgot about advancement behemothmoon:etabli_charred
+[18:49:14] [Render thread] [INFO] Forgot about advancement behemothmoon:bois_charred
+[18:49:14] [Render thread] [INFO] Forgot about advancement behemothmoon:a_la_votre
+[18:49:14] [Render thread] [INFO] Forgot about advancement behemothmoon:fume
+[18:49:14] [Render thread] [INFO] Forgot about advancement behemothmoon:ragout
+[18:49:14] [Render thread] [INFO] Forgot about advancement behemothmoon:pain_ilun
+[18:49:14] [Render thread] [INFO] Forgot about advancement behemothmoon:eaux_des_mers
+[18:49:14] [Render thread] [INFO] Forgot about advancement behemothmoon:eaux_du_val
+[18:49:14] [Render thread] [INFO] Forgot about advancement behemothmoon:eaux_ecarlates
+[18:49:14] [Render thread] [INFO] Forgot about advancement behemothmoon:premiere_prise
+[18:49:14] [Render thread] [INFO] Forgot about advancement behemothmoon:nature
+[18:49:14] [Render thread] [WARN] Told to remove advancement behemothmoon:etabli_charred but I don't know what that is
+[18:49:14] [Render thread] [WARN] Told to remove advancement behemothmoon:vaincu_lava_golem but I don't know what that is
+[18:49:14] [Render thread] [WARN] Told to remove advancement behemothmoon:phonographe but I don't know what that is
+[18:49:14] [Render thread] [WARN] Told to remove advancement behemothmoon:recolte_lamelle_varech_du_croissant but I don't know what that is
+[18:49:14] [Render thread] [WARN] Told to remove advancement behemothmoon:selenite_armure but I don't know what that is
+[18:49:14] [Render thread] [WARN] Told to remove advancement behemothmoon:recolte_feve_treille but I don't know what that is
+[18:49:14] [Render thread] [WARN] Told to remove advancement behemothmoon:fume but I don't know what that is
+[18:49:14] [Render thread] [WARN] Told to remove advancement behemothmoon:recolte_navet_nacre but I don't know what that is
+[18:49:14] [Render thread] [WARN] Told to remove advancement behemothmoon:bois_crescent but I don't know what that is
+[18:49:14] [Render thread] [WARN] Told to remove advancement behemothmoon:naissance_tusker but I don't know what that is
+[18:49:14] [Render thread] [WARN] Told to remove advancement behemothmoon:repas_auberge but I don't know what that is
+[18:49:14] [Render thread] [WARN] Told to remove advancement behemothmoon:charbon_lunaire but I don't know what that is
+[18:49:14] [Render thread] [WARN] Told to remove advancement behemothmoon:vaincu_briseur_ecarlate but I don't know what that is
+[18:49:14] [Render thread] [WARN] Told to remove advancement behemothmoon:etabli_jade but I don't know what that is
+[18:49:14] [Render thread] [WARN] Told to remove advancement behemothmoon:vaincu_tusker but I don't know what that is
+[18:49:14] [Render thread] [WARN] Told to remove advancement behemothmoon:legion but I don't know what that is
+[18:49:14] [Render thread] [WARN] Told to remove advancement behemothmoon:vaincu_mosasaure_des_gouffres but I don't know what that is
+[18:49:14] [Render thread] [WARN] Told to remove advancement behemothmoon:vaincu_aiguilleur_de_sang but I don't know what that is
+[18:49:14] [Render thread] [WARN] Told to remove advancement behemothmoon:tabouret but I don't know what that is
+[18:49:14] [Render thread] [WARN] Told to remove advancement behemothmoon:lunar_silver_matiere but I don't know what that is
+[18:49:14] [Render thread] [WARN] Told to remove advancement behemothmoon:trois_bois but I don't know what that is
+[18:49:14] [Render thread] [WARN] Told to remove advancement behemothmoon:selenite_epee but I don't know what that is
+[18:49:14] [Render thread] [WARN] Told to remove advancement behemothmoon:concert but I don't know what that is
+[18:49:14] [Render thread] [WARN] Told to remove advancement behemothmoon:bouquet but I don't know what that is
+[18:49:14] [Render thread] [WARN] Told to remove advancement behemothmoon:voyage but I don't know what that is
+[18:49:14] [Render thread] [INFO] Loaded 2 advancements
+[18:49:16] [Render thread] [INFO] Behemoth Moon: creature model chef_des_legions read (225 nodes, 1 meshes, 23 clips)
+[18:49:21] [Server thread] [INFO] [SkyShots] q239 lord on his stone: mode 1, at (-921.5, 102.0, -851.5), clip chef.garde; left to beat [thalven, korvath, ysmera]
+[18:49:25] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q239_chef_pose.png  sky=2.856 ms/frame over 158 frames  fps=9  land=scarlet_wastes  dome=color
+[18:49:26] [Render thread] [INFO] [System] [CHAT]  The Lord of the Legions  You come for the Selenians. Speak, since you are here.
+[18:49:27] [Render thread] [INFO] [SkyShots] q239 menu: [aide, cherche, combat, adieu]
+[18:49:27] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q239_chef_menu_aide.png  sky=1.098 ms/frame over 16 frames  fps=6  land=scarlet_wastes  dome=color
+[18:49:28] [Render thread] [INFO] [System] [CHAT]  The Lord of the Legions  Your help is no use to them. You delay their fall, you do not prevent it.
+[18:49:29] [Render thread] [INFO] [SkyShots] q239 menu: [cherche, combat, adieu]
+[18:49:29] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q239_chef_menu_cherche.png  sky=1.288 ms/frame over 13 frames  fps=8  land=scarlet_wastes  dome=color
+[18:49:30] [Render thread] [INFO] [System] [CHAT]  The Lord of the Legions  We came here for something. If I am not the one who finds it, another will.
+[18:49:31] [Render thread] [INFO] [SkyShots] q239 menu: [autre, combat, adieu]
+[18:49:31] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q239_chef_menu_autre.png  sky=0.913 ms/frame over 21 frames  fps=12  land=scarlet_wastes  dome=color
+[18:49:31] [Render thread] [INFO] [System] [CHAT]  The Lord of the Legions  Take it as a threat. Better me than another.
+[18:49:33] [Render thread] [INFO] [SkyShots] q239 menu: [combat, adieu]
+[18:49:33] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q239_chef_menu_combat.png  sky=0.766 ms/frame over 24 frames  fps=15  land=scarlet_wastes  dome=color
+[18:49:33] [Render thread] [INFO] [System] [CHAT]  The Lord of the Legions  Not yet. You still have to defeat: Thalven, Former Leader of the Crescent, Korvath, the Scarlet Executioner, Ysmera, the Bloodweaver. Come back then.
+[18:49:34] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q239_chef_refus.png  sky=0.800 ms/frame over 25 frames  fps=15  land=scarlet_wastes  dome=color
+[18:49:34] [Server thread] [INFO] [SkyShots] q239 struck too soon: hurt false, in creative false, health 5048, mode 1
+[18:49:34] [Server thread] [INFO] SkyTester has completed the challenge [Given Back to the Stars]
+[18:49:34] [Server thread] [INFO] SkyTester has completed the challenge [The Executioner Kneels]
+[18:49:34] [Server thread] [INFO] SkyTester has completed the challenge [The Thread Is Cut]
+[18:49:35] [Render thread] [INFO] [System] [CHAT]  The Lord of the Legions  Not yet. You still have to defeat: Thalven, Former Leader of the Crescent, Korvath, the Scarlet Executioner, Ysmera, the Bloodweaver. Come back then.
+[18:49:35] [Render thread] [INFO] [System] [CHAT] SkyTester has completed the challenge [Given Back to the Stars]
+[18:49:35] [Render thread] [INFO] [System] [CHAT] SkyTester has completed the challenge [The Executioner Kneels]
+[18:49:35] [Render thread] [INFO] [System] [CHAT] SkyTester has completed the challenge [The Thread Is Cut]
+[18:49:35] [Render thread] [INFO] Loaded 15 advancements
+[18:49:36] [Render thread] [INFO] [System] [CHAT]  The Lord of the Legions  You come for the Selenians. Speak, since you are here.
+[18:49:37] [Server thread] [INFO] [trace] chef_des_legions begins defi at 3.1 from player phase 0
+[18:49:37] [Render thread] [INFO] [System] [CHAT]  The Lord of the Legions  Two arms fallen to get this far. Come closer, let me see your face.
+[18:49:37] [Render thread] [INFO] [System] [CHAT]  The Lord of the Legions  I broke Thalven. I burnt his cities. And you, what do you bring?
+[18:49:38] [Server thread] [INFO] [trace] chef_des_legions strikes player x0.30 = 35.9
+[18:49:40] [Server thread] [INFO] [SkyShots] q239 lord after the challenge: mode 2, phase 1
+[18:49:40] [Server thread] [INFO] [trace] chef_des_legions begins fureur at 5.8 from player phase 1
+[18:49:40] [Render thread] [INFO] [System] [CHAT]  The Lord of the Legions  I cannot fail.
+[18:49:40] [Render thread] [INFO] [System] [CHAT]  The Lord of the Legions  At last. Someone worth fighting for.
+[18:49:41] [Server thread] [INFO] [trace] chef_des_legions strikes player x0.30 = 40.6
+[18:49:43] [Server thread] [INFO] [trace] chef_des_legions begins feu_noir at 12.7 from player phase 2
+[18:49:43] [Render thread] [INFO] [System] [CHAT]  The Lord of the Legions  You pierced the armour. Look at what was burning beneath.
+[18:49:45] [Server thread] [INFO] [trace] chef_des_legions begins souffle at 11.7 from player phase 3
+[18:49:45] [Render thread] [INFO] [System] [CHAT]  The Lord of the Legions  Burn with your oaths.
+[18:49:46] [Server thread] [INFO] [trace] chef_des_legions strikes player x0.42 = 61.2
+[18:49:47] [Server thread] [INFO] [trace] chef_des_legions strikes player x0.42 = 61.2
+[18:49:47] [Server thread] [INFO] [trace] chef_des_legions strikes player x0.42 = 61.2
+[18:49:47] [Server thread] [INFO] [trace] chef_des_legions strikes player x0.42 = 61.2
+[18:49:47] [Server thread] [INFO] [trace] chef_des_legions strikes player x0.42 = 61.2
+[18:49:48] [Server thread] [INFO] [trace] chef_des_legions strikes player x0.42 = 61.2
+[18:49:48] [Server thread] [INFO] [trace] chef_des_legions begins foudre at 12.8 from player phase 3
+[18:49:48] [Render thread] [INFO] [System] [CHAT]  The Lord of the Legions  You never see it coming.
+[18:49:48] [Server thread] [INFO] [trace] chef_des_legions strikes player x1.70 = 247.5
+[18:49:49] [Server thread] [INFO] [trace] chef_des_legions begins taille at 2.6 from player phase 3
+[18:49:49] [Server thread] [INFO] [trace] chef_des_legions strikes player x0.95 = 138.3
+[18:49:49] [Server thread] [INFO] [trace] chef_des_legions begins bondissante at 3.9 from player phase 3
+[18:49:50] [Server thread] [INFO] [trace] chef_des_legions strikes player x1.15 = 167.4
+[18:49:50] [Server thread] [INFO] [SkyShots] q239 lord at a fifth: phase 3, health 1010 of 5048
+[18:49:50] [Render thread] [INFO] [System] [CHAT]  The Lord of the Legions  I would rather die than tell my father that I failed.
+[18:49:50] [Server thread] [INFO] [trace] chef_des_legions begins appel at 4.9 from player phase 3
+[18:49:51] [Render thread] [INFO] [System] [CHAT]  The Lord of the Legions  Korvath. Ysmera. One last time.
+[18:49:52] [Render thread] [INFO] Behemoth Moon: creature model korvath read (106 nodes, 1 meshes, 25 clips)
+[18:49:52] [Render thread] [INFO] Behemoth Moon: creature model korvath_iii read (106 nodes, 1 meshes, 25 clips)
+[18:49:52] [Render thread] [INFO] Behemoth Moon: creature model ysmera read (188 nodes, 1 meshes, 13 clips)
+[18:49:52] [Render thread] [INFO] Behemoth Moon: creature model ysmera_iii read (0 nodes, 0 meshes, 0 clips)
+[18:49:53] [Server thread] [INFO] [trace] chef_des_legions begins eclipse at 4.8 from player phase 3
+[18:49:53] [Render thread] [INFO] [System] [CHAT]  The Lord of the Legions  Let both suns go out!
+[18:49:53] [Server thread] [INFO] [trace] chef_des_legions strikes player x1.20 = 174.7
+[18:49:53] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q239_chef_fin.png  sky=0.724 ms/frame over 294 frames  fps=9  land=scarlet_wastes  dome=color
+[18:49:53] [Server thread] [INFO] [trace] chef_des_legions strikes player x0.50 = 72.8
+[18:49:54] [Server thread] [INFO] [SkyShots] q235 1148 wound: korvath -1.0 by player
+[18:49:54] [Server thread] [INFO] [trace] korvath begins defi at 27.9 from player phase 0
+[18:49:54] [Render thread] [INFO] [System] [CHAT]  Korvath  You dare defy the Executioner of the Legions?
+[18:49:56] [Render thread] [INFO] Behemoth Moon: creature model korvath_i read (0 nodes, 0 meshes, 0 clips)
+[18:49:57] [Render thread] [INFO] [System] [CHAT]  Korvath  Titans! Rise!
+[18:49:57] [Render thread] [INFO] Behemoth Moon: creature model titan_hommage read (206 nodes, 179 meshes, 9 clips)
+[18:49:58] [Server thread] [INFO] [trace] korvath begins lancer at 23.7 from player phase 1
+[18:49:59] [Server thread] [INFO] [trace] korvath strikes player x1.15 = 92.6
+[18:49:59] [Server thread] [INFO] [trace] korvath strikes player x1.15 = 92.6
+[18:50:00] [Server thread] [INFO] [trace] korvath begins epaule at 20.0 from player phase 1
+[18:50:00] [Render thread] [INFO] [System] [CHAT]  Korvath  Out of my way!
+[18:50:02] [Server thread] [INFO] [SkyShots] q235 1314 wound: ysmera -1.6 by player
+[18:50:02] [Render thread] [INFO] [System] [CHAT]  Ysmera  One more thread. Let us see what your blood is worth.
+[18:50:02] [Server thread] [INFO] [trace] graveur_des_sceaux begins graveur.renfort at 28.61 from player
+[18:50:02] [Render thread] [INFO] [System] [CHAT]  Ysmera  Rise. You still owe me a battle.
+[18:50:02] [Render thread] [INFO] Behemoth Moon: creature model graveur_des_sceaux read (288 nodes, 241 meshes, 6 clips)
+[18:50:02] [Render thread] [INFO] Behemoth Moon: creature model aiguilleur_de_sang read (133 nodes, 100 meshes, 4 clips)
+[18:50:04] [Render thread] [INFO] Behemoth Moon: creature model spectre_infernal read (48 nodes, 1 meshes, 5 clips)
+[18:50:06] [Render thread] [INFO] [System] [CHAT]  Ysmera  Engraver, Needler: to your places. I lead.
+[18:50:07] [Render thread] [INFO] [System] [CHAT]  Ysmera  Look well at this sun. It is red for you.
+[18:50:08] [Server thread] [INFO] [trace] aiguilleur_de_sang begins aiguilleur.salve at 19.99 from player
+[18:50:09] [Server thread] [INFO] [SkyShots] q235 1452 wound: spectre_infernal -7.8 by aiguilleur_de_sang
+[18:50:11] [Server thread] [INFO] [SkyShots] q239 thalven x1000: {behemoth_ingot=10018, crescent_crystal=28061, lunar_silver_ingot=20094, selenite_gem=12892, thalven_claw=261, thalven_geode=1238}
+[18:50:11] [Server thread] [INFO] [SkyShots] q239 korvath x1000: {korvath_hammer=121, korvath_horn=117, korvath_ingot=1248, lunar_coal=11089, raw_sanguinite=8018, sanguinite_block=5049, trophee_korvath=1000}
+[18:50:11] [Server thread] [INFO] [SkyShots] q239 ysmera x1000: {lunar_coal=12943, sanguinite_block=6516, trophee_ysmera=1000, ysmera_bracelet=135, ysmera_grimoire=113, ysmera_sun=1259}
+[18:50:12] [Server thread] [INFO] [SkyShots] q239 chef_des_legions x1000: {heliorite=4485, legion_dragon=121, legion_scale=1238, legion_sword=140, lunar_coal=26076, raw_sanguinite=20094, sanguinite_block=12040, trophee_chef=1000}
+[18:50:12] [Render thread] [INFO] [SkyShots] q235 done
+[18:50:17] [Render thread] [INFO] [SkyShots] done
+[18:50:17] [Render thread] [INFO] Stopping!
+[18:50:17] [Server thread] [INFO] SkyTester lost connection: Disconnected
+[18:50:17] [Server thread] [INFO] SkyTester left the game
+[18:50:17] [Server thread] [INFO] Stopping singleplayer server as player logged out
+[18:50:17] [Server thread] [INFO] Stopping server
+[18:50:17] [Server thread] [INFO] Saving players
+[18:50:17] [Server thread] [INFO] Saving worlds
+[18:50:18] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:overworld
+[18:50:18] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/behemothmoon:behemoon
+[18:50:18] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_end
+[18:50:18] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_nether
+[18:50:18] [Server thread] [INFO] ThreadedAnvilChunkStorage (skyshots_plain): All chunks are saved
+[18:50:18] [Server thread] [INFO] ThreadedAnvilChunkStorage (behemoon): All chunks are saved
+[18:50:18] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[18:50:18] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[18:50:18] [Server thread] [INFO] ThreadedAnvilChunkStorage: All dimensions are saved

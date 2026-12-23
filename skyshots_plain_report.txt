@@ -1,0 +1,37 @@
+land vale: closest at 672, 100, 640, heart at 763, 100, 731 (reach 128)
+land vale at 763, 78, 731, camera at y=86
+land regolith: closest at 0, 100, 0, heart at 0, 100, 0 (reach 192)
+land regolith at 0, 100, 0, camera at y=69
+land wastes: closest at -832, 100, -768, heart at -923, 100, -859 (reach 128)
+land wastes at -923, 102, -859, camera at y=114
+land sea: closest at -896, 100, -672, heart at -1117, 100, -487 (reach 128)
+land sea at -1117, 63, -487, camera at y=69
+shaders in use: false, dome: color
+scarlet site -922 102 -858, cave BlockPos{x=-915, y=17, z=-854}, sea BlockPos{x=-921, y=63, z=-609}
+scarlet plan: 36 steps
+teleported to -921 103 -845 ok=true
+q235 advancements loaded: 186, recipes 521
+q239 lord on his stone: mode 1, at (-921.5, 102.0, -851.5), clip chef.garde; left to beat [thalven, korvath, ysmera]
+shot plain_scarlet_q239_chef_pose.png  sky=2.856 ms/frame over 158 frames  fps=9  land=scarlet_wastes  dome=color
+q239 menu: [aide, cherche, combat, adieu]
+shot plain_scarlet_q239_chef_menu_aide.png  sky=1.098 ms/frame over 16 frames  fps=6  land=scarlet_wastes  dome=color
+q239 menu: [cherche, combat, adieu]
+shot plain_scarlet_q239_chef_menu_cherche.png  sky=1.288 ms/frame over 13 frames  fps=8  land=scarlet_wastes  dome=color
+q239 menu: [autre, combat, adieu]
+shot plain_scarlet_q239_chef_menu_autre.png  sky=0.913 ms/frame over 21 frames  fps=12  land=scarlet_wastes  dome=color
+q239 menu: [combat, adieu]
+shot plain_scarlet_q239_chef_menu_combat.png  sky=0.766 ms/frame over 24 frames  fps=15  land=scarlet_wastes  dome=color
+shot plain_scarlet_q239_chef_refus.png  sky=0.800 ms/frame over 25 frames  fps=15  land=scarlet_wastes  dome=color
+q239 struck too soon: hurt false, in creative false, health 5048, mode 1
+q239 lord after the challenge: mode 2, phase 1
+q239 lord at a fifth: phase 3, health 1010 of 5048
+shot plain_scarlet_q239_chef_fin.png  sky=0.724 ms/frame over 294 frames  fps=9  land=scarlet_wastes  dome=color
+q235 1148 wound: korvath -1.0 by player
+q235 1314 wound: ysmera -1.6 by player
+q235 1452 wound: spectre_infernal -7.8 by aiguilleur_de_sang
+q239 thalven x1000: {behemoth_ingot=10018, crescent_crystal=28061, lunar_silver_ingot=20094, selenite_gem=12892, thalven_claw=261, thalven_geode=1238}
+q239 korvath x1000: {korvath_hammer=121, korvath_horn=117, korvath_ingot=1248, lunar_coal=11089, raw_sanguinite=8018, sanguinite_block=5049, trophee_korvath=1000}
+q239 ysmera x1000: {lunar_coal=12943, sanguinite_block=6516, trophee_ysmera=1000, ysmera_bracelet=135, ysmera_grimoire=113, ysmera_sun=1259}
+q239 chef_des_legions x1000: {heliorite=4485, legion_dragon=121, legion_scale=1238, legion_sword=140, lunar_coal=26076, raw_sanguinite=20094, sanguinite_block=12040, trophee_chef=1000}
+q235 done
+done
