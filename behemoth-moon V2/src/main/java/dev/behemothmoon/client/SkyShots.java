@@ -7823,7 +7823,7 @@ public final class SkyShots {
             scarlet234b(mc, server, a);
             return;
         }
-        if (System.getProperty("behemothmoon.skyshots.only", "").matches("q23[5678].*")) {
+        if (System.getProperty("behemothmoon.skyshots.only", "").matches("q23[56789].*")) {
             scarlet235(mc, server, a, System.getProperty("behemothmoon.skyshots.only", ""));
             return;
         }
