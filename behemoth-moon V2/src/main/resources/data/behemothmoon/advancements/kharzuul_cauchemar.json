@@ -1,0 +1,31 @@
+{
+  "parent": "behemothmoon:kharzuul_first_victory",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:statue_de_khar_zuul"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.kharzuul_cauchemar.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.kharzuul_cauchemar.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "victory": {
+      "trigger": "behemothmoon:event",
+      "conditions": {
+        "event": "kharzuul_cauchemar"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "victory"
+    ]
+  ]
+}

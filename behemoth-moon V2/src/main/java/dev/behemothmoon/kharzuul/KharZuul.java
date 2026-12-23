@@ -77,6 +77,7 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
     private static final EntityDataAccessor<org.joml.Vector3f> VISEE = SynchedEntityData.defineId(KharZuul.class, EntityDataSerializers.VECTOR3);
     /** His throne: where it stands, the way it looks, its state (0 none, 1 whole, 2 breaking, 3 coming back) and since when. */
     /** The way he faces once he is beaten: his door is behind him, and it stays where it opened. */
+    private static final EntityDataAccessor<Integer> DURETE = SynchedEntityData.defineId(KharZuul.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Float> ADIEU_CAP = SynchedEntityData.defineId(KharZuul.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<java.util.Optional<BlockPos>> SIEGE = SynchedEntityData.defineId(KharZuul.class, EntityDataSerializers.OPTIONAL_BLOCK_POS);
     private static final EntityDataAccessor<Float> SIEGE_CAP = SynchedEntityData.defineId(KharZuul.class, EntityDataSerializers.FLOAT);
@@ -196,6 +197,7 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         entityData.define(TROU, 0);
         entityData.define(VISEE, new org.joml.Vector3f());
         entityData.define(ADIEU_CAP, 0.0F);
+        entityData.define(DURETE, 0);
         entityData.define(SIEGE, java.util.Optional.empty());
         entityData.define(SIEGE_CAP, 0.0F);
         entityData.define(TRONE, 0);
@@ -741,6 +743,9 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         eveille = true;
         seul = 0;
         bati.clear();
+        if (combat != null) {
+            bati.addAll(combat.poses);
+        }
         niveau = Mth.floor(getY() + 0.01);
         setTarget(p);
         cerveau.oublier();
@@ -757,7 +762,7 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
             for (ServerPlayer s : w.players()) {
                 if (s.distanceToSqr(this) < ARENE * ARENE) {
                     s.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket(10, 60, 16));
-                    s.connection.send(new net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket(Component.translatable("behemothmoon.trone.titre").withStyle(net.minecraft.ChatFormatting.GOLD)));
+                    s.connection.send(new net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket(Component.translatable(combat == null ? "behemothmoon.trone.titre" : "behemothmoon.revanche.dur." + durete.nom).withStyle(net.minecraft.ChatFormatting.GOLD)));
                     s.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket(Component.literal("KHAR'ZUUL").withStyle(net.minecraft.ChatFormatting.DARK_RED, net.minecraft.ChatFormatting.BOLD)));
                 }
             }
@@ -877,6 +882,9 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         if (p.isSpectator()) {
             return InteractionResult.PASS;
         }
+        if (combat != null) {
+            return InteractionResult.PASS; // (in the memory of the stone there is nothing left to say)
+        }
         if (assis()) {
             if (hand == InteractionHand.MAIN_HAND && p instanceof ServerPlayer x) {
                 audience.ouvrir(x, false);
@@ -909,7 +917,7 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         Entity qui = source.getEntity();
         if (!eveille) {
             if (assis()) {
-                if (qui instanceof ServerPlayer p && audience.etat() == Audience.Etat.DORT && p.distanceToSqr(siege()) < 14 * 14) {
+                if (combat == null && qui instanceof ServerPlayer p && audience.etat() == Audience.Etat.DORT && p.distanceToSqr(siege()) < 14 * 14) {
                     audience.ouvrir(p, true);
                 }
             } else if (qui instanceof Player p) {
@@ -945,7 +953,7 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
             }
         }
         float avant = getHealth();
-        boolean ok = super.hurt(source, (float) deroule.subit(amount, tickCount));
+        boolean ok = super.hurt(source, (float) (deroule.subit(amount, tickCount) * durete.subi));
         float perdu = Math.max(0, avant - getHealth());
         if (ok) {
             if (s != null) {
@@ -1002,7 +1010,7 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
             mult *= 0.35;
             recul *= 0.6;
         }
-        p.hurt(damageSources().mobAttack(this), (float) (getAttributeValue(Attributes.ATTACK_DAMAGE) * mult * (1 + deroule.bonus())));
+        p.hurt(damageSources().mobAttack(this), (float) (getAttributeValue(Attributes.ATTACK_DAMAGE) * mult * (1 + deroule.bonus()) * durete.degats));
         Vec3 d = p.position().subtract(centre).multiply(1, 0, 1);
         d = d.lengthSqr() < 1e-4 ? Vec3.directionFromRotation(0, cap) : d.normalize();
         if (recul > 0 && level() instanceof ServerLevel w) {
@@ -1046,7 +1054,7 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
                 continue; // (not for him, or not yet)
             }
             jugees.add(f.getId());
-            if (interrompre() && face(f.position(), 130) && random.nextInt(3) == 0) {
+            if (interrompre() && face(f.position(), 130) && random.nextDouble() < durete.garde) {
                 ServerPlayer p = f.getOwner() instanceof ServerPlayer q && presents.contains(q) ? q : cible();
                 if (p != null) {
                     faceYaw(yawTo(f.position()), 40);
@@ -1261,7 +1269,9 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
                 tenir(siege());
             }
             if (tickCount % 100 == 5) {
-                dev.behemothmoon.boussole.Boussole.Trones.noter(w, BlockPos.containing(siege()), true); // (the son's compass knows it)
+                if (combat == null) {
+                    dev.behemothmoon.boussole.Boussole.Trones.noter(w, BlockPos.containing(siege()), true); // (the son's compass knows it)
+                }
             }
             audience.tick(w);
             Entity e = eveille ? null : audience.celui(w);
@@ -1512,7 +1522,7 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
     // ------------------------------------------------------------------ attacks
 
     private void lancer(ServerLevel w, Attaque a, ServerPlayer p) {
-        double r = a.rythme((1 + deroule.bonus()) * cerveau.feinte(a, deroule.phase(), random::nextDouble));
+        double r = a.rythme((1 + deroule.bonus()) * durete.rythme * cerveau.feinte(a, deroule.phase(), random::nextDouble));
         cerveau.lance(a, tickCount, deroule.phase());
         if (a == Attaque.ENVOL) {
             decoller(w);
@@ -2035,8 +2045,8 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
                     son("rugit", trou(ap), 0.62F);
                 }
                 // two in the fifth phase, four in the sixth, one side after the other
-                for (int i = 0; i < 4; i++) {
-                    if (passe(av, ap, 2.50 + 0.60 * i) && debout(ailes) < Cerveau.ailes(deroule.phase())) {
+                for (int i = 0; i < 6; i++) {
+                    if (passe(av, ap, 2.50 + (durete.ailes > 0 ? 0.36 : 0.60) * i) && debout(ailes) < Cerveau.ailes(deroule.phase()) + durete.ailes) {
                         aile(w, f, i % 2 == 0 ? 1 : -1, i / 2);
                     }
                 }
@@ -2091,7 +2101,7 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
             son("marteau", c, 1.0F);
             Effets.eclats(w, c, 3.2);
             dev.behemothmoon.network.BMNetwork.shake(w, c, ARENE + 24, 2.6F, 34);
-            effets.add(new Effets.Raz(c, MARTEAU[deroule.phase() - 1], tickCount));
+            effets.add(new Effets.Raz(c, Math.min(0.92, MARTEAU[deroule.phase() - 1] + durete.marteau), tickCount));
             // the head stays in the stone: it is the moment to give it back to him
             deroule.ouvre(1, (6.85 - 4.52) / rythme, tickCount);
         }
@@ -2250,7 +2260,7 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
                 }
             }
             Vec3 d = Vec3.directionFromRotation(0, lance);
-            q.hurt(damageSources().mobAttack(this), (float) (getAttributeValue(Attributes.ATTACK_DAMAGE) * 0.6 * (1 + deroule.bonus())));
+            q.hurt(damageSources().mobAttack(this), (float) (getAttributeValue(Attributes.ATTACK_DAMAGE) * 0.6 * (1 + deroule.bonus()) * durete.degats));
             q.setDeltaMovement(d.x * 1.9, 0.75, d.z * 1.9);
             q.hurtMarked = true;
             saisi = null;
@@ -2664,7 +2674,7 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         if (passe(v.t - 0.05, v.t, 0.5) && debout(ailes) < 2) {
             morts.clear();
             releves = 0;
-            v.petits = lever(w, new String[]{"molosse_de_garde_de_korvath", "legionnaire_de_ligne", "molosse_de_garde_de_korvath"}, 3 + deroule.phase() + 2 * (presents.size() - 1), 0.30, 9, morts);
+            v.petits = lever(w, new String[]{"molosse_de_garde_de_korvath", "legionnaire_de_ligne", "molosse_de_garde_de_korvath"}, (int) Math.round((3 + deroule.phase() + 2 * (presents.size() - 1)) * durete.foule), 0.30, 9, morts);
             son("releve", position().add(0, -10, 0), 1.0F);
             note("petits monstres " + v.petits);
         }
@@ -2850,7 +2860,7 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
             rond(c, 6, 6, Attaque.ENVOL, 1.3, 1.6, 0.7);
             effets.add(new Effets.Onde(c, 24, 22, 0.55, 1.0, Attaque.ENVOL, tickCount).sans(pris));
             colonnes(w, 10, 11, 9, 0);
-            deroule.ouvre(1, 5.0, tickCount);
+            deroule.ouvre(1, 5.0 * durete.coeur, tickCount);
             montrerBrides();
             son("bride", c, 0.9F);
             dire("vol_fini");
@@ -3020,7 +3030,7 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
 
     private void ouvrir(ServerLevel w, String clip, int bride, double secondes, String parole) {
         action = null;
-        double d = deroule.ouvre(bride, secondes, tickCount);
+        double d = deroule.ouvre(bride, secondes * durete.coeur, tickCount);
         montrerBrides();
         scene(clip, 1);
         // a heart opened for less closes sooner: he gets up faster too
@@ -3055,7 +3065,7 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         morts.clear();
         ServerPlayer p = cible();
         Vec3 c = p == null ? position() : position().lerp(p.position(), 0.5);
-        releves = lever(w, new String[]{"legionnaire_de_ligne", "briseur_ecarlate", "legionnaire_de_ligne", "legionnaire_de_ligne", "briseur_ecarlate"}, Deroule.morts(presents.size()), 0.6, 6.5, morts);
+        releves = lever(w, new String[]{"legionnaire_de_ligne", "briseur_ecarlate", "legionnaire_de_ligne", "legionnaire_de_ligne", "briseur_ecarlate"}, Math.min(20, (int) Math.round(Deroule.morts(presents.size()) * durete.foule)), 0.6, 6.5, morts);
         son("releve", c, 1.0F);
         note("morts releves " + releves);
     }
@@ -3231,7 +3241,7 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         action = null;
         setNoGravity(false);
         scene("flechit", 1);
-        deroule.ouvre(3, 4.0, tickCount);
+        deroule.ouvre(3, 4.0 * durete.coeur, tickCount);
         Vec3 c = position().add(0, getBbHeight() * 0.68, 0);
         Sorts.envoyer(w, c, Sorts.ECLAT, 0.8);
         Effets.part(w, Effets.OR, c, 24, 1.4, 0);
@@ -3330,7 +3340,11 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
             son("rugit", position(), 0.55F);
             note("mort");
             trone(0);
-            if (siege() != null) {
+            vainqueurs.clear();
+            for (ServerPlayer p : presents) {
+                vainqueurs.add(p.getUUID());
+            }
+            if (siege() != null && combat == null) {
                 dev.behemothmoon.boussole.Boussole.Trones.noter((ServerLevel) level(), BlockPos.containing(siege()), false);
             }
             if (veille != null) {
@@ -3360,6 +3374,29 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
     /** Where he stood when he was beaten. */
     public Vec3 adieuOu() {
         return new Vec3(entityData.get(VISEE));
+    }
+
+    private Durete durete = Durete.PREMIERE;
+    /** The fight in the memory of the stone he belongs to; null on his island. */
+    Revanche.Combat combat;
+    /** Those who were there when he fell. */
+    private final List<UUID> vainqueurs = new ArrayList<>();
+
+    void durcir(Durete d) {
+        durete = d;
+        cerveau.durcir(d);
+        entityData.set(DURETE, d.ordinal());
+    }
+
+    /** Client and server. */
+    public Durete durete() {
+        return Durete.de(entityData.get(DURETE));
+    }
+
+    /** What he is worth is given by Revanche.recompenser, once he has gone: not in loose orbs at the last blow. */
+    @Override
+    public int getExperienceReward() {
+        return 0;
     }
 
     public float adieuCap() {
@@ -3498,8 +3535,13 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         }
         if (t >= species().duration(ADIEU) && !isRemoved()) {
             note("il est parti");
+            Revanche.recompenser(w, vainqueurs, durete, porte.add(0, 3, 0));
             Vec3 sol = porte.add(f.scale(3));
-            note("statues laissees : " + dev.behemothmoon.block.StatueBlock.tomber(w, sol, new net.minecraft.world.item.ItemStack(dev.behemothmoon.registry.ModItems.STATUE_KHAR_ZUUL.get())));
+            if (combat != null) {
+                combat.vaincu(); // (his statue already stands: this was its memory)
+            } else {
+                note("statues laissees : " + dev.behemothmoon.block.StatueBlock.tomber(w, sol, new net.minecraft.world.item.ItemStack(dev.behemothmoon.registry.ModItems.STATUE_KHAR_ZUUL.get())));
+            }
             remove(RemovalReason.KILLED);
         }
     }
@@ -3573,6 +3615,7 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         t.put("KzOmbres", ecrire(ombres));
         t.put("KzAiles", ecrire(ailes));
         t.putInt("KzFaits", cerveau.faits());
+        t.putInt("KzDurete", durete.ordinal());
         t.putInt("KzReleves", releves);
         paroles.ecrire(t);
     }
@@ -3609,6 +3652,7 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
             ombres.add(NbtUtils.loadUUID(u));
         }
         cerveau.faits(t.getInt("KzFaits"));
+        durcir(Durete.de(t.getInt("KzDurete")));
         for (Tag u : t.getList("KzAiles", Tag.TAG_INT_ARRAY)) {
             ailes.add(NbtUtils.loadUUID(u));
         }

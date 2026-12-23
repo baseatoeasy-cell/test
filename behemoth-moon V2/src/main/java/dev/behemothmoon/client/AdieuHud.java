@@ -66,7 +66,7 @@ public final class AdieuHud {
         for (int i = 0; i < KharZuul.MOTS.length; i++) {
             double u = t - KharZuul.MOTS[i][0], d = KharZuul.MOTS[i][1];
             if (u >= 0 && u < d + 0.5) {
-                dire(mc.font, g, width, height, Component.translatable(Paroles.PREFIXE + "adieu_" + (i + 1)).getString(), (float) u, Mth.clamp((float) (d + 0.5 - u) / 0.4F, 0, 1));
+                dire(mc.font, g, width, height, Component.translatable(Paroles.PREFIXE + (k.durete() == dev.behemothmoon.kharzuul.Durete.PREMIERE ? "adieu_" : "revanche_adieu_") + (i + 1)).getString(), (float) u, Mth.clamp((float) (d + 0.5 - u) / 0.4F, 0, 1));
             }
         }
     }

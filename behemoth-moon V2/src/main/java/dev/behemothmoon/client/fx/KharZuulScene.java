@@ -79,6 +79,15 @@ public final class KharZuulScene {
         return String.format(java.util.Locale.ROOT, "ciel %.2f rage %.2f oeil %.2f sorts %d quads %d", force, rage, oeil, SORTS.size(), quads);
     }
 
+    /** How hard the one who is here fights (0: the true one). */
+    public static int durete() {
+        int d = 0;
+        for (KharZuul k : ROIS) {
+            d = Math.max(d, k.durete().ordinal());
+        }
+        return d;
+    }
+
     public static float force() {
         return force;
     }
@@ -186,11 +195,34 @@ public final class KharZuulScene {
                 KharZuulTransformation.tick(roi);
             }
         }
+        if (mc.level.dimension() == dev.behemothmoon.kharzuul.Revanche.MONDE) {
+            // (in the memory of the stone the sky has never been anything else)
+            vf = Math.max(vf, 0.80F);
+            vr = Math.max(vr, 0.22F);
+            force = Math.max(force, 0.80F);
+        }
         force += Mth.clamp(vf - force, -0.022F, 0.040F);
         rage += Mth.clamp(vr - rage, -0.02F, 0.03F);
         oeil += (vo - oeil) * 0.05F;
         eclair *= 0.74F;
         nuages(mc.level.effects());
+    }
+
+    /** The world inside his statue: no sun, no cloud, his red all around. */
+    public static final class Memoire extends net.minecraft.client.renderer.DimensionSpecialEffects {
+        public Memoire() {
+            super(Float.NaN, false, SkyType.NONE, false, false);
+        }
+
+        @Override
+        public Vec3 getBrightnessDependentFogColor(Vec3 c, float l) {
+            return c;
+        }
+
+        @Override
+        public boolean isFoggyAt(int x, int z) {
+            return false;
+        }
     }
 
     private static java.lang.reflect.Field hauteurNuages;

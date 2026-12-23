@@ -1,0 +1,923 @@
+package dev.behemothmoon.kharzuul;
+
+import dev.behemothmoon.BehemothMoon;
+import dev.behemothmoon.block.StatueBlock;
+import dev.behemothmoon.network.BMNetwork;
+import dev.behemothmoon.registry.ModCreatures;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket;
+import net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket;
+import net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.ExperienceOrb;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.saveddata.SavedData;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.EntityJoinLevelEvent;
+import net.minecraftforge.event.entity.EntityTravelToDimensionEvent;
+import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.minecraftforge.event.entity.living.MobSpawnEvent;
+import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.event.level.BlockEvent;
+import net.minecraftforge.event.level.ExplosionEvent;
+import net.minecraftforge.event.level.PistonEvent;
+import net.minecraftforge.event.server.ServerStoppedEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.DistExecutor;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.network.NetworkDirection;
+import net.minecraftforge.network.NetworkEvent;
+import net.minecraftforge.network.PacketDistributor;
+import net.minecraftforge.network.simple.SimpleChannel;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
+import java.util.UUID;
+import java.util.function.Supplier;
+
+/**
+ * v2.37.0-kharzuul12 (Alexandre, 23/12) - his statue remembers him. Touched, it asks whether one wants to fight him again, and how
+ * hard; those who stand near are asked too. They wake in the memory of the stone, a world made for that alone: a small room, a long
+ * corridor, an arena that closes behind them and that nothing breaks. Whoever falls comes back beside the statue with all he had, but
+ * his experience. Whoever wins is paid for it: the harder, the more.
+ */
+@Mod.EventBusSubscriber(modid = BehemothMoon.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
+public final class Revanche extends SavedData {
+
+    public static final ResourceKey<Level> MONDE = ResourceKey.create(Registries.DIMENSION, BehemothMoon.id("memoire"));
+    /** From one arena to the next; the height of the floor. */
+    private static final int ECART = 2048, SOL = 64;
+    private static final double PRES = 16;
+
+    // ------------------------------------------------------------------ where each one came from (saved)
+
+    private record Retour(ResourceLocation monde, double x, double y, double z, float yaw) {
+    }
+
+    private final Map<UUID, Retour> retours = new HashMap<>();
+
+    private static Revanche livre(MinecraftServer s) {
+        return s.overworld().getDataStorage().computeIfAbsent(Revanche::lire, Revanche::new, "behemothmoon_memoire");
+    }
+
+    private static Revanche lire(CompoundTag t) {
+        Revanche r = new Revanche();
+        for (Tag u : t.getList("Retours", Tag.TAG_COMPOUND)) {
+            CompoundTag c = (CompoundTag) u;
+            r.retours.put(c.getUUID("Qui"), new Retour(new ResourceLocation(c.getString("Monde")), c.getDouble("X"), c.getDouble("Y"), c.getDouble("Z"), c.getFloat("Cap")));
+        }
+        return r;
+    }
+
+    @Override
+    public CompoundTag save(CompoundTag t) {
+        ListTag l = new ListTag();
+        retours.forEach((k, v) -> {
+            CompoundTag c = new CompoundTag();
+            c.putUUID("Qui", k);
+            c.putString("Monde", v.monde.toString());
+            c.putDouble("X", v.x);
+            c.putDouble("Y", v.y);
+            c.putDouble("Z", v.z);
+            c.putFloat("Cap", v.yaw);
+            l.add(c);
+        });
+        t.put("Retours", l);
+        return t;
+    }
+
+    // ------------------------------------------------------------------ one fight
+
+    private enum Etat { APPEL, COULOIR, PORTE, COMBAT, FIN }
+
+    private static final List<Combat> COMBATS = new ArrayList<>();
+    /** Those to be sent back on the next tick, and why. */
+    private static final Map<UUID, String> RENVOIS = new LinkedHashMap<>();
+    /** He goes through because the stone wills it. */
+    private static boolean passe;
+
+    /** From the asking to the return. */
+    static final class Combat {
+        final int rang;
+        final BlockPos centre;
+        final Durete durete;
+        final ServerLevel dehors;
+        final BlockPos statue;
+        /** Asked, not answered yet; those who said yes; those who are in there and still stand. */
+        final Set<UUID> demandes = new HashSet<>(), partants = new HashSet<>(), dedans = new HashSet<>();
+        /** What the players have set down: the only blocks that can be broken. */
+        final Set<BlockPos> poses = new HashSet<>();
+        final Lieu.Chantier chantier = new Lieu.Chantier();
+        private final boolean[] vu = new boolean[3];
+        Etat etat = Etat.APPEL;
+        boolean bati;
+        int t, premier = -1;
+        KharZuul roi;
+        private int allumes;
+
+        Combat(int rang, Durete durete, ServerLevel dehors, BlockPos statue) {
+            this.rang = rang;
+            this.centre = new BlockPos(rang * ECART, SOL, 0);
+            this.durete = durete;
+            this.dehors = dehors;
+            this.statue = statue;
+        }
+
+        Vec3 en(double x, double y, double z) {
+            return new Vec3(centre.getX() + 0.5 + x, centre.getY() + 1 + y, centre.getZ() + 0.5 + z);
+        }
+
+        /** He has gone through his door. */
+        void vaincu() {
+            if (durete == Durete.CAUCHEMAR && roi != null && !roi.isAlive()) {
+                MinecraftServer s = dehors.getServer();
+                var a = s.getAdvancements().getAdvancement(BehemothMoon.id("kharzuul_cauchemar"));
+                for (UUID u : dedans) {
+                    ServerPlayer p = s.getPlayerList().getPlayer(u);
+                    if (a != null && p != null) {
+                        for (String k : p.getAdvancements().getOrStartProgress(a).getRemainingCriteria()) {
+                            p.getAdvancements().award(a, k);
+                        }
+                    }
+                }
+            }
+            etat = Etat.FIN;
+            t = 0;
+        }
+
+        private List<ServerPlayer> presents(MinecraftServer s, ServerLevel w) {
+            List<ServerPlayer> l = new ArrayList<>();
+            for (UUID u : dedans) {
+                ServerPlayer p = s.getPlayerList().getPlayer(u);
+                if (p != null && p.level() == w && p.isAlive()) {
+                    l.add(p);
+                }
+            }
+            return l;
+        }
+    }
+
+    static Combat de(Player p) {
+        for (Combat c : COMBATS) {
+            if (c.dedans.contains(p.getUUID())) {
+                return c;
+            }
+        }
+        return null;
+    }
+
+    private static Combat ici(Level l, BlockPos p) {
+        if (l.dimension() != MONDE) {
+            return null;
+        }
+        for (Combat c : COMBATS) {
+            if (Math.abs(p.getX() - c.centre.getX()) < ECART / 2) {
+                return c;
+            }
+        }
+        return null;
+    }
+
+    // ------------------------------------------------------------------ the statue asks
+
+    /** Someone has touched a statue. */
+    public static void demander(ServerPlayer p, BlockPos statue) {
+        if (p.level().dimension() == MONDE) {
+            Combat c = de(p);
+            if (c == null || c.etat == Etat.COULOIR || p.isCreative()) {
+                page(p, new Page(Page.RENTRER, statue, "", (byte) 1, 0));
+            }
+            return;
+        }
+        for (Combat c : COMBATS) {
+            if (c.etat == Etat.APPEL && c.demandes.contains(p.getUUID())) {
+                return;
+            }
+        }
+        p.level().playSound(null, statue, son("pierre"), SoundSource.BLOCKS, 1.0F, 0.7F);
+        page(p, new Page(Page.DEMANDE, statue, "", (byte) 1, 0));
+    }
+
+    /** What a player has answered on his screen. */
+    private static void repondre(ServerPlayer p, Choix m) {
+        switch (m.quoi) {
+            case Choix.PARTIR -> partir(p, m.statue, Durete.de(Mth.clamp(m.durete, 1, 3)));
+            case Choix.OUI, Choix.NON -> {
+                for (Combat c : COMBATS) {
+                    if (c.etat == Etat.APPEL && c.demandes.remove(p.getUUID()) && m.quoi == Choix.OUI) {
+                        c.partants.add(p.getUUID());
+                        page(p, new Page(Page.DEPART, c.statue, "", (byte) c.durete.ordinal(), 0));
+                    }
+                }
+            }
+            case Choix.RENTRER -> {
+                Combat c = de(p);
+                if (p.level().dimension() == MONDE && (c == null || c.etat == Etat.COULOIR || p.isCreative())) {
+                    RENVOIS.put(p.getUUID(), "rentre");
+                }
+            }
+            default -> {
+            }
+        }
+    }
+
+    private static void partir(ServerPlayer p, BlockPos statue, Durete d) {
+        MinecraftServer s = p.server;
+        ServerLevel w = s.getLevel(MONDE);
+        if (w == null || !p.isAlive() || p.isSpectator() || p.level().dimension() == MONDE || p.distanceToSqr(statue.getCenter()) > 12 * 12 || !(p.level().getBlockState(statue).getBlock() instanceof StatueBlock)) {
+            return;
+        }
+        for (Combat c : COMBATS) {
+            if (c.partants.contains(p.getUUID()) || c.dedans.contains(p.getUUID())) {
+                return;
+            }
+        }
+        int rang = 0;
+        for (boolean pris = true; pris; ) {
+            pris = false;
+            for (Combat c : COMBATS) {
+                if (c.rang == rang) {
+                    pris = true;
+                    rang++;
+                    break;
+                }
+            }
+        }
+        Combat c = new Combat(rang, d, p.serverLevel(), statue);
+        c.partants.add(p.getUUID());
+        COMBATS.add(c);
+        page(p, new Page(Page.DEPART, statue, "", (byte) d.ordinal(), 0));
+        for (ServerPlayer q : p.serverLevel().players()) {
+            if (q != p && q.isAlive() && !q.isSpectator() && q.distanceToSqr(statue.getCenter()) < PRES * PRES && de(q) == null) {
+                c.demandes.add(q.getUUID());
+                page(q, new Page(Page.INVITE, statue, p.getGameProfile().getName(), (byte) d.ordinal(), 260));
+            }
+        }
+        KharZuul.note("revanche " + d.nom + ", demandes " + c.demandes.size());
+    }
+
+    // ------------------------------------------------------------------ tick by tick
+
+    @SubscribeEvent
+    public static void tick(TickEvent.ServerTickEvent e) {
+        if (e.phase != TickEvent.Phase.END) {
+            return;
+        }
+        MinecraftServer s = e.getServer();
+        payer(s);
+        if (!RENVOIS.isEmpty()) {
+            Map<UUID, String> l = new LinkedHashMap<>(RENVOIS);
+            RENVOIS.clear();
+            l.forEach((u, quoi) -> {
+                ServerPlayer p = s.getPlayerList().getPlayer(u);
+                if (p != null) {
+                    rendre(p, quoi);
+                }
+            });
+        }
+        ServerLevel w = s.getLevel(MONDE);
+        if (w == null) {
+            return;
+        }
+        for (Combat c : new ArrayList<>(COMBATS)) {
+            c.t++;
+            try {
+                vivre(s, w, c);
+            } catch (RuntimeException x) {
+                BehemothMoon.LOGGER.error("[Behemoon] the memory of the stone", x);
+                finir(s, w, c, "rentre");
+            }
+        }
+    }
+
+    private static void vivre(MinecraftServer s, ServerLevel w, Combat c) {
+        if (c.etat == Etat.APPEL) {
+            if (!c.bati) {
+                c.bati = c.chantier.avancer(w, c.centre, 14_000_000L);
+                if (c.bati) {
+                    KharZuul.note("revanche batie, " + c.chantier.poses + " blocs, " + c.t + " ticks");
+                }
+            }
+            if (c.t > 270) {
+                c.demandes.clear();
+            }
+            if (c.bati && c.demandes.isEmpty() && c.t > 34) {
+                entrer(s, w, c);
+            }
+            return;
+        }
+        List<ServerPlayer> l = c.presents(s, w);
+        for (UUID u : new ArrayList<>(c.dedans)) {
+            ServerPlayer p = s.getPlayerList().getPlayer(u);
+            if (p == null || p.level() != w && !RENVOIS.containsKey(u)) {
+                c.dedans.remove(u); // (gone: his way back is kept if he only left the game)
+                if (p != null) {
+                    livre(s).retours.remove(u);
+                    livre(s).setDirty();
+                }
+            }
+        }
+        if (l.isEmpty()) {
+            finir(s, w, c, "rentre");
+            return;
+        }
+        switch (c.etat) {
+            case COULOIR -> couloir(w, c, l);
+            case PORTE -> porte(w, c, l);
+            case COMBAT -> {
+                if (c.roi == null || c.roi.isRemoved()) {
+                    c.vaincu(); // (taken away by a command: they go home)
+                }
+            }
+            case FIN -> {
+                if (c.t == 170) {
+                    for (ServerPlayer p : l) {
+                        page(p, new Page(Page.DEPART, c.statue, "", (byte) 0, 0));
+                    }
+                }
+                if (c.t > 200) {
+                    finir(s, w, c, "victoire");
+                    return;
+                }
+            }
+            default -> {
+            }
+        }
+        if (c.t % 5 == 0) {
+            retenir(c, l);
+        }
+    }
+
+    /** All those who said yes, in the small room. */
+    private static void entrer(MinecraftServer s, ServerLevel w, Combat c) {
+        List<ServerPlayer> l = new ArrayList<>();
+        for (UUID u : c.partants) {
+            ServerPlayer p = s.getPlayerList().getPlayer(u);
+            if (p != null && p.isAlive() && p.level().dimension() != MONDE) {
+                l.add(p);
+            }
+        }
+        if (l.isEmpty()) {
+            COMBATS.remove(c);
+            return;
+        }
+        Revanche r = livre(s);
+        int i = 0;
+        for (ServerPlayer p : l) {
+            r.retours.put(p.getUUID(), new Retour(p.level().dimension().location(), p.getX(), p.getY(), p.getZ(), p.getYRot()));
+            c.dedans.add(p.getUUID());
+            Vec3 o = c.en(l.size() == 1 ? 0 : 1.6 * (i % 4) - 2.4, 0, Lieu.SALLE + 1.5 * (i / 4));
+            i++;
+            aller(p, w, o, 0, 0);
+            p.fallDistance = 0;
+            titre(p, 12, 60, 20, Component.translatable("behemothmoon.revanche.titre").withStyle(ChatFormatting.DARK_RED), Component.translatable("behemothmoon.revanche.dur." + c.durete.nom).withStyle(ChatFormatting.GOLD));
+            p.playNotifySound(son("porte_ferme"), SoundSource.HOSTILE, 0.8F, 0.7F);
+        }
+        r.setDirty();
+        // he waits on his throne, at the other end
+        var type = ModCreatures.TYPES.get("khar_zuul");
+        if (type != null && type.get().create(w) instanceof KharZuul k) {
+            k.combat = c;
+            k.moveTo(c.centre.getX() + 0.5, c.centre.getY() + 1, c.centre.getZ() + 0.5, 180, 0);
+            k.finalizeSpawn(w, w.getCurrentDifficultyAt(c.centre), MobSpawnType.EVENT, null, null);
+            k.setYRot(180);
+            k.yBodyRot = k.yHeadRot = 180;
+            k.durcir(c.durete);
+            k.sleepAt(c.centre);
+            w.getChunk(c.centre);
+            w.addFreshEntity(k);
+            c.roi = k;
+        }
+        c.etat = Etat.COULOIR;
+        c.t = 0;
+        KharZuul.note("revanche " + c.durete.nom + ", dans la salle : " + l.size());
+    }
+
+    /** The braziers light up as they walk; his voice comes with them. */
+    private static void couloir(ServerLevel w, Combat c, List<ServerPlayer> l) {
+        double loin = -1000;
+        int dans = 0;
+        for (ServerPlayer p : l) {
+            double z = p.getZ() - c.centre.getZ() - 0.5;
+            loin = Math.max(loin, z);
+            dans += z > -41 ? 1 : 0;
+        }
+        List<BlockPos> feux = Lieu.braseros();
+        while (c.allumes < feux.size() && feux.get(c.allumes).getZ() < loin + 11) {
+            BlockPos q = c.centre.offset(feux.get(c.allumes));
+            w.setBlock(q, Lieu.brasero(true), Block.UPDATE_ALL);
+            w.sendParticles(net.minecraft.core.particles.ParticleTypes.FLAME, q.getX() + 0.5, q.getY() + 0.7, q.getZ() + 0.5, 24, 0.2, 0.3, 0.2, 0.04);
+            w.playSound(null, q, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.7F, 0.6F + 0.02F * c.allumes);
+            c.allumes++;
+        }
+        double[] seuils = {Lieu.FOND + 8, Lieu.FOND + 32, -50};
+        for (int i = 0; i < 3; i++) {
+            if (!c.vu[i] && loin > seuils[i]) {
+                c.vu[i] = true;
+                if (i < 2) {
+                    parole(l, "revanche_couloir_" + (i + 1));
+                    for (ServerPlayer p : l) {
+                        p.playNotifySound(son("voix"), SoundSource.HOSTILE, 0.6F, 0.75F);
+                    }
+                }
+            }
+        }
+        if (dans > 0 && c.premier < 0) {
+            c.premier = c.t;
+        }
+        if (dans == l.size() || c.premier >= 0 && c.t - c.premier > 240) {
+            for (ServerPlayer p : l) {
+                if (p.getZ() - c.centre.getZ() - 0.5 <= -41) {
+                    aller(p, w, c.en(0, 0, -38), 0, 0); // (he was dragging behind)
+                }
+            }
+            c.etat = Etat.PORTE;
+            c.t = 0;
+        }
+    }
+
+    /** The way closes from the top down; he speaks; he rises. */
+    private static void porte(ServerLevel w, Combat c, List<ServerPlayer> l) {
+        if (c.t <= 27 && c.t % 3 == 0) {
+            int y = 10 - c.t / 3;
+            for (BlockPos p : Lieu.rangee(y)) {
+                w.setBlock(c.centre.offset(p), Lieu.porte(p), Block.UPDATE_ALL);
+            }
+            w.playSound(null, c.centre.offset(0, y, Lieu.PORTE), SoundEvents.DEEPSLATE_BRICKS_PLACE, SoundSource.BLOCKS, 3.0F, 0.5F);
+        }
+        if (c.t == 28) {
+            w.playSound(null, c.centre.offset(0, 2, Lieu.PORTE), son("poing"), SoundSource.HOSTILE, 3.0F, 0.7F);
+        }
+        if (c.t == 44) {
+            parole(l, "revanche_" + c.durete.nom);
+            for (ServerPlayer p : l) {
+                p.playNotifySound(son("voix"), SoundSource.HOSTILE, 1.0F, 0.85F);
+            }
+        }
+        if (c.t == 108) {
+            if (c.roi == null || c.roi.isRemoved()) {
+                c.vaincu();
+                return;
+            }
+            ServerPlayer p = null;
+            for (ServerPlayer x : l) {
+                p = p == null || KharZuul.combattant(x) && !KharZuul.combattant(p) || x.distanceToSqr(c.roi) < p.distanceToSqr(c.roi) && KharZuul.combattant(x) ? x : p;
+            }
+            c.roi.audience().leverPour(p, true);
+            for (ServerPlayer x : l) {
+                if (x != p) {
+                    Audience.envoyer(x, new Audience.Parole(c.roi.getId(), "", List.of(), (byte) 3));
+                }
+            }
+            c.etat = Etat.COMBAT;
+            c.t = 0;
+        }
+    }
+
+    /** Nobody leaves the place on his own legs, wings or pearls. */
+    private static void retenir(Combat c, List<ServerPlayer> l) {
+        for (ServerPlayer p : l) {
+            if (p.isCreative() || p.isSpectator()) {
+                continue;
+            }
+            double x = p.getX() - c.centre.getX() - 0.5, y = p.getY() - c.centre.getY(), z = p.getZ() - c.centre.getZ() - 0.5;
+            if (c.etat == Etat.COULOIR) {
+                if (y < -3 || !Lieu.dedans(Mth.floor(x + 0.5), Mth.floor(z + 0.5))) {
+                    aller(p, p.serverLevel(), c.en(0, 0, Lieu.SALLE), 0, 0);
+                    p.fallDistance = 0;
+                }
+            } else if (y < -1 || y > Lieu.HAUT + 24 || x * x + z * z > 47.6 * 47.6) {
+                double r = Math.max(1, Math.sqrt(x * x + z * z));
+                aller(p, p.serverLevel(), c.en(x / r * 40, 0, z / r * 40), p.getYRot(), p.getXRot());
+                p.setDeltaMovement(Vec3.ZERO);
+                p.fallDistance = 0;
+            }
+        }
+    }
+
+    /** It is over: everyone goes home, and the place is as it was (the next pass puts its stones back). */
+    private static void finir(MinecraftServer s, ServerLevel w, Combat c, String quoi) {
+        COMBATS.remove(c);
+        for (UUID u : c.dedans) {
+            RENVOIS.put(u, quoi);
+        }
+        AABB la = new AABB(c.centre).inflate(200, 120, 200);
+        if (c.roi != null && !c.roi.isRemoved()) {
+            c.roi.congedier();
+            c.roi.discard();
+        }
+        for (Entity x : w.getEntities((Entity) null, la, x -> !(x instanceof Player))) {
+            x.discard();
+        }
+        KharZuul.note("revanche finie : " + quoi);
+    }
+
+    // ------------------------------------------------------------------ the way back
+
+    private static void aller(ServerPlayer p, ServerLevel w, Vec3 o, float yaw, float pitch) {
+        passe = true;
+        try {
+            p.stopRiding();
+            p.teleportTo(w, o.x, o.y, o.z, yaw, pitch);
+        } finally {
+            passe = false;
+        }
+    }
+
+    private static void rendre(ServerPlayer p, String quoi) {
+        if (p.level().dimension() != MONDE) {
+            return;
+        }
+        Revanche r = livre(p.server);
+        Retour v = r.retours.remove(p.getUUID());
+        r.setDirty();
+        for (Combat c : COMBATS) {
+            c.dedans.remove(p.getUUID());
+        }
+        ServerLevel w = v == null ? null : p.server.getLevel(ResourceKey.create(Registries.DIMENSION, v.monde));
+        if (w == null) {
+            w = p.server.overworld();
+            BlockPos q = w.getSharedSpawnPos();
+            v = new Retour(w.dimension().location(), q.getX() + 0.5, w.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, q.getX(), q.getZ()), q.getZ() + 0.5, 0);
+        }
+        aller(p, w, new Vec3(v.x, v.y, v.z), v.yaw, 0);
+        p.fallDistance = 0;
+        p.clearFire();
+        if (quoi.equals("mort")) {
+            titre(p, 6, 60, 24, Component.translatable("behemothmoon.revanche.mort").withStyle(ChatFormatting.DARK_RED), Component.translatable("behemothmoon.revanche.mort.2").withStyle(ChatFormatting.GRAY));
+        }
+        KharZuul.note("revanche, retour : " + quoi);
+    }
+
+    private static void titre(ServerPlayer p, int a, int b, int c, Component t, Component s) {
+        p.connection.send(new ClientboundSetTitlesAnimationPacket(a, b, c));
+        p.connection.send(new ClientboundSetSubtitleTextPacket(s));
+        p.connection.send(new ClientboundSetTitleTextPacket(t));
+    }
+
+    private static void parole(List<ServerPlayer> l, String cle) {
+        KharZuul.note("dit " + cle);
+        for (ServerPlayer p : l) {
+            Audience.envoyer(p, new Audience.Parole(0, cle, List.of(), (byte) 4));
+        }
+    }
+
+    private static SoundEvent son(String nom) {
+        SoundEvent s = net.minecraftforge.registries.ForgeRegistries.SOUND_EVENTS.getValue(BehemothMoon.id("creature.khar_zuul." + nom));
+        return s == null ? SoundEvents.DEEPSLATE_BREAK : s;
+    }
+
+    // ------------------------------------------------------------------ what he is worth
+
+    /** What is left to give: to whom, points, levels, over how long. */
+    private static final class Du {
+        final UUID qui;
+        int points, niveaux, reste = 100;
+
+        Du(UUID qui, int points, int niveaux) {
+            this.qui = qui;
+            this.points = points;
+            this.niveaux = niveaux;
+        }
+    }
+
+    private static final List<Du> DUS = new ArrayList<>();
+
+    /** Each of those who beat him receives the whole of it: it falls from where his door was, and goes to them for five seconds. */
+    static void recompenser(ServerLevel w, List<UUID> qui, Durete d, Vec3 ou) {
+        int n = 0;
+        for (UUID u : qui) {
+            if (w.getServer().getPlayerList().getPlayer(u) != null) {
+                DUS.add(new Du(u, d.points, d.niveaux));
+                n++;
+            }
+        }
+        KharZuul.note("experience " + d.nom + " : " + (d.niveaux > 0 ? d.niveaux + " niveaux" : d.points + " points") + " a " + n + " joueurs");
+        for (int i = 0; i < 70 && n > 0; i++) {
+            ExperienceOrb o = new ExperienceOrb(w, ou.x + (w.random.nextDouble() - 0.5) * 5, ou.y + w.random.nextDouble() * 9, ou.z + (w.random.nextDouble() - 0.5) * 5, 10 + w.random.nextInt(80));
+            o.setDeltaMovement((w.random.nextDouble() - 0.5) * 0.7, 0.25 + 0.4 * w.random.nextDouble(), (w.random.nextDouble() - 0.5) * 0.7);
+            w.addFreshEntity(o);
+        }
+    }
+
+    private static void payer(MinecraftServer s) {
+        for (int i = DUS.size() - 1; i >= 0; i--) {
+            Du d = DUS.get(i);
+            ServerPlayer p = s.getPlayerList().getPlayer(d.qui);
+            if (p == null || d.reste <= 0) {
+                DUS.remove(i);
+                continue;
+            }
+            verser(p, d, 1);
+            if (d.reste % 4 == 0) {
+                p.playNotifySound(SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.35F, 0.6F + 0.9F * (100 - d.reste) / 100.0F);
+            }
+        }
+    }
+
+    private static void verser(ServerPlayer p, Du d, int ticks) {
+        int a = (int) Math.ceil((double) d.points * ticks / d.reste), b = (int) Math.ceil((double) d.niveaux * ticks / d.reste);
+        d.points -= a;
+        d.niveaux -= b;
+        d.reste -= ticks;
+        if (a > 0) {
+            p.giveExperiencePoints(a);
+        }
+        if (b > 0) {
+            p.giveExperienceLevels(b);
+        }
+    }
+
+    // ------------------------------------------------------------------ the laws of the place
+
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void mort(LivingDeathEvent e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || p.level().dimension() != MONDE || KharZuul.ESSAI.contains(p)) {
+            return;
+        }
+        // he does not die in there: he wakes beside the statue, with all he had but his experience
+        e.setCanceled(true);
+        Combat c = de(p);
+        if (c != null && c.roi != null && !c.roi.isRemoved()) {
+            c.roi.deuil(p);
+        }
+        p.removeAllEffects();
+        p.setHealth(p.getMaxHealth());
+        p.getFoodData().setFoodLevel(Math.max(14, p.getFoodData().getFoodLevel()));
+        p.clearFire();
+        p.invulnerableTime = 80;
+        p.setExperienceLevels(0);
+        p.setExperiencePoints(0);
+        p.totalExperience = 0;
+        RENVOIS.put(p.getUUID(), "mort");
+    }
+
+    @SubscribeEvent
+    public static void revenir(PlayerEvent.PlayerLoggedInEvent e) {
+        if (e.getEntity() instanceof ServerPlayer p && p.level().dimension() == MONDE && de(p) == null) {
+            RENVOIS.put(p.getUUID(), "rentre");
+        }
+    }
+
+    @SubscribeEvent
+    public static void quitter(PlayerEvent.PlayerLoggedOutEvent e) {
+        if (e.getEntity() instanceof ServerPlayer p) {
+            for (int i = DUS.size() - 1; i >= 0; i--) {
+                if (DUS.get(i).qui.equals(p.getUUID())) {
+                    Du d = DUS.remove(i);
+                    verser(p, d, Math.max(1, d.reste));
+                }
+            }
+        }
+    }
+
+    @SubscribeEvent
+    public static void arreter(ServerStoppedEvent e) {
+        COMBATS.clear();
+        RENVOIS.clear();
+        DUS.clear();
+    }
+
+    /** No other way out than winning, or falling. */
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void voyage(EntityTravelToDimensionEvent e) {
+        if (!passe && e.getEntity() instanceof ServerPlayer p && p.level().dimension() == MONDE && !p.isCreative() && !p.isSpectator() && de(p) != null) {
+            e.setCanceled(true);
+        }
+    }
+
+    /** He belongs to a fight, or he is only what an interrupted one has left. */
+    @SubscribeEvent
+    public static void paraitre(EntityJoinLevelEvent e) {
+        if (!e.getLevel().isClientSide && e.getLevel().dimension() == MONDE && e.getEntity() instanceof KharZuul k && k.combat == null) {
+            e.setCanceled(true);
+        }
+    }
+
+    @SubscribeEvent
+    public static void naitre(MobSpawnEvent.FinalizeSpawn e) {
+        if (e.getLevel().getLevel().dimension() == MONDE && (e.getSpawnType() == MobSpawnType.NATURAL || e.getSpawnType() == MobSpawnType.PATROL || e.getSpawnType() == MobSpawnType.REINFORCEMENT || e.getSpawnType() == MobSpawnType.CHUNK_GENERATION)) {
+            e.setSpawnCancelled(true);
+        }
+    }
+
+    private static boolean pose(Level l, BlockPos p) {
+        Combat c = ici(l, p);
+        return c != null && c.poses.contains(p);
+    }
+
+    /** Only what the players have set down can be taken away. */
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void casser(BlockEvent.BreakEvent e) {
+        if (e.getLevel() instanceof ServerLevel w && w.dimension() == MONDE && !pose(w, e.getPos())) {
+            e.setCanceled(true);
+        }
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void poser(BlockEvent.EntityPlaceEvent e) {
+        if (!(e.getLevel() instanceof ServerLevel w) || w.dimension() != MONDE) {
+            return;
+        }
+        BlockPos p = e.getPos();
+        Combat c = ici(w, p);
+        if (c == null) {
+            e.setCanceled(true);
+            return;
+        }
+        int x = p.getX() - c.centre.getX(), y = p.getY() - c.centre.getY(), z = p.getZ() - c.centre.getZ();
+        var id = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getKey(e.getPlacedBlock().getBlock());
+        if (id != null && KharZuul.TOURELLES.contains(id.getNamespace())) {
+            if (e.getEntity() instanceof Player j) {
+                j.displayClientMessage(Component.translatable("behemothmoon.trone.tourelle").withStyle(ChatFormatting.RED), true);
+            }
+            e.setCanceled(true);
+        } else if (x * x + z * z > 45 * 45 || y < 1 || y > 50) {
+            e.setCanceled(true);
+        } else {
+            c.poses.add(p.immutable());
+        }
+    }
+
+    @SubscribeEvent
+    public static void eclater(ExplosionEvent.Detonate e) {
+        if (e.getLevel().dimension() == MONDE) {
+            e.getAffectedBlocks().removeIf(p -> !pose(e.getLevel(), p));
+        }
+    }
+
+    @SubscribeEvent
+    public static void pousser(PistonEvent.Pre e) {
+        if (e.getLevel() instanceof Level l && l.dimension() == MONDE) {
+            e.setCanceled(true);
+        }
+    }
+
+    @SubscribeEvent
+    public static void outil(BlockEvent.BlockToolModificationEvent e) {
+        if (e.getLevel() instanceof Level l && l.dimension() == MONDE && !pose(l, e.getPos())) {
+            e.setCanceled(true);
+        }
+    }
+
+    /** No bed, no anchor, no waystone set there; and its own braziers and stones cannot be tampered with. */
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void toucher(PlayerInteractEvent.RightClickBlock e) {
+        Level l = e.getLevel();
+        if (l.dimension() != MONDE) {
+            return;
+        }
+        Block b = l.getBlockState(e.getPos()).getBlock();
+        if (b instanceof net.minecraft.world.level.block.BedBlock || b instanceof net.minecraft.world.level.block.RespawnAnchorBlock) {
+            e.setCanceled(true);
+        } else if (b instanceof net.minecraft.world.level.block.CampfireBlock) {
+            e.setUseBlock(net.minecraftforge.eventbus.api.Event.Result.DENY);
+        }
+    }
+
+    /** For the trial on a real server: built whole, put back whole, closed, and one can walk from the room to him. */
+    static String essayer(ServerLevel w) {
+        BlockPos c = new BlockPos(60 * ECART, SOL, 0);
+        long t = System.nanoTime();
+        Lieu.Chantier a = new Lieu.Chantier(), b = new Lieu.Chantier();
+        int n = 0;
+        while (!a.avancer(w, c, 14_000_000L)) {
+            n++;
+        }
+        long bati = (System.nanoTime() - t) / 1_000_000;
+        for (int i = 0; i < 30; i++) {
+            w.setBlock(c.offset(i - 15, 1 + i % 4, 12), net.minecraft.world.level.block.Blocks.COBBLESTONE.defaultBlockState(), 3);
+        }
+        for (int y = 1; y < 10; y++) {
+            for (BlockPos p : Lieu.rangee(y)) {
+                w.setBlock(c.offset(p), Lieu.porte(p), 3);
+            }
+        }
+        // closed: from the middle, through all that is empty, one never gets out
+        String fuite = inonde(w, c, new BlockPos(0, 1, 5), true);
+        t = System.nanoTime();
+        while (!b.avancer(w, c, 1_000_000_000L)) {
+        }
+        String chemin = inonde(w, c, new BlockPos(0, 1, Lieu.SALLE), false);
+        return "bati " + a.poses + " blocs en " + bati + " ms (" + n + " ticks) ; remis en place " + b.poses + " blocs en " + (System.nanoTime() - t) / 1_000_000 + " ms ; fermee : " + fuite + " ; chemin : " + chemin;
+    }
+
+    private static String inonde(ServerLevel w, BlockPos c, BlockPos de, boolean ferme) {
+        Set<BlockPos> vus = new HashSet<>();
+        java.util.ArrayDeque<BlockPos> l = new java.util.ArrayDeque<>(List.of(de));
+        vus.add(de);
+        while (!l.isEmpty() && vus.size() < 900_000) {
+            BlockPos p = l.poll();
+            int r = p.getX() * p.getX() + p.getZ() * p.getZ();
+            if (ferme && (r > 50 * 50 || p.getZ() < Lieu.PORTE)) {
+                return "NON, on sort en " + p.toShortString();
+            }
+            if (!ferme && r < 9) {
+                return "oui, " + vus.size() + " cases";
+            }
+            for (net.minecraft.core.Direction d : net.minecraft.core.Direction.values()) {
+                BlockPos q = p.relative(d);
+                if (q.getY() < 1 || q.getY() >= (ferme ? Lieu.HAUT : 3) || vus.contains(q)) {
+                    continue;
+                }
+                boolean libre = w.getBlockState(c.offset(q)).getCollisionShape(w, c.offset(q)).isEmpty() && (ferme || w.getBlockState(c.offset(q).above()).getCollisionShape(w, c.offset(q).above()).isEmpty());
+                if (libre) {
+                    vus.add(q);
+                    l.add(q);
+                }
+            }
+        }
+        return ferme ? "oui" : "NON, " + vus.size() + " cases";
+    }
+
+    // ------------------------------------------------------------------ between the server and the screen
+
+    public static void register(SimpleChannel c, int id) {
+        c.registerMessage(id, Page.class, Page::encode, Page::decode, Page::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        c.registerMessage(id + 1, Choix.class, Choix::encode, Choix::decode, Choix::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
+    }
+
+    private static void page(ServerPlayer p, Page m) {
+        BMNetwork.CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), m);
+    }
+
+    public static void envoyer(byte quoi, BlockPos statue, int durete) {
+        BMNetwork.CHANNEL.sendToServer(new Choix(quoi, statue, (byte) durete));
+    }
+
+    /** What the statue shows. qui: who invites; ticks: how long to answer. */
+    public record Page(byte genre, BlockPos statue, String qui, byte durete, int ticks) {
+        public static final byte DEMANDE = 0, INVITE = 1, DEPART = 2, RENTRER = 3;
+
+        void encode(FriendlyByteBuf b) {
+            b.writeByte(genre);
+            b.writeBlockPos(statue);
+            b.writeUtf(qui, 64);
+            b.writeByte(durete);
+            b.writeVarInt(ticks);
+        }
+
+        static Page decode(FriendlyByteBuf b) {
+            return new Page(b.readByte(), b.readBlockPos(), b.readUtf(64), b.readByte(), b.readVarInt());
+        }
+
+        static void handle(Page m, Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> dev.behemothmoon.client.RevancheEcran.recevoir(m)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    public record Choix(byte quoi, BlockPos statue, byte durete) {
+        public static final byte PARTIR = 0, OUI = 1, NON = 2, RENTRER = 3;
+
+        void encode(FriendlyByteBuf b) {
+            b.writeByte(quoi);
+            b.writeBlockPos(statue);
+            b.writeByte(durete);
+        }
+
+        static Choix decode(FriendlyByteBuf b) {
+            return new Choix(b.readByte(), b.readBlockPos(), b.readByte());
+        }
+
+        static void handle(Choix m, Supplier<NetworkEvent.Context> ctx) {
+            ServerPlayer p = ctx.get().getSender();
+            ctx.get().enqueueWork(() -> {
+                if (p != null) {
+                    repondre(p, m);
+                }
+            });
+            ctx.get().setPacketHandled(true);
+        }
+    }
+}

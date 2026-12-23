@@ -69,6 +69,9 @@ public final class Essai {
                         w.setChunkForced(x, z, true);
                     }
                 }
+            } else if (t == -100) {
+                ServerLevel m = e.getServer().getLevel(Revanche.MONDE);
+                ecrire("memoire de la pierre : " + (m == null ? "ABSENTE" : Revanche.essayer(m)));
             } else if (t == -60) {
                 for (BlockPos p : BlockPos.betweenClosed(-R, Y, -R, R, Y, R)) {
                     if (p.getX() * p.getX() + p.getZ() * p.getZ() <= R * R) {
@@ -218,6 +221,7 @@ public final class Essai {
             roi.setYRot(0);
             roi.sleepAt(new BlockPos(0, Y, 0));
             a.setPos(0, Y + 1, 9);
+            roi.durcir(Durete.CAUCHEMAR);
         } else if (u == 10) {
             roi.provoquer(a);
             ecrire("deuxieme roi, en combat : " + roi.etat() + ", trone " + roi.trone());

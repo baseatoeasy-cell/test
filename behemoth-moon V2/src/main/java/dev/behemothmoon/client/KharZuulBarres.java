@@ -127,6 +127,10 @@ public final class KharZuulBarres {
         }
         // his name, letter by letter apart, and what he is now
         String nom = "KHAR'ZUUL", titre = Component.translatable(prim ? "behemothmoon.barre.primordial.titre" : "behemothmoon.barre.roi.titre").getString();
+        int dur = dev.behemothmoon.client.fx.KharZuulScene.durete();
+        if (dur >= 2) {
+            titre += " · " + Component.translatable("behemothmoon.revanche.dur." + dev.behemothmoon.kharzuul.Durete.de(dur).nom).getString();
+        }
         int ln = 0;
         for (char c : nom.toCharArray()) {
             ln += mc.font.width(String.valueOf(c)) + 1;

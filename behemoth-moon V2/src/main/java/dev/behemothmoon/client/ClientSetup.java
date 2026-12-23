@@ -78,6 +78,7 @@ public final class ClientSetup {
     @SubscribeEvent
     public static void onRegisterDimensionEffects(net.minecraftforge.client.event.RegisterDimensionSpecialEffectsEvent event) {
         event.register(dev.behemothmoon.BehemothMoon.id("behemoon"), new BehemoonSky.Effects());
+        event.register(dev.behemothmoon.kharzuul.Revanche.MONDE.location(), new dev.behemothmoon.client.fx.KharZuulScene.Memoire());
     }
 
     @SubscribeEvent

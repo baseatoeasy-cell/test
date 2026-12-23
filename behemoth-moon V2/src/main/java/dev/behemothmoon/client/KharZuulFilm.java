@@ -4,6 +4,8 @@ import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.platform.GlStateManager;
 import dev.behemothmoon.BehemothMoon;
 import dev.behemothmoon.client.fx.KharZuulScene;
+import dev.behemothmoon.block.StatueBlock;
+import dev.behemothmoon.registry.ModBlocks;
 import dev.behemothmoon.kharzuul.Audience;
 import dev.behemothmoon.kharzuul.KharZuul;
 import net.minecraft.Util;
@@ -62,7 +64,7 @@ public final class KharZuulFilm {
     private record Moment(String nom, int ticks, boolean filme, Runnable debut, IntConsumer chaque) {
     }
 
-    private enum Jeu { RIEN, TOURNE, COURT, MELEE, RECULE, AVANCE }
+    private enum Jeu { RIEN, TOURNE, COURT, MELEE, RECULE, AVANCE, DROIT, COTE }
 
     private static final List<Moment> MOMENTS = new ArrayList<>();
     private static final Semaphore PAS = new Semaphore(0);
@@ -365,7 +367,187 @@ public final class KharZuulFilm {
         }
     }
 
+    /** v2.37.0-kharzuul12: what Alexandre asked for after his second test - the bow, the new fire, the door that stays, the statue that asks. */
     private static void scenario(Minecraft mc) {
+        moment("voyage", 14, false, () -> {
+            mc.options.hideGui = false;
+            mc.options.bobView().set(true);
+            mc.options.renderDistance().set(9);
+            for (String o : new String[]{"gamemode creative @s", "execute in minecraft:overworld run tp @s 0 160 0", "time set 4000", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "gamerule sendCommandFeedback false", "gamerule announceAdvancements false", "difficulty hard"}) {
+                ordre(o);
+            }
+        }, null);
+        moment("arene", 9, false, () -> ordre("behemothmoon kharzuul arene"), null);
+        moment("equipement", 2, false, () -> {
+            serveur((p, k) -> equiper(p));
+            placer(0.5, -20);
+            regardHaut = 0.62;
+        }, null);
+        // his bow, seen from near
+        moment("reveil", 2.5, false, () -> ordre("behemothmoon kharzuul phase 1"), null);
+        moment("l'arc", 5.6, true, () -> {
+            joue(Jeu.TOURNE, false);
+            attaque("TRAITS");
+        }, i -> {
+            if (i == 66) {
+                attaque("RAFALE");
+            }
+        });
+        // his fire: a little, then a lot
+        moment("phase 2", 6.4, true, () -> {
+            joue(Jeu.RECULE, false);
+            vie(0.70);
+        }, null);
+        moment("avant la phase 3", 3, false, () -> {
+            tuer(40);
+            phase(1, 3);
+        }, null);
+        moment("phase 3", 8, true, () -> {
+            tuer(40);
+            joue(Jeu.TOURNE, false);
+            serveur((p, k) -> soigner(p));
+            attaque("ECLAIRS");
+        }, i -> {
+            if (i == 80) {
+                attaque("RUEE");
+            }
+        });
+        moment("avant la chute", 2.4, false, () -> {
+            joue(Jeu.RIEN, false);
+            serveur((p, k) -> {
+                soigner(p);
+                p.serverLevel().getEntitiesOfClass(dev.behemothmoon.kharzuul.Ombre.class, new AABB(k.blockPosition()).inflate(80)).forEach(net.minecraft.world.entity.Entity::kill);
+                k.moveTo(k.siege().x, k.siege().y, k.siege().z, 180, 0);
+                p.connection.teleport(k.getX() + 3, k.siege().y + 0.05, k.getZ() - 27, 0, -12);
+                k.sauter(1, 3);
+            });
+            regardHaut = 1.05;
+        }, i -> {
+            if (i == 10) {
+                vie(0.0003);
+            }
+        });
+        moment("la chute, sans film", 8.6, false, null, null);
+        moment("renaissance", 13.4, true, null, i -> regardHaut = i < 140 ? 1.05 : 0.85);
+        moment("le Primordial", 5, true, () -> {
+            regardHaut = 0.66;
+            joue(Jeu.TOURNE, false);
+            serveur((p, k) -> soigner(p));
+            attaque("CLAQUE");
+        }, null);
+        moment("avant la phase 6", 7, false, () -> phase(2, 3), i -> {
+            if (i == 4) {
+                serveur((p, k) -> p.serverLevel().getEntitiesOfClass(fr.behemoon.syrkha.Syrkha.class, new AABB(p.blockPosition()).inflate(120)).forEach(net.minecraft.world.entity.Entity::discard));
+            }
+        });
+        moment("phase 6", 10, true, () -> {
+            joue(Jeu.TOURNE, false);
+            serveur((p, k) -> {
+                soigner(p);
+                p.serverLevel().getEntitiesOfClass(fr.behemoon.syrkha.Syrkha.class, new AABB(p.blockPosition()).inflate(120)).forEach(net.minecraft.world.entity.Entity::discard);
+            });
+            attaque("METEORITES");
+        }, i -> {
+            if (i == 90) {
+                attaque("RAYON");
+            }
+        });
+        // he is beaten, and the one who beat him does not stand still: the door must
+        moment("avant l'adieu", 2, false, () -> {
+            joue(Jeu.RIEN, false);
+            serveur((p, k) -> {
+                k.moveTo(k.siege().x, k.siege().y, k.siege().z, 120, 0);
+                p.connection.teleport(k.getX() - 4, k.siege().y + 0.05, k.getZ() - 20, 0, -12);
+            });
+            regardHaut = 0.72;
+        }, null);
+        moment("vaincu", 5.6, false, () -> ordre("behemothmoon kharzuul vaincre"), null);
+        moment("la porte, en marchant", 15, true, () -> joue(Jeu.COTE, false), i -> {
+            if (i % 20 == 0) {
+                KharZuul k = roi();
+                if (k != null && k.adieu()) {
+                    sons.println(String.format(Locale.ROOT, "N %.4f porte en %.2f %.2f, cap %.2f, lui %.2f %.2f", t, k.porte().x, k.porte().z, k.yBodyRot, k.getX(), k.getZ()));
+                }
+            }
+        });
+        moment("l'adieu, sans film", 14.6, false, () -> joue(Jeu.RIEN, false), null);
+        moment("il passe la porte", 8.5, true, null, null);
+        // the statue
+        moment("la statue", 2, false, () -> serveur((p, k) -> {
+            var w = p.serverLevel();
+            w.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new AABB(p.blockPosition()).inflate(80)).forEach(net.minecraft.world.entity.Entity::discard);
+            statue = p.blockPosition().offset(-2, 0, 7);
+            StatueBlock.entiere(ModBlocks.STATUE_KHAR_ZUUL.get(), net.minecraft.core.Direction.NORTH).forEach((q, b) -> w.setBlock(statue.offset(q), b, 3));
+            p.connection.teleport(statue.getX() + 2, p.getY(), statue.getZ() - 4.4, 0, -22);
+            p.setExperienceLevels(12);
+        }), null);
+        moment("devant elle", 2.4, true, () -> fixe = new float[]{0, -24}, null);
+        moment("elle demande", 3.4, true, () -> {
+            var q = statue.offset(1, 1, 0);
+            mc.gameMode.useItemOn(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.phys.BlockHitResult(q.getCenter(), net.minecraft.core.Direction.NORTH, q, false));
+        }, i -> RevancheEcran.viser(i > 40 ? 0 : -1));
+        moment("a quel point", 5, true, RevancheEcran::montrerNiveaux, i -> RevancheEcran.viser(i < 25 ? -1 : i < 45 ? 0 : i < 62 ? 1 : 2));
+        moment("oui", 2.4, true, () -> RevancheEcran.choisirNiveau(2), null);
+        moment("batir", 9, false, null, i -> {
+            if (i % 20 == 0) {
+                log("monde " + mc.level.dimension().location() + " en " + mc.player.position() + " ecran " + mc.screen);
+            }
+        });
+        moment("la salle", 3.4, true, () -> fixe = new float[]{180, -6}, i -> fixe = new float[]{i < 24 ? 180 : Math.max(0, 180 - (i - 24) * 5.4F), -4});
+        moment("le couloir", 14, true, () -> joue(Jeu.DROIT, false), null);
+        moment("l'arene", 5.6, true, () -> {
+            joue(Jeu.RIEN, false);
+            serveur((p, k) -> log("niveaux " + p.experienceLevel + ", en " + p.position() + ", lui " + (k == null ? "absent" : k.etat())));
+        }, i -> fixe = i < 30 ? new float[]{0, -6} : i < 80 ? new float[]{Math.min(180, (i - 30) * 9), -6} : null);
+        moment("il se leve", 12, true, () -> {
+            fixe = null;
+            regardHaut = 0.66;
+        }, null);
+        moment("cauchemar", 11, true, () -> {
+            joue(Jeu.TOURNE, false);
+            serveur((p, k) -> soigner(p));
+        }, i -> {
+            if (i == 100) {
+                // (what one sets down there, one may take back; the rest does not break)
+                serveur((p, k) -> {
+                    var w = p.serverLevel();
+                    var sol = p.blockPosition().below();
+                    boolean casse = p.gameMode.destroyBlock(sol);
+                    log("casser l'arene : " + casse + ", reste " + w.getBlockState(sol));
+                });
+            }
+        });
+        moment("avant la fin", 3, false, () -> {
+            joue(Jeu.RIEN, false);
+            serveur((p, k) -> k.sauter(2, 3));
+        }, null);
+        moment("vaincu la-bas", 34, false, () -> ordre("behemothmoon kharzuul vaincre"), null);
+        moment("recompense", 9.5, true, null, i -> {
+            if (i % 30 == 0) {
+                serveur((p, k) -> log("niveaux " + p.experienceLevel));
+            }
+        });
+        moment("retour", 6, true, () -> fixe = new float[]{0, -22}, null);
+        // not filmed: he falls there, and comes back with what he had
+        moment("encore", 2, false, () -> {
+            var q = statue.offset(1, 1, 0);
+            serveur((p, k) -> log("rendu : " + p.level().dimension().location() + " en " + p.position() + ", niveaux " + p.experienceLevel + ", epee " + p.getInventory().getItem(0)));
+            mc.gameMode.useItemOn(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.phys.BlockHitResult(q.getCenter(), net.minecraft.core.Direction.NORTH, q, false));
+        }, null);
+        moment("encore, niveau", 1, false, RevancheEcran::montrerNiveaux, null);
+        moment("encore, oui", 9, false, () -> RevancheEcran.choisirNiveau(0), null);
+        moment("mourir", 4, false, () -> serveur((p, k) -> {
+            log("la-bas : " + p.level().dimension().location() + ", niveaux " + p.experienceLevel);
+            p.hurt(p.damageSources().genericKill(), Float.MAX_VALUE);
+        }), null);
+        moment("apres", 1, false, () -> serveur((p, k) -> log("mort et rendu : " + p.level().dimension().location() + " en " + p.position() + ", vie " + p.getHealth() + ", niveaux " + p.experienceLevel + ", epee " + p.getInventory().getItem(0))), null);
+        moment("fin", 1, false, null, null);
+    }
+
+    private static net.minecraft.core.BlockPos statue = net.minecraft.core.BlockPos.ZERO;
+
+    /** The film of the 23rd of December, kept: the whole fight, from his throne to the hammer. */
+    private static void scenarioDuCombat(Minecraft mc) {
         // the place: the grass and the sky of the first world, at ten in the morning
         moment("voyage", 14, false, () -> {
             mc.options.hideGui = false;
@@ -636,6 +818,11 @@ public final class KharZuulFilm {
         LocalPlayer p = mc.player;
         KharZuul k = roi();
         lacher(mc);
+        if (jeu == Jeu.DROIT && p != null && mc.screen == null) {
+            touche(mc.options.keyUp, true);
+            touche(mc.options.keySprint, tick > 30);
+            return;
+        }
         if (p == null || k == null || mc.screen != null || jeu == Jeu.RIEN) {
             return;
         }
@@ -643,7 +830,7 @@ public final class KharZuulFilm {
         double l = Math.max(0.1, d.length());
         d = d.scale(1 / l);
         Vec3 cote = new Vec3(d.z, 0, -d.x).scale(sens), v = Vec3.ZERO;
-        if (tick % 110 == 109) {
+        if (tick % 110 == 109 && jeu != Jeu.COTE) {
             sens = -sens;
         }
         double veut = k.variant() == 2 ? 24 : 17;
@@ -659,6 +846,7 @@ public final class KharZuulFilm {
             }
             case RECULE -> v = l < 27 ? d : Vec3.ZERO;
             case AVANCE -> v = d.scale(-1);
+            case COTE -> v = cote.add(d.scale(l < 22 ? 0.4 : 0));
             default -> {
             }
         }
@@ -685,6 +873,14 @@ public final class KharZuulFilm {
     private static void regarder(Minecraft mc) {
         LocalPlayer p = mc.player;
         KharZuul k = roi();
+        if (p != null && mc.screen == null && (fixe != null || jeu == Jeu.DROIT)) {
+            float a = fixe == null ? 0 : fixe[0], b = fixe == null ? 1 : fixe[1];
+            p.setYRot(p.getYRot() + Mth.clamp(Mth.wrapDegrees(a - p.getYRot()) * 0.13F, -14, 14));
+            p.setXRot(p.getXRot() + Mth.clamp((b - p.getXRot()) * 0.11F, -8, 8));
+            p.yRotO = p.getYRot();
+            p.xRotO = p.getXRot();
+            return;
+        }
         if (p == null || k == null || mc.screen != null) {
             return;
         }

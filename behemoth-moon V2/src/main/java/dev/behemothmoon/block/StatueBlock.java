@@ -125,6 +125,33 @@ public final class StatueBlock extends Block {
         return s.setValue(FACING, r.rotate(s.getValue(FACING)));
     }
 
+    /** Touched: it remembers him, and asks (kharzuul.Revanche). */
+    @Override
+    public InteractionResult use(BlockState s, Level l, BlockPos p, Player j, net.minecraft.world.InteractionHand h, net.minecraft.world.phys.BlockHitResult hit) {
+        if (h != net.minecraft.world.InteractionHand.MAIN_HAND || j.isSpectator()) {
+            return InteractionResult.PASS;
+        }
+        if (j instanceof ServerPlayer x) {
+            dev.behemothmoon.kharzuul.Revanche.demander(x, p);
+        }
+        return InteractionResult.sidedSuccess(l.isClientSide);
+    }
+
+    /** All its blocks, from its lowest corner (west, north): for whoever builds a place around one. */
+    public static java.util.Map<BlockPos, BlockState> entiere(Block statue, Direction f) {
+        java.util.Map<BlockPos, BlockState> m = new java.util.HashMap<>();
+        for (int y = 0; y < 8; y++) {
+            for (int x = 0; x < 4; x++) {
+                for (int z = 0; z < 4; z++) {
+                    if (plein(x, y, z)) {
+                        m.put(vers(BlockPos.ZERO, f, x, y, z), statue.defaultBlockState().setValue(FACING, f).setValue(X, x).setValue(Y, y).setValue(Z, z));
+                    }
+                }
+            }
+        }
+        return m;
+    }
+
     /** One block taken away: the whole statue comes with it (only the first one drops). */
     @Override
     public void onRemove(BlockState s, Level l, BlockPos p, BlockState n, boolean moving) {

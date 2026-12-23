@@ -40,6 +40,9 @@ public final class Cerveau {
     private int marteaux, appels, vols;
     /** Blows struck close to you since he last used his bow or his fire. */
     private int pres;
+    /** How hard he fights: shorter rests, and attacks of the phases to come. */
+    private double repos = 1;
+    private int avance;
     /** What is left of him when he asks for the hammer, and when he leaves the ground: phases 4, 5 and 6. */
     private static final double[] MARTEAU = {0.88, 0.56, 0.30}, VOL = {0.80, 0.46, 0.22};
 
@@ -57,6 +60,11 @@ public final class Cerveau {
         enchaine = 0;
         dernierFige = -1000;
         marteaux = appels = vols = 0;
+    }
+
+    public void durcir(Durete d) {
+        repos = d.repos;
+        avance = d.avance;
     }
 
     public boolean marteauDonne(int phase) {
@@ -191,7 +199,7 @@ public final class Cerveau {
 
     /** The mark of one attack for this situation; 0: out of the question. */
     double note(Attaque a, Vue v) {
-        if (a.vie != v.vie() || a.phase > v.phase() || a.mecanique() || a.reflexe() || a == derniere || !pret(a, v.tick())) {
+        if (a.vie != v.vie() || a.phase > v.phase() + avance || a.mecanique() || a.reflexe() || a == derniere || !pret(a, v.tick())) {
             return 0;
         }
         if (a.fige && v.tick() - dernierFige < 40) {
@@ -300,7 +308,7 @@ public final class Cerveau {
         int p = Math.max(1, Math.min(3, phase));
         boolean suivi = !ouvert && enchaine < 1 && hasard.getAsDouble() < 0.10 + 0.15 * p;
         enchaine = suivi ? enchaine + 1 : 0;
-        pause = tick + (suivi ? 3 : (int) Math.round((repos[p - 1] + 0.4 * hasard.getAsDouble()) * 20));
+        pause = tick + (suivi ? 3 : (int) Math.round((repos[p - 1] + 0.4 * hasard.getAsDouble()) * 20 * this.repos));
     }
 
     /** Something else held him (a phase, his heart): he gets his breath back. */
