@@ -1,0 +1,32 @@
+"Render thread" #1 prio=5 os_prio=0 cpu=86227.61ms elapsed=233.65s tid=0x00007f562402db60 nid=0x1224 runnable  [0x00007f56285fc000]
+   java.lang.Thread.State: RUNNABLE
+	at java.util.stream.IntPipeline$10$1.begin(java.base@17.0.21.1/IntPipeline.java:387)
+	at java.util.stream.AbstractPipeline.copyIntoWithCancel(java.base@17.0.21.1/AbstractPipeline.java:526)
+	at java.util.stream.AbstractPipeline.copyInto(java.base@17.0.21.1/AbstractPipeline.java:513)
+	at java.util.stream.AbstractPipeline.wrapAndCopyInto(java.base@17.0.21.1/AbstractPipeline.java:499)
+	at java.util.stream.FindOps$FindOp.evaluateSequential(java.base@17.0.21.1/FindOps.java:150)
+	at java.util.stream.AbstractPipeline.evaluate(java.base@17.0.21.1/AbstractPipeline.java:234)
+	at java.util.stream.IntPipeline.findFirst(java.base@17.0.21.1/IntPipeline.java:552)
+	at java.text.DecimalFormatSymbols.findNonFormatChar(java.base@17.0.21.1/DecimalFormatSymbols.java:844)
+	at java.text.DecimalFormatSymbols.initialize(java.base@17.0.21.1/DecimalFormatSymbols.java:815)
+	at java.text.DecimalFormatSymbols.<init>(java.base@17.0.21.1/DecimalFormatSymbols.java:115)
+	at sun.util.locale.provider.DecimalFormatSymbolsProviderImpl.getInstance(java.base@17.0.21.1/DecimalFormatSymbolsProviderImpl.java:85)
+	at java.text.DecimalFormatSymbols.getInstance(java.base@17.0.21.1/DecimalFormatSymbols.java:182)
+	at java.util.Formatter.zero(java.base@17.0.21.1/Formatter.java:2450)
+--
+"Server thread" #49 prio=5 os_prio=0 cpu=36883.68ms elapsed=204.86s tid=0x00007f54be3a8900 nid=0x128e runnable  [0x00007f55a11fe000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@17.0.21.1/Native Method)
+	- parking to wait for  <0x000000068eefdf70> (a java.lang.String)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@17.0.21.1/LockSupport.java:252)
+	at net.minecraft.util.thread.BlockableEventLoop.m_5667_(minecraft@1.20.1/BlockableEventLoop.java:151)
+	at net.minecraft.util.thread.BlockableEventLoop.m_18701_(minecraft@1.20.1/BlockableEventLoop.java:141)
+	at dev.behemothmoon.client.CinemaFilm.onServerTick(behemothmoon@2.39.0/CinemaFilm.java:279)
+	at dev.behemothmoon.client.__CinemaFilm_onServerTick_ServerTickEvent.invoke(behemothmoon@2.39.0/.dynamic)
+	at net.minecraftforge.eventbus.ASMEventHandler.invoke(net.minecraftforge.eventbus/ASMEventHandler.java:73)
+	at net.minecraftforge.eventbus.EventBus$$Lambda$4951/0x00007f55a8c60d78.invoke(net.minecraftforge.eventbus/Unknown Source)
+	at net.minecraftforge.eventbus.EventBus.post(net.minecraftforge.eventbus/EventBus.java:315)
+	at net.minecraftforge.eventbus.EventBus.post(net.minecraftforge.eventbus/EventBus.java:296)
+	at net.minecraftforge.event.ForgeEventFactory.onPreServerTick(forge@47.4.0/ForgeEventFactory.java:970)
+	at net.minecraft.server.MinecraftServer.m_5705_(minecraft@1.20.1/MinecraftServer.java:812)
+ 21:08:53 up 11 min,  0 user,  load average: 7.45, 4.04, 1.72
