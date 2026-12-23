@@ -56,7 +56,7 @@ public final class HeritageAura {
 
     private static final Map<Integer, Etat> ETATS = new HashMap<>();
     private static final List<Pas> PAS = new ArrayList<>();
-    private static final int DURE = 70, SILLAGE = 12;
+    private static final int DURE = 70, SILLAGE = 7;
     /** Auras drawn in the last frame (the CI reads it). */
     public static int auras;
 
@@ -359,7 +359,7 @@ public final class HeritageAura {
                 Vec3 at = (i == 0 ? p.getPosition(partial) : q).add(c.r.scale(0.36 * s * (1 - 0.3 * f))).add(0, 1.30 - 0.35 * f + 0.06 * Math.sin(i * 0.9 + p.tickCount * 0.3 + s), 0).add(c.f.scale(i == 0 ? -0.18 : 0));
                 if (was != null) {
                     Vec3 u = new Vec3(0, 1, 0);
-                    double k0 = 0.75 * k * (1 - before), k1 = 0.75 * k * (1 - f), w0 = 0.17 * (1 - before) * k;
+                    double k0 = 0.62 * k * Math.pow(1 - before, 1.5), k1 = 0.62 * k * Math.pow(1 - f, 1.5), w0 = 0.17 * (1 - before) * k;
                     g.nappe(was.subtract(u.scale(w0)), was.add(u.scale(w0)), at.add(u.scale(w)), at.subtract(u.scale(w)), edge, k0, edge, k1);
                     g.bande(was, at, 0.03 * (1 - before), 0.03 * (1 - f), heart, k1);
                 }

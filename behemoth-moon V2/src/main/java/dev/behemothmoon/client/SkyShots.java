@@ -3860,9 +3860,9 @@ public final class SkyShots {
                 return 2;
             });
             say239(server, p -> {
-                survive239(p);
                 dress238(p, "");
                 look(server, new Vec3(x + 0.5, y, z + 0.5), new Vec3(x + 0.5, y + 1.4, z + 10.5));
+                survive239(p);
             }, 10);
             for (int i = 0; i < bars.length; i++) {
                 String[] bar = bars[i];
@@ -3888,6 +3888,10 @@ public final class SkyShots {
                 return 2;
             });
             // the bow, as the game's own
+            STEPS.add(mc2 -> {
+                mc2.options.hideGui = false;
+                return 2;
+            });
             for (String bow : new String[]{"minecraft:bow", "khar_zuul_bow"}) {
                 say239(server, p -> {
                     p.getInventory().clearContent();
@@ -3936,11 +3940,13 @@ public final class SkyShots {
             side238(server, x, y, z);
             // the bow: an ordinary arrow, then a poisoned one; what it costs
             for (String kind : new String[]{"simple", "poison", "proche"}) {
-                camera238(back);
-                power238(server, x, y, z, "9_prepare", "khar_zuul_bow", "", "", kind.equals("proche") ? new double[][]{{0, 4}} : new double[][]{{0, 22}}, false, 0, new int[]{}, false);
+                eye238 = new Vec3(-8, 2.2, 7);
+                power238(server, x, y, z, "9_prepare", "khar_zuul_bow", "", "", kind.equals("proche") ? new double[][]{{0, 4}} : new double[][]{{0, 20}}, false, 0, new int[]{}, false);
+                eye238 = null;
                 say239(server, p -> {
                     var a = kind.equals("poison") ? net.minecraft.world.item.alchemy.PotionUtils.setPotion(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.TIPPED_ARROW, 5), net.minecraft.world.item.alchemy.Potions.STRONG_SLOWNESS) : new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.ARROW, 5);
                     p.getInventory().setItem(20, a);
+                    FOES238.stream().filter(f -> !(f instanceof net.minecraft.world.entity.decoration.ArmorStand)).forEach(f -> f.setHealth(2000));
                 }, 6);
                 STEPS.add(mc2 -> {
                     mouse238(1, 1);
@@ -3950,13 +3956,12 @@ public final class SkyShots {
                     mouse238(1, 0);
                     return 2;
                 });
-                STEPS.add(mc2 -> shot(mc2, "scarlet_q239_tir_" + kind + "_1"));
-                STEPS.add(mc2 -> 2);
-                STEPS.add(mc2 -> shot(mc2, "scarlet_q239_tir_" + kind + "_2"));
-                STEPS.add(mc2 -> 1);
-                STEPS.add(mc2 -> shot(mc2, "scarlet_q239_tir_" + kind + "_3"));
+                for (int k = 1; k <= 5; k++) {
+                    final int n = k;
+                    STEPS.add(mc2 -> shot(mc2, "scarlet_q239_tir_" + kind + "_" + n));
+                }
                 STEPS.add(mc2 -> 24);
-                say239(server, p -> log("q239 bow " + kind + ": lost " + FOES238.stream().map(f -> String.format("%.0f", 2000 - f.getHealth())).toList() + ", effects " + FOES238.stream().map(f -> f.getActiveEffects().toString()).toList() + ", arrows left " + p.getInventory().getItem(20).getCount()
+                say239(server, p -> log("q239 bow " + kind + ": lost " + FOES238.stream().filter(f -> !(f instanceof net.minecraft.world.entity.decoration.ArmorStand)).map(f -> String.format("%.0f", 2000 - f.getHealth())).toList() + ", effects " + FOES238.stream().map(f -> f.getActiveEffects().toString()).toList() + ", arrows left " + p.getInventory().getItem(20).getCount()
                         + ", recharge " + p.getCooldowns().getCooldownPercent(p.getMainHandItem().getItem(), 0)), 2);
             }
             // anyone may be struck; one's own are spared
@@ -4109,9 +4114,9 @@ public final class SkyShots {
             });
             for (String v : suits) {
                 say239(server, p -> {
-                    survive239(p);
                     p.getInventory().clearContent();
-                    look(server, new Vec3(x + 0.5, y, z - 6.5), new Vec3(x + 0.5, y + 1.4, z + 10.5));
+                    look(server, new Vec3(x + 0.5, y, z - 1.5), new Vec3(x + 0.5, y + 1.0, z + 10.5));
+                    survive239(p);
                     dress238(p, v);
                 }, 30);
                 camera238(back);
@@ -4164,7 +4169,7 @@ public final class SkyShots {
                 mc2.options.hideGui = false;
                 return 2;
             });
-            power238(server, x, y, z, "9_prepare", "ysmera_bracelet", "", "", new double[][]{{0, 6}, {2, 7}}, false, 1, new int[]{}, true);
+            power238(server, x, y, z, "9_prepare", "ysmera_bracelet", "", "", new double[][]{{0, 6}, {2, 7}}, false, 1, new int[]{}, false);
             say239(server, p -> {
                 log("q239 worn: " + dev.behemothmoon.heritage.Poignet.porte(p) + ", in hand " + p.getMainHandItem());
                 p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND_SWORD));

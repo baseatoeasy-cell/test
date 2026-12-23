@@ -134,7 +134,7 @@ public final class CauserieScreen extends Screen {
         var p = Minecraft.getInstance().player;
         if (e == null || p == null || e.distanceToSqr(p) > 64) {
             onClose();
-        } else if (turning < 14) {
+        } else if (turning < 14 && !chef()) { // (the Lord is large enough to be seen beside the menu)
             // the look settles a little to his right as the talk begins: he stands clear of the panel
             turning++;
             double dx = e.getX() - p.getX(), dz = e.getZ() - p.getZ(), dy = e.getY() + e.getBbHeight() * 0.62 - p.getEyeY();

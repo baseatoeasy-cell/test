@@ -160,7 +160,7 @@ public final class HeritageRenderer extends BlockEntityWithoutLevelRenderer {
         for (int i = 0; i < FOYERS.length; i++) {
             float[] f = FOYERS[i];
             m.transformPosition(p.set(f[0] / 16, f[1] / 16, f[2] / 16));
-            float k = blows ? i < 3 ? 1.9F : 1.5F : 1;
+            float k = (blows ? i < 3 ? 1.5F : 1.15F : 1) * (first ? 0.62F : 1); // (before one's own eyes, it must not hide the foe)
             l.add(new Flammes.Langue(new net.minecraft.world.phys.Vec3(p.x, p.y, p.z), new net.minecraft.world.phys.Vec3(up.x, up.y, up.z), f[3] * size * k, f[4] * size * k, Flammes.FEU, i * 2.3, 1));
         }
         Flammes.dessiner(l, buffers, new Matrix4f(), net.minecraft.world.phys.Vec3.ZERO, mc.level.getGameTime() + mc.getFrameTime());
