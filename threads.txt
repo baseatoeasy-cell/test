@@ -1,0 +1,32 @@
+"Render thread" #1 prio=5 os_prio=0 cpu=97903.24ms elapsed=240.22s tid=0x00007f1a9c02db60 nid=0x121d runnable  [0x00007f1aa3bfd000]
+   java.lang.Thread.State: RUNNABLE
+	at org.lwjgl.opengl.GL42C.glMemoryBarrier(org.lwjgl.opengl@3.3.1+7/Native Method)
+	at net.irisshaders.iris.gl.IrisRenderSystem.memoryBarrier(oculus@1.8.0/IrisRenderSystem.java:295)
+	at net.irisshaders.iris.gl.program.Program.use(oculus@1.8.0/Program.java:29)
+	at net.irisshaders.iris.pipeline.CompositeRenderer.renderAll(oculus@1.8.0/CompositeRenderer.java:270)
+	at net.irisshaders.iris.pipeline.IrisRenderingPipeline.finalizeLevelRendering(oculus@1.8.0/IrisRenderingPipeline.java:1075)
+	at net.minecraft.client.renderer.LevelRenderer.handler$zfj000$iris$endLevelRender(minecraft@1.20.1/LevelRenderer.java:6182)
+	at net.minecraft.client.renderer.LevelRenderer.m_109599_(minecraft@1.20.1/LevelRenderer.java:1427)
+	at net.minecraft.client.renderer.GameRenderer.m_109089_(minecraft@1.20.1/GameRenderer.java:1126)
+	at net.minecraft.client.renderer.GameRenderer.m_109093_(minecraft@1.20.1/GameRenderer.java:909)
+	at net.minecraft.client.Minecraft.m_91383_(minecraft@1.20.1/Minecraft.java:1146)
+	at net.minecraft.client.Minecraft.m_91374_(minecraft@1.20.1/Minecraft.java:718)
+	at net.minecraft.client.main.Main.main(minecraft@1.20.1/Main.java:218)
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(java.base@17.0.21.1/Native Method)
+--
+"Server thread" #49 prio=5 os_prio=0 cpu=45623.59ms elapsed=209.38s tid=0x00007f1988ea6b50 nid=0x1287 runnable  [0x00007f1986b7d000]
+   java.lang.Thread.State: RUNNABLE
+	at java.util.stream.AbstractPipeline.evaluate(java.base@17.0.21.1/AbstractPipeline.java:234)
+	at java.util.stream.ReferencePipeline.noneMatch(java.base@17.0.21.1/ReferencePipeline.java:642)
+	at net.minecraft.world.entity.Entity.m_6478_(minecraft@1.20.1/Entity.java:721)
+	at net.minecraft.world.entity.LivingEntity.m_21074_(minecraft@1.20.1/LivingEntity.java:2195)
+	at net.minecraft.world.entity.LivingEntity.m_7023_(minecraft@1.20.1/LivingEntity.java:2132)
+	at net.minecraft.world.entity.LivingEntity.m_8107_(minecraft@1.20.1/LivingEntity.java:2605)
+	at net.minecraft.world.entity.Mob.m_8107_(minecraft@1.20.1/Mob.java:536)
+	at net.minecraft.world.entity.LivingEntity.m_8119_(minecraft@1.20.1/LivingEntity.java:2298)
+	at net.minecraft.world.entity.Mob.m_8119_(minecraft@1.20.1/Mob.java:337)
+	at net.minecraft.world.entity.ambient.Bat.m_8119_(minecraft@1.20.1/Bat.java:130)
+	at net.minecraft.server.level.ServerLevel.m_8647_(minecraft@1.20.1/ServerLevel.java:694)
+	at net.minecraft.server.level.ServerLevel$$Lambda$11247/0x00007f1a1d49fcb0.accept(minecraft@1.20.1/Unknown Source)
+	at net.minecraft.world.level.Level.m_46653_(minecraft@1.20.1/Level.java:479)
+ 21:08:53 up 6 min,  0 user,  load average: 9.01, 5.08, 2.18
