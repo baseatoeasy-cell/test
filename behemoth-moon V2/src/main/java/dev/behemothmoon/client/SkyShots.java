@@ -3862,7 +3862,7 @@ public final class SkyShots {
                 BlockPos f = dev.behemothmoon.thalven.Sanctuaires.pied(SANCT[0]);
                 look(server, new Vec3(f.getX() + 2.5, f.getY() + 1.2, f.getZ() + 13.5), new Vec3(f.getX() + 0.5, f.getY() + 3, f.getZ() + 0.5));
             });
-            return 80;
+            return 140;
         });
         STEPS.add(mc2 -> {
             server.executeBlocking(() -> log("q237 in the hall: " + server.getLevel(Behemoon.LEVEL).getEntitiesOfClass(dev.behemothmoon.creature.Thalven.class, new net.minecraft.world.phys.AABB(dev.behemothmoon.thalven.Sanctuaires.pied(SANCT[0])).inflate(14)).size() + " Thalven"));

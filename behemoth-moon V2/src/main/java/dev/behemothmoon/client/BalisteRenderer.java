@@ -151,9 +151,10 @@ public final class BalisteRenderer implements BlockEntityRenderer<Baliste.Affut>
             var ammo = !free && n == 0 ? net.minecraft.network.chat.Component.translatable("behemothmoon.baliste.vide")
                     : net.minecraft.network.chat.Component.translatable("behemothmoon.baliste.fleches", free ? "∞" : String.valueOf(n));
             int w = Math.max(mc.font.width(line), mc.font.width(ammo)) / 2 + 6;
-            g.fill(x - w, y + 10, x + w, y + 34, 0x90100808);
-            g.drawCenteredString(mc.font, line, x, y + 13, 0xFFF4E3C0);
-            g.drawCenteredString(mc.font, ammo, x, y + 23, !free && n == 0 ? 0xFFFF6A5A : 0xFFE9B45A);
+            int down = height - 100; // (clear of what one aims at)
+            g.fill(x - w, down, x + w, down + 24, 0x90100808);
+            g.drawCenteredString(mc.font, line, x, down + 3, 0xFFF4E3C0);
+            g.drawCenteredString(mc.font, ammo, x, down + 13, !free && n == 0 ? 0xFFFF6A5A : 0xFFE9B45A);
         }
     }
 
