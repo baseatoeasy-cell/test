@@ -1,0 +1,200 @@
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.util.thread.BlockableEventLoop.m_7245_(BlockableEventLoop.java:130)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.util.thread.BlockableEventLoop.m_18699_(BlockableEventLoop.java:115)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.Minecraft.m_91383_(Minecraft.java:1106)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.Minecraft.m_91374_(Minecraft.java:718)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.main.Main.main(Main.java:218)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at MC-BOOTSTRAP/fmlloader@1.20.1-47.4.0/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111)
+	at MC-BOOTSTRAP/fmlloader@1.20.1-47.4.0/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99)
+	at MC-BOOTSTRAP/fmlloader@1.20.1-47.4.0/net.minecraftforge.fml.loading.targets.CommonClientLaunchHandler.lambda$makeService$0(CommonClientLaunchHandler.java:25)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.Launcher.run(Launcher.java:108)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.Launcher.main(Launcher.java:78)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23)
+	at cpw.mods.bootstraplauncher@1.1.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:141)
+[19:57:19] [Render thread] [WARN] java.lang.RuntimeException: Unknown variable: BIOME_SULFUR_CAVES
+	at TRANSFORMER/oculus@1.8.0/kroppeb.stareval.resolver.ExpressionResolver.resolveExpressionInternal(ExpressionResolver.java:220)
+	at TRANSFORMER/oculus@1.8.0/kroppeb.stareval.resolver.ExpressionResolver.resolveCallExpressionInternal(ExpressionResolver.java:81)
+	at TRANSFORMER/oculus@1.8.0/kroppeb.stareval.resolver.ExpressionResolver.resolveCallExpression(ExpressionResolver.java:140)
+	at TRANSFORMER/oculus@1.8.0/kroppeb.stareval.resolver.ExpressionResolver.resolveExpressionInternal(ExpressionResolver.java:194)
+	at TRANSFORMER/oculus@1.8.0/kroppeb.stareval.resolver.ExpressionResolver.resolveCallExpressionInternal(ExpressionResolver.java:81)
+	at TRANSFORMER/oculus@1.8.0/kroppeb.stareval.resolver.ExpressionResolver.resolveCallExpression(ExpressionResolver.java:140)
+	at TRANSFORMER/oculus@1.8.0/kroppeb.stareval.resolver.ExpressionResolver.resolveCallExpression(ExpressionResolver.java:127)
+	at TRANSFORMER/oculus@1.8.0/kroppeb.stareval.resolver.ExpressionResolver.resolveExpressionInternal(ExpressionResolver.java:194)
+	at TRANSFORMER/oculus@1.8.0/kroppeb.stareval.resolver.ExpressionResolver.resolveCallExpressionInternal(ExpressionResolver.java:81)
+	at TRANSFORMER/oculus@1.8.0/kroppeb.stareval.resolver.ExpressionResolver.resolveCallExpression(ExpressionResolver.java:140)
+	at TRANSFORMER/oculus@1.8.0/kroppeb.stareval.resolver.ExpressionResolver.resolveExpressionInternal(ExpressionResolver.java:194)
+	at TRANSFORMER/oculus@1.8.0/kroppeb.stareval.resolver.ExpressionResolver.resolveExpression(ExpressionResolver.java:50)
+	at TRANSFORMER/oculus@1.8.0/net.irisshaders.iris.uniforms.custom.CustomUniforms.<init>(CustomUniforms.java:62)
+	at TRANSFORMER/oculus@1.8.0/net.irisshaders.iris.uniforms.custom.CustomUniforms$Builder.build(CustomUniforms.java:334)
+	at TRANSFORMER/oculus@1.8.0/net.irisshaders.iris.uniforms.custom.CustomUniforms$Builder.build(CustomUniforms.java:345)
+	at TRANSFORMER/oculus@1.8.0/net.irisshaders.iris.pipeline.IrisRenderingPipeline.<init>(IrisRenderingPipeline.java:263)
+	at TRANSFORMER/oculus@1.8.0/net.irisshaders.iris.Iris.createPipeline(Iris.java:623)
+	at TRANSFORMER/oculus@1.8.0/net.irisshaders.iris.pipeline.PipelineManager.preparePipeline(PipelineManager.java:33)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.Minecraft.handler$zfm000$iris$resetPipeline(Minecraft.java:2964)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.Minecraft.m_91324_(Minecraft.java)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.Minecraft.m_91156_(Minecraft.java:2078)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.multiplayer.ClientPacketListener.m_7992_(ClientPacketListener.java:1039)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.network.protocol.game.ClientboundRespawnPacket.m_5797_(ClientboundRespawnPacket.java:78)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.network.protocol.game.ClientboundRespawnPacket.m_5797_(ClientboundRespawnPacket.java:16)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.network.protocol.PacketUtils.m_263899_(PacketUtils.java:22)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.util.thread.BlockableEventLoop.m_6367_(BlockableEventLoop.java:156)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.util.thread.ReentrantBlockableEventLoop.m_6367_(ReentrantBlockableEventLoop.java:23)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.util.thread.BlockableEventLoop.m_7245_(BlockableEventLoop.java:130)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.util.thread.BlockableEventLoop.m_18699_(BlockableEventLoop.java:115)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.Minecraft.m_91383_(Minecraft.java:1106)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.Minecraft.m_91374_(Minecraft.java:718)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.main.Main.main(Main.java:218)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at MC-BOOTSTRAP/fmlloader@1.20.1-47.4.0/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111)
+	at MC-BOOTSTRAP/fmlloader@1.20.1-47.4.0/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99)
+	at MC-BOOTSTRAP/fmlloader@1.20.1-47.4.0/net.minecraftforge.fml.loading.targets.CommonClientLaunchHandler.lambda$makeService$0(CommonClientLaunchHandler.java:25)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.Launcher.run(Launcher.java:108)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.Launcher.main(Launcher.java:78)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23)
+	at cpw.mods.bootstraplauncher@1.1.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:141)
+[19:57:19] [Render thread] [WARN] java.lang.RuntimeException: Unknown variable: endFlashIntensity
+	at TRANSFORMER/oculus@1.8.0/kroppeb.stareval.resolver.ExpressionResolver.resolveExpressionInternal(ExpressionResolver.java:220)
+	at TRANSFORMER/oculus@1.8.0/kroppeb.stareval.resolver.ExpressionResolver.resolveCallExpressionInternal(ExpressionResolver.java:81)
+	at TRANSFORMER/oculus@1.8.0/kroppeb.stareval.resolver.ExpressionResolver.resolveCallExpression(ExpressionResolver.java:111)
+	at TRANSFORMER/oculus@1.8.0/kroppeb.stareval.resolver.ExpressionResolver.resolveExpressionInternal(ExpressionResolver.java:194)
+	at TRANSFORMER/oculus@1.8.0/kroppeb.stareval.resolver.ExpressionResolver.resolveCallExpressionInternal(ExpressionResolver.java:81)
+	at TRANSFORMER/oculus@1.8.0/kroppeb.stareval.resolver.ExpressionResolver.resolveCallExpression(ExpressionResolver.java:111)
+	at TRANSFORMER/oculus@1.8.0/kroppeb.stareval.resolver.ExpressionResolver.resolveExpressionInternal(ExpressionResolver.java:191)
+	at TRANSFORMER/oculus@1.8.0/kroppeb.stareval.resolver.ExpressionResolver.resolveExpression(ExpressionResolver.java:50)
+	at TRANSFORMER/oculus@1.8.0/net.irisshaders.iris.uniforms.custom.CustomUniforms.<init>(CustomUniforms.java:62)
+	at TRANSFORMER/oculus@1.8.0/net.irisshaders.iris.uniforms.custom.CustomUniforms$Builder.build(CustomUniforms.java:334)
+	at TRANSFORMER/oculus@1.8.0/net.irisshaders.iris.uniforms.custom.CustomUniforms$Builder.build(CustomUniforms.java:345)
+	at TRANSFORMER/oculus@1.8.0/net.irisshaders.iris.pipeline.IrisRenderingPipeline.<init>(IrisRenderingPipeline.java:263)
+	at TRANSFORMER/oculus@1.8.0/net.irisshaders.iris.Iris.createPipeline(Iris.java:623)
+	at TRANSFORMER/oculus@1.8.0/net.irisshaders.iris.pipeline.PipelineManager.preparePipeline(PipelineManager.java:33)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.Minecraft.handler$zfm000$iris$resetPipeline(Minecraft.java:2964)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.Minecraft.m_91324_(Minecraft.java)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.Minecraft.m_91156_(Minecraft.java:2078)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.multiplayer.ClientPacketListener.m_7992_(ClientPacketListener.java:1039)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.network.protocol.game.ClientboundRespawnPacket.m_5797_(ClientboundRespawnPacket.java:78)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.network.protocol.game.ClientboundRespawnPacket.m_5797_(ClientboundRespawnPacket.java:16)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.network.protocol.PacketUtils.m_263899_(PacketUtils.java:22)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.util.thread.BlockableEventLoop.m_6367_(BlockableEventLoop.java:156)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.util.thread.ReentrantBlockableEventLoop.m_6367_(ReentrantBlockableEventLoop.java:23)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.util.thread.BlockableEventLoop.m_7245_(BlockableEventLoop.java:130)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.util.thread.BlockableEventLoop.m_18699_(BlockableEventLoop.java:115)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.Minecraft.m_91383_(Minecraft.java:1106)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.Minecraft.m_91374_(Minecraft.java:718)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.main.Main.main(Main.java:218)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at MC-BOOTSTRAP/fmlloader@1.20.1-47.4.0/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111)
+	at MC-BOOTSTRAP/fmlloader@1.20.1-47.4.0/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99)
+	at MC-BOOTSTRAP/fmlloader@1.20.1-47.4.0/net.minecraftforge.fml.loading.targets.CommonClientLaunchHandler.lambda$makeService$0(CommonClientLaunchHandler.java:25)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.Launcher.run(Launcher.java:108)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.Launcher.main(Launcher.java:78)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23)
+	at cpw.mods.bootstraplauncher@1.1.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:141)
+[19:57:19] [Render thread] [WARN] The following uniforms won't work, either because they are broken, or reference a broken uniform: 
+endFlashIntensityM, endFlashFactor1
+[19:57:21] [Server thread] [INFO] Saving and pausing game...
+[19:57:21] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_shaders]'/minecraft:overworld
+[19:57:21] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_shaders]'/minecraft:the_nether
+[19:57:21] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_shaders]'/behemothmoon:behemoon
+[19:57:21] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_shaders]'/minecraft:the_end
+[19:57:22] [Render thread] [WARN] Error while parsing the block ID map entry for "block.10104":
+[19:57:22] [Render thread] [WARN] - The block minecraft:stone_slab has no property with the name variant, ignoring!
+[19:57:22] [Render thread] [INFO] Stopping worker threads
+[19:57:22] [Render thread] [INFO] Started 1 worker threads
+[19:57:22] [Render thread] [INFO] Stopping worker threads
+[19:57:22] [Render thread] [INFO] Started 1 worker threads
+[19:57:22] [Render thread] [INFO] Loaded 73 advancements
+[19:57:31] [Render thread] [INFO] Loaded 73 advancements
+[19:57:35] [Server thread] [INFO] [SkyShots] q235 advancements loaded: 186, recipes 521
+[19:57:38] [Server thread] [INFO] SkyTester has reached the goal [What They Leave]
+[19:57:38] [Render thread] [INFO] [System] [CHAT] SkyTester has reached the goal [What They Leave]
+[19:57:38] [Render thread] [INFO] Loaded 81 advancements
+[19:57:38] [Render thread] [INFO] Behemoth Moon: creature model butin_ysmera_bracelet read (5 nodes, 1 meshes, 1 clips)
+[19:57:45] [Server thread] [INFO] [SkyShots] q235 969 wound: husk -50.0 by player
+[19:57:45] [Server thread] [INFO] [SkyShots] q235 969 wound: husk -50.0 by player
+[19:57:46] [Server thread] [INFO] [SkyShots] q235 989 wound: husk -50.0 by player
+[19:57:46] [Server thread] [INFO] [SkyShots] q235 989 wound: husk -50.0 by player
+[19:57:47] [Render thread] [INFO] [SkyShots] q238 9_chaines at 45 ticks: light 2758, using false
+[19:57:47] [Render thread] [INFO] [SkyShots] shot shaders_scarlet_q238_9_chaines.png  sky=5.530 ms/frame over 34 frames  fps=4  land=scarlet_wastes  dome=color
+[19:57:47] [Server thread] [INFO] [SkyShots] q235 1009 wound: husk -50.0 by player
+[19:57:47] [Server thread] [INFO] [SkyShots] q235 1009 wound: husk -50.0 by player
+[19:57:48] [Server thread] [INFO] [SkyShots] q235 1029 wound: husk -50.0 by player
+[19:57:48] [Server thread] [INFO] [SkyShots] q235 1029 wound: husk -50.0 by player
+[19:57:49] [Server thread] [INFO] [SkyShots] q238 9_chaines: lost 200 200; recharge of main 0.54, off 0.00; wear 1, absorption 0
+[19:57:51] [Server thread] [INFO] [SkyShots] q235 1075 wound: husk -340282346638528860000000000000000000000.0 by genericKill
+[19:57:51] [Server thread] [INFO] SkyTester has made the advancement [Monster Hunter]
+[19:57:51] [Server thread] [INFO] [SkyShots] q235 1075 wound: husk -340282346638528860000000000000000000000.0 by genericKill
+[19:57:51] [Render thread] [INFO] [System] [CHAT] SkyTester has made the advancement [Monster Hunter]
+[19:57:51] [Render thread] [INFO] Loaded 112 advancements
+[19:57:51] [Render thread] [WARN] Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.render.immediate.model.BakedModelEncoder, which may cause instability.
+[19:57:55] [Server thread] [INFO] [SkyShots] q235 1165 wound: ysmera -1.6 by player
+[19:57:56] [Render thread] [INFO] [System] [CHAT]  Ysmera  One more thread. Let us see what your blood is worth.
+[19:57:56] [Render thread] [INFO] [System] [CHAT]  Ysmera  Rise. You still owe me a battle.
+[19:57:56] [Render thread] [INFO] Behemoth Moon: creature model graveur_des_sceaux read (288 nodes, 241 meshes, 6 clips)
+[19:57:56] [Render thread] [INFO] Behemoth Moon: creature model aiguilleur_de_sang read (133 nodes, 100 meshes, 4 clips)
+[19:57:56] [Render thread] [INFO] Behemoth Moon: creature model ysmera read (188 nodes, 1 meshes, 13 clips)
+[19:57:59] [Render thread] [INFO] [System] [CHAT]  Ysmera  Engraver, Needler: to your places. I lead.
+[19:57:59] [Render thread] [INFO] Behemoth Moon: creature model spectre_infernal read (48 nodes, 1 meshes, 5 clips)
+[19:58:01] [Render thread] [INFO] [System] [CHAT]  Ysmera  Hold still. I am sewing.
+[19:58:02] [Render thread] [INFO] [SkyShots] q239 ysmera's magic drawn 48
+[19:58:02] [Render thread] [INFO] [SkyShots] shot shaders_scarlet_q239_ysmera_0.png  sky=1.102 ms/frame over 31 frames  fps=2  land=scarlet_wastes  dome=color
+[19:58:02] [Server thread] [INFO] [SkyShots] q235 1303 wound: spectre_infernal -7.8 by aiguilleur_de_sang
+[19:58:04] [Render thread] [INFO] [System] [CHAT]  Ysmera  Look well at this sun. It is red for you.
+[19:58:06] [Render thread] [INFO] [SkyShots] q239 ysmera's magic drawn 36
+[19:58:06] [Render thread] [INFO] [SkyShots] shot shaders_scarlet_q239_ysmera_1.png  sky=1.121 ms/frame over 8 frames  fps=2  land=scarlet_wastes  dome=color
+[19:58:07] [Server thread] [INFO] [SkyShots] q235 1408 wound: spectre_infernal -7.8 by aiguilleur_de_sang
+[19:58:10] [Render thread] [INFO] [SkyShots] q239 ysmera's magic drawn 22
+[19:58:10] [Render thread] [INFO] [SkyShots] shot shaders_scarlet_q239_ysmera_2.png  sky=1.407 ms/frame over 8 frames  fps=2  land=scarlet_wastes  dome=color
+[19:58:11] [Render thread] [INFO] [System] [CHAT]  Ysmera  The sky bleeds too.
+[19:58:14] [Render thread] [INFO] [SkyShots] q239 ysmera's magic drawn 45
+[19:58:14] [Render thread] [INFO] [SkyShots] shot shaders_scarlet_q239_ysmera_3.png  sky=1.134 ms/frame over 8 frames  fps=2  land=scarlet_wastes  dome=color
+[19:58:18] [Render thread] [INFO] [SkyShots] q239 ysmera's magic drawn 31
+[19:58:18] [Render thread] [INFO] [SkyShots] shot shaders_scarlet_q239_ysmera_4.png  sky=1.134 ms/frame over 8 frames  fps=2  land=scarlet_wastes  dome=color
+[19:58:22] [Render thread] [INFO] [SkyShots] q239 ysmera's magic drawn 19
+[19:58:22] [Render thread] [INFO] [SkyShots] shot shaders_scarlet_q239_ysmera_5.png  sky=1.190 ms/frame over 8 frames  fps=2  land=scarlet_wastes  dome=color
+[19:58:26] [Render thread] [INFO] [SkyShots] q239 ysmera's magic drawn 14
+[19:58:26] [Render thread] [INFO] [SkyShots] shot shaders_scarlet_q239_ysmera_6.png  sky=1.519 ms/frame over 8 frames  fps=2  land=scarlet_wastes  dome=color
+[19:58:29] [Render thread] [INFO] [System] [CHAT]  Ysmera  Rise. You still owe me a battle.
+[19:58:29] [Render thread] [INFO] [SkyShots] q239 ysmera's magic drawn 0
+[19:58:29] [Render thread] [INFO] [SkyShots] shot shaders_scarlet_q239_ysmera_7.png  sky=1.116 ms/frame over 8 frames  fps=3  land=scarlet_wastes  dome=color
+[19:58:33] [Render thread] [INFO] [SkyShots] q235 done
+[19:58:34] [Render thread] [INFO] [System] [CHAT]  Ysmera  Hold still. I am sewing.
+[19:58:38] [Render thread] [INFO] [System] [CHAT]  Ysmera  Look well at this sun. It is red for you.
+[19:58:40] [Render thread] [INFO] [SkyShots] done
+[19:58:41] [Render thread] [INFO] Stopping!
+[19:58:41] [Server thread] [INFO] SkyTester lost connection: Disconnected
+[19:58:41] [Server thread] [INFO] SkyTester left the game
+[19:58:41] [Server thread] [INFO] Stopping singleplayer server as player logged out
+[19:58:41] [Server thread] [INFO] Stopping server
+[19:58:41] [Server thread] [INFO] Saving players
+[19:58:41] [Server thread] [INFO] Saving worlds
+[19:58:42] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_shaders]'/minecraft:overworld
+[19:58:42] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_shaders]'/minecraft:the_nether
+[19:58:42] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_shaders]'/behemothmoon:behemoon
+[19:58:42] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_shaders]'/minecraft:the_end
+[19:58:42] [Server thread] [INFO] ThreadedAnvilChunkStorage (skyshots_shaders): All chunks are saved
+[19:58:42] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[19:58:42] [Server thread] [INFO] ThreadedAnvilChunkStorage (behemoon): All chunks are saved
+[19:58:42] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[19:58:42] [Server thread] [INFO] ThreadedAnvilChunkStorage: All dimensions are saved
+[19:58:43] [Render thread] [INFO] Stopping worker threads
