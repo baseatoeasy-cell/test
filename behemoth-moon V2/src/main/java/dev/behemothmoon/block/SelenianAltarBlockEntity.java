@@ -74,6 +74,9 @@ public class SelenianAltarBlockEntity extends BlockEntity {
         if (altar.awakenStart >= 0 && level instanceof net.minecraft.server.level.ServerLevel server) {
             altar.awakeningTick(server, pos, (int) (level.getGameTime() - altar.awakenStart));
         }
+        if (level.getGameTime() % 200 == 0 && level.getServer() != null) {
+            dev.behemothmoon.cinema.Cinema.prepare(level.getServer()); // v2.38.0: the film's places are found long before the journey
+        }
         if (!state.getValue(SelenianAltarBlock.AWAKE)) {
             return;
         }

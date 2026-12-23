@@ -39,6 +39,17 @@ public final class ModSounds {
     /** Meeting the Dusk's eyes. */
     public static final RegistryObject<SoundEvent> PRESENCE_DUSK_GAZE = register("presence_dusk_gaze");
 
+    // v2.38.0 - the film of the first arrival: its two pieces (the journey, the sky and the title) and the air of each land
+    public static final RegistryObject<SoundEvent> CINEMA_VOYAGE = register("cinema.voyage");
+    public static final RegistryObject<SoundEvent> CINEMA_CIEL = register("cinema.ciel");
+    public static final RegistryObject<SoundEvent> CINEMA_AIR_VAL = register("cinema.air_val");
+    public static final RegistryObject<SoundEvent> CINEMA_AIR_MER = register("cinema.air_mer");
+    public static final RegistryObject<SoundEvent> CINEMA_AIR_FOND = register("cinema.air_fond");
+    public static final RegistryObject<SoundEvent> CINEMA_AIR_GROTTE = register("cinema.air_grotte");
+    public static final RegistryObject<SoundEvent> CINEMA_AIR_CENDRE = register("cinema.air_cendre");
+    public static final RegistryObject<SoundEvent> CINEMA_AIR_RIVAGE = register("cinema.air_rivage");
+    public static final RegistryObject<SoundEvent> CINEMA_AIR_NUIT = register("cinema.air_nuit");
+
     private static RegistryObject<SoundEvent> register(String name) {
         return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(BehemothMoon.id(name)));
     }

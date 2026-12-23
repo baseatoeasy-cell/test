@@ -498,7 +498,7 @@
   "behemothmoon.bifrost.no_moon": "Le chemin de Béhémoon est fermé sur ce monde.",
   "advancements.behemothmoon.behemoon.title": "Porté par la lumière",
   "advancements.behemothmoon.behemoon.description": "Atteindre Béhémoon par la lumière d'un autel sélénien",
-  "behemothmoon.chronicles.path.p7": "Puis reste immobile trois secondes dans son faisceau : la lumière t'emportera jusqu'à Béhémoon et te déposera lentement, de très haut au-dessus du Val sélénien, sur un autre autel qui t'attend là-bas pour te ramener. Aucune autre route ne mène à la lune.",
+  "behemothmoon.chronicles.path.p7": "Puis reste immobile trois secondes dans son faisceau : la lumière t'emportera jusqu'à Béhémoon et te déposera lentement, de très haut au-dessus du Val sélénien, sur un autre autel qui t'attend là-bas pour te ramener. Aucune autre route ne mène à la lune. La première fois, regarde : la lune se montre à toi avant ton premier pas.",
   "behemothmoon.bifrost.blocked": "☾ The sky of Behemoon does not open this way: only the light of an altar leads there, and back.",
   "behemothmoon.bifrost.arrived_subtitle": "The moon of war",
   "block.behemothmoon.selenian_grass_block": "Bloc d'herbe sélénienne",
@@ -4088,5 +4088,9 @@
   "jei.behemothmoon.info.thalven_spawn_egg.4": "Trois géodes tombent sur des marques qui ne bougent plus une fois tracées (0,85 s). L'égide lunaire arrête tout ce qui vient de face pendant 1 s : contourne-le. Dès 60 %, le croissant part à hauteur de tête (accroupis-toi) et revient au ras du sol (saute).",
   "jei.behemothmoon.info.thalven_spawn_egg.5": "À 30 % : cinq lances en éventail, la charge, et la double onde. Elle balaie toute la salle ; sa main libre te montre l'issue : place-toi entre les deux traits d'or, d'abord à sa gauche, puis à sa droite.",
   "jei.behemothmoon.info.thalven_spawn_egg.6": "Vaincu, il est libéré : le voyageur qu'il était se relève et reste là. Clic droit : il donne une fois son Astrolabe à chacun de ceux qui l'ont affronté, puis il parle. 1 000 PV dont 33 % de chaque coup se perdent, 24 d'armure, 92 de dégâts à la base. Butin : 24 à 32 cristaux du Croissant, 6 à 10 héliorites, 8 à 12 lingots de Béhémoth, argent lunaire, sélénite, une Géode du Croissant (parfois deux), une fois sur quatre sa Griffe, 2 200 à 2 600 XP. Aucune autre créature hostile n'entre dans sa salle ni dans son escalier. Sans lui, le Chef des Légions ne se montre pas.",
-  "jei.behemothmoon.info.veille_de_thalven.2": "Quand il est libéré, elle s'éteint pour de bon."
+  "jei.behemothmoon.info.veille_de_thalven.2": "Quand il est libéré, elle s'éteint pour de bon.",
+  "behemothmoon.cinema.skip": "Maintiens [Espace] pour passer",
+  "behemothmoon.cinema.need_moon": "La cinématique ne se revoit que sur Béhémoon.",
+  "behemothmoon.cinema.forgotten": "La cinématique se jouera à ta prochaine arrivée sur Béhémoon.",
+  "behemothmoon.cinema.scouting": "Les lieux de la cinématique sont recherchés à nouveau (une à deux minutes)."
 }

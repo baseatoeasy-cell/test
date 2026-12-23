@@ -104,6 +104,30 @@ public final class BMCommand {
                     dev.behemothmoon.world.BifrostTravel.sendNow(player);
                     return 1;
                 }))
+                // v2.38.0: the film of the first arrival - see it again, forget it was seen, look for its places again
+                .then(Commands.literal("cinematique")
+                        .executes(ctx -> {
+                            String s = dev.behemothmoon.cinema.Cinema.status(ctx.getSource().getServer());
+                            ctx.getSource().sendSuccess(() -> Component.literal("cinematique: " + s), false);
+                            return 1;
+                        })
+                        .then(Commands.literal("revoir").executes(ctx -> {
+                            String why = dev.behemothmoon.cinema.Cinema.replay(ctx.getSource().getPlayerOrException());
+                            if (why != null) {
+                                ctx.getSource().sendFailure(Component.translatable(why));
+                            }
+                            return why == null ? 1 : 0;
+                        }))
+                        .then(Commands.literal("oublier").executes(ctx -> {
+                            dev.behemothmoon.cinema.Cinema.reset(ctx.getSource().getPlayerOrException());
+                            ctx.getSource().sendSuccess(() -> Component.translatable("behemothmoon.cinema.forgotten"), false);
+                            return 1;
+                        }))
+                        .then(Commands.literal("reperer").executes(ctx -> {
+                            dev.behemothmoon.cinema.Cinema.scoutAgain(ctx.getSource().getServer());
+                            ctx.getSource().sendSuccess(() -> Component.translatable("behemothmoon.cinema.scouting"), false);
+                            return 1;
+                        })))
                 .then(Commands.literal("explorers")
                         .executes(ctx -> travellers(ctx.getSource(), false))
                         .then(Commands.literal("near").executes(ctx -> travellers(ctx.getSource(), false)))
@@ -143,6 +167,7 @@ public final class BMCommand {
                 .append(line("/behemothmoon presence <dawn|dusk|none>", "force the Presence of this day (dawn) or night (dusk) (test)"))
                 .append(line("/behemothmoon kills <n>", "set your moon kills, then /behemothmoon happyday start (test the tiers)"))
                 .append(line("/behemothmoon behemoon", "the light carries you to Behemoon now, or back home (test)"))
+                .append(line("/behemothmoon cinematique revoir|oublier|reperer", "the film of the first arrival: see it again, forget it was seen, find its places again"))
                 .append(line("/behemothmoon explorers [near|far]", "the Crescent travellers pass by now, near you or far away (test)"))
                 .append(line("/behemothmoon explorers next", "when you will next meet the Crescent travellers"))
                 .append(line("/behemothmoon emissary", "your Behemoth Moons fought, and the Emissary"))

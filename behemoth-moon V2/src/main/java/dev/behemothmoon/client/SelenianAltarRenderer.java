@@ -45,6 +45,12 @@ public class SelenianAltarRenderer implements BlockEntityRenderer<SelenianAltarB
                 }
             }
         }
+        float shown = dev.behemothmoon.client.cinema.CinemaClient.beam(); // v2.38.0: it goes out as the film of the arrival opens
+        if (shown <= 0.01F) {
+            return;
+        }
+        strength *= shown;
+        halo *= shown;
         SelenianLight.render(poseStack, buffers, partialTick, time, 1, strength);
         // the aura on the platform: under the altar if it stands on it, level with its top if the altar is set into it
         boolean onPlatform = altar.getLevel().getBlockState(altar.getBlockPos().below()).is(dev.behemothmoon.registry.ModBlocks.POLISHED_SELENITE.get());

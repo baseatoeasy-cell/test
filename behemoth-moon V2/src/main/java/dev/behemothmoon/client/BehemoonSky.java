@@ -285,7 +285,7 @@ public final class BehemoonSky {
     // ------------------------------------------------------------------ ticking: the land around, shooting stars
 
     /** Snap the lands to where the camera is (the automatic captures use it; entering Behemoon does it too). */
-    static void snapLands() {
+    public static void snapLands() {
         placed = false;
     }
 
@@ -387,7 +387,7 @@ public final class BehemoonSky {
     }
 
     /** A moon's angle from the sun: 0 = opposite (full), 180 = with the sun (new). */
-    static float elongation(int moon, double days) {
+    public static float elongation(int moon, double days) {
         Moon m = MOONS[moon];
         return (float) Mth.positiveModulo(m.start() + days * m.drift(), 360.0);
     }
@@ -402,7 +402,7 @@ public final class BehemoonSky {
     }
 
     /** Where a moon is in the sky (for the automatic captures). */
-    static Vector3f moonDirection(int moon, float timeOfDay, double days) {
+    public static Vector3f moonDirection(int moon, float timeOfDay, double days) {
         return new Vector3f(0.0F, 1.0F, 0.0F).rotate(moonRotation(moon, timeOfDay, elongation(moon, days)));
     }
 
@@ -418,7 +418,7 @@ public final class BehemoonSky {
     }
 
     /** Where the Overworld hangs (fixed). */
-    static Vector3f worldDirection() {
+    public static Vector3f worldDirection() {
         return new Vector3f(0.0F, 1.0F, 0.0F).rotate(worldRotation());
     }
 

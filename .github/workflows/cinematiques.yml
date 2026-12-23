@@ -1,0 +1,151 @@
+name: Cinematiques (branch)
+
+# The films of Behemoon are made on the "cinematiques" branch. The jar goes to "builds-cinematiques", the film recorded in the real game to
+# "cinematiques-film-plain" and "cinematiques-film-shaders" (Oculus + Embeddium + Complementary). main and "builds" are not touched.
+# In the commit message: [compile] builds only, [plain] without the shaders' film, [shaders] only that one.
+on:
+  push:
+    branches: [cinematiques]
+
+concurrency:
+  group: cinematiques
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build
+        working-directory: "behemoth-moon V2"
+        run: |
+          chmod +x ./gradlew
+          mkdir -p /tmp/out
+          set -o pipefail
+          ./gradlew build --no-daemon 2>&1 | tee /tmp/out/compilation.txt
+          cp build/libs/*.jar /tmp/out/
+          rm -f /tmp/out/*-sources.jar /tmp/out/*-slim.jar
+      - name: Publish
+        if: always()
+        run: |
+          cd /tmp/out
+          echo "${GITHUB_SHA}" > commit.txt
+          find . -name "*.jar" -size +99M -exec sh -c 'split -b 60M "$1" "$1.partie-" && rm "$1"' _ {} \;
+          git init -q -b builds-cinematiques
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Cinematiques, build of ${GITHUB_SHA}"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" builds-cinematiques
+
+  film:
+    needs: build
+    if: ${{ !contains(github.event.head_commit.message, '[compile]') }}
+    strategy:
+      fail-fast: false
+      matrix:
+        tag: [plain, shaders]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 200
+    steps:
+      - name: Wanted?
+        id: w
+        run: |
+          M=$(cat <<'MSG'
+          ${{ github.event.head_commit.message }}
+          MSG
+          )
+          GO=yes
+          case "$M" in *"[plain]"*) [ "${{ matrix.tag }}" = plain ] || GO=no;; *"[shaders]"*) [ "${{ matrix.tag }}" = shaders ] || GO=no;; esac
+          echo "go=$GO" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        if: steps.w.outputs.go == 'yes'
+      - uses: actions/setup-java@v4
+        if: steps.w.outputs.go == 'yes'
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        if: steps.w.outputs.go == 'yes'
+      - name: Build, tools, game
+        if: steps.w.outputs.go == 'yes'
+        run: |
+          (cd "behemoth-moon V2" && chmod +x ./gradlew && ./gradlew build --no-daemon -q)
+          sudo apt-get update -q
+          sudo apt-get install -y -q xvfb mesa-utils libgl1-mesa-dri libglx-mesa0 ffmpeg > /dev/null
+          pip install -q portablemc pillow
+          mkdir -p "$HOME/game/mods" "$HOME/game/config" "$HOME/game/shaderpacks" "$HOME/mc"
+          portablemc --main-dir "$HOME/mc" start forge::1.20.1-47.4.0 --mc-dir "$HOME/game" --dry 2>&1 | grep -vE "Downloading --" | tail -20
+          G="$HOME/game"
+          cp "behemoth-moon V2"/build/libs/behemothmoon-*.jar "$G/mods/"
+          rm -f "$G/mods/"*-sources.jar
+          T="behemoth-moon V2/tools/ci"
+          python3 "$T/modrinth_get.py" enhanced-celestials "$G/mods" 5.0.3.3
+          python3 "$T/modrinth_get.py" corgilib "$G/mods" 4.0.3.6
+          python3 "$T/modrinth_get.py" data-anchor "$G/mods" 1.0.0.24
+          python3 "$T/modrinth_get.py" geckolib "$G/mods" 4.8.4
+          cat > "$G/options.txt" <<'OPT'
+          version:3465
+          onboardAccessibility:false
+          skipMultiplayerWarning:true
+          tutorialStep:none
+          joinedFirstServer:true
+          pauseOnLostFocus:false
+          renderDistance:9
+          simulationDistance:6
+          maxFps:260
+          enableVsync:false
+          graphicsMode:1
+          renderClouds:"true"
+          guiScale:2
+          narrator:0
+          soundCategory_master:1.0
+          lang:fr_fr
+          OPT
+          sed -i 's/^ *//' "$G/options.txt"
+          printf 'earlyWindowControl = false\n' > "$G/config/fml.toml"
+          if [ "${{ matrix.tag }}" = shaders ]; then
+            python3 "$T/modrinth_get.py" embeddium "$G/mods" 0.3.31
+            python3 "$T/modrinth_get.py" oculus "$G/mods" 1.8.0
+            PACK=$(python3 "$T/modrinth_get.py" complementary-reimagined "$G/shaderpacks" 5.9.3 iris | tail -1)
+            printf 'enableShaders=true\nshaderPack=%s\n' "$PACK" > "$G/config/oculus.properties"
+          fi
+      - name: The first journey, lived and recorded
+        if: steps.w.outputs.go == 'yes'
+        run: |
+          export ALSOFT_DRIVERS=null
+          if [ "${{ matrix.tag }}" = shaders ]; then
+            export EXTRA_JVM="-Dbehemothmoon.skyshots.cinema=true -Dbehemothmoon.skyshots.cinemafps=6"
+            bash "behemoth-moon V2/tools/ci/run_game.sh" shaders 854x480 170
+          else
+            export EXTRA_JVM="-Dbehemothmoon.skyshots.cinema=true -Dbehemothmoon.skyshots.cinemafps=24"
+            bash "behemoth-moon V2/tools/ci/run_game.sh" plain 1280x720 120
+          fi
+      - name: Publish
+        if: ${{ always() && steps.w.outputs.go == 'yes' }}
+        run: |
+          D="$HOME/game/screenshots"
+          mkdir -p /tmp/out
+          cp "$D"/cinema-* /tmp/out/ 2>/dev/null || true
+          find /tmp/out -name "*.mp4" -size +95M -exec sh -c 'split -b 90M "$1" "$1.partie-" && rm "$1"' _ {} \;
+          L="${{ matrix.tag }}-latest.log"
+          [ -f "$L" ] && grep -E "SkyShots|Cinema|\[Behemoon\]|CHAT|ERROR|Exception|Caused|at dev.behemothmoon|at net.minecraft" "$L" | head -900 > /tmp/out/journal.txt
+          [ -f "${{ matrix.tag }}.log" ] && tail -80 "${{ matrix.tag }}.log" > /tmp/out/lanceur.txt
+          cd /tmp/out
+          echo "${GITHUB_SHA}" > commit.txt
+          B="cinematiques-film-${{ matrix.tag }}"
+          git init -q -b "$B"
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -q -m "The film of the first arrival, ${GITHUB_SHA}"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" "$B"

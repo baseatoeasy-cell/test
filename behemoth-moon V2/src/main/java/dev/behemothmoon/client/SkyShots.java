@@ -106,7 +106,7 @@ public final class SkyShots {
             return;
         }
         Minecraft mc = Minecraft.getInstance();
-        if (stage > 0 && System.currentTimeMillis() - started > 75L * 60L * 1000L) {
+        if (stage > 0 && System.currentTimeMillis() - started > (CinemaFilm.ON ? 170L : 75L) * 60L * 1000L) {
             log("watchdog: giving up after 75 minutes");
             finish(mc);
             return;
@@ -133,11 +133,19 @@ public final class SkyShots {
                         openReport(mc);
                         mc.options.hideGui = true;
                         mc.options.bobView().set(false);
-                        plan(mc);
+                        if (!CinemaFilm.ON) {
+                            plan(mc);
+                        }
                     }
                 }
             }
             case 3 -> {
+                if (CinemaFilm.ON) { // v2.38.0: the film of the first arrival, lived and recorded
+                    if (!CinemaFilm.run(mc)) {
+                        finish(mc);
+                    }
+                    return;
+                }
                 closeStrayScreen(mc);
                 aim();
                 if (waitTicks > 0) {

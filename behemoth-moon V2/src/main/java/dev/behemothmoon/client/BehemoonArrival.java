@@ -59,14 +59,40 @@ public final class BehemoonArrival {
 
     /** The light has set the traveller above the Vale (server: right after the change of world). */
     public static void begin() {
+        begin(false);
+    }
+
+    /** v2.38.0 - the very first journey: the same descent, at dawn, without title nor music: they belong to the film that follows. */
+    private static boolean first;
+
+    public static void begin(boolean firstJourney) {
+        first = firstJourney;
         stage = 0;
-        since = System.currentTimeMillis();
-        music = false;
-        title = false;
+        since = dev.behemothmoon.client.cinema.CinemaClient.millis();
+        music = first;
+        title = first;
+    }
+
+    /** Coming down for the first time (the film of the arrival follows). */
+    public static boolean first() {
+        return first && stage >= 0;
+    }
+
+    /** The hour of that descent: the day breaks over the Vale. */
+    public static long dawn() {
+        return 22900L + (long) (stage == 1 ? Math.min(700.0F, seconds() * 55.0F) : 0.0F);
+    }
+
+    /** The film takes the screen over. */
+    public static void handOver() {
+        stage = -1;
+        first = false;
     }
 
     /** The traveller stands on the altar. */
     public static void landed() {
+        title = title && !first;
+        first = false;
         if (stage < 0 || stage == 2) {
             BehemoonTitle.show(); // no film (a former client state): at least the title
             BehemoonTitle.fireflies();
@@ -77,11 +103,11 @@ public final class BehemoonArrival {
         }
         BehemoonTitle.fireflies();
         stage = 2;
-        since = System.currentTimeMillis();
+        since = dev.behemothmoon.client.cinema.CinemaClient.millis();
     }
 
     public static boolean active() {
-        return stage >= 0;
+        return stage >= 0 || dev.behemothmoon.client.cinema.CinemaClient.active() || BehemoonTitle.shown();
     }
 
     /** For the test captures (SkyShots): the stage of the film and the seconds since it began. */
@@ -94,7 +120,7 @@ public final class BehemoonArrival {
     }
 
     private static float seconds() {
-        return (System.currentTimeMillis() - since) / 1000.0F;
+        return (dev.behemothmoon.client.cinema.CinemaClient.millis() - since) / 1000.0F;
     }
 
     /**
@@ -164,11 +190,11 @@ public final class BehemoonArrival {
             if (loading(mc)) {
                 shownSince = 0L;
             } else if (shownSince == 0L) {
-                shownSince = System.currentTimeMillis();
+                shownSince = dev.behemothmoon.client.cinema.CinemaClient.millis();
             }
-            if (shownSince != 0L && System.currentTimeMillis() - shownSince > 700L) {
+            if (shownSince != 0L && dev.behemothmoon.client.cinema.CinemaClient.millis() - shownSince > 700L) {
                 stage = 1; // the world is there, for good: the light opens on it
-                since = System.currentTimeMillis();
+                since = dev.behemothmoon.client.cinema.CinemaClient.millis();
                 shownSince = 0L;
             } else if (t > GIVE_UP) {
                 stage = -1;
@@ -191,7 +217,7 @@ public final class BehemoonArrival {
             }
             if (t > GIVE_UP || mc.level == null || !mc.level.dimension().equals(Behemoon.LEVEL)) {
                 stage = 2;
-                since = System.currentTimeMillis();
+                since = dev.behemothmoon.client.cinema.CinemaClient.millis();
             }
         } else if (stage == 2 && t > BARS) {
             stage = -1;

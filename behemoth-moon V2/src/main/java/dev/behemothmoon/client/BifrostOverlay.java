@@ -37,9 +37,9 @@ public final class BifrostOverlay {
             BehemoonArrival.landed(); // landed on Behemoon (v2.10.0): the title, the fireflies
             return;
         }
-        if (newMode == 3) {
+        if (newMode == 3 || newMode == 4) {
             mode = -1; // set down above the Vale: the film of the arrival takes over the light (v2.11.0)
-            BehemoonArrival.begin();
+            BehemoonArrival.begin(newMode == 4); // 4: the very first time (v2.38.0)
             return;
         }
         mode = newMode;

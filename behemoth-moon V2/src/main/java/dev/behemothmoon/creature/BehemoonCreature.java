@@ -952,6 +952,15 @@ public class BehemoonCreature extends PathfinderMob {
         entityData.set(CLIP_LOOP, loop);
     }
 
+    /** v2.38.0 - an actor of a film, which lives on one screen only (client): it plays this clip from now. */
+    public void act(String clip, boolean loop) {
+        if (level().isClientSide && species().clips.containsKey(clip)) {
+            entityData.set(CLIP, clip);
+            entityData.set(CLIP_START, (int) level().getGameTime());
+            entityData.set(CLIP_LOOP, loop);
+        }
+    }
+
     /** Test command: plays this clip and keeps it (looping) until released. */
     public boolean hold(String clip) {
         if (clip == null || clip.isEmpty()) {

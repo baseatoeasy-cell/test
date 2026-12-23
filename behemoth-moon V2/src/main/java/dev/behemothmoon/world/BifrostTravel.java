@@ -216,6 +216,7 @@ public final class BifrostTravel {
             player.displayClientMessage(Component.translatable("behemothmoon.bifrost.need_legend").withStyle(s -> s.withColor(0xFF8A6A)), false);
             return;
         }
+        dev.behemothmoon.cinema.Cinema.prepare(level.getServer());
         ASCENTS.put(player.getUUID(), new Ascent(altar, level.dimension()));
         BMNetwork.bifrost(player, 0);
         level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.BEACON_POWER_SELECT, SoundSource.PLAYERS, 2.0F, 0.6F);
@@ -359,10 +360,19 @@ public final class BifrostTravel {
         level.sendParticles(TURQUOISE, player.getX(), player.getY() + 0.1, player.getZ(), 40, 1.2, 0.1, 1.2, 0.0);
         level.sendParticles(ParticleTypes.END_ROD, player.getX(), player.getY() + 0.2, player.getZ(), 16, 0.8, 0.2, 0.8, 0.06);
         if (descent.toMoon) {
-            BMNetwork.bifrost(player, 2); // the title of Behemoon, in the mod's lettering
-            dev.behemothmoon.advancement.ModTriggers.award(player, "behemoon");
-            STEPS.put(player.getUUID(), new Steps(descent.altar, player.server.overworld().getGameTime()));
+            if (dev.behemothmoon.cinema.Cinema.due(player)) {
+                dev.behemothmoon.cinema.Cinema.begin(player, descent.altar); // v2.38.0: the first time, the film; then welcome()
+            } else {
+                BMNetwork.bifrost(player, 2); // the title of Behemoon, in the mod's lettering
+                welcome(player, descent.altar);
+            }
         }
+    }
+
+    /** What the arrival gives, once the traveller has their eyes and hands back: the advancement, and Ascendant at their first steps. */
+    public static void welcome(ServerPlayer player, BlockPos altar) {
+        dev.behemothmoon.advancement.ModTriggers.award(player, "behemoon");
+        STEPS.put(player.getUUID(), new Steps(altar, player.server.overworld().getGameTime()));
     }
 
     /** v2.18.0: who landed on Behemoon and has not yet walked off the altar (for Paliers' Ascendant). */
@@ -507,7 +517,8 @@ public final class BifrostTravel {
         MUST_LEAVE.put(player.getUUID(), server.overworld().getGameTime() + AFTER_ARRIVAL);
         DESCENTS.put(player.getUUID(), new Descent(altar, target.dimension(), toMoon, player.position()));
         ALLOWED_UNTIL.remove(player.getUUID());
-        BMNetwork.bifrost(player, toMoon ? 3 : 1); // 3: the film of the arrival on Behemoon (BehemoonArrival)
+        // 3: the film of the arrival on Behemoon (BehemoonArrival); 4: the same, the very first time (the title comes after the film)
+        BMNetwork.bifrost(player, !toMoon ? 1 : dev.behemothmoon.cinema.Cinema.due(player) ? 4 : 3);
         target.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 2.0F, 0.8F);
     }
 

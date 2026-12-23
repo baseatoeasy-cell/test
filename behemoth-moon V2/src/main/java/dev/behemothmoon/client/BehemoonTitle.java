@@ -31,7 +31,7 @@ public final class BehemoonTitle {
     private static int played;
 
     public static void show() {
-        start = System.currentTimeMillis();
+        start = dev.behemothmoon.client.cinema.CinemaClient.millis();
         played = 0;
     }
 
@@ -51,11 +51,20 @@ public final class BehemoonTitle {
 
     @SubscribeEvent
     public static void onRenderGui(RenderGuiEvent.Post event) {
+        draw(event.getGuiGraphics());
+    }
+
+    public static boolean shown() {
+        return start >= 0L && (dev.behemothmoon.client.cinema.CinemaClient.millis() - start) / 1000.0F < IN + HOLD + OUT;
+    }
+
+    /** (v2.38.0: also drawn by the film's own screen) */
+    public static void draw(GuiGraphics g) {
         if (start < 0L) {
             return;
         }
         Minecraft mc = Minecraft.getInstance();
-        float t = (System.currentTimeMillis() - start) / 1000.0F;
+        float t = (dev.behemothmoon.client.cinema.CinemaClient.millis() - start) / 1000.0F;
         if (t > IN + HOLD + OUT || mc.player == null) {
             start = -1L;
             return;
@@ -72,7 +81,6 @@ public final class BehemoonTitle {
         float alpha = t < IN ? t / IN : t < IN + HOLD ? 1.0F : 1.0F - (t - IN - HOLD) / OUT;
         alpha = Mth.clamp(alpha, 0.0F, 1.0F);
         alpha = alpha * alpha * (3.0F - 2.0F * alpha);
-        GuiGraphics g = event.getGuiGraphics();
         int sw = g.guiWidth();
         int sh = g.guiHeight();
         float grow = 0.94F + 0.06F * Mth.clamp(t / (IN + HOLD), 0.0F, 1.0F);

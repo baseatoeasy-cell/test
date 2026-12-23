@@ -498,7 +498,7 @@
   "behemothmoon.bifrost.no_moon": "The way to Behemoon is closed on this world.",
   "advancements.behemothmoon.behemoon.title": "Carried by the Light",
   "advancements.behemothmoon.behemoon.description": "Reach Behemoon through the light of a Selenian altar",
-  "behemothmoon.chronicles.path.p7": "Then stand still in its beam for three seconds: the light will carry you up to Behemoon and set you down slowly, from high above the Selenian vale, on another altar that waits there to bring you home. No other road leads to the moon.",
+  "behemothmoon.chronicles.path.p7": "Then stand still in its beam for three seconds: the light will carry you up to Behemoon and set you down slowly, from high above the Selenian vale, on another altar that waits there to bring you home. No other road leads to the moon. The first time, look: the moon shows itself to you before you take a step.",
   "behemothmoon.bifrost.blocked": "☾ The sky of Behemoon does not open this way: only the light of an altar leads there, and back.",
   "behemothmoon.bifrost.arrived_subtitle": "The moon of war",
   "block.behemothmoon.selenian_grass_block": "Selenian Grass Block",
@@ -4088,5 +4088,9 @@
   "jei.behemothmoon.info.thalven_spawn_egg.4": "Three geodes fall on marks that no longer move once drawn (0.85 s). The moon's aegis stops everything that comes from the front for 1 s: go round him. From 60%, the crescent leaves at head height (crouch) and comes back along the ground (jump).",
   "jei.behemothmoon.info.thalven_spawn_egg.5": "At 30%: five lances in a fan, the charge, and the double wave. It sweeps the whole hall; his free hand shows you the way out: stand between the two golden lines, first on his left, then on his right.",
   "jei.behemothmoon.info.thalven_spawn_egg.6": "Beaten, he is freed: the traveller he was gets up and stays there. Right-click: he gives his Astrolabe once to each of those who faced him, then he talks. 1,000 HP with 33% of every blow lost, 24 armour, 92 damage at base. Loot: 24 to 32 crescent crystals, 6 to 10 heliorite, 8 to 12 Behemoth ingots, lunar silver, selenite, a Crescent Geode (sometimes two), one time in four his Claw, 2,200 to 2,600 XP. No other hostile creature enters his hall or his stair. Until he is freed, the Lord of the Legions does not show himself.",
-  "jei.behemothmoon.info.veille_de_thalven.2": "Once he is freed, it goes out for good."
+  "jei.behemothmoon.info.veille_de_thalven.2": "Once he is freed, it goes out for good.",
+  "behemothmoon.cinema.skip": "Hold [Space] to skip",
+  "behemothmoon.cinema.need_moon": "The film can only be seen again on Behemoon.",
+  "behemothmoon.cinema.forgotten": "The film will play on your next arrival on Behemoon.",
+  "behemothmoon.cinema.scouting": "The places of the film are being looked for again (a minute or two)."
 }

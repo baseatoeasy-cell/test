@@ -7859,5 +7859,77 @@
         "name": "behemothmoon:korvath/folie"
       }
     ]
+  },
+  "cinema.voyage": {
+    "sounds": [
+      {
+        "name": "behemothmoon:cinema/voyage",
+        "stream": true
+      }
+    ]
+  },
+  "cinema.ciel": {
+    "sounds": [
+      {
+        "name": "behemothmoon:cinema/ciel",
+        "stream": true
+      }
+    ]
+  },
+  "cinema.air_val": {
+    "sounds": [
+      {
+        "name": "behemothmoon:cinema/air_val",
+        "stream": true
+      }
+    ]
+  },
+  "cinema.air_mer": {
+    "sounds": [
+      {
+        "name": "behemothmoon:cinema/air_mer",
+        "stream": true
+      }
+    ]
+  },
+  "cinema.air_fond": {
+    "sounds": [
+      {
+        "name": "behemothmoon:cinema/air_fond",
+        "stream": true
+      }
+    ]
+  },
+  "cinema.air_grotte": {
+    "sounds": [
+      {
+        "name": "behemothmoon:cinema/air_grotte",
+        "stream": true
+      }
+    ]
+  },
+  "cinema.air_cendre": {
+    "sounds": [
+      {
+        "name": "behemothmoon:cinema/air_cendre",
+        "stream": true
+      }
+    ]
+  },
+  "cinema.air_rivage": {
+    "sounds": [
+      {
+        "name": "behemothmoon:cinema/air_rivage",
+        "stream": true
+      }
+    ]
+  },
+  "cinema.air_nuit": {
+    "sounds": [
+      {
+        "name": "behemothmoon:cinema/air_nuit",
+        "stream": true
+      }
+    ]
   }
 }
