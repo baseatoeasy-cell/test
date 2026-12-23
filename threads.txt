@@ -1,0 +1,32 @@
+"Render thread" #1 prio=5 os_prio=0 cpu=214570.22ms elapsed=719.37s tid=0x00007efee402db60 nid=0x1220 runnable  [0x00007efee8b12000]
+   java.lang.Thread.State: RUNNABLE
+	at net.irisshaders.iris.vertices.BufferBuilderPolygonView.u(oculus@1.8.0/BufferBuilderPolygonView.java:37)
+	at com.mojang.blaze3d.vertex.BufferBuilder.fillExtendedData(minecraft@1.20.1/BufferBuilder.java:1214)
+	at com.mojang.blaze3d.vertex.BufferBuilder.handler$zik000$iris$beforeNext(minecraft@1.20.1/BufferBuilder.java:1198)
+	at com.mojang.blaze3d.vertex.BufferBuilder.m_5752_(minecraft@1.20.1/BufferBuilder.java)
+	at com.mojang.blaze3d.vertex.VertexConsumer.m_5954_(minecraft@1.20.1/VertexConsumer.java:39)
+	at com.mojang.blaze3d.vertex.BufferBuilder.m_5954_(minecraft@1.20.1/BufferBuilder.java:333)
+	at dev.behemothmoon.client.glb.GlbCreatureRenderer.triangles(behemothmoon@2.39.0/GlbCreatureRenderer.java:392)
+	at dev.behemothmoon.client.glb.GlbCreatureRenderer.draw(behemothmoon@2.39.0/GlbCreatureRenderer.java:336)
+	at dev.behemothmoon.client.glb.GlbCreatureRenderer.render(behemothmoon@2.39.0/GlbCreatureRenderer.java:210)
+	at dev.behemothmoon.client.glb.GlbCreatureRenderer.m_7392_(behemothmoon@2.39.0/GlbCreatureRenderer.java:29)
+	at net.minecraft.client.renderer.entity.EntityRenderDispatcher.m_114384_(minecraft@1.20.1/EntityRenderDispatcher.java:140)
+	at net.minecraft.client.renderer.LevelRenderer.m_109517_(minecraft@1.20.1/LevelRenderer.java:1440)
+	at net.minecraft.client.renderer.LevelRenderer.invokeRenderEntity(minecraft@1.20.1/LevelRenderer.java)
+--
+"Server thread" #49 prio=5 os_prio=0 cpu=42123.22ms elapsed=691.38s tid=0x00007efd6d54ce90 nid=0x1287 runnable  [0x00007efe62adf000]
+   java.lang.Thread.State: RUNNABLE
+	at java.lang.Thread.yield(java.base@17.0.21.1/Native Method)
+	at net.minecraft.util.thread.BlockableEventLoop.m_5667_(minecraft@1.20.1/BlockableEventLoop.java:150)
+	at net.minecraft.util.thread.BlockableEventLoop.m_18701_(minecraft@1.20.1/BlockableEventLoop.java:141)
+	at dev.behemothmoon.client.CinemaFilm.onServerTick(behemothmoon@2.39.0/CinemaFilm.java:279)
+	at dev.behemothmoon.client.__CinemaFilm_onServerTick_ServerTickEvent.invoke(behemothmoon@2.39.0/.dynamic)
+	at net.minecraftforge.eventbus.ASMEventHandler.invoke(net.minecraftforge.eventbus/ASMEventHandler.java:73)
+	at net.minecraftforge.eventbus.EventBus$$Lambda$4957/0x00007efe68c619b0.invoke(net.minecraftforge.eventbus/Unknown Source)
+	at net.minecraftforge.eventbus.EventBus.post(net.minecraftforge.eventbus/EventBus.java:315)
+	at net.minecraftforge.eventbus.EventBus.post(net.minecraftforge.eventbus/EventBus.java:296)
+	at net.minecraftforge.event.ForgeEventFactory.onPreServerTick(forge@47.4.0/ForgeEventFactory.java:970)
+	at net.minecraft.server.MinecraftServer.m_5705_(minecraft@1.20.1/MinecraftServer.java:812)
+	at net.minecraft.client.server.IntegratedServer.m_5705_(minecraft@1.20.1/IntegratedServer.java:89)
+	at net.minecraft.server.MinecraftServer.m_130011_(minecraft@1.20.1/MinecraftServer.java:661)
+ 21:31:05 up 18 min,  0 user,  load average: 5.84, 5.45, 3.46
