@@ -328,7 +328,8 @@ public final class Audience {
                 return x;
             }
         }
-        return w.getServer().getPlayerList().getPlayer(qui) instanceof ServerPlayer x && x.level() == w ? x : null;
+        ServerPlayer x = w.getServer().getPlayerList().getPlayer(qui);
+        return x != null && x.level() == w ? x : null;
     }
 
     /** What he said, for the trial. */

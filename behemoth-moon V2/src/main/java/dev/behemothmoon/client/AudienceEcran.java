@@ -176,7 +176,7 @@ public final class AudienceEcran extends Screen {
             return;
         }
         Vec3 d = v.subtract(p.getEyePosition(1.0F));
-        float yaw = (float) Math.toDegrees(Mth.atan2(d.z, d.x)) - 90, pitch = (float) -Math.toDegrees(Math.atan2(d.y, d.horizontalDistance())) + 5;
+        float yaw = (float) Math.toDegrees(Mth.atan2(d.z, d.x)) - 90, pitch = (float) -Math.toDegrees(Math.atan2(d.y, d.horizontalDistance())) + 9; // (his face above the words)
         float k = 1 - (float) Math.exp(-dt * 3.2F);
         p.setYRot(p.getYRot() + Mth.wrapDegrees(yaw - p.getYRot()) * k);
         p.setXRot(Mth.clamp(p.getXRot() + (pitch - p.getXRot()) * k, -88, 88));

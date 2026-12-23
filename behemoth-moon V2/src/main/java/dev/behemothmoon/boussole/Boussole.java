@@ -84,8 +84,8 @@ public final class Boussole extends Item {
 
         @Override
         public CompoundTag save(CompoundTag t) {
-            t.put("La", new LongArrayTag(la));
-            t.put("Vides", new LongArrayTag(vides));
+            t.put("La", new LongArrayTag(new ArrayList<>(la)));
+            t.put("Vides", new LongArrayTag(new ArrayList<>(vides)));
             return t;
         }
 

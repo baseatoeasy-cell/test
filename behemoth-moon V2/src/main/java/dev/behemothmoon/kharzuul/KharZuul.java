@@ -404,13 +404,6 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         return !(e instanceof PartieDeTrone) && super.canCollideWith(e);
     }
 
-    @Override
-    public AABB getBoundingBoxForCulling() {
-        AABB b = super.getBoundingBoxForCulling();
-        Vec3 s = trone() == 0 ? null : siege();
-        return s == null ? b : b.minmax(new AABB(s.x - 7, s.y, s.z - 7, s.x + 7, s.y + 11, s.z + 7));
-    }
-
     /** Client: where his face is, for whoever speaks to him. */
     public Vec3 visage() {
         float t = clipLoops() ? 0 : ((int) level().getGameTime() - clipStart()) / 20.0F;
@@ -2472,7 +2465,9 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
     @Override
     public AABB getBoundingBoxForCulling() {
         AABB b = super.getBoundingBoxForCulling();
-        return clipLoops() ? b.inflate(4) : b.inflate(variant() == 0 ? 14 : 54);
+        AABB b = clipLoops() ? b.inflate(4) : b.inflate(variant() == 0 ? 14 : 54);
+        Vec3 s = trone() == 0 ? null : siege();
+        return s == null ? b : b.minmax(new AABB(s.x - 7, s.y, s.z - 7, s.x + 7, s.y + 11, s.z + 7));
     }
 
     @Override
