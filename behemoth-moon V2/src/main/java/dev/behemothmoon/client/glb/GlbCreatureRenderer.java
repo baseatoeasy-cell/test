@@ -216,6 +216,7 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
         cendre = (entity.state() & dev.behemothmoon.kharzuul.KharZuul.CENDRE) != 0;
         lueur = dev.behemothmoon.client.fx.TroneFx.lueur(entity);
         coupe = dev.behemothmoon.client.fx.AdieuFx.coupe(entity, partialTick);
+        dev.behemothmoon.client.fx.KharZuulAura.prendre(entity, model, pose, poseStack.last().pose(), coupe);
         draw(model, pose, poseStack, buffers, light, overlay, hidden);
         cendre = false;
         lueur = 1.0F;
@@ -233,6 +234,7 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
         if (species.behavior.has("trails") && entity.deathTime == 0) {
             dev.behemothmoon.client.fx.LightPart.trails(species.behavior.getAsJsonObject("trails"), species, clip, st.phase, poseStack, buffers);
         }
+        dev.behemothmoon.client.fx.KharZuulAura.fini();
         // v2.33.0 - the royal guards' jade trails, in the model's own frame
         if (species.behavior.has("jfx") && entity.deathTime == 0) {
             JadeFx.draw(species.behavior.getAsJsonObject("jfx"), clip, st.phase, poseStack, buffers);
@@ -284,6 +286,7 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
             var at = o.getAsJsonArray("at");
             ps.translate(at.get(0).getAsDouble(), at.get(1).getAsDouble(), at.get(2).getAsDouble());
         }
+        dev.behemothmoon.client.fx.KharZuulAura.avec(model, p, ps.last().pose());
         draw(model, p, ps, buffers, light, overlay);
         ps.popPose();
     }

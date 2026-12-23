@@ -37,7 +37,7 @@ public final class AdieuFx {
             return -1.0E9F;
         }
         Vec3 d = k.porte().subtract(k.getPosition(partial));
-        Vec3 f = Vec3.directionFromRotation(0, k.yBodyRot);
+        Vec3 f = Vec3.directionFromRotation(0, k.adieuCap());
         return (float) (d.x * f.x + d.z * f.z);
     }
 
@@ -80,7 +80,7 @@ public final class AdieuFx {
         sort(k, ps, buffers, partial, t - (float) KharZuul.SORT);
         float a = Mth.lerp(ouvre, boule * (1 - 0.35F * va), L) * Math.max(0.012F, fermeL), b = Mth.lerp(ouvre, boule * (1 - 0.35F * va), H) * Math.max(0.012F, fermeH), ep = Mth.lerp(doux((t - OUVRE - 0.5F) / 0.9F), boule, 0.05F);
         if (ouvre > 0.9F && fermeL > 0.5F) {
-            Vec3 f = Vec3.directionFromRotation(0, k.yBodyRot), x = new Vec3(f.z, 0, -f.x);
+            Vec3 f = Vec3.directionFromRotation(0, k.adieuCap()), x = new Vec3(f.z, 0, -f.x);
             for (int i = 0; i < 2; i++) {
                 int g = (int) (t * 10) * 5 + i;
                 if (KharZuulFx.alea(g, 61) < 0.40F) {
@@ -92,7 +92,7 @@ public final class AdieuFx {
         }
         ps.pushPose();
         ps.translate(c.x, c.y, c.z);
-        ps.mulPose(Axis.YP.rotationDegrees(-k.yBodyRot));
+        ps.mulPose(Axis.YP.rotationDegrees(-k.adieuCap()));
         noir(ps, buffers, a, b, Math.min(ep, Math.max(a, 0.05F)));
         float bat = 0.85F + 0.15F * Mth.sin(t * 5.2F) + 0.35F * Mth.clamp(1 - Math.abs(t - OUVRE - 1.7F) / 0.35F, 0, 1);
         // the rim, on both sides
@@ -119,7 +119,7 @@ public final class AdieuFx {
         ps.popPose();
         // the light it draws from everything around
         if (ouvre > 0.3F && fermeL > 0.05F) {
-            Vec3 f = Vec3.directionFromRotation(0, k.yBodyRot), x = new Vec3(f.z, 0, -f.x), vue = KharZuulFx.oeil(k, partial);
+            Vec3 f = Vec3.directionFromRotation(0, k.adieuCap()), x = new Vec3(f.z, 0, -f.x), vue = KharZuulFx.oeil(k, partial);
             VertexConsumer vif = buffers.getBuffer(RenderType.energySwirl(PLAIN, 0, 0));
             for (int i = 0; i < 40; i++) {
                 float per = 1.1F + 1.3F * KharZuulFx.alea(i, 41), v = t / per + KharZuulFx.alea(i, 42);
@@ -185,7 +185,7 @@ public final class AdieuFx {
         if (q == null) {
             return new Vec3(0, 12, 0);
         }
-        return k.fxWorld(q, k.yBodyRot)[0].subtract(k.position());
+        return k.fxWorld(q, k.adieuCap())[0].subtract(k.position());
     }
 
     private static Vec3 au(int g, int graine) {

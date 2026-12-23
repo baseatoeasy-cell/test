@@ -12,7 +12,11 @@
         "UV0",
         "UV2"
     ],
-    "samplers": [],
+    "samplers": [
+        {
+            "name": "Sampler0"
+        }
+    ],
     "uniforms": [
         {
             "name": "ModelViewMat",

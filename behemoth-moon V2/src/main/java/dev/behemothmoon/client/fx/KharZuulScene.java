@@ -66,6 +66,8 @@ public final class KharZuulScene {
             try {
                 e.registerShader(new ShaderInstance(e.getResourceProvider(), BehemothMoon.id("khar_feu"), DefaultVertexFormat.POSITION_COLOR_TEX_LIGHTMAP), s -> feu = s);
                 e.registerShader(new ShaderInstance(e.getResourceProvider(), BehemothMoon.id("khar_ciel"), DefaultVertexFormat.POSITION), s -> ciel = s);
+                e.registerShader(new ShaderInstance(e.getResourceProvider(), BehemothMoon.id("khar_aura"), DefaultVertexFormat.POSITION), s -> KharZuulAura.aura = s);
+                e.registerShader(new ShaderInstance(e.getResourceProvider(), BehemothMoon.id("khar_masque"), DefaultVertexFormat.POSITION), s -> KharZuulAura.masque = s);
             } catch (java.io.IOException x) {
                 BehemothMoon.LOGGER.warn("[Behemoon] Khar'Zuul's light could not be loaded: {}", x.toString());
             }
@@ -441,7 +443,7 @@ public final class KharZuulScene {
             panneau(c, rayon, rayon, 1, r, g, bl, a, LUEUR, 0, couvre);
         }
 
-        /** A tongue of fire standing at a point; big pixels, eight to a block or fewer when it is large. */
+        /** A tongue of fire standing at a point. */
         void flamme(Vec3 pied, double w, double h, float a, int genre, int graine) {
             if (h < 0.05 || a < 0.01F) {
                 return;
@@ -618,14 +620,29 @@ public final class KharZuulScene {
         }
         RenderSystem.depthMask(false);
         penombre(e, f);
-        BufferBuilder b = Tesselator.getInstance().getBuilder();
-        b.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR_TEX_LIGHTMAP);
         // (four minutes, then again: everything in the shader comes back to the same place by then)
         float t = ((mc.level.getGameTime() % 4800L) + p) / 20.0F;
-        // (the way the camera is turned is put in the model view matrix below, once: what the game leaves there differs from a stage to another)
-        Pinceau g = new Pinceau(b, new Matrix4f(), e.getCamera(), t);
         long now = mc.level.getGameTime();
-        try {
+        Vec3 oeil = e.getCamera().getPosition();
+        Matrix4f vue = new Matrix4f(e.getPoseStack().last().pose());
+        // those who burn, and their shapes on this image
+        List<KharZuulAura.Feu> l = new ArrayList<>();
+        for (KharZuul k : ROIS) {
+            if (!k.isRemoved() && !k.isInvisible() && k.deathTime == 0) {
+                float s = k.variant() == 2 ? 1.92F : 1.0F;
+                l.add(new KharZuulAura.Feu(k, pied(k, p).add(0, 4.4 * s, 0), s, k.auraVue(), k.variant() == 2 ? 0.16F : 0.30F, true));
+            }
+        }
+        for (Ombre o : OMBRES) {
+            if (!o.isRemoved()) {
+                boolean grand = o.reflet();
+                float s = grand ? 1.9F : 0.52F;
+                l.add(new KharZuulAura.Feu(o, o.getPosition(p).add(0, 4.4 * s, 0), s, grand ? 0.85F : 0.75F, 0.30F, false));
+            }
+        }
+        l = KharZuulAura.formes(l);
+        // behind him and under him, then his fire, then what he throws
+        peindre(e, t, vue, g -> {
             for (KharZuul k : ROIS) {
                 if (!k.isRemoved()) {
                     trou(g, k, p);
@@ -636,6 +653,10 @@ public final class KharZuulScene {
                     sort(g, s, now - s.debut() + p, p);
                 }
             }
+        });
+        KharZuulAura.dessiner(l, vue, oeil, t);
+        RenderSystem.depthMask(false);
+        peindre(e, t, vue, g -> {
             for (KharZuul k : ROIS) {
                 if (!k.isRemoved()) {
                     roi(g, k, p);
@@ -643,9 +664,7 @@ public final class KharZuulScene {
             }
             for (Ombre o : OMBRES) {
                 if (!o.isRemoved()) {
-                    Vec3 c = o.getPosition(p);
-                    boolean grand = o.reflet();
-                    aura(g, c, grand ? 1.9F : 0.52F, grand ? 0.9F : 0.75F, grand ? 26 : 9, o.getId(), 0);
+                    braises(g, o.getPosition(p), o.reflet() ? 1.9F : 0.52F, 0.8F, o.reflet() ? 14 : 5, o.getId());
                 }
             }
             for (Sorts s : SORTS) {
@@ -653,28 +672,43 @@ public final class KharZuulScene {
                     sort(g, s, now - s.debut() + p, p);
                 }
             }
+        });
+        RenderSystem.depthMask(true);
+    }
+
+    /** One buffer, one shader, one call. (The way the camera is turned is put in the model view matrix, once: what the game leaves there differs from a stage to another.) */
+    private static void peindre(RenderLevelStageEvent e, float t, Matrix4f vue, java.util.function.Consumer<Pinceau> quoi) {
+        BufferBuilder b = Tesselator.getInstance().getBuilder();
+        b.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR_TEX_LIGHTMAP);
+        Pinceau g = new Pinceau(b, new Matrix4f(), e.getCamera(), t);
+        BufferBuilder.RenderedBuffer fini;
+        try {
+            quoi.accept(g);
         } finally {
-            BufferBuilder.RenderedBuffer fini = b.end();
-            quads = g.n;
-            RenderSystem.enableBlend();
-            RenderSystem.blendFunc(GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);
-            RenderSystem.enableDepthTest();
-            RenderSystem.disableCull();
-            RenderSystem.setShader(() -> feu);
-            feu.safeGetUniform("Temps").set(t);
-            PoseStack s = RenderSystem.getModelViewStack();
-            s.pushPose();
-            s.setIdentity();
-            s.mulPoseMatrix(e.getPoseStack().last().pose());
-            RenderSystem.applyModelViewMatrix();
-            BufferUploader.drawWithShader(fini);
-            s.popPose();
-            RenderSystem.applyModelViewMatrix();
-            RenderSystem.defaultBlendFunc();
-            RenderSystem.enableCull();
-            RenderSystem.disableBlend();
-            RenderSystem.depthMask(true);
+            fini = b.endOrDiscardIfEmpty();
         }
+        quads += g.n;
+        if (fini == null) {
+            return;
+        }
+        RenderSystem.enableBlend();
+        RenderSystem.blendFunc(GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);
+        RenderSystem.enableDepthTest();
+        RenderSystem.disableCull();
+        RenderSystem.setShader(() -> feu);
+        RenderSystem.setShaderTexture(0, KharZuulAura.bruit());
+        feu.safeGetUniform("Temps").set(t);
+        PoseStack s = RenderSystem.getModelViewStack();
+        s.pushPose();
+        s.setIdentity();
+        s.mulPoseMatrix(vue);
+        RenderSystem.applyModelViewMatrix();
+        BufferUploader.drawWithShader(fini);
+        s.popPose();
+        RenderSystem.applyModelViewMatrix();
+        RenderSystem.defaultBlendFunc();
+        RenderSystem.enableCull();
+        RenderSystem.disableBlend();
     }
 
     /** What lies on the ground is drawn first. */
@@ -684,54 +718,25 @@ public final class KharZuulScene {
 
     // ------------------------------------------------------------------ him
 
-    /** How wide his body is at a height (blocks, first life). */
-    private static float large(float y) {
-        return y < 1 ? 1.25F : y < 3.4F ? 1.45F : y < 4.6F ? 1.5F : y < 6.4F ? 2.15F : y < 7.3F ? 1.25F : 0.6F;
-    }
-
-    /** Fire that climbs along his back and leaves over his shoulders: behind him, so that his gestures are never hidden. */
-    static void aura(Pinceau g, Vec3 o, float s, float a, int n, int graine, float noir) {
-        if (a < 0.02F) {
-            return;
-        }
-        Vec3 v = o.subtract(g.oeil).multiply(1, 0, 1);
-        double l = v.length();
-        v = l < 0.01 ? new Vec3(0, 0, 1) : v.scale(1 / l);
-        Vec3 r = new Vec3(-v.z, 0, v.x);
-        float f = Math.min(1.25F, a), t = g.t;
-        g.lueur(o.add(v.scale(1.2 * s)).add(0, 4.4 * s, 0), 7.4 * s * (0.8 + 0.25 * f), 0.86F, 0.10F, 0.03F, 0.42F * f, 0.55F);
+    /** Embers that leave him and turn as they rise, all round him. (His fire: KharZuulAura.) */
+    static void braises(Pinceau g, Vec3 o, float s, float f, int n, int graine) {
         for (int i = 0; i < n; i++) {
-            float periode = 0.95F + 0.7F * alea(i + graine, 1), x = t / periode + alea(i + graine, 2), u = x % 1.0F;
-            int tour = i + 131 * (int) x;
-            float y = 7.0F * alea(tour, 4), cote = alea(tour, 3) * 2 - 1, vie = (float) Math.pow(Mth.sin(Mth.PI * Math.min(1, u * 1.08F)), 0.7);
-            // more on the edges than in the middle, where nobody would see it
-            cote = Math.signum(cote) * (float) Math.pow(Math.abs(cote), 0.55);
-            double large = large(y) * s * (1.05 + 0.15 * alea(tour, 5));
-            Vec3 p = o.add(r.scale(cote * large)).add(v.scale((0.5 + 0.6 * alea(tour, 6)) * s)).add(0, (y - 0.5 + 0.9 * u) * s, 0);
-            double h = (2.1 + 2.6 * alea(tour, 7)) * s * vie * (0.75 + 0.45 * f);
-            boolean noire = alea(i, 8) < noir;
-            g.flamme(p, h * (0.30 + 0.12 * alea(tour, 9)), h, Math.min(1, f * 1.4F) * Math.min(1, vie * 1.6F), noire ? NOIRE : FLAMME, tour);
-        }
-        // a few small ones at his feet and on his shoulders, on this side
-        for (int i = 0; i < n / 4; i++) {
-            float periode = 0.8F + 0.5F * alea(i + graine, 11), x = t / periode + alea(i + graine, 12), u = x % 1.0F;
-            int tour = i + 97 * (int) x;
-            boolean pied = i % 3 != 0;
-            float an = Mth.TWO_PI * alea(tour, 13);
-            Vec3 p = o.add(Math.cos(an) * (pied ? 1.7 : 1.9) * s, (pied ? 0.02 : 5.9) * s, Math.sin(an) * (pied ? 1.7 : 0.9) * s);
-            double h = (pied ? 1.0 : 1.3) * s * Mth.sin(Mth.PI * u) * (0.6 + 0.6 * alea(tour, 14));
-            g.flamme(p, h * 0.42, h, f * 0.9F, FLAMME, tour + 11);
-        }
-        // embers
-        for (int i = 0; i < n / 2; i++) {
-            float periode = 1.3F + 1.2F * alea(i + graine, 21), x = t / periode + alea(i + graine, 22), u = x % 1.0F;
+            float periode = 1.3F + 1.2F * alea(i + graine, 21), x = g.t / periode + alea(i + graine, 22), u = x % 1.0F;
             int tour = i + 61 * (int) x;
             float an = Mth.TWO_PI * alea(tour, 23) + 1.4F * u;
             double d = (1.8 + 1.6 * alea(tour, 24) + 0.8 * u) * s;
             Vec3 p = o.add(Math.cos(an) * d, (0.6 + 6.5 * alea(tour, 25) + 4.2 * u) * s, Math.sin(an) * d);
-            double c = (0.05 + 0.06 * alea(tour, 26)) * Math.sqrt(s) * (1 - u * 0.7);
-            g.panneau(p, c, c, 1, 1.0F, u < 0.4F ? 0.62F : 0.26F, u < 0.4F ? 0.16F : 0.04F, f * Math.min(1, 6 * (1 - u)), BRAISE, 0, 0);
+            double c = (0.07 + 0.08 * alea(tour, 26)) * Math.sqrt(s) * (1 - u * 0.7);
+            g.ruban(p.subtract(0, c * 2.4, 0), p.add(0, c * 2.4, 0), c, c, -1, 1, 1.0F, u < 0.4F ? 0.62F : 0.26F, u < 0.4F ? 0.16F : 0.04F, Math.min(1, f) * Math.min(1, 6 * (1 - u)), BRAISE, 0, 0);
         }
+    }
+
+    /** Under his heart, wherever his gesture takes him (he leaps, he flies, he falls). */
+    private static Vec3 pied(KharZuul k, float partial) {
+        float c = depuis(k, partial), s = k.variant() == 2 ? 1.92F : 1.0F;
+        Vec3 o = k.getPosition(partial), coeur = main(k, "@coeur", k.clipLoops() ? 0 : c, partial);
+        double monte = coeur == null ? 0 : Math.max(0, coeur.y - o.y - 5.54 * s - 0.7);
+        return coeur == null ? o : new Vec3(Mth.lerp(0.7, o.x, coeur.x), o.y + monte, Mth.lerp(0.7, o.z, coeur.z));
     }
 
     private static Vec3 main(KharZuul k, String piste, float c, float partial) {
@@ -769,11 +774,9 @@ public final class KharZuulScene {
         if (clip.equals("chute") || clip.startsWith("renaissance")) {
             KharZuulTransformation.dessiner(g, k, clip, c, partial);
         }
-        Vec3 coeur = main(k, "@coeur", k.clipLoops() ? 0 : c, partial);
-        double monte = coeur == null ? 0 : Math.max(0, coeur.y - o.y - 5.54 * s - 0.7);
-        Vec3 pied = coeur == null ? o : new Vec3(Mth.lerp(0.7, o.x, coeur.x), o.y + monte, Mth.lerp(0.7, o.z, coeur.z));
+        Vec3 pied = pied(k, partial);
         float a = k.auraVue();
-        aura(g, pied, s, a, (int) (Math.min(1.3F, a) * (k.variant() == 2 ? 46 : 44)), 0, k.variant() == 2 ? 0.16F : 0.30F);
+        braises(g, pied, s, a, (int) (Math.min(1.3F, a) * 26), 0);
         switch (clip) {
             case "boules", "vol_jette", "eclairs", "vol_leve", "foudre", "meteorites" -> mains(g, k, clip, c, s, partial);
             case "vol_balaie", "rayon" -> rayon(g, k, clip, c, s, partial);

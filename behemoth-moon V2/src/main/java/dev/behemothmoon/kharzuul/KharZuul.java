@@ -76,6 +76,8 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
     /** Where his ray strikes: the light is drawn from it. */
     private static final EntityDataAccessor<org.joml.Vector3f> VISEE = SynchedEntityData.defineId(KharZuul.class, EntityDataSerializers.VECTOR3);
     /** His throne: where it stands, the way it looks, its state (0 none, 1 whole, 2 breaking, 3 coming back) and since when. */
+    /** The way he faces once he is beaten: his door is behind him, and it stays where it opened. */
+    private static final EntityDataAccessor<Float> ADIEU_CAP = SynchedEntityData.defineId(KharZuul.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<java.util.Optional<BlockPos>> SIEGE = SynchedEntityData.defineId(KharZuul.class, EntityDataSerializers.OPTIONAL_BLOCK_POS);
     private static final EntityDataAccessor<Float> SIEGE_CAP = SynchedEntityData.defineId(KharZuul.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Integer> TRONE = SynchedEntityData.defineId(KharZuul.class, EntityDataSerializers.INT);
@@ -193,6 +195,7 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         entityData.define(AURA, 0);
         entityData.define(TROU, 0);
         entityData.define(VISEE, new org.joml.Vector3f());
+        entityData.define(ADIEU_CAP, 0.0F);
         entityData.define(SIEGE, java.util.Optional.empty());
         entityData.define(SIEGE_CAP, 0.0F);
         entityData.define(TRONE, 0);
@@ -629,6 +632,9 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
                 lerpSteps = 0;
             }
             if (adieu()) {
+                // (the game would turn him towards wherever he walks, and his door with him)
+                setYRot(adieuCap());
+                yRotO = yBodyRot = yBodyRotO = yHeadRot = yHeadRotO = getYRot();
                 Vec3 a = auDepart(adieuDepuis(0)), b = auDepart(adieuDepuis(1));
                 setPos(b.x, b.y, b.z);
                 xo = xOld = a.x;
@@ -3356,14 +3362,18 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         return new Vec3(entityData.get(VISEE));
     }
 
+    public float adieuCap() {
+        return entityData.get(ADIEU_CAP);
+    }
+
     /** The middle of the door's threshold. */
     public Vec3 porte() {
-        return adieuOu().subtract(Vec3.directionFromRotation(0, yBodyRot).scale(PORTE));
+        return adieuOu().subtract(Vec3.directionFromRotation(0, adieuCap()).scale(PORTE));
     }
 
     private Vec3 auDepart(double t) {
         float[] q = species().rootAt(ADIEU, (float) Mth.clamp(t, 0, species().duration(ADIEU)));
-        double r = Math.toRadians(yBodyRot), c = Math.cos(r), n = Math.sin(r);
+        double r = Math.toRadians(adieuCap()), c = Math.cos(r), n = Math.sin(r);
         return q == null ? adieuOu() : adieuOu().add(q[0] * c - q[2] * n, 0, q[0] * n + q[2] * c);
     }
 
@@ -3398,6 +3408,7 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         entityData.set(TROU, 36);
         entityData.set(RYTHME, 1.0F);
         entityData.set(VISEE, ici.toVector3f());
+        entityData.set(ADIEU_CAP, cap);
         setPos(ici.x, ici.y, ici.z);
         setYRot(cap);
         yBodyRot = cap;
@@ -3425,7 +3436,9 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         double t = adieuDepuis(0), av = t - 0.05;
         Vec3 q = auDepart(t);
         setPos(q.x, q.y, q.z);
-        setYRot(cap = yBodyRot);
+        cap = adieuCap();
+        setYRot(cap);
+        yBodyRot = cap;
         yHeadRot = cap;
         Vec3 f = Vec3.directionFromRotation(0, cap), porte = porte();
         if (passe(av, t, 0.10)) {
