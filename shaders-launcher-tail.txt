@@ -1,0 +1,200 @@
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.Launcher.run(Launcher.java:108)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.Launcher.main(Launcher.java:78)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23)
+	at cpw.mods.bootstraplauncher@1.1.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:141)
+[18:55:10] [Render thread] [WARN] java.lang.RuntimeException: Unknown variable: endFlashIntensity
+	at TRANSFORMER/oculus@1.8.0/kroppeb.stareval.resolver.ExpressionResolver.resolveExpressionInternal(ExpressionResolver.java:220)
+	at TRANSFORMER/oculus@1.8.0/kroppeb.stareval.resolver.ExpressionResolver.resolveCallExpressionInternal(ExpressionResolver.java:81)
+	at TRANSFORMER/oculus@1.8.0/kroppeb.stareval.resolver.ExpressionResolver.resolveCallExpression(ExpressionResolver.java:111)
+	at TRANSFORMER/oculus@1.8.0/kroppeb.stareval.resolver.ExpressionResolver.resolveExpressionInternal(ExpressionResolver.java:194)
+	at TRANSFORMER/oculus@1.8.0/kroppeb.stareval.resolver.ExpressionResolver.resolveCallExpressionInternal(ExpressionResolver.java:81)
+	at TRANSFORMER/oculus@1.8.0/kroppeb.stareval.resolver.ExpressionResolver.resolveCallExpression(ExpressionResolver.java:111)
+	at TRANSFORMER/oculus@1.8.0/kroppeb.stareval.resolver.ExpressionResolver.resolveExpressionInternal(ExpressionResolver.java:191)
+	at TRANSFORMER/oculus@1.8.0/kroppeb.stareval.resolver.ExpressionResolver.resolveExpression(ExpressionResolver.java:50)
+	at TRANSFORMER/oculus@1.8.0/net.irisshaders.iris.uniforms.custom.CustomUniforms.<init>(CustomUniforms.java:62)
+	at TRANSFORMER/oculus@1.8.0/net.irisshaders.iris.uniforms.custom.CustomUniforms$Builder.build(CustomUniforms.java:334)
+	at TRANSFORMER/oculus@1.8.0/net.irisshaders.iris.uniforms.custom.CustomUniforms$Builder.build(CustomUniforms.java:345)
+	at TRANSFORMER/oculus@1.8.0/net.irisshaders.iris.pipeline.IrisRenderingPipeline.<init>(IrisRenderingPipeline.java:263)
+	at TRANSFORMER/oculus@1.8.0/net.irisshaders.iris.Iris.createPipeline(Iris.java:623)
+	at TRANSFORMER/oculus@1.8.0/net.irisshaders.iris.pipeline.PipelineManager.preparePipeline(PipelineManager.java:33)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.Minecraft.handler$zgh000$iris$resetPipeline(Minecraft.java:2964)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.Minecraft.m_91324_(Minecraft.java)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.Minecraft.m_91156_(Minecraft.java:2078)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.multiplayer.ClientPacketListener.m_7992_(ClientPacketListener.java:1039)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.network.protocol.game.ClientboundRespawnPacket.m_5797_(ClientboundRespawnPacket.java:78)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.network.protocol.game.ClientboundRespawnPacket.m_5797_(ClientboundRespawnPacket.java:16)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.network.protocol.PacketUtils.m_263899_(PacketUtils.java:22)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.util.thread.BlockableEventLoop.m_6367_(BlockableEventLoop.java:156)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.util.thread.ReentrantBlockableEventLoop.m_6367_(ReentrantBlockableEventLoop.java:23)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.util.thread.BlockableEventLoop.m_7245_(BlockableEventLoop.java:130)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.util.thread.BlockableEventLoop.m_18699_(BlockableEventLoop.java:115)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.Minecraft.m_91383_(Minecraft.java:1106)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.Minecraft.m_91374_(Minecraft.java:718)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.main.Main.main(Main.java:218)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at MC-BOOTSTRAP/fmlloader@1.20.1-47.4.0/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111)
+	at MC-BOOTSTRAP/fmlloader@1.20.1-47.4.0/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99)
+	at MC-BOOTSTRAP/fmlloader@1.20.1-47.4.0/net.minecraftforge.fml.loading.targets.CommonClientLaunchHandler.lambda$makeService$0(CommonClientLaunchHandler.java:25)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.Launcher.run(Launcher.java:108)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.Launcher.main(Launcher.java:78)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23)
+	at cpw.mods.bootstraplauncher@1.1.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:141)
+[18:55:10] [Render thread] [WARN] The following uniforms won't work, either because they are broken, or reference a broken uniform: 
+endFlashFactor1, endFlashIntensityM
+[18:55:10] [Server thread] [WARN] Can't keep up! Is the server overloaded? Running 4281ms or 85 ticks behind
+[18:55:15] [Render thread] [WARN] Error while parsing the block ID map entry for "block.10104":
+[18:55:15] [Render thread] [WARN] - The block minecraft:stone_slab has no property with the name variant, ignoring!
+[18:55:15] [Render thread] [INFO] Stopping worker threads
+[18:55:15] [Render thread] [INFO] Started 1 worker threads
+[18:55:15] [Render thread] [INFO] Stopping worker threads
+[18:55:15] [Render thread] [INFO] Started 1 worker threads
+[18:55:15] [Render thread] [INFO] Loaded 73 advancements
+[18:55:15] [Render thread] [INFO] [SkyShots] arrival: the light after 13044 ms
+[18:55:18] [Render thread] [INFO] Loaded 73 advancements
+[18:55:21] [Render thread] [INFO] [SkyShots] arrival: the world loaded after 0 ms
+[18:55:26] [Render thread] [INFO] Behemoth Moon: creature model plieur_de_cime read (36 nodes, 2 meshes, 4 clips)
+[18:55:36] [Render thread] [INFO] Behemoth Moon: creature model oriflamme_du_val read (41 nodes, 3 meshes, 4 clips)
+[18:55:37] [Render thread] [INFO] [SkyShots] shot shaders_arrival_1_light.png  sky=27.001 ms/frame over 8 frames  fps=2  land=selenian_vale  dome=color
+[18:55:40] [Server thread] [INFO] [Behemoon] SkyTester landed at 801, 80, 734 in behemothmoon:behemoon
+[18:55:40] [Server thread] [INFO] SkyTester has achieved the legendary feat [Carried by the Light]
+[18:55:40] [Render thread] [INFO] [System] [CHAT] SkyTester has achieved the legendary feat [Carried by the Light]
+[18:55:40] [Render thread] [INFO] Loaded 107 advancements
+[18:55:40] [Render thread] [INFO] [SkyShots] arrival: the light opening after 0 ms
+[18:55:44] [Render thread] [WARN] Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.render.immediate.model.BakedModelEncoder, which may cause instability.
+[18:55:45] [Render thread] [INFO] [SkyShots] shot shaders_arrival_2_reveal.png  sky=1.843 ms/frame over 8 frames  fps=2  land=selenian_vale  dome=color
+[18:55:47] [Render thread] [INFO] Behemoth Moon: creature model valcorne_male read (24 nodes, 1 meshes, 14 clips)
+[18:55:51] [Render thread] [INFO] Behemoth Moon: creature model valcorne_femelle read (24 nodes, 1 meshes, 15 clips)
+[18:55:58] [Render thread] [INFO] Behemoth Moon: creature model sonde_roche read (24 nodes, 1 meshes, 4 clips)
+[18:56:01] [Render thread] [INFO] Behemoth Moon: creature model valcorne_petit read (24 nodes, 1 meshes, 12 clips)
+[18:57:18] [Render thread] [INFO] [SkyShots] arrival: the title NOT reached (film stage -1) after 90576 ms
+[18:57:21] [Render thread] [INFO] [SkyShots] shot shaders_arrival_3_title.png  sky=1.882 ms/frame over 142 frames  fps=1  land=selenian_vale  dome=color
+[18:58:55] [Render thread] [INFO] [SkyShots] arrival: the descent NOT reached (film stage -1) after 90650 ms
+[18:58:59] [Render thread] [INFO] [SkyShots] shot shaders_arrival_4_descent.png  sky=1.678 ms/frame over 112 frames  fps=1  land=selenian_vale  dome=color
+[19:00:33] [Render thread] [INFO] [SkyShots] arrival: the landing NOT reached (film stage -1) after 90083 ms
+[19:00:36] [Render thread] [INFO] [SkyShots] shot shaders_arrival_5_landed.png  sky=1.357 ms/frame over 107 frames  fps=1  land=selenian_vale  dome=color
+[19:00:40] [Render thread] [INFO] [SkyShots] arrival: film stage -1, player at 801, 80, 734
+[19:00:43] [Render thread] [INFO] [SkyShots] teleported to 763 86 731 ok=true
+[19:00:47] [Worker-Main-13] [INFO] Behemoth Moon: jade dragon den at BlockPos{x=600, y=70, z=806}
+[19:01:17] [Render thread] [INFO] [SkyShots] shot shaders_vale_1sunrise_a_sun.png  sky=3.219 ms/frame over 56 frames  fps=2  land=selenian_vale  dome=color
+[19:01:20] [Render thread] [INFO] Behemoth Moon: creature model lynx_du_val read (29 nodes, 1 meshes, 13 clips)
+[19:01:23] [Render thread] [INFO] [SkyShots] shot shaders_vale_1sunrise_b_opposite.png  sky=1.663 ms/frame over 8 frames  fps=1  land=selenian_vale  dome=color
+[19:01:28] [Render thread] [INFO] [SkyShots] shot shaders_vale_1sunrise_c_zenith.png  sky=1.181 ms/frame over 8 frames  fps=2  land=selenian_vale  dome=color
+[19:01:31] [Render thread] [INFO] [SkyShots] shot shaders_vale_2day_a_sun.png  sky=0.957 ms/frame over 14 frames  fps=3  land=selenian_vale  dome=color
+[19:01:35] [Render thread] [INFO] [SkyShots] shot shaders_vale_2day_b_opposite.png  sky=1.732 ms/frame over 8 frames  fps=2  land=selenian_vale  dome=color
+[19:01:38] [Render thread] [INFO] [SkyShots] shot shaders_vale_2day_c_zenith.png  sky=0.921 ms/frame over 8 frames  fps=2  land=selenian_vale  dome=color
+[19:01:42] [Render thread] [INFO] [SkyShots] shot shaders_vale_3sunset_a_sun.png  sky=1.478 ms/frame over 14 frames  fps=2  land=selenian_vale  dome=color
+[19:01:48] [Render thread] [INFO] [SkyShots] shot shaders_vale_3sunset_b_opposite.png  sky=2.362 ms/frame over 8 frames  fps=1  land=selenian_vale  dome=color
+[19:01:53] [Render thread] [INFO] [SkyShots] shot shaders_vale_3sunset_c_zenith.png  sky=1.653 ms/frame over 8 frames  fps=4  land=selenian_vale  dome=color
+[19:01:57] [Render thread] [INFO] [SkyShots] shot shaders_vale_4night_a_sun.png  sky=6.279 ms/frame over 14 frames  fps=2  land=selenian_vale  dome=color
+[19:02:01] [Render thread] [INFO] [SkyShots] shot shaders_vale_4night_b_opposite.png  sky=1.261 ms/frame over 8 frames  fps=2  land=selenian_vale  dome=color
+[19:02:04] [Render thread] [INFO] [SkyShots] shot shaders_vale_4night_c_zenith.png  sky=1.376 ms/frame over 8 frames  fps=4  land=selenian_vale  dome=color
+[19:02:06] [Render thread] [INFO] [SkyShots] teleported to 0 69 0 ok=true
+[19:02:07] [Render thread] [INFO] Loaded 107 advancements
+[19:02:23] [Render thread] [INFO] Behemoth Moon: creature model meduse_lanterne read (35 nodes, 2 meshes, 2 clips)
+[19:02:25] [Render thread] [INFO] [SkyShots] shot shaders_regolith_1sunrise_a_sun.png  sky=1.190 ms/frame over 72 frames  fps=4  land=regolith_seas  dome=color
+[19:02:27] [Render thread] [INFO] [SkyShots] shot shaders_regolith_1sunrise_b_opposite.png  sky=1.902 ms/frame over 8 frames  fps=3  land=regolith_seas  dome=color
+[19:02:29] [Render thread] [INFO] [SkyShots] shot shaders_regolith_1sunrise_c_zenith.png  sky=1.934 ms/frame over 8 frames  fps=4  land=regolith_seas  dome=color
+[19:02:33] [Render thread] [INFO] [SkyShots] shot shaders_regolith_2day_a_sun.png  sky=0.886 ms/frame over 16 frames  fps=5  land=regolith_seas  dome=color
+[19:02:35] [Render thread] [INFO] [SkyShots] shot shaders_regolith_2day_b_opposite.png  sky=0.819 ms/frame over 8 frames  fps=2  land=regolith_seas  dome=color
+[19:02:37] [Render thread] [INFO] [SkyShots] shot shaders_regolith_2day_c_zenith.png  sky=1.159 ms/frame over 8 frames  fps=3  land=regolith_seas  dome=color
+[19:02:41] [Render thread] [INFO] [SkyShots] shot shaders_regolith_3sunset_a_sun.png  sky=1.105 ms/frame over 15 frames  fps=3  land=regolith_seas  dome=color
+[19:02:44] [Render thread] [INFO] [SkyShots] shot shaders_regolith_3sunset_b_opposite.png  sky=1.614 ms/frame over 8 frames  fps=2  land=regolith_seas  dome=color
+[19:02:47] [Render thread] [INFO] [SkyShots] shot shaders_regolith_3sunset_c_zenith.png  sky=1.106 ms/frame over 8 frames  fps=4  land=regolith_seas  dome=color
+[19:02:51] [Render thread] [INFO] [SkyShots] shot shaders_regolith_4night_a_sun.png  sky=1.250 ms/frame over 15 frames  fps=4  land=regolith_seas  dome=color
+[19:02:54] [Render thread] [INFO] [SkyShots] shot shaders_regolith_4night_b_opposite.png  sky=1.475 ms/frame over 8 frames  fps=2  land=regolith_seas  dome=color
+[19:02:56] [Render thread] [INFO] [SkyShots] shot shaders_regolith_4night_c_zenith.png  sky=1.364 ms/frame over 8 frames  fps=3  land=regolith_seas  dome=color
+[19:02:58] [Render thread] [INFO] [SkyShots] teleported to -922 114 -858 ok=true
+[19:02:58] [Render thread] [INFO] Loaded 107 advancements
+[19:03:16] [Render thread] [INFO] [SkyShots] shot shaders_wastes_1sunrise_a_sun.png  sky=1.282 ms/frame over 48 frames  fps=2  land=scarlet_wastes  dome=color
+[19:03:20] [Render thread] [INFO] [SkyShots] shot shaders_wastes_1sunrise_b_opposite.png  sky=1.141 ms/frame over 8 frames  fps=2  land=scarlet_wastes  dome=color
+[19:03:23] [Render thread] [INFO] [SkyShots] shot shaders_wastes_1sunrise_c_zenith.png  sky=1.115 ms/frame over 8 frames  fps=2  land=scarlet_wastes  dome=color
+[19:03:26] [Render thread] [INFO] [SkyShots] shot shaders_wastes_2day_a_sun.png  sky=0.863 ms/frame over 15 frames  fps=4  land=scarlet_wastes  dome=color
+[19:03:28] [Render thread] [INFO] [SkyShots] shot shaders_wastes_2day_b_opposite.png  sky=0.785 ms/frame over 8 frames  fps=5  land=scarlet_wastes  dome=color
+[19:03:30] [Render thread] [INFO] [SkyShots] shot shaders_wastes_2day_c_zenith.png  sky=0.761 ms/frame over 8 frames  fps=3  land=scarlet_wastes  dome=color
+[19:03:33] [Render thread] [INFO] [SkyShots] shot shaders_wastes_3sunset_a_sun.png  sky=0.860 ms/frame over 16 frames  fps=4  land=scarlet_wastes  dome=color
+[19:03:35] [Render thread] [INFO] [SkyShots] shot shaders_wastes_3sunset_b_opposite.png  sky=1.018 ms/frame over 8 frames  fps=4  land=scarlet_wastes  dome=color
+[19:03:37] [Render thread] [INFO] [SkyShots] shot shaders_wastes_3sunset_c_zenith.png  sky=1.023 ms/frame over 8 frames  fps=5  land=scarlet_wastes  dome=color
+[19:03:41] [Render thread] [INFO] [SkyShots] shot shaders_wastes_4night_a_sun.png  sky=2.889 ms/frame over 16 frames  fps=4  land=scarlet_wastes  dome=color
+[19:03:43] [Render thread] [INFO] [SkyShots] shot shaders_wastes_4night_b_opposite.png  sky=1.480 ms/frame over 8 frames  fps=3  land=scarlet_wastes  dome=color
+[19:03:45] [Render thread] [INFO] [SkyShots] shot shaders_wastes_4night_c_zenith.png  sky=0.985 ms/frame over 8 frames  fps=3  land=scarlet_wastes  dome=color
+[19:03:46] [Render thread] [INFO] [SkyShots] teleported to -1116 69 -486 ok=true
+[19:03:47] [Server thread] [INFO] SkyTester has reached the goal [Around the Moon]
+[19:03:47] [Render thread] [INFO] [System] [CHAT] SkyTester has reached the goal [Around the Moon]
+[19:03:47] [Render thread] [INFO] Loaded 107 advancements
+[19:04:04] [Render thread] [INFO] [SkyShots] shot shaders_sea_1sunrise_a_sun.png  sky=1.421 ms/frame over 48 frames  fps=2  land=scarlet_sea  dome=color
+[19:04:08] [Render thread] [INFO] [SkyShots] shot shaders_sea_1sunrise_b_opposite.png  sky=1.987 ms/frame over 8 frames  fps=1  land=scarlet_sea  dome=color
+[19:04:11] [Render thread] [INFO] [SkyShots] shot shaders_sea_1sunrise_c_zenith.png  sky=1.840 ms/frame over 8 frames  fps=2  land=scarlet_sea  dome=color
+[19:04:14] [Render thread] [INFO] [SkyShots] shot shaders_sea_2day_a_sun.png  sky=0.984 ms/frame over 15 frames  fps=5  land=scarlet_sea  dome=color
+[19:04:17] [Render thread] [INFO] [SkyShots] shot shaders_sea_2day_b_opposite.png  sky=1.197 ms/frame over 8 frames  fps=4  land=scarlet_sea  dome=color
+[19:04:19] [Render thread] [INFO] [SkyShots] shot shaders_sea_2day_c_zenith.png  sky=1.542 ms/frame over 8 frames  fps=4  land=scarlet_sea  dome=color
+[19:04:23] [Render thread] [INFO] [SkyShots] shot shaders_sea_3sunset_a_sun.png  sky=1.314 ms/frame over 16 frames  fps=4  land=scarlet_sea  dome=color
+[19:04:25] [Render thread] [INFO] [SkyShots] shot shaders_sea_3sunset_b_opposite.png  sky=1.489 ms/frame over 8 frames  fps=3  land=scarlet_sea  dome=color
+[19:04:27] [Render thread] [INFO] [SkyShots] shot shaders_sea_3sunset_c_zenith.png  sky=1.493 ms/frame over 8 frames  fps=3  land=scarlet_sea  dome=color
+[19:04:31] [Render thread] [INFO] [SkyShots] shot shaders_sea_4night_a_sun.png  sky=1.118 ms/frame over 15 frames  fps=4  land=scarlet_sea  dome=color
+[19:04:33] [Render thread] [INFO] [SkyShots] shot shaders_sea_4night_b_opposite.png  sky=1.013 ms/frame over 8 frames  fps=3  land=scarlet_sea  dome=color
+[19:04:36] [Render thread] [INFO] [SkyShots] shot shaders_sea_4night_c_zenith.png  sky=0.991 ms/frame over 8 frames  fps=4  land=scarlet_sea  dome=color
+[19:04:37] [Render thread] [INFO] [SkyShots] teleported to 763 86 731 ok=true
+[19:04:55] [Render thread] [INFO] [SkyShots] shot shaders_vale_world.png  sky=1.054 ms/frame over 75 frames  fps=3  land=selenian_vale  dome=color
+[19:04:57] [Render thread] [INFO] [SkyShots] shot shaders_vale_galaxy_0.png  sky=0.923 ms/frame over 8 frames  fps=4  land=selenian_vale  dome=color
+[19:05:00] [Render thread] [INFO] [SkyShots] shot shaders_vale_galaxy_1.png  sky=0.935 ms/frame over 8 frames  fps=3  land=selenian_vale  dome=color
+[19:05:03] [Render thread] [INFO] [SkyShots] shot shaders_moon_0_kaelun_phase0.png  sky=1.840 ms/frame over 12 frames  fps=3  land=selenian_vale  dome=color
+[19:05:06] [Render thread] [INFO] [SkyShots] shot shaders_moon_0_kaelun_phase1.png  sky=0.986 ms/frame over 15 frames  fps=5  land=selenian_vale  dome=color
+[19:05:10] [Render thread] [INFO] [SkyShots] shot shaders_moon_0_kaelun_phase2.png  sky=0.979 ms/frame over 15 frames  fps=4  land=selenian_vale  dome=color
+[19:05:14] [Render thread] [INFO] [SkyShots] shot shaders_moon_0_kaelun_phase3.png  sky=1.125 ms/frame over 14 frames  fps=4  land=selenian_vale  dome=color
+[19:05:19] [Render thread] [INFO] [SkyShots] shot shaders_moon_0_kaelun_phase4.png  sky=1.285 ms/frame over 13 frames  fps=1  land=selenian_vale  dome=color
+[19:05:25] [Render thread] [INFO] [SkyShots] shot shaders_moon_0_kaelun_phase5.png  sky=2.116 ms/frame over 12 frames  fps=3  land=selenian_vale  dome=color
+[19:05:29] [Render thread] [INFO] [SkyShots] shot shaders_moon_0_kaelun_phase6.png  sky=1.185 ms/frame over 12 frames  fps=4  land=selenian_vale  dome=color
+[19:05:32] [Render thread] [INFO] [SkyShots] shot shaders_moon_0_kaelun_phase7.png  sky=1.035 ms/frame over 14 frames  fps=5  land=selenian_vale  dome=color
+[19:05:36] [Render thread] [INFO] [SkyShots] shot shaders_moon_1_ilun_phase0.png  sky=1.059 ms/frame over 15 frames  fps=4  land=selenian_vale  dome=color
+[19:05:39] [Render thread] [INFO] [SkyShots] shot shaders_moon_1_ilun_phase1.png  sky=0.970 ms/frame over 13 frames  fps=3  land=selenian_vale  dome=color
+[19:05:43] [Render thread] [INFO] [SkyShots] shot shaders_moon_1_ilun_phase2.png  sky=1.001 ms/frame over 13 frames  fps=3  land=selenian_vale  dome=color
+[19:05:48] [Render thread] [INFO] [SkyShots] shot shaders_moon_1_ilun_phase3.png  sky=1.042 ms/frame over 13 frames  fps=3  land=selenian_vale  dome=color
+[19:05:54] [Render thread] [INFO] [SkyShots] shot shaders_moon_1_ilun_phase4.png  sky=1.871 ms/frame over 12 frames  fps=1  land=selenian_vale  dome=color
+[19:06:02] [Render thread] [INFO] [SkyShots] shot shaders_moon_1_ilun_phase5.png  sky=1.484 ms/frame over 12 frames  fps=2  land=selenian_vale  dome=color
+[19:06:07] [Render thread] [INFO] [SkyShots] shot shaders_moon_1_ilun_phase6.png  sky=1.182 ms/frame over 12 frames  fps=3  land=selenian_vale  dome=color
+[19:06:11] [Render thread] [INFO] [SkyShots] shot shaders_moon_1_ilun_phase7.png  sky=1.040 ms/frame over 13 frames  fps=4  land=selenian_vale  dome=color
+[19:06:15] [Render thread] [INFO] [SkyShots] shot shaders_moon_2_vesh_phase0.png  sky=1.000 ms/frame over 13 frames  fps=4  land=selenian_vale  dome=color
+[19:06:18] [Render thread] [INFO] [SkyShots] shot shaders_moon_2_vesh_phase1.png  sky=0.914 ms/frame over 14 frames  fps=4  land=selenian_vale  dome=color
+[19:06:22] [Render thread] [INFO] [SkyShots] shot shaders_moon_2_vesh_phase2.png  sky=0.883 ms/frame over 14 frames  fps=4  land=selenian_vale  dome=color
+[19:06:26] [Render thread] [INFO] [SkyShots] shot shaders_moon_2_vesh_phase3.png  sky=0.979 ms/frame over 14 frames  fps=2  land=selenian_vale  dome=color
+[19:06:33] [Render thread] [INFO] [SkyShots] shot shaders_moon_2_vesh_phase4.png  sky=1.490 ms/frame over 12 frames  fps=2  land=selenian_vale  dome=color
+[19:06:41] [Render thread] [INFO] [SkyShots] shot shaders_moon_2_vesh_phase5.png  sky=1.644 ms/frame over 12 frames  fps=2  land=selenian_vale  dome=color
+[19:06:45] [Render thread] [INFO] [SkyShots] shot shaders_moon_2_vesh_phase6.png  sky=1.112 ms/frame over 12 frames  fps=4  land=selenian_vale  dome=color
+[19:06:48] [Render thread] [INFO] [SkyShots] shot shaders_moon_2_vesh_phase7.png  sky=1.013 ms/frame over 14 frames  fps=4  land=selenian_vale  dome=color
+[19:07:02] [Render thread] [INFO] [SkyShots] shot shaders_vale_title.png  sky=1.043 ms/frame over 51 frames  fps=2  land=selenian_vale  dome=color
+[19:07:08] [Render thread] [INFO] [SkyShots] teleported to 763 78 731 ok=true
+[19:07:23] [Render thread] [INFO] [SkyShots] fireflies: tried 145, spawned 144, not in the Vale 0, no sky 0, blocked 1; particles now 138
+[19:07:23] [Render thread] [INFO] [SkyShots] shot shaders_vale_fireflies.png  sky=1.713 ms/frame over 40 frames  fps=2  land=selenian_vale  dome=color
+[19:07:25] [Render thread] [INFO] [SkyShots] teleported to 807 59 731 ok=true
+[19:07:26] [Render thread] [INFO] Behemoth Moon: creature model deux_rames read (15 nodes, 2 meshes, 4 clips)
+[19:07:38] [Render thread] [INFO] Behemoth Moon: creature model poisson_de_jade read (16 nodes, 2 meshes, 8 clips)
+[19:07:40] [Render thread] [INFO] [SkyShots] shot shaders_vale_river_night.png  sky=2.222 ms/frame over 24 frames  fps=1  land=selenian_vale  dome=color
+[19:07:46] [Render thread] [INFO] [SkyShots] teleported to 807 53 731 ok=true
+[19:07:46] [Render thread] [INFO] Loaded 116 advancements
+[19:07:57] [Render thread] [INFO] [SkyShots] shot shaders_vale_underwater.png  sky=1.419 ms/frame over 24 frames  fps=2  land=selenian_vale  dome=color
+[19:08:06] [Render thread] [INFO] [SkyShots] done
+[19:08:06] [Render thread] [INFO] Stopping!
+[19:08:06] [Server thread] [INFO] SkyTester lost connection: Disconnected
+[19:08:06] [Server thread] [INFO] SkyTester left the game
+[19:08:06] [Server thread] [INFO] Stopping singleplayer server as player logged out
+[19:08:06] [Server thread] [INFO] Stopping server
+[19:08:06] [Server thread] [INFO] Saving players
+[19:08:06] [Server thread] [INFO] Saving worlds
+[19:08:07] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_shaders]'/minecraft:overworld
+[19:08:07] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_shaders]'/behemothmoon:behemoon
+[19:08:07] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_shaders]'/minecraft:the_end
+[19:08:07] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_shaders]'/minecraft:the_nether
+[19:08:07] [Server thread] [INFO] ThreadedAnvilChunkStorage (skyshots_shaders): All chunks are saved
+[19:08:07] [Server thread] [INFO] ThreadedAnvilChunkStorage (behemoon): All chunks are saved
+[19:08:07] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[19:08:07] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[19:08:07] [Server thread] [INFO] ThreadedAnvilChunkStorage: All dimensions are saved
+[19:08:08] [Render thread] [INFO] Stopping worker threads
