@@ -1,0 +1,200 @@
+[19:27:40] [Server thread] [WARN] Behemoth Moon: mob 'deeperdarker:angler_fish' not found (mod not installed or wrong id) - skipped.
+[19:27:40] [Server thread] [WARN] Behemoth Moon: mob 'iceandfire:siren' not found (mod not installed or wrong id) - skipped.
+[19:27:40] [Server thread] [WARN] Behemoth Moon: mob 'iceandfire:sea_serpent' not found (mod not installed or wrong id) - skipped.
+[19:27:40] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:vallumraptor' not found (mod not installed or wrong id) - skipped.
+[19:27:40] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:tremorsaurus' not found (mod not installed or wrong id) - skipped.
+[19:27:40] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:underzealot' not found (mod not installed or wrong id) - skipped.
+[19:27:40] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:watcher' not found (mod not installed or wrong id) - skipped.
+[19:27:40] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:corrodent' not found (mod not installed or wrong id) - skipped.
+[19:27:40] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:magnetron' not found (mod not installed or wrong id) - skipped.
+[19:27:40] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:teletor' not found (mod not installed or wrong id) - skipped.
+[19:27:40] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:boundroid' not found (mod not installed or wrong id) - skipped.
+[19:27:40] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:brainiac' not found (mod not installed or wrong id) - skipped.
+[19:27:40] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:caniac' not found (mod not installed or wrong id) - skipped.
+[19:27:40] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:licowitch' not found (mod not installed or wrong id) - skipped.
+[19:27:40] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:forsaken' not found (mod not installed or wrong id) - skipped.
+[19:27:40] [Server thread] [WARN] Behemoth Moon: mob 'deeperdarker:shattered' not found (mod not installed or wrong id) - skipped.
+[19:27:40] [Server thread] [WARN] Behemoth Moon: mob 'deeperdarker:sculk_centipede' not found (mod not installed or wrong id) - skipped.
+[19:27:40] [Server thread] [WARN] Behemoth Moon: mob 'deeperdarker:sludge' not found (mod not installed or wrong id) - skipped.
+[19:27:40] [Server thread] [WARN] Behemoth Moon: mob 'deeperdarker:stalker' not found (mod not installed or wrong id) - skipped.
+[19:27:40] [Server thread] [WARN] Behemoth Moon: mob 'undergarden:rotling' not found (mod not installed or wrong id) - skipped.
+[19:27:40] [Server thread] [WARN] Behemoth Moon: mob 'undergarden:rotwalker' not found (mod not installed or wrong id) - skipped.
+[19:27:40] [Server thread] [WARN] Behemoth Moon: mob 'undergarden:rotbeast' not found (mod not installed or wrong id) - skipped.
+[19:27:40] [Server thread] [WARN] Behemoth Moon: mob 'undergarden:nargoyle' not found (mod not installed or wrong id) - skipped.
+[19:27:40] [Server thread] [WARN] Behemoth Moon: mob 'undergarden:muncher' not found (mod not installed or wrong id) - skipped.
+[19:27:40] [Server thread] [WARN] Behemoth Moon: mob 'undergarden:sploogie' not found (mod not installed or wrong id) - skipped.
+[19:27:40] [Server thread] [WARN] Behemoth Moon: mob 'undergarden:forgotten' not found (mod not installed or wrong id) - skipped.
+[19:27:40] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:troll' not found (mod not installed or wrong id) - skipped.
+[19:27:40] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:minotaur' not found (mod not installed or wrong id) - skipped.
+[19:27:40] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:king_spider' not found (mod not installed or wrong id) - skipped.
+[19:27:40] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:fire_beetle' not found (mod not installed or wrong id) - skipped.
+[19:27:40] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:pinch_beetle' not found (mod not installed or wrong id) - skipped.
+[19:27:40] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:redcap' not found (mod not installed or wrong id) - skipped.
+[19:27:40] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:blockchain_goblin' not found (mod not installed or wrong id) - skipped.
+[19:27:40] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:lower_goblin_knight' not found (mod not installed or wrong id) - skipped.
+[19:27:40] [Server thread] [WARN] Behemoth Moon: mob 'iceandfire:myrmex_soldier' not found (mod not installed or wrong id) - skipped.
+[19:27:40] [Server thread] [WARN] Behemoth Moon: mob 'iceandfire:myrmex_sentinel' not found (mod not installed or wrong id) - skipped.
+[19:27:40] [Server thread] [WARN] Behemoth Moon: mob 'iceandfire:dread_ghoul' not found (mod not installed or wrong id) - skipped.
+[19:27:40] [Server thread] [WARN] Behemoth Moon: mob 'iceandfire:dread_thrall' not found (mod not installed or wrong id) - skipped.
+[19:27:40] [Server thread] [WARN] Behemoth Moon: mob 'iceandfire:dread_knight' not found (mod not installed or wrong id) - skipped.
+[19:27:40] [Server thread] [WARN] Behemoth Moon: mob 'iceandfire:dread_scuttler' not found (mod not installed or wrong id) - skipped.
+[19:27:40] [Server thread] [WARN] Behemoth Moon: mob 'cataclysm:amethyst_crab' not found (mod not installed or wrong id) - skipped.
+[19:27:40] [Server thread] [WARN] Behemoth Moon: mob 'cataclysm:koboleton' not found (mod not installed or wrong id) - skipped.
+[19:27:40] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'aether' (is the mod installed? is its id different?).
+[19:27:40] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'alexscaves' (is the mod installed? is its id different?).
+[19:27:40] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'aquamirae' (is the mod installed? is its id different?).
+[19:27:40] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'born_in_chaos_v1' (is the mod installed? is its id different?).
+[19:27:40] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'cataclysm' (is the mod installed? is its id different?).
+[19:27:40] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'deeperdarker' (is the mod installed? is its id different?).
+[19:27:40] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'iceandfire' (is the mod installed? is its id different?).
+[19:27:40] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'mowziesmobs' (is the mod installed? is its id different?).
+[19:27:40] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'mutantmonsters' (is the mod installed? is its id different?).
+[19:27:40] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'saintsdragons' (is the mod installed? is its id different?).
+[19:27:40] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'twilightforest' (is the mod installed? is its id different?).
+[19:27:40] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'undergarden' (is the mod installed? is its id different?).
+[19:27:40] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'upgrade_aquatic' (is the mod installed? is its id different?).
+[19:27:40] [Server thread] [INFO] Behemoth Moon: namespaces that have mobs: behemothmoon, minecraft
+[19:27:40] [Server thread] [INFO] Behemoth Moon: fix the list in config/behemothmoon-common.toml, then restart the world.
+[19:27:40] [Render thread] [INFO] Time elapsed: 23246 ms
+[19:27:40] [Server thread] [INFO] Changing view distance to 8, from 10
+[19:27:40] [Server thread] [INFO] Changing simulation distance to 6, from 0
+[19:27:40] [Render thread] [WARN] Unable to parse the boolean system property 'java.net.preferIPv6Addresses':system - using the default value: false
+[19:27:41] [Netty Local Client IO #0] [INFO] Connected to a modded server.
+[19:27:41] [Server thread] [INFO] SkyTester[local:E:98bbe8ed] logged in with entity id 168 at (-9.5, 113.0, -7.5)
+[19:27:42] [Server thread] [INFO] SkyTester joined the game
+[19:27:42] [Render thread] [INFO] Possible lunar events for dimension "minecraft:overworld" are [enhancedcelestials:super_blood_moon, enhancedcelestials:harvest_moon, enhancedcelestials:super_moon, behemothmoon:behemoth_moon, enhancedcelestials:blue_moon, enhancedcelestials:blood_moon, enhancedcelestials:super_harvest_moon, enhancedcelestials:super_blue_moon].
+[19:27:42] [Render thread] [INFO] Loaded 2 advancements
+[19:27:47] [Server thread] [INFO] [SkyShots] land vale: closest at 672, 100, 640, heart at 763, 100, 731 (reach 128)
+[19:27:49] [Server thread] [INFO] [SkyShots] land vale at 763, 78, 731, camera at y=86
+[19:27:50] [Server thread] [INFO] [SkyShots] land regolith: closest at 0, 100, 0, heart at 0, 100, 0 (reach 192)
+[19:28:21] [Server thread] [INFO] [SkyShots] land regolith at 0, 100, 0, camera at y=69
+[19:28:21] [Server thread] [INFO] [SkyShots] land wastes: closest at -832, 100, -768, heart at -923, 100, -859 (reach 128)
+[19:28:22] [Server thread] [INFO] [SkyShots] land wastes at -923, 102, -859, camera at y=114
+[19:28:23] [Server thread] [INFO] [SkyShots] land sea: closest at -896, 100, -672, heart at -1117, 100, -487 (reach 128)
+[19:28:23] [Server thread] [INFO] [SkyShots] land sea at -1117, 63, -487, camera at y=69
+[19:28:23] [Server thread] [WARN] Can't keep up! Is the server overloaded? Running 35739ms or 714 ticks behind
+[19:28:23] [Render thread] [INFO] [Behemoon] no shader loader (Iris API) found: the sky is drawn for the plain game
+[19:28:23] [Render thread] [INFO] [SkyShots] shaders in use: false, dome: color
+[19:28:26] [Server thread] [INFO] [SkyShots] scarlet site -922 102 -858, cave BlockPos{x=-915, y=17, z=-854}, sea BlockPos{x=-921, y=63, z=-609}
+[19:28:26] [Render thread] [INFO] [SkyShots] scarlet plan: 95 steps
+[19:28:28] [Render thread] [INFO] [SkyShots] teleported to -921 103 -845 ok=true
+[19:28:28] [Server thread] [INFO] Saving and pausing game...
+[19:28:28] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:overworld
+[19:28:29] [Render thread] [INFO] Loaded 73 advancements
+[19:28:29] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_end
+[19:28:29] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_nether
+[19:28:29] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/behemothmoon:behemoon
+[19:28:31] [Render thread] [INFO] Loaded 73 advancements
+[19:28:33] [Server thread] [INFO] [SkyShots] q235 advancements loaded: 186, recipes 521
+[19:28:34] [Server thread] [INFO] SkyTester has reached the goal [Under the Same Crescent]
+[19:28:34] [Render thread] [INFO] [System] [CHAT] SkyTester has reached the goal [Under the Same Crescent]
+[19:28:34] [Render thread] [INFO] Loaded 82 advancements
+[19:28:37] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q239_aura_thalven_dos.png  sky=2.855 ms/frame over 111 frames  fps=2  land=scarlet_wastes  dome=color
+[19:28:38] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q239_aura_thalven_face.png  sky=1.656 ms/frame over 8 frames  fps=2  land=scarlet_wastes  dome=color
+[19:28:40] [Render thread] [INFO] [SkyShots] q239 auras 1
+[19:28:40] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q239_aura_thalven_course_dos.png  sky=0.883 ms/frame over 27 frames  fps=12  land=scarlet_wastes  dome=color
+[19:28:40] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q239_aura_thalven_course_face.png  sky=1.061 ms/frame over 8 frames  fps=14  land=scarlet_wastes  dome=color
+[19:28:41] [Server thread] [INFO] [SkyShots] q239 thalven: armour 62, toughness 44, life 20, speed 0.125, attack 1.00, step 0.5
+[19:28:41] [Server thread] [INFO] SkyTester has reached the goal [The Executioner's Garb]
+[19:28:42] [Render thread] [INFO] [System] [CHAT] SkyTester has reached the goal [The Executioner's Garb]
+[19:28:42] [Render thread] [INFO] Loaded 84 advancements
+[19:28:43] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q239_aura_korvath_dos.png  sky=1.185 ms/frame over 39 frames  fps=12  land=scarlet_wastes  dome=color
+[19:28:44] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q239_aura_korvath_face.png  sky=1.003 ms/frame over 8 frames  fps=13  land=scarlet_wastes  dome=color
+[19:28:46] [Render thread] [INFO] [SkyShots] q239 auras 1
+[19:28:46] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q239_aura_korvath_course_dos.png  sky=0.826 ms/frame over 26 frames  fps=12  land=scarlet_wastes  dome=color
+[19:28:47] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q239_aura_korvath_course_face.png  sky=0.852 ms/frame over 8 frames  fps=12  land=scarlet_wastes  dome=color
+[19:28:48] [Server thread] [INFO] [SkyShots] q239 korvath: armour 76, toughness 50, life 40, speed 0.100, attack 1.00, step 0.0
+[19:28:48] [Server thread] [INFO] SkyTester has reached the goal [Woven of Eclipse]
+[19:28:48] [Render thread] [INFO] [System] [CHAT] SkyTester has reached the goal [Woven of Eclipse]
+[19:28:48] [Render thread] [INFO] Loaded 86 advancements
+[19:28:50] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q239_aura_ysmera_dos.png  sky=0.925 ms/frame over 38 frames  fps=11  land=scarlet_wastes  dome=color
+[19:28:50] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q239_aura_ysmera_face.png  sky=0.971 ms/frame over 8 frames  fps=11  land=scarlet_wastes  dome=color
+[19:28:52] [Render thread] [INFO] [SkyShots] q239 auras 1
+[19:28:52] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q239_aura_ysmera_course_dos.png  sky=0.731 ms/frame over 43 frames  fps=20  land=scarlet_wastes  dome=color
+[19:28:53] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q239_aura_ysmera_course_face.png  sky=0.754 ms/frame over 14 frames  fps=22  land=scarlet_wastes  dome=color
+[19:28:54] [Server thread] [INFO] [SkyShots] q239 ysmera: armour 66, toughness 46, life 20, speed 0.100, attack 1.00, step 0.0
+[19:28:54] [Server thread] [INFO] SkyTester has reached the goal [At the Head of the Legions]
+[19:28:54] [Render thread] [INFO] [System] [CHAT] SkyTester has reached the goal [At the Head of the Legions]
+[19:28:54] [Render thread] [INFO] Loaded 88 advancements
+[19:28:56] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q239_aura_legion_dos.png  sky=0.756 ms/frame over 60 frames  fps=21  land=scarlet_wastes  dome=color
+[19:28:56] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q239_aura_legion_face.png  sky=0.727 ms/frame over 13 frames  fps=21  land=scarlet_wastes  dome=color
+[19:28:58] [Render thread] [INFO] [SkyShots] q239 auras 1
+[19:28:58] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q239_aura_legion_course_dos.png  sky=0.673 ms/frame over 44 frames  fps=22  land=scarlet_wastes  dome=color
+[19:28:59] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q239_aura_legion_course_face.png  sky=0.751 ms/frame over 13 frames  fps=20  land=scarlet_wastes  dome=color
+[19:29:00] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q239_aura_legion_yeux.png  sky=0.684 ms/frame over 23 frames  fps=28  land=scarlet_wastes  dome=color
+[19:29:00] [Server thread] [INFO] [SkyShots] q239 legion: armour 95, toughness 64, life 20, speed 0.100, attack 1.25, step 0.0
+[19:29:02] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q239_aura_khar_zuul_dos.png  sky=0.642 ms/frame over 50 frames  fps=22  land=scarlet_wastes  dome=color
+[19:29:03] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q239_aura_khar_zuul_face.png  sky=0.706 ms/frame over 14 frames  fps=21  land=scarlet_wastes  dome=color
+[19:29:05] [Render thread] [INFO] [SkyShots] q239 auras 1
+[19:29:05] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q239_aura_khar_zuul_course_dos.png  sky=0.665 ms/frame over 43 frames  fps=20  land=scarlet_wastes  dome=color
+[19:29:05] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q239_aura_khar_zuul_course_face.png  sky=0.692 ms/frame over 14 frames  fps=20  land=scarlet_wastes  dome=color
+[19:29:06] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q239_aura_khar_zuul_yeux.png  sky=0.752 ms/frame over 22 frames  fps=25  land=scarlet_wastes  dome=color
+[19:29:07] [Server thread] [INFO] [SkyShots] q239 khar_zuul: armour 107, toughness 72, life 40, speed 0.100, attack 1.15, step 0.0
+[19:29:08] [Server thread] [INFO] [SkyShots] q235 989 wound: player -20.0 by husk
+[19:29:08] [Server thread] [INFO] [SkyShots] q235 989 wound: player -70.0 by husk
+[19:29:08] [Server thread] [INFO] [SkyShots] q235 989 wound: player -146.0 by husk
+[19:29:08] [Server thread] [INFO] [SkyShots] q235 989 wound: player -300.0 by husk
+[19:29:08] [Server thread] [INFO] [SkyShots] q239 taken in nothing (armour 0, toughness 0): 20 -> 20.0 70 -> 70.0 146 -> 146.0 300 -> 300.0
+[19:29:08] [Server thread] [INFO] SkyTester has reached the goal [Cover Me with Sanguinite]
+[19:29:08] [Render thread] [INFO] [System] [CHAT] SkyTester has reached the goal [Cover Me with Sanguinite]
+[19:29:08] [Render thread] [INFO] Loaded 91 advancements
+[19:29:08] [Server thread] [INFO] [SkyShots] q235 1007 wound: player -4.0 by husk
+[19:29:08] [Server thread] [INFO] [SkyShots] q235 1007 wound: player -14.0 by husk
+[19:29:08] [Server thread] [INFO] [SkyShots] q235 1007 wound: player -29.2 by husk
+[19:29:08] [Server thread] [INFO] [SkyShots] q235 1007 wound: player -60.0 by husk
+[19:29:08] [Server thread] [INFO] [SkyShots] q239 taken in sanguinite (armour 52, toughness 36): 20 -> 4.0 70 -> 14.0 146 -> 29.2 300 -> 60.0
+[19:29:09] [Server thread] [INFO] SkyTester has reached the goal [Cover Me with Heliorite]
+[19:29:09] [Render thread] [INFO] [System] [CHAT] SkyTester has reached the goal [Cover Me with Heliorite]
+[19:29:09] [Render thread] [INFO] Loaded 95 advancements
+[19:29:09] [Server thread] [INFO] [SkyShots] q235 1026 wound: player -4.0 by husk
+[19:29:09] [Server thread] [INFO] [SkyShots] q235 1026 wound: player -14.0 by husk
+[19:29:09] [Server thread] [INFO] [SkyShots] q235 1026 wound: player -29.2 by husk
+[19:29:09] [Server thread] [INFO] [SkyShots] q235 1026 wound: player -60.0 by husk
+[19:29:09] [Server thread] [INFO] [SkyShots] q239 taken in heliorite (armour 80, toughness 52): 20 -> 4.0 70 -> 14.0 146 -> 29.2 300 -> 60.0
+[19:29:10] [Server thread] [INFO] [SkyShots] q235 1045 wound: player -4.0 by husk
+[19:29:10] [Server thread] [INFO] [SkyShots] q235 1045 wound: player -14.0 by husk
+[19:29:10] [Server thread] [INFO] [SkyShots] q235 1045 wound: player -29.2 by husk
+[19:29:10] [Server thread] [INFO] [SkyShots] q235 1045 wound: player -60.0 by husk
+[19:29:10] [Server thread] [INFO] [SkyShots] q239 taken in thalven (armour 62, toughness 44): 20 -> 4.0 70 -> 14.0 146 -> 29.2 300 -> 60.0
+[19:29:11] [Server thread] [INFO] [SkyShots] q235 1064 wound: player -4.0 by husk
+[19:29:11] [Server thread] [INFO] [SkyShots] q235 1064 wound: player -14.0 by husk
+[19:29:11] [Server thread] [INFO] [SkyShots] q235 1064 wound: player -29.2 by husk
+[19:29:11] [Server thread] [INFO] [SkyShots] q235 1064 wound: player -60.0 by husk
+[19:29:11] [Server thread] [INFO] [SkyShots] q239 taken in ysmera (armour 66, toughness 46): 20 -> 4.0 70 -> 14.0 146 -> 29.2 300 -> 60.0
+[19:29:12] [Server thread] [INFO] [SkyShots] q235 1083 wound: player -4.0 by husk
+[19:29:12] [Server thread] [INFO] [SkyShots] q235 1083 wound: player -14.0 by husk
+[19:29:12] [Server thread] [INFO] [SkyShots] q235 1083 wound: player -29.2 by husk
+[19:29:12] [Server thread] [INFO] [SkyShots] q235 1083 wound: player -60.0 by husk
+[19:29:12] [Server thread] [INFO] [SkyShots] q239 taken in korvath (armour 76, toughness 50): 20 -> 4.0 70 -> 14.0 146 -> 29.2 300 -> 60.0
+[19:29:13] [Server thread] [INFO] [SkyShots] q235 1102 wound: player -4.0 by husk
+[19:29:13] [Server thread] [INFO] [SkyShots] q235 1102 wound: player -14.0 by husk
+[19:29:13] [Server thread] [INFO] [SkyShots] q235 1102 wound: player -29.2 by husk
+[19:29:13] [Server thread] [INFO] [SkyShots] q235 1102 wound: player -60.0 by husk
+[19:29:13] [Server thread] [INFO] [SkyShots] q239 taken in legion (armour 95, toughness 64): 20 -> 3.6 70 -> 12.6 146 -> 26.3 300 -> 54.0
+[19:29:14] [Server thread] [INFO] [SkyShots] q235 1120 wound: player -4.0 by husk
+[19:29:14] [Server thread] [INFO] [SkyShots] q235 1120 wound: player -14.0 by husk
+[19:29:14] [Server thread] [INFO] [SkyShots] q235 1120 wound: player -29.2 by husk
+[19:29:14] [Server thread] [INFO] [SkyShots] q235 1120 wound: player -60.0 by husk
+[19:29:14] [Server thread] [INFO] [SkyShots] q239 taken in khar_zuul (armour 107, toughness 72): 20 -> 3.0 70 -> 10.5 146 -> 21.9 300 -> 45.0
+[19:29:15] [Server thread] [INFO] [SkyShots] q235 1138 wound: player -4000.0 by generic
+[19:29:15] [Server thread] [INFO] [SkyShots] q239 the king struck dead once: health 20, alive true, waits 3600
+[19:29:16] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q239_seconde_vie.png  sky=0.665 ms/frame over 212 frames  fps=24  land=scarlet_wastes  dome=color
+[19:29:17] [Server thread] [INFO] [SkyShots] q239 undressed: life 20.0
+[19:29:17] [Render thread] [INFO] [SkyShots] q235 done
+[19:29:22] [Render thread] [INFO] [SkyShots] done
+[19:29:22] [Render thread] [INFO] Stopping!
+[19:29:22] [Server thread] [INFO] SkyTester lost connection: Disconnected
+[19:29:22] [Server thread] [INFO] SkyTester left the game
+[19:29:22] [Server thread] [INFO] Stopping singleplayer server as player logged out
+[19:29:22] [Server thread] [INFO] Stopping server
+[19:29:22] [Server thread] [INFO] Saving players
+[19:29:22] [Server thread] [INFO] Saving worlds
+[19:29:24] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:overworld
+[19:29:24] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_end
+[19:29:24] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_nether
+[19:29:24] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/behemothmoon:behemoon
+[19:29:24] [Server thread] [INFO] ThreadedAnvilChunkStorage (skyshots_plain): All chunks are saved
+[19:29:24] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[19:29:24] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[19:29:24] [Server thread] [INFO] ThreadedAnvilChunkStorage (behemoon): All chunks are saved
+[19:29:24] [Server thread] [INFO] ThreadedAnvilChunkStorage: All dimensions are saved
