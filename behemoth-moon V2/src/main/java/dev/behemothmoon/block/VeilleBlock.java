@@ -219,7 +219,7 @@ public final class VeilleBlock extends BaseEntityBlock {
                 }
                 return;
             }
-            Player near = w.getNearestPlayer(p.getX() + 0.5, p.getY() + 1, p.getZ() + 0.5, 48, false);
+            Player near = w.getNearestPlayer(p.getX() + 0.5, p.getY() + 1, p.getZ() + 0.5, 48, (java.util.function.Predicate<Entity>) null); // (a spectator sees him asleep too: v2.36.1)
             if (near == null || !w.areEntitiesLoaded(ChunkPos.asLong(p))) {
                 e.wait = 0;
                 return;
@@ -238,7 +238,7 @@ public final class VeilleBlock extends BaseEntityBlock {
             if (b.boss.equals("chef_des_legions")) {
                 boolean any = false;
                 for (ServerPlayer q : w.players()) {
-                    any |= !q.isSpectator() && q.distanceToSqr(p.getCenter()) < 48 * 48 && (q.isCreative() || worthy(q));
+                    any |= q.distanceToSqr(p.getCenter()) < 48 * 48 && (q.isCreative() || q.isSpectator() || worthy(q));
                 }
                 if (!any) {
                     if (near.distanceToSqr(p.getCenter()) < 100 && w.getGameTime() - e.told > 400) {

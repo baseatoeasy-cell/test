@@ -28,7 +28,7 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentLinkedQueue;
 
 /**
- * v2.36.0 - the Vale's stone bridges (Alexandre, 22/12): from bank to bank over its rivers, on arches, built from the Vale's
+ * v2.36.0 (v2.36.1: far fewer, only where the water cuts the way) - the Vale's stone bridges (Alexandre, 22/12): from bank to bank over its rivers, on arches, built from the Vale's
  * own architecture blocks. One appears here and there as new lands are made; the Great Guardian's quest has one built where
  * there is none. A bridge is found by its banks: water 5 to 44 blocks wide (most of the Vale's rivers are over 22: an arch every
  * ten blocks or so), firm ground of a like height on both sides.
@@ -115,6 +115,71 @@ public final class PontDuVal {
             }
         }
         return best;
+    }
+
+    /**
+     * v2.36.1 (Alexandre, 23/12: "uniquement quand c'est vraiment utile") - a bridge is worth building when its two banks are two
+     * true lands, and nobody walks from one to the other without a swim within 160 blocks around.
+     */
+    public static boolean utile(Ground curve, Site s) {
+        BlockPos m = s.middle();
+        int e = s.length - 1 + 5;
+        int ax = s.alongX ? s.x - 5 : s.x, az = s.alongX ? s.z : s.z - 5, bx = s.alongX ? s.x + e : s.x, bz = s.alongX ? s.z : s.z + e;
+        int n = 2 * CELLS + 1;
+        byte[] land = new byte[n * n];
+        int near = rive(curve, land, m, ax, az, bx, bz);
+        return near >= LANDS && rive(curve, new byte[n * n], m, bx, bz, ax, az) >= LANDS;
+    }
+
+    private static final int STEP = 4, CELLS = 40, LANDS = 260;
+
+    /** How many cells of land one walks to from here; -1 when the other bank is one of them. */
+    private static int rive(Ground g, byte[] seen, BlockPos m, int fx, int fz, int tx, int tz) {
+        int n = 2 * CELLS + 1, a = cell(fx - m.getX()) + cell(fz - m.getZ()) * n, b = cell(tx - m.getX()) + cell(tz - m.getZ()) * n, count = 0;
+        java.util.ArrayDeque<Integer> todo = new java.util.ArrayDeque<>();
+        todo.add(a);
+        seen[a] = 1;
+        while (!todo.isEmpty()) {
+            int c = todo.poll(), x = c % n, z = c / n;
+            if (c == b) {
+                return -1;
+            }
+            count++;
+            for (int k = 0; k < 4; k++) {
+                int i = x + (k == 0 ? 1 : k == 1 ? -1 : 0), j = z + (k == 2 ? 1 : k == 3 ? -1 : 0), o = i + j * n;
+                if (i < 0 || j < 0 || i >= n || j >= n || seen[o] != 0) {
+                    continue;
+                }
+                seen[o] = 1;
+                if (o == b || g.at(m.getX() + (i - CELLS) * STEP, m.getZ() + (j - CELLS) * STEP) > WATER) {
+                    todo.add(o);
+                }
+            }
+        }
+        return count;
+    }
+
+    private static int cell(int d) {
+        return Mth.clamp(Math.round(d / (float) STEP) + CELLS, 0, 2 * CELLS);
+    }
+
+    /** True water all along under it: a cave's mouth or a dry hollow is no river. */
+    public static boolean eau(LevelAccessor l, Ground g, Site s) {
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        int wet = 0, low = 0;
+        for (int i = 0; i < s.length; i++) {
+            for (int d = -2; d <= 2; d += 2) {
+                if (ground(g, s, i, d) > WATER) {
+                    continue;
+                }
+                low++;
+                p.set(s.alongX ? s.x + i : s.x + d, WATER, s.alongX ? s.z + d : s.z + i);
+                if (l.getFluidState(p).is(net.minecraft.tags.FluidTags.WATER) && l.getFluidState(p.move(0, -1, 0)).is(net.minecraft.tags.FluidTags.WATER)) {
+                    wet++;
+                }
+            }
+        }
+        return low >= 12 && wet >= low * 0.9;
     }
 
     private static int at(Ground g, int cx, int cz, boolean ax, int k, int side) {
@@ -292,10 +357,19 @@ public final class PontDuVal {
     private static final ConcurrentLinkedQueue<Site> NEW = new ConcurrentLinkedQueue<>();
     /** Their middles, for the threads that make the land: two bridges of the world are never side by side. */
     private static final Map<ServerLevel, java.util.Set<BlockPos>> MIDDLES = java.util.Collections.synchronizedMap(new java.util.WeakHashMap<>());
-    private static final int APART = 128;
+    private static final int APART = 384;
 
     private static java.util.Set<BlockPos> middles(ServerLevel l) {
         return MIDDLES.computeIfAbsent(l, k -> java.util.concurrent.ConcurrentHashMap.newKeySet());
+    }
+
+    private static boolean alone(ServerLevel l, BlockPos m) {
+        for (BlockPos o : middles(l)) {
+            if (o.distSqr(m) < APART * APART) {
+                return false;
+            }
+        }
+        return true;
     }
 
     /** Takes the place, unless a bridge stands close by. */
@@ -377,7 +451,7 @@ public final class PontDuVal {
                     }
                 }
             }
-            if (best == null || !claim(l.getLevel(), best.middle())) {
+            if (best == null || !eau(l, g, best) || !alone(l.getLevel(), best.middle()) || !utile(curve(l.getLevel()), best) || !claim(l.getLevel(), best.middle())) {
                 return false;
             }
             build(l, best, g);

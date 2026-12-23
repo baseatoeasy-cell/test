@@ -8152,5 +8152,25 @@
         "attenuation_distance": 64
       }
     ]
+  },
+  "creature.khar_zuul.porte": {
+    "subtitle": "subtitles.behemothmoon.creature.khar_zuul.porte",
+    "sounds": [
+      {
+        "name": "behemothmoon:khar_zuul/porte",
+        "volume": 1.0,
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "creature.khar_zuul.porte_ferme": {
+    "subtitle": "subtitles.behemothmoon.creature.khar_zuul.porte_ferme",
+    "sounds": [
+      {
+        "name": "behemothmoon:khar_zuul/porte_ferme",
+        "volume": 1.0,
+        "attenuation_distance": 64
+      }
+    ]
   }
 }

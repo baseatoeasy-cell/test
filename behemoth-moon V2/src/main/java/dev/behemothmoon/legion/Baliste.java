@@ -263,7 +263,6 @@ public final class Baliste {
             p.setYRot(facing() + s);
             p.startRiding(seat, true);
             serve(p);
-            p.displayClientMessage(Component.translatable("behemothmoon.baliste.aide"), true);
             return InteractionResult.CONSUME;
         }
 

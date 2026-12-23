@@ -60,7 +60,8 @@ public final class BMCommand {
                                 .executes(ctx -> heliorite(ctx.getSource(), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "radius")))))
                 // v2.21.0 (Alexandre: the dragon is rarer, a command to find one): the nearest Jade Dragons' dens
                 .then(Commands.literal("locate").then(Commands.literal("dragon").executes(ctx -> locateDragon(ctx.getSource())))
-                        .then(Commands.literal("drake").executes(ctx -> locateDrake(ctx.getSource()))))
+                        .then(Commands.literal("drake").executes(ctx -> locateDrake(ctx.getSource())))
+                        .then(Commands.literal("thalven").executes(ctx -> locateThalven(ctx.getSource()))))
                 // v2.17.0: the bestiary's creatures - list, play or release a clip on the nearest one (16 blocks)
                 .then(Commands.literal("creature")
                         .then(Commands.literal("clips").executes(ctx -> creature(ctx.getSource(), null)))
@@ -480,6 +481,28 @@ public final class BMCommand {
     }
 
     /** v2.27.0 - the three nearest nests of the Drake de Vesh (one per territory of 320 blocks of the scarlet wastes, on its summit). */
+    /** v2.36.1 - the stair of the nearest sanctuary, and the arrow to it. */
+    private static int locateThalven(CommandSourceStack source) {
+        net.minecraft.server.level.ServerLevel level = source.getLevel();
+        net.minecraft.core.BlockPos from = net.minecraft.core.BlockPos.containing(source.getPosition());
+        net.minecraft.core.BlockPos at = level.dimension().equals(dev.behemothmoon.world.Behemoon.LEVEL) ? dev.behemothmoon.thalven.Sanctuaires.pres(level, from, 8000) : null;
+        if (at == null) {
+            source.sendFailure(Component.translatable("behemothmoon.croissant.carte.ailleurs"));
+            return 0;
+        }
+        net.minecraft.core.BlockPos way = dev.behemothmoon.thalven.Sanctuaires.entree(at);
+        int dist = (int) Math.round(Math.hypot(way.getX() - from.getX(), way.getZ() - from.getZ()));
+        Component coords = net.minecraft.network.chat.ComponentUtils.wrapInSquareBrackets(Component.translatable("chat.coordinates", way.getX(), way.getY(), way.getZ())).withStyle(st -> st
+                .withColor(net.minecraft.ChatFormatting.GREEN)
+                .withClickEvent(new net.minecraft.network.chat.ClickEvent(net.minecraft.network.chat.ClickEvent.Action.SUGGEST_COMMAND, "/tp @s " + way.getX() + " " + (way.getY() + 6) + " " + way.getZ()))
+                .withHoverEvent(new net.minecraft.network.chat.HoverEvent(net.minecraft.network.chat.HoverEvent.Action.SHOW_TEXT, Component.translatable("chat.coordinates.tooltip"))));
+        source.sendSuccess(() -> Component.translatable("behemothmoon.locate.thalven.found", coords, dist), false);
+        if (source.getEntity() instanceof net.minecraft.server.level.ServerPlayer p) {
+            dev.behemothmoon.val.Eclaireuse.route(p, 7, way);
+        }
+        return 1;
+    }
+
     private static int locateDrake(CommandSourceStack source) {
         net.minecraft.server.level.ServerLevel level = source.getLevel();
         if (!level.dimension().equals(dev.behemothmoon.world.Behemoon.LEVEL)) {

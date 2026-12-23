@@ -17,6 +17,7 @@ lines("thalven", ("Thalven", "Thalven"), {
     "mort": ("Non. Pas encore un.", "No. Not another one."),
     "fin": ("Continue ! J'y suis presque !", "Keep going! I am almost there!")})
 NAMES.update({
+    "behemothmoon.locate.thalven.found": ("Sanctuaire de Thalven : l'escalier est en %s, à %s blocs. Suis la flèche.", "Thalven's sanctuary: the stair is at %s, %s blocks away. Follow the arrow."),
     "entity.behemothmoon.thalven": ("Thalven, ancien chef du Croissant", "Thalven, Former Leader of the Crescent"), "entity.behemothmoon.thalven_voyageur": ("Thalven", "Thalven"), "item.behemothmoon.thalven_spawn_egg": ("Œuf d'apparition : Thalven", "Thalven Spawn Egg"),
     "behemothmoon.thalven.phase1": ("Thalven  ·  Le chef déchu", "Thalven  ·  The Fallen Chief"), "behemothmoon.thalven.phase2": ("Thalven  ·  La résonance maudite", "Thalven  ·  Cursed Resonance"), "behemothmoon.thalven.phase3": ("Thalven  ·  L'éclipse intérieure", "Thalven  ·  The Eclipse Within"),
     "block.behemothmoon.veille_de_thalven": ("Pierre de veille de Thalven", "Thalven's Vigil Stone"), "behemothmoon.veille.libre": ("La pierre est froide. Plus rien n'y est retenu.", "The stone is cold. Nothing is held here any more."),

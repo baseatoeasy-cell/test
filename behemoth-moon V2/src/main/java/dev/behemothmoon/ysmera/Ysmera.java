@@ -40,7 +40,7 @@ public final class Ysmera extends BehemoonCreature implements dev.behemothmoon.c
 
     /** Kinds of the ValSpell message that are hers (10 and up). */
     public static final int FX_BOLT = 10, FX_CHAIN = 11, FX_FREE = 12, FX_ARRIVAL = 13, FX_SHIELD = 14, FX_CHAIN_HIT = 15;
-    private static final double RAY = 40.0, STORM = 66.0, FIELD = 46.0;
+    private static final double RAY = 32.0, STORM = 53.0, FIELD = 46.0;
     private static final EntityDataAccessor<Integer> AIMED = SynchedEntityData.defineId(Ysmera.class, EntityDataSerializers.INT);
     /** v2.36.0 - asleep on her vigil stone, in her cocoon of blood. */
     private static final EntityDataAccessor<Boolean> COCOON = SynchedEntityData.defineId(Ysmera.class, EntityDataSerializers.BOOLEAN);

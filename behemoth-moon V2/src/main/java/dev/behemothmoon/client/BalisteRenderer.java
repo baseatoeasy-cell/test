@@ -46,18 +46,115 @@ public final class BalisteRenderer implements BlockEntityRenderer<Baliste.Affut>
         }
     }
 
+    /**
+     * v2.36.1 (Alexandre, 23/12: "j'arrive pas à tirer") - the shot is read from the mouse itself, before the game or a combat mod
+     * makes a blow of it; either button shoots, held down it shoots again as soon as the winch is drawn. What to press, the
+     * arrows left and the winch are written on the screen for as long as one serves it.
+     */
     @Mod.EventBusSubscriber(modid = BehemothMoon.MOD_ID, value = Dist.CLIENT)
     public static final class Keys {
+        private static boolean held;
+        private static long asked;
+
+        private static Baliste.Affut mine() {
+            Minecraft mc = Minecraft.getInstance();
+            return mc.player != null && mc.player.getVehicle() instanceof Baliste.Poste s ? s.affut() : null;
+        }
+
+        private static void shoot() {
+            Minecraft mc = Minecraft.getInstance();
+            Baliste.Affut a = mine();
+            if (a != null && mc.level != null && (a.ready() || !held) && mc.level.getGameTime() - asked > 4) {
+                asked = mc.level.getGameTime();
+                BMNetwork.CHANNEL.sendToServer(new Baliste.Feu());
+            }
+        }
+
+        @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.HIGHEST)
+        public static void mouse(InputEvent.MouseButton.Pre e) {
+            Minecraft mc = Minecraft.getInstance();
+            boolean ours = mc.options.keyAttack.matchesMouse(e.getButton()) || mc.options.keyUse.matchesMouse(e.getButton());
+            if (!ours) {
+                return;
+            }
+            if (e.getAction() == 0) {
+                held = false;
+            } else if (mc.screen == null && mine() != null) {
+                shoot();
+                held = true;
+                e.setCanceled(true);
+            }
+        }
+
+        @SubscribeEvent
+        public static void board(InputEvent.Key e) {
+            Minecraft mc = Minecraft.getInstance();
+            if (mc.options.keyAttack.matches(e.getKey(), e.getScanCode()) || mc.options.keyUse.matches(e.getKey(), e.getScanCode())) {
+                if (e.getAction() == 1 && mc.screen == null && mine() != null) {
+                    shoot();
+                    held = true;
+                } else if (e.getAction() == 0) {
+                    held = false;
+                }
+            }
+        }
+
+        /** (Nothing else may come of the two buttons while one serves it.) */
         @SubscribeEvent
         public static void key(InputEvent.InteractionKeyMappingTriggered e) {
-            var p = Minecraft.getInstance().player;
-            if (p != null && p.getVehicle() instanceof Baliste.Poste) {
+            if (mine() != null) {
                 e.setCanceled(true);
                 e.setSwingHand(false);
                 if (e.isAttack()) {
-                    BMNetwork.CHANNEL.sendToServer(new Baliste.Feu());
+                    shoot();
                 }
             }
+        }
+
+        @SubscribeEvent
+        public static void tick(net.minecraftforge.event.TickEvent.ClientTickEvent e) {
+            if (e.phase == net.minecraftforge.event.TickEvent.Phase.END && held) {
+                if (mine() == null || Minecraft.getInstance().screen != null) {
+                    held = false;
+                } else if (mine().ready()) {
+                    shoot();
+                }
+            }
+        }
+    }
+
+    @Mod.EventBusSubscriber(modid = BehemothMoon.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
+    public static final class Mire {
+        @SubscribeEvent
+        public static void overlays(net.minecraftforge.client.event.RegisterGuiOverlaysEvent e) {
+            e.registerAbove(net.minecraftforge.client.gui.overlay.VanillaGuiOverlay.CROSSHAIR.id(), "baliste", Mire::draw);
+        }
+
+        private static void draw(net.minecraftforge.client.gui.overlay.ForgeGui gui, net.minecraft.client.gui.GuiGraphics g, float partial, int width, int height) {
+            Minecraft mc = Minecraft.getInstance();
+            Baliste.Affut a = Keys.mine();
+            if (a == null || mc.options.hideGui) {
+                return;
+            }
+            float k = a.drawn(partial);
+            int x = width / 2, y = height / 2 + 14;
+            g.fill(x - 32, y - 1, x + 32, y + 4, 0xB0140A0A);
+            g.fill(x - 31, y, x - 31 + (int) (62 * k), y + 3, k >= 1 ? 0xFFE9B45A : 0xFFA03030);
+            int n = 0;
+            for (var s : mc.player.getInventory().items) {
+                n += s.is(net.minecraft.tags.ItemTags.ARROWS) ? s.getCount() : 0;
+            }
+            var off = mc.player.getOffhandItem();
+            n += off.is(net.minecraft.tags.ItemTags.ARROWS) ? off.getCount() : 0;
+            boolean free = mc.player.getAbilities().instabuild;
+            var line = net.minecraft.network.chat.Component.translatable("behemothmoon.baliste.aide");
+            var ammo = !free && n == 0 ? net.minecraft.network.chat.Component.translatable("behemothmoon.baliste.vide")
+                    : net.minecraft.network.chat.Component.translatable("behemothmoon.baliste.fleches", free ? "∞" : String.valueOf(n));
+            int w = Math.max(mc.font.width(line), mc.font.width(ammo)) / 2 + 6;
+            int down = height - 100; // (clear of what one aims at)
+            g.fill(x - w, down, x + w, down + 24, 0x90100808);
+            g.drawCenteredString(mc.font, line, x, down + 3, 0xFFF4E3C0);
+            g.drawCenteredString(mc.font, ammo, x, down + 13, !free && n == 0 ? 0xFFFF6A5A : 0xFFE9B45A);
         }
     }
 
