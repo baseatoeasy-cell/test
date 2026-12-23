@@ -209,7 +209,7 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
 
     /** On his throne, or rising from it: the fight has not begun. */
     public boolean assis() {
-        return !eveille && siege() != null && trone() != 0 && trone() != 2;
+        return !eveille && siege() != null && trone() != 0;
     }
 
     public Audience audience() {
@@ -317,7 +317,6 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         tenir(auLeve(t));
         double etoile = 2.05;
         pierre(vite ? (t < 0.4 ? 45 : t < 1.6 ? 18 : 0) : t < etoile ? 42 : t < 3.4 ? 16 : 0);
-        entityData.set(AURA, (int) (60 * Mth.clamp((t - (vite ? 4 : 7)) / 3, 0, 1)));
         if (!vite) {
             if (passe(av, t, 0.10)) {
                 son("etoile", position().add(0, 12, 0), 1.0F);
@@ -920,7 +919,7 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         boolean longtemps = dernierTick >= 0 && maintenant - dernierTick > 200;
         dernierTick = maintenant;
         if (!eveille) {
-            if (siege() == null || trone() == 0 || trone() == 2) {
+            if (audience.etat() != Audience.Etat.LEVE && (siege() == null || trone() == 0 || trone() == 2)) {
                 asseoir(siege() == null ? blockPosition() : BlockPos.containing(siege()), siege() == null ? getYRot() : siegeCap());
             }
             if (audience.etat() != Audience.Etat.LEVE) {

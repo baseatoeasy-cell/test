@@ -136,9 +136,10 @@ public final class TroneFx {
             }
             float grand = KharZuulFx.alea(i, 25) < 0.18F ? 1.9F : 1.0F, l = Math.min(1, vie / 0.08F) * Mth.clamp((duree - vie) / 0.2F, 0, 1);
             Vec3 d = new Vec3(0.62, -0.42 - 0.3 * KharZuulFx.alea(i, 28), -0.35).normalize().scale(78 + 60 * KharZuulFx.alea(i, 27));
-            Vec3 tete = new Vec3(-80 + 130 * KharZuulFx.alea(i + 31 * tour, 29), 54 + 38 * KharZuulFx.alea(i + 7 * tour, 30), -80 + 160 * KharZuulFx.alea(i + 13 * tour, 31)).add(d.scale(vie));
-            KharZuulFx.trait(ps, out, tete.subtract(d.scale(0.045 * grand)), tete, vue, 0.17F * grand, l, 0.62F * l, 0.40F * l);
-            KharZuulFx.trait(ps, out, tete.subtract(d.scale(0.13 * grand)), tete.subtract(d.scale(0.045 * grand)), vue, 0.10F * grand, 0.9F * l, 0.16F * l, 0.07F * l);
+            Vec3 tete = new Vec3(-95 + 150 * KharZuulFx.alea(i + 31 * tour, 29), 66 + 40 * KharZuulFx.alea(i + 7 * tour, 30), -80 + 160 * KharZuulFx.alea(i + 13 * tour, 31)).add(d.scale(vie));
+            l *= Mth.clamp((float) (tete.y - 24) / 18, 0, 1); // (they go out before they reach him)
+            KharZuulFx.trait(ps, out, tete.subtract(d.scale(0.045 * grand)), tete, vue, 0.13F * grand, l, 0.62F * l, 0.40F * l);
+            KharZuulFx.trait(ps, out, tete.subtract(d.scale(0.13 * grand)), tete.subtract(d.scale(0.045 * grand)), vue, 0.07F * grand, 0.9F * l, 0.16F * l, 0.07F * l);
         }
         // the one that is for him
         float[] c = k.species().fxAt(k.clip() + "@coeur", FRAPPE);
@@ -158,16 +159,19 @@ public final class TroneFx {
                 Vec3 p = chemin(coeur, Math.max(0, u - 0.30 + 0.30 * i / 14.0), k.siegeCap());
                 if (avant != null && avant.distanceToSqr(p) > 1.0E-4) {
                     float f = i / 14.0F;
-                    KharZuulFx.trait(ps, out, avant, p, vue, 0.62F * gros * f, 0.95F * f, 0.20F * f * f, 0.08F * f);
-                    KharZuulFx.trait(ps, out, avant, p, vue, 0.26F * gros * f, f, 0.80F * f, 0.60F * f);
+                    KharZuulFx.trait(ps, out, avant, p, vue, 0.30F * gros * f, 0.80F * f, 0.16F * f * f, 0.07F * f);
+                    // (the white heart of the trail a little nearer to the eye: two flat ribbons at one depth would fight)
+                    Vec3 z = vue.subtract(p).normalize().scale(0.35);
+                    KharZuulFx.trait(ps, out, avant.add(z), p.add(z), vue, 0.12F * gros * f, f, 0.80F * f, 0.60F * f);
                 }
                 avant = p;
             }
             ps.pushPose();
             ps.translate(avant.x, avant.y, avant.z);
             ps.mulPose(Minecraft.getInstance().getEntityRenderDispatcher().cameraOrientation());
-            KharZuulFx.anneau(ps, out, 0, 0.42F * gros, 0, 1, 0.92F, 0.78F, false);
-            KharZuulFx.anneau(ps, out, 0.42F * gros, 0.95F * gros, 0, 0.85F, 0.22F, 0.10F, false);
+            KharZuulFx.anneau(ps, out, 0, 0.24F * gros, 0, 1, 0.92F, 0.78F, false);
+            KharZuulFx.anneau(ps, out, 0.24F * gros, 0.40F * gros, 0, 0.95F, 0.42F, 0.20F, false);
+            KharZuulFx.anneau(ps, out, 0.40F * gros, 0.80F * gros, 0, 0.35F, 0.07F, 0.03F, false);
             ps.popPose();
         } else if (t >= FRAPPE && t < FRAPPE + 0.55F) {
             // it bursts on the heart: rays, a ring
@@ -184,6 +188,38 @@ public final class TroneFx {
                 KharZuulFx.trait(ps, out, coeur.add(w.scale(g * 0.25)), coeur.add(w.scale(g)), vue, 0.12F * (1 - d), l, 0.45F * l, 0.22F * l);
             }
         }
+    }
+
+    /** The dome of the sky takes the colour of blood: a veil over whatever this world draws up there, thicker at the horizon. */
+    @SubscribeEvent
+    public static void voile(net.minecraftforge.client.event.RenderLevelStageEvent e) {
+        if (e.getStage() != net.minecraftforge.client.event.RenderLevelStageEvent.Stage.AFTER_SKY || rouge < 0.01F) {
+            return;
+        }
+        com.mojang.blaze3d.systems.RenderSystem.enableBlend();
+        com.mojang.blaze3d.systems.RenderSystem.defaultBlendFunc();
+        com.mojang.blaze3d.systems.RenderSystem.disableCull();
+        com.mojang.blaze3d.systems.RenderSystem.disableDepthTest();
+        com.mojang.blaze3d.systems.RenderSystem.depthMask(false);
+        com.mojang.blaze3d.systems.RenderSystem.setShader(net.minecraft.client.renderer.GameRenderer::getPositionColorShader);
+        org.joml.Matrix4f m = e.getPoseStack().last().pose();
+        var t = com.mojang.blaze3d.vertex.Tesselator.getInstance();
+        var b = t.getBuilder();
+        b.begin(com.mojang.blaze3d.vertex.VertexFormat.Mode.QUADS, com.mojang.blaze3d.vertex.DefaultVertexFormat.POSITION_COLOR);
+        float[] haut = {-0.5F, -0.05F, 0.12F, 0.40F, 0.80F, 1.0F}, voile = {0.0F, 0.50F, 0.62F, 0.52F, 0.46F, 0.46F}, r = {0.20F, 0.46F, 0.44F, 0.26F, 0.16F, 0.14F};
+        for (int i = 0; i + 1 < haut.length; i++) {
+            for (int j = 0; j < 24; j++) {
+                for (int c = 0; c < 4; c++) {
+                    int k = i + (c == 1 || c == 2 ? 1 : 0);
+                    double a = 2 * Math.PI * (j + (c >= 2 ? 1 : 0)) / 24, l = Math.sqrt(1 - haut[k] * haut[k]);
+                    b.vertex(m, (float) (Math.cos(a) * l * 90), haut[k] * 90, (float) (Math.sin(a) * l * 90)).color(r[k], 0.02F, 0.045F, voile[k] * rouge).endVertex();
+                }
+            }
+        }
+        t.end();
+        com.mojang.blaze3d.systems.RenderSystem.depthMask(true);
+        com.mojang.blaze3d.systems.RenderSystem.enableDepthTest();
+        com.mojang.blaze3d.systems.RenderSystem.enableCull();
     }
 
     /** The light of the sky goes to a dark red while he rises. */

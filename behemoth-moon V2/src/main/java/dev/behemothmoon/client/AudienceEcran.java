@@ -105,6 +105,9 @@ public final class AudienceEcran extends Screen {
         }
         RenderSystem.enableBlend();
         int large = Math.min(width - 60, 380), n = font.split(Component.literal(texte), large).size();
+        while (n > 1 && large > 90 && font.split(Component.literal(texte), large - 8).size() == n) {
+            large -= 8; // (lines of the same length, no word left alone)
+        }
         // the words above the answers, never under them
         int y = Math.min((int) (height * 0.645F), hautDesChoix() - 23 - n * 11);
         String nom = "KHAR'ZUUL";

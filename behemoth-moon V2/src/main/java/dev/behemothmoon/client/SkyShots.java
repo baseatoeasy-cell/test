@@ -7977,7 +7977,13 @@ public final class SkyShots {
         STEPS.add(mc2 -> {
             var k = zuulClient(mc2);
             log("trone: roi " + (k == null ? "ABSENT" : k.position() + " assis " + k.assis() + " trone " + k.trone() + " clip " + k.clip()) + ", cap " + dev.behemothmoon.client.CapHud.cap());
-            return shot(mc2, "kz_trone_01_boussole");
+            mc2.options.hideGui = false;
+            return 6;
+        });
+        STEPS.add(mc2 -> shot(mc2, "kz_trone_01_boussole"));
+        STEPS.add(mc2 -> {
+            mc2.options.hideGui = true;
+            return 2;
         });
         aller.accept(c.add(-7.5, 0.4, -10.5), new float[]{-35.5F, -14, 1, 24});
         STEPS.add(mc2 -> shot(mc2, "kz_trone_02_statue"));
@@ -8026,7 +8032,7 @@ public final class SkyShots {
         STEPS.add(mc2 -> 70);
         STEPS.add(mc2 -> zuulRepond(mc2, "debout", 0));
         // from the side, to see him rise
-        int[][] leve = {{29, 1}, {41, 2}, {82, 3}, {122, 4}, {170, 5}, {222, 6}, {256, 7}, {268, 8}, {300, 9}};
+        int[][] leve = {{24, 1}, {38, 2}, {43, 3}, {110, 4}, {170, 5}, {222, 6}, {254, 7}, {268, 8}, {300, 9}};
         int[] depart = {0};
         STEPS.add(mc2 -> {
             depart[0] = 0;
@@ -8041,9 +8047,10 @@ public final class SkyShots {
             STEPS.add(mc2 -> {
                 var k = zuulClient(mc2);
                 int u = k == null ? 9999 : (int) mc2.level.getGameTime() - k.clipStart();
-                if (k != null && (q[1] <= 7 ? k.clip().endsWith("trone_leve") && u < q[0] : depart[0]++ < (q[1] == 8 ? 14 : 34))) {
+                if (k != null && (q[1] <= 7 ? k.clip().endsWith("trone_leve") && u < q[0] : depart[0]++ < (q[1] == 8 ? 8 : 40))) {
                     index--; // (not yet: the same step again)
                     polling = true;
+                    mc2.options.hideGui = q[1] < 9; // (his name, on the last one)
                     return 1;
                 }
                 log("trone: " + (k == null ? "ABSENT" : k.clip() + " a " + u + " trone " + k.trone() + " en " + k.position()));
@@ -8057,6 +8064,7 @@ public final class SkyShots {
                 moon.getEntitiesOfClass(dev.behemothmoon.kharzuul.KharZuul.class, new net.minecraft.world.phys.AABB(new BlockPos(bx, y, bz)).inflate(90)).forEach(net.minecraft.world.entity.Entity::discard);
                 sp(server).setGameMode(net.minecraft.world.level.GameType.CREATIVE);
             });
+            mc2.options.hideGui = true;
             return 20;
         });
     }

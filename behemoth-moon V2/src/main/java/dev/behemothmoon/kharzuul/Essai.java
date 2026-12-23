@@ -90,6 +90,7 @@ public final class Essai {
                 KharZuul.ESSAI.add(a);
                 KharZuul.journal = Essai::note;
                 ecrire("apparu : " + roi.etat() + ", boite " + roi.getBbWidth() + " x " + roi.getBbHeight());
+                roi.setYRot(0);
                 roi.sleepAt(new BlockPos(0, Y, 0));
                 a.setPos(0, Y + 1, 8);
             } else if (t > 0 && !combattu) {
@@ -193,7 +194,7 @@ public final class Essai {
     private static void trone(ServerLevel w) {
         dire(roi.audience().resume());
         if (t == 30) {
-            var solides = w.getEntityCollisions(a, new AABB(-0.3, Y + 1.2, 4.0, 0.3, Y + 2.0, 4.6));
+            var solides = w.getEntityCollisions(a, new AABB(-0.3, Y + 1.2, 4.4, 0.3, Y + 2.0, 5.0));
             ecrire("assis : " + roi.assis() + ", marches solides : " + !solides.isEmpty() + ", dossier : " + !w.getEntityCollisions(a, new AABB(-0.3, Y + 7, -3.6, 0.3, Y + 8, -3.2)).isEmpty() + ", regard " + roi.getYRot());
             roi.hurt(w.damageSources().playerAttack(a), 9);
             ecrire("frappe assis : vie " + roi.getHealth());
@@ -214,6 +215,7 @@ public final class Essai {
         if (u == 1) {
             KharZuul.ESSAI.remove(b);
             roi = (KharZuul) ModCreatures.TYPES.get("khar_zuul").get().spawn(w, new BlockPos(0, Y + 1, 0), MobSpawnType.COMMAND);
+            roi.setYRot(0);
             roi.sleepAt(new BlockPos(0, Y, 0));
             a.setPos(0, Y + 1, 9);
         } else if (u == 10) {
