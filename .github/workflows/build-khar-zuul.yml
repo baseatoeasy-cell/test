@@ -111,7 +111,7 @@ jobs:
           guiScale:2
           bobView:false
           narrator:0
-          soundCategory_master:0.0
+          soundCategory_master:1.0
           lang:fr_fr
           OPT
           sed -i 's/^ *//' "$G/options.txt"
