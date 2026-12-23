@@ -897,6 +897,9 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
             tue = true;
             return super.hurt(source, amount);
         }
+        if (tourelle(source)) {
+            return false; // neither wakes him nor wounds him
+        }
         Entity qui = source.getEntity();
         if (!eveille) {
             if (assis()) {
@@ -908,7 +911,7 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
             }
             return false;
         }
-        if (hors() || !(qui instanceof Player) && !(source.getDirectEntity() instanceof Projectile) || tourelle(source.getDirectEntity()) || tourelle(qui)) {
+        if (hors() || !(qui instanceof Player) && !(source.getDirectEntity() instanceof Projectile)) {
             return false;
         }
         Suivi s = qui == null ? null : suivis.get(qui.getUUID());
@@ -1052,6 +1055,12 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
     static boolean tourelle(Entity e) {
         var k = e == null || e instanceof Player ? null : net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKey(e.getType());
         return k != null && TOURELLES.contains(k.getNamespace());
+    }
+
+    /** Sentinelles credits its owner with every shot: the kind of damage is what gives the machine away. */
+    static boolean tourelle(DamageSource d) {
+        return tourelle(d.getDirectEntity()) || tourelle(d.getEntity())
+                || d.typeHolder().unwrapKey().map(k -> TOURELLES.contains(k.location().getNamespace())).orElse(false);
     }
 
     static final Set<String> TOURELLES = Set.of("sentinelles", "mekanism_turrets", "mekanismturrets", "openmodularturrets", "k_turrets");
@@ -2506,8 +2515,8 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         double a0 = random.nextDouble() * 6.283;
         for (int i = 0; i < n; i++) {
             Vec3 c = position().add(Math.cos(a0 + 6.283 * i / n) * r, 0, Math.sin(a0 + 6.283 * i / n) * r);
-            if (mult <= 0 && presents.stream().anyMatch(p -> Math.hypot(p.getX() - c.x, p.getZ() - c.z) < 3.2)) {
-                continue;
+            if (mult <= 0 && presents.stream().anyMatch(p -> Math.hypot(p.getX() - c.x, p.getZ() - c.z) < 3.2 || Math.abs(Mth.wrapDegrees(yawTo(p.position()) - yawTo(c))) < 20 && plat(p.position()) > r)) {
+                continue; // (nothing between you and him: it is him you must see)
             }
             effets.add(new Effets.Colonne(Effets.auSol(w, c), 1.7, haut, mult, mult > 0 ? 16 : 5 + i % 4, 34, Attaque.ONDE));
         }

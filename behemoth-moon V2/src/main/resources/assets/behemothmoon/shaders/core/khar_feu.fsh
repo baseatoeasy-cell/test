@@ -86,7 +86,7 @@ vec4 trou(vec2 p, float leve, float force) {
     c = vec4(vec3(0.05, 0.004, 0.008) * ombre, ombre);
     float halo = exp(-max(0.0, r - 1.0) * 1.7) * 0.55 * smoothstep(4.4, 2.6, r);
     c.rgb += vec3(0.85, 0.14, 0.05) * halo * force;
-    vec4 dq = vec4(feu(clamp(vif * 1.05, 0.0, 1.0)) * smoothstep(0.05, 0.35, vif), smoothstep(0.05, 0.45, vif) * 0.92);
+    vec4 dq = vec4(feu(0.80 * (1.0 - exp(-1.75 * vif))) * smoothstep(0.05, 0.35, vif), smoothstep(0.05, 0.45, vif) * 0.92);
     if (!devant) {
         c = dq + c * (1.0 - dq.a);
     }

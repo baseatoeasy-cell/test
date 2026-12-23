@@ -68,6 +68,12 @@ for nom, pts in par.items():
     env = np.interp(m / F + pts[0][0], [p[0] for p in pts], [p[1] for p in pts]).astype(np.float32)
     mix[i0:i1] += a[m % len(a)] * env[:, None] * 0.8
 crete = float(np.abs(mix).max()) or 1.0
-mix = np.tanh(mix * 0.9) if crete > 1 else mix
+# what a sound card does when everything speaks at once: it turns the whole down for an instant, it does not tear it
+b = F // 100; k = len(mix) // b + 1
+env = np.array([np.abs(mix[i * b:(i + 1) * b]).max() if i * b < len(mix) else 0 for i in range(k)], np.float32)
+g = np.minimum(1.0, 0.80 / np.maximum(env, 1e-6)); bas = g.copy()
+for d in range(1, 4): bas[:-d] = np.minimum(bas[:-d], g[d:])           # it is ready before the blow
+for i in range(1, k): bas[i] = min(bas[i], bas[i - 1] + 0.022)         # and comes back in half a second
+mix *= np.interp(np.arange(len(mix)) / b, np.arange(k) + 0.5, bas).astype(np.float32)[:, None]; mix = np.clip(mix, -0.97, 0.97)
 print(len(sons), "sons,", len(par), "musiques, crete", round(crete, 2))
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", D + "/film-muet.mp4", "-f", "f32le", "-ar", str(F), "-ac", "2", "-i", "-", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", D + "/film.mp4"], input=mix.astype(np.float32).tobytes(), check=True)

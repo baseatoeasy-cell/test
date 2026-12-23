@@ -38,6 +38,8 @@ public final class Cerveau {
     private double patience = 0.6;
     /** Phases of the second life in which the hammer has fallen, and in which the wyverns were called: once each, never more. */
     private int marteaux, appels, vols;
+    /** Blows struck close to you since he last used his bow or his fire. */
+    private int pres;
     /** What is left of him when he asks for the hammer, and when he leaves the ground: phases 4, 5 and 6. */
     private static final double[] MARTEAU = {0.88, 0.56, 0.30}, VOL = {0.80, 0.46, 0.22};
 
@@ -209,7 +211,7 @@ public final class Cerveau {
             case RAFALE -> n *= (v.distance() > 14 ? 1.7 : 1.0) * (v.vitesse() > 3 ? 1.4 : 1) * (perche ? 1.8 : 1) * (v.visible() || v.abri() ? 1 : 0.05) * (v.fleches() > 0 ? 1.4 : 1);
             case BOULES -> n *= (v.distance() > 10 ? 1.4 : 0.9) * (v.immobile() > 0.8 ? 1.6 : 1) * (perche ? 1.7 : 1) * (v.abri() ? 2.0 : 1);
             case ECLAIRS -> n *= (v.loin() > 2 || v.distance() > 12 ? 1.5 : 0.7) * (perche ? 1.8 : 1) * (v.joueurs() > 1 ? 1.4 : 1) * (v.cache() > 1.5 ? 1.6 : 1);
-            case BOND -> n *= !v.recule() ? 0 : retrait(v) ? 4.0 : v.coups() >= 2 ? 0.7 : 0.12;
+            case BOND -> n *= !v.recule() ? 0 : retrait(v) ? 4.0 : pres >= 2 ? 1.8 : v.coups() >= 2 ? 0.7 : 0.12;
             case ESTOC -> n *= (v.recul() > 2.0 ? 2.0 : 1.1) * (v.voie() ? 1 : 0.1) * (v.soigne() ? 2.2 : 1) * (perche ? 0.1 : 1);
             case SAISIE -> n *= (v.bouclier() ? 2.6 : 0.35) * (v.joueurs() == 1 || v.proches() == 1 ? 1 : 0.3) * (face ? 1 : 0.1);
             case VEINES -> n *= (v.joueurs() > 1 && v.ecart() > 8 ? 2.0 : 0.8) * (v.immobile() > 1.2 ? 2.0 : 1) * (perche ? 0.15 : 1);
@@ -229,6 +231,10 @@ public final class Cerveau {
         if (retrait(v)) {
             // he does not mix with those who fight for him, unless he is caught with his back to the void
             n *= a.distance() ? 1.6 : a == Attaque.BOND ? 1 : v.recule() || v.distance() > 6.5 ? 0.03 : 0.8;
+        }
+        if (v.vie() == 1 && a.distance()) {
+            // two blows at close quarters, a leap back, and his bow: he does not stay glued to you
+            n *= derniere == Attaque.BOND ? 2.6 : pres >= 2 ? 1.7 : 1.15;
         }
         if (v.abri() && (a == Attaque.POING || a == Attaque.TAILLE || a == Attaque.RUEE)) {
             n *= 1.8;
@@ -271,6 +277,11 @@ public final class Cerveau {
             appels |= 1 << phase;
         } else if (a == Attaque.ENVOL) {
             vols |= 1 << phase;
+        }
+        if (a.distance()) {
+            pres = 0;
+        } else if (a != Attaque.BOND && !a.reflexe() && !a.mecanique()) {
+            pres++;
         }
         if (a == Attaque.OMBRES) {
             // the wave never comes on top of the shadows

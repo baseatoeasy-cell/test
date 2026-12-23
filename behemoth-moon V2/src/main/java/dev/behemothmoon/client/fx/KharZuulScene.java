@@ -329,6 +329,14 @@ public final class KharZuulScene {
         RenderSystem.defaultBlendFunc();
     }
 
+    /** Burning in the middle of all this hides everything one must see: the flames stay at the bottom of the screen. */
+    @SubscribeEvent
+    public static void flammes(net.minecraftforge.client.event.RenderBlockScreenEffectEvent e) {
+        if (force > 0.5F && e.getOverlayType() == net.minecraftforge.client.event.RenderBlockScreenEffectEvent.OverlayType.FIRE) {
+            e.getPoseStack().translate(0, -0.30, 0);
+        }
+    }
+
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void brume(ViewportEvent.ComputeFogColor e) {
         float f = doux(Mth.lerp((float) e.getPartialTick(), forceO, force)) * 0.94F;

@@ -378,6 +378,7 @@ public final class KharZuulFilm {
             ordre("gamerule doMobSpawning false");
             ordre("gamerule keepInventory true");
             ordre("gamerule sendCommandFeedback false");
+            ordre("gamerule announceAdvancements false");
             ordre("difficulty hard");
         }, null);
         moment("arene", 9, false, () -> ordre("behemothmoon kharzuul arene"), null);
@@ -608,6 +609,7 @@ public final class KharZuulFilm {
             });
         }
         filme = m.filme;
+        mc.getToasts().clear();
         m.chaque.accept(tick);
         tick++;
         if (filme) {
