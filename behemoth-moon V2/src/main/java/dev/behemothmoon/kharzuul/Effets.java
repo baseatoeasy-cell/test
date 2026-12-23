@@ -227,7 +227,6 @@ final class Effets {
                 double s = v.x * d.x + v.z * d.z, e = Math.abs(v.x * d.z - v.z * d.x);
                 if (mult > 0 && s > 0 && s < l && e < demi + 0.3 && p.getY() - sol(w, p.getX(), p.getZ(), p.getY()) < 0.9 && pris.add(p.getUUID())) {
                     roi.frappe(p, a, mult, 0.25, 0.15, o.add(d.scale(s - 1)), false);
-                    p.setSecondsOnFire(2);
                 }
             }
             return now < depart + reste;
@@ -396,7 +395,6 @@ final class Effets {
                 for (ServerPlayer p : roi.combattants()) {
                     if (Math.hypot(p.getX() - c.x, p.getZ() - c.z) < r + 0.2 && p.getY() - c.y < haut && p.getY() > c.y - 2 && pris.add(p.getUUID())) {
                         roi.frappe(p, a, mult, 0.5, 0.6, c, false);
-                        p.setSecondsOnFire(2);
                     }
                 }
             }

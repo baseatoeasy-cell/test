@@ -140,14 +140,14 @@ public final class KharZuulCamera {
             }
             case EPAULE_JOUEUR -> new Vec3[]{yeux.add(d.scale(2.7 - 0.05 * t)).add(cote.scale(sens * (1.35 + 0.03 * t))).add(0, 0.55, 0), tete.add(0, -0.6, 0)};
             case EPAULE_ROI -> new Vec3[]{tete.add(d.scale(-3.6)).add(cote.scale(sens * (3.7 - 0.05 * t))).add(0, 1.9, 0), yeux.add(0, -0.3, 0)};
-            case VISAGE -> new Vec3[]{tete.add(d.scale(4.4 - 0.10 * Math.min(t, 8))).add(cote.scale(sens * 1.7)).add(0, -0.55, 0), tete.add(0, 0.12, 0)};
+            case VISAGE -> new Vec3[]{tete.add(d.scale(4.4 - 0.10 * Math.min(t, 8))).add(cote.scale(sens * 1.7)).add(0, -0.75, 0), tete.add(0, -0.62, 0)};
             case ETOILE -> {
                 // low at the foot of the steps: the star comes down on him, and the eyes come down with it
                 double u = doux((t - 0.6) / 1.5);
                 Vec3 c = siege.add(Vec3.directionFromRotation(0, cap).scale(12.5)).add(cote.scale(sens * 4.5)).add(0, 1.3, 0);
                 yield new Vec3[]{c, siege.add(0, Mth.lerp(u, 21, 5.6), 0)};
             }
-            case REVEIL -> new Vec3[]{tete.add(Vec3.directionFromRotation(0, cap).scale(5.6 - 0.45 * Math.min(4, t))).add(cote.scale(sens * 0.9)).add(0, -0.9, 0), tete.add(0, 0.05, 0)};
+            case REVEIL -> new Vec3[]{tete.add(Vec3.directionFromRotation(0, cap).scale(5.6 - 0.45 * Math.min(4, t))).add(cote.scale(sens * 0.9)).add(0, -0.9, 0), tete.add(0, -0.25, 0)};
             case DEBOUT -> {
                 // from the ground: he grows
                 Vec3 c = siege.add(Vec3.directionFromRotation(0, cap).scale(8.6)).add(cote.scale(-sens * 3.8)).add(0, 0.7 + 0.35 * t, 0);

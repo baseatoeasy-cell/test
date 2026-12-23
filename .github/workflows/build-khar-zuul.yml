@@ -212,7 +212,7 @@ jobs:
           python3 "behemoth-moon V2/tools/ci/film_sons.py" "$D" "behemoth-moon V2/src/main/resources" "$HOME/mc/assets" > /tmp/out/sons.txt 2>&1 || true
           cp "$D"/film.mp4 /tmp/out/ 2>/dev/null || cp "$D"/film-muet.mp4 /tmp/out/ 2>/dev/null || true
           find /tmp/out -name "*.mp4" -size +95M -exec sh -c 'split -b 90M "$1" "$1.partie-" && rm "$1"' _ {} \;
-          grep -E "^P" "$D"/film-sons.txt > /tmp/out/moments.txt || true
+          grep -E "^[PN] " "$D"/film-sons.txt > /tmp/out/moments.txt || true
           cp "$D"/film-ffmpeg.txt /tmp/out/ 2>/dev/null || true
           [ -f plain-latest.log ] && grep -E "SkyShots|CHAT|khar_zuul|ERROR|Exception|Caused|at dev.behemothmoon|at net.minecraft" plain-latest.log | head -700 > /tmp/out/journal.txt
           cd /tmp/out

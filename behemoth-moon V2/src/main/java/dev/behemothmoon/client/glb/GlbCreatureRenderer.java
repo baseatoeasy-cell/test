@@ -202,7 +202,7 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
             light = 0;
         }
         poseStack.scale(growK, growK, growK);
-        int overlay = entity instanceof dev.behemothmoon.creature.OmbreDuBras ? net.minecraft.client.renderer.texture.OverlayTexture.pack(0.0F, true) : (entity instanceof dev.behemothmoon.creature.Thalven || entity instanceof dev.behemothmoon.kharzuul.KharZuul) && entity.deathTime > 0 ? net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY : LivingEntityRenderer.getOverlayCoords(entity, 0.0F);
+        int overlay = entity instanceof dev.behemothmoon.creature.OmbreDuBras ? net.minecraft.client.renderer.texture.OverlayTexture.pack(0.0F, true) : (entity instanceof dev.behemothmoon.creature.Thalven || entity instanceof dev.behemothmoon.kharzuul.KharZuul) && entity.deathTime > 0 || entity instanceof dev.behemothmoon.kharzuul.KharZuul && entity.hurtTime < 8 ? net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY : LivingEntityRenderer.getOverlayCoords(entity, 0.0F);
         // v2.25.1 - parts hidden by the creature's state (the Gecko's dropped tail)
         java.util.Set<String> hidden = java.util.Collections.emptySet();
         if (species.behavior.has("hide") && entity.state() != 0) {

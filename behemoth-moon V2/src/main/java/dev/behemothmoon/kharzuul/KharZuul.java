@@ -996,7 +996,19 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         p.hurt(damageSources().mobAttack(this), (float) (getAttributeValue(Attributes.ATTACK_DAMAGE) * mult * (1 + deroule.bonus())));
         Vec3 d = p.position().subtract(centre).multiply(1, 0, 1);
         d = d.lengthSqr() < 1e-4 ? Vec3.directionFromRotation(0, cap) : d.normalize();
-        p.setDeltaMovement(p.getDeltaMovement().scale(0.4).add(d.x * recul, haut, d.z * recul));
+        if (recul > 0 && level() instanceof ServerLevel w) {
+            // he strikes you down, he does not push you off his island
+            for (double q = 1.5; q <= 3 + 7 * recul; q += 1.5) {
+                Vec3 z = p.position().add(d.scale(q));
+                double y = Effets.sol(w, z.x, z.z, p.getY());
+                if (w.getBlockState(BlockPos.containing(z.x, y - 0.5, z.z)).isAir()) {
+                    recul = Math.min(recul, 0.07 * (q - 1.5));
+                    haut = Math.min(haut, 0.22);
+                    break;
+                }
+            }
+        }
+        p.setDeltaMovement(p.getDeltaMovement().scale(recul < 0.3 ? 0.1 : 0.4).add(d.x * recul, haut, d.z * recul));
         p.hurtMarked = true;
     }
 
@@ -1174,9 +1186,15 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         note("dit " + cle);
         for (ServerPlayer p : w.players()) {
             if (p.distanceToSqr(this) < ARENE * ARENE) {
-                p.sendSystemMessage(l, false);
+                // (on the screen, as when he sits: not in the chat, where nobody reads in the middle of a fight)
+                Audience.envoyer(p, new Audience.Parole(getId(), cle, List.of(), (byte) 4));
             }
         }
+    }
+
+    /** (for the film and the trial) told each thing he does. */
+    public static void ecouter(java.util.function.Consumer<String> qui) {
+        journal = qui;
     }
 
     static void note(String quoi) {

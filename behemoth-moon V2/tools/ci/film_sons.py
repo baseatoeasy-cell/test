@@ -42,7 +42,7 @@ for t, loc, x, y, z, vol, pit, rel, att, _ in sons:
     if a is None or not len(a): continue
     pit = min(2.0, max(0.5, pit))
     if abs(pit - 1) > 0.005:
-        m = np.arange(0, len(a) - 1, pit); i = m.astype(int); w = (m - i)[:, None].astype(np.float32); a = a[i] * (1 - w) + a[i + 1] * w
+        m = np.arange(0, len(a) - 1.001, pit); m = m[m < len(a) - 1]; i = m.astype(int); w = (m - i)[:, None].astype(np.float32); a = a[i] * (1 - w) + a[i + 1] * w
     g, pan = min(1.0, vol), 0.0
     if not rel and att > 0:
         v = vue.get(round(t * 24)) or vue.get(round(t * 24) - 1)

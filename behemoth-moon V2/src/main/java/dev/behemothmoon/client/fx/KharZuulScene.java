@@ -118,6 +118,10 @@ public final class KharZuulScene {
         ROIS.clear();
         OMBRES.clear();
         force = forceO = rage = oeil = eclair = 0;
+        if (cielDe != null) {
+            ecrireNuages(cielDe, nuagesAvant);
+            cielDe = null;
+        }
     }
 
     @SubscribeEvent
@@ -156,6 +160,8 @@ public final class KharZuulScene {
             if (m >= 1 && m <= 6) {
                 vf = 1;
                 vr = new float[]{0.10F, 0.38F, 0.66F, 0.62F, 0.82F, 1.0F}[m - 1];
+                // (the day dies little by little: some of it is left while he is only the King)
+                vf = new float[]{0.70F, 0.86F, 1.0F, 1.0F, 1.0F, 1.0F}[m - 1];
             } else if (m == 8) {
                 vf = 1;
                 vr = c.equals("chute") && depuis(roi, 0) < 6 ? 0.15F : 0.95F;
@@ -182,6 +188,49 @@ public final class KharZuulScene {
         rage += Mth.clamp(vr - rage, -0.02F, 0.03F);
         oeil += (vo - oeil) * 0.05F;
         eclair *= 0.74F;
+        nuages(mc.level.effects());
+    }
+
+    private static java.lang.reflect.Field hauteurNuages;
+    private static net.minecraft.client.renderer.DimensionSpecialEffects cielDe;
+    private static float nuagesAvant;
+
+    /** The white clouds of the day have nothing to do in this sky: they rise and are gone, and come back with the light. */
+    private static void nuages(net.minecraft.client.renderer.DimensionSpecialEffects ciel) {
+        if (cielDe != null && (cielDe != ciel || force < 0.01F)) {
+            ecrireNuages(cielDe, nuagesAvant);
+            cielDe = null;
+        }
+        if (force < 0.01F) {
+            return;
+        }
+        if (cielDe == null) {
+            nuagesAvant = ciel.getCloudHeight();
+            if (Float.isNaN(nuagesAvant)) {
+                return;
+            }
+            cielDe = ciel;
+        }
+        ecrireNuages(ciel, force > 0.55F ? Float.NaN : nuagesAvant + 420 * force * force);
+    }
+
+    private static void ecrireNuages(net.minecraft.client.renderer.DimensionSpecialEffects ciel, float h) {
+        try {
+            if (hauteurNuages == null) {
+                for (java.lang.reflect.Field f : net.minecraft.client.renderer.DimensionSpecialEffects.class.getDeclaredFields()) {
+                    if (f.getType() == float.class && !java.lang.reflect.Modifier.isStatic(f.getModifiers())) {
+                        f.setAccessible(true);
+                        hauteurNuages = f;
+                        break;
+                    }
+                }
+            }
+            if (hauteurNuages != null) {
+                hauteurNuages.setFloat(ciel, h);
+            }
+        } catch (ReflectiveOperationException | RuntimeException x) {
+            cielDe = null; // (they stay: nothing else depends on it)
+        }
     }
 
     static void tonnerre(float f, Vec3 d) {
@@ -473,6 +522,18 @@ public final class KharZuulScene {
             }
         }
 
+        /** A red thread that hangs and shivers between two points. */
+        void fil(Vec3 p, Vec3 q, double w, int graine) {
+            Vec3 av = p, d = q.subtract(p), x = d.cross(new Vec3(0, 1, 0)).normalize();
+            double pend = Math.min(2.2, d.length() * 0.10);
+            for (int i = 1; i <= 9; i++) {
+                float u = i / 9.0F, k = Mth.sin(Mth.PI * u);
+                Vec3 z = p.add(d.scale(u)).add(0, -pend * k, 0).add(x.scale(0.28 * k * Mth.sin(t * 5 + u * 9 + graine)));
+                ruban(av, z, w * 2.4, w * 2.4, 0, 1, 0.90F, 0.05F, 0.03F, 0.80F, ECLAIR, graine, 1);
+                av = z;
+            }
+        }
+
         /** A bolt from one point to another, broken in the same way for a few images. */
         void foudre(Vec3 p, Vec3 q, double w, double casse, int parts, float r, float g, float bl, float a, int graine) {
             Vec3 d = q.subtract(p), x = d.cross(new Vec3(0.31, 0.2, 0.93)).normalize(), y = d.cross(x).normalize(), av = p;
@@ -551,7 +612,8 @@ public final class KharZuulScene {
         penombre(e, f);
         BufferBuilder b = Tesselator.getInstance().getBuilder();
         b.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR_TEX_LIGHTMAP);
-        float t = temps(p);
+        // (four minutes, then again: everything in the shader comes back to the same place by then)
+        float t = ((mc.level.getGameTime() % 4800L) + p) / 20.0F;
         // (the way the camera is turned is put in the model view matrix below, once: what the game leaves there differs from a stage to another)
         Pinceau g = new Pinceau(b, new Matrix4f(), e.getCamera(), t);
         long now = mc.level.getGameTime();
@@ -703,7 +765,7 @@ public final class KharZuulScene {
         double monte = coeur == null ? 0 : Math.max(0, coeur.y - o.y - 5.54 * s - 0.7);
         Vec3 pied = coeur == null ? o : new Vec3(Mth.lerp(0.7, o.x, coeur.x), o.y + monte, Mth.lerp(0.7, o.z, coeur.z));
         float a = k.auraVue();
-        aura(g, pied, s, a, (int) (Math.min(1.3F, a) * (k.variant() == 2 ? 34 : 26)), 0, k.variant() == 2 ? 0.16F : 0.30F);
+        aura(g, pied, s, a, (int) (Math.min(1.3F, a) * (k.variant() == 2 ? 46 : 44)), 0, k.variant() == 2 ? 0.16F : 0.30F);
         switch (clip) {
             case "boules", "vol_jette", "eclairs", "vol_leve", "foudre", "meteorites" -> mains(g, k, clip, c, s, partial);
             case "vol_balaie", "rayon" -> rayon(g, k, clip, c, s, partial);
@@ -831,8 +893,8 @@ public final class KharZuulScene {
             return;
         }
         float e = Mth.clamp((c - a) / 0.10F, 0, 1) * Mth.clamp((b - c) / 0.16F, 0, 1);
-        double w = (r ? 1.9 : 1.35) * e * (1 + 0.08 * Mth.sin(47 * g.t));
-        g.ruban(o, fin, w * 0.8, w * 1.15, 0, (float) l, 1, 1, 1, 1, RAYON, 3, 0);
+        double w = (r ? 1.5 : 1.15) * e * (1 + 0.08 * Mth.sin(47 * g.t));
+        g.ruban(o, fin, w, w * 0.95, 0, (float) l, 1, 1, 1, 1, RAYON, 3, 0);
         g.lueur(o, 3.6 * e, 1.0F, 0.80F, 0.45F, 0.9F, 0.4F);
         g.lueur(fin.add(0, 0.8, 0), 6.5 * e, 1.0F, 0.42F, 0.10F, 0.95F, 0.35F);
         g.sol(fin, 5.4, 1, 1, 0, e, FISSURES, (int) (g.t * 6), 6);
@@ -981,7 +1043,7 @@ public final class KharZuulScene {
                         Entity x = l.getEntity((int) s.v(i));
                         if (x != null && x.isAlive()) {
                             Vec3 p = x.getPosition(partial).add(0, x.getBbHeight() * 0.7, 0);
-                            g.foudre(p, h, 0.10 + 0.03 * Mth.sin(g.t * 9 + i), 0.55, 7, 0.95F, 0.06F, 0.04F, 0.75F, i + 40 * (int) (g.t * 7));
+                            g.fil(p, h, 0.085 + 0.03 * Mth.sin(g.t * 9 + i), i);
                         }
                     }
                 }

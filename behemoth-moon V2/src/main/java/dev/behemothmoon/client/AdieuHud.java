@@ -28,10 +28,29 @@ public final class AdieuHud {
         e.registerAboveAll("khar_zuul_adieu", AdieuHud::draw);
     }
 
+    private static String mots = "";
+    private static long depuis;
+
+    /** Something he says while he fights: over the screen too, long enough to be read. */
+    static void entendre(String cle) {
+        var mc = Minecraft.getInstance();
+        mots = Component.translatable(Paroles.PREFIXE + cle).getString();
+        depuis = mc.level == null ? 0 : mc.level.getGameTime();
+    }
+
     private static void draw(ForgeGui gui, GuiGraphics g, float partial, int width, int height) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || mc.player == null) {
             return;
+        }
+        if (!mots.isEmpty()) {
+            // (the game's time: it does not run out while the game is paused)
+            float t = (mc.level.getGameTime() - depuis + partial) / 20.0F, d = 2.4F + mots.length() / 19.0F;
+            if (t < 0 || t > d + 0.5F) {
+                mots = "";
+            } else if (!mc.options.hideGui) {
+                dire(mc.font, g, width, height, mots, t, Mth.clamp((d + 0.5F - t) / 0.4F, 0, 1));
+            }
         }
         KharZuul k = null;
         for (var e : mc.level.entitiesForRendering()) {

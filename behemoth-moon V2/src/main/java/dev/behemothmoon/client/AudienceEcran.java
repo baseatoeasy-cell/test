@@ -57,6 +57,10 @@ public final class AudienceEcran extends Screen {
     public static void recevoir(Audience.Parole m) {
         Minecraft mc = Minecraft.getInstance();
         AudienceEcran e = mc.screen instanceof AudienceEcran x && x.roi == m.roi() ? x : null;
+        if (m.genre() == 4) {
+            AdieuHud.entendre(m.noeud());
+            return;
+        }
         if (m.genre() == 2) {
             if (e != null) {
                 e.fini = true;

@@ -47,7 +47,8 @@ void main() {
     vec2 o = Trou.xz / (max(Trou.y, 0.05) + 0.20);
     vec2 q = p - o * Oeil;
     float r = length(q), t = Temps;
-    float a = Oeil * (1.9 / (0.35 + r)) + t * 0.018 * Oeil * (1.0 + 2.0 / (0.6 + r));
+    // (it turns as one piece, and winds and unwinds a little: wound without end, it would become noise)
+    float a = Oeil * (3.3 + 0.40 * sin(t * 0.13)) / (0.35 + r) - t * 0.026;
     q = mat2(cos(a), sin(a), -sin(a), cos(a)) * q;
     vec2 v = q * 1.25 + vec2(t * 0.020, t * 0.011) * (1.0 - 0.6 * Oeil);
     vec2 w = vec2(fbm(v + 1.7), fbm(v * 1.1 + 9.2));

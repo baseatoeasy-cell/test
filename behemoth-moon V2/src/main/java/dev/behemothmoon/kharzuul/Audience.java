@@ -373,7 +373,7 @@ public final class Audience {
 
     // ------------------------------------------------------------------ between the server and the screen
 
-    private static void envoyer(ServerPlayer p, Parole m) {
+    static void envoyer(ServerPlayer p, Parole m) {
         if (!KharZuul.ESSAI.contains(p)) {
             BMNetwork.CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), m);
         }

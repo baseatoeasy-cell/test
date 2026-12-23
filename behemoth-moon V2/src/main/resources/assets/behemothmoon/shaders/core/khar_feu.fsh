@@ -67,11 +67,18 @@ vec4 trou(vec2 p, float leve, float force) {
     float s = max(0.09, abs(leve));
     vec2 q = vec2(g.x + 0.10 * g.y, g.y / s);                      // the disc is a little tilted
     float rho = length(q), an = atan(q.y, q.x);
-    float tour = an + 2.6 / max(rho, 1.0) + t * (1.5 / max(rho, 1.0) + 0.10);
-    vec2 cs = vec2(cos(tour), sin(tour));
-    float raies = 0.55 * n(cs * 1.5 + vec2(rho * 6.5 - t * 0.35, rho * 1.7)) + 0.45 * n(cs * 3.6 + vec2(rho * 1.3, 9.0 + rho * 12.0 + t * 0.2));
+    // long arms of fire that wind round it: they change slowly along the turn, faster across
+    // (the inside turns faster: two layers take turns, each starts again before it is wound too tight)
+    float raies = 0.0;
+    for (int k = 0; k < 2; k++) {
+        float u = fract(t / 16.0 + 0.5 * float(k)), poids = 1.0 - abs(2.0 * u - 1.0);
+        float tour = an + 2.6 / max(rho, 1.0) + (u - 0.5) * 16.0 * 1.35 / max(rho, 1.0) + t * 0.10472;
+        vec2 cs = vec2(cos(tour), sin(tour));
+        raies += poids * (0.58 * n(cs * 1.15 + vec2(rho * 3.4 + 5.0 * float(k), rho * 0.9)) + 0.42 * n(cs * 2.1 + vec2(4.0 + rho * 0.8, rho * 6.2 + 9.0 * float(k))));
+    }
+    raies = smoothstep(0.24, 0.76, raies);
     float lame = smoothstep(1.28, 1.55, rho) * (1.0 - smoothstep(2.3, 4.15, rho));
-    float vif = lame * (0.10 + 1.05 * raies) * (0.92 + 0.30 * cos(an + 0.5)) * mix(1.12, 0.72, smoothstep(1.5, 3.6, rho));
+    float vif = lame * (0.12 + 0.80 * raies) * (0.92 + 0.30 * cos(an + 0.5)) * mix(1.12, 0.72, smoothstep(1.5, 3.6, rho));
     bool devant = q.y * leve > 0.0;
     vec4 c = vec4(0.0);
     // the air is drunk around it
@@ -158,7 +165,8 @@ void main() {
         c.rgb *= col.rgb;
     } else if (genre == 4) {
         float x = abs(uv.x), coeur = smoothstep(0.34, 0.16, x), halo = pow(max(0.0, 1.0 - x), 2.4);
-        c = vec4(mix(col.rgb * halo, vec3(1.0, 0.97, 0.92), coeur), max(coeur, halo * 0.42)) * col.a;
+        // (param: the bond between him and his dead, a red thread; without it, lightning)
+        c = vec4(mix(col.rgb * halo, param > 0.5 ? vec3(1.0, 0.30, 0.16) : vec3(1.0, 0.97, 0.92), coeur), max(coeur, halo * 0.42)) * col.a;
     } else if (genre == 5) {
         c = fissures(uv, col.r, col.g, param) * col.a;
     } else if (genre == 6) {
@@ -187,9 +195,13 @@ void main() {
         c = flamme(uv, param, true) * col.a;
     } else if (genre == 12) {
         vec2 q = (floor(uv * param) + 0.5) / param;
-        float d = n(q * 3.1 + graine), v = smoothstep(0.10, 0.0, abs(d - 0.52)) + 0.5 * step(0.90, h(floor(uv * param) + graine));
-        vec3 k = mix(vec3(0.105, 0.080, 0.088), vec3(0.19, 0.15, 0.155), n(q * 7.0 + graine));
-        c = vec4(mix(k * col.rgb, feu(clamp(0.38 + 0.55 * v, 0.0, 1.0)), clamp(v, 0.0, 1.0) * col.a), 1.0);
+        // basalt, broken: it glows in its cracks and along its edges, never in patches
+        float d = n(q * 2.6 + graine), v = smoothstep(0.075, 0.0, abs(d - 0.5));
+        float arete = smoothstep(0.36, 0.5, max(abs(q.x - 0.5), abs(q.y - 0.5)));
+        v = clamp(v + 0.55 * arete * step(0.45, n(q * 4.0 + graine + 3.0)), 0.0, 1.0);
+        vec3 k = mix(vec3(0.085, 0.062, 0.070), vec3(0.165, 0.125, 0.130), n(q * 6.0 + graine));
+        k = mix(k, vec3(0.34, 0.060, 0.022), 0.45 * col.a);
+        c = vec4(mix(k * col.rgb, feu(0.30 + 0.34 * v) * (0.85 + 0.15 * sin(Temps * 9.0 + graine)), v * col.a), 1.0);
     } else if (genre == 13) {
         float x = abs(uv.x), d = fbm(vec2(uv.y * 0.42 - Temps * 7.0, uv.x * 2.2 + graine)), f = 1.12 - x * (1.05 + 0.75 * d);
         float a = smoothstep(0.02, 0.30, f);

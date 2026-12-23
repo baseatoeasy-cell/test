@@ -127,6 +127,10 @@ public final class KharZuulFilm {
         OutputStream o = ffmpeg.getOutputStream();
         sortie = Channels.newChannel(o);
         image = MemoryUtil.memAlloc(r.width * r.height * 4);
+        KharZuul.ecouter(s -> {
+            sons.println(String.format(Locale.ROOT, "N %.4f %s", t, s));
+            log(String.format(Locale.ROOT, "%.2f %s", t, s));
+        });
         scenario(mc);
         mur = System.currentTimeMillis();
         marche = true;
@@ -300,6 +304,12 @@ public final class KharZuulFilm {
         p.getFoodData().setFoodLevel(20);
     }
 
+    /** (the tester has killed some of them) */
+    private static void tuer(int n) {
+        serveur((p, k) -> p.serverLevel().getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class, new AABB(p.blockPosition()).inflate(70), x -> !(x instanceof KharZuul) && !(x instanceof dev.behemothmoon.kharzuul.Ombre) && x.isAlive())
+                .stream().limit(n).forEach(LivingEntity::kill));
+    }
+
     private static void vie(double part) {
         serveur((p, k) -> {
             if (k != null) {
@@ -444,6 +454,9 @@ public final class KharZuulFilm {
             }
         });
         moment("les morts", 17, true, () -> joue(Jeu.TOURNE, true), i -> {
+            if (i > 110 && i % 24 == 0) {
+                tuer(1);
+            }
             if (i == 150) {
                 attaque("BOULES");
             } else if (i == 230) {
@@ -461,7 +474,10 @@ public final class KharZuulFilm {
                 joue(Jeu.RIEN, false);
             }
         });
-        moment("les ombres", 12, true, () -> joue(Jeu.TOURNE, true), null);
+        moment("les ombres", 12, true, () -> {
+            tuer(40);
+            joue(Jeu.TOURNE, true);
+        }, null);
         moment("la nuit", 8, true, () -> {
             joue(Jeu.COURT, false);
             serveur((p, k) -> {
@@ -506,11 +522,8 @@ public final class KharZuulFilm {
             attaque("ENVOL");
         }, i -> {
             if (i > 150 && i % 45 == 0) {
-                // (the tester has killed one more)
-                serveur((p, k) -> {
-                    soigner(p);
-                    p.serverLevel().getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class, new AABB(p.blockPosition()).inflate(70), x -> !(x instanceof KharZuul) && x.isAlive()).stream().findFirst().ifPresent(LivingEntity::kill);
-                });
+                serveur((p, k) -> soigner(p));
+                tuer(1);
             }
         });
         moment("eveil 5", 6.6, true, () -> {
@@ -585,6 +598,15 @@ public final class KharZuulFilm {
             m.debut.run();
         }
         Moment m = MOMENTS.get(moment);
+        if (tick % 10 == 0 && moment > 3) {
+            // (whoever falls comes back up: a film of a forest is of no use to anyone)
+            serveur((p, k) -> {
+                if (k != null && k.siege() != null && p.getY() < k.siege().y - 5) {
+                    log("le joueur est tombe");
+                    p.connection.teleport(k.siege().x, k.siege().y + 0.2, k.siege().z - 14, 0, 0);
+                }
+            });
+        }
         filme = m.filme;
         m.chaque.accept(tick);
         tick++;
@@ -638,8 +660,8 @@ public final class KharZuulFilm {
             default -> {
             }
         }
-        if (centre.length() > 37) {
-            v = v.add(centre.normalize().scale(-1.6));
+        if (centre.length() > 29) {
+            v = v.scale(0.6).add(centre.normalize().scale(-1.5));
         }
         if (v.lengthSqr() > 0.01) {
             v = v.normalize();
