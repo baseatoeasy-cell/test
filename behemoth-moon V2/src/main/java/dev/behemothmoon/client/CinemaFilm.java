@@ -50,6 +50,8 @@ public final class CinemaFilm {
     private static int idle;
     private static long said;
     private static int images, after, ticks;
+    /** Images that went by before the film took the screen: the fall goes on, nothing is recorded. */
+    private static int early;
     private static double base;
     private static Timer timer;
     private static Field lastMs, msPerTick;
@@ -216,7 +218,7 @@ public final class CinemaFilm {
         d0 = mc;
         if (dev.behemothmoon.cinema.Plan.STUDIO) {
             base = System.currentTimeMillis() / 1000.0;
-            CinemaClient.testClock = () -> base + images / (double) FPS;
+            CinemaClient.testClock = () -> base + (images + early) / (double) FPS;
             sounds = new PrintWriter(java.io.OutputStream.nullOutputStream());
             rolling = true;
             return;
@@ -241,7 +243,7 @@ public final class CinemaFilm {
         image = MemoryUtil.memAlloc(r.width * r.height * 4);
         if (!rolling) {
             base = System.currentTimeMillis() / 1000.0;
-            CinemaClient.testClock = () -> base + images / (double) FPS;
+            CinemaClient.testClock = () -> base + (images + early) / (double) FPS;
             rolling = true;
         }
     }
@@ -311,6 +313,9 @@ public final class CinemaFilm {
             }
             if (studio && !(CinemaClient.active() && CinemaClient.playing())) {
                 idle++;
+                if (!CinemaClient.active()) {
+                    early++;
+                }
                 if (System.currentTimeMillis() - said > 30_000L) {
                     said = System.currentTimeMillis();
                     log("drawing the place, " + idle + " images, " + CinemaClient.describe());

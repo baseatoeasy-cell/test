@@ -7,7 +7,7 @@ on:
     branches: [cinematiques]
 
 concurrency:
-  group: studio
+  group: studio-${{ github.sha }}
   cancel-in-progress: true
 
 permissions:
