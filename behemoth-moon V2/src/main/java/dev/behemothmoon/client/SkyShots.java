@@ -4144,6 +4144,34 @@ public final class SkyShots {
                 say239(server, p -> log(String.format("q239 %s: armour %d, toughness %.0f, life %.0f, speed %.3f, attack %.2f, step %.1f", v, p.getArmorValue(), p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS), p.getMaxHealth(),
                         p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED), p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE), p.getAttributeValue(net.minecraftforge.common.ForgeMod.STEP_HEIGHT_ADDITION.get()))), 2);
             }
+            // what a blow becomes behind each suit
+            for (String v : new String[]{"", "sanguinite", "heliorite", "thalven", "ysmera", "korvath", "legion", "khar_zuul"}) {
+                say239(server, p -> {
+                    dress238(p, "");
+                    if (!v.isEmpty()) {
+                        dress238(p, v);
+                    }
+                }, 14);
+                say239(server, p -> {
+                    var from = foe(server.getLevel(Behemoon.LEVEL), net.minecraft.world.entity.EntityType.HUSK, x + 0.5, y, z + 12, 20, false);
+                    StringBuilder b = new StringBuilder("q239 taken in " + (v.isEmpty() ? "nothing" : v) + String.format(" (armour %.0f, toughness %.0f):", p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR), p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS)));
+                    var life = p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
+                    life.setBaseValue(2000);
+                    p.setInvulnerable(false);
+                    for (float hit : new float[]{20, 70, 146, 300}) {
+                        p.setHealth(2000);
+                        p.invulnerableTime = 0;
+                        p.hurt(p.damageSources().mobAttack(from), hit);
+                        b.append(String.format(" %.0f -> %.1f", hit, 2000 - p.getHealth()));
+                    }
+                    p.setInvulnerable(true);
+                    life.setBaseValue(20);
+                    p.setHealth(20);
+                    from.discard();
+                    log(b.toString());
+                }, 2);
+            }
+            say239(server, p -> dress238(p, "khar_zuul"), 14);
             // the king dies twice
             say239(server, p -> {
                 p.setInvulnerable(false);

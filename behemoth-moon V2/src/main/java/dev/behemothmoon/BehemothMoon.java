@@ -120,17 +120,23 @@ public final class BehemothMoon {
             BMNetwork.register();
             ModTriggers.register();
             dev.behemothmoon.farm.ValeFarmEvents.compost();
-            raiseHealthCap();
+            raiseCaps();
         });
     }
 
     /**
      * v2.37.0 (Alexandre: 5,048 HP for the Lord of the Legions, 3,000 for Korvath) - the game holds every creature under
      * 1,024 HP; the limit is raised, for them and for what Paliers adds to them. Nobody else's health changes.
+     * v2.38.0 (Alexandre: "take the limit away, I want them to really serve") - so are those of the armour (30) and of its
+     * toughness (20): the great suits, of this mod and of the others, now protect for all they are worth.
      */
-    private static void raiseHealthCap() {
-        var a = net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH;
-        double wanted = 1_000_000.0;
+    private static void raiseCaps() {
+        raise(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH, 1_000_000.0, "health");
+        raise(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR, 1_000.0, "armour");
+        raise(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS, 1_000.0, "toughness");
+    }
+
+    private static void raise(net.minecraft.world.entity.ai.attributes.Attribute a, double wanted, String what) {
         if (!(a instanceof net.minecraft.world.entity.ai.attributes.RangedAttribute r) || r.getMaxValue() >= wanted) {
             return;
         }
@@ -138,15 +144,15 @@ public final class BehemothMoon {
             for (var f : net.minecraft.world.entity.ai.attributes.RangedAttribute.class.getDeclaredFields()) {
                 if (f.getType() == double.class && !java.lang.reflect.Modifier.isStatic(f.getModifiers())) {
                     f.setAccessible(true);
-                    if (f.getDouble(r) == r.getMaxValue()) { // (minimum 1, maximum 1024: only the maximum matches)
+                    if (f.getDouble(r) == r.getMaxValue()) { // (its minimum is another number: only the maximum matches)
                         f.setDouble(r, wanted);
-                        LOGGER.info("[Behemoon] health limit raised to {}", r.getMaxValue());
+                        LOGGER.info("[Behemoon] {} limit raised to {}", what, r.getMaxValue());
                         return;
                     }
                 }
             }
         } catch (ReflectiveOperationException | RuntimeException e) {
-            LOGGER.warn("[Behemoon] the health limit could not be raised, the bosses stay at {} HP: {}", r.getMaxValue(), e.toString());
+            LOGGER.warn("[Behemoon] the {} limit could not be raised, it stays at {}: {}", what, r.getMaxValue(), e.toString());
         }
     }
 
