@@ -95,7 +95,7 @@ _S = {"thalven": (62, 11, "la vitesse", "speed", "Tenue complète, Pas du Croiss
 for _s, (_d, _r, _m, _me, _bf, _be, _af, _ae) in _S.items():
     for _k in ("helmet", "chestplate", "leggings", "boots"):
         _a, _b = JEI[f"{_s}_{_k}"][0].split("|"), JEI[f"{_s}_{_k}"][1].split("|")
-        page(f"{_s}_{_k}", [f"Sa spécialité : {_m}. {_d} d'armure pour la tenue, {str(_r).replace('.', ',')} de robustesse par pièce. Insensible au feu.", _bf, _af + " (« heritage_auras » dans la configuration, pour les couper.)"] + _a[2:], [f"Its speciality: {_me}. {_d} armour for the suit, {_r} toughness a piece. Fireproof.", _be, _ae + " (\"heritage_auras\" in the configuration turns them off.)"] + _b[2:])
+        page(f"{_s}_{_k}", [f"Sa spécialité : {_m}. {_d} d'armure pour la tenue, {str(_r).replace('.', ',')} de robustesse par pièce. Insensible au feu. L'armure n'est plus plafonnée à 30 : chaque point compte.", _bf, _af + " (« heritage_auras » dans la configuration, pour les couper.)"] + _a[2:], [f"Its speciality: {_me}. {_d} armour for the suit, {_r} toughness a piece. Fireproof. Armour is no longer capped at 30: every point counts.", _be, _ae + " (\"heritage_auras\" in the configuration turns them off.)"] + _b[2:])
 
 page("veille_du_chef", ["Le Chef des Légions s'y tient debout, les mains sur son espadon. Il ne s'éveille pas quand on approche : clic droit sur lui pour lui parler. Ses paroles s'affichent dans le chat, tes réponses dans un petit menu.",
                         "« Je suis venu te battre » lance le combat, comme un premier coup. Il refuse, même en créatif, tant que tu n'as pas libéré Thalven et vaincu Korvath et Ysmera (leurs trois succès), et te dit qui il te reste à vaincre. Jusque-là, rien ne le blesse.",
