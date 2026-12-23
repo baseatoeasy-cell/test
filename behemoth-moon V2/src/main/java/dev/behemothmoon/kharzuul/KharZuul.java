@@ -2554,9 +2554,9 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         double sol = Effets.sol(w, getX(), getZ(), getY());
         Vec3 ici = new Vec3(getX(), Math.abs(sol - getY()) < 40 ? sol : getY(), getZ());
         int mieux = -1;
-        for (int e : new int[]{0, 25, -25, 50, -50, 75, -75, 100, -100, 130, -130, 160, -160}) {
+        for (int e : new int[]{0, 12, -12, 24, -24, 36, -36, 50, -50, 65, -65, 80, -80, 100, -100, 130, -130, 160, -160}) {
             int bon = 0;
-            for (double d : new double[]{3, 6, 9, 12, 15, 18}) {
+            for (double d : new double[]{3, 6, 9, 12, 13.5}) {
                 for (int c = -1; c <= 1; c++) {
                     Vec3 f = Vec3.directionFromRotation(0, vers + e), q = ici.subtract(f.scale(d)).add(f.z * 3 * c, 0, -f.x * 3 * c);
                     double h = Effets.sol(w, q.x, q.z, ici.y);
@@ -2567,7 +2567,7 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
                 mieux = bon;
                 y = vers + e;
             }
-            if (bon == 18) {
+            if (bon == 15) {
                 break;
             }
         }
@@ -2583,7 +2583,7 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         yBodyRot = cap;
         yHeadRot = cap;
         play(ADIEU, false);
-        note("adieu, sol derriere lui " + mieux + "/18");
+        note("adieu, sol derriere lui " + mieux + "/15");
     }
 
     @Override
