@@ -3828,43 +3828,387 @@ public final class SkyShots {
 
     // ------------------------------------------------------------------ v2.38.0
 
+    private static void say239(MinecraftServer server, java.util.function.Consumer<ServerPlayer> what, int wait) {
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> what.accept(sp(server)));
+            return wait;
+        });
+    }
+
+    private static dev.behemothmoon.creature.ChefDesLegions chef239(MinecraftServer server, int x, int y, int z) {
+        var l = server.getLevel(Behemoon.LEVEL).getEntitiesOfClass(dev.behemothmoon.creature.ChefDesLegions.class, new net.minecraft.world.phys.AABB(new BlockPos(x, y, z)).inflate(30));
+        return l.isEmpty() ? null : l.get(0);
+    }
+
+    private static void survive239(ServerPlayer p) {
+        p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        p.getAbilities().flying = false;
+        p.getAbilities().mayfly = false;
+        p.onUpdateAbilities();
+        p.setInvulnerable(true);
+        p.removeAllEffects();
+    }
+
     private static void lord239(MinecraftServer server, int x, int y, int z, Runnable clear, String part) {
-        if (part.startsWith("q239a")) { // what hangs on the body
-            String[][] bars = {{"legion_sword"}, {"korvath_hammer"}, {"khar_zuul_bow"}, {"thalven_claw"}, {"minecraft:iron_sword", "minecraft:bow", "minecraft:iron_axe"}, {"thalven_claw", "ysmera_grimoire", "ysmera_bracelet", "korvath_hammer", "khar_zuul_bow", "legion_sword"}};
+        var back = net.minecraft.client.CameraType.THIRD_PERSON_BACK;
+        var front = net.minecraft.client.CameraType.THIRD_PERSON_FRONT;
+        if (part.startsWith("q239a")) { // what hangs on the body, and the bow in the hand
+            String[][] bars = {{"legion_sword"}, {"korvath_hammer"}, {"khar_zuul_bow"}, {"thalven_claw", "ysmera_grimoire", "ysmera_bracelet", "korvath_hammer", "khar_zuul_bow", "legion_sword"}};
             STEPS.add(mc2 -> {
-                SurLeCorps.sonde = true;
+                SurLeCorps.sonde = SurLeCorps.essai = true;
                 mc2.options.hideGui = true;
-                server.executeBlocking(() -> {
-                    ServerPlayer p = sp(server);
-                    p.getAbilities().flying = false;
-                    p.onUpdateAbilities();
-                    dress238(p, "");
-                    look(server, new Vec3(x + 0.5, y, z + 0.5), new Vec3(x + 0.5, y + 1.4, z + 10.5));
-                });
-                return 10;
+                return 2;
             });
+            say239(server, p -> {
+                survive239(p);
+                dress238(p, "");
+                look(server, new Vec3(x + 0.5, y, z + 0.5), new Vec3(x + 0.5, y + 1.4, z + 10.5));
+            }, 10);
             for (int i = 0; i < bars.length; i++) {
                 String[] bar = bars[i];
                 final int n = i;
-                camera238(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
+                camera238(back);
                 STEPS.add(mc2 -> {
                     server.executeBlocking(() -> {
                         ServerPlayer p = sp(server);
                         p.getInventory().clearContent();
                         for (int k = 0; k < bar.length; k++) {
-                            p.getInventory().setItem(3 + k, bar[k].contains(":") ? new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(new net.minecraft.resources.ResourceLocation(bar[k]))) : it238(bar[k]));
+                            p.getInventory().setItem(3 + k, it238(bar[k]));
                         }
                     });
                     mc2.player.getInventory().selected = 0;
                     return 24;
                 });
                 STEPS.add(mc2 -> shot(mc2, "scarlet_q239_porte_" + n + "_dos"));
-                if (n == 0 || n == bars.length - 1) {
-                    camera238(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
-                    STEPS.add(mc2 -> shot(mc2, "scarlet_q239_porte_" + n + "_face"));
+            }
+            camera238(front);
+            STEPS.add(mc2 -> shot(mc2, "scarlet_q239_porte_face"));
+            STEPS.add(mc2 -> {
+                SurLeCorps.essai = false;
+                return 2;
+            });
+            // the bow, as the game's own
+            for (String bow : new String[]{"minecraft:bow", "khar_zuul_bow"}) {
+                say239(server, p -> {
+                    p.getInventory().clearContent();
+                    p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, bow.contains(":") ? new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.BOW) : it238(bow));
+                    p.getInventory().setItem(20, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.ARROW, 64));
+                }, 10);
+                String name = bow.contains(":") ? "vanilla" : "astres";
+                for (var cam : new net.minecraft.client.CameraType[]{net.minecraft.client.CameraType.FIRST_PERSON, front, back}) {
+                    camera238(cam);
+                    STEPS.add(mc2 -> shot(mc2, "scarlet_q239_arc_" + name + "_" + cam.ordinal() + "_repos"));
+                    STEPS.add(mc2 -> {
+                        mouse238(1, 1);
+                        return 26;
+                    });
+                    STEPS.add(mc2 -> shot(mc2, "scarlet_q239_arc_" + name + "_" + cam.ordinal() + "_bande"));
+                    STEPS.add(mc2 -> {
+                        mouse238(1, 0);
+                        return 12;
+                    });
                 }
             }
             camera238(net.minecraft.client.CameraType.FIRST_PERSON);
+        }
+        if (part.startsWith("q239b")) { // the powers, on anyone
+            double[][] near = {{0, 2.6}, {1.6, 2.8}, {-1.6, 3.0}}, far = {{0, 9}, {2.4, 10}, {-2.4, 10}};
+            camera238(back);
+            power238(server, x, y, z, "9_griffe", "thalven_claw", "", "", near, false, 1, new int[]{9}, false);
+            power238(server, x, y, z, "9_marteau", "korvath_hammer", "", "", far, false, 14, new int[]{}, false);
+            power238(server, x, y, z, "9_cor", "korvath_horn", "", "", near, false, 26, new int[]{}, false);
+            power238(server, x, y, z, "9_grimoire", "ysmera_grimoire", "", "", far, false, 1, new int[]{20}, false);
+            power238(server, x, y, z, "9_eclairs", "ysmera_grimoire", "", "", far, true, 1, new int[]{21}, false);
+            power238(server, x, y, z, "9_bracelet", "ysmera_bracelet", "", "", new double[][]{{-1.0, 6}, {1.0, 7}}, false, 1, new int[]{50, 110}, true);
+            power238(server, x, y, z, "9_espadon", "legion_sword", "", "", new double[][]{{0, 2.6}, {0.4, 12}, {4, 9}}, false, 1, new int[]{13, 18}, false);
+            power238(server, x, y, z, "9_dragon", "legion_sword", "legion_dragon", "", new double[][]{{0, 15}, {2.4, 12}, {-1.0, 6}}, false, 104, new int[]{4, 10, 24, 60}, false);
+            power238(server, x, y, z, "9_coeur", "khar_zuul_heart", "", "", new double[][]{{0, 2.6}, {4, 5}, {-5, -4}}, false, 60, new int[]{20, 64}, false);
+            camera238(net.minecraft.client.CameraType.FIRST_PERSON);
+            STEPS.add(mc2 -> {
+                mc2.options.hideGui = false;
+                return 2;
+            });
+            power238(server, x, y, z, "9_pp_dragon", "legion_sword", "legion_dragon", "", far, false, 60, new int[]{1, 10, 40}, false);
+            power238(server, x, y, z, "9_pp_coeur", "khar_zuul_heart", "", "", near, false, 40, new int[]{20}, false);
+            eye238 = new Vec3(-9, 2.6, 6);
+            power238(server, x, y, z, "9_cote_dragon", "legion_sword", "legion_dragon", "", new double[][]{{0, 15}, {2.4, 12}}, false, 104, new int[]{16, 40}, false);
+            eye238 = null;
+            side238(server, x, y, z);
+            // the bow: an ordinary arrow, then a poisoned one; what it costs
+            for (String kind : new String[]{"simple", "poison", "proche"}) {
+                camera238(back);
+                power238(server, x, y, z, "9_prepare", "khar_zuul_bow", "", "", kind.equals("proche") ? new double[][]{{0, 4}} : new double[][]{{0, 22}}, false, 0, new int[]{}, false);
+                say239(server, p -> {
+                    var a = kind.equals("poison") ? net.minecraft.world.item.alchemy.PotionUtils.setPotion(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.TIPPED_ARROW, 5), net.minecraft.world.item.alchemy.Potions.STRONG_SLOWNESS) : new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.ARROW, 5);
+                    p.getInventory().setItem(20, a);
+                }, 6);
+                STEPS.add(mc2 -> {
+                    mouse238(1, 1);
+                    return 23;
+                });
+                STEPS.add(mc2 -> {
+                    mouse238(1, 0);
+                    return 2;
+                });
+                STEPS.add(mc2 -> shot(mc2, "scarlet_q239_tir_" + kind + "_1"));
+                STEPS.add(mc2 -> 2);
+                STEPS.add(mc2 -> shot(mc2, "scarlet_q239_tir_" + kind + "_2"));
+                STEPS.add(mc2 -> 1);
+                STEPS.add(mc2 -> shot(mc2, "scarlet_q239_tir_" + kind + "_3"));
+                STEPS.add(mc2 -> 24);
+                say239(server, p -> log("q239 bow " + kind + ": lost " + FOES238.stream().map(f -> String.format("%.0f", 2000 - f.getHealth())).toList() + ", effects " + FOES238.stream().map(f -> f.getActiveEffects().toString()).toList() + ", arrows left " + p.getInventory().getItem(20).getCount()
+                        + ", recharge " + p.getCooldowns().getCooldownPercent(p.getMainHandItem().getItem(), 0)), 2);
+            }
+            // anyone may be struck; one's own are spared
+            say239(server, p -> {
+                FOES238.forEach(net.minecraft.world.entity.Entity::discard);
+                FOES238.clear();
+                var l = server.getLevel(Behemoon.LEVEL);
+                var cow = foe(l, net.minecraft.world.entity.EntityType.COW, x + 0.5, y, z + 5, 2000, false);
+                var villager = foe(l, net.minecraft.world.entity.EntityType.VILLAGER, x + 2.5, y, z + 5, 2000, false);
+                var golem = foe(l, net.minecraft.world.entity.EntityType.IRON_GOLEM, x - 2.5, y, z + 5, 2000, false);
+                var wolf = (net.minecraft.world.entity.animal.Wolf) foe(l, net.minecraft.world.entity.EntityType.WOLF, x + 0.5, y, z + 3, 2000, false);
+                wolf.tame(p);
+                FOES238.addAll(java.util.List.of(cow, villager, golem, wolf));
+                log("q239 may be struck: " + FOES238.stream().map(f -> f.getType().toShortString() + " " + dev.behemothmoon.heritage.Pouvoirs.victime(p, f)).toList());
+                p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, it238("ysmera_grimoire"));
+                p.getCooldowns().removeCooldown(dev.behemothmoon.heritage.Heritages.objet("ysmera_grimoire"));
+            }, 10);
+            STEPS.add(mc2 -> {
+                mouse238(1, 1);
+                return 2;
+            });
+            STEPS.add(mc2 -> {
+                mouse238(1, 0);
+                return 40;
+            });
+            say239(server, p -> log("q239 the grimoire on peaceful ones: " + FOES238.stream().map(f -> f.getType().toShortString() + String.format(" %.0f", 2000 - f.getHealth())).toList()), 2);
+            clear.run();
+        }
+        if (part.startsWith("q239c")) { // the Lord, before and in his fight
+            STEPS.add(mc2 -> {
+                mc2.options.hideGui = false;
+                return 2;
+            });
+            say239(server, p -> {
+                command(server, "advancement revoke @p everything");
+                command(server, String.format("setblock %d %d %d behemothmoon:veille_du_chef[lit=true]", x, y - 1, z + 6));
+                survive239(p);
+                p.getInventory().clearContent();
+                p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND_SWORD));
+                look(server, new Vec3(x + 0.5, y, z + 0.5), new Vec3(x + 0.5, y + 2, z + 6.5));
+            }, 120);
+            say239(server, p -> {
+                var c = chef239(server, x, y, z);
+                log("q239 lord on his stone: " + (c == null ? "none" : "mode " + c.mode() + ", at " + c.position() + ", clip " + c.clip()) + "; left to beat " + dev.behemothmoon.block.VeilleBlock.reste(p));
+                look(server, new Vec3(x + 0.5, y, z + 3.4), new Vec3(x + 0.5, y + 2, z + 6.5));
+            }, 80);
+            STEPS.add(mc2 -> shot(mc2, "scarlet_q239_chef_pose"));
+            STEPS.add(mc2 -> {
+                keepScreen = true;
+                mouse238(1, 1);
+                return 3;
+            });
+            STEPS.add(mc2 -> {
+                mouse238(1, 0);
+                return 24;
+            });
+            for (String k : new String[]{"aide", "cherche", "autre", "combat"}) {
+                STEPS.add(mc2 -> {
+                    log("q239 menu: " + (mc2.screen instanceof CauserieScreen c ? c.page().choices().stream().map(v -> v.id()).toList() : String.valueOf(mc2.screen)));
+                    return shot(mc2, "scarlet_q239_chef_menu_" + k);
+                });
+                STEPS.add(mc2 -> {
+                    if (mc2.screen instanceof CauserieScreen c) {
+                        c.repondre(k);
+                    }
+                    return 24;
+                });
+            }
+            STEPS.add(mc2 -> shot(mc2, "scarlet_q239_chef_refus"));
+            say239(server, p -> {
+                var c = chef239(server, x, y, z);
+                p.attack(c);
+                boolean direct = c.hurt(p.damageSources().playerAttack(p), 50);
+                p.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+                boolean creative = c.hurt(p.damageSources().playerAttack(p), 50);
+                p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+                log(String.format("q239 struck too soon: hurt %s, in creative %s, health %.0f, mode %d", direct, creative, c.getHealth(), c.mode()));
+                for (String a : new String[]{"thalven", "korvath", "ysmera"}) {
+                    command(server, "advancement grant @p only behemothmoon:" + a);
+                }
+            }, 20);
+            STEPS.add(mc2 -> {
+                mouse238(1, 1);
+                return 3;
+            });
+            STEPS.add(mc2 -> {
+                mouse238(1, 0);
+                return 24;
+            });
+            STEPS.add(mc2 -> {
+                if (mc2.screen instanceof CauserieScreen c) {
+                    c.repondre("combat");
+                }
+                return 60;
+            });
+            say239(server, p -> {
+                var c = chef239(server, x, y, z);
+                log("q239 lord after the challenge: mode " + c.mode() + ", phase " + c.phase());
+                c.setHealth(c.getMaxHealth() * 0.2F);
+            }, 200);
+            say239(server, p -> {
+                var c = chef239(server, x, y, z);
+                log("q239 lord at a fifth: phase " + c.phase() + String.format(", health %.0f of %.0f", c.getHealth(), c.getMaxHealth()));
+                c.setHealth(c.getMaxHealth() * 0.08F);
+            }, 60);
+            STEPS.add(mc2 -> shot(mc2, "scarlet_q239_chef_fin"));
+            say239(server, p -> chef239(server, x, y, z).discard(), 4);
+            // the two arms speak too
+            for (String id : new String[]{"korvath", "ysmera"}) {
+                say239(server, p -> {
+                    var l = server.getLevel(Behemoon.LEVEL);
+                    var c = dev.behemothmoon.registry.ModCreatures.TYPES.get(id).get().create(l);
+                    c.moveTo(x + 0.5, y, z + 9.5, 180, 0);
+                    l.addFreshEntity(c);
+                    c.hurt(p.damageSources().playerAttack(p), 5);
+                }, 160);
+                say239(server, p -> {
+                    for (var c : server.getLevel(Behemoon.LEVEL).getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, new net.minecraft.world.phys.AABB(new BlockPos(x, y, z)).inflate(40), e -> !(e instanceof net.minecraft.world.entity.player.Player))) {
+                        c.discard();
+                    }
+                }, 4);
+            }
+            say239(server, p -> command(server, String.format("setblock %d %d %d minecraft:stone", x, y - 1, z + 6)), 2);
+            // what they leave
+            for (String id : new String[]{"thalven", "korvath", "ysmera", "chef_des_legions"}) {
+                say239(server, p -> {
+                    var l = server.getLevel(Behemoon.LEVEL);
+                    var c = dev.behemothmoon.registry.ModCreatures.TYPES.get(id).get().create(l);
+                    c.moveTo(x + 0.5, y, z + 9.5, 180, 0);
+                    var t = server.getLootData().getLootTable(BehemothMoon.id("entities/" + id));
+                    java.util.Map<String, Integer> got = new java.util.TreeMap<>();
+                    var ctx = new net.minecraft.world.level.storage.loot.LootParams.Builder(l).withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.THIS_ENTITY, c)
+                            .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN, c.position()).withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.DAMAGE_SOURCE, p.damageSources().playerAttack(p))
+                            .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.LAST_DAMAGE_PLAYER, p).create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.ENTITY);
+                    for (int i = 0; i < 1000; i++) {
+                        for (var v : t.getRandomItems(ctx, i * 7919L + 13)) {
+                            got.merge(v.getItem().toString(), v.getCount(), Integer::sum);
+                        }
+                    }
+                    log("q239 " + id + " x1000: " + got);
+                    c.discard();
+                }, 4);
+            }
+        }
+        if (part.startsWith("q239d")) { // the auras, walking and standing
+            String[] suits = {"thalven", "korvath", "ysmera", "legion", "khar_zuul"};
+            STEPS.add(mc2 -> {
+                mc2.options.hideGui = true;
+                return 2;
+            });
+            for (String v : suits) {
+                say239(server, p -> {
+                    survive239(p);
+                    p.getInventory().clearContent();
+                    look(server, new Vec3(x + 0.5, y, z - 6.5), new Vec3(x + 0.5, y + 1.4, z + 10.5));
+                    dress238(p, v);
+                }, 30);
+                camera238(back);
+                STEPS.add(mc2 -> shot(mc2, "scarlet_q239_aura_" + v + "_dos"));
+                camera238(front);
+                STEPS.add(mc2 -> shot(mc2, "scarlet_q239_aura_" + v + "_face"));
+                camera238(back);
+                STEPS.add(mc2 -> {
+                    mc2.options.keyUp.setDown(true);
+                    mc2.player.setSprinting(true);
+                    return 26;
+                });
+                STEPS.add(mc2 -> {
+                    log("q239 auras " + HeritageAura.auras);
+                    return shot(mc2, "scarlet_q239_aura_" + v + "_course_dos");
+                });
+                camera238(front);
+                STEPS.add(mc2 -> shot(mc2, "scarlet_q239_aura_" + v + "_course_face"));
+                STEPS.add(mc2 -> {
+                    mc2.options.keyUp.setDown(false);
+                    return 4;
+                });
+                camera238(net.minecraft.client.CameraType.FIRST_PERSON);
+                if (v.equals("khar_zuul") || v.equals("legion")) {
+                    STEPS.add(mc2 -> shot(mc2, "scarlet_q239_aura_" + v + "_yeux"));
+                }
+                say239(server, p -> log(String.format("q239 %s: armour %d, toughness %.0f, life %.0f, speed %.3f, attack %.2f, step %.1f", v, p.getArmorValue(), p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS), p.getMaxHealth(),
+                        p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED), p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE), p.getAttributeValue(net.minecraftforge.common.ForgeMod.STEP_HEIGHT_ADDITION.get()))), 2);
+            }
+            // the king dies twice
+            say239(server, p -> {
+                p.setInvulnerable(false);
+                p.invulnerableTime = 0;
+                p.setHealth(4);
+                p.hurt(p.damageSources().generic(), 4000);
+                log(String.format("q239 the king struck dead once: health %.0f, alive %s, waits %d", p.getHealth(), p.isAlive(), dev.behemothmoon.heritage.Pouvoirs.attente(p, "vie")));
+                p.setInvulnerable(true);
+            }, 8);
+            camera238(front);
+            STEPS.add(mc2 -> shot(mc2, "scarlet_q239_seconde_vie"));
+            say239(server, p -> {
+                dress238(p, "");
+                p.setInvulnerable(true);
+            }, 12);
+            say239(server, p -> log("q239 undressed: life " + p.getMaxHealth()), 2);
+            camera238(net.minecraft.client.CameraType.FIRST_PERSON);
+        }
+        if (part.startsWith("q239e")) { // the bracelet at the wrist (with Curios)
+            STEPS.add(mc2 -> {
+                mc2.options.hideGui = false;
+                return 2;
+            });
+            power238(server, x, y, z, "9_prepare", "ysmera_bracelet", "", "", new double[][]{{0, 6}, {2, 7}}, false, 1, new int[]{}, true);
+            say239(server, p -> {
+                log("q239 worn: " + dev.behemothmoon.heritage.Poignet.porte(p) + ", in hand " + p.getMainHandItem());
+                p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND_SWORD));
+                p.getCooldowns().removeCooldown(dev.behemothmoon.heritage.Heritages.objet("ysmera_bracelet"));
+            }, 10);
+            camera238(front);
+            STEPS.add(mc2 -> shot(mc2, "scarlet_q239_poignet_face"));
+            camera238(back);
+            STEPS.add(mc2 -> {
+                mouse238(1, 1);
+                return 2;
+            });
+            STEPS.add(mc2 -> {
+                mouse238(1, 0);
+                return 30;
+            });
+            STEPS.add(mc2 -> {
+                log("q239 asked " + PoignetClient.demandes);
+                return shot(mc2, "scarlet_q239_poignet_chaines");
+            });
+            STEPS.add(mc2 -> 75);
+            say239(server, p -> log("q239 chained: lost " + FOES238.stream().map(f -> String.format("%.0f", 2000 - f.getHealth())).toList() + ", recharge " + p.getCooldowns().getCooldownPercent(dev.behemothmoon.heritage.Heritages.objet("ysmera_bracelet"), 0)), 2);
+            STEPS.add(mc2 -> {
+                mouse238(1, 1);
+                return 2;
+            });
+            STEPS.add(mc2 -> {
+                mouse238(1, 0);
+                return 6;
+            });
+            STEPS.add(mc2 -> shot(mc2, "scarlet_q239_poignet_recharge"));
+            clear.run();
+            camera238(net.minecraft.client.CameraType.FIRST_PERSON);
+        }
+        if (part.startsWith("q239f")) { // the spoils in JEI
+            for (String id : new String[]{"thalven_spawn_egg", "korvath_spawn_egg", "ysmera_spawn_egg", "chef_des_legions_spawn_egg"}) {
+                screen235("butin_" + id, mc2 -> {
+                    try {
+                        dev.behemothmoon.compat.BehemoonJei.montrerButin(id);
+                    } catch (Throwable t) {
+                        log("q239 jei: " + t);
+                    }
+                }, 20);
+            }
         }
     }
 

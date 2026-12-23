@@ -163,6 +163,13 @@ public class BehemoonJei implements IModPlugin {
         }
     }
 
+    /** (For the tests: the page of what this boss leaves.) */
+    public static void montrerButin(String egg) {
+        var rt = (mezz.jei.api.runtime.IJeiRuntime) runtime;
+        rt.getRecipesGui().show(java.util.List.of(rt.getJeiHelpers().getFocusFactory().createFocus(mezz.jei.api.recipe.RecipeIngredientRole.INPUT, mezz.jei.api.constants.VanillaTypes.ITEM_STACK,
+                new ItemStack(ForgeRegistries.ITEMS.getValue(BehemothMoon.id(egg))))));
+    }
+
     /** How many information pages JEI has for an item (its uses, U). */
     public static int infoPages(ItemStack stack) {
         try {

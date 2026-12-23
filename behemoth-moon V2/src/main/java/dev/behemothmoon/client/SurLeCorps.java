@@ -42,6 +42,8 @@ public final class SurLeCorps {
     /** For the tests: what was asked, once for each way of asking. */
     public static final Set<String> DEMANDES = new HashSet<>();
     public static boolean sonde;
+    /** For the tests: plays the part of a display mod (it asks for every weapon of the hotbar, laid flat, wherever it likes). */
+    public static boolean essai;
     /** Someone draws a thing held or worn at its own place (the bracelet at the wrist): it is not hung on the back. */
     static boolean tenu;
 
@@ -121,6 +123,16 @@ public final class SurLeCorps {
             corps = new Matrix4f(ps.last().pose());
             normales = new Matrix3f(ps.last().normal());
             ps.popPose();
+            if (essai && e instanceof Player p) {
+                for (int i = 0; i < 9; i++) {
+                    if (i != p.getInventory().selected && !p.getInventory().getItem(i).isEmpty()) {
+                        ps.pushPose();
+                        ps.translate(0.3 - 0.1 * i, 0.4, 0.3);
+                        Minecraft.getInstance().getItemRenderer().renderStatic(p.getInventory().getItem(i), ItemDisplayContext.FIXED, light, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, ps, b, p.level(), p.getId());
+                        ps.popPose();
+                    }
+                }
+            }
         }
     }
 

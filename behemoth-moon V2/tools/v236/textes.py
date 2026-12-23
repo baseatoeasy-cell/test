@@ -103,5 +103,5 @@ page("ysmera_spawn_egg", [
 
 # further parts of this version bring their own words: tools/v236/textes_*.py
 import importlib.util
-for _f in sorted(glob.glob(os.path.join(HERE, "textes_*.py")) + glob.glob(os.path.join(HERE, "..", "v237", "textes_*.py"))):
+for _f in sorted(glob.glob(os.path.join(HERE, "textes_*.py"))) + glob.glob(os.path.join(HERE, "..", "v237", "textes_*.py")) + glob.glob(os.path.join(HERE, "..", "v238", "textes_*.py")):
     _s = importlib.util.spec_from_file_location(os.path.basename(_f)[:-3] + "236", _f); _m = importlib.util.module_from_spec(_s); _m.page = page; _m.lines = lines; _m.NAMES = NAMES; _m.JEI = JEI; _s.loader.exec_module(_m)

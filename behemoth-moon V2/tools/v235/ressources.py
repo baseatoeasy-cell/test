@@ -40,8 +40,8 @@ def pool(item, lo, hi):
 
 
 # existing materials, many of them, and one trophy each (Alexandre, 22/12)
-w(os.path.join(D, "loot_tables", "entities", "korvath.json"), {"type": "minecraft:entity", "pools": [pool("trophee_korvath", 1, 1), pool("sanguinite_block", 4, 6), pool("heliorite", 3, 5), pool("raw_sanguinite", 6, 10), pool("lunar_coal", 8, 14)]})
-w(os.path.join(D, "loot_tables", "entities", "ysmera.json"), {"type": "minecraft:entity", "pools": [pool("trophee_ysmera", 1, 1), pool("sanguinite_block", 5, 8), pool("heliorite", 5, 8), pool("lunar_coal", 10, 16)]})
+w(os.path.join(D, "loot_tables", "entities", "korvath.json"), {"type": "minecraft:entity", "pools": [pool("trophee_korvath", 1, 1), pool("sanguinite_block", 4, 6), pool("raw_sanguinite", 6, 10), pool("lunar_coal", 8, 14)]})
+w(os.path.join(D, "loot_tables", "entities", "ysmera.json"), {"type": "minecraft:entity", "pools": [pool("trophee_ysmera", 1, 1), pool("sanguinite_block", 5, 8), pool("lunar_coal", 10, 16)]})
 for e in ["korvath", "ysmera", "golem_de_selenite", "gardien_des_memoires", "grand_gardien"] + ["garde_" + s for s in ("lancier", "rempart", "archer", "soigneuse", "prismiste", "cavalier", "eclaireuse")]:
     w(os.path.join(A, "models", "item", e + "_spawn_egg.json"), {"parent": "minecraft:item/template_spawn_egg"})
 # Korvath's experience, as Ysmera's: a great deal

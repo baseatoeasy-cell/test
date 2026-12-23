@@ -64,6 +64,11 @@ public final class CauserieScreen extends Screen {
         return page.style() == Causerie.GARDIEN;
     }
 
+    /** (For the tests: an answer clicked.) */
+    public void repondre(String id) {
+        choose(id);
+    }
+
     private void choose(String id) {
         if (id.equals("adieu") || chef() && id.equals("combat")) {
             if (chef()) {
