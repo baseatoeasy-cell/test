@@ -487,7 +487,7 @@ public final class CinemaClient {
                     BehemothMoon.LOGGER.info("[Cinema] {} on screen after {} s in the black{}", place, String.format(java.util.Locale.ROOT, "%.2f", System.nanoTime() / 1.0E9 - waitReal), drawn ? "" : " (not all drawn)");
                     play(shot);
                 }
-            } else if (clock - waitStart > 14.0 || System.nanoTime() / 1.0E9 - waitReal > 420) {
+            } else if (clock - waitStart > 14.0 || System.nanoTime() / 1.0E9 - waitReal > (Plan.STUDIO ? 1500 : 420)) {
                 BehemothMoon.LOGGER.warn("[Cinema] {} never came", place);
                 skipPlace();
             }
