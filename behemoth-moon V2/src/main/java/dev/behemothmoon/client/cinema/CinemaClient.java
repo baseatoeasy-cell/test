@@ -283,6 +283,7 @@ public final class CinemaClient {
         if (p.hour >= 0) {
             hour = p.hour;
         }
+        BehemoonSky.redMoonScale = Plan.STUDIO && p.redMoon ? 2.3F : 1.0F;
         if (p.redMoon) {
             redMoon(p);
         }

@@ -90,6 +90,9 @@ public final class BehemoonSky {
     private record Moon(ResourceLocation texture, float size, float tilt, float drift, float start) {
     }
 
+    /** Vesh larger than life, for the machine that shoots the films only. */
+    public static float redMoonScale = 1.0F;
+
     static final Moon[] MOONS = {
             new Moon(BehemothMoon.id(DIR + "moon_kaelun.png"), 15.0F, 12.0F, -12.2F, 0.0F),
             new Moon(BehemothMoon.id(DIR + "moon_ilun.png"), 10.0F, -24.0F, 47.0F, 110.0F),
@@ -1152,7 +1155,7 @@ public final class BehemoonSky {
         float height = new Vector3f(0.0F, 1.0F, 0.0F).rotate(rotation).y;
         pose.pushPose();
         pose.mulPose(rotation);
-        quad(MOONS[i].texture(), pose.last().pose(), MOONS[i].size(), u0, v0, u1, v1, 1.0F, 1.0F, 1.0F, shown * above(height));
+        quad(MOONS[i].texture(), pose.last().pose(), MOONS[i].size() * (i == 2 ? redMoonScale : 1.0F), u0, v0, u1, v1, 1.0F, 1.0F, 1.0F, shown * above(height));
         pose.popPose();
     }
 

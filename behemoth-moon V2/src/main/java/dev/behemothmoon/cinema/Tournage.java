@@ -572,31 +572,31 @@ final class Tournage {
         Plan wastes = new Plan(7, 7.0F, origin).hour(11300, 90);
         Vec3 from = c.add(in.scale(100)), to = c.add(in.scale(42));
         int n = 8;
-        double[] y = flight(from, to, n, 7, sea + 14);
+        double[] y = flight(from, to, n, 4.6, sea + 8);
         double yaw = Plan.yaw(out);
         for (int i = 0; i <= n; i++) {
             double f = i / (double) n;
             Vec3 at = from.add(to.subtract(from).scale(f)).add(s.scale(Math.sin(f * Math.PI) * 5));
-            wastes.cam(7.0 * f, new Vec3(at.x, y[i], at.z), yaw + 14 - 20 * f, 24 - 9 * f, 66);
+            wastes.cam(7.0 * f, new Vec3(at.x, y[i], at.z), yaw + 12 - 16 * f, 13 - 4 * f, 66);
         }
         // Fauchecendres run under the camera and overtake it, Tuskers cross, scavengers turn in the sky
         double[][] pack = {{4, -9, 0}, {-3, -13, 0.4}, {9, -17, 0.8}};
         for (double[] q : pack) {
             Plan.Actor a = wastes.actor("fauchecendre");
-            walk(wastes, a, from.add(s.scale(q[0])).add(out.scale(q[1] + 14)), out, 10.6 - q[2], 0, 7.25);
+            walk(wastes, a, from.add(s.scale(q[0])).add(out.scale(q[1] + 26)), out, 9.4 - q[2], 0, 7.25);
             a.clips.add("0|fauchecendre.course|1");
         }
         wastes.actors.get(0).sounds.add("0.8|alert");
         wastes.actors.get(1).sounds.add("2.6|ambient");
         for (int i = 0; i < 4; i++) {
             Plan.Actor a = wastes.actor("tusker");
-            walk(wastes, a, c.add(in.scale(52 - (i % 2) * 6)).add(s.scale(-20 - i * 5)), s, 1.18, 0, 7.25);
+            walk(wastes, a, c.add(in.scale(46 - (i % 2) * 5)).add(s.scale(-13 - i * 4.5)), s, 1.3, 0, 7.25);
             a.clips.add("0|tusker.marche|1");
         }
         for (int i = 0; i < 5; i++) {
             Plan.Actor a = wastes.actor("charognard_ecarlate");
             Vec3 mid = c.add(in.scale(34)).add(s.scale(6));
-            double high = Math.max(highest(mid.x, mid.z, 14) + 9, sea + 24) + i * 1.6, r = 9 + i * 2.2;
+            double high = Math.max(highest(mid.x, mid.z, 14) + 9, sea + 20) + i * 1.4, r = 9 + i * 2.2;
             for (int k = 0; k <= 12; k++) {
                 double w = i * 1.3 + k * 0.33 * 9 / r;
                 wastes.step(a, k * 0.62, new Vec3(mid.x + Math.cos(w) * r, high, mid.z + Math.sin(w) * r));
@@ -661,7 +661,7 @@ final class Tournage {
         }
         // the Mosasaure of the depths: its back breaks the surface, then it goes down before the lens
         Plan.Actor beast = shore.actor("mosasaure_des_gouffres");
-        double[] mt = {0, 1.2, 2.4, 3.4, 4.4, 5.3, 6.2}, mo = {42, 37, 31, 26.5, 22.5, 20, 18}, ma = {30, 28, 25, 22, 19.5, 17, 14}, my = {-6, -4, -2.1, -1.35, -1.6, -3.0, -5.5};
+        double[] mt = {0, 1.2, 2.4, 3.4, 4.4, 5.3, 6.2}, mo = {38, 33, 28, 24, 21, 19, 17}, ma = {30, 28, 25, 22, 19.5, 17, 14}, my = {-5, -2.6, -0.7, 0.1, -0.3, -2.0, -4.6};
         for (int i = 0; i < mt.length; i++) {
             Vec3 at = c.add(out.scale(mo[i])).add(along.scale(ma[i]));
             int b = highestBed(at.x, at.z, 2);

@@ -1,10 +1,68 @@
-{"fps": 2, "res": "1280x720", "distance": 10, "wait": 150, "takes": [
- {"name": "r1", "seed": 424242, "shots": "2+3+4+5+6+7+8+9"},
- {"name": "r2", "seed": 1001, "shots": "2+3+4+5+6+7+8+9"},
- {"name": "r3", "seed": 20262, "shots": "2+3+4+5+6+7+8+9"},
- {"name": "r4", "seed": 31337, "shots": "2+3+4+5+6+7+8+9"},
- {"name": "r5", "seed": 777, "shots": "2+3+4+5+6+7+8+9"},
- {"name": "r6", "seed": 65001, "shots": "2+3+4+5+6+7+8+9"},
- {"name": "r7", "seed": 86100, "shots": "2+3+4+5+6+7+8+9"},
- {"name": "r8", "seed": 240815, "shots": "2+3+4+5+6+7+8+9"}
-]}
+{
+ "fps": 2,
+ "res": "1280x720",
+ "distance": 13,
+ "wait": 300,
+ "takes": [
+  {
+   "name": "r1",
+   "seed": 1001,
+   "shots": "2+3",
+   "shader": "SHADOW_QUALITY=3\\nDETAIL_QUALITY=3\\nLIGHTSHAFT_QUALI_DEFINE=3\\nATM_FOG_DISTANCE=240\\nATM_FOG_MULT=0.50\\nT_VIBRANCE=1.10\\n"
+  },
+  {
+   "name": "r2",
+   "seed": 65001,
+   "shots": "4+5",
+   "shader": "SHADOW_QUALITY=3\\nDETAIL_QUALITY=3\\nLIGHTSHAFT_QUALI_DEFINE=3\\nATM_FOG_DISTANCE=240\\nATM_FOG_MULT=0.50\\nWATER_FOG_MULT=50\\nT_VIBRANCE=1.15\\nTM_EXPOSURE=1.10\\n"
+  },
+  {
+   "name": "r3",
+   "seed": 65001,
+   "shots": "6",
+   "shader": "SHADOW_QUALITY=3\\nDETAIL_QUALITY=3\\nLIGHTSHAFT_QUALI_DEFINE=3\\nCAVE_LIGHTING=300\\nTM_EXPOSURE=1.45\\nXLIGHT_I=1.30\\nT_VIBRANCE=1.15\\n"
+  },
+  {
+   "name": "r4",
+   "seed": 777,
+   "shots": "6",
+   "shader": "SHADOW_QUALITY=3\\nDETAIL_QUALITY=3\\nLIGHTSHAFT_QUALI_DEFINE=3\\nCAVE_LIGHTING=300\\nTM_EXPOSURE=1.45\\nXLIGHT_I=1.30\\nT_VIBRANCE=1.15\\n"
+  },
+  {
+   "name": "r5",
+   "seed": 86100,
+   "shots": "7",
+   "shader": "SHADOW_QUALITY=3\\nDETAIL_QUALITY=3\\nLIGHTSHAFT_QUALI_DEFINE=3\\nATM_FOG_DISTANCE=240\\nATM_FOG_MULT=0.50\\nT_VIBRANCE=1.15\\nAMBIENT_MULT=130\\n"
+  },
+  {
+   "name": "r6",
+   "seed": 65001,
+   "shots": "7",
+   "shader": "SHADOW_QUALITY=3\\nDETAIL_QUALITY=3\\nLIGHTSHAFT_QUALI_DEFINE=3\\nATM_FOG_DISTANCE=240\\nATM_FOG_MULT=0.50\\nT_VIBRANCE=1.15\\nAMBIENT_MULT=130\\n"
+  },
+  {
+   "name": "r7",
+   "seed": 424242,
+   "shots": "7+8",
+   "shader": "SHADOW_QUALITY=3\\nDETAIL_QUALITY=3\\nLIGHTSHAFT_QUALI_DEFINE=3\\nATM_FOG_DISTANCE=240\\nATM_FOG_MULT=0.50\\nLIGHT_COLOR_MULTS=true\\nATM_COLOR_MULTS=true\\nLIGHT_NIGHT_R=2.00\\nLIGHT_NIGHT_G=0.70\\nLIGHT_NIGHT_B=0.70\\nLIGHT_NIGHT_I=2.00\\nATM_NIGHT_R=2.00\\nATM_NIGHT_G=0.60\\nATM_NIGHT_B=0.70\\nATM_NIGHT_I=1.50\\nWATERCOLOR_R=300\\nWATER_ALPHA_MULT=200\\nTM_EXPOSURE=1.40\\nCLOUD_STYLE_DEFINE=0\\nT_VIBRANCE=1.20\\n"
+  },
+  {
+   "name": "r8",
+   "seed": 31337,
+   "shots": "8",
+   "shader": "SHADOW_QUALITY=3\\nDETAIL_QUALITY=3\\nLIGHTSHAFT_QUALI_DEFINE=3\\nATM_FOG_DISTANCE=240\\nATM_FOG_MULT=0.50\\nLIGHT_COLOR_MULTS=true\\nATM_COLOR_MULTS=true\\nLIGHT_NIGHT_R=2.00\\nLIGHT_NIGHT_G=0.70\\nLIGHT_NIGHT_B=0.70\\nLIGHT_NIGHT_I=2.00\\nATM_NIGHT_R=2.00\\nATM_NIGHT_G=0.60\\nATM_NIGHT_B=0.70\\nATM_NIGHT_I=1.50\\nWATERCOLOR_R=300\\nWATER_ALPHA_MULT=200\\nTM_EXPOSURE=1.40\\nCLOUD_STYLE_DEFINE=0\\nT_VIBRANCE=1.20\\n"
+  },
+  {
+   "name": "r9",
+   "seed": 1001,
+   "shots": "9",
+   "shader": "SHADOW_QUALITY=3\\nDETAIL_QUALITY=3\\nLIGHTSHAFT_QUALI_DEFINE=3\\nCLOUD_STYLE_DEFINE=0\\nNIGHT_STAR_AMOUNT=3\\nTM_EXPOSURE=1.25\\nNIGHT_NEBULA_I=150\\n"
+  },
+  {
+   "name": "r10",
+   "seed": 424242,
+   "shots": "9",
+   "shader": "SHADOW_QUALITY=3\\nDETAIL_QUALITY=3\\nLIGHTSHAFT_QUALI_DEFINE=3\\nCLOUD_STYLE_DEFINE=0\\nNIGHT_STAR_AMOUNT=3\\nTM_EXPOSURE=1.25\\nNIGHT_NEBULA_I=150\\n"
+  }
+ ]
+}
