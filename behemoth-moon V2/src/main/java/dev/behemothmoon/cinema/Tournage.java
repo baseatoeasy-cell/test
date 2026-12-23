@@ -701,7 +701,7 @@ final class Tournage {
         for (int i = 0; i < 9000 && tried < 260; i++) {
             BlockPos p = new BlockPos(altar.getX() + rnd.nextInt(141) - 70, -46 + rnd.nextInt(92), altar.getZ() + rnd.nextInt(141) - 70);
             if (Plan.STUDIO && i < 400 && System.getProperty("behemothmoon.studio.cave") != null) { // the cave already chosen
-                String[] c = System.getProperty("behemothmoon.studio.cave").split(",");
+                String[] c = System.getProperty("behemothmoon.studio.cave").split("/");
                 p = new BlockPos(Integer.parseInt(c[0]) + rnd.nextInt(3) - 1, Integer.parseInt(c[1]) + rnd.nextInt(5), Integer.parseInt(c[2]) + rnd.nextInt(3) - 1);
             } else if (Plan.STUDIO && i == 400 && bestAt != null) {
                 break;

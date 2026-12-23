@@ -9,7 +9,13 @@
    "seed": 777,
    "shots": "6",
    "shader": "SHADOW_QUALITY=4\\nDETAIL_QUALITY=3\\nLIGHTSHAFT_QUALI_DEFINE=4\\nCLOUD_QUALITY=3\\nCAVE_LIGHTING=300\\nAMBIENT_MULT=150\\nTM_EXPOSURE=1.90\\nXLIGHT_I=1.40\\nT_VIBRANCE=1.15\\n",
-   "cave": "-133,33,991"
+   "cave": "-133/33/991"
+  },
+  {
+   "name": "f10",
+   "seed": 1001,
+   "shots": "10",
+   "shader": "SHADOW_QUALITY=4\\nDETAIL_QUALITY=3\\nLIGHTSHAFT_QUALI_DEFINE=4\\nCLOUD_QUALITY=3\\nATM_FOG_DISTANCE=240\\nATM_FOG_MULT=0.50\\nT_VIBRANCE=1.10\\n"
   }
  ]
 }
