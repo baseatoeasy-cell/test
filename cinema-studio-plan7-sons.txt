@@ -1,0 +1,6 @@
+2.500 behemothmoon:creature.fauchecendre.alert NEUTRAL
+6.000 behemothmoon:creature.fauchecendre.ambient NEUTRAL
+12.000 minecraft:block.lava.pop BLOCKS
+14.000 minecraft:block.lava.pop BLOCKS
+14.000 minecraft:entity.player.levelup PLAYERS
+14.000 behemothmoon:epic_unlock MASTER
