@@ -85,7 +85,7 @@ jobs:
       - name: Shoot
         run: |
           export ALSOFT_DRIVERS=null
-          export EXTRA_JVM="-Dbehemothmoon.skyshots.cinema=true -Dbehemothmoon.skyshots.cinemafps=${{ matrix.t.fps || fromJSON(needs.plan.outputs.c).fps }} -Dbehemothmoon.studio=true -Dbehemothmoon.studio.shots=${{ matrix.t.shots }} -Dbehemothmoon.studio.seed=${{ matrix.t.seed }} -Dbehemothmoon.studio.wait=${{ fromJSON(needs.plan.outputs.c).wait }}"
+          export EXTRA_JVM="-Dbehemothmoon.skyshots.cinema=true -Dbehemothmoon.skyshots.cinemafps=${{ matrix.t.fps || fromJSON(needs.plan.outputs.c).fps }} -Dbehemothmoon.studio=true -Dbehemothmoon.studio.shots=${{ matrix.t.shots }} -Dbehemothmoon.studio.seed=${{ matrix.t.seed }} ${{ matrix.t.cave && format('-Dbehemothmoon.studio.cave={0}', matrix.t.cave) || '' }} -Dbehemothmoon.studio.wait=${{ fromJSON(needs.plan.outputs.c).wait }}"
           cat > /tmp/news.sh <<'NEWS'
           D=/tmp/news; mkdir -p $D; cd $D; git init -q -b "studio-$1-direct"
           git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"

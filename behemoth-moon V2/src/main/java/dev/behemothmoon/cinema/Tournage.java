@@ -700,6 +700,12 @@ final class Tournage {
         int tried = 0;
         for (int i = 0; i < 9000 && tried < 260; i++) {
             BlockPos p = new BlockPos(altar.getX() + rnd.nextInt(141) - 70, -46 + rnd.nextInt(92), altar.getZ() + rnd.nextInt(141) - 70);
+            if (Plan.STUDIO && i < 400 && System.getProperty("behemothmoon.studio.cave") != null) { // the cave already chosen
+                String[] c = System.getProperty("behemothmoon.studio.cave").split(",");
+                p = new BlockPos(Integer.parseInt(c[0]) + rnd.nextInt(3) - 1, Integer.parseInt(c[1]) + rnd.nextInt(5), Integer.parseInt(c[2]) + rnd.nextInt(3) - 1);
+            } else if (Plan.STUDIO && i == 400 && bestAt != null) {
+                break;
+            }
             int g = height(Heightmap.Types.WORLD_SURFACE, p.getX(), p.getZ());
             if (g == NONE || p.getY() > g - 14 || !free(p) || !free(p.above()) || !free(p.below())) {
                 continue;
@@ -740,6 +746,19 @@ final class Tournage {
             p.cam(7 * f, at.add(0, 0.2 * Math.sin(f * Math.PI), 0), yaw - 13 + 24 * f, 3 - 5 * f, 70);
         }
         light(p, bestAt, bestWay);
+        if (Plan.STUDIO) { // no hanging vine brushes the lens (on this screen only)
+            java.util.Set<BlockPos> gone = new java.util.HashSet<>();
+            for (double k = 0; k <= 12.5; k += 0.5) {
+                BlockPos m = BlockPos.containing(bestAt.add(bestWay.scale(k)));
+                for (BlockPos q : BlockPos.betweenClosed(m.offset(-2, 0, -2), m.offset(2, 2, 2))) {
+                    BlockPos v = q.immutable();
+                    for (int n = 0; n < 12 && BuiltInRegistries.BLOCK.getKey(state(v).getBlock()).getPath().contains("vine"); n++, v = v.below()) {
+                        gone.add(v);
+                    }
+                }
+            }
+            gone.forEach(v -> p.props.add(new Plan.Prop(v, "minecraft:air")));
+        }
         // the life of the caves, on the ground before the lens
         String[] who = {"sonde_roche", "mousselet_des_corniches", "mousselet_des_corniches", "sonde_roche", "mousselet_des_corniches"};
         int k = 0;
