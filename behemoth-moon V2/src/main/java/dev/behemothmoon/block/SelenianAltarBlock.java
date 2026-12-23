@@ -207,6 +207,9 @@ public class SelenianAltarBlock extends BaseEntityBlock {
             }
             return;
         }
+        if (dev.behemothmoon.cinema.Cinema.beamOnScreen < 0.3F) {
+            return; // v2.38.0: out, on the screen of who watches the film of the arrival
+        }
         for (int i = 0; i < 2; i++) {
             level.addParticle(ParticleTypes.END_ROD, pos.getX() + 0.5 + (random.nextDouble() - 0.5) * 0.4, pos.getY() + 1.2 + random.nextDouble() * 3.0,
                     pos.getZ() + 0.5 + (random.nextDouble() - 0.5) * 0.4, 0, 0.12, 0);

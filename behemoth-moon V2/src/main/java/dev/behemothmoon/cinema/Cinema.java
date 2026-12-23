@@ -49,6 +49,9 @@ public final class Cinema {
     /** The film cannot last longer than this, whatever happens (ticks). */
     private static final int GIVE_UP = 20 * 200;
 
+    /** Client: how bright the altar's beam is on this screen (CinemaClient). */
+    public static float beamOnScreen = 1.0F;
+
     private static final Map<UUID, Seance> SEANCES = new HashMap<>();
 
     private static final class Seance {
@@ -93,7 +96,7 @@ public final class Cinema {
     }
 
     public static boolean watching(Entity e) {
-        return !SEANCES.isEmpty() && SEANCES.containsKey(e.getUUID());
+        return !SEANCES.isEmpty() && SEANCES.containsKey(e.getUUID()) || !LATER.isEmpty() && LATER.containsKey(e.getUUID());
     }
 
     /** Their feet touch the altar: the film begins. */
@@ -200,7 +203,7 @@ public final class Cinema {
                 }
                 centre = new ChunkPos(t.getInt("cx"), t.getInt("cz"));
                 boolean cave = s.asked.equals(Reperage.GROTTE);
-                int r = cave ? 3 : Reperage.radius(player.server);
+                int r = cave ? 4 : Reperage.radius(player.server);
                 if (!cave && !s.held.contains(centre)) {
                     hold(moon, s, t);
                 }

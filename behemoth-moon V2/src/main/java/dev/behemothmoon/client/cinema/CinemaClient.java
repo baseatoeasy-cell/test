@@ -267,6 +267,9 @@ public final class CinemaClient {
                 cast.add(l);
             }
         }
+        if (place.equals("val") && number != 1 && number != 10) {
+            standIn();
+        }
         carry(p);
         aim(p, 0);
         if (number == 9) {
@@ -298,6 +301,7 @@ public final class CinemaClient {
     }
 
     private static boolean title;
+    private static double over = -1;
 
     private static void change(String where) {
         Minecraft mc = Minecraft.getInstance();
@@ -395,8 +399,8 @@ public final class CinemaClient {
                 }
                 carry(p);
                 aim(p, 0);
-                steady = mc.levelRenderer.hasRenderedAllChunks() ? steady + 1 : 0;
-                boolean drawn = steady > 4;
+                steady = level.isLightUpdateQueueEmpty() && mc.levelRenderer.hasRenderedAllChunks() ? steady + 1 : 0;
+                boolean drawn = steady > 7;
                 if (drawn && clock - waitStart > BLACK * 0.8F + 0.1F || clock - waitStart > 7.0) {
                     BehemothMoon.LOGGER.info("[Cinema] {} on screen after {} s in the black{}", place, String.format(java.util.Locale.ROOT, "%.2f", clock - waitStart), drawn ? "" : " (not all drawn)");
                     play(shot);
@@ -476,6 +480,7 @@ public final class CinemaClient {
     private static void leave() {
         Minecraft mc = Minecraft.getInstance();
         state = State.OFF;
+        over = now();
         clearCast();
         if (mc.player != null) {
             mc.setCameraEntity(mc.player);
@@ -515,8 +520,8 @@ public final class CinemaClient {
         if (p.sky) {
             float f = Mth.clamp(t / p.seconds, 0, 1);
             f = f * f * (3 - 2 * f);
-            yaw = skyYaw - 7 + 14 * f;
-            pitch = skyPitch + 7 - 7 * f;
+            yaw = skyYaw - 5 + 10 * f;
+            pitch = skyPitch + 5 - 5 * f;
         }
         if (p.number == 10) {
             float k = Mth.clamp((t - p.seconds + 0.9F) / 0.9F, 0, 1);
@@ -595,14 +600,14 @@ public final class CinemaClient {
         org.joml.Vector3f world = BehemoonSky.worldDirection();
         double best = -1.0E9;
         hour = 18000;
-        org.joml.Vector3f aim = new org.joml.Vector3f(world);
         for (int day = 0; day < 240; day++) {
             for (int t = 14800; t <= 21200; t += 400) {
                 long when = day * 24000L + t;
                 float tod = level.dimensionType().timeOfDay(when);
                 org.joml.Vector3f[] m = new org.joml.Vector3f[3];
                 double score = 0;
-                org.joml.Vector3f mid = new org.joml.Vector3f(world).mul(1.2F);
+                double wa = Math.toDegrees(Math.atan2(-world.x, world.z)), we = Math.toDegrees(Math.asin(world.y));
+                double a0 = 0, a1 = 0, e0 = we, e1 = we; // the box they stand in, in degrees around the Overworld
                 for (int i = 0; i < 3; i++) {
                     m[i] = BehemoonSky.moonDirection(i, tod, when / 24000.0);
                     float lit = BehemoonSky.elongation(i, when / 24000.0);
@@ -611,21 +616,25 @@ public final class CinemaClient {
                     score -= e < 14 ? (14 - e) * 0.3 : e > 58 ? (e - 58) * 0.2 : 0;
                     double w = Math.toDegrees(m[i].angle(world));
                     score -= w > 40 ? (w - 40) * 0.12 : w < 17 ? (17 - w) * 0.25 : 0;
-                    mid.add(m[i]);
+                    double az = Mth.wrapDegrees(Math.toDegrees(Math.atan2(-m[i].x, m[i].z)) - wa);
+                    a0 = Math.min(a0, az);
+                    a1 = Math.max(a1, az);
+                    e0 = Math.min(e0, e);
+                    e1 = Math.max(e1, e);
                 }
                 for (int i = 0; i < 3; i++) {
                     double w = Math.toDegrees(m[i].angle(m[(i + 1) % 3]));
                     score -= w < 15 ? (15 - w) * 0.2 : w > 66 ? (w - 66) * 0.12 : 0;
                 }
+                score -= Math.max(0, e1 - e0 - 27) * 0.3 + Math.max(0, a1 - a0 - 62) * 0.15;
                 if (score > best) {
                     best = score;
                     hour = when;
-                    aim = mid.normalize();
+                    skyYaw = (float) (wa + (a0 + a1) / 2);
+                    skyPitch = (float) Mth.clamp(-(e0 + e1) / 2 + 3, -46, -14);
                 }
             }
         }
-        skyYaw = (float) Math.toDegrees(Math.atan2(-aim.x, aim.z));
-        skyPitch = (float) Mth.clamp(-Math.toDegrees(Math.asin(aim.y)) + 6, -48, -14);
         BehemothMoon.LOGGER.info("[Cinema] the sky: day time {}, yaw {}, pitch {} (score {})", (long) hour, skyYaw, skyPitch, String.format(java.util.Locale.ROOT, "%.2f", best));
     }
 
@@ -667,6 +676,7 @@ public final class CinemaClient {
 
     @SubscribeEvent
     public static void onTick(TickEvent.ClientTickEvent event) {
+        dev.behemothmoon.cinema.Cinema.beamOnScreen = beam();
         if (!active() || event.phase != TickEvent.Phase.END || Minecraft.getInstance().level != level) {
             return;
         }
@@ -759,7 +769,57 @@ public final class CinemaClient {
         }
     }
 
+    /** Whoever watches stands on the altar all along: when their own body follows the camera, this one is seen in their place. */
+    private static final class Double extends net.minecraft.client.player.RemotePlayer {
+        private final java.util.UUID who;
+
+        Double(ClientLevel level, LocalPlayer of) {
+            super(level, of.getGameProfile());
+            who = of.getUUID();
+            setUUID(java.util.UUID.randomUUID());
+            for (net.minecraft.world.entity.EquipmentSlot slot : net.minecraft.world.entity.EquipmentSlot.values()) {
+                setItemSlot(slot, of.getItemBySlot(slot).copy());
+            }
+            getEntityData().set(DATA_PLAYER_MODE_CUSTOMISATION, of.getEntityData().get(DATA_PLAYER_MODE_CUSTOMISATION));
+        }
+
+        @Override
+        protected net.minecraft.client.multiplayer.PlayerInfo getPlayerInfo() {
+            var net = Minecraft.getInstance().getConnection();
+            return net == null ? null : net.getPlayerInfo(who);
+        }
+
+        @Override
+        public boolean shouldShowName() {
+            return false;
+        }
+    }
+
+    private static int standIn;
+
+    private static void standIn() {
+        LocalPlayer me = Minecraft.getInstance().player;
+        if (me == null || home == null) {
+            return;
+        }
+        Double d = new Double(level, me);
+        standIn = nextId--;
+        d.setId(standIn);
+        d.setPos(home.x, home.y, home.z);
+        d.xo = d.xOld = home.x;
+        d.yo = d.yOld = home.y;
+        d.zo = d.zOld = home.z;
+        d.setNoGravity(true);
+        d.setYRot(homeYaw);
+        d.yRotO = d.yBodyRot = d.yBodyRotO = d.yHeadRot = d.yHeadRotO = homeYaw;
+        level.putNonPlayerEntity(standIn, d);
+    }
+
     private static void clearCast() {
+        if (standIn != 0 && level != null) {
+            level.removeEntity(standIn, Entity.RemovalReason.DISCARDED);
+            standIn = 0;
+        }
         for (Live l : cast) {
             if (level != null) {
                 level.removeEntity(l.body.getId(), Entity.RemovalReason.DISCARDED);
@@ -816,13 +876,13 @@ public final class CinemaClient {
     /** The beam of the altar on this screen: it goes out at the first shot (SelenianAltarRenderer). */
     public static float beam() {
         if (!active()) {
-            return 1;
+            return over < 0 ? 1 : Mth.clamp((float) (now() - over - 0.5) / 4, 0, 1); // it lights up again once the film is over
         }
         if (shot == 1 && state == State.PLAY) {
             float f = Mth.clamp(1 - ((float) (clock - shotStart) - 0.3F) / 3.2F, 0, 1);
             return f * f;
         }
-        return shot == 10 ? Mth.clamp((float) (clock - shotStart) / 4, 0, 1) : 0;
+        return 0;
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)

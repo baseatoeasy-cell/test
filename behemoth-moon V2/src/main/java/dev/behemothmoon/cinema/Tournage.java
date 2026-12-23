@@ -253,7 +253,9 @@ final class Tournage {
     private Plan livingNature(BlockPos altar) {
         Vec3 c = Vec3.atCenterOf(altar);
         Vec3 herd = null, view = null;
-        double best = -1.0E9;
+        record Clearing(Vec3 herd, Vec3 view, double cost) {
+        }
+        List<Clearing> found = new ArrayList<>();
         for (int r = 16; r <= 68; r += 5) {
             int around = r / 3;
             for (int a = 0; a < around; a++) {
@@ -288,17 +290,37 @@ final class Tournage {
                         }
                     }
                     cost += rise * 45;
-                    if (-cost > best) {
-                        best = -cost;
-                        herd = new Vec3(h.x, g, h.z);
-                        view = d;
-                    }
+                    found.add(new Clearing(new Vec3(h.x, g, h.z), d, cost));
+                }
+            }
+        }
+        // among the best clearings, the one where the dragon can cross the sky lowest: it must be in the frame
+        found.sort(java.util.Comparator.comparingDouble(Clearing::cost));
+        double[] sweep = null;
+        double best = 1.0E9;
+        for (int i = 0; i < Math.min(60, found.size()); i++) {
+            Clearing q = found.get(i);
+            for (double deep : new double[]{13, 17, 21, 26, 31}) {
+                double y = q.herd.y + 9;
+                for (int k = -3; k <= 3; k++) {
+                    Vec3 at = q.herd.add(q.view.scale(deep)).add(right(q.view).scale(k * deep * 0.36));
+                    int top = highest(at.x, at.z, 4);
+                    y = Math.max(y, top == NONE ? 0 : top + 3.2);
+                }
+                double rise = Math.toDegrees(Math.atan2(y - q.herd.y - 2, deep + 9));
+                double cost = q.cost + Math.max(0, rise - 17) * 2.2 + (deep > 25 ? 3 : 0);
+                if (cost < best) {
+                    best = cost;
+                    herd = q.herd;
+                    view = q.view;
+                    sweep = new double[]{deep, y, rise};
                 }
             }
         }
         if (herd == null) {
             return null;
         }
+        BehemothMoon.LOGGER.info("[Cinema] the herd at {}, the dragon {} blocks behind, {} degrees up", BlockPos.containing(herd).toShortString(), sweep[0], (int) sweep[2]);
         Plan p = new Plan(3, 7.0F, altar).hour(2600, 30);
         Vec3 s = right(view);
         // the camera glides beside them, at their height
@@ -306,7 +328,10 @@ final class Tournage {
             double f = i / 4.0;
             Vec3 at = herd.subtract(view.scale(10 - 1.5 * f)).add(s.scale(-4.5 + 8.0 * f));
             int g = Math.max(ground(at.x, at.z), (int) herd.y - 2);
-            p.look(7.0 * f, new Vec3(at.x, Math.max(g, herd.y) + 1.5 + 0.5 * f, at.z), herd.add(s.scale(-2 + 4 * f)).add(0, 2.3 + 1.4 * f, 0).add(view.scale(2)), 62);
+            Vec3 eye = new Vec3(at.x, Math.max(g, herd.y) + 2.25 + 0.3 * f, at.z), aim = herd.add(s.scale(-2 + 4 * f)).add(view.scale(2));
+            // the look rises with the dragon, and comes back to the herd
+            double up = Math.sin(Math.min(1, f * 1.15) * Math.PI) * Mth.clamp(sweep[2] - 9, 3, 15);
+            p.cam(7.0 * f, eye, Plan.yaw(aim.subtract(eye)), -1.5 - up, 64);
         }
         // male, two females at a walk, two grazing, two young (variants: 0 male, 1 female, 2 young)
         double[][] who = {{0, -3.5, 3.0, 1, 0}, {1, -7.0, 1.0, 1, 0}, {1, -5.5, 5.5, 1, 0}, {1, 3.5, -1.2, 0, 0}, {1, 6.5, 4.0, 0, 1}, {2, -8.6, 2.2, 1, 0}, {2, 4.6, 0.6, 0, 1}, {0, 9.0, 8.5, 0, 0}};
@@ -345,16 +370,10 @@ final class Tournage {
         }
         // the Jade Dragon, from behind the trees to beyond the frame
         Plan.Actor dragon = p.actor("dragon_de_jade");
-        double floor = herd.y + 15;
+        double reach = sweep[0] + 13; // half the width of the frame there, and a little
         for (int k = 0; k <= 8; k++) {
-            Vec3 at = herd.add(view.scale(30 - k * 0.6)).add(s.scale(-36 + k * 9.0));
-            int t = highest(at.x, at.z, 6);
-            floor = Math.max(floor, t == NONE ? 0 : t + 4.0);
-        }
-        floor = Math.min(floor, herd.y + 27);
-        for (int k = 0; k <= 8; k++) {
-            Vec3 at = herd.add(view.scale(30 - k * 0.6)).add(s.scale(-36 + k * 9.0));
-            p.step(dragon, k * 0.95, new Vec3(at.x, floor + Math.sin(k * 0.7) * 1.4 + k * 0.35, at.z));
+            Vec3 at = herd.add(view.scale(sweep[0] + 1.5 - Math.abs(k - 4) * 0.4)).add(s.scale(-reach * 0.95 + k * reach * 0.25));
+            p.step(dragon, k * 0.86, new Vec3(at.x, sweep[1] + Math.sin(k * 0.7) * 0.8 + k * 0.25, at.z));
         }
         dragon.clips.add("0|vol|1");
         dragon.clips.add("3.4|plane|1");
@@ -458,7 +477,7 @@ final class Tournage {
         }
         RandomSource rnd = RandomSource.create(77);
         for (int i = 0; i < 16; i++) { // the lantern jellyfish, all around the way
-            double f = 7 + rnd.nextDouble() * 24, side = (i % 2 == 0 ? 1 : -1) * (2.2 + rnd.nextDouble() * (3 + f * 0.35));
+            double f = 7 + rnd.nextDouble() * 24, side = (i % 2 == 0 ? 1 : -1) * (3.8 + rnd.nextDouble() * (2.5 + f * 0.35));
             Vec3 at = w.add(d.scale(f)).add(s.scale(side));
             int b = highestBed(at.x, at.z, 1);
             double yy = Mth.clamp(deep - 3.5 + rnd.nextDouble() * 9, (b == NONE ? 0 : b) + 1.5, sea - 2.6);
@@ -497,8 +516,8 @@ final class Tournage {
         pilgrim.sounds.add("1.6|ambient");
         Plan.Actor kraken = under.actor("kraken_des_profondeurs");
         for (int k = 0; k <= 6; k++) {
-            Vec3 at = w.add(d.scale(43 - k * 0.9)).add(s.scale(7 - k * 0.8));
-            under.step(kraken, k * 1.22, new Vec3(at.x, clampWater(at, deep - 6 + k * 0.9), at.z), yaw + 180);
+            Vec3 at = w.add(d.scale(35 - k * 1.1)).add(s.scale(10 - k * 0.9));
+            under.step(kraken, k * 1.22, new Vec3(at.x, clampWater(at, deep - 6 + k * 1.05), at.z), yaw + 160);
         }
         kraken.clips.add("0|nage|1");
         kraken.sounds.add("4.2|ambient");
@@ -582,7 +601,7 @@ final class Tournage {
             double f = i / 6.0;
             Vec3 at = c.add(out.scale(13)).add(along.scale(-20 + i * 4.2));
             double h = (ys[Math.max(0, i - 1)] + ys[i] + ys[Math.min(6, i + 1)]) / 3;
-            Vec3 look = along.scale(1.0).add(in.scale(0.45 - 0.62 * f));
+            Vec3 look = along.scale(1.0).add(in.scale(0.42 - 0.8 * f));
             shore.cam(6.0 * f, new Vec3(at.x, Math.max(h, ys[i]), at.z), Plan.yaw(look), 9 - 2 * f, 66);
         }
         for (int i = 0; i < 2; i++) { // the Prionosuchus of the strand
@@ -608,7 +627,7 @@ final class Tournage {
         }
         // the Mosasaure of the depths: its back breaks the surface, then it goes down before the lens
         Plan.Actor beast = shore.actor("mosasaure_des_gouffres");
-        double[] mt = {0, 1.2, 2.4, 3.4, 4.4, 5.3, 6.2}, mo = {47, 43, 37.5, 33, 28, 24.5, 22}, ma = {34, 31, 27.5, 24, 19, 14, 8.5}, my = {-6, -4, -2.1, -1.35, -1.6, -3.0, -5.5};
+        double[] mt = {0, 1.2, 2.4, 3.4, 4.4, 5.3, 6.2}, mo = {42, 37, 31, 26.5, 22.5, 20, 18}, ma = {30, 28, 25, 22, 19.5, 17, 14}, my = {-6, -4, -2.1, -1.35, -1.6, -3.0, -5.5};
         for (int i = 0; i < mt.length; i++) {
             Vec3 at = c.add(out.scale(mo[i])).add(along.scale(ma[i]));
             int b = highestBed(at.x, at.z, 2);
@@ -640,10 +659,10 @@ final class Tournage {
                 continue;
             }
             int down = 0;
-            while (down < 7 && free(p.below(down + 1))) {
+            while (down < 6 && free(p.below(down + 1))) {
                 down++;
             }
-            if (down >= 7 || state(p.below(down + 1)).is(Blocks.LAVA)) {
+            if (down >= 6 || state(p.below(down + 1)).is(Blocks.LAVA)) {
                 continue;
             }
             tried++;
@@ -726,10 +745,12 @@ final class Tournage {
     private double see(Vec3 at, Vec3 d, RandomSource rnd) {
         Vec3 eye = at.add(d.scale(4)), s = right(d);
         double score = 0, room = 0;
+        int open = 0, near = 0;
         for (int i = -5; i <= 5; i++) {
             for (int k = -3; k <= 3; k++) {
                 Vec3 ray = d.add(s.scale(i * 0.17)).add(0, k * 0.17, 0).normalize();
                 int far = 0;
+                double plants = 0;
                 for (; far < 34; far++) {
                     BlockPos q = BlockPos.containing(eye.add(ray.scale(far + 0.5)));
                     BlockState b = state(q);
@@ -739,15 +760,22 @@ final class Tournage {
                     if (b.is(Blocks.LAVA)) {
                         score -= 0.4;
                     }
-                    score += rich(b) ? 2.5 : b.getLightEmission() > 0 ? 0.8 : b.getFluidState().is(FluidTags.WATER) ? 0.4 : !b.isSolidRender(moon, q) ? 0.5 : 0;
+                    if (rich(b)) {
+                        score += 2.5;
+                    } else {
+                        plants += b.getLightEmission() > 0 ? 0.7 : b.getFluidState().is(FluidTags.WATER) ? 0.4 : !b.isSolidRender(moon, q) ? 0.4 : 0;
+                    }
                     if (!free(q)) {
                         break;
                     }
                 }
-                room += far >= 34 ? 20 : far; // an endless black hole is no better than a wall in the light
+                score += Math.min(1.1, plants);
+                open += far >= 34 ? 1 : 0; // beyond, nothing is drawn: a void
+                near += far < 4 ? 1 : 0;
+                room += far;
             }
         }
-        return score + room / 77.0 * 1.6;
+        return score * 0.6 + room / 77.0 * 1.3 - open * 1.6 - Math.max(0, near - 12) * 0.7;
     }
 
     /** Soft lights the film alone shows, so that the cave is seen; and ores in its walls if none is in view. */

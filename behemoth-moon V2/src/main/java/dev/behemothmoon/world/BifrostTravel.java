@@ -162,6 +162,10 @@ public final class BifrostTravel {
                 MUST_LEAVE.put(id, Math.max(MUST_LEAVE.get(id), now)); // still in the beam they came down in
                 continue;
             }
+            if (dev.behemothmoon.cinema.Cinema.watching(player)) {
+                MUST_LEAVE.put(id, now + AFTER_ARRIVAL); // the film is playing: the light waits
+                continue;
+            }
             if (player.isSpectator() || ASCENTS.containsKey(id)) {
                 continue;
             }
