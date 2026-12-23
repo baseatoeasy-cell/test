@@ -363,12 +363,35 @@ public final class KharZuulScene {
         RenderSystem.defaultBlendFunc();
     }
 
-    /** Burning in the middle of all this hides everything one must see: the flames stay at the bottom of the screen. */
+    private static float brule;
+    private static long bruleA;
+
+    /** Burning in the middle of all this must not hide what one has to see: his own fire, low along the bottom of the screen, higher in the corners. */
     @SubscribeEvent
     public static void flammes(net.minecraftforge.client.event.RenderBlockScreenEffectEvent e) {
-        if (force > 0.5F && e.getOverlayType() == net.minecraftforge.client.event.RenderBlockScreenEffectEvent.OverlayType.FIRE) {
-            e.getPoseStack().translate(0, -0.30, 0);
+        Minecraft mc = Minecraft.getInstance();
+        if (force < 0.5F || feu == null || mc.level == null || e.getOverlayType() != net.minecraftforge.client.event.RenderBlockScreenEffectEvent.OverlayType.FIRE) {
+            return;
         }
+        e.setCanceled(true);
+        long ms = net.minecraft.Util.getMillis(), ecart = ms - bruleA;
+        bruleA = ms;
+        brule = ecart > 400 ? 0 : Math.min(1, brule + ecart / 350.0F);
+        // (ten blocks away, as wide as the view is there)
+        double z = 10, l = z / RenderSystem.getProjectionMatrix().m00(), h = z / RenderSystem.getProjectionMatrix().m11();
+        float t = ((mc.level.getGameTime() % 4800L) + mc.getFrameTime()) / 20.0F;
+        RenderSystem.depthMask(false);
+        RenderSystem.depthFunc(org.lwjgl.opengl.GL11.GL_ALWAYS);
+        peindre(mc.gameRenderer.getMainCamera(), t, new Matrix4f(RenderSystem.getModelViewMatrix()).mul(e.getPoseStack().last().pose()), g -> {
+            int k = 16;
+            for (int i = 0; i < k; i++) {
+                double a = 2.0 * i / k - 1, b = 2.0 * (i + 1) / k - 1;
+                double ha = h * (0.14 + 0.44 * a * a) * brule, hb = h * (0.14 + 0.44 * b * b) * brule;
+                g.quad(g.oeil.add(a * l, -1.02 * h, -z), g.oeil.add(b * l, -1.02 * h, -z), g.oeil.add(b * l, hb - 1.02 * h, -z), g.oeil.add(a * l, ha - 1.02 * h, -z), (float) (a * l), 0, (float) (b * l), 1, 1, 1, 1, 0.92F, MUR, 5, 14);
+            }
+        });
+        RenderSystem.depthFunc(org.lwjgl.opengl.GL11.GL_LEQUAL);
+        RenderSystem.depthMask(true);
     }
 
     @SubscribeEvent(priority = EventPriority.LOW)
@@ -678,7 +701,7 @@ public final class KharZuulScene {
         }
         l = KharZuulAura.formes(l);
         // behind him and under him, then his fire, then what he throws
-        peindre(e, t, vue, g -> {
+        peindre(e.getCamera(), t, vue, g -> {
             for (KharZuul k : ROIS) {
                 if (!k.isRemoved()) {
                     trou(g, k, p);
@@ -692,7 +715,7 @@ public final class KharZuulScene {
         });
         KharZuulAura.dessiner(l, vue, oeil, t);
         RenderSystem.depthMask(false);
-        peindre(e, t, vue, g -> {
+        peindre(e.getCamera(), t, vue, g -> {
             for (KharZuul k : ROIS) {
                 if (!k.isRemoved()) {
                     roi(g, k, p);
@@ -713,10 +736,10 @@ public final class KharZuulScene {
     }
 
     /** One buffer, one shader, one call. (The way the camera is turned is put in the model view matrix, once: what the game leaves there differs from a stage to another.) */
-    private static void peindre(RenderLevelStageEvent e, float t, Matrix4f vue, java.util.function.Consumer<Pinceau> quoi) {
+    private static void peindre(net.minecraft.client.Camera oeil, float t, Matrix4f vue, java.util.function.Consumer<Pinceau> quoi) {
         BufferBuilder b = Tesselator.getInstance().getBuilder();
         b.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR_TEX_LIGHTMAP);
-        Pinceau g = new Pinceau(b, new Matrix4f(), e.getCamera(), t);
+        Pinceau g = new Pinceau(b, new Matrix4f(), oeil, t);
         BufferBuilder.RenderedBuffer fini;
         try {
             quoi.accept(g);

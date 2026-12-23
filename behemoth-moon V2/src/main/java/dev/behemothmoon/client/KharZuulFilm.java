@@ -519,7 +519,11 @@ public final class KharZuulFilm {
         });
         moment("avant la fin", 3, false, () -> {
             joue(Jeu.RIEN, false);
-            serveur((p, k) -> k.sauter(2, 3));
+            // (the end is what must be seen now: he does not die standing still)
+            serveur((p, k) -> {
+                p.setInvulnerable(true);
+                k.sauter(2, 3);
+            });
         }, null);
         moment("vaincu la-bas", 34, false, () -> ordre("behemothmoon kharzuul vaincre"), null);
         moment("recompense", 9.5, true, null, i -> {
@@ -538,6 +542,7 @@ public final class KharZuulFilm {
         moment("encore, oui", 9, false, () -> RevancheEcran.choisirNiveau(0), null);
         moment("mourir", 4, false, () -> serveur((p, k) -> {
             log("la-bas : " + p.level().dimension().location() + ", niveaux " + p.experienceLevel);
+            p.setInvulnerable(false);
             p.hurt(p.damageSources().genericKill(), Float.MAX_VALUE);
         }), null);
         moment("apres", 1, false, () -> serveur((p, k) -> log("mort et rendu : " + p.level().dimension().location() + " en " + p.position() + ", vie " + p.getHealth() + ", niveaux " + p.experienceLevel + ", epee " + p.getInventory().getItem(0))), null);
