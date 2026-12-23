@@ -1,0 +1,41 @@
+[21:04:53] [main/WARN]: Error loading class: mekanism/client/render/entity/RenderFlame (java.lang.ClassNotFoundException: mekanism.client.render.entity.RenderFlame)
+[21:04:53] [main/WARN]: Error loading class: mekanism/client/render/armor/MekaSuitArmor (java.lang.ClassNotFoundException: mekanism.client.render.armor.MekaSuitArmor)
+[21:04:57] [Render thread/ERROR]: Failed to verify authentication
+com.mojang.authlib.exceptions.InvalidCredentialsException: Status: 401
+	at com.mojang.authlib.exceptions.MinecraftClientHttpException.toAuthenticationException(MinecraftClientHttpException.java:56) ~[authlib-4.0.43.jar%2399!/:?]
+Caused by: com.mojang.authlib.exceptions.MinecraftClientHttpException: Status: 401
+[21:04:58] [Render thread/ERROR]: Mod mixin into Embeddium internals detected. This instance is now tainted. The Embeddium team does not provide any guarantee of support for issues encountered while such mods are installed.
+[21:05:07] [Realms Notification Availability checker #1/INFO]: Could not authorize you against Realms server: javax.ws.rs.BadRequestException: Invalid session
+java.lang.RuntimeException: Unknown variable: BIOME_PALE_GARDEN
+java.lang.RuntimeException: Unknown variable: BIOME_SULFUR_CAVES
+java.lang.RuntimeException: Unknown variable: endFlashIntensity
+[21:05:07] [Worker-Main-1/ERROR]: GET request failed. Response Code: 301
+[21:05:13] [Render thread/INFO]: [SkyShots] creating the test world
+java.lang.RuntimeException: Unknown variable: BIOME_PALE_GARDEN
+java.lang.RuntimeException: Unknown variable: BIOME_SULFUR_CAVES
+java.lang.RuntimeException: Unknown variable: endFlashIntensity
+[21:05:44] [Render thread/WARN]: Error loading class: net/fabricmc/fabric/api/blockview/v2/FabricBlockView (java.lang.ClassNotFoundException: net.fabricmc.fabric.api.blockview.v2.FabricBlockView)
+[21:05:44] [Render thread/WARN]: Error loading class: net/fabricmc/fabric/api/rendering/data/v1/RenderAttachedBlockView (java.lang.ClassNotFoundException: net.fabricmc.fabric.api.rendering.data.v1.RenderAttachedBlockView)
+[21:06:09] [Render thread/INFO]: [SkyShots] cinema: looking for the places
+[21:06:27] [Worker-Main-2/INFO]: [Cinema] the sea: score 64.2
+[21:06:27] [Server thread/INFO]: [Cinema] mer found at -356 -112 (way -0.38 -0.92) in 18139 ms
+[21:06:54] [Render thread/INFO]: [SkyShots] cinema: places: mer: ..., grotte: ..., ecarlate: ...
+[21:06:54] [Server thread/INFO]: [Cinema] mer is ready: 2 shots (45023 ms)
+[21:07:18] [Worker-Main-3/INFO]: [Cinema] the scarlet coast: score 33.0
+[21:07:18] [Server thread/INFO]: [Cinema] ecarlate found at -96 -480 (way -0.38 -0.92) in 24165 ms
+[21:07:40] [Render thread/INFO]: [SkyShots] cinema: places: mer: -344 -104, grotte: ..., ecarlate: ...
+[21:07:43] [Server thread/INFO]: [Cinema] ecarlate is ready: 2 shots (48678 ms)
+[21:07:44] [Render thread/INFO]: [SkyShots] cinema: places ready after 95 s: mer: -344 -104, grotte: -, ecarlate: -104 -504
+java.lang.RuntimeException: Unknown variable: BIOME_PALE_GARDEN
+java.lang.RuntimeException: Unknown variable: BIOME_SULFUR_CAVES
+java.lang.RuntimeException: Unknown variable: endFlashIntensity
+[21:07:58] [Server thread/INFO]: [Cinema] the cave: score 73.5 at -62, 25, 1105 (260 places looked at)
+[21:07:58] [Server thread/INFO]: [Cinema] grotte is ready: 1 shots (4563 ms)
+[21:08:12] [Server thread/INFO]: [Cinema] over the Vale: score 0.67
+[21:08:12] [Server thread/INFO]: [Cinema] the herd at -109, 64, 989, the dragon 17.0 blocks behind, 15 degrees up
+[21:08:12] [Server thread/INFO]: [Cinema] SkyTester watches the arrival (5 shots set in 60 ms; ready: [mer, ecarlate, grotte])
+[21:08:13] [Render thread/INFO]: [Cinema] the film begins
+[21:08:13] [Render thread/INFO]: [SkyShots] cinema: coming down (film stage -1)
+[21:08:13] [Render thread/INFO]: [SkyShots] cinema: image 0: WAIT shot 6 (grotte) at 0.00, cast 0
+[21:08:14] [Render thread/INFO]: [SkyShots] cinema: drawing the place, 1 images, WAIT shot 6 (grotte) at 0.25, cast 0
+[21:08:44] [Render thread/INFO]: [SkyShots] cinema: drawing the place, 54 images, WAIT shot 6 (grotte) at 0.25, cast 0
