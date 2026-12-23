@@ -1,0 +1,51 @@
+land vale: closest at 672, 100, 640, heart at 763, 100, 731 (reach 128)
+land vale at 763, 78, 731, camera at y=86
+land regolith: closest at 0, 100, 0, heart at 0, 100, 0 (reach 192)
+land regolith at 0, 100, 0, camera at y=69
+land wastes: closest at -832, 100, -768, heart at -923, 100, -859 (reach 128)
+land wastes at -923, 102, -859, camera at y=114
+land sea: closest at -896, 100, -672, heart at -1117, 100, -487 (reach 128)
+land sea at -1117, 63, -487, camera at y=69
+shaders in use: false, dome: color
+scarlet site -922 102 -858, cave BlockPos{x=-915, y=17, z=-854}, sea BlockPos{x=-921, y=63, z=-609}
+scarlet plan: 78 steps
+teleported to -921 103 -845 ok=true
+q235 advancements loaded: 186, recipes 521
+shot plain_scarlet_q239_aura_thalven_dos.png  sky=4.132 ms/frame over 100 frames  fps=9  land=scarlet_wastes  dome=color
+shot plain_scarlet_q239_aura_thalven_face.png  sky=1.997 ms/frame over 8 frames  fps=5  land=scarlet_wastes  dome=color
+q239 auras 1
+shot plain_scarlet_q239_aura_thalven_course_dos.png  sky=2.338 ms/frame over 19 frames  fps=8  land=scarlet_wastes  dome=color
+shot plain_scarlet_q239_aura_thalven_course_face.png  sky=1.000 ms/frame over 8 frames  fps=9  land=scarlet_wastes  dome=color
+q239 thalven: armour 30, toughness 20, life 20, speed 0.125, attack 1.00, step 0.5
+shot plain_scarlet_q239_aura_korvath_dos.png  sky=1.627 ms/frame over 33 frames  fps=7  land=scarlet_wastes  dome=color
+shot plain_scarlet_q239_aura_korvath_face.png  sky=1.590 ms/frame over 8 frames  fps=7  land=scarlet_wastes  dome=color
+q239 auras 1
+shot plain_scarlet_q239_aura_korvath_course_dos.png  sky=1.341 ms/frame over 20 frames  fps=9  land=scarlet_wastes  dome=color
+shot plain_scarlet_q239_aura_korvath_course_face.png  sky=1.006 ms/frame over 8 frames  fps=9  land=scarlet_wastes  dome=color
+q239 korvath: armour 30, toughness 20, life 40, speed 0.100, attack 1.00, step 0.0
+shot plain_scarlet_q239_aura_ysmera_dos.png  sky=1.386 ms/frame over 33 frames  fps=9  land=scarlet_wastes  dome=color
+shot plain_scarlet_q239_aura_ysmera_face.png  sky=0.930 ms/frame over 8 frames  fps=9  land=scarlet_wastes  dome=color
+q239 auras 1
+shot plain_scarlet_q239_aura_ysmera_course_dos.png  sky=1.648 ms/frame over 19 frames  fps=9  land=scarlet_wastes  dome=color
+shot plain_scarlet_q239_aura_ysmera_course_face.png  sky=1.116 ms/frame over 8 frames  fps=10  land=scarlet_wastes  dome=color
+q239 ysmera: armour 30, toughness 20, life 20, speed 0.100, attack 1.00, step 0.0
+shot plain_scarlet_q239_aura_legion_dos.png  sky=1.268 ms/frame over 33 frames  fps=8  land=scarlet_wastes  dome=color
+shot plain_scarlet_q239_aura_legion_face.png  sky=1.045 ms/frame over 8 frames  fps=7  land=scarlet_wastes  dome=color
+q239 auras 1
+shot plain_scarlet_q239_aura_legion_course_dos.png  sky=0.932 ms/frame over 25 frames  fps=11  land=scarlet_wastes  dome=color
+shot plain_scarlet_q239_aura_legion_course_face.png  sky=1.688 ms/frame over 9 frames  fps=15  land=scarlet_wastes  dome=color
+shot plain_scarlet_q239_aura_legion_yeux.png  sky=0.826 ms/frame over 14 frames  fps=15  land=scarlet_wastes  dome=color
+q239 legion: armour 30, toughness 20, life 20, speed 0.100, attack 1.25, step 0.0
+shot plain_scarlet_q239_aura_khar_zuul_dos.png  sky=0.972 ms/frame over 40 frames  fps=17  land=scarlet_wastes  dome=color
+shot plain_scarlet_q239_aura_khar_zuul_face.png  sky=0.906 ms/frame over 12 frames  fps=17  land=scarlet_wastes  dome=color
+q239 auras 1
+shot plain_scarlet_q239_aura_khar_zuul_course_dos.png  sky=0.986 ms/frame over 37 frames  fps=20  land=scarlet_wastes  dome=color
+shot plain_scarlet_q239_aura_khar_zuul_course_face.png  sky=1.059 ms/frame over 11 frames  fps=17  land=scarlet_wastes  dome=color
+shot plain_scarlet_q239_aura_khar_zuul_yeux.png  sky=0.998 ms/frame over 18 frames  fps=19  land=scarlet_wastes  dome=color
+q239 khar_zuul: armour 30, toughness 20, life 40, speed 0.100, attack 1.15, step 0.0
+q235 916 wound: player -4000.0 by generic
+q239 the king struck dead once: health 20, alive true, waits 3600
+shot plain_scarlet_q239_seconde_vie.png  sky=0.862 ms/frame over 27 frames  fps=25  land=scarlet_wastes  dome=color
+q239 undressed: life 20.0
+q235 done
+done
