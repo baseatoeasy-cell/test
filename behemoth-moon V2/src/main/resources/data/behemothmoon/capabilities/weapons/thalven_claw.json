@@ -1,0 +1,10 @@
+{
+  "attributes": {
+    "common": {
+      "armor_negation": 8.0,
+      "impact": 1.6,
+      "max_strikes": 3
+    }
+  },
+  "type": "epicfight:dagger"
+}

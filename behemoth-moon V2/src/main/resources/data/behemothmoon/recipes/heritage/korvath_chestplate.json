@@ -1,0 +1,27 @@
+{
+  "type": "behemothmoon:graft",
+  "category": "equipment",
+  "pattern": [
+    "XTX",
+    "MPM",
+    "X X"
+  ],
+  "key": {
+    "X": {
+      "item": "behemothmoon:korvath_ingot"
+    },
+    "P": {
+      "item": "behemothmoon:sanguinite_chestplate"
+    },
+    "T": {
+      "item": "behemothmoon:ecaille_de_vesh"
+    },
+    "M": {
+      "item": "behemothmoon:sanguinite_ingot"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:korvath_chestplate",
+    "count": 1
+  }
+}

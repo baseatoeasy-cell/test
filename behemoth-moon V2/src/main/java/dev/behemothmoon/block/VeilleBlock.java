@@ -160,15 +160,34 @@ public final class VeilleBlock extends BaseEntityBlock {
         }
     }
 
-    /** Has this player beaten both arms of the Legion? (Their advancements.) */
-    public static boolean worthy(ServerPlayer p) {
-        for (String k : new String[]{"korvath", "ysmera"}) {
+    /** Whom the Lord of the Legions waits for (v2.37.0, Alexandre: Thalven too must have been freed). */
+    private static final String[] AVANT = {"thalven", "korvath", "ysmera"};
+
+    /** Those this player has not beaten yet, among the three (their advancements), in the order of the way. */
+    public static java.util.List<String> reste(ServerPlayer p) {
+        java.util.List<String> out = new java.util.ArrayList<>();
+        for (String k : AVANT) {
             var a = p.server.getAdvancements().getAdvancement(BehemothMoon.id(k));
             if (a == null || !p.getAdvancements().getOrStartProgress(a).isDone()) {
-                return false;
+                out.add(k);
             }
         }
-        return true;
+        return out;
+    }
+
+    /** Has this player freed Thalven and beaten both arms of the Legion? */
+    public static boolean worthy(ServerPlayer p) {
+        return reste(p).isEmpty();
+    }
+
+    /** Tells a player who comes too soon whom he still has to beat, by name. */
+    private static void tropTot(ServerPlayer p) {
+        net.minecraft.network.chat.MutableComponent who = Component.empty();
+        var left = reste(p);
+        for (int i = 0; i < left.size(); i++) {
+            who.append(i == 0 ? "" : ", ").append(Component.translatable("entity.behemothmoon." + left.get(i)));
+        }
+        p.displayClientMessage(Component.translatable("behemothmoon.veille.trone", who), true);
     }
 
     /** The victory is everyone's who fought near: its advancement for all of them, not for the last blow alone. */
@@ -216,6 +235,9 @@ public final class VeilleBlock extends BaseEntityBlock {
             if (b.boss.equals("khar_zuul")) {
                 dev.behemothmoon.boussole.Boussole.Trones.noter(w, p.above(), s.getValue(LIT)); // where the son's compass points
             }
+            if (b.boss.equals("thalven")) {
+                dev.behemothmoon.thalven.SalleDeThalven.veiller(w, p);
+            }
             if (!s.getValue(LIT)) {
                 if (w.getGameTime() - e.out > REST && !b.boss.equals("thalven")) {
                     light(w, p, s);
@@ -246,7 +268,9 @@ public final class VeilleBlock extends BaseEntityBlock {
                 if (!any) {
                     if (near.distanceToSqr(p.getCenter()) < 100 && w.getGameTime() - e.told > 400) {
                         e.told = w.getGameTime();
-                        near.displayClientMessage(Component.translatable("behemothmoon.veille.trone"), true);
+                        if (near instanceof ServerPlayer q) {
+                            tropTot(q);
+                        }
                     }
                     return;
                 }

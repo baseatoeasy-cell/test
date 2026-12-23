@@ -22,6 +22,9 @@ public final class MoonArmorModels {
     }
 
     public static MoonArmorModel forSlot(MoonMaterials.MoonArmor material, EquipmentSlot slot) {
+        if (material.id.startsWith("heritage_")) {
+            return HeritageArmorModel.forSlot(material.id.substring(9), slot); // v2.37.0
+        }
         if (broken) {
             return null;
         }

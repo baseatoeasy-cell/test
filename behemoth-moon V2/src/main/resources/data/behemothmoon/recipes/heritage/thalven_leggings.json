@@ -1,0 +1,27 @@
+{
+  "type": "behemothmoon:graft",
+  "category": "equipment",
+  "pattern": [
+    "MXM",
+    "XPX",
+    " T "
+  ],
+  "key": {
+    "X": {
+      "item": "behemothmoon:thalven_geode"
+    },
+    "P": {
+      "item": "behemothmoon:lunar_silver_leggings"
+    },
+    "T": {
+      "item": "behemothmoon:etoffe_de_jade"
+    },
+    "M": {
+      "item": "behemothmoon:selenite_gem"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:thalven_leggings",
+    "count": 1
+  }
+}

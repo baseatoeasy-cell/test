@@ -60,7 +60,7 @@ public final class EscaleVue {
             ps.popPose();
         }
 
-        private void dessiner(String name, PoseStack ps, MultiBufferSource buffers, int light, int overlay) {
+        void dessiner(String name, PoseStack ps, MultiBufferSource buffers, int light, int overlay) {
             GlbModels.Loaded m = GlbModels.INSTANCE.get(name);
             if (m == null) {
                 return;
@@ -72,6 +72,39 @@ public final class EscaleVue {
                 p.bake();
             }
             GlbCreatureRenderer.draw(m, p, ps, buffers, light, overlay);
+        }
+    }
+
+    private static Seul seul;
+
+    /** v2.37.0 - a station drawn alone, out of the world (Easy Villagers' trader block). */
+    static net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer seul() {
+        if (seul == null) {
+            seul = new Seul();
+        }
+        return seul;
+    }
+
+    private static final class Seul extends net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer {
+        private final Postes postes = new Postes(null);
+
+        Seul() {
+            super(net.minecraft.client.Minecraft.getInstance().getBlockEntityRenderDispatcher(), net.minecraft.client.Minecraft.getInstance().getEntityModels());
+        }
+
+        @Override
+        public void renderByItem(net.minecraft.world.item.ItemStack stack, net.minecraft.world.item.ItemDisplayContext ctx, PoseStack ps, MultiBufferSource buffers, int light, int overlay) {
+            if (!(stack.getItem() instanceof EscalePostes.Objet o)) {
+                return;
+            }
+            // (its keeper stands on the north side, his place at 0.625 of the middle: the pair is centred, and brought within the block)
+            ps.pushPose();
+            ps.translate(0.5, 0, 0.5);
+            float k = o.fiche.large() > 1 ? 0.92F : 1.0F;
+            ps.scale(k, k, k);
+            ps.translate(0, 0, -0.625);
+            postes.dessiner(o.fiche.id().equals("etendoir_du_croissant") ? "etendoir_0" : o.fiche.id(), ps, buffers, light, overlay);
+            ps.popPose();
         }
     }
 }

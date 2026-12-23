@@ -96,7 +96,19 @@ public final class MoonMaterials {
                 () -> Ingredient.of(MoonSets.HELIORITE.get())),
         /** v2.31.0 - the Drake de Vesh's: a little above the selenite (11 / 21 / 17 / 11 = 60, toughness 10.5), its strength in its effects. */
         VESH("vesh", 54, new int[]{11, 21, 17, 11}, 10.5F, 0.18F, 18, SoundEvents.ARMOR_EQUIP_NETHERITE,
-                () -> Ingredient.of(dev.behemothmoon.registry.CampFarm.ECAILLE_VESH.get()));
+                () -> Ingredient.of(dev.behemothmoon.registry.CampFarm.ECAILLE_VESH.get())),
+        // v2.37.0 - the bosses' heritages, on the way from the silver to the last king (ChatGPT's figures): Korvath a little under the
+        // heliorite, the Lord of the Legions above it, Khar'Zuul above all
+        HERITAGE_THALVEN("heritage_thalven", 56, new int[]{12, 22, 17, 11}, 11.0F, 0.15F, 18, SoundEvents.ARMOR_EQUIP_LEATHER,
+                () -> Ingredient.of(dev.behemothmoon.heritage.Heritages.objet("thalven_geode"))),
+        HERITAGE_YSMERA("heritage_ysmera", 57, new int[]{13, 23, 18, 12}, 11.5F, 0.16F, 20, SoundEvents.ARMOR_EQUIP_LEATHER,
+                () -> Ingredient.of(dev.behemothmoon.heritage.Heritages.objet("ysmera_sun"))),
+        HERITAGE_KORVATH("heritage_korvath", 62, new int[]{14, 27, 21, 14}, 12.5F, 0.22F, 15, SoundEvents.ARMOR_EQUIP_NETHERITE,
+                () -> Ingredient.of(dev.behemothmoon.heritage.Heritages.objet("korvath_ingot"))),
+        HERITAGE_LEGION("heritage_legion", 70, new int[]{16, 30, 24, 16}, 14.0F, 0.235F, 16, SoundEvents.ARMOR_EQUIP_NETHERITE,
+                () -> Ingredient.of(dev.behemothmoon.heritage.Heritages.objet("legion_scale"))),
+        HERITAGE_KHAR_ZUUL("heritage_khar_zuul", 78, new int[]{18, 33, 27, 18}, 15.5F, 0.25F, 18, SoundEvents.ARMOR_EQUIP_NETHERITE,
+                () -> Ingredient.of(dev.behemothmoon.heritage.Heritages.objet("khar_zuul_meteor")));
 
         /** Durability by piece, as in the game: helmet 11, chestplate 16, leggings 15, boots 13, times the multiplier. */
         private static final int[] BASE = {11, 16, 15, 13};

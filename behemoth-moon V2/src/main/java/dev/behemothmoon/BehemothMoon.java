@@ -79,6 +79,7 @@ public final class BehemothMoon {
         dev.behemothmoon.registry.ModFeatures.FEATURES.register(modBus);
         dev.behemothmoon.registry.ModParticles.PARTICLES.register(modBus);
         dev.behemothmoon.gear.VeshGear.ITEMS.register(modBus); // v2.31.0: the Drake de Vesh's gear
+        dev.behemothmoon.heritage.Heritages.register(modBus); // v2.37.0: the bosses' heritages
         dev.behemothmoon.farm.BiomeRod.ITEMS.register(modBus); // v2.31.0: the three biome rods
         dev.behemothmoon.val.ValPostBlocks.register(modBus); // v2.32.0: the Val's people (ChatGPT's V4/V5)
         dev.behemothmoon.val.ValInnBlocks.register(modBus); // v2.33.0: the inn, the stool, the phonograph
@@ -120,7 +121,34 @@ public final class BehemothMoon {
             BMNetwork.register();
             ModTriggers.register();
             dev.behemothmoon.farm.ValeFarmEvents.compost();
+            raiseHealthCap();
         });
+    }
+
+    /**
+     * v2.37.0 (Alexandre: 5,048 HP for the Lord of the Legions, 3,000 for Korvath) - the game holds every creature under
+     * 1,024 HP; the limit is raised, for them and for what Paliers adds to them. Nobody else's health changes.
+     */
+    private static void raiseHealthCap() {
+        var a = net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH;
+        double wanted = 1_000_000.0;
+        if (!(a instanceof net.minecraft.world.entity.ai.attributes.RangedAttribute r) || r.getMaxValue() >= wanted) {
+            return;
+        }
+        try {
+            for (var f : net.minecraft.world.entity.ai.attributes.RangedAttribute.class.getDeclaredFields()) {
+                if (f.getType() == double.class && !java.lang.reflect.Modifier.isStatic(f.getModifiers())) {
+                    f.setAccessible(true);
+                    if (f.getDouble(r) == r.getMaxValue()) { // (minimum 1, maximum 1024: only the maximum matches)
+                        f.setDouble(r, wanted);
+                        LOGGER.info("[Behemoon] health limit raised to {}", r.getMaxValue());
+                        return;
+                    }
+                }
+            }
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            LOGGER.warn("[Behemoon] the health limit could not be raised, the bosses stay at {} HP: {}", r.getMaxValue(), e.toString());
+        }
     }
 
     public static ResourceLocation id(String path) {

@@ -1,0 +1,27 @@
+{
+  "type": "behemothmoon:graft",
+  "category": "equipment",
+  "pattern": [
+    "MXM",
+    "XPX",
+    " T "
+  ],
+  "key": {
+    "X": {
+      "item": "behemothmoon:khar_zuul_meteor"
+    },
+    "P": {
+      "item": "behemothmoon:heliorite_leggings"
+    },
+    "T": {
+      "item": "behemothmoon:legion_scale"
+    },
+    "M": {
+      "item": "behemothmoon:coeur_de_lava_golem"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:khar_zuul_leggings",
+    "count": 1
+  }
+}

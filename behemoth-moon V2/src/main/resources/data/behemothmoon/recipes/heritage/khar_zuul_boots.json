@@ -1,0 +1,27 @@
+{
+  "type": "behemothmoon:graft",
+  "category": "equipment",
+  "pattern": [
+    "T M",
+    " P ",
+    "XMX"
+  ],
+  "key": {
+    "X": {
+      "item": "behemothmoon:khar_zuul_meteor"
+    },
+    "P": {
+      "item": "behemothmoon:heliorite_boots"
+    },
+    "T": {
+      "item": "behemothmoon:legion_scale"
+    },
+    "M": {
+      "item": "behemothmoon:coeur_de_lava_golem"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:khar_zuul_boots",
+    "count": 1
+  }
+}

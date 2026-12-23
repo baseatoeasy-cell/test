@@ -1,0 +1,746 @@
+package dev.behemothmoon.client;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.math.Axis;
+import dev.behemothmoon.BehemothMoon;
+import dev.behemothmoon.client.glb.GlbCreatureRenderer;
+import dev.behemothmoon.client.glb.GlbModels;
+import dev.behemothmoon.client.glb.GlbPose;
+import dev.behemothmoon.heritage.Heritages;
+import dev.behemothmoon.heritage.Pouvoirs;
+import dev.behemothmoon.heritage.Trait;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.entity.EntityRenderer;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.HumanoidArm;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
+import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.minecraftforge.client.event.RenderLevelStageEvent;
+import net.minecraftforge.client.event.RenderLivingEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import org.joml.Matrix4f;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * v2.37.0 - the heritages' gestures as they are seen: what the server said of each (Pouvoirs.Vue), drawn in the world with the bosses'
+ * own colours - violet and pale gold for Thalven, brass and fire for Korvath, ruby and gold for Ysmera, orange and blood for the Lord
+ * of the Legions, black and red for Khar'Zuul.
+ */
+@Mod.EventBusSubscriber(modid = BehemothMoon.MOD_ID, value = Dist.CLIENT)
+public final class HeritageClient {
+
+    /** A gesture in progress: which, since when, with the left hand or not, when it was let go (0: not yet), whom it aims at. */
+    public record Vu(Pouvoirs.Geste geste, long since, boolean off, long fini, List<Integer> ids) {
+    }
+
+    private record Lien(int who, int cible, long since, long until) {
+    }
+
+    private record Eclat(int kind, int who, long since, Vec3 at, float size) {
+    }
+
+    private static final Map<Integer, Vu> GESTES = new HashMap<>();
+    private static final List<Lien> LIENS = new ArrayList<>();
+    private static final List<Eclat> ECLATS = new ArrayList<>();
+    private static final Map<Integer, Integer> MARTEAUX = new HashMap<>();
+    private static LivingEntity courant;
+    /** Pieces of light drawn in the last frame (the CI reads it). */
+    public static int traits;
+
+    private HeritageClient() {
+    }
+
+    public static void recevoir(Pouvoirs.Vue m) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null) {
+            return;
+        }
+        Entity who = mc.level.getEntity(m.who());
+        int k = m.kind();
+        if (k < Pouvoirs.Geste.values().length) {
+            Pouvoirs.Geste g = Pouvoirs.Geste.values()[k];
+            GESTES.put(m.who(), new Vu(g, m.since(), m.off(), 0, m.ids()));
+            if (g == Pouvoirs.Geste.LANCER) {
+                MARTEAUX.put(m.who(), m.ids().get(0));
+            }
+            if (who instanceof Player p) {
+                Pouvoirs.surClient(p.getUUID(), k, g == Pouvoirs.Geste.LANCER ? m.ids().get(0) : 0, 0);
+            }
+            return;
+        }
+        switch (k) {
+            case Pouvoirs.FIN -> GESTES.computeIfPresent(m.who(), (i, v) -> v.fini > 0 ? v : new Vu(v.geste, v.since, v.off, m.since(), v.ids));
+            case Pouvoirs.LIEN -> {
+                LIENS.removeIf(l -> l.cible == m.ids().get(0));
+                LIENS.add(new Lien(m.who(), m.ids().get(0), m.since(), m.since() + m.ids().get(1)));
+            }
+            case Pouvoirs.RUPTURE -> {
+                LIENS.removeIf(l -> l.cible == m.ids().get(0));
+                Entity e = mc.level.getEntity(m.ids().get(0));
+                if (e != null) {
+                    for (int i = 0; i < 14; i++) {
+                        mc.level.addParticle(ParticleTypes.CRIMSON_SPORE, e.getRandomX(0.8), e.getRandomY(), e.getRandomZ(0.8), 0, 0.05, 0);
+                    }
+                }
+            }
+            case Pouvoirs.RATTRAPE -> {
+                MARTEAUX.remove(m.who());
+                if (who instanceof Player p) {
+                    Pouvoirs.surClient(p.getUUID(), k, 0, m.since() + m.ids().get(0));
+                }
+            }
+            default -> {
+                if (k == Pouvoirs.MARQUE) {
+                    ECLATS.removeIf(e -> e.kind == Pouvoirs.MARQUE && e.who == m.who());
+                }
+                if (m.at().isEmpty()) {
+                    ECLATS.add(new Eclat(k, m.who(), m.since(), null, 0));
+                }
+                for (Vec3 v : m.at()) {
+                    ECLATS.add(new Eclat(k, m.who(), m.since(), v, k == Pouvoirs.CHOC && !m.ids().isEmpty() ? m.ids().get(0) / 10.0F : 0));
+                }
+            }
+        }
+    }
+
+    /** What this one is doing with this thing, or null. */
+    static Vu geste(LivingEntity e, ItemStack stack) {
+        Vu v = GESTES.get(e.getId());
+        if (v == null || !stack.is(Heritages.objet(v.geste.objet))) {
+            return null;
+        }
+        long now = e.level().getGameTime();
+        return now - v.since > v.geste.duree + 2 || v.fini > 0 && now - v.fini > (v.geste == Pouvoirs.Geste.SOUFFLE ? 8 : 0) ? null : v;
+    }
+
+    static boolean marteauDehors(LivingEntity e) {
+        Integer id = MARTEAUX.get(e.getId());
+        return id != null && e.level().getEntity(id) instanceof Trait t && t.isAlive();
+    }
+
+    /** Whose hand is this thing drawn in? The one being drawn, else the player himself. */
+    static LivingEntity porteur(ItemStack s) {
+        if (courant != null && (courant.getMainHandItem() == s || courant.getOffhandItem() == s)) {
+            return courant;
+        }
+        LivingEntity p = Minecraft.getInstance().player;
+        return p != null && (p.getMainHandItem() == s || p.getOffhandItem() == s) ? p : null;
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void dessine(RenderLivingEvent.Pre<?, ?> e) {
+        courant = e.getEntity();
+    }
+
+    @SubscribeEvent
+    public static void sort(ClientPlayerNetworkEvent.LoggingOut e) {
+        GESTES.clear();
+        LIENS.clear();
+        ECLATS.clear();
+        MARTEAUX.clear();
+        courant = null;
+    }
+
+    // ------------------------------------------------------------------ the pen
+
+    private static final ResourceLocation BLANC = new ResourceLocation("textures/misc/white.png");
+    private static final int VIOLET = 0xB060FF, LILAS = 0xE4C8FF, OR = 0xFFC95A, LAITON = 0xE8A33C, FEU = 0xFF7A1E, BRAISE = 0xFFD27A, SANG = 0xE01A24, RUBIS = 0xFF3A4C, ROSE = 0xFFB4A8, NOIR = 0x12060C;
+
+    static final class Encre {
+        final VertexConsumer v;
+        final Matrix4f m;
+        final Vec3 cam;
+
+        Encre(VertexConsumer v, Matrix4f m, Vec3 cam) {
+            this.v = v;
+            this.m = m;
+            this.cam = cam;
+        }
+
+        void point(Vec3 p, int c, double a) {
+            v.vertex(m, (float) (p.x - cam.x), (float) (p.y - cam.y), (float) (p.z - cam.z)).color(c >> 16 & 255, c >> 8 & 255, c & 255, (int) (255 * Mth.clamp(a, 0, 1)))
+                    .uv(0.5F, 0.5F).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(LightTexture.FULL_BRIGHT).normal(0, 1, 0).endVertex();
+        }
+
+        /** A sheet: a and b with the first colour, c and d with the second. */
+        void nappe(Vec3 a, Vec3 b, Vec3 c, Vec3 d, int c1, double a1, int c2, double a2) {
+            traits++;
+            point(a, c1, a1);
+            point(b, c1, a1);
+            point(c, c2, a2);
+            point(d, c2, a2);
+        }
+
+        /** A band of light from a to b, seen from any side (two crossed sheets). */
+        void bande(Vec3 a, Vec3 b, double wa, double wb, int c, double k) {
+            Vec3 d = b.subtract(a);
+            if (d.lengthSqr() < 1.0E-7) {
+                return;
+            }
+            d = d.normalize();
+            Vec3 s = Math.abs(d.y) > 0.95 ? new Vec3(1, 0, 0) : new Vec3(-d.z, 0, d.x).normalize(), u = s.cross(d);
+            for (Vec3 n : new Vec3[]{s, u}) {
+                nappe(a.subtract(n.scale(wa)), a.add(n.scale(wa)), b.add(n.scale(wb)), b.subtract(n.scale(wb)), c, k, c, k);
+            }
+        }
+
+        /** An arc in the plane of x and y about o: from angle a0 to a1, its width w, thin at both ends when pointed. */
+        void arc(Vec3 o, Vec3 x, Vec3 y, double r, double a0, double a1, double w, int in, double ki, int out, double ko, boolean pointed) {
+            int n = Math.max(8, (int) (Math.abs(a1 - a0) * 7));
+            Vec3 p = null, q = null;
+            for (int i = 0; i <= n; i++) {
+                double f = (double) i / n, a = a0 + (a1 - a0) * f, e = pointed ? Math.sin(Math.PI * f) * w : w;
+                Vec3 dir = x.scale(Math.cos(a)).add(y.scale(Math.sin(a))), b = o.add(dir.scale(r - e)), c = o.add(dir.scale(r));
+                if (p != null) {
+                    nappe(p, b, c, q, in, ki, out, ko);
+                }
+                p = b;
+                q = c;
+            }
+        }
+
+        void anneau(Vec3 o, Vec3 x, Vec3 y, double r, double w, int c, double k) {
+            arc(o, x, y, r + w * 0.5, 0, Math.PI * 2, w, c, k, c, k, false);
+        }
+    }
+
+    private static final Vec3 X = new Vec3(1, 0, 0), Y = new Vec3(0, 1, 0), Z = new Vec3(0, 0, 1);
+
+    private static double doux(double a, double b, double t) {
+        double u = Mth.clamp((t - a) / (b - a), 0, 1);
+        return u * u * (3 - 2 * u);
+    }
+
+    private static double fenetre(double t, double a, double b, double c, double d) {
+        return doux(a, b, t) * (1 - doux(c, d, t));
+    }
+
+    static RenderType lumiere() {
+        return RenderType.entityTranslucentEmissive(BLANC, false);
+    }
+
+    // ------------------------------------------------------------------ the frame
+
+    @SubscribeEvent
+    public static void monde(RenderLevelStageEvent e) {
+        if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_ENTITIES) {
+            return;
+        }
+        courant = null;
+        Minecraft mc = Minecraft.getInstance();
+        traits = 0;
+        if (mc.level == null || GESTES.isEmpty() && LIENS.isEmpty() && ECLATS.isEmpty()) {
+            return;
+        }
+        float partial = e.getPartialTick();
+        double now = mc.level.getGameTime() + partial;
+        GESTES.values().removeIf(v -> now - v.since > v.geste.duree + 12 || now < v.since - 40);
+        LIENS.removeIf(l -> now > l.until + 5 || now < l.since - 40);
+        ECLATS.removeIf(x -> now - x.since > 30 || now < x.since - 40);
+        MultiBufferSource.BufferSource buffers = mc.renderBuffers().bufferSource();
+        RenderType type = lumiere();
+        Encre g = new Encre(buffers.getBuffer(type), e.getPoseStack().last().pose(), e.getCamera().getPosition());
+        for (Map.Entry<Integer, Vu> x : GESTES.entrySet()) {
+            if (mc.level.getEntity(x.getKey()) instanceof LivingEntity who && who.isAlive()) {
+                geste(g, who, x.getValue(), now, partial);
+            }
+        }
+        for (Lien l : LIENS) {
+            if (mc.level.getEntity(l.who) instanceof LivingEntity a && mc.level.getEntity(l.cible) instanceof LivingEntity b) {
+                chaine(g, a, b, now - l.since, l.until - now, partial, now);
+            }
+        }
+        for (Eclat x : ECLATS) {
+            eclat(g, x, now - x.since, mc.level.getEntity(x.who), partial);
+        }
+        buffers.endBatch(type);
+    }
+
+    /** The eye, the look, its side and its up; and where the hand of the gesture is. */
+    private record Repere(Vec3 eye, Vec3 f, Vec3 s, Vec3 u, Vec3 main) {
+    }
+
+    private static Repere repere(LivingEntity e, boolean off, float partial) {
+        Vec3 eye = e.getEyePosition(partial), f = e.getViewVector(partial);
+        Vec3 s = new Vec3(-f.z, 0, f.x);
+        s = s.lengthSqr() < 1.0E-4 ? X : s.normalize(); // (his right)
+        Vec3 u = s.cross(f).normalize();
+        double side = (e.getMainArm() == HumanoidArm.RIGHT) != off ? 1 : -1;
+        return new Repere(eye, f, s, u, eye.add(f.scale(0.85)).add(s.scale(0.34 * side)).add(u.scale(-0.30)));
+    }
+
+    private static void geste(Encre g, LivingEntity e, Vu v, double now, float partial) {
+        double t = now - v.since;
+        Repere r = repere(e, v.off, partial);
+        Vec3 body = e.getPosition(partial).add(0, e.getBbHeight() * 0.55, 0);
+        switch (v.geste) {
+            case ASCENSION -> {
+                double head = -1.1 + 2.7 * doux(5, 9, t), k = fenetre(t, 5, 6, 10, 15);
+                if (k > 0) {
+                    for (int j = -1; j <= 1; j++) {
+                        Vec3 o = r.eye.add(r.u.scale(-0.35)).add(r.s.scale(j * 0.34 + 0.12)).add(r.f.scale(0.25));
+                        g.arc(o, r.f, r.u, 2.5 - 0.12 * Math.abs(j), head - 1.5, head, 0.26, VIOLET, 0, LILAS, 0.95 * k, true);
+                        g.arc(o, r.f, r.u, 2.56 - 0.12 * Math.abs(j), head - 1.1, head, 0.05, LILAS, k, 0xFFFFFF, k, true);
+                    }
+                }
+            }
+            case CROISSANT -> {
+                double head = 1.75 - 2.4 * doux(8, 12, t), k = fenetre(t, 7, 8, 12, 17);
+                if (k > 0) {
+                    Vec3 o = r.eye.add(r.u.scale(-0.3));
+                    g.arc(o, r.f, r.u, 2.9, head, head + 1.7, 0.75, SANG, 0, FEU, 0.85 * k, true);
+                    g.arc(o, r.f, r.u, 3.0, head, head + 1.3, 0.12, BRAISE, k, 0xFFF3D0, k, true);
+                }
+            }
+            case APPEL -> {
+                for (int j = 0; j < 3; j++) {
+                    double q = (t - 10 - j * 3) / 11;
+                    if (q > 0 && q < 1) {
+                        double ray = 8 * (1 - Math.pow(1 - q, 2)), k = 1 - q;
+                        Vec3 o = body.add(0, 0.2 - 0.3 * j, 0);
+                        g.anneau(o, X, Z, ray, 0.30 * k, j == 1 ? LAITON : OR, 0.85 * k);
+                        for (int i = 0; i < 24; i++) {
+                            double a = i * Math.PI / 12 + j;
+                            Vec3 d = new Vec3(Math.cos(a), 0, Math.sin(a));
+                            g.bande(o.add(d.scale(ray)), o.add(d.scale(ray + 0.5 * k)).add(0, 0.5 * k, 0), 0.03, 0.005, BRAISE, 0.7 * k);
+                        }
+                    }
+                }
+            }
+            case RAYON -> rayon(g, e, v, r, body, t, now, partial);
+            case ECLAIRS -> {
+                sceau(g, r.main.add(r.f.scale(0.25)), r.s, r.u, 0.5 * doux(0, 8, t), now, fenetre(t, 0, 6, 18, 24));
+            }
+            case ENTRAVE -> {
+                double k = fenetre(t, 0, 5, 12, 20);
+                g.anneau(r.main, r.s, r.u, 0.26 + 0.05 * Math.sin(now), 0.05, RUBIS, k);
+                g.anneau(r.main, r.s, r.u, 0.38 + 0.5 * doux(6, 12, t), 0.03, OR, k * (1 - doux(8, 13, t)));
+            }
+            case SOUFFLE -> souffle(g, e, v, r, t, now);
+            case BOUCLIER -> coeur(g, e, t, v.fini > 0 ? now - v.fini : 0, now, partial);
+            case PARADE -> {
+                double k = fenetre(t, 0, 3, 24, 30) * (v.fini > 0 ? 1 - doux(0, 3, now - v.fini) : 1);
+                croissantDeLune(g, r.eye.add(r.f.scale(1.15)).add(r.u.scale(-0.45)), r.s, r.u, 0.85, k, now);
+            }
+            default -> {
+            }
+        }
+    }
+
+    /** The sun drawn on the air: two rings, eight rays, a ruby in the middle. */
+    private static void sceau(Encre g, Vec3 o, Vec3 x, Vec3 y, double r, double now, double k) {
+        if (k <= 0.01 || r <= 0.02) {
+            return;
+        }
+        g.anneau(o, x, y, r, 0.05 * r + 0.01, OR, k);
+        g.anneau(o, x, y, r * 0.72, 0.03 * r + 0.008, RUBIS, 0.9 * k);
+        for (int i = 0; i < 8; i++) {
+            double a = i * Math.PI / 4 + now * 0.05, b = a + 0.11;
+            Vec3 d = x.scale(Math.cos(a)).add(y.scale(Math.sin(a))), n = x.scale(Math.cos(b)).add(y.scale(Math.sin(b))), m = x.scale(Math.cos(a - 0.11)).add(y.scale(Math.sin(a - 0.11)));
+            g.nappe(o.add(n.scale(r * 1.03)), o.add(m.scale(r * 1.03)), o.add(d.scale(r * 1.38)), o.add(d.scale(r * 1.38)), OR, k, BRAISE, 0.8 * k);
+        }
+        Vec3 a = x.scale(r * 0.22), b = y.scale(r * 0.30);
+        g.nappe(o.subtract(a), o.subtract(b), o.add(a), o.add(b), RUBIS, k, ROSE, k);
+    }
+
+    private static void rayon(Encre g, LivingEntity e, Vu v, Repere r, Vec3 body, double t, double now, float partial) {
+        Vec3 from = r.main.add(r.f.scale(0.25)).add(0, 0.12, 0);
+        double open = fenetre(t, 0, 9, 31, 36);
+        sceau(g, from, r.s, r.u, 0.42 * open, now, open);
+        // the sphere round the reader
+        double dome = 0.32 * fenetre(t, 2, 9, 29, 35);
+        for (int i = 0; i < 6; i++) {
+            double a = i * Math.PI / 6 + now * 0.02;
+            g.anneau(body, new Vec3(Math.cos(a), 0, Math.sin(a)), Y, 1.25, 0.03, i % 2 == 0 ? OR : RUBIS, dome);
+        }
+        Entity cible = v.ids.isEmpty() ? null : e.level().getEntity(v.ids.get(0));
+        double k = fenetre(t, 9, 10.5, 30, 34);
+        if (cible == null || k <= 0) {
+            return;
+        }
+        Vec3 to = cible.getPosition(partial).add(0, cible.getBbHeight() * 0.6, 0);
+        var hit = e.level().clip(new ClipContext(e.getEyePosition(partial), to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, e));
+        to = hit.getType() == HitResult.Type.MISS ? to : hit.getLocation();
+        to = from.lerp(to, doux(9, 11, t) * (1 - doux(31, 34, t)));
+        double beat = 0.85 + 0.15 * Math.sin(now * 1.9);
+        g.bande(from, to, 0.05, 0.20 * beat, SANG, 0.35 * k);
+        g.bande(from, to, 0.04, 0.12 * beat, FEU, 0.65 * k);
+        g.bande(from, to, 0.02, 0.055, 0xFFF0C4, k);
+        Vec3 d = to.subtract(from);
+        double len = d.length();
+        if (len < 0.2) {
+            return;
+        }
+        d = d.normalize();
+        Vec3 s = new Vec3(-d.z, 0, d.x);
+        s = s.lengthSqr() < 1.0E-4 ? X : s.normalize();
+        Vec3 u = s.cross(d);
+        int n = (int) Math.min(60, len * 5);
+        for (int w = 0; w < 2; w++) {
+            Vec3 p = null;
+            for (int i = 0; i <= n; i++) {
+                double f = (double) i / n, a = f * len * 2.2 - now * 0.9 + w * Math.PI, ray = 0.10 + 0.13 * f;
+                Vec3 q = from.add(d.scale(len * f)).add(s.scale(Math.cos(a) * ray)).add(u.scale(Math.sin(a) * ray));
+                if (p != null) {
+                    g.bande(p, q, 0.012, 0.012, OR, 0.8 * k);
+                }
+                p = q;
+            }
+        }
+        sceau(g, to.subtract(d.scale(0.1)), s, u, 0.55 * beat, -now, k);
+    }
+
+    private static void souffle(Encre g, LivingEntity e, Vu v, Repere r, double t, double now) {
+        double end = v.fini > 0 ? 1 - doux(0, 5, now - v.fini) : 1, op = doux(6.5, 9, t) * end;
+        Vec3 from = r.main.add(r.f.scale(0.35));
+        double charge = fenetre(t, 1, 6, 8, 12);
+        if (charge > 0) {
+            g.anneau(from, r.s, r.u, 0.18, 0.10, FEU, charge);
+            g.anneau(from, r.s, r.u, 0.07, 0.10, 0xFFF0B0, charge);
+        }
+        if (op <= 0.01) {
+            return;
+        }
+        double far = 10 * doux(7, 14, t);
+        Vec3 to = r.eye.add(r.f.scale(10));
+        var hit = e.level().clip(new ClipContext(r.eye, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, e));
+        double wall = hit.getType() == HitResult.Type.MISS ? 10 : Math.max(1, r.eye.distanceTo(hit.getLocation()));
+        double len = Math.min(far, wall);
+        Vec3 d = to.subtract(from).normalize(), s = new Vec3(-d.z, 0, d.x);
+        s = s.lengthSqr() < 1.0E-4 ? X : s.normalize();
+        Vec3 u = s.cross(d);
+        for (int j = 0; j < 14; j++) {
+            int c = j % 3 == 0 ? 0xFFE08A : j % 3 == 1 ? FEU : SANG;
+            double w = j % 3 == 0 ? 0.45 : j % 3 == 1 ? 0.8 : 1.0;
+            Vec3 a = null, b = null;
+            for (int i = 0; i <= 16; i++) {
+                double f = i / 16.0, x = len * f, ray = (0.10 + 0.235 * x) * w * (1 + 0.16 * Math.sin(x * 2.1 - now * 1.3 + j)), an = j * 2.4 + x * 0.55 + now * 0.22;
+                Vec3 n = s.scale(Math.cos(an)).add(u.scale(Math.sin(an))), m = s.scale(Math.cos(an + 0.75)).add(u.scale(Math.sin(an + 0.75)));
+                Vec3 o = from.add(d.scale(x)), p = o.add(n.scale(ray)), q = o.add(m.scale(ray * 0.86));
+                double k = op * (j % 3 == 0 ? 0.62 : 0.40) * (1 - 0.65 * f * f);
+                if (a != null) {
+                    g.nappe(a, b, q, p, c, k, c, k * 0.8);
+                }
+                a = p;
+                b = q;
+            }
+        }
+        if (wall < 9.9 && far >= wall) {
+            Vec3 at = hit.getLocation().subtract(d.scale(0.1));
+            for (int i = 0; i < 10; i++) {
+                double a = i * 0.628 + now * 0.1;
+                Vec3 n = s.scale(Math.cos(a)).add(u.scale(Math.sin(a)));
+                g.bande(at, at.add(n.scale(1.0 + 0.5 * Math.sin(now * 0.9 + i * 5))), 0.28, 0.02, i % 2 == 0 ? FEU : SANG, 0.6 * op);
+            }
+        }
+    }
+
+    /** The black heart's shield: a wall of dark plates before him, their cracks red. */
+    private static void coeur(Encre g, LivingEntity e, double t, double fini, double now, float partial) {
+        double k = doux(0, 4, t) * (1 - doux(36, 40, t)) * (fini > 0 ? 1 - doux(0, 4, fini) : 1);
+        if (k <= 0.01) {
+            return;
+        }
+        double yaw = Math.toRadians(e.getViewYRot(partial)), pulse = 0.5 + 0.5 * Math.pow(Math.sin(now * Math.PI / 20), 8);
+        Vec3 o = e.getPosition(partial);
+        int nx = 10, ny = 5;
+        for (int i = 0; i < nx; i++) {
+            for (int j = 0; j < ny; j++) {
+                double born = doux(0, 1, k * 1.8 - Math.abs(i - 4.5) * 0.14);
+                if (born <= 0) {
+                    continue;
+                }
+                double a0 = yaw + Math.toRadians(-60 + 120.0 * i / nx), a1 = yaw + Math.toRadians(-60 + 120.0 * (i + 1) / nx), y0 = 0.05 + 2.1 * j / ny, y1 = 0.05 + 2.1 * (j + 1) / ny;
+                double r = 1.45 + 0.10 * Math.sin(Math.PI * (j + 0.5) / ny), in = 0.02;
+                Vec3 p = new Vec3(-Math.sin(a0 + in) * r, y0 + in, Math.cos(a0 + in) * r), q = new Vec3(-Math.sin(a1 - in) * r, y0 + in, Math.cos(a1 - in) * r);
+                Vec3 h = new Vec3(0, (y1 - y0 - 2 * in) * born, 0), pp = o.add(p), qq = o.add(q);
+                g.nappe(pp, qq, qq.add(h), pp.add(h), NOIR, 0.42 * k, 0x2A0610, 0.34 * k);
+                // its red edge, and a crack across one plate in three
+                g.nappe(pp, qq, qq.add(0, 0.03, 0), pp.add(0, 0.03, 0), SANG, (0.55 + 0.4 * pulse) * k, SANG, (0.55 + 0.4 * pulse) * k);
+                g.nappe(pp, pp.add(h), pp.add(h).lerp(qq.add(h), 0.10), pp.lerp(qq, 0.10), SANG, (0.4 + 0.4 * pulse) * k, SANG, 0);
+                if ((i * 7 + j * 3) % 3 == 0) {
+                    Vec3 m = pp.lerp(qq.add(h), 0.5);
+                    g.bande(pp.lerp(qq, 0.2), m, 0.012, 0.03, RUBIS, (0.6 + 0.4 * pulse) * k);
+                    g.bande(m, qq.add(h).lerp(pp.add(h), 0.35), 0.03, 0.008, RUBIS, (0.6 + 0.4 * pulse) * k);
+                }
+            }
+        }
+    }
+
+    private static void croissantDeLune(Encre g, Vec3 o, Vec3 x, Vec3 y, double r, double k, double now) {
+        if (k <= 0.01) {
+            return;
+        }
+        double a0 = 0.62, a1 = Math.PI * 2 - 0.62;
+        Vec3 p = null, q = null;
+        for (int i = 0; i <= 36; i++) {
+            double f = i / 36.0, a = a0 + (a1 - a0) * f, w = Math.sin(Math.PI * f) * r * 0.42;
+            Vec3 d = x.scale(Math.cos(a)).add(y.scale(Math.sin(a))), b = o.add(d.scale(r - w)), c = o.add(d.scale(r));
+            if (p != null) {
+                g.nappe(p, b, c, q, VIOLET, 0.35 * k, LILAS, 0.85 * k);
+            }
+            p = b;
+            q = c;
+        }
+        g.arc(o, x, y, r * 1.12, now * 0.08, now * 0.08 + 5.4, 0.03, OR, 0.8 * k, OR, 0.8 * k, true);
+        for (int i = 0; i < 6; i++) {
+            double a = i * Math.PI / 3 - now * 0.05;
+            Vec3 s = o.add(x.scale(Math.cos(a) * r * 1.3)).add(y.scale(Math.sin(a) * r * 1.3)), u = x.scale(0.05), v = y.scale(0.09);
+            g.nappe(s.subtract(u), s.subtract(v), s.add(u), s.add(v), OR, 0.9 * k, 0xFFF3CC, 0.9 * k);
+        }
+    }
+
+    /** Links of gold from the wrist to the prey, turning about a loose line, and two rings that close on it. */
+    private static void chaine(Encre g, LivingEntity a, LivingEntity b, double t, double left, float partial, double now) {
+        double k = doux(0, 3, t) * doux(0, 4, left + 4);
+        Vec3 from = repere(a, a.getOffhandItem().is(Heritages.objet("ysmera_bracelet")), partial).main, to = b.getPosition(partial).add(0, b.getBbHeight() * 0.55, 0);
+        Vec3 d = to.subtract(from);
+        double len = d.length(), reach = doux(0, 5, t);
+        if (len > 0.3) {
+            d = d.normalize();
+            Vec3 s = new Vec3(-d.z, 0, d.x);
+            s = s.lengthSqr() < 1.0E-4 ? X : s.normalize();
+            Vec3 u = s.cross(d);
+            int n = (int) Mth.clamp(len * 3.4, 4, 60);
+            Vec3 p = null;
+            for (int i = 0; i <= n * reach; i++) {
+                double f = (double) i / n, sag = -0.55 * Math.sin(Math.PI * f) * Math.min(1, len / 8), an = f * 9 - now * 0.12, ray = 0.12 * Math.sin(Math.PI * f);
+                Vec3 q = from.add(d.scale(len * f)).add(0, sag, 0).add(s.scale(Math.cos(an) * ray)).add(u.scale(Math.sin(an) * ray));
+                if (p != null) {
+                    maillon(g, p, q, i % 2 == 0, k);
+                }
+                p = q;
+            }
+        }
+        if (reach > 0.95) {
+            double wide = Math.max(0.45, b.getBbWidth() * 0.75), close = 1 + 0.8 * (1 - doux(4, 9, t));
+            for (int j = 0; j < 2; j++) {
+                Vec3 o = b.getPosition(partial).add(0, b.getBbHeight() * (0.38 + 0.28 * j), 0);
+                double an = now * (j == 0 ? 0.06 : -0.05);
+                Vec3 x = new Vec3(Math.cos(an), 0.16, Math.sin(an)), z = new Vec3(-Math.sin(an), 0.08, Math.cos(an));
+                Vec3 p = null;
+                for (int i = 0; i <= 22; i++) {
+                    double c = i * Math.PI * 2 / 22;
+                    Vec3 q = o.add(x.scale(Math.cos(c) * wide * close)).add(z.scale(Math.sin(c) * wide * close));
+                    if (p != null) {
+                        maillon(g, p, q, i % 2 == 0, k);
+                    }
+                    p = q;
+                }
+            }
+        }
+    }
+
+    /** One link: a flat ring of four sides, every other one turned a quarter. */
+    private static void maillon(Encre g, Vec3 a, Vec3 b, boolean flat, double k) {
+        Vec3 d = b.subtract(a);
+        if (d.lengthSqr() < 1.0E-6) {
+            return;
+        }
+        Vec3 n = d.normalize(), s = Math.abs(n.y) > 0.95 ? X : new Vec3(-n.z, 0, n.x).normalize(), u = s.cross(n), w = (flat ? s : u).scale(0.055), th = (flat ? u : s).scale(0.02);
+        Vec3 a2 = a.subtract(d.scale(0.12)), b2 = b.add(d.scale(0.12));
+        for (int z = -1; z <= 1; z += 2) {
+            Vec3 o = w.scale(z);
+            g.nappe(a2.add(o).subtract(th), a2.add(o).add(th), b2.add(o).add(th), b2.add(o).subtract(th), LAITON, k, OR, k);
+            g.nappe(a2.add(o), a2.add(o.scale(0.45)), b2.add(o.scale(0.45)), b2.add(o), LAITON, k, BRAISE, k);
+        }
+        g.nappe(a2.subtract(w), a2.add(w), a2.add(w).add(d.scale(0.14)), a2.subtract(w).add(d.scale(0.14)), OR, k, OR, k);
+        g.nappe(b2.subtract(w), b2.add(w), b2.add(w).subtract(d.scale(0.14)), b2.subtract(w).subtract(d.scale(0.14)), OR, k, OR, k);
+    }
+
+    private static void eclat(Encre g, Eclat x, double t, Entity who, float partial) {
+        switch (x.kind) {
+            case Pouvoirs.CHOC -> choc(g, x.at.add(0, 0.06, 0), t, x.size, FEU, SANG);
+            case Pouvoirs.MARQUE -> {
+                double k = fenetre(t, 0, 3, 16, 20);
+                sceau(g, x.at.add(0, 0.07, 0), X, Z, 1.55 * doux(0, 5, t), t * 1.5, k);
+            }
+            case Pouvoirs.FOUDRE -> {
+                double k = 1 - doux(3, 11, t);
+                if (k > 0) {
+                    Vec3 a = x.at.add(0, 14, 0);
+                    for (int i = 1; i <= 9; i++) {
+                        double s = 0.45 * (1 - i / 9.0) + 0.05;
+                        Vec3 b = i == 9 ? x.at : x.at.add(Math.sin(i * 7.3 + x.since) * s, 14 - 14 * i / 9.0, Math.cos(i * 5.1 + x.since) * s);
+                        g.bande(a, b, 0.30 * k, 0.30 * k, SANG, 0.4 * k);
+                        g.bande(a, b, 0.13 * k, 0.13 * k, FEU, 0.8 * k);
+                        g.bande(a, b, 0.05, 0.05, 0xFFF3D0, k);
+                        a = b;
+                    }
+                }
+                choc(g, x.at.add(0, 0.06, 0), t, 1.9, RUBIS, OR);
+            }
+            case Pouvoirs.RENVOI -> {
+                double k = 1 - doux(4, 14, t), r = 4 * (1 - Math.pow(1 - Mth.clamp(t / 9, 0, 1), 2));
+                Vec3 o = x.at.add(0, 0.9, 0);
+                g.anneau(o, X, Z, r, 0.35 * k, SANG, 0.9 * k);
+                g.anneau(o, X, Z, r * 0.8, 0.8 * k, NOIR, 0.6 * k);
+                for (int i = 0; i < 18; i++) {
+                    double a = i * 0.349 + 0.2;
+                    Vec3 d = new Vec3(Math.cos(a), 0.12 * Math.sin(i * 5), Math.sin(a));
+                    g.bande(o.add(d.scale(r * 0.35)), o.add(d.scale(r * 1.05)), 0.09 * k, 0.01, i % 2 == 0 ? RUBIS : NOIR, 0.9 * k);
+                }
+            }
+            case Pouvoirs.PARE -> {
+                if (who instanceof LivingEntity e) {
+                    Repere r = repere(e, false, partial);
+                    double k = 1 - doux(0, 9, t);
+                    Vec3 o = r.eye.add(r.f.scale(1.15)).add(r.u.scale(-0.45));
+                    g.anneau(o, r.s, r.u, 0.4 + 1.4 * doux(0, 7, t), 0.10 * k, LILAS, k);
+                    for (int i = 0; i < 12; i++) {
+                        double a = i * 0.5236, d = 0.4 + 1.3 * doux(0, 7, t);
+                        Vec3 n = r.s.scale(Math.cos(a)).add(r.u.scale(Math.sin(a)));
+                        g.bande(o.add(n.scale(d)), o.add(n.scale(d + 0.35 * k)), 0.05 * k, 0.005, i % 3 == 0 ? OR : VIOLET, k);
+                    }
+                }
+            }
+            case Pouvoirs.TOUCHE -> {
+                if (who instanceof LivingEntity e) {
+                    Repere r = repere(e, false, partial);
+                    double k = 1 - doux(1, 6, t), head = -0.9 + 1.9 * doux(0, 3, t);
+                    for (int j = -1; j <= 1; j++) {
+                        Vec3 o = r.eye.add(r.u.scale(-0.45 + j * 0.24));
+                        g.arc(o, r.f, r.s.scale(-1), 2.7, head - 1.2, head, 0.16, VIOLET, 0, LILAS, 0.8 * k, true);
+                    }
+                }
+            }
+            default -> {
+            }
+        }
+    }
+
+    /** The ground answers: a ring, cracks full of fire, tongues that rise from them. */
+    private static void choc(Encre g, Vec3 o, double t, double size, int c, int edge) {
+        double k = 1 - doux(9, 24, t), r = size * doux(0, 6, t);
+        if (k <= 0) {
+            return;
+        }
+        if (t < 11) {
+            g.anneau(o, X, Z, size * 1.15 * doux(0, 10, t), 0.32 * (1 - t / 11), BRAISE, 1 - t / 11);
+        }
+        for (int i = 0; i < 11; i++) {
+            double a = 2.399 * i, len = r * (0.75 + 0.25 * Math.sin(i * 17));
+            Vec3 p = o;
+            for (int j = 1; j <= 5; j++) {
+                double b = a + 0.16 * Math.sin(j * 19 + i * 11), d = len * j / 5;
+                Vec3 q = o.add(Math.cos(b) * d, 0.005 * j, Math.sin(b) * d), w = new Vec3(-Math.sin(a), 0, Math.cos(a)).scale(0.024 * size * (6 - j) / 5), w2 = w.scale(0.75);
+                g.nappe(p.subtract(w), p.add(w), q.add(w2), q.subtract(w2), c, 0.95 * k, edge, 0.85 * k);
+                if (j % 2 == 1) {
+                    double h = fenetre(t - j * 0.5, 0, 3, 5, 14) * size * (0.22 + 0.10 * Math.sin(i * 12.0 + j * 8));
+                    if (h > 0.02) {
+                        Vec3 e = new Vec3(Math.cos(a * 1.7), 0, Math.sin(a * 1.7)).scale(0.10 * size * 0.5);
+                        g.nappe(q.subtract(e), q.add(e), q.add(e.scale(0.2)).add(0, h, 0), q.add(0, h, 0), c, 0.8 * k, BRAISE, 0);
+                    }
+                }
+                p = q;
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ what flies
+
+    @Mod.EventBusSubscriber(modid = BehemothMoon.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
+    public static final class Enregistrer {
+        @SubscribeEvent
+        public static void renderers(EntityRenderersEvent.RegisterRenderers e) {
+            e.registerEntityRenderer(Heritages.TRAIT.get(), Vol::new);
+        }
+    }
+
+    public static final class Vol extends EntityRenderer<Trait> {
+        private GlbPose pose;
+
+        public Vol(EntityRendererProvider.Context c) {
+            super(c);
+        }
+
+        @Override
+        public ResourceLocation getTextureLocation(Trait t) {
+            return BLANC;
+        }
+
+        @Override
+        public void render(Trait x, float yaw, float partial, PoseStack ps, MultiBufferSource buffers, int light) {
+            double t = x.tickCount + partial;
+            Vec3 v = x.getDeltaMovement();
+            v = v.lengthSqr() < 1.0E-6 ? Z : v.normalize();
+            Vec3 s = new Vec3(-v.z, 0, v.x);
+            s = s.lengthSqr() < 1.0E-4 ? X : s.normalize();
+            Vec3 u = s.cross(v);
+            ps.pushPose();
+            ps.translate(0, 0.3, 0);
+            if (x.sorte() == Trait.MARTEAU) {
+                GlbModels.Loaded m = GlbModels.INSTANCE.get("butin_korvath_hammer");
+                if (m != null) {
+                    if (pose == null || pose.glb() != m.glb) {
+                        pose = new GlbPose(m.glb);
+                        pose.rest();
+                        pose.bake();
+                    }
+                    ps.pushPose();
+                    ps.mulPose(Axis.YP.rotation((float) Mth.atan2(v.x, v.z)));
+                    ps.mulPose(Axis.XP.rotationDegrees((float) (t * (x.revient() ? -38 : 38))));
+                    ps.mulPose(Axis.YP.rotationDegrees(90)); // (its wide head in the plane it turns in)
+                    ps.scale(0.9F, 0.9F, 0.9F);
+                    ps.translate(0, -0.72, 0);
+                    GlbCreatureRenderer.draw(m, pose, ps, buffers, light, OverlayTexture.NO_OVERLAY);
+                    ps.popPose();
+                }
+            }
+            Encre g = new Encre(buffers.getBuffer(lumiere()), ps.last().pose(), Vec3.ZERO);
+            switch (x.sorte()) {
+                case Trait.MARTEAU -> {
+                    for (int j = 0; j < 3; j++) {
+                        double a = j * Math.PI * 2 / 3 + t * 0.66;
+                        Vec3 n = u.scale(Math.cos(a) * 0.55).add(v.scale(Math.sin(a) * 0.55));
+                        g.bande(n, n.subtract(v.scale(1.5)), 0.05, 0.004, j == 0 ? BRAISE : FEU, 0.7);
+                    }
+                }
+                case Trait.CROISSANT -> {
+                    double k = Math.min(1, t / 2) * (1 - doux(9, 13, t));
+                    Vec3 o = v.scale(-0.75);
+                    g.arc(o, v, Y, 1.25, -1.35, 1.35, 0.60, SANG, 0.15 * k, FEU, 0.9 * k, true);
+                    g.arc(o, v, Y, 1.31, -1.25, 1.25, 0.12, BRAISE, k, 0xFFF3D0, k, true);
+                    g.arc(o.add(s.scale(0.05)), v, Y, 1.20, -1.2, 1.2, 0.34, NOIR, 0.5 * k, SANG, 0.6 * k, true);
+                    for (int i = 0; i < 9; i++) {
+                        double a = -1.1 + 2.2 * i / 8;
+                        Vec3 p = o.add(v.scale(Math.cos(a) * 1.0)).add(Y.scale(Math.sin(a) * 1.0));
+                        g.bande(p, p.subtract(v.scale(0.9 + 0.35 * Math.sin(t * 1.4 + i * 4))), 0.10, 0.01, i % 2 == 0 ? FEU : SANG, 0.65 * k);
+                    }
+                }
+                default -> {
+                    double tail = Math.min(2.6, t * 1.4);
+                    g.bande(v.scale(0.35), v.scale(-tail), 0.05, 0.002, SANG, 0.75);
+                    g.bande(v.scale(0.35), v.scale(-tail * 0.55), 0.022, 0.002, 0xFFD0B8, 1);
+                    Vec3 tip = v.scale(0.62), b = v.scale(0.28);
+                    for (Vec3 n : new Vec3[]{s, u}) {
+                        g.nappe(b.subtract(n.scale(0.13)), b.add(n.scale(0.13)), tip, tip, RUBIS, 1, 0xFFF0E0, 1);
+                    }
+                }
+            }
+            ps.popPose();
+        }
+    }
+}

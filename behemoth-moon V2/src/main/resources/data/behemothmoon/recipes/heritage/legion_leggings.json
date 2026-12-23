@@ -1,0 +1,27 @@
+{
+  "type": "behemothmoon:graft",
+  "category": "equipment",
+  "pattern": [
+    "MXM",
+    "XPX",
+    " T "
+  ],
+  "key": {
+    "X": {
+      "item": "behemothmoon:legion_scale"
+    },
+    "P": {
+      "item": "behemothmoon:heliorite_leggings"
+    },
+    "T": {
+      "item": "behemothmoon:ecaille_de_vesh"
+    },
+    "M": {
+      "item": "behemothmoon:sanguinite_ingot"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:legion_leggings",
+    "count": 1
+  }
+}

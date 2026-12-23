@@ -55,8 +55,8 @@ public final class YsmeraForge {
                     phase.factor-1,AttributeModifier.Operation.MULTIPLY_TOTAL));
     }
     private void update(Phase phase,double ratio){
-        for(Attribute attr:List.of(Attributes.MAX_HEALTH,Attributes.MOVEMENT_SPEED,
-                Attributes.ARMOR,Attributes.ATTACK_DAMAGE))change(attr,phase);
+        // (v2.37.0 - her life stays the same from one phase to the next: 2,000, as Alexandre set it)
+        for(Attribute attr:List.of(Attributes.MOVEMENT_SPEED,Attributes.ARMOR,Attributes.ATTACK_DAMAGE))change(attr,phase);
         boss.setHealth((float)(ratio*boss.getMaxHealth()));
         applied=phase;
     }

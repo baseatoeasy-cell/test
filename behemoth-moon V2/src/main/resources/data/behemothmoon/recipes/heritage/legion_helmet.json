@@ -1,0 +1,27 @@
+{
+  "type": "behemothmoon:graft",
+  "category": "equipment",
+  "pattern": [
+    "XTX",
+    "MPM",
+    " T "
+  ],
+  "key": {
+    "X": {
+      "item": "behemothmoon:legion_scale"
+    },
+    "P": {
+      "item": "behemothmoon:heliorite_helmet"
+    },
+    "T": {
+      "item": "behemothmoon:ecaille_de_vesh"
+    },
+    "M": {
+      "item": "behemothmoon:sanguinite_ingot"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:legion_helmet",
+    "count": 1
+  }
+}

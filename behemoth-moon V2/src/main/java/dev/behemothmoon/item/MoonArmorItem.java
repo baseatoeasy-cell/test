@@ -48,6 +48,9 @@ public class MoonArmorItem extends ArmorItem {
             @Override
             public @NotNull HumanoidModel<?> getHumanoidArmorModel(LivingEntity entity, ItemStack stack, EquipmentSlot slot, HumanoidModel<?> original) {
                 HumanoidModel<?> model = dev.behemothmoon.client.MoonArmorModels.forSlot(moon, slot);
+                if (model instanceof dev.behemothmoon.client.HeritageArmorModel h) {
+                    h.porter(entity, net.minecraft.client.Minecraft.getInstance().getFrameTime());
+                }
                 return model != null ? model : original;
             }
         });
