@@ -494,8 +494,8 @@ public final class KharZuulFilm {
             }
         });
         moment("la salle", 3.4, true, () -> fixe = new float[]{180, -6}, i -> fixe = new float[]{i < 24 ? 180 : Math.max(0, 180 - (i - 24) * 5.4F), -4});
-        moment("le couloir", 14, true, () -> joue(Jeu.DROIT, false), null);
-        moment("l'arene", 5.6, true, () -> {
+        moment("le couloir", 15.6, true, () -> joue(Jeu.DROIT, false), null);
+        moment("l'arene", 5.2, true, () -> {
             joue(Jeu.RIEN, false);
             serveur((p, k) -> log("niveaux " + p.experienceLevel + ", en " + p.position() + ", lui " + (k == null ? "absent" : k.etat())));
         }, i -> fixe = i < 30 ? new float[]{0, -6} : i < 80 ? new float[]{Math.min(180, (i - 30) * 9), -6} : null);

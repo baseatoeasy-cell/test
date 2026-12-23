@@ -9105,12 +9105,15 @@ public final class SkyShots {
             }
             STEPS.add(mc2 -> {
                 server.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(false, server);
-                command(server, "kill @e[type=!player,type=!behemothmoon:khar_zuul]");
-                command(server, "kill @e[type=behemothmoon:legionnaire_de_ligne]");
-                command(server, "kill @e[type=behemothmoon:briseur_ecarlate]");
-                command(server, "kill @e[type=behemothmoon:ombre_khar_zuul]");
-                command(server, "kill @e[type=behemothmoon:drake_de_vesh]");
-                command(server, "kill @e[type=behemothmoon:molosse_de_garde_de_korvath]");
+                // (on the server's own thread: killing from this one broke its lists)
+                server.executeBlocking(() -> {
+                    command(server, "kill @e[type=!player,type=!behemothmoon:khar_zuul]");
+                    command(server, "kill @e[type=behemothmoon:legionnaire_de_ligne]");
+                    command(server, "kill @e[type=behemothmoon:briseur_ecarlate]");
+                    command(server, "kill @e[type=behemothmoon:ombre_khar_zuul]");
+                    command(server, "kill @e[type=behemothmoon:drake_de_vesh]");
+                    command(server, "kill @e[type=behemothmoon:molosse_de_garde_de_korvath]");
+                });
                 log("scene: " + dev.behemothmoon.client.fx.KharZuulScene.etat());
                 return 10;
             });

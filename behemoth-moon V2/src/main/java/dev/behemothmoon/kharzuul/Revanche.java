@@ -20,6 +20,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.TicketType;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -28,6 +29,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.saveddata.SavedData;
@@ -78,6 +80,7 @@ public final class Revanche extends SavedData {
     /** From one arena to the next; the height of the floor. */
     private static final int ECART = 2048, SOL = 64;
     private static final double PRES = 16;
+    private static final TicketType<Integer> VEILLE = TicketType.create("behemothmoon_memoire", Integer::compare);
 
     // ------------------------------------------------------------------ where each one came from (saved)
 
@@ -404,7 +407,15 @@ public final class Revanche extends SavedData {
             p.playNotifySound(son("porte_ferme"), SoundSource.HOSTILE, 0.8F, 0.7F);
         }
         r.setDirty();
-        // he waits on his throne, at the other end
+        // (the middle of the arena stays awake as long as the fight lasts, however far from it one stands)
+        w.getChunkSource().addRegionTicket(VEILLE, new ChunkPos(c.centre), 4, c.rang);
+        c.etat = Etat.COULOIR;
+        c.t = 0;
+        KharZuul.note("revanche " + c.durete.nom + ", dans la salle : " + l.size());
+    }
+
+    /** He waits on his throne, at the other end. */
+    private static void asseoir(ServerLevel w, Combat c) {
         var type = ModCreatures.TYPES.get("khar_zuul");
         if (type != null && type.get().create(w) instanceof KharZuul k) {
             k.combat = c;
@@ -414,17 +425,18 @@ public final class Revanche extends SavedData {
             k.yBodyRot = k.yHeadRot = 180;
             k.durcir(c.durete);
             k.sleepAt(c.centre);
-            w.getChunk(c.centre);
-            w.addFreshEntity(k);
-            c.roi = k;
+            if (w.addFreshEntity(k)) {
+                c.roi = k;
+                KharZuul.note("il est la, " + k.etat() + ", " + c.t + " ticks");
+            }
         }
-        c.etat = Etat.COULOIR;
-        c.t = 0;
-        KharZuul.note("revanche " + c.durete.nom + ", dans la salle : " + l.size());
     }
 
     /** The braziers light up as they walk; his voice comes with them. */
     private static void couloir(ServerLevel w, Combat c, List<ServerPlayer> l) {
+        if ((c.roi == null || c.roi.isRemoved()) && c.t % 5 == 0 && w.isPositionEntityTicking(c.centre)) {
+            asseoir(w, c);
+        }
         double loin = -1000;
         int dans = 0;
         for (ServerPlayer p : l) {
@@ -435,8 +447,8 @@ public final class Revanche extends SavedData {
         List<BlockPos> feux = Lieu.braseros();
         while (c.allumes < feux.size() && feux.get(c.allumes).getZ() < loin + 11) {
             BlockPos q = c.centre.offset(feux.get(c.allumes));
-            w.setBlock(q, Lieu.brasero(true), Block.UPDATE_ALL);
-            w.sendParticles(net.minecraft.core.particles.ParticleTypes.FLAME, q.getX() + 0.5, q.getY() + 0.7, q.getZ() + 0.5, 24, 0.2, 0.3, 0.2, 0.04);
+            w.setBlock(q, Lieu.brasero(), Block.UPDATE_ALL);
+            w.sendParticles(net.minecraft.core.particles.ParticleTypes.FLAME, q.getX() + 0.5, q.getY() + 0.3, q.getZ() + 0.5, 24, 0.2, 0.3, 0.2, 0.04);
             w.playSound(null, q, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.7F, 0.6F + 0.02F * c.allumes);
             c.allumes++;
         }
@@ -455,7 +467,7 @@ public final class Revanche extends SavedData {
         if (dans > 0 && c.premier < 0) {
             c.premier = c.t;
         }
-        if (dans == l.size() || c.premier >= 0 && c.t - c.premier > 240) {
+        if (c.roi != null && (dans == l.size() || c.premier >= 0 && c.t - c.premier > 240)) {
             for (ServerPlayer p : l) {
                 if (p.getZ() - c.centre.getZ() - 0.5 <= -41) {
                     aller(p, w, c.en(0, 0, -38), 0, 0); // (he was dragging behind)
@@ -528,6 +540,7 @@ public final class Revanche extends SavedData {
     /** It is over: everyone goes home, and the place is as it was (the next pass puts its stones back). */
     private static void finir(MinecraftServer s, ServerLevel w, Combat c, String quoi) {
         COMBATS.remove(c);
+        w.getChunkSource().removeRegionTicket(VEILLE, new ChunkPos(c.centre), 4, c.rang);
         for (UUID u : c.dedans) {
             RENVOIS.put(u, quoi);
         }
@@ -548,7 +561,16 @@ public final class Revanche extends SavedData {
         passe = true;
         try {
             p.stopRiding();
+            boolean ailleurs = p.level() != w;
             p.teleportTo(w, o.x, o.y, o.z, yaw, pitch);
+            if (ailleurs) {
+                // (what the game forgets to tell the player's screen when he changes worlds this way)
+                p.giveExperiencePoints(0);
+                p.onUpdateAbilities();
+                for (var x : p.getActiveEffects()) {
+                    p.connection.send(new net.minecraft.network.protocol.game.ClientboundUpdateMobEffectPacket(p.getId(), x));
+                }
+            }
         } finally {
             passe = false;
         }

@@ -104,7 +104,8 @@ void main() {
     float fin = pow(clamp(bord * 1.65, 0.0, 1.0), 2.2) * (0.55 + 0.75 * g3);
     vec4 peau = vec4(vec3(1.0, 0.33, 0.09) * fin, 0.0) * min(1.0, 0.85 * Force);
     float v = min(1.0, Force * 1.6);
-    fragColor = mix(r * v, peau, dedans);
+    // (and only on his own skin: another one's body is left as it is)
+    fragColor = mix(r * v, peau * clamp(dot(texture(Sampler0, uv), Canal), 0.0, 1.0), dedans);
     if (fragColor.a + fragColor.r < 0.004) {
         discard;
     }

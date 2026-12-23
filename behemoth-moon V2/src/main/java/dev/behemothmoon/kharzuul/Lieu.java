@@ -6,7 +6,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.LanternBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -53,8 +52,9 @@ final class Lieu {
         return b(k < 0.17 ? Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS : k < 0.27 ? Blocks.BLACKSTONE : k < 0.285 ? Blocks.GILDED_BLACKSTONE : Blocks.POLISHED_BLACKSTONE_BRICKS);
     }
 
-    private static BlockState feu(boolean allume) {
-        return b(Blocks.CAMPFIRE).setValue(CampfireBlock.LIT, allume).setValue(CampfireBlock.WATERLOGGED, false);
+    /** A brazier: a stone that glows, and the fire on it. */
+    private static BlockState braise() {
+        return b(Blocks.MAGMA_BLOCK);
     }
 
     private static BlockState lanterne() {
@@ -133,7 +133,7 @@ final class Lieu {
         }
         // braziers at the foot of the pillars
         if (r <= 45.4 && ecartP < 1.3) {
-            return y <= 2 ? b(Blocks.POLISHED_BLACKSTONE_BRICKS) : y == 3 ? b(Blocks.CHISELED_POLISHED_BLACKSTONE) : y == 4 && r > 44 && ecartP < 0.8 ? feu(true) : null;
+            return y <= 2 ? b(Blocks.POLISHED_BLACKSTONE_BRICKS) : y == 3 ? b(Blocks.CHISELED_POLISHED_BLACKSTONE) : y == 4 && r > 44 && ecartP < 0.8 ? braise() : y == 5 && r > 44 && ecartP < 0.8 ? b(Blocks.FIRE) : null;
         }
         if (r <= RAYON) {
             return y == 1 && r > 44.7 ? b(Blocks.POLISHED_BLACKSTONE) : null;
@@ -179,7 +179,7 @@ final class Lieu {
                 return b(Blocks.POLISHED_BLACKSTONE_BRICKS); // (the ribs)
             }
             if (a == 3 && k == 0) {
-                return y == 1 ? b(Blocks.CHISELED_POLISHED_BLACKSTONE) : y == 2 ? feu(false) : null;
+                return y == 1 ? b(Blocks.CHISELED_POLISHED_BLACKSTONE) : y == 2 ? braise() : null;
             }
             return x == 0 && k == 4 && Math.floorMod(z, 16) == 4 && y >= 8 ? y == 8 ? lanterne() : b(Blocks.CHAIN) : null;
         }
@@ -227,7 +227,7 @@ final class Lieu {
                 return t;
             }
             if (a == 6 && c == 6) {
-                return y <= 1 ? b(Blocks.CHISELED_POLISHED_BLACKSTONE) : y == 2 ? feu(true) : null;
+                return y <= 1 ? b(Blocks.CHISELED_POLISHED_BLACKSTONE) : y == 2 ? braise() : y == 3 ? b(Blocks.FIRE) : null;
             }
             return a == 5 && c == 0 && y >= plafond - 4 ? y == plafond - 4 ? lanterne() : b(Blocks.CHAIN) : null;
         }
@@ -254,15 +254,15 @@ final class Lieu {
         List<BlockPos> l = new ArrayList<>();
         for (int z = FOND + 1; z <= SEUIL; z++) {
             if (Math.floorMod(z, 8) == 0) {
-                l.add(new BlockPos(-3, 2, z));
-                l.add(new BlockPos(3, 2, z));
+                l.add(new BlockPos(-3, 3, z));
+                l.add(new BlockPos(3, 3, z));
             }
         }
         return l;
     }
 
-    static BlockState brasero(boolean allume) {
-        return feu(allume);
+    static BlockState brasero() {
+        return b(Blocks.FIRE);
     }
 
     // ------------------------------------------------------------------ the work
