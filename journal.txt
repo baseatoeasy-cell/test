@@ -1,0 +1,57 @@
+[21:07:57] [main/WARN]: Error loading class: mekanism/client/render/entity/RenderFlame (java.lang.ClassNotFoundException: mekanism.client.render.entity.RenderFlame)
+[21:07:57] [main/WARN]: Error loading class: mekanism/client/render/armor/MekaSuitArmor (java.lang.ClassNotFoundException: mekanism.client.render.armor.MekaSuitArmor)
+[21:08:01] [Render thread/ERROR]: Failed to verify authentication
+com.mojang.authlib.exceptions.InvalidCredentialsException: Status: 401
+	at com.mojang.authlib.exceptions.MinecraftClientHttpException.toAuthenticationException(MinecraftClientHttpException.java:56) ~[authlib-4.0.43.jar%2399!/:?]
+Caused by: com.mojang.authlib.exceptions.MinecraftClientHttpException: Status: 401
+[21:08:01] [Render thread/ERROR]: Mod mixin into Embeddium internals detected. This instance is now tainted. The Embeddium team does not provide any guarantee of support for issues encountered while such mods are installed.
+java.lang.RuntimeException: Unknown variable: BIOME_PALE_GARDEN
+java.lang.RuntimeException: Unknown variable: BIOME_SULFUR_CAVES
+java.lang.RuntimeException: Unknown variable: endFlashIntensity
+[21:08:10] [Realms Notification Availability checker #1/INFO]: Could not authorize you against Realms server: javax.ws.rs.BadRequestException: Invalid session
+[21:08:10] [Worker-Main-2/ERROR]: GET request failed. Response Code: 301
+[21:08:15] [Render thread/INFO]: [SkyShots] creating the test world
+java.lang.RuntimeException: Unknown variable: BIOME_PALE_GARDEN
+java.lang.RuntimeException: Unknown variable: BIOME_SULFUR_CAVES
+java.lang.RuntimeException: Unknown variable: endFlashIntensity
+[21:08:44] [Render thread/WARN]: Error loading class: net/fabricmc/fabric/api/blockview/v2/FabricBlockView (java.lang.ClassNotFoundException: net.fabricmc.fabric.api.blockview.v2.FabricBlockView)
+[21:08:44] [Render thread/WARN]: Error loading class: net/fabricmc/fabric/api/rendering/data/v1/RenderAttachedBlockView (java.lang.ClassNotFoundException: net.fabricmc.fabric.api.rendering.data.v1.RenderAttachedBlockView)
+[21:09:03] [Render thread/INFO]: [SkyShots] cinema: looking for the places
+[21:09:20] [Worker-Main-2/INFO]: [Cinema] the sea: score 35.0
+[21:09:20] [Server thread/INFO]: [Cinema] mer found at -194 -1018 (way -0.38 0.92) in 17031 ms
+[21:09:38] [Render thread/INFO]: [SkyShots] cinema: places: mer: ..., grotte: ..., ecarlate: ...
+[21:09:41] [Server thread/INFO]: [Cinema] mer is ready: 2 shots (37452 ms)
+[21:10:04] [Worker-Main-2/INFO]: [Cinema] the scarlet coast: score 33.3
+[21:10:04] [Server thread/INFO]: [Cinema] ecarlate found at 2864 -3376 (way 0.71 -0.71) in 23712 ms
+[21:10:14] [Render thread/INFO]: [SkyShots] cinema: places: mer: -184 -1032, grotte: ..., ecarlate: ...
+[21:10:25] [Server thread/INFO]: [Cinema] ecarlate is ready: 2 shots (44619 ms)
+[21:10:26] [Render thread/INFO]: [SkyShots] cinema: places ready after 82 s: mer: -184 -1032, grotte: -, ecarlate: 2888 -3400
+java.lang.RuntimeException: Unknown variable: BIOME_PALE_GARDEN
+java.lang.RuntimeException: Unknown variable: BIOME_SULFUR_CAVES
+java.lang.RuntimeException: Unknown variable: endFlashIntensity
+[21:10:38] [Server thread/INFO]: [Cinema] the cave: score 75.0 at 15, 11, -63 (260 places looked at)
+[21:10:38] [Server thread/INFO]: [Cinema] grotte is ready: 1 shots (4400 ms)
+[21:10:53] [Server thread/INFO]: [Cinema] over the Vale: score 0.96
+[21:10:53] [Server thread/INFO]: [Cinema] the herd at -59, 64, -5, the dragon 17.0 blocks behind, 15 degrees up
+[21:10:53] [Server thread/INFO]: [Cinema] SkyTester watches the arrival (5 shots set in 26 ms; ready: [mer, ecarlate, grotte])
+[21:10:58] [Render thread/INFO]: [Cinema] the film begins
+[21:10:58] [Render thread/INFO]: [SkyShots] cinema: coming down (film stage -1)
+[21:10:58] [Render thread/INFO]: [SkyShots] cinema: image 0: WAIT shot 8 (ecarlate) at 0.00, cast 0
+[21:10:59] [Render thread/INFO]: [SkyShots] cinema: drawing the place, 1 images, WAIT shot 8 (ecarlate) at 0.25, cast 0
+[21:11:29] [Render thread/INFO]: [SkyShots] cinema: drawing the place, 61 images, WAIT shot 8 (ecarlate) at 0.25, cast 0
+[21:11:59] [Render thread/INFO]: [SkyShots] cinema: drawing the place, 111 images, WAIT shot 8 (ecarlate) at 0.25, cast 0
+[21:12:16] [Render thread/INFO]: [Cinema] ecarlate on screen after 78.07 s in the black
+[21:12:16] [Render thread/INFO]: [Cinema] the red moon: day time 5269100, 53 degrees from the middle, 10 up
+[21:12:16] [Render thread/INFO]: [SkyShots] cinema: reel 8
+[21:12:16] [Render thread/INFO]: [SkyShots] cinema: image 1: PLAY shot 8 (ecarlate) at 0.25, cast 3
+[21:12:18] [Render thread/INFO]: [SkyShots] cinema: image 4, PLAY shot 8 (ecarlate) at 1.00, cast 3, 1 fps T: inffancy fancy-clouds B: 2
+[21:12:21] [Render thread/INFO]: [SkyShots] cinema: image 8, PLAY shot 8 (ecarlate) at 2.00, cast 3, 1 fps T: inffancy fancy-clouds B: 2
+[21:12:24] [Render thread/INFO]: [SkyShots] cinema: image 12, PLAY shot 8 (ecarlate) at 3.00, cast 3, 1 fps T: inffancy fancy-clouds B: 2
+[21:12:27] [Render thread/INFO]: [SkyShots] cinema: image 16, PLAY shot 8 (ecarlate) at 4.00, cast 3, 1 fps T: inffancy fancy-clouds B: 2
+[21:12:30] [Render thread/INFO]: [SkyShots] cinema: image 20, PLAY shot 8 (ecarlate) at 5.00, cast 3, 1 fps T: inffancy fancy-clouds B: 2
+[21:12:32] [Render thread/INFO]: [SkyShots] cinema: image 24, PLAY shot 8 (ecarlate) at 6.00, cast 3, 2 fps T: inffancy fancy-clouds B: 2
+[21:12:32] [Render thread/INFO]: [Cinema] the film is over
+[21:12:32] [Server thread/INFO]: [Cinema] SkyTester: the end, after 83 s
+[21:12:33] [Render thread/INFO]: [SkyShots] cinema: image 24: OFF shot 8 (ecarlate) at 6.25, cast 0
+[21:12:34] [Render thread/INFO]: [SkyShots] cinema: recorded 24 images
+[21:12:34] [Render thread/INFO]: [SkyShots] done
