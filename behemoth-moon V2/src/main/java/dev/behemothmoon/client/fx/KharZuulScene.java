@@ -1180,7 +1180,7 @@ public final class KharZuulScene {
         }
         float l = Math.min(s.v(2), (age - av) * s.v(1) / 20), a = Mth.clamp((av + s.v(5) - age) / 14, 0, 1);
         Vec3 f = c.add(d.scale(l));
-        g.quad(c.subtract(x).add(y), c.add(x).add(y), f.add(x).add(y), f.subtract(x).add(y), 0, 0, 2 * w, l, 1, 1, 1, a, BRULE, 0, 0);
+        g.quad(c.subtract(x).add(y), c.add(x).add(y), f.add(x).add(y), f.subtract(x).add(y), 0, 0, 2 * w, l, 1, 1, 1, a, BRULE, Math.min(1023, (int) (l * 8)), 2 * w);
         int k = (int) Math.min(34, l / 1.05);
         for (int i = 0; i < k; i++) {
             double z = (i + 0.5) * l / k, vieux = Mth.clamp(((age - av) * s.v(1) / 20 - z) / 5, 0, 1);
@@ -1199,7 +1199,7 @@ public final class KharZuulScene {
         }
         float t = (age - av) / 20, loin = l * Math.min(1, t / 0.18F), a = Mth.clamp((av + s.v(4) - age) / 18, 0, 1);
         Vec3 f = c.add(d.scale(loin)), z = x.scale(0.62);
-        g.quad(c.subtract(z).add(y), c.add(z).add(y), f.add(z).add(y), f.subtract(z).add(y), 0, 0, w, loin, 1, 1, 1, a, BRULE, 0, 0);
+        g.quad(c.subtract(z).add(y), c.add(z).add(y), f.add(z).add(y), f.subtract(z).add(y), 0, 0, w, loin, 1, 1, 1, a, BRULE, Math.min(1023, (int) (loin * 8)), w);
         double h = (t < 0.5F ? 9.5 * Mth.sin(Mth.PI * Math.min(1, t / 0.55F + 0.1F)) : 0) + 1.6 * a;
         for (int i = -1; i <= 1; i += 2) {
             Vec3 e = x.scale(0.62 * i);

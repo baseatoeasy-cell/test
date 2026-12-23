@@ -246,7 +246,10 @@ final class Lieu {
     }
 
     static BlockState porte(BlockPos p) {
-        return b((p.getX() + p.getY() & 1) == 0 ? Blocks.CRYING_OBSIDIAN : Blocks.POLISHED_BASALT);
+        // his black heart, in its ring of gold, sealed in the stone
+        int a = Math.abs(p.getX()), y = p.getY(), d = a + Math.abs(y - 5);
+        boolean bord = y == (a == 4 ? 7 : a == 3 ? 8 : 9) || a == 4 || y == 1;
+        return b(d <= 1 ? Blocks.CRYING_OBSIDIAN : d == 2 ? Blocks.OBSIDIAN : d == 3 ? Blocks.GILDED_BLACKSTONE : bord ? Blocks.CHISELED_POLISHED_BLACKSTONE : (a & 1) == 0 ? Blocks.POLISHED_BASALT : Blocks.POLISHED_BLACKSTONE_BRICKS);
     }
 
     /** The braziers of the corridor, from the room to the arena, two by two. */
@@ -331,7 +334,7 @@ final class Lieu {
             BlockState air = Blocks.AIR.defaultBlockState();
             while (i < colonnes.size()) {
                 int[] c = colonnes.get(i++);
-                for (int y = haut(c[0], c[1]); y >= -2; y--) {
+                for (int y = -2, h = haut(c[0], c[1]); y <= h; y++) { // (from below: a fire needs its stone)
                     BlockState voulu = bloc(c[0], y, c[1]);
                     voulu = voulu == null ? air : voulu;
                     if (w.getBlockState(p.set(centre.getX() + c[0], centre.getY() + y, centre.getZ() + c[1])) != voulu) {

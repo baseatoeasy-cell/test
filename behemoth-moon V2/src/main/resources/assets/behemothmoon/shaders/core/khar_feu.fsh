@@ -213,9 +213,15 @@ void main() {
     } else if (genre == 9) {
         // ground that burns: a crust, and the fire that shows between its plates
         vec2 q = uv + (br(uv.x * 0.031, uv.y * 0.031).rb - 0.5) * 3.0;
-        float v = br(q.x * 0.040, q.y * 0.040 + Temps * 0.008).g, fin = br(q.x * 0.11, q.y * 0.11 - Temps * 0.02).a, chaud = br(q.x * 0.020 + 0.3, q.y * 0.020 - Temps * 0.045).r;
+        float v = br(q.x * 0.092, q.y * 0.092 + Temps * 0.010).g, fin = br(q.x * 0.11, q.y * 0.11 - Temps * 0.02).a, chaud = br(q.x * 0.020 + 0.3, q.y * 0.020 - Temps * 0.045).r;
         float veine = clamp(smoothstep(0.42, 0.95, v) * (0.45 + 0.9 * chaud) + 0.35 * fin * chaud * chaud, 0.0, 1.0);
-        c = vec4(mix(vec3(0.075, 0.010, 0.010), feu(clamp(0.18 + 0.85 * veine, 0.0, 1.0)), smoothstep(0.08, 0.55, veine)), 0.92) * col.a;
+        c = vec4(mix(vec3(0.075, 0.010, 0.010), feu(clamp(0.18 + 0.66 * veine, 0.0, 1.0)), smoothstep(0.08, 0.55, veine)), 0.92) * col.a;
+        if (param > 0.0) {
+            // (a trail: param blocks wide, graine / 8 long; it is eaten away along its edges, never cut straight)
+            float bord = min(min(uv.x, param - uv.x), min(uv.y, graine / 8.0 - uv.y));
+            float ronge = br(uv.x * 0.13 + 0.2, uv.y * 0.13).r * 0.62 + br(uv.x * 0.37, uv.y * 0.37 + 0.5).a * 0.30;
+            c *= smoothstep(0.0, 0.22, bord - ronge * min(0.85, 0.30 * param));
+        }
     } else if (genre == 10) {
         // a spark: a point of light, not a square
         float r = length(uv.x * uv.x <= 1.0 && abs(uv.y) <= 1.0 ? uv : vec2(uv.x, 0.0)), f = smoothstep(1.0, 0.15, r);
