@@ -43,6 +43,7 @@ public class BehemoonJei implements IModPlugin {
     public void registerCategories(mezz.jei.api.registration.IRecipeCategoryRegistration registration) {
         try {
             BehemoonGuides.categories(registration);
+            ButinBoss.categories(registration);
         } catch (Throwable t) {
             BehemothMoon.LOGGER.warn("[Behemoon] JEI guides (categories) failed: {}", t.toString());
         }
@@ -52,6 +53,7 @@ public class BehemoonJei implements IModPlugin {
     public void registerRecipes(IRecipeRegistration registration) {
         try {
             BehemoonGuides.recipes(registration);
+            ButinBoss.recipes(registration);
             BehemothMoon.LOGGER.info("[Behemoon] JEI: the workshops' visual guides");
         } catch (Throwable t) {
             BehemothMoon.LOGGER.warn("[Behemoon] JEI guides (recipes) failed: {}", t.toString());

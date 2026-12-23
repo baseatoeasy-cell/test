@@ -42,6 +42,8 @@ public final class SurLeCorps {
     /** For the tests: what was asked, once for each way of asking. */
     public static final Set<String> DEMANDES = new HashSet<>();
     public static boolean sonde;
+    /** Someone draws a thing held or worn at its own place (the bracelet at the wrist): it is not hung on the back. */
+    static boolean tenu;
 
     private SurLeCorps() {
     }
@@ -69,7 +71,12 @@ public final class SurLeCorps {
 
     /** Is this thing being drawn on the body of someone who carries it without holding it? */
     static boolean porte(ItemStack s, ItemDisplayContext ctx) {
-        return courant instanceof Player p && !ctx.firstPerson() && ctx != ItemDisplayContext.GUI && ctx != ItemDisplayContext.GROUND && p.getMainHandItem() != s && p.getOffhandItem() != s;
+        return !tenu && courant instanceof Player p && !ctx.firstPerson() && ctx != ItemDisplayContext.GUI && ctx != ItemDisplayContext.GROUND && !tient(p.getMainHandItem(), s, ctx) && !tient(p.getOffhandItem(), s, ctx);
+    }
+
+    /** The very thing in his hand, or its double (a mod may draw a copy of it, as held). */
+    private static boolean tient(ItemStack held, ItemStack s, ItemDisplayContext ctx) {
+        return held == s || (ctx == ItemDisplayContext.THIRD_PERSON_LEFT_HAND || ctx == ItemDisplayContext.THIRD_PERSON_RIGHT_HAND) && ItemStack.matches(held, s);
     }
 
     static void noter(String id, ItemDisplayContext ctx, PoseStack ps) {

@@ -22,7 +22,8 @@ vec3 ribbon(float u){
  if(K==17){
    float a=seed+u*tau*2.35;
    float x=.485+sin(u*9.42)*.008;
-   return A+vec3(sin(a)*x, .38+1.014*u+.075*sin(a), cos(a)*x);
+   float wide=B.x>0.?B.x:1.,high=B.y>0.?B.y:1.; // (v2.38.0: round a creature of any size)
+   return A+vec3(sin(a)*x*wide, (.38+1.014*u+.075*sin(a))*high, cos(a)*x*wide);
  }
  vec3 r=mix(A,B,u);
  float h=sin(3.141593*clamp(u,0.,1.));
@@ -56,7 +57,7 @@ vec3 links(vec2 st,float j,float f){
     grow*=1.-smoothstep(.15,.55,broken);
  }
  local=normal;extra=vec4(u,f,cos(b),cos(a));
- return cc+link*grow;
+ return cc+link*grow*(K==17&&B.x>1.?min(3.,.45+.55*B.x):1.);
 }
 void main(){
  float j=float(gl_InstanceID);

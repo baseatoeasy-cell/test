@@ -71,6 +71,112 @@ public final class ChefDesLegions extends Duel {
         return 3.0;
     }
 
+    // ------------------------------------------------------------------ v2.38.0 - before the fight, one speaks to him
+
+    /** Nobody wakes him by coming near: he stands on his sword until someone speaks to him, or strikes him. */
+    @Override
+    protected double wakeRange() {
+        return 0;
+    }
+
+    /** On his stone he fights only who has beaten Thalven, Korvath and Ysmera; called by his egg, he fights anyone (for the tests). */
+    private boolean digne(Player p) {
+        return vigil == null || p instanceof ServerPlayer s && dev.behemothmoon.block.VeilleBlock.worthy(s);
+    }
+
+    @Override
+    protected boolean accepte(LivingEntity by) {
+        return !(by instanceof Player p) || digne(p);
+    }
+
+    /** What this player has already heard, in this conversation. */
+    private final java.util.Map<java.util.UUID, Set<String>> entendu = new java.util.HashMap<>();
+    private long refus;
+
+    @Override
+    public net.minecraft.world.InteractionResult mobInteract(Player p, net.minecraft.world.InteractionHand hand) {
+        if (mode() == FIGHT || mode() == AFTER || !isAlive() || p.isSpectator()) {
+            return net.minecraft.world.InteractionResult.PASS;
+        }
+        if (p instanceof ServerPlayer s && hand == net.minecraft.world.InteractionHand.MAIN_HAND) {
+            entendu.put(s.getUUID(), new HashSet<>());
+            voice.dire("accueil");
+            menu(s);
+        }
+        return net.minecraft.world.InteractionResult.sidedSuccess(level().isClientSide);
+    }
+
+    /** The answers one may give him: his own words are in the chat. */
+    private void menu(ServerPlayer p) {
+        Set<String> seen = entendu.computeIfAbsent(p.getUUID(), k -> new HashSet<>());
+        List<dev.behemothmoon.val.Causerie.Choice> out = new java.util.ArrayList<>();
+        for (String k : new String[]{"aide", "cherche", "autre"}) {
+            if (!seen.contains(k) && (!k.equals("autre") || seen.contains("cherche"))) {
+                out.add(choix(k));
+            }
+        }
+        out.add(choix("combat"));
+        out.add(choix("adieu"));
+        dev.behemothmoon.val.Causerie.ouvrir(p, new dev.behemothmoon.val.Causerie.Page(getId(), dev.behemothmoon.val.Causerie.CHEF, 0, getType().getDescription(), List.of(), out));
+    }
+
+    private static dev.behemothmoon.val.Causerie.Choice choix(String k) {
+        return new dev.behemothmoon.val.Causerie.Choice(k, net.minecraft.network.chat.Component.translatable("behemothmoon.chef.choix." + k));
+    }
+
+    /** An answer clicked in the menu (the server checks that it was offered). */
+    public void repondre(ServerPlayer p, String k) {
+        Set<String> seen = entendu.get(p.getUUID());
+        if (seen == null || mode() == FIGHT || mode() == AFTER || !isAlive() || p.distanceToSqr(this) > 100) {
+            return;
+        }
+        switch (k) {
+            case "aide", "cherche", "autre" -> {
+                if (seen.contains(k) || k.equals("autre") && !seen.contains("cherche")) {
+                    return;
+                }
+                seen.add(k);
+                voice.dire(k);
+                menu(p);
+            }
+            case "combat" -> {
+                entendu.remove(p.getUUID());
+                if (!digne(p)) {
+                    voice.dire("pas_encore", dev.behemothmoon.block.VeilleBlock.noms(p));
+                } else if (p.isCreative()) {
+                    p.displayClientMessage(net.minecraft.network.chat.Component.translatable("behemothmoon.chef.creatif"), true);
+                } else {
+                    challenge(p);
+                }
+            }
+            default -> entendu.remove(p.getUUID());
+        }
+    }
+
+    /** Until he has accepted the fight, nothing touches him. */
+    @Override
+    public boolean hurt(DamageSource source, float amount) {
+        if (!level().isClientSide && isAlive() && mode() != FIGHT && mode() != AFTER && !source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            Entity by = source.getEntity();
+            if (by instanceof ServerPlayer p && !p.isCreative() && !digne(p)) {
+                if (level().getGameTime() - refus > 100) {
+                    refus = level().getGameTime();
+                    voice.dire("pas_encore", dev.behemothmoon.block.VeilleBlock.noms(p));
+                }
+                return false;
+            }
+            if (!(by instanceof LivingEntity) || by instanceof Player p && p.isCreative() || vigil != null && !(by instanceof Player)) {
+                return false; // (a wolf or a golem does not open the fight in its master's place)
+            }
+        }
+        return super.hurt(source, amount);
+    }
+
+    @Override
+    protected void presqueVaincu() {
+        voice.once("echec");
+    }
+
     @Override
     protected int chain(int p) {
         return p + 1 + random.nextInt(3);

@@ -75,8 +75,11 @@ import java.util.function.Supplier;
 /**
  * v2.37.0 - what the heritages do. Each is its boss's gesture at a player's size: the server decides (what is held, the recharge, the
  * line of sight, who may be struck), the client shows it ({@link dev.behemothmoon.client.HeritageClient}). One gesture at a time for a
- * player; the recharge is the item's own, seen on its icon, and survives a reconnection. Friends, pets, villagers and peaceful
- * beasts are never struck by what sweeps.
+ * player; the recharge is the item's own, seen on its icon, and survives a reconnection.
+ *
+ * v2.38.0 (Alexandre, 23/12): a power that hits home takes about a tenth of Korvath's life, it may be turned on anyone (only one's own
+ * beasts, one's mount and one's team are spared), and each suit has a trade of its own: the traveller, the colossus, the sorceress,
+ * the assault, the king. Against another player a power does a fifth of its damage.
  */
 @Mod.EventBusSubscriber(modid = BehemothMoon.MOD_ID)
 public final class Pouvoirs {
@@ -84,8 +87,8 @@ public final class Pouvoirs {
     /** The gestures: the item, the clip of its model, how long it lasts and recharges (ticks). */
     public enum Geste {
         ASCENSION("thalven_claw", "ascension", 20, 100), LANCER("korvath_hammer", "lancer", 12, 160), BOND("korvath_hammer", "verdict", 60, 160), APPEL("korvath_horn", "appel", 24, 400),
-        RAYON("ysmera_grimoire", "eclipse", 36, 180), ECLAIRS("ysmera_grimoire", "eclipse", 36, 180), ENTRAVE("ysmera_bracelet", "entrave", 20, 240),
-        CROISSANT("legion_sword", "incandescence", 21, 100), SOUFFLE("legion_dragon", "souffle", 48, 200), SALVE("khar_zuul_bow", "tension", 5, 70), BOUCLIER("khar_zuul_heart", "pulsation", 40, 360),
+        RAYON("ysmera_grimoire", "eclipse", 36, 180), ECLAIRS("ysmera_grimoire", "eclipse", 36, 180), ENTRAVE("ysmera_bracelet", "entrave", 20, 200),
+        CROISSANT("legion_sword", "incandescence", 21, 100), SOUFFLE("legion_dragon", "souffle", 108, 200), SALVE("khar_zuul_bow", "tension", 5, 0), BOUCLIER("khar_zuul_heart", "pulsation", 100, 240),
         PARADE("astrolabe_des_routes_perdues", "lecture", 30, 240);
 
         public final String objet, clip;
@@ -100,14 +103,17 @@ public final class Pouvoirs {
     }
 
     /** Messages after the gestures' own numbers: it stops; a chain holds (who, for how long) or breaks; a shock on the ground; marks and strikes of light; the shield's answer; the parry. */
-    public static final int FIN = 20, LIEN = 21, RUPTURE = 22, CHOC = 23, MARQUE = 24, FOUDRE = 25, RENVOI = 26, PARE = 27, RATTRAPE = 28, TOUCHE = 29;
+    public static final int FIN = 20, LIEN = 21, RUPTURE = 22, CHOC = 23, MARQUE = 24, FOUDRE = 25, RENVOI = 26, PARE = 27, RATTRAPE = 28, TOUCHE = 29, SERRER = 30, VIE = 31, OUVRE = 32;
 
     /** Held this long before the hammer flies, the bow is full; the breath's longest time. */
-    public static final int ARMER = 10, TENDRE = 20, SOUFFLER = 40;
+    public static final int ARMER = 10, TENDRE = 20, SOUFFLER = 100;
     static final int COMBO = 40;
 
     // the figures (hit points, before the armour), in one place
-    static final float GRIFFE = 40, LANCE = 40, ONDE_LANCE = 20, CHUTE = 46, RAYON = 9, ECLAIR = 30, LAME = 60, ONDE = 40, SOUFFLE = 7, FLECHE = 30, GARDE = 40, RENDU = 24, MAILLON = 60;
+    static final float GRIFFE = 340, LANCE = 340, ONDE_LANCE = 140, CHUTE = 380, RAYON = 58, ECLAIR = 260, LAME = 340, ONDE = 240, SOUFFLE = 17, FLECHE = 60, GARDE = 250, RENDU = 450, COEUR = 150, COR = 120, SERRE = 50;
+    /** How far the dragon breathes, the heart answers, the horn is heard; how long a chain holds (ticks). */
+    public static final double SOUFFLE_LOIN = 18, COEUR_LOIN = 8, COR_LOIN = 10;
+    public static final int TENIR = 100;
 
     private static final class Acte {
         final Geste geste;
@@ -127,7 +133,7 @@ public final class Pouvoirs {
         }
     }
 
-    private record Lien(LivingEntity cible, ServerPlayer maitre, Vec3 lieu, long fin, float[] tient, boolean lourd) {
+    private record Lien(LivingEntity cible, ServerPlayer maitre, Vec3 lieu, long debut, long fin, boolean lourd) {
     }
 
     private static final Map<UUID, Acte> ACTES = new HashMap<>();
@@ -135,8 +141,6 @@ public final class Pouvoirs {
     /** The hammers in the air (both sides), and until when the leap may follow (player's own ticks). */
     private static final Map<UUID, Integer> DEHORS = new java.util.concurrent.ConcurrentHashMap<>();
     private static final Map<UUID, Long> BONDS = new java.util.concurrent.ConcurrentHashMap<>();
-    private static final Map<UUID, Double> MANA = new HashMap<>();
-    private static final Map<UUID, Long> VOILE = new HashMap<>(), VOILE_REPOS = new HashMap<>();
     private static final UUID PAS = UUID.fromString("a2f0a6a1-21a7-4a68-a9a8-3d6f0c1a90b1"), POIDS = UUID.fromString("a2f0a6a1-21a7-4a68-a9a8-3d6f0c1a90b2");
     private static boolean balaie, rend;
 
@@ -196,27 +200,26 @@ public final class Pouvoirs {
         List<Integer> ids = new ArrayList<>();
         switch (g) {
             case RAYON -> {
-                LivingEntity t = visee(p, 22, 14, e -> hostile(p, e));
+                LivingEntity t = visee(p, 28, 16, e -> victime(p, e));
                 if (t == null) {
                     return refuser(p, "cible");
                 }
                 a.cibles.add(t);
             }
             case ECLAIRS -> {
-                a.cibles.addAll(autour(p, p.position(), 12, e -> hostile(p, e) && voit(p, e)).stream().limit(3).toList());
+                // (the one he looks at, then his foes, then whoever is near)
+                LivingEntity t = visee(p, 16, 14, e -> victime(p, e));
+                List<LivingEntity> near = autour(p, p.position(), 16, e -> victime(p, e) && voit(p, e));
+                near.sort(Comparator.<LivingEntity>comparingInt(e -> e == t ? 0 : hostile(p, e) ? 1 : 2).thenComparingDouble(e -> e.distanceToSqr(p)));
+                a.cibles.addAll(near.stream().limit(3).toList());
                 if (a.cibles.isEmpty()) {
                     return refuser(p, "cible");
                 }
             }
             case ENTRAVE -> {
-                a.cibles.addAll(devant(p, 12, 45, e -> hostile(p, e)).stream().limit(2).toList());
+                a.cibles.addAll(devant(p, 14, 30, e -> victime(p, e)).stream().limit(2).toList());
                 if (a.cibles.isEmpty()) {
                     return refuser(p, "cible");
-                }
-            }
-            case SALVE -> {
-                if (!libre(p)) {
-                    return refuser(p, "bouche");
                 }
             }
             case BOND -> BONDS.remove(p.getUUID());
@@ -231,7 +234,7 @@ public final class Pouvoirs {
         if (g != Geste.PARADE && g != Geste.LANCER) {
             recharger(p, g, g.recharge);
             if (!p.getAbilities().instabuild) {
-                s.hurtAndBreak(g == Geste.SALVE ? 3 : 1, p, e -> e.broadcastBreakEvent(hand));
+                s.hurtAndBreak(1, p, e -> e.broadcastBreakEvent(hand));
             }
         }
         if (g == Geste.LANCER) {
@@ -266,16 +269,13 @@ public final class Pouvoirs {
             }
             case RAYON, ECLAIRS -> {
                 son(p, "creature.ysmera.appel", 1.2F);
-                voile(p);
             }
             case ENTRAVE -> {
                 son(p, "creature.ysmera.chaines", 1.2F);
-                voile(p);
             }
             case CROISSANT -> son(p, "creature.chef_des_legions.lame", 1.0F);
             case SOUFFLE -> son(p, "creature.chef_des_legions.souffle", 1.1F);
             case BOUCLIER -> p.level().playSound(null, p.blockPosition(), SoundEvents.WARDEN_HEARTBEAT, SoundSource.PLAYERS, 1.4F, 0.8F);
-            case SALVE -> salve(p, a);
             default -> {
             }
         }
@@ -303,7 +303,7 @@ public final class Pouvoirs {
             BONDS.remove(p.getUUID()); // (the moment is past: the hammer rests)
             recharger(p, Geste.LANCER, Geste.LANCER.recharge - COMBO);
         }
-        mana(p);
+        Specialites.tick(p);
         Acte a = ACTES.get(p.getUUID());
         if (a == null) {
             return;
@@ -322,6 +322,9 @@ public final class Pouvoirs {
 
     private static void finir(ServerPlayer p, Acte a) {
         ACTES.remove(p.getUUID(), a);
+        if (a.geste != Geste.PARADE && a.geste != Geste.LANCER) {
+            Specialites.depenser(p);
+        }
         if (a.geste == Geste.BOUCLIER) {
             rendre(p, a);
         }
@@ -335,7 +338,7 @@ public final class Pouvoirs {
                 if (t == 7) {
                     son(p, "creature.thalven.griffe", 1.15F);
                     boolean hit = false;
-                    for (LivingEntity e : devant(p, 4.0, 38, x -> victime(p, x))) {
+                    for (LivingEntity e : devant(p, 5.0, 42, x -> victime(p, x))) {
                         if (frapper(p, e, melee(p), GRIFFE * force(p) + tranchant(p, a.main, e), 0)) {
                             hit = true;
                             double up = lourd(e) ? 0.12 : 0.62 * (1 - 0.8 * e.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE));
@@ -353,7 +356,7 @@ public final class Pouvoirs {
                 if (t == 11) {
                     son(p, "creature.chef_des_legions.salve", 1.15F);
                     boolean hit = false;
-                    for (LivingEntity e : devant(p, 3.8, 40, x -> victime(p, x))) {
+                    for (LivingEntity e : devant(p, 4.6, 45, x -> victime(p, x))) {
                         a.touches.add(e.getId());
                         if (frapper(p, e, melee(p), LAME * force(p) + tranchant(p, a.main, e), 0.7)) {
                             hit = true;
@@ -371,11 +374,11 @@ public final class Pouvoirs {
                 if (t > 3 && (p.onGround() || p.isInWater())) {
                     p.fallDistance = 0;
                     Vec3 v = p.getLookAngle(), at = p.position().add(new Vec3(v.x, 0, v.z).normalize().scale(1.2));
-                    for (LivingEntity e : autour(p, at, 3.6, x -> victime(p, x))) {
-                        double k = 1 - 0.45 * Mth.clamp(e.position().distanceTo(at) / 3.6, 0, 1);
+                    for (LivingEntity e : autour(p, at, 5, x -> victime(p, x))) {
+                        double k = 1 - 0.45 * Mth.clamp(e.position().distanceTo(at) / 5, 0, 1);
                         frapper(p, e, melee(p), (float) (CHUTE * k) * force(p) + tranchant(p, a.main, e), 0.9);
                     }
-                    montrer(p, CHOC, a.main, List.of(36), List.of(at));
+                    montrer(p, CHOC, a.main, List.of(50), List.of(at));
                     son(p, "creature.korvath.fracas", 1.0F);
                     BMNetwork.shake(w, at, 14, 0.8F, 10);
                     finir(p, a);
@@ -384,12 +387,15 @@ public final class Pouvoirs {
             case APPEL -> {
                 if (t == 10) {
                     w.playSound(null, p.blockPosition(), SoundEvents.RAID_HORN.get(), SoundSource.PLAYERS, 24.0F, 1.25F);
-                    for (LivingEntity e : autour(p, p.position(), 8, x -> ami(p, x))) {
-                        e.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 160, 1, false, true, true), p);
+                    List<LivingEntity> amis = autour(p, p.position(), COR_LOIN, x -> ami(p, x));
+                    amis.add(p);
+                    for (LivingEntity e : amis) {
+                        e.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 300, 4, false, true, true), p);
+                        e.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 300, 1, false, true, true), p);
                     }
-                    p.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 160, 1, false, true, true), p);
-                    for (LivingEntity e : autour(p, p.position(), 5.5, x -> hostile(p, x))) {
-                        pousser(e, e.position().subtract(p.position()), lourd(e) ? 0.35 : 1.15, 0.28);
+                    for (LivingEntity e : autour(p, p.position(), COR_LOIN, x -> hostile(p, x))) {
+                        frapper(p, e, w.damageSources().indirectMagic(p, p), COR * force(p), 0);
+                        pousser(e, e.position().subtract(p.position()), lourd(e) ? 0.5 : 1.8, 0.35);
                     }
                 }
             }
@@ -399,7 +405,7 @@ public final class Pouvoirs {
                     if (t == 10) {
                         son(p, "creature.ysmera.rayon", 1.25F);
                     }
-                    if (e.isAlive() && e.level() == p.level() && e.distanceTo(p) < 24 && voit(p, e)) {
+                    if (e.isAlive() && e.level() == p.level() && e.distanceTo(p) < 32 && voit(p, e)) {
                         frapper(p, e, w.damageSources().indirectMagic(p, p), RAYON * force(p), 0);
                     }
                 }
@@ -412,7 +418,7 @@ public final class Pouvoirs {
                 }
                 if (t == 19) {
                     for (Vec3 at : a.lieux) {
-                        for (LivingEntity e : autour(p, at, 1.9, x -> victime(p, x))) {
+                        for (LivingEntity e : autour(p, at, 2.2, x -> victime(p, x))) {
                             if (a.touches.add(e.getId())) {
                                 frapper(p, e, w.damageSources().indirectMagic(p, p), ECLAIR * force(p), 0);
                             }
@@ -425,7 +431,7 @@ public final class Pouvoirs {
             case ENTRAVE -> {
                 if (t == 8) {
                     for (LivingEntity e : a.cibles) {
-                        if (e.isAlive() && e.distanceTo(p) < 14 && voit(p, e)) {
+                        if (e.isAlive() && e.distanceTo(p) < 20 && voit(p, e)) {
                             lier(p, e);
                         }
                     }
@@ -444,7 +450,9 @@ public final class Pouvoirs {
                     return;
                 }
                 if (t >= 8 && t % 4 == 0) {
-                    for (LivingEntity e : devant(p, 10, 16, x -> victime(p, x))) {
+                    // (the fire goes as fast as it is seen)
+                    double far = SOUFFLE_LOIN * Mth.clamp((t - 6) / 9.0, 0, 1);
+                    for (LivingEntity e : devant(p, far, 17, x -> victime(p, x))) {
                         if (frapper(p, e, w.damageSources().playerAttack(p), SOUFFLE * force(p), 0)) {
                             bruler(e, 5);
                         }
@@ -452,7 +460,7 @@ public final class Pouvoirs {
                 }
             }
             case BOUCLIER -> {
-                if (t == 20) {
+                if (t > 0 && t % 20 == 0) {
                     w.playSound(null, p.blockPosition(), SoundEvents.WARDEN_HEARTBEAT, SoundSource.PLAYERS, 1.4F, 0.9F);
                 }
                 if (t > 1 && (a.relache || !p.isUsingItem())) {
@@ -475,7 +483,7 @@ public final class Pouvoirs {
         float dmg = (float) p.getAttributeValue(Attributes.ATTACK_DAMAGE) * (claw ? 0.6F : 0.4F);
         balaie = true;
         try {
-            List<LivingEntity> others = claw ? devant(p, 3.2 + first.getBbWidth() * 0.5, 50, x -> x != first && victime(p, x)) : autour(p, first.position(), 2.6 + first.getBbWidth() * 0.5, x -> x != first && victime(p, x));
+            List<LivingEntity> others = claw ? devant(p, 3.2 + first.getBbWidth() * 0.5, 50, x -> x != first && passant(p, x)) : autour(p, first.position(), 2.6 + first.getBbWidth() * 0.5, x -> x != first && passant(p, x));
             for (LivingEntity e : others) {
                 if (e.hurt(melee(p), dmg)) {
                     pousser(e, e.position().subtract(first.position()), claw ? 0.2 : 0.45, claw ? 0.05 : 0.2);
@@ -494,47 +502,60 @@ public final class Pouvoirs {
 
     // ------------------------------------------------------------------ the bow
 
-    private static Vec3[] departs(Player p) {
+    /**
+     * v2.38.0 - one great arrow, which opens into three a few blocks further; any arrow may be shot, and what it carries (a potion, the
+     * spectral glow) goes with it. No recharge: only the time to draw.
+     */
+    static void tirer(ServerPlayer p, ItemStack bow, ItemStack ammo, float power) {
+        int k = bow.getEnchantmentLevel(net.minecraft.world.item.enchantment.Enchantments.POWER_ARROWS);
+        boolean fire = bow.getEnchantmentLevel(net.minecraft.world.item.enchantment.Enchantments.FLAMING_ARROWS) > 0;
+        LivingEntity t = visee(p, 60, 10, e -> victime(p, e));
         Vec3 look = p.getLookAngle(), side = new Vec3(-look.z, 0, look.x);
         side = side.lengthSqr() < 1.0E-4 ? new Vec3(1, 0, 0) : side.normalize();
-        Vec3 up = side.cross(look).normalize(), eye = p.getEyePosition().add(look.scale(0.7)).add(up.scale(-0.12));
-        return new Vec3[]{eye.subtract(up.scale(0.164)), eye, eye.add(up.scale(0.164))};
-    }
-
-    private static boolean libre(ServerPlayer p) {
-        for (Vec3 v : departs(p)) {
-            if (p.level().clip(new ClipContext(p.getEyePosition(), v, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p)).getType() != HitResult.Type.MISS) {
-                return false;
-            }
+        Vec3 from = p.getEyePosition().add(look.scale(0.6)).add(side.cross(look).normalize().scale(-0.14));
+        Trait.grande(p, from, look, t, FLECHE * power * (1 + 0.1F * k) * force(p), fire, power, ammo);
+        p.level().playSound(null, p.blockPosition(), SoundEvents.ARROW_SHOOT, SoundSource.PLAYERS, 1.2F, 0.6F);
+        p.level().playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.2F, 0.5F);
+        if (power >= 1) {
+            p.level().playSound(null, p.blockPosition(), SoundEvents.WARDEN_SONIC_BOOM, SoundSource.PLAYERS, 0.35F, 1.7F);
         }
-        return true;
-    }
-
-    /** Exactly three arrows, in the same tick, two degrees apart, towards the foe nearest to the sight. */
-    private static void salve(ServerPlayer p, Acte a) {
-        ItemStack s = p.getItemInHand(a.main);
-        int power = s.getEnchantmentLevel(net.minecraft.world.item.enchantment.Enchantments.POWER_ARROWS);
-        boolean fire = s.getEnchantmentLevel(net.minecraft.world.item.enchantment.Enchantments.FLAMING_ARROWS) > 0;
-        LivingEntity t = visee(p, 36, 12, e -> hostile(p, e));
-        Vec3[] from = departs(p);
-        for (int i = 0; i < 3; i++) {
-            Trait.fleche(p, from[i], p.getLookAngle().yRot((float) Math.toRadians(2 * (1 - i))), t, FLECHE * (1 + 0.1F * power) * force(p), fire);
-        }
-        p.level().playSound(null, p.blockPosition(), SoundEvents.ARROW_SHOOT, SoundSource.PLAYERS, 1.0F, 0.7F);
-        p.level().playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.2F, 0.6F);
+        montrer(p, Geste.SALVE.ordinal(), p.getUsedItemHand(), List.of(), List.of());
+        Specialites.depenser(p);
     }
 
     // ------------------------------------------------------------------ the chains
 
+    /** v2.38.0 - the bracelet at the wrist: a right click on a creature, up to 16 blocks away. */
+    static void enchainer(ServerPlayer p, LivingEntity e) {
+        ItemStack worn = Poignet.porte(p);
+        if (worn.isEmpty() || p.isSpectator() || !p.isAlive() || !victime(p, e) || e.distanceTo(p) > 18 || !voit(p, e)) {
+            return;
+        }
+        int left = p.getCooldowns().isOnCooldown(worn.getItem()) ? attente(p, "ysmera_bracelet") : 0;
+        if (left > 0) {
+            p.displayClientMessage(Component.translatable("behemothmoon.heritage.chaines", (left + 19) / 20).withStyle(ChatFormatting.GRAY), true);
+            return;
+        }
+        recharger(p, Geste.ENTRAVE, Geste.ENTRAVE.recharge);
+        if (!p.getAbilities().instabuild) {
+            worn.hurtAndBreak(1, p, x -> x.level().playSound(null, x.blockPosition(), SoundEvents.ITEM_BREAK, SoundSource.PLAYERS, 0.8F, 1.0F));
+        }
+        son(p, "creature.ysmera.chaines", 1.1F);
+        montrer(p, Geste.ENTRAVE.ordinal(), InteractionHand.OFF_HAND, List.of(e.getId()), List.of());
+        lier(p, e);
+        Specialites.depenser(p);
+    }
+
     private static void lier(ServerPlayer p, LivingEntity e) {
         LIENS.removeIf(l -> l.cible == e);
         boolean heavy = lourd(e);
-        int time = 60;
-        Lien l = new Lien(e, p, e.position(), e.level().getGameTime() + time, new float[]{MAILLON}, heavy);
+        int time = TENIR;
+        long now = e.level().getGameTime();
+        Lien l = new Lien(e, p, e.position(), now, now + time, heavy);
         var in = e.getAttribute(Attributes.MOVEMENT_SPEED);
         if (in != null) {
             in.removeModifier(POIDS);
-            in.addTransientModifier(new AttributeModifier(POIDS, "Shackled", heavy ? -0.35 : -1.0, AttributeModifier.Operation.MULTIPLY_TOTAL));
+            in.addTransientModifier(new AttributeModifier(POIDS, "Shackled", heavy ? -0.5 : -1.0, AttributeModifier.Operation.MULTIPLY_TOTAL));
         }
         LIENS.add(l);
         montrer(p, LIEN, InteractionHand.MAIN_HAND, List.of(e.getId(), time), List.of());
@@ -558,10 +579,19 @@ public final class Pouvoirs {
         }
         for (Iterator<Lien> it = LIENS.iterator(); it.hasNext(); ) {
             Lien l = it.next();
-            if (!l.cible.isAlive() || l.cible.isRemoved() || l.cible.level().getGameTime() >= l.fin || l.tient[0] <= 0 || !l.maitre.isAlive() || l.maitre.level() != l.cible.level()) {
+            if (!l.cible.isAlive() || l.cible.isRemoved() || l.cible.level().getGameTime() >= l.fin || !l.maitre.isAlive() || l.maitre.level() != l.cible.level()) {
                 it.remove();
                 delier(l);
                 continue;
+            }
+            long held = l.cible.level().getGameTime() - l.debut;
+            if (held >= 20 && held % 20 == 0) { // (they tighten, every second)
+                frapper(l.maitre, l.cible, l.maitre.damageSources().indirectMagic(l.maitre, l.maitre), SERRE * force(l.maitre), 0);
+                montrer(l.maitre, SERRER, InteractionHand.MAIN_HAND, List.of(l.cible.getId()), List.of());
+                l.cible.level().playSound(null, l.cible.blockPosition(), or("creature.ysmera.tintement", SoundEvents.CHAIN_HIT), SoundSource.PLAYERS, 0.7F, 0.9F);
+                if (!l.cible.isAlive()) {
+                    continue;
+                }
             }
             if (!l.lourd) {
                 if (l.cible instanceof Mob m) {
@@ -578,25 +608,30 @@ public final class Pouvoirs {
 
     // ------------------------------------------------------------------ who may be struck
 
-    /** Someone the wearer's sweeps may touch. */
+    /** v2.38.0 - someone a power may strike: anyone, but his own beasts, his mount, his team, and those nothing can hurt. */
     public static boolean victime(Player p, Entity x) {
-        if (!(x instanceof LivingEntity e) || e == p || !e.isAlive() || e instanceof ArmorStand || e.isInvulnerable() || p.isAlliedTo(e)) {
+        if (!(x instanceof LivingEntity e) || e == p || !e.isAlive() || e instanceof ArmorStand || e.isInvulnerable() || p.isAlliedTo(e) || p.getRootVehicle() == e.getRootVehicle()) {
             return false;
         }
         if (e instanceof Player o) {
             return !o.isSpectator() && !o.isCreative() && p.canHarmPlayer(o);
         }
-        if (e instanceof AbstractVillager || e instanceof BehemoonElder || e instanceof VoyageurLibere) {
+        if (e instanceof BehemoonElder || e instanceof VoyageurLibere) {
             return false;
         }
         if (e instanceof OwnableEntity o && o.getOwnerUUID() != null) {
-            return !(o.getOwnerUUID().equals(p.getUUID()) || !(o.getOwner() instanceof Player w) || !p.canHarmPlayer(w));
-        }
-        boolean angry = e instanceof Mob m && m.getTarget() == p || p.getLastHurtMob() == e;
-        if (e instanceof BehemoonCreature c && c.baseSpecies().behavior.has("guard") || e instanceof Animal && !(e instanceof Enemy)) {
-            return angry;
+            return !(o.getOwnerUUID().equals(p.getUUID()) || o.getOwner() instanceof Player w && !p.canHarmPlayer(w));
         }
         return true;
+    }
+
+    /** Someone the side of an ordinary blow may touch: villagers and peaceful beasts are left alone. */
+    private static boolean passant(Player p, Entity x) {
+        if (!victime(p, x) || x instanceof AbstractVillager) {
+            return false;
+        }
+        boolean angry = x instanceof Mob m && m.getTarget() == p || p.getLastHurtMob() == x;
+        return angry || !(x instanceof BehemoonCreature c && c.baseSpecies().behavior.has("guard") || x instanceof Animal && !(x instanceof Enemy));
     }
 
     /** Someone a gesture may choose by itself: a foe, not a passer-by. */
@@ -671,13 +706,13 @@ public final class Pouvoirs {
     static float force(Player p) {
         var in = p.getAttribute(Attributes.ATTACK_DAMAGE);
         if (in == null) {
-            return 1;
+            return Specialites.elan(p);
         }
         double sum = in.getBaseValue();
         for (AttributeModifier m : in.getModifiers(AttributeModifier.Operation.ADDITION)) {
             sum += m.getAmount();
         }
-        return sum <= 0 ? 1 : (float) Mth.clamp(in.getValue() / sum, 1.0, 5.0);
+        return Specialites.elan(p) * (sum <= 0 ? 1 : (float) Mth.clamp(in.getValue() / sum, 1.0, 5.0));
     }
 
     private static float tranchant(Player p, InteractionHand hand, LivingEntity e) {
@@ -690,12 +725,15 @@ public final class Pouvoirs {
         e.invulnerableTime = 0;
         balaie = true;
         boolean ok;
+        amount *= e instanceof Player ? 0.2F : 1;
+        float before = e.getHealth();
         try {
             ok = e.hurt(src, amount);
         } finally {
             balaie = false;
         }
         if (ok) {
+            Specialites.boire(p, src, before - Math.max(0, e.getHealth()));
             p.setLastHurtMob(e);
             if (push > 0) {
                 pousser(e, e.position().subtract(p.position()), lourd(e) ? push * 0.3 : push, 0.22);
@@ -734,17 +772,12 @@ public final class Pouvoirs {
         if (e.getEntity().level().isClientSide || e.getAmount() <= 0) {
             return;
         }
-        for (Lien l : LIENS) {
-            if (l.cible == e.getEntity()) {
-                l.tient[0] -= e.getAmount();
-            }
-        }
         if (!(e.getEntity() instanceof ServerPlayer p) || e.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
             return;
         }
         Acte a = ACTES.get(p.getUUID());
         Vec3 from = e.getSource().getSourcePosition();
-        if (a != null && a.geste == Geste.BOUCLIER && !rend && from != null && deFace(p, from, 60)) {
+        if (a != null && a.geste == Geste.BOUCLIER && !rend && from != null && deFace(p, from, 100)) {
             float k = Math.min(e.getAmount(), GARDE - a.pris);
             a.pris += k;
             e.setAmount(e.getAmount() - k);
@@ -761,38 +794,6 @@ public final class Pouvoirs {
         if (a != null && a.geste == Geste.RAYON) {
             e.setAmount(e.getAmount() * 0.85F); // (the fine sphere round the reader)
         }
-        Long veil = VOILE.get(p.getUUID());
-        if (veil != null && e.getSource().is(DamageTypeTags.WITCH_RESISTANT_TO)) {
-            VOILE.remove(p.getUUID());
-            if (veil >= p.level().getGameTime()) {
-                e.setAmount(e.getAmount() * 0.75F);
-                p.level().playSound(null, p.blockPosition(), or("creature.ysmera.bouclier", SoundEvents.SHIELD_BLOCK), SoundSource.PLAYERS, 0.8F, 1.4F);
-            }
-        }
-    }
-
-    /** After the armour: the two last suits turn a part of what is left, and the king's second life. */
-    @SubscribeEvent(priority = EventPriority.LOW)
-    public static void reste(LivingDamageEvent e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || e.getAmount() <= 0 || e.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
-            return;
-        }
-        boolean king = Heritages.complete(p, Tenue.KHAR_ZUUL);
-        if (!e.getSource().is(DamageTypeTags.BYPASSES_ARMOR)) {
-            if (king) {
-                e.setAmount(e.getAmount() * 0.88F);
-            } else if (Heritages.complete(p, Tenue.LEGION)) {
-                e.setAmount(e.getAmount() * 0.94F);
-            }
-        }
-        if (king && p.getHealth() - e.getAmount() < p.getMaxHealth() * 0.25F && attente(p, "vie") <= 0) {
-            noter(p, "vie", 1800);
-            e.setAmount(Math.max(0, e.getAmount() - 8));
-            p.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 120, 1, false, true, true));
-            p.displayClientMessage(Component.translatable("behemothmoon.heritage.vie").withStyle(ChatFormatting.DARK_RED), true);
-            p.level().playSound(null, p.blockPosition(), SoundEvents.WARDEN_HEARTBEAT, SoundSource.PLAYERS, 2.0F, 0.6F);
-            p.serverLevel().sendParticles(ParticleTypes.LAVA, p.getX(), p.getY(0.6), p.getZ(), 16, 0.3, 0.4, 0.3, 0);
-        }
     }
 
     /** The executioner's stance: nothing pushes him back; nor whoever stands behind the black heart's wall. */
@@ -804,22 +805,21 @@ public final class Pouvoirs {
         }
     }
 
-    /** What the black heart took, it gives back. */
+    /** The black heart beats once more, and gives back what it took (v2.38.0: it strikes even when it took nothing). */
     private static void rendre(ServerPlayer p, Acte a) {
-        if (a.pris <= 0) {
-            return;
-        }
-        float k = Math.min(RENDU, a.pris * 0.6F);
+        float k = Math.min(RENDU, COEUR + a.pris * 1.5F) * force(p);
+        p.heal(Math.min(20, a.pris * 0.25F));
         rend = true;
         try {
-            for (LivingEntity e : autour(p, p.position(), 4, x -> victime(p, x))) {
-                frapper(p, e, p.damageSources().indirectMagic(p, p), k, 0.8);
+            for (LivingEntity e : autour(p, p.position(), COEUR_LOIN, x -> victime(p, x))) {
+                frapper(p, e, p.damageSources().indirectMagic(p, p), k, 1.1);
             }
         } finally {
             rend = false;
         }
         montrer(p, RENVOI, a.main, List.of(), List.of(p.position()));
-        p.level().playSound(null, p.blockPosition(), SoundEvents.WARDEN_SONIC_BOOM, SoundSource.PLAYERS, 0.7F, 1.4F);
+        p.level().playSound(null, p.blockPosition(), SoundEvents.WARDEN_SONIC_BOOM, SoundSource.PLAYERS, 1.0F, 1.1F);
+        BMNetwork.shake(p.serverLevel(), p.position(), 18, 1.6F, 12);
     }
 
     /** The astrolabe's crescent: the first hostile shot from the front dies on it. */
@@ -864,26 +864,6 @@ public final class Pouvoirs {
         }
     }
 
-    private static void voile(ServerPlayer p) {
-        long now = p.level().getGameTime();
-        if (Heritages.complete(p, Tenue.YSMERA) && VOILE_REPOS.getOrDefault(p.getUUID(), 0L) <= now) {
-            VOILE.put(p.getUUID(), now + 100);
-            VOILE_REPOS.put(p.getUUID(), now + 240);
-        }
-    }
-
-    /** With Ars Nouveau, a spell cast raises Ysmera's veil too (its mana went down at once). */
-    private static void mana(ServerPlayer p) {
-        if (p.tickCount % 5 != 0 || !Heritages.complete(p, Tenue.YSMERA)) {
-            return;
-        }
-        double m = Heritages.Ars.mana(p);
-        Double old = m < 0 ? null : MANA.put(p.getUUID(), m);
-        if (old != null && old - m >= 8) {
-            voile(p);
-        }
-    }
-
     // ------------------------------------------------------------------ recharges, kept through a reconnection
 
     private static CompoundTag cahier(ServerPlayer p) {
@@ -904,6 +884,10 @@ public final class Pouvoirs {
     }
 
     static void recharger(ServerPlayer p, Geste g, int ticks) {
+        ticks = Math.round(ticks * Specialites.repos(p, g.objet));
+        if (ticks <= 0) {
+            return;
+        }
         noter(p, g.objet, ticks);
         p.getCooldowns().addCooldown(Heritages.objet(g.objet), ticks);
     }
@@ -952,8 +936,7 @@ public final class Pouvoirs {
         ACTES.remove(u);
         DEHORS.remove(u);
         BONDS.remove(u);
-        MANA.remove(u);
-        VOILE.remove(u);
+        Specialites.sort(u);
     }
 
     @SubscribeEvent
@@ -962,9 +945,6 @@ public final class Pouvoirs {
         LIENS.clear();
         DEHORS.clear();
         BONDS.clear();
-        MANA.clear();
-        VOILE.clear();
-        VOILE_REPOS.clear();
     }
 
     // ------------------------------------------------------------------ sounds and messages

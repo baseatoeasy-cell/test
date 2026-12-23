@@ -74,6 +74,7 @@ public final class BloodMagic {
         event.registerSpriteSet(ModParticles.ANNEAU_OR.get(), s -> (t, l, x, y, z, dx, dy, dz) -> new Ring(l, x, y, z, dx, dy, dz, s, 1.0F, 0.78F, 0.35F));
         event.registerSpriteSet(ModParticles.RAYON_SANG.get(), s -> (t, l, x, y, z, dx, dy, dz) -> new Beam(l, x, y, z, dx, dy, dz, s));
         event.registerSpriteSet(ModParticles.FLAMME_DRAKE.get(), s -> (t, l, x, y, z, dx, dy, dz) -> new Flame(l, x, y, z, dx, dy, dz, s));
+        event.registerSpriteSet(ModParticles.BRASIER.get(), s -> (t, l, x, y, z, dx, dy, dz) -> new Flammes.Brasier(l, x, y, z, dx, dy, dz, s));
         event.registerSpriteSet(ModParticles.BRAISE.get(), s -> glow(s, 1.0F, 0.55F, 0.15F, 0.08F, 22));
     }
 

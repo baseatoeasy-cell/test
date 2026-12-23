@@ -147,6 +147,15 @@ public abstract class Duel extends BehemoonCreature implements Veilleur {
     protected void phaseBegins(int phase) {
     }
 
+    /** Under a quarter of its life (v2.38.0). */
+    protected void presqueVaincu() {
+    }
+
+    /** Does this one accept the fight? (The Lord of the Legions chooses; the others always do.) */
+    protected boolean accepte(LivingEntity by) {
+        return true;
+    }
+
     protected double wakeRange() {
         return 9.0;
     }
@@ -618,7 +627,7 @@ public abstract class Duel extends BehemoonCreature implements Veilleur {
 
     /** The challenge. */
     public void challenge(LivingEntity by) {
-        if (level().isClientSide || !isAlive() || mode() == FIGHT || mode() == AFTER) {
+        if (level().isClientSide || !isAlive() || mode() == FIGHT || mode() == AFTER || !accepte(by)) {
             return;
         }
         boolean wasAsleep = mode() == ASLEEP;
@@ -902,6 +911,8 @@ public abstract class Duel extends BehemoonCreature implements Veilleur {
             voice.watch(t, t == null ? 0 : distanceTo(t));
             if (getHealth() < getMaxHealth() * 0.12F) {
                 voice.once("fin");
+            } else if (getHealth() < getMaxHealth() * 0.24F) {
+                presqueVaincu();
             }
         }
         if (cur != null) {

@@ -58,12 +58,37 @@ item("ysmera_grimoire", tp=pose("x", "z", (0, 3.2, 3.6), 0.62, ("x", -28)), fp=p
 item("korvath_horn", keep="z", tp=pose("y", "z", (0, 0.5, 0.8), 0.72, ("x", 8)), fp=pose("-z", "y", (0.4, 3.6, -2.0), 0.52, ("y", -24), ("x", 8)), tp_use=pose("y", "z", (0, 0, 1.0), 0.72, ("x", -84), grip=(-3, 1, 0)), fp_use=pose("-z", "y", (-5.6, 1.8, 2.0), 0.56, ("y", 10)), ground=pose("x", "y", (0, 4, 0), 0.5), fixed=pose("x", "y", (0, 0, 0), 0.75))
 # the astrolabe hangs from its ring
 item("thalven_astrolabe", tp=pose("-x", "z", (0, 1.2, 0.8), 0.62, grip=(0, 6.6, 0)), fp=pose("x", "y", (-0.4, 3.8, -1.5), 0.50, ("y", -10)), ground=pose("x", "y", (0, 4, 0), 0.5), fixed=pose("x", "y", (0, 0, 0), 0.9))
-# the bow: its arrows leave along the arm once it is raised
-item("khar_zuul_bow", keep="z", tp=pose("z", "y", (0, 0.4, 1.0), 0.74), fp=pose("z", "y", (0.6, 3.0, -4.0), 0.44, ("z", -12), ("y", -16), ("x", 8)), fp_use=pose("z", "y", (-4.6, 4.6, -5.5), 0.52, ("y", 3), ("z", -20)), ground=pose("x", "y", (0, 2, 0), 0.4), fixed=pose("x", "y", (0, 0, 0), 0.4))
+# the bow (v2.38.0): held and drawn as the game's own, with the game's own numbers (models/item/bow.json): ours lies on it as its picture does
+def jeu(r, t, k, left=False):
+    """The game's own transform of an item model (degrees, sixteenths), as it is applied to the given hand."""
+    x, y, z = r[0], -r[1] if left else r[1], -r[2] if left else r[2]
+    M = np.eye(4); M[:3, :3] = rot("x", x) @ rot("y", y) @ rot("z", z) * k; M[:3, 3] = np.array([-t[0] if left else t[0], t[1], t[2]]) / 16; return M
+
+
+def arc(k): return pose("x", "y", (-3.2, 3.2, 0), k, ("z", -45))
+
+
+item("khar_zuul_bow", keep="z", tp=jeu((-80, 260, -40), (-1, -2, 2.5), .9) @ arc(.70), fp=jeu((0, -90, 25), (1.13, 3.2, 1.13), .68) @ arc(.60), ground=pose("x", "y", (0, 2, 0), 0.4), fixed=pose("x", "y", (0, 0, 0), 0.4))
+T["khar_zuul_bow"]["tp_g"] = jeu((-80, -280, 40), (-1, -2, 2.5), .9, True) @ arc(.70); T["khar_zuul_bow"]["fp_g"] = jeu((0, 90, -25), (1.13, 3.2, 1.13), .68, True) @ arc(.60)
 # the heart floats before the hand
 item("khar_zuul_heart", tp=pose("-x", "z", (0, 4.2, 2.6), 0.55), fp=pose("x", "y", (-0.8, 4.2, -2.0), 0.44, ("y", -10)), ground=pose("x", "y", (0, 4, 0), 0.5), fixed=pose("x", "y", (0, 0, 0), 0.85))
 for n, k in (("thalven_geode", 0.46), ("korvath_ingot", 0.50), ("ysmera_sun", 0.40), ("legion_scale", 0.50), ("khar_zuul_meteor", 0.46)):
     item(n, tp=pose("-x", "z", (0, 2.6, 1.6), k, ("x", 10)), fp=pose("x", "y", (-0.6, 4.4, -1.6), k, ("y", 16)), ground=pose("x", "y", (0, 4, 0), k), fixed=pose("x", "y", (0, 0, 0), k * 1.7))
+
+
+# ------------------------------------------------------------------ carried on the body (v2.38.0, client/SurLeCorps): the body's own space, blocks, y down, the back at +z
+def dos(n, blade, face, t, s, grip):
+    """The model's y laid along blade, its z along face; its point grip at t (sixteenths)."""
+    y = np.array(blade, float); y /= np.linalg.norm(y); z = np.array(face, float); z -= y * (z @ y); z /= np.linalg.norm(z); R = np.stack([np.cross(y, z), y, z], 1)
+    M = np.eye(4); M[:3, :3] = R * s; M[:3, 3] = np.array(t, float) / 16 - R @ (np.array(grip, float) / 16) * s; T[n]["dos"] = M
+
+
+dos("legion_sword", (.60, .80, .02), (0, 0, 1), (-4.6, 0.6, 4.6), .74, (0, 5, 0))           # hilt over the right shoulder, the point by the left calf
+dos("korvath_hammer", (.62, -.78, 0), (0, 0, 1), (1.4, 4.6, 7.2), .62, (0, 12, 0))          # its head behind the left shoulder, the haft towards the right hip
+dos("khar_zuul_bow", (.45, -.89, 0), (0, 0, -1), (-0.6, 6.0, 5.4), .60, (0, 0, 0))           # across the back, the string outwards
+dos("thalven_claw", (.10, 1, .10), (-1, 0, 0), (-5.4, 11.5, 0.5), .62, (0, -3, 0))            # hung at the right hip
+for n, t in (("legion_dragon", (5.6, 12, 0.6)), ("ysmera_grimoire", (5.4, 11.5, 0.8)), ("korvath_horn", (5.6, 11, 1.4)), ("ysmera_bracelet", (-5.2, 11, 2.0)), ("khar_zuul_heart", (0, 9.5, 5.2)), ("thalven_astrolabe", (4.0, 11.5, 3.6))):
+    dos(n, (0, -1, 0), (0, 0, 1) if n in ("khar_zuul_heart", "thalven_astrolabe") else (1, 0, 0), t, .46, (0, 2, 0))
 
 
 def write():
@@ -87,7 +112,7 @@ PARTS = {"head": ((0, 0, 0), (-4, -8, -4), (4, 0, 4), (.78, .60, .48)), "body": 
          "right_leg": ((-1.9, 12, 0), (-2, 0, -2), (2, 12, 2), (.24, .24, .42)), "left_leg": ((1.9, 12, 0), (-2, 0, -2), (2, 12, 2), (.22, .22, .39))}
 
 
-def scene(right=None, leftn=None, use=False, suit=None, slots=("helmet", "chestplate", "leggings", "boots"), t=0.0, clip=None, arms=None):
+def scene(right=None, leftn=None, use=False, suit=None, slots=("helmet", "chestplate", "leggings", "boots"), t=0.0, clip=None, arms=None, worn=()):
     import icon
     from PIL import Image
     W = H(np.diag([1, -1, -1.0]), (0, 1.501, 0)) @ H(np.eye(3) / 16)  # model (sixteenths, y down, facing -z) -> blocks, y up, facing +z
@@ -103,6 +128,8 @@ def scene(right=None, leftn=None, use=False, suit=None, slots=("helmet", "chestp
             for b, e in d[s].items():
                 q = np.array(e["quads"]); v = q[:, :20].reshape(-1, 5); M = frame[e["part"]] @ H(t=e["pivot"]); I = np.array([[k * 4, k * 4 + 1, k * 4 + 2, k * 4, k * 4 + 2, k * 4 + 3] for k in range(len(q))]).reshape(-1, 3)
                 out.append(((np.c_[v[:, :3], np.ones(len(v))] @ M.T)[:, :3], v[:, 3:5], I, col, gl))
+    for n in worn:
+        m = icon.still(C + n + ".glb", None, 0); M = frame["body"] @ H(np.eye(3) * 16) @ T[n]["dos"]; out.append(((np.c_[m[0], np.ones(len(m[0]))] @ M.T)[:, :3],) + m[1:])
     for n, arm, side in ((right, "right_arm", 1), (leftn, "left_arm", -1)):
         if not n: continue
         k = "tp_use" if use and "tp_use" in T[n] else "tp"; k += "" if side > 0 else "_g"

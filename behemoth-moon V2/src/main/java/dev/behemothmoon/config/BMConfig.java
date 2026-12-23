@@ -23,6 +23,7 @@ public final class BMConfig {
     private static final Pattern HEX_COLOR = Pattern.compile("^#?[0-9a-fA-F]{6}$");
 
     public static final ForgeConfigSpec SPEC;
+    public static final ForgeConfigSpec.BooleanValue HERITAGE_AURAS;
 
     // ---------------- Behemoth Moon: frequency ----------------
     public static final ForgeConfigSpec.DoubleValue CHANCE;
@@ -391,6 +392,8 @@ public final class BMConfig {
         b.pop();
 
         b.push("visuals_and_sounds");
+        HERITAGE_AURAS = b.comment("The aura, the steps and the particles of a player who wears a boss's whole suit (Thalven, Korvath, Ysmera, the Lord of the Legions, Khar'Zuul). Read by each player's own game.")
+                .define("heritage_auras", true);
         MOON_COLOR = b.comment("[WORLD RESTART] Moon tint (hex).")
                 .define("moon_color", "d81b72", o -> o instanceof String s && HEX_COLOR.matcher(s).matches());
         SKY_LIGHT_COLOR = b.comment("[WORLD RESTART] Tint of the night light on the world (hex).")

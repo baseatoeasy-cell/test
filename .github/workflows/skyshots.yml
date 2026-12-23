@@ -80,12 +80,7 @@ jobs:
           python3 "$T/modrinth_get.py" geckolib "$G/mods" 4.8.4
           if [ "${{ inputs.epicfight }}" = "true" ]; then python3 "$T/modrinth_get.py" epic-fight "$G/mods" || true; fi
           if [ "${{ inputs.paliers }}" = "true" ]; then cp ci-extra/paliers-*.jar "$G/mods/"; fi
-          for m in ${{ inputs.extra }}; do
-            case "$m" in
-              cf:*) i="${m#cf:}"; curl -fsSL -o "$G/mods/cf-${i%%=*}.jar" "https://cursemaven.com/curse/maven/m-${i%%=*}/${i##*=}/m-${i%%=*}-${i##*=}.jar" || echo "cannot fetch $m";;
-              *) python3 "$T/modrinth_get.py" "${m%%=*}" "$G/mods" "$(echo "$m" | grep -o '=.*' | cut -c2-)" || true;;
-            esac
-          done
+          for m in ${{ inputs.extra }}; do python3 "$T/modrinth_get.py" "${m%%=*}" "$G/mods" "$(echo "$m" | grep -o '=.*' | cut -c2-)" || true; done
           if [ "${{ inputs.jei }}" = "true" ]; then python3 "$T/modrinth_get.py" jei "$G/mods" 15.2.0. || python3 "$T/modrinth_get.py" jei "$G/mods" || true; fi
           cat > "$G/options.txt" <<'OPT'
           version:3465
