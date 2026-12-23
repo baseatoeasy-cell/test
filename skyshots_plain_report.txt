@@ -1,0 +1,49 @@
+land vale: closest at 672, 100, 640, heart at 763, 100, 731 (reach 128)
+land vale at 763, 78, 731, camera at y=86
+land regolith: closest at 0, 100, 0, heart at 0, 100, 0 (reach 192)
+land regolith at 0, 100, 0, camera at y=69
+land wastes: closest at -832, 100, -768, heart at -923, 100, -859 (reach 128)
+land wastes at -923, 102, -859, camera at y=114
+land sea: closest at -896, 100, -672, heart at -1117, 100, -487 (reach 128)
+land sea at -1117, 63, -487, camera at y=69
+shaders in use: false, dome: color
+scarlet site -922 102 -858, cave BlockPos{x=-915, y=17, z=-854}, sea BlockPos{x=-921, y=63, z=-609}
+scarlet plan: 37 steps
+teleported to -921 103 -845 ok=true
+q235 advancements loaded: 181, recipes 501
+q237 riding Poste['entity.behemothmoon.poste_de_baliste'/574, l='ClientLevel', x=-921.50, y=102.00, z=-859.22]
+shot plain_scarlet_q237_baliste_ecran.png  sky=2.085 ms/frame over 123 frames  fps=9  land=scarlet_wastes  dome=color
+q237 button 0 pressed: kept by the ballista true
+q235 400 wound: husk -40.3 by player
+shot plain_scarlet_q237_baliste_tir_0.png  sky=1.746 ms/frame over 8 frames  fps=9  land=scarlet_wastes  dome=color
+q237 after it: arrows left 4, foe at 359.656 of 400
+q237 button 1 pressed: kept by the ballista true
+q235 469 wound: husk -40.3 by player
+shot plain_scarlet_q237_baliste_tir_1.png  sky=1.130 ms/frame over 39 frames  fps=11  land=scarlet_wastes  dome=color
+q237 after it: arrows left 3, foe at 319.312 of 400
+q235 535 wound: husk -40.3 by player
+q235 579 wound: husk -40.3 by player
+q235 625 wound: husk -40.3 by player
+q237 button held 130 ticks: arrows left 0
+shot plain_scarlet_q237_baliste_vide.png  sky=0.925 ms/frame over 143 frames  fps=20  land=scarlet_wastes  dome=color
+q235 719 wound: husk -340282346638528860000000000000000000000.0 by genericKill
+shot plain_scarlet_q237_deux_peuples.png  sky=0.806 ms/frame over 78 frames  fps=21  land=scarlet_wastes  dome=color
+shot plain_scarlet_q237_deux_peuples_dos.png  sky=0.895 ms/frame over 21 frames  fps=18  land=scarlet_wastes  dome=color
+q235 827 wound: villager -340282346638528860000000000000000000000.0 by genericKill
+q235 827 wound: villager -340282346638528860000000000000000000000.0 by genericKill
+q235 827 wound: villager -340282346638528860000000000000000000000.0 by genericKill
+q235 827 wound: villager -340282346638528860000000000000000000000.0 by genericKill
+q235 827 wound: villager -340282346638528860000000000000000000000.0 by genericKill
+q235 827 wound: villager -340282346638528860000000000000000000000.0 by genericKill
+q235 827 wound: villager -340282346638528860000000000000000000000.0 by genericKill
+q235 827 wound: villager -340282346638528860000000000000000000000.0 by genericKill
+q235 827 wound: villager -340282346638528860000000000000000000000.0 by genericKill
+q237 bridges over 2048 x 2048 around 662, 64, 630: 6728 chunks of Vale, 213 with a crossing, bridges before 12, now 4 (16 useful crossings drawn) [BlockPos{x=406, y=70, z=1119}, BlockPos{x=838, y=66, z=1283}, BlockPos{x=1190, y=67, z=1473}, BlockPos{x=1302, y=66, z=673}]; 3299 ms in all, 69.4 ms the longest question
+q237 chart: cap Cap[kind=7, to=BlockPos{x=-600, y=89, z=-997}, world=behemothmoon:behemoon], sanctuary BlockPos{x=-600, y=89, z=-1016}
+q237 160 blocks away: land there true, under it Block{behemothmoon:lunar_stone}
+q237 100 blocks away: under it Block{behemothmoon:veille_de_thalven}[facing=south,lit=true]
+shot plain_scarlet_q237_sanctuaire_escalier.png  sky=0.763 ms/frame over 1408 frames  fps=13  land=regolith_seas  dome=color
+q237 in the hall: 0 Thalven
+shot plain_scarlet_q237_sanctuaire_salle.png  sky=0.690 ms/frame over 117 frames  fps=29  land=regolith_seas  dome=color
+q235 done
+done
