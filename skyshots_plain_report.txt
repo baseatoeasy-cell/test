@@ -1,0 +1,127 @@
+land vale: closest at 672, 100, 640, heart at 763, 100, 731 (reach 128)
+land vale at 763, 78, 731, camera at y=86
+land regolith: closest at 0, 100, 0, heart at 0, 100, 0 (reach 192)
+land regolith at 0, 100, 0, camera at y=69
+land wastes: closest at -832, 100, -768, heart at -923, 100, -859 (reach 128)
+land wastes at -923, 102, -859, camera at y=114
+land sea: closest at -896, 100, -672, heart at -1117, 100, -487 (reach 128)
+land sea at -1117, 63, -487, camera at y=69
+shaders in use: false, dome: color
+scarlet site -922 102 -858, cave BlockPos{x=-915, y=17, z=-854}, sea BlockPos{x=-921, y=63, z=-609}
+scarlet plan: 141 steps
+teleported to -921 103 -845 ok=true
+q235 advancements loaded: 181, recipes 501
+q236 crescent born: 4
+shot plain_scarlet_q236_croissant_postes.png  sky=3.898 ms/frame over 91 frames  fps=5  land=scarlet_wastes  dome=color
+q235 338 wound: glow_squid -2.0 by axolotl
+q235 369 wound: glow_squid -2.0 by axolotl
+q236 crescent 0: outfit 2, trade CARTOGRAPHE, name "Crescent Cartographer", height 1.95, at -934, 102, -860, gesture none, activity work
+q236 crescent 1: outfit 3, trade INTENDANTE, name "Stewardess of the Isles", height 1.95, at -930, 102, -857, gesture none, activity work
+q236 crescent 2: outfit 1, trade null, name "Crescent Traveller", height 1.95, at -922, 102, -861, gesture none, activity idle
+q236 crescent 3: outfit 3, trade VOILIER, name "Crescent Sailmaker", height 1.95, at -924, 102, -861, gesture none, activity work
+q236 villager 0: saluer
+shot plain_scarlet_q236_croissant_0.png  sky=1.095 ms/frame over 477 frames  fps=20  land=scarlet_wastes  dome=color
+q236 villager 1: saluer
+shot plain_scarlet_q236_croissant_1.png  sky=1.173 ms/frame over 19 frames  fps=15  land=scarlet_wastes  dome=color
+q236 villager 2: saluer
+shot plain_scarlet_q236_croissant_2.png  sky=1.035 ms/frame over 22 frames  fps=16  land=scarlet_wastes  dome=color
+q236 villager 3: saluer
+shot plain_scarlet_q236_croissant_3.png  sky=0.896 ms/frame over 30 frames  fps=21  land=scarlet_wastes  dome=color
+shot plain_scarlet_q236_geste_saluer.png  sky=1.037 ms/frame over 32 frames  fps=18  land=scarlet_wastes  dome=color
+shot plain_scarlet_q236_geste_donner.png  sky=0.858 ms/frame over 29 frames  fps=17  land=scarlet_wastes  dome=color
+shot plain_scarlet_q236_geste_charger.png  sky=0.842 ms/frame over 31 frames  fps=19  land=scarlet_wastes  dome=color
+shot plain_scarlet_q236_geste_sangler.png  sky=0.888 ms/frame over 30 frames  fps=18  land=scarlet_wastes  dome=color
+shot plain_scarlet_q236_geste_tracer.png  sky=0.807 ms/frame over 29 frames  fps=17  land=scarlet_wastes  dome=color
+shot plain_scarlet_q236_geste_observer.png  sky=0.865 ms/frame over 41 frames  fps=29  land=scarlet_wastes  dome=color
+shot plain_scarlet_q236_geste_viser.png  sky=0.791 ms/frame over 46 frames  fps=26  land=scarlet_wastes  dome=color
+shot plain_scarlet_q236_geste_suspendre.png  sky=0.848 ms/frame over 33 frames  fps=19  land=scarlet_wastes  dome=color
+shot plain_scarlet_q236_geste_mijoter.png  sky=0.818 ms/frame over 27 frames  fps=15  land=scarlet_wastes  dome=color
+shot plain_scarlet_q236_geste_servir.png  sky=0.936 ms/frame over 29 frames  fps=17  land=scarlet_wastes  dome=color
+shot plain_scarlet_q236_geste_coudre.png  sky=0.897 ms/frame over 37 frames  fps=21  land=scarlet_wastes  dome=color
+shot plain_scarlet_q236_geste_hisser.png  sky=0.888 ms/frame over 31 frames  fps=17  land=scarlet_wastes  dome=color
+shot plain_scarlet_q236_geste_guider.png  sky=0.949 ms/frame over 27 frames  fps=16  land=scarlet_wastes  dome=color
+q236 counter cartographe: CONSUME, offers 2, level 1
+q236 screen cartographe tab 0: ComptoirEscale, note ""I can show you the channel."", grand false, []
+shot plain_scarlet_q236_comptoir_cartographe_0.png  sky=0.903 ms/frame over 49 frames  fps=12  land=scarlet_wastes  dome=color
+q236 screen cartographe tab 1: ComptoirEscale, note ""I can show you the channel."", grand false, [val+, ecarlate+, regolithe+, pont+, sanctuaire-, ici+]
+shot plain_scarlet_q236_comptoir_cartographe_1.png  sky=0.832 ms/frame over 12 frames  fps=12  land=scarlet_wastes  dome=color
+q236 screen cartographe tab 2: ComptoirEscale, note ""I can show you the channel."", grand false, [atlas-]
+shot plain_scarlet_q236_comptoir_cartographe_2.png  sky=1.016 ms/frame over 13 frames  fps=12  land=scarlet_wastes  dome=color
+q236 pressed val: Follow the arrow, above your health., cap Cap[kind=3, to=BlockPos{x=650, y=64, z=721}, world=behemothmoon:behemoon]
+shot plain_scarlet_q236_comptoir_cartographe_fait.png  sky=0.927 ms/frame over 31 frames  fps=12  land=scarlet_wastes  dome=color
+q236 counter intendante: CONSUME, offers 2, level 1
+q236 screen intendante tab 0: ComptoirEscale, note ""The goby is fresh from this morning."", grand false, []
+shot plain_scarlet_q236_comptoir_intendante_0.png  sky=0.896 ms/frame over 62 frames  fps=14  land=scarlet_wastes  dome=color
+q236 screen intendante tab 1: ComptoirEscale, note ""The goby is fresh from this morning."", grand false, [pain_des_embruns+, gobie_des_greves_cuit+, compote_de_prunelles+, ration_des_iles+]
+shot plain_scarlet_q236_comptoir_intendante_1.png  sky=0.870 ms/frame over 14 frames  fps=14  land=scarlet_wastes  dome=color
+q236 screen intendante tab 2: ComptoirEscale, note ""The goby is fresh from this morning."", grand false, [reserver-]
+shot plain_scarlet_q236_comptoir_intendante_2.png  sky=0.841 ms/frame over 12 frames  fps=13  land=scarlet_wastes  dome=color
+q236 pressed pain_des_embruns: "There. Eat while it is hot.", cap Cap[kind=3, to=BlockPos{x=650, y=64, z=721}, world=behemothmoon:behemoon]
+shot plain_scarlet_q236_comptoir_intendante_fait.png  sky=0.934 ms/frame over 32 frames  fps=14  land=scarlet_wastes  dome=color
+q236 counter voilier: CONSUME, offers 2, level 1
+q236 screen voilier tab 0: ComptoirEscale, note ""A seam holds, or it drowns you."", grand false, []
+shot plain_scarlet_q236_comptoir_voilier_0.png  sky=0.925 ms/frame over 58 frames  fps=13  land=scarlet_wastes  dome=color
+q236 screen voilier tab 1: ComptoirEscale, note ""A seam holds, or it drowns you."", grand false, [greer-, radoub-, amarre-]
+shot plain_scarlet_q236_comptoir_voilier_1.png  sky=0.903 ms/frame over 12 frames  fps=12  land=scarlet_wastes  dome=color
+q236 screen voilier tab 2: ComptoirEscale, note ""A seam holds, or it drowns you."", grand false, [remorquer-]
+shot plain_scarlet_q236_comptoir_voilier_2.png  sky=0.959 ms/frame over 12 frames  fps=12  land=scarlet_wastes  dome=color
+q236 grand masters: true true true
+shot plain_scarlet_q236_ballot.png  sky=0.857 ms/frame over 56 frames  fps=30  land=scarlet_wastes  dome=color
+q236 counter maitre_cartographe: CONSUME, offers 10, level 5
+q236 screen maitre_cartographe tab 0: ComptoirEscale, note ""I can show you the channel."", grand true, []
+shot plain_scarlet_q236_comptoir_maitre_cartographe_0.png  sky=0.884 ms/frame over 72 frames  fps=16  land=scarlet_wastes  dome=color
+q236 screen maitre_cartographe tab 2: ComptoirEscale, note ""I can show you the channel."", grand true, [atlas+]
+shot plain_scarlet_q236_comptoir_maitre_cartographe_2.png  sky=0.951 ms/frame over 17 frames  fps=16  land=scarlet_wastes  dome=color
+q236 pressed atlas: It is up to date. Keep it dry., cap Cap[kind=3, to=BlockPos{x=650, y=64, z=721}, world=behemothmoon:behemoon]
+shot plain_scarlet_q236_comptoir_maitre_cartographe_fait.png  sky=0.916 ms/frame over 36 frames  fps=17  land=scarlet_wastes  dome=color
+q236 counter maitre_intendante: CONSUME, offers 10, level 5
+q236 screen maitre_intendante tab 0: ComptoirEscale, note ""The goby is fresh from this morning."", grand true, []
+shot plain_scarlet_q236_comptoir_maitre_intendante_0.png  sky=0.887 ms/frame over 88 frames  fps=18  land=scarlet_wastes  dome=color
+q236 screen maitre_intendante tab 2: ComptoirEscale, note ""The goby is fresh from this morning."", grand true, [reserver+]
+shot plain_scarlet_q236_comptoir_maitre_intendante_2.png  sky=0.881 ms/frame over 19 frames  fps=19  land=scarlet_wastes  dome=color
+q236 pressed reserver: Noted. Come back in 1 d 21 h., cap Cap[kind=3, to=BlockPos{x=650, y=64, z=721}, world=behemothmoon:behemoon]
+shot plain_scarlet_q236_comptoir_maitre_intendante_fait.png  sky=0.897 ms/frame over 46 frames  fps=19  land=scarlet_wastes  dome=color
+q236 counter maitre_voilier: CONSUME, offers 10, level 5
+q236 screen maitre_voilier tab 0: ComptoirEscale, note ""Show me your hull before your purse."", grand true, []
+shot plain_scarlet_q236_comptoir_maitre_voilier_0.png  sky=0.904 ms/frame over 67 frames  fps=13  land=scarlet_wastes  dome=color
+q236 screen maitre_voilier tab 2: ComptoirEscale, note ""Show me your hull before your purse."", grand true, [remorquer-]
+shot plain_scarlet_q236_comptoir_maitre_voilier_2.png  sky=0.958 ms/frame over 13 frames  fps=13  land=scarlet_wastes  dome=color
+q236 inventory: [1 filled_map, 1 ember_bloom]
+shot plain_scarlet_q236_carte_en_main.png  sky=0.932 ms/frame over 82 frames  fps=18  land=scarlet_wastes  dome=color
+q236 chart COTIERE: hand 1 carte_cotiere null
+shot plain_scarlet_q236_carte_cotiere.png  sky=0.858 ms/frame over 161 frames  fps=20  land=scarlet_wastes  dome=color
+q236 chart FONDS: hand 1 carte_des_fonds null
+shot plain_scarlet_q236_carte_fonds.png  sky=0.870 ms/frame over 160 frames  fps=18  land=scarlet_wastes  dome=color
+q236 chart COURANTS: hand 1 carte_des_courants null
+shot plain_scarlet_q236_carte_courants.png  sky=0.856 ms/frame over 164 frames  fps=18  land=scarlet_wastes  dome=color
+q236 chart RUINES: hand 1 carte_des_ruines null
+shot plain_scarlet_q236_carte_ruines.png  sky=0.836 ms/frame over 167 frames  fps=20  land=scarlet_wastes  dome=color
+q236 chart ESCALES: hand 1 carte_des_escales null
+shot plain_scarlet_q236_carte_escales.png  sky=0.871 ms/frame over 166 frames  fps=20  land=scarlet_wastes  dome=color
+q236 boat summoned: 1
+q236 counter voilier_barque: CONSUME, offers 10, level 5
+q236 screen voilier_barque tab 1: ComptoirEscale, note ""The wind does not bargain. I do."", grand true, [greer-, radoub+, amarre+]
+shot plain_scarlet_q236_comptoir_voilier_barque_1.png  sky=0.867 ms/frame over 95 frames  fps=13  land=scarlet_wastes  dome=color
+q236 pressed radoub: The hull is mended., cap Cap[kind=7, to=BlockPos{x=-600, y=89, z=-997}, world=behemothmoon:behemoon]
+shot plain_scarlet_q236_comptoir_voilier_barque_fait.png  sky=0.915 ms/frame over 33 frames  fps=14  land=scarlet_wastes  dome=color
+q236 counter voilier_amarre: CONSUME, offers 10, level 5
+q236 screen voilier_amarre tab 1: ComptoirEscale, note ""A seam holds, or it drowns you."", grand true, [greer-, radoub-, amarre+]
+shot plain_scarlet_q236_comptoir_voilier_amarre_1.png  sky=0.880 ms/frame over 78 frames  fps=18  land=scarlet_wastes  dome=color
+q236 pressed amarre: "A seam holds, or it drowns you.", cap Cap[kind=7, to=BlockPos{x=-600, y=89, z=-997}, world=behemothmoon:behemoon]
+shot plain_scarlet_q236_comptoir_voilier_amarre_fait.png  sky=0.874 ms/frame over 43 frames  fps=19  land=scarlet_wastes  dome=color
+q236 child: outfit 2, height 0.975
+shot plain_scarlet_q236_croissant_enfant.png  sky=0.888 ms/frame over 45 frames  fps=24  land=scarlet_wastes  dome=color
+q236 night 0: sleeping true, at -930, 102, -853, bed -930, 102, -853, gesture none, activity rest, going nowhere
+q236 night 1: sleeping true, at -924, 102, -853, bed -924, 102, -853, gesture none, activity rest, going nowhere
+q236 night 2: sleeping true, at -927, 102, -853, bed -927, 102, -853, gesture none, activity rest, going nowhere
+q236 night 3: sleeping true, at -918, 102, -853, bed -918, 102, -853, gesture none, activity rest, going nowhere
+q236 night 4: sleeping true, at -921, 102, -853, bed -921, 102, -853, gesture none, activity rest, going nowhere
+shot plain_scarlet_q236_croissant_nuit.png  sky=1.381 ms/frame over 1071 frames  fps=17  land=scarlet_wastes  dome=color
+q235 4357 wound: villager -340282346638528860000000000000000000000.0 by genericKill
+q235 4357 wound: iron_golem -340282346638528860000000000000000000000.0 by genericKill
+q235 4357 wound: villager -340282346638528860000000000000000000000.0 by genericKill
+q235 4357 wound: villager -340282346638528860000000000000000000000.0 by genericKill
+q235 4357 wound: villager -340282346638528860000000000000000000000.0 by genericKill
+q235 4357 wound: villager -340282346638528860000000000000000000000.0 by genericKill
+q235 done
+done
