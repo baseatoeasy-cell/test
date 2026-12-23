@@ -43,21 +43,56 @@ public final class AdieuFx {
 
     public static void dessiner(KharZuul k, PoseStack ps, MultiBufferSource buffers, float partial) {
         float t = (float) k.adieuDepuis(partial);
-        // from the ball above him to the door behind him
+        float horloge = (k.tickCount + partial) / 20.0F;
+        if (t < FERME) {
+            KharZuulFx.filantes(k, ps, buffers, partial, horloge, 5.6F);
+        }
+        // from the ball above him, that trembles and shrinks, to the door behind him
         float va = doux((t - OUVRE) / 1.05F), ouvre = doux((t - OUVRE - 0.75F) / 1.0F), fermeL = 1 - doux((t - FERME) / 0.62F), fermeH = 1 - doux((t - FERME - 0.38F) / 0.5F);
         if (t > FERME + 0.95F) {
             eclat(k, ps, buffers, partial, t - FERME - 0.85F);
             return;
         }
-        float tremble = t < OUVRE ? 1 + 0.05F * Mth.sin(t * 23) * Math.min(1, t) - 0.30F * doux(t / 5.5F) : 0.70F, boule = 5.2F * tremble;
-        Vec3 haut = new Vec3(0, k.trouHaut(partial), 0), porte = k.porte().subtract(k.getPosition(partial)).add(0, Y, 0);
+        float boule = k.trouVue() * (1 + 0.05F * Mth.sin(t * 23) * Mth.clamp(t, 0, 1));
+        Vec3 haut = new Vec3(0, k.trouHaut(partial) + 0.25 * Mth.sin(horloge * 0.9F) * (1 - va), 0), porte = k.porte().subtract(k.getPosition(partial)).add(0, Y, 0);
         Vec3 c = haut.lerp(porte, va).add(0, 5.0 * Mth.sin(Mth.PI * va), 0);
+        float reste = 1 - doux((t - OUVRE - 0.2F) / 1.2F);
+        if (reste > 0.01F) {
+            ps.pushPose();
+            ps.translate(c.x, c.y, c.z);
+            KharZuulFx.trou(ps, buffers, horloge, boule * (1 - 0.35F * va), reste, t < OUVRE);
+            ps.popPose();
+        }
+        if (t < OUVRE + 1.7F) {
+            // it loses hold of itself
+            float force = Mth.clamp((t - 0.6F) / 3, 0, 1);
+            for (int i = 0; i < 1 + (int) (3 * force); i++) {
+                int g = (int) (t * 13) * 7 + i;
+                if (KharZuulFx.alea(g, 51) < 0.35F + 0.4F * force) {
+                    Vec3 d = au(g, 52), f = au(g, 55);
+                    foudre(k, ps, buffers, partial, c.add(d.scale(boule)), c.add(d.scale(boule * 1.6)).add(f.scale(boule * 1.7)), g, 0.09F);
+                }
+            }
+        }
+        if (t < OUVRE) {
+            return;
+        }
         float a = Mth.lerp(ouvre, boule * (1 - 0.35F * va), L) * Math.max(0.012F, fermeL), b = Mth.lerp(ouvre, boule * (1 - 0.35F * va), H) * Math.max(0.012F, fermeH), ep = Mth.lerp(doux((t - OUVRE - 0.5F) / 0.9F), boule, 0.05F);
+        if (ouvre > 0.9F && fermeL > 0.5F) {
+            Vec3 f = Vec3.directionFromRotation(0, k.yBodyRot), x = new Vec3(f.z, 0, -f.x);
+            for (int i = 0; i < 2; i++) {
+                int g = (int) (t * 10) * 5 + i;
+                if (KharZuulFx.alea(g, 61) < 0.40F) {
+                    float an = 6.2832F * KharZuulFx.alea(g, 62), m = 1.3F + 0.5F * KharZuulFx.alea(g, 63);
+                    Vec3 de = c.add(x.scale(Math.cos(an) * L)).add(0, Math.sin(an) * H, 0);
+                    foudre(k, ps, buffers, partial, de, c.add(x.scale(Math.cos(an) * L * m)).add(0, Math.max(-Y + 0.2, Math.sin(an) * H * m), 0).add(f.scale(4 * KharZuulFx.alea(g, 64))), g, 0.08F);
+                }
+            }
+        }
         ps.pushPose();
         ps.translate(c.x, c.y, c.z);
         ps.mulPose(Axis.YP.rotationDegrees(-k.yBodyRot));
         noir(ps, buffers, a, b, Math.min(ep, Math.max(a, 0.05F)));
-        VertexConsumer vif = buffers.getBuffer(RenderType.energySwirl(PLAIN, 0, 0));
         float bat = 0.85F + 0.15F * Mth.sin(t * 5.2F) + 0.35F * Mth.clamp(1 - Math.abs(t - OUVRE - 1.7F) / 0.35F, 0, 1);
         // the rim, on both sides
         for (float z : new float[]{0.10F + ep, -0.10F - ep}) {
@@ -67,6 +102,7 @@ public final class AdieuFx {
             ps.pushPose();
             ps.translate(0, 0, ouvre > 0.98F ? Math.copySign(0.12F, z) : z);
             ps.scale(a, b, 1);
+            VertexConsumer vif = buffers.getBuffer(RenderType.energySwirl(PLAIN, 0, 0)); // (asked for again each time: another texture closes the batch)
             KharZuulFx.anneau(ps, vif, 0.975F, 1.035F, 0, 1.0F * bat, 0.62F * bat, 0.36F * bat, false);
             KharZuulFx.anneau(ps, vif, 1.035F, 1.13F, 0, 0.85F * bat * ouvre, 0.13F * bat * ouvre, 0.07F * bat * ouvre, false);
             // what turns inside, dark red, slower towards the middle
@@ -79,20 +115,11 @@ public final class AdieuFx {
             spirale(ps, d, 1.02F, 1.46F, 0.95F * ouvre, 0.30F * ouvre, 0.20F * ouvre, t * 0.07F);
             ps.popPose();
         }
-        if (ouvre < 0.98F) {
-            // while it is still a ball, its ring of light faces whoever looks
-            ps.pushPose();
-            ps.mulPose(Axis.YP.rotationDegrees(k.yBodyRot));
-            ps.mulPose(Minecraft.getInstance().getEntityRenderDispatcher().cameraOrientation());
-            float r = Math.max(a, b), l = 1 - ouvre;
-            KharZuulFx.anneau(ps, vif, r, r * 1.07F, 0, l, 0.70F * l, 0.42F * l, false);
-            KharZuulFx.anneau(ps, vif, r * 1.07F, r * 1.30F, 0, 0.60F * l, 0.14F * l, 0.06F * l, false);
-            ps.popPose();
-        }
         ps.popPose();
         // the light it draws from everything around
         if (ouvre > 0.3F && fermeL > 0.05F) {
             Vec3 f = Vec3.directionFromRotation(0, k.yBodyRot), x = new Vec3(f.z, 0, -f.x), vue = KharZuulFx.oeil(k, partial);
+            VertexConsumer vif = buffers.getBuffer(RenderType.energySwirl(PLAIN, 0, 0));
             for (int i = 0; i < 40; i++) {
                 float per = 1.1F + 1.3F * KharZuulFx.alea(i, 41), v = t / per + KharZuulFx.alea(i, 42);
                 int tour = (int) v;
@@ -103,6 +130,21 @@ public final class AdieuFx {
                     KharZuulFx.trait(ps, vif, q, p, vue, 0.06F, 1.0F * e, 0.30F * e, 0.14F * e);
                 }
             }
+        }
+    }
+
+    private static Vec3 au(int g, int graine) {
+        return new Vec3(KharZuulFx.alea(g, graine) - 0.5, KharZuulFx.alea(g, graine + 1) - 0.5, KharZuulFx.alea(g, graine + 2) - 0.5).add(1.0e-4, 0, 0).normalize();
+    }
+
+    private static void foudre(KharZuul k, PoseStack ps, MultiBufferSource buffers, float partial, Vec3 de, Vec3 a, int graine, float large) {
+        VertexConsumer vif = buffers.getBuffer(RenderType.energySwirl(PLAIN, 0, 0));
+        Vec3 vue = KharZuulFx.oeil(k, partial), p = de;
+        double l = a.subtract(de).length() * 0.16;
+        for (int i = 1; i <= 7; i++) {
+            Vec3 q = de.lerp(a, i / 7.0).add(i == 7 ? Vec3.ZERO : au(graine * 11 + i, 71).scale(l));
+            KharZuulFx.trait(ps, vif, p, q, vue, large * (1.2F - 0.1F * i), 1.0F, 0.55F, 0.42F);
+            p = q;
         }
     }
 

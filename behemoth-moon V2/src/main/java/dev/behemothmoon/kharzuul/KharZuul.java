@@ -2518,9 +2518,9 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
 
     public static final String ADIEU = PRE + "adieu";
     /** The door behind him: how far, when it opens, when it closes (seconds of the clip); his words: when, how long. */
-    public static final double PORTE = 12.0, OUVRE = 6.3, FERME = 29.0;
-    public static final double[][] MOTS = {{2.3, 3.2}, {8.3, 3.0}, {11.7, 3.7}, {22.3, 3.2}};
-    private static final double[] PAS = {6.65, 7.45, 16.22, 16.84, 17.62, 18.36, 19.32, 20.20, 21.18, 26.36, 27.36, 28.24};
+    public static final double PORTE = 12.0, OUVRE = 6.3, FERME = 31.0;
+    public static final double[][] MOTS = {{2.3, 3.2}, {8.3, 3.0}, {11.7, 3.7}, {23.1, 3.2}};
+    private static final double[] PAS = {6.65, 7.45, 16.22, 16.84, 17.62, 18.36, 19.32, 20.20, 21.18, 21.81, 22.45, 23.09, 27.00, 27.71, 28.66, 29.54, 30.48};
 
     public boolean adieu() {
         return variant() == 2 && clip().equals(ADIEU);
@@ -2575,6 +2575,7 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         action = null;
         scene = "";
         entityData.set(AURA, 0);
+        entityData.set(TROU, 36);
         entityData.set(RYTHME, 1.0F);
         entityData.set(VISEE, ici.toVector3f());
         setPos(ici.x, ici.y, ici.z);
@@ -2616,7 +2617,7 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
             son("poing", g, 0.75F);
             Effets.eclats(w, Effets.auSol(w, g), 1.6);
         }
-        for (double b = 1.6; b < 25; b += 1.35) {
+        for (double b = 1.6; b < 27; b += 1.35) {
             if (passe(av, t, b)) {
                 son("coeur", q.add(0, 9, 0), 0.7F);
             }

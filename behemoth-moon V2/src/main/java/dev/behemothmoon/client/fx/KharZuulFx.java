@@ -134,11 +134,17 @@ public final class KharZuulFx {
         filantes(k, ps, buffers, partial, t, r);
         ps.pushPose();
         ps.translate(0.0, k.trouHaut(partial) + 0.25 * Mth.sin(t * 0.9F), 0.0);
+        trou(ps, buffers, t, r, 1.0F, true);
+        ps.popPose();
+    }
+
+    /** The hole itself, around the origin: its ball, its ring of light, what falls into it. l: how bright. */
+    static void trou(PoseStack ps, MultiBufferSource buffers, float t, float r, float l, boolean boule) {
         // the black ball
         Matrix4f m = ps.last().pose();
         Matrix3f n = ps.last().normal();
         VertexConsumer out = buffers.getBuffer(RenderType.entityCutoutNoCull(PLAIN));
-        for (int i = 0; i < 12; i++) {
+        for (int i = 0; boule && i < 12; i++) {
             for (int j = 0; j < 24; j++) {
                 for (int c = 0; c < 4; c++) {
                     double a = Math.PI * (i + (c == 1 || c == 2 ? 1 : 0)) / 12 - Math.PI / 2, b = 2 * Math.PI * (j + (c >= 2 ? 1 : 0)) / 24;
@@ -149,17 +155,16 @@ public final class KharZuulFx {
         // the ring of light, always facing whoever looks
         ps.pushPose();
         ps.mulPose(Minecraft.getInstance().getEntityRenderDispatcher().cameraOrientation());
-        anneau(ps, buffers.getBuffer(RenderType.energySwirl(PLAIN, 0, 0)), r * 1.0F, r * 1.07F, 0, 1.0F, 0.86F, 0.55F, false);
-        anneau(ps, buffers.getBuffer(RenderType.energySwirl(PLAIN, 0, 0)), r * 1.07F, r * 1.22F, 0, 0.55F, 0.20F, 0.06F, false);
+        anneau(ps, buffers.getBuffer(RenderType.energySwirl(PLAIN, 0, 0)), r * 1.0F, r * 1.07F, 0, l, 0.86F * l, 0.55F * l, false);
+        anneau(ps, buffers.getBuffer(RenderType.energySwirl(PLAIN, 0, 0)), r * 1.07F, r * 1.22F, 0, 0.55F * l, 0.20F * l, 0.06F * l, false);
         ps.popPose();
         // what falls into it
         ps.mulPose(Axis.XP.rotationDegrees(9));
         ps.mulPose(Axis.ZP.rotationDegrees(5));
         for (int c = 0; c < 2; c++) {
             VertexConsumer d = buffers.getBuffer(RenderType.energySwirl(DISQUE, 0, (t * (0.11F + 0.05F * c)) % 1.0F));
-            anneau(ps, d, r * (1.12F + 0.25F * c), r * (2.9F + 0.7F * c), 0.05F * c, 1.0F, 0.95F, 0.9F, true);
+            anneau(ps, d, r * (1.12F + 0.25F * c), r * (2.9F + 0.7F * c), 0.05F * c, l, 0.95F * l, 0.9F * l, true);
         }
-        ps.popPose();
     }
 
     // ------------------------------------------------------------------ the call of the wyverns, the falling stars
@@ -218,7 +223,7 @@ public final class KharZuulFx {
     }
 
     /** The sky of the Primordial falls: some stars come out of the hole, the others rain on one same slant. More with each phase. */
-    private static void filantes(KharZuul k, PoseStack ps, MultiBufferSource buffers, float partial, float t, float r) {
+    static void filantes(KharZuul k, PoseStack ps, MultiBufferSource buffers, float partial, float t, float r) {
         Vec3 vue = oeil(k, partial);
         VertexConsumer out = buffers.getBuffer(RenderType.energySwirl(PLAIN, 0, 0));
         int n = (int) Mth.clamp((r - 4.0F) * 26.0F, 0, 84);
@@ -281,6 +286,6 @@ public final class KharZuulFx {
     }
 
     static void sommet(VertexConsumer out, Matrix4f m, Matrix3f n, float x, float y, float z, float r, float g, float b, float u, float v) {
-        out.vertex(m, x, y, z).color(r, g, b, 1.0F).uv(u, v).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(LightTexture.FULL_BRIGHT).normal(n, 0, 1, 0).endVertex();
+        out.vertex(m, x, y, z).color(Math.min(r, 1.0F), Math.min(g, 1.0F), Math.min(b, 1.0F), 1.0F).uv(u, v).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(LightTexture.FULL_BRIGHT).normal(n, 0, 1, 0).endVertex();
     }
 }
