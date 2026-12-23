@@ -1,0 +1,32 @@
+"Render thread" #1 prio=5 os_prio=0 cpu=97388.80ms elapsed=476.66s tid=0x00007fd4dc02db60 nid=0x12ab runnable  [0x00007fd4e25fd000]
+   java.lang.Thread.State: RUNNABLE
+	at org.lwjgl.opengl.GL45C.glGenerateTextureMipmap(org.lwjgl.opengl@3.3.1+7/Native Method)
+	at org.lwjgl.opengl.ARBDirectStateAccess.glGenerateTextureMipmap(org.lwjgl.opengl@3.3.1+7/ARBDirectStateAccess.java:2318)
+	at net.irisshaders.iris.gl.IrisRenderSystem$DSAARB.generateMipmaps(oculus@1.8.0/IrisRenderSystem.java:497)
+	at net.irisshaders.iris.gl.IrisRenderSystem.generateMipmaps(oculus@1.8.0/IrisRenderSystem.java:76)
+	at net.irisshaders.iris.pipeline.CompositeRenderer.setupMipmapping(oculus@1.8.0/CompositeRenderer.java:193)
+	at net.irisshaders.iris.pipeline.CompositeRenderer.renderAll(oculus@1.8.0/CompositeRenderer.java:259)
+	at net.irisshaders.iris.pipeline.IrisRenderingPipeline.finalizeLevelRendering(oculus@1.8.0/IrisRenderingPipeline.java:1075)
+	at net.minecraft.client.renderer.LevelRenderer.handler$zfj000$iris$endLevelRender(minecraft@1.20.1/LevelRenderer.java:6182)
+	at net.minecraft.client.renderer.LevelRenderer.m_109599_(minecraft@1.20.1/LevelRenderer.java:1427)
+	at net.minecraft.client.renderer.GameRenderer.m_109089_(minecraft@1.20.1/GameRenderer.java:1126)
+	at net.minecraft.client.renderer.GameRenderer.m_109093_(minecraft@1.20.1/GameRenderer.java:909)
+	at net.minecraft.client.Minecraft.m_91383_(minecraft@1.20.1/Minecraft.java:1146)
+	at net.minecraft.client.Minecraft.m_91374_(minecraft@1.20.1/Minecraft.java:718)
+--
+"Server thread" #49 prio=5 os_prio=0 cpu=50396.50ms elapsed=449.88s tid=0x00007fd369a9c090 nid=0x130d runnable  [0x00007fd3e35fe000]
+   java.lang.Thread.State: RUNNABLE
+	at java.lang.Thread.yield(java.base@17.0.21.1/Native Method)
+	at net.minecraft.util.thread.BlockableEventLoop.m_5667_(minecraft@1.20.1/BlockableEventLoop.java:150)
+	at net.minecraft.util.thread.BlockableEventLoop.m_18701_(minecraft@1.20.1/BlockableEventLoop.java:141)
+	at dev.behemothmoon.client.CinemaFilm.onServerTick(behemothmoon@2.39.0/CinemaFilm.java:279)
+	at dev.behemothmoon.client.__CinemaFilm_onServerTick_ServerTickEvent.invoke(behemothmoon@2.39.0/.dynamic)
+	at net.minecraftforge.eventbus.ASMEventHandler.invoke(net.minecraftforge.eventbus/ASMEventHandler.java:73)
+	at net.minecraftforge.eventbus.EventBus$$Lambda$4953/0x00007fd45cc6b648.invoke(net.minecraftforge.eventbus/Unknown Source)
+	at net.minecraftforge.eventbus.EventBus.post(net.minecraftforge.eventbus/EventBus.java:315)
+	at net.minecraftforge.eventbus.EventBus.post(net.minecraftforge.eventbus/EventBus.java:296)
+	at net.minecraftforge.event.ForgeEventFactory.onPreServerTick(forge@47.4.0/ForgeEventFactory.java:970)
+	at net.minecraft.server.MinecraftServer.m_5705_(minecraft@1.20.1/MinecraftServer.java:812)
+	at net.minecraft.client.server.IntegratedServer.m_5705_(minecraft@1.20.1/IntegratedServer.java:89)
+	at net.minecraft.server.MinecraftServer.m_130011_(minecraft@1.20.1/MinecraftServer.java:661)
+ 21:27:08 up 18 min,  0 user,  load average: 5.68, 5.07, 2.68
