@@ -619,23 +619,7 @@ public final class HeritageClient {
                 p = q;
             }
         }
-        if (reach > 0.95) {
-            double wide = Math.max(0.45, b.getBbWidth() * 0.75), close = 1 + 0.8 * (1 - doux(4, 9, t));
-            for (int j = 0; j < 2; j++) {
-                Vec3 o = b.getPosition(partial).add(0, b.getBbHeight() * (0.38 + 0.28 * j), 0);
-                double an = now * (j == 0 ? 0.06 : -0.05);
-                Vec3 x = new Vec3(Math.cos(an), 0.16, Math.sin(an)), z = new Vec3(-Math.sin(an), 0.08, Math.cos(an));
-                Vec3 p = null;
-                for (int i = 0; i <= 22; i++) {
-                    double c = i * Math.PI * 2 / 22;
-                    Vec3 q = o.add(x.scale(Math.cos(c) * wide * close)).add(z.scale(Math.sin(c) * wide * close));
-                    if (p != null) {
-                        maillon(g, p, q, i % 2 == 0, k);
-                    }
-                    p = q;
-                }
-            }
-        }
+        // (what closes round the prey is Ysmera's own coil: fx/YsmeraMagic.enchainer)
     }
 
     /** One link: a flat ring of four sides, every other one turned a quarter. */

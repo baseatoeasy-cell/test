@@ -3956,10 +3956,8 @@ public final class SkyShots {
                     mouse238(1, 0);
                     return 2;
                 });
-                for (int k = 1; k <= 5; k++) {
-                    final int n = k;
-                    STEPS.add(mc2 -> shot(mc2, "scarlet_q239_tir_" + kind + "_" + n));
-                }
+                STEPS.add(mc2 -> kind.equals("simple") ? 2 : kind.equals("poison") ? 3 : 0);
+                STEPS.add(mc2 -> shot(mc2, "scarlet_q239_tir_" + kind));
                 STEPS.add(mc2 -> 24);
                 say239(server, p -> log("q239 bow " + kind + ": lost " + FOES238.stream().filter(f -> !(f instanceof net.minecraft.world.entity.decoration.ArmorStand)).map(f -> String.format("%.0f", 2000 - f.getHealth())).toList() + ", effects " + FOES238.stream().map(f -> f.getActiveEffects().toString()).toList() + ", arrows left " + p.getInventory().getItem(20).getCount()
                         + ", recharge " + p.getCooldowns().getCooldownPercent(p.getMainHandItem().getItem(), 0)), 2);

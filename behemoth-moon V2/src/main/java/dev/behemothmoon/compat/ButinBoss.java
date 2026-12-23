@@ -209,7 +209,7 @@ public final class ButinBoss {
         @Override
         public void draw(Boss r, IRecipeSlotsView view, GuiGraphics g, double mx, double my) {
             var font = Minecraft.getInstance().font;
-            g.drawString(font, Component.translatable("entity.behemothmoon." + r.id).withStyle(ChatFormatting.BOLD), 25, 8, 0xFF5A1410, false);
+            g.drawString(font, Component.translatable((r.id.equals("khar_zuul") ? "entity.behemothmoon." : "dialogue.behemothmoon.") + r.id + (r.id.equals("khar_zuul") ? "" : ".nom")).withStyle(ChatFormatting.BOLD), 25, 8, 0xFF5A1410, false);
             g.fill(2, 23, W - 2, 24, 0xFFB08A60);
             for (int i = 0; i < Math.min(r.lignes.size(), LIGNES * 2); i++) {
                 Ligne l = r.lignes.get(i);

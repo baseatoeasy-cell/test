@@ -154,8 +154,8 @@ public final class HeritageAura {
                 }
                 case KHAR_ZUUL -> {
                     for (int i = 0; i < n * 2.4 || r.nextDouble() < n * 2.4 - i && i == (int) (n * 2.4); i++) { // (light itself falls into him)
-                        double a = r.nextDouble() * Math.PI * 2, d = 1.3 + r.nextDouble() * 0.9, h = r.nextDouble() * 2.2;
-                        Vec3 o = new Vec3(Math.cos(a) * d, h, Math.sin(a) * d), in = new Vec3(0, 1.1, 0).subtract(o).scale(0.13);
+                        double a = r.nextDouble() * Math.PI * 2, d = 1.3 + r.nextDouble() * 0.9, h = r.nextDouble() * (own ? 0.7 : 2.2);
+                        Vec3 o = new Vec3(Math.cos(a) * d, h, Math.sin(a) * d), in = new Vec3(0, own ? 0.3 : 1.1, 0).subtract(o).scale(0.13);
                         mc.level.addParticle(ModParticles.ECLAT_SANG.get(), at.x + o.x, at.y + o.y, at.z + o.z, in.x + dx * 0.8, in.y, in.z + dz * 0.8);
                     }
                     semer(mc, r, p, b, n * 1.5, own, new DustColorTransitionOptions(new Vector3f(0.05F, 0.01F, 0.03F), new Vector3f(0.55F, 0.03F, 0.06F), 1.3F), 0.8, 0.02);

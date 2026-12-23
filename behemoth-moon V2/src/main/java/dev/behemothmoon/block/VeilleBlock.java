@@ -186,7 +186,7 @@ public final class VeilleBlock extends BaseEntityBlock {
         net.minecraft.network.chat.MutableComponent who = Component.empty();
         var left = reste(p);
         for (int i = 0; i < left.size(); i++) {
-            who.append(i == 0 ? "" : ", ").append(Component.translatable("entity.behemothmoon." + left.get(i)));
+            who.append(i == 0 ? "" : ", ").append(Component.translatable("dialogue.behemothmoon." + left.get(i) + ".nom"));
         }
         return who;
     }

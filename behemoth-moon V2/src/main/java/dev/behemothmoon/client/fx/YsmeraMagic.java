@@ -330,10 +330,10 @@ public final class YsmeraMagic {
                 for (Bolt b : BOLTS) {
                     fire(g, b, (now - b.impact) / 20.0, cam);
                 }
-                for (Captive c : CAPTIVES.values()) {
+                for (Captive c : CAPTIVES.values()) { // (v2.38.0: a captive not freed yet was given an end so far away that its chains had no light at all)
                     Entity who = mc.level.getEntity(c.who);
                     Vec3 at = who != null && c.free == Double.MAX_VALUE ? who.getPosition(partial) : c.at;
-                    chains(g, at.subtract(cam), 1.6 + (now - c.taken) / 20.0, 1.6 + (c.free - c.taken) / 20.0, (now - c.hit) / 20.0, c.who % 7, c.large, c.haut);
+                    chains(g, at.subtract(cam), 1.6 + (now - c.taken) / 20.0, Math.min(1.0E6, 1.6 + (c.free - c.taken) / 20.0), (now - c.hit) / 20.0, c.who % 7, c.large, c.haut);
                 }
                 for (Arrival a : ARRIVALS) {
                     arrival(g, a, (now - a.from) / 20.0, cam);
