@@ -646,24 +646,66 @@ public final class HeritageClient {
                 p = q;
             }
         }
-        // (what closes round the prey is Ysmera's own coil: fx/YsmeraMagic.enchainer)
+        // (what closes round the prey is Ysmera's own coil: fx/YsmeraMagic.enchainer. A shader pack does not let her magic through:
+        //  there it is drawn here, link by link)
+        if (BehemoonSky.shaders()) {
+            entraves(g, b, t, partial, k, now);
+        }
+    }
+
+    /** Ysmera's binding in plain light: six anchors, their chains, the coil round the prey, the seals under it. */
+    private static void entraves(Encre g, LivingEntity b, double t, float partial, double k, double now) {
+        double wide = Mth.clamp(b.getBbWidth() / 0.75, 0.8, 5), high = Mth.clamp(b.getBbHeight() / 1.9, 0.7, 4), grow = doux(0, 6, t), far = wide > 1 ? 0.5 + 0.5 * wide : wide;
+        Vec3 p = b.getPosition(partial);
+        sceau(g, p.add(0, 0.06, 0), X, Z, 1.25 * far * grow, now, 0.9 * k);
+        for (int j = 0; j < 6; j++) {
+            double a = j * Math.PI / 3 + 0.271 + b.getId() % 7 * 0.745;
+            Vec3 e = new Vec3(Math.sin(a), 0, Math.cos(a)), ground = p.add(e.scale((2.03 + 0.33 * (j % 2)) * far)).add(0, 0.05, 0), anchor = j % 2 == 0 ? ground : ground.add(0, 2.9 * high, 0), dest = p.add(e.scale(0.2 * wide)).add(0, (1.337 - 0.212 * (j % 3)) * high, 0);
+            if (j % 2 == 0) {
+                sceau(g, ground, X, Z, 0.34 * grow, -now, 0.9 * k);
+            } else {
+                g.anneau(anchor, X, Y, 0.10, 0.05, BRAISE, k);
+                g.anneau(anchor, Z, Y, 0.10, 0.05, BRAISE, k);
+            }
+            int n = (int) Mth.clamp(anchor.distanceTo(dest) / 0.2, 4, 60);
+            Vec3 was = anchor;
+            for (int i = 1; i <= n * grow; i++) {
+                double f = (double) i / n;
+                Vec3 q = anchor.lerp(dest, f).add(0, -0.10 * Math.sin(Math.PI * f), 0);
+                maillon(g, was, q, i % 2 == 0, k, 1.5, SANG, FEU);
+                was = q;
+            }
+        }
+        Vec3 was = null;
+        for (int i = 0; i <= 40 * doux(4, 10, t); i++) {
+            double f = i / 40.0, a = 1.6 + f * Math.PI * 4.7;
+            Vec3 q = p.add(Math.sin(a) * 0.49 * wide, (0.38 + 1.014 * f) * high, Math.cos(a) * 0.49 * wide);
+            if (was != null) {
+                maillon(g, was, q, i % 2 == 0, k, 1.5, SANG, FEU);
+            }
+            was = q;
+        }
     }
 
     /** One link: a flat ring of four sides, every other one turned a quarter. */
     private static void maillon(Encre g, Vec3 a, Vec3 b, boolean flat, double k) {
+        maillon(g, a, b, flat, k, 1, LAITON, OR);
+    }
+
+    private static void maillon(Encre g, Vec3 a, Vec3 b, boolean flat, double k, double size, int edge, int heart) {
         Vec3 d = b.subtract(a);
         if (d.lengthSqr() < 1.0E-6) {
             return;
         }
-        Vec3 n = d.normalize(), s = Math.abs(n.y) > 0.95 ? X : new Vec3(-n.z, 0, n.x).normalize(), u = s.cross(n), w = (flat ? s : u).scale(0.055), th = (flat ? u : s).scale(0.02);
+        Vec3 n = d.normalize(), s = Math.abs(n.y) > 0.95 ? X : new Vec3(-n.z, 0, n.x).normalize(), u = s.cross(n), w = (flat ? s : u).scale(0.055 * size), th = (flat ? u : s).scale(0.02 * size);
         Vec3 a2 = a.subtract(d.scale(0.12)), b2 = b.add(d.scale(0.12));
         for (int z = -1; z <= 1; z += 2) {
             Vec3 o = w.scale(z);
-            g.nappe(a2.add(o).subtract(th), a2.add(o).add(th), b2.add(o).add(th), b2.add(o).subtract(th), LAITON, k, OR, k);
-            g.nappe(a2.add(o), a2.add(o.scale(0.45)), b2.add(o.scale(0.45)), b2.add(o), LAITON, k, BRAISE, k);
+            g.nappe(a2.add(o).subtract(th), a2.add(o).add(th), b2.add(o).add(th), b2.add(o).subtract(th), edge, k, heart, k);
+            g.nappe(a2.add(o), a2.add(o.scale(0.45)), b2.add(o.scale(0.45)), b2.add(o), edge, k, BRAISE, k);
         }
-        g.nappe(a2.subtract(w), a2.add(w), a2.add(w).add(d.scale(0.14)), a2.subtract(w).add(d.scale(0.14)), OR, k, OR, k);
-        g.nappe(b2.subtract(w), b2.add(w), b2.add(w).subtract(d.scale(0.14)), b2.subtract(w).subtract(d.scale(0.14)), OR, k, OR, k);
+        g.nappe(a2.subtract(w), a2.add(w), a2.add(w).add(d.scale(0.14)), a2.subtract(w).add(d.scale(0.14)), heart, k, heart, k);
+        g.nappe(b2.subtract(w), b2.add(w), b2.add(w).subtract(d.scale(0.14)), b2.subtract(w).subtract(d.scale(0.14)), heart, k, heart, k);
     }
 
     private static void eclat(Encre g, Eclat x, double t, Entity who, float partial) {
