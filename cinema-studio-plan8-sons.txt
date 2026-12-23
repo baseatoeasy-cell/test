@@ -1,0 +1,8 @@
+16.500 behemothmoon:creature.prionosuchus_des_greves.ambient NEUTRAL
+19.500 behemothmoon:creature.mosasaure_des_gouffres.breath NEUTRAL
+19.500 minecraft:block.lava.ambient BLOCKS
+21.500 behemothmoon:creature.mosasaure_des_gouffres.ambient NEUTRAL
+22.000 minecraft:block.lava.pop BLOCKS
+22.500 minecraft:block.lava.pop BLOCKS
+26.000 minecraft:entity.player.levelup PLAYERS
+26.000 behemothmoon:epic_unlock MASTER

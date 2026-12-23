@@ -1,0 +1,3 @@
+2.500 behemothmoon:creature.fauchecendre.alert NEUTRAL
+6.000 behemothmoon:creature.fauchecendre.ambient NEUTRAL
+14.000 behemothmoon:cinema.air_rivage AMBIENT
