@@ -1,0 +1,32 @@
+"Render thread" #1 prio=5 os_prio=0 cpu=83297.74ms elapsed=233.86s tid=0x00007fd52402db60 nid=0x121c waiting on condition  [0x00007fd528ffd000]
+   java.lang.Thread.State: TIMED_WAITING (sleeping)
+	at java.lang.Thread.sleep(java.base@17.0.21.1/Native Method)
+	at dev.behemothmoon.client.CinemaFilm.onClientTick(behemothmoon@2.39.0/CinemaFilm.java:291)
+	at dev.behemothmoon.client.__CinemaFilm_onClientTick_ClientTickEvent.invoke(behemothmoon@2.39.0/.dynamic)
+	at net.minecraftforge.eventbus.ASMEventHandler.invoke(net.minecraftforge.eventbus/ASMEventHandler.java:73)
+	at net.minecraftforge.eventbus.EventBus$$Lambda$4958/0x00007fd4a8c61510.invoke(net.minecraftforge.eventbus/Unknown Source)
+	at net.minecraftforge.eventbus.EventBus.post(net.minecraftforge.eventbus/EventBus.java:315)
+	at net.minecraftforge.eventbus.EventBus.post(net.minecraftforge.eventbus/EventBus.java:296)
+	at net.minecraftforge.event.ForgeEventFactory.onPreClientTick(forge@47.4.0/ForgeEventFactory.java:960)
+	at net.minecraft.client.Minecraft.m_91398_(minecraft@1.20.1/Minecraft.java:1745)
+	at net.minecraft.client.Minecraft.m_91383_(minecraft@1.20.1/Minecraft.java:1112)
+	at net.minecraft.client.Minecraft.m_91374_(minecraft@1.20.1/Minecraft.java:718)
+	at net.minecraft.client.main.Main.main(minecraft@1.20.1/Main.java:218)
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(java.base@17.0.21.1/Native Method)
+--
+"Server thread" #49 prio=5 os_prio=0 cpu=39420.84ms elapsed=205.45s tid=0x00007fd3b2c72520 nid=0x1280 runnable  [0x00007fd404cfd000]
+   java.lang.Thread.State: RUNNABLE
+	at net.minecraft.world.level.chunk.PalettedContainer.m_63085_(minecraft@1.20.1/PalettedContainer.java:146)
+	at net.minecraft.world.level.chunk.PalettedContainer.m_63087_(minecraft@1.20.1/PalettedContainer.java:141)
+	at net.minecraft.world.level.chunk.LevelChunkSection.m_62982_(minecraft@1.20.1/LevelChunkSection.java:43)
+	at net.minecraft.world.level.chunk.LevelChunk.m_8055_(minecraft@1.20.1/LevelChunk.java:171)
+	at net.minecraft.world.level.NaturalSpawner.m_47038_(minecraft@1.20.1/NaturalSpawner.java:134)
+	at net.minecraft.world.level.NaturalSpawner.m_47045_(minecraft@1.20.1/NaturalSpawner.java:118)
+	at net.minecraft.world.level.NaturalSpawner.m_47029_(minecraft@1.20.1/NaturalSpawner.java:108)
+	at net.minecraft.server.level.ServerChunkCache.m_8490_(minecraft@1.20.1/ServerChunkCache.java:358)
+	at net.minecraft.server.level.ServerChunkCache.m_201698_(minecraft@1.20.1/ServerChunkCache.java:312)
+	at net.minecraft.server.level.ServerLevel.m_8793_(minecraft@1.20.1/ServerLevel.java:305)
+	at net.minecraft.server.MinecraftServer.m_5703_(minecraft@1.20.1/MinecraftServer.java:893)
+	at net.minecraft.server.MinecraftServer.m_5705_(minecraft@1.20.1/MinecraftServer.java:814)
+	at net.minecraft.client.server.IntegratedServer.m_5705_(minecraft@1.20.1/IntegratedServer.java:89)
+ 21:09:02 up 7 min,  0 user,  load average: 7.78, 4.57, 1.98
