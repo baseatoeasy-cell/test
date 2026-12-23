@@ -1,0 +1,200 @@
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.network.protocol.game.ClientboundRespawnPacket.m_5797_(ClientboundRespawnPacket.java:78)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.network.protocol.game.ClientboundRespawnPacket.m_5797_(ClientboundRespawnPacket.java:16)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.network.protocol.PacketUtils.m_263899_(PacketUtils.java:22)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.util.thread.BlockableEventLoop.m_6367_(BlockableEventLoop.java:156)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.util.thread.ReentrantBlockableEventLoop.m_6367_(ReentrantBlockableEventLoop.java:23)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.util.thread.BlockableEventLoop.m_7245_(BlockableEventLoop.java:130)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.util.thread.BlockableEventLoop.m_18699_(BlockableEventLoop.java:115)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.Minecraft.m_91383_(Minecraft.java:1106)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.Minecraft.m_91374_(Minecraft.java:718)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.main.Main.main(Main.java:218)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at MC-BOOTSTRAP/fmlloader@1.20.1-47.4.0/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111)
+	at MC-BOOTSTRAP/fmlloader@1.20.1-47.4.0/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99)
+	at MC-BOOTSTRAP/fmlloader@1.20.1-47.4.0/net.minecraftforge.fml.loading.targets.CommonClientLaunchHandler.lambda$makeService$0(CommonClientLaunchHandler.java:25)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.Launcher.run(Launcher.java:108)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.Launcher.main(Launcher.java:78)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23)
+	at cpw.mods.bootstraplauncher@1.1.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:141)
+[19:19:12] [Render thread] [WARN] java.lang.RuntimeException: Unknown variable: endFlashIntensity
+	at TRANSFORMER/oculus@1.8.0/kroppeb.stareval.resolver.ExpressionResolver.resolveExpressionInternal(ExpressionResolver.java:220)
+	at TRANSFORMER/oculus@1.8.0/kroppeb.stareval.resolver.ExpressionResolver.resolveCallExpressionInternal(ExpressionResolver.java:81)
+	at TRANSFORMER/oculus@1.8.0/kroppeb.stareval.resolver.ExpressionResolver.resolveCallExpression(ExpressionResolver.java:111)
+	at TRANSFORMER/oculus@1.8.0/kroppeb.stareval.resolver.ExpressionResolver.resolveExpressionInternal(ExpressionResolver.java:194)
+	at TRANSFORMER/oculus@1.8.0/kroppeb.stareval.resolver.ExpressionResolver.resolveCallExpressionInternal(ExpressionResolver.java:81)
+	at TRANSFORMER/oculus@1.8.0/kroppeb.stareval.resolver.ExpressionResolver.resolveCallExpression(ExpressionResolver.java:111)
+	at TRANSFORMER/oculus@1.8.0/kroppeb.stareval.resolver.ExpressionResolver.resolveExpressionInternal(ExpressionResolver.java:191)
+	at TRANSFORMER/oculus@1.8.0/kroppeb.stareval.resolver.ExpressionResolver.resolveExpression(ExpressionResolver.java:50)
+	at TRANSFORMER/oculus@1.8.0/net.irisshaders.iris.uniforms.custom.CustomUniforms.<init>(CustomUniforms.java:62)
+	at TRANSFORMER/oculus@1.8.0/net.irisshaders.iris.uniforms.custom.CustomUniforms$Builder.build(CustomUniforms.java:334)
+	at TRANSFORMER/oculus@1.8.0/net.irisshaders.iris.uniforms.custom.CustomUniforms$Builder.build(CustomUniforms.java:345)
+	at TRANSFORMER/oculus@1.8.0/net.irisshaders.iris.pipeline.IrisRenderingPipeline.<init>(IrisRenderingPipeline.java:263)
+	at TRANSFORMER/oculus@1.8.0/net.irisshaders.iris.Iris.createPipeline(Iris.java:623)
+	at TRANSFORMER/oculus@1.8.0/net.irisshaders.iris.pipeline.PipelineManager.preparePipeline(PipelineManager.java:33)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.Minecraft.handler$zfm000$iris$resetPipeline(Minecraft.java:2964)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.Minecraft.m_91324_(Minecraft.java)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.Minecraft.m_91156_(Minecraft.java:2078)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.multiplayer.ClientPacketListener.m_7992_(ClientPacketListener.java:1039)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.network.protocol.game.ClientboundRespawnPacket.m_5797_(ClientboundRespawnPacket.java:78)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.network.protocol.game.ClientboundRespawnPacket.m_5797_(ClientboundRespawnPacket.java:16)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.network.protocol.PacketUtils.m_263899_(PacketUtils.java:22)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.util.thread.BlockableEventLoop.m_6367_(BlockableEventLoop.java:156)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.util.thread.ReentrantBlockableEventLoop.m_6367_(ReentrantBlockableEventLoop.java:23)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.util.thread.BlockableEventLoop.m_7245_(BlockableEventLoop.java:130)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.util.thread.BlockableEventLoop.m_18699_(BlockableEventLoop.java:115)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.Minecraft.m_91383_(Minecraft.java:1106)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.Minecraft.m_91374_(Minecraft.java:718)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.main.Main.main(Main.java:218)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at MC-BOOTSTRAP/fmlloader@1.20.1-47.4.0/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111)
+	at MC-BOOTSTRAP/fmlloader@1.20.1-47.4.0/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99)
+	at MC-BOOTSTRAP/fmlloader@1.20.1-47.4.0/net.minecraftforge.fml.loading.targets.CommonClientLaunchHandler.lambda$makeService$0(CommonClientLaunchHandler.java:25)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.Launcher.run(Launcher.java:108)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.Launcher.main(Launcher.java:78)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23)
+	at cpw.mods.bootstraplauncher@1.1.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:141)
+[19:19:12] [Render thread] [WARN] The following uniforms won't work, either because they are broken, or reference a broken uniform: 
+endFlashIntensityM, endFlashFactor1
+[19:19:14] [Render thread] [WARN] Error while parsing the block ID map entry for "block.10104":
+[19:19:14] [Render thread] [WARN] - The block minecraft:stone_slab has no property with the name variant, ignoring!
+[19:19:14] [Render thread] [INFO] Stopping worker threads
+[19:19:14] [Render thread] [INFO] Started 1 worker threads
+[19:19:14] [Render thread] [INFO] Stopping worker threads
+[19:19:14] [Render thread] [INFO] Started 1 worker threads
+[19:19:14] [Render thread] [INFO] Loaded 73 advancements
+[19:19:14] [Server thread] [INFO] Saving and pausing game...
+[19:19:14] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_shaders]'/minecraft:overworld
+[19:19:14] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_shaders]'/minecraft:the_nether
+[19:19:14] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_shaders]'/minecraft:the_end
+[19:19:14] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_shaders]'/behemothmoon:behemoon
+[19:19:17] [Render thread] [INFO] Loaded 73 advancements
+[19:19:24] [Render thread] [INFO] Behemoth Moon: creature model detritivore_volcanique read (81 nodes, 48 meshes, 6 clips)
+[19:19:26] [Server thread] [INFO] [SkyShots] q235 advancements loaded: 186, recipes 521
+[19:19:28] [Server thread] [INFO] SkyTester has reached the goal [Under the Same Crescent]
+[19:19:29] [Render thread] [INFO] [System] [CHAT] SkyTester has reached the goal [Under the Same Crescent]
+[19:19:29] [Render thread] [INFO] Loaded 82 advancements
+[19:19:31] [Render thread] [INFO] [SkyShots] shot shaders_scarlet_q239_aura_thalven_dos.png  sky=9.970 ms/frame over 26 frames  fps=3  land=scarlet_wastes  dome=color
+[19:19:32] [Render thread] [WARN] Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.render.immediate.model.BakedModelEncoder, which may cause instability.
+[19:19:35] [Render thread] [INFO] [SkyShots] shot shaders_scarlet_q239_aura_thalven_face.png  sky=0.963 ms/frame over 8 frames  fps=3  land=scarlet_wastes  dome=color
+[19:19:38] [Render thread] [INFO] [SkyShots] q239 auras 1
+[19:19:38] [Render thread] [INFO] [SkyShots] shot shaders_scarlet_q239_aura_thalven_course_dos.png  sky=0.894 ms/frame over 14 frames  fps=4  land=scarlet_wastes  dome=color
+[19:19:40] [Render thread] [INFO] [SkyShots] shot shaders_scarlet_q239_aura_thalven_course_face.png  sky=0.905 ms/frame over 8 frames  fps=5  land=scarlet_wastes  dome=color
+[19:19:43] [Server thread] [INFO] [SkyShots] q239 thalven: armour 62, toughness 44, life 20, speed 0.125, attack 1.00, step 0.5
+[19:19:43] [Server thread] [INFO] SkyTester has reached the goal [The Executioner's Garb]
+[19:19:44] [Render thread] [INFO] [System] [CHAT] SkyTester has reached the goal [The Executioner's Garb]
+[19:19:44] [Render thread] [INFO] Loaded 84 advancements
+[19:19:46] [Render thread] [INFO] [SkyShots] shot shaders_scarlet_q239_aura_korvath_dos.png  sky=0.907 ms/frame over 25 frames  fps=4  land=scarlet_wastes  dome=color
+[19:19:48] [Render thread] [INFO] [SkyShots] shot shaders_scarlet_q239_aura_korvath_face.png  sky=0.835 ms/frame over 8 frames  fps=5  land=scarlet_wastes  dome=color
+[19:19:51] [Render thread] [INFO] [SkyShots] q239 auras 1
+[19:19:51] [Render thread] [INFO] [SkyShots] shot shaders_scarlet_q239_aura_korvath_course_dos.png  sky=1.216 ms/frame over 13 frames  fps=4  land=scarlet_wastes  dome=color
+[19:19:53] [Render thread] [INFO] [SkyShots] shot shaders_scarlet_q239_aura_korvath_course_face.png  sky=1.651 ms/frame over 8 frames  fps=4  land=scarlet_wastes  dome=color
+[19:19:56] [Server thread] [INFO] [SkyShots] q239 korvath: armour 76, toughness 50, life 40, speed 0.100, attack 1.00, step 0.0
+[19:19:57] [Server thread] [INFO] SkyTester has reached the goal [Woven of Eclipse]
+[19:19:57] [Render thread] [INFO] [System] [CHAT] SkyTester has reached the goal [Woven of Eclipse]
+[19:19:57] [Render thread] [INFO] Loaded 86 advancements
+[19:19:59] [Render thread] [INFO] [SkyShots] shot shaders_scarlet_q239_aura_ysmera_dos.png  sky=1.431 ms/frame over 26 frames  fps=3  land=scarlet_wastes  dome=color
+[19:20:01] [Render thread] [INFO] [SkyShots] shot shaders_scarlet_q239_aura_ysmera_face.png  sky=0.874 ms/frame over 8 frames  fps=4  land=scarlet_wastes  dome=color
+[19:20:05] [Render thread] [INFO] [SkyShots] q239 auras 1
+[19:20:05] [Render thread] [INFO] [SkyShots] shot shaders_scarlet_q239_aura_ysmera_course_dos.png  sky=1.157 ms/frame over 13 frames  fps=3  land=scarlet_wastes  dome=color
+[19:20:07] [Render thread] [INFO] [SkyShots] shot shaders_scarlet_q239_aura_ysmera_course_face.png  sky=1.333 ms/frame over 8 frames  fps=4  land=scarlet_wastes  dome=color
+[19:20:10] [Server thread] [INFO] [SkyShots] q239 ysmera: armour 66, toughness 46, life 20, speed 0.100, attack 1.00, step 0.0
+[19:20:11] [Server thread] [INFO] SkyTester has reached the goal [At the Head of the Legions]
+[19:20:11] [Render thread] [INFO] [System] [CHAT] SkyTester has reached the goal [At the Head of the Legions]
+[19:20:11] [Render thread] [INFO] Loaded 88 advancements
+[19:20:13] [Render thread] [INFO] [SkyShots] shot shaders_scarlet_q239_aura_legion_dos.png  sky=1.131 ms/frame over 26 frames  fps=4  land=scarlet_wastes  dome=color
+[19:20:15] [Render thread] [INFO] [SkyShots] shot shaders_scarlet_q239_aura_legion_face.png  sky=1.192 ms/frame over 8 frames  fps=4  land=scarlet_wastes  dome=color
+[19:20:19] [Render thread] [INFO] [SkyShots] q239 auras 1
+[19:20:19] [Render thread] [INFO] [SkyShots] shot shaders_scarlet_q239_aura_legion_course_dos.png  sky=0.877 ms/frame over 12 frames  fps=4  land=scarlet_wastes  dome=color
+[19:20:21] [Render thread] [INFO] [SkyShots] shot shaders_scarlet_q239_aura_legion_course_face.png  sky=1.554 ms/frame over 8 frames  fps=3  land=scarlet_wastes  dome=color
+[19:20:24] [Render thread] [INFO] [SkyShots] shot shaders_scarlet_q239_aura_legion_yeux.png  sky=1.043 ms/frame over 12 frames  fps=4  land=scarlet_wastes  dome=color
+[19:20:25] [Server thread] [INFO] [SkyShots] q239 legion: armour 95, toughness 64, life 20, speed 0.100, attack 1.25, step 0.0
+[19:20:28] [Render thread] [INFO] [SkyShots] shot shaders_scarlet_q239_aura_khar_zuul_dos.png  sky=1.317 ms/frame over 18 frames  fps=4  land=scarlet_wastes  dome=color
+[19:20:30] [Render thread] [INFO] [SkyShots] shot shaders_scarlet_q239_aura_khar_zuul_face.png  sky=1.177 ms/frame over 8 frames  fps=4  land=scarlet_wastes  dome=color
+[19:20:34] [Render thread] [INFO] [SkyShots] q239 auras 1
+[19:20:34] [Render thread] [INFO] [SkyShots] shot shaders_scarlet_q239_aura_khar_zuul_course_dos.png  sky=0.883 ms/frame over 12 frames  fps=3  land=scarlet_wastes  dome=color
+[19:20:36] [Render thread] [INFO] [SkyShots] shot shaders_scarlet_q239_aura_khar_zuul_course_face.png  sky=0.850 ms/frame over 8 frames  fps=4  land=scarlet_wastes  dome=color
+[19:20:39] [Render thread] [INFO] [SkyShots] shot shaders_scarlet_q239_aura_khar_zuul_yeux.png  sky=1.070 ms/frame over 12 frames  fps=4  land=scarlet_wastes  dome=color
+[19:20:40] [Server thread] [INFO] [SkyShots] q239 khar_zuul: armour 107, toughness 72, life 40, speed 0.100, attack 1.15, step 0.0
+[19:20:42] [Server thread] [INFO] [SkyShots] q235 2243 wound: player -20.0 by husk
+[19:20:42] [Server thread] [INFO] [SkyShots] q235 2243 wound: player -70.0 by husk
+[19:20:42] [Server thread] [INFO] [SkyShots] q235 2243 wound: player -146.0 by husk
+[19:20:42] [Server thread] [INFO] [SkyShots] q235 2243 wound: player -300.0 by husk
+[19:20:42] [Server thread] [INFO] [SkyShots] q239 taken in nothing (armour 0, toughness 0): 20 -> 20.0 70 -> 70.0 146 -> 146.0 300 -> 300.0
+[19:20:43] [Server thread] [INFO] SkyTester has reached the goal [Cover Me with Sanguinite]
+[19:20:43] [Render thread] [INFO] [System] [CHAT] SkyTester has reached the goal [Cover Me with Sanguinite]
+[19:20:43] [Render thread] [INFO] Loaded 91 advancements
+[19:20:44] [Server thread] [INFO] [SkyShots] q235 2283 wound: player -4.0 by husk
+[19:20:44] [Server thread] [INFO] [SkyShots] q235 2283 wound: player -14.0 by husk
+[19:20:44] [Server thread] [INFO] [SkyShots] q235 2283 wound: player -29.2 by husk
+[19:20:44] [Server thread] [INFO] [SkyShots] q235 2283 wound: player -60.0 by husk
+[19:20:44] [Server thread] [INFO] [SkyShots] q239 taken in sanguinite (armour 52, toughness 36): 20 -> 4.0 70 -> 14.0 146 -> 29.2 300 -> 60.0
+[19:20:45] [Server thread] [INFO] SkyTester has reached the goal [Cover Me with Heliorite]
+[19:20:45] [Render thread] [INFO] [System] [CHAT] SkyTester has reached the goal [Cover Me with Heliorite]
+[19:20:45] [Render thread] [INFO] Loaded 95 advancements
+[19:20:46] [Server thread] [INFO] [SkyShots] q235 2324 wound: player -4.0 by husk
+[19:20:46] [Server thread] [INFO] [SkyShots] q235 2324 wound: player -14.0 by husk
+[19:20:46] [Server thread] [INFO] [SkyShots] q235 2324 wound: player -29.2 by husk
+[19:20:46] [Server thread] [INFO] [SkyShots] q235 2324 wound: player -60.0 by husk
+[19:20:46] [Server thread] [INFO] [SkyShots] q239 taken in heliorite (armour 80, toughness 52): 20 -> 4.0 70 -> 14.0 146 -> 29.2 300 -> 60.0
+[19:20:48] [Server thread] [INFO] [SkyShots] q235 2365 wound: player -4.0 by husk
+[19:20:48] [Server thread] [INFO] [SkyShots] q235 2365 wound: player -14.0 by husk
+[19:20:48] [Server thread] [INFO] [SkyShots] q235 2365 wound: player -29.2 by husk
+[19:20:48] [Server thread] [INFO] [SkyShots] q235 2365 wound: player -60.0 by husk
+[19:20:48] [Server thread] [INFO] [SkyShots] q239 taken in thalven (armour 62, toughness 44): 20 -> 4.0 70 -> 14.0 146 -> 29.2 300 -> 60.0
+[19:20:50] [Server thread] [INFO] [SkyShots] q235 2408 wound: player -4.0 by husk
+[19:20:50] [Server thread] [INFO] [SkyShots] q235 2408 wound: player -14.0 by husk
+[19:20:50] [Server thread] [INFO] [SkyShots] q235 2408 wound: player -29.2 by husk
+[19:20:50] [Server thread] [INFO] [SkyShots] q235 2408 wound: player -60.0 by husk
+[19:20:50] [Server thread] [INFO] [SkyShots] q239 taken in ysmera (armour 66, toughness 46): 20 -> 4.0 70 -> 14.0 146 -> 29.2 300 -> 60.0
+[19:20:52] [Server thread] [INFO] [SkyShots] q235 2450 wound: player -4.0 by husk
+[19:20:52] [Server thread] [INFO] [SkyShots] q235 2450 wound: player -14.0 by husk
+[19:20:52] [Server thread] [INFO] [SkyShots] q235 2450 wound: player -29.2 by husk
+[19:20:52] [Server thread] [INFO] [SkyShots] q235 2450 wound: player -60.0 by husk
+[19:20:52] [Server thread] [INFO] [SkyShots] q239 taken in korvath (armour 76, toughness 50): 20 -> 4.0 70 -> 14.0 146 -> 29.2 300 -> 60.0
+[19:20:54] [Server thread] [INFO] [SkyShots] q235 2490 wound: player -4.0 by husk
+[19:20:54] [Server thread] [INFO] [SkyShots] q235 2490 wound: player -14.0 by husk
+[19:20:54] [Server thread] [INFO] [SkyShots] q235 2490 wound: player -29.2 by husk
+[19:20:54] [Server thread] [INFO] [SkyShots] q235 2490 wound: player -60.0 by husk
+[19:20:54] [Server thread] [INFO] [SkyShots] q239 taken in legion (armour 95, toughness 64): 20 -> 3.6 70 -> 12.6 146 -> 26.3 300 -> 54.0
+[19:20:56] [Server thread] [INFO] [SkyShots] q235 2530 wound: player -4.0 by husk
+[19:20:56] [Server thread] [INFO] [SkyShots] q235 2530 wound: player -14.0 by husk
+[19:20:56] [Server thread] [INFO] [SkyShots] q235 2530 wound: player -29.2 by husk
+[19:20:56] [Server thread] [INFO] [SkyShots] q235 2530 wound: player -60.0 by husk
+[19:20:56] [Server thread] [INFO] [SkyShots] q239 taken in khar_zuul (armour 107, toughness 72): 20 -> 3.0 70 -> 10.5 146 -> 21.9 300 -> 45.0
+[19:20:58] [Server thread] [INFO] [SkyShots] q235 2570 wound: player -4000.0 by generic
+[19:20:58] [Server thread] [INFO] [SkyShots] q239 the king struck dead once: health 20, alive true, waits 3600
+[19:21:00] [Render thread] [INFO] [SkyShots] shot shaders_scarlet_q239_seconde_vie.png  sky=1.068 ms/frame over 84 frames  fps=3  land=scarlet_wastes  dome=color
+[19:21:02] [Server thread] [INFO] [SkyShots] q239 undressed: life 20.0
+[19:21:04] [Render thread] [INFO] [SkyShots] q235 done
+[19:21:10] [Render thread] [INFO] [SkyShots] done
+[19:21:10] [Render thread] [INFO] Stopping!
+[19:21:10] [Server thread] [INFO] SkyTester lost connection: Disconnected
+[19:21:10] [Server thread] [INFO] SkyTester left the game
+[19:21:10] [Server thread] [INFO] Stopping singleplayer server as player logged out
+[19:21:10] [Server thread] [INFO] Stopping server
+[19:21:10] [Server thread] [INFO] Saving players
+[19:21:10] [Server thread] [INFO] Saving worlds
+[19:21:11] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_shaders]'/minecraft:overworld
+[19:21:11] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_shaders]'/minecraft:the_nether
+[19:21:11] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_shaders]'/minecraft:the_end
+[19:21:11] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_shaders]'/behemothmoon:behemoon
+[19:21:11] [Server thread] [INFO] ThreadedAnvilChunkStorage (skyshots_shaders): All chunks are saved
+[19:21:11] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[19:21:11] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[19:21:11] [Server thread] [INFO] ThreadedAnvilChunkStorage (behemoon): All chunks are saved
+[19:21:11] [Server thread] [INFO] ThreadedAnvilChunkStorage: All dimensions are saved
+[19:21:12] [Render thread] [INFO] Stopping worker threads
