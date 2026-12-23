@@ -1,0 +1,200 @@
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:eleveur
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:naissance_valcorne
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:vaincu_tarantule_des_failles
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:ragout
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:vaincu_vigie_des_cretes
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:tous_les_postes
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:selenite_bloc
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:selenite_armure
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:lunar_silver_matiere
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:selenite_epee
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:selenite_pioche
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:selenite_matiere
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:cristaux
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:charbon_lunaire
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:equipement
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:recolte_prunelle_du_croissant
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:recolte_melon_lanterne
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:recolte_orge_ilun
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:recolte_seigle_embruns
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:recolte_lamelle_varech_du_croissant
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:recolte_feve_treille
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:recolte_navet_nacre
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:terre_du_val
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:tailleur
+[14:37:03] [Render thread] [WARN] Told to remove advancement behemothmoon:recolte_prunelle_du_croissant but I don't know what that is
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:vaincu_dragon_de_jade
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:naissance_sautefaille_du_croissant
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:etabli_jade
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:bois_jade
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:eaux_des_mers
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:auberge_complete
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:repas_auberge
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:auberge
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:vaincu_kraken_des_profondeurs
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:legion_entiere
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:tailleur
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:macon
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:vaincu_molosse_de_garde_de_korvath
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:vaincu_fauchecendre
+[14:37:03] [Render thread] [WARN] Told to remove advancement behemothmoon:selenite_matiere but I don't know what that is
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:loup
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:vaincu_lava_golem
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:vaincu_mosasaure_des_gouffres
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:vaincu_tarantule_des_failles
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:vaincu_dragon_de_jade
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:vaincu_kraken_des_profondeurs
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:vaincu_fauchecendre
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:predateur
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:naissance_tusker
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:vaincu_aiguilleur_de_sang
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:vaincu_vigie_des_cretes
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:legion_entiere
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:vaincu_molosse_de_garde_de_korvath
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:vaincu_cavalier_de_bronze
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:vaincu_titan_de_korvath
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:vaincu_legionnaire_de_ligne
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:vaincu_graveur_des_sceaux
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:vaincu_briseur_ecarlate
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:vaincu_tusker
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:legion
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:eleveur
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:naissance_valcorne
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:naissance_sautefaille_du_croissant
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:faune
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:concert
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:phonographe
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:tabouret
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:tous_les_postes
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:auberge_complete
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:repas_auberge
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:auberge
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:peuple_du_val
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:bouquet
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:fleur
+[14:37:03] [Render thread] [WARN] Told to remove advancement behemothmoon:vaincu_cavalier_de_bronze but I don't know what that is
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:etabli_charred
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:bois_charred
+[14:37:03] [Render thread] [WARN] Told to remove advancement behemothmoon:vaincu_titan_de_korvath but I don't know what that is
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:a_la_votre
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:fume
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:ragout
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:pain_ilun
+[14:37:03] [Render thread] [WARN] Told to remove advancement behemothmoon:eleveur but I don't know what that is
+[14:37:03] [Render thread] [WARN] Told to remove advancement behemothmoon:loup but I don't know what that is
+[14:37:03] [Render thread] [WARN] Told to remove advancement behemothmoon:a_la_votre but I don't know what that is
+[14:37:03] [Render thread] [WARN] Told to remove advancement behemothmoon:vaincu_legionnaire_de_ligne but I don't know what that is
+[14:37:03] [Render thread] [WARN] Told to remove advancement behemothmoon:recolte_melon_lanterne but I don't know what that is
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:eaux_du_val
+[14:37:03] [Render thread] [WARN] Told to remove advancement behemothmoon:auberge_complete but I don't know what that is
+[14:37:03] [Render thread] [WARN] Told to remove advancement behemothmoon:cristaux but I don't know what that is
+[14:37:03] [Render thread] [WARN] Told to remove advancement behemothmoon:selenite_bloc but I don't know what that is
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:eaux_ecarlates
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:eaux_des_mers
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:eaux_du_val
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:eaux_ecarlates
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:premiere_prise
+[14:37:03] [Render thread] [WARN] Told to remove advancement behemothmoon:recolte_orge_ilun but I don't know what that is
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:etabli_crescent
+[14:37:03] [Render thread] [WARN] Told to remove advancement behemothmoon:predateur but I don't know what that is
+[14:37:03] [Render thread] [WARN] Told to remove advancement behemothmoon:vaincu_graveur_des_sceaux but I don't know what that is
+[14:37:03] [Render thread] [WARN] Told to remove advancement behemothmoon:recolte_seigle_embruns but I don't know what that is
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:etabli_crescent
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:bois_crescent
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:trois_bois
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:voyage
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:lanterne
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:recolte_prunelle_du_croissant
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:recolte_melon_lanterne
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:recolte_orge_ilun
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:recolte_seigle_embruns
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:recolte_lamelle_varech_du_croissant
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:recolte_feve_treille
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:recolte_navet_nacre
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:terre_du_val
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:etabli_jade
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:bois_jade
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:tailleur
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:macon
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:bouquet
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:fleur
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:etabli_charred
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:bois_charred
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:a_la_votre
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:fume
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:ragout
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:pain_ilun
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:eaux_des_mers
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:eaux_du_val
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:eaux_ecarlates
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:premiere_prise
+[14:37:03] [Render thread] [INFO] Forgot about advancement behemothmoon:nature
+[14:37:03] [Render thread] [WARN] Told to remove advancement behemothmoon:etabli_charred but I don't know what that is
+[14:37:03] [Render thread] [WARN] Told to remove advancement behemothmoon:vaincu_lava_golem but I don't know what that is
+[14:37:03] [Render thread] [WARN] Told to remove advancement behemothmoon:phonographe but I don't know what that is
+[14:37:03] [Render thread] [WARN] Told to remove advancement behemothmoon:recolte_lamelle_varech_du_croissant but I don't know what that is
+[14:37:03] [Render thread] [WARN] Told to remove advancement behemothmoon:selenite_armure but I don't know what that is
+[14:37:03] [Render thread] [WARN] Told to remove advancement behemothmoon:recolte_feve_treille but I don't know what that is
+[14:37:03] [Render thread] [WARN] Told to remove advancement behemothmoon:fume but I don't know what that is
+[14:37:03] [Render thread] [WARN] Told to remove advancement behemothmoon:recolte_navet_nacre but I don't know what that is
+[14:37:03] [Render thread] [WARN] Told to remove advancement behemothmoon:bois_crescent but I don't know what that is
+[14:37:03] [Render thread] [WARN] Told to remove advancement behemothmoon:naissance_tusker but I don't know what that is
+[14:37:03] [Render thread] [WARN] Told to remove advancement behemothmoon:repas_auberge but I don't know what that is
+[14:37:03] [Render thread] [WARN] Told to remove advancement behemothmoon:charbon_lunaire but I don't know what that is
+[14:37:03] [Render thread] [WARN] Told to remove advancement behemothmoon:vaincu_briseur_ecarlate but I don't know what that is
+[14:37:03] [Render thread] [WARN] Told to remove advancement behemothmoon:etabli_jade but I don't know what that is
+[14:37:03] [Render thread] [WARN] Told to remove advancement behemothmoon:vaincu_tusker but I don't know what that is
+[14:37:03] [Render thread] [WARN] Told to remove advancement behemothmoon:legion but I don't know what that is
+[14:37:03] [Render thread] [WARN] Told to remove advancement behemothmoon:vaincu_mosasaure_des_gouffres but I don't know what that is
+[14:37:03] [Render thread] [WARN] Told to remove advancement behemothmoon:vaincu_aiguilleur_de_sang but I don't know what that is
+[14:37:03] [Render thread] [WARN] Told to remove advancement behemothmoon:tabouret but I don't know what that is
+[14:37:03] [Render thread] [WARN] Told to remove advancement behemothmoon:lunar_silver_matiere but I don't know what that is
+[14:37:03] [Render thread] [WARN] Told to remove advancement behemothmoon:trois_bois but I don't know what that is
+[14:37:03] [Render thread] [WARN] Told to remove advancement behemothmoon:selenite_epee but I don't know what that is
+[14:37:03] [Render thread] [WARN] Told to remove advancement behemothmoon:concert but I don't know what that is
+[14:37:03] [Render thread] [WARN] Told to remove advancement behemothmoon:bouquet but I don't know what that is
+[14:37:03] [Render thread] [WARN] Told to remove advancement behemothmoon:voyage but I don't know what that is
+[14:37:03] [Render thread] [INFO] Loaded 13 advancements
+[14:37:09] [Server thread] [INFO] [SkyShots] q238 throne with two of the three: lords 0, left to beat [thalven]
+[14:37:09] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q238_trone_vide.png  sky=2.401 ms/frame over 194 frames  fps=9  land=scarlet_wastes  dome=color
+[14:37:10] [Server thread] [INFO] SkyTester has completed the challenge [Given Back to the Stars]
+[14:37:10] [Render thread] [INFO] [System] [CHAT] SkyTester has completed the challenge [Given Back to the Stars]
+[14:37:10] [Render thread] [INFO] Loaded 15 advancements
+[14:37:11] [Render thread] [INFO] [System] [CHAT]  The Lord of the Legions  Two arms fallen to get this far. Come closer, let me see your face.
+[14:37:11] [Server thread] [INFO] [trace] chef_des_legions begins defi at 6.0 from player phase 0
+[14:37:11] [Render thread] [INFO] [System] [CHAT]  The Lord of the Legions  I broke Thalven. I burnt his cities. And you, what do you bring?
+[14:37:11] [Server thread] [INFO] [trace] chef_des_legions strikes player x0.30 = 35.9
+[14:37:14] [Server thread] [INFO] [trace] chef_des_legions begins foudre at 22.6 from player phase 1
+[14:37:14] [Render thread] [INFO] [System] [CHAT]  The Lord of the Legions  You never see it coming.
+[14:37:15] [Server thread] [INFO] [trace] chef_des_legions strikes player x1.70 = 203.3
+[14:37:15] [Server thread] [INFO] [trace] chef_des_legions begins contre at 3.9 from player phase 1
+[14:37:16] [Server thread] [INFO] [SkyShots] q238 throne with the three: lords 1
+[14:37:16] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q238_trone_chef.png  sky=1.249 ms/frame over 68 frames  fps=8  land=scarlet_wastes  dome=color
+[14:37:16] [Server thread] [INFO] [trace] chef_des_legions begins fendoir at 7.0 from player phase 1
+[14:37:17] [Server thread] [INFO] [SkyShots] q235 793 wound: chef_des_legions -340282346638528860000000000000000000000.0 by genericKill
+[14:37:17] [Server thread] [INFO] SkyTester has completed the challenge [The Empty Throne]
+[14:37:17] [Render thread] [INFO] [System] [CHAT] SkyTester has completed the challenge [The Empty Throne]
+[14:37:17] [Render thread] [INFO] Loaded 17 advancements
+[14:37:23] [Server thread] [INFO] [SkyShots] q238 hall: beasts of the Behemoth let in 0 of 12, a zombie outside 1 (then brought inside), a cow true
+[14:37:26] [Server thread] [INFO] [SkyShots] q238 hall after two seconds: [cow, thalven]
+[14:37:26] [Server thread] [INFO] [SkyShots] q238 sanctuary chests with heliorite: 208 of 2000
+[14:37:26] [Server thread] [INFO] [SkyShots] q238 the cartographer's last trade: Offre[rang=5, a=minecraft:map, na=1, b=minecraft:paper, nb=4, out=behemothmoon:carte_des_ruines, n=1, fois=3]
+[14:37:26] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q238_salle.png  sky=0.886 ms/frame over 206 frames  fps=24  land=scarlet_wastes  dome=color
+[14:37:26] [Render thread] [INFO] [SkyShots] q235 done
+[14:37:31] [Render thread] [INFO] [SkyShots] done
+[14:37:32] [Render thread] [INFO] Stopping!
+[14:37:32] [Server thread] [INFO] SkyTester lost connection: Disconnected
+[14:37:32] [Server thread] [INFO] SkyTester left the game
+[14:37:32] [Server thread] [INFO] Stopping singleplayer server as player logged out
+[14:37:32] [Server thread] [INFO] Stopping server
+[14:37:32] [Server thread] [INFO] Saving players
+[14:37:32] [Server thread] [INFO] Saving worlds
+[14:37:33] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:overworld
+[14:37:33] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_end
+[14:37:33] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/behemothmoon:behemoon
+[14:37:33] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_nether
+[14:37:33] [Server thread] [INFO] ThreadedAnvilChunkStorage (skyshots_plain): All chunks are saved
+[14:37:33] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[14:37:33] [Server thread] [INFO] ThreadedAnvilChunkStorage (behemoon): All chunks are saved
+[14:37:33] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[14:37:33] [Server thread] [INFO] ThreadedAnvilChunkStorage: All dimensions are saved

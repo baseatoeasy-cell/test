@@ -1,0 +1,38 @@
+land vale: closest at 672, 100, 640, heart at 763, 100, 731 (reach 128)
+land vale at 763, 78, 731, camera at y=86
+land regolith: closest at 0, 100, 0, heart at 0, 100, 0 (reach 192)
+land regolith at 0, 100, 0, camera at y=69
+land wastes: closest at -832, 100, -768, heart at -923, 100, -859 (reach 128)
+land wastes at -923, 102, -859, camera at y=114
+land sea: closest at -896, 100, -672, heart at -1117, 100, -487 (reach 128)
+land sea at -1117, 63, -487, camera at y=69
+shaders in use: false, dome: color
+scarlet site -922 102 -858, cave BlockPos{x=-915, y=17, z=-854}, sea BlockPos{x=-921, y=63, z=-609}
+scarlet plan: 27 steps
+teleported to -921 103 -845 ok=true
+q235 advancements loaded: 186, recipes 521
+q238 34 heritages; health cap 1000000.0; recipes 20
+q235 302 korvath: korvath.repos, hp 3000, target -
+q238 korvath: health 3000 of 3000, armour 24, attack 70
+q238 korvath x1000: {heliorite=4030, korvath_hammer=140, korvath_horn=121, korvath_ingot=1238, lunar_coal=10892, raw_sanguinite=7937, sanguinite_block=5049, trophee_korvath=1000}
+q235 398 ysmera: ysmera.veille, hp 2000, target -
+q238 ysmera: health 2000 of 2000, armour 16, attack 26
+q238 ysmera x1000: {heliorite=6485, lunar_coal=13089, sanguinite_block=6516, trophee_ysmera=1000, ysmera_bracelet=117, ysmera_grimoire=121, ysmera_sun=1248}
+q235 437 chef_des_legions: chef.garde, hp 5048, target -
+q238 chef_des_legions: health 5048 of 5048, armour 28, attack 104
+q238 chef_des_legions x1000: {heliorite=14943, legion_dragon=121, legion_scale=1238, legion_sword=140, lunar_coal=26076, raw_sanguinite=20094, sanguinite_block=12040, trophee_chef=1000}
+q235 478 thalven: thalven.sommeil, hp 1000, target -
+q238 thalven: health 1000 of 1000, armour 24, attack 92
+q238 thalven x1000: {behemoth_ingot=9937, crescent_crystal=28061, heliorite=8018, lunar_silver_ingot=19833, selenite_gem=12969, thalven_claw=252, thalven_geode=1261}
+q238 throne with two of the three: lords 0, left to beat [thalven]
+shot plain_scarlet_q238_trone_vide.png  sky=2.401 ms/frame over 194 frames  fps=9  land=scarlet_wastes  dome=color
+q238 throne with the three: lords 1
+shot plain_scarlet_q238_trone_chef.png  sky=1.249 ms/frame over 68 frames  fps=8  land=scarlet_wastes  dome=color
+q235 793 wound: chef_des_legions -340282346638528860000000000000000000000.0 by genericKill
+q238 hall: beasts of the Behemoth let in 0 of 12, a zombie outside 1 (then brought inside), a cow true
+q238 hall after two seconds: [cow, thalven]
+q238 sanctuary chests with heliorite: 208 of 2000
+q238 the cartographer's last trade: Offre[rang=5, a=minecraft:map, na=1, b=minecraft:paper, nb=4, out=behemothmoon:carte_des_ruines, n=1, fois=3]
+shot plain_scarlet_q238_salle.png  sky=0.886 ms/frame over 206 frames  fps=24  land=scarlet_wastes  dome=color
+q235 done
+done
