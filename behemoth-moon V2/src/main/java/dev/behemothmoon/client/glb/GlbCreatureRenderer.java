@@ -213,8 +213,11 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
             }
         }
         cendre = (entity.state() & dev.behemothmoon.kharzuul.KharZuul.CENDRE) != 0;
+        lueur = dev.behemothmoon.client.fx.TroneFx.lueur(entity);
         draw(model, pose, poseStack, buffers, light, overlay, hidden);
         cendre = false;
+        lueur = 1.0F;
+        dev.behemothmoon.client.fx.TroneFx.pierre(entity, model, pose, poseStack, buffers, light);
         dev.behemothmoon.client.fx.KharZuulFx.corps(entity, model, pose, poseStack, buffers, partialTick);
         if (entity instanceof dev.behemothmoon.ysmera.Ysmera y && y.cocoon()) {
             dev.behemothmoon.client.fx.SangCocon.draw(poseStack, buffers, now, light);
@@ -244,6 +247,7 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
             }
         }
         poseStack.popPose();
+        dev.behemothmoon.client.fx.TroneFx.trone(entity, poseStack, buffers, partialTick);
         dev.behemothmoon.client.fx.KharZuulFx.ciel(entity, poseStack, buffers, partialTick);
         super.render(entity, entityYaw, partialTick, poseStack, buffers, light);
     }
@@ -313,6 +317,8 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
 
     /** Khar'Zuul - what he raises is drawn as burnt stone (render thread only). */
     private static boolean cendre;
+    /** How bright what glows in him is (he is stone on his throne). */
+    private static float lueur = 1.0F;
 
     private static final ResourceLocation PLAIN = new ResourceLocation("behemothmoon", "textures/entity/glb_plain.png");
 
@@ -353,7 +359,7 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
                 triangles(buffers.getBuffer(base), m, n, prim, pos, nor, tint[0], tint[1], tint[2], tint[3], light, overlay);
                 if (mat.emissiveTexture >= 0 && mat.emissiveTexture < model.textures.length && model.textures[mat.emissiveTexture] != null) {
                     triangles(buffers.getBuffer(RenderType.eyes(model.textures[mat.emissiveTexture])), m, n, prim, pos, nor,
-                            1.0F, 1.0F, 1.0F, 1.0F, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                            lueur, lueur, lueur, 1.0F, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
                 }
             }
         }
@@ -387,7 +393,7 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
     }
 
     /** Each triangle as a quad whose last corner repeats the third (the entity render types are quads). */
-    private static void triangles(VertexConsumer out, Matrix4f m, Matrix3f n, Glb.Primitive prim, float[] pos, float[] nor,
+    public static void triangles(VertexConsumer out, Matrix4f m, Matrix3f n, Glb.Primitive prim, float[] pos, float[] nor,
                                   float r, float g, float b, float a, int light, int overlay) {
         int[] idx = prim.indices;
         float[] uv = prim.uvs;

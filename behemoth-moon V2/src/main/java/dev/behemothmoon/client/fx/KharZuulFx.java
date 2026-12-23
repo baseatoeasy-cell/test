@@ -161,7 +161,7 @@ public final class KharZuulFx {
     // ------------------------------------------------------------------ the call of the wyverns, the falling stars
 
     /** Where whoever looks stands, in the entity's frame. */
-    private static Vec3 oeil(KharZuul k, float partial) {
+    static Vec3 oeil(KharZuul k, float partial) {
         return Minecraft.getInstance().gameRenderer.getMainCamera().getPosition().subtract(k.getPosition(partial));
     }
 
@@ -241,14 +241,14 @@ public final class KharZuulFx {
         }
     }
 
-    private static float alea(int i, int graine) {
+    static float alea(int i, int graine) {
         int h = i * 374761393 + graine * 668265263;
         h = (h ^ h >>> 13) * 1274126177;
         return ((h ^ h >>> 16) & 0xFFFF) / 65536.0F;
     }
 
     /** A flat streak that always shows its width to whoever looks. */
-    private static void trait(PoseStack ps, VertexConsumer out, Vec3 a, Vec3 b, Vec3 vue, float large, float red, float green, float blue) {
+    static void trait(PoseStack ps, VertexConsumer out, Vec3 a, Vec3 b, Vec3 vue, float large, float red, float green, float blue) {
         Vec3 l = b.subtract(a).cross(vue.subtract(a));
         if (l.lengthSqr() < 1.0E-6) {
             return;
@@ -262,7 +262,7 @@ public final class KharZuulFx {
         }
     }
 
-    private static void anneau(PoseStack ps, VertexConsumer out, float a, float b, float h, float red, float green, float blue, boolean couche) {
+    static void anneau(PoseStack ps, VertexConsumer out, float a, float b, float h, float red, float green, float blue, boolean couche) {
         Matrix4f m = ps.last().pose();
         Matrix3f n = ps.last().normal();
         for (int i = 0; i < SEGMENTS; i++) {

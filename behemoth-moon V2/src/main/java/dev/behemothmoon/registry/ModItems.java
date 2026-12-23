@@ -87,11 +87,12 @@ public final class ModItems {
     });
     /** v2.36.0 - the vigil stones (block/VeilleBlock). */
     static {
-        for (var v : new Object[][]{{"veille_de_korvath", 0}, {"veille_d_ysmera", 1}, {"veille_du_chef", 2}, {"veille_de_thalven", 3}}) {
+        for (var v : new Object[][]{{"veille_de_korvath", 0}, {"veille_d_ysmera", 1}, {"veille_du_chef", 2}, {"veille_de_thalven", 3}, {"veille_de_khar_zuul", 4}}) {
             ITEMS.register((String) v[0], () -> new BlockItem(switch ((int) v[1]) {
                 case 0 -> ModBlocks.VEILLE_KORVATH.get();
                 case 1 -> ModBlocks.VEILLE_YSMERA.get();
                 case 2 -> ModBlocks.VEILLE_CHEF.get();
+                case 4 -> ModBlocks.VEILLE_KHAR_ZUUL.get();
                 default -> ModBlocks.VEILLE_THALVEN.get();
             }, new Item.Properties().rarity(Rarity.EPIC).fireResistant()));
         }

@@ -89,6 +89,7 @@ public final class BehemothMoon {
         dev.behemothmoon.legion.ArchitectureLegion.register(modBus);
         dev.behemothmoon.croissant.ArchitectureCroissant.register(modBus);
         dev.behemothmoon.thalven.Astrolabe.register(modBus);
+        dev.behemothmoon.boussole.Boussole.register(modBus); // the son's compass: the way to Khar'Zuul
         dev.behemothmoon.croissant.Escales.register(modBus); // v2.36.0 - its people, their posts and goods
         dev.behemothmoon.val.Meubles.register(modBus); // the elders' furniture, the two trophies
         dev.behemothmoon.aelthir.MiroirAelthir.register(modBus);

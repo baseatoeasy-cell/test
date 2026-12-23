@@ -80,9 +80,11 @@ public final class ModBlocks {
     public static final RegistryObject<Block> VEILLE_CHEF = vigil("veille_du_chef", "chef_des_legions");
     /** Thalven's, in his sanctuary: it goes out for good once he is freed. */
     public static final RegistryObject<Block> VEILLE_THALVEN = vigil("veille_de_thalven", "thalven");
+    /** Khar'Zuul's: set in the ground of his island, it keeps his throne. */
+    public static final RegistryObject<Block> VEILLE_KHAR_ZUUL = vigil("veille_de_khar_zuul", "khar_zuul");
     @SuppressWarnings("DataFlowIssue")
     public static final RegistryObject<BlockEntityType<dev.behemothmoon.block.VeilleBlock.Entite>> VEILLE = BLOCK_ENTITIES.register("veille",
-            () -> BlockEntityType.Builder.of(dev.behemothmoon.block.VeilleBlock.Entite::new, VEILLE_KORVATH.get(), VEILLE_YSMERA.get(), VEILLE_CHEF.get(), VEILLE_THALVEN.get()).build(null));
+            () -> BlockEntityType.Builder.of(dev.behemothmoon.block.VeilleBlock.Entite::new, VEILLE_KORVATH.get(), VEILLE_YSMERA.get(), VEILLE_CHEF.get(), VEILLE_THALVEN.get(), VEILLE_KHAR_ZUUL.get()).build(null));
 
     /** v2.36.0 - the ballista (legion/Baliste); its block is registered with the Legion's architecture. */
     public static final RegistryObject<BlockEntityType<dev.behemothmoon.legion.Baliste.Affut>> BALISTE = BLOCK_ENTITIES.register("baliste",

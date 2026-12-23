@@ -34,6 +34,11 @@ public final class Paroles {
                 recentes.removeFirst();
             }
         }
+        return ligne(cle);
+    }
+
+    /** His name, then his words. */
+    public static Component ligne(String cle) {
         return Component.empty()
                 .append(Component.literal("Khar'Zuul  ").withStyle(s -> s.withColor(0xFF9E54).withBold(true)))
                 .append(Component.translatable(PREFIXE + cle).withStyle(s -> s.withColor(0xFFE8D2)))

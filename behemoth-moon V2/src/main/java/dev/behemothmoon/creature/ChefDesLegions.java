@@ -576,6 +576,9 @@ public final class ChefDesLegions extends Duel {
             if (deathTime == 66) {
                 voice.once("mort2");
             }
+            if (deathTime == 74) {
+                dev.behemothmoon.boussole.Boussole.tomber(this); // the compass that leads to his father
+            }
         }
         super.tickDeath();
     }

@@ -90,10 +90,15 @@ public final class Essai {
                 KharZuul.ESSAI.add(a);
                 KharZuul.journal = Essai::note;
                 ecrire("apparu : " + roi.etat() + ", boite " + roi.getBbWidth() + " x " + roi.getBbHeight());
-                roi.provoquer(a);
+                roi.sleepAt(new BlockPos(0, Y, 0));
+                a.setPos(0, Y + 1, 8);
+            } else if (t > 0 && !combattu) {
+                trone(w);
             } else if (t > 0 && fini < 0) {
                 combat(w);
-            } else if (fini >= 0 && t > fini + 200) {
+            } else if (fini >= 0 && t > fini + 100 && t <= fini + 100 + 1500) {
+                retour(w, t - fini - 100);
+            } else if (fini >= 0 && t > fini + 1600) {
                 rapport();
                 e.getServer().halt(false);
                 fini = Integer.MAX_VALUE - 1000;
@@ -169,6 +174,76 @@ public final class Essai {
             p.startUsingItem(InteractionHand.MAIN_HAND);
         } else if (!boit && !(profil.equals("bouclier") && t % 70 < 50) && p.isUsingItem()) {
             p.stopUsingItem();
+        }
+    }
+
+    // ------------------------------------------------------------------ the throne: he waits, he speaks, he rises
+
+    private static boolean combattu;
+    private static String vu = "";
+
+    private static void dire(String s) {
+        if (!s.equals(vu)) {
+            vu = s;
+            ecrire("  trone : " + s + "   en (" + String.format("%.1f %.1f %.1f", roi.getX(), roi.getY(), roi.getZ()) + ") clip " + roi.clip());
+        }
+    }
+
+    /** The answers of this pass, in order; -1 when he has nothing to answer, he only listens. */
+    private static void trone(ServerLevel w) {
+        dire(roi.audience().resume());
+        if (t == 30) {
+            var solides = w.getEntityCollisions(a, new AABB(-0.3, Y + 1.2, 4.0, 0.3, Y + 2.0, 4.6));
+            ecrire("assis : " + roi.assis() + ", marches solides : " + !solides.isEmpty() + ", dossier : " + !w.getEntityCollisions(a, new AABB(-0.3, Y + 7, -3.6, 0.3, Y + 8, -3.2)).isEmpty() + ", regard " + roi.getYRot());
+            roi.hurt(w.damageSources().playerAttack(a), 9);
+            ecrire("frappe assis : vie " + roi.getHealth());
+        }
+        String n = roi.audience().noeud();
+        if (!n.isEmpty() && t % 70 == 0) {
+            roi.audience().repondre(a, n, 0);
+        }
+        a.setPos(0, Y + 1, roi.getZ() > 1.5 ? roi.getZ() + 6 : 8);
+        if (roi.trone() == 2 && !combattu) {
+            combattu = true;
+            ecrire("le trone tombe, il est debout : " + roi.etat() + " en " + String.format("%.2f %.2f %.2f", roi.getX(), roi.getY(), roi.getZ()));
+        }
+    }
+
+    /** A second one: the player dies in front of him; he goes back to his throne, and remembers. */
+    private static void retour(ServerLevel w, int u) {
+        if (u == 1) {
+            KharZuul.ESSAI.remove(b);
+            roi = (KharZuul) ModCreatures.TYPES.get("khar_zuul").get().spawn(w, new BlockPos(0, Y + 1, 0), MobSpawnType.COMMAND);
+            roi.sleepAt(new BlockPos(0, Y, 0));
+            a.setPos(0, Y + 1, 9);
+        } else if (u == 10) {
+            roi.provoquer(a);
+            ecrire("deuxieme roi, en combat : " + roi.etat() + ", trone " + roi.trone());
+        } else if (u == 120) {
+            roi.deuil(a);
+            KharZuul.ESSAI.remove(a);
+            ecrire("le joueur meurt : " + roi.etat() + " en " + String.format("%.1f %.1f", roi.getX(), roi.getZ()));
+        } else if (u == 400) {
+            ecrire("dix secondes plus tard : assis " + roi.assis() + ", trone " + roi.trone() + ", vie " + roi.getHealth() + "/" + roi.getMaxHealth() + " en " + String.format("%.1f %.1f", roi.getX(), roi.getZ()));
+            KharZuul.ESSAI.add(a);
+            a.setPos(0, Y + 1, 8);
+            net.minecraft.nbt.CompoundTag k = new net.minecraft.nbt.CompoundTag();
+            roi.addAdditionalSaveData(k);
+            roi.readAdditionalSaveData(k);
+            ecrire("sauve et relu : assis " + roi.assis() + ", souvenirs " + k.getList("KzSouvenirs", 10).size());
+            roi.audience().ouvrir(a, false);
+        } else if (u > 400) {
+            dire(roi.audience().resume());
+            String n = roi.audience().noeud();
+            if (!n.isEmpty() && u % 60 == 0) {
+                roi.audience().repondre(a, n, n.startsWith("mort") ? 1 : n.equals("ordre") ? 1 : 0); // he asks why, then goes home
+            }
+            if (u == 1300) {
+                roi.audience().ouvrir(a, false);
+            }
+            if (u == 1480) {
+                roi.discard();
+            }
         }
     }
 

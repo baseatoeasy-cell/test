@@ -34,7 +34,7 @@ public final class KharZuulEvents {
         if (e.getEntity() instanceof ServerPlayer p && p.level() instanceof ServerLevel w) {
             for (KharZuul k : w.getEntitiesOfClass(KharZuul.class, p.getBoundingBox().inflate(KharZuul.ARENE))) {
                 if (k.combattants().contains(p)) {
-                    k.deuil();
+                    k.deuil(p);
                 }
             }
         }

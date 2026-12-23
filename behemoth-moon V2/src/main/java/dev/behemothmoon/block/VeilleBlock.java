@@ -210,6 +210,9 @@ public final class VeilleBlock extends BaseEntityBlock {
                 return;
             }
             VeilleBlock b = (VeilleBlock) s.getBlock();
+            if (b.boss.equals("khar_zuul")) {
+                dev.behemothmoon.boussole.Boussole.Trones.noter(w, p.above(), s.getValue(LIT)); // where the son's compass points
+            }
             if (!s.getValue(LIT)) {
                 if (w.getGameTime() - e.out > REST && !b.boss.equals("thalven")) {
                     light(w, p, s);

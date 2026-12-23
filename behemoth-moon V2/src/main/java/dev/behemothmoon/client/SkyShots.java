@@ -7931,6 +7931,136 @@ public final class SkyShots {
 
     private static dev.behemothmoon.kharzuul.KharZuul zuul;
 
+    private static dev.behemothmoon.kharzuul.KharZuul zuulClient(Minecraft mc) {
+        for (var e : mc.level.entitiesForRendering()) {
+            if (e instanceof dev.behemothmoon.kharzuul.KharZuul k) {
+                return k;
+            }
+        }
+        return null;
+    }
+
+    private static int zuulRepond(Minecraft mc, String noeud, int choix) {
+        var k = zuulClient(mc);
+        log("trone: " + noeud + " -> " + choix + ", ecran " + (mc.screen == null ? "aucun" : mc.screen.getClass().getSimpleName()) + ", clip " + (k == null ? "?" : k.clip()));
+        if (k != null) {
+            dev.behemothmoon.kharzuul.Audience.envoyer(k.getId(), noeud, choix);
+        }
+        return 5;
+    }
+
+    /** His stone in the ground, the way there with the son's compass, what is said, the star, the rise, the throne that falls. */
+    private static void kharzuulTrone(Minecraft mc, MinecraftServer server, Vec3 c, int bx, int y, int bz) {
+        java.util.function.BiConsumer<Vec3, float[]> aller = (p, r) -> STEPS.add(mc2 -> {
+            yaw = r[0];
+            pitch = r[1];
+            aiming = r[2] > 0;
+            return teleport(mc2, p) ? (int) r[3] : 1;
+        });
+        aller.accept(c.add(0, 1.0, -30), new float[]{0, -4, 1, 20});
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> server.getLevel(Behemoon.LEVEL).setBlockAndUpdate(new BlockPos(bx, y, bz), dev.behemothmoon.registry.ModBlocks.VEILLE_KHAR_ZUUL.get().defaultBlockState()
+                    .setValue(dev.behemothmoon.block.VeilleBlock.FACING, net.minecraft.core.Direction.NORTH)));
+            command(server, "give @p behemothmoon:boussole_du_fils");
+            return 140;
+        });
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerPlayer p = sp(server);
+                p.getInventory().selected = 0;
+                p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(dev.behemothmoon.boussole.Boussole.OBJET.get()));
+                var r = dev.behemothmoon.boussole.Boussole.OBJET.get().use(p.level(), p, net.minecraft.world.InteractionHand.MAIN_HAND);
+                log("boussole: " + r.getResult() + " " + p.getMainHandItem().getTag());
+            });
+            return 40;
+        });
+        STEPS.add(mc2 -> {
+            var k = zuulClient(mc2);
+            log("trone: roi " + (k == null ? "ABSENT" : k.position() + " assis " + k.assis() + " trone " + k.trone() + " clip " + k.clip()) + ", cap " + dev.behemothmoon.client.CapHud.cap());
+            return shot(mc2, "kz_trone_01_boussole");
+        });
+        aller.accept(c.add(-7.5, 0.4, -10.5), new float[]{-35.5F, -14, 1, 24});
+        STEPS.add(mc2 -> shot(mc2, "kz_trone_02_statue"));
+        aller.accept(c.add(0, 0.02, -8.2), new float[]{0, -30, 1, 10});
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                armoured(sp(server));
+                sp(server).setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, net.minecraft.world.item.ItemStack.EMPTY);
+            });
+            command(server, "effect give @a minecraft:resistance infinite 4 true");
+            aiming = false;
+            keepScreen = true;
+            var k = zuulClient(mc2);
+            if (k != null) {
+                // (the way a click on a step goes: the part speaks for itself)
+                k.getParts()[0].interact(mc2.player, net.minecraft.world.InteractionHand.MAIN_HAND);
+            }
+            return 46;
+        });
+        STEPS.add(mc2 -> shot(mc2, "kz_trone_03_il_s_eveille"));
+        STEPS.add(mc2 -> 50);
+        STEPS.add(mc2 -> {
+            if (mc2.screen instanceof dev.behemothmoon.client.AudienceEcran e) {
+                e.toutDire(1);
+            }
+            return 3;
+        });
+        STEPS.add(mc2 -> shot(mc2, "kz_trone_04_premiers_mots"));
+        String[][] suite = {{"ouvre", "2", "30"}, {"r_silence", "0", "44"}, {"monde_1", "0", "30"}, {"monde_2", "1", "30"}, {"r_coeur", "0", "20"}, {"offre_1", "0", "20"}, {"offre_2", "0", "70"}, {"menace_1", "0", "30"}};
+        for (int i = 0; i < suite.length; i++) {
+            String[] q = suite[i];
+            int n = i;
+            STEPS.add(mc2 -> zuulRepond(mc2, q[0], Integer.parseInt(q[1])));
+            STEPS.add(mc2 -> Integer.parseInt(q[2]));
+            if (n == 1 || n == 2 || n == 6 || n == 7) {
+                STEPS.add(mc2 -> {
+                    if (mc2.screen instanceof dev.behemothmoon.client.AudienceEcran e) {
+                        e.toutDire(0);
+                    }
+                    return 3;
+                });
+                STEPS.add(mc2 -> shot(mc2, "kz_trone_0" + (n == 1 ? "5_ce_qui_reste" : n == 2 ? "6_son_frere" : n == 6 ? "7_menace" : "8_dernier_choix")));
+            }
+        }
+        STEPS.add(mc2 -> zuulRepond(mc2, "menace_2", 0));
+        STEPS.add(mc2 -> 70);
+        STEPS.add(mc2 -> zuulRepond(mc2, "debout", 0));
+        // from the side, to see him rise
+        int[][] leve = {{29, 1}, {41, 2}, {82, 3}, {122, 4}, {170, 5}, {222, 6}, {256, 7}, {268, 8}, {300, 9}};
+        int[] depart = {0};
+        STEPS.add(mc2 -> {
+            depart[0] = 0;
+            keepScreen = false;
+            aiming = true;
+            yaw = -30;
+            pitch = -13;
+            server.executeBlocking(() -> sp(server).connection.teleport(c.x - 6.4, c.y, c.z - 11.5, -30, -13));
+            return 1;
+        });
+        for (int[] q : leve) {
+            STEPS.add(mc2 -> {
+                var k = zuulClient(mc2);
+                int u = k == null ? 9999 : (int) mc2.level.getGameTime() - k.clipStart();
+                if (k != null && (q[1] <= 7 ? k.clip().endsWith("trone_leve") && u < q[0] : depart[0]++ < (q[1] == 8 ? 14 : 34))) {
+                    index--; // (not yet: the same step again)
+                    polling = true;
+                    return 1;
+                }
+                log("trone: " + (k == null ? "ABSENT" : k.clip() + " a " + u + " trone " + k.trone() + " en " + k.position()));
+                return shot(mc2, "kz_trone_1" + q[1] + "_leve_" + q[0]);
+            });
+        }
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
+                moon.setBlockAndUpdate(new BlockPos(bx, y, bz), net.minecraft.world.level.block.Blocks.POLISHED_BLACKSTONE.defaultBlockState());
+                moon.getEntitiesOfClass(dev.behemothmoon.kharzuul.KharZuul.class, new net.minecraft.world.phys.AABB(new BlockPos(bx, y, bz)).inflate(90)).forEach(net.minecraft.world.entity.Entity::discard);
+                sp(server).setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+            });
+            return 20;
+        });
+    }
+
     /** The boss in the real game: his poses at the instant of each blow, then his attacks for good against the tester. */
     private static void kharzuul(Minecraft mc) {
         MinecraftServer server = mc.getSingleplayerServer();
@@ -7953,6 +8083,13 @@ public final class SkyShots {
                     }
                 }
                 server.setDifficulty(Difficulty.HARD, true);
+            });
+            return 40;
+        });
+        kharzuulTrone(mc, server, c, bx, y, bz);
+        STEPS.add(mc2 -> {
+            server.executeBlocking(() -> {
+                ServerLevel moon = server.getLevel(Behemoon.LEVEL);
                 zuul = (dev.behemothmoon.kharzuul.KharZuul) dev.behemothmoon.registry.ModCreatures.TYPES.get("khar_zuul").get().create(moon);
                 zuul.moveTo(c.x, c.y, c.z, 180, 0);
                 zuul.setYRot(180);

@@ -59,7 +59,7 @@ import java.util.function.Consumer;
  * phases and the heart, this class gives them a body: his clips, his blows at the very instant the clip strikes, the dead
  * and the shadows he raises. TEST VERSION (branch khar-zuul): the figures are bases to be tuned.
  */
-public final class KharZuul extends BehemoonCreature {
+public final class KharZuul extends BehemoonCreature implements dev.behemothmoon.creature.Veilleur {
 
     public static final String PRE = "khar_zuul.";
     /** How far from him a player is in the fight. */
@@ -75,6 +75,20 @@ public final class KharZuul extends BehemoonCreature {
     private static final EntityDataAccessor<Integer> TROU = SynchedEntityData.defineId(KharZuul.class, EntityDataSerializers.INT);
     /** Where his ray strikes: the light is drawn from it. */
     private static final EntityDataAccessor<org.joml.Vector3f> VISEE = SynchedEntityData.defineId(KharZuul.class, EntityDataSerializers.VECTOR3);
+    /** His throne: where it stands, the way it looks, its state (0 none, 1 whole, 2 breaking, 3 coming back) and since when. */
+    private static final EntityDataAccessor<java.util.Optional<BlockPos>> SIEGE = SynchedEntityData.defineId(KharZuul.class, EntityDataSerializers.OPTIONAL_BLOCK_POS);
+    private static final EntityDataAccessor<Float> SIEGE_CAP = SynchedEntityData.defineId(KharZuul.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Integer> TRONE = SynchedEntityData.defineId(KharZuul.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> TRONE_T = SynchedEntityData.defineId(KharZuul.class, EntityDataSerializers.INT);
+    /** How much of him is still stone (hundredths). */
+    private static final EntityDataAccessor<Integer> PIERRE = SynchedEntityData.defineId(KharZuul.class, EntityDataSerializers.INT);
+    public static final double TRONE_BRISE = 3.1;
+    private PartieDeTrone[] pieces;
+    private Audience audience;
+    /** The stone set in the ground of his island that keeps his place (null: he was called by an egg). */
+    private BlockPos veille;
+    private long dernierTick = -1;
+    private float pierreVue;
     private float auraVue, trouVue, trouHaut = 14, trouHautO = 14;
     /** What the hammer takes: through armour, shield, enchantments and potions. */
     private static final net.minecraft.resources.ResourceKey<net.minecraft.world.damagesource.DamageType> COUP_DE_MARTEAU = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DAMAGE_TYPE, dev.behemothmoon.BehemothMoon.id("marteau_de_khar_zuul"));
@@ -136,6 +150,14 @@ public final class KharZuul extends BehemoonCreature {
         morts = new ArrayList<>();
         ombres = new ArrayList<>();
         ailes = new ArrayList<>();
+        audience = new Audience(this);
+        pieces = new PartieDeTrone[PartieDeTrone.PIECES.length];
+        for (int i = 0; i < pieces.length; i++) {
+            pieces[i] = new PartieDeTrone(this, PartieDeTrone.PIECES[i]);
+            if (level.isClientSide) {
+                pieces[i].setId(-1000 - getId() * 8 - i); // (a number the server does not know: a click on the throne speaks for itself)
+            }
+        }
         setPersistenceRequired();
         setMaxUpStep(2.1F);
         barre.setVisible(false);
@@ -153,6 +175,261 @@ public final class KharZuul extends BehemoonCreature {
         entityData.define(AURA, 0);
         entityData.define(TROU, 0);
         entityData.define(VISEE, new org.joml.Vector3f());
+        entityData.define(SIEGE, java.util.Optional.empty());
+        entityData.define(SIEGE_CAP, 0.0F);
+        entityData.define(TRONE, 0);
+        entityData.define(TRONE_T, 0);
+        entityData.define(PIERRE, 0);
+    }
+
+    // ------------------------------------------------------------------ the throne
+
+    /** The middle of the throne, on the ground of the arena; null: he has none. */
+    public Vec3 siege() {
+        BlockPos p = entityData.get(SIEGE).orElse(null);
+        return p == null ? null : new Vec3(p.getX() + 0.5, p.getY(), p.getZ() + 0.5);
+    }
+
+    public float siegeCap() {
+        return entityData.get(SIEGE_CAP);
+    }
+
+    public int trone() {
+        return entityData.get(TRONE);
+    }
+
+    /** Seconds since the throne began to break, or to come back. */
+    public float troneDepuis(float partial) {
+        return ((int) level().getGameTime() - entityData.get(TRONE_T) + partial) / 20.0F;
+    }
+
+    public float pierreVue() {
+        return pierreVue;
+    }
+
+    /** On his throne, or rising from it: the fight has not begun. */
+    public boolean assis() {
+        return !eveille && siege() != null && trone() != 0 && trone() != 2;
+    }
+
+    public Audience audience() {
+        return audience;
+    }
+
+    private void trone(int etat) {
+        entityData.set(TRONE, etat);
+        entityData.set(TRONE_T, (int) level().getGameTime());
+    }
+
+    /** He sits: at the place he already has, or here. Straight along an axis, for the steps are blocks. */
+    private void asseoir(BlockPos ou, float yaw) {
+        entityData.set(SIEGE, java.util.Optional.of(ou.immutable()));
+        entityData.set(SIEGE_CAP, Mth.wrapDegrees(Math.round(yaw / 90.0F) * 90.0F));
+        reprendrePlace(1);
+    }
+
+    private void reprendrePlace(int etat) {
+        if (siege() == null) {
+            asseoir(blockPosition(), getYRot());
+            return;
+        }
+        trone(etat);
+        entityData.set(PIERRE, 100);
+        audience.dormir();
+        play(PRE + "trone_dort", true);
+        tenir(siege());
+    }
+
+    private void tenir(Vec3 ou) {
+        getNavigation().stop();
+        setNoGravity(true);
+        setDeltaMovement(Vec3.ZERO);
+        setPos(ou.x, ou.y, ou.z);
+        float y = siegeCap();
+        setYRot(y);
+        yBodyRot = y;
+        yHeadRot = y;
+        cap = y;
+    }
+
+    @Override
+    public BlockPos vigil() {
+        return veille;
+    }
+
+    @Override
+    public void sleepAt(BlockPos stone) {
+        veille = stone;
+        asseoir(stone.above(), getYRot());
+    }
+
+    void assisJoue(String nom, boolean boucle) {
+        if (!clip().equals(PRE + nom) || clipLoops() != boucle) {
+            entityData.set(RYTHME, 1.0F);
+            play(PRE + nom, boucle);
+        }
+    }
+
+    double dureeDe(String nom) {
+        return species().duration(PRE + nom);
+    }
+
+    void pierre(int centiemes) {
+        entityData.set(PIERRE, centiemes);
+    }
+
+    boolean penche() {
+        return clip().equals(PRE + "trone_menace") || clip().equals(PRE + "trone_menace_tient");
+    }
+
+    /** His voice, under the words. */
+    void voix(float hauteur) {
+        son("voix", position().add(0, 7, 0), hauteur);
+    }
+
+    /** The crust of stone gives way when he moves: dust falls from him at these instants. */
+    void crisse(ServerLevel w, double t, double... quand) {
+        for (double q : quand) {
+            if (t >= q && t < q + 0.05) {
+                son("pierre", position().add(0, 6, 0), 0.9F + random.nextFloat() * 0.2F);
+                Vec3 f = Vec3.directionFromRotation(0, siegeCap());
+                BlockState b = net.minecraft.world.level.block.Blocks.DEEPSLATE.defaultBlockState();
+                w.sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, b), getX() + f.x * 1.2, getY() + 6.4, getZ() + f.z * 1.2, 46, 1.3, 0.9, 1.3, 0.05);
+                w.sendParticles(ParticleTypes.ASH, getX() + f.x * 1.4, getY() + 5.6, getZ() + f.z * 1.4, 60, 1.6, 1.4, 1.6, 0.01);
+            }
+        }
+    }
+
+    /** Where the clip puts him, from the seat. */
+    private Vec3 auLeve(double t) {
+        float[] q = species().rootAt(clip(), (float) Mth.clamp(t, 0, species().duration(clip())));
+        Vec3 s = siege();
+        if (q == null || s == null) {
+            return position();
+        }
+        double r = Math.toRadians(siegeCap()), c = Math.cos(r), n = Math.sin(r);
+        return s.add(q[0] * c - q[2] * n, 0, q[0] * n + q[2] * c);
+    }
+
+    /** He rises, one image after the other. True once he stands in front of the ruins of his throne. */
+    boolean seLeve(ServerLevel w, double t, boolean vite) {
+        double fin = species().duration(clip()), casse = vite ? 7.75 : 12.25, av = t - 0.05;
+        tenir(auLeve(t));
+        double etoile = 2.05;
+        pierre(vite ? (t < 0.4 ? 45 : t < 1.6 ? 18 : 0) : t < etoile ? 42 : t < 3.4 ? 16 : 0);
+        entityData.set(AURA, (int) (60 * Mth.clamp((t - (vite ? 4 : 7)) / 3, 0, 1)));
+        if (!vite) {
+            if (passe(av, t, 0.10)) {
+                son("etoile", position().add(0, 12, 0), 1.0F);
+            }
+            if (passe(av, t, etoile)) {
+                Vec3 c = position().add(Vec3.directionFromRotation(0, siegeCap()).scale(0.9)).add(0, 6.0, 0);
+                son("eveil", c, 1.0F);
+                Effets.part(w, Effets.ROUGE, c, 90, 0.7, 0.35);
+                Effets.part(w, ParticleTypes.FLASH, c, 1, 0, 0);
+                Effets.part(w, ParticleTypes.LAVA, c, 24, 0.5, 0);
+                crisse(w, 0, 0);
+            }
+        }
+        double pousse = vite ? 1.0 : 3.9;
+        crisse(w, t, vite ? 0.5 : 2.5, pousse, pousse + 0.7, pousse + 1.5);
+        if (passe(av, t, pousse + 0.3)) {
+            son("rugit", position().add(0, 6, 0), 0.8F);
+        }
+        for (double pas : vite ? new double[]{5.15, 6.15, 7.0, 8.0} : new double[]{9.2, 10.45, 11.55, 12.6}) {
+            if (passe(av, t, pas)) {
+                son("pas", position(), 0.9F);
+                Effets.part(w, ParticleTypes.CAMPFIRE_COSY_SMOKE, position().add(0, 0.4, 0), 6, 0.8, 0.01);
+            }
+        }
+        // whoever stands in his way is moved aside
+        for (ServerPlayer p : w.players()) {
+            Vec3 d = p.position().subtract(position()).multiply(1, 0, 1);
+            if (t > pousse && !p.isSpectator() && d.length() < 2.4 && Math.abs(p.getY() - getY()) < 6) {
+                d = d.lengthSqr() < 0.01 ? Vec3.directionFromRotation(0, siegeCap() + 90) : d.normalize();
+                p.setDeltaMovement(d.x * 0.45, 0.12, d.z * 0.45);
+                p.hurtMarked = true;
+            }
+        }
+        if (passe(av, t, casse)) {
+            briser(w);
+        }
+        return t >= fin;
+    }
+
+    /** What is left of his throne falls down behind him: the arena is free. */
+    private void briser(ServerLevel w) {
+        trone(2);
+        Vec3 s = siege();
+        son("trone", s.add(0, 3, 0), 1.0F);
+        BlockState b = net.minecraft.world.level.block.Blocks.DEEPSLATE_TILES.defaultBlockState();
+        w.sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, b), s.x, s.y + 3.5, s.z, 260, 2.2, 2.4, 2.2, 0.1);
+        w.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, s.x, s.y + 1, s.z, 50, 2.4, 0.8, 2.4, 0.03);
+    }
+
+    /** He is standing: the fight begins with the one who has made him rise, or with whoever is there. */
+    void debout(ServerLevel w, UUID id) {
+        setNoGravity(false);
+        entityData.set(PIERRE, 0);
+        boucle("garde");
+        recenser(w);
+        ServerPlayer p = null;
+        for (ServerPlayer x : presents) {
+            p = p == null || x.getUUID().equals(id) ? x : p;
+        }
+        if (p != null) {
+            commencer(p);
+            return;
+        }
+        for (ServerPlayer x : w.players()) {
+            if (x.getUUID().equals(id)) {
+                x.displayClientMessage(Component.translatable("behemothmoon.trone.creatif"), true);
+            }
+        }
+        reprendrePlace(3);
+    }
+
+    @Override
+    public boolean isMultipartEntity() {
+        return true;
+    }
+
+    @Override
+    public net.minecraftforge.entity.PartEntity<?>[] getParts() {
+        return pieces;
+    }
+
+    @Override
+    public boolean canCollideWith(Entity e) {
+        return !(e instanceof PartieDeTrone) && super.canCollideWith(e);
+    }
+
+    @Override
+    public AABB getBoundingBoxForCulling() {
+        AABB b = super.getBoundingBoxForCulling();
+        Vec3 s = trone() == 0 ? null : siege();
+        return s == null ? b : b.minmax(new AABB(s.x - 7, s.y, s.z - 7, s.x + 7, s.y + 11, s.z + 7));
+    }
+
+    /** Client: where his face is, for whoever speaks to him. */
+    public Vec3 visage() {
+        float t = clipLoops() ? 0 : ((int) level().getGameTime() - clipStart()) / 20.0F;
+        float[] f = species().fxAt(clip() + "@tete", t);
+        return f == null ? position().add(0, 6.8, 0) : fxWorld(f, yBodyRot)[0];
+    }
+
+    private void placerPieces() {
+        if (pieces == null) {
+            return;
+        }
+        Vec3 s = siege();
+        boolean la = s != null && !isRemoved() && (trone() == 1 || trone() == 3);
+        for (PartieDeTrone p : pieces) {
+            p.xo = p.getX();
+            p.yo = p.getY();
+            p.zo = p.getZ();
+            p.placer(s, siegeCap(), la);
+        }
     }
 
     public float auraVue() {
@@ -217,7 +494,19 @@ public final class KharZuul extends BehemoonCreature {
     @Override
     public void tick() {
         super.tick();
+        placerPieces();
         if (level().isClientSide) {
+            pierreVue += (entityData.get(PIERRE) / 100.0F - pierreVue) * (tickCount < 3 ? 1.0F : 0.14F);
+            float u = ((int) level().getGameTime() - clipStart()) / 20.0F;
+            if (siege() != null && clip().startsWith(PRE + "trone_leve") && u >= 0 && u < species().duration(clip())) {
+                // his feet are on the steps: his place is read from the very image that is drawn, not from the server's messages
+                Vec3 a = auLeve(u), b = auLeve(u + 0.05);
+                setPos(b.x, b.y, b.z);
+                xo = xOld = a.x;
+                yo = yOld = a.y;
+                zo = zOld = a.z;
+                lerpSteps = 0;
+            }
             float[] tete = species().fxAt(clip() + "@tete", clipLoops() ? 0 : (level().getGameTime() - clipStart()) / 20.0F * clipRate());
             trouHautO = trouHaut;
             trouHaut += ((tete == null ? getBbHeight() : tete[1]) + 5.2F + trouVue - trouHaut) * 0.16F;
@@ -320,14 +609,19 @@ public final class KharZuul extends BehemoonCreature {
         setTarget(p);
         cerveau.oublier();
         cerveau.souffle(tickCount, 2.6);
+        if (trone() == 1 || trone() == 3) {
+            trone(0);
+        }
+        setNoGravity(false);
+        entityData.set(PIERRE, 0);
         barre.setVisible(true);
-        dire("rencontre");
         note("combat");
         if (level() instanceof ServerLevel w) {
             son("rugit", position(), 1.0F);
             for (ServerPlayer s : w.players()) {
                 if (s.distanceToSqr(this) < ARENE * ARENE) {
                     s.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket(10, 60, 16));
+                    s.connection.send(new net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket(Component.translatable("behemothmoon.trone.titre").withStyle(net.minecraft.ChatFormatting.GOLD)));
                     s.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket(Component.literal("KHAR'ZUUL").withStyle(net.minecraft.ChatFormatting.DARK_RED, net.minecraft.ChatFormatting.BOLD)));
                 }
             }
@@ -339,7 +633,14 @@ public final class KharZuul extends BehemoonCreature {
 
     public void poser(int variante, String clip) {
         mannequin = true;
-        entityData.set(AURA, variante == 2 ? 95 : variante == 1 ? 0 : 60);
+        if (clip.startsWith("trone_")) {
+            asseoir(blockPosition(), getYRot());
+            entityData.set(PIERRE, clip.equals("trone_dort") ? 100 : clip.startsWith("trone_menace") ? 40 : clip.startsWith("trone_leve") ? 0 : 52);
+        } else {
+            trone(0);
+            entityData.set(PIERRE, 0);
+        }
+        entityData.set(AURA, clip.startsWith("trone_") ? 0 : variante == 2 ? 95 : variante == 1 ? 0 : 60);
         entityData.set(TROU, variante == 2 ? 52 : variante == 1 ? 36 : 0);
         if (variant() != variante) {
             setVariant(variante);
@@ -370,6 +671,7 @@ public final class KharZuul extends BehemoonCreature {
 
     public void provoquer(Player p) {
         eveille = false;
+        trone(0);
         if (level() instanceof ServerLevel w) {
             recenser(w);
         }
@@ -398,12 +700,25 @@ public final class KharZuul extends BehemoonCreature {
         setInvisible(false);
         setNoGravity(false);
         barre.setVisible(false);
+        // no one is left standing: his throne comes back under him, and he waits again
+        reprendrePlace(3);
+        if (level() instanceof ServerLevel w) {
+            Vec3 c = position();
+            son("trone", c.add(0, 3, 0), 0.7F);
+            w.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, c.x, c.y + 1, c.z, 60, 2.4, 1.2, 2.4, 0.02);
+        }
     }
 
     @Override
     public InteractionResult mobInteract(Player p, InteractionHand hand) {
         if (p.isSpectator()) {
             return InteractionResult.PASS;
+        }
+        if (assis()) {
+            if (hand == InteractionHand.MAIN_HAND && p instanceof ServerPlayer x) {
+                audience.ouvrir(x, false);
+            }
+            return hand == InteractionHand.MAIN_HAND ? InteractionResult.sidedSuccess(level().isClientSide) : InteractionResult.PASS;
         }
         commencer(p);
         return InteractionResult.sidedSuccess(level().isClientSide);
@@ -427,7 +742,11 @@ public final class KharZuul extends BehemoonCreature {
         }
         Entity qui = source.getEntity();
         if (!eveille) {
-            if (qui instanceof Player p) {
+            if (assis()) {
+                if (qui instanceof ServerPlayer p && audience.etat() == Audience.Etat.DORT && p.distanceToSqr(siege()) < 14 * 14) {
+                    audience.ouvrir(p, true);
+                }
+            } else if (qui instanceof Player p) {
                 commencer(p);
             }
             return false;
@@ -604,9 +923,29 @@ public final class KharZuul extends BehemoonCreature {
         if (!(level() instanceof ServerLevel w) || !isAlive() || mannequin) {
             return;
         }
+        long maintenant = w.getGameTime();
+        boolean longtemps = dernierTick >= 0 && maintenant - dernierTick > 200;
+        dernierTick = maintenant;
         if (!eveille) {
-            boucle("garde");
+            if (siege() == null || trone() == 0 || trone() == 2) {
+                asseoir(siege() == null ? blockPosition() : BlockPos.containing(siege()), siege() == null ? getYRot() : siegeCap());
+            }
+            if (audience.etat() != Audience.Etat.LEVE) {
+                tenir(siege());
+            }
+            if (tickCount % 100 == 5) {
+                dev.behemothmoon.boussole.Boussole.Trones.noter(w, BlockPos.containing(siege()), true); // (the son's compass knows it)
+            }
+            audience.tick(w);
             return;
+        }
+        if (longtemps) {
+            // the place has been left for a long while in the middle of the fight: he has gone back to his throne
+            abandonner();
+            return;
+        }
+        if (trone() == 2 && troneDepuis(0) > TRONE_BRISE + 0.5) {
+            trone(0);
         }
         recenser(w);
         barre.setProgress(Mth.clamp(getHealth() / getMaxHealth(), 0, 1));
@@ -2160,6 +2499,14 @@ public final class KharZuul extends BehemoonCreature {
             son("rugit", position(), 0.55F);
             dire("fin");
             note("mort");
+            trone(0);
+            if (siege() != null) {
+                dev.behemothmoon.boussole.Boussole.Trones.noter((ServerLevel) level(), BlockPos.containing(siege()), false);
+            }
+            if (veille != null) {
+                dev.behemothmoon.block.VeilleBlock.fallen(level(), veille);
+            }
+            dev.behemothmoon.block.VeilleBlock.victory(this, "kharzuul_first_victory");
         }
     }
 
@@ -2199,7 +2546,8 @@ public final class KharZuul extends BehemoonCreature {
     }
 
     /** Called when a player dies in the fight. */
-    void deuil() {
+    void deuil(ServerPlayer p) {
+        audience.mort(p.getUUID());
         dire("deuil");
     }
 
@@ -2213,6 +2561,16 @@ public final class KharZuul extends BehemoonCreature {
     public void addAdditionalSaveData(CompoundTag t) {
         super.addAdditionalSaveData(t);
         t.putBoolean("KzEveille", eveille);
+        BlockPos siege = entityData.get(SIEGE).orElse(null);
+        if (siege != null) {
+            t.putLong("KzSiege", siege.asLong());
+            t.putFloat("KzSiegeCap", siegeCap());
+        }
+        if (veille != null) {
+            t.putLong("KzVeille", veille.asLong());
+        }
+        t.putLong("KzTick", dernierTick);
+        audience.ecrire(t);
         t.putInt("KzVie", deroule.vie());
         t.putInt("KzPhase", deroule.phase());
         t.putInt("KzBrides", deroule.brides());
@@ -2229,6 +2587,15 @@ public final class KharZuul extends BehemoonCreature {
     public void readAdditionalSaveData(CompoundTag t) {
         super.readAdditionalSaveData(t);
         eveille = t.getBoolean("KzEveille");
+        veille = t.contains("KzVeille") ? BlockPos.of(t.getLong("KzVeille")) : null;
+        dernierTick = t.contains("KzTick") ? t.getLong("KzTick") : -1;
+        audience.lire(t);
+        if (t.contains("KzSiege")) {
+            entityData.set(SIEGE, java.util.Optional.of(BlockPos.of(t.getLong("KzSiege"))));
+            entityData.set(SIEGE_CAP, t.getFloat("KzSiegeCap"));
+            trone(eveille ? 0 : 1);
+            entityData.set(PIERRE, eveille ? 0 : 100);
+        }
         deroule.restaure(t.getInt("KzVie"), t.getInt("KzPhase"), t.getInt("KzBrides"));
         if (t.getBoolean("KzChange")) {
             // saved in the middle of his rebirth: he wakes up as what he was becoming
@@ -2260,6 +2627,10 @@ public final class KharZuul extends BehemoonCreature {
         action = null;
         scene = "";
         barre.setVisible(eveille);
+        if (!eveille && siege() != null) {
+            play(PRE + "trone_dort", true);
+            tenir(siege());
+        }
     }
 
     /** For the trial's report. */
