@@ -1,0 +1,32 @@
+"Render thread" #1 prio=5 os_prio=0 cpu=83424.54ms elapsed=239.86s tid=0x00007fb5c802db60 nid=0x1241 runnable  [0x00007fb5cff13000]
+   java.lang.Thread.State: RUNNABLE
+	at org.lwjgl.opengl.GL32C.nglMultiDrawElementsBaseVertex(org.lwjgl.opengl@3.3.1+7/Native Method)
+	at me.jellysquid.mods.sodium.client.gl.device.GLRenderDevice$ImmediateDrawCommandList.multiDrawElementsBaseVertex(embeddium@0.3.31+mc1.20.1/GLRenderDevice.java:273)
+	at me.jellysquid.mods.sodium.client.render.chunk.DefaultChunkRenderer.executeDrawBatch(embeddium@0.3.31+mc1.20.1/DefaultChunkRenderer.java:279)
+	at me.jellysquid.mods.sodium.client.render.chunk.DefaultChunkRenderer.render(embeddium@0.3.31+mc1.20.1/DefaultChunkRenderer.java:92)
+	at me.jellysquid.mods.sodium.client.render.chunk.RenderSectionManager.renderLayer(embeddium@0.3.31+mc1.20.1/RenderSectionManager.java:325)
+	at me.jellysquid.mods.sodium.client.render.SodiumWorldRenderer.drawChunkLayer(embeddium@0.3.31+mc1.20.1/SodiumWorldRenderer.java:255)
+	at net.minecraft.client.renderer.LevelRenderer.m_172993_(minecraft@1.20.1/LevelRenderer.java:10202)
+	at net.minecraft.client.renderer.LevelRenderer.invokeRenderChunkLayer(minecraft@1.20.1/LevelRenderer.java)
+	at net.irisshaders.iris.shadows.ShadowRenderer.renderShadows(oculus@1.8.0/ShadowRenderer.java:460)
+	at net.irisshaders.iris.pipeline.IrisRenderingPipeline.renderShadows(oculus@1.8.0/IrisRenderingPipeline.java:1012)
+	at net.minecraft.client.renderer.LevelRenderer.handler$zfj000$iris$renderTerrainShadows(minecraft@1.20.1/LevelRenderer.java:6196)
+	at net.minecraft.client.renderer.LevelRenderer.m_109599_(minecraft@1.20.1/LevelRenderer.java:1155)
+	at net.minecraft.client.renderer.GameRenderer.m_109089_(minecraft@1.20.1/GameRenderer.java:1126)
+--
+"Server thread" #49 prio=5 os_prio=0 cpu=37003.49ms elapsed=212.52s tid=0x00007fb4667de530 nid=0x12a4 runnable  [0x00007fb4d00fe000]
+   java.lang.Thread.State: RUNNABLE
+	at java.lang.Thread.yield(java.base@17.0.21.1/Native Method)
+	at net.minecraft.util.thread.BlockableEventLoop.m_5667_(minecraft@1.20.1/BlockableEventLoop.java:150)
+	at net.minecraft.util.thread.BlockableEventLoop.m_18701_(minecraft@1.20.1/BlockableEventLoop.java:141)
+	at dev.behemothmoon.client.CinemaFilm.onServerTick(behemothmoon@2.39.0/CinemaFilm.java:279)
+	at dev.behemothmoon.client.__CinemaFilm_onServerTick_ServerTickEvent.invoke(behemothmoon@2.39.0/.dynamic)
+	at net.minecraftforge.eventbus.ASMEventHandler.invoke(net.minecraftforge.eventbus/ASMEventHandler.java:73)
+	at net.minecraftforge.eventbus.EventBus$$Lambda$4949/0x00007fb548c4d7c0.invoke(net.minecraftforge.eventbus/Unknown Source)
+	at net.minecraftforge.eventbus.EventBus.post(net.minecraftforge.eventbus/EventBus.java:315)
+	at net.minecraftforge.eventbus.EventBus.post(net.minecraftforge.eventbus/EventBus.java:296)
+	at net.minecraftforge.event.ForgeEventFactory.onPreServerTick(forge@47.4.0/ForgeEventFactory.java:970)
+	at net.minecraft.server.MinecraftServer.m_5705_(minecraft@1.20.1/MinecraftServer.java:812)
+	at net.minecraft.client.server.IntegratedServer.m_5705_(minecraft@1.20.1/IntegratedServer.java:89)
+	at net.minecraft.server.MinecraftServer.m_130011_(minecraft@1.20.1/MinecraftServer.java:661)
+ 21:12:06 up 9 min,  0 user,  load average: 7.11, 4.26, 1.84

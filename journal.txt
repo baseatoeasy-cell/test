@@ -1,0 +1,41 @@
+[21:08:09] [main/WARN]: Error loading class: mekanism/client/render/entity/RenderFlame (java.lang.ClassNotFoundException: mekanism.client.render.entity.RenderFlame)
+[21:08:09] [main/WARN]: Error loading class: mekanism/client/render/armor/MekaSuitArmor (java.lang.ClassNotFoundException: mekanism.client.render.armor.MekaSuitArmor)
+[21:08:14] [Render thread/ERROR]: Failed to verify authentication
+com.mojang.authlib.exceptions.InvalidCredentialsException: Status: 401
+	at com.mojang.authlib.exceptions.MinecraftClientHttpException.toAuthenticationException(MinecraftClientHttpException.java:56) ~[authlib-4.0.43.jar%2399!/:?]
+Caused by: com.mojang.authlib.exceptions.MinecraftClientHttpException: Status: 401
+[21:08:14] [Render thread/ERROR]: Mod mixin into Embeddium internals detected. This instance is now tainted. The Embeddium team does not provide any guarantee of support for issues encountered while such mods are installed.
+[21:08:25] [Realms Notification Availability checker #1/INFO]: Could not authorize you against Realms server: javax.ws.rs.BadRequestException: Invalid session
+[21:08:25] [Worker-Main-2/ERROR]: GET request failed. Response Code: 301
+java.lang.RuntimeException: Unknown variable: BIOME_PALE_GARDEN
+java.lang.RuntimeException: Unknown variable: BIOME_SULFUR_CAVES
+java.lang.RuntimeException: Unknown variable: endFlashIntensity
+[21:08:31] [Render thread/INFO]: [SkyShots] creating the test world
+java.lang.RuntimeException: Unknown variable: BIOME_PALE_GARDEN
+java.lang.RuntimeException: Unknown variable: BIOME_SULFUR_CAVES
+java.lang.RuntimeException: Unknown variable: endFlashIntensity
+[21:08:59] [Render thread/WARN]: Error loading class: net/fabricmc/fabric/api/blockview/v2/FabricBlockView (java.lang.ClassNotFoundException: net.fabricmc.fabric.api.blockview.v2.FabricBlockView)
+[21:08:59] [Render thread/WARN]: Error loading class: net/fabricmc/fabric/api/rendering/data/v1/RenderAttachedBlockView (java.lang.ClassNotFoundException: net.fabricmc.fabric.api.rendering.data.v1.RenderAttachedBlockView)
+[21:09:23] [Render thread/INFO]: [SkyShots] cinema: looking for the places
+[21:09:41] [Worker-Main-1/INFO]: [Cinema] the sea: score 76.5
+[21:09:41] [Server thread/INFO]: [Cinema] mer found at 336 -340 (way -0.92 -0.38) in 18241 ms
+[21:09:53] [Render thread/INFO]: [SkyShots] cinema: places: mer: ..., grotte: ..., ecarlate: ...
+[21:10:06] [Server thread/INFO]: [Cinema] mer is ready: 2 shots (42876 ms)
+[21:10:27] [Worker-Main-2/INFO]: [Cinema] the scarlet coast: score 31.5
+[21:10:27] [Server thread/INFO]: [Cinema] ecarlate found at 1973 -2099 (way -0.92 0.38) in 21756 ms
+[21:10:30] [Render thread/INFO]: [SkyShots] cinema: places: mer: 344 -328, grotte: ..., ecarlate: ...
+[21:10:49] [Server thread/INFO]: [Cinema] ecarlate is ready: 2 shots (43412 ms)
+[21:10:49] [Render thread/INFO]: [SkyShots] cinema: places ready after 86 s: mer: 344 -328, grotte: -, ecarlate: 1944 -2088
+java.lang.RuntimeException: Unknown variable: BIOME_PALE_GARDEN
+java.lang.RuntimeException: Unknown variable: BIOME_SULFUR_CAVES
+java.lang.RuntimeException: Unknown variable: endFlashIntensity
+[21:11:02] [Server thread/INFO]: [Cinema] the cave: score 65.0 at -58, -41, 36 (260 places looked at)
+[21:11:02] [Server thread/INFO]: [Cinema] grotte is ready: 1 shots (4514 ms)
+[21:11:18] [Server thread/INFO]: [Cinema] over the Vale: score 1.19
+[21:11:18] [Server thread/INFO]: [Cinema] the herd at -132, 64, 37, the dragon 17.0 blocks behind, 15 degrees up
+[21:11:18] [Server thread/INFO]: [Cinema] SkyTester watches the arrival (5 shots set in 55 ms; ready: [mer, ecarlate, grotte])
+[21:11:19] [Render thread/INFO]: [Cinema] the film begins
+[21:11:19] [Render thread/INFO]: [SkyShots] cinema: coming down (film stage -1)
+[21:11:19] [Render thread/INFO]: [SkyShots] cinema: image 0: WAIT shot 4 (mer) at 0.00, cast 0
+[21:11:22] [Render thread/INFO]: [SkyShots] cinema: drawing the place, 1 images, WAIT shot 4 (mer) at 0.25, cast 0
+[21:11:52] [Render thread/INFO]: [SkyShots] cinema: drawing the place, 47 images, WAIT shot 4 (mer) at 0.25, cast 0
