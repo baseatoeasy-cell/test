@@ -1,0 +1,30 @@
+land vale: closest at 672, 100, 640, heart at 763, 100, 731 (reach 128)
+land vale at 763, 78, 731, camera at y=86
+land regolith: closest at 0, 100, 0, heart at 0, 100, 0 (reach 192)
+land regolith at 0, 100, 0, camera at y=69
+land wastes: closest at -832, 100, -768, heart at -923, 100, -859 (reach 128)
+land wastes at -923, 102, -859, camera at y=114
+land sea: closest at -896, 100, -672, heart at -1117, 100, -487 (reach 128)
+land sea at -1117, 63, -487, camera at y=69
+shaders in use: false, dome: color
+scarlet site -922 102 -858, cave BlockPos{x=-915, y=17, z=-854}, sea BlockPos{x=-921, y=63, z=-609}
+scarlet plan: 24 steps
+teleported to -921 103 -845 ok=true
+q235 advancements loaded: 186, recipes 521
+q238 9_prepare: lost 0 0; recharge of main 0.00, off 0.00; wear 0, absorption 0
+q239 worn: 1 ysmera_bracelet, in hand 0 air
+shot plain_scarlet_q239_poignet_face.png  sky=5.142 ms/frame over 81 frames  fps=4  land=scarlet_wastes  dome=color
+q235 393 wound: husk -50.0 by player
+q235 413 wound: husk -50.0 by player
+q235 433 wound: husk -50.0 by player
+q235 453 wound: husk -50.0 by player
+q239 asked 1
+shot plain_scarlet_q239_poignet_chaines.png  sky=2.369 ms/frame over 18 frames  fps=3  land=scarlet_wastes  dome=color
+q239 chained: lost [200, 0], recharge 0.025
+q235 601 wound: husk -50.0 by player
+shot plain_scarlet_q239_poignet_recharge.png  sky=1.620 ms/frame over 35 frames  fps=4  land=scarlet_wastes  dome=color
+q235 621 wound: husk -50.0 by player
+q235 635 wound: husk -340282346638528860000000000000000000000.0 by genericKill
+q235 635 wound: husk -340282346638528860000000000000000000000.0 by genericKill
+q235 done
+done
