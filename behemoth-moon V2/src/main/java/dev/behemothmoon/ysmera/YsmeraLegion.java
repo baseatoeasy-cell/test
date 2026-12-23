@@ -30,7 +30,7 @@ final class YsmeraLegion {
         if(type.create(level) instanceof Mob m)return m;
         throw new IllegalStateException(id+" doit étendre Mob");
     }
-    private boolean place(Mob mob,Vec3 at,boolean ground,ServerPlayer aim){
+    private boolean place(Mob mob,Vec3 at,boolean ground,LivingEntity aim){
         BlockPos b=BlockPos.containing(at);
         if(!level.getChunkSource().hasChunk(b.getX()>>4,b.getZ()>>4))return false;
         if(ground&&!level.getBlockState(b.below()).isSolidRender(level,b.below()))return false;
@@ -45,7 +45,7 @@ final class YsmeraLegion {
     private Vec3 relative(double x,double y,double z){
         return boss.position().add(new Vec3(x,y,z).yRot(-boss.getYRot()*(float)Math.PI/180));
     }
-    private boolean deploy(Gate g,ServerPlayer aim){
+    private boolean deploy(Gate g,LivingEntity aim){
         Mob mage=create(g.id());
         int rank=g.rank().ordinal();
         int side=(g.engraver()?-1:1)*(rank==1?-1:1);
@@ -63,7 +63,7 @@ final class YsmeraLegion {
         }
         mage.discard();return false;
     }
-    private boolean open(Spirit s,ServerPlayer aim){
+    private boolean open(Spirit s,LivingEntity aim){
         if(!(create(SpectreInfernal.ID) instanceof SpectreInfernal m))throw new IllegalStateException("Spectre incompatible");
         double k=s.index()-.5*(s.total()-1);
         m.call(boss,aim,s.index());
@@ -74,7 +74,7 @@ final class YsmeraLegion {
         }
         m.discard();return false;
     }
-    void step(Frame f,Map<UUID,ServerPlayer> players){
+    void step(Frame f,Map<UUID,LivingEntity> players){
         long now=level.getGameTime();
         var group=List.copyOf(players.values());
         if(!f.mages().isEmpty()){orders.addAll(f.mages());retry=now;}

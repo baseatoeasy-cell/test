@@ -1,7 +1,6 @@
 package dev.behemothmoon.ysmera;
 
 import net.minecraft.network.syncher.*;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.*;
 import net.minecraft.world.level.Level;
@@ -28,7 +27,7 @@ public final class SpectreInfernal extends FlyingMob {
     }
     public static AttributeSupplier.Builder attributes(){
         return Mob.createMobAttributes().add(Attributes.MAX_HEALTH,24).add(Attributes.ARMOR,3)
-                .add(Attributes.FLYING_SPEED,.38).add(Attributes.FOLLOW_RANGE,36).add(Attributes.ATTACK_DAMAGE,6);
+                .add(Attributes.FLYING_SPEED,.38).add(Attributes.FOLLOW_RANGE,36).add(Attributes.ATTACK_DAMAGE,18);
     }
     @Override protected void defineSynchedData(){
         super.defineSynchedData();
@@ -54,7 +53,7 @@ public final class SpectreInfernal extends FlyingMob {
         if(!level().isClientSide)pose(3,level().getGameTime());
     }
     public int slot(){return index;}
-    void call(Mob owner,ServerPlayer aim,int i){
+    void call(Mob owner,LivingEntity aim,int i){
         caster=owner;index=i;born=level().getGameTime();next=born+81+8L*i;
         entityData.set(SINCE,born);setTarget(aim);
         setPersistenceRequired();
@@ -72,7 +71,8 @@ public final class SpectreInfernal extends FlyingMob {
         }
         LivingEntity enemy=getTarget();
         if(age<28){setDeltaMovement(0,.022,0);return;}
-        if(!(enemy instanceof ServerPlayer p)||!p.isAlive()||p.isCreative()||p.isSpectator()||p.level()!=level()){
+        final LivingEntity p=enemy;
+        if(p==null||!p.isAlive()||p instanceof net.minecraft.world.entity.player.Player q&&(q.isCreative()||q.isSpectator())||p.level()!=level()){
             pose(4,now);victim=null;
             setDeltaMovement(caster.position().add(0,2,0).subtract(position()).scale(.075));
             return;

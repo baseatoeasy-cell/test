@@ -42,6 +42,11 @@ public final class ValFamily {
     private static final Map<Villager, Boolean> UNNOBLED = new WeakHashMap<>();
     private static final String NAME_KEY = "entity.behemothmoon.selenien";
 
+    /** v2.36.0 - 1 a Sélénien, 2 one of the Crescent (croissant/Escales), 0 any other villager. */
+    public static int folk(Villager v) {
+        return ValCitizens.look(v) != null ? 1 : dev.behemothmoon.croissant.Escales.variante(v) > 0 ? 2 : 0;
+    }
+
     private record Courtship(Villager partner, long until, boolean leader) {
     }
 
@@ -86,10 +91,10 @@ public final class ValFamily {
     }
 
     private static boolean ready(Villager v) {
-        return v.isAlive() && !v.isBaby() && v.getAge() == 0 && !v.isSleeping() && ValCitizens.look(v) != null && points(v) >= 12;
+        return v.isAlive() && !v.isBaby() && v.getAge() == 0 && !v.isSleeping() && folk(v) != 0 && points(v) >= 12;
     }
 
-    static void tick(Villager v, ServerLevel level, int phase) {
+    public static void tick(Villager v, ServerLevel level, int phase) {
         // the game's love-making (three beds, any food) stays off for them: ours replaces it
         v.getBrain().eraseMemory(MemoryModuleType.BREED_TARGET);
         if (!UNNOBLED.containsKey(v)) {
@@ -127,7 +132,7 @@ public final class ValFamily {
         }
         Villager partner = null;
         double best = Double.MAX_VALUE;
-        for (Villager o : level.getEntitiesOfClass(Villager.class, v.getBoundingBox().inflate(6.0), o -> o != v && !COURTING.containsKey(o) && ready(o))) {
+        for (Villager o : level.getEntitiesOfClass(Villager.class, v.getBoundingBox().inflate(6.0), o -> o != v && !COURTING.containsKey(o) && folk(o) == folk(v) && ready(o))) {
             double d = o.distanceToSqr(v);
             if (d < best) {
                 best = d;
@@ -161,7 +166,9 @@ public final class ValFamily {
         if (child == null) {
             return;
         }
-        ValCitizens.inheritIfBoth(a, b, child);
+        if (!ValCitizens.inheritIfBoth(a, b, child)) {
+            dev.behemothmoon.croissant.Escales.heriter(a, b, child);
+        }
         a.setAge(6000);
         b.setAge(6000);
         child.setAge(-24000);
@@ -175,7 +182,8 @@ public final class ValFamily {
     /** Whether this name is one we gave (a player's name tag is never replaced). */
     public static boolean autoName(Component name) {
         return name != null && name.getContents() instanceof TranslatableContents t
-                && (t.getKey().equals(NAME_KEY) || t.getKey().startsWith("entity.minecraft.villager.behemothmoon.val_"));
+                && (t.getKey().equals(NAME_KEY) || t.getKey().startsWith("entity.minecraft.villager.behemothmoon.val_")
+                || t.getKey().startsWith("entity.behemothmoon.voyageur_du_croissant") || t.getKey().startsWith("entity.minecraft.villager.behemothmoon.croissant_"));
     }
 
     private static void name(Villager v) {
@@ -183,8 +191,14 @@ public final class ValFamily {
         if (now != null && !autoName(now)) {
             return;
         }
-        ValBrain.Job job = ValCitizens.job(v);
-        String key = job == null ? NAME_KEY : "entity.minecraft.villager.behemothmoon." + job.id();
+        String key;
+        if (folk(v) == 2) {
+            var trade = dev.behemothmoon.croissant.Escales.metier(v);
+            key = trade == null ? "entity.behemothmoon.voyageur_du_croissant" : "entity.minecraft.villager.behemothmoon." + trade.id();
+        } else {
+            ValBrain.Job job = ValCitizens.job(v);
+            key = job == null ? NAME_KEY : "entity.minecraft.villager.behemothmoon." + job.id();
+        }
         if (now == null || !((TranslatableContents) now.getContents()).getKey().equals(key)) {
             v.setCustomName(Component.translatable(key));
             v.setCustomNameVisible(false);

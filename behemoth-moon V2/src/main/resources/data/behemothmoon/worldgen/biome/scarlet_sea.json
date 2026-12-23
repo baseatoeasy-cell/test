@@ -26,6 +26,8 @@
   "spawn_costs": {},
   "carvers": {
     "air": [
+      "minecraft:cave",
+      "minecraft:cave_extra_underground",
       "minecraft:canyon",
       "behemothmoon:giant_cave"
     ]
@@ -49,24 +51,20 @@
       "behemothmoon:behemoon/heliorite_ore",
       "behemothmoon:behemoon/sanguinite_ore",
       "behemothmoon:behemoon/sanguinite_ore_deep",
-      "behemothmoon:behemoon/ember_vein",
-      "behemothmoon:behemoon/scarlet_ember_rocks"
+      "behemothmoon:behemoon/ember_vein"
     ],
     [
       "behemothmoon:behemoon/scarlet_cave_magma",
       "behemothmoon:behemoon/scarlet_cave_spikes",
       "behemothmoon:behemoon/scarlet_crystal_floor",
-      "behemothmoon:behemoon/scarlet_crystal_ceiling",
-      "behemothmoon:behemoon/scarlet_cave_lianes"
+      "behemothmoon:behemoon/scarlet_crystal_ceiling"
     ],
     [],
     [
       "behemothmoon:behemoon/scarlet_magma_vent",
       "behemothmoon:behemoon/charred_tree",
       "behemothmoon:behemoon/ember_shrub",
-      "behemothmoon:behemoon/ember_bloom",
-      "behemothmoon:behemoon/scarlet_reef_plants",
-      "behemothmoon:behemoon/scarlet_ember_spires"
+      "behemothmoon:behemoon/ember_bloom"
     ],
     []
   ]

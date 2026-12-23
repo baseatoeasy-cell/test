@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WFW",
+    "LLL",
+    "S S"
+  ],
+  "key": {
+    "W": {
+      "item": "minecraft:white_wool"
+    },
+    "F": {
+      "item": "minecraft:string"
+    },
+    "L": {
+      "item": "behemothmoon:crescent_planks"
+    },
+    "S": {
+      "item": "behemothmoon:crescent_log"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:table_du_voilier",
+    "count": 1
+  }
+}

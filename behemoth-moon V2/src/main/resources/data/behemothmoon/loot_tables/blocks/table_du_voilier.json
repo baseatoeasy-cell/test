@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "behemothmoon:table_du_voilier",
+          "functions": [
+            {
+              "function": "minecraft:explosion_decay"
+            }
+          ],
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "behemothmoon:table_du_voilier",
+              "properties": {
+                "part": "0"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

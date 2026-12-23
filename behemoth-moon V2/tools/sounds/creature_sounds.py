@@ -552,6 +552,13 @@ import sons as _v235  # noqa: E402
 KINDS.update(_v235.KINDS)
 CLIPS.update(_v235.CLIPS)
 INTERVAL_GUARDS.update(_v235.INTERVAL)
+# v2.36.0
+import importlib.util as _iu  # noqa: E402
+_sp = _iu.spec_from_file_location("sons236", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "v236", "sons.py")); _v236 = _iu.module_from_spec(_sp); _sp.loader.exec_module(_v236)
+KINDS.update(_v236.KINDS)
+CLIPS.update(_v236.CLIPS)
+INTERVAL_GUARDS.update(_v236.INTERVAL)
+_v235.PLAIN.update(_v236.PLAIN)
 # v2.21.0: no more sounds of the Vale itself (Alexandre: only the animals); the jade bell and the echo beacon
 AMBIENT = {
     "echo.clochette": ("La clochette de jade tinte", "Jade bell rings", own("item/clochette_jade", volume=1.0, att=32)),

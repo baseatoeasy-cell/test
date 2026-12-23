@@ -343,6 +343,10 @@ public final class YsmeraMagic {
             fall(g, y, (y.deathTime + partial) / 20.0, partial, cam, feet);
             return;
         }
+        if (y.cocoon()) {
+            // v2.36.0 - asleep: her cocoon is drawn with her (SangCocon)
+            return;
+        }
         switch (clip) {
             case "ysmera.rayon" -> ray(g, mc, y, u, phase, partial, cam, feet, yaw);
             case "ysmera.feu_celeste" -> celestial(g, y, u, phase, partial, cam, feet);

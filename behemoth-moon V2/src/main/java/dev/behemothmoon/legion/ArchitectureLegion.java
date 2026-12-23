@@ -130,7 +130,7 @@ public final class ArchitectureLegion {
         definir("bastingage", () -> new Toile(materiau("wood",0,false,false)));
         definir("baril", () -> new Oriente("pot",materiau("wood",0,false,false)));
         definir("amarre", () -> new Oriente("pot",materiau("wood",0,false,false)));
-        definir("baliste", () -> new Oriente("pot",materiau("wood",0,false,false)));
+        definir("baliste", () -> new Engin(materiau("wood",0,false,true)));
         definir("siege", () -> new Trone(materiau("wood",0,false,true)));
         definir("rempart_escalier", () -> new Marche("rempart",materiau("stone",0,false,false)));
         definir("pave_escalier", () -> new Marche("pave",materiau("stone",0,false,false)));
@@ -207,6 +207,23 @@ public final class ArchitectureLegion {
         }
         @Override public BlockState mirror(BlockState s, Mirror m) {
             return rotate(s,m.getRotation(s.getValue(FACING)));
+        }
+    }
+
+    /** v2.36.0 - the ballista that shoots (legion/Baliste). */
+    private static final class Engin extends Oriente implements EntityBlock {
+        private static final VoxelShape FORME = Shapes.or(Block.box(0,0,0,16,4,16),Block.box(4,4,4,12,14,12),Block.box(2,14,4,14,23,12));
+        Engin(BlockBehaviour.Properties p) {super("pot",p);}
+        // (elle vise là où regarde celui qui la pose)
+        @Override public BlockState getStateForPlacement(BlockPlaceContext c) {return defaultBlockState().setValue(FACING,c.getHorizontalDirection());}
+        @Override public VoxelShape getShape(BlockState s, BlockGetter l, BlockPos a, CollisionContext c) {return FORME;}
+        @Override public BlockEntity newBlockEntity(BlockPos p, BlockState s) {return new Baliste.Affut(p,s);}
+        @Override public InteractionResult use(BlockState s, Level l, BlockPos p, Player joueur, InteractionHand main, BlockHitResult touche) {
+            return main==InteractionHand.MAIN_HAND && l.getBlockEntity(p) instanceof Baliste.Affut a ? a.man(joueur) : InteractionResult.PASS;
+        }
+        @SuppressWarnings("unchecked")
+        @Override public <T extends BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(Level l, BlockState s, net.minecraft.world.level.block.entity.BlockEntityType<T> t) {
+            return l.isClientSide ? null : (w,p,e,b) -> {if (b instanceof Baliste.Affut a && w instanceof ServerLevel n) a.tick(n);};
         }
     }
 
@@ -351,16 +368,17 @@ public final class ArchitectureLegion {
         @Override IntegerProperty partie() {return P9;}
     }
 
-    private static abstract class Porte extends Ensemble {
+    private static abstract class Porte extends Ensemble implements net.minecraft.world.level.block.EntityBlock, dev.behemothmoon.block.Vantaux.Porte {
+        static final BooleanProperty MOUVEMENT = dev.behemothmoon.block.Vantaux.MOUVEMENT;
         static final BooleanProperty OUVERT = BlockStateProperties.OPEN;
         static final BooleanProperty ALIM = BlockStateProperties.POWERED;
         Porte(int w, BlockBehaviour.Properties p) {
             super(w,"vitre",p);
-            registerDefaultState(defaultBlockState().setValue(OUVERT,false).setValue(ALIM,false));
+            registerDefaultState(defaultBlockState().setValue(OUVERT,false).setValue(ALIM,false).setValue(MOUVEMENT,false));
         }
         @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b) {
             super.createBlockStateDefinition(b);
-            b.add(OUVERT,ALIM);
+            b.add(OUVERT,ALIM,MOUVEMENT);
         }
         @Override public VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
             Direction d=s.getValue(FACING);
@@ -372,6 +390,9 @@ public final class ArchitectureLegion {
             if (i>=total-largeur) v=Shapes.or(v,boite(d,0,13,6,16,16,10));
             return v;
         }
+        @Override public int largeur() {return largeur;}
+        @Override public int hauteur() {return total/largeur;}
+        @Override public BlockEntity newBlockEntity(BlockPos p, BlockState s) {return dev.behemothmoon.block.Vantaux.entite(p,s,s.getValue(partie()));}
         @Override public VoxelShape getCollisionShape(BlockState s,BlockGetter l,BlockPos p,CollisionContext c) {
             return s.getValue(OUVERT) ? Shapes.empty() : getShape(s,l,p,c);
         }
@@ -387,6 +408,16 @@ public final class ArchitectureLegion {
             if (!l.isClientSide) l.scheduleTick(origine(p,s),this,1);
         }
         @Override public void tick(BlockState s, ServerLevel l, BlockPos p, RandomSource r) {
+            if (s.getValue(MOUVEMENT)) {
+                BlockPos a=origine(p,s);
+                for (int i=0;i<total;i++) {
+                    BlockPos q=cellule(a,s.getValue(FACING),i);
+                    BlockState c=l.getBlockState(q);
+                    if (correspond(c,s.getValue(FACING),i)) l.setBlock(q,c.setValue(MOUVEMENT,false),Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE);
+                }
+                s=l.getBlockState(p);
+                if (!s.is(this)) return;
+            }
             bascule(l,p,s);
         }
 
@@ -414,19 +445,26 @@ public final class ArchitectureLegion {
                 }
             }
             for (int i=0;i<total;i++)
-                l.setBlock(cellule(a,d,i),s.setValue(partie(),i).setValue(OUVERT,ouvrir).setValue(ALIM,signal),Block.UPDATE_CLIENTS);
+                l.setBlock(cellule(a,d,i),s.setValue(partie(),i).setValue(OUVERT,ouvrir).setValue(ALIM,signal).setValue(MOUVEMENT,ouvrir!=etait || s.getValue(MOUVEMENT)),Block.UPDATE_CLIENTS);
             if (ouvrir!=etait) {
-                l.playSound(null,a,ouvrir?SoundEvents.IRON_DOOR_OPEN:SoundEvents.IRON_DOOR_CLOSE,SoundSource.BLOCKS,0.9F,ouvrir ? 1.16F : .91F);
+                dev.behemothmoon.block.Vantaux.son(l,a,this,ouvrir);
+                l.scheduleTick(a,this,duree()+1);
                 for (int i=0;i<total;i++) l.updateNeighborsAt(cellule(a,d,i),this);
             }
         }
     }
 
     private static final class Herse extends Porte {
+        @Override public dev.behemothmoon.block.Vantaux.Genre genre() {return dev.behemothmoon.block.Vantaux.Genre.HERSE;}
+        @Override public String modele() {return "legion/herse";}
+        @Override public int duree() {return 24;}
         Herse(BlockBehaviour.Properties p) {super(3,p);}
         @Override IntegerProperty partie() {return P9;}
     }
     private static final class Cachot extends Porte {
+        @Override public dev.behemothmoon.block.Vantaux.Genre genre() {return dev.behemothmoon.block.Vantaux.Genre.BATTANT;}
+        @Override public String modele() {return "legion/cachot";}
+        @Override public int duree() {return 14;}
         Cachot(BlockBehaviour.Properties p) {super(1,p);}
         @Override IntegerProperty partie() {return P2;}
     }

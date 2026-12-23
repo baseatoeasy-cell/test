@@ -61,6 +61,8 @@
   "spawn_costs": {},
   "carvers": {
     "air": [
+      "minecraft:cave",
+      "minecraft:cave_extra_underground",
       "minecraft:canyon",
       "behemothmoon:giant_cave"
     ]
@@ -72,7 +74,9 @@
       "behemothmoon:behemoon/vale_lava_to_water"
     ],
     [],
-    [],
+    [
+      "behemothmoon:behemoon/vale_bridge"
+    ],
     [],
     [
       "behemothmoon:behemoon/lunar_coal_ore",

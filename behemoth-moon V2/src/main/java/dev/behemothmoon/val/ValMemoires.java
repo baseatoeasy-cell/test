@@ -5,7 +5,7 @@ import java.util.*;
 public final class ValMemoires {
     public enum Rang { VOYAGEUR, ALLIE, PROTECTEUR, CHAMPION, HEROS }
     public record Faits(Rang rang, boolean aParleAThalven, boolean aRencontreAelthir,
-                        boolean victoireKharZuul, boolean aEntenduRefrain,
+                        boolean victoireKharZuul, boolean aEntenduRefrain, boolean aRameneLaLanterne,
                         String prochainService, long blessureJusqua, long mortJusqua) {
         public Faits { Objects.requireNonNull(rang); Objects.requireNonNull(prochainService); }
         public boolean permet(String cle) {
@@ -17,6 +17,7 @@ public final class ValMemoires {
                 case "aelthir" -> aRencontreAelthir;
                 case "victoire" -> victoireKharZuul;
                 case "refrain" -> aEntenduRefrain;
+                case "eclaireuse" -> aRameneLaLanterne;
                 default -> false;
             };
         }

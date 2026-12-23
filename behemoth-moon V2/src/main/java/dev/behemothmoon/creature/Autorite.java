@@ -56,7 +56,7 @@ public final class Autorite {
     @SubscribeEvent public static void change(PlayerEvent.PlayerChangedDimensionEvent e){if(e.getEntity() instanceof ServerPlayer p)seals.remove(p.getUUID());}
     @SubscribeEvent public static void death(LivingDeathEvent e){if(e.getEntity() instanceof ServerPlayer p)seals.remove(p.getUUID());}
     @SubscribeEvent public static void stop(net.minecraftforge.event.server.ServerStoppedEvent e){seals.clear();}
-    public static boolean breach(ServerLevel w,Korvath boss,BlockPos pos){
+    public static boolean breach(ServerLevel w,net.minecraft.world.entity.LivingEntity boss,BlockPos pos){
         if(!w.hasChunkAt(pos)||!w.getWorldBorder().isWithinBounds(pos))return false;
         var block=w.getBlockState(pos);
         if(block.isAir() || block.hasBlockEntity() || !block.is(BREAKABLE) || block.getDestroySpeed(w,pos)<0 ||

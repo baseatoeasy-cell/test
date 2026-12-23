@@ -40,9 +40,9 @@ public final class Arena {
         pov(Minecraft.getInstance(),false);
     }
     public static void home(Object entity, GlbPose pose,float partial){
-        if(!(entity instanceof Korvath k)||!("korvath.rappel".equals(k.clip())||"korvath.jugement".equals(k.clip())))return;
+        if(!(entity instanceof Korvath k)||!("korvath.rappel".equals(k.sourceClip())||"korvath.jugement".equals(k.sourceClip())))return;
         var d=k.course();
-        Doctrine.shift(pose.positions[0][0],k.clipTime()*20+partial,d.x,d.y,d.z);
+        Doctrine.shift(pose.positions[0][0],k.sourceTime(partial)*20,d.x,d.y,d.z);
     }
     @SubscribeEvent public static void tick(TickEvent.ClientTickEvent e){
         Minecraft mc=Minecraft.getInstance();
@@ -58,10 +58,10 @@ public final class Arena {
                 double range=k.distanceToSqr(mc.player);
                 if(!k.isAlive()||k.variant()==0)continue;
                 Vec3 c=k.position();
-                if("korvath.verdict".equals(k.clip()) && mc.getCameraEntity()==mc.player &&
+                if("korvath.verdict".equals(k.sourceClip()) && mc.getCameraEntity()==mc.player &&
                        mc.player.isAlive() && !mc.player.isSpectator()){
                     Vec3 diff=o.subtract(c.add(Vec3.directionFromRotation(0,k.getYRot()).scale(2.878)));
-                    waves|=RegieVerdict.waves(k.clipTime()*20.0+.0001,diff.horizontalDistanceSqr(),diff.y);
+                    waves|=RegieVerdict.waves(k.sourceTime(0)*20.0+.0001,diff.horizontalDistanceSqr(),diff.y);
                 }
                 if(k.onGround()&&k.groundSpeed()>.01 && k.tickCount%3==0)
                     mc.level.addParticle(ParticleTypes.POOF,c.x+r.nextDouble()-.5,c.y+.12,c.z+r.nextDouble()-.5,0,.026,0);
@@ -69,7 +69,7 @@ public final class Arena {
                     double a=r.nextDouble()*6.283;
                     mc.level.addParticle(ParticleTypes.FLAME,c.x+1.14*Math.sin(a),c.y+r.nextDouble()*3.47,c.z+1.14*Math.cos(a),0,.064,0);
                 }
-                if(range<nearest){nearest=range;tier=k.variant();silence="korvath.verdict".equals(k.clip());}
+                if(range<nearest){nearest=range;tier=k.variant();silence="korvath.verdict".equals(k.sourceClip());}
             }
             for(int i=0;i<2*tier;i++){
                 double a=r.nextDouble()*6.283185,rad=r.nextDouble()*12;
@@ -104,8 +104,8 @@ public final class Arena {
         Minecraft mc=Minecraft.getInstance();
         if(mc.level==null||mc.player==null)return;
         for(var boss:mc.level.getEntitiesOfClass(Korvath.class,mc.player.getBoundingBox().inflate(64))){
-            if(!boss.isAlive()||!"korvath.verdict".equals(boss.clip()))continue;
-            double t=boss.clipTime()*20+e.getPartialTick();
+            if(!boss.isAlive()||!"korvath.verdict".equals(boss.sourceClip()))continue;
+            double t=boss.sourceTime(e.getPartialTick())*20;
             if(t<=31||t>=179)continue;
             var stack=e.getPoseStack();
             Vec3 center=boss.position().add(Vec3.directionFromRotation(0,boss.getYRot()).scale(2.878)).subtract(e.getCamera().getPosition());

@@ -126,6 +126,22 @@ public final class CreatureSpecies {
                 c.put(e.getKey(), e.getValue().getAsFloat());
             }
         }
+        // v2.36.0 - the same clip played at another pace (a long wind-up shortened, a recovery cut): [time, time in the source]
+        Map<String, Warp> wp = new java.util.HashMap<>();
+        if (o.has("warps")) {
+            for (var e : o.getAsJsonObject("warps").entrySet()) {
+                var a = e.getValue().getAsJsonArray();
+                var keys = a.get(1).getAsJsonArray();
+                float[] t = new float[keys.size()], src = new float[keys.size()];
+                for (int i = 0; i < t.length; i++) {
+                    t[i] = keys.get(i).getAsJsonArray().get(0).getAsFloat();
+                    src[i] = keys.get(i).getAsJsonArray().get(1).getAsFloat();
+                }
+                wp.put(e.getKey(), new Warp(a.get(0).getAsString(), t, src));
+                c.put(e.getKey(), t[t.length - 1]);
+            }
+        }
+        warps = Collections.unmodifiableMap(wp);
         clips = Collections.unmodifiableMap(c);
         idle = str(o, "idle", "");
         walk = str(o, "walk", "");
@@ -216,6 +232,42 @@ public final class CreatureSpecies {
         return new float[]{(a[1] + (b[1] - a[1]) * f) * scale, (a[2] + (b[2] - a[2]) * f) * scale, (a[3] + (b[3] - a[3]) * f) * scale};
     }
 
+    /** v2.36.0 - a clip made of another one at its own pace. */
+    public static final class Warp {
+        public final String source;
+        private final float[] t, src;
+
+        Warp(String source, float[] t, float[] src) {
+            this.source = source;
+            this.t = t;
+            this.src = src;
+        }
+
+        public float at(float time) {
+            int k = 0;
+            while (k < t.length - 2 && t[k + 1] <= time) {
+                k++;
+            }
+            float d = t[k + 1] - t[k];
+            float f = d <= 0.0F ? 1.0F : Math.max(0.0F, Math.min(1.0F, (time - t[k]) / d));
+            return src[k] + (src[k + 1] - src[k]) * f;
+        }
+    }
+
+    public final Map<String, Warp> warps;
+
+    /** The clip of the model a clip name stands for. */
+    public String source(String clip) {
+        Warp w = warps.get(clip);
+        return w == null ? clip : w.source;
+    }
+
+    /** The time in the model's clip. */
+    public float sourceTime(String clip, float time) {
+        Warp w = warps.get(clip);
+        return w == null ? time : w.at(time);
+    }
+
     public float duration(String clip) {
         return clips.getOrDefault(clip, 0.0F);
     }
@@ -223,6 +275,14 @@ public final class CreatureSpecies {
     /** The effect point of a clip at time t (interpolated), or null: {x, y, z, dx, dy, dz} in model space. */
     public float[] fxAt(String clip, float t) {
         float[][] rows = fx.get(clip);
+        if (rows == null && clip.indexOf('@') > 0) {
+            int at = clip.indexOf('@');
+            Warp w = warps.get(clip.substring(0, at));
+            if (w != null) {
+                rows = fx.get(w.source + clip.substring(at));
+                t = w.at(t);
+            }
+        }
         if (rows == null || rows.length == 0) {
             return null;
         }

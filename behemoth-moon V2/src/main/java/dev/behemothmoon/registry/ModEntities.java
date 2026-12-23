@@ -148,6 +148,13 @@ public final class ModEntities {
                     .clientTrackingRange(8)
                     .updateInterval(1)
                     .build(BehemothMoon.MOD_ID + ":toile_de_tarantule"));
+    /** v2.36.0 - the ballista's bolt, and the gunner's place behind it. */
+    public static final RegistryObject<EntityType<dev.behemothmoon.legion.Baliste.Carreau>> CARREAU = ENTITIES.register("carreau_de_baliste",
+            () -> EntityType.Builder.<dev.behemothmoon.legion.Baliste.Carreau>of(dev.behemothmoon.legion.Baliste.Carreau::new, MobCategory.MISC)
+                    .sized(0.5F, 0.5F).clientTrackingRange(8).updateInterval(2).setShouldReceiveVelocityUpdates(true).build(BehemothMoon.MOD_ID + ":carreau_de_baliste"));
+    public static final RegistryObject<EntityType<dev.behemothmoon.legion.Baliste.Poste>> POSTE_BALISTE = ENTITIES.register("poste_de_baliste",
+            () -> EntityType.Builder.<dev.behemothmoon.legion.Baliste.Poste>of(dev.behemothmoon.legion.Baliste.Poste::new, MobCategory.MISC)
+                    .sized(0.1F, 0.1F).clientTrackingRange(8).updateInterval(20).noSave().noSummon().build(BehemothMoon.MOD_ID + ":poste_de_baliste"));
     /** v2.25.0 - the Aiguilleur de sang's needle. */
     /** v2.35.0 - the Val soldiers' arrow, saddle bolt and selenite shard. */
     public static final RegistryObject<EntityType<dev.behemothmoon.entity.ValBolt>> VAL_BOLT = ENTITIES.register("trait_du_val",

@@ -21,12 +21,12 @@ public final class ValClientForge {
         Minecraft mc = Minecraft.getInstance();
         if (!event.isPickBlock() || mc.player == null || mc.gameMode == null || !mc.player.getAbilities().instabuild
                 || !(mc.hitResult instanceof EntityHitResult hit) || !(hit.getEntity() instanceof Villager v)
-                || ValCitizens.look(v) == null && ValCitizens.job(v) == null) {
+                || ValFamily.folk(v) == 0 && ValCitizens.job(v) == null) {
             return;
         }
         event.setCanceled(true);
         event.setSwingHand(false);
-        ItemStack egg = new ItemStack(ValCitizens.EGG.get());
+        ItemStack egg = new ItemStack(ValFamily.folk(v) == 2 ? dev.behemothmoon.croissant.Escales.OEUF.get() : ValCitizens.EGG.get());
         Inventory inv = mc.player.getInventory();
         int slot = inv.findSlotMatchingItem(egg);
         if (slot >= 0 && Inventory.isHotbarSlot(slot)) {

@@ -35,6 +35,14 @@ public final class ModFeatures {
     public static final RegistryObject<Feature<NoneFeatureConfiguration>> DRAKE_NEST = FEATURES.register("drake_nest",
             dev.behemothmoon.worldgen.DrakeNestFeature::new);
 
+    /** v2.36.0: a stone bridge of the Vale over a river, here and there. */
+    public static final RegistryObject<Feature<NoneFeatureConfiguration>> PONT_DU_VAL = FEATURES.register("pont_du_val",
+            dev.behemothmoon.worldgen.PontDuVal.Trait::new);
+
+    /** v2.36.0: Thalven's sanctuary, under an isle of the Crescent. */
+    public static final RegistryObject<Feature<NoneFeatureConfiguration>> SANCTUAIRE = FEATURES.register("sanctuaire_de_thalven",
+            dev.behemothmoon.worldgen.SanctuaireTrait::new);
+
     private ModFeatures() {
     }
 }

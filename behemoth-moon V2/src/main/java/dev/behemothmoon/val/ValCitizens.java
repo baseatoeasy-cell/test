@@ -190,12 +190,15 @@ public final class ValCitizens {
                 }
             }
         } else if (!v.isBaby() && phase % 10 == 0) {
-            seek(v, (ServerLevel) v.level());
+            seek(v, (ServerLevel) v.level(), VAL_POST, t -> {
+                ValBrain.Job j = jobOf(t);
+                return j == null ? null : JOBS.get(j).get();
+            });
         }
     }
 
     /** A Sélénien without a trade: lets go of any Overworld post, and claims the nearest free Val post he can reach. */
-    private static void seek(Villager v, ServerLevel level) {
+    public static void seek(Villager v, ServerLevel level, Predicate<Holder<PoiType>> mine, java.util.function.Function<PoiType, VillagerProfession> trade) {
         Brain<Villager> b = v.getBrain();
         VillagerProfession prof = v.getVillagerData().getProfession();
         if (prof == VillagerProfession.NITWIT) {
@@ -213,7 +216,7 @@ public final class ValCitizens {
         }
         Optional<GlobalPos> potential = b.getMemory(MemoryModuleType.POTENTIAL_JOB_SITE);
         if (potential.isPresent()) {
-            if (!isValPost(level, potential.get())) {
+            if (!isPost(level, potential.get(), mine)) {
                 release(level, potential.get());
                 b.eraseMemory(MemoryModuleType.POTENTIAL_JOB_SITE);
             } else {
@@ -233,7 +236,7 @@ public final class ValCitizens {
         // v2.34.0 - the five nearest free posts in turn, not the nearest alone (Alexandre, 19/12: many Séléniens around
         // several counters, only some took the trade - an unreachable nearest post held the others back for good)
         BlockPos me = v.blockPosition();
-        List<BlockPos> free = poi.findAll(VAL_POST, p -> true, me, 48, PoiManager.Occupancy.HAS_SPACE)
+        List<BlockPos> free = poi.findAll(mine, p -> true, me, 48, PoiManager.Occupancy.HAS_SPACE)
                 .map(BlockPos::immutable).sorted(java.util.Comparator.comparingDouble(p -> p.distSqr(me))).limit(5).toList();
         if (free.isEmpty()) {
             return;
@@ -250,16 +253,16 @@ public final class ValCitizens {
             NEXT_SEARCH.put(v, now + 200 + v.getRandom().nextInt(100));
             return;
         }
-        ValBrain.Job job = poi.getType(at).map(h -> jobOf(h.value())).orElse(null);
+        VillagerProfession job = poi.getType(at).map(h -> trade.apply(h.value())).orElse(null);
         BlockPos post = at;
-        if (job == null || poi.take(VAL_POST, (h, p) -> p.equals(post), post, 1).isEmpty()) {
+        if (job == null || poi.take(mine, (h, p) -> p.equals(post), post, 1).isEmpty()) {
             return;
         }
         // The game's own path (a "potential" site, then the trade on arrival) is unusable here: an unemployed villager's
         // check of that site only accepts the Overworld's job sites, and drops it (keeping its ticket) the moment he
         // comes within 16 blocks. So the post is his at once: his trade, then he walks to it at work time.
         b.setMemory(MemoryModuleType.JOB_SITE, GlobalPos.of(level.dimension(), at));
-        v.setVillagerData(v.getVillagerData().setProfession(JOBS.get(job).get()));
+        v.setVillagerData(v.getVillagerData().setProfession(job));
         v.refreshBrain(level);
         level.broadcastEntityEvent(v, (byte) 14);
     }
@@ -273,9 +276,9 @@ public final class ValCitizens {
         return null;
     }
 
-    private static boolean isValPost(ServerLevel level, GlobalPos gp) {
+    private static boolean isPost(ServerLevel level, GlobalPos gp, Predicate<Holder<PoiType>> mine) {
         ServerLevel l = level.getServer().getLevel(gp.dimension());
-        return l != null && l.getPoiManager().getType(gp.pos()).map(VAL_POST::test).orElse(false);
+        return l != null && l.getPoiManager().getType(gp.pos()).map(mine::test).orElse(false);
     }
 
     private static void release(ServerLevel level, GlobalPos gp) {

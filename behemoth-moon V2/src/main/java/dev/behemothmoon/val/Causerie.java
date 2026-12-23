@@ -119,8 +119,8 @@ public final class Causerie {
     // ------------------------------------------------------------------ what each player has lived
 
     /**
-     * The campaign's facts of a player (rank in the Val, meeting with Aelthir, with Thalven...): kept with him through
-     * deaths. Nothing in the mod sets them yet - their scenes do not exist - so all are false; an operator may, to try the pages.
+     * The campaign's facts of a player (rank in the Val, the scout, meeting with Aelthir, with Thalven...): kept with him
+     * through deaths. v2.36.0 - the mirror, Thalven's rest and the scout's quest set theirs; an operator may too, to try the pages.
      */
     public static CompoundTag faits(Player p) {
         CompoundTag root = p.getPersistentData();
@@ -140,7 +140,7 @@ public final class Causerie {
         CompoundTag f = faits(p);
         CompoundTag d = p.getPersistentData();
         int rank = Math.max(0, Math.min(4, f.getInt("rang")));
-        return new ValMemoires.Faits(ValMemoires.Rang.values()[rank], f.getBoolean("thalven"), f.getBoolean("aelthir"), f.getBoolean("victoire"), f.getBoolean("refrain"),
+        return new ValMemoires.Faits(ValMemoires.Rang.values()[rank], f.getBoolean("thalven"), f.getBoolean("aelthir"), f.getBoolean("victoire"), f.getBoolean("refrain"), Eclaireuse.stage(p) >= Eclaireuse.FAIT,
                 "", d.getLong("BMValHitUntil"), d.getLong("BMValKillUntil"));
     }
 
@@ -235,7 +235,7 @@ public final class Causerie {
 
     private static int leaf(String id) {
         int k = 0;
-        for (var t : registre().sommaire(new ValMemoires.Faits(ValMemoires.Rang.HEROS, true, true, true, true, "", 0, 0))) {
+        for (var t : registre().sommaire(new ValMemoires.Faits(ValMemoires.Rang.HEROS, true, true, true, true, true, "", 0, 0))) {
             if (t.id().equals(id)) {
                 k = Math.max(0, CHAPITRES.indexOf(t.chapitre()));
             }
@@ -245,39 +245,71 @@ public final class Causerie {
 
     // ------------------------------------------------------------------ the Great Guardian
 
-    /** His scenes until the Temple stands: scene -> its gesture, then its answers (answer, scene it leads to). */
-    private static final java.util.Map<String, String[]> SCENES = java.util.Map.of(
-            "rencontre", new String[]{"salut", "depart", "maitre"},
-            "reprise", new String[]{"dialogue", "depart", "maitre", "attente"},
-            "maitre", new String[]{"dialogue", "depart", "miroir"},
-            "miroir", new String[]{"ecoute", "depart"},
-            "depart", new String[]{"projection", "indice", "attente"},
-            "indice", new String[]{"ecoute", "depart", "attente"},
-            // the river is still up: the way to the scout opens with the Temple's quest
-            "attente", new String[]{"voile", "depart", "maitre"});
+    /**
+     * His scenes: scene -> its gesture, then its answers (the scene each leads to). v2.36.0 - the scout of the ford, rewritten
+     * after Alexandre (22/12): the bridge, the body, her lantern, and what it says of the Legion's war (val/Eclaireuse).
+     */
+    private static final java.util.Map<String, String[]> SCENES = java.util.Map.ofEntries(
+            java.util.Map.entry("rencontre", new String[]{"salut", "depart", "maitre"}),
+            java.util.Map.entry("reprise", new String[]{"dialogue", "depart", "maitre"}),
+            java.util.Map.entry("maitre", new String[]{"dialogue", "depart", "miroir"}),
+            java.util.Map.entry("miroir", new String[]{"ecoute", "depart"}),
+            java.util.Map.entry("depart", new String[]{"projection", "chemin", "indice"}),
+            java.util.Map.entry("indice", new String[]{"ecoute", "chemin"}),
+            java.util.Map.entry("chemin", new String[]{"chemin"}),
+            java.util.Map.entry("loin", new String[]{"ecoute", "maitre"}),
+            java.util.Map.entry("en_route", new String[]{"dialogue", "maitre"}),
+            java.util.Map.entry("mains_vides", new String[]{"ecoute", "maitre"}),
+            java.util.Map.entry("retour", new String[]{"ecoute", "verite"}),
+            java.util.Map.entry("verite", new String[]{"ecoute", "eclat"}),
+            java.util.Map.entry("eclat", new String[]{"dialogue", "guerre"}),
+            java.util.Map.entry("guerre", new String[]{"dialogue", "serment"}),
+            java.util.Map.entry("serment", new String[]{"rallumer", "appel"}),
+            java.util.Map.entry("appel", new String[]{"dialogue", "miroir"}),
+            java.util.Map.entry("souvenir", new String[]{"dialogue", "appel", "maitre", "miroir"}));
 
     static void gardien(GrandGardien elder, ServerPlayer p, String choice) {
         CompoundTag f = faits(p);
+        int stage = Eclaireuse.stage(p);
         String scene;
         if (choice == null) {
-            scene = f.getBoolean("gardien_vu") ? "reprise" : "rencontre";
+            scene = switch (stage) {
+                case Eclaireuse.ALLER -> "en_route";
+                case Eclaireuse.RETOUR -> Eclaireuse.lantern(p) ? "retour" : "mains_vides";
+                case Eclaireuse.FAIT -> "souvenir";
+                default -> f.getBoolean("gardien_vu") ? "reprise" : "rencontre";
+            };
         } else {
             String on = elder.guests.getOrDefault(p.getUUID(), "");
             String[] was = SCENES.get(on);
-            if (was == null || !List.of(was).subList(1, was.length).contains(choice)) {
+            if (was == null || !List.of(was).subList(1, was.length).contains(choice) || choice.equals("depart") && stage != Eclaireuse.RIEN) {
                 return;
             }
             scene = choice;
         }
+        switch (scene) {
+            case "depart", "indice" -> Eclaireuse.seek(elder, p);
+            case "chemin" -> {
+                if (!Eclaireuse.accept(elder, p)) {
+                    scene = "loin";
+                }
+            }
+            case "serment" -> Eclaireuse.finish(p);
+            default -> {
+            }
+        }
+        stage = Eclaireuse.stage(p);
         f.putBoolean("gardien_vu", true);
         elder.guests.put(p.getUUID(), scene);
         String[] s = SCENES.get(scene);
         elder.speak(s[0]);
         List<Choice> c = new ArrayList<>();
         for (int i = 1; i < s.length; i++) {
-            c.add(new Choice(s[i], Component.translatable(GG + scene + "." + s[i])));
+            if (!s[i].equals("depart") || stage == Eclaireuse.RIEN) {
+                c.add(new Choice(s[i], Component.translatable(GG + scene + "." + s[i])));
+            }
         }
-        c.add(new Choice("adieu", Component.translatable(GG + "pause")));
+        c.add(new Choice("adieu", Component.translatable(GG + (scene.equals("chemin") ? "partir" : "pause"))));
         send(p, new Page(elder.getId(), GARDIEN, 0, Component.translatable(GG + scene + ".titre"), List.of(Component.translatable(GG + scene + ".texte")), c));
     }
 

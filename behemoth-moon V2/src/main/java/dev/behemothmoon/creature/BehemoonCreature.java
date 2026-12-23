@@ -460,6 +460,9 @@ public class BehemoonCreature extends PathfinderMob {
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
+        if (tickCount % 20 == 0 && baseSpecies().behavior.has("mend") && getHealth() < getMaxHealth() && tickCount - getLastHurtByMobTimestamp() > 120) {
+            heal(getMaxHealth() * LegionBrain.f(baseSpecies().behavior, "mend", 0.0F)); // v2.36.0 - left in peace, the golem closes its cracks
+        }
         float w = getBbWidth();
         var path = w > 0.75F && w < 1.0F ? getNavigation().getPath() : null;
         if (path != null && !path.isDone()) {
@@ -573,7 +576,8 @@ public class BehemoonCreature extends PathfinderMob {
     /** v2.21.0 - the variant says what it is: "Valcorne mâle", "Valcorne femelle", "Petit Valcorne". */
     @Override
     protected net.minecraft.network.chat.Component getTypeName() {
-        if (!baseSpecies().variants.isEmpty()) {
+        // (v2.36.0 - the Val's soldiers: three looks of one soldier, one name)
+        if (!baseSpecies().variants.isEmpty() && !baseSpecies().behavior.has("guard")) {
             return net.minecraft.network.chat.Component.translatable("entity.behemothmoon." + species().id);
         }
         return super.getTypeName();
@@ -634,6 +638,9 @@ public class BehemoonCreature extends PathfinderMob {
         }
         if (!level().isClientSide && ScarletFauna.intercept(this, source)) {
             return false;
+        }
+        if (baseSpecies().behavior.has("absorb") && !source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            amount *= 1.0F - LegionBrain.f(baseSpecies().behavior, "absorb", 0.0F); // v2.36.0 - the golem: its stone turns part of every blow
         }
         boolean hurt = super.hurt(source, amount);
         if (hurt && !level().isClientSide && isAlive()) {
@@ -877,6 +884,15 @@ public class BehemoonCreature extends PathfinderMob {
         steps.clear();
         stepEnd = 0;
         lockedYaw = Float.NaN;
+    }
+
+    /** v2.36.0 - the model's own clip being played, and the time in it (a clip may be another one at its own pace). */
+    public String sourceClip() {
+        return species().source(clip());
+    }
+
+    public float sourceTime(float partial) {
+        return species().sourceTime(clip(), clipTime() + partial / 20.0F);
     }
 
     /** Time (seconds) since the current action clip started. */

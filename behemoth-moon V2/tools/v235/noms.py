@@ -52,7 +52,7 @@ def big(fr, en):
 
 USE = {
  "val_chaise": [SIT], "val_banc": [SIT], "legion_tabouret": [SIT], "legion_siege": [SIT], "croissant_pouf": [SIT], "croissant_banc": [SIT],
- "val_grande_porte": [("Un clic l'ouvre ou la ferme ; un signal de redstone la tient ouverte. Elle ne se referme pas sur quelqu'un.", "A click opens or closes it; a redstone signal keeps it open. It never closes on anyone."), big("3 × 4", "3 × 4")],
+ "val_grande_porte": [("Un clic l'ouvre ou la ferme ; un signal de redstone la tient ouverte. Elle ne se referme pas sur quelqu'un. Ses vantaux tournent vraiment : on passe entre eux dès qu'ils sont ouverts.", "A click opens or closes it; a redstone signal keeps it open. It never closes on anyone. Its leaves really turn: you walk between them once they are open."), big("4 × 5", "4 × 5")],
  "val_huis": [("Un clic l'ouvre ou la ferme ; un signal de redstone la tient ouverte.", "A click opens or closes it; a redstone signal keeps it open."), big("2 × 3", "2 × 3")],
  "val_borne": [("Pose-en un tous les 2 à 12 blocs : les soldats du Val au repos les suivent l'un après l'autre, en file, et font demi-tour au bout du chemin.", "Set one every 2 to 12 blocks: the Vale's soldiers at rest walk from one to the next, in file, and turn back at the end of the way.")],
  "val_oculus": [big("3 × 3", "3 × 3")],

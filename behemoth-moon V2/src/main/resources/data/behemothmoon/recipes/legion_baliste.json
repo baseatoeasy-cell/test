@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"misc","pattern":["SCS","ILI","PPP"],"key":{"S":{"item":"minecraft:string"},"C":{"item":"minecraft:crossbow"},"I":{"item":"minecraft:iron_ingot"},"L":{"item":"behemothmoon:raw_sanguinite"},"P":{"item":"behemothmoon:charred_planks"}},"result":{"item":"behemothmoon:legion_baliste"}}

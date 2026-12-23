@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MPM",
+    "LLL",
+    "S S"
+  ],
+  "key": {
+    "M": {
+      "item": "minecraft:paper"
+    },
+    "P": {
+      "item": "minecraft:compass"
+    },
+    "L": {
+      "item": "behemothmoon:crescent_planks"
+    },
+    "S": {
+      "item": "behemothmoon:crescent_log"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:table_des_cartes",
+    "count": 1
+  }
+}

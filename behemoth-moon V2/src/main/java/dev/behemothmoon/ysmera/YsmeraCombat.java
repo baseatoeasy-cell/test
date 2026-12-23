@@ -28,7 +28,7 @@ public final class YsmeraCombat {
         }
     }
     /** Liste fournie par le serveur, filtrée sur l'arène, le monde et l'éligibilité. */
-    public record Player(UUID id,Pos feet,Pos chest) {}
+    public record Player(UUID id,Pos feet,Pos chest,boolean chainable) {}
     public record Base(double maxHP,double speed,double armor,double damage){
         public Base {
             for (double d:new double[]{maxHP,speed,armor,damage})
@@ -173,7 +173,7 @@ public final class YsmeraCombat {
         var charging=new ArrayList<UUID>();
         if(spell==Spell.BIND && age<=BIND_TICK){
             for(Player p:roster.values()){
-                if(p.feet.squaredXZ(origin)>RANGE*RANGE)continue;
+                if(!p.chainable||p.feet.squaredXZ(origin)>RANGE*RANGE)continue;
                 if(age<BIND_TICK)charging.add(p.id);
                 else links.putIfAbsent(p.id,new Chain(p.id,p.feet,CHAIN_HP,now+LOCK_TICKS));
             }

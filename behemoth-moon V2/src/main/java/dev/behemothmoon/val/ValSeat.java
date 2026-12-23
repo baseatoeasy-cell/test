@@ -97,7 +97,7 @@ public class ValSeat extends Entity {
             Brain<Villager> b = v.getBrain();
             boolean work = b.isActive(Activity.WORK) && b.hasMemoryValue(MemoryModuleType.JOB_SITE);
             boolean leave = (age > sitFor && !v.isTrading()) || v.hurtTime > 0 || b.isActive(Activity.PANIC) || b.isActive(Activity.REST)
-                    || work || v.isSleeping() || !v.isAlive() || ValInn.busy(v) || ValMusic.busy(v);
+                    || work || v.isSleeping() || !v.isAlive() || ValInn.busy(v) || ValMusic.busy(v) || dev.behemothmoon.croissant.EscaleGestes.occupe(v);
             if (leave) {
                 v.stopRiding();
                 discard();
@@ -164,6 +164,10 @@ public class ValSeat extends Entity {
             return TOP;
         }
         return s.getBlock() instanceof Assise a ? a.siege(s) : -1;
+    }
+
+    public double hauteur() {
+        return top();
     }
 
     /** The seat's height under this rider. */
@@ -236,7 +240,7 @@ public class ValSeat extends Entity {
     private static final Map<Villager, Long> NEXT = new WeakHashMap<>();
 
     /** Every second, for each Val villager: on his way to a stool, sitting down, or (now and then) looking for one. */
-    static void consider(Villager v, ServerLevel level) {
+    public static void consider(Villager v, ServerLevel level) {
         Brain<Villager> b = v.getBrain();
         boolean idle = b.isActive(Activity.IDLE) || b.isActive(Activity.MEET);
         if (v.isPassenger() || v.isBaby() || v.isSleeping() || v.isTrading() || v.hurtTime > 0 || !idle || b.isActive(Activity.PANIC)

@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "behemothmoon:etendoir_du_croissant",
+          "functions": [
+            {
+              "function": "minecraft:explosion_decay"
+            }
+          ],
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "behemothmoon:etendoir_du_croissant",
+              "properties": {
+                "part": "0"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

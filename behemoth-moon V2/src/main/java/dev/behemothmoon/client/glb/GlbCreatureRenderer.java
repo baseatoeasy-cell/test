@@ -34,8 +34,8 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
         final GlbPose pose;
         String clip = "";
         int start;
-        String fromClip = "";
-        float fromTime;
+        /** v2.36.0 - the pose on screen when the clip changed: every fade starts from what is seen, never from a clip's own time. */
+        float[][] kept;
         double fadeStart = -1.0;
         /** v2.18.0 - the looping clips advance by an accumulated phase at a smoothed rate (no jumps when the speed changes). */
         float phase;
@@ -103,10 +103,11 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
         double now = entity.level().getGameTime() + partialTick;
         String clip = entity.clip();
         if (!clip.equals(st.clip) || entity.clipStart() != st.start) {
-            // fade from where the old clip was
-            st.fromClip = st.clip;
-            st.fromTime = st.phase;
-            st.fadeStart = now;
+            // fade from what was on screen
+            if (!st.clip.isEmpty()) {
+                st.kept = st.pose.keep(st.kept);
+                st.fadeStart = now;
+            }
             st.clip = clip;
             st.start = entity.clipStart();
             st.phase = 0.0F;
@@ -114,30 +115,20 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
         advance(entity, species, st, now);
         GlbPose pose = st.pose;
         pose.rest();
-        Glb.Clip from = model.glb.clips.get(st.fromClip);
-        Glb.Clip current = model.glb.clips.get(clip);
-        float k = st.fadeStart < 0 ? 1.0F : (float) Mth.clamp((now - st.fadeStart) / 20.0 / FADE, 0.0, 1.0);
-        k = k * k * (3.0F - 2.0F * k);
-        if (from != null && k < 1.0F) {
-            pose.apply(from, st.fromTime, 1.0F);
-        }
-        float kc = from != null ? k : 1.0F;
+        Glb.Clip current = model.glb.clips.get(species.source(clip));
         if (current != null) {
-            pose.apply(current, st.phase, kc);
+            pose.apply(current, species.sourceTime(clip, st.phase), 1.0F);
         }
         // v2.18.0 - the species' pose corrections, weighted like the clips they belong to
         for (CreatureSpecies.Correction c : species.corrections) {
-            float w = 0.0F;
-            if (current != null && c.clips.contains(clip)) {
-                w += kc * c.weight(clip, st.phase, species.duration(clip));
-            }
-            if (from != null && k < 1.0F && c.clips.contains(st.fromClip)) {
-                w += (1.0F - k) * c.weight(st.fromClip, st.fromTime, species.duration(st.fromClip));
-            }
             Integer bone = st.bones.get(c.bone);
-            if (w > 0.0F && bone != null) {
-                pose.rotateLocal(bone, c.ax, c.ay, c.az, c.angle * w);
+            if (current != null && bone != null && c.clips.contains(clip)) {
+                pose.rotateLocal(bone, c.ax, c.ay, c.az, c.angle * c.weight(clip, st.phase, species.duration(clip)));
             }
+        }
+        float k = st.fadeStart < 0 ? 1.0F : (float) Mth.clamp((now - st.fadeStart) / 20.0 / FADE, 0.0, 1.0);
+        if (k < 1.0F && st.kept != null) {
+            pose.toward(st.kept, 1.0F - k * k * (3.0F - 2.0F * k));
         }
         // v2.35.0 - what the hand no longer holds at that time of the clip (the archer's arrow once it has left)
         if (species.behavior.has("vanish") && species.behavior.getAsJsonObject("vanish").has(clip)) {
@@ -150,6 +141,23 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
             }
         }
         dev.behemothmoon.client.fx.KharZuulFx.sursaut(entity, pose, st.bones, partialTick);
+        if (entity instanceof dev.behemothmoon.creature.ChefDesLegions c && st.bones.get("dragon") != null) {
+            var by = dev.behemothmoon.client.fx.FeuDuChef.dragon(c, partialTick);
+            if (by != null) {
+                pose.carry(st.bones.get("dragon"), by);
+            }
+        }
+        if (entity instanceof dev.behemothmoon.creature.Thalven t) {
+            // v2.36.0 - the crystals of the curse: on his arms and chest from the second phase, the crown at the third
+            for (var b : st.bones.entrySet()) {
+                boolean arm = b.getKey().startsWith("gangue"), crown = b.getKey().startsWith("couronne");
+                if (arm || crown) {
+                    float full = t.deathTime > 0 ? 0 : arm ? t.phase() >= 2 ? 1 : clip.equals("thalven.resonance") ? Mth.clamp((st.phase - 0.55F) / 0.45F, 0, 1) : 0
+                            : t.phase() >= 3 ? 1 : clip.equals("thalven.eclipse") ? Mth.clamp((st.phase - 0.55F) / 0.45F, 0, 1) : 0;
+                    pose.grow(b.getValue(), full);
+                }
+            }
+        }
         pose.bake();
         dev.behemothmoon.creature.Arena.home(entity, pose, partialTick); // (Korvath's hammer follows the one it was thrown at)
 
@@ -186,8 +194,14 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
             float cut = species.behavior.get("dissolve").getAsFloat();
             growK *= Mth.clamp((left - cut + 0.3F) / 0.3F, 0.001F, 1.0F);
         }
+        if (entity instanceof dev.behemothmoon.creature.OmbreDuBras o) {
+            // v2.36.0 - a shade: it rises out of the fire, dark and red, and falls back into it
+            float age = o.tickCount + partialTick, life = o.weaver() ? dev.behemothmoon.creature.OmbreDuBras.LIFE_Y : dev.behemothmoon.creature.OmbreDuBras.LIFE_K;
+            growK *= Mth.clamp(Math.min(age / 8.0F, (life - age) / 8.0F), 0.001F, 1.0F);
+            light = 0;
+        }
         poseStack.scale(growK, growK, growK);
-        int overlay = LivingEntityRenderer.getOverlayCoords(entity, 0.0F);
+        int overlay = entity instanceof dev.behemothmoon.creature.OmbreDuBras ? net.minecraft.client.renderer.texture.OverlayTexture.pack(0.0F, true) : entity instanceof dev.behemothmoon.creature.Thalven && entity.deathTime > 0 ? net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY : LivingEntityRenderer.getOverlayCoords(entity, 0.0F);
         // v2.25.1 - parts hidden by the creature's state (the Gecko's dropped tail)
         java.util.Set<String> hidden = java.util.Collections.emptySet();
         if (species.behavior.has("hide") && entity.state() != 0) {
@@ -202,6 +216,9 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
         draw(model, pose, poseStack, buffers, light, overlay, hidden);
         cendre = false;
         dev.behemothmoon.client.fx.KharZuulFx.corps(entity, model, pose, poseStack, buffers, partialTick);
+        if (entity instanceof dev.behemothmoon.ysmera.Ysmera y && y.cocoon()) {
+            dev.behemothmoon.client.fx.SangCocon.draw(poseStack, buffers, now, light);
+        }
         // v2.35.0 - models that play along with it (the golem's selenite light, the blocks it is built of)
         if (species.behavior.has("overlay")) {
             for (var e : species.behavior.getAsJsonArray("overlay")) {

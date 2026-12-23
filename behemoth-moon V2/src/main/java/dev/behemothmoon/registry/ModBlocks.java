@@ -67,6 +67,27 @@ public final class ModBlocks {
             BLOCK_ENTITIES.register("selenian_altar", () -> BlockEntityType.Builder.of(dev.behemothmoon.block.SelenianAltarBlockEntity::new,
                     SELENIAN_ALTAR.get()).build(null));
 
+    // ------------------------------------------------------------------ v2.36.0: the vigil stones of the Legion's masters
+
+    private static RegistryObject<Block> vigil(String id, String boss) {
+        return BLOCKS.register(id, () -> new dev.behemothmoon.block.VeilleBlock(boss, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED)
+                .strength(-1.0F, 3600000.0F).noLootTable().sound(SoundType.NETHERITE_BLOCK)
+                .lightLevel(s -> s.getValue(dev.behemothmoon.block.VeilleBlock.LIT) ? 9 : 0)));
+    }
+
+    public static final RegistryObject<Block> VEILLE_KORVATH = vigil("veille_de_korvath", "korvath");
+    public static final RegistryObject<Block> VEILLE_YSMERA = vigil("veille_d_ysmera", "ysmera");
+    public static final RegistryObject<Block> VEILLE_CHEF = vigil("veille_du_chef", "chef_des_legions");
+    /** Thalven's, in his sanctuary: it goes out for good once he is freed. */
+    public static final RegistryObject<Block> VEILLE_THALVEN = vigil("veille_de_thalven", "thalven");
+    @SuppressWarnings("DataFlowIssue")
+    public static final RegistryObject<BlockEntityType<dev.behemothmoon.block.VeilleBlock.Entite>> VEILLE = BLOCK_ENTITIES.register("veille",
+            () -> BlockEntityType.Builder.of(dev.behemothmoon.block.VeilleBlock.Entite::new, VEILLE_KORVATH.get(), VEILLE_YSMERA.get(), VEILLE_CHEF.get(), VEILLE_THALVEN.get()).build(null));
+
+    /** v2.36.0 - the ballista (legion/Baliste); its block is registered with the Legion's architecture. */
+    public static final RegistryObject<BlockEntityType<dev.behemothmoon.legion.Baliste.Affut>> BALISTE = BLOCK_ENTITIES.register("baliste",
+            () -> BlockEntityType.Builder.of(dev.behemothmoon.legion.Baliste.Affut::new, ForgeRegistries.BLOCKS.getValue(BehemothMoon.id("legion_baliste"))).build(null));
+
     private ModBlocks() {
     }
 }

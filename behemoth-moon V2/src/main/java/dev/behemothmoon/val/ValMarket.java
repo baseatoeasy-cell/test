@@ -69,18 +69,18 @@ public final class ValMarket {
         if(p.containerMenu instanceof MerchantMenu)p.closeContainer();
     }
     private static void hurt(LivingDamageEvent e){
-        if(!e.isCanceled()&&e.getAmount()>0&&e.getEntity() instanceof Villager v&&ValCitizens.look(v)!=null
+        if(!e.isCanceled()&&e.getAmount()>0&&e.getEntity() instanceof Villager v&&ValFamily.folk(v)!=0
             &&e.getSource().getEntity() instanceof ServerPlayer p)mark(p,false);
     }
     private static void death(LivingDeathEvent e){
-        if(!e.isCanceled()&&e.getEntity() instanceof Villager v&&ValCitizens.look(v)!=null
+        if(!e.isCanceled()&&e.getEntity() instanceof Villager v&&ValFamily.folk(v)!=0
             &&e.getSource().getEntity() instanceof ServerPlayer p)mark(p,true);
     }
     /** Appeler après la préparation native, avant l'envoi des offres. Les ajustements sont
      * effacés par le villageois à l'arrêt du commerce. Aucune taxe sur la sortie. */
     public static void quote(ServerPlayer p,MerchantMenu menu,Villager v){
         int penalty=penalty(p);
-        if(ValCitizens.look(v)==null||ValCitizens.job(v)==null)return;
+        if(ValFamily.folk(v)==0||ValCitizens.job(v)==null&&dev.behemothmoon.croissant.Escales.metier(v)==null)return;
         for(var offer:menu.getOffers()){
             int n=offer.getBaseCostA().getCount();
             // Le tarif sélénien remplace les variations natives, sans cumul à la réouverture.
@@ -90,9 +90,9 @@ public final class ValMarket {
     private static void opening(PlayerContainerEvent.Open e){
         if(!(e.getEntity() instanceof ServerPlayer p)||!(e.getContainer() instanceof MerchantMenu m))return;
         for(Villager v:p.serverLevel().getEntitiesOfClass(Villager.class,p.getBoundingBox().inflate(10),
-                v->v.getTradingPlayer()==p&&ValCitizens.look(v)!=null)){
+                v->v.getTradingPlayer()==p&&ValFamily.folk(v)!=0)){
             if(v.getOffers()!=m.getOffers())continue;
-            quote(p,m,v);break;
+            quote(p,m,v);dev.behemothmoon.croissant.EscaleServices.ouvrir(p,v);break;
         }
     }
 }

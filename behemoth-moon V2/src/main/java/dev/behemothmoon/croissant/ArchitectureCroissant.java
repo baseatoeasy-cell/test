@@ -51,7 +51,7 @@ public final class ArchitectureCroissant {
     }
 
     // Distinguer une découpe à la main des faces couvrant la cellule entière.
-    private static BlockBehaviour.Properties materiau(String type, int lumiere, boolean plein, boolean module) {
+    static BlockBehaviour.Properties materiau(String type, int lumiere, boolean plein, boolean module) {
         boolean bois = type.equals("wood") || type.equals("gate");
         boolean drap = type.equals("cloth");
         SoundType son = bois ? SoundType.WOOD : drap ? SoundType.WOOL
@@ -138,7 +138,7 @@ public final class ArchitectureCroissant {
         definir("tuile_escalier", () -> new Marche("tuile",materiau("roof",0,false,false)));
     }
 
-    private static VoxelShape boite(Direction sens, double x, double y, double z, double X, double Y, double Z) {
+    static VoxelShape boite(Direction sens, double x, double y, double z, double X, double Y, double Z) {
         return switch (sens) {
             case NORTH -> Block.box(16-X, y, 16-Z, 16-x, Y, 16-z);
             case WEST  -> Block.box(16-Z, y, x, 16-z, Y, X);
@@ -184,7 +184,7 @@ public final class ArchitectureCroissant {
         }
     }
 
-    private static class Oriente extends HorizontalDirectionalBlock {
+    static class Oriente extends HorizontalDirectionalBlock {
         final EnumMap<Direction,VoxelShape> formes = new EnumMap<>(Direction.class);
         Oriente(String nom, BlockBehaviour.Properties p) {
             super(p);
@@ -263,12 +263,12 @@ public final class ArchitectureCroissant {
         return v;
     }
 
-    private static final IntegerProperty P2 = IntegerProperty.create("part",0,1);
+    static final IntegerProperty P2 = IntegerProperty.create("part",0,1);
     private static final IntegerProperty P6 = IntegerProperty.create("part",0,5);
     private static final IntegerProperty P9 = IntegerProperty.create("part",0,8);
 
     // Les propriétés sont demandées par Block avant l'initialisation des champs de l'instance.
-    private static abstract class Ensemble extends Oriente {
+    static abstract class Ensemble extends Oriente {
         final int largeur, total;
         abstract IntegerProperty partie();
         private static final ThreadLocal<Boolean> DEMONTAGE = ThreadLocal.withInitial(() -> false);
@@ -356,16 +356,17 @@ public final class ArchitectureCroissant {
         @Override IntegerProperty partie() {return P9;}
     }
 
-    private static abstract class Porte extends Ensemble {
+    private static abstract class Porte extends Ensemble implements net.minecraft.world.level.block.EntityBlock, dev.behemothmoon.block.Vantaux.Porte {
+        static final BooleanProperty MOUVEMENT = dev.behemothmoon.block.Vantaux.MOUVEMENT;
         static final BooleanProperty OUVERT = BlockStateProperties.OPEN;
         static final BooleanProperty ALIM = BlockStateProperties.POWERED;
         Porte(int w, BlockBehaviour.Properties p) {
             super(w,"vitre",p);
-            registerDefaultState(defaultBlockState().setValue(OUVERT,false).setValue(ALIM,false));
+            registerDefaultState(defaultBlockState().setValue(OUVERT,false).setValue(ALIM,false).setValue(MOUVEMENT,false));
         }
         @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b) {
             super.createBlockStateDefinition(b);
-            b.add(OUVERT,ALIM);
+            b.add(OUVERT,ALIM,MOUVEMENT);
         }
         @Override public VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
             Direction d=s.getValue(FACING);
@@ -377,6 +378,9 @@ public final class ArchitectureCroissant {
             if (i>=total-largeur) v=Shapes.or(v,boite(d,0,13,6,16,16,10));
             return v;
         }
+        @Override public int largeur() {return largeur;}
+        @Override public int hauteur() {return total/largeur;}
+        @Override public BlockEntity newBlockEntity(BlockPos p, BlockState s) {return dev.behemothmoon.block.Vantaux.entite(p,s,s.getValue(partie()));}
         @Override public VoxelShape getCollisionShape(BlockState s,BlockGetter l,BlockPos p,CollisionContext c) {
             return s.getValue(OUVERT) ? Shapes.empty() : getShape(s,l,p,c);
         }
@@ -392,6 +396,16 @@ public final class ArchitectureCroissant {
             if (!l.isClientSide) l.scheduleTick(origine(p,s),this,1);
         }
         @Override public void tick(BlockState s, ServerLevel l, BlockPos p, RandomSource r) {
+            if (s.getValue(MOUVEMENT)) {
+                BlockPos a=origine(p,s);
+                for (int i=0;i<total;i++) {
+                    BlockPos q=cellule(a,s.getValue(FACING),i);
+                    BlockState c=l.getBlockState(q);
+                    if (correspond(c,s.getValue(FACING),i)) l.setBlock(q,c.setValue(MOUVEMENT,false),Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE);
+                }
+                s=l.getBlockState(p);
+                if (!s.is(this)) return;
+            }
             bascule(l,p,s,false);
         }
 
@@ -419,9 +433,10 @@ public final class ArchitectureCroissant {
                 }
             }
             for (int i=0;i<total;i++)
-                l.setBlock(cellule(a,d,i),s.setValue(partie(),i).setValue(OUVERT,ouvrir).setValue(ALIM,signal),Block.UPDATE_CLIENTS);
+                l.setBlock(cellule(a,d,i),s.setValue(partie(),i).setValue(OUVERT,ouvrir).setValue(ALIM,signal).setValue(MOUVEMENT,ouvrir!=etait || s.getValue(MOUVEMENT)),Block.UPDATE_CLIENTS);
             if (ouvrir!=etait) {
-                l.playSound(null,a,ouvrir?SoundEvents.WOOL_PLACE:SoundEvents.WOOL_BREAK,SoundSource.BLOCKS,0.9F,ouvrir ? 1.16F : .91F);
+                dev.behemothmoon.block.Vantaux.son(l,a,this,ouvrir);
+                l.scheduleTick(a,this,duree()+1);
                 for (int i=0;i<total;i++) l.updateNeighborsAt(cellule(a,d,i),this);
             }
         }
@@ -432,6 +447,9 @@ public final class ArchitectureCroissant {
         @Override IntegerProperty partie() {return P2;}
     }
     private static final class Huis extends Porte {
+        @Override public dev.behemothmoon.block.Vantaux.Genre genre() {return dev.behemothmoon.block.Vantaux.Genre.RIDEAU;}
+        @Override public String modele() {return "croissant/rideau";}
+        @Override public int duree() {return 12;}
         Huis(BlockBehaviour.Properties p) {super(2,p);}
         @Override IntegerProperty partie() {return P6;}
     }

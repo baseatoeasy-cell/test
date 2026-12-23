@@ -1,0 +1,23 @@
+{
+  "parent": "behemothmoon:behemoon",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:lanterne_de_releve"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.eclaireuse_du_gue.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.eclaireuse_du_gue.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "rallumee": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

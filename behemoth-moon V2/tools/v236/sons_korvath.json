@@ -1,0 +1,100 @@
+{
+ "creature.korvath.taille": {
+  "sounds": [
+   {
+    "name": "behemothmoon:korvath/taille"
+   }
+  ]
+ },
+ "creature.korvath.remontee": {
+  "sounds": [
+   {
+    "name": "behemothmoon:korvath/remontee"
+   }
+  ]
+ },
+ "creature.korvath.double": {
+  "sounds": [
+   {
+    "name": "behemothmoon:korvath/double"
+   }
+  ]
+ },
+ "creature.korvath.fracas": {
+  "sounds": [
+   {
+    "name": "behemothmoon:korvath/fracas"
+   }
+  ]
+ },
+ "creature.korvath.tourbillon": {
+  "sounds": [
+   {
+    "name": "behemothmoon:korvath/tourbillon"
+   }
+  ]
+ },
+ "creature.korvath.plongeon": {
+  "sounds": [
+   {
+    "name": "behemothmoon:korvath/plongeon"
+   }
+  ]
+ },
+ "creature.korvath.coup_de_pied": {
+  "sounds": [
+   {
+    "name": "behemothmoon:korvath/coup_de_pied"
+   }
+  ]
+ },
+ "creature.korvath.contre": {
+  "sounds": [
+   {
+    "name": "behemothmoon:korvath/contre"
+   }
+  ]
+ },
+ "creature.korvath.lancer": {
+  "sounds": [
+   {
+    "name": "behemothmoon:korvath/lancer"
+   }
+  ]
+ },
+ "creature.korvath.sentence": {
+  "sounds": [
+   {
+    "name": "behemothmoon:korvath/sentence"
+   }
+  ]
+ },
+ "creature.korvath.jugement_dernier": {
+  "sounds": [
+   {
+    "name": "behemothmoon:korvath/jugement_dernier"
+   }
+  ]
+ },
+ "creature.korvath.defi": {
+  "sounds": [
+   {
+    "name": "behemothmoon:korvath/defi"
+   }
+  ]
+ },
+ "creature.korvath.fureur": {
+  "sounds": [
+   {
+    "name": "behemothmoon:korvath/fureur"
+   }
+  ]
+ },
+ "creature.korvath.folie": {
+  "sounds": [
+   {
+    "name": "behemothmoon:korvath/folie"
+   }
+  ]
+ }
+}

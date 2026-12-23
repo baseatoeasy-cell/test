@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TCT",
+    "LLL",
+    "S S"
+  ],
+  "key": {
+    "T": {
+      "item": "behemothmoon:toile_du_croissant"
+    },
+    "C": {
+      "item": "behemothmoon:cordage_du_croissant"
+    },
+    "L": {
+      "item": "behemothmoon:crescent_planks"
+    },
+    "S": {
+      "item": "behemothmoon:crescent_log"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:table_des_ballots",
+    "count": 1
+  }
+}

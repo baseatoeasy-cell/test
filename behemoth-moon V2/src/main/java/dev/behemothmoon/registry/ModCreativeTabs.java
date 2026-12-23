@@ -40,6 +40,10 @@ public final class ModCreativeTabs {
                 dev.behemothmoon.val.ValPostBlocks.ITEMS.getEntries().forEach(item -> output.accept(item.get()));
                 dev.behemothmoon.val.ValInnBlocks.ITEMS.getEntries().forEach(item -> output.accept(item.get()));
                 dev.behemothmoon.val.ValTreasures.ALL.forEach(item -> output.accept(item.get()));
+                output.accept(dev.behemothmoon.croissant.Escales.OEUF.get()); // v2.36.0: the Crescent's people
+                dev.behemothmoon.croissant.EscalePostes.objets().forEach(output::accept);
+                dev.behemothmoon.croissant.EscaleObjets.objets().forEach(output::accept);
+                output.accept(dev.behemothmoon.thalven.Astrolabe.OBJET.get());
                 MoonSets.TAB.forEach(item -> output.accept(item.get())); // v2.12.0: stones, ores, woods, tools, armours
                 for (RegistryObject<Enchantment> enchantment : ModEnchantments.all()) {
                     for (int level = 1; level <= enchantment.get().getMaxLevel(); level++) {
@@ -59,6 +63,9 @@ public final class ModCreativeTabs {
                 dev.behemothmoon.legion.ArchitectureLegion.objets().forEach(item -> output.accept(item.get()));
                 dev.behemothmoon.croissant.ArchitectureCroissant.objets().forEach(item -> output.accept(item.get()));
                 output.accept(dev.behemothmoon.aelthir.MiroirAelthir.OBJET.get());
+                for (var v : java.util.List.of(ModBlocks.VEILLE_KORVATH, ModBlocks.VEILLE_YSMERA, ModBlocks.VEILLE_CHEF, ModBlocks.VEILLE_THALVEN)) {
+                    output.accept(v.get());
+                }
                 dev.behemothmoon.val.Meubles.objets().forEach(output::accept);
             })
             .build());
