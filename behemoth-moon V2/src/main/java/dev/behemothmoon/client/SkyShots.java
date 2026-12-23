@@ -2456,7 +2456,7 @@ public final class SkyShots {
             fallen236(server, x, y, z, clear);
         } else if (part.equals("q236e")) {
             stopover236(server, x, y, z, clear);
-        } else if (part.equals("q237")) {
+        } else if (part.startsWith("q237")) {
             answers237(server, x, y, z, clear);
         } else {
             varkhun235(server, x, y, z, clear);
@@ -6662,7 +6662,7 @@ public final class SkyShots {
             scarlet234b(mc, server, a);
             return;
         }
-        if (System.getProperty("behemothmoon.skyshots.only", "").matches("q23[56].*")) {
+        if (System.getProperty("behemothmoon.skyshots.only", "").matches("q23[567].*")) {
             scarlet235(mc, server, a, System.getProperty("behemothmoon.skyshots.only", ""));
             return;
         }
