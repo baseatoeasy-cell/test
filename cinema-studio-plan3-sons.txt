@@ -1,0 +1,7 @@
+1.033 behemothmoon:creature.dragon_de_jade.wings NEUTRAL
+1.233 behemothmoon:creature.valcorne.call NEUTRAL
+2.233 behemothmoon:creature.dragon_de_jade.ambient NEUTRAL
+3.433 behemothmoon:creature.valcorne.young_ambient NEUTRAL
+5.733 behemothmoon:creature.dragon_de_jade.wings NEUTRAL
+7.000 minecraft:entity.player.levelup PLAYERS
+7.000 behemothmoon:epic_unlock MASTER
