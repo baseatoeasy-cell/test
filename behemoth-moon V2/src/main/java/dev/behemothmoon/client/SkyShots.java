@@ -8514,6 +8514,17 @@ public final class SkyShots {
     /** The whole test as a player makes it: /behemothmoon kharzuul arene, then phase 4, then trone. */
     private static void kharzuulJoueur(Minecraft mc, MinecraftServer server) {
         String[][] ordres = {{"arene", "test_arene"}, {"phase 1", "test_phase_1"}, {"phase 3", "test_phase_3"}, {"phase 4", "test_phase_4"}, {"phase 6", "test_phase_6"}, {"trone", "test_trone"}};
+        STEPS.add(mc2 -> {
+            yaw = 0.0F;
+            pitch = 0.0F;
+            Vec3 p = mc2.player == null ? Vec3.ZERO : mc2.player.position();
+            return teleport(mc2, new Vec3(p.x + 260, 150, p.z)) ? 200 : 1; // (away from the high floor of the other pictures)
+        });
+        STEPS.add(mc2 -> {
+            command(server, "effect give @a minecraft:resistance 600 4 true");
+            command(server, "effect give @a minecraft:instant_health 1 10 true");
+            return 5;
+        });
         for (String[] o : ordres) {
             STEPS.add(mc2 -> {
                 mc2.options.hideGui = false;

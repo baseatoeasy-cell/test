@@ -82,8 +82,9 @@ public final class Commandes {
                     y = Math.max(y, w.getHeight(Heightmap.Types.MOTION_BLOCKING, cx + x, cz + z));
                 }
             }
-            y += 24;
-            if (y > w.getMaxBuildHeight() - 64) {
+            int sol = y;
+            y = Math.min(y + 24, w.getMaxBuildHeight() - 64); // (he flies high)
+            if (y < sol + 6) {
                 return dire(s, "haut", false);
             }
             BlockPos.MutableBlockPos q = new BlockPos.MutableBlockPos();
