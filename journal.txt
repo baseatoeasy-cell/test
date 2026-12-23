@@ -1,0 +1,66 @@
+[21:19:16] [main/WARN]: Error loading class: mekanism/client/render/entity/RenderFlame (java.lang.ClassNotFoundException: mekanism.client.render.entity.RenderFlame)
+[21:19:16] [main/WARN]: Error loading class: mekanism/client/render/armor/MekaSuitArmor (java.lang.ClassNotFoundException: mekanism.client.render.armor.MekaSuitArmor)
+[21:19:21] [Render thread/ERROR]: Failed to verify authentication
+com.mojang.authlib.exceptions.InvalidCredentialsException: Status: 401
+	at com.mojang.authlib.exceptions.MinecraftClientHttpException.toAuthenticationException(MinecraftClientHttpException.java:56) ~[authlib-4.0.43.jar%2399!/:?]
+Caused by: com.mojang.authlib.exceptions.MinecraftClientHttpException: Status: 401
+[21:19:22] [Render thread/ERROR]: Mod mixin into Embeddium internals detected. This instance is now tainted. The Embeddium team does not provide any guarantee of support for issues encountered while such mods are installed.
+[21:19:33] [Worker-Main-1/ERROR]: GET request failed. Response Code: 301
+java.lang.RuntimeException: Unknown variable: BIOME_PALE_GARDEN
+java.lang.RuntimeException: Unknown variable: BIOME_SULFUR_CAVES
+java.lang.RuntimeException: Unknown variable: endFlashIntensity
+[21:19:33] [Realms Notification Availability checker #1/INFO]: Could not authorize you against Realms server: javax.ws.rs.BadRequestException: Invalid session
+[21:19:39] [Render thread/INFO]: [SkyShots] creating the test world
+java.lang.RuntimeException: Unknown variable: BIOME_PALE_GARDEN
+java.lang.RuntimeException: Unknown variable: BIOME_SULFUR_CAVES
+java.lang.RuntimeException: Unknown variable: endFlashIntensity
+[21:20:12] [Render thread/WARN]: Error loading class: net/fabricmc/fabric/api/blockview/v2/FabricBlockView (java.lang.ClassNotFoundException: net.fabricmc.fabric.api.blockview.v2.FabricBlockView)
+[21:20:12] [Render thread/WARN]: Error loading class: net/fabricmc/fabric/api/rendering/data/v1/RenderAttachedBlockView (java.lang.ClassNotFoundException: net.fabricmc.fabric.api.rendering.data.v1.RenderAttachedBlockView)
+[21:20:45] [Render thread/INFO]: [SkyShots] cinema: looking for the places
+[21:21:08] [Worker-Main-3/INFO]: [Cinema] the sea: score 31.3
+[21:21:08] [Server thread/INFO]: [Cinema] mer found at 1398 -1434 (way 0.00 1.00) in 23430 ms
+[21:21:41] [Server thread/INFO]: [Cinema] mer is ready: 2 shots (55921 ms)
+[21:22:05] [Render thread/INFO]: [SkyShots] cinema: places: mer: 1400 -1448, grotte: ..., ecarlate: ...
+[21:22:10] [Worker-Main-3/INFO]: [Cinema] the scarlet coast: score 33.8
+[21:22:10] [Server thread/INFO]: [Cinema] ecarlate found at 1195 -2443 (way 0.71 -0.71) in 29059 ms
+[21:22:40] [Server thread/INFO]: [Cinema] ecarlate is ready: 2 shots (58927 ms)
+[21:22:42] [Render thread/INFO]: [SkyShots] cinema: places ready after 117 s: mer: 1400 -1448, grotte: -, ecarlate: 1224 -2472
+java.lang.RuntimeException: Unknown variable: BIOME_PALE_GARDEN
+java.lang.RuntimeException: Unknown variable: BIOME_SULFUR_CAVES
+java.lang.RuntimeException: Unknown variable: endFlashIntensity
+[21:22:59] [Server thread/INFO]: [Cinema] the cave: score 72.8 at -49, 22, -32 (260 places looked at)
+[21:22:59] [Server thread/INFO]: [Cinema] grotte is ready: 1 shots (6994 ms)
+[21:23:25] [Server thread/INFO]: [Cinema] over the Vale: score 0.67
+[21:23:25] [Server thread/INFO]: [Cinema] the herd at -47, 80, 47, the dragon 17.0 blocks behind, 15 degrees up
+[21:23:25] [Server thread/INFO]: [Cinema] SkyTester watches the arrival (5 shots set in 44 ms; ready: [mer, ecarlate, grotte])
+[21:23:29] [Render thread/INFO]: [Cinema] the film begins
+[21:23:29] [Render thread/INFO]: [SkyShots] cinema: coming down (film stage -1)
+[21:23:29] [Render thread/INFO]: [SkyShots] cinema: image 0: WAIT shot 2 (val) at 0.00, cast 0
+[21:23:30] [Render thread/INFO]: [SkyShots] cinema: drawing the place, 1 images, WAIT shot 2 (val) at 0.25, cast 0
+[21:24:01] [Render thread/INFO]: [SkyShots] cinema: drawing the place, 28 images, WAIT shot 2 (val) at 0.25, cast 0
+[21:24:32] [Render thread/INFO]: [SkyShots] cinema: drawing the place, 51 images, WAIT shot 2 (val) at 0.25, cast 0
+[21:25:03] [Render thread/INFO]: [SkyShots] cinema: drawing the place, 72 images, WAIT shot 2 (val) at 0.25, cast 0
+[21:25:33] [Render thread/INFO]: [SkyShots] cinema: drawing the place, 91 images, WAIT shot 2 (val) at 0.25, cast 0
+[21:26:04] [Render thread/INFO]: [SkyShots] cinema: drawing the place, 111 images, WAIT shot 2 (val) at 0.25, cast 0
+[21:26:21] [Render thread/INFO]: [Cinema] val on screen after 172.67 s in the black
+[21:26:23] [Render thread/INFO]: [SkyShots] cinema: reel 2
+[21:26:26] [Render thread/INFO]: [SkyShots] cinema: image 3: PLAY shot 2 (val) at 0.28, cast 0
+[21:26:34] [Render thread/INFO]: [SkyShots] cinema: image 8, PLAY shot 2 (val) at 0.37, cast 0, 0 fps T: inffancy fancy-clouds B: 2
+[21:27:05] [Render thread/INFO]: [SkyShots] cinema: image 28, PLAY shot 2 (val) at 0.70, cast 0, 1 fps T: inffancy fancy-clouds B: 2
+[21:27:35] [Render thread/INFO]: [SkyShots] cinema: image 47, PLAY shot 2 (val) at 1.02, cast 0, 0 fps T: inffancy fancy-clouds B: 2
+[21:28:06] [Render thread/INFO]: [SkyShots] cinema: image 67, PLAY shot 2 (val) at 1.35, cast 0, 0 fps T: inffancy fancy-clouds B: 2
+[21:28:37] [Render thread/INFO]: [SkyShots] cinema: image 87, PLAY shot 2 (val) at 1.68, cast 0, 1 fps T: inffancy fancy-clouds B: 2
+[21:29:07] [Render thread/INFO]: [SkyShots] cinema: image 107, PLAY shot 2 (val) at 2.02, cast 0, 0 fps T: inffancy fancy-clouds B: 2
+[21:29:27] [Render thread/INFO]: [SkyShots] cinema: image 120, PLAY shot 2 (val) at 2.23, cast 0, 1 fps T: inffancy fancy-clouds B: 2
+[21:29:58] [Render thread/INFO]: [SkyShots] cinema: image 141, PLAY shot 2 (val) at 2.58, cast 0, 0 fps T: inffancy fancy-clouds B: 2
+[21:30:29] [Render thread/INFO]: [SkyShots] cinema: image 162, PLAY shot 2 (val) at 2.93, cast 0, 0 fps T: inffancy fancy-clouds B: 2
+[21:31:00] [Render thread/INFO]: [SkyShots] cinema: image 183, PLAY shot 2 (val) at 3.28, cast 0, 0 fps T: inffancy fancy-clouds B: 2
+[21:31:31] [Render thread/INFO]: [SkyShots] cinema: image 204, PLAY shot 2 (val) at 3.63, cast 0, 1 fps T: inffancy fancy-clouds B: 2
+[21:32:02] [Render thread/INFO]: [SkyShots] cinema: image 226, PLAY shot 2 (val) at 4.00, cast 0, 0 fps T: inffancy fancy-clouds B: 2
+[21:32:22] [Render thread/INFO]: [SkyShots] cinema: image 240, PLAY shot 2 (val) at 4.23, cast 0, 1 fps T: inffancy fancy-clouds B: 2
+[21:32:52] [Render thread/INFO]: [SkyShots] cinema: image 262, PLAY shot 2 (val) at 4.60, cast 0, 1 fps T: inffancy fancy-clouds B: 2
+[21:33:23] [Render thread/INFO]: [SkyShots] cinema: image 285, PLAY shot 2 (val) at 4.98, cast 0, 0 fps T: inffancy fancy-clouds B: 2
+[21:33:53] [Render thread/INFO]: [SkyShots] cinema: image 308, PLAY shot 2 (val) at 5.37, cast 0, 0 fps T: inffancy fancy-clouds B: 2
+[21:34:24] [Render thread/INFO]: [SkyShots] cinema: image 332, PLAY shot 2 (val) at 5.77, cast 0, 1 fps T: inffancy fancy-clouds B: 2
+[21:34:55] [Render thread/INFO]: [SkyShots] cinema: image 356, PLAY shot 2 (val) at 6.17, cast 0, 1 fps T: inffancy fancy-clouds B: 2
+[21:35:00] [Render thread/INFO]: [SkyShots] cinema: image 360, PLAY shot 2 (val) at 6.23, cast 0, 1 fps T: inffancy fancy-clouds B: 2
