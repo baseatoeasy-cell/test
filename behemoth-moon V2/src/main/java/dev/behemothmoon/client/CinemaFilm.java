@@ -280,7 +280,7 @@ public final class CinemaFilm {
                     out.write(image);
                 }
                 images++;
-                if (images % (FPS * 5) == 0) {
+                if (images % (FPS * 2) == 0) {
                     log("image " + images + ", " + CinemaClient.describe() + ", " + mc.fpsString);
                 }
             }
