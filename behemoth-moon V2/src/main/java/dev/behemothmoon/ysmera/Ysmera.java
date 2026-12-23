@@ -40,7 +40,7 @@ public final class Ysmera extends BehemoonCreature implements dev.behemothmoon.c
 
     /** Kinds of the ValSpell message that are hers (10 and up). */
     public static final int FX_BOLT = 10, FX_CHAIN = 11, FX_FREE = 12, FX_ARRIVAL = 13, FX_SHIELD = 14, FX_CHAIN_HIT = 15;
-    private static final double RAY = 44.0, STORM = 85.0, FIELD = 46.0;
+    private static final double RAY = 36.0, STORM = 80.0, FIELD = 46.0;
     private static final EntityDataAccessor<Integer> AIMED = SynchedEntityData.defineId(Ysmera.class, EntityDataSerializers.INT);
     /** v2.36.0 - asleep on her vigil stone, in her cocoon of blood. */
     private static final EntityDataAccessor<Boolean> COCOON = SynchedEntityData.defineId(Ysmera.class, EntityDataSerializers.BOOLEAN);
@@ -137,7 +137,10 @@ public final class Ysmera extends BehemoonCreature implements dev.behemothmoon.c
         }
         setTarget(p);
         setInvulnerable(false);
-        pilot = new YsmeraPilot(this, RAY, STORM);
+        // (v2.37.0 - what strengthens her blows strengthens her spells: the bonus Paliers gives a boss reached Korvath's hammer, not her ray)
+        var in = getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE);
+        double k = in == null || in.getBaseValue() <= 0 ? 1 : Math.max(1, in.getValue() / in.getBaseValue());
+        pilot = new YsmeraPilot(this, RAY * k, STORM * k);
         alone = 0;
         cast = "";
         bar.setVisible(true);

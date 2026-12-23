@@ -3710,6 +3710,43 @@ public final class SkyShots {
     }
 
     private static final java.util.List<net.minecraft.world.entity.LivingEntity> FOES238 = new java.util.ArrayList<>();
+    /** Seen from the side: where the eye is, from the player's place (null: his own camera). */
+    private static Vec3 eye238;
+
+    private static void side238(MinecraftServer server, int x, int y, int z) {
+        Vec3 e = eye238;
+        STEPS.add(mc2 -> {
+            if (e == null) {
+                mc2.setCameraEntity(mc2.player);
+                return 2;
+            }
+            int[] id = {0};
+            server.executeBlocking(() -> {
+                var l = server.getLevel(Behemoon.LEVEL);
+                var s = new net.minecraft.world.entity.decoration.ArmorStand(l, x + 0.5 + e.x, y + e.y, z + 0.5 + e.z);
+                s.setInvisible(true);
+                s.setNoGravity(true);
+                Vec3 d = new Vec3(x + 0.5, y + 1.2, z + 0.5 + e.z).subtract(s.position().add(0, s.getEyeHeight(), 0));
+                s.moveTo(s.getX(), s.getY(), s.getZ(), (float) (Math.atan2(d.z, d.x) * 180 / Math.PI) - 90, (float) -(Math.atan2(d.y, d.horizontalDistance()) * 180 / Math.PI));
+                s.setYHeadRot(s.getYRot());
+                l.addFreshEntity(s);
+                id[0] = s.getId();
+                FOES238.add(s);
+            });
+            q235[39] = id;
+            return 10;
+        });
+        if (e != null) {
+            STEPS.add(mc2 -> {
+                var s = mc2.level.getEntity(((int[]) q235[39])[0]);
+                if (s != null) {
+                    mc2.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+                    mc2.setCameraEntity(s);
+                }
+                return 3;
+            });
+        }
+    }
 
     /** One gesture: the thing in the hand (and in the other), foes before the player, the right button held so long, a picture on the way, then what it did. */
     private static void power238(MinecraftServer server, int x, int y, int z, String name, String main, String off, String suit, double[][] foes, boolean sneak, int hold, int[] shots, boolean ai) {
@@ -3739,6 +3776,7 @@ public final class SkyShots {
             mc2.options.keyShift.setDown(sneak);
             return 24;
         });
+        side238(server, x, y, z);
         long[] t0 = {0};
         STEPS.add(mc2 -> {
             t0[0] = mc2.level.getGameTime();
@@ -3776,7 +3814,7 @@ public final class SkyShots {
                 ServerPlayer p = sp(server);
                 StringBuilder b = new StringBuilder("q238 " + name + ": lost");
                 for (var f : FOES238) {
-                    b.append(String.format(" %.0f", 2000 - f.getHealth()));
+                    b.append(f instanceof net.minecraft.world.entity.decoration.ArmorStand ? "" : String.format(" %.0f", 2000 - f.getHealth()));
                 }
                 b.append(String.format("; recharge of main %.2f, off %.2f; wear %d, absorption %.0f", p.getCooldowns().getCooldownPercent(p.getMainHandItem().getItem(), 0), p.getCooldowns().getCooldownPercent(p.getOffhandItem().getItem(), 0),
                         p.getMainHandItem().getDamageValue() + p.getOffhandItem().getDamageValue(), p.getAbsorptionAmount()));
@@ -3951,6 +3989,25 @@ public final class SkyShots {
         if (part.equals("q238b")) {
             rules238(server, x, y, z);
         }
+        if (part.equals("q238f") || part.equals("q238e")) {
+            // from the side
+            double[][] near = {{0, 2.6}, {1.6, 2.8}, {-1.6, 3.0}}, far = {{0, 9}, {2.4, 10}, {-2.4, 10}};
+            eye238 = new Vec3(-5.5, 0.4, 2.0);
+            power238(server, x, y, z, "cote_griffe", "thalven_claw", "", "thalven", near, false, 1, new int[]{4, 8, 11}, false);
+            power238(server, x, y, z, "cote_espadon", "legion_sword", "", "legion", new double[][]{{0, 2.6}}, false, 1, new int[]{6, 10, 13}, false);
+            power238(server, x, y, z, "cote_coeur", "khar_zuul_heart", "", "khar_zuul", near, false, 36, new int[]{20}, false);
+            power238(server, x, y, z, "cote_astrolabe", "astrolabe_des_routes_perdues", "", "thalven", near, false, 1, new int[]{12}, false);
+            eye238 = new Vec3(-9.0, 1.2, 5.0);
+            power238(server, x, y, z, "cote_vague", "legion_sword", "", "legion", new double[][]{{0, 12}}, false, 1, new int[]{15, 19}, false);
+            power238(server, x, y, z, "cote_marteau", "korvath_hammer", "", "korvath", far, false, 14, new int[]{11, 18, 21, 24}, false);
+            power238(server, x, y, z, "cote_dragon", "legion_sword", "legion_dragon", "legion", far, false, 45, new int[]{6, 26}, false);
+            power238(server, x, y, z, "cote_arc", "khar_zuul_bow", "", "khar_zuul", new double[][]{{2.5, 11}}, false, 26, new int[]{23, 28, 30}, false);
+            power238(server, x, y, z, "cote_grimoire", "ysmera_grimoire", "", "ysmera", far, false, 1, new int[]{20}, false);
+            power238(server, x, y, z, "cote_bracelet", "ysmera_bracelet", "", "ysmera", new double[][]{{-1.5, 6}, {1.8, 7}}, false, 1, new int[]{12, 26}, true);
+            power238(server, x, y, z, "cote_cor", "korvath_horn", "", "korvath", near, false, 26, new int[]{8, 15}, false);
+            eye238 = null;
+            side238(server, x, y, z);
+        }
         if (part.equals("q238c")) {
             bosses238(server, x, y, z, clear);
         }
@@ -4069,7 +4126,7 @@ public final class SkyShots {
                 look(server, new Vec3(x + 0.5, y, z + 0.5), new Vec3(x + 0.5, y + 1.35, z + 10.5));
                 p.getAbilities().flying = false;
                 p.setInvulnerable(false);
-                FOES238.get(0).moveTo(x + 0.5, y, z + 3.0);
+                FOES238.get(0).moveTo(x + 2.5, y, z + 2.5);
                 FOES238.forEach(f -> f.setHealth(2000));
                 p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, it238("khar_zuul_heart"));
                 p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(200);
@@ -4085,8 +4142,8 @@ public final class SkyShots {
             server.executeBlocking(() -> {
                 ServerPlayer p = sp(server);
                 p.invulnerableTime = 0;
-                p.hurt(p.damageSources().mobAttack(FOES238.get(0)), 30);
-                log("q238 heart raised: 30 from the front took " + (200 - p.getHealth()));
+                boolean hurt = p.hurt(p.damageSources().mobAttack(FOES238.get(0)), 30);
+                log("q238 heart raised: 30 from the front took " + (200 - p.getHealth()) + " (" + hurt + ", using " + p.isUsingItem() + "), striker at " + FOES238.get(0).position().subtract(p.position()));
             });
             return 5;
         });
@@ -4098,7 +4155,7 @@ public final class SkyShots {
         STEPS.add(mc2 -> {
             server.executeBlocking(() -> {
                 ServerPlayer p = sp(server);
-                log("q238 heart let go: the striker lost " + Math.round(2000 - FOES238.get(0).getHealth()));
+                log("q238 heart let go: lost " + FOES238.stream().map(f -> String.valueOf(Math.round(2000 - f.getHealth()))).toList() + ", now " + FOES238.get(0).position().subtract(p.position()));
                 p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, it238("astrolabe_des_routes_perdues"));
                 p.setHealth(200);
             });

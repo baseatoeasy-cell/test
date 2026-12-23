@@ -94,7 +94,7 @@ public final class ValCitizens {
             RegistryObject<PoiType> poi = SITES.register(key, () -> new PoiType(ImmutableSet.copyOf(station(d).getStateDefinition().getPossibleStates()), 1, 1));
             POSTS.put(d.job(), poi);
             JOBS.put(d.job(), TRADES.register(key, () -> new VillagerProfession(key, h -> h.value() == poi.get(), h -> h.value() == poi.get(),
-                    ImmutableSet.of(), ImmutableSet.of(), null)));
+                    ImmutableSet.of(), ImmutableSet.of(), net.minecraft.sounds.SoundEvents.EMPTY)));
         }
     }
 

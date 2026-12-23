@@ -812,7 +812,8 @@ public final class Pouvoirs {
         rend = true;
         try {
             for (LivingEntity e : autour(p, p.position(), 4, x -> victime(p, x))) {
-                frapper(p, e, p.damageSources().indirectMagic(p, p), k, 0.8);
+                boolean ok = frapper(p, e, p.damageSources().indirectMagic(p, p), k, 0.8);
+                BehemothMoon.LOGGER.debug("[Behemoon] the black heart gives {} back to {}: {}", k, e.getType(), ok);
             }
         } finally {
             rend = false;
@@ -910,6 +911,10 @@ public final class Pouvoirs {
     /** The hammer is back in his hand: for two seconds, a right click is the leap of the Verdict. */
     static void rattrape(ServerPlayer p) {
         DEHORS.remove(p.getUUID());
+        Acte a = ACTES.get(p.getUUID());
+        if (a != null && a.geste == Geste.LANCER) {
+            ACTES.remove(p.getUUID()); // (thrown at close range, it is back before the arm has finished its gesture)
+        }
         if (!p.getMainHandItem().is(Heritages.objet("korvath_hammer"))) {
             recharger(p, Geste.LANCER, Geste.LANCER.recharge - 20);
             montrer(p, RATTRAPE, InteractionHand.MAIN_HAND, List.of(0), List.of());
