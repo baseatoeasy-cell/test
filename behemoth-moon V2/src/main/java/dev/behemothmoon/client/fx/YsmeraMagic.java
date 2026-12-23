@@ -276,7 +276,8 @@ public final class YsmeraMagic {
 
         @SubscribeEvent
         public static void render(RenderLevelStageEvent e) {
-            if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES) {
+            // (v2.38.0: a shader pack paints its own picture over whatever is drawn with another shader during the level: hers comes after it)
+            if (e.getStage() != (dev.behemothmoon.client.BehemoonSky.shaders() ? RenderLevelStageEvent.Stage.AFTER_LEVEL : RenderLevelStageEvent.Stage.AFTER_PARTICLES)) {
                 return;
             }
             Minecraft mc = Minecraft.getInstance();

@@ -1241,7 +1241,7 @@ public final class BehemoonSky {
     private static boolean irisLooked;
 
     /** Whether a shader pack is in use (Oculus / Iris), asked through Iris' public API without depending on it. */
-    static boolean shaders() {
+    public static boolean shaders() {
         if (!irisLooked) {
             irisLooked = true;
             try {

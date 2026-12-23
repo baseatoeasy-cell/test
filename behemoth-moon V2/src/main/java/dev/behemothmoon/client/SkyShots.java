@@ -3988,6 +3988,31 @@ public final class SkyShots {
             say239(server, p -> log("q239 the grimoire on peaceful ones: " + FOES238.stream().map(f -> f.getType().toShortString() + String.format(" %.0f", 2000 - f.getHealth())).toList()), 2);
             clear.run();
         }
+        if (part.startsWith("q239g")) { // Ysmera's magic and the chains, under a shader pack too
+            eye238 = new Vec3(-6, 2.4, 5);
+            power238(server, x, y, z, "9_chaines", "ysmera_bracelet", "", "", new double[][]{{0, 6}, {2.5, 8}}, false, 1, new int[]{45}, false);
+            eye238 = null;
+            side238(server, x, y, z);
+            clear.run();
+            camera238(net.minecraft.client.CameraType.FIRST_PERSON);
+            say239(server, p -> {
+                var l = server.getLevel(Behemoon.LEVEL);
+                var c = dev.behemothmoon.registry.ModCreatures.TYPES.get("ysmera").get().create(l);
+                c.moveTo(x + 0.5, y, z + 13.5, 180, 0);
+                l.addFreshEntity(c);
+                look(server, new Vec3(x + 0.5, y, z + 0.5), new Vec3(x + 0.5, y + 2, z + 13.5));
+                survive239(p);
+                c.hurt(p.damageSources().playerAttack(p), 5);
+            }, 60);
+            for (int i = 0; i < 8; i++) {
+                final int n = i;
+                STEPS.add(mc2 -> {
+                    log("q239 ysmera's magic drawn " + dev.behemothmoon.client.fx.YsmeraMagic.drawn());
+                    return shot(mc2, "scarlet_q239_ysmera_" + n);
+                });
+                STEPS.add(mc2 -> 18);
+            }
+        }
         if (part.startsWith("q239c")) { // the Lord, before and in his fight
             STEPS.add(mc2 -> {
                 mc2.options.hideGui = false;
