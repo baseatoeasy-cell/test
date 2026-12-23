@@ -270,7 +270,7 @@ public final class CinemaFilm {
         }
         Minecraft mc = Minecraft.getInstance();
         try {
-            if (mc.level != null) {
+            if (mc.level != null && !CinemaClient.waiting()) {
                 RenderTarget r = mc.getMainRenderTarget();
                 image.clear();
                 GlStateManager._pixelStore(GL11.GL_PACK_ALIGNMENT, 1);

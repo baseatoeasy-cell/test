@@ -273,7 +273,8 @@ public final class Reperage {
                                 double w = s * 0.17 * d;
                                 int h = g.at(x + dx * d - dz * w, z + dz * d + dx * w);
                                 if (h > sea) {
-                                    score += Math.min(34, h - sea) * (1.0 - Math.abs(s) * 0.12) * 0.12;
+                                    int up = h - sea; // hills and beaches rather than one great wall
+                                    score += (up <= 26 ? up + 3 : Math.max(-8, 29 - (up - 26) * 0.9)) * (1.0 - Math.abs(s) * 0.12) * 0.12;
                                 }
                             }
                         }

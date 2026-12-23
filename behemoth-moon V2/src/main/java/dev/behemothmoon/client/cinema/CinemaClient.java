@@ -75,7 +75,8 @@ public final class CinemaClient {
     private static String place = "val";
     private static double clock, last, shotStart, waitStart;
     private static boolean landThere;
-    private static int steady;
+    private static int steady, viewed;
+    private static double waitReal;
     private static double hour;
     private static boolean realHour;
     private static long realDay, realAt, lastSet;
@@ -84,6 +85,8 @@ public final class CinemaClient {
     private static Eye eye;
     private static float yaw, pitch, fov = 70;
     private static float skyYaw, skyPitch;
+    private static double skyHour;
+    private static boolean skyFound;
     private static CameraType view;
     private static boolean gui;
     private static float held;
@@ -189,6 +192,7 @@ public final class CinemaClient {
         java.util.Arrays.fill(plans, null);
         Plan.loadAll(data).forEach(p -> plans[p.number] = p);
         again = data.getBoolean("again");
+        skyFound = false;
         level = mc.level;
         hour = again || !BehemoonArrival.first() ? 23600 : BehemoonArrival.dawn();
         realDay = BehemoonArrival.first() && dawnReal >= 0 ? dawnReal + level.getGameTime() - dawnAt : level.getDayTime();
@@ -258,7 +262,10 @@ public final class CinemaClient {
             hour = p.hour;
         }
         if (p.sky) {
-            night();
+            if (!skyFound) {
+                night();
+            }
+            hour = skyHour;
         }
         BehemoonSky.snapLands();
         for (Plan.Actor a : p.actors) {
@@ -307,8 +314,10 @@ public final class CinemaClient {
         Minecraft mc = Minecraft.getInstance();
         state = State.WAIT;
         waitStart = clock;
+        waitReal = System.nanoTime() / 1.0E9;
         landThere = false;
         steady = 0;
+        viewed = 0;
         place = where;
         clearCast();
         CinemaNet.ask(where);
@@ -397,12 +406,35 @@ public final class CinemaClient {
                     next();
                     return;
                 }
-                carry(p);
-                aim(p, 0);
+                // the camera goes over the whole place in the black first: every view of it is drawn before the first image
+                List<float[]> views = new ArrayList<>();
+                for (int i = shot; i <= 10 && PLACE[i].equals(place); i++) {
+                    if (plans[i] != null) {
+                        if (plans[i].sky && !skyFound) {
+                            night();
+                        }
+                        for (float f : plans[i].sky || i == 10 ? new float[]{0} : new float[]{0.95F, 0.5F, 0}) {
+                            views.add(new float[]{i, plans[i].seconds * f});
+                        }
+                    }
+                }
+                if (views.isEmpty()) {
+                    views.add(new float[]{shot, 0});
+                }
+                java.util.Collections.reverse(views);
+                views.add(new float[]{shot, 0});
+                float[] v = views.get(Math.min(viewed, views.size() - 1));
+                Plan seen = plans[(int) v[0]];
+                aim(seen, v[1]);
+                carryTo(seen.cameraAt(v[1]));
                 steady = level.isLightUpdateQueueEmpty() && mc.levelRenderer.hasRenderedAllChunks() ? steady + 1 : 0;
-                boolean drawn = steady > 7;
-                if (drawn && clock - waitStart > BLACK * 0.8F + 0.1F || clock - waitStart > 7.0) {
-                    BehemothMoon.LOGGER.info("[Cinema] {} on screen after {} s in the black{}", place, String.format(java.util.Locale.ROOT, "%.2f", clock - waitStart), drawn ? "" : " (not all drawn)");
+                if (steady > 5 && viewed < views.size()) {
+                    viewed++;
+                    steady = 0;
+                }
+                boolean drawn = viewed >= views.size();
+                if (drawn && clock - waitStart > BLACK * 0.8F + 0.1F || clock - waitStart > 7.0 || System.nanoTime() / 1.0E9 - waitReal > 90) {
+                    BehemothMoon.LOGGER.info("[Cinema] {} on screen after {} s in the black{}", place, String.format(java.util.Locale.ROOT, "%.2f", System.nanoTime() / 1.0E9 - waitReal), drawn ? "" : " (not all drawn)");
                     play(shot);
                 }
             } else if (clock - waitStart > 14.0) {
@@ -563,8 +595,20 @@ public final class CinemaClient {
             return;
         }
         Vec3 at = p.cameraAt(state == State.PLAY ? (float) (clock - shotStart) : 0);
-        double r = Math.toRadians(yaw);
-        place(me, at.add(Math.sin(r) * 1.4, -1.62, -Math.cos(r) * 1.4));
+        carryTo(at);
+    }
+
+    private static void carryTo(Vec3 at) {
+        LocalPlayer me = Minecraft.getInstance().player;
+        if (me != null) {
+            double r = Math.toRadians(yaw);
+            place(me, at.add(Math.sin(r) * 1.4, -1.62, -Math.cos(r) * 1.4));
+        }
+    }
+
+    /** For the test films: the machine that makes them is slow; what it waits for in the black is left out. */
+    public static boolean waiting() {
+        return state == State.WAIT && clock - waitStart > 0.6;
     }
 
     private static void place(LocalPlayer me, Vec3 at) {
@@ -631,10 +675,12 @@ public final class CinemaClient {
                     best = score;
                     hour = when;
                     skyYaw = (float) (wa + (a0 + a1) / 2);
-                    skyPitch = (float) Mth.clamp(-(e0 + e1) / 2 + 3, -46, -14);
+                    skyPitch = (float) Mth.clamp(-(e0 + e1) / 2 + 0.5, -46, -14);
                 }
             }
         }
+        skyHour = hour;
+        skyFound = true;
         BehemothMoon.LOGGER.info("[Cinema] the sky: day time {}, yaw {}, pitch {} (score {})", (long) hour, skyYaw, skyPitch, String.format(java.util.Locale.ROOT, "%.2f", best));
     }
 
@@ -687,8 +733,6 @@ public final class CinemaClient {
             for (Live l : cast) {
                 act(plans[shot], l, t);
             }
-            carry(plans[shot]);
-        } else if (state == State.WAIT && landThere && plans[shot] != null) {
             carry(plans[shot]);
         }
         if (state != State.CLOSE && !(mc.screen instanceof CinemaScreen)) {
@@ -842,6 +886,11 @@ public final class CinemaClient {
         }
         if (nextPlace() != null) {
             b = Math.max(b, 1 - (ends[shot] - BLACK * 0.8F - (float) clock) / OUT);
+        }
+        if (shot == 1) { // from the dawn to the morning
+            b = Math.max(b, 1 - (ends[1] - (float) clock) / 0.35F);
+        } else if (shot == 2) {
+            b = Math.max(b, 1 - t / 0.5F);
         }
         // the night gives way to the hour it really is
         if (shot == 9) {
