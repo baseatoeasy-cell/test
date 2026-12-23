@@ -123,7 +123,7 @@ public final class KharZuulFilm {
         Files.createDirectories(d);
         sons = new PrintWriter(Files.newBufferedWriter(d.resolve("film-sons.txt")), true);
         ffmpeg = new ProcessBuilder("ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", r.width + "x" + r.height, "-r", "24", "-i", "-", "-vf", "vflip",
-                "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", d.resolve("film-muet.mp4").toString()).redirectErrorStream(true).redirectOutput(d.resolve("film-ffmpeg.txt").toFile()).start();
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-maxrate", "9M", "-bufsize", "18M", "-pix_fmt", "yuv420p", d.resolve("film-muet.mp4").toString()).redirectErrorStream(true).redirectOutput(d.resolve("film-ffmpeg.txt").toFile()).start();
         OutputStream o = ffmpeg.getOutputStream();
         sortie = Channels.newChannel(o);
         image = MemoryUtil.memAlloc(r.width * r.height * 4);

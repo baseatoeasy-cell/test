@@ -153,6 +153,9 @@ public final class Audience {
         if (qui == null || !qui.equals(p.getUUID())) {
             return;
         }
+        if (etat == Etat.LEVE) {
+            return; // (too late to turn one's back)
+        }
         if (choix < 0) {
             partir();
             return;

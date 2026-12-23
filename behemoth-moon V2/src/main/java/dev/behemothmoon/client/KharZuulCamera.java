@@ -131,15 +131,15 @@ public final class KharZuulCamera {
         return switch (plan) {
             case DRONE -> {
                 // it flies round the two of them, high enough to see the whole arena
-                double r = 15.5 - 2.2 * doux(t / 9), h = 9.2 - 1.6 * doux(t / 10);
-                yield new Vec3[]{autour(milieu, versJoueur + sens * (58 + 5.2 * t), r, h), corps.lerp(pied, 0.40).add(0, 3.0, 0)};
+                double r = 13.0 - 1.8 * doux(t / 9), h = 6.6 - 1.2 * doux(t / 10);
+                yield new Vec3[]{autour(milieu, versJoueur + sens * (62 + 5.6 * t), r, h), corps.lerp(pied, 0.38).add(0, 2.2, 0)};
             }
             case AERIEN -> {
                 double u = doux(t / 3.2);
-                yield new Vec3[]{autour(milieu, versJoueur + sens * (40 + 13 * t), 14 + 12 * u, 6 + 14 * u), milieu.add(0, 3.5 - 2 * u, 0)};
+                yield new Vec3[]{autour(milieu, versJoueur + sens * (40 + 14 * t), 12 + 7.5 * u, 5 + 7.5 * u), milieu.add(0, 3.0 - 1.4 * u, 0)};
             }
             case EPAULE_JOUEUR -> new Vec3[]{yeux.add(d.scale(2.7 - 0.05 * t)).add(cote.scale(sens * (1.35 + 0.03 * t))).add(0, 0.55, 0), tete.add(0, -0.6, 0)};
-            case EPAULE_ROI -> new Vec3[]{tete.add(d.scale(-2.6)).add(cote.scale(sens * (2.5 - 0.04 * t))).add(0, 1.35, 0), yeux.add(0, 0.2, 0)};
+            case EPAULE_ROI -> new Vec3[]{tete.add(d.scale(-3.6)).add(cote.scale(sens * (3.7 - 0.05 * t))).add(0, 1.9, 0), yeux.add(0, -0.3, 0)};
             case VISAGE -> new Vec3[]{tete.add(d.scale(4.4 - 0.10 * Math.min(t, 8))).add(cote.scale(sens * 1.7)).add(0, -0.55, 0), tete.add(0, 0.12, 0)};
             case ETOILE -> {
                 // low at the foot of the steps: the star comes down on him, and the eyes come down with it

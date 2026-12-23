@@ -2607,12 +2607,18 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         Vol v = vol;
         v.t += 0.05;
         ServerPlayer p = cible();
-        double u = Mth.clamp((v.t + 0.9) / 2.6, 0, 1);
         if (v.pose < 0) {
             v.angle += 0.008;
-            double r = 8;
-            Vec3 q = new Vec3(v.centre.x + Math.cos(v.angle) * r, 0, v.centre.z + Math.sin(v.angle) * r);
-            monter(v.sol + HAUT + 0.9 * Math.sin(v.t * 1.3), q.x, q.z, 0.035);
+            // before your eyes, not above your head: he glides round the arena and keeps his distance
+            Vec3 q = v.centre.add(Math.cos(v.angle) * 8, 0, Math.sin(v.angle) * 8);
+            if (p != null) {
+                Vec3 d = position().subtract(p.position()).multiply(1, 0, 1);
+                d = d.length() < 1 ? Vec3.directionFromRotation(0, p.getYRot()) : d.normalize();
+                q = p.position().add(d.yRot(0.10F).scale(27));
+                Vec3 e = q.subtract(v.centre).multiply(1, 0, 1);
+                q = e.length() > 34 ? v.centre.add(e.normalize().scale(34)) : q;
+            }
+            monter(v.sol + HAUT + 0.9 * Math.sin(v.t * 1.3), q.x, q.z, 0.022);
         }
         boolean fige = v.geste.equals("vol_balaie") && v.seconde > 0.9;
         if (p != null && !fige) {

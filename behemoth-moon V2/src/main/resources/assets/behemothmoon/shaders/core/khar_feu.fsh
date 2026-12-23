@@ -211,7 +211,9 @@ void main() {
         c = vec4(mix(vec3(0.20, 0.0, 0.0), k, clamp(bord + 0.6 * fl + 0.3 * step(abs(q.x), col.r), 0.0, 1.0)) * al, al * 0.88) * col.a;
     }
     // never a wall of fire on the eyes
-    c *= smoothstep(0.7, 3.2, loin);
+    // (what lies on the ground must be seen under one's own feet; what stands up must not be a wall before one's eyes)
+    bool couche = genre == 2 || genre == 5 || genre == 9 || genre == 15 || genre == 16;
+    c *= couche ? smoothstep(0.25, 1.1, loin) : smoothstep(1.1, 4.8, loin);
     if (c.a + c.r + c.g < 0.004) {
         discard;
     }

@@ -310,7 +310,7 @@ public final class KharZuulScene {
             return;
         }
         float jour = Mth.clamp((l.getSkyDarken(e.getPartialTick()) - 0.2F) / 0.8F, 0, 1), k = doux(f) * (0.25F + 0.75F * jour), ec = Mth.lerp(e.getPartialTick(), eclairO, eclair) * 0.5F;
-        float r = 1 - k * (0.32F + 0.06F * rage) * (1 - ec), g = 1 - k * (0.53F + 0.06F * rage) * (1 - ec), b = 1 - k * (0.55F + 0.07F * rage) * (1 - ec);
+        float r = 1 - k * (0.17F + 0.05F * rage) * (1 - ec), g = 1 - k * (0.37F + 0.06F * rage) * (1 - ec), b = 1 - k * (0.40F + 0.06F * rage) * (1 - ec);
         RenderSystem.disableDepthTest();
         RenderSystem.enableBlend();
         RenderSystem.blendFuncSeparate(GlStateManager.SourceFactor.DST_COLOR, GlStateManager.DestFactor.ZERO, GlStateManager.SourceFactor.ZERO, GlStateManager.DestFactor.ONE);
@@ -379,6 +379,8 @@ public final class KharZuulScene {
         }
 
         void lueur(Vec3 c, double rayon, float r, float g, float bl, float a, float couvre) {
+            // (from inside a light one would see nothing else)
+            a *= (float) Mth.clamp((c.distanceTo(oeil) / Math.max(0.1, rayon) - 0.45) / 1.1, 0.10, 1);
             panneau(c, rayon, rayon, 1, r, g, bl, a, LUEUR, 0, couvre);
         }
 
@@ -550,7 +552,8 @@ public final class KharZuulScene {
         BufferBuilder b = Tesselator.getInstance().getBuilder();
         b.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR_TEX_LIGHTMAP);
         float t = temps(p);
-        Pinceau g = new Pinceau(b, e.getPoseStack().last().pose(), e.getCamera(), t);
+        // (the way the camera is turned is put in the model view matrix below, once: what the game leaves there differs from a stage to another)
+        Pinceau g = new Pinceau(b, new Matrix4f(), e.getCamera(), t);
         long now = mc.level.getGameTime();
         try {
             for (KharZuul k : ROIS) {
@@ -589,7 +592,14 @@ public final class KharZuulScene {
             RenderSystem.disableCull();
             RenderSystem.setShader(() -> feu);
             feu.safeGetUniform("Temps").set(t);
+            PoseStack s = RenderSystem.getModelViewStack();
+            s.pushPose();
+            s.setIdentity();
+            s.mulPoseMatrix(e.getPoseStack().last().pose());
+            RenderSystem.applyModelViewMatrix();
             BufferUploader.drawWithShader(fini);
+            s.popPose();
+            RenderSystem.applyModelViewMatrix();
             RenderSystem.defaultBlendFunc();
             RenderSystem.enableCull();
             RenderSystem.disableBlend();

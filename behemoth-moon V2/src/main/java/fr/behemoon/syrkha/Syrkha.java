@@ -261,7 +261,7 @@ public final class Syrkha extends PathfinderMob implements GeoEntity {
         if(ash() && level() instanceof ServerLevel w) {
             Vec3 c=getBoundingBox().getCenter();
             w.sendParticles(net.minecraft.core.particles.ParticleTypes.LARGE_SMOKE,c.x,c.y,c.z,6,2.4,.8,2.4,.02);
-            w.sendParticles(new net.minecraft.core.particles.DustParticleOptions(new Vector3f(.17f,.15f,.16f),2.6f),c.x,c.y,c.z,22,3.2,.9,3.2,.05);
+            w.sendParticles(new net.minecraft.core.particles.DustParticleOptions(new Vector3f(.17f,.15f,.16f),1.5f),c.x,c.y,c.z,16,3.2,.9,3.2,.05);
         }
         if(deathTime<(ash()?38:77))deathTime++;
         else super.tickDeath();

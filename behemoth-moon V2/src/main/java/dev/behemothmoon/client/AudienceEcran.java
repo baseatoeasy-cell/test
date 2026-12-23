@@ -348,6 +348,9 @@ public final class AudienceEcran extends Screen {
         KharZuulCamera.rendre();
         if (!fini) {
             fini = true;
+            if (leve) {
+                return;
+            }
             Audience.envoyer(roi, noeud, -1);
         }
     }
