@@ -795,10 +795,11 @@ public final class Pouvoirs {
         }
     }
 
-    /** The executioner's stance: nothing pushes him back. */
+    /** The executioner's stance: nothing pushes him back; nor whoever stands behind the black heart's wall. */
     @SubscribeEvent
     public static void recul(LivingKnockBackEvent e) {
-        if (e.getEntity() instanceof Player p && Heritages.complete(p, Tenue.KORVATH)) {
+        Acte a = e.getEntity() instanceof ServerPlayer s ? ACTES.get(s.getUUID()) : null;
+        if (a != null && a.geste == Geste.BOUCLIER || e.getEntity() instanceof Player p && Heritages.complete(p, Tenue.KORVATH)) {
             e.setCanceled(true);
         }
     }
@@ -812,8 +813,7 @@ public final class Pouvoirs {
         rend = true;
         try {
             for (LivingEntity e : autour(p, p.position(), 4, x -> victime(p, x))) {
-                boolean ok = frapper(p, e, p.damageSources().indirectMagic(p, p), k, 0.8);
-                BehemothMoon.LOGGER.debug("[Behemoon] the black heart gives {} back to {}: {}", k, e.getType(), ok);
+                frapper(p, e, p.damageSources().indirectMagic(p, p), k, 0.8);
             }
         } finally {
             rend = false;

@@ -3993,6 +3993,7 @@ public final class SkyShots {
             // from the side
             double[][] near = {{0, 2.6}, {1.6, 2.8}, {-1.6, 3.0}}, far = {{0, 9}, {2.4, 10}, {-2.4, 10}};
             eye238 = new Vec3(-5.5, 0.4, 2.0);
+            power238(server, x, y, z, "cote_essai", "thalven_claw", "", "thalven", near, false, 1, new int[]{4}, false);
             power238(server, x, y, z, "cote_griffe", "thalven_claw", "", "thalven", near, false, 1, new int[]{4, 8, 11}, false);
             power238(server, x, y, z, "cote_espadon", "legion_sword", "", "legion", new double[][]{{0, 2.6}}, false, 1, new int[]{6, 10, 13}, false);
             power238(server, x, y, z, "cote_coeur", "khar_zuul_heart", "", "khar_zuul", near, false, 36, new int[]{20}, false);
@@ -4158,6 +4159,10 @@ public final class SkyShots {
                 log("q238 heart let go: lost " + FOES238.stream().map(f -> String.valueOf(Math.round(2000 - f.getHealth()))).toList() + ", now " + FOES238.get(0).position().subtract(p.position()));
                 p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, it238("astrolabe_des_routes_perdues"));
                 p.setHealth(200);
+                look(server, new Vec3(x + 0.5, y, z + 0.5), new Vec3(x + 0.5, y + 1.35, z + 10.5));
+                p.getAbilities().flying = false;
+                p.getAbilities().mayfly = false;
+                p.onUpdateAbilities();
             });
             return 14;
         });
