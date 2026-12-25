@@ -1013,7 +1013,7 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         p.hurt(damageSources().mobAttack(this), (float) (getAttributeValue(Attributes.ATTACK_DAMAGE) * mult * (1 + deroule.bonus()) * durete.degats));
         Vec3 d = p.position().subtract(centre).multiply(1, 0, 1);
         d = d.lengthSqr() < 1e-4 ? Vec3.directionFromRotation(0, cap) : d.normalize();
-        if (recul > 0 && level() instanceof ServerLevel w) {
+        if (recul > 0 && combat == null && level() instanceof ServerLevel w) { // (in the memory the walls hold)
             // he strikes you down, he does not push you off his island
             for (double q = 1.5; q <= 3 + 7 * recul; q += 1.5) {
                 Vec3 z = p.position().add(d.scale(q));
@@ -1956,7 +1956,9 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
             case CLAQUE -> {
                 if (passe(av, ap, 1.05)) {
                     claque(w, position(), cap, a);
-                    juger(a);
+                }
+                if (passe(av, ap, 1.72)) {
+                    juger(a); // (once the wave has run)
                 }
             }
             case METEORITES -> {
@@ -2201,15 +2203,23 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         Vec3 f = Vec3.directionFromRotation(0, yaw);
         son("claque", o.add(f.scale(4)).add(0, 6, 0), 1.0F);
         Sorts.envoyer(w, o.add(f.scale(4)).add(0, 6, 0), Sorts.CLAQUE, yaw, 1);
+        effets.add(new Effets.Souffle(o, yaw, a));
+    }
+
+    /** The wave of the clap has just gone from the distance d0 to the distance d1: whoever and whatever it has met. */
+    void souffler(ServerLevel w, Vec3 o, Vec3 f, double d0, double d1, double large, Attaque a, java.util.Set<java.util.UUID> pris) {
         abattre(w, q -> {
             Vec3 v = q.subtract(o).multiply(1, 0, 1);
-            return v.length() < 21 && (v.length() < 2.5 || v.normalize().dot(f) > 0.80) && q.y < o.y + 9;
+            double l = v.dot(f);
+            return l >= d0 - 1 && l < d1 && v.subtract(f.scale(l)).length() < large && q.y < o.y + 9;
         });
         for (ServerPlayer p : presents) {
             Vec3 v = p.position().subtract(o).multiply(1, 0, 1);
-            double d = v.length();
-            if (d < 21 && Math.abs(p.getY() - o.y) < 9 && (d < 2.5 || v.normalize().dot(f) > 0.80)) {
-                frappe(p, a, 0.95 - 0.025 * d, 2.6 - 0.05 * d, 0.65, o, true);
+            double l = v.dot(f), d = v.length();
+            if (!pris.contains(p.getUUID()) && (l >= d0 - 1 && l < d1 && v.subtract(f.scale(l)).length() < large || d0 <= 0 && d < 3) && Math.abs(p.getY() - o.y) < 9 + large * 0.5) {
+                pris.add(p.getUUID());
+                // (carried off by the air itself: far when one is near, still off one's feet at the end of its run)
+                frappe(p, a, Math.max(0.36, 0.95 - 0.02 * d), Math.max(1.35, 2.9 - 0.05 * d), 0.70, o, true);
             }
         }
     }

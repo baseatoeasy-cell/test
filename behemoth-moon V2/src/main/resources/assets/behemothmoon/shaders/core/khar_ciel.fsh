@@ -11,6 +11,22 @@ uniform float Oeil;
 uniform float Eclair;
 uniform vec3 Foudre;
 
+// how hard he fights changes the colour of all that is his. 0: his own fire; 1: blood (hard); 2: violet (the nightmare)
+uniform float Teinte;
+
+vec3 teinter(vec3 c) {
+    float m = max(c.r, max(c.g, c.b));
+    if (Teinte < 0.01 || m < 1.0e-5) {
+        return c;
+    }
+    float blanc = smoothstep(0.30, 0.95, min(c.r, min(c.g, c.b)) / m);
+    vec3 sang = mix(vec3(c.r * 1.03, c.g * 0.46, c.b * 0.55 + 0.03 * c.r), c * vec3(1.0, 0.80, 0.78), blanc);
+    // (what was dark red goes to dark violet, orange to a violet red, gold to violet fire)
+    float q = clamp(1.9 * c.g / m, 0.0, 1.0);
+    vec3 nuit = mix(vec3(c.r * (0.47 + 0.46 * q), 0.012 * c.r + 0.27 * c.g, c.r * (0.84 - 0.16 * q) + 0.22 * c.g), c * vec3(0.98, 0.80, 1.05), blanc);
+    return Teinte < 1.0 ? mix(c, sang, Teinte) : mix(sang, nuit, Teinte - 1.0);
+}
+
 out vec4 fragColor;
 
 float h(vec2 p) {
@@ -66,5 +82,5 @@ void main() {
     // the lightning lights the clouds from within, more where it strikes
     float pres = exp(-pow(acos(clamp(dot(d, Foudre), -1.0, 1.0)), 2.0) * 1.8);
     c += Eclair * vec3(1.0, 0.55, 0.42) * (0.08 + 0.80 * pres) * mix(0.45, 0.30 + 1.1 * smoothstep(0.35, 0.75, g), voile);
-    fragColor = vec4(c, Force * smoothstep(-0.30, -0.02, d.y + 0.06));
+    fragColor = vec4(teinter(c), Force * smoothstep(-0.30, -0.02, d.y + 0.06));
 }

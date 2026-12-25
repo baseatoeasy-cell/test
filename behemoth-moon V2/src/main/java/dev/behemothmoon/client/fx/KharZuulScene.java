@@ -103,6 +103,10 @@ public final class KharZuulScene {
             SORTS.removeIf(s -> s.genre() == Sorts.TRAIT && (int) s.v(4) == (int) m.v(0));
             return;
         }
+        if (m.genre() == Sorts.NIVEAU) {
+            KharZuulTeinte.lieu = (int) m.v(0);
+            return;
+        }
         if (m.genre() == Sorts.LIENS) {
             SORTS.removeIf(s -> s.genre() == Sorts.LIENS);
         }
@@ -128,6 +132,7 @@ public final class KharZuulScene {
         SORTS.clear();
         ROIS.clear();
         OMBRES.clear();
+        KharZuulTeinte.oublier();
         force = forceO = rage = oeil = eclair = 0;
         if (cielDe != null) {
             ecrireNuages(cielDe, nuagesAvant);
@@ -200,7 +205,10 @@ public final class KharZuulScene {
             vf = Math.max(vf, 0.80F);
             vr = Math.max(vr, 0.22F);
             force = Math.max(force, 0.80F);
+        } else {
+            KharZuulTeinte.lieu = 0;
         }
+        KharZuulTeinte.tick();
         force += Mth.clamp(vf - force, -0.022F, 0.040F);
         rage += Mth.clamp(vr - rage, -0.02F, 0.03F);
         oeil += (vo - oeil) * 0.05F;
@@ -333,6 +341,7 @@ public final class KharZuulScene {
         RenderSystem.depthMask(false);
         RenderSystem.setShader(() -> ciel);
         ciel.safeGetUniform("Temps").set(temps(p));
+        ciel.safeGetUniform("Teinte").set(KharZuulTeinte.de(p));
         ciel.safeGetUniform("Force").set(doux(f));
         ciel.safeGetUniform("Rage").set(Mth.lerp(p, rageO, rage));
         ciel.safeGetUniform("Trou").set((float) trou.x, (float) trou.y, (float) trou.z);
@@ -399,9 +408,10 @@ public final class KharZuulScene {
         float f = doux(Mth.lerp((float) e.getPartialTick(), forceO, force)) * 0.94F;
         if (f > 0.004F && e.getCamera().getFluidInCamera() == FogType.NONE) {
             float l = 0.25F * eclair;
-            e.setRed(Mth.lerp(f, e.getRed(), Mth.lerp(rage, 0.33F, 0.50F) + l));
-            e.setGreen(Mth.lerp(f, e.getGreen(), Mth.lerp(rage, 0.047F, 0.070F) + 0.5F * l));
-            e.setBlue(Mth.lerp(f, e.getBlue(), Mth.lerp(rage, 0.026F, 0.022F) + 0.4F * l));
+            float[] c = KharZuulTeinte.rgb(Mth.lerp(rage, 0.33F, 0.50F) + l, Mth.lerp(rage, 0.047F, 0.070F) + 0.5F * l, Mth.lerp(rage, 0.026F, 0.022F) + 0.4F * l);
+            e.setRed(Mth.lerp(f, e.getRed(), c[0]));
+            e.setGreen(Mth.lerp(f, e.getGreen(), c[1]));
+            e.setBlue(Mth.lerp(f, e.getBlue(), c[2]));
         }
     }
 
@@ -424,7 +434,9 @@ public final class KharZuulScene {
             return;
         }
         float jour = Mth.clamp((l.getSkyDarken(e.getPartialTick()) - 0.2F) / 0.8F, 0, 1), k = doux(f) * (0.25F + 0.75F * jour), ec = Mth.lerp(e.getPartialTick(), eclairO, eclair) * 0.5F;
-        float r = 1 - k * (0.17F + 0.05F * rage) * (1 - ec), g = 1 - k * (0.37F + 0.06F * rage) * (1 - ec), b = 1 - k * (0.40F + 0.06F * rage) * (1 - ec);
+        // (hard: redder still; the nightmare: a violet night)
+        float n = KharZuulTeinte.de(e.getPartialTick()), dur = Mth.clamp(n, 0, 1), nuit = Mth.clamp(n - 1, 0, 1);
+        float r = 1 - k * (0.17F + 0.05F * rage + 0.15F * nuit) * (1 - ec), g = 1 - k * (0.37F + 0.06F * rage + 0.07F * dur + 0.04F * nuit) * (1 - ec), b = 1 - k * (0.40F + 0.06F * rage + 0.04F * dur - 0.36F * nuit) * (1 - ec);
         RenderSystem.disableDepthTest();
         RenderSystem.enableBlend();
         RenderSystem.blendFuncSeparate(GlStateManager.SourceFactor.DST_COLOR, GlStateManager.DestFactor.ZERO, GlStateManager.SourceFactor.ZERO, GlStateManager.DestFactor.ONE);
@@ -700,12 +712,16 @@ public final class KharZuulScene {
             }
         }
         l = KharZuulAura.formes(l);
+        List<net.minecraft.core.BlockPos> foyers = mc.level.dimension() == dev.behemothmoon.kharzuul.Revanche.MONDE ? dev.behemothmoon.kharzuul.Revanche.foyers(oeil.x) : List.of();
         // behind him and under him, then his fire, then what he throws
         peindre(e.getCamera(), t, vue, g -> {
             for (KharZuul k : ROIS) {
                 if (!k.isRemoved()) {
                     trou(g, k, p);
                 }
+            }
+            for (net.minecraft.core.BlockPos q : foyers) {
+                foyer(g, q);
             }
             for (Sorts s : SORTS) {
                 if (sousPieds(s)) {
@@ -757,6 +773,7 @@ public final class KharZuulScene {
         RenderSystem.setShader(() -> feu);
         RenderSystem.setShaderTexture(0, KharZuulAura.bruit());
         feu.safeGetUniform("Temps").set(t);
+        feu.safeGetUniform("Teinte").set(KharZuulTeinte.de(Minecraft.getInstance().getFrameTime()));
         PoseStack s = RenderSystem.getModelViewStack();
         s.pushPose();
         s.setIdentity();
@@ -768,6 +785,24 @@ public final class KharZuulScene {
         RenderSystem.defaultBlendFunc();
         RenderSystem.enableCull();
         RenderSystem.disableBlend();
+    }
+
+    /** One of the twelve great fires, when it burns: the stones hold a small one, he makes it as high as three men. */
+    private static void foyer(Pinceau g, net.minecraft.core.BlockPos q) {
+        Vec3 c = Vec3.atBottomCenterOf(q);
+        if (c.distanceToSqr(g.oeil) > 118 * 118) {
+            return;
+        }
+        var s = Minecraft.getInstance().level.getBlockState(q);
+        if (!s.hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT) || !s.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT)) {
+            return;
+        }
+        int gr = (q.getX() * 7 + q.getZ() * 13) & 255;
+        g.lueur(c.add(0, 2.2, 0), 6.2, 1.0F, 0.34F, 0.08F, 0.50F + 0.06F * Mth.sin(g.t * 7 + gr), 0.18F);
+        for (int i = 0; i < 4; i++) {
+            double an = 1.571 * i + 0.4, d = i == 0 ? 0 : 0.42, h = (i == 0 ? 5.6 : 3.2) + 0.7 * Mth.sin(g.t * (3.1F + i) + gr + i * 2);
+            g.flamme(c.add(Math.cos(an) * d, 0.15, Math.sin(an) * d), i == 0 ? 1.25 : 0.85, h, 1, FLAMME, gr + i * 11);
+        }
     }
 
     /** What lies on the ground is drawn first. */
@@ -884,14 +919,18 @@ public final class KharZuulScene {
             }
         }
         if (clip.startsWith("vol") || clip.equals("envol") && c > 0.5F || clip.equals("rayon") && c > 0.6F && c < 6.6F) {
-            // what holds him up: fire under his feet
-            for (int i = 0; i < 7; i++) {
-                float an = Mth.TWO_PI * i / 7 + g.t * 1.3F;
-                double h = (3.0 + 1.2 * Mth.sin(g.t * 5 + i * 2)) * 1.1;
-                Vec3 p = pied.add(Math.cos(an) * 2.3, 0.6, Math.sin(an) * 2.3);
-                Vec3 v = p.subtract(g.oeil), x = new Vec3(-v.z, 0, v.x).normalize().scale(1.0);
-                Vec3 q = p.add(0, -h, 0);
-                g.quad(p.subtract(x), p.add(x), q.add(x), q.subtract(x), -1, 0, 1, 1, 1, 1, 1, 0.9F, i % 3 == 0 ? NOIRE : FLAMME, i * 7, 18);
+            // what holds him up: a jet of fire from under each of his soles, that thins out as it goes down
+            float monte = clip.equals("envol") ? doux((c - 0.5F) / 0.5F) : clip.equals("rayon") ? doux((c - 0.6F) / 0.5F) * doux((6.6F - c) / 0.5F) : 1;
+            for (int i = 0; i < 2; i++) {
+                Vec3 p = main(k, i == 0 ? "@pied_g" : "@pied_d", c, partial);
+                if (p == null) {
+                    continue;
+                }
+                double l = (7.5 + 1.6 * Mth.sin(g.t * 6 + i * 2.3F)) * monte;
+                Vec3 q = p.add(0.9 * Mth.sin(g.t * 2.1F + i * 3), -l, 0.9 * Mth.cos(g.t * 1.7F + i * 3)), h = p.add(0, 0.75, 0);
+                g.ruban(q, h, 1.15, 1.35, 0, 1, 1, 1, 1, monte, TRAINEE, 11 + i * 17, 26);
+                g.ruban(p.add(0, -l * 0.55, 0), h, 0.55, 0.62, 0, 1, 1, 1, 1, 0.9F * monte, TRAINEE, 5 + i * 13, 20);
+                g.lueur(p.add(0, -0.4, 0), 2.6 * monte, 1.0F, 0.46F, 0.12F, 0.7F * monte, 0.25F);
             }
         }
     }

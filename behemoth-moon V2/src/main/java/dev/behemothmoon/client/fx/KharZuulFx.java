@@ -115,7 +115,7 @@ public final class KharZuulFx {
         ps.mulPose(Axis.XP.rotationDegrees(9));
         ps.mulPose(Axis.ZP.rotationDegrees(5));
         for (int c = 0; c < 2; c++) {
-            VertexConsumer d = buffers.getBuffer(RenderType.energySwirl(DISQUE, 0, (t * (0.11F + 0.05F * c)) % 1.0F));
+            VertexConsumer d = buffers.getBuffer(RenderType.energySwirl(KharZuulTeinte.de(DISQUE, KharZuulTeinte.Matiere.LUEUR, KharZuulTeinte.niveau()), 0, (t * (0.11F + 0.05F * c)) % 1.0F));
             anneau(ps, d, r * (1.12F + 0.25F * c), r * (2.9F + 0.7F * c), 0.05F * c, l, 0.95F * l, 0.9F * l, true);
         }
     }
@@ -189,6 +189,7 @@ public final class KharZuulFx {
     }
 
     static void sommet(VertexConsumer out, Matrix4f m, Matrix3f n, float x, float y, float z, float r, float g, float b, float u, float v) {
-        out.vertex(m, x, y, z).color(Math.min(r, 1.0F), Math.min(g, 1.0F), Math.min(b, 1.0F), 1.0F).uv(u, v).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(LightTexture.FULL_BRIGHT).normal(n, 0, 1, 0).endVertex();
+        float[] c = KharZuulTeinte.rgb(r, g, b);
+        out.vertex(m, x, y, z).color(Math.min(c[0], 1.0F), Math.min(c[1], 1.0F), Math.min(c[2], 1.0F), 1.0F).uv(u, v).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(LightTexture.FULL_BRIGHT).normal(n, 0, 1, 0).endVertex();
     }
 }

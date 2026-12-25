@@ -272,13 +272,14 @@ public final class RevancheEcran extends Screen {
         String t = Component.translatable("behemothmoon.revanche.niveau").getString();
         int x0 = cx - (3 * LARGE + 2 * ENTRE) / 2, y0 = hautDesCartes();
         g.drawString(font, t, cx - font.width(t) / 2, y0 - 22, al | CLAIR, true);
-        int[] teintes = {0xD8B98A, 0xF08A3C, 0xFF3A34};
+        int[] teintes = {0xE7A24A, 0xFF3A2C, 0xB44CFF};
+        int[][] fonds = {{0xFF3A1D0B, 0xFF120804}, {0xFF46080C, 0xFF160305}, {0xFF2A0A44, 0xFF0C0416}};
         for (int i = 0; i < 3; i++) {
             Durete d = Durete.de(i + 1);
             boolean la = vise == i;
             int x = x0 + i * (LARGE + ENTRE), y = y0 - (la ? 3 : 0);
-            g.fill(x - 1, y - 1, x + LARGE + 1, y + HAUT + 1, la ? 0xFF000000 | OR : 0xFF3A2A28);
-            g.fillGradient(x, y, x + LARGE, y + HAUT, la ? 0xFF3A0B10 : 0xFF1B1315, la ? 0xFF120406 : 0xFF0C090A);
+            g.fill(x - 1, y - 1, x + LARGE + 1, y + HAUT + 1, la ? 0xFF000000 | teintes[i] : 0xFF3A2A28);
+            g.fillGradient(x, y, x + LARGE, y + HAUT, la ? fonds[i][0] : 0xFF1B1315, la ? fonds[i][1] : 0xFF0C090A);
             g.fill(x + 1, y + 1, x + LARGE - 1, y + 3, 0xFF000000 | teintes[i]);
             String n = Component.translatable("behemothmoon.revanche.dur." + d.nom).getString();
             g.drawString(font, n, x + LARGE / 2 - font.width(n) / 2, y + 11, al | teintes[i], true);

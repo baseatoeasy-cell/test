@@ -415,6 +415,9 @@ public final class RegionFire {
         }
 
         private void aura(Region reg) {
+            if (level.dimension() == dev.behemothmoon.kharzuul.Revanche.MONDE) {
+                return; // (in the memory of the stone they are only light)
+            }
             long now = level.getGameTime();
             AABB box = new AABB(worldPosition).inflate(reg.radius);
             double r2 = reg.radius * reg.radius;

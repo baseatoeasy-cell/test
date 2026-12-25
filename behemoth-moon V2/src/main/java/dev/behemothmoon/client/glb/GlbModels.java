@@ -42,6 +42,7 @@ public final class GlbModels implements ResourceManagerReloadListener {
     @Override
     public void onResourceManagerReload(ResourceManager manager) {
         JadeFx.clear();
+        dev.behemothmoon.client.fx.KharZuulTeinte.vider();
         dev.behemothmoon.client.HeritageArmorModel.vider(); // v2.37.0
         dev.behemothmoon.client.HeritageRenderer.vider();
         for (Optional<Loaded> loaded : cache.values()) {

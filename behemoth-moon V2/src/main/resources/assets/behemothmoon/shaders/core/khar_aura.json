@@ -150,6 +150,14 @@
             "values": [
                 0.0
             ]
+        },
+        {
+            "name": "Teinte",
+            "type": "float",
+            "count": 1,
+            "values": [
+                0.0
+            ]
         }
     ]
 }

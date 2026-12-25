@@ -109,10 +109,10 @@ public final class AdieuFx {
             // what turns inside, dark red, slower towards the middle
             for (int i = 0; i < 3; i++) {
                 float r0 = 0.10F + 0.28F * i, l = (0.24F + 0.16F * i) * ouvre;
-                VertexConsumer d = buffers.getBuffer(RenderType.energySwirl(DISQUE, 0, (t * (0.05F + 0.05F * i) * (z > 0 ? 1 : -1)) % 1.0F));
+                VertexConsumer d = buffers.getBuffer(RenderType.energySwirl(KharZuulTeinte.de(DISQUE, KharZuulTeinte.Matiere.LUEUR, KharZuulTeinte.niveau()), 0, (t * (0.05F + 0.05F * i) * (z > 0 ? 1 : -1)) % 1.0F));
                 spirale(ps, d, r0, r0 + 0.36F, 1.0F * l, 0.10F * l, 0.09F * l, 0.35F * i + t * 0.12F);
             }
-            VertexConsumer d = buffers.getBuffer(RenderType.energySwirl(DISQUE, 0, (-t * 0.11F) % 1.0F));
+            VertexConsumer d = buffers.getBuffer(RenderType.energySwirl(KharZuulTeinte.de(DISQUE, KharZuulTeinte.Matiere.LUEUR, KharZuulTeinte.niveau()), 0, (-t * 0.11F) % 1.0F));
             spirale(ps, d, 1.02F, 1.46F, 0.95F * ouvre, 0.30F * ouvre, 0.20F * ouvre, t * 0.07F);
             ps.popPose();
         }

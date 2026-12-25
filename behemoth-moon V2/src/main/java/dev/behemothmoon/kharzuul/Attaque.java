@@ -26,7 +26,7 @@ public enum Attaque {
     // ---- second life: the Primordial
     FAILLE(2, 1, "poing_de_faille", 0.90, 0.0, 9.5, 6, false),
     SAUT(2, 1, "saut", 1.55, 9.0, 36.0, 8, false),
-    CLAQUE(2, 1, "claque", 1.05, 0.0, 20.0, 8, false),
+    CLAQUE(2, 1, "claque", 1.05, 0.0, 27.0, 8, false),
     METEORITES(2, 1, "meteorites", 1.25, 0.0, 64.0, 15, false),
     PIQUE(2, 1, "pique", 2.69, 7.0, 50.0, 24, false),
     MARTEAU(2, 1, "marteau", 4.52, 0.0, 64.0, 600, false),

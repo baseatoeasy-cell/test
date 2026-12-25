@@ -214,6 +214,7 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
             }
         }
         cendre = (entity.state() & dev.behemothmoon.kharzuul.KharZuul.CENDRE) != 0;
+        teinte = dev.behemothmoon.client.fx.KharZuulTeinte.pour(entity);
         lueur = dev.behemothmoon.client.fx.TroneFx.lueur(entity);
         coupe = dev.behemothmoon.client.fx.AdieuFx.coupe(entity, partialTick);
         dev.behemothmoon.client.fx.KharZuulAura.prendre(entity, model, pose, poseStack.last().pose(), coupe);
@@ -252,6 +253,7 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
         }
         poseStack.popPose();
         dev.behemothmoon.client.fx.TroneFx.trone(entity, poseStack, buffers, partialTick);
+        teinte = 0;
         dev.behemothmoon.client.fx.KharZuulFx.ciel(entity, poseStack, buffers, partialTick);
         super.render(entity, entityYaw, partialTick, poseStack, buffers, light);
     }
@@ -322,6 +324,8 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
 
     /** Khar'Zuul - what he raises is drawn as burnt stone (render thread only). */
     private static boolean cendre;
+    /** Khar'Zuul and his - 0: their own colours; 1: hard, redder; 2: the nightmare, violet. */
+    private static int teinte;
     /** How bright what glows in him is (he is stone on his throne). */
     private static float lueur = 1.0F;
     /** What is further back than this (the model's own depth) has gone through the door: it is laid flat on it, unseen. */
@@ -358,14 +362,18 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
                     tint = new float[]{(float) Math.pow(tint[0], 1 / 2.2), (float) Math.pow(tint[1], 1 / 2.2), (float) Math.pow(tint[2], 1 / 2.2), tint[3]};
                 }
                 if (cendre) {
-                    tint = new float[]{tint[0] * 0.50F, tint[1] * 0.35F, tint[2] * 0.38F, tint[3]};
+                    tint = teinte == 2 ? new float[]{tint[0] * 0.46F, tint[1] * 0.36F, tint[2] * 0.56F, tint[3]} : new float[]{tint[0] * (teinte == 1 ? 0.60F : 0.50F), tint[1] * 0.35F, tint[2] * 0.38F, tint[3]};
+                }
+                if (teinte > 0 && color != PLAIN) {
+                    color = dev.behemothmoon.client.fx.KharZuulTeinte.de(color, cendre ? dev.behemothmoon.client.fx.KharZuulTeinte.Matiere.CENDRE : dev.behemothmoon.client.fx.KharZuulTeinte.Matiere.CORPS, teinte);
                 }
                 float[] pos = pose.positions[node.mesh][p];
                 float[] nor = pose.normals[node.mesh][p];
                 RenderType base = mat.blend ? RenderType.entityTranslucent(color) : RenderType.entityCutoutNoCull(color);
                 triangles(buffers.getBuffer(base), m, n, prim, pos, nor, tint[0], tint[1], tint[2], tint[3], light, overlay);
                 if (mat.emissiveTexture >= 0 && mat.emissiveTexture < model.textures.length && model.textures[mat.emissiveTexture] != null) {
-                    triangles(buffers.getBuffer(RenderType.eyes(model.textures[mat.emissiveTexture])), m, n, prim, pos, nor,
+                    ResourceLocation vif = teinte == 0 ? model.textures[mat.emissiveTexture] : dev.behemothmoon.client.fx.KharZuulTeinte.de(model.textures[mat.emissiveTexture], dev.behemothmoon.client.fx.KharZuulTeinte.Matiere.LUEUR, teinte);
+                    triangles(buffers.getBuffer(RenderType.eyes(vif)), m, n, prim, pos, nor,
                             lueur, lueur, lueur, 1.0F, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
                 }
             }

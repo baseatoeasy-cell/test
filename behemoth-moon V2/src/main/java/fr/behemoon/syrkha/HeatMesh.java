@@ -23,6 +23,7 @@ final class HeatMesh {
             var e=matrix.pose().transformPosition((float)p.x,(float)p.y,(float)p.z,new org.joml.Vector3f());
             alpha*=Mth.clamp((e.length()-1.8)/7,.05,1);
         }
+        rgb=dev.behemothmoon.client.fx.KharZuulTeinte.argb(rgb); // (his, when he fights in the memory of the stone; nothing changes elsewhere)
         if(mesh==null)mesh=source.getBuffer(RenderType.entityTranslucentEmissive(SyrkhaClient.WHITE));
         mesh.vertex(matrix.pose(),(float)p.x,(float)p.y,(float)p.z)
             .color((rgb>>16)&255,(rgb>>8)&255,rgb&255,(int)(255*Mth.clamp(alpha,0,1)))

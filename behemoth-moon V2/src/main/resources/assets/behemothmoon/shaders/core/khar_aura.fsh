@@ -16,6 +16,22 @@ uniform float Echelle;
 uniform float Noire;
 uniform float Graine;
 
+// how hard he fights changes the colour of all that is his. 0: his own fire; 1: blood (hard); 2: violet (the nightmare)
+uniform float Teinte;
+
+vec3 teinter(vec3 c) {
+    float m = max(c.r, max(c.g, c.b));
+    if (Teinte < 0.01 || m < 1.0e-5) {
+        return c;
+    }
+    float blanc = smoothstep(0.30, 0.95, min(c.r, min(c.g, c.b)) / m);
+    vec3 sang = mix(vec3(c.r * 1.03, c.g * 0.46, c.b * 0.55 + 0.03 * c.r), c * vec3(1.0, 0.80, 0.78), blanc);
+    // (what was dark red goes to dark violet, orange to a violet red, gold to violet fire)
+    float q = clamp(1.9 * c.g / m, 0.0, 1.0);
+    vec3 nuit = mix(vec3(c.r * (0.47 + 0.46 * q), 0.012 * c.r + 0.27 * c.g, c.r * (0.84 - 0.16 * q) + 0.22 * c.g), c * vec3(0.98, 0.80, 1.05), blanc);
+    return Teinte < 1.0 ? mix(c, sang, Teinte) : mix(sang, nuit, Teinte - 1.0);
+}
+
 out vec4 fragColor;
 
 // black, blood, red, orange, gold, white
@@ -109,4 +125,5 @@ void main() {
     if (fragColor.a + fragColor.r < 0.004) {
         discard;
     }
+    fragColor.rgb = teinter(fragColor.rgb);
 }

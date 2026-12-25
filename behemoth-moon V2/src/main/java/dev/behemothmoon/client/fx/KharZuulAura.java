@@ -238,6 +238,7 @@ public final class KharZuulAura {
             hx /= v[2];
             hy /= v[3];
             aura.safeGetUniform("Temps").set(t);
+            aura.safeGetUniform("Teinte").set(KharZuulTeinte.de(Minecraft.getInstance().getFrameTime()));
             aura.safeGetUniform("Ecran").set((float) v[2], (float) v[3]);
             aura.safeGetUniform("Pied").set(a[0] - hx * 4.4F * e, a[1] - hy * 4.4F * e);
             aura.safeGetUniform("Haut").set(hx, hy);

@@ -207,12 +207,16 @@ public final class TroneFx {
         var b = t.getBuilder();
         b.begin(com.mojang.blaze3d.vertex.VertexFormat.Mode.QUADS, com.mojang.blaze3d.vertex.DefaultVertexFormat.POSITION_COLOR);
         float[] haut = {-0.5F, -0.05F, 0.12F, 0.40F, 0.80F, 1.0F}, voile = {0.0F, 0.50F, 0.62F, 0.52F, 0.46F, 0.46F}, r = {0.20F, 0.46F, 0.44F, 0.26F, 0.16F, 0.14F};
+        float[][] teint = new float[r.length][];
+        for (int i = 0; i < r.length; i++) {
+            teint[i] = KharZuulTeinte.rgb(r[i], 0.02F, 0.045F);
+        }
         for (int i = 0; i + 1 < haut.length; i++) {
             for (int j = 0; j < 24; j++) {
                 for (int c = 0; c < 4; c++) {
                     int k = i + (c == 1 || c == 2 ? 1 : 0);
                     double a = 2 * Math.PI * (j + (c >= 2 ? 1 : 0)) / 24, l = Math.sqrt(1 - haut[k] * haut[k]);
-                    b.vertex(m, (float) (Math.cos(a) * l * 90), haut[k] * 90, (float) (Math.sin(a) * l * 90)).color(r[k], 0.02F, 0.045F, voile[k] * rouge).endVertex();
+                    b.vertex(m, (float) (Math.cos(a) * l * 90), haut[k] * 90, (float) (Math.sin(a) * l * 90)).color(teint[k][0], teint[k][1], teint[k][2], voile[k] * rouge).endVertex();
                 }
             }
         }
@@ -239,9 +243,10 @@ public final class TroneFx {
         rouge += (veut - rouge) * 0.02F;
         if (rouge > 0.01F) {
             float a = 0.72F * rouge;
-            e.setRed(Mth.lerp(a, e.getRed(), 0.34F));
-            e.setGreen(Mth.lerp(a, e.getGreen(), 0.035F));
-            e.setBlue(Mth.lerp(a, e.getBlue(), 0.045F));
+            float[] v = KharZuulTeinte.rgb(0.34F, 0.035F, 0.045F);
+            e.setRed(Mth.lerp(a, e.getRed(), v[0]));
+            e.setGreen(Mth.lerp(a, e.getGreen(), v[1]));
+            e.setBlue(Mth.lerp(a, e.getBlue(), v[2]));
         }
     }
 }

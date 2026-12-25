@@ -148,6 +148,34 @@ final class Effets {
         }
     }
 
+    /** The clap: the very wave one sees (KharZuulScene, CLAQUE) runs ahead of him, wider and wider, and strikes as it goes by. */
+    static final class Souffle implements Effet {
+        /** Where it is born ahead of him, how far it goes from there, in how long. */
+        private static final double NE = 4, COURSE = 27, DUREE = 0.62;
+        private final Vec3 o, f;
+        private final Attaque a;
+        private int debut = -1;
+        private double avant;
+        private final Set<UUID> pris = new HashSet<>();
+
+        Souffle(Vec3 o, float yaw, Attaque a) {
+            this.o = o;
+            this.f = Vec3.directionFromRotation(0, yaw);
+            this.a = a;
+        }
+
+        @Override
+        public boolean tick(ServerLevel w, KharZuul roi, int now) {
+            if (debut < 0) {
+                debut = now;
+            }
+            double u = Math.min(1, (now - debut + 1) / 20.0 / DUREE), ici = NE + COURSE * u;
+            roi.souffler(w, o, f, avant, ici, 0.85 * (2.2 + 13.5 * Math.sqrt(u)), a, pris);
+            avant = ici;
+            return u < 1;
+        }
+    }
+
     /** The wave of the hammer: it crosses the whole arena in a second and spares nobody, high or low, near or far. */
     static final class Raz implements Effet {
         private static final double VITESSE = 84, MAX = 96;

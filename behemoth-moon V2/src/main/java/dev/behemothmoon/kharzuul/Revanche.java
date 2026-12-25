@@ -376,6 +376,9 @@ public final class Revanche extends SavedData {
             default -> {
             }
         }
+        if (c.t % 20 == 1) {
+            dire(w, c);
+        }
         if (c.t % 5 == 0) {
             retenir(c, l);
         }
@@ -411,7 +414,13 @@ public final class Revanche extends SavedData {
         w.getChunkSource().addRegionTicket(VEILLE, new ChunkPos(c.centre), 4, c.rang);
         c.etat = Etat.COULOIR;
         c.t = 0;
+        dire(w, c);
         KharZuul.note("revanche " + c.durete.nom + ", dans la salle : " + l.size());
+    }
+
+    /** What they see takes the colour of the fight they have asked for, before he is even there. */
+    private static void dire(ServerLevel w, Combat c) {
+        Sorts.envoyer(w, c.en(0, 0, -60), Sorts.NIVEAU, c.durete.ordinal());
     }
 
     /** He waits on his throne, at the other end. */
@@ -444,12 +453,12 @@ public final class Revanche extends SavedData {
             loin = Math.max(loin, z);
             dans += z > -41 ? 1 : 0;
         }
-        List<BlockPos> feux = Lieu.braseros();
-        while (c.allumes < feux.size() && feux.get(c.allumes).getZ() < loin + 11) {
-            BlockPos q = c.centre.offset(feux.get(c.allumes));
-            w.setBlock(q, Lieu.brasero(), Block.UPDATE_ALL);
-            w.sendParticles(net.minecraft.core.particles.ParticleTypes.FLAME, q.getX() + 0.5, q.getY() + 0.3, q.getZ() + 0.5, 24, 0.2, 0.3, 0.2, 0.04);
-            w.playSound(null, q, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.7F, 0.6F + 0.02F * c.allumes);
+        List<Lieu.Eveil> feux = Lieu.nef(c.durete == Durete.CAUCHEMAR);
+        while (c.allumes < feux.size() && feux.get(c.allumes).z() < loin + 9) {
+            eveiller(w, c, feux.get(c.allumes), 0.5, 4.4, 18);
+            for (BlockPos q : feux.get(c.allumes).feux()) {
+                w.playSound(null, c.centre.offset(q), SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.8F, 0.6F + 0.03F * c.allumes);
+            }
             c.allumes++;
         }
         double[] seuils = {Lieu.FOND + 8, Lieu.FOND + 32, -50};
@@ -478,7 +487,27 @@ public final class Revanche extends SavedData {
         }
     }
 
-    /** The way closes from the top down; he speaks; he rises. */
+    /** A pair of fires wakes: a jet of his own fire, and what it leaves burning. */
+    private static void eveiller(ServerLevel w, Combat c, Lieu.Eveil e, double rayon, double haut, int duree) {
+        e.blocs().forEach((p, s) -> w.setBlock(c.centre.offset(p), s, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_SUPPRESS_DROPS));
+        for (BlockPos p : e.feux()) {
+            Sorts.envoyer(w, Vec3.atBottomCenterOf(c.centre.offset(p)).add(0, 0.35, 0), Sorts.COLONNE, rayon, haut, 0, duree);
+        }
+    }
+
+    /** Whether the fire that burns there is one of the arena's (for what is drawn over it). */
+    public static List<BlockPos> foyers(double x) {
+        BlockPos c = new BlockPos((int) Math.round(x / ECART) * ECART, SOL, 0);
+        List<BlockPos> l = new ArrayList<>();
+        for (BlockPos p : FOYERS) {
+            l.add(c.offset(p));
+        }
+        return l;
+    }
+
+    private static final List<BlockPos> FOYERS = Lieu.foyers();
+
+    /** The way closes from the top down; the fires of the arena wake one after the other, round to him; he speaks; he rises. */
     private static void porte(ServerLevel w, Combat c, List<ServerPlayer> l) {
         if (c.t <= 27 && c.t % 3 == 0) {
             int y = 10 - c.t / 3;
@@ -490,13 +519,20 @@ public final class Revanche extends SavedData {
         if (c.t == 28) {
             w.playSound(null, c.centre.offset(0, 2, Lieu.PORTE), son("poing"), SoundSource.HOSTILE, 3.0F, 0.7F);
         }
-        if (c.t == 44) {
+        if (c.t >= 34 && c.t < 34 + 9 * 6 && (c.t - 34) % 9 == 0) {
+            Lieu.Eveil e = Lieu.arene(c.durete == Durete.CAUCHEMAR).get((c.t - 34) / 9);
+            eveiller(w, c, e, 1.5, 11, 26);
+            for (BlockPos q : e.feux()) {
+                w.playSound(null, c.centre.offset(q), SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 4.0F, 0.5F + 0.04F * ((c.t - 34) / 9));
+            }
+        }
+        if (c.t == 92) {
             parole(l, "revanche_" + c.durete.nom);
             for (ServerPlayer p : l) {
                 p.playNotifySound(son("voix"), SoundSource.HOSTILE, 1.0F, 0.85F);
             }
         }
-        if (c.t == 108) {
+        if (c.t == 156) {
             if (c.roi == null || c.roi.isRemoved()) {
                 c.vaincu();
                 return;
@@ -812,7 +848,7 @@ public final class Revanche extends SavedData {
         }
     }
 
-    /** No bed, no anchor, no waystone set there; and its own braziers and stones cannot be tampered with. */
+    /** No bed, no anchor set there; and nothing of the place itself answers to a hand (fires, seals, seats, gate), but his statue. */
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void toucher(PlayerInteractEvent.RightClickBlock e) {
         Level l = e.getLevel();
@@ -822,7 +858,7 @@ public final class Revanche extends SavedData {
         Block b = l.getBlockState(e.getPos()).getBlock();
         if (b instanceof net.minecraft.world.level.block.BedBlock || b instanceof net.minecraft.world.level.block.RespawnAnchorBlock) {
             e.setCanceled(true);
-        } else if (b instanceof net.minecraft.world.level.block.CampfireBlock) {
+        } else if (!l.isClientSide && !(b instanceof StatueBlock) && !pose(l, e.getPos())) {
             e.setUseBlock(net.minecraftforge.eventbus.api.Event.Result.DENY);
         }
     }

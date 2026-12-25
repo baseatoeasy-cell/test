@@ -1,5 +1,6 @@
 package fr.behemoon.syrkha;
 
+import dev.behemothmoon.client.fx.KharZuulTeinte;
 import com.mojang.blaze3d.vertex.*;
 import net.minecraft.client.renderer.*;
 import net.minecraft.client.renderer.entity.*;
@@ -35,7 +36,7 @@ public final class SyrkhaClient {
     static final ResourceLocation WHITE=id("textures/effect/syrkha_heat.png");
     static final class Model extends GeoModel<Syrkha> {
         @Override public ResourceLocation getModelResource(Syrkha a){return a.ash()?ASH_GEO:GEO;}
-        @Override public ResourceLocation getTextureResource(Syrkha a){return a.ash()?ASH_SKIN:SKIN;}
+        @Override public ResourceLocation getTextureResource(Syrkha a){return a.ash()?KharZuulTeinte.de(ASH_SKIN,KharZuulTeinte.Matiere.CENDRE,KharZuulTeinte.niveau()):SKIN;}
         @Override public ResourceLocation getAnimationResource(Syrkha a){return CLIPS;}
     }
     static final class Heat extends GeoRenderLayer<Syrkha> {
@@ -43,7 +44,7 @@ public final class SyrkhaClient {
         @Override public void render(PoseStack pose,Syrkha d,BakedGeoModel model,RenderType original,
              MultiBufferSource source,VertexConsumer ignored,float pt,int light,int overlay) {
             if(d.isInvisible())return;
-            RenderType rt=RenderType.eyes(d.ash()?ASH_GLOW:GLOW);
+            RenderType rt=RenderType.eyes(d.ash()?KharZuulTeinte.de(ASH_GLOW,KharZuulTeinte.Matiere.LUEUR,KharZuulTeinte.niveau()):GLOW);
             float strength=switch(d.action()){
                 case SLEEP -> .23f;
                 case VOLLEY,FIRE,CRY,GUST,STING -> 1f;

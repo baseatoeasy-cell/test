@@ -55,6 +55,8 @@ public record Sorts(byte genre, long debut, double x, double y, double z, float[
     public static final int ECLAT = 15;
     /** Radius of the arc, its width (degrees), direction (degrees), height. */
     public static final int COUPE = 16;
+    /** How hard he fights here: all that is his takes the colour of it. */
+    public static final int NIVEAU = 17;
 
     static void envoyer(ServerLevel w, Vec3 c, int genre, double... v) {
         float[] f = new float[v.length];

@@ -2,6 +2,7 @@ package dev.behemothmoon.client;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import dev.behemothmoon.BehemothMoon;
+import dev.behemothmoon.client.fx.KharZuulTeinte;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.LerpingBossEvent;
@@ -92,8 +93,8 @@ public final class KharZuulBarres {
         g.fill(fx, fy, fx + L, fy + h, 0xFF0B070B);
         int plein = Math.round(L * vie), reste = Math.round(L * pale);
         if (reste > plein) {
-            g.fill(fx + plein, fy, fx + reste, fy + h, 0xFFE9C49A);
-            g.fill(fx + plein, fy + h - 2, fx + reste, fy + h, 0xFFB98A62);
+            g.fill(fx + plein, fy, fx + reste, fy + h, KharZuulTeinte.argb(0xFFE9C49A));
+            g.fill(fx + plein, fy + h - 2, fx + reste, fy + h, KharZuulTeinte.argb(0xFFB98A62));
         }
         if (plein > 0) {
             // two layers of the same fire, at two speeds: it never repeats
@@ -108,7 +109,7 @@ public final class KharZuulBarres {
             RenderSystem.setShaderColor(1, 1, 1, 1);
             g.fill(fx, fy, fx + plein, fy + 1, 0x38FFFFFF);
             // the edge of what is left burns
-            int vif = scelle > 0.5F ? 0xFF8A3A2A : 0xFFFFF0C8;
+            int vif = KharZuulTeinte.argb(scelle > 0.5F ? 0xFF8A3A2A : 0xFFFFF0C8);
             g.fill(fx + plein - 1, fy, fx + plein, fy + h, vif);
             g.fill(Math.max(fx, fx + plein - 3), fy + 1, fx + plein - 1, fy + h - 1, (vif & 0xFFFFFF) | 0x70000000);
         }
@@ -116,14 +117,14 @@ public final class KharZuulBarres {
             float per = 0.7F + 0.5F * alea(i, 1), v = t / per + alea(i, 2), k = v % 1.0F;
             int tour = i + 31 * (int) v, ex = fx + (i < 4 ? plein - 1 - (int) (3 * alea(tour, 3)) : (int) (plein * alea(tour, 4))), ey = fy + 1 - (int) (k * (i < 4 ? 13 : 8));
             int a = (int) (230 * (1 - k)) << 24;
-            g.fill(ex + (int) (3 * Math.sin(k * 5 + i)), ey, ex + (int) (3 * Math.sin(k * 5 + i)) + 1, ey + 1, a | (k < 0.4F ? 0xFFD27A : 0xFF5A1E));
+            g.fill(ex + (int) (3 * Math.sin(k * 5 + i)), ey, ex + (int) (3 * Math.sin(k * 5 + i)) + 1, ey + 1, a | KharZuulTeinte.argb(k < 0.4F ? 0xFFD27A : 0xFF5A1E));
         }
-        g.blit(CADRE, x, y, 0, prim ? 44 : 0, large, haut, 256, 128);
+        g.blit(KharZuulTeinte.de(CADRE, KharZuulTeinte.Matiere.CORPS, KharZuulTeinte.niveau()), x, y, 0, prim ? 44 : 0, large, haut, 256, 128);
         if (or > 0.05F) {
             // the frame answers: his heart is open
             int a = (int) (150 * or * (0.6F + 0.4F * Mth.sin(t * 9))) << 24;
-            g.fill(fx - 2, fy - 1, fx + L + 2, fy, a | 0xFFD890);
-            g.fill(fx - 2, fy + h, fx + L + 2, fy + h + 1, a | 0xFFD890);
+            g.fill(fx - 2, fy - 1, fx + L + 2, fy, a | KharZuulTeinte.argb(0xFFD890));
+            g.fill(fx - 2, fy + h, fx + L + 2, fy + h + 1, a | KharZuulTeinte.argb(0xFFD890));
         }
         // his name, letter by letter apart, and what he is now
         String nom = "KHAR'ZUUL", titre = Component.translatable(prim ? "behemothmoon.barre.primordial.titre" : "behemothmoon.barre.roi.titre").getString();
@@ -137,7 +138,7 @@ public final class KharZuulBarres {
         }
         int lt = mc.font.width(titre), total = ln + 6 + lt, tx = x + (large - total) / 2, ty = y + haut - (prim ? 2 : 0);
         for (char c : nom.toCharArray()) {
-            g.drawString(mc.font, String.valueOf(c), tx, ty, prim ? 0xFFFF8A3C : 0xFFF2C062, true);
+            g.drawString(mc.font, String.valueOf(c), tx, ty, KharZuulTeinte.argb(prim ? 0xFFFF8A3C : 0xFFF2C062), true);
             tx += mc.font.width(String.valueOf(c)) + 1;
         }
         g.drawString(mc.font, titre, tx + 6, ty, 0xFFCDBBAE, true);
@@ -151,7 +152,7 @@ public final class KharZuulBarres {
         int s = Math.floorMod((int) glisse, 128);
         for (int i = 0; i < l; ) {
             int n = Math.min(128 - s, l - i);
-            g.blit(FEU, x + i, y, s, rang * 16, n, h, 128, 64);
+            g.blit(KharZuulTeinte.de(FEU, KharZuulTeinte.Matiere.LUEUR, KharZuulTeinte.niveau()), x + i, y, s, rang * 16, n, h, 128, 64);
             i += n;
             s = 0;
         }
