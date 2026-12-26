@@ -1,0 +1,119 @@
+[20:36:32] [Render thread/ERROR]: Failed to verify authentication
+com.mojang.authlib.exceptions.InvalidCredentialsException: Status: 401
+	at com.mojang.authlib.exceptions.MinecraftClientHttpException.toAuthenticationException(MinecraftClientHttpException.java:56) ~[authlib-4.0.43.jar%2399!/:?]
+	at net.minecraft.client.Minecraft.m_193585_(Minecraft.java:649) ~[client-1.20.1-20230612.114412-srg.jar%23156!/:?]
+	at net.minecraft.client.Minecraft.<init>(Minecraft.java:413) ~[client-1.20.1-20230612.114412-srg.jar%23156!/:?]
+	at net.minecraft.client.main.Main.main(Main.java:182) ~[forge-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111) ~[fmlloader-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99) ~[fmlloader-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonClientLaunchHandler.lambda$makeService$0(CommonClientLaunchHandler.java:25) ~[fmlloader-1.20.1-47.4.0.jar:?]
+Caused by: com.mojang.authlib.exceptions.MinecraftClientHttpException: Status: 401
+[20:36:37] [Render thread/INFO]: [Behemoon] health limit raised to 1000000.0
+[20:36:40] [Worker-Main-2/ERROR]: GET request failed. Response Code: 301
+[20:36:40] [Render thread/INFO]: [SkyShots] creating the test world
+[20:36:40] [Realms Notification Availability checker #1/INFO]: Could not authorize you against Realms server: javax.ws.rs.BadRequestException: Invalid session
+[20:37:12] [Render thread/INFO]: [System] [CHAT] ☀ You feel an ancient, wise gaze settle upon you...
+[20:37:15] [Render thread/INFO]: [SkyShots] cinema: looking for the places
+[20:37:15] [Render thread/INFO]: [System] [CHAT] La "Super Lune de Sang" se lève... On peut entendre les bruits lointains des morts-vivants...
+[20:37:15] [Render thread/INFO]: [System] [CHAT] ☾ A cold, hateful gaze falls upon you. Something beyond the sky is watching...
+[20:37:35] [Worker-Main-3/INFO]: [Cinema] the sea: score 59.4
+[20:37:35] [Server thread/INFO]: [Cinema] mer found at -80 -532 (way -0.00 -1.00) in 19341 ms
+[20:37:35] [Render thread/INFO]: [SkyShots] cinema: places: mer: ..., grotte: ..., ecarlate: ...
+[20:37:48] [Server thread/INFO]: [Cinema] mer is ready: 2 shots (32866 ms)
+[20:37:55] [Render thread/INFO]: [SkyShots] cinema: places: mer: -72 -520, grotte: ..., ecarlate: ...
+[20:38:10] [Worker-Main-1/INFO]: [Cinema] the scarlet coast: score 31.1
+[20:38:10] [Server thread/INFO]: [Cinema] ecarlate found at -896 -1232 (way 0.00 1.00) in 21665 ms
+[20:38:15] [Render thread/INFO]: [SkyShots] cinema: places: mer: -72 -520, grotte: ..., ecarlate: ...
+[20:38:22] [Server thread/INFO]: [Cinema] ecarlate is ready: 2 shots (33664 ms)
+[20:38:22] [Render thread/INFO]: [SkyShots] cinema: places ready after 66 s: mer: -72 -520, grotte: -, ecarlate: -888 -1192
+[20:38:26] [Server thread/INFO]: [Behemoon] the heart of the Vale: 801, 80, 734 (the Vale reaches 160 blocks around it)
+[20:38:30] [Server thread/INFO]: [Behemoon] the arrival faces yaw 90.0 (the most open view over the Vale)
+[20:38:30] [Server thread/INFO]: [Behemoon] SkyTester rides the light from minecraft:overworld to behemothmoon:behemoon (altar at 801, 79, 734)
+[20:38:31] [Render thread/INFO]: [Behemoon] no shader loader (Iris API) found: the sky is drawn for the plain game
+[20:38:32] [Render thread/INFO]: [SkyShots] cinema: coming down (film stage 1)
+[20:38:32] [Render thread/INFO]: [SkyShots] cinema: image 1, OFF shot 0 (val) at 0.00, cast 0, 9 fps T: inffancy fancy-clouds B: 2
+[20:38:32] [Render thread/INFO]: [SkyShots] cinema: image 1: OFF shot 0 (val) at 0.00, cast 0
+[20:38:34] [Render thread/INFO]: [SkyShots] cinema: image 48, OFF shot 0 (val) at 0.00, cast 0, 21 fps T: inffancy fancy-clouds B: 2
+[20:38:36] [Server thread/INFO]: [Cinema] the cave: score 69.0 at 848, -10, 745 (260 places looked at)
+[20:38:36] [Server thread/INFO]: [Cinema] grotte is ready: 1 shots (5661 ms)
+[20:38:37] [Render thread/INFO]: [SkyShots] cinema: image 96, OFF shot 0 (val) at 0.00, cast 0, 20 fps T: inffancy fancy-clouds B: 2
+[20:38:41] [Render thread/INFO]: [SkyShots] cinema: image 144, OFF shot 0 (val) at 0.00, cast 0, 11 fps T: inffancy fancy-clouds B: 2
+[20:38:44] [Render thread/INFO]: [SkyShots] cinema: image 192, OFF shot 0 (val) at 0.00, cast 0, 15 fps T: inffancy fancy-clouds B: 2
+[20:38:47] [Render thread/INFO]: [SkyShots] cinema: image 240, OFF shot 0 (val) at 0.00, cast 0, 13 fps T: inffancy fancy-clouds B: 2
+[20:38:47] [Server thread/INFO]: [Behemoon] SkyTester landed at 801, 80, 734 in behemothmoon:behemoon
+[20:38:47] [Server thread/INFO]: [Cinema] over the Vale: score 0.03
+[20:38:47] [Server thread/INFO]: [Cinema] the herd at 801, 87, 818, the dragon 21.0 blocks behind, 13 degrees up
+[20:38:47] [Server thread/INFO]: [Cinema] SkyTester watches the arrival (5 shots set in 17 ms; ready: [mer, ecarlate, grotte])
+[20:38:47] [Render thread/INFO]: [Cinema] the film begins
+[20:38:47] [Render thread/INFO]: [SkyShots] cinema: image 242: PLAY shot 1 (val) at 0.00, cast 0
+[20:38:52] [Render thread/INFO]: [SkyShots] cinema: image 288, PLAY shot 1 (val) at 1.88, cast 0, 14 fps T: inffancy fancy-clouds B: 2
+[20:38:56] [Render thread/INFO]: [SkyShots] cinema: image 336, PLAY shot 1 (val) at 3.88, cast 0, 14 fps T: inffancy fancy-clouds B: 2
+[20:38:58] [Render thread/INFO]: [SkyShots] cinema: image 364: PLAY shot 2 (val) at 5.04, cast 0
+[20:39:00] [Render thread/INFO]: [SkyShots] cinema: image 384, PLAY shot 2 (val) at 5.88, cast 0, 13 fps T: inffancy fancy-clouds B: 2
+[20:39:02] [Render thread/INFO]: [SkyShots] cinema: image 432, PLAY shot 2 (val) at 7.88, cast 0, 15 fps T: inffancy fancy-clouds B: 2
+[20:39:05] [Render thread/INFO]: [SkyShots] cinema: image 480, PLAY shot 2 (val) at 9.88, cast 0, 11 fps T: inffancy fancy-clouds B: 2
+[20:39:08] [Render thread/INFO]: [SkyShots] cinema: image 528, PLAY shot 2 (val) at 11.88, cast 0, 19 fps T: inffancy fancy-clouds B: 2
+[20:39:09] [Render thread/INFO]: [SkyShots] cinema: image 532: PLAY shot 3 (val) at 12.04, cast 20
+[20:39:13] [Render thread/INFO]: [SkyShots] cinema: image 576, PLAY shot 3 (val) at 13.88, cast 20, 11 fps T: inffancy fancy-clouds B: 2
+[20:39:17] [Render thread/INFO]: [SkyShots] cinema: image 624, PLAY shot 3 (val) at 15.88, cast 20, 10 fps T: inffancy fancy-clouds B: 2
+[20:39:22] [Render thread/INFO]: [SkyShots] cinema: image 672, PLAY shot 3 (val) at 17.88, cast 20, 10 fps T: inffancy fancy-clouds B: 2
+[20:39:24] [Render thread/INFO]: [SkyShots] cinema: image 691: WAIT shot 4 (mer) at 18.67, cast 0
+[20:39:50] [Render thread/INFO]: [Cinema] mer on screen after 25.95 s in the black
+[20:39:50] [Render thread/INFO]: [SkyShots] cinema: image 706: PLAY shot 4 (mer) at 19.29, cast 0
+[20:39:52] [Render thread/INFO]: [SkyShots] cinema: image 720, PLAY shot 4 (mer) at 19.88, cast 0, 10 fps T: inffancy fancy-clouds B: 2
+[20:39:56] [Render thread/INFO]: [SkyShots] cinema: image 768, PLAY shot 4 (mer) at 21.88, cast 0, 10 fps T: inffancy fancy-clouds B: 2
+[20:40:00] [Render thread/INFO]: [SkyShots] cinema: image 816, PLAY shot 4 (mer) at 23.88, cast 0, 11 fps T: inffancy fancy-clouds B: 2
+[20:40:04] [Render thread/INFO]: [SkyShots] cinema: image 864, PLAY shot 4 (mer) at 25.88, cast 0, 13 fps T: inffancy fancy-clouds B: 2
+[20:40:04] [Render thread/INFO]: [SkyShots] cinema: image 867: PLAY shot 5 (mer) at 26.00, cast 42
+[20:40:09] [Render thread/INFO]: [SkyShots] cinema: image 912, PLAY shot 5 (mer) at 27.88, cast 42, 9 fps T: inffancy fancy-clouds B: 2
+[20:40:14] [Render thread/INFO]: [SkyShots] cinema: image 960, PLAY shot 5 (mer) at 29.88, cast 42, 11 fps T: inffancy fancy-clouds B: 2
+[20:40:18] [Render thread/INFO]: [SkyShots] cinema: image 1008, PLAY shot 5 (mer) at 31.88, cast 42, 11 fps T: inffancy fancy-clouds B: 2
+[20:40:20] [Render thread/INFO]: [SkyShots] cinema: image 1027: WAIT shot 6 (grotte) at 32.67, cast 0
+[20:40:23] [Render thread/INFO]: [Cinema] grotte on screen after 2.86 s in the black
+[20:40:23] [Render thread/INFO]: [SkyShots] cinema: image 1042: PLAY shot 6 (grotte) at 33.29, cast 7
+[20:40:24] [Render thread/INFO]: [SkyShots] cinema: image 1056, PLAY shot 6 (grotte) at 33.88, cast 7, 20 fps T: inffancy fancy-clouds B: 2
+[20:40:27] [Render thread/INFO]: [SkyShots] cinema: image 1104, PLAY shot 6 (grotte) at 35.88, cast 7, 15 fps T: inffancy fancy-clouds B: 2
+[20:40:31] [Render thread/INFO]: [SkyShots] cinema: image 1152, PLAY shot 6 (grotte) at 37.88, cast 7, 14 fps T: inffancy fancy-clouds B: 2
+[20:40:34] [Render thread/INFO]: [SkyShots] cinema: image 1195: WAIT shot 7 (ecarlate) at 39.67, cast 0
+[20:40:34] [Render thread/INFO]: [SkyShots] cinema: image 1200, WAIT shot 7 (ecarlate) at 39.88, cast 0, 11 fps T: inffancy fancy-clouds B: 2
+[20:40:43] [Render thread/INFO]: [Cinema] ecarlate on screen after 8.94 s in the black
+[20:40:43] [Render thread/INFO]: [SkyShots] cinema: image 1210: PLAY shot 7 (ecarlate) at 40.29, cast 12
+[20:40:46] [Render thread/INFO]: [SkyShots] cinema: image 1248, PLAY shot 7 (ecarlate) at 41.88, cast 12, 15 fps T: inffancy fancy-clouds B: 2
+[20:40:49] [Render thread/INFO]: [SkyShots] cinema: image 1296, PLAY shot 7 (ecarlate) at 43.88, cast 12, 13 fps T: inffancy fancy-clouds B: 2
+[20:40:52] [Render thread/INFO]: [SkyShots] cinema: image 1344, PLAY shot 7 (ecarlate) at 45.88, cast 12, 16 fps T: inffancy fancy-clouds B: 2
+[20:40:53] [Render thread/INFO]: [Cinema] the red moon: day time 5269100, 5 degrees from the middle, 10 up
+[20:40:53] [Render thread/INFO]: [SkyShots] cinema: image 1371: PLAY shot 8 (ecarlate) at 47.00, cast 3
+[20:40:54] [Render thread/INFO]: [SkyShots] cinema: image 1392, PLAY shot 8 (ecarlate) at 47.88, cast 3, 19 fps T: inffancy fancy-clouds B: 2
+[20:40:57] [Render thread/INFO]: [SkyShots] cinema: image 1440, PLAY shot 8 (ecarlate) at 49.88, cast 3, 19 fps T: inffancy fancy-clouds B: 2
+[20:40:59] [Render thread/INFO]: [SkyShots] cinema: image 1488, PLAY shot 8 (ecarlate) at 51.88, cast 3, 20 fps T: inffancy fancy-clouds B: 2
+[20:41:00] [Render thread/INFO]: [SkyShots] cinema: image 1508: WAIT shot 9 (val) at 52.71, cast 0
+[20:41:00] [Render thread/INFO]: [Cinema] the sky: day time 2872000, yaw -113.390175, pitch -39.038445 (score -2.76)
+[20:41:08] [Render thread/INFO]: [Cinema] val on screen after 8.44 s in the black
+[20:41:08] [Render thread/INFO]: [SkyShots] cinema: image 1523: PLAY shot 9 (val) at 53.33, cast 0
+[20:41:09] [Render thread/INFO]: [SkyShots] cinema: image 1536, PLAY shot 9 (val) at 53.88, cast 0, 29 fps T: inffancy fancy-clouds B: 2
+[20:41:11] [Render thread/INFO]: [SkyShots] cinema: image 1584, PLAY shot 9 (val) at 55.88, cast 0, 23 fps T: inffancy fancy-clouds B: 2
+[20:41:13] [Render thread/INFO]: [SkyShots] cinema: image 1632, PLAY shot 9 (val) at 57.88, cast 0, 24 fps T: inffancy fancy-clouds B: 2
+[20:41:15] [Render thread/INFO]: [SkyShots] cinema: image 1680, PLAY shot 9 (val) at 59.88, cast 0, 26 fps T: inffancy fancy-clouds B: 2
+[20:41:15] [Render thread/INFO]: [SkyShots] cinema: image 1683: PLAY shot 10 (val) at 60.00, cast 0
+[20:41:19] [Render thread/INFO]: [SkyShots] cinema: image 1728, PLAY shot 10 (val) at 61.88, cast 0, 13 fps T: inffancy fancy-clouds B: 2
+[20:41:23] [Render thread/INFO]: [SkyShots] cinema: image 1776, PLAY shot 10 (val) at 63.88, cast 0, 13 fps T: inffancy fancy-clouds B: 2
+[20:41:25] [Render thread/INFO]: [Cinema] the film is over
+[20:41:25] [Server thread/INFO]: [Cinema] SkyTester: the end, after 96 s
+[20:41:25] [Render thread/INFO]: [System] [CHAT] SkyTester a accompli l'exploit légendaire [Porté par la lumière]
+[20:41:25] [Render thread/INFO]: [SkyShots] cinema: image 1803: OFF shot 10 (val) at 65.00, cast 0
+[20:41:26] [Render thread/INFO]: [SkyShots] cinema: image 1824, OFF shot 10 (val) at 65.00, cast 0, 12 fps T: inffancy fancy-clouds B: 2
+[20:41:30] [Render thread/INFO]: [SkyShots] cinema: image 1872, OFF shot 10 (val) at 65.00, cast 0, 13 fps T: inffancy fancy-clouds B: 2
+[20:41:33] [Render thread/INFO]: [SkyShots] cinema: recorded 1911 images
+[20:41:33] [Render thread/INFO]: [SkyShots] cinema: after the film: server at (801.5, 80.0, 734.5), screen at (801.5, 80.0, 734.5), camera is the player true, screen null, interface hidden false, chunks on screen 307, under them Block{behemothmoon:selenian_altar}[awake=true], hour 21148 / 21166, film due false, advancement true, lands visited [selenian_vale], health 20.0, on Behemoon true
+[20:41:40] [Render thread/INFO]: [SkyShots] cinema: before seeing it again: server at (810.5, 80.0, 738.5), screen at (810.5, 80.0, 738.5), camera is the player true, screen null, interface hidden false, chunks on screen 321, under them Block{behemothmoon:selenian_grass_block}, hour 21422 / 21422, film due false, advancement true, lands visited [selenian_vale], health 20.0, on Behemoon true
+[20:41:40] [Server thread/INFO]: [SkyShots] cinema: again: null
+[20:41:43] [Server thread/INFO]: [Cinema] over the Vale: score 0.70
+[20:41:43] [Server thread/INFO]: [Cinema] the herd at 767, 85, 761, the dragon 13.0 blocks behind, 17 degrees up
+[20:41:43] [Server thread/INFO]: [Cinema] SkyTester watches the arrival again (5 shots set in 9 ms; ready: [mer, ecarlate, grotte])
+[20:41:43] [Render thread/INFO]: [Cinema] the film begins (again)
+[20:42:02] [Render thread/INFO]: [SkyShots] cinema: skipping at WAIT shot 4 (mer) at 18.68, cast 0
+[20:42:04] [Server thread/INFO]: [Cinema] SkyTester: the end, after 20 s
+[20:42:05] [Render thread/INFO]: [Cinema] the film is over
+[20:42:05] [Render thread/INFO]: [SkyShots] cinema: skipped after 2165 ms
+[20:42:11] [Render thread/INFO]: [SkyShots] cinema: after skipping: server at (810.5, 80.0, 738.5), screen at (810.5, 80.0, 738.5), camera is the player true, screen null, interface hidden false, chunks on screen 321, under them Block{behemothmoon:selenian_grass_block}, hour 22031 / 22031, film due false, advancement true, lands visited [selenian_vale], health 20.0, on Behemoon true
+[20:42:11] [Render thread/INFO]: [SkyShots] done
