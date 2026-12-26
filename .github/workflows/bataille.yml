@@ -1,0 +1,60 @@
+name: Bataille (3D film)
+
+# Renders the battle film with Blender (Cycles) from the mod's own models and textures. What to render: tools/cinema/bataille/lots.json.
+# Runs for a commit whose message holds [bataille]; each piece is an artifact, the whole goes to the branch "bataille-rushs".
+on:
+  push:
+    branches: [cinematiques]
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    if: ${{ contains(github.event.head_commit.message, '[bataille]') }}
+    runs-on: ubuntu-latest
+    outputs:
+      c: ${{ steps.r.outputs.c }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: r
+        run: echo "c=$(python3 -c "import json;print(json.dumps(json.load(open('behemoth-moon V2/tools/cinema/bataille/lots.json'))))")" >> "$GITHUB_OUTPUT"
+  rendu:
+    needs: plan
+    strategy:
+      fail-fast: false
+      matrix:
+        l: ${{ fromJSON(needs.plan.outputs.c).lots }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Render
+        run: |
+          sudo apt-get update -q; sudo apt-get install -y -q ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 libegl1 > /dev/null
+          pip install -q bpy==5.3.1 numpy pillow opencv-python-headless OpenEXR
+          export MOD_ASSETS="$PWD/behemoth-moon V2/src/main/resources/assets/behemothmoon"
+          mkdir -p out; bash "behemoth-moon V2/tools/cinema/bataille/lot.sh" ${{ matrix.l.s }} ${{ matrix.l.a }} ${{ matrix.l.b }} ${{ fromJSON(needs.plan.outputs.c).scale }} ${{ fromJSON(needs.plan.outputs.c).spp }} "$PWD/out/${{ matrix.l.n }}.mp4" 2>&1 | tee out/${{ matrix.l.n }}.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.l.n }}
+          path: out
+          retention-days: 3
+  rushs:
+    needs: rendu
+    if: always() && needs.rendu.result != 'skipped'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: r
+          merge-multiple: true
+      - run: |
+          cd r; echo "${GITHUB_SHA}" > commit.txt; ls -la
+          git init -q -b bataille-rushs; git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git add -A; git commit -q -m "Rushs, ${GITHUB_SHA}"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" bataille-rushs
