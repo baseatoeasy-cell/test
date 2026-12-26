@@ -1,0 +1,70 @@
+land vale: closest at 672, 100, 640, heart at 763, 100, 731 (reach 128)
+land vale at 763, 78, 731, camera at y=86
+land regolith: closest at 0, 100, 0, heart at 0, 100, 0 (reach 192)
+land regolith at 0, 100, 0, camera at y=69
+land wastes: closest at -832, 100, -768, heart at -923, 100, -859 (reach 128)
+land wastes at -923, 102, -859, camera at y=114
+land sea: closest at -896, 100, -672, heart at -1117, 100, -487 (reach 128)
+land sea at -1117, 63, -487, camera at y=69
+shaders in use: true, dome: color
+scarlet site -922 102 -858, cave BlockPos{x=-915, y=17, z=-854}, sea BlockPos{x=-921, y=63, z=-609}
+scarlet plan: 157 steps
+teleported to -921 103 -845 ok=true
+q235 advancements loaded: 186, recipes 521
+shot shaders_scarlet_q241_khar_zuul_debout_dos.png  sky=6.175 ms/frame over 33 frames  fps=3  land=scarlet_wastes  dome=color
+shot shaders_scarlet_q241_khar_zuul_debout_face.png  sky=1.730 ms/frame over 12 frames  fps=3  land=scarlet_wastes  dome=color
+shot shaders_scarlet_q241_khar_zuul_debout_cote.png  sky=1.149 ms/frame over 12 frames  fps=4  land=scarlet_wastes  dome=color
+q241 khar_zuul standing: auras 1, on their bones 0
+shot shaders_scarlet_q241_khar_zuul_accroupi_dos.png  sky=1.641 ms/frame over 24 frames  fps=3  land=scarlet_wastes  dome=color
+shot shaders_scarlet_q241_khar_zuul_accroupi_face.png  sky=1.662 ms/frame over 12 frames  fps=3  land=scarlet_wastes  dome=color
+shot shaders_scarlet_q241_khar_zuul_accroupi_cote.png  sky=1.991 ms/frame over 12 frames  fps=3  land=scarlet_wastes  dome=color
+q241 khar_zuul crouching: auras 1, on their bones 0
+shot shaders_scarlet_q241_khar_zuul_course_cote_0.png  sky=1.570 ms/frame over 24 frames  fps=3  land=scarlet_wastes  dome=color
+shot shaders_scarlet_q241_khar_zuul_course_cote_1.png  sky=1.071 ms/frame over 4 frames  fps=3  land=scarlet_wastes  dome=color
+q241 khar_zuul running: auras 1, on their bones 1
+shot shaders_scarlet_q241_legion_debout_dos.png  sky=1.341 ms/frame over 20 frames  fps=2  land=scarlet_wastes  dome=color
+shot shaders_scarlet_q241_legion_debout_face.png  sky=1.638 ms/frame over 12 frames  fps=3  land=scarlet_wastes  dome=color
+shot shaders_scarlet_q241_legion_debout_cote.png  sky=1.119 ms/frame over 12 frames  fps=3  land=scarlet_wastes  dome=color
+q241 legion standing: auras 1, on their bones 0
+shot shaders_scarlet_q241_legion_accroupi_dos.png  sky=1.601 ms/frame over 24 frames  fps=3  land=scarlet_wastes  dome=color
+shot shaders_scarlet_q241_legion_accroupi_face.png  sky=1.411 ms/frame over 12 frames  fps=3  land=scarlet_wastes  dome=color
+shot shaders_scarlet_q241_legion_accroupi_cote.png  sky=1.579 ms/frame over 12 frames  fps=2  land=scarlet_wastes  dome=color
+q241 legion crouching: auras 1, on their bones 0
+shot shaders_scarlet_q241_legion_course_cote_0.png  sky=1.236 ms/frame over 24 frames  fps=2  land=scarlet_wastes  dome=color
+shot shaders_scarlet_q241_legion_course_cote_1.png  sky=0.911 ms/frame over 4 frames  fps=2  land=scarlet_wastes  dome=color
+q241 legion running: auras 1, on their bones 1
+shot shaders_scarlet_q241_ysmera_debout_dos.png  sky=1.529 ms/frame over 20 frames  fps=2  land=scarlet_wastes  dome=color
+shot shaders_scarlet_q241_ysmera_debout_face.png  sky=1.348 ms/frame over 12 frames  fps=3  land=scarlet_wastes  dome=color
+shot shaders_scarlet_q241_ysmera_debout_cote.png  sky=1.265 ms/frame over 12 frames  fps=3  land=scarlet_wastes  dome=color
+q241 ysmera standing: auras 1, on their bones 0
+shot shaders_scarlet_q241_ysmera_accroupi_dos.png  sky=1.229 ms/frame over 24 frames  fps=2  land=scarlet_wastes  dome=color
+shot shaders_scarlet_q241_ysmera_accroupi_face.png  sky=1.142 ms/frame over 12 frames  fps=3  land=scarlet_wastes  dome=color
+shot shaders_scarlet_q241_ysmera_accroupi_cote.png  sky=1.832 ms/frame over 12 frames  fps=3  land=scarlet_wastes  dome=color
+q241 ysmera crouching: auras 1, on their bones 0
+shot shaders_scarlet_q241_ysmera_course_cote_0.png  sky=1.057 ms/frame over 24 frames  fps=1  land=scarlet_wastes  dome=color
+shot shaders_scarlet_q241_ysmera_course_cote_1.png  sky=1.532 ms/frame over 4 frames  fps=2  land=scarlet_wastes  dome=color
+q241 ysmera running: auras 1, on their bones 1
+shot shaders_scarlet_q241_thalven_debout_dos.png  sky=1.329 ms/frame over 20 frames  fps=2  land=scarlet_wastes  dome=color
+shot shaders_scarlet_q241_thalven_debout_face.png  sky=1.410 ms/frame over 12 frames  fps=3  land=scarlet_wastes  dome=color
+shot shaders_scarlet_q241_thalven_debout_cote.png  sky=1.517 ms/frame over 12 frames  fps=2  land=scarlet_wastes  dome=color
+q241 thalven standing: auras 1, on their bones 0
+shot shaders_scarlet_q241_thalven_accroupi_dos.png  sky=1.020 ms/frame over 24 frames  fps=2  land=scarlet_wastes  dome=color
+shot shaders_scarlet_q241_thalven_accroupi_face.png  sky=1.465 ms/frame over 12 frames  fps=3  land=scarlet_wastes  dome=color
+shot shaders_scarlet_q241_thalven_accroupi_cote.png  sky=1.109 ms/frame over 12 frames  fps=3  land=scarlet_wastes  dome=color
+q241 thalven crouching: auras 1, on their bones 0
+shot shaders_scarlet_q241_thalven_course_cote_0.png  sky=1.369 ms/frame over 24 frames  fps=1  land=scarlet_wastes  dome=color
+shot shaders_scarlet_q241_thalven_course_cote_1.png  sky=0.861 ms/frame over 4 frames  fps=2  land=scarlet_wastes  dome=color
+q241 thalven running: auras 1, on their bones 1
+shot shaders_scarlet_q241_korvath_debout_dos.png  sky=1.140 ms/frame over 20 frames  fps=2  land=scarlet_wastes  dome=color
+shot shaders_scarlet_q241_korvath_debout_face.png  sky=1.308 ms/frame over 12 frames  fps=3  land=scarlet_wastes  dome=color
+shot shaders_scarlet_q241_korvath_debout_cote.png  sky=1.559 ms/frame over 12 frames  fps=3  land=scarlet_wastes  dome=color
+q241 korvath standing: auras 1, on their bones 0
+shot shaders_scarlet_q241_korvath_accroupi_dos.png  sky=1.500 ms/frame over 24 frames  fps=2  land=scarlet_wastes  dome=color
+shot shaders_scarlet_q241_korvath_accroupi_face.png  sky=1.310 ms/frame over 12 frames  fps=3  land=scarlet_wastes  dome=color
+shot shaders_scarlet_q241_korvath_accroupi_cote.png  sky=1.537 ms/frame over 12 frames  fps=2  land=scarlet_wastes  dome=color
+q241 korvath crouching: auras 1, on their bones 0
+shot shaders_scarlet_q241_korvath_course_cote_0.png  sky=1.271 ms/frame over 24 frames  fps=2  land=scarlet_wastes  dome=color
+shot shaders_scarlet_q241_korvath_course_cote_1.png  sky=0.840 ms/frame over 4 frames  fps=2  land=scarlet_wastes  dome=color
+q241 korvath running: auras 1, on their bones 1
+q235 done
+done
