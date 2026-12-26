@@ -4405,5 +4405,6 @@
   "advancements.behemothmoon.vesh_rank_max.title": "Plus rien à brûler",
   "advancements.behemothmoon.vesh_rank_max.description": "Porter un équipement de boss au rang de Vesh III",
   "advancements.behemothmoon.vesh_hand.title": "Sa main, ta volonté",
-  "advancements.behemothmoon.vesh_hand.description": "Trouver la Main de Vesh"
+  "advancements.behemothmoon.vesh_hand.description": "Trouver la Main de Vesh",
+  "behemothmoon.vesh.main.loin": "Rien à frapper à moins de %s blocs"
 }

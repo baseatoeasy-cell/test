@@ -4405,5 +4405,6 @@
   "advancements.behemothmoon.vesh_rank_max.title": "Nothing left to burn",
   "advancements.behemothmoon.vesh_rank_max.description": "Bring a boss's gear to rank of Vesh III",
   "advancements.behemothmoon.vesh_hand.title": "His hand, your will",
-  "advancements.behemothmoon.vesh_hand.description": "Find the Hand of Vesh"
+  "advancements.behemothmoon.vesh_hand.description": "Find the Hand of Vesh",
+  "behemothmoon.vesh.main.loin": "Nothing to strike within %s blocks"
 }

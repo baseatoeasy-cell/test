@@ -31,6 +31,8 @@ final class VeshFilm {
 
     private static final boolean VUES = Boolean.getBoolean("behemothmoon.skyshots.film.court");
     private static volatile BlockPos rive, plaine, mur = BlockPos.ZERO;
+    /** (the short film: these moments only, the rest of the night goes by unseen) */
+    private static final java.util.Set<String> COURT = java.util.Set.of("le poing", "le coeur", "on l'ouvre", "la Main");
     /** What the eyes follow. */
     private static volatile Vec3 vise;
 
@@ -46,7 +48,7 @@ final class VeshFilm {
     }
 
     private static void moment(String nom, double s, boolean f, Runnable debut, IntConsumer chaque) {
-        KharZuulFilm.moment(nom, s, f, debut, chaque);
+        KharZuulFilm.moment(nom, s, f && (!VUES || COURT.contains(nom)), debut, chaque);
     }
 
     private static boolean mer(ServerLevel w, int x, int z) {
@@ -150,7 +152,7 @@ final class VeshFilm {
                 int h = haut(p.serverLevel(), (int) Math.floor(x), (int) Math.floor(z)) + 1;
                 Vec3 oeil = new Vec3(x, h + 1.7, z);
                 boolean vu = true;
-                for (double b : new double[]{1.2, 4, 7}) {
+                for (double b : haut < 2 ? new double[]{0.7, 1.6} : new double[]{1.2, 4, 7}) {
                     vu &= p.level().clip(new net.minecraft.world.level.ClipContext(oeil, c.add(oeil.subtract(c).multiply(1, 0, 1).normalize().scale(2)).add(0, b, 0), net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.ANY, p)).getType() == net.minecraft.world.phys.HitResult.Type.MISS;
                 }
                 double n = 0.6 * i + 2 * Math.abs(h - c.y) + (vu ? 0 : 60) + (sec(p.serverLevel(), (int) Math.floor(x), h - 1, (int) Math.floor(z)) ? 0 : 200);
@@ -194,10 +196,6 @@ final class VeshFilm {
         moment("elle monte encore, sans film", 12, false, null, null);
         moment("elle est la", 7, true, null, i -> KharZuulFilm.fixer(-90 + 0.10F * (i - 60), i < 100 ? -16 : -4));
         moment("la terre", 6.5, true, null, i -> KharZuulFilm.fixer(-90 + 1.4F * i, -3));
-        if (VUES) {
-            moment("fin", 1, false, null, null);
-            return;
-        }
         moment("la plaine", 14, false, () -> {
             aller(plaine, -90, -10);
             KharZuulFilm.serveur((p, k) -> {
@@ -285,7 +283,7 @@ final class VeshFilm {
             KharZuulFilm.serveur((p, k) -> {
                 BlockPos q = plaine;
                 p.serverLevel().getEntitiesOfClass(LivingEntity.class, new AABB(p.blockPosition()).inflate(160), LuneVesh::tient).forEach(net.minecraft.world.entity.Entity::discard);
-                p.connection.teleport(q.getX(), p.serverLevel().getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, q.getX(), q.getZ()) + 0.1, q.getZ(), -90, -10);
+                p.connection.teleport(q.getX() + 0.5, haut(p.serverLevel(), q.getX(), q.getZ()) + 1.05, q.getZ() + 0.5, -90, -10);
             });
             KharZuulFilm.fixer(-90, -14);
         }, VeshFilm::tenir);
@@ -346,22 +344,28 @@ final class VeshFilm {
                 p.setPos(plaine.getX() + 0.5, haut(p.serverLevel(), plaine.getX(), plaine.getZ()) + 1.1, plaine.getZ() + 0.5);
                 p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(VeshRegistre.MAIN.get()));
                 p.serverLevel().getEntitiesOfClass(ItemEntity.class, new AABB(p.blockPosition()).inflate(40)).forEach(net.minecraft.world.entity.Entity::discard);
-                Vec3 v = p.position().add(16, 0, 0);
+                ServerLevel w = p.serverLevel();
+                double x = plaine.getX() + 17.5, z = plaine.getZ() + 0.5;
                 for (int i = 0; i < 4; i++) {
-                    var m = dev.behemothmoon.registry.ModCreatures.TYPES.get("legionnaire_de_ligne").get().create(p.serverLevel());
-                    double x = v.x + (i % 2) * 2.4, z = v.z - 2 + 1.6 * i;
-                    m.moveTo(x, p.serverLevel().getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) Math.floor(x), (int) Math.floor(z)), z, 90, 0);
+                    var m = dev.behemothmoon.registry.ModCreatures.TYPES.get("legionnaire_de_ligne").get().create(w);
+                    double mx = x + (i % 2) * 2.4, mz = z - 2.4 + 1.6 * i;
+                    m.moveTo(mx, haut(w, (int) Math.floor(mx), (int) Math.floor(mz)) + 1, mz, 90, 0);
                     m.setNoAi(true);
-                    p.serverLevel().addFreshEntity(m);
+                    m.setPersistenceRequired();
+                    log("soldat pose : " + w.addFreshEntity(m) + " en " + m.position());
                 }
+                vise = new Vec3(x + 1, haut(w, (int) Math.floor(x + 1), (int) Math.floor(z)) + 1.6, z);
             });
-            KharZuulFilm.fixer(-90, 2);
+            KharZuulFilm.fixer();
         }, null);
         moment("la Main", 5, true, null, i -> {
-            if (i == 14) {
-                mc.gameMode.useItem(mc.player, InteractionHand.MAIN_HAND);
+            if (i == 14 || i == 90) {
+                KharZuulFilm.serveur((p, k) -> log("soldats : " + p.serverLevel().getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class, new AABB(p.blockPosition()).inflate(40)).stream().map(m -> m.getType().toShortString() + " " + Math.round(m.getHealth())).toList()
+                        + ", poings " + p.serverLevel().getEntitiesOfClass(dev.behemothmoon.vesh.PoingDeVesh.class, new AABB(p.blockPosition()).inflate(80)).size() + ", regard " + p.getXRot() + " " + p.getYRot()));
             }
-            KharZuulFilm.fixer(-90, i < 14 ? 2 : i < 44 ? -14 : -2);
+            if (i == 14) {
+                log("la Main : " + mc.gameMode.useItem(mc.player, InteractionHand.MAIN_HAND) + ", regard " + mc.player.getXRot() + " " + mc.player.getYRot());
+            }
         });
         moment("l'almanach, avant", 1.5, false, () -> KharZuulFilm.serveur((p, k) -> dev.behemothmoon.network.BMNetwork.openAlmanac(p, dev.behemothmoon.world.LunarReport.almanacData(p.server.overworld(), p))), i -> {
             if (i == 20) {

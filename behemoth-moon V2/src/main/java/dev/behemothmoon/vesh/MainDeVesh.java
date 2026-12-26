@@ -52,7 +52,10 @@ public final class MainDeVesh extends Item {
         var e = ProjectileUtil.getEntityHitResult(l, p, o, fin, new AABB(o, fin).inflate(1.5), x -> x instanceof LivingEntity y && y.isAlive() && !x.isSpectator() && x != p, 0.6F);
         Vec3 c = e != null ? e.getEntity().position() : b.getType() == HitResult.Type.MISS ? null : fin;
         if (c == null) {
-            return InteractionResultHolder.fail(s);
+            if (!l.isClientSide) {
+                p.displayClientMessage(Component.translatable("behemothmoon.vesh.main.loin", (int) PORTEE).withStyle(ChatFormatting.GRAY), true);
+            }
+            return InteractionResultHolder.pass(s);
         }
         if (l instanceof ServerLevel w) {
             // (at the foot of what is pointed at, not in the air where it flies)
