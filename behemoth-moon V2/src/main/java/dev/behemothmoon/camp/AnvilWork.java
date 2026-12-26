@@ -172,7 +172,7 @@ public final class AnvilWork {
                     case HELIORITE -> (raw + 3) / 4;
                     default -> raw;
                 };
-                int units = v.material > 0 && kind.thrift ? Math.max(1, (v.material + 1) / 2) : v.material;
+                int units = v.material > 0 && kind.thrift && !right.is(dev.behemothmoon.vesh.VeshRegistre.BRAISE.get()) ? /* (the embers of Vesh are not spared) */ Math.max(1, (v.material + 1) / 2) : v.material;
                 if (kind == RegionAnvil.Kind.HELIORITE) {
                     out.setRepairCost(left.getBaseRepairCost()); // the work penalty grows no more
                 }

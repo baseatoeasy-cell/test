@@ -32,7 +32,7 @@ final class VeshFilm {
     private static final boolean VUES = Boolean.getBoolean("behemothmoon.skyshots.film.court");
     private static volatile BlockPos rive, plaine, mur = BlockPos.ZERO;
     /** (the short film: these moments only, the rest of the night goes by unseen) */
-    private static final java.util.Set<String> COURT = java.util.Set.of("le poing", "la Main");
+    private static final java.util.Set<String> COURT = java.util.Set.of("le bras droit", "contre lui");
     /** What the eyes follow. */
     private static volatile Vec3 vise;
 
@@ -406,7 +406,45 @@ final class VeshFilm {
             log("coeurs, avant " + p.getMaxHealth());
             KharZuulFilm.ordre("behemothmoon vesh coeurs 4");
         }), null);
+        moment("les rangs", 1, false, () -> KharZuulFilm.serveur((p, k) -> rangs(p)), null);
         moment("fin des fins", 1, false, () -> KharZuulFilm.serveur((p, k) -> log("coeurs, apres " + p.getMaxHealth())), null);
+    }
+
+    /** The embers at the anvils, and what a rank is worth in a blow given and received. */
+    private static void rangs(ServerPlayer p) {
+        ItemStack epee = new ItemStack(dev.behemothmoon.heritage.Heritages.objet("legion_sword"));
+        for (int i = 1; i <= 4; i++) {
+            var m = new net.minecraft.world.inventory.AnvilMenu(0, p.getInventory(), net.minecraft.world.inventory.ContainerLevelAccess.NULL);
+            m.getSlot(0).set(epee.copy());
+            m.getSlot(1).set(new ItemStack(VeshRegistre.BRAISE.get(), 5));
+            ItemStack o = m.getSlot(2).getItem();
+            StringBuilder t = new StringBuilder();
+            for (var g : dev.behemothmoon.camp.RegionAnvil.Kind.values()) {
+                var q = dev.behemothmoon.camp.AnvilWork.compute(p, g, g == dev.behemothmoon.camp.RegionAnvil.Kind.HELIORITE ? dev.behemothmoon.camp.AnvilWork.Mode.FORGE : dev.behemothmoon.camp.AnvilWork.Mode.FUSION, epee.copy(), new ItemStack(VeshRegistre.BRAISE.get(), 5), null);
+                t.append(' ').append(g).append(" rang ").append(dev.behemothmoon.vesh.Braises.rang(q.out())).append(" pour ").append(q.cost()).append(" niveaux et ").append(q.material()).append(" braises;");
+            }
+            log("enclume " + i + " : rang " + dev.behemothmoon.vesh.Braises.rang(o) + ", " + m.getCost() + " niveaux, " + m.repairItemCountCost + " braises ;" + t);
+            epee = o.isEmpty() ? epee : o.copy();
+        }
+        log("une epee ordinaire : " + dev.behemothmoon.vesh.Braises.recoit(new ItemStack(net.minecraft.world.item.Items.NETHERITE_SWORD)));
+        for (int j = 0; j < 4; j++) {
+            var z = net.minecraft.world.entity.EntityType.HUSK.create(p.serverLevel());
+            z.moveTo(p.getX() + 2, p.getY(), p.getZ(), 0, 0);
+            z.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(1000);
+            z.setHealth(1000);
+            p.setItemInHand(InteractionHand.MAIN_HAND, j == 1 ? epee : new ItemStack(dev.behemothmoon.heritage.Heritages.objet("legion_sword")));
+            if (j >= 2) {
+                int n = 0;
+                for (String q : new String[]{"helmet", "chestplate", "leggings", "boots"}) {
+                    z.setItemSlot(new net.minecraft.world.entity.EquipmentSlot[]{net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.entity.EquipmentSlot.CHEST, net.minecraft.world.entity.EquipmentSlot.LEGS, net.minecraft.world.entity.EquipmentSlot.FEET}[n++],
+                            dev.behemothmoon.vesh.Braises.avec(new ItemStack(dev.behemothmoon.heritage.Heritages.objet("legion_" + q)), j == 3 ? 3 : 0));
+                }
+            }
+            p.serverLevel().addFreshEntity(z);
+            z.hurt(p.damageSources().playerAttack(p), 100);
+            log("coup de 100, " + new String[]{"epee sans rang", "epee de rang III", "tenue sans rang", "tenue de rang III"}[j] + " : " + (1000 - z.getHealth()));
+            z.discard();
+        }
     }
 
     private static CoeurTombe coeur(Minecraft mc) {
