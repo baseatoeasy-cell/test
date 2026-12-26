@@ -1,0 +1,134 @@
+[22:27:22] [main/WARN]: Error loading class: dev/ftb/mods/ftbquests/client/gui/quests/ChapterPanel$ChapterButton (java.lang.ClassNotFoundException: dev.ftb.mods.ftbquests.client.gui.quests.ChapterPanel$ChapterButton)
+[22:27:22] [main/WARN]: Error loading class: dev/ftb/mods/ftbquests/client/gui/quests/ChapterPanel$ChapterGroupButton (java.lang.ClassNotFoundException: dev.ftb.mods.ftbquests.client.gui.quests.ChapterPanel$ChapterGroupButton)
+[22:27:22] [main/WARN]: Error loading class: dev/ftb/mods/ftbquests/client/gui/quests/QuestPanel (java.lang.ClassNotFoundException: dev.ftb.mods.ftbquests.client.gui.quests.QuestPanel)
+[22:27:22] [main/WARN]: Error loading class: dev/ftb/mods/ftblibrary/icon/ImageIcon (java.lang.ClassNotFoundException: dev.ftb.mods.ftblibrary.icon.ImageIcon)
+[22:27:30] [Render thread/ERROR]: Failed to verify authentication
+com.mojang.authlib.exceptions.InvalidCredentialsException: Status: 401
+	at com.mojang.authlib.exceptions.MinecraftClientHttpException.toAuthenticationException(MinecraftClientHttpException.java:56) ~[authlib-4.0.43.jar%2399!/:?]
+	at net.minecraft.client.Minecraft.m_193585_(Minecraft.java:649) ~[client-1.20.1-20230612.114412-srg.jar%23158!/:?]
+	at net.minecraft.client.Minecraft.<init>(Minecraft.java:413) ~[client-1.20.1-20230612.114412-srg.jar%23158!/:?]
+	at net.minecraft.client.main.Main.main(Main.java:182) ~[forge-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111) ~[fmlloader-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99) ~[fmlloader-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonClientLaunchHandler.lambda$makeService$0(CommonClientLaunchHandler.java:25) ~[fmlloader-1.20.1-47.4.0.jar:?]
+Caused by: com.mojang.authlib.exceptions.MinecraftClientHttpException: Status: 401
+[22:27:40] [Render thread/INFO]: [SkyShots] creating the test world
+[22:27:40] [Realms Notification Availability checker #1/INFO]: Could not authorize you against Realms server: javax.ws.rs.BadRequestException: Invalid session
+[22:27:40] [Worker-Main-1/ERROR]: GET request failed. Response Code: 301
+[22:28:22] [Render thread/INFO]: [SkyShots] closing a stray screen: dev.behemoon.paliers.client.IntroScreen
+[22:28:24] [Render thread/INFO]: [System] [CHAT] ☾  SkyTester ouvre les yeux sous la Lune de Behemoon.
+[22:28:27] [Render thread/INFO]: [SkyShots] film: on tourne en 640x360, 24 moments, horloge true
+[22:28:27] [Render thread/INFO]: [SkyShots] film: moment voyage a 0.0 s, sans lui, ecran aucun, camera null 
+[22:28:27] [Render thread/INFO]: [System] [CHAT] [ SkyTester :  SkyTester s'est fait téléporter en 0.500000, 160.000000, 0.500000]
+[22:28:27] [Render thread/INFO]: [System] [CHAT] [ SkyTester : Le temps a été fixé à 4000 ticks]
+[22:28:27] [Render thread/INFO]: [System] [CHAT] [ SkyTester : La règle de jeu doDaylightCycle est maintenant définie sur "false"]
+[22:28:27] [Render thread/INFO]: [System] [CHAT] [ SkyTester : La règle de jeu doMobSpawning est maintenant définie sur "false"]
+[22:28:41] [Render thread/INFO]: [SkyShots] film: moment arene a 0.0 s, sans lui, ecran aucun, camera null 
+[22:28:50] [Render thread/INFO]: [SkyShots] film: moment equipement a 0.0 s, khar_zuul.trone_dort 100 %, ecran aucun, camera null 
+[22:28:52] [Render thread/INFO]: [SkyShots] film: moment la statue a 0.0 s, khar_zuul.trone_dort 100 %, ecran aucun, camera null 
+[22:28:54] [Render thread/INFO]: [SkyShots] film: moment palier a 0.0 s, khar_zuul.trone_dort 100 %, ecran aucun, camera null 
+[22:28:54] [Render thread/INFO]: [System] [CHAT]  SkyTester a réalisé le progrès [Aventurier]
+[22:28:54] [Render thread/INFO]: [System] [CHAT]  SkyTester a atteint l'objectif [Expert]
+[22:28:54] [Render thread/INFO]: [System] [CHAT]  SkyTester a atteint l'objectif [Maître]
+[22:28:54] [Render thread/INFO]: [System] [CHAT]  SkyTester a accompli l'exploit légendaire [Légende]
+[22:28:56] [Render thread/INFO]: [SkyShots] film: moment demande 0 a 0.0 s, khar_zuul.trone_dort 100 %, ecran aucun, camera null 
+[22:28:57] [Render thread/INFO]: Behemoth Moon: creature model khar_zuul read (356 nodes, 354 meshes, 42 clips)
+[22:28:57] [Render thread/INFO]: Behemoth Moon: creature model khar_zuul_trone read (142 nodes, 141 meshes, 1 clips)
+[22:29:00] [Render thread/INFO]: [SkyShots] film: moment niveau 0 a 0.0 s, khar_zuul.trone_dort 100 %, ecran RevancheEcran, camera null 
+[22:29:03] [Render thread/INFO]: [SkyShots] film: moment oui 0 a 0.0 s, khar_zuul.trone_dort 100 %, ecran RevancheEcran, camera null 
+[22:29:03] [Server thread/INFO]: [SkyShots] film: 0.00 revanche normal, demandes 0
+[22:29:10] [Server thread/INFO]: [SkyShots] film: 0.00 revanche batie, 157940 blocs, 82 ticks
+[22:29:10] [Server thread/INFO]: [SkyShots] film: 0.00 revanche normal, dans la salle : 1
+[22:29:11] [Server thread/INFO]: [SkyShots] film: 0.00 il est la, vie 1 phase 1 pv 1775/1775 libre, 5 ticks
+[22:29:12] [Render thread/INFO]: [Behemoon] the Paliers menu (mode 2) was not opened over the arrival in behemothmoon:memoire
+[22:29:18] [Render thread/INFO]: [SkyShots] film: moment dedans 0 a 0.0 s, khar_zuul.trone_dort 100 %, ecran aucun, camera null 
+[22:29:18] [Render thread/INFO]: [SkyShots] banc: ecran apres 1 ticks : aucun
+[22:29:18] [Server thread/INFO]: [SkyShots] film: 0.00 dit revanche_couloir_1
+[22:29:18] [Server thread/INFO]: [SkyShots] film: 0.00 dit revanche_couloir_2
+[22:29:23] [Render thread/INFO]: [SkyShots] banc: ecran apres 60 ticks : aucun
+[22:29:26] [Server thread/INFO]: [SkyShots] film: 0.00 dit revanche_normal
+[22:29:27] [Render thread/INFO]: [SkyShots] banc: ecran apres 110 ticks : aucun
+[22:29:30] [Server thread/INFO]: [SkyShots] film: 0.00 il se leve
+[22:29:31] [Render thread/INFO]: [SkyShots] banc: ecran apres 160 ticks : ERREUR dev.behemothmoon.client.AudienceEcran
+[22:29:41] [Server thread/INFO]: [SkyShots] film: 0.00 combat
+[22:29:41] [Server thread/INFO]: [SkyShots] film: 0.00 musique 1
+[22:29:44] [Server thread/INFO]: [SkyShots] film: 0.00 attaque TRAITS
+[22:29:44] [Render thread/INFO]: Behemoth Moon: creature model khar_zuul_armes read (483 nodes, 482 meshes, 6 clips)
+[22:29:45] [Render thread/INFO]: [SkyShots] film: moment banc 0 a 0.0 s, khar_zuul.trois_traits 100 %, ecran aucun, camera null 
+[22:29:45] [Render thread/INFO]: [SkyShots] banc: menu des Paliers refuse : 1 fois
+[22:29:45] [Server thread/INFO]: [SkyShots] banc: == NORMAL NORMAL, vie 1 phase 1 pv 1775/1775 TRAITS, attaque 22.0 x 1.465, vie max 1775.0, monde NORMAL, armure 20
+[22:29:46] [Server thread/INFO]: [SkyShots] film: 0.00 attaque REPOUSSE
+[22:29:47] [Server thread/INFO]: [SkyShots] film: 0.00 touche REPOUSSE
+[22:29:49] [Server thread/INFO]: [SkyShots] banc: ok | REPOUSSE | vie 1 phase 1 | NORMAL | 1 coups | brut 14.2 | net 1.6 | recul 8.8 | attaque 22.0 x 1.465 | 14.2>1.6
+[22:29:49] [Render thread/INFO]: [SkyShots] film: moment sortir 0 a 0.0 s, khar_zuul.garde 100 %, ecran aucun, camera null 
+[22:29:49] [Server thread/INFO]: [SkyShots] film: 0.00 dit deuil
+[22:29:49] [Server thread/INFO]: [SkyShots] film: 0.00 revanche, retour : mort
+[22:29:49] [Server thread/INFO]: [SkyShots] film: 0.00 revanche finie : rentre
+[22:30:04] [Server thread/INFO]: [SkyShots] banc: rendu : minecraft:overworld, vie 20.0, epee 1 netherite_sword
+[22:30:08] [Render thread/INFO]: [SkyShots] film: moment demande 1 a 0.0 s, khar_zuul.trone_dort 100 %, ecran aucun, camera null 
+[22:30:12] [Render thread/INFO]: [SkyShots] film: moment niveau 1 a 0.0 s, khar_zuul.trone_dort 100 %, ecran RevancheEcran, camera null 
+[22:30:15] [Render thread/INFO]: [SkyShots] film: moment oui 1 a 0.0 s, khar_zuul.trone_dort 100 %, ecran RevancheEcran, camera null 
+[22:30:15] [Server thread/INFO]: [SkyShots] film: 0.00 revanche difficile, demandes 0
+[22:30:17] [Server thread/INFO]: [SkyShots] film: 0.00 revanche batie, 267 blocs, 13 ticks
+[22:30:19] [Server thread/INFO]: [SkyShots] film: 0.00 revanche difficile, dans la salle : 1
+[22:30:20] [Server thread/INFO]: [SkyShots] film: 0.00 il est la, vie 1 phase 1 pv 1775/1775 libre, 5 ticks
+[22:30:29] [Render thread/INFO]: [SkyShots] film: moment dedans 1 a 0.0 s, khar_zuul.trone_dort 100 %, ecran aucun, camera null 
+[22:30:29] [Render thread/INFO]: [SkyShots] banc: ecran apres 1 ticks : aucun
+[22:30:29] [Server thread/INFO]: [SkyShots] film: 0.00 dit revanche_couloir_1
+[22:30:29] [Server thread/INFO]: [SkyShots] film: 0.00 dit revanche_couloir_2
+[22:30:32] [Render thread/INFO]: [SkyShots] banc: ecran apres 60 ticks : aucun
+[22:30:35] [Server thread/INFO]: [SkyShots] film: 0.00 dit revanche_difficile
+[22:30:36] [Render thread/INFO]: [SkyShots] banc: ecran apres 110 ticks : aucun
+[22:30:39] [Server thread/INFO]: [SkyShots] film: 0.00 il se leve
+[22:30:39] [Render thread/INFO]: [SkyShots] banc: ecran apres 160 ticks : ERREUR dev.behemothmoon.client.AudienceEcran
+[22:30:49] [Server thread/INFO]: [SkyShots] film: 0.00 combat
+[22:30:49] [Server thread/INFO]: [SkyShots] film: 0.00 musique 1
+[22:30:52] [Server thread/INFO]: [SkyShots] film: 0.00 attaque TRAITS
+[22:30:53] [Render thread/INFO]: [SkyShots] film: moment banc 1 a 0.0 s, khar_zuul.trois_traits 100 %, ecran aucun, camera null 
+[22:30:53] [Render thread/INFO]: [SkyShots] banc: menu des Paliers refuse : 1 fois
+[22:30:53] [Server thread/INFO]: [SkyShots] banc: == DIFFICILE DIFFICILE, vie 1 phase 1 pv 1775/1775 TRAITS, attaque 22.0 x 1.465, vie max 1775.0, monde NORMAL, armure 20
+[22:30:53] [Server thread/INFO]: [SkyShots] film: 0.00 attaque REPOUSSE
+[22:30:54] [Server thread/INFO]: [SkyShots] film: 0.00 touche REPOUSSE
+[22:30:56] [Server thread/INFO]: [SkyShots] banc: ok | REPOUSSE | vie 1 phase 1 | DIFFICILE | 1 coups | brut 19.1 | net 2.4 | recul 8.8 | attaque 22.0 x 1.465 | 19.1>2.4
+[22:30:56] [Render thread/INFO]: [SkyShots] film: moment sortir 1 a 0.0 s, khar_zuul.garde 100 %, ecran aucun, camera null 
+[22:30:56] [Server thread/INFO]: [SkyShots] film: 0.00 dit deuil
+[22:30:56] [Server thread/INFO]: [SkyShots] film: 0.00 revanche, retour : mort
+[22:30:56] [Server thread/INFO]: [SkyShots] film: 0.00 revanche finie : rentre
+[22:31:12] [Server thread/INFO]: [SkyShots] banc: rendu : minecraft:overworld, vie 20.0, epee 1 netherite_sword
+[22:31:15] [Render thread/INFO]: [SkyShots] film: moment demande 2 a 0.0 s, khar_zuul.trone_dort 100 %, ecran aucun, camera null 
+[22:31:20] [Render thread/INFO]: [SkyShots] film: moment niveau 2 a 0.0 s, khar_zuul.trone_dort 100 %, ecran RevancheEcran, camera null 
+[22:31:23] [Render thread/INFO]: [SkyShots] film: moment oui 2 a 0.0 s, khar_zuul.trone_dort 100 %, ecran RevancheEcran, camera null 
+[22:31:23] [Server thread/INFO]: [SkyShots] film: 0.00 revanche cauchemar, demandes 0
+[22:31:25] [Server thread/INFO]: [SkyShots] film: 0.00 revanche batie, 267 blocs, 14 ticks
+[22:31:27] [Server thread/INFO]: [SkyShots] film: 0.00 revanche cauchemar, dans la salle : 1
+[22:31:28] [Server thread/INFO]: [SkyShots] film: 0.00 il est la, vie 1 phase 1 pv 1900/1900 libre, 5 ticks
+[22:31:34] [Render thread/INFO]: [SkyShots] film: moment dedans 2 a 0.0 s, khar_zuul.trone_dort 100 %, ecran aucun, camera null 
+[22:31:35] [Render thread/INFO]: [SkyShots] banc: ecran apres 1 ticks : aucun
+[22:31:35] [Server thread/INFO]: [SkyShots] film: 0.00 dit revanche_couloir_1
+[22:31:35] [Server thread/INFO]: [SkyShots] film: 0.00 dit revanche_couloir_2
+[22:31:38] [Render thread/INFO]: [SkyShots] banc: ecran apres 60 ticks : aucun
+[22:31:40] [Server thread/INFO]: [SkyShots] film: 0.00 dit revanche_cauchemar
+[22:31:41] [Render thread/INFO]: [SkyShots] banc: ecran apres 110 ticks : aucun
+[22:31:45] [Server thread/INFO]: [SkyShots] film: 0.00 il se leve
+[22:31:45] [Render thread/INFO]: [SkyShots] banc: ecran apres 160 ticks : ERREUR dev.behemothmoon.client.AudienceEcran
+[22:31:54] [Server thread/INFO]: [SkyShots] film: 0.00 combat
+[22:31:54] [Server thread/INFO]: [SkyShots] film: 0.00 musique 1
+[22:31:57] [Server thread/INFO]: [SkyShots] film: 0.00 attaque RAFALE
+[22:31:59] [Server thread/INFO]: [SkyShots] film: 0.00 touche RAFALE
+[22:31:59] [Render thread/INFO]: [SkyShots] film: moment banc 2 a 0.0 s, khar_zuul.rafale 100 %, ecran aucun, camera null 
+[22:31:59] [Render thread/INFO]: [SkyShots] banc: menu des Paliers refuse : 1 fois
+[22:31:59] [Server thread/INFO]: [SkyShots] banc: == CAUCHEMAR CAUCHEMAR, vie 1 phase 1 pv 1900/1900 RAFALE, attaque 22.0 x 1.540, vie max 1900.0, monde NORMAL, armure 20
+[22:31:59] [Server thread/INFO]: [SkyShots] film: 0.00 touche RAFALE
+[22:31:59] [Server thread/INFO]: [SkyShots] film: 0.00 attaque REPOUSSE
+[22:32:00] [Server thread/INFO]: [SkyShots] film: 0.00 touche REPOUSSE
+[22:32:02] [Server thread/INFO]: [SkyShots] banc: ok | REPOUSSE | vie 1 phase 1 | CAUCHEMAR | 1 coups | brut 26.8 | net 4.0 | recul 7.6 | attaque 22.0 x 1.540 | 26.8>4.0
+[22:32:02] [Render thread/INFO]: [SkyShots] film: moment sortir 2 a 0.0 s, khar_zuul.garde 100 %, ecran aucun, camera null 
+[22:32:02] [Server thread/INFO]: [SkyShots] film: 0.00 dit deuil
+[22:32:02] [Server thread/INFO]: [SkyShots] film: 0.00 revanche, retour : mort
+[22:32:02] [Server thread/INFO]: [SkyShots] film: 0.00 revanche finie : rentre
+[22:32:17] [Server thread/INFO]: [SkyShots] banc: rendu : minecraft:overworld, vie 20.0, epee 1 netherite_sword
+[22:32:20] [Render thread/INFO]: [SkyShots] film: moment fin a 0.0 s, khar_zuul.trone_dort 100 %, ecran aucun, camera null 
+[22:32:20] [Render thread/INFO]: [SkyShots] banc: == FINI
+[22:32:22] [Render thread/INFO]: [SkyShots] film: ecart le plus grand entre l'ecran et le serveur : 0.0 blocs
+[22:32:22] [Render thread/INFO]: [SkyShots] film: fini: 0 images
+[22:32:28] [Render thread/INFO]: [SkyShots] done
