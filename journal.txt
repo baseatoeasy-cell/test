@@ -1,0 +1,486 @@
+[22:26:47] [Render thread/ERROR]: Failed to verify authentication
+com.mojang.authlib.exceptions.InvalidCredentialsException: Status: 401
+	at com.mojang.authlib.exceptions.MinecraftClientHttpException.toAuthenticationException(MinecraftClientHttpException.java:56) ~[authlib-4.0.43.jar%2399!/:?]
+Caused by: com.mojang.authlib.exceptions.MinecraftClientHttpException: Status: 401
+[22:26:50] [Render thread/ERROR]: Error while loading the narrator
+com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
+Caused by: java.lang.UnsatisfiedLinkError: Unable to load library 'flite':
+	Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/mc/libraries/cpw/mods/securejarhandler/2.1.10/securejarhandler-2.1.10.jar:/home/runner/mc/libraries/org/ow2/asm/asm/9.7.1/asm-9.7.1.jar:/home/runner/mc/libraries/org/ow2/asm/asm-commons/9.7.1/asm-commons-9.7.1.jar:/home/runner/mc/libraries/org/ow2/asm/asm-tree/9.7.1/asm-tree-9.7.1.jar:/home/runner/mc/libraries/org/ow2/asm/asm-util/9.7.1/asm-util-9.7.1.jar:/home/runner/mc/libraries/org/ow2/asm/asm-analysis/9.7.1/asm-analysis-9.7.1.jar:/home/runner/mc/libraries/net/minecraftforge/accesstransformers/8.0.4/accesstransformers-8.0.4.jar:/home/runner/mc/libraries/org/antlr/antlr4-runtime/4.9.1/antlr4-runtime-4.9.1.jar:/home/runner/mc/libraries/net/minecraftforge/eventbus/6.0.5/eventbus-6.0.5.jar:/home/runner/mc/libraries/net/minecraftforge/forgespi/7.0.1/forgespi-7.0.1.jar:/home/runner/mc/libraries/net/minecraftforge/coremods/5.2.4/coremods-5.2.4.jar:/home/runner/mc/libraries/cpw/mods/modlauncher/10.0.9/modlauncher-10.0.9.jar:/home/runner/mc/libraries/net/minecraftforge/unsafe/0.2.0/unsafe-0.2.0.jar:/home/runner/mc/libraries/net/minecraftforge/mergetool/1.1.5/mergetool-1.1.5-api.jar:/home/runner/mc/libraries/com/electronwill/night-config/core/3.6.4/core-3.6.4.jar:/home/runner/mc/libraries/com/electronwill/night-config/toml/3.6.4/toml-3.6.4.jar:/home/runner/mc/libraries/org/apache/maven/maven-artifact/3.8.5/maven-artifact-3.8.5.jar:/home/runner/mc/libraries/net/jodah/typetools/0.6.3/typetools-0.6.3.jar:/home/runner/mc/libraries/net/minecrell/terminalconsoleappender/1.2.0/terminalconsoleappender-1.2.0.jar:/home/runner/mc/libraries/org/jline/jline-reader/3.12.1/jline-reader-3.12.1.jar:/home/runner/mc/libraries/org/jline/jline-terminal/3.12.1/jline-terminal-3.12.1.jar:/home/runner/mc/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar:/home/runner/mc/libraries/org/openjdk/nashorn/nashorn-core/15.4/nashorn-core-15.4.jar:/home/runner/mc/libraries/net/minecraftforge/JarJarSelector/0.3.19/JarJarSelector-0.3.19.jar:/home/runner/mc/libraries/net/minecraftforge/JarJarMetadata/0.3.19/JarJarMetadata-0.3.19.jar:/home/runner/mc/libraries/cpw/mods/bootstraplauncher/1.1.2/bootstraplauncher-1.1.2.jar:/home/runner/mc/libraries/net/minecraftforge/JarJarFileSystems/0.3.19/JarJarFileSystems-0.3.19.jar:/home/runner/mc/libraries/net/minecraftforge/fmlloader/1.20.1-47.4.0/fmlloader-1.20.1-47.4.0.jar:/home/runner/mc/libraries/net/minecraftforge/fmlearlydisplay/1.20.1-47.4.0/fmlearlydisplay-1.20.1-47.4.0.jar:/home/runner/mc/libraries/com/github/oshi/oshi-core/6.2.2/oshi-core-6.2.2.jar:/home/runner/mc/libraries/com/google/code/gson/gson/2.10/gson-2.10.jar:/home/runner/mc/libraries/com/google/guava/failureaccess/1.0.1/failureaccess-1.0.1.jar:/home/runner/mc/libraries/com/google/guava/guava/31.1-jre/guava-31.1-jre.jar:/home/runner/mc/libraries/com/ibm/icu/icu4j/71.1/icu4j-71.1.jar:/home/runner/mc/libraries/com/mojang/authlib/4.0.43/authlib-4.0.43.jar:/home/runner/mc/libraries/com/mojang/blocklist/1.0.10/blocklist-1.0.10.jar:/home/runner/mc/libraries/com/mojang/brigadier/1.1.8/brigadier-1.1.8.jar:/home/runner/mc/libraries/com/mojang/datafixerupper/6.0.8/datafixerupper-6.0.8.jar:/home/runner/mc/libraries/com/mojang/logging/1.1.1/logging-1.1.1.jar:/home/runner/mc/libraries/com/mojang/patchy/2.2.10/patchy-2.2.10.jar:/home/runner/mc/libraries/com/mojang/text2speech/1.17.9/text2speech-1.17.9.jar:/home/runner/mc/libraries/commons-codec/commons-codec/1.15/commons-codec-1.15.jar:/home/runner/mc/libraries/commons-io/commons-io/2.11.0/commons-io-2.11.0.jar:/home/runner/mc/libraries/commons-logging/commons-logging/1.2/commons-logging-1.2.jar:/home/runner/mc/libraries/io/netty/netty-buffer/4.1.82.Final/netty-buffer-4.1.82.Final.jar:/home/runner/mc/libraries/io/netty/netty-codec/4.1.82.Final/netty-codec-4.1.82.Final.jar:/home/runner/mc/libraries/io/netty/netty-common/4.1.82.Final/netty-common-4.1.82.Final.jar:/home/runner/mc/libraries/io/netty/netty-handler/4.1.82.Final/netty-handler-4.1.82.Final.jar:/home/runner/mc/libraries/io/netty/netty-resolver/4.1.82.Final/netty-resolver-4.1.82.Final.jar:/home/runner/mc/libraries/io/netty/netty-transport-classes-epoll/4.1.82.Final/netty-transport-classes-epoll-4.1.82.Final.jar:/home/runner/mc/libraries/io/netty/netty-transport-native-epoll/4.1.82.Final/netty-transport-native-epoll-4.1.82.Final-linux-aarch_64.jar:/home/runner/mc/libraries/io/netty/netty-transport-native-epoll/4.1.82.Final/netty-transport-native-epoll-4.1.82.Final-linux-x86_64.jar:/home/runner/mc/libraries/io/netty/netty-transport-native-unix-common/4.1.82.Final/netty-transport-native-unix-common-4.1.82.Final.jar:/home/runner/mc/libraries/io/netty/netty-transport/4.1.82.Final/netty-transport-4.1.82.Final.jar:/home/runner/mc/libraries/it/unimi/dsi/fastutil/8.5.9/fastutil-8.5.9.jar:/home/runner/mc/libraries/net/java/dev/jna/jna-platform/5.12.1/jna-platform-5.12.1.jar:/home/runner/mc/libraries/net/java/dev/jna/jna/5.12.1/jna-5.12.1.jar:/home/runner/mc/libraries/net/sf/jopt-simple/jopt-simple/5.0.4/jopt-simple-5.0.4.jar:/home/runner/mc/libraries/org/apache/commons/commons-compress/1.21/commons-compress-1.21.jar:/home/runner/mc/libraries/org/apache/commons/commons-lang3/3.12.0/commons-lang3-3.12.0.jar:/home/runner/mc/libraries/org/apache/httpcomponents/httpclient/4.5.13/httpclient-4.5.13.jar:/home/runner/mc/libraries/org/apache/httpcomponents/httpcore/4.4.15/httpcore-4.4.15.jar:/home/runner/mc/libraries/org/apache/logging/log4j/log4j-api/2.19.0/log4j-api-2.19.0.jar:/home/runner/mc/libraries/org/apache/logging/log4j/log4j-core/2.19.0/log4j-core-2.19.0.jar:/home/runner/mc/libraries/org/apache/logging/log4j/log4j-slf4j2-impl/2.19.0/log4j-slf4j2-impl-2.19.0.jar:/home/runner/mc/libraries/org/joml/joml/1.10.5/joml-1.10.5.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-glfw/3.3.1/lwjgl-glfw-3.3.1.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-glfw/3.3.1/lwjgl-glfw-3.3.1-natives-linux.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-jemalloc/3.3.1/lwjgl-jemalloc-3.3.1.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-jemalloc/3.3.1/lwjgl-jemalloc-3.3.1-natives-linux.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-openal/3.3.1/lwjgl-openal-3.3.1.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-openal/3.3.1/lwjgl-openal-3.3.1-natives-linux.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-opengl/3.3.1/lwjgl-opengl-3.3.1.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-opengl/3.3.1/lwjgl-opengl-3.3.1-natives-linux.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-stb/3.3.1/lwjgl-stb-3.3.1.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-stb/3.3.1/lwjgl-stb-3.3.1-natives-linux.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-tinyfd/3.3.1/lwjgl-tinyfd-3.3.1.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-tinyfd/3.3.1/lwjgl-tinyfd-3.3.1-natives-linux.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl/3.3.1/lwjgl-3.3.1.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl/3.3.1/lwjgl-3.3.1-natives-linux.jar:/home/runner/mc/libraries/org/slf4j/slf4j-api/2.0.1/slf4j-api-2.0.1.jar:/home/runner/mc/versions/forge-1.20.1-47.4.0/forge-1.20.1-47.4.0.jar)
+[22:26:50] [modloading-worker-0/WARN]: Configuration file /home/runner/game/config/behemothmoon-common.toml is not correct. Correcting
+[22:26:50] [modloading-worker-0/WARN]: Incorrect key behemoth_moon was corrected from null to its default, SimpleCommentedConfig:{}. 
+[22:26:50] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.frequency was corrected from null to its default, SimpleCommentedConfig:{}. 
+[22:26:50] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.frequency.chance was corrected from null to its default, 0.06. 
+[22:26:50] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.frequency.min_nights_between was corrected from null to its default, 12. 
+[22:26:50] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.frequency.valid_moon_phases was corrected from null to its default, [0, 1, 2, 3, 4, 5, 6, 7]. 
+[22:26:50] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.frequency.block_sleeping was corrected from null to its default, true. 
+[22:26:50] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns was corrected from null to its default, SimpleCommentedConfig:{}. 
+[22:26:50] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.ground_mobs was corrected from null to its default, [mutantmonsters:mutant_zombie, 12, 1, 1, mutantmonsters:mutant_skeleton, 12, 1, 1, mutantmonsters:mutant_creeper, 9, 1, 1, mutantmonsters:mutant_enderman, 7, 1, 1, born_in_chaos_v1:nightmare_stalker, 9, 1, 1, born_in_chaos_v1:lifestealer, 9, 1, 1, born_in_chaos_v1:scarlet_persecutor, 9, 1, 1, born_in_chaos_v1:skeleton_thrasher, 10, 1, 2, born_in_chaos_v1:zombie_bruiser, 10, 1, 2, mowziesmobs:umvuthana_raptor, 5, 1, 1, mowziesmobs:frostmaw, 2, 1, 1]. 
+[22:26:50] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.flying_mobs was corrected from null to its default, [iceandfire:stymphalian_bird, 6, 1, 2, saintsdragons:latcher, 8, 1, 2, saintsdragons:whettled, 8, 1, 2, mowziesmobs:naga, 6, 1, 1, alexscaves:vesper, 6, 1, 2, aether:zephyr, 5, 1, 1, twilightforest:wraith, 5, 1, 2, twilightforest:carminite_ghastguard, 3, 1, 1, minecraft:phantom, 6, 2, 3, minecraft:blaze, 4, 1, 2]. 
+[22:26:50] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.sea_mobs was corrected from null to its default, [cataclysm:deepling_brute, 10, 1, 2, cataclysm:deepling_angler, 8, 1, 2, cataclysm:deepling_warlock, 5, 1, 1, cataclysm:deepling_priest, 5, 1, 1, cataclysm:lionfish, 6, 1, 3, cataclysm:coralssus, 2, 1, 1, upgrade_aquatic:great_thrasher, 5, 1, 1, upgrade_aquatic:thrasher, 9, 1, 2, alexscaves:deep_one_knight, 7, 1, 2, alexscaves:deep_one_mage, 4, 1, 1, alexscaves:deep_one, 6, 1, 2, aquamirae:maw, 7, 1, 2, aquamirae:anglerfish, 7, 1, 2, aquamirae:eel, 4, 1, 1, undergarden:gwib, 5, 1, 2, deeperdarker:angler_fish, 4, 1, 2, minecraft:drowned, 5, 2, 3, minecraft:guardian, 4, 1, 2, iceandfire:siren, 3, 1, 1, iceandfire:sea_serpent, 2, 1, 1]. 
+[22:26:50] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.cave_mobs was corrected from null to its default, [alexscaves:vallumraptor, 5, 2, 3, alexscaves:tremorsaurus, 3, 1, 1, alexscaves:underzealot, 5, 1, 2, alexscaves:watcher, 3, 1, 1, alexscaves:corrodent, 5, 1, 2, alexscaves:magnetron, 3, 1, 1, alexscaves:teletor, 3, 1, 1, alexscaves:boundroid, 2, 1, 1, alexscaves:brainiac, 3, 1, 1, alexscaves:caniac, 3, 1, 2, alexscaves:licowitch, 2, 1, 1, alexscaves:forsaken, 1, 1, 1, deeperdarker:shattered, 5, 1, 2, deeperdarker:sculk_centipede, 4, 1, 2, deeperdarker:sludge, 3, 1, 1, deeperdarker:stalker, 2, 1, 1, undergarden:rotling, 4, 2, 3, undergarden:rotwalker, 5, 1, 2, undergarden:rotbeast, 2, 1, 1, undergarden:nargoyle, 3, 1, 1, undergarden:muncher, 3, 1, 2, undergarden:sploogie, 3, 1, 2, undergarden:forgotten, 4, 1, 2, twilightforest:troll, 4, 1, 2, twilightforest:minotaur, 4, 1, 2, twilightforest:king_spider, 3, 1, 1, twilightforest:fire_beetle, 3, 1, 2, twilightforest:pinch_beetle, 3, 1, 2, twilightforest:redcap, 3, 2, 3, twilightforest:blockchain_goblin, 3, 1, 1, twilightforest:lower_goblin_knight, 2, 1, 1, iceandfire:myrmex_soldier, 3, 1, 2, iceandfire:myrmex_sentinel, 2, 1, 1, iceandfire:dread_ghoul, 4, 1, 2, iceandfire:dread_thrall, 4, 2, 3, iceandfire:dread_knight, 2, 1, 1, iceandfire:dread_scuttler, 2, 1, 1, cataclysm:amethyst_crab, 2, 1, 1, cataclysm:koboleton, 4, 1, 2]. 
+[22:26:50] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.burrower_weight was corrected from null to its default, 10. 
+[22:26:50] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.deep_burrower_weight was corrected from null to its default, 4. 
+[22:26:50] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.deep_burrower_digs was corrected from null to its default, true. 
+[22:26:50] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.endgels_enabled was corrected from null to its default, true. 
+[22:26:50] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.endgels_min was corrected from null to its default, 1. 
+[22:26:50] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.endgels_max was corrected from null to its default, 2. 
+[22:26:50] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.deep_burrower_natural_spawns was corrected from null to its default, true. 
+[22:26:50] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.deep_burrower_max_y was corrected from null to its default, 0. 
+[22:26:50] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.deep_burrower_natural_chance was corrected from null to its default, 1.0. 
+[22:26:50] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.deep_burrower_biome_blacklist was corrected from null to its default, [alexscaves:*, minecraft:deep_dark, biomesoplenty:glowing_grotto, biomesoplenty:spider_nest, regions_unexplored:ancient_delta, regions_unexplored:bioshroom_caves, regions_unexplored:prismachasm, regions_unexplored:redstone_caves, deeperdarker:*, undergarden:*]. 
+[22:26:50] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.wave_ravagers was corrected from null to its default, 1. 
+[22:26:50] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.wave_stalkers was corrected from null to its default, 4. 
+[22:26:50] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.max_mobs_per_player was corrected from null to its default, 10. 
+[22:26:50] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.flying_share was corrected from null to its default, 0.25. 
+[22:26:50] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.spawn_interval_seconds was corrected from null to its default, 4. 
+[22:26:50] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.spawn_distance_min was corrected from null to its default, 24. 
+[22:26:50] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.spawn_distance_max was corrected from null to its default, 48. 
+[22:26:50] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.xp_multiplier was corrected from null to its default, 2.0. 
+[22:26:50] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.despawn_when_moon_ends was corrected from null to its default, true. 
+[22:26:50] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.waves_enabled was corrected from null to its default, true. 
+[22:26:50] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.wave_count was corrected from null to its default, 5. 
+[22:26:50] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.wave_seconds was corrected from null to its default, 120. 
+[22:26:50] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.wave_stat_bonus was corrected from null to its default, 0.15. 
+[22:26:50] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.wave_spawn_boost was corrected from null to its default, 0.5. 
+[22:26:50] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.wave_interval_cut was corrected from null to its default, 0.15. 
+[22:26:50] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.hunt_range was corrected from null to its default, 64.0. 
+[22:26:50] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.clear_skies was corrected from null to its default, true. 
+[22:26:50] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.messages was corrected from null to its default, SimpleCommentedConfig:{}. 
+[22:26:50] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.messages.name was corrected from null to its default, Behemoth Moon. 
+[22:26:50] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.messages.rise_message was corrected from null to its default, The Heavy Hitters Are Out.... 
+[22:26:50] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.messages.set_message was corrected from null to its default, The Behemoth Moon fades. The heavy hitters retreat into the dark.. 
+[22:26:50] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.messages.color was corrected from null to its default, c2185b. 
+[22:26:50] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.visuals_and_sounds was corrected from null to its default, SimpleCommentedConfig:{}. 
+[22:26:50] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.visuals_and_sounds.heritage_auras was corrected from null to its default, true. 
+[22:26:50] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.visuals_and_sounds.moon_color was corrected from null to its default, d81b72. 
+[22:26:50] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.visuals_and_sounds.sky_light_color was corrected from null to its default, 7a1060. 
+[22:26:50] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.visuals_and_sounds.moon_size was corrected from null to its default, 34.0. 
+[22:26:50] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.visuals_and_sounds.custom_moon_texture was corrected from null to its default, true. 
+[22:26:50] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.visuals_and_sounds.rise_sound was corrected from null to its default, true. 
+[22:26:50] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.visuals_and_sounds.rise_sound_volume was corrected from null to its default, 1.0. 
+[22:26:50] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.visuals_and_sounds.ambient_music was corrected from null to its default, true. 
+[22:26:50] [modloading-worker-0/WARN]: Incorrect key moon_cycle.moon_weights was corrected from null to its default, [behemothmoon:behemoth_moon, 21, enhancedcelestials:super_blood_moon, 15, enhancedcelestials:super_blue_moon, 15, enhancedcelestials:super_harvest_moon, 15, enhancedcelestials:super_moon, 15, enhancedcelestials:blood_moon, 40, enhancedcelestials:blue_moon, 40, enhancedcelestials:harvest_moon, 40, behemothmoon:ordinary_night, 99]. 
+[22:26:51] [modloading-worker-0/WARN]: Incorrect key happy_day.start_message was corrected from null to its default, ☀ A Happy Day dawns! The survivors of the Behemoth Moon are blessed.. 
+[22:26:51] [modloading-worker-0/WARN]: Incorrect key happy_day.moon_merchant.offers was corrected from null to its default, [behemothmoon:behemoth_shard, 3, minecraft:emerald, 8, 10, behemothmoon:behemoth_ingot, 1, minecraft:emerald_block, 3, 3, behemothmoon:behemoth_block, 8, minecraft:emerald, 10, 4, behemothmoon:blank_lunar_seal, 2, behemothmoon:behemoth_shard, 4, 4, behemothmoon:seal_super_moon, 1, behemothmoon:behemoth_shard, 8, 2, behemothmoon:seal_harvest_moon, 1, behemothmoon:behemoth_shard, 8, 2, behemothmoon:seal_blue_moon, 1, behemothmoon:behemoth_shard, 8, 2, behemothmoon:seal_blood_moon, 1, behemothmoon:behemoth_shard, 8, 2, behemothmoon:seal_super_harvest_moon, 1, behemothmoon:behemoth_shard, 14, 1, behemothmoon:seal_super_blue_moon, 1, behemothmoon:behemoth_shard, 14, 1, behemothmoon:seal_super_blood_moon, 1, behemothmoon:behemoth_shard, 14, 1, behemothmoon:seal_behemoth_moon, 1, behemothmoon:behemoth_shard, 24, 1]. 
+[22:26:51] [Worker-Main-2/WARN]: Texture behemothmoon:item/encensoir_frondes with size 24x24 limits mip level from 4 to 3
+[22:26:55] [Render thread/INFO]: Sound engine started
+[22:26:56] [Render thread/WARN]: Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
+[22:26:56] [Render thread/INFO]: [SkyShots] creating the test world
+[22:26:56] [Realms Notification Availability checker #1/INFO]: Could not authorize you against Realms server: javax.ws.rs.BadRequestException: Invalid session
+[22:26:56] [Worker-Main-3/ERROR]: GET request failed. Response Code: 301
+[22:26:56] [Render thread/WARN]: Creating a MAX function between two non-overlapping inputs: HolderHolder[function=Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/factor]=Marker[type=FlatCache, wrapped=HolderHolder[function=Direct{Marker[type=Cache2D, wrapped=HolderHolder[function=Direct{Ap2[type=ADD, argument1=HolderHolder[function=Direct{Constant[value=10.0]}], argument2=HolderHolder[function=Direct{Ap2[type=MUL, argument1=HolderHolder[function=Direct{INSTANCE}], argument2=HolderHolder[function=Direct{Ap2[type=ADD, argument1=HolderHolder[function=Direct{Constant[value=-10.0]}], argument2=HolderHolder[function=Direct{Spline[spline=Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/continents]=Marker[type=FlatCache, wrapped=HolderHolder[function=Direct{Spline[spline=Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/temperature]=null}], locations=[F@ca90087, values=[Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_continents]=null}], locations=[F@59a49dbc, values=[Constant[value=-0.32], Constant[value=0.78]], derivatives=[F@6dde03ce, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_continents]=null}], locations=[F@2b0df4ba, values=[Constant[value=-0.62], Constant[value=-0.35], Constant[value=-0.12], Constant[value=0.12], Constant[value=0.45]], derivatives=[F@6f647464, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_continents]=null}], locations=[F@12504d49, values=[Constant[value=-0.62], Constant[value=-0.35], Constant[value=-0.12], Constant[value=0.12], Constant[value=0.45]], derivatives=[F@f8dfcbe, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_continents]=null}], locations=[F@4be171d1, values=[Constant[value=-0.71], Constant[value=1.05]], derivatives=[F@76afb9d, minValue=-Infinity, maxValue=Infinity]], derivatives=[F@17c0d43c, minValue=-Infinity, maxValue=Infinity]]}]]}], locations=[F@77c8b276, values=[Constant[value=3.95], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/erosion]=Marker[type=FlatCache, wrapped=HolderHolder[function=Direct{Spline[spline=Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/temperature]=null}], locations=[F@37672aa7, values=[Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@670199c5, values=[Constant[value=-0.07], Constant[value=0.43]], derivatives=[F@7671c02d, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@44189797, values=[Constant[value=-0.88], Constant[value=-0.12]], derivatives=[F@4aa4bfa1, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@2100d881, values=[Constant[value=-0.88], Constant[value=-0.12]], derivatives=[F@59881424, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@59ac94ad, values=[Constant[value=-1.05], Constant[value=-0.05]], derivatives=[F@361a618e, minValue=-Infinity, maxValue=Infinity]], derivatives=[F@1179731c, minValue=-Infinity, maxValue=Infinity]]}]]}], locations=[F@8497c23, values=[Multipoint[coordinate=weirdness, locations=[F@35fd987b, values=[Constant[value=6.3], Constant[value=6.25]], derivatives=[F@500e995b, minValue=6.25, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@ab5f1d5, values=[Constant[value=6.3], Constant[value=2.67]], derivatives=[F@49de2cc4, minValue=2.67, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@10395bc4, values=[Constant[value=6.3], Constant[value=6.25]], derivatives=[F@3459ccd9, minValue=6.25, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@1147a8de, values=[Constant[value=6.3], Constant[value=6.25]], derivatives=[F@29471e3e, minValue=6.25, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@73fa97a9, values=[Constant[value=2.67], Constant[value=6.3]], derivatives=[F@93fb20b, minValue=2.67, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@2512eaaa, values=[Constant[value=6.3], Constant[value=6.25]], derivatives=[F@3435b6d8, minValue=6.25, maxValue=6.3], Constant[value=6.25], Multipoint[coordinate=ridges, locations=[F@13553828, values=[Constant[value=6.25], Multipoint[coordinate=weirdness, locations=[F@670e6fa3, values=[Constant[value=6.25], Constant[value=0.625]], derivatives=[F@55fb9e52, minValue=0.625, maxValue=6.25]], derivatives=[F@4c617143, minValue=0.625, maxValue=6.25], Multipoint[coordinate=ridges, locations=[F@76cf849f, values=[Constant[value=6.25], Multipoint[coordinate=weirdness, locations=[F@62a89e92, values=[Constant[value=6.25], Constant[value=0.625]], derivatives=[F@6ba8859b, minValue=0.625, maxValue=6.25]], derivatives=[F@2c841ac4, minValue=0.625, maxValue=6.25], Constant[value=6.25]], derivatives=[F@26e588b7, minValue=0.625, maxValue=6.3], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/erosion]=Marker[type=FlatCache, wrapped=HolderHolder[function=Direct{Spline[spline=Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/temperature]=null}], locations=[F@37672aa7, values=[Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@670199c5, values=[Constant[value=-0.07], Constant[value=0.43]], derivatives=[F@7671c02d, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@44189797, values=[Constant[value=-0.88], Constant[value=-0.12]], derivatives=[F@4aa4bfa1, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@2100d881, values=[Constant[value=-0.88], Constant[value=-0.12]], derivatives=[F@59881424, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@59ac94ad, values=[Constant[value=-1.05], Constant[value=-0.05]], derivatives=[F@361a618e, minValue=-Infinity, maxValue=Infinity]], derivatives=[F@1179731c, minValue=-Infinity, maxValue=Infinity]]}]]}], locations=[F@1fcef7, values=[Multipoint[coordinate=weirdness, locations=[F@2f341732, values=[Constant[value=6.3], Constant[value=5.47]], derivatives=[F@236a6a2a, minValue=5.47, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@2940eec0, values=[Constant[value=6.3], Constant[value=2.67]], derivatives=[F@57d6f569, minValue=2.67, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@5854e526, values=[Constant[value=6.3], Constant[value=5.47]], derivatives=[F@289fff3c, minValue=5.47, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@6872201, values=[Constant[value=6.3], Constant[value=5.47]], derivatives=[F@669ae205, minValue=5.47, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@19984625, values=[Constant[value=2.67], Constant[value=6.3]], derivatives=[F@4e293c35, minValue=2.67, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@718198db, values=[Constant[value=6.3], Constant[value=5.47]], derivatives=[F@40bac624, minValue=5.47, maxValue=6.3], Constant[value=5.47], Multipoint[coordinate=ridges, locations=[F@1bc80978, values=[Constant[value=5.47], Multipoint[coordinate=weirdness, locations=[F@1c8746a0, values=[Constant[value=5.47], Constant[value=0.625]], derivatives=[F@613d42ab, minValue=0.625, maxValue=5.47]], derivatives=[F@7720334e, minValue=0.625, maxValue=5.47], Multipoint[coordinate=ridges, locations=[F@2c78771b, values=[Constant[value=5.47], Multipoint[coordinate=weirdness, locations=[F@aec9672, values=[Constant[value=5.47], Constant[value=0.625]], derivatives=[F@1cfb59e, minValue=0.625, maxValue=5.47]], derivatives=[F@77035caa, minValue=0.625, maxValue=5.47], Constant[value=5.47]], derivatives=[F@18ac2dfe, minValue=0.625, maxValue=6.3], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/erosion]=Marker[type=FlatCache, wrapped=HolderHolder[function=Direct{Spline[spline=Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/temperature]=null}], locations=[F@37672aa7, values=[Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@670199c5, values=[Constant[value=-0.07], Constant[value=0.43]], derivatives=[F@7671c02d, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@44189797, values=[Constant[value=-0.88], Constant[value=-0.12]], derivatives=[F@4aa4bfa1, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@2100d881, values=[Constant[value=-0.88], Constant[value=-0.12]], derivatives=[F@59881424, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@59ac94ad, values=[Constant[value=-1.05], Constant[value=-0.05]], derivatives=[F@361a618e, minValue=-Infinity, maxValue=Infinity]], derivatives=[F@1179731c, minValue=-Infinity, maxValue=Infinity]]}]]}], locations=[F@761d679f, values=[Multipoint[coordinate=weirdness, locations=[F@a824f87, values=[Constant[value=6.3], Constant[value=5.08]], derivatives=[F@6789b471, minValue=5.08, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@1eb3a6a3, values=[Constant[value=6.3], Constant[value=2.67]], derivatives=[F@30f0b75, minValue=2.67, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@1b6982e4, values=[Constant[value=6.3], Constant[value=5.08]], derivatives=[F@316987c4, minValue=5.08, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@32eca9f4, values=[Constant[value=6.3], Constant[value=5.08]], derivatives=[F@49c3487f, minValue=5.08, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@1e6a8d01, values=[Constant[value=2.67], Constant[value=6.3]], derivatives=[F@63c07eaf, minValue=2.67, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@34b4c82a, values=[Constant[value=6.3], Constant[value=5.08]], derivatives=[F@67e7fe73, minValue=5.08, maxValue=6.3], Constant[value=5.08], Multipoint[coordinate=ridges, locations=[F@2daf650b, values=[Constant[value=5.08], Multipoint[coordinate=weirdness, locations=[F@4d7a4317, values=[Constant[value=5.08], Constant[value=0.625]], derivatives=[F@5f1d270a, minValue=0.625, maxValue=5.08]], derivatives=[F@7d14efc, minValue=0.625, maxValue=5.08], Multipoint[coordinate=ridges, locations=[F@5180f430, values=[Constant[value=5.08], Multipoint[coordinate=weirdness, locations=[F@4e7d77ec, values=[Constant[value=5.08], Constant[value=0.625]], derivatives=[F@786e2c5e, minValue=0.625, maxValue=5.08]], derivatives=[F@75452b01, minValue=0.625, maxValue=5.08], Constant[value=5.08]], derivatives=[F@23b260ed, minValue=0.625, maxValue=6.3], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/erosion]=Marker[type=FlatCache, wrapped=HolderHolder[function=Direct{Spline[spline=Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/temperature]=null}], locations=[F@37672aa7, values=[Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@670199c5, values=[Constant[value=-0.07], Constant[value=0.43]], derivatives=[F@7671c02d, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@44189797, values=[Constant[value=-0.88], Constant[value=-0.12]], derivatives=[F@4aa4bfa1, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@2100d881, values=[Constant[value=-0.88], Constant[value=-0.12]], derivatives=[F@59881424, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@59ac94ad, values=[Constant[value=-1.05], Constant[value=-0.05]], derivatives=[F@361a618e, minValue=-Infinity, maxValue=Infinity]], derivatives=[F@1179731c, minValue=-Infinity, maxValue=Infinity]]}]]}], locations=[F@6d5b160, values=[Multipoint[coordinate=weirdness, locations=[F@fd07138, values=[Constant[value=6.3], Constant[value=4.69]], derivatives=[F@53115ee0, minValue=4.69, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@6314e967, values=[Constant[value=6.3], Constant[value=2.67]], derivatives=[F@48611ad4, minValue=2.67, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@4434eb51, values=[Constant[value=6.3], Constant[value=4.69]], derivatives=[F@1d0b4b69, minValue=4.69, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@5910c67e, values=[Constant[value=6.3], Constant[value=4.69]], derivatives=[F@1967c032, minValue=4.69, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@7a6ade2c, values=[Constant[value=2.67], Constant[value=6.3]], derivatives=[F@3d7d920b, minValue=2.67, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@628190ec, values=[Constant[value=6.3], Constant[value=4.69]], derivatives=[F@4540aade, minValue=4.69, maxValue=6.3], Multipoint[coordinate=ridges, locations=[F@697797e4, values=[Multipoint[coordinate=weirdness, locations=[F@38cbbd0b, values=[Constant[value=6.3], Constant[value=4.69]], derivatives=[F@56a34c0e, minValue=4.69, maxValue=6.3], Constant[value=1.56]], derivatives=[F@16750a5e, minValue=1.56, maxValue=6.3], Multipoint[coordinate=ridges, locations=[F@436867c3, values=[Multipoint[coordinate=weirdness, locations=[F@262ea940, values=[Constant[value=6.3], Constant[value=4.69]], derivatives=[F@6aa152b7, minValue=4.69, maxValue=6.3], Constant[value=1.56]], derivatives=[F@54b88247, minValue=1.56, maxValue=6.3], Multipoint[coordinate=ridges, locations=[F@54eea16c, values=[Multipoint[coordinate=weirdness, locations=[F@7d96618, values=[Constant[value=6.3], Constant[value=4.69]], derivatives=[F@678db8be, minValue=4.69, maxValue=6.3], Constant[value=1.37]], derivatives=[F@77b7a4b2, minValue=1.37, maxValue=6.3], Multipoint[coordinate=ridges, locations=[F@56739ee9, values=[Multipoint[coordinate=weirdness, locations=[F@1a56cb99, values=[Constant[value=6.3], Constant[value=4.69]], derivatives=[F@1014c825, minValue=4.69, maxValue=6.3], Constant[value=1.37]], derivatives=[F@5acc6ca1, minValue=1.37, maxValue=6.3], Constant[value=4.69]], derivatives=[F@100235c7, minValue=1.37, maxValue=6.3]], derivatives=[F@3ca43e5d, minValue=0.625, maxValue=6.3]]}], minValue=-9.375, maxValue=-3.6999998092651367]}], minValue=-9.375, maxValue=-3.6999998092651367]}], minValue=0.625, maxValue=6.300000190734863]}]]}]]}] and HolderHolder[function=Direct{Constant[value=6.5]}]
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'mutantmonsters:mutant_zombie' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'mutantmonsters:mutant_skeleton' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'mutantmonsters:mutant_creeper' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'mutantmonsters:mutant_enderman' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'born_in_chaos_v1:nightmare_stalker' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'born_in_chaos_v1:lifestealer' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'born_in_chaos_v1:scarlet_persecutor' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'born_in_chaos_v1:skeleton_thrasher' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'born_in_chaos_v1:zombie_bruiser' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'mowziesmobs:umvuthana_raptor' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'mowziesmobs:frostmaw' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'iceandfire:stymphalian_bird' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'saintsdragons:latcher' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'saintsdragons:whettled' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'mowziesmobs:naga' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'alexscaves:vesper' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'aether:zephyr' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'twilightforest:wraith' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'twilightforest:carminite_ghastguard' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'cataclysm:deepling_brute' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'cataclysm:deepling_angler' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'cataclysm:deepling_warlock' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'cataclysm:deepling_priest' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'cataclysm:lionfish' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'cataclysm:coralssus' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'upgrade_aquatic:great_thrasher' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'upgrade_aquatic:thrasher' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'alexscaves:deep_one_knight' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'alexscaves:deep_one_mage' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'alexscaves:deep_one' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'aquamirae:maw' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'aquamirae:anglerfish' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'aquamirae:eel' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'undergarden:gwib' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'deeperdarker:angler_fish' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'iceandfire:siren' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'iceandfire:sea_serpent' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'alexscaves:vallumraptor' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'alexscaves:tremorsaurus' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'alexscaves:underzealot' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'alexscaves:watcher' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'alexscaves:corrodent' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'alexscaves:magnetron' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'alexscaves:teletor' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'alexscaves:boundroid' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'alexscaves:brainiac' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'alexscaves:caniac' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'alexscaves:licowitch' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'alexscaves:forsaken' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'deeperdarker:shattered' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'deeperdarker:sculk_centipede' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'deeperdarker:sludge' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'deeperdarker:stalker' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'undergarden:rotling' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'undergarden:rotwalker' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'undergarden:rotbeast' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'undergarden:nargoyle' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'undergarden:muncher' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'undergarden:sploogie' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'undergarden:forgotten' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'twilightforest:troll' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'twilightforest:minotaur' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'twilightforest:king_spider' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'twilightforest:fire_beetle' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'twilightforest:pinch_beetle' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'twilightforest:redcap' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'twilightforest:blockchain_goblin' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'twilightforest:lower_goblin_knight' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'iceandfire:myrmex_soldier' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'iceandfire:myrmex_sentinel' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'iceandfire:dread_ghoul' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'iceandfire:dread_thrall' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'iceandfire:dread_knight' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'iceandfire:dread_scuttler' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'cataclysm:amethyst_crab' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: mob 'cataclysm:koboleton' not found (mod not installed or wrong id) - skipped.
+[22:27:29] [Server thread/WARN]: Behemoth Moon: no mob at all with the namespace 'aether' (is the mod installed? is its id different?).
+[22:27:29] [Server thread/WARN]: Behemoth Moon: no mob at all with the namespace 'alexscaves' (is the mod installed? is its id different?).
+[22:27:29] [Server thread/WARN]: Behemoth Moon: no mob at all with the namespace 'aquamirae' (is the mod installed? is its id different?).
+[22:27:29] [Server thread/WARN]: Behemoth Moon: no mob at all with the namespace 'born_in_chaos_v1' (is the mod installed? is its id different?).
+[22:27:29] [Server thread/WARN]: Behemoth Moon: no mob at all with the namespace 'cataclysm' (is the mod installed? is its id different?).
+[22:27:29] [Server thread/WARN]: Behemoth Moon: no mob at all with the namespace 'deeperdarker' (is the mod installed? is its id different?).
+[22:27:29] [Server thread/WARN]: Behemoth Moon: no mob at all with the namespace 'iceandfire' (is the mod installed? is its id different?).
+[22:27:29] [Server thread/WARN]: Behemoth Moon: no mob at all with the namespace 'mowziesmobs' (is the mod installed? is its id different?).
+[22:27:29] [Server thread/WARN]: Behemoth Moon: no mob at all with the namespace 'mutantmonsters' (is the mod installed? is its id different?).
+[22:27:29] [Server thread/WARN]: Behemoth Moon: no mob at all with the namespace 'saintsdragons' (is the mod installed? is its id different?).
+[22:27:29] [Server thread/WARN]: Behemoth Moon: no mob at all with the namespace 'twilightforest' (is the mod installed? is its id different?).
+[22:27:29] [Server thread/WARN]: Behemoth Moon: no mob at all with the namespace 'undergarden' (is the mod installed? is its id different?).
+[22:27:29] [Server thread/WARN]: Behemoth Moon: no mob at all with the namespace 'upgrade_aquatic' (is the mod installed? is its id different?).
+[22:27:36] [Server thread/INFO]: [SkyShots] land vale: closest at 672, 100, 640, heart at 763, 100, 731 (reach 128)
+[22:27:38] [Server thread/INFO]: [SkyShots] land vale at 763, 78, 731, camera at y=86
+[22:27:39] [Server thread/INFO]: [SkyShots] land regolith: closest at 0, 100, 0, heart at 0, 100, 0 (reach 192)
+[22:28:13] [Server thread/INFO]: [SkyShots] land regolith at 0, 100, 0, camera at y=69
+[22:28:13] [Server thread/INFO]: [SkyShots] land wastes: closest at -832, 100, -768, heart at -923, 100, -859 (reach 128)
+[22:28:14] [Server thread/INFO]: [SkyShots] land wastes at -923, 102, -859, camera at y=114
+[22:28:14] [Server thread/INFO]: [SkyShots] land sea: closest at -896, 100, -672, heart at -1117, 100, -487 (reach 128)
+[22:28:15] [Server thread/INFO]: [SkyShots] land sea at -1117, 63, -487, camera at y=69
+[22:28:15] [Render thread/INFO]: [Behemoon] no shader loader (Iris API) found: the sky is drawn for the plain game
+[22:28:15] [Render thread/INFO]: [SkyShots] shaders in use: false, dome: color
+[22:28:15] [Render thread/INFO]: [SkyShots] kharzuul plan: 455 steps
+[22:28:15] [Render thread/INFO]: [System] [CHAT] The "Super Moon" rises... Slimes begin to spawn nearby.
+[22:28:17] [Render thread/INFO]: [SkyShots] teleported to -922 255 -878 ok=true
+[22:28:29] [Render thread/INFO]: [SkyShots] teleported to -922 252 -888 ok=true
+[22:28:33] [Render thread/INFO]: Behemoth Moon: creature model khar_zuul read (356 nodes, 354 meshes, 42 clips)
+[22:28:33] [Render thread/INFO]: Behemoth Moon: creature model khar_zuul_trone read (142 nodes, 141 meshes, 1 clips)
+[22:28:37] [Server thread/INFO]: [SkyShots] boussole: CONSUME {Monde:"behemothmoon:behemoon",Vers:-253437433720581L}
+[22:28:37] [Render thread/INFO]: [System] [CHAT] L'aiguille ne tremble plus. Quelque chose t'attend.
+[22:28:39] [Render thread/INFO]: [SkyShots] trone: roi (-922.5, 251.0, -858.5) assis true trone 1 clip khar_zuul.trone_dort, cap Cap[kind=10, to=BlockPos{x=-923, y=251, z=-859}, world=behemothmoon:behemoon]
+[22:28:40] [Render thread/INFO]: [SkyShots] shot plain_kz_trone_01_boussole.png  sky=2.597 ms/frame over 422 frames  fps=10  land=scarlet_wastes  dome=color
+[22:28:40] [Render thread/INFO]: [SkyShots] teleported to -930 251 -869 ok=true
+[22:28:42] [Render thread/INFO]: [SkyShots] shot plain_kz_trone_02_statue.png  sky=1.275 ms/frame over 19 frames  fps=8  land=scarlet_wastes  dome=color
+[22:28:42] [Render thread/INFO]: [SkyShots] teleported to -922 251 -866 ok=true
+[22:28:45] [Render thread/INFO]: [SkyShots] shot plain_kz_trone_03_il_s_eveille.png  sky=1.232 ms/frame over 48 frames  fps=15  land=scarlet_wastes  dome=color
+[22:28:48] [Render thread/INFO]: [SkyShots] shot plain_kz_trone_04_premiers_mots.png  sky=1.092 ms/frame over 54 frames  fps=17  land=scarlet_wastes  dome=color
+[22:28:49] [Render thread/INFO]: [SkyShots] trone: ouvre -> 2, ecran AudienceEcran, clip khar_zuul.trone_parle
+[22:28:50] [Render thread/INFO]: [SkyShots] trone: r_silence -> 0, ecran AudienceEcran, clip khar_zuul.trone_parle
+[22:28:53] [Render thread/INFO]: [SkyShots] shot plain_kz_trone_05_ce_qui_reste.png  sky=1.018 ms/frame over 94 frames  fps=19  land=scarlet_wastes  dome=color
+[22:28:54] [Render thread/INFO]: [SkyShots] trone: monde_1 -> 0, ecran AudienceEcran, clip khar_zuul.trone_geste
+[22:28:56] [Render thread/INFO]: [SkyShots] shot plain_kz_trone_06_son_frere.png  sky=0.959 ms/frame over 34 frames  fps=13  land=scarlet_wastes  dome=color
+[22:28:56] [Render thread/INFO]: [SkyShots] trone: monde_2 -> 1, ecran AudienceEcran, clip khar_zuul.trone_parle
+[22:28:58] [Render thread/INFO]: [SkyShots] trone: r_coeur -> 0, ecran AudienceEcran, clip khar_zuul.trone_parle
+[22:28:59] [Render thread/INFO]: [SkyShots] trone: offre_1 -> 0, ecran AudienceEcran, clip khar_zuul.trone_parle
+[22:29:01] [Render thread/INFO]: [SkyShots] trone: offre_2 -> 0, ecran AudienceEcran, clip khar_zuul.trone_parle
+[22:29:05] [Render thread/INFO]: [SkyShots] shot plain_kz_trone_07_menace.png  sky=1.003 ms/frame over 143 frames  fps=13  land=scarlet_wastes  dome=color
+[22:29:05] [Render thread/INFO]: [SkyShots] trone: menace_1 -> 0, ecran AudienceEcran, clip khar_zuul.trone_menace_tient
+[22:29:07] [Render thread/INFO]: [SkyShots] shot plain_kz_trone_08_dernier_choix.png  sky=0.979 ms/frame over 36 frames  fps=14  land=scarlet_wastes  dome=color
+[22:29:08] [Render thread/INFO]: [SkyShots] trone: menace_2 -> 0, ecran AudienceEcran, clip khar_zuul.trone_menace_tient
+[22:29:11] [Render thread/INFO]: [SkyShots] trone: debout -> 0, ecran AudienceEcran, clip khar_zuul.trone_menace_tient
+[22:29:12] [Render thread/INFO]: [SkyShots] closing a stray screen: dev.behemothmoon.client.AudienceEcran
+[22:29:13] [Render thread/INFO]: [SkyShots] trone: khar_zuul.trone_leve a 24 trone 1 en (-922.5, 251.0, -858.5)
+[22:29:13] [Render thread/INFO]: [SkyShots] shot plain_kz_trone_11_leve_24.png  sky=1.024 ms/frame over 78 frames  fps=15  land=scarlet_wastes  dome=color
+[22:29:13] [Render thread/INFO]: [SkyShots] trone: khar_zuul.trone_leve a 39 trone 1 en (-922.5, 251.0, -858.5)
+[22:29:13] [Render thread/INFO]: [SkyShots] shot plain_kz_trone_12_leve_38.png  sky=1.077 ms/frame over 13 frames  fps=15  land=scarlet_wastes  dome=color
+[22:29:14] [Render thread/INFO]: [SkyShots] trone: khar_zuul.trone_leve a 46 trone 1 en (-922.5, 251.0, -858.5)
+[22:29:14] [Render thread/INFO]: [SkyShots] shot plain_kz_trone_13_leve_43.png  sky=1.425 ms/frame over 4 frames  fps=16  land=scarlet_wastes  dome=color
+[22:29:17] [Render thread/INFO]: [SkyShots] trone: khar_zuul.trone_leve a 110 trone 1 en (-922.5, 251.0, -858.5005000000237)
+[22:29:17] [Render thread/INFO]: [SkyShots] shot plain_kz_trone_14_leve_110.png  sky=1.095 ms/frame over 56 frames  fps=19  land=scarlet_wastes  dome=color
+[22:29:20] [Render thread/INFO]: [SkyShots] trone: khar_zuul.trone_leve a 170 trone 1 en (-923.0860999822617, 251.0, -860.3223999738693)
+[22:29:20] [Render thread/INFO]: [SkyShots] shot plain_kz_trone_15_leve_170.png  sky=1.098 ms/frame over 55 frames  fps=19  land=scarlet_wastes  dome=color
+[22:29:23] [Render thread/INFO]: [SkyShots] trone: khar_zuul.trone_leve a 223 trone 1 en (-922.8115114569664, 251.0, -863.6198806762695)
+[22:29:23] [Render thread/INFO]: [SkyShots] shot plain_kz_trone_16_leve_222.png  sky=1.018 ms/frame over 49 frames  fps=19  land=scarlet_wastes  dome=color
+[22:29:24] [Render thread/INFO]: [SkyShots] trone: khar_zuul.trone_leve a 254 trone 2 en (-922.5507216788828, 251.0, -865.048104763031)
+[22:29:24] [Render thread/INFO]: [SkyShots] shot plain_kz_trone_17_leve_254.png  sky=1.085 ms/frame over 26 frames  fps=18  land=scarlet_wastes  dome=color
+[22:29:25] [Render thread/INFO]: [SkyShots] trone: khar_zuul.marche a 17 trone 2 en (-924.8487548828125, 251.0, -866.8404541015625)
+[22:29:25] [Render thread/INFO]: [SkyShots] shot plain_kz_trone_18_leve_268.png  sky=1.086 ms/frame over 18 frames  fps=16  land=scarlet_wastes  dome=color
+[22:29:29] [Render thread/INFO]: [SkyShots] trone: khar_zuul.poing_de_faille a 38 trone 0 en (-926.1055399087863, 251.0, -867.8206126801462)
+[22:29:29] [Render thread/INFO]: [SkyShots] shot plain_kz_trone_19_leve_300.png  sky=1.103 ms/frame over 41 frames  fps=7  land=scarlet_wastes  dome=color
+[22:29:39] [Render thread/INFO]: [SkyShots] teleported to -929 252 -870 ok=true
+[22:29:41] [Render thread/INFO]: [SkyShots] shot plain_kz_0_garde_150.png  sky=1.004 ms/frame over 100 frames  fps=8  land=scarlet_wastes  dome=color
+[22:29:42] [Render thread/INFO]: [SkyShots] teleported to -929 252 -870 ok=true
+[22:29:43] [Render thread/INFO]: [SkyShots] shot plain_kz_0_poing_de_faille_95.png  sky=0.681 ms/frame over 17 frames  fps=8  land=scarlet_wastes  dome=color
+[22:29:44] [Render thread/INFO]: [SkyShots] teleported to -929 252 -871 ok=true
+[22:29:45] [Render thread/INFO]: Behemoth Moon: creature model khar_zuul_armes read (483 nodes, 482 meshes, 6 clips)
+[22:29:45] [Render thread/INFO]: [SkyShots] shot plain_kz_0_ruee_80.png  sky=0.705 ms/frame over 16 frames  fps=8  land=scarlet_wastes  dome=color
+[22:29:46] [Render thread/INFO]: [SkyShots] teleported to -929 252 -870 ok=true
+[22:29:48] [Render thread/INFO]: [SkyShots] shot plain_kz_0_ruee_130.png  sky=0.662 ms/frame over 20 frames  fps=8  land=scarlet_wastes  dome=color
+[22:29:49] [Render thread/INFO]: [SkyShots] teleported to -929 252 -870 ok=true
+[22:29:51] [Render thread/INFO]: [SkyShots] shot plain_kz_0_rafale_140.png  sky=0.670 ms/frame over 20 frames  fps=8  land=scarlet_wastes  dome=color
+[22:29:51] [Render thread/INFO]: [SkyShots] teleported to -928 252 -869 ok=true
+[22:29:53] [Render thread/INFO]: [SkyShots] shot plain_kz_0_parade_50.png  sky=0.797 ms/frame over 13 frames  fps=7  land=scarlet_wastes  dome=color
+[22:29:53] [Render thread/INFO]: [SkyShots] teleported to -928 252 -869 ok=true
+[22:29:55] [Render thread/INFO]: [SkyShots] shot plain_kz_0_repousse_55.png  sky=0.611 ms/frame over 13 frames  fps=7  land=scarlet_wastes  dome=color
+[22:29:55] [Render thread/INFO]: [SkyShots] teleported to -929 252 -870 ok=true
+[22:29:57] [Render thread/INFO]: [SkyShots] shot plain_kz_0_boules_50.png  sky=0.749 ms/frame over 13 frames  fps=6  land=scarlet_wastes  dome=color
+[22:29:57] [Render thread/INFO]: [SkyShots] teleported to -929 252 -871 ok=true
+[22:29:59] [Render thread/INFO]: [SkyShots] shot plain_kz_0_eclairs_85.png  sky=0.738 ms/frame over 18 frames  fps=9  land=scarlet_wastes  dome=color
+[22:29:59] [Render thread/INFO]: [SkyShots] teleported to -930 252 -873 ok=true
+[22:30:00] [Render thread/INFO]: [SkyShots] shot plain_kz_0_bond_60.png  sky=0.684 ms/frame over 17 frames  fps=9  land=scarlet_wastes  dome=color
+[22:30:01] [Render thread/INFO]: [SkyShots] teleported to -929 252 -871 ok=true
+[22:30:04] [Render thread/INFO]: [SkyShots] shot plain_kz_0_eveil_1_200.png  sky=0.695 ms/frame over 29 frames  fps=9  land=scarlet_wastes  dome=color
+[22:30:04] [Render thread/INFO]: [SkyShots] teleported to -930 252 -872 ok=true
+[22:30:08] [Render thread/INFO]: [SkyShots] shot plain_kz_0_eveil_1_340.png  sky=0.716 ms/frame over 44 frames  fps=10  land=scarlet_wastes  dome=color
+[22:30:09] [Render thread/INFO]: [SkyShots] teleported to -930 252 -874 ok=true
+[22:30:14] [Render thread/INFO]: [SkyShots] shot plain_kz_0_eveil_2_430.png  sky=0.679 ms/frame over 61 frames  fps=11  land=scarlet_wastes  dome=color
+[22:30:14] [Render thread/INFO]: [SkyShots] teleported to -930 252 -872 ok=true
+[22:30:15] [Render thread/INFO]: Behemoth Moon: creature model khar_zuul_lance read (87 nodes, 86 meshes, 1 clips)
+[22:30:16] [Render thread/INFO]: [SkyShots] shot plain_kz_0_estoc_du_conquerant_95.png  sky=0.679 ms/frame over 22 frames  fps=10  land=scarlet_wastes  dome=color
+[22:30:16] [Render thread/INFO]: [SkyShots] teleported to -929 252 -870 ok=true
+[22:30:22] [Render thread/INFO]: [SkyShots] shot plain_kz_0_chute_450.png  sky=0.707 ms/frame over 46 frames  fps=8  land=scarlet_wastes  dome=color
+[22:30:22] [Render thread/INFO]: [SkyShots] teleported to -931 252 -876 ok=true
+[22:30:31] [Render thread/INFO]: [SkyShots] shot plain_kz_0_chute_750.png  sky=0.707 ms/frame over 102 frames  fps=11  land=scarlet_wastes  dome=color
+[22:30:31] [Render thread/INFO]: [SkyShots] teleported to -932 252 -877 ok=true
+[22:30:41] [Render thread/INFO]: [SkyShots] shot plain_kz_0_chute_980.png  sky=0.704 ms/frame over 139 frames  fps=12  land=scarlet_wastes  dome=color
+[22:30:42] [Render thread/INFO]: [SkyShots] teleported to -934 252 -881 ok=true
+[22:30:43] [Render thread/INFO]: Behemoth Moon: creature model khar_zuul_renaissance read (2729 nodes, 2728 meshes, 1 clips)
+[22:30:44] [Render thread/INFO]: [SkyShots] shot plain_kz_1_renaissance_150.png  sky=0.679 ms/frame over 23 frames  fps=6  land=scarlet_wastes  dome=color
+[22:30:45] [Render thread/INFO]: [SkyShots] teleported to -936 252 -884 ok=true
+[22:30:49] [Render thread/INFO]: [SkyShots] shot plain_kz_1_renaissance_320.png  sky=0.601 ms/frame over 39 frames  fps=9  land=scarlet_wastes  dome=color
+[22:30:49] [Render thread/INFO]: [SkyShots] teleported to -938 252 -888 ok=true
+[22:30:55] [Render thread/INFO]: [SkyShots] shot plain_kz_1_renaissance_500.png  sky=0.575 ms/frame over 57 frames  fps=9  land=scarlet_wastes  dome=color
+[22:30:55] [Render thread/INFO]: [SkyShots] teleported to -939 252 -890 ok=true
+[22:31:03] [Render thread/INFO]: [SkyShots] shot plain_kz_1_renaissance_640.png  sky=0.679 ms/frame over 78 frames  fps=10  land=scarlet_wastes  dome=color
+[22:31:03] [Render thread/INFO]: [SkyShots] teleported to -938 252 -888 ok=true
+[22:31:04] [Render thread/INFO]: Behemoth Moon: creature model khar_zuul_ii read (217 nodes, 216 meshes, 30 clips)
+[22:31:05] [Render thread/INFO]: [SkyShots] shot plain_kz_2_renaissance_fin_160.png  sky=0.748 ms/frame over 26 frames  fps=7  land=scarlet_wastes  dome=color
+[22:31:06] [Render thread/INFO]: [SkyShots] teleported to -933 252 -879 ok=true
+[22:31:09] [Render thread/INFO]: [SkyShots] shot plain_kz_2_garde_250.png  sky=0.636 ms/frame over 25 frames  fps=6  land=scarlet_wastes  dome=color
+[22:31:10] [Render thread/INFO]: [SkyShots] teleported to -943 252 -897 ok=true
+[22:31:14] [Render thread/INFO]: [SkyShots] shot plain_kz_2_garde_400.png  sky=0.793 ms/frame over 59 frames  fps=14  land=scarlet_wastes  dome=color
+[22:31:15] [Render thread/INFO]: [SkyShots] teleported to -940 252 -892 ok=true
+[22:31:19] [Render thread/INFO]: [SkyShots] shot plain_kz_2_eveil_1_290.png  sky=0.717 ms/frame over 46 frames  fps=11  land=scarlet_wastes  dome=color
+[22:31:19] [Render thread/INFO]: [SkyShots] teleported to -940 252 -892 ok=true
+[22:31:23] [Render thread/INFO]: [SkyShots] shot plain_kz_2_eveil_1_350.png  sky=0.696 ms/frame over 52 frames  fps=11  land=scarlet_wastes  dome=color
+[22:31:24] [Render thread/INFO]: [SkyShots] teleported to -940 252 -892 ok=true
+[22:31:29] [Render thread/INFO]: [SkyShots] shot plain_kz_2_eveil_2_460.png  sky=0.733 ms/frame over 64 frames  fps=11  land=scarlet_wastes  dome=color
+[22:31:29] [Render thread/INFO]: [SkyShots] teleported to -938 252 -888 ok=true
+[22:31:31] [Render thread/INFO]: [SkyShots] shot plain_kz_2_vol_100.png  sky=0.700 ms/frame over 22 frames  fps=10  land=scarlet_wastes  dome=color
+[22:31:32] [Render thread/INFO]: [SkyShots] teleported to -936 252 -884 ok=true
+[22:31:33] [Render thread/INFO]: [SkyShots] shot plain_kz_2_vol_leve_100.png  sky=0.694 ms/frame over 19 frames  fps=8  land=scarlet_wastes  dome=color
+[22:31:34] [Render thread/INFO]: [SkyShots] teleported to -935 252 -883 ok=true
+[22:31:35] [Render thread/INFO]: [SkyShots] shot plain_kz_2_vol_jette_50.png  sky=0.732 ms/frame over 14 frames  fps=8  land=scarlet_wastes  dome=color
+[22:31:36] [Render thread/INFO]: [SkyShots] teleported to -938 252 -888 ok=true
+[22:31:38] [Render thread/INFO]: [SkyShots] shot plain_kz_2_vol_balaie_180.png  sky=0.668 ms/frame over 29 frames  fps=10  land=scarlet_wastes  dome=color
+[22:31:39] [Render thread/INFO]: [SkyShots] teleported to -935 252 -883 ok=true
+[22:31:40] [Render thread/INFO]: [SkyShots] shot plain_kz_2_atterrit_55.png  sky=0.683 ms/frame over 15 frames  fps=8  land=scarlet_wastes  dome=color
+[22:31:41] [Render thread/INFO]: [SkyShots] teleported to -933 252 -879 ok=true
+[22:31:42] [Render thread/INFO]: [SkyShots] shot plain_kz_2_claque_105.png  sky=0.732 ms/frame over 16 frames  fps=6  land=scarlet_wastes  dome=color
+[22:31:43] [Render thread/INFO]: [SkyShots] teleported to -938 252 -888 ok=true
+[22:31:44] [Render thread/INFO]: Behemoth Moon: creature model khar_zuul_lame read (146 nodes, 145 meshes, 1 clips)
+[22:31:47] [Render thread/INFO]: [SkyShots] shot plain_kz_2_lame_340.png  sky=0.713 ms/frame over 44 frames  fps=10  land=scarlet_wastes  dome=color
+[22:31:48] [Render thread/INFO]: [SkyShots] teleported to -939 252 -890 ok=true
+[22:31:50] [Render thread/INFO]: [SkyShots] shot plain_kz_2_appel_200.png  sky=0.722 ms/frame over 34 frames  fps=10  land=scarlet_wastes  dome=color
+[22:31:51] [Render thread/INFO]: [SkyShots] teleported to -940 252 -892 ok=true
+[22:31:52] [Render thread/INFO]: Behemoth Moon: creature model khar_zuul_marteau read (289 nodes, 288 meshes, 1 clips)
+[22:31:53] [Render thread/INFO]: [SkyShots] shot plain_kz_2_marteau_90.png  sky=0.684 ms/frame over 22 frames  fps=11  land=scarlet_wastes  dome=color
+[22:31:53] [Render thread/INFO]: [SkyShots] teleported to -940 252 -892 ok=true
+[22:31:57] [Render thread/INFO]: [SkyShots] shot plain_kz_2_marteau_360.png  sky=0.746 ms/frame over 50 frames  fps=10  land=scarlet_wastes  dome=color
+[22:31:58] [Render thread/INFO]: [SkyShots] teleported to -938 252 -888 ok=true
+[22:32:03] [Render thread/INFO]: [SkyShots] shot plain_kz_2_marteau_445.png  sky=0.699 ms/frame over 53 frames  fps=9  land=scarlet_wastes  dome=color
+[22:32:03] [Render thread/INFO]: [SkyShots] teleported to -934 252 -881 ok=true
+[22:32:06] [Render thread/INFO]: [SkyShots] shot plain_kz_2_garde_blesse_150.png  sky=0.751 ms/frame over 20 frames  fps=7  land=scarlet_wastes  dome=color
+[22:32:06] [Render thread/INFO]: [SkyShots] teleported to -934 252 -881 ok=true
+[22:32:10] [Render thread/INFO]: [SkyShots] shot plain_kz_2_flechit_240.png  sky=0.756 ms/frame over 26 frames  fps=7  land=scarlet_wastes  dome=color
+[22:32:10] [Render thread/INFO]: [System] [CHAT] Votre mode de jeu a été changé en Mode Survie
+[22:32:11] [Render thread/INFO]: [SkyShots] teleported to -922 251 -876 ok=true
+[22:32:13] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_RUEE_14.png  sky=0.670 ms/frame over 21 frames  fps=8  land=scarlet_wastes  dome=color
+[22:32:15] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_RUEE_18.png  sky=0.675 ms/frame over 8 frames  fps=5  land=scarlet_wastes  dome=color
+[22:32:15] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_RUEE_28.png  sky=0.633 ms/frame over 12 frames  fps=7  land=scarlet_wastes  dome=color
+[22:32:15] [Render thread/INFO]: [SkyShots] scene: ciel 0.70 rage 0.10 oeil 0.09 sorts 0 quads 1
+[22:32:16] [Render thread/INFO]: [SkyShots] teleported to -922 251 -876 ok=true
+[22:32:18] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_RAFALE_20.png  sky=0.666 ms/frame over 68 frames  fps=23  land=scarlet_wastes  dome=color
+[22:32:19] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_RAFALE_44.png  sky=0.650 ms/frame over 23 frames  fps=19  land=scarlet_wastes  dome=color
+[22:32:20] [Render thread/INFO]: [SkyShots] scene: ciel 0.70 rage 0.10 oeil 0.00 sorts 4 quads 49
+[22:32:20] [Render thread/INFO]: [SkyShots] teleported to -922 251 -876 ok=true
+[22:32:22] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_BOULES_16.png  sky=0.650 ms/frame over 55 frames  fps=23  land=scarlet_wastes  dome=color
+[22:32:23] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_BOULES_26.png  sky=0.618 ms/frame over 11 frames  fps=19  land=scarlet_wastes  dome=color
+[22:32:23] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_BOULES_36.png  sky=0.863 ms/frame over 10 frames  fps=19  land=scarlet_wastes  dome=color
+[22:32:24] [Render thread/INFO]: [SkyShots] scene: ciel 0.70 rage 0.10 oeil 0.00 sorts 3 quads 197
+[22:32:24] [Render thread/INFO]: [SkyShots] teleported to -922 251 -874 ok=true
+[22:32:26] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_ECLAIRS_22.png  sky=0.706 ms/frame over 48 frames  fps=14  land=scarlet_wastes  dome=color
+[22:32:27] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_ECLAIRS_34.png  sky=0.648 ms/frame over 8 frames  fps=8  land=scarlet_wastes  dome=color
+[22:32:28] [Render thread/INFO]: [SkyShots] scene: ciel 0.86 rage 0.38 oeil 0.00 sorts 22 quads 243
+[22:32:28] [Render thread/INFO]: [SkyShots] teleported to -922 251 -876 ok=true
+[22:32:31] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_TRAITS_34.png  sky=0.671 ms/frame over 30 frames  fps=7  land=scarlet_wastes  dome=color
+[22:32:32] [Render thread/INFO]: [SkyShots] scene: ciel 0.70 rage 0.10 oeil 0.00 sorts 4 quads 112
+[22:32:32] [Render thread/INFO]: [SkyShots] teleported to -922 251 -872 ok=true
+[22:32:35] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_RELEVE_36.png  sky=0.667 ms/frame over 35 frames  fps=6  land=scarlet_wastes  dome=color
+[22:32:37] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_RELEVE_60.png  sky=0.843 ms/frame over 10 frames  fps=7  land=scarlet_wastes  dome=color
+[22:32:37] [Render thread/INFO]: [SkyShots] scene: ciel 0.86 rage 0.38 oeil 0.00 sorts 8 quads 86
+[22:32:38] [Render thread/INFO]: [SkyShots] teleported to -922 251 -872 ok=true
+[22:32:41] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_OMBRES_34.png  sky=0.771 ms/frame over 25 frames  fps=4  land=scarlet_wastes  dome=color
+[22:32:43] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_OMBRES_60.png  sky=0.617 ms/frame over 8 frames  fps=3  land=scarlet_wastes  dome=color
+[22:32:44] [Render thread/INFO]: [SkyShots] scene: ciel 1.00 rage 0.66 oeil 0.00 sorts 10 quads 290
+[22:32:45] [Render thread/INFO]: [SkyShots] teleported to -922 251 -870 ok=true
+[22:32:47] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_VEINES_16.png  sky=0.693 ms/frame over 22 frames  fps=6  land=scarlet_wastes  dome=color
+[22:32:49] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_VEINES_30.png  sky=0.652 ms/frame over 8 frames  fps=5  land=scarlet_wastes  dome=color
+[22:32:49] [Render thread/INFO]: [SkyShots] scene: ciel 1.00 rage 0.66 oeil 0.00 sorts 6 quads 188
+[22:32:50] [Render thread/INFO]: [SkyShots] teleported to -922 251 -872 ok=true
+[22:32:54] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_ONDE_40.png  sky=0.731 ms/frame over 22 frames  fps=3  land=scarlet_wastes  dome=color
+[22:32:57] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_ONDE_74.png  sky=0.803 ms/frame over 10 frames  fps=5  land=scarlet_wastes  dome=color
+[22:32:58] [Render thread/INFO]: [SkyShots] scene: ciel 1.00 rage 0.66 oeil 0.00 sorts 7 quads 54
+[22:32:59] [Render thread/INFO]: [SkyShots] teleported to -922 251 -880 ok=true
+[22:33:02] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_METEORITES_32.png  sky=0.778 ms/frame over 27 frames  fps=5  land=scarlet_wastes  dome=color
+[22:33:03] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_METEORITES_46.png  sky=0.767 ms/frame over 8 frames  fps=5  land=scarlet_wastes  dome=color
+[22:33:05] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_METEORITES_64.png  sky=0.593 ms/frame over 9 frames  fps=5  land=scarlet_wastes  dome=color
+[22:33:05] [Render thread/INFO]: [SkyShots] scene: ciel 1.00 rage 0.62 oeil 0.99 sorts 12 quads 117
+[22:33:06] [Render thread/INFO]: [SkyShots] teleported to -922 251 -882 ok=true
+[22:33:08] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_SAUT_22.png  sky=0.686 ms/frame over 28 frames  fps=6  land=scarlet_wastes  dome=color
+[22:33:10] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_SAUT_32.png  sky=0.650 ms/frame over 8 frames  fps=4  land=scarlet_wastes  dome=color
+[22:33:11] [Render thread/INFO]: [SkyShots] scene: ciel 1.00 rage 0.62 oeil 1.00 sorts 0 quads 21
+[22:33:12] [Render thread/INFO]: [SkyShots] teleported to -922 251 -880 ok=true
+[22:33:15] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_FOUDRE_26.png  sky=0.732 ms/frame over 27 frames  fps=6  land=scarlet_wastes  dome=color
+[22:33:16] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_FOUDRE_36.png  sky=0.754 ms/frame over 8 frames  fps=5  land=scarlet_wastes  dome=color
+[22:33:18] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_FOUDRE_50.png  sky=0.637 ms/frame over 8 frames  fps=6  land=scarlet_wastes  dome=color
+[22:33:18] [Render thread/INFO]: [SkyShots] scene: ciel 1.00 rage 0.82 oeil 1.00 sorts 1 quads 113
+[22:33:19] [Render thread/INFO]: [SkyShots] teleported to -922 251 -882 ok=true
+[22:33:22] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_PORTAILS_20.png  sky=0.728 ms/frame over 21 frames  fps=6  land=scarlet_wastes  dome=color
+[22:33:23] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_PORTAILS_28.png  sky=0.700 ms/frame over 8 frames  fps=5  land=scarlet_wastes  dome=color
+[22:33:24] [Render thread/INFO]: [SkyShots] scene: ciel 1.00 rage 0.82 oeil 1.00 sorts 1 quads 151
+[22:33:25] [Render thread/INFO]: [SkyShots] teleported to -922 251 -886 ok=true
+[22:33:28] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_LAME_38.png  sky=0.686 ms/frame over 28 frames  fps=7  land=scarlet_wastes  dome=color
+[22:33:30] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_LAME_64.png  sky=0.643 ms/frame over 11 frames  fps=7  land=scarlet_wastes  dome=color
+[22:33:30] [Render thread/INFO]: [SkyShots] scene: ciel 1.00 rage 0.82 oeil 1.00 sorts 0 quads 27
+[22:33:31] [Render thread/INFO]: [SkyShots] teleported to -922 251 -884 ok=true
+[22:33:33] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_ENVOL_24.png  sky=0.741 ms/frame over 25 frames  fps=7  land=scarlet_wastes  dome=color
+[22:33:36] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_ENVOL_60.png  sky=0.620 ms/frame over 13 frames  fps=6  land=scarlet_wastes  dome=color
+[22:33:37] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_ENVOL_80.png  sky=0.810 ms/frame over 8 frames  fps=6  land=scarlet_wastes  dome=color
+[22:33:38] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_ENVOL_100.png  sky=0.690 ms/frame over 8 frames  fps=6  land=scarlet_wastes  dome=color
+[22:33:40] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_ENVOL_130.png  sky=0.766 ms/frame over 10 frames  fps=5  land=scarlet_wastes  dome=color
+[22:33:42] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_ENVOL_160.png  sky=0.718 ms/frame over 11 frames  fps=6  land=scarlet_wastes  dome=color
+[22:33:44] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_ENVOL_200.png  sky=0.774 ms/frame over 14 frames  fps=6  land=scarlet_wastes  dome=color
+[22:33:47] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_ENVOL_240.png  sky=0.706 ms/frame over 14 frames  fps=6  land=scarlet_wastes  dome=color
+[22:33:49] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_ENVOL_280.png  sky=0.732 ms/frame over 14 frames  fps=5  land=scarlet_wastes  dome=color
+[22:33:52] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_ENVOL_330.png  sky=0.669 ms/frame over 17 frames  fps=6  land=scarlet_wastes  dome=color
+[22:33:55] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_ENVOL_380.png  sky=0.707 ms/frame over 17 frames  fps=6  land=scarlet_wastes  dome=color
+[22:33:56] [Render thread/INFO]: [SkyShots] scene: ciel 1.00 rage 0.82 oeil 1.00 sorts 82 quads 479
+[22:33:56] [Render thread/INFO]: [SkyShots] teleported to -922 251 -884 ok=true
+[22:34:01] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_ENVOL_70.png  sky=0.730 ms/frame over 39 frames  fps=6  land=scarlet_wastes  dome=color
+[22:34:03] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_ENVOL_95.png  sky=0.660 ms/frame over 10 frames  fps=6  land=scarlet_wastes  dome=color
+[22:34:04] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_ENVOL_120.png  sky=0.685 ms/frame over 9 frames  fps=6  land=scarlet_wastes  dome=color
+[22:34:06] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_ENVOL_150.png  sky=0.744 ms/frame over 11 frames  fps=6  land=scarlet_wastes  dome=color
+[22:34:09] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_ENVOL_190.png  sky=0.630 ms/frame over 14 frames  fps=6  land=scarlet_wastes  dome=color
+[22:34:11] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_ENVOL_230.png  sky=0.695 ms/frame over 14 frames  fps=6  land=scarlet_wastes  dome=color
+[22:34:12] [Render thread/INFO]: [SkyShots] scene: ciel 1.00 rage 1.00 oeil 1.00 sorts 25 quads 606
+[22:34:13] [Render thread/INFO]: [SkyShots] teleported to -922 251 -888 ok=true
+[22:34:15] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_MARTEAU_14.png  sky=0.711 ms/frame over 22 frames  fps=8  land=scarlet_wastes  dome=color
+[22:34:17] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_MARTEAU_48.png  sky=0.652 ms/frame over 18 frames  fps=10  land=scarlet_wastes  dome=color
+[22:34:18] [Server thread/INFO]: [SkyShots] marteau : 20.0 -> 6.8 sur 20.0, armure 8
+[22:34:18] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_MARTEAU_74.png  sky=0.693 ms/frame over 12 frames  fps=8  land=scarlet_wastes  dome=color
+[22:34:19] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_MARTEAU_88.png  sky=0.854 ms/frame over 8 frames  fps=7  land=scarlet_wastes  dome=color
+[22:34:20] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_MARTEAU_94.png  sky=0.760 ms/frame over 8 frames  fps=8  land=scarlet_wastes  dome=color
+[22:34:21] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_MARTEAU_102.png  sky=0.761 ms/frame over 8 frames  fps=8  land=scarlet_wastes  dome=color
+[22:34:22] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_MARTEAU_120.png  sky=0.740 ms/frame over 9 frames  fps=8  land=scarlet_wastes  dome=color
+[22:34:23] [Render thread/INFO]: [SkyShots] scene: ciel 1.00 rage 0.62 oeil 0.85 sorts 0 quads 20
+[22:34:24] [Render thread/INFO]: [SkyShots] teleported to -922 251 -894 ok=true
+[22:34:27] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_AILES3_54.png  sky=0.721 ms/frame over 44 frames  fps=9  land=scarlet_wastes  dome=color
+[22:34:29] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_AILES3_80.png  sky=0.756 ms/frame over 12 frames  fps=8  land=scarlet_wastes  dome=color
+[22:34:30] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_AILES3_100.png  sky=0.720 ms/frame over 10 frames  fps=8  land=scarlet_wastes  dome=color
+[22:34:32] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_AILES3_130.png  sky=0.664 ms/frame over 13 frames  fps=8  land=scarlet_wastes  dome=color
+[22:34:34] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_AILES3_170.png  sky=0.714 ms/frame over 16 frames  fps=8  land=scarlet_wastes  dome=color
+[22:34:36] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_AILES3_210.png  sky=0.678 ms/frame over 16 frames  fps=7  land=scarlet_wastes  dome=color
+[22:34:37] [Render thread/INFO]: [SkyShots] scene: ciel 1.00 rage 1.00 oeil 1.00 sorts 0 quads 107
+[22:34:37] [Render thread/INFO]: [SkyShots] teleported to -922 251 -884 ok=true
+[22:34:40] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_DEDOUBLEMENT_16.png  sky=0.695 ms/frame over 22 frames  fps=7  land=scarlet_wastes  dome=color
+[22:34:41] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_DEDOUBLEMENT_26.png  sky=0.758 ms/frame over 8 frames  fps=6  land=scarlet_wastes  dome=color
+[22:34:42] [Render thread/INFO]: [SkyShots] scene: ciel 1.00 rage 1.00 oeil 1.00 sorts 1 quads 35
+[22:34:42] [Render thread/INFO]: [SkyShots] teleported to -922 251 -884 ok=true
+[22:34:46] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_RAYON_40.png  sky=0.679 ms/frame over 34 frames  fps=9  land=scarlet_wastes  dome=color
+[22:34:47] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_RAYON_72.png  sky=0.811 ms/frame over 15 frames  fps=9  land=scarlet_wastes  dome=color
+[22:34:49] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_RAYON_100.png  sky=0.658 ms/frame over 12 frames  fps=7  land=scarlet_wastes  dome=color
+[22:34:50] [Render thread/INFO]: [SkyShots] scene: ciel 1.00 rage 1.00 oeil 1.00 sorts 0 quads 120
+[22:34:50] [Render thread/INFO]: [SkyShots] teleported to -922 251 -882 ok=true
+[22:34:53] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_ANEANTISSEMENT_30.png  sky=0.729 ms/frame over 27 frames  fps=6  land=scarlet_wastes  dome=color
+[22:34:55] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_ANEANTISSEMENT_66.png  sky=0.780 ms/frame over 13 frames  fps=6  land=scarlet_wastes  dome=color
+[22:34:58] [Render thread/INFO]: [SkyShots] shot plain_kz_vrai_ANEANTISSEMENT_100.png  sky=0.828 ms/frame over 10 frames  fps=5  land=scarlet_wastes  dome=color
+[22:34:59] [Render thread/INFO]: [SkyShots] scene: ciel 1.00 rage 1.00 oeil 1.00 sorts 1 quads 262
+[22:35:00] [Render thread/INFO]: [SkyShots] teleported to -922 251 -878 ok=true
+[22:35:05] [Render thread/INFO]: [System] [CHAT] Khar'Zuul est vaincu, mais son dernier sort n'est pas perdu. Là-bas, une petite braise rouge s'est mise en marche. La nuit prochaine, regardez le ciel.
+[22:35:05] [Render thread/INFO]: [System] [CHAT] SkyTester a accompli l'exploit légendaire [Héros astral]
+[22:35:09] [Render thread/INFO]: [SkyShots] adieu: musique [musique.khar_zuul.adieu joue 1.00] khar_zuul.adieu a 3.65 en (-922.2561202347279, 251.0, -858.7855023741722) porte (-922.5, 251.0, -846.5) cap -180.0
+[22:35:09] [Render thread/INFO]: [SkyShots] shot plain_kz_adieu_360.png  sky=0.716 ms/frame over 83 frames  fps=15  land=scarlet_wastes  dome=color
+[22:35:12] [Render thread/INFO]: [SkyShots] adieu: musique [musique.khar_zuul.adieu joue 1.00] khar_zuul.adieu a 7.0 en (-921.9909999966621, 251.0, -858.640000000596) porte (-922.5, 251.0, -846.5) cap -180.0
+[22:35:12] [Render thread/INFO]: [SkyShots] shot plain_kz_adieu_700.png  sky=0.710 ms/frame over 69 frames  fps=22  land=scarlet_wastes  dome=color
+[22:35:13] [Render thread/INFO]: [SkyShots] adieu: musique [musique.khar_zuul.adieu joue 1.00] khar_zuul.adieu a 8.05 en (-922.5110710887238, 251.0, -858.8937060236931) porte (-922.5, 251.0, -846.5) cap -180.0
+[22:35:13] [Render thread/INFO]: [SkyShots] shot plain_kz_adieu_805.png  sky=0.707 ms/frame over 22 frames  fps=21  land=scarlet_wastes  dome=color
+[22:35:15] [Render thread/INFO]: [SkyShots] adieu: musique [musique.khar_zuul.adieu joue 1.00] khar_zuul.adieu a 9.9 en (-922.5152202388272, 251.0, -858.8843011856079) porte (-922.5, 251.0, -846.5) cap -180.0
+[22:35:15] [Render thread/INFO]: [SkyShots] shot plain_kz_adieu_990.png  sky=0.646 ms/frame over 36 frames  fps=19  land=scarlet_wastes  dome=color
+[22:35:20] [Render thread/INFO]: [SkyShots] adieu: musique [musique.khar_zuul.adieu joue 1.00] khar_zuul.adieu a 14.65 en (-922.515357138589, 251.0, -858.8622190654278) porte (-922.5, 251.0, -846.5) cap -180.0
+[22:35:20] [Render thread/INFO]: [SkyShots] shot plain_kz_adieu_1460.png  sky=0.679 ms/frame over 91 frames  fps=20  land=scarlet_wastes  dome=color
+[22:35:22] [Render thread/INFO]: [SkyShots] adieu: musique [musique.khar_zuul.adieu joue 1.00] khar_zuul.adieu a 17.0 en (-921.244500041008, 251.0, -858.9855999946594) porte (-922.5, 251.0, -846.5) cap -180.0
+[22:35:22] [Render thread/INFO]: [SkyShots] shot plain_kz_adieu_1700.png  sky=0.694 ms/frame over 48 frames  fps=21  land=scarlet_wastes  dome=color
+[22:35:25] [Render thread/INFO]: [SkyShots] adieu: musique [musique.khar_zuul.adieu joue 1.00] khar_zuul.adieu a 20.05 en (-923.0326014757156, 251.0, -854.0986986160278) porte (-922.5, 251.0, -846.5) cap -180.0
+[22:35:25] [Render thread/INFO]: [SkyShots] shot plain_kz_adieu_2000.png  sky=0.743 ms/frame over 66 frames  fps=22  land=scarlet_wastes  dome=color
+[22:35:27] [Render thread/INFO]: [SkyShots] adieu: musique [musique.khar_zuul.adieu joue 1.00] khar_zuul.adieu a 22.25 en (-921.1996999979019, 251.0, -852.6842999458313) porte (-922.5, 251.0, -846.5) cap -180.0
+[22:35:27] [Render thread/INFO]: [SkyShots] shot plain_kz_adieu_2220.png  sky=0.698 ms/frame over 45 frames  fps=21  land=scarlet_wastes  dome=color
+[22:35:31] [Render thread/INFO]: [SkyShots] adieu: musique [musique.khar_zuul.adieu joue 1.00] khar_zuul.adieu a 25.65 en (-922.9172999858856, 251.0, -852.2987203598022) porte (-922.5, 251.0, -846.5) cap -180.0
+[22:35:31] [Render thread/INFO]: [SkyShots] shot plain_kz_adieu_2560.png  sky=0.684 ms/frame over 67 frames  fps=19  land=scarlet_wastes  dome=color
+[22:35:33] [Render thread/INFO]: [SkyShots] adieu: musique [musique.khar_zuul.adieu joue 1.00] khar_zuul.adieu a 27.6 en (-922.9172999858856, 251.0, -852.2979798316956) porte (-922.5, 251.0, -846.5) cap -180.0
+[22:35:33] [Render thread/INFO]: [SkyShots] shot plain_kz_adieu_2760.png  sky=0.710 ms/frame over 37 frames  fps=20  land=scarlet_wastes  dome=color
+[22:35:33] [Render thread/INFO]: [SkyShots] adieu: musique [musique.khar_zuul.adieu joue 1.00] khar_zuul.adieu a 28.15 en (-922.9172999858856, 251.0, -852.2978000640869) porte (-922.5, 251.0, -846.5) cap -180.0
+[22:35:33] [Render thread/INFO]: [SkyShots] shot plain_kz_adieu_2812.png  sky=0.683 ms/frame over 12 frames  fps=20  land=scarlet_wastes  dome=color
+[22:35:34] [Render thread/INFO]: [SkyShots] adieu: musique [musique.khar_zuul.adieu joue 1.00] khar_zuul.adieu a 28.85 en (-922.9172999858856, 251.0, -852.2975997924805) porte (-922.5, 251.0, -846.5) cap -180.0
+[22:35:34] [Render thread/INFO]: [SkyShots] shot plain_kz_adieu_2880.png  sky=0.658 ms/frame over 13 frames  fps=20  land=scarlet_wastes  dome=color
+[22:35:35] [Render thread/INFO]: [SkyShots] adieu: musique [musique.khar_zuul.adieu joue 1.00] khar_zuul.adieu a 30.2 en (-922.9177385568619, 251.0, -852.298038482666) porte (-922.5, 251.0, -846.5) cap -180.0
+[22:35:35] [Render thread/INFO]: [SkyShots] shot plain_kz_adieu_3020.png  sky=0.705 ms/frame over 30 frames  fps=22  land=scarlet_wastes  dome=color
+[22:35:39] [Render thread/INFO]: [SkyShots] adieu: musique [musique.khar_zuul.adieu joue 1.00] khar_zuul.adieu a 33.6 en (-923.13719445467, 251.0, -848.7303276062012) porte (-922.5, 251.0, -846.5) cap -180.0
+[22:35:39] [Render thread/INFO]: [SkyShots] shot plain_kz_adieu_3360.png  sky=0.749 ms/frame over 63 frames  fps=22  land=scarlet_wastes  dome=color
+[22:35:40] [Render thread/INFO]: [SkyShots] adieu: musique [musique.khar_zuul.adieu joue 1.00] khar_zuul.adieu a 34.45 en (-922.1741129755974, 251.0, -846.3510456085205) porte (-922.5, 251.0, -846.5) cap -180.0
+[22:35:40] [Render thread/INFO]: [SkyShots] shot plain_kz_adieu_3440.png  sky=0.711 ms/frame over 19 frames  fps=22  land=scarlet_wastes  dome=color
+[22:35:40] [Render thread/INFO]: [SkyShots] adieu: musique [musique.khar_zuul.adieu joue 1.00] khar_zuul.adieu a 35.2 en (-922.4648909717798, 251.0, -843.6147413253784) porte (-922.5, 251.0, -846.5) cap -180.0
+[22:35:40] [Render thread/INFO]: [SkyShots] shot plain_kz_adieu_3520.png  sky=0.656 ms/frame over 19 frames  fps=23  land=scarlet_wastes  dome=color
+[22:35:41] [Render thread/INFO]: [SkyShots] adieu: musique [musique.khar_zuul.adieu joue 1.00] khar_zuul.adieu a 36.2 en (-922.8064074516296, 251.0, -838.3049926757812) porte (-922.5, 251.0, -846.5) cap -180.0
+[22:35:41] [Render thread/INFO]: [SkyShots] shot plain_kz_adieu_3620.png  sky=0.639 ms/frame over 27 frames  fps=26  land=scarlet_wastes  dome=color
+[22:35:42] [Render thread/INFO]: [SkyShots] adieu: musique [musique.khar_zuul.adieu joue 1.00] khar_zuul.adieu a 36.8 en (-922.5948771238327, 251.0, -837.9384365081787) porte (-922.5, 251.0, -846.5) cap -180.0
+[22:35:42] [Render thread/INFO]: [SkyShots] shot plain_kz_adieu_3675.png  sky=0.718 ms/frame over 18 frames  fps=28  land=scarlet_wastes  dome=color
+[22:35:45] [Render thread/INFO]: [SkyShots] adieu: apres la porte, plus personne, musique [musique.khar_zuul.adieu joue 0.48]
+[22:35:45] [Server thread/INFO]: [SkyShots] statues au sol: 1
+[22:35:45] [Server thread/INFO]: [SkyShots] statue posee: CONSUME, 88 blocs
+[22:35:48] [Render thread/INFO]: [SkyShots] shot plain_kz_statue_0.png  sky=0.779 ms/frame over 260 frames  fps=53  land=scarlet_wastes  dome=color
+[22:35:50] [Render thread/INFO]: [SkyShots] shot plain_kz_statue_1.png  sky=0.993 ms/frame over 92 frames  fps=58  land=scarlet_wastes  dome=color
+[22:35:51] [Render thread/INFO]: [SkyShots] shot plain_kz_statue_2.png  sky=0.952 ms/frame over 83 frames  fps=58  land=scarlet_wastes  dome=color
+[22:35:53] [Render thread/INFO]: [SkyShots] shot plain_kz_statue_3.png  sky=0.793 ms/frame over 40 frames  fps=22  land=scarlet_wastes  dome=color
+[22:35:55] [Render thread/INFO]: [SkyShots] shot plain_kz_statue_4.png  sky=0.732 ms/frame over 41 frames  fps=24  land=scarlet_wastes  dome=color
+[22:35:56] [Render thread/INFO]: [SkyShots] shot plain_kz_statue_5.png  sky=0.713 ms/frame over 61 frames  fps=35  land=scarlet_wastes  dome=color
+[22:35:57] [Server thread/INFO]: [SkyShots] statue cassee: il reste 0 blocs
+[22:35:59] [Render thread/INFO]: [SkyShots] teleported to -677 150 -871 ok=true
+[22:36:09] [Render thread/INFO]: [System] [CHAT] Arène prête. Il est sur son trône : touche-le pour lui parler. (En survie : il ne se bat pas en créatif.)
+[22:36:20] [Render thread/INFO]: [SkyShots] essai arene: vie 1 phase 1 pv 1000/1000 libre clip khar_zuul.trone_dort assis true a 30.0 blocs, musique []
+[22:36:20] [Render thread/INFO]: [SkyShots] shot plain_kz_test_arene.png  sky=1.241 ms/frame over 717 frames  fps=22  land=regolith_seas  dome=color
+[22:36:20] [Render thread/INFO]: [System] [CHAT] Khar'Zuul : phase 1.
+[22:36:24] [Render thread/INFO]: [SkyShots] essai phase 1: vie 1 phase 1 pv 1000/1000 libre clip khar_zuul.boules assis false a 20.4 blocs, musique [musique.khar_zuul.roi joue 1.00]
+[22:36:24] [Render thread/INFO]: [SkyShots] shot plain_kz_test_phase_1.png  sky=1.040 ms/frame over 85 frames  fps=20  land=regolith_seas  dome=color
+[22:36:25] [Render thread/INFO]: [System] [CHAT] Khar'Zuul : phase 3.
+[22:36:28] [Render thread/INFO]: [SkyShots] essai phase 3: vie 1 phase 1 pv 350/1000 libre clip khar_zuul.rafale assis false a 22.4 blocs, musique [musique.khar_zuul.colere joue 1.00]
+[22:36:29] [Render thread/INFO]: [SkyShots] shot plain_kz_test_phase_3.png  sky=1.108 ms/frame over 43 frames  fps=6  land=regolith_seas  dome=color
+[22:36:30] [Render thread/INFO]: [System] [CHAT] Khar'Zuul : phase 4.
+[22:36:33] [Render thread/INFO]: [SkyShots] essai phase 4: vie 1 phase 1 pv 1000/1000 libre clip khar_zuul.garde assis false a 3.8 blocs, musique [musique.khar_zuul.primordial joue 1.00]
+[22:36:34] [Render thread/INFO]: [SkyShots] shot plain_kz_test_phase_4.png  sky=1.030 ms/frame over 26 frames  fps=4  land=regolith_seas  dome=color
+[22:36:35] [Render thread/INFO]: [System] [CHAT] Khar'Zuul : phase 6.
+[22:36:38] [Render thread/INFO]: [SkyShots] essai phase 6: vie 1 phase 1 pv 350/1000 libre clip khar_zuul.appel assis false a 3.8 blocs, musique [musique.khar_zuul.fin_des_mondes joue 1.00]
+[22:36:39] [Render thread/INFO]: [SkyShots] shot plain_kz_test_phase_6.png  sky=1.029 ms/frame over 23 frames  fps=4  land=regolith_seas  dome=color
+[22:36:41] [Render thread/INFO]: [System] [CHAT] Il est de retour sur son trône.
+[22:36:51] [Render thread/INFO]: [SkyShots] essai trone: vie 1 phase 1 pv 1000/1000 libre clip khar_zuul.trone_dort assis true a 35.6 blocs, musique []
+[22:36:52] [Render thread/INFO]: [SkyShots] shot plain_kz_test_trone.png  sky=1.035 ms/frame over 383 frames  fps=35  land=regolith_seas  dome=color
+[22:36:58] [Render thread/INFO]: [SkyShots] done
