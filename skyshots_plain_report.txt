@@ -1,0 +1,279 @@
+land vale: closest at 672, 100, 640, heart at 763, 100, 731 (reach 128)
+land vale at 763, 78, 731, camera at y=86
+land regolith: closest at 0, 100, 0, heart at 0, 100, 0 (reach 192)
+land regolith at 0, 100, 0, camera at y=69
+land wastes: closest at -832, 100, -768, heart at -923, 100, -859 (reach 128)
+land wastes at -923, 102, -859, camera at y=114
+land sea: closest at -896, 100, -672, heart at -1117, 100, -487 (reach 128)
+land sea at -1117, 63, -487, camera at y=69
+shaders in use: false, dome: color
+scarlet site -922 102 -858, cave BlockPos{x=-915, y=17, z=-854}, sea BlockPos{x=-921, y=63, z=-609}
+scarlet plan: 132 steps
+teleported to -921 103 -845 ok=true
+q235 advancements loaded: 186, recipes 521
+q235 279 wound: husk -334.6 by player
+q235 279 wound: husk -334.6 by player
+q235 279 wound: husk -334.6 by player
+q238 9_griffe at 14 ticks: light 0, using false
+shot plain_scarlet_q238_9_griffe.png  sky=4.117 ms/frame over 95 frames  fps=7  land=scarlet_wastes  dome=color
+q238 9_griffe: lost 335 335 335; recharge of main 0.37, off 0.00; wear 1, absorption 0
+q235 393 wound: husk -334.6 by player
+q235 393 wound: husk -137.8 by player
+q235 393 wound: husk -137.8 by player
+q238 9_marteau: lost 335 138 138; recharge of main 0.00, off 0.00; wear 1, absorption 0
+q235 487 wound: husk -120.0 by player
+q235 487 wound: husk -120.0 by player
+q235 487 wound: husk -120.0 by player
+q238 9_cor: lost 120 120 120; recharge of main 0.83, off 0.00; wear 1, absorption 20
+q235 592 wound: husk -58.0 by player
+q235 596 wound: husk -58.0 by player
+q235 600 wound: husk -58.0 by player
+q238 9_grimoire at 20 ticks: light 610, using false
+shot plain_scarlet_q238_9_grimoire.png  sky=1.376 ms/frame over 187 frames  fps=11  land=scarlet_wastes  dome=color
+q235 604 wound: husk -58.0 by player
+q235 608 wound: husk -58.0 by player
+q235 612 wound: husk -58.0 by player
+q238 9_grimoire: lost 348 0 0; recharge of main 0.63, off 0.00; wear 1, absorption 0
+q235 703 wound: husk -260.0 by player
+q235 703 wound: husk -260.0 by player
+q235 703 wound: husk -260.0 by player
+q238 9_eclairs at 21 ticks: light 869, using false
+shot plain_scarlet_q238_9_eclairs.png  sky=1.055 ms/frame over 70 frames  fps=16  land=scarlet_wastes  dome=color
+q238 9_eclairs: lost 260 260 260; recharge of main 0.65, off 0.00; wear 1, absorption 0
+q235 809 wound: husk -50.0 by player
+q235 809 wound: husk -50.0 by player
+q235 829 wound: husk -50.0 by player
+q235 829 wound: husk -50.0 by player
+q238 9_bracelet at 50 ticks: light 228, using false
+shot plain_scarlet_q238_9_bracelet_1.png  sky=0.851 ms/frame over 113 frames  fps=16  land=scarlet_wastes  dome=color
+q235 849 wound: husk -50.0 by player
+q235 849 wound: husk -50.0 by player
+q235 869 wound: husk -50.0 by player
+q235 869 wound: husk -50.0 by player
+q238 9_bracelet at 110 ticks: light 0, using false
+shot plain_scarlet_q238_9_bracelet_2.png  sky=0.859 ms/frame over 61 frames  fps=20  land=scarlet_wastes  dome=color
+q238 9_bracelet: lost 200 200; recharge of main 0.40, off 0.00; wear 1, absorption 0
+q235 944 wound: husk -334.6 by player
+q238 9_espadon at 13 ticks: light 72, using false
+shot plain_scarlet_q238_9_espadon_1.png  sky=0.867 ms/frame over 60 frames  fps=22  land=scarlet_wastes  dome=color
+q238 9_espadon at 20 ticks: light 0, using false
+shot plain_scarlet_q238_9_espadon_2.png  sky=0.830 ms/frame over 7 frames  fps=21  land=scarlet_wastes  dome=color
+q235 954 wound: husk -236.2 by player
+q235 965 wound: husk -1.0 by onFire
+q235 975 wound: husk -1.0 by onFire
+q235 985 wound: husk -1.0 by onFire
+q235 995 wound: husk -1.0 by onFire
+q238 9_espadon: lost 337 238 0; recharge of main 0.37, off 0.00; wear 1, absorption 0
+q238 9_dragon at 4 ticks: light 0, using true
+shot plain_scarlet_q238_9_dragon_1.png  sky=0.791 ms/frame over 93 frames  fps=22  land=scarlet_wastes  dome=color
+q238 9_dragon at 11 ticks: light 4, using true
+shot plain_scarlet_q238_9_dragon_2.png  sky=0.724 ms/frame over 7 frames  fps=22  land=scarlet_wastes  dome=color
+q235 1042 wound: husk -16.7 by player
+q235 1042 wound: husk -16.7 by player
+q235 1046 wound: husk -16.7 by player
+q235 1046 wound: husk -16.7 by player
+q235 1046 wound: husk -16.7 by player
+q235 1050 wound: husk -16.7 by player
+q235 1050 wound: husk -16.7 by player
+q235 1050 wound: husk -16.7 by player
+q238 9_dragon at 24 ticks: light 4, using true
+shot plain_scarlet_q238_9_dragon_3.png  sky=0.911 ms/frame over 13 frames  fps=21  land=scarlet_wastes  dome=color
+q235 1054 wound: husk -16.7 by player
+q235 1054 wound: husk -16.7 by player
+q235 1054 wound: husk -16.7 by player
+q235 1058 wound: husk -16.7 by player
+q235 1058 wound: husk -16.7 by player
+q235 1058 wound: husk -16.7 by player
+q235 1062 wound: husk -16.7 by player
+q235 1062 wound: husk -16.7 by player
+q235 1062 wound: husk -16.7 by player
+q235 1066 wound: husk -16.7 by player
+q235 1066 wound: husk -16.7 by player
+q235 1066 wound: husk -16.7 by player
+q235 1070 wound: husk -16.7 by player
+q235 1070 wound: husk -16.7 by player
+q235 1070 wound: husk -16.7 by player
+q235 1074 wound: husk -16.7 by player
+q235 1074 wound: husk -16.7 by player
+q235 1074 wound: husk -16.7 by player
+q235 1078 wound: husk -16.7 by player
+q235 1078 wound: husk -16.7 by player
+q235 1078 wound: husk -16.7 by player
+q235 1082 wound: husk -16.7 by player
+q235 1082 wound: husk -16.7 by player
+q235 1082 wound: husk -16.7 by player
+q235 1086 wound: husk -16.7 by player
+q235 1086 wound: husk -16.7 by player
+q235 1086 wound: husk -16.7 by player
+q238 9_dragon at 60 ticks: light 4, using true
+shot plain_scarlet_q238_9_dragon_4.png  sky=0.835 ms/frame over 37 frames  fps=21  land=scarlet_wastes  dome=color
+q235 1090 wound: husk -16.7 by player
+q235 1090 wound: husk -16.7 by player
+q235 1090 wound: husk -16.7 by player
+q235 1094 wound: husk -16.7 by player
+q235 1094 wound: husk -16.7 by player
+q235 1094 wound: husk -16.7 by player
+q235 1098 wound: husk -16.7 by player
+q235 1098 wound: husk -16.7 by player
+q235 1098 wound: husk -16.7 by player
+q235 1102 wound: husk -16.7 by player
+q235 1102 wound: husk -16.7 by player
+q235 1102 wound: husk -16.7 by player
+q235 1106 wound: husk -16.7 by player
+q235 1106 wound: husk -16.7 by player
+q235 1106 wound: husk -16.7 by player
+q235 1110 wound: husk -16.7 by player
+q235 1110 wound: husk -16.7 by player
+q235 1110 wound: husk -16.7 by player
+q235 1114 wound: husk -16.7 by player
+q235 1114 wound: husk -16.7 by player
+q235 1114 wound: husk -16.7 by player
+q235 1118 wound: husk -16.7 by player
+q235 1118 wound: husk -16.7 by player
+q235 1118 wound: husk -16.7 by player
+q235 1122 wound: husk -16.7 by player
+q235 1122 wound: husk -16.7 by player
+q235 1122 wound: husk -16.7 by player
+q235 1126 wound: husk -16.7 by player
+q235 1126 wound: husk -16.7 by player
+q235 1126 wound: husk -16.7 by player
+q238 9_dragon: lost 351 368 368; recharge of main 0.00, off 0.47; wear 1, absorption 0
+q238 9_coeur at 20 ticks: light 300, using true
+shot plain_scarlet_q238_9_coeur_1.png  sky=0.830 ms/frame over 111 frames  fps=23  land=scarlet_wastes  dome=color
+q235 1231 wound: husk -150.0 by player
+q235 1231 wound: husk -150.0 by player
+q235 1231 wound: husk -150.0 by player
+q238 9_coeur at 64 ticks: light 342, using false
+shot plain_scarlet_q238_9_coeur_2.png  sky=0.827 ms/frame over 51 frames  fps=22  land=scarlet_wastes  dome=color
+q238 9_coeur: lost 150 150 150; recharge of main 0.69, off 0.00; wear 1, absorption 0
+q238 9_pp_dragon at 4 ticks: light 0, using true
+shot plain_scarlet_q238_9_pp_dragon_1.png  sky=0.876 ms/frame over 58 frames  fps=20  land=scarlet_wastes  dome=color
+q238 9_pp_dragon at 11 ticks: light 4, using true
+shot plain_scarlet_q238_9_pp_dragon_2.png  sky=0.797 ms/frame over 5 frames  fps=20  land=scarlet_wastes  dome=color
+q235 1300 wound: husk -16.7 by player
+q235 1300 wound: husk -16.7 by player
+q235 1300 wound: husk -16.7 by player
+q235 1304 wound: husk -16.7 by player
+q235 1304 wound: husk -16.7 by player
+q235 1304 wound: husk -16.7 by player
+q235 1308 wound: husk -16.7 by player
+q235 1308 wound: husk -16.7 by player
+q235 1308 wound: husk -16.7 by player
+q235 1312 wound: husk -16.7 by player
+q235 1312 wound: husk -16.7 by player
+q235 1312 wound: husk -16.7 by player
+q235 1316 wound: husk -16.7 by player
+q235 1316 wound: husk -16.7 by player
+q235 1316 wound: husk -16.7 by player
+q235 1320 wound: husk -16.7 by player
+q235 1320 wound: husk -16.7 by player
+q235 1320 wound: husk -16.7 by player
+q235 1324 wound: husk -16.7 by player
+q235 1324 wound: husk -16.7 by player
+q235 1324 wound: husk -16.7 by player
+q238 9_pp_dragon at 40 ticks: light 4, using true
+shot plain_scarlet_q238_9_pp_dragon_3.png  sky=0.852 ms/frame over 25 frames  fps=16  land=scarlet_wastes  dome=color
+q235 1328 wound: husk -16.7 by player
+q235 1328 wound: husk -16.7 by player
+q235 1328 wound: husk -16.7 by player
+q235 1332 wound: husk -16.7 by player
+q235 1332 wound: husk -16.7 by player
+q235 1332 wound: husk -16.7 by player
+q235 1336 wound: husk -16.7 by player
+q235 1336 wound: husk -16.7 by player
+q235 1336 wound: husk -16.7 by player
+q235 1340 wound: husk -16.7 by player
+q235 1340 wound: husk -16.7 by player
+q235 1340 wound: husk -16.7 by player
+q235 1344 wound: husk -16.7 by player
+q235 1344 wound: husk -16.7 by player
+q235 1344 wound: husk -16.7 by player
+q238 9_pp_dragon: lost 201 201 201; recharge of main 0.00, off 0.68; wear 1, absorption 0
+q238 9_pp_coeur at 20 ticks: light 300, using true
+shot plain_scarlet_q238_9_pp_coeur.png  sky=0.862 ms/frame over 75 frames  fps=22  land=scarlet_wastes  dome=color
+q235 1427 wound: husk -150.0 by player
+q235 1427 wound: husk -150.0 by player
+q235 1427 wound: husk -150.0 by player
+q238 9_pp_coeur: lost 150 150 150; recharge of main 0.74, off 0.00; wear 1, absorption 0
+q235 1508 wound: husk -16.7 by player
+q238 9_cote_dragon at 16 ticks: light 4, using true
+shot plain_scarlet_q238_9_cote_dragon_1.png  sky=0.867 ms/frame over 111 frames  fps=22  land=scarlet_wastes  dome=color
+q235 1512 wound: husk -16.7 by player
+q235 1512 wound: husk -16.7 by player
+q235 1516 wound: husk -16.7 by player
+q235 1516 wound: husk -16.7 by player
+q235 1520 wound: husk -16.7 by player
+q235 1520 wound: husk -16.7 by player
+q235 1524 wound: husk -16.7 by player
+q235 1524 wound: husk -16.7 by player
+q235 1528 wound: husk -16.7 by player
+q235 1528 wound: husk -16.7 by player
+q235 1532 wound: husk -16.7 by player
+q235 1532 wound: husk -16.7 by player
+q238 9_cote_dragon at 40 ticks: light 4, using true
+shot plain_scarlet_q238_9_cote_dragon_2.png  sky=0.887 ms/frame over 24 frames  fps=20  land=scarlet_wastes  dome=color
+q235 1536 wound: husk -16.7 by player
+q235 1536 wound: husk -16.7 by player
+q235 1540 wound: husk -16.7 by player
+q235 1540 wound: husk -16.7 by player
+q235 1544 wound: husk -16.7 by player
+q235 1544 wound: husk -16.7 by player
+q235 1548 wound: husk -16.7 by player
+q235 1548 wound: husk -16.7 by player
+q235 1552 wound: husk -16.7 by player
+q235 1552 wound: husk -16.7 by player
+q235 1556 wound: husk -16.7 by player
+q235 1556 wound: husk -16.7 by player
+q235 1560 wound: husk -16.7 by player
+q235 1560 wound: husk -16.7 by player
+q235 1564 wound: husk -16.7 by player
+q235 1564 wound: husk -16.7 by player
+q235 1568 wound: husk -16.7 by player
+q235 1568 wound: husk -16.7 by player
+q235 1572 wound: husk -16.7 by player
+q235 1572 wound: husk -16.7 by player
+q235 1576 wound: husk -16.7 by player
+q235 1576 wound: husk -16.7 by player
+q235 1580 wound: husk -16.7 by player
+q235 1580 wound: husk -16.7 by player
+q235 1584 wound: husk -16.7 by player
+q235 1584 wound: husk -16.7 by player
+q235 1588 wound: husk -16.7 by player
+q235 1588 wound: husk -16.7 by player
+q235 1592 wound: husk -16.7 by player
+q235 1592 wound: husk -16.7 by player
+q238 9_cote_dragon: lost 351 368; recharge of main 0.00, off 0.47; wear 1, absorption 0
+q238 9_prepare: lost 0; recharge of main 0.00, off 0.00; wear 0, absorption 0
+shot plain_scarlet_q239_tir_simple.png  sky=0.863 ms/frame over 254 frames  fps=26  land=scarlet_wastes  dome=color
+q235 1758 wound: husk -59.0 by player
+q235 1758 wound: husk -59.0 by player
+q235 1758 wound: husk -59.0 by player
+q239 bow simple: lost [177], effects [[], []], arrows left 4, recharge 0.0
+q235 1844 wound: husk -6.3 by player
+q235 1844 wound: husk -6.3 by player
+q235 1844 wound: husk -6.3 by player
+q238 9_prepare: lost 19; recharge of main 0.00, off 0.00; wear 1, absorption 0
+shot plain_scarlet_q239_tir_poison.png  sky=0.853 ms/frame over 234 frames  fps=26  land=scarlet_wastes  dome=color
+q235 1936 wound: husk -59.0 by player
+q235 1936 wound: husk -59.0 by player
+q235 1936 wound: husk -59.0 by player
+q239 bow poison: lost [177], effects [[effect.minecraft.slowness x 4, Duration: 21], []], arrows left 4, recharge 0.0
+q235 2015 wound: husk -26.0 by player
+q238 9_prepare: lost 26; recharge of main 0.00, off 0.00; wear 1, absorption 0
+q235 2108 wound: husk -177.1 by player
+shot plain_scarlet_q239_tir_proche.png  sky=0.874 ms/frame over 229 frames  fps=21  land=scarlet_wastes  dome=color
+q239 bow proche: lost [177], effects [[], []], arrows left 4, recharge 0.0
+q239 may be struck: [cow true, villager true, iron_golem true, wolf false]
+q235 2170 wound: cow -58.0 by player
+q235 2174 wound: cow -58.0 by player
+q235 2178 wound: cow -58.0 by player
+q235 2182 wound: cow -58.0 by player
+q235 2186 wound: cow -58.0 by player
+q235 2190 wound: cow -58.0 by player
+q239 the grimoire on peaceful ones: [cow 348, villager 0, iron_golem 0, wolf 1980]
+q235 2208 wound: cow -340282346638528860000000000000000000000.0 by genericKill
+q235 2208 wound: villager -340282346638528860000000000000000000000.0 by genericKill
+q235 2208 wound: iron_golem -340282346638528860000000000000000000000.0 by genericKill
+q235 2208 wound: wolf -340282346638528860000000000000000000000.0 by genericKill
+q235 done
+done
