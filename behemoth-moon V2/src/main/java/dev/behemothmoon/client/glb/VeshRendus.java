@@ -120,6 +120,12 @@ public final class VeshRendus {
             if (m == null || s <= 0.01F || a.porte(partial) <= 0.2F) {
                 return;
             }
+            // (whoever stands under it does not look at it from the inside)
+            var oeil = net.minecraft.client.Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
+            double ox = oeil.x - a.getX(), oz = oeil.z - a.getZ();
+            if (ox * ox + oz * oz < 2.9 * 2.9 && oeil.y < a.getY() + PoingDeVesh.HAUT && oeil.y > a.getY() + PoingDeVesh.HAUT * (1 - s) - 1.2) {
+                return;
+            }
             float rentre = (1 - s) * (BOUT - COUDE);
             Vector3f z = new Vector3f(0, -1, 0), x = new Vector3f(Mth.cos(a.getYRot() * Mth.DEG_TO_RAD), 0, Mth.sin(a.getYRot() * Mth.DEG_TO_RAD)), y = new Vector3f(z).cross(x);
             ps.pushPose();

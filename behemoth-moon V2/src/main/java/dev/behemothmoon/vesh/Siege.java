@@ -849,6 +849,11 @@ public final class Siege {
         dev.behemothmoon.creature.LegionBrain.trace("vesh " + s);
     }
 
+    /** (for the film) his fist waits for two minutes. */
+    public void sansPoing(ServerLevel w) {
+        prochainPoing = w.getGameTime() + 2400;
+    }
+
     /** (for the film) the guards leave their anchors. */
     public void sansGarde(ServerLevel w) {
         for (Poste q : postes) {
