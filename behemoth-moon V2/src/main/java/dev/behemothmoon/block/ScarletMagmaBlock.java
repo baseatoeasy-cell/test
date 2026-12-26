@@ -24,6 +24,9 @@ public class ScarletMagmaBlock extends MagmaBlock {
 
     @Override
     public void stepOn(Level level, BlockPos pos, BlockState state, Entity entity) {
+        if (level.dimension() == dev.behemothmoon.kharzuul.Revanche.MONDE) {
+            return; // (the memory of the stone: its fires light the way, they are not one more enemy)
+        }
         if (!entity.isSteppingCarefully() && entity instanceof LivingEntity living && !EnchantmentHelper.hasFrostWalker(living)) {
             entity.hurt(level.damageSources().hotFloor(), DAMAGE);
         }

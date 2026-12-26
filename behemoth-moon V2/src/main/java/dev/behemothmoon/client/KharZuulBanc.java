@@ -103,10 +103,8 @@ final class KharZuulBanc {
         KharZuulFilm.versStatue(mc);
         for (int n = 0; n < 3; n++) {
             int d = n;
-            KharZuulFilm.moment("niveau " + d, 1.5, false, () -> {
-                KharZuulFilm.toucher(mc);
-                RevancheEcran.montrerNiveaux();
-            }, null);
+            KharZuulFilm.moment("demande " + d, 2, false, () -> KharZuulFilm.toucher(mc), null);
+            KharZuulFilm.moment("niveau " + d, 1.5, false, RevancheEcran::montrerNiveaux, null);
             KharZuulFilm.moment("oui " + d, 10, false, () -> {
                 RevancheEcran.choisirNiveau(d);
                 niveau = new String[]{"NORMAL", "DIFFICILE", "CAUCHEMAR"}[d];
@@ -158,6 +156,9 @@ final class KharZuulBanc {
                 k.moveTo(k.siege().x, k.siege().y, k.siege().z, 180, 0);
                 k.yBodyRot = k.yHeadRot = 180;
                 p.removeAllEffects();
+                for (var i : p.getInventory().armor) {
+                    i.setDamageValue(0); // (his blows wear it out: a helmet lasts thirty of them)
+                }
                 p.setDeltaMovement(Vec3.ZERO);
                 p.connection.teleport(k.siege().x, k.siege().y + 0.02, k.siege().z - e.loin, 0, 0);
                 depart = new Vec3(k.siege().x, k.siege().y, k.siege().z - e.loin);
@@ -200,7 +201,7 @@ final class KharZuulBanc {
                 t += c.net;
             }
         }
-        ecrire(String.format(Locale.ROOT, "%s | %s | vie %d phase %d | %s | %d coups | brut %.1f | net %.1f | recul %.1f |%s", n == 0 ? "RATE" : "ok", e.nom, e.vie, e.phase, niveau, n, s, t, p.position().distanceTo(depart), b));
+        ecrire(String.format(Locale.ROOT, "%s | %s | vie %d phase %d | %s | %d coups | brut %.1f | net %.1f | recul %.1f |%s", n > 0 ? "ok" : e.nom.equals("BOND") ? "esquive" : "RATE", e.nom, e.vie, e.phase, niveau, n, s, t, p.position().distanceTo(depart), b));
         return true;
     }
 
@@ -216,6 +217,11 @@ final class KharZuulBanc {
             p.connection.teleport(k.siege().x, k.siege().y + 0.02, k.siege().z - 16, 0, 0);
         }
         libre++;
+        if (libre % 100 == 0) {
+            for (var i : p.getInventory().armor) {
+                i.setDamageValue(0);
+            }
+        }
         Minecraft.getInstance().execute(() -> KharZuulFilm.bougerBanc(libre % 400 < 130));
         if (libre % 20 == 0) {
             for (var x : p.serverLevel().getEntitiesOfClass(fr.behemoon.syrkha.Syrkha.class, new AABB(k.blockPosition()).inflate(90), LivingEntity::isAlive)) {

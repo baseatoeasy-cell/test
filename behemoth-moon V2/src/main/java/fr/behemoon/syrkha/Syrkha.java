@@ -99,6 +99,7 @@ public final class Syrkha extends PathfinderMob implements GeoEntity {
         Syrkha s=SyrkhaModule.DRAGON.get().create(world);
         if(s==null)return null;
         s.entityData.set(ASH,true);
+        s.bar.setVisible(false); // (his own bars are enough)
         s.king=master;s.xpReward=0;s.nest=BlockPos.containing(feet);
         s.getAttribute(Attributes.MAX_HEALTH).addPermanentModifier(new AttributeModifier(ASH_ID,"Raised from ash",ASH_HEALTH-1,AttributeModifier.Operation.MULTIPLY_TOTAL));
         s.getAttribute(Attributes.ATTACK_DAMAGE).addPermanentModifier(new AttributeModifier(ASH_ID,"Raised from ash",ASH_STRENGTH-1,AttributeModifier.Operation.MULTIPLY_TOTAL));
@@ -161,8 +162,8 @@ public final class Syrkha extends PathfinderMob implements GeoEntity {
             Vec3 tip=point(random.nextBoolean()?6:7,1),mid=point(5,1),p=mid.lerp(tip,random.nextFloat());
             if(random.nextInt(4)==0)p=mid.lerp(point(random.nextBoolean()?1:3,1),random.nextFloat());
             p=p.add(random.nextGaussian()*.4,random.nextGaussian()*.25,random.nextGaussian()*.4);
-            net.minecraft.core.particles.ParticleOptions kind=random.nextInt(9)==0?net.minecraft.core.particles.ParticleTypes.FLAME
-                :random.nextInt(8)==0?dev.behemothmoon.registry.ModParticles.KHAR_BRAISE.get():dev.behemothmoon.registry.ModParticles.KHAR_CENDRE.get();
+            if(level().getNearestPlayer(p.x,p.y,p.z,7,false)!=null)continue; // (right before the eyes a flake of ash is a black square)
+            net.minecraft.core.particles.ParticleOptions kind=random.nextInt(4)==0?dev.behemothmoon.registry.ModParticles.KHAR_BRAISE.get():dev.behemothmoon.registry.ModParticles.KHAR_CENDRE.get();
             level().addParticle(kind,true,p.x,p.y,p.z,random.nextGaussian()*.02,-.05,random.nextGaussian()*.02);
         }
     }
@@ -513,7 +514,7 @@ public final class Syrkha extends PathfinderMob implements GeoEntity {
                 if((t-6)%8==0){struck.clear();line(o,e,2.2,16,true);}
                 if(t%(ash()?9:3)==0){
                     if(!ash() && e.distanceToSqr(want)>4)dev.behemothmoon.creature.DragonFire.burn(level(),e,1.4,this);
-                    dev.behemothmoon.creature.DragonFire.scorch(level(),e,this);
+                    if(!ash())dev.behemothmoon.creature.DragonFire.scorch(level(),e,this); // (the fire of those of ash is his: drawn, never set down)
                 }
             }
             if(t>=46) {
@@ -700,7 +701,7 @@ public final class Syrkha extends PathfinderMob implements GeoEntity {
                     }
                     if(t>=18 && t%3==0) {
                         if(!ash() && e.distanceTo(o)<full-1)dev.behemothmoon.creature.DragonFire.burn(level(),e,1.4,this);
-                        dev.behemothmoon.creature.DragonFire.scorch(level(),e,this);
+                        if(!ash())dev.behemothmoon.creature.DragonFire.scorch(level(),e,this);
                     }
                 }
             }

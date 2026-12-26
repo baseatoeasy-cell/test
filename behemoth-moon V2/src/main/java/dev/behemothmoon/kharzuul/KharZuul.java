@@ -2320,7 +2320,7 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
                 // beside the target, between it and him, a little higher than its head: his fist stops where it stands
                 Vec3 r = position().subtract(c).multiply(1, 0, 1);
                 r = r.lengthSqr() < 1 ? f.scale(-1) : r.normalize();
-                Vec3 b = c.add(r.scale(2.95)).add(g.scale(k == 0 ? -2.25 : 2.25)).add(0, 3.3, 0), n = c.add(0, 1.0, 0).subtract(b).normalize();
+                Vec3 b = c.add(r.scale(2.40)).add(g.scale(k == 0 ? -2.85 : 2.85)).add(0, 3.3, 0), n = c.add(0, 1.0, 0).subtract(b).normalize();
                 Sorts.envoyer(w, b, Sorts.PASSAGE, n.x, n.y, n.z, t, getId(), k + 1, ENTREE[k][0], ENTREE[k][1], DEVANT, 2.8);
             }
             if (passe(av, ap, coup[k])) {
