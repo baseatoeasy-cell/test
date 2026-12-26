@@ -165,7 +165,8 @@ public final class Siege {
 
     private void message(ServerLevel w, String cle, Object... quoi) {
         for (UUID u : membres) {
-            if (w.getServer().getPlayerList().getPlayer(u) instanceof ServerPlayer p) {
+            ServerPlayer p = w.getServer().getPlayerList().getPlayer(u);
+            if (p != null) {
                 p.sendSystemMessage(Component.translatable("behemothmoon.vesh." + cle, quoi).withStyle(s -> s.withColor(0xE0355F).withItalic(true)));
             }
         }
@@ -839,6 +840,37 @@ public final class Siege {
 
     static void trace(String s) {
         dev.behemothmoon.creature.LegionBrain.trace("vesh " + s);
+    }
+
+    /** (for the film) the guards leave their anchors. */
+    public void sansGarde(ServerLevel w) {
+        for (Poste q : postes) {
+            for (UUID u : new ArrayList<>(q.garde)) {
+                if (w.getEntity(u) instanceof LivingEntity e) {
+                    tous.remove(u);
+                    e.discard();
+                }
+            }
+            q.garde.clear();
+            if (q.ancre != null && w.getEntity(q.ancre) instanceof AncreVesh a) {
+                a.garder(false);
+            }
+        }
+    }
+
+    /** Where the anchors that are falling, or have fallen, strike. */
+    public List<Vec3> chutes() {
+        List<Vec3> l = new ArrayList<>();
+        for (Poste q : postes) {
+            if (q.etat == 1) {
+                l.add(q.lieu);
+            }
+        }
+        return l;
+    }
+
+    public Vec3 descente() {
+        return acte == EtatVesh.BRAS ? descente : null;
     }
 
     public List<Vec3> ancres() {

@@ -1,0 +1,305 @@
+package dev.behemothmoon.client;
+
+import dev.behemothmoon.BehemothMoon;
+import dev.behemothmoon.vesh.AncreVesh;
+import dev.behemothmoon.vesh.CoeurTombe;
+import dev.behemothmoon.vesh.LuneVesh;
+import dev.behemothmoon.vesh.Siege;
+import dev.behemothmoon.vesh.VeshRegistre;
+import net.minecraft.client.Minecraft;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.BiomeTags;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+
+import java.util.List;
+import java.util.function.IntConsumer;
+
+/** Never runs in a normal game (see KharZuulFilm): the night of Vesh, from the moonrise to the fallen heart, filmed in the real game. */
+final class VeshFilm {
+
+    private static final boolean VUES = Boolean.getBoolean("behemothmoon.skyshots.film.court");
+    private static volatile BlockPos rive, plaine;
+    /** What the eyes follow. */
+    private static volatile Vec3 vise;
+
+    private VeshFilm() {
+    }
+
+    static Vec3 vise() {
+        return vise;
+    }
+
+    private static void log(String s) {
+        BehemothMoon.LOGGER.info("[SkyShots] film: {}", s);
+    }
+
+    private static void moment(String nom, double s, boolean f, Runnable debut, IntConsumer chaque) {
+        KharZuulFilm.moment(nom, s, f, debut, chaque);
+    }
+
+    private static boolean mer(ServerLevel w, int x, int z) {
+        Holder<Biome> b = w.getUncachedNoiseBiome(x >> 2, 16, z >> 2);
+        return b.is(BiomeTags.IS_OCEAN) || b.is(BiomeTags.IS_RIVER);
+    }
+
+    private static boolean ras(ServerLevel w, int x, int z) {
+        Holder<Biome> b = w.getUncachedNoiseBiome(x >> 2, 16, z >> 2);
+        return b.is(net.minecraft.world.level.biome.Biomes.PLAINS) || b.is(net.minecraft.world.level.biome.Biomes.SUNFLOWER_PLAINS) || b.is(net.minecraft.world.level.biome.Biomes.SAVANNA) || b.is(net.minecraft.world.level.biome.Biomes.DESERT)
+                || b.is(net.minecraft.world.level.biome.Biomes.MEADOW);
+    }
+
+    /** A shore with the sea to the east, where the moon rises; a plain, flat all round. */
+    private static void chercher(ServerLevel w) {
+        for (int r = 0; r < 6000 && (rive == null || plaine == null); r += 32) {
+            for (int k = 0; k < Math.max(1, r / 6); k++) {
+                double a = 6.283 * k / Math.max(1, r / 6);
+                int x = (int) (r * Math.cos(a)), z = (int) (r * Math.sin(a));
+                if (rive == null && !mer(w, x, z) && mer(w, x + 26, z) && mer(w, x + 60, z) && mer(w, x + 100, z) && mer(w, x + 70, z + 40) && mer(w, x + 70, z - 40)) {
+                    int h = w.getChunk(x >> 4, z >> 4).getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+                    if (h > 61 && h < 74) {
+                        rive = new BlockPos(x, h + 1, z);
+                    }
+                }
+                if (plaine == null && ras(w, x, z)) {
+                    boolean b = true;
+                    for (int q = 0; q < 8 && b; q++) {
+                        b = ras(w, x + (int) (62 * Math.cos(q * 0.785)), z + (int) (62 * Math.sin(q * 0.785)));
+                    }
+                    int h = b ? w.getChunk(x >> 4, z >> 4).getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) : 0;
+                    if (b && h > 62 && h < 90) {
+                        plaine = new BlockPos(x, h + 1, z);
+                    }
+                }
+            }
+        }
+        log("rive " + rive + ", plaine " + plaine);
+    }
+
+    private static void aller(BlockPos q, float yaw, float pitch) {
+        KharZuulFilm.serveur((p, k) -> {
+            BlockPos o = q == null ? new BlockPos(0, 100, 0) : q;
+            int y = p.serverLevel().getChunk(o.getX() >> 4, o.getZ() >> 4).getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, o.getX() & 15, o.getZ() & 15) + 1;
+            p.connection.teleport(o.getX() + 0.5, y, o.getZ() + 0.5, yaw, pitch);
+            p.setDeltaMovement(Vec3.ZERO);
+        });
+    }
+
+    private static void solide(ServerPlayer p) {
+        p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, -1, 3, false, false, false));
+        p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, -1, 3, false, false, false));
+        p.setHealth(p.getMaxHealth());
+        p.getFoodData().setFoodLevel(20);
+    }
+
+    private static void tenir(int i) {
+        if (i % 5 == 0) {
+            KharZuulFilm.serveur((p, k) -> p.setHealth(p.getMaxHealth()));
+        }
+        if (i % 40 == 20) {
+            KharZuulFilm.serveur((p, k) -> LuneVesh.sieges().forEach(s -> log("siege : " + s.etat())));
+        }
+    }
+
+    private static Siege siege() {
+        List<Siege> l = LuneVesh.sieges();
+        return l.isEmpty() ? null : l.get(0);
+    }
+
+    /** Set down some way from a point, turned towards it, the moon behind it if one can. */
+    private static void devant(Vec3 c, double loin, double haut) {
+        KharZuulFilm.serveur((p, k) -> {
+            Vec3 o = c.add(-loin, 0, loin * 0.35);
+            int y = p.serverLevel().getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) Math.floor(o.x), (int) Math.floor(o.z));
+            p.connection.teleport(o.x, y + 0.1, o.z, -90, -6);
+            p.setDeltaMovement(Vec3.ZERO);
+            vise = c.add(0, haut, 0);
+        });
+    }
+
+    static void scenario(Minecraft mc) {
+        moment("voyage", 16, false, () -> {
+            LuneVesh.retenue = true;
+            mc.options.hideGui = false;
+            mc.options.bobView().set(true);
+            mc.options.renderDistance().set(10);
+            for (String o : new String[]{"gamemode creative @s", "execute in minecraft:overworld run tp @s 0 160 0", "time set 9000", "gamerule doMobSpawning false", "gamerule sendCommandFeedback false", "gamerule announceAdvancements false",
+                    "gamerule doWeatherCycle false", "weather clear", "gamerule keepInventory true", "difficulty hard"}) {
+                KharZuulFilm.ordre(o);
+            }
+            KharZuulFilm.serveur((p, k) -> chercher(p.serverLevel()));
+        }, null);
+        moment("la rive", 14, false, () -> aller(rive, -90, -14), null);
+        moment("ce soir", 3, false, () -> KharZuulFilm.ordre("behemothmoon vesh ce_soir"), i -> {
+            if (i == 30) {
+                KharZuulFilm.serveur((p, k) -> p.serverLevel().setDayTime(Math.floorDiv(p.serverLevel().getDayTime(), 24000L) * 24000L + 13350));
+            }
+        });
+        moment("l'attendre", 90, false, () -> KharZuulFilm.fixer(-90, -9), i -> {
+            if (dev.behemothmoon.client.fx.VeshCiel.depuis() > 6) {
+                KharZuulFilm.passer = true;
+            }
+        });
+        moment("elle se leve", 9, true, null, i -> KharZuulFilm.fixer(-90, -8));
+        moment("elle monte, sans film", 12, false, null, null);
+        moment("elle monte", 7, true, null, i -> KharZuulFilm.fixer(-90, -13 - 0.05F * i));
+        moment("elle monte encore, sans film", 12, false, null, null);
+        moment("elle est la", 9, true, null, i -> KharZuulFilm.fixer(-90 + 0.10F * (i - 60), i < 100 ? -16 : -4));
+        moment("la terre", 8, true, null, i -> KharZuulFilm.fixer(-90 + 1.15F * i, -3));
+        if (VUES) {
+            moment("fin", 1, false, null, null);
+            return;
+        }
+        moment("la plaine", 14, false, () -> {
+            aller(plaine, -90, -10);
+            KharZuulFilm.serveur((p, k) -> {
+                KharZuulFilm.equiper(p);
+                p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new ItemStack(net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(BehemothMoon.id("legion_sword"))));
+                solide(p);
+            });
+        }, null);
+        moment("le siege", 11.5, true, () -> {
+            LuneVesh.retenue = false;
+            KharZuulFilm.fixer(-90, -12);
+        }, i -> {
+            tenir(i);
+            Siege s = siege();
+            if (s != null && !s.chutes().isEmpty()) {
+                vise = s.chutes().get(s.chutes().size() - 1).add(0, 5, 0);
+                KharZuulFilm.fixer();
+            }
+        });
+        moment("vers une ancre", 3, false, () -> KharZuulFilm.serveur((p, k) -> {
+            Siege s = siege();
+            log("ancres : " + (s == null ? "pas de siege" : s.ancres()));
+            if (s != null && !s.ancres().isEmpty()) {
+                devant(s.ancres().get(0), 15, 4.2);
+            }
+        }), VeshFilm::tenir);
+        moment("sa garde", 9, true, null, VeshFilm::tenir);
+        moment("la garde tombee, avant", 1.5, false, () -> KharZuulFilm.serveur((p, k) -> {
+            Siege s = siege();
+            if (s != null) {
+                s.sansGarde(p.serverLevel());
+                devant(s.ancres().get(0), 9, 4.2);
+            }
+        }), VeshFilm::tenir);
+        moment("on la frappe", 4, true, null, i -> {
+            tenir(i);
+            if (i % 9 == 4) {
+                KharZuulFilm.serveur((p, k) -> {
+                    AncreVesh a = p.serverLevel().getEntitiesOfClass(AncreVesh.class, new AABB(p.blockPosition()).inflate(30)).stream().findFirst().orElse(null);
+                    if (a != null) {
+                        a.hurt(p.damageSources().playerAttack(p), 60);
+                    }
+                });
+            }
+        });
+        moment("elle cede", 5, true, () -> KharZuulFilm.ordre("behemothmoon vesh avancer"), VeshFilm::tenir);
+        moment("le poing, avant", 2, false, () -> {
+            vise = null;
+            KharZuulFilm.serveur((p, k) -> {
+                BlockPos q = plaine;
+                p.serverLevel().getEntitiesOfClass(LivingEntity.class, new AABB(p.blockPosition()).inflate(160), LuneVesh::tient).forEach(net.minecraft.world.entity.Entity::discard);
+                p.connection.teleport(q.getX(), p.serverLevel().getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, q.getX(), q.getZ()) + 0.1, q.getZ(), -90, -10);
+            });
+            KharZuulFilm.fixer(-90, -14);
+        }, VeshFilm::tenir);
+        moment("le poing", 5.2, true, () -> KharZuulFilm.ordre("behemothmoon vesh poing"), i -> {
+            tenir(i);
+            KharZuulFilm.fixer(-90, i < 44 ? -26 : -8);
+        });
+        moment("les autres", 6, false, () -> KharZuulFilm.ordre("behemothmoon vesh avancer"), i -> {
+            tenir(i);
+            if (i == 60) {
+                KharZuulFilm.ordre("behemothmoon vesh avancer");
+            }
+        });
+        moment("avant le bras", 2, false, null, VeshFilm::tenir);
+        moment("le bras droit", 12, true, null, i -> {
+            tenir(i);
+            Siege s = siege();
+            Vec3 b = s == null ? null : s.descente();
+            if (b != null) {
+                KharZuulFilm.fixer();
+                vise = b.add(0, 2.4, 0);
+            }
+        });
+        moment("contre lui", 7, true, null, i -> {
+            tenir(i);
+            Siege s = siege();
+            Vec3 b = s == null ? null : s.lieuBras();
+            if (b != null) {
+                vise = b.add(0, 2.2, 0);
+            }
+        });
+        moment("il tombe", 2.2, true, () -> KharZuulFilm.ordre("behemothmoon vesh avancer"), VeshFilm::tenir);
+        moment("la lune se brise", 14, true, () -> {
+            vise = null;
+            KharZuulFilm.fixer(-90, -21);
+        }, i -> {
+            var c = coeur(mc);
+            if (c != null) {
+                KharZuulFilm.fixer();
+                vise = c.position().add(0, 1, 0);
+            }
+        });
+        moment("vers le coeur", 1.5, false, () -> KharZuulFilm.serveur((p, k) -> p.serverLevel().getEntitiesOfClass(CoeurTombe.class, new AABB(p.blockPosition()).inflate(60)).stream().findFirst().ifPresent(c -> devant(c.position(), 4.2, 1))), null);
+        moment("le coeur", 3, true, null, null);
+        moment("on l'ouvre", 3.5, true, () -> KharZuulFilm.serveur((p, k) -> p.serverLevel().getEntitiesOfClass(CoeurTombe.class, new AABB(p.blockPosition()).inflate(20)).stream().findFirst().ifPresent(c -> {
+            c.interact(p, InteractionHand.MAIN_HAND);
+            for (int i = 0; i < p.getInventory().getContainerSize(); i++) {
+                if (!p.getInventory().getItem(i).isEmpty()) {
+                    log("dans le sac : " + p.getInventory().getItem(i));
+                }
+            }
+        })), null);
+        moment("la Main, avant", 2, false, () -> {
+            vise = null;
+            KharZuulFilm.serveur((p, k) -> {
+                p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(VeshRegistre.MAIN.get()));
+                p.serverLevel().getEntitiesOfClass(ItemEntity.class, new AABB(p.blockPosition()).inflate(40)).forEach(net.minecraft.world.entity.Entity::discard);
+                Vec3 v = p.position().add(16, 0, 0);
+                for (int i = 0; i < 4; i++) {
+                    var m = dev.behemothmoon.registry.ModCreatures.TYPES.get("legionnaire_de_ligne").get().create(p.serverLevel());
+                    double x = v.x + (i % 2) * 2.4, z = v.z - 2 + 1.6 * i;
+                    m.moveTo(x, p.serverLevel().getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) Math.floor(x), (int) Math.floor(z)), z, 90, 0);
+                    m.setNoAi(true);
+                    p.serverLevel().addFreshEntity(m);
+                }
+            });
+            KharZuulFilm.fixer(-90, 2);
+        }, null);
+        moment("la Main", 5, true, null, i -> {
+            if (i == 14) {
+                mc.gameMode.useItem(mc.player, InteractionHand.MAIN_HAND);
+            }
+            KharZuulFilm.fixer(-90, i < 14 ? 2 : i < 44 ? -14 : -2);
+        });
+        moment("fin", 1, false, () -> KharZuulFilm.serveur((p, k) -> {
+            log("coeurs, avant " + p.getMaxHealth());
+            KharZuulFilm.ordre("behemothmoon vesh coeurs 4");
+        }), null);
+        moment("fin des fins", 1, false, () -> KharZuulFilm.serveur((p, k) -> log("coeurs, apres " + p.getMaxHealth())), null);
+    }
+
+    private static CoeurTombe coeur(Minecraft mc) {
+        for (var e : mc.level.entitiesForRendering()) {
+            if (e instanceof CoeurTombe c) {
+                return c;
+            }
+        }
+        return null;
+    }
+}

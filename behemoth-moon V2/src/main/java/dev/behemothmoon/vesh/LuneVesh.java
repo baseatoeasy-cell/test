@@ -55,6 +55,8 @@ public final class LuneVesh {
     private static final Map<UUID, EtatVesh> VUS = new HashMap<>();
     private static final List<Entity> CHASSES = new ArrayList<>();
     private static long lever = -1;
+    /** (the automatic film: the sky first, the siege when it is asked for) */
+    public static boolean retenue;
 
     private LuneVesh() {
     }
@@ -191,7 +193,7 @@ public final class LuneVesh {
             return;
         }
         // whoever has beaten him and stands under the sky is found
-        if (t - lever >= MONTEE && BMConfig.getB(BMConfig.VESH_SIEGE) && w.getDifficulty() != net.minecraft.world.Difficulty.PEACEFUL && reste(w) > 1200) {
+        if (!retenue && t - lever >= MONTEE && BMConfig.getB(BMConfig.VESH_SIEGE) && w.getDifficulty() != net.minecraft.world.Difficulty.PEACEFUL && reste(w) > 1200) {
             for (ServerPlayer p : w.players()) {
                 if (SIEGES.size() >= 4 || !p.isAlive() || p.isSpectator() || SIEGES.stream().anyMatch(s -> s.concerne(p)) || !vainqueur(p) || d.avancee.getOrDefault(p.getUUID(), 0) > 4) {
                     continue;

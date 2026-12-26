@@ -103,7 +103,7 @@ public final class PoingDeVesh extends Entity {
         Sorts.envoyer(w, c, Sorts.ONDE, 16, 8.5, 1.8);
         BMNetwork.shake(w, c, 44, 1.8F, 18);
         Siege.son(w, c, "creature.khar_zuul.poing", 5.0F, 0.65F);
-        DamageSource s = maitre != null ? damageSources().indirectMagic(this, maitre) : damageSources().source(net.minecraft.world.damagesource.DamageTypes.MOB_PROJECTILE, this);
+        DamageSource s = maitre != null ? damageSources().indirectMagic(this, maitre) : damageSources().mobProjectile(this, null);
         for (LivingEntity e : w.getEntitiesOfClass(LivingEntity.class, new AABB(c, c).inflate(RAYON + 1, 6, RAYON + 1), LivingEntity::isAlive)) {
             if (maitre != null ? e == maitre || e instanceof Player p && !maitre.canHarmPlayer(p) || maitre.isAlliedTo(e) || e instanceof net.minecraft.world.entity.OwnableEntity o && maitre.getUUID().equals(o.getOwnerUUID())
                     : LuneVesh.tient(e) || e instanceof Player p && (p.isCreative() || p.isSpectator()) || !(e instanceof Player)) {

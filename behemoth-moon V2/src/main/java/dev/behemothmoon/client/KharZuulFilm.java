@@ -94,6 +94,11 @@ public final class KharZuulFilm {
         BehemothMoon.LOGGER.info("[SkyShots] film: {}", s);
     }
 
+    /** Eyes on a direction, or free again (null). */
+    static void fixer(float... f) {
+        fixe = f == null || f.length < 2 ? null : f;
+    }
+
     /** Called until it says it is over. */
     static boolean tourner(Minecraft mc) {
         if (!marche && !fini) {
@@ -141,6 +146,8 @@ public final class KharZuulFilm {
         if (KharZuulBanc.OUI) {
             mc.noRender = true; // (nothing to see: the ticks go as fast as they can)
             KharZuulBanc.scenario(mc);
+        } else if (Boolean.getBoolean("behemothmoon.skyshots.film.vesh")) {
+            VeshFilm.scenario(mc);
         } else {
             scenario(mc);
         }
@@ -203,7 +210,7 @@ public final class KharZuulFilm {
                 images++;
                 t = images / 24.0;
                 if (images % 120 == 0) {
-                    log(String.format(Locale.ROOT, "%d images (%.0f s), %.1f par seconde, moment %s, %s", images, t, 1000.0 * images / Math.max(1, System.currentTimeMillis() - mur), MOMENTS.get(moment).nom, KharZuulScene.etat()));
+                    log(String.format(Locale.ROOT, "%d images (%.0f s), %.1f par seconde, moment %s, %s", images, t, 1000.0 * images / Math.max(1, System.currentTimeMillis() - mur), MOMENTS.get(moment).nom, KharZuulScene.etat() + ", " + dev.behemothmoon.client.fx.VeshCiel.etat()));
                 }
             }
             // the next image is a twenty-fourth of a second later, whatever the clock on the wall says
@@ -297,7 +304,7 @@ public final class KharZuulFilm {
         });
     }
 
-    private static void equiper(ServerPlayer p) {
+    static void equiper(ServerPlayer p) {
         p.setGameMode(GameType.SURVIVAL);
         p.getInventory().clearContent();
         p.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.NETHERITE_HELMET));
@@ -1101,11 +1108,11 @@ public final class KharZuulFilm {
             p.xRotO = p.getXRot();
             return;
         }
-        if (p == null || k == null || mc.screen != null) {
+        if (p == null || k == null && VeshFilm.vise() == null || mc.screen != null) {
             return;
         }
         float partial = mc.getFrameTime();
-        Vec3 but = k.getPosition(partial).add(0, k.getBbHeight() * regardHaut, 0);
+        Vec3 but = k == null ? VeshFilm.vise() : k.getPosition(partial).add(0, k.getBbHeight() * regardHaut, 0);
         if (regardeAiles) {
             // one of the wyverns comes: he looks at her
             fr.behemoon.syrkha.Syrkha s = null;

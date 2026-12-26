@@ -108,6 +108,11 @@ public final class VeshCiel {
         return force;
     }
 
+    /** Seconds since it began to rise on this screen; 0: it is not there. */
+    public static float depuis() {
+        return etat.lever() < 0 ? 0 : age(0);
+    }
+
     /** There is something of it to draw, besides the sky. */
     static boolean peint() {
         return force > 0.01F || !ANCRES.isEmpty() || !POINGS.isEmpty() || !COEURS.isEmpty();
