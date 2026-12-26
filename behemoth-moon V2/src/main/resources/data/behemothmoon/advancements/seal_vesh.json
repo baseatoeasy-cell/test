@@ -1,0 +1,34 @@
+{
+  "parent": "behemothmoon:vesh_moon_seen",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:seal_vesh_moon"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.seal_vesh.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.seal_vesh.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "fait": {
+      "trigger": "behemothmoon:event",
+      "conditions": {
+        "event": "seal_vesh"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "fait"
+    ]
+  ],
+  "rewards": {
+    "experience": 300
+  }
+}

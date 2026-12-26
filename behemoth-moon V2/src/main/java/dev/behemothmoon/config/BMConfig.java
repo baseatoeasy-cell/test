@@ -34,6 +34,9 @@ public final class BMConfig {
     // ---------------- Moon cycle ----------------
     public static final ForgeConfigSpec.BooleanValue CYCLE_ENABLED;
     public static final ForgeConfigSpec.IntValue CYCLE_INTERVAL;
+    /** The moon of Vesh. */
+    public static final ForgeConfigSpec.BooleanValue VESH_ENABLED, VESH_SIEGE, VESH_LONGUE;
+    public static final ForgeConfigSpec.DoubleValue VESH_CHANCE;
     public static final ForgeConfigSpec.ConfigValue<List<? extends String>> CYCLE_WEIGHTS;
 
     // ---------------- Arsenal ----------------
@@ -437,6 +440,19 @@ public final class BMConfig {
                         "enhancedcelestials:harvest_moon, 40",
                         "behemothmoon:ordinary_night, 99"
                 ), o -> o instanceof String s && WEIGHT_ENTRY.matcher(s).matches());
+        b.pop();
+
+        b.comment(
+                "==============================================================",
+                " THE MOON OF VESH - the last and the rarest",
+                "==============================================================",
+                " It can only come once Khar'Zuul has been beaten in this world: the first time by itself on the next night,",
+                " then with its own chance every night (apart from the weights above), or with its seal."
+        ).push("vesh_moon");
+        VESH_ENABLED = b.define("enabled", true);
+        VESH_CHANCE = b.comment("Chance per night, once Khar'Zuul has been beaten (0.01 = 1%).").defineInRange("chance_per_night", 0.01, 0.0, 1.0);
+        VESH_SIEGE = b.comment("The night of combat for those who have beaten him (false: only the sky).").define("siege", true);
+        VESH_LONGUE = b.comment("That night lasts twice as long.").define("long_night", true);
         b.pop();
 
         b.comment(

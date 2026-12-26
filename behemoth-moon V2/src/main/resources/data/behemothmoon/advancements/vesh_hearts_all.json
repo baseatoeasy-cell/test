@@ -1,0 +1,34 @@
+{
+  "parent": "behemothmoon:vesh_heart",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:coeur_de_vesh"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.vesh_hearts_all.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.vesh_hearts_all.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "fait": {
+      "trigger": "behemothmoon:event",
+      "conditions": {
+        "event": "vesh_hearts_all"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "fait"
+    ]
+  ],
+  "rewards": {
+    "experience": 3000
+  }
+}

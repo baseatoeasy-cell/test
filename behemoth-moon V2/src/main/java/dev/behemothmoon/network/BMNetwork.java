@@ -20,7 +20,7 @@ import java.util.function.Supplier;
 public final class BMNetwork {
 
     /** Bumped whenever a packet changes: client and server must run the same version of the mod. */
-    private static final String PROTOCOL = "20";
+    private static final String PROTOCOL = "21";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             BehemothMoon.id("main"), () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
 
@@ -63,6 +63,7 @@ public final class BMNetwork {
         dev.behemothmoon.kharzuul.Audience.register(CHANNEL, 40); // Khar'Zuul on his throne (40, 41)
         dev.behemothmoon.kharzuul.Sorts.register(CHANNEL, 42); // what his blows look like
         dev.behemothmoon.kharzuul.Revanche.register(CHANNEL, 43); // his statue asks (43, 44)
+        dev.behemothmoon.vesh.EtatVesh.register(CHANNEL, 45); // the moon of Vesh, as each one sees it
         dev.behemothmoon.heritage.Pouvoirs.register(CHANNEL, 23); // v2.37.0 - the heritages' gestures
         dev.behemothmoon.heritage.Poignet.register(CHANNEL, 24); // v2.38.0 - the bracelet at the wrist
         dev.behemothmoon.val.Causerie.register(CHANNEL, 17); // v2.35.0 - the elders' words (17, 18)

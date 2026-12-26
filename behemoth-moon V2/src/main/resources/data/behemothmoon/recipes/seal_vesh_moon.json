@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "HLH",
+    "KSY",
+    "HCH"
+  ],
+  "key": {
+    "H": {
+      "item": "behemothmoon:heliorite"
+    },
+    "L": {
+      "item": "behemothmoon:legion_scale"
+    },
+    "K": {
+      "item": "behemothmoon:korvath_ingot"
+    },
+    "Y": {
+      "item": "behemothmoon:ysmera_sun"
+    },
+    "S": {
+      "item": "behemothmoon:seal_behemoth_moon"
+    },
+    "C": {
+      "item": "behemothmoon:syrkha_crystal"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:seal_vesh_moon",
+    "count": 1
+  }
+}

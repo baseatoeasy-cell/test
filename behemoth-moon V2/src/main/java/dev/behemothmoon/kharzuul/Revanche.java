@@ -682,6 +682,11 @@ public final class Revanche extends SavedData {
         }
     }
 
+    /** Points of experience for one player, over five seconds. */
+    public static void donner(ServerPlayer p, int points) {
+        DUS.add(new Du(p.getUUID(), points, 0));
+    }
+
     private static void payer(MinecraftServer s) {
         for (int i = DUS.size() - 1; i >= 0; i--) {
             Du d = DUS.get(i);

@@ -84,6 +84,7 @@ public final class GeneratedPack {
                 .resolve("enhancedcelestials").resolve("lunar").resolve("event")
                 .resolve(BehemothMoon.LUNAR_EVENT_ID.getPath() + ".json");
         write(eventFile, GSON.toJson(LunarEventJson.build()));
+        write(eventFile.resolveSibling(dev.behemothmoon.vesh.LuneVesh.ID.getPath() + ".json"), GSON.toJson(LunarEventJson.vesh()));
     }
 
     private static void write(Path file, String content) throws IOException {

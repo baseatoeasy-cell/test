@@ -245,6 +245,7 @@ public final class KharZuulScene {
 
     /** The white clouds of the day have nothing to do in this sky: they rise and are gone, and come back with the light. */
     private static void nuages(net.minecraft.client.renderer.DimensionSpecialEffects ciel) {
+        float force = Math.max(KharZuulScene.force, VeshCiel.force()); // (nor in the night of Vesh)
         if (cielDe != null && (cielDe != ciel || force < 0.01F)) {
             ecrireNuages(cielDe, nuagesAvant);
             cielDe = null;
@@ -706,7 +707,7 @@ public final class KharZuulScene {
         Minecraft mc = Minecraft.getInstance();
         float p = e.getPartialTick(), f = Mth.lerp(p, forceO, force);
         quads = 0;
-        if (mc.level == null || feu == null || f < 0.004F && ROIS.isEmpty() && OMBRES.isEmpty() && AILES.isEmpty() && SORTS.isEmpty()) {
+        if (mc.level == null || feu == null || f < 0.004F && !VeshCiel.peint() && ROIS.isEmpty() && OMBRES.isEmpty() && AILES.isEmpty() && SORTS.isEmpty()) {
             return;
         }
         RenderSystem.depthMask(false);
@@ -773,11 +774,12 @@ public final class KharZuulScene {
                 }
             }
         });
+        VeshCiel.peindre(e.getCamera(), t, vue, p);
         RenderSystem.depthMask(true);
     }
 
     /** One buffer, one shader, one call. (The way the camera is turned is put in the model view matrix, once: what the game leaves there differs from a stage to another.) */
-    private static void peindre(net.minecraft.client.Camera oeil, float t, Matrix4f vue, java.util.function.Consumer<Pinceau> quoi) {
+    static void peindre(net.minecraft.client.Camera oeil, float t, Matrix4f vue, java.util.function.Consumer<Pinceau> quoi) {
         BufferBuilder b = Tesselator.getInstance().getBuilder();
         b.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR_TEX_LIGHTMAP);
         Pinceau g = new Pinceau(b, new Matrix4f(), oeil, t);

@@ -198,6 +198,9 @@ public final class VeilleBlock extends BaseEntityBlock {
             if (a == null) {
                 return;
             }
+            if (advancement.equals("kharzuul_first_victory")) {
+                dev.behemothmoon.vesh.LuneVesh.vaincu(w, w.players().stream().filter(p -> p.distanceToSqr(boss) < 96 * 96 && !p.isSpectator()).toList()); // (his moon will come)
+            }
             for (ServerPlayer p : w.players()) {
                 if (p.distanceToSqr(boss) < 48 * 48 && !p.isSpectator()) { // (v2.38.0: in creative too, since the Lord now asks it of everyone)
                     var g = p.getAdvancements().getOrStartProgress(a);

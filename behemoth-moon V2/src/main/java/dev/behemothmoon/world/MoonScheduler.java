@@ -74,6 +74,9 @@ public final class MoonScheduler {
                 out.merge(entry.id(), entry.weight() / total / interval(), Double::sum);
             }
         }
+        double vesh = dev.behemothmoon.vesh.LuneVesh.chance(level);
+        out.replaceAll((id, c) -> c * (1 - vesh));
+        out.put(dev.behemothmoon.vesh.LuneVesh.ID, vesh);
         return out;
     }
 
@@ -112,6 +115,9 @@ public final class MoonScheduler {
             }
             if (data.cycleOverrides.containsKey(day)) {
                 return data.cycleOverrides.get(day);
+            }
+            if (cycle && dev.behemothmoon.vesh.LuneVesh.tiree(level, day)) {
+                return dev.behemothmoon.vesh.LuneVesh.ID; // (its own draw, before the others': the rarest)
             }
             return cycle ? regular(level, day, weights, interval) : ecEntries.get(day);
         }
@@ -206,10 +212,26 @@ public final class MoonScheduler {
             return SummonResult.NIGHT;
         }
         long night = targetNight(overworld);
-        BehemothSavedData data = BehemothSavedData.get(overworld);
-        if (data.summonedNights.contains(night)) {
+        if (BehemothSavedData.get(overworld).summonedNights.contains(night)) {
             return SummonResult.ALREADY_SUMMONED;
         }
+        return placer(overworld, event, night);
+    }
+
+    /** The next night that no seal has taken is this moon's, by day or by night (the first moon of Vesh). */
+    public static boolean imposer(ServerLevel overworld, ResourceLocation event) {
+        if (!ECBridge.available(overworld) || !ECBridge.canWrite() || !ECBridge.registeredEvents(overworld).contains(event)) {
+            return false;
+        }
+        long night = targetNight(overworld);
+        while (BehemothSavedData.get(overworld).summonedNights.contains(night)) {
+            night++;
+        }
+        return placer(overworld, event, night) == SummonResult.OK;
+    }
+
+    private static SummonResult placer(ServerLevel overworld, ResourceLocation event, long night) {
+        BehemothSavedData data = BehemothSavedData.get(overworld);
         Plan plan = plan(overworld);
         ResourceLocation planned = plan.at(overworld, night);
         if (event.equals(planned)) {

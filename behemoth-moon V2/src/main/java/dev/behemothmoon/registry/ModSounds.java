@@ -19,6 +19,10 @@ public final class ModSounds {
     public static final RegistryObject<SoundEvent> BEHEMOTH_RISE = register("behemoth_rise");
     /** Looping dark drone used as the moon's soundtrack by Enhanced Celestials. */
     public static final RegistryObject<SoundEvent> BEHEMOTH_AMBIENCE = register("behemoth_ambience");
+    /** The moon of Vesh: it rises, its heart beats, it breaks. */
+    public static final RegistryObject<SoundEvent> VESH_LEVER = register("vesh_lever");
+    public static final RegistryObject<SoundEvent> VESH_BATTEMENT = register("vesh_battement");
+    public static final RegistryObject<SoundEvent> VESH_BRISE = register("vesh_brise");
     /** Bright jingle at the start of the Happy Day. */
     public static final RegistryObject<SoundEvent> HAPPY_DAY = register("happy_day");
     /** Fanfare for EPIC and LEGENDARY advancements. */

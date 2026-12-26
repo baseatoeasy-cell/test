@@ -63,6 +63,9 @@ public final class LunarReport {
         if (MoonTracker.isBehemothActive(level)) {
             return Component.translatable("behemothmoon.status.moon_up", behemothName(level), TimeUtil.duration(TimeUtil.ticksUntilDay(level)));
         }
+        if (dev.behemothmoon.vesh.LuneVesh.levee(level)) {
+            return Component.translatable("behemothmoon.status.moon_up", ECBridge.eventName(level, dev.behemothmoon.vesh.LuneVesh.ID), TimeUtil.duration(dev.behemothmoon.vesh.LuneVesh.reste(level)));
+        }
         ResourceLocation event = ECBridge.currentEvent(level);
         if (event != null) {
             return Component.translatable("behemothmoon.status.moon_up", ECBridge.eventName(level, event), TimeUtil.duration(TimeUtil.ticksUntilDay(level)));
@@ -109,6 +112,7 @@ public final class LunarReport {
 
     /** Display order of the moons in the almanac's codex. */
     private static final List<ResourceLocation> CODEX_ORDER = List.of(
+            dev.behemothmoon.vesh.LuneVesh.ID,
             BehemothMoon.LUNAR_EVENT_ID,
             new ResourceLocation("enhancedcelestials", "blood_moon"),
             new ResourceLocation("enhancedcelestials", "super_blood_moon"),

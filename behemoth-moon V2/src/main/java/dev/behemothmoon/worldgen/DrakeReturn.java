@@ -55,7 +55,7 @@ public final class DrakeReturn extends SavedData {
 
     @SubscribeEvent
     public static void died(LivingDeathEvent e) {
-        if (!(e.getEntity() instanceof fr.behemoon.syrkha.Syrkha d) || !(d.level() instanceof ServerLevel level) || d.ash()) {
+        if (!(e.getEntity() instanceof fr.behemoon.syrkha.Syrkha d) || !(d.level() instanceof ServerLevel level) || d.ash() || dev.behemothmoon.vesh.LuneVesh.tient(d)) {
             return;
         }
         CompoundTag t = new CompoundTag();

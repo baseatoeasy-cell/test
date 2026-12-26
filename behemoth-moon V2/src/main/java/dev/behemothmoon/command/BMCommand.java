@@ -94,6 +94,7 @@ public final class BMCommand {
                             return 1;
                         }))))
                 .then(dev.behemothmoon.kharzuul.Commandes.noeud())
+                .then(dev.behemothmoon.vesh.VeshCommandes.noeud())
                 .then(Commands.literal("check").executes(ctx -> check(ctx.getSource())))
                 .then(Commands.literal("sweep").executes(ctx -> sweep(ctx.getSource())))
                 .then(Commands.literal("presence")

@@ -55,6 +55,12 @@ public class LunarSealItem extends Item {
             return InteractionResultHolder.consume(stack);
         }
         ServerLevel overworld = serverPlayer.server.overworld();
+        boolean vesh = moon.equals(dev.behemothmoon.vesh.LuneVesh.ID);
+        if (vesh && !dev.behemothmoon.vesh.LuneVesh.vainqueur(serverPlayer) && !player.getAbilities().instabuild) {
+            serverPlayer.displayClientMessage(Component.translatable("behemothmoon.seal.fail.vesh").withStyle(s -> s.withColor(0xE0355F)), true);
+            level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.AMETHYST_BLOCK_HIT, SoundSource.PLAYERS, 1.0F, 0.5F);
+            return InteractionResultHolder.fail(stack);
+        }
         MoonScheduler.SummonResult result = MoonScheduler.summon(overworld, moon);
         if (result != MoonScheduler.SummonResult.OK) {
             String key = switch (result) {
@@ -75,7 +81,7 @@ public class LunarSealItem extends Item {
                 Component.translatable("behemothmoon.seal.broken", player.getDisplayName(), ECBridge.eventName(overworld, moon))
                         .withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.ITALIC), false);
         boolean behemoth = moon.getNamespace().equals("behemothmoon");
-        ModTriggers.award(serverPlayer, behemoth ? "seal_behemoth" : "seal_used");
+        ModTriggers.award(serverPlayer, vesh ? "seal_vesh" : behemoth ? "seal_behemoth" : "seal_used");
         if (behemoth) {
             ModTriggers.award(serverPlayer, "seal_used");
         }
@@ -96,6 +102,9 @@ public class LunarSealItem extends Item {
         tooltip.add(Component.translatable("behemothmoon.seal.tooltip.calls",
                 Component.translatable("behemothmoon.moon." + moon.getNamespace() + "." + moon.getPath())).withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.translatable("behemothmoon.seal.tooltip.use").withStyle(ChatFormatting.DARK_PURPLE));
+        if (moon.equals(dev.behemothmoon.vesh.LuneVesh.ID)) {
+            tooltip.add(Component.translatable("behemothmoon.seal.tooltip.vesh").withStyle(ChatFormatting.DARK_RED));
+        }
         tooltip.add(Component.translatable("behemothmoon.seal.tooltip.shift").withStyle(ChatFormatting.DARK_GRAY));
     }
 }

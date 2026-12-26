@@ -49,6 +49,9 @@ public final class ModItems {
     public static final RegistryObject<Item> SEAL_SUPER_BLOOD_MOON = seal("super_blood_moon", "enhancedcelestials", Rarity.RARE, true);
     public static final RegistryObject<Item> SEAL_BEHEMOTH_MOON = seal("behemoth_moon", BehemothMoon.MOD_ID, Rarity.EPIC, true);
 
+    /** The last one: Khar'Zuul's own (only those who have beaten him can break it). */
+    public static final RegistryObject<Item> SEAL_VESH_MOON = seal("vesh_moon", BehemothMoon.MOD_ID, Rarity.EPIC, true);
+
     private static RegistryObject<Item> seal(String moon, String namespace, Rarity rarity, boolean foil) {
         RegistryObject<Item> item = ITEMS.register("seal_" + moon, () -> new LunarSealItem(
                 new Item.Properties().stacksTo(16).rarity(rarity), new ResourceLocation(namespace, moon), foil));

@@ -157,6 +157,33 @@ public final class LunarEventJson {
         return root;
     }
 
+    /** The moon of Vesh: its sky, its sounds and what it brings are this mod's own (vesh/, client/fx/VeshCiel); here only what makes it a moon. */
+    public static JsonObject vesh() {
+        JsonObject root = build();
+        JsonObject client = root.getAsJsonObject("client_settings");
+        client.remove("sound_track");
+        JsonObject colors = new JsonObject();
+        colors.addProperty("moon_texture_color", "d01648");
+        colors.addProperty("sky_light_color", "c0245c");
+        client.add("color_settings", colors);
+        client.addProperty("moon_size", 20.0);
+        client.addProperty("moon_texture_location", "minecraft:textures/environment/moon_phases.png");
+        JsonObject texts = new JsonObject();
+        texts.add("name", text("behemothmoon.moon.behemothmoon.vesh_moon", "e0355f", false));
+        texts.add("start_notification", notification("behemothmoon.vesh.lever", "e0355f", true));
+        texts.add("end_notification", notification("behemothmoon.vesh.coucher", "a06a86", false));
+        root.add("text_components", texts);
+        JsonObject mobs = root.getAsJsonObject("mob_settings");
+        mobs.add("mob_effects", new JsonArray());
+        JsonObject any = new JsonObject();
+        any.addProperty("type", "corgilib:any");
+        mobs.add("blocks_sleeping", any);
+        // (never by Enhanced Celestials' own draw: LuneVesh decides)
+        JsonObject when = root.getAsJsonObject("dimension_chances").getAsJsonObject("minecraft:overworld");
+        when.addProperty("chance", 0.0);
+        return root;
+    }
+
     private static JsonObject notification(String message, String color, boolean bold) {
         JsonObject notification = new JsonObject();
         notification.addProperty("type", "CHAT");

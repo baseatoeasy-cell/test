@@ -85,7 +85,7 @@ public final class KharZuulMusique {
                 roi = k;
             }
         }
-        String v = roi == null ? "" : piece(roi.musique());
+        String v = piece(roi == null ? dev.behemothmoon.client.fx.VeshCiel.musique() : roi.musique());
         if (!v.equals(voulue)) {
             // what was playing dies away; his farewell is not a song that goes on once he has gone
             boolean suite = voulue.equals("adieu") && v.isEmpty();

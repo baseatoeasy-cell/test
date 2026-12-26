@@ -60,7 +60,7 @@ public record Sorts(byte genre, long debut, double x, double y, double z, float[
     /** How hard he fights here: all that is his takes the colour of it. */
     public static final int NIVEAU = 17;
 
-    static void envoyer(ServerLevel w, Vec3 c, int genre, double... v) {
+    public static void envoyer(ServerLevel w, Vec3 c, int genre, double... v) {
         float[] f = new float[v.length];
         for (int i = 0; i < f.length; i++) {
             f[i] = (float) v[i];

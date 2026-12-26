@@ -431,6 +431,16 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
         avant = SANS;
     }
 
+    /** One arm alone, from the elbow down (1 right, 2 left), nothing of it further back than a depth of the model; coloured 0, 1 or 2 (see teinte). */
+    static void bras(GlbModels.Loaded model, GlbPose pose, PoseStack ps, MultiBufferSource buffers, int light, int lequel, float depuis, int couleur) {
+        seul = lequel;
+        coupe = depuis;
+        teinte = couleur;
+        draw(model, pose, ps, buffers, light, OverlayTexture.NO_OVERLAY);
+        seul = teinte = 0;
+        coupe = -1.0E9F;
+    }
+
     /** v2.28.0 - the model squashed flat at a height (camera-relative), dark and see-through: its shadow. */
     private static void shadow(GlbModels.Loaded model, GlbPose pose, Matrix4f m, MultiBufferSource buffers, float y, float alpha, java.util.Set<String> hidden) {
         Glb glb = model.glb;

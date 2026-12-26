@@ -45,6 +45,7 @@ public final class ModCreativeTabs {
                 dev.behemothmoon.croissant.EscaleObjets.objets().forEach(output::accept);
                 output.accept(dev.behemothmoon.thalven.Astrolabe.OBJET.get());
                 output.accept(dev.behemothmoon.boussole.Boussole.OBJET.get());
+                dev.behemothmoon.vesh.VeshRegistre.OBJETS.getEntries().forEach(item -> output.accept(item.get())); // the moon of Vesh
                 MoonSets.TAB.forEach(item -> output.accept(item.get())); // v2.12.0: stones, ores, woods, tools, armours
                 for (RegistryObject<Enchantment> enchantment : ModEnchantments.all()) {
                     for (int level = 1; level <= enchantment.get().getMaxLevel(); level++) {

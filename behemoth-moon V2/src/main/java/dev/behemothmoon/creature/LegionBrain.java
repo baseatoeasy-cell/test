@@ -117,6 +117,9 @@ public final class LegionBrain {
         if (l instanceof Player p) {
             return !p.isCreative() && !p.isSpectator();
         }
+        if (dev.behemothmoon.vesh.LuneVesh.tient(m)) {
+            return !legion(l) && l instanceof net.minecraft.world.entity.Mob b && legion(b.getTarget()); // (a night of Vesh is for the players: their villagers and beasts are left alone)
+        }
         if (l instanceof net.minecraft.world.entity.decoration.ArmorStand || l.isInvulnerable() || legion(l) || l instanceof dev.behemothmoon.val.BehemoonElder) {
             return false;
         }

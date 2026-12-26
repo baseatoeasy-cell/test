@@ -39,7 +39,9 @@ public final class KharZuulTeinte {
 
     static void tick() {
         avant = vue;
-        float veut = KharZuulScene.force() < 0.02F ? niveau() : vue + Mth.clamp(niveau() - vue, -0.08F, 0.08F);
+        // (the fire of the night of Vesh: between his red and his violet)
+        float but = KharZuulScene.durete() == 0 && lieu == 0 ? VeshCiel.teinte() : niveau();
+        float veut = KharZuulScene.force() < 0.02F ? but : vue + Mth.clamp(but - vue, -0.08F, 0.08F);
         vue = veut;
     }
 

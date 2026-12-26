@@ -151,7 +151,7 @@ public final class MoonTracker {
         if (!BMConfig.getB(BMConfig.CLEAR_SKIES)) {
             return false;
         }
-        if (behemothActive) {
+        if (behemothActive || dev.behemothmoon.vesh.LuneVesh.levee(level)) {
             return true;
         }
         if (!ECBridge.available(level)) {
@@ -164,7 +164,7 @@ public final class MoonTracker {
         long day = ECBridge.currentDay(level);
         for (ECBridge.LunarDay entry : ECBridge.forecast(level)) {
             if (entry.day() == day) {
-                return BehemothMoon.LUNAR_EVENT_ID.equals(entry.event());
+                return BehemothMoon.LUNAR_EVENT_ID.equals(entry.event()) || dev.behemothmoon.vesh.LuneVesh.ID.equals(entry.event());
             }
             if (entry.day() > day) {
                 break;

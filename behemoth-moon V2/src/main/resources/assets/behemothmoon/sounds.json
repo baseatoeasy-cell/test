@@ -8217,5 +8217,29 @@
         "stream": true
       }
     ]
+  },
+  "vesh_lever": {
+    "subtitle": "subtitles.behemothmoon.vesh_lever",
+    "sounds": [
+      {
+        "name": "behemothmoon:vesh_lever"
+      }
+    ]
+  },
+  "vesh_battement": {
+    "subtitle": "subtitles.behemothmoon.vesh_battement",
+    "sounds": [
+      {
+        "name": "behemothmoon:vesh_battement"
+      }
+    ]
+  },
+  "vesh_brise": {
+    "subtitle": "subtitles.behemothmoon.vesh_brise",
+    "sounds": [
+      {
+        "name": "behemothmoon:vesh_brise"
+      }
+    ]
   }
 }

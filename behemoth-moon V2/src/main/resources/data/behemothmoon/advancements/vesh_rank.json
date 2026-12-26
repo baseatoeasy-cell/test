@@ -1,0 +1,34 @@
+{
+  "parent": "behemothmoon:vesh_moon_won",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:braise_de_vesh"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.vesh_rank.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.vesh_rank.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "fait": {
+      "trigger": "behemothmoon:event",
+      "conditions": {
+        "event": "vesh_rank"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "fait"
+    ]
+  ],
+  "rewards": {
+    "experience": 200
+  }
+}

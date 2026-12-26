@@ -164,6 +164,11 @@ public final class Ysmera extends BehemoonCreature implements dev.behemothmoon.c
         }
     }
 
+    /** Called down by the moon of Vesh: she does not wait to be spoken to. */
+    public void appelee(LivingEntity p) {
+        challenge(p);
+    }
+
     @Override
     public InteractionResult mobInteract(Player p, InteractionHand hand) {
         if (p.isSpectator()) {
