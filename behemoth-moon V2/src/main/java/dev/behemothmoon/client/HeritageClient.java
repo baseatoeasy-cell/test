@@ -343,6 +343,8 @@ public final class HeritageClient {
     private static float[] tampon = new float[4096 * 3];
     private static int[] teintes = new int[4096];
     private static int nTampon;
+    /** Its own buffer: Oculus keeps what is given to the game's one for later, and later is the next frame, before the water. */
+    private static final MultiBufferSource.BufferSource PROPRE = MultiBufferSource.immediate(new com.mojang.blaze3d.vertex.BufferBuilder(1 << 16));
 
     /** v2.38.2: the light of the heritages comes last, over the water, the glass and the clouds that are behind it. */
     @SubscribeEvent
@@ -357,14 +359,13 @@ public final class HeritageClient {
         view.pushPose();
         view.setIdentity();
         com.mojang.blaze3d.systems.RenderSystem.applyModelViewMatrix();
-        MultiBufferSource.BufferSource buffers = Minecraft.getInstance().renderBuffers().bufferSource();
-        VertexConsumer v = buffers.getBuffer(lumiere());
+        VertexConsumer v = PROPRE.getBuffer(lumiere());
         for (int i = 0; i < nTampon; i++) {
             int c = teintes[i];
             v.vertex(tampon[i * 3], tampon[i * 3 + 1], tampon[i * 3 + 2]).color(c >> 16 & 255, c >> 8 & 255, c & 255, c >>> 24)
                     .uv(0.5F, 0.5F).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(LightTexture.FULL_BRIGHT).normal(0, 1, 0).endVertex();
         }
-        buffers.endBatch(lumiere());
+        PROPRE.endBatch();
         view.popPose();
         com.mojang.blaze3d.systems.RenderSystem.applyModelViewMatrix();
         nTampon = 0;

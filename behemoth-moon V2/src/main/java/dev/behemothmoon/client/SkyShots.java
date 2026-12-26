@@ -3888,6 +3888,7 @@ public final class SkyShots {
                 camera238(back);
                 STEPS.add(mc2 -> shot(mc2, n + "_dos"));
                 camera238(front);
+                say239(server, p -> look(server, new Vec3(x + 0.5, y, z + 5.5), new Vec3(x + 0.5, y + 4.4, z + 14.5)), 6);
                 STEPS.add(mc2 -> shot(mc2, n + "_face"));
                 eye238 = new Vec3(-4.6, 1.4, 5);
                 side238(server, x, y, z);
