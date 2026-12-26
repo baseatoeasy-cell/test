@@ -65,6 +65,8 @@ public final class VeshCiel {
     /** What is left of the last one while it fades. */
     private static long lever = -1, brise = -1;
     private static float force, forceO, vie = 1, vieO = 1, phase, phaseO;
+    /** How much of the sky the eye stands under. */
+    private static float ouvert = 1, ouvertO = 1;
     private static final List<AncreVesh> ANCRES = new ArrayList<>();
     private static final List<PoingDeVesh> POINGS = new ArrayList<>();
     private static final List<CoeurTombe> COEURS = new ArrayList<>();
@@ -76,12 +78,8 @@ public final class VeshCiel {
     public static final class Naissance {
         @SubscribeEvent
         public static void shaders(RegisterShadersEvent e) {
-            try {
-                e.registerShader(new ShaderInstance(e.getResourceProvider(), BehemothMoon.id("vesh_ciel"), DefaultVertexFormat.POSITION), s -> ciel = s);
-                e.registerShader(new ShaderInstance(e.getResourceProvider(), BehemothMoon.id("vesh_eau"), DefaultVertexFormat.POSITION), s -> eau = s);
-            } catch (java.io.IOException x) {
-                BehemothMoon.LOGGER.warn("[Behemoon] the sky of Vesh could not be loaded: {}", x.toString());
-            }
+            KharZuulScene.Naissance.un(e, "vesh_ciel", DefaultVertexFormat.POSITION, s -> ciel = s);
+            KharZuulScene.Naissance.un(e, "vesh_eau", DefaultVertexFormat.POSITION, s -> eau = s);
         }
     }
 
@@ -211,6 +209,9 @@ public final class VeshCiel {
                 COEURS.add(a);
             }
         }
+        ouvertO = ouvert;
+        float ciel = mc.level.getBrightness(net.minecraft.world.level.LightLayer.SKY, mc.gameRenderer.getMainCamera().getBlockPosition()) / 15.0F;
+        ouvert += Mth.clamp(ciel - ouvert, -0.05F, 0.05F);
         // (the heart hurries as its anchors break)
         phase += 1 / (20 * (etat.acte() == EtatVesh.BRAS ? 1.35F : 1.9F - 0.14F * etat.ancres()));
         if (Mth.floor(phase) != Mth.floor(phaseO)) {
@@ -301,6 +302,47 @@ public final class VeshCiel {
         e.setBlue(Mth.lerp(f, e.getBlue(), ton((0.032 * h + 0.105 * a + 0.14 * b) * q)));
     }
 
+    /**
+     * More than the light map can give (it stops at the colour of the things themselves): what is under this sky is lit again, as an eye that
+     * opens. The sky itself, where nothing is drawn, is left alone.
+     */
+    static void exposer(float p) {
+        float f = KharZuulScene.doux(Mth.lerp(p, forceO, force)) * KharZuulScene.doux(Mth.lerp(p, ouvertO, ouvert)) * puissance(p);
+        if (f < 0.02F) {
+            return;
+        }
+        Matrix4f avant = new Matrix4f(RenderSystem.getProjectionMatrix());
+        RenderSystem.setProjectionMatrix(new Matrix4f(), com.mojang.blaze3d.vertex.VertexSorting.DISTANCE_TO_ORIGIN);
+        PoseStack s = RenderSystem.getModelViewStack();
+        s.pushPose();
+        s.setIdentity();
+        RenderSystem.applyModelViewMatrix();
+        RenderSystem.enableDepthTest();
+        RenderSystem.depthFunc(org.lwjgl.opengl.GL11.GL_GREATER);
+        RenderSystem.depthMask(false);
+        RenderSystem.enableBlend();
+        RenderSystem.disableCull();
+        RenderSystem.blendFuncSeparate(GlStateManager.SourceFactor.DST_COLOR, GlStateManager.DestFactor.ONE, GlStateManager.SourceFactor.ZERO, GlStateManager.DestFactor.ONE);
+        RenderSystem.setShader(net.minecraft.client.renderer.GameRenderer::getPositionColorShader);
+        BufferBuilder b = Tesselator.getInstance().getBuilder();
+        b.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
+        for (int c = 0; c < 4; c++) {
+            b.vertex(c == 1 || c == 2 ? 1 : -1, c >= 2 ? 1 : -1, 1.0).color(Math.min(1, 0.62F * f), Math.min(1, 0.22F * f), Math.min(1, 0.38F * f), 1.0F).endVertex();
+        }
+        BufferUploader.drawWithShader(b.end());
+        s.popPose();
+        RenderSystem.applyModelViewMatrix();
+        RenderSystem.setProjectionMatrix(avant, com.mojang.blaze3d.vertex.VertexSorting.DISTANCE_TO_ORIGIN);
+        RenderSystem.depthFunc(org.lwjgl.opengl.GL11.GL_LEQUAL);
+        RenderSystem.defaultBlendFunc();
+        RenderSystem.enableCull();
+    }
+
+    /** How strongly it shines: how high it is, how much life it has left, the stroke of its heart; what is left of it once broken. */
+    private static float puissance(float p) {
+        return KharZuulScene.doux((hauteur(p) + 0.30F) / 0.55F) * (0.70F + 0.30F * Mth.lerp(p, vieO, vie)) * (0.90F + 0.10F * battement(p)) * (1 - 0.55F * KharZuulScene.doux(eclat(p) * 1.6F));
+    }
+
     private static float ton(double s) {
         return (float) Math.pow(Mth.clamp(s * (2.51 * s + 0.03) / (s * (2.43 * s + 0.59) + 0.14), 0, 1), 1 / 2.2);
     }
@@ -360,9 +402,9 @@ public final class VeshCiel {
                 }
             }
             // how high it is, how much life it has left, the stroke of its heart, the flash when it breaks
-            float ec = eclat(p), l = f * KharZuulScene.doux((hauteur(p) + 0.30F) / 0.55F) * (0.66F + 0.34F * Mth.lerp(p, vieO, vie)) * (0.90F + 0.10F * battement(p));
+            float ec = eclat(p);
             float eclair = brise >= 0 && ec > 0 ? (float) (Math.min(1, ec * 40) * Math.exp(-ec * 9)) : 0;
-            l = l * (1 - 0.62F * KharZuulScene.doux(ec * 1.6F)) + 0.5F * eclair * f;
+            float l = f * (puissance(p) + 0.5F * eclair);
             float r = 1.02F * l, g = (0.47F + 0.20F * eclair) * l, b = 0.70F * l;
             for (int c = 0; c < 256; c++) {
                 float s = (c >> 4) / 15.0F, k = s / (4 - 3 * s) * 0.94F + 0.06F * s;

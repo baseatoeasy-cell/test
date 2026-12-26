@@ -91,8 +91,13 @@ final class VeshFilm {
                     for (int q = 0; q < 8 && b; q++) {
                         b = ras(w, x + (int) (62 * Math.cos(q * 0.785)), z + (int) (62 * Math.sin(q * 0.785)));
                     }
-                    int h = b ? w.getChunk(x >> 4, z >> 4).getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) : 0;
-                    if (b && h > 62 && h < 90) {
+                    int h = b ? haut(w, x, z) : 0;
+                    b &= h > 63 && h < 90 && sec(w, x, h, z);
+                    for (int q = 0; q < 24 && b; q++) { // (dry and nearly flat, as far as the anchors fall)
+                        int d = 14 + 20 * (q / 8), xx = x + (int) (d * Math.cos(q * 0.785)), zz = z + (int) (d * Math.sin(q * 0.785)), hh = haut(w, xx, zz);
+                        b = Math.abs(hh - h) < 8 && sec(w, xx, hh, zz);
+                    }
+                    if (b) {
                         plaine = new BlockPos(x, h + 1, z);
                     }
                 }
@@ -179,7 +184,6 @@ final class VeshFilm {
             aller(plaine, -90, -10);
             KharZuulFilm.serveur((p, k) -> {
                 KharZuulFilm.equiper(p);
-                p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new ItemStack(net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(BehemothMoon.id("legion_sword"))));
                 solide(p);
             });
         }, null);
@@ -301,6 +305,19 @@ final class VeshFilm {
             }
             KharZuulFilm.fixer(-90, i < 14 ? 2 : i < 44 ? -14 : -2);
         });
+        moment("l'almanach, avant", 1.5, false, () -> KharZuulFilm.serveur((p, k) -> dev.behemothmoon.network.BMNetwork.openAlmanac(p, dev.behemothmoon.world.LunarReport.almanacData(p.server.overworld(), p))), i -> {
+            if (i == 20) {
+                AlmanacScreen.feuille(AlmanacScreen.codex(), 0);
+            }
+        });
+        moment("l'almanach", 7, true, null, i -> {
+            if (i == 40) {
+                AlmanacScreen.feuille(AlmanacScreen.codex(), 1);
+            } else if (i == 90) {
+                AlmanacScreen.feuille(AlmanacScreen.sceaux(), 9);
+            }
+        });
+        moment("on le ferme", 0.5, false, () -> mc.setScreen(null), null);
         moment("fin", 1, false, () -> KharZuulFilm.serveur((p, k) -> {
             log("coeurs, avant " + p.getMaxHealth());
             KharZuulFilm.ordre("behemothmoon vesh coeurs 4");

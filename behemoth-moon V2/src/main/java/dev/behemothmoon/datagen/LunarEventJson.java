@@ -166,7 +166,7 @@ public final class LunarEventJson {
         colors.addProperty("moon_texture_color", "d01648");
         colors.addProperty("sky_light_color", "c0245c");
         client.add("color_settings", colors);
-        client.addProperty("moon_size", 20.0);
+        client.addProperty("moon_size", 0.0); // (its own is drawn by VeshCiel)
         client.addProperty("moon_texture_location", "minecraft:textures/environment/moon_phases.png");
         JsonObject texts = new JsonObject();
         texts.add("name", text("behemothmoon.moon.behemothmoon.vesh_moon", "e0355f", false));

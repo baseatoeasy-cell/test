@@ -137,6 +137,23 @@ public class AlmanacScreen extends Screen {
         updateButtons();
     }
 
+    /** (for the automatic pictures) opened at a chapter, so many leaves in. */
+    static void feuille(int chapitre, int n) {
+        if (Minecraft.getInstance().screen instanceof AlmanacScreen s) {
+            s.openChapter(Chapter.values()[chapitre]);
+            s.spread = 0;
+            s.turn(n);
+        }
+    }
+
+    static int codex() {
+        return Chapter.CODEX.ordinal();
+    }
+
+    static int sceaux() {
+        return Chapter.SEALS.ordinal();
+    }
+
     private void openChapter(Chapter target) {
         if (target != chapter) {
             chapter = target;

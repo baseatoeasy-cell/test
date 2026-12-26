@@ -133,7 +133,7 @@ jobs:
               Image.open(f).convert("RGB").save("/tmp/out/" + os.path.basename(f)[:-4] + ".jpg", quality=88)
           PY
           cp "$G"/screenshots/*.txt /tmp/out/ 2>/dev/null || true
-          [ -f plain-latest.log ] && grep -E "SkyShots|CHAT|khar_zuul|Sound|ERROR|Exception|Caused|at dev.behemothmoon" plain-latest.log | head -600 > /tmp/out/journal.txt
+          [ -f plain-latest.log ] && grep -E "SkyShots|CHAT|khar_zuul|Sound|ERROR|Exception|Caused|at dev.behemothmoon|WARN.*ehemo|hader" plain-latest.log | head -600 > /tmp/out/journal.txt
           cd /tmp/out
           git init -q -b builds-khar-zuul-vues
           git config user.name "github-actions"
@@ -294,7 +294,7 @@ jobs:
           grep -E "^[PN] " "$D"/film-sons.txt > /tmp/out/moments.txt || true
           cp "$D"/film-ffmpeg.txt /tmp/out/ 2>/dev/null || true
           [ -f plain-latest.log ] || tail -30 plain.log
-          [ -f plain-latest.log ] && grep -E "SkyShots|CHAT|khar_zuul|Paliers menu|ERROR|Exception|Caused|at dev.behemothmoon|at net.minecraft" plain-latest.log | head -700 > /tmp/out/journal.txt
+          [ -f plain-latest.log ] && grep -E "SkyShots|CHAT|khar_zuul|Paliers menu|ERROR|Exception|Caused|at dev.behemothmoon|at net.minecraft|WARN.*ehemo|hader" plain-latest.log | head -900 > /tmp/out/journal.txt
           cd /tmp/out
           git init -q -b builds-khar-zuul-film
           git config user.name "github-actions"

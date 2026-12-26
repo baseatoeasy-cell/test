@@ -127,7 +127,7 @@ public final class VeshRendus {
             ps.mulPose(new Quaternionf().setFromNormalized(new Matrix3f(x, y, z)));
             ps.scale(k, k, k);
             ps.translate(-X, -Y, -COUDE - rentre);
-            GlbCreatureRenderer.bras(m, pose(m, "khar_zuul.portails", IMAGE), ps, buffers, light, 1, COUDE + rentre, 1);
+            GlbCreatureRenderer.bras(m, pose(m, "khar_zuul.portails", IMAGE), ps, buffers, LightTexture.pack(7, 15), 1, COUDE + rentre, 1); // (lit where it is, not at its foot)
             ps.popPose();
             super.render(a, yaw, partial, ps, buffers, light);
         }

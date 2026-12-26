@@ -65,13 +65,18 @@ public final class KharZuulScene {
     public static final class Naissance {
         @SubscribeEvent
         public static void shaders(RegisterShadersEvent e) {
+            un(e, "khar_feu", DefaultVertexFormat.POSITION_COLOR_TEX_LIGHTMAP, s -> feu = s);
+            un(e, "khar_ciel", DefaultVertexFormat.POSITION, s -> ciel = s);
+            un(e, "khar_aura", DefaultVertexFormat.POSITION, s -> KharZuulAura.aura = s);
+            un(e, "khar_masque", DefaultVertexFormat.POSITION, s -> KharZuulAura.masque = s);
+        }
+
+        /** One that fails does not take the others with it. */
+        static void un(RegisterShadersEvent e, String nom, VertexFormat format, java.util.function.Consumer<ShaderInstance> quoi) {
             try {
-                e.registerShader(new ShaderInstance(e.getResourceProvider(), BehemothMoon.id("khar_feu"), DefaultVertexFormat.POSITION_COLOR_TEX_LIGHTMAP), s -> feu = s);
-                e.registerShader(new ShaderInstance(e.getResourceProvider(), BehemothMoon.id("khar_ciel"), DefaultVertexFormat.POSITION), s -> ciel = s);
-                e.registerShader(new ShaderInstance(e.getResourceProvider(), BehemothMoon.id("khar_aura"), DefaultVertexFormat.POSITION), s -> KharZuulAura.aura = s);
-                e.registerShader(new ShaderInstance(e.getResourceProvider(), BehemothMoon.id("khar_masque"), DefaultVertexFormat.POSITION), s -> KharZuulAura.masque = s);
-            } catch (java.io.IOException x) {
-                BehemothMoon.LOGGER.warn("[Behemoon] Khar'Zuul's light could not be loaded: {}", x.toString());
+                e.registerShader(new ShaderInstance(e.getResourceProvider(), BehemothMoon.id(nom), format), quoi);
+            } catch (java.io.IOException | RuntimeException x) {
+                BehemothMoon.LOGGER.error("[Behemoon] Khar'Zuul's light {} could not be loaded", nom, x);
             }
         }
     }
@@ -711,6 +716,7 @@ public final class KharZuulScene {
             return;
         }
         RenderSystem.depthMask(false);
+        VeshCiel.exposer(p);
         penombre(e, f);
         // (four minutes, then again: everything in the shader comes back to the same place by then)
         float t = ((mc.level.getGameTime() % 4800L) + p) / 20.0F;

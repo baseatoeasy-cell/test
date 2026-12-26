@@ -355,7 +355,7 @@ public final class Siege {
                 }
                 var d = fr.behemoon.syrkha.SyrkhaModule.DRAGON.get().create(w);
                 if (d != null) {
-                    d.moveTo(q.lieu.x + 5, q.lieu.y + 9, q.lieu.z, r.nextFloat() * 360, 0);
+                    d.moveTo(q.lieu.x - 6, w.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mth.floor(q.lieu.x - 6), Mth.floor(q.lieu.z)), q.lieu.z, r.nextFloat() * 360, 0);
                     ajouter(w, d, q.garde);
                     ServerPlayer p = proche(w, q.lieu, 90);
                     if (p != null && !p.isCreative()) {
