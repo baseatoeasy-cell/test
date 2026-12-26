@@ -411,11 +411,15 @@ public final class KharZuulFilm {
             revenir(24);
             attaque("ENVOL");
         }, null);
-        moment("avant le rayon", 8, false, () -> {
+        moment("avant le rayon", 12, false, () -> {
+            joue(Jeu.RIEN, false);
             phase(2, 3);
             serveur((p, k) -> k.moveTo(k.siege().x, k.siege().y, k.siege().z, 180, 0));
             placer(0.5, -24);
-        }, i -> sansAiles(i == 4));
+        }, i -> {
+            tenir(i);
+            sansAiles(i % 10 == 4 && i < 130);
+        });
         moment("le rayon", 7, true, () -> {
             joue(Jeu.TOURNE, false);
             revenir(24);
@@ -483,7 +487,10 @@ public final class KharZuulFilm {
         moment("avant le Primordial", 4, false, () -> {
             serveur((p, k) -> p.serverLevel().getEntitiesOfClass(dev.behemothmoon.kharzuul.Ombre.class, new AABB(k.blockPosition()).inflate(80)).forEach(net.minecraft.world.entity.Entity::kill));
             phase(2, 2);
-            serveur((p, k) -> k.moveTo(k.siege().x, k.siege().y, k.siege().z, 180, 0));
+            serveur((p, k) -> {
+                k.moveTo(k.siege().x, k.siege().y, k.siege().z, 180, 0);
+                p.setInvulnerable(true); // (thrown about, never killed: the film goes on)
+            });
         }, i -> {
             tenir(i);
             sansAiles(i == 6);
@@ -502,7 +509,12 @@ public final class KharZuulFilm {
         });
         moment("cauchemar, ses ailes", 6, true, null, KharZuulFilm::tenir);
         // not filmed: he falls there, comes back with what he had, and asks for the middle one
-        moment("tomber", 9, false, () -> serveur((p, k) -> p.hurt(p.damageSources().genericKill(), Float.MAX_VALUE)), null);
+        moment("tomber", 9, false, () -> serveur((p, k) -> {
+            p.setInvulnerable(false);
+            if (p.level().dimension() == dev.behemothmoon.kharzuul.Revanche.MONDE) {
+                p.hurt(p.damageSources().genericKill(), Float.MAX_VALUE);
+            }
+        }), null);
         moment("rendu", 2, false, () -> {
             joue(Jeu.RIEN, false);
             serveur((p, k) -> log("mort et rendu : " + p.level().dimension().location() + " en " + p.position() + ", vie " + p.getHealth() + ", niveaux " + p.experienceLevel + ", epee " + p.getInventory().getItem(0)));

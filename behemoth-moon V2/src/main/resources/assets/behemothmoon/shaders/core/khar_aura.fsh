@@ -51,7 +51,9 @@ float ombre(vec2 b, float lod) {
 void main() {
     vec2 uv = gl_FragCoord.xy / Ecran;
     vec2 d = (uv - Pied) * Ecran, cp = Cote * Ecran, hp = Haut * Ecran;
-    vec2 b = vec2(dot(d, cp) / dot(cp, cp), dot(d, hp) / dot(hp, hp));     // where one is, in blocks from his feet
+    // where one is, in blocks from his feet (his up and his side are not square to each other when one looks up at him from near)
+    float det = cp.x * hp.y - cp.y * hp.x;
+    vec2 b = vec2(d.x * hp.y - d.y * hp.x, cp.x * d.y - cp.y * d.x) / (abs(det) < 1.0e-3 ? 1.0e-3 : det);
     float px = 0.5 * length(cp);                                          // texels of the silhouette in a block
     float e = Echelle, t = Temps;
     float dedans = clamp(dot(texture(Sampler0, uv), vec4(1.0, 1.0, 0.0, 0.0)), 0.0, 1.0);
@@ -116,7 +118,9 @@ void main() {
     r.a = max(r.a, halo * 0.30 * Force);
 
     // on his skin: only the edge catches the light
-    float bord = 1.0 - ombre(b + vec2(0.0, 0.10 * e), log2(max(1.0, 0.20 * e * px)));
+    // (a thin rim, whatever the distance: from near it must not become a veil)
+    float ras = min(0.20 * e * px, 13.0);
+    float bord = 1.0 - dot(textureLod(Sampler0, uv + normalize(hp) * ras / Ecran, log2(max(1.0, ras))), Canal);
     float fin = pow(clamp(bord * 1.65, 0.0, 1.0), 2.2) * (0.55 + 0.75 * g3);
     vec4 peau = vec4(vec3(1.0, 0.33, 0.09) * fin, 0.0) * min(1.0, 0.85 * Force);
     float v = min(1.0, Force * 1.6);
