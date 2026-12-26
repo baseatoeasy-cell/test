@@ -2458,6 +2458,9 @@ public final class SkyShots {
             stopover236(server, x, y, z, clear);
         } else if (part.startsWith("q239")) {
             lord239(server, x, y, z, clear, part);
+        }
+        if (part.startsWith("q240")) {
+            combat240(server, x, y, z, part);
         } else if (part.startsWith("q238")) {
             heirs238(server, x, y, z, clear, part);
         } else if (part.startsWith("q237")) {
@@ -3847,6 +3850,103 @@ public final class SkyShots {
         p.onUpdateAbilities();
         p.setInvulnerable(true);
         p.removeAllEffects();
+    }
+
+    /** v2.38.1: the five suits drawn by Epic Fight in its battle mode (Alexandre's crash of 26/12: a leaning face has no direction for it). */
+    private static void combat240(MinecraftServer server, int x, int y, int z, String part) {
+        var back = net.minecraft.client.CameraType.THIRD_PERSON_BACK;
+        var front = net.minecraft.client.CameraType.THIRD_PERSON_FRONT;
+        STEPS.add(mc2 -> {
+            mc2.options.hideGui = true;
+            return 2;
+        });
+        say239(server, p -> {
+            p.getInventory().clearContent();
+            dress238(p, "");
+            look(server, new Vec3(x + 0.5, y, z - 1.5), new Vec3(x + 0.5, y + 1.0, z + 10.5));
+            survive239(p);
+            command(server, "epicfight mode epicfight @a");
+        }, 20);
+        String[] suits = part.length() > 5 ? new String[]{part.substring(5)} : new String[]{"ysmera", "thalven", "korvath", "legion", "khar_zuul"};
+        for (String v : suits) {
+            // the chestplate alone first, as he put it on
+            camera238(front);
+            say239(server, p -> {
+                dress238(p, "");
+                look(server, new Vec3(x + 0.5, y, z - 1.5), new Vec3(x + 0.5, y + 1.0, z + 10.5));
+                p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, it238(v + "_chestplate"));
+                p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_SWORD));
+            }, 14);
+            STEPS.add(mc2 -> shot(mc2, "scarlet_q240_" + v + "_plastron"));
+            say239(server, p -> dress238(p, v), 14);
+            STEPS.add(mc2 -> shot(mc2, "scarlet_q240_" + v + "_face"));
+            camera238(back);
+            STEPS.add(mc2 -> shot(mc2, "scarlet_q240_" + v + "_dos"));
+            STEPS.add(mc2 -> {
+                mc2.options.keyShift.setDown(true);
+                return 14;
+            });
+            STEPS.add(mc2 -> shot(mc2, "scarlet_q240_" + v + "_accroupi"));
+            STEPS.add(mc2 -> {
+                mc2.options.keyShift.setDown(false);
+                mc2.options.keyUp.setDown(true);
+                mc2.player.setSprinting(true);
+                return 24;
+            });
+            STEPS.add(mc2 -> shot(mc2, "scarlet_q240_" + v + "_course"));
+            camera238(front);
+            STEPS.add(mc2 -> shot(mc2, "scarlet_q240_" + v + "_course_face"));
+            STEPS.add(mc2 -> {
+                mc2.options.keyUp.setDown(false);
+                return 10;
+            });
+            STEPS.add(mc2 -> {
+                net.minecraft.client.KeyMapping.click(mc2.options.keyAttack.getKey());
+                mc2.options.keyAttack.setDown(true);
+                return 5;
+            });
+            STEPS.add(mc2 -> shot(mc2, "scarlet_q240_" + v + "_coup"));
+            camera238(net.minecraft.client.CameraType.FIRST_PERSON);
+            STEPS.add(mc2 -> {
+                mc2.options.keyAttack.setDown(false);
+                return 10;
+            });
+            STEPS.add(mc2 -> shot(mc2, "scarlet_q240_" + v + "_yeux"));
+            STEPS.add(mc2 -> {
+                mc2.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(mc2.player));
+                return 6;
+            });
+            STEPS.add(mc2 -> shot(mc2, "scarlet_q240_" + v + "_inventaire"));
+            STEPS.add(mc2 -> {
+                mc2.setScreen(null);
+                log("q240 " + v + ": drawn by Epic Fight " + mailles240(v) + "");
+                return 2;
+            });
+        }
+        say239(server, p -> {
+            dress238(p, "");
+            command(server, "epicfight mode vanilla @a");
+        }, 4);
+    }
+
+    /** Which of the four pieces Epic Fight has made its own of. */
+    private static String mailles240(String suit) {
+        StringBuilder b = new StringBuilder();
+        for (String piece : new String[]{"helmet", "chestplate", "leggings", "boots"}) {
+            Object mesh = null;
+            try {
+                Class<?> c = Class.forName("yesman.epicfight.client.renderer.patched.layer.WearableItemLayer");
+                for (var m : c.getMethods()) {
+                    if (m.getName().equals("getCachedModel") && m.getParameterCount() == 1) {
+                        mesh = m.invoke(null, it238(suit + "_" + piece).getItem());
+                    }
+                }
+            } catch (ReflectiveOperationException | LinkageError e) {
+                return e.toString();
+            }
+            b.append(piece).append(mesh != null ? " yes, " : " NO, ");
+        }
+        return b.toString();
     }
 
     private static void lord239(MinecraftServer server, int x, int y, int z, Runnable clear, String part) {
@@ -7879,7 +7979,7 @@ public final class SkyShots {
             scarlet234b(mc, server, a);
             return;
         }
-        if (System.getProperty("behemothmoon.skyshots.only", "").matches("q23[56789].*")) {
+        if (System.getProperty("behemothmoon.skyshots.only", "").matches("q(23[56789]|24[0-9]).*")) {
             scarlet235(mc, server, a, System.getProperty("behemothmoon.skyshots.only", ""));
             return;
         }

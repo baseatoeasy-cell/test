@@ -78,7 +78,7 @@ jobs:
           python3 "$T/modrinth_get.py" corgilib "$G/mods" 4.0.3.6
           python3 "$T/modrinth_get.py" data-anchor "$G/mods" 1.0.0.24
           python3 "$T/modrinth_get.py" geckolib "$G/mods" 4.8.4
-          if [ "${{ inputs.epicfight }}" = "true" ]; then python3 "$T/modrinth_get.py" epic-fight "$G/mods" || true; fi
+          if [ "${{ inputs.epicfight }}" = "true" ]; then python3 "$T/modrinth_get.py" epic-fight "$G/mods" 20.14.17 || true; fi # (the modpack's own version: 20.15 hides errors that stop 20.14)
           if [ "${{ inputs.paliers }}" = "true" ]; then cp ci-extra/paliers-*.jar "$G/mods/"; fi
           for m in ${{ inputs.extra }}; do python3 "$T/modrinth_get.py" "${m%%=*}" "$G/mods" "$(echo "$m" | grep -o '=.*' | cut -c2-)" || true; done
           if [ "${{ inputs.jei }}" = "true" ]; then python3 "$T/modrinth_get.py" jei "$G/mods" 15.2.0. || python3 "$T/modrinth_get.py" jei "$G/mods" || true; fi
