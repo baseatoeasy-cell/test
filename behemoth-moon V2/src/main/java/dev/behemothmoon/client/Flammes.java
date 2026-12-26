@@ -47,7 +47,95 @@ public final class Flammes {
             }
             return;
         }
-        poser(l, buffers.getBuffer(RenderType.entityTranslucentEmissive(FEUILLE, false)), m, eye, now, false);
+        poser(l, buffers.getBuffer(Lumieres.pleine(FEUILLE)), m, eye, now, false); // (v2.38.2: it hides the water behind it)
+    }
+
+    // ------------------------------------------------------------------ Korvath's trident (v2.38.2)
+
+    private static final ResourceLocation TRIDENT = BehemothMoon.id("textures/heritage/trident.png");
+    /** Its picture (tools/v2382/trident.py), in its own points; its thickness, half of it. */
+    static final int LARGE = 44, HAUT = 60;
+    private static final double EPAIS = 1.6;
+    /** The edge of its outline: x, y of the point, which side. */
+    private static int[] contour;
+
+    /** Its foot, and what one of its points is worth to the right, up and to the back. */
+    record Trident(Vec3 pied, Vec3 x, Vec3 y, Vec3 z, double alpha) {
+    }
+
+    private static int[] contour() {
+        if (contour == null) {
+            it.unimi.dsi.fastutil.ints.IntArrayList l = new it.unimi.dsi.fastutil.ints.IntArrayList();
+            try (var in = net.minecraft.client.Minecraft.getInstance().getResourceManager().open(TRIDENT); var im = com.mojang.blaze3d.platform.NativeImage.read(in)) {
+                for (int y = 0; y < HAUT; y++) {
+                    for (int x = 0; x < LARGE; x++) {
+                        if (im.getPixelRGBA(x, y) >>> 24 < 128) {
+                            continue;
+                        }
+                        for (int s = 0; s < 4; s++) {
+                            int a = x + (s == 0 ? -1 : s == 1 ? 1 : 0), b = y + (s == 2 ? -1 : s == 3 ? 1 : 0);
+                            if (a < 0 || b < 0 || a >= LARGE || b >= HAUT || im.getPixelRGBA(a, b) >>> 24 < 128) {
+                                l.add(x);
+                                l.add(y);
+                                l.add(s);
+                            }
+                        }
+                    }
+                }
+            } catch (java.io.IOException | RuntimeException e) {
+                BehemothMoon.LOGGER.warn("[Behemoon] Korvath's trident has no outline: {}", e.toString());
+            }
+            contour = l.toIntArray();
+        }
+        return contour;
+    }
+
+    static void tridents(List<Trident> l, MultiBufferSource buffers, Matrix4f m, Vec3 eye, double now) {
+        if (l.isEmpty()) {
+            return;
+        }
+        if (BehemoonSky.shaders()) { // (as for the flames: solid first, its light over it)
+            forger(l, buffers.getBuffer(RenderType.entityCutoutNoCull(TRIDENT)), m, eye, now, false);
+            forger(l, buffers.getBuffer(RenderType.entityTranslucentEmissive(TRIDENT, false)), m, eye, now, true);
+            return;
+        }
+        forger(l, buffers.getBuffer(Lumieres.pleine(TRIDENT)), m, eye, now, false);
+    }
+
+    private static void forger(List<Trident> l, VertexConsumer v, Matrix4f m, Vec3 eye, double now, boolean over) {
+        float u = 1F / (LARGE * 8), w = 1F / HAUT;
+        int n = Math.floorMod((int) Math.floor(now * 0.28), 8);
+        for (Trident t : l) {
+            Vec3 o = t.pied.subtract(eye);
+            int a = (int) (255 * Mth.clamp(t.alpha, 0, 1) * (over ? 0.5 : 1));
+            double e = EPAIS + (over ? 0.12 : 0);
+            for (int s = -1; s <= 1; s += 2) {
+                Vec3 c = o.add(t.z.scale(e * s)), r = t.x.scale(LARGE / 2.0), h = t.y.scale(HAUT);
+                bord(v, m, c.subtract(r), n * LARGE * u, 1, 255, a);
+                bord(v, m, c.add(r), (n + 1) * LARGE * u, 1, 255, a);
+                bord(v, m, c.add(r).add(h), (n + 1) * LARGE * u, 0, 255, a);
+                bord(v, m, c.subtract(r).add(h), n * LARGE * u, 0, 255, a);
+            }
+            if (over) {
+                continue;
+            }
+            int[] k = contour();
+            for (int i = 0; i + 2 < k.length; i += 3) {
+                int x = k[i], y = k[i + 1], s = k[i + 2];
+                double x0 = x - LARGE / 2.0 + (s == 1 ? 1 : 0), x1 = s < 2 ? x0 : x0 + 1, y0 = HAUT - y - (s == 3 ? 1 : 0), y1 = s < 2 ? y0 - 1 : y0;
+                Vec3 p = o.add(t.x.scale(x0)).add(t.y.scale(y0)), q = o.add(t.x.scale(x1)).add(t.y.scale(y1)), d = t.z.scale(EPAIS);
+                float uu = (n * LARGE + x + 0.5F) * u, vv = (y + 0.5F) * w;
+                int c = s == 2 ? 235 : s == 3 ? 130 : 180;
+                bord(v, m, p.subtract(d), uu, vv, c, a);
+                bord(v, m, q.subtract(d), uu, vv, c, a);
+                bord(v, m, q.add(d), uu, vv, c, a);
+                bord(v, m, p.add(d), uu, vv, c, a);
+            }
+        }
+    }
+
+    private static void bord(VertexConsumer v, Matrix4f m, Vec3 p, float u, float t, int c, int a) {
+        v.vertex(m, (float) p.x, (float) p.y, (float) p.z).color(c, c, c, a).uv(u, t).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(LightTexture.FULL_BRIGHT).normal(0, 1, 0).endVertex();
     }
 
     private static void poser(List<Langue> l, VertexConsumer v, Matrix4f m, Vec3 eye, double now, boolean over) {
