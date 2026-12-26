@@ -203,7 +203,7 @@ jobs:
           printf 'earlyWindowControl = false\n' > "$G/config/fml.toml"
       - name: Every attack, one by one, on a real player in the real arena, in the three levels
         run: |
-          export EXTRA_JVM="-Dbehemothmoon.skyshots.film=true -Dbehemothmoon.skyshots.banc=true"
+          export EXTRA_JVM="-Dbehemothmoon.skyshots.film=true -Dbehemothmoon.skyshots.banc=true -Dbehemothmoon.skyshots.banc.seulement=REPOUSSE,DEDOUBLEMENT" # (empty: everything, forty minutes; do it whenever an attack changes)
           export ALSOFT_DRIVERS=null # (a silent sound card: the sound engine runs for real)
           bash "behemoth-moon V2/tools/ci/run_game.sh" plain 640x360 60
       - name: Publish on "builds-khar-zuul-banc"
@@ -211,7 +211,7 @@ jobs:
         run: |
           mkdir -p /tmp/out
           cp "$HOME/game/screenshots/banc.txt" /tmp/out/ 2>/dev/null || true
-          [ -f plain-latest.log ] && grep -E "SkyShots|CHAT|khar_zuul|ERROR|Exception|Caused|at dev.behemothmoon|at net.minecraft" plain-latest.log | head -1500 > /tmp/out/journal.txt
+          [ -f plain-latest.log ] && grep -E "SkyShots|CHAT|khar_zuul|Paliers menu|ERROR|Exception|Caused|at dev.behemothmoon|at net.minecraft" plain-latest.log | head -1500 > /tmp/out/journal.txt
           cd /tmp/out
           git init -q -b builds-khar-zuul-banc
           git config user.name "github-actions"
@@ -292,7 +292,7 @@ jobs:
           find /tmp/out -name "*.mp4" -size +95M -exec sh -c 'split -b 90M "$1" "$1.partie-" && rm "$1"' _ {} \;
           grep -E "^[PN] " "$D"/film-sons.txt > /tmp/out/moments.txt || true
           cp "$D"/film-ffmpeg.txt /tmp/out/ 2>/dev/null || true
-          [ -f plain-latest.log ] && grep -E "SkyShots|CHAT|khar_zuul|ERROR|Exception|Caused|at dev.behemothmoon|at net.minecraft" plain-latest.log | head -700 > /tmp/out/journal.txt
+          [ -f plain-latest.log ] && grep -E "SkyShots|CHAT|khar_zuul|Paliers menu|ERROR|Exception|Caused|at dev.behemothmoon|at net.minecraft" plain-latest.log | head -700 > /tmp/out/journal.txt
           cd /tmp/out
           git init -q -b builds-khar-zuul-film
           git config user.name "github-actions"

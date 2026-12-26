@@ -684,6 +684,10 @@ public final class KharZuulFilm {
     }
 
     /** (the bench: someone who runs round him, or who comes to strike) */
+    static void immobileBanc() {
+        joue(Jeu.RIEN, false);
+    }
+
     static void bougerBanc(boolean melee) {
         jeu = melee ? Jeu.MELEE : Jeu.TOURNE;
         arc = false;

@@ -38,7 +38,9 @@ final class KharZuulBanc {
     private record Epreuve(String nom, int vie, int phase, double loin, int reste) {
     }
 
-    private static final List<Epreuve> TOUTES = List.of(
+    /** (behemothmoon.skyshots.banc.seulement=REPOUSSE,ONDE : only those, and no free fight: a few minutes instead of forty) */
+    private static final String SEULEMENT = System.getProperty("behemothmoon.skyshots.banc.seulement", "");
+    private static final List<Epreuve> TOUTES = java.util.stream.Stream.of(
             new Epreuve("POING", 1, 1, 4.0, 10), new Epreuve("TAILLE", 1, 1, 6.0, 5), new Epreuve("RUEE", 1, 1, 15, 5), new Epreuve("TRAITS", 1, 1, 18, 20),
             new Epreuve("RAFALE", 1, 1, 18, 20), new Epreuve("BOULES", 1, 1, 18, 30), new Epreuve("BOND", 1, 1, 3.5, 40), new Epreuve("REPOUSSE", 1, 1, 4.5, 5),
             new Epreuve("ECLAIRS", 1, 2, 16, 40), new Epreuve("ESTOC", 1, 2, 9, 5), new Epreuve("SAISIE", 1, 2, 3.5, 15), new Epreuve("VEINES", 1, 3, 12, 70),
@@ -46,7 +48,7 @@ final class KharZuulBanc {
             new Epreuve("FAILLE", 2, 1, 7, 10), new Epreuve("SAUT", 2, 1, 18, 15), new Epreuve("CLAQUE", 2, 1, 14, 20), new Epreuve("METEORITES", 2, 1, 22, 90),
             new Epreuve("PIQUE", 2, 1, 20, 20), new Epreuve("MARTEAU", 2, 1, 22, 40), new Epreuve("ENVOL", 2, 1, 22, 20), new Epreuve("FOUDRE", 2, 2, 22, 30),
             new Epreuve("PORTAILS", 2, 2, 24, 15), new Epreuve("LAME", 2, 2, 20, 15), new Epreuve("DEDOUBLEMENT", 2, 3, 20, 90), new Epreuve("RAYON", 2, 3, 24, 20),
-            new Epreuve("ANEANTISSEMENT", 2, 3, 32, 330));
+            new Epreuve("ANEANTISSEMENT", 2, 3, 32, 330)).filter(e -> SEULEMENT.isEmpty() || List.of(SEULEMENT.split(",")).contains(e.nom)).toList();
 
     private record Coup(String de, float brut, float net) {
     }
@@ -129,6 +131,8 @@ final class KharZuulBanc {
                 }
             });
             KharZuulFilm.moment("banc " + d, 900, false, () -> {
+                KharZuulFilm.immobileBanc(); // (he went on walking after the free fight of the level before: blows missed him)
+                ecrire("menu des Paliers refuse : " + QuietArrival.refuses + " fois");
                 rang = -1;
                 libre = 0;
                 KharZuulFilm.serveur((p, k) -> ecrire("== " + niveau + " " + (k == null ? "ABSENT" : k.durete() + ", " + k.etat() + ", attaque " + force(k) + ", vie max " + k.getMaxHealth()) + ", monde " + p.level().getDifficulty() + ", armure " + p.getArmorValue()));
@@ -181,6 +185,10 @@ final class KharZuulBanc {
             if (temps == 6) {
                 k.ordonner(TOUTES.get(rang).nom);
             }
+            return;
+        }
+        if (!SEULEMENT.isEmpty()) {
+            KharZuulFilm.passer = true;
             return;
         }
         combat(p, k);

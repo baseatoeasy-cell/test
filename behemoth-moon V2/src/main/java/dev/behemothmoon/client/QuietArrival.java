@@ -27,6 +27,8 @@ public final class QuietArrival {
     private static final int MODE_READY = 1, MODE_NEW_DIMENSION = 2;
     private static Field dataField, modeField;
     private static boolean broken;
+    /** How many times it was not opened (read by the tests). */
+    static int refuses;
 
     private QuietArrival() {
     }
@@ -44,6 +46,7 @@ public final class QuietArrival {
         int mode = mode(screen);
         if (mode == MODE_READY || mode == MODE_NEW_DIMENSION) {
             event.setCanceled(true);
+            refuses++;
             BehemothMoon.LOGGER.info("[Behemoon] the Paliers menu (mode {}) was not opened over the arrival in {}", mode, mc.level.dimension().location());
         }
     }
